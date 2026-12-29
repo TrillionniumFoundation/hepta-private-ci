@@ -1,0 +1,77 @@
+hia-asm.v1 hepta.hia.program.v9 hepta_memory_pair
+fn slot_step(src:readbuf,dst:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(src:readbuf,dst:mutbuf)
+  inlen:usize = buffer.len(src)
+  outlen:usize = buffer.len(dst)
+  wantin:usize = const() {"value":160}
+  wantout:usize = const() {"value":96}
+  in_ok:bool = compare.eq(inlen,wantin)
+  out_ok:bool = compare.eq(outlen,wantout)
+  good:bool = bool.and(in_ok,out_ok)
+  base:usize = const() {"value":0}
+  branch good row(src,dst,base,base) reject()
+block row(input:readbuf,output:mutbuf,i:usize,j:usize)
+  stride:usize = const() {"value":8}
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  two:u64 = const() {"value":2}
+  limit:i64 = const() {"value":134217728}
+  z:i64 = const() {"value":0}
+  minval:i64 = int.sub.checked(z,limit)
+  op:u64 = buffer.load.u64.le(input,i)
+  p:usize = int.add.checked(i,stride)
+  exists:u64 = buffer.load.u64.le(input,p)
+  pa:usize = int.add.checked(p,stride)
+  first:u64 = buffer.load.u64.le(input,pa)
+  pb:usize = int.add.checked(pa,stride)
+  latest:u64 = buffer.load.u64.le(input,pb)
+  pc:usize = int.add.checked(pb,stride)
+  value:u64 = buffer.load.u64.le(input,pc)
+  next:usize = int.add.checked(pc,stride)
+  a:i64 = int.cast(first) {"mode":"wrap"}
+  b:i64 = int.cast(latest) {"mode":"wrap"}
+  c:i64 = int.cast(value) {"mode":"wrap"}
+  a_lo:bool = compare.ge(a,minval)
+  a_hi:bool = compare.le(a,limit)
+  a_ok:bool = bool.and(a_lo,a_hi)
+  b_lo:bool = compare.ge(b,minval)
+  b_hi:bool = compare.le(b,limit)
+  b_ok:bool = bool.and(b_lo,b_hi)
+  c_lo:bool = compare.ge(c,minval)
+  c_hi:bool = compare.le(c,limit)
+  c_ok:bool = bool.and(c_lo,c_hi)
+  old_ok:bool = bool.and(a_ok,b_ok)
+  domain:bool = bool.and(old_ok,c_ok)
+  legal_op:bool = compare.le(op,two)
+  legal_bit:bool = compare.le(exists,one)
+  legal:bool = bool.and(legal_op,legal_bit)
+  valid:bool = bool.and(domain,legal)
+  write:bool = compare.eq(op,one)
+  clear:bool = compare.eq(op,two)
+  absent:bool = compare.eq(exists,zero)
+  initialize:bool = bool.and(write,absent)
+  pa0:u64 = select(initialize,value,first)
+  pb0:u64 = select(write,value,latest)
+  present0:u64 = select(write,one,exists)
+  new_a:u64 = select(clear,zero,pa0)
+  new_b:u64 = select(clear,zero,pb0)
+  new_p:u64 = select(clear,zero,present0)
+  branch valid store(input,output,next,j,new_p,new_a,new_b) reject()
+block store(origin:readbuf,sink:mutbuf,k:usize,pos:usize,flag:u64,left:u64,right:u64)
+  step:usize = const() {"value":8}
+  x:usize = int.add.checked(pos,step)
+  y:usize = int.add.checked(x,step)
+  dest:usize = int.add.checked(y,step)
+  _ = buffer.store.u64.le(sink,pos,flag)
+  _ = buffer.store.u64.le(sink,x,left)
+  _ = buffer.store.u64.le(sink,y,right)
+  end:usize = buffer.len(origin)
+  done:bool = compare.eq(k,end)
+  branch done accept() row(origin,sink,k,dest)
+block accept()
+  ok:u32 = const() {"value":0}
+  ret(ok)
+block reject()
+  bad:u32 = const() {"value":1}
+  ret(bad)
+end

@@ -1,0 +1,4215 @@
+{
+  "authority": "DENY_ALL",
+  "event_plan": [
+    [
+      "HOLD",
+      "PRED",
+      [],
+      [],
+      [
+        0,
+        0
+      ],
+      []
+    ],
+    [
+      "WRITE",
+      {
+        "index": 1,
+        "slot": "MEM"
+      },
+      [
+        1
+      ],
+      [],
+      [
+        1,
+        0
+      ],
+      []
+    ],
+    [
+      "WRITE",
+      {
+        "index": 1,
+        "slot": "PRED"
+      },
+      [
+        1
+      ],
+      [
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      []
+    ],
+    [
+      "HOLD",
+      "MEM",
+      [
+        1
+      ],
+      [
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      []
+    ],
+    [
+      "WRITE",
+      {
+        "index": 2,
+        "slot": "MEM"
+      },
+      [
+        1,
+        2
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      []
+    ],
+    [
+      "WRITE",
+      {
+        "index": 2,
+        "slot": "PRED"
+      },
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        2
+      ],
+      []
+    ],
+    [
+      "UPGRADE",
+      null,
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        2
+      ],
+      []
+    ],
+    [
+      "WRITE",
+      {
+        "index": 3,
+        "slot": "MEM"
+      },
+      [
+        1,
+        2,
+        3
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        3,
+        2
+      ],
+      []
+    ],
+    [
+      "WRITE",
+      {
+        "index": 3,
+        "slot": "PRED"
+      },
+      [
+        1,
+        2,
+        3
+      ],
+      [
+        1,
+        2,
+        3
+      ],
+      [
+        3,
+        3
+      ],
+      []
+    ],
+    [
+      "ROLLBACK",
+      7,
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        3,
+        3
+      ],
+      []
+    ],
+    [
+      "REVOKE",
+      "A",
+      [
+        2
+      ],
+      [
+        2
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        "A"
+      ]
+    ],
+    [
+      "ROLLBACK",
+      9,
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        "A"
+      ]
+    ],
+    [
+      "HOLD",
+      "PRED",
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        "A"
+      ]
+    ],
+    [
+      "RESET",
+      null,
+      [],
+      [],
+      [
+        3,
+        3
+      ],
+      [
+        "A"
+      ]
+    ],
+    [
+      "WRITE",
+      {
+        "index": 5,
+        "slot": "MEM"
+      },
+      [
+        5
+      ],
+      [],
+      [
+        5,
+        3
+      ],
+      [
+        "A"
+      ]
+    ],
+    [
+      "WRITE",
+      {
+        "index": 5,
+        "slot": "PRED"
+      },
+      [
+        5
+      ],
+      [
+        5
+      ],
+      [
+        5,
+        5
+      ],
+      [
+        "A"
+      ]
+    ],
+    [
+      "WRITE",
+      {
+        "index": 6,
+        "slot": "MEM"
+      },
+      [
+        5,
+        6
+      ],
+      [
+        5
+      ],
+      [
+        6,
+        5
+      ],
+      [
+        "A"
+      ]
+    ],
+    [
+      "WRITE",
+      {
+        "index": 6,
+        "slot": "PRED"
+      },
+      [
+        5,
+        6
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        6,
+        6
+      ],
+      [
+        "A"
+      ]
+    ],
+    [
+      "REVOKE",
+      "E",
+      [
+        5
+      ],
+      [
+        5
+      ],
+      [
+        6,
+        6
+      ],
+      [
+        "A",
+        "E"
+      ]
+    ],
+    [
+      "ROLLBACK",
+      18,
+      [
+        5
+      ],
+      [
+        5
+      ],
+      [
+        6,
+        6
+      ],
+      [
+        "A",
+        "E"
+      ]
+    ],
+    [
+      "REVOKE",
+      "D",
+      [],
+      [],
+      [
+        6,
+        6
+      ],
+      [
+        "A",
+        "E",
+        "D"
+      ]
+    ],
+    [
+      "ROLLBACK",
+      17,
+      [],
+      [],
+      [
+        6,
+        6
+      ],
+      [
+        "A",
+        "E",
+        "D"
+      ]
+    ],
+    [
+      "HOLD",
+      "MEM",
+      [],
+      [],
+      [
+        6,
+        6
+      ],
+      [
+        "A",
+        "E",
+        "D"
+      ]
+    ]
+  ],
+  "files": {
+    "memory.py": "2b039078217894f1d08da2d25eec3225f442c8337d61e8a6839e17506970de98",
+    "probe.py": "6d778366c788a7e6e385e2fdbc6ed1d44624814e47e298f2b36870cef040e602",
+    "slot.hepta": "5367e06983f9f958231cd568e14238e4704ef30f094c6114e04cc2c6a9e9760b",
+    "slot.py": "7341e7aca48854f11b645a316df63472edbe1d0ecd423327fa3c3cf4d1904da4"
+  },
+  "format": "hepta.research.hcsn.slot-pair.v1",
+  "gpu_calls": 0,
+  "hardware": "x86_64",
+  "host_effects": 0,
+  "openblas_threads": "1",
+  "python": "3.12.16",
+  "runs": {
+    "0.1B": {
+      "after_edit_pred0": [
+        10402882,
+        10997387,
+        11422527,
+        10805997,
+        10909947,
+        11367313
+      ],
+      "before_edit_pred0": [
+        8837347,
+        9630025,
+        10196880,
+        9374842,
+        9513433,
+        10123260
+      ],
+      "catalog": {
+        "authority": "DENY_ALL",
+        "frames": [
+          {
+            "MEM": [
+              997193,
+              -2401143,
+              2121122,
+              1028889
+            ],
+            "PRED": [
+              8837347,
+              7308091,
+              9343117,
+              8851614
+            ],
+            "event_sha256": "4021cc2e201f871c0d639c588f0178b263d88a982769792bd59c157377b22e6e",
+            "generation": 1,
+            "index": 1,
+            "source": "A"
+          },
+          {
+            "MEM": [
+              2758698,
+              -1563057,
+              515077,
+              2805369
+            ],
+            "PRED": [
+              9630025,
+              7685229,
+              8620396,
+              9651030
+            ],
+            "event_sha256": "dea40ede478f16228c4ebb3a93ef89cc9cbadcf3b83006b574e4a502819d21bc",
+            "generation": 1,
+            "index": 2,
+            "source": "B"
+          },
+          {
+            "MEM": [
+              4018376,
+              -228561,
+              -796709,
+              3577245
+            ],
+            "PRED": [
+              11422527,
+              8285752,
+              8030092,
+              9998374
+            ],
+            "event_sha256": "9b35079b5a4a5b99d7a880426694b74ba5fe555e686ddff6838888c3f60c96b6",
+            "generation": 2,
+            "index": 3,
+            "source": "C"
+          },
+          {
+            "MEM": [
+              2191626,
+              1887208,
+              -1624309,
+              3637710
+            ],
+            "PRED": [
+              10805997,
+              9237849,
+              7657672,
+              10025583
+            ],
+            "event_sha256": "ddf954d48401fba79d3e2db9696ad8c8fb262afa1f5b633103b1ae9c683a2a7b",
+            "generation": 2,
+            "index": 4,
+            "source": "A"
+          },
+          {
+            "MEM": [
+              2499607,
+              -945159,
+              889797,
+              3589230
+            ],
+            "PRED": [
+              10909947,
+              7963284,
+              8789021,
+              10003767
+            ],
+            "event_sha256": "4021cc2e201f871c0d639c588f0178b263d88a982769792bd59c157377b22e6e",
+            "generation": 2,
+            "index": 5,
+            "source": "D"
+          },
+          {
+            "MEM": [
+              3854777,
+              -585076,
+              -321573,
+              4607395
+            ],
+            "PRED": [
+              11367313,
+              8125320,
+              8243903,
+              10461941
+            ],
+            "event_sha256": "dea40ede478f16228c4ebb3a93ef89cc9cbadcf3b83006b574e4a502819d21bc",
+            "generation": 2,
+            "index": 6,
+            "source": "E"
+          }
+        ],
+        "heads": [
+          "a08c3375a94097da687b3cdbf984ca8a4c4ddf14c0fe893fd1597987fb9201b9",
+          "185c55e94bf9d2b472d55d61b366dc91eaf2103fac2efe458d93182e6f0d5220"
+        ],
+        "preset": "0.1B",
+        "release": "29a266de424cbe9aee465b47fb329a4e65d176c6bacbdad5d783f313c6fc26d2",
+        "schema": "hepta.research.hcsn.slot-pair.v1",
+        "weights": [
+          "41a03b8bef369ba16e43e6dad44727caeef4a1c9032c6af6cbe34ba7c789b58c",
+          "a523b3946806f71a338d9253b2134ff52ece8c529a7f90d4bb717009ee0d0b3c"
+        ]
+      },
+      "catalog_bytes": 1687,
+      "catalog_sha256": "920dc3291080973142f2f3d945648abee34f30f92fe5ceb75eaf5ed4afb9b096",
+      "changed_q24_scores": [
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          1,
+          2,
+          0
+        ],
+        [
+          2,
+          2,
+          0
+        ],
+        [
+          3,
+          2,
+          0
+        ],
+        [
+          4,
+          2,
+          0
+        ],
+        [
+          5,
+          2,
+          0
+        ]
+      ],
+      "checked_inputs": 11,
+      "checked_revisions": 23,
+      "corruption_rejections": [
+        "wrong tip",
+        "changed catalog",
+        "missing interior",
+        "missing suffix",
+        "torn tail",
+        "value corruption",
+        "wrong generation",
+        "reordered",
+        "noncanonical"
+      ],
+      "head": {
+        "artifact_sha256": "41a1f988953754720d77910e2867b4b9714dd1d911816a6e2a97f039f8f4cc89",
+        "calls": 12,
+        "checked_scores": 336,
+        "core_sha256": "5abbdf8fffe4a6a329dfdd7c0c02f2f3d1219cf7a07620ed2564f1d42ee9b3dc",
+        "implementation_sha256": "d9893c53210a4530a9610828b8793ce8aa29638a6f9d29c4e0ff4fd2c07e8437",
+        "source_sha256": "9b4b2096c438dd1b0db7351ade34ce0b1cc042f05b066de8272021c5e73e42c2"
+      },
+      "hidden_sha256": "8120d7c63bd09d1dcdc413dc8d5b82e54ee9e707b0837dcda3379cff52dec8e1",
+      "journal_bytes": 11234,
+      "load_build_and_forward_ns": 637227186,
+      "numpy": "2.3.5",
+      "phases": [
+        {
+          "cold_verified_revisions": 0,
+          "commit_and_check_ns": 4165224,
+          "cross_process_contention_rejected": true,
+          "exit_code": 73,
+          "hia_calls": 6,
+          "hia_calls_per_commit": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "hia_ffi_ns": 56737,
+          "idempotent_retries": 0,
+          "kernel": {
+            "artifact_bytes": 13720,
+            "artifact_sha256": "1f999b33e6699866141f474d5853e5e134b951038f98b4df119fefe9179bf4e3",
+            "compile_load_ns": 90692268,
+            "core_sha256": "851f860b6ef4a2cddd943ed39baf71de18aa1e1c31d144d1569285f3f14083b6",
+            "implementation_sha256": "d9893c53210a4530a9610828b8793ce8aa29638a6f9d29c4e0ff4fd2c07e8437",
+            "machine_text_bytes": 3303,
+            "source_sha256": "5367e06983f9f958231cd568e14238e4704ef30f094c6114e04cc2c6a9e9760b",
+            "target": "x86_64-unknown-linux-gnu"
+          },
+          "newly_committed": 7,
+          "phase": "prefix",
+          "predictions": {
+            "1": null,
+            "2": null,
+            "3": {
+              "authority": "DENY_ALL",
+              "epoch": 1,
+              "event": 2,
+              "generation": 1,
+              "prediction": [
+                897478,
+                -2161034,
+                1909018,
+                926012,
+                997193,
+                -2401143,
+                2121122,
+                1028889
+              ],
+              "previous": 1,
+              "receipt": "46b880402876bbec0aacb9d15e04810f389fe3662cd1c491d2d548f0753b2d0f"
+            },
+            "4": {
+              "authority": "DENY_ALL",
+              "epoch": 1,
+              "event": 2,
+              "generation": 1,
+              "prediction": [
+                897478,
+                -2161034,
+                1909018,
+                926012,
+                997193,
+                -2401143,
+                2121122,
+                1028889
+              ],
+              "previous": 1,
+              "receipt": "02d54b9ab5e4895f089e061c0df1f7c407cccf772e0e0ea9f1460efc8f445ff6"
+            },
+            "5": null,
+            "6": {
+              "authority": "DENY_ALL",
+              "epoch": 1,
+              "event": 3,
+              "generation": 1,
+              "prediction": [
+                2482834,
+                -1406758,
+                463576,
+                2524844,
+                2758698,
+                -1563057,
+                515077,
+                2805369
+              ],
+              "previous": 2,
+              "receipt": "19ad352fe02cacc6488444646cb2eb007bad0523f6bccd677618b9666e1f6529"
+            },
+            "7": null
+          },
+          "rejected_before_dispatch": [
+            "early switch",
+            "early edited frame",
+            "unexpected field",
+            "boolean clock",
+            "missing slot",
+            "non-memory head",
+            "boolean index",
+            "supplied payload",
+            "unknown opcode",
+            "unknown source",
+            "reset payload"
+          ],
+          "replay_ns": 528949,
+          "same_process_contention_rejected": true,
+          "subprocess_ns": 204153524,
+          "tip": "9e86294c583efe84874f3fc14c90536cf1d183c813229655776c6bc6bd144e8f"
+        },
+        {
+          "cold_verified_revisions": 7,
+          "commit_and_check_ns": 5977766,
+          "cross_process_contention_rejected": true,
+          "exit_code": 0,
+          "hia_calls": 38,
+          "hia_calls_per_commit": [
+            1,
+            1,
+            6,
+            4,
+            6,
+            1,
+            2,
+            1,
+            1,
+            1,
+            1,
+            4,
+            4,
+            2,
+            2,
+            1
+          ],
+          "hia_ffi_ns": 99895,
+          "idempotent_retries": 3,
+          "kernel": {
+            "artifact_bytes": 13720,
+            "artifact_sha256": "1f999b33e6699866141f474d5853e5e134b951038f98b4df119fefe9179bf4e3",
+            "compile_load_ns": 86017882,
+            "core_sha256": "851f860b6ef4a2cddd943ed39baf71de18aa1e1c31d144d1569285f3f14083b6",
+            "implementation_sha256": "d9893c53210a4530a9610828b8793ce8aa29638a6f9d29c4e0ff4fd2c07e8437",
+            "machine_text_bytes": 3303,
+            "source_sha256": "5367e06983f9f958231cd568e14238e4704ef30f094c6114e04cc2c6a9e9760b",
+            "target": "x86_64-unknown-linux-gnu"
+          },
+          "newly_committed": 16,
+          "phase": "resume",
+          "predictions": {
+            "10": null,
+            "11": null,
+            "12": {
+              "authority": "DENY_ALL",
+              "epoch": 1,
+              "event": 4,
+              "generation": 2,
+              "prediction": [
+                6067838,
+                -205712,
+                -717032,
+                3219532,
+                4018376,
+                -228561,
+                -796709,
+                3577245
+              ],
+              "previous": 3,
+              "receipt": "d6e9ab5f788315faf63e8d0063fcbd4cc0f995db8c3ef5d7b24ac7c4fc6aeb4f"
+            },
+            "13": {
+              "authority": "DENY_ALL",
+              "epoch": 1,
+              "event": 4,
+              "generation": 2,
+              "prediction": [
+                6067838,
+                -205712,
+                -717032,
+                3219532,
+                4018376,
+                -228561,
+                -796709,
+                3577245
+              ],
+              "previous": 3,
+              "receipt": "16864ed0574fcaaeb8b03d252b4c16d312e1f81a42a147c6e55b67deb3665754"
+            },
+            "14": null,
+            "15": null,
+            "16": {
+              "authority": "DENY_ALL",
+              "epoch": 2,
+              "event": 6,
+              "generation": 2,
+              "prediction": [
+                5042678,
+                -850648,
+                800826,
+                3230318,
+                2499607,
+                -945159,
+                889797,
+                3589230
+              ],
+              "previous": 5,
+              "receipt": "d513a110d0d8434c069bb78c24199ce0d84049c353c77004bdecb27aed8a90b1"
+            },
+            "17": null,
+            "18": {
+              "authority": "DENY_ALL",
+              "epoch": 2,
+              "event": 7,
+              "generation": 2,
+              "prediction": [
+                5957410,
+                -526576,
+                -289410,
+                4146666,
+                3854777,
+                -585076,
+                -321573,
+                4607395
+              ],
+              "previous": 6,
+              "receipt": "b7100e1ffa6f38654884dda7141b67dd18347714dd07dd0a857f23a59442771f"
+            },
+            "19": null,
+            "20": null,
+            "21": null,
+            "22": null,
+            "23": null,
+            "8": null,
+            "9": {
+              "authority": "DENY_ALL",
+              "epoch": 1,
+              "event": 4,
+              "generation": 2,
+              "prediction": [
+                6067838,
+                -205712,
+                -717032,
+                3219532,
+                4018376,
+                -228561,
+                -796709,
+                3577245
+              ],
+              "previous": 3,
+              "receipt": "d6e197dba4ee91be61908e04f8cc2d4e2c14c95f3aedfb5e4b2409cbe91beae2"
+            }
+          },
+          "rejected_before_dispatch": [
+            "wrong catalog",
+            "old parent",
+            "old generation",
+            "old seq",
+            "switch again",
+            "pre-upgrade target",
+            "bad target type",
+            "future target",
+            "conflicting id",
+            "write after rollback",
+            "revoked origin",
+            "repeat tombstone",
+            "pre-reset target",
+            "old epoch",
+            "tombstone after reset",
+            "cross-slot late event"
+          ],
+          "replay_ns": 1070988,
+          "same_process_contention_rejected": true,
+          "subprocess_ns": 198968256,
+          "tip": "5b8b0862e58980c5446eb93f97d7777f550896086a81e9c7e485972ff5c77bea"
+        },
+        {
+          "cold_verified_revisions": 23,
+          "commit_and_check_ns": 1359,
+          "cross_process_contention_rejected": true,
+          "exit_code": 0,
+          "hia_calls": 0,
+          "hia_calls_per_commit": [],
+          "hia_ffi_ns": 0,
+          "idempotent_retries": 0,
+          "kernel": null,
+          "newly_committed": 0,
+          "phase": "cold",
+          "predictions": {},
+          "rejected_before_dispatch": [],
+          "replay_ns": 2416448,
+          "same_process_contention_rejected": true,
+          "subprocess_ns": 78822407,
+          "tip": "5b8b0862e58980c5446eb93f97d7777f550896086a81e9c7e485972ff5c77bea"
+        }
+      ],
+      "recurrence": {
+        "artifact_bytes": 13720,
+        "artifact_sha256": "8faf81042255fbeee1230eb5a5c08f4372284891639accece8c3f9d9b9464363",
+        "calls": 144,
+        "core_sha256": "8d64f3e7a8e8be98abfd71e79a20fe9fd66507a5ff01246b1c22eed96f03d099",
+        "implementation_sha256": "d9893c53210a4530a9610828b8793ce8aa29638a6f9d29c4e0ff4fd2c07e8437",
+        "object_sha256": "b7b8464814b64a48618d6201b8177ba67196a81a9af17075ae164a0539528813",
+        "pairs": 147456,
+        "source_sha256": "3c31f98105b538d1b6f680d5f2fb0926b4abca0cb984250a503898bf736ff63f"
+      },
+      "slot_ffi_buffer_bytes": 11264,
+      "slot_hia_calls": 44,
+      "snapshots": [
+        {
+          "receipt": "9e86294c583efe84874f3fc14c90536cf1d183c813229655776c6bc6bd144e8f",
+          "seq": 7,
+          "state": {
+            "blocked": [],
+            "epoch": 1,
+            "generation": 2,
+            "high": {
+              "MEM": 2,
+              "PRED": 2
+            },
+            "ids": {
+              "MEM": [
+                1,
+                2
+              ],
+              "PRED": [
+                1,
+                2
+              ]
+            },
+            "values": {
+              "MEM": [
+                [
+                  997193,
+                  -2401143,
+                  2121122,
+                  1028889
+                ],
+                [
+                  2758698,
+                  -1563057,
+                  515077,
+                  2805369
+                ]
+              ],
+              "PRED": [
+                [
+                  8837347,
+                  7308091,
+                  9343117,
+                  8851614
+                ],
+                [
+                  9630025,
+                  7685229,
+                  8620396,
+                  9651030
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "receipt": "d6e197dba4ee91be61908e04f8cc2d4e2c14c95f3aedfb5e4b2409cbe91beae2",
+          "seq": 9,
+          "state": {
+            "blocked": [],
+            "epoch": 1,
+            "generation": 2,
+            "high": {
+              "MEM": 3,
+              "PRED": 3
+            },
+            "ids": {
+              "MEM": [
+                1,
+                2,
+                3
+              ],
+              "PRED": [
+                1,
+                2,
+                3
+              ]
+            },
+            "values": {
+              "MEM": [
+                [
+                  997193,
+                  -2401143,
+                  2121122,
+                  1028889
+                ],
+                [
+                  4018376,
+                  -228561,
+                  -796709,
+                  3577245
+                ]
+              ],
+              "PRED": [
+                [
+                  8837347,
+                  7308091,
+                  9343117,
+                  8851614
+                ],
+                [
+                  11422527,
+                  8285752,
+                  8030092,
+                  9998374
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "receipt": "1661db376c68c0714de79fbb340dc6fc00c19bfe52f096fc3114000a19d10178",
+          "seq": 10,
+          "state": {
+            "blocked": [],
+            "epoch": 1,
+            "generation": 2,
+            "high": {
+              "MEM": 3,
+              "PRED": 3
+            },
+            "ids": {
+              "MEM": [
+                1,
+                2
+              ],
+              "PRED": [
+                1,
+                2
+              ]
+            },
+            "values": {
+              "MEM": [
+                [
+                  997193,
+                  -2401143,
+                  2121122,
+                  1028889
+                ],
+                [
+                  2758698,
+                  -1563057,
+                  515077,
+                  2805369
+                ]
+              ],
+              "PRED": [
+                [
+                  8837347,
+                  7308091,
+                  9343117,
+                  8851614
+                ],
+                [
+                  9630025,
+                  7685229,
+                  8620396,
+                  9651030
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "receipt": "3780cdc05e895a5dc8fdb2bec019a833bf5d7b57c99148310a00955f5706e9cd",
+          "seq": 11,
+          "state": {
+            "blocked": [
+              "A"
+            ],
+            "epoch": 1,
+            "generation": 2,
+            "high": {
+              "MEM": 3,
+              "PRED": 3
+            },
+            "ids": {
+              "MEM": [
+                2
+              ],
+              "PRED": [
+                2
+              ]
+            },
+            "values": {
+              "MEM": [
+                [
+                  2758698,
+                  -1563057,
+                  515077,
+                  2805369
+                ],
+                [
+                  2758698,
+                  -1563057,
+                  515077,
+                  2805369
+                ]
+              ],
+              "PRED": [
+                [
+                  9630025,
+                  7685229,
+                  8620396,
+                  9651030
+                ],
+                [
+                  9630025,
+                  7685229,
+                  8620396,
+                  9651030
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "receipt": "d6e9ab5f788315faf63e8d0063fcbd4cc0f995db8c3ef5d7b24ac7c4fc6aeb4f",
+          "seq": 12,
+          "state": {
+            "blocked": [
+              "A"
+            ],
+            "epoch": 1,
+            "generation": 2,
+            "high": {
+              "MEM": 3,
+              "PRED": 3
+            },
+            "ids": {
+              "MEM": [
+                2,
+                3
+              ],
+              "PRED": [
+                2,
+                3
+              ]
+            },
+            "values": {
+              "MEM": [
+                [
+                  2758698,
+                  -1563057,
+                  515077,
+                  2805369
+                ],
+                [
+                  4018376,
+                  -228561,
+                  -796709,
+                  3577245
+                ]
+              ],
+              "PRED": [
+                [
+                  9630025,
+                  7685229,
+                  8620396,
+                  9651030
+                ],
+                [
+                  11422527,
+                  8285752,
+                  8030092,
+                  9998374
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "receipt": "e9d1556b21232eefc9bc0442dfdd6f2cd3b8f74c3262a4ebe43d910fb93f0620",
+          "seq": 14,
+          "state": {
+            "blocked": [
+              "A"
+            ],
+            "epoch": 2,
+            "generation": 2,
+            "high": {
+              "MEM": 3,
+              "PRED": 3
+            },
+            "ids": {
+              "MEM": [],
+              "PRED": []
+            },
+            "values": {
+              "MEM": null,
+              "PRED": null
+            }
+          }
+        },
+        {
+          "receipt": "b7100e1ffa6f38654884dda7141b67dd18347714dd07dd0a857f23a59442771f",
+          "seq": 18,
+          "state": {
+            "blocked": [
+              "A"
+            ],
+            "epoch": 2,
+            "generation": 2,
+            "high": {
+              "MEM": 6,
+              "PRED": 6
+            },
+            "ids": {
+              "MEM": [
+                5,
+                6
+              ],
+              "PRED": [
+                5,
+                6
+              ]
+            },
+            "values": {
+              "MEM": [
+                [
+                  2499607,
+                  -945159,
+                  889797,
+                  3589230
+                ],
+                [
+                  3854777,
+                  -585076,
+                  -321573,
+                  4607395
+                ]
+              ],
+              "PRED": [
+                [
+                  10909947,
+                  7963284,
+                  8789021,
+                  10003767
+                ],
+                [
+                  11367313,
+                  8125320,
+                  8243903,
+                  10461941
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "receipt": "9c600db767d5c5b51301673bffff6b66ed62d1a957e358705f9beb33d85c85c6",
+          "seq": 20,
+          "state": {
+            "blocked": [
+              "A",
+              "E"
+            ],
+            "epoch": 2,
+            "generation": 2,
+            "high": {
+              "MEM": 6,
+              "PRED": 6
+            },
+            "ids": {
+              "MEM": [
+                5
+              ],
+              "PRED": [
+                5
+              ]
+            },
+            "values": {
+              "MEM": [
+                [
+                  2499607,
+                  -945159,
+                  889797,
+                  3589230
+                ],
+                [
+                  2499607,
+                  -945159,
+                  889797,
+                  3589230
+                ]
+              ],
+              "PRED": [
+                [
+                  10909947,
+                  7963284,
+                  8789021,
+                  10003767
+                ],
+                [
+                  10909947,
+                  7963284,
+                  8789021,
+                  10003767
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "receipt": "c678cf2b8eade732bf0ed23a9e806c3e451d3df97191a4a0b623ec5c534c88d0",
+          "seq": 22,
+          "state": {
+            "blocked": [
+              "A",
+              "E",
+              "D"
+            ],
+            "epoch": 2,
+            "generation": 2,
+            "high": {
+              "MEM": 6,
+              "PRED": 6
+            },
+            "ids": {
+              "MEM": [],
+              "PRED": []
+            },
+            "values": {
+              "MEM": null,
+              "PRED": null
+            }
+          }
+        }
+      ]
+    },
+    "0.5B": {
+      "after_edit_pred0": [
+        10422188,
+        11081651,
+        11549929,
+        10957662,
+        11032508,
+        11525653
+      ],
+      "before_edit_pred0": [
+        8863085,
+        9742371,
+        10366742,
+        9577046,
+        9676845,
+        10334374
+      ],
+      "catalog": {
+        "authority": "DENY_ALL",
+        "frames": [
+          {
+            "MEM": [
+              1054383,
+              -2066415,
+              2047383,
+              1089897
+            ],
+            "PRED": [
+              8863085,
+              7458719,
+              9309930,
+              8879072
+            ],
+            "event_sha256": "4021cc2e201f871c0d639c588f0178b263d88a982769792bd59c157377b22e6e",
+            "generation": 1,
+            "index": 1,
+            "source": "A"
+          },
+          {
+            "MEM": [
+              3008357,
+              -965149,
+              369105,
+              2894246
+            ],
+            "PRED": [
+              9742371,
+              7954287,
+              8554703,
+              9691029
+            ],
+            "event_sha256": "dea40ede478f16228c4ebb3a93ef89cc9cbadcf3b83006b574e4a502819d21bc",
+            "generation": 1,
+            "index": 2,
+            "source": "B"
+          },
+          {
+            "MEM": [
+              4395849,
+              533286,
+              -1005052,
+              3649363
+            ],
+            "PRED": [
+              11549929,
+              8628583,
+              7936332,
+              10030831
+            ],
+            "event_sha256": "9b35079b5a4a5b99d7a880426694b74ba5fe555e686ddff6838888c3f60c96b6",
+            "generation": 2,
+            "index": 3,
+            "source": "C"
+          },
+          {
+            "MEM": [
+              2640979,
+              2621096,
+              -1930359,
+              3676655
+            ],
+            "PRED": [
+              10957662,
+              9568095,
+              7519945,
+              10043113
+            ],
+            "event_sha256": "ddf954d48401fba79d3e2db9696ad8c8fb262afa1f5b633103b1ae9c683a2a7b",
+            "generation": 2,
+            "index": 4,
+            "source": "A"
+          },
+          {
+            "MEM": [
+              2862737,
+              -108434,
+              657028,
+              3622121
+            ],
+            "PRED": [
+              11032508,
+              8339810,
+              8684270,
+              10018573
+            ],
+            "event_sha256": "4021cc2e201f871c0d639c588f0178b263d88a982769792bd59c157377b22e6e",
+            "generation": 2,
+            "index": 5,
+            "source": "D"
+          },
+          {
+            "MEM": [
+              4323919,
+              335931,
+              -594242,
+              4644702
+            ],
+            "PRED": [
+              11525653,
+              8539773,
+              8121196,
+              10478734
+            ],
+            "event_sha256": "dea40ede478f16228c4ebb3a93ef89cc9cbadcf3b83006b574e4a502819d21bc",
+            "generation": 2,
+            "index": 6,
+            "source": "E"
+          }
+        ],
+        "heads": [
+          "d3beaf1a1167c6bec1a77c144eac14b94f7d33044bc1e60ebecdad8cedf7397d",
+          "d60a4c050bdc403059263fdf58b6cf09f290592ca5e576f334b84d3189b7abb3"
+        ],
+        "preset": "0.5B",
+        "release": "29a266de424cbe9aee465b47fb329a4e65d176c6bacbdad5d783f313c6fc26d2",
+        "schema": "hepta.research.hcsn.slot-pair.v1",
+        "weights": [
+          "9608726242d8ed2666b0bb22767d1b50e2ca80a7b7502e21bf3a11715437fb32",
+          "cc894cbaaba4e811b890bce922affae6a0397559b49b906e982841b8942e8cde"
+        ]
+      },
+      "catalog_bytes": 1687,
+      "catalog_sha256": "b1d515377d5199a574146b2c3275d42936eeecbfa964edc21a7250fc8c66588f",
+      "changed_q24_scores": [
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          1,
+          2,
+          0
+        ],
+        [
+          2,
+          2,
+          0
+        ],
+        [
+          3,
+          2,
+          0
+        ],
+        [
+          4,
+          2,
+          0
+        ],
+        [
+          5,
+          2,
+          0
+        ]
+      ],
+      "checked_inputs": 11,
+      "checked_revisions": 23,
+      "corruption_rejections": [
+        "wrong tip",
+        "changed catalog",
+        "missing interior",
+        "missing suffix",
+        "torn tail",
+        "value corruption",
+        "wrong generation",
+        "reordered",
+        "noncanonical"
+      ],
+      "head": {
+        "artifact_sha256": "41a1f988953754720d77910e2867b4b9714dd1d911816a6e2a97f039f8f4cc89",
+        "calls": 12,
+        "checked_scores": 336,
+        "core_sha256": "5abbdf8fffe4a6a329dfdd7c0c02f2f3d1219cf7a07620ed2564f1d42ee9b3dc",
+        "implementation_sha256": "d9893c53210a4530a9610828b8793ce8aa29638a6f9d29c4e0ff4fd2c07e8437",
+        "source_sha256": "9b4b2096c438dd1b0db7351ade34ce0b1cc042f05b066de8272021c5e73e42c2"
+      },
+      "hidden_sha256": "c3928c8775a5a23c915994a9949b6d8c09add25d7b2ef46e21ce92721fb6124a",
+      "journal_bytes": 11239,
+      "load_build_and_forward_ns": 2235227210,
+      "numpy": "2.3.5",
+      "phases": [
+        {
+          "cold_verified_revisions": 0,
+          "commit_and_check_ns": 4934104,
+          "cross_process_contention_rejected": true,
+          "exit_code": 73,
+          "hia_calls": 6,
+          "hia_calls_per_commit": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "hia_ffi_ns": 67751,
+          "idempotent_retries": 0,
+          "kernel": {
+            "artifact_bytes": 13720,
+            "artifact_sha256": "1f999b33e6699866141f474d5853e5e134b951038f98b4df119fefe9179bf4e3",
+            "compile_load_ns": 118265470,
+            "core_sha256": "851f860b6ef4a2cddd943ed39baf71de18aa1e1c31d144d1569285f3f14083b6",
+            "implementation_sha256": "d9893c53210a4530a9610828b8793ce8aa29638a6f9d29c4e0ff4fd2c07e8437",
+            "machine_text_bytes": 3303,
+            "source_sha256": "5367e06983f9f958231cd568e14238e4704ef30f094c6114e04cc2c6a9e9760b",
+            "target": "x86_64-unknown-linux-gnu"
+          },
+          "newly_committed": 7,
+          "phase": "prefix",
+          "predictions": {
+            "1": null,
+            "2": null,
+            "3": {
+              "authority": "DENY_ALL",
+              "epoch": 1,
+              "event": 2,
+              "generation": 1,
+              "prediction": [
+                948954,
+                -1859778,
+                1842644,
+                980928,
+                1054383,
+                -2066415,
+                2047383,
+                1089897
+              ],
+              "previous": 1,
+              "receipt": "1fa3d5a2786e83a079e1c1a50cf4a2a29b728e14d432b9214b8007e331a18410"
+            },
+            "4": {
+              "authority": "DENY_ALL",
+              "epoch": 1,
+              "event": 2,
+              "generation": 1,
+              "prediction": [
+                948954,
+                -1859778,
+                1842644,
+                980928,
+                1054383,
+                -2066415,
+                2047383,
+                1089897
+              ],
+              "previous": 1,
+              "receipt": "8d1b7c0059231078175d68a116256c2119ef3e2b1356ee403f87286d93c7a74c"
+            },
+            "5": null,
+            "6": {
+              "authority": "DENY_ALL",
+              "epoch": 1,
+              "event": 3,
+              "generation": 1,
+              "prediction": [
+                2707526,
+                -868642,
+                332190,
+                2604842,
+                3008357,
+                -965149,
+                369105,
+                2894246
+              ],
+              "previous": 2,
+              "receipt": "3945d2e6a4baebe19a8418dc2f9aeccc4f8927d5b75aff09cb46368e387a0c01"
+            },
+            "7": null
+          },
+          "rejected_before_dispatch": [
+            "early switch",
+            "early edited frame",
+            "unexpected field",
+            "boolean clock",
+            "missing slot",
+            "non-memory head",
+            "boolean index",
+            "supplied payload",
+            "unknown opcode",
+            "unknown source",
+            "reset payload"
+          ],
+          "replay_ns": 857366,
+          "same_process_contention_rejected": true,
+          "subprocess_ns": 245337033,
+          "tip": "e4a598183f874da0ecd22788f8a5635ac1750f995e9a97f5eed7151783ced7ad"
+        },
+        {
+          "cold_verified_revisions": 7,
+          "commit_and_check_ns": 10948819,
+          "cross_process_contention_rejected": true,
+          "exit_code": 0,
+          "hia_calls": 38,
+          "hia_calls_per_commit": [
+            1,
+            1,
+            6,
+            4,
+            6,
+            1,
+            2,
+            1,
+            1,
+            1,
+            1,
+            4,
+            4,
+            2,
+            2,
+            1
+          ],
+          "hia_ffi_ns": 181351,
+          "idempotent_retries": 3,
+          "kernel": {
+            "artifact_bytes": 13720,
+            "artifact_sha256": "1f999b33e6699866141f474d5853e5e134b951038f98b4df119fefe9179bf4e3",
+            "compile_load_ns": 112407386,
+            "core_sha256": "851f860b6ef4a2cddd943ed39baf71de18aa1e1c31d144d1569285f3f14083b6",
+            "implementation_sha256": "d9893c53210a4530a9610828b8793ce8aa29638a6f9d29c4e0ff4fd2c07e8437",
+            "machine_text_bytes": 3303,
+            "source_sha256": "5367e06983f9f958231cd568e14238e4704ef30f094c6114e04cc2c6a9e9760b",
+            "target": "x86_64-unknown-linux-gnu"
+          },
+          "newly_committed": 16,
+          "phase": "resume",
+          "predictions": {
+            "10": null,
+            "11": null,
+            "12": {
+              "authority": "DENY_ALL",
+              "epoch": 1,
+              "event": 4,
+              "generation": 2,
+              "prediction": [
+                6322642,
+                479950,
+                -904552,
+                3284446,
+                4395849,
+                533286,
+                -1005052,
+                3649363
+              ],
+              "previous": 3,
+              "receipt": "a27c362215de2204d181d32ab5d6dff2b2ed0618d25a3215ceed969596f13645"
+            },
+            "13": {
+              "authority": "DENY_ALL",
+              "epoch": 1,
+              "event": 4,
+              "generation": 2,
+              "prediction": [
+                6322642,
+                479950,
+                -904552,
+                3284446,
+                4395849,
+                533286,
+                -1005052,
+                3649363
+              ],
+              "previous": 3,
+              "receipt": "37f6025d267af53a0899b62b22c6f26210be4d532f8624afc73d90245d231866"
+            },
+            "14": null,
+            "15": null,
+            "16": {
+              "authority": "DENY_ALL",
+              "epoch": 2,
+              "event": 6,
+              "generation": 2,
+              "prediction": [
+                5287800,
+                -97596,
+                591324,
+                3259930,
+                2862737,
+                -108434,
+                657028,
+                3622121
+              ],
+              "previous": 5,
+              "receipt": "c8a31d43c07d01efe6dc7df7dd091950ef4b564ce25fe3088fcf6371b4185c23"
+            },
+            "17": null,
+            "18": {
+              "authority": "DENY_ALL",
+              "epoch": 2,
+              "event": 7,
+              "generation": 2,
+              "prediction": [
+                6274090,
+                302330,
+                -534824,
+                4180252,
+                4323919,
+                335931,
+                -594242,
+                4644702
+              ],
+              "previous": 6,
+              "receipt": "fa14d2a286da6c8174fd97f1c30969c1e021cb62f00da8a14268d8861b612fc9"
+            },
+            "19": null,
+            "20": null,
+            "21": null,
+            "22": null,
+            "23": null,
+            "8": null,
+            "9": {
+              "authority": "DENY_ALL",
+              "epoch": 1,
+              "event": 4,
+              "generation": 2,
+              "prediction": [
+                6322642,
+                479950,
+                -904552,
+                3284446,
+                4395849,
+                533286,
+                -1005052,
+                3649363
+              ],
+              "previous": 3,
+              "receipt": "ecb4c479b8506e88bf2841c105ec432d0a24f15956d1c99743894d0f586434ea"
+            }
+          },
+          "rejected_before_dispatch": [
+            "wrong catalog",
+            "old parent",
+            "old generation",
+            "old seq",
+            "switch again",
+            "pre-upgrade target",
+            "bad target type",
+            "future target",
+            "conflicting id",
+            "write after rollback",
+            "revoked origin",
+            "repeat tombstone",
+            "pre-reset target",
+            "old epoch",
+            "tombstone after reset",
+            "cross-slot late event"
+          ],
+          "replay_ns": 2158487,
+          "same_process_contention_rejected": true,
+          "subprocess_ns": 304786435,
+          "tip": "8d2710a3e28463ac6cab87c5ea536c4d92fc96b1138116c2ba4898e76519b7f0"
+        },
+        {
+          "cold_verified_revisions": 23,
+          "commit_and_check_ns": 6172,
+          "cross_process_contention_rejected": true,
+          "exit_code": 0,
+          "hia_calls": 0,
+          "hia_calls_per_commit": [],
+          "hia_ffi_ns": 0,
+          "idempotent_retries": 0,
+          "kernel": null,
+          "newly_committed": 0,
+          "phase": "cold",
+          "predictions": {},
+          "rejected_before_dispatch": [],
+          "replay_ns": 6130616,
+          "same_process_contention_rejected": true,
+          "subprocess_ns": 156701872,
+          "tip": "8d2710a3e28463ac6cab87c5ea536c4d92fc96b1138116c2ba4898e76519b7f0"
+        }
+      ],
+      "recurrence": {
+        "artifact_bytes": 13720,
+        "artifact_sha256": "8faf81042255fbeee1230eb5a5c08f4372284891639accece8c3f9d9b9464363",
+        "calls": 180,
+        "core_sha256": "8d64f3e7a8e8be98abfd71e79a20fe9fd66507a5ff01246b1c22eed96f03d099",
+        "implementation_sha256": "d9893c53210a4530a9610828b8793ce8aa29638a6f9d29c4e0ff4fd2c07e8437",
+        "object_sha256": "b7b8464814b64a48618d6201b8177ba67196a81a9af17075ae164a0539528813",
+        "pairs": 368640,
+        "source_sha256": "3c31f98105b538d1b6f680d5f2fb0926b4abca0cb984250a503898bf736ff63f"
+      },
+      "slot_ffi_buffer_bytes": 11264,
+      "slot_hia_calls": 44,
+      "snapshots": [
+        {
+          "receipt": "e4a598183f874da0ecd22788f8a5635ac1750f995e9a97f5eed7151783ced7ad",
+          "seq": 7,
+          "state": {
+            "blocked": [],
+            "epoch": 1,
+            "generation": 2,
+            "high": {
+              "MEM": 2,
+              "PRED": 2
+            },
+            "ids": {
+              "MEM": [
+                1,
+                2
+              ],
+              "PRED": [
+                1,
+                2
+              ]
+            },
+            "values": {
+              "MEM": [
+                [
+                  1054383,
+                  -2066415,
+                  2047383,
+                  1089897
+                ],
+                [
+                  3008357,
+                  -965149,
+                  369105,
+                  2894246
+                ]
+              ],
+              "PRED": [
+                [
+                  8863085,
+                  7458719,
+                  9309930,
+                  8879072
+                ],
+                [
+                  9742371,
+                  7954287,
+                  8554703,
+                  9691029
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "receipt": "ecb4c479b8506e88bf2841c105ec432d0a24f15956d1c99743894d0f586434ea",
+          "seq": 9,
+          "state": {
+            "blocked": [],
+            "epoch": 1,
+            "generation": 2,
+            "high": {
+              "MEM": 3,
+              "PRED": 3
+            },
+            "ids": {
+              "MEM": [
+                1,
+                2,
+                3
+              ],
+              "PRED": [
+                1,
+                2,
+                3
+              ]
+            },
+            "values": {
+              "MEM": [
+                [
+                  1054383,
+                  -2066415,
+                  2047383,
+                  1089897
+                ],
+                [
+                  4395849,
+                  533286,
+                  -1005052,
+                  3649363
+                ]
+              ],
+              "PRED": [
+                [
+                  8863085,
+                  7458719,
+                  9309930,
+                  8879072
+                ],
+                [
+                  11549929,
+                  8628583,
+                  7936332,
+                  10030831
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "receipt": "c7be3c72cd75b5a08815fff6f70c0463d0011f81cff89f292a1c1b13c62b27af",
+          "seq": 10,
+          "state": {
+            "blocked": [],
+            "epoch": 1,
+            "generation": 2,
+            "high": {
+              "MEM": 3,
+              "PRED": 3
+            },
+            "ids": {
+              "MEM": [
+                1,
+                2
+              ],
+              "PRED": [
+                1,
+                2
+              ]
+            },
+            "values": {
+              "MEM": [
+                [
+                  1054383,
+                  -2066415,
+                  2047383,
+                  1089897
+                ],
+                [
+                  3008357,
+                  -965149,
+                  369105,
+                  2894246
+                ]
+              ],
+              "PRED": [
+                [
+                  8863085,
+                  7458719,
+                  9309930,
+                  8879072
+                ],
+                [
+                  9742371,
+                  7954287,
+                  8554703,
+                  9691029
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "receipt": "b0bf0145e26869ddfe08e82dcb19431c35751d75a814830a9e714a979fd02ba3",
+          "seq": 11,
+          "state": {
+            "blocked": [
+              "A"
+            ],
+            "epoch": 1,
+            "generation": 2,
+            "high": {
+              "MEM": 3,
+              "PRED": 3
+            },
+            "ids": {
+              "MEM": [
+                2
+              ],
+              "PRED": [
+                2
+              ]
+            },
+            "values": {
+              "MEM": [
+                [
+                  3008357,
+                  -965149,
+                  369105,
+                  2894246
+                ],
+                [
+                  3008357,
+                  -965149,
+                  369105,
+                  2894246
+                ]
+              ],
+              "PRED": [
+                [
+                  9742371,
+                  7954287,
+                  8554703,
+                  9691029
+                ],
+                [
+                  9742371,
+                  7954287,
+                  8554703,
+                  9691029
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "receipt": "a27c362215de2204d181d32ab5d6dff2b2ed0618d25a3215ceed969596f13645",
+          "seq": 12,
+          "state": {
+            "blocked": [
+              "A"
+            ],
+            "epoch": 1,
+            "generation": 2,
+            "high": {
+              "MEM": 3,
+              "PRED": 3
+            },
+            "ids": {
+              "MEM": [
+                2,
+                3
+              ],
+              "PRED": [
+                2,
+                3
+              ]
+            },
+            "values": {
+              "MEM": [
+                [
+                  3008357,
+                  -965149,
+                  369105,
+                  2894246
+                ],
+                [
+                  4395849,
+                  533286,
+                  -1005052,
+                  3649363
+                ]
+              ],
+              "PRED": [
+                [
+                  9742371,
+                  7954287,
+                  8554703,
+                  9691029
+                ],
+                [
+                  11549929,
+                  8628583,
+                  7936332,
+                  10030831
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "receipt": "28e59d892345a278561d5c25d323ccdbfd65c03ac73aed61d3ef1574428c2107",
+          "seq": 14,
+          "state": {
+            "blocked": [
+              "A"
+            ],
+            "epoch": 2,
+            "generation": 2,
+            "high": {
+              "MEM": 3,
+              "PRED": 3
+            },
+            "ids": {
+              "MEM": [],
+              "PRED": []
+            },
+            "values": {
+              "MEM": null,
+              "PRED": null
+            }
+          }
+        },
+        {
+          "receipt": "fa14d2a286da6c8174fd97f1c30969c1e021cb62f00da8a14268d8861b612fc9",
+          "seq": 18,
+          "state": {
+            "blocked": [
+              "A"
+            ],
+            "epoch": 2,
+            "generation": 2,
+            "high": {
+              "MEM": 6,
+              "PRED": 6
+            },
+            "ids": {
+              "MEM": [
+                5,
+                6
+              ],
+              "PRED": [
+                5,
+                6
+              ]
+            },
+            "values": {
+              "MEM": [
+                [
+                  2862737,
+                  -108434,
+                  657028,
+                  3622121
+                ],
+                [
+                  4323919,
+                  335931,
+                  -594242,
+                  4644702
+                ]
+              ],
+              "PRED": [
+                [
+                  11032508,
+                  8339810,
+                  8684270,
+                  10018573
+                ],
+                [
+                  11525653,
+                  8539773,
+                  8121196,
+                  10478734
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "receipt": "dd611bcecd9085a3cc37a41a8d0af548c66a62962701d321cfab3ddd4599112b",
+          "seq": 20,
+          "state": {
+            "blocked": [
+              "A",
+              "E"
+            ],
+            "epoch": 2,
+            "generation": 2,
+            "high": {
+              "MEM": 6,
+              "PRED": 6
+            },
+            "ids": {
+              "MEM": [
+                5
+              ],
+              "PRED": [
+                5
+              ]
+            },
+            "values": {
+              "MEM": [
+                [
+                  2862737,
+                  -108434,
+                  657028,
+                  3622121
+                ],
+                [
+                  2862737,
+                  -108434,
+                  657028,
+                  3622121
+                ]
+              ],
+              "PRED": [
+                [
+                  11032508,
+                  8339810,
+                  8684270,
+                  10018573
+                ],
+                [
+                  11032508,
+                  8339810,
+                  8684270,
+                  10018573
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "receipt": "d478020c48b5dea0713eb199cc8c1fe28e44f1bc5bb51fd30f07cb56435b3321",
+          "seq": 22,
+          "state": {
+            "blocked": [
+              "A",
+              "E",
+              "D"
+            ],
+            "epoch": 2,
+            "generation": 2,
+            "high": {
+              "MEM": 6,
+              "PRED": 6
+            },
+            "ids": {
+              "MEM": [],
+              "PRED": []
+            },
+            "values": {
+              "MEM": null,
+              "PRED": null
+            }
+          }
+        }
+      ]
+    },
+    "1B": {
+      "after_edit_pred0": [
+        10500611,
+        11121695,
+        11557365,
+        10948434,
+        11066190,
+        11504030
+      ],
+      "before_edit_pred0": [
+        8967653,
+        9795765,
+        10376657,
+        9564747,
+        9721758,
+        10305545
+      ],
+      "catalog": {
+        "authority": "DENY_ALL",
+        "frames": [
+          {
+            "MEM": [
+              1286750,
+              -2250793,
+              2106639,
+              1193667
+            ],
+            "PRED": [
+              8967653,
+              7375768,
+              9336586,
+              8925767
+            ],
+            "event_sha256": "4021cc2e201f871c0d639c588f0178b263d88a982769792bd59c157377b22e6e",
+            "generation": 1,
+            "index": 1,
+            "source": "A"
+          },
+          {
+            "MEM": [
+              3127005,
+              -1265417,
+              558272,
+              3040474
+            ],
+            "PRED": [
+              9795765,
+              7819187,
+              8639823,
+              9756833
+            ],
+            "event_sha256": "dea40ede478f16228c4ebb3a93ef89cc9cbadcf3b83006b574e4a502819d21bc",
+            "generation": 1,
+            "index": 2,
+            "source": "B"
+          },
+          {
+            "MEM": [
+              4417879,
+              126574,
+              -727792,
+              3824156
+            ],
+            "PRED": [
+              11557365,
+              8445583,
+              8061094,
+              10109489
+            ],
+            "event_sha256": "9b35079b5a4a5b99d7a880426694b74ba5fe555e686ddff6838888c3f60c96b6",
+            "generation": 2,
+            "index": 3,
+            "source": "C"
+          },
+          {
+            "MEM": [
+              2613634,
+              2121144,
+              -1600681,
+              3718713
+            ],
+            "PRED": [
+              10948434,
+              9343139,
+              7668296,
+              10062034
+            ],
+            "event_sha256": "ddf954d48401fba79d3e2db9696ad8c8fb262afa1f5b633103b1ae9c683a2a7b",
+            "generation": 2,
+            "index": 4,
+            "source": "A"
+          },
+          {
+            "MEM": [
+              2962541,
+              -699772,
+              1007454,
+              3728836
+            ],
+            "PRED": [
+              11066190,
+              8073727,
+              8841953,
+              10066593
+            ],
+            "event_sha256": "4021cc2e201f871c0d639c588f0178b263d88a982769792bd59c157377b22e6e",
+            "generation": 2,
+            "index": 5,
+            "source": "D"
+          },
+          {
+            "MEM": [
+              4259850,
+              -222614,
+              -151983,
+              4741671
+            ],
+            "PRED": [
+              11504030,
+              8288448,
+              8320208,
+              10522371
+            ],
+            "event_sha256": "dea40ede478f16228c4ebb3a93ef89cc9cbadcf3b83006b574e4a502819d21bc",
+            "generation": 2,
+            "index": 6,
+            "source": "E"
+          }
+        ],
+        "heads": [
+          "e31eacc9f55bb3358ec379863d2929892447f83eb02421e136095e5177cb1f3b",
+          "96646173827ed8511eced8b0899d2052db8d2140c7ff000ffad22e913d9146d5"
+        ],
+        "preset": "1B",
+        "release": "29a266de424cbe9aee465b47fb329a4e65d176c6bacbdad5d783f313c6fc26d2",
+        "schema": "hepta.research.hcsn.slot-pair.v1",
+        "weights": [
+          "a70b49f54a0c117c788e6109436ec5736b17eccb4a3e4fcd4e16a0aa18c94304",
+          "e88a3fec56831c2fb62178ce917479ff9fa8333422df6e56bf623232d2ff4703"
+        ]
+      },
+      "catalog_bytes": 1687,
+      "catalog_sha256": "92b021e59a872ac15abc616cf66d2089ea417fe2fa7ac53a123e43c0da64e104",
+      "changed_q24_scores": [
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          1,
+          2,
+          0
+        ],
+        [
+          2,
+          2,
+          0
+        ],
+        [
+          3,
+          2,
+          0
+        ],
+        [
+          4,
+          2,
+          0
+        ],
+        [
+          5,
+          2,
+          0
+        ]
+      ],
+      "checked_inputs": 11,
+      "checked_revisions": 23,
+      "corruption_rejections": [
+        "wrong tip",
+        "changed catalog",
+        "missing interior",
+        "missing suffix",
+        "torn tail",
+        "value corruption",
+        "wrong generation",
+        "reordered",
+        "noncanonical"
+      ],
+      "head": {
+        "artifact_sha256": "41a1f988953754720d77910e2867b4b9714dd1d911816a6e2a97f039f8f4cc89",
+        "calls": 12,
+        "checked_scores": 336,
+        "core_sha256": "5abbdf8fffe4a6a329dfdd7c0c02f2f3d1219cf7a07620ed2564f1d42ee9b3dc",
+        "implementation_sha256": "d9893c53210a4530a9610828b8793ce8aa29638a6f9d29c4e0ff4fd2c07e8437",
+        "source_sha256": "9b4b2096c438dd1b0db7351ade34ce0b1cc042f05b066de8272021c5e73e42c2"
+      },
+      "hidden_sha256": "e692217b9ab9b7693f7c390767af89d9f217cce4ec452ed70e71ccbf02e52a08",
+      "journal_bytes": 11255,
+      "load_build_and_forward_ns": 4626090150,
+      "numpy": "2.3.5",
+      "phases": [
+        {
+          "cold_verified_revisions": 0,
+          "commit_and_check_ns": 4166257,
+          "cross_process_contention_rejected": true,
+          "exit_code": 73,
+          "hia_calls": 6,
+          "hia_calls_per_commit": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "hia_ffi_ns": 53720,
+          "idempotent_retries": 0,
+          "kernel": {
+            "artifact_bytes": 13720,
+            "artifact_sha256": "1f999b33e6699866141f474d5853e5e134b951038f98b4df119fefe9179bf4e3",
+            "compile_load_ns": 101363851,
+            "core_sha256": "851f860b6ef4a2cddd943ed39baf71de18aa1e1c31d144d1569285f3f14083b6",
+            "implementation_sha256": "d9893c53210a4530a9610828b8793ce8aa29638a6f9d29c4e0ff4fd2c07e8437",
+            "machine_text_bytes": 3303,
+            "source_sha256": "5367e06983f9f958231cd568e14238e4704ef30f094c6114e04cc2c6a9e9760b",
+            "target": "x86_64-unknown-linux-gnu"
+          },
+          "newly_committed": 7,
+          "phase": "prefix",
+          "predictions": {
+            "1": null,
+            "2": null,
+            "3": {
+              "authority": "DENY_ALL",
+              "epoch": 1,
+              "event": 2,
+              "generation": 1,
+              "prediction": [
+                1158090,
+                -2025680,
+                1895956,
+                1074318,
+                1286750,
+                -2250793,
+                2106639,
+                1193667
+              ],
+              "previous": 1,
+              "receipt": "636665003d76b69569736ceefea8e7289854da8ef6d1ba60089de2e07138d6f4"
+            },
+            "4": {
+              "authority": "DENY_ALL",
+              "epoch": 1,
+              "event": 2,
+              "generation": 1,
+              "prediction": [
+                1158090,
+                -2025680,
+                1895956,
+                1074318,
+                1286750,
+                -2250793,
+                2106639,
+                1193667
+              ],
+              "previous": 1,
+              "receipt": "4a4f1772e18c59494bd3caaf35e6e6dd9963140468e60f8226321b22a085a067"
+            },
+            "5": null,
+            "6": {
+              "authority": "DENY_ALL",
+              "epoch": 1,
+              "event": 3,
+              "generation": 1,
+              "prediction": [
+                2814314,
+                -1138842,
+                502430,
+                2736450,
+                3127005,
+                -1265417,
+                558272,
+                3040474
+              ],
+              "previous": 2,
+              "receipt": "930f2331802ea7bb9b18542437c882e60365a8062a1e48ee6e70020c722b5316"
+            },
+            "7": null
+          },
+          "rejected_before_dispatch": [
+            "early switch",
+            "early edited frame",
+            "unexpected field",
+            "boolean clock",
+            "missing slot",
+            "non-memory head",
+            "boolean index",
+            "supplied payload",
+            "unknown opcode",
+            "unknown source",
+            "reset payload"
+          ],
+          "replay_ns": 537686,
+          "same_process_contention_rejected": true,
+          "subprocess_ns": 337469818,
+          "tip": "bc85f6e439bd300726e6c537679160e81cf28d8259a5d2edaecc8a5d635aafed"
+        },
+        {
+          "cold_verified_revisions": 7,
+          "commit_and_check_ns": 11204387,
+          "cross_process_contention_rejected": true,
+          "exit_code": 0,
+          "hia_calls": 38,
+          "hia_calls_per_commit": [
+            1,
+            1,
+            6,
+            4,
+            6,
+            1,
+            2,
+            1,
+            1,
+            1,
+            1,
+            4,
+            4,
+            2,
+            2,
+            1
+          ],
+          "hia_ffi_ns": 197196,
+          "idempotent_retries": 3,
+          "kernel": {
+            "artifact_bytes": 13720,
+            "artifact_sha256": "1f999b33e6699866141f474d5853e5e134b951038f98b4df119fefe9179bf4e3",
+            "compile_load_ns": 102664610,
+            "core_sha256": "851f860b6ef4a2cddd943ed39baf71de18aa1e1c31d144d1569285f3f14083b6",
+            "implementation_sha256": "d9893c53210a4530a9610828b8793ce8aa29638a6f9d29c4e0ff4fd2c07e8437",
+            "machine_text_bytes": 3303,
+            "source_sha256": "5367e06983f9f958231cd568e14238e4704ef30f094c6114e04cc2c6a9e9760b",
+            "target": "x86_64-unknown-linux-gnu"
+          },
+          "newly_committed": 16,
+          "phase": "resume",
+          "predictions": {
+            "10": null,
+            "11": null,
+            "12": {
+              "authority": "DENY_ALL",
+              "epoch": 1,
+              "event": 4,
+              "generation": 2,
+              "prediction": [
+                6337514,
+                113950,
+                -655028,
+                3441762,
+                4417879,
+                126574,
+                -727792,
+                3824156
+              ],
+              "previous": 3,
+              "receipt": "d444af38318cb06d84018d13049c863ce75887b2309909f081bcd7ff1b2303d5"
+            },
+            "13": {
+              "authority": "DENY_ALL",
+              "epoch": 1,
+              "event": 4,
+              "generation": 2,
+              "prediction": [
+                6337514,
+                113950,
+                -655028,
+                3441762,
+                4417879,
+                126574,
+                -727792,
+                3824156
+              ],
+              "previous": 3,
+              "receipt": "fcb3c75634f0ee8f89d590d7baee0204cba2b688697676407d6f180514e2bbf3"
+            },
+            "14": null,
+            "15": null,
+            "16": {
+              "authority": "DENY_ALL",
+              "epoch": 2,
+              "event": 6,
+              "generation": 2,
+              "prediction": [
+                5355164,
+                -629762,
+                906690,
+                3355970,
+                2962541,
+                -699772,
+                1007454,
+                3728836
+              ],
+              "previous": 5,
+              "receipt": "f47babf1a138be928ddc91d33c97b3995ee7f0c89cf997351be3a0a06f40dd42"
+            },
+            "17": null,
+            "18": {
+              "authority": "DENY_ALL",
+              "epoch": 2,
+              "event": 7,
+              "generation": 2,
+              "prediction": [
+                6230844,
+                -200320,
+                -136800,
+                4267526,
+                4259850,
+                -222614,
+                -151983,
+                4741671
+              ],
+              "previous": 6,
+              "receipt": "e19b3c5560a30bb86addcc268d5882e4bc006ee00e3617542f5001a3d46d9c1a"
+            },
+            "19": null,
+            "20": null,
+            "21": null,
+            "22": null,
+            "23": null,
+            "8": null,
+            "9": {
+              "authority": "DENY_ALL",
+              "epoch": 1,
+              "event": 4,
+              "generation": 2,
+              "prediction": [
+                6337514,
+                113950,
+                -655028,
+                3441762,
+                4417879,
+                126574,
+                -727792,
+                3824156
+              ],
+              "previous": 3,
+              "receipt": "78e92d54c8e6f5bb855d1f9a8d9c160a6e3f2193a58d2b2195e3125187d2da84"
+            }
+          },
+          "rejected_before_dispatch": [
+            "wrong catalog",
+            "old parent",
+            "old generation",
+            "old seq",
+            "switch again",
+            "pre-upgrade target",
+            "bad target type",
+            "future target",
+            "conflicting id",
+            "write after rollback",
+            "revoked origin",
+            "repeat tombstone",
+            "pre-reset target",
+            "old epoch",
+            "tombstone after reset",
+            "cross-slot late event"
+          ],
+          "replay_ns": 3860850,
+          "same_process_contention_rejected": true,
+          "subprocess_ns": 363711052,
+          "tip": "04c39015c3724a0f7fb83b22effd9cb6abc1c19c2d47be541e0c85232016867d"
+        },
+        {
+          "cold_verified_revisions": 23,
+          "commit_and_check_ns": 2131,
+          "cross_process_contention_rejected": true,
+          "exit_code": 0,
+          "hia_calls": 0,
+          "hia_calls_per_commit": [],
+          "hia_ffi_ns": 0,
+          "idempotent_retries": 0,
+          "kernel": null,
+          "newly_committed": 0,
+          "phase": "cold",
+          "predictions": {},
+          "rejected_before_dispatch": [],
+          "replay_ns": 2119479,
+          "same_process_contention_rejected": true,
+          "subprocess_ns": 76452743,
+          "tip": "04c39015c3724a0f7fb83b22effd9cb6abc1c19c2d47be541e0c85232016867d"
+        }
+      ],
+      "recurrence": {
+        "artifact_bytes": 13720,
+        "artifact_sha256": "8faf81042255fbeee1230eb5a5c08f4372284891639accece8c3f9d9b9464363",
+        "calls": 228,
+        "core_sha256": "8d64f3e7a8e8be98abfd71e79a20fe9fd66507a5ff01246b1c22eed96f03d099",
+        "implementation_sha256": "d9893c53210a4530a9610828b8793ce8aa29638a6f9d29c4e0ff4fd2c07e8437",
+        "object_sha256": "b7b8464814b64a48618d6201b8177ba67196a81a9af17075ae164a0539528813",
+        "pairs": 583680,
+        "source_sha256": "3c31f98105b538d1b6f680d5f2fb0926b4abca0cb984250a503898bf736ff63f"
+      },
+      "slot_ffi_buffer_bytes": 11264,
+      "slot_hia_calls": 44,
+      "snapshots": [
+        {
+          "receipt": "bc85f6e439bd300726e6c537679160e81cf28d8259a5d2edaecc8a5d635aafed",
+          "seq": 7,
+          "state": {
+            "blocked": [],
+            "epoch": 1,
+            "generation": 2,
+            "high": {
+              "MEM": 2,
+              "PRED": 2
+            },
+            "ids": {
+              "MEM": [
+                1,
+                2
+              ],
+              "PRED": [
+                1,
+                2
+              ]
+            },
+            "values": {
+              "MEM": [
+                [
+                  1286750,
+                  -2250793,
+                  2106639,
+                  1193667
+                ],
+                [
+                  3127005,
+                  -1265417,
+                  558272,
+                  3040474
+                ]
+              ],
+              "PRED": [
+                [
+                  8967653,
+                  7375768,
+                  9336586,
+                  8925767
+                ],
+                [
+                  9795765,
+                  7819187,
+                  8639823,
+                  9756833
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "receipt": "78e92d54c8e6f5bb855d1f9a8d9c160a6e3f2193a58d2b2195e3125187d2da84",
+          "seq": 9,
+          "state": {
+            "blocked": [],
+            "epoch": 1,
+            "generation": 2,
+            "high": {
+              "MEM": 3,
+              "PRED": 3
+            },
+            "ids": {
+              "MEM": [
+                1,
+                2,
+                3
+              ],
+              "PRED": [
+                1,
+                2,
+                3
+              ]
+            },
+            "values": {
+              "MEM": [
+                [
+                  1286750,
+                  -2250793,
+                  2106639,
+                  1193667
+                ],
+                [
+                  4417879,
+                  126574,
+                  -727792,
+                  3824156
+                ]
+              ],
+              "PRED": [
+                [
+                  8967653,
+                  7375768,
+                  9336586,
+                  8925767
+                ],
+                [
+                  11557365,
+                  8445583,
+                  8061094,
+                  10109489
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "receipt": "2f2bbf791ea790369dc852a6d5b17c5ae6e9776fc509d3cc368269073d5586ec",
+          "seq": 10,
+          "state": {
+            "blocked": [],
+            "epoch": 1,
+            "generation": 2,
+            "high": {
+              "MEM": 3,
+              "PRED": 3
+            },
+            "ids": {
+              "MEM": [
+                1,
+                2
+              ],
+              "PRED": [
+                1,
+                2
+              ]
+            },
+            "values": {
+              "MEM": [
+                [
+                  1286750,
+                  -2250793,
+                  2106639,
+                  1193667
+                ],
+                [
+                  3127005,
+                  -1265417,
+                  558272,
+                  3040474
+                ]
+              ],
+              "PRED": [
+                [
+                  8967653,
+                  7375768,
+                  9336586,
+                  8925767
+                ],
+                [
+                  9795765,
+                  7819187,
+                  8639823,
+                  9756833
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "receipt": "2890928bd2a189bd5cbdfca01c54b322dc1aaed50c5ac17a9e408fe1c2b14108",
+          "seq": 11,
+          "state": {
+            "blocked": [
+              "A"
+            ],
+            "epoch": 1,
+            "generation": 2,
+            "high": {
+              "MEM": 3,
+              "PRED": 3
+            },
+            "ids": {
+              "MEM": [
+                2
+              ],
+              "PRED": [
+                2
+              ]
+            },
+            "values": {
+              "MEM": [
+                [
+                  3127005,
+                  -1265417,
+                  558272,
+                  3040474
+                ],
+                [
+                  3127005,
+                  -1265417,
+                  558272,
+                  3040474
+                ]
+              ],
+              "PRED": [
+                [
+                  9795765,
+                  7819187,
+                  8639823,
+                  9756833
+                ],
+                [
+                  9795765,
+                  7819187,
+                  8639823,
+                  9756833
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "receipt": "d444af38318cb06d84018d13049c863ce75887b2309909f081bcd7ff1b2303d5",
+          "seq": 12,
+          "state": {
+            "blocked": [
+              "A"
+            ],
+            "epoch": 1,
+            "generation": 2,
+            "high": {
+              "MEM": 3,
+              "PRED": 3
+            },
+            "ids": {
+              "MEM": [
+                2,
+                3
+              ],
+              "PRED": [
+                2,
+                3
+              ]
+            },
+            "values": {
+              "MEM": [
+                [
+                  3127005,
+                  -1265417,
+                  558272,
+                  3040474
+                ],
+                [
+                  4417879,
+                  126574,
+                  -727792,
+                  3824156
+                ]
+              ],
+              "PRED": [
+                [
+                  9795765,
+                  7819187,
+                  8639823,
+                  9756833
+                ],
+                [
+                  11557365,
+                  8445583,
+                  8061094,
+                  10109489
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "receipt": "f84aea6e7bf0a3e412760ad519cae3f075b723c8895628e53e14a070c2e9c5de",
+          "seq": 14,
+          "state": {
+            "blocked": [
+              "A"
+            ],
+            "epoch": 2,
+            "generation": 2,
+            "high": {
+              "MEM": 3,
+              "PRED": 3
+            },
+            "ids": {
+              "MEM": [],
+              "PRED": []
+            },
+            "values": {
+              "MEM": null,
+              "PRED": null
+            }
+          }
+        },
+        {
+          "receipt": "e19b3c5560a30bb86addcc268d5882e4bc006ee00e3617542f5001a3d46d9c1a",
+          "seq": 18,
+          "state": {
+            "blocked": [
+              "A"
+            ],
+            "epoch": 2,
+            "generation": 2,
+            "high": {
+              "MEM": 6,
+              "PRED": 6
+            },
+            "ids": {
+              "MEM": [
+                5,
+                6
+              ],
+              "PRED": [
+                5,
+                6
+              ]
+            },
+            "values": {
+              "MEM": [
+                [
+                  2962541,
+                  -699772,
+                  1007454,
+                  3728836
+                ],
+                [
+                  4259850,
+                  -222614,
+                  -151983,
+                  4741671
+                ]
+              ],
+              "PRED": [
+                [
+                  11066190,
+                  8073727,
+                  8841953,
+                  10066593
+                ],
+                [
+                  11504030,
+                  8288448,
+                  8320208,
+                  10522371
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "receipt": "4a1ac312695f671d0f3856b9a4f9f61badcb6367676614e54dc3e5669e609c3a",
+          "seq": 20,
+          "state": {
+            "blocked": [
+              "A",
+              "E"
+            ],
+            "epoch": 2,
+            "generation": 2,
+            "high": {
+              "MEM": 6,
+              "PRED": 6
+            },
+            "ids": {
+              "MEM": [
+                5
+              ],
+              "PRED": [
+                5
+              ]
+            },
+            "values": {
+              "MEM": [
+                [
+                  2962541,
+                  -699772,
+                  1007454,
+                  3728836
+                ],
+                [
+                  2962541,
+                  -699772,
+                  1007454,
+                  3728836
+                ]
+              ],
+              "PRED": [
+                [
+                  11066190,
+                  8073727,
+                  8841953,
+                  10066593
+                ],
+                [
+                  11066190,
+                  8073727,
+                  8841953,
+                  10066593
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "receipt": "0b03cbd6a33b1f8ebb714507ec2f2b11d2e19074b83a3f45a57cf478986de7c4",
+          "seq": 22,
+          "state": {
+            "blocked": [
+              "A",
+              "E",
+              "D"
+            ],
+            "epoch": 2,
+            "generation": 2,
+            "high": {
+              "MEM": 6,
+              "PRED": 6
+            },
+            "ids": {
+              "MEM": [],
+              "PRED": []
+            },
+            "values": {
+              "MEM": null,
+              "PRED": null
+            }
+          }
+        }
+      ]
+    },
+    "compact": {
+      "after_edit_pred0": [
+        10180905,
+        10595294,
+        10917629,
+        10236024,
+        10368053,
+        10724804
+      ],
+      "before_edit_pred0": [
+        8541362,
+        9093881,
+        9523663,
+        8614857,
+        8790893,
+        9266562
+      ],
+      "catalog": {
+        "authority": "DENY_ALL",
+        "frames": [
+          {
+            "MEM": [
+              339464,
+              -2022889,
+              2587785,
+              967501
+            ],
+            "PRED": [
+              8541362,
+              7478311,
+              9553113,
+              8823980
+            ],
+            "event_sha256": "4021cc2e201f871c0d639c588f0178b263d88a982769792bd59c157377b22e6e",
+            "generation": 1,
+            "index": 1,
+            "source": "A"
+          },
+          {
+            "MEM": [
+              1567282,
+              -783539,
+              1423578,
+              2817027
+            ],
+            "PRED": [
+              9093881,
+              8036018,
+              9029218,
+              9656265
+            ],
+            "event_sha256": "dea40ede478f16228c4ebb3a93ef89cc9cbadcf3b83006b574e4a502819d21bc",
+            "generation": 1,
+            "index": 2,
+            "source": "B"
+          },
+          {
+            "MEM": [
+              2522352,
+              746618,
+              255020,
+              3722067
+            ],
+            "PRED": [
+              10917629,
+              8724590,
+              8503368,
+              10063533
+            ],
+            "event_sha256": "9b35079b5a4a5b99d7a880426694b74ba5fe555e686ddff6838888c3f60c96b6",
+            "generation": 2,
+            "index": 3,
+            "source": "C"
+          },
+          {
+            "MEM": [
+              502786,
+              2827309,
+              -296059,
+              3921841
+            ],
+            "PRED": [
+              10236024,
+              9660900,
+              8255383,
+              10153432
+            ],
+            "event_sha256": "ddf954d48401fba79d3e2db9696ad8c8fb262afa1f5b633103b1ae9c683a2a7b",
+            "generation": 2,
+            "index": 4,
+            "source": "A"
+          },
+          {
+            "MEM": [
+              893977,
+              -166457,
+              1884029,
+              4125711
+            ],
+            "PRED": [
+              10368053,
+              8313705,
+              9236422,
+              10245174
+            ],
+            "event_sha256": "4021cc2e201f871c0d639c588f0178b263d88a982769792bd59c157377b22e6e",
+            "generation": 2,
+            "index": 5,
+            "source": "D"
+          },
+          {
+            "MEM": [
+              1951018,
+              296967,
+              733929,
+              5286018
+            ],
+            "PRED": [
+              10724804,
+              8522247,
+              8718877,
+              10767311
+            ],
+            "event_sha256": "dea40ede478f16228c4ebb3a93ef89cc9cbadcf3b83006b574e4a502819d21bc",
+            "generation": 2,
+            "index": 6,
+            "source": "E"
+          }
+        ],
+        "heads": [
+          "8b00340cdbb0ce3e1f84c2d3c8f1b2e5a04b3b993cf47c9853ca039d8d04fce6",
+          "b74434a8898d14bcd3bbba4e1c41504bbfcf58a30fd702228cf47ed2b56d3361"
+        ],
+        "preset": "compact",
+        "release": "29a266de424cbe9aee465b47fb329a4e65d176c6bacbdad5d783f313c6fc26d2",
+        "schema": "hepta.research.hcsn.slot-pair.v1",
+        "weights": [
+          "8f86ca6957d245c67189430a0c59f1a785fc76a7ad63fe7503eae86173337910",
+          "fc296841b14667454e937899f567712dcd74ee36a1b39a690407632353ad0813"
+        ]
+      },
+      "catalog_bytes": 1684,
+      "catalog_sha256": "9202a208c853081622bd7554a7f2c48f371a23156fd9add08786d1a964b087e6",
+      "changed_q24_scores": [
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          1,
+          2,
+          0
+        ],
+        [
+          2,
+          2,
+          0
+        ],
+        [
+          3,
+          2,
+          0
+        ],
+        [
+          4,
+          2,
+          0
+        ],
+        [
+          5,
+          2,
+          0
+        ]
+      ],
+      "checked_inputs": 11,
+      "checked_revisions": 23,
+      "corruption_rejections": [
+        "wrong tip",
+        "changed catalog",
+        "missing interior",
+        "missing suffix",
+        "torn tail",
+        "value corruption",
+        "wrong generation",
+        "reordered",
+        "noncanonical"
+      ],
+      "head": {
+        "artifact_sha256": "41a1f988953754720d77910e2867b4b9714dd1d911816a6e2a97f039f8f4cc89",
+        "calls": 12,
+        "checked_scores": 336,
+        "core_sha256": "5abbdf8fffe4a6a329dfdd7c0c02f2f3d1219cf7a07620ed2564f1d42ee9b3dc",
+        "implementation_sha256": "d9893c53210a4530a9610828b8793ce8aa29638a6f9d29c4e0ff4fd2c07e8437",
+        "source_sha256": "9b4b2096c438dd1b0db7351ade34ce0b1cc042f05b066de8272021c5e73e42c2"
+      },
+      "hidden_sha256": "67f1f4aca0cb94a1edd424fc8e929cb845fdea88fd6c778dfcae5bcee43f46a1",
+      "journal_bytes": 11213,
+      "load_build_and_forward_ns": 237744577,
+      "numpy": "2.3.5",
+      "phases": [
+        {
+          "cold_verified_revisions": 0,
+          "commit_and_check_ns": 6271155,
+          "cross_process_contention_rejected": true,
+          "exit_code": 73,
+          "hia_calls": 6,
+          "hia_calls_per_commit": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "hia_ffi_ns": 77255,
+          "idempotent_retries": 0,
+          "kernel": {
+            "artifact_bytes": 13720,
+            "artifact_sha256": "1f999b33e6699866141f474d5853e5e134b951038f98b4df119fefe9179bf4e3",
+            "compile_load_ns": 119122727,
+            "core_sha256": "851f860b6ef4a2cddd943ed39baf71de18aa1e1c31d144d1569285f3f14083b6",
+            "implementation_sha256": "d9893c53210a4530a9610828b8793ce8aa29638a6f9d29c4e0ff4fd2c07e8437",
+            "machine_text_bytes": 3303,
+            "source_sha256": "5367e06983f9f958231cd568e14238e4704ef30f094c6114e04cc2c6a9e9760b",
+            "target": "x86_64-unknown-linux-gnu"
+          },
+          "newly_committed": 7,
+          "phase": "prefix",
+          "predictions": {
+            "1": null,
+            "2": null,
+            "3": {
+              "authority": "DENY_ALL",
+              "epoch": 1,
+              "event": 2,
+              "generation": 1,
+              "prediction": [
+                305508,
+                -1820594,
+                2329010,
+                870744,
+                339464,
+                -2022889,
+                2587785,
+                967501
+              ],
+              "previous": 1,
+              "receipt": "b5ccf3f5997f164542660af9a0f21aa88343c75da796130d33818845f311c08a"
+            },
+            "4": {
+              "authority": "DENY_ALL",
+              "epoch": 1,
+              "event": 2,
+              "generation": 1,
+              "prediction": [
+                305508,
+                -1820594,
+                2329010,
+                870744,
+                339464,
+                -2022889,
+                2587785,
+                967501
+              ],
+              "previous": 1,
+              "receipt": "cef06c13da79eef2f89eef765876ab4b1514f04500e4ab29e04117c5b48ee263"
+            },
+            "5": null,
+            "6": {
+              "authority": "DENY_ALL",
+              "epoch": 1,
+              "event": 3,
+              "generation": 1,
+              "prediction": [
+                1410546,
+                -705180,
+                1281220,
+                2535314,
+                1567282,
+                -783539,
+                1423578,
+                2817027
+              ],
+              "previous": 2,
+              "receipt": "eb8ae196ad881ff9011386aa2de00792a0f31e098d65b3096f41eb8b419ad52c"
+            },
+            "7": null
+          },
+          "rejected_before_dispatch": [
+            "early switch",
+            "early edited frame",
+            "unexpected field",
+            "boolean clock",
+            "missing slot",
+            "non-memory head",
+            "boolean index",
+            "supplied payload",
+            "unknown opcode",
+            "unknown source",
+            "reset payload"
+          ],
+          "replay_ns": 581387,
+          "same_process_contention_rejected": true,
+          "subprocess_ns": 276760687,
+          "tip": "5e626353107d41862ef32505e9eeb435a2e1e5206a14b54ed4680c6c00f3ee68"
+        },
+        {
+          "cold_verified_revisions": 7,
+          "commit_and_check_ns": 28447167,
+          "cross_process_contention_rejected": true,
+          "exit_code": 0,
+          "hia_calls": 38,
+          "hia_calls_per_commit": [
+            1,
+            1,
+            6,
+            4,
+            6,
+            1,
+            2,
+            1,
+            1,
+            1,
+            1,
+            4,
+            4,
+            2,
+            2,
+            1
+          ],
+          "hia_ffi_ns": 270120,
+          "idempotent_retries": 3,
+          "kernel": {
+            "artifact_bytes": 13720,
+            "artifact_sha256": "1f999b33e6699866141f474d5853e5e134b951038f98b4df119fefe9179bf4e3",
+            "compile_load_ns": 166961576,
+            "core_sha256": "851f860b6ef4a2cddd943ed39baf71de18aa1e1c31d144d1569285f3f14083b6",
+            "implementation_sha256": "d9893c53210a4530a9610828b8793ce8aa29638a6f9d29c4e0ff4fd2c07e8437",
+            "machine_text_bytes": 3303,
+            "source_sha256": "5367e06983f9f958231cd568e14238e4704ef30f094c6114e04cc2c6a9e9760b",
+            "target": "x86_64-unknown-linux-gnu"
+          },
+          "newly_committed": 16,
+          "phase": "resume",
+          "predictions": {
+            "10": null,
+            "11": null,
+            "12": {
+              "authority": "DENY_ALL",
+              "epoch": 1,
+              "event": 4,
+              "generation": 2,
+              "prediction": [
+                5058042,
+                671964,
+                229520,
+                3349850,
+                2522352,
+                746618,
+                255020,
+                3722067
+              ],
+              "previous": 3,
+              "receipt": "bb19e7b6e9cc4473971cbc18179ab074ac6397e40dc2d51e46177c020d6b72ac"
+            },
+            "13": {
+              "authority": "DENY_ALL",
+              "epoch": 1,
+              "event": 4,
+              "generation": 2,
+              "prediction": [
+                5058042,
+                671964,
+                229520,
+                3349850,
+                2522352,
+                746618,
+                255020,
+                3722067
+              ],
+              "previous": 3,
+              "receipt": "2be7680e6ba1eae1222d5d7d7012579ee9ca55c14d4d27e70b16142e948603e4"
+            },
+            "14": null,
+            "15": null,
+            "16": {
+              "authority": "DENY_ALL",
+              "epoch": 2,
+              "event": 6,
+              "generation": 2,
+              "prediction": [
+                3958890,
+                -149806,
+                1695628,
+                3713132,
+                893977,
+                -166457,
+                1884029,
+                4125711
+              ],
+              "previous": 5,
+              "receipt": "339c42fd6ce5c6977b17ad30f9cdd545745de4e1c5095c5e4c93ae803b574827"
+            },
+            "17": null,
+            "18": {
+              "authority": "DENY_ALL",
+              "epoch": 2,
+              "event": 7,
+              "generation": 2,
+              "prediction": [
+                4672392,
+                267278,
+                660538,
+                4757406,
+                1951018,
+                296967,
+                733929,
+                5286018
+              ],
+              "previous": 6,
+              "receipt": "fb4bd1d688f18a23a0d063e1e3aec7cf90f2e6b717a1319168922f3f0535b6f4"
+            },
+            "19": null,
+            "20": null,
+            "21": null,
+            "22": null,
+            "23": null,
+            "8": null,
+            "9": {
+              "authority": "DENY_ALL",
+              "epoch": 1,
+              "event": 4,
+              "generation": 2,
+              "prediction": [
+                5058042,
+                671964,
+                229520,
+                3349850,
+                2522352,
+                746618,
+                255020,
+                3722067
+              ],
+              "previous": 3,
+              "receipt": "ab31e4979feaa158dfb58263c7332650e369b4accfde694e22bc87d0eaa11421"
+            }
+          },
+          "rejected_before_dispatch": [
+            "wrong catalog",
+            "old parent",
+            "old generation",
+            "old seq",
+            "switch again",
+            "pre-upgrade target",
+            "bad target type",
+            "future target",
+            "conflicting id",
+            "write after rollback",
+            "revoked origin",
+            "repeat tombstone",
+            "pre-reset target",
+            "old epoch",
+            "tombstone after reset",
+            "cross-slot late event"
+          ],
+          "replay_ns": 1583468,
+          "same_process_contention_rejected": true,
+          "subprocess_ns": 443945586,
+          "tip": "4e68881a2310a2834455502935411b576cc2eb33faea3f9bd51a9806ee6f2a27"
+        },
+        {
+          "cold_verified_revisions": 23,
+          "commit_and_check_ns": 2706,
+          "cross_process_contention_rejected": true,
+          "exit_code": 0,
+          "hia_calls": 0,
+          "hia_calls_per_commit": [],
+          "hia_ffi_ns": 0,
+          "idempotent_retries": 0,
+          "kernel": null,
+          "newly_committed": 0,
+          "phase": "cold",
+          "predictions": {},
+          "rejected_before_dispatch": [],
+          "replay_ns": 17567834,
+          "same_process_contention_rejected": true,
+          "subprocess_ns": 227009149,
+          "tip": "4e68881a2310a2834455502935411b576cc2eb33faea3f9bd51a9806ee6f2a27"
+        }
+      ],
+      "recurrence": {
+        "artifact_bytes": 13720,
+        "artifact_sha256": "8faf81042255fbeee1230eb5a5c08f4372284891639accece8c3f9d9b9464363",
+        "calls": 36,
+        "core_sha256": "8d64f3e7a8e8be98abfd71e79a20fe9fd66507a5ff01246b1c22eed96f03d099",
+        "implementation_sha256": "d9893c53210a4530a9610828b8793ce8aa29638a6f9d29c4e0ff4fd2c07e8437",
+        "object_sha256": "b7b8464814b64a48618d6201b8177ba67196a81a9af17075ae164a0539528813",
+        "pairs": 6912,
+        "source_sha256": "3c31f98105b538d1b6f680d5f2fb0926b4abca0cb984250a503898bf736ff63f"
+      },
+      "slot_ffi_buffer_bytes": 11264,
+      "slot_hia_calls": 44,
+      "snapshots": [
+        {
+          "receipt": "5e626353107d41862ef32505e9eeb435a2e1e5206a14b54ed4680c6c00f3ee68",
+          "seq": 7,
+          "state": {
+            "blocked": [],
+            "epoch": 1,
+            "generation": 2,
+            "high": {
+              "MEM": 2,
+              "PRED": 2
+            },
+            "ids": {
+              "MEM": [
+                1,
+                2
+              ],
+              "PRED": [
+                1,
+                2
+              ]
+            },
+            "values": {
+              "MEM": [
+                [
+                  339464,
+                  -2022889,
+                  2587785,
+                  967501
+                ],
+                [
+                  1567282,
+                  -783539,
+                  1423578,
+                  2817027
+                ]
+              ],
+              "PRED": [
+                [
+                  8541362,
+                  7478311,
+                  9553113,
+                  8823980
+                ],
+                [
+                  9093881,
+                  8036018,
+                  9029218,
+                  9656265
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "receipt": "ab31e4979feaa158dfb58263c7332650e369b4accfde694e22bc87d0eaa11421",
+          "seq": 9,
+          "state": {
+            "blocked": [],
+            "epoch": 1,
+            "generation": 2,
+            "high": {
+              "MEM": 3,
+              "PRED": 3
+            },
+            "ids": {
+              "MEM": [
+                1,
+                2,
+                3
+              ],
+              "PRED": [
+                1,
+                2,
+                3
+              ]
+            },
+            "values": {
+              "MEM": [
+                [
+                  339464,
+                  -2022889,
+                  2587785,
+                  967501
+                ],
+                [
+                  2522352,
+                  746618,
+                  255020,
+                  3722067
+                ]
+              ],
+              "PRED": [
+                [
+                  8541362,
+                  7478311,
+                  9553113,
+                  8823980
+                ],
+                [
+                  10917629,
+                  8724590,
+                  8503368,
+                  10063533
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "receipt": "0442bf8637410c933b5bd20eeabbff2e6421ad426d47b916d75b3aab26f932fd",
+          "seq": 10,
+          "state": {
+            "blocked": [],
+            "epoch": 1,
+            "generation": 2,
+            "high": {
+              "MEM": 3,
+              "PRED": 3
+            },
+            "ids": {
+              "MEM": [
+                1,
+                2
+              ],
+              "PRED": [
+                1,
+                2
+              ]
+            },
+            "values": {
+              "MEM": [
+                [
+                  339464,
+                  -2022889,
+                  2587785,
+                  967501
+                ],
+                [
+                  1567282,
+                  -783539,
+                  1423578,
+                  2817027
+                ]
+              ],
+              "PRED": [
+                [
+                  8541362,
+                  7478311,
+                  9553113,
+                  8823980
+                ],
+                [
+                  9093881,
+                  8036018,
+                  9029218,
+                  9656265
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "receipt": "7a09e5df9f864cbce73297e49e0e8de9b71c3d6a88cbd309c5362c4b63c395e4",
+          "seq": 11,
+          "state": {
+            "blocked": [
+              "A"
+            ],
+            "epoch": 1,
+            "generation": 2,
+            "high": {
+              "MEM": 3,
+              "PRED": 3
+            },
+            "ids": {
+              "MEM": [
+                2
+              ],
+              "PRED": [
+                2
+              ]
+            },
+            "values": {
+              "MEM": [
+                [
+                  1567282,
+                  -783539,
+                  1423578,
+                  2817027
+                ],
+                [
+                  1567282,
+                  -783539,
+                  1423578,
+                  2817027
+                ]
+              ],
+              "PRED": [
+                [
+                  9093881,
+                  8036018,
+                  9029218,
+                  9656265
+                ],
+                [
+                  9093881,
+                  8036018,
+                  9029218,
+                  9656265
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "receipt": "bb19e7b6e9cc4473971cbc18179ab074ac6397e40dc2d51e46177c020d6b72ac",
+          "seq": 12,
+          "state": {
+            "blocked": [
+              "A"
+            ],
+            "epoch": 1,
+            "generation": 2,
+            "high": {
+              "MEM": 3,
+              "PRED": 3
+            },
+            "ids": {
+              "MEM": [
+                2,
+                3
+              ],
+              "PRED": [
+                2,
+                3
+              ]
+            },
+            "values": {
+              "MEM": [
+                [
+                  1567282,
+                  -783539,
+                  1423578,
+                  2817027
+                ],
+                [
+                  2522352,
+                  746618,
+                  255020,
+                  3722067
+                ]
+              ],
+              "PRED": [
+                [
+                  9093881,
+                  8036018,
+                  9029218,
+                  9656265
+                ],
+                [
+                  10917629,
+                  8724590,
+                  8503368,
+                  10063533
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "receipt": "74856786a8bfe5903fe7f3fb35653747805c9043cca3d431e8611afbea7d8040",
+          "seq": 14,
+          "state": {
+            "blocked": [
+              "A"
+            ],
+            "epoch": 2,
+            "generation": 2,
+            "high": {
+              "MEM": 3,
+              "PRED": 3
+            },
+            "ids": {
+              "MEM": [],
+              "PRED": []
+            },
+            "values": {
+              "MEM": null,
+              "PRED": null
+            }
+          }
+        },
+        {
+          "receipt": "fb4bd1d688f18a23a0d063e1e3aec7cf90f2e6b717a1319168922f3f0535b6f4",
+          "seq": 18,
+          "state": {
+            "blocked": [
+              "A"
+            ],
+            "epoch": 2,
+            "generation": 2,
+            "high": {
+              "MEM": 6,
+              "PRED": 6
+            },
+            "ids": {
+              "MEM": [
+                5,
+                6
+              ],
+              "PRED": [
+                5,
+                6
+              ]
+            },
+            "values": {
+              "MEM": [
+                [
+                  893977,
+                  -166457,
+                  1884029,
+                  4125711
+                ],
+                [
+                  1951018,
+                  296967,
+                  733929,
+                  5286018
+                ]
+              ],
+              "PRED": [
+                [
+                  10368053,
+                  8313705,
+                  9236422,
+                  10245174
+                ],
+                [
+                  10724804,
+                  8522247,
+                  8718877,
+                  10767311
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "receipt": "374f69ba4ef29e1886cad419cb745ea4d2ce2e3eb6e8e2c3aadb11d7b788e2b0",
+          "seq": 20,
+          "state": {
+            "blocked": [
+              "A",
+              "E"
+            ],
+            "epoch": 2,
+            "generation": 2,
+            "high": {
+              "MEM": 6,
+              "PRED": 6
+            },
+            "ids": {
+              "MEM": [
+                5
+              ],
+              "PRED": [
+                5
+              ]
+            },
+            "values": {
+              "MEM": [
+                [
+                  893977,
+                  -166457,
+                  1884029,
+                  4125711
+                ],
+                [
+                  893977,
+                  -166457,
+                  1884029,
+                  4125711
+                ]
+              ],
+              "PRED": [
+                [
+                  10368053,
+                  8313705,
+                  9236422,
+                  10245174
+                ],
+                [
+                  10368053,
+                  8313705,
+                  9236422,
+                  10245174
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "receipt": "e0c81bda09a8acc41a9f01eb00a474622645e8d537a9409693e470be62f2d44e",
+          "seq": 22,
+          "state": {
+            "blocked": [
+              "A",
+              "E",
+              "D"
+            ],
+            "epoch": 2,
+            "generation": 2,
+            "high": {
+              "MEM": 6,
+              "PRED": 6
+            },
+            "ids": {
+              "MEM": [],
+              "PRED": []
+            },
+            "values": {
+              "MEM": null,
+              "PRED": null
+            }
+          }
+        }
+      ]
+    }
+  },
+  "slot": {
+    "calls_including_invalid": 81170,
+    "consecutive_holds": 65536,
+    "exhaustive_calls": 15625,
+    "exhaustive_sequences": 3125,
+    "hold_ffi_buffer_bytes": 16777216,
+    "hold_ffi_ns": 145755122,
+    "hold_final": [
+      [
+        -134217728,
+        -1,
+        0,
+        134217728
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "hold_initial": [
+      [
+        -134217728,
+        -1,
+        0,
+        134217728
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "hold_wall_ns": 1107867355,
+    "kernel": {
+      "artifact_bytes": 13720,
+      "artifact_sha256": "1f999b33e6699866141f474d5853e5e134b951038f98b4df119fefe9179bf4e3",
+      "compile_load_ns": 79667138,
+      "core_sha256": "851f860b6ef4a2cddd943ed39baf71de18aa1e1c31d144d1569285f3f14083b6",
+      "implementation_sha256": "d9893c53210a4530a9610828b8793ce8aa29638a6f9d29c4e0ff4fd2c07e8437",
+      "machine_text_bytes": 3303,
+      "source_sha256": "5367e06983f9f958231cd568e14238e4704ef30f094c6114e04cc2c6a9e9760b",
+      "target": "x86_64-unknown-linux-gnu"
+    },
+    "malformed_host_rejections": 6,
+    "malformed_native_rejections": [
+      "tag",
+      "bit",
+      "first",
+      "latest",
+      "value",
+      "short input",
+      "short output"
+    ],
+    "max_abs_drift_q24": 0
+  }
+}
