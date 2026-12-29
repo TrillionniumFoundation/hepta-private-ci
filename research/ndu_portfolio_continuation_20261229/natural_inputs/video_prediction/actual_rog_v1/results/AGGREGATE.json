@@ -1,0 +1,3641 @@
+{
+  "baselines": {
+    "test": {
+      "last_observed_frame": {
+        "frames": 136,
+        "mae": 0.036017341769187555,
+        "mse": 0.0031474688191347367,
+        "per_capture": {
+          "camel": {
+            "mse": 0.0027357964529661936,
+            "windows": 17
+          },
+          "goat": {
+            "mse": 0.0035591411853032793,
+            "windows": 17
+          }
+        },
+        "per_horizon": [
+          {
+            "horizon": 1,
+            "mse": 0.0007765248921386231,
+            "psnr_from_mse_db": 31.098446180485265
+          },
+          {
+            "horizon": 2,
+            "mse": 0.00225157128220604,
+            "psnr_from_mse_db": 26.475142992101773
+          },
+          {
+            "horizon": 3,
+            "mse": 0.003892111552163539,
+            "psnr_from_mse_db": 24.098147208716206
+          },
+          {
+            "horizon": 4,
+            "mse": 0.0056696675500307455,
+            "psnr_from_mse_db": 22.464424059078137
+          }
+        ],
+        "per_window_p90_mse": 0.00479150990565382,
+        "pixels": 417792,
+        "predicted_temporal_mean_absolute_delta": 0.0,
+        "psnr_from_global_mse_db": 25.020385636012918,
+        "target_temporal_mean_absolute_delta": 0.017537726346168722,
+        "temporal_delta_mse": 0.0007189960102448618,
+        "windows": 34
+      },
+      "training_mean_future_frames": {
+        "frames": 136,
+        "mae": 0.1700067026737694,
+        "mse": 0.04488698614443156,
+        "per_capture": {
+          "camel": {
+            "mse": 0.06557126951548647,
+            "windows": 17
+          },
+          "goat": {
+            "mse": 0.024202702773376633,
+            "windows": 17
+          }
+        },
+        "per_horizon": [
+          {
+            "horizon": 1,
+            "mse": 0.04505235577684875,
+            "psnr_from_mse_db": 13.462824949371559
+          },
+          {
+            "horizon": 2,
+            "mse": 0.044929164893826534,
+            "psnr_from_mse_db": 13.47471653638747
+          },
+          {
+            "horizon": 3,
+            "mse": 0.04482481962473415,
+            "psnr_from_mse_db": 13.484814493651157
+          },
+          {
+            "horizon": 4,
+            "mse": 0.0447416042823168,
+            "psnr_from_mse_db": 13.492884476317395
+          }
+        ],
+        "per_window_p90_mse": 0.06737890418228235,
+        "pixels": 417792,
+        "predicted_temporal_mean_absolute_delta": 0.003772437480317118,
+        "psnr_from_global_mse_db": 13.478795535376104,
+        "target_temporal_mean_absolute_delta": 0.017537726346168722,
+        "temporal_delta_mse": 0.0007413325726394334,
+        "windows": 34
+      }
+    },
+    "validation": {
+      "last_observed_frame": {
+        "frames": 136,
+        "mae": 0.00814015177798847,
+        "mse": 0.0003829452809911789,
+        "per_capture": {
+          "boat": {
+            "mse": 0.00017400476315678542,
+            "windows": 17
+          },
+          "hockey": {
+            "mse": 0.0005918857988255723,
+            "windows": 17
+          }
+        },
+        "per_horizon": [
+          {
+            "horizon": 1,
+            "mse": 0.00011730956721372428,
+            "psnr_from_mse_db": 39.306665674352594
+          },
+          {
+            "horizon": 2,
+            "mse": 0.0002854060416792781,
+            "psnr_from_mse_db": 35.445368376677635
+          },
+          {
+            "horizon": 3,
+            "mse": 0.00046583530826417515,
+            "psnr_from_mse_db": 33.31767596945283
+          },
+          {
+            "horizon": 4,
+            "mse": 0.0006632302068075378,
+            "psnr_from_mse_db": 31.78335702073162
+          }
+        ],
+        "per_window_p90_mse": 0.0007127951895979878,
+        "pixels": 417792,
+        "predicted_temporal_mean_absolute_delta": 0.0,
+        "psnr_from_global_mse_db": 34.16863277888648,
+        "target_temporal_mean_absolute_delta": 0.0036236314409756696,
+        "temporal_delta_mse": 5.881593595124498e-05,
+        "windows": 34
+      },
+      "training_mean_future_frames": {
+        "frames": 136,
+        "mae": 0.1520473237899831,
+        "mse": 0.037471810373842035,
+        "per_capture": {
+          "boat": {
+            "mse": 0.04690526088982038,
+            "windows": 17
+          },
+          "hockey": {
+            "mse": 0.0280383598578637,
+            "windows": 17
+          }
+        },
+        "per_horizon": [
+          {
+            "horizon": 1,
+            "mse": 0.03727921081240066,
+            "psnr_from_mse_db": 14.285332900800572
+          },
+          {
+            "horizon": 2,
+            "mse": 0.03742968374409013,
+            "psnr_from_mse_db": 14.267838423693284
+          },
+          {
+            "horizon": 3,
+            "mse": 0.037538012122063626,
+            "psnr_from_mse_db": 14.255287297774679
+          },
+          {
+            "horizon": 4,
+            "mse": 0.03764033481681373,
+            "psnr_from_mse_db": 14.243465221085446
+          }
+        ],
+        "per_window_p90_mse": 0.04718864724998015,
+        "pixels": 417792,
+        "predicted_temporal_mean_absolute_delta": 0.003772437480317118,
+        "psnr_from_global_mse_db": 14.262953243501093,
+        "target_temporal_mean_absolute_delta": 0.0036236314409756696,
+        "temporal_delta_mse": 8.092634606668577e-05,
+        "windows": 34
+      }
+    }
+  },
+  "completed": true,
+  "configuration": {
+    "batch": 8,
+    "eval_every": 50,
+    "lr": 0.001,
+    "seed": 2973,
+    "steps": 100,
+    "threads": 2
+  },
+  "elapsed_seconds": 82.05508248700062,
+  "environment": {
+    "device": "cpu",
+    "python": "3.12.3",
+    "threads": 2,
+    "torch": "2.9.1+cpu"
+  },
+  "limitations": [
+    "Eight captures and overlapping windows; not independent window-level generalization evidence.",
+    "Four consecutive future RGB frames only; no audio, physical FPS or segmentation task claim.",
+    "All generation is free-running from initial actual states; no future targets fed to the model.",
+    "Single-seed functional pilot; no shared multimodal backbone or NDU allocation policy."
+  ],
+  "runs": [
+    {
+      "checkpoint": {
+        "bytes": 885941,
+        "file": "hcsn_state.pt",
+        "sha256": "c62940a7f8b6cbb384ab1e00d11ccf30da4d400d93522e87f81b0aa5d187b619"
+      },
+      "config": {
+        "bytes": 1671,
+        "file": "hcsn_state.config.json",
+        "sha256": "428316e44f2ee414e4a6476d28fb630d287878aa341a5afbaf08c011b463205c"
+      },
+      "elapsed_seconds": 79.05208982300246,
+      "first_update_gradient": {
+        "inactive_with_gradient": [],
+        "missing_or_nonfinite_active": [],
+        "passed": true,
+        "squared_l2_by_group": {
+          "input_encoder": 2.0943988099776424e-05,
+          "output_decoder": 4.7899771490431784e-05,
+          "recurrent_or_mlp_body": 1.3737531400442471e-05
+        }
+      },
+      "intervention_effects": {
+        "swap_matches_donor_max_abs_error": 1.1920928955078125e-07,
+        "swap_rule": "cyclic shift one over all 34 initial test-window states, then free-running rollout",
+        "swapped_output_max_abs_change": 0.010673940181732178,
+        "zero_output_max_abs_change": 0.2632144093513489
+      },
+      "kind": "hcsn_state",
+      "parameters": {
+        "active_parameters": 217376,
+        "allocated_parameters": 219488,
+        "cost_scope": "Context encoding and all four free-running frame heads, including three HCSN predicted-frame advances; excludes scans, nonlinearities, backward and overhead",
+        "dense_forward_macs_per_context_and_four_outputs": 3342336,
+        "inactive_terminal_gate_out_macs": 458752,
+        "tensors": [
+          {
+            "name": "stem.input_projection.weight",
+            "parameters": 3072,
+            "trainable": true
+          },
+          {
+            "name": "stem.input_projection.bias",
+            "parameters": 32,
+            "trainable": true
+          },
+          {
+            "name": "stem.blocks.0.drive.weight",
+            "parameters": 1024,
+            "trainable": true
+          },
+          {
+            "name": "stem.blocks.0.drive.bias",
+            "parameters": 32,
+            "trainable": true
+          },
+          {
+            "name": "stem.blocks.0.time.weight",
+            "parameters": 1024,
+            "trainable": true
+          },
+          {
+            "name": "stem.blocks.0.time.bias",
+            "parameters": 32,
+            "trainable": true
+          },
+          {
+            "name": "stem.blocks.0.gate.weight",
+            "parameters": 1024,
+            "trainable": true
+          },
+          {
+            "name": "stem.blocks.0.gate.bias",
+            "parameters": 32,
+            "trainable": true
+          },
+          {
+            "name": "stem.blocks.0.out.weight",
+            "parameters": 1024,
+            "trainable": true
+          },
+          {
+            "name": "stem.blocks.0.out.bias",
+            "parameters": 32,
+            "trainable": true
+          },
+          {
+            "name": "stem.blocks.1.drive.weight",
+            "parameters": 1024,
+            "trainable": true
+          },
+          {
+            "name": "stem.blocks.1.drive.bias",
+            "parameters": 32,
+            "trainable": true
+          },
+          {
+            "name": "stem.blocks.1.time.weight",
+            "parameters": 1024,
+            "trainable": true
+          },
+          {
+            "name": "stem.blocks.1.time.bias",
+            "parameters": 32,
+            "trainable": true
+          },
+          {
+            "name": "stem.blocks.1.gate.weight",
+            "parameters": 1024,
+            "trainable": false
+          },
+          {
+            "name": "stem.blocks.1.gate.bias",
+            "parameters": 32,
+            "trainable": false
+          },
+          {
+            "name": "stem.blocks.1.out.weight",
+            "parameters": 1024,
+            "trainable": false
+          },
+          {
+            "name": "stem.blocks.1.out.bias",
+            "parameters": 32,
+            "trainable": false
+          },
+          {
+            "name": "decoder.0.weight",
+            "parameters": 8192,
+            "trainable": true
+          },
+          {
+            "name": "decoder.0.bias",
+            "parameters": 64,
+            "trainable": true
+          },
+          {
+            "name": "decoder.2.weight",
+            "parameters": 196608,
+            "trainable": true
+          },
+          {
+            "name": "decoder.2.bias",
+            "parameters": 3072,
+            "trainable": true
+          }
+        ]
+      },
+      "private_test_outputs": {
+        "bytes": 8358589,
+        "file": "hcsn_state.test_outputs.pt",
+        "sha256": "1593a50f401d5eb6eec6395ba58cfc5fd8f0d621b23e12be5391d9197506ad25"
+      },
+      "reload_reference": {
+        "bytes": 920501,
+        "file": "hcsn_state.reload_reference.pt",
+        "sha256": "d89009ab06b824406d313d233c948a86f26ac97708acf2bcbbbbc0462734eeec"
+      },
+      "seed": 2973,
+      "selected_by": "minimum validation free-running RGB MSE; earlier step on ties",
+      "selected_parameter_changes": {
+        "active_squared_l2_by_group": {
+          "input_encoder": 0.0,
+          "output_decoder": 0.0,
+          "recurrent_or_mlp_body": 0.0
+        },
+        "all_active_groups_updated": false,
+        "inactive_squared_l2_by_tensor": {
+          "stem.blocks.1.gate.bias": 0.0,
+          "stem.blocks.1.gate.weight": 0.0,
+          "stem.blocks.1.out.bias": 0.0,
+          "stem.blocks.1.out.weight": 0.0
+        },
+        "inactive_unchanged": true
+      },
+      "selected_step": 0,
+      "test": {
+        "cyclic_swapped_initial_state": {
+          "frames": 136,
+          "mae": 0.1714370921255763,
+          "mse": 0.044803935723283596,
+          "per_capture": {
+            "camel": {
+              "mse": 0.07091581524547261,
+              "windows": 17
+            },
+            "goat": {
+              "mse": 0.018692056201094577,
+              "windows": 17
+            }
+          },
+          "per_horizon": [
+            {
+              "horizon": 1,
+              "mse": 0.04505395847697746,
+              "psnr_from_mse_db": 13.462670455465581
+            },
+            {
+              "horizon": 2,
+              "mse": 0.044834204532368443,
+              "psnr_from_mse_db": 13.483905312751197
+            },
+            {
+              "horizon": 3,
+              "mse": 0.04471226959406961,
+              "psnr_from_mse_db": 13.495732847916905
+            },
+            {
+              "horizon": 4,
+              "mse": 0.044615310289718865,
+              "psnr_from_mse_db": 13.505160822444065
+            }
+          ],
+          "per_window_p90_mse": 0.07289820163751805,
+          "pixels": 417792,
+          "predicted_temporal_mean_absolute_delta": 0.0010172255834476303,
+          "psnr_from_global_mse_db": 13.486838344878256,
+          "target_temporal_mean_absolute_delta": 0.017537726346168722,
+          "temporal_delta_mse": 0.0007237424063118422,
+          "windows": 34
+        },
+        "normal": {
+          "frames": 136,
+          "mae": 0.1714370118002169,
+          "mse": 0.044803937066985634,
+          "per_capture": {
+            "camel": {
+              "mse": 0.07091539164645842,
+              "windows": 17
+            },
+            "goat": {
+              "mse": 0.01869248248751285,
+              "windows": 17
+            }
+          },
+          "per_horizon": [
+            {
+              "horizon": 1,
+              "mse": 0.04505395486414638,
+              "psnr_from_mse_db": 13.46267080372192
+            },
+            {
+              "horizon": 2,
+              "mse": 0.044834213571506173,
+              "psnr_from_mse_db": 13.483904437159161
+            },
+            {
+              "horizon": 3,
+              "mse": 0.04471226954835723,
+              "psnr_from_mse_db": 13.495732852356992
+            },
+            {
+              "horizon": 4,
+              "mse": 0.04461531028393278,
+              "psnr_from_mse_db": 13.505160823007294
+            }
+          ],
+          "per_window_p90_mse": 0.07289936615478701,
+          "pixels": 417792,
+          "predicted_temporal_mean_absolute_delta": 0.0010172256440330553,
+          "psnr_from_global_mse_db": 13.486838214630241,
+          "target_temporal_mean_absolute_delta": 0.017537726346168722,
+          "temporal_delta_mse": 0.0007237512367223201,
+          "windows": 34
+        },
+        "zero_initial_state": {
+          "frames": 136,
+          "mae": 0.17331493121611286,
+          "mse": 0.045794333784099674,
+          "per_capture": {
+            "camel": {
+              "mse": 0.07203374911861833,
+              "windows": 17
+            },
+            "goat": {
+              "mse": 0.019554918449581026,
+              "windows": 17
+            }
+          },
+          "per_horizon": [
+            {
+              "horizon": 1,
+              "mse": 0.04905585332961993,
+              "psnr_from_mse_db": 13.09309165305659
+            },
+            {
+              "horizon": 2,
+              "mse": 0.04479463540643419,
+              "psnr_from_mse_db": 13.487739938787897
+            },
+            {
+              "horizon": 3,
+              "mse": 0.04471151580187028,
+              "psnr_from_mse_db": 13.495806065079705
+            },
+            {
+              "horizon": 4,
+              "mse": 0.0446153305984743,
+              "psnr_from_mse_db": 13.505158845549058
+            }
+          ],
+          "per_window_p90_mse": 0.0740371242107421,
+          "pixels": 417792,
+          "predicted_temporal_mean_absolute_delta": 0.02013165365183251,
+          "psnr_from_global_mse_db": 13.391882547151814,
+          "target_temporal_mean_absolute_delta": 0.017537726346168722,
+          "temporal_delta_mse": 0.002513708283295698,
+          "windows": 34
+        }
+      },
+      "test_and_output_seconds": 1.1586386159979156,
+      "train_and_validation_seconds": 76.87770801599981,
+      "train_rgb_target_values": 9830400,
+      "train_target_frames": 3200,
+      "train_window_presentations": 800,
+      "training_batch_index_sha256": "1dd1896cbd4175451017d09201eab0b0b89c2ef08196cd6045c118051c602ca7",
+      "validation_history": [
+        {
+          "step": 0,
+          "validation": {
+            "frames": 136,
+            "mae": 0.15004801878776294,
+            "mse": 0.03458074189020097,
+            "per_capture": {
+              "boat": {
+                "mse": 0.032277682242883465,
+                "windows": 17
+              },
+              "hockey": {
+                "mse": 0.036883801537518475,
+                "windows": 17
+              }
+            },
+            "per_horizon": [
+              {
+                "horizon": 1,
+                "mse": 0.03451236186747279,
+                "psnr_from_mse_db": 14.620253185725831
+              },
+              {
+                "horizon": 2,
+                "mse": 0.034584451733967125,
+                "psnr_from_mse_db": 14.611191047850703
+              },
+              {
+                "horizon": 3,
+                "mse": 0.03460429663661148,
+                "psnr_from_mse_db": 14.608699737586633
+              },
+              {
+                "horizon": 4,
+                "mse": 0.03462185732275248,
+                "psnr_from_mse_db": 14.606496376915308
+              }
+            ],
+            "per_window_p90_mse": 0.03701423134801332,
+            "pixels": 417792,
+            "predicted_temporal_mean_absolute_delta": 0.0008717626472098108,
+            "psnr_from_global_mse_db": 14.611656936715749,
+            "target_temporal_mean_absolute_delta": 0.0036236314409756696,
+            "temporal_delta_mse": 6.241912270831322e-05,
+            "windows": 34
+          }
+        },
+        {
+          "step": 50,
+          "validation": {
+            "frames": 136,
+            "mae": 0.15788496368510077,
+            "mse": 0.04014801861820656,
+            "per_capture": {
+              "boat": {
+                "mse": 0.04911117604420032,
+                "windows": 17
+              },
+              "hockey": {
+                "mse": 0.031184861192212806,
+                "windows": 17
+              }
+            },
+            "per_horizon": [
+              {
+                "horizon": 1,
+                "mse": 0.039476897393795396,
+                "psnr_from_mse_db": 14.036569871498838
+              },
+              {
+                "horizon": 2,
+                "mse": 0.0403201556135674,
+                "psnr_from_mse_db": 13.944778004220744
+              },
+              {
+                "horizon": 3,
+                "mse": 0.040389783075721775,
+                "psnr_from_mse_db": 13.937284793199849
+              },
+              {
+                "horizon": 4,
+                "mse": 0.040405238389741686,
+                "psnr_from_mse_db": 13.93562326565643
+              }
+            ],
+            "per_window_p90_mse": 0.049334990169112886,
+            "pixels": 417792,
+            "predicted_temporal_mean_absolute_delta": 0.0019594133658744728,
+            "psnr_from_global_mse_db": 13.963358831228552,
+            "target_temporal_mean_absolute_delta": 0.0036236314409756696,
+            "temporal_delta_mse": 7.358856264800605e-05,
+            "windows": 34
+          }
+        },
+        {
+          "step": 100,
+          "validation": {
+            "frames": 136,
+            "mae": 0.15252577633411116,
+            "mse": 0.039181264000294175,
+            "per_capture": {
+              "boat": {
+                "mse": 0.053772993650354935,
+                "windows": 17
+              },
+              "hockey": {
+                "mse": 0.02458953435023341,
+                "windows": 17
+              }
+            },
+            "per_horizon": [
+              {
+                "horizon": 1,
+                "mse": 0.038754002591779746,
+                "psnr_from_mse_db": 14.116834360285765
+              },
+              {
+                "horizon": 2,
+                "mse": 0.039256611597405455,
+                "psnr_from_mse_db": 14.060871888943392
+              },
+              {
+                "horizon": 3,
+                "mse": 0.03932786765267106,
+                "psnr_from_mse_db": 14.052996002920981
+              },
+              {
+                "horizon": 4,
+                "mse": 0.03938657415932042,
+                "psnr_from_mse_db": 14.046517924431186
+              }
+            ],
+            "per_window_p90_mse": 0.054363881093238996,
+            "pixels": 417792,
+            "predicted_temporal_mean_absolute_delta": 0.0023898740207835014,
+            "psnr_from_global_mse_db": 14.069215576343359,
+            "target_temporal_mean_absolute_delta": 0.0036236314409756696,
+            "temporal_delta_mse": 7.537693937806712e-05,
+            "windows": 34
+          }
+        }
+      ]
+    },
+    {
+      "checkpoint": {
+        "bytes": 876005,
+        "file": "mlp.pt",
+        "sha256": "fcc0e897272f264f0c418e8f0c44a22361577d71abc2aacbdfdf9c72d0aecb33"
+      },
+      "config": {
+        "bytes": 1162,
+        "file": "mlp.config.json",
+        "sha256": "2d6a0266bae4e471bc5495ef07fab98c35f4b015f67a40bdc34483495b9fe287"
+      },
+      "elapsed_seconds": 2.711442353996972,
+      "first_update_gradient": {
+        "inactive_with_gradient": [],
+        "missing_or_nonfinite_active": [],
+        "passed": true,
+        "squared_l2_by_group": {
+          "input_encoder": 0.0008379710206831393,
+          "output_decoder": 1.3756861812697279e-06,
+          "recurrent_or_mlp_body": 1.182397278746069e-05
+        }
+      },
+      "intervention_effects": {
+        "swap_matches_donor_max_abs_error": 5.960464477539063e-08,
+        "swap_rule": "cyclic shift one over all 34 initial test-window states, then free-running rollout",
+        "swapped_output_max_abs_change": 1.1920928955078125e-07,
+        "zero_output_max_abs_change": 0.21434146165847778
+      },
+      "kind": "mlp",
+      "parameters": {
+        "active_parameters": 218336,
+        "allocated_parameters": 218336,
+        "cost_scope": "Context encoding and all four free-running frame heads, including three HCSN predicted-frame advances; excludes scans, nonlinearities, backward and overhead",
+        "dense_forward_macs_per_context_and_four_outputs": 344848,
+        "inactive_terminal_gate_out_macs": 0,
+        "tensors": [
+          {
+            "name": "encoder.weight",
+            "parameters": 172032,
+            "trainable": true
+          },
+          {
+            "name": "encoder.bias",
+            "parameters": 14,
+            "trainable": true
+          },
+          {
+            "name": "body.weight",
+            "parameters": 196,
+            "trainable": true
+          },
+          {
+            "name": "body.bias",
+            "parameters": 14,
+            "trainable": true
+          },
+          {
+            "name": "decoder.weight",
+            "parameters": 43008,
+            "trainable": true
+          },
+          {
+            "name": "decoder.bias",
+            "parameters": 3072,
+            "trainable": true
+          }
+        ]
+      },
+      "private_test_outputs": {
+        "bytes": 8358455,
+        "file": "mlp.test_outputs.pt",
+        "sha256": "0b13150c117967d7e45af4dc7df84c21222d9535b6e78dc123aa9c101d069f61"
+      },
+      "reload_reference": {
+        "bytes": 395725,
+        "file": "mlp.reload_reference.pt",
+        "sha256": "03aae9851e493b6335807f25fbf45ff491d13b6f88a24999843012ce8d5ede72"
+      },
+      "seed": 2973,
+      "selected_by": "minimum validation free-running RGB MSE; earlier step on ties",
+      "selected_parameter_changes": {
+        "active_squared_l2_by_group": {
+          "input_encoder": 5.842297322681725,
+          "output_decoder": 43.526413483696196,
+          "recurrent_or_mlp_body": 0.13475790565544205
+        },
+        "all_active_groups_updated": true,
+        "inactive_squared_l2_by_tensor": {},
+        "inactive_unchanged": true
+      },
+      "selected_step": 50,
+      "test": {
+        "cyclic_swapped_initial_state": {
+          "frames": 136,
+          "mae": 0.170034379864631,
+          "mse": 0.04452796673269286,
+          "per_capture": {
+            "camel": {
+              "mse": 0.06962114924832674,
+              "windows": 17
+            },
+            "goat": {
+              "mse": 0.019434784217058982,
+              "windows": 17
+            }
+          },
+          "per_horizon": [
+            {
+              "horizon": 1,
+              "mse": 0.04572463220462005,
+              "psnr_from_mse_db": 13.398497791735007
+            },
+            {
+              "horizon": 2,
+              "mse": 0.04447010188566832,
+              "psnr_from_mse_db": 13.519318755357101
+            },
+            {
+              "horizon": 3,
+              "mse": 0.04401616917294538,
+              "psnr_from_mse_db": 13.563877577719246
+            },
+            {
+              "horizon": 4,
+              "mse": 0.043900963667537686,
+              "psnr_from_mse_db": 13.575259464799615
+            }
+          ],
+          "per_window_p90_mse": 0.07151337495629446,
+          "pixels": 417792,
+          "predicted_temporal_mean_absolute_delta": 0.013822282839576362,
+          "psnr_from_global_mse_db": 13.513671354758362,
+          "target_temporal_mean_absolute_delta": 0.017537726346168722,
+          "temporal_delta_mse": 0.0010962011268151857,
+          "windows": 34
+        },
+        "normal": {
+          "frames": 136,
+          "mae": 0.17003437985086373,
+          "mse": 0.04452796672883285,
+          "per_capture": {
+            "camel": {
+              "mse": 0.06962114924785477,
+              "windows": 17
+            },
+            "goat": {
+              "mse": 0.019434784209810926,
+              "windows": 17
+            }
+          },
+          "per_horizon": [
+            {
+              "horizon": 1,
+              "mse": 0.045724632204459256,
+              "psnr_from_mse_db": 13.398497791750279
+            },
+            {
+              "horizon": 2,
+              "mse": 0.0444701018782862,
+              "psnr_from_mse_db": 13.519318756078038
+            },
+            {
+              "horizon": 3,
+              "mse": 0.04401616916771781,
+              "psnr_from_mse_db": 13.563877578235033
+            },
+            {
+              "horizon": 4,
+              "mse": 0.04390096366486811,
+              "psnr_from_mse_db": 13.575259465063706
+            }
+          ],
+          "per_window_p90_mse": 0.07151337495629446,
+          "pixels": 417792,
+          "predicted_temporal_mean_absolute_delta": 0.013822282806002334,
+          "psnr_from_global_mse_db": 13.51367135513484,
+          "target_temporal_mean_absolute_delta": 0.017537726346168722,
+          "temporal_delta_mse": 0.0010962011249303308,
+          "windows": 34
+        },
+        "zero_initial_state": {
+          "frames": 136,
+          "mae": 0.16980947325626794,
+          "mse": 0.044174636834626975,
+          "per_capture": {
+            "camel": {
+              "mse": 0.0698025303241498,
+              "windows": 17
+            },
+            "goat": {
+              "mse": 0.01854674334510414,
+              "windows": 17
+            }
+          },
+          "per_horizon": [
+            {
+              "horizon": 1,
+              "mse": 0.04455285179538356,
+              "psnr_from_mse_db": 13.511244918659527
+            },
+            {
+              "horizon": 2,
+              "mse": 0.04421735844736122,
+              "psnr_from_mse_db": 13.544072058097996
+            },
+            {
+              "horizon": 3,
+              "mse": 0.04401724759710818,
+              "psnr_from_mse_db": 13.563771174110194
+            },
+            {
+              "horizon": 4,
+              "mse": 0.04391108949865494,
+              "psnr_from_mse_db": 13.57425787277669
+            }
+          ],
+          "per_window_p90_mse": 0.07171313456732362,
+          "pixels": 417792,
+          "predicted_temporal_mean_absolute_delta": 0.010907942020209518,
+          "psnr_from_global_mse_db": 13.548270121973351,
+          "target_temporal_mean_absolute_delta": 0.017537726346168722,
+          "temporal_delta_mse": 0.0009468735406322819,
+          "windows": 34
+        }
+      },
+      "test_and_output_seconds": 0.38150643100379966,
+      "train_and_validation_seconds": 2.262175385003502,
+      "train_rgb_target_values": 9830400,
+      "train_target_frames": 3200,
+      "train_window_presentations": 800,
+      "training_batch_index_sha256": "1dd1896cbd4175451017d09201eab0b0b89c2ef08196cd6045c118051c602ca7",
+      "validation_history": [
+        {
+          "step": 0,
+          "validation": {
+            "frames": 136,
+            "mae": 0.15180598435694817,
+            "mse": 0.03547965255770613,
+            "per_capture": {
+              "boat": {
+                "mse": 0.03315577538943264,
+                "windows": 17
+              },
+              "hockey": {
+                "mse": 0.03780352972597962,
+                "windows": 17
+              }
+            },
+            "per_horizon": [
+              {
+                "horizon": 1,
+                "mse": 0.03553189009328891,
+                "psnr_from_mse_db": 14.493816899141954
+              },
+              {
+                "horizon": 2,
+                "mse": 0.0356438698767412,
+                "psnr_from_mse_db": 14.480151504579581
+              },
+              {
+                "horizon": 3,
+                "mse": 0.035385712195653604,
+                "psnr_from_mse_db": 14.511720590800667
+              },
+              {
+                "horizon": 4,
+                "mse": 0.035357138065140806,
+                "psnr_from_mse_db": 14.515228956051999
+              }
+            ],
+            "per_window_p90_mse": 0.03789850607792689,
+            "pixels": 417792,
+            "predicted_temporal_mean_absolute_delta": 0.010527468596134652,
+            "psnr_from_global_mse_db": 14.50020641743632,
+            "target_temporal_mean_absolute_delta": 0.0036236314409756696,
+            "temporal_delta_mse": 0.000262595554327467,
+            "windows": 34
+          }
+        },
+        {
+          "step": 50,
+          "validation": {
+            "frames": 136,
+            "mae": 0.14987912750839938,
+            "mse": 0.03486988165520787,
+            "per_capture": {
+              "boat": {
+                "mse": 0.03532761665436136,
+                "windows": 17
+              },
+              "hockey": {
+                "mse": 0.034412146656054375,
+                "windows": 17
+              }
+            },
+            "per_horizon": [
+              {
+                "horizon": 1,
+                "mse": 0.03628880013949827,
+                "psnr_from_mse_db": 14.40227391165925
+              },
+              {
+                "horizon": 2,
+                "mse": 0.03468504711011339,
+                "psnr_from_mse_db": 14.598577112942346
+              },
+              {
+                "horizon": 3,
+                "mse": 0.03430864229176136,
+                "psnr_from_mse_db": 14.645964680954746
+              },
+              {
+                "horizon": 4,
+                "mse": 0.03419703707945847,
+                "psnr_from_mse_db": 14.660115207212009
+              }
+            ],
+            "per_window_p90_mse": 0.035545382449971304,
+            "pixels": 417792,
+            "predicted_temporal_mean_absolute_delta": 0.013822282806002334,
+            "psnr_from_global_mse_db": 14.575495265723287,
+            "target_temporal_mean_absolute_delta": 0.0036236314409756696,
+            "temporal_delta_mse": 0.0004406323733893162,
+            "windows": 34
+          }
+        },
+        {
+          "step": 100,
+          "validation": {
+            "frames": 136,
+            "mae": 0.14962399017315198,
+            "mse": 0.03608462299198775,
+            "per_capture": {
+              "boat": {
+                "mse": 0.0443875614044148,
+                "windows": 17
+              },
+              "hockey": {
+                "mse": 0.027781684579560716,
+                "windows": 17
+              }
+            },
+            "per_horizon": [
+              {
+                "horizon": 1,
+                "mse": 0.03759450315423076,
+                "psnr_from_mse_db": 14.248756503995123
+              },
+              {
+                "horizon": 2,
+                "mse": 0.03602692908890468,
+                "psnr_from_mse_db": 14.433727552680082
+              },
+              {
+                "horizon": 3,
+                "mse": 0.03552944623870499,
+                "psnr_from_mse_db": 14.494115613637227
+              },
+              {
+                "horizon": 4,
+                "mse": 0.03518761348611059,
+                "psnr_from_mse_db": 14.536101871278575
+              }
+            ],
+            "per_window_p90_mse": 0.044719158218187456,
+            "pixels": 417792,
+            "predicted_temporal_mean_absolute_delta": 0.009179515313245646,
+            "psnr_from_global_mse_db": 14.4267782780156,
+            "target_temporal_mean_absolute_delta": 0.0036236314409756696,
+            "temporal_delta_mse": 0.00024033448428563317,
+            "windows": 34
+          }
+        }
+      ]
+    }
+  ],
+  "schema": "hepta.real-video-state-training.v1",
+  "source": {
+    "annotations_or_audio_used": false,
+    "attribution_sha256": "c1df8fdd0bc5ffb453972e650990537c2bee240e120aab7ce7c4f70dda13f4fc",
+    "capture_disjoint": true,
+    "context_frames": 4,
+    "frame_index_order_not_archive_order": true,
+    "future_frames": 4,
+    "normalization": "float32(rgb8)/255",
+    "not_a_shared_four_modal_context": true,
+    "original_pixels_resized": true,
+    "physical_fps_assumed": false,
+    "pillow": "13.0.0",
+    "publisher_readme_sha256": "a99c97a7c801aae2722f18d503baaffaa073c4161138bccbc8d76429f9c0f0a7",
+    "raw_images_and_weights_private": true,
+    "resize": "decode complete JPEG, RGB conversion, bilinear resize to 32x32, no augmentation or orientation rewrite",
+    "schema": "hepta.davis-rgb-video-subset.v1",
+    "source_etag": "\"74b4f757-585a1da143ce4\"",
+    "source_fetch_receipt_sha256": "40c8f28432828556eea9e23a9959caea978266aaf9f0f1eb7f104b2761139403",
+    "source_license": "CC-BY-NC-4.0 according to publisher package Terms of Use; third-party exceptions excluded",
+    "source_object_bytes": 1958016855,
+    "source_plan_sha256": "53bfcd9fa15af2696905c6919f16558337929edc73250df78a078c813327892f",
+    "source_url": "https://cgl.ethz.ch/Downloads/Data/Davis/DAVIS-data.zip",
+    "splits": {
+      "test": {
+        "captures": [
+          "camel",
+          "goat"
+        ],
+        "files": {
+          "test.rgb8": {
+            "bytes": 147456,
+            "sha256": "2eb7c74a8297536b4b3977366614f6bc563260c2010af276e74b846b32a076ba"
+          }
+        },
+        "frames": 48,
+        "records": [
+          {
+            "capture": "camel",
+            "decoded_rgb8_sha256": "8c989afa3f4c4473471c3564b2f06d73935cf1f4dfff5bb98ab6835d1179dc5a",
+            "frame_index": 0,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 3781712378,
+            "source_jpeg_bytes": 154349,
+            "source_jpeg_sha256": "caf4f65c214e0b937e047c44af7f39d0aef2b970a3b48134db8920ad3b3e3ec5",
+            "source_member": "DAVIS/JPEGImages/480p/camel/00000.jpg"
+          },
+          {
+            "capture": "camel",
+            "decoded_rgb8_sha256": "287f711c2a3d5cf7ec07add0cf9d3b6b75186ba455ab1b0d5c2724e997a7b45f",
+            "frame_index": 1,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 16939051,
+            "source_jpeg_bytes": 152826,
+            "source_jpeg_sha256": "0c025065a88f9e6ea9314beca44bc2d6556aa40f7df24b2ba09d879a16168bb0",
+            "source_member": "DAVIS/JPEGImages/480p/camel/00001.jpg"
+          },
+          {
+            "capture": "camel",
+            "decoded_rgb8_sha256": "6c641c38e4610b27f05edb9bbf7a4d9a6038a0987993579377d936c475244d27",
+            "frame_index": 2,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 848507124,
+            "source_jpeg_bytes": 152918,
+            "source_jpeg_sha256": "c6e12ae31c4efdec0e70d595a4f6a37bf694bb497a3be017d41a221e2b9f8063",
+            "source_member": "DAVIS/JPEGImages/480p/camel/00002.jpg"
+          },
+          {
+            "capture": "camel",
+            "decoded_rgb8_sha256": "6e738399655db7df967a9d4de7c85b39988d221b547ee8df6caa53b7d73c981f",
+            "frame_index": 3,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 141225906,
+            "source_jpeg_bytes": 155397,
+            "source_jpeg_sha256": "2107b58fe244e664b5dc143a026b0bc153769ed1d2deb816a8d2091d481edd50",
+            "source_member": "DAVIS/JPEGImages/480p/camel/00003.jpg"
+          },
+          {
+            "capture": "camel",
+            "decoded_rgb8_sha256": "a674d20c8bfa59aae2442eb0ad0de7b34ff36d4ec6a6b7a0d664d2eb3f27aabf",
+            "frame_index": 4,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 3937747520,
+            "source_jpeg_bytes": 153418,
+            "source_jpeg_sha256": "13259aad1429e162c392bdbd586a001f5490e8bf4b37f583b186b6d0baff4e3a",
+            "source_member": "DAVIS/JPEGImages/480p/camel/00004.jpg"
+          },
+          {
+            "capture": "camel",
+            "decoded_rgb8_sha256": "ff69797e72c3c10a8f68997e995c742147743b17b9420d7135d9ee60196cdf9a",
+            "frame_index": 5,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 3387583987,
+            "source_jpeg_bytes": 154591,
+            "source_jpeg_sha256": "c78c85eb7ae880b641e1289d09e5414d51588f847c2b46be066dfe7af1df070a",
+            "source_member": "DAVIS/JPEGImages/480p/camel/00005.jpg"
+          },
+          {
+            "capture": "camel",
+            "decoded_rgb8_sha256": "3ca13a6d300a4b99778fa46d73d0d4df0a7d28bc89b8302f80c20aad734b520f",
+            "frame_index": 6,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 1235928131,
+            "source_jpeg_bytes": 156594,
+            "source_jpeg_sha256": "589a9e86e142cace1dd012fb5ad2b5bcd5afe88bb67248bb9861a79bf3906120",
+            "source_member": "DAVIS/JPEGImages/480p/camel/00006.jpg"
+          },
+          {
+            "capture": "camel",
+            "decoded_rgb8_sha256": "f5a1b93d258f15cbe7d12fbc734d83bc1e4e226057239f04347da075dcc348bd",
+            "frame_index": 7,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 2262595748,
+            "source_jpeg_bytes": 155869,
+            "source_jpeg_sha256": "c266d3ee708f43a880cd58247490c4c72414a2182beb03c6ddf143a1f8f6b08f",
+            "source_member": "DAVIS/JPEGImages/480p/camel/00007.jpg"
+          },
+          {
+            "capture": "camel",
+            "decoded_rgb8_sha256": "6e57f75c67f7a4527f5e3111605e2c080ec42785abe5a8b2e7c7d0aa70271817",
+            "frame_index": 8,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 206989743,
+            "source_jpeg_bytes": 156044,
+            "source_jpeg_sha256": "4bae269e30091f28040db48e3fb3cc2558095237783c75436818c57b6a289f93",
+            "source_member": "DAVIS/JPEGImages/480p/camel/00008.jpg"
+          },
+          {
+            "capture": "camel",
+            "decoded_rgb8_sha256": "a4c10599c63a354a37fb25548fd545b238c8a44250ba516c55e7f3fb64876087",
+            "frame_index": 9,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 877337960,
+            "source_jpeg_bytes": 158391,
+            "source_jpeg_sha256": "17016dfa73fffc48aaf1bd1b204c03cbc5c92cda0403aa050c661beab8b1bc34",
+            "source_member": "DAVIS/JPEGImages/480p/camel/00009.jpg"
+          },
+          {
+            "capture": "camel",
+            "decoded_rgb8_sha256": "0e7312a7f54cea60b94893501e4d085f1844ff4513c6be24817edb246d0a4983",
+            "frame_index": 10,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 2244812969,
+            "source_jpeg_bytes": 157517,
+            "source_jpeg_sha256": "c13ef596ebfede459221f2919d82f3271cc5bc38227cee62c86a689aa0c533db",
+            "source_member": "DAVIS/JPEGImages/480p/camel/00010.jpg"
+          },
+          {
+            "capture": "camel",
+            "decoded_rgb8_sha256": "973bb2372d21d183201fc0db8ca9f872b9ddf92ff507edccfbe9ab09344af3c7",
+            "frame_index": 11,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 200454924,
+            "source_jpeg_bytes": 158523,
+            "source_jpeg_sha256": "648c55fc40c82ffb60644493a34825307bd998c849242090230f38d7df6e530a",
+            "source_member": "DAVIS/JPEGImages/480p/camel/00011.jpg"
+          },
+          {
+            "capture": "camel",
+            "decoded_rgb8_sha256": "8b9d55a74bd2de805d21f8456b918d0874124ce9cb446cff4ac07714d3314dda",
+            "frame_index": 12,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 784022478,
+            "source_jpeg_bytes": 160696,
+            "source_jpeg_sha256": "f42b679d6a552833a1b529f87f42e25350036f55092319b41e8c439163170932",
+            "source_member": "DAVIS/JPEGImages/480p/camel/00012.jpg"
+          },
+          {
+            "capture": "camel",
+            "decoded_rgb8_sha256": "0302d822cfb25407c8656ffd5b79d4fdbae623a012c0b4f285a83b10c8b48c47",
+            "frame_index": 13,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 1258649610,
+            "source_jpeg_bytes": 159588,
+            "source_jpeg_sha256": "1ed355e4daa212043df0ce6bf8f8ad86533fec5827a2e50fcb7e2fec4583d422",
+            "source_member": "DAVIS/JPEGImages/480p/camel/00013.jpg"
+          },
+          {
+            "capture": "camel",
+            "decoded_rgb8_sha256": "02860b830f8d2129a875ddf6a61be33bb43d8e08989e09253912290e2a2c93f0",
+            "frame_index": 14,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 16137530,
+            "source_jpeg_bytes": 159870,
+            "source_jpeg_sha256": "234c4463cf71d101aa1c51ab925f66d45d27ab41b399a40670e2f39e8889e7dc",
+            "source_member": "DAVIS/JPEGImages/480p/camel/00014.jpg"
+          },
+          {
+            "capture": "camel",
+            "decoded_rgb8_sha256": "c8c02c203f9eaea155385f4c1f2e2ee33be7da07301af9ba350371ba5d2297c8",
+            "frame_index": 15,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 3732584644,
+            "source_jpeg_bytes": 161744,
+            "source_jpeg_sha256": "666ef6bc8a2dff103cff42c40c1754be88f232656ef1b7ef89ead832a956ceb5",
+            "source_member": "DAVIS/JPEGImages/480p/camel/00015.jpg"
+          },
+          {
+            "capture": "camel",
+            "decoded_rgb8_sha256": "0a2d90c15c30829affba9e9b57e2a8cca45f155bbb47834120ad99912747ee8c",
+            "frame_index": 16,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 2515589518,
+            "source_jpeg_bytes": 160641,
+            "source_jpeg_sha256": "bea86bbab1fbb14df80605595c3def1161ff217dfed3ee0933e55d1e0d58c500",
+            "source_member": "DAVIS/JPEGImages/480p/camel/00016.jpg"
+          },
+          {
+            "capture": "camel",
+            "decoded_rgb8_sha256": "9733b30206c884c608641b9daf7916263b8187173a5efa277210b4e125bb523b",
+            "frame_index": 17,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 1155634348,
+            "source_jpeg_bytes": 160137,
+            "source_jpeg_sha256": "4b0b29d4f648fe0ef297ec390f64ff2774845d6099ba9c2f30ffcb4a3ae56063",
+            "source_member": "DAVIS/JPEGImages/480p/camel/00017.jpg"
+          },
+          {
+            "capture": "camel",
+            "decoded_rgb8_sha256": "8361959cc79ce7700190d85e4a7f6b9662dc7e5306e48fd75693583e53e6f139",
+            "frame_index": 18,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 1796671277,
+            "source_jpeg_bytes": 161583,
+            "source_jpeg_sha256": "48a2f36a9650e1171058c66db60426203e62a9a65a7c6600dd9a4927e2229246",
+            "source_member": "DAVIS/JPEGImages/480p/camel/00018.jpg"
+          },
+          {
+            "capture": "camel",
+            "decoded_rgb8_sha256": "a6f41141c258c5ec1945665f5fae4a29bf3b364119c3c49169e351a04c55d365",
+            "frame_index": 19,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 2656965143,
+            "source_jpeg_bytes": 157118,
+            "source_jpeg_sha256": "e5c5ad4ef0d11f7d63c26f59a5d90db990fd7830a6853e1b9499262f3f749d47",
+            "source_member": "DAVIS/JPEGImages/480p/camel/00019.jpg"
+          },
+          {
+            "capture": "camel",
+            "decoded_rgb8_sha256": "afb3012693bea8d9de82634b685a71aaee9592e9f3d6d8d4599c22f10eec2ce0",
+            "frame_index": 20,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 2927070751,
+            "source_jpeg_bytes": 156311,
+            "source_jpeg_sha256": "f49092e42cece0c2b93b3b133783912f4675784d098feff7c200c038cfffe007",
+            "source_member": "DAVIS/JPEGImages/480p/camel/00020.jpg"
+          },
+          {
+            "capture": "camel",
+            "decoded_rgb8_sha256": "86eeeb01522dc841a3cd3c58a30edfd90e4b1f2effb3fbf8367748c2e9ea7450",
+            "frame_index": 21,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 488616082,
+            "source_jpeg_bytes": 157288,
+            "source_jpeg_sha256": "cfeaded034c12061195336f6a3ff5e341c33d7f32a2b116142073dba560ef6c1",
+            "source_member": "DAVIS/JPEGImages/480p/camel/00021.jpg"
+          },
+          {
+            "capture": "camel",
+            "decoded_rgb8_sha256": "c80f23160ec1282e048e99f257708c331773194eed9423a29cd52b9caf360c0a",
+            "frame_index": 22,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 1994913217,
+            "source_jpeg_bytes": 155099,
+            "source_jpeg_sha256": "33f8a56f13e2b14bda9cfd128bb2c5c82e64e6c04edb910373706f3442286405",
+            "source_member": "DAVIS/JPEGImages/480p/camel/00022.jpg"
+          },
+          {
+            "capture": "camel",
+            "decoded_rgb8_sha256": "645b01ce45e0cf67c1469a16e28d01604fe7d5a3faf8ed3620a1b48fe901303f",
+            "frame_index": 23,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 2781545126,
+            "source_jpeg_bytes": 154871,
+            "source_jpeg_sha256": "db896610704d96631352c1e91599810ad385bae686814aba425e3e2acb07235f",
+            "source_member": "DAVIS/JPEGImages/480p/camel/00023.jpg"
+          },
+          {
+            "capture": "goat",
+            "decoded_rgb8_sha256": "4f5c82618a4341b14e7f674e7eb81b9eb0631570e604a49cd79dfad8d2e14a56",
+            "frame_index": 0,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 2702384864,
+            "source_jpeg_bytes": 164241,
+            "source_jpeg_sha256": "b7ed4011423a63d0d6691ceb90e8e4146d35812fd19eb82385275757f8f443cf",
+            "source_member": "DAVIS/JPEGImages/480p/goat/00000.jpg"
+          },
+          {
+            "capture": "goat",
+            "decoded_rgb8_sha256": "81683a1ced8f0b1f69f181efc55621e263ab20fe099c288ee1c1823c611bf694",
+            "frame_index": 1,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 4056275679,
+            "source_jpeg_bytes": 164506,
+            "source_jpeg_sha256": "9a13cdcba174e9e5f97dfc096a11210205556101acb696ec4a4218a0c95c5370",
+            "source_member": "DAVIS/JPEGImages/480p/goat/00001.jpg"
+          },
+          {
+            "capture": "goat",
+            "decoded_rgb8_sha256": "858d5a03adb2aa5655eb9d8f29a41cf8b3a862b755455db357ffdd0b9d102996",
+            "frame_index": 2,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 3872377022,
+            "source_jpeg_bytes": 162542,
+            "source_jpeg_sha256": "44af2283b3a6d29edc7a2477ad09118182ba608543181e2caa74a17fb707e1b5",
+            "source_member": "DAVIS/JPEGImages/480p/goat/00002.jpg"
+          },
+          {
+            "capture": "goat",
+            "decoded_rgb8_sha256": "2043b721f6c4a1d9b16a45726d8db0a3bc74cd4e8e565a41b8b09fc05c402d45",
+            "frame_index": 3,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 899627432,
+            "source_jpeg_bytes": 161619,
+            "source_jpeg_sha256": "c78a40d1f53550f32d83b57a03a4a54a09b2f2da84269aed7bbc22ae8e466834",
+            "source_member": "DAVIS/JPEGImages/480p/goat/00003.jpg"
+          },
+          {
+            "capture": "goat",
+            "decoded_rgb8_sha256": "90507df6ac4d03904b98f59eaac5543580cee5b2d79ca136ce97f15f974e267a",
+            "frame_index": 4,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 3965333942,
+            "source_jpeg_bytes": 162119,
+            "source_jpeg_sha256": "161e9fba66e783389e1a262415b1ee62d80063e1f664ad3de0b78e6162b5c9d8",
+            "source_member": "DAVIS/JPEGImages/480p/goat/00004.jpg"
+          },
+          {
+            "capture": "goat",
+            "decoded_rgb8_sha256": "b36c30b22a1b331dfc239f08b180e6927d9898d787f32d538c8dfc0134fdc32c",
+            "frame_index": 5,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 2887180054,
+            "source_jpeg_bytes": 160545,
+            "source_jpeg_sha256": "5012014b0bb89ab678de0feee4a0fb8cb0f5361d27834b70369ce35c8dd492b4",
+            "source_member": "DAVIS/JPEGImages/480p/goat/00005.jpg"
+          },
+          {
+            "capture": "goat",
+            "decoded_rgb8_sha256": "17c57c2b4ee35093744d8866f9e6b4998fcfa79ce793a79a401419618bbdaa36",
+            "frame_index": 6,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 3930524311,
+            "source_jpeg_bytes": 160765,
+            "source_jpeg_sha256": "8127e6d7d37b65630341cf1fe78f1c971887ff05fc70974bcf9de638764a4e04",
+            "source_member": "DAVIS/JPEGImages/480p/goat/00006.jpg"
+          },
+          {
+            "capture": "goat",
+            "decoded_rgb8_sha256": "5dd1d4ce312018148b9b7f5fc19e948c577dc19d8be5ed35a90b3e73a435498c",
+            "frame_index": 7,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 2033641230,
+            "source_jpeg_bytes": 161222,
+            "source_jpeg_sha256": "d375bdf766408edf54e245219fa0d8d4759e24a082875d24f77213122b9c3ec5",
+            "source_member": "DAVIS/JPEGImages/480p/goat/00007.jpg"
+          },
+          {
+            "capture": "goat",
+            "decoded_rgb8_sha256": "24585abb97186db827ccc510cdfbd4f032edf5ac41b5816f9a1c3fed1bc4700a",
+            "frame_index": 8,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 2454436451,
+            "source_jpeg_bytes": 160237,
+            "source_jpeg_sha256": "ace261cf98825e2c3b7a05ad0d85fea6abfef57a3b958de290aa1aef92a75b9a",
+            "source_member": "DAVIS/JPEGImages/480p/goat/00008.jpg"
+          },
+          {
+            "capture": "goat",
+            "decoded_rgb8_sha256": "d46268c117cca31053597c4b4b3223a75be337d0b42d68bb937afea3d75f3681",
+            "frame_index": 9,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 1001902738,
+            "source_jpeg_bytes": 159716,
+            "source_jpeg_sha256": "1ba4e92f36d16eb7fd2abbffbcd07cb3a25def23e53f60eb3721d539c8177f36",
+            "source_member": "DAVIS/JPEGImages/480p/goat/00009.jpg"
+          },
+          {
+            "capture": "goat",
+            "decoded_rgb8_sha256": "e552dbb862fa4e551e31fd759ab4a33a669e43fefc9021d24cc6f1f73fa6621d",
+            "frame_index": 10,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 587322038,
+            "source_jpeg_bytes": 161768,
+            "source_jpeg_sha256": "b5ee572ece6d4f8b8d5a4a6c7e8333f89b7068a72c3b2760b6f62a228f2620e5",
+            "source_member": "DAVIS/JPEGImages/480p/goat/00010.jpg"
+          },
+          {
+            "capture": "goat",
+            "decoded_rgb8_sha256": "5381c009b3a7c67762837f5095911ba96065fa302d8f3c04f05fa12f719070fe",
+            "frame_index": 11,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 2539234555,
+            "source_jpeg_bytes": 160625,
+            "source_jpeg_sha256": "5475eb0bbac75441f216d7a0ea98cedc5aa68fc6489acca1082146b1daf9c6fb",
+            "source_member": "DAVIS/JPEGImages/480p/goat/00011.jpg"
+          },
+          {
+            "capture": "goat",
+            "decoded_rgb8_sha256": "578bb607a0df299d564e863dc441d41d1062be2ddcb9f9a98894e35a74d75b78",
+            "frame_index": 12,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 3426995553,
+            "source_jpeg_bytes": 159867,
+            "source_jpeg_sha256": "4c023f0d0ce57a24d56cd608f527068c50dcccc6c90667e7569534583194586f",
+            "source_member": "DAVIS/JPEGImages/480p/goat/00012.jpg"
+          },
+          {
+            "capture": "goat",
+            "decoded_rgb8_sha256": "edf55fc9d61a72567eb09ed472c92ecb0ba8bd8c896bc6af66da8dd64e0484ce",
+            "frame_index": 13,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 3749026387,
+            "source_jpeg_bytes": 160814,
+            "source_jpeg_sha256": "93db09121c3ef3b28a6cf1f4ea7b6ce5c31d6ebd7d650e038a798576e98dd863",
+            "source_member": "DAVIS/JPEGImages/480p/goat/00013.jpg"
+          },
+          {
+            "capture": "goat",
+            "decoded_rgb8_sha256": "a1b28f9636f2b5d2d333a6a3eaaa5918540538c661ae341d8b2b040b9c7908e4",
+            "frame_index": 14,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 2149158377,
+            "source_jpeg_bytes": 159776,
+            "source_jpeg_sha256": "df20acb086672b197b9a85fe91c09dbe16f16d16e1606bfd5bf9966186bb97ac",
+            "source_member": "DAVIS/JPEGImages/480p/goat/00014.jpg"
+          },
+          {
+            "capture": "goat",
+            "decoded_rgb8_sha256": "f873d8848c802f6b53fc37be638f9551988bac7fb91d93fb90c9e993d1a79e45",
+            "frame_index": 15,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 222962830,
+            "source_jpeg_bytes": 160231,
+            "source_jpeg_sha256": "0badeaad7503eb844b56e64fed07289ea1d7cb907cc05e955a667f8522d164b0",
+            "source_member": "DAVIS/JPEGImages/480p/goat/00015.jpg"
+          },
+          {
+            "capture": "goat",
+            "decoded_rgb8_sha256": "3ca57f98ff9ec9f09dfa0301f5c4c633dc7408dfa56e2476800fc3c1e50cb77a",
+            "frame_index": 16,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 1863625097,
+            "source_jpeg_bytes": 160817,
+            "source_jpeg_sha256": "f49a465ec907cc67fe75499e46ab409c9f309e524fe914b718ee01be210d27e9",
+            "source_member": "DAVIS/JPEGImages/480p/goat/00016.jpg"
+          },
+          {
+            "capture": "goat",
+            "decoded_rgb8_sha256": "77a48fce45c7a46bd64ffb88b49388d0e04ba88cdd0bbb40bdd62a972d64d60e",
+            "frame_index": 17,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 1294656972,
+            "source_jpeg_bytes": 159872,
+            "source_jpeg_sha256": "74a932dcaf906fed198bd8b865d18fca3fdc658337ef188ba5ab83725f12af7e",
+            "source_member": "DAVIS/JPEGImages/480p/goat/00017.jpg"
+          },
+          {
+            "capture": "goat",
+            "decoded_rgb8_sha256": "f4c0e269bcba0c60557b1a9b924dbe93f165998bf8a00d3b00ba18c490375137",
+            "frame_index": 18,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 3249502490,
+            "source_jpeg_bytes": 159030,
+            "source_jpeg_sha256": "4b781920dd32b300f83f97f4336b46c5081624201806d5b8bfeebfcd5a37e24a",
+            "source_member": "DAVIS/JPEGImages/480p/goat/00018.jpg"
+          },
+          {
+            "capture": "goat",
+            "decoded_rgb8_sha256": "e1149020e371795bb9427114ca819f553863aa41b45be73fc9797bffc5e27421",
+            "frame_index": 19,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 271501057,
+            "source_jpeg_bytes": 160616,
+            "source_jpeg_sha256": "43be94c4a9da74fc5162c4abeba5db0d5777cd86bfef542558cbe1bb7c9c70ce",
+            "source_member": "DAVIS/JPEGImages/480p/goat/00019.jpg"
+          },
+          {
+            "capture": "goat",
+            "decoded_rgb8_sha256": "21d4ceb33a0bde77ec1bf2956686e5e9452eaff22d534499cfb320f5000c5817",
+            "frame_index": 20,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 386708771,
+            "source_jpeg_bytes": 159309,
+            "source_jpeg_sha256": "ffcfd7b7cd7e177abd147c8be22c67d864e6b9384de42471b8c8457fee250fc7",
+            "source_member": "DAVIS/JPEGImages/480p/goat/00020.jpg"
+          },
+          {
+            "capture": "goat",
+            "decoded_rgb8_sha256": "e7568cc34920f57412f81370de18a296a376fbf76ec2df628b781649df640d14",
+            "frame_index": 21,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 2281802820,
+            "source_jpeg_bytes": 158821,
+            "source_jpeg_sha256": "c1ec82151ed3ce6fe19b13e464b79bb4774d24a1096840c061a78e8521d696ab",
+            "source_member": "DAVIS/JPEGImages/480p/goat/00021.jpg"
+          },
+          {
+            "capture": "goat",
+            "decoded_rgb8_sha256": "cb073ae193f269b5c86c498808ce89fcb9769a3da0d61dd2a3bb0a79eaa8f67c",
+            "frame_index": 22,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 243361627,
+            "source_jpeg_bytes": 159639,
+            "source_jpeg_sha256": "af7f9d0473eec401d21470dc23b9e4f6a146f995a968c97c20fa2ac19b791425",
+            "source_member": "DAVIS/JPEGImages/480p/goat/00022.jpg"
+          },
+          {
+            "capture": "goat",
+            "decoded_rgb8_sha256": "5aed3044b0008d917b881c264cd9d56db27761544e5b959710da90dbdfa11ec4",
+            "frame_index": 23,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 944906745,
+            "source_jpeg_bytes": 159303,
+            "source_jpeg_sha256": "7d27db7f5b13cf93935e4678c846869de2ae6404abd4eb2cc0694ee658afeef0",
+            "source_member": "DAVIS/JPEGImages/480p/goat/00023.jpg"
+          }
+        ],
+        "shape": [
+          2,
+          24,
+          32,
+          32,
+          3
+        ],
+        "windows": 34,
+        "windows_per_capture": 17
+      },
+      "train": {
+        "captures": [
+          "dance-jump",
+          "mallard-water",
+          "stroller",
+          "horsejump-low"
+        ],
+        "files": {
+          "train.rgb8": {
+            "bytes": 294912,
+            "sha256": "4164efc0e86b720b3bbc803137250e12d139eb3ddaff21b95edf5607ff5e6693"
+          }
+        },
+        "frames": 96,
+        "records": [
+          {
+            "capture": "dance-jump",
+            "decoded_rgb8_sha256": "631d1e1b4c3871625fec4b8ea7804f80499191ae31e6b92cb617dc1f43de44c2",
+            "frame_index": 0,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 2784412981,
+            "source_jpeg_bytes": 121387,
+            "source_jpeg_sha256": "c4a326f3c7b0d28a2710be927267781ea0f10a70b6e1eaefb0de98dd06a206d8",
+            "source_member": "DAVIS/JPEGImages/480p/dance-jump/00000.jpg"
+          },
+          {
+            "capture": "dance-jump",
+            "decoded_rgb8_sha256": "1781ad69ba5cc976b2b2fbf6883a82621b4de9d4760f9c0a41bf7ac59bdbab4f",
+            "frame_index": 1,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 3441017181,
+            "source_jpeg_bytes": 114096,
+            "source_jpeg_sha256": "912dc1ef731cedabe2ee402a3de1f592b49e0bac51cb59d6a25de49441974a54",
+            "source_member": "DAVIS/JPEGImages/480p/dance-jump/00001.jpg"
+          },
+          {
+            "capture": "dance-jump",
+            "decoded_rgb8_sha256": "e9a5ed44c8e0a320e575c234eb594f6e55a3f0390398dfa9c65658e689a74567",
+            "frame_index": 2,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 254176936,
+            "source_jpeg_bytes": 107458,
+            "source_jpeg_sha256": "3ae9093e6b0aefafc382ddd1588dc595e88e882ad10a1052c6bf95ef23d7fde2",
+            "source_member": "DAVIS/JPEGImages/480p/dance-jump/00002.jpg"
+          },
+          {
+            "capture": "dance-jump",
+            "decoded_rgb8_sha256": "af622033148319d6fb35087ed271a4cdd7fa045fe261286e6332ffd4797cbdd2",
+            "frame_index": 3,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 1951896428,
+            "source_jpeg_bytes": 109523,
+            "source_jpeg_sha256": "7061490f21762dacc9a2df7d9c8d61027bb13068533424039784c21a1e2d9100",
+            "source_member": "DAVIS/JPEGImages/480p/dance-jump/00003.jpg"
+          },
+          {
+            "capture": "dance-jump",
+            "decoded_rgb8_sha256": "973144828313f0d8a6a6331ab2345d75fded5ededf3c923c4836ad50bab4c391",
+            "frame_index": 4,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 2886875746,
+            "source_jpeg_bytes": 115272,
+            "source_jpeg_sha256": "32b6603965a18c7efe9faeb1774300c04c0c1350e86d1297c843295a2a0702aa",
+            "source_member": "DAVIS/JPEGImages/480p/dance-jump/00004.jpg"
+          },
+          {
+            "capture": "dance-jump",
+            "decoded_rgb8_sha256": "870e7d84a00acfe07c58c9ca34347294e66597e4bde4a92dbd3b75cdf9386464",
+            "frame_index": 5,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 754107203,
+            "source_jpeg_bytes": 121195,
+            "source_jpeg_sha256": "f1dbc12a7240883aca5b2dd030e1211ce8cfcdb982b116ab5344fee69d5f1462",
+            "source_member": "DAVIS/JPEGImages/480p/dance-jump/00005.jpg"
+          },
+          {
+            "capture": "dance-jump",
+            "decoded_rgb8_sha256": "430672253df0ae853e31426ec6f66ddbdff7dec7bbf07dfdcfc0d00d69d37463",
+            "frame_index": 6,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 2100369900,
+            "source_jpeg_bytes": 119888,
+            "source_jpeg_sha256": "faffea4c42d4c6571e7c1113aa1f202ee3b0e1dba5073bad28440c80eec4c886",
+            "source_member": "DAVIS/JPEGImages/480p/dance-jump/00006.jpg"
+          },
+          {
+            "capture": "dance-jump",
+            "decoded_rgb8_sha256": "fa24d7b2070639301e0d44300b2b9da07bb66fe30a9f168565f48e7f84de249f",
+            "frame_index": 7,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 380931299,
+            "source_jpeg_bytes": 115545,
+            "source_jpeg_sha256": "bc2b8a3873ccf7f563502ffdab838bb18be5ce0b399a1eac451b44ab2646c304",
+            "source_member": "DAVIS/JPEGImages/480p/dance-jump/00007.jpg"
+          },
+          {
+            "capture": "dance-jump",
+            "decoded_rgb8_sha256": "29d9b22177b383b5e4d58295b87b8f0961ae2fcb24eb42a66d330d8b0f1fa752",
+            "frame_index": 8,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 3882060169,
+            "source_jpeg_bytes": 123239,
+            "source_jpeg_sha256": "b391b75373978fc47776e648f0c98dfc8ca6154ebc9e13e5a6a6a8ea3f9d49f0",
+            "source_member": "DAVIS/JPEGImages/480p/dance-jump/00008.jpg"
+          },
+          {
+            "capture": "dance-jump",
+            "decoded_rgb8_sha256": "c660df9ee442b60414a4ff486fffa07ef3ab7a6be78eb4ea1e0dbc4a1aadf2c0",
+            "frame_index": 9,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 738273751,
+            "source_jpeg_bytes": 126029,
+            "source_jpeg_sha256": "194aba963c4a710afb5496fad490f1c74b170c38289bcb6eb6993345c8146566",
+            "source_member": "DAVIS/JPEGImages/480p/dance-jump/00009.jpg"
+          },
+          {
+            "capture": "dance-jump",
+            "decoded_rgb8_sha256": "47343e77b33585f9cdef4c487e2032c618fd4ffbd3f10fe1ff7edcac71995d3e",
+            "frame_index": 10,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 1076659405,
+            "source_jpeg_bytes": 123217,
+            "source_jpeg_sha256": "4837e50cc00df9254dd261fa54df54c377d49b7730c853851852955e67f16088",
+            "source_member": "DAVIS/JPEGImages/480p/dance-jump/00010.jpg"
+          },
+          {
+            "capture": "dance-jump",
+            "decoded_rgb8_sha256": "3bc7fbad2999a13993dec261101fb481a4635f6af12b20591c1b2d3bc8d7ec82",
+            "frame_index": 11,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 3156626242,
+            "source_jpeg_bytes": 122529,
+            "source_jpeg_sha256": "56d909c2143c61c661f1fac1f908873767c2b737b99e4f16c896375216082846",
+            "source_member": "DAVIS/JPEGImages/480p/dance-jump/00011.jpg"
+          },
+          {
+            "capture": "dance-jump",
+            "decoded_rgb8_sha256": "c061285fb02f551ce7edc15f9f19f25377cea6ae406b72172e4159af142e8be8",
+            "frame_index": 12,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 1032183657,
+            "source_jpeg_bytes": 124420,
+            "source_jpeg_sha256": "70e6e84fa207a6c4baf46b49b3d5519cedbdeee5e14e40c95e4d023cba6f2384",
+            "source_member": "DAVIS/JPEGImages/480p/dance-jump/00012.jpg"
+          },
+          {
+            "capture": "dance-jump",
+            "decoded_rgb8_sha256": "9ecc38e01bd469dc0a6fc9207786217ec2d521bd0d988c08cf8e30cab46477fe",
+            "frame_index": 13,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 15694545,
+            "source_jpeg_bytes": 122029,
+            "source_jpeg_sha256": "1cddd7ba3670205bdca0db969f985fa6b3a650f5a0fca10076676ad0d29ba6e2",
+            "source_member": "DAVIS/JPEGImages/480p/dance-jump/00013.jpg"
+          },
+          {
+            "capture": "dance-jump",
+            "decoded_rgb8_sha256": "3130b9ccd429a19af1e6787e10a2bb8c13335c46b479754535641a9e9cb57c92",
+            "frame_index": 14,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 2600169012,
+            "source_jpeg_bytes": 120386,
+            "source_jpeg_sha256": "a089dd35637c97159325a9c0d81b39245d349f1d9933b20cb8717d69cc1e83bc",
+            "source_member": "DAVIS/JPEGImages/480p/dance-jump/00014.jpg"
+          },
+          {
+            "capture": "dance-jump",
+            "decoded_rgb8_sha256": "fdd06e8ec60c9cbdb14cc37cc44acb9c6fa434081aef2dd280c3b023d202eb35",
+            "frame_index": 15,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 2043695754,
+            "source_jpeg_bytes": 122819,
+            "source_jpeg_sha256": "247eba80396f4d16ebd518d567568ebfb98c2f57d3dafa06346554fe8ebf0761",
+            "source_member": "DAVIS/JPEGImages/480p/dance-jump/00015.jpg"
+          },
+          {
+            "capture": "dance-jump",
+            "decoded_rgb8_sha256": "403f4c0b76a6cba8e8f99c91d9d9f2555011daaa9c3232f57847d9685456d1fd",
+            "frame_index": 16,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 483440005,
+            "source_jpeg_bytes": 132365,
+            "source_jpeg_sha256": "8334fb915e30cee98cf981ca772b686adf0ba7edd7ce4bb097521c57c80af583",
+            "source_member": "DAVIS/JPEGImages/480p/dance-jump/00016.jpg"
+          },
+          {
+            "capture": "dance-jump",
+            "decoded_rgb8_sha256": "6d0007ec2e06e7a03a5aa37ccf55a07f47e5794a431d94161f4fdff0436210ec",
+            "frame_index": 17,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 4208470876,
+            "source_jpeg_bytes": 138096,
+            "source_jpeg_sha256": "356ba67e8c317c212e5e90e7320cc903bf346650d6f576e0ecd08e93208c7733",
+            "source_member": "DAVIS/JPEGImages/480p/dance-jump/00017.jpg"
+          },
+          {
+            "capture": "dance-jump",
+            "decoded_rgb8_sha256": "b739a3dd0fdda64d0c3095d28e6971372aa57604e86da91235835887b93986cd",
+            "frame_index": 18,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 2913299486,
+            "source_jpeg_bytes": 136638,
+            "source_jpeg_sha256": "a08f9fb60d41334b79fe2f975765fe27a49156a2545edcc864f35ca06eb66006",
+            "source_member": "DAVIS/JPEGImages/480p/dance-jump/00018.jpg"
+          },
+          {
+            "capture": "dance-jump",
+            "decoded_rgb8_sha256": "8d181b8af5c6de57004529c8a49aebf0180eb966fe7b414cefee975cceef2ca5",
+            "frame_index": 19,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 701527506,
+            "source_jpeg_bytes": 134462,
+            "source_jpeg_sha256": "3666a486bc6341e4b90b7b9c664a0240c7bf9aa1325a6297e3f24620206e619e",
+            "source_member": "DAVIS/JPEGImages/480p/dance-jump/00019.jpg"
+          },
+          {
+            "capture": "dance-jump",
+            "decoded_rgb8_sha256": "f203376e1b168fa11cb675d490091ff6174c576bed401d28280cb933f6431df4",
+            "frame_index": 20,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 140615872,
+            "source_jpeg_bytes": 122528,
+            "source_jpeg_sha256": "be1fcd6f380dd1ad88c05335ebc632842cda41ad8730aed2eb36694ec6f373e6",
+            "source_member": "DAVIS/JPEGImages/480p/dance-jump/00020.jpg"
+          },
+          {
+            "capture": "dance-jump",
+            "decoded_rgb8_sha256": "74c3fe8203e5c82b704f44e8b3c7d19de73cec765cb90229337bde4223335523",
+            "frame_index": 21,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 353128475,
+            "source_jpeg_bytes": 118280,
+            "source_jpeg_sha256": "945e0df0215b4b2a600ed25f815f2634e93eb2167bf5b4af61a7eb2d6a1d0cdb",
+            "source_member": "DAVIS/JPEGImages/480p/dance-jump/00021.jpg"
+          },
+          {
+            "capture": "dance-jump",
+            "decoded_rgb8_sha256": "c430df25ac77ea514c8528f6401b0277dbf130e0311867fe630d500f60edaa71",
+            "frame_index": 22,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 1039840816,
+            "source_jpeg_bytes": 118872,
+            "source_jpeg_sha256": "cf2f2ac6fb47e99064e7b6b8ab690dabd78ac0e1d333d9b1f6f440a53ac4d054",
+            "source_member": "DAVIS/JPEGImages/480p/dance-jump/00022.jpg"
+          },
+          {
+            "capture": "dance-jump",
+            "decoded_rgb8_sha256": "704cdf7dda7267f34a041ed3d5a24a7858c8114c709f5180bb504d398a0fc039",
+            "frame_index": 23,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 3755789140,
+            "source_jpeg_bytes": 131150,
+            "source_jpeg_sha256": "4c5c212108ec364008414ba63bfd31c622a124bb6752bac551164ef3a6d9e749",
+            "source_member": "DAVIS/JPEGImages/480p/dance-jump/00023.jpg"
+          },
+          {
+            "capture": "mallard-water",
+            "decoded_rgb8_sha256": "ed5f0fba44bb109a4d368908dc7cf7f284c9c39bfca289f408407e7e00c7b2c6",
+            "frame_index": 0,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 3839713059,
+            "source_jpeg_bytes": 106731,
+            "source_jpeg_sha256": "7b54cefeff6e511e778795ca556e5d3df8c76666f868e0b28d4bbf26ecb8ce91",
+            "source_member": "DAVIS/JPEGImages/480p/mallard-water/00000.jpg"
+          },
+          {
+            "capture": "mallard-water",
+            "decoded_rgb8_sha256": "7e12c905702875eb96226dd0d828637ef672cc3fdff16f6c8b7a66e393143f85",
+            "frame_index": 1,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 2327422695,
+            "source_jpeg_bytes": 104802,
+            "source_jpeg_sha256": "7e2c168b92973163c64a6babf3d6dba327f83f3bb54efb3e493fd5f0d6fbd5d8",
+            "source_member": "DAVIS/JPEGImages/480p/mallard-water/00001.jpg"
+          },
+          {
+            "capture": "mallard-water",
+            "decoded_rgb8_sha256": "6bada37153bb1d9ad2ee018db6a14269983142fb5ecd3c2c9a0f2be73db46c0a",
+            "frame_index": 2,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 436848672,
+            "source_jpeg_bytes": 104335,
+            "source_jpeg_sha256": "7bd0027e3bc864bf8633a59e8a2207d1ddffe26f9f87b21bb599853daa4880f1",
+            "source_member": "DAVIS/JPEGImages/480p/mallard-water/00002.jpg"
+          },
+          {
+            "capture": "mallard-water",
+            "decoded_rgb8_sha256": "1fe0a99047ebc5d97e7107547f2207e1678e9320772efc97f160d835cf4a6f13",
+            "frame_index": 3,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 1811817153,
+            "source_jpeg_bytes": 107668,
+            "source_jpeg_sha256": "6977e06cb77801a81890381e0f109546e802ec9f274b83b10d0234c3621eba3c",
+            "source_member": "DAVIS/JPEGImages/480p/mallard-water/00003.jpg"
+          },
+          {
+            "capture": "mallard-water",
+            "decoded_rgb8_sha256": "04155b5566c376fc37f8ca7c082e776eff5b813bebac9c71d0574b69afed74ec",
+            "frame_index": 4,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 2317723320,
+            "source_jpeg_bytes": 105818,
+            "source_jpeg_sha256": "d1b085d765aabe31b63d15f2465711b3b72699e44ae5d16de48f31e072cf30f6",
+            "source_member": "DAVIS/JPEGImages/480p/mallard-water/00004.jpg"
+          },
+          {
+            "capture": "mallard-water",
+            "decoded_rgb8_sha256": "4da3ef3cd77555d9483ecb09e9d23f43956855aaa652101c57e30fcb9e96735a",
+            "frame_index": 5,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 1089406010,
+            "source_jpeg_bytes": 107630,
+            "source_jpeg_sha256": "8eaa93fba62722ac7b5c413602761e54fdaba618714dd74b6cc10f2ec4e3d1cc",
+            "source_member": "DAVIS/JPEGImages/480p/mallard-water/00005.jpg"
+          },
+          {
+            "capture": "mallard-water",
+            "decoded_rgb8_sha256": "834cc11130d59df181f9f110e98c25ecfbbc7f090aee5cc103a377e615fd3431",
+            "frame_index": 6,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 1777888110,
+            "source_jpeg_bytes": 109659,
+            "source_jpeg_sha256": "83d55070af369fdfb881b68ee0584749167ebb1143074d442b93c1db6c95f62b",
+            "source_member": "DAVIS/JPEGImages/480p/mallard-water/00006.jpg"
+          },
+          {
+            "capture": "mallard-water",
+            "decoded_rgb8_sha256": "1d1160f98a34378c34c58e5212210555101064f5ebde28f9c72c9cb62b9e5b89",
+            "frame_index": 7,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 3741415971,
+            "source_jpeg_bytes": 108080,
+            "source_jpeg_sha256": "0be99b0f12f18a5f109550ecf4a7dfd1a5bb8874ab3d1c18c3476558207370d3",
+            "source_member": "DAVIS/JPEGImages/480p/mallard-water/00007.jpg"
+          },
+          {
+            "capture": "mallard-water",
+            "decoded_rgb8_sha256": "b00bdd7080f3ea2849a1839f6d455a4dd8fb1df457c3934f0cdf7ff493100f0d",
+            "frame_index": 8,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 3255743596,
+            "source_jpeg_bytes": 107762,
+            "source_jpeg_sha256": "1bf57be9531a1f2853c4e6b44ba2c57a16b291b053ae90c90d08a9b766135e09",
+            "source_member": "DAVIS/JPEGImages/480p/mallard-water/00008.jpg"
+          },
+          {
+            "capture": "mallard-water",
+            "decoded_rgb8_sha256": "79fb914d63d4a1290605670dedc98715819c970a35e8e02762bbeb5720ac7cad",
+            "frame_index": 9,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 1865079925,
+            "source_jpeg_bytes": 110297,
+            "source_jpeg_sha256": "07e27c7764335f05998829d952e2d221f4638d3ef03e9a63a8485dd0bc08422f",
+            "source_member": "DAVIS/JPEGImages/480p/mallard-water/00009.jpg"
+          },
+          {
+            "capture": "mallard-water",
+            "decoded_rgb8_sha256": "dfcdb770ddad29498f759bca5dd75d8b559f78f65c9de4dbde0e8591c3f71c23",
+            "frame_index": 10,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 698137380,
+            "source_jpeg_bytes": 107131,
+            "source_jpeg_sha256": "b9ce7e67a3b9a80f58563ef70bb7c9a48b02190d056a7982737c06ed91748a78",
+            "source_member": "DAVIS/JPEGImages/480p/mallard-water/00010.jpg"
+          },
+          {
+            "capture": "mallard-water",
+            "decoded_rgb8_sha256": "6f80dad7e5167d67773c393d273251b3b1961796941abd512d02f11b470f0226",
+            "frame_index": 11,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 2046858816,
+            "source_jpeg_bytes": 109703,
+            "source_jpeg_sha256": "4d5c3c34ce00d90b4fdb137ba07e01fd4dfe221b41b9c063fca9304f90bc0717",
+            "source_member": "DAVIS/JPEGImages/480p/mallard-water/00011.jpg"
+          },
+          {
+            "capture": "mallard-water",
+            "decoded_rgb8_sha256": "18b7600c3accaf5525ec0acf08de7c220d68a52e75ffcd67186b4adec4f695c7",
+            "frame_index": 12,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 3428460156,
+            "source_jpeg_bytes": 115927,
+            "source_jpeg_sha256": "0319ead470c5e5d1040286da54bc3e9985ad8decb241da1a8f005e446ba09390",
+            "source_member": "DAVIS/JPEGImages/480p/mallard-water/00012.jpg"
+          },
+          {
+            "capture": "mallard-water",
+            "decoded_rgb8_sha256": "daa6f4c895df6b2a5ba7f160d8663423c056e699fdb34b0773018be37b8c42f5",
+            "frame_index": 13,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 937645684,
+            "source_jpeg_bytes": 114518,
+            "source_jpeg_sha256": "5bc41f8e3b63218f4a4e0a566e8dbc7750efe1ed9068b23a17154b7a7103e165",
+            "source_member": "DAVIS/JPEGImages/480p/mallard-water/00013.jpg"
+          },
+          {
+            "capture": "mallard-water",
+            "decoded_rgb8_sha256": "9a4d5ea3891b2dcca2a417f9fd50486e3cee563e3e11fcbb50081a08cd4e3c5e",
+            "frame_index": 14,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 3248839035,
+            "source_jpeg_bytes": 114278,
+            "source_jpeg_sha256": "aacaef28cc662ba7e263bd723874e8d6f549517f40a855030ba99fe00bb240e1",
+            "source_member": "DAVIS/JPEGImages/480p/mallard-water/00014.jpg"
+          },
+          {
+            "capture": "mallard-water",
+            "decoded_rgb8_sha256": "33fd327c715ecd65802e13785a8bc395a45fec9c64721ffce696d3ad6145586f",
+            "frame_index": 15,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 2587707549,
+            "source_jpeg_bytes": 117031,
+            "source_jpeg_sha256": "00a7ce5f883a6da74728963bed98e3ddc1539cb79352fa1060adb8932746c0be",
+            "source_member": "DAVIS/JPEGImages/480p/mallard-water/00015.jpg"
+          },
+          {
+            "capture": "mallard-water",
+            "decoded_rgb8_sha256": "f0f3a834196c271dd041db08cef4a29649f7e05ac22af712c89654f8c468d2d1",
+            "frame_index": 16,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 2398855317,
+            "source_jpeg_bytes": 117045,
+            "source_jpeg_sha256": "bfed702c60956a327b4b3affd0a273e0d4e8c6e0d5d97c458882eaa9de855c86",
+            "source_member": "DAVIS/JPEGImages/480p/mallard-water/00016.jpg"
+          },
+          {
+            "capture": "mallard-water",
+            "decoded_rgb8_sha256": "37ab116ce2366d057853df943ae7cd627d0c9910a3a40e11cd74fd3d622adcdc",
+            "frame_index": 17,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 4037148169,
+            "source_jpeg_bytes": 118732,
+            "source_jpeg_sha256": "a1ccc82e205272cfcf91eb62220615b39c6ad8e9873ff1fd7347363de95fb626",
+            "source_member": "DAVIS/JPEGImages/480p/mallard-water/00017.jpg"
+          },
+          {
+            "capture": "mallard-water",
+            "decoded_rgb8_sha256": "2713255b0185b7f2b1b0b6ee68c09222cd3af21b556569f3f7f7f53628a93f6e",
+            "frame_index": 18,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 827351022,
+            "source_jpeg_bytes": 120556,
+            "source_jpeg_sha256": "14d1d06142749afa2f497e465f60152d8b916dd2cdedacf56d5be503ffb2bf59",
+            "source_member": "DAVIS/JPEGImages/480p/mallard-water/00018.jpg"
+          },
+          {
+            "capture": "mallard-water",
+            "decoded_rgb8_sha256": "8cea6548b12445310e42cc8addc2f336d828b6b15d703d7d61070ccd4f87abd9",
+            "frame_index": 19,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 78279419,
+            "source_jpeg_bytes": 117634,
+            "source_jpeg_sha256": "339d62aaf5554d9e918aec0a7ed128564658ba36daf68414c27352c7619ea357",
+            "source_member": "DAVIS/JPEGImages/480p/mallard-water/00019.jpg"
+          },
+          {
+            "capture": "mallard-water",
+            "decoded_rgb8_sha256": "0b363bc95c623066a1037f61864881c3418bb4faeb7d05fac2a3774ed79e3fb0",
+            "frame_index": 20,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 3456674274,
+            "source_jpeg_bytes": 118189,
+            "source_jpeg_sha256": "6ec2e300608b4b3089e72f37600b86543cb557b8cc97710344f9a08622e99b41",
+            "source_member": "DAVIS/JPEGImages/480p/mallard-water/00020.jpg"
+          },
+          {
+            "capture": "mallard-water",
+            "decoded_rgb8_sha256": "e91a55a9f89f4c68f7b38abc44986c0bfdcaa588b1d3864be72ec595b031d92c",
+            "frame_index": 21,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 3478376629,
+            "source_jpeg_bytes": 121812,
+            "source_jpeg_sha256": "0bd57eddedce72e469e9c747d0906edb904b6de72dfbe1ccf65f50f30598c718",
+            "source_member": "DAVIS/JPEGImages/480p/mallard-water/00021.jpg"
+          },
+          {
+            "capture": "mallard-water",
+            "decoded_rgb8_sha256": "25960a29ad988094f9d565b3fa7d3c979687043361e7f5454a61b65754bbf0a5",
+            "frame_index": 22,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 163218614,
+            "source_jpeg_bytes": 120810,
+            "source_jpeg_sha256": "3806863d48c14451adb9bc78b542b17c2535f30260ab1b18fc655c5d08eff7af",
+            "source_member": "DAVIS/JPEGImages/480p/mallard-water/00022.jpg"
+          },
+          {
+            "capture": "mallard-water",
+            "decoded_rgb8_sha256": "78acc214547fb0467dbba18f79290c076f0a5845a8f0cf3282f46893d9021a63",
+            "frame_index": 23,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 2978803501,
+            "source_jpeg_bytes": 122497,
+            "source_jpeg_sha256": "a0dee79b5889ef3dd8b382a66ec8a85810847519f748788ffff0f8c4a845b160",
+            "source_member": "DAVIS/JPEGImages/480p/mallard-water/00023.jpg"
+          },
+          {
+            "capture": "stroller",
+            "decoded_rgb8_sha256": "083146e27164a5f12d58bca3e8de16b146bc06f35e7c8dc35cb84454ec190fa4",
+            "frame_index": 0,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 3418955753,
+            "source_jpeg_bytes": 103936,
+            "source_jpeg_sha256": "a71222d7ed77ce74e8acee7526c04e6acfbf96581fe82632a19e6a08280a77e6",
+            "source_member": "DAVIS/JPEGImages/480p/stroller/00000.jpg"
+          },
+          {
+            "capture": "stroller",
+            "decoded_rgb8_sha256": "8315c1c1ff63eaf15fb4e082eb8af1ea82f8c091b80ff9a357ed69158cd9466b",
+            "frame_index": 1,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 155079592,
+            "source_jpeg_bytes": 102596,
+            "source_jpeg_sha256": "294160846daa02217b917c9b8cc9f6dc6add1f066ffb9254e5e0fabdc2e7f292",
+            "source_member": "DAVIS/JPEGImages/480p/stroller/00001.jpg"
+          },
+          {
+            "capture": "stroller",
+            "decoded_rgb8_sha256": "31cd71ec3ac9af7372d65980c33c762122f3dd5f7a5a2043a56a09c2569da065",
+            "frame_index": 2,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 2350946058,
+            "source_jpeg_bytes": 93620,
+            "source_jpeg_sha256": "98948bb8a3da594d24a4737a3c777051939fe993d8e526cb5c87d690ed887d51",
+            "source_member": "DAVIS/JPEGImages/480p/stroller/00002.jpg"
+          },
+          {
+            "capture": "stroller",
+            "decoded_rgb8_sha256": "020d4b7c01cdd8524592ad6b8fdce51da65b42f9090d6bbb579dbce43e13ee5e",
+            "frame_index": 3,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 2758723761,
+            "source_jpeg_bytes": 90451,
+            "source_jpeg_sha256": "d013832a7d841157ea01df0cb4a97bcc2c012cfeccc2723b952aa71dc2954c0a",
+            "source_member": "DAVIS/JPEGImages/480p/stroller/00003.jpg"
+          },
+          {
+            "capture": "stroller",
+            "decoded_rgb8_sha256": "a4217c0f078ef762e1408368f5eb8052a4b9aa1eb62db6f650170a5fce2d043c",
+            "frame_index": 4,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 1622934946,
+            "source_jpeg_bytes": 82151,
+            "source_jpeg_sha256": "91861e7572b91b168c05c79b7b1c4834c2a4bf6afab1f268163f33da6070dbd7",
+            "source_member": "DAVIS/JPEGImages/480p/stroller/00004.jpg"
+          },
+          {
+            "capture": "stroller",
+            "decoded_rgb8_sha256": "dacf1733e2b9887ec4de944cc768578fb0243a13a3b12f178b241bf9f29812f2",
+            "frame_index": 5,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 2491156318,
+            "source_jpeg_bytes": 84855,
+            "source_jpeg_sha256": "16901d00a4df6ef0e37f5dc491ac231d10f13aa1297c6842a54070ccc694a514",
+            "source_member": "DAVIS/JPEGImages/480p/stroller/00005.jpg"
+          },
+          {
+            "capture": "stroller",
+            "decoded_rgb8_sha256": "e689153f0255ec89c50c99ffe1ab6eb78bba378a8803d1b9a323aef2232e9ae5",
+            "frame_index": 6,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 4066647263,
+            "source_jpeg_bytes": 106585,
+            "source_jpeg_sha256": "e982243f3b31f97410cbd02c3f11017c50359139cee8ed8c80ae69be3234dd29",
+            "source_member": "DAVIS/JPEGImages/480p/stroller/00006.jpg"
+          },
+          {
+            "capture": "stroller",
+            "decoded_rgb8_sha256": "d500a74881f69482e7729c2d27657eb8f1e8e121ba7007cf3c4be102391c90e2",
+            "frame_index": 7,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 3091337993,
+            "source_jpeg_bytes": 94891,
+            "source_jpeg_sha256": "3d8a7afff660b07ab7c38d86bfea42b8d559b1c2121298829274c4fbb47cfd56",
+            "source_member": "DAVIS/JPEGImages/480p/stroller/00007.jpg"
+          },
+          {
+            "capture": "stroller",
+            "decoded_rgb8_sha256": "39e3e5219dbea8496e3e0ca72ebb816a169e2f60128244c66bd57d455380ab54",
+            "frame_index": 8,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 954287949,
+            "source_jpeg_bytes": 105695,
+            "source_jpeg_sha256": "ad106c731b805a982590bfc5af9e53b3cee2987b8984ed424181ffd2782ed8dc",
+            "source_member": "DAVIS/JPEGImages/480p/stroller/00008.jpg"
+          },
+          {
+            "capture": "stroller",
+            "decoded_rgb8_sha256": "22569dc415609071c090c7752e4aeb23280353f923fab7aee176ec63e8ae1704",
+            "frame_index": 9,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 2584076394,
+            "source_jpeg_bytes": 103334,
+            "source_jpeg_sha256": "87a98871c33a023a2ec788e59b6c791970f85f6a9589bed36002f02899c8fd94",
+            "source_member": "DAVIS/JPEGImages/480p/stroller/00009.jpg"
+          },
+          {
+            "capture": "stroller",
+            "decoded_rgb8_sha256": "2916ae116f869e27c39ec0c9209e398b9d0ddaac8bdd3750eb8d6047c820bffe",
+            "frame_index": 10,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 997621278,
+            "source_jpeg_bytes": 111644,
+            "source_jpeg_sha256": "d5b4b16ceceec60b152143a95c25392ddf2631f3d95e6eed8c4b6581f971c74b",
+            "source_member": "DAVIS/JPEGImages/480p/stroller/00010.jpg"
+          },
+          {
+            "capture": "stroller",
+            "decoded_rgb8_sha256": "54cd12fa680624a07f8cf999eeac3a8f06aafd21e67f5136067a5b4dd380dfe1",
+            "frame_index": 11,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 190292863,
+            "source_jpeg_bytes": 97470,
+            "source_jpeg_sha256": "574a1b740a2ea59903bf67c9fa4170ad57b73054d2199c29f73bf72ded71613d",
+            "source_member": "DAVIS/JPEGImages/480p/stroller/00011.jpg"
+          },
+          {
+            "capture": "stroller",
+            "decoded_rgb8_sha256": "10c425dc67e54c1d501e6035c8e4e240be72a9701e7015d2d80b1e7f65cb4f4a",
+            "frame_index": 12,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 2513265246,
+            "source_jpeg_bytes": 93270,
+            "source_jpeg_sha256": "05c086bf23786f2b85473836ed3e671f9a585c3cc3112a3e7a173507085d3ff7",
+            "source_member": "DAVIS/JPEGImages/480p/stroller/00012.jpg"
+          },
+          {
+            "capture": "stroller",
+            "decoded_rgb8_sha256": "ac845016f192fd3b4ac9cdb9711f615dbaec64ee3d5a7482c8ca16ee4e0db2c2",
+            "frame_index": 13,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 401628441,
+            "source_jpeg_bytes": 88455,
+            "source_jpeg_sha256": "8021b53dc2d7db81992e87aa8f050bd2b2b345a244ac82fda2d3071cf73d5ffb",
+            "source_member": "DAVIS/JPEGImages/480p/stroller/00013.jpg"
+          },
+          {
+            "capture": "stroller",
+            "decoded_rgb8_sha256": "9b068914188010ca68520d926d0655a7e271c5988272f84d73249463f6b410ce",
+            "frame_index": 14,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 1021811521,
+            "source_jpeg_bytes": 94975,
+            "source_jpeg_sha256": "4a431951fd65ba15a02bd55ebc6741ad7d47b9ce3ae069575f469c291620fa66",
+            "source_member": "DAVIS/JPEGImages/480p/stroller/00014.jpg"
+          },
+          {
+            "capture": "stroller",
+            "decoded_rgb8_sha256": "eb4bdf2dc9907a41e0f7e35ea0af46d7d3dbdcc8af2c910ab0f2059189d5b297",
+            "frame_index": 15,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 1831166208,
+            "source_jpeg_bytes": 112056,
+            "source_jpeg_sha256": "70b6792d3f00bbe31780d3bb2b6e7e769516d10d1b2a3aba18c00a4e1af9626d",
+            "source_member": "DAVIS/JPEGImages/480p/stroller/00015.jpg"
+          },
+          {
+            "capture": "stroller",
+            "decoded_rgb8_sha256": "c000f6686594c9d89585e4c8aef6164b559e28ec6eade901c9b03a29f279c98f",
+            "frame_index": 16,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 1103796988,
+            "source_jpeg_bytes": 110470,
+            "source_jpeg_sha256": "5209c6da44fb3a1cad4cdc92602d974fca1f068227276b0e4966f63d7a290ac9",
+            "source_member": "DAVIS/JPEGImages/480p/stroller/00016.jpg"
+          },
+          {
+            "capture": "stroller",
+            "decoded_rgb8_sha256": "83061bc25b5f580d1188ee92283e56574d103d4bfefb68e54d73e5e8f42cbd6c",
+            "frame_index": 17,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 1966545618,
+            "source_jpeg_bytes": 96182,
+            "source_jpeg_sha256": "a7942cf64433c787adb4684fd49a96670e7d0a3bb6f662e7c7d5bd090abe5a9b",
+            "source_member": "DAVIS/JPEGImages/480p/stroller/00017.jpg"
+          },
+          {
+            "capture": "stroller",
+            "decoded_rgb8_sha256": "6e843c8ee145b068699065a6685bd2d1e5362e9b28e33b902d221aa8c6be10e1",
+            "frame_index": 18,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 4135189647,
+            "source_jpeg_bytes": 92332,
+            "source_jpeg_sha256": "03bc1bf69a6971d6ecef3fa40f0fd71077239a28f8dfa7a29f3008b7da5f830d",
+            "source_member": "DAVIS/JPEGImages/480p/stroller/00018.jpg"
+          },
+          {
+            "capture": "stroller",
+            "decoded_rgb8_sha256": "e8744444e37d9dd2b80b9c2854b9a1799fe93626b73818321a93f594a9bc4ded",
+            "frame_index": 19,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 2103398407,
+            "source_jpeg_bytes": 88085,
+            "source_jpeg_sha256": "251ea4f42a6b6d6a6e2251c4de93964e96684d2996598728f21a608124fe7987",
+            "source_member": "DAVIS/JPEGImages/480p/stroller/00019.jpg"
+          },
+          {
+            "capture": "stroller",
+            "decoded_rgb8_sha256": "6a6afb15229ac8d900efe6c060fa4972bf13d6e101f928b0aeff6420ebcf7e96",
+            "frame_index": 20,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 4116925762,
+            "source_jpeg_bytes": 85560,
+            "source_jpeg_sha256": "2dce85ea881e97f3f2e100c0da010a3f790f9709ba03643265be97e978e704d1",
+            "source_member": "DAVIS/JPEGImages/480p/stroller/00020.jpg"
+          },
+          {
+            "capture": "stroller",
+            "decoded_rgb8_sha256": "a2235e2e1548f335ae4276a7ba1131366344a82d61d43a1ba71dfb18c79590c9",
+            "frame_index": 21,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 15088448,
+            "source_jpeg_bytes": 98276,
+            "source_jpeg_sha256": "87b81f8e36d6f0d050d330a03448f4ae47ad9d45fc23585364544137a93548dd",
+            "source_member": "DAVIS/JPEGImages/480p/stroller/00021.jpg"
+          },
+          {
+            "capture": "stroller",
+            "decoded_rgb8_sha256": "c9415eca1fb867e0c286efc75e5431970349f131ffbc012f524ffbf513ed8311",
+            "frame_index": 22,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 1538015375,
+            "source_jpeg_bytes": 103399,
+            "source_jpeg_sha256": "ebdfa85407fc363dd37a070fb05e913e4af0fb0f85fa9ce27cb293044a2e5b7e",
+            "source_member": "DAVIS/JPEGImages/480p/stroller/00022.jpg"
+          },
+          {
+            "capture": "stroller",
+            "decoded_rgb8_sha256": "70d0f9846d853e8b475adad756e180df69dfd32deb13e5f07ef2cc5e2d927565",
+            "frame_index": 23,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 3331173190,
+            "source_jpeg_bytes": 104767,
+            "source_jpeg_sha256": "4220207177aa704c0a0e6c397426797a38ed342a00815fff50f910d2d2d0c072",
+            "source_member": "DAVIS/JPEGImages/480p/stroller/00023.jpg"
+          },
+          {
+            "capture": "horsejump-low",
+            "decoded_rgb8_sha256": "5c01558af37c85fd23401215a1fcefe763e321d76a2958f6015720943bd5d65d",
+            "frame_index": 0,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 2409333171,
+            "source_jpeg_bytes": 147178,
+            "source_jpeg_sha256": "0531cddc5105f438f6fce40fccb4f6c5d1a191ab50d623f15eae714d72fa838c",
+            "source_member": "DAVIS/JPEGImages/480p/horsejump-low/00000.jpg"
+          },
+          {
+            "capture": "horsejump-low",
+            "decoded_rgb8_sha256": "79c16b3b77cff570c0017a1da9173209ab38a689f354471447a015ee33d6ea52",
+            "frame_index": 1,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 273088809,
+            "source_jpeg_bytes": 152055,
+            "source_jpeg_sha256": "62093ad6503ddf8509cbc5f7cd6af32788d439cc09f768bdb4b9b4495d9a3209",
+            "source_member": "DAVIS/JPEGImages/480p/horsejump-low/00001.jpg"
+          },
+          {
+            "capture": "horsejump-low",
+            "decoded_rgb8_sha256": "6d76bd1c86a7c463e873fdf5cb054e527d4031fcf01c7a6615823226c2ec5072",
+            "frame_index": 2,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 2691501907,
+            "source_jpeg_bytes": 148213,
+            "source_jpeg_sha256": "8520c51eac77b8fcbb5c9420edc9038dbebcd5c5082d72eb6476559dcf202f92",
+            "source_member": "DAVIS/JPEGImages/480p/horsejump-low/00002.jpg"
+          },
+          {
+            "capture": "horsejump-low",
+            "decoded_rgb8_sha256": "01e690568add5df8abb1d885368618d8c97e573a7957ab88afd0f9d5d99cf488",
+            "frame_index": 3,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 392947983,
+            "source_jpeg_bytes": 145569,
+            "source_jpeg_sha256": "e9e699f9fff0770ad57fc77ea662da2acf0941653d542eadbaa55fc8513a2fcd",
+            "source_member": "DAVIS/JPEGImages/480p/horsejump-low/00003.jpg"
+          },
+          {
+            "capture": "horsejump-low",
+            "decoded_rgb8_sha256": "37d94987b4613c2c336a5a85fb6536510250b0cae7ce5718eefa4a058a4385b0",
+            "frame_index": 4,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 2816415707,
+            "source_jpeg_bytes": 147825,
+            "source_jpeg_sha256": "38dfada0ee572b11d069a1f96014323fbc6826ba22cde2344cd90efd041c8593",
+            "source_member": "DAVIS/JPEGImages/480p/horsejump-low/00004.jpg"
+          },
+          {
+            "capture": "horsejump-low",
+            "decoded_rgb8_sha256": "ce6e9ec73f183916dbf305f7f008e5bab82516e8e347ebb2c54573a404bd4664",
+            "frame_index": 5,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 1440702208,
+            "source_jpeg_bytes": 144321,
+            "source_jpeg_sha256": "9291b33cd8e9364b1fb7cb5fbeb1a9d998e4a99a39e87fc2b0fd4b4a48f5323f",
+            "source_member": "DAVIS/JPEGImages/480p/horsejump-low/00005.jpg"
+          },
+          {
+            "capture": "horsejump-low",
+            "decoded_rgb8_sha256": "91e73dac781adb4382714c70355933dd0de064202e2e26307e48a34f3a57f282",
+            "frame_index": 6,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 3481073788,
+            "source_jpeg_bytes": 143627,
+            "source_jpeg_sha256": "e95ae001cacacf8767ba6217eb2d42169d4be05003a03f9cd5adc6a99f1e542a",
+            "source_member": "DAVIS/JPEGImages/480p/horsejump-low/00006.jpg"
+          },
+          {
+            "capture": "horsejump-low",
+            "decoded_rgb8_sha256": "7a959550f1cc213d0a6aa50313e3de2e57134db77b9f90492743ff6f5ea4a0b6",
+            "frame_index": 7,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 2279655407,
+            "source_jpeg_bytes": 148473,
+            "source_jpeg_sha256": "86648da71a6d22f767dacb092b3c770c86668694af848df15e8f4f037ae9c510",
+            "source_member": "DAVIS/JPEGImages/480p/horsejump-low/00007.jpg"
+          },
+          {
+            "capture": "horsejump-low",
+            "decoded_rgb8_sha256": "ff6d17a3514b95a2cb1247393656aa24ee3e4c2799819cd44946494903acf2f2",
+            "frame_index": 8,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 881240131,
+            "source_jpeg_bytes": 143374,
+            "source_jpeg_sha256": "2cbd408527cce79f3ff06277a3cb26051867d3ca46ac22e47c5670bc8e4440aa",
+            "source_member": "DAVIS/JPEGImages/480p/horsejump-low/00008.jpg"
+          },
+          {
+            "capture": "horsejump-low",
+            "decoded_rgb8_sha256": "a8947046c7b14059315de8cef576e2b822b7379bb93074bc6869e314debfb570",
+            "frame_index": 9,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 1397263649,
+            "source_jpeg_bytes": 144537,
+            "source_jpeg_sha256": "c75669eb8f634179398d1129103a807da97cd7167dc4e5b20895e01256455311",
+            "source_member": "DAVIS/JPEGImages/480p/horsejump-low/00009.jpg"
+          },
+          {
+            "capture": "horsejump-low",
+            "decoded_rgb8_sha256": "6e952e1ba236fc37a4989981a6ddd4e969e176575873e4198b03aca0caa67784",
+            "frame_index": 10,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 2704383308,
+            "source_jpeg_bytes": 148258,
+            "source_jpeg_sha256": "07a5769cb930f3a7a811026e334fe7e740d320cbd478fcb715ff90a83dfd701f",
+            "source_member": "DAVIS/JPEGImages/480p/horsejump-low/00010.jpg"
+          },
+          {
+            "capture": "horsejump-low",
+            "decoded_rgb8_sha256": "e39206e2e18236dca2e357beb4ebc2e0bf2d911214240dc1f880d9ca49f8f5d4",
+            "frame_index": 11,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 2906983093,
+            "source_jpeg_bytes": 147459,
+            "source_jpeg_sha256": "9cb839b3a9259da62a5cf5f2278fc904cf8407e5802cec43aeab92289dd6580d",
+            "source_member": "DAVIS/JPEGImages/480p/horsejump-low/00011.jpg"
+          },
+          {
+            "capture": "horsejump-low",
+            "decoded_rgb8_sha256": "8c7c0b54e19db674c2cdf7e786825cdaf66450f7dd9d0d9757f82e14b36d6612",
+            "frame_index": 12,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 3148812298,
+            "source_jpeg_bytes": 151875,
+            "source_jpeg_sha256": "4b7c52051531d22ca6799fb3e3ae3ee608cfe3fd99270e4471e6c2fe9088cb7d",
+            "source_member": "DAVIS/JPEGImages/480p/horsejump-low/00012.jpg"
+          },
+          {
+            "capture": "horsejump-low",
+            "decoded_rgb8_sha256": "a9b9c93a6164aff0e8d881ca27e86f6804a069697b00f7815960b44774e8009f",
+            "frame_index": 13,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 1620476269,
+            "source_jpeg_bytes": 154822,
+            "source_jpeg_sha256": "a69907ff1b2a18718348423f3adb4a3af0bdcbada5a5ce15fc23a3a074672b08",
+            "source_member": "DAVIS/JPEGImages/480p/horsejump-low/00013.jpg"
+          },
+          {
+            "capture": "horsejump-low",
+            "decoded_rgb8_sha256": "796957173a3dbdbb93807091d3b37baecda3dc1ec3f6f1287f3c0e074cae5f6f",
+            "frame_index": 14,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 938778543,
+            "source_jpeg_bytes": 150158,
+            "source_jpeg_sha256": "5b5ac967f453840817b58af496bdd7f24620cd01fea4bda4c00396a5024d8a3c",
+            "source_member": "DAVIS/JPEGImages/480p/horsejump-low/00014.jpg"
+          },
+          {
+            "capture": "horsejump-low",
+            "decoded_rgb8_sha256": "eb97def994e7463c40b2098ae4b001e69896ae0c189cae46655bb508eabb2281",
+            "frame_index": 15,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 3138187367,
+            "source_jpeg_bytes": 154393,
+            "source_jpeg_sha256": "2c94bca67d69516e431a542756686c2b3072618c4a484075f5ca5bb62e4cde45",
+            "source_member": "DAVIS/JPEGImages/480p/horsejump-low/00015.jpg"
+          },
+          {
+            "capture": "horsejump-low",
+            "decoded_rgb8_sha256": "4b47bea646e29b2befaacb0e2ad181e93693d20a767117dbd9a9181e07926f5d",
+            "frame_index": 16,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 1713355745,
+            "source_jpeg_bytes": 155070,
+            "source_jpeg_sha256": "42954d430286cda10d8dbf33d8b74b7a10fcc26c333c9a9a7237a8e6e1e7f826",
+            "source_member": "DAVIS/JPEGImages/480p/horsejump-low/00016.jpg"
+          },
+          {
+            "capture": "horsejump-low",
+            "decoded_rgb8_sha256": "27d2a61b0230a99cab129691c044ebe74b2f0bfb6b886a72616bc1572be497c3",
+            "frame_index": 17,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 669329579,
+            "source_jpeg_bytes": 147682,
+            "source_jpeg_sha256": "76a718ffb10ad1c95cff8ae142502b6de15e6b07339372866e78d8db66b1cf42",
+            "source_member": "DAVIS/JPEGImages/480p/horsejump-low/00017.jpg"
+          },
+          {
+            "capture": "horsejump-low",
+            "decoded_rgb8_sha256": "f82dbe14b0007b1f5ddae38976b53aa87d1d937d2839512f7c955bd811af0191",
+            "frame_index": 18,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 2736246088,
+            "source_jpeg_bytes": 145447,
+            "source_jpeg_sha256": "1da744c12ecf9aa78efc289b53514f66cf86b8d2d5f7c34ee94256757c2e08c6",
+            "source_member": "DAVIS/JPEGImages/480p/horsejump-low/00018.jpg"
+          },
+          {
+            "capture": "horsejump-low",
+            "decoded_rgb8_sha256": "9edecc25f3ea249a4511e5c4de30e4d6271af10eabab680165fc0c40b1bdf5d6",
+            "frame_index": 19,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 624581885,
+            "source_jpeg_bytes": 150576,
+            "source_jpeg_sha256": "feb82336627c13b4cd6ff76150add22cd6138ae2c28610207c7fab136ec168b7",
+            "source_member": "DAVIS/JPEGImages/480p/horsejump-low/00019.jpg"
+          },
+          {
+            "capture": "horsejump-low",
+            "decoded_rgb8_sha256": "e0edf6ffdd88ee6dee1b42a20cca1c5b8aa077e3797012316f4999c81bcbae77",
+            "frame_index": 20,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 2209415451,
+            "source_jpeg_bytes": 147819,
+            "source_jpeg_sha256": "25926916ce4a846ba3273ee4bffb37f92fc25406d1426ec433b798b3e25cd54a",
+            "source_member": "DAVIS/JPEGImages/480p/horsejump-low/00020.jpg"
+          },
+          {
+            "capture": "horsejump-low",
+            "decoded_rgb8_sha256": "0cf22a1f978dbe4603a7310a43e270eea4fd29d4f6794b196e1bab8c3486784e",
+            "frame_index": 21,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 2300770154,
+            "source_jpeg_bytes": 147833,
+            "source_jpeg_sha256": "1e7c9101f5df318c986574ed49745a0320c362a57ced3e3bd6136cfbc7ef0f5e",
+            "source_member": "DAVIS/JPEGImages/480p/horsejump-low/00021.jpg"
+          },
+          {
+            "capture": "horsejump-low",
+            "decoded_rgb8_sha256": "00c7524f8b88794b3dbbcd7016c82bf62e7411139cf19b09c84081f6f4e21c32",
+            "frame_index": 22,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 4991741,
+            "source_jpeg_bytes": 152418,
+            "source_jpeg_sha256": "a31d3d19ed4da7a12c03123db21912c01d8909d21284ed14ede69b3ce65efa72",
+            "source_member": "DAVIS/JPEGImages/480p/horsejump-low/00022.jpg"
+          },
+          {
+            "capture": "horsejump-low",
+            "decoded_rgb8_sha256": "c2272ae38384baa8c3e88bfdd368451b5fef625444332b2bd703577b8eb83362",
+            "frame_index": 23,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 285142061,
+            "source_jpeg_bytes": 148320,
+            "source_jpeg_sha256": "92f96375c807212a2db17140a3780e127f5586c135a141ec8a68c98cd99635bb",
+            "source_member": "DAVIS/JPEGImages/480p/horsejump-low/00023.jpg"
+          }
+        ],
+        "shape": [
+          4,
+          24,
+          32,
+          32,
+          3
+        ],
+        "windows": 68,
+        "windows_per_capture": 17
+      },
+      "validation": {
+        "captures": [
+          "boat",
+          "hockey"
+        ],
+        "files": {
+          "validation.rgb8": {
+            "bytes": 147456,
+            "sha256": "3c69211be8355f415b20543781cf7dd9256fad67975b558be7941535ade67e50"
+          }
+        },
+        "frames": 48,
+        "records": [
+          {
+            "capture": "boat",
+            "decoded_rgb8_sha256": "eb0085a1ab150777724b60fcd464ee26a6d4802d3495d49beb2c2c4a256b5657",
+            "frame_index": 0,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 1804494517,
+            "source_jpeg_bytes": 107925,
+            "source_jpeg_sha256": "04d9ff813a7600e772a3d26780a08ccdcf4ee069d589de2de4462584502cd4ff",
+            "source_member": "DAVIS/JPEGImages/480p/boat/00000.jpg"
+          },
+          {
+            "capture": "boat",
+            "decoded_rgb8_sha256": "fb42c84b14488c36c2ea1a396026b857d067b46726de65391ff81a7700770876",
+            "frame_index": 1,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 1917683483,
+            "source_jpeg_bytes": 110718,
+            "source_jpeg_sha256": "32f7c7fe1c834ef9d17b201ff0bc95e66747395ef899ec6a768a34fed03f48e5",
+            "source_member": "DAVIS/JPEGImages/480p/boat/00001.jpg"
+          },
+          {
+            "capture": "boat",
+            "decoded_rgb8_sha256": "13899f1ea99ca2feec9b3682f18b673106d0f454f05b5cd5508dfeec711f3eed",
+            "frame_index": 2,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 1446023805,
+            "source_jpeg_bytes": 107975,
+            "source_jpeg_sha256": "53bf878ccafb13755d13f7e83ec8b9b42047007b048cc539a8a43c32e7140516",
+            "source_member": "DAVIS/JPEGImages/480p/boat/00002.jpg"
+          },
+          {
+            "capture": "boat",
+            "decoded_rgb8_sha256": "cd1d70ccd641bbe03c1405d3481ccc6377bd8574073eb27433cac40bf104cb01",
+            "frame_index": 3,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 1159787232,
+            "source_jpeg_bytes": 108041,
+            "source_jpeg_sha256": "09cc35f2f24ba6a359a55abd436e909f0e0604baac98b0a5147d7e016125422f",
+            "source_member": "DAVIS/JPEGImages/480p/boat/00003.jpg"
+          },
+          {
+            "capture": "boat",
+            "decoded_rgb8_sha256": "1fa735d1de55ee5ba21cdc33c894a8bad2f67ec6e28db16f7578cc22e9d623b0",
+            "frame_index": 4,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 2941329653,
+            "source_jpeg_bytes": 110545,
+            "source_jpeg_sha256": "b35308026ad8f72fef05fa6eeb29d9781935ec73e8298eac73e124ae88fdd841",
+            "source_member": "DAVIS/JPEGImages/480p/boat/00004.jpg"
+          },
+          {
+            "capture": "boat",
+            "decoded_rgb8_sha256": "f2939cee92cefb9f89ee6d52d4719f67322a8e9e123205a3d1b30df1db0b355d",
+            "frame_index": 5,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 3762412564,
+            "source_jpeg_bytes": 108541,
+            "source_jpeg_sha256": "9804af8fe20aab161608bd09c547b19e316489ff913cc0b8a9150cf518c81d64",
+            "source_member": "DAVIS/JPEGImages/480p/boat/00005.jpg"
+          },
+          {
+            "capture": "boat",
+            "decoded_rgb8_sha256": "09c525e0f63edb5e1102a96406698e1d8bb6424a2f036b90a52fca81171f6b82",
+            "frame_index": 6,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 3123386487,
+            "source_jpeg_bytes": 109188,
+            "source_jpeg_sha256": "db8224f7b893e7ac88030639855807bc4d615f2ecf042b0f5faa4af6c405131a",
+            "source_member": "DAVIS/JPEGImages/480p/boat/00006.jpg"
+          },
+          {
+            "capture": "boat",
+            "decoded_rgb8_sha256": "25ba3cfce1102baa87935d614e83c6a70cf33a4787534102e9d0caf04adb143a",
+            "frame_index": 7,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 2822748656,
+            "source_jpeg_bytes": 110476,
+            "source_jpeg_sha256": "da05a3b021056fbe7bdf380973d639fbffbc1a13e41d557df5ada6b8ee5ff5b0",
+            "source_member": "DAVIS/JPEGImages/480p/boat/00007.jpg"
+          },
+          {
+            "capture": "boat",
+            "decoded_rgb8_sha256": "0a8b81e7812e7e916cb75d47028c7370a804558871446befc0254c828b85faee",
+            "frame_index": 8,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 2523786874,
+            "source_jpeg_bytes": 107141,
+            "source_jpeg_sha256": "d2a6a43cf91ca7fccb297a31787f81ed2828a8df6e4d307a99f9add5146d490e",
+            "source_member": "DAVIS/JPEGImages/480p/boat/00008.jpg"
+          },
+          {
+            "capture": "boat",
+            "decoded_rgb8_sha256": "a60f1c2ca4c28d5917b8628fcb491337eb26d79652b7c0a63ef03e273e215ff7",
+            "frame_index": 9,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 2713717105,
+            "source_jpeg_bytes": 106529,
+            "source_jpeg_sha256": "eaad62739be4059bf44536ed760fdef3766ed547de8c4563ef09ef2995ad9430",
+            "source_member": "DAVIS/JPEGImages/480p/boat/00009.jpg"
+          },
+          {
+            "capture": "boat",
+            "decoded_rgb8_sha256": "3cee83c9fa90d31e393dc392822abd170302ece9db6a2b6b681fd45c32a1c808",
+            "frame_index": 10,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 3178931345,
+            "source_jpeg_bytes": 108911,
+            "source_jpeg_sha256": "3d2c95cbe127b184e092809f8714ae7fb35e1e4b7bbcfb87da3e73bbb714b2dc",
+            "source_member": "DAVIS/JPEGImages/480p/boat/00010.jpg"
+          },
+          {
+            "capture": "boat",
+            "decoded_rgb8_sha256": "83519e2044b5d4f0e9e8a8d2cbd16fda3515095d756b7286dc5b1bd1572aa9e6",
+            "frame_index": 11,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 3146118980,
+            "source_jpeg_bytes": 106542,
+            "source_jpeg_sha256": "6ec5852d4921322868ca938b54bfd5d55422e9e3a1427647ad53f0568b36ea57",
+            "source_member": "DAVIS/JPEGImages/480p/boat/00011.jpg"
+          },
+          {
+            "capture": "boat",
+            "decoded_rgb8_sha256": "163986fb4a47ce044a0c64f13c9c914d09be997fd2999ed13d709b7a3299d787",
+            "frame_index": 12,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 499190606,
+            "source_jpeg_bytes": 106306,
+            "source_jpeg_sha256": "dc020a9d2caa036acf1c6556d2c96be1b4d90512acfc25f4381ae0cb50172b61",
+            "source_member": "DAVIS/JPEGImages/480p/boat/00012.jpg"
+          },
+          {
+            "capture": "boat",
+            "decoded_rgb8_sha256": "898f83f193dbff22317fa354f7ef6c58b8e8dd1947c33bcff703b7b899e8bb9e",
+            "frame_index": 13,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 3981855299,
+            "source_jpeg_bytes": 109298,
+            "source_jpeg_sha256": "31580670d105f6b4d7cae7aa00972743eb85e3ce6b5321c7e4165737086bc021",
+            "source_member": "DAVIS/JPEGImages/480p/boat/00013.jpg"
+          },
+          {
+            "capture": "boat",
+            "decoded_rgb8_sha256": "54cc199f8a7514dbd85396e2785699bcb57e462eba51f4315670c9e0b803b4f4",
+            "frame_index": 14,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 3005282426,
+            "source_jpeg_bytes": 106719,
+            "source_jpeg_sha256": "54845515b61f2cbc681bcb4202d6e19638a044a57c372ab45b47d79b5495b0b5",
+            "source_member": "DAVIS/JPEGImages/480p/boat/00014.jpg"
+          },
+          {
+            "capture": "boat",
+            "decoded_rgb8_sha256": "f8f1ce24213351eba58b59c6f5d282dad813a4e9740cdff1dc5c16e0eac6886c",
+            "frame_index": 15,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 3466373730,
+            "source_jpeg_bytes": 106609,
+            "source_jpeg_sha256": "f37b46acb6f8800e237657b9e130b16d899d2b24a08005657a1d0c1198a3e443",
+            "source_member": "DAVIS/JPEGImages/480p/boat/00015.jpg"
+          },
+          {
+            "capture": "boat",
+            "decoded_rgb8_sha256": "638daef723cd44542eb443b63aa5c55848edfd2dc7ac18b1ccfbcfc897fb280c",
+            "frame_index": 16,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 228380822,
+            "source_jpeg_bytes": 109241,
+            "source_jpeg_sha256": "ba85d6818b3abf430d94603948ad619808fdce656e89bb1e7b861498ee4b8ba1",
+            "source_member": "DAVIS/JPEGImages/480p/boat/00016.jpg"
+          },
+          {
+            "capture": "boat",
+            "decoded_rgb8_sha256": "b76ca563be258865148a27b8890007cbb2cd9032898356372f21a6fa20ba7a24",
+            "frame_index": 17,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 1023761386,
+            "source_jpeg_bytes": 106710,
+            "source_jpeg_sha256": "b91e9d907adf5073bc925ad10eba709b48b89187b0738419217739ed8935b652",
+            "source_member": "DAVIS/JPEGImages/480p/boat/00017.jpg"
+          },
+          {
+            "capture": "boat",
+            "decoded_rgb8_sha256": "c2c754a59f41b291a8d7ad4404c6f0bf71322f51779cdf6fd75e0fc8f08bca79",
+            "frame_index": 18,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 2418174834,
+            "source_jpeg_bytes": 106334,
+            "source_jpeg_sha256": "2125afee11fa803114689d5e0d7a705834b6ddafb31ae103a69e909fb30979e0",
+            "source_member": "DAVIS/JPEGImages/480p/boat/00018.jpg"
+          },
+          {
+            "capture": "boat",
+            "decoded_rgb8_sha256": "a586c011710c61c5652971e3243019577977496053cf4f94ed4261f91a75c5ee",
+            "frame_index": 19,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 1152172895,
+            "source_jpeg_bytes": 109384,
+            "source_jpeg_sha256": "9193b4dac673d8cec969c4ce5e4c24665a36306eb8f11d33c8124743b08516c4",
+            "source_member": "DAVIS/JPEGImages/480p/boat/00019.jpg"
+          },
+          {
+            "capture": "boat",
+            "decoded_rgb8_sha256": "e7e71ab62910634ca820f6eac5be5806ff5c8ea3293d336ed649428dd27eaea3",
+            "frame_index": 20,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 718772042,
+            "source_jpeg_bytes": 107909,
+            "source_jpeg_sha256": "d945a819bceddb2b6d2b630f82359e4399d55a3045d999834ce4bf18f1965e8a",
+            "source_member": "DAVIS/JPEGImages/480p/boat/00020.jpg"
+          },
+          {
+            "capture": "boat",
+            "decoded_rgb8_sha256": "227944305e7404bf72598834986bb2a254ea4a33ea78a5c7f1f2130818ece936",
+            "frame_index": 21,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 3358134893,
+            "source_jpeg_bytes": 108043,
+            "source_jpeg_sha256": "79cc736da078385f3b0678c5e36c1bd7d58f75897ebedbb9f84936e8e4d7a6e4",
+            "source_member": "DAVIS/JPEGImages/480p/boat/00021.jpg"
+          },
+          {
+            "capture": "boat",
+            "decoded_rgb8_sha256": "ade473b1ae063304960e3549f1ce1e93114ea676523864e1ea76aba8915cccf4",
+            "frame_index": 22,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 1835231328,
+            "source_jpeg_bytes": 109291,
+            "source_jpeg_sha256": "c61ecec9a1cbfb765046df70887e4e62bc31745eb8f965c78391f76dd40d7031",
+            "source_member": "DAVIS/JPEGImages/480p/boat/00022.jpg"
+          },
+          {
+            "capture": "boat",
+            "decoded_rgb8_sha256": "023cc8612a4253010b5f321493857b1474a15c9026986749534f963705cbb4b5",
+            "frame_index": 23,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 2991596960,
+            "source_jpeg_bytes": 105943,
+            "source_jpeg_sha256": "019bdf55d081dbc89eebccb54e161b7591db501860dbe95c0a6f47441d9a32c0",
+            "source_member": "DAVIS/JPEGImages/480p/boat/00023.jpg"
+          },
+          {
+            "capture": "hockey",
+            "decoded_rgb8_sha256": "ee70b95041da1359f376c8edeadb6510e8b80bc3f0db39506a7bac9517affe4c",
+            "frame_index": 0,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 302949431,
+            "source_jpeg_bytes": 97425,
+            "source_jpeg_sha256": "b27d9dd4f05656d2cd03a4aa384c308d3c538e035303bba129c6b768563648bf",
+            "source_member": "DAVIS/JPEGImages/480p/hockey/00000.jpg"
+          },
+          {
+            "capture": "hockey",
+            "decoded_rgb8_sha256": "3fe391cb7cff9e3f3d90ba36e4f192a9538e1252a12be0aa23eacec339bffbdf",
+            "frame_index": 1,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 335258274,
+            "source_jpeg_bytes": 89586,
+            "source_jpeg_sha256": "792dbca05114a444b1ed8a31111f02d99688562f904620892b3867af8caf46f1",
+            "source_member": "DAVIS/JPEGImages/480p/hockey/00001.jpg"
+          },
+          {
+            "capture": "hockey",
+            "decoded_rgb8_sha256": "bceb285e2f46ec9012845f0a76de59b9e27d78cd6f72b5c1910e0e79907f7b3c",
+            "frame_index": 2,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 1154964522,
+            "source_jpeg_bytes": 85430,
+            "source_jpeg_sha256": "a30865d24de142f64e2ba2cf80cf665253fca294aeafd8819676ef9c1ec21a2f",
+            "source_member": "DAVIS/JPEGImages/480p/hockey/00002.jpg"
+          },
+          {
+            "capture": "hockey",
+            "decoded_rgb8_sha256": "3812b77e8cc56bf2acd91d3e6bc7ad4104e54d4b12dd709ca47f47ba93caec15",
+            "frame_index": 3,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 1363589023,
+            "source_jpeg_bytes": 85994,
+            "source_jpeg_sha256": "06c1d3eae23f599688e432c4e5c28abe219c30bb6250ed98f72afb455554eb8e",
+            "source_member": "DAVIS/JPEGImages/480p/hockey/00003.jpg"
+          },
+          {
+            "capture": "hockey",
+            "decoded_rgb8_sha256": "d00899d85bcc3a7415800b8467f07c089c4e05013258793edc7ef12b79fefe49",
+            "frame_index": 4,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 3915428205,
+            "source_jpeg_bytes": 87704,
+            "source_jpeg_sha256": "94d31063cda3d193b3daed6a9c77bd9491ba5951c9d7d7bccacd64b146d7b084",
+            "source_member": "DAVIS/JPEGImages/480p/hockey/00004.jpg"
+          },
+          {
+            "capture": "hockey",
+            "decoded_rgb8_sha256": "d39adcc9b0fcee53f1a323409f18c6483fa32c3c7444551bb3b57636dd56ea63",
+            "frame_index": 5,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 2589641769,
+            "source_jpeg_bytes": 93566,
+            "source_jpeg_sha256": "099f40818fbfc4a8780643df82886885723f00a9871ab04ea315ac666d549512",
+            "source_member": "DAVIS/JPEGImages/480p/hockey/00005.jpg"
+          },
+          {
+            "capture": "hockey",
+            "decoded_rgb8_sha256": "4388fb05485d0e312cbce15d03e70c72762109652b4d8061419b557e7487d96a",
+            "frame_index": 6,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 760532695,
+            "source_jpeg_bytes": 94201,
+            "source_jpeg_sha256": "21087297a9941b2ef28eecb88753923cc834ddf824ff03303e1ec610579cf023",
+            "source_member": "DAVIS/JPEGImages/480p/hockey/00006.jpg"
+          },
+          {
+            "capture": "hockey",
+            "decoded_rgb8_sha256": "62652a42361247b05193924bda0f573541e051306005ffcd7f2d0eb7fa485a46",
+            "frame_index": 7,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 374006753,
+            "source_jpeg_bytes": 94916,
+            "source_jpeg_sha256": "ffebc442e7fbd146faa22ad77c1632e14c9a06b3dcce15d9df8cd05eac16630b",
+            "source_member": "DAVIS/JPEGImages/480p/hockey/00007.jpg"
+          },
+          {
+            "capture": "hockey",
+            "decoded_rgb8_sha256": "e16e6c876455371a73636bdb5e0b10be076ac8ef4c832174d2e8a1ae09c765ee",
+            "frame_index": 8,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 3650677050,
+            "source_jpeg_bytes": 94917,
+            "source_jpeg_sha256": "0fc9e360d7941b6181fd3cc955a9a76af29378c97d41d05fc455779aa0161547",
+            "source_member": "DAVIS/JPEGImages/480p/hockey/00008.jpg"
+          },
+          {
+            "capture": "hockey",
+            "decoded_rgb8_sha256": "ebb31a7ca6ab0890272c9837cd8f03186700e38250fee985651f34bd78dbe624",
+            "frame_index": 9,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 760596607,
+            "source_jpeg_bytes": 96613,
+            "source_jpeg_sha256": "b4e69c4ecb2b0f2605c5f65d93fca6972c78d3aa286db92e07d05032fd249f3e",
+            "source_member": "DAVIS/JPEGImages/480p/hockey/00009.jpg"
+          },
+          {
+            "capture": "hockey",
+            "decoded_rgb8_sha256": "fbd83c1464fdbc44f827c679363b5b31ca7f16ce4f1d95715c3be2002f26477c",
+            "frame_index": 10,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 275220621,
+            "source_jpeg_bytes": 95303,
+            "source_jpeg_sha256": "20f1735f9f8b5439ef16c7c9d48fd445ab71c6e5cd75b4a1b466b8cfe20c8ad5",
+            "source_member": "DAVIS/JPEGImages/480p/hockey/00010.jpg"
+          },
+          {
+            "capture": "hockey",
+            "decoded_rgb8_sha256": "2400c45234a39ea81a6efa6a2f8c5cc60660fb48c099232bb19ba1a4878e254d",
+            "frame_index": 11,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 1271486556,
+            "source_jpeg_bytes": 95250,
+            "source_jpeg_sha256": "1dc1c47022dd177123f9e2a9dc5ec17796fafdf6a3a0dd6d7814886c02474368",
+            "source_member": "DAVIS/JPEGImages/480p/hockey/00011.jpg"
+          },
+          {
+            "capture": "hockey",
+            "decoded_rgb8_sha256": "cba7f18f71b6415725a6fa9ecd546f110d590fe38a637b1bcde5c1964461c665",
+            "frame_index": 12,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 1410807611,
+            "source_jpeg_bytes": 97166,
+            "source_jpeg_sha256": "e63a3e8fad60553cec8f311a048f544153d1e40c5dd781e7c0f20e8c1b945ce9",
+            "source_member": "DAVIS/JPEGImages/480p/hockey/00012.jpg"
+          },
+          {
+            "capture": "hockey",
+            "decoded_rgb8_sha256": "a748059339575e90e3a25dbef9916024b3bb7fc69591826ff94c42a1116ec540",
+            "frame_index": 13,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 2535335352,
+            "source_jpeg_bytes": 96190,
+            "source_jpeg_sha256": "048409ef3ae32d0fdd5468488eadce45003a55d7f228840b1e07fa1ead00bdd4",
+            "source_member": "DAVIS/JPEGImages/480p/hockey/00013.jpg"
+          },
+          {
+            "capture": "hockey",
+            "decoded_rgb8_sha256": "02a7aac0f622b2a88fdd598528274f46627a678d88d26d3f3df2c01a7144338a",
+            "frame_index": 14,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 3227760711,
+            "source_jpeg_bytes": 96006,
+            "source_jpeg_sha256": "17a2ac4dd3b360f580ddd77d3cf6c479c2a53399903c4bf07b78e7d018e7af7c",
+            "source_member": "DAVIS/JPEGImages/480p/hockey/00014.jpg"
+          },
+          {
+            "capture": "hockey",
+            "decoded_rgb8_sha256": "8072f460744fa62f9f13a3934c52bde9ef9f1afeb73583ed565bc19097a66b18",
+            "frame_index": 15,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 1674675789,
+            "source_jpeg_bytes": 96808,
+            "source_jpeg_sha256": "391c0fd2118d5cafe73292ecba063cdec42d0658c8182d6d48dbf368ea883aa7",
+            "source_member": "DAVIS/JPEGImages/480p/hockey/00015.jpg"
+          },
+          {
+            "capture": "hockey",
+            "decoded_rgb8_sha256": "a5db0809789cb11c4fd4c6f94c36fb0349136e40ebbcf4ae8fe81a45ddedd03e",
+            "frame_index": 16,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 512146977,
+            "source_jpeg_bytes": 95212,
+            "source_jpeg_sha256": "66ba447cc7097ea9ff028c8ba9eeb2d11dcddb30d989fd6485e5a599c0c2a372",
+            "source_member": "DAVIS/JPEGImages/480p/hockey/00016.jpg"
+          },
+          {
+            "capture": "hockey",
+            "decoded_rgb8_sha256": "65bf07673c85059eb75c89891c6474763d73b1ca9c404bd3fc8c916daee99438",
+            "frame_index": 17,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 2951879450,
+            "source_jpeg_bytes": 94921,
+            "source_jpeg_sha256": "de2e9305d921f2345b17e842df399bc7903f3e85e1d3a60ef6bcc8d5671d3d1a",
+            "source_member": "DAVIS/JPEGImages/480p/hockey/00017.jpg"
+          },
+          {
+            "capture": "hockey",
+            "decoded_rgb8_sha256": "85b3fb3d521800ff668f6ece5bc2a4f761ebe94ce470052f83b0e7e675641c4c",
+            "frame_index": 18,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 3234915831,
+            "source_jpeg_bytes": 96963,
+            "source_jpeg_sha256": "ca59f4d63c1871618e7b6ea024f36828c5d3ea7b7d55f8c4d015966937a86368",
+            "source_member": "DAVIS/JPEGImages/480p/hockey/00018.jpg"
+          },
+          {
+            "capture": "hockey",
+            "decoded_rgb8_sha256": "bd1516f5d1b1d598f7385bc3aedb8f89e7d028641e6dfc4ebe866929af7fba11",
+            "frame_index": 19,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 3022491427,
+            "source_jpeg_bytes": 95671,
+            "source_jpeg_sha256": "ec3c034a144230e68466990e82169a8947dedf0e61150944eda5b4ed894b86a0",
+            "source_member": "DAVIS/JPEGImages/480p/hockey/00019.jpg"
+          },
+          {
+            "capture": "hockey",
+            "decoded_rgb8_sha256": "7edc98d049f737fef3531a55059d24c03be685308b412af7d34d9ce78a45f932",
+            "frame_index": 20,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 4191135908,
+            "source_jpeg_bytes": 96219,
+            "source_jpeg_sha256": "75c89afe8574f807e90a41600cbbaa5986c9ceb89ac3e95e985dc4384c14d8e6",
+            "source_member": "DAVIS/JPEGImages/480p/hockey/00020.jpg"
+          },
+          {
+            "capture": "hockey",
+            "decoded_rgb8_sha256": "4b0dffdfdb0f1a38f3877fffe2726b42abe86a86e86fe86713cd3cefbcd38274",
+            "frame_index": 21,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 1934922700,
+            "source_jpeg_bytes": 97994,
+            "source_jpeg_sha256": "411da5f41c4394ff1019b0bff6b0b0f696ef67f1d3dac129b7e2016be423d3f9",
+            "source_member": "DAVIS/JPEGImages/480p/hockey/00021.jpg"
+          },
+          {
+            "capture": "hockey",
+            "decoded_rgb8_sha256": "ed79674dc90405ffe9db4b4e25c671a909b3f084dd7cef4dee373a34c19f2f0d",
+            "frame_index": 22,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 3213845796,
+            "source_jpeg_bytes": 95900,
+            "source_jpeg_sha256": "5a86d74b2737475c4b70274e0a891b10dc4a974b3f1b730cc83ff05ff87510b5",
+            "source_member": "DAVIS/JPEGImages/480p/hockey/00022.jpg"
+          },
+          {
+            "capture": "hockey",
+            "decoded_rgb8_sha256": "403934eaffada543f95190397189c6e3de9020f01175600bbc966ca980ec6d79",
+            "frame_index": 23,
+            "original_size": [
+              854,
+              480
+            ],
+            "source_crc32": 134994415,
+            "source_jpeg_bytes": 95774,
+            "source_jpeg_sha256": "99df93c36729e1e60b9f506d544a777bd2b71c20917e9a828a68b540ec6d2cde",
+            "source_member": "DAVIS/JPEGImages/480p/hockey/00023.jpg"
+          }
+        ],
+        "shape": [
+          2,
+          24,
+          32,
+          32,
+          3
+        ],
+        "windows": 34,
+        "windows_per_capture": 17
+      }
+    },
+    "storage_dtype": "uint8"
+  },
+  "subset_sha256": "411fb60aefa6047801adea783b5a24bdb56980abf57eb8b4e32898b04c2e1cdb"
+}

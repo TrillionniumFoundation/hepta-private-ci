@@ -1,0 +1,42 @@
+[
+  {
+    "claim": "core_admission",
+    "status": "proved",
+    "domain": "Exact canonical Core accepted by the installed whole-program checker; no behavioral or native claim",
+    "verification_receipt": {
+      "id": "a-caded21c44f843e195b0d4b50b0072a8",
+      "sha256": "bb9f8f0510199191b28ce901026c5852b4d992b87a9c1a0c7ad0047deaf1ff84",
+      "uri": "hia://artifacts/21da2a44f6b9429c847a55d8eed79ba9"
+    }
+  },
+  {
+    "claim": "behavior_equivalence",
+    "status": "proved",
+    "domain": "Reflexivity for the exact admitted canonical Core bytes, including resources and traps",
+    "verification_receipt": {
+      "id": "a-caded21c44f843e195b0d4b50b0072a8",
+      "sha256": "bb9f8f0510199191b28ce901026c5852b4d992b87a9c1a0c7ad0047deaf1ff84",
+      "uri": "hia://artifacts/21da2a44f6b9429c847a55d8eed79ba9"
+    }
+  },
+  {
+    "claim": "encoding_check",
+    "status": "proved",
+    "domain": "Exact actual artifact equals reverified Core/plan reemission and linkage by the same installed implementation, with checked closed symbol/ABI inventory; no independent semantic refinement claim",
+    "verification_receipt": {
+      "id": "a-703304490fb44e60bd5e91af5c5d30f5",
+      "sha256": "5e7f8cbc89eb5a535e31a43b00bc6f769904cec06c4d3ac5d62d7e655acfcf12",
+      "uri": "hia://artifacts/b1672484b25c4f3382989b6786359071"
+    }
+  },
+  {
+    "claim": "lowering_refinement",
+    "status": "proved",
+    "domain": "hia.agent.safe-core.scalar-supplied-elf.x86_64.v1: exact retained Core/object/final ELF; one unsigned scalar acyclic function, no borrowed or foreign entries. All-input return/abort refinement, modeled memory bounds, SysV saved state and termination under explicit caller/loader assumptions.",
+    "verification_receipt": {
+      "id": "a-703304490fb44e60bd5e91af5c5d30f5",
+      "sha256": "5e7f8cbc89eb5a535e31a43b00bc6f769904cec06c4d3ac5d62d7e655acfcf12",
+      "uri": "hia://artifacts/b1672484b25c4f3382989b6786359071"
+    }
+  }
+]
