@@ -1,0 +1,5 @@
+# Synthetic stripe delivery test
+
+Before scheduling we fixed 180 deterministic scenarios, including zero demand and infeasible coverage. Exact target is the minimum integer nanosecond completion time for indicated equal-size stripe shares. Each active link pays a single startup delay and 78 control bytes. Each provider can contribute at most one share to a given stripe. Available masks already exclude any shares held by the consumer. The tests vary stripe count, parallel roles, missing demands, available sets, per-link rates and startup. Numerical link values are synthetic.
+
+The registered reference is a demand inequality over provider subsets. A separate assignment solver must provide actual legal choices matching every optimum and demonstrate a positive deficit one nanosecond earlier for all nonzero optima. Record infeasible cases and the null-request denominator separately. Do not infer real network throughput, persistence, independent operators or a deployed code supporting arbitrary shard counts.

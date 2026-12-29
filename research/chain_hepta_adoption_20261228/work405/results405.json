@@ -1,0 +1,177 @@
+{
+  "examples": {
+    "control_0": {
+      "fewest_roles_bytes": 12,
+      "fewest_roles_masks": [
+        3,
+        5,
+        6
+      ],
+      "grouped_bytes": 12,
+      "grouped_masks": [
+        3,
+        5,
+        6
+      ],
+      "time_ns": 5,
+      "witness_t_minus_one": [
+        7,
+        1
+      ]
+    },
+    "control_8": {
+      "fewest_roles_bytes": 28,
+      "fewest_roles_masks": [
+        3,
+        3,
+        3
+      ],
+      "grouped_bytes": 28,
+      "grouped_masks": [
+        3,
+        3,
+        3
+      ],
+      "time_ns": 14,
+      "witness_t_minus_one": [
+        7,
+        1
+      ]
+    },
+    "time_tie": {
+      "fewest_roles_bytes": 24,
+      "fewest_roles_masks": [
+        6,
+        6
+      ],
+      "grouped_bytes": 32,
+      "grouped_masks": [
+        3,
+        6
+      ],
+      "time_ns": 12,
+      "witness_t_minus_one": [
+        6,
+        1
+      ]
+    }
+  },
+  "families": {
+    "cached": {
+      "assigned_shares": 754,
+      "assignments": 696,
+      "cases": 198,
+      "dp_comparisons": 198,
+      "extra_control_bytes": 0,
+      "extra_paid_roles_cases": 0,
+      "positive_deadlines": 198,
+      "positive_fee_deadlines": 198,
+      "positive_repeated_class_cases": 70,
+      "rows": 792,
+      "ties": 10,
+      "ties_positive_fee": 10
+    },
+    "fee": {
+      "assigned_shares": 16,
+      "assignments": 57,
+      "cases": 3,
+      "dp_comparisons": 3,
+      "extra_control_bytes": 8,
+      "extra_paid_roles_cases": 1,
+      "positive_deadlines": 3,
+      "positive_fee_deadlines": 2,
+      "positive_repeated_class_cases": 2,
+      "rows": 8,
+      "ties": 3,
+      "ties_positive_fee": 2
+    },
+    "forced": {
+      "assigned_shares": 903,
+      "assignments": 13862,
+      "cases": 196,
+      "extra_control_bytes": 0,
+      "extra_paid_roles_cases": 0,
+      "positive_deadlines": 196,
+      "positive_fee_deadlines": 0,
+      "positive_repeated_class_cases": 170,
+      "rows": 478,
+      "ties": 118,
+      "ties_positive_fee": 0
+    },
+    "interleaved": {
+      "assigned_shares": 936,
+      "assignments": 999,
+      "cases": 240,
+      "extra_control_bytes": 91,
+      "extra_paid_roles_cases": 13,
+      "positive_deadlines": 240,
+      "positive_fee_deadlines": 240,
+      "positive_repeated_class_cases": 240,
+      "rows": 720,
+      "ties": 97,
+      "ties_positive_fee": 97
+    },
+    "pairs_equal": {
+      "assigned_shares": 720,
+      "assignments": 729,
+      "cases": 400,
+      "extra_control_bytes": 0,
+      "extra_paid_roles_cases": 0,
+      "no_request": 64,
+      "positive_deadlines": 336,
+      "positive_fee_deadlines": 0,
+      "positive_repeated_class_cases": 12,
+      "rows": 800,
+      "ties": 139,
+      "ties_positive_fee": 0
+    },
+    "pairs_mixed": {
+      "assigned_shares": 720,
+      "assignments": 729,
+      "cases": 400,
+      "extra_control_bytes": 312,
+      "extra_paid_roles_cases": 4,
+      "no_request": 64,
+      "positive_deadlines": 336,
+      "positive_fee_deadlines": 336,
+      "positive_repeated_class_cases": 12,
+      "rows": 800,
+      "ties": 20,
+      "ties_positive_fee": 20
+    },
+    "wrap": {
+      "assigned_shares": 90,
+      "assignments": 1990,
+      "cases": 10,
+      "extra_control_bytes": 0,
+      "extra_paid_roles_cases": 0,
+      "positive_deadlines": 10,
+      "positive_fee_deadlines": 10,
+      "positive_repeated_class_cases": 10,
+      "rows": 60,
+      "ties": 6,
+      "ties_positive_fee": 6
+    }
+  },
+  "sources": {
+    "work375/share_schedule.py": "8d9db21fe3ec2964489c84fd0799a601dd816215e38ce4cde64ef046db430beb",
+    "work402/cuts402.py": "42529bac314186620217906f6875dba1711a24f3fc1722692a7e71327264e4fa",
+    "work403/grouped_delivery.py": "26b62b766c015b731561c73498a488053d469307a7eac0caab9fe69f09618d43"
+  },
+  "tests": 6,
+  "total": {
+    "assigned_shares": 4139,
+    "assignments": 19062,
+    "cases": 1447,
+    "dp_comparisons": 201,
+    "extra_control_bytes": 411,
+    "extra_paid_roles_cases": 18,
+    "no_request": 128,
+    "positive_deadlines": 1319,
+    "positive_fee_deadlines": 786,
+    "positive_repeated_class_cases": 516,
+    "rows": 3658,
+    "ties": 393,
+    "ties_positive_fee": 135
+  }
+}
