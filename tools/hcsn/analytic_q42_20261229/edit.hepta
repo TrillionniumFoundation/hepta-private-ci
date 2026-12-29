@@ -1,0 +1,8 @@
+hia-asm.v1 hepta.hia.program.v8 spectrum_update
+fn edit_mass(old:u64,biased_delta:u64) -> (u64) effects(trap) entry(entry)
+block entry(old:u64,biased_delta:u64)
+  unit:u64 = const() {"value":4398046511104}
+  tmp:u64 = int.add.checked(old,biased_delta)
+  updated:u64 = int.sub.checked(tmp,unit)
+  ret(updated)
+end
