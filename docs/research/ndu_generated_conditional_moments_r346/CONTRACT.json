@@ -1,0 +1,187 @@
+{
+  "schema": "ndu.generated-conditional-moments.contract.v1",
+  "status": "SOURCE_ONLY",
+  "mathematical_target": {
+    "information": "one fixed public information sigma-field S; generated outputs are S-measurable; current target realization remains unobserved",
+    "law": "conditional law of T given S is fixed with respect to mixture w; may be correlated with generated outputs",
+    "normalization": "r_k >= 0, sum r_k = 1; inner product sum r_k x_k y_k",
+    "dimension": {
+      "n": "positive integer; zero-output face is a separate singleton case",
+      "target_dimension": "positive finite integer"
+    },
+    "feasible_weights": "w_i >= 0 and sum_i w_i <= 1, or the actual activation simplex face",
+    "prediction": "P_w = a + sum_i w_i (b_i-a)",
+    "loss": "L0 + 2B'w + w'G w = ||P_w-T||_r^2",
+    "moment_vector": "Z=(L0,2B); mu_b contains the factor two",
+    "covariance": "full Cov(Z|S), including intercept/linear and all cross-output blocks",
+    "phi": "-mu0-mub'w-w'G w-h*beta*(sqrt(1+e'Sigma e/h)-1), e=(1,w)",
+    "driver": "H_h(v)=(1+h*rho)*v+h*lambda*logcosh(v)",
+    "parameters": "h>0, beta>=0, rho>lambda>=0; existing NDU interface retains Delta>=1e-8",
+    "cost": "complete incremental utility cost assigned once to its true stage; rate input converted using actual duration",
+    "forbidden_silent_changes": [
+      "conditional law",
+      "output order",
+      "normalization",
+      "risk profile",
+      "clock",
+      "budget",
+      "activation cost",
+      "feasible face"
+    ]
+  },
+  "input_groups": [
+    {
+      "name": "public_context",
+      "fields": [
+        "public_history_origin",
+        "event_order",
+        "current_clock",
+        "remaining_budget",
+        "generation_state",
+        "target_reveal_boundary"
+      ],
+      "identity_alone_is_sufficient": false
+    },
+    {
+      "name": "generated_outputs",
+      "fields": [
+        "a",
+        "b_ordered",
+        "layout",
+        "normalization_r",
+        "source_identity",
+        "actual_generation_events",
+        "prior_paid_costs"
+      ],
+      "must_precede_mixture_choice": true
+    },
+    {
+      "name": "moment_port",
+      "fields": [
+        "mu0",
+        "mu_b",
+        "G",
+        "Sigma",
+        "moment_role",
+        "predictor_source",
+        "predictor_parameter_snapshot",
+        "training_split",
+        "inference_input_scope"
+      ],
+      "roles": [
+        "true_conditional_moments",
+        "fixed_empirical_law_moments",
+        "forecast_moments"
+      ],
+      "roles_are_not_interchangeable": true
+    },
+    {
+      "name": "numeric_errors",
+      "fields": [
+        "e0",
+        "eb_for_E2B",
+        "eG_operator",
+        "eSigma_operator",
+        "ec_complete_cost",
+        "prediction_objective_gap_delta",
+        "conditional_W2_upper"
+      ],
+      "all_bound_origins_required": true
+    },
+    {
+      "name": "dynamic_stage",
+      "fields": [
+        "activation_z",
+        "true_cost0",
+        "true_clock0",
+        "true_budget_transition",
+        "public_state1",
+        "conditional_state1_law",
+        "legal_output_face",
+        "true_cost1",
+        "true_clock1",
+        "outer_common_continuation_range"
+      ],
+      "future_state_or_target_selection_allowed": false
+    }
+  ],
+  "output_claims": {
+    "declared_moment_objective": {
+      "requires": [
+        "fixed inputs",
+        "true feasibility",
+        "retained numerical error/status"
+      ],
+      "is_real_law_calibration": false
+    },
+    "exact_or_interval_gradient_gap": {
+      "formula": "Gamma=max(0,max_i g_i)-g'w",
+      "requires": "the actual simplex face and true feasible w"
+    },
+    "weight_distance": {
+      "formula": "distance_squared <= Gamma/(2m)",
+      "requires": "verified m>0 and -D2Phi>=2mI on the whole feasible domain",
+      "if_missing": null
+    },
+    "moment_target_error": {
+      "formula": "epsilonPhi <= e0+eb+eG+beta*eSigma",
+      "requires": "both PSD ends, eb includes 2B, uniform bounds"
+    },
+    "true_ndu_regret": {
+      "formula": "[2*(epsilonPhi+ec)+delta]/[1+h*(rho-lambda)]",
+      "requires": "same true law/objective/feasible set/driver; real error evidence; delta is a global predicted net objective gap"
+    },
+    "target_law_error": {
+      "formula": "2*(1+kappa_h)*W; kappa_h=beta/(2*sqrt(1+1/(4h)))",
+      "requires": "normalized loss with all outputs and both target laws in [0,1]^d; same conditional coupling"
+    },
+    "dynamic_optimality": {
+      "requires": "finite public state/action family, compact feasible faces, fixed physical profiles, realizable public selectors, outer monotonicity on the entire continuation range"
+    },
+    "forbidden_inferences": [
+      "forecast loss increase implies real quality increase",
+      "PSD implies calibrated moments",
+      "source hash implies public observability",
+      "inner concavity implies outer dynamic monotonicity",
+      "zero posterior weight refunds paid activation cost"
+    ]
+  },
+  "socp": {
+    "rotated_cone_convention": "Rot(x,y,z): x>=0,y>=0,2xy>=||z||_2^2",
+    "factor_identities": [
+      "LG'LG=G",
+      "LSigma'LSigma=Sigma"
+    ],
+    "constraints": [
+      "w>=0",
+      "sum(w)<=1",
+      "Rot(q,1,sqrt(2)*LG*w)",
+      "norm((1,LSigma*(1,w)/sqrt(h)))<=t"
+    ],
+    "minimand": "mu_b'w+q+h*beta*t",
+    "maximum_phi": "-mu0+h*beta-minimum",
+    "beta_zero": "delete t and its cone; preserve original quadratic problem",
+    "inexact_factor_policy": "retain original/factor residual and include its error in objective bounds",
+    "installed_solver_or_HIA_API": null
+  },
+  "current_bindings": {
+    "moment_predictor": null,
+    "conditional_target_law": null,
+    "empirical_matrix_error_bounds": null,
+    "conditional_W2_bound": null,
+    "production_operator": null,
+    "solver_result": null,
+    "native_qualification": null,
+    "runtime_or_H_request": null
+  },
+  "execution": {
+    "numeric_entries": 0,
+    "model_forward": 0,
+    "model_backward": 0,
+    "training": 0,
+    "optimization": 0,
+    "H": 0,
+    "ordinary_git_refs_written": 0
+  },
+  "retained_prior_results": "all existing negative and positive experiment results remain unchanged"
+}
