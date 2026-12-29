@@ -1,0 +1,194 @@
+use std::error::Error;
+use std::io::{self, BufReader, BufWriter, Read, Write};
+use codex_hepta_types::Digest32;
+
+#[path = "planner.rs"]
+mod planner;
+pub use planner::{FeasiblePlanReceiptV1, GlobalStateSnapshotV1};
+#[path = "planner_journal.rs"]
+mod journal;
+use journal::{PlannerJournalEntryV1, PlannerJournalError, PlannerJournalHeadV1, PlannerJournalV1};
+#[path = "planner_journal_store.rs"]
+mod store;
+use store::{InMemoryPlannerJournalAnchorV1, PlannerJournalAnchorV1, PlannerJournalStoreError};
+use store::original_anchor_access as original;
+
+type Result<T> = std::result::Result<T, Box<dyn Error>>;
+
+fn invalid(message: &'static str) -> io::Error {
+    io::Error::new(io::ErrorKind::InvalidData, message)
+}
+
+struct Cursor<'a> { remaining: &'a [u8] }
+impl<'a> Cursor<'a> {
+    fn take(&mut self, count: usize) -> Result<&'a [u8]> {
+        if count > self.remaining.len() { return Err(invalid("truncated recipe").into()); }
+        let (part, rest) = self.remaining.split_at(count);
+        self.remaining = rest;
+        Ok(part)
+    }
+    fn word(&mut self) -> Result<u64> {
+        Ok(u64::from_le_bytes(self.take(8)?.try_into()?))
+    }
+    fn head(&mut self) -> Result<PlannerJournalHeadV1> {
+        let sequence = self.word()?;
+        let entry_digest = Digest32::from_array(self.take(32)?.try_into()?);
+        Ok(PlannerJournalHeadV1 { sequence, entry_digest })
+    }
+    fn blob(&mut self) -> Result<&'a [u8]> {
+        let count = usize::try_from(self.word()?)?;
+        self.take(count)
+    }
+    fn finish(self) -> Result<()> {
+        if !self.remaining.is_empty() { return Err(invalid("trailing recipe").into()); }
+        Ok(())
+    }
+}
+
+fn put(bytes: &mut [u8], offset: usize, value: u64) {
+    bytes[offset..offset + 8].copy_from_slice(&value.to_le_bytes());
+}
+
+fn put_head(bytes: &mut [u8], offset: usize, head: PlannerJournalHeadV1) {
+    put(bytes, offset, head.sequence);
+    bytes[offset + 8..offset + 40].copy_from_slice(head.entry_digest.as_array());
+}
+
+fn state(bytes: &mut [u8], head: PlannerJournalHeadV1) {
+    put(bytes, 32, 1);
+    put_head(bytes, 40, head);
+}
+
+fn error(bytes: &mut [u8], error: PlannerJournalStoreError) -> Result<()> {
+    match error {
+        PlannerJournalStoreError::CorruptAnchor => put(bytes, 16, 1),
+        PlannerJournalStoreError::AnchorRegression { current, proposed } => {
+            put(bytes, 16, 2);
+            put_head(bytes, 80, current);
+            put_head(bytes, 120, proposed);
+        }
+        PlannerJournalStoreError::Conflict { expected, actual } => {
+            put(bytes, 16, 3);
+            put_head(bytes, 80, expected);
+            put_head(bytes, 120, actual);
+        }
+        _ => return Err(invalid("unexpected original anchor error").into()),
+    }
+    Ok(())
+}
+
+fn execute(recipe: &[u8]) -> Result<Vec<u8>> {
+    let mut cursor = Cursor { remaining: recipe };
+    let mode = cursor.word()?;
+    let current = cursor.head()?;
+    let expected = cursor.head()?;
+    let proposed = cursor.head()?;
+    let wire = cursor.blob()?;
+    cursor.finish()?;
+    let zero = PlannerJournalHeadV1::empty();
+    let mut request = vec![0_u8; 208];
+    put(&mut request, 0, 1);
+    put(&mut request, 8, mode);
+    match mode {
+        0 => {
+            assert_eq!(expected, zero);
+            assert_eq!(proposed, zero);
+            assert!(wire.is_empty());
+            put_head(&mut request, 16, current);
+        }
+        1 => {
+            assert_eq!((current, expected, proposed), (zero, zero, zero));
+            put(&mut request, 136, u64::try_from(wire.len())?);
+            if wire.len() == 48 { request[160..208].copy_from_slice(wire); }
+        }
+        2 => {
+            assert_eq!(expected, zero);
+            assert!(wire.is_empty());
+            put_head(&mut request, 16, current);
+            put_head(&mut request, 96, proposed);
+        }
+        3 => {
+            assert!(wire.is_empty());
+            put_head(&mut request, 16, current);
+            put_head(&mut request, 56, expected);
+            put_head(&mut request, 96, proposed);
+        }
+        _ => return Err(invalid("unknown mode").into()),
+    }
+    let mut result = vec![0_u8; 432];
+    put(&mut result, 0, 1);
+    put(&mut result, 8, mode);
+    result[224..432].copy_from_slice(&request);
+    match mode {
+        0 => {
+            let encoded = original::encode(current);
+            assert_eq!(encoded.len(), 48);
+            state(&mut result, current);
+            put(&mut result, 160, u64::try_from(encoded.len())?);
+            result[168..216].copy_from_slice(&encoded);
+        }
+        1 => match original::decode(wire) {
+            Ok(head) => state(&mut result, head),
+            Err(value) => error(&mut result, value)?,
+        },
+        2 => {
+            state(&mut result, current);
+            if let Err(value) = original::validate(current, proposed) { error(&mut result, value)?; }
+        }
+        3 => {
+            let mut anchor = InMemoryPlannerJournalAnchorV1::from_head(current);
+            let before = anchor.load_head()?;
+            let outcome = anchor.compare_and_advance(expected, proposed);
+            let after = anchor.load_head()?;
+            state(&mut result, after);
+            match outcome {
+                Ok(()) => put(&mut result, 24, 1),
+                Err(value) => {
+                    assert_eq!(before, after);
+                    error(&mut result, value)?;
+                }
+            }
+        }
+        _ => unreachable!(),
+    }
+    let mut output = Vec::with_capacity(656);
+    output.extend_from_slice(&208_u64.to_le_bytes());
+    output.extend_from_slice(&request);
+    output.extend_from_slice(&432_u64.to_le_bytes());
+    output.extend_from_slice(&result);
+    Ok(output)
+}
+
+fn read_record(reader: &mut impl Read) -> Result<Option<Vec<u8>>> {
+    let mut header = [0_u8; 8];
+    loop {
+        match reader.read(&mut header[..1]) {
+            Ok(0) => return Ok(None),
+            Ok(_) => break,
+            Err(value) if value.kind() == io::ErrorKind::Interrupted => continue,
+            Err(value) => return Err(value.into()),
+        }
+    }
+    reader.read_exact(&mut header[1..])?;
+    let count = usize::try_from(u64::from_le_bytes(header))?;
+    let mut recipe = Vec::new();
+    recipe.try_reserve_exact(count)?;
+    recipe.resize(count, 0);
+    reader.read_exact(&mut recipe)?;
+    Ok(Some(recipe))
+}
+
+fn main() -> Result<()> {
+    assert_eq!(std::mem::size_of::<usize>(), 8);
+    let mut input = BufReader::new(io::stdin().lock());
+    let mut output = BufWriter::new(io::stdout().lock());
+    while let Some(recipe) = read_record(&mut input)? {
+        let before = recipe.clone();
+        let result = execute(&recipe)?;
+        assert_eq!(before, recipe);
+        output.write_all(&u64::try_from(result.len())?.to_le_bytes())?;
+        output.write_all(&result)?;
+    }
+    output.flush()?;
+    Ok(())
+}

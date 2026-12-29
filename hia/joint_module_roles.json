@@ -5320,6 +5320,60 @@
       "authored_from_revision": "0da1f70e8f3e00b2dcd152c6ebb2c492c9e2f869",
       "abi_contract": "hia/control_planner_journal.buffer_contract.json",
       "historical_qualification_transferred": false
+    },
+    {
+      "abi_contract": "hia/control_journal_anchor.buffer_contract.json",
+      "authored_from_revision": "0da1f70e8f3e00b2dcd152c6ebb2c492c9e2f869",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-control-plane",
+          "path": "codex-rs/hepta-control-plane"
+        },
+        {
+          "package": "codex-hepta-runtime",
+          "path": "codex-rs/hepta-runtime",
+          "via": [
+            {
+              "package": "codex-hepta-control-plane",
+              "path": "codex-rs/hepta-control-plane"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-supervisor",
+          "path": "codex-rs/hepta-supervisor",
+          "via": [
+            {
+              "package": "codex-hepta-control-plane",
+              "path": "codex-rs/hepta-control-plane"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-control-plane",
+              "path": "codex-rs/hepta-control-plane"
+            }
+          ]
+        }
+      ],
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/control_journal_anchor.hepta",
+      "historical_qualification_transferred": false,
+      "module": "control_journal_anchor",
+      "production_entry": "The existing anchor codec, advance validation and in-memory compare-and-advance delegate under hia-native to control_journal_anchor. HIA preserves complete full-u64 sequences and opaque digest bytes, exact original big-endian wire encoding, the distinct codec/advance domains, Conflict before AnchorRegression and unchanged state on error. Typed Rust admits the complete reply against its private request, inverse codec fields and original status relation before publishing HIA state; invalid replies return NativeBoundary without a fallback. File locks, file-store compare-and-commit, file-CAS conflict admission, atomic replacement, fsync, owner activation and whole-product execution remain separate.",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_protocol_superseded": false,
+      "raw_abi_gate": "test_control_journal_anchor_abi.py",
+      "replacement": null,
+      "role": "current_opt_in_production",
+      "source_git_blob": "fe61893f99e9f98a27d55c1748899a84b5060a6b",
+      "source_sha256": "587ea7c4761ce43af35c1a05bdc189de97fbf1cbb1157b9ab4dcbb0583ebc6b1"
     }
   ],
   "platform_components": [

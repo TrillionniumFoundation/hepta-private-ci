@@ -1355,6 +1355,7 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
                           "test_control_plan_receipt_digest_abi.py",
                           "test_control_candidate_digest_abi.py",
                           "test_control_planner_journal_abi.py",
+                          "test_control_journal_anchor_abi.py",
                           "test_control_ndu_binding_abi.py",
                           "test_prompt_lifecycle_revision_abi.py",
                           "test_prompt_portfolio_step_abi.py",
