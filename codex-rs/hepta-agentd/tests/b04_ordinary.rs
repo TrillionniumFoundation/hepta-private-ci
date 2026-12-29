@@ -647,6 +647,34 @@ async fn ordinary_turn_denies_saved_fifth_replay_after_revocation() -> TestResul
     .await
 }
 
+#[tokio::test(flavor = "multi_thread", worker_threads = 4)]
+#[ignore = "requires the disposable B04 owner, local receiver and pinned stock worker"]
+async fn ordinary_turn_denies_saved_fifth_after_stock_fourth_reopen() -> TestResult<()> {
+    assert!(std::env::var_os("HEPTA_B04_RETAINED_SHA256").is_none());
+    let mut pin = reopen::WorkerPin::verify_build()?;
+    pin.inspect_after_restart = true;
+    pin.audit_revocation = true;
+    pin.fifth = true;
+    let recovered = route::Recovered::with_snapshot()?;
+    let exchange = local_task::Exchange::open()?;
+    Box::pin(run_case(
+        observed_turns::Case::Existing {
+            stage_reference: true,
+        },
+        Some(exchange),
+        /*restart_after_revoke*/ true,
+        /*cold_rebuild*/ true,
+        /*consume_renewed*/ true,
+        Some(pin),
+        RouteOptions {
+            public_route: true,
+            recovered: Some(recovered),
+            revoke_saved_fifth: true,
+        },
+    ))
+    .await
+}
+
 // Read only the disposable test agent's existing restart journal.
 // The supervisor owns all writes, including window transitions.
 fn inspect_window(agent: &fleet::AgentFixture, attempts: u64) -> TestResult<(u64, bool)> {
@@ -840,6 +868,12 @@ async fn run_case(
     let temporary = worker_pin
         .as_ref()
         .is_some_and(|pin| pin.temporary_history());
+    let stock = worker_pin
+        .as_ref()
+        .is_some_and(reopen::WorkerPin::stock_reopen);
+    if stock {
+        assert!(revoke_saved_fifth && public_route && successor);
+    }
     use std::os::unix::net::SocketAddr;
 
     let identity = "018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12";
@@ -1896,7 +1930,7 @@ async fn run_case(
             );
             ex.after_response(&renewed_status, stage).await?;
             if inspect_after_restart {
-                assert!(temporary);
+                assert!(temporary || stock);
                 let route = grouped.ok_or("missing grouping")?;
                 let prefix = route.dispatch_copy()?.ok_or("missing live prefix")?;
                 let route_state = route.terminal_checkpoint()?;
@@ -1938,17 +1972,28 @@ async fn run_case(
                 eprintln!(
                     "B04_REHOST ready=true generation_advanced=true agent_changed=true peer_changed=true home_equal=true"
                 );
-                retained::check_history(
-                    &probe,
-                    agent.layout.agentd_control_socket(),
-                    plain_generation,
-                    current,
-                    prefix,
-                    Some((3, &terminal)),
-                )?;
-                eprintln!(
-                    "B04_REHOST reader=fresh revision=3 prefix_only=true turn_equal=true output_equal=true"
-                );
+                if stock {
+                    let replayed = pins
+                        .read_stock_fourth(&probe, &template, current, 3)
+                        .await?;
+                    assert_eq!(replayed.value, result.value);
+                    assert_ne!(replayed.pid, result.pid);
+                    eprintln!(
+                        "B04_STOCK revision=3 fresh=true completed_journal=true prefix_only=false output_equal=true"
+                    );
+                } else {
+                    retained::check_history(
+                        &probe,
+                        agent.layout.agentd_control_socket(),
+                        plain_generation,
+                        current,
+                        prefix,
+                        Some((3, &terminal)),
+                    )?;
+                    eprintln!(
+                        "B04_REHOST reader=fresh revision=3 prefix_only=true turn_equal=true output_equal=true"
+                    );
+                }
                 let source = memory::CognitiveStore::open(&layout).await?;
                 source.revalidate_shared_experience(&renewed).await?;
                 assert!(std::fs::read(&journal)? == original);
@@ -2031,14 +2076,20 @@ async fn run_case(
                     ));
                     drop(source);
                     let active = restart_retained(&mut fleet, &agent, denied, 2).await?;
-                    retained::check_history(
-                        &probe,
-                        agent.layout.agentd_control_socket(),
-                        plain_generation,
-                        active,
-                        prefix,
-                        Some((5, &terminal)),
-                    )?;
+                    if stock {
+                        let replayed = pins.read_stock_fourth(&probe, &template, active, 5).await?;
+                        assert_eq!(replayed.value, result.value);
+                        assert_ne!(replayed.pid, result.pid);
+                    } else {
+                        retained::check_history(
+                            &probe,
+                            agent.layout.agentd_control_socket(),
+                            plain_generation,
+                            active,
+                            prefix,
+                            Some((5, &terminal)),
+                        )?;
+                    }
                     let source = memory::CognitiveStore::open(&layout).await?;
                     source.revalidate_shared_experience(&restored).await?;
                     for expired in [&replay, &renewed] {
@@ -2047,9 +2098,15 @@ async fn run_case(
                             Err(memory::CognitiveStoreError::Conflict(_))
                         ));
                     }
-                    eprintln!(
-                        "B04_PERMISSION grant=explicit revision=5 restart=true fresh=true old_invalid=true prefix_only=true turn_equal=true output_equal=true"
-                    );
+                    if stock {
+                        eprintln!(
+                            "B04_STOCK revision=5 fresh=true completed_journal=true prefix_only=false output_equal=true grant=explicit old_invalid=true"
+                        );
+                    } else {
+                        eprintln!(
+                            "B04_PERMISSION grant=explicit revision=5 restart=true fresh=true old_invalid=true prefix_only=true turn_equal=true output_equal=true"
+                        );
+                    }
                     assert!(std::fs::read(&journal)? == original);
                     assert_eq!(route.terminal_checkpoint()?, route_state);
                     assert_eq!(observed.requests().len(), 4);
@@ -2236,12 +2293,16 @@ async fn run_case(
             }
         }
     }
-    if temporary {
+    if temporary || stock {
         let home = agent.layout.home_root().to_path_buf();
         assert!(home.is_dir());
         drop(fleet);
         assert!(!home.try_exists()?);
-        eprintln!("B04_HISTORY fixture_closed=true home_removed=true");
+        if stock {
+            eprintln!("B04_STOCK fixture_closed=true home_removed=true retained_worker=false");
+        } else {
+            eprintln!("B04_HISTORY fixture_closed=true home_removed=true");
+        }
     }
     Ok(())
 }

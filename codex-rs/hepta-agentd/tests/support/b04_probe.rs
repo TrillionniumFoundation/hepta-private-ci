@@ -512,6 +512,7 @@ pub(super) enum ResponsePhase {
     Normal,
     DiscardAfterTerminal,
     ReadTerminal,
+    ReadRestoredFourth,
     ReadDispatchCopy,
     Fifth,
     FifthReplay,
@@ -577,6 +578,39 @@ pub(super) fn renewed_prompt(value: i64, suffix: &str) -> String {
 }
 
 impl ColdPins {
+    // Replay the completed fourth request, never its dispatch prefix. The live
+    // supervisor has advanced, but the original request identity is immutable.
+    pub(super) async fn read_stock_fourth(
+        &self,
+        probe: &Probe,
+        template: &RenewedRequest,
+        current_generation: u64,
+        revision: u64,
+    ) -> TestResult<RenewedResult> {
+        assert!(template.phase == ResponsePhase::Normal);
+        assert!(template.public_route && template.successor);
+        assert!(
+            template
+                .worker_pin
+                .as_ref()
+                .is_some_and(WorkerPin::stock_reopen)
+        );
+        assert!(current_generation > template.generation);
+        let mut request = template.clone();
+        request.phase = match revision {
+            3 => ResponsePhase::ReadTerminal,
+            5 => ResponsePhase::ReadRestoredFourth,
+            _ => return Err("unexpected replay revision".into()),
+        };
+        let journal = request.journal_path(probe);
+        let before = std::fs::read(&journal)?;
+        let pid = self.invoke_caller(probe, &request).await?;
+        let result = Self::receipt(probe, &request, pid)?;
+        assert_eq!(result.revision, revision);
+        assert!(std::fs::read(&journal)? == before);
+        Ok(result)
+    }
+
     pub async fn fifth(
         &self,
         probe: &Probe,
@@ -832,6 +866,12 @@ impl ColdPins {
                         result.terminal_observed && result.succeeded(),
                         "stock worker could not recover the test turn"
                     );
+                } else if request
+                    .worker_pin
+                    .as_ref()
+                    .is_some_and(WorkerPin::stock_reopen)
+                {
+                    assert!(!result.terminal_observed && held_without_evidence(result));
                 }
                 let updated = std::fs::read(&replica)?;
                 assert!(updated.len() > bytes.len() && updated.starts_with(bytes));
@@ -857,6 +897,10 @@ impl ColdPins {
         } else {
             self.invoke_caller(probe, &request).await?
         };
+        Self::receipt(probe, &request, pid)
+    }
+
+    fn receipt(probe: &Probe, request: &RenewedRequest, pid: u32) -> TestResult<RenewedResult> {
         let path = probe.root.join(format!("renewed-{pid}.json"));
         let result: RenewedResult = serde_json::from_reader(File::open(path)?.take(4096))?;
         assert_eq!(result.pid, pid);
@@ -915,7 +959,18 @@ async fn deliver(through_cli: bool) -> TestResult<()> {
         }
         return Err("renewed source unavailable".into());
     };
-    assert_eq!(revision, if request.fifth() { 5 } else { 3 });
+    if request.phase == ResponsePhase::ReadRestoredFourth {
+        assert!(
+            through_cli
+                && request
+                    .worker_pin
+                    .as_ref()
+                    .is_some_and(WorkerPin::stock_reopen)
+        );
+        assert_eq!(revision, 5);
+    } else {
+        assert_eq!(revision, if request.fifth() { 5 } else { 3 });
+    }
     let scope = probe.root.join("effect");
     assert_eq!(request.verifier.authority_state_dir, scope.join("verifier"));
     assert!(request.verifier.issuer_socket.ends_with("issuer.sock"));
@@ -940,7 +995,9 @@ async fn deliver(through_cli: bool) -> TestResult<()> {
         assert!(pending.dispatch.is_some() && pending.observation.is_none());
     } else if matches!(
         request.phase,
-        ResponsePhase::ReadTerminal | ResponsePhase::FifthReplay
+        ResponsePhase::ReadTerminal
+            | ResponsePhase::ReadRestoredFourth
+            | ResponsePhase::FifthReplay
     ) {
         let saved = journal
             .native_record(request.key())
@@ -1101,6 +1158,14 @@ impl WorkerPin {
             return Ok(sibling);
         }
         Ok(resolved)
+    }
+
+    pub(super) fn stock_reopen(&self) -> bool {
+        self.inspect_after_restart
+            && self.audit_revocation
+            && self.fifth
+            && !self.disposable
+            && self.trial.is_none()
     }
 
     pub fn temporary_history(&self) -> bool {
