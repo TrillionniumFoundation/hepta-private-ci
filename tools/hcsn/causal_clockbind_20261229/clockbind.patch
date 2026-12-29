@@ -1,0 +1,324 @@
+--- a/codex-rs/hepta-neuron/src/causal_reopen.rs
++++ b/codex-rs/hepta-neuron/src/causal_reopen.rs
+@@ -4,8 +4,8 @@
+ use std::io::Write;
+ use std::process::{self, Command};
+ 
+-const CASE: &str = "causal_registered::worker::reopen::registered_timed_response";
+-const CHILD: &str = "HCSN_TIMED_CHILD_V1";
++const CASE: &str = "causal_registered::worker::reopen::registered_bound_clock";
++const CHILD: &str = "HCSN_BOUND_CLOCK_CHILD_V1";
+ const ADMITTED: i32 = 71;
+ const RESPONDED: i32 = 72;
+ const MEASURED: i32 = 73;
+@@ -17,6 +17,7 @@
+ #[derive(serde::Serialize, serde::Deserialize)]
+ #[serde(deny_unknown_fields)]
+ struct Saved {
++    tag: ClockTag,
+     request: String,
+     runtime: String,
+     output: String,
+@@ -31,26 +32,146 @@
+     checksum: String,
+ }
+ 
++// A fixed, trusted test-clock epoch. No claim about OS or device continuity.
++const CLOCK_EPOCH: u64 = 2026122901;
++
++#[derive(Clone, Debug, Eq, PartialEq, serde::Serialize, serde::Deserialize)]
++#[serde(deny_unknown_fields)]
++struct ClockTag {
++    epoch: u64,
++    scope: String,
++    operation: String,
++    semantic: String,
++    request_id: String,
++    feature: String,
++    model_input: String,
++    generation: u64,
++    definition: String,
++    frontier: String,
++    writer_epoch: u64,
++    revision: u64,
++    deadline: u64,
++}
++
++impl ClockTag {
++    fn new(snapshot: &crate::CellOwnerSnapshotV1, req: &CellStepInputV1,
++           semantic: Digest32, feature: &NeuronFeatureRequestV1) -> Self {
++        assert_eq!(snapshot.scope, req.scope);
++        assert_eq!(snapshot.source_frontier, req.source_frontier);
++        Self {
++            epoch: CLOCK_EPOCH,
++            scope: req.scope.digest().to_string(),
++            operation: req.operation_id.as_str().to_owned(),
++            semantic: semantic.to_string(),
++            request_id: feature.request_id.as_str().to_owned(),
++            feature: checked(codex_hepta_infer_core::neuron_feature_request_digest_v1(feature)).to_string(),
++            model_input: feature.input_digest.to_string(),
++            generation: feature.generation.get(),
++            definition: snapshot.definition_digest.to_string(),
++            frontier: snapshot.source_frontier.to_string(),
++            writer_epoch: snapshot.writer_epoch,
++            revision: snapshot.revision,
++            deadline: req.deadline_micros,
++        }
++    }
++}
++
++// Separate recorded evidence for the dispatch sample. The test trusts this
++// file's owner. A checksum is not an independent signature or device clock.
++#[derive(Clone)]
++struct ClockGuard {
++    expected: ClockTag,
++    admitted: u64,
++    settled: Option<u64>,
++    witness: Vec<u8>,
++}
++
++impl ClockGuard {
++    fn load(files: &Files, owner: &Journal, spec: &Spec, req: &CellStepInputV1,
++            pending: &crate::CellInferenceAdmissionV1) -> Self {
++        assert_eq!(pending.snapshot, checked(owner.snapshot(&req.scope)));
++        assert_eq!(pending.operation_id, req.operation_id);
++        assert_eq!(pending.deadline_micros, req.deadline_micros);
++        assert_eq!(pending.semantic_request_digest,
++                   checked(canonical_cell_step_request_digest_v1(&spec.definition, req)));
++        let feature = crate::cell_inference::feature_request(&pending.model_request);
++        Self {
++            expected: ClockTag::new(&pending.snapshot, req, pending.semantic_request_digest, &feature),
++            admitted: pending.admitted_at_micros,
++            settled: pending.host_queue_age_micros,
++            witness: checked(fs::read(files.0.join("clock"))),
++        }
++    }
++
++    fn verify(&self, bytes: &[u8], c: &NeuronRuntimeConfigV1, request: &NeuronFeatureRequestV1,
++              max: u64) -> Option<(NeuronFeatureReceiptV1, u64)> {
++        let r = Saved::decode(bytes, c, request).ok()?;
++        let saved: Saved = serde_json::from_slice(bytes).ok()?;
++        let [start, stop] = saved.sampled;
++        let age = stop.checked_sub(start)?;
++        if saved.tag != self.expected || start != self.admitted || age > max
++            || stop >= self.expected.deadline || self.settled.is_some_and(|v| v != age)
++            || saved.tag.feature != r.request_digest.to_string()
++            || self.witness.as_slice() != saved.checksum.as_bytes()
++        {
++            return None;
++        }
++        Some((r, age))
++    }
++
++    fn negative_cases(&self, good: &[u8], c: &NeuronRuntimeConfigV1,
++                      request: &NeuronFeatureRequestV1, max: u64) {
++        // All hostile-to-consistency variants are re-encoded with a VALID
++        // checksum. The feature receipt remains valid. First 16 cases also
++        // supply a matching file to isolate admission checks from file checks.
++        for index in 0..17 {
++            let mut w: Saved = checked(serde_json::from_slice(good));
++            match index {
++                0 => w.sampled = [w.sampled[0]+1, w.sampled[1]+1], // Same interval.
++                1 => w.tag.epoch += 1,
++                2 => w.tag.operation.push_str("-other"),
++                3 => w.tag.scope = d("other-scope").to_string(),
++                4 => w.tag.semantic = d("other-request").to_string(),
++                5 => w.tag.request_id.push_str("-other"),
++                6 => w.tag.feature = d("other-feature").to_string(),
++                7 => w.tag.model_input = d("other-input").to_string(),
++                8 => w.tag.generation += 1,
++                9 => w.tag.definition = d("other-definition").to_string(),
++                10 => w.tag.frontier = d("other-frontier").to_string(),
++                11 => w.tag.writer_epoch += 1,
++                12 => w.tag.revision += 1,
++                13 => w.tag.deadline += 1,
++                14 => w.sampled[1] = w.sampled[0]-1,
++                15 => w.sampled[1] = w.tag.deadline,
++                16 => w.sampled[1] += 1, // In bounds but not the host sample.
++                _ => unreachable!(),
++            }
++            w.checksum = Saved::bind(checked(w.receipt.parse()), w.sampled, &w.tag);
++            let encoded = checked(serde_json::to_vec(&w));
++            assert!(Saved::decode(&encoded, c, request).is_ok());
++            let mut g = self.clone();
++            if index != 16 {
++                g.witness = w.checksum.into_bytes();
++            }
++            assert!(g.verify(&encoded, c, request, max).is_none(), "accepted case {index}");
++        }
++        let mut missing = self.clone();
++        missing.witness.clear();
++        assert!(missing.verify(good, c, request, max).is_none());
++        assert!(self.verify(good, c, request, 0).is_none());
++    }
++}
++
+ impl Saved {
+-    // Detect mismatch and accidental corruption, not malicious re-signing.
+-    fn bind(d: Digest32, pair: [u64;2]) -> String {
+-        let mut b = b"hepta.test.timed.response.v1".to_vec();
++    fn bind(d: Digest32, pair: [u64;2], tag: &ClockTag) -> String {
++        let mut b = b"hepta.test.timed.response.v2".to_vec();
+         b.extend_from_slice(d.as_array());
+         for value in pair { b.extend_from_slice(&value.to_le_bytes()); }
++        b.extend_from_slice(&checked(serde_json::to_vec(tag)));
+         Digest32::of_bytes(&b).to_string()
+     }
+ 
+-    fn recover_age(bytes: &[u8], c: &NeuronRuntimeConfigV1, request: &NeuronFeatureRequestV1,
+-                   deadline: u64, max: u64) -> Option<(Digest32,u64)> {
+-        let r = Self::decode(bytes,c,request).ok()?;
+-        let saved: Self = serde_json::from_slice(bytes).ok()?;
+-        let [start,stop] = saved.sampled;
+-        let age = stop.checked_sub(start)?;
+-        if age > max || stop >= deadline { return None; }
+-        Some((r.request_digest,age))
+-    }
+-
+-    fn persist(name: &str, r: &NeuronFeatureReceiptV1, pair: [u64; 2]) {
++    fn persist(name: &str, r: &NeuronFeatureReceiptV1, pair: [u64; 2], tag: &ClockTag) {
+         assert_eq!(r.authority, AuthorityPosture::DENY_ALL);
+         assert_eq!(r.status, NeuronFeatureTerminalStatusV1::Succeeded);
+         let wire = Self {
+@@ -65,8 +186,14 @@
+             queue: r.queue_age_micros,
+             latency: r.latency_micros,
+             sampled: pair,
+-            checksum: Self::bind(r.receipt_digest,pair),
++            checksum: Self::bind(r.receipt_digest,pair,tag),
++            tag: tag.clone(),
+         };
++        if name == "second" {
++            let mut evidence = checked(OpenOptions::new().create_new(true).write(true).open("clock"));
++            checked(evidence.write_all(wire.checksum.as_bytes()));
++            checked(evidence.sync_all());
++        }
+         let mut out = checked(OpenOptions::new().create_new(true).write(true).open(name));
+         checked(out.write_all(&checked(serde_json::to_vec(&wire))));
+         checked(out.sync_all());
+@@ -104,7 +231,7 @@
+             authority: AuthorityPosture::DENY_ALL,
+         };
+         verify_neuron_feature_receipt_v1(request, &r).map_err(|_| NeuronModelError::Rejected)?;
+-        if w.checksum != Self::bind(r.receipt_digest,w.sampled) {
++        if w.checksum != Self::bind(r.receipt_digest,w.sampled,&w.tag) {
+             return Err(NeuronModelError::Rejected);
+         }
+         Ok(r)
+@@ -112,6 +239,7 @@
+ }
+ 
+ struct ChildPort<'a> {
++    tag: ClockTag,
+     replay: Replay<'a>,
+     frame: &'a Frame,
+     first: bool,
+@@ -125,7 +253,7 @@
+     ) -> Result<NeuronFeatureReceiptV1, NeuronModelError> {
+         let r = self.replay.execute_feature(request)?;
+         assert_eq!(r.output_digest.to_string(), self.frame.feature);
+-        Saved::persist(if self.first { "first" } else { "second" }, &r, self.samples.get());
++        Saved::persist(if self.first { "first" } else { "second" }, &r, self.samples.get(), &self.tag);
+         if !self.first && self.cut == RESPONDED {
+             process::exit(RESPONDED); // The journal does not yet hold the host sample.
+         }
+@@ -134,6 +262,8 @@
+ }
+ 
+ struct ReadOnly<'a> {
++    guard: Option<&'a ClockGuard>,
++    max: u64,
+     runtime: &'a NeuronRuntimeConfigV1,
+     response: Option<&'a [u8]>,
+     calls: usize,
+@@ -144,7 +274,10 @@
+         &mut self, request: &NeuronFeatureRequestV1,
+     ) -> Result<Option<NeuronFeatureReceiptV1>, NeuronModelError> {
+         self.calls += 1;
+-        self.response.map(|b| Saved::decode(b, self.runtime, request)).transpose()
++        self.response.map(|b| {
++            self.guard.and_then(|g| g.verify(b, self.runtime, request, self.max))
++                .map(|pair| pair.0).ok_or(NeuronModelError::Rejected)
++        }).transpose()
+     }
+ }
+ 
+@@ -179,6 +312,9 @@
+         let CellStepEntryV1::Ready(prepared) = step else { panic!("early replay") };
+         let samples = std::cell::Cell::new([0_u64;2]);
+         let mut port = ChildPort {
++            tag: ClockTag::new(&prepared.snapshot, &prepared.input,
++                checked(canonical_cell_step_request_digest_v1(def, &prepared.input)),
++                &crate::cell_inference::feature_request(&prepared.model_request)),
+             samples: &samples,
+             replay: Replay {
+                 runtime: &def.runtime, expected: &encoder, saved: None,
+@@ -216,7 +352,7 @@
+ 
+ impl Drop for Scratch {
+     fn drop(&mut self) {
+-        for name in ["first", "second"] {
++        for name in ["first", "second", "clock"] {
+             let _ = fs::remove_file(self.0.0.join(name));
+         }
+         // Files then removes its own journal, witness and temporary directory.
+@@ -264,8 +400,11 @@
+         let mut bad:Saved = checked(serde_json::from_slice(&good));
+         bad.sampled[0] += 1;
+         let corrupt = checked(serde_json::to_vec(&bad));
+-        let parse = |b:&[u8]| Saved::recover_age(b,&def.runtime,&feature,req.deadline_micros,
+-                                                def.max_queue_age_micros);
++        let guard = ClockGuard::load(files, &owner, &spec, &req, saved);
++        let parse = |b:&[u8]| guard.verify(b, &def.runtime, &feature, def.max_queue_age_micros)
++            .map(|(r, age)| (r.request_digest, age));
++        guard.negative_cases(&good, &def.runtime, &feature, def.max_queue_age_micros);
++        assert_eq!(checked(owner.pending_inference(&req.scope)), pending);
+         for b in [&stale[..],&good[..good.len()-1],&corrupt[..]] {
+             assert!(parse(b).is_none());
+         }
+@@ -295,7 +434,8 @@
+             Err(CellExecutionError::InferencePending)
+         ));
+         if cut == ADMITTED {
+-            let mut port = ReadOnly { runtime: &def.runtime, response: None, calls: 0 };
++            assert!(!files.0.join("clock").exists());
++            let mut port = ReadOnly { guard: None, max: def.max_queue_age_micros, runtime: &def.runtime, response: None, calls: 0 };
+             assert!(matches!(
+                 recover_cell_inference(def, &owner, &encoder, req.clone(), &mut port, now+3),
+                 Err(CellExecutionError::UnmeasuredQueueCost)
+@@ -305,13 +445,16 @@
+             assert_eq!(files.image(), image);
+             return None;
+         }
++        let guard = ClockGuard::load(files, &owner, &spec, &req, saved);
+         let good = checked(fs::read(&second));
++        let feature = crate::cell_inference::feature_request(&saved.model_request);
++        guard.negative_cases(&good, &def.runtime, &feature, def.max_queue_age_micros);
+         let stale = checked(fs::read(files.0.join("first")));
+         let mut changed: Saved = checked(serde_json::from_slice(&good));
+         changed.drive[0] ^= 1;
+         let altered = checked(serde_json::to_vec(&changed));
+         for bytes in [None, Some(&stale[..]), Some(&good[..good.len()-1]), Some(&altered[..])] {
+-            let mut ro = ReadOnly { runtime: &def.runtime, response: bytes, calls: 0 };
++            let mut ro = ReadOnly { guard: Some(&guard), max: def.max_queue_age_micros, runtime: &def.runtime, response: bytes, calls: 0 };
+             let outcome = recover_cell_inference(def, &owner, &encoder, req.clone(), &mut ro, now+3);
+             if bytes.is_none() {
+                 assert!(matches!(outcome, Err(CellExecutionError::InferencePending)));
+@@ -322,7 +465,7 @@
+             assert_eq!(checked(owner.pending_inference(&req.scope)), pending);
+             assert_eq!(files.image(), image);
+         }
+-        let mut ro = ReadOnly { runtime: &def.runtime, response: Some(&good), calls: 0 };
++        let mut ro = ReadOnly { guard: Some(&guard), max: def.max_queue_age_micros, runtime: &def.runtime, response: Some(&good), calls: 0 };
+         let step = checked(recover_cell_inference(def, &owner, &encoder, req.clone(), &mut ro, now+3));
+         assert_eq!(ro.calls, 1);
+         let proposal = checked(decide_cell(step, now+4));
+@@ -355,7 +498,7 @@
+ }
+ 
+ #[test]
+-fn registered_timed_response() {
++fn registered_bound_clock() {
+     assert_eq!(Digest32::of_bytes(DATA).to_string(), PIN);
+     let packets: [Packet; 4] = checked(serde_json::from_slice(DATA));
+     if let Some(value) = std::env::var_os(CHILD) {

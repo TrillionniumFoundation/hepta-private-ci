@@ -1,0 +1,92 @@
+{
+  "scope": "offline CPU Linux x86_64, captured test summary subset, no live calls or independent signatures",
+  "host_commit": "f49b329c57c5ac812d5a6dbf1a5c3675b64e538c",
+  "tree": "0a492d6f3207afb37e70f2963dc75603cec70870",
+  "regular_files": 10449,
+  "manifest_sha256": "8b1fd92a82ff9166131a74cfc2a2e7ed6f78566c41ceab0ef0ff000678088873",
+  "toolchain": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+  "records": {
+    "layer1": {
+      "tests": [
+        "test causal_registered::registered_physical_cell ... ok"
+      ],
+      "result": "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 347 filtered out; finished in 0.07s"
+    },
+    "layer1_suite": {
+      "tests": [
+        "test causal_registered::registered_physical_cell ... ok"
+      ],
+      "result": "test result: ok. 348 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 185.28s",
+      "files": {
+        "lib.rs": "fd3c2e5913a6f7539af3582878bb0d7b137a0fa34204cbe44d9995dda8c396fb",
+        "causal_registered.rs": "43196b58894989dfd4c2e748ff362adf39034e8170965f5e993ea7368e41221b",
+        "readouts.json": "297a88de9a61997330d10cc9908dfc3d721fc0df6757bf15cf2dc1aaffd96bc4"
+      }
+    },
+    "layer2": {
+      "tests": [
+        "test causal_registered::worker::registered_journal_handoff ... ok"
+      ],
+      "result": "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 348 filtered out; finished in 25.30s"
+    },
+    "layer2_suite": {
+      "tests": [
+        "test causal_registered::registered_physical_cell ... ok",
+        "test causal_registered::worker::registered_journal_handoff ... ok"
+      ],
+      "result": "test result: ok. 349 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 97.13s",
+      "files": {
+        "lib.rs": "fd3c2e5913a6f7539af3582878bb0d7b137a0fa34204cbe44d9995dda8c396fb",
+        "causal_registered.rs": "47954a04477f183f6e7b1a44fda002de88fdda60be2f9bfe1c9768cf8fcc92dd",
+        "readouts.json": "297a88de9a61997330d10cc9908dfc3d721fc0df6757bf15cf2dc1aaffd96bc4",
+        "causal_worker.rs": "ef5cf72d844dbb2c70b46a080cd1bdd571da4f4442778f8a6b6fc56f14d748d3"
+      }
+    },
+    "layer3": {
+      "tests": [
+        "test causal_registered::worker::reopen::registered_process_reopen ... ok"
+      ],
+      "result": "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 349 filtered out; finished in 142.62s"
+    },
+    "head_projection": {
+      "tests": [],
+      "result": "sizes 3 bytes 18159 sha256 8d48389df7361a1fa13adaadf8d7b92a76af43fe84eb5f104a35e8650eda8f2b"
+    },
+    "layer3_suite": {
+      "tests": [
+        "test causal_registered::registered_physical_cell ... ok",
+        "test causal_registered::worker::registered_journal_handoff ... ok",
+        "test causal_registered::worker::reopen::registered_process_reopen ... ok"
+      ],
+      "result": "test result: ok. 350 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 56.18s",
+      "files": {
+        "lib.rs": "fd3c2e5913a6f7539af3582878bb0d7b137a0fa34204cbe44d9995dda8c396fb",
+        "causal_registered.rs": "47954a04477f183f6e7b1a44fda002de88fdda60be2f9bfe1c9768cf8fcc92dd",
+        "readouts.json": "297a88de9a61997330d10cc9908dfc3d721fc0df6757bf15cf2dc1aaffd96bc4",
+        "causal_worker.rs": "f6e6139dcc2b45d017f08182638c533689dce1e14653dd3d1beb95b6a4c97498",
+        "causal_reopen.rs": "8927633fd08daf796516fcac2949b8e74b45a05ec9c078e1f251a07b7f050932"
+      }
+    },
+    "timed": {
+      "tests": [
+        "test causal_registered::worker::reopen::registered_timed_response ... ok"
+      ],
+      "result": "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 349 filtered out; finished in 22.16s"
+    },
+    "timed_suite": {
+      "tests": [
+        "test causal_registered::registered_physical_cell ... ok",
+        "test causal_registered::worker::registered_journal_handoff ... ok",
+        "test causal_registered::worker::reopen::registered_timed_response ... ok"
+      ],
+      "result": "test result: ok. 350 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 84.00s",
+      "files": {
+        "lib.rs": "fd3c2e5913a6f7539af3582878bb0d7b137a0fa34204cbe44d9995dda8c396fb",
+        "causal_registered.rs": "47954a04477f183f6e7b1a44fda002de88fdda60be2f9bfe1c9768cf8fcc92dd",
+        "readouts.json": "297a88de9a61997330d10cc9908dfc3d721fc0df6757bf15cf2dc1aaffd96bc4",
+        "causal_worker.rs": "f6e6139dcc2b45d017f08182638c533689dce1e14653dd3d1beb95b6a4c97498",
+        "causal_reopen.rs": "0fc444a56c9f5a6f4077f83d9c3abac9d37baff476db4a63cbf5f56a8612a041"
+      }
+    }
+  }
+}

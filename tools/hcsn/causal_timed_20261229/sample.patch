@@ -1,0 +1,190 @@
+--- a/codex-rs/hepta-neuron/src/causal_reopen.rs
++++ b/codex-rs/hepta-neuron/src/causal_reopen.rs
+@@ -4,8 +4,8 @@
+ use std::io::Write;
+ use std::process::{self, Command};
+ 
+-const CASE: &str = "causal_registered::worker::reopen::registered_process_reopen";
+-const CHILD: &str = "HCSN_REGISTERED_REOPEN_CHILD_V1";
++const CASE: &str = "causal_registered::worker::reopen::registered_timed_response";
++const CHILD: &str = "HCSN_TIMED_CHILD_V1";
+ const ADMITTED: i32 = 71;
+ const RESPONDED: i32 = 72;
+ const MEASURED: i32 = 73;
+@@ -27,10 +27,30 @@
+     transient: u64,
+     queue: u64,
+     latency: u64,
++    sampled: [u64; 2],
++    checksum: String,
+ }
+ 
+ impl Saved {
+-    fn persist(name: &str, r: &NeuronFeatureReceiptV1) {
++    // Detect mismatch and accidental corruption, not malicious re-signing.
++    fn bind(d: Digest32, pair: [u64;2]) -> String {
++        let mut b = b"hepta.test.timed.response.v1".to_vec();
++        b.extend_from_slice(d.as_array());
++        for value in pair { b.extend_from_slice(&value.to_le_bytes()); }
++        Digest32::of_bytes(&b).to_string()
++    }
++
++    fn recover_age(bytes: &[u8], c: &NeuronRuntimeConfigV1, request: &NeuronFeatureRequestV1,
++                   deadline: u64, max: u64) -> Option<(Digest32,u64)> {
++        let r = Self::decode(bytes,c,request).ok()?;
++        let saved: Self = serde_json::from_slice(bytes).ok()?;
++        let [start,stop] = saved.sampled;
++        let age = stop.checked_sub(start)?;
++        if age > max || stop >= deadline { return None; }
++        Some((r.request_digest,age))
++    }
++
++    fn persist(name: &str, r: &NeuronFeatureReceiptV1, pair: [u64; 2]) {
+         assert_eq!(r.authority, AuthorityPosture::DENY_ALL);
+         assert_eq!(r.status, NeuronFeatureTerminalStatusV1::Succeeded);
+         let wire = Self {
+@@ -44,6 +64,8 @@
+             transient: r.transient_allocation_bytes,
+             queue: r.queue_age_micros,
+             latency: r.latency_micros,
++            sampled: pair,
++            checksum: Self::bind(r.receipt_digest,pair),
+         };
+         let mut out = checked(OpenOptions::new().create_new(true).write(true).open(name));
+         checked(out.write_all(&checked(serde_json::to_vec(&wire))));
+@@ -82,6 +104,9 @@
+             authority: AuthorityPosture::DENY_ALL,
+         };
+         verify_neuron_feature_receipt_v1(request, &r).map_err(|_| NeuronModelError::Rejected)?;
++        if w.checksum != Self::bind(r.receipt_digest,w.sampled) {
++            return Err(NeuronModelError::Rejected);
++        }
+         Ok(r)
+     }
+ }
+@@ -91,6 +116,7 @@
+     frame: &'a Frame,
+     first: bool,
+     cut: i32,
++    samples: &'a std::cell::Cell<[u64;2]>,
+ }
+ 
+ impl NeuronInferenceControlPort for ChildPort<'_> {
+@@ -99,9 +125,9 @@
+     ) -> Result<NeuronFeatureReceiptV1, NeuronModelError> {
+         let r = self.replay.execute_feature(request)?;
+         assert_eq!(r.output_digest.to_string(), self.frame.feature);
+-        Saved::persist(if self.first { "first" } else { "second" }, &r);
++        Saved::persist(if self.first { "first" } else { "second" }, &r, self.samples.get());
+         if !self.first && self.cut == RESPONDED {
+-            process::exit(RESPONDED); // No host queue measurement persisted yet.
++            process::exit(RESPONDED); // The journal does not yet hold the host sample.
+         }
+         Ok(r)
+     }
+@@ -151,7 +177,9 @@
+         let now = req.monotonic_micros;
+         let step = checked(enter_cell_step(def, &owner, &encoder, req, now));
+         let CellStepEntryV1::Ready(prepared) = step else { panic!("early replay") };
++        let samples = std::cell::Cell::new([0_u64;2]);
+         let mut port = ChildPort {
++            samples: &samples,
+             replay: Replay {
+                 runtime: &def.runtime, expected: &encoder, saved: None,
+                 lose_reply: false, reads: 0,
+@@ -161,6 +189,9 @@
+         let mut clock = now;
+         let inferred = checked(infer_cell_with_clock(*prepared, &mut owner, &mut port, || {
+             clock += 1;
++            let mut pair = samples.get();
++            pair[(clock-now-1) as usize] = clock;
++            samples.set(pair);
+             if !first && cut == ADMITTED && clock == now+2 {
+                 process::exit(ADMITTED); // Admission synced, before dispatch.
+             }
+@@ -222,29 +253,54 @@
+     let prior = forecast(first);
+     let (req, encoder) = frame_input(&spec, t, frame, &prior);
+     let now = req.monotonic_micros;
++    // Repair only from the raw verified second response and original samples.
++    if cut==RESPONDED {
++        let pending = checked(owner.pending_inference(&req.scope));
++        let saved = pending.as_ref().expect("no admission");
++        assert_eq!(saved.host_queue_age_micros,None);
++        let feature = crate::cell_inference::feature_request(&saved.model_request);
++        let good = checked(fs::read(files.0.join("second")));
++        let stale = checked(fs::read(files.0.join("first")));
++        let mut bad:Saved = checked(serde_json::from_slice(&good));
++        bad.sampled[0] += 1;
++        let corrupt = checked(serde_json::to_vec(&bad));
++        let parse = |b:&[u8]| Saved::recover_age(b,&def.runtime,&feature,req.deadline_micros,
++                                                def.max_queue_age_micros);
++        for b in [&stale[..],&good[..good.len()-1],&corrupt[..]] {
++            assert!(parse(b).is_none());
++        }
++        let (request_digest,age) = parse(&good).expect("missing timed response");
++        assert_eq!(files.image(), image);
++        assert!(owner.record_host_queue_age(&req.scope,&req.operation_id,
++                                            Digest32::ZERO,age).is_err());
++        assert_eq!(files.image(), image);
++        checked(owner.record_host_queue_age(&req.scope,&req.operation_id,request_digest,age));
++        let filled = files.image();
++        checked(owner.record_host_queue_age(&req.scope,&req.operation_id,request_digest,age));
++        assert_eq!(files.image(),filled);
++        assert!(owner.record_host_queue_age(&req.scope,&req.operation_id,request_digest,age+1).is_err());
++        assert_eq!(files.image(),filled);
++        drop(owner);
++        owner = checked(files.open(&spec));
++    }
++    let image = files.image();
+     let pending = checked(owner.pending_inference(&req.scope));
+     let second = files.0.join("second");
+     assert_eq!(second.exists(), cut != ADMITTED);
+     if cut != COMMITTED {
+         let saved = pending.as_ref().expect("missing admission");
+-        assert_eq!(saved.host_queue_age_micros, (cut == MEASURED).then_some(1));
++        assert_eq!(saved.host_queue_age_micros, (cut == MEASURED || cut == RESPONDED).then_some(1));
+         assert!(matches!(
+             enter_cell_step(def, &owner, &encoder, req.clone(), now+3),
+             Err(CellExecutionError::InferencePending)
+         ));
+-        if cut != MEASURED {
++        if cut == ADMITTED {
+             let mut port = ReadOnly { runtime: &def.runtime, response: None, calls: 0 };
+             assert!(matches!(
+                 recover_cell_inference(def, &owner, &encoder, req.clone(), &mut port, now+3),
+                 Err(CellExecutionError::UnmeasuredQueueCost)
+             ));
+             assert_eq!(port.calls, 0);
+-            // Independent inspection of the fixture file after the host refusal.
+-            if cut == RESPONDED {
+-                let feature = crate::cell_inference::feature_request(&saved.model_request);
+-                let raw = checked(Saved::decode(&checked(fs::read(second)), &def.runtime, &feature));
+-                assert_eq!(raw.output_digest.to_string(), frame.feature);
+-            }
+             assert_eq!(checked(owner.pending_inference(&req.scope)), pending);
+             assert_eq!(files.image(), image);
+             return None;
+@@ -299,7 +355,7 @@
+ }
+ 
+ #[test]
+-fn registered_process_reopen() {
++fn registered_timed_response() {
+     assert_eq!(Digest32::of_bytes(DATA).to_string(), PIN);
+     let packets: [Packet; 4] = checked(serde_json::from_slice(DATA));
+     if let Some(value) = std::env::var_os(CHILD) {
+@@ -308,9 +364,10 @@
+     for index in 0..8 {
+         let packet = &packets[index/2];
+         assert!(check_parent(packet, index, ADMITTED).is_none());
+-        assert!(check_parent(packet, index, RESPONDED).is_none());
++        let repaired=check_parent(packet, index, RESPONDED).expect("timed receipt");
+         let recovered = check_parent(packet, index, MEASURED).expect("recovery");
+         let committed = check_parent(packet, index, COMMITTED).expect("replay");
+         assert_eq!(recovered, committed);
+-    }
+-}
++        assert_eq!(repaired, committed);
++    }
++}
