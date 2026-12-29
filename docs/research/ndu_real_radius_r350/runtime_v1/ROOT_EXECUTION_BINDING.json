@@ -1,0 +1,78 @@
+{
+  "H_processes_so_far": 0,
+  "canonical_execute_scope": "execute only the real plan request-id; no extra execute switches",
+  "entry": {
+    "arguments": [],
+    "bytes": 11550,
+    "filename": "LAUNCH.py",
+    "private_scientific_source_embedded": false,
+    "sha256": "8e1785d488b1c59c4dc921bd34a82c2e70977b85fa7d6b7c771ebd420c43003e"
+  },
+  "fault_command": [
+    "python3",
+    "-I",
+    "-B",
+    "PURE_METADATA_FAULTS.py"
+  ],
+  "fault_scope": "exact owner-class AST with metadata-only stubs; no enclosure/radial import",
+  "input_environment": "HEPTA_PRIVATE_INPUT_ROOT",
+  "known_plan_flags_from_parent": [
+    "--colab-private-inputs-cpu600-v1",
+    "--private-input-manifest"
+  ],
+  "only_explicit_artifact": "R350_EVIDENCE.tar.gz",
+  "pending_actual_binding": {
+    "accepted_plan_fields": null,
+    "account": null,
+    "normal_plan_request_id": null,
+    "private_manifest_path": null,
+    "staging_paths": null
+  },
+  "pending_reason": "Root alone binds actual ownership/runtime/private schema; no guessed credentials or plan",
+  "private_input_total_bytes": 3678812,
+  "private_inputs": [
+    {
+      "bytes": 179027,
+      "filename": "r350-source.json",
+      "sha256": "74c1581ad75b35768889ee8db19de6cdb0c831d5d9426d7196f179c83dd265c4"
+    },
+    {
+      "bytes": 3499785,
+      "filename": "R350_SAVED_INPUTS.original.tar.gz",
+      "sha256": "e9bb0fa29f30a173b837eaf84f7900a5a4af939f76a9ecb83cbb54e5375b81bb"
+    }
+  ],
+  "required_profile": "private-ml-cpu600-as16g-art96m-v1",
+  "resources": {
+    "alarm_seconds": 590,
+    "archive_bytes_max": 4194303,
+    "archive_input_reads_bytes_max": 67108864,
+    "archive_roundtrip_expanded_bytes_max": 41943040,
+    "cpu_soft_hard_seconds": [
+      550,
+      560
+    ],
+    "expanded_input_tar_bytes_max": 23068672,
+    "finalization_seconds": 580,
+    "input_logical_read_bytes_max": 100663296,
+    "internal_address_space_bytes": 1073741824,
+    "parent_cpu_cores": 1,
+    "parent_wall_seconds": 600,
+    "private_input_total_bytes_max": 8388608,
+    "private_single_input_bytes_max": 4194303,
+    "profile_required": "private-ml-cpu600-as16g-art96m-v1",
+    "public_source_bytes_max": 262144,
+    "result_file_max": 512,
+    "result_raw_bytes_max": 33554432,
+    "result_single_bytes_max": 2097152,
+    "science_seconds": 480,
+    "source_deployment_bytes_max": 1572864
+  },
+  "schema": "hepta.r350.root-execution-binding.v1",
+  "scientific_entries_so_far": 0,
+  "source_freeze": {
+    "bytes": 5426,
+    "sha256": "3f7c98c2b22f2fd49f5b2c13313ea35fed3c286f43daf43149d273bdc4bd9422"
+  },
+  "status": "SOURCE_ONLY; seven metadata fault checks authored but not executed"
+}
