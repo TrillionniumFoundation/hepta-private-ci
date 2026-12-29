@@ -1,0 +1,1193 @@
+{
+  "schema": "hepta.useful-memory-independent-review.v1",
+  "review_passed": true,
+  "scientific_reruns": 0,
+  "original_result": {
+    "bytes": 2298011,
+    "sha256": "d972b5651e0d903506e00fd7dab2df0f83c9810c6ec35c7aa551c22518e0dbbc"
+  },
+  "original_receipt": {
+    "bytes": 6332,
+    "sha256": "57d5780693763384f9eac08c92daa690327f4fa0667a8db9416aaa94c4648030"
+  },
+  "scientific_source_freeze": "545b2234906ebfb2ba8ebf2c8fa475076a459fdcb10e676642f8e9b71300a531",
+  "original_private_files_verified": 28,
+  "checkpoints_private_and_verified": 12,
+  "source_files_verified": 12,
+  "selected_case_count": 128,
+  "model_lag_cases": 6144,
+  "exact_window_training_matches": 0,
+  "repeated_prefix_pairs": 0,
+  "aggregation_max_abs_error": 0.0,
+  "all_sealed_before_confirmation": true,
+  "all_selected_steps": [
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100
+  ],
+  "science_seconds": 42.90961473900097,
+  "child_seconds": 44.86161037000056,
+  "child_peak_rss_kib": 430092,
+  "resources": {
+    "address_space_limit": [
+      2147483648,
+      2147483648
+    ],
+    "cpu_affinity": [
+      30,
+      31
+    ],
+    "threads": {
+      "MKL_NUM_THREADS": "2",
+      "NUMEXPR_NUM_THREADS": "2",
+      "OMP_NUM_THREADS": "2",
+      "OPENBLAS_NUM_THREADS": "2"
+    }
+  },
+  "confirmation_bigram": {
+    "nll_nats_per_byte": 2.337201612329482,
+    "bits_per_byte": 3.3718691756654335,
+    "target_bytes": 173278,
+    "train_smoothing": 0.1
+  },
+  "models": [
+    {
+      "arm": "fast_baseline",
+      "seed": 2963,
+      "selected_step": 100,
+      "nll_nats_per_byte": 2.426095005294692,
+      "lags": [
+        {
+          "lag": 0,
+          "wrong_minus_correct": {
+            "mean": 0.002929143167307302,
+            "median": 0.0022441913170041516,
+            "positive": 77,
+            "negative": 51,
+            "equal": 0,
+            "minimum": -0.011912365967873484,
+            "maximum": 0.04265146143734455
+          },
+          "absent_minus_correct": {
+            "mean": 0.021311651730457015,
+            "median": 0.01922096058842726,
+            "positive": 110,
+            "negative": 18,
+            "equal": 0,
+            "minimum": -0.04293495375895873,
+            "maximum": 0.08583767665550113
+          }
+        },
+        {
+          "lag": 32,
+          "wrong_minus_correct": {
+            "mean": 4.121861820749473e-07,
+            "median": -3.958120942115784e-09,
+            "positive": 54,
+            "negative": 73,
+            "equal": 1,
+            "minimum": -7.82310962677002e-08,
+            "maximum": 5.287089152261615e-05
+          },
+          "absent_minus_correct": {
+            "mean": 1.1010024536517449e-07,
+            "median": -3.4924596548080444e-10,
+            "positive": 63,
+            "negative": 64,
+            "equal": 1,
+            "minimum": -9.546056389808655e-08,
+            "maximum": 1.43066281452775e-05
+          }
+        },
+        {
+          "lag": 128,
+          "wrong_minus_correct": {
+            "mean": 0.0,
+            "median": 0.0,
+            "positive": 0,
+            "negative": 0,
+            "equal": 128,
+            "minimum": 0.0,
+            "maximum": 0.0
+          },
+          "absent_minus_correct": {
+            "mean": 0.0,
+            "median": 0.0,
+            "positive": 0,
+            "negative": 0,
+            "equal": 128,
+            "minimum": 0.0,
+            "maximum": 0.0
+          }
+        },
+        {
+          "lag": 256,
+          "wrong_minus_correct": {
+            "mean": 0.0,
+            "median": 0.0,
+            "positive": 0,
+            "negative": 0,
+            "equal": 128,
+            "minimum": 0.0,
+            "maximum": 0.0
+          },
+          "absent_minus_correct": {
+            "mean": 0.0,
+            "median": 0.0,
+            "positive": 0,
+            "negative": 0,
+            "equal": 128,
+            "minimum": 0.0,
+            "maximum": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "arm": "duration_spectrum",
+      "seed": 2963,
+      "selected_step": 100,
+      "nll_nats_per_byte": 2.5544725294653294,
+      "lags": [
+        {
+          "lag": 0,
+          "wrong_minus_correct": {
+            "mean": 0.0004842944426854956,
+            "median": 0.0003087774966843426,
+            "positive": 74,
+            "negative": 54,
+            "equal": 0,
+            "minimum": -0.02016226458363235,
+            "maximum": 0.018468314316123724
+          },
+          "absent_minus_correct": {
+            "mean": 0.018246605427975737,
+            "median": 0.02010078984312713,
+            "positive": 113,
+            "negative": 15,
+            "equal": 0,
+            "minimum": -0.031609416007995605,
+            "maximum": 0.05170380452182144
+          }
+        },
+        {
+          "lag": 32,
+          "wrong_minus_correct": {
+            "mean": 9.875068735709647e-05,
+            "median": 7.392128463834524e-05,
+            "positive": 70,
+            "negative": 58,
+            "equal": 0,
+            "minimum": -0.004167004022747278,
+            "maximum": 0.007504443638026714
+          },
+          "absent_minus_correct": {
+            "mean": 0.0014986251412665297,
+            "median": 0.0019843278569169343,
+            "positive": 97,
+            "negative": 31,
+            "equal": 0,
+            "minimum": -0.008956960868090391,
+            "maximum": 0.006524759577587247
+          }
+        },
+        {
+          "lag": 128,
+          "wrong_minus_correct": {
+            "mean": -1.7118746654887218e-05,
+            "median": -9.37609001994133e-06,
+            "positive": 61,
+            "negative": 67,
+            "equal": 0,
+            "minimum": -0.0016377322608605027,
+            "maximum": 0.0018318595830351114
+          },
+          "absent_minus_correct": {
+            "mean": 0.000301324882912013,
+            "median": 0.0003853482776321471,
+            "positive": 83,
+            "negative": 45,
+            "equal": 0,
+            "minimum": -0.0028569247806444764,
+            "maximum": 0.004286197712644935
+          }
+        },
+        {
+          "lag": 256,
+          "wrong_minus_correct": {
+            "mean": -2.7313991722621722e-05,
+            "median": 5.540146958082914e-06,
+            "positive": 66,
+            "negative": 62,
+            "equal": 0,
+            "minimum": -0.0010066286195069551,
+            "maximum": 0.0009173550643026829
+          },
+          "absent_minus_correct": {
+            "mean": -3.665495523819118e-05,
+            "median": -3.505055792629719e-05,
+            "positive": 58,
+            "negative": 70,
+            "equal": 0,
+            "minimum": -0.000905781053006649,
+            "maximum": 0.003036880516447127
+          }
+        }
+      ]
+    },
+    {
+      "arm": "hybrid_fast_slow",
+      "seed": 2963,
+      "selected_step": 100,
+      "nll_nats_per_byte": 2.4842297469886185,
+      "lags": [
+        {
+          "lag": 0,
+          "wrong_minus_correct": {
+            "mean": 0.0014753114257928246,
+            "median": 0.0014755495358258486,
+            "positive": 84,
+            "negative": 44,
+            "equal": 0,
+            "minimum": -0.01809658366255462,
+            "maximum": 0.01860685204155743
+          },
+          "absent_minus_correct": {
+            "mean": 0.015988603204050378,
+            "median": 0.016878068330697715,
+            "positive": 112,
+            "negative": 16,
+            "equal": 0,
+            "minimum": -0.03308055142406374,
+            "maximum": 0.04995195660740137
+          }
+        },
+        {
+          "lag": 32,
+          "wrong_minus_correct": {
+            "mean": 1.7211851400134037e-05,
+            "median": 4.005242954008281e-05,
+            "positive": 68,
+            "negative": 60,
+            "equal": 0,
+            "minimum": -0.0038920212537050247,
+            "maximum": 0.006814101943746209
+          },
+          "absent_minus_correct": {
+            "mean": 0.0005098939006984438,
+            "median": 0.0005748500116169453,
+            "positive": 81,
+            "negative": 47,
+            "equal": 0,
+            "minimum": -0.010843976633623242,
+            "maximum": 0.006665252149105072
+          }
+        },
+        {
+          "lag": 128,
+          "wrong_minus_correct": {
+            "mean": -4.7688653921795776e-05,
+            "median": -2.316225436516106e-05,
+            "positive": 58,
+            "negative": 70,
+            "equal": 0,
+            "minimum": -0.001475840515922755,
+            "maximum": 0.0015236686449497938
+          },
+          "absent_minus_correct": {
+            "mean": 1.838301909629081e-05,
+            "median": 2.0739971660077572e-05,
+            "positive": 67,
+            "negative": 61,
+            "equal": 0,
+            "minimum": -0.0025495821610093117,
+            "maximum": 0.002018262806814164
+          }
+        },
+        {
+          "lag": 256,
+          "wrong_minus_correct": {
+            "mean": -7.77361924519937e-06,
+            "median": -1.1031515896320343e-06,
+            "positive": 64,
+            "negative": 64,
+            "equal": 0,
+            "minimum": -0.000698904856108129,
+            "maximum": 0.0010576329077593982
+          },
+          "absent_minus_correct": {
+            "mean": -8.608304733570549e-05,
+            "median": -0.00011356511095073074,
+            "positive": 55,
+            "negative": 73,
+            "equal": 0,
+            "minimum": -0.0015230767894536257,
+            "maximum": 0.0010729278437793255
+          }
+        }
+      ]
+    },
+    {
+      "arm": "gru29",
+      "seed": 2963,
+      "selected_step": 100,
+      "nll_nats_per_byte": 3.183645340061101,
+      "lags": [
+        {
+          "lag": 0,
+          "wrong_minus_correct": {
+            "mean": 0.0013470875128405169,
+            "median": 0.00020452868193387985,
+            "positive": 80,
+            "negative": 48,
+            "equal": 0,
+            "minimum": -0.007038401439785957,
+            "maximum": 0.014559842646121979
+          },
+          "absent_minus_correct": {
+            "mean": 0.011617272553849034,
+            "median": 0.006541641429066658,
+            "positive": 101,
+            "negative": 27,
+            "equal": 0,
+            "minimum": -0.015926122665405273,
+            "maximum": 0.06639186851680279
+          }
+        },
+        {
+          "lag": 32,
+          "wrong_minus_correct": {
+            "mean": -1.6382546164095402e-07,
+            "median": 1.862645149230957e-09,
+            "positive": 65,
+            "negative": 60,
+            "equal": 3,
+            "minimum": -2.092495560646057e-05,
+            "maximum": 7.506459951400757e-07
+          },
+          "absent_minus_correct": {
+            "mean": 5.388574209064245e-07,
+            "median": -6.984919309616089e-08,
+            "positive": 50,
+            "negative": 78,
+            "equal": 0,
+            "minimum": -3.255903720855713e-06,
+            "maximum": 8.373893797397614e-05
+          }
+        },
+        {
+          "lag": 128,
+          "wrong_minus_correct": {
+            "mean": 0.0,
+            "median": 0.0,
+            "positive": 0,
+            "negative": 0,
+            "equal": 128,
+            "minimum": 0.0,
+            "maximum": 0.0
+          },
+          "absent_minus_correct": {
+            "mean": 0.0,
+            "median": 0.0,
+            "positive": 0,
+            "negative": 0,
+            "equal": 128,
+            "minimum": 0.0,
+            "maximum": 0.0
+          }
+        },
+        {
+          "lag": 256,
+          "wrong_minus_correct": {
+            "mean": 0.0,
+            "median": 0.0,
+            "positive": 0,
+            "negative": 0,
+            "equal": 128,
+            "minimum": 0.0,
+            "maximum": 0.0
+          },
+          "absent_minus_correct": {
+            "mean": 0.0,
+            "median": 0.0,
+            "positive": 0,
+            "negative": 0,
+            "equal": 128,
+            "minimum": 0.0,
+            "maximum": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "arm": "fast_baseline",
+      "seed": 2965,
+      "selected_step": 100,
+      "nll_nats_per_byte": 2.4148296760879004,
+      "lags": [
+        {
+          "lag": 0,
+          "wrong_minus_correct": {
+            "mean": 0.0025380820281952765,
+            "median": 0.0015601268969476223,
+            "positive": 79,
+            "negative": 49,
+            "equal": 0,
+            "minimum": -0.03289027576101944,
+            "maximum": 0.034184837713837624
+          },
+          "absent_minus_correct": {
+            "mean": 0.024147046349526136,
+            "median": 0.023920496983919293,
+            "positive": 118,
+            "negative": 10,
+            "equal": 0,
+            "minimum": -0.032580537837930024,
+            "maximum": 0.09884961711941287
+          }
+        },
+        {
+          "lag": 32,
+          "wrong_minus_correct": {
+            "mean": -8.040979082579724e-08,
+            "median": -1.7462298274040222e-09,
+            "positive": 61,
+            "negative": 66,
+            "equal": 1,
+            "minimum": -1.0843679774552584e-05,
+            "maximum": 5.07105141878128e-07
+          },
+          "absent_minus_correct": {
+            "mean": 1.75474951902288e-07,
+            "median": 4.0745362639427185e-10,
+            "positive": 64,
+            "negative": 64,
+            "equal": 0,
+            "minimum": -3.62517312169075e-07,
+            "maximum": 2.1355983335524797e-05
+          }
+        },
+        {
+          "lag": 128,
+          "wrong_minus_correct": {
+            "mean": 0.0,
+            "median": 0.0,
+            "positive": 0,
+            "negative": 0,
+            "equal": 128,
+            "minimum": 0.0,
+            "maximum": 0.0
+          },
+          "absent_minus_correct": {
+            "mean": 5.820766091346741e-11,
+            "median": 0.0,
+            "positive": 1,
+            "negative": 0,
+            "equal": 127,
+            "minimum": 0.0,
+            "maximum": 7.450580596923828e-09
+          }
+        },
+        {
+          "lag": 256,
+          "wrong_minus_correct": {
+            "mean": 0.0,
+            "median": 0.0,
+            "positive": 0,
+            "negative": 0,
+            "equal": 128,
+            "minimum": 0.0,
+            "maximum": 0.0
+          },
+          "absent_minus_correct": {
+            "mean": 0.0,
+            "median": 0.0,
+            "positive": 0,
+            "negative": 0,
+            "equal": 128,
+            "minimum": 0.0,
+            "maximum": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "arm": "duration_spectrum",
+      "seed": 2965,
+      "selected_step": 100,
+      "nll_nats_per_byte": 2.4880870069308445,
+      "lags": [
+        {
+          "lag": 0,
+          "wrong_minus_correct": {
+            "mean": 0.0010981353771057911,
+            "median": 0.0005921180709265172,
+            "positive": 76,
+            "negative": 52,
+            "equal": 0,
+            "minimum": -0.010336149949580431,
+            "maximum": 0.05721419723704457
+          },
+          "absent_minus_correct": {
+            "mean": 0.025638280868406582,
+            "median": 0.02614767587510869,
+            "positive": 112,
+            "negative": 16,
+            "equal": 0,
+            "minimum": -0.0354621100705117,
+            "maximum": 0.07298216014169157
+          }
+        },
+        {
+          "lag": 32,
+          "wrong_minus_correct": {
+            "mean": 0.0006095315375205246,
+            "median": 0.00015487824566662312,
+            "positive": 74,
+            "negative": 54,
+            "equal": 0,
+            "minimum": -0.0036421151598915458,
+            "maximum": 0.0398891766089946
+          },
+          "absent_minus_correct": {
+            "mean": 0.0014582232261091121,
+            "median": 0.0017687904764898121,
+            "positive": 92,
+            "negative": 36,
+            "equal": 0,
+            "minimum": -0.04861600510776043,
+            "maximum": 0.012939011678099632
+          }
+        },
+        {
+          "lag": 128,
+          "wrong_minus_correct": {
+            "mean": 0.0001452561141377373,
+            "median": 8.089508628472686e-05,
+            "positive": 76,
+            "negative": 52,
+            "equal": 0,
+            "minimum": -0.0011813195887953043,
+            "maximum": 0.003427981515415013
+          },
+          "absent_minus_correct": {
+            "mean": -8.676564721099567e-05,
+            "median": -1.7915968783199787e-05,
+            "positive": 62,
+            "negative": 66,
+            "equal": 0,
+            "minimum": -0.006688895053230226,
+            "maximum": 0.0032399074407294393
+          }
+        },
+        {
+          "lag": 256,
+          "wrong_minus_correct": {
+            "mean": -3.816536354861455e-05,
+            "median": -1.460174098610878e-05,
+            "positive": 63,
+            "negative": 65,
+            "equal": 0,
+            "minimum": -0.004214197164401412,
+            "maximum": 0.0006765173748135567
+          },
+          "absent_minus_correct": {
+            "mean": -0.00019715099369932432,
+            "median": -0.0001742010354064405,
+            "positive": 51,
+            "negative": 77,
+            "equal": 0,
+            "minimum": -0.010097230784595013,
+            "maximum": 0.0018589990213513374
+          }
+        }
+      ]
+    },
+    {
+      "arm": "hybrid_fast_slow",
+      "seed": 2965,
+      "selected_step": 100,
+      "nll_nats_per_byte": 2.433918167417359,
+      "lags": [
+        {
+          "lag": 0,
+          "wrong_minus_correct": {
+            "mean": 0.0024437018773824093,
+            "median": 0.00211570636020042,
+            "positive": 82,
+            "negative": 46,
+            "equal": 0,
+            "minimum": -0.015848437906242907,
+            "maximum": 0.06931388314114884
+          },
+          "absent_minus_correct": {
+            "mean": 0.022283597696969082,
+            "median": 0.02179222778067924,
+            "positive": 110,
+            "negative": 18,
+            "equal": 0,
+            "minimum": -0.06652326838229783,
+            "maximum": 0.07550465315580368
+          }
+        },
+        {
+          "lag": 32,
+          "wrong_minus_correct": {
+            "mean": 0.0005426240888937173,
+            "median": 9.58832970354706e-06,
+            "positive": 64,
+            "negative": 64,
+            "equal": 0,
+            "minimum": -0.003114888910204172,
+            "maximum": 0.06781175170908682
+          },
+          "absent_minus_correct": {
+            "mean": 0.001375924679223317,
+            "median": 0.0018523669859860092,
+            "positive": 88,
+            "negative": 40,
+            "equal": 0,
+            "minimum": -0.08306106709642336,
+            "maximum": 0.010987663874402642
+          }
+        },
+        {
+          "lag": 128,
+          "wrong_minus_correct": {
+            "mean": 9.037887457452598e-05,
+            "median": 2.7370682801119983e-05,
+            "positive": 71,
+            "negative": 57,
+            "equal": 0,
+            "minimum": -0.0011070146574638784,
+            "maximum": 0.0034383093006908894
+          },
+          "absent_minus_correct": {
+            "mean": 4.853647146774165e-05,
+            "median": 0.0001094029430532828,
+            "positive": 71,
+            "negative": 57,
+            "equal": 0,
+            "minimum": -0.01351768645690754,
+            "maximum": 0.0023740463657304645
+          }
+        },
+        {
+          "lag": 256,
+          "wrong_minus_correct": {
+            "mean": -2.103619635818177e-05,
+            "median": -4.1736639104783535e-06,
+            "positive": 60,
+            "negative": 68,
+            "equal": 0,
+            "minimum": -0.0006684708641842008,
+            "maximum": 0.0005616750277113169
+          },
+          "absent_minus_correct": {
+            "mean": -8.931892375585448e-05,
+            "median": -8.34771926747635e-05,
+            "positive": 46,
+            "negative": 82,
+            "equal": 0,
+            "minimum": -0.0007800942112226039,
+            "maximum": 0.0015964563935995102
+          }
+        }
+      ]
+    },
+    {
+      "arm": "gru29",
+      "seed": 2965,
+      "selected_step": 100,
+      "nll_nats_per_byte": 3.3047695754974766,
+      "lags": [
+        {
+          "lag": 0,
+          "wrong_minus_correct": {
+            "mean": 2.0664752810262144e-05,
+            "median": -4.675239324569702e-07,
+            "positive": 63,
+            "negative": 65,
+            "equal": 0,
+            "minimum": -6.974674761295319e-05,
+            "maximum": 0.00045652128756046295
+          },
+          "absent_minus_correct": {
+            "mean": 0.006947583155124448,
+            "median": 0.004248540848493576,
+            "positive": 95,
+            "negative": 33,
+            "equal": 0,
+            "minimum": -0.022385016083717346,
+            "maximum": 0.06048254668712616
+          }
+        },
+        {
+          "lag": 32,
+          "wrong_minus_correct": {
+            "mean": -3.5943230614066124e-09,
+            "median": -1.862645149230957e-09,
+            "positive": 58,
+            "negative": 67,
+            "equal": 3,
+            "minimum": -2.1420419216156006e-07,
+            "maximum": 1.955777406692505e-07
+          },
+          "absent_minus_correct": {
+            "mean": -1.576408976688981e-07,
+            "median": -2.3283064365386963e-08,
+            "positive": 54,
+            "negative": 73,
+            "equal": 1,
+            "minimum": -4.410743713378906e-06,
+            "maximum": 4.108995199203491e-06
+          }
+        },
+        {
+          "lag": 128,
+          "wrong_minus_correct": {
+            "mean": 0.0,
+            "median": 0.0,
+            "positive": 0,
+            "negative": 0,
+            "equal": 128,
+            "minimum": 0.0,
+            "maximum": 0.0
+          },
+          "absent_minus_correct": {
+            "mean": 7.275957614183426e-11,
+            "median": 0.0,
+            "positive": 5,
+            "negative": 1,
+            "equal": 122,
+            "minimum": -3.725290298461914e-09,
+            "maximum": 3.725290298461914e-09
+          }
+        },
+        {
+          "lag": 256,
+          "wrong_minus_correct": {
+            "mean": 0.0,
+            "median": 0.0,
+            "positive": 0,
+            "negative": 0,
+            "equal": 128,
+            "minimum": 0.0,
+            "maximum": 0.0
+          },
+          "absent_minus_correct": {
+            "mean": 0.0,
+            "median": 0.0,
+            "positive": 0,
+            "negative": 0,
+            "equal": 128,
+            "minimum": 0.0,
+            "maximum": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "arm": "fast_baseline",
+      "seed": 2967,
+      "selected_step": 100,
+      "nll_nats_per_byte": 2.3939009968828486,
+      "lags": [
+        {
+          "lag": 0,
+          "wrong_minus_correct": {
+            "mean": 0.004347250018781779,
+            "median": 0.0018313413893338293,
+            "positive": 85,
+            "negative": 43,
+            "equal": 0,
+            "minimum": -0.038215812121052295,
+            "maximum": 0.06979865074390545
+          },
+          "absent_minus_correct": {
+            "mean": 0.015819059311752426,
+            "median": 0.015257846855092794,
+            "positive": 106,
+            "negative": 22,
+            "equal": 0,
+            "minimum": -0.04818432065076195,
+            "maximum": 0.08132642391137779
+          }
+        },
+        {
+          "lag": 32,
+          "wrong_minus_correct": {
+            "mean": -3.6238088796380907e-07,
+            "median": 9.313225746154785e-10,
+            "positive": 65,
+            "negative": 60,
+            "equal": 3,
+            "minimum": -4.566070856526494e-05,
+            "maximum": 6.705522537231445e-08
+          },
+          "absent_minus_correct": {
+            "mean": -2.9959119274280965e-07,
+            "median": -4.656612873077393e-10,
+            "positive": 62,
+            "negative": 64,
+            "equal": 2,
+            "minimum": -3.751908661797643e-05,
+            "maximum": 7.450580596923828e-08
+          }
+        },
+        {
+          "lag": 128,
+          "wrong_minus_correct": {
+            "mean": 0.0,
+            "median": 0.0,
+            "positive": 0,
+            "negative": 0,
+            "equal": 128,
+            "minimum": 0.0,
+            "maximum": 0.0
+          },
+          "absent_minus_correct": {
+            "mean": 0.0,
+            "median": 0.0,
+            "positive": 0,
+            "negative": 0,
+            "equal": 128,
+            "minimum": 0.0,
+            "maximum": 0.0
+          }
+        },
+        {
+          "lag": 256,
+          "wrong_minus_correct": {
+            "mean": 0.0,
+            "median": 0.0,
+            "positive": 0,
+            "negative": 0,
+            "equal": 128,
+            "minimum": 0.0,
+            "maximum": 0.0
+          },
+          "absent_minus_correct": {
+            "mean": 0.0,
+            "median": 0.0,
+            "positive": 0,
+            "negative": 0,
+            "equal": 128,
+            "minimum": 0.0,
+            "maximum": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "arm": "duration_spectrum",
+      "seed": 2967,
+      "selected_step": 100,
+      "nll_nats_per_byte": 2.474849820996981,
+      "lags": [
+        {
+          "lag": 0,
+          "wrong_minus_correct": {
+            "mean": 0.0019325865441714996,
+            "median": 0.001145293441368267,
+            "positive": 79,
+            "negative": 49,
+            "equal": 0,
+            "minimum": -0.01759736391250044,
+            "maximum": 0.0734606440528296
+          },
+          "absent_minus_correct": {
+            "mean": 0.016219303990965273,
+            "median": 0.018784075800795108,
+            "positive": 108,
+            "negative": 20,
+            "equal": 0,
+            "minimum": -0.047546060115564615,
+            "maximum": 0.05652993847616017
+          }
+        },
+        {
+          "lag": 32,
+          "wrong_minus_correct": {
+            "mean": 0.0005365356132642773,
+            "median": 8.051784243434668e-05,
+            "positive": 70,
+            "negative": 58,
+            "equal": 0,
+            "minimum": -0.004032380529679358,
+            "maximum": 0.04860720568103716
+          },
+          "absent_minus_correct": {
+            "mean": 0.0006725177345288103,
+            "median": 0.0012131339753977954,
+            "positive": 79,
+            "negative": 49,
+            "equal": 0,
+            "minimum": -0.051431408151984215,
+            "maximum": 0.009509641560725868
+          }
+        },
+        {
+          "lag": 128,
+          "wrong_minus_correct": {
+            "mean": 3.080672559008235e-05,
+            "median": 1.552895992062986e-05,
+            "positive": 67,
+            "negative": 61,
+            "equal": 0,
+            "minimum": -0.0007288391352631152,
+            "maximum": 0.0014996898244135082
+          },
+          "absent_minus_correct": {
+            "mean": -0.0003972617009821988,
+            "median": -0.0001674242375884205,
+            "positive": 59,
+            "negative": 69,
+            "equal": 0,
+            "minimum": -0.01538072561379522,
+            "maximum": 0.006340098916552961
+          }
+        },
+        {
+          "lag": 256,
+          "wrong_minus_correct": {
+            "mean": -3.2039770303526893e-07,
+            "median": 7.135589839890599e-06,
+            "positive": 68,
+            "negative": 60,
+            "equal": 0,
+            "minimum": -0.0018176845042034984,
+            "maximum": 0.00048445898573845625
+          },
+          "absent_minus_correct": {
+            "mean": -0.0006685533080599271,
+            "median": -0.0005864202685188502,
+            "positive": 49,
+            "negative": 79,
+            "equal": 0,
+            "minimum": -0.016527946980204433,
+            "maximum": 0.0027632052078843117
+          }
+        }
+      ]
+    },
+    {
+      "arm": "hybrid_fast_slow",
+      "seed": 2967,
+      "selected_step": 100,
+      "nll_nats_per_byte": 2.418417290486884,
+      "lags": [
+        {
+          "lag": 0,
+          "wrong_minus_correct": {
+            "mean": 0.0035548529253901506,
+            "median": 0.001364329014904797,
+            "positive": 78,
+            "negative": 50,
+            "equal": 0,
+            "minimum": -0.02240075229201466,
+            "maximum": 0.05467104201670736
+          },
+          "absent_minus_correct": {
+            "mean": 0.015355311907342184,
+            "median": 0.01590109862445388,
+            "positive": 108,
+            "negative": 20,
+            "equal": 0,
+            "minimum": -0.0519281456945464,
+            "maximum": 0.06017620555940084
+          }
+        },
+        {
+          "lag": 32,
+          "wrong_minus_correct": {
+            "mean": 0.0001874212446182355,
+            "median": -6.351823685690761e-06,
+            "positive": 62,
+            "negative": 66,
+            "equal": 0,
+            "minimum": -0.0021134046837687492,
+            "maximum": 0.020514741190709174
+          },
+          "absent_minus_correct": {
+            "mean": 0.0007884521287451207,
+            "median": 0.0011395658948458731,
+            "positive": 80,
+            "negative": 48,
+            "equal": 0,
+            "minimum": -0.04641889379126951,
+            "maximum": 0.008923544082790613
+          }
+        },
+        {
+          "lag": 128,
+          "wrong_minus_correct": {
+            "mean": 3.2826369078975404e-05,
+            "median": 2.467229205649346e-05,
+            "positive": 70,
+            "negative": 58,
+            "equal": 0,
+            "minimum": -0.0014533830108121037,
+            "maximum": 0.0008908099844120443
+          },
+          "absent_minus_correct": {
+            "mean": -0.00010692663113331946,
+            "median": 6.010598735883832e-05,
+            "positive": 67,
+            "negative": 61,
+            "equal": 0,
+            "minimum": -0.013368272804655135,
+            "maximum": 0.006213699089130387
+          }
+        },
+        {
+          "lag": 256,
+          "wrong_minus_correct": {
+            "mean": -6.1992814153200015e-06,
+            "median": 3.698281943798065e-06,
+            "positive": 65,
+            "negative": 63,
+            "equal": 0,
+            "minimum": -0.0005841288366355002,
+            "maximum": 0.0009267516434192657
+          },
+          "absent_minus_correct": {
+            "mean": -0.0003923448252862727,
+            "median": -0.0003767778689507395,
+            "positive": 51,
+            "negative": 77,
+            "equal": 0,
+            "minimum": -0.011888013919815421,
+            "maximum": 0.002640009275637567
+          }
+        }
+      ]
+    },
+    {
+      "arm": "gru29",
+      "seed": 2967,
+      "selected_step": 100,
+      "nll_nats_per_byte": 3.3052301699328255,
+      "lags": [
+        {
+          "lag": 0,
+          "wrong_minus_correct": {
+            "mean": 2.9094662750139832e-06,
+            "median": 1.6298145055770874e-07,
+            "positive": 64,
+            "negative": 64,
+            "equal": 0,
+            "minimum": -4.43924218416214e-05,
+            "maximum": 7.98441469669342e-05
+          },
+          "absent_minus_correct": {
+            "mean": 0.006771909902454354,
+            "median": 0.003767849877476692,
+            "positive": 92,
+            "negative": 36,
+            "equal": 0,
+            "minimum": -0.022125400602817535,
+            "maximum": 0.048636361956596375
+          }
+        },
+        {
+          "lag": 32,
+          "wrong_minus_correct": {
+            "mean": -2.9976945370435715e-09,
+            "median": -2.7939677238464355e-09,
+            "positive": 53,
+            "negative": 70,
+            "equal": 5,
+            "minimum": -1.6391277313232422e-07,
+            "maximum": 1.1362135410308838e-07
+          },
+          "absent_minus_correct": {
+            "mean": 8.245115168392658e-08,
+            "median": 6.51925802230835e-09,
+            "positive": 67,
+            "negative": 60,
+            "equal": 1,
+            "minimum": -1.0933727025985718e-06,
+            "maximum": 6.629154086112976e-06
+          }
+        },
+        {
+          "lag": 128,
+          "wrong_minus_correct": {
+            "mean": 0.0,
+            "median": 0.0,
+            "positive": 0,
+            "negative": 0,
+            "equal": 128,
+            "minimum": 0.0,
+            "maximum": 0.0
+          },
+          "absent_minus_correct": {
+            "mean": 0.0,
+            "median": 0.0,
+            "positive": 0,
+            "negative": 0,
+            "equal": 128,
+            "minimum": 0.0,
+            "maximum": 0.0
+          }
+        },
+        {
+          "lag": 256,
+          "wrong_minus_correct": {
+            "mean": 0.0,
+            "median": 0.0,
+            "positive": 0,
+            "negative": 0,
+            "equal": 128,
+            "minimum": 0.0,
+            "maximum": 0.0
+          },
+          "absent_minus_correct": {
+            "mean": 0.0,
+            "median": 0.0,
+            "positive": 0,
+            "negative": 0,
+            "equal": 128,
+            "minimum": 0.0,
+            "maximum": 0.0
+          }
+        }
+      ]
+    }
+  ],
+  "hybrid_comparisons": [
+    {
+      "seed": 2963,
+      "hybrid_minus_fast_nll": 0.05813474169392663,
+      "nll_degradation_at_most_point_01": false,
+      "long_lag_mean_benefit_positive": false
+    },
+    {
+      "seed": 2965,
+      "hybrid_minus_fast_nll": 0.019088491329458446,
+      "nll_degradation_at_most_point_01": false,
+      "long_lag_mean_benefit_positive": false
+    },
+    {
+      "seed": 2967,
+      "hybrid_minus_fast_nll": 0.02451629360403551,
+      "nll_degradation_at_most_point_01": false,
+      "long_lag_mean_benefit_positive": false
+    }
+  ],
+  "limitations": [
+    "This review verifies recorded identities and recomputes descriptive aggregates; it does not rerun model predictions.",
+    "Every original numerical case and failed goal is retained. No confidence interval or population generalization is inferred.",
+    "Raw books and checkpoint tensor bytes stay in private storage; only numerical results and identities are copied."
+  ]
+}
