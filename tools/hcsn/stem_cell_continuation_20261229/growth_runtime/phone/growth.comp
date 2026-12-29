@@ -1,0 +1,89 @@
+#version 310 es
+precision highp float;
+precision highp int;
+layout(local_size_x=32) in;
+layout(std430,binding=0) readonly buffer Events { float events[]; };
+layout(std430,binding=1) readonly buffer Weights { float weights[]; };
+layout(std430,binding=2) readonly buffer Metadata { uint metadata[]; };
+layout(std430,binding=3) writeonly buffer Output { float output_data[]; };
+uniform uint case_count;
+uniform uint width;
+const uint OUT_STRIDE = 121u;
+
+float em1(float x) {
+    if(abs(x)<0.01)
+        return x*(1.0+x*(0.5+x*(1.0/6.0+x*(1.0/24.0+x*(1.0/120.0+x/720.0)))));
+    return exp(x)-1.0;
+}
+
+// All validated seconds are nonnegative finite IEEE binary64. Lexicographic
+// unsigned high/low comparisons therefore preserve their exact strict order.
+bool gt64(uint ahi,uint alo,uint bhi,uint blo) {
+    return ahi>bhi || (ahi==bhi && alo>blo);
+}
+
+void main() {
+    uint c=gl_GlobalInvocationID.x;
+    if(c>=case_count) return;
+    float b[4],ready[4],memory[12],f[28],heads[44],base_heads[44];
+    for(int i=0;i<4;i++){b[i]=0.25;ready[i]=0.5;}
+    for(int i=0;i<12;i++) memory[i]=0.0;
+    float clock=0.0;
+    for(uint tick=0u;tick<2u;tick++) {
+        uint e=(c*2u+tick)*6u;
+        float dt=events[e+5u];
+        for(uint i=0u;i<4u;i++) {
+            float signal=events[e+i];
+            float x=0.825-1.65*signal,y=max(x,0.0),z=exp(-y),gap=-em1(-y),zz=z*z;
+            float call=clamp(gap*gap*((469.0/2474.0)*(2.0+z)+(2944.0/11133.0)*(3.0+2.0*z+zz))+(640.0/3711.0)*(y*zz*zz-gap),0.0,1.0);
+            float put=clamp((1.0+3.0*y)*exp(-3.0*y),0.0,1.0);
+            float hit=clamp(x>=0.0 ? (0.625+0.5*y)*zz : 1.0-0.375*exp(2.0*min(x,0.0)),0.0,1.0);
+            float lam=0.5+hit,equilibrium=0.5/lam;
+            float db=exp(-0.75*dt),da=exp(-lam*dt),rg=(lam-0.75)*dt,absolute=abs(rg);
+            float integral=absolute<0.00001 ? dt*db*(1.0+rg*(-0.5+rg*(1.0/6.0-rg/24.0))) : dt*(rg>=0.0 ? db : da)*(-em1(-absolute)/absolute);
+            float g=0.75*0.25*hit*integral;
+            float steady=(3.0*call+9.0*put+4.0*equilibrium*hit)/16.0;
+            float rb=-em1(-0.75*dt)*steady-g*equilibrium,ra=-em1(-lam*dt)*equilibrium;
+            b[i]=db*b[i]+g*ready[i]+rb;
+            ready[i]=da*ready[i]+ra;
+            for(uint j=0u;j<3u;j++) {
+                float tau=j==0u ? 0.25 : (j==1u ? 2.0 : 16.0);
+                float decay=exp(-dt/tau);
+                memory[i*3u+j]=decay*memory[i*3u+j]+(1.0-decay)*signal;
+            }
+        }
+        f[0]=1.0;
+        for(uint i=0u;i<5u;i++)f[1u+i]=events[e+i];
+        for(uint i=0u;i<4u;i++){f[6u+i]=b[i];f[10u+i]=ready[i];}
+        for(uint i=0u;i<12u;i++)f[14u+i]=memory[i];
+        uint m=(c*2u+tick)*7u,profile=metadata[m];
+        bool stale=profile>=1u && gt64(metadata[m+1u],metadata[m+2u],0x40000000u,0u);
+        bool insufficient=profile==2u && gt64(metadata[m+5u],metadata[m+6u],metadata[m+3u],metadata[m+4u]);
+        f[26]=width>=27u && stale ? 1.0 : 0.0;
+        f[27]=width==28u && insufficient ? 1.0 : 0.0;
+        for(uint h=0u;h<44u;h++) {
+            float v=0.0;
+            for(uint i=0u;i<26u;i++)v+=weights[h*width+i]*f[i];
+            base_heads[h]=v;
+            // Preserve the exact old reduction and skip extension arithmetic at z=0.
+            for(uint i=26u;i<width;i++)if(f[i]!=0.0 && weights[h*width+i]!=0.0)v+=weights[h*width+i]*f[i];
+            heads[h]=v;
+        }
+        uint action=0u,base_action=0u;
+        for(uint i=1u;i<4u;i++) {
+            if(heads[16u+i]>heads[16u+action])action=i;
+            if(base_heads[16u+i]>base_heads[16u+base_action])base_action=i;
+        }
+        uint rule=insufficient && width==28u ? 1u : (stale && width>=27u ? 2u : base_action);
+        if(events[e+4u]<=0.0){action=1u;base_action=1u;rule=1u;}
+        clock+=dt;
+        uint out_at=(c*2u+tick)*OUT_STRIDE;
+        for(uint i=0u;i<28u;i++)output_data[out_at+i]=f[i];
+        for(uint i=0u;i<44u;i++){output_data[out_at+28u+i]=heads[i];output_data[out_at+72u+i]=base_heads[i];}
+        output_data[out_at+116u]=float(action);
+        output_data[out_at+117u]=float(base_action);
+        output_data[out_at+118u]=clock;
+        output_data[out_at+119u]=float(rule);
+        output_data[out_at+120u]=f[26]==0.0 && f[27]==0.0 ? 1.0 : 0.0;
+    }
+}

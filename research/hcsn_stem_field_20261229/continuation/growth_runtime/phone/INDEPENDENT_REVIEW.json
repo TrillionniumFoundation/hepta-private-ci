@@ -1,0 +1,132 @@
+{
+  "schema": "hepta.hcsn.growth-runtime.adreno-independent-review.v1",
+  "passed": true,
+  "input_sha256": "a6bed9058954f19d833a93c734db2ada1c477d1f40be8a1e0d1c3a372af84a81",
+  "actual_device_result_sha256": "c6d9a08b249242f8abab340eb5a51157cde27510bf2831259b9b19655cefa480",
+  "profiles": [
+    {
+      "name": "original-before",
+      "source_model_id": "726c509a24cb3f0da0523e95f22ef9a12794a452290a90dc026316166584b4eb",
+      "saved_weights_file_sha256": "f05832a87aa4deac50689bb0ba85a0611644d9dbec2b39886e3330352641b8e2",
+      "saved_weight_array_f64_sha256": "7ecf1b26c8760d6fe14352d777df858d4b2e1d5ba7e7ad3b85d3bf69784cab44",
+      "gpu_weights_f32_sha256": "49957ca7e310fad7890d57f761e7d55db25de1b173575127ebb1adc937afa17e",
+      "cases": 27,
+      "events": 54,
+      "grid_groups": {
+        "history": 18,
+        "new_rule": 9
+      },
+      "maximum_absolute_error": {
+        "state": 8.919139382612684e-08,
+        "features": 8.919139382612684e-08,
+        "heads": 1.1303325175848755e-07,
+        "clock": 1.5258789076710855e-06
+      },
+      "target_matches": 18,
+      "same_information_matches": 54,
+      "zero_support_exact_events": 54,
+      "complete_raw_float32_outputs": 6534,
+      "cpu_oracle": "Fresh frozen StemCell F64 plus versioned GrowthRuntime; no shader reuse"
+    },
+    {
+      "name": "original-after",
+      "source_model_id": "4b05deb1f1babdd4f7cb06c2ddcbca160cbf4e7636df0870d9751d7a84d3558e",
+      "saved_weights_file_sha256": "0d6ff3eb4c07402b01c848a5d8adfe2a437e07cf54645a4974357b68ab709625",
+      "saved_weight_array_f64_sha256": "238e25da5494e3db98ef5dfde9a7b39e8976d0b4138e1ecb2b0a970438b94ec6",
+      "gpu_weights_f32_sha256": "66824b32ebabcc169a4216b4506ab0dcef3898a034c4a31a043014c006faa20c",
+      "cases": 27,
+      "events": 54,
+      "grid_groups": {
+        "history": 18,
+        "new_rule": 9
+      },
+      "maximum_absolute_error": {
+        "state": 8.919139382612684e-08,
+        "features": 8.919139382612684e-08,
+        "heads": 1.1303325186950985e-07,
+        "clock": 1.5258789076710855e-06
+      },
+      "target_matches": 27,
+      "same_information_matches": 54,
+      "zero_support_exact_events": 54,
+      "complete_raw_float32_outputs": 6534,
+      "cpu_oracle": "Fresh frozen StemCell F64 plus versioned GrowthRuntime; no shader reuse"
+    },
+    {
+      "name": "growth-27",
+      "source_model_id": "0dbb156a85f852cb616c3441d09708a08e18c8ff5959b8318a4ce93896c16359",
+      "saved_weights_file_sha256": "480f42169b1a5764ab01a9d0fe5363157a7438f0c3b431ddfcbee253b6958229",
+      "saved_weight_array_f64_sha256": "10d0c4fb8f838ef215d7b532f05df199760972a43a4986605d9afdd6c9338232",
+      "gpu_weights_f32_sha256": "c4f78276ca115b778bce028cdfe6c1ac632eb687d9a50161ace522c3ef461bf4",
+      "cases": 75,
+      "events": 150,
+      "grid_groups": {
+        "legacy": 27,
+        "freshness": 48
+      },
+      "maximum_absolute_error": {
+        "state": 8.919139382612684e-08,
+        "features": 8.919139382612684e-08,
+        "heads": 1.1303325186950985e-07,
+        "clock": 1.5258789076710855e-06
+      },
+      "target_matches": 75,
+      "same_information_matches": 150,
+      "zero_support_exact_events": 102,
+      "complete_raw_float32_outputs": 18150,
+      "cpu_oracle": "Fresh frozen StemCell F64 plus versioned GrowthRuntime; no shader reuse"
+    },
+    {
+      "name": "growth-28",
+      "source_model_id": "d1e0fa12c66cece920d65d3ad3ac3fba67839ee66b992a00163be716a2f1a9c0",
+      "saved_weights_file_sha256": "72664bc62ebea1e37dcc464d902ce18c6751cdf2310e69683ce65530b42a43c1",
+      "saved_weight_array_f64_sha256": "927221ae47fd9ef013e18ef67ecc7b9846bd90400b3b84933672fc8d74eab792",
+      "gpu_weights_f32_sha256": "fac86539585ed55e39c9791a7e5d6bf283953633dd874a1aade4432ff74c93b7",
+      "cases": 195,
+      "events": 390,
+      "grid_groups": {
+        "legacy": 27,
+        "freshness": 48,
+        "affordable": 48,
+        "timing": 72
+      },
+      "maximum_absolute_error": {
+        "state": 8.919139382612684e-08,
+        "features": 8.919139382612684e-08,
+        "heads": 1.1303325186950985e-07,
+        "clock": 1.5258789076710855e-06
+      },
+      "target_matches": 195,
+      "same_information_matches": 390,
+      "zero_support_exact_events": 222,
+      "complete_raw_float32_outputs": 47190,
+      "cpu_oracle": "Fresh frozen StemCell F64 plus versioned GrowthRuntime; no shader reuse"
+    }
+  ],
+  "cross_generation_exact": [
+    {
+      "source": "original-after",
+      "target": "growth-27",
+      "events": 54,
+      "features_heads_actions_bitwise_equal": true
+    },
+    {
+      "source": "growth-27",
+      "target": "growth-28",
+      "events": 150,
+      "features_heads_actions_bitwise_equal": true
+    }
+  ],
+  "binary64_boundary_configurations": 9,
+  "binary64_boundary_events": 18,
+  "complete_main_raw_float32_outputs": 78408,
+  "main_event_count": 648,
+  "independent_task_denominator": {
+    "manually_declared_rules": 2,
+    "phone_semantic_or_app_tasks": 0
+  },
+  "optimizer_steps": 0,
+  "backward_calls": 0,
+  "zero_training_scope": "No optimizer or backward implementation; compute shaders read-only weights; post-dispatch SSBO bitwise weight readback and file rehash",
+  "limits": "GLES FP32 numerical qualification only. Not HIA Q24 V1, not a repair of its microstep stall, not a multimodal/phone app ability claim."
+}
