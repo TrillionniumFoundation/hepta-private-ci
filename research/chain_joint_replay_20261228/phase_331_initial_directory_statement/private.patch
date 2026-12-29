@@ -1,0 +1,46 @@
+--- a/trillionnium/crates/trnm-data-availability/src/cell/discovery/directory.rs
++++ b/trillionnium/crates/trnm-data-availability/src/cell/discovery/directory.rs
+@@ -273,11 +273,24 @@
+                 "discovery clock/revision rollback",
+             )?;
+             check_deadline(deadline)?;
+-            let prior = stored_with_record(
+-                &tx,
+-                record.statement.request.manifest,
+-                record.statement.owner,
+-            )?;
++            // Revision zero only selects the probe. Check the entire provider
++            // table under the existing immediate transaction. If it is empty,
++            // the prior row is absent and all five capacity counts are zero.
++            let empty = revision == 0
++                && tx.query_row(
++                    "SELECT NOT EXISTS(SELECT 1 FROM discovery_providers_v1)",
++                    [],
++                    |r| r.get::<_, bool>(0),
++                )?;
++            let prior = if empty {
++                None
++            } else {
++                stored_with_record(
++                    &tx,
++                    record.statement.request.manifest,
++                    record.statement.owner,
++                )?
++            };
+             let source = match source {
+                 IpAddr::V6(ip) => ip.to_ipv4_mapped().map(IpAddr::V4).unwrap_or(source),
+                 _ => source,
+@@ -305,7 +318,12 @@
+                     require(tx.execute("UPDATE discovery_providers_v1 SET sequence=?1,wire=?2,digest=?3 WHERE manifest=?4 AND owner=?5 AND sequence=?6 AND digest=?7",params![sequence.as_slice(),&wire,digest.as_slice(),record.statement.request.manifest.as_slice(),record.statement.owner.as_slice(),prior.sequence.to_be_bytes().as_slice(),prior.digest.as_slice()])?==1,"discovery sequence CAS")?;
+                 }
+             } else {
+-                let counts:(u64,u64,u64,u64,u64)=tx.query_row("SELECT count(*),coalesce(sum(owner=?1),0),coalesce(sum(manifest=?2),0),coalesce(sum(source=?3),0),coalesce(sum(prefix=?4),0) FROM discovery_providers_v1",params![record.statement.owner.as_slice(),record.statement.request.manifest.as_slice(),origin.as_slice(),prefix.as_slice()],|r|Ok((r.get(0)?,r.get(1)?,r.get(2)?,r.get(3)?,r.get(4)?)))?;
++                let counts = if empty {
++                    (0, 0, 0, 0, 0)
++                } else {
++                    let counts:(u64,u64,u64,u64,u64)=tx.query_row("SELECT count(*),coalesce(sum(owner=?1),0),coalesce(sum(manifest=?2),0),coalesce(sum(source=?3),0),coalesce(sum(prefix=?4),0) FROM discovery_providers_v1",params![record.statement.owner.as_slice(),record.statement.request.manifest.as_slice(),origin.as_slice(),prefix.as_slice()],|r|Ok((r.get(0)?,r.get(1)?,r.get(2)?,r.get(3)?,r.get(4)?)))?;
++                    counts
++                };
+                 require(
+                     counts.0 < MAX_IDENTITIES
+                         && counts.1 < MAX_OWNER
