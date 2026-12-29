@@ -1,0 +1,10 @@
+from pathlib import Path
+import json,subprocess,os,shutil,collections,hashlib,time
+base=Path.home()/'work'/'pon-joint-660e56d-a09f6a4-ce49'
+repos=["TrillionniumFoundation/Trillionnium-Chain","TrillionniumFoundation/hepta-private-ci"]
+tips=['660e56ddb933c9a30740599d86ea932d07dc6f5e','6f9c1d5adba582098378573a56cee66a112c15ec']
+pin=lambda b:hashlib.sha256(b).hexdigest()
+def run(*args,cwd=base,timeout=260):
+ c=subprocess.run(args,cwd=cwd,capture_output=True,env={**os.environ,'GIT_TERMINAL_PROMPT':'0','GH_PROMPT_DISABLED':'1'},timeout=timeout)
+ if c.returncode: print(c.returncode,c.stderr.decode()[-300:]);raise RuntimeError(args[:3])
+ return c.stdout.decode()
