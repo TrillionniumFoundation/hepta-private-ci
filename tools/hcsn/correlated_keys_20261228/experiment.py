@@ -90,7 +90,7 @@ def collect(root,size,dest):
         first = (source.T@dual).astype(np.float32)
         circuit = Physical(m,x)
         profiles = {}
-        saved = dict(x=x.astype('<f4'),dual=dual.astype('<f4'),order=order,
+        saved = dict(x=x.astype('<f4'),dual_directions=dual.astype('<f4'),order=order,
                      source=source.astype('<f4'),revised=target.astype('<f4'),first=first)
         def check(u,truth):
             decoded,peak = circuit.evaluate(u)
