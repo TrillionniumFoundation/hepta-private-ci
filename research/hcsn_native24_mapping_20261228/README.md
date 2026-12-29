@@ -2,7 +2,7 @@
 
 **不向原 Native24 装载当前 HCSN。** 23,865 个历史二元输入在它规定的五点中命中 0 个。即使先假定两个坐标语义完全一致，也有大量目标值在那个动力系统的可达范围之外。保留原有读取和验收边界。连续 HIA 只提供离线复算。
 
-[事前约定和源代码版本](PROTOCOL.md)见[冻结提交](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/bdb6f577b6a1fd635273c9ba41d73a42caed4e13)。[实现](../../tools/hcsn/native24_mapping_20261228/transfer.py)复算了全部 15 个参考终值，三组各五点的平方差和最大为 1.24×10⁻²⁸。另以 201 个不同漂移同稠密线性方程核对。该实验在 Python 和 NumPy 中执行，本环境没有重编 Rust。本次固定实现为只读的两 Cell 有限体积程序，其 248 字节模型包括 200 字节外部身份与来源信息。没有从历史实例复用这部分。每种方案只写出 23,865 个 48 字节数值片段，重新读取后测试，片段不能单独交付运行时。
+[事前约定和源代码版本](PROTOCOL.md)见[冻结提交](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/bdb6f577b6a1fd635273c9ba41d73a42caed4e13)。[实现](../../tools/hcsn/native24_mapping_20261228/transfer.py)复算了全部 15 个参考终值，三组各五点的平方差和最大为 1.24×10⁻²⁸。另以 201 个不同漂移同稠密线性方程核对。该实验在 Python 和 NumPy 中执行，随后在桌面机[重编原始 Rust 模块并跑通三个测试](../hcsn_device_readout_20261228/README.md)。本次固定实现为只读的两 Cell 有限体积程序，其 248 字节模型包括 200 字节外部身份与来源信息。没有从历史实例复用这部分。每种方案只写出 23,865 个 48 字节数值片段，重新读取后测试，片段不能单独交付运行时。
 
 ## 为什么增加第二个自由 Cell 也解决不了全部目标
 
