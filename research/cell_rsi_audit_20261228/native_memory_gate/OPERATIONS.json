@@ -1,0 +1,43 @@
+{
+  "schema": "hepta.native-memory-gate.operations-projection.v1",
+  "source_commit": "a575de73aea72663c56aee2ec75fd9a4c5b22c27",
+  "new_training_steps": 0,
+  "new_cloud_allocations": 0,
+  "new_package_installs": 0,
+  "automatic_retries": 0,
+  "native_attempts": [
+    {
+      "phase": "prepare_same_original_inputs",
+      "host_role": "existing ROG task interpreter",
+      "job_id": "1a2bffe72dc-49c7-1109d",
+      "exit_code": 0,
+      "native_calls": 0
+    },
+    {
+      "phase": "build",
+      "host_role": "fixed x230 compiler",
+      "job_id": "1a2c0003c8c-49c7-1110c",
+      "exit_code": 0,
+      "native_calls": 0
+    },
+    {
+      "phase": "qualify",
+      "host_role": "x230",
+      "job_id": "1a2c0008b76-49c7-1111f",
+      "exit_code": 0,
+      "gate_calls": 50245,
+      "memory_calls": 50084
+    }
+  ],
+  "recovery": {
+    "reason": "Local execution transport disconnected; recover exact published blobs via GitHub and existing authorized H services.",
+    "original_stream_interpreter": "Python 3.11.15 with NumPy 2.1.3",
+    "transfer_bundle": {
+      "bytes": 887563,
+      "sha256": "144f440a2527f7f7e0afe12e114262b1db707870f1d8b3dc86eeb61a6c4a9301"
+    },
+    "original_sources_rehashed": 23,
+    "source_input_freeze": "368b17d46ff4da548e070cd29871721d734dc591ad43b8cb9b7ed76d70ee5d19"
+  },
+  "privacy": "Only configured host roles and task job identities appear here; raw private process dispatch envelopes are excluded."
+}

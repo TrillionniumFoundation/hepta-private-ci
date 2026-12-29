@@ -1,0 +1,953 @@
+{
+  "schema": "hepta.native-memory-gate-public-replay.source-lock.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "stage_prefix": "research/cell_rsi_audit_20261228/native_memory_gate",
+  "manifest_path": "research/cell_rsi_audit_20261228/native_memory_gate/public/PUBLIC_MANIFEST.json",
+  "manifest_identity": {
+    "bytes": 34242,
+    "sha256": "55b892c58606d7d648e32136fabca432189626b6e68fa7124a4b005c8f88d3a9"
+  },
+  "legacy_reviewer_path": "research/cell_rsi_audit_20261228/validation/review_native_memory_gate.py",
+  "legacy_result_path": "research/cell_rsi_audit_20261228/validation/NATIVE_MEMORY_GATE_REVIEW.json",
+  "projected_metadata": [
+    {
+      "encoding": "identity",
+      "logical_path": "build_attempts/stage1/build/BUILD_RECEIPT.json",
+      "original": {
+        "bytes": 39245,
+        "sha256": "01ce615ffc4c218e79b9654f0e3b4cc0bbd8731c62da228c281b117784c97a65"
+      },
+      "parts": [
+        {
+          "bytes": 39086,
+          "path": "build_attempts/stage1/build/BUILD_RECEIPT.json",
+          "sha256": "8af513716e484626ad59fcde4511ea39b4f570e9da6e3c7a51c63fd284b6360f"
+        }
+      ],
+      "public": {
+        "bytes": 39086,
+        "sha256": "8af513716e484626ad59fcde4511ea39b4f570e9da6e3c7a51c63fd284b6360f"
+      },
+      "redactions": [
+        {
+          "category": "repository_checkout",
+          "occurrences": 3
+        }
+      ]
+    },
+    {
+      "encoding": "identity",
+      "logical_path": "build_attempts/stage1/process/PROCESS_RECEIPT.json",
+      "original": {
+        "bytes": 1021,
+        "sha256": "69f9fe715a163d529a0a62751bd89056149977f82d7b94bc3b93049a3f42375a"
+      },
+      "parts": [
+        {
+          "bytes": 843,
+          "path": "build_attempts/stage1/process/PROCESS_RECEIPT.json",
+          "sha256": "cc98bbae01ced55ecad486bd7d4d2dbf0f8a4abc0a2e1caf10da6075a522a4b0"
+        }
+      ],
+      "public": {
+        "bytes": 843,
+        "sha256": "cc98bbae01ced55ecad486bd7d4d2dbf0f8a4abc0a2e1caf10da6075a522a4b0"
+      },
+      "redactions": [
+        {
+          "category": "repository_checkout",
+          "occurrences": 2
+        },
+        {
+          "category": "compiler_python",
+          "occurrences": 1
+        },
+        {
+          "category": "compiler_checkout",
+          "occurrences": 1
+        }
+      ]
+    },
+    {
+      "encoding": "identity",
+      "logical_path": "qualification_1/execution_attempt_1/PROCESS_RECEIPT.json",
+      "original": {
+        "bytes": 1390,
+        "sha256": "dd89cef9b79231a602344bda902aa4b234f693cd0e5ce4aa0227976642bd879f"
+      },
+      "parts": [
+        {
+          "bytes": 1122,
+          "path": "qualification_1/execution_attempt_1/PROCESS_RECEIPT.json",
+          "sha256": "1ade044304f3c070a26b19dc2f956ec0ef000d6b459ccc5d16dacfb9f1c3caa9"
+        }
+      ],
+      "public": {
+        "bytes": 1122,
+        "sha256": "1ade044304f3c070a26b19dc2f956ec0ef000d6b459ccc5d16dacfb9f1c3caa9"
+      },
+      "redactions": [
+        {
+          "category": "repository_checkout",
+          "occurrences": 4
+        },
+        {
+          "category": "compiler_python",
+          "occurrences": 1
+        },
+        {
+          "category": "runtime_workspace",
+          "occurrences": 1
+        }
+      ]
+    },
+    {
+      "encoding": "identity",
+      "logical_path": "qualification_1/preparation_attempt_1/PROCESS_RECEIPT.json",
+      "original": {
+        "bytes": 925,
+        "sha256": "0729020e0c3f43f589a8224c2d34e130867aa28d9ab62c34ccd51c1b025ec728"
+      },
+      "parts": [
+        {
+          "bytes": 819,
+          "path": "qualification_1/preparation_attempt_1/PROCESS_RECEIPT.json",
+          "sha256": "3bd2034e06c8b69ee8ec51501348e85a9f700e1af583ceb537c82b9bcaf49a07"
+        }
+      ],
+      "public": {
+        "bytes": 819,
+        "sha256": "3bd2034e06c8b69ee8ec51501348e85a9f700e1af583ceb537c82b9bcaf49a07"
+      },
+      "redactions": [
+        {
+          "category": "recovery_repository",
+          "occurrences": 2
+        },
+        {
+          "category": "recovery_python",
+          "occurrences": 1
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "bytes": 1449,
+      "git_blob_sha1": "7fe5623082c723a6b08a21c9460d68ddbd9f1c55",
+      "path": "research/cell_rsi_audit_20261228/native_memory_gate/OPERATIONS.json",
+      "sha256": "85a663b3f6c41a9d95a3668fea287bf86876ba881aefcce8b48069172981dd8b",
+      "commit": "b5b702b3f2cde8a1ae232a6ad6e005fcca1e6286",
+      "role": "published_native_gate_stage"
+    },
+    {
+      "bytes": 7342,
+      "git_blob_sha1": "14f201821568811e35f6b21360f249ea88b06727",
+      "path": "research/cell_rsi_audit_20261228/native_memory_gate/PUBLIC_FILES.txt",
+      "sha256": "5e351c9a5effa7945630ee2b6ecc273d7183a866569a97993d37d8f83319a41c",
+      "commit": "b5b702b3f2cde8a1ae232a6ad6e005fcca1e6286",
+      "role": "published_native_gate_stage"
+    },
+    {
+      "bytes": 6457,
+      "git_blob_sha1": "ba690b14fb1a6c53e3704ee6789031d407689b09",
+      "path": "research/cell_rsi_audit_20261228/native_memory_gate/README.md",
+      "sha256": "1352ed98eeb6bff9e2de00fd27cc1596f06d615877d0cf931befb78120f20964",
+      "commit": "b5b702b3f2cde8a1ae232a6ad6e005fcca1e6286",
+      "role": "published_native_gate_stage"
+    },
+    {
+      "bytes": 6896,
+      "git_blob_sha1": "51345e8750ed918bd33a8d00e85ba82d0b8cdefd",
+      "path": "research/cell_rsi_audit_20261228/native_memory_gate/THEORY.md",
+      "sha256": "fa352fabc098d86db82f5827b0a54cb7f34d784f20de0d012fbdb8431f46cfb4",
+      "commit": "b5b702b3f2cde8a1ae232a6ad6e005fcca1e6286",
+      "role": "published_native_gate_stage"
+    },
+    {
+      "bytes": 699,
+      "git_blob_sha1": "efb4ab109fe61f518e765fefa0da7a8fdd3db778",
+      "path": "research/cell_rsi_audit_20261228/native_memory_gate/development_drafts/CORRECTION.json",
+      "sha256": "c6af1a794f93d34adafb96e5b40657afa246040b6a1301ec0fae10086f909049",
+      "commit": "b5b702b3f2cde8a1ae232a6ad6e005fcca1e6286",
+      "role": "published_native_gate_stage"
+    },
+    {
+      "bytes": 3896,
+      "git_blob_sha1": "9cc45f5aca68c01e84f106cdbf03e559b8dda90e",
+      "path": "research/cell_rsi_audit_20261228/native_memory_gate/development_drafts/package_public.py.before_regex_correction",
+      "sha256": "d5591c17856702f87fc341d1d796f1fb825403981e2034e447458145dd56e579",
+      "commit": "b5b702b3f2cde8a1ae232a6ad6e005fcca1e6286",
+      "role": "published_native_gate_stage"
+    },
+    {
+      "bytes": 148,
+      "git_blob_sha1": "1936a64e45b2d00a2766e9c581ddf3e935dc220a",
+      "path": "research/cell_rsi_audit_20261228/native_memory_gate/packaging_attempts/attempt_1/PROCESS_RECEIPT.json",
+      "sha256": "b04e42df3f6798e5b1e3602a21efcbf7db1fe0542f8e052f7a253714a34bf8c5",
+      "commit": "b5b702b3f2cde8a1ae232a6ad6e005fcca1e6286",
+      "role": "published_native_gate_stage"
+    },
+    {
+      "bytes": 0,
+      "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "research/cell_rsi_audit_20261228/native_memory_gate/packaging_attempts/attempt_1/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "commit": "b5b702b3f2cde8a1ae232a6ad6e005fcca1e6286",
+      "role": "published_native_gate_stage"
+    },
+    {
+      "bytes": 98,
+      "git_blob_sha1": "eccad541d052e830981e0ab38270bf88c30b77c1",
+      "path": "research/cell_rsi_audit_20261228/native_memory_gate/packaging_attempts/attempt_1/stdout.txt",
+      "sha256": "6d66d2723d7a00979300d02c7746b6ac6b63efef6a46fb8c6a89d5a10cc2c18b",
+      "commit": "b5b702b3f2cde8a1ae232a6ad6e005fcca1e6286",
+      "role": "published_native_gate_stage"
+    },
+    {
+      "bytes": 34242,
+      "git_blob_sha1": "6ae027ddb3be4f889ba3e5bb12457cb9921e376e",
+      "path": "research/cell_rsi_audit_20261228/native_memory_gate/public/PUBLIC_MANIFEST.json",
+      "sha256": "55b892c58606d7d648e32136fabca432189626b6e68fa7124a4b005c8f88d3a9",
+      "commit": "b5b702b3f2cde8a1ae232a6ad6e005fcca1e6286",
+      "role": "published_native_gate_stage"
+    },
+    {
+      "bytes": 39086,
+      "git_blob_sha1": "6dd9de768c7eb3611c9e48d9ed6c4857e0c49373",
+      "path": "research/cell_rsi_audit_20261228/native_memory_gate/public/build_attempts/stage1/build/BUILD_RECEIPT.json",
+      "sha256": "8af513716e484626ad59fcde4511ea39b4f570e9da6e3c7a51c63fd284b6360f",
+      "commit": "b5b702b3f2cde8a1ae232a6ad6e005fcca1e6286",
+      "role": "published_native_gate_stage"
+    },
+    {
+      "bytes": 3331,
+      "git_blob_sha1": "50d7e1659a4c71bb4bdb266a04fd6b4a626b250b",
+      "path": "research/cell_rsi_audit_20261228/native_memory_gate/public/build_attempts/stage1/build/CANONICAL.core.json",
+      "sha256": "5e4adf56884c4db6635b5530fdc60c2f6b3e01688add19cef81e422594ec3aa8",
+      "commit": "b5b702b3f2cde8a1ae232a6ad6e005fcca1e6286",
+      "role": "published_native_gate_stage"
+    },
+    {
+      "bytes": 1896,
+      "git_blob_sha1": "001d116c46636bac56f83379bd7fc71ea2cf8487",
+      "path": "research/cell_rsi_audit_20261228/native_memory_gate/public/build_attempts/stage1/build/GATE.o",
+      "sha256": "151b03ea20bd4109e87447e7a27da7a07bd0d101937551e975583a30b5dc130e",
+      "commit": "b5b702b3f2cde8a1ae232a6ad6e005fcca1e6286",
+      "role": "published_native_gate_stage"
+    },
+    {
+      "bytes": 13728,
+      "git_blob_sha1": "eb3ea43a92b418e4626564d95487ac8d1d38b7a7",
+      "path": "research/cell_rsi_audit_20261228/native_memory_gate/public/build_attempts/stage1/build/GATE.so",
+      "sha256": "fad0ead3a978233991058f13e99e0a2f3ea939b86dc81ffeca9b30672165e1ba",
+      "commit": "b5b702b3f2cde8a1ae232a6ad6e005fcca1e6286",
+      "role": "published_native_gate_stage"
+    },
+    {
+      "bytes": 1101,
+      "git_blob_sha1": "0fafdd38118b86ea35f8766d5d44f6e676488808",
+      "path": "research/cell_rsi_audit_20261228/native_memory_gate/public/build_attempts/stage1/build/GATE.text.bin",
+      "sha256": "a52a4a0509a69227bd622a95bc6599bce01b3e51fcc585006e2bcb0776effb17",
+      "commit": "b5b702b3f2cde8a1ae232a6ad6e005fcca1e6286",
+      "role": "published_native_gate_stage"
+    },
+    {
+      "bytes": 3332,
+      "git_blob_sha1": "210bd9424d77c37fe69b152c31d4a6d00609cd0a",
+      "path": "research/cell_rsi_audit_20261228/native_memory_gate/public/build_attempts/stage1/build/SOURCE.core.json",
+      "sha256": "71ad32fab158da1836c2131be1d702fb3afabdfe2576fadedd8fefb9bf06d93a",
+      "commit": "b5b702b3f2cde8a1ae232a6ad6e005fcca1e6286",
+      "role": "published_native_gate_stage"
+    },
+    {
+      "bytes": 843,
+      "git_blob_sha1": "d0b2eab348f9ebbcab2439b73de6566d74fe594a",
+      "path": "research/cell_rsi_audit_20261228/native_memory_gate/public/build_attempts/stage1/process/PROCESS_RECEIPT.json",
+      "sha256": "cc98bbae01ced55ecad486bd7d4d2dbf0f8a4abc0a2e1caf10da6075a522a4b0",
+      "commit": "b5b702b3f2cde8a1ae232a6ad6e005fcca1e6286",
+      "role": "published_native_gate_stage"
+    },
+    {
+      "bytes": 0,
+      "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "research/cell_rsi_audit_20261228/native_memory_gate/public/build_attempts/stage1/process/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "commit": "b5b702b3f2cde8a1ae232a6ad6e005fcca1e6286",
+      "role": "published_native_gate_stage"
+    },
+    {
+      "bytes": 112,
+      "git_blob_sha1": "8a262639a2667a22f6d7295552f118512afc0cdf",
+      "path": "research/cell_rsi_audit_20261228/native_memory_gate/public/build_attempts/stage1/process/stdout.txt",
+      "sha256": "701a5e58b2bd1f74d3726a73ae214d2615568547fd28ed2c5f1718aeff793121",
+      "commit": "b5b702b3f2cde8a1ae232a6ad6e005fcca1e6286",
+      "role": "published_native_gate_stage"
+    },
+    {
+      "bytes": 669,
+      "git_blob_sha1": "1b8f56785490a701e958d485f7e29b8ab5001ca0",
+      "path": "research/cell_rsi_audit_20261228/native_memory_gate/public/qualification_1/execution/ENGINEERING_PROBES.json",
+      "sha256": "875ea1e4ac0143ef32d525e1352b75942580c8676e303ea24ade729a6317672d",
+      "commit": "b5b702b3f2cde8a1ae232a6ad6e005fcca1e6286",
+      "role": "published_native_gate_stage"
+    },
+    {
+      "bytes": 10520,
+      "git_blob_sha1": "f8cf2b04e9ffaf518744006d79430f143a291000",
+      "path": "research/cell_rsi_audit_20261228/native_memory_gate/public/qualification_1/execution/RESULT.json",
+      "sha256": "34303d399bbe727798d64131abfb3b94787d13c68ed9188df0ad7a77e0eed2d3",
+      "commit": "b5b702b3f2cde8a1ae232a6ad6e005fcca1e6286",
+      "role": "published_native_gate_stage"
+    },
+    {
+      "bytes": 4152,
+      "git_blob_sha1": "7f2cef8c8f85729c1e8a1e6c97ef3b6c535ac3a9",
+      "path": "research/cell_rsi_audit_20261228/native_memory_gate/public/qualification_1/execution/engineering_probes/REQUESTS.bin",
+      "sha256": "e4c3f3d0b8cf7497dcb4ca0105fe3b9ca377e2e1c37d330a9cd993045ea611d8",
+      "commit": "b5b702b3f2cde8a1ae232a6ad6e005fcca1e6286",
+      "role": "published_native_gate_stage"
+    },
+    {
+      "bytes": 1384,
+      "git_blob_sha1": "05a2c20dde09c82e84b8b4820b3a791683b14796",
+      "path": "research/cell_rsi_audit_20261228/native_memory_gate/public/qualification_1/execution/engineering_probes/RETURNS.bin",
+      "sha256": "27c831d53515f1e2fd86bd2123670751b235e541ab8526473aef4d265898b71e",
+      "commit": "b5b702b3f2cde8a1ae232a6ad6e005fcca1e6286",
+      "role": "published_native_gate_stage"
+    },
+    {
+      "bytes": 206016,
+      "git_blob_sha1": "97a1cdd7688c15869be9709a9314a031ed4c2b17",
+      "path": "research/cell_rsi_audit_20261228/native_memory_gate/public/qualification_1/execution/fresh_dense_interference/gate/REQUESTS.bin",
+      "sha256": "79004142dc4e96242d4eca5c99b109cb23afc12cc216903975c54186cbadf8f3",
+      "commit": "b5b702b3f2cde8a1ae232a6ad6e005fcca1e6286",
+      "role": "published_native_gate_stage"
+    },
+    {
+      "bytes": 68672,
+      "git_blob_sha1": "0300f819b2ce39fba6fa7d56273ed968b7db7629",
+      "path": "research/cell_rsi_audit_20261228/native_memory_gate/public/qualification_1/execution/fresh_dense_interference/gate/RETURNS.bin",
+      "sha256": "72e141f04a4a192e30f47ef97cc2fa31740dafba2c1d8bb4d1c28f33a5dc17c4",
+      "commit": "b5b702b3f2cde8a1ae232a6ad6e005fcca1e6286",
+      "role": "published_native_gate_stage"
+    },
+    {
+      "bytes": 274816,
+      "git_blob_sha1": "3e44d552a0033c0f1b510c2a88ada6d579e710d4",
+      "path": "research/cell_rsi_audit_20261228/native_memory_gate/public/qualification_1/execution/fresh_dense_interference/memory/REQUESTS.bin",
+      "sha256": "5c5b3a6e1cc127a915a1263c7a30494de3004ad75731d6b6403f68eef701d843",
+      "commit": "b5b702b3f2cde8a1ae232a6ad6e005fcca1e6286",
+      "role": "published_native_gate_stage"
+    },
+    {
+      "bytes": 68704,
+      "git_blob_sha1": "67a6fa706d2fdbc2a40a24ecd2f96ef62ff042af",
+      "path": "research/cell_rsi_audit_20261228/native_memory_gate/public/qualification_1/execution/fresh_dense_interference/memory/RETURNS.bin",
+      "sha256": "eeea160294db0b8003503de4badcd86ca858c4ba1640bd8a5ec0daf2b358ab8a",
+      "commit": "b5b702b3f2cde8a1ae232a6ad6e005fcca1e6286",
+      "role": "published_native_gate_stage"
+    },
+    {
+      "bytes": 202944,
+      "git_blob_sha1": "9063130f73aecf0a672b26061bdb451df9fb4c9c",
+      "path": "research/cell_rsi_audit_20261228/native_memory_gate/public/qualification_1/execution/fresh_marker_corruption_negative_control/gate/REQUESTS.bin",
+      "sha256": "9b9e0864870c25b113f048e8d8b08873e51ab46fc793a32b35c55fe8e0ab7897",
+      "commit": "b5b702b3f2cde8a1ae232a6ad6e005fcca1e6286",
+      "role": "published_native_gate_stage"
+    },
+    {
+      "bytes": 67648,
+      "git_blob_sha1": "ec77629227eedb49daee0c635997eff5cdfee0c9",
+      "path": "research/cell_rsi_audit_20261228/native_memory_gate/public/qualification_1/execution/fresh_marker_corruption_negative_control/gate/RETURNS.bin",
+      "sha256": "9b1625bd2603fd2de2557ba61d4cb852343ac6e940ab1746447cd5e2f8c2e648",
+      "commit": "b5b702b3f2cde8a1ae232a6ad6e005fcca1e6286",
+      "role": "published_native_gate_stage"
+    },
+    {
+      "bytes": 270720,
+      "git_blob_sha1": "f6c87d038b00eacaed84cb42d30569e8d998bb10",
+      "path": "research/cell_rsi_audit_20261228/native_memory_gate/public/qualification_1/execution/fresh_marker_corruption_negative_control/memory/REQUESTS.bin",
+      "sha256": "c4379046dd45bf98ae3ff3edf4a650063193aca829ba6966ad582b5294e16512",
+      "commit": "b5b702b3f2cde8a1ae232a6ad6e005fcca1e6286",
+      "role": "published_native_gate_stage"
+    },
+    {
+      "bytes": 67680,
+      "git_blob_sha1": "8a185d3f19295d3b6ea9a1ae9088059d2dbecd22",
+      "path": "research/cell_rsi_audit_20261228/native_memory_gate/public/qualification_1/execution/fresh_marker_corruption_negative_control/memory/RETURNS.bin",
+      "sha256": "d9da65d7f89531c27155b36df480b552782a6361d7e0f2e97ede501e685f3fe3",
+      "commit": "b5b702b3f2cde8a1ae232a6ad6e005fcca1e6286",
+      "role": "published_native_gate_stage"
+    },
+    {
+      "bytes": 353075,
+      "git_blob_sha1": "85846004f5ac3747ec4177a14743cb5736a5dcd9",
+      "path": "research/cell_rsi_audit_20261228/native_memory_gate/public/qualification_1/execution/fresh_overwrite_schedule/gate/REQUESTS.bin.gz",
+      "sha256": "47a5fa5e1fc76cb7165a7eca1feda2e9a580dcb24624f23114296a4013e6eba0",
+      "commit": "b5b702b3f2cde8a1ae232a6ad6e005fcca1e6286",
+      "role": "published_native_gate_stage"
+    },
+    {
+      "bytes": 264256,
+      "git_blob_sha1": "230a898d22f5283f5e26b70d8a400637ca730a1f",
+      "path": "research/cell_rsi_audit_20261228/native_memory_gate/public/qualification_1/execution/fresh_overwrite_schedule/gate/RETURNS.bin",
+      "sha256": "ae55a461deba1134f5084ebf1b235260443dc66aaff8af2822fc628fd663eb42",
+      "commit": "b5b702b3f2cde8a1ae232a6ad6e005fcca1e6286",
+      "role": "published_native_gate_stage"
+    },
+    {
+      "bytes": 2920,
+      "git_blob_sha1": "b5fbe7ce68322ff4cc2c9379af732feb1d8a5146",
+      "path": "research/cell_rsi_audit_20261228/native_memory_gate/public/qualification_1/execution/fresh_overwrite_schedule/memory/REQUESTS.bin.gz",
+      "sha256": "868d4e09f249d26b1f5052499f784d74b12e8bcb3c79bdca76e20b8c0d260120",
+      "commit": "b5b702b3f2cde8a1ae232a6ad6e005fcca1e6286",
+      "role": "published_native_gate_stage"
+    },
+    {
+      "bytes": 264288,
+      "git_blob_sha1": "58c7a4a10d9f54e82ae60d427bdb3b62f408d4a1",
+      "path": "research/cell_rsi_audit_20261228/native_memory_gate/public/qualification_1/execution/fresh_overwrite_schedule/memory/RETURNS.bin",
+      "sha256": "e47fabf46af0be5f86c85c4a6a7d3dce4f16b187e00f7c67fbda0669dd1fde49",
+      "commit": "b5b702b3f2cde8a1ae232a6ad6e005fcca1e6286",
+      "role": "published_native_gate_stage"
+    },
+    {
+      "bytes": 1122,
+      "git_blob_sha1": "2011ed26c8f516052370139b1eedb38f7e8b8a3a",
+      "path": "research/cell_rsi_audit_20261228/native_memory_gate/public/qualification_1/execution_attempt_1/PROCESS_RECEIPT.json",
+      "sha256": "1ade044304f3c070a26b19dc2f956ec0ef000d6b459ccc5d16dacfb9f1c3caa9",
+      "commit": "b5b702b3f2cde8a1ae232a6ad6e005fcca1e6286",
+      "role": "published_native_gate_stage"
+    },
+    {
+      "bytes": 0,
+      "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "research/cell_rsi_audit_20261228/native_memory_gate/public/qualification_1/execution_attempt_1/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "commit": "b5b702b3f2cde8a1ae232a6ad6e005fcca1e6286",
+      "role": "published_native_gate_stage"
+    },
+    {
+      "bytes": 209,
+      "git_blob_sha1": "40c473b2a0e52b7db51d46375f0951f55b7b6956",
+      "path": "research/cell_rsi_audit_20261228/native_memory_gate/public/qualification_1/execution_attempt_1/stdout.txt",
+      "sha256": "6f0e079f4311ef66afe5aff60d84dc529b1eab0c600a96649e8d63335e2c8568",
+      "commit": "b5b702b3f2cde8a1ae232a6ad6e005fcca1e6286",
+      "role": "published_native_gate_stage"
+    },
+    {
+      "bytes": 8761,
+      "git_blob_sha1": "60a2af8024ced3cb7b2d4c960cb1e9ce7190cd8b",
+      "path": "research/cell_rsi_audit_20261228/native_memory_gate/public/qualification_1/preexecution/INPUT_MANIFEST.json",
+      "sha256": "2ceab5b9b7a86ed9a0f0138e80d0b0759dd27d3e2f57b2c3310acd21043804fc",
+      "commit": "b5b702b3f2cde8a1ae232a6ad6e005fcca1e6286",
+      "role": "published_native_gate_stage"
+    },
+    {
+      "bytes": 10506,
+      "git_blob_sha1": "989562093c4efcd1d62b2668b81599b86f14912d",
+      "path": "research/cell_rsi_audit_20261228/native_memory_gate/public/qualification_1/preexecution/PREEXECUTION_FREEZE.json",
+      "sha256": "368b17d46ff4da548e070cd29871721d734dc591ad43b8cb9b7ed76d70ee5d19",
+      "commit": "b5b702b3f2cde8a1ae232a6ad6e005fcca1e6286",
+      "role": "published_native_gate_stage"
+    },
+    {
+      "bytes": 729,
+      "git_blob_sha1": "c7c5fd1d7905a2d4e4febde1671854d6c74d4673",
+      "path": "research/cell_rsi_audit_20261228/native_memory_gate/public/qualification_1/preexecution/PREPARATION.json",
+      "sha256": "d2b6fad8ec5cd0520fb963659e77a8b1af206da32b572993b049e7cc2717bff6",
+      "commit": "b5b702b3f2cde8a1ae232a6ad6e005fcca1e6286",
+      "role": "published_native_gate_stage"
+    },
+    {
+      "bytes": 4271,
+      "git_blob_sha1": "57bb5878455a33c63efe8fd038d5c5f330527ece",
+      "path": "research/cell_rsi_audit_20261228/native_memory_gate/public/qualification_1/preexecution/PROOF.json",
+      "sha256": "5b2fa5ebddfb3cbb827432205fdb0434de71b44ff342e9a607495bbef7166bf8",
+      "commit": "b5b702b3f2cde8a1ae232a6ad6e005fcca1e6286",
+      "role": "published_native_gate_stage"
+    },
+    {
+      "bytes": 384000,
+      "git_blob_sha1": "310f2d2c136e1c1044e37f18cb6dbe3a580e80d6",
+      "path": "research/cell_rsi_audit_20261228/native_memory_gate/public/qualification_1/preexecution/inputs/fresh_dense_interference/000.bin",
+      "sha256": "c8fef9a9a0e0a4b69b569f7141b42df9c69f7908df113fd9e9ef160aba8b36b1",
+      "commit": "b5b702b3f2cde8a1ae232a6ad6e005fcca1e6286",
+      "role": "published_native_gate_stage"
+    },
+    {
+      "bytes": 28224,
+      "git_blob_sha1": "1bb12836dc4d04325fb9c599786f6aad428cf46f",
+      "path": "research/cell_rsi_audit_20261228/native_memory_gate/public/qualification_1/preexecution/inputs/fresh_dense_interference/001.bin",
+      "sha256": "185ded232bae14d9a3338747fdfe4b9afc47897609972e3897c91f37a88b0110",
+      "commit": "b5b702b3f2cde8a1ae232a6ad6e005fcca1e6286",
+      "role": "published_native_gate_stage"
+    },
+    {
+      "bytes": 384000,
+      "git_blob_sha1": "6eb4f0052c05c9305e66deeea92e12b9ac10a3a3",
+      "path": "research/cell_rsi_audit_20261228/native_memory_gate/public/qualification_1/preexecution/inputs/fresh_marker_corruption_negative_control/000.bin",
+      "sha256": "92a1cfcbf15a988e44bdef1d1b2a3db0d4bd2829373be0e86b59d99ddd4e51f4",
+      "commit": "b5b702b3f2cde8a1ae232a6ad6e005fcca1e6286",
+      "role": "published_native_gate_stage"
+    },
+    {
+      "bytes": 22080,
+      "git_blob_sha1": "ffe2633d7c1cd9afc94d1b48781cba08a7302406",
+      "path": "research/cell_rsi_audit_20261228/native_memory_gate/public/qualification_1/preexecution/inputs/fresh_marker_corruption_negative_control/001.bin",
+      "sha256": "23648b6c939d1daff845157ed3d91dde9097a68339fdee02ec70ec02ce65114e",
+      "commit": "b5b702b3f2cde8a1ae232a6ad6e005fcca1e6286",
+      "role": "published_native_gate_stage"
+    },
+    {
+      "bytes": 384000,
+      "git_blob_sha1": "a6fc5b36e2870604446adfd5adda9f136b496deb",
+      "path": "research/cell_rsi_audit_20261228/native_memory_gate/public/qualification_1/preexecution/inputs/fresh_overwrite_schedule/000.bin",
+      "sha256": "903355b3c1efdd4e498f53f82419af4033fadaa87ca33fff31148bb39ed73206",
+      "commit": "b5b702b3f2cde8a1ae232a6ad6e005fcca1e6286",
+      "role": "published_native_gate_stage"
+    },
+    {
+      "bytes": 384000,
+      "git_blob_sha1": "43ac1ebb1fdeb00cdb41dcd6d94fc0b5d45753a8",
+      "path": "research/cell_rsi_audit_20261228/native_memory_gate/public/qualification_1/preexecution/inputs/fresh_overwrite_schedule/001.bin",
+      "sha256": "1b4a6988ff48ab9a7cc34ff83e6e26e49c07ea4ec6330bf522aff33aa5132517",
+      "commit": "b5b702b3f2cde8a1ae232a6ad6e005fcca1e6286",
+      "role": "published_native_gate_stage"
+    },
+    {
+      "bytes": 384000,
+      "git_blob_sha1": "a40b3d51ed3f34b1b317ddd199e68d17b168ffde",
+      "path": "research/cell_rsi_audit_20261228/native_memory_gate/public/qualification_1/preexecution/inputs/fresh_overwrite_schedule/002.bin",
+      "sha256": "2a3782494d554a4e5469ac395ec79fa7abf3e64de70818ca907e5f9719d5a28e",
+      "commit": "b5b702b3f2cde8a1ae232a6ad6e005fcca1e6286",
+      "role": "published_native_gate_stage"
+    },
+    {
+      "bytes": 384000,
+      "git_blob_sha1": "2640974ad93835b43dd81755eb21a17f54ffb27a",
+      "path": "research/cell_rsi_audit_20261228/native_memory_gate/public/qualification_1/preexecution/inputs/fresh_overwrite_schedule/003.bin",
+      "sha256": "a7bfacdda8200e0664817656d27ed63d3f2f233e428064a96377620074396beb",
+      "commit": "b5b702b3f2cde8a1ae232a6ad6e005fcca1e6286",
+      "role": "published_native_gate_stage"
+    },
+    {
+      "bytes": 49728,
+      "git_blob_sha1": "de7ae1d86f6148aac92352ecfc66bc7a3bc375dd",
+      "path": "research/cell_rsi_audit_20261228/native_memory_gate/public/qualification_1/preexecution/inputs/fresh_overwrite_schedule/004.bin",
+      "sha256": "b12c96608d50be1c9380b84b9d29b29645cfa64ccf41b4fb2d90b1e580350921",
+      "commit": "b5b702b3f2cde8a1ae232a6ad6e005fcca1e6286",
+      "role": "published_native_gate_stage"
+    },
+    {
+      "bytes": 819,
+      "git_blob_sha1": "498411bb37f761ed7ec30f9786e29939bad9952a",
+      "path": "research/cell_rsi_audit_20261228/native_memory_gate/public/qualification_1/preparation_attempt_1/PROCESS_RECEIPT.json",
+      "sha256": "3bd2034e06c8b69ee8ec51501348e85a9f700e1af583ceb537c82b9bcaf49a07",
+      "commit": "b5b702b3f2cde8a1ae232a6ad6e005fcca1e6286",
+      "role": "published_native_gate_stage"
+    },
+    {
+      "bytes": 0,
+      "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "research/cell_rsi_audit_20261228/native_memory_gate/public/qualification_1/preparation_attempt_1/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "commit": "b5b702b3f2cde8a1ae232a6ad6e005fcca1e6286",
+      "role": "published_native_gate_stage"
+    },
+    {
+      "bytes": 208,
+      "git_blob_sha1": "7c64497660df75e181237805916ed4df2041f068",
+      "path": "research/cell_rsi_audit_20261228/native_memory_gate/public/qualification_1/preparation_attempt_1/stdout.txt",
+      "sha256": "cf7996e3769a50e5b4b7de446ada1453482ff818e61050b9a045ee694cf6db54",
+      "commit": "b5b702b3f2cde8a1ae232a6ad6e005fcca1e6286",
+      "role": "published_native_gate_stage"
+    },
+    {
+      "bytes": 3487,
+      "git_blob_sha1": "a3ea2a6c751590b3fba8501b97f7d7cf55534937",
+      "path": "research/cell_rsi_audit_20261228/native_memory_gate/public/qualification_1/restoration/new_source_preparation.json",
+      "sha256": "22dca1285327bd83cb0e6cffadc5c9ab51ead431c8f04cfce1c194724f238783",
+      "commit": "b5b702b3f2cde8a1ae232a6ad6e005fcca1e6286",
+      "role": "published_native_gate_stage"
+    },
+    {
+      "bytes": 808,
+      "git_blob_sha1": "47739ae930bb1108fb23e51010db409bf255c0c8",
+      "path": "research/cell_rsi_audit_20261228/native_memory_gate/public/qualification_1/restoration/original_binary_0.json",
+      "sha256": "68125169ac748581c34836a3e3585e618ac37733cef6f5c1e7f4eb00af5a1e12",
+      "commit": "b5b702b3f2cde8a1ae232a6ad6e005fcca1e6286",
+      "role": "published_native_gate_stage"
+    },
+    {
+      "bytes": 808,
+      "git_blob_sha1": "05b063ede9c8a42ad35e8b4fe9dfe4c02dc6c39b",
+      "path": "research/cell_rsi_audit_20261228/native_memory_gate/public/qualification_1/restoration/original_binary_2.json",
+      "sha256": "cbb327ef1cb959e648bc8dbbfd0b57a1d520b2bb97caa0c1b4da1bd69e128cba",
+      "commit": "b5b702b3f2cde8a1ae232a6ad6e005fcca1e6286",
+      "role": "published_native_gate_stage"
+    },
+    {
+      "bytes": 824,
+      "git_blob_sha1": "290c65e8bc1a9c67a783c623b8d791e68f39ad14",
+      "path": "research/cell_rsi_audit_20261228/native_memory_gate/public/qualification_1/restoration/original_binary_4.json",
+      "sha256": "bbe48e900ec0768235aab8f3b395a5db1475c7c65a815043fa7822ec5711833b",
+      "commit": "b5b702b3f2cde8a1ae232a6ad6e005fcca1e6286",
+      "role": "published_native_gate_stage"
+    },
+    {
+      "bytes": 11190,
+      "git_blob_sha1": "644ece45eb518fe9c1f1660a194c958c955227e6",
+      "path": "research/cell_rsi_audit_20261228/native_memory_gate/public/qualification_1/restoration/original_text.json",
+      "sha256": "e5d94cc0421586960be539f365539c2b816b0af6947ead26d64af34ba2f30bf5",
+      "commit": "b5b702b3f2cde8a1ae232a6ad6e005fcca1e6286",
+      "role": "published_native_gate_stage"
+    },
+    {
+      "bytes": 414,
+      "git_blob_sha1": "f18ce9f13e2d506a132f4ef8e4ba5a0fe081f273",
+      "path": "research/cell_rsi_audit_20261228/native_memory_gate/public/qualification_1/restoration/x230_transfer.json",
+      "sha256": "dff89a9f4f5cebd4eae12bf8c5ceb7353857cf4aa9eb67d26b99d2481c8103fa",
+      "commit": "b5b702b3f2cde8a1ae232a6ad6e005fcca1e6286",
+      "role": "published_native_gate_stage"
+    },
+    {
+      "bytes": 1673,
+      "git_blob_sha1": "bdddab0a410b150f761eaa17da7d77bb384a709a",
+      "path": "tools/cells/native_memory_gate_20261228/CONTRACT.json",
+      "sha256": "f7dc7cfe01f19b8f1bea02443a87162a28c80b93b69934a1033058e3ca348a47",
+      "commit": "b5b702b3f2cde8a1ae232a6ad6e005fcca1e6286",
+      "role": "published_native_gate_stage"
+    },
+    {
+      "bytes": 820,
+      "git_blob_sha1": "aefb67a2b99c3633329f5d5900631785a8e3f1c3",
+      "path": "tools/cells/native_memory_gate_20261228/PARAMETERS.json",
+      "sha256": "4922fb7f79d185726a7fe96602d82788404ee16c8cc6a82f1b1aa767058caf85",
+      "commit": "b5b702b3f2cde8a1ae232a6ad6e005fcca1e6286",
+      "role": "published_native_gate_stage"
+    },
+    {
+      "bytes": 2688,
+      "git_blob_sha1": "fd52a9b17dc4f6a0d52c8c9fa0212e6d6af732f2",
+      "path": "tools/cells/native_memory_gate_20261228/PROTOCOL.json",
+      "sha256": "a62e982d5b21c341ecd3af442436a3d9dde41e688c1754ebebab88c36b659f79",
+      "commit": "b5b702b3f2cde8a1ae232a6ad6e005fcca1e6286",
+      "role": "published_native_gate_stage"
+    },
+    {
+      "bytes": 3624,
+      "git_blob_sha1": "b644688623c975b44e2c3954e6ad9b7d30c43bd7",
+      "path": "tools/cells/native_memory_gate_20261228/build.py",
+      "sha256": "13b03d918b719eb3b4e8fb3ae3f2708b2111f8a4541e7507c53b9c0c2edc704e",
+      "commit": "b5b702b3f2cde8a1ae232a6ad6e005fcca1e6286",
+      "role": "published_native_gate_stage"
+    },
+    {
+      "bytes": 2145,
+      "git_blob_sha1": "c8134104ae13023e599c93873884a0d96714f926",
+      "path": "tools/cells/native_memory_gate_20261228/codec.py",
+      "sha256": "a24bba6297b006ab0c3d126028e105b7506eacaea4d025d578f6a9ed12d4ae68",
+      "commit": "b5b702b3f2cde8a1ae232a6ad6e005fcca1e6286",
+      "role": "published_native_gate_stage"
+    },
+    {
+      "bytes": 2511,
+      "git_blob_sha1": "1fb5e61fa2b9c12f66a90eabd001ad9ffe846188",
+      "path": "tools/cells/native_memory_gate_20261228/core.py",
+      "sha256": "fed3338de8985534f0084a438693b487b4b7361694e838f0c2f4603976ceb91e",
+      "commit": "b5b702b3f2cde8a1ae232a6ad6e005fcca1e6286",
+      "role": "published_native_gate_stage"
+    },
+    {
+      "bytes": 3893,
+      "git_blob_sha1": "e324e878516174bcb02c4541c0f773063c239624",
+      "path": "tools/cells/native_memory_gate_20261228/package_public.py",
+      "sha256": "192ce774c1d20479c6fb53fa1d696204d721f63f775fa323091117d79f1d9458",
+      "commit": "b5b702b3f2cde8a1ae232a6ad6e005fcca1e6286",
+      "role": "published_native_gate_stage"
+    },
+    {
+      "bytes": 9691,
+      "git_blob_sha1": "e3bbc3c897579651269fd83f364a26c7a61f11e4",
+      "path": "tools/cells/native_memory_gate_20261228/prepare.py",
+      "sha256": "8ad2a3c347d57472c29d490ac8a088f7aef43c7b7acde5b4b2f8434fbe5d2493",
+      "commit": "b5b702b3f2cde8a1ae232a6ad6e005fcca1e6286",
+      "role": "published_native_gate_stage"
+    },
+    {
+      "bytes": 3874,
+      "git_blob_sha1": "3721105753b724bc2369e4d69819ac448e68e038",
+      "path": "tools/cells/native_memory_gate_20261228/prove.py",
+      "sha256": "088dcf861fe31af4915fa90a2ef4ce16b5e8980b937bc25b1b729d0fae832278",
+      "commit": "b5b702b3f2cde8a1ae232a6ad6e005fcca1e6286",
+      "role": "published_native_gate_stage"
+    },
+    {
+      "bytes": 9804,
+      "git_blob_sha1": "71f4475b0de1ff250b2c948f1c4f1bfbd364164d",
+      "path": "tools/cells/native_memory_gate_20261228/qualify.py",
+      "sha256": "27ba27a9c8e5c001837c26e8f8cc390598d50b24bd9f753f5db31590aab7edb0",
+      "commit": "b5b702b3f2cde8a1ae232a6ad6e005fcca1e6286",
+      "role": "published_native_gate_stage"
+    },
+    {
+      "bytes": 2952,
+      "git_blob_sha1": "895e6506c5412b9b2e68a8d82a7f7364e207f134",
+      "path": "tools/cells/native_memory_gate_20261228/run.py",
+      "sha256": "a109b492de813ed0b1a9e35735291f6f876ae54ec22271a3ec3dc93cafd70750",
+      "commit": "b5b702b3f2cde8a1ae232a6ad6e005fcca1e6286",
+      "role": "published_native_gate_stage"
+    },
+    {
+      "bytes": 2249,
+      "git_blob_sha1": "be9d9f86e7beae6a470e925c14799f88aa1f7218",
+      "path": "tools/cells/native_memory_gate_20261228/transport.py",
+      "sha256": "4551db2243a1ade02048a81b19a71719bcbbd02ffca7898c8de2e1e9eb658285",
+      "commit": "b5b702b3f2cde8a1ae232a6ad6e005fcca1e6286",
+      "role": "published_native_gate_stage"
+    },
+    {
+      "path": "research/cell_rsi_audit_20261228/memory_hold/CONTRACT.md",
+      "bytes": 8465,
+      "sha256": "2a59649d654e0cf55311bd5dd206f261ad379428c0e8aeb50ab085dab261089f",
+      "commit": "a575de73aea72663c56aee2ec75fd9a4c5b22c27",
+      "role": "frozen_dependency",
+      "git_blob_sha1": "1c5344b55e820dd07a9de381901ab1fb494a84cd"
+    },
+    {
+      "path": "research/cell_rsi_audit_20261228/memory_hold/NATIVE_ABI.json",
+      "bytes": 993,
+      "sha256": "d8531221ad1f125e715dd4722301d5c49d10d7904d0a9457141465cdf03cabd3",
+      "commit": "a575de73aea72663c56aee2ec75fd9a4c5b22c27",
+      "role": "frozen_dependency",
+      "git_blob_sha1": "85324cc5a0c20762508dc0f391fedb1bfc336c58"
+    },
+    {
+      "path": "research/cell_rsi_audit_20261228/memory_hold/PLAN.json",
+      "bytes": 3372,
+      "sha256": "377b35984d8eb9551bf8b53f35787e29770e4baacfe9730b7de5e7de22316699",
+      "commit": "a575de73aea72663c56aee2ec75fd9a4c5b22c27",
+      "role": "frozen_dependency",
+      "git_blob_sha1": "7d76e554f9fb1c21e790f9ede09e75cde309847b"
+    },
+    {
+      "path": "research/cell_rsi_audit_20261228/memory_hold/PREEXECUTION_FREEZE.json",
+      "bytes": 3358,
+      "sha256": "6b7187dd24f475f949425fd8608706a8b80ec24fc7028250edd8f6ee3328d37c",
+      "commit": "a575de73aea72663c56aee2ec75fd9a4c5b22c27",
+      "role": "frozen_dependency",
+      "git_blob_sha1": "322cb309572235299def51374f97cd7a1983499d"
+    },
+    {
+      "path": "research/cell_rsi_audit_20261228/memory_hold/TRAINED_MODEL.json",
+      "bytes": 35888,
+      "sha256": "501850f0df6a6f2a8fa16f3a296cfdd47c27bff34ed0571905397731d2e0bcd4",
+      "commit": "a575de73aea72663c56aee2ec75fd9a4c5b22c27",
+      "role": "frozen_dependency",
+      "git_blob_sha1": "47c49fda84cc65921a1ec7a4d650cdd60c15cb1f"
+    },
+    {
+      "path": "research/cell_rsi_audit_20261228/memory_hold/adapter.py",
+      "bytes": 4841,
+      "sha256": "8ca44fa3cb28c1f6957a65748805c22f703afac8bec883a1b9494aa02ad2d0f0",
+      "commit": "a575de73aea72663c56aee2ec75fd9a4c5b22c27",
+      "role": "frozen_dependency",
+      "git_blob_sha1": "8fad75a959298a54ba2e6c81b1b14d31bef98bd6"
+    },
+    {
+      "path": "research/cell_rsi_audit_20261228/memory_hold/checks.py",
+      "bytes": 3457,
+      "sha256": "a4a2e73232e2637e7cb2ded0ae195d2c9cb2f828b21a9ff121b2487e6a320578",
+      "commit": "a575de73aea72663c56aee2ec75fd9a4c5b22c27",
+      "role": "frozen_dependency",
+      "git_blob_sha1": "ba6599192e6ac5d2b9f0ee066ec9c807687fc2e9"
+    },
+    {
+      "path": "research/cell_rsi_audit_20261228/memory_hold/evaluation.py",
+      "bytes": 5423,
+      "sha256": "9f2545a6326ec29fe3541dbdaf94d4b4066e55cebed9a767c741a9aa969d6913",
+      "commit": "a575de73aea72663c56aee2ec75fd9a4c5b22c27",
+      "role": "frozen_dependency",
+      "git_blob_sha1": "b9a9cf8feeb41109cef2034f1137cbb612d2574c"
+    },
+    {
+      "path": "research/cell_rsi_audit_20261228/memory_hold/models.py",
+      "bytes": 8502,
+      "sha256": "1abb25ec1c91c942671e1ba30a3220ea14c312d368ecf199d4e2f1cf4b6bfda6",
+      "commit": "a575de73aea72663c56aee2ec75fd9a4c5b22c27",
+      "role": "frozen_dependency",
+      "git_blob_sha1": "98e6f37c1beb570766cffcea88c7aa42027684bb"
+    },
+    {
+      "path": "research/cell_rsi_audit_20261228/memory_hold/replay.py",
+      "bytes": 2302,
+      "sha256": "aa05b30145c7aed84c9d8c92fa0014fd075cf6ae4ee566a0ca7e973a23582ba0",
+      "commit": "a575de73aea72663c56aee2ec75fd9a4c5b22c27",
+      "role": "frozen_dependency",
+      "git_blob_sha1": "7170365cc0c58690b1bec66b081c1cfd8e068c34"
+    },
+    {
+      "path": "research/cell_rsi_audit_20261228/memory_hold/run.py",
+      "bytes": 5083,
+      "sha256": "3109cf35e48f07fe88a4a6c5a37c7d2bfee2f847230a4de86fecb2ace97556dc",
+      "commit": "a575de73aea72663c56aee2ec75fd9a4c5b22c27",
+      "role": "frozen_dependency",
+      "git_blob_sha1": "2cc473e070767e340b022fe71798b51166dc7067"
+    },
+    {
+      "path": "research/cell_rsi_audit_20261228/memory_hold/source_review/SOURCES.json",
+      "bytes": 1860,
+      "sha256": "249881b17fb651d361ed86519292b0263b776bb13539f7d74c6b3a33de7906b4",
+      "commit": "a575de73aea72663c56aee2ec75fd9a4c5b22c27",
+      "role": "frozen_dependency",
+      "git_blob_sha1": "63baa097c781b310f464a9ecf403227a7a057265"
+    },
+    {
+      "path": "research/cell_rsi_audit_20261228/memory_hold/source_review/cell_temporal_memory.rs",
+      "bytes": 4958,
+      "sha256": "0345b457e1b67b027b49ed8c7d569d99f491133efc0c18ecafa4eed81e2cd9da",
+      "commit": "a575de73aea72663c56aee2ec75fd9a4c5b22c27",
+      "role": "frozen_dependency",
+      "git_blob_sha1": "3c2e48bf51f415049ed241cd6396bf003444a930"
+    },
+    {
+      "path": "research/cell_rsi_audit_20261228/memory_hold/source_review/hcsn_shadow_readout.rs",
+      "bytes": 11766,
+      "sha256": "f580062ee509682709c399e2ccdf1b4219e2c55bbbe848a3f4c56677391e0ec6",
+      "commit": "a575de73aea72663c56aee2ec75fd9a4c5b22c27",
+      "role": "frozen_dependency",
+      "git_blob_sha1": "a7baf65fc51e0bf8e1920d0521c825bc3541e1a0"
+    },
+    {
+      "path": "research/cell_rsi_audit_20261228/memory_hold/source_review/memory_model.rs",
+      "bytes": 13769,
+      "sha256": "60f6a7be5f80ff60fa04e8433b29a395be4220f3cd3eebb8429a856690c8cc65",
+      "commit": "a575de73aea72663c56aee2ec75fd9a4c5b22c27",
+      "role": "frozen_dependency",
+      "git_blob_sha1": "c56f0e472acdc7568bbb7776a7c528cddbc29997"
+    },
+    {
+      "path": "research/cell_rsi_audit_20261228/memory_hold/source_review/temporal_trace.rs",
+      "bytes": 8718,
+      "sha256": "c65f89f290b1c315075da7224cf06750b900194a9ef1c9cab90df209cb339a77",
+      "commit": "a575de73aea72663c56aee2ec75fd9a4c5b22c27",
+      "role": "frozen_dependency",
+      "git_blob_sha1": "36041f73c19df78922bb83c31390e1e862c898c6"
+    },
+    {
+      "path": "research/cell_rsi_audit_20261228/memory_hold/source_review/temporal_trace_tests.rs",
+      "bytes": 4773,
+      "sha256": "fc7efb2a8db9fa0fc3ed78fb9e0056e4c1161da884ea9491f0a16f4be40a7090",
+      "commit": "a575de73aea72663c56aee2ec75fd9a4c5b22c27",
+      "role": "frozen_dependency",
+      "git_blob_sha1": "92038cde4394df9d5509a38db322eb1797ae0686"
+    },
+    {
+      "path": "research/cell_rsi_audit_20261228/memory_hold/streams.py",
+      "bytes": 4846,
+      "sha256": "8ca9c5d27493aae31af166fb6e1c14a0a251428454ff662083056e031110f610",
+      "commit": "a575de73aea72663c56aee2ec75fd9a4c5b22c27",
+      "role": "frozen_dependency",
+      "git_blob_sha1": "38a9d048d0cffc076511262855719eab9b4505c7"
+    },
+    {
+      "path": "research/cell_rsi_audit_20261228/native_memory_hold/learned_replay_1/public/qualification_1/replay/RESULT.json",
+      "bytes": 6294,
+      "sha256": "ff105ac9828ae448b9765b0a8e1eae9032345e7c2dfc50856d694531e1b0058e",
+      "commit": "a575de73aea72663c56aee2ec75fd9a4c5b22c27",
+      "role": "frozen_dependency",
+      "git_blob_sha1": "71e606ef729ae21f120237b29b4fff5c982c28db"
+    },
+    {
+      "path": "research/cell_rsi_audit_20261228/stem_aliasing/diagnostic.py",
+      "bytes": 17739,
+      "sha256": "2c536a1faeb5d4050e138b47d041b9ab01a30582eca3d7a2de81285c6837a693",
+      "commit": "a575de73aea72663c56aee2ec75fd9a4c5b22c27",
+      "role": "frozen_dependency",
+      "git_blob_sha1": "a1569b06c6593915e14ad97bf35399e7cdc1e446"
+    },
+    {
+      "path": "tools/cells/native_memory_hold_20261228/runtime.py",
+      "bytes": 3027,
+      "sha256": "68893948b54300185fc4537981f85b4be28214741a833a792bacf8f1b9aa9a7d",
+      "commit": "a575de73aea72663c56aee2ec75fd9a4c5b22c27",
+      "role": "frozen_dependency",
+      "git_blob_sha1": "3e4ba31b72f5da344ed2ee913b1d9eb84ac61e71"
+    },
+    {
+      "path": "tools/hcsn/direct_stem_20261227/consumer.py",
+      "bytes": 8760,
+      "sha256": "a8cc904e3520a1fffb47b15395ff68b2b6f5d1c5a0456cd61110fe530455a0db",
+      "commit": "a575de73aea72663c56aee2ec75fd9a4c5b22c27",
+      "role": "frozen_dependency",
+      "git_blob_sha1": "a13cf9a64dae779a1ca8dfb2a3b05516b73961af"
+    },
+    {
+      "path": "tools/hcsn/direct_stem_20261227/program.py",
+      "bytes": 12274,
+      "sha256": "3561face7e8c69e268644b49630a9be29f78e08be2c00c01da5627823ba7a562",
+      "commit": "a575de73aea72663c56aee2ec75fd9a4c5b22c27",
+      "role": "frozen_dependency",
+      "git_blob_sha1": "e7350cec2264428df460ec605a3f2a3ac7a60668"
+    },
+    {
+      "path": "tools/hcsn/direct_stem_20261227/qualification_reference.py",
+      "bytes": 7968,
+      "sha256": "2706550c967e750a0839fed435619afe2f11e21775b026d6b2a623abe0aab0e2",
+      "commit": "a575de73aea72663c56aee2ec75fd9a4c5b22c27",
+      "role": "frozen_dependency",
+      "git_blob_sha1": "1d42880dcb4b229acc27b66eff4e5f58cfdedbd1"
+    },
+    {
+      "path": "tools/hcsn/direct_stem_20261227/upstream/config.py",
+      "bytes": 4854,
+      "sha256": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e",
+      "commit": "a575de73aea72663c56aee2ec75fd9a4c5b22c27",
+      "role": "frozen_dependency",
+      "git_blob_sha1": "2d8cece354840fc1aa952d3d54ea67e97fe9d892"
+    },
+    {
+      "path": "tools/hcsn/direct_stem_20261227/upstream/model.py",
+      "bytes": 12653,
+      "sha256": "ae37b71c544e7159ed83d7cf728e53e60badd4c351184ad3b82fc3fbbe52cb26",
+      "commit": "a575de73aea72663c56aee2ec75fd9a4c5b22c27",
+      "role": "frozen_dependency",
+      "git_blob_sha1": "20f95ea5f7994ef2093e98267bae7ecf9dfd8b7e"
+    },
+    {
+      "path": "tools/hcsn/foundation_20261227/artifacts.py",
+      "bytes": 18253,
+      "sha256": "9cbe03abfb79acf7a00991c7f9b1f867bd08253b2aa647bd81bb50b2fd44b57f",
+      "commit": "a575de73aea72663c56aee2ec75fd9a4c5b22c27",
+      "role": "frozen_dependency",
+      "git_blob_sha1": "e654088f3b7709cf71b32df1aafd714835a860b4"
+    },
+    {
+      "path": "research/cell_rsi_audit_20261228/memory_hold/replay/EPISODE_LAYOUT.json",
+      "bytes": 9857,
+      "sha256": "d40762bbc879fda83357f14b76f1fb16604020e73cb185619d129c0ac19c360c",
+      "commit": "a575de73aea72663c56aee2ec75fd9a4c5b22c27",
+      "role": "original_episode_binding",
+      "git_blob_sha1": "f4871f41bb63453c0e4fe0929024686ec28d67ef"
+    },
+    {
+      "path": "research/cell_rsi_audit_20261228/validation/review_native_memory_gate.py",
+      "git_blob_sha1": "a263508ea1cc0e9b4fa7f12dbf1a6edbffa07e71",
+      "bytes": 10383,
+      "sha256": "c8fe2b86a5472c06d8ca8b3c135c5818b878bb85faaed0774006605319dee07c",
+      "commit": "887ca5ae1b8b6b9003f796fbd889b4b1977a20d7",
+      "role": "independent_v1_review"
+    },
+    {
+      "path": "research/cell_rsi_audit_20261228/validation/NATIVE_MEMORY_GATE_REVIEW.json",
+      "git_blob_sha1": "2eb40fc2681f0cb91c39d021f838277192f42d77",
+      "bytes": 2356,
+      "sha256": "533948fe66c6f8fc662ff55157cd16194e5e6fb4f68c85165559d9009b2c598e",
+      "commit": "887ca5ae1b8b6b9003f796fbd889b4b1977a20d7",
+      "role": "independent_v1_review"
+    }
+  ],
+  "source_scope": "Exact published Git files only. No local raw evidence or private metadata fallback. All original identities for redacted metadata are references bound to the pinned published manifest; their private preimages are not reconstructed."
+}

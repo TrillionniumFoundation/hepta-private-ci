@@ -1,0 +1,18 @@
+{
+  "schema": "hepta.cell-rsi.blob-gate.v1",
+  "command": [
+    "python3",
+    "scripts/check_blob_size.py",
+    "--base",
+    "6f9c1d5adba582098378573a56cee66a112c15ec",
+    "--head",
+    "2939c68eee05b413f7cfcf719f564b8a0efa1081",
+    "--allowlist",
+    ".github/blob-size-allowlist.txt"
+  ],
+  "exit_code": 0,
+  "summary": "Checked 83 changed file(s) against the 512000-byte limit.",
+  "log_sha256": "60a4a38b5703c50b16e2fe5e8389dd6af622bccd1a5bbb56707ee1389ad1b3f0",
+  "allowlist_modified": false,
+  "scope": "Published T4 and phi commits only."
+}

@@ -1,0 +1,191 @@
+{
+  "checks": [
+    {
+      "detail": {
+        "active_producer_inputs": 310,
+        "historical_files": 552,
+        "preserved_current_files": 549,
+        "retired_original_sha256": "341dab5a675954d781987cc0b559a0bf7fdef1184a4ea801dfef487a98337a99"
+      },
+      "name": "complete_original_material_and_current_input_binding",
+      "passed": true
+    },
+    {
+      "detail": {
+        "historical_sha256": "07200282ce358235f79161d78caf7ae22fc73d2f23031545543407c18e2e18f2",
+        "result_sha256": "7b47093701030e268228850dacb391dd4831c2f4b36403063eff6142dfd579aa"
+      },
+      "name": "real_collection_facade_cli",
+      "passed": true
+    },
+    {
+      "detail": {
+        "historical_sha256": "5ada816628c25115fa228ca8f46c38a448b3bdb5239210c387bad04da07f5801",
+        "result_sha256": "ee5e3e3a35b37587f369b0d2b82fb2cb45054f8544c4c768c6b698f8b6d74866"
+      },
+      "name": "real_native_facade_cli",
+      "passed": true
+    },
+    {
+      "detail": {
+        "exception_type": "CalledProcessError",
+        "message": "Command '['git', '--no-replace-objects', '-c', 'protocol.allow=never', '-C', '/tmp/hepta-migration-negative-ydva4v0q/empty-repository', 'cat-file', '-t', '6f9c1d5adba582098378573a56cee66a112c15ec']' returned non-zero exit status 128."
+      },
+      "name": "missing_exact_git_source_no_live_fallback",
+      "passed": true
+    },
+    {
+      "detail": {
+        "configured_protocol_file_allow": "always",
+        "external_network_urls_or_requests": 0,
+        "inherited_GIT_ALLOW_PROTOCOL": "file",
+        "local_control_returncode": 0,
+        "rejection": "fatal: transport 'file' not allowed",
+        "resolver_GIT_ALLOW_PROTOCOL": "",
+        "resolver_returncode": 128
+      },
+      "name": "inherited_and_configured_file_transport_denied",
+      "passed": true
+    },
+    {
+      "detail": {
+        "exception_type": "ValueError",
+        "message": "retained input changed: research/hcsn_continuation_20261228/editing/results/local_v2/baseline/BASELINE.npz"
+      },
+      "name": "changed_current_producer_array",
+      "passed": true
+    },
+    {
+      "detail": {
+        "exception_type": "ValueError",
+        "message": "retained input changed: tools/hcsn/editing_continuation_20261228/native_bridge/produce.py"
+      },
+      "name": "changed_current_producer_source",
+      "passed": true
+    },
+    {
+      "detail": {
+        "exception_type": "ValueError",
+        "message": "retired receipt must not remain in the active tree"
+      },
+      "name": "live_retired_path_not_silently_reused",
+      "passed": true
+    },
+    {
+      "detail": {
+        "exception_type": "ValueError",
+        "message": "native completion"
+      },
+      "name": "original_collection_rejects_failed_status",
+      "passed": true
+    },
+    {
+      "detail": {
+        "exception_type": "ValueError",
+        "message": "materialized input changed: research/hcsn_continuation_20261228/editing/results/pocket4_v1/QUALIFICATION_STATUS.json"
+      },
+      "name": "materialized_receipt_hash_drift_rejected",
+      "passed": true
+    },
+    {
+      "detail": {
+        "exception_type": "ValueError",
+        "message": "prior_manifest_identity"
+      },
+      "name": "original_native_manifest_lock_preserved",
+      "passed": true
+    },
+    {
+      "detail": {
+        "exception_type": "ValueError",
+        "message": "prior_manifest_identity",
+        "retained_checks": [
+          "caller_prefix",
+          "frozen_sources",
+          "frozen_input_artifacts",
+          "prior_manifest_identity"
+        ]
+      },
+      "name": "native_facade_retains_original_partial_failure",
+      "passed": true
+    },
+    {
+      "detail": {
+        "actual_cli_original_checks_preserved": 25,
+        "actual_cli_report_passed": false,
+        "actual_cli_returncode": 1,
+        "caller_original_checks_preserved": 25,
+        "caller_passed_after_exception": false,
+        "caller_prefix_preserved": true,
+        "exception_type": "ValueError",
+        "injection_occurs_after_all_original_checks_succeed": true,
+        "message": "injected_final_materialized_failure"
+      },
+      "name": "native_late_failure_resets_success_and_preserves_checks",
+      "passed": true
+    },
+    {
+      "detail": {
+        "exception_type": "ValueError",
+        "message": "unsafe historical path: ../outside"
+      },
+      "name": "unsafe_path_../outside",
+      "passed": true
+    },
+    {
+      "detail": {
+        "exception_type": "ValueError",
+        "message": "unsafe historical path: /absolute"
+      },
+      "name": "unsafe_path_/absolute",
+      "passed": true
+    },
+    {
+      "detail": {
+        "exception_type": "ValueError",
+        "message": "unsafe historical path: a//b"
+      },
+      "name": "unsafe_path_a//b",
+      "passed": true
+    },
+    {
+      "detail": {
+        "exception_type": "ValueError",
+        "message": "unsafe historical path: a/../b"
+      },
+      "name": "unsafe_path_a/../b",
+      "passed": true
+    },
+    {
+      "detail": {
+        "exception_type": "ValueError",
+        "message": "invalid historical path"
+      },
+      "name": "unsafe_path_a\\b",
+      "passed": true
+    },
+    {
+      "detail": {
+        "files": 552
+      },
+      "name": "git_replace_cannot_rebind_historical_source",
+      "passed": true
+    },
+    {
+      "detail": {
+        "preserved_current_files": 549,
+        "source_files": 5
+      },
+      "name": "original_results_manifests_locks_and_sources_preserved",
+      "passed": true
+    }
+  ],
+  "git_network_fetches": 0,
+  "new_model_calls": 0,
+  "new_native_calls": 0,
+  "passed": true,
+  "python": "3.14.4",
+  "schema": "hepta.editing-evidence-migration-regression.v1",
+  "training_steps": 0,
+  "wall_seconds": 1.9348998149998806
+}

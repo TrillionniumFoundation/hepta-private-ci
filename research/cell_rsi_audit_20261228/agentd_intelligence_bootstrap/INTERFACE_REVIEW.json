@@ -1,0 +1,102 @@
+{
+  "checks": [
+    {
+      "argv": [
+        "rg",
+        "-n",
+        "AgentdCommittedRunV1|AgentdCanonicalCellStageV3|AgentdSelectedEvaluationPortV1|AgentdCanonicalObjectiveMaterialV1|with_published_committed_intelligence_v1|run_start_policy_source|canonical_cell_stage_v3|selected_evaluation\\(",
+        "codex-rs/hepta-agentd/src"
+      ],
+      "returncode": 1,
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--stat"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": " .../hepta-agentd/src/intelligence_bootstrap.rs     |  92 +++++\n .../src/intelligence_bootstrap_tests.rs            | 446 +++++++++++++++++++++\n .../hepta-agentd/src/intelligence_product_tests.rs |   3 +\n codex-rs/hepta-agentd/src/lib.rs                   |   3 +\n 4 files changed, 544 insertions(+)\n"
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--",
+        "codex-rs/hepta-agentd/src/lib.rs",
+        "codex-rs/hepta-agentd/src/intelligence_product_tests.rs"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "diff --git a/codex-rs/hepta-agentd/src/intelligence_product_tests.rs b/codex-rs/hepta-agentd/src/intelligence_product_tests.rs\nindex 2406d2e7..be318a8c 100644\n--- a/codex-rs/hepta-agentd/src/intelligence_product_tests.rs\n+++ b/codex-rs/hepta-agentd/src/intelligence_product_tests.rs\n@@ -1099,3 +1099,6 @@ async fn canonical_runner_uses_the_durable_running_generation_and_fence() {\n     assert_eq!(prepared.run_snapshot().fence_digest, fence);\n     assert_eq!(prepared.context_attachment().fence_digest, fence);\n }\n+\n+#[path = \"intelligence_bootstrap_tests.rs\"]\n+mod bootstrap_tests;\ndiff --git a/codex-rs/hepta-agentd/src/lib.rs b/codex-rs/hepta-agentd/src/lib.rs\nindex 5315c43f..69732fc4 100644\n--- a/codex-rs/hepta-agentd/src/lib.rs\n+++ b/codex-rs/hepta-agentd/src/lib.rs\n@@ -30,6 +30,7 @@ mod evidence_frontier;\n mod evidence_host;\n mod evidence_trust;\n mod hcsn_pen_model;\n+mod intelligence_bootstrap;\n mod intelligence_ingress;\n mod intelligence_product;\n mod intuition_policy;\n@@ -212,6 +213,8 @@ pub use error::AgentdError;\n pub use evidence_frontier::EvidenceRecoveryFrontierV1;\n pub use evidence_frontier::evidence_recovery_frontier_signing_bytes;\n pub use evidence_host::kernel_evidence_claims;\n+pub use intelligence_bootstrap::AgentdIntelligenceBootstrapV1;\n+pub use intelligence_bootstrap::bootstrap_agentd_intelligence_v1;\n pub use intelligence_ingress::AgentdIntelligenceInvocationProviderV1;\n pub use intelligence_ingress::AgentdIntelligenceInvocationV1;\n pub use intelligence_ingress::AgentdIntuitionProductInvocationV1;\n"
+    },
+    {
+      "argv": [
+        "<operator-home>/.cargo/bin/rustc",
+        "--version"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "rustc 1.100.0 (0ef1bc386 2026-11-09)\n"
+    },
+    {
+      "argv": [
+        "<operator-home>/.cargo/bin/cargo",
+        "--version"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "cargo 1.100.0 (3acc79c0c 2026-11-05)\n"
+    },
+    {
+      "argv": [
+        "<operator-home>/.cargo/bin/just",
+        "--version"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "just 1.58.0\n"
+    }
+  ],
+  "protected_files": {
+    "plasticity_runtime_admission_tests.rs": {
+      "bytes": 5655,
+      "git_blob_sha1": "99f8dad236ee97099726c746b293fcc9e2e2b094",
+      "sha256": "87c6674b75213bbbab72c2e696344f65b3a2c04073896def0a849d147fd08b14"
+    },
+    "plasticity_runtime_lifetime_tests.rs": {
+      "bytes": 39891,
+      "git_blob_sha1": "7824b35d97a3b7ae8eb829cf05cdfe36078a9c63",
+      "sha256": "56979f55b672b405a1bf18de35a76b9535545c65c55eeb34f1ea06b42cdb1e45"
+    },
+    "state.rs": {
+      "bytes": 38397,
+      "git_blob_sha1": "8b9bf1619965a6df0615e0124f575bf2832e21b7",
+      "sha256": "1b463e27100668b8a96010f94e479e02b5fe1bdf5d513fb22b1942d54f812109"
+    },
+    "state_control.rs": {
+      "bytes": 58178,
+      "git_blob_sha1": "c9bd9de5c5747b8aabee43d9ee45aed2771e3e2c",
+      "sha256": "f5ce2460262b189d8f47e38bd46602549667e05754fc339772ea38de74a42aca"
+    },
+    "state_isolation_tests.rs": {
+      "bytes": 24627,
+      "git_blob_sha1": "bec6c423bf45888345e5a06dbf8d78e8b3daa745",
+      "sha256": "dc7bb537ba2975c436afa3fc30961a778a32b0a214ea792e1639f2e7572e1968"
+    },
+    "state_plasticity_admission_test_support.rs": {
+      "bytes": 921,
+      "git_blob_sha1": "30e075552a5ddff9c4bab7ff0c3de939e4f9495b",
+      "sha256": "3fbec7321673e8d7d0307ac82e4a800cacbc087a3f30ba0a2bddefd86de7179c"
+    },
+    "state_run_admission_tests.rs": {
+      "bytes": 6199,
+      "git_blob_sha1": "1c1dc57b6bf2d9250bdde4baf88431788e22e73d",
+      "sha256": "9b128ade15b4a5f0d754bbda97b40f60726d53f86a36a7409ef0a2ceb22f28eb"
+    }
+  },
+  "protected_files_unchanged": true
+}

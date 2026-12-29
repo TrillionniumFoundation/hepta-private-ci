@@ -1,0 +1,171 @@
+{
+  "checks": [
+    {
+      "name": "inherited_file_allow_is_overridden",
+      "observed": {
+        "effective_GIT_ALLOW_PROTOCOL": "",
+        "effective_GIT_NO_LAZY_FETCH": "1",
+        "effective_GIT_TERMINAL_PROMPT": "0",
+        "inherited_GIT_ALLOW_PROTOCOL": "file"
+      },
+      "passed": true
+    },
+    {
+      "name": "explicit_file_allow_control_and_denial",
+      "observed": {
+        "guarded_returncode": 128,
+        "local_control_returncode": 0,
+        "only_remote_scheme": "file"
+      },
+      "passed": true
+    },
+    {
+      "name": "real_missing_object_local_control_recovers",
+      "observed": {
+        "allowed_local_lazy_recovery_returncode": 0,
+        "missing_before_returncode": 1,
+        "offline_read_after_returncode": 0,
+        "payload_identity": {
+          "bytes": 41,
+          "sha256": "e5f589782e549f39f7c4f89511410eff0e6df0f5799c10d516cb9c053baf84c7"
+        }
+      },
+      "passed": true
+    },
+    {
+      "name": "guarded_reader_rejects_real_missing_blob",
+      "observed": {
+        "after_probe_returncode": 1,
+        "git_commands": [
+          {
+            "command": [
+              "git",
+              "--no-replace-objects",
+              "-c",
+              "protocol.allow=never",
+              "-C",
+              "<OFFLINE_TASK_ROOT>/repo/research/cell_rsi_audit_20261228/native_memory_gate_public_replay/offline_git/run_1/local_fixtures/denied.git",
+              "rev-parse",
+              "--verify",
+              "da5faaaba7e39c5efdd1a653282808155b48e721:payload.txt"
+            ],
+            "returncode": 0,
+            "stderr": "",
+            "stdout_identity": {
+              "bytes": 41,
+              "sha256": "c88ad119961427b469d7022ebe8b19d25ad81a7f9974f523ee26b8c8f179b4f9"
+            },
+            "wall_seconds": 0.0006620999993174337
+          },
+          {
+            "command": [
+              "git",
+              "--no-replace-objects",
+              "-c",
+              "protocol.allow=never",
+              "-C",
+              "<OFFLINE_TASK_ROOT>/repo/research/cell_rsi_audit_20261228/native_memory_gate_public_replay/offline_git/run_1/local_fixtures/denied.git",
+              "cat-file",
+              "blob",
+              "70e6e5c334605cf4345b62870edb48be68317737"
+            ],
+            "returncode": 128,
+            "stderr": "fatal: git cat-file 70e6e5c334605cf4345b62870edb48be68317737: bad file\n",
+            "stdout_identity": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "wall_seconds": 0.0005664010004693409
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "transport_denial_also_holds_without_lazy_flag",
+      "observed": {
+        "GIT_ALLOW_PROTOCOL": "",
+        "GIT_NO_LAZY_FETCH_for_this_control": "unset",
+        "after_probe_returncode": 1,
+        "returncode": 128
+      },
+      "passed": true
+    },
+    {
+      "name": "replace_objects_are_ignored",
+      "observed": {
+        "git_commands": [
+          {
+            "command": [
+              "git",
+              "--no-replace-objects",
+              "-c",
+              "protocol.allow=never",
+              "-C",
+              "<OFFLINE_TASK_ROOT>/repo/research/cell_rsi_audit_20261228/native_memory_gate_public_replay/offline_git/run_1/local_fixtures/origin.git",
+              "rev-parse",
+              "--verify",
+              "da5faaaba7e39c5efdd1a653282808155b48e721:payload.txt"
+            ],
+            "returncode": 0,
+            "stderr": "",
+            "stdout_identity": {
+              "bytes": 41,
+              "sha256": "c88ad119961427b469d7022ebe8b19d25ad81a7f9974f523ee26b8c8f179b4f9"
+            },
+            "wall_seconds": 0.0005336089998309035
+          },
+          {
+            "command": [
+              "git",
+              "--no-replace-objects",
+              "-c",
+              "protocol.allow=never",
+              "-C",
+              "<OFFLINE_TASK_ROOT>/repo/research/cell_rsi_audit_20261228/native_memory_gate_public_replay/offline_git/run_1/local_fixtures/origin.git",
+              "cat-file",
+              "blob",
+              "70e6e5c334605cf4345b62870edb48be68317737"
+            ],
+            "returncode": 0,
+            "stderr": "",
+            "stdout_identity": {
+              "bytes": 41,
+              "sha256": "e5f589782e549f39f7c4f89511410eff0e6df0f5799c10d516cb9c053baf84c7"
+            },
+            "wall_seconds": 0.0005700780002371175
+          }
+        ],
+        "guarded_read_original": true,
+        "unguarded_read_replacement": true
+      },
+      "passed": true
+    },
+    {
+      "name": "actual_fixed_source_lock_materializes_102",
+      "observed": {
+        "files": 102,
+        "git_commands": 204,
+        "receipt": {
+          "bytes": 162766,
+          "sha256": "30d52ade70fbe781401c99fe5e402c5073bd098f7a5d7b48f01c44a36aadcbc5"
+        },
+        "returncode": 0
+      },
+      "passed": true
+    },
+    {
+      "name": "actual_cli_missing_commit_fails_closed",
+      "observed": {
+        "partial_files": 0,
+        "receipt": {
+          "bytes": 2396,
+          "sha256": "ef304fd573ad2597d3b9768271260fe3e383ac728b26782f5ffd45a2c4660d77"
+        },
+        "returncode": 1
+      },
+      "passed": true
+    }
+  ],
+  "passed": false
+}

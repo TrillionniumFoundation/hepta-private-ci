@@ -1,0 +1,190 @@
+{
+  "schema": "hepta.cell-rsi-readiness-public-log-projection.v1",
+  "purpose": "Remove private build-account paths and ephemeral local endpoints without deleting output lines or altering test outcomes.",
+  "originalArchive": {
+    "sha256": "40646b111ea1b82b771b2d3d680e8efff26463c500b3d0434ffa12e9af0a598b",
+    "bytes": 120851,
+    "localPath": "/tmp/hepta-readiness-native-6b832395.tar.gz"
+  },
+  "replacements": [
+    {
+      "scope": "candidate checkout prefix",
+      "replacement": "__HEPTA_CANDIDATE__"
+    },
+    {
+      "scope": "native evidence directory prefix",
+      "replacement": "__EVIDENCE__"
+    },
+    {
+      "scope": "Rustup installation prefix",
+      "replacement": "__RUSTUP__"
+    },
+    {
+      "scope": "Cargo installation prefix",
+      "replacement": "__CARGO_HOME__"
+    },
+    {
+      "scope": "remaining build-user home prefix",
+      "replacement": "__BUILD_USER_HOME__"
+    },
+    {
+      "scope": "task temporary directory prefix",
+      "replacement": "__TEST_TMP__"
+    },
+    {
+      "scope": "ephemeral loopback test port",
+      "replacement": "__TEST_PORT__"
+    }
+  ],
+  "files": [
+    {
+      "originalFile": "01_focused.log",
+      "publishedArchiveMember": "01_focused.log",
+      "originalBytes": 80053,
+      "originalSha256": "93a0bf58ef4a71896f278e5ddffc0f073bd2300d4c92af722c26250441a233f9",
+      "projectedBytes": 75425,
+      "projectedSha256": "16bc213062da2e48d2e4c8cd28b8ed8ddfcb628c6bef30b7dbd4a0cdf5e9b0d5"
+    },
+    {
+      "originalFile": "02_focused_repaired.log",
+      "publishedArchiveMember": "02_focused_repaired.log",
+      "originalBytes": 34603,
+      "originalSha256": "ffc52d54ee8a6e31bd32e142c6f54c8976af5cc4f9c5a72c54031bea3d5bb83a",
+      "projectedBytes": 34549,
+      "projectedSha256": "533ccaad8c215a4920fee035791bd8232291a04fb69023fd3ea0cc054da2c311"
+    },
+    {
+      "originalFile": "03_crate.log",
+      "publishedArchiveMember": "03_crate.log",
+      "originalBytes": 85933,
+      "originalSha256": "0fe640913a1991e0135770944daadd29a7072eadf17da9161dcd9b15b4d0bd98",
+      "projectedBytes": 85744,
+      "projectedSha256": "0d4dcdd9f2823e002d4eee5d0192d9485a900fcf6c604fee7145d00815ad8119"
+    },
+    {
+      "originalFile": "06_cli_build.log",
+      "publishedArchiveMember": "06_cli_build.log",
+      "originalBytes": 51337,
+      "originalSha256": "8b10810944804a0de490356e39e5a70da066c4d7572caee7143cc9a0925a8614",
+      "projectedBytes": 47260,
+      "projectedSha256": "dec6bc8addeeb01a8354466f46b4b05c5e020f508b1f731bfe569c730679c047"
+    },
+    {
+      "originalFile": "07_crate_with_cli.log",
+      "publishedArchiveMember": "07_crate_with_cli.log",
+      "originalBytes": 81428,
+      "originalSha256": "da41c56daea4de67f2688b0950684dfc2a8bc9bf14555b91a4a95d7c1f2c4a62",
+      "projectedBytes": 81401,
+      "projectedSha256": "0d9693ee8db0418178ecc4f7a5128aae0cc0a7ad74afe50eb2bf5bf9ad64465a"
+    },
+    {
+      "originalFile": "08_fix.log",
+      "publishedArchiveMember": "08_fix.log",
+      "originalBytes": 92754,
+      "originalSha256": "1c04539a2e1a108a9ae53674ca18b34964b7d9607723d816ae79212a762773d5",
+      "projectedBytes": 88164,
+      "projectedSha256": "036da4888876f3014d440209ef25b4897160fbca0657ee24af60ebc47a724430"
+    },
+    {
+      "originalFile": "09_fmt.log",
+      "publishedArchiveMember": "09_fmt.log",
+      "originalBytes": 0,
+      "originalSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "projectedBytes": 0,
+      "projectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "originalFile": "gates-attempt-1.json",
+      "publishedArchiveMember": "gates-attempt-1.json",
+      "originalBytes": 897,
+      "originalSha256": "ea08168450f4c26cf9dea92bef8df36bf0ece03f2d1c3adb2ca302145e2a9744",
+      "projectedBytes": 829,
+      "projectedSha256": "11276c1b92e801d3dfbeeea09aae2c3e5523ebcc10e76d4044f6fd73422ebb39"
+    },
+    {
+      "originalFile": "gates-attempt-2.json",
+      "publishedArchiveMember": "gates-attempt-2.json",
+      "originalBytes": 1196,
+      "originalSha256": "95e40529751009b29c5f58285b690125b1995bcabcc8cb7d4ee56bd354747421",
+      "projectedBytes": 1093,
+      "projectedSha256": "db5a9317d98a6ab29bcbba6ec95199400134a2107f7a6fabb44e1a9b3ca6454f"
+    },
+    {
+      "originalFile": "gates.json",
+      "publishedArchiveMember": "gates.json",
+      "originalBytes": 2807,
+      "originalSha256": "b405f4a9f9d9a6e20b002e327da904c9d03697984ad1e9c5141ebc6a8aa1994b",
+      "projectedBytes": 2634,
+      "projectedSha256": "643d719fa3bdc6f8b14248a3fed3fd1234ea1e6300617860af7da4b4e4430499"
+    },
+    {
+      "originalFile": "delivery.json",
+      "publishedArchiveMember": "delivery.json",
+      "originalBytes": 3515,
+      "originalSha256": "65a3c9b9ed72076d80b4fc44f2ef4657dd9d71b514c26404d1e81992415d1c28",
+      "projectedBytes": 3488,
+      "projectedSha256": "9c916bacfa888c0503ccb9c00fcbe247edd2f744cfb667972299cbccdd1a39b1"
+    },
+    {
+      "originalFile": "source_manifest.json",
+      "publishedArchiveMember": "source_manifest.json",
+      "originalBytes": 1089,
+      "originalSha256": "f919cc7df83140aa939201ab3febf1b5b4d104598eb7d1961b50d16fc5173a07",
+      "projectedBytes": 1089,
+      "projectedSha256": "f919cc7df83140aa939201ab3febf1b5b4d104598eb7d1961b50d16fc5173a07"
+    },
+    {
+      "originalFile": "source_manifest_v2.json",
+      "publishedArchiveMember": "source_manifest_v2.json",
+      "originalBytes": 1089,
+      "originalSha256": "dfa0c16ef2a511da20a095e7251684de856455a827987deab1e00ec2c6b80ed3",
+      "projectedBytes": 1089,
+      "projectedSha256": "dfa0c16ef2a511da20a095e7251684de856455a827987deab1e00ec2c6b80ed3"
+    },
+    {
+      "originalFile": "excluded_clippy_change.patch",
+      "publishedArchiveMember": "excluded_clippy_change.patch",
+      "originalBytes": 1031,
+      "originalSha256": "cadfc7ebc9f69d17e83c685dd4a3ca2ce03c0c15f2379a2efd974f8d14a5d9e5",
+      "projectedBytes": 1031,
+      "projectedSha256": "cadfc7ebc9f69d17e83c685dd4a3ca2ce03c0c15f2379a2efd974f8d14a5d9e5"
+    },
+    {
+      "originalFile": "file_hashes.json",
+      "publishedArchiveMember": "raw_bundle_file_hashes.json",
+      "originalBytes": 2372,
+      "originalSha256": "5f6c8b5577326ecce73fa9e8c9635aebe9e6d83627b4ee76687672966ff2db9b",
+      "projectedBytes": 2372,
+      "projectedSha256": "5f6c8b5577326ecce73fa9e8c9635aebe9e6d83627b4ee76687672966ff2db9b"
+    },
+    {
+      "originalFile": "junit.xml",
+      "publishedFile": "JUNIT.xml",
+      "originalBytes": 69930,
+      "originalSha256": "7bb19427388ec265eed4c43c9d375ddbc044129f9180824940955846b445400b",
+      "projectedBytes": 69930,
+      "projectedSha256": "7bb19427388ec265eed4c43c9d375ddbc044129f9180824940955846b445400b"
+    }
+  ],
+  "archiveMembers": [
+    "01_focused.log",
+    "02_focused_repaired.log",
+    "03_crate.log",
+    "06_cli_build.log",
+    "07_crate_with_cli.log",
+    "08_fix.log",
+    "09_fmt.log",
+    "delivery.json",
+    "excluded_clippy_change.patch",
+    "formatting_only.patch",
+    "gates-attempt-1.json",
+    "gates-attempt-2.json",
+    "gates.json",
+    "raw_bundle_file_hashes.json",
+    "source_manifest.json",
+    "source_manifest_v2.json"
+  ],
+  "publishedLogArchiveSha256": "aa13b61a359860235726803f8eafe6426ac48878c48856126b3b15bfd3e42ea7",
+  "sourceSnapshots": "The seven delivered source files are committed separately; SOURCE_MANIFEST.json and formatting_only.patch bind tested and formatted bytes.",
+  "classificationDoesNotAuthenticateExecution": true
+}

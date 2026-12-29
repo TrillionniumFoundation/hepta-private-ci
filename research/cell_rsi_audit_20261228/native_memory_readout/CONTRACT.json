@@ -1,0 +1,21 @@
+{
+  "schema": "hepta.cell.native-memory-readout.contract.v1",
+  "symbol": "hmem_readout_q51_u64",
+  "arguments": ["u64 state", "u64 address"],
+  "result": "u64 biased-Q51 or UINT64_MAX rejection",
+  "original_model_sha256": "501850f0df6a6f2a8fa16f3a296cfdd47c27bff34ed0571905397731d2e0bcd4",
+  "weights_numerator": [9015750, 8992902],
+  "weights_denominator_power": 23,
+  "bias_numerator": 16617873,
+  "bias_denominator_power": 35,
+  "output_offset_power": 55,
+  "output_denominator_power": 51,
+  "state_value_denominator_power": 12,
+  "state_value_integer_bounds": [-4096, 4096],
+  "source_operations": 51,
+  "native_science_population": "previously saved 12 episode queries only",
+  "new_training": false,
+  "new_independent_scientific_samples": false,
+  "production_slot_adoption": false,
+  "caller_retains": ["model identity", "state provenance", "validity", "session and generation", "query decoding", "owner authority"]
+}

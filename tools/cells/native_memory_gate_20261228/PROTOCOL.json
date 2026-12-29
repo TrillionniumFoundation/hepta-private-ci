@@ -1,0 +1,50 @@
+{
+  "schema": "hepta.native-memory-gate.protocol.v1",
+  "immutable_input_commit": "a575de73aea72663c56aee2ec75fd9a4c5b22c27",
+  "original_model": "research/cell_rsi_audit_20261228/memory_hold/TRAINED_MODEL.json",
+  "original_preexecution_freeze": "research/cell_rsi_audit_20261228/memory_hold/PREEXECUTION_FREEZE.json",
+  "source_selection": "The same first four already archived episodes of each original profile at its maximum predeclared gap. No new training, tuning, selection or test population.",
+  "expected_profiles": [
+    "fresh_overwrite_schedule",
+    "fresh_dense_interference",
+    "fresh_marker_corruption_negative_control"
+  ],
+  "expected_episodes": 12,
+  "expected_snapshot_records": 50084,
+  "expected_gate_event_calls": 50072,
+  "expected_memory_calls": 50084,
+  "expected_memory_operations": {
+    "hold": 49953,
+    "write": 119,
+    "reset": 12
+  },
+  "reconstruction": "Run frozen streams.py with the original plan. Require full profile input/length/target hashes to match archived manifests and max-gap reports. Preserve raw F32 event codes; record same selected inputs in 48-byte snapshots.",
+  "freeze": "Complete new source, parameters, protocol, mathematical proof and raw input snapshots are hashed before native compilation or gate execution.",
+  "snapshot_chunk_max_bytes": 384000,
+  "probes": "Deterministic Q24 5^3 cube, valid adjacent integer threshold points for each q0/q1 pair, and each axis at +/-S+/-1 and int64 extrema. Engineering qualification only, not new scientific observations.",
+  "feedback": "Each actual gate return chooses HOLD or WRITE. Every memory input uses the prior actual native memory return. Expected prior/op/after are comparisons only. RESET is explicit at episode boundaries and has no gate call.",
+  "legacy_equivalence": "Require each complete profile memory REQUESTS.bin and RETURNS.bin SHA256 to equal prior native-memory learned replay.",
+  "compiler_commit": "321daf28ef230a532f0f382469a9f6fc4f4fa249",
+  "compiler_implementation_sha256": "929d12c5e99c8df5cc8c138aad7e9d527560b31dd8953126beec0a2920f0febe",
+  "memory_elf_sha256": "9e81caf14af12cf3666e624ea54d3f936d8f065d1e88ba8cdc6ec18c032052aa",
+  "qualification_limits": {
+    "cpu_seconds": 60,
+    "wall_seconds": 90,
+    "address_space_bytes": 805306368,
+    "file_size_bytes": 33554432,
+    "threads": 1
+  },
+  "retain_failures": true,
+  "public_blob_max_bytes": 512000,
+  "native_training": false,
+  "native_encoder": false,
+  "native_readout": false,
+  "ordinary_agentd_integration": false,
+  "preparation_limits": {
+    "cpu_seconds": 60,
+    "wall_seconds": 90,
+    "address_space_bytes": 2147483648,
+    "file_size_bytes": 33554432,
+    "threads": 1
+  }
+}

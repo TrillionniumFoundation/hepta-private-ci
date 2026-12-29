@@ -1,0 +1,77 @@
+{
+  "marker_only_event_bounds": [
+    {
+      "bayes_error_given_write_marker": {
+        "decimal_approximation": 0.09502262443438914,
+        "denominator": "221",
+        "numerator": "21"
+      },
+      "bayes_error_per_nonquery_event": {
+        "decimal_approximation": 0.0019626168224299067,
+        "denominator": "10700",
+        "numerator": "21"
+      },
+      "gap": 257,
+      "legitimate_given_write_marker": {
+        "decimal_approximation": 0.9049773755656109,
+        "denominator": "221",
+        "numerator": "200"
+      },
+      "nonquery_events": 321
+    },
+    {
+      "bayes_error_given_write_marker": {
+        "decimal_approximation": 0.4125709810064617,
+        "denominator": "5107",
+        "numerator": "2107"
+      },
+      "bayes_error_per_nonquery_event": {
+        "decimal_approximation": 0.0019943208707998107,
+        "denominator": "1056500",
+        "numerator": "2107"
+      },
+      "gap": 2049,
+      "legitimate_given_write_marker": {
+        "decimal_approximation": 0.5874290189935383,
+        "denominator": "5107",
+        "numerator": "3000"
+      },
+      "nonquery_events": 2113
+    }
+  ],
+  "payload_variance": {
+    "decimal_approximation": 0.33734233180681866,
+    "denominator": "100663296",
+    "numerator": "33957991"
+  },
+  "prefix_only_legitimate_given_write_marker": {
+    "decimal_approximation": 0.9810333551340745,
+    "denominator": "1529",
+    "numerator": "1500"
+  },
+  "reference_population_law": "independent ideal draws with p=1/500; not a finite-seed claim",
+  "signed_payload_support_size": 7620,
+  "suffix_law_assumptions": [
+    "At prefix end the selected memory is the correct target.",
+    "Every later false write marker is accepted; no legitimate writes occur in the suffix.",
+    "False marker, address and payload draws are independent across suffix events.",
+    "Address is uniform on two slots; future payload is uniform on the signed Q12 support.",
+    "For the MSE line, the initially correct target has that same payload distribution, independently of the suffix."
+  ],
+  "suffix_only_error_formula": [
+    {
+      "different_payload_probability_decimal": "0.226701469204551915424213886342149050565527554350788399055712",
+      "gap": 257,
+      "normalized_mse_decimal": "0.152972079567049129830372346744491429733511352857277699516154",
+      "query_slot_overwrite_probability_decimal": "0.226731223958352224115042632094392409149405429079013991443040",
+      "query_slot_overwrite_probability_exact": "1-(999/1000)^257"
+    },
+    {
+      "different_payload_probability_decimal": "0.871153998691496752343835583615583518529716183193144924392459",
+      "gap": 2049,
+      "normalized_mse_decimal": "0.587831385789329044111178371916139580805029622719135814949021",
+      "query_slot_overwrite_probability_decimal": "0.871268338368447992237830049501344849874844115491765891044827",
+      "query_slot_overwrite_probability_exact": "1-(999/1000)^2049"
+    }
+  ]
+}

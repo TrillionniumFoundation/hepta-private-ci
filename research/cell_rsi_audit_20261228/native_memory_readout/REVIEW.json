@@ -1,0 +1,137 @@
+{
+  "actual_work": {
+    "compiler_calls": 0,
+    "modified_frozen_source_files": 0,
+    "native_calls": 0,
+    "new_scientific_samples": 0,
+    "solver_calls": 0,
+    "training_steps": 0
+  },
+  "consumer_requirements": [
+    "Reject sentinel before decoding.",
+    "Check selected validity separately; empty numeric zero gives bias, not an initialized fact.",
+    "Retain model, provenance, session/generation, one-hot query and owner authority."
+  ],
+  "exact_legal_input_bounds": {
+    "affine_numerator_max": "36945129873",
+    "affine_numerator_min": "-36911894127",
+    "biased_q51_max": "38450033050320896",
+    "biased_q51_min": "33609739125456896",
+    "maximum_debiased_absolute": "2421236031356928",
+    "maximum_debiased_absolute_lt_2pow52": true,
+    "payload_q12": [
+      -4096,
+      4096
+    ],
+    "reject": "18446744073709551615",
+    "valid_outputs_inside_open_0_2pow56": true
+  },
+  "execution_freeze_existed_at_review": false,
+  "existing_episodes": {
+    "indices_each": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "profiles": [
+      "fresh_overwrite_schedule",
+      "fresh_dense_interference",
+      "fresh_marker_corruption_negative_control"
+    ],
+    "targets_used_only_for_posthoc_error": true,
+    "total": 12
+  },
+  "initial_qualification_source": {
+    "bytes": 9580,
+    "path": "tools/cells/native_memory_readout_20261228/qualify.py",
+    "reviewed_before_fix": true,
+    "sha256": "b8ed72279615503cbc8fd00de3de45b4678d0d59a2c590d652d6ed58b55ea95c"
+  },
+  "mathematical_conclusion": "Supported within frozen hard-state F64, one-hot query and original three readout parameters.",
+  "not_claimed": [
+    "HIA proof performed by this reviewer",
+    "ELF execution by this reviewer",
+    "production adoption",
+    "complete compiler correctness",
+    "RSI closure"
+  ],
+  "parameters": {
+    "exact_rationals": [
+      "4507875/4194304",
+      "4496451/4194304",
+      "16617873/34359738368"
+    ],
+    "f32_roundtrip_unchanged": true,
+    "original_model_match": true
+  },
+  "qualification_counts_after_source_fix": {
+    "cross_slot_boundary": 72,
+    "expected_legal_and_float64_checks": 16472,
+    "expected_rejected": 245971,
+    "full_single_slot_word_and_validity": 262144,
+    "host_rejections_without_native_calls": 12,
+    "invalid_address": 15,
+    "invalid_unselected_slot": 16,
+    "nonzero_unselected_empty_slot": 4,
+    "reserved_bit": 180,
+    "saved_episode_queries": 12,
+    "scope": "Static derivation of the intended finite coverage, not actual execution in this review.",
+    "total_native_calls": 262443
+  },
+  "qualification_diff_check": {
+    "method": "Read-only reversal of the two reported source edits and comparison to the exact initially reviewed SHA256.",
+    "native_calls": 0,
+    "only_reported_changes": true,
+    "reconstructed_initial_sha256": "b8ed72279615503cbc8fd00de3de45b4678d0d59a2c590d652d6ed58b55ea95c"
+  },
+  "qualification_findings": [
+    {
+      "id": "Q1_actual_query_counts",
+      "initial_issue": "saved_episode_queries was a constant 12 even on an early failure.",
+      "observed_fix": "saved_episode_queries=len(queries); planned_saved_episode_queries=12; saved_episode_query_calls=categories.get(saved_episode_query,0).",
+      "status": "Resolved in source actually read back."
+    },
+    {
+      "id": "Q2_unselected_empty_nonzero",
+      "initial_issue": "Missing finite check of in-range nonzero payload with validity=0 in the unselected slot.",
+      "observed_fix": "Two slots times raw word 1 and 65535, validity zero and query opposite slot: four rejection cases.",
+      "status": "Resolved in source actually read back."
+    }
+  ],
+  "reviewer": "neuroscience_research",
+  "schema": "hepta.native-memory-readout.independent-source-review.v1",
+  "scope": "Read-only source and exact rational arithmetic; no compiler, solver, native run or new population.",
+  "source_files": [
+    {
+      "bytes": 3591,
+      "path": "tools/cells/native_memory_readout_20261228/core.py",
+      "sha256": "0416fee2a6ec661e4a8ffac2f85b6d672ebfaeaed7b3c0e95eb7e4be50ef1900"
+    },
+    {
+      "bytes": 3791,
+      "path": "research/cell_rsi_audit_20261228/native_memory_readout/THEORY.md",
+      "sha256": "94342a14b3c7985af78752f3b232c318c022f2a4fad7724b4280200649e0059d"
+    },
+    {
+      "bytes": 928,
+      "path": "research/cell_rsi_audit_20261228/native_memory_readout/CONTRACT.json",
+      "sha256": "f539ade0aaf16314bb82942cdbe5246de68375e33229bce03a8607f7803fc67a"
+    },
+    {
+      "bytes": 35888,
+      "path": "research/cell_rsi_audit_20261228/native_memory_readout/inputs/MODEL.json",
+      "sha256": "501850f0df6a6f2a8fa16f3a296cfdd47c27bff34ed0571905397731d2e0bcd4"
+    },
+    {
+      "bytes": 9857,
+      "path": "research/cell_rsi_audit_20261228/native_memory_readout/inputs/EPISODE_LAYOUT.json",
+      "sha256": "d40762bbc879fda83357f14b76f1fb16604020e73cb185619d129c0ac19c360c"
+    },
+    {
+      "bytes": 9821,
+      "path": "tools/cells/native_memory_readout_20261228/qualify.py",
+      "sha256": "cbd7c0563ae5bae12029a40d65bdcb659ff76c7b59e9ac1f7292b8461f22e3d5"
+    }
+  ]
+}

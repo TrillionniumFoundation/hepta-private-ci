@@ -1,0 +1,25 @@
+Traceback (most recent call last):
+  File "<pinned-compiler>/hepta/hia_program.py", line 623, in instruction
+    self.required.update(check_instruction(spec, actual, types, attrs))
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<pinned-compiler>/hepta/hia_opcodes.py", line 213, in check_instruction
+    raise OpcodeRejected(f"{spec.name}: expected exactly {', '.join(spec.attributes)} attributes", "E_HIA_FORMAT")
+hepta.hia_opcodes.OpcodeRejected: int.cast: expected exactly mode attributes
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<runtime-workspace>/native_memory_hold_stage1/source/build.py", line 69, in <module>
+    main()
+  File "<runtime-workspace>/native_memory_hold_stage1/source/build.py", line 45, in main
+    checked = verify_program(source)
+              ^^^^^^^^^^^^^^^^^^^^^^
+  File "<pinned-compiler>/hepta/hia_program.py", line 876, in verify_program
+    _verify_function(data["schema"], fn, block_maps[fn["name"]], interfaces)
+  File "<pinned-compiler>/hepta/hia_program.py", line 833, in _verify_function
+    check.instruction(ins)
+  File "<pinned-compiler>/hepta/hia_program.py", line 625, in instruction
+    _reject(str(exc), exc.code)
+  File "<pinned-compiler>/hepta/hia_program.py", line 57, in _reject
+    raise HIAProgramRejected(message, code)
+hepta.hia_program.HIAProgramRejected: E_HIA_FORMAT: int.cast: expected exactly mode attributes

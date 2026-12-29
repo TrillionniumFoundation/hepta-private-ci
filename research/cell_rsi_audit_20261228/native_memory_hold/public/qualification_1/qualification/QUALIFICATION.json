@@ -1,0 +1,69 @@
+{
+  "schema": "hepta.native-memory-hold.qualification.v1",
+  "status": "passed",
+  "phases": [
+    {
+      "name": "exhaustive_existing_16bit_code_and_validity",
+      "first_record": 0,
+      "accepted": 16388,
+      "rejected": 245756,
+      "record_count": 262144
+    },
+    {
+      "name": "every_Q12_payload_both_addresses_four_states",
+      "first_record": 262144,
+      "accepted": 65544,
+      "rejected": 0,
+      "record_count": 65544
+    },
+    {
+      "name": "invalid_and_boundary_ABI_cartesian",
+      "first_record": 327688,
+      "accepted": 48,
+      "rejected": 6792,
+      "record_count": 6840
+    },
+    {
+      "name": "seeded_actual_native_feedback",
+      "first_record": 334528,
+      "accepted": 10000,
+      "rejected": 0,
+      "record_count": 10000
+    },
+    {
+      "name": "both_boundary_payloads_then_8193_actual_holds_and_reset",
+      "first_record": 344528,
+      "accepted": 8196,
+      "rejected": 0,
+      "record_count": 8196
+    }
+  ],
+  "counts": {
+    "attempted": 352724,
+    "returned": 352724,
+    "journaled": 352724,
+    "journal_scope": "requests written before entry; returns after entry; unbuffered OS writes, no per-call fsync"
+  },
+  "host_type_rejections": 9,
+  "mismatch_count": 0,
+  "native": {
+    "bytes": 13720,
+    "sha256": "9e81caf14af12cf3666e624ea54d3f936d8f065d1e88ba8cdc6ec18c032052aa"
+  },
+  "artifacts": {
+    "RETURNS.bin": {
+      "bytes": 2821792,
+      "sha256": "876f8330f808b736dbe7a494d942e58a971e60f46798b9e52afcbda75916d228"
+    },
+    "REQUESTS.bin": {
+      "bytes": 11287168,
+      "sha256": "e102f9b963273fbd7605d1771cc4a0670d61f105d5c2c5f8c529a9c3504417e4"
+    }
+  },
+  "wall_seconds": 5.336916451000434,
+  "sources_unchanged": true,
+  "independent_machine_refinement_proved": false,
+  "learned_gate_calls": 0,
+  "training_steps": 0,
+  "production_slot_changed": false
+}

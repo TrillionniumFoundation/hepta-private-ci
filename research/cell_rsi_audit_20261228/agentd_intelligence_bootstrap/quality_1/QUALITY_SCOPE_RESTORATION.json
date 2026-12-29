@@ -1,0 +1,54 @@
+{
+  "additional_test_run": false,
+  "base": "e5015a496f2f9a67975d40cd446439ed45cc4730",
+  "entries": [
+    {
+      "action": "preserved standard-tool edits then restored exact fixed-base bytes; no ref or shared checkout change",
+      "automatic_fix": {
+        "bytes": 13425,
+        "git_blob_sha1": "515dfec7c198890178e1f4c65ed1effe0dfe77fe",
+        "sha256": "d7d236334629b59b0cb26746fee8ec8aafe933cc0e5383982f5038304b0842df"
+      },
+      "baseline": {
+        "bytes": 13409,
+        "git_blob_sha1": "5a21330ff6b4058c8dc4699bed2a173d7339996f",
+        "sha256": "1df528acb7dc1cae1c7dec872ab641df907691f6433aba0f9e59aa0e60e48576"
+      },
+      "patch": {
+        "bytes": 1031,
+        "git_blob_sha1": "e9c09571dfa2ba3ff1f51416053f7eca7ace6de3",
+        "sha256": "cadfc7ebc9f69d17e83c685dd4a3ca2ce03c0c15f2379a2efd974f8d14a5d9e5"
+      },
+      "path": "codex-rs/hepta-agentd/src/compaction_checkpoint_host.rs",
+      "restored": {
+        "bytes": 13409,
+        "git_blob_sha1": "5a21330ff6b4058c8dc4699bed2a173d7339996f",
+        "sha256": "1df528acb7dc1cae1c7dec872ab641df907691f6433aba0f9e59aa0e60e48576"
+      }
+    }
+  ],
+  "final_exact_changed_paths": [
+    "codex-rs/hepta-agentd/src/config.rs",
+    "codex-rs/hepta-agentd/src/intelligence_bootstrap.rs",
+    "codex-rs/hepta-agentd/src/intelligence_bootstrap_tests.rs",
+    "codex-rs/hepta-agentd/src/intelligence_product_tests.rs",
+    "codex-rs/hepta-agentd/src/lib.rs"
+  ],
+  "schema": "hepta.agentd-intelligence-bootstrap.quality-scope-restoration.v1",
+  "scope_format": {
+    "argv": [
+      "just",
+      "fmt"
+    ],
+    "exit_code": 0,
+    "log": {
+      "bytes": 0,
+      "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "purpose": "format after exact restoration of unrelated automatic lint edits",
+    "wall_seconds": 0.2200329919996875
+  },
+  "source_semantics_restored_to_successful_test_tree": true,
+  "tested_five_files_unchanged": true
+}

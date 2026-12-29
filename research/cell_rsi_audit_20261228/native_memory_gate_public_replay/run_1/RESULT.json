@@ -1,0 +1,132 @@
+{
+  "legacy_expected_failure": "build binding",
+  "legacy_source_and_result_unchanged": true,
+  "negative_controls_rejected": 2,
+  "new_evaluation_population": false,
+  "new_native_calls": 0,
+  "new_training_steps": 0,
+  "passed": true,
+  "platform": "Linux x86_64",
+  "public_inputs": {
+    "git_files_verified": 102,
+    "logical_files_verified": 50,
+    "projected_metadata_files": 4,
+    "projected_original_references": [
+      {
+        "logical_path": "build_attempts/stage1/build/BUILD_RECEIPT.json",
+        "original_declared": {
+          "bytes": 39245,
+          "sha256": "01ce615ffc4c218e79b9654f0e3b4cc0bbd8731c62da228c281b117784c97a65"
+        },
+        "private_original_bytes_verified": false,
+        "public_verified": {
+          "bytes": 39086,
+          "sha256": "8af513716e484626ad59fcde4511ea39b4f570e9da6e3c7a51c63fd284b6360f"
+        },
+        "redactions": [
+          {
+            "category": "repository_checkout",
+            "occurrences": 3
+          }
+        ]
+      },
+      {
+        "logical_path": "build_attempts/stage1/process/PROCESS_RECEIPT.json",
+        "original_declared": {
+          "bytes": 1021,
+          "sha256": "69f9fe715a163d529a0a62751bd89056149977f82d7b94bc3b93049a3f42375a"
+        },
+        "private_original_bytes_verified": false,
+        "public_verified": {
+          "bytes": 843,
+          "sha256": "cc98bbae01ced55ecad486bd7d4d2dbf0f8a4abc0a2e1caf10da6075a522a4b0"
+        },
+        "redactions": [
+          {
+            "category": "repository_checkout",
+            "occurrences": 2
+          },
+          {
+            "category": "compiler_python",
+            "occurrences": 1
+          },
+          {
+            "category": "compiler_checkout",
+            "occurrences": 1
+          }
+        ]
+      },
+      {
+        "logical_path": "qualification_1/execution_attempt_1/PROCESS_RECEIPT.json",
+        "original_declared": {
+          "bytes": 1390,
+          "sha256": "dd89cef9b79231a602344bda902aa4b234f693cd0e5ce4aa0227976642bd879f"
+        },
+        "private_original_bytes_verified": false,
+        "public_verified": {
+          "bytes": 1122,
+          "sha256": "1ade044304f3c070a26b19dc2f956ec0ef000d6b459ccc5d16dacfb9f1c3caa9"
+        },
+        "redactions": [
+          {
+            "category": "repository_checkout",
+            "occurrences": 4
+          },
+          {
+            "category": "compiler_python",
+            "occurrences": 1
+          },
+          {
+            "category": "runtime_workspace",
+            "occurrences": 1
+          }
+        ]
+      },
+      {
+        "logical_path": "qualification_1/preparation_attempt_1/PROCESS_RECEIPT.json",
+        "original_declared": {
+          "bytes": 925,
+          "sha256": "0729020e0c3f43f589a8224c2d34e130867aa28d9ab62c34ccd51c1b025ec728"
+        },
+        "private_original_bytes_verified": false,
+        "public_verified": {
+          "bytes": 819,
+          "sha256": "3bd2034e06c8b69ee8ec51501348e85a9f700e1af583ceb537c82b9bcaf49a07"
+        },
+        "redactions": [
+          {
+            "category": "recovery_repository",
+            "occurrences": 2
+          },
+          {
+            "category": "recovery_python",
+            "occurrences": 1
+          }
+        ]
+      }
+    ],
+    "public_manifest": {
+      "bytes": 34242,
+      "sha256": "55b892c58606d7d648e32136fabca432189626b6e68fa7124a4b005c8f88d3a9"
+    },
+    "public_parts_verified": 50,
+    "scope": "Original SHA references for the four projections are bound to the pinned published manifest. Their private preimages are not available or reconstructed.",
+    "unchanged_original_files_verified": 46
+  },
+  "python": "3.14.4",
+  "restore_receipt": {
+    "bytes": 3689,
+    "sha256": "0bbc0a82d23f22d8d08ada869d77fe9bc48a7b556bb218f56b67a91188b91491"
+  },
+  "review_result": {
+    "bytes": 6939,
+    "sha256": "931d9f47da1100f0f2db53a9701fd20cb8268ffb7ac5a45b8a7b481dc79efd64"
+  },
+  "schema": "hepta.native-memory-gate-public-replay.run.v1",
+  "source_freeze": {
+    "bytes": 1193,
+    "sha256": "4d2098a2b3550ccfaa3e01e47a4f20afb586a26cb7a8ee4bd35c3f2dfbea3ad1"
+  },
+  "total_saved_native_calls_replayed": 100329,
+  "wall_seconds": 0.5286520669997117
+}

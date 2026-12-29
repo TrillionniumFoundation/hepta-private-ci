@@ -1,0 +1,302 @@
+{
+  "all_logit_sign_margins_proved": true,
+  "assumptions": [
+    "The declared typed-code coordinates and jitter support are honored.",
+    "At most eight ordinary IEEE F32 round-to-nearest basic operations implement the affine dot plus bias; no overflow and gradual underflow.",
+    "An actual gate using sigmoid additionally needs its implementation to preserve the threshold relation sigmoid(z)>=0.5 iff z>=0. This script does not formally verify NumPy libm exp.",
+    "Payload/address and model/session identity contracts continue to hold; an admitted write remains a separate semantic/authority question."
+  ],
+  "binary64_addition_error_allowance": {
+    "decimal_approximation": "2.220446049250313080847263336181640625E-16",
+    "denominator": "4503599627370496",
+    "numerator": "1"
+  },
+  "binary64_jitter_representation_error": {
+    "decimal_approximation": "1.387778780781445675529539585113525390625E-18",
+    "denominator": "720575940379279360",
+    "numerator": "1"
+  },
+  "codes": {
+    "hold_code": {
+      "actual_f32_center": [
+        {
+          "decimal_approximation": "-0.699999988079071044921875",
+          "denominator": "16777216",
+          "numerator": "-11744051"
+        },
+        {
+          "decimal_approximation": "0.699999988079071044921875",
+          "denominator": "16777216",
+          "numerator": "11744051"
+        },
+        {
+          "decimal_approximation": "0.20000000298023223876953125",
+          "denominator": "67108864",
+          "numerator": "13421773"
+        }
+      ],
+      "basic_arithmetic_error_bound": {
+        "decimal_approximation": "0.000003277799035488978509314303599078223694641",
+        "denominator": "446014691294133137244174700843837585264476160",
+        "numerator": "1461946524937824097301762918410002366469"
+      },
+      "decimal_contract_center": [
+        {
+          "decimal_approximation": "-0.7",
+          "denominator": "10",
+          "numerator": "-7"
+        },
+        {
+          "decimal_approximation": "0.7",
+          "denominator": "10",
+          "numerator": "7"
+        },
+        {
+          "decimal_approximation": "0.2",
+          "denominator": "5",
+          "numerator": "1"
+        }
+      ],
+      "input_coordinate_radius": [
+        {
+          "decimal_approximation": "0.02500007152557395390113370581275376025587",
+          "denominator": "720575940379279360",
+          "numerator": "18014450049089697"
+        },
+        {
+          "decimal_approximation": "0.02500007152557395390113370581275376025587",
+          "denominator": "720575940379279360",
+          "numerator": "18014450049089697"
+        },
+        {
+          "decimal_approximation": "0.02500006258487723759253995581275376025587",
+          "denominator": "720575940379279360",
+          "numerator": "18014443606638753"
+        }
+      ],
+      "lower_logit": {
+        "decimal_approximation": "-5.745360380235842805640510421414094977640",
+        "denominator": "89202938258826627448834940168767517052895232",
+        "numerator": "-512503027272886561863895641807067171015098369"
+      },
+      "midpoint": {
+        "decimal_approximation": "-5.51560704708099365234375",
+        "denominator": "41943040",
+        "numerator": "-231341327"
+      },
+      "required_sign": "negative",
+      "strict_sign_margin_proved": true,
+      "upper_logit": {
+        "decimal_approximation": "-5.285853713926144499046989578585905022360",
+        "denominator": "446014691294133137244174700843837585264476160",
+        "numerator": "-2357568412442716471454662068495401389890994171"
+      }
+    },
+    "query_code": {
+      "actual_f32_center": [
+        {
+          "decimal_approximation": "0",
+          "denominator": "1",
+          "numerator": "0"
+        },
+        {
+          "decimal_approximation": "0",
+          "denominator": "1",
+          "numerator": "0"
+        },
+        {
+          "decimal_approximation": "-0.800000011920928955078125",
+          "denominator": "16777216",
+          "numerator": "-13421773"
+        }
+      ],
+      "basic_arithmetic_error_bound": {
+        "decimal_approximation": "0.000001959455230704686080369730491510018834497",
+        "denominator": "89202938258826627448834940168767517052895232",
+        "numerator": "174789163965484997736956788623542321153"
+      },
+      "decimal_contract_center": [
+        {
+          "decimal_approximation": "0",
+          "denominator": "1",
+          "numerator": "0"
+        },
+        {
+          "decimal_approximation": "0",
+          "denominator": "1",
+          "numerator": "0"
+        },
+        {
+          "decimal_approximation": "-0.8",
+          "denominator": "5",
+          "numerator": "-4"
+        }
+      ],
+      "input_coordinate_radius": [
+        {
+          "decimal_approximation": "0.02500005960464499882300870581275376025587",
+          "denominator": "144115188075855872",
+          "numerator": "3602888291831021"
+        },
+        {
+          "decimal_approximation": "0.02500005960464499882300870581275376025587",
+          "denominator": "144115188075855872",
+          "numerator": "3602888291831021"
+        },
+        {
+          "decimal_approximation": "0.02500007152557395390113370581275376025587",
+          "denominator": "720575940379279360",
+          "numerator": "18014450049089697"
+        }
+      ],
+      "lower_logit": {
+        "decimal_approximation": "-4.109275455982793822819541039731219018780",
+        "denominator": "89202938258826627448834940168767517052895232",
+        "numerator": "-366559444788544793974054403175439025888559105"
+      },
+      "midpoint": {
+        "decimal_approximation": "-3.87952349185943603515625",
+        "denominator": "41943040",
+        "numerator": "-162719009"
+      },
+      "required_sign": "negative",
+      "strict_sign_margin_proved": true,
+      "upper_logit": {
+        "decimal_approximation": "-3.649771527736078247492958960268780981220",
+        "denominator": "446014691294133137244174700843837585264476160",
+        "numerator": "-1627851721237323618784870689285841008671588347"
+      }
+    },
+    "write_code": {
+      "actual_f32_center": [
+        {
+          "decimal_approximation": "0.699999988079071044921875",
+          "denominator": "16777216",
+          "numerator": "11744051"
+        },
+        {
+          "decimal_approximation": "-0.699999988079071044921875",
+          "denominator": "16777216",
+          "numerator": "-11744051"
+        },
+        {
+          "decimal_approximation": "0.20000000298023223876953125",
+          "denominator": "67108864",
+          "numerator": "13421773"
+        }
+      ],
+      "basic_arithmetic_error_bound": {
+        "decimal_approximation": "0.000003277799035488978509314303599078223694641",
+        "denominator": "446014691294133137244174700843837585264476160",
+        "numerator": "1461946524937824097301762918410002366469"
+      },
+      "decimal_contract_center": [
+        {
+          "decimal_approximation": "0.7",
+          "denominator": "10",
+          "numerator": "7"
+        },
+        {
+          "decimal_approximation": "-0.7",
+          "denominator": "10",
+          "numerator": "-7"
+        },
+        {
+          "decimal_approximation": "0.2",
+          "denominator": "5",
+          "numerator": "1"
+        }
+      ],
+      "input_coordinate_radius": [
+        {
+          "decimal_approximation": "0.02500007152557395390113370581275376025587",
+          "denominator": "720575940379279360",
+          "numerator": "18014450049089697"
+        },
+        {
+          "decimal_approximation": "0.02500007152557395390113370581275376025587",
+          "denominator": "720575940379279360",
+          "numerator": "18014450049089697"
+        },
+        {
+          "decimal_approximation": "0.02500006258487723759253995581275376025587",
+          "denominator": "720575940379279360",
+          "numerator": "18014443606638753"
+        }
+      ],
+      "lower_logit": {
+        "decimal_approximation": "3.170218843396969694359489578585905022360",
+        "denominator": "446014691294133137244174700843837585264476160",
+        "numerator": "1413964178772543242725061857502552390572703739"
+      },
+      "midpoint": {
+        "decimal_approximation": "3.39997217655181884765625",
+        "denominator": "41943040",
+        "numerator": "142605169"
+      },
+      "required_sign": "positive",
+      "strict_sign_margin_proved": true,
+      "upper_logit": {
+        "decimal_approximation": "3.629725509706668000953010421414094977640",
+        "denominator": "446014691294133137244174700843837585264476160",
+        "numerator": "1618910902694259580589877998042486855757201413"
+      }
+    }
+  },
+  "corruption_scope": "A corrupted nonwrite marker inside the write box is also proved positive; exact storage faithfully preserves the resulting wrong write.",
+  "decimal_jitter": {
+    "decimal_approximation": "0.025",
+    "denominator": "40",
+    "numerator": "1"
+  },
+  "exact_f32_bias": {
+    "decimal_approximation": "-1.62215864658355712890625",
+    "denominator": "8388608",
+    "numerator": "-13607653"
+  },
+  "exact_f32_weights": [
+    {
+      "decimal_approximation": "3.1831405162811279296875",
+      "denominator": "4194304",
+      "numerator": "13351059"
+    },
+    {
+      "decimal_approximation": "-3.1851303577423095703125",
+      "denominator": "4194304",
+      "numerator": "-13359405"
+    },
+    {
+      "decimal_approximation": "2.8217060565948486328125",
+      "denominator": "4194304",
+      "numerator": "11835093"
+    }
+  ],
+  "f32_input_cast_error_allowance": {
+    "decimal_approximation": "5.9604644775390625E-8",
+    "denominator": "16777216",
+    "numerator": "1"
+  },
+  "freeze_sha256": "6b7187dd24f475f949425fd8608706a8b80ec24fc7028250edd8f6ee3328d37c",
+  "gamma8": {
+    "decimal_approximation": "4.768373855769088635010068421396456430653E-7",
+    "denominator": "2097151",
+    "numerator": "1"
+  },
+  "gradual_underflow_allowance": {
+    "decimal_approximation": "1.121039306013050570005437412205650120395E-44",
+    "denominator": "89202938258826627448834940168767517052895232",
+    "numerator": "1"
+  },
+  "independent_new_samples": 0,
+  "interpretation": "With a threshold-preserving gate, the declared clean boxes cause no false writes or missed writes at any admissible finite horizon. Exact hold and fixed query/readout then remove horizon decay, subject to the other contract conditions.",
+  "model_sha256": "501850f0df6a6f2a8fa16f3a296cfdd47c27bff34ed0571905397731d2e0bcd4",
+  "result_scope": "Conditional domain-wide affine-logit sign guarantee, not generalization outside this declared code domain or a kernel/producer authentication proof.",
+  "schema": "hepta.memory-hold.exact-rational-gate-box-bounds.v1",
+  "training_steps": 0,
+  "unit_roundoff": {
+    "decimal_approximation": "5.9604644775390625E-8",
+    "denominator": "16777216",
+    "numerator": "1"
+  },
+  "verifier_sha256": "68cd88e5037acf0ff9dc6ad09c73140fd29f7d9b644d10ceceb4092b16071123"
+}

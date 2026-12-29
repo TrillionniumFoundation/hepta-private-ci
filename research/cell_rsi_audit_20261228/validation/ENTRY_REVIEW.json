@@ -1,0 +1,89 @@
+{
+  "schema": "hepta.cell-rsi.entry-source-review.v1",
+  "main_commit": "6f9c1d5adba582098378573a56cee66a112c15ec",
+  "path": "codex-rs/hepta-agentd/src/main.rs",
+  "git_blob": "60595420f4bf42089b5745830ac611df1c7ec2c2",
+  "sha256": "00f3134561b2f5773c1f114fba897e369db9f2c4f28192086596a37bf93ba319",
+  "calls": {
+    "with_intelligence_invocation_provider": 0,
+    "with_shared_terminal_runtime": 0,
+    "with_intelligence_product_runner": 1,
+    "with_intuition_policy_host": 0,
+    "with_objective_input_owner": 0
+  },
+  "scope": "Exact textual call inventory plus manual config/runtime review; not whole-program Rust control-flow analysis.",
+  "research_head": "f564ad396e3142fa306b6a40305c6c24b33f539d",
+  "research_main_rs_blob": "60595420f4bf42089b5745830ac611df1c7ec2c2",
+  "same_main_rs_blob_in_both_snapshots": true,
+  "observed_main_outcome": "The startup path conditionally installs the product runner but never installs the host invocation provider. No claim about arbitrary external library callers.",
+  "research_calls": {
+    "with_intelligence_invocation_provider": 0,
+    "with_published_committed_intelligence_v1": 0,
+    "with_learning_runtime": 0,
+    "with_shared_terminal_runtime": 0,
+    "with_intelligence_product_runner": 1,
+    "with_intuition_policy_host": 0,
+    "install_terminal_learning": 0,
+    "with_objective_input_owner": 0
+  },
+  "method_existence": {
+    "with_intelligence_invocation_provider": {
+      "defined_in_frozen_main_config": true,
+      "defined_in_research_config": true
+    },
+    "with_published_committed_intelligence_v1": {
+      "defined_in_frozen_main_config": false,
+      "defined_in_research_config": true
+    },
+    "with_learning_runtime": {
+      "defined_in_frozen_main_config": false,
+      "defined_in_research_config": true
+    },
+    "with_shared_terminal_runtime": {
+      "defined_in_frozen_main_config": true,
+      "defined_in_research_config": true
+    },
+    "with_intelligence_product_runner": {
+      "defined_in_frozen_main_config": true,
+      "defined_in_research_config": true
+    },
+    "with_intuition_policy_host": {
+      "defined_in_frozen_main_config": true,
+      "defined_in_research_config": true
+    },
+    "install_terminal_learning": {
+      "defined_in_frozen_main_config": false,
+      "defined_in_research_config": true
+    },
+    "with_objective_input_owner": {
+      "defined_in_frozen_main_config": true,
+      "defined_in_research_config": true
+    }
+  },
+  "method_inventory_policy": "Count a CLI call only after verifying that the method exists in that snapshot config.rs. Absence of a method is reported separately, not used as a zero-call argument.",
+  "removed_invalid_method_query": "with_shared_terminal_runtime_v1 (no such method in either inspected config); corrected to with_shared_terminal_runtime.",
+  "method_definition_sources": {
+    "main_config_sha256": "1b077f5a1876d1e1fab9874347ac19a6796c829becfe5b316c0801d5e079007a",
+    "research_config_sha256": "97e232c7acf36316dbcc7709a0bd77dc0705dae3011bb4a0ed5cd7a3db415c20"
+  },
+  "configuration_receipts": [
+    {
+      "path": "ENTRY_CONFIGURATION_CHECKS.json",
+      "sha256": "dfc7aa339bc577342380b61e73d1dd13034f2395faea71e049a9ca23738fc799",
+      "section": "checks.baseline",
+      "commit": "6f9c1d5adba582098378573a56cee66a112c15ec",
+      "files": 6,
+      "mutation_checks": 6,
+      "scope": "Frozen-main exact files; no service launch."
+    },
+    {
+      "path": "ENTRY_CONFIGURATION_CHECKS.json",
+      "sha256": "dfc7aa339bc577342380b61e73d1dd13034f2395faea71e049a9ca23738fc799",
+      "section": "checks.candidate",
+      "commit": "f564ad396e3142fa306b6a40305c6c24b33f539d",
+      "files": 9,
+      "mutation_checks": 10,
+      "scope": "Exact fetched research snapshot; no service launch or owner authority."
+    }
+  ]
+}

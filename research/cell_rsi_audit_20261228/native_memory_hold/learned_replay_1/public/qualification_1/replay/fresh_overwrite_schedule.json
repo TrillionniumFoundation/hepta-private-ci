@@ -1,0 +1,64 @@
+{
+  "chunks": [
+    {
+      "bytes": 384000,
+      "path": "replay/fresh_overwrite_schedule.000.bin",
+      "sha256": "8b370b1691791467d96ccd5dd62585e7198366a9d2678f5b0f75cce0f50b7abd"
+    },
+    {
+      "bytes": 384000,
+      "path": "replay/fresh_overwrite_schedule.001.bin",
+      "sha256": "caa9c7bc19c9a6468e0d72f137f826bdfa699ae89e74786356f1462ebad5372f"
+    },
+    {
+      "bytes": 384000,
+      "path": "replay/fresh_overwrite_schedule.002.bin",
+      "sha256": "5c2e4a35e6f93e4afc9c414d799bbbe77061eeccde442150536093a0ce5aaa77"
+    },
+    {
+      "bytes": 169440,
+      "path": "replay/fresh_overwrite_schedule.003.bin",
+      "sha256": "b7c839ae4520c109b9354d5884e8670780c951bfadc30da1f8427379d44327bd"
+    }
+  ],
+  "counts": {
+    "hold": 33007,
+    "reset": 4,
+    "write": 25
+  },
+  "episodes": 4,
+  "events_per_episode": 8258,
+  "final_packed_state": 12951417925,
+  "gap": 8193,
+  "input": {
+    "actual_events": 528512,
+    "episodes": 64,
+    "input_sha256": "caf90e9349db3527f5068971580ad23384a40b204910fc8b8a93f36dd2defdc7",
+    "lengths_sha256": "4b8074bc279d07bf5af8ad1ec79e1e3a296993b6aeafb49f7146b31459edc5ff",
+    "maximum_length": 8258,
+    "targets_sha256": "980e27c4cb404613b31a518e6d23eff5dfbfc9e13fed2018fabd5f039838258d"
+  },
+  "journals": {
+    "REQUESTS.bin": {
+      "bytes": 1057152,
+      "sha256": "7e716a21c7dcf6185f80cb09923ac9397719ab8b352c74f16e6a61cfe695de83"
+    },
+    "RETURNS.bin": {
+      "bytes": 264288,
+      "sha256": "e47fabf46af0be5f86c85c4a6a7d3dce4f16b187e00f7c67fbda0669dd1fde49"
+    }
+  },
+  "manifest": {
+    "bytes": 1772,
+    "sha256": "fbc8f85619edb2757cf05d8aaaa45c1d811f3c5afd027e40ba985ae4b64cc4f5"
+  },
+  "mismatch_count": 0,
+  "native_calls": {
+    "attempted": 33036,
+    "journal_scope": "requests written before entry; returns after entry; unbuffered OS writes, no per-call fsync",
+    "journaled": 33036,
+    "returned": 33036
+  },
+  "profile": "fresh_overwrite_schedule",
+  "records": 33036
+}

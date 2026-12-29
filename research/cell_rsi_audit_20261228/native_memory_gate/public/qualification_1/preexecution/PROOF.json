@@ -1,0 +1,145 @@
+{
+  "boxes": {
+    "hold": {
+      "center": [
+        "-11744051/16777216",
+        "11744051/16777216",
+        "13421773/67108864"
+      ],
+      "expected_gate": 0,
+      "minimum_native_margin": 5.285856170077216,
+      "native_quantized_interval": [
+        "-8085872202026821/1407374883553280",
+        "-7439181211841809/1407374883553280"
+      ],
+      "radius": "1048581/41943040",
+      "real_affine_interval": [
+        "-8085871816571251/1407374883553280",
+        "-7439181597297379/1407374883553280"
+      ],
+      "standard_f32_affine_error": "4385839827430955396809322694394622509071/1784058977853011874563238467984479985913036800",
+      "standard_f32_affine_interval": [
+        "-10250060981777692458919823087666821849327599631/1784058977853011874563238467984479985913036800",
+        "-9430275258648977234848420151721097827853533169/1784058977853011874563238467984479985913036800"
+      ]
+    },
+    "query": {
+      "center": [
+        "0/1",
+        "0/1",
+        "-13421773/16777216"
+      ],
+      "expected_gate": 0,
+      "minimum_native_margin": 3.64977273281806,
+      "native_quantized_interval": [
+        "-2891644732515383/703687441776640",
+        "-2568299237422877/703687441776640"
+      ],
+      "radius": "1048581/41943040",
+      "real_affine_interval": [
+        "-1445822269893799/351843720888320",
+        "-1284149715075331/351843720888320"
+      ],
+      "standard_f32_affine_error": "2621837808972666821419525101534824103951/1784058977853011874563238467984479985913036800",
+      "standard_f32_affine_interval": [
+        "-7331189873016861559831466540978612585623453711/1784058977853011874563238467984479985913036800",
+        "-6511407677892183252337214384628074283746197489/1784058977853011874563238467984479985913036800"
+      ]
+    },
+    "write": {
+      "center": [
+        "11744051/16777216",
+        "-11744051/16777216",
+        "13421773/67108864"
+      ],
+      "expected_gate": 1,
+      "minimum_native_margin": 3.17022131636672,
+      "native_quantized_interval": [
+        "4461689855959739/1407374883553280",
+        "5108380846144751/1407374883553280"
+      ],
+      "radius": "1048581/41943040",
+      "real_affine_interval": [
+        "4461690241415309/1407374883553280",
+        "5108380460689181/1407374883553280"
+      ],
+      "standard_f32_affine_error": "4385839827430955396809322694394622509071/1784058977853011874563238467984479985913036800",
+      "standard_f32_affine_interval": [
+        "5655857904028023276943721835747444272591273969/1784058977853011874563238467984479985913036800",
+        "6475643627156738501015124771693168294065340431/1784058977853011874563238467984479985913036800"
+      ]
+    }
+  },
+  "engineering_probe_count": 173,
+  "every_product_and_partial_sum_absolute_bound": 1521672804892672,
+  "f32_box_scope": "Ordinary IEEE round-to-nearest F32 affine operations, at most three products and three sums; includes a conservative absolute subnormal allowance. No universal libm sigmoid theorem.",
+  "global_exact_score_interval": [
+    -1521672804892672,
+    1065075737624576
+  ],
+  "i64_max": "9223372036854775807",
+  "input_error_bound": "1/33554432",
+  "input_scale": 16777216,
+  "integer_bias": -13607653,
+  "integer_weights": [
+    26702118,
+    -26718810,
+    23670186
+  ],
+  "logit_error_bound": "38545557/140737488355328",
+  "model_sha256": "501850f0df6a6f2a8fa16f3a296cfdd47c27bff34ed0571905397731d2e0bcd4",
+  "nearest_even_negative_and_positive_half_cases": [
+    [
+      "-9/2",
+      -4
+    ],
+    [
+      "-7/2",
+      -4
+    ],
+    [
+      "-5/2",
+      -2
+    ],
+    [
+      "-3/2",
+      -2
+    ],
+    [
+      "-1/2",
+      0
+    ],
+    [
+      "1/2",
+      0
+    ],
+    [
+      "3/2",
+      2
+    ],
+    [
+      "5/2",
+      2
+    ],
+    [
+      "7/2",
+      4
+    ],
+    [
+      "9/2",
+      4
+    ]
+  ],
+  "numeric_proof_scope": "Exact rational input quantization and integer HIA-source arithmetic. No independent machine-code refinement theorem.",
+  "parameter_bits": [
+    "93b84b40",
+    "2dd94bc0",
+    "d5963440",
+    "e5a2cfbf"
+  ],
+  "scaled_bias": -228298533634048,
+  "schema": "hepta.native-memory-gate.rational-proof.v1",
+  "weight_denominator": 8388608,
+  "weights_retrained_or_quantized": false,
+  "whole_domain_f32_sigmoid_equivalence": false
+}

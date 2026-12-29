@@ -1,0 +1,20 @@
+{
+  "schema": "hepta.hcsn.native-phi-protocol.v1",
+  "date": "2026-12-28",
+  "profile": "q24-input-q30-inclusive-phi-and-divdiff-v1",
+  "domain": [0, 16],
+  "phi_width_words": 102,
+  "divided_difference_width_words": 294,
+  "frozen_seed": 20261228,
+  "phi_inputs": "1025 uniform points; every word 0..512; valid neighbours of powers 2^0..2^28; 1024 seeded draws; sorted unique",
+  "difference_inputs": "33x33 full grid; 257 diagonal anchors and offsets -2..2; 1024 seeded pairs; every transpose; sorted unique",
+  "real_reference": "mpmath 80 decimal digits for every finite case, distinct from the integer oracle; not an interval proof",
+  "rational_reference": "independent degree21/20 factorial sums, exact Fraction doubling; 33 phi and 33 opposite-grid D cases",
+  "identities": ["all sampled D(a,b)=D(b,a) bitwise", "every sampled diagonal equals actual reused native exp bounds"],
+  "invalid_probes": "six disposable child invocations; upper-bound+1 and uint64-max on both argument positions; require loaded marker then SIGABRT",
+  "renewal_bridge": "three 64-step trajectories; equal, adjacent and original-channel inputs; real-state bounds from exact rational interval deficits",
+  "limits": {"cpu_seconds": 60, "wall_seconds": 90, "memory_bytes": 805306368, "file_bytes": 33554432},
+  "retention": "fsync request before invocation and raw return before numerical checks; preserve every failed process and partial journal",
+  "scientific_scope": "native numerical primitive and bounded renewal bridge; no model training, no benchmark speed claim, no production adoption",
+  "machine_refinement_proved": false
+}

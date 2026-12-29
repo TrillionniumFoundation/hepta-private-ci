@@ -1,0 +1,44 @@
+{
+  "base": "e5015a496f2f9a67975d40cd446439ed45cc4730",
+  "diff_stat": " codex-rs/hepta-agentd/src/config.rs                |  28 +\n .../hepta-agentd/src/intelligence_bootstrap.rs     | 109 ++++\n .../src/intelligence_bootstrap_tests.rs            | 649 +++++++++++++++++++++\n .../hepta-agentd/src/intelligence_product_tests.rs |   3 +\n codex-rs/hepta-agentd/src/lib.rs                   |   3 +\n 5 files changed, 792 insertions(+)\n",
+  "files": [
+    {
+      "bytes": 4600,
+      "git_blob_sha1": "2ec89a7c8427fd1301dbf0c6ec5fafea82d26d97",
+      "path": "codex-rs/hepta-agentd/src/intelligence_bootstrap.rs",
+      "sha256": "14853fe3e9d274ea4e02a0c37f032ddf94f0ce4667f5a277b0455d8df4f34a85"
+    },
+    {
+      "bytes": 24284,
+      "git_blob_sha1": "91d7b8c235ab31cd48f5aa6355798914d899bcaa",
+      "path": "codex-rs/hepta-agentd/src/intelligence_bootstrap_tests.rs",
+      "sha256": "0a239deab5f753468bb79b0fc3ce353cb56e18ab620b4dedc38b6a6942b14e71"
+    },
+    {
+      "bytes": 26355,
+      "git_blob_sha1": "3a11bd07a0348b34f1b1742d4aac67dd5505bc3f",
+      "path": "codex-rs/hepta-agentd/src/config.rs",
+      "sha256": "9a42b9d2b4ff3cab411364cd391b7d8e0cee83e13cd45a3ec8fb94b8139e7c13"
+    },
+    {
+      "bytes": 16892,
+      "git_blob_sha1": "69732fc4e0a228f0e663b0c42df36df1367d94ae",
+      "path": "codex-rs/hepta-agentd/src/lib.rs",
+      "sha256": "3632f3de1dc03e1023c39658a46dfff6a26268a92dd250a3049abbd6e0f3d441"
+    },
+    {
+      "bytes": 43529,
+      "git_blob_sha1": "be318a8c82aef66aa2f9783c3339dd1544725368",
+      "path": "codex-rs/hepta-agentd/src/intelligence_product_tests.rs",
+      "sha256": "4c690d8aaacb3c9b33f116073e62ac77e2c7dcc6b221fac8b4634bea475d3790"
+    }
+  ],
+  "planned_command": [
+    "just",
+    "test",
+    "-p",
+    "codex-hepta-agentd"
+  ],
+  "schema": "hepta.agentd-intelligence-bootstrap.preexecution-source.v2",
+  "semantics": "borrowed config; exact activated distribution and owner checks before atomic slot installation under the same ledger lock"
+}

@@ -1,0 +1,20 @@
+{
+  "schema": "hepta.hcsn.native-cell-step-protocol.v1",
+  "contract": "CONTRACT.json",
+  "seed": 2026122802,
+  "edge_grid_cases": 1575,
+  "random_cases": 1024,
+  "total_grid_cases": 2599,
+  "feedback_trajectories": ["zero_channels", "maximal_channels", "equal_rates", "adjacent_rates", "switching", "seeded"],
+  "steps_each": 64,
+  "invalid_native_children": 10,
+  "exact_rational_checks": "17 evenly spaced grid indices, independent degree21/20 factorial sums and exact Fraction products",
+  "real_checks": "80 decimal digit coefficients and real recurrence for all valid entries; not an interval proof",
+  "prior_bridge_steps": 384,
+  "prior_bridge_expected_native_entries": {"phi_exp_D": 1152, "renewal_affine": 768},
+  "source_freeze": "All generated inputs, numeric contract and executable sources before any qualification entry",
+  "retention": "fsync five input words before entry, raw packed return before oracle checks; preserve every failed attempt",
+  "limits": {"cpu_seconds":60,"wall_seconds":90,"memory_bytes":805306368,"file_bytes":33554432},
+  "all_state_errors": "separate isolated-grid and feedback trajectory maxima; widths cover every completed valid input",
+  "scope": "whole channel-input two-state numerical kernel, not channel generation, model training or general RSI"
+}

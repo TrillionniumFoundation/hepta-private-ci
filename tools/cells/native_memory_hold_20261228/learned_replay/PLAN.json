@@ -1,0 +1,11 @@
+{
+  "schema": "hepta.native-memory-hold.learned-replay-plan.v1",
+  "source_freeze_sha256": "6b7187dd24f475f949425fd8608706a8b80ec24fc7028250edd8f6ee3328d37c",
+  "selection": "Each predeclared fresh evaluation profile, first four episodes, maximum predeclared gap; no selection by observed errors",
+  "input_format": "40-byte little endian <QQQqQ: expected prior, op, address, signed Q12 payload, expected next",
+  "native_input": "Actual previous returned state plus archived learned operation/address/payload. Expected prior/next are comparison references only.",
+  "boundaries": "Each profile begins with state zero; each episode begins with explicit RESET record; exactly one reset per episode; no reset inside an episode",
+  "lineage": "Require exact frozen source hashes, trained-model SHA, training seal before evaluation start, matching evaluation/input identity, and exact declared chunk hashes and sizes",
+  "success": "Every actual native state equals both independent signed-byte oracle and archived model-side expected state; all prior-state and episode-boundary checks pass",
+  "not_claimed": ["native gate training", "native gate inference", "authentication from integrity hashes", "universal memory-task success", "production memory adoption", "all-input machine refinement"]
+}

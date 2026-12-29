@@ -1,0 +1,27 @@
+{
+  "schema": "hepta.native-memory-hold.contract.v1",
+  "symbol": "hmem_step_q12",
+  "c_abi": "uint64_t hmem_step_q12(uint64_t state, uint64_t op, uint64_t address, int64_t payload_q12)",
+  "payload_range_inclusive": [-4096, 4096],
+  "payload_scale": 4096,
+  "state": {
+    "slot_0": "bits 0..15, two's-complement int16 payload",
+    "slot_1": "bits 16..31, two's-complement int16 payload",
+    "valid_0": 32,
+    "valid_1": 33,
+    "reserved_zero": "bits 34..63",
+    "invariant": "Both payloads in [-4096,4096]; each invalid slot has zero payload"
+  },
+  "operations": {
+    "0": "HOLD: address=0 and payload_q12=0; return identical state word",
+    "1": "WRITE: address in {0,1}; payload_q12 in [-4096,4096]; replace that slot and set its valid bit; preserve other slot and valid bit",
+    "2": "RESET: address=0 and payload_q12=0; return zero state"
+  },
+  "rejection": "Return 18446744073709551615 if input state or operation arguments are invalid. No partial state is returned. Invalid pre-state is rejected even for RESET.",
+  "rounding": "None. Exact signed Q12 integer transport and bit copies only.",
+  "gate_boundary": "Host freezes learned gate trained only from terminal targets; WRITE iff finite learned score passes declared g>=0.5/logit>=0 rule. Native kernel receives op and cannot attest its learned origin.",
+  "authority_boundary": "Host validates scope, session, artifact, codec, generation, writer epoch, next sequence, monotonic time and predecessor. RESET admitted only for explicit new session. Kernel does not create effect authority.",
+  "validation_target": "Exact encoded state and rejection values, not model training or general memory correctness",
+  "source_task_contract": "research/cell_rsi_audit_20261228/memory_hold/CONTRACT.md",
+  "platform": "Linux x86-64 SysV, source-pinned HIA direct compiler"
+}

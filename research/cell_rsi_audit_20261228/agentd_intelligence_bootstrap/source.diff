@@ -1,0 +1,841 @@
+diff --git a/codex-rs/hepta-agentd/src/config.rs b/codex-rs/hepta-agentd/src/config.rs
+index 0d1a54ed..3a11bd07 100644
+--- a/codex-rs/hepta-agentd/src/config.rs
++++ b/codex-rs/hepta-agentd/src/config.rs
+@@ -525,6 +525,34 @@ impl AgentdConfig {
+         self.intuition_policy_host.clone()
+     }
+ 
++    /// Commit a fully checked owner group without exposing a partial installation.
++    pub(crate) fn install_intelligence_bootstrap(
++        &mut self,
++        runner: std::sync::Arc<crate::AgentdIntelligenceProductRunnerV1>,
++        provider: std::sync::Arc<dyn crate::AgentdIntelligenceInvocationProviderV1>,
++        host: std::sync::Arc<crate::AgentdIntuitionPolicyHostV1>,
++        terminal: crate::SharedTerminalRuntimeBootstrapV1,
++    ) -> Result<(), AgentdError> {
++        if self.intelligence_product_runner.is_some()
++            || self.intelligence_invocation_provider.is_some()
++            || self.intuition_policy_host.is_some()
++            || self.shared_terminal_bootstrap.is_some()
++        {
++            return Err(AgentdError::Invalid(
++                "intelligence bootstrap requires empty owner slots".to_string(),
++            ));
++        }
++        host.require_identity(&self.identity.agent_id, self.identity.spawn_generation)
++            .map_err(|error| AgentdError::Invalid(error.to_string()))?;
++        terminal.require_identity(&self.identity)?;
++        terminal.require_policy_host(&host)?;
++        self.intelligence_product_runner = Some(runner);
++        self.intelligence_invocation_provider = Some(provider);
++        self.intuition_policy_host = Some(host);
++        self.shared_terminal_bootstrap = Some(terminal);
++        Ok(())
++    }
++
+     /// Compose the canonical intelligence product caller into this daemon.
+     /// No authority file, signer identity, or verifying key is inferred.
+     pub fn with_intelligence_product_runner(
+diff --git a/codex-rs/hepta-agentd/src/intelligence_bootstrap.rs b/codex-rs/hepta-agentd/src/intelligence_bootstrap.rs
+new file mode 100644
+index 00000000..2ec89a7c
+--- /dev/null
++++ b/codex-rs/hepta-agentd/src/intelligence_bootstrap.rs
+@@ -0,0 +1,109 @@
++//! Explicit composition of the existing intelligence, policy and terminal owners.
++//!
++//! Deployment supplies every authority and owner. This module performs no
++//! signing, default activation, provider invocation or runtime startup.
++
++use std::path::PathBuf;
++use std::sync::Arc;
++
++use codex_hepta_learning_ledger::ActivatedLearningTrustV1;
++
++use crate::AgentdConfig;
++use crate::AgentdError;
++use crate::AgentdIntelligenceInvocationProviderV1;
++use crate::AgentdIntelligenceProductRunnerV1;
++use crate::AgentdIntuitionPolicyHostV1;
++use crate::AgentdIntuitionPolicyPinsV2;
++use crate::IntelligenceAuthorityVerifierV1;
++use crate::IntuitionPolicyLearningSink;
++use crate::SharedTerminalRuntimeBootstrapV1;
++
++/// Deployment-owned dependencies for one complete installation.
++///
++/// The authority file remains subject to the runner's per-use currentness
++/// checks. Evaluation, product policy and ledger must use the same activated
++/// trust distribution. Terminal learning must own the exact same Arc sink,
++/// not a second equal-valued writer. The caller retains its terminal handle
++/// and supplies its real invocation provider; no HIA lease is treated as one.
++pub struct AgentdIntelligenceBootstrapV1 {
++    pub authority_file: PathBuf,
++    pub authority_verifier: IntelligenceAuthorityVerifierV1,
++    pub evaluation_trust: ActivatedLearningTrustV1,
++    pub invocation_provider: Arc<dyn AgentdIntelligenceInvocationProviderV1>,
++    pub policy_pins: AgentdIntuitionPolicyPinsV2,
++    pub learning: Arc<IntuitionPolicyLearningSink>,
++    pub shared_terminal: SharedTerminalRuntimeBootstrapV1,
++}
++
++/// Install explicitly supplied dependencies after all checks have passed.
++///
++/// Failure leaves the borrowed configuration and its existing owners unchanged.
++/// Rejected owned dependencies are dropped; separately held Arc owners remain
++/// owned by their callers. Final trust checks and slot installation hold the
++/// same ledger lock. Success does not start an actor, invoke the provider, or
++/// grant Replay, artifact publication, effect or evaluation authority.
++pub fn bootstrap_agentd_intelligence_v1(
++    config: &mut AgentdConfig,
++    bootstrap: AgentdIntelligenceBootstrapV1,
++) -> Result<(), AgentdError> {
++    if config.intelligence_product_runner().is_some()
++        || config.intelligence_invocation_provider().is_some()
++        || config.intuition_policy_host().is_some()
++    {
++        return Err(AgentdError::Invalid(
++            "intelligence bootstrap requires empty owner slots".to_string(),
++        ));
++    }
++    let AgentdIntelligenceBootstrapV1 {
++        authority_file,
++        authority_verifier,
++        evaluation_trust,
++        invocation_provider,
++        policy_pins,
++        learning,
++        shared_terminal,
++    } = bootstrap;
++    let identity = config.identity();
++    let trust_digest = evaluation_trust.verifier().trust_digest();
++    let distribution_digest = evaluation_trust.distribution_digest();
++    let retained_learning = Arc::clone(&learning);
++    let host = Arc::new(
++        AgentdIntuitionPolicyHostV1::new_product(
++            identity.agent_id.clone(),
++            identity.spawn_generation,
++            Arc::new(evaluation_trust.verifier().clone()),
++            policy_pins,
++            learning,
++        )
++        .map_err(|error| AgentdError::Invalid(format!("intelligence bootstrap policy: {error}")))?,
++    );
++    shared_terminal.require_identity(identity)?;
++    shared_terminal.require_policy_host(&host)?;
++    let runner = Arc::new(
++        AgentdIntelligenceProductRunnerV1::new(authority_file, authority_verifier)
++            .and_then(|runner| runner.with_evaluation_trust(evaluation_trust))
++            .map_err(|error| {
++                AgentdError::Invalid(format!("intelligence bootstrap runner: {error}"))
++            })?,
++    );
++    retained_learning
++        .with_writer(|writer| {
++            if writer.verifier().trust_digest() != trust_digest {
++                return Err(AgentdError::Invalid(
++                    "intelligence bootstrap ledger trust snapshot changed".into(),
++                ));
++            }
++            if writer.trust_distribution_digest() != distribution_digest {
++                return Err(AgentdError::Invalid(
++                    "intelligence bootstrap activated trust distribution mismatch".into(),
++                ));
++            }
++            config.install_intelligence_bootstrap(
++                runner,
++                invocation_provider,
++                host,
++                shared_terminal,
++            )
++        })
++        .map_err(|error| AgentdError::Invalid(format!("intelligence bootstrap ledger: {error}")))?
++}
+diff --git a/codex-rs/hepta-agentd/src/intelligence_bootstrap_tests.rs b/codex-rs/hepta-agentd/src/intelligence_bootstrap_tests.rs
+new file mode 100644
+index 00000000..91d7b8c2
+--- /dev/null
++++ b/codex-rs/hepta-agentd/src/intelligence_bootstrap_tests.rs
+@@ -0,0 +1,649 @@
++//! Composition checks reuse existing signed qualification material and real
++//! temporary Fleet, Memory, ledger and witness owners. No deployment is started.
++
++use std::fs::OpenOptions;
++use std::future::Future;
++use std::path::Path;
++use std::sync::Arc;
++use std::sync::atomic::AtomicUsize;
++use std::sync::atomic::Ordering;
++use std::task::Context;
++use std::task::Waker;
++
++use codex_hepta_contracts::AgentId;
++use codex_hepta_fleet::AgentLifecycle;
++use codex_hepta_fleet::AgentManifest;
++use codex_hepta_fleet::FleetRegistry;
++use codex_hepta_fleet::ResourceBudget;
++use codex_hepta_fleet::WorkspaceBinding;
++use codex_hepta_learning_ledger::ActivatedLearningTrustV1;
++use codex_hepta_learning_ledger::DurableLedger;
++use codex_hepta_learning_ledger::LedgerWitnessStore;
++use codex_hepta_learning_ledger::LedgerWriter;
++use codex_hepta_learning_ledger::RunStartRecordV1;
++use codex_hepta_memory::CognitiveStore;
++use codex_hepta_memory::FederationConsumerAccess;
++use codex_hepta_paths::HeptaFleetRoot;
++
++use crate::AgentdConfig;
++use crate::AgentdError;
++use crate::AgentdIdentity;
++use crate::AgentdIntelligenceBootstrapV1;
++use crate::AgentdIntelligenceInvocationProviderV1;
++use crate::AgentdIntelligenceInvocationV1;
++use crate::AgentdIntuitionPolicyPinsV2;
++use crate::AgentdSharedReplayHostV1;
++use crate::IntuitionPolicyLearningSink;
++use crate::SharedTerminalRuntimeBootstrapV1;
++use crate::SharedTerminalRuntimeErrorV1;
++use crate::SharedTerminalRuntimeHandleV1;
++use crate::SharedTerminalRuntimeRequestV1;
++use crate::bootstrap_agentd_intelligence_v1;
++
++#[path = "native_terminal_owners_test_support.rs"]
++mod owners;
++
++#[derive(Default)]
++struct UncalledProvider(AtomicUsize);
++
++impl AgentdIntelligenceInvocationProviderV1 for UncalledProvider {
++    fn build(
++        &self,
++        _identity: &AgentdIdentity,
++        _record: &RunStartRecordV1,
++    ) -> Result<AgentdIntelligenceInvocationV1, AgentdError> {
++        self.0.fetch_add(/*val*/ 1, Ordering::SeqCst);
++        Err(AgentdError::Invalid("bootstrap invoked a provider".into()))
++    }
++}
++
++enum TerminalBinding {
++    Current,
++    OtherAgent,
++    NextGeneration,
++}
++
++struct Setup {
++    root: tempfile::TempDir,
++    config: AgentdConfig,
++    bootstrap: AgentdIntelligenceBootstrapV1,
++    handle: SharedTerminalRuntimeHandleV1,
++    provider: Arc<UncalledProvider>,
++    learning: Arc<IntuitionPolicyLearningSink>,
++    signed: super::Fixture,
++}
++
++fn reopen(identity: &AgentdIdentity) -> Result<AgentdConfig, AgentdError> {
++    AgentdConfig::load(
++        identity.fleet_root.clone(),
++        identity.agent_id.clone(),
++        identity.spawn_generation,
++        identity.home_root.clone(),
++        identity.run_root.clone(),
++        identity.home_root.clone(),
++        identity.workspace.clone(),
++    )
++}
++
++fn ledger(path: &Path, trust: ActivatedLearningTrustV1) -> Arc<IntuitionPolicyLearningSink> {
++    std::fs::create_dir(path).expect("ledger directory");
++    let create = |name| {
++        OpenOptions::new()
++            .create_new(true)
++            .read(true)
++            .write(true)
++            .open(path.join(name))
++            .expect("owner file")
++    };
++    let binding = owners::digest("bootstrap-ledger-binding");
++    let durable = DurableLedger::create(create("ledger"), binding, /*max_records*/ 64)
++        .expect("durable ledger");
++    let witness =
++        LedgerWitnessStore::create(create("witness"), binding).expect("independent witness");
++    let directory = owners::open_directory(path).expect("directory handle");
++    Arc::new(IntuitionPolicyLearningSink::new(
++        LedgerWriter::from_durable(durable, witness, trust, &directory, &directory)
++            .expect("activated production writer"),
++    ))
++}
++
++impl Setup {
++    async fn new(binding: TerminalBinding) -> Self {
++        let root = tempfile::tempdir().expect("temporary root");
++        let path = root.path().canonicalize().expect("canonical root");
++        let fleet = HeptaFleetRoot::parse(path.join("fleet")).expect("fleet root");
++        let registry = FleetRegistry::initialize(fleet.clone()).expect("fleet registry");
++        let workspace = path.join("workspace");
++        std::fs::create_dir(&workspace).expect("workspace");
++        let agent_id = AgentId::parse("00000000-0000-4000-8000-000000000032").expect("agent");
++        let record = registry
++            .register(
++                AgentManifest::new(
++                    agent_id.clone(),
++                    WorkspaceBinding::new(&workspace, &fleet).expect("workspace binding"),
++                    ResourceBudget::local_default(),
++                )
++                .expect("manifest"),
++            )
++            .expect("registration");
++        registry
++            .compare_and_transition(
++                &agent_id,
++                /*expected_generation*/ 0,
++                AgentLifecycle::Starting,
++            )
++            .expect("starting");
++        let config = AgentdConfig::load(
++            path.join("fleet"),
++            agent_id.clone(),
++            /*spawn_generation*/ 1,
++            record.layout.home_root().to_path_buf(),
++            record.layout.run_root().to_path_buf(),
++            record.layout.home_root().to_path_buf(),
++            workspace,
++        )
++        .expect("live writer lock");
++        let identity = config.identity();
++        let (signed, trust) = super::signed::signed_fixture();
++        let authority_file = path.join("authority.json");
++        super::write_authority_file(
++            &authority_file,
++            &signed.owners,
++            signed.request.snapshot.revocation_frontier_digest(),
++        );
++        let learning = ledger(&path.join("learning"), trust.clone());
++        let source_id = AgentId::parse("00000000-0000-4000-8000-000000000031").expect("source");
++        let source_workspace = path.join("source-workspace");
++        std::fs::create_dir(&source_workspace).expect("source workspace");
++        registry
++            .register(
++                AgentManifest::new(
++                    source_id.clone(),
++                    WorkspaceBinding::new(&source_workspace, &fleet)
++                        .expect("source workspace binding"),
++                    ResourceBudget::local_default(),
++                )
++                .expect("source manifest"),
++            )
++            .expect("complete source Fleet registration");
++        let source = Arc::new(
++            CognitiveStore::open(&fleet.layout().agent(&source_id))
++                .await
++                .expect("real Memory store"),
++        );
++        let replay = AgentdSharedReplayHostV1::new(
++            source,
++            FederationConsumerAccess::new(
++                agent_id.clone(),
++                codex_hepta_memory::workspace_binding_digest(&identity.workspace),
++            ),
++            "native.terminal".into(),
++            agent_id.clone(),
++        )
++        .expect("consumer identity only, no Replay grant");
++        let (terminal_agent, generation) = match binding {
++            TerminalBinding::Current => (agent_id, 1),
++            TerminalBinding::OtherAgent => (source_id, 1),
++            TerminalBinding::NextGeneration => (agent_id, 2),
++        };
++        let (terminal, handle) = SharedTerminalRuntimeBootstrapV1::new(
++            terminal_agent,
++            generation,
++            replay,
++            Arc::clone(&learning),
++            owners::artifact_owner(&path.join("artifacts"), owners::now_ms().expect("clock"))
++                .expect("existing artifact qualification owner"),
++            /*capacity*/ 1,
++        )
++        .expect("terminal owner");
++        let provider = Arc::new(UncalledProvider::default());
++        let pins = AgentdIntuitionPolicyPinsV2 {
++            policy_profile_digest: owners::digest("bootstrap-profile"),
++            policy_digest: signed.inputs.intuition_request.policy_digest,
++            policy_generation: codex_hepta_intuition::PolicyGeneration::new(
++                signed.inputs.intuition_request.policy_generation,
++            )
++            .expect("generation"),
++            objective_class_digest: signed.inputs.intuition_request.objective_class_digest,
++            model_artifact_digest: owners::digest("bootstrap-model"),
++            scorer_contract_digest: owners::digest("bootstrap-scorer"),
++            calibration_artifact_digest: signed
++                .inputs
++                .intuition_request
++                .calibration
++                .artifact_digest,
++            ood_artifact_digest: signed.inputs.intuition_request.ood.artifact_digest,
++            risk_rule_digest: owners::digest("bootstrap-risk"),
++            rng_owner_digest: None,
++        };
++        Self {
++            root,
++            config,
++            bootstrap: AgentdIntelligenceBootstrapV1 {
++                authority_file,
++                authority_verifier: super::authority_verifier(),
++                evaluation_trust: trust,
++                invocation_provider: provider.clone(),
++                policy_pins: pins,
++                learning: Arc::clone(&learning),
++                shared_terminal: terminal,
++            },
++            handle,
++            provider,
++            learning,
++            signed,
++        }
++    }
++}
++
++fn assert_writer_owned(identity: &AgentdIdentity) {
++    let error = reopen(identity)
++        .err()
++        .expect("live writer must reject a duplicate");
++    assert!(matches!(error, AgentdError::Invalid(message)
++        if message.contains("already has a live writer lock")));
++}
++
++fn assert_empty(config: &mut AgentdConfig) {
++    assert!(config.intelligence_product_runner().is_none());
++    assert!(config.intelligence_invocation_provider().is_none());
++    assert!(config.intuition_policy_host().is_none());
++    assert!(config.take_shared_terminal_runtime().is_none());
++}
++
++#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
++async fn bootstrap_installs_existing_signed_runner_and_same_ledger_owner() {
++    let mut setup = Setup::new(TerminalBinding::Current).await;
++    bootstrap_agentd_intelligence_v1(&mut setup.config, setup.bootstrap).expect("composition");
++    let host = setup.config.intuition_policy_host().expect("policy host");
++    assert!(host.is_product_ready());
++    host.require_learning_sink(&setup.learning)
++        .expect("same Arc owner");
++    assert_eq!(setup.provider.0.load(Ordering::SeqCst), 0);
++    let injected: Arc<dyn AgentdIntelligenceInvocationProviderV1> = setup.provider.clone();
++    assert!(Arc::ptr_eq(
++        &injected,
++        &setup
++            .config
++            .intelligence_invocation_provider()
++            .expect("provider")
++    ));
++    let outcome = setup
++        .config
++        .intelligence_product_runner()
++        .expect("runner")
++        .prepare_and_admit(
++            &mut super::product_test_coordinator(),
++            setup.signed.request,
++            setup.signed.inputs,
++        )
++        .await
++        .expect("existing signed preparation uses activated trust");
++    let crate::AgentdIntelligenceAdmittedOutcomeV1::Ready {
++        prepared,
++        run_receipt,
++    } = outcome
++    else {
++        panic!("expected existing signed preparation");
++    };
++    assert_eq!(run_receipt.phase, crate::RunPhase::ContextAttached);
++    assert!(!prepared.envelope.authority.grants_any());
++    assert!(
++        setup
++            .learning
++            .with_writer(|writer| writer.snapshot())
++            .expect("same sink")
++            .expect("snapshot")
++            .records()
++            .is_empty()
++    );
++}
++
++#[tokio::test]
++async fn bootstrap_rejects_equal_trust_but_distinct_ledger_owner() {
++    let mut setup = Setup::new(TerminalBinding::Current).await;
++    let other = ledger(
++        &setup.root.path().join("second-learning"),
++        setup.bootstrap.evaluation_trust.clone(),
++    );
++    assert_eq!(
++        setup.learning.trust_digest().expect("trust"),
++        other.trust_digest().expect("trust")
++    );
++    assert!(!Arc::ptr_eq(&setup.learning, &other));
++    let identity = setup.config.identity().clone();
++    setup.bootstrap.learning = other;
++    let error = bootstrap_agentd_intelligence_v1(&mut setup.config, setup.bootstrap)
++        .expect_err("distinct owner rejected");
++    assert!(error.to_string().contains("agentd.intuition.invalid_host"));
++    assert_empty(&mut setup.config);
++    assert_eq!(setup.config.identity(), &identity);
++    assert_writer_owned(&identity);
++    assert_eq!(setup.provider.0.load(Ordering::SeqCst), 0);
++    assert!(matches!(
++        setup
++            .handle
++            .call(SharedTerminalRuntimeRequestV1::Snapshot)
++            .await,
++        Err(SharedTerminalRuntimeErrorV1::Closed)
++    ));
++    assert_eq!(Arc::strong_count(&setup.learning), 1);
++}
++
++#[tokio::test]
++async fn bootstrap_rejects_terminal_agent_and_generation_mismatches() {
++    for binding in [TerminalBinding::OtherAgent, TerminalBinding::NextGeneration] {
++        let mut setup = Setup::new(binding).await;
++        let identity = setup.config.identity().clone();
++        let error = bootstrap_agentd_intelligence_v1(&mut setup.config, setup.bootstrap)
++            .expect_err("identity rejected");
++        assert!(
++            error
++                .to_string()
++                .contains("shared terminal runtime identity/generation")
++        );
++        assert_empty(&mut setup.config);
++        assert_eq!(setup.config.identity(), &identity);
++        assert_writer_owned(&identity);
++        assert!(matches!(
++            setup
++                .handle
++                .call(SharedTerminalRuntimeRequestV1::Snapshot)
++                .await,
++            Err(SharedTerminalRuntimeErrorV1::Closed)
++        ));
++        assert_eq!(setup.provider.0.load(Ordering::SeqCst), 0);
++        assert_eq!(Arc::strong_count(&setup.learning), 1);
++    }
++}
++
++#[tokio::test]
++async fn bootstrap_rejects_policy_and_activated_evaluation_trust_mismatch() {
++    let mut setup = Setup::new(TerminalBinding::Current).await;
++    let (writer, _) = owners::learning(
++        &setup.root.path().join("other-trust"),
++        owners::WitnessMode::Writable,
++        owners::now_ms().expect("clock"),
++    )
++    .expect("existing independent test trust owner");
++    let other = Arc::new(IntuitionPolicyLearningSink::new(writer));
++    assert_ne!(
++        setup.learning.trust_digest().expect("trust"),
++        other.trust_digest().expect("trust")
++    );
++    setup.bootstrap.learning = other;
++    let error = bootstrap_agentd_intelligence_v1(&mut setup.config, setup.bootstrap)
++        .expect_err("trust mismatch rejected");
++    assert!(
++        error
++            .to_string()
++            .contains("intelligence bootstrap policy: agentd.intuition.invalid_host")
++    );
++    assert_empty(&mut setup.config);
++    assert_writer_owned(setup.config.identity());
++    assert!(matches!(
++        setup
++            .handle
++            .call(SharedTerminalRuntimeRequestV1::Snapshot)
++            .await,
++        Err(SharedTerminalRuntimeErrorV1::Closed)
++    ));
++    assert_eq!(setup.provider.0.load(Ordering::SeqCst), 0);
++}
++
++#[tokio::test]
++async fn bootstrap_late_failure_preserves_config_and_drops_rejected_owners() {
++    let mut setup = Setup::new(TerminalBinding::Current).await;
++    let identity = setup.config.identity().clone();
++    setup.bootstrap.authority_file = "relative-authority.json".into();
++    let error = bootstrap_agentd_intelligence_v1(&mut setup.config, setup.bootstrap)
++        .expect_err("invalid authority path rejected after policy preparation");
++    assert!(error.to_string().contains("intelligence bootstrap runner"));
++    assert_empty(&mut setup.config);
++    assert_eq!(setup.config.identity(), &identity);
++    assert_writer_owned(&identity);
++    assert!(matches!(
++        setup
++            .handle
++            .call(SharedTerminalRuntimeRequestV1::Snapshot)
++            .await,
++        Err(SharedTerminalRuntimeErrorV1::Closed)
++    ));
++    assert_eq!(Arc::strong_count(&setup.learning), 1);
++    assert_eq!(setup.provider.0.load(Ordering::SeqCst), 0);
++    drop(setup.config);
++    drop(reopen(&identity).expect("explicit config drop releases writer"));
++}
++
++#[tokio::test]
++async fn bootstrap_duplicate_install_preserves_existing_owners_and_rejects_new_ones() {
++    let mut first = Setup::new(TerminalBinding::Current).await;
++    let second = Setup::new(TerminalBinding::Current).await;
++    let identity = first.config.identity().clone();
++    bootstrap_agentd_intelligence_v1(&mut first.config, first.bootstrap).expect("first install");
++    let runner = first
++        .config
++        .intelligence_product_runner()
++        .expect("old runner");
++    let policy = first.config.intuition_policy_host().expect("old policy");
++    let provider = first
++        .config
++        .intelligence_invocation_provider()
++        .expect("old provider");
++    let error = bootstrap_agentd_intelligence_v1(&mut first.config, second.bootstrap)
++        .expect_err("duplicate rejected");
++    assert!(error.to_string().contains("empty owner slots"));
++    assert!(Arc::ptr_eq(
++        &runner,
++        &first.config.intelligence_product_runner().expect("runner")
++    ));
++    assert!(Arc::ptr_eq(
++        &policy,
++        &first.config.intuition_policy_host().expect("policy")
++    ));
++    assert!(Arc::ptr_eq(
++        &provider,
++        &first
++            .config
++            .intelligence_invocation_provider()
++            .expect("provider")
++    ));
++    assert_eq!(first.config.identity(), &identity);
++    assert_writer_owned(&identity);
++    assert_writer_owned(second.config.identity());
++    assert!(matches!(
++        second
++            .handle
++            .call(SharedTerminalRuntimeRequestV1::Snapshot)
++            .await,
++        Err(SharedTerminalRuntimeErrorV1::Closed)
++    ));
++    let mut pending = Box::pin(first.handle.call(SharedTerminalRuntimeRequestV1::Snapshot));
++    assert!(
++        pending
++            .as_mut()
++            .poll(&mut Context::from_waker(Waker::noop()))
++            .is_pending()
++    );
++    drop(pending);
++    drop(runner);
++    drop(policy);
++    drop(provider);
++    drop(first.config);
++    assert!(matches!(
++        first
++            .handle
++            .call(SharedTerminalRuntimeRequestV1::Snapshot)
++            .await,
++        Err(SharedTerminalRuntimeErrorV1::Closed)
++    ));
++    assert_eq!(first.provider.0.load(Ordering::SeqCst), 0);
++    assert_eq!(second.provider.0.load(Ordering::SeqCst), 0);
++    assert_eq!(Arc::strong_count(&first.learning), 1);
++    assert_eq!(Arc::strong_count(&second.learning), 1);
++    drop(reopen(&identity).expect("explicit drop released first writer"));
++}
++
++#[tokio::test]
++async fn bootstrap_cancelled_waiter_and_config_drop_release_owned_resources() {
++    let mut setup = Setup::new(TerminalBinding::Current).await;
++    bootstrap_agentd_intelligence_v1(&mut setup.config, setup.bootstrap).expect("composition");
++    let identity = setup.config.identity().clone();
++    assert_writer_owned(&identity);
++    let mut request = Box::pin(setup.handle.call(SharedTerminalRuntimeRequestV1::Snapshot));
++    assert!(
++        request
++            .as_mut()
++            .poll(&mut Context::from_waker(Waker::noop()))
++            .is_pending()
++    );
++    drop(request);
++    drop(setup.config);
++    assert!(matches!(
++        setup
++            .handle
++            .call(SharedTerminalRuntimeRequestV1::Snapshot)
++            .await,
++        Err(SharedTerminalRuntimeErrorV1::Closed)
++    ));
++    assert!(
++        setup
++            .learning
++            .with_writer(|writer| writer.snapshot())
++            .expect("external owner retained")
++            .expect("snapshot")
++            .records()
++            .is_empty()
++    );
++    assert_eq!(Arc::strong_count(&setup.learning), 1);
++    let weak = Arc::downgrade(&setup.learning);
++    drop(setup.learning);
++    assert!(weak.upgrade().is_none(), "no leaked ledger owner");
++    drop(reopen(&identity).expect("cancelled waiter did not retain the fleet writer"));
++    assert_eq!(setup.provider.0.load(Ordering::SeqCst), 0);
++}
++
++#[tokio::test]
++async fn bootstrap_rejects_same_verifier_under_a_different_activated_distribution() {
++    use codex_hepta_learning_ledger::LearningEvidenceRoleV1;
++    use codex_hepta_learning_ledger::LearningEvidenceTrustV1;
++    use codex_hepta_learning_ledger::LearningTrustDistributionV1;
++    use codex_hepta_learning_ledger::LearningTrustRootV1;
++    use codex_hepta_learning_ledger::SignedLearningTrustDistributionV1;
++    use codex_hepta_learning_ledger::TrustedLearningSignerV1;
++    use codex_hepta_learning_ledger::activate_learning_trust;
++    use codex_hepta_types::StableId;
++    use ed25519_dalek::Signer;
++    use ed25519_dalek::SigningKey;
++
++    let mut setup = Setup::new(TerminalBinding::Current).await;
++    let active = &setup.bootstrap.evaluation_trust;
++    let bundle = &setup
++        .signed
++        .inputs
++        .signed_evaluation
++        .as_ref()
++        .expect("signed fixture")
++        .bundle;
++    // Reuse the existing signed_fixture principals, roles and test keys. Only
++    // the distribution ID changes; no new production principal is introduced.
++    let signers = [
++        (
++            bundle.generator.clone(),
++            SigningKey::from_bytes(&[31; 32]),
++            LearningEvidenceRoleV1::Generator,
++        ),
++        (
++            bundle.evaluator.clone(),
++            SigningKey::from_bytes(&[47; 32]),
++            LearningEvidenceRoleV1::Evaluator,
++        ),
++    ]
++    .into_iter()
++    .map(|(principal, key, role)| TrustedLearningSignerV1 {
++        controller_id: principal.principal_id.clone(),
++        principal,
++        verifying_key: key.verifying_key().to_bytes(),
++        roles: vec![role],
++        revoked_at: None,
++    })
++    .collect();
++    let definition = LearningEvidenceTrustV1 {
++        scope_digest: active.verifier().scope_digest(),
++        objective_digest: active.verifier().objective_digest(),
++        authority_epoch: active.verifier().authority_epoch(),
++        signers,
++    };
++    let now = active
++        .effective_at()
++        .checked_add(100)
++        .expect("fixture activation time");
++    let root_key = SigningKey::from_bytes(&[99; 32]);
++    let root = LearningTrustRootV1 {
++        root_id: active.root_id().clone(),
++        scope_digest: active.verifier().scope_digest(),
++        verifying_key: root_key.verifying_key().to_bytes(),
++        valid_from: now - 200,
++        expires_at: now + 120_000,
++        revoked_at: None,
++    };
++    let mut redistribution = SignedLearningTrustDistributionV1 {
++        distribution: LearningTrustDistributionV1 {
++            distribution_id: StableId::new("bootstrap-redistribution").expect("distribution ID"),
++            generation: active.generation(),
++            effective_at: active.effective_at(),
++            trust: definition,
++        },
++        root_id: root.root_id.clone(),
++        issued_at: now - 150,
++        expires_at: now + 60_000,
++        signature: [0; 64],
++    };
++    redistribution.signature = root_key
++        .sign(
++            &redistribution
++                .signing_bytes()
++                .expect("distribution payload"),
++        )
++        .to_bytes();
++    let alternate = activate_learning_trust(&root, redistribution, /*previous*/ None, now)
++        .expect("same existing test root activates the alternate distribution");
++    assert_eq!(alternate.root_digest(), active.root_digest());
++    assert_eq!(
++        alternate.verifier().trust_digest(),
++        active.verifier().trust_digest()
++    );
++    assert_ne!(
++        alternate.distribution_digest(),
++        active.distribution_digest()
++    );
++    let before = setup
++        .learning
++        .with_writer(|writer| writer.witness_frontier())
++        .expect("owner")
++        .expect("witness frontier");
++    setup.bootstrap.evaluation_trust = alternate;
++    let error = bootstrap_agentd_intelligence_v1(&mut setup.config, setup.bootstrap)
++        .expect_err("different activated distribution rejected");
++    assert!(
++        error
++            .to_string()
++            .contains("activated trust distribution mismatch")
++    );
++    assert_empty(&mut setup.config);
++    assert_writer_owned(setup.config.identity());
++    let after = setup
++        .learning
++        .with_writer(|writer| writer.witness_frontier())
++        .expect("owner")
++        .expect("witness frontier");
++    assert_eq!(before, after);
++    assert!(matches!(
++        setup
++            .handle
++            .call(SharedTerminalRuntimeRequestV1::Snapshot)
++            .await,
++        Err(SharedTerminalRuntimeErrorV1::Closed)
++    ));
++    assert_eq!(setup.provider.0.load(Ordering::SeqCst), 0);
++}
+diff --git a/codex-rs/hepta-agentd/src/intelligence_product_tests.rs b/codex-rs/hepta-agentd/src/intelligence_product_tests.rs
+index 2406d2e7..be318a8c 100644
+--- a/codex-rs/hepta-agentd/src/intelligence_product_tests.rs
++++ b/codex-rs/hepta-agentd/src/intelligence_product_tests.rs
+@@ -1099,3 +1099,6 @@ async fn canonical_runner_uses_the_durable_running_generation_and_fence() {
+     assert_eq!(prepared.run_snapshot().fence_digest, fence);
+     assert_eq!(prepared.context_attachment().fence_digest, fence);
+ }
++
++#[path = "intelligence_bootstrap_tests.rs"]
++mod bootstrap_tests;
+diff --git a/codex-rs/hepta-agentd/src/lib.rs b/codex-rs/hepta-agentd/src/lib.rs
+index 5315c43f..69732fc4 100644
+--- a/codex-rs/hepta-agentd/src/lib.rs
++++ b/codex-rs/hepta-agentd/src/lib.rs
+@@ -30,6 +30,7 @@ mod evidence_frontier;
+ mod evidence_host;
+ mod evidence_trust;
+ mod hcsn_pen_model;
++mod intelligence_bootstrap;
+ mod intelligence_ingress;
+ mod intelligence_product;
+ mod intuition_policy;
+@@ -212,6 +213,8 @@ pub use error::AgentdError;
+ pub use evidence_frontier::EvidenceRecoveryFrontierV1;
+ pub use evidence_frontier::evidence_recovery_frontier_signing_bytes;
+ pub use evidence_host::kernel_evidence_claims;
++pub use intelligence_bootstrap::AgentdIntelligenceBootstrapV1;
++pub use intelligence_bootstrap::bootstrap_agentd_intelligence_v1;
+ pub use intelligence_ingress::AgentdIntelligenceInvocationProviderV1;
+ pub use intelligence_ingress::AgentdIntelligenceInvocationV1;
+ pub use intelligence_ingress::AgentdIntuitionProductInvocationV1;
