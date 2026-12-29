@@ -1498,6 +1498,16 @@ fn digest_ndu_evaluation(evaluation: &NduPlanEvaluationV1) -> Digest32 {
     Digest32::of_bytes(&bytes)
 }
 
+#[cfg(feature = "hia-native")]
+#[path = "plan_receipt_digest_native.rs"]
+mod plan_receipt_digest_native;
+
+#[cfg(feature = "hia-native")]
+fn digest_plan_receipt(receipt: &FeasiblePlanReceiptV1) -> Digest32 {
+    plan_receipt_digest_native::digest_plan_receipt(receipt)
+}
+
+#[cfg(not(feature = "hia-native"))]
 fn digest_plan_receipt(receipt: &FeasiblePlanReceiptV1) -> Digest32 {
     let mut bytes = Vec::new();
     bytes.extend_from_slice(b"hepta.control.feasible-plan-receipt.v1");
