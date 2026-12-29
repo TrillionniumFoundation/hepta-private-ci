@@ -1,5 +1,11 @@
 # 七族 Cell 运行契约审计：固定 main、robust 与 RSI 对照
 
+## 本轮集成更新
+
+以下正文保留首次只读审计的固定版本对照，其中 `main` 专指 b46 基线，不代表交付后的最新主线。根任务随后已在阶段 A 之上整合25份 typed/mixed Cell 源文件，并实际完成 **348项测试全部通过、零跳过**及三个直接消费者的全部目标编译。sealed kernel、17个 role 绑定、Temporal/mixed 分区与 CJ03 owner 的集成现在已有本轮执行证据；默认 Sparse 消费者、专用 MEM/PRED 学习、通用更新和真实宿主接线的边界仍分别保留。
+
+完整选择与执行记录见 [typed_integration/CANDIDATE.md](typed_integration/CANDIDATE.md)、[typed_integration/TEST_RESULT.json](typed_integration/TEST_RESULT.json)。正文中“没有新增 patch”“没有运行这些 Rust 测试”是首次审计子任务的历史范围；不得据此忽略后续根任务已经完成的集成，也不得把后续348项推广为 robust 分支全部模块通过。
+
 ## 1. 范围、版本与结论
 
 本报告审计七族 PERC、MEM、PRED、CTRL、VERIFY、ACT、LEARN 到 11 个 role、实际 kernel、状态 owner 和学习接口的连接。精读范围是 `hepta-types/src/cell_role.rs`、`hepta-neuron` 的定义、编码、状态、population、runtime binding、head learning 及相关 Agentd 消费边界；不将路径清单可见等同于全仓逐行语义审阅。
