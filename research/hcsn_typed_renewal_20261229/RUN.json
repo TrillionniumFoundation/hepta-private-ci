@@ -1,0 +1,63 @@
+{
+  "base1": {
+    "status": 0,
+    "out": "6b65832ea406b331f3ba4d51b01a5e04663b7992eb6eb980e854064280b695de",
+    "err": "f53691b6c0824aa85c8102749fe4a3c7082b8c25d3958b738d9a09fc3fb1f030",
+    "tests": 368,
+    "hcsn": [],
+    "lock": "a250bb3b5d587f908826308cf1dc81cfdbb826ec987ca64a0f0755bb685ada0a",
+    "seconds": 27.46097375100362,
+    "cmd": [
+      "cargo",
+      "test",
+      "--locked",
+      "--offline",
+      "-p",
+      "codex-hepta-neuron",
+      "--",
+      "--test-threads=1"
+    ],
+    "inventory": {
+      "Cargo.lock": "a250bb3b5d587f908826308cf1dc81cfdbb826ec987ca64a0f0755bb685ada0a",
+      "hepta-infer-core/src/lib.rs": "b0aa5f0af9f73b7ab4cca27b4dad17be9082fa09ed4ba469407dbd02a314a40b",
+      "hepta-neuron/src/cell_temporal_journal_tests.rs": "b8f5015dcc8023e42849d758d21353fe636c3e2aa3a5d8817a0673d8a39dc197",
+      "hepta-neuron/src/lib.rs": "0377856e0e5917505435d1a1773da07ab544f8339a2dbbc5ccd4e06d4d3d599a",
+      "hepta-types/src/lib.rs": "7f880011d6ec539f07143035758a5cca85d0c61ddc158b9da41b0e642ec3d1f8"
+    }
+  },
+  "patch1": {
+    "status": 0,
+    "out": "b6e927bd9fcda98b6d2a3ddd32d693dec50e0001c9f58757bcaf4dfd133882e6",
+    "err": "d83cd90c1616e29b42d4a66edf81f00036a417aa55cdc3cd822bd2b58f6e48eb",
+    "tests": 373,
+    "hcsn": [
+      "test cell_journal::tests::temporal::event::all_seventeen_role_bindings_commit_cold_replay_and_continue ... ok",
+      "test cell_journal::tests::temporal::event::real_owner_and_repeated_reopen_match_31_events ... ok",
+      "test cell_journal::tests::temporal::event::recorded_journal_cannot_downgrade_to_trace ... ok",
+      "test hcsn_event::tests::state_lineage_clock_and_input_domain_precede_calculation ... ok",
+      "test hcsn_event::tests::table_preserves_the_box_and_complementary_observations ... ok"
+    ],
+    "lock": "a250bb3b5d587f908826308cf1dc81cfdbb826ec987ca64a0f0755bb685ada0a",
+    "seconds": 27.918971883002087,
+    "cmd": [
+      "cargo",
+      "test",
+      "--locked",
+      "--offline",
+      "-p",
+      "codex-hepta-neuron",
+      "--",
+      "--test-threads=1"
+    ],
+    "inventory": {
+      "Cargo.lock": "a250bb3b5d587f908826308cf1dc81cfdbb826ec987ca64a0f0755bb685ada0a",
+      "hepta-infer-core/src/lib.rs": "b0aa5f0af9f73b7ab4cca27b4dad17be9082fa09ed4ba469407dbd02a314a40b",
+      "hepta-neuron/src/cell_hcsn_event_journal_tests.rs": "046c4d68d1533a3579602d5390cf145d09fde5cc2f62255a55fd2125abd2fdc7",
+      "hepta-neuron/src/cell_temporal_journal_tests.rs": "49e37451e097932fc070e5f2c386979520320a7d5002d1fe967fe1b0f4d460b9",
+      "hepta-neuron/src/hcsn_event.rs": "b45a391fec41ade56279e0e3215131cc12fa8f87b25799f62aa5ade5fab585d4",
+      "hepta-neuron/src/hcsn_weights.rs": "e8b0ec7d58234d3fc4f39441b7b53b701f6cbbfdeffac2009507ed7cae0cfc0c",
+      "hepta-neuron/src/lib.rs": "6e76adf3ed19b940633ac770debc3b5736412b2016a6e0473d08cd865621101d",
+      "hepta-types/src/lib.rs": "7f880011d6ec539f07143035758a5cca85d0c61ddc158b9da41b0e642ec3d1f8"
+    }
+  }
+}
