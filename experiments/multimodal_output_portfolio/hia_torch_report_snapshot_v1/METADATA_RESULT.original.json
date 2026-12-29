@@ -1,0 +1,73 @@
+{
+  "complete": true,
+  "first_failure_preserved": true,
+  "new_model_backward": 0,
+  "new_model_forward": 0,
+  "new_native_calls": 0,
+  "qualified_old_numerics_rerun": false,
+  "rows": [
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-I",
+        "-B",
+        "/dev/shm/ndu_r346_report_snapshot_282018_v1/test_report_snapshot.py",
+        "/dev/shm/ndu_r346_report_snapshot_282018_v1/session.before.py"
+      ],
+      "expected_returncode": 1,
+      "label": "before",
+      "result": {
+        "errors": 0,
+        "failures": 2,
+        "model_backward": 0,
+        "model_forward": 0,
+        "native_calls": 0,
+        "passed": false,
+        "schema": "metadata-report-alias-regression.v1",
+        "tests_run": 2,
+        "torch_imported": false
+      },
+      "returncode": 1,
+      "source": "session.before.py",
+      "stderr_bytes": 2156,
+      "stderr_sha256": "6ac2b01d2fed9b1297848b2ebd801f3f38b4a0801f0b34d9419fa1a4e652e647",
+      "stdout_bytes": 196,
+      "stdout_sha256": "65ff32ce7612f4427db6bd735afe671ca1d3329f5b54f0aef6991db233e8064e"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-I",
+        "-B",
+        "/dev/shm/ndu_r346_report_snapshot_282018_v1/test_report_snapshot.py",
+        "/dev/shm/ndu_r346_report_snapshot_282018_v1/session.after.py"
+      ],
+      "expected_returncode": 0,
+      "label": "after",
+      "result": {
+        "errors": 0,
+        "failures": 0,
+        "model_backward": 0,
+        "model_forward": 0,
+        "native_calls": 0,
+        "passed": true,
+        "schema": "metadata-report-alias-regression.v1",
+        "tests_run": 2,
+        "torch_imported": false
+      },
+      "returncode": 0,
+      "source": "session.after.py",
+      "stderr_bytes": 406,
+      "stderr_sha256": "c4399ee4d1954129694ac0af1341383638ba8f9ba431202b1a826af4b6d50389",
+      "stdout_bytes": 195,
+      "stdout_sha256": "97a2a1525c23ee733896307fc6a50cf6a37c267bfb18284f44bfeb1624cafb69"
+    }
+  ],
+  "schema": "ndu.report-snapshot.metadata-actual.v1",
+  "source_blob": "bd50d243175b149b9f49e3935266d2e7c12e9291",
+  "source_pins": {
+    "session.after.py": "b6ebb27539645ff0d0f676604d231aab5542367ced938f4aeabea09862e9a693",
+    "session.before.py": "ac185c0a77e6e942e1d818c476b2ad69da27eea93a3b1fc2412524891cd842a6",
+    "test_report_snapshot.py": "44c7edf5f2037a242681bb8be8652dc355d8b5bf26b2add7c0daf5a832cb2d23"
+  }
+}

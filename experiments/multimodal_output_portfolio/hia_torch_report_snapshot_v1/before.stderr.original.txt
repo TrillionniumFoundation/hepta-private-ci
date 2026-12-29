@@ -1,0 +1,30 @@
+test_handle_wire_metadata_is_detached_without_replacing_binding (__main__.ReportSnapshotTests.test_handle_wire_metadata_is_detached_without_replacing_binding) ... FAIL
+test_nested_calls_pullbacks_and_errors_are_detached (__main__.ReportSnapshotTests.test_nested_calls_pullbacks_and_errors_are_detached) ... FAIL
+
+======================================================================
+FAIL: test_handle_wire_metadata_is_detached_without_replacing_binding (__main__.ReportSnapshotTests.test_handle_wire_metadata_is_detached_without_replacing_binding)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/dev/shm/ndu_r346_report_snapshot_282018_v1/test_report_snapshot.py", line 77, in test_handle_wire_metadata_is_detached_without_replacing_binding
+    self.assertEqual(session._handles, before)
+AssertionError: Lists differ: [{'ki[31 chars]e': [1], 'words': ['changed'], 'version': 9, '[207 chars]id'}] != [{'ki[31 chars]e': [], 'words': ['0000000000000000'], 'versio[223 chars]id'}]
+
+First differing element 0:
+{'kin[30 chars]e': [1], 'words': ['changed'], 'version': 9, '[60 chars]ipt'}
+{'kin[30 chars]e': [], 'words': ['0000000000000000'], 'versio[68 chars]ipt'}
+
+Diff is 778 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_nested_calls_pullbacks_and_errors_are_detached (__main__.ReportSnapshotTests.test_nested_calls_pullbacks_and_errors_are_detached)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/dev/shm/ndu_r346_report_snapshot_282018_v1/test_report_snapshot.py", line 60, in test_nested_calls_pullbacks_and_errors_are_detached
+    self.assertEqual(vars(session), before)
+AssertionError: {'cou[123 chars]': [3, 8]}}, 'late_errors': [{'phase': 'cleanu[557 chars]d'}]} != {'cou[123 chars]': [3]}}, 'late_errors': [{'phase': 'cleanup',[533 chars]d'}]}
+Diff is 1669 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.008s
+
+FAILED (failures=2)
