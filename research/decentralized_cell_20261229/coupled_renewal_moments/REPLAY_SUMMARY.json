@@ -1,0 +1,176 @@
+{
+  "completed": true,
+  "checked": 144,
+  "passed": 144,
+  "grid_cases_checked": 120,
+  "elapsed_seconds": 0.5543078229966341,
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "sympy": "1.14.0",
+    "OPENBLAS_NUM_THREADS": "2",
+    "OMP_NUM_THREADS": "2",
+    "threadpools": [
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "num_threads": 2,
+        "prefix": "libscipy_openblas",
+        "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/numpy.libs/libscipy_openblas64_-fdde5778.so",
+        "version": "0.3.30",
+        "threading_layer": "pthreads",
+        "architecture": "SkylakeX"
+      },
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "num_threads": 2,
+        "prefix": "libscipy_openblas",
+        "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scipy.libs/libscipy_openblas-6cdc3b4a.so",
+        "version": "0.3.30",
+        "threading_layer": "pthreads",
+        "architecture": "SkylakeX"
+      }
+    ]
+  },
+  "result_role": "separately timed replay; original full result lost",
+  "maximum_conservation_error": 9.992007221626409e-16,
+  "maximum_count_mass_error": 1.9984014443252818e-15,
+  "counts_by_kind": {
+    "independent-generator-identities": 1,
+    "metzler-and-conservation": 8,
+    "coupled-cap-tail-ndu": 120,
+    "independent-product-reduction": 10,
+    "correlated-hazard-independent-mean-counterexample": 1,
+    "component-clipping-can-increase-variance": 1,
+    "schedule-order-is-not-interchangeable": 1,
+    "negative-control-freezing-capped-phase-changes-law": 1,
+    "decimal-80-small-time-poisson-phase-reference": 1
+  },
+  "notable_checks": [
+    {
+      "name": "independent-generator-identities",
+      "passed": true,
+      "generic_event_identities": 18,
+      "actual_profile_polynomial_identities": 120,
+      "actual_profile_conservation_columns": 30,
+      "actual_off_diagonal_nonnegative": true,
+      "all_passed": true,
+      "scope": "Generic symbolic event transformations; actual generator on one exact binary-rational coefficient profile"
+    },
+    {
+      "name": "correlated-hazard-independent-mean-counterexample",
+      "passed": true,
+      "exact_rate_per_cell": "9/20",
+      "false_independent_product": "1/4",
+      "actual_mean_derivative": 0.25223633696979014,
+      "expected_mean_derivative": 0.25223633696979014
+    },
+    {
+      "name": "component-clipping-can-increase-variance",
+      "passed": true,
+      "original_payoff": [
+        "3/8",
+        "3/8"
+      ],
+      "capped_payoff": [
+        "1/4",
+        "3/8"
+      ],
+      "original_variance": "0",
+      "capped_variance": "1/256",
+      "not_claimed_to_be_a_fixed_ctmc_time_slice": true
+    },
+    {
+      "name": "negative-control-freezing-capped-phase-changes-law",
+      "passed": true,
+      "cap": 1,
+      "duration": 4.0,
+      "hazards": [
+        [
+          0.2,
+          0.1
+        ],
+        [
+          0.2,
+          0.9
+        ],
+        [
+          0.2,
+          0.1
+        ],
+        [
+          0.2,
+          0.9
+        ]
+      ],
+      "initial": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "correct_moments": {
+        "mean": 0.47339477481943765,
+        "second_moment": 0.2391390612464386,
+        "variance": 0.015036448420092524,
+        "payoff_interval": [
+          0.0,
+          1.0
+        ],
+        "tail_probabilities": [
+          0.5506710358827783,
+          0.9229548707223606
+        ],
+        "tail_bound": 0.3378749454510482,
+        "cap": 1,
+        "mass": 0.9999999999999999
+      },
+      "frozen_moments": {
+        "mean": 0.44381878543021774,
+        "second_moment": 0.21906980056801026,
+        "variance": 0.022094686267256608,
+        "payoff_interval": [
+          0.0,
+          1.0
+        ],
+        "tail_probabilities": [
+          0.5506710358827783,
+          0.8561141188704173
+        ],
+        "tail_bound": 0.3206624085439079,
+        "cap": 1,
+        "mass": 1.0
+      },
+      "probability_l1_distance": 1.1140429108851073,
+      "signed_payoff_difference": 0.029575989389219903,
+      "cap_preserves_phase_jumps_in_actual_reference": true
+    },
+    {
+      "name": "decimal-80-small-time-poisson-phase-reference",
+      "passed": true,
+      "decimal_digits": 80,
+      "poisson_terms": 9,
+      "omitted_probability_bound_per_cell": "5.3822889109350133825231481616038704254856816044560185521578242118623521592881945E-117",
+      "reference": {
+        "mean": "5.4999999999941750000000042374999999971812500000020831597222205162847086679710032E-25",
+        "second_moment": "7.0399999999857305000000180624999999803670208333556593541666388563621207236341620E-37",
+        "variance": "7.0399999999827055000000244699999999723127083333636966666666314854020512858820205E-37"
+      },
+      "relative_errors": {
+        "mean": 7.70454545454849e-25,
+        "second_moment": 2.8409091165718094e-16,
+        "variance": 3.5511363984036103e-16
+      },
+      "relative_tolerance": 1e-10,
+      "naive_one_minus_weighted_pgf": 0.0,
+      "independent_constant_half_hazards": true
+    }
+  ],
+  "ordered_means": {
+    "forward": 0.2643866115433891,
+    "reverse": 0.22408408641042632,
+    "difference": 0.040302525132962785
+  }
+}
