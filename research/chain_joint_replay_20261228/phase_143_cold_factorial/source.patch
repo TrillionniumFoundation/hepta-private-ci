@@ -1,0 +1,283 @@
+diff --git a/trillionnium/crates/trnm-data-availability/src/cell/erasure/retained_plan.rs b/trillionnium/crates/trnm-data-availability/src/cell/erasure/retained_plan.rs
+index cb519f67585073e79f9c862530ad4d96e9e4afc1..7893475f126e08a4b2818669987843a2b990f0ce 100644
+--- a/trillionnium/crates/trnm-data-availability/src/cell/erasure/retained_plan.rs
++++ b/trillionnium/crates/trnm-data-availability/src/cell/erasure/retained_plan.rs
+@@ -368,7 +368,7 @@
+             if OBSERVE || RESUME {
+                 catalog.verify_version(root.operation, deadline)?;
+             } else {
+-                catalog.populate_cache(root.operation, cache, deadline)?;
++                catalog.populate_retained::<true>(root.operation, cache, deadline)?;
+             }
+         }
+         if RESUME {
+diff --git a/trillionnium/crates/trnm-data-availability/src/cell/retention.rs b/trillionnium/crates/trnm-data-availability/src/cell/retention.rs
+index 3b3646771524e00cbae2a4205a062cb25034b8c1..9dfb44f779a7c83a87dcaa67539b806a0ab0d7da 100644
+--- a/trillionnium/crates/trnm-data-availability/src/cell/retention.rs
++++ b/trillionnium/crates/trnm-data-availability/src/cell/retention.rs
+@@ -953,17 +953,29 @@
+         cache: &CellStoreV1,
+         deadline: Instant,
+     ) -> CellResultV1<CellRetentionReadbackV1> {
++        self.populate_retained::<false>(operation, cache, deadline)
++    }
++
++    pub(super) fn populate_retained<const PLAN: bool>(
++        &mut self,
++        operation: CellDigestV1,
++        cache: &CellStoreV1,
++        deadline: Instant,
++    ) -> CellResultV1<CellRetentionReadbackV1> {
+         let row = self.required_row(operation)?;
+         require(row.status == 1, "retention unavailable")?;
+         self.verify_payload(&row, deadline)?;
+         self.arena.seek(SeekFrom::Start(row.offset))?;
+-        // required_row validates chunk_bytes and every actual chunk length.
+-        // Bound buffered payloads by the existing maximum chunk size, and each
+-        // transaction by the store's existing member limit before the writer.
+-        // Cache batches committed before a later error are not rolled back.
+-        let batch_len = MAX_CHUNK_COMMIT_BATCH
+-            .min((MAX_CHUNK_BYTES / row.contract.manifest.chunk_bytes()) as usize);
++        // Full small sources can share one writer only during cold CRP1
++        // preparation. Preserve ordinary eight-member boundaries near quota,
++        // for larger sources and for every other owner.
+         let manifest = &row.contract.manifest;
++        let compact = PLAN && cache.fits_plan_source(manifest, deadline)?;
++        let batch_len = if compact {
++            manifest.chunks().len()
++        } else {
++            MAX_CHUNK_COMMIT_BATCH.min((MAX_CHUNK_BYTES / manifest.chunk_bytes()) as usize)
++        };
+         for (index, chunks) in manifest.chunks().chunks(batch_len).enumerate() {
+             let mut payloads = Vec::with_capacity(chunks.len());
+             for chunk in chunks {
+@@ -977,7 +989,9 @@
+                 .zip(&payloads)
+                 .map(|(chunk, bytes)| (chunk, bytes.as_slice()))
+                 .collect();
+-            if index == 0 {
++            if compact {
++                cache.put_plan_source(manifest, &batch, deadline)?;
++            } else if index == 0 {
+                 // There is no useful manifest-only cache prefix on failure.
+                 // Retention state and all later batch boundaries stay intact.
+                 cache.put_retained_prefix_with_deadline(manifest, &batch, deadline)?;
+diff --git a/trillionnium/crates/trnm-data-availability/src/cell/retention/tests.rs b/trillionnium/crates/trnm-data-availability/src/cell/retention/tests.rs
+index 298998d67ae0d7f51b9d03c3da52f2fd9e342238..8d231a253f3854c3c3b6f018c5ed6433a8e98764 100644
+--- a/trillionnium/crates/trnm-data-availability/src/cell/retention/tests.rs
++++ b/trillionnium/crates/trnm-data-availability/src/cell/retention/tests.rs
+@@ -2301,3 +2301,74 @@
+         );
+     }
+ }
++
++#[test]
++fn compact_plan_source_preserves_original_prefix_when_short_on_rows_or_bytes() {
++    let dir = tempfile::tempdir().unwrap();
++    let (source, manifest, bytes) = material(dir.path(), 10 * 16_384);
++    let mut retention =
++        CellRetentionStoreV1::create(&dir.path().join("arena"), config(1, 262_144)).unwrap();
++    retention.reserve(contract(1, &manifest)).unwrap();
++    let ack = retention.acknowledge([1; 32], &source, deadline()).unwrap();
++    for entry in 0..2 {
++        let mut cfg = cache_config();
++        if entry == 0 {
++            cfg.max_chunk_rows = 9;
++        } else {
++            cfg.max_logical_bytes = manifest.encode().len() as u64 + 32 + 10 * (16_384 + 32) - 1;
++        }
++        let path = dir.path().join(format!("limited-{entry}.db"));
++        let cache = CellStoreV1::open(&path, cfg).unwrap();
++        assert!(!cache.fits_plan_source(&manifest, deadline()).unwrap());
++        assert!(matches!(
++            retention.populate_retained::<true>([1; 32], &cache, deadline()),
++            Err(CellErrorV1::CacheQuotaExceeded)
++        ));
++        drop(cache);
++        let reader = CellStoreV1::open_read_only(&path).unwrap();
++        let seen = reader.cache_usage().unwrap();
++        assert_eq!((seen.chunk_rows, seen.manifest_rows), (8, 1));
++        for (index, (key, value)) in manifest
++            .chunks()
++            .iter()
++            .zip(bytes.chunks(16_384))
++            .enumerate()
++        {
++            assert_eq!(
++                reader.chunk(key.sha256).unwrap().as_deref(),
++                (index < 8).then_some(value)
++            );
++        }
++        assert_eq!(retention.verify([1; 32], deadline()).unwrap(), ack);
++    }
++}
++
++#[test]
++fn compact_plan_source_cold_bytes_match_across_admission_edges() {
++    for count in [8_usize, 9, 128, 129] {
++        let dir = tempfile::tempdir().unwrap();
++        let (source, manifest, bytes) = material(dir.path(), count * 16_384);
++        let mut retention =
++            CellRetentionStoreV1::create(&dir.path().join("arena"), config(1, 4 << 20)).unwrap();
++        retention.reserve(contract(1, &manifest)).unwrap();
++        let ack = retention.acknowledge([1; 32], &source, deadline()).unwrap();
++        drop(source);
++        let path = dir.path().join("empty.db");
++        let cache = CellStoreV1::open(&path, cache_config()).unwrap();
++        assert_eq!(
++            cache.fits_plan_source(&manifest, deadline()).unwrap(),
++            matches!(count, 9 | 128)
++        );
++        assert!(cache.fits_plan_source(&manifest, Instant::now()).is_err());
++        let actual = retention
++            .populate_retained::<true>([1; 32], &cache, deadline())
++            .unwrap();
++        assert_eq!(actual, ack);
++        drop(cache);
++        let reader = CellStoreV1::open_read_only(&path).unwrap();
++        reader.verify_complete(&manifest).unwrap();
++        for (key, payload) in manifest.chunks().iter().zip(bytes.chunks(16_384)) {
++            assert_eq!(reader.chunk(key.sha256).unwrap().as_deref(), Some(payload));
++        }
++    }
++}
+diff --git a/trillionnium/crates/trnm-data-availability/src/cell/store.rs b/trillionnium/crates/trnm-data-availability/src/cell/store.rs
+index 0d62e07cb78ebab37447c7c26f6ddca97cf4c358..bfc8b56813acf5091842d02f2482f8836895c674 100644
+--- a/trillionnium/crates/trnm-data-availability/src/cell/store.rs
++++ b/trillionnium/crates/trnm-data-availability/src/cell/store.rs
+@@ -308,8 +308,80 @@
+             !chunks.is_empty() && chunks.len() <= MAX_CHUNK_COMMIT_BATCH,
+             "chunk commit batch bound",
+         )?;
++        self.commit_received_chunks(chunks, prefix, deadline)
++    }
++
++    // Only the retained-plan owner may opt into this scheduling hint.
++    // The writer's existing pager limit and quota triggers decide admission.
++    pub(super) fn fits_plan_source(
++        &self,
++        manifest: &CellManifestV1,
++        deadline: Instant,
++    ) -> CellResultV1<bool> {
++        check_data_deadline(Some(deadline))?;
++        let n = manifest.chunks().len();
++        if !(MAX_CHUNK_COMMIT_BATCH + 1..=128).contains(&n)
++            || manifest.size() > 2 << 20
++            || self.config.max_database_bytes < 8 << 20
++        {
++            return Ok(false);
++        }
++        let need = manifest.size() + manifest.encode().len() as u64 + 32 * (1 + n as u64);
++        let fits = self.connection.query_row(
++            "SELECT max_chunks - chunk_rows >= ?1 AND max_manifests > manifest_rows
++                AND max_bytes - used_bytes >= ?2 FROM cell_cache_quota_v4 WHERE singleton = 1",
++            params![n as u64, need],
++            |row| row.get(0),
++        )?;
++        check_data_deadline(Some(deadline))?;
++        Ok(fits)
++    }
++
++    // One complete, verified original of at most 2 MiB. No external reads
++    // occur in the transaction. Never retry a failed commit inside this call.
++    pub(super) fn put_plan_source(
++        &self,
++        manifest: &CellManifestV1,
++        chunks: &[(&CellChunkV1, &[u8])],
++        deadline: Instant,
++    ) -> CellResultV1<()> {
++        check_data_deadline(Some(deadline))?;
++        require(
++            (MAX_CHUNK_COMMIT_BATCH + 1..=128).contains(&chunks.len())
++                && chunks.len() == manifest.chunks().len()
++                && manifest.size() <= 2 << 20,
++            "complete retained plan source bounds",
++        )?;
++        let mut digest = Sha256::new();
++        let mut total = 0_u64;
++        for ((member, bytes), expected) in chunks.iter().zip(manifest.chunks()) {
++            check_data_deadline(Some(deadline))?;
++            require(
++                *member == expected && bytes.len() == expected.size as usize,
++                "complete retained plan source member",
++            )?;
++            total += bytes.len() as u64;
++            require(
++                total <= manifest.size(),
++                "complete retained plan source length",
++            )?;
++            digest.update(bytes);
++        }
++        require(
++            total == manifest.size()
++                && CellDigestV1::from(digest.finalize()) == manifest.payload_sha256(),
++            "complete retained plan source digest",
++        )?;
++        self.commit_received_chunks(chunks, Some(manifest), Some(deadline))
++    }
++
++    fn commit_received_chunks(
++        &self,
++        chunks: &[(&CellChunkV1, &[u8])],
++        prefix: Option<&CellManifestV1>,
++        deadline: Option<Instant>,
++    ) -> CellResultV1<()> {
+         // Reject a malformed member before changing even the first cache row.
+-        // Per-chunk lengths also bound this batch by 8 * MAX_CHUNK_BYTES.
+         for (expected, bytes) in chunks {
+             verify_chunk_with_deadline(expected, bytes, deadline)?;
+         }
+@@ -324,8 +396,7 @@
+                 ordered.eq(decoded.chunks().iter().take(chunks.len())),
+                 "retained manifest chunk prefix",
+             )?;
+-            // Each verified member is at most 4 MiB and the count is at most
+-            // eight. Include the manifest wire in the original byte ceiling.
++            // Both paths count the manifest against the original byte ceiling.
+             let payload: usize = chunks.iter().map(|(_, bytes)| bytes.len()).sum();
+             require(
+                 wire.len() + payload <= MAX_CHUNK_COMMIT_BATCH * MAX_CHUNK_BYTES as usize,
+@@ -353,6 +424,7 @@
+                  ON CONFLICT(hash) DO UPDATE SET bytes = excluded.bytes",
+                 )?;
+                 for (expected, bytes) in chunks {
++                    check_data_deadline(deadline)?;
+                     require(
+                         statement.execute(params![expected.sha256.as_slice(), bytes])? == 1,
+                         "cache chunk write",
+diff --git a/trillionnium/crates/trnm-data-availability/src/cell/version_retention/owner.rs b/trillionnium/crates/trnm-data-availability/src/cell/version_retention/owner.rs
+index 785ef4b82e9ab5c886d2869f9ec1b4ca5ad3d034..05254c90bb5232be7394dca30fa7dea5898b1024 100644
+--- a/trillionnium/crates/trnm-data-availability/src/cell/version_retention/owner.rs
++++ b/trillionnium/crates/trnm-data-availability/src/cell/version_retention/owner.rs
+@@ -411,6 +411,15 @@
+         cache: &CellStoreV1,
+         deadline: Instant,
+     ) -> CellResultV1<CellVersionRetentionReadbackV3> {
++        self.populate_retained::<false>(operation, cache, deadline)
++    }
++
++    pub(in crate::cell) fn populate_retained<const PLAN: bool>(
++        &mut self,
++        operation: CellDigestV1,
++        cache: &CellStoreV1,
++        deadline: Instant,
++    ) -> CellResultV1<CellVersionRetentionReadbackV3> {
+         self.check(deadline)?;
+         let row = required_row(&self.catalog, &self.config, operation)?;
+         require(row.status == 1, "version retention release unavailable")?;
+@@ -421,10 +430,11 @@
+                 self.retention.contract(object.operation)? == *object,
+                 "version retention physical contract changed",
+             )?;
+-            objects.push(
+-                self.retention
+-                    .populate_cache(object.operation, cache, deadline)?,
+-            );
++            objects.push(self.retention.populate_retained::<PLAN>(
++                object.operation,
++                cache,
++                deadline,
++            )?);
+         }
+         let result = self.readback(&row, self.observed.get(), objects)?;
+         check_deadline(deadline)?;

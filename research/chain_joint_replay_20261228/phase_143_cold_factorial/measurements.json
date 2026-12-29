@@ -1,0 +1,166 @@
+{
+  "binary_by_case": {
+    "A": "133a31faac7c00dc1e38f1e1d1acf038edece505dc46093cce1c7bc8ccb5ac48",
+    "B": "1896019cc368a19f1eb53477c26b63ec9146f9faaa15f15ca252df0e9e7d8881",
+    "C": "2c0b20ab316ecbac91aa0cac9bb6cb3d9b47fb8b04d900d0ba4223158d4f0d3c",
+    "D": "933eba32ea6852c2d4f45e1cbe9e8c9c0ed21460ff785ad6bc7f825172eebba4"
+  },
+  "calls": [
+    {
+      "elapsed_ns": 513802535,
+      "index": 0,
+      "reader": "A",
+      "runner_span_ns": 1176416885,
+      "writer": "A"
+    },
+    {
+      "elapsed_ns": 562969579,
+      "index": 1,
+      "reader": "A",
+      "runner_span_ns": 1178139903,
+      "writer": "B"
+    },
+    {
+      "elapsed_ns": 351226461,
+      "index": 2,
+      "reader": "A",
+      "runner_span_ns": 1073629858,
+      "writer": "D"
+    },
+    {
+      "elapsed_ns": 331556021,
+      "index": 3,
+      "reader": "A",
+      "runner_span_ns": 923986256,
+      "writer": "C"
+    },
+    {
+      "elapsed_ns": 533676948,
+      "index": 4,
+      "reader": "B",
+      "runner_span_ns": 1173077732,
+      "writer": "B"
+    },
+    {
+      "elapsed_ns": 406977887,
+      "index": 5,
+      "reader": "B",
+      "runner_span_ns": 1025522250,
+      "writer": "C"
+    },
+    {
+      "elapsed_ns": 631073048,
+      "index": 6,
+      "reader": "B",
+      "runner_span_ns": 1376917008,
+      "writer": "A"
+    },
+    {
+      "elapsed_ns": 357026114,
+      "index": 7,
+      "reader": "B",
+      "runner_span_ns": 976961623,
+      "writer": "D"
+    },
+    {
+      "elapsed_ns": 351624697,
+      "index": 8,
+      "reader": "C",
+      "runner_span_ns": 972025970,
+      "writer": "C"
+    },
+    {
+      "elapsed_ns": 339211920,
+      "index": 9,
+      "reader": "C",
+      "runner_span_ns": 975624199,
+      "writer": "D"
+    },
+    {
+      "elapsed_ns": 485851859,
+      "index": 10,
+      "reader": "C",
+      "runner_span_ns": 1123483571,
+      "writer": "B"
+    },
+    {
+      "elapsed_ns": 485799971,
+      "index": 11,
+      "reader": "C",
+      "runner_span_ns": 1124037329,
+      "writer": "A"
+    },
+    {
+      "elapsed_ns": 320349033,
+      "index": 12,
+      "reader": "D",
+      "runner_span_ns": 923671179,
+      "writer": "D"
+    },
+    {
+      "elapsed_ns": 480457516,
+      "index": 13,
+      "reader": "D",
+      "runner_span_ns": 1075289140,
+      "writer": "A"
+    },
+    {
+      "elapsed_ns": 290446239,
+      "index": 14,
+      "reader": "D",
+      "runner_span_ns": 822493467,
+      "writer": "C"
+    },
+    {
+      "elapsed_ns": 532649215,
+      "index": 15,
+      "reader": "D",
+      "runner_span_ns": 1174940355,
+      "writer": "B"
+    }
+  ],
+  "fixture_identity": "6a7344dcdcaa7292da5751f26eac5b7ede4df695673421f77703952a62d480c0",
+  "initial_cold_calls": 16,
+  "mount": "ext4",
+  "nominal_deadline_ns": 10000000000,
+  "order": [
+    "ABDC",
+    "BCAD",
+    "CDBA",
+    "DACB"
+  ],
+  "pack_sha256": "cdfc0b61be733a7c436857fc0b4a88de4aca3c47560110679a387f5362d49069",
+  "raw_sha256": "1b7b758e42be61a7d839c1380ec050dc4fc2033a3fdbd4f577a9db6c9f8a7790",
+  "readback_pairs": [
+    "AA",
+    "BA",
+    "DA",
+    "CA",
+    "BB",
+    "CB",
+    "AB",
+    "DB",
+    "CC",
+    "DC",
+    "BC",
+    "AC",
+    "DD",
+    "AD",
+    "CD",
+    "BD"
+  ],
+  "roles": {
+    "A": "case-floor",
+    "B": "case-source_only",
+    "C": "case-groups",
+    "D": "case-joint"
+  },
+  "successful_readbacks": 16,
+  "tree_by_case": {
+    "A": "4da0381bd957badcffaac57f64cfb4c8eacddab9",
+    "B": "847de031ed7ddd885fb0158266caf88c62a15391",
+    "C": "0c1054f1c8535ca5935824f56264f2a211ec92ac",
+    "D": "a2cdb87027e8783c15747e86c45e8f3ade385b9a"
+  },
+  "valid_new_processes": 32
+}

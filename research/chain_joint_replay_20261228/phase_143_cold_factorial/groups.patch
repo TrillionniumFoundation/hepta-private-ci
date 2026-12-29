@@ -1,0 +1,157 @@
+diff --git a/trillionnium/crates/trnm-data-availability/src/cell/cache_manifest_chunk_batch_tests.rs b/trillionnium/crates/trnm-data-availability/src/cell/cache_manifest_chunk_batch_tests.rs
+index 8c0d2188ba9faf13bc315e41444c878fece9c4e7..9e0b7316a254ffb4698dcadd35a06fccc58d4897 100644
+--- a/trillionnium/crates/trnm-data-availability/src/cell/cache_manifest_chunk_batch_tests.rs
++++ b/trillionnium/crates/trnm-data-availability/src/cell/cache_manifest_chunk_batch_tests.rs
+@@ -784,3 +784,53 @@
+     assert_present(&reader, &words);
+     assert_limits(&path, finite);
+ }
++
++#[test]
++fn cold_codewords_preserve_all_rows_at_boundary_and_reopen_after_refusal() {
++    assert_eq!(MAX_COLD_CELLS, 192);
++    let dir = tempfile::tempdir().unwrap();
++    let inputs: Vec<_> = (1..=198).map(|v| material(v, 1024)).collect();
++    let cells = references(&inputs);
++    let batch = &cells[..MAX_COLD_CELLS];
++    let expected = usage(&inputs[..MAX_COLD_CELLS]);
++    let bytes: usize = batch.iter().map(|(_, h, b)| h.len() + b.len()).sum();
++    for rows in [191, 192] {
++        let file = dir.path().join(format!("window-{rows}.db"));
++        let cfg = CellCacheConfigV4 {
++            max_chunk_rows: rows,
++            max_manifest_rows: 192,
++            max_logical_bytes: expected.logical_bytes,
++            ..config()
++        };
++        let cache = CellStoreV1::open(&file, cfg).unwrap();
++        let empty = cache.cache_usage().unwrap();
++        assert_eq!(
++            cache
++                .has_codeword_headroom(batch.len(), bytes, deadline())
++                .unwrap(),
++            rows == 192
++        );
++        assert!(cache.put_cold_codewords(&cells, deadline()).is_err());
++        assert!(cache.put_cold_codewords(&batch[..191], deadline()).is_err());
++        assert!(cache.put_cold_codewords(batch, Instant::now()).is_err());
++        assert_eq!(cache.cache_usage().unwrap(), empty);
++        if rows == 192 {
++            cache.put_cold_codewords(batch, deadline()).unwrap();
++            cache.put_cold_codewords(batch, deadline()).unwrap();
++        } else {
++            assert!(matches!(
++                cache.put_cold_codewords(batch, deadline()),
++                Err(CellErrorV1::CacheQuotaExceeded)
++            ));
++        }
++        drop(cache);
++        let reader = CellStoreV1::open_read_only(&file).unwrap();
++        if rows == 192 {
++            assert_eq!(reader.cache_usage().unwrap(), expected);
++            assert_present(&reader, &inputs[..192]);
++        } else {
++            assert_eq!(reader.cache_usage().unwrap(), empty);
++        }
++        assert_limits(&file, cfg);
++    }
++}
+diff --git a/trillionnium/crates/trnm-data-availability/src/cell/erasure/provider.rs b/trillionnium/crates/trnm-data-availability/src/cell/erasure/provider.rs
+index e6d203adbfcae671622d6ba82215db3391bbce81..0fecac2d01f153eb5fe09f267b9c9809987263f2 100644
+--- a/trillionnium/crates/trnm-data-availability/src/cell/erasure/provider.rs
++++ b/trillionnium/crates/trnm-data-availability/src/cell/erasure/provider.rs
+@@ -27,7 +27,7 @@
+     CellStoreV1,
+ };
+ 
+-use crate::cell::store::{MAX_CODEWORD_BYTES, MAX_CODEWORD_CELLS};
++use crate::cell::store::{MAX_CODEWORD_BYTES, MAX_CODEWORD_CELLS, MAX_COLD_CELLS};
+ 
+ mod admission;
+ mod contract;
+@@ -792,16 +792,25 @@
+             .iter()
+             .map(|(key, header, data)| (*key, header.as_slice(), data.as_slice()))
+             .collect();
+-        // If the entire window may not fit, retain per-word progress as on
+-        // the original path. No retry after a failed or uncertain commit.
+-        if cells.len() > CELL_RS46_TOTAL_SHARDS_V1
++        // Use larger cold windows only when all of the staged rows
++        // fit the logical headroom estimate. Never retry a failed commit.
++        if cells.len() > MAX_CODEWORD_CELLS
+             && cache.has_codeword_headroom(cells.len(), self.bytes, deadline)?
+         {
+-            cache.put_small_codewords(&cells, deadline)?;
++            cache.put_cold_codewords(&cells, deadline)?;
+         } else {
+-            for word in cells.chunks_exact(CELL_RS46_TOTAL_SHARDS_V1) {
+-                cache.put_single_chunk_manifests_with_deadline(word, deadline)?;
+-                check(deadline)?;
++            for batch in cells.chunks(MAX_CODEWORD_CELLS) {
++                let bytes = batch.iter().map(|(_, h, b)| h.len() + b.len()).sum();
++                if batch.len() > CELL_RS46_TOTAL_SHARDS_V1
++                    && cache.has_codeword_headroom(batch.len(), bytes, deadline)?
++                {
++                    cache.put_small_codewords(batch, deadline)?;
++                } else {
++                    for word in batch.chunks_exact(CELL_RS46_TOTAL_SHARDS_V1) {
++                        cache.put_single_chunk_manifests_with_deadline(word, deadline)?;
++                        check(deadline)?;
++                    }
++                }
+             }
+         }
+         self.entries.clear();
+@@ -850,7 +859,7 @@
+                 .map(|((id, header), body)| (id, header, body)),
+         );
+         self.bytes += bytes;
+-        if self.entries.len() == MAX_CODEWORD_CELLS {
++        if self.entries.len() == MAX_COLD_CELLS {
+             self.flush(cache, deadline)?;
+         }
+         check(deadline)
+diff --git a/trillionnium/crates/trnm-data-availability/src/cell/store.rs b/trillionnium/crates/trnm-data-availability/src/cell/store.rs
+index 0d62e07cb78ebab37447c7c26f6ddca97cf4c358..b76e9565cd722d47ae06c95aaa7d546911bf93d7 100644
+--- a/trillionnium/crates/trnm-data-availability/src/cell/store.rs
++++ b/trillionnium/crates/trnm-data-availability/src/cell/store.rs
+@@ -19,6 +19,9 @@
+ // existing one-word path.
+ use super::erasure::CELL_RS46_TOTAL_SHARDS_V1;
+ pub(super) const MAX_CODEWORD_CELLS: usize = 8 * CELL_RS46_TOTAL_SHARDS_V1;
++// The larger cold-only window shares the one MiB header + payload
++// limit. Retain the original eight-word subwindows as the fallback.
++pub(super) const MAX_COLD_CELLS: usize = 4 * MAX_CODEWORD_CELLS;
+ pub(super) const MAX_CODEWORD_BYTES: usize = 1 << 20;
+ 
+ static OUTPUT_SEQUENCE: AtomicU64 = AtomicU64::new(0);
+@@ -565,7 +568,7 @@
+     ) -> CellResultV1<bool> {
+         check_data_deadline(Some(deadline))?;
+         require(
+-            rows <= MAX_CODEWORD_CELLS && bytes <= MAX_CODEWORD_BYTES,
++            rows <= MAX_COLD_CELLS && bytes <= MAX_CODEWORD_BYTES,
+             "codeword headroom bounds",
+         )?;
+         let fits = self.connection.query_row(
+@@ -586,9 +589,19 @@
+         deadline: Instant,
+     ) -> CellResultV1<()> {
+         check_data_deadline(Some(deadline))?;
++        require(cells.len() <= MAX_CODEWORD_CELLS, "codeword window groups")?;
++        self.put_cold_codewords(cells, deadline)
++    }
++
++    pub(super) fn put_cold_codewords(
++        &self,
++        cells: &[(CellDigestV1, &[u8], &[u8])],
++        deadline: Instant,
++    ) -> CellResultV1<()> {
++        check_data_deadline(Some(deadline))?;
+         require(
+             !cells.is_empty()
+-                && cells.len() <= MAX_CODEWORD_CELLS
++                && cells.len() <= MAX_COLD_CELLS
+                 && cells.len().is_multiple_of(CELL_RS46_TOTAL_SHARDS_V1),
+             "codeword window groups",
+         )?;
