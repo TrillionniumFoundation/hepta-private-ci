@@ -1,0 +1,249 @@
+hia-asm.v1 hepta.hia.program.v9 hcsn_q29_stream
+fn mul29(x:i64,y:i64) -> (i64) effects(trap) entry(entry)
+block entry(x:i64,y:i64)
+  half:i64 = const() {"value":268435456}
+  shift:i64 = const() {"value":29}
+  p:i64 = int.mul.checked(x,y)
+  r:i64 = int.add.checked(p,half)
+  z:i64 = int.shr.checked(r,shift)
+  ret(z)
+end
+fn phi29(t:i64) -> (i64) effects(trap) entry(entry)
+block entry(t:i64)
+  c11:i64 = const() {"value":13}
+  c10:i64 = const() {"value":148}
+  c9:i64 = const() {"value":1479}
+  c8:i64 = const() {"value":13315}
+  c7:i64 = const() {"value":106522}
+  c6:i64 = const() {"value":745654}
+  c5:i64 = const() {"value":4473924}
+  c4:i64 = const() {"value":22369621}
+  c3:i64 = const() {"value":89478485}
+  c2:i64 = const() {"value":268435456}
+  c1:i64 = const() {"value":536870912}
+  m11:i64 = call(t,c11) {"function":"mul29"}
+  a10:i64 = int.sub.checked(c10,m11)
+  m10:i64 = call(t,a10) {"function":"mul29"}
+  a9:i64 = int.sub.checked(c9,m10)
+  m9:i64 = call(t,a9) {"function":"mul29"}
+  a8:i64 = int.sub.checked(c8,m9)
+  m8:i64 = call(t,a8) {"function":"mul29"}
+  a7:i64 = int.sub.checked(c7,m8)
+  m7:i64 = call(t,a7) {"function":"mul29"}
+  a6:i64 = int.sub.checked(c6,m7)
+  m6:i64 = call(t,a6) {"function":"mul29"}
+  a5:i64 = int.sub.checked(c5,m6)
+  m5:i64 = call(t,a5) {"function":"mul29"}
+  a4:i64 = int.sub.checked(c4,m5)
+  m4:i64 = call(t,a4) {"function":"mul29"}
+  a3:i64 = int.sub.checked(c3,m4)
+  m3:i64 = call(t,a3) {"function":"mul29"}
+  a2:i64 = int.sub.checked(c2,m3)
+  m2:i64 = call(t,a2) {"function":"mul29"}
+  a1:i64 = int.sub.checked(c1,m2)
+  ret(a1)
+end
+fn expneg29(x:i64) -> (i64) effects(trap) entry(entry)
+block entry(x:i64)
+  one:i64 = const() {"value":536870912}
+  bias:i64 = const() {"value":16}
+  four:i64 = const() {"value":5}
+  adjusted:i64 = int.add.checked(x,bias)
+  t:i64 = int.shr.checked(adjusted,four)
+  p:i64 = call(t) {"function":"phi29"}
+  term:i64 = call(t,p) {"function":"mul29"}
+  e1:i64 = int.sub.checked(one,term)
+  e2:i64 = call(e1,e1) {"function":"mul29"}
+  e4:i64 = call(e2,e2) {"function":"mul29"}
+  e8:i64 = call(e4,e4) {"function":"mul29"}
+  e16:i64 = call(e8,e8) {"function":"mul29"}
+  e32:i64 = call(e16,e16) {"function":"mul29"}
+  ret(e32)
+end
+fn sigmoid29(x:i64) -> (i64) effects(trap) entry(entry)
+block entry(x:i64)
+  one:i64 = const() {"value":536870912}
+  sq:i64 = const() {"value":288230376151711744}
+  zero:i64 = const() {"value":0}
+  pos:bool = compare.ge(x,zero)
+  inverse:i64 = int.neg.checked(x)
+  magnitude:i64 = select(pos,x,inverse)
+  ez:i64 = call(magnitude) {"function":"expneg29"}
+  den:i64 = int.add.checked(one,ez)
+  high:i64 = int.div.checked(sq,den)
+  low:i64 = int.sub.checked(one,high)
+  answer:i64 = select(pos,high,low)
+  ret(answer)
+end
+fn phi19(t:i64) -> (i64) effects(trap) entry(entry)
+block entry(t:i64)
+  one:i64 = const() {"value":536870912}
+  twenty:i64 = const() {"value":20}
+  jump evaluate(t,twenty,one)
+block evaluate(x:i64,n:i64,val:i64)
+  scale:i64 = const() {"value":536870912}
+  unit:i64 = const() {"value":1}
+  next:i64 = int.sub.checked(n,unit)
+  done:bool = compare.eq(next,unit)
+  vx:i64 = call(val,x) {"function":"mul29"}
+  adjust:i64 = int.div.checked(vx,n)
+  v:i64 = int.sub.checked(scale,adjust)
+  branch done finish(v) evaluate(x,next,v)
+block finish(a:i64)
+  ret(a)
+end
+fn q29_stream(data:readbuf,state:mutbuf,output:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(data:readbuf,state:mutbuf,output:mutbuf)
+  start:usize = const() {"value":0}
+  jump check(data,state,output,start,start,start)
+block check(src:readbuf,carry:mutbuf,dst:mutbuf,i:usize,j:usize,k:usize)
+  extent:usize = buffer.len(src)
+  done:bool = compare.eq(i,extent)
+  branch done finish() step(src,carry,dst,i,j,k)
+block step(input:readbuf,live:mutbuf,sink:mutbuf,pos:usize,location:usize,out:usize)
+  stride:usize = const() {"value":8}
+  begin:usize = const() {"value":0}
+  driveraw:u64 = buffer.load.u64.le(input,pos)
+  drive:i64 = int.cast(driveraw) {"mode":"wrap"}
+  ii0:usize = int.add.checked(pos,stride)
+  clockraw:u64 = buffer.load.u64.le(input,ii0)
+  clock:i64 = int.cast(clockraw) {"mode":"wrap"}
+  ii1:usize = int.add.checked(ii0,stride)
+  gateraw:u64 = buffer.load.u64.le(input,ii1)
+  gate:i64 = int.cast(gateraw) {"mode":"wrap"}
+  ii2:usize = int.add.checked(ii1,stride)
+  beforebraw:u64 = buffer.load.u64.le(live,location)
+  beforeb:i64 = int.cast(beforebraw) {"mode":"wrap"}
+  jj0:usize = int.add.checked(location,stride)
+  beforearaw:u64 = buffer.load.u64.le(live,jj0)
+  beforea:i64 = int.cast(beforearaw) {"mode":"wrap"}
+  jj1:usize = int.add.checked(jj0,stride)
+  zero:i64 = const() {"value":0}
+  one:i64 = const() {"value":536870912}
+  two:i64 = const() {"value":1073741824}
+  three:i64 = const() {"value":1610612736}
+  half:i64 = const() {"value":268435456}
+  three_quarters:i64 = const() {"value":402653184}
+  five_eighths:i64 = const() {"value":335544320}
+  three_eighths:i64 = const() {"value":201326592}
+  three_sixteenths:i64 = const() {"value":100663296}
+  wall:i64 = const() {"value":442918502}
+  min_dt:i64 = const() {"value":26843546}
+  span:i64 = const() {"value":510027366}
+  ar:i64 = const() {"value":101775448}
+  ur:i64 = const() {"value":141969637}
+  wr:i64 = const() {"value":92588893}
+  k3:i64 = const() {"value":3}
+  k4:i64 = const() {"value":4}
+  k9:i64 = const() {"value":9}
+  k5:i64 = const() {"value":5}
+  half_square:i64 = const() {"value":144115188075855872}
+  distance:i64 = int.sub.checked(wall,drive)
+  left:bool = compare.ge(distance,zero)
+  reverse:i64 = int.neg.checked(distance)
+  magnitude:i64 = select(left,distance,reverse)
+  y:i64 = select(left,distance,zero)
+  decay:i64 = call(magnitude) {"function":"expneg29"}
+  decay2:i64 = call(decay,decay) {"function":"mul29"}
+  z:i64 = select(left,decay,one)
+  z2:i64 = select(left,decay2,one)
+  z3:i64 = call(z2,z) {"function":"mul29"}
+  z4:i64 = call(z2,z2) {"function":"mul29"}
+  gap:i64 = int.sub.checked(one,z)
+  gap2:i64 = call(gap,gap) {"function":"mul29"}
+  two_z:i64 = int.add.checked(z,z)
+  az:i64 = int.add.checked(two,z)
+  uz0:i64 = int.add.checked(three,two_z)
+  uz:i64 = int.add.checked(uz0,z2)
+  aa:i64 = call(ar,az) {"function":"mul29"}
+  uu:i64 = call(ur,uz) {"function":"mul29"}
+  au:i64 = int.add.checked(aa,uu)
+  primary:i64 = call(gap2,au) {"function":"mul29"}
+  yz4:i64 = call(y,z4) {"function":"mul29"}
+  tail:i64 = int.sub.checked(yz4,gap)
+  correction:i64 = call(wr,tail) {"function":"mul29"}
+  call0:i64 = int.add.checked(primary,correction)
+  negative:bool = compare.lt(call0,zero)
+  above:bool = compare.gt(call0,one)
+  call1:i64 = select(negative,zero,call0)
+  cv:i64 = select(above,one,call1)
+  y3:i64 = int.mul.checked(y,k3)
+  y3p:i64 = int.add.checked(one,y3)
+  put0:i64 = call(y3p,z3) {"function":"mul29"}
+  put_over:bool = compare.gt(put0,one)
+  pv:i64 = select(put_over,one,put0)
+  half_y:i64 = call(half,y) {"function":"mul29"}
+  alpha:i64 = int.add.checked(five_eighths,half_y)
+  left_hit:i64 = call(alpha,decay2) {"function":"mul29"}
+  small:i64 = call(three_eighths,decay2) {"function":"mul29"}
+  right_hit:i64 = int.sub.checked(one,small)
+  hit:i64 = select(left,left_hit,right_hit)
+  sg:i64 = call(gate) {"function":"sigmoid29"}
+  st:i64 = call(clock) {"function":"sigmoid29"}
+  dt0:i64 = call(span,st) {"function":"mul29"}
+  dt:i64 = int.add.checked(min_dt,dt0)
+  lam:i64 = int.add.checked(half,hit)
+  steady:i64 = int.div.checked(half_square,lam)
+  sh:i64 = call(steady,hit) {"function":"mul29"}
+  c3:i64 = int.mul.checked(cv,k3)
+  p9:i64 = int.mul.checked(pv,k9)
+  h4:i64 = int.mul.checked(sh,k4)
+  cp:i64 = int.add.checked(c3,p9)
+  cph:i64 = int.add.checked(cp,h4)
+  target:i64 = int.shr.checked(cph,k4)
+  db_arg:i64 = call(three_quarters,dt) {"function":"mul29"}
+  da_arg:i64 = call(lam,dt) {"function":"mul29"}
+  db:i64 = call(db_arg) {"function":"expneg29"}
+  da:i64 = call(da_arg) {"function":"expneg29"}
+  diff:i64 = int.sub.checked(lam,three_quarters)
+  v:i64 = call(diff,dt) {"function":"mul29"}
+  phi:i64 = call(v) {"function":"phi19"}
+  g0:i64 = call(three_sixteenths,hit) {"function":"mul29"}
+  g1:i64 = call(g0,dt) {"function":"mul29"}
+  g2:i64 = call(g1,db) {"function":"mul29"}
+  cross:i64 = call(g2,phi) {"function":"mul29"}
+  omb:i64 = int.sub.checked(one,db)
+  oma:i64 = int.sub.checked(one,da)
+  r0:i64 = call(omb,target) {"function":"mul29"}
+  r1:i64 = call(cross,steady) {"function":"mul29"}
+  rb:i64 = int.sub.checked(r0,r1)
+  ra:i64 = call(oma,steady) {"function":"mul29"}
+  decayb:i64 = call(db,beforeb) {"function":"mul29"}
+  decaya:i64 = call(da,beforea) {"function":"mul29"}
+  incoming:i64 = call(cross,beforea) {"function":"mul29"}
+  carryb:i64 = int.add.checked(decayb,incoming)
+  newb:i64 = int.add.checked(carryb,rb)
+  newa:i64 = int.add.checked(decaya,ra)
+  k6:i64 = const() {"value":6}
+  level:i64 = int.sub.checked(newb,three_eighths)
+  gated:i64 = call(level,sg) {"function":"mul29"}
+  mixed:i64 = int.mul.checked(gated,k6)
+  c0:bool = compare.ge(newb,zero)
+  c1:bool = compare.le(newb,one)
+  c2:bool = compare.ge(newa,zero)
+  c3ok:bool = compare.le(newa,one)
+  bound0:bool = bool.and(c0,c1)
+  bound1:bool = bool.and(c2,c3ok)
+  bounded:bool = bool.and(bound0,bound1)
+  newbword:u64 = int.cast(newb) {"mode":"wrap"}
+  _ = buffer.store.u64.le(live,location,newbword)
+  _ = buffer.store.u64.le(sink,out,newbword)
+  oo0:usize = int.add.checked(out,stride)
+  newaword:u64 = int.cast(newa) {"mode":"wrap"}
+  _ = buffer.store.u64.le(live,jj0,newaword)
+  _ = buffer.store.u64.le(sink,oo0,newaword)
+  oo1:usize = int.add.checked(oo0,stride)
+  mixedword:u64 = int.cast(mixed) {"mode":"wrap"}
+  _ = buffer.store.u64.le(sink,oo1,mixedword)
+  oo2:usize = int.add.checked(oo1,stride)
+  size:usize = buffer.len(live)
+  wrap:bool = compare.eq(size,jj1)
+  again:usize = select(wrap,begin,jj1)
+  branch bounded check(input,live,sink,ii2,again,oo2) failed()
+block failed()
+  error:u32 = const() {"value":1}
+  ret(error)
+block finish()
+  ok:u32 = const() {"value":0}
+  ret(ok)
+end

@@ -1,0 +1,108 @@
+hia-asm.v1 hepta.hia.program.v9 hcsn_q27_tangent
+fn isqrt54(target:i64) -> (i64) effects(trap) entry(entry)
+block entry(target:i64)
+  zero:i64 = const() {"value":0}
+  upper:i64 = const() {"value":2281701376}
+  jump bisect(target,zero,upper)
+block bisect(n:i64,lo:i64,hi:i64)
+  one:i64 = const() {"value":1}
+  span:i64 = int.sub.checked(hi,lo)
+  done:bool = compare.le(span,one)
+  sum:i64 = int.add.checked(hi,lo)
+  mid:i64 = int.shr.checked(sum,one)
+  sq:i64 = int.mul.checked(mid,mid)
+  fits:bool = compare.le(sq,n)
+  low:i64 = select(fits,mid,lo)
+  high:i64 = select(fits,hi,mid)
+  branch done finish(lo) bisect(n,low,high)
+block finish(answer:i64)
+  ret(answer)
+end
+fn q27_tangent(values:readbuf,result:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(values:readbuf,result:mutbuf)
+  first:usize = const() {"value":0}
+  zero:i64 = const() {"value":0}
+  jump sum(values,result,first,zero)
+block sum(src:readbuf,dst:mutbuf,i:usize,acc:i64)
+  step:usize = const() {"value":16}
+  round:i64 = const() {"value":4096}
+  shift:i64 = const() {"value":13}
+  word:u64 = buffer.load.u64.le(src,i)
+  x:i64 = int.cast(word) {"mode":"wrap"}
+  square:i64 = int.mul.checked(x,x)
+  rounded:i64 = int.add.checked(square,round)
+  term:i64 = int.shr.checked(rounded,shift)
+  total:i64 = int.add.checked(acc,term)
+  len:usize = buffer.len(src)
+  ni:usize = int.add.checked(i,step)
+  done:bool = compare.eq(ni,len)
+  branch done root(src,dst,total,len) sum(src,dst,ni,total)
+block root(input:readbuf,output:mutbuf,s:i64,extent:usize)
+  size:i64 = const() {"value":16}
+  den:i64 = const() {"value":8192}
+  epsilon:i64 = const() {"value":18014398509}
+  start:usize = const() {"value":0}
+  bytes:i64 = int.cast(extent) {"mode":"checked"}
+  count:i64 = int.div.checked(bytes,size)
+  mean:i64 = int.div.checked(s,count)
+  m54:i64 = int.mul.checked(mean,den)
+  stable:i64 = int.add.checked(m54,epsilon)
+  divisor:i64 = call(stable) {"function":"isqrt54"}
+  lower:i64 = const() {"value":16777216}
+  valid:bool = compare.ge(divisor,lower)
+  blank:i64 = const() {"value":0}
+  branch valid normalize(input,output,start,divisor,blank,count) refuse()
+block normalize(source:readbuf,sink:mutbuf,pos:usize,rms:i64,partial:i64,n:i64)
+  stride:usize = const() {"value":8}
+  scale:i64 = const() {"value":134217728}
+  half:i64 = const() {"value":67108864}
+  bits:i64 = const() {"value":27}
+  raw:u64 = buffer.load.u64.le(source,pos)
+  second:usize = int.add.checked(pos,stride)
+  din:u64 = buffer.load.u64.le(source,second)
+  value:i64 = int.cast(raw) {"mode":"wrap"}
+  dq:i64 = int.cast(din) {"mode":"wrap"}
+  numerator:i64 = int.mul.checked(value,scale)
+  directional:i64 = int.mul.checked(dq,scale)
+  z:i64 = int.div.checked(numerator,rms)
+  v:i64 = int.div.checked(directional,rms)
+  packed:u64 = int.cast(z) {"mode":"wrap"}
+  pdir:u64 = int.cast(v) {"mode":"wrap"}
+  _ = buffer.store.u64.le(sink,pos,packed)
+  _ = buffer.store.u64.le(sink,second,pdir)
+  product:i64 = int.mul.checked(z,v)
+  shifted:i64 = int.add.checked(product,half)
+  inner:i64 = int.shr.checked(shifted,bits)
+  sum1:i64 = int.add.checked(partial,inner)
+  width:usize = buffer.len(source)
+  next:usize = int.add.checked(second,stride)
+  last:bool = compare.eq(next,width)
+  alpha:i64 = int.div.checked(sum1,n)
+  begin:usize = const() {"value":0}
+  branch last project(sink,begin,alpha) normalize(source,sink,next,rms,sum1,n)
+block project(store:mutbuf,loc:usize,coeff:i64)
+  eight:usize = const() {"value":8}
+  round2:i64 = const() {"value":67108864}
+  count2:i64 = const() {"value":27}
+  loadz:u64 = buffer.load.u64.le(store,loc)
+  neighbour:usize = int.add.checked(loc,eight)
+  loadv:u64 = buffer.load.u64.le(store,neighbour)
+  norm:i64 = int.cast(loadz) {"mode":"wrap"}
+  scaled:i64 = int.cast(loadv) {"mode":"wrap"}
+  prod:i64 = int.mul.checked(norm,coeff)
+  ad:i64 = int.add.checked(prod,round2)
+  dz:i64 = int.shr.checked(ad,count2)
+  tangent:i64 = int.sub.checked(scaled,dz)
+  encoded:u64 = int.cast(tangent) {"mode":"wrap"}
+  _ = buffer.store.u64.le(store,neighbour,encoded)
+  bound:usize = buffer.len(store)
+  tail:usize = int.add.checked(neighbour,eight)
+  complete:bool = compare.eq(tail,bound)
+  branch complete finish() project(store,tail,coeff)
+block refuse()
+  fail:u32 = const() {"value":1}
+  ret(fail)
+block finish()
+  ok:u32 = const() {"value":0}
+  ret(ok)
+end
