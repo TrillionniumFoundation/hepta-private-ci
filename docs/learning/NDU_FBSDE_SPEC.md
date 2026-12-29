@@ -1222,6 +1222,37 @@ specifies separate future data, feasible resource limits and contextual
 comparison policies. Actual Q32/f32 words and the original conditioning order
 remain part of each implementation's qualification.
 
+
+#### Random prepayment and public-event continuation
+
+The [finite public-history derivation](../../experiments/multimodal_output_portfolio/public_history_prepay_v1/PROOF_ZH.md)
+keeps random prepayment, subsequent service, public marks and actual fees in
+one complete trace. At a known waiting segment with no intervening disclosure
+or choice, the recursion first averages continuation values under the current
+complete public history and then applies that segment's Riccati flow.
+A zero-tick observation uses the identity flow while retaining event order,
+fees and work. The original numerical transport already permits duration zero;
+the old Cohort observation/profile restrictions remain unchanged.
+
+A two-world declared mathematical example has prepayment durations 1 and 3,
+fees 0 and 1, gross terminal values -1 and -2, and one further service tick.
+With a declared factor 2 per tick, late disclosure has value -68/21 and a real
+initial disclosure has value -152/49. Their difference is 20/147 even though
+the terminal duration/fee/gross joint distribution is the same. Replacing
+random duration by its mean gives -32/9, a different model. This factor is a
+mathematical example, not canonical P=(0,0) at one tick.
+
+Each conditional group references the same original complete trace indices;
+it does not create fresh independent samples at every age. Known actual fees
+enter the original cumulative cost once, and the post-paid Done fee is zero.
+Missing or Unknown outcomes cannot be removed as if they were free successes.
+The [interface design](../../experiments/multimodal_output_portfolio/public_history_prepay_v1/INTERFACE_DESIGN.md)
+separates committed conditional valuation from a full selected-action menu.
+The latter also needs the original Plan prefix, complete controlled kernels,
+the original pending owner and actual public delivery. These are explicit
+implementation requirements; the published proof/design package executes no
+new reference or production Rust entry.
+
 ### Encoder-state error and deployment regret
 
 The [encoder control error analysis](../../experiments/multimodal_output_portfolio/ENCODER_CONTROL_ERROR.md)

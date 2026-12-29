@@ -52,8 +52,12 @@ The actual Q32 evaluator and anchored f32 pullback retain their separate
 numeric profiles. Rounding can create ties or interval uncertainty; the
 real-arithmetic statement is not an unmeasured bit-identity assertion.
 A numerical equal-step comparison must retain actual seeds, summation order,
-projection and stored words. An interval that cannot select one admitted
-rounded word remains a failed proposal.
+projection and stored words. The implemented updater selects the midpoint of
+each retained gradient interval, applies the fixed step, converts the proposal
+to f32, and checks the mask and coordinate/L2 bounds. It does not require the
+whole gradient interval to round to one f32 word or establish robust descent.
+The separate task-loss assessor requires a uniquely admitted rounded Q32
+terminal value; that admission rule is not the parameter-update rule.
 
 ## How dynamic control changes the problem
 
