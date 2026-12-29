@@ -1,0 +1,49 @@
+hia-asm.v1 hepta.hia.program.v9 hcsn_ordered
+fn ordered(src:readbuf,dst:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(src:readbuf,dst:mutbuf)
+  start:usize = const() {"value":0}
+  jump row(src,dst,start,start)
+block row(input:readbuf,output:mutbuf,i:usize,j:usize)
+  step:usize = const() {"value":8}
+  zero:i64 = const() {"value":0}
+  q:i64 = const() {"value":1048576}
+  square:i64 = const() {"value":1099511627776}
+  ib:usize = int.add.checked(i,step)
+  ic:usize = int.add.checked(ib,step)
+  ie:usize = int.add.checked(ic,step)
+  ir:usize = int.add.checked(ie,step)
+  next:usize = int.add.checked(ir,step)
+  oldword:u64 = buffer.load.u64.le(input,i)
+  senderword:u64 = buffer.load.u64.le(input,ib)
+  linkword:u64 = buffer.load.u64.le(input,ic)
+  eventword:u64 = buffer.load.u64.le(input,ie)
+  decayword:u64 = buffer.load.u64.le(input,ir)
+  old:i64 = int.cast(oldword) {"mode":"wrap"}
+  sender:i64 = int.cast(senderword) {"mode":"wrap"}
+  link:i64 = int.cast(linkword) {"mode":"wrap"}
+  event:i64 = int.cast(eventword) {"mode":"wrap"}
+  decay:i64 = int.cast(decayword) {"mode":"wrap"}
+  increment:i64 = int.mul.checked(link,event)
+  evidence:i64 = int.mul.checked(event,sender)
+  norm:i64 = int.add.checked(square,evidence)
+  missing:bool = compare.eq(link,zero)
+  chosen:i64 = select(missing,square,norm)
+  combined:i64 = int.add.checked(old,increment)
+  scaled:i64 = int.mul.checked(combined,square)
+  conditioned:i64 = int.div.checked(scaled,chosen)
+  faded:i64 = int.mul.checked(conditioned,decay)
+  update:i64 = int.div.checked(faded,q)
+  likelihood:i64 = int.div.checked(norm,q)
+  word:u64 = int.cast(update) {"mode":"wrap"}
+  mass:u64 = int.cast(likelihood) {"mode":"wrap"}
+  jn:usize = int.add.checked(j,step)
+  after:usize = int.add.checked(jn,step)
+  _ = buffer.store.u64.le(output,j,word)
+  _ = buffer.store.u64.le(output,jn,mass)
+  width:usize = buffer.len(input)
+  end:bool = compare.eq(next,width)
+  branch end finish() row(input,output,next,after)
+block finish()
+  ok:u32 = const() {"value":0}
+  ret(ok)
+end
