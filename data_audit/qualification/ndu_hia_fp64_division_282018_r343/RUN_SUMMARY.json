@@ -1,0 +1,125 @@
+{
+  "schema": "ndu.hia-fp64-division.actual-summary.v1",
+  "status": "COMPLETED_FIXED_NATIVE_DIVISION_QUALIFICATION",
+  "execution": {
+    "host": "rog",
+    "job_id": "1a2c1d1cedd-49c7-15e9d",
+    "request_digest": "543a840250a3891d42b6a2e0d6b74f3f44517be5f7146760cc3d8f8f573ec7fc",
+    "request_fingerprint": "6069308593312860445",
+    "exit_code": 0,
+    "complete": true,
+    "first_error": null,
+    "late_errors": [],
+    "elapsed_seconds": 1.28997332900326
+  },
+  "checks": {
+    "native_cases": 118,
+    "native_passes": 118,
+    "contracts": 2,
+    "contract_passes": 2,
+    "journal_events": 568,
+    "counts": {
+      "build": {
+        "helper_build_attempts": 1,
+        "helper_build_returns": 1,
+        "linked_leaves": 2,
+        "logged_tool_commands": 5
+      },
+      "compiler": {
+        "assemble_program": 4,
+        "compile_program_machine": 2,
+        "emit_program_machine": 4,
+        "verify_program": 8
+      },
+      "exact_reference": {
+        "max_integer_bits": 1024,
+        "operations": 346,
+        "oracle_calls": 76
+      },
+      "native": {
+        "by_kernel": {
+          "checked": 65,
+          "raw": 53
+        },
+        "image_load_attempts": 3,
+        "image_loads": 3,
+        "mprotect": 128,
+        "native_intents": 118,
+        "native_returns": 118,
+        "shim_get": 474,
+        "shim_mask": 1,
+        "shim_set": 237
+      },
+      "reciprocal_identity_audits": 1
+    }
+  },
+  "identities": {
+    "source_files": 68,
+    "source_equal": true,
+    "preflight_files": 129,
+    "preflight_equal": true,
+    "runtime_files_equal": true,
+    "scope": {
+      "native": "118 frozen raw/checked division calls; conditional RNE word semantics",
+      "official_refinement": "UNSUPPORTED/OPEN; this run cannot promote it",
+      "owner": "fixture and ABI contract only; no live EpisodeCounter",
+      "witness": "actual H-prime and numerator provenance remain upstream"
+    }
+  },
+  "originals": {
+    "result": {
+      "blob": "42ee2117274fed124ba73193b0476d0ed06f8e0c",
+      "bytes": 418874,
+      "sha256": "8ef591296593700b0c6520c3d96a4964cea47d1c1bc1db58f8f159b9e9da0dd7"
+    },
+    "qualified_bundle": {
+      "blob": "15e4f8d82858328270e29a7117706ef0a853852e",
+      "bytes": 1690446,
+      "sha256": "8bbc16256b86f6fc48262d2481222dfc3f27dfa7fa6e672c4b099a29487e0c87"
+    },
+    "request": {
+      "bytes": 970352,
+      "sha256": "a7080002ef608cd7ba39b4bfd1875b997d97853b94cdc73b57ce1aef67d58f16"
+    }
+  },
+  "scope": {
+    "full_solver_calls": 0,
+    "model_calls": 0,
+    "same_forward_model_tapes_created": 0,
+    "old_three_leaf_calls": 0,
+    "retries": 0,
+    "fallbacks": 0,
+    "issued_catalog_mutations": 0
+  },
+  "collection": {
+    "host": "rog",
+    "job_id": "1a2c1d5de77-49c7-15f7e",
+    "exit_code": 0,
+    "archive": {
+      "path": "/home/qian-qi/ndu-hia-fp64-division-282018-r340-v1-evidence/HIA_FP64_DIVISION_ORIGINAL.tar.gz",
+      "bytes": 406942,
+      "sha256": "9b7f5fc79e09fd06557a3ee87c8f6e6a646029bdb3fa756198719b9c2a313942",
+      "version": "66306:27331627:406942:1798548348921273155:1798548348921273155",
+      "pages": 7,
+      "final_identity_equal": true
+    },
+    "members": 38,
+    "original_bytes": 5258154,
+    "read_bytes": 10516308,
+    "scientific_calls": 0,
+    "compiler_calls": 0,
+    "native_calls": 0
+  },
+  "library": {
+    "local_path": "/tmp/ndu_r342_recovery_282018/Hepta_NDU_HIA_FP64_Division_Evidence_R343.zip",
+    "purpose": "create_library_file",
+    "status": "succeeded",
+    "file_id": "file_00000000231091f981d1eb5582992c83",
+    "library_file_id": "libfile_fde3_f-dcf0a89f692c8191bb1cc7c94dea5c06_8da960a3c0b48191a74898256d846263",
+    "file_name": "Hepta_NDU_HIA_FP64_Division_Evidence_R343.zip",
+    "local_metadata_applied": true,
+    "path": "/Hepta_NDU_HIA_FP64_Division_Evidence_R343.zip",
+    "current_version_number": 0
+  },
+  "limitations": "Fixed fixture-based division qualification. Actual same-forward root/slope/numerator provenance is a separate bridge stage; official opcode refinement and full native NDU remain open."
+}
