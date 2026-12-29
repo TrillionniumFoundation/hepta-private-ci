@@ -1,0 +1,27 @@
+
+running 1 test
+test discovered_rs46_all_two_erasures ... RS46_LOOPBACK {"announce_response_bytes":164,"application_bytes_calculated":6564,"cache_bytes_reserved":2202,"cached_mask":0,"connections":16,"control_request_bytes_calculated":2164,"crs1_bytes":1428,"data_request_bytes_calculated":296,"data_response_bytes":2560,"distinct_data_listeners":4,"local_crs1_bytes":0,"lookup_response_bytes":1380,"manifest_bytes":1060,"missing":[1,3],"profile":"signed-rendezvous","reconstruction_bytes_reserved":3243,"repair_input_bytes":1428,"replacement_published":true,"replacement_slot":1,"slots":[0,2,4,5],"source_bytes":1101,"source_sha256":"ee4d16916e461bdbfd8287d5ddd8f4985613bfe98bdf414d2db42d43aab3f6a3","tcv2_reopened":true,"values_read":257}
+RS46_LOOPBACK {"announce_response_bytes":164,"application_bytes_calculated":6564,"cache_bytes_reserved":2202,"cached_mask":0,"connections":16,"control_request_bytes_calculated":2164,"crs1_bytes":1428,"data_request_bytes_calculated":296,"data_response_bytes":2560,"distinct_data_listeners":4,"local_crs1_bytes":0,"lookup_response_bytes":1380,"manifest_bytes":1060,"missing":[0,3],"profile":"signed-rendezvous","reconstruction_bytes_reserved":3243,"repair_input_bytes":1428,"replacement_published":true,"replacement_slot":3,"slots":[1,2,4,5],"source_bytes":1101,"source_sha256":"ee4d16916e461bdbfd8287d5ddd8f4985613bfe98bdf414d2db42d43aab3f6a3","tcv2_reopened":true,"values_read":257}
+RS46_LOOPBACK {"announce_response_bytes":164,"application_bytes_calculated":6564,"cache_bytes_reserved":2202,"cached_mask":0,"connections":16,"control_request_bytes_calculated":2164,"crs1_bytes":1428,"data_request_bytes_calculated":296,"data_response_bytes":2560,"distinct_data_listeners":4,"local_crs1_bytes":0,"lookup_response_bytes":1380,"manifest_bytes":1060,"missing":[0,1],"profile":"signed-rendezvous","reconstruction_bytes_reserved":3243,"repair_input_bytes":1428,"replacement_published":false,"replacement_slot":null,"slots":[2,3,4,5],"source_bytes":1101,"source_sha256":"ee4d16916e461bdbfd8287d5ddd8f4985613bfe98bdf414d2db42d43aab3f6a3","tcv2_reopened":true,"values_read":257}
+RS46_LOOPBACK {"announce_response_bytes":164,"application_bytes_calculated":6564,"cache_bytes_reserved":2202,"cached_mask":0,"connections":16,"control_request_bytes_calculated":2164,"crs1_bytes":1428,"data_request_bytes_calculated":296,"data_response_bytes":2560,"distinct_data_listeners":4,"local_crs1_bytes":0,"lookup_response_bytes":1380,"manifest_bytes":1060,"missing":[0,2],"profile":"signed-rendezvous","reconstruction_bytes_reserved":3243,"repair_input_bytes":1428,"replacement_published":false,"replacement_slot":null,"slots":[1,3,4,5],"source_bytes":1101,"source_sha256":"ee4d16916e461bdbfd8287d5ddd8f4985613bfe98bdf414d2db42d43aab3f6a3","tcv2_reopened":true,"values_read":257}
+RS46_LOOPBACK {"announce_response_bytes":164,"application_bytes_calculated":6564,"cache_bytes_reserved":2202,"cached_mask":0,"connections":16,"control_request_bytes_calculated":2164,"crs1_bytes":1428,"data_request_bytes_calculated":296,"data_response_bytes":2560,"distinct_data_listeners":4,"local_crs1_bytes":0,"lookup_response_bytes":1380,"manifest_bytes":1060,"missing":[0,4],"profile":"signed-rendezvous","reconstruction_bytes_reserved":3243,"repair_input_bytes":1428,"replacement_published":false,"replacement_slot":null,"slots":[1,2,3,5],"source_bytes":1101,"source_sha256":"ee4d16916e461bdbfd8287d5ddd8f4985613bfe98bdf414d2db42d43aab3f6a3","tcv2_reopened":true,"values_read":257}
+RS46_LOOPBACK {"announce_response_bytes":164,"application_bytes_calculated":6564,"cache_bytes_reserved":2202,"cached_mask":0,"connections":16,"control_request_bytes_calculated":2164,"crs1_bytes":1428,"data_request_bytes_calculated":296,"data_response_bytes":2560,"distinct_data_listeners":4,"local_crs1_bytes":0,"lookup_response_bytes":1380,"manifest_bytes":1060,"missing":[0,5],"profile":"signed-rendezvous","reconstruction_bytes_reserved":3243,"repair_input_bytes":1428,"replacement_published":false,"replacement_slot":null,"slots":[1,2,3,4],"source_bytes":1101,"source_sha256":"ee4d16916e461bdbfd8287d5ddd8f4985613bfe98bdf414d2db42d43aab3f6a3","tcv2_reopened":true,"values_read":257}
+RS46_LOOPBACK {"announce_response_bytes":164,"application_bytes_calculated":6564,"cache_bytes_reserved":2202,"cached_mask":0,"connections":16,"control_request_bytes_calculated":2164,"crs1_bytes":1428,"data_request_bytes_calculated":296,"data_response_bytes":2560,"distinct_data_listeners":4,"local_crs1_bytes":0,"lookup_response_bytes":1380,"manifest_bytes":1060,"missing":[1,2],"profile":"signed-rendezvous","reconstruction_bytes_reserved":3243,"repair_input_bytes":1428,"replacement_published":false,"replacement_slot":null,"slots":[0,3,4,5],"source_bytes":1101,"source_sha256":"ee4d16916e461bdbfd8287d5ddd8f4985613bfe98bdf414d2db42d43aab3f6a3","tcv2_reopened":true,"values_read":257}
+
+thread 'discovered_rs46_all_two_erasures' (thread) panicked at crates/trnm-data-availability/tests/rs46_loopback_matrix.rs:377:10:
+called `Result::unwrap()` on an `Err` value: Io(Os { code: 11, kind: WouldBlock, message: "Resource temporarily unavailable" })
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+thread '<unnamed>' (thread) panicked at crates/trnm-data-availability/tests/rs46_loopback_matrix.rs:610:17:
+assertion `left == right` failed
+  left: 5
+ right: 8
+FAILED
+
+failures:
+
+failures:
+    discovered_rs46_all_two_erasures
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 10 filtered out; finished in 23.84s
+
