@@ -1,0 +1,128 @@
+{
+  "actual_measurements": {
+    "bytes": 539985,
+    "sha256": "e5323ac21dd8ac1b9ed2ae91cc60e358ac6bc8f93bbae5d2b4a86fa0776a3748"
+  },
+  "adopted": false,
+  "cases": 145,
+  "core_sha256": "1a6b97f3a50851832d907f9213db73ebcd4493167da2a304e90682df0e5401f0",
+  "cost_ledger_partial_first_page_retained": true,
+  "full_cost_ledger_locally_transported": false,
+  "global_language_hardware_or_model_training_claim": false,
+  "native_artifact": {
+    "bytes": 13728,
+    "sha256": "23c6277548d4a852419880f4cec0b0600cae66d4aa9ad774c45c968882c7b376"
+  },
+  "native_calls_each_side": 145,
+  "native_evidence": {
+    "bytes": 31681,
+    "sha256": "f327035e9f2c955fa6b4f13ea6a346738c507bfc32c572b7679308dcf009f181"
+  },
+  "native_model_counts": {
+    "core_terminal_paths": 1,
+    "decoded_instructions": 257,
+    "machine_terminal_paths": 1,
+    "maximum_observed_stack_bytes": 568,
+    "symbolic_machine_steps": 255
+  },
+  "native_refinement_status": "proved_under_declared_profile_assumptions",
+  "native_validation_elapsed_seconds": 0.31080350605770946,
+  "new_optional_solver_runs": 0,
+  "obligations": [
+    {
+      "elapsed_seconds": 0.005957660963758826,
+      "expected": "sat",
+      "name": "caller_contract_nonvacuous",
+      "query_file": "00-caller_contract_nonvacuous.smt2",
+      "query_sha256": "088dbc8f1c236bb887dccc6f0ce750250570e9b8aee9c29ead77080eeb59fb6f",
+      "reason_unknown": null,
+      "result": "sat",
+      "solver_timeout_ms": 59927
+    },
+    {
+      "elapsed_seconds": 0.0001705968752503395,
+      "expected": "unsat",
+      "name": "machine_memory_access_bounds",
+      "query_file": "01-machine_memory_access_bounds.smt2",
+      "query_sha256": "6bd7adeec0b1bcdc7f8ac2641aa29cf8a0eb17f54f6e6b110cf88f2e2a200e83",
+      "reason_unknown": null,
+      "result": "unsat",
+      "solver_timeout_ms": 59919
+    },
+    {
+      "elapsed_seconds": 0.00023495801724493504,
+      "expected": "unsat",
+      "name": "sysv_stack_alignment_and_preservation",
+      "query_file": "02-sysv_stack_alignment_and_preservation.smt2",
+      "query_sha256": "88cc31e2919088ed4b0d1f62767ca49e4363a5df42202b2ee0cf74decdcce464",
+      "reason_unknown": null,
+      "result": "unsat",
+      "solver_timeout_ms": 59918
+    },
+    {
+      "elapsed_seconds": 0.00018075993284583092,
+      "expected": "unsat",
+      "name": "all_inputs_reach_a_terminal_model_outcome",
+      "query_file": "03-all_inputs_reach_a_terminal_model_outcome.smt2",
+      "query_sha256": "a7b0bd0f7b5de5e0f401fe846254390d6b1b9951cee23541304f0df44dc91757",
+      "reason_unknown": null,
+      "result": "unsat",
+      "solver_timeout_ms": 59916
+    },
+    {
+      "elapsed_seconds": 0.13783881510607898,
+      "expected": "unsat",
+      "name": "core_to_final_image_return_abort_and_caller_bytes",
+      "query_file": "04-core_to_final_image_return_abort_and_caller_bytes.smt2",
+      "query_sha256": "385ca1a1b633a7d593ae8817babcac4e91ea21b2605275d98a4a82f8cf8da48d",
+      "reason_unknown": null,
+      "result": "unsat",
+      "solver_timeout_ms": 59914
+    }
+  ],
+  "passed": true,
+  "return_code_counts": {
+    "0": 27,
+    "1": 25,
+    "2": 25,
+    "3": 68
+  },
+  "schema": "ndu.root.factorized-gplus-support2.actual-admission.v1",
+  "source_review": {
+    "bytes": 1506,
+    "sha256": "c36f0a57419d9c1bdd9919ac09bc4266e12b3bcdfc4e2e88edfc332d3c70ac3b"
+  },
+  "speed_improvement_claim": false,
+  "unchanged_same_ELF_comparison": true,
+  "unproved_obligations": [
+    {
+      "property": "complete_x86_hardware_refinement",
+      "reason": "The independent instruction semantics and ELF/loader model are trusted Python implementations.",
+      "status": "unproved"
+    },
+    {
+      "property": "whole_HIA_language_refinement",
+      "reason": "Only the declared finite Safe Core profile is admitted.",
+      "status": "unproved"
+    },
+    {
+      "property": "foreign_pointer_provenance_and_liveness",
+      "reason": "The synchronous caller supplies the live private allocation and stack.",
+      "status": "assumed"
+    },
+    {
+      "property": "concurrency_signals_faults_and_side_channels",
+      "reason": "These observations lie outside the sequential return/abort/byte model.",
+      "status": "unproved"
+    },
+    {
+      "property": "execution_authorization",
+      "reason": "A mathematical validation receipt does not authorize loading, execution or adoption.",
+      "status": "not_granted"
+    }
+  ],
+  "workload": {
+    "bytes": 33644,
+    "sha256": "9716d1f2e2f05edd7abfa48fddea127403ffb29b41fce9d2454f07dddf5aa62e"
+  }
+}
