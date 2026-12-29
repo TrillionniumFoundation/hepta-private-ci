@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "<ROOT>/docs/same_head/scripts/hepta-docs.py", line 16, in <module>
+    from scripts.hepta_metadata import (
+ModuleNotFoundError: No module named 'scripts'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<ROOT>/docs/same_head/scripts/test_hepta_legacy_documents.py", line 19, in <module>
+    SPEC.loader.exec_module(DOCS)
+  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "<ROOT>/docs/same_head/scripts/hepta-docs.py", line 24, in <module>
+    from hepta_metadata import AUTHORITY_KEYS, authority_fixture, has_schema_version
+ModuleNotFoundError: No module named 'hepta_metadata'

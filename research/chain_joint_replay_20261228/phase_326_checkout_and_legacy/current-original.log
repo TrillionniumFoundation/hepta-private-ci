@@ -1,0 +1,18 @@
+test_unpinned_windows_checkout_reproduces_the_native_ci_failure (__main__.CognitiveMigrationCheckoutTests.test_unpinned_windows_checkout_reproduces_the_native_ci_failure) ... FAIL
+test_windows_checkout_preserves_the_exact_migration_schema (__main__.CognitiveMigrationCheckoutTests.test_windows_checkout_preserves_the_exact_migration_schema) ... ok
+
+======================================================================
+FAIL: test_unpinned_windows_checkout_reproduces_the_native_ci_failure (__main__.CognitiveMigrationCheckoutTests.test_unpinned_windows_checkout_reproduces_the_native_ci_failure)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<ROOT>/exercise/current-original/scripts/test_hepta_cognitive_migration_checkout.py", line 100, in test_unpinned_windows_checkout_reproduces_the_native_ci_failure
+    self.assertEqual(
+AssertionError: '77e33210f96e36214ecfe42477face33002dfbce0b9a454d77b4be15b0358760' != '0d4c6e5e3e1c7f5cd356f779db66da8ab281525b4e7250455617d482d5ea6aa5'
+- 77e33210f96e36214ecfe42477face33002dfbce0b9a454d77b4be15b0358760
++ 0d4c6e5e3e1c7f5cd356f779db66da8ab281525b4e7250455617d482d5ea6aa5
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.230s
+
+FAILED (failures=1)
