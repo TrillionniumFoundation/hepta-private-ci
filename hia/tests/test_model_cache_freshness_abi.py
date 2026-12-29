@@ -22,6 +22,7 @@ EXTRA_SOURCE_PATHS = (
     "codex-rs/utils/hia-native/src/model_cache_freshness.rs",
     "codex-rs/utils/hia-native/src/borrowed.rs",
     "hia/tests/test_model_cache_freshness_abi.py",
+    "hia/tests/test_model_cache_freshness_discovery.py",
     "hia/tests/model_cache_freshness_common.py",
     "hia/tests/model_cache_freshness_oracle.py",
     "hia/tests/model_cache_freshness_sources.py",
