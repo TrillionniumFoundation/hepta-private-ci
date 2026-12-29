@@ -1,0 +1,104 @@
+{
+  "schema": "hepta.hcsn.rollover-review.blockers.v1",
+  "date": "2026-12-28",
+  "timezone": "America/New_York",
+  "baseline_commit": "6f9c1d5adba582098378573a56cee66a112c15ec",
+  "all_original_goals_closed": false,
+  "closed_within_stated_scope": [
+    {
+      "id": "C1",
+      "question": "固定主干的全仓文本清点与 HCSN 定位",
+      "status": "closed_within_stated_scope",
+      "result": "22,563 tracked entries; 13,257 eligible text files scanned; 817 indexed paths. Not semantic review of all branches.",
+      "evidence": "inventory/CENSUS.json"
+    },
+    {
+      "id": "C2",
+      "question": "原始自由边界的独立计算参考",
+      "status": "closed_within_stated_scope",
+      "result": "401 profiles: 399 accepted, 2 joint rejections; 54 limiting derivative comparisons; same frozen source reproduced on Colab CPU.",
+      "evidence": "runtime/RESULTS.colab.json"
+    },
+    {
+      "id": "C3",
+      "question": "极小正折现率下的数值消减",
+      "status": "closed_within_stated_scope",
+      "result": "Separate v2 cash-flow oracle: 413 profiles, 411 accepted, 2 expected rejections; max scaled error 6.4700591e-16 against independent 180-digit reference.",
+      "evidence": "../../tools/hcsn/rollover_oracle_20261228/RESULTS.cashflow_v2.local.json"
+    },
+    {
+      "id": "C4",
+      "question": "候选替换及 evaluator 回调期间的采用一致性",
+      "status": "closed_within_stated_scope",
+      "result": "Issued immutable snapshot and original trust radius; post-callback contract checks; 14 behavioral tests plus supervised and temporal callers.",
+      "evidence": "PRESERVED_EDITOR_QUALIFICATION_ADMISSION_V2.json"
+    },
+    {
+      "id": "C5",
+      "question": "完整 HAR 实验结果与选择链的可核查性",
+      "status": "closed_within_stated_scope",
+      "result": "All 21 original fits recovered; 458 NumPy-only saved-file consistency checks passed; all scores and costs retained.",
+      "evidence": "har/HAR_SAVED_REVIEW.json"
+    },
+    {
+      "id": "C6",
+      "question": "本轮 Colab 冻结任务的真实终态与资源回收",
+      "status": "closed_within_stated_scope",
+      "result": "Single original submission collected after unknown replies; verified outputs retained before owned runtime release; 36 offline checks.",
+      "evidence": "runtime/COLAB_COLLECTION_VERIFICATION.json"
+    }
+  ],
+  "open": [
+    {
+      "id": "B1",
+      "question": "选定全局神经动力学及其适用定理",
+      "status": "open",
+      "completion_condition": "Define whether the model is HX feature modulation, moving-boundary diffusion, phase oscillator or renewal. Prove the selected global state/domain and gradient conditions; local smooth pasting does not establish every neural guarantee.",
+      "evidence": "MATHEMATICS_ZH.md"
+    },
+    {
+      "id": "B2",
+      "question": "真实多模态表示与七类 Cell 的任务能力",
+      "status": "open",
+      "completion_condition": "Train and evaluate actual modality/task heads with source-bound labels and independent outcomes; first complete a PRED+MEM vertical task. Four-dimensional probes do not supply these capabilities.",
+      "evidence": "CELL_INTEGRATION_ZH.md"
+    },
+    {
+      "id": "B3",
+      "question": "同质量整体训练优势",
+      "status": "open",
+      "completion_condition": "Freeze additional channel/initialization/boundary ablations and current SSM baselines; measure quality, calibration, full time, memory and energy where measured. Existing HAR does not show a training-time lead.",
+      "evidence": "HAR_RESULT_ZH.md"
+    },
+    {
+      "id": "B4",
+      "question": "一般深层与持续学习的非 BP 方法",
+      "status": "open",
+      "completion_condition": "Construct useful internal targets from external objectives, account for target/solve/replay/adoption costs, and test capacity and retention when recurrent features change.",
+      "evidence": "TRAINING_AND_BASELINES_ZH.md"
+    },
+    {
+      "id": "B5",
+      "question": "日常 Agentd 请求使用当前事件主体",
+      "status": "open",
+      "completion_condition": "Install a real driver/provider with versioned (b, ready) state, full-width projection, independent outcome, accepted edit, recovery and next-request consumption.",
+      "evidence": "CELL_INTEGRATION_ZH.md"
+    },
+    {
+      "id": "B6",
+      "question": "完整 HIA 数值链与设备资格",
+      "status": "open",
+      "completion_condition": "Reuse the independently developed Q27/Q29 HIA nonlinear and dense chain, then qualify wider domains, derivatives, long sequences, actual machine costs and product owner integration. Original HX full special-function domain and CPU/GPU/NPU profiles require separate evidence.",
+      "evidence": "RUNTIME_AND_HIA_ZH.md"
+    }
+  ],
+  "scope": "Research and engineering conclusions require their stated assumptions and evidence. Passing numerical or interface checks is not proof of general model superiority or complete autonomous improvement.",
+  "branch_review": {
+    "named_hcsn_heads": 253,
+    "compared_heads": 16,
+    "additional_live_main_compares": 6,
+    "targeted_files_read": 20,
+    "other_hcsn_heads_not_compared": 237,
+    "evidence": "BRANCH_SCOPE_ZH.md"
+  }
+}
