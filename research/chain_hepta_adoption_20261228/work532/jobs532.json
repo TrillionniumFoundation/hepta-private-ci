@@ -1,0 +1,196 @@
+{
+  "repo": "TrillionniumFoundation/Trillionnium-Chain",
+  "commit": "660e56ddb933c9a30740599d86ea932d07dc6f5e",
+  "run": 51581706042,
+  "jobs": [
+    {
+      "status": "completed",
+      "name": "external-evidence-contract",
+      "conclusion": "failure",
+      "id": 160321540017,
+      "n": 10,
+      "failed": [
+        "Run actual external-evidence-contract checks"
+      ]
+    },
+    {
+      "status": "completed",
+      "name": "fuzz-smoke",
+      "conclusion": "success",
+      "id": 160321540212,
+      "n": 11,
+      "failed": []
+    },
+    {
+      "status": "completed",
+      "name": "rust-baseline shard (runtime)",
+      "conclusion": "success",
+      "id": 160321540228,
+      "n": 14,
+      "failed": []
+    },
+    {
+      "status": "completed",
+      "name": "cross-arch-cost (arm64)",
+      "conclusion": "success",
+      "id": 160321540231,
+      "n": 16,
+      "failed": []
+    },
+    {
+      "status": "completed",
+      "name": "cross-arch-cost (x64)",
+      "conclusion": "failure",
+      "id": 160321540277,
+      "n": 16,
+      "failed": [
+        "Execute exact native from-zero service controls"
+      ]
+    },
+    {
+      "status": "completed",
+      "name": "repository-truth",
+      "conclusion": "success",
+      "id": 160321540316,
+      "n": 12,
+      "failed": []
+    },
+    {
+      "status": "completed",
+      "name": "rust-baseline shard (quality)",
+      "conclusion": "failure",
+      "id": 160321540338,
+      "n": 14,
+      "failed": [
+        "Run retained Rust shard"
+      ]
+    },
+    {
+      "status": "completed",
+      "name": "protocol-contract",
+      "conclusion": "failure",
+      "id": 160321540398,
+      "n": 12,
+      "failed": [
+        "Run actual protocol-contract checks"
+      ]
+    },
+    {
+      "status": "completed",
+      "name": "prospective Rust shard (${{ matrix.shard }})",
+      "conclusion": "skipped",
+      "id": 160321541255
+    },
+    {
+      "status": "completed",
+      "name": "W1 actual reuse V3 (${{ matrix.arch }}, ${{ matrix.source }})",
+      "conclusion": "skipped",
+      "id": 160321541943
+    },
+    {
+      "status": "completed",
+      "name": "prospective-merge (${{ matrix.lane }})",
+      "conclusion": "skipped",
+      "id": 160321542254
+    },
+    {
+      "status": "completed",
+      "name": "prospective-merge (rust-baseline)",
+      "conclusion": "skipped",
+      "id": 160321542511
+    },
+    {
+      "status": "completed",
+      "name": "cross-arch-cost-consistency",
+      "conclusion": "success",
+      "id": 160672744902,
+      "n": 13,
+      "failed": []
+    },
+    {
+      "status": "completed",
+      "name": "rust-baseline",
+      "conclusion": "failure",
+      "id": 160727526867,
+      "n": 9,
+      "failed": [
+        "Require both successful exact-source Rust shards"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 17958013286,
+      "name": "rust-fanin-head-660e56ddb933c9a30740599d86ea932d07dc6f5e-1",
+      "size_in_bytes": 575,
+      "expired": false
+    },
+    {
+      "id": 17950030452,
+      "name": "cost-consistency-660e56ddb933c9a30740599d86ea932d07dc6f5e-1",
+      "size_in_bytes": 26993,
+      "expired": false
+    },
+    {
+      "id": 17926291930,
+      "name": "rust-shard-head-660e56ddb933c9a30740599d86ea932d07dc6f5e-1-runtime",
+      "size_in_bytes": 2258,
+      "expired": false
+    },
+    {
+      "id": 17925844073,
+      "name": "rust-observations-head-660e56ddb933c9a30740599d86ea932d07dc6f5e-1-runtime",
+      "size_in_bytes": 15668148,
+      "expired": false
+    },
+    {
+      "id": 17922745514,
+      "name": "head-protocol-contract-660e56ddb933c9a30740599d86ea932d07dc6f5e-1",
+      "size_in_bytes": 7378839,
+      "expired": false
+    },
+    {
+      "id": 17919885934,
+      "name": "head-repository-truth-660e56ddb933c9a30740599d86ea932d07dc6f5e-1",
+      "size_in_bytes": 10925,
+      "expired": false
+    },
+    {
+      "id": 17919730459,
+      "name": "rust-shard-head-660e56ddb933c9a30740599d86ea932d07dc6f5e-1-quality",
+      "size_in_bytes": 1582,
+      "expired": false
+    },
+    {
+      "id": 17919531726,
+      "name": "cost-x64-660e56ddb933c9a30740599d86ea932d07dc6f5e-1",
+      "size_in_bytes": 10194468,
+      "expired": false
+    },
+    {
+      "id": 17919386196,
+      "name": "rust-observations-head-660e56ddb933c9a30740599d86ea932d07dc6f5e-1-quality",
+      "size_in_bytes": 714694,
+      "expired": false
+    },
+    {
+      "id": 17918459268,
+      "name": "head-fuzz-smoke-660e56ddb933c9a30740599d86ea932d07dc6f5e-1",
+      "size_in_bytes": 243090,
+      "expired": false
+    },
+    {
+      "id": 17917714578,
+      "name": "head-external-evidence-contract-660e56ddb933c9a30740599d86ea932d07dc6f5e-1",
+      "size_in_bytes": 376,
+      "expired": false
+    },
+    {
+      "id": 17876841919,
+      "name": "cost-arm64-660e56ddb933c9a30740599d86ea932d07dc6f5e-1",
+      "size_in_bytes": 10006374,
+      "expired": false
+    }
+  ],
+  "materialized_artifacts": false
+}

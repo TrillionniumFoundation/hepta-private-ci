@@ -1,0 +1,110 @@
+{
+  "5d59b9540268914794a62e8fa237caf999499314": {
+    "checker": {
+      "exit_code": 0,
+      "receipt": {
+        "archive_commit": "5d59b9540268914794a62e8fa237caf999499314",
+        "consistency": "verified-historical",
+        "evidence_files": 43,
+        "implementation_commit": "8b87fee77ddee6a9778e8bebe880ba2627b05d5d",
+        "independent_accepted": false,
+        "matches_current_source": true,
+        "production_activation": false,
+        "source_bindings": 704,
+        "tracked_artifacts_verified": true
+      },
+      "same_checker_in_tree": false
+    },
+    "evidence": {
+      "bytes": 484372,
+      "changed_groups": {},
+      "matching": 43,
+      "mismatched": [],
+      "root_of_sorted_pairs": "c623b1cf1298513769149dbc263ccd19a078a2d983424c0c417a9afe9c7be525",
+      "total": 43
+    },
+    "sources": {
+      "bytes": 5642701,
+      "changed_groups": {},
+      "matching": 704,
+      "mismatched": null,
+      "root_of_sorted_pairs": "798c427943688d0dc6fd59018d0e948430497e733d926b52912731e5f0baa104",
+      "total": 704
+    },
+    "tree": "30ee65c0752693f4eecc90f924972279f00c0c73"
+  },
+  "660e56ddb933c9a30740599d86ea932d07dc6f5e": {
+    "checker": {
+      "exit_code": 1,
+      "failure": "ValueError: evidence digest mismatch campaign-logs/native-probes.log",
+      "same_checker_in_tree": true
+    },
+    "evidence": {
+      "bytes": 459584,
+      "changed_groups": {
+        "evidence": 6
+      },
+      "matching": 37,
+      "mismatched": [
+        "evidence/pon-v1/campaign-logs/native-probes.log",
+        "evidence/pon-v1/campaign.json",
+        "evidence/pon-v1/native-logs/8b87fee77dde-5.log",
+        "evidence/pon-v1/native-logs/8b87fee77dde-6.log",
+        "evidence/pon-v1/native-logs/8b87fee77dde-7.log",
+        "evidence/pon-v1/native-logs/8b87fee77dde-8.log"
+      ],
+      "root_of_sorted_pairs": "8efb30272f05e80c452e051594ab3150d7439201d967f16841ecbd6c591b3356",
+      "total": 43
+    },
+    "sources": {
+      "bytes": 6424357,
+      "changed_groups": {
+        "config": 4,
+        "formal": 34,
+        "scripts": 1,
+        "trillionnium": 84
+      },
+      "matching": 581,
+      "mismatched": null,
+      "root_of_sorted_pairs": "a52305997c78fa6919314224a985fe846d4627382ec8881e303dd4842b5df57a",
+      "total": 704
+    },
+    "tree": "2cf04cbc100c84c59eb8c834532816dcbf116673"
+  },
+  "checker_blob": "550e12d05a335358ef58919c8ab1998a0d8538bc",
+  "diagnostic_only": {
+    "archived_evidence_observed_source": {
+      "exit_code": 0,
+      "receipt": {
+        "archive_commit": "5d59b9540268914794a62e8fa237caf999499314",
+        "consistency": "verified-historical",
+        "evidence_files": 43,
+        "implementation_commit": "8b87fee77ddee6a9778e8bebe880ba2627b05d5d",
+        "independent_accepted": false,
+        "matches_current_source": false,
+        "production_activation": false,
+        "source_bindings": 704,
+        "tracked_artifacts_verified": true
+      },
+      "same_checker_in_tree": true
+    },
+    "observed_evidence_archived_source": {
+      "exit_code": 1,
+      "failure": "ValueError: evidence digest mismatch campaign-logs/native-probes.log",
+      "same_checker_in_tree": false
+    }
+  },
+  "different_evidence_blobs": [
+    "evidence/pon-v1/campaign-logs/native-probes.log",
+    "evidence/pon-v1/campaign.json",
+    "evidence/pon-v1/native-logs/8b87fee77dde-5.log",
+    "evidence/pon-v1/native-logs/8b87fee77dde-6.log",
+    "evidence/pon-v1/native-logs/8b87fee77dde-7.log",
+    "evidence/pon-v1/native-logs/8b87fee77dde-8.log"
+  ],
+  "different_source_blobs": 123,
+  "independent_accepted": false,
+  "manifest_sha256": "b0d8d0e3ffdd9a11b554384380e1b337e3caf463abd121b4531555d63ade3eeb",
+  "production_activation": false,
+  "unique_blobs": 877
+}
