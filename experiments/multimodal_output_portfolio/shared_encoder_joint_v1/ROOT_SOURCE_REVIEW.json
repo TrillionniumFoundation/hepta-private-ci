@@ -1,0 +1,28 @@
+{
+  "schema": "ndu.shared-encoder.root-source-review.v1",
+  "source_blob": "18d37de13bcca35c45d7986def90b80283c7268d",
+  "source_pin": {
+    "bytes": 995591,
+    "sha256": "faa60e42cbd98350a981b537699b5b91e22529340a739c2a44d474d49e089739"
+  },
+  "all_53_member_pins_verified": true,
+  "architecture": "3 -> 6 tanh shared trunk, separate 6 -> 4 z and alpha sigmoid heads, 80 trainable parameters.",
+  "source_review": "Original shared source, owner and exact actual linkage reviewed before dispatch; original frozen protocol retained.",
+  "inputs": "Four predeclared public contexts, two train and two eval, public observation only.",
+  "training": "Seeds 34101 and 34102, four original arms, four SGD ascent steps per arm, LR 1/4 and norm clipping 1.",
+  "z_only_alpha_only_scope": "Unique opposite head is frozen; a shared-trunk update can still change both outputs.",
+  "fixed_physical_parameters": [
+    "event law",
+    "price",
+    "clock",
+    "rho",
+    "lambda",
+    "beta"
+  ],
+  "new_scientific_execution_by_this_publication": false,
+  "actual_result_companion": "RESULT.original.json",
+  "negative_result": "Wrong arm exceeds joint on original train/eval gains for both seeds; source and results are preserved.",
+  "zero_service_is_STOP": false,
+  "external_holdout": false,
+  "full_float_gradient_error_qualified": false
+}
