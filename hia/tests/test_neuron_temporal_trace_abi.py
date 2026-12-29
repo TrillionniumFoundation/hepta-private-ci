@@ -73,7 +73,7 @@ def run(args, report):
     work.mkdir(parents=True)
     admit_sources(directory, args.build_profile, report)
     rows = cases()
-    assert len(rows) == 3205 and sum(len(row["ticks"]) for row in rows) == 5621
+    assert len(rows) == 3206 and sum(len(row["ticks"]) for row in rows) == 5622
     report["case_inventory"] = [
         {"id": index, "family": row["family"], "label": row["label"], "steps": len(row["ticks"])}
         for index, row in enumerate(rows)
@@ -81,8 +81,8 @@ def run(args, report):
     input_path = work / "whole-object-input.bin"
     write_scenarios(input_path, rows)
     report["original_input"] = track(report, input_path)
-    assert report["original_input"]["bytes"] == 9_586_984
-    assert report["original_input"]["sha256"] == "6b0040568bc01221914c10670df01c307349329bcb09b9a196adddfaf1a8135c"
+    assert report["original_input"]["bytes"] == 9_593_696
+    assert report["original_input"]["sha256"] == "7d2782b8b9af632a8e1fbd219847eacb9fc8f3cca72570e989d42a26e7490167"
     binaries = compile_versions(work, args.rustc, args.cargo, directory, report)
     assert len(binaries) == 6
     answers = {}

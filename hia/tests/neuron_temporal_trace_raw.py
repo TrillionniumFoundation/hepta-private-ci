@@ -48,7 +48,7 @@ def original_results(rows, output, report):
             raw_cases.append((f"original/{scenario_id}/{step_id}/{row['label']}",
                               request, reply))
     assert next(records, None) is None
-    assert len(rows) == 3205 and transitions == 5621
+    assert len(rows) == 3206 and transitions == 5622
     assert widths == set(range(1, 257))
     assert {0, 1, (1 << 63) - 1, 1 << 63, (1 << 64) - 1} <= intervals
     assert errors and raw_cases

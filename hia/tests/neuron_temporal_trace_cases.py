@@ -238,4 +238,9 @@ def cases():
         value = seeded(configuration())
         value["prior"]["trace"][4] = bad
         add(value, "checkpoint-component-range", str(bad))
+    # Preserve every earlier scenario and witness the missing signed-clock
+    # boundary through the complete original Rust owner.
+    value = seeded(configuration(256, TAUS[-1]), dt=(1 << 63) - 1)
+    value["prior"]["trace"] = [VALUES[(i + 4) % len(VALUES)] for i in range(256)]
+    add(value, "explicit-signed-clock-boundary", "u64-half-minus-one")
     return out
