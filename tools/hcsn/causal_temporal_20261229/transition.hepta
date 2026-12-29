@@ -1,0 +1,312 @@
+fn inc_nearest(q:u64,r:u64,half:u64,sticky:bool,parity:u64) -> (u64) effects() entry(start)
+block start(q:u64,r:u64,half:u64,sticky:bool,parity:u64)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  either:u64 = bit.xor(q,parity)
+  lsb:u64 = bit.and(either,one)
+  odd:bool = compare.ne(lsb,zero)
+  allowed:bool = bool.or(odd,sticky)
+  tie:bool = compare.eq(r,half)
+  above:bool = compare.gt(r,half)
+  up_tie:bool = bool.and(tie,allowed)
+  round_up:bool = bool.or(above,up_tie)
+  inc:u64 = select(round_up,one,zero)
+  ret(inc)
+end
+fn scale63(lo:u64,hi:u64,parity:u64) -> (u64,u64) effects(trap) entry(start)
+block start(lo:u64,hi:u64,parity:u64)
+  shift:u64 = const() {"value":63}
+  mask:u64 = const() {"value":9223372036854775807}
+  half:u64 = const() {"value":4611686018427387904}
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  no:bool = const() {"value":false}
+  r:u64 = bit.and(lo,mask)
+  l:u64 = int.shr.checked(lo,shift)
+  h:u64 = int.shl.checked(hi,one)
+  qlo:u64 = bit.or(l,h)
+  qhi:u64 = int.shr.checked(hi,shift)
+  delta:u64 = call(qlo,r,half,no,parity) {"function":"inc_nearest"}
+  a:u64,b:u64 = call(qlo,qhi,delta,zero) {"function":"add128"}
+  ret(a,b)
+end
+fn mul63(x:u64,y:u64) -> (u64) effects(trap) entry(start)
+block start(x:u64,y:u64)
+  zero:u64 = const() {"value":0}
+  l:u64,h:u64 = call(x,zero,zero,y) {"function":"product"}
+  q:u64,top:u64 = call(l,h,zero) {"function":"scale63"}
+  ret(q)
+end
+fn reduce63(a:u64,b:u64,f:u64) -> (u64,u64) effects(trap) entry(start)
+block start(a:u64,b:u64,f:u64)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  hidden:u64 = const() {"value":4503599627370496}
+  mask:u64 = const() {"value":4503599627370495}
+  low_a:u64 = bit.and(a,mask)
+  low_b:u64 = bit.and(b,mask)
+  x:u64 = bit.or(low_a,hidden)
+  y:u64 = bit.or(low_b,hidden)
+  lo:u64,hi:u64 = call(x,zero,zero,y) {"function":"product"}
+  c43:u64 = const() {"value":43}
+  c21:u64 = const() {"value":21}
+  discarded:u64 = const() {"value":8796093022207}
+  below:u64 = bit.and(lo,discarded)
+  sticky:bool = compare.ne(below,zero)
+  upper:u64 = int.shl.checked(hi,c21)
+  lower:u64 = int.shr.checked(lo,c43)
+  value:u64 = bit.or(upper,lower)
+  threshold:u64 = const() {"value":2041}
+  ceiling:u64 = const() {"value":2044}
+  positive:bool = compare.gt(f,threshold)
+  smaller:u64 = select(positive,threshold,f)
+  squares:u64 = int.sub.checked(f,smaller)
+  bits:u64 = int.sub.checked(ceiling,smaller)
+  scale:u64 = int.shl.checked(one,bits)
+  half:u64 = int.shr.checked(scale,one)
+  rem_mask:u64 = int.sub.checked(scale,one)
+  quotient:u64 = int.shr.checked(value,bits)
+  rem:u64 = bit.and(value,rem_mask)
+  inc:u64 = call(quotient,rem,half,sticky,zero) {"function":"inc_nearest"}
+  reduced:u64 = int.add.checked(quotient,inc)
+  ret(reduced,squares)
+end
+fn decay63(rate:u64,duration:u64) -> (u64) effects(trap) entry(start)
+block start(rate:u64,duration:u64)
+  shift:u64 = const() {"value":52}
+  e:u64 = int.shr.checked(rate,shift)
+  t:u64 = int.shr.checked(duration,shift)
+  f:u64 = int.add.checked(e,t)
+  smallest:u64 = const() {"value":1981}
+  tiny:bool = compare.lt(f,smallest)
+  unit:u64 = const() {"value":9223372036854775808}
+  branch tiny finish(unit) test(rate,duration,f,unit)
+block test(rawrate:u64,rawtime:u64,exponent:u64,scale:u64)
+  largest:u64 = const() {"value":2051}
+  huge:bool = compare.gt(exponent,largest)
+  none:u64 = const() {"value":0}
+  branch huge finish(none) setup(rawrate,rawtime,exponent,scale)
+block setup(a:u64,b:u64,power:u64,Q:u64)
+  y:u64,n:u64 = call(a,b,power) {"function":"reduce63"}
+  degree:u64 = const() {"value":14}
+  jump series(y,n,degree,Q)
+block series(z:u64,depth:u64,k:u64,partial:u64)
+  one:u64 = const() {"value":1}
+  zero:u64 = const() {"value":0}
+  no:bool = const() {"value":false}
+  mass:u64 = const() {"value":9223372036854775808}
+  term:u64 = call(z,partial) {"function":"mul63"}
+  quotient:u64 = int.div.checked(term,k)
+  rem:u64 = int.rem.checked(term,k)
+  twice:u64 = int.add.checked(rem,rem)
+  inc:u64 = call(quotient,twice,k,no,zero) {"function":"inc_nearest"}
+  rounded:u64 = int.add.checked(quotient,inc)
+  val:u64 = int.sub.checked(mass,rounded)
+  km:u64 = int.sub.checked(k,one)
+  done:bool = compare.eq(km,zero)
+  branch done squares(val,depth) series(z,depth,km,val)
+block squares(base:u64,remaining:u64)
+  lower:u64 = const() {"value":0}
+  complete:bool = compare.eq(remaining,lower)
+  branch complete finish(base) square(base,remaining)
+block square(num:u64,j:u64)
+  step:u64 = const() {"value":1}
+  sq:u64 = call(num,num) {"function":"mul63"}
+  nextj:u64 = int.sub.checked(j,step)
+  jump squares(sq,nextj)
+block finish(result:u64)
+  ret(result)
+end
+fn valid_state(s:u64,h:u64,l:u64) -> (bool) effects() entry(start)
+block start(s:u64,h:u64,l:u64)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  valid_sign:bool = compare.le(s,one)
+  mag:u64 = bit.or(h,l)
+  nz:bool = compare.ne(mag,zero)
+  pos:bool = compare.eq(s,zero)
+  canonical:bool = bool.or(nz,pos)
+  le:bool = call(l,h,one,one) {"function":"lt128"}
+  both:bool = bool.and(valid_sign,canonical)
+  ok:bool = bool.and(both,le)
+  ret(ok)
+end
+fn lowpass(rate:u64,xs:u64,xh:u64,xl:u64,us:u64,uh:u64,ul:u64) -> (u64,u64,u64) effects(trap) entry(start)
+block start(rate:u64,xs:u64,xh:u64,xl:u64,us:u64,uh:u64,ul:u64)
+  none:u64 = const() {"value":0}
+  immediate:bool = compare.eq(rate,none)
+  branch immediate finish(us,uh,ul) transition(rate,xs,xh,xl,us,uh,ul)
+block transition(r:u64,sa:u64,ha:u64,la:u64,sb:u64,hb:u64,lb:u64)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  Q:u64 = const() {"value":9223372036854775808}
+  neg_a:bool = compare.ne(sa,zero)
+  neg_b:bool = compare.ne(sb,zero)
+  x:u64,y:u64 = call(la,ha,neg_a) {"function":"flip128"}
+  u:u64,v:u64 = call(lb,hb,neg_b) {"function":"flip128"}
+  d:u64,e:u64 = call(u,v,x,y) {"function":"sub128"}
+  minus:bool = compare.ge(e,Q)
+  abs_lo:u64,abs_hi:u64 = call(d,e,minus) {"function":"flip128"}
+  alpha:u64 = int.sub.checked(Q,r)
+  pl:u64,ph:u64 = call(alpha,zero,abs_hi,abs_lo) {"function":"product"}
+  sl:u64,sh:u64 = call(pl,ph,x) {"function":"scale63"}
+  dl:u64,dh:u64 = call(sl,sh,minus) {"function":"flip128"}
+  lo:u64,hi:u64 = call(x,y,dl,dh) {"function":"add128"}
+  negative:bool = compare.ge(hi,Q)
+  newlow:u64,newhigh:u64 = call(lo,hi,negative) {"function":"flip128"}
+  sign:u64 = select(negative,one,zero)
+  jump finish(sign,newhigh,newlow)
+block finish(s:u64,h:u64,l:u64)
+  ret(s,h,l)
+end
+fn projected(h:u64,l:u64) -> (u64) effects(trap) entry(start)
+block start(h:u64,l:u64)
+  rshift:u64 = const() {"value":37}
+  lshift:u64 = const() {"value":27}
+  cutoff:u64 = const() {"value":68719476736}
+  mask:u64 = const() {"value":137438953471}
+  no:bool = const() {"value":false}
+  zero:u64 = const() {"value":0}
+  u:u64 = int.shl.checked(h,lshift)
+  v:u64 = int.shr.checked(l,rshift)
+  q:u64 = bit.or(u,v)
+  rem:u64 = bit.and(l,mask)
+  inc:u64 = call(q,rem,cutoff,no,zero) {"function":"inc_nearest"}
+  result:u64 = int.add.checked(q,inc)
+  ret(result)
+end
+fn feedback(use:bool,s:u64,h:u64,l:u64) -> (u64,u64,u64) effects(trap) entry(start)
+block start(use:bool,s:u64,h:u64,l:u64)
+  branch use quant(s,h,l) finish(s,h,l)
+block quant(sign:u64,hi:u64,lo:u64)
+  q:u64 = call(hi,lo) {"function":"projected"}
+  zero:u64 = const() {"value":0}
+  down:u64 = const() {"value":27}
+  up:u64 = const() {"value":37}
+  rounded_hi:u64 = int.shr.checked(q,down)
+  rounded_lo:u64 = int.shl.checked(q,up)
+  nonzero:bool = compare.ne(q,zero)
+  rounded_sign:u64 = select(nonzero,sign,zero)
+  jump finish(rounded_sign,rounded_hi,rounded_lo)
+block finish(a:u64,b:u64,c:u64)
+  ret(a,b,c)
+end
+fn q24_output(src:readbuf,dst:mutbuf) -> (u32) effects(read,write,trap) entry(start)
+block start(src:readbuf,dst:mutbuf)
+  n:usize = buffer.len(src)
+  m:usize = buffer.len(dst)
+  ni:usize = const() {"value":40}
+  mo:usize = const() {"value":8}
+  vin:bool = compare.eq(n,ni)
+  vout:bool = compare.eq(m,mo)
+  valid:bool = bool.and(vin,vout)
+  branch valid read(src,dst) bad()
+block read(data:readbuf,mem:mutbuf)
+  o0:usize = const() {"value":0}
+  o1:usize = const() {"value":8}
+  o2:usize = const() {"value":16}
+  s:u64 = buffer.load.u64.le(data,o0)
+  h:u64 = buffer.load.u64.le(data,o1)
+  l:u64 = buffer.load.u64.le(data,o2)
+  ok:bool = call(s,h,l) {"function":"valid_state"}
+  branch ok calc(mem,s,h,l) bad()
+block calc(out:mutbuf,sign:u64,hi:u64,lo:u64)
+  z:u64 = const() {"value":0}
+  mag:u64 = call(hi,lo) {"function":"projected"}
+  neg:bool = compare.ne(sign,z)
+  nmag:u64 = int.sub.wrap(z,mag)
+  raw:u64 = select(neg,nmag,mag)
+  dest:usize = const() {"value":0}
+  _ = buffer.store.u64.le(out,dest,raw)
+  success:u32 = const() {"value":0}
+  ret(success)
+block bad()
+  fail:u32 = const() {"value":1}
+  ret(fail)
+end
+fn q48_advance(src:readbuf,dst:mutbuf) -> (u32) effects(read,write,trap) entry(start)
+block start(src:readbuf,dst:mutbuf)
+  n:usize = buffer.len(src)
+  m:usize = buffer.len(dst)
+  ni:usize = const() {"value":4872}
+  mo:usize = const() {"value":4832}
+  vin:bool = compare.eq(n,ni)
+  vout:bool = compare.eq(m,mo)
+  valid:bool = bool.and(vin,vout)
+  branch valid header(src,dst) badshape()
+block badshape()
+  size_error:u32 = const() {"value":1}
+  ret(size_error)
+block header(data:readbuf,mem:mutbuf)
+  o0:usize = const() {"value":0}
+  o1:usize = const() {"value":8}
+  o2:usize = const() {"value":16}
+  o3:usize = const() {"value":24}
+  o4:usize = const() {"value":32}
+  mode:u64 = buffer.load.u64.le(data,o0)
+  duration:u64 = buffer.load.u64.le(data,o1)
+  us:u64 = buffer.load.u64.le(data,o2)
+  uh:u64 = buffer.load.u64.le(data,o3)
+  ul:u64 = buffer.load.u64.le(data,o4)
+  one:u64 = const() {"value":1}
+  zero:u64 = const() {"value":0}
+  inf:u64 = const() {"value":9218868437227405312}
+  m_ok:bool = compare.le(mode,one)
+  d_ok:bool = compare.lt(duration,inf)
+  u_ok:bool = call(us,uh,ul) {"function":"valid_state"}
+  first:bool = bool.and(m_ok,d_ok)
+  all_ok:bool = bool.and(first,u_ok)
+  enabled:bool = compare.eq(mode,one)
+  nonzero:bool = compare.ne(duration,zero)
+  coarsen:bool = bool.and(enabled,nonzero)
+  branch all_ok fetch(data,mem,duration,us,uh,ul,coarsen,o0,o0) badheader()
+block badheader()
+  input_error:u32 = const() {"value":2}
+  ret(input_error)
+block fetch(input:readbuf,output:mutbuf,dt:u64,s:u64,h:u64,l:u64,use:bool,i:usize,j:usize)
+  base:usize = const() {"value":40}
+  states:usize = const() {"value":1248}
+  stride:usize = const() {"value":8}
+  offset:usize = int.add.checked(base,i)
+  isign:usize = int.add.checked(states,j)
+  ihi:usize = int.add.checked(isign,stride)
+  ilo:usize = int.add.checked(ihi,stride)
+  rate:u64 = buffer.load.u64.le(input,offset)
+  xs:u64 = buffer.load.u64.le(input,isign)
+  xh:u64 = buffer.load.u64.le(input,ihi)
+  xl:u64 = buffer.load.u64.le(input,ilo)
+  shift:u64 = const() {"value":52}
+  lower:u64 = const() {"value":978}
+  upper:u64 = const() {"value":1067}
+  exponent:u64 = int.shr.checked(rate,shift)
+  above:bool = compare.ge(exponent,lower)
+  below:bool = compare.le(exponent,upper)
+  admitted:bool = bool.and(above,below)
+  state_ok:bool = call(xs,xh,xl) {"function":"valid_state"}
+  ok:bool = bool.and(admitted,state_ok)
+  branch ok step(input,output,dt,s,h,l,use,i,j,rate,xs,xh,xl) badlane()
+block badlane()
+  lane_error:u32 = const() {"value":3}
+  ret(lane_error)
+block step(fromdata:readbuf,todata:mutbuf,t:u64,a:u64,b:u64,c:u64,quant:bool,k:usize,p:usize,r:u64,d:u64,e:u64,f:u64)
+  word:usize = const() {"value":8}
+  limit:usize = const() {"value":1208}
+  decays:usize = const() {"value":3624}
+  rho:u64 = call(r,t) {"function":"decay63"}
+  sign:u64,hi:u64,lo:u64 = call(rho,d,e,f,a,b,c) {"function":"lowpass"}
+  news:u64,newh:u64,newl:u64 = call(quant,sign,hi,lo) {"function":"feedback"}
+  pos:usize = int.add.checked(decays,k)
+  hpos:usize = int.add.checked(p,word)
+  lpos:usize = int.add.checked(hpos,word)
+  _ = buffer.store.u64.le(todata,pos,rho)
+  _ = buffer.store.u64.le(todata,p,news)
+  _ = buffer.store.u64.le(todata,hpos,newh)
+  _ = buffer.store.u64.le(todata,lpos,newl)
+  next_k:usize = int.add.checked(k,word)
+  next_p:usize = int.add.checked(lpos,word)
+  done:bool = compare.eq(next_k,limit)
+  branch done finish() fetch(fromdata,todata,t,a,b,c,quant,next_k,next_p)
+block finish()
+  success:u32 = const() {"value":0}
+  ret(success)
+end
