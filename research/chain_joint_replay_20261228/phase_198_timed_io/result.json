@@ -1,0 +1,348 @@
+{
+  "arms": {
+    "A": {
+      "absent_commit": 0,
+      "announcements": 13,
+      "cases": 12,
+      "changed_commit_ns": {
+        "maximum": 3498025898,
+        "median": 988135963.0,
+        "minimum": 65152781,
+        "n": 16
+      },
+      "expired_before_commit": 1,
+      "expired_before_server": 1,
+      "failed_other": 0,
+      "first_failed_announcement": 10,
+      "first_failed_query": 2,
+      "header_timeouts": 13,
+      "no_query_attempted": 10,
+      "passed": 0,
+      "per_selector": {
+        "10": 0,
+        "11": 0,
+        "12": 0
+      },
+      "queries": 3,
+      "readbacks": 3,
+      "reuse_commit_ns": {
+        "count": 0
+      },
+      "server_refusals": 13,
+      "unaligned": 0
+    },
+    "B": {
+      "absent_commit": 0,
+      "announcements": 14,
+      "cases": 12,
+      "changed_commit_ns": {
+        "maximum": 2282758958,
+        "median": 411039931,
+        "minimum": 31229172,
+        "n": 17
+      },
+      "expired_before_commit": 0,
+      "expired_before_server": 0,
+      "failed_other": 0,
+      "first_failed_announcement": 9,
+      "first_failed_query": 0,
+      "header_timeouts": 9,
+      "no_query_attempted": 9,
+      "passed": 3,
+      "per_selector": {
+        "10": 1,
+        "11": 1,
+        "12": 1
+      },
+      "queries": 8,
+      "readbacks": 13,
+      "reuse_commit_ns": {
+        "maximum": 46059,
+        "median": 39159,
+        "minimum": 33979,
+        "n": 5
+      },
+      "server_refusals": 9,
+      "unaligned": 0
+    }
+  },
+  "causal_effect_identified": false,
+  "measured_unrelated_processes": false,
+  "positions": [
+    {
+      "arm": "A",
+      "first_failure_kind": [
+        2,
+        2,
+        1
+      ],
+      "group": "1",
+      "passed": 0,
+      "position": "1",
+      "results": [
+        101,
+        101,
+        101
+      ],
+      "slot": "11",
+      "total": 3
+    },
+    {
+      "arm": "B",
+      "first_failure_kind": [
+        null,
+        null,
+        null
+      ],
+      "group": "1",
+      "passed": 3,
+      "position": "2",
+      "results": [
+        0,
+        0,
+        0
+      ],
+      "slot": "12",
+      "total": 3
+    },
+    {
+      "arm": "B",
+      "first_failure_kind": [
+        2,
+        2,
+        2
+      ],
+      "group": "1",
+      "passed": 0,
+      "position": "3",
+      "results": [
+        101,
+        101,
+        101
+      ],
+      "slot": "13",
+      "total": 3
+    },
+    {
+      "arm": "A",
+      "first_failure_kind": [
+        2,
+        2,
+        2
+      ],
+      "group": "1",
+      "passed": 0,
+      "position": "4",
+      "results": [
+        101,
+        101,
+        101
+      ],
+      "slot": "14",
+      "total": 3
+    },
+    {
+      "arm": "B",
+      "first_failure_kind": [
+        2,
+        2,
+        2
+      ],
+      "group": "2",
+      "passed": 0,
+      "position": "1",
+      "results": [
+        101,
+        101,
+        101
+      ],
+      "slot": "21",
+      "total": 3
+    },
+    {
+      "arm": "A",
+      "first_failure_kind": [
+        2,
+        2,
+        2
+      ],
+      "group": "2",
+      "passed": 0,
+      "position": "2",
+      "results": [
+        101,
+        101,
+        101
+      ],
+      "slot": "22",
+      "total": 3
+    },
+    {
+      "arm": "A",
+      "first_failure_kind": [
+        2,
+        1,
+        2
+      ],
+      "group": "2",
+      "passed": 0,
+      "position": "3",
+      "results": [
+        101,
+        101,
+        101
+      ],
+      "slot": "23",
+      "total": 3
+    },
+    {
+      "arm": "B",
+      "first_failure_kind": [
+        2,
+        2,
+        2
+      ],
+      "group": "2",
+      "passed": 0,
+      "position": "4",
+      "results": [
+        101,
+        101,
+        101
+      ],
+      "slot": "24",
+      "total": 3
+    }
+  ],
+  "production_activation": false,
+  "program": "6d881c8dd86aa6c6be29cc95d826ea55d6455c7ff1343cc16a3053a310967970",
+  "roster": "aff7c61c74e6fd05be77b8ce28ecfb69e72ab255584fac8cf262c229f2426145",
+  "sequence": [
+    "ABBA",
+    "BAAB"
+  ],
+  "serving_sync_B": {
+    "absolute_deadline": {
+      "any_individual_over_200ms": 8,
+      "commit_ns": {
+        "maximum": 2282758958,
+        "median": 1206264319,
+        "minimum": 411039931,
+        "n": 9
+      },
+      "db_ns": {
+        "maximum": 394583000,
+        "median": 246800000,
+        "minimum": 42595000,
+        "n": 9
+      },
+      "dir_ns": {
+        "maximum": 771762000,
+        "median": 177138000,
+        "minimum": 57983000,
+        "n": 9
+      },
+      "journal_first_ns": {
+        "maximum": 574273000,
+        "median": 100867000,
+        "minimum": 60302000,
+        "n": 9
+      },
+      "journal_second_ns": {
+        "maximum": 694751000,
+        "median": 298824000,
+        "minimum": 73958000,
+        "n": 9
+      },
+      "longest_count": {
+        "db": 2,
+        "dir": 3,
+        "journal_first": 0,
+        "journal_second": 4
+      },
+      "over_200ms": 9,
+      "over_250ms": 9,
+      "residual_ns": {
+        "maximum": 801601958,
+        "median": 139567581,
+        "minimum": 49266931,
+        "n": 9
+      },
+      "residual_over_200ms": 3,
+      "sum_ns": {
+        "maximum": 1858631000,
+        "median": 911174000,
+        "minimum": 361773000,
+        "n": 9
+      },
+      "sync_share_ppm": {
+        "maximum": 930153,
+        "median": 877377,
+        "minimum": 636726,
+        "n": 9
+      }
+    },
+    "ok": {
+      "any_individual_over_200ms": 0,
+      "commit_ns": {
+        "maximum": 49307856,
+        "median": 34189178.0,
+        "minimum": 31229172,
+        "n": 8
+      },
+      "db_ns": {
+        "maximum": 9509000,
+        "median": 5412000.0,
+        "minimum": 4335000,
+        "n": 8
+      },
+      "dir_ns": {
+        "maximum": 15308000,
+        "median": 7974000.0,
+        "minimum": 6007000,
+        "n": 8
+      },
+      "journal_first_ns": {
+        "maximum": 14689000,
+        "median": 9871500.0,
+        "minimum": 7752000,
+        "n": 8
+      },
+      "journal_second_ns": {
+        "maximum": 20176000,
+        "median": 8548000.0,
+        "minimum": 5607000,
+        "n": 8
+      },
+      "longest_count": {
+        "db": 1,
+        "dir": 1,
+        "journal_first": 4,
+        "journal_second": 2
+      },
+      "over_200ms": 0,
+      "over_250ms": 0,
+      "residual_ns": {
+        "maximum": 1082856,
+        "median": 387334.5,
+        "minimum": 277172,
+        "n": 8
+      },
+      "residual_over_200ms": 0,
+      "sum_ns": {
+        "maximum": 48225000,
+        "median": 33746500.0,
+        "minimum": 30952000,
+        "n": 8
+      },
+      "sync_share_ppm": {
+        "maximum": 991163,
+        "median": 988487.0,
+        "minimum": 978038,
+        "n": 8
+      }
+    }
+  },
+  "storage": "ext4 259:2",
+  "tree": "1ce7a71f52cb8c0de194a5fa8e92a5875d2df254"
+}
