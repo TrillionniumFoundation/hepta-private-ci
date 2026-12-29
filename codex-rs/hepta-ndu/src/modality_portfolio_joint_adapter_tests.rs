@@ -346,3 +346,90 @@ fn clean_and_committed_menus_follow_the_original_owner_policy() {
         [true, false, false, false, false],
     );
 }
+
+fn assert_public_menu_projection(owner: &SessionV1) {
+    let before = owner.snapshot();
+    let outputs = owner.output_digests();
+    let expected = owner.ready_menu_v1().map(|menu| {
+        for row in &menu {
+            assert_eq!(owner.action_cost(row.action), row.cost_macs);
+        }
+        menu.into_iter()
+            .filter(|row| row.eligible)
+            .map(|row| (row.action, row.cost_macs))
+            .collect::<Vec<_>>()
+    });
+    assert_eq!(owner.eligible_actions(), expected);
+    assert_eq!(owner.snapshot(), before);
+    assert_eq!(owner.output_digests(), outputs);
+}
+
+#[test]
+fn public_menu_projection_matches_the_joint_adapter_across_owner_phases() {
+    for policy in [
+        PolicyV1::Adaptive,
+        PolicyV1::Clean,
+        PolicyV1::Committed(vec![ModalityV1::Video, ModalityV1::Audio]),
+    ] {
+        let mut owner = session(policy);
+        for turn in 0..=2u8 {
+            assert_public_menu_projection(&owner);
+            let eligible = owner.eligible_actions().unwrap();
+            let action = eligible
+                .iter()
+                .find(|(action, _)| matches!(action, ActionV1::Refine(_)))
+                .or_else(|| eligible.first())
+                .unwrap()
+                .0;
+            let before = owner.snapshot();
+            let result: Result<_, PortfolioError> = owner.choose_joint_v1(before, |_, _, menu| {
+                assert_eq!(
+                    menu.iter()
+                        .filter(|row| row.eligible)
+                        .map(|row| (row.action, row.cost_macs))
+                        .collect::<Vec<_>>(),
+                    eligible,
+                );
+                Ok(value_table(
+                    menu,
+                    menu.map(|row| if row.action == action { 1.0 } else { 0.0 }),
+                ))
+            });
+            let (selected, pending) = result.unwrap();
+            assert_eq!(selected.action, action);
+            assert_eq!(
+                owner.eligible_actions(),
+                Err(PortfolioError::PendingExecution)
+            );
+            assert_public_menu_projection(&owner);
+            match action {
+                ActionV1::Refine(modality) => {
+                    let mut hashes = pending.latent_digests;
+                    hashes[modality as usize] = digest(70 + turn);
+                    owner
+                        .confirm_refinement(pending.session_id, pending.version, modality, hashes)
+                        .unwrap();
+                }
+                ActionV1::Emit => {
+                    owner
+                        .confirm_emission(
+                            pending.session_id,
+                            pending.version,
+                            pending.joint_digest(),
+                            [
+                                digest(/*tag*/ 90),
+                                digest(/*tag*/ 91),
+                                digest(/*tag*/ 92),
+                                digest(/*tag*/ 93),
+                            ],
+                        )
+                        .unwrap();
+                    assert_eq!(owner.eligible_actions(), Err(PortfolioError::Sealed));
+                    assert_public_menu_projection(&owner);
+                    break;
+                }
+            }
+        }
+        assert_eq!(owner.snapshot().phase, PhaseV1::Sealed);
+    }
+}

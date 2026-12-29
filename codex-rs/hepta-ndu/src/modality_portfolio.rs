@@ -8,7 +8,7 @@ use std::fmt;
 use codex_hepta_types::Digest32;
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
-pub(crate) enum ModalityV1 {
+pub enum ModalityV1 {
     Text,
     Audio,
     Image,
@@ -16,20 +16,20 @@ pub(crate) enum ModalityV1 {
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
-pub(crate) enum ActionV1 {
+pub enum ActionV1 {
     Emit,
     Refine(ModalityV1),
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
-pub(crate) enum PolicyV1 {
+pub enum PolicyV1 {
     Adaptive,
     Committed(Vec<ModalityV1>),
     Clean,
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
-pub(crate) struct ConfigV1 {
+pub struct ConfigV1 {
     pub session_id: u64,
     pub q_index: u32,
     pub q_digest: Digest32,
@@ -43,7 +43,7 @@ pub(crate) struct ConfigV1 {
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
-pub(crate) enum PhaseV1 {
+pub enum PhaseV1 {
     Ready,
     AwaitRefinement(ModalityV1),
     AwaitOutputs,
@@ -51,7 +51,7 @@ pub(crate) enum PhaseV1 {
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
-pub(crate) struct SnapshotV1 {
+pub struct SnapshotV1 {
     pub session_id: u64,
     pub version: u64,
     pub remaining_macs: u64,
@@ -84,21 +84,21 @@ pub(crate) fn bundle_digest(domain: &[u8], hashes: &[Digest32; 4]) -> Digest32 {
 }
 
 #[derive(Clone, Copy, Debug, PartialEq)]
-pub(crate) struct ActionValueV1 {
+pub struct ActionValueV1 {
     pub action: ActionV1,
     pub value: f64,
     pub cost_macs: u64,
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
-pub(crate) struct OwnerMenuEntryV1 {
+pub struct OwnerMenuEntryV1 {
     pub action: ActionV1,
     pub cost_macs: u64,
     pub eligible: bool,
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
-pub(crate) enum PortfolioError {
+pub enum PortfolioError {
     InvalidConfiguration,
     InvalidProfile,
     InvalidTable,
@@ -124,7 +124,7 @@ impl fmt::Display for PortfolioError {
 impl Error for PortfolioError {}
 
 #[derive(Clone, Debug, Eq, PartialEq)]
-pub(crate) struct SessionV1 {
+pub struct SessionV1 {
     config: ConfigV1,
     state: SnapshotV1,
     output_digests: Option<[Digest32; 4]>,
@@ -170,6 +170,51 @@ impl SessionV1 {
         self.output_digests
     }
 
+    /// Registered physical cost, including for an ineligible zero placeholder.
+    pub fn action_cost(&self, action: ActionV1) -> u64 {
+        match action {
+            ActionV1::Emit => self.config.decoder_macs.into_iter().sum(),
+            ActionV1::Refine(modality) => self.config.refine_macs[modality as usize],
+        }
+    }
+
+    /// Immutable MP1 profile and policy identity, separate from live state.
+    /// This does not authenticate the caller's declared Q-profile digest.
+    pub fn profile_digest(&self) -> Digest32 {
+        let mut bytes = b"hepta.modality-portfolio.profile.v1\0".to_vec();
+        bytes.extend_from_slice(&self.config.q_index.to_be_bytes());
+        bytes.extend_from_slice(self.config.q_digest.as_array());
+        for cost in [self.config.budget_macs, self.config.init_macs]
+            .into_iter()
+            .chain(self.config.decoder_macs)
+            .chain(self.config.refine_macs)
+        {
+            bytes.extend_from_slice(&cost.to_be_bytes());
+        }
+        bytes.extend_from_slice(&self.config.max_refinements.to_be_bytes());
+        match &self.config.policy {
+            PolicyV1::Adaptive => bytes.push(0),
+            PolicyV1::Clean => bytes.push(1),
+            PolicyV1::Committed(plan) => {
+                bytes.push(2);
+                bytes.push(plan.len() as u8);
+                bytes.extend(plan.iter().map(|modality| *modality as u8));
+            }
+        }
+        Digest32::of_bytes(&bytes)
+    }
+
+    /// Read owner feasibility without charging or executing.
+    /// Costs are MP1 dense MAC units, not latency or Bellman structural work.
+    pub fn eligible_actions(&self) -> Result<Vec<(ActionV1, u64)>, PortfolioError> {
+        Ok(self
+            .ready_menu_v1()?
+            .into_iter()
+            .filter(|row| row.eligible)
+            .map(|row| (row.action, row.cost_macs))
+            .collect())
+    }
+
     fn check_version(&self, session_id: u64, version: u64) -> Result<(), PortfolioError> {
         if self.state.phase == PhaseV1::Sealed {
             return Err(PortfolioError::Sealed);
@@ -181,10 +226,7 @@ impl SessionV1 {
     }
 
     fn registered_cost_v1(&self, action: ActionV1) -> u64 {
-        match action {
-            ActionV1::Emit => 330_240,
-            ActionV1::Refine(m) => self.config.refine_macs[m as usize],
-        }
+        self.action_cost(action)
     }
 
     fn eligible_action_v1(&self, action: ActionV1, cost_macs: u64, depth: u16) -> bool {
@@ -298,7 +340,7 @@ impl SessionV1 {
     ///
     /// The evaluator must not dispatch external work or manufacture confirmation.
     /// This method returns the original owner's pending snapshot after selection.
-    pub(crate) fn choose_joint_v1<F, E>(
+    pub fn choose_joint_v1<F, E>(
         &mut self,
         expected: SnapshotV1,
         evaluate: F,

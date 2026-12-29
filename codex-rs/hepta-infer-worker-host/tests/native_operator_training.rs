@@ -67,6 +67,7 @@ mod training_owners;
 
 use fixture::digest;
 use fixture::id;
+use operator_action_sample as score_semantics;
 use operator_action_sample::NativeActionMemoryIngressV1;
 use operator_action_sample::NativeCalibratedDatasetV1;
 use operator_action_sample::OperatorResult;

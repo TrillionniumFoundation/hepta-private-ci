@@ -27,6 +27,8 @@ use tokio::time::timeout;
 
 #[path = "support/operator_training_fixture.rs"]
 mod fixture;
+#[path = "../src/operator_score_semantics.rs"]
+mod score_semantics;
 use fixture::OperatorResult;
 
 fn binary(name: &str) -> OperatorResult<PathBuf> {

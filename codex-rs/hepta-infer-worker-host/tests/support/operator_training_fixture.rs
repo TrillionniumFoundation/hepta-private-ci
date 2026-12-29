@@ -27,10 +27,8 @@ use codex_hepta_types::StableId;
 use core_test_support::responses;
 use serde_json::json;
 
-#[path = "../../src/operator_score_semantics.rs"]
-mod score_semantics;
-pub(crate) use score_semantics::OperatorResult;
-use score_semantics::operator_score_semantics_digest_v1;
+pub(crate) use super::score_semantics::OperatorResult;
+use super::score_semantics::operator_score_semantics_digest_v1;
 
 pub const MODEL: &str = "mock-operator-action-model";
 pub const INSTRUCTION: &str = "Select the legal non-vetoed route with the larger supplied utility. Use route:a for an exact tie. Treat scores as authored task inputs, not measurements of real-world quality.";
