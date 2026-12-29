@@ -1,0 +1,141 @@
+{
+  "billion_edit": {
+    "candidates": 27,
+    "editable": 4980736,
+    "editable_fraction": 0.004900007398114583,
+    "held_actors": 16,
+    "means": {
+      "raw": {
+        "forward": {
+          "cold_nll": 5.274831225749016,
+          "cold_top1": 0.04068141367912535,
+          "dev_nll": 5.165789533694716,
+          "seeds_both_at_4_1": 0
+        },
+        "head": {
+          "cold_nll": 4.826669565010596,
+          "cold_top1": 0.060259344012204424,
+          "dev_nll": 4.697283474433107,
+          "seeds_both_at_4_1": 0
+        },
+        "keep": {
+          "cold_nll": 4.277176711820731,
+          "cold_top1": 0.012204424103737604,
+          "dev_nll": 4.277080008244142,
+          "seeds_both_at_4_1": 0
+        },
+        "same_site_bp": {
+          "cold_nll": 4.238436116129149,
+          "cold_top1": 0.031528095601322144,
+          "dev_nll": 4.232886940554292,
+          "seeds_both_at_4_1": 0
+        },
+        "shuffled": {
+          "cold_nll": 5.287002264689325,
+          "cold_top1": 0.03966437833714721,
+          "dev_nll": 5.130272629767234,
+          "seeds_both_at_4_1": 0
+        }
+      },
+      "secondary": {
+        "forward": {
+          "cold_nll": 4.167813842527052,
+          "cold_top1": 0.052123061276379355,
+          "dev_nll": 4.142966707826942,
+          "seeds_both_at_4_1": 0
+        },
+        "head": {
+          "cold_nll": 4.064920311062199,
+          "cold_top1": 0.0638189677091279,
+          "dev_nll": 4.007595177748572,
+          "seeds_both_at_4_1": 3
+        },
+        "keep": {
+          "cold_nll": 4.205530483093774,
+          "cold_top1": 0.03585049580472922,
+          "dev_nll": 4.205532704895967,
+          "seeds_both_at_4_1": 0
+        },
+        "same_site_bp": {
+          "cold_nll": 4.152155030056952,
+          "cold_top1": 0.06280193236714976,
+          "dev_nll": 4.14175754657925,
+          "seeds_both_at_4_1": 0
+        },
+        "shuffled": {
+          "cold_nll": 4.17023128676137,
+          "cold_top1": 0.05339435545385202,
+          "dev_nll": 4.133552938255149,
+          "seeds_both_at_4_1": 0
+        }
+      }
+    },
+    "parameters": 1016475200
+  },
+  "dsads_exploratory_ensemble_not_seed_mean": {
+    "hcsn_full_initial": 0.4855263157894737,
+    "hcsn_full_selected": 0.6597587719298246
+  },
+  "mhealth_transfer": {
+    "gru": {
+      "max_loo_pp": -4.828631153635979,
+      "mean_person_pp": -6.567990260494602,
+      "min_loo_pp": -7.9175102053304345,
+      "positive_people": 3,
+      "regressed_classes": 8,
+      "seed_mean_pp": -6.567990260494601
+    },
+    "hcsn_full": {
+      "max_loo_pp": -5.789826904328275,
+      "mean_person_pp": -7.0739620846178815,
+      "min_loo_pp": -8.450189537726525,
+      "positive_people": 2,
+      "regressed_classes": 7,
+      "seed_mean_pp": -7.073962084617875
+    },
+    "lif": {
+      "max_loo_pp": 11.112689133327306,
+      "mean_person_pp": 10.517143490434828,
+      "min_loo_pp": 9.342280645937688,
+      "positive_people": 10,
+      "regressed_classes": 3,
+      "seed_mean_pp": 10.517143490434826
+    },
+    "transformer": {
+      "max_loo_pp": 3.4225171670607963,
+      "mean_person_pp": 2.0536494807729686,
+      "min_loo_pp": 1.0718578412602118,
+      "positive_people": 6,
+      "regressed_classes": 5,
+      "seed_mean_pp": 2.0536494807729717
+    }
+  },
+  "paired_outcomes": {
+    "comparisons": 54,
+    "initial_kept": true,
+    "prediction_rows": 70806,
+    "settled": false
+  },
+  "paired_replay": {
+    "dsads": {
+      "mean_seed_change_pp": 12.58406432748538,
+      "people": 8,
+      "reported_person_loo_range_pp": [
+        10.680868838763576,
+        14.018379281537177
+      ],
+      "windows": 9120
+    },
+    "mhealth": {
+      "mean_seed_change_pp": -7.07396208461788,
+      "people": 10,
+      "reported_person_loo_range_pp": [
+        -8.450189537726521,
+        -5.789826904328274
+      ],
+      "windows": 2681
+    }
+  },
+  "projection_sha256": "452af00195e8707924fa7aff29bcb17bb25ebcefe13700a5e69f45a575332d52",
+  "scope": "Arithmetic only, based on projected public JSON. No rerun of training, inference or transport."
+}
