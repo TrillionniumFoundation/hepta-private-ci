@@ -1,0 +1,1672 @@
+{
+  "schema": "hepta.causal-semantic.public-issues.v1",
+  "query": "repo:OWNER/NAME is:issue created:<2026-12-25 label:\"LABEL\"",
+  "order": "created descending, no state restriction, 60 max per search, 12 max per class and repository after screening",
+  "eligibility": "Require an exact public issue URL, exact target labels, normalized title, stable metadata and descending issue number after screening. Serialize by SHA-256 of repo#number.",
+  "url": "https://github.com/{repo}/issues/{id}",
+  "collection_date": "2026-12-29",
+  "collection": "GitHub get_repo, label catalog, search_issues, fetch_issue. The second read checks metadata consistency, not future labels or independent validation.",
+  "issue_vs_pr": "Verified /issues/ links on both requests. No /pull/ links retained.",
+  "local_input_policy": "Keep normalized tokens in issues.json local and out of publication. Only publish public IDs, classification targets, aggregate statistics and non-reconstructive model events.",
+  "local_input_sha256": "0d1d44bacc39ef3c0d3e4b4d604fa0d5bc9411681d6c132b1061e4e1d4f9ca0b",
+  "total": 453,
+  "repositories": {
+    "sqlalchemy/sqlalchemy": {
+      "visibility": "public",
+      "repository_id": "159271175",
+      "queries": {
+        "bug": {
+          "ok": true,
+          "rows": 60,
+          "at_limit": true,
+          "retries": 0
+        },
+        "enhancement": {
+          "ok": true,
+          "rows": 0,
+          "at_limit": false,
+          "retries": 0
+        },
+        "new feature": {
+          "ok": true,
+          "rows": 0,
+          "at_limit": false,
+          "retries": 0
+        },
+        "feature request": {
+          "ok": true,
+          "rows": 0,
+          "at_limit": false,
+          "retries": 0
+        },
+        "feature": {
+          "ok": true,
+          "rows": 60,
+          "at_limit": true,
+          "retries": 0
+        },
+        "documentation": {
+          "ok": true,
+          "rows": 60,
+          "at_limit": true,
+          "retries": 0
+        },
+        "docs": {
+          "ok": true,
+          "rows": 0,
+          "at_limit": false,
+          "retries": 0
+        },
+        "test": {
+          "ok": true,
+          "rows": 0,
+          "at_limit": false,
+          "retries": 0
+        },
+        "tests": {
+          "ok": true,
+          "rows": 60,
+          "at_limit": true,
+          "retries": 0
+        },
+        "testing": {
+          "ok": true,
+          "rows": 0,
+          "at_limit": false,
+          "retries": 0
+        }
+      },
+      "sampling": {
+        "search_rows": 240,
+        "not_issue_or_wrong_repo": 0,
+        "unexpected_date": 0,
+        "duplicate_id": 3,
+        "unique_issue_numbers": 237,
+        "unstable": 0,
+        "mixed_or_unknown": 56,
+        "privacy_or_format": 3,
+        "eligible_before_cap": 178,
+        "retained": 48,
+        "manual_privacy_removed": 0,
+        "over_cap": 130
+      },
+      "retained_issue_numbers": [
+        13889,
+        13888,
+        13880,
+        13863,
+        13856,
+        13852,
+        13851,
+        13850,
+        13846,
+        13844,
+        13840,
+        13832,
+        13831,
+        13825,
+        13822,
+        13784,
+        13773,
+        13666,
+        13630,
+        13563,
+        13445,
+        13357,
+        13328,
+        13132,
+        13079,
+        12881,
+        12877,
+        12853,
+        12668,
+        12496,
+        12287,
+        12195,
+        12108,
+        12097,
+        11622,
+        10859,
+        10747,
+        10373,
+        10332,
+        9691,
+        9517,
+        9154,
+        8892,
+        8780,
+        8432,
+        8375,
+        8360,
+        8285
+      ],
+      "individual_recheck": {
+        "verified": 48,
+        "retrievals": 48
+      }
+    },
+    "pydantic/pydantic": {
+      "visibility": "public",
+      "repository_id": "90194616",
+      "queries": {
+        "bug": {
+          "ok": true,
+          "rows": 0,
+          "at_limit": false,
+          "retries": 0
+        },
+        "enhancement": {
+          "ok": true,
+          "rows": 0,
+          "at_limit": false,
+          "retries": 0
+        },
+        "new feature": {
+          "ok": true,
+          "rows": 0,
+          "at_limit": false,
+          "retries": 0
+        },
+        "feature request": {
+          "ok": true,
+          "rows": 60,
+          "at_limit": true,
+          "retries": 0
+        },
+        "feature": {
+          "ok": true,
+          "rows": 0,
+          "at_limit": false,
+          "retries": 0
+        },
+        "documentation": {
+          "ok": true,
+          "rows": 60,
+          "at_limit": true,
+          "retries": 0
+        },
+        "docs": {
+          "ok": true,
+          "rows": 0,
+          "at_limit": false,
+          "retries": 0
+        },
+        "test": {
+          "ok": true,
+          "rows": 0,
+          "at_limit": false,
+          "retries": 0
+        },
+        "tests": {
+          "ok": true,
+          "rows": 2,
+          "at_limit": false,
+          "retries": 0
+        },
+        "testing": {
+          "ok": true,
+          "rows": 0,
+          "at_limit": false,
+          "retries": 0
+        }
+      },
+      "sampling": {
+        "search_rows": 122,
+        "not_issue_or_wrong_repo": 0,
+        "unexpected_date": 0,
+        "duplicate_id": 0,
+        "unique_issue_numbers": 122,
+        "unstable": 0,
+        "mixed_or_unknown": 5,
+        "privacy_or_format": 4,
+        "eligible_before_cap": 113,
+        "retained": 25,
+        "manual_privacy_removed": 1,
+        "over_cap": 87
+      },
+      "retained_issue_numbers": [
+        14456,
+        14421,
+        14381,
+        14272,
+        14264,
+        14063,
+        14019,
+        13888,
+        13822,
+        13799,
+        13791,
+        13784,
+        13783,
+        13762,
+        13422,
+        12775,
+        12769,
+        11796,
+        11561,
+        11491,
+        11316,
+        11096,
+        11020,
+        10908,
+        9734
+      ],
+      "individual_recheck": {
+        "verified": 25,
+        "retrievals": 25
+      }
+    },
+    "expressjs/express": {
+      "visibility": "public",
+      "repository_id": "237159",
+      "queries": {
+        "bug": {
+          "ok": true,
+          "rows": 60,
+          "at_limit": true,
+          "retries": 0
+        },
+        "enhancement": {
+          "ok": true,
+          "rows": 60,
+          "at_limit": true,
+          "retries": 0
+        },
+        "new feature": {
+          "ok": true,
+          "rows": 0,
+          "at_limit": false,
+          "retries": 0
+        },
+        "feature request": {
+          "ok": true,
+          "rows": 0,
+          "at_limit": false,
+          "retries": 0
+        },
+        "feature": {
+          "ok": true,
+          "rows": 0,
+          "at_limit": false,
+          "retries": 0
+        },
+        "documentation": {
+          "ok": true,
+          "rows": 0,
+          "at_limit": false,
+          "retries": 0
+        },
+        "docs": {
+          "ok": true,
+          "rows": 60,
+          "at_limit": true,
+          "retries": 0
+        },
+        "test": {
+          "ok": true,
+          "rows": 0,
+          "at_limit": false,
+          "retries": 0
+        },
+        "tests": {
+          "ok": true,
+          "rows": 12,
+          "at_limit": false,
+          "retries": 0
+        },
+        "testing": {
+          "ok": true,
+          "rows": 0,
+          "at_limit": false,
+          "retries": 0
+        }
+      },
+      "sampling": {
+        "search_rows": 192,
+        "not_issue_or_wrong_repo": 0,
+        "unexpected_date": 0,
+        "duplicate_id": 1,
+        "unique_issue_numbers": 191,
+        "unstable": 0,
+        "mixed_or_unknown": 3,
+        "privacy_or_format": 5,
+        "eligible_before_cap": 183,
+        "retained": 48,
+        "manual_privacy_removed": 0,
+        "over_cap": 135
+      },
+      "retained_issue_numbers": [
+        7592,
+        7588,
+        7532,
+        7490,
+        7365,
+        7350,
+        7348,
+        7271,
+        7231,
+        7178,
+        7147,
+        7140,
+        6966,
+        6874,
+        6764,
+        6756,
+        6727,
+        6641,
+        6191,
+        6039,
+        5906,
+        5630,
+        5615,
+        5275,
+        5150,
+        5029,
+        5014,
+        5004,
+        4959,
+        4886,
+        4802,
+        4797,
+        4788,
+        4659,
+        4622,
+        4620,
+        4398,
+        4343,
+        4290,
+        4086,
+        3993,
+        3439,
+        3292,
+        3290,
+        3194,
+        2778,
+        2489,
+        2213
+      ],
+      "individual_recheck": {
+        "verified": 48,
+        "retrievals": 48
+      }
+    },
+    "vitejs/vite": {
+      "visibility": "public",
+      "repository_id": "257485422",
+      "queries": {
+        "bug": {
+          "ok": true,
+          "rows": 0,
+          "at_limit": false,
+          "retries": 0
+        },
+        "enhancement": {
+          "ok": true,
+          "rows": 60,
+          "at_limit": true,
+          "retries": 0
+        },
+        "new feature": {
+          "ok": true,
+          "rows": 0,
+          "at_limit": false,
+          "retries": 0
+        },
+        "feature request": {
+          "ok": true,
+          "rows": 0,
+          "at_limit": false,
+          "retries": 0
+        },
+        "feature": {
+          "ok": true,
+          "rows": 0,
+          "at_limit": false,
+          "retries": 0
+        },
+        "documentation": {
+          "ok": true,
+          "rows": 60,
+          "at_limit": true,
+          "retries": 0
+        },
+        "docs": {
+          "ok": true,
+          "rows": 0,
+          "at_limit": false,
+          "retries": 0
+        },
+        "test": {
+          "ok": true,
+          "rows": 6,
+          "at_limit": false,
+          "retries": 0
+        },
+        "tests": {
+          "ok": true,
+          "rows": 0,
+          "at_limit": false,
+          "retries": 0
+        },
+        "testing": {
+          "ok": true,
+          "rows": 0,
+          "at_limit": false,
+          "retries": 0
+        }
+      },
+      "sampling": {
+        "search_rows": 126,
+        "not_issue_or_wrong_repo": 0,
+        "unexpected_date": 0,
+        "duplicate_id": 0,
+        "unique_issue_numbers": 126,
+        "unstable": 0,
+        "mixed_or_unknown": 1,
+        "privacy_or_format": 7,
+        "eligible_before_cap": 118,
+        "retained": 29,
+        "manual_privacy_removed": 1,
+        "over_cap": 88
+      },
+      "retained_issue_numbers": [
+        24326,
+        23905,
+        23840,
+        23504,
+        23451,
+        23220,
+        23151,
+        23150,
+        23122,
+        22975,
+        22772,
+        22641,
+        21182,
+        19373,
+        19201,
+        19109,
+        19035,
+        18920,
+        18835,
+        18392,
+        18264,
+        18068,
+        17892,
+        17700,
+        11175,
+        9973,
+        9492,
+        3106,
+        2646
+      ],
+      "individual_recheck": {
+        "verified": 29,
+        "retrievals": 29
+      }
+    },
+    "serde-rs/serde": {
+      "visibility": "public",
+      "repository_id": "14367737",
+      "queries": {
+        "bug": {
+          "ok": true,
+          "rows": 60,
+          "at_limit": true,
+          "retries": 0
+        },
+        "enhancement": {
+          "ok": true,
+          "rows": 60,
+          "at_limit": true,
+          "retries": 0
+        },
+        "new feature": {
+          "ok": true,
+          "rows": 0,
+          "at_limit": false,
+          "retries": 0
+        },
+        "feature request": {
+          "ok": true,
+          "rows": 0,
+          "at_limit": false,
+          "retries": 0
+        },
+        "feature": {
+          "ok": true,
+          "rows": 0,
+          "at_limit": false,
+          "retries": 0
+        },
+        "documentation": {
+          "ok": true,
+          "rows": 0,
+          "at_limit": false,
+          "retries": 0
+        },
+        "docs": {
+          "ok": true,
+          "rows": 60,
+          "at_limit": true,
+          "retries": 0
+        },
+        "test": {
+          "ok": true,
+          "rows": 0,
+          "at_limit": false,
+          "retries": 0
+        },
+        "tests": {
+          "ok": true,
+          "rows": 9,
+          "at_limit": false,
+          "retries": 0
+        },
+        "testing": {
+          "ok": true,
+          "rows": 0,
+          "at_limit": false,
+          "retries": 0
+        }
+      },
+      "sampling": {
+        "search_rows": 189,
+        "not_issue_or_wrong_repo": 0,
+        "unexpected_date": 0,
+        "duplicate_id": 0,
+        "unique_issue_numbers": 189,
+        "unstable": 0,
+        "mixed_or_unknown": 1,
+        "privacy_or_format": 0,
+        "eligible_before_cap": 188,
+        "retained": 45,
+        "manual_privacy_removed": 0,
+        "over_cap": 143
+      },
+      "retained_issue_numbers": [
+        2882,
+        2668,
+        2591,
+        2565,
+        2516,
+        2497,
+        2480,
+        2461,
+        2402,
+        2384,
+        2327,
+        2120,
+        2100,
+        2092,
+        2071,
+        2063,
+        2057,
+        1982,
+        1912,
+        1878,
+        1865,
+        1804,
+        1684,
+        1635,
+        1565,
+        1562,
+        1560,
+        1557,
+        1508,
+        1506,
+        1504,
+        1469,
+        1463,
+        1456,
+        1454,
+        1453,
+        1117,
+        1101,
+        1100,
+        930,
+        688,
+        683,
+        565,
+        411,
+        341
+      ],
+      "individual_recheck": {
+        "verified": 45,
+        "retrievals": 45
+      }
+    },
+    "rustls/rustls": {
+      "visibility": "public",
+      "repository_id": "57920736",
+      "queries": {
+        "bug": {
+          "ok": true,
+          "rows": 0,
+          "at_limit": false,
+          "retries": 0
+        },
+        "enhancement": {
+          "ok": true,
+          "rows": 4,
+          "at_limit": false,
+          "retries": 0
+        },
+        "new feature": {
+          "ok": true,
+          "rows": 0,
+          "at_limit": false,
+          "retries": 0
+        },
+        "feature request": {
+          "ok": true,
+          "rows": 0,
+          "at_limit": false,
+          "retries": 0
+        },
+        "feature": {
+          "ok": true,
+          "rows": 0,
+          "at_limit": false,
+          "retries": 0
+        },
+        "documentation": {
+          "ok": true,
+          "rows": 0,
+          "at_limit": false,
+          "retries": 0
+        },
+        "docs": {
+          "ok": true,
+          "rows": 0,
+          "at_limit": false,
+          "retries": 0
+        },
+        "test": {
+          "ok": true,
+          "rows": 0,
+          "at_limit": false,
+          "retries": 0
+        },
+        "tests": {
+          "ok": true,
+          "rows": 0,
+          "at_limit": false,
+          "retries": 0
+        },
+        "testing": {
+          "ok": true,
+          "rows": 0,
+          "at_limit": false,
+          "retries": 0
+        }
+      },
+      "sampling": {
+        "search_rows": 4,
+        "not_issue_or_wrong_repo": 0,
+        "unexpected_date": 0,
+        "duplicate_id": 0,
+        "unique_issue_numbers": 4,
+        "unstable": 0,
+        "mixed_or_unknown": 0,
+        "privacy_or_format": 0,
+        "eligible_before_cap": 4,
+        "retained": 4,
+        "manual_privacy_removed": 0,
+        "over_cap": 0
+      },
+      "retained_issue_numbers": [
+        1512,
+        19,
+        18,
+        17
+      ],
+      "individual_recheck": {
+        "verified": 4,
+        "retrievals": 4
+      }
+    },
+    "curl/curl": {
+      "visibility": "public",
+      "repository_id": "569041",
+      "queries": {
+        "bug": {
+          "ok": true,
+          "rows": 0,
+          "at_limit": false,
+          "retries": 0
+        },
+        "enhancement": {
+          "ok": true,
+          "rows": 60,
+          "at_limit": true,
+          "retries": 0
+        },
+        "new feature": {
+          "ok": true,
+          "rows": 0,
+          "at_limit": false,
+          "retries": 0
+        },
+        "feature request": {
+          "ok": true,
+          "rows": 0,
+          "at_limit": false,
+          "retries": 0
+        },
+        "feature": {
+          "ok": true,
+          "rows": 0,
+          "at_limit": false,
+          "retries": 0
+        },
+        "documentation": {
+          "ok": true,
+          "rows": 60,
+          "at_limit": true,
+          "retries": 0
+        },
+        "docs": {
+          "ok": true,
+          "rows": 0,
+          "at_limit": false,
+          "retries": 0
+        },
+        "test": {
+          "ok": true,
+          "rows": 0,
+          "at_limit": false,
+          "retries": 0
+        },
+        "tests": {
+          "ok": true,
+          "rows": 60,
+          "at_limit": true,
+          "retries": 0
+        },
+        "testing": {
+          "ok": true,
+          "rows": 0,
+          "at_limit": false,
+          "retries": 0
+        }
+      },
+      "sampling": {
+        "search_rows": 180,
+        "not_issue_or_wrong_repo": 0,
+        "unexpected_date": 0,
+        "duplicate_id": 1,
+        "unique_issue_numbers": 179,
+        "unstable": 0,
+        "mixed_or_unknown": 9,
+        "privacy_or_format": 8,
+        "eligible_before_cap": 162,
+        "retained": 36,
+        "manual_privacy_removed": 0,
+        "over_cap": 126
+      },
+      "retained_issue_numbers": [
+        24493,
+        24408,
+        24285,
+        24139,
+        24107,
+        24088,
+        24060,
+        24020,
+        23983,
+        23940,
+        23882,
+        23836,
+        23820,
+        23809,
+        23488,
+        23440,
+        23372,
+        22958,
+        22609,
+        22344,
+        22098,
+        21970,
+        21873,
+        21567,
+        17977,
+        17974,
+        17685,
+        17222,
+        16707,
+        16229,
+        15730,
+        15483,
+        14941,
+        14845,
+        14824,
+        14714
+      ],
+      "individual_recheck": {
+        "verified": 36,
+        "retrievals": 36
+      }
+    },
+    "catchorg/Catch2": {
+      "visibility": "public",
+      "repository_id": "1062572",
+      "queries": {
+        "bug": {
+          "ok": true,
+          "rows": 60,
+          "at_limit": true,
+          "retries": 0
+        },
+        "enhancement": {
+          "ok": true,
+          "rows": 0,
+          "at_limit": false,
+          "retries": 0
+        },
+        "new feature": {
+          "ok": true,
+          "rows": 0,
+          "at_limit": false,
+          "retries": 0
+        },
+        "feature request": {
+          "ok": true,
+          "rows": 60,
+          "at_limit": true,
+          "retries": 0
+        },
+        "feature": {
+          "ok": true,
+          "rows": 0,
+          "at_limit": false,
+          "retries": 0
+        },
+        "documentation": {
+          "ok": true,
+          "rows": 60,
+          "at_limit": true,
+          "retries": 0
+        },
+        "docs": {
+          "ok": true,
+          "rows": 0,
+          "at_limit": false,
+          "retries": 0
+        },
+        "test": {
+          "ok": true,
+          "rows": 0,
+          "at_limit": false,
+          "retries": 0
+        },
+        "tests": {
+          "ok": true,
+          "rows": 0,
+          "at_limit": false,
+          "retries": 0
+        },
+        "testing": {
+          "ok": true,
+          "rows": 0,
+          "at_limit": false,
+          "retries": 0
+        }
+      },
+      "sampling": {
+        "search_rows": 180,
+        "not_issue_or_wrong_repo": 0,
+        "unexpected_date": 0,
+        "duplicate_id": 0,
+        "unique_issue_numbers": 180,
+        "unstable": 0,
+        "mixed_or_unknown": 0,
+        "privacy_or_format": 1,
+        "eligible_before_cap": 179,
+        "retained": 36,
+        "manual_privacy_removed": 0,
+        "over_cap": 143
+      },
+      "retained_issue_numbers": [
+        3214,
+        3211,
+        3185,
+        3087,
+        3072,
+        3071,
+        3053,
+        3040,
+        3039,
+        3038,
+        3021,
+        3020,
+        3001,
+        2954,
+        2944,
+        2907,
+        2886,
+        2833,
+        2830,
+        2829,
+        2828,
+        2827,
+        2826,
+        2809,
+        2802,
+        2787,
+        2738,
+        2715,
+        2644,
+        2618,
+        2616,
+        2609,
+        2607,
+        2589,
+        2547,
+        2497
+      ],
+      "individual_recheck": {
+        "verified": 36,
+        "retrievals": 36
+      }
+    },
+    "golang-migrate/migrate": {
+      "visibility": "public",
+      "repository_id": "118105436",
+      "queries": {
+        "bug": {
+          "ok": true,
+          "rows": 7,
+          "at_limit": false,
+          "retries": 0
+        },
+        "enhancement": {
+          "ok": true,
+          "rows": 13,
+          "at_limit": false,
+          "retries": 0
+        },
+        "new feature": {
+          "ok": true,
+          "rows": 0,
+          "at_limit": false,
+          "retries": 0
+        },
+        "feature request": {
+          "ok": true,
+          "rows": 0,
+          "at_limit": false,
+          "retries": 0
+        },
+        "feature": {
+          "ok": true,
+          "rows": 0,
+          "at_limit": false,
+          "retries": 0
+        },
+        "documentation": {
+          "ok": true,
+          "rows": 0,
+          "at_limit": false,
+          "retries": 0
+        },
+        "docs": {
+          "ok": true,
+          "rows": 1,
+          "at_limit": false,
+          "retries": 0
+        },
+        "test": {
+          "ok": true,
+          "rows": 0,
+          "at_limit": false,
+          "retries": 0
+        },
+        "tests": {
+          "ok": true,
+          "rows": 0,
+          "at_limit": false,
+          "retries": 0
+        },
+        "testing": {
+          "ok": true,
+          "rows": 0,
+          "at_limit": false,
+          "retries": 0
+        }
+      },
+      "sampling": {
+        "search_rows": 21,
+        "not_issue_or_wrong_repo": 0,
+        "unexpected_date": 0,
+        "duplicate_id": 0,
+        "unique_issue_numbers": 21,
+        "unstable": 0,
+        "mixed_or_unknown": 0,
+        "privacy_or_format": 1,
+        "eligible_before_cap": 20,
+        "retained": 20,
+        "manual_privacy_removed": 0,
+        "over_cap": 0
+      },
+      "retained_issue_numbers": [
+        626,
+        624,
+        607,
+        603,
+        590,
+        540,
+        157,
+        97,
+        77,
+        74,
+        59,
+        56,
+        50,
+        49,
+        26,
+        21,
+        19,
+        15,
+        2,
+        1
+      ],
+      "individual_recheck": {
+        "verified": 20,
+        "retrievals": 20
+      }
+    },
+    "gin-gonic/gin": {
+      "visibility": "public",
+      "repository_id": "20904437",
+      "queries": {
+        "bug": {
+          "ok": true,
+          "rows": 3,
+          "at_limit": false,
+          "retries": 0
+        },
+        "enhancement": {
+          "ok": true,
+          "rows": 48,
+          "at_limit": false,
+          "retries": 0
+        },
+        "new feature": {
+          "ok": true,
+          "rows": 0,
+          "at_limit": false,
+          "retries": 0
+        },
+        "feature request": {
+          "ok": true,
+          "rows": 0,
+          "at_limit": false,
+          "retries": 0
+        },
+        "feature": {
+          "ok": true,
+          "rows": 13,
+          "at_limit": false,
+          "retries": 0
+        },
+        "documentation": {
+          "ok": true,
+          "rows": 0,
+          "at_limit": false,
+          "retries": 0
+        },
+        "docs": {
+          "ok": true,
+          "rows": 0,
+          "at_limit": false,
+          "retries": 0
+        },
+        "test": {
+          "ok": true,
+          "rows": 0,
+          "at_limit": false,
+          "retries": 0
+        },
+        "tests": {
+          "ok": true,
+          "rows": 0,
+          "at_limit": false,
+          "retries": 0
+        },
+        "testing": {
+          "ok": true,
+          "rows": 0,
+          "at_limit": false,
+          "retries": 0
+        }
+      },
+      "sampling": {
+        "search_rows": 64,
+        "not_issue_or_wrong_repo": 0,
+        "unexpected_date": 0,
+        "duplicate_id": 1,
+        "unique_issue_numbers": 63,
+        "unstable": 0,
+        "mixed_or_unknown": 3,
+        "privacy_or_format": 1,
+        "eligible_before_cap": 59,
+        "retained": 12,
+        "manual_privacy_removed": 0,
+        "over_cap": 47
+      },
+      "retained_issue_numbers": [
+        4296,
+        4215,
+        2523,
+        2350,
+        2239,
+        1715,
+        1613,
+        1591,
+        1279,
+        1263,
+        1075,
+        846
+      ],
+      "individual_recheck": {
+        "verified": 12,
+        "retrievals": 12
+      }
+    },
+    "mockito/mockito": {
+      "visibility": "public",
+      "repository_id": "6207167",
+      "queries": {
+        "bug": {
+          "ok": true,
+          "rows": 60,
+          "at_limit": true,
+          "retries": 0
+        },
+        "enhancement": {
+          "ok": true,
+          "rows": 60,
+          "at_limit": true,
+          "retries": 0
+        },
+        "new feature": {
+          "ok": true,
+          "rows": 27,
+          "at_limit": false,
+          "retries": 0
+        },
+        "feature request": {
+          "ok": true,
+          "rows": 0,
+          "at_limit": false,
+          "retries": 0
+        },
+        "feature": {
+          "ok": true,
+          "rows": 0,
+          "at_limit": false,
+          "retries": 0
+        },
+        "documentation": {
+          "ok": true,
+          "rows": 0,
+          "at_limit": false,
+          "retries": 0
+        },
+        "docs": {
+          "ok": true,
+          "rows": 46,
+          "at_limit": false,
+          "retries": 0
+        },
+        "test": {
+          "ok": true,
+          "rows": 0,
+          "at_limit": false,
+          "retries": 0
+        },
+        "tests": {
+          "ok": true,
+          "rows": 0,
+          "at_limit": false,
+          "retries": 0
+        },
+        "testing": {
+          "ok": true,
+          "rows": 0,
+          "at_limit": false,
+          "retries": 0
+        }
+      },
+      "sampling": {
+        "search_rows": 193,
+        "not_issue_or_wrong_repo": 0,
+        "unexpected_date": 0,
+        "duplicate_id": 8,
+        "unique_issue_numbers": 185,
+        "unstable": 0,
+        "mixed_or_unknown": 3,
+        "privacy_or_format": 9,
+        "eligible_before_cap": 173,
+        "retained": 36,
+        "manual_privacy_removed": 0,
+        "over_cap": 137
+      },
+      "retained_issue_numbers": [
+        3659,
+        3536,
+        2110,
+        2093,
+        1900,
+        1803,
+        1797,
+        1668,
+        1656,
+        1636,
+        1623,
+        1621,
+        1593,
+        1589,
+        1532,
+        1531,
+        1514,
+        1509,
+        1438,
+        1431,
+        1364,
+        1325,
+        1266,
+        1262,
+        1254,
+        1252,
+        1249,
+        1225,
+        1191,
+        1117,
+        1088,
+        1086,
+        958,
+        952,
+        945,
+        940
+      ],
+      "individual_recheck": {
+        "verified": 36,
+        "retrievals": 36
+      }
+    },
+    "checkstyle/checkstyle": {
+      "visibility": "public",
+      "repository_id": "12499251",
+      "queries": {
+        "bug": {
+          "ok": true,
+          "rows": 60,
+          "at_limit": true,
+          "retries": 0
+        },
+        "enhancement": {
+          "ok": true,
+          "rows": 0,
+          "at_limit": false,
+          "retries": 0
+        },
+        "new feature": {
+          "ok": true,
+          "rows": 60,
+          "at_limit": true,
+          "retries": 0
+        },
+        "feature request": {
+          "ok": true,
+          "rows": 0,
+          "at_limit": false,
+          "retries": 0
+        },
+        "feature": {
+          "ok": true,
+          "rows": 0,
+          "at_limit": false,
+          "retries": 0
+        },
+        "documentation": {
+          "ok": true,
+          "rows": 7,
+          "at_limit": false,
+          "retries": 0
+        },
+        "docs": {
+          "ok": true,
+          "rows": 0,
+          "at_limit": false,
+          "retries": 0
+        },
+        "test": {
+          "ok": true,
+          "rows": 0,
+          "at_limit": false,
+          "retries": 0
+        },
+        "tests": {
+          "ok": true,
+          "rows": 0,
+          "at_limit": false,
+          "retries": 0
+        },
+        "testing": {
+          "ok": true,
+          "rows": 0,
+          "at_limit": false,
+          "retries": 0
+        }
+      },
+      "sampling": {
+        "search_rows": 127,
+        "not_issue_or_wrong_repo": 0,
+        "unexpected_date": 0,
+        "duplicate_id": 0,
+        "unique_issue_numbers": 127,
+        "unstable": 0,
+        "mixed_or_unknown": 1,
+        "privacy_or_format": 6,
+        "eligible_before_cap": 120,
+        "retained": 30,
+        "manual_privacy_removed": 0,
+        "over_cap": 90
+      },
+      "retained_issue_numbers": [
+        23469,
+        23466,
+        23321,
+        23278,
+        23240,
+        22925,
+        22914,
+        22784,
+        22759,
+        22746,
+        22690,
+        22503,
+        22458,
+        22409,
+        21890,
+        21813,
+        21163,
+        21162,
+        21161,
+        21071,
+        20970,
+        20822,
+        20357,
+        20225,
+        15078,
+        15007,
+        14923,
+        13293,
+        10971,
+        10618
+      ],
+      "individual_recheck": {
+        "verified": 30,
+        "retrievals": 30
+      }
+    },
+    "jekyll/jekyll": {
+      "visibility": "public",
+      "repository_id": "65252",
+      "queries": {
+        "bug": {
+          "ok": true,
+          "rows": 20,
+          "at_limit": false,
+          "retries": 0
+        },
+        "enhancement": {
+          "ok": true,
+          "rows": 5,
+          "at_limit": false,
+          "retries": 0
+        },
+        "new feature": {
+          "ok": true,
+          "rows": 0,
+          "at_limit": false,
+          "retries": 0
+        },
+        "feature request": {
+          "ok": true,
+          "rows": 0,
+          "at_limit": false,
+          "retries": 0
+        },
+        "feature": {
+          "ok": true,
+          "rows": 60,
+          "at_limit": true,
+          "retries": 0
+        },
+        "documentation": {
+          "ok": true,
+          "rows": 60,
+          "at_limit": true,
+          "retries": 0
+        },
+        "docs": {
+          "ok": true,
+          "rows": 0,
+          "at_limit": false,
+          "retries": 0
+        },
+        "test": {
+          "ok": true,
+          "rows": 0,
+          "at_limit": false,
+          "retries": 0
+        },
+        "tests": {
+          "ok": true,
+          "rows": 13,
+          "at_limit": false,
+          "retries": 0
+        },
+        "testing": {
+          "ok": true,
+          "rows": 0,
+          "at_limit": false,
+          "retries": 0
+        }
+      },
+      "sampling": {
+        "search_rows": 158,
+        "not_issue_or_wrong_repo": 0,
+        "unexpected_date": 0,
+        "duplicate_id": 1,
+        "unique_issue_numbers": 157,
+        "unstable": 0,
+        "mixed_or_unknown": 3,
+        "privacy_or_format": 39,
+        "eligible_before_cap": 115,
+        "retained": 48,
+        "manual_privacy_removed": 1,
+        "over_cap": 66
+      },
+      "retained_issue_numbers": [
+        10051,
+        10050,
+        9948,
+        9913,
+        9911,
+        9904,
+        9901,
+        9894,
+        9891,
+        9827,
+        9804,
+        9801,
+        9783,
+        9775,
+        9773,
+        9739,
+        9731,
+        9721,
+        9717,
+        9716,
+        9702,
+        9678,
+        9673,
+        9670,
+        9617,
+        9608,
+        9375,
+        9278,
+        9004,
+        8839,
+        8550,
+        8461,
+        8374,
+        8332,
+        8114,
+        8024,
+        8004,
+        7997,
+        7323,
+        7197,
+        6515,
+        5988,
+        5987,
+        5648,
+        5565,
+        5463,
+        5179,
+        4718
+      ],
+      "individual_recheck": {
+        "verified": 48,
+        "retrievals": 48
+      }
+    },
+    "rubocop/rubocop": {
+      "visibility": "public",
+      "repository_id": "4095287",
+      "queries": {
+        "bug": {
+          "ok": true,
+          "rows": 60,
+          "at_limit": true,
+          "retries": 0
+        },
+        "enhancement": {
+          "ok": true,
+          "rows": 60,
+          "at_limit": true,
+          "retries": 0
+        },
+        "new feature": {
+          "ok": true,
+          "rows": 0,
+          "at_limit": false,
+          "retries": 0
+        },
+        "feature request": {
+          "ok": true,
+          "rows": 60,
+          "at_limit": true,
+          "retries": 0
+        },
+        "feature": {
+          "ok": true,
+          "rows": 0,
+          "at_limit": false,
+          "retries": 0
+        },
+        "documentation": {
+          "ok": true,
+          "rows": 60,
+          "at_limit": true,
+          "retries": 0
+        },
+        "docs": {
+          "ok": true,
+          "rows": 0,
+          "at_limit": false,
+          "retries": 0
+        },
+        "test": {
+          "ok": true,
+          "rows": 0,
+          "at_limit": false,
+          "retries": 0
+        },
+        "tests": {
+          "ok": true,
+          "rows": 0,
+          "at_limit": false,
+          "retries": 0
+        },
+        "testing": {
+          "ok": true,
+          "rows": 0,
+          "at_limit": false,
+          "retries": 0
+        }
+      },
+      "sampling": {
+        "search_rows": 240,
+        "not_issue_or_wrong_repo": 0,
+        "unexpected_date": 0,
+        "duplicate_id": 1,
+        "unique_issue_numbers": 239,
+        "unstable": 0,
+        "mixed_or_unknown": 4,
+        "privacy_or_format": 7,
+        "eligible_before_cap": 228,
+        "retained": 36,
+        "manual_privacy_removed": 0,
+        "over_cap": 192
+      },
+      "retained_issue_numbers": [
+        16722,
+        16672,
+        16640,
+        16628,
+        16571,
+        16550,
+        16520,
+        16252,
+        16197,
+        16168,
+        16166,
+        16149,
+        16141,
+        16140,
+        16105,
+        16013,
+        15855,
+        15732,
+        15726,
+        15606,
+        15571,
+        15554,
+        15509,
+        15467,
+        15287,
+        15052,
+        14918,
+        14827,
+        14552,
+        13951,
+        13886,
+        13858,
+        13295,
+        13182,
+        13128,
+        12652
+      ],
+      "individual_recheck": {
+        "verified": 36,
+        "retrievals": 36
+      }
+    }
+  }
+}
