@@ -1,0 +1,164 @@
+{
+  "size": "0.1B",
+  "sha256": "ca819847affa1045effef51cfedf77678bb1b65207f6b270d414038b0470fe3e",
+  "weights": 100823068,
+  "tensors": 194,
+  "calls": 295,
+  "passed": true,
+  "actions_executed": 0,
+  "results": [
+    {
+      "sample": "old",
+      "scores": {
+        "max": 1.7881393432617188e-06,
+        "different": 13607,
+        "n": 14336
+      },
+      "state": {
+        "max": 7.0,
+        "different": 583032,
+        "n": 1572864
+      },
+      "cpu_seconds": 3.154757640004391,
+      "device_seconds": 3.690332953003235,
+      "flips": 0,
+      "cpu": {
+        "mae": {
+          "PERC": 0.0013704781914135877,
+          "MEM": 0.018557643243191535,
+          "PRED": 0.008350937379351107,
+          "CTRL": 0.00930695139850446,
+          "VERIFY": 0.0008404212663748467,
+          "ACT": 0.00473432840736665,
+          "LEARN": 0.009132932871843025
+        },
+        "max_abs": 0.08734358847141266,
+        "action_match": 0.994140625,
+        "target_nonabstain": 119,
+        "correct_nonabstain": 119,
+        "false_proposal": 3,
+        "predicted_nonabstain": 122
+      },
+      "device": {
+        "mae": {
+          "PERC": 0.0013704729949068906,
+          "MEM": 0.018557637674248895,
+          "PRED": 0.008350937175624294,
+          "CTRL": 0.009306950518237933,
+          "VERIFY": 0.000840418975258217,
+          "ACT": 0.004734326100888087,
+          "LEARN": 0.009132930184527766
+        },
+        "max_abs": 0.08734321594238281,
+        "action_match": 0.994140625,
+        "target_nonabstain": 119,
+        "correct_nonabstain": 119,
+        "false_proposal": 3,
+        "predicted_nonabstain": 122
+      }
+    },
+    {
+      "sample": "new",
+      "scores": {
+        "max": 1.2516975402832031e-06,
+        "different": 13595,
+        "n": 14336
+      },
+      "state": {
+        "max": 8.0,
+        "different": 580488,
+        "n": 1572864
+      },
+      "cpu_seconds": 3.002017726015765,
+      "device_seconds": 2.3025980849924963,
+      "flips": 0,
+      "cpu": {
+        "mae": {
+          "PERC": 0.0013823266459621064,
+          "MEM": 0.018800197571653854,
+          "PRED": 0.008460088453016816,
+          "CTRL": 0.009407306861163534,
+          "VERIFY": 0.0008132494126726897,
+          "ACT": 0.004793151144150798,
+          "LEARN": 0.009244699134569823
+        },
+        "max_abs": 0.08676508814096451,
+        "action_match": 0.990234375,
+        "target_nonabstain": 114,
+        "correct_nonabstain": 110,
+        "false_proposal": 1,
+        "predicted_nonabstain": 111
+      },
+      "device": {
+        "mae": {
+          "PERC": 0.0013823230097358419,
+          "MEM": 0.01880020817760908,
+          "PRED": 0.008460092614864571,
+          "CTRL": 0.009407311313434974,
+          "VERIFY": 0.0008132471789394913,
+          "ACT": 0.004793155098633761,
+          "LEARN": 0.00924470958605661
+        },
+        "max_abs": 0.08676490932703018,
+        "action_match": 0.990234375,
+        "target_nonabstain": 114,
+        "correct_nonabstain": 110,
+        "false_proposal": 1,
+        "predicted_nonabstain": 111
+      }
+    },
+    {
+      "sample": "workflow",
+      "scores": {
+        "max": 8.344650268554688e-07,
+        "different": 11168,
+        "n": 12544
+      },
+      "state": {
+        "max": 6.0,
+        "different": 413546,
+        "n": 3145728
+      },
+      "cpu_seconds": 2.7664056610083207,
+      "device_seconds": 2.239597412990406,
+      "panel": {
+        "parent": {
+          "cpu": {
+            "brier": 0.04847054424018389,
+            "missed": 6,
+            "false_alarm": 4
+          },
+          "device": {
+            "brier": 0.048470598337106256,
+            "missed": 6,
+            "false_alarm": 4
+          },
+          "flips": 0
+        },
+        "edited": {
+          "cpu": {
+            "brier": 0.040631230911255964,
+            "missed": 7,
+            "false_alarm": 0
+          },
+          "device": {
+            "brier": 0.040631206799111565,
+            "missed": 7,
+            "false_alarm": 0
+          },
+          "flips": 0
+        },
+        "n": 256,
+        "groups": 22
+      },
+      "edited": {
+        "max": 8.344650268554688e-07,
+        "different": 11168,
+        "n": 12544
+      }
+    }
+  ],
+  "cpu_calls": 295,
+  "cpu_backend": "host.cpp AVX2 FMA",
+  "cpu_tests": 7
+}
