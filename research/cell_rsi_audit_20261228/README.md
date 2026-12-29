@@ -226,6 +226,16 @@ HOLD 的增益为 1 并不妨碍上述结论；关键是记忆方向不逐步累
 
 独立审阅实际读回最终文稿并核对四项修正，见 [MEMORY_ACTIVITY_COMPOSITION_REVIEW.json](validation/MEMORY_ACTIVITY_COMPOSITION_REVIEW.json)。它分开了 validity 与可读零值、连续 payload 与数字字状态、Q24 输入量化与实际 F32 仿射／sigmoid 舍入。新文稿和审阅未新增训练、评价样本或原生调用，也未测得完整 Hepta 网络的耦合常数。
 
+## 最新联合 NDU 控制器与完整有限 law 增量
+
+交付期间 main 再前进到 `6bb85878eed3cacb0e1f11a18efcae0d610e734e`。本轮审阅其五个提交、30 个文件，按原始 Git 对象和 mode 合入；其中九个 Rust 文件、两个规范文件、19 个有限 law 研究文件，共 354,116 字节。对象清单、源码校验和保存结果复核见 [UPSTREAM_E0FF2D9D_6BB85878_REVIEW.json](validation/UPSTREAM_E0FF2D9D_6BB85878_REVIEW.json)。
+
+这次确有新代码接线：[ResearchJointPortfolioV1](../../codex-rs/hepta-agentd/src/research_joint_portfolio.rs) 固定联合模型、continuation、语义声明及 MP1 成本配置，在一次 owner 状态变更之前完成全部合法动作的估值；执行后的 refinement／四输出交付由单独 ack 确认。动作使用命名模态，估值表保留调用方顺序，避免 encoder 与 MP1 的模态序号混淆。这个研究控制器不会安装到普通 Agentd dispatch，返回权限仍为 DENY_ALL，语义摘要是声明而非已认证观测；它不自动提供普通宿主的独立评价、学习信用或采用链。相同 Rust crate 已变化，早先 324 pass 是旧源码结果，共同树需再运行标准 gate。
+
+新增 [dirichlet_joint_20261228](../../experiments/multimodal_output_portfolio/dirichlet_joint_20261228/README_ZH.md) 将二原子方法推进到任意预先声明的完整有限联合支撑，以固定 Dirichlet prior 的 likelihood mixture 控制所有 row 与访问时刻，再求 reverse-KL 球上的 entropic 上下值。证明包含未见原子的质量分配与边界分支；其条件仍要求固定条件 law、完整支撑与预定 prior，F64 实现没有有向舍入的总体误差保证。
+
+根审阅重新计算三份科学源的 SHA-256，并逐字段比较已有本地／Colab 结果，除 runtime 与耗时外完全相等。两端原日志各有八项测试通过；256 条、每条 4,096 次访问的合成序列中保留了三条 coverage 失败，36 个风险条件保留方法的保守机会成本。这些是上游已完成实验的核查，本轮没有将它们重新计成新增训练或实际自然媒体生成。新 README 所链接的独立 C2c 审阅文档在该固定 main 尚返回 NOT_FOUND，已明确记录，未借此宣称额外独立验证完成。
+
 ## 架构实施次序与尚需建立的结果
 
 逐族的基线源码位置、研究问题和 HIA 验收在 [SEVEN_CELLS.md](SEVEN_CELLS.md)。本轮随后追加的完整数值步、精确记忆、学习门和信用条件以上述冻结执行记录为准；它们已关闭对应的小范围实现／数值核验项，生产整合和一般任务收益仍需如下独立出口。
