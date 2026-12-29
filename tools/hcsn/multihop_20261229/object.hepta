@@ -1,0 +1,28 @@
+hia-asm.v1 hepta.hia.program.v9 hcsn_object_signs
+fn object_row(src:readbuf,dst:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(src:readbuf,dst:mutbuf)
+  begin:usize = const() {"value":0}
+  id:u64 = buffer.load.u64.le(src,begin)
+  nil:u64 = const() {"value":0}
+  none:bool = compare.eq(id,nil)
+  yes:u64 = const() {"value":1090987246}
+  no:u64 = const() {"value":3238470894}
+  pos:u64 = select(none,nil,yes)
+  neg:u64 = select(none,nil,no)
+  jump map(dst,begin,id,pos,neg)
+block map(row:mutbuf,at:usize,rest:u64,positive:u64,negative:u64)
+  two:u64 = const() {"value":2}
+  half:u64 = int.div.checked(rest,two)
+  even:u64 = int.mul.checked(half,two)
+  off:bool = compare.eq(rest,even)
+  sign:u64 = select(off,negative,positive)
+  _ = buffer.store.u64.le(row,at,sign)
+  step:usize = const() {"value":8}
+  full:usize = const() {"value":256}
+  next:usize = int.add.checked(at,step)
+  done:bool = compare.eq(next,full)
+  branch done finish() map(row,next,half,positive,negative)
+block finish()
+  ok:u32 = const() {"value":0}
+  ret(ok)
+end

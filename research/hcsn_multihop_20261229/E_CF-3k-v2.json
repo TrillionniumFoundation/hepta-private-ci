@@ -1,0 +1,114 @@
+{
+  "source": "CF-3k-v2",
+  "compile": {
+    "batches": 22,
+    "keys": 4396,
+    "changes": 2764,
+    "native_base": true,
+    "native_successor": true,
+    "bit_reversal": true
+  },
+  "hia": {
+    "target": "x86_64-unknown-linux-gnu",
+    "artifact_bytes": 13720,
+    "core_sha256": "4663077bfd725ab7b26a14917b5d79ab8a206472ef972abc9f757ccdbc15478a",
+    "artifact_sha256": "f2e97674d36b348ffe2731d900b0fba77d8cd6592c9cc9870eaf8e99fc1f1d0c",
+    "machine_text_bytes": 1463,
+    "implementation_sha256": "d9893c53210a4530a9610828b8793ce8aa29638a6f9d29c4e0ff4fd2c07e8437",
+    "profile": "hepta.hia.program.direct-linux-x86_64-borrowed-bytes.v1",
+    "source_sha256": "193074b0487201a6ac03e68fa6bc5c6aab8e6fc7b73fca60bc4df3c157d1bdf6"
+  },
+  "distinct_inputs": 5498,
+  "table_disagrees": 0,
+  "forward": [
+    "7fd2db3f0f641b4637ff69d271e4b4c53263d7ca70f80bf7ff544d5b0b69f62e",
+    "c10d277c083fcd2cc9a2bbb7ebaeee6eb16a289cec1fda0a0fd1fc8cfa2a622e",
+    "5d576bfc9f995cfdb2d522c14f5b14f49ce362546628bc3ea68cb2e62ebdcab7"
+  ],
+  "development": {
+    "single": {
+      "n": 600,
+      "correct": 379,
+      "wrong": 14,
+      "declined": 207,
+      "details": {
+        "correct": 379,
+        "unresolved": 198,
+        "wrong": 14,
+        "parser": 9
+      }
+    },
+    "first": {
+      "n": 200,
+      "correct": 135,
+      "wrong": 2,
+      "declined": 63,
+      "details": {
+        "correct": 135,
+        "unresolved": 61,
+        "wrong": 2,
+        "parser": 2
+      }
+    },
+    "majority": {
+      "n": 200,
+      "correct": 138,
+      "wrong": 0,
+      "declined": 62,
+      "details": {
+        "correct": 138,
+        "unresolved": 52,
+        "parser": 10
+      }
+    },
+    "any_of_three": 147,
+    "all_three": 94
+  },
+  "heldout": {
+    "single": {
+      "n": 8400,
+      "correct": 2541,
+      "wrong": 260,
+      "declined": 5599,
+      "details": {
+        "correct": 2541,
+        "wrong": 260,
+        "unresolved": 5431,
+        "parser": 98,
+        "depth": 70
+      }
+    },
+    "first": {
+      "n": 2800,
+      "correct": 971,
+      "wrong": 21,
+      "declined": 1808,
+      "details": {
+        "correct": 971,
+        "unresolved": 1762,
+        "parser": 25,
+        "wrong": 21,
+        "depth": 21
+      }
+    },
+    "majority": {
+      "n": 2800,
+      "correct": 871,
+      "wrong": 28,
+      "declined": 1901,
+      "details": {
+        "correct": 871,
+        "unresolved": 1187,
+        "parser": 714,
+        "wrong": 28
+      }
+    },
+    "any_of_three": 1222,
+    "all_three": 448
+  },
+  "times": {
+    "physical": 5.628522913000779,
+    "parse": 5.013369363998208,
+    "infer": 28.388927742002124
+  }
+}

@@ -1,0 +1,215 @@
+{
+  "source": "CF-3k-v2",
+  "pins": [
+    "6cf0904341e9910ce702641c5a24547ce23ff1e2",
+    "f82091cbb668cef8f2537f79f1768af1840184450b347ff8c344336090ddc71e",
+    3000
+  ],
+  "compiler": {
+    "keys": 4396,
+    "base": 3784,
+    "edits": 2764,
+    "inserted": 612,
+    "replaced": 2152,
+    "changed_nonempty": 2152,
+    "empty_base": 0,
+    "empty_edit": 0
+  },
+  "layout": {
+    "parent": "d3968a3fe59cae347683c3e441c0467b9b0d0de8e66408de8850ff232b1c2a66",
+    "scalars": 100824092,
+    "programmed": 41852928,
+    "changed_before_values": 41803776,
+    "old_region_nonzero": 41779200,
+    "new_region_nonzero": 893184,
+    "active_value_slots": 562688,
+    "unused_columns": 799,
+    "full_tensors": 208
+  },
+  "setup": {
+    "assignments": 4396,
+    "field_writes": 562688,
+    "changed": 484352
+  },
+  "setup_seconds": 2.9115932730019267,
+  "update": {
+    "assignments": 2764,
+    "field_writes": 353792,
+    "changed": 149928,
+    "seconds": 0.006058062001102371
+  },
+  "base_sha256": "7f5e770be93ca49283bed00c1c9abd9e5868c218802eff4955f2a8e16cb49882",
+  "edited_sha256": "f6bacd7150f3c700bdbce163bb22339ae2c191cfa699b548f074ed112e0ff098",
+  "probes": {
+    "edited": 2764,
+    "edited_correct": 2764,
+    "preserved": 1632,
+    "preserved_correct": 1632,
+    "missing_rejected": 512
+  },
+  "old": {
+    "cases": 3000,
+    "full_path": 3000,
+    "end": 3000,
+    "abstain": 0,
+    "wrong_end": 0
+  },
+  "frozen": {
+    "cases": 3000,
+    "full_path": 0,
+    "end": 0,
+    "abstain": 0,
+    "wrong_end": 3000
+  },
+  "edited": {
+    "cases": 3000,
+    "full_path": 2066,
+    "end": 2066,
+    "abstain": 934,
+    "wrong_end": 0
+  },
+  "by_length": {
+    "2": {
+      "cases": 1135,
+      "full_path": 924,
+      "end": 924,
+      "abstain": 211,
+      "wrong_end": 0
+    },
+    "3": {
+      "cases": 1136,
+      "full_path": 660,
+      "end": 660,
+      "abstain": 476,
+      "wrong_end": 0
+    },
+    "4": {
+      "cases": 729,
+      "full_path": 482,
+      "end": 482,
+      "abstain": 247,
+      "wrong_end": 0
+    }
+  },
+  "table": {
+    "cases": 3000,
+    "full_path": 2066,
+    "end": 2066,
+    "abstain": 934,
+    "wrong_end": 0
+  },
+  "gate": {
+    "cases": 3000,
+    "full_path": 0,
+    "end": 0,
+    "abstain": 3000,
+    "wrong_end": 0
+  },
+  "wrong_clock": {
+    "cases": 3000,
+    "full_path": 0,
+    "end": 0,
+    "abstain": 3000,
+    "wrong_end": 0
+  },
+  "cut": {
+    "cases": 3000,
+    "full_path": 0,
+    "end": 0,
+    "abstain": 3000,
+    "wrong_end": 0
+  },
+  "rollback_exact": true,
+  "reapply_exact": true,
+  "trace": [
+    {
+      "label": "before",
+      "count": 3000,
+      "seconds": 14.163617616002739,
+      "bytes_sha256": [
+        "34a6bd01d04c2c4c8ec355861376cd6436b07eadf69d5a3cd64499aafe2ec353",
+        "fe4bd0d4f01a4fcb3ef6029bbda6011eb6fcd351ce38fc2525bceffcbedb6cea",
+        "a3ffacdf8d6c3692d8c13e5e6122160932eed4c2425703934b2926bf0a24dc65"
+      ],
+      "output_sha256": "e1aad5e12ddac901ea3908dd010d6e8086e9c3ab13cb054ecb9f90add8c3a3c4",
+      "table_seconds": 0.0026200449974567164,
+      "table_disagrees": 0
+    },
+    {
+      "label": "after",
+      "count": 3000,
+      "seconds": 14.904810609998094,
+      "bytes_sha256": [
+        "14499728a3a2fca06e75807dfd6e2796b18453a16a2d73c1f665227fa5af8de9",
+        "3d5697ab44efe0a6753b7ebeb0ed4b36f0aabc7b784cbe5c50ef1c509a146d62",
+        "69b1284c1461b8a3de5afa6f1153f4ec884f41d556cd5a185304a8396fe68e83"
+      ],
+      "output_sha256": "d5c23e55c606e777dce3610cecf4ddb312ff2c98ef31c0b7d78e0d4314269dd8",
+      "table_seconds": 0.002263954000227386,
+      "table_disagrees": 0
+    },
+    {
+      "label": "keys",
+      "count": 4908,
+      "seconds": 23.66298571599691,
+      "bytes_sha256": [
+        "9e7161764ae168ebb6206adbe6a658604d87da8c58ff907314d3c6b92d14f46b",
+        "5287071680dea05f105239eabe7045559c1976d80da5430e4c9d049014cc738a",
+        "b8e4103349531b5a1889b069cb1a980ab3813e0c8c016d3982ede92739704eab"
+      ],
+      "output_sha256": "bc87a2b896b00ce1af29e5c13e1cdb3fbb75a82cad04d23681b34225fa73fa41",
+      "table_seconds": 0.00377349299742491,
+      "table_disagrees": 0
+    },
+    {
+      "label": "gate_closed_at_two",
+      "count": 3000,
+      "seconds": 14.079978092999227,
+      "bytes_sha256": [
+        "339432e24ac4395d90a5d6d9ee75c021b509d816c5d55ceffea9d10d35156872",
+        "7a30c159a9b2f158cf99889bb116eac5bad2a890624c26d1b1140c7d918d1dbf",
+        "b3d4fee7c8e756cf233ca9a08c4d45229d41034afe150c80541017fd1c40f03f"
+      ],
+      "output_sha256": "0a8e730ee1e5f17e429eadfa98171dc1eff22d308060a5d9721f13f906a0c656"
+    },
+    {
+      "label": "clock_zero_at_two",
+      "count": 3000,
+      "seconds": 14.877164763001929,
+      "bytes_sha256": [
+        "a7a1105250824e35333f227b712fdd0f2579962bdae8c798a5483f64b14c4fdc",
+        "a998d36487746255ee0e82eb9dbc89698dcea464c5fb72664ef9ec6b88610460",
+        "5c2c682130c833f72cb964804e6996b956e825f7e7653be9d2c65f694cbbc92e"
+      ],
+      "output_sha256": "0a8e730ee1e5f17e429eadfa98171dc1eff22d308060a5d9721f13f906a0c656"
+    },
+    {
+      "label": "remove_first_output",
+      "count": 3000,
+      "seconds": 17.898320718999457,
+      "bytes_sha256": [
+        "d0e5c70d3227784975a422b154b867251e51bb51ebe04b7ab0453256cd584770",
+        "3a8b1fb51f090ceed90564b8df40269768161b11175803781d22436c1e78a881",
+        "3a48daede758bfcd662f09f6cd01b9e134895ca729d957d294f046a66c1aedf5"
+      ],
+      "output_sha256": "a89c05241875ebe71eadcd2dfe4cb5379cc007f6f27e183b1b0c38c76a789f96"
+    },
+    {
+      "label": "restored",
+      "count": 3000,
+      "seconds": 14.933830442001636,
+      "bytes_sha256": [
+        "34a6bd01d04c2c4c8ec355861376cd6436b07eadf69d5a3cd64499aafe2ec353",
+        "fe4bd0d4f01a4fcb3ef6029bbda6011eb6fcd351ce38fc2525bceffcbedb6cea",
+        "a3ffacdf8d6c3692d8c13e5e6122160932eed4c2425703934b2926bf0a24dc65"
+      ],
+      "output_sha256": "e1aad5e12ddac901ea3908dd010d6e8086e9c3ab13cb054ecb9f90add8c3a3c4",
+      "table_seconds": 0.004652132000046549,
+      "table_disagrees": 0
+    }
+  ],
+  "elapsed": 119.15612327000053,
+  "peak_kib": 631028,
+  "numpy": "2.3.5",
+  "threads": "2"
+}

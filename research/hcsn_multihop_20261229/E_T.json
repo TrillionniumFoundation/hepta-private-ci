@@ -1,0 +1,75 @@
+{
+  "source": "T",
+  "compile": {
+    "batches": 1,
+    "keys": 1918,
+    "changes": 96,
+    "native_base": true,
+    "native_successor": true,
+    "bit_reversal": true
+  },
+  "hia": {
+    "target": "x86_64-unknown-linux-gnu",
+    "artifact_bytes": 13720,
+    "core_sha256": "4663077bfd725ab7b26a14917b5d79ab8a206472ef972abc9f757ccdbc15478a",
+    "artifact_sha256": "f2e97674d36b348ffe2731d900b0fba77d8cd6592c9cc9870eaf8e99fc1f1d0c",
+    "machine_text_bytes": 1463,
+    "implementation_sha256": "d9893c53210a4530a9610828b8793ce8aa29638a6f9d29c4e0ff4fd2c07e8437",
+    "profile": "hepta.hia.program.direct-linux-x86_64-borrowed-bytes.v1",
+    "source_sha256": "193074b0487201a6ac03e68fa6bc5c6aab8e6fc7b73fca60bc4df3c157d1bdf6"
+  },
+  "distinct_inputs": 3655,
+  "table_disagrees": 0,
+  "forward": [
+    "e959d5469a5a6ec2467a0ee0ee86cf8a777d61de5c1863bdada287faefb7b915",
+    "fad365e2472dbdf1f272248d17cdb2165e790e6d133c813ad4f0370cfe14123d",
+    "59679e251c29d5bd637c9bc07a47c39a00e6903a8aeb0e7f0139f09590af22c9"
+  ],
+  "development": null,
+  "heldout": {
+    "single": {
+      "n": 5604,
+      "correct": 3349,
+      "wrong": 453,
+      "declined": 1802,
+      "details": {
+        "correct": 3349,
+        "unresolved": 1740,
+        "wrong": 453,
+        "parser": 60,
+        "depth": 2
+      }
+    },
+    "first": {
+      "n": 1868,
+      "correct": 1496,
+      "wrong": 2,
+      "declined": 370,
+      "details": {
+        "correct": 1496,
+        "unresolved": 358,
+        "parser": 12,
+        "wrong": 2
+      }
+    },
+    "majority": {
+      "n": 1868,
+      "correct": 1183,
+      "wrong": 33,
+      "declined": 652,
+      "details": {
+        "parser": 524,
+        "correct": 1183,
+        "unresolved": 128,
+        "wrong": 33
+      }
+    },
+    "any_of_three": 1643,
+    "all_three": 513
+  },
+  "times": {
+    "physical": 4.3880243960011285,
+    "parse": 1.9897632079992036,
+    "infer": 25.861357468002097
+  }
+}
