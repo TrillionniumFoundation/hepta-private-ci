@@ -1,0 +1,113 @@
+from tempfile import TemporaryDirectory
+
+def isolated_env(root):
+    return dict(HOME=str(root),TMPDIR=str(root),XDG_CONFIG_HOME=str(root),XDG_CACHE_HOME=str(root),
+                PATH='/usr/bin:/bin',LANG='C.UTF-8',RUST_TEST_THREADS='1',RAYON_NUM_THREADS='1',
+                OMP_NUM_THREADS='1',TOKIO_WORKER_THREADS='1',GIT_CONFIG_GLOBAL='/dev/null',
+                GIT_CONFIG_NOSYSTEM='1',GIT_TERMINAL_PROMPT='0',CARGO_NET_OFFLINE='true')
+
+def compile_env(dst):
+    build=dst/'INT02Build'
+    require(build.is_dir() and not build.is_symlink(),'existing isolated target only')
+    env={k:v for k,v in ENV.items() if k in ('PATH','HOME','RUSTUP_HOME','CARGO_HOME','LD_LIBRARY_PATH',
+             'CARGO_NET_OFFLINE','CARGO_BUILD_JOBS','RAYON_NUM_THREADS','RUSTUP_AUTO_INSTALL',
+             'RUSTUP_SKIP_UPDATE_CHECK','OMP_NUM_THREADS','LANG') or k.startswith('GIT_')}
+    env.update(CARGO_TARGET_DIR=str(build),RUSTUP_TOOLCHAIN='1.96.0',CARGO_INCREMENTAL='0',
+               CARGO_PROFILE_DEV_DEBUG='0',CARGO_PROFILE_TEST_DEBUG='0',TMPDIR=str(dst))
+    return env
+
+def digest_file(f):
+    h=hashlib.sha256()
+    with f.open('rb') as src:
+        for data in iter(lambda:src.read(1<<20),b''):h.update(data)
+    return h.hexdigest()
+
+def cargo_target(dst,mode):
+    env=compile_env(dst)
+    agent='codex-hepta-agentd'
+    if mode=='cli':
+        args=['build','--bin','codex','-p','codex-cli']
+        target='codex'
+    elif mode=='actor':
+        args=['test','--no-run','--lib','-p',agent]
+        target='codex_hepta_agentd'
+    elif mode=='driver_build':
+        target='native_terminal_capture_durable_driver'
+        args=['test','--no-run','--test',target,'-p',agent]
+    else:raise ValueError('unknown build')
+    cmd=['cargo',*args,'--locked','--offline','-j','1','--message-format=json']
+    with TemporaryDirectory(dir=dst,prefix='cargo-l-') as work:
+        messages=Path(work)/'messages'
+        logging=Path(work)/'cargo.log'
+        with messages.open('xb') as out,logging.open('xb') as err:
+            proc=subprocess.run(cmd,cwd=dst/'codex-rs',env=env,stdin=subprocess.DEVNULL,stdout=out,stderr=err)
+        exe=set()
+        built=0
+        errors=[]
+        with messages.open('r',errors='replace') as stream:
+            for row in stream:
+                if not row.startswith('{'):continue
+                item=json.loads(row)
+                if item.get('reason')=='compiler-artifact':
+                    if not item['fresh']:built+=1
+                    if item['target']['name']==target and item.get('executable'):
+                        exe.add(Path(item['executable']))
+                elif item.get('reason')=='compiler-message' and item['message'].get('level')=='error':
+                    errors.append(item['message']['message'])
+        for line in logging.read_text(errors='replace').splitlines():
+            if line.startswith(('error:', 'error[')):errors.append(line)
+        errors=[e.replace(str(dst),'<trial>').replace(str(Path.home()),'<home>')[:205] for e in errors[:10]]
+        record=dict(cargo_exit=proc.returncode,exit=proc.returncode,errors=errors,built=built,
+                    build_log_sha256=digest_file(logging),target=target)
+        if proc.returncode:return record,None
+        require(len(exe)==1,'expected one exact executable')
+        f=exe.pop()
+        base=dst/'INT02Build/debug'
+        if mode!='cli':base=base/'deps'
+        require(f.is_file() and f.resolve().parent==base and not f.is_symlink(),'unrecognized artifact')
+        record.update(binary_sha256=digest_file(f),binary_bytes=f.stat().st_size)
+        return record,f
+
+def probe(dst):
+    env=compile_env(dst)
+    proc=subprocess.run(['cargo','tree','--locked','--offline','-p','codex-cli','--depth','0','--prefix','none'],
+               cwd=dst/'codex-rs',env=env,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+    selected=proc.stdout.decode(errors='replace').startswith('codex-cli ')
+    isolated=False
+    with TemporaryDirectory(dir=dst) as home:
+        tools=isolated_env(home)
+        if shutil.which('unshare',path=tools['PATH']):
+            code='import socket;assert [name for _,name in socket.if_nameindex()]==["lo"]'
+            r=subprocess.run(['unshare','--user','--map-current-user','--net','--keep-caps','--',
+                              sys.executable,'-I','-B','-c',code],env=tools,cwd=home,stdin=subprocess.DEVNULL,
+                            stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,timeout=15)
+            isolated=r.returncode==0
+    missing=[p for _,p in scan(dst) if not (dst/p).exists()]
+    return dict(cli_tree_exit=proc.returncode,cli_selected=selected,unprivileged_local_network=isolated,
+                missing_literal_references=sorted(set(missing)),free_mib=shutil.disk_usage(dst).free>>20,
+                exit=proc.returncode or int(not selected),errors=[s[:220].replace(str(dst),'<trial>').replace(str(Path.home()),'<home>')
+                for s in proc.stderr.decode(errors='replace').splitlines() if s.startswith('error:')][:5])
+
+def run_actor(binary):
+    require(len(ACTOR)==7 and ACTOR==sorted(set(ACTOR)), 'case list')
+    require(all(re.fullmatch(r'intuition_policy::shared_terminal_runtime_tests::capture::native_capture_[a-z_]+',c) for c in ACTOR),'case names')
+    with TemporaryDirectory(prefix='a2-',dir='/tmp') as tmp:
+        env=isolated_env(tmp)
+        proc=subprocess.run([str(binary),'--exact','--test-threads=1',*ACTOR],
+              cwd=tmp,env=env,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=90)
+        text=proc.stdout.decode(errors='replace')
+        passed=sorted(re.findall(r'^test ([a-z0-9_:]+) \.\.\. ok\s*$',text,flags=re.M))
+        failed=sorted(re.findall(r'^test ([a-z0-9_:]+) \.\.\. FAILED\s*$',text,flags=re.M))
+        exact=proc.returncode==0 and passed==ACTOR and '7 passed; 0 failed;' in text
+        return dict(test_exit=proc.returncode,exit=proc.returncode or int(not exact),passed=passed,
+                    failed=failed,exact_match=exact,test_log_sha256=hashlib.sha256(proc.stdout).hexdigest())
+
+def invoke(dst,mode):
+    print(json.dumps(dict(start=CANDIDATE,mode=mode)),flush=True)
+    if mode=='probe':
+        record=probe(dst)
+    else:
+        record,binary=cargo_target(dst,mode)
+        if binary and mode=='actor':
+            record.update(run_actor(binary))
+    return dict(record,source=CANDIDATE,operation=mode,qualified=False,service_invoked=False)

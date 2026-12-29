@@ -1,0 +1,51 @@
+# This program runs only in a short-lived test process. Add restrictions to
+# that process and its children. Never adjust host services or host routing.
+import ctypes as c
+import os
+import platform
+import socket
+import sys
+if sys.platform!='linux' or platform.machine() not in ('x86_64','aarch64'):raise SystemExit(90)
+port=int(os.environ['INT02_LOOPBACK_PORT'])
+if not 1024<=port<=65535:raise SystemExit(91)
+libc=c.CDLL(None,use_errno=True)
+libc.syscall.restype=c.c_long
+# Linux Landlock ABI 4 handles TCP binding/connection by port. The actual IP
+# restriction comes from the literal provider, listener and proxy allowlist.
+abi=libc.syscall(444,None,0,1)
+if abi<4:raise SystemExit(92)
+rules=(c.c_uint64*2)(0,3)
+fd=libc.syscall(444,c.byref(rules),c.sizeof(rules),0)
+if fd<0:raise SystemExit(93)
+item=(c.c_uint64*2)(3,port)
+if libc.syscall(445,fd,2,c.byref(item),0)!=0:raise SystemExit(94)
+if libc.prctl(38,1,0,0,0)!=0:raise SystemExit(95)
+if libc.syscall(446,fd,0)!=0:raise SystemExit(96)
+os.close(fd)
+# Deny creation of IPv6, packet, raw and datagram network sockets. Keep
+# AF_UNIX available for the actual App Server and Observer.
+try:sec=c.CDLL('libseccomp.so.2')
+except OSError:raise SystemExit(97)
+sec.seccomp_init.restype=c.c_void_p
+sec.seccomp_syscall_resolve_name.argtypes=[c.c_char_p]
+sec.seccomp_rule_add_array.argtypes=[c.c_void_p,c.c_uint32,c.c_int,c.c_uint,c.c_void_p]
+sec.seccomp_load.argtypes=[c.c_void_p]
+sec.seccomp_release.argtypes=[c.c_void_p]
+ctx=sec.seccomp_init(0x7fff0000)
+if not ctx:raise SystemExit(98)
+class Arg(c.Structure):
+    _fields_=[('index',c.c_uint),('op',c.c_uint),('a',c.c_uint64),('b',c.c_uint64)]
+def block(*args):
+    a=(Arg*len(args))(*args)
+    if sec.seccomp_rule_add_array(ctx,0x00050001,sec.seccomp_syscall_resolve_name(b'socket'),len(args),a)!=0:
+        raise SystemExit(98)
+block(Arg(0,4,socket.AF_INET6,0))
+block(Arg(0,4,socket.AF_PACKET,0))
+for kind in [socket.SOCK_DGRAM,socket.SOCK_RAW,socket.SOCK_SEQPACKET]:
+    block(Arg(0,4,socket.AF_INET,0),Arg(1,7,15,kind))
+if sec.seccomp_load(ctx)!=0:raise SystemExit(98)
+sec.seccomp_release(ctx)
+if len(sys.argv)>1:
+    os.execv(sys.argv[1],sys.argv[1:])
+# Preflight binds only a loopback socket. No client connection.
+with socket.socket(socket.AF_INET,socket.SOCK_STREAM) as s:s.bind(('127.0.0.1',port))

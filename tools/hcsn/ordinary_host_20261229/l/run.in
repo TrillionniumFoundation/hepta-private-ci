@@ -1,0 +1,121 @@
+# Keep the generated integration target out of the permanent source tree.
+def materialize(dst):
+    f=dst/'codex-rs/hepta-agentd/tests/int02_local_parity.rs'
+    require(f.resolve()==f and not f.exists() and not f.is_symlink(),'test already present')
+    source=zlib.decompress(base64.b64decode(SOURCE,validate=True))
+    require(len(source)==INFO['bytes'] and hashlib.sha256(source).hexdigest()==INFO['sha256'],'test changed')
+    with f.open('xb') as out:
+        out.write(source)
+        stat=os.fstat(out.fileno())
+    try:
+        require(git(dst,'ls-files','-o','--','codex-rs').decode().splitlines()==[INFO['test_file']],'extra test files')
+        require(not git(dst,'diff','--name-only','--','codex-rs'),'worktree changed')
+        result=cargo_target(dst,'paired')
+        return result
+    finally:
+        now=f.lstat()
+        require((stat.st_dev,stat.st_ino)==(now.st_dev,now.st_ino) and f.read_bytes()==source,'unexpected fixture change')
+        f.unlink()
+
+# Only bring up loopback *inside* a verified, fresh private network namespace.
+# Do not start the driver if namespace creation or the ownership checks fail.
+ISOLATE=r"""
+import fcntl,os,socket,struct,sys
+def require(ok):
+    if not ok: raise SystemExit(90)
+require(os.readlink('/proc/self/ns/net')!=sys.argv[1])
+require(socket.if_nameindex()==[(1,'lo')])
+require(os.stat('/').st_uid==0 and os.stat('/tmp').st_uid==0)
+with socket.socket(socket.AF_INET,socket.SOCK_DGRAM) as s:
+    val=fcntl.ioctl(s,0x8913,struct.pack('16sH22x',b'lo',0))
+    flags=struct.unpack('16sH22x',val)[1]
+    fcntl.ioctl(s,0x8914,struct.pack('16sH22x',b'lo',flags|1))
+require(socket.if_nameindex()==[(1,'lo')])
+with socket.socket(socket.AF_INET,socket.SOCK_STREAM) as check: check.bind(('127.0.0.1',0))
+if len(sys.argv)>2:os.execv(sys.argv[2],sys.argv[2:])
+"""
+
+def namespace(home):
+    env=isolated_env(home)
+    if not Path('/proc/self/ns/net').exists() or not shutil.which('unshare',path=env['PATH']):
+        return None
+    prefix=['unshare','--user','--map-current-user','--net','--keep-caps','--',
+            sys.executable,'-I','-B','-c',ISOLATE,os.readlink('/proc/self/ns/net')]
+    check=subprocess.run(prefix,env=env,cwd=home,stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,
+                         stderr=subprocess.DEVNULL,timeout=10)
+    return prefix if check.returncode==0 else None
+
+def run_one(binary,case,exe=None):
+    import signal
+    with TemporaryDirectory(dir='/tmp',prefix='') as tmp:
+        env=isolated_env(tmp)
+        env.update(OTEL_SDK_DISABLED='true',HEPTA_TEST_SOCKET_TMPDIR=tmp)
+        cmd=[str(binary),'--exact','--test-threads=1',case]
+        if exe is not None:
+            prefix=namespace(tmp)
+            if prefix is None:
+                return dict(exit=90,network_precondition=False,case=case,ran=False)
+            cmd=prefix+cmd
+            env.update(HEPTA_COGNITIVE_TEST_CODEX_EXE=str(exe))
+        else:require(case==INFO['pure'],'driver requires private namespace')
+        proc=subprocess.Popen(cmd,cwd=tmp,env=env,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,
+                              stderr=subprocess.STDOUT,start_new_session=True)
+        try:
+            out=proc.communicate(timeout=120)[0]
+        except subprocess.TimeoutExpired:
+            try:os.killpg(proc.pid,signal.SIGKILL)
+            except ProcessLookupError:pass
+            out=proc.communicate()[0]
+            return dict(exit=124,case=case,ran=True,log_sha256=hashlib.sha256(out).hexdigest())
+        text=out.decode(errors='replace')
+        passed=sorted(re.findall(r'^test ([a-z0-9_:]+) \.\.\. ok\s*$',text,flags=re.M))
+        exact=proc.returncode==0 and passed==[case] and '1 passed; 0 failed;' in text
+        # Fixed status labels and test-source locations only. Never relay raw requests.
+        labels=['panicked','permission denied','bad file descriptor','connection refused','not found',
+                'address too long','shorter HEPTA_TEST_SOCKET_TMPDIR','assertion','second process',
+                'elapsed','timeout','unexpected','missing','journal','observer','authority','model',
+                'http','sandbox','context','driver','replay','ledger','cold','disconnected','refused']
+        return dict(exit=proc.returncode or int(not exact),case=case,ran=True,actual_exit=proc.returncode,
+                    exact_match=exact,passed=passed,log_sha256=hashlib.sha256(out).hexdigest(),
+                    signals=[] if exact else [word for word in labels if word.lower() in text.lower()],
+                    test_lines=[] if exact else re.findall(r'(?:int02_local_parity|native_terminal_capture_durable_driver)\.rs:([0-9]+)',text))
+
+def execute(dst,op):
+    require(identity(dst)==CANDIDATE==INFO['base_rust'],'K on c2ac0ba required')
+    extra(dst)
+    print(json.dumps(dict(start=CANDIDATE,mode=op)),flush=True)
+    record=dict(source=CANDIDATE,op=op,qualified=False,test_sha256=INFO['sha256'])
+    if op=='preflight':
+        with TemporaryDirectory(dir='/tmp',prefix='') as tmp:
+            available=namespace(tmp) is not None
+            record.update(private_loopback=available,exit=0 if available else 90)
+    else:
+        require(op in ('compile','baseline','paired'),'mode')
+        if op=='baseline':
+            build,binary=cargo_target(dst,'driver_build')
+        else:
+            build,binary=materialize(dst)
+        record.update(build=build,exit=build['exit'])
+        if binary and op!='baseline':
+            record['pure']=run_one(binary,INFO['pure'])
+            record['exit']=record['pure']['exit']
+        if op!='compile' and not record['exit']:
+            with TemporaryDirectory(dir='/tmp',prefix='') as tmp:
+                if namespace(tmp) is None:
+                    record.update(private_loopback=False,exit=90)
+                else:
+                    cli,exe=cargo_target(dst,'cli')
+                    record.update(private_loopback=True,cli=cli,exit=cli['exit'])
+                    if exe:
+                        invocation=run_one(binary,INFO['upstream' if op=='baseline' else 'actor'],exe)
+                        record.update(invocation=invocation,exit=invocation['exit'])
+    extra(dst)
+    require(identity(dst)==CANDIDATE,'source drift after fixture')
+    return record
+
+if __name__=='__main__':
+    os.umask(0o077)
+    if len(sys.argv)!=3:raise SystemExit('compile, preflight, baseline or paired and NEW')
+    result=execute(Path(sys.argv[2]).resolve(),sys.argv[1])
+    print(json.dumps(result,sort_keys=True),flush=True)
+    sys.exit(result.get('exit',0))
