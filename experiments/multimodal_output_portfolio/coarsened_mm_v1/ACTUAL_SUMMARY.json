@@ -1,0 +1,353 @@
+{
+  "schema": "ndu.coarsened-mm.public-actual-summary.v1",
+  "complete": true,
+  "source_blob": "4e36fc29b60a844453d87b952e4e6dc04591586a",
+  "source_sha256": "7198ea72ac6d568ad34c7bf024ea507934a7b74f0f794506973c5eec11062c21",
+  "owner_blob": "b63b8573d2101339a7128413cf1e9a748d4fcd66",
+  "job": {
+    "host": "rog",
+    "job_id": "1a2c138c604-49c7-1445c",
+    "request_digest": "055095e83d79e56864860866a0cea0297c0b4652d3ccae777b7678a8161259df",
+    "fingerprint_string": "382970793022842216"
+  },
+  "actual_result": {
+    "bytes": 450898,
+    "metadata_decimal": {
+      "ctime_ns": "1798538055665315470",
+      "dev": "66306",
+      "gid": "1000",
+      "ino": "42670005",
+      "mode": "33152",
+      "mtime_ns": "1798538055665315470",
+      "nlink": "1",
+      "size": "450898",
+      "uid": "1000"
+    },
+    "name": "RUN_RESULT.json",
+    "path": "/home/qian-qi/ndu-coarsened-mm-c7fa-282018-v1/result/RUN_RESULT.json",
+    "sha256": "9febcfadef9e9ed30ac86dc52df4eb959305b2d93e9194112d60d21c2965fe41"
+  },
+  "original_scientific_scope": "train-only constant prediction with original-model explicit STOP",
+  "training_context_order": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "fresh_holdout": false,
+  "scientific_counts": {
+    "backwards": 0,
+    "forwards": 4,
+    "initializations": 1
+  },
+  "feature_readout_calls": 16,
+  "media_codec_calls": 0,
+  "work": {
+    "backwards": 0,
+    "data_admission_words": 49152,
+    "failure_output_bytes": 0,
+    "failure_snapshot_bytes": 0,
+    "geometry_integer_conversions": 73728,
+    "geometry_pairs": 112,
+    "geometry_square_cells": 258048,
+    "initializations": 1,
+    "input_bytes": 660504,
+    "inspection_scalar_reserve": 2270124,
+    "mean_scalar_terms": 24576,
+    "mm_alpha_evaluations": 2080,
+    "mm_displacement_cells": 589824,
+    "mm_distance_cells": 4792320,
+    "mm_gradient_cells": 73728,
+    "mm_gradient_square_cells": 9216,
+    "mm_initial_copy_words": 9216,
+    "mm_iterations": 256,
+    "mm_weighted_cells": 4718592,
+    "mode_index_words": 4,
+    "model_bias_adds": 12720,
+    "model_forwards": 4,
+    "model_hash_bytes": 4140224,
+    "model_linear_entries": 24,
+    "model_weight_macs": 336384,
+    "normal_output_bytes": 6410516,
+    "output_files": 278,
+    "parameter_assign_words": 15381,
+    "parameter_zero_words": 126118,
+    "public_materialized_words": 12288,
+    "public_root_hash_bytes": 24651,
+    "public_template_copy_words": 3072,
+    "rng_snapshots": 3,
+    "score_squared_error_cells": 589824,
+    "serialize_float_words": 614400,
+    "target_scalar_copies": 73728,
+    "template_materialized_words": 768
+  },
+  "elapsed_seconds": 1.813912828998582,
+  "outer_seconds": 2.3365841940030805,
+  "geometry": [
+    {
+      "cue": 0,
+      "denominator_power_of_two": 298,
+      "diameter_squared_numerator_decimal": "327152832880540759885651490429174263573966540593935277210975345580547641283061279977635840",
+      "strict_diameter_below_one": true,
+      "exact_real_theorem_constants": {
+        "applies_to": "exact real MM on the target convex hull, not a machine-iterate gap certificate",
+        "hessian_lower": {
+          "denominator": "85381795115596542238248444359844654131455308152933393349284516213419189447",
+          "numerator": "11372537986524037073123995119212446062995809789606803865084485449954623488"
+        },
+        "ideal_mm_contraction": {
+          "denominator": "85381795115596542238248444359844654131455308152933393349284516213419189447",
+          "numerator": "68322988135810486628562451681025985036961593468523187551657788038487254215"
+        }
+      }
+    },
+    {
+      "cue": 1,
+      "denominator_power_of_two": 298,
+      "diameter_squared_numerator_decimal": "440356634883201165417604857481638857672894307268089575515614545281062660689125532971827200",
+      "strict_diameter_below_one": true,
+      "exact_real_theorem_constants": {
+        "applies_to": "exact real MM on the target convex hull, not a machine-iterate gap certificate",
+        "hessian_lower": {
+          "denominator": "417740442202404005812730406416094654115864179466070421010177827563886521292617",
+          "numerator": "17624905490373044055603460310133844567126150205227485920738249192191744278528"
+        },
+        "ideal_mm_contraction": {
+          "denominator": "417740442202404005812730406416094654115864179466070421010177827563886521292617",
+          "numerator": "391303083966844439729325215950893887265174954158229192129070453775598904874825"
+        }
+      }
+    },
+    {
+      "cue": 2,
+      "denominator_power_of_two": 298,
+      "diameter_squared_numerator_decimal": "348512277561858565807452822875384540650037318367108271967929875101553416187976821522825216",
+      "strict_diameter_below_one": true,
+      "exact_real_theorem_constants": {
+        "applies_to": "exact real MM on the target convex hull, not a machine-iterate gap certificate",
+        "hessian_lower": {
+          "denominator": "9818377006025427983368147351611799622593394306737284895662264761424399507",
+          "numerator": "1115404411345964323374187193902984380300609374213170678990411902299930624"
+        },
+        "ideal_mm_contraction": {
+          "denominator": "3272792335341809327789382450537266540864464768912428298554088253808133169",
+          "numerator": "2715090129668827166102288853585774350714160081805842959058882302658167857"
+        }
+      }
+    },
+    {
+      "cue": 3,
+      "denominator_power_of_two": 298,
+      "diameter_squared_numerator_decimal": "351097028858590724040175543280793306896182171948491869115876211158111336315430830033862656",
+      "strict_diameter_below_one": true,
+      "exact_real_theorem_constants": {
+        "applies_to": "exact real MM on the target convex hull, not a machine-iterate gap certificate",
+        "hessian_lower": {
+          "denominator": "630976635481078091730054487158611367943620353814200547929302766683485557493",
+          "numerator": "70238022165117007812067785908616827480115375012200559698153990409112518656"
+        },
+        "ideal_mm_contraction": {
+          "denominator": "210325545160359363910018162386203789314540117938066849309767588894495185831",
+          "numerator": "175206534077800860003984269431895375574482430431966569460690593689938926503"
+        }
+      }
+    }
+  ],
+  "fit": [
+    {
+      "cue": 0,
+      "iterations": 64,
+      "initial_loss": 0.06650340593898926,
+      "final_loss": 0.06649659664848835,
+      "final_gradient_norm_squared": 9.806644068957594e-33,
+      "minimum_reported_step_descent": -1.3877787807814457e-17,
+      "maximum_positive_step_margin": 3.259851576396761e-7
+    },
+    {
+      "cue": 1,
+      "iterations": 64,
+      "initial_loss": 0.09264898526733002,
+      "final_loss": 0.09263733332147198,
+      "final_gradient_norm_squared": 1.3219195556497196e-32,
+      "minimum_reported_step_descent": 0,
+      "maximum_positive_step_margin": 7.038317651620813e-7
+    },
+    {
+      "cue": 2,
+      "iterations": 64,
+      "initial_loss": 0.07486609086781486,
+      "final_loss": 0.07486146416090986,
+      "final_gradient_norm_squared": 8.203242162857244e-33,
+      "minimum_reported_step_descent": 0,
+      "maximum_positive_step_margin": 2.3331222264166264e-7
+    },
+    {
+      "cue": 3,
+      "iterations": 64,
+      "initial_loss": 0.07723564061101412,
+      "final_loss": 0.07723141012891582,
+      "final_gradient_norm_squared": 4.037335888448657e-33,
+      "minimum_reported_step_descent": 0,
+      "maximum_positive_step_margin": 2.1318060132972808e-7
+    }
+  ],
+  "scores": [
+    {
+      "name": "training_mean",
+      "control": "explicit STOP",
+      "summary": {
+        "eval": {
+          "contexts": 8,
+          "ndu_root": -0.1001494329571866,
+          "per_cue_loss": [
+            0.09208736069035144,
+            0.11294831195397834,
+            0.09591409824596098,
+            0.09964796093845568
+          ],
+          "per_modality_mse": [
+            0.00018412820531975036,
+            0.00008290931208389886,
+            0.0001658521652850226,
+            0.00014784901025253957
+          ],
+          "risk_neutral_root": -0.1001494329571866,
+          "rows": 32
+        },
+        "train": {
+          "contexts": 8,
+          "ndu_root": -0.07781353067128707,
+          "per_cue_loss": [
+            0.06650340593898926,
+            0.09264898526733002,
+            0.07486609086781487,
+            0.07723564061101412
+          ],
+          "per_modality_mse": [
+            0.00016191996881392384,
+            0.00004110975385638781,
+            0.00012428426129947078,
+            0.00011346956395382832
+          ],
+          "risk_neutral_root": -0.07781353067128707,
+          "rows": 32
+        }
+      }
+    },
+    {
+      "name": "intended_mm",
+      "control": "explicit STOP",
+      "summary": {
+        "eval": {
+          "contexts": 8,
+          "ndu_root": -0.10010849992714656,
+          "per_cue_loss": [
+            0.09211913399935846,
+            0.11293660468373054,
+            0.09580946675150581,
+            0.09956879427399142
+          ],
+          "per_modality_mse": [
+            0.00018379073673324705,
+            0.00008293733752835074,
+            0.0001659992642838591,
+            0.00014782506308873487
+          ],
+          "risk_neutral_root": -0.10010849992714656,
+          "rows": 32
+        },
+        "train": {
+          "contexts": 8,
+          "ndu_root": -0.0778067010649465,
+          "per_cue_loss": [
+            0.06649659664848835,
+            0.09263733332147198,
+            0.07486146416090986,
+            0.07723141012891582
+          ],
+          "per_modality_mse": [
+            0.0001619317038319011,
+            0.00004111176143725696,
+            0.00012429440816111428,
+            0.00011347918335075822
+          ],
+          "risk_neutral_root": -0.0778067010649465,
+          "rows": 32
+        }
+      }
+    },
+    {
+      "name": "original_model_actual",
+      "control": "explicit STOP",
+      "summary": {
+        "eval": {
+          "contexts": 8,
+          "ndu_root": -0.10010849992714656,
+          "per_cue_loss": [
+            0.09211913399935846,
+            0.11293660468373054,
+            0.09580946675150581,
+            0.09956879427399142
+          ],
+          "per_modality_mse": [
+            0.00018379073673324705,
+            0.00008293733752835074,
+            0.0001659992642838591,
+            0.00014782506308873484
+          ],
+          "risk_neutral_root": -0.10010849992714656,
+          "rows": 32
+        },
+        "train": {
+          "contexts": 8,
+          "ndu_root": -0.0778067010649465,
+          "per_cue_loss": [
+            0.06649659664848835,
+            0.09263733332147198,
+            0.07486146416090986,
+            0.07723141012891582
+          ],
+          "per_modality_mse": [
+            0.00016193170383190108,
+            0.00004111176143725696,
+            0.00012429440816111428,
+            0.00011347918335075822
+          ],
+          "risk_neutral_root": -0.0778067010649465,
+          "rows": 32
+        }
+      }
+    }
+  ],
+  "comparison": {
+    "eval": {
+      "actual_minus_intended_ndu": 0,
+      "actual_model_minus_training_mean_ndu": 0.00004093303004004678,
+      "intended_mm_minus_training_mean_ndu": 0.00004093303004004678,
+      "positive_gain_is_not_an_acceptance_gate": true
+    },
+    "train": {
+      "actual_minus_intended_ndu": 0,
+      "actual_model_minus_training_mean_ndu": 0.000006829606340574834,
+      "intended_mm_minus_training_mean_ndu": 0.000006829606340574834,
+      "positive_gain_is_not_an_acceptance_gate": true
+    }
+  },
+  "maximum_readout_coefficient": 2.267561135483474,
+  "maximum_model_output_error": 6.661338147750939e-16,
+  "weights": {
+    "bytes": 1008944,
+    "complete": true,
+    "first_error": null,
+    "name": "constructed-weights.f64le",
+    "sha256": "68f0aa2e13b0609db362e0072d62c72539fe8bfad8a6c500f676ea447026f675",
+    "written_bytes": 1008944
+  },
+  "actual_vs_intended_score_equal": true,
+  "formal_machine_global_gap": false,
+  "private_iterates_features_world_rows_and_weight_bytes_omitted": true
+}
