@@ -34,7 +34,7 @@ Hepta 已有构建有状态、可分化、可学习 Cell 系统的具体基础�
 |Cell 表征与运行|本轮已整合 sealed kernel、role seal、Sparse/Temporal mixed partitions 和 typed 历史读取；默认 Sparse 调用保持；共享特征域 HCSN 训练另有实际记录。|真实消费者安装 typed 策略、自然模态表示、所有被接纳 kernel 的学习／后继覆盖。|
 |Cell 学习|Gram/RHS、eligibility、受约束 readout、局部编辑、MEM credit 和下一代候选机制。|深层局部信用与全局 NDU 在真实任务上的一致性，以及未来任务净收益。|
 |递归改进|已有候选—评价—采用／保持的研究链和四格可识别评价协议。|继承改进器须实际改变决策，并在同父代、同信息、同预算的新 episode 上改善后代。|
-|HIA|有真实原生数值组件与历史执行记录；live manifest 暴露有界 backend/profile。|完整学习图、普通宿主 owner 接入、同构数值界和实际部署资格。|
+|HIA|有原生数值组件及历史执行记录；本轮完整 V2 limb Core 已实际 admission、direct emit 和 encoding check。|本候选的 borrowed-buffer 入口／循环缺独立 native refinement，正常 evaluate 被拒；完整学习图、普通宿主 owner 接入和部署资格仍待完成。|
 |性能|REG96 已记录端到端加速。|候选均值约9.318秒，原16路／4秒要求未过；REG130在所审HEAD仍是预注册方案。|
 
 原始目标保留。实现路线按可验证依赖推进，不以减少任务、删除强对照、隐藏失败、改变四秒门或延长运行时长来宣告闭合。
@@ -80,6 +80,12 @@ V1 在长 tau／短 dt 下既可能永远不能从零积累，也可能过快衰
 ### 3.6 保留原类型和完整精度的历史 checkpoint 查询
 
 历史返回对象与 `witnessed_history` 已改为现有 `K: CellKernelV1` 泛型，保留 Sparse 默认 API。完整 CJ03 扫描、最终 witness、材料上限和健康 fencing 保持；Temporal V2 低位和 Mixed variant 不被转换。新增两项真实文件／重开回归，本阶段363项全部通过，三个直接消费者编译及 fix/fmt 均成功。具体证据见 [typed_history/VALIDATION.md](typed_history/VALIDATION.md)。关闭范围是 typed 历史读取，通用参数更新与真实下一代采用仍归 LEARN／INT 的后续工作。
+
+### 3.7 HIA 完整数值核与实际执行阻断
+
+已实现完整单坐标 V2 limb Core：1函数、7基本块、421个静态操作，102轮除法；保留输入范围、完整 Q61 状态与向零舍入。实际 HIA 工具链完成 Core 准入、直接机器码 emit 及编码检查；构建得到30112字节的 shared ELF，使用链接器，没有使用 C/Rust/LLVM codegen 或外部汇编器。
+
+`behavior_equivalence` 的 proved 只表示相同 canonical Core 的自反性。`lowering_refinement` 返回 unsupported，具体原因是当前 Agent 验证只接纳 scalar entry；本例是 borrowed-byte entry。冻结 objective 保留四项 required claims，因此首批 evaluate 在 verification 阶段返回 `E_HIA_CLAIM_REQUIRED`。512条向量已准备，**0条 native workload case 已执行**。完整来源、请求、实际回执和后续验证器需求见 [hia/EXECUTION.md](temporal_v2/hia/EXECUTION.md)，独立源级复核见 [HIA_TEMPORAL_REVIEW.md](validation/HIA_TEMPORAL_REVIEW.md)。
 
 ## 4. 本轮实际验证
 

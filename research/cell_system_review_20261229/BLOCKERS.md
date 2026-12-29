@@ -15,7 +15,7 @@
 | SCI-03 | 改进器本身的可识别收益 | REG125 特定外层不变；后续 GROW 开发程序确实改变拟合与动作，但预冻结 H 路线仍未改变程序，独立继承与强基线门未过；RESERVE 为揭示后开发 | 同父代、同信息、同完整预算下，在独立未来 episode 上改善后代净效用，并跨代复现；不能从单一旧反例推出全分支不变 |
 | NUM-01 | 长时间常数／短步长下 TemporalTrace V1 量化停滞 | **版本化工程修复已闭合**：V2 Q61完整状态、合法整数域和不溢出公式、统一误差证明、361项 Rust 回归及 Colab 独立数值实验；typed/role/mixed 真实重开通过 | 关闭范围是V2数值与持久化合同。V1语义保留；V2需显式采用，仍有微小量化死区和多个固定点，不等于严格收缩、闭环误差或RSI证明 |
 | PERF-01 | 原 16 路／4 秒端到端目标 | 保存的 REG96 候选均值约 9.318 秒、八批全部超门；REG130 只是新预注册 | 执行同二进制配对方案，计入空库构造、排队、持久提交、冷读和资源；原门限不变 |
-| HIA-01 | 完整 HIA 学习图及部署资格 | 数值核已有分阶段证据；live manifest 仍是 hosted-Python owner、有界 profile | 完整输入／状态／损失／更新／采用路径的同构比较、实际执行和恢复；单核或 discovery 不能代替 |
+| HIA-01 | 完整 HIA 学习图及部署资格 | 本轮完整 V2 limb Core 已 admission、direct emit、encoding check；独立 lowering_refinement 因 borrowed entry 不受支持而未过，正常 evaluate 返回 E_HIA_CLAIM_REQUIRED；512向量准备、0 native case执行 | 补齐确切 buffer／循环／机器语义的独立验证支持，再走原 claim/evaluate；完整输入／状态／损失／更新／采用路径及恢复仍需各自证据 |
 | GOV-01 | `hepta-compiled-use` 没有规范 module owner | 全部40个 module root 无覆盖；未找到产品 caller。严格 registry 仍失败 | 形成有依据的正式归属和产品边界，再更新 Cargo binding／相关派生投影；不能猜一个 owner 来刷绿 |
 | GOV-02 | 纯路径规则将原始机器回执误分类为历史开发状态文稿 | 已确认实际 job、消费者、290项冻结清单及下游 pin；诊断已完成，现行 gate 仍失败 | 修复通用分类语义或显式迁移解析，保留原始字节和执行身份；成功／失败回执同类处理，真正历史计划仍拒绝，不放行 research 全树 |
 | CLOUD-01 | Kaggle 的当前 CPU 查询失败 | 三账户 `HTTP_ERROR`；已定位 router 丢失 provider 的 `http_status`。`authenticated:false` 是探测错误后的默认值，不能证明凭据失效 | 修复安全诊断字段透传，取得实际 HTTP 错误，再恢复原生 API 查询；本轮没有猜测上游原因或反复试登录 |

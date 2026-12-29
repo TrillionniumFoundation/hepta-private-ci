@@ -172,7 +172,9 @@ Q(s,\widehat a)-Q(s,a)
 
 ## 6. 基于 HIA 的下一阶段开发计划
 
-当前 live HIA discovery 声明可用的 x86-64 direct backend 和有界执行能力，同时编译器 owner 仍为 hosted Python，whole-worker self-hosted 与 whole-native-delivery qualification 为 false。该 observation 是接口发现，不是本轮新执行的 HIA kernel。完整记录应与本轮验证材料一起读。
+初始 live HIA discovery 声明可用的 x86-64 direct backend 和有界执行能力，同时编译器 owner 仍为 hosted Python，whole-worker self-hosted 与 whole-native-delivery qualification 为 false。随后本轮完成完整 V2 limb Core 的实际 admission、shared ELF 构建和 encoding check，详见 [hia/EXECUTION.md](temporal_v2/hia/EXECUTION.md)。Core 自反等价与同实现编码重派生均不提供 Rust/oracle 到实际机器的独立语义证明。当前 borrowed-byte entry 未取得 lowering_refinement，正常 evaluate 按 required claim 被拒，512向量准备数不能写成执行通过数。
+
+下一项具体 HIA 工程是为这一确切程序补齐独立验证支持：双 borrowed range 与实际 wrapper、102轮有界循环及421操作、u64进借位／checked算术／wrap编码的机器语义，最后绑定 Core／object／ELF／ABI 生成可被原流程消费的精化结果。源码级算术复核已经完成，见 [HIA_TEMPORAL_REVIEW.md](validation/HIA_TEMPORAL_REVIEW.md)；该复核和有限数据准备都不替代现有 gate。接口支持完成后才继续同一冻结 workload 和完整 Cell 接入。
 
 建议先把 HIA 用在测得成本高、语义明确的数值核及稳定 ABI 上。迁移期间，已有 Rust owner／journal 继续负责持久一致性，HIA 输出进入同一候选和评价链。保留的是模块职责、持久协议和恢复语义，并不要求实现语言永远保留 Rust；后续 HIA owner 必须在同一持久数据与故障模型下完成等价迁移，再替换对应实现。完成数值内核不等于完成训练、部署或 RSI。
 

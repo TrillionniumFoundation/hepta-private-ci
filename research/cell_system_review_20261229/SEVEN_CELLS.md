@@ -10,6 +10,8 @@
 
 随后补齐 typed 历史读取：`CellHistoricalCheckpointV1<K>`、`CellWitnessedHistoryV1<K>` 与 `witnessed_history` 保留 kernel 和完整 checkpoint 类型，默认 Sparse 访问兼容。本阶段363项回归通过，三个直接消费者编译通过，见 [typed_history/VALIDATION.md](typed_history/VALIDATION.md)。这解除异质 Cell 取得历史原状态的接口限制；通用参数更新与下一代采用没有随之自动完成。
 
+HIA 已进一步实现完整 V2 limb Core，并取得真实 admission、shared ELF emit 与 encoding-check 回执。当前 independent refinement 不支持该 borrowed-buffer 入口，evaluate 按既定 required claim 被拒。512条向量仅为准备材料，native workload执行数为0。准确状态见 [hia/EXECUTION.md](temporal_v2/hia/EXECUTION.md)；不得将其他旧 MEM 核的全输入资格转记给这一新核。
+
 CTRL 的最新主线增量已到限定问题的有限非线性 NDU 控制：实际求解未知 U、Z 和反馈表；非负转移、实际噪声协方差、隐式唯一根和 Z 单调门支撑有限 Bellman 归纳。固定源的既有 ROG 结果包含独立 Brent 根、完整小树和解析线性对照。本次复核确认其源码／产物身份，详见 [NDU_MAIN_INCREMENT.md](validation/NDU_MAIN_INCREMENT.md)。下一步先将预算、截止、合法动作和状态充分性写进 Cell 控制合同，再为学习近似误差单独预算；此增量没有生产 CTRL adapter、自然媒体 encoder/decoder 或神经求解器训练。
 
 HCSN 的 Call/risk 反向极性变体也已有独立复核：对 Call 作互补变换，并将相应 Jacobian 列乘以 -1，保持原外生输入盒和两维状态收缩条件；旧读出权重的任务资格须重新验证。360组单步和20-token序列的保存结果与固定源一致，见 [HCSN_OPPOSED_INCREMENT.md](validation/HCSN_OPPOSED_INCREMENT.md)。这些是上游已执行研究的审阅，不计入本轮 Rust 或 Colab 次数。
