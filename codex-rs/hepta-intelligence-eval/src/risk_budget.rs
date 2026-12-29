@@ -179,3 +179,23 @@ impl<S: FinalHoldoutCasStoreV1> FinalHoldoutCasStoreV1 for BudgetedFinalHoldoutC
         self.inner.compare_and_swap(binding, expected, next)
     }
 }
+
+// Strong reads must reach the actual inner current-read capability. Accounting
+// is validated unchanged; this never performs or permits a repeated-consume CAS.
+impl<S: crate::FinalHoldoutCurrentStoreV1> crate::FinalHoldoutCurrentStoreV1
+    for BudgetedFinalHoldoutCasStoreV1<S>
+{
+    fn load_current(
+        &mut self,
+        binding: Digest32,
+    ) -> Result<Option<FinalHoldoutCasRecordV1>, FinalHoldoutCasStoreError> {
+        if binding != self.policy.binding {
+            return Err(FinalHoldoutCasStoreError::Conflict);
+        }
+        let record = self.inner.load_current(binding)?;
+        if let Some(record) = &record {
+            self.validate_record(record)?;
+        }
+        Ok(record)
+    }
+}

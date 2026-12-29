@@ -5,7 +5,19 @@ use super::*;
 /// An entered result owns its proof and borrows its exact fenced claim.
 pub(super) enum Admission<'claim> {
     AlreadyTerminal,
+    ParkedForReconciliation,
     Entered(EnteredSend<'claim>),
+}
+
+pub(super) struct ClaimAdmission<'claim, 'context, T: ?Sized, A: ?Sized> {
+    pub(super) store: &'context MatrixDurableStore,
+    pub(super) transport: &'context T,
+    pub(super) authorizer: &'context A,
+    pub(super) claim: &'claim MatrixFencedOutboxClaim,
+    pub(super) max_attempts: u64,
+    pub(super) clock: &'context DispatchClock,
+    pub(super) cancel: &'context CancellationToken,
+    pub(super) stats: &'context mut OutboxDispatchStats,
 }
 
 pub(super) async fn admit_claim<
@@ -13,14 +25,18 @@ pub(super) async fn admit_claim<
     T: MatrixOutboundTransport + ?Sized,
     A: MatrixOutboundAuthorizer + ?Sized,
 >(
-    store: &MatrixDurableStore,
-    transport: &T,
-    authorizer: &A,
-    claim: &'claim MatrixFencedOutboxClaim,
-    clock: &DispatchClock,
-    cancel: &CancellationToken,
-    stats: &mut OutboxDispatchStats,
+    admission: ClaimAdmission<'claim, '_, T, A>,
 ) -> Result<Admission<'claim>, OutboxDispatchError> {
+    let ClaimAdmission {
+        store,
+        transport,
+        authorizer,
+        claim,
+        max_attempts,
+        clock,
+        cancel,
+        stats,
+    } = admission;
     if cancel.is_cancelled() {
         return Err(OutboxDispatchError::Canceled);
     }
@@ -33,6 +49,17 @@ pub(super) async fn admit_claim<
     if prepared.state.is_terminal() {
         close_observed_terminal(store, claim, &prepared, clock, stats).await?;
         return Ok(Admission::AlreadyTerminal);
+    }
+    if record.attempts > max_attempts {
+        // Reconcile an existing terminal before enforcing the send budget.
+        // An exhausted nonterminal attempt must not obtain another grant.
+        timed_sqlite(
+            stats,
+            store.park_exhausted_outbox_claim(claim, max_attempts, clock.now_ms()?),
+        )
+        .await
+        .map_err(store_error)?;
+        return Ok(Admission::ParkedForReconciliation);
     }
     timed_sqlite(stats, store.record_outbox_prepared(claim, clock.now_ms()?))
         .await

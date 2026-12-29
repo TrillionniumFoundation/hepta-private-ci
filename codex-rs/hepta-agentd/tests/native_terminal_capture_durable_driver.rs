@@ -1,3 +1,4 @@
+#![cfg(test)]
 #![cfg(unix)]
 //! The real public daemon and driver with a local independent Observer fixture.
 //! This target owns its own process-wide Codex home.
@@ -23,14 +24,14 @@ mod effect;
 #[path = "support/native_capture_observer_endpoint.rs"]
 mod endpoint;
 #[path = "support/native_capture_driver_host.rs"]
-mod host;
+pub mod host;
 #[path = "support/native_capture_observer.rs"]
-mod observer;
+pub mod observer;
 #[path = "../src/native_terminal_owners_test_support.rs"]
-mod owners;
+pub mod owners;
 
 #[path = "support/native_capture_durable_response.rs"]
-mod response;
+pub mod response;
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn actual_driver_journals_before_observer_and_cold_recovery_never_resubmits_or_appends()
@@ -53,13 +54,15 @@ async fn run_fixture() -> TestResult<()> {
     )
     .await?;
     let client = endpoint.client(host.signing.principals[1].principal_id.clone())?;
-    let learning = NativeDurableTerminalLearningV1::new(
+    let learning = NativeDurableTerminalLearningV1::from_owner(
         host.handle.clone(),
         host.policy.clone(),
-        host.original.clone(),
+        host.original.decision.episode_id.clone(),
         client.clone(),
         Duration::from_secs(5),
-    )?;
+        &CancellationToken::new(),
+    )
+    .await?;
     let first_id = host.request().admission.request_id;
     let result = host
         .driver
@@ -110,12 +113,12 @@ async fn run_fixture() -> TestResult<()> {
     endpoint.stop().await?;
     let mut control = DurableInferenceControl::open(&journal, 8)?;
     assert_eq!(control.native_capture_record(&first_id)?, Some(&saved));
-    let recovered = NativeDurableTerminalLearningV1::new(
+    // Cold recovery needs the original ports and journal, without rebuilding
+    // a live source policy or Decision for an already captured operation.
+    let recovered = NativeDurableCaptureRecoveryV1::new(
         host.handle.clone(),
-        host.policy.clone(),
-        host.original.clone(),
         client,
-        Duration::from_secs(5),
+        Duration::from_secs(/*secs*/ 5),
     )?;
     let status = recovered
         .reconcile_capture(&mut control, &first_id, &CancellationToken::new())
@@ -155,13 +158,15 @@ async fn run_fixture() -> TestResult<()> {
     )
     .await?;
     let client = endpoint.client(host.signing.principals[1].principal_id.clone())?;
-    let learning = NativeDurableTerminalLearningV1::new(
+    let learning = NativeDurableTerminalLearningV1::from_owner(
         host.handle.clone(),
         host.policy.clone(),
-        host.original.clone(),
+        host.original.decision.episode_id.clone(),
         client.clone(),
         Duration::from_millis(500),
-    )?;
+        &CancellationToken::new(),
+    )
+    .await?;
     let second_id = host.request().admission.request_id;
     let cancellation = CancellationToken::new();
     let call = host.driver.run_intelligence_with_durable_learning(
@@ -205,15 +210,13 @@ async fn run_fixture() -> TestResult<()> {
         endpoint::ReplyMode::Immediate,
     )
     .await?;
-    let learning = NativeDurableTerminalLearningV1::new(
+    let recovery = NativeDurableCaptureRecoveryV1::new(
         host.handle.clone(),
-        host.policy.clone(),
-        host.original.clone(),
-        client,
+        client.clone(),
         Duration::from_secs(5),
     )?;
     let mut control = DurableInferenceControl::open(&journal, 8)?;
-    let status = learning
+    let status = recovery
         .reconcile_capture(&mut control, &second_id, &CancellationToken::new())
         .await;
     assert!(matches!(
@@ -232,6 +235,15 @@ async fn run_fixture() -> TestResult<()> {
     assert_eq!(host.records().await?, before);
     assert_eq!(control.native_record(&second_id), Some(&physical));
 
+    let learning = NativeDurableTerminalLearningV1::from_owner(
+        host.handle.clone(),
+        host.policy.clone(),
+        host.original.decision.episode_id.clone(),
+        client,
+        Duration::from_secs(/*secs*/ 5),
+        &CancellationToken::new(),
+    )
+    .await?;
     let repeated = host
         .driver
         .run_intelligence_with_durable_learning(
@@ -252,10 +264,8 @@ async fn run_fixture() -> TestResult<()> {
     assert_eq!(host.records().await?, before);
 
     let wrong_client = endpoint.client(owners::id("another-observer")?)?;
-    let wrong = NativeDurableTerminalLearningV1::new(
+    let wrong = NativeDurableCaptureRecoveryV1::new(
         host.handle.clone(),
-        host.policy.clone(),
-        host.original.clone(),
         wrong_client,
         Duration::from_secs(5),
     )?;

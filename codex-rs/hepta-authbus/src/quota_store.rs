@@ -290,6 +290,18 @@ impl AuthBusAuthorityStore {
         Ok(reservation)
     }
 
+    /// Read the operation's live or archived reservation without renewing it.
+    pub async fn reservation_by_operation(
+        &self,
+        operation_id: &StableId,
+    ) -> Result<Option<QuotaReservation>, AuthBusAuthorityError> {
+        // Hold a single read snapshot while compaction may move a terminal row.
+        let mut tx = self.pool.begin().await.map_err(storage)?;
+        let reservation = load_reservation_by_operation(&mut tx, operation_id).await?;
+        tx.commit().await.map_err(storage)?;
+        Ok(reservation)
+    }
+
     /// Move bounded terminal history out of the hot reservation table while
     /// retaining the complete immutable row and operation identity for exact
     /// retry/conflict detection. Live and indeterminate rows are never deleted.

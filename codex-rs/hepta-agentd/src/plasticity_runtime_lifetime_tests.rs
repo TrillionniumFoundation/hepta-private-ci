@@ -7,6 +7,7 @@ use std::sync::Arc;
 use std::sync::Mutex;
 use std::sync::RwLock;
 
+use codex_hepta_cognitive_store::DurableCognitiveStore as CognitiveStore;
 use codex_hepta_contracts::AgentId;
 use codex_hepta_fleet::AgentLifecycle;
 use codex_hepta_fleet::AgentManifest;
@@ -247,11 +248,21 @@ impl AgentdFixture {
         }
     }
 
-    fn state(&self) -> Arc<AgentdState> {
+    async fn state(&self) -> Arc<AgentdState> {
         let state =
             AgentdState::new(self.identity.clone(), self.registry.clone(), 16).expect("state");
         state.refresh_generation().expect("refresh running");
+        let cognitive = CognitiveStore::open(&self.identity.layout)
+            .await
+            .expect("actual cognitive store");
+        state
+            .attach_cognitive_store(Arc::new(cognitive))
+            .expect("attach critical store");
+        state
+            .mark_runtime_prerequisites_ready()
+            .expect("freeze runtime prerequisites");
         state.mark_app_server_ready().expect("app ready");
+        assert!(state.automation_admission_ready().expect("runtime ready"));
         Arc::new(state)
     }
 }
@@ -359,6 +370,42 @@ struct OwnerSources {
 fn build_owner_sources(
     root: &Path,
     ledger: &DurableLedger,
+    objective_digest: Digest32,
+    selected_artifact_digest: Digest32,
+) -> OwnerSources {
+    let ledger_snapshot = ledger.snapshot().expect("ledger snapshot");
+    let dataset = freeze_dataset_receipt_v3(
+        DatasetFreezeRequestV1 {
+            snapshot_id: id("dataset:lifetime"),
+            producer: AuthenticatedPrincipalV1 {
+                principal_id: id("owner:dataset"),
+                credential_chain_digest: digest("dataset:credential"),
+                signing_key_digest: digest("dataset:key"),
+                scope_digest: digest("dataset:scope"),
+                authority_epoch: 1,
+                authenticated_at: 10,
+                expires_at: 100,
+            },
+            ledger_head_digest: ledger_snapshot.head_digest,
+            objective_digest,
+            eligible_frontier: 1,
+            outcome_watermark: 1,
+            correction_cut_digest: digest("dataset:correction"),
+            revocation_cut_digest: digest("dataset:revocation"),
+            inclusion_policy_digest: digest("dataset:policy"),
+            source_record_digests: vec![ledger_snapshot.head_digest],
+            pending_outcomes: 0,
+            censored_outcomes: 0,
+        },
+        50,
+    )
+    .expect("dataset freeze");
+    build_owner_sources_from_dataset(root, dataset, objective_digest, selected_artifact_digest)
+}
+
+fn build_owner_sources_from_dataset(
+    root: &Path,
+    dataset: codex_hepta_learning_ledger::DatasetSnapshotReceiptV3,
     objective_digest: Digest32,
     selected_artifact_digest: Digest32,
 ) -> OwnerSources {
@@ -514,33 +561,6 @@ fn build_owner_sources(
             .expect("artifact append");
     }
 
-    let ledger_snapshot = ledger.snapshot().expect("ledger snapshot");
-    let dataset = freeze_dataset_receipt_v3(
-        DatasetFreezeRequestV1 {
-            snapshot_id: id("dataset:lifetime"),
-            producer: AuthenticatedPrincipalV1 {
-                principal_id: id("owner:dataset"),
-                credential_chain_digest: digest("dataset:credential"),
-                signing_key_digest: digest("dataset:key"),
-                scope_digest: digest("dataset:scope"),
-                authority_epoch: 1,
-                authenticated_at: 10,
-                expires_at: 100,
-            },
-            ledger_head_digest: ledger_snapshot.head_digest,
-            objective_digest,
-            eligible_frontier: 1,
-            outcome_watermark: 1,
-            correction_cut_digest: digest("dataset:correction"),
-            revocation_cut_digest: digest("dataset:revocation"),
-            inclusion_policy_digest: digest("dataset:policy"),
-            source_record_digests: vec![ledger_snapshot.head_digest],
-            pending_outcomes: 0,
-            censored_outcomes: 0,
-        },
-        50,
-    )
-    .expect("dataset freeze");
     let dataset_digest = dataset.snapshot.dataset_digest;
 
     let profile = ParameterGeneratorProfileV3 {
@@ -577,7 +597,10 @@ fn build_owner_sources(
     );
 
     let owner_policy = PlasticityOwnerEvidencePolicyV1::from_rules(vec![
-        (PlasticityOwnerEvidenceKindV1::Dataset, id("owner:dataset")),
+        (
+            PlasticityOwnerEvidenceKindV1::Dataset,
+            dataset.producer.principal_id.clone(),
+        ),
         (
             PlasticityOwnerEvidenceKindV1::UpdateRule,
             id("owner:update-rule"),
@@ -626,6 +649,14 @@ fn build_owner_sources(
 }
 
 fn resolver(sources: &OwnerSources) -> ConcretePlasticityOwnerEvidenceResolverV1 {
+    resolver_at(sources, /*observed_at*/ 40, /*expires_at*/ 60)
+}
+
+fn resolver_at(
+    sources: &OwnerSources,
+    observed_at: u64,
+    expires_at: u64,
+) -> ConcretePlasticityOwnerEvidenceResolverV1 {
     let dynamic = PlasticityDynamicOwnerEvidenceResolverV1::new(
         sources.objective_digest,
         digest("agent:plasticity-subject"),
@@ -638,15 +669,15 @@ fn resolver(sources: &OwnerSources) -> ConcretePlasticityOwnerEvidenceResolverV1
         sources.artifacts.clone(),
         id("policy:broadcast"),
         vec![sources.binding.clone()],
-        40,
-        60,
+        observed_at,
+        expires_at,
     )
     .expect("dynamic resolver");
     ConcretePlasticityOwnerEvidenceResolverV1::new(
         sources.dataset.clone(),
         sources.artifacts.clone(),
-        40,
-        60,
+        observed_at,
+        expires_at,
         vec![
             PlasticityArtifactOwnerBindingV1 {
                 kind: PlasticityOwnerEvidenceKindV1::UpdateRule,
@@ -912,6 +943,24 @@ fn runtime_files(root: &Path) -> RuntimeFiles {
     }
 }
 
+// This fixture's signed/owner validity intervals are deliberately 40..=60.
+// Keep its cold-reopen subject on an explicit test clock; production run always
+// samples the native clock, which is separately exercised by clock_tests.
+fn spawn_fixed_fixture_owner(
+    state: Arc<AgentdState>,
+    owner: Option<super::PlasticityRuntimeOwnerV1>,
+    cancellation: CancellationToken,
+) -> tokio::task::JoinHandle<Result<(), crate::AgentdError>> {
+    tokio::spawn(
+        owner
+            .expect("fixture owns plasticity runtime")
+            .run_with_clock(state, cancellation, || Ok(50)),
+    )
+}
+
+#[path = "plasticity_runtime_clock_tests.rs"]
+mod clock_tests;
+
 #[tokio::test]
 async fn agentd_lifetime_owner_submits_restarts_and_reconciles_idempotently() {
     let daemon = AgentdFixture::new();
@@ -975,18 +1024,21 @@ async fn agentd_lifetime_owner_submits_restarts_and_reconciles_idempotently() {
         topology_anchor_store,
     )
     .expect("runtime bootstrap");
-    let state = daemon.state();
+    let submission = bootstrap.submission();
+    assert!(matches!(
+        submission
+            .submit_parameter(request.clone(), /*now*/ 50)
+            .await,
+        Err(crate::PlasticityRuntimeCallErrorV1::Closed)
+    ));
+    let state = daemon.state().await;
     let owner = crate::plasticity_runtime::compose_plasticity_runtime_v1(&state, Some(bootstrap))
         .expect("compose daemon plasticity owner");
     let cancellation = CancellationToken::new();
-    let owner_task = crate::plasticity_runtime::spawn_plasticity_runtime_v1(
-        Arc::clone(&state),
-        owner,
-        cancellation.clone(),
-    );
+    let owner_task = spawn_fixed_fixture_owner(Arc::clone(&state), owner, cancellation.clone());
 
-    let first = state
-        .submit_parameter_plasticity_v1(request.clone(), 50)
+    let first = submission
+        .submit_parameter(request.clone(), /*now*/ 50)
         .await
         .expect("first product proposal");
     assert_eq!(
@@ -996,8 +1048,8 @@ async fn agentd_lifetime_owner_submits_restarts_and_reconciles_idempotently() {
     assert_eq!(first.registry.sequence, 1);
     assert_eq!(first.registry.disposition, AppendDisposition::Inserted);
 
-    let first_topology = state
-        .submit_topology_plasticity_v1(topology_request.clone(), 50)
+    let first_topology = submission
+        .submit_topology(topology_request.clone(), /*now*/ 50)
         .await
         .expect("first topology product proposal");
     assert_eq!(first_topology.durable.sequence, 1);
@@ -1035,7 +1087,7 @@ async fn agentd_lifetime_owner_submits_restarts_and_reconciles_idempotently() {
     )
     .expect("reopen acknowledged topology writer");
 
-    let restarted_state = daemon.state();
+    let restarted_state = daemon.state().await;
     let restarted_bootstrap = PlasticityRuntimeBootstrapV1::new(
         8,
         sources.artifacts.clone(),
@@ -1055,12 +1107,19 @@ async fn agentd_lifetime_owner_submits_restarts_and_reconciles_idempotently() {
     )
     .expect("compose restarted daemon plasticity owner");
     let restarted_cancellation = CancellationToken::new();
-    let restarted_task = crate::plasticity_runtime::spawn_plasticity_runtime_v1(
+    let restarted_task = spawn_fixed_fixture_owner(
         Arc::clone(&restarted_state),
         restarted_owner,
         restarted_cancellation.clone(),
     );
 
+    // A retained port must never migrate to a fresh owner, even after recovery.
+    assert!(matches!(
+        submission
+            .submit_topology(topology_request.clone(), /*now*/ 50)
+            .await,
+        Err(crate::PlasticityRuntimeCallErrorV1::Closed)
+    ));
     let second = restarted_state
         .submit_parameter_plasticity_v1(request, 50)
         .await
@@ -1109,3 +1168,12 @@ async fn agentd_lifetime_owner_submits_restarts_and_reconciles_idempotently() {
         Some(first.committed_registry_anchor)
     );
 }
+
+#[path = "plasticity_runtime_admission_tests.rs"]
+mod admission_tests;
+
+#[path = "plasticity_shared_parameter_tests.rs"]
+mod shared_parameter_tests;
+
+#[path = "plasticity_submission_client_tests.rs"]
+mod submission_client_tests;

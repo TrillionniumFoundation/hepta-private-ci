@@ -1,10 +1,7 @@
 use codex_hepta_infer_worker_host::native_app_server::NativeDurableCaptureV1;
 use core_test_support::responses;
 
-pub(super) async fn mount_response(
-    server: &wiremock::MockServer,
-    label: &str,
-) -> responses::ResponseMock {
+pub async fn mount_response(server: &wiremock::MockServer, label: &str) -> responses::ResponseMock {
     responses::mount_sse_once(
         server,
         responses::sse(vec![
@@ -18,7 +15,7 @@ pub(super) async fn mount_response(
     .await
 }
 
-pub(super) fn capture_reason(capture: &NativeDurableCaptureV1) -> &str {
+pub fn capture_reason(capture: &NativeDurableCaptureV1) -> &str {
     match capture {
         NativeDurableCaptureV1::NoAttempt { reason }
         | NativeDurableCaptureV1::JournalUnavailable { reason, .. }

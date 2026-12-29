@@ -25,8 +25,62 @@ use crate::NeuronModelRequestV1;
 use crate::NeuronRuntimeConfigV1;
 use crate::canonical_model_output_digest_v1;
 
+#[path = "memory_feedback_gain.rs"]
+mod feedback_gain;
+
+pub use feedback_gain::MEMORY_FEEDBACK_ERROR_DENOMINATOR_V1;
+pub use feedback_gain::MEMORY_FEEDBACK_GAIN_KAPPA_Q24_V1;
+pub use feedback_gain::MEMORY_FEEDBACK_GAIN_PROFILE_V1;
+pub use feedback_gain::MemoryFeedbackGainErrorV1;
+pub use feedback_gain::MemoryFeedbackGainV1;
+
+#[path = "memory_head_edit.rs"]
+mod head_edit;
+#[path = "memory_ridge.rs"]
+mod ridge;
+#[cfg(test)]
+#[path = "memory_ridge_trace.rs"]
+mod ridge_trace;
+
+pub use ridge::MEMORY_CELL_RIDGE_EXPANSION_PROFILE_V1;
+pub use ridge::MEMORY_CELL_RIDGE_PROFILE_V1;
+pub use ridge::MEMORY_CELL_RIDGE_RANK_ONE_PROFILE_V1;
+pub use ridge::MEMORY_CELL_RIDGE_SOLVER_PROFILE_V1;
+pub use ridge::MemoryCellRidgeEpochV1;
+pub use ridge::MemoryCellRidgeErrorV1;
+pub use ridge::MemoryCellRidgeExpansionErrorV1;
+pub use ridge::MemoryCellRidgeExpansionReceiptV1;
+pub use ridge::MemoryCellRidgeExpansionRequestV1;
+pub use ridge::MemoryCellRidgeExpansionV1;
+pub use ridge::MemoryCellRidgeMutationV1;
+pub use ridge::MemoryCellRidgeObjectiveV1;
+pub use ridge::MemoryCellRidgeObservationV1;
+pub use ridge::MemoryCellRidgeProposalErrorV1;
+pub use ridge::MemoryCellRidgeProposalReceiptV1;
+pub use ridge::MemoryCellRidgeProposalRequestV1;
+pub use ridge::MemoryCellRidgeProposalV1;
+pub use ridge::MemoryCellRidgeRankOneErrorV1;
+pub use ridge::MemoryCellRidgeRankOneInitReceiptV1;
+pub use ridge::MemoryCellRidgeRankOneMutationReceiptV1;
+pub use ridge::MemoryCellRidgeRankOneStateV1;
+pub use ridge::MemoryCellRidgeSnapshotV1;
+pub use ridge::MemoryCellRidgeSolveErrorV1;
+pub use ridge::MemoryCellRidgeSolveReportV1;
+pub use ridge::MemoryCellRidgeStateV1;
+
+pub use head_edit::CompiledMemoryCellEditV1;
+pub use head_edit::MEMORY_CELL_EDIT_PROFILE_V1;
+pub use head_edit::MemoryCellEditConstraintV1;
+pub use head_edit::MemoryCellEditGoalV1;
+pub use head_edit::MemoryCellEditRequestV1;
+pub use head_edit::MemoryCellIntegerConstraintV1;
+pub use head_edit::MemoryCellWeightEditErrorV1;
+pub use head_edit::compile_memory_cell_weight_edit_v1;
+
 const Q12: i64 = 4_096;
 const Q24: i64 = 1 << 24;
+const MAX_DRIVE_Q24: i64 = 8 * Q24;
+const MIN_DRIVE_WIDTH: usize = 5;
 const HEADER_BYTES: usize = 24;
 const MAX_INPUTS: usize = 512;
 const MAX_HIDDEN: usize = 1_024;
@@ -35,6 +89,9 @@ const MAX_MANIFEST_BYTES: usize = 32_768;
 
 /// Exact integer arithmetic and serialization contract shared with the writer.
 pub const MEMORY_CELL_Q12_PROFILE_V1: &[u8] = b"hepta.memory.hard-tanh.q12.v1:input-round=floor(x*4096+0.5);hidden=clip(floor((dot+2048)/4096),-4096,4096);logit=int64-dot;bit=logit>=0;bit-order=little;weights=int16le;matrix-order=C;bias=last-row";
+
+/// Separate port semantics used by the head-edit drive bound.
+pub const MEMORY_CELL_DRIVE_PROFILE_V1: &[u8] = b"hepta.memory.port-drive.q24.v1:raw=int64-logit;clip=[-134217728,134217728];width=max(output_bits,5);padding=zero;prediction=zero";
 
 /// Maximum complete HMCELL3 artifact length; the header is included.
 pub const MAX_MEMORY_CELL_ARTIFACT_BYTES: usize =
@@ -63,6 +120,36 @@ pub struct MemoryCellReadoutV1 {
     pub logits_q24: Vec<i64>,
 }
 
+/// A frozen-feature head comparison needs identical dimensions and first-layer words.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum MemoryCellHeadEditErrorV1 {
+    DimensionsDiffer,
+    FeatureMapChanged,
+}
+
+impl fmt::Display for MemoryCellHeadEditErrorV1 {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        write!(formatter, "{self:?}")
+    }
+}
+
+impl StdError for MemoryCellHeadEditErrorV1 {}
+
+/// Uniform coordinate bounds for the same already encoded valid input vector.
+///
+/// These integer bounds bind the two complete artifacts and arithmetic profile.
+/// They do not authorize a source, encoder change, model adoption, or bit value.
+/// The port's separate prediction vector remains identically zero.
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct MemoryCellHeadEditBoundV1 {
+    pub source_weights_digest: Digest32,
+    pub candidate_weights_digest: Digest32,
+    pub quantization_digest: Digest32,
+    pub drive_profile_digest: Digest32,
+    pub raw_logit_delta_bound_q24: Vec<i64>,
+    pub drive_delta_bound_q24: Vec<i64>,
+}
+
 /// Owned immutable integer tensors, decoded only after complete-length checks.
 #[derive(Clone, Debug)]
 pub struct MemoryCellArtifactV1 {
@@ -75,6 +162,8 @@ pub struct MemoryCellArtifactV1 {
 
 impl MemoryCellArtifactV1 {
     pub fn from_bytes(bytes: &[u8]) -> Result<Self, MemoryCellModelError> {
+        #[cfg(test)]
+        let trace_call = ridge_trace::Call::begin(ridge_trace::Operation::ArtifactDecode);
         if !(HEADER_BYTES..=MAX_MEMORY_CELL_ARTIFACT_BYTES).contains(&bytes.len())
             || &bytes[..8] != b"HMCELL3\0"
         {
@@ -109,13 +198,16 @@ impl MemoryCellArtifactV1 {
             .chunks_exact(2)
             .map(|pair| i16::from_le_bytes([pair[0], pair[1]]))
             .collect();
-        Ok(Self {
+        let artifact = Self {
             input_dimension,
             hidden_width,
             output_bits,
             weights,
             digest: Digest32::of_bytes(bytes),
-        })
+        };
+        #[cfg(test)]
+        trace_call.complete();
+        Ok(artifact)
     }
 
     pub fn digest(&self) -> Digest32 {
@@ -143,13 +235,73 @@ impl MemoryCellArtifactV1 {
     }
 
     pub fn output_width(&self) -> usize {
-        self.output_bits.max(5)
+        self.output_bits.max(MIN_DRIVE_WIDTH)
+    }
+
+    /// Bound a head-only edit without evaluating a model or using gradients.
+    ///
+    /// For each output k, |delta logit_k| <= 4096 * sum_j |delta weight_jk|.
+    /// The hidden bias row is included. Clamping is nonexpansive and the port
+    /// drive range has diameter 16 * Q24; padded coordinates remain zero.
+    /// The largest possible raw bound is 275142144000, safely within i64.
+    /// A strict source margin greater than its raw bound is sufficient to
+    /// certify bit preservation with this symmetric bound. It is not necessary;
+    /// a small bound alone does not preserve a bit.
+    pub fn head_edit_bound(
+        &self,
+        candidate: &Self,
+    ) -> Result<MemoryCellHeadEditBoundV1, MemoryCellHeadEditErrorV1> {
+        if self.input_dimension != candidate.input_dimension
+            || self.hidden_width != candidate.hidden_width
+            || self.output_bits != candidate.output_bits
+        {
+            return Err(MemoryCellHeadEditErrorV1::DimensionsDiffer);
+        }
+        let second = (self.input_dimension + 1) * self.hidden_width;
+        if self.weights[..second] != candidate.weights[..second] {
+            return Err(MemoryCellHeadEditErrorV1::FeatureMapChanged);
+        }
+        let raw_logit_delta_bound_q24 = (0..self.output_bits)
+            .map(|bit| {
+                Q12 * (0..=self.hidden_width)
+                    .map(|row| {
+                        let index = second + row * self.output_bits + bit;
+                        (i64::from(candidate.weights[index]) - i64::from(self.weights[index])).abs()
+                    })
+                    .sum::<i64>()
+            })
+            .collect::<Vec<_>>();
+        let mut drive_delta_bound_q24 = raw_logit_delta_bound_q24
+            .iter()
+            .map(|bound| (*bound).min(2 * MAX_DRIVE_Q24))
+            .collect::<Vec<_>>();
+        drive_delta_bound_q24.resize(self.output_width(), 0);
+        Ok(MemoryCellHeadEditBoundV1 {
+            source_weights_digest: self.digest,
+            candidate_weights_digest: candidate.digest,
+            quantization_digest: Digest32::of_bytes(MEMORY_CELL_Q12_PROFILE_V1),
+            drive_profile_digest: Digest32::of_bytes(MEMORY_CELL_DRIVE_PROFILE_V1),
+            raw_logit_delta_bound_q24,
+            drive_delta_bound_q24,
+        })
     }
 
     pub fn predict_q12(
         &self,
         features: &[i16],
     ) -> Result<MemoryCellReadoutV1, MemoryCellModelError> {
+        #[cfg(test)]
+        let trace_call = ridge_trace::Call::begin(ridge_trace::Operation::FullPredict);
+        let hidden = self.hidden_q12(features)?;
+        let readout = self.readout_from_hidden_q12(&hidden);
+        #[cfg(test)]
+        trace_call.complete();
+        Ok(readout)
+    }
+
+    fn hidden_q12(&self, features: &[i16]) -> Result<Vec<i64>, MemoryCellModelError> {
+        #[cfg(test)]
+        let trace_call = ridge_trace::Call::begin(ridge_trace::Operation::HiddenFeatures);
         if features.len() != self.input_dimension
             || features
                 .iter()
@@ -171,6 +323,18 @@ impl MemoryCellArtifactV1 {
             hidden.push(((accumulator + Q12 / 2).div_euclid(Q12)).clamp(-Q12, Q12));
         }
         hidden.push(Q12);
+        #[cfg(test)]
+        trace_call.complete();
+        Ok(hidden)
+    }
+
+    // Only called with this artifact's valid hidden vector or after exact
+    // first-layer equality has been established by head_edit_bound.
+    fn readout_from_hidden_q12(&self, hidden: &[i64]) -> MemoryCellReadoutV1 {
+        #[cfg(test)]
+        let trace_call = ridge_trace::Call::begin(ridge_trace::Operation::CachedReadout);
+        debug_assert_eq!(hidden.len(), self.hidden_width + 1);
+        debug_assert_eq!(hidden.last(), Some(&Q12));
         let second = (self.input_dimension + 1) * self.hidden_width;
         let mut logits_q24 = Vec::with_capacity(self.output_bits);
         let mut value = 0;
@@ -187,7 +351,9 @@ impl MemoryCellArtifactV1 {
             }
             logits_q24.push(logit);
         }
-        Ok(MemoryCellReadoutV1 { value, logits_q24 })
+        #[cfg(test)]
+        trace_call.complete();
+        MemoryCellReadoutV1 { value, logits_q24 }
     }
 }
 
@@ -309,7 +475,7 @@ impl NeuronModelPort for MemoryCellModelPortV1 {
         let mut drive_q24 = readout
             .logits_q24
             .iter()
-            .map(|value| (*value).clamp(-8 * Q24, 8 * Q24))
+            .map(|value| (*value).clamp(-MAX_DRIVE_Q24, MAX_DRIVE_Q24))
             .collect::<Vec<_>>();
         drive_q24.resize(self.artifact.output_width(), 0);
         let prediction_q24 = vec![0; self.artifact.output_width()];
@@ -361,3 +527,7 @@ impl NeuronModelPort for MemoryCellModelPortV1 {
 #[cfg(test)]
 #[path = "memory_model_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "memory_head_comparison_tests.rs"]
+mod head_comparison;

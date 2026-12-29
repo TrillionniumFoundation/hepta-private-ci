@@ -181,6 +181,10 @@ impl<W: AnchorWitnessStore> CellPopulationRunV1<W> {
     }
 }
 
+#[path = "cell_population_committed.rs"]
+mod committed;
+pub use committed::CellPopulationCommittedStepV1;
+
 #[path = "cell_population_staged.rs"]
 mod staged;
 pub use staged::CellDeferredPreparationV1;

@@ -147,7 +147,7 @@ pub fn estimate_cluster_intervals(
                 return Err(ClusterConfidenceError::WeightEnvelope);
             }
         }
-        let (weight, _, _, _) = estimate_row(ope_plan, row)?;
+        let weight = estimate_row(ope_plan, row)?.weight;
         weight_sum = weight_sum
             .checked_add(weight)
             .ok_or(ClusterConfidenceError::Arithmetic)?;

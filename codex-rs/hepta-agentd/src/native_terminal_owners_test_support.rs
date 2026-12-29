@@ -13,9 +13,9 @@ use codex_hepta_types::StableId;
 use ed25519_dalek::Signer;
 use ed25519_dalek::SigningKey;
 
-pub(crate) type TestResult<T> = Result<T, Box<dyn std::error::Error + Send + Sync>>;
+pub type TestResult<T> = Result<T, Box<dyn std::error::Error + Send + Sync>>;
 
-pub(crate) fn now_ms() -> TestResult<u64> {
+pub fn now_ms() -> TestResult<u64> {
     Ok(u64::try_from(
         std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH)?
@@ -23,24 +23,24 @@ pub(crate) fn now_ms() -> TestResult<u64> {
     )?)
 }
 
-pub(crate) fn id(value: &str) -> TestResult<StableId> {
+pub fn id(value: &str) -> TestResult<StableId> {
     Ok(StableId::new(value)?)
 }
 
-pub(crate) fn digest(value: &str) -> Digest32 {
+pub fn digest(value: &str) -> Digest32 {
     Digest32::of_bytes(value.as_bytes())
 }
 
-pub(crate) enum WitnessMode {
+pub enum WitnessMode {
     Writable,
     ReadOnly,
 }
 
-pub(crate) struct Signing {
+pub struct Signing {
     pub now: u64,
     pub verifier: Arc<LearningEvidenceVerifierV1>,
     pub principals: Vec<AuthenticatedPrincipalV1>,
-    keys: [SigningKey; 3],
+    keys: [SigningKey; 4],
 }
 
 impl Signing {
@@ -62,6 +62,7 @@ impl Signing {
             LearningEvidenceRoleV1::Generator => 0,
             LearningEvidenceRoleV1::Observer => 1,
             LearningEvidenceRoleV1::Evaluator => 2,
+            LearningEvidenceRoleV1::CreditAllocator => 3,
             _ => return Err("unsupported test role".into()),
         };
         let principal = &self.principals[index];
@@ -83,7 +84,7 @@ impl Signing {
     }
 }
 
-pub(crate) fn open_directory(path: &Path) -> std::io::Result<File> {
+pub fn open_directory(path: &Path) -> std::io::Result<File> {
     #[cfg(windows)]
     {
         use std::os::windows::fs::OpenOptionsExt;
@@ -99,22 +100,36 @@ pub(crate) fn open_directory(path: &Path) -> std::io::Result<File> {
     }
 }
 
-pub(crate) fn learning(
+pub fn learning(path: &Path, mode: WitnessMode, now: u64) -> TestResult<(LedgerWriter, Signing)> {
+    learning_for_objective(
+        path,
+        mode,
+        now,
+        digest("native-objective"),
+        /*max_records*/ 64,
+    )
+}
+
+pub fn learning_for_objective(
     path: &Path,
     mode: WitnessMode,
     now: u64,
+    objective_digest: Digest32,
+    max_records: usize,
 ) -> TestResult<(LedgerWriter, Signing)> {
     std::fs::create_dir(path)?;
     let keys = [
         SigningKey::from_bytes(&[11; 32]),
         SigningKey::from_bytes(&[22; 32]),
         SigningKey::from_bytes(&[33; 32]),
+        SigningKey::from_bytes(&[44; 32]),
     ];
-    let names = ["generator", "observer", "evaluator"];
+    let names = ["generator", "observer", "evaluator", "allocator"];
     let roles = [
         LearningEvidenceRoleV1::Generator,
         LearningEvidenceRoleV1::Observer,
         LearningEvidenceRoleV1::Evaluator,
+        LearningEvidenceRoleV1::CreditAllocator,
     ];
     let principals: Vec<_> = names
         .iter()
@@ -133,7 +148,7 @@ pub(crate) fn learning(
         .collect::<TestResult<Vec<_>>>()?;
     let trust = LearningEvidenceTrustV1 {
         scope_digest: digest("native-scope"),
-        objective_digest: digest("native-objective"),
+        objective_digest,
         authority_epoch: 7,
         signers: principals
             .iter()
@@ -182,7 +197,7 @@ pub(crate) fn learning(
             .open(path.join(name))
     };
     let binding = digest("native-ledger-binding");
-    let ledger = DurableLedger::create(create("ledger")?, binding, 64)?;
+    let ledger = DurableLedger::create(create("ledger")?, binding, max_records)?;
     let writable = LedgerWitnessStore::create(create("witness")?, binding)?;
     let witness = match mode {
         WitnessMode::Writable => writable,
@@ -204,7 +219,7 @@ pub(crate) fn learning(
     ))
 }
 
-pub(crate) fn artifact_owner(path: &Path, now: u64) -> TestResult<LearningArtifactOwnerService> {
+pub fn artifact_owner(path: &Path, now: u64) -> TestResult<LearningArtifactOwnerService> {
     std::fs::create_dir(path)?;
     let key = SigningKey::from_bytes(&[9; 32]);
     let withdrawals = DatasetWithdrawalRegistry::new_scoped(DatasetWithdrawalScopeV1 {
@@ -258,7 +273,7 @@ pub(crate) fn artifact_owner(path: &Path, now: u64) -> TestResult<LearningArtifa
     )?)
 }
 
-pub(crate) fn decision(name: &str) -> TestResult<ProductionDecisionV2> {
+pub fn decision(name: &str) -> TestResult<ProductionDecisionV2> {
     let candidates = vec![id("read")?, id("abstain")?];
     Ok(ProductionDecisionV2 {
         record_id: id(&format!("{name}.decision"))?,

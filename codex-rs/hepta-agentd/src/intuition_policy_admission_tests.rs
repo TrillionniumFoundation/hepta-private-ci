@@ -20,6 +20,7 @@ fn digest(value: &str) -> Digest32 {
 fn receipt(disposition: ProductionDispositionV1) -> AgentdIntuitionDecisionReceiptV2 {
     let is_abstain = matches!(disposition, ProductionDispositionV1::Abstained(_));
     AgentdIntuitionDecisionReceiptV2 {
+        original_decision: None,
         decision: AuthenticatedIntuitionDecisionV3 {
             decision: ProductionIntuitionReceiptV1 {
                 decision_id: StableId::new("decision:admission-test").expect("decision id"),
@@ -111,7 +112,7 @@ fn intuition_policy_admission_mismatch_keeps_policy_receipt_and_typed_cause() {
     else {
         panic!("lost post-policy error classification");
     };
-    assert_eq!(receipt, expected);
+    assert_eq!(*receipt, expected);
     assert!(matches!(*source, AgentdError::Protocol(_)));
 }
 
@@ -122,6 +123,10 @@ fn intuition_policy_admission_each_downstream_failure_keeps_the_original_receipt
         AgentdError::GenerationFenced("freshness changed".to_string()),
         AgentdError::Protocol("run start rejected".to_string()),
         AgentdError::Io(std::io::Error::other("context attachment unavailable")),
+        AgentdError::Protocol(format!(
+            "canonical intelligence preparation failed: {}",
+            crate::AgentdIntelligenceProductError::TimedOut
+        )),
     ];
     for source in failures {
         let before = source.to_string();

@@ -251,7 +251,8 @@ impl McpConnectionSet {
         let allow_deferred_startup =
             startup_policy == McpStartupPolicy::LazyWhenCached && previous.is_some();
         let reusable_previous = previous.filter(|previous| {
-            !previous.servers.is_empty()
+            startup_policy != McpStartupPolicy::EagerOnce
+                && !previous.servers.is_empty()
                 && previous.elicitation_requests.update(
                     approval_policy.value(),
                     initial_permission_profile.clone(),
@@ -505,6 +506,7 @@ impl McpConnectionSet {
             let async_managed_client = AsyncManagedClient::new(
                 server_name.clone(),
                 startup_submit_id.clone(),
+                startup_policy,
                 server,
                 store_mode,
                 keyring_backend_kind,

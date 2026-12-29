@@ -1,3 +1,4 @@
+#![cfg(test)]
 #![cfg(unix)]
 //! Public daemon/config + physical App Server driver qualification.
 //! Local fixture provider and keys do not establish live user usefulness.
@@ -22,11 +23,11 @@ type TestResult<T> = Result<T, Box<dyn std::error::Error + Send + Sync>>;
 #[path = "support/native_capture_effect.rs"]
 mod effect;
 #[path = "support/native_capture_driver_host.rs"]
-mod host;
+pub mod host;
 #[path = "support/native_capture_observer.rs"]
-mod observer;
+pub mod observer;
 #[path = "../src/native_terminal_owners_test_support.rs"]
-mod owners;
+pub mod owners;
 use host::DriverHost;
 use observer::Observer;
 use observer::ObserverMode;
@@ -56,7 +57,9 @@ async fn run_fixture() -> TestResult<()> {
     let mut host = DriverHost::start(&server.uri()).await?;
     let mut control = DurableInferenceControl::open(host.root.path().join("native.journal"), 8)?;
     let observer = Observer::new(Arc::clone(&host.signing), ObserverMode::Censored);
-    let learning = host.learning(Arc::clone(&observer), Duration::from_secs(5))?;
+    let learning = host
+        .learning(Arc::clone(&observer), Duration::from_secs(5))
+        .await?;
     let owner_client = AgentdClient::new(
         host.identity.control_socket.clone(),
         host.identity.agent_id.clone(),
@@ -156,7 +159,7 @@ async fn run_fixture() -> TestResult<()> {
     assert_eq!(
         control
             .native_record(&request_id)
-            .expect("durable record")
+            .ok_or("missing durable record")?
             .observation
             .as_ref(),
         Some(&result.output)
@@ -178,7 +181,9 @@ async fn run_fixture() -> TestResult<()> {
     ));
 
     let hanging = Observer::new(Arc::clone(&host.signing), ObserverMode::NeverReturns);
-    let bounded = host.learning(Arc::clone(&hanging), Duration::from_millis(500))?;
+    let bounded = host
+        .learning(Arc::clone(&hanging), Duration::from_millis(500))
+        .await?;
     let bounded_result = host
         .driver
         .run_intelligence_with_learning(
@@ -197,7 +202,9 @@ async fn run_fixture() -> TestResult<()> {
     assert!(!hanging.active.load(Ordering::SeqCst));
 
     let cancelled_observer = Observer::new(Arc::clone(&host.signing), ObserverMode::NeverReturns);
-    let configured = host.learning(Arc::clone(&cancelled_observer), Duration::from_secs(5))?;
+    let configured = host
+        .learning(Arc::clone(&cancelled_observer), Duration::from_secs(5))
+        .await?;
     let cancelled = CancellationToken::new();
     let run = host.driver.run_intelligence_with_learning(
         &mut control,
@@ -233,7 +240,9 @@ async fn run_fixture() -> TestResult<()> {
     host.admit_next().await?;
     let second_mock = mount_response(&server, "capture-recovery").await;
     let observed = Observer::new(Arc::clone(&host.signing), ObserverMode::Censored);
-    let configured = host.learning(Arc::clone(&observed), Duration::from_secs(5))?;
+    let configured = host
+        .learning(Arc::clone(&observed), Duration::from_secs(5))
+        .await?;
     let cancelled = CancellationToken::new();
     let request_id = host.request().admission.request_id;
     let result = {
@@ -275,7 +284,11 @@ async fn run_fixture() -> TestResult<()> {
         _ => return Err("admitted capture lost its known-or-unknown signed intent".into()),
     };
     assert_eq!(
-        observed.intent.lock().expect("fixture intent").as_ref(),
+        observed
+            .intent
+            .lock()
+            .map_err(|_| "fixture intent mutex poisoned")?
+            .as_ref(),
         Some(&intent)
     );
     let SharedTerminalRuntimeReplyV1::HistoricalAppend(Some(receipt)) = tokio::time::timeout(
@@ -298,7 +311,7 @@ async fn run_fixture() -> TestResult<()> {
     assert_eq!(
         control
             .native_record(&request_id)
-            .expect("durable physical record")
+            .ok_or("missing durable physical record")?
             .observation
             .as_ref(),
         Some(&result.output)

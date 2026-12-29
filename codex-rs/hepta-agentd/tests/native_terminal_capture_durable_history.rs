@@ -1,3 +1,4 @@
+#![cfg(test)]
 #![cfg(unix)]
 //! Cold receipt scope in a separate process from the durable driver fixture.
 
@@ -24,14 +25,14 @@ mod effect;
 #[path = "support/native_capture_observer_endpoint.rs"]
 mod endpoint;
 #[path = "support/native_capture_driver_host.rs"]
-mod host;
+pub mod host;
 #[path = "support/native_capture_observer.rs"]
-mod observer;
+pub mod observer;
 #[path = "../src/native_terminal_owners_test_support.rs"]
-mod owners;
+pub mod owners;
 
 #[path = "support/native_capture_durable_response.rs"]
-mod response;
+pub mod response;
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn cold_history_preserves_outcome_ack_without_claiming_relation_admission() -> TestResult<()>
@@ -55,13 +56,15 @@ async fn run_fixture() -> TestResult<()> {
     )
     .await?;
     let client = endpoint.client(host.signing.principals[1].principal_id.clone())?;
-    let learning = NativeDurableTerminalLearningV1::new(
+    let learning = NativeDurableTerminalLearningV1::from_owner(
         host.handle.clone(),
         host.policy.clone(),
-        host.original.clone(),
+        host.original.decision.episode_id.clone(),
         client.clone(),
         Duration::from_millis(500),
-    )?;
+        &CancellationToken::new(),
+    )
+    .await?;
     let request_id = host.request().admission.request_id;
     let cancellation = CancellationToken::new();
     let (result, saved) = tokio::join!(
@@ -145,12 +148,25 @@ async fn run_fixture() -> TestResult<()> {
         endpoint::ReplyMode::Immediate,
     )
     .await?;
-    let learning = NativeDurableTerminalLearningV1::new(
+    host.evict_policy_original().await?;
+    let unavailable = NativeDurableTerminalLearningV1::from_owner(
         host.handle.clone(),
         host.policy.clone(),
-        host.original.clone(),
-        client,
-        Duration::from_secs(5),
+        host.original.decision.episode_id.clone(),
+        client.clone(),
+        Duration::from_secs(/*secs*/ 5),
+        &CancellationToken::new(),
+    )
+    .await;
+    assert!(
+        unavailable.is_err(),
+        "evicted originals cannot start fresh capture"
+    );
+    let before = host.records().await?;
+    let learning = NativeDurableTerminalRecoveryV1::new(
+        &host.handle,
+        &client,
+        Duration::from_secs(/*secs*/ 5),
     )?;
     let mut control = DurableInferenceControl::open(&journal, 8)?;
     // The deliberately narrow variant preserves the true historical Outcome

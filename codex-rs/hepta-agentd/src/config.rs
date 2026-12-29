@@ -92,6 +92,7 @@ pub struct AgentdConfig {
     plasticity_bootstrap: Option<crate::PlasticityRuntimeBootstrapV1>,
     shared_terminal_bootstrap: Option<crate::SharedTerminalRuntimeBootstrapV1>,
     intuition_policy_host: Option<std::sync::Arc<crate::AgentdIntuitionPolicyHostV1>>,
+    intuition_policy_owner: Option<std::sync::Arc<crate::AgentdIntuitionPolicyOwnerV1>>,
     intelligence_product_runner: Option<std::sync::Arc<crate::AgentdIntelligenceProductRunnerV1>>,
     intelligence_invocation_provider:
         Option<std::sync::Arc<dyn crate::AgentdIntelligenceInvocationProviderV1>>,
@@ -217,6 +218,7 @@ impl AgentdConfig {
             plasticity_bootstrap: None,
             shared_terminal_bootstrap: None,
             intuition_policy_host: None,
+            intuition_policy_owner: None,
             intelligence_product_runner: None,
             intelligence_invocation_provider: None,
         })
@@ -456,6 +458,7 @@ impl AgentdConfig {
         mut self,
         bootstrap: crate::PlasticityRuntimeBootstrapV1,
     ) -> Result<Self, AgentdError> {
+        bootstrap.require_policy_host(self.intuition_policy_host.as_deref())?;
         if self.plasticity_bootstrap.is_some() {
             return Err(AgentdError::Invalid(
                 "plasticity runtime bootstrap already configured".to_string(),
@@ -519,10 +522,58 @@ impl AgentdConfig {
         Ok(self)
     }
 
+    /// Install the explicit owner that serializes qualified model handoffs with
+    /// the same learning writer used by canonical product Decision commits.
+    pub fn with_intuition_policy_owner(
+        mut self,
+        owner: std::sync::Arc<crate::AgentdIntuitionPolicyOwnerV1>,
+    ) -> Result<Self, AgentdError> {
+        let selection = owner
+            .snapshot()
+            .map_err(|error| AgentdError::Invalid(error.to_string()))?;
+        self = self.with_intuition_policy_host(std::sync::Arc::clone(selection.host()))?;
+        self.intuition_policy_owner = Some(owner);
+        Ok(self)
+    }
+
+    pub(crate) fn intuition_policy_owner(
+        &self,
+    ) -> Option<std::sync::Arc<crate::AgentdIntuitionPolicyOwnerV1>> {
+        self.intuition_policy_owner.clone()
+    }
+
     pub(crate) fn intuition_policy_host(
         &self,
     ) -> Option<std::sync::Arc<crate::AgentdIntuitionPolicyHostV1>> {
         self.intuition_policy_host.clone()
+    }
+
+    /// Commit a fully checked owner group without exposing a partial installation.
+    pub(crate) fn install_intelligence_bootstrap(
+        &mut self,
+        runner: std::sync::Arc<crate::AgentdIntelligenceProductRunnerV1>,
+        provider: std::sync::Arc<dyn crate::AgentdIntelligenceInvocationProviderV1>,
+        host: std::sync::Arc<crate::AgentdIntuitionPolicyHostV1>,
+        terminal: crate::SharedTerminalRuntimeBootstrapV1,
+    ) -> Result<(), AgentdError> {
+        if self.intelligence_product_runner.is_some()
+            || self.intelligence_invocation_provider.is_some()
+            || self.intuition_policy_host.is_some()
+            || self.shared_terminal_bootstrap.is_some()
+        {
+            return Err(AgentdError::Invalid(
+                "intelligence bootstrap requires empty owner slots".to_string(),
+            ));
+        }
+        host.require_identity(&self.identity.agent_id, self.identity.spawn_generation)
+            .map_err(|error| AgentdError::Invalid(error.to_string()))?;
+        terminal.require_identity(&self.identity)?;
+        terminal.require_policy_host(&host)?;
+        self.intelligence_product_runner = Some(runner);
+        self.intelligence_invocation_provider = Some(provider);
+        self.intuition_policy_host = Some(host);
+        self.shared_terminal_bootstrap = Some(terminal);
+        Ok(())
     }
 
     /// Compose the canonical intelligence product caller into this daemon.

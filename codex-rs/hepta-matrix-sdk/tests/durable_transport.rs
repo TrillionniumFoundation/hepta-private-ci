@@ -1414,3 +1414,7 @@ fn sdk_store_paths_are_private_and_per_agent() -> TestResult {
     }
     Ok(())
 }
+
+#[cfg(unix)]
+#[path = "support/reconciliation_budget.rs"]
+mod reconciliation_budget;

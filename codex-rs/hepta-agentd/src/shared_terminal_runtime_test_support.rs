@@ -25,14 +25,13 @@ use crate::SharedTerminalRuntimeBootstrapV1;
 use crate::SharedTerminalRuntimeHandleV1;
 use crate::shared_terminal_runtime::SharedTerminalRuntimeOwnerV1;
 
-#[path = "native_terminal_owners_test_support.rs"]
-mod owners;
+use crate::native_terminal_owners_test_support as owners;
 pub(crate) use owners::WitnessMode;
 pub(crate) use owners::digest;
 
 // The unit suite retains its established assertion boundary. Shared setup
 // itself returns errors so the public integration can propagate every failure.
-pub(super) struct Signing(owners::Signing);
+pub(crate) struct Signing(owners::Signing);
 
 impl std::ops::Deref for Signing {
     type Target = owners::Signing;
@@ -66,7 +65,7 @@ pub(crate) fn id(value: &str) -> codex_hepta_types::StableId {
     owners::id(value).expect("fixture stable ID")
 }
 
-pub(super) fn decision(name: &str) -> codex_hepta_learning_ledger::ProductionDecisionV2 {
+pub(crate) fn decision(name: &str) -> codex_hepta_learning_ledger::ProductionDecisionV2 {
     owners::decision(name).expect("fixture Decision")
 }
 
@@ -105,7 +104,14 @@ pub(crate) struct Fixture {
 
 impl Fixture {
     pub async fn new(mode: WitnessMode) -> Self {
-        let root = tempfile::tempdir().expect("temporary root");
+        Self::with_capacity(mode, /*capacity*/ 1).await
+    }
+
+    pub async fn with_capacity(mode: WitnessMode, capacity: usize) -> Self {
+        Self::with_root(mode, capacity, tempfile::tempdir().expect("temporary root")).await
+    }
+
+    pub async fn with_root(mode: WitnessMode, capacity: usize, root: tempfile::TempDir) -> Self {
         let canonical = root.path().canonicalize().expect("canonical root");
         let fleet_path = canonical.join("fleet");
         let fleet = HeptaFleetRoot::parse(fleet_path.clone()).expect("fleet root");
@@ -137,7 +143,7 @@ impl Fixture {
         )
         .expect("real config");
         let identity = config.identity().clone();
-        let now = crate::authbus_ingress::now_ms().expect("native millisecond clock");
+        let now = owners::now_ms().expect("native millisecond clock");
         let (learning, signing) = learning(&canonical.join("learning"), mode, now);
         let pins = AgentdIntuitionPolicyPinsV2 {
             policy_profile_digest: digest("native-policy-profile"),
@@ -190,7 +196,7 @@ impl Fixture {
             replay,
             Arc::clone(&learning),
             artifact_owner(&canonical.join("artifacts"), now),
-            1,
+            capacity,
         )
         .expect("native bootstrap");
         let mut config = config

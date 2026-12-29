@@ -1,11 +1,15 @@
 use super::*;
 use crate::CellParameterBundleOwnerV1;
+use crate::CellParameterBundleWireErrorV1;
+use crate::decode_cell_parameter_bundle_wire_v1;
+use crate::encode_cell_parameter_bundle_wire_v1;
+use crate::test_support::FixtureValue;
 
 use codex_hepta_types::Generation;
 use pretty_assertions::assert_eq;
 
 fn id(value: &str) -> StableId {
-    StableId::new(value).expect("valid stable id")
+    StableId::new(value).fixture("valid stable id")
 }
 
 fn digest(value: &str) -> Digest32 {
@@ -13,7 +17,7 @@ fn digest(value: &str) -> Digest32 {
 }
 
 fn generation(value: u64) -> Generation {
-    Generation::new(value).expect("non-zero generation")
+    Generation::new(value).fixture("non-zero generation")
 }
 
 fn artifact(label: &str) -> CasArtifactRefV1 {
@@ -54,7 +58,7 @@ fn manifest(
             head.artifact.clone(),
         ],
     )
-    .expect("manifest")
+    .fixture("manifest")
 }
 
 fn genesis() -> CellParameterBundleV1 {
@@ -80,7 +84,7 @@ fn genesis() -> CellParameterBundleV1 {
         rollback_target: None,
         bundle_digest: Digest32::ZERO,
     };
-    bundle.seal().expect("sealed genesis");
+    bundle.seal().fixture("sealed genesis");
     bundle
 }
 
@@ -116,7 +120,7 @@ fn successor(parent: &CellParameterBundleV1) -> CellParameterBundleV1 {
         rollback_target: None,
         bundle_digest: Digest32::ZERO,
     };
-    bundle.seal().expect("sealed successor");
+    bundle.seal().fixture("sealed successor");
     bundle
 }
 
@@ -127,14 +131,14 @@ fn schema_and_owner_are_static_and_authority_free() {
         "hepta.learning-artifacts.cell-parameter-bundle.v1"
     );
     assert_eq!(CELL_PARAMETER_BUNDLE_OWNER_V1, "learning.artifacts");
-    let owner = CellParameterBundleOwnerV1::new(digest("scope:decision")).expect("owner");
+    let owner = CellParameterBundleOwnerV1::new(digest("scope:decision")).fixture("owner");
     assert_eq!(owner.head_digest(), Digest32::ZERO);
 }
 
 #[test]
 fn sealed_bundle_round_trip_binds_lineage_manifest_and_bundle_digest() {
     let bundle = genesis();
-    bundle.validate().expect("valid bundle");
+    bundle.validate().fixture("valid bundle");
     assert!(!bundle.identity.lineage_digest.is_zero());
     assert!(!bundle.artifact_manifest.cas_root_digest.is_zero());
     assert!(!bundle.artifact_manifest.manifest_digest.is_zero());
@@ -148,10 +152,10 @@ fn manifest_references_must_match_the_entire_artifact() {
     bundle
         .artifact_manifest
         .seal()
-        .expect("valid standalone manifest");
-    bundle.bundle_digest = digest_bundle(&bundle).expect("canonical bundle encoding");
+        .fixture("valid standalone manifest");
+    bundle.bundle_digest = digest_bundle(&bundle).fixture("canonical bundle encoding");
 
-    let mut owner = CellParameterBundleOwnerV1::new(bundle.identity.scope_digest).expect("owner");
+    let mut owner = CellParameterBundleOwnerV1::new(bundle.identity.scope_digest).fixture("owner");
     assert!(matches!(
         owner.append(Digest32::ZERO, bundle.clone()),
         Err(CellParameterBundleErrorV1::InvalidManifest(_))
@@ -174,11 +178,11 @@ fn malformed_inheritance_fails_closed() {
         Err(CellParameterBundleErrorV1::MalformedInheritance(_))
     ));
 
-    let mut owner = CellParameterBundleOwnerV1::new(parent.identity.scope_digest).expect("owner");
+    let mut owner = CellParameterBundleOwnerV1::new(parent.identity.scope_digest).fixture("owner");
     owner
         .append(Digest32::ZERO, parent)
-        .expect("genesis append");
-    let mut base_replacement = successor(owner.current().expect("current"));
+        .fixture("genesis append");
+    let mut base_replacement = successor(owner.current().fixture("current"));
     base_replacement.shared_base = artifact("replacement-base");
     base_replacement.artifact_manifest = manifest(
         &base_replacement.shared_base,
@@ -187,7 +191,7 @@ fn malformed_inheritance_fails_closed() {
     );
     base_replacement
         .seal()
-        .expect("sealed replacement candidate");
+        .fixture("sealed replacement candidate");
     assert!(matches!(
         owner.append(owner.head_digest(), base_replacement),
         Err(CellParameterBundleErrorV1::MalformedInheritance(_))
@@ -214,18 +218,18 @@ fn digest_mismatch_and_missing_predecessor_fail_closed() {
 
 #[test]
 fn owner_cas_append_receipt_replay_and_predecessor_check() {
-    let mut owner = CellParameterBundleOwnerV1::new(digest("scope:decision")).expect("owner");
+    let mut owner = CellParameterBundleOwnerV1::new(digest("scope:decision")).fixture("owner");
     let first = genesis();
     let receipt = owner
         .append(Digest32::ZERO, first.clone())
-        .expect("genesis append");
+        .fixture("genesis append");
     assert_eq!(
         receipt.disposition,
         CellParameterBundleAppendDispositionV1::Appended
     );
     let replay = owner
         .append(Digest32::ZERO, first.clone())
-        .expect("idempotent replay");
+        .fixture("idempotent replay");
     assert_eq!(
         replay.disposition,
         CellParameterBundleAppendDispositionV1::IdempotentReplay
@@ -241,7 +245,7 @@ fn owner_cas_append_receipt_replay_and_predecessor_check() {
     assert_eq!(
         owner
             .replay_receipt(&receipt)
-            .expect("receipt replay")
+            .fixture("receipt replay")
             .head_digest,
         receipt.head_digest
     );
@@ -252,7 +256,7 @@ fn owner_cas_append_receipt_replay_and_predecessor_check() {
         Err(CellParameterBundleErrorV1::ReceiptMismatch)
     ));
 
-    let child = successor(owner.current().expect("current"));
+    let child = successor(owner.current().fixture("current"));
     let missing_parent = CellParameterBundleV1 {
         parent_predecessor: Some(CellBundlePredecessorV1 {
             bundle_id: id("bundle:missing"),
@@ -267,29 +271,29 @@ fn owner_cas_append_receipt_replay_and_predecessor_check() {
     missing_parent.bundle_digest = Digest32::ZERO;
     missing_parent
         .seal()
-        .expect("sealed missing-parent candidate");
+        .fixture("sealed missing-parent candidate");
     assert!(matches!(
         owner.append(owner.head_digest(), missing_parent),
         Err(CellParameterBundleErrorV1::PredecessorNotFound(_))
     ));
     owner
         .append(owner.head_digest(), child)
-        .expect("successor append");
+        .fixture("successor append");
 }
 
 #[test]
 fn rollback_is_a_new_generation_and_conflicts_fail_closed() {
-    let mut owner = CellParameterBundleOwnerV1::new(digest("scope:decision")).expect("owner");
+    let mut owner = CellParameterBundleOwnerV1::new(digest("scope:decision")).fixture("owner");
     let first = genesis();
-    let first_receipt = owner.append(Digest32::ZERO, first).expect("first");
-    let second = successor(owner.current().expect("first current"));
-    owner.append(owner.head_digest(), second).expect("second");
+    let first_receipt = owner.append(Digest32::ZERO, first).fixture("first");
+    let second = successor(owner.current().fixture("first current"));
+    owner.append(owner.head_digest(), second).fixture("second");
 
     assert!(matches!(
         owner.rollback_to_old_bundle(Digest32::ZERO, &id("bundle:cell:1"), id("op:stale")),
         Err(CellParameterBundleErrorV1::CasConflict)
     ));
-    let current_id = owner.current().expect("current").bundle_id.clone();
+    let current_id = owner.current().fixture("current").bundle_id.clone();
     assert!(matches!(
         owner.rollback_to_old_bundle(owner.head_digest(), &current_id, id("op:current")),
         Err(CellParameterBundleErrorV1::RollbackConflict)
@@ -301,12 +305,12 @@ fn rollback_is_a_new_generation_and_conflicts_fail_closed() {
             &id("bundle:cell:1"),
             id("bundle:cell:rollback:3"),
         )
-        .expect("rollback");
+        .fixture("rollback");
     assert_eq!(receipt.sequence, 3);
     assert_eq!(
         owner
             .current()
-            .expect("rollback current")
+            .fixture("rollback current")
             .identity
             .generation,
         generation(3)
@@ -314,7 +318,7 @@ fn rollback_is_a_new_generation_and_conflicts_fail_closed() {
     assert_eq!(
         owner
             .replay_receipt(&receipt)
-            .expect("rollback receipt replay")
+            .fixture("rollback receipt replay")
             .bundle_id,
         receipt.bundle_id
     );
@@ -325,16 +329,16 @@ fn rollback_is_a_new_generation_and_conflicts_fail_closed() {
 fn rollback_request_replay_survives_lost_acknowledgement_and_later_successor() {
     let first = genesis();
     let second = successor(&first);
-    let mut owner = CellParameterBundleOwnerV1::new(first.identity.scope_digest).expect("owner");
-    owner.append(Digest32::ZERO, first.clone()).expect("first");
+    let mut owner = CellParameterBundleOwnerV1::new(first.identity.scope_digest).fixture("owner");
+    owner.append(Digest32::ZERO, first.clone()).fixture("first");
     owner
         .append(owner.head_digest(), second.clone())
-        .expect("second");
+        .fixture("second");
     let expected_head = owner.head_digest();
     let operation = id("operation:rollback:first");
     let receipt = owner
         .rollback_to_old_bundle(expected_head, &first.bundle_id, operation.clone())
-        .expect("rollback");
+        .fixture("rollback");
     let expected_replay = CellParameterBundleReceiptV1 {
         disposition: CellParameterBundleAppendDispositionV1::IdempotentReplay,
         ..receipt
@@ -353,7 +357,7 @@ fn rollback_request_replay_survives_lost_acknowledgement_and_later_successor() {
             &second.bundle_id,
             id("operation:rollback:second"),
         )
-        .expect("later rollback");
+        .fixture("later rollback");
     let head_before = owner.head_digest();
     let records_before = owner.records().to_vec();
     assert_eq!(
@@ -378,9 +382,9 @@ fn rollback_request_replay_survives_lost_acknowledgement_and_later_successor() {
 fn rollback_cannot_claim_restoration_while_replacing_components_or_state() {
     let first = genesis();
     let second = successor(&first);
-    let mut owner = CellParameterBundleOwnerV1::new(first.identity.scope_digest).expect("owner");
-    owner.append(Digest32::ZERO, first.clone()).expect("first");
-    owner.append(owner.head_digest(), second).expect("second");
+    let mut owner = CellParameterBundleOwnerV1::new(first.identity.scope_digest).fixture("owner");
+    owner.append(Digest32::ZERO, first.clone()).fixture("first");
+    owner.append(owner.head_digest(), second).fixture("second");
     let mut reference = owner.clone();
     reference
         .rollback_to_old_bundle(
@@ -388,8 +392,8 @@ fn rollback_cannot_claim_restoration_while_replacing_components_or_state() {
             &first.bundle_id,
             id("operation:rollback"),
         )
-        .expect("reference rollback");
-    let restored = reference.current().expect("restored bundle");
+        .fixture("reference rollback");
+    let restored = reference.current().fixture("restored bundle");
     let mutations: [fn(&mut CellParameterBundleV1); 6] = [
         |bundle| {
             bundle.head = component("unqualified-head", CellComponentModeV1::Reinitialized, None)
@@ -410,7 +414,7 @@ fn rollback_cannot_claim_restoration_while_replacing_components_or_state() {
         ];
         forged
             .seal()
-            .expect("internally consistent forged rollback");
+            .fixture("internally consistent forged rollback");
         let mut attempt = owner.clone();
         assert_eq!(
             attempt.append(owner.head_digest(), forged),
@@ -422,4 +426,63 @@ fn rollback_cannot_claim_restoration_while_replacing_components_or_state() {
             (owner.head_digest(), owner.records())
         );
     }
+}
+
+#[test]
+fn bundle_wire_round_trip_validates_the_existing_manifest_rules() {
+    let bundle = genesis();
+    let bytes = encode_cell_parameter_bundle_wire_v1(&bundle).fixture("encode");
+    assert_eq!(
+        decode_cell_parameter_bundle_wire_v1(&bytes).fixture("decode"),
+        bundle
+    );
+    let mut invalid: serde_json::Value = serde_json::from_slice(&bytes).fixture("json");
+    invalid["unknown"] = serde_json::json!(true);
+    assert_eq!(
+        decode_cell_parameter_bundle_wire_v1(&serde_json::to_vec(&invalid).fixture("encode")),
+        Err(CellParameterBundleWireErrorV1::Json)
+    );
+}
+
+#[test]
+fn bundle_owner_snapshot_reopens_only_from_its_retained_digest() {
+    let parent = genesis();
+    let child = successor(&parent);
+    let mut owner = CellParameterBundleOwnerV1::new(parent.identity.scope_digest).fixture("owner");
+    let first = owner
+        .append(Digest32::ZERO, parent)
+        .fixture("append parent");
+    let latest = owner
+        .append(first.head_digest, child)
+        .fixture("append child");
+    let snapshot = owner.snapshot_wire().fixture("snapshot");
+    let exact = Digest32::of_bytes(&snapshot);
+    let restored = CellParameterBundleOwnerV1::reopen_wire(&snapshot, exact).fixture("reopen");
+    assert_eq!(restored.records(), owner.records());
+    assert_eq!(restored.head_digest(), latest.head_digest);
+    assert_eq!(
+        restored.replay_receipt(&latest).fixture("reconcile"),
+        CellParameterBundleReceiptV1 {
+            disposition: CellParameterBundleAppendDispositionV1::IdempotentReplay,
+            ..latest
+        }
+    );
+
+    let mut changed: serde_json::Value = serde_json::from_slice(&snapshot).fixture("json");
+    changed["receipts"][0]["operation_id"] = serde_json::json!("not-the-retained-operation");
+    let changed = serde_json::to_vec(&changed).fixture("bytes");
+    assert!(matches!(
+        CellParameterBundleOwnerV1::reopen_wire(&changed, exact),
+        Err(CellParameterBundleWireErrorV1::SnapshotDigestMismatch)
+    ));
+
+    let mut altered: serde_json::Value = serde_json::from_slice(&snapshot).fixture("json");
+    altered["receipts"][0]["authority_mask"] = serde_json::json!(1);
+    let bytes = serde_json::to_vec(&altered).fixture("bytes");
+    assert!(matches!(
+        CellParameterBundleOwnerV1::reopen_wire(&bytes, Digest32::of_bytes(&bytes)),
+        Err(CellParameterBundleWireErrorV1::InvalidField(
+            "authority mask"
+        ))
+    ));
 }

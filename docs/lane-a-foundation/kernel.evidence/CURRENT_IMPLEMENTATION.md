@@ -8,9 +8,11 @@ provider intent/terminal/effect records, bounded summaries and integrity-aware
 open paths. Equal content is idempotent; reused identity with different content
 conflicts.
 
-The checked-in migration lineage is exactly `0001` through `0011`.
+The checked-in migration lineage is `0001` through `0012`, followed by
+`0018_authbus_time_floor.sql` and `0019_seed_authbus_time_floor.sql`.
 Migration `0011` implements the append-only exact-candidate qualification
-lineage.
+lineage. The latter two migrations preserve a monotonic AuthBus observation
+floor across reopen and seed upgrades from retained owner observations.
 
 The native qualification facade is
 `HeptaEvidenceStore::qualification()`. It exposes:

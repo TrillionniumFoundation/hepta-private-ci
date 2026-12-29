@@ -2,6 +2,11 @@
 
 use std::collections::BTreeMap;
 
+use super::cell_parameter_bundle_wire::CellParameterBundleWireErrorV1;
+use super::cell_parameter_bundle_wire::MAX_WIRE_BYTES;
+use super::cell_parameter_bundle_wire::decode_cell_parameter_bundle_owner_snapshot_v1;
+use super::cell_parameter_bundle_wire::encode_cell_parameter_bundle_owner_snapshot_v1;
+
 use codex_hepta_types::AuthorityPosture;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::StableId;
@@ -16,7 +21,7 @@ use super::cell_parameter_bundle::CellParameterBundleReceiptV1;
 use super::cell_parameter_bundle::CellParameterBundleV1;
 use super::cell_parameter_bundle::digest_head;
 
-const MAX_BUNDLES: usize = 4_096;
+pub(super) const MAX_BUNDLES: usize = 4_096;
 
 /// The artifact owner for immutable cell bundles.  Every mutation is a CAS
 /// against the current head; exact operation replay is idempotent.
@@ -56,6 +61,52 @@ impl CellParameterBundleOwnerV1 {
     #[must_use]
     pub fn records(&self) -> &[CellParameterBundleV1] {
         &self.records
+    }
+
+    pub(super) fn receipts_in_order(&self) -> Vec<&CellParameterBundleReceiptV1> {
+        let mut receipts: Vec<_> = self.receipts.values().collect();
+        receipts.sort_unstable_by_key(|receipt| receipt.sequence);
+        receipts
+    }
+
+    /// Encode the complete immutable journal without granting mutation authority.
+    /// The caller must independently retain the digest of the returned bytes.
+    pub fn snapshot_wire(&self) -> Result<Vec<u8>, CellParameterBundleWireErrorV1> {
+        encode_cell_parameter_bundle_owner_snapshot_v1(self)
+    }
+
+    /// Rebuild a journal only from the exact snapshot digest retained by the
+    /// caller's trusted owner. A digest supplied by the snapshot itself is not
+    /// sufficient: the CAS head does not bind operation identities.
+    pub fn reopen_wire(
+        bytes: &[u8],
+        expected_snapshot_digest: Digest32,
+    ) -> Result<Self, CellParameterBundleWireErrorV1> {
+        if bytes.len() > MAX_WIRE_BYTES {
+            return Err(CellParameterBundleWireErrorV1::TooLarge);
+        }
+        if Digest32::of_bytes(bytes) != expected_snapshot_digest {
+            return Err(CellParameterBundleWireErrorV1::SnapshotDigestMismatch);
+        }
+        let snapshot = decode_cell_parameter_bundle_owner_snapshot_v1(bytes)?;
+        let (scope_digest, head_digest, records, receipts) = snapshot.try_into_parts()?;
+        let mut owner = Self::new(scope_digest).map_err(CellParameterBundleWireErrorV1::Bundle)?;
+        for (bundle, receipt) in records.into_iter().zip(receipts) {
+            let replayed = owner
+                .publish(CellParameterBundlePublishRequestV1 {
+                    operation_id: receipt.operation_id.clone(),
+                    expected_head_digest: receipt.predecessor_head_digest,
+                    bundle,
+                })
+                .map_err(CellParameterBundleWireErrorV1::Bundle)?;
+            if replayed != receipt {
+                return Err(CellParameterBundleWireErrorV1::ReceiptMismatch);
+            }
+        }
+        if owner.head_digest != head_digest {
+            return Err(CellParameterBundleWireErrorV1::ReceiptMismatch);
+        }
+        Ok(owner)
     }
 
     #[must_use]

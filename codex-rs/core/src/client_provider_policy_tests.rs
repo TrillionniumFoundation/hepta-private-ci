@@ -91,6 +91,21 @@ fn test_telemetry() -> SessionTelemetry {
     )
 }
 
+/// Every policy test uses the same fully bound provider attempt. Keep
+/// the test fixture aligned with the production response-event context so
+/// Windows Bazel and Linux Cargo compile the exact same signature.
+fn response_map_context(owner: ProviderAttemptOwner) -> ResponseEventMapContext {
+    ResponseEventMapContext {
+        upstream_request_id: None,
+        session_telemetry: test_telemetry(),
+        inference_trace_attempt: InferenceTraceAttempt::disabled(),
+        provider: test_provider(),
+        provider_attempt: Some(owner),
+        redact_provider_errors: false,
+        encoded_request_observer: None,
+    }
+}
+
 fn output_item() -> ResponseItem {
     ResponseItem::Message {
         id: None,
@@ -115,18 +130,7 @@ async fn completed_is_hidden_until_exact_terminal_is_acknowledged() {
         }),
     ]);
     let (owner, terminal_rx, acknowledge_tx) = gated_owner();
-    let (mut stream, mut last_response) = map_response_events(
-        events,
-        ResponseEventMapContext {
-            upstream_request_id: None,
-            session_telemetry: test_telemetry(),
-            inference_trace_attempt: InferenceTraceAttempt::disabled(),
-            provider: test_provider(),
-            provider_attempt: Some(owner),
-            redact_provider_errors: false,
-            encoded_request_observer: None,
-        },
-    );
+    let (mut stream, mut last_response) = map_response_events(events, response_map_context(owner));
 
     assert!(matches!(
         stream.next().await,
@@ -169,18 +173,7 @@ async fn terminal_failure_suppresses_completed_and_last_response() {
         end_turn: None,
     })]);
     let (owner, terminal_rx, acknowledge_tx) = gated_owner();
-    let (mut stream, last_response) = map_response_events(
-        events,
-        ResponseEventMapContext {
-            upstream_request_id: None,
-            session_telemetry: test_telemetry(),
-            inference_trace_attempt: InferenceTraceAttempt::disabled(),
-            provider: test_provider(),
-            provider_attempt: Some(owner),
-            redact_provider_errors: false,
-            encoded_request_observer: None,
-        },
-    );
+    let (mut stream, last_response) = map_response_events(events, response_map_context(owner));
 
     assert!(matches!(
         terminal_rx.await.expect("terminal should be proposed"),
@@ -208,18 +201,7 @@ async fn consumer_drop_records_partial_indeterminate_terminal() {
     let events = futures::stream::iter([Ok(ResponseEvent::OutputItemDone(item.clone()))])
         .chain(futures::stream::pending());
     let (owner, terminal_rx, acknowledge_tx) = gated_owner();
-    let (mut stream, _last_response) = map_response_events(
-        events,
-        ResponseEventMapContext {
-            upstream_request_id: None,
-            session_telemetry: test_telemetry(),
-            inference_trace_attempt: InferenceTraceAttempt::disabled(),
-            provider: test_provider(),
-            provider_attempt: Some(owner),
-            redact_provider_errors: false,
-            encoded_request_observer: None,
-        },
-    );
+    let (mut stream, _last_response) = map_response_events(events, response_map_context(owner));
 
     assert!(stream.next().await.is_some());
     drop(stream);
@@ -246,18 +228,7 @@ async fn unauthorized_stream_error_records_rejected_before_downstream_error() {
         body: None,
     }))]);
     let (owner, terminal_rx, acknowledge_tx) = gated_owner();
-    let (mut stream, _last_response) = map_response_events(
-        events,
-        ResponseEventMapContext {
-            upstream_request_id: None,
-            session_telemetry: test_telemetry(),
-            inference_trace_attempt: InferenceTraceAttempt::disabled(),
-            provider: test_provider(),
-            provider_attempt: Some(owner),
-            redact_provider_errors: false,
-            encoded_request_observer: None,
-        },
-    );
+    let (mut stream, _last_response) = map_response_events(events, response_map_context(owner));
 
     assert_eq!(
         terminal_rx.await.expect("401 should propose terminal"),
@@ -277,18 +248,7 @@ async fn eof_records_partial_indeterminate_terminal() {
     let item = output_item();
     let events = futures::stream::iter([Ok(ResponseEvent::OutputItemDone(item.clone()))]);
     let (owner, terminal_rx, acknowledge_tx) = gated_owner();
-    let (mut stream, _last_response) = map_response_events(
-        events,
-        ResponseEventMapContext {
-            upstream_request_id: None,
-            session_telemetry: test_telemetry(),
-            inference_trace_attempt: InferenceTraceAttempt::disabled(),
-            provider: test_provider(),
-            provider_attempt: Some(owner),
-            redact_provider_errors: false,
-            encoded_request_observer: None,
-        },
-    );
+    let (mut stream, _last_response) = map_response_events(events, response_map_context(owner));
 
     assert!(stream.next().await.is_some());
     assert_eq!(
@@ -314,18 +274,7 @@ async fn terminal_acknowledgement_wait_is_not_consumer_timeout_driven() {
         end_turn: None,
     })]);
     let (owner, terminal_rx, acknowledge_tx) = gated_owner();
-    let (mut stream, _last_response) = map_response_events(
-        events,
-        ResponseEventMapContext {
-            upstream_request_id: None,
-            session_telemetry: test_telemetry(),
-            inference_trace_attempt: InferenceTraceAttempt::disabled(),
-            provider: test_provider(),
-            provider_attempt: Some(owner),
-            redact_provider_errors: false,
-            encoded_request_observer: None,
-        },
-    );
+    let (mut stream, _last_response) = map_response_events(events, response_map_context(owner));
 
     let _ = terminal_rx.await.expect("terminal should be proposed");
     assert!(

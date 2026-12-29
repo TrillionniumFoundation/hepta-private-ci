@@ -213,3 +213,106 @@ fn finite_complete_tables_and_order_independent_ties() -> Result<(), PortfolioEr
     assert_eq!(owner, base);
     Ok(())
 }
+
+#[test]
+fn public_menu_and_joint_owner_follow_the_same_history() -> Result<(), PortfolioError> {
+    let modes = [
+        ModalityV1::Text,
+        ModalityV1::Audio,
+        ModalityV1::Image,
+        ModalityV1::Video,
+    ];
+    let mut plans = vec![vec![]];
+    for first in modes {
+        plans.push(vec![first]);
+        for second in modes {
+            plans.push(vec![first, second]);
+        }
+    }
+    for route in plans {
+        let mut policies = vec![PolicyV1::Adaptive, PolicyV1::Committed(route.clone())];
+        if route.is_empty() {
+            policies.push(PolicyV1::Clean);
+        }
+        for policy in policies {
+            let mut owner = SessionV1::new(config(policy.clone()))?;
+            let profile = owner.profile_digest();
+            for depth in 0..=route.len() {
+                let expected = route
+                    .get(depth)
+                    .copied()
+                    .map_or(ActionV1::Emit, ActionV1::Refine);
+                let before = owner.clone();
+                let offered = owner.eligible_actions()?;
+                let menu = owner.ready_menu_v1()?;
+                let actual: Vec<_> = menu
+                    .iter()
+                    .filter(|row| row.eligible)
+                    .map(|row| (row.action, row.cost_macs))
+                    .collect();
+                assert_eq!(offered, actual);
+                let valid: Vec<_> = table([0.0; 5])
+                    .into_iter()
+                    .filter(|row| {
+                        if policy == PolicyV1::Adaptive {
+                            depth < 2 || row.action == ActionV1::Emit
+                        } else {
+                            row.action == expected
+                        }
+                    })
+                    .map(|row| (row.action, row.cost_macs))
+                    .collect();
+                assert_eq!(offered, valid);
+                assert_eq!(owner, before);
+                let mut values = [0.0; 5];
+                for (index, row) in menu.iter().enumerate() {
+                    assert_eq!(owner.action_cost(row.action), row.cost_macs);
+                    if row.action == expected {
+                        values[index] = 1.0;
+                    }
+                }
+                let mut peer = owner.clone();
+                let (selected, pending) = owner.choose_joint_v1(
+                    owner.snapshot(),
+                    |_, _, seen| -> Result<_, PortfolioError> {
+                        assert_eq!(*seen, menu);
+                        Ok(table(values))
+                    },
+                )?;
+                assert_eq!(choose(&mut peer, values)?, selected);
+                assert_eq!(selected.action, expected);
+                assert_eq!(owner, peer);
+                assert_eq!(owner.snapshot(), pending);
+                assert_eq!(
+                    owner.eligible_actions(),
+                    Err(PortfolioError::PendingExecution)
+                );
+                assert_eq!(owner.ready_menu_v1(), Err(PortfolioError::PendingExecution));
+                match expected {
+                    ActionV1::Refine(mode) => {
+                        let mut hashes = pending.latent_digests;
+                        hashes[mode as usize] = Digest32::of_bytes(&[mode as u8, depth as u8]);
+                        owner.confirm_refinement(
+                            pending.session_id,
+                            pending.version,
+                            mode,
+                            hashes,
+                        )?;
+                    }
+                    ActionV1::Emit => {
+                        owner.confirm_emission(
+                            pending.session_id,
+                            pending.version,
+                            pending.joint_digest(),
+                            [Digest32::of_bytes(b"test output"); 4],
+                        )?;
+                        assert_eq!(owner.eligible_actions(), Err(PortfolioError::Sealed));
+                        assert_eq!(owner.ready_menu_v1(), Err(PortfolioError::Sealed));
+                    }
+                }
+                assert_eq!(owner.profile_digest(), profile);
+            }
+        }
+    }
+    Ok(())
+}

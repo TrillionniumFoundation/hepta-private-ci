@@ -6,13 +6,17 @@ use codex_hepta_bellman_operator::TerminalCellProfileV1;
 use codex_hepta_bellman_operator::encode_tabular_payload_v1;
 use codex_hepta_learning_artifacts as artifacts;
 use codex_hepta_learning_ledger::AuthenticatedOutcomeV1;
+use codex_hepta_learning_ledger::CreditAllocationBatchV1;
+use codex_hepta_learning_ledger::CreditAllocationV1;
 use codex_hepta_learning_ledger::DatasetFreezePlanV2;
 use codex_hepta_learning_ledger::LearningEvidenceRoleV1;
 use codex_hepta_learning_ledger::LedgerEvent;
 use codex_hepta_learning_ledger::OutcomeTerminalityV1;
 use codex_hepta_learning_ledger::OutcomeWatermarkV1;
+use codex_hepta_learning_ledger::credit_batch_signing_payload_v2;
 use codex_hepta_learning_ledger::dataset_freeze_signing_payload_v2;
 use codex_hepta_learning_ledger::decision_signing_payload_v2;
+use codex_hepta_learning_ledger::finalize_credit_batch;
 use codex_hepta_learning_ledger::outcome_signing_payload_v2;
 use codex_hepta_memory::CognitiveAccess;
 use codex_hepta_memory::CognitiveScope;
@@ -46,6 +50,10 @@ use super::support::WitnessMode;
 use super::support::decision;
 use super::support::digest;
 use super::support::id;
+
+#[cfg(target_os = "linux")]
+#[path = "shared_terminal_chain_transport_tests.rs"]
+mod chain_transport;
 
 #[tokio::test]
 async fn native_original_sink_to_bound_training_publication_load_and_current_use() {
@@ -130,7 +138,7 @@ async fn native_original_sink_to_bound_training_publication_load_and_current_use
         let outcome = AuthenticatedOutcomeV1 {
             record_id: id(&format!("{name}.outcome-record")),
             outcome_id: id(&format!("{name}.outcome")),
-            episode_id: request.episode_id,
+            episode_id: request.episode_id.clone(),
             observer: fixture.signing.principals[1].clone(),
             observed_at: Some(now - 20),
             value: Some(value),
@@ -161,7 +169,39 @@ async fn native_original_sink_to_bound_training_publication_load_and_current_use
         else {
             panic!("expected append")
         };
-        predecessor = receipt.chain_digest;
+        let batch = CreditAllocationBatchV1 {
+            batch_id: id(&format!("{name}.credit")),
+            episode_id: request.episode_id,
+            outcome_id: id(&format!("{name}.outcome")),
+            allocator: fixture.signing.principals[3].clone(),
+            terminal_outcome: value,
+            allocations: vec![CreditAllocationV1 {
+                target_id: id("native-terminal-policy"),
+                credit: value,
+            }],
+            conservation_residual: FixedQ32::ZERO,
+            support_digest: digest("native-credit-support"),
+            finalized: true,
+        };
+        let finalized = finalize_credit_batch(batch.clone(), now).expect("conserved credit");
+        let evidence = fixture.signing.sign(
+            LearningEvidenceRoleV1::CreditAllocator,
+            &credit_batch_signing_payload_v2(&batch, finalized.batch_digest),
+        );
+        let Reply::Append(credit) = fixture
+            .handle
+            .call(Request::Credit {
+                ledger_binding_digest: digest("native-ledger-binding"),
+                predecessor: receipt.chain_digest,
+                batch: Box::new(batch),
+                evidence: Box::new(evidence),
+            })
+            .await
+            .expect("same owner independent Credit")
+        else {
+            panic!("expected Credit append")
+        };
+        predecessor = credit.chain_digest;
     }
     let Reply::Snapshot(snapshot) = fixture
         .handle
@@ -230,6 +270,7 @@ async fn native_original_sink_to_bound_training_publication_load_and_current_use
         action_ids: vec![id("read"), id("abstain")],
         minimum_samples_per_action: 1,
     };
+    super::subset::verify_profiles(&fixture, &dataset, &profile);
     assert!(matches!(
         fixture
             .handle
@@ -285,12 +326,23 @@ async fn native_original_sink_to_bound_training_publication_load_and_current_use
         candidate.artifact().artifact_id,
         Digest32::of_bytes(&encode_tabular_payload_v1(candidate.artifact()).expect("payload"))
     ));
+    let payload_file = File::open(payload).expect("payload");
+    #[cfg(target_os = "linux")]
+    let (payload_file, chain_transport) =
+        chain_transport::payload(payload_file, &candidate, &request, &acknowledged)
+            .await
+            .expect("explicit Chain payload transport");
+    #[cfg(not(target_os = "linux"))]
+    assert!(
+        std::env::var_os("HEPTA_TEST_CHAIN_CELL_HELPER").is_none(),
+        "the explicitly requested Chain sealed descriptor helper requires Linux"
+    );
     let Reply::Loaded(model) = fixture
         .handle
         .call(Request::Load {
             publication: published,
             snapshot: File::open(snapshot).expect("snapshot"),
-            payload: File::open(payload).expect("payload"),
+            payload: payload_file,
         })
         .await
         .expect("owner-pinned native load")
@@ -314,6 +366,12 @@ async fn native_original_sink_to_bound_training_publication_load_and_current_use
         prediction.authority,
         codex_hepta_types::AuthorityPosture::DENY_ALL
     );
+    #[cfg(target_os = "linux")]
+    if let Some(transport) = chain_transport {
+        transport
+            .acknowledge_load_and_prediction()
+            .expect("Chain helper acknowledged real owner load and prediction");
+    }
     let mut other = Fixture::new(WitnessMode::Writable).await;
     other.state.mark_app_server_ready().expect("other ready");
     let other_task = other.start();

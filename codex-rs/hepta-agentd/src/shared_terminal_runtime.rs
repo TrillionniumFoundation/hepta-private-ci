@@ -24,10 +24,17 @@ use crate::SharedTerminalCandidateV1;
 use crate::SharedTerminalCellError;
 use crate::shared_terminal_clock::SharedTerminalClockV1;
 
+#[path = "shared_terminal_credit.rs"]
+mod credit;
+#[path = "shared_terminal_direct_pair_runtime.rs"]
+mod direct_pair;
 #[path = "shared_terminal_pen_runtime.rs"]
 mod pen;
+#[path = "shared_terminal_policy_handoff.rs"]
+mod policy_handoff;
 #[path = "shared_terminal_runtime_protocol.rs"]
 mod protocol;
+pub use direct_pair::AgentdDirectPairTaskRequestV1;
 use protocol::Command;
 pub use protocol::SharedTerminalRuntimeErrorV1;
 pub use protocol::SharedTerminalRuntimeHandleV1;
@@ -42,6 +49,10 @@ pub use native_capture::*;
 
 const MAX_TERMINAL_RUNTIME_QUEUE: usize = 64;
 const MAX_TERMINAL_RESIDENT_MODELS: usize = 64;
+
+#[cfg(test)]
+#[path = "shared_terminal_direct_pair_lifetime_test_support.rs"]
+pub(crate) mod direct_pair_lifetime_test_support;
 
 #[cfg(test)]
 #[path = "hcsn_pen_runtime_tests.rs"]
@@ -79,6 +90,7 @@ impl SharedTerminalRuntimeBootstrapV1 {
                     artifacts,
                     receiver,
                     identity: Arc::new(()),
+                    direct_pair_lifetime: Arc::new(()),
                     models: Vec::new(),
                 },
             },
@@ -111,6 +123,8 @@ pub(crate) struct SharedTerminalRuntimeOwnerV1 {
     artifacts: LearningArtifactOwnerService,
     receiver: mpsc::Receiver<Command>,
     identity: Arc<()>,
+    // Unlike the model namespace, no returned model handle owns this lifetime.
+    direct_pair_lifetime: Arc<()>,
     models: Vec<ResidentModel>,
 }
 
@@ -198,7 +212,12 @@ impl SharedTerminalRuntimeOwnerV1 {
                                     SharedTerminalRuntimeRecoveryV1::HistoricalAppend(*receipt)
                                 })
                             }
-                            SharedTerminalRuntimeReplyV1::NativeTerminalPrepared(_)
+                            SharedTerminalRuntimeReplyV1::PolicyAdopted(receipt) => {
+                                Some(SharedTerminalRuntimeRecoveryV1::PolicyAdopted(*receipt))
+                            }
+                            SharedTerminalRuntimeReplyV1::DirectPairHost(_)
+                            | SharedTerminalRuntimeReplyV1::NativeTerminalPrepared(_)
+                            | SharedTerminalRuntimeReplyV1::RetainedPolicyDecision(_)
                             | SharedTerminalRuntimeReplyV1::Snapshot(_)
                             | SharedTerminalRuntimeReplyV1::Dataset(_)
                             | SharedTerminalRuntimeReplyV1::Candidate(_)
@@ -214,7 +233,8 @@ impl SharedTerminalRuntimeOwnerV1 {
                 Err(error) => Err(error),
             };
             // Cancelling a producer future does not cancel an admitted operation.
-            // A lost reply is reconciled through the existing durable owners.
+            // Ledger facts reconcile through durable owners. Policy selection
+            // exposes only its last process-local handoff; restart loses that fact.
             let _ = command.response.send(result);
             self.prune_models();
         }
@@ -239,7 +259,7 @@ impl SharedTerminalRuntimeOwnerV1 {
     async fn execute(
         &mut self,
         request: SharedTerminalRuntimeRequestV1,
-        state: &AgentdState,
+        state: &Arc<AgentdState>,
         cancellation: &CancellationToken,
     ) -> Result<SharedTerminalRuntimeReplyV1, SharedTerminalRuntimeErrorV1> {
         use SharedTerminalRuntimeReplyV1 as Reply;
@@ -257,6 +277,10 @@ impl SharedTerminalRuntimeOwnerV1 {
                 .map_err(|_| SharedTerminalCellError::Binding("learning owner unavailable"))?
         };
         Ok(match request {
+            Request::OpenDirectPair { tasks } => Reply::DirectPairHost(Box::new(
+                self.open_direct_pair_host(tasks, state, cancellation)
+                    .await?,
+            )),
             Request::PrepareNativeTerminal {
                 policy_id,
                 observation,
@@ -275,6 +299,12 @@ impl SharedTerminalRuntimeOwnerV1 {
                 self.commit_native_terminal(*prepared, *signed, state, cancellation)
                     .await?,
             )),
+            Request::RetainedPolicyDecision { episode_id } => {
+                let original = learning.retained_decision(&episode_id, || {
+                    Self::require_admission(state, cancellation)
+                })?;
+                Reply::RetainedPolicyDecision(original.map(Box::new))
+            }
             Request::Snapshot => {
                 let snapshot = learning.with_writer(
                     |writer| -> Result<_, SharedTerminalRuntimeErrorV1> {
@@ -292,6 +322,14 @@ impl SharedTerminalRuntimeOwnerV1 {
                 let receipt = learning.with_writer(
                     |writer| -> Result<_, SharedTerminalRuntimeErrorV1> {
                         Self::require_admission(state, cancellation)?;
+                        // Once explicitly configured, immutable policy selection
+                        // must be checked by the prepared product owner. The raw
+                        // compatibility shape cannot prove its model generation.
+                        if state.intuition_policy_owner.get().is_some() {
+                            return Err(SharedTerminalRuntimeErrorV1::Binding(
+                                "selected policies require prepared product Decision",
+                            ));
+                        }
                         Ok(writer.append_decision(
                             predecessor,
                             *decision,
@@ -361,6 +399,32 @@ impl SharedTerminalRuntimeOwnerV1 {
                 )??;
                 Reply::Dataset(Box::new(dataset))
             }
+            Request::Credit {
+                ledger_binding_digest,
+                predecessor,
+                batch,
+                evidence,
+            } => self.append_credit(
+                ledger_binding_digest,
+                predecessor,
+                *batch,
+                &evidence,
+                state,
+                cancellation,
+            )?,
+            Request::HistoricalCredit {
+                ledger_binding_digest,
+                predecessor,
+                batch,
+                evidence,
+            } => self.historical_credit(
+                ledger_binding_digest,
+                predecessor,
+                &batch,
+                &evidence,
+                state,
+                cancellation,
+            )?,
             Request::Train {
                 policy_id,
                 dataset,
@@ -394,6 +458,30 @@ impl SharedTerminalRuntimeOwnerV1 {
                     Self::require_admission(state, cancellation)
                         .map_err(|_| SharedTerminalCellError::Binding("native owner admission"))?;
                     AgentdSharedReplayHostV1::fit_bound_from_source(
+                        source,
+                        writer,
+                        &dataset,
+                        profile,
+                        source_bindings,
+                        clock.now()?,
+                    )
+                })??;
+                self.replay
+                    .revalidate_with_ledger_check(&candidate, clock, &mut check_ledger)
+                    .await?;
+                Reply::Candidate(Box::new(candidate))
+            }
+            Request::TrainBoundSubset {
+                policy_id,
+                dataset,
+                profile,
+                source_bindings,
+            } => {
+                let source = self.replay.read_source(&policy_id).await?;
+                let candidate = learning.with_writer(|writer| {
+                    Self::require_admission(state, cancellation)
+                        .map_err(|_| SharedTerminalCellError::Binding("native owner admission"))?;
+                    AgentdSharedReplayHostV1::fit_bound_subset_from_source(
                         source,
                         writer,
                         &dataset,
@@ -449,6 +537,16 @@ impl SharedTerminalRuntimeOwnerV1 {
                 let ResidentValue::Terminal(terminal) = &mut resident.model else {
                     return Err(SharedTerminalRuntimeErrorV1::Binding("model family"));
                 };
+                if !terminal
+                    .candidate()
+                    .artifact()
+                    .cells
+                    .iter()
+                    .any(|cell| cell.sensor_id == sensor && cell.action_id == action)
+                {
+                    self.models.push(resident);
+                    return Err(SharedTerminalRuntimeErrorV1::UncoveredCell { sensor, action });
+                }
                 let prediction = tokio::select! {
                     biased;
                     _ = cancellation.cancelled() => {
@@ -466,6 +564,26 @@ impl SharedTerminalRuntimeOwnerV1 {
                 Self::require_admission(state, cancellation)?;
                 self.models.push(resident);
                 Reply::Prediction(prediction)
+            }
+            Request::AdoptPolicy {
+                expected,
+                host,
+                prepared,
+                model,
+                sensor,
+                action,
+            } => {
+                self.adopt_policy(
+                    expected,
+                    host,
+                    *prepared,
+                    model,
+                    sensor,
+                    action,
+                    state,
+                    cancellation,
+                )
+                .await?
             }
             Request::LoadPenPhase {
                 manifest,

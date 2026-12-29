@@ -27,6 +27,10 @@ pub enum AgentdError {
     /// the service's stable code and does not disclose signed evidence payloads.
     #[error(transparent)]
     IntuitionPolicy(Box<crate::AgentdIntuitionServiceErrorV1>),
+    /// The host-owned invocation did not finish within its original signed
+    /// authentication or durable run validity. No invocation is admitted.
+    #[error("agentd.intelligence.invocation.validity_expired")]
+    IntelligenceInvocationExpired,
     #[error("agentd control overloaded; retry after {retry_after_ms} ms")]
     Overloaded { retry_after_ms: u64 },
     #[error(transparent)]

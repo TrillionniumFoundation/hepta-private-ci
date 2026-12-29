@@ -62,6 +62,57 @@ class FormatterScopeTests(unittest.TestCase):
         with self.assertRaises(subprocess.CalledProcessError):
             FMT.changed_paths("missing-base")
 
+    def test_full_and_scoped_bazel_inputs_preserve_sources_and_json_records(self):
+        sources = [
+            "BUILD",
+            "BUILD.bazel",
+            "WORKSPACE",
+            "WORKSPACE.bazel",
+            "MODULE.bazel",
+            "nested/BUILD.custom.bazel",
+            "nested/WORKSPACE.custom.bazel",
+            "nested/library.BUILD.bazel",
+            "nested/wine.MODULE.bazel",
+            "nested/rules.bzl",
+            "nested/rules.bzl.template",
+            "nested/query.sky",
+            "nested/query.sky.template",
+        ]
+        records = [
+            "qualification/BUILD.json",
+            "qualification/WORKSPACE.json",
+            "qualification/rules.bzl.json",
+            "qualification/query.sky.JSON",
+            "qualification/BUILD.JSON",
+        ]
+        for path in sources:
+            self.write(path, "value = []\n")
+        for path in records:
+            self.write(path, '{"status": "passed"}\n')
+        preserved = {path: (self.root / path).read_bytes() for path in records}
+        self.git("add", sources[0], records[0])
+        for check in (False, True):
+            with self.subTest(check=check):
+                full = FMT.buildifier_formatter_group(check=check)
+                (scoped,) = FMT.scoped_formatter_groups(
+                    [*sources, *records], check=check
+                )
+                self.assertEqual(full.commands, scoped.commands)
+                self.assertEqual(full.commands[0].args[4:], tuple(sorted(sources)))
+                self.assertEqual(
+                    full.commands[0].args[2],
+                    "-mode=check" if check else "-mode=fix",
+                )
+        self.assertEqual(
+            {path: (self.root / path).read_bytes() for path in records}, preserved
+        )
+
+    def test_json_build_record_alone_does_not_start_buildifier(self):
+        self.assertEqual(
+            FMT.scoped_formatter_groups(["qualification/BUILD.json"], check=True),
+            (),
+        )
+
     def test_python_only_does_not_construct_rust_bazel_sdk_or_just_commands(self):
         groups = FMT.scoped_formatter_groups(
             ["scripts/first.py", "README.md"], check=False
@@ -90,6 +141,49 @@ class FormatterScopeTests(unittest.TestCase):
         self.assertEqual([group.name for group in groups], ["Python scripts"])
         self.assertEqual(
             groups[0].commands[0].args[-2:], (".github", "./scripts/first.py")
+        )
+
+    def test_json_build_records_are_not_sent_to_buildifier_in_either_scope(self):
+        records = [
+            "tools/hcsn/qualification/BUILD.json",
+            "qualification/WORKSPACE.json",
+            "qualification/BUILD.JSON",
+            "qualification/snapshot.bzl.json",
+            "qualification/snapshot.sky.json",
+        ]
+        for name in records:
+            self.write(name, '{"status": "passed", "optional": null}\n')
+        self.git("add", records[0])
+        sources = [
+            "BUILD",
+            "BUILD.bazel",
+            "fixtures/BUILD.oss",
+            "WORKSPACE",
+            "fixtures/WORKSPACE.oss",
+            "MODULE.bazel",
+            "third_party/lib.BUILD.bazel",
+            "modules/platform.MODULE.bazel",
+            "rules/one.bzl",
+            "rules/two.bzl.oss",
+            "rules/three.sky",
+            "rules/four.sky.oss",
+        ]
+        for name in sources:
+            self.write(name, "# Starlark source\n")
+        full = FMT.buildifier_formatter_group(check=True)
+        (scoped,) = FMT.scoped_formatter_groups(FMT.changed_paths(), check=True)
+        for group in (full, scoped):
+            self.assertEqual(group.commands[0].args[4:], tuple(sorted(sources)))
+        for name in records:
+            self.assertEqual(
+                (self.root / name).read_text(),
+                '{"status": "passed", "optional": null}\n',
+            )
+
+    def test_json_build_record_only_change_does_not_start_starlark_tools(self):
+        self.write("qualification/BUILD.json", '{"status": "passed"}\n')
+        self.assertEqual(
+            FMT.scoped_formatter_groups(FMT.changed_paths(), check=False), ()
         )
 
     def test_workflow_only_edit_does_not_start_python_tools(self):
@@ -542,6 +636,53 @@ class FormatterScopeTests(unittest.TestCase):
         command = FMT.rust_file_command("codex-rs/explicit/src/lib.rs", check=False)
         self.assertEqual(command.args[command.args.index("--edition") + 1], "2021")
 
+    def test_build_json_is_not_treated_as_starlark(self):
+        self.assertFalse(FMT.is_buildifier_input("tools/hcsn/qualification/BUILD.json"))
+        self.assertTrue(FMT.is_buildifier_input("codex-rs/core/BUILD.bazel"))
+        self.assertTrue(FMT.is_buildifier_input("BUILD.bazel"))
+        groups = FMT.scoped_formatter_groups(
+            ["tools/hcsn/qualification/BUILD.json"], check=True
+        )
+        self.assertEqual(groups, ())
+
+    def test_full_and_scoped_buildifier_keep_starlark_inputs(self):
+        starlark = [
+            "BUILD",
+            "BUILD.bazel",
+            "WORKSPACE",
+            "WORKSPACE.bazel",
+            "MODULE.bazel",
+            "tools/example.BUILD.bazel",
+            "tools/example.MODULE.bazel",
+            "tools/example.bzl",
+            "tools/example.sky",
+            "tools/example.bzl.in",
+            "tools/example.sky.in",
+            "tools/BUILD.custom.bazel",
+            "tools/WORKSPACE.custom.bazel",
+            "tools/BUILD.foo.bzl",
+            "tools/WORKSPACE.foo.sky",
+        ]
+        non_starlark = [
+            "tools/hcsn/reflected_normalized_bp_20261222/qualification/BUILD.json",
+            "tools/WORKSPACE.json",
+            "tools/BUILD.md",
+            "tools/WORKSPACE.txt",
+        ]
+        for path in starlark + non_starlark:
+            self.write(path)
+        expected = sorted(starlark)
+        for check in (True, False):
+            with self.subTest(check=check):
+                full = FMT.buildifier_formatter_group(check=check)
+                self.assertEqual(list(full.commands[0].args[4:]), expected)
+                scoped = FMT.scoped_formatter_groups(
+                    starlark + non_starlark, check=check
+                )
+                bazel = [group for group in scoped if group.name == "Bazel/Starlark"]
+                self.assertEqual(len(bazel), 1)
+                self.assertEqual(list(bazel[0].commands[0].args[4:]), expected)
+
     def test_rust_does_not_guess_an_inherited_edition_without_its_owner(self):
         self.write("codex-rs/Cargo.toml", "[workspace]\nmembers=[]\n")
         self.write(
@@ -550,6 +691,43 @@ class FormatterScopeTests(unittest.TestCase):
         )
         with self.assertRaisesRegex(ValueError, "workspace edition missing"):
             FMT.rust_file_command("codex-rs/member/src/lib.rs", check=True)
+
+    def test_json_receipts_alone_do_not_start_buildifier(self):
+        self.write("qualification/BUILD.json", "{}\n")
+        self.write("other/WORKSPACE.JSON", "{}\n")
+        for check in (True, False):
+            groups = FMT.scoped_formatter_groups(FMT.changed_paths(), check=check)
+            self.assertEqual(groups, ())
+
+    def test_buildifier_uses_the_same_sources_in_full_and_changed_modes(self):
+        sources = [
+            "BUILD",
+            "pkg/BUILD.bazel",
+            "pkg/BUILD.custom",
+            "WORKSPACE",
+            "WORKSPACE.bazel",
+            "MODULE.bazel",
+            "vendor/lib.BUILD.bazel",
+            "vendor/lib.MODULE.bazel",
+            "lib/defs.bzl",
+            "lib/defs.bzl.tpl",
+            "lib/other.sky",
+            "lib/other.sky.tpl",
+            "BUILD.json.bzl",
+        ]
+        for path in sources:
+            self.write(path)
+        receipt = self.write("qualification/BUILD.json", "{}\n")
+        before = receipt.read_bytes()
+        self.git("add", "qualification/BUILD.json", "pkg/BUILD.bazel")
+        self.write("other/WORKSPACE.json", "{}\n")
+        for check in (True, False):
+            full = FMT.buildifier_formatter_group(check=check)
+            (changed,) = FMT.scoped_formatter_groups(FMT.changed_paths(), check=check)
+            self.assertEqual(changed, full)
+            (command,) = full.commands
+            self.assertEqual(command.args[4:], tuple(sorted(sources)))
+        self.assertEqual(receipt.read_bytes(), before)
 
 
 if __name__ == "__main__":

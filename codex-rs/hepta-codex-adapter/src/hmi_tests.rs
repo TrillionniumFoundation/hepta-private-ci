@@ -465,3 +465,6 @@ async fn real_socket_reconnect_resumes_exact_thread_and_revokes_old_handle() {
     reattached.events.shutdown().await.unwrap();
     finish_peer(peer, "after reconnect and shutdown").await;
 }
+
+#[path = "hmi_capture_tests.rs"]
+mod capture_tests;

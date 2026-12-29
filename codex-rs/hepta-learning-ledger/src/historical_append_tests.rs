@@ -4,6 +4,9 @@
 use super::*;
 use pretty_assertions::assert_eq;
 
+#[path = "input_reservation_writer_tests.rs"]
+mod input_reservation_writer_tests;
+
 struct Episode {
     decision: ProductionDecisionV2,
     decision_evidence: SignedLearningEvidenceV1,
@@ -410,6 +413,15 @@ fn poisoned_witness_is_unreadable_and_reopen_keeps_last_commit_unacknowledged() 
     let before = persistent_state(&mut writer);
     assert_eq!(must(writer.witness_frontier()).anchor.sequence, 1);
     assert_eq!(must(writer.snapshot()).records().len(), 2);
+    let plan = DatasetFreezePlanV2 {
+        snapshot_id: id("wait-for-witness"),
+        objective_digest: writer.verifier().objective_digest(),
+        inclusion_policy_digest: digest("policy"),
+    };
+    assert!(matches!(
+        writer.freeze_dataset(plan, &outcome_evidence, /*now*/ 50),
+        Err(ProductionLedgerError::WitnessLag)
+    ));
     assert_eq!(
         must(writer.historical_decision_receipt(Digest32::ZERO, &decision, &evidence)),
         Some(expected_history(
@@ -559,3 +571,9 @@ fn source_withdrawal_and_signer_revocation_preserve_only_exact_historical_facts(
     assert!(writer.read_dataset_records(&dataset, 75).is_err());
     assert_eq!(persistent_state(&mut writer), before);
 }
+
+#[path = "historical_credit_tests.rs"]
+mod credit_tests;
+
+#[path = "current_frontier_tests.rs"]
+mod current_frontier_tests;
