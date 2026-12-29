@@ -139,6 +139,7 @@ print_bazel_test_log_tails() {
     "${bazel_info_args[@]}" \
     bazel-testlogs 2>/dev/null || echo bazel-testlogs)"
 
+  local archived_log_index=0
   local failed_targets=()
   while IFS= read -r target; do
     failed_targets+=("$target")
@@ -185,6 +186,17 @@ print_bazel_test_log_tails() {
 
     echo "::group::Bazel test log tail for ${target}"
     if [[ -f "$test_log" ]]; then
+      if [[ -n "${CODEX_BAZEL_EXECUTION_LOG_COMPACT_DIR:-}" ]]; then
+        archived_log_index=$((archived_log_index + 1))
+        local archive_dir="${CODEX_BAZEL_EXECUTION_LOG_COMPACT_DIR}/failed-tests-${GITHUB_JOB:-local}-$$"
+        if mkdir -p -- "$archive_dir" &&
+          printf '%s\n' "$target" > "$archive_dir/${archived_log_index}.target" &&
+          cp -- "$test_log" "$archive_dir/${archived_log_index}.log"; then
+          echo "Retained full Bazel test log for ${target}."
+        else
+          echo "Could not retain the full Bazel test log for ${target}." >&2
+        fi
+      fi
       tail -n 200 "$test_log"
     else
       echo "Missing test log: $test_log"
