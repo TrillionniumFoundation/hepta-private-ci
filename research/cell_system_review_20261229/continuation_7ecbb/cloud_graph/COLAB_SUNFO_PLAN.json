@@ -1,0 +1,41 @@
+{
+  "schema": "hepta.cell.graph-plan-attempt.v1",
+  "requested_provider": "colab",
+  "requested_account": "sunfo",
+  "request_id": "cell-graph-7ecbb-sunfo-v1",
+  "runtime_host": "rog",
+  "runtime_job_id": "1a2c1f1fb45-49c7-16466",
+  "provider_execution_started": false,
+  "response": {
+    "error": {
+      "code": "NO_READY_ACCOUNT",
+      "details": {
+        "evaluation": {
+          "automatic_account_rotation": false,
+          "candidates": [
+            {
+              "account": "sunfo",
+              "authenticated": false,
+              "blockers": [
+                "ACCOUNT_OR_REQUEST_BUSY"
+              ],
+              "completed_at": "2026-12-29T13:16:31.294743+00:00",
+              "observed_at": "2026-12-29T13:16:31.294403+00:00",
+              "provider": "colab",
+              "ready": false,
+              "resource": {
+                "accelerator": "cpu"
+              }
+            }
+          ],
+          "elapsed_seconds": 0.001,
+          "observed_at": "2026-12-29T13:16:31.294898+00:00",
+          "quota_is_allocation_guarantee": false,
+          "schema": "hepta-compute-evaluation-v1"
+        }
+      }
+    },
+    "ok": false
+  }
+}
+
