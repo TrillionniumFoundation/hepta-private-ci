@@ -4,12 +4,7 @@ block entry(source:readbuf,output:mutbuf,workspace:mutbuf)
   entry_size:usize = buffer.len(source)
   entry_c1:usize = const() {"value":192}
   entry_p2:bool = compare.eq(entry_size,entry_c1)
-  branch entry_p2 capacity(source,output) invalid()
-block capacity(capacity_source:readbuf,capacity_output:mutbuf)
-  capacity_size:usize = buffer.len(capacity_output)
-  capacity_c1:usize = const() {"value":352}
-  capacity_p2:bool = compare.ge(capacity_size,capacity_c1)
-  branch capacity_p2 header(capacity_source,capacity_output) short_output()
+  branch entry_p2 header(source,output) invalid()
 block header(header_source:readbuf,header_output:mutbuf)
   header_c1:usize = const() {"value":0}
   header_w0:u64 = buffer.load.u64.le(header_source,header_c1)
@@ -954,7 +949,12 @@ block released_apply(released_apply_source:readbuf,released_apply_output:mutbuf)
   released_apply_sel18:u64 = select(released_apply_p15,released_apply_c16,released_apply_c17)
   released_apply_c19:u64 = const() {"value":0}
   jump emit(released_apply_source,released_apply_output,released_apply_sel18,released_apply_w4,released_apply_next14,released_apply_c19,released_apply_c19,released_apply_c19,released_apply_c19,released_apply_c19,released_apply_c19,released_apply_c19,released_apply_c19)
-block emit(emit_source:readbuf,emit_output:mutbuf,emit_phase:u64,emit_groups:u64,emit_group:u64,emit_rules:u64,emit_rule:u64,emit_negatives:u64,emit_negative:u64,emit_positives:u64,emit_positive:u64,emit_misses:u64,emit_debug:u64)
+block emit(capacity_source:readbuf,capacity_output:mutbuf,capacity_phase:u64,capacity_groups:u64,capacity_group:u64,capacity_rules:u64,capacity_rule:u64,capacity_negatives:u64,capacity_negative:u64,capacity_positives:u64,capacity_positive:u64,capacity_misses:u64,capacity_debug:u64)
+  capacity_size:usize = buffer.len(capacity_output)
+  capacity_c1:usize = const() {"value":352}
+  capacity_p2:bool = compare.ge(capacity_size,capacity_c1)
+  branch capacity_p2 emit_write(capacity_source,capacity_output,capacity_phase,capacity_groups,capacity_group,capacity_rules,capacity_rule,capacity_negatives,capacity_negative,capacity_positives,capacity_positive,capacity_misses,capacity_debug) short_output()
+block emit_write(emit_source:readbuf,emit_output:mutbuf,emit_phase:u64,emit_groups:u64,emit_group:u64,emit_rules:u64,emit_rule:u64,emit_negatives:u64,emit_negative:u64,emit_positives:u64,emit_positive:u64,emit_misses:u64,emit_debug:u64)
   emit_c1:usize = const() {"value":0}
   emit_w0:u64 = buffer.load.u64.le(emit_source,emit_c1)
   emit_c2:usize = const() {"value":0}
