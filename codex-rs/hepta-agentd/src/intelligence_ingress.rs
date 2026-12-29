@@ -380,8 +380,8 @@ async fn build_with_original_validity<T: AgentdIntelligenceInvocationProviderV1 
         wait_until,
         provider.build_published_async(identity, record, objective),
     )
-        .await
-        .map_err(|_| AgentdError::IntelligenceInvocationExpired)??;
+    .await
+    .map_err(|_| AgentdError::IntelligenceInvocationExpired)??;
     // Synchronous work cannot be preempted by the cooperative timer. Refuse a
     // late result before any canonical runner or policy-commit call.
     if crate::authbus_ingress::now_ms()? >= valid_until_ms {
@@ -427,7 +427,9 @@ pub trait AgentdIntelligenceInvocationProviderV1: Send + Sync {
         let handle = tokio::runtime::Handle::try_current().map_err(|_| {
             AgentdError::Invalid("canonical invocation requires the Agentd runtime".into())
         })?;
-        handle.block_on(build_with_original_validity(self, identity, record, objective))
+        handle.block_on(build_with_original_validity(
+            self, identity, record, objective,
+        ))
     }
 
     /// A cooperative owner can consume the exact admission inputs while

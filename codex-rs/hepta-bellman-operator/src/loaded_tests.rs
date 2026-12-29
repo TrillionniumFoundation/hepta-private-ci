@@ -185,7 +185,8 @@ fn loaded_process_predicts_only_the_host_pinned_candidate() {
             .value
             .raw();
         assert_eq!(actual, expected);
-        println!("tabular-observation:{}:{actual}", std::process::id());
+        // Single-threaded libtest can print the test name without a trailing newline.
+        println!("\ntabular-observation:{}:{actual}", std::process::id());
     } else {
         actual_fit_serializes_and_predicts_with_no_mutable_loaded_surface();
     }
@@ -241,16 +242,14 @@ fn distinct_process_load_changes_prediction_and_rolls_back_without_retraining() 
             String::from_utf8_lossy(&output.stderr)
         );
         let stdout = String::from_utf8(output.stdout).expect("output");
-        let observed = stdout
+        let mut observations = stdout
             .lines()
-            .find(|line| line.starts_with("tabular-observation:"))
-            .expect("observed prediction");
-        let pid: u32 = observed
-            .split(':')
-            .nth(1)
-            .expect("pid")
-            .parse()
-            .expect("pid integer");
+            .filter_map(|line| line.strip_prefix("tabular-observation:"));
+        let observed = observations.next().expect("observed prediction");
+        assert_eq!(observations.next(), None);
+        let (identity, prediction) = observed.split_once(':').expect("pid and prediction");
+        let pid: u32 = identity.parse().expect("pid integer");
+        assert_eq!(prediction, target.to_string());
         assert_ne!(pid, std::process::id());
         assert!(pids.insert(pid));
     }

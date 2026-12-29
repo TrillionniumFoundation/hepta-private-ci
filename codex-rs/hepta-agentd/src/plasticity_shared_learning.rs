@@ -25,8 +25,8 @@ use crate::propose_agentd_topology_plasticity_v1;
 use crate::topology_plasticity_host::owner_frontier::propose_topology_at_owner_head;
 
 use super::PlasticityRuntimeCallErrorV1;
-use super::PlasticityRuntimeOwnerV1;
 use super::PlasticityRuntimeClockV1;
+use super::PlasticityRuntimeOwnerV1;
 
 #[path = "plasticity_runtime_currentness.rs"]
 mod currentness;
@@ -104,11 +104,16 @@ impl PlasticityRuntimeOwnerV1 {
     ) -> Result<ParameterPlasticityProductReceiptV1, PlasticityRuntimeCallErrorV1> {
         match &self.learning {
             PlasticityLearningOwnerV1::Dedicated(_) => self.propose_parameter_after_resolution(
-                request, state, clock, initial_time, cancellation,
+                request,
+                state,
+                clock,
+                initial_time,
+                cancellation,
             ),
             PlasticityLearningOwnerV1::Shared(learning) => learning
                 .with_writer(|writer| {
-                    let (head, query_now) = current_frontier(writer, state, cancellation, clock, initial_time)?;
+                    let (head, query_now) =
+                        current_frontier(writer, state, cancellation, clock, initial_time)?;
                     let evidence =
                         AdmissionOwnerEvidence::new(self.owner_evidence_resolver.as_ref());
                     let request = prepare_parameter_at_owner_head(
@@ -171,7 +176,8 @@ impl PlasticityRuntimeOwnerV1 {
             .map_err(PlasticityRuntimeCallErrorV1::Topology),
             PlasticityLearningOwnerV1::Shared(learning) => learning
                 .with_writer(|writer| {
-                    let (head, now) = current_frontier(writer, state, cancellation, clock, initial_time)?;
+                    let (head, now) =
+                        current_frontier(writer, state, cancellation, clock, initial_time)?;
                     propose_topology_at_owner_head(
                         request,
                         &self.artifacts,

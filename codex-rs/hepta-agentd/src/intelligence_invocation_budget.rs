@@ -198,7 +198,9 @@ pub(super) async fn await_owner_work<T>(
 
 fn provider_error(error: AgentdIntelligenceProductError) -> crate::AgentdError {
     match error {
-        AgentdIntelligenceProductError::TimedOut => crate::AgentdError::IntelligenceInvocationExpired,
+        AgentdIntelligenceProductError::TimedOut => {
+            crate::AgentdError::IntelligenceInvocationExpired
+        }
         other => crate::AgentdError::Protocol(format!("canonical invocation failed: {other}")),
     }
 }

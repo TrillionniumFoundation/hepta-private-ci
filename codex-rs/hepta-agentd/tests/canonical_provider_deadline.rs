@@ -132,14 +132,17 @@ async fn run_wait(case: WaitCase) -> TestResult<()> {
     // The admission deadline now races an isolated blocking worker. The host
     // can correctly refuse at expiry while a non-yielding poll is still active.
     // Both events must finish before cleanup, under ONE original harness cap.
-    let limit = tokio::time::Instant::from_std(started) + Duration::from_millis(/*millis*/ 2_400);
+    let limit =
+        tokio::time::Instant::from_std(started) + Duration::from_millis(/*millis*/ 2_400);
     let within = tokio::time::timeout_at(limit, &mut pending).await;
     let elapsed_ms = started.elapsed().as_millis();
     let reply_observed_at_ms = owners::now_ms()?;
     let dropped_at_reply = wait.finished();
     let completed_within_harness_budget = within.is_ok();
     let dropped_before_cleanup = completed_within_harness_budget
-        && tokio::time::timeout_at(limit, wait.wait_finished()).await.is_ok()
+        && tokio::time::timeout_at(limit, wait.wait_finished())
+            .await
+            .is_ok()
         && wait.finished()
         && tokio::time::Instant::now() <= limit;
     let finished_observed_at_ms = owners::now_ms()?;
@@ -206,38 +209,38 @@ async fn run_wait(case: WaitCase) -> TestResult<()> {
             .is_some_and(|receipt| receipt.disposition == "canonical_ready");
     let (constructed_at_ms, returned_at_ms) = wait.returned_times();
     let mut receipt = serde_json::json!({
-            "stage":"actual-objective-provider-wait","case":label,
-            "objective_digest":record.snapshot.objective_digest.to_string(),
-            "bound_objective_digest":bound_objective.to_string(),
-            "deadline_configured_before_host":case == WaitCase::DurableDeadline,
-            "provider_constructed_at_ms":constructed_at_ms,
-            "provider_returned_at_ms":returned_at_ms,
-            "retained_original_unchanged":retained_original_unchanged,"health_ready":health_ready,
-            "run_id":record.snapshot.run_id.to_string(),
-            "original_expiry_ms":record.authentication.expires_at_ms,
-            "original_deadline_us":record.admission.deadline_unix_micros,
-            "original_request_digest":request_digest.to_string(),
-            "completed_within_harness_budget":completed_within_harness_budget,
-            "provider_future_dropped_before_cleanup":dropped_before_cleanup,
-            "cleanup_release_required":!completed_within_harness_budget,
-            "effective_valid_until_ms":effective_valid_until_ms,
-            "reply_observed_at_ms":reply_observed_at_ms,
-            "response_after_validity_ms":reply_observed_at_ms.saturating_sub(effective_valid_until_ms),
-            "harness_grace_ms":2_400,
-            "elapsed_ms":elapsed_ms,"typed_refusal":typed_refusal,"error":error,"absent_run":absent_run,
-            "original_policy_absent":original_absent,
-            "learning_unchanged":learning_unchanged,
-            "publication_unchanged":publication_unchanged,
-            "retry_error":retry.as_ref().err().map(ToString::to_string),
-            "retry_unchanged":retry_unchanged,"request_unchanged":request_unchanged,
-            "provider_calls_before":before_calls,"provider_calls_after_retry":calls_after_retry,
-            "records_before":before.len(),"records_after_refusal":records_after_refusal.len(),
-            "healthy_next_ready":healthy_ready,"healthy_next_error":healthy_error,
-            "records_after_healthy":after_healthy.len(),"authority":"DENY_ALL",
-            "provider_calls_after_followup":after_followup_calls,
-            "publication_after_followup_unchanged":publication_after_followup_unchanged,
-            "learning_after_followup_unchanged":learning_after_followup_unchanged,
-        });
+        "stage":"actual-objective-provider-wait","case":label,
+        "objective_digest":record.snapshot.objective_digest.to_string(),
+        "bound_objective_digest":bound_objective.to_string(),
+        "deadline_configured_before_host":case == WaitCase::DurableDeadline,
+        "provider_constructed_at_ms":constructed_at_ms,
+        "provider_returned_at_ms":returned_at_ms,
+        "retained_original_unchanged":retained_original_unchanged,"health_ready":health_ready,
+        "run_id":record.snapshot.run_id.to_string(),
+        "original_expiry_ms":record.authentication.expires_at_ms,
+        "original_deadline_us":record.admission.deadline_unix_micros,
+        "original_request_digest":request_digest.to_string(),
+        "completed_within_harness_budget":completed_within_harness_budget,
+        "provider_future_dropped_before_cleanup":dropped_before_cleanup,
+        "cleanup_release_required":!completed_within_harness_budget,
+        "effective_valid_until_ms":effective_valid_until_ms,
+        "reply_observed_at_ms":reply_observed_at_ms,
+        "response_after_validity_ms":reply_observed_at_ms.saturating_sub(effective_valid_until_ms),
+        "harness_grace_ms":2_400,
+        "elapsed_ms":elapsed_ms,"typed_refusal":typed_refusal,"error":error,"absent_run":absent_run,
+        "original_policy_absent":original_absent,
+        "learning_unchanged":learning_unchanged,
+        "publication_unchanged":publication_unchanged,
+        "retry_error":retry.as_ref().err().map(ToString::to_string),
+        "retry_unchanged":retry_unchanged,"request_unchanged":request_unchanged,
+        "provider_calls_before":before_calls,"provider_calls_after_retry":calls_after_retry,
+        "records_before":before.len(),"records_after_refusal":records_after_refusal.len(),
+        "healthy_next_ready":healthy_ready,"healthy_next_error":healthy_error,
+        "records_after_healthy":after_healthy.len(),"authority":"DENY_ALL",
+        "provider_calls_after_followup":after_followup_calls,
+        "publication_after_followup_unchanged":publication_after_followup_unchanged,
+        "learning_after_followup_unchanged":learning_after_followup_unchanged,
+    });
     receipt["provider_finished_at_reply"] = dropped_at_reply.into();
     receipt["provider_finish_observed_at_ms"] = finished_observed_at_ms.into();
     evidence(label, receipt)?;

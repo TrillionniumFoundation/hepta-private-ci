@@ -375,7 +375,9 @@ async fn both_submission_paths_reject_backdating_against_the_native_clock() {
     let task = spawn_plasticity_runtime_v1(Arc::clone(&state), owner, cancellation.clone());
     for handle in [legacy, client] {
         assert!(matches!(
-            handle.submit_parameter(fixture.parameter.clone(), /*now*/ 50).await,
+            handle
+                .submit_parameter(fixture.parameter.clone(), /*now*/ 50)
+                .await,
             Err(PlasticityRuntimeCallErrorV1::Parameter(
                 crate::AgentdPlasticityHostErrorV1::OwnerEvidence(
                     crate::PlasticityOwnerEvidenceErrorV1::Missing
@@ -383,10 +385,14 @@ async fn both_submission_paths_reject_backdating_against_the_native_clock() {
             ))
         ));
         assert!(matches!(
-            handle.submit_topology(fixture.topology.clone(), /*now*/ 50).await,
+            handle
+                .submit_topology(fixture.topology.clone(), /*now*/ 50)
+                .await,
             Err(PlasticityRuntimeCallErrorV1::Topology(
                 crate::AgentdTopologyHostErrorV1::Product(
-                    codex_hepta_intelligence::TopologyPlasticityProductErrorV1::GeneratorEvidence(_)
+                    codex_hepta_intelligence::TopologyPlasticityProductErrorV1::GeneratorEvidence(
+                        _
+                    )
                 )
             ))
         ));

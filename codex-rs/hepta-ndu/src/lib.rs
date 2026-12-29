@@ -180,6 +180,17 @@ pub use output_portfolio_types::OutputPortfolioFrontierPointV1;
 pub use output_portfolio_types::OutputPortfolioSelectionReceiptV1;
 pub use output_portfolio_types::OutputProtocolV1;
 pub use output_portfolio_types::SemanticRiskEstimateV1;
+// Fixed-profile MP1 research owner; these exports do not install a dispatcher.
+pub use modality_portfolio::ActionV1 as Mp1ActionV1;
+pub use modality_portfolio::ActionValueV1 as Mp1ActionValueV1;
+pub use modality_portfolio::ConfigV1 as Mp1ConfigV1;
+pub use modality_portfolio::ModalityV1 as Mp1ModalityV1;
+pub use modality_portfolio::PhaseV1 as Mp1PhaseV1;
+pub use modality_portfolio::PolicyV1 as Mp1PolicyV1;
+pub use modality_portfolio::PortfolioError as Mp1PortfolioError;
+pub use modality_portfolio::SessionV1 as Mp1SessionV1;
+pub use modality_portfolio::SnapshotV1 as Mp1SnapshotV1;
+pub use modality_portfolio_protocol::run as run_mp1_research_protocol;
 pub use owner::NduAuthenticatedOwnerV1;
 pub use owner::NduOwnerContextV1;
 pub use owner::NduOwnerError;

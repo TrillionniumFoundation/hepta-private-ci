@@ -38,7 +38,6 @@ use crate::plasticity_submission_client::PlasticitySubmissionOwnerV1;
 mod shared_learning;
 use shared_learning::PlasticityLearningOwnerV1;
 
-
 const MAX_PLASTICITY_RUNTIME_QUEUE: usize = 64;
 
 #[derive(Debug)]
@@ -444,9 +443,8 @@ impl PlasticityRuntimeOwnerV1 {
                             continue;
                         }
                     };
-                    let result = self.propose_parameter(
-                        *request, now, &state, &cancellation, &mut clock,
-                    );
+                    let result =
+                        self.propose_parameter(*request, now, &state, &cancellation, &mut clock);
                     let _ = response.send(result);
                 }
                 PlasticityRuntimeCommandV1::Topology { request, response } => {
@@ -457,7 +455,8 @@ impl PlasticityRuntimeOwnerV1 {
                             continue;
                         }
                     };
-                    let result = self.propose_topology(*request, now, &state, &cancellation, &mut clock);
+                    let result =
+                        self.propose_topology(*request, now, &state, &cancellation, &mut clock);
                     let _ = response.send(result);
                 }
             }

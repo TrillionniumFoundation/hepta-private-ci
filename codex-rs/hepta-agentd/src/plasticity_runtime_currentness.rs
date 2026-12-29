@@ -77,9 +77,9 @@ impl PlasticityRuntimeOwnerV1 {
             ));
         }
         observed.require_current(current_time).map_err(|error| {
-            PlasticityRuntimeCallErrorV1::Parameter(
-                AgentdPlasticityHostErrorV1::OwnerEvidence(error),
-            )
+            PlasticityRuntimeCallErrorV1::Parameter(AgentdPlasticityHostErrorV1::OwnerEvidence(
+                error,
+            ))
         })?;
         request.admission = resolved;
         propose_authenticated_parameter_plasticity_v1(

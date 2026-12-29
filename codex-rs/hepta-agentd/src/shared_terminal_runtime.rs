@@ -24,10 +24,10 @@ use crate::SharedTerminalCandidateV1;
 use crate::SharedTerminalCellError;
 use crate::shared_terminal_clock::SharedTerminalClockV1;
 
-#[path = "shared_terminal_direct_pair_runtime.rs"]
-mod direct_pair;
 #[path = "shared_terminal_credit.rs"]
 mod credit;
+#[path = "shared_terminal_direct_pair_runtime.rs"]
+mod direct_pair;
 #[path = "shared_terminal_pen_runtime.rs"]
 mod pen;
 #[path = "shared_terminal_policy_handoff.rs"]

@@ -96,7 +96,10 @@ async fn signed_objective_provider_timeout_retains_publication_without_admitting
             .await
             .expect("signed expiry remains effective on a current-thread host")
             .expect_err("blocked provider cannot admit");
-        assert!(matches!(error, AgentdError::IntelligenceInvocationExpired), "{error}");
+        assert!(
+            matches!(error, AgentdError::IntelligenceInvocationExpired),
+            "{error}"
+        );
     }
     assert_eq!(provider.calls.load(Ordering::SeqCst), 1);
     let observed = owner.get(&id(&submission.body.run_id)).unwrap().unwrap();

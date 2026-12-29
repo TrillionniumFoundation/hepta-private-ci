@@ -653,8 +653,9 @@ fn full_metrics_wal_rejects_batch_before_backend() {
         .expect("metrics");
     let mut sequence = 0_u64;
     // Fill the real ledger through its public, durable group-append API.
-    // Large groups keep fsync bounded; single events fill the final tail.
-    for group_size in [256_usize, 1] {
+    // Fill the tail in successively smaller real commits. Always attempt
+    // one final single event to prove that no complete event fits.
+    for group_size in [256_usize, 128, 64, 32, 16, 8, 4, 2, 1] {
         loop {
             let events = (0..group_size)
                 .map(|index| NeuronBatchMetricV1 {
