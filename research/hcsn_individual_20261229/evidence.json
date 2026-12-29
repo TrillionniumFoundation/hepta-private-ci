@@ -1,0 +1,1192 @@
+{
+  "before_complete_feedback_sha256": "b3576b4164cb501b6ba176f05bd165e3dab2b98234e99a66d490babcdabd7615",
+  "decisions": {
+    "aggregate": {
+      "calls": 3695,
+      "certainty_equivalent": 0.4254467947,
+      "chain": "e6f1342c460de543ca6e22a9dae6d81e701fb895a9ad655a02ebb70c6ce55918",
+      "completed": 1589,
+      "completion_rate": 0.6993838028,
+      "final": "60a951530668506c4cfea44d686418bbc4fb24d470e7736bb302d7919ae65fd6",
+      "initial": "60a951530668506c4cfea44d686418bbc4fb24d470e7736bb302d7919ae65fd6",
+      "max_ticks": 3,
+      "mean_net": 0.55859375,
+      "mean_ticks": 2.2526408451,
+      "native": {
+        "ordered_calls": 2106,
+        "pooled_reads": 2106,
+        "role_calls": 4378
+      },
+      "steps": {
+        "A": {
+          "entered": 2272,
+          "failed": 1423,
+          "success": 849
+        },
+        "B": {
+          "entered": 1423,
+          "failed": 683,
+          "success": 740
+        },
+        "C": {
+          "entered": 0,
+          "failed": 0,
+          "success": 0
+        },
+        "D": {
+          "entered": 0,
+          "failed": 0,
+          "success": 0
+        }
+      },
+      "tasks": 2272,
+      "ticks": 5118
+    },
+    "dynamic": {
+      "calls": 3695,
+      "certainty_equivalent": 0.4254467947,
+      "chain": "c068dd0d1799ab9cd8e10fa4821199527661f8a48f3e92937769147cf2d8ce54",
+      "completed": 1589,
+      "completion_rate": 0.6993838028,
+      "final": "d2150fd43881acc56149d4eab76bdb6fa98c184b8006a56aa67f080fbe5eba2e",
+      "initial": "60a951530668506c4cfea44d686418bbc4fb24d470e7736bb302d7919ae65fd6",
+      "max_ticks": 3,
+      "mean_net": 0.55859375,
+      "mean_ticks": 2.2526408451,
+      "native": {
+        "individual_reads": 2106,
+        "ordered_calls": 2106,
+        "role_calls": 4378,
+        "transactions": 1423,
+        "written_columns": 2106
+      },
+      "steps": {
+        "A": {
+          "entered": 2272,
+          "failed": 1423,
+          "success": 849
+        },
+        "B": {
+          "entered": 1423,
+          "failed": 683,
+          "success": 740
+        },
+        "C": {
+          "entered": 0,
+          "failed": 0,
+          "success": 0
+        },
+        "D": {
+          "entered": 0,
+          "failed": 0,
+          "success": 0
+        }
+      },
+      "tasks": 2272,
+      "ticks": 5118
+    },
+    "frozen": {
+      "calls": 3695,
+      "certainty_equivalent": 0.4254467947,
+      "chain": "e42b65051f9bff3db7a09b67e7f5c4da2604d772a0bb7972fe1699d3f92a6970",
+      "completed": 1589,
+      "completion_rate": 0.6993838028,
+      "final": "60a951530668506c4cfea44d686418bbc4fb24d470e7736bb302d7919ae65fd6",
+      "initial": "60a951530668506c4cfea44d686418bbc4fb24d470e7736bb302d7919ae65fd6",
+      "max_ticks": 3,
+      "mean_net": 0.55859375,
+      "mean_ticks": 2.2526408451,
+      "native": {
+        "individual_reads": 2106,
+        "ordered_calls": 2106,
+        "role_calls": 4378
+      },
+      "steps": {
+        "A": {
+          "entered": 2272,
+          "failed": 1423,
+          "success": 849
+        },
+        "B": {
+          "entered": 1423,
+          "failed": 683,
+          "success": 740
+        },
+        "C": {
+          "entered": 0,
+          "failed": 0,
+          "success": 0
+        },
+        "D": {
+          "entered": 0,
+          "failed": 0,
+          "success": 0
+        }
+      },
+      "tasks": 2272,
+      "ticks": 5118
+    },
+    "history": {
+      "calls": 1765,
+      "certainty_equivalent": 0.2421447498,
+      "chain": "c4d6889f69cc9baea97e3e77a92f204f3e7baee704233a47b484954b70e11e67",
+      "completed": 642,
+      "completion_rate": 0.7945544554,
+      "final": "60a951530668506c4cfea44d686418bbc4fb24d470e7736bb302d7919ae65fd6",
+      "initial": "1a0295f4bf5986c5f74eca9153a6a4cb10b073a01a76ba4a457fd862c78966a4",
+      "max_ticks": 12,
+      "mean_net": 0.5067295792,
+      "mean_ticks": 4.6051980198,
+      "native": {
+        "role_calls": 1765,
+        "transactions": 528,
+        "written_columns": 957
+      },
+      "steps": {
+        "A": {
+          "entered": 808,
+          "failed": 528,
+          "success": 280
+        },
+        "B": {
+          "entered": 528,
+          "failed": 239,
+          "success": 289
+        },
+        "C": {
+          "entered": 239,
+          "failed": 190,
+          "success": 49
+        },
+        "D": {
+          "entered": 190,
+          "failed": 166,
+          "success": 24
+        }
+      },
+      "tasks": 808,
+      "ticks": 3721
+    }
+  },
+  "diagnostics": {
+    "by_condition": {
+      "B_multi_clear": {
+        "different_admission_ignore_missing": 0,
+        "different_admission_vs_readonly": 0,
+        "different_admission_with_complete_past": 0,
+        "different_status_ignore_missing": 0,
+        "different_status_with_complete_past": 0,
+        "different_weights_vs_readonly": 771,
+        "entered": 772,
+        "entered_wins": 412,
+        "full": 772,
+        "full_wins": 412,
+        "previous_task_changed_admission": 0,
+        "previous_task_changed_status": 0,
+        "previous_task_changed_weights": 350,
+        "queries": 772
+      },
+      "B_multi_uncertain": {
+        "different_admission_ignore_missing": 0,
+        "different_admission_vs_readonly": 0,
+        "different_admission_with_complete_past": 0,
+        "different_status_ignore_missing": 0,
+        "different_status_with_complete_past": 0,
+        "different_weights_vs_readonly": 573,
+        "entered": 574,
+        "entered_wins": 315,
+        "full": 574,
+        "full_wins": 315,
+        "previous_task_changed_admission": 0,
+        "previous_task_changed_status": 0,
+        "previous_task_changed_weights": 216,
+        "queries": 574
+      },
+      "B_sparse_clear": {
+        "different_admission_ignore_missing": 0,
+        "different_admission_vs_readonly": 0,
+        "different_admission_with_complete_past": 0,
+        "different_status_ignore_missing": 0,
+        "different_status_with_complete_past": 0,
+        "different_weights_vs_readonly": 41,
+        "entered": 42,
+        "entered_wins": 6,
+        "full": 42,
+        "full_wins": 6,
+        "previous_task_changed_admission": 0,
+        "previous_task_changed_status": 0,
+        "previous_task_changed_weights": 3,
+        "queries": 42
+      },
+      "B_sparse_uncertain": {
+        "different_admission_ignore_missing": 0,
+        "different_admission_vs_readonly": 0,
+        "different_admission_with_complete_past": 0,
+        "different_status_ignore_missing": 0,
+        "different_status_with_complete_past": 0,
+        "different_weights_vs_readonly": 34,
+        "entered": 35,
+        "entered_wins": 7,
+        "full": 35,
+        "full_wins": 7,
+        "previous_task_changed_admission": 0,
+        "previous_task_changed_status": 0,
+        "previous_task_changed_weights": 0,
+        "queries": 35
+      },
+      "C_multi_clear": {
+        "different_admission_ignore_missing": 0,
+        "different_admission_vs_readonly": 0,
+        "different_admission_with_complete_past": 6,
+        "different_status_ignore_missing": 434,
+        "different_status_with_complete_past": 434,
+        "different_weights_vs_readonly": 436,
+        "full": 437,
+        "full_wins": 107,
+        "previous_task_changed_admission": 0,
+        "previous_task_changed_status": 1,
+        "previous_task_changed_weights": 123,
+        "queries": 437,
+        "withheld": 437,
+        "withheld_wins": 107
+      },
+      "C_multi_uncertain": {
+        "different_admission_ignore_missing": 0,
+        "different_admission_vs_readonly": 0,
+        "different_admission_with_complete_past": 0,
+        "different_status_ignore_missing": 176,
+        "different_status_with_complete_past": 176,
+        "different_weights_vs_readonly": 181,
+        "full": 182,
+        "full_wins": 39,
+        "previous_task_changed_admission": 0,
+        "previous_task_changed_status": 0,
+        "previous_task_changed_weights": 34,
+        "queries": 182,
+        "withheld": 182,
+        "withheld_wins": 39
+      },
+      "C_sparse_clear": {
+        "different_admission_ignore_missing": 0,
+        "different_admission_vs_readonly": 0,
+        "different_admission_with_complete_past": 3,
+        "different_status_ignore_missing": 3,
+        "different_status_with_complete_past": 3,
+        "different_weights_vs_readonly": 3,
+        "full": 4,
+        "full_wins": 3,
+        "previous_task_changed_admission": 0,
+        "previous_task_changed_status": 0,
+        "previous_task_changed_weights": 0,
+        "queries": 4,
+        "withheld": 4,
+        "withheld_wins": 3
+      },
+      "C_sparse_uncertain": {
+        "different_admission_ignore_missing": 0,
+        "different_admission_vs_readonly": 0,
+        "different_admission_with_complete_past": 0,
+        "different_status_ignore_missing": 47,
+        "different_status_with_complete_past": 47,
+        "different_weights_vs_readonly": 59,
+        "full": 60,
+        "full_wins": 9,
+        "previous_task_changed_admission": 0,
+        "previous_task_changed_status": 0,
+        "previous_task_changed_weights": 2,
+        "queries": 60,
+        "withheld": 60,
+        "withheld_wins": 9
+      },
+      "D_multi_clear": {
+        "full": 285,
+        "full_wins": 57,
+        "upstream": 285,
+        "upstream_wins": 57
+      },
+      "D_multi_uncertain": {
+        "full": 188,
+        "full_wins": 39,
+        "upstream": 188,
+        "upstream_wins": 39
+      },
+      "D_sparse_clear": {
+        "full": 21,
+        "full_wins": 5,
+        "upstream": 21,
+        "upstream_wins": 5
+      },
+      "D_sparse_uncertain": {
+        "full": 31,
+        "full_wins": 4,
+        "upstream": 31,
+        "upstream_wins": 4
+      }
+    },
+    "complete_history_final_sha256": "3b8ad03894a7b4954e6a16d5824e009d769601a6df71196826e754e9adb75410",
+    "complete_past_diagnostic": {
+      "calls": 3704,
+      "certainty_equivalent": 0.4257973235,
+      "completed": 1592,
+      "completion_rate": 0.7007042254,
+      "max_ticks": 6,
+      "mean_net": 0.5591714349,
+      "mean_ticks": 2.2645246479,
+      "steps": {
+        "A": {
+          "entered": 2272,
+          "failed": 1423,
+          "success": 849
+        },
+        "B": {
+          "entered": 1423,
+          "failed": 683,
+          "success": 740
+        },
+        "C": {
+          "entered": 9,
+          "failed": 6,
+          "success": 3
+        },
+        "D": {
+          "entered": 0,
+          "failed": 0,
+          "success": 0
+        }
+      },
+      "tasks": 2272,
+      "ticks": 5145
+    },
+    "complete_past_vs_dynamic": {
+      "changed_paths": 9,
+      "only_left": 3,
+      "only_right": 0,
+      "tick_increase": 27,
+      "tick_saving": 0
+    },
+    "effects": {
+      "actual_feedback_writes": 1423,
+      "column_admission_changes_on_commit": 0,
+      "column_status_changes_on_commit": 4,
+      "different_admission_ignore_missing": 0,
+      "different_admission_vs_readonly": 0,
+      "different_admission_with_complete_past": 9,
+      "different_status_ignore_missing": 660,
+      "different_status_with_complete_past": 660,
+      "different_weights_vs_readonly": 2098,
+      "missing_writes": 683,
+      "previous_task_changed_admission": 0,
+      "previous_task_changed_status": 1,
+      "previous_task_changed_weights": 728,
+      "queries": 2106
+    },
+    "evaluation_successes_and_totals": {
+      "B": {
+        "entered": [
+          740,
+          1423
+        ],
+        "full": [
+          740,
+          1423
+        ],
+        "upstream": [
+          0,
+          0
+        ],
+        "withheld": [
+          0,
+          0
+        ]
+      },
+      "C": {
+        "entered": [
+          0,
+          0
+        ],
+        "full": [
+          158,
+          683
+        ],
+        "upstream": [
+          0,
+          0
+        ],
+        "withheld": [
+          158,
+          683
+        ]
+      },
+      "D": {
+        "entered": [
+          0,
+          0
+        ],
+        "full": [
+          105,
+          525
+        ],
+        "upstream": [
+          105,
+          525
+        ],
+        "withheld": [
+          0,
+          0
+        ]
+      }
+    },
+    "observed_only_final_sha256": "7e07aa4c42a4dd24c8eb60cb923e03f2f1aa210749e8faabaeb05235f97912aa"
+  },
+  "dynamic_vs": {
+    "A": {
+      "changed_paths": 1423,
+      "only_left": 740,
+      "only_right": 0,
+      "tick_increase": 2846,
+      "tick_saving": 0
+    },
+    "AB": {
+      "changed_paths": 0,
+      "only_left": 0,
+      "only_right": 0,
+      "tick_increase": 0,
+      "tick_saving": 0
+    },
+    "ABC": {
+      "changed_paths": 683,
+      "only_left": 0,
+      "only_right": 158,
+      "tick_increase": 0,
+      "tick_saving": 2049
+    },
+    "ABCD": {
+      "changed_paths": 683,
+      "only_left": 0,
+      "only_right": 263,
+      "tick_increase": 0,
+      "tick_saving": 5199
+    },
+    "aggregate": {
+      "changed_paths": 0,
+      "only_left": 0,
+      "only_right": 0,
+      "tick_increase": 0,
+      "tick_saving": 0
+    },
+    "frozen": {
+      "changed_paths": 0,
+      "only_left": 0,
+      "only_right": 0,
+      "tick_increase": 0,
+      "tick_saving": 0
+    }
+  },
+  "fixed": {
+    "A": {
+      "calls": 2272,
+      "certainty_equivalent": 0.2069631081,
+      "completed": 849,
+      "completion_rate": 0.3736795775,
+      "max_ticks": 1,
+      "mean_net": 0.3111795775,
+      "mean_ticks": 1.0,
+      "steps": {
+        "A": {
+          "entered": 2272,
+          "failed": 1423,
+          "success": 849
+        },
+        "B": {
+          "entered": 0,
+          "failed": 0,
+          "success": 0
+        },
+        "C": {
+          "entered": 0,
+          "failed": 0,
+          "success": 0
+        },
+        "D": {
+          "entered": 0,
+          "failed": 0,
+          "success": 0
+        }
+      },
+      "tasks": 2272,
+      "ticks": 2272
+    },
+    "AB": {
+      "calls": 3695,
+      "certainty_equivalent": 0.4254467947,
+      "completed": 1589,
+      "completion_rate": 0.6993838028,
+      "max_ticks": 3,
+      "mean_net": 0.55859375,
+      "mean_ticks": 2.2526408451,
+      "steps": {
+        "A": {
+          "entered": 2272,
+          "failed": 1423,
+          "success": 849
+        },
+        "B": {
+          "entered": 1423,
+          "failed": 683,
+          "success": 740
+        },
+        "C": {
+          "entered": 0,
+          "failed": 0,
+          "success": 0
+        },
+        "D": {
+          "entered": 0,
+          "failed": 0,
+          "success": 0
+        }
+      },
+      "tasks": 2272,
+      "ticks": 5118
+    },
+    "ABC": {
+      "calls": 4378,
+      "certainty_equivalent": 0.4090224944,
+      "completed": 1747,
+      "completion_rate": 0.7689260563,
+      "max_ticks": 6,
+      "mean_net": 0.5717704665,
+      "mean_ticks": 3.1544894366,
+      "steps": {
+        "A": {
+          "entered": 2272,
+          "failed": 1423,
+          "success": 849
+        },
+        "B": {
+          "entered": 1423,
+          "failed": 683,
+          "success": 740
+        },
+        "C": {
+          "entered": 683,
+          "failed": 525,
+          "success": 158
+        },
+        "D": {
+          "entered": 0,
+          "failed": 0,
+          "success": 0
+        }
+      },
+      "tasks": 2272,
+      "ticks": 7167
+    },
+    "ABCD": {
+      "calls": 4903,
+      "certainty_equivalent": 0.2804712892,
+      "completed": 1852,
+      "completion_rate": 0.8151408451,
+      "max_ticks": 12,
+      "mean_net": 0.5313325264,
+      "mean_ticks": 4.5409330986,
+      "steps": {
+        "A": {
+          "entered": 2272,
+          "failed": 1423,
+          "success": 849
+        },
+        "B": {
+          "entered": 1423,
+          "failed": 683,
+          "success": 740
+        },
+        "C": {
+          "entered": 683,
+          "failed": 525,
+          "success": 158
+        },
+        "D": {
+          "entered": 525,
+          "failed": 420,
+          "success": 105
+        }
+      },
+      "tasks": 2272,
+      "ticks": 10317
+    }
+  },
+  "full": {
+    "calls": 4903,
+    "certainty_equivalent": 0.2804712892,
+    "chain": "014beea1c265b15fe2b9708523e12a51016425c1ffa5c7aae9d5c925dfce6a04",
+    "completed": 1852,
+    "completion_rate": 0.8151408451,
+    "final": "60a951530668506c4cfea44d686418bbc4fb24d470e7736bb302d7919ae65fd6",
+    "initial": "60a951530668506c4cfea44d686418bbc4fb24d470e7736bb302d7919ae65fd6",
+    "max_ticks": 12,
+    "mean_net": 0.5313325264,
+    "mean_ticks": 4.5409330986,
+    "native": {
+      "role_calls": 4903
+    },
+    "steps": {
+      "A": {
+        "entered": 2272,
+        "failed": 1423,
+        "success": 849
+      },
+      "B": {
+        "entered": 1423,
+        "failed": 683,
+        "success": 740
+      },
+      "C": {
+        "entered": 683,
+        "failed": 525,
+        "success": 158
+      },
+      "D": {
+        "entered": 525,
+        "failed": 420,
+        "success": 105
+      }
+    },
+    "tasks": 2272,
+    "ticks": 10317
+  },
+  "including_history": {
+    "A": {
+      "calls": 3080,
+      "certainty_equivalent": 0.2010868766,
+      "completed": 1129,
+      "completion_rate": 0.3665584416,
+      "max_ticks": 1,
+      "mean_net": 0.3040584416,
+      "mean_ticks": 1.0,
+      "steps": {
+        "A": {
+          "entered": 3080,
+          "failed": 1951,
+          "success": 1129
+        },
+        "B": {
+          "entered": 0,
+          "failed": 0,
+          "success": 0
+        },
+        "C": {
+          "entered": 0,
+          "failed": 0,
+          "success": 0
+        },
+        "D": {
+          "entered": 0,
+          "failed": 0,
+          "success": 0
+        }
+      },
+      "tasks": 3080,
+      "ticks": 3080
+    },
+    "AB": {
+      "calls": 5031,
+      "certainty_equivalent": 0.4263556557,
+      "completed": 2158,
+      "completion_rate": 0.7006493506,
+      "max_ticks": 3,
+      "mean_net": 0.5589691558,
+      "mean_ticks": 2.2668831169,
+      "steps": {
+        "A": {
+          "entered": 3080,
+          "failed": 1951,
+          "success": 1129
+        },
+        "B": {
+          "entered": 1951,
+          "failed": 922,
+          "success": 1029
+        },
+        "C": {
+          "entered": 0,
+          "failed": 0,
+          "success": 0
+        },
+        "D": {
+          "entered": 0,
+          "failed": 0,
+          "success": 0
+        }
+      },
+      "tasks": 3080,
+      "ticks": 6982
+    },
+    "ABC": {
+      "calls": 5953,
+      "certainty_equivalent": 0.407159703,
+      "completed": 2365,
+      "completion_rate": 0.7678571429,
+      "max_ticks": 6,
+      "mean_net": 0.5700487013,
+      "mean_ticks": 3.1649350649,
+      "steps": {
+        "A": {
+          "entered": 3080,
+          "failed": 1951,
+          "success": 1129
+        },
+        "B": {
+          "entered": 1951,
+          "failed": 922,
+          "success": 1029
+        },
+        "C": {
+          "entered": 922,
+          "failed": 715,
+          "success": 207
+        },
+        "D": {
+          "entered": 0,
+          "failed": 0,
+          "success": 0
+        }
+      },
+      "tasks": 3080,
+      "ticks": 9748
+    },
+    "ABCD": {
+      "calls": 6668,
+      "certainty_equivalent": 0.2702738037,
+      "completed": 2494,
+      "completion_rate": 0.8097402597,
+      "max_ticks": 12,
+      "mean_net": 0.5248782468,
+      "mean_ticks": 4.5577922078,
+      "steps": {
+        "A": {
+          "entered": 3080,
+          "failed": 1951,
+          "success": 1129
+        },
+        "B": {
+          "entered": 1951,
+          "failed": 922,
+          "success": 1029
+        },
+        "C": {
+          "entered": 922,
+          "failed": 715,
+          "success": 207
+        },
+        "D": {
+          "entered": 715,
+          "failed": 586,
+          "success": 129
+        }
+      },
+      "tasks": 3080,
+      "ticks": 14038
+    },
+    "aggregate": {
+      "calls": 5460,
+      "certainty_equivalent": 0.3740159805,
+      "completed": 2231,
+      "completion_rate": 0.7243506494,
+      "max_ticks": 12,
+      "mean_net": 0.5449878247,
+      "mean_ticks": 2.8698051948,
+      "steps": {
+        "A": {
+          "entered": 3080,
+          "failed": 1951,
+          "success": 1129
+        },
+        "B": {
+          "entered": 1951,
+          "failed": 922,
+          "success": 1029
+        },
+        "C": {
+          "entered": 239,
+          "failed": 190,
+          "success": 49
+        },
+        "D": {
+          "entered": 190,
+          "failed": 166,
+          "success": 24
+        }
+      },
+      "tasks": 3080,
+      "ticks": 8839
+    },
+    "dynamic": {
+      "calls": 5460,
+      "certainty_equivalent": 0.3740159805,
+      "completed": 2231,
+      "completion_rate": 0.7243506494,
+      "max_ticks": 12,
+      "mean_net": 0.5449878247,
+      "mean_ticks": 2.8698051948,
+      "steps": {
+        "A": {
+          "entered": 3080,
+          "failed": 1951,
+          "success": 1129
+        },
+        "B": {
+          "entered": 1951,
+          "failed": 922,
+          "success": 1029
+        },
+        "C": {
+          "entered": 239,
+          "failed": 190,
+          "success": 49
+        },
+        "D": {
+          "entered": 190,
+          "failed": 166,
+          "success": 24
+        }
+      },
+      "tasks": 3080,
+      "ticks": 8839
+    },
+    "frozen": {
+      "calls": 5460,
+      "certainty_equivalent": 0.3740159805,
+      "completed": 2231,
+      "completion_rate": 0.7243506494,
+      "max_ticks": 12,
+      "mean_net": 0.5449878247,
+      "mean_ticks": 2.8698051948,
+      "steps": {
+        "A": {
+          "entered": 3080,
+          "failed": 1951,
+          "success": 1129
+        },
+        "B": {
+          "entered": 1951,
+          "failed": 922,
+          "success": 1029
+        },
+        "C": {
+          "entered": 239,
+          "failed": 190,
+          "success": 49
+        },
+        "D": {
+          "entered": 190,
+          "failed": 166,
+          "success": 24
+        }
+      },
+      "tasks": 3080,
+      "ticks": 8839
+    }
+  },
+  "physical": {
+    "0.1B": {
+      "grid_verified_words": 1915760,
+      "physical_reads": 6220
+    },
+    "0.5B": {
+      "grid_verified_words": 283976,
+      "physical_reads": 922
+    },
+    "1B": {
+      "grid_verified_words": 2839452,
+      "physical_reads": 9219
+    }
+  },
+  "previous": "a7821019ad45670c4ca15dbe144c3de998c6da7b539181446fa575e6592c4447",
+  "source": {
+    "assembly": {
+      "artifact_sha256": "84265091af93f84a3111014fc9818bba4524000992b02062480d0148eb30f0c3",
+      "core_sha256": "44e4549492b0c60c45101d7db3e5a6e8b36af098207a6447c624c43c1a9a9a38",
+      "implementation_sha256": "d9893c53210a4530a9610828b8793ce8aa29638a6f9d29c4e0ff4fd2c07e8437",
+      "machine_text_bytes": 5037,
+      "source_sha256": "3a6154c3040e3279c67e316abb3a32d4aa83a28b9a64d1f6c0eef5f5aa83248d",
+      "target": "x86_64-unknown-linux-gnu",
+      "weights_sha256": "3c9639efa33ff9fe5b5cec66eb412ad597b7f02f06197e7284d3f4e7e6b9be89"
+    },
+    "data": {
+      "categories.json": "cdd2a5c77a4079a455f8fb7e751d1ecee0e2a5a4",
+      "test.csv": "799687a8367359432985b8b13d85a2baf73f92dd"
+    },
+    "protocol": "e426fa25eed742622b296f785712ecb089275176dae39c5577caf42213b2a457",
+    "role_and_counts": {
+      "coefficients_bytes": 1088,
+      "coefficients_sha256": "3c9639efa33ff9fe5b5cec66eb412ad597b7f02f06197e7284d3f4e7e6b9be89",
+      "conditional_retry": {
+        "artifact_sha256": "4461794d14796ace7074097f0e7dbe85cfca8462ae08a0eb39db2fa56c4f6e8c",
+        "core_sha256": "56b4db98ed0ac4c9380813468c460af40ac94149005f4ad9c38b8e6e20693dd9",
+        "exports": [
+          "conditional_retry"
+        ],
+        "implementation_sha256": "d9893c53210a4530a9610828b8793ce8aa29638a6f9d29c4e0ff4fd2c07e8437",
+        "machine_text_bytes": 8105,
+        "source_sha256": "19472be9eda00190f6f5d185da041e5134bfdf3784ee96e66d6a08c3d2ed93ca",
+        "target": "x86_64-unknown-linux-gnu"
+      },
+      "json_sha256": "794af08e9d15aa96e668662bb224525d4f2d054c762e847fc0d7b46076ffa35d",
+      "ordered_counts": {
+        "artifact_sha256": "3d76bede3d4387c653137a7b48882e996b89387d8225453d64dfa6ee4c65cb94",
+        "core_sha256": "982805a94084a1f7a29426ad096289e55285daa0a7e73fdf3ef54b9f72194517",
+        "exports": [
+          "ordered_counts"
+        ],
+        "implementation_sha256": "d9893c53210a4530a9610828b8793ce8aa29638a6f9d29c4e0ff4fd2c07e8437",
+        "machine_text_bytes": 7924,
+        "source_sha256": "0f25366e3bb474df2e206700b9bec8cbed1e6867b1a0b8b4327340fbb40f0587",
+        "target": "x86_64-unknown-linux-gnu"
+      },
+      "role_vectors": {
+        "artifact_sha256": "ebfc97f0bb93f36c5e8438bb414c88c031463187a9bcf69ea1753f85a8ff9903",
+        "core_sha256": "3847cc999b6114d9c8ed2e996cae6dba0931c741221259ac4e1b750ca19d353e",
+        "exports": [
+          "role_vectors"
+        ],
+        "implementation_sha256": "d9893c53210a4530a9610828b8793ce8aa29638a6f9d29c4e0ff4fd2c07e8437",
+        "machine_text_bytes": 12495,
+        "source_sha256": "4419d04633a49d5e451e145c8e4b051af04dc29ecb11dfaf34e25ac51e49f162",
+        "target": "x86_64-unknown-linux-gnu"
+      }
+    },
+    "sources": {
+      "research/hcsn_intent_check_20261228/field_check.py": "50999aec22ad086723275895ae0031b59f6fa39b8a22f68c2be499caf32afb9f",
+      "research/hcsn_retrycases_20261229/ledger.py": "faefbe9ed828e50e9acd33aeb186d7188e5fd4808304bc6153da055cca45db4b",
+      "research/hcsn_retrycases_20261229/workers.py": "a1c56a76c61a0dbfa2e4d70f5a16aab954b5686b0c145790e7e5dcc55de63a9b",
+      "research/hcsn_rolehia_20261229/conditional_retry.hepta": "19472be9eda00190f6f5d185da041e5134bfdf3784ee96e66d6a08c3d2ed93ca",
+      "research/hcsn_rolehia_20261229/native.py": "25f5e7cdf6f51635ccfb0a3c4d7a2f2af6549fa0739273117405947d915fac07",
+      "research/hcsn_rolehia_20261229/ordered_counts.hepta": "0f25366e3bb474df2e206700b9bec8cbed1e6867b1a0b8b4327340fbb40f0587",
+      "research/hcsn_rolehia_20261229/role_vectors.hepta": "4419d04633a49d5e451e145c8e4b051af04dc29ecb11dfaf34e25ac51e49f162"
+    },
+    "split": {
+      "assignment_sha256": "671875ff92d10d399e53f70df5b66c9ceaf77d33d999f1867a077402118c3655",
+      "evaluation": 2272,
+      "evaluation_masks": 1299,
+      "history": 808,
+      "history_masks": 441,
+      "mask_overlap": 0,
+      "normalized_text_overlap": 0
+    },
+    "weights": {
+      "0.1B/drive.f32": "15d784c8193690ca2aa0dd1e3bbb2e22e65fcc8457257983065e00c6c070aa66",
+      "0.1B/time.f32": "6937925532a5ee2591b170adbc19f445c2c2aa5933e54f136594e6330a3e756e",
+      "0.5B/drive.f32": "805c6f9c3d20b3a7314cd3b7498d3897f8207a1dc542397e8940e88253a7018a",
+      "0.5B/time.f32": "374576b5a4f36558aac90f00ab885710e1e85c37dd006895a989af9cc6278156",
+      "1B/drive.f32": "9212a4b5a11e3efc682d934d286c0e635de18901952e7efa49b0fa68fa7dd52a",
+      "1B/time.f32": "597bf6f98d851d3f4cbee49bed7e296db74ce0a1c37fad6555908faf83cae122",
+      "installed.json": "39bb90c22f492cebbeb1739e70aad29f3c3566f96fd6e8f7e035d5f4987ff33c",
+      "program.tsv": "d7ec1d30b0ccc9e0c0bc6831a46d0abffe087917b3e481e199d606fac13a8a50",
+      "vocabulary.tsv": "3699ca30b7abc5e946ba5e916f0223b4f17688c4c6bb5d1767a1b8f88e066c17"
+    }
+  },
+  "tests": {
+    "invalid": 88,
+    "legal": 3072,
+    "rolled_back": 4
+  },
+  "weights": {
+    "final": {
+      "B_multi_clear": [
+        1034,
+        567,
+        467,
+        0,
+        6287976692,
+        6287977726
+      ],
+      "B_multi_uncertain": [
+        791,
+        434,
+        357,
+        0,
+        4814443774,
+        4814444565
+      ],
+      "B_sparse_clear": [
+        72,
+        16,
+        56,
+        0,
+        43891216,
+        43891288
+      ],
+      "B_sparse_uncertain": [
+        54,
+        12,
+        42,
+        0,
+        32918412,
+        32918466
+      ],
+      "C_multi_clear": [
+        563,
+        32,
+        94,
+        437,
+        -2017891909,
+        5313752046
+      ],
+      "C_multi_uncertain": [
+        261,
+        17,
+        62,
+        182,
+        -899144515,
+        2154309058
+      ],
+      "C_sparse_clear": [
+        5,
+        0,
+        1,
+        4,
+        -22688835,
+        44420034
+      ],
+      "C_sparse_uncertain": [
+        93,
+        0,
+        33,
+        60,
+        -422012331,
+        584620722
+      ],
+      "D_multi_clear": [
+        104,
+        17,
+        87,
+        0,
+        -577956856,
+        -577956752
+      ],
+      "D_multi_uncertain": [
+        52,
+        6,
+        46,
+        0,
+        -330921468,
+        -330921416
+      ],
+      "D_sparse_clear": [
+        19,
+        1,
+        18,
+        0,
+        -140917217,
+        -140917198
+      ],
+      "D_sparse_uncertain": [
+        15,
+        0,
+        15,
+        0,
+        -124495605,
+        -124495590
+      ]
+    },
+    "initial": {
+      "B_multi_clear": [
+        262,
+        155,
+        107,
+        0,
+        1783376940,
+        1783377202
+      ],
+      "B_multi_uncertain": [
+        217,
+        119,
+        98,
+        0,
+        1319737314,
+        1319737531
+      ],
+      "B_sparse_clear": [
+        30,
+        10,
+        20,
+        0,
+        74212060,
+        74212090
+      ],
+      "B_sparse_uncertain": [
+        19,
+        5,
+        14,
+        0,
+        24631350,
+        24631369
+      ],
+      "C_multi_clear": [
+        126,
+        32,
+        94,
+        0,
+        -34887730,
+        -34887604
+      ],
+      "C_multi_uncertain": [
+        79,
+        17,
+        62,
+        0,
+        -73270921,
+        -73270842
+      ],
+      "C_sparse_clear": [
+        1,
+        0,
+        1,
+        0,
+        -4537767,
+        -4537766
+      ],
+      "C_sparse_uncertain": [
+        33,
+        0,
+        33,
+        0,
+        -149746311,
+        -149746278
+      ],
+      "D_multi_clear": [
+        104,
+        17,
+        87,
+        0,
+        -577956856,
+        -577956752
+      ],
+      "D_multi_uncertain": [
+        52,
+        6,
+        46,
+        0,
+        -330921468,
+        -330921416
+      ],
+      "D_sparse_clear": [
+        19,
+        1,
+        18,
+        0,
+        -140917217,
+        -140917198
+      ],
+      "D_sparse_uncertain": [
+        15,
+        0,
+        15,
+        0,
+        -124495605,
+        -124495590
+      ]
+    }
+  }
+}
