@@ -1,0 +1,147 @@
+{
+  "hia": "d9893c53210a4530a9610828b8793ce8aa29638a6f9d29c4e0ff4fd2c07e8437",
+  "kernel": "495f5b8a1a0ca59342681ff4ae5becdc08d218dffdda6cd5cd5355f051c4cefa",
+  "labels_read": false,
+  "models": {
+    "0.1B": {
+      "admitted": 54,
+      "changed_frames": 100,
+      "differences": {
+        "blind": {
+          "decisions": 0,
+          "projections": 54,
+          "signals": 103,
+          "states": 54,
+          "words": 824
+        },
+        "prefix": {
+          "decisions": 0,
+          "projections": 54,
+          "signals": 103,
+          "states": 54,
+          "words": 824
+        },
+        "reset": {
+          "decisions": 7,
+          "projections": 54,
+          "signals": 540,
+          "states": 54,
+          "words": 4752
+        },
+        "rollback": {
+          "decisions": 0,
+          "projections": 54,
+          "signals": 104,
+          "states": 54,
+          "words": 832
+        }
+      },
+      "digest": "75c08cf60a636999872722cc11b75dee38ee8c165862aa1dd22f09155e7524fc",
+      "distance_calls": 90720,
+      "evaluated": 360,
+      "hia_cell_events": 5940,
+      "margin_calls": 2268
+    },
+    "0.5B": {
+      "admitted": 54,
+      "changed_frames": 101,
+      "differences": {
+        "blind": {
+          "decisions": 0,
+          "projections": 54,
+          "signals": 103,
+          "states": 54,
+          "words": 824
+        },
+        "prefix": {
+          "decisions": 0,
+          "projections": 54,
+          "signals": 103,
+          "states": 54,
+          "words": 824
+        },
+        "reset": {
+          "decisions": 7,
+          "projections": 54,
+          "signals": 540,
+          "states": 54,
+          "words": 4752
+        },
+        "rollback": {
+          "decisions": 0,
+          "projections": 54,
+          "signals": 104,
+          "states": 54,
+          "words": 832
+        }
+      },
+      "digest": "471e7b0ba9034feb73655b732658ef393d2c5fd19d34a1c9e79f180492864d3a",
+      "distance_calls": 90720,
+      "evaluated": 360,
+      "hia_cell_events": 5940,
+      "margin_calls": 2268
+    },
+    "1B": {
+      "admitted": 54,
+      "changed_frames": 100,
+      "differences": {
+        "blind": {
+          "decisions": 0,
+          "projections": 54,
+          "signals": 103,
+          "states": 54,
+          "words": 824
+        },
+        "prefix": {
+          "decisions": 0,
+          "projections": 54,
+          "signals": 103,
+          "states": 54,
+          "words": 824
+        },
+        "reset": {
+          "decisions": 7,
+          "projections": 54,
+          "signals": 540,
+          "states": 54,
+          "words": 4752
+        },
+        "rollback": {
+          "decisions": 0,
+          "projections": 54,
+          "signals": 104,
+          "states": 54,
+          "words": 832
+        }
+      },
+      "digest": "3d6ac863f8d327b7199a0b5a72b115bf9c1e4b7a5c78c06c79c1e0177862f57b",
+      "distance_calls": 90720,
+      "evaluated": 360,
+      "hia_cell_events": 5940,
+      "margin_calls": 2268
+    }
+  },
+  "rule": "all 3-frame prefixes with >=1 unequal Q24 drive, in original order",
+  "source": {
+    "0.1B": {
+      "child": "4ecff14c8b540a615221569536657846fcef5508fc23c139e4f77ca83c861e8f",
+      "inputs": "1c22b68fafb54c73b3cc0fdf601a87c3edacaab01f77558695f1429880d0827a",
+      "model": "a0f6aebc5584e6dfc89e4c23de3c7af024dab4515ffc78bb85eddfbd41129eca",
+      "parent": "0bbc87d9ed369147445386ce2b76f5ad277ee71634cb73467d71d8c223614635"
+    },
+    "0.5B": {
+      "child": "029a821e9e9ecdd12e7d6db49921ebd7bb4aa2fc73d38487ba48857199d47484",
+      "inputs": "85ecd856381a4bb399895ecc098e7938f070325c49a1616c04ad0708535923c8",
+      "model": "e37d5c0381f4dcdf7fdad3d2a3ca958b1ee7f4b7f0136094ddd8dc01278b54a4",
+      "parent": "85e5b405bce09198a190e7401e70680d21a4a294b3d0ce3d62ded46911c12612"
+    },
+    "1B": {
+      "child": "3707a380a3740bebed9c36c8143c360d20e69769eec386f9b52cb3d262305d0d",
+      "inputs": "0d3cad835fac4f2bc777fd1c4e71fa9f03dadb36fdb1d14e65f0cf95de244bd2",
+      "model": "460582ee4c9795bc4a8103e26544b4bccd129b5087468dcbe14134ce5dfe5878",
+      "parent": "d52190016944e5b0dc1b4be46e840cf1af71fdf842bbadd82fc687b324955d23"
+    }
+  },
+  "use_future_to_select": false,
+  "weights": "e8b0ec7d58234d3fc4f39441b7b53b701f6cbbfdeffac2009507ed7cae0cfc0c"
+}
