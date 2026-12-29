@@ -1,0 +1,1740 @@
+{
+  "locales": [
+    "es",
+    "fr",
+    "ja",
+    "ko",
+    "pt-br",
+    "ru",
+    "zh-cn"
+  ],
+  "corpora": [
+    {
+      "repo": "kubernetes/website",
+      "ref": "71fe631b67cfac9e7ee9bf9ba779a79c585faa38",
+      "topics": [
+        "architecture/nodes",
+        "overview/components",
+        "overview/working-with-objects/namespaces",
+        "architecture/controller"
+      ],
+      "template": "content/$/docs/concepts/@.md"
+    },
+    {
+      "repo": "mdn/translated-content",
+      "ref": "65a7a74d9af4fd389a600f729de576ee5e5edd34",
+      "topics": [
+        "grammar_and_types",
+        "control_flow_and_error_handling",
+        "loops_and_iteration",
+        "functions"
+      ],
+      "template": "files/$/web/javascript/guide/@/index.md"
+    }
+  ],
+  "skip": 512,
+  "minimum": 3592,
+  "windows": 8,
+  "length": 385,
+  "grouping": [
+    "locale",
+    "topic",
+    "repo"
+  ],
+  "starts": "For j=0..7 take 512+floor((bytes-512)*(2*j+1)/16)-192, use the following 385 unmodified bytes.",
+  "scope": "Use raw bytes from public technical pages. Locale denotes repository path, not automatic language classification. Page bodies must not be republished.",
+  "data_use": "Technical documentation searches informed topic choice. No model scores computed. Selection used paths, existence and lengths. Raw page and window hashes were computed without inspecting the selected page bodies.",
+  "role_core": {
+    "commit": "1fe3c72ad3e3051201f480a0a2bd8c80716d8ef0",
+    "path": "tools/hcsn/byte_role_20261229/core.mjs",
+    "sha256": "3cd149dc9a28df4b7632d54fe8b374365bada05df5094d37f50784038d03b543"
+  },
+  "docs": [
+    {
+      "repo": "kubernetes/website",
+      "ref": "71fe631b67cfac9e7ee9bf9ba779a79c585faa38",
+      "locale": "es",
+      "topic": "architecture/nodes",
+      "path": "content/es/docs/concepts/architecture/nodes.md",
+      "blob": "ccb3e582905a98f220285fb90b2be64201409dac",
+      "bytes": 17291,
+      "sha256": "be5a74e8583d5b0252c7df846d68bbb83561f10e5f27a678af68acd371e59416",
+      "starts": [
+        1368,
+        3466,
+        5563,
+        7660,
+        9758,
+        11855,
+        13952,
+        16050
+      ],
+      "span_sha256": [
+        "700c348058d3eeb496ced413f9acdb8c5290aeca1207117c5ace4f4bec359d3c",
+        "236209bc82d6aae68b45c5e0e0ddd2c629a7e364a668d3c77d3593e7ad11ae75",
+        "729be8f92efe573ee065b73b53cd3f5ec92f26b1ac527ab8cb47916376ee4a51",
+        "896482f5cf5b494b7d8d0fc0915cc7138cc1ca552762b65751b405a8ecd5982e",
+        "a87244922b8a5fbc2e8a67a50b267067376e6ed455d12036dc2967018c34f9ff",
+        "deacca0168ce7c526a2375b14444b014d98c8e379d99009953d3bb7bb6a0a962",
+        "120aa5cc31ca428379da4bf5134f50d24a1853d56c878f2d8ad7d35d5eb99f07",
+        "491ce873c624ed01b5f7d3cfa72e121f3da4ac428bc2dc8ef625341697271b5b"
+      ]
+    },
+    {
+      "repo": "kubernetes/website",
+      "ref": "71fe631b67cfac9e7ee9bf9ba779a79c585faa38",
+      "locale": "fr",
+      "topic": "architecture/nodes",
+      "path": "content/fr/docs/concepts/architecture/nodes.md",
+      "blob": "ca9001e12ee1ee2685ff40f8acf7d212b3616ece",
+      "bytes": 20393,
+      "sha256": "392981805530e6d21854d1d3f2722fb0bcc04e55d1e9955f18ea6ba321151711",
+      "starts": [
+        1562,
+        4047,
+        6532,
+        9017,
+        11503,
+        13988,
+        16473,
+        18958
+      ],
+      "span_sha256": [
+        "2b55d576b2f3c98af6520f4faf497efb6294031f599358f453f44cce789a5fd0",
+        "96fbfe6651ff8df20225dfba1110e52c27c80a343c5715a1d9c3ba653b90f4b4",
+        "ee616b1e10dd82f45e816df2916abd0f9487ac8b75b47848a65c5196f89c6bb9",
+        "a616a9ab40e7c0c67a6103eb6f69333ae3ea19319d6c093c31ae3dfc2d1bfd1b",
+        "bdeb04eda8ae64214a2bc767bbcc3241f0a12dd6253e3671d0603f41f7e33a64",
+        "8ab263539d735ebc1cfa6dfcbfae478100abee21339c0c73171c593e80e00611",
+        "2ad43c48ffb574890c05fcc1a1369d5b5cb92a4373ebbacad3a4f622ef31f04e",
+        "8a345b4810328cb3198ecbcd04c688d8609ffe3a93cc0836adf46b9fbf241cd2"
+      ]
+    },
+    {
+      "repo": "kubernetes/website",
+      "ref": "71fe631b67cfac9e7ee9bf9ba779a79c585faa38",
+      "locale": "ja",
+      "topic": "architecture/nodes",
+      "path": "content/ja/docs/concepts/architecture/nodes.md",
+      "blob": "e7c8898df210ed15945e5ce7be4e83a891c2ec36",
+      "bytes": 31896,
+      "sha256": "b5e0ada33b73e027ba4efe236b98c14f6c47d422cc4db19ac6e0fc38300322f0",
+      "starts": [
+        2281,
+        6204,
+        10127,
+        14050,
+        17973,
+        21896,
+        25819,
+        29742
+      ],
+      "span_sha256": [
+        "a9f5bdd0dbb0926027ff4896c65017d6e924b4c52d4e4061c6e72db263374871",
+        "75a1d0601f5711cba6ea02f49ced4124faf8ecd86de7e94db9e3a2f772039ffa",
+        "a391a8dea5e11df855ef1a991fc5a8be5f5ca87dd741adf607f716199a663ffd",
+        "c8f255b067a2d9cb5048cd200d16a0bcf9b9e94005c9ba3f82b18989e18a0dd6",
+        "d5f1c5f4270a67366fa0b5e64407969c4c8eaee98e70e395bda654c116a7f7a7",
+        "caf7b5a7e81a5b03808985ef14499ca6df5380f865b2a30bcb561acd80945d79",
+        "eae65bc8f6bd44297b9d80e5ef4e061d1aa46a7d51f97d0bb16100c46a57522e",
+        "9762a2dd6b5a8ce387d635eec4e95fcc7c6044d8fcb42537d337b6a2b7cb5b38"
+      ]
+    },
+    {
+      "repo": "kubernetes/website",
+      "ref": "71fe631b67cfac9e7ee9bf9ba779a79c585faa38",
+      "locale": "ko",
+      "topic": "architecture/nodes",
+      "path": "content/ko/docs/concepts/architecture/nodes.md",
+      "blob": "11f428854f67e344a34c25d542dcb2b6c26a79e5",
+      "bytes": 17008,
+      "sha256": "8d9cf77de85bfcf36188cde896a78966144357f38cdc157d1dcf0addcf7264a4",
+      "starts": [
+        1351,
+        3413,
+        5475,
+        7537,
+        9599,
+        11661,
+        13723,
+        15785
+      ],
+      "span_sha256": [
+        "b16334cbad6236ec899930b1ca3c6ce7578a9db7ee04fa4913cd9807e695212e",
+        "2471d41b4797e6fb956d3a575de032fb3ffddf242e53597800fb35a0cc67e236",
+        "742b7700c79b218dffa3a0027d4cc293f632b153154495ef42d9c776f8ce50c9",
+        "305144d979b81ab8bce0efec88b3e67d9d96a050d00409e1d86c7fafa4dafc7d",
+        "508c2274ae49a0ea9520620a5595f68b95aa1d4fa54bf022f43ae03bd6b1b0d7",
+        "3ae09a070bb5deb71016a6b619fb975538af231a2c7e5223195f0ffe661a5b20",
+        "894ea9c4c9d7448cc0fd7fd0a0e8e5844fe42aa2a8e13138818b63fd6cad85f9",
+        "da4a8080dd8b0b573370aa6eee88a1a5b6cf753e8ebad2db50da9872700dd095"
+      ]
+    },
+    {
+      "repo": "kubernetes/website",
+      "ref": "71fe631b67cfac9e7ee9bf9ba779a79c585faa38",
+      "locale": "pt-br",
+      "topic": "architecture/nodes",
+      "path": "content/pt-br/docs/concepts/architecture/nodes.md",
+      "blob": "74adf1217c1966d7aa8ec5cdcd27e2939a3d940f",
+      "bytes": 30040,
+      "sha256": "591f2a05c254243081c4c7d534fe3642f5999792df31f4dba93f7414dea3fe0c",
+      "starts": [
+        2165,
+        5856,
+        9547,
+        13238,
+        16929,
+        20620,
+        24311,
+        28002
+      ],
+      "span_sha256": [
+        "4f517318be821bb9732375de3bcc0252d22a0e346e59ad57668be43b04c50e9e",
+        "52dafec963bf58445188d450762d8da214b779455ef78c4e17ee7cbf7ab77e41",
+        "cdb57bf228de1f4c0ca9025811443bfc27eebcce7b33cd1a53bf55dbfb14ca62",
+        "495c69e4791c26dd75f62041127da92b5960e249b2ac07597b3142ef2bd24bc7",
+        "86342ccc49aca6b344be044043482371801db4b853e81acbd35ab76ee3e4fb7d",
+        "98f4a8eac6b5acb8fe31e2e283421e7c04662a187122b84a1d2f3d697bee90bc",
+        "a6e1ba8236e35f8cb868281279b05ea94e3b68a82c73453a1b9449b4fa54fe05",
+        "4999cb502b97bcdb34c77d8bbb2c43c4880d4e7a89e885a1283483d3b2a9011e"
+      ]
+    },
+    {
+      "repo": "kubernetes/website",
+      "ref": "71fe631b67cfac9e7ee9bf9ba779a79c585faa38",
+      "locale": "ru",
+      "topic": "architecture/nodes",
+      "path": "content/ru/docs/concepts/architecture/nodes.md",
+      "blob": "357daedb8f270facc812bfb77ff63cb05292728b",
+      "bytes": 27896,
+      "sha256": "ac1ecdff1505b6972ca0da2961fe236492ba85b818e7ce5d85d2f7a0daced3f5",
+      "starts": [
+        2031,
+        5454,
+        8877,
+        12300,
+        15723,
+        19146,
+        22569,
+        25992
+      ],
+      "span_sha256": [
+        "92ab8f46dc1f62bd17e1f847200d1cee0c0311720f55260cd15ccf2447b68e76",
+        "31883fc5cc3c4aa7f1142f3ee668a7419075c62dd29669ccd7a8c4e2d6124306",
+        "59252a2dbb01d92cf03d9d8796c7282a036582ca238e3a807e6fca492d586a1e",
+        "11238b5d6cddeca6bd70d0c57e9039c6a8a8aa4ff4807d2970aaf8e56d79ebec",
+        "7a25640acd51a80b624e352de08917e8a0720d86b74b62874797a016f2ea4948",
+        "631b74ef259965fe8d1d25260c21e7fb9796fe2fd180e5496e4cd2eac60cac9b",
+        "c00f40d7b1f792760b98b3610bf3ad5c01137a72ead98fcf7d3a169f71826b15",
+        "dc1907338c695570ed37f1ca567d1bd439ef39c92acbbf155f79695136aeab8c"
+      ]
+    },
+    {
+      "repo": "kubernetes/website",
+      "ref": "71fe631b67cfac9e7ee9bf9ba779a79c585faa38",
+      "locale": "zh-cn",
+      "topic": "architecture/nodes",
+      "path": "content/zh-cn/docs/concepts/architecture/nodes.md",
+      "blob": "60cf952eaed80c8f0c2308151c692104c726f2d4",
+      "bytes": 29285,
+      "sha256": "ad335456b54732fdaaae53b77d5f3b7bd04233fff4cc1548abda15827a26972f",
+      "starts": [
+        2118,
+        5714,
+        9311,
+        12908,
+        16504,
+        20101,
+        23698,
+        27294
+      ],
+      "span_sha256": [
+        "de48de3e1def97fa7bef0397b1e6fcd5fd351c9586c91dfe8c4b5c995e54e6f0",
+        "975bd397dc381a5264b6a68eb08e9e1ed5aa83ae7cb7c0522f8a34a12bc28716",
+        "9af2008d0671eb798e68c2cb5cb46c7d04772013cfde9ee0c65b96b26072a2fd",
+        "1c924be33c94fb283f99cf968466acfd715604d557e4586dbfc269705d28a159",
+        "aa4078928cfa45d77939caf1cdcb836dc45666b6dec85888467e75b1e8c99a88",
+        "aff8ab550cbd839031297863e06f5d1947600116042c053c6f46bcf49217f86d",
+        "f9f206915bb275586d9695651f9754700dc7de164599869e3f9e4091d52a26f6",
+        "788d5f9b1cd9c8a0dd153c23216c7f58ae4c659a583f143746e02ecb2fa7e462"
+      ]
+    },
+    {
+      "repo": "kubernetes/website",
+      "ref": "71fe631b67cfac9e7ee9bf9ba779a79c585faa38",
+      "locale": "es",
+      "topic": "overview/components",
+      "path": "content/es/docs/concepts/overview/components.md",
+      "blob": "64622eeb668ab8e4f03a84c23efc70c06b2e4e4a",
+      "bytes": 6200,
+      "sha256": "e0ec621533b97c6e30427bfc7e5bfefde232a06162cd18fef78814aac092b03d",
+      "starts": [
+        675,
+        1386,
+        2097,
+        2808,
+        3519,
+        4230,
+        4941,
+        5652
+      ],
+      "span_sha256": [
+        "f8bec702f3cb5d763c31e3d4dee07469f5b545c7021b8e63d083a1e72bb4abe9",
+        "6466233b329b3cda612c95621bd835bdbe0ed2cc40cbeb0e7056f8eb99f0bee1",
+        "c56755278b58db954c56811dba62f8a98d83b15c7a74a17f1d3e6eb79765a08b",
+        "d1323055d278561bc555ace62c5afd44259d933a8abcc227ad4218bec771987c",
+        "57829569c7aa8dbf990ef8126701e1ab5095c80cde0adc497478db74cbcc68b7",
+        "8f3b03d71c57d90672bee7fe243f64bb5cabd44251a42bad8c4380fb5cee5bbf",
+        "00d303124c8ec3ca23e00480a2b2751172bc47e3a501627ad299e406954eed1c",
+        "9d797f9d206174685df96ede989959f4faf59c844d6c7a13d1236c7e65608752"
+      ]
+    },
+    {
+      "repo": "kubernetes/website",
+      "ref": "71fe631b67cfac9e7ee9bf9ba779a79c585faa38",
+      "locale": "fr",
+      "topic": "overview/components",
+      "path": "content/fr/docs/concepts/overview/components.md",
+      "blob": "129b9ec97ae3d5cf8d1aa65c2ee6627953d038d9",
+      "bytes": 3798,
+      "sha256": "6d99b03265c88ea26af2535d509f133b82b56d3b0af9218131715d6297c15e54",
+      "starts": [
+        525,
+        936,
+        1346,
+        1757,
+        2168,
+        2579,
+        2989,
+        3400
+      ],
+      "span_sha256": [
+        "ec3447167cf5bb068ff0633d64a9bf8e758ea42e64878d2d7c6014e5aaaad7ac",
+        "c58e4366ef0bbaaff0d347731553f17603bea52b7a2163500b2dac86c466cd7e",
+        "27b392b73bdac7538647f397c063e21852c9db573ad4c8fb40b9871fc3042d4a",
+        "f8adc40f4ab0941c947b0f062634ef43a7613254278052d62451ebeccb70e701",
+        "7da6a3aaee2260becccc9bc82b51e065a1cd360019c4d7fc244e673da9c31065",
+        "ee78f42e1ad61c86ae85517c65bb1d3c52c482a3f3bb5cb8b2a5ff23193c4d21",
+        "2b7761e10a0b1d7b7b15e180770da9a456b282523c5ba9ca0d7a5eddc3980785",
+        "f04cf237e878ace181dfcefd744c78bfc01d51c05987e24e2257217926e7d6e8"
+      ]
+    },
+    {
+      "repo": "kubernetes/website",
+      "ref": "71fe631b67cfac9e7ee9bf9ba779a79c585faa38",
+      "locale": "ja",
+      "topic": "overview/components",
+      "path": "content/ja/docs/concepts/overview/components.md",
+      "blob": "073c97ca78a9c7c597e649946c1d1816b8b0ddd6",
+      "bytes": 4303,
+      "sha256": "1f3942327cf344b4aa0f49197d1df105b34bfe5102e2a62ebb2b01ec99caad92",
+      "starts": [
+        556,
+        1030,
+        1504,
+        1978,
+        2452,
+        2926,
+        3400,
+        3874
+      ],
+      "span_sha256": [
+        "ed60e71c1f413e2b9c59248d60667466eee283136925263d13a67a0eeded4213",
+        "9026aa1a1cc7a3294efd51218e70cbdfd4705a78825ec0946e9c2b6328d6466b",
+        "6689f63c234326c2069130acf17abff2c66b957376dbf037b81ae7cad5c0c2dc",
+        "a4028d64f52856741b272fef5b501757be599d97c76780a0bf348fdcbc06b07c",
+        "3e35f78fd3feb2e07c1e2a947025de15117344b3de4d4441a3013b37c902b989",
+        "be9f75ebd470638d282ab66dd4566534528d93edfd6d094f7518ea56b93666b6",
+        "cf8d19f34896f6b483c68ca47b340c82b69dccc009181a871aea8d2a9f5c22ef",
+        "520e550783112c28e716be7bf681d0197a28ffc5d84c54d40b4e629bb83f59eb"
+      ]
+    },
+    {
+      "repo": "kubernetes/website",
+      "ref": "71fe631b67cfac9e7ee9bf9ba779a79c585faa38",
+      "locale": "ko",
+      "topic": "overview/components",
+      "path": "content/ko/docs/concepts/overview/components.md",
+      "blob": "099c988128d3b56f822bb297eb304e3e22cdc66a",
+      "bytes": 3821,
+      "sha256": "a2e494a0853f102c99d1dde39227866e8560c1ccbff6f8f883b948cbb202a64d",
+      "starts": [
+        526,
+        940,
+        1354,
+        1767,
+        2181,
+        2594,
+        3008,
+        3422
+      ],
+      "span_sha256": [
+        "da1694b07fc762bdae10c4b22f90a5a6985ac33c1b7d3154fbfea1673cdff1b5",
+        "28ca47aebac52991048aa4e79e5c48fe4e75ed737abea011431b4dc5aae019c4",
+        "e14e5bd0139cf051160a9e04ab7611d745d605348045a38b6ce58e4aaf25bbcf",
+        "ebf5fcd24f92380dfe045d130d25ad268a0936ad354d14e76514240d9c15ea53",
+        "e267b12509ca46b4803632e331c76e85515948d411633e365b314ea80ff40c28",
+        "03ffcd8142c5e10b89e17b566f878b383a5b021e6d45894269b6c5ed06ec2cc5",
+        "8394e61b375c21486b6e4c49fc813916aa245f73aefb02a43acca15565c14c52",
+        "0483bd64ddee6bfa8fe13e54382b364e396d7067af36297c4530f9435b1d4bcc"
+      ]
+    },
+    {
+      "repo": "kubernetes/website",
+      "ref": "71fe631b67cfac9e7ee9bf9ba779a79c585faa38",
+      "locale": "pt-br",
+      "topic": "overview/components",
+      "path": "content/pt-br/docs/concepts/overview/components.md",
+      "blob": "a9fa687b07325880d556ab8478c984683d81a8ed",
+      "bytes": 6424,
+      "sha256": "f05fa8f306f0b7ebcc983b4b4813ffc92f8148bb95193b7b1e23ead46b19da56",
+      "starts": [
+        689,
+        1428,
+        2167,
+        2906,
+        3645,
+        4384,
+        5123,
+        5862
+      ],
+      "span_sha256": [
+        "701f5d67e51c642d984058b2b0b3174171a53c13821a475ad8bc709ec0014935",
+        "d601122b5b57164f2fe16ecd0e5f7ac208d6053eb33fb4a2187d00e5572aa2ba",
+        "f98bf125205bf41b8170ab3dff1fa686786060836d8e318223443e7b0d8416a1",
+        "59d5d0ced9a8cebbe44b74a3e50628fff9017f66583fa0b1305d770f032cf842",
+        "9b82861d84759a23546c4806094e926d9f927ebc5897c4dd7b2bbe5ea20ddfd3",
+        "7d8f32ff7ef0c2be2c3a69ef1854298f074cf71bc3da566af5c036ea25790bff",
+        "0ebd95d83dbabaf19ec4fa79ce4da43bfcfd89a5e3556a2f5d3a29aacd353cd9",
+        "fa08e626bd6a8a48a2ec117b121b226528e2083937e964cd420481f3a33622ac"
+      ]
+    },
+    {
+      "repo": "kubernetes/website",
+      "ref": "71fe631b67cfac9e7ee9bf9ba779a79c585faa38",
+      "locale": "ru",
+      "topic": "overview/components",
+      "path": "content/ru/docs/concepts/overview/components.md",
+      "blob": "bf6811541057ea1a03c8dabc659da62e6050a791",
+      "bytes": 5352,
+      "sha256": "5568ba600e2fb401434c0638abed3f6f248cb16a6ea29464ca5d7864714f3d11",
+      "starts": [
+        622,
+        1227,
+        1832,
+        2437,
+        3042,
+        3647,
+        4252,
+        4857
+      ],
+      "span_sha256": [
+        "6eef0c27d7b74d5daab54227f8484690bd4892e8170840bca3682ae2787a4da8",
+        "ff507f8c7e6ba150356ef7219681c986903fec0ae2fa3f484bd05207507ddb9c",
+        "cf0707ea2ef62dd32444ec9fb57240b4fbc0baca6e0a5d9726e9e01e25ef8e4b",
+        "f657ac48aa0a04b044e28e52bbd5d9eafde11051b5c44c85afe35f55550d6c2c",
+        "8631ad169ae3d344d4dc877d3064fa639d3b5c12aaa56d5fe46163ecfbd6bc01",
+        "cba0aed3930ea5afd1e7de7f529350bb50cf64084a3be3e05b48d71de26189c7",
+        "69f44fdc788814189d2e9371972b534ab37281374e8aa00ba2d74aa45ab7ddbb",
+        "92ecb7f1c29b43405a86e3668b15044183708f5fae94effa4319ba3ea3baf67e"
+      ]
+    },
+    {
+      "repo": "kubernetes/website",
+      "ref": "71fe631b67cfac9e7ee9bf9ba779a79c585faa38",
+      "locale": "zh-cn",
+      "topic": "overview/components",
+      "path": "content/zh-cn/docs/concepts/overview/components.md",
+      "blob": "517dc1e1708dae6d6190ab22e8702db581dee967",
+      "bytes": 6541,
+      "sha256": "5d5ee0e0ff18f61939059aa31603e0933d5e58c9fac321ed707a0eac99eb3c64",
+      "starts": [
+        696,
+        1450,
+        2204,
+        2957,
+        3711,
+        4464,
+        5218,
+        5972
+      ],
+      "span_sha256": [
+        "6df968a64bbf0c062f4d552e29ff16897a844877632fd6778d1122ad403fdad7",
+        "c64093c70cb7a31dec3e81071a5862483bd028fbb751340688ca5c35f11bb357",
+        "e8b5aebd487bb1994f423442e4321dbd968c1c6d0582833d30ebb850903756c5",
+        "55feb33310d1e7952825936b1fab6e869fbf6e21507e18358d209b3e1bddfcaf",
+        "fdd57f3cef87faa2a35189a3626d8434ce0a7df9e2deacfdf34dc74e2097d810",
+        "703032cc4f774d62e011720e0afcd032dc7e1d51a8e9191f34e1e75fad8b53ef",
+        "b9569e1754086684e969b79da8c23508dbdeb94a619dedc6d0086d069943a859",
+        "9af9a295a5a1d5457cacebbadd4e5bc0a00a411d81f40784f159333f36a76409"
+      ]
+    },
+    {
+      "repo": "kubernetes/website",
+      "ref": "71fe631b67cfac9e7ee9bf9ba779a79c585faa38",
+      "locale": "es",
+      "topic": "overview/working-with-objects/namespaces",
+      "path": "content/es/docs/concepts/overview/working-with-objects/namespaces.md",
+      "blob": "8cd9133f9a691027989087c8afc4b180870315de",
+      "bytes": 4675,
+      "sha256": "b1fe4c0800702082252ab4f1957f2d684e1326becf1aef3debb803d33a98ca68",
+      "starts": [
+        580,
+        1100,
+        1620,
+        2141,
+        2661,
+        3182,
+        3702,
+        4222
+      ],
+      "span_sha256": [
+        "d77a1649899948dc9727da6d73472864c5ccfbcb564623d699382204c5be8bcd",
+        "a7ba64724b4cdd66d7f09cb9698de54f0d3c472ae5f36cda159ffbf37d9028f0",
+        "c8c37fad3bd93ea6c5f86147951a8bbae1e123863e448731a9d845dec8e9107c",
+        "a3671206b9281ec05b7ce6e578c1f49ff181be120e7d7f0729b55868e903aa33",
+        "135a5efbbf7e2a5769f3ae63979b6a83adb9573418230909e716e14338e46383",
+        "eb8c40a0b61aaf0763630f5de509546cff9dfc5e2a11b8857e2d4379c027208b",
+        "01cec358608044191d7af950903d95dfe687cd11f37744b9a14cba699e1f46dc",
+        "c6a9f42e7fddd29ddc850db6ea91b4ad4dc119f411a9f87c28cda65b42605fb2"
+      ]
+    },
+    {
+      "repo": "kubernetes/website",
+      "ref": "71fe631b67cfac9e7ee9bf9ba779a79c585faa38",
+      "locale": "fr",
+      "topic": "overview/working-with-objects/namespaces",
+      "path": "content/fr/docs/concepts/overview/working-with-objects/namespaces.md",
+      "blob": "20c5b8bcc7e0768bacd1907abcfef6d1d39c0b72",
+      "bytes": 7389,
+      "sha256": "ceaa5b70568eec6df44991a7645dfc36c2953425e5a8e38ff99890c7a6e2b924",
+      "starts": [
+        749,
+        1609,
+        2469,
+        3328,
+        4188,
+        5047,
+        5907,
+        6767
+      ],
+      "span_sha256": [
+        "04f458ab4937b68fc76e999d427c3d88d55e37be0fa515a516401ece2628ffe8",
+        "61e98006bb9a914a1845f558df1e10906fc2432f80f4a006a076a652aec0ce0e",
+        "0c49fcc3620a8d494635bea7d08996aee9f5dfd004a046434c324a088283b167",
+        "aece66ac4174339474ced9479ae5a381e0afc6aaef47be440265dfc0d869f98f",
+        "0fd7db4d06efa12ef8629214be5ed37f33983e9b79a035a1320e796ea30d59a9",
+        "dd9244ca2829ef27b876ff52c5f739a9ccf71996604027a747a31100ae6fa62c",
+        "40c3a4280545ff5f23561c7c619e4cdd0fb3d2f1817eccebf7578cfe586ea9fc",
+        "f45a9a8a8b742522ec629f56237373390540fa541ca52237826367d7c3f96881"
+      ]
+    },
+    {
+      "repo": "kubernetes/website",
+      "ref": "71fe631b67cfac9e7ee9bf9ba779a79c585faa38",
+      "locale": "ja",
+      "topic": "overview/working-with-objects/namespaces",
+      "path": "content/ja/docs/concepts/overview/working-with-objects/namespaces.md",
+      "blob": "d987cf4924a833d21a53917b75f30b75b4cd9613",
+      "bytes": 5897,
+      "sha256": "6deee2a6082ba6b670067a533d53d4a0046efb72a9a3c119b7e110a9cc7320a2",
+      "starts": [
+        656,
+        1329,
+        2002,
+        2675,
+        3349,
+        4022,
+        4695,
+        5368
+      ],
+      "span_sha256": [
+        "cb0b6a3a42fbd01938eba8e68fa366406eb663ad4bc056fedcc878a34f540bda",
+        "4d7914dc5a4aa6ee0720e2622c9245fbf675ff6a69eba2f2fd3764b18c6f7820",
+        "583ddfe83d1b7280897669764190860f835edbd8b46e9425f07c0878a9e33202",
+        "557e27a10b1ff7216068a5ba2ad9e6d6ceb246afc81bc3bc54442472d090cd3e",
+        "29a81e3beefdf3d1692e9ec06e5daf578d2b0fedaf9e660b65300384d646546a",
+        "870c71c30807d120aba343575ccae2abf574aeec2a404498fcb46bf572bef621",
+        "cf38562351b1cfc0d75b4d5d3d16b6f9cf29894f479b49b98782815e6b2ed3e5",
+        "672d7b2b7f8bf3639d27d0a70227ed503a138dc9323104e512d819af7d8cb6cb"
+      ]
+    },
+    {
+      "repo": "kubernetes/website",
+      "ref": "71fe631b67cfac9e7ee9bf9ba779a79c585faa38",
+      "locale": "ko",
+      "topic": "overview/working-with-objects/namespaces",
+      "path": "content/ko/docs/concepts/overview/working-with-objects/namespaces.md",
+      "blob": "25b41c212c365ac3c87c38c3ea1184da46c85651",
+      "bytes": 8139,
+      "sha256": "7af70025c214e6788c0d4097df6591249bf439fae3d672342159e0d08399c021",
+      "starts": [
+        796,
+        1750,
+        2703,
+        3656,
+        4610,
+        5563,
+        6516,
+        7470
+      ],
+      "span_sha256": [
+        "e44af2a25356a464b76da1c01db15f57966d032966b3e76de33e7fbe4c28be5e",
+        "246a267c425e8f8e2bd3182073a58d93791bf0998bec85915854486ae465ea98",
+        "ea3398daae52081da096258c8711cfb739dde08ce0c9fff5e81ff080009aee1d",
+        "4319e670481fb6e16ffc869ac915747f5e4bf1ea7b547a0bf94c29a71f093cf9",
+        "c08f0fc3f2bd5ae4ea66f2aea08b221366560f1c3b10152b30506d6b0ab57bfd",
+        "11f14c67c863a4a45eabe10ba36990c7b82b72877f1a0a55d01132b85785cad5",
+        "2f0df228bb1d12ba03c0410c6ca6f47f3ff31e8daa9813fab2895bf31e47fab9",
+        "02ad0910b2950e5a5fac7486588f962573947fdd2f0f5328baa07766e6b335a7"
+      ]
+    },
+    {
+      "repo": "kubernetes/website",
+      "ref": "71fe631b67cfac9e7ee9bf9ba779a79c585faa38",
+      "locale": "pt-br",
+      "topic": "overview/working-with-objects/namespaces",
+      "path": "content/pt-br/docs/concepts/overview/working-with-objects/namespaces.md",
+      "blob": "6a998b6242b3824c2e3ea0b7347201da6171965f",
+      "bytes": 6936,
+      "sha256": "985d54a919122df72c67e0e409e4126c2928618396c1c0bfe882759045a63fc2",
+      "starts": [
+        721,
+        1524,
+        2327,
+        3130,
+        3933,
+        4736,
+        5539,
+        6342
+      ],
+      "span_sha256": [
+        "d2d11e352e5cf769f3ecd37097bc19fc97362f5f68bd046b365e7050946eeb86",
+        "d6859a0c7a70ba166ccebdc5e5b8d11b70516efabd3045c31a97af6210d9bca4",
+        "73681c0f66eb83b1bc40fae39f1f2b5ec6d811713ecf10f5ff32a80d3a169fc2",
+        "52b376a7c208e05505d3e620b0c7332baad4693316e953a81d8f28a8c70905cc",
+        "5256a70b04a3ff83160393aeabb9226a21af9d0f702d1d70712d02b6203f84df",
+        "c61f0414a23dcd887be64506aa4c75ceebb5b16e5f3f535017ff6c49111ebcc9",
+        "2f4cb16efbece6668866a4fd09743f4e95b8544ab49a8bafa32804db0a2237cf",
+        "d1867c85e85d19581258d9202805bf3908c67d14585ba0f5460aa2f3ce48a4b1"
+      ]
+    },
+    {
+      "repo": "kubernetes/website",
+      "ref": "71fe631b67cfac9e7ee9bf9ba779a79c585faa38",
+      "locale": "ru",
+      "topic": "overview/working-with-objects/namespaces",
+      "path": "content/ru/docs/concepts/overview/working-with-objects/namespaces.md",
+      "blob": "e9d9f063b5cb1a214e3166be5d7b3ff9cffbd1f1",
+      "bytes": 7655,
+      "sha256": "bca0bd0d4330c11cb3a2c6481c4dde2701306d9861264ef7aceafb027548fe4d",
+      "starts": [
+        766,
+        1659,
+        2552,
+        3445,
+        4337,
+        5230,
+        6123,
+        7016
+      ],
+      "span_sha256": [
+        "5c926e3fb3cc0d5f0760ea950cb7b277d80d6ac67840bf2fa5f36657bb755faf",
+        "a54f47605a6be6f13bb967da463a719e2a57314f8c25e59957c554a82e146302",
+        "b545004d467b5f73421d16969f7c0cb5a80a06fbf09fd9cbf262d43ddd9e580c",
+        "ed136fa12b9fd4a291b7ba7111aadc39ab1d282f65e41a84eb89352a27068852",
+        "0ca7ed7e57d20aa7eb466bfc254ef9566a28c027933c2e32286c6053d618022b",
+        "beef815d244627e5ffba8c29ecad86cc8e5c50d21cfe7333b77057dd5a435975",
+        "07656074b77283bdaabe14e4a916eae51f436de0284299aee1f759053dccb895",
+        "82d5cf3c733e7005b6050cdf52cc00d9f3bcd87f0c7b07d55ead6aa880458885"
+      ]
+    },
+    {
+      "repo": "kubernetes/website",
+      "ref": "71fe631b67cfac9e7ee9bf9ba779a79c585faa38",
+      "locale": "zh-cn",
+      "topic": "overview/working-with-objects/namespaces",
+      "path": "content/zh-cn/docs/concepts/overview/working-with-objects/namespaces.md",
+      "blob": "0daad3e3f6cfe63ac8229ab21f8e92582393bf20",
+      "bytes": 12937,
+      "sha256": "bb635ba471b9ed3ceeab05efbd89fe62aa2b6ba1fa7f0252c28476f7f14fbb46",
+      "starts": [
+        1096,
+        2649,
+        4202,
+        5755,
+        7309,
+        8862,
+        10415,
+        11968
+      ],
+      "span_sha256": [
+        "9effdeb718bfba57860741fc79fb9d86d2deeef705fb93be83d99cf278097e48",
+        "9a4a9992af33d92f02a2481e9c2bb6c8d87387f6fe1b8f59edffcc9ddfccf0f7",
+        "5ad4c781470e43a48b3403250595cc401f1762e653076209e22cfa532dcd96cf",
+        "9362f1031745ea905869090194a3179aee2c147e269b1dcf495ed6f4f5817e8e",
+        "f7a84cdda06d3816fd66ebc18941ff4918dada2c02691d2d7fc140a4bfd195fd",
+        "efc8af3c70864af97630a4b34f1f7850afcc2385673307dfbae02ff273f3363c",
+        "900ef0fef08a664ebc0e52bab7acc35934d17acc41b94ffc8f8958dc39bd2f2d",
+        "7fa09fbb0f9438f1a8fc88f65394e948a4840724be7eeeeb287c17a73b60038d"
+      ]
+    },
+    {
+      "repo": "kubernetes/website",
+      "ref": "71fe631b67cfac9e7ee9bf9ba779a79c585faa38",
+      "locale": "es",
+      "topic": "architecture/controller",
+      "path": "content/es/docs/concepts/architecture/controller.md",
+      "blob": "b45ec5ae4a779bc20cd42000c213ddb841fad44a",
+      "bytes": 8174,
+      "sha256": "e90a534a206b1211770bd4aafc01d32e875ea79adba0604dcda650292035094e",
+      "starts": [
+        798,
+        1756,
+        2714,
+        3672,
+        4629,
+        5587,
+        6545,
+        7503
+      ],
+      "span_sha256": [
+        "c563a55a89e11c3af1f1efbbaaf358e251373ce6011be4fcdad2eb6e5081bc87",
+        "e90cb458c751efc5782bdbf8105b6c31888e51c0c38211f82995889049be245c",
+        "2952541dc3ee574930c1aaad3fb0c699dde07b50221b828b0f48a48d4853fac8",
+        "81fba3668ab567673b0ab9c743006b8a7266aead59293b29e11a9eb2bf8131f6",
+        "68d6740ac354e22c1d750ee62275cdbbda62416d92151228518088a3fc9c5fdf",
+        "4148749ca12bd523063ff7402bf4a64cfaa196b23e633aca18cc6776b0ad847c",
+        "ec77b9685e6c8e4927153c1f089499e34f4d895716990b2b97a1010ea01ccaf5",
+        "95ef7b86d007ee11817de7480729307f447eb277030e71fcb7114872d585de5b"
+      ]
+    },
+    {
+      "repo": "kubernetes/website",
+      "ref": "71fe631b67cfac9e7ee9bf9ba779a79c585faa38",
+      "locale": "fr",
+      "topic": "architecture/controller",
+      "path": "content/fr/docs/concepts/architecture/controller.md",
+      "blob": "305b9c0ddf1c8239d13be0ecdac6a63ceccc8a5f",
+      "bytes": 8456,
+      "sha256": "8d727229cbfbbde9a8c6a79f19521dd0efd3df3fdb8656d4e6171ab9844201c2",
+      "starts": [
+        816,
+        1809,
+        2802,
+        3795,
+        4788,
+        5781,
+        6774,
+        7767
+      ],
+      "span_sha256": [
+        "5dfa113261b2d0d4feb5a53adc27ecf617549a97d3c6324b299421d35de839db",
+        "f0d520518921449f1832dc62f715047bc3a84dc62d4b8cae757cf11fa5c61c8e",
+        "3612eb98c7b58f28bdc7b97cb34cd96e816977c37ae4faffce62550995610096",
+        "14031bbe72f8d770f6a24877af3fd1f79c67d9bcf4b728ab06c5393092e5e57e",
+        "b9426b545e755f80383335db1c6f68a8e5137086e8e83e7717cf4c3d70c36320",
+        "323fafc1ad6e6cf33410fdb365ae71721929559842d474baede8bb1d87c1d7ab",
+        "0f79838887f98de47058161a8957ac496f0d9fd0e61b5620135189de5e47e271",
+        "edf176f36ba071a95b0f64ac71fc7c6dacb9e515af9863e7a6a740be98cfa32b"
+      ]
+    },
+    {
+      "repo": "kubernetes/website",
+      "ref": "71fe631b67cfac9e7ee9bf9ba779a79c585faa38",
+      "locale": "ja",
+      "topic": "architecture/controller",
+      "path": "content/ja/docs/concepts/architecture/controller.md",
+      "blob": "a1861f9e529e083761a6bcc29086765024686d3f",
+      "bytes": 10222,
+      "sha256": "dc2219c3672f2168908f969adf316086f0efbf4098905e31ccd8e6fa68745608",
+      "starts": [
+        926,
+        2140,
+        3354,
+        4568,
+        5781,
+        6995,
+        8209,
+        9423
+      ],
+      "span_sha256": [
+        "baf830805d4b71f48de109f058020adb5dc1f8bec5f342dddb0e5b1496c4816a",
+        "e92c6825d6c868b48b86b79c3b88d4256f72d8d5e27b91e11de6ce43054642ed",
+        "e690e30ab23a38deb747ba1781e22473f8d7f8a9b17800fc69c745ed15bfaed2",
+        "25bc812c42209d03612022edd7349af9ad5ce8226bdadd328ba5ba8359d8f8b8",
+        "41f760acf0d61ac969ab42bc55e9871b2005b6aaa3bf86e80d57d5f8cfbf8cb8",
+        "ad477c24dd5319cb4332d0eaf84e176fa494a96f9f532f34295f63a2d5fdbd00",
+        "7792e425893e25df5688f2e60280d3cbfc108a5f819048f09bb33cf166342cb6",
+        "79f91da949d33c839d3aeab8ad589a51e4f61a6667416a408eb46edde06bed2d"
+      ]
+    },
+    {
+      "repo": "kubernetes/website",
+      "ref": "71fe631b67cfac9e7ee9bf9ba779a79c585faa38",
+      "locale": "ko",
+      "topic": "architecture/controller",
+      "path": "content/ko/docs/concepts/architecture/controller.md",
+      "blob": "46a5d51f718ba4f43fe9f241448b8bdacf07f8d5",
+      "bytes": 8673,
+      "sha256": "1040653a5125f4a06231a1d9f917c2df85315fdeb5ee14dd1c0d0ec631adbbef",
+      "starts": [
+        830,
+        1850,
+        2870,
+        3890,
+        4910,
+        5930,
+        6950,
+        7970
+      ],
+      "span_sha256": [
+        "0b20211c52bf16a7315fe64022685b58b144c7f51d1b0969bdb4912d50d0adf6",
+        "927375c3ef29dd1be3126f85853c97e1e9655f98af3494ed4817ce64f2016f2b",
+        "eb4cbc73612386f6fcf0c92cf8a3dfde997a7be397ed717458830d3c399cf7d7",
+        "9eb65155db84a905cd98b2f47180739c1c5b3b78c9e66326483590fbabe5ee9a",
+        "6974215e4665321ff318d23027faa00b0f462e2469a682798a682d4b90bc9a5b",
+        "051c553be236f69a1b44a104a6ec3ae2ccec6e6ef5c4b1d231079ee76dee8a64",
+        "0bea7e25bb72c7e16c010d004b7c2211f530db2799d2b5b8b0f6b3d00a08bdd7",
+        "eaa8777871a61e7bf681279f1fad3471add04ede747ead8cf487263704434074"
+      ]
+    },
+    {
+      "repo": "kubernetes/website",
+      "ref": "71fe631b67cfac9e7ee9bf9ba779a79c585faa38",
+      "locale": "pt-br",
+      "topic": "architecture/controller",
+      "path": "content/pt-br/docs/concepts/architecture/controller.md",
+      "blob": "d6d9474df0840b4ffb45d0fd42e01097ed1ed340",
+      "bytes": 7992,
+      "sha256": "c68f380440e0bb102365590c5e13559f521e690343b6263af3601b0f7b5f5f30",
+      "starts": [
+        787,
+        1722,
+        2657,
+        3592,
+        4527,
+        5462,
+        6397,
+        7332
+      ],
+      "span_sha256": [
+        "fa075af0272adc4254fa8a7c4650f6a8bb1457f19a1327a2b081f3c61de256bb",
+        "a54a25d64720ad82c9d3787366de41e0b90cc34fd7a24e00926ee081a6768443",
+        "126f63a7ffad71c661d2c2d85599eff617cf56f0560e5e9a573ad60ba41ade67",
+        "30e04cbb538cf556c7fa818b85dce0d7be65c3b15271d665ce476a357f624a44",
+        "6abf7484ca1a63bc76469f34f2bff1ec6348a36b73ae239cbd4cfc4374b4ecd2",
+        "c97957ca906536b73de25d12fef6f258920c31330ac79aeed67bb54072dd7172",
+        "f6b2a012c4526962b15884afe06672fe09b1800b43b228cc822b92bf1361cc7e",
+        "bd9e19d0ccc6fb3a3a5b3c162f8733a953c25e7cb95f5d40d16a311e29b9969d"
+      ]
+    },
+    {
+      "repo": "kubernetes/website",
+      "ref": "71fe631b67cfac9e7ee9bf9ba779a79c585faa38",
+      "locale": "ru",
+      "topic": "architecture/controller",
+      "path": "content/ru/docs/concepts/architecture/controller.md",
+      "blob": "122f8abf2ee567fb9de6a11b3656f325b324294a",
+      "bytes": 13392,
+      "sha256": "0e23ad5652bc8f9d59ebf9389fd48d7585e6b76897d4a544595e14fd8b2d2ec1",
+      "starts": [
+        1125,
+        2735,
+        4345,
+        5955,
+        7565,
+        9175,
+        10785,
+        12395
+      ],
+      "span_sha256": [
+        "c44e750544e21f8f035b79fc2b912ee5dba29c6e702b3bec37b4e435346f1921",
+        "4c3054f996813d9f066f137a74a1dc7435d15cd5750beb5f4631bc0b47fc0d2c",
+        "f85274865a18ce467c55b3070f21c040a847c2e5a61dd1e80e0e78985b54bd65",
+        "0e5af6de38d9a3cd5fb5f6873686a5260faa9780cc7b71f98f999c1f03697051",
+        "a4198188c4adff7edce2330befd79365df16cf844179e9598e368810b3fa0a82",
+        "7a3897bdd764f317c825762a31525934326c2a0bd6aec1b4472617d46e7ba4f5",
+        "564d884e71c884062826743ea96a8ac6afe6c241baa51f35bf5e30dfd4c1a8b1",
+        "684c8ac94d5fd017d738d1221c285e35ed6cf2fe81bdbab4dc029040cc90a000"
+      ]
+    },
+    {
+      "repo": "kubernetes/website",
+      "ref": "71fe631b67cfac9e7ee9bf9ba779a79c585faa38",
+      "locale": "zh-cn",
+      "topic": "architecture/controller",
+      "path": "content/zh-cn/docs/concepts/architecture/controller.md",
+      "blob": "eebd60c1392c2f77ec27ffab6e929623645289f8",
+      "bytes": 14073,
+      "sha256": "bf1bac63ec86a2b293683867a5c3a0d1281310f57c46d19741f591b915f94ec1",
+      "starts": [
+        1167,
+        2862,
+        4557,
+        6252,
+        7948,
+        9643,
+        11338,
+        13033
+      ],
+      "span_sha256": [
+        "e909ebbda52851ab5cdfd4f03ea50ce4e84a33f18827a82baa97335f6940e37b",
+        "9da8331e31f708eabfbac5ba40918ec9f3e22e990ac70346479fa0a94a789ebf",
+        "66953a5c609e772ea89de1962e76b365a36e3660fe607f233832736ee2a7adff",
+        "3cf0c1f79e28a6e4fed85816e9ea1118d0e3647013326f9877be11e9477587a4",
+        "725aad71e84475807c29c48955651c46e022561eb7613ef9a460f17fbc7e8e86",
+        "ca74c6a422270e2eec92f9c7bd05caebce3289f770258cd4224a17f7c70e7eb6",
+        "d127ddf7b923f48b60e598dc6c9b1af16b800365e598e29a3b90bca3fd254648",
+        "2dbf06a3f89e6f3a685cc1675320cd63975c641f733be0158ea9edfa9e61e260"
+      ]
+    },
+    {
+      "repo": "mdn/translated-content",
+      "ref": "65a7a74d9af4fd389a600f729de576ee5e5edd34",
+      "locale": "es",
+      "topic": "grammar_and_types",
+      "path": "files/es/web/javascript/guide/grammar_and_types/index.md",
+      "blob": "354be64de42909ca9f1016c9f21bbf39a864b0d3",
+      "bytes": 34694,
+      "sha256": "925affad1431576e4d6a6b8601d40a45c2adf0da8f4e1ebb86f1dc35f495a8a7",
+      "starts": [
+        2456,
+        6729,
+        11001,
+        15274,
+        19547,
+        23820,
+        28092,
+        32365
+      ],
+      "span_sha256": [
+        "e43c7a02e8b92250ba24652e8b151b53af74a7e8a896f3f9fcc5c1e7dc0497b1",
+        "e0794bc9086fa9df8e558d9dbecb1e40150cb2c41d387ad21d2e4f68d0c4d4ad",
+        "ea1ad1401bea4967866f95d5705d3d9f63a6aa317d68f2cef3771b586c555ed4",
+        "10f6cdaf1a237feb7aeb49aa3d3a97453333d279aff5ad761f6ded23081bcbef",
+        "8f671ab9b75e4a386dae3aaa33a832efe4a0a1141e4f665ff5f51893aa33c326",
+        "85fd21a066fc2da179e18ec723bb0a43d884c6e1727d62ab691082cbfa1e7c3b",
+        "e4f5b45dbbc328680859ed712ac10001205718493f06e0339638b5719aadcbfa",
+        "289efffea59eade84fc0d7b760ed34bccfb513bfdb44cbe19d0b3bd9c14554d8"
+      ]
+    },
+    {
+      "repo": "mdn/translated-content",
+      "ref": "65a7a74d9af4fd389a600f729de576ee5e5edd34",
+      "locale": "fr",
+      "topic": "grammar_and_types",
+      "path": "files/fr/web/javascript/guide/grammar_and_types/index.md",
+      "blob": "b4fad4b97f0433e02b11f1181e8f9c14be44a244",
+      "bytes": 36990,
+      "sha256": "ffa951faa2ae51e1e015c8a8fe29c40cc5e634b42ed8a4eb095ed378a054b6d1",
+      "starts": [
+        2599,
+        7159,
+        11719,
+        16279,
+        20838,
+        25398,
+        29958,
+        34518
+      ],
+      "span_sha256": [
+        "a5c90d631628441a33b0c9fbf0f2a77d83b95e65acb2e20b1bbed46b20584e2c",
+        "5392d34e2266960385ebfdbe2d65ac268c87a5a3b81591a319962bb9e8894393",
+        "0ee8b81aad61f573a19f45167e924e0a6398a555cd34250225199807201367cf",
+        "d8d8804e0b582ff7f83bef5bb849cc2bfe9843ae94169db20671d0101be19abe",
+        "f7b7279d3790191b59d01e202c0c2656f4f87368aab2519f75ca0705ebaafd42",
+        "6bf295dfcb63a2359fb03e155e1756d5278991a2b82fba6ed42abc226472dadd",
+        "6899f776eadda6117dc628a4fe0bea6bf4461297662c8ba9863d989ca1eb255b",
+        "98734703e0acd9fa1ff778ee1bc2defea0ee301adf09bf037e04574aae86a248"
+      ]
+    },
+    {
+      "repo": "mdn/translated-content",
+      "ref": "65a7a74d9af4fd389a600f729de576ee5e5edd34",
+      "locale": "ja",
+      "topic": "grammar_and_types",
+      "path": "files/ja/web/javascript/guide/grammar_and_types/index.md",
+      "blob": "5fd697ed6094db85ece66e621d712cb5d0494d76",
+      "bytes": 41992,
+      "sha256": "4b2688191a357ba1a82b40d97462a0828d68625bf3c8c4bf5f1e649b13447746",
+      "starts": [
+        2912,
+        8097,
+        13282,
+        18467,
+        23652,
+        28837,
+        34022,
+        39207
+      ],
+      "span_sha256": [
+        "1aef34349cc26e6542142454e27e8f4963d970291d640bf4f32db2b5a5b53223",
+        "a525f1636479e1ba9556e0ee31d9aaa2350c7c67bea1a1071217a960d3edc470",
+        "3c2d90138571a3f62f7c9aef485e22bf37724aa9582ed3f3deb29dcb2942d383",
+        "810db7fc839a07582cdbcf9f8fc8b030692492c68225145fad2b2f38454b00ce",
+        "f42318a723661925a5e400ec668f2f2c01979e0367d8c16b74a209012406b068",
+        "10004fce5f9a4f9a07b3e5ebf05051ec0c14be887d4e1d5e7893ddd5d94da0e1",
+        "320b8897bf9536fb742f766d4e9308f6e277bb105d31b4da5a7940b75081e475",
+        "2a9845166dd7450b78880e8214154da4072ef5f8d76c1b8be626b3d5d39879c6"
+      ]
+    },
+    {
+      "repo": "mdn/translated-content",
+      "ref": "65a7a74d9af4fd389a600f729de576ee5e5edd34",
+      "locale": "ko",
+      "topic": "grammar_and_types",
+      "path": "files/ko/web/javascript/guide/grammar_and_types/index.md",
+      "blob": "b10b67b75763c8ce0eb416654c3b212ab68b88cb",
+      "bytes": 32956,
+      "sha256": "a526b8c10ccdb481fa1a74dabd41c0a25a272bc38ddda99c0587f54b5f5c6064",
+      "starts": [
+        2347,
+        6403,
+        10458,
+        14514,
+        18569,
+        22625,
+        26680,
+        30736
+      ],
+      "span_sha256": [
+        "5c127b169777c57e99c46605a75543fc91ff2eedbea0abaf1ac1ed59e6344f9c",
+        "87562f5886ffc225dfdede7c621473a056376db5770b6d346b548c3a27ca9e0f",
+        "a098185090e85bdc451306092c4fbfe08a79a98ed5893752dddcccf2500cf7cb",
+        "e011fc13c374ec64011e850ff4c0bed402deadce929f9fbd0743ccded467cca1",
+        "7f56e23e40fd1209f473f5429804c1c77742b1b3b5e124e2dff36bd8adabe423",
+        "1c68ec63589532b464a22cfa9977e34d0f8ebf4068752009c0ed07a7190385a9",
+        "49c5842b62846ad679705102a47233f1e83d72bc1de05292b8af98b60d613f9f",
+        "849f882f351a7c6a02f7bece0f54dffa54aaafbfcf6afffe5c3e45b160c895b3"
+      ]
+    },
+    {
+      "repo": "mdn/translated-content",
+      "ref": "65a7a74d9af4fd389a600f729de576ee5e5edd34",
+      "locale": "pt-br",
+      "topic": "grammar_and_types",
+      "path": "files/pt-br/web/javascript/guide/grammar_and_types/index.md",
+      "blob": "a7a4242246bff7b355115c168c245977c358f7c1",
+      "bytes": 27810,
+      "sha256": "723f7e820006e16edb5a175ac54c1e006a3afba09d0325efb9b387339ae351d3",
+      "starts": [
+        2026,
+        5438,
+        8850,
+        12262,
+        15675,
+        19087,
+        22499,
+        25911
+      ],
+      "span_sha256": [
+        "c4cef96bb6207b6bc030c44fa71e32f4355723135bfd05d67fef7f3df27290b8",
+        "1f2d6e5a671fbddac28e6aecd5944eed800d1a90ca9d4cff09e17d438b15b473",
+        "34e4499ee94e586948897bccc75afb64f067d2016214e9cb030063073d70899e",
+        "72ad7a7e3958e51931b65d5857ac9ef82aa2d2121aa34336f499db6a65f8b6f3",
+        "f2670fd7d656c08007d5afa7d2ecc1ac386bc33ea8b0fe7bc7e2ada8afce9a4e",
+        "8700549f15977173e1808cf58403e78d42305ebe79927ed37c29a6f97f2bde3d",
+        "7ed1a284179b79546199d74e2ddbda4f324ed1c81c0f9e0b942430efbebbd43f",
+        "c38968d00f946f458385358f4f0cd106ac55eb7631299116edab7ad488cfd5a5"
+      ]
+    },
+    {
+      "repo": "mdn/translated-content",
+      "ref": "65a7a74d9af4fd389a600f729de576ee5e5edd34",
+      "locale": "ru",
+      "topic": "grammar_and_types",
+      "path": "files/ru/web/javascript/guide/grammar_and_types/index.md",
+      "blob": "e76da4ea52396abf0645b1fffe5f2656b7fa1613",
+      "bytes": 42579,
+      "sha256": "77bb3b83798edea3aa60a9d749a5c5e8d52ed7ce5e9a375d38175eb1f3890a39",
+      "starts": [
+        2949,
+        8207,
+        13465,
+        18724,
+        23982,
+        29241,
+        34499,
+        39757
+      ],
+      "span_sha256": [
+        "28ddf1b0f55d02ba99cc25345c4e8280de054a26a903e2fb9c0dbb5f0594a23c",
+        "1c26a8500851030548b33a62bf4c859de10f6ff8fef6b4777b9ee9fe8703bd92",
+        "da995ca1df097be063bb837d7ad88b73d198e3e2c7ecdd3ac72fde019e175ff9",
+        "5ac391f0b5b37e6cfe4a0f621005dfc3dfba1c1315e19e34ae4bcda1d9ceeef8",
+        "0210da38771b8386cea52788898b05ba1d9f7348218d0632af80e09fa0658d02",
+        "7f7064600a1a70247a4d4a2339f5dd7ec3cfd76d2b5a6563bcef254dc3545c1d",
+        "bbeeb075f6bbf60df527ef79f703dfd2d39df249d65ea165dc655731b0bafd24",
+        "20c3988514d49c2db6fcf6134aaa6a9af0b5a3a6d2d020b250bfdde957bb84be"
+      ]
+    },
+    {
+      "repo": "mdn/translated-content",
+      "ref": "65a7a74d9af4fd389a600f729de576ee5e5edd34",
+      "locale": "zh-cn",
+      "topic": "grammar_and_types",
+      "path": "files/zh-cn/web/javascript/guide/grammar_and_types/index.md",
+      "blob": "01adbfd9e5354a63ead4d7a2b6b9801ee143caa7",
+      "bytes": 31858,
+      "sha256": "5dba368cecc9b44534eca0fcd169ccd28db2c080ea5fbe21b10157a1d99149d9",
+      "starts": [
+        2279,
+        6197,
+        10115,
+        14033,
+        17952,
+        21870,
+        25788,
+        29706
+      ],
+      "span_sha256": [
+        "ffb1f135bde237798ceecd76e007ebde51bbee2a6a10c048163a555805391f10",
+        "83927a26fc410fec4e75fa22f7f18610caa24018094bd35821a9c419425710de",
+        "59ac9d9bacbdf562c72bab361a3a4cd344fc8c3016867510454156c710b8cc71",
+        "277f8b4a1c2ff5c60c468683c33367f7065035e6a053e9c71db75c48181ed6d9",
+        "eda5c0fe0f4a109dfdf25906602bcc144d2cc22691529963bae77f69762e2305",
+        "7c6e63445191afa35fed899cb7f58d7d0172c3c7e6d1efb5866eb814164f3608",
+        "90f5920b7a061a16efcd4da2b2a461ecc59227a5cfa58fb4649a76af92f40851",
+        "56f313b9b8417f8a1f588179d254ba6f484a770fcca071f7388676bb734de240"
+      ]
+    },
+    {
+      "repo": "mdn/translated-content",
+      "ref": "65a7a74d9af4fd389a600f729de576ee5e5edd34",
+      "locale": "es",
+      "topic": "control_flow_and_error_handling",
+      "path": "files/es/web/javascript/guide/control_flow_and_error_handling/index.md",
+      "blob": "fda263735babcf4e3adeb8b7e089e54912120d21",
+      "bytes": 18621,
+      "sha256": "f071184c3cafb70774b6d974509069f0625b6e3a43609d0b37744b1fa8369716",
+      "starts": [
+        1451,
+        3715,
+        5979,
+        8242,
+        10506,
+        12769,
+        15033,
+        17297
+      ],
+      "span_sha256": [
+        "28b07a6e01e58e84093200d6ead8f82a3f6981c97a3cdc8cc95f4c3ec4ff7099",
+        "f3922975c5787dabfbe4ce4bf4d3461b25d1afb94c3335230c92e32ebcf26e42",
+        "270dfd97bb49b67312c89b6cbfd674a0a50c8c2342d16cb18c387dbcf6c7c46d",
+        "a8f3c47028da1f3b2bc5128584cfa0113d9c3d130db655d502670a927d41a0d0",
+        "645015da4479b92c28a1e158811a79ab158299edf36e17123c62e50c81c81a34",
+        "e6722ec0cfdac6122140fd38c2f029ffb4bdfe792843bf82ce66594c1f45466f",
+        "296e8795ec6d144e8bbb3ab87cf4de9ffd486cac21890844fda255e307ca9cec",
+        "f426b6614fb250c8a1b534b8f2ddbdf729974880a7492b6ad47fc66d1f25b109"
+      ]
+    },
+    {
+      "repo": "mdn/translated-content",
+      "ref": "65a7a74d9af4fd389a600f729de576ee5e5edd34",
+      "locale": "fr",
+      "topic": "control_flow_and_error_handling",
+      "path": "files/fr/web/javascript/guide/control_flow_and_error_handling/index.md",
+      "blob": "a6d006268a9f88fd50697adb6f128791bb605a0f",
+      "bytes": 19130,
+      "sha256": "9222a2cd8584c7471afc076b0cf312e0aff062f6c975b147a25fedfdf2f11100",
+      "starts": [
+        1483,
+        3810,
+        6138,
+        8465,
+        10792,
+        13119,
+        15447,
+        17774
+      ],
+      "span_sha256": [
+        "bf1976d7ea9ce91aadb4fb2dded418d0b302e9c50f83b58410b51084fbc6d968",
+        "0ba929f724a9c8e7332b53bd55d46e3aeecc4b8ee2b9d96e3ce56a56c61eb9d1",
+        "71f26b58365542e09af8b8bd9d748b08a2b77ea8c127c7ba5388523df5cf7119",
+        "84ab73808ac1f94eee7cd621974adf5df8a3dce976bb1899c04dd7e9729d8a30",
+        "aa6f96c2579bf91e8f9d5fb1f2d9acfc33326e77859965039424ce5a8e67ea2a",
+        "b7c9d5db234f60762d4109cdf1f059140c5bdac3bba6d39c13be378bd3986bf9",
+        "1a3c246f4dc373346e5219913bea4a9f53ab9ea391fde02c38c87ae2db394998",
+        "babbc80a4231209f15b0e2959ade6a5758bc413f223b5a3c3b0d308cedf6eb14"
+      ]
+    },
+    {
+      "repo": "mdn/translated-content",
+      "ref": "65a7a74d9af4fd389a600f729de576ee5e5edd34",
+      "locale": "ja",
+      "topic": "control_flow_and_error_handling",
+      "path": "files/ja/web/javascript/guide/control_flow_and_error_handling/index.md",
+      "blob": "12bfa42ed5aec2158377244f4bb6bd478c5a3db4",
+      "bytes": 18791,
+      "sha256": "ec3a722c0f5f805ab4a5b38fec8392dcd9bb37cbf63468c534f7cb5812c0cc80",
+      "starts": [
+        1462,
+        3747,
+        6032,
+        8317,
+        10601,
+        12886,
+        15171,
+        17456
+      ],
+      "span_sha256": [
+        "4dcc5646d29d74499d5c78a715318a47670b1405a10c0e67007a8ae8e96ac69c",
+        "cb8f28793323ad8b59604e2456845bb1b97ca8e203b0883cf90d3dbf080b3172",
+        "4332d016b34a74b858d81e5238e38ba2a6ccc0091b4abf9fe7e44c4695e94c63",
+        "1bee028f3f462df28da2ea348a5a8c4ef1cb297ebea45875938bc19c9503fff2",
+        "cb4dbfc8a7d9d81c8eb65e5ee22d2dc0a963cd5b955dac63d5e47b27ab92384e",
+        "ead1462d5a3ad93dad718e686d682ef1064998819db3b568e0208b92dde81100",
+        "9dec9e21069661ae9864bb7c4d23fd816bd10551dbb95eb793b672a797e445f1",
+        "7e10e7b0fa4b68ea0f9a5415bec792fd7b350f852fd82e630251c8fc87bba236"
+      ]
+    },
+    {
+      "repo": "mdn/translated-content",
+      "ref": "65a7a74d9af4fd389a600f729de576ee5e5edd34",
+      "locale": "ko",
+      "topic": "control_flow_and_error_handling",
+      "path": "files/ko/web/javascript/guide/control_flow_and_error_handling/index.md",
+      "blob": "fc8200761681993133d60965bcafe97395e40f1a",
+      "bytes": 16886,
+      "sha256": "3de0c6eb67dcd0d9cd79cc5d1657e5fa3de5a68a3418f70bcc6d7eec240b1f3c",
+      "starts": [
+        1343,
+        3390,
+        5436,
+        7483,
+        9530,
+        11577,
+        13623,
+        15670
+      ],
+      "span_sha256": [
+        "92e0e5fbeae43d6eddde39f5ef1e71c3ebd99c2e70086c2b5dda61bd7203a883",
+        "e34b7246f85bf191efea6c56491f6b25bc25a292d519e6fd5281d9c75aec8fdf",
+        "ca8938fe1d69604df7699b0e181595de005548c48a0df1c3671cafde03dcdbe9",
+        "559821a1f1f43fb5295d3a5fd5fa65feff419f50300a9d0be3724343f17d89cd",
+        "b2b03658b0c3a38f18de6037cdad22bc1918b9fba035647a202064e6c17c99e2",
+        "05f89e73fd44fcfa59ebddc93e6d86f43881c628a82eb42d70120fd74e7d256b",
+        "b3098f42a1ae62a1767827530267a879f1a0364f68afdfc124b0670dd5de527a",
+        "dc32bd35094403556ae3e5bc7f5b90fe3a1640b12df79a5fd08f691b7fcae061"
+      ]
+    },
+    {
+      "repo": "mdn/translated-content",
+      "ref": "65a7a74d9af4fd389a600f729de576ee5e5edd34",
+      "locale": "pt-br",
+      "topic": "control_flow_and_error_handling",
+      "path": "files/pt-br/web/javascript/guide/control_flow_and_error_handling/index.md",
+      "blob": "78bc262016e2b74d17f98b2f9244a10f12324ee3",
+      "bytes": 18534,
+      "sha256": "0c1407c89fbab08a83cd25ef49e2cb28a9c5f52e922851d47211361007992fbe",
+      "starts": [
+        1446,
+        3699,
+        5951,
+        8204,
+        10457,
+        12710,
+        14962,
+        17215
+      ],
+      "span_sha256": [
+        "874a091bd5d838cc20d530e7e3936d9c742a8fb2b2db5b21cfdf4722c86ddb3f",
+        "ecd2127c713aa6768b4786e1180cc3f6ac36e26f86a646e4135dd637bde6e79c",
+        "4208e9304a46ff109c4fcce5b093100cd9835ed9071c0dda05fc7b64e6ceb609",
+        "cf207d02f431e8ede485a1f75efd63e653d0b3e2e8186634bd100bd619a3d725",
+        "7ff82ac4affb52390c1f96405b72750ed13e45a06b5dbb6d95e00b8500a2149a",
+        "83216e9de443605e4d32d4fa29d9a82bc0e4d7d3a7b6fb6aad01f35eb76b7fe6",
+        "f69858d8b0dd863d5545147859e308f6a4e1dee81a562b21a8981943151394a7",
+        "0f2ccbc4f0e7adc2654bb0834849d180700a7dcd414f1cee8b23ecda13fd7a66"
+      ]
+    },
+    {
+      "repo": "mdn/translated-content",
+      "ref": "65a7a74d9af4fd389a600f729de576ee5e5edd34",
+      "locale": "ru",
+      "topic": "control_flow_and_error_handling",
+      "path": "files/ru/web/javascript/guide/control_flow_and_error_handling/index.md",
+      "blob": "25a7f3cc64432cca5b7f3f8e0ff775061562c407",
+      "bytes": 23484,
+      "sha256": "652be16067030b73da3692ecde325a7259aad88333fff114cb4f98beda729d5b",
+      "starts": [
+        1755,
+        4627,
+        7498,
+        10370,
+        13241,
+        16113,
+        18984,
+        21856
+      ],
+      "span_sha256": [
+        "73b221f6a06ee4241cb1fda72412ffd85b11eb9efaca4b66877a2a51163eb211",
+        "c02c6aacd60665abfc5129d218ab4a3f28555acee8d2b5f3c5a5eec7e6d449a7",
+        "0efdcfdfdecb974fbbad49f93cce1c8ee1fb65a775935e5662ee133823abc380",
+        "537440a7b60059ae6515519911243e8008e7d26e2128001cce0ad51a0ebcd1fc",
+        "e08131a8381c251b398e9a44c151eb330068c747567cf15fd941723670be38a2",
+        "32dc29b67a94d0b2015235df397627dcd6e797784ece235ded027b159021dddc",
+        "5e1a1b54c322081fab408f7ccb3d14564e72ceb6e7594b5f88f8f8bd8fe6012f",
+        "a206ac35146675a6ee830e59d6f89f8e40953e29b8713dac98cc60729dc090a9"
+      ]
+    },
+    {
+      "repo": "mdn/translated-content",
+      "ref": "65a7a74d9af4fd389a600f729de576ee5e5edd34",
+      "locale": "zh-cn",
+      "topic": "control_flow_and_error_handling",
+      "path": "files/zh-cn/web/javascript/guide/control_flow_and_error_handling/index.md",
+      "blob": "d90084700c9281146f44a2583bb71cca42206000",
+      "bytes": 14516,
+      "sha256": "6761f30e4fc8c446b17c77d66efc1af81d549836c796418b92d9dcc8e3a7f5f2",
+      "starts": [
+        1195,
+        2945,
+        4696,
+        6446,
+        8197,
+        9947,
+        11698,
+        13448
+      ],
+      "span_sha256": [
+        "7fc50875c6f957225d45403f2512e6dab263690966a9bd5fcd90e2958869d85d",
+        "f7b2e988798be9066fbc1a62cd9797b4e3398fdcecff3697f250bdce19d74ff2",
+        "3e2c2553e9300f99cfdd370679faa710fc07a98acc8ccd714e2bfc364faa0aca",
+        "ce1683ea9cd3fd97584c170f097c9943ae3a03259b402f162e20e07bf85269a5",
+        "3b7b28a47d856da232837ce5530429602edf13ca304dd0c4d2c81c32da789dfa",
+        "47d7598012cfe2355398a4e2e1ad3022230663c846fc4adb759858863c548be3",
+        "eb6b3d904b73545b457ccb21b04b65368689f133c19c70b51fa5d97511fd8aab",
+        "3ffac7ed944e26f2dec483f3aee2742b748f5c0cf2e62b2982c82aaf9179ec97"
+      ]
+    },
+    {
+      "repo": "mdn/translated-content",
+      "ref": "65a7a74d9af4fd389a600f729de576ee5e5edd34",
+      "locale": "es",
+      "topic": "loops_and_iteration",
+      "path": "files/es/web/javascript/guide/loops_and_iteration/index.md",
+      "blob": "0b97c3f0fc2af288668c5a18067e31a97ba042ec",
+      "bytes": 14494,
+      "sha256": "f8b09d81eb103ab6f8c41776365a9a13d836e2c386c01667a61d7b655ffad462",
+      "starts": [
+        1193,
+        2941,
+        4689,
+        6437,
+        8184,
+        9932,
+        11680,
+        13428
+      ],
+      "span_sha256": [
+        "b4727302a60b6621b46e39229f32abde0eefc3bb0d3ad0e894d4d01bb0c8ab4e",
+        "dbc47db4dea2b7781faaa20e962675dc70ce74063a2538c0e030bf36ad150004",
+        "7270696059f7d6902765f4d1c225c0ab3978b3428319d4adfba7c17f1e00aef8",
+        "986c27e9c854ff6fb4bb307d3a61e8ab5e783dc90cff7cde0f3f846dbf481dcd",
+        "d3c55941d6ad12d1c72b78d8c8bd16683c3bfc4739b0856a6b9a694a74af6820",
+        "3fe01169e7dc73caad80c75069e461bf3f3243754576df8e3103935da77d9d7f",
+        "b892a67aa67ad0f6c7e66b33afa8443e044587d23fca1ea5102ce21d2a0235b9",
+        "6c4644128ee87a534a4def31f2b4f3f3de9e6acfa25f5ff9b1d0a662a7dc2d19"
+      ]
+    },
+    {
+      "repo": "mdn/translated-content",
+      "ref": "65a7a74d9af4fd389a600f729de576ee5e5edd34",
+      "locale": "fr",
+      "topic": "loops_and_iteration",
+      "path": "files/fr/web/javascript/guide/loops_and_iteration/index.md",
+      "blob": "7fa3ef9acd9b9779c563c9a4a25afecead7ae54a",
+      "bytes": 15364,
+      "sha256": "c8472ba1ddb3f31cd96f4bf36e433a040e2ea2328354ed4337b069c82e4cc083",
+      "starts": [
+        1248,
+        3104,
+        4961,
+        6817,
+        8674,
+        10530,
+        12387,
+        14243
+      ],
+      "span_sha256": [
+        "51c5f022f7775ae46383c062ff934eb59c45f9365e71e6e501e9ffb13626625b",
+        "1d124519cc91e513ce249e2dc33bb1c43574ce68b3cd1b5a16220d4980fc1822",
+        "405e905deb8f7092d621e7eea313691cabdbad0844ede760811c9971610731b5",
+        "3a5fe339de4c19c02407f3be815c180977c1ce77538bbe967150d2ba51c1f26f",
+        "62a22939e9d805aab919d95d6153499ea451dca78b32331f062a57bd5d62a30d",
+        "6d4e753b6afe5281bdae310b728297b08f731e6097a778c8e3307fa3f2cf26ad",
+        "fcbce89e649d2b12cfd574eb84e754ef16269e132384f0f93deaf84eac3690cd",
+        "68dd126e4a9238828518b8c04cfbb64f8cf7ffb10a1dbac803f7cc4f29b088d7"
+      ]
+    },
+    {
+      "repo": "mdn/translated-content",
+      "ref": "65a7a74d9af4fd389a600f729de576ee5e5edd34",
+      "locale": "ja",
+      "topic": "loops_and_iteration",
+      "path": "files/ja/web/javascript/guide/loops_and_iteration/index.md",
+      "blob": "1c9a4dfaabc6873849dc2301cdc2279c9d1e0342",
+      "bytes": 15359,
+      "sha256": "d7feda0ffb12e130d7469ad1cbfeab405bc9476bffebc9e8976b24ebb3aaa432",
+      "starts": [
+        1247,
+        3103,
+        4959,
+        6815,
+        8671,
+        10527,
+        12383,
+        14239
+      ],
+      "span_sha256": [
+        "4a7e74ab9d5823dcb3a9356241b0295a10d56d378932a08612e2a27c7ea40453",
+        "aa24fcdb604c39e76d4f60c298b05d682dd2b55b9e527e9f7fbf3aed29aa7a62",
+        "12863d3f8cb1abc074c66ea59534743b684df4630cf3a1dda87827ab3795a21a",
+        "be52e97bdd806843924d285d3552f383318ab998e3fe31fb48427f38a2bbbb51",
+        "ac22323831ecb873d74d9aed7dbf9c0c5180d8e85446c86dcf7fb3537075d800",
+        "85a43e315c90bb3770cb421c751610fad7793f5c431ede8b8f916b570ef435ac",
+        "3637939a445eb44b2cd424976de22923e3b8a51670ce237dea0167e869f31196",
+        "d819103a448ab4130d9c8ce170be9a2ecb1feccede3f4116fdaa083e5804ea40"
+      ]
+    },
+    {
+      "repo": "mdn/translated-content",
+      "ref": "65a7a74d9af4fd389a600f729de576ee5e5edd34",
+      "locale": "ko",
+      "topic": "loops_and_iteration",
+      "path": "files/ko/web/javascript/guide/loops_and_iteration/index.md",
+      "blob": "e84e588c718801e02ad810137afb5a2b65a38c96",
+      "bytes": 13182,
+      "sha256": "4e5d5e1aec780fcaab95da7b251828ccb40e0f824e3d56087677fee5da4e1398",
+      "starts": [
+        1111,
+        2695,
+        4279,
+        5863,
+        7446,
+        9030,
+        10614,
+        12198
+      ],
+      "span_sha256": [
+        "8f6ae7681cccb544234bdb208fde98d51c1fe99c14cc5654c330e3bf539a003f",
+        "cf80973dffca529eda0168a39b4c046288bb531a92ea04fa25a3a23c0052c5e1",
+        "75a87911a0cbaa402a377e2e1b2095c7310983d783abf9cf77ecb7b0c8f81da6",
+        "7db60d802c65952fa00595341e6d2f90253fc1a1339bf32f442c441e5aebdbff",
+        "42bea0ef6f5a068667307a12af1871e9ffc2a7d7abe557fa418848be2703762a",
+        "44ed258f5998dfba3c8f6a99eda29b24322906591ef677dd59572b8420fb0c9b",
+        "86d6fb3f84c0fb5a673eb75e339b63995501fe0b22fd0da189c558b5afd417e5",
+        "eba4be6ada9b20f3156be46b97afcfaa1c5c4ec553faa0ae560db80009dd0d72"
+      ]
+    },
+    {
+      "repo": "mdn/translated-content",
+      "ref": "65a7a74d9af4fd389a600f729de576ee5e5edd34",
+      "locale": "pt-br",
+      "topic": "loops_and_iteration",
+      "path": "files/pt-br/web/javascript/guide/loops_and_iteration/index.md",
+      "blob": "08df19d47418608397ace21fb308c5189aebe831",
+      "bytes": 12804,
+      "sha256": "a5a6f3fc4db9da4682a029c59f0f2ff9c38277efdfbd272515526f39e35f168e",
+      "starts": [
+        1088,
+        2624,
+        4161,
+        5697,
+        7234,
+        8770,
+        10307,
+        11843
+      ],
+      "span_sha256": [
+        "c79c15e902aab4fc87ded12e642f5c3ef1693e78f8dbbb42ff4155ff276dd371",
+        "7683f8e641242a77091d35002cc7d250eb1090edbed67911d748bf950f8a1823",
+        "0618889bcddb694dfaf1d5c451caee7d9ccbe6f6afe423fcb0a1777b2796f0cf",
+        "f794db8f083643044ef3a9f4cf82ce93c7ec34bb89e569821f678ba3327bf276",
+        "d64d30fbe708563eb42a5fe880e8ac891206ca69576af88403be3683a137ea04",
+        "2d949e84d652f7d1fd134ac0448d088c894840e1d22a1b41e94058a584705af9",
+        "cfce5adfc8d53a969e514dc0ff78b5ea79cdac5a8ab99bf7d43e0efb83ec57d4",
+        "86d73814bcd60a4cb8b2e5cfd09a801e2ed0713c2ad0c9540108ff05eefdc974"
+      ]
+    },
+    {
+      "repo": "mdn/translated-content",
+      "ref": "65a7a74d9af4fd389a600f729de576ee5e5edd34",
+      "locale": "ru",
+      "topic": "loops_and_iteration",
+      "path": "files/ru/web/javascript/guide/loops_and_iteration/index.md",
+      "blob": "a7fee330dc20c053842e1e357d6769e1d228b4aa",
+      "bytes": 18722,
+      "sha256": "5e39044145c050a2d5d4d3a5fd1548e10bb863c927f83cd43bc2e39e6a20ec9f",
+      "starts": [
+        1458,
+        3734,
+        6010,
+        8286,
+        10563,
+        12839,
+        15115,
+        17391
+      ],
+      "span_sha256": [
+        "5c8302561dc1c6e9cbee9940a6a6f132410f965ca749b3d8b1842bab62bc7ec1",
+        "2af7d25fd53bc3b7d4342caa4c92be9653b4407cfd23b31e5f766392064336d1",
+        "30f5299f678f262161932c1adaa5efa102fbd8a6717a5cacac8d73163e6f65c8",
+        "6de44bd56b9a8d3423b61fc66038a97c9989ca6e44503d6e806009095593e9f3",
+        "a2c1f4eef2d45f946a4d167f0abb050786c0f7a55fb1dd64a87b79e59d1359be",
+        "5f969c580d7636842b2b264ae332db8f6788cc0b729ae8d82055b7c35a858f07",
+        "6e8fe00088ed6f941e94af8a9d2981c862cfeaa8c72f9837fc0aa881453e4243",
+        "2fad66620b6f3b2264524e05172db465ffd8ebea3cd9d29e98d5d7bdd53c2d44"
+      ]
+    },
+    {
+      "repo": "mdn/translated-content",
+      "ref": "65a7a74d9af4fd389a600f729de576ee5e5edd34",
+      "locale": "zh-cn",
+      "topic": "loops_and_iteration",
+      "path": "files/zh-cn/web/javascript/guide/loops_and_iteration/index.md",
+      "blob": "c3b2b40083f6408797ff6b5b0d92b182b1a72085",
+      "bytes": 13741,
+      "sha256": "d113963584a3f17e06736053745761be41ad8d1a7e081ed7ca1b84194de5de63",
+      "starts": [
+        1146,
+        2800,
+        4454,
+        6107,
+        7761,
+        9414,
+        11068,
+        12722
+      ],
+      "span_sha256": [
+        "f41ef275356b6d385c76650d79f92deb4c0e6ae845f353bd3c4ef51d565c9b9e",
+        "be09bf98514dee0a2f94c4a68b4036ab697c90b9752986934526473a1ca996b8",
+        "275e51aa8a3422665be228c43fff3c19c0e9b10a4fa9884372c6f1d422eeb681",
+        "e9354f1ec5d75ab32adcbf87f908b3946e84a3d0183c9b5e249cd960792cab0d",
+        "66c73ecf837c3e840afd4233ce7458699d72e1425320ac2b412490e597c38a9a",
+        "96fbc82ec5dc099cdaae88c846159f582fe9b92d6ac82a8a048247f0646b60a0",
+        "cf827649f3983c0a78bd4e63aa731c860f404226ba069f57bd7cf7d6bb7a4fe7",
+        "7fcb0112ab25507e7d38a285dec7231a39e4703b5c00588ac039199270a38188"
+      ]
+    },
+    {
+      "repo": "mdn/translated-content",
+      "ref": "65a7a74d9af4fd389a600f729de576ee5e5edd34",
+      "locale": "es",
+      "topic": "functions",
+      "path": "files/es/web/javascript/guide/functions/index.md",
+      "blob": "c691e1ff5ed9c63d520ebbcfec76af568928806d",
+      "bytes": 30271,
+      "sha256": "c41c6062c67f1f0467943a8883119e3747d5b53f57ddc6a8a836f45cdf815311",
+      "starts": [
+        2179,
+        5899,
+        9619,
+        13339,
+        17059,
+        20779,
+        24499,
+        28219
+      ],
+      "span_sha256": [
+        "f437ab7ba2f68391b6dd49ba3bf541412de387e505e643a437d5f90224c727e8",
+        "5d7d5b1569a0c8131329a3e9e54dd10df4ebf1090adf5056c7c670cac6cc52f0",
+        "a176c5d715e38566ee380ea9cebd831a9e643e197bdc82b9a61e656c160b5c2f",
+        "058330c0fb52f5472981c056549893b8a12b9c8384b4e0aa625ca94be84e5ecd",
+        "a48355d2451f6b259009b171e1750ae54411d0cda310065191e18bbd361f8446",
+        "f2d710f2f5b21dea6443cd808dbb44a564fbb290198d2cf642463cf167b30d9a",
+        "0d3c1ed2e01e8480958907eeadb442dad476f1575a783f36740f13484b8844cb",
+        "2891507033f990d5b41d241d429303e9cbe1759de7a2297086ab7f3d5a9ee16d"
+      ]
+    },
+    {
+      "repo": "mdn/translated-content",
+      "ref": "65a7a74d9af4fd389a600f729de576ee5e5edd34",
+      "locale": "fr",
+      "topic": "functions",
+      "path": "files/fr/web/javascript/guide/functions/index.md",
+      "blob": "f6945f0979f1a0d8c2219b8086cf27e075f55d6c",
+      "bytes": 32301,
+      "sha256": "03b00daeb2e04ab6a4b5340a901fe179e4dfd7b5b1a4b6532a8e206e701583e8",
+      "starts": [
+        2306,
+        6280,
+        10254,
+        14227,
+        18201,
+        22174,
+        26148,
+        30122
+      ],
+      "span_sha256": [
+        "e7c1f4a46b65bc9df9aec477e6cafb71babf107cfd66c446676752e1e11f11af",
+        "400510b550590a81d27172aea89c71f6da0c1fdec974d940ba4c3d0dce1bf32c",
+        "047affd626e4a73202657c9c48b283f36a56133be9d5b01a2aa3a62238a759f5",
+        "36ee5f65ce8abcc2750fd4b91705222064f57f33d6114c451370cdb5438560db",
+        "3fb4c37601e0b228f38d8460b535acd8d9a51cd4f121607e4f13b158b8588ff8",
+        "7f231b0b0cb0cab398ac1a7a8022ed1f704350ea9ab26f557def42e14831efaf",
+        "222a0a4e1ec8f21972c157c941880c672a007d5c968afe96aa4c0c7270ab9e69",
+        "08bf8149bbb11add38358572ff3c211f3d667f44b91e5c0a71cd2576e693312a"
+      ]
+    },
+    {
+      "repo": "mdn/translated-content",
+      "ref": "65a7a74d9af4fd389a600f729de576ee5e5edd34",
+      "locale": "ja",
+      "topic": "functions",
+      "path": "files/ja/web/javascript/guide/functions/index.md",
+      "blob": "575446be1f4e81ac2822e42176847705829f5f5e",
+      "bytes": 30592,
+      "sha256": "29bdadb57212c3a6eaa4080a08f0fa318b81baa96551eb3c7de9dca138a328b8",
+      "starts": [
+        2200,
+        5960,
+        9720,
+        13480,
+        17240,
+        21000,
+        24760,
+        28520
+      ],
+      "span_sha256": [
+        "8ae334c65e05ac101e58ac4877df9fca8a4ec25a14e24a4bdacee3f01007310a",
+        "97b52c66816985a167d3ad0149cf5e356584d7140adf16d6b00ba144cbab4492",
+        "74d023ede600d0392240740db556236235da0e5302c7f9b82fabfbf446476bc9",
+        "76de0ec3025d044fe5b425595a644d35d0af08271cfc4d9ef1c5ee2d35103424",
+        "687bee88b78532545c8ccbf01c2f721482671d2d47b85e7407342778d227f918",
+        "b4d832859314e462f0dc335424a9291497a5c66bc17df5a238f608f465a97204",
+        "5e93f146689ebbe616280610667f92f8c73f2e7a0cf8f860a40f1aeb8eef10ae",
+        "b3b001a6a58d9fc6ee15b3244e4928e23c700b2ba07173f44a5cfc311a089938"
+      ]
+    },
+    {
+      "repo": "mdn/translated-content",
+      "ref": "65a7a74d9af4fd389a600f729de576ee5e5edd34",
+      "locale": "ko",
+      "topic": "functions",
+      "path": "files/ko/web/javascript/guide/functions/index.md",
+      "blob": "b1d0ce8ac8c49037ea5b831c23099191ff8f1b21",
+      "bytes": 32074,
+      "sha256": "ca6cd90939aff63aa638d186454ae2bd03c2ee5c1681e4711a9b1f4e72410323",
+      "starts": [
+        2292,
+        6237,
+        10183,
+        14128,
+        18073,
+        22018,
+        25964,
+        29909
+      ],
+      "span_sha256": [
+        "c6639aebfecbc404aff1fb258820315564fd640e8be66956aa335ad099b24c7c",
+        "a95ff90c2f4786d10c4fa42d2245964bd20dfc884af1bb8aa23911c2d36784cf",
+        "47c80e893d560f1a57d2606c05b8453b06e5c81b8c609f0e0e2aa7945ad52dd8",
+        "9436ce4e84c461344e04dc7807b14e0a01029604913772ecd8bcd377424661e3",
+        "9fd7d64ce5c7d1cd025daf887034e725f7d76ac710e92270fc406d5c71d00f0f",
+        "981c110f5861d8726968ccdd1135a8d5f4b72bf57a2e9adf74c42feb03ccd201",
+        "3aa0baff898bf54ecbf547b6195e9897cf442b5395db55d7efb77a5479d2bf15",
+        "8147a761cdf39e0470735c8d66aa62c962020d8820afdf0c56f93a53c29ac987"
+      ]
+    },
+    {
+      "repo": "mdn/translated-content",
+      "ref": "65a7a74d9af4fd389a600f729de576ee5e5edd34",
+      "locale": "pt-br",
+      "topic": "functions",
+      "path": "files/pt-br/web/javascript/guide/functions/index.md",
+      "blob": "a232c99818e89bcc553197271c565caa908658a4",
+      "bytes": 28129,
+      "sha256": "eb9e1ff463655d57b1cf890c5cf09064f4af1bb86db3dea696b8571c49b60e7a",
+      "starts": [
+        2046,
+        5498,
+        8950,
+        12402,
+        15854,
+        19306,
+        22758,
+        26210
+      ],
+      "span_sha256": [
+        "8893cfb0aa785916fa90864c6ae40744f4fbd2f84377f548f61ff0a09e6d74c5",
+        "1a35bc7e52829e4768080bdb93ac70d2410f398e909ad1e55111a3c7490616f5",
+        "4a853306bfea8a216a77d5bc4bca0a791cd7a86692abc765c92715fd41f4d278",
+        "b8eac1d446a060095ba13fb7fcc9e806f4f4b41d62c945bbf370969dba16eed9",
+        "9e428144faeefa81da1e77c0bcc2dcd2fdfd28ea2d34cd4f18784530440e7ef1",
+        "eb3629ff164548ee49fc8454f45117076c381324218f768e07e6902f5a519ff6",
+        "d7cd2ea782ad724da54ff3d4f97ee6f323b3223090c49c7b8492c1c24d209094",
+        "7150c2bda090f641745b3e9b730d5b6bed080005bcad8afc36f282f30f34ce93"
+      ]
+    },
+    {
+      "repo": "mdn/translated-content",
+      "ref": "65a7a74d9af4fd389a600f729de576ee5e5edd34",
+      "locale": "ru",
+      "topic": "functions",
+      "path": "files/ru/web/javascript/guide/functions/index.md",
+      "blob": "287335b71accd39c0ea9c51f38835078c0f54638",
+      "bytes": 41038,
+      "sha256": "99cba0583906c1958f23dcadc2c9ac19e1365984c4b31a3d6a93ed6b01c29498",
+      "starts": [
+        2852,
+        7918,
+        12984,
+        18050,
+        23115,
+        28181,
+        33247,
+        38313
+      ],
+      "span_sha256": [
+        "4e8a72004b6c17c79608ccb895a72c0ef30ef94249da232f8fdc060d5e87c4b3",
+        "18c9225f0006003b542d679706b95c3de11be3706f9d121e5a6e4d2e6b6bfe5e",
+        "c68a4b26755be3e38226b15c2e116ad210042f07b2dc06513a21c48da6af2e2f",
+        "c9cac59e2012de4541fda319464c2a61ac1e83fb4c476ea49ccae13065e4804d",
+        "85c086387e42b85ed9839f8f34bdc491a608f4ae55a841cba442f4d3ca43bd1c",
+        "8f9335a7bb5627e791b1e2f4824c1c1af952355e702ef4c4aaf4a1a8e360c7cf",
+        "03aa74b04642621104e10318cecb78af9fe22404f5ac8e75eb06afccd1f95bc3",
+        "160410a42a4170b918bbe8f563456dadfb04db5e3a5c08f15fb6d81c859e1898"
+      ]
+    },
+    {
+      "repo": "mdn/translated-content",
+      "ref": "65a7a74d9af4fd389a600f729de576ee5e5edd34",
+      "locale": "zh-cn",
+      "topic": "functions",
+      "path": "files/zh-cn/web/javascript/guide/functions/index.md",
+      "blob": "8063bfcb852ee4f4578ced3752668213862e8f9b",
+      "bytes": 27014,
+      "sha256": "e7a706305eedf9114538ebd26bd0089add5b5c70847f06228d26e70c026c9e5a",
+      "starts": [
+        1976,
+        5289,
+        8601,
+        11914,
+        15227,
+        18540,
+        21852,
+        25165
+      ],
+      "span_sha256": [
+        "88c9628e240ac40b92c08186ddbfd3cafbee3e0631815dcd549d1e2e47361c89",
+        "855575140f2f068090b1287a3d1e65b108f785ed598de310d1fbd7f215eb160b",
+        "6192872381c1eaac6533c223bfbca3e5521f51d28303426515630a8329e3bb0d",
+        "a3efb9fe6e8619df68aa7e6ff4a9730b8c328e460cd2f7ca4c21df9f8d829bbb",
+        "6919fa8cc310ec5309dc1ef19e577b22b712449357983233affc9e0cdf97f1ff",
+        "5f49d00301061d5e91674f7a73f5a3fa3b5bf6f4611dbec0f45413552744bb94",
+        "350a54550f031510fdbb8f94159f72e71a4ddc89789957628e81056b5cc437a6",
+        "79151d573e168ff28e772f38a84897ba1a8b42e0f024babcc3a7144bf35609c2"
+      ]
+    }
+  ],
+  "previously_seen": {
+    "documents": 112,
+    "windows": 1792,
+    "ordered_digest": "c952990ea4a3377f51726dba45dd54d1d5f51e81645695cf629a58d9987a1695"
+  },
+  "collision_count": 0
+}
