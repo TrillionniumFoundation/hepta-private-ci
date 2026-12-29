@@ -1,0 +1,23 @@
+        let policy = seed_replay(&source, &consumer).await?;
+        let (authorizer, issuer) =
+            effect::start(&canonical.join("effect"), agent.clone().to_string(), 1).await?;
+        let driver = AppServerModelDriver::new(NativeWorkerConfig {
+            agentd_socket: identity.control_socket.clone(),
+            agent_id: agent.clone(),
+            generation: 1,
+            model: "mock-model".into(),
+            timeout: Duration::from_secs(20),
+        })?.with_turn_start_authorizer(Arc::new(authorizer));
+        let native_config=OrdinaryNativeConfigV1 {
+            model:"mock-model".into(),model_tuple:tuple_digest,policy_id:policy.clone(),
+            observer:observer_client,observer_timeout:Duration::from_secs(5),maximum_in_flight:1,
+        };
+        let authority_file=canonical.join("authority.json");
+        crate::product::write_authority_file(&authority_file,&crate::product::owner_bindings(),digest("revocation-frontier"));
+        let ordinary=OrdinaryNativeWorkerV1::bind(driver,native_config,&mut config,provider,move |invocation_provider| {
+            AgentdIntelligenceBootstrapV1{
+                authority_file,authority_verifier:crate::product::authority_verifier(),
+                evaluation_trust:trust,invocation_provider,policy_pins:crate::port::pins(),
+                learning,shared_terminal:bootstrap,
+            }
+        })?;

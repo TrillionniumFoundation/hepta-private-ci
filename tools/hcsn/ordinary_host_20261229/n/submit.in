@@ -1,0 +1,48 @@
+        let before_records = handle.call(SharedTerminalRuntimeRequestV1::Snapshot).await?;
+        let SharedTerminalRuntimeReplyV1::Snapshot(before_records)=before_records else {
+            return Err("snapshot missing".into());
+        };
+        assert!(before_records.records().is_empty());
+        let episode=owners::id(crate::record::RUN)?;
+        let mut wrong=ingress.request.clone();
+        wrong.body.model_tuple_digest=digest("wrong-tuple").to_string();
+        assert!(client.objective_start(wrong).await.is_err());
+        assert!(captured.get(&episode)?.is_none());
+        assert_eq!(seen.lock().unwrap().opens,0);
+        let outcome=client.objective_start(ingress.request.clone()).await?;
+        let codex_hepta_agent_protocol::ObjectiveStartOutcome::Admitted { receipt }=outcome else {
+            return Err("no ordinary admission".into());
+        };
+        assert!(!receipt.idempotent);
+        assert_eq!(receipt.disposition,"canonical_ready");
+        assert_eq!(receipt.run_id,crate::record::RUN);
+        assert_eq!(receipt.objective_digest,ingress.objective.to_string());
+        let actual=captured.get(&episode)?.ok_or("no publication observation")?;
+        assert_eq!(actual.owner(),&agent);
+        assert_eq!(actual.generation(),1);
+        assert_eq!(actual.record().snapshot.generation,2);
+        assert_eq!(actual.record().snapshot.model_tuple_digest,tuple_digest);
+        assert_eq!(actual.record().snapshot.objective_digest,ingress.objective);
+        assert_eq!(actual.record_digest().to_string(),receipt.publication_digest);
+        assert_eq!(actual.chain_digest().to_string(),receipt.chain_digest);
+        assert_eq!(actual.publication_sequence(),1);
+        assert_eq!(actual.record().admission.authority,codex_hepta_types::AuthorityPosture::DENY_ALL);
+        assert_eq!(captured.capacity_refusals()?,0);
+        assert!(client.objective_start(ingress.request).await.is_err());
+        assert_eq!(captured.get(&episode)?.as_ref(),Some(&actual));
+        let original={
+            let state=seen.lock().unwrap();
+            assert_eq!(state.opens,1);
+            let original=state.decision.clone().ok_or("missing signed policy decision")?;
+            let evaluation=state.evaluation.as_ref().ok_or("missing qualification")?;
+            assert_eq!(evaluation.run_id,episode);
+            assert_eq!(original.decision.policy_digest,digest("intuition-policy"));
+            assert_eq!(original.decision.selected_candidate_id.as_str(),"action.read");
+            assert_eq!(original.decision.episode_id,episode);
+            assert_eq!(original.decision.objective_digest,ingress.objective);
+            assert_eq!(original.predecessor,codex_hepta_types::Digest32::ZERO);
+            original
+        };
+        Ok(Self {root,identity,handle,signing,policy,original,ordinary,observer,endpoint,runtime,issuer})
+    }
+

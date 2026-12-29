@@ -1,0 +1,21 @@
+def edit_natively(weight,bias,s):
+    from ctypes import CDLL,c_void_p,c_uint64
+    import os
+    path=Path(os.environ['HIA_LOCAL_ARTIFACT'])
+    require(path.is_absolute() and path.resolve()==path and
+            sha(path.read_bytes())==EDIT_LIB,'HIA artifact identity')
+    fn=CDLL(str(path)).prediction_child
+    fn.argtypes=(c_void_p,c_uint64)*2+(c_uint64,)
+    fn.restype=c_uint64
+    require(weight.dtype=='<f4' and weight.shape in ((1024,),(2048,),(2560,))
+            and float(bias)==.5 and type(s) is int and 0<=s<=4,'HIA row')
+    src=weight.view('<u4').astype('<u8')
+    e=(src>>23)&255
+    require(not np.any((e==255)|((e<2)&((src&0x7fffffff)!=0))),'HIA exponent')
+    left=np.r_[np.uint64(17),src,np.uint64(29)]
+    right=np.full(len(src)+3,np.uint64(0xdefefeedba),dtype='<u8')
+    before=dig(left)
+    status=fn(left.ctypes.data+8,src.nbytes,right.ctypes.data+8,(len(src)+1)*8,s)
+    require(not status and dig(left)==before and right[0]==right[-1]==0xdefefeedba
+            and right[1:-1].max()<=0xffffffff,'HIA write')
+    return right[1:-1].astype('<u4').view('<f4')

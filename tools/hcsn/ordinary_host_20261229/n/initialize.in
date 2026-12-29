@@ -1,0 +1,25 @@
+        let (prompt,reference)=crate::fixture(0)?;
+        let registration=crate::registered::register(&canonical,&identity.home_root,&prompt);
+        let (config,ingress)=crate::record::prepare(config,&canonical,&registration).await?;
+        let now=owners::now_ms()?;
+        let (writer,trust,signing)=owners::learning(&canonical.join("learning"),
+            owners::WitnessMode::Writable,now,ingress.objective)?;
+        let learning=Arc::new(IntuitionPolicyLearningSink::new(writer));
+        let signing=Arc::new(signing);
+        let tuple_digest=registration.tuple.digest();
+        let seen=Arc::new(std::sync::Mutex::new(crate::port::Seen::default()));
+        let provider=Arc::new(crate::port::Provider {
+            reg:registration,signing:Arc::clone(&signing),seen:Arc::clone(&seen),
+            head:codex_hepta_types::Digest32::ZERO,
+        });
+        let observer=Observer::new(Arc::clone(&signing),
+            crate::observer::ObserverMode::Numerical { episode:owners::id(crate::record::RUN)?,
+                seen:Arc::clone(&seen),reference });
+        let endpoint=crate::endpoint::Endpoint::start(
+            &canonical.join("ordinary"),Arc::clone(&observer),crate::endpoint::ReplyMode::Immediate,
+        ).await?;
+        let observer_client=endpoint.client(signing.principals[1].principal_id.clone())?;
+        let captured=Arc::new(AgentdObjectiveInputOwnerV1::new(agent.clone(),1,ObjectiveInputCapacityV1{
+            maximum_records:1,maximum_objective_bytes:1024*1024,
+        })?);
+        let mut config=config.with_objective_input_owner(Arc::clone(&captured))?;

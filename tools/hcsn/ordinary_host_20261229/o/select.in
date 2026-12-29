@@ -1,0 +1,23 @@
+        let mut seen=self.seen.lock().unwrap();
+        let body:codex_hepta_agent_protocol::AuthBusObjectiveBody=
+            serde_json::from_slice(material.signed_payload())?;
+        let first=record.snapshot.run_id.as_str()==crate::record::RUN;
+        let (reg,head)=if first {
+            assert_eq!(seen.opens,0);
+            assert!(seen.prior.is_none());
+            assert_eq!(body.runtime_body_digest,digest("body").to_string());
+            (&self.reg,self.head)
+        } else {
+            assert_eq!(record.snapshot.run_id.as_str(),crate::record::NEXT);
+            assert_eq!(seen.opens,1);
+            let (event,head)=seen.prior.expect("previous signed event");
+            assert_eq!(body.runtime_body_digest,crate::record::prior(event,head).to_string());
+            (&self.second,head)
+        };
+        assert_eq!(reg.registry,record.snapshot.prompt_registry_digest);
+        assert_eq!(reg.tuple.digest(),record.snapshot.model_tuple_digest);
+        assert_eq!(body.run_id,record.snapshot.run_id.as_str());
+        assert!(seen.decision.is_none() && seen.evaluation.is_none());
+        seen.opens+=1;
+        drop(seen);
+        let binding=&reg.binding;
