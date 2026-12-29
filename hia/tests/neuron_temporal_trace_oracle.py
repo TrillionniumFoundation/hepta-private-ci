@@ -13,7 +13,7 @@ from neuron_temporal_trace_execution import command, compiler, identity, track
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 FIXTURE = HERE / "fixtures/neuron_temporal_trace"
-MANIFEST_SHA256 = "1657cbcb0cbcdae4210f521c3838dd7e6a644a73d78aaa9189c86af9d03fffd3"
+MANIFEST_SHA256 = "5f0ce80bbe23d139ebc4b7084b90e33859a8fed97e5e601de070b74549dda69f"
 REVISION = "f7d5b6812f6352d71eb7e9fb9420356a25bba6ca"
 TREE = "8aa7c99c9796573bbdc9956a82708999cf3f8d33"
 CRATES = (
@@ -33,6 +33,7 @@ def original(report):
     manifest = json.loads(raw)
     assert manifest["schema"] == "codex.hia.neuron-temporal-trace-original.v1"
     assert manifest["revision"] == REVISION and manifest["tree"] == TREE
+    assert manifest["file_count"] == len(manifest["files"]) == 303
     track(report, path)
     for source_path, row in manifest["files"].items():
         fixture = ROOT / row["fixture_path"]
