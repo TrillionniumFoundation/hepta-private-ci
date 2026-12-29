@@ -3,6 +3,9 @@
 pub(crate) mod env;
 pub use env::is_wsl;
 
+#[cfg(any(windows, test))]
+mod windows_file_identity_value;
+
 #[cfg(windows)]
 mod file_identity_windows;
 #[cfg(windows)]

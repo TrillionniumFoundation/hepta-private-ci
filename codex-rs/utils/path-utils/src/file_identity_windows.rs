@@ -12,8 +12,9 @@ use windows_sys::Win32::Storage::FileSystem::GetFileInformationByHandleEx;
 
 /// Compare the volume and full 128-bit file identifier of two open handles.
 ///
-/// Both identity queries must succeed. Unsupported identity queries return an
-/// error; there is no size or shortened-identifier fallback.
+/// Both identity queries must succeed and return usable identifiers. Unsupported
+/// identity queries and non-unique sentinel IDs return an error; there is no
+/// size or shortened-identifier fallback.
 /// Callers retain both handles. This compares their objects at observation time,
 /// and does not authenticate a pathname, its permissions, or future path lookups.
 pub fn same_file_handles(left: &File, right: &File) -> io::Result<bool> {
@@ -40,10 +41,10 @@ fn file_identity(file: &File) -> io::Result<(u64, [u8; 16])> {
     if succeeded == 0 {
         return Err(io::Error::last_os_error());
     }
-    Ok((
+    super::windows_file_identity_value::checked_identity(
         information.VolumeSerialNumber,
         information.FileId.Identifier,
-    ))
+    )
 }
 
 #[cfg(test)]
