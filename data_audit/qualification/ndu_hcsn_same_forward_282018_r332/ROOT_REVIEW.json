@@ -1,0 +1,38 @@
+{
+  "schema": "hepta.ndu.hcsn.same-forward.actual.root-review.v1",
+  "original_job": "rog/1a2c016326b-49c7-115b3",
+  "result_pin": {
+    "bytes": 900381,
+    "sha256": "d8e223cdd90d3b923768be64d228530ae66c8ef9ab50c9c82dcf1d583598f042"
+  },
+  "full_result_bytes_verified": true,
+  "checks": 184,
+  "cases": 10,
+  "rejections": 26,
+  "parameter_tensors_compared": 20,
+  "largest_parameter_gradient_abs_difference": 5.204170427930421e-18,
+  "fixed_tolerances": {
+    "rtol": 3e-7,
+    "atol": 3e-11
+  },
+  "model_work": {
+    "attempt_backward": 3,
+    "attempt_backward_completed": 2,
+    "attempt_forward": 6,
+    "attempt_forward_completed": 6,
+    "external_rng_draws": 1,
+    "model_initializations": 9,
+    "model_initializations_completed": 9,
+    "oracle_backward": 1,
+    "oracle_backward_completed": 1,
+    "oracle_forward": 1,
+    "oracle_forward_completed": 1
+  },
+  "source_reads": 25,
+  "source_read_bytes": 192676,
+  "parent_source_pins_before_after_identical": true,
+  "child_source_pins_before_after_identical": true,
+  "source_freeze_sha256": "5a73316a48da997dfa6cfa3f9a20fdd18e520dd83c3e553a3bb90c73d3879fba",
+  "actual_internal_elapsed_ns": "2267946826",
+  "meaning": "Original HCSN body and head gradients through one retained forward agree with the independently constructed groupwise analytic cotangent oracle in the declared float64 fixed-law profile. Fault injections retain completed/failed prefixes. No optimizer update, new dataset performance or natural four-modality generation was exercised."
+}
