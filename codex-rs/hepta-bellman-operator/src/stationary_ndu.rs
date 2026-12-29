@@ -223,6 +223,11 @@ pub fn solve_stationary_moment_ndu_controlled_v1(
     Err(StationaryNduError::InvalidOptions)
 }
 
+#[path = "stationary_ndu_enclosure.rs"]
+mod enclosure;
+pub use enclosure::StationaryNduEnclosureV1;
+pub use enclosure::enclose_stationary_moment_ndu_controlled_v1;
+
 #[cfg(test)]
 #[path = "stationary_ndu_tests.rs"]
 mod tests;
