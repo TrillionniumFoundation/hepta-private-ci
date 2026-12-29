@@ -16,7 +16,7 @@ def check(ok,label):
 
 def rows(root,table):
     for name,pin in sorted(table.items()):
-        check(re.fullmatch(r'(?:module|direct|tips)_\d\d\.tsv',name),'file name')
+        check(re.fullmatch(r'(?:module|direct|tips|rust|native)_\d\d\.tsv',name),'file name')
         file=root/name
         check(sha256(file.read_bytes()).hexdigest()==pin,'table checksum')
         with file.open(encoding='utf8') as f:
@@ -117,6 +117,38 @@ def verify(root=None):
             states['runtime_module_pending']+=int('codex-rs' in group)
             states['any_module_pending']+=int(bool(group))
         check(states==report['tip_states'][phase],'tip states')
+    if report.get('runtime_index'):
+        status=defaultdict(Counter)
+        memberships=defaultdict(set)
+        for v in rows(HERE,report['runtime_index']):
+            folder=v['prefix'].split('/')
+            check(len(folder)==2 and folder[0]=='codex-rs','crate prefix')
+            family=folder[1]
+            check(re.fullmatch('[a-f0-9]{40}',v['object']),'runtime object')
+            branch_ids=set()
+            for index in expand(v['module_ids'],len(modules)):
+                m=modules[index]
+                check(m['category']=='codex-rs' and m['listed']=='1','runtime module')
+                branch_ids.update(ids[index])
+            s=status[family]
+            s['entries']+=1
+            if v['files']=='-':
+                check(v['hcsn_paths']=='-','unread listing')
+                s['pending']+=1
+            else:
+                count=int(v['hcsn_paths'])
+                check(int(v['files'])>=count>=0,'runtime size')
+                s['listed']+=1
+                if count:memberships[family].update(branch_ids)
+        for family,m in status.items():
+            check(all(report['seen_families'][family][k]==m[k] for k in ['entries','listed','pending']),'runtime family')
+        entries=list(rows(HERE,report['runtime_entries']))
+        check(all('hcsn' in e['path'].lower() and e['path'].startswith('codex-rs/'+e['family']+'/')
+                  and int(e['representative_tip']) in memberships[e['family']]
+                  and re.fullmatch('[a-f0-9]{40}',e['object']) and int(e['bytes'])>=0
+                  for e in entries),'runtime HCSN inventory')
+        check(len({e['path'] for e in entries})==report['known_runtime_hcsn_paths']
+              and len({e['object'] for e in entries})==report['known_runtime_hcsn_blobs'],'runtime paths')
     print('Verified %d module objects, %d direct entries and %d confirmed tip memberships'%
           (len(modules),len(direct),len(current)))
 
