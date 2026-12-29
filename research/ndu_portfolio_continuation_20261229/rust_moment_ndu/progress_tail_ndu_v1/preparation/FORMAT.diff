@@ -1,0 +1,1326 @@
+--- before-fmt/codex-rs/hepta-bellman-operator/examples/progress_tail_ndu_probe.rs
++++ after-fmt/codex-rs/hepta-bellman-operator/examples/progress_tail_ndu_probe.rs
+@@ -8,28 +8,71 @@
+ use std::io::Write as _;
+ 
+ fn main() -> Result<(), Box<dyn Error>> {
+-    if std::env::args_os().len() != 1 { return Err("this probe accepts no arguments".into()); }
++    if std::env::args_os().len() != 1 {
++        return Err("this probe accepts no arguments".into());
++    }
+     let mut bytes = Vec::new();
+-    std::io::stdin().lock().take(2_097_153).read_to_end(&mut bytes)?;
+-    let (control, _) = WorkControlV1::new(/*max_duration_millis*/ 30_000, /*max_operations*/ 10_000_000)?;
++    std::io::stdin()
++        .lock()
++        .take(2_097_153)
++        .read_to_end(&mut bytes)?;
++    let (control, _) = WorkControlV1::new(
++        /*max_duration_millis*/ 30_000, /*max_operations*/ 10_000_000,
++    )?;
+     let plan = solve_progress_tail_ndu_tsv_controlled_v1(&bytes, &control)?;
+-    if plan.authority != AuthorityPosture::DENY_ALL { return Err("unexpected authority".into()); }
++    if plan.authority != AuthorityPosture::DENY_ALL {
++        return Err("unexpected authority".into());
++    }
+     let mut out = String::new();
+     writeln!(out, "HEPTA_PROGRESS_TAIL_NDU_RESULT_V1")?;
+-    writeln!(out, "BIND\t{}\t{}\t{}\t{}", plan.binding_digests[0], plan.binding_digests[1], plan.binding_digests[2], plan.binding_digests[3])?;
++    writeln!(
++        out,
++        "BIND\t{}\t{}\t{}\t{}",
++        plan.binding_digests[0],
++        plan.binding_digests[1],
++        plan.binding_digests[2],
++        plan.binding_digests[3]
++    )?;
+     writeln!(out, "INPUT\t{}", plan.input_digest)?;
+     write!(out, "PROFILE")?;
+-    for word in plan.profile_words { write!(out, "\t{word:016x}")?; }
++    for word in plan.profile_words {
++        write!(out, "\t{word:016x}")?;
++    }
+     writeln!(out)?;
+-    writeln!(out, "COUNTS\t{}\t{}\t{}", plan.layer_count, plan.choices.len(), plan.edge_count_including_macros)?;
++    writeln!(
++        out,
++        "COUNTS\t{}\t{}\t{}",
++        plan.layer_count,
++        plan.choices.len(),
++        plan.edge_count_including_macros
++    )?;
+     let initial = plan.initial_state;
+-    let (value, policy) = (plan.optimal_value_intervals_f64[initial], plan.policy_value_intervals_f64[initial]);
+-    writeln!(out, "ROOT\t{initial}\t{:.17e}\t{:.17e}\t{:.17e}\t{:.17e}\t{:.17e}\t{}\t{}",
+-        value[0], value[1], policy[0], policy[1], plan.root_policy_gap_upper_f64,
+-        plan.completed_operations, u8::from(plan.root_gate_met))?;
++    let (value, policy) = (
++        plan.optimal_value_intervals_f64[initial],
++        plan.policy_value_intervals_f64[initial],
++    );
++    writeln!(
++        out,
++        "ROOT\t{initial}\t{:.17e}\t{:.17e}\t{:.17e}\t{:.17e}\t{:.17e}\t{}\t{}",
++        value[0],
++        value[1],
++        policy[0],
++        policy[1],
++        plan.root_policy_gap_upper_f64,
++        plan.completed_operations,
++        u8::from(plan.root_gate_met)
++    )?;
+     let stats = plan.numeric_stats;
+-    writeln!(out, "NUMERIC\t{}\t{}\t{}\t{}\t{}\t{}", stats.center_point_calls, stats.linear_backups,
+-        stats.cosh_terms, stats.log_terms, stats.geometric_nodes, stats.tail_scalar_steps)?;
++    writeln!(
++        out,
++        "NUMERIC\t{}\t{}\t{}\t{}\t{}\t{}",
++        stats.center_point_calls,
++        stats.linear_backups,
++        stats.cosh_terms,
++        stats.log_terms,
++        stats.geometric_nodes,
++        stats.tail_scalar_steps
++    )?;
+     writeln!(out, "AUTHORITY\tDENY_ALL")?;
+     for (id, choice) in plan.choices.iter().enumerate() {
+         let selected = match choice {
+@@ -38,20 +81,40 @@
+             ProgressTailNduChoiceV1::WaitToDeadline => "TAIL".to_owned(),
+         };
+         let layer = plan.state_layers[id];
+-        let (value, policy) = (plan.optimal_value_intervals_f64[id], plan.policy_value_intervals_f64[id]);
+-        writeln!(out, "STATE\t{id}\t{layer}\t{selected}\t{:.17e}\t{:.17e}\t{:.17e}\t{:.17e}",
+-            value[0], value[1], policy[0], policy[1])?;
++        let (value, policy) = (
++            plan.optimal_value_intervals_f64[id],
++            plan.policy_value_intervals_f64[id],
++        );
++        writeln!(
++            out,
++            "STATE\t{id}\t{layer}\t{selected}\t{:.17e}\t{:.17e}\t{:.17e}\t{:.17e}",
++            value[0], value[1], policy[0], policy[1]
++        )?;
+         if !matches!(choice, ProgressTailNduChoiceV1::Terminal) {
+-            let (tail, services) = plan.action_intervals_f64[id].split_last().ok_or("missing macro")?;
++            let (tail, services) = plan.action_intervals_f64[id]
++                .split_last()
++                .ok_or("missing macro")?;
+             for (index, interval) in services.iter().enumerate() {
+-                writeln!(out, "ACTION\t{id}\t{index}\t{:.17e}\t{:.17e}", interval[0], interval[1])?;
++                writeln!(
++                    out,
++                    "ACTION\t{id}\t{index}\t{:.17e}\t{:.17e}",
++                    interval[0], interval[1]
++                )?;
+             }
+-            let remaining = plan.layer_count-1-layer;
+-            writeln!(out, "TAIL\t{id}\t{remaining}\t{:.17e}\t{:.17e}\t{}\t{}", tail[0], tail[1],
+-                u8::from(plan.tail_pruned_by_service[id]), u8::from(plan.tail_refined[id]))?;
++            let remaining = plan.layer_count - 1 - layer;
++            writeln!(
++                out,
++                "TAIL\t{id}\t{remaining}\t{:.17e}\t{:.17e}\t{}\t{}",
++                tail[0],
++                tail[1],
++                u8::from(plan.tail_pruned_by_service[id]),
++                u8::from(plan.tail_refined[id])
++            )?;
+         }
+     }
+-    if out.len() > 8_388_608 { return Err("output size bound".into()); }
++    if out.len() > 8_388_608 {
++        return Err("output size bound".into());
++    }
+     std::io::stdout().lock().write_all(out.as_bytes())?;
+     Ok(())
+ }
+--- before-fmt/codex-rs/hepta-bellman-operator/src/lib.rs
++++ after-fmt/codex-rs/hepta-bellman-operator/src/lib.rs
+@@ -19,7 +19,6 @@
+ 
+ mod authenticated;
+ mod dataset_bound;
+-mod progress_tail_ndu;
+ mod finite_moment_ndu;
+ mod joint_action_table;
+ mod joint_entropic;
+@@ -27,6 +26,7 @@
+ mod moment_ndu;
+ mod moment_ndu_enclosure;
+ mod owner_terminal;
++mod progress_tail_ndu;
+ pub use owner_terminal::FrozenTerminalCellV1;
+ pub use owner_terminal::TerminalCellError;
+ pub use owner_terminal::TerminalCellProfileV1;
+@@ -62,12 +62,6 @@
+ pub use dataset_bound::fit_transition_model_verified_v2;
+ pub use dataset_bound::verify_tabular_operator_plan_v2;
+ pub use dataset_bound::verify_world_model_dataset_v2;
+-pub use progress_tail_ndu::ProgressTailNduChoiceV1;
+-pub use progress_tail_ndu::ProgressTailNduErrorKindV1;
+-pub use progress_tail_ndu::ProgressTailNduErrorV1;
+-pub use progress_tail_ndu::ProgressTailNduPlanV1;
+-pub use progress_tail_ndu::ProgressTailNduNumericStatsV1;
+-pub use progress_tail_ndu::solve_progress_tail_ndu_tsv_controlled_v1;
+ pub use finite_moment_ndu::FiniteMomentNduChoiceV1;
+ pub use finite_moment_ndu::FiniteMomentNduErrorV1;
+ pub use finite_moment_ndu::FiniteMomentNduPlanV1;
+@@ -108,6 +102,12 @@
+ pub use moment_ndu::evaluate_moment_ndu_controlled_v1;
+ pub use moment_ndu_enclosure::MomentNduEnclosureV1;
+ pub use moment_ndu_enclosure::enclose_moment_ndu_at_value_controlled_v1;
++pub use progress_tail_ndu::ProgressTailNduChoiceV1;
++pub use progress_tail_ndu::ProgressTailNduErrorKindV1;
++pub use progress_tail_ndu::ProgressTailNduErrorV1;
++pub use progress_tail_ndu::ProgressTailNduNumericStatsV1;
++pub use progress_tail_ndu::ProgressTailNduPlanV1;
++pub use progress_tail_ndu::solve_progress_tail_ndu_tsv_controlled_v1;
+ pub use reference::ApplicabilityDecisionV1;
+ pub use reference::BellmanReferenceCellV1;
+ pub use reference::BellmanReferencePlanV1;
+--- before-fmt/codex-rs/hepta-bellman-operator/src/progress_tail_input.rs
++++ after-fmt/codex-rs/hepta-bellman-operator/src/progress_tail_input.rs
+@@ -1,99 +1,181 @@
+ //! Bounded new macro format. No change to the old finite-DAG parser.
+-use super::{Action, ErrorKind, Graph, Node, tick};
+-use crate::{MomentNduParametersV1, MomentNduProfileV1, WorkControlV1};
++use super::Action;
++use super::ErrorKind;
++use super::Graph;
++use super::Node;
++use super::tick;
++use crate::MomentNduParametersV1;
++use crate::MomentNduProfileV1;
++use crate::WorkControlV1;
+ use codex_hepta_types::Digest32;
+ 
+ const SCALE: u64 = 10_000_000_000;
+ const MAX_TICKS: u64 = 40_000_000_000;
+ 
+ struct Reader<'a, 'c> {
+-    lines: std::str::Lines<'a>, control: &'c WorkControlV1, completed: &'c mut u64,
++    lines: std::str::Lines<'a>,
++    control: &'c WorkControlV1,
++    completed: &'c mut u64,
+ }
+ impl<'a> Reader<'a, '_> {
+     fn row(&mut self, tag: &str, count: usize) -> Result<Vec<&'a str>, ErrorKind> {
+         tick(self.control, self.completed)?;
+-        let line = self.lines.next().ok_or(ErrorKind::InvalidInput("missing record"))?;
+-        if line.len() > 512 { return Err(ErrorKind::InvalidInput("line bound")); }
++        let line = self
++            .lines
++            .next()
++            .ok_or(ErrorKind::InvalidInput("missing record"))?;
++        if line.len() > 512 {
++            return Err(ErrorKind::InvalidInput("line bound"));
++        }
+         let fields: Vec<_> = line.split('\t').collect();
+-        if fields.len() != count || fields[0] != tag { return Err(ErrorKind::InvalidInput("record shape")); }
++        if fields.len() != count || fields[0] != tag {
++            return Err(ErrorKind::InvalidInput("record shape"));
++        }
+         Ok(fields)
+     }
+ }
+ 
+ fn integer(word: &str) -> Result<u64, ErrorKind> {
+-    if word.is_empty() || !word.bytes().all(|b| b.is_ascii_digit()) || (word.len() > 1 && word.starts_with('0')) {
++    if word.is_empty()
++        || !word.bytes().all(|b| b.is_ascii_digit())
++        || (word.len() > 1 && word.starts_with('0'))
++    {
+         return Err(ErrorKind::InvalidInput("noncanonical unsigned integer"));
+     }
+-    word.parse().map_err(|_| ErrorKind::InvalidInput("integer overflow"))
++    word.parse()
++        .map_err(|_| ErrorKind::InvalidInput("integer overflow"))
+ }
+ fn index(word: &str) -> Result<usize, ErrorKind> {
+     usize::try_from(integer(word)?).map_err(|_| ErrorKind::InvalidInput("index overflow"))
+ }
+ fn lower_hex(word: &str, length: usize) -> bool {
+-    word.len() == length && word.bytes().all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b))
++    word.len() == length
++        && word
++            .bytes()
++            .all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b))
+ }
+ fn word64(word: &str) -> Result<u64, ErrorKind> {
+-    if !lower_hex(word, 16) { return Err(ErrorKind::InvalidInput("noncanonical profile word")); }
++    if !lower_hex(word, 16) {
++        return Err(ErrorKind::InvalidInput("noncanonical profile word"));
++    }
+     u64::from_str_radix(word, 16).map_err(|_| ErrorKind::InvalidInput("profile word"))
+ }
+ 
+ /// Integer operands and exact dyadic comparison precede any F64 conversion.
+ fn admitted(ticks: u64, bound: f64) -> bool {
+-    if ticks > MAX_TICKS || !bound.is_finite() || bound < 0.0 { return false; }
+-    if ticks == 0 || bound >= 4.0 { return true; }
+-    if bound == 0.0 { return false; }
++    if ticks > MAX_TICKS || !bound.is_finite() || bound < 0.0 {
++        return false;
++    }
++    if ticks == 0 || bound >= 4.0 {
++        return true;
++    }
++    if bound == 0.0 {
++        return false;
++    }
+     let bits = bound.to_bits();
+     let exponent = ((bits >> 52) & 0x7ff) as i32;
+-    let fraction = bits & ((1_u64 << 52)-1);
+-    let (mantissa, power) = if exponent == 0 { (fraction, -1074) }
+-        else { (fraction | (1_u64 << 52), exponent-1075) };
++    let fraction = bits & ((1_u64 << 52) - 1);
++    let (mantissa, power) = if exponent == 0 {
++        (fraction, -1074)
++    } else {
++        (fraction | (1_u64 << 52), exponent - 1075)
++    };
+     let shift = (-power) as u32;
+-    if shift >= 128 { return false; }
++    if shift >= 128 {
++        return false;
++    }
+     let left = u128::from(ticks).checked_mul(1_u128 << shift);
+-    left.is_some_and(|value| value <= u128::from(SCALE)*u128::from(mantissa))
++    left.is_some_and(|value| value <= u128::from(SCALE) * u128::from(mantissa))
+ }
+ 
+ fn negative_ticks(ticks: u64, bound: f64) -> Result<[f64; 2], ErrorKind> {
+-    if !admitted(ticks, bound) { return Err(ErrorKind::InvalidInput("tick outside exact domain")); }
+-    if ticks == 0 { return Ok([0.0, 0.0]); }
+-    let value = -(ticks as f64/SCALE as f64);
++    if !admitted(ticks, bound) {
++        return Err(ErrorKind::InvalidInput("tick outside exact domain"));
++    }
++    if ticks == 0 {
++        return Ok([0.0, 0.0]);
++    }
++    let value = -(ticks as f64 / SCALE as f64);
+     Ok([value.next_down().max(-bound), value.next_up().min(0.0)])
+ }
+ fn terminal_word(word: &str, bound: f64) -> Result<[f64; 2], ErrorKind> {
+-    if word == "0" { return Ok([0.0, 0.0]); }
+-    let digits = word.strip_prefix('-').ok_or(ErrorKind::InvalidInput("positive terminal"))?;
++    if word == "0" {
++        return Ok([0.0, 0.0]);
++    }
++    let digits = word
++        .strip_prefix('-')
++        .ok_or(ErrorKind::InvalidInput("positive terminal"))?;
+     let loss = integer(digits)?;
+-    if loss == 0 { return Err(ErrorKind::InvalidInput("negative zero terminal")); }
++    if loss == 0 {
++        return Err(ErrorKind::InvalidInput("negative zero terminal"));
++    }
+     negative_ticks(loss, bound)
+ }
+ 
+-pub(super) fn parse(bytes: &[u8], control: &WorkControlV1, completed: &mut u64)
+-    -> Result<Graph, ErrorKind> {
+-    if bytes.is_empty() || bytes.len() > 2_097_152 || !bytes.ends_with(b"\n")
+-        || bytes.iter().any(|b| !b.is_ascii() || *b == b'\r' || *b == b' ') {
++pub(super) fn parse(
++    bytes: &[u8],
++    control: &WorkControlV1,
++    completed: &mut u64,
++) -> Result<Graph, ErrorKind> {
++    if bytes.is_empty()
++        || bytes.len() > 2_097_152
++        || !bytes.ends_with(b"\n")
++        || bytes
++            .iter()
++            .any(|b| !b.is_ascii() || *b == b'\r' || *b == b' ')
++    {
+         return Err(ErrorKind::InvalidInput("input framing or bound"));
+     }
+     let text = std::str::from_utf8(bytes).map_err(|_| ErrorKind::InvalidInput("input encoding"))?;
+-    let mut reader = Reader { lines: text.lines(), control, completed };
++    let mut reader = Reader {
++        lines: text.lines(),
++        control,
++        completed,
++    };
+     reader.row("HEPTA_PROGRESS_TAIL_NDU_V1", 1)?;
+     let bind = reader.row("BIND", 5)?;
+     let mut bindings = [Digest32::ZERO; 4];
+     for (out, value) in bindings.iter_mut().zip(&bind[1..]) {
+-        if !lower_hex(value, 64) { return Err(ErrorKind::InvalidInput("noncanonical binding")); }
+-        *out = value.parse().map_err(|_| ErrorKind::InvalidInput("binding digest"))?;
++        if !lower_hex(value, 64) {
++            return Err(ErrorKind::InvalidInput("noncanonical binding"));
++        }
++        *out = value
++            .parse()
++            .map_err(|_| ErrorKind::InvalidInput("binding digest"))?;
+     }
+     let row = reader.row("PROFILE", 7)?;
+     let mut words = [0_u64; 6];
+-    for (out, value) in words.iter_mut().zip(&row[1..]) { *out = word64(value)?; }
++    for (out, value) in words.iter_mut().zip(&row[1..]) {
++        *out = word64(value)?;
++    }
+     let p = words.map(f64::from_bits);
+     let profile = MomentNduProfileV1::new_monotone_range_v2(MomentNduParametersV1 {
+-        delta: p[0], rho: p[1], lambda: p[2], beta: p[3], bound: p[4], reward_bound: p[5],
+-    }).map_err(ErrorKind::Backup)?;
+-    if p[0] != 1.0 || p[4] > 4.0 { return Err(ErrorKind::InvalidInput("macro delta or enclosure domain")); }
++        delta: p[0],
++        rho: p[1],
++        lambda: p[2],
++        beta: p[3],
++        bound: p[4],
++        reward_bound: p[5],
++    })
++    .map_err(ErrorKind::Backup)?;
++    if p[0] != 1.0 || p[4] > 4.0 {
++        return Err(ErrorKind::InvalidInput("macro delta or enclosure domain"));
++    }
+     let row = reader.row("GRAPH", 6)?;
+-    let (layers, n, edges, initial) = (index(row[1])?, index(row[2])?, index(row[3])?, index(row[4])?);
+-    if !(1..=40).contains(&layers) || !(1..=4096).contains(&n) || edges > 16_384
+-        || initial >= n || integer(row[5])? != SCALE { return Err(ErrorKind::InvalidInput("graph bounds")); }
++    let (layers, n, edges, initial) = (
++        index(row[1])?,
++        index(row[2])?,
++        index(row[3])?,
++        index(row[4])?,
++    );
++    if !(1..=40).contains(&layers)
++        || !(1..=4096).contains(&n)
++        || edges > 16_384
++        || initial >= n
++        || integer(row[5])? != SCALE
++    {
++        return Err(ErrorKind::InvalidInput("graph bounds"));
++    }
+     let mut nodes = Vec::with_capacity(n);
+     let mut sizes = vec![0_usize; layers];
+     let mut previous_layer = 0;
+@@ -102,21 +184,36 @@
+         let row = reader.row("NODE", 4)?;
+         let (actual_id, layer, count) = (index(row[1])?, index(row[2])?, index(row[3])?);
+         if actual_id != id || layer >= layers || layer < previous_layer || count > 15 {
+-            return Err(ErrorKind::InvalidInput("node order or service action bound"));
++            return Err(ErrorKind::InvalidInput(
++                "node order or service action bound",
++            ));
+         }
+         sizes[layer] += 1;
+-        if sizes[layer] > 128 { return Err(ErrorKind::InvalidInput("layer width")); }
++        if sizes[layer] > 128 {
++            return Err(ErrorKind::InvalidInput("layer width"));
++        }
+         previous_layer = layer;
+-        if layer+1 == layers {
+-            if count != 0 { return Err(ErrorKind::InvalidInput("terminal with actions")); }
++        if layer + 1 == layers {
++            if count != 0 {
++                return Err(ErrorKind::InvalidInput("terminal with actions"));
++            }
+             let row = reader.row("TERMINAL", 3)?;
+-            if index(row[1])? != id { return Err(ErrorKind::InvalidInput("terminal identity")); }
+-            nodes.push(Node::Terminal { layer, value: terminal_word(row[2], p[4])? });
++            if index(row[1])? != id {
++                return Err(ErrorKind::InvalidInput("terminal identity"));
++            }
++            nodes.push(Node::Terminal {
++                layer,
++                value: terminal_word(row[2], p[4])?,
++            });
+         } else {
+-            seen_edges += count+1;
+-            if seen_edges > edges { return Err(ErrorKind::InvalidInput("edge and macro count exceeded")); }
++            seen_edges += count + 1;
++            if seen_edges > edges {
++                return Err(ErrorKind::InvalidInput("edge and macro count exceeded"));
++            }
+             let row = reader.row("TAIL", 4)?;
+-            if index(row[1])? != id { return Err(ErrorKind::InvalidInput("tail identity")); }
++            if index(row[1])? != id {
++                return Err(ErrorKind::InvalidInput("tail identity"));
++            }
+             let terminal = terminal_word(row[2], p[4])?;
+             let wait_reward = negative_ticks(integer(row[3])?, p[5])?;
+             let mut actions = Vec::with_capacity(count);
+@@ -125,12 +222,24 @@
+                 if index(row[1])? != id || index(row[2])? != order {
+                     return Err(ErrorKind::InvalidInput("action order"));
+                 }
+-                actions.push(Action { reward: negative_ticks(integer(row[3])?, p[5])?, next: index(row[4])? });
+-            }
+-            nodes.push(Node::Decision { layer, actions, terminal, wait_reward });
+-        }
+-    }
+-    if reader.lines.next().is_some() || seen_edges != edges || sizes.contains(&0) || nodes[initial].layer() != 0 {
++                actions.push(Action {
++                    reward: negative_ticks(integer(row[3])?, p[5])?,
++                    next: index(row[4])?,
++                });
++            }
++            nodes.push(Node::Decision {
++                layer,
++                actions,
++                terminal,
++                wait_reward,
++            });
++        }
++    }
++    if reader.lines.next().is_some()
++        || seen_edges != edges
++        || sizes.contains(&0)
++        || nodes[initial].layer() != 0
++    {
+         return Err(ErrorKind::InvalidInput("record count or initial layer"));
+     }
+     for node in &nodes {
+@@ -138,11 +247,21 @@
+         if let Node::Decision { layer, actions, .. } = node {
+             for action in actions {
+                 tick(control, completed)?;
+-                if action.next >= n || nodes[action.next].layer() != layer+1 {
+-                    return Err(ErrorKind::InvalidInput("service edge must enter next layer"));
++                if action.next >= n || nodes[action.next].layer() != layer + 1 {
++                    return Err(ErrorKind::InvalidInput(
++                        "service edge must enter next layer",
++                    ));
+                 }
+             }
+         }
+     }
+-    Ok(Graph { profile, words, bindings, nodes, layers, edges, initial })
+-}
++    Ok(Graph {
++        profile,
++        words,
++        bindings,
++        nodes,
++        layers,
++        edges,
++        initial,
++    })
++}
+--- before-fmt/codex-rs/hepta-bellman-operator/src/progress_tail_ndu.rs
++++ after-fmt/codex-rs/hepta-bellman-operator/src/progress_tail_ndu.rs
+@@ -1,10 +1,18 @@
+ //! New deterministic progress graph with explicit WAIT-to-deadline macros.
+-use crate::{MomentNduError, MomentNduProfileV1, WorkControlV1, moment_ndu};
+-use codex_hepta_types::{AuthorityPosture, Digest32};
+-use std::{error::Error, fmt};
++use crate::MomentNduError;
++use crate::MomentNduProfileV1;
++use crate::WorkControlV1;
++use crate::moment_ndu;
++use codex_hepta_types::AuthorityPosture;
++use codex_hepta_types::Digest32;
++use std::error::Error;
++use std::fmt;
+ 
+ #[derive(Clone, Debug, Eq, PartialEq)]
+-pub enum ProgressTailNduErrorKindV1 { InvalidInput(&'static str), Backup(MomentNduError) }
++pub enum ProgressTailNduErrorKindV1 {
++    InvalidInput(&'static str),
++    Backup(MomentNduError),
++}
+ use ProgressTailNduErrorKindV1 as ErrorKind;
+ 
+ #[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
+@@ -25,12 +33,18 @@
+     pub numeric_stats: ProgressTailNduNumericStatsV1,
+ }
+ impl fmt::Display for ProgressTailNduErrorV1 {
+-    fn fmt(&self, output: &mut fmt::Formatter<'_>) -> fmt::Result { write!(output, "{self:?}") }
++    fn fmt(&self, output: &mut fmt::Formatter<'_>) -> fmt::Result {
++        write!(output, "{self:?}")
++    }
+ }
+ impl Error for ProgressTailNduErrorV1 {}
+ 
+ #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+-pub enum ProgressTailNduChoiceV1 { Terminal, Action(usize), WaitToDeadline }
++pub enum ProgressTailNduChoiceV1 {
++    Terminal,
++    Action(usize),
++    WaitToDeadline,
++}
+ 
+ #[derive(Clone, Debug, PartialEq)]
+ pub struct ProgressTailNduPlanV1 {
+@@ -55,19 +69,37 @@
+     pub authority: AuthorityPosture,
+ }
+ 
+-struct Action { reward: [f64; 2], next: usize }
++struct Action {
++    reward: [f64; 2],
++    next: usize,
++}
+ enum Node {
+-    Terminal { layer: usize, value: [f64; 2] },
+-    Decision { layer: usize, actions: Vec<Action>, terminal: [f64; 2], wait_reward: [f64; 2] },
++    Terminal {
++        layer: usize,
++        value: [f64; 2],
++    },
++    Decision {
++        layer: usize,
++        actions: Vec<Action>,
++        terminal: [f64; 2],
++        wait_reward: [f64; 2],
++    },
+ }
+ impl Node {
+     fn layer(&self) -> usize {
+-        match self { Self::Terminal { layer, .. } | Self::Decision { layer, .. } => *layer }
++        match self {
++            Self::Terminal { layer, .. } | Self::Decision { layer, .. } => *layer,
++        }
+     }
+ }
+ struct Graph {
+-    profile: MomentNduProfileV1, words: [u64; 6], bindings: [Digest32; 4],
+-    nodes: Vec<Node>, layers: usize, edges: usize, initial: usize,
++    profile: MomentNduProfileV1,
++    words: [u64; 6],
++    bindings: [Digest32; 4],
++    nodes: Vec<Node>,
++    layers: usize,
++    edges: usize,
++    initial: usize,
+ }
+ 
+ fn tick(control: &WorkControlV1, completed: &mut u64) -> Result<(), ErrorKind> {
+@@ -77,17 +109,25 @@
+ /// Conditional on the supplied deterministic macro model. This API does not
+ /// establish the caller's WAIT exchange condition or authorize model execution.
+ /// One counter includes parse/validation, all actions, all tails and policy work.
+-pub fn solve_progress_tail_ndu_tsv_controlled_v1(bytes: &[u8], control: &WorkControlV1)
+-    -> Result<ProgressTailNduPlanV1, ProgressTailNduErrorV1> {
++pub fn solve_progress_tail_ndu_tsv_controlled_v1(
++    bytes: &[u8],
++    control: &WorkControlV1,
++) -> Result<ProgressTailNduPlanV1, ProgressTailNduErrorV1> {
+     let mut completed = 0;
+     let mut stats = NumericStats::default();
+     solve(bytes, control, &mut completed, &mut stats).map_err(|kind| ProgressTailNduErrorV1 {
+-        kind, completed_operations: completed, numeric_stats: stats,
++        kind,
++        completed_operations: completed,
++        numeric_stats: stats,
+     })
+ }
+ 
+-fn solve(bytes: &[u8], control: &WorkControlV1, completed: &mut u64, stats: &mut NumericStats)
+-    -> Result<ProgressTailNduPlanV1, ErrorKind> {
++fn solve(
++    bytes: &[u8],
++    control: &WorkControlV1,
++    completed: &mut u64,
++    stats: &mut NumericStats,
++) -> Result<ProgressTailNduPlanV1, ErrorKind> {
+     tick(control, completed)?;
+     let graph = input::parse(bytes, control, completed)?;
+     let n = graph.nodes.len();
+@@ -97,24 +137,41 @@
+     let mut all_actions = vec![Vec::new(); n];
+     let mut pruned = vec![false; n];
+     let mut refined = vec![false; n];
+-    let mut arithmetic = numeric::Numeric { control, completed, stats };
++    let mut arithmetic = numeric::Numeric {
++        control,
++        completed,
++        stats,
++    };
+     for state in (0..n).rev() {
+         arithmetic.tick()?;
+         match &graph.nodes[state] {
+-            Node::Terminal { value, .. } => { optimal[state] = *value; policy[state] = *value; }
+-            Node::Decision { layer, actions, terminal, wait_reward } => {
++            Node::Terminal { value, .. } => {
++                optimal[state] = *value;
++                policy[state] = *value;
++            }
++            Node::Decision {
++                layer,
++                actions,
++                terminal,
++                wait_reward,
++            } => {
+                 let mut best = [f64::NEG_INFINITY; 2];
+                 let mut chosen = None;
+                 for (index, action) in actions.iter().enumerate() {
+                     arithmetic.tick()?;
+-                    let value = arithmetic.backup(&graph.profile, optimal[action.next], action.reward)?;
+-                    if value[0] > best[0] { best[0] = value[0]; chosen = Some(index); }
++                    let value =
++                        arithmetic.backup(&graph.profile, optimal[action.next], action.reward)?;
++                    if value[0] > best[0] {
++                        best[0] = value[0];
++                        chosen = Some(index);
++                    }
+                     best[1] = best[1].max(value[1]);
+                     all_actions[state].push(value);
+                 }
+-                let remaining = u32::try_from(graph.layers-1-layer)
++                let remaining = u32::try_from(graph.layers - 1 - layer)
+                     .map_err(|_| ErrorKind::InvalidInput("tail length conversion"))?;
+-                let coarse = arithmetic.tail_coarse(&graph.profile, *terminal, *wait_reward, remaining)?;
++                let coarse =
++                    arithmetic.tail_coarse(&graph.profile, *terminal, *wait_reward, remaining)?;
+                 arithmetic.tick()?;
+                 let tail = if coarse[1] <= best[0] {
+                     pruned[state] = true;
+@@ -137,12 +194,16 @@
+                     intersection
+                 };
+                 all_actions[state].push(tail);
+-                if tail[0] > best[0] { best[0] = tail[0]; chosen = None; }
++                if tail[0] > best[0] {
++                    best[0] = tail[0];
++                    chosen = None;
++                }
+                 best[1] = best[1].max(tail[1]);
+                 optimal[state] = best;
+                 if let Some(index) = chosen {
+                     let action = &actions[index];
+-                    policy[state] = arithmetic.backup(&graph.profile, policy[action.next], action.reward)?;
++                    policy[state] =
++                        arithmetic.backup(&graph.profile, policy[action.next], action.reward)?;
+                     choices[state] = ProgressTailNduChoiceV1::Action(index);
+                 } else {
+                     // The macro has one fixed policy, independent of other decisions.
+@@ -150,25 +211,40 @@
+                     choices[state] = ProgressTailNduChoiceV1::WaitToDeadline;
+                 }
+                 if optimal[state][1] < policy[state][0] {
+-                    return Err(ErrorKind::InvalidInput("optimal and policy intervals disagree"));
++                    return Err(ErrorKind::InvalidInput(
++                        "optimal and policy intervals disagree",
++                    ));
+                 }
+             }
+         }
+     }
+     arithmetic.tick()?;
+-    let gap = (optimal[graph.initial][1]-policy[graph.initial][0]).next_up()
++    let gap = (optimal[graph.initial][1] - policy[graph.initial][0])
++        .next_up()
+         .min(graph.profile.parameters.bound);
+-    if !gap.is_finite() || gap < 0.0 { return Err(ErrorKind::InvalidInput("invalid policy gap")); }
++    if !gap.is_finite() || gap < 0.0 {
++        return Err(ErrorKind::InvalidInput("invalid policy gap"));
++    }
+     let digest = Digest32::of_bytes(bytes);
+     arithmetic.tick()?;
+     Ok(ProgressTailNduPlanV1 {
+-        input_digest: digest, binding_digests: graph.bindings, profile_words: graph.words,
+-        layer_count: graph.layers, edge_count_including_macros: graph.edges, initial_state: graph.initial,
+-        state_layers: graph.nodes.iter().map(Node::layer).collect(), choices,
+-        optimal_value_intervals_f64: optimal, policy_value_intervals_f64: policy,
+-        action_intervals_f64: all_actions, tail_pruned_by_service: pruned, tail_refined: refined,
+-        root_policy_gap_upper_f64: gap, root_gate_met: gap <= 1e-8,
+-        completed_operations: *arithmetic.completed, numeric_stats: *arithmetic.stats,
++        input_digest: digest,
++        binding_digests: graph.bindings,
++        profile_words: graph.words,
++        layer_count: graph.layers,
++        edge_count_including_macros: graph.edges,
++        initial_state: graph.initial,
++        state_layers: graph.nodes.iter().map(Node::layer).collect(),
++        choices,
++        optimal_value_intervals_f64: optimal,
++        policy_value_intervals_f64: policy,
++        action_intervals_f64: all_actions,
++        tail_pruned_by_service: pruned,
++        tail_refined: refined,
++        root_policy_gap_upper_f64: gap,
++        root_gate_met: gap <= 1e-8,
++        completed_operations: *arithmetic.completed,
++        numeric_stats: *arithmetic.stats,
+         authority: AuthorityPosture::DENY_ALL,
+     })
+ }
+--- before-fmt/codex-rs/hepta-bellman-operator/src/progress_tail_ndu_tests.rs
++++ after-fmt/codex-rs/hepta-bellman-operator/src/progress_tail_ndu_tests.rs
+@@ -6,10 +6,15 @@
+     format!("HEPTA_PROGRESS_TAIL_NDU_V1\nBIND\t{}\t{}\t{}\t{}\nPROFILE\t{words}\nGRAPH\t{shape}\t10000000000\n{body}",
+         "0".repeat(64), "1".repeat(64), "2".repeat(64), "3".repeat(64)).into_bytes()
+ }
+-fn linear() -> [f64; 6] { [1.0, 1.0, 0.0, 0.0, 4.0, 0.5] }
++fn linear() -> [f64; 6] {
++    [1.0, 1.0, 0.0, 0.0, 4.0, 0.5]
++}
+ fn control() -> WorkControlV1 {
+-    WorkControlV1::new(/*max_duration_millis*/ 2_000, /*max_operations*/ 2_000_000)
+-        .unwrap_or_else(|error| panic!("{error:?}")).0
++    WorkControlV1::new(
++        /*max_duration_millis*/ 2_000, /*max_operations*/ 2_000_000,
++    )
++    .unwrap_or_else(|error| panic!("{error:?}"))
++    .0
+ }
+ fn solve(bytes: &[u8]) -> ProgressTailNduPlanV1 {
+     solve_progress_tail_ndu_tsv_controlled_v1(bytes, &control())
+@@ -18,36 +23,67 @@
+ fn forced_tail(profile: [f64; 6], horizon: usize, loss: u64, fee: u64) -> Vec<u8> {
+     let mut body = String::new();
+     for layer in 0..horizon {
+-        body.push_str(&format!("NODE\t{layer}\t{layer}\t0\nTAIL\t{layer}\t-{loss}\t{fee}\n"));
+-    }
+-    body.push_str(&format!("NODE\t{horizon}\t{horizon}\t0\nTERMINAL\t{horizon}\t-{loss}\n"));
+-    graph(profile, &format!("{}\t{}\t{horizon}\t0", horizon+1, horizon+1), &body)
++        body.push_str(&format!(
++            "NODE\t{layer}\t{layer}\t0\nTAIL\t{layer}\t-{loss}\t{fee}\n"
++        ));
++    }
++    body.push_str(&format!(
++        "NODE\t{horizon}\t{horizon}\t0\nTERMINAL\t{horizon}\t-{loss}\n"
++    ));
++    graph(
++        profile,
++        &format!("{}\t{}\t{horizon}\t0", horizon + 1, horizon + 1),
++        &body,
++    )
+ }
+ fn encloses(interval: [f64; 2], exact: f64) {
+-    assert!(interval[0] <= exact && exact <= interval[1], "{interval:?} excludes {exact:?}");
++    assert!(
++        interval[0] <= exact && exact <= interval[1],
++        "{interval:?} excludes {exact:?}"
++    );
+ }
+ 
+ #[test]
+ fn macro_contains_exactly_the_declared_number_of_waits() {
+     for (horizon, exact) in [(0, -1.0), (1, -0.625), (2, -0.4375)] {
+-        let result = solve(&forced_tail(linear(), horizon, 10_000_000_000, 2_500_000_000));
++        let result = solve(&forced_tail(
++            linear(),
++            horizon,
++            10_000_000_000,
++            2_500_000_000,
++        ));
+         encloses(result.optimal_value_intervals_f64[0], exact);
+         encloses(result.policy_value_intervals_f64[0], exact);
+         assert!(result.root_policy_gap_upper_f64 < 1e-10);
+         assert_eq!(result.numeric_stats.center_point_calls, 0);
+         assert_eq!(result.numeric_stats.tail_scalar_steps, 0);
+-        assert_eq!(result.choices[0], if horizon == 0 { ProgressTailNduChoiceV1::Terminal }
+-            else { ProgressTailNduChoiceV1::WaitToDeadline });
++        assert_eq!(
++            result.choices[0],
++            if horizon == 0 {
++                ProgressTailNduChoiceV1::Terminal
++            } else {
++                ProgressTailNduChoiceV1::WaitToDeadline
++            }
++        );
+     }
+ }
+ 
+ #[test]
+ fn a_service_then_a_tail_propagates_the_selected_complete_policy() {
+-    let bytes = graph(linear(), "3\t3\t3\t0",
+-        "NODE\t0\t0\t1\nTAIL\t0\t-40000000000\t2500000000\nACTION\t0\t0\t1250000000\t1\nNODE\t1\t1\t0\nTAIL\t1\t-10000000000\t2500000000\nNODE\t2\t2\t0\nTERMINAL\t2\t-10000000000\n");
++    let bytes = graph(
++        linear(),
++        "3\t3\t3\t0",
++        "NODE\t0\t0\t1\nTAIL\t0\t-40000000000\t2500000000\nACTION\t0\t0\t1250000000\t1\nNODE\t1\t1\t0\nTAIL\t1\t-10000000000\t2500000000\nNODE\t2\t2\t0\nTERMINAL\t2\t-10000000000\n",
++    );
+     let result = solve(&bytes);
+-    assert_eq!(result.choices, vec![ProgressTailNduChoiceV1::Action(0),
+-        ProgressTailNduChoiceV1::WaitToDeadline, ProgressTailNduChoiceV1::Terminal]);
++    assert_eq!(
++        result.choices,
++        vec![
++            ProgressTailNduChoiceV1::Action(0),
++            ProgressTailNduChoiceV1::WaitToDeadline,
++            ProgressTailNduChoiceV1::Terminal
++        ]
++    );
+     for (state, exact) in [-0.375, -0.625, -1.0].into_iter().enumerate() {
+         encloses(result.optimal_value_intervals_f64[state], exact);
+         encloses(result.policy_value_intervals_f64[state], exact);
+@@ -59,8 +95,11 @@
+ 
+ #[test]
+ fn a_strict_service_bound_prunes_a_nonlinear_wait_tail() {
+-    let bytes = graph([1.0, 1.0, 0.25, 0.1, 4.0, 0.5], "2\t2\t2\t0",
+-        "NODE\t0\t0\t1\nTAIL\t0\t-20000000000\t0\nACTION\t0\t0\t0\t1\nNODE\t1\t1\t0\nTERMINAL\t1\t0\n");
++    let bytes = graph(
++        [1.0, 1.0, 0.25, 0.1, 4.0, 0.5],
++        "2\t2\t2\t0",
++        "NODE\t0\t0\t1\nTAIL\t0\t-20000000000\t0\nACTION\t0\t0\t0\t1\nNODE\t1\t1\t0\nTERMINAL\t1\t0\n",
++    );
+     let result = solve(&bytes);
+     assert_eq!(result.choices[0], ProgressTailNduChoiceV1::Action(0));
+     assert!(result.tail_pruned_by_service[0]);
+@@ -72,7 +111,12 @@
+ 
+ #[test]
+ fn a_forced_nonlinear_high_negative_tail_uses_bounded_refinement() {
+-    let bytes = forced_tail([1.0, 0.02, 0.005, 0.1, 4.0, 0.02], 2, 40_000_000_000, 100_000_000);
++    let bytes = forced_tail(
++        [1.0, 0.02, 0.005, 0.1, 4.0, 0.02],
++        2,
++        40_000_000_000,
++        100_000_000,
++    );
+     let result = solve(&bytes);
+     assert!(result.tail_refined[0]);
+     assert!(!result.tail_pruned_by_service[0]);
+@@ -88,7 +132,7 @@
+ #[test]
+ fn the_maximum_horizon_linear_tail_matches_its_dyadic_closed_form() {
+     let result = solve(&forced_tail(linear(), 39, 10_000_000_000, 2_500_000_000));
+-    let exact = -0.25-0.75/((1_u64 << 39) as f64);
++    let exact = -0.25 - 0.75 / ((1_u64 << 39) as f64);
+     encloses(result.optimal_value_intervals_f64[0], exact);
+     encloses(result.policy_value_intervals_f64[0], exact);
+     assert_eq!(result.numeric_stats.center_point_calls, 0);
+@@ -98,40 +142,73 @@
+ 
+ #[test]
+ fn exact_tick_admission_and_semantic_shape_are_rejected_before_a_plan() {
+-    let mut profile = linear(); profile[5] = 0.25;
++    let mut profile = linear();
++    profile[5] = 0.25;
+     let bytes = forced_tail(profile, 1, 10_000_000_000, 2_500_000_000);
+     assert!(solve_progress_tail_ndu_tsv_controlled_v1(&bytes, &control()).is_ok());
+     profile[5] = 0.25_f64.next_down();
+     let error = solve_progress_tail_ndu_tsv_controlled_v1(
+-        &forced_tail(profile, 1, 10_000_000_000, 2_500_000_000), &control()).unwrap_err();
+-    assert_eq!(error.kind, ErrorKind::InvalidInput("tick outside exact domain"));
++        &forced_tail(profile, 1, 10_000_000_000, 2_500_000_000),
++        &control(),
++    )
++    .unwrap_err();
++    assert_eq!(
++        error.kind,
++        ErrorKind::InvalidInput("tick outside exact domain")
++    );
+     let valid = String::from_utf8(bytes).unwrap_or_else(|error| panic!("{error:?}"));
+-    for bad in [valid.replace("TAIL\t0\t-10000000000", "TAIL\t1\t-10000000000"),
+-                valid.replace("TAIL\t0\t-10000000000", "TAIL\t0\t-0"),
+-                valid.replace("TAIL\t0\t-10000000000", "TAIL\t0\t10000000000"),
+-                valid.replace("NODE\t0\t0\t0", "NODE\t0\t0\t16"),
+-                valid.replace(&"0".repeat(64), &"A".repeat(64))] {
++    for bad in [
++        valid.replace("TAIL\t0\t-10000000000", "TAIL\t1\t-10000000000"),
++        valid.replace("TAIL\t0\t-10000000000", "TAIL\t0\t-0"),
++        valid.replace("TAIL\t0\t-10000000000", "TAIL\t0\t10000000000"),
++        valid.replace("NODE\t0\t0\t0", "NODE\t0\t0\t16"),
++        valid.replace(&"0".repeat(64), &"A".repeat(64)),
++    ] {
+         assert!(solve_progress_tail_ndu_tsv_controlled_v1(bad.as_bytes(), &control()).is_err());
+     }
+-    let mut other_delta = linear(); other_delta[0] = 2.0;
+-    assert!(solve_progress_tail_ndu_tsv_controlled_v1(
+-        &forced_tail(other_delta, 1, 10_000_000_000, 0), &control()).is_err());
++    let mut other_delta = linear();
++    other_delta[0] = 2.0;
++    assert!(
++        solve_progress_tail_ndu_tsv_controlled_v1(
++            &forced_tail(other_delta, 1, 10_000_000_000, 0),
++            &control()
++        )
++        .is_err()
++    );
+ }
+ 
+ #[test]
+ fn the_shared_counter_cancels_or_exhausts_without_returning_a_policy() {
+-    let bytes = forced_tail([1.0, 0.02, 0.005, 0.1, 4.0, 0.02], 2, 40_000_000_000, 100_000_000);
++    let bytes = forced_tail(
++        [1.0, 0.02, 0.005, 0.1, 4.0, 0.02],
++        2,
++        40_000_000_000,
++        100_000_000,
++    );
+     let count = solve(&bytes).completed_operations;
+-    let (short, _) = WorkControlV1::new(/*max_duration_millis*/ 2_000, /*max_operations*/ count-1)
+-        .unwrap_or_else(|error| panic!("{error:?}"));
++    let (short, _) = WorkControlV1::new(
++        /*max_duration_millis*/ 2_000,
++        /*max_operations*/ count - 1,
++    )
++    .unwrap_or_else(|error| panic!("{error:?}"));
+     let error = solve_progress_tail_ndu_tsv_controlled_v1(&bytes, &short).unwrap_err();
+-    assert_eq!(error.kind, ErrorKind::Backup(MomentNduError::WorkControl(WorkControlError::OperationBudgetExceeded)));
++    assert_eq!(
++        error.kind,
++        ErrorKind::Backup(MomentNduError::WorkControl(
++            WorkControlError::OperationBudgetExceeded
++        ))
++    );
+     assert_eq!(error.completed_operations, count);
+-    let (cancelled, token) = WorkControlV1::new(/*max_duration_millis*/ 2_000, /*max_operations*/ 2_000_000)
+-        .unwrap_or_else(|error| panic!("{error:?}"));
++    let (cancelled, token) = WorkControlV1::new(
++        /*max_duration_millis*/ 2_000, /*max_operations*/ 2_000_000,
++    )
++    .unwrap_or_else(|error| panic!("{error:?}"));
+     token.cancel();
+     let error = solve_progress_tail_ndu_tsv_controlled_v1(&bytes, &cancelled).unwrap_err();
+-    assert_eq!(error.kind, ErrorKind::Backup(MomentNduError::WorkControl(WorkControlError::Cancelled)));
++    assert_eq!(
++        error.kind,
++        ErrorKind::Backup(MomentNduError::WorkControl(WorkControlError::Cancelled))
++    );
+     assert_eq!(error.completed_operations, 1);
+     assert_eq!(error.numeric_stats, NumericStats::default());
+ }
+--- before-fmt/codex-rs/hepta-bellman-operator/src/progress_tail_numeric.rs
++++ after-fmt/codex-rs/hepta-bellman-operator/src/progress_tail_numeric.rs
+@@ -1,20 +1,34 @@
+ //! Deterministic delta=1 arithmetic; separate from all qualified older kernels.
+-use super::{ErrorKind, NumericStats};
+-use crate::{MomentContinuationAtomV1, MomentNduProfileV1, WorkControlV1, moment_ndu};
++use super::ErrorKind;
++use super::NumericStats;
++use crate::MomentContinuationAtomV1;
++use crate::MomentNduProfileV1;
++use crate::WorkControlV1;
++use crate::moment_ndu;
+ 
+ const SERIES_TAIL_TARGET: f64 = 1e-14;
+ 
+ #[derive(Clone, Copy, Debug)]
+-struct Interval { lo: f64, hi: f64 }
++struct Interval {
++    lo: f64,
++    hi: f64,
++}
+ impl Interval {
+-    fn point(value: f64) -> Self { Self { lo: value, hi: value } }
++    fn point(value: f64) -> Self {
++        Self {
++            lo: value,
++            hi: value,
++        }
++    }
+     fn checked(self) -> Result<Self, ErrorKind> {
+         if !self.lo.is_finite() || !self.hi.is_finite() || self.lo > self.hi {
+             return Err(ErrorKind::InvalidInput("invalid arithmetic interval"));
+         }
+         Ok(self)
+     }
+-    fn array(self) -> [f64; 2] { [self.lo, self.hi] }
++    fn array(self) -> [f64; 2] {
++        [self.lo, self.hi]
++    }
+ }
+ 
+ pub(super) struct Numeric<'a> {
+@@ -29,34 +43,66 @@
+     }
+     fn add(&mut self, a: Interval, b: Interval) -> Result<Interval, ErrorKind> {
+         self.tick()?;
+-        Interval { lo: (a.lo+b.lo).next_down(), hi: (a.hi+b.hi).next_up() }.checked()
++        Interval {
++            lo: (a.lo + b.lo).next_down(),
++            hi: (a.hi + b.hi).next_up(),
++        }
++        .checked()
+     }
+     fn sub(&mut self, a: Interval, b: Interval) -> Result<Interval, ErrorKind> {
+         self.tick()?;
+-        Interval { lo: (a.lo-b.hi).next_down(), hi: (a.hi-b.lo).next_up() }.checked()
++        Interval {
++            lo: (a.lo - b.hi).next_down(),
++            hi: (a.hi - b.lo).next_up(),
++        }
++        .checked()
+     }
+     fn mul(&mut self, a: Interval, b: Interval) -> Result<Interval, ErrorKind> {
+         self.tick()?;
+-        let values = [a.lo*b.lo, a.lo*b.hi, a.hi*b.lo, a.hi*b.hi];
+-        Interval { lo: values.into_iter().fold(f64::INFINITY, f64::min).next_down(),
+-            hi: values.into_iter().fold(f64::NEG_INFINITY, f64::max).next_up() }.checked()
++        let values = [a.lo * b.lo, a.lo * b.hi, a.hi * b.lo, a.hi * b.hi];
++        Interval {
++            lo: values.into_iter().fold(f64::INFINITY, f64::min).next_down(),
++            hi: values
++                .into_iter()
++                .fold(f64::NEG_INFINITY, f64::max)
++                .next_up(),
++        }
++        .checked()
+     }
+     fn div(&mut self, a: Interval, b: Interval) -> Result<Interval, ErrorKind> {
+         self.tick()?;
+-        if b.lo <= 0.0 { return Err(ErrorKind::InvalidInput("nonpositive interval denominator")); }
+-        let values = [a.lo/b.lo, a.lo/b.hi, a.hi/b.lo, a.hi/b.hi];
+-        Interval { lo: values.into_iter().fold(f64::INFINITY, f64::min).next_down(),
+-            hi: values.into_iter().fold(f64::NEG_INFINITY, f64::max).next_up() }.checked()
++        if b.lo <= 0.0 {
++            return Err(ErrorKind::InvalidInput("nonpositive interval denominator"));
++        }
++        let values = [a.lo / b.lo, a.lo / b.hi, a.hi / b.lo, a.hi / b.hi];
++        Interval {
++            lo: values.into_iter().fold(f64::INFINITY, f64::min).next_down(),
++            hi: values
++                .into_iter()
++                .fold(f64::NEG_INFINITY, f64::max)
++                .next_up(),
++        }
++        .checked()
+     }
+     fn clip(&mut self, value: Interval, lower: f64, upper: f64) -> Result<Interval, ErrorKind> {
+         self.tick()?;
+-        Interval { lo: value.lo.max(lower), hi: value.hi.min(upper) }.checked()
++        Interval {
++            lo: value.lo.max(lower),
++            hi: value.hi.min(upper),
++        }
++        .checked()
+     }
+     fn checked_input(&mut self, value: [f64; 2], bound: f64) -> Result<Interval, ErrorKind> {
+         self.tick()?;
+-        let interval = Interval { lo: value[0], hi: value[1] }.checked()?;
++        let interval = Interval {
++            lo: value[0],
++            hi: value[1],
++        }
++        .checked()?;
+         if interval.lo < -bound || interval.hi > 0.0 {
+-            return Err(ErrorKind::InvalidInput("input interval outside admitted negative domain"));
++            return Err(ErrorKind::InvalidInput(
++                "input interval outside admitted negative domain",
++            ));
+         }
+         Ok(interval)
+     }
+@@ -65,7 +111,9 @@
+         if !value.is_finite() || value.abs() > 4.0 {
+             return Err(ErrorKind::InvalidInput("log cosh domain"));
+         }
+-        if value == 0.0 { return Ok(Interval::point(0.0)); }
++        if value == 0.0 {
++            return Ok(Interval::point(0.0));
++        }
+         let one = Interval::point(1.0);
+         let raw_square = self.mul(Interval::point(value), Interval::point(value))?;
+         let square = self.clip(raw_square, 0.0, f64::MAX)?;
+@@ -74,22 +122,36 @@
+             self.tick()?;
+             self.stats.cosh_terms += 1;
+             let product = self.mul(term, square)?;
+-            term = self.div(product, Interval::point(f64::from((2*k-1)*(2*k))))?;
++            term = self.div(product, Interval::point(f64::from((2 * k - 1) * (2 * k))))?;
+             sum = self.add(sum, term)?;
+             let product = self.mul(term, square)?;
+-            let next = self.div(product, Interval::point(f64::from((2*k+1)*(2*k+2))))?;
+-            let ratio = self.div(square, Interval::point(f64::from((2*k+3)*(2*k+4))))?;
++            let next = self.div(
++                product,
++                Interval::point(f64::from((2 * k + 1) * (2 * k + 2))),
++            )?;
++            let ratio = self.div(
++                square,
++                Interval::point(f64::from((2 * k + 3) * (2 * k + 4))),
++            )?;
+             let denominator = self.sub(one, ratio)?;
+             let tail = self.div(next, denominator)?;
+             let upper = self.add(sum, tail)?;
+-            cosh = Interval { lo: sum.lo.max(1.0), hi: upper.hi }.checked()?;
+-            if tail.hi <= SERIES_TAIL_TARGET { break; }
++            cosh = Interval {
++                lo: sum.lo.max(1.0),
++                hi: upper.hi,
++            }
++            .checked()?;
++            if tail.hi <= SERIES_TAIL_TARGET {
++                break;
++            }
+         }
+         let numerator = self.sub(cosh, one)?;
+         let denominator = self.add(cosh, one)?;
+         let raw_t = self.div(numerator, denominator)?;
+         let t = self.clip(raw_t, 0.0, f64::MAX)?;
+-        if t.hi >= 1.0 { return Err(ErrorKind::InvalidInput("log series domain")); }
++        if t.hi >= 1.0 {
++            return Err(ErrorKind::InvalidInput("log series domain"));
++        }
+         let raw_t_squared = self.mul(t, t)?;
+         let t_squared = self.clip(raw_t_squared, 0.0, f64::MAX)?;
+         let denominator_base = self.sub(one, t_squared)?;
+@@ -100,34 +162,48 @@
+         for k in 0_u32..256 {
+             self.tick()?;
+             self.stats.log_terms += 1;
+-            let term = self.div(power, Interval::point(f64::from(2*k+1)))?;
++            let term = self.div(power, Interval::point(f64::from(2 * k + 1)))?;
+             logarithm = self.add(logarithm, term)?;
+             power = self.mul(power, t_squared)?;
+-            let denominator = self.mul(Interval::point(f64::from(2*k+3)), denominator_base)?;
++            let denominator = self.mul(Interval::point(f64::from(2 * k + 3)), denominator_base)?;
+             let tail = self.div(power, denominator)?;
+             let lower = self.mul(logarithm, two)?;
+             let upper_sum = self.add(logarithm, tail)?;
+             let upper = self.mul(upper_sum, two)?;
+-            answer = Interval { lo: lower.lo.max(0.0), hi: upper.hi }.checked()?;
+-            if (2.0*tail.hi).next_up() <= SERIES_TAIL_TARGET { break; }
++            answer = Interval {
++                lo: lower.lo.max(0.0),
++                hi: upper.hi,
++            }
++            .checked()?;
++            if (2.0 * tail.hi).next_up() <= SERIES_TAIL_TARGET {
++                break;
++            }
+         }
+         Ok(answer)
+     }
+     fn radius(&mut self, interval: Interval, center: f64) -> Result<f64, ErrorKind> {
+         self.tick()?;
+-        let radius = (center-interval.lo).max(interval.hi-center).next_up();
++        let radius = (center - interval.lo).max(interval.hi - center).next_up();
+         if !radius.is_finite() || radius < 0.0 {
+             return Err(ErrorKind::InvalidInput("invalid midpoint radius"));
+         }
+         Ok(radius)
+     }
+-    pub fn backup(&mut self, profile: &MomentNduProfileV1, next: [f64; 2], reward: [f64; 2])
+-        -> Result<[f64; 2], ErrorKind> {
++    pub fn backup(
++        &mut self,
++        profile: &MomentNduProfileV1,
++        next: [f64; 2],
++        reward: [f64; 2],
++    ) -> Result<[f64; 2], ErrorKind> {
+         self.tick()?;
+         let p = profile.parameters;
+         let next = self.checked_input(next, p.bound)?;
+         let reward = self.checked_input(reward, p.reward_bound)?;
+-        if p.delta != 1.0 { return Err(ErrorKind::InvalidInput("deterministic macro requires delta one")); }
++        if p.delta != 1.0 {
++            return Err(ErrorKind::InvalidInput(
++                "deterministic macro requires delta one",
++            ));
++        }
+         let a = self.add(Interval::point(1.0), Interval::point(p.rho))?;
+         if p.lambda == 0.0 {
+             self.stats.linear_backups += 1;
+@@ -135,12 +211,16 @@
+             let answer = self.div(rhs, a)?;
+             return Ok(self.clip(answer, -p.bound, 0.0)?.array());
+         }
+-        let center = (next.lo+(next.hi-next.lo)*0.5).clamp(next.lo, next.hi);
+-        let rate = (reward.lo+(reward.hi-reward.lo)*0.5).clamp(reward.lo, reward.hi);
++        let center = (next.lo + (next.hi - next.lo) * 0.5).clamp(next.lo, next.hi);
++        let rate = (reward.lo + (reward.hi - reward.lo) * 0.5).clamp(reward.lo, reward.hi);
+         self.stats.center_point_calls += 1;
+-        let atoms = [MomentContinuationAtomV1 { count: 1, value: center }];
++        let atoms = [MomentContinuationAtomV1 {
++            count: 1,
++            value: center,
++        }];
+         let point = moment_ndu::evaluate(profile, &atoms, rate, self.control, self.completed)
+-            .map_err(ErrorKind::Backup)?.value_f64;
++            .map_err(ErrorKind::Backup)?
++            .value_f64;
+         if !point.is_finite() || point < -p.bound || point > 0.0 {
+             return Err(ErrorKind::InvalidInput("invalid scalar point"));
+         }
+@@ -151,50 +231,83 @@
+         let rhs = self.add(Interval::point(center), Interval::point(rate))?;
+         let residual = self.sub(lhs, rhs)?;
+         let absolute = residual.lo.abs().max(residual.hi.abs());
+-        let error = self.mul(Interval::point(absolute), Interval::point(profile.contraction_f64()))?.hi;
++        let error = self
++            .mul(
++                Interval::point(absolute),
++                Interval::point(profile.contraction_f64()),
++            )?
++            .hi;
+         let dv = self.radius(next, center)?;
+         let dr = self.radius(reward, rate)?;
+         let distance = self.add(Interval::point(dv), Interval::point(dr))?;
+         let enlargement = self.mul(distance, Interval::point(profile.contraction_f64()))?;
+         let total = self.add(Interval::point(error), enlargement)?.hi;
+         self.tick()?;
+-        let answer = Interval { lo: (point-total).next_down(), hi: (point+total).next_up() }.checked()?;
++        let answer = Interval {
++            lo: (point - total).next_down(),
++            hi: (point + total).next_up(),
++        }
++        .checked()?;
+         Ok(self.clip(answer, -p.bound, 0.0)?.array())
+     }
+     fn geometric(&mut self, q: Interval, n: u32) -> Result<(Interval, Interval), ErrorKind> {
+         self.tick()?;
+         self.stats.geometric_nodes += 1;
+-        if n == 0 { return Ok((Interval::point(1.0), Interval::point(0.0))); }
+-        let (power, sum) = self.geometric(q, n/2)?;
++        if n == 0 {
++            return Ok((Interval::point(1.0), Interval::point(0.0)));
++        }
++        let (power, sum) = self.geometric(q, n / 2)?;
+         let squared = self.mul(power, power)?;
+         let one_plus = self.add(Interval::point(1.0), power)?;
+         let doubled = self.mul(sum, one_plus)?;
+-        if n%2 == 0 { return Ok((squared, doubled)); }
++        if n % 2 == 0 {
++            return Ok((squared, doubled));
++        }
+         let odd = self.mul(squared, q)?;
+         Ok((odd, self.add(doubled, odd)?))
+     }
+-    fn linear_tail(&mut self, terminal: Interval, reward: Interval, slope: Interval, n: u32)
+-        -> Result<Interval, ErrorKind> {
++    fn linear_tail(
++        &mut self,
++        terminal: Interval,
++        reward: Interval,
++        slope: Interval,
++        n: u32,
++    ) -> Result<Interval, ErrorKind> {
+         let q = self.div(Interval::point(1.0), slope)?;
+         let (power, sum) = self.geometric(q, n)?;
+         let end = self.mul(terminal, power)?;
+         let fees = self.mul(reward, sum)?;
+         self.add(end, fees)
+     }
+-    pub fn tail_coarse(&mut self, profile: &MomentNduProfileV1, terminal: [f64; 2], reward: [f64; 2], n: u32)
+-        -> Result<[f64; 2], ErrorKind> {
++    pub fn tail_coarse(
++        &mut self,
++        profile: &MomentNduProfileV1,
++        terminal: [f64; 2],
++        reward: [f64; 2],
++        n: u32,
++    ) -> Result<[f64; 2], ErrorKind> {
+         self.tick()?;
+         let p = profile.parameters;
+-        if n > 39 || p.delta != 1.0 { return Err(ErrorKind::InvalidInput("tail horizon or delta")); }
++        if n > 39 || p.delta != 1.0 {
++            return Err(ErrorKind::InvalidInput("tail horizon or delta"));
++        }
+         let terminal = self.checked_input(terminal, p.bound)?;
+         let reward = self.checked_input(reward, p.reward_bound)?;
+-        if n == 0 { return Ok(terminal.array()); }
++        if n == 0 {
++            return Ok(terminal.array());
++        }
+         let a = self.add(Interval::point(1.0), Interval::point(p.rho))?;
+         let upper = self.linear_tail(terminal, reward, a, n)?;
+-        let answer = if p.lambda == 0.0 { upper } else {
++        let answer = if p.lambda == 0.0 {
++            upper
++        } else {
+             let lower_slope = self.sub(a, Interval::point(p.lambda))?;
+             let lower = self.linear_tail(terminal, reward, lower_slope, n)?;
+-            Interval { lo: lower.lo, hi: upper.hi }.checked()?
++            Interval {
++                lo: lower.lo,
++                hi: upper.hi,
++            }
++            .checked()?
+         };
+         Ok(self.clip(answer, -p.bound, 0.0)?.array())
+     }
