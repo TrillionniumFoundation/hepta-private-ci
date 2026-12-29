@@ -1,0 +1,83 @@
+hia-asm.v1 hepta.hia.program.v9 hcsn_online_switch
+fn fraction30(x:u64,total:u64) -> (u64) effects(trap) entry(entry)
+block entry(x:u64,total:u64)
+  bits:u64 = const() {"value":30}
+  empty:u64 = const() {"value":0}
+  jump digit(x,total,bits,empty)
+block digit(r:u64,den:u64,remaining:u64,quotient:u64)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  double:u64 = int.add.checked(r,r)
+  set:bool = compare.ge(double,den)
+  subtract:u64 = select(set,den,zero)
+  bit:u64 = select(set,one,zero)
+  reduced:u64 = int.sub.checked(double,subtract)
+  twice:u64 = int.add.checked(quotient,quotient)
+  next:u64 = int.add.checked(twice,bit)
+  count:u64 = int.sub.checked(remaining,one)
+  stop:bool = compare.eq(count,zero)
+  branch stop finish(reduced,den,next) digit(reduced,den,count,next)
+block finish(rest:u64,divisor:u64,floor:u64)
+  nil:u64 = const() {"value":0}
+  inc:u64 = const() {"value":1}
+  rounded:u64 = int.add.checked(rest,rest)
+  up:bool = compare.ge(rounded,divisor)
+  bump:u64 = select(up,inc,nil)
+  result:u64 = int.add.checked(floor,bump)
+  ret(result)
+end
+fn q30_switch(previous:readbuf,next:mutbuf,observed:u64,t:u64) -> (u32) effects(read,write,trap) entry(entry)
+block entry(previous:readbuf,next:mutbuf,observed:u64,t:u64)
+  start:usize = const() {"value":0}
+  initial:u64 = const() {"value":0}
+  truth:u64 = const() {"value":1}
+  eight:u64 = const() {"value":8}
+  switch_den:u64 = int.add.checked(t,eight)
+  success:bool = compare.eq(observed,truth)
+  jump evidence(previous,next,success,switch_den,start,start,initial)
+block evidence(src:readbuf,dst:mutbuf,yes:bool,den:u64,i:usize,j:usize,acc:u64)
+  stride:usize = const() {"value":8}
+  first:usize = const() {"value":0}
+  q:u64 = const() {"value":1073741824}
+  low:i64 = const() {"value":1073742}
+  high:i64 = const() {"value":1072668082}
+  off:usize = int.add.checked(i,stride)
+  after:usize = int.add.checked(off,stride)
+  outpos:usize = int.add.checked(j,stride)
+  mass:u64 = buffer.load.u64.le(src,i)
+  raw:u64 = buffer.load.u64.le(src,off)
+  signed:i64 = int.cast(raw) {"mode":"wrap"}
+  tiny:bool = compare.lt(signed,low)
+  huge:bool = compare.gt(signed,high)
+  lower:i64 = select(tiny,low,signed)
+  bounded:i64 = select(huge,high,lower)
+  p:u64 = int.cast(bounded) {"mode":"checked"}
+  alt:u64 = int.sub.checked(q,p)
+  likelihood:u64 = select(yes,p,alt)
+  product:u64 = int.mul.checked(mass,likelihood)
+  updated:u64 = int.add.checked(acc,product)
+  _ = buffer.store.u64.le(dst,j,product)
+  length:usize = buffer.len(src)
+  end:bool = compare.eq(after,length)
+  branch end normalize(dst,den,first,updated) evidence(src,dst,yes,den,after,outpos,updated)
+block normalize(out:mutbuf,div:u64,pos:usize,sum:u64)
+  one:u64 = const() {"value":1}
+  share:u64 = const() {"value":134217728}
+  step:usize = const() {"value":8}
+  current:u64 = buffer.load.u64.le(out,pos)
+  prob:u64 = call(current,sum) {"function":"fraction30"}
+  scale:u64 = int.sub.checked(div,one)
+  weighted:u64 = int.mul.checked(prob,scale)
+  switched:u64 = int.add.checked(weighted,share)
+  half:u64 = int.shr.checked(div,one)
+  add:u64 = int.add.checked(switched,half)
+  result:u64 = int.div.checked(add,div)
+  _ = buffer.store.u64.le(out,pos,result)
+  nextpos:usize = int.add.checked(pos,step)
+  expected:usize = buffer.len(out)
+  done:bool = compare.eq(nextpos,expected)
+  branch done finish() normalize(out,div,nextpos,sum)
+block finish()
+  ok:u32 = const() {"value":0}
+  ret(ok)
+end
