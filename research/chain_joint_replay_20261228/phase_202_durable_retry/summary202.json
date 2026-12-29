@@ -1,0 +1,164 @@
+{
+  "source": "db73cd192f57f1ed6e9f98d14e9fa1b15deb5087",
+  "base_tree": "bfe65a15dbffd956c818c689b3d6ba99cdd0276f",
+  "candidate_tree": "b83ec8ca57a014eaebce216e3daa77e5127c1b09",
+  "lock_sha256": "86aa87b12d7299990b368a0c07b1236bce99b1f43c5f58482c2adf0266f9a25e",
+  "binary_sha256": "11c6135a0d722136cf5518ed7894f3f5eb54174d952703f16960bc531c6a96aa",
+  "roster_sha256": "389d013247e381726a9491bbb35ea7b4edb36fac5166867a6d4c69645527f85d",
+  "roster_size": 1003,
+  "passes": 8,
+  "failures": 6,
+  "new_passes": 2,
+  "original_directory_passes": 6,
+  "original_tcp_passes": 0,
+  "attempts": [
+    {
+      "index": 0,
+      "selector": "cell::discovery::directory::client_read_tests::same_request_reads_respect_readers_and_the_original_absolute_deadline",
+      "exit": 0,
+      "elapsed_ns": 3519903366,
+      "output_sha256": "d2ff3837598ea5239c751a5d102134400f584426223ca02a1edb13da0c4d49a1"
+    },
+    {
+      "index": 1,
+      "selector": "cell::discovery::directory::client_read_tests::same_request_reads_reuse_only_the_confirmed_second_and_revision",
+      "exit": 0,
+      "elapsed_ns": 10236864142,
+      "output_sha256": "85eb72ff193b8a3e794f351e261409f4881363d092d669aec1c72b9962fa49f8"
+    },
+    {
+      "index": 2,
+      "selector": "cell::discovery::directory::deadline_tests::lookup_commit_contention_keeps_original_deadline",
+      "exit": 0,
+      "elapsed_ns": 4070265927,
+      "output_sha256": "34b69533a14638ea0ac91eb3117100479c40ed5cbd750926d5654a7ed85b848f"
+    },
+    {
+      "index": 3,
+      "selector": "cell::discovery::directory::deadline_tests::lookup_owner_contention_keeps_original_deadline",
+      "exit": 0,
+      "elapsed_ns": 14440361968,
+      "output_sha256": "30c5dac976cec57fc075cbd02e82a32e4a6277d3f76b92b71f740706b4344924"
+    },
+    {
+      "index": 4,
+      "selector": "cell::discovery::directory::deadline_tests::lookup_writer_contention_keeps_original_deadline",
+      "exit": 0,
+      "elapsed_ns": 18447219810,
+      "output_sha256": "b190d19e6750c88f2d9d0781425c2ce8064682542046a6df15505e64e4199172"
+    },
+    {
+      "index": 5,
+      "selector": "cell::discovery::directory::deadline_tests::publish_commit_contention_keeps_original_deadline",
+      "exit": 101,
+      "elapsed_ns": 28327439339,
+      "output_sha256": "20bd0cec551c1cda2b4044f1c2807869de3ab83724968930b1eb9bfb9ad1f9f6"
+    },
+    {
+      "index": 6,
+      "selector": "cell::discovery::directory::deadline_tests::publish_owner_contention_keeps_original_deadline",
+      "exit": 0,
+      "elapsed_ns": 24209358047,
+      "output_sha256": "c209f994e727a1a9fd665bbb2c502787d91c857ff8fe0dea51931d68e1d9be0c"
+    },
+    {
+      "index": 7,
+      "selector": "cell::discovery::directory::deadline_tests::publish_writer_contention_keeps_original_deadline",
+      "exit": 0,
+      "elapsed_ns": 22216887755,
+      "output_sha256": "0ac9e26d35f697865222d0a2d988b7c71901a9b23e8c0129f3c3c43acbca793b"
+    },
+    {
+      "index": 8,
+      "selector": "cell::discovery::directory::first_publication_rebinds_reads_and_reopens_without_metadata_writes",
+      "exit": 101,
+      "elapsed_ns": 21954015067,
+      "output_sha256": "eba83825414dd61f7e3ff4cee45bf2db1a259aa94a27e95549da426bcc87a214"
+    },
+    {
+      "index": 9,
+      "selector": "cell::discovery::directory::same_clock_tests::server_lookup_reuses_only_a_confirmed_clock_and_rechecks_after_reopen",
+      "exit": 0,
+      "elapsed_ns": 29911669087,
+      "output_sha256": "3a2ada14f4d400fabe32927d08b49bf8bbcbd76b2fabc8748f78b5fc54ba94ac"
+    },
+    {
+      "index": 10,
+      "selector": "cell::discovery::directory::same_clock_tests::server_lookup_still_waits_for_commit_and_preserves_the_original_deadline",
+      "exit": 101,
+      "elapsed_ns": 35468979466,
+      "output_sha256": "a44c6626057414108ee80dd60d660e02c40f3032814d7f579e3497b8391ac165"
+    },
+    {
+      "index": 11,
+      "selector": "cell::discovery::tests::discovery_and_cell_requests_share_original_connection_and_actual_byte_budgets",
+      "exit": 101,
+      "elapsed_ns": 83507828475,
+      "output_sha256": "d284b072f00e2382ca05d156e1ca974ef7941ce9843a990bd64682795d237b77"
+    },
+    {
+      "index": 12,
+      "selector": "cell::discovery::tests::provider_identity_survives_budget_refusal_and_consumer_process_restart",
+      "exit": 101,
+      "elapsed_ns": 32921404770,
+      "output_sha256": "434d08468cb3961f0e1b1e3a29dcba6cda14714f256fc6b643f47e0db60474d2"
+    },
+    {
+      "index": 13,
+      "selector": "cell::discovery::tests::first_manifest_read_preserves_cold_warm_status_and_exact_rejection_counts",
+      "exit": 101,
+      "elapsed_ns": 40031814527,
+      "output_sha256": "88c40540e1b643f9b19cbf289dfbaa30a86c40478c49d578ec55170a9a56824f"
+    }
+  ],
+  "directory_rechecks": [
+    {
+      "argv": [
+        "cell::discovery::directory::deadline_tests::publish_commit_contention_keeps_original_deadline",
+        "--exact",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "binary_sha256": "11c6135a0d722136cf5518ed7894f3f5eb54174d952703f16960bc531c6a96aa",
+      "disk": "ext4 259:2",
+      "elapsed_ns": 20878040197,
+      "exit": 101,
+      "file": "client-test-5.log",
+      "index": 5,
+      "redacted_sha256": "ee6b57e92faadab855813b6074ee29e789530048e152904de4d8e6bb7efd50af",
+      "sha256": "ee6b57e92faadab855813b6074ee29e789530048e152904de4d8e6bb7efd50af"
+    },
+    {
+      "argv": [
+        "cell::discovery::directory::first_publication_rebinds_reads_and_reopens_without_metadata_writes",
+        "--exact",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "binary_sha256": "11c6135a0d722136cf5518ed7894f3f5eb54174d952703f16960bc531c6a96aa",
+      "disk": "ext4 259:2",
+      "elapsed_ns": 13206308324,
+      "exit": 0,
+      "file": "client-test-8.log",
+      "index": 8,
+      "redacted_sha256": "8ea2f41be72c21455ccc2f38e4ba0d5d85787a2a288f5c63a5ef8a522250e6c9",
+      "sha256": "8ea2f41be72c21455ccc2f38e4ba0d5d85787a2a288f5c63a5ef8a522250e6c9"
+    },
+    {
+      "argv": [
+        "cell::discovery::directory::same_clock_tests::server_lookup_still_waits_for_commit_and_preserves_the_original_deadline",
+        "--exact",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "binary_sha256": "11c6135a0d722136cf5518ed7894f3f5eb54174d952703f16960bc531c6a96aa",
+      "disk": "ext4 259:2",
+      "elapsed_ns": 8500672623,
+      "exit": 0,
+      "file": "client-test-10.log",
+      "index": 10,
+      "redacted_sha256": "b8c53463917c442d420d5d1995a4607ce4eeb5e461522bf3af6797a70fb44cdc",
+      "sha256": "b8c53463917c442d420d5d1995a4607ce4eeb5e461522bf3af6797a70fb44cdc"
+    }
+  ]
+}
