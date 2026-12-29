@@ -1,0 +1,70 @@
+{
+  "schema": "hepta.cell_head_candidate.assertion_evidence.v1",
+  "evidence_kind": "Values asserted by the frozen test source during the successful ROG run; not stdout telemetry or a second run.",
+  "source_archive_sha256": "49a5dc4adf2469af71d684f6c0621db50d76f0a70a0ba9103172eaf4d0d775a6",
+  "test_source_sha256": "6308ab58073d29d5355884ae13549b1867aee0d21b5ee1906fa4c0d37856fee1",
+  "stderr_sha256": "6fc79e59febd9315aea84e24019779ab21651bd7e80f2bc8cabfc29de8b4caa7",
+  "test_pass_line": "        PASS [   0.003s] ( 23/503) codex-hepta-intelligence cell_head_candidate::tests::exact_signed_edits_produce_a_new_head_consumed_by_existing_evaluation",
+  "scale_q24": 16777216,
+  "synthetic_identity_encoder": true,
+  "performance_improvement_claim": false,
+  "base_generation": 7,
+  "candidate_generation": 8,
+  "input_q24": [
+    8388608,
+    4194304
+  ],
+  "candidate_weights_q24": [
+    16777216,
+    8388608,
+    0,
+    16777216,
+    0,
+    0
+  ],
+  "candidate_bias_q24": [
+    0,
+    -4194304,
+    8388608
+  ],
+  "before": {
+    "action_logits_q24": [
+      8388608
+    ],
+    "value_q24": 4194304
+  },
+  "after": {
+    "action_logits_q24": [
+      10485760
+    ],
+    "value_q24": 0,
+    "uncertainty_q24": 8388608,
+    "abstain": false
+  },
+  "old_batch_result": "CellHeadError::GenerationMismatch",
+  "same_base_object_and_canonical_bytes_asserted": true,
+  "canonical_order_equality_asserted": true,
+  "request_digest": "f00980e920ebba02c36e591b98f0f52f45a2c159ea750fe16882e2250298b162",
+  "candidate_head_digest": "9a6ba16af92d60c1c818b7c33911e8f06b1dc7ad66ea26650e9f164cb251c7fe",
+  "all_coordinates": {
+    "weights_q24": [
+      16777217,
+      -2,
+      3,
+      16777212,
+      5,
+      -6
+    ],
+    "bias_q24": [
+      7,
+      -8,
+      8388617
+    ]
+  },
+  "limits": [
+    "No production owner publication or adoption",
+    "No canonical-byte decoder added",
+    "No runtime telemetry emitted for these values",
+    "No HIA proof or seven-family integration claim"
+  ]
+}

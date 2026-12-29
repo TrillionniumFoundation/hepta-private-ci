@@ -1,0 +1,109 @@
+codex-rs/hepta-infer-worker-host/src/model_worker_gated.rs:44:    pub drive_weights_q24: Vec<i64>,
+codex-rs/hepta-infer-worker-host/src/model_worker_gated.rs:45:    pub prediction_weights_q24: Vec<i64>,
+codex-rs/hepta-infer-worker-host/src/model_worker_gated.rs:207:            &candidate.drive_weights_q24,
+codex-rs/hepta-infer-worker-host/src/model_worker_gated.rs:212:            &candidate.prediction_weights_q24,
+codex-rs/hepta-infer-worker-host/src/model_worker_gated.rs:426:        || candidate.drive_weights_q24.len()
+codex-rs/hepta-infer-worker-host/src/model_worker_gated.rs:431:        || candidate.prediction_weights_q24.len() != candidate.drive_weights_q24.len()
+codex-rs/hepta-infer-worker-host/src/model_worker_gated.rs:442:        candidate.drive_weights_q24.as_slice(),
+codex-rs/hepta-infer-worker-host/src/model_worker_gated.rs:443:        candidate.prediction_weights_q24.as_slice(),
+codex-rs/hepta-infer-worker-host/src/model_worker_gated.rs:487:        &candidate.drive_weights_q24,
+codex-rs/hepta-infer-worker-host/src/model_worker_gated.rs:488:        &candidate.prediction_weights_q24,
+codex-rs/hepta-infer-worker-host/src/model_worker_gated.rs:556:            drive_weights_q24: vec![Q24, 0],
+codex-rs/hepta-infer-worker-host/src/model_worker_gated.rs:557:            prediction_weights_q24: vec![0, Q24],
+codex-rs/hepta-infer-worker-host/src/model_worker_public_q24_tests.rs:45:        drive_weights_q24: vec![drive_gain_q24; ACTUAL_PUBLIC_FIT_Q24.len()],
+codex-rs/hepta-infer-worker-host/src/model_worker_public_q24_tests.rs:46:        prediction_weights_q24: vec![0; ACTUAL_PUBLIC_FIT_Q24.len()],
+codex-rs/hepta-infer-worker-host/src/model_worker_public_q24_tests.rs:258:            drive_weights_q24: LEARNED_PUBLIC_WEIGHT_Q24[index].to_vec(),
+codex-rs/hepta-infer-worker-host/src/model_worker_public_q24_tests.rs:259:            prediction_weights_q24: vec![0; 32],
+codex-rs/hepta-infer-worker-host/src/model_worker_stem_v4.rs:39:    pub weights_q24: Vec<i64>,
+codex-rs/hepta-infer-worker-host/src/model_worker_stem_v4.rs:114:            || profile.weights_q24.len()
+codex-rs/hepta-infer-worker-host/src/model_worker_stem_v4.rs:121:                .weights_q24
+codex-rs/hepta-infer-worker-host/src/model_worker_stem_v4.rs:153:        for value in profile.weights_q24.iter().chain(profile.bias_q24.iter()) {
+codex-rs/hepta-infer-worker-host/src/model_worker_stem_v4.rs:277:                let weights = &self.profile.weights_q24
+codex-rs/hepta-infer-worker-host/src/model_worker_stem_v4_tests.rs:18:        weights_q24: vec![Q24, 0, 0, Q24],
+codex-rs/hepta-infer-worker-host/src/model_worker_stem_v4_tests.rs:176:    changed.weights_q24[0] = Q24 / 2;
+codex-rs/hepta-infer-worker-host/src/model_worker_stem_v4_tests.rs:266:    config.weights_q24 = vec![Q24 / 2];
+codex-rs/hepta-infer-worker-host/src/model_worker_stem_v4_tests.rs:283:    config.weights_q24 = vec![Q24];
+codex-rs/hepta-infer-worker-host/src/model_worker_stem_v4_tests.rs:334:    other.weights_q24[0] = Q24 - 1;
+codex-rs/hepta-neuron/src/bin/hepta-cell-population/models.rs:10:use codex_hepta_neuron::canonical_cell_head_digest_v1;
+codex-rs/hepta-neuron/src/bin/hepta-cell-population/models.rs:36:    pub weights_q24: Vec<i64>,
+codex-rs/hepta-neuron/src/bin/hepta-cell-population/models.rs:102:        let digest = canonical_cell_head_digest_v1(
+codex-rs/hepta-neuron/src/bin/hepta-cell-population/models.rs:108:            &head.weights_q24,
+codex-rs/hepta-neuron/src/bin/hepta-cell-population/models.rs:119:            head.weights_q24.clone(),
+codex-rs/hepta-neuron/src/cell_population_tests.rs:80:    let digest = canonical_cell_head_digest_v1(
+codex-rs/hepta-neuron/src/cell_head_tests.rs:87:    let digest = canonical_cell_head_digest_v1(
+codex-rs/hepta-neuron/src/cell_head_tests.rs:132:    let digest = canonical_cell_head_digest_v1(
+codex-rs/hepta-neuron/src/cell_head_tests.rs:155:        Err(CellHeadError::ParameterDigestMismatch)
+codex-rs/hepta-neuron/src/cell_head_tests.rs:169:        Err(CellHeadError::ParameterShapeMismatch)
+codex-rs/hepta-neuron/src/cell_head_tests.rs:195:    let other_encoder_digest = canonical_cell_head_digest_v1(
+codex-rs/hepta-neuron/src/cell_head_tests.rs:221:    let other_generation_digest = canonical_cell_head_digest_v1(
+codex-rs/hepta-neuron/src/cell_head_tests.rs:254:    let narrow_digest = canonical_cell_head_digest_v1(
+codex-rs/hepta-neuron/src/multimodal_stem.rs:45:    weights_q24: Arc<[i64]>,
+codex-rs/hepta-neuron/src/multimodal_stem.rs:57:        weights_q24: Vec<i64>,
+codex-rs/hepta-neuron/src/multimodal_stem.rs:64:            &weights_q24,
+codex-rs/hepta-neuron/src/multimodal_stem.rs:72:            &weights_q24,
+codex-rs/hepta-neuron/src/multimodal_stem.rs:84:            weights_q24: Arc::from(weights_q24.into_boxed_slice()),
+codex-rs/hepta-neuron/src/multimodal_stem.rs:115:    pub fn weights_q24(&self) -> &[i64] {
+codex-rs/hepta-neuron/src/multimodal_stem.rs:116:        &self.weights_q24
+codex-rs/hepta-neuron/src/multimodal_stem.rs:156:                    .checked_mul(i128::from(self.weights_q24[row_start + offset]))
+codex-rs/hepta-neuron/src/multimodal_stem.rs:470:    weights_q24: &[i64],
+codex-rs/hepta-neuron/src/multimodal_stem.rs:490:    if weights_q24.len() != parameter_count || bias_q24.len() != output_width {
+codex-rs/hepta-neuron/src/multimodal_stem.rs:493:    if weights_q24
+codex-rs/hepta-neuron/src/multimodal_stem.rs:553:    weights_q24: &[i64],
+codex-rs/hepta-neuron/src/multimodal_stem.rs:562:    push_q24_vector(&mut bytes, weights_q24);
+codex-rs/hepta-neuron/src/cell_head.rs:38:    weights_q24: Arc<[i64]>,
+codex-rs/hepta-neuron/src/cell_head.rs:52:        weights_q24: Vec<i64>,
+codex-rs/hepta-neuron/src/cell_head.rs:61:            &weights_q24,
+codex-rs/hepta-neuron/src/cell_head.rs:66:        let expected_digest = canonical_cell_head_digest_v1(
+codex-rs/hepta-neuron/src/cell_head.rs:72:            &weights_q24,
+codex-rs/hepta-neuron/src/cell_head.rs:77:            return Err(CellHeadError::ParameterDigestMismatch);
+codex-rs/hepta-neuron/src/cell_head.rs:87:            weights_q24: Arc::from(weights_q24.into_boxed_slice()),
+codex-rs/hepta-neuron/src/cell_head.rs:124:    pub fn weights_q24(&self) -> &[i64] {
+codex-rs/hepta-neuron/src/cell_head.rs:125:        &self.weights_q24
+codex-rs/hepta-neuron/src/cell_head.rs:169:                let weight = self.weights_q24[row_start + offset];
+codex-rs/hepta-neuron/src/cell_head.rs:195:        let action_digest = canonical_cell_head_action_digest_v1(
+codex-rs/hepta-neuron/src/cell_head.rs:255:pub fn canonical_cell_head_digest_v1(
+codex-rs/hepta-neuron/src/cell_head.rs:261:    weights_q24: &[i64],
+codex-rs/hepta-neuron/src/cell_head.rs:273:    push_q24_vector(&mut bytes, weights_q24);
+codex-rs/hepta-neuron/src/cell_head.rs:278:fn canonical_cell_head_action_digest_v1(
+codex-rs/hepta-neuron/src/cell_head.rs:306:    weights_q24: &[i64],
+codex-rs/hepta-neuron/src/cell_head.rs:325:        return Err(CellHeadError::ParameterLimitExceeded(parameter_count));
+codex-rs/hepta-neuron/src/cell_head.rs:327:    if weights_q24.len() != parameter_count || bias_q24.len() != row_count {
+codex-rs/hepta-neuron/src/cell_head.rs:328:        return Err(CellHeadError::ParameterShapeMismatch);
+codex-rs/hepta-neuron/src/cell_head.rs:330:    if weights_q24
+codex-rs/hepta-neuron/src/cell_head.rs:335:        return Err(CellHeadError::ParameterRangeViolation);
+codex-rs/hepta-neuron/src/lib.rs:85:pub use cell_head::canonical_cell_head_digest_v1;
+codex-rs/hepta-neuron/src/cell_evidence_tests.rs:11:use crate::canonical_cell_head_digest_v1;
+codex-rs/hepta-neuron/src/cell_evidence_tests.rs:35:    let head_digest = canonical_cell_head_digest_v1(
+codex-rs/hepta-neuron/src/head_learning_contract_tests.rs:2:use crate::canonical_cell_head_digest_v1;
+codex-rs/hepta-neuron/src/head_learning_contract_tests.rs:168:    let digest = canonical_cell_head_digest_v1(
+codex-rs/hepta-neuron/src/head_learning_contract_tests.rs:207:    assert_eq!(head.weights_q24(), weights);
+codex-rs/hepta-plasticity/src/durable_registry_tests.rs:4:use crate::ParameterDeltaV2;
+codex-rs/hepta-plasticity/src/durable_registry_tests.rs:98:                parameter_deltas: vec![ParameterDeltaV2 {
+codex-rs/hepta-plasticity/src/durable_registry.rs:34:use crate::ParameterDeltaV2;
+codex-rs/hepta-plasticity/src/durable_registry.rs:746:            deltas.push(ParameterDeltaV2 {
+codex-rs/hepta-plasticity/src/lib.rs:125:pub use types::ParameterDeltaV2;
+codex-rs/hepta-plasticity/src/generator_v3.rs:20:use crate::ParameterDeltaV2;
+codex-rs/hepta-plasticity/src/generator_v3.rs:226:            deltas.push(ParameterDeltaV2 {
+codex-rs/hepta-plasticity/src/generator_v3.rs:587:    deltas: &[ParameterDeltaV2],
+codex-rs/hepta-plasticity/src/generator_v3.rs:655:    deltas: &[ParameterDeltaV2],
+codex-rs/hepta-plasticity/src/generator_v3.rs:721:    deltas: &[ParameterDeltaV2],
+codex-rs/hepta-plasticity/src/types.rs:115:pub struct ParameterDeltaV2 {
+codex-rs/hepta-plasticity/src/types.rs:134:    pub parameter_deltas: Vec<ParameterDeltaV2>,
+codex-rs/hepta-plasticity/src/types.rs:186:    pub parameter_deltas: Vec<ParameterDeltaV2>,
+codex-rs/hepta-plasticity/src/lib_tests.rs:119:fn parameter_delta(layer: &str, parameter: &str, value: i64, evidence: &[u8]) -> ParameterDeltaV2 {
+codex-rs/hepta-plasticity/src/lib_tests.rs:120:    ParameterDeltaV2 {
+codex-rs/hepta-plasticity/src/parameter_v2.rs:243:    deltas: &[ParameterDeltaV2],
+codex-rs/hepta-plasticity/src/parameter_v2.rs:277:    deltas: &[ParameterDeltaV2],
+codex-rs/hepta-infer-core/src/pinned_projection_v1.rs:45:    pub weights_q24: Arc<[i64]>,
+codex-rs/hepta-infer-core/src/pinned_projection_v1.rs:102:        if config.weights_q24.len() != expected
+codex-rs/hepta-infer-core/src/pinned_projection_v1.rs:104:            || !bounded_q24(&config.weights_q24)
+codex-rs/hepta-infer-core/src/pinned_projection_v1.rs:124:        for tensor in [&config.weights_q24, &config.bias_q24] {
+codex-rs/hepta-infer-core/src/pinned_projection_v1.rs:192:            .weights_q24
+codex-rs/hepta-infer-core/src/pinned_projection_v1.rs:288:            weights_q24: Arc::from(weights),
+codex-rs/hepta-intelligence/tests/lane_f_shadow_vertical.rs:29:use codex_hepta_plasticity::ParameterDeltaV2;
+codex-rs/hepta-intelligence/tests/lane_f_shadow_vertical.rs:355:                parameter_deltas: vec![ParameterDeltaV2 {
+codex-rs/hepta-intelligence/tests/cell_circuit_route.rs:17:use codex_hepta_neuron::canonical_cell_head_digest_v1;
+codex-rs/hepta-intelligence/tests/cell_circuit_route.rs:115:    let digest = canonical_cell_head_digest_v1(
+codex-rs/hepta-intelligence/tests/cell_circuit_route.rs:340:        canonical_cell_head_digest_v1(
+codex-rs/hepta-intelligence/tests/cell_circuit_route.rs:346:            b.weights_q24(),
+codex-rs/hepta-intelligence/tests/cell_circuit_route.rs:352:        b.weights_q24().to_vec(),

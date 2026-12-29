@@ -135,6 +135,22 @@ impl CellHeadV1 {
         self.abstain_threshold_q24
     }
 
+    /// Exact preimage of `head_digest`, including identity, shape and parameters.
+    /// These are descriptive head bytes, not an admitted native model artifact.
+    #[must_use]
+    pub fn canonical_bytes(&self) -> Vec<u8> {
+        encode_head(
+            &self.cell_id,
+            self.generation,
+            self.encoder_digest,
+            self.input_width,
+            self.action_width,
+            &self.weights_q24,
+            &self.bias_q24,
+            self.abstain_threshold_q24,
+        )
+    }
+
     /// Evaluate this Cell against the one immutable feature artifact.
     ///
     /// Binding and generation mismatches fail closed before any arithmetic is
@@ -262,6 +278,29 @@ pub fn canonical_cell_head_digest_v1(
     bias_q24: &[i64],
     abstain_threshold_q24: i64,
 ) -> Digest32 {
+    Digest32::of_bytes(&encode_head(
+        cell_id,
+        generation,
+        encoder_digest,
+        input_width,
+        action_width,
+        weights_q24,
+        bias_q24,
+        abstain_threshold_q24,
+    ))
+}
+
+#[allow(clippy::too_many_arguments)]
+fn encode_head(
+    cell_id: &StableId,
+    generation: Generation,
+    encoder_digest: Digest32,
+    input_width: usize,
+    action_width: usize,
+    weights_q24: &[i64],
+    bias_q24: &[i64],
+    abstain_threshold_q24: i64,
+) -> Vec<u8> {
     let mut bytes = Vec::new();
     bytes.extend_from_slice(b"hepta.neuron.cell-head.v1");
     push_id(&mut bytes, cell_id);
@@ -272,7 +311,7 @@ pub fn canonical_cell_head_digest_v1(
     bytes.extend_from_slice(&abstain_threshold_q24.to_be_bytes());
     push_q24_vector(&mut bytes, weights_q24);
     push_q24_vector(&mut bytes, bias_q24);
-    Digest32::of_bytes(&bytes)
+    bytes
 }
 
 fn canonical_cell_head_action_digest_v1(

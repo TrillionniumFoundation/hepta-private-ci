@@ -1,0 +1,80 @@
+cargo clippy --fix --tests --allow-dirty {args}
+warning: patch `imbl v6.1.0 (/var/tmp/hepta-rsi-1596-recovery/materializer-e3a/codex-rs/third_party/imbl-6.1.0)` was not used in the crate graph
+help: Check that the patched package version and available features are compatible
+      with the dependency requirements. If the patch has a different version from
+      what is locked in the Cargo.lock file, run `cargo update` to use the new
+      version. This may also occur with an optional dependency that is not enabled.
+    Checking generic-array v0.14.7
+    Checking sha2-asm v0.6.4
+    Checking serde_core v1.0.229
+    Checking block-buffer v0.10.4
+    Checking crypto-common v0.1.7
+    Checking digest v0.10.7
+    Checking sha2 v0.10.9
+    Checking codex-hepta-types v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/materializer-e3a/codex-rs/hepta-types)
+    Checking memchr v2.8.1
+    Checking serde v1.0.229
+    Checking serde_json v1.0.157
+    Checking hybrid-array v0.4.15
+    Checking zeroize v1.9.1
+    Checking block-buffer v0.12.0
+    Checking der v0.8.2
+    Checking crypto-common v0.2.2
+    Checking digest v0.11.3
+    Checking subtle v2.6.1
+    Checking signature v3.0.0
+    Checking curve25519-dalek v5.1.0
+    Checking spki v0.8.1
+    Checking pkcs8 v0.11.0
+    Checking ed25519 v3.0.0
+    Checking sha2 v0.11.0
+    Checking codex-hepta-infer-core v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/materializer-e3a/codex-rs/hepta-infer-core)
+    Checking ed25519-dalek v3.0.0
+    Checking linux-raw-sys v0.12.1
+    Checking yansi v1.0.1
+    Checking rustix v1.1.6
+    Checking diff v0.1.13
+    Checking pretty_assertions v1.4.1
+    Checking codex-hepta-neuron v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/materializer-e3a/codex-rs/hepta-neuron)
+    Checking codex-hepta-contracts v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/materializer-e3a/codex-rs/hepta-contracts)
+    Checking codex-hepta-cognitive-types v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/materializer-e3a/codex-rs/hepta-cognitive-types)
+    Checking codex-hepta-intuition v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/materializer-e3a/codex-rs/hepta-intuition)
+    Checking codex-hepta-memory-retrieval v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/materializer-e3a/codex-rs/hepta-memory-retrieval)
+    Checking codex-hepta-prompt-registry v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/materializer-e3a/codex-rs/hepta-prompt-registry)
+    Checking codex-hepta-learning-ledger v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/materializer-e3a/codex-rs/hepta-learning-ledger)
+    Checking codex-hepta-kg v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/materializer-e3a/codex-rs/hepta-kg)
+    Checking libc v0.2.186
+    Checking codex-hepta-wire v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/materializer-e3a/codex-rs/hepta-wire)
+    Checking codex-hepta-context-compiler v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/materializer-e3a/codex-rs/hepta-context-compiler)
+    Checking getrandom v0.4.3
+    Checking codex-hepta-intelligence-eval v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/materializer-e3a/codex-rs/hepta-intelligence-eval)
+    Checking codex-hepta-prompt-optimizer v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/materializer-e3a/codex-rs/hepta-prompt-optimizer)
+    Checking codex-hepta-cognitive-read v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/materializer-e3a/codex-rs/hepta-cognitive-read)
+    Checking codex-hepta-ndu v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/materializer-e3a/codex-rs/hepta-ndu)
+    Checking codex-hepta-learning-artifacts v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/materializer-e3a/codex-rs/hepta-learning-artifacts)
+    Checking codex-hepta-objective v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/materializer-e3a/codex-rs/hepta-objective)
+    Checking codex-hepta-plasticity v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/materializer-e3a/codex-rs/hepta-plasticity)
+    Checking fastrand v2.5.0
+    Checking once_cell v1.21.4
+    Checking codex-hepta-intelligence v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/materializer-e3a/codex-rs/hepta-intelligence)
+    Checking tempfile v3.27.0
+warning: very complex type used. Consider factoring parts into `type` definitions
+  --> hepta-neuron/src/cell_temporal_split_fault_tests.rs:47:18
+   |
+47 |     let changes: &[(&str, fn(&mut [CellTemporalSplitChildV1]))] = &[
+   |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#type_complexity
+   = note: `#[warn(clippy::type_complexity)]` on by default
+
+warning: this call to `clone` can be replaced with `std::slice::from_ref`
+   --> hepta-neuron/src/cell_temporal_split_fault_tests.rs:435:51
+    |
+435 |     let history = checked(owner.witnessed_history(&[query.clone()]));
+    |                                                   ^^^^^^^^^^^^^^^^ help: try: `std::slice::from_ref(&query)`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#cloned_ref_to_slice_refs
+    = note: `#[warn(clippy::cloned_ref_to_slice_refs)]` on by default
+
+warning: `codex-hepta-neuron` (lib test) generated 2 warnings
+    Finished `dev` profile [unoptimized] target(s) in 18.08s

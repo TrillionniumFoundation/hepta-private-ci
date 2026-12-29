@@ -1,0 +1,70 @@
+{
+  "summary": "503 tests run: 503 passed, 0 skipped",
+  "new_tests": [
+    "        PASS [   0.002s] ( 17/503) codex-hepta-intelligence cell_head_candidate::tests::count_and_typed_coordinates_are_bounded_before_indexing",
+    "        PASS [   0.002s] ( 18/503) codex-hepta-intelligence cell_head_candidate::tests::delta_bounds_do_not_clamp_the_parameter_and_head_range_still_applies",
+    "        PASS [   0.003s] ( 19/503) codex-hepta-intelligence cell_head_candidate::tests::delta_constraints_and_exact_conversion_are_required",
+    "        PASS [   0.003s] ( 20/503) codex-hepta-intelligence cell_head_candidate::tests::duplicate_global_id_and_duplicate_address_are_independently_rejected",
+    "        PASS [   0.002s] ( 21/503) codex-hepta-intelligence cell_head_candidate::tests::each_original_delta_field_and_typed_address_changes_the_request_digest",
+    "        PASS [   0.002s] ( 22/503) codex-hepta-intelligence cell_head_candidate::tests::every_semantic_row_and_parameter_kind_uses_its_declared_coordinate",
+    "        PASS [   0.003s] ( 23/503) codex-hepta-intelligence cell_head_candidate::tests::exact_signed_edits_produce_a_new_head_consumed_by_existing_evaluation",
+    "        PASS [   0.002s] ( 24/503) codex-hepta-intelligence cell_head_candidate::tests::wrong_base_wrong_generation_and_exhausted_generation_fail_closed",
+    "        PASS [   0.002s] (134/503) codex-hepta-neuron cell_head::tests::canonical_head_bytes_preserve_the_existing_v1_digest_preimage"
+  ],
+  "source_match": [
+    {
+      "path": "codex-rs/hepta-intelligence/src/cell_head_candidate.rs",
+      "base_blob": null,
+      "tested_sha256": "60a9d1d460cc3430cfedf78f46e3898f8f77a0f09446021b57fa4b862ee8d9ca",
+      "final_sha256": "60a9d1d460cc3430cfedf78f46e3898f8f77a0f09446021b57fa4b862ee8d9ca",
+      "final_git_blob": "3a4ee86d40ba7722c463a5f5ab0ada46292f9139",
+      "size": 7903,
+      "lines": 219,
+      "same_as_tested": true
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/cell_head_candidate_tests.rs",
+      "base_blob": null,
+      "tested_sha256": "6308ab58073d29d5355884ae13549b1867aee0d21b5ee1906fa4c0d37856fee1",
+      "final_sha256": "431de01c802f136083f20259d2cdf9581a024ef0632c9f6205a488bdbfeb9319",
+      "final_git_blob": "f752015a796dcf3db3e1edf3de1c89298c86ab7f",
+      "size": 15295,
+      "lines": 481,
+      "same_as_tested": false
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/lib.rs",
+      "base_blob": "6015026bfd07cb98a3cb62f9da044921f9e73065",
+      "tested_sha256": "09e9998443bfec0af1e9cb89234ac6c7f0a8ae499f5cdbfb5c32112b2bc3fe14",
+      "final_sha256": "09e9998443bfec0af1e9cb89234ac6c7f0a8ae499f5cdbfb5c32112b2bc3fe14",
+      "final_git_blob": "9ec0287ebf9474a23b2049ccd171d1692bdde427",
+      "size": 14135,
+      "lines": 368,
+      "same_as_tested": true
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head.rs",
+      "base_blob": "43e2259fd71a000c953cad69b85f024e506de1e3",
+      "tested_sha256": "748382c716f6fccd09d33e4a4b74afa73b21548d028600d11f2eabe23e39a253",
+      "final_sha256": "748382c716f6fccd09d33e4a4b74afa73b21548d028600d11f2eabe23e39a253",
+      "final_git_blob": "4cdaf66c4934cdae98b2d05861565726666f7068",
+      "size": 12383,
+      "lines": 401,
+      "same_as_tested": true
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_tests.rs",
+      "base_blob": "a2b43bd976247aed846924d00aab0d5090d033d1",
+      "tested_sha256": "f1d98c13c81818359434dbd76aec551fef0228c331e8eaeed6b56814c5879e62",
+      "final_sha256": "f1d98c13c81818359434dbd76aec551fef0228c331e8eaeed6b56814c5879e62",
+      "final_git_blob": "7cf00398bbce9e66b8542cd4a47697edfd132069",
+      "size": 7351,
+      "lines": 293,
+      "same_as_tested": true
+    }
+  ],
+  "changed_lines": 762,
+  "format_patch_sha256": "f6ae1a97b699f649b16cbe559053897c3cffa4b14c3fe7bd9a32517aa58cdc56",
+  "post_fix_source_changes": [],
+  "post_fmt_semantic_test_rerun": false
+}
