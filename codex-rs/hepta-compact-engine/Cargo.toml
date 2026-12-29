@@ -14,7 +14,7 @@ doctest = false
 workspace = true
 
 [features]
-hia-native = ["dep:codex-utils-hia-native", "codex-utils-hia-native/compact-capacity", "codex-utils-hia-native/compact-retention"]
+hia-native = ["dep:codex-utils-hia-native", "codex-utils-hia-native/compact-capacity", "codex-utils-hia-native/compact-retention", "codex-utils-hia-native/compact-loss-accounting"]
 
 [dependencies]
 codex-utils-hia-native = { path = "../utils/hia-native", optional = true }
