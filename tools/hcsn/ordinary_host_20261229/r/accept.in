@@ -1,0 +1,22 @@
+def points(i):
+    p=json.loads(json.loads(REFERENCE)['rows'][i]['record'])['scores_q24'][8]
+    q=1<<24
+    diff=sum((p-q*bit)**2 for bit in LABELS['rows'][i]['bits'])
+    return (1<<32)-((diff<<32)+2*q*q)//(4*q*q)
+
+def validate_result(v,cold):
+    ck=v['acknowledged']
+    require(len(ck)==3 and v['selected']==ck[0]['s'],'selection')
+    for i,row in enumerate(ck):
+        expected=dict(s=sum(LABELS['rows'][i]['bits']),event=cold['rows'][i]['outcome'],value_q32=points(i))
+        require(row==expected,'acknowledged event mismatch')
+    rows=json.loads(REFERENCE)['rows']
+    first,second,third=[json.loads(x['record']) for x in rows]
+    q=1<<24
+    p=second['alternate_q24']
+    diff=sum((p-q*bit)**2 for bit in LABELS['rows'][1]['bits'])
+    parent=(1<<32)-((diff<<32)+2*q*q)//(4*q*q)
+    require(v['restored'] is True and parent>points(1),'observed degradation')
+    require(v['trigger']==dict(event=ck[1]['event'],parent_utility_q32=parent,sealed_weights=first['weights'],
+                               sealed_heads=first['heads']),'restoration')
+    require(first['weights']==third['weights'] and second['after']==third['before'],'preserved state')
