@@ -466,6 +466,26 @@ def positive_report(path, count):
         require(type(total) is int and total == sum(observed.values()),
                 f"missing or inconsistent portfolio native call total: {path}")
         observed = total
+    if (count == "native_calls"
+            and value.get("schema") == "codex.hia.prompt-local-shadow-abi.v1"):
+        # Preserve this producer's complete grouped evidence and verified total.
+        groups = {"concurrent", "constraint-framing", "full-capacity", "malformed",
+                  "original-case", "prefix-framing", "raw-scalar-supplement",
+                  "short-output", "source-extent", "workspace-extent"}
+        require(type(observed) is dict and set(observed) == groups,
+                  "LocalShadow native call groups differ")
+        require(all(type(number) is int and number > 0 for number in observed.values()),
+                  "LocalShadow native call counts must be positive integers")
+        total, verified = value.get("native_call_total"), value.get("verified_native_calls")
+        typed = value.get("typed_cases")
+        require(type(total) is int and type(verified) is int
+                  and total == verified == sum(observed.values()),
+                  "LocalShadow total, verified calls and complete grouped counts differ")
+        require(type(typed) is int and typed > 0 and observed["original-case"] == 2 * typed,
+                  "LocalShadow whole-object count does not cover both native exports")
+        require(value.get("raw_abi_passed") is True and value.get("machine_code_execution") is True
+                  and value.get("retries") == 0, "LocalShadow execution evidence did not pass")
+        observed = total
     if count == "checks" and isinstance(observed, list):
         # Current build admission records both accepted inputs and successful
         # rejection cases. accepted=False is an expected outcome, not a failure.
@@ -1405,6 +1425,11 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
                     "removed_current_override_keys": removed_profiles,
                     "historical_profiles_overridden": False,
                 }
+            if script == "test_build_receipt.py":
+                # This gate mutates independent fixture copies of toolchain/build inputs.
+                # Keep their own selection instead of redirecting to the parent pin.
+                gate_environment = dict(gate_environment)
+                gate_environment.pop("CODEX_HIA_TOOLCHAIN_JSON", None)
             report_check = (
                 (lambda _, p=report, c=base.get("RUSTC"), d=native:
                     admit_agent_run_context_report(p, rustc=c, library_dir=d))
