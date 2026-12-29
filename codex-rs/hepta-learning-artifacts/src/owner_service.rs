@@ -342,7 +342,10 @@ impl LearningArtifactOwnerService {
                     }
                     Err(recovery_error) => {
                         self.recovery_required = Some(operation_id);
-                        return Err(recovery_error.into());
+                        return Err(LearningArtifactOwnerServiceError::RecoveryProbeFailed {
+                            primary: Box::new(error),
+                            recovery: recovery_error,
+                        });
                     }
                     Ok(Some(_))
                         if matches!(
@@ -773,6 +776,12 @@ const fn phase_rank(phase: ArtifactPublicationPhaseV1) -> u8 {
 
 #[derive(Debug)]
 pub enum LearningArtifactOwnerServiceError {
+    /// A publication failed and its subsequent recovery probe also failed.
+    /// The owner remains fenced; retain both failures without substituting the second.
+    RecoveryProbeFailed {
+        primary: Box<LearningArtifactOwnerServiceError>,
+        recovery: ArtifactOwnerHostError,
+    },
     Host(ArtifactOwnerHostError),
     Publication(ArtifactPublicationError),
     InvalidConfiguration,
@@ -793,7 +802,14 @@ impl fmt::Display for LearningArtifactOwnerServiceError {
     }
 }
 
-impl StdError for LearningArtifactOwnerServiceError {}
+impl StdError for LearningArtifactOwnerServiceError {
+    fn source(&self) -> Option<&(dyn StdError + 'static)> {
+        match self {
+            Self::RecoveryProbeFailed { primary, .. } => Some(primary.as_ref()),
+            _ => None,
+        }
+    }
+}
 
 impl From<ArtifactOwnerHostError> for LearningArtifactOwnerServiceError {
     fn from(value: ArtifactOwnerHostError) -> Self {
