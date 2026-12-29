@@ -3,6 +3,10 @@ use super::*;
 use crate as api;
 #[path = "cell_local_document.rs"]
 mod document;
+#[path = "cell_local_control_tests.rs"]
+mod local_control;
+#[path = "cell_local_recovery.rs"]
+mod recovery;
 use crate::CellHostPlanV1;
 use crate::CellHostProgressV1 as State;
 use pretty_assertions::assert_eq;
@@ -34,6 +38,10 @@ fn prior<'a>(step: &'a CellStepInputV1, initial: &'a [CellStepInputV1]) -> CellH
 pub(super) fn run(phase: &str) {
     if phase == "host-select" {
         freeze();
+        return;
+    }
+    if let Some(action) = phase.strip_prefix("host-control-") {
+        local_control::run(action);
         return;
     }
     let packet = checked(fs::read("proposal"));

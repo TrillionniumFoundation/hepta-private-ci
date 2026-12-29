@@ -23,6 +23,8 @@ use std::io::Read;
 
 #[path = "../src/cell_local_document.rs"]
 mod document;
+#[path = "../src/cell_local_recovery.rs"]
+mod recovery;
 
 type Result<T> = std::result::Result<T, Box<dyn Error>>;
 type Bound = CellRoleKernelV1<CellMixedKernelV1>;
@@ -162,6 +164,10 @@ enum Action {
     CheckNext,
     Replay,
     Retire(usize),
+    Recover {
+        control_pin: Digest32,
+        now_micros: u64,
+    },
 }
 
 fn main() -> Result<()> {
@@ -170,6 +176,14 @@ fn main() -> Result<()> {
         return Err("explicit local opt-in required".into());
     }
     let action = match args.next().as_deref() {
+        Some("recover-local-v2") => Action::Recover {
+            control_pin: args
+                .next()
+                .ok_or("original control pin")?
+                .parse()
+                .map_err(|_| "control digest")?,
+            now_micros: args.next().ok_or("original development clock")?.parse()?,
+        },
         Some("status") => Action::Status,
         Some("check-first") => Action::CheckFirst,
         Some("check-next") => Action::CheckNext,
@@ -204,11 +218,84 @@ fn main() -> Result<()> {
     let mut child = open("child", &doc.child, doc.active)?;
     let mut link =
         CellFrontierLinkV1::attach(&source, &mut child, &a, &b, doc.active, Some(doc.retired))?;
+    // An outstanding continuation blocks all ordinary commands. Only this
+    // explicit development action can inspect its original control record.
+    if let Action::Recover {
+        control_pin,
+        now_micros,
+    } = action
+    {
+        let slot = doc
+            .child
+            .slots
+            .iter()
+            .find(|s| s.pin.scope == doc.next.scope)
+            .ok_or("scope")?;
+        let spec = partition(slot, doc.active)?;
+        let mut reader = recovery::LocalReadback {
+            control_pin,
+            principal: slot.pin.scope.principal_digest,
+            semantic: canonical_cell_step_request_digest_v1(&spec.definition, &doc.next)?,
+            epoch: slot.pin.writer_epoch,
+            read_request: None,
+            read_receipt: None,
+        };
+        let mut checked = false;
+        let result = link.recover_selected(
+            &plan,
+            &recovery::TraceInput,
+            &mut reader,
+            doc.next.clone(),
+            || now_micros,
+            |_, _, request| {
+                checked = true;
+                Ok(request == &doc.next)
+            },
+        );
+        let (status, current) = match result {
+            Err(CellExecutionError::InferencePending) => ("pending", None),
+            Err(e) => return Err(e.into()),
+            Ok(None) => ("hold", None),
+            Ok(Some(receipt)) => {
+                let witnessed = child.witnessed_step(&doc.next)?;
+                if witnessed.receipt != receipt || receipt.authority != AuthorityPosture::DENY_ALL {
+                    return Err("decision mismatch".into());
+                }
+                let state = if reader.read_receipt.is_some() {
+                    "recovered"
+                } else {
+                    "current"
+                };
+                (
+                    state,
+                    Some(json!({
+                        "sequence":witnessed.shared_frame_anchor.sequence,
+                        "head":witnessed.shared_frame_anchor.checkpoint_digest.to_string(),
+                        "request":receipt.semantic_request_digest.to_string(),
+                        "checkpoint":receipt.checkpoint_after.to_string(),
+                        "revision":witnessed.partition_snapshot.revision,
+                        "queue":receipt.cost.queue_age_micros,
+                        "latency":receipt.cost.model_latency_micros,
+                        "late":receipt.deadline_exceeded,
+                    })),
+                )
+            }
+        };
+        println!(
+            "{}",
+            json!({"status":status,"policy_checked":checked,"current":current,
+             "read_request":reader.read_request.map(|d|d.to_string()),
+             "read_receipt":reader.read_receipt.map(|d|d.to_string()),
+             "fresh_dispatch":false,"production":false})
+        );
+        return Ok(());
+    }
     let before = link.host_progress(&plan)?;
     let mut checked = false;
     let mut witnessed = None;
     let mut changed = false;
     match action {
+        Action::Recover { .. } => return Err("recovery route".into()),
         Action::Status => {}
         Action::CheckFirst => {
             let status = link.initialize_selected(

@@ -7,6 +7,7 @@ use crate::AnchorWitnessStore;
 use crate::CellDecisionReceiptV1;
 use crate::CellExecutionError;
 use crate::CellFrontierLinkV1;
+use crate::CellInferenceReadbackPortV1;
 use crate::CellInitializationProgressV1;
 use crate::CellInputEncoderV1;
 use crate::CellKernelV1;
@@ -51,6 +52,16 @@ impl<SW: AnchorWitnessStore, S: CellKernelV1, CW: AnchorWitnessStore, C: CellKer
         &self,
         plan: &CellHostPlanV1<'_>,
     ) -> Result<CellHostProgressV1, CellExecutionError> {
+        self.selected_progress(plan, None)
+    }
+
+    // Only recovery may inspect the exact matching pending continuation. No
+    // ordinary selection, initialization or retirement can use this exception.
+    fn selected_progress(
+        &self,
+        plan: &CellHostPlanV1<'_>,
+        recovering: Option<&CellStepInputV1>,
+    ) -> Result<CellHostProgressV1, CellExecutionError> {
         use CellHostProgressV1 as State;
 
         if plan.initial.len() != self.dependents.len()
@@ -68,6 +79,9 @@ impl<SW: AnchorWitnessStore, S: CellKernelV1, CW: AnchorWitnessStore, C: CellKer
         }
         let source = observe(self.source, self.producers, self.active, self.retired)?;
         let retiring = self.retired.is_some() && source.iter().all(|s| *s == Slot::Retired);
+        if retiring && recovering.is_some() {
+            return Ok(State::Hold);
+        }
         if !retiring {
             if !source.iter().all(|s| *s == Slot::Current) {
                 return Ok(State::Hold);
@@ -91,8 +105,16 @@ impl<SW: AnchorWitnessStore, S: CellKernelV1, CW: AnchorWitnessStore, C: CellKer
                 return Ok(State::Hold);
             }
             let journal = &self.consumer.journal;
-            if journal.pending_inference(&pin.scope)?.is_some() {
-                return Err(CellExecutionError::InferencePending);
+            if let Some(pending) = journal.pending_inference(&pin.scope)? {
+                let Some(step) = recovering.filter(|r| r.scope == pin.scope) else {
+                    return Err(CellExecutionError::InferencePending);
+                };
+                if step.operation_id != pending.operation_id
+                    || canonical_cell_step_request_digest_v1(&spec.definition, step)?
+                        != pending.semantic_request_digest
+                {
+                    return Err(CellExecutionError::OperationConflict);
+                }
             }
             let current = self.consumer.snapshot(&pin.scope)?;
             if current.definition_digest != pin.definition_digest {
@@ -194,6 +216,52 @@ impl<SW: AnchorWitnessStore, S: CellKernelV1, CW: AnchorWitnessStore, C: CellKer
             return Ok(None);
         }
         self.step_if_current(encoder, control, input, clock, approve)
+    }
+
+    /// Recover one already admitted continuation of the selected, initialized
+    /// cohort. Requires the host to authenticate the original owner, current
+    /// source rights, readback policy, original input, encoder and clock epoch.
+    /// A readback port must only inspect the original control request. This call
+    /// cannot create admission, dispatch, release a reservation or grant use.
+    ///
+    /// A fresh approval is also required for a current receipt retry. A changed
+    /// or retired source holds. An absent terminal observation remains pending.
+    /// Resolve uncertain writes separately by reopening the same owners.
+    pub fn recover_selected(
+        &mut self,
+        plan: &CellHostPlanV1<'_>,
+        encoder: &impl CellInputEncoderV1<C>,
+        readback: &mut impl CellInferenceReadbackPortV1,
+        input: CellStepInputV1,
+        clock: impl FnMut() -> u64,
+        approve: impl FnOnce(
+            &CellPopulationRunV1<SW, S>,
+            &CellPopulationRunV1<CW, C>,
+            &CellStepInputV1,
+        ) -> Result<bool, CellExecutionError>,
+    ) -> Result<Option<CellDecisionReceiptV1>, CellExecutionError> {
+        if !self.dependents.iter().any(|pin| pin.scope == input.scope) {
+            return Err(CellExecutionError::ScopeMismatch);
+        }
+        if input.source_frontier != self.active {
+            return Err(CellExecutionError::StaleSource);
+        }
+        if self.selected_progress(plan, Some(&input))? != CellHostProgressV1::Continue
+            || !approve(self.source, self.consumer, &input)?
+        {
+            return Ok(None);
+        }
+        if self
+            .consumer
+            .journal
+            .pending_inference(&input.scope)?
+            .is_none()
+        {
+            return Ok(Some(self.consumer.witnessed_step(&input)?.receipt));
+        }
+        self.consumer
+            .recover_step(encoder, readback, input, clock)
+            .map(Some)
     }
 
     /// Retire one original consumer slot, including a never-started suffix.
