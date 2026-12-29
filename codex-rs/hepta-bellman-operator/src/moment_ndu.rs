@@ -258,6 +258,9 @@ impl CompensatedSum {
     }
 }
 
+#[path = "moment_ndu_range_v2.rs"]
+mod range_v2;
+
 #[cfg(test)]
 #[path = "moment_ndu_tests.rs"]
 mod tests;
