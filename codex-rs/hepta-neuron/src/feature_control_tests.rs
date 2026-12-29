@@ -434,9 +434,9 @@ fn feature_control_binding_refusal_keeps_original_pending_and_never_dispatches()
     }
 
     impl NeuronInferenceControlPort for RefusingControl {
-        fn bind_cell_inference(
+        fn bind_cell_inference<K: crate::CellKernelV1>(
             &mut self,
-            _admission: &CellInferenceAdmissionV1,
+            _admission: &CellInferenceAdmissionV1<K>,
         ) -> Result<(), NeuronModelError> {
             self.bindings += 1;
             Err(NeuronModelError::Rejected)
@@ -488,3 +488,6 @@ fn feature_control_binding_refusal_keeps_original_pending_and_never_dispatches()
         );
     }
 }
+
+#[path = "feature_control_typed_tests.rs"]
+mod typed;

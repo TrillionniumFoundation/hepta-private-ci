@@ -1,0 +1,46 @@
+{
+  "identity": {
+    "schema": "hepta.natural-text-time-profile.v1",
+    "profile": "default",
+    "seed": 2931,
+    "hcsn_config": {
+      "width": 32,
+      "layers": 2,
+      "input_dim": 32,
+      "heads": {},
+      "vocab_size": 256,
+      "dt_min": 0.05,
+      "dt_max": 1.0,
+      "rms_eps": 1e-06,
+      "initial_boundary": 0.5,
+      "initial_ready": 0.5,
+      "scan_mode": "parallel",
+      "residual_scale": null,
+      "bias": true
+    },
+    "upstream_sha256": {
+      "config.py": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e",
+      "model.py": "3e9df1af745713b8f974836a91a2ef3c7a95ead66229235cc796e9143de1b8e3"
+    },
+    "spectrum_boundary_horizons": null,
+    "spectrum_layer_circular_shift": null,
+    "body_kernel_modified": false,
+    "every_parameter_trainable": true
+  },
+  "configuration_sha256": "65eb100c8376b53974b854fe2fc9d66ce8d4edff1e3f9a1babbabdb77f879233",
+  "initial_zero_input_duration_ranges": [
+    {
+      "layer": 0,
+      "minimum": 0.48381515523985663,
+      "maximum": 0.566418842646742,
+      "time_weight_squared_l2": 11.0046640760159
+    },
+    {
+      "layer": 1,
+      "minimum": 0.4832517619672885,
+      "maximum": 0.5629224309000831,
+      "time_weight_squared_l2": 11.166192000561802
+    }
+  ],
+  "checkpoint_sha256": "26d76c000fbb8e7d8292a9853487e2b1c8f34bbab43c4fb309d0e0cf6821a548"
+}

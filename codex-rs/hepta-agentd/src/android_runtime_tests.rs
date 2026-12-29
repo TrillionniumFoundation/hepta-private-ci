@@ -306,24 +306,30 @@ async fn android_runtime_fixed_helper_uses_original_bytes_then_independent_read_
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn android_runtime_unknown_start_and_lost_reply_never_repeat_effect_or_reconnect()
 -> TestResult {
-    for fault in [Fault::LostStart, Fault::LateStart] {
-        let (inputs, client, calls) = inputs(fault, Duration::from_millis(120)).await?;
-        let (device, _) = AgentdAndroidTextDevice::new(inputs)?;
-        assert!(device.apply(&device.apply_request).is_err());
-        assert!(device.apply(&device.apply_request).is_err());
-        let attempt = device.attempt()?;
-        assert_eq!((attempt.start_attempted, attempt.job_id), (true, None));
-        assert_eq!(
-            (
-                calls.requests.lock().expect("calls").len(),
-                calls.opens.load(Ordering::SeqCst)
-            ),
-            (1, 1)
-        );
-        require_healthy_fixture(&calls)?;
-        client.shutdown().await;
-    }
-    Ok(())
+    // Enter synchronous FinalUse before creating the original deadline so its
+    // runtime worker handoff does not consume the retained call's fault budget.
+    tokio::task::block_in_place(|| {
+        Handle::current().block_on(async {
+            for fault in [Fault::LostStart, Fault::LateStart] {
+                let (inputs, client, calls) = inputs(fault, Duration::from_millis(120)).await?;
+                let (device, _) = AgentdAndroidTextDevice::new(inputs)?;
+                assert!(device.apply(&device.apply_request).is_err());
+                assert!(device.apply(&device.apply_request).is_err());
+                let attempt = device.attempt()?;
+                assert_eq!((attempt.start_attempted, attempt.job_id), (true, None));
+                assert_eq!(
+                    (
+                        calls.requests.lock().expect("calls").len(),
+                        calls.opens.load(Ordering::SeqCst)
+                    ),
+                    (1, 1)
+                );
+                require_healthy_fixture(&calls)?;
+                client.shutdown().await;
+            }
+            Ok(())
+        })
+    })
 }
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]

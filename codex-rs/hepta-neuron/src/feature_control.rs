@@ -18,12 +18,13 @@ use codex_hepta_infer_core::durable_control::generation::GenerationBindingV1;
 use codex_hepta_infer_core::neuron_feature_request_digest_v1;
 use codex_hepta_types::Digest32;
 
+use crate::CellCheckpointV1;
 use crate::CellDefinitionV1;
 use crate::CellInferenceAdmissionV1;
 use crate::CellInferenceReadbackPortV1;
+use crate::CellKernelV1;
 use crate::NeuronInferenceControlPort;
 use crate::NeuronModelError;
-use crate::SparseCheckpoint;
 use crate::cell_binding::inference_request_id;
 use crate::cell_inference::feature_request;
 
@@ -55,9 +56,9 @@ struct NeuronFeatureControlBindingV1 {
 }
 
 impl NeuronFeatureControlBindingV1 {
-    fn from_admission(
+    fn from_admission<K: CellKernelV1>(
         definition: &CellDefinitionV1,
-        admission: &CellInferenceAdmissionV1,
+        admission: &CellInferenceAdmissionV1<K>,
         worker_generation: u64,
     ) -> Result<Self, NeuronModelError> {
         let snapshot = &admission.snapshot;
@@ -99,7 +100,7 @@ impl NeuronFeatureControlBindingV1 {
             snapshot
                 .checkpoint
                 .as_ref()
-                .map_or(Digest32::ZERO, SparseCheckpoint::digest)
+                .map_or(Digest32::ZERO, CellCheckpointV1::digest)
                 .as_array(),
         ]);
         let expected = feature_request(m);
@@ -197,7 +198,10 @@ impl<W: NeuronFeatureWorkerV1> ControlledNeuronFeaturePortV1<W> {
         })
     }
 
-    fn bind(&mut self, admission: &CellInferenceAdmissionV1) -> Result<(), NeuronModelError> {
+    fn bind<K: CellKernelV1>(
+        &mut self,
+        admission: &CellInferenceAdmissionV1<K>,
+    ) -> Result<(), NeuronModelError> {
         let binding = NeuronFeatureControlBindingV1::from_admission(
             &self.definition,
             admission,
@@ -230,9 +234,9 @@ impl<W: NeuronFeatureWorkerV1> ControlledNeuronFeaturePortV1<W> {
 }
 
 impl<W: NeuronFeatureWorkerV1> NeuronInferenceControlPort for ControlledNeuronFeaturePortV1<W> {
-    fn bind_cell_inference(
+    fn bind_cell_inference<K: CellKernelV1>(
         &mut self,
-        admission: &CellInferenceAdmissionV1,
+        admission: &CellInferenceAdmissionV1<K>,
     ) -> Result<(), NeuronModelError> {
         self.bind(admission)
     }
@@ -311,9 +315,9 @@ impl<W: NeuronFeatureWorkerV1> NeuronInferenceControlPort for ControlledNeuronFe
 }
 
 impl<W: NeuronFeatureWorkerV1> CellInferenceReadbackPortV1 for ControlledNeuronFeaturePortV1<W> {
-    fn bind_cell_readback(
+    fn bind_cell_readback<K: CellKernelV1>(
         &mut self,
-        admission: &CellInferenceAdmissionV1,
+        admission: &CellInferenceAdmissionV1<K>,
     ) -> Result<(), NeuronModelError> {
         self.bind(admission)
     }

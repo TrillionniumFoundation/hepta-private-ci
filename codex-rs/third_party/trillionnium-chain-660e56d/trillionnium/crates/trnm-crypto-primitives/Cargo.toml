@@ -4,6 +4,9 @@ version = "0.1.0"
 edition = "2021"
 license = "MIT"
 publish = false
+# This vendored library subset omits sibling-node example support.
+# Keep only explicitly declared examples; library and test targets are unchanged.
+autoexamples = false
 
 [package.metadata.trnm]
 module = "M01"

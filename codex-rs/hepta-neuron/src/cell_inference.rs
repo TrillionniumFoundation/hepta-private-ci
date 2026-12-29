@@ -7,6 +7,7 @@ use codex_hepta_infer_core::NeuronFeatureRequestV1;
 use codex_hepta_infer_core::NeuronFeatureRequestViewV1;
 use codex_hepta_infer_core::neuron_feature_request_view_digest_v1;
 
+use crate::CellKernelV1;
 use crate::InferenceControlModelPort;
 use crate::NeuronInferenceControlPort;
 use crate::NeuronModelError;
@@ -25,10 +26,13 @@ use crate::runtime_types::validate_model_output;
 pub trait CellInferenceReadbackPortV1 {
     /// Bind the original pending Cell admission for readback only. Implementers
     /// must neither issue another claim nor dispatch during this hook.
-    fn bind_cell_readback(
+    fn bind_cell_readback<K: CellKernelV1>(
         &mut self,
-        _admission: &CellInferenceAdmissionV1,
-    ) -> Result<(), NeuronModelError> {
+        _admission: &CellInferenceAdmissionV1<K>,
+    ) -> Result<(), NeuronModelError>
+    where
+        Self: Sized,
+    {
         Ok(())
     }
 
@@ -38,10 +42,10 @@ pub trait CellInferenceReadbackPortV1 {
     ) -> Result<Option<NeuronFeatureReceiptV1>, NeuronModelError>;
 }
 
-pub(crate) fn admission_for_step(
-    prepared: &PreparedCellStepV1,
+pub(crate) fn admission_for_step<K: CellKernelV1>(
+    prepared: &PreparedCellStepV1<K>,
     now_micros: u64,
-) -> Result<CellInferenceAdmissionV1, CellExecutionError> {
+) -> Result<CellInferenceAdmissionV1<K>, CellExecutionError> {
     if now_micros < prepared.input.monotonic_micros || now_micros >= prepared.input.deadline_micros
     {
         return Err(CellExecutionError::DeadlineExceeded);
@@ -68,12 +72,12 @@ pub(crate) fn admission_for_step(
 /// This compatibility entry reports only the control port's queue time; it does
 /// not measure the host admission wait. Use [`infer_cell_with_clock`] when that
 /// wait must be included in policy, cost, and recovery.
-pub fn infer_cell(
-    prepared: PreparedCellStepV1,
-    owner: &mut impl CellStateOwnerV1,
+pub fn infer_cell<K: CellKernelV1>(
+    prepared: PreparedCellStepV1<K>,
+    owner: &mut impl CellStateOwnerV1<K>,
     control: &mut impl NeuronInferenceControlPort,
     now_micros: u64,
-) -> Result<InferredCellStepV1, CellExecutionError> {
+) -> Result<InferredCellStepV1<K>, CellExecutionError> {
     let admission = admission_for_step(&prepared, now_micros)?;
     owner.admit_inference(admission.clone())?;
     control
@@ -101,12 +105,12 @@ pub fn infer_cell(
 /// error or invalid receipt. If it cannot be persisted, retain pending state;
 /// readback must never replace missing cost with zero or elapsed recovery time.
 /// The host must preserve the Cell clock epoch across journal reopen/migration.
-pub fn infer_cell_with_clock(
-    prepared: PreparedCellStepV1,
-    owner: &mut impl CellStateOwnerV1,
+pub fn infer_cell_with_clock<K: CellKernelV1>(
+    prepared: PreparedCellStepV1<K>,
+    owner: &mut impl CellStateOwnerV1<K>,
     control: &mut impl NeuronInferenceControlPort,
     mut clock_micros: impl FnMut() -> u64,
-) -> Result<InferredCellStepV1, CellExecutionError> {
+) -> Result<InferredCellStepV1<K>, CellExecutionError> {
     let model_request = &prepared.model_request;
     let request = NeuronFeatureRequestViewV1 {
         request_id: &model_request.request_id,
@@ -175,14 +179,14 @@ pub fn infer_cell_with_clock(
 /// After the deadline, decide/commit force abstention while retaining actual cost.
 /// Missing host queue measurements retain pending state without reading or
 /// repeating native work. Recovery time is never substituted for actual usage.
-pub fn recover_cell_inference(
-    definition: &CellDefinitionV1,
-    owner: &impl CellStateOwnerV1,
-    encoder: &impl CellInputEncoderV1,
+pub fn recover_cell_inference<K: CellKernelV1>(
+    definition: &CellDefinitionV1<K>,
+    owner: &impl CellStateOwnerV1<K>,
+    encoder: &impl CellInputEncoderV1<K>,
     input: CellStepInputV1,
     readback: &mut impl CellInferenceReadbackPortV1,
     now_micros: u64,
-) -> Result<InferredCellStepV1, CellExecutionError> {
+) -> Result<InferredCellStepV1<K>, CellExecutionError> {
     let pending = owner
         .pending_inference(&input.scope)?
         .ok_or(CellExecutionError::InferenceNotAdmitted)?;

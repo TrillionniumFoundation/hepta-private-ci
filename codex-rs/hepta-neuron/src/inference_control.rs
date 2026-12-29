@@ -22,10 +22,13 @@ pub trait NeuronInferenceControlPort {
     /// Bind metadata from the Cell owner's original durable admission before
     /// dispatch. This is not a new admission or execution capability. Existing
     /// non-Cell ports may ignore it; concrete Cell controls must bind it exactly.
-    fn bind_cell_inference(
+    fn bind_cell_inference<K: crate::CellKernelV1>(
         &mut self,
-        _admission: &crate::CellInferenceAdmissionV1,
-    ) -> Result<(), NeuronModelError> {
+        _admission: &crate::CellInferenceAdmissionV1<K>,
+    ) -> Result<(), NeuronModelError>
+    where
+        Self: Sized,
+    {
         Ok(())
     }
 

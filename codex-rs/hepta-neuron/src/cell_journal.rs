@@ -17,7 +17,9 @@ use codex_hepta_types::StableId;
 use crate::AnchorWitnessStore;
 use crate::CellGenerationCurrentV1;
 use crate::CellGenerationOwnerBindingV1;
+use crate::CellKernelV1;
 use crate::JournalAnchor;
+use crate::SparseConfig;
 use crate::cell_journal_codec::MAX_FRAME_BYTES;
 use crate::cell_journal_codec::apply_record;
 use crate::cell_journal_codec::encode_admission;
@@ -25,6 +27,7 @@ use crate::cell_journal_codec::encode_commit;
 use crate::cell_journal_codec::encode_host_queue_age;
 use crate::cell_journal_codec::encode_reset;
 use crate::cell_journal_codec::validate_admission_model;
+use crate::cell_journal_codec::validate_commit;
 use crate::cell_owner::CellPartitionOwnerV1;
 use crate::cell_types::*;
 use crate::journal_lock::LockedFile;
@@ -68,18 +71,18 @@ const MAX_JOURNAL_BYTES: u64 = 64 * 1024 * 1024;
 /// frontiers and initial writer epochs. Changing this table requires host-owned
 /// lifecycle transfer and journal replacement; this type does not migrate it.
 #[derive(Clone, Debug, Eq, PartialEq)]
-pub struct CellJournalPartitionV1 {
+pub struct CellJournalPartitionV1<K: CellKernelV1 = SparseConfig> {
     pub scope: CellScopeV1,
-    pub definition: CellDefinitionV1,
+    pub definition: CellDefinitionV1<K>,
     pub source_frontier: Digest32,
     pub writer_epoch: u64,
 }
 
-pub struct CellOwnerJournalV1<W: AnchorWitnessStore> {
+pub struct CellOwnerJournalV1<W: AnchorWitnessStore, K: CellKernelV1 = SparseConfig> {
     file: LockedFile,
     witness: W,
-    specs: Vec<CellJournalPartitionV1>,
-    owner: CellPartitionOwnerV1,
+    specs: Vec<CellJournalPartitionV1<K>>,
+    owner: CellPartitionOwnerV1<K>,
     header: Vec<u8>,
     head: Option<JournalAnchor>,
     max_records: usize,
@@ -88,11 +91,11 @@ pub struct CellOwnerJournalV1<W: AnchorWitnessStore> {
     current: CurrentGeneration,
 }
 
-impl<W: AnchorWitnessStore> CellOwnerJournalV1<W> {
+impl<W: AnchorWitnessStore, K: CellKernelV1> CellOwnerJournalV1<W, K> {
     pub fn open(
         file: File,
         witness: W,
-        specs: Vec<CellJournalPartitionV1>,
+        specs: Vec<CellJournalPartitionV1<K>>,
         max_records: usize,
     ) -> Result<Self, CellExecutionError> {
         Self::open_inner(file, witness, specs, max_records, /*current*/ None)
@@ -103,7 +106,7 @@ impl<W: AnchorWitnessStore> CellOwnerJournalV1<W> {
     pub fn open_guarded(
         file: File,
         witness: W,
-        specs: Vec<CellJournalPartitionV1>,
+        specs: Vec<CellJournalPartitionV1<K>>,
         max_records: usize,
         binding: CellGenerationOwnerBindingV1,
         current: Arc<dyn CellGenerationCurrentV1>,
@@ -114,7 +117,7 @@ impl<W: AnchorWitnessStore> CellOwnerJournalV1<W> {
     fn open_inner(
         file: File,
         witness: W,
-        specs: Vec<CellJournalPartitionV1>,
+        specs: Vec<CellJournalPartitionV1<K>>,
         max_records: usize,
         current: CurrentGeneration,
     ) -> Result<Self, CellExecutionError> {
@@ -322,8 +325,8 @@ fn check_generation_current(current: &CurrentGeneration) -> Result<(), CellExecu
     Ok(())
 }
 
-fn guarded_header(
-    specs: &[CellJournalPartitionV1],
+fn guarded_header<K: CellKernelV1>(
+    specs: &[CellJournalPartitionV1<K>],
     max_records: usize,
     current: &CurrentGeneration,
 ) -> Result<Vec<u8>, CellExecutionError> {
@@ -357,8 +360,8 @@ fn guarded_header(
     Ok(header)
 }
 
-fn check_journal_limits(
-    specs: &[CellJournalPartitionV1],
+fn check_journal_limits<K: CellKernelV1>(
+    specs: &[CellJournalPartitionV1<K>],
     max_records: usize,
 ) -> Result<(), CellExecutionError> {
     if specs.is_empty() || specs.len() > 1024 || !(1..=65_536).contains(&max_records) {
@@ -367,20 +370,20 @@ fn check_journal_limits(
     Ok(())
 }
 
-struct ReplayedJournal {
-    owner: CellPartitionOwnerV1,
+struct ReplayedJournal<K: CellKernelV1> {
+    owner: CellPartitionOwnerV1<K>,
     head: Option<JournalAnchor>,
     length: u64,
     complete: bool,
 }
 
-fn replay_journal(
+fn replay_journal<K: CellKernelV1>(
     file: &mut File,
     header: &[u8],
-    specs: &[CellJournalPartitionV1],
+    specs: &[CellJournalPartitionV1<K>],
     max_records: usize,
     expected: Option<JournalAnchor>,
-) -> Result<ReplayedJournal, CellExecutionError> {
+) -> Result<ReplayedJournal<K>, CellExecutionError> {
     let length = file
         .metadata()
         .map_err(|_| CellExecutionError::OwnerUnavailable)?
@@ -446,10 +449,10 @@ fn replay_journal(
     })
 }
 
-impl<W: AnchorWitnessStore> CellStateOwnerV1 for CellOwnerJournalV1<W> {
+impl<W: AnchorWitnessStore, K: CellKernelV1> CellStateOwnerV1<K> for CellOwnerJournalV1<W, K> {
     fn admit_inference(
         &mut self,
-        admission: CellInferenceAdmissionV1,
+        admission: CellInferenceAdmissionV1<K>,
     ) -> Result<(), CellExecutionError> {
         self.require_healthy()?;
         let index = self.partition_index(&admission.snapshot.scope)?;
@@ -471,7 +474,7 @@ impl<W: AnchorWitnessStore> CellStateOwnerV1 for CellOwnerJournalV1<W> {
     fn pending_inference(
         &self,
         scope: &CellScopeV1,
-    ) -> Result<Option<CellInferenceAdmissionV1>, CellExecutionError> {
+    ) -> Result<Option<CellInferenceAdmissionV1<K>>, CellExecutionError> {
         self.require_healthy()?;
         self.owner.pending_inference(scope)
     }
@@ -508,7 +511,7 @@ impl<W: AnchorWitnessStore> CellStateOwnerV1 for CellOwnerJournalV1<W> {
         Ok(())
     }
 
-    fn snapshot(&self, scope: &CellScopeV1) -> Result<CellOwnerSnapshotV1, CellExecutionError> {
+    fn snapshot(&self, scope: &CellScopeV1) -> Result<CellOwnerSnapshotV1<K>, CellExecutionError> {
         self.require_healthy()?;
         self.owner.snapshot(scope)
     }
@@ -536,7 +539,7 @@ impl<W: AnchorWitnessStore> CellStateOwnerV1 for CellOwnerJournalV1<W> {
 
     fn commit(
         &mut self,
-        proposal: CellStateProposalV1,
+        proposal: CellStateProposalV1<K>,
         now_micros: u64,
     ) -> Result<CellDecisionReceiptV1, CellExecutionError> {
         self.require_healthy()?;
@@ -545,6 +548,18 @@ impl<W: AnchorWitnessStore> CellStateOwnerV1 for CellOwnerJournalV1<W> {
             return Ok(receipt);
         }
         let proposal = proposal.settle_at(now_micros)?;
+        let checkpoint = validate_commit(
+            &self.specs[index],
+            &proposal.snapshot,
+            &proposal.tick,
+            &proposal.receipt,
+            proposal.deadline_micros,
+            proposal.decided_at_micros,
+            now_micros,
+        )?;
+        if checkpoint != proposal.checkpoint {
+            return Err(CellExecutionError::InvalidInput);
+        }
         let payload = encode_commit(index, &proposal, now_micros);
         self.persist(payload)?;
         // Exclusive mutable ownership preserves the validated CAS while file
@@ -559,9 +574,9 @@ impl<W: AnchorWitnessStore> CellStateOwnerV1 for CellOwnerJournalV1<W> {
     }
 }
 
-fn initial_owner(
-    specs: &[CellJournalPartitionV1],
-) -> Result<CellPartitionOwnerV1, CellExecutionError> {
+fn initial_owner<K: CellKernelV1>(
+    specs: &[CellJournalPartitionV1<K>],
+) -> Result<CellPartitionOwnerV1<K>, CellExecutionError> {
     let mut owner =
         CellPartitionOwnerV1::new(specs.len(), /*max_receipts_per_partition*/ 4096)?;
     for spec in specs {
@@ -575,7 +590,9 @@ fn initial_owner(
     Ok(owner)
 }
 
-fn header(specs: &[CellJournalPartitionV1]) -> Result<Vec<u8>, CellExecutionError> {
+fn header<K: CellKernelV1>(
+    specs: &[CellJournalPartitionV1<K>],
+) -> Result<Vec<u8>, CellExecutionError> {
     let mut table = b"hepta.cell.journal.admission.v1".to_vec();
     table.extend_from_slice(&(specs.len() as u64).to_be_bytes());
     for spec in specs {

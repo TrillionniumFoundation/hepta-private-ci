@@ -3,6 +3,7 @@
 
 use codex_hepta_neuron::CellInferenceAdmissionV1;
 use codex_hepta_neuron::CellInferenceReadbackPortV1;
+use codex_hepta_neuron::CellKernelV1;
 use codex_hepta_neuron::ControlledNeuronFeaturePortV1;
 use codex_hepta_neuron::DurableInferenceControl;
 use codex_hepta_neuron::NeuronFeatureReceiptV1;
@@ -64,9 +65,9 @@ impl PublishedCircuitFeatureTaskV1 {
         })
     }
 
-    fn require_admission(
+    fn require_admission<K: CellKernelV1>(
         &self,
-        admission: &CellInferenceAdmissionV1,
+        admission: &CellInferenceAdmissionV1<K>,
     ) -> Result<(), NeuronModelError> {
         self.require_current()
             .map_err(|_| NeuronModelError::Indeterminate)?;
@@ -96,9 +97,9 @@ impl PublishedCircuitFeatureTaskV1 {
 impl<P: NeuronInferenceControlPort> NeuronInferenceControlPort
     for PublishedCircuitFeatureControlV1<P>
 {
-    fn bind_cell_inference(
+    fn bind_cell_inference<K: CellKernelV1>(
         &mut self,
-        admission: &CellInferenceAdmissionV1,
+        admission: &CellInferenceAdmissionV1<K>,
     ) -> Result<(), NeuronModelError> {
         self.task
             .require_active()
@@ -128,9 +129,9 @@ impl<P: NeuronInferenceControlPort> NeuronInferenceControlPort
 impl<P: CellInferenceReadbackPortV1> CellInferenceReadbackPortV1
     for PublishedCircuitFeatureControlV1<P>
 {
-    fn bind_cell_readback(
+    fn bind_cell_readback<K: CellKernelV1>(
         &mut self,
-        admission: &CellInferenceAdmissionV1,
+        admission: &CellInferenceAdmissionV1<K>,
     ) -> Result<(), NeuronModelError> {
         self.task.require_admission(admission)?;
         self.original.bind_cell_readback(admission)?;

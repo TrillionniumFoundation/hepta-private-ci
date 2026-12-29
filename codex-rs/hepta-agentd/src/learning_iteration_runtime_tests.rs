@@ -730,7 +730,7 @@ async fn no_update_next_use_checks_actual_selection_stage_and_controller() {
             },
         };
         let verified = crate::learning_iteration_auth::authenticate_iteration_receipt_v1(
-            &daemon.ready_state().await,
+            daemon.ready_state().await.as_ref(),
             &ports,
             &ports.verifier,
             &coordinator,

@@ -153,13 +153,16 @@ jobs:
           key: argument-lint-native-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('.bazelversion', 'MODULE.bazel.lock', 'codex-rs/rust-toolchain.toml') }}-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
             argument-lint-native-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('.bazelversion', 'MODULE.bazel.lock', 'codex-rs/rust-toolchain.toml') }}-
+            argument-lint-native-v1-${{ runner.os }}-${{ runner.arch }}-
       - name: Run argument comment lint on codex-rs via Bazel
         if: ${{ runner.os != 'Windows' }}
         # Leave time in the 120-minute job to save completed build actions.
         # A build timeout still fails this diagnostic run.
         timeout-minutes: 90
         env:
-          BUILDBUDDY_API_KEY: ${{ secrets.BUILDBUDDY_API_KEY }}
+          # Keep completed local actions cacheable during remote capability outages.
+          # Bazel 9.3 consults remote capabilities before writing a combined cache.
+          BUILDBUDDY_API_KEY: ""
           BAZEL_DISK_CACHE: ${{ runner.temp }}/hepta-argument-comment-bazel-cache
         shell: bash
         run: |
@@ -172,9 +175,24 @@ jobs:
             --build_metadata=COMMIT_SHA=${GITHUB_SHA} \
             -- \
             ${bazel_targets}
+      - name: Inspect native argument lint build cache
+        id: argument_lint_cache_contents
+        if: ${{ always() && !cancelled() && runner.os != 'Windows' }}
+        shell: bash
+        env:
+          BAZEL_DISK_CACHE: ${{ runner.temp }}/hepta-argument-comment-bazel-cache
+        run: |
+          set -euo pipefail
+          if [[ -d "$BAZEL_DISK_CACHE/ac" ]] && find "$BAZEL_DISK_CACHE/ac" -type f -print -quit | grep -q .; then
+            echo "has_entries=true" >> "$GITHUB_OUTPUT"
+            du -sh "$BAZEL_DISK_CACHE"
+          else
+            echo "has_entries=false" >> "$GITHUB_OUTPUT"
+            echo "No completed Bazel action-cache entries were produced."
+          fi
       # A new attempt key lets a failed cold build extend the restored cache.
       - name: Save native argument lint build cache
-        if: ${{ always() && !cancelled() && runner.os != 'Windows' && steps.argument_lint_cache.outputs.cache-hit != 'true' }}
+        if: ${{ always() && !cancelled() && runner.os != 'Windows' && steps.argument_lint_cache.outputs.cache-hit != 'true' && steps.argument_lint_cache_contents.outputs.has_entries == 'true' }}
         uses: actions/cache/save@668228422ae6a00e4ad889ee87cd7109ec5666a7 # v5.0.4
         with:
           path: ${{ runner.temp }}/hepta-argument-comment-bazel-cache

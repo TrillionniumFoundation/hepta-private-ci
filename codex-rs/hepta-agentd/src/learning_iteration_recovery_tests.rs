@@ -223,7 +223,7 @@ async fn completed_recovery_reauthenticates_all_signed_stages_without_reproposin
         install_checkpoint(&ports, &snapshot);
         let recovered = ok(runtime(&daemon, &ports)
             .process(
-                &daemon.ready_state().await,
+                daemon.ready_state().await.as_ref(),
                 snapshot.request.clone(),
                 || Ok(60),
             )
@@ -232,7 +232,7 @@ async fn completed_recovery_reauthenticates_all_signed_stages_without_reproposin
         assert_no_work_or_checkpoint(&ports, &snapshot);
         let readonly = ok(runtime(&daemon, &ports)
             .process_readback(
-                &daemon.ready_state().await,
+                daemon.ready_state().await.as_ref(),
                 snapshot.request.clone(),
                 || Ok(60),
             )
@@ -267,7 +267,7 @@ async fn evaluated_no_update_cold_process_recovers_without_repeating_work() -> a
         let owner = runtime(&daemon, &ports);
         let recovered = owner
             .process_readback(
-                &daemon.ready_state().await,
+                daemon.ready_state().await.as_ref(),
                 snapshot.request.clone(),
                 || Ok(60),
             )
@@ -281,7 +281,7 @@ async fn evaluated_no_update_cold_process_recovers_without_repeating_work() -> a
         assert!(matches!(
             owner
                 .process_readback(
-                    &daemon.ready_state().await,
+                    daemon.ready_state().await.as_ref(),
                     snapshot.request.clone(),
                     || Ok(49)
                 )
@@ -345,7 +345,7 @@ async fn completed_recovery_rejects_each_invalid_retained_signature_before_work(
         assert!(matches!(
             runtime(&daemon, &ports)
                 .process(
-                    &daemon.ready_state().await,
+                    daemon.ready_state().await.as_ref(),
                     snapshot.request.clone(),
                     || Ok(60)
                 )
@@ -379,7 +379,7 @@ async fn completed_recovery_checks_current_revocation_controller_and_signature_e
         install_checkpoint(&ports, &snapshot);
         let result = runtime(&daemon, &ports)
             .process(
-                &daemon.ready_state().await,
+                daemon.ready_state().await.as_ref(),
                 snapshot.request.clone(),
                 || Ok(now),
             )
@@ -392,7 +392,7 @@ async fn completed_recovery_checks_current_revocation_controller_and_signature_e
         assert_no_work_or_checkpoint(&ports, &snapshot);
         let readonly = runtime(&daemon, &ports)
             .process_readback(
-                &daemon.ready_state().await,
+                daemon.ready_state().await.as_ref(),
                 snapshot.request.clone(),
                 || Ok(now),
             )
@@ -418,7 +418,7 @@ async fn partial_and_completed_recovery_preserve_deadlines_and_only_resume_after
     assert_eq!(
         ok(runtime(&daemon, &ports)
             .process(
-                &daemon.ready_state().await,
+                daemon.ready_state().await.as_ref(),
                 completed.request.clone(),
                 || Ok(60)
             )
@@ -442,9 +442,11 @@ async fn partial_and_completed_recovery_preserve_deadlines_and_only_resume_after
     install_checkpoint(&ports, &partial);
     assert!(matches!(
         runtime(&daemon, &ports)
-            .process(&daemon.ready_state().await, partial.request.clone(), || Ok(
-                60
-            ))
+            .process(
+                daemon.ready_state().await.as_ref(),
+                partial.request.clone(),
+                || Ok(60)
+            )
             .await,
         Err(LearningIterationRuntimeErrorV1::DeadlineExceeded)
     ));
@@ -454,9 +456,11 @@ async fn partial_and_completed_recovery_preserve_deadlines_and_only_resume_after
     *ok(ports.corrupt_stage.lock()) = Some(LearningIterationStageV1::Dataset);
     assert!(matches!(
         runtime(&daemon, &ports)
-            .process(&daemon.ready_state().await, partial.request.clone(), || Ok(
-                50
-            ))
+            .process(
+                daemon.ready_state().await.as_ref(),
+                partial.request.clone(),
+                || Ok(50)
+            )
             .await,
         Err(LearningIterationRuntimeErrorV1::Evidence(
             SignedEvidenceError::InvalidSignature
@@ -467,9 +471,11 @@ async fn partial_and_completed_recovery_preserve_deadlines_and_only_resume_after
     *ok(ports.corrupt_stage.lock()) = None;
     assert!(matches!(
         runtime(&daemon, &ports)
-            .process(&daemon.ready_state().await, partial.request.clone(), || Ok(
-                50
-            ))
+            .process(
+                daemon.ready_state().await.as_ref(),
+                partial.request.clone(),
+                || Ok(50)
+            )
             .await,
         Err(LearningIterationRuntimeErrorV1::OwnerUnavailable(
             "unexpected downstream stage"
@@ -622,7 +628,9 @@ async fn readback_missing_or_partial_checkpoint_never_creates_or_resumes_work() 
     let owner = runtime(&daemon, &ports);
     assert!(matches!(
         owner
-            .process_readback(&daemon.ready_state().await, request.clone(), || Ok(60))
+            .process_readback(daemon.ready_state().await.as_ref(), request.clone(), || Ok(
+                60
+            ))
             .await,
         Err(LearningIterationRuntimeErrorV1::CommitUncertain)
     ));
@@ -638,7 +646,7 @@ async fn readback_missing_or_partial_checkpoint_never_creates_or_resumes_work() 
     install_checkpoint(&ports, &partial);
     assert_eq!(
         ok(owner
-            .process_readback(&daemon.ready_state().await, request, || Ok(60))
+            .process_readback(daemon.ready_state().await.as_ref(), request, || Ok(60))
             .await),
         partial
     );

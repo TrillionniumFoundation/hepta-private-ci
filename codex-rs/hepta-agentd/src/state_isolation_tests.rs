@@ -1053,6 +1053,15 @@ async fn late_readiness_cannot_reopen_a_draining_agent() -> anyhow::Result<()> {
 pub(super) fn fixture_with_constructor(
     construct: impl FnOnce(AgentdIdentity, FleetRegistry, usize) -> Result<AgentdState, AgentdError>,
 ) -> anyhow::Result<(tempfile::TempDir, FleetRegistry, AgentdState)> {
+    let fixture = fixture_before_app_server_ready_with_constructor(construct)?;
+    fixture.2.mark_app_server_ready()?;
+    Ok(fixture)
+}
+
+#[cfg(unix)]
+pub(super) fn fixture_before_app_server_ready_with_constructor(
+    construct: impl FnOnce(AgentdIdentity, FleetRegistry, usize) -> Result<AgentdState, AgentdError>,
+) -> anyhow::Result<(tempfile::TempDir, FleetRegistry, AgentdState)> {
     let temp = tempfile::tempdir()?;
     let root = temp.path().canonicalize()?;
     #[cfg(unix)]
@@ -1093,7 +1102,6 @@ pub(super) fn fixture_with_constructor(
         AgentLifecycle::Running,
     )?;
     state.refresh_generation()?;
-    state.mark_app_server_ready()?;
     Ok((temp, registry, state))
 }
 

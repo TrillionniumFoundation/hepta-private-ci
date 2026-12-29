@@ -6,7 +6,6 @@ use crate::AgentdMethod;
 pub(super) struct RunControlSnapshot {
     current_generation: u64,
     lifecycle: AgentLifecycle,
-    app_server_ready: bool,
     fenced: bool,
 }
 impl RunControlSnapshot {
@@ -14,7 +13,6 @@ impl RunControlSnapshot {
         Self {
             current_generation: runtime.current_generation,
             lifecycle: runtime.lifecycle,
-            app_server_ready: runtime.app_server_ready,
             fenced: runtime.fenced,
         }
     }
@@ -64,11 +62,7 @@ impl AgentdState {
     ) -> Result<(AgentdPayload, InstanceReceipt), AgentdError> {
         match &method {
             AgentdMethod::RunStart { snapshot: run } => {
-                require_run_admission_ready(
-                    snapshot.lifecycle,
-                    snapshot.app_server_ready,
-                    snapshot.fenced,
-                )?;
+                require_run_admission_ready(self)?;
                 require_current_run_identity(
                     &self.identity,
                     snapshot.current_generation,
@@ -77,11 +71,7 @@ impl AgentdState {
                 )?;
             }
             AgentdMethod::RunAttachContext { attachment, .. } => {
-                require_run_admission_ready(
-                    snapshot.lifecycle,
-                    snapshot.app_server_ready,
-                    snapshot.fenced,
-                )?;
+                require_run_admission_ready(self)?;
                 require_current_run_identity(
                     &self.identity,
                     snapshot.current_generation,
@@ -89,11 +79,7 @@ impl AgentdState {
                     &attachment.fence_digest,
                 )?;
             }
-            AgentdMethod::RunMarkDispatched { .. } => require_run_admission_ready(
-                snapshot.lifecycle,
-                snapshot.app_server_ready,
-                snapshot.fenced,
-            )?,
+            AgentdMethod::RunMarkDispatched { .. } => require_run_admission_ready(self)?,
             AgentdMethod::RunCancel { .. }
             | AgentdMethod::RunObserveTerminal { .. }
             | AgentdMethod::RunStatus { .. }

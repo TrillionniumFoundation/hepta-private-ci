@@ -1,6 +1,7 @@
 //! Run control must share the readiness boundary used by ordinary learning.
 
 use codex_hepta_cognitive_store::DurableCognitiveStore;
+use pretty_assertions::assert_eq;
 
 use super::*;
 use crate::state::plasticity_admission_test_support::MissingRuntimePrerequisite;

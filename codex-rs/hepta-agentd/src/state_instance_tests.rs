@@ -47,7 +47,7 @@ fn cancel_instance(
 
 #[tokio::test]
 async fn actual_state_recreate_rejects_old_identity_and_legacy_mutations() -> anyhow::Result<()> {
-    let fixture = Fixture::using(construct_instance)?;
+    let fixture = Fixture::using_ready(construct_instance).await?;
     let state = fixture.state()?;
     let first = create_instance(state, "create.1")?;
     let cancelled = cancel_instance(state, &first)?;
@@ -100,9 +100,9 @@ async fn actual_state_recreate_rejects_old_identity_and_legacy_mutations() -> an
     Ok(())
 }
 
-#[test]
-fn actual_state_same_fleet_reopen_rotates_owner_activation() -> anyhow::Result<()> {
-    let mut fixture = Fixture::using(construct_instance)?;
+#[tokio::test]
+async fn actual_state_same_fleet_reopen_rotates_owner_activation() -> anyhow::Result<()> {
+    let mut fixture = Fixture::using_ready(construct_instance).await?;
     let first = create_instance(fixture.state()?, "create.1")?;
     fixture.recompose_same_activation()?; // Same Fleet activation, new coordinator activation.
     let state = fixture.state()?;
@@ -154,10 +154,10 @@ fn private_identity_entry_keeps_actual_generation_and_admission_gates() -> anyho
     Ok(())
 }
 
-#[test]
-fn actual_state_possible_dispatch_reopens_same_instance_without_send_permission()
+#[tokio::test]
+async fn actual_state_possible_dispatch_reopens_same_instance_without_send_permission()
 -> anyhow::Result<()> {
-    let mut fixture = Fixture::using(construct_instance)?;
+    let mut fixture = Fixture::using_ready(construct_instance).await?;
     let started = create_instance(fixture.state()?, "create.1")?;
     let s = snapshot(fixture.state()?);
     let (_, attached) = fixture.state()?.instance_control_response(
@@ -215,9 +215,10 @@ fn actual_state_possible_dispatch_reopens_same_instance_without_send_permission(
     Ok(())
 }
 
-#[test]
-fn actual_create_replay_needs_explicit_current_activation_reconciliation() -> anyhow::Result<()> {
-    let mut fixture = Fixture::using(construct_instance)?;
+#[tokio::test]
+async fn actual_create_replay_needs_explicit_current_activation_reconciliation()
+-> anyhow::Result<()> {
+    let mut fixture = Fixture::using_ready(construct_instance).await?;
     let first = create_instance(fixture.state()?, "create.1")?;
     fixture.recompose_same_activation()?;
     let state = fixture.state()?;

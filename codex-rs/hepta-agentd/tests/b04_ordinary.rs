@@ -439,6 +439,8 @@ async fn selected_input_reopens_for_next_turn_then_replay_revocation_stops_use()
         }
     })
     .await??;
+    // Refresh the signed recovery snapshot only after the prior child has stopped.
+    fleet.checkpoint_stopped(&agent)?;
     fleet.supervisor.restart(&agent.agent_id, Instant::now())?;
     let (_, after) = fleet
         .wait_new_spawn(&agent, /*previous_generation*/ 1)

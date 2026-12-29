@@ -4,11 +4,13 @@ use super::*;
 use crate::AgentdMethod;
 use crate::AgentdPayload;
 use crate::lane_b_runtime::JournalOpenMode;
+use codex_hepta_cognitive_store::DurableCognitiveStore;
 use pretty_assertions::assert_eq;
 use std::fs::File;
 use std::os::unix::fs::PermissionsExt;
 use std::path::Path;
 use std::path::PathBuf;
+use std::sync::Arc;
 
 type Constructor = fn(
     AgentdIdentity,
@@ -22,6 +24,7 @@ struct Fixture {
     construct: Constructor,
     registry: FleetRegistry,
     state: Option<AgentdState>,
+    cognitive: Option<Arc<DurableCognitiveStore>>,
     _writer: File,
     path: PathBuf,
     _temp: tempfile::TempDir,
@@ -45,36 +48,65 @@ impl Fixture {
     }
 
     fn using(constructor: Constructor) -> anyhow::Result<Self> {
+        Self::with_app_server_ready(constructor, /*app_server_ready*/ true)
+    }
+
+    async fn ready() -> anyhow::Result<Self> {
+        Self::using_ready(construct).await
+    }
+
+    async fn using_ready(constructor: Constructor) -> anyhow::Result<Self> {
+        let mut fixture =
+            Self::with_app_server_ready(constructor, /*app_server_ready*/ false)?;
+        let state = fixture.state()?;
+        let cognitive = Arc::new(DurableCognitiveStore::open(&state.identity.layout).await?);
+        state.attach_cognitive_store(Arc::clone(&cognitive))?;
+        state.mark_runtime_prerequisites_ready()?;
+        state.mark_app_server_ready()?;
+        fixture.cognitive = Some(cognitive);
+        Ok(fixture)
+    }
+
+    fn with_app_server_ready(
+        constructor: Constructor,
+        app_server_ready: bool,
+    ) -> anyhow::Result<Self> {
         let mut writer = None;
         let mut path = None;
-        let (temp, registry, state) =
-            isolation_tests::fixture_with_constructor(|identity, registry, capacity| {
-                // Retain the actual daemon lock before composing either
-                // subordinate journal or prompt owner, as runtime.rs does.
-                let lock = std::fs::OpenOptions::new()
-                    .create(true)
-                    .truncate(false)
-                    .read(true)
-                    .write(true)
-                    .open(identity.layout.writer_lock())?;
-                lock.try_lock().map_err(|error| {
-                    AgentdError::Invalid(format!("qualification writer lock: {error}"))
-                })?;
-                let home = identity.home_root.join("lifecycle-qualification");
-                std::fs::create_dir(&home)?;
-                std::fs::set_permissions(&home, std::fs::Permissions::from_mode(0o700))?;
-                let file = home.join("runs.json");
-                let state =
-                    constructor(identity, registry, capacity, &file, JournalOpenMode::Create)?;
-                writer = Some(lock);
-                path = Some(file);
-                Ok(state)
+        let construct_state = |identity: AgentdIdentity,
+                               registry: FleetRegistry,
+                               capacity: usize| {
+            // Retain the actual daemon lock before composing either
+            // subordinate journal or prompt owner, as runtime.rs does.
+            let lock = std::fs::OpenOptions::new()
+                .create(true)
+                .truncate(false)
+                .read(true)
+                .write(true)
+                .open(identity.layout.writer_lock())?;
+            lock.try_lock().map_err(|error| {
+                AgentdError::Invalid(format!("qualification writer lock: {error}"))
             })?;
+            let home = identity.home_root.join("lifecycle-qualification");
+            std::fs::create_dir(&home)?;
+            std::fs::set_permissions(&home, std::fs::Permissions::from_mode(0o700))?;
+            let file = home.join("runs.json");
+            let state = constructor(identity, registry, capacity, &file, JournalOpenMode::Create)?;
+            writer = Some(lock);
+            path = Some(file);
+            Ok(state)
+        };
+        let (temp, registry, state) = if app_server_ready {
+            isolation_tests::fixture_with_constructor(construct_state)?
+        } else {
+            isolation_tests::fixture_before_app_server_ready_with_constructor(construct_state)?
+        };
         Ok(Self {
             construct: constructor,
             _temp: temp,
             registry,
             state: Some(state),
+            cognitive: None,
             _writer: writer.ok_or_else(|| anyhow::anyhow!("missing writer lock"))?,
             path: path.ok_or_else(|| anyhow::anyhow!("missing journal path"))?,
         })
@@ -101,6 +133,12 @@ impl Fixture {
             JournalOpenMode::Reopen,
         )?;
         state.refresh_generation()?;
+        if let Some(cognitive) = &self.cognitive {
+            // This is the same activation: retain its actual cognitive owner
+            // while the journal coordinator is dropped and reconstructed.
+            state.attach_cognitive_store(Arc::clone(cognitive))?;
+            state.mark_runtime_prerequisites_ready()?;
+        }
         state.mark_app_server_ready()?;
         self.state = Some(state);
         Ok(())
@@ -183,7 +221,7 @@ async fn status(state: &AgentdState) -> anyhow::Result<Option<crate::AgentRunRec
 #[tokio::test]
 async fn actual_control_preserves_context_cancel_and_release_across_recomposition()
 -> anyhow::Result<()> {
-    let mut fixture = Fixture::new()?;
+    let mut fixture = Fixture::ready().await?;
     let attached = attach(fixture.state()?).await?;
     fixture.recompose_same_activation()?;
     assert_eq!(status(fixture.state()?).await?, Some(attached.clone()));
@@ -224,7 +262,7 @@ async fn actual_control_preserves_context_cancel_and_release_across_recompositio
 
 #[tokio::test]
 async fn actual_control_recovers_possible_dispatch_only_for_reconciliation() -> anyhow::Result<()> {
-    let mut fixture = Fixture::new()?;
+    let mut fixture = Fixture::ready().await?;
     let attached = attach(fixture.state()?).await?;
     let AgentdPayload::RunReceipt(dispatched) = call(
         fixture.state()?,

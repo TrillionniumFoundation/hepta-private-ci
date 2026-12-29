@@ -117,7 +117,7 @@ async fn trainer_no_update_recovery_authenticates_generator_selector_and_observe
         };
         let result = scoped_runtime(&daemon, &ports, scope)
             .process_readback(
-                &daemon.ready_state().await,
+                daemon.ready_state().await.as_ref(),
                 snapshot.request.clone(),
                 || Ok(60),
             )
@@ -169,7 +169,7 @@ async fn trainer_no_update_legacy_or_unfrozen_restore_fails_before_requesting_si
         assert!(
             runtime
                 .process_readback(
-                    &daemon.ready_state().await,
+                    daemon.ready_state().await.as_ref(),
                     snapshot.request.clone(),
                     || Ok(60)
                 )

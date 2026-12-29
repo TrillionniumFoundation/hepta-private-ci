@@ -1,0 +1,105 @@
+{
+  "base_commit": "613d138b3ffeaf1e316ef00050c392cf33efefb9",
+  "baseline_verified_paths": 44,
+  "changed_by_fix_fmt": [
+    "codex-rs/hepta-neuron/src/cell_journal_typed_history_tests.rs"
+  ],
+  "commands": [
+    {
+      "argv": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-neuron",
+        "--locked",
+        "--retries",
+        "0"
+      ],
+      "exit_code": 0,
+      "phase": "test",
+      "started_utc": "2026-12-29T08:18:41.371959+00:00",
+      "wall_seconds": 12.561817978999898
+    },
+    {
+      "argv": [
+        "cargo",
+        "check",
+        "-p",
+        "codex-hepta-agentd",
+        "-p",
+        "codex-hepta-infer-worker-host",
+        "-p",
+        "codex-hepta-intelligence",
+        "--all-targets",
+        "--locked"
+      ],
+      "exit_code": 0,
+      "phase": "consumers",
+      "started_utc": "2026-12-29T08:18:53.933877+00:00",
+      "wall_seconds": 167.28790572700018
+    },
+    {
+      "argv": [
+        "just",
+        "fix",
+        "-p",
+        "codex-hepta-neuron",
+        "--locked"
+      ],
+      "exit_code": 0,
+      "phase": "fix",
+      "started_utc": "2026-12-29T08:21:41.222016+00:00",
+      "wall_seconds": 8.406863869000517
+    },
+    {
+      "argv": [
+        "just",
+        "fmt"
+      ],
+      "exit_code": 0,
+      "phase": "fmt",
+      "started_utc": "2026-12-29T08:21:49.628971+00:00",
+      "wall_seconds": 0.5462933119997615
+    }
+  ],
+  "final_source_set_sha256": "d881d7560057e5e8675f8af2baaddae488c608b125098c11486c27519bf9229b",
+  "schema": "hepta.cell.typed-history.validation.v1",
+  "source_after": {
+    "codex-rs/hepta-neuron/src/cell_journal_history.rs": {
+      "bytes": 12376,
+      "sha256": "833bac8c589afc077c06adb09efc86d7d27b0c1e33148daf774a967b17dc08e3"
+    },
+    "codex-rs/hepta-neuron/src/cell_journal_typed_history_tests.rs": {
+      "bytes": 9725,
+      "sha256": "03df0f81b6c2229af7cb46838bd0dbffe94c1336e80f2856ce2255c056809cc1"
+    },
+    "codex-rs/hepta-neuron/src/cell_temporal_v2_mixed_tests.rs": {
+      "bytes": 9956,
+      "sha256": "79f8353815c300d02baf15f09c538454728950f2f1aa77db449c926ea8664be3"
+    }
+  },
+  "source_before": {
+    "codex-rs/hepta-neuron/src/cell_journal_history.rs": {
+      "bytes": 12376,
+      "sha256": "833bac8c589afc077c06adb09efc86d7d27b0c1e33148daf774a967b17dc08e3"
+    },
+    "codex-rs/hepta-neuron/src/cell_journal_typed_history_tests.rs": {
+      "bytes": 9460,
+      "sha256": "d39fa3fce47ea954515543304470be5d894c58449053e990651c22f6e4fd5a5d"
+    },
+    "codex-rs/hepta-neuron/src/cell_temporal_v2_mixed_tests.rs": {
+      "bytes": 9956,
+      "sha256": "79f8353815c300d02baf15f09c538454728950f2f1aa77db449c926ea8664be3"
+    }
+  },
+  "tested_source_set_sha256": "b9cb9eb54cc624d5e54c741e4ed43fae76e3f3c3d8fdbf39aa25f135ccabae5b",
+  "tested_source_unchanged": true,
+  "tests_after_fix_fmt": false,
+  "unowned_changed_paths": [],
+  "job_id": "1a2c0e14acc-49c7-138e7",
+  "host": "rog",
+  "identity_definition": "SHA256 of sorted path + NUL + lowercase file SHA256 + LF",
+  "test_summaries": [
+    "     Summary [   7.530s] 363 tests run: 363 passed, 0 skipped"
+  ]
+}

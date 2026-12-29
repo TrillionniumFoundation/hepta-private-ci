@@ -92,7 +92,9 @@ F(p)=y_1+\sum_{j=1}^{n-1}(y_{j+1}-y_j)q_j(p).
 
 ### 论文指针变化
 
-主线 `NDU_FBSDE_SPEC.md` 仍保留 ICLR-2027 的旧固定源 `6bece495...`，描述 R26／R29 状态。实时 `ICLR-2027:paper-llm-theory` 为 `bc337449869e3df1a66ff9571cfdccde24dac126`，其最新指针转向 `hepta-papers:journal/jmlr`。本次读取该分支实时 head `da4625531ec6f317aaf05e4e8b8f50040b47a3b4` 上的原论文入口、理论审阅与复现说明。[S11–S13]
+本段最初记录 2026-12-27 核查时的指针：`ICLR-2027:paper-llm-theory` 的 `bc337449869e3df1a66ff9571cfdccde24dac126` 已转向 `hepta-papers:journal/jmlr`，本次当时读取的 JMLR head 为 `da4625531ec6f317aaf05e4e8b8f50040b47a3b4`。[S11–S13]
+
+**2026-12-29 指针校正。** 在 `hepta-private-ci` 的 `26b5b860643ba82f8ce475b364257d4a92e355b2`，`docs/learning/NDU_FBSDE_SPEC.md` 已采用上述 JMLR 正式源，并将旧 `6bece495...` 保留为历史工程参考。该规范还同时记录 R17 构造的拟合／原生读出通过，以及独立 64 篇文章测试未通过 mean-NLL 和 upper-quarter-CVaR 门槛。当前源指针、构造数值资格和任务质量分别按该规范及其原始记录验收。
 
 当前论文对象是参数、optimizer memory、数据 context 的前向学习状态及未来训练后果的后向价值；包含全耦合有限时域理论、sharp limit、递归 HJB、投影／价值转移、有限优化器 onset 和控制成本。它不是“知道一个输入和答案就唯一恢复未知网络全部权重”的定理。冻结 GPT-2／Pythia 特征与适配器实验不能计为新 HCSN 从零训练。[S12,S13]
 
