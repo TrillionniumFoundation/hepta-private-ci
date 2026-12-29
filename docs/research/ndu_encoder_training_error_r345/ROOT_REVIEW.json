@@ -1,0 +1,41 @@
+{
+  "schema": "ndu.encoder-training-error.root-review.v1",
+  "source_blob": "06d168bb46cfc025cc9b0d36904c58932e478578",
+  "source_pin": {
+    "bytes": 406185,
+    "sha256": "5290266c1da8a6b9f47380d1de2e4361c5a9256bdcbca56d37f15a75f370f50c"
+  },
+  "proof_pin": {
+    "bytes": 30464,
+    "sha256": "d5d899a6f4893612ecb28580da4603221344345c91f2c2fe1b8b78d66d8c286a"
+  },
+  "member_verification": {
+    "checked": 28,
+    "bad": []
+  },
+  "full_proof_read": true,
+  "accepted_scope": "Fixed compact convex Q, eight z/alpha outputs and 80-parameter shared encoder; continuous exact-model sensitivity and sufficient ascent conditions.",
+  "accepted_results": {
+    "hessian_convention": "-f_qq >= 2 mu I",
+    "mu": "97/1225125",
+    "mixed_hessian_M": "136",
+    "state_hessian_Lss": "136",
+    "envelope_gradient_G": "81/8",
+    "control_distance": "min(sqrt(Gamma_plus/(2 mu_minus)), (R+sqrt(R^2+8 mu_minus epsilon))/(4 mu_minus))",
+    "encoder_gradient_error": "Khat*(epsilon_g+M*d+Lv*epsilon_E)+epsilon_J*G+epsilon_apply+epsilon_direct",
+    "actual_step_ascent": "ghat dot Delta - epsilon_theta*norm(Delta) - Ltheta*norm(Delta)^2/2",
+    "moving_constraints": "Explicit multiplier term; min over optimal multipliers for directional derivative under stated uniform Slater and strong-duality conditions.",
+    "binary64_alpha_slope": "1/15 + 1/(15*2^54) for frozen source constants; nominal 1/15 only for the nominal rational model."
+  },
+  "open_actual_bindings": [
+    "All eight saved z/alpha partial errors at each used shared-training point.",
+    "Actual encoder forward, VJP and arithmetic error bounds.",
+    "Valid K and H_E on each actual parameter segment.",
+    "External artifact quality, actual event law, clock and correctly placed physical initialization/compute cost."
+  ],
+  "original_negative_results_retained": true,
+  "old_learning_rate_qualified": false,
+  "new_scientific_execution": false,
+  "primary_reference": "https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf",
+  "original_text_preserved": true
+}
