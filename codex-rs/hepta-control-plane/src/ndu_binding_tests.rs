@@ -71,8 +71,10 @@ fn native_binding_preserves_all_original_dispositions_and_complete_objects() {
 fn native_binding_preserves_full_projection_and_identifier_boundaries() {
     let mut value = input();
     value.body_generation = Generation::new(u64::MAX).unwrap_or_else(|error| panic!("{error}"));
-    value.evaluated_candidate_ids = (0..128).rev()
-        .map(|index| id(&format!("{index:03}{}", "x".repeat(125)))).collect();
+    value.evaluated_candidate_ids = (0..128)
+        .rev()
+        .map(|index| id(&format!("{index:03}{}", "x".repeat(125))))
+        .collect();
     value.rejected_candidate_ids.clear();
     value.pareto_candidate_ids = value.evaluated_candidate_ids.clone();
     value.advisory_candidate_id = value.pareto_candidate_ids.first().cloned();
@@ -90,10 +92,18 @@ fn native_binding_preserves_full_projection_and_identifier_boundaries() {
 fn native_binding_preserves_digest_and_duplicate_first_error_order() {
     for mask in 1..16 {
         let mut value = input();
-        if mask & 1 != 0 { value.objective_digest = Digest32::ZERO; }
-        if mask & 2 != 0 { value.evaluation_policy_digest = Digest32::ZERO; }
-        if mask & 4 != 0 { value.evaluation_digest = Digest32::ZERO; }
-        if mask & 8 != 0 { value.uncertainty_digest = Digest32::ZERO; }
+        if mask & 1 != 0 {
+            value.objective_digest = Digest32::ZERO;
+        }
+        if mask & 2 != 0 {
+            value.evaluation_policy_digest = Digest32::ZERO;
+        }
+        if mask & 4 != 0 {
+            value.evaluation_digest = Digest32::ZERO;
+        }
+        if mask & 8 != 0 {
+            value.uncertainty_digest = Digest32::ZERO;
+        }
         value.rejected_candidate_ids = vec![id("duplicate"); 129];
         equal(value);
     }
@@ -112,7 +122,10 @@ fn native_binding_keeps_public_projection_limit_before_inner_digest_error() {
     let mut value = input();
     value.objective_digest = Digest32::ZERO;
     value.rejected_candidate_ids = vec![id("duplicate"); 129];
-    assert_eq!(super::bind(value.clone()), Err(PlannerError::EmptyDigest("NDU objective")));
+    assert_eq!(
+        super::bind(value.clone()),
+        Err(PlannerError::EmptyDigest("NDU objective"))
+    );
     assert_eq!(
         crate::bind_ndu_plan_evaluation_v1(value),
         Err(PlannerError::LimitExceeded("NDU candidate projection"))

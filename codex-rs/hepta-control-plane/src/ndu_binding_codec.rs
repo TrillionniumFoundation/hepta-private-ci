@@ -10,8 +10,14 @@ const BASES: [usize; 3] = [328, 17_736, 35_144];
 
 pub(super) fn word(bytes: &[u8], at: usize) -> u64 {
     u64::from_le_bytes([
-        bytes[at], bytes[at + 1], bytes[at + 2], bytes[at + 3],
-        bytes[at + 4], bytes[at + 5], bytes[at + 6], bytes[at + 7],
+        bytes[at],
+        bytes[at + 1],
+        bytes[at + 2],
+        bytes[at + 3],
+        bytes[at + 4],
+        bytes[at + 5],
+        bytes[at + 6],
+        bytes[at + 7],
     ])
 }
 fn put(bytes: &mut [u8], at: usize, value: u64) {
@@ -23,7 +29,11 @@ fn id(bytes: &mut [u8], at: usize, value: &StableId) {
     bytes[at + 8..at + 8 + value.len()].copy_from_slice(value);
 }
 pub(super) fn groups(input: &NduPlanEvaluationInputV1) -> [&[StableId]; 3] {
-    [&input.evaluated_candidate_ids, &input.rejected_candidate_ids, &input.pareto_candidate_ids]
+    [
+        &input.evaluated_candidate_ids,
+        &input.rejected_candidate_ids,
+        &input.pareto_candidate_ids,
+    ]
 }
 pub(super) fn encode(input: &NduPlanEvaluationInputV1) -> Vec<u8> {
     let mut source = vec![0; SOURCE];
@@ -37,12 +47,21 @@ pub(super) fn encode(input: &NduPlanEvaluationInputV1) -> Vec<u8> {
         }
     }
     put(&mut source, 32, u64::from(input.disposition.tag()));
-    put(&mut source, 40, u64::from(input.advisory_candidate_id.is_some()));
+    put(
+        &mut source,
+        40,
+        u64::from(input.advisory_candidate_id.is_some()),
+    );
     put(&mut source, 48, input.body_generation.get());
     for (index, digest) in [
-        input.objective_digest, input.evaluation_policy_digest,
-        input.evaluation_digest, input.uncertainty_digest,
-    ].into_iter().enumerate() {
+        input.objective_digest,
+        input.evaluation_policy_digest,
+        input.evaluation_digest,
+        input.uncertainty_digest,
+    ]
+    .into_iter()
+    .enumerate()
+    {
         source[64 + index * 32..96 + index * 32].copy_from_slice(digest.as_array());
     }
     if let Some(advisory) = &input.advisory_candidate_id {

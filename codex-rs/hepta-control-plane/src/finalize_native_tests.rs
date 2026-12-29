@@ -81,7 +81,10 @@ fn candidate(name: &str, resource: i64) -> PlanCandidateV1 {
     }
 }
 fn fixture() -> (GlobalStateSnapshotV1, PreparedPlanInputV1) {
-    let snapshot = must(crate::collect_snapshot(snapshot_request(), vec![summary(1_800)]));
+    let snapshot = must(crate::collect_snapshot(
+        snapshot_request(),
+        vec![summary(1_800)],
+    ));
     let prepared = must(crate::prepare_plan(
         &snapshot,
         PlanningRequestV1 {
@@ -106,22 +109,24 @@ fn evaluation(
     pareto: Vec<StableId>,
     advisory: Option<StableId>,
 ) -> NduPlanEvaluationV1 {
-    must(crate::bind_ndu_plan_evaluation_v1(NduPlanEvaluationInputV1 {
-        objective_digest: prepared.objective_digest,
-        body_generation: prepared.body_generation,
-        evaluation_policy_digest: prepared.evaluation_policy_digest,
-        evaluation_digest: digest("ndu-evaluation"),
-        evaluated_candidate_ids: prepared
-            .feasible_candidates
-            .iter()
-            .map(|candidate| candidate.candidate_id.clone())
-            .collect(),
-        rejected_candidate_ids: Vec::new(),
-        pareto_candidate_ids: pareto,
-        advisory_candidate_id: advisory,
-        uncertainty_digest: digest("uncertainty"),
-        disposition,
-    }))
+    must(crate::bind_ndu_plan_evaluation_v1(
+        NduPlanEvaluationInputV1 {
+            objective_digest: prepared.objective_digest,
+            body_generation: prepared.body_generation,
+            evaluation_policy_digest: prepared.evaluation_policy_digest,
+            evaluation_digest: digest("ndu-evaluation"),
+            evaluated_candidate_ids: prepared
+                .feasible_candidates
+                .iter()
+                .map(|candidate| candidate.candidate_id.clone())
+                .collect(),
+            rejected_candidate_ids: Vec::new(),
+            pareto_candidate_ids: pareto,
+            advisory_candidate_id: advisory,
+            uncertainty_digest: digest("uncertainty"),
+            disposition,
+        },
+    ))
 }
 
 #[test]
@@ -130,11 +135,31 @@ fn native_finalize_matches_complete_original_results_for_all_dispositions() {
 
     let (snapshot, prepared) = fixture();
     for (disposition, pareto, advisory) in [
-        (D::InfeasibleExplicitAbstain, vec![id("abstain")], Some(id("abstain"))),
-        (D::UniqueParetoRecommendation, vec![id("work")], Some(id("work"))),
-        (D::ParetoSetRequiresSlowPath, vec![id("abstain"), id("work")], None),
-        (D::ScalarizedRecommendation, vec![id("abstain"), id("work")], Some(id("work"))),
-        (D::ScalarizationTieRequiresSlowPath, vec![id("abstain"), id("work")], None),
+        (
+            D::InfeasibleExplicitAbstain,
+            vec![id("abstain")],
+            Some(id("abstain")),
+        ),
+        (
+            D::UniqueParetoRecommendation,
+            vec![id("work")],
+            Some(id("work")),
+        ),
+        (
+            D::ParetoSetRequiresSlowPath,
+            vec![id("abstain"), id("work")],
+            None,
+        ),
+        (
+            D::ScalarizedRecommendation,
+            vec![id("abstain"), id("work")],
+            Some(id("work")),
+        ),
+        (
+            D::ScalarizationTieRequiresSlowPath,
+            vec![id("abstain"), id("work")],
+            None,
+        ),
     ] {
         let evaluation = evaluation(&prepared, disposition, pareto, advisory);
         let original = super::finalize_plan_rust(&snapshot, &prepared, &evaluation, 1_100);
@@ -166,7 +191,9 @@ fn native_public_clock_error_keeps_priority_over_snapshot_integrity() {
     );
     assert_eq!(
         crate::finalize_plan(&snapshot, &prepared, &evaluation, 999),
-        Err(PlannerError::InvalidTime("clock precedes snapshot collection")),
+        Err(PlannerError::InvalidTime(
+            "clock precedes snapshot collection"
+        )),
     );
 }
 
@@ -207,7 +234,10 @@ fn native_actual_expired_owner_snapshot_keeps_original_error_order() {
         Some(id("work")),
     );
     for expiry in [0, 1_000] {
-        let snapshot = must(crate::collect_snapshot(snapshot_request(), vec![summary(expiry)]));
+        let snapshot = must(crate::collect_snapshot(
+            snapshot_request(),
+            vec![summary(expiry)],
+        ));
         assert_eq!(snapshot.expires_at_micros, expiry);
         assert!(!snapshot.stale_owner_ids.is_empty());
         let original = super::finalize_plan_rust(&snapshot, &prepared, &evaluation, 1_100);

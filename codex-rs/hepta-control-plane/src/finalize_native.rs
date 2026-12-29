@@ -28,7 +28,9 @@ pub(super) fn finalize(
         snapshot, prepared, evaluation, now_micros, &source, &output,
     ))?;
     let chosen_candidate_id = evaluation.advisory_candidate_id.clone();
-    let chosen_plan_digest = decision.chosen.map(|index| prepared.feasible_candidates[index].plan_digest);
+    let chosen_plan_digest = decision
+        .chosen
+        .map(|index| prepared.feasible_candidates[index].plan_digest);
     let search_disclosure = decision.disclosure;
     let mut receipt = FeasiblePlanReceiptV1 {
         plan_id: prepared.plan_id.clone(),

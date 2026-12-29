@@ -11,8 +11,14 @@ pub(super) const BASES: [usize; 4] = [872, 22_376, 39_784, 57_192];
 
 pub(super) fn word(bytes: &[u8], at: usize) -> u64 {
     u64::from_le_bytes([
-        bytes[at], bytes[at + 1], bytes[at + 2], bytes[at + 3],
-        bytes[at + 4], bytes[at + 5], bytes[at + 6], bytes[at + 7],
+        bytes[at],
+        bytes[at + 1],
+        bytes[at + 2],
+        bytes[at + 3],
+        bytes[at + 4],
+        bytes[at + 5],
+        bytes[at + 6],
+        bytes[at + 7],
     ])
 }
 fn put(bytes: &mut [u8], at: usize, value: u64) {
@@ -24,7 +30,8 @@ fn id(bytes: &mut [u8], at: usize, value: &StableId) {
     bytes[at + 8..at + 8 + value.len()].copy_from_slice(value);
 }
 pub(super) fn counts(
-    prepared: &PreparedPlanInputV1, evaluation: &NduPlanEvaluationV1,
+    prepared: &PreparedPlanInputV1,
+    evaluation: &NduPlanEvaluationV1,
 ) -> [usize; 4] {
     [
         prepared.feasible_candidates.len(),
@@ -42,33 +49,49 @@ pub(super) fn encode(
     let mut source = vec![0; SOURCE];
     let counts = counts(prepared, evaluation);
     let scalars = [
-        1, now_micros, snapshot.collected_at_micros, snapshot.expires_at_micros,
+        1,
+        now_micros,
+        snapshot.collected_at_micros,
+        snapshot.expires_at_micros,
         snapshot.missing_owner_ids.len() as u64,
         snapshot.stale_owner_ids.len() as u64,
         snapshot.unavailable_owner_ids.len() as u64,
         prepared.expires_at_micros,
         u64::from(prepared.authority.grants_any()),
         u64::from(evaluation.authority.grants_any()),
-        snapshot.body_generation.get(), prepared.body_generation.get(),
+        snapshot.body_generation.get(),
+        prepared.body_generation.get(),
         evaluation.body_generation.get(),
-        counts[0] as u64, counts[1] as u64, counts[2] as u64, counts[3] as u64,
+        counts[0] as u64,
+        counts[1] as u64,
+        counts[2] as u64,
+        counts[3] as u64,
         u64::from(evaluation.disposition.tag()),
-        u64::from(evaluation.advisory_candidate_id.is_some()), 0,
+        u64::from(evaluation.advisory_candidate_id.is_some()),
+        0,
     ];
     for (index, value) in scalars.into_iter().enumerate() {
         put(&mut source, index * 8, value);
     }
     let digests = [
-        snapshot.snapshot_digest, super::super::digest_snapshot(snapshot),
-        prepared.prepared_digest, super::super::digest_prepared_plan(prepared),
+        snapshot.snapshot_digest,
+        super::super::digest_snapshot(snapshot),
+        prepared.prepared_digest,
+        super::super::digest_prepared_plan(prepared),
         prepared.candidate_set_digest,
         super::super::digest_candidates(&prepared.feasible_candidates),
         prepared.snapshot_digest,
-        snapshot.objective_digest, prepared.objective_digest, evaluation.objective_digest,
-        snapshot.configuration_digest, prepared.configuration_digest,
-        snapshot.revocation_frontier_digest, prepared.revocation_frontier_digest,
-        evaluation.binding_digest, super::super::digest_ndu_evaluation(evaluation),
-        prepared.evaluation_policy_digest, evaluation.evaluation_policy_digest,
+        snapshot.objective_digest,
+        prepared.objective_digest,
+        evaluation.objective_digest,
+        snapshot.configuration_digest,
+        prepared.configuration_digest,
+        snapshot.revocation_frontier_digest,
+        prepared.revocation_frontier_digest,
+        evaluation.binding_digest,
+        super::super::digest_ndu_evaluation(evaluation),
+        prepared.evaluation_policy_digest,
+        evaluation.evaluation_policy_digest,
     ];
     for (index, digest) in digests.into_iter().enumerate() {
         source[160 + index * 32..192 + index * 32].copy_from_slice(digest.as_array());

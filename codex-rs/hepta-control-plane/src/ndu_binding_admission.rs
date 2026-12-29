@@ -22,10 +22,14 @@ fn permutation(values: &[StableId], body: &[u8]) -> Admission<Vec<usize>> {
     let mut seen = vec![false; values.len()];
     let mut order = Vec::with_capacity(values.len());
     for index in 0..values.len() {
-        let source = word(body, index * 8).checked_sub(1).ok_or("zero source index")?;
+        let source = word(body, index * 8)
+            .checked_sub(1)
+            .ok_or("zero source index")?;
         let source = usize::try_from(source).map_err(|_| "source index conversion")?;
         let slot = seen.get_mut(source).ok_or("source index range")?;
-        if *slot { return Err("source index repeated"); }
+        if *slot {
+            return Err("source index repeated");
+        }
         *slot = true;
         order.push(source);
     }
@@ -48,9 +52,7 @@ fn membership(values: &[StableId], order: &[usize], key: &StableId, bound: u64) 
     }
     Ok(bound < order.len() && &values[order[bound]] == key)
 }
-fn group_relations(
-    input: &NduPlanEvaluationInputV1, order: &Order, body: &[u8],
-) -> Admission<u64> {
+fn group_relations(input: &NduPlanEvaluationInputV1, order: &Order, body: &[u8]) -> Admission<u64> {
     let groups = codec::groups(input);
     let mut mask = 0;
     for group in 1..=2 {
@@ -60,7 +62,10 @@ fn group_relations(
         }
         for (rank, source) in order[group].iter().enumerate() {
             let present = membership(
-                groups[0], &order[0], &groups[group][*source], word(region, rank * 8),
+                groups[0],
+                &order[0],
+                &groups[group][*source],
+                word(region, rank * 8),
             )?;
             if (group == 1 && present) || (group == 2 && !present) {
                 mask |= 1 << (group - 1);
@@ -70,12 +75,17 @@ fn group_relations(
     Ok(mask)
 }
 pub(super) fn decode(
-    input: &NduPlanEvaluationInputV1, source: &[u8], output: &[u8],
+    input: &NduPlanEvaluationInputV1,
+    source: &[u8],
+    output: &[u8],
 ) -> Admission<Result<Order, PlannerError>> {
-    if source.len() != SOURCE || output.len() != REPLY
+    if source.len() != SOURCE
+        || output.len() != REPLY
         || source != codec::encode(input)
         || &output[64..BODY] != source
-        || word(output, 0) != 1 || word(output, 24) != 0 || word(output, 56) != 0
+        || word(output, 0) != 1
+        || word(output, 24) != 0
+        || word(output, 56) != 0
     {
         return Err("reply frame or complete input echo");
     }
@@ -94,7 +104,11 @@ pub(super) fn decode(
         (input.evaluation_digest, "NDU evaluation"),
         (input.uncertainty_digest, "NDU uncertainty"),
     ];
-    if let Some((index, (_, name))) = digests.iter().enumerate().find(|(_, (digest, _))| digest.is_zero()) {
+    if let Some((index, (_, name))) = digests
+        .iter()
+        .enumerate()
+        .find(|(_, (digest, _))| digest.is_zero())
+    {
         if status != (index + 1) as u64 || witness != 0 || !zero(body) {
             return Err("digest first-error witness");
         }
@@ -106,22 +120,33 @@ pub(super) fn decode(
         }
         return Ok(Err(PlannerError::LimitExceeded("NDU candidate projection")));
     }
-    if (1..=5).contains(&status) { return Err("false prefix error"); }
+    if (1..=5).contains(&status) {
+        return Err("false prefix error");
+    }
     let mut order: Order = std::array::from_fn(|_| Vec::new());
     for group in 0..3 {
         order[group] = permutation(groups[group], &body[group * 1_024..(group + 1) * 1_024])?;
     }
     for group in 0..3 {
-        if let Some((index, pair)) = order[group].windows(2).enumerate()
+        if let Some((index, pair)) = order[group]
+            .windows(2)
+            .enumerate()
             .find(|(_, pair)| groups[group][pair[0]] == groups[group][pair[1]])
         {
-            if status != (6 + group) as u64 || witness != (index + 2) as u64 || !zero(&body[3_072..]) {
+            if status != (6 + group) as u64
+                || witness != (index + 2) as u64
+                || !zero(&body[3_072..])
+            {
                 return Err("duplicate first-error witness");
             }
-            return Ok(Err(PlannerError::DuplicateCandidate(groups[group][pair[0]].to_string())));
+            return Ok(Err(PlannerError::DuplicateCandidate(
+                groups[group][pair[0]].to_string(),
+            )));
         }
     }
-    if (6..=8).contains(&status) { return Err("false duplicate error"); }
+    if (6..=8).contains(&status) {
+        return Err("false duplicate error");
+    }
     let mask = group_relations(input, &order, body)?;
     if mask != 0 {
         if status != 9 || witness != mask || word(body, 5_120) != 0 {
@@ -129,19 +154,29 @@ pub(super) fn decode(
         }
         return Ok(Err(PlannerError::EvaluationCandidateSetMismatch));
     }
-    if status == 9 || witness != 0 { return Err("false set error or unused witness"); }
+    if status == 9 || witness != 0 {
+        return Err("false set error or unused witness");
+    }
     let advisory_member = if let Some(advisory) = &input.advisory_candidate_id {
         membership(groups[2], &order[2], advisory, word(body, 5_120))?
     } else {
-        if word(body, 5_120) != 0 { return Err("absent advisory index"); }
+        if word(body, 5_120) != 0 {
+            return Err("absent advisory index");
+        }
         false
     };
     let valid = match input.disposition {
         PlanningEvaluationDispositionV1::InfeasibleExplicitAbstain => {
-            advisory_member && groups[2].len() == 1
-                && input.advisory_candidate_id.as_ref().is_some_and(|id| id.as_str() == "abstain")
+            advisory_member
+                && groups[2].len() == 1
+                && input
+                    .advisory_candidate_id
+                    .as_ref()
+                    .is_some_and(|id| id.as_str() == "abstain")
         }
-        PlanningEvaluationDispositionV1::UniqueParetoRecommendation => advisory_member && groups[2].len() == 1,
+        PlanningEvaluationDispositionV1::UniqueParetoRecommendation => {
+            advisory_member && groups[2].len() == 1
+        }
         PlanningEvaluationDispositionV1::ScalarizedRecommendation => advisory_member,
         PlanningEvaluationDispositionV1::ParetoSetRequiresSlowPath
         | PlanningEvaluationDispositionV1::ScalarizationTieRequiresSlowPath => {

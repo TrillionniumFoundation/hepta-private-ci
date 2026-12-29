@@ -16,11 +16,19 @@ fn boundary<T>(result: Result<T, &'static str>) -> T {
 }
 fn move_values<T>(values: Vec<T>, order: &[usize]) -> Result<Vec<T>, &'static str> {
     let mut values: Vec<_> = values.into_iter().map(Some).collect();
-    order.iter().map(|index| {
-        values.get_mut(*index).and_then(Option::take).ok_or("original object permutation")
-    }).collect()
+    order
+        .iter()
+        .map(|index| {
+            values
+                .get_mut(*index)
+                .and_then(Option::take)
+                .ok_or("original object permutation")
+        })
+        .collect()
 }
-pub(super) fn bind(mut input: NduPlanEvaluationInputV1) -> Result<NduPlanEvaluationV1, PlannerError> {
+pub(super) fn bind(
+    mut input: NduPlanEvaluationInputV1,
+) -> Result<NduPlanEvaluationV1, PlannerError> {
     let source = codec::encode(&input);
     let output = boundary(codec::invoke(&source));
     let order = boundary(admission::decode(&input, &source, &output))?;
