@@ -1,0 +1,77 @@
+RUST_MIN_STACK=8388608 NEXTEST_PROFILE=local python3 ../scripts/run-nextest.py "$@"
+warning: patch `imbl v6.1.0 (/home/qian-qi/hepta-cell-ridge-ce99-20261228/codex-rs/third_party/imbl-6.1.0)` was not used in the crate graph
+help: Check that the patched package version and available features are compatible
+      with the dependency requirements. If the patch has a different version from
+      what is locked in the Cargo.lock file, run `cargo update` to use the new
+      version. This may also occur with an optional dependency that is not enabled.
+   Compiling version_check v0.9.5
+   Compiling typenum v1.20.0
+   Compiling generic-array v0.14.7
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#generic-array@0.14.7` which wasn't produced by cargo metadata
+   Compiling proc-macro2 v1.0.106
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#proc-macro2@1.0.106` which wasn't produced by cargo metadata
+   Compiling unicode-ident v1.0.22
+   Compiling quote v1.0.45
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#quote@1.0.45` which wasn't produced by cargo metadata
+   Compiling serde_core v1.0.229
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#serde_core@1.0.229` which wasn't produced by cargo metadata
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling zmij v1.0.19
+   Compiling digest v0.10.7
+   Compiling syn v3.0.3
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#zmij@1.0.19` which wasn't produced by cargo metadata
+   Compiling cfg-if v1.0.4
+   Compiling serde_json v1.0.157
+   Compiling cpufeatures v0.2.17
+   Compiling serde v1.0.229
+   Compiling sha2 v0.10.9
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#serde@1.0.229` which wasn't produced by cargo metadata
+   Compiling serde_derive v1.0.229
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#serde_json@1.0.157` which wasn't produced by cargo metadata
+   Compiling memchr v2.8.1
+   Compiling itoa v1.0.17
+   Compiling codex-hepta-types v0.0.0 (/home/qian-qi/hepta-cell-ridge-ce99-20261228/codex-rs/hepta-types)
+   Compiling diff v0.1.13
+   Compiling yansi v1.0.1
+   Compiling pretty_assertions v1.4.1
+   Compiling codex-hepta-infer-core v0.0.0 (/home/qian-qi/hepta-cell-ridge-ce99-20261228/codex-rs/hepta-infer-core)
+   Compiling codex-hepta-neuron v0.0.0 (/home/qian-qi/hepta-cell-ridge-ce99-20261228/codex-rs/hepta-neuron)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 33.11s
+────────────
+ Nextest run ID 2061a76d-c4fa-47fc-9501-a0172d635bc1 with nextest profile: local
+    Starting 32 tests across 1 binary (298 tests skipped)
+        PASS [   0.008s] ( 1/32) codex-hepta-neuron cell_head_ridge::tests::changed_frozen_rows_cannot_reuse_a_source_declaration
+        PASS [   0.009s] ( 2/32) codex-hepta-neuron anchored_head_ridge::tests::infeasible_output_range_is_rejected_even_with_large_edit_budget
+        PASS [   0.009s] ( 3/32) codex-hepta-neuron anchored_head_ridge::tests::priors_are_action_semantic_and_source_identity_changes_candidate_identity
+        PASS [   0.010s] ( 4/32) codex-hepta-neuron anchored_head_ridge::tests::prior_rejects_nonpositive_regularization_and_malformed_shapes
+        PASS [   0.010s] ( 5/32) codex-hepta-neuron cell_head_payload::tests::cell_head_payload_roundtrip_evaluates_after_candidate_drop
+        PASS [   0.011s] ( 6/32) codex-hepta-neuron cell_head_ridge::tests::an_agreed_but_false_prior_cannot_replace_actual_head_parameters
+        PASS [   0.011s] ( 7/32) codex-hepta-neuron anchored_head_ridge::tests::prior_and_objective_substitution_fail_before_solving
+        PASS [   0.012s] ( 8/32) codex-hepta-neuron anchored_head_ridge::tests::merged_solver_equals_centralized_and_independent_rational_oracle
+        PASS [   0.013s] ( 9/32) codex-hepta-neuron trajectory_head_mcp::tests::trajectory_head_mcp_reserialization_is_not_a_second_occurrence
+        PASS [   0.019s] (10/32) codex-hepta-neuron cell_head_payload::tests::cell_head_payload_rejects_generation_authority_and_source_drift
+        PASS [   0.023s] (11/32) codex-hepta-neuron anchored_head_ridge::tests::exact_edit_budget_checks_represented_words_at_the_boundary
+        PASS [   0.031s] (12/32) codex-hepta-neuron head_learning_contract::tests::legacy_head_digest_and_bytes_are_unchanged_and_binding_is_checked
+        PASS [   0.031s] (13/32) codex-hepta-neuron head_learning_contract::tests::semantic_pins_cannot_be_permuted_or_silently_changed
+        PASS [   0.032s] (14/32) codex-hepta-neuron head_learning_contract::tests::swapped_actions_fail_exact_merge_but_explicit_permutation_equals_centralized
+        PASS [   0.032s] (15/32) codex-hepta-neuron head_learning_contract::tests::bounded_rows_reject_duplicates_and_out_of_range_values
+        PASS [   0.032s] (16/32) codex-hepta-neuron cell_head_ridge::tests::candidate_receipt_pins_owner_record_and_edit_budget
+        PASS [   0.032s] (17/32) codex-hepta-neuron cell_head_ridge::tests::declaration_rejects_unaligned_statistics_and_missing_owner_record
+        PASS [   0.032s] (18/32) codex-hepta-neuron cell_head_ridge::tests::actual_prior_becomes_a_read_only_successor_evaluable_by_cell_head
+        PASS [   0.010s] (19/32) codex-hepta-neuron trajectory_head_mcp::tests::trajectory_head_mcp_rejects_ambiguous_ids_duplicate_controls_and_missing_metadata
+        PASS [   0.011s] (20/32) codex-hepta-neuron trajectory_head_mcp::tests::trajectory_head_mcp_pins_host_projection_exact_tool_and_wire_capacity
+        PASS [   0.033s] (21/32) codex-hepta-neuron trajectory_head_mcp::tests::trajectory_head_mcp_and_native_preserve_two_declared_sources_in_real_statistics
+        PASS [   0.033s] (22/32) codex-hepta-neuron head_learning_contract::tests::duplicate_unknown_partial_and_out_of_range_actions_are_rejected
+        PASS [   0.033s] (23/32) codex-hepta-neuron cell_head_payload::tests::cell_head_payload_rejects_action_semantic_and_numeric_substitution
+        PASS [   0.034s] (24/32) codex-hepta-neuron trajectory_head::tests::trajectory_head_bounds_source_and_batch_before_statistics
+        PASS [   0.034s] (25/32) codex-hepta-neuron trajectory_head::tests::trajectory_head_two_declared_teachers_merge_into_real_ridge_candidate
+        PASS [   0.034s] (26/32) codex-hepta-neuron trajectory_head::tests::trajectory_head_native_missing_failed_and_unknown_states_stay_visible
+        PASS [   0.034s] (27/32) codex-hepta-neuron cell_head_ridge::tests::trust_rejection_and_generation_exhaustion_leave_source_unchanged
+        PASS [   0.035s] (28/32) codex-hepta-neuron cell_head_payload::tests::cell_head_payload_rejects_budget_and_statistics_substitution
+        PASS [   0.035s] (29/32) codex-hepta-neuron trajectory_head_mcp::tests::trajectory_head_mcp_rpc_tool_incomplete_and_missing_result_are_not_success
+        PASS [   0.035s] (30/32) codex-hepta-neuron trajectory_head::tests::trajectory_head_teacher_relabel_keeps_occurrence_id_and_is_not_new_data
+        PASS [   0.036s] (31/32) codex-hepta-neuron trajectory_head::tests::trajectory_head_rejects_projection_source_mapping_and_target_drift
+        PASS [   0.037s] (32/32) codex-hepta-neuron cell_head_payload::tests::cell_head_payload_requires_external_pin_canonical_encoding_and_bounds
+────────────
+     Summary [   0.047s] 32 tests run: 32 passed, 298 skipped

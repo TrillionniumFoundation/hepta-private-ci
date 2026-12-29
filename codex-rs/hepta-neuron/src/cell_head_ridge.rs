@@ -81,6 +81,7 @@ pub struct CellHeadRidgeCandidateV1 {
     head: CellHeadV1,
     solution: AnchoredHeadSolutionV1,
     candidate_digest: Digest32,
+    maximum_delta_l2_q24: u64,
 }
 
 impl CellHeadRidgeCandidateV1 {
@@ -98,6 +99,10 @@ impl CellHeadRidgeCandidateV1 {
 
     pub fn candidate_digest(&self) -> Digest32 {
         self.candidate_digest
+    }
+
+    pub fn maximum_delta_l2_q24(&self) -> u64 {
+        self.maximum_delta_l2_q24
     }
 
     pub fn authority(&self) -> AuthorityPosture {
@@ -196,6 +201,7 @@ pub fn propose_cell_head_ridge_v1(
         head,
         solution,
         candidate_digest: Digest32::of_bytes(&bytes),
+        maximum_delta_l2_q24,
     })
 }
 
