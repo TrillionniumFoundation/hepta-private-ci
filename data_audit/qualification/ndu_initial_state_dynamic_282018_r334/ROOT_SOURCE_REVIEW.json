@@ -1,0 +1,130 @@
+{
+  "schema": "hepta.initial-state-ndu.root-source-review.v1",
+  "status": "SOURCE_REVIEWED_NOT_EXECUTED",
+  "candidate": {
+    "blob": "7b0c620a444c8ed680194b34ebe0953141196362",
+    "bytes": 335235,
+    "sha256": "375778d62b1d38a74c3b74176bb5d0058f0045f0af7003e11fd75e1703550aae"
+  },
+  "read_scope": [
+    "all eleven runtime project sources",
+    "all new original core and runner source",
+    "run protocol",
+    "analytic oracle",
+    "fixed input and source closure"
+  ],
+  "member_pin_checks": 41,
+  "runtime_sources": [
+    {
+      "path": "tools/hcsn/ndu_initial_state_20261228/__init__.py",
+      "bytes": 81,
+      "sha256": "a3f8486bc6c9244a680ac60f7ac20dd4a4bbb7bf7989afbd9fd0d3e722e6157a"
+    },
+    {
+      "path": "tools/hcsn/ndu_initial_state_20261228/control.py",
+      "bytes": 4524,
+      "sha256": "8f59378a70a3fdf6c482c74509ab6b552a7e722c3cddc44616204ddf1a522f5a"
+    },
+    {
+      "path": "tools/hcsn/ndu_initial_state_20261228/attempt.py",
+      "bytes": 16415,
+      "sha256": "17b07714a2ffc7e4ad97d5777a42979b43bf2ce68fc1e88b4caa34d57e86abf8"
+    },
+    {
+      "path": "tools/hcsn/ndu_initial_state_20261228/oracle_math.py",
+      "bytes": 3462,
+      "sha256": "6cef30959fd3f78d6286210f909bf2d91113a23f0136531df63aebb893d717a4"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/initial_state_hcsn_20261228/model.py",
+      "bytes": 7481,
+      "sha256": "524ca1199a8e190e3b02030d2f411d7ac315d85baa948c441400adb0de0a32fb"
+    },
+    {
+      "path": "tools/hcsn/direct_stem_20261227/upstream/model.py",
+      "bytes": 12653,
+      "sha256": "ae37b71c544e7159ed83d7cf728e53e60badd4c351184ad3b82fc3fbbe52cb26"
+    },
+    {
+      "path": "tools/hcsn/direct_stem_20261227/upstream/config.py",
+      "bytes": 4854,
+      "sha256": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e"
+    },
+    {
+      "path": "tools/hcsn/ndu_same_forward_20261228/__init__.py",
+      "bytes": 78,
+      "sha256": "0dcbcbe0f02f016572e14dc31b185c3ca679f9da6b4fe8f6e5d9a642db99905a"
+    },
+    {
+      "path": "tools/hcsn/ndu_same_forward_20261228/evidence.py",
+      "bytes": 5191,
+      "sha256": "890afe523c2f46e33c53a5efe78306996bf0bd864c828eeec8f52cbb917349ee"
+    },
+    {
+      "path": "tools/hcsn/ndu_initial_state_20261228/validation_support.py",
+      "bytes": 8427,
+      "sha256": "52fdd77b085d3121f869e2e6bb9376a34aa7070fda0db082982471f57b9d953f"
+    },
+    {
+      "path": "tools/hcsn/ndu_initial_state_20261228/validate.py",
+      "bytes": 17407,
+      "sha256": "f3ea2e73b334a7f16e552547341a7a419bac5691563511426273926e651ab1c7"
+    }
+  ],
+  "expected_work": {
+    "initializations": 6,
+    "initializations_completed": 6,
+    "forward_attempts": 6,
+    "forward_completed": 6,
+    "backward_attempts": 4,
+    "backward_completed": 4
+  },
+  "expected_checks": 134,
+  "expected_linear_attempts": 684,
+  "review_findings": [
+    "J_pi retains both cost and actor-logit derivative paths",
+    "normalized Bellman actor absence is expected and tested without artificial zero seeds",
+    "fresh scalar oracle shares the original neural body implementation, so it checks NDU credit composition rather than independent body derivatives",
+    "candidate update uses the preserved target-gradient clone, fixed step 1/1024 and permits nonpositive observed gain",
+    "partial failure observations do not imply all original gradient coordinates have been serialized",
+    "fixed kappa and temperature qualify only the declared finite graph"
+  ],
+  "remaining_before_dispatch": [
+    "exact wrapper payload/review binding",
+    "AST-only source parsing",
+    "durable exact single request binding"
+  ],
+  "model_entries": 0,
+  "ordinary_refs_changed": false,
+  "environment": {
+    "prepare_bytes": 15799,
+    "prepare_sha256": "77db2ed605bcb97451c40af0ef97ae014caafc3957be571f1a265b9d8c813127",
+    "runtime_files": [
+      {
+        "bytes": 25919,
+        "path": "/home/qian-qi/ndu-hcsn-graph-env-282018-r330-v1/.venv/lib/python3.12/site-packages/numpy/__init__.py",
+        "sha256": "93924ac4b793328947dfd9eb9355e54eccdfd26a92c8dd52188aed2e52c7eb38"
+      },
+      {
+        "bytes": 10808937,
+        "path": "/home/qian-qi/ndu-hcsn-graph-env-282018-r330-v1/.venv/lib/python3.12/site-packages/numpy/_core/_multiarray_umath.cpython-312-x86_64-linux-gnu.so",
+        "sha256": "ba96467ae494babaf7c3458b09cc03c4200c2e10010860d80e452ffb8b01c8cd"
+      },
+      {
+        "bytes": 102969,
+        "path": "/home/qian-qi/ndu-hcsn-graph-env-282018-r330-v1/.venv/lib/python3.12/site-packages/torch/__init__.py",
+        "sha256": "3caf7f40140ede2465bde40b9003af10cbbc8f7bcf436fa1de026471daa1b288"
+      },
+      {
+        "bytes": 25137,
+        "path": "/home/qian-qi/ndu-hcsn-graph-env-282018-r330-v1/.venv/lib/python3.12/site-packages/torch/_C.cpython-312-x86_64-linux-gnu.so",
+        "sha256": "2a4e075c33f292a709006fe69bca669e681351fad1fcddd7c957fcf96362d1a8"
+      }
+    ],
+    "full_shared_library_closure_qualified": false
+  },
+  "wrapper_template": {
+    "bytes": 10382,
+    "sha256": "6124d1a0ef9fb96bceed2106ce7bb9dd9e7e329513699e78258f19e6415d9745"
+  }
+}
