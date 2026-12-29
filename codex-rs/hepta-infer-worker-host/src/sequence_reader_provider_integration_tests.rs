@@ -6,6 +6,7 @@ mod async_host;
 
 use super::*;
 use crate::neuron_microbatch::recover_neuron_feature_v2;
+use crate::tests::FixtureError as _;
 use codex_hepta_contracts::FinalUseAuthority;
 use codex_hepta_contracts::FinalUseError;
 use codex_hepta_contracts::FinalUseGrant;
@@ -200,7 +201,7 @@ fn actual_loaded_artifact_and_executable_run_numerical_reader_and_recover_both_w
         assert_eq!(
             authority
                 .claim(&signed, &plan.final_use_binding())
-                .unwrap_err(),
+                .fixture_error("called `Result::unwrap_err()` on an `Ok` value"),
             FinalUseError::AlreadyClaimed
         );
         println!(

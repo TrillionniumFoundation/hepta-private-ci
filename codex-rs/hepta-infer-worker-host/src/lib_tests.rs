@@ -118,6 +118,10 @@ fn token_limit_is_enforced() {
 pub(crate) trait FixtureValue<T> {
     #[track_caller]
     fn fixture_value(self, label: &str) -> T;
+
+    /// Retain the standard failure diagnostic for an originally unlabelled fixture.
+    #[track_caller]
+    fn required_value(self) -> T;
 }
 
 impl<T, E: std::fmt::Debug> FixtureValue<T> for Result<T, E> {
@@ -128,6 +132,11 @@ impl<T, E: std::fmt::Debug> FixtureValue<T> for Result<T, E> {
             Err(error) => panic!("{label}: {error:?}"),
         }
     }
+
+    #[track_caller]
+    fn required_value(self) -> T {
+        self.fixture_value("called `Result::unwrap()` on an `Err` value")
+    }
 }
 
 impl<T> FixtureValue<T> for Option<T> {
@@ -136,6 +145,30 @@ impl<T> FixtureValue<T> for Option<T> {
         match self {
             Some(value) => value,
             None => panic!("{label}"),
+        }
+    }
+
+    #[track_caller]
+    fn required_value(self) -> T {
+        match self {
+            Some(value) => value,
+            None => panic!("called `Option::unwrap()` on a `None` value"),
+        }
+    }
+}
+
+/// Extracts a fixture's expected error or reports the unexpected value at the call site.
+pub(crate) trait FixtureError<E> {
+    #[track_caller]
+    fn fixture_error(self, label: &str) -> E;
+}
+
+impl<T: std::fmt::Debug, E> FixtureError<E> for Result<T, E> {
+    #[track_caller]
+    fn fixture_error(self, label: &str) -> E {
+        match self {
+            Err(error) => error,
+            Ok(value) => panic!("{label}: {value:?}"),
         }
     }
 }
