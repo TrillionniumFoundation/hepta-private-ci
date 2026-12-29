@@ -1,0 +1,81 @@
+{
+  "break_even_count": [
+    301,
+    554
+  ],
+  "max_abs_difference": 134739960,
+  "max_abs_direct": 67371008,
+  "no_reuse_bytes": {
+    "body": 1093,
+    "cache_payload_max_per_manifest": 1715,
+    "direct": 1582,
+    "full": 1835,
+    "restore_after_top1": 554,
+    "top1": 1281
+  },
+  "scope": "abstract two-version transitions, valid objects, atomic commits and no eviction",
+  "span_edge_pairs": 81,
+  "states": [
+    {
+      "body_reused": false,
+      "cross_version_choices": 18,
+      "edges": {
+        "commit_part": 50,
+        "incomplete": 78,
+        "interrupted": 108,
+        "reopen": 40,
+        "replay": 24,
+        "stale": 160,
+        "switch": 58
+      },
+      "offset_reused": false,
+      "states": 40
+    },
+    {
+      "body_reused": false,
+      "cross_version_choices": 10,
+      "edges": {
+        "commit_part": 39,
+        "incomplete": 70,
+        "interrupted": 79,
+        "reopen": 32,
+        "replay": 18,
+        "stale": 128,
+        "switch": 40
+      },
+      "offset_reused": true,
+      "states": 32
+    },
+    {
+      "body_reused": true,
+      "cross_version_choices": 18,
+      "edges": {
+        "commit_part": 35,
+        "incomplete": 54,
+        "interrupted": 83,
+        "reopen": 30,
+        "replay": 18,
+        "stale": 120,
+        "switch": 48
+      },
+      "offset_reused": false,
+      "states": 30
+    },
+    {
+      "body_reused": true,
+      "cross_version_choices": 10,
+      "edges": {
+        "commit_part": 24,
+        "incomplete": 46,
+        "interrupted": 54,
+        "reopen": 22,
+        "replay": 12,
+        "stale": 88,
+        "switch": 30
+      },
+      "offset_reused": true,
+      "states": 22
+    }
+  ],
+  "weak_orders": 13
+}
