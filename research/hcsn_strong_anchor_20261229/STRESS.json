@@ -1,0 +1,69 @@
+{
+  "controller_sha256": "1b4f5a0f78d314c24779ffae8339c051c5315b20ebf20bf1c180311a1f31e3ca",
+  "finite_contract": {
+    "constructor": {
+      "base": 7061,
+      "explicit_base_fallback": 1991,
+      "paths": 2428,
+      "rejections": 2535
+    },
+    "forward": {
+      "base": 6912,
+      "explicit_base_fallback": 2140,
+      "paths": 2428,
+      "rejections": 2386
+    },
+    "last_base": {
+      "base": 4908,
+      "baseline_failed": 2428,
+      "memory": 1716,
+      "paths": 2428,
+      "poisoned_retry_rejections": 4856,
+      "rejections": 2386
+    },
+    "nan": {
+      "base": 6912,
+      "explicit_base_fallback": 2140,
+      "paths": 2428,
+      "rejections": 2386
+    },
+    "none": {
+      "base": 6912,
+      "memory": 2140,
+      "paths": 2428,
+      "rejections": 2386
+    }
+  },
+  "risk": {
+    "cases": [
+      {
+        "actual_gain": -0.004977638872993517,
+        "actual_p_bad": 0.51,
+        "estimated_gain": 0.005022361127006483,
+        "estimated_p_bad": 0.49,
+        "global_lower": -0.05497763887299351,
+        "single_use_accept": false,
+        "single_use_lower": -0.009977638872993516
+      },
+      {
+        "actual_gain": 0.015201282355322837,
+        "actual_p_bad": 0.47,
+        "estimated_gain": 0.025559296782730508,
+        "estimated_p_bad": 0.45,
+        "global_lower": -0.03444070321726949,
+        "single_use_accept": true,
+        "single_use_lower": 0.010559296782730508
+      }
+    ],
+    "global_transfer": 0.06,
+    "margin_interval_width_at_most": "1e-40",
+    "one_action_bound": 0.015
+  },
+  "synthetic_pressure": {
+    "anchor": 0.99,
+    "base_other_each": 3.921568627450984e-05,
+    "expected_excess": 5.11565221128522e-05,
+    "gold_excess": 0.0010511565221128713,
+    "optional": 0.9889599017918854
+  }
+}

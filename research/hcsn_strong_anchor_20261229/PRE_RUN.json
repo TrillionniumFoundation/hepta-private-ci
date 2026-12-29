@@ -1,0 +1,150 @@
+{
+  "scope": "Known-panel development diagnostics. New rules frozen after reading native aggregates and earlier gate failures. No new holdout, no independent source semantics.",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "revisions": {
+    "base": "9198f5afa9c35bb820e5c515b35ebae1a8277c2a",
+    "head": "5dfa4357d5521790e47c00e32407e5309eb74708",
+    "native": "baaeff95b54b626647a57da1eaa26b810672ba65"
+  },
+  "source": {
+    "experiments/multimodal_output_portfolio/baseline_preserving_memory_20261229/__init__.py": "f1a41b9a4ec69c434f899f9f6899b479c99233f6b500273c7828ad2dfdc757b2",
+    "experiments/multimodal_output_portfolio/baseline_preserving_memory_20261229/controller.py": "1b4f5a0f78d314c24779ffae8339c051c5315b20ebf20bf1c180311a1f31e3ca",
+    "experiments/multimodal_output_portfolio/baseline_preserving_memory_20261229/loading.py": "eb4aeddf3195eefd09faa0f06a4853e4b907abfb627a914d759e9374d1579f64",
+    "experiments/multimodal_output_portfolio/baseline_preserving_memory_20261229/checks.py": "25013747b5e62b24310aaf478e215db6d483eb049444ee2698df60376033e648",
+    "experiments/multimodal_output_portfolio/baseline_preserving_memory_20261229/qualify.py": "5c4b185784ebb28bd02ea3944ccaf064369c352ace9fb8149b1293549e5c7eeb",
+    "experiments/multimodal_output_portfolio/baseline_preserving_memory_20261229/THEORY_ZH.md": "5551d77879d56ef7c2a52fe1e9f4d65bd1da7142fafa805de8cf71966338944a",
+    "experiments/multimodal_output_portfolio/baseline_preserving_memory_20261229/DESIGN_ZH.md": "e5ef3b4ea094bef2da9bebdbf074f10194f4640644965913990e23af0c240c57",
+    "experiments/multimodal_output_portfolio/baseline_preserving_memory_20261229/PRE_RUN_PROTOCOL.json": "a44d354799e9a0ee2932b05e128eb3c0e394135097c9eec585ab46af780a6b00",
+    "research/ndu_portfolio_continuation_20261229/natural_inputs/text_models.py": "a2f3f7593ef6db19eb5e5da38350c163e1d6111eb28fdd8ff3ddebe044b5d699",
+    "tools/hcsn/direct_stem_20261227/upstream/config.py": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e",
+    "tools/hcsn/direct_stem_20261227/upstream/model.py": "3e9df1af745713b8f974836a91a2ef3c7a95ead66229235cc796e9143de1b8e3",
+    "experiments/multimodal_output_portfolio/baseline_preserving_memory_20261229/SOURCE_REVISION_V2.json": "c1a433c53aa42fb598c5b4b0439bae846e6b7ef4e5de194f86bec449688db7c7",
+    "experiments/multimodal_output_portfolio/baseline_preserving_memory_20261229/SOURCE_FREEZE.json": "89683d3d39fb7e99e3d840a3dec49000ea91f31a89db2d0e89ef3bc2e426c0a4",
+    "research/ndu_portfolio_continuation_20261229/CONTROL_ARCHITECTURE_V2_ZH.md": "7f36c1a8003ffa985dd5c154b549e28d6633a09493f9de3183c1898d527abbb3",
+    "research/ndu_portfolio_continuation_20261229/LEARNED_MODEL_ERROR_ZH.md": "394407dfc0990837b433f1f65ef0f9e0c0faed147b07a4f0bffa2a4d4735c808",
+    "experiments/multimodal_output_portfolio/baseline_preserving_memory_20261229/actual_colab_v2/RESULT_SUMMARY.json": "8dfed66fa9cd167bea31787b76e22d32f78c3708351125fe10ebfa7f72164cd0",
+    "experiments/multimodal_output_portfolio/baseline_preserving_memory_20261229/actual_colab_v2/ARTIFACT_REVIEW.json": "952915875b85ef6c0530ac2ece0ef1dbe6672c7a1aec1378679a94f5cbaafe07",
+    "experiments/multimodal_output_portfolio/baseline_preserving_memory_20261229/actual_colab_v2/AGGREGATE_REVIEW.py": "4de2b75cbb7f10b50c6e1a6dd4325e941e05725a9414ec7ab2c78e2cce8086da",
+    "experiments/multimodal_output_portfolio/baseline_preserving_memory_20261229/source_history/v1/science_repo/experiments/multimodal_output_portfolio/baseline_preserving_memory_20261229/SOURCE_FREEZE.json": "9a58307d3e3fc5b79d2244d77634a4d4ba64959775f947055da687f1d250b068",
+    "experiments/multimodal_output_portfolio/baseline_preserving_memory_20261229/source_history/v1/science_repo/experiments/multimodal_output_portfolio/baseline_preserving_memory_20261229/controller.py": "2169a1f4930efa79566f739be32de94b3bd9fa03749f3235c33aad068b6d80ee"
+  },
+  "source_checks": "Rehash 12 science inputs, v1 controller and freeze, two methodology documents, public aggregate and review. Private artifacts out of scope.",
+  "native": {
+    "path": "research/hcsn_byte_role_native_20261229/SHA256SUMS",
+    "sha256": "10c5daedf80a9a7c2464f4cf9d6a179ec5d6aadffcf05d232972207dbca6fdee",
+    "files": 48,
+    "windows_per_file": 16,
+    "scripts": 10,
+    "range": 64,
+    "lags": [
+      0,
+      32,
+      128,
+      256
+    ],
+    "partly_overlapping": [
+      0,
+      32
+    ],
+    "prefixes": [
+      "true",
+      "shifted",
+      "absent"
+    ],
+    "sample_lock": "eb6498e7d823c4848d66fb5d3520b5c4013581eeb60cd54cfaf50daad91e6cd6",
+    "core_commit": "1fe3c72ad3e3051201f480a0a2bd8c80716d8ef0"
+  },
+  "contract": {
+    "scope": "execute original controller.py control flow with tiny deterministic standard-library tensor substitutes, not torch, no real network. Check original-object BASE and fallback, counters, caches, poison/retry against independent integer ledger.",
+    "horizons": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "chunk_sizes": [
+      1,
+      2
+    ],
+    "enumerate": "all tilings, all action traces, every extra allowance 0 to 2*horizon + 3 inclusive. If MEMORY rejected on reserve, consume the same chunk with BASE.",
+    "faults": [
+      "none",
+      "constructor",
+      "forward",
+      "nan",
+      "last_base"
+    ]
+  },
+  "pressure": {
+    "anchor_true_prob": 0.99,
+    "other_count": 255,
+    "optional_logits": [
+      -1,
+      1
+    ],
+    "residual_scale": 0.05,
+    "report": "change in gold loss and expected excess NLL when the anchor is calibrated"
+  },
+  "model_error": {
+    "states": [
+      "choice",
+      "good",
+      "bad"
+    ],
+    "fixed_values": [
+      0,
+      -1
+    ],
+    "delta": 1,
+    "rho": 1,
+    "lambda": 0,
+    "beta": 1,
+    "M": 1,
+    "R": 1,
+    "p_bad_base": 0.5,
+    "p_bad_estimates": [
+      0.49,
+      0.45
+    ],
+    "tv_budget": 0.02,
+    "p_bad_truth": "estimate+0.02",
+    "report": "exact rational enclosing intervals for k(v), compare margin vs one-use perturbation and global transfer. All actions legal in both models."
+  },
+  "arms": {
+    "A": "old zero and clock",
+    "B": "new zero, old clock",
+    "C": "old zero, new events",
+    "D": "role Q52, new zero and events",
+    "X": "extra_fast floating, stronger at 256 file average in earlier development",
+    "W": "Witten-Bell 0-6",
+    "F": "X with optional D",
+    "U": "D with optional absent-prefix D",
+    "G": "use absent D iff preceding min(lag,64) targets had strictly lower total loss with absent D, tie stays with D"
+  },
+  "mixture": {
+    "anchor": 15,
+    "optional": 1,
+    "reset": "at each target block of 64, both predictors already have their own causal histories. Prefix type never used to determine weights.",
+    "update": "Give sampled target probability by weighted sum, then multiply each weight by observed probability and normalize. Verify product identity using logaddexp at block end. Repeat independently for every lag.",
+    "max_allowed_nll_excess_per_block": "log(16/15)",
+    "tolerance": 1e-10
+  },
+  "comparisons": [
+    "D:A",
+    "D:B",
+    "D:X",
+    "D:W",
+    "F:X",
+    "F:D",
+    "U:D",
+    "U:X",
+    "G:D",
+    "G:X"
+  ],
+  "report": "nat/byte. For each lag and arm report means by file and script, true / shifted / absent. Improvement = anchor minus candidate. Change in shifted-minus-true gap = improvement true minus improvement shifted. Report negative cells, remove largest positive group and show raw totals. Report gap-only reversal if true gain <= 0 but gap change > 0.",
+  "strict": "Retain only a rule improving mean true NLL against B, D and X at every lag with no negative file, group or window difference versus those three arms, allowing 1e-10 for rounding. Require true to beat shifted and absent in strict majorities and means for files and scripts at every lag, still positive after deleting highest-gain script. Mandatory diagnostics include per-comparison failures. This extra diagnostic does not revise any original gate.",
+  "exclusion": "For both-expert mixtures count input reads, participating predictions and updates. Include no independent estimates of elapsed, energy, behavioral utility, full generation, private checkpoints or continuous deployment. Development success cannot close these.",
+  "training_steps": 0,
+  "optimizer_steps": 0
+}
