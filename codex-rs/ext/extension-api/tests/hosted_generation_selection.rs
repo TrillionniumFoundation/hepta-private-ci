@@ -14,13 +14,19 @@ use codex_extension_api::ModelProviderSha256Digest;
 use pretty_assertions::assert_eq;
 
 fn now_ms() -> Result<u64, std::time::SystemTimeError> {
-    SystemTime::now()
-        .duration_since(UNIX_EPOCH)
-        .map(|value| u64::try_from(value.as_millis()).expect("bounded actual wall clock"))
+    SystemTime::now().duration_since(UNIX_EPOCH).map(|value| {
+        match u64::try_from(value.as_millis()) {
+            Ok(value) => value,
+            Err(error) => panic!("bounded actual wall clock: {error:?}"),
+        }
+    })
 }
 
 fn digest(byte: char) -> ModelProviderSha256Digest {
-    ModelProviderSha256Digest::parse(byte.to_string().repeat(64)).unwrap()
+    match ModelProviderSha256Digest::parse(byte.to_string().repeat(64)) {
+        Ok(value) => value,
+        Err(error) => panic!("called `Result::unwrap()` on an `Err` value: {error:?}"),
+    }
 }
 
 fn selection() -> HostedGenerationSelectionV1 {
@@ -42,7 +48,13 @@ fn selection() -> HostedGenerationSelectionV1 {
             normalization_policy_sha256: digest('6'),
             identity_sha256: digest('7'),
         },
-        expires_unix_ms: now_ms().unwrap().checked_add(60_000).unwrap(),
+        expires_unix_ms: match now_ms() {
+            Ok(now) => match now.checked_add(60_000) {
+                Some(expires) => expires,
+                None => panic!("called `Option::unwrap()` on a `None` value"),
+            },
+            Err(error) => panic!("called `Result::unwrap()` on an `Err` value: {error:?}"),
+        },
     }
 }
 
