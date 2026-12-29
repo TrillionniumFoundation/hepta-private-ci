@@ -1,0 +1,80 @@
+{
+  "schema": "hepta.paired-risk-external-execution-status.v2",
+  "source": "Actual durable process start/status/read; this file was compiled after completion.",
+  "scientific_job_id": "1a2c3c48dc2-49c7-1a5c7",
+  "start": {
+    "audit_recorded": true,
+    "job": {
+      "args": [
+        "/var/tmp/hepta-rsi-1596-recovery/independent_finite_verification_v2/verify_v2.py",
+        "--input",
+        "/var/tmp/hepta-rsi-1596-recovery/independent_finite_verification_v2/INPUT_V2.json",
+        "--output-dir",
+        "/var/tmp/hepta-rsi-1596-recovery/independent_finite_verification_v2"
+      ],
+      "created_unix_ms": 1798580768194,
+      "cwd": "/var/tmp/hepta-rsi-1596-recovery/independent_finite_verification_v2",
+      "env_keys": [],
+      "executable": "/usr/bin/python3",
+      "execution_mode": "operator",
+      "host": "rog",
+      "id": "1a2c3c48dc2-49c7-1a5c7",
+      "idempotency_key": "hepta-1596-paired-v2-exact-enumeration-01",
+      "launch_error": null,
+      "launch_state": "launched",
+      "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2c3c48dc2-49c7-1a5c7",
+      "request_digest": "f32cae0641aed54aca0d6167f6a8458281177e125f05506ce2047ebd328afce8",
+      "request_fingerprint": 17522571592086772000,
+      "ssh_target": "rog-ts",
+      "system_jobctl": false,
+      "unit": "hepta-runtime-job-1a2c3c48dc2-49c7-1a5c7"
+    },
+    "launch": {
+      "backend": "systemd",
+      "launcher_pid": null,
+      "ok": true,
+      "unit": "hepta-runtime-job-1a2c3c48dc2-49c7-1a5c7"
+    },
+    "local_record_pending": false,
+    "reused": false
+  },
+  "status": {
+    "at_unix_ms": 1798580769889,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a2c3c48dc2-49c7-1a5c7",
+    "launch_nonce": "2929aade8b5eb56f7c84b9d44396b750",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 944,
+        "stored": 944
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "stdout": "{\"cpu_elapsed_ns\": 1018321503, \"execution_counts\": {\"HIA_calls\": 0, \"action_count_classifications\": 732290, \"finite_enumeration_runs\": 1, \"four_arm_admission_runs\": 0, \"model_training_runs\": 0, \"native_calls\": 0, \"random_sampling_runs\": 0, \"unique_count_vectors\": 366145}, \"result_bytes\": 11621, \"result_sha256\": \"f68517296d60c84f72224205dd080bb6e2085380e78d569a3a5f3edae220115f\", \"status\": \"passed\", \"strict_improvement_admission\": false, \"tail_upper\": {\"decimal_upper_30_places\": \"0.000000960220658594202093544605\", \"denominator\": \"1231312693637327475383720003129487931408741852202045208373384168882678805359287831606695820465153613775207124697088\", \"numerator\": \"1182331885619835582141780207594695090788649654170128303066292673052665027975291243004729708136585757849911201\"}, \"unresolved_union_mass_upper\": {\"decimal_upper_30_places\": \"0.000000000000000000000000000000\", \"denominator\": \"1\", \"numerator\": \"0\"}, \"wall_elapsed_ns\": 1021359602}\n",
+  "stderr": ""
+}

@@ -1,0 +1,75 @@
+{
+  "date": "2026-12-29",
+  "findings": [
+    "Integer isqrt brackets and exact-square endpoints enclose the declared nonnegative rational square roots.",
+    "Empirical mean/variance scaling and true increments share denominator 10*2^p. Interval subtraction preserves outward bounds.",
+    "Strict r classification has correct endpoint inequalities; unresolved mass is included in tail upper bounds.",
+    "Multinomial products and 3-weight exponents match the fixed probability input, independent of update signs.",
+    "Identical continuation-family events need not be counted twice. The two-action union sum requires no independence.",
+    "The rational exponential-series proof establishes r<xi, so the xi tail event is contained in the r tail event.",
+    "Reviewed source/input hashes match actual result/receipt; reported mass sums, 366145 count vectors per action, 32-bit resolution and zero unresolved mass are mutually consistent."
+  ],
+  "limits": [
+    "Only the fixed known four-state laws and complete terminal labels.",
+    "The xi tail is upper-bounded, not evaluated at an exact transcendental threshold.",
+    "Historical fixtures are not newly sampled data.",
+    "No re-execution, formalization of the general METHOD, natural-input learning, production adoption or RSI verification."
+  ],
+  "new_record_after_actual_bytes_read": true,
+  "outcome": "No blocking defect found in this focused read-only review.",
+  "reported_execution_not_reviewer_execution": {
+    "action_count_classifications": 732290,
+    "all_resolved_at_bits": 32,
+    "original_xi_union_upper_decimal": "0.000000960220658594202093544605",
+    "strict_improvement_admission": false,
+    "unique_count_vectors": 366145,
+    "unresolved_mass": "0"
+  },
+  "reviewer": "cell_architecture_audit",
+  "schema": "hepta.paired-risk-finite-v2.independent-read-review.v1",
+  "scope": {
+    "actual_result_and_receipts_read": true,
+    "read_functions": [
+      "sqrt_bounds",
+      "correction_intervals",
+      "classify_error",
+      "exact_finite_enumeration",
+      "empirical_terms",
+      "make_true_intervals",
+      "validate_input",
+      "main"
+    ],
+    "read_proof": "PROOF_V2_ZH.md sections 1-6; focused correctness review of sections 2-4",
+    "receipt_hash_mass_and_count_consistency_checked": true,
+    "reviewer_HIA_calls": 0,
+    "reviewer_enumeration_runs": 0,
+    "reviewer_native_calls": 0,
+    "reviewer_training_runs": 0
+  },
+  "source_files": {
+    "EXECUTION_STATUS_V2.json": {
+      "bytes": 3453,
+      "sha256": "d9e44791e28159875f1e869b3f9d09d4ed3e69383d1637fc054fc1a6bfa7013c"
+    },
+    "INPUT_V2.json": {
+      "bytes": 2332,
+      "sha256": "aa219439f8702d996a5c8e90b603109cbb47004df94d910802a3978c8be316d4"
+    },
+    "PROOF_V2_ZH.md": {
+      "bytes": 9551,
+      "sha256": "094c943635809d316b6268dc90f74082bc357990da3f0c48be47abd1fdb2573f"
+    },
+    "RESULT_V2.json": {
+      "bytes": 11621,
+      "sha256": "f68517296d60c84f72224205dd080bb6e2085380e78d569a3a5f3edae220115f"
+    },
+    "RUN_RECEIPT_V2.json": {
+      "bytes": 1310,
+      "sha256": "78ba33a98080e65233bf0ba5b97487c2f68969608aff90229c8e8870b68416d3"
+    },
+    "verify_v2.py": {
+      "bytes": 23757,
+      "sha256": "a285c1f9fd022b6eacbb011612f1c029c1c578610c87c3f3b8818bc216e8f2c6"
+    }
+  }
+}
