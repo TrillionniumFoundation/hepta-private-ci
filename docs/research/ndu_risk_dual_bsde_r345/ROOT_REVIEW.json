@@ -1,0 +1,41 @@
+{
+  "schema": "ndu.risk-dual-bsde.root-review.v1",
+  "source_blob": "8c7a6f13e6d37813b515a7e8480a8b40b5d33dae",
+  "source_pin": {
+    "bytes": 94475,
+    "sha256": "75096c1476eae5a20f789d754a3ea60ff8a6a636c131b3106cb11db326175491"
+  },
+  "proof_pin": {
+    "bytes": 32376,
+    "sha256": "652084e7f57f684ff5f1b461fd2f3d3df7148aabcda2bd8ded319d3e92c04584"
+  },
+  "member_verification": {
+    "verified": 12,
+    "all_passed": true
+  },
+  "full_proof_read": true,
+  "accepted_scope": "Finite horizon, fixed public predictable policy, Brownian martingale-representation filtration; L2 data well-posedness and bounded-data attained robust recursive representation.",
+  "accepted_results": [
+    "Risk conjugate on the full closed Brownian distortion ball, including beta=0.",
+    "Global Lipschitz weighted Picard construction in S2 x H2, scalar comparison and explicit stability bound.",
+    "Bounded V followed by stopped Ito and Young establishes H2(Pnu) directly, independently of mere measure equivalence.",
+    "Same-measure comparison yields V <= Vnu; predictable bounded nu* attains equality and the essential infimum.",
+    "Fixed-policy stopping-time flow does not make the old finite-step implicit node a semigroup."
+  ],
+  "energy_bound": "E_nu integral ||Q||^2 <= 2 M^2 + 4 M ((rho+lambda) M + C) T + 16 M^2 beta^2 T",
+  "distortion": "nu*=-beta Q/sqrt(1+||Q||^2)",
+  "robust_driver": "dVnu=(A(Vnu)+c-k_beta(nu))dt+Qnu dWnu; Wnu=W-integral nu dt",
+  "boundaries": [
+    "L2(P) alone does not imply L2(Pnu).",
+    "Usual filtration alone does not imply representation with the declared Brownian driver.",
+    "No exchange of sup_u and inf_nu without separate conditions; a strict counterexample is provided.",
+    "No reflected STOP existence, optimal hitting time, control-game DPP or global PDE convergence claimed.",
+    "No true law/encoder/assessor calibration, numerical interval or native-runtime qualification added."
+  ],
+  "new_scientific_execution": false,
+  "primary_references": [
+    "https://www.i2m.univ-amu.fr/perso/etienne.pardoux/_media/papeng1.pdf",
+    "https://idengyf.github.io/teaching/KPQ.pdf"
+  ],
+  "original_text_preserved": true
+}
