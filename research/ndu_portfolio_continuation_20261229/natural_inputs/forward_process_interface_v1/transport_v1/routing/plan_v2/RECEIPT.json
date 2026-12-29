@@ -1,0 +1,62 @@
+{
+  "argv": [
+    "/home/qian-qi/.local/bin/hepta-compute",
+    "plan",
+    "--provider",
+    "colab",
+    "--account",
+    "sunfo",
+    "--accelerator",
+    "cpu",
+    "--timeout",
+    "600",
+    "--request-id",
+    "ndu-portfolio-ca8ebade3ce1-real-forward-20261229-v2",
+    "--source",
+    "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/real_forward_interface_v1/source.py",
+    "--artifact",
+    "forward_public_results.zip",
+    "--artifact",
+    "forward_private_inputs.zip",
+    "--artifact",
+    "forward_private_state.zip",
+    "--artifact",
+    "forward_private_replay_weights.zip",
+    "--artifact",
+    "bundle_receipt.json",
+    "--colab-private-inputs-cpu600-v1",
+    "--colab-resource-profile",
+    "private-ml-cpu600-as16g-art96m-v1",
+    "--private-input-manifest",
+    "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/real_forward_interface_v1/PRIVATE_INPUT_MANIFEST.route2.json",
+    "--json"
+  ],
+  "request_id": "ndu-portfolio-ca8ebade3ce1-real-forward-20261229-v2",
+  "exit_code": 2,
+  "timed_out": false,
+  "elapsed_seconds": 0.1641540940036066,
+  "scientific_execution": false,
+  "route_revision": {
+    "original_request": "ndu-portfolio-ca8ebade3ce1-real-forward-20261229-v1",
+    "selected_request": "ndu-portfolio-ca8ebade3ce1-real-forward-20261229-v2",
+    "original_manifest_sha256": "a2ff6fb204ce28715463670824d07bd02ab1ceb98ff12ff9e703187d57aa94f9",
+    "selected_manifest_sha256": "af9ed927c8e551bad5e0dbab61d8d38905f1d89c5118c4482d0c2deca5b8587a",
+    "selected_manifest": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/real_forward_interface_v1/PRIVATE_INPUT_MANIFEST.route2.json",
+    "installed_SAFE_ID": "[A-Za-z0-9][A-Za-z0-9_.-]{0,63}\\Z",
+    "validator_source_sha256": "a320e54d55c55f67e23f6a9bb45a29c0cdbf3238d5d5b5128b5ab370802160d2",
+    "scientific_source_unchanged": true,
+    "original_manifest_preserved": true,
+    "previous_plan_error": "PRIVATE_INPUT_LICENSE_REQUIRED",
+    "original_licensing_statement": "Public-domain text; MIT Fashion-MNIST; CC-BY-SA-4.0 FSDD; task-private checkpoints",
+    "normalized_same_licenses": "Public-domain-text_MIT-Fashion-MNIST_CC-BY-SA-4.0-FSDD_private-checkpoints",
+    "license_provenance_changed": false
+  },
+  "stdout.json": {
+    "bytes": 522,
+    "sha256": "81321f0f653aad318e85f7746e52b881186f05d1bc86bce3987a922bf763d122"
+  },
+  "stderr.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}
