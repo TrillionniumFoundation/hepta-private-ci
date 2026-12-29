@@ -1,0 +1,57 @@
+{
+  "schema": "hepta.hcsn.fused-closure-result.v1",
+  "passed": true,
+  "protocol_id": "044258d329061b331257d585c384caefbb048915d93049f0d21e2330e5615a40",
+  "elf_sha256": "0c0b1be64902486c586c63a8bc2b94fe39e025698d0539848f6cdd68ab19d0e0",
+  "core_sha256": "f63f72b2195311a70f29d2bfd12d0ba63ccb6e87cbc8c908e99722213df31493",
+  "build_seconds": 2.313616297004046,
+  "exact_future_closures": 44,
+  "future_cases": 44,
+  "future_positive_queries": 13,
+  "exact_intermediate_counts": 395,
+  "exact_full_state_rounds": 16,
+  "weight_ablations_exact": 44,
+  "syntax": {
+    "exact_closures": 1024,
+    "rules": 8,
+    "atoms": 25,
+    "ground_rule_neurons": 23,
+    "maximum_rounds": 3,
+    "rejected_invalid_programs": 5,
+    "formal_machine_refinement": false
+  },
+  "timing_totals": {
+    "compile_seconds": 1.3704183340014424,
+    "dense_prepare_seconds": 4.0597339250016375,
+    "fused_prepare_seconds": 0.5554487129920744,
+    "dense_seconds": 4.457758607000869,
+    "fused_seconds": 0.19686330202239333,
+    "symbolic_seconds": 0.16247956001461716,
+    "history_seconds": 0.22119662001205143
+  },
+  "benchmark_medians": {
+    "dense": 0.7095388149973587,
+    "fused": 0.036000052001327276,
+    "symbolic": 0.05896383000072092
+  },
+  "dense_over_fused_total": 22.643928864374104,
+  "symbolic_over_fused_total": 0.8253420436691395,
+  "dense_over_fused_median": 19.709383057868887,
+  "symbolic_over_fused_median": 1.6378818007970377,
+  "fused_calls": 1120,
+  "baseline_calls": {
+    "renewal_step": 52,
+    "dense_readout": 16180,
+    "lowpass_q24": 624
+  },
+  "ffi_per_logical_inference": 1,
+  "measured_peak_process_bytes": 162410496,
+  "peak_scope": "whole Python qualification process including compiler, native matrices and retained audit logs",
+  "total_seconds": 22.128605739002523,
+  "zero_training": true,
+  "baseline_unchanged": true,
+  "host_threshold": false,
+  "host_closure_loop": false,
+  "formal_machine_refinement": false,
+  "production_adopted": false
+}

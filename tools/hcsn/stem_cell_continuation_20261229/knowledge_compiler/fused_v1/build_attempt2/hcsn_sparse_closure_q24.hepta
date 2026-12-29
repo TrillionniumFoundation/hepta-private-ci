@@ -1,0 +1,168 @@
+hia-asm.v1 hepta.hia.program.v9 hcsn_sparse_threshold_closure_q24_v1
+fn sparse_threshold(weights:readbuf,work:mutbuf,rows:usize,rp:usize,cols:usize,vals:usize,bias:usize,outbase:usize) -> (usize) effects(read,write,trap) entry(entry)
+block entry(weights:readbuf,work:mutbuf,rows:usize,rp:usize,cols:usize,vals:usize,bias:usize,outbase:usize)
+  zero:usize = const() {"value":0}
+  jump row_loop(weights,work,rows,rp,cols,vals,bias,outbase,zero,zero)
+block row_loop(row_loop_weights:readbuf,row_loop_work:mutbuf,row_loop_rows:usize,row_loop_rp:usize,row_loop_cols:usize,row_loop_vals:usize,row_loop_bias:usize,row_loop_outbase:usize,row_loop_row:usize,row_loop_active:usize)
+  row_loop_more:bool = compare.lt(row_loop_row,row_loop_rows)
+  branch row_loop_more row_start(row_loop_weights,row_loop_work,row_loop_rows,row_loop_rp,row_loop_cols,row_loop_vals,row_loop_bias,row_loop_outbase,row_loop_row,row_loop_active) done(row_loop_weights,row_loop_work,row_loop_active)
+block row_start(row_start_weights:readbuf,row_start_work:mutbuf,row_start_rows:usize,row_start_rp:usize,row_start_cols:usize,row_start_vals:usize,row_start_bias:usize,row_start_outbase:usize,row_start_row:usize,row_start_active:usize)
+  row_start_one:usize = const() {"value":1}
+  row_start_eight:usize = const() {"value":8}
+  row_start_scale:i64 = const() {"value":16777216}
+  row_start_rp_index:usize = int.add.checked(row_start_rp,row_start_row)
+  row_start_rp_at:usize = int.mul.checked(row_start_rp_index,row_start_eight)
+  row_start_rp_next_at:usize = int.add.checked(row_start_rp_at,row_start_eight)
+  row_start_bias_index:usize = int.add.checked(row_start_bias,row_start_row)
+  row_start_bias_at:usize = int.mul.checked(row_start_bias_index,row_start_eight)
+  row_start_start_raw:u64 = buffer.load.u64.le(row_start_weights,row_start_rp_at)
+  row_start_start:usize = int.cast(row_start_start_raw) {"mode":"wrap"}
+  row_start_end_raw:u64 = buffer.load.u64.le(row_start_weights,row_start_rp_next_at)
+  row_start_end:usize = int.cast(row_start_end_raw) {"mode":"wrap"}
+  row_start_offset_raw:u64 = buffer.load.u64.le(row_start_weights,row_start_bias_at)
+  row_start_offset:i64 = int.cast(row_start_offset_raw) {"mode":"wrap"}
+  row_start_acc:i64 = int.mul.checked(row_start_offset,row_start_scale)
+  jump edge_loop(row_start_weights,row_start_work,row_start_rows,row_start_rp,row_start_cols,row_start_vals,row_start_bias,row_start_outbase,row_start_row,row_start_active,row_start_start,row_start_end,row_start_acc)
+block edge_loop(edge_loop_weights:readbuf,edge_loop_work:mutbuf,edge_loop_rows:usize,edge_loop_rp:usize,edge_loop_cols:usize,edge_loop_vals:usize,edge_loop_bias:usize,edge_loop_outbase:usize,edge_loop_row:usize,edge_loop_active:usize,edge_loop_position:usize,edge_loop_end:usize,edge_loop_acc:i64)
+  edge_loop_more:bool = compare.lt(edge_loop_position,edge_loop_end)
+  branch edge_loop_more edge_body(edge_loop_weights,edge_loop_work,edge_loop_rows,edge_loop_rp,edge_loop_cols,edge_loop_vals,edge_loop_bias,edge_loop_outbase,edge_loop_row,edge_loop_active,edge_loop_position,edge_loop_end,edge_loop_acc) write(edge_loop_weights,edge_loop_work,edge_loop_rows,edge_loop_rp,edge_loop_cols,edge_loop_vals,edge_loop_bias,edge_loop_outbase,edge_loop_row,edge_loop_active,edge_loop_acc)
+block edge_body(edge_body_weights:readbuf,edge_body_work:mutbuf,edge_body_rows:usize,edge_body_rp:usize,edge_body_cols:usize,edge_body_vals:usize,edge_body_bias:usize,edge_body_outbase:usize,edge_body_row:usize,edge_body_active:usize,edge_body_position:usize,edge_body_end:usize,edge_body_acc:i64)
+  edge_body_eight:usize = const() {"value":8}
+  edge_body_one:usize = const() {"value":1}
+  edge_body_col_index:usize = int.add.checked(edge_body_cols,edge_body_position)
+  edge_body_col_at:usize = int.mul.checked(edge_body_col_index,edge_body_eight)
+  edge_body_val_index:usize = int.add.checked(edge_body_vals,edge_body_position)
+  edge_body_val_at:usize = int.mul.checked(edge_body_val_index,edge_body_eight)
+  edge_body_column_raw:u64 = buffer.load.u64.le(edge_body_weights,edge_body_col_at)
+  edge_body_column:usize = int.cast(edge_body_column_raw) {"mode":"wrap"}
+  edge_body_weight_raw:u64 = buffer.load.u64.le(edge_body_weights,edge_body_val_at)
+  edge_body_weight:i64 = int.cast(edge_body_weight_raw) {"mode":"wrap"}
+  edge_body_feature_at:usize = int.mul.checked(edge_body_column,edge_body_eight)
+  edge_body_feature_raw:u64 = buffer.load.u64.le(edge_body_work,edge_body_feature_at)
+  edge_body_feature:i64 = int.cast(edge_body_feature_raw) {"mode":"wrap"}
+  edge_body_product:i64 = int.mul.checked(edge_body_weight,edge_body_feature)
+  edge_body_next_acc:i64 = int.add.checked(edge_body_acc,edge_body_product)
+  edge_body_next_position:usize = int.add.checked(edge_body_position,edge_body_one)
+  jump edge_loop(edge_body_weights,edge_body_work,edge_body_rows,edge_body_rp,edge_body_cols,edge_body_vals,edge_body_bias,edge_body_outbase,edge_body_row,edge_body_active,edge_body_next_position,edge_body_end,edge_body_next_acc)
+block write(write_weights:readbuf,write_work:mutbuf,write_rows:usize,write_rp:usize,write_cols:usize,write_vals:usize,write_bias:usize,write_outbase:usize,write_row:usize,write_active:usize,write_acc:i64)
+  write_scale:i64 = const() {"value":16777216}
+  write_zero_i:i64 = const() {"value":0}
+  write_zero:usize = const() {"value":0}
+  write_one:usize = const() {"value":1}
+  write_eight:usize = const() {"value":8}
+  write_score:i64 = int.div.checked(write_acc,write_scale)
+  write_positive:bool = compare.gt(write_score,write_zero_i)
+  write_activation:i64 = select(write_positive,write_scale,write_zero_i)
+  write_increment:usize = select(write_positive,write_one,write_zero)
+  write_next_active:usize = int.add.checked(write_active,write_increment)
+  write_output_index:usize = int.add.checked(write_outbase,write_row)
+  write_output_at:usize = int.mul.checked(write_output_index,write_eight)
+  write_activation_raw:u64 = int.cast(write_activation) {"mode":"wrap"}
+  _ = buffer.store.u64.le(write_work,write_output_at,write_activation_raw)
+  write_next_row:usize = int.add.checked(write_row,write_one)
+  jump row_loop(write_weights,write_work,write_rows,write_rp,write_cols,write_vals,write_bias,write_outbase,write_next_row,write_next_active)
+block done(done_weights:readbuf,done_work:mutbuf,done_active:usize)
+  ret(done_active)
+end
+fn sparse_closure(weights:readbuf,work:mutbuf,trace:mutbuf,max_rounds:usize,trace_stride:usize) -> (u32) effects(read,write,trap) entry(entry)
+block entry(weights:readbuf,work:mutbuf,trace:mutbuf,max_rounds:usize,trace_stride:usize)
+  zero:usize = const() {"value":0}
+  atoms_at:usize = const() {"value":0}
+  atoms_raw:u64 = buffer.load.u64.le(weights,atoms_at)
+  atoms:usize = int.cast(atoms_raw) {"mode":"wrap"}
+  rules_at:usize = const() {"value":8}
+  rules_raw:u64 = buffer.load.u64.le(weights,rules_at)
+  rules:usize = int.cast(rules_raw) {"mode":"wrap"}
+  and_rp_at:usize = const() {"value":16}
+  and_rp_raw:u64 = buffer.load.u64.le(weights,and_rp_at)
+  and_rp:usize = int.cast(and_rp_raw) {"mode":"wrap"}
+  and_cols_at:usize = const() {"value":24}
+  and_cols_raw:u64 = buffer.load.u64.le(weights,and_cols_at)
+  and_cols:usize = int.cast(and_cols_raw) {"mode":"wrap"}
+  and_vals_at:usize = const() {"value":32}
+  and_vals_raw:u64 = buffer.load.u64.le(weights,and_vals_at)
+  and_vals:usize = int.cast(and_vals_raw) {"mode":"wrap"}
+  and_bias_at:usize = const() {"value":40}
+  and_bias_raw:u64 = buffer.load.u64.le(weights,and_bias_at)
+  and_bias:usize = int.cast(and_bias_raw) {"mode":"wrap"}
+  or_rp_at:usize = const() {"value":48}
+  or_rp_raw:u64 = buffer.load.u64.le(weights,or_rp_at)
+  or_rp:usize = int.cast(or_rp_raw) {"mode":"wrap"}
+  or_cols_at:usize = const() {"value":56}
+  or_cols_raw:u64 = buffer.load.u64.le(weights,or_cols_at)
+  or_cols:usize = int.cast(or_cols_raw) {"mode":"wrap"}
+  or_vals_at:usize = const() {"value":64}
+  or_vals_raw:u64 = buffer.load.u64.le(weights,or_vals_at)
+  or_vals:usize = int.cast(or_vals_raw) {"mode":"wrap"}
+  or_bias_at:usize = const() {"value":72}
+  or_bias_raw:u64 = buffer.load.u64.le(weights,or_bias_at)
+  or_bias:usize = int.cast(or_bias_raw) {"mode":"wrap"}
+  nextbase:usize = int.add.checked(atoms,rules)
+  initial_rounds_raw:u64 = int.cast(zero) {"mode":"wrap"}
+  _ = buffer.store.u64.le(trace,zero,initial_rounds_raw)
+  jump round_loop(weights,work,trace,max_rounds,trace_stride,atoms,rules,and_rp,and_cols,and_vals,and_bias,or_rp,or_cols,or_vals,or_bias,nextbase,zero)
+block round_loop(round_loop_weights:readbuf,round_loop_work:mutbuf,round_loop_trace:mutbuf,round_loop_max_rounds:usize,round_loop_trace_stride:usize,round_loop_atoms:usize,round_loop_rules:usize,round_loop_and_rp:usize,round_loop_and_cols:usize,round_loop_and_vals:usize,round_loop_and_bias:usize,round_loop_or_rp:usize,round_loop_or_cols:usize,round_loop_or_vals:usize,round_loop_or_bias:usize,round_loop_nextbase:usize,round_loop_round:usize)
+  round_loop_more:bool = compare.lt(round_loop_round,round_loop_max_rounds)
+  branch round_loop_more layers(round_loop_weights,round_loop_work,round_loop_trace,round_loop_max_rounds,round_loop_trace_stride,round_loop_atoms,round_loop_rules,round_loop_and_rp,round_loop_and_cols,round_loop_and_vals,round_loop_and_bias,round_loop_or_rp,round_loop_or_cols,round_loop_or_vals,round_loop_or_bias,round_loop_nextbase,round_loop_round) exhausted(round_loop_weights,round_loop_work,round_loop_trace)
+block layers(layers_weights:readbuf,layers_work:mutbuf,layers_trace:mutbuf,layers_max_rounds:usize,layers_trace_stride:usize,layers_atoms:usize,layers_rules:usize,layers_and_rp:usize,layers_and_cols:usize,layers_and_vals:usize,layers_and_bias:usize,layers_or_rp:usize,layers_or_cols:usize,layers_or_vals:usize,layers_or_bias:usize,layers_nextbase:usize,layers_round:usize)
+  layers_one:usize = const() {"value":1}
+  layers_zero:usize = const() {"value":0}
+  layers_active:usize = call(layers_weights,layers_work,layers_rules,layers_and_rp,layers_and_cols,layers_and_vals,layers_and_bias,layers_atoms) {"function":"sparse_threshold"}
+  layers_total_active:usize = call(layers_weights,layers_work,layers_atoms,layers_or_rp,layers_or_cols,layers_or_vals,layers_or_bias,layers_nextbase) {"function":"sparse_threshold"}
+  layers_trace_offset:usize = int.mul.checked(layers_round,layers_trace_stride)
+  layers_tracebase:usize = int.add.checked(layers_trace_offset,layers_one)
+  jump commit_loop(layers_weights,layers_work,layers_trace,layers_max_rounds,layers_trace_stride,layers_atoms,layers_rules,layers_and_rp,layers_and_cols,layers_and_vals,layers_and_bias,layers_or_rp,layers_or_cols,layers_or_vals,layers_or_bias,layers_nextbase,layers_round,layers_active,layers_tracebase,layers_zero,layers_zero)
+block commit_loop(commit_loop_weights:readbuf,commit_loop_work:mutbuf,commit_loop_trace:mutbuf,commit_loop_max_rounds:usize,commit_loop_trace_stride:usize,commit_loop_atoms:usize,commit_loop_rules:usize,commit_loop_and_rp:usize,commit_loop_and_cols:usize,commit_loop_and_vals:usize,commit_loop_and_bias:usize,commit_loop_or_rp:usize,commit_loop_or_cols:usize,commit_loop_or_vals:usize,commit_loop_or_bias:usize,commit_loop_nextbase:usize,commit_loop_round:usize,commit_loop_active:usize,commit_loop_tracebase:usize,commit_loop_index:usize,commit_loop_changed:usize)
+  commit_loop_more:bool = compare.lt(commit_loop_index,commit_loop_atoms)
+  branch commit_loop_more commit_body(commit_loop_weights,commit_loop_work,commit_loop_trace,commit_loop_max_rounds,commit_loop_trace_stride,commit_loop_atoms,commit_loop_rules,commit_loop_and_rp,commit_loop_and_cols,commit_loop_and_vals,commit_loop_and_bias,commit_loop_or_rp,commit_loop_or_cols,commit_loop_or_vals,commit_loop_or_bias,commit_loop_nextbase,commit_loop_round,commit_loop_active,commit_loop_tracebase,commit_loop_index,commit_loop_changed) round_finish(commit_loop_weights,commit_loop_work,commit_loop_trace,commit_loop_max_rounds,commit_loop_trace_stride,commit_loop_atoms,commit_loop_rules,commit_loop_and_rp,commit_loop_and_cols,commit_loop_and_vals,commit_loop_and_bias,commit_loop_or_rp,commit_loop_or_cols,commit_loop_or_vals,commit_loop_or_bias,commit_loop_nextbase,commit_loop_round,commit_loop_active,commit_loop_tracebase,commit_loop_changed)
+block commit_body(commit_body_weights:readbuf,commit_body_work:mutbuf,commit_body_trace:mutbuf,commit_body_max_rounds:usize,commit_body_trace_stride:usize,commit_body_atoms:usize,commit_body_rules:usize,commit_body_and_rp:usize,commit_body_and_cols:usize,commit_body_and_vals:usize,commit_body_and_bias:usize,commit_body_or_rp:usize,commit_body_or_cols:usize,commit_body_or_vals:usize,commit_body_or_bias:usize,commit_body_nextbase:usize,commit_body_round:usize,commit_body_active:usize,commit_body_tracebase:usize,commit_body_index:usize,commit_body_changed:usize)
+  commit_body_eight:usize = const() {"value":8}
+  commit_body_zero:usize = const() {"value":0}
+  commit_body_one:usize = const() {"value":1}
+  commit_body_two:usize = const() {"value":2}
+  commit_body_old_at:usize = int.mul.checked(commit_body_index,commit_body_eight)
+  commit_body_new_index:usize = int.add.checked(commit_body_nextbase,commit_body_index)
+  commit_body_new_at:usize = int.mul.checked(commit_body_new_index,commit_body_eight)
+  commit_body_old_raw:u64 = buffer.load.u64.le(commit_body_work,commit_body_old_at)
+  commit_body_old:i64 = int.cast(commit_body_old_raw) {"mode":"wrap"}
+  commit_body_new_raw:u64 = buffer.load.u64.le(commit_body_work,commit_body_new_at)
+  commit_body_new:i64 = int.cast(commit_body_new_raw) {"mode":"wrap"}
+  commit_body_different:bool = compare.ne(commit_body_old,commit_body_new)
+  commit_body_increment:usize = select(commit_body_different,commit_body_one,commit_body_zero)
+  commit_body_next_changed:usize = int.add.checked(commit_body_changed,commit_body_increment)
+  commit_body_next_index:usize = int.add.checked(commit_body_index,commit_body_one)
+  commit_body_save_state:bool = compare.gt(commit_body_trace_stride,commit_body_two)
+  commit_body_committed_raw:u64 = int.cast(commit_body_new) {"mode":"wrap"}
+  _ = buffer.store.u64.le(commit_body_work,commit_body_old_at,commit_body_committed_raw)
+  branch commit_body_save_state trace_state(commit_body_weights,commit_body_work,commit_body_trace,commit_body_max_rounds,commit_body_trace_stride,commit_body_atoms,commit_body_rules,commit_body_and_rp,commit_body_and_cols,commit_body_and_vals,commit_body_and_bias,commit_body_or_rp,commit_body_or_cols,commit_body_or_vals,commit_body_or_bias,commit_body_nextbase,commit_body_round,commit_body_active,commit_body_tracebase,commit_body_index,commit_body_next_index,commit_body_next_changed,commit_body_new) commit_loop(commit_body_weights,commit_body_work,commit_body_trace,commit_body_max_rounds,commit_body_trace_stride,commit_body_atoms,commit_body_rules,commit_body_and_rp,commit_body_and_cols,commit_body_and_vals,commit_body_and_bias,commit_body_or_rp,commit_body_or_cols,commit_body_or_vals,commit_body_or_bias,commit_body_nextbase,commit_body_round,commit_body_active,commit_body_tracebase,commit_body_next_index,commit_body_next_changed)
+block trace_state(trace_state_weights:readbuf,trace_state_work:mutbuf,trace_state_trace:mutbuf,trace_state_max_rounds:usize,trace_state_trace_stride:usize,trace_state_atoms:usize,trace_state_rules:usize,trace_state_and_rp:usize,trace_state_and_cols:usize,trace_state_and_vals:usize,trace_state_and_bias:usize,trace_state_or_rp:usize,trace_state_or_cols:usize,trace_state_or_vals:usize,trace_state_or_bias:usize,trace_state_nextbase:usize,trace_state_round:usize,trace_state_active:usize,trace_state_tracebase:usize,trace_state_index:usize,trace_state_next_index:usize,trace_state_next_changed:usize,trace_state_new:i64)
+  trace_state_two:usize = const() {"value":2}
+  trace_state_eight:usize = const() {"value":8}
+  trace_state_start:usize = int.add.checked(trace_state_tracebase,trace_state_two)
+  trace_state_at_index:usize = int.add.checked(trace_state_start,trace_state_index)
+  trace_state_at:usize = int.mul.checked(trace_state_at_index,trace_state_eight)
+  trace_state_saved_state_raw:u64 = int.cast(trace_state_new) {"mode":"wrap"}
+  _ = buffer.store.u64.le(trace_state_trace,trace_state_at,trace_state_saved_state_raw)
+  jump commit_loop(trace_state_weights,trace_state_work,trace_state_trace,trace_state_max_rounds,trace_state_trace_stride,trace_state_atoms,trace_state_rules,trace_state_and_rp,trace_state_and_cols,trace_state_and_vals,trace_state_and_bias,trace_state_or_rp,trace_state_or_cols,trace_state_or_vals,trace_state_or_bias,trace_state_nextbase,trace_state_round,trace_state_active,trace_state_tracebase,trace_state_next_index,trace_state_next_changed)
+block round_finish(round_finish_weights:readbuf,round_finish_work:mutbuf,round_finish_trace:mutbuf,round_finish_max_rounds:usize,round_finish_trace_stride:usize,round_finish_atoms:usize,round_finish_rules:usize,round_finish_and_rp:usize,round_finish_and_cols:usize,round_finish_and_vals:usize,round_finish_and_bias:usize,round_finish_or_rp:usize,round_finish_or_cols:usize,round_finish_or_vals:usize,round_finish_or_bias:usize,round_finish_nextbase:usize,round_finish_round:usize,round_finish_active:usize,round_finish_tracebase:usize,round_finish_changed:usize)
+  round_finish_zero:usize = const() {"value":0}
+  round_finish_one:usize = const() {"value":1}
+  round_finish_eight:usize = const() {"value":8}
+  round_finish_changed_at:usize = int.mul.checked(round_finish_tracebase,round_finish_eight)
+  round_finish_active_at:usize = int.add.checked(round_finish_changed_at,round_finish_eight)
+  round_finish_next_round:usize = int.add.checked(round_finish_round,round_finish_one)
+  round_finish_stable:bool = compare.eq(round_finish_changed,round_finish_zero)
+  round_finish_changed_count_raw:u64 = int.cast(round_finish_changed) {"mode":"wrap"}
+  _ = buffer.store.u64.le(round_finish_trace,round_finish_changed_at,round_finish_changed_count_raw)
+  round_finish_active_count_raw:u64 = int.cast(round_finish_active) {"mode":"wrap"}
+  _ = buffer.store.u64.le(round_finish_trace,round_finish_active_at,round_finish_active_count_raw)
+  round_finish_round_count_raw:u64 = int.cast(round_finish_next_round) {"mode":"wrap"}
+  _ = buffer.store.u64.le(round_finish_trace,round_finish_zero,round_finish_round_count_raw)
+  branch round_finish_stable done(round_finish_weights,round_finish_work,round_finish_trace) round_loop(round_finish_weights,round_finish_work,round_finish_trace,round_finish_max_rounds,round_finish_trace_stride,round_finish_atoms,round_finish_rules,round_finish_and_rp,round_finish_and_cols,round_finish_and_vals,round_finish_and_bias,round_finish_or_rp,round_finish_or_cols,round_finish_or_vals,round_finish_or_bias,round_finish_nextbase,round_finish_next_round)
+block done(done_weights:readbuf,done_work:mutbuf,done_trace:mutbuf)
+  done_ok:u32 = const() {"value":0}
+  ret(done_ok)
+block exhausted(exhausted_weights:readbuf,exhausted_work:mutbuf,exhausted_trace:mutbuf)
+  exhausted_budget_exhausted:u32 = const() {"value":1}
+  ret(exhausted_budget_exhausted)
+end

@@ -1,0 +1,11 @@
+{
+  "stage": "HIA native emission",
+  "outcome": "rejected before ELF execution",
+  "error": "E_HIA_BYTE_ABI: invalid or duplicate borrowed-byte export",
+  "cause": "requested 16 MiB extent exceeds the pinned borrowed-byte profile maximum 1 MiB",
+  "next_action": "reduce own export and buffer limit to the existing 1 MiB profile; do not change compiler",
+  "source_sha256": {
+    "core.py": "b29f0c36544d1a6f20f159ab333c299514661fe36e357e329f3928eccb1a7d33",
+    "backend.py": "c3f8e2cc3c6076e839da3e0a81f3a72fe1f8033a3be40dfa8760b67c6a3ae26b"
+  }
+}

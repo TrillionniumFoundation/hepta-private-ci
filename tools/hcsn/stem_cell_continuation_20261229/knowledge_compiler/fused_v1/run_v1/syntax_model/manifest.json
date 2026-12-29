@@ -1,0 +1,190 @@
+{
+  "schema": "hepta.hcsn.typed-horn-weights.q24.v1",
+  "atoms": [
+    [
+      "p",
+      "a"
+    ],
+    [
+      "p",
+      "b"
+    ],
+    [
+      "q",
+      "a"
+    ],
+    [
+      "q",
+      "b"
+    ],
+    [
+      "link",
+      "a",
+      "a"
+    ],
+    [
+      "link",
+      "a",
+      "b"
+    ],
+    [
+      "link",
+      "b",
+      "a"
+    ],
+    [
+      "link",
+      "b",
+      "b"
+    ],
+    [
+      "blocked",
+      "a"
+    ],
+    [
+      "blocked",
+      "b"
+    ],
+    [
+      "duplicate",
+      "a"
+    ],
+    [
+      "duplicate",
+      "b"
+    ],
+    [
+      "contradiction",
+      "a"
+    ],
+    [
+      "contradiction",
+      "b"
+    ],
+    [
+      "diagonal",
+      "a"
+    ],
+    [
+      "diagonal",
+      "b"
+    ],
+    [
+      "to_a",
+      "a"
+    ],
+    [
+      "to_a",
+      "b"
+    ],
+    [
+      "accepted",
+      "a"
+    ],
+    [
+      "accepted",
+      "b"
+    ],
+    [
+      "path",
+      "a",
+      "a"
+    ],
+    [
+      "path",
+      "a",
+      "b"
+    ],
+    [
+      "path",
+      "b",
+      "a"
+    ],
+    [
+      "path",
+      "b",
+      "b"
+    ],
+    [
+      "constant_alarm"
+    ]
+  ],
+  "sources": [
+    "input",
+    "input",
+    "input",
+    "input",
+    "input",
+    "input",
+    "input",
+    "input",
+    "input",
+    "input",
+    "derived",
+    "derived",
+    "derived",
+    "derived",
+    "derived",
+    "derived",
+    "derived",
+    "derived",
+    "derived",
+    "derived",
+    "derived",
+    "derived",
+    "derived",
+    "derived",
+    "derived"
+  ],
+  "domains": {
+    "T": [
+      "a",
+      "b"
+    ]
+  },
+  "program_digest": "631a8a69620dc146965ce400026a2b52d1ceb7ed2b31606c0d89008b30c3d97f",
+  "rule_names": [
+    "duplicate",
+    "contradiction",
+    "diagonal",
+    "constant_argument",
+    "zero_arity_head",
+    "negative_input",
+    "path_base",
+    "path_recursive"
+  ],
+  "ground_rules": [
+    "duplicate",
+    "duplicate",
+    "contradiction",
+    "contradiction",
+    "diagonal",
+    "diagonal",
+    "constant_argument",
+    "constant_argument",
+    "zero_arity_head",
+    "negative_input",
+    "negative_input",
+    "path_base",
+    "path_base",
+    "path_base",
+    "path_base",
+    "path_recursive",
+    "path_recursive",
+    "path_recursive",
+    "path_recursive",
+    "path_recursive",
+    "path_recursive",
+    "path_recursive",
+    "path_recursive"
+  ],
+  "weight_sha256": "d56e08ab3e737b1df92f0491da285f64ee4d6643287b40da28abfda0e55a7652",
+  "optimizer_steps": 0,
+  "backward_calls": 0,
+  "pretrained_model": false,
+  "conjunction_inputs": 25,
+  "conclusion_inputs": 48,
+  "parameter_count": 129,
+  "nonzero_edge_count": 81,
+  "model_id": "4f250bd7c90c1894f9b8d57ef0a862db83cf4498e92c373345d788a5d63b50ad"
+}
