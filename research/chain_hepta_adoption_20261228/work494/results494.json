@@ -1,0 +1,284 @@
+{
+  "actual_training_steps": 0,
+  "commit": "19887a661693df01cf77f1c837b45d49f044e58d",
+  "compared_flow_outputs": 5920,
+  "compared_gradient_entries": 40,
+  "compared_u": 296,
+  "compared_z": 2072,
+  "directions": 8,
+  "f64_count": 10912,
+  "gradient_policies": 2,
+  "heldout": {
+    "all_above_target": 31,
+    "contexts_by_failed_seeds_0_to_4": [
+      3,
+      3,
+      4,
+      2,
+      24
+    ],
+    "function_calls": 564,
+    "iterations": 543,
+    "max_raw": 1.065568239731259,
+    "max_refined": 0.004977999953535877,
+    "max_triggered": 7.775029518918358e-07,
+    "mean_all_gain": 0.017477132643940192,
+    "mean_triggered_gain": 0.02227174425422467,
+    "min_triggered_gain": 0.0001147329131100383,
+    "pair_count": 144,
+    "raw_arm_pass": 0,
+    "raw_fail_by_seed": [
+      31,
+      28,
+      28,
+      26
+    ],
+    "strict_gain": 113,
+    "triggered": 113,
+    "triggered_above_target": 0,
+    "unchanged": 31
+  },
+  "known": {
+    "all_above_target": 0,
+    "contexts_by_failed_seeds_0_to_4": [
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "function_calls": 16,
+    "iterations": 16,
+    "max_raw": 0.06281007392492835,
+    "max_refined": 2.149246736457375e-07,
+    "max_triggered": 2.149246736457375e-07,
+    "mean_all_gain": 0.0012610889337242998,
+    "mean_triggered_gain": 0.0012610889337242998,
+    "min_triggered_gain": 0.0005067037136627928,
+    "pair_count": 4,
+    "raw_arm_pass": 0,
+    "raw_fail_by_seed": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "strict_gain": 4,
+    "triggered": 4,
+    "triggered_above_target": 0,
+    "unchanged": 0
+  },
+  "metrics": {
+    "raw": {
+      "actual_output_max": 2.1094237467877974e-15,
+      "archived_internal": [
+        5.3290705182007514e-14,
+        2.3203661214665772e-14,
+        1.1102230246251565e-16,
+        0.0
+      ],
+      "matches_report": 6,
+      "metrics": {
+        "early": [
+          592,
+          4,
+          9.159339953157541e-16
+        ],
+        "exact_product": [
+          4,
+          0,
+          9.493349819118588e-18
+        ],
+        "fd": [
+          4,
+          0,
+          1.7727204426609688e-10
+        ],
+        "final": [
+          2368,
+          76,
+          2.1094237467877974e-15
+        ],
+        "gap": [
+          148,
+          8,
+          9.332812300755222e-16
+        ],
+        "grad": [
+          20,
+          0,
+          1.1102230246251565e-16
+        ],
+        "late": [
+          148,
+          0,
+          2.3217539002473586e-14
+        ],
+        "late_scaled": [
+          148,
+          0,
+          1.621441523628125e-14
+        ],
+        "product": [
+          4,
+          4,
+          0.0
+        ],
+        "recovered_gradient": [
+          20,
+          12,
+          5.551115123125783e-17
+        ],
+        "reference_prior": [
+          148,
+          148,
+          0.0
+        ],
+        "root": [
+          148,
+          21,
+          5.3179682879545e-14
+        ],
+        "root_scaled": [
+          148,
+          21,
+          3.568958570697885e-14
+        ],
+        "stop": [
+          148,
+          84,
+          1.1102230246251565e-16
+        ],
+        "value": [
+          148,
+          44,
+          8.881784197001252e-16
+        ],
+        "z": [
+          1036,
+          674,
+          6.661338147750939e-16
+        ],
+        "z_consistency": [
+          148,
+          53,
+          1.1102230246251565e-16
+        ]
+      },
+      "observations": 4144,
+      "reconstructed_minus_reported_late": 1.3877787807814457e-17,
+      "reconstructed_minus_reported_root": -1.1102230246251565e-16,
+      "zero_absolute_difference": 798
+    },
+    "refined": {
+      "actual_output_max": 2.1094237467877974e-15,
+      "archived_internal": [
+        5.3290705182007514e-14,
+        5.995204332975845e-15,
+        1.1102230246251565e-16,
+        0.0
+      ],
+      "matches_report": 6,
+      "metrics": {
+        "early": [
+          592,
+          68,
+          8.604228440844963e-16
+        ],
+        "exact_product": [
+          4,
+          0,
+          4.670091704999033e-18
+        ],
+        "fd": [
+          4,
+          0,
+          1.5756803414121317e-10
+        ],
+        "final": [
+          2368,
+          244,
+          2.1094237467877974e-15
+        ],
+        "gap": [
+          148,
+          7,
+          9.332812300755222e-16
+        ],
+        "grad": [
+          20,
+          2,
+          3.729655473350135e-17
+        ],
+        "late": [
+          148,
+          3,
+          6.161737786669619e-15
+        ],
+        "late_scaled": [
+          148,
+          3,
+          4.549100149703258e-15
+        ],
+        "product": [
+          4,
+          4,
+          0.0
+        ],
+        "recovered_gradient": [
+          20,
+          0,
+          8.326672684688674e-17
+        ],
+        "reference_prior": [
+          148,
+          148,
+          0.0
+        ],
+        "root": [
+          148,
+          15,
+          5.3179682879545e-14
+        ],
+        "root_scaled": [
+          148,
+          15,
+          3.568958570697885e-14
+        ],
+        "stop": [
+          148,
+          108,
+          1.1102230246251565e-16
+        ],
+        "value": [
+          148,
+          46,
+          6.661338147750939e-16
+        ],
+        "z": [
+          1036,
+          722,
+          1.2212453270876722e-15
+        ],
+        "z_consistency": [
+          148,
+          62,
+          1.1102230246251565e-16
+        ]
+      },
+      "observations": 4144,
+      "reconstructed_minus_reported_late": 1.6653345369377348e-16,
+      "reconstructed_minus_reported_root": -1.1102230246251565e-16,
+      "zero_absolute_difference": 1080
+    }
+  },
+  "policies": 296,
+  "prior_training_mean_increased": 4,
+  "projection": "22fb2d48dd6adf0f3a15ff351c4c552c6b6107785d422152ea906a0eb46c746f",
+  "recorded_arrays": 22,
+  "scientific_transport_outer_seconds": [
+    0.7062728839991905,
+    1.4893502880004235,
+    1.566974012999708
+  ]
+}
