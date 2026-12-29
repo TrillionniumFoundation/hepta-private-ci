@@ -1,0 +1,37 @@
+pub struct Reader<'a> { raw: &'a [u8], at: usize }
+impl<'a> Reader<'a> {
+    pub fn new(raw: &'a [u8]) -> Self { Self { raw, at: 0 } }
+    pub fn take(&mut self, count: usize) -> &'a [u8] {
+        let end=self.at.checked_add(count).expect("record extent");
+        let value=self.raw.get(self.at..end).expect("record bytes");
+        self.at=end; value
+    }
+    pub fn q(&mut self)->u64 {
+        u64::from_le_bytes(self.take(8).try_into().expect("word"))
+    }
+    pub fn count(&mut self)->usize {usize::try_from(self.q()).expect("usize64")}
+    pub fn end(&self) {assert_eq!(self.at,self.raw.len(),"record trailing bytes");}
+}
+pub fn records(raw:&[u8])->Vec<&[u8]> {
+    let mut r=Reader::new(raw);let count=r.count();
+    assert!(count<=raw.len()/8);
+    let mut result=Vec::with_capacity(count);
+    for _ in 0..count {let length=r.count();result.push(r.take(length));}
+    r.end();result
+}
+pub fn write_records(records:&[Vec<u8>])->Vec<u8> {
+    let mut result=u64::try_from(records.len()).expect("count").to_le_bytes().to_vec();
+    for raw in records {
+        result.extend_from_slice(&u64::try_from(raw.len()).expect("length").to_le_bytes());
+        result.extend_from_slice(raw);
+    }
+    result
+}
+pub fn disposition(value:u64)->crate::planner::PlanningEvaluationDispositionV1 {
+    use crate::planner::PlanningEvaluationDispositionV1 as D;
+    match value {
+        0=>D::InfeasibleExplicitAbstain,1=>D::UniqueParetoRecommendation,
+        2=>D::ParetoSetRequiresSlowPath,3=>D::ScalarizedRecommendation,
+        4=>D::ScalarizationTieRequiresSlowPath,_=>panic!("disposition"),
+    }
+}

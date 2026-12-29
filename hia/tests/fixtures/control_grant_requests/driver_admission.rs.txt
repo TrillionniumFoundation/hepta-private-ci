@@ -1,0 +1,8 @@
+
+// Appended only in the isolated actual-caller test copy, after every original
+// byte of the production grant adapter. No host Result or fallback is added.
+pub mod raw_reply_probe {
+    pub fn admitted(source: &[u8], output: &[u8]) -> bool {
+        super::admission::decode(source, output).is_ok()
+    }
+}
