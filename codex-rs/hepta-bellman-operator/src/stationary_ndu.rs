@@ -228,6 +228,13 @@ mod enclosure;
 pub use enclosure::StationaryNduEnclosureV1;
 pub use enclosure::enclose_stationary_moment_ndu_controlled_v1;
 
+#[path = "stationary_ndu_policy_interval.rs"]
+mod policy_interval;
+pub use policy_interval::StationaryPolicyIntervalEstimateV1;
+pub use policy_interval::StationaryPolicyIntervalOptionsV1;
+pub use policy_interval::StationaryPolicyIntervalStatusV1;
+pub use policy_interval::improve_stationary_policy_interval_controlled_v1;
+
 #[cfg(test)]
 #[path = "stationary_ndu_tests.rs"]
 mod tests;

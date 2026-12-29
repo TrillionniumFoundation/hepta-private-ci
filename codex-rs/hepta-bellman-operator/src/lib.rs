@@ -42,6 +42,10 @@ pub use loaded::encode_tabular_payload_v1;
 mod learned_strict;
 mod reference;
 mod stationary_ndu;
+pub use stationary_ndu::StationaryPolicyIntervalEstimateV1;
+pub use stationary_ndu::StationaryPolicyIntervalOptionsV1;
+pub use stationary_ndu::StationaryPolicyIntervalStatusV1;
+pub use stationary_ndu::improve_stationary_policy_interval_controlled_v1;
 mod work_control;
 mod world_model;
 
