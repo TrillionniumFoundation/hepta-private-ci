@@ -1,0 +1,52 @@
+hia-asm.v1 hepta.hia.program.v9 hcsn_q24_semantic_signals
+fn q24_signals(raw:readbuf,codes:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(raw:readbuf,codes:mutbuf)
+  first:usize = const() {"value":0}
+  jump encode(raw,codes,first,first)
+block encode(src:readbuf,dst:mutbuf,i:usize,j:usize)
+  step:usize = const() {"value":8}
+  upper:i64 = const() {"value":2}
+  lower:i64 = const() {"value":-2}
+  half:i64 = const() {"value":8388608}
+  q:u64 = const() {"value":16777216}
+  complement:u64 = const() {"value":14529495}
+  zero:u64 = const() {"value":0}
+  neutral:i64 = const() {"value":0}
+  word:u64 = buffer.load.u64.le(src,i)
+  value:i64 = int.cast(word) {"mode":"wrap"}
+  high:bool = compare.ge(value,upper)
+  low:bool = compare.le(value,lower)
+  full:bool = bool.or(high,low)
+  absent:bool = compare.eq(value,neutral)
+  positive:i64 = select(high,upper,value)
+  clipped:i64 = select(low,lower,positive)
+  score:i64 = int.mul.checked(clipped,half)
+  scoreword:u64 = int.cast(score) {"mode":"wrap"}
+  mask:u64 = select(absent,zero,q)
+  inverse:u64 = select(absent,q,zero)
+  tail:u64 = select(full,zero,complement)
+  orthogonal:u64 = select(absent,q,tail)
+  p1:usize = int.add.checked(j,step)
+  p2:usize = int.add.checked(p1,step)
+  p3:usize = int.add.checked(p2,step)
+  p4:usize = int.add.checked(p3,step)
+  p5:usize = int.add.checked(p4,step)
+  p6:usize = int.add.checked(p5,step)
+  p7:usize = int.add.checked(p6,step)
+  nj:usize = int.add.checked(p7,step)
+  ni:usize = int.add.checked(i,step)
+  _ = buffer.store.u64.le(dst,j,scoreword)
+  _ = buffer.store.u64.le(dst,p1,mask)
+  _ = buffer.store.u64.le(dst,p2,zero)
+  _ = buffer.store.u64.le(dst,p3,q)
+  _ = buffer.store.u64.le(dst,p4,orthogonal)
+  _ = buffer.store.u64.le(dst,p5,inverse)
+  _ = buffer.store.u64.le(dst,p6,q)
+  _ = buffer.store.u64.le(dst,p7,zero)
+  size:usize = buffer.len(src)
+  done:bool = compare.eq(ni,size)
+  branch done finish() encode(src,dst,ni,nj)
+block finish()
+  ok:u32 = const() {"value":0}
+  ret(ok)
+end

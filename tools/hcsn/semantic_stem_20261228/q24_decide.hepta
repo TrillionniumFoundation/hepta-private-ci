@@ -1,0 +1,32 @@
+hia-asm.v1 hepta.hia.program.v9 hcsn_q24_decide
+fn q24_decide(a:i64,b:i64,c:i64,d:i64) -> (u32) effects(trap) entry(entry)
+block entry(a:i64,b:i64,c:i64,d:i64)
+  floor:i64 = const() {"value":2399142}
+  gap:i64 = const() {"value":536871}
+  reject:u32 = const() {"value":0}
+  id1:u32 = const() {"value":1}
+  id2:u32 = const() {"value":2}
+  id3:u32 = const() {"value":3}
+  id4:u32 = const() {"value":4}
+  left:bool = compare.ge(a,b)
+  right:bool = compare.ge(c,d)
+  first:i64 = select(left,a,b)
+  second:i64 = select(left,b,a)
+  third:i64 = select(right,c,d)
+  fourth:i64 = select(right,d,c)
+  leftid:u32 = select(left,id1,id2)
+  rightid:u32 = select(right,id3,id4)
+  wins:bool = compare.ge(first,third)
+  top:i64 = select(wins,first,third)
+  runner:i64 = select(wins,third,first)
+  other:i64 = select(wins,second,fourth)
+  higher:bool = compare.ge(other,runner)
+  next:i64 = select(higher,other,runner)
+  chosen:u32 = select(wins,leftid,rightid)
+  margin:i64 = int.sub.checked(top,next)
+  strong:bool = compare.ge(top,floor)
+  clear:bool = compare.ge(margin,gap)
+  ok:bool = bool.and(strong,clear)
+  result:u32 = select(ok,chosen,reject)
+  ret(result)
+end

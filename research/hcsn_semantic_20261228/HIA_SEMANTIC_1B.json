@@ -1,0 +1,117 @@
+{
+  "scope": "Label-free arithmetic and decision parity. No task accuracy claim.",
+  "selection": "First distinct final-prefix patterns in request order, including the observed empty pattern. No score or category selection.",
+  "model": "1B",
+  "manifest": "e80302402571870144f07a384b2a02f950200b323f6460ea71a036df788505f9",
+  "field_readout": "7809b539af08c93f70a68fa6d0e8573ce73b707800ed9ed3ab0dbbf377c6aac0",
+  "sources": {
+    "check_hia_semantic.py": "925c51e4793ab0f35a4415bf04241650391c547042d1d0ca3d0379322b02b440",
+    "fields.py": "7d45993c82c69b17959699804c3f767769e755b16cd9790d960c74f5ba4140bc",
+    "predict.py": "cb06a09cdbe8fba2a8ee760d29f234a00e2e85ccff9caff7b27ea5c69a615b27",
+    "native_fields.py": "c4f1e4e99028a31ca71bc1f22141875a829d6f16ad862b85a336b691027293cf",
+    "native_dense.py": "b3a1f43888d3110be1bb81a72c15e894c35b2af0e2e1ace1d5645aeb6a8fd098",
+    "native_renewal.py": "adc651ae12a42e3560e60deda97270321391617c059359bfaa62fb4cc704a69a",
+    "runtime.py": "98b91862d51003aadb4286854df2a5652449584b0dca234d864d0d38545cd66d"
+  },
+  "builds": {
+    "q27_layers": {
+      "profile": "hepta.hia.program.direct-linux-x86_64-borrowed-bytes.v1",
+      "target": "x86_64-unknown-linux-gnu",
+      "core_sha256": "42fcba9338d09f738248ea9fc08d7a23bfe7bfc89cede5c0ff1d9c2600a20527",
+      "artifact_sha256": "2382635477970924fc054a9ae2257b22ba9b97d4844b91ea549b2801752a7592",
+      "artifact_bytes": 18040,
+      "machine_text_bytes": 6333,
+      "object_sha256": "4b42d53a7e3bb0e8ddc1ae629808d93f60002573045d47b912a7ddc5e25889f9",
+      "implementation_sha256": "d9893c53210a4530a9610828b8793ce8aa29638a6f9d29c4e0ff4fd2c07e8437",
+      "exports": [
+        "isqrt54",
+        "q27_residual",
+        "q27_rms",
+        "q29_mix"
+      ],
+      "source_sha256": "1eac11a39a849c491d94520b3ab616dc22fe227d10d6d8de1fac56d8715be023"
+    },
+    "q29_fields": {
+      "profile": "hepta.hia.program.direct-linux-x86_64-borrowed-bytes.v1",
+      "target": "x86_64-unknown-linux-gnu",
+      "core_sha256": "99395ec899b2c623cb2d74ebc643b559f86b918b7fc1178e617e7602838a2f59",
+      "artifact_sha256": "80c3ffc2fc2b72d50f33457ea92064ca072adc491ee7a25c3ba107481b487779",
+      "artifact_bytes": 22208,
+      "machine_text_bytes": 9480,
+      "object_sha256": "9616dea0de470eb219642a5850363788cf1116df2f66e02a2a54522bb954c4ad",
+      "implementation_sha256": "d9893c53210a4530a9610828b8793ce8aa29638a6f9d29c4e0ff4fd2c07e8437",
+      "exports": [
+        "expneg29",
+        "mul29",
+        "phi29",
+        "q29_channels",
+        "sigmoid29"
+      ],
+      "source_sha256": "546b62c7f92e289eb54d979a7a883e644270d1f166beecf63849f3f1b8b14dca"
+    },
+    "q24_renewal": {
+      "profile": "hepta.hia.program.direct-linux-x86_64-borrowed-bytes.v1",
+      "target": "x86_64-unknown-linux-gnu",
+      "core_sha256": "8d64f3e7a8e8be98abfd71e79a20fe9fd66507a5ff01246b1c22eed96f03d099",
+      "artifact_sha256": "8faf81042255fbeee1230eb5a5c08f4372284891639accece8c3f9d9b9464363",
+      "artifact_bytes": 13720,
+      "machine_text_bytes": 2735,
+      "object_sha256": "b7b8464814b64a48618d6201b8177ba67196a81a9af17075ae164a0539528813",
+      "implementation_sha256": "d9893c53210a4530a9610828b8793ce8aa29638a6f9d29c4e0ff4fd2c07e8437",
+      "exports": [
+        "q24_renewal"
+      ],
+      "source_sha256": "3c31f98105b538d1b6f680d5f2fb0926b4abca0cb984250a503898bf736ff63f"
+    },
+    "q24_gemv": {
+      "profile": "hepta.hia.program.direct-linux-x86_64-borrowed-bytes.v1",
+      "target": "x86_64-unknown-linux-gnu",
+      "core_sha256": "0698536302de4ae4945418952452891b0527ef1d13e1d54c3467c2ee1d327411",
+      "artifact_sha256": "fbebdadef63f3f360fe6aac18d277030479383e3cf8192e86414e0fa57402433",
+      "artifact_bytes": 13712,
+      "machine_text_bytes": 2970,
+      "object_sha256": "5c927cce0e18a858c7d738f82e30d7378a2eca38f979d99e8416b45df1c97866",
+      "implementation_sha256": "d9893c53210a4530a9610828b8793ce8aa29638a6f9d29c4e0ff4fd2c07e8437",
+      "exports": [
+        "q24_gemv"
+      ],
+      "source_sha256": "8ba9af8001591d6a7bde9411e2f6b07f49ebfe9144e086c1bf9edd1faf036f69"
+    },
+    "q24_decide": {
+      "profile": "hepta.hia.program.direct-linux-x86_64.v1",
+      "target": "x86_64-unknown-linux-gnu",
+      "core_sha256": "cef768ddf0b52c9ed8558f319d4c3c2ba35ed78ce874bade6ae964977bd8446b",
+      "artifact_sha256": "5b06ed5abb53c0daabb4f271653dc0d5bc2bd468ee0bde98ea949dae74f87de2",
+      "artifact_bytes": 13720,
+      "machine_text_bytes": 1201,
+      "object_sha256": "d766861a7c86f1a3f0424e9ce3aefb709a81ac5fe39d2a5908b7262b88b2cb53",
+      "implementation_sha256": "d9893c53210a4530a9610828b8793ce8aa29638a6f9d29c4e0ff4fd2c07e8437",
+      "exports": [
+        "q24_decide"
+      ],
+      "source_sha256": "200382963bef886dbe076a1b21c0957a785f262abda4a567738400682f11526b"
+    }
+  },
+  "controls": {
+    "integer_boundary_rows": 28,
+    "invalid_rejected": 3
+  },
+  "requests": 5500,
+  "prefixes": 61,
+  "all_patterns": 781,
+  "final_patterns": 568,
+  "threshold_only_matches": 781,
+  "full_patterns": 4,
+  "empty_patterns": 1,
+  "nonempty_patterns": 3,
+  "full_matches": 4,
+  "reference_accepted": 2,
+  "hia_accepted": 2,
+  "max_score_error": 7.470953278243542e-07,
+  "projection_rows": 16,
+  "dense_positions": 16,
+  "integer_affine_rows": 6267344,
+  "weight_products": 15940853760,
+  "state_pairs": 1556480,
+  "verified_forward_seconds": 216.02276470800007
+}
