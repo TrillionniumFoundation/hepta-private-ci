@@ -1421,6 +1421,16 @@ fn digest_snapshot(snapshot: &GlobalStateSnapshotV1) -> Digest32 {
     Digest32::of_bytes(&bytes)
 }
 
+#[cfg(feature = "hia-native")]
+#[path = "candidate_digest_native.rs"]
+mod candidate_digest_native;
+
+#[cfg(feature = "hia-native")]
+fn digest_candidates(candidates: &[PlanCandidateV1]) -> Digest32 {
+    candidate_digest_native::digest_candidates(candidates)
+}
+
+#[cfg(not(feature = "hia-native"))]
 fn digest_candidates(candidates: &[PlanCandidateV1]) -> Digest32 {
     let mut normalized = candidates.to_vec();
     normalized.sort_by(|left, right| left.candidate_id.cmp(&right.candidate_id));
