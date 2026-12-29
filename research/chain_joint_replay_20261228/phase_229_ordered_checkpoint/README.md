@@ -1,0 +1,7 @@
+# Ordinary checkpoint turn after the ordered-output change
+
+Verify SHA256SUMS before and after extracting replay.zip and run `python3 -IBO verify.py` inside. The verifier recomputes the two phase 222 sessions and the additional 229 session, with one different executable compared to the second session. Inputs include raw caller records, returned data, launch receipts, a build manifest and publication identities. See phases 211, 222, 226 and 228 for the prerequisite work directories, calibration and build commands.
+
+The additional run used the population CLI from a0d91e46 with preserve_order on. The remaining four host executables came from 0ac9099a. The Chain receiver was 00c9be7e. Across 66 markers, only the population binary digest and remaining window time changed. The eight population response hashes and three journal prefixes remained unchanged. All 14 Chain output pairs matched, including their raw bytes. This run also used a new session tag. Next, resume and finish bindings were independently recomputed. The post-restart revocation checks for both generations remained in force. The caller and outer launcher recorded success. The relay itself does not certify the caller exit.
+
+This is a mixed development build with controlled local inputs. It does not demonstrate independent adoption, a fresh production task, model quality or authorization of a rollout.
