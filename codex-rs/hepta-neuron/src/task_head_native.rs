@@ -35,6 +35,7 @@ pub use pullback::TaskHeadStepV1;
 pub use pullback::TaskHeadTrainableV1;
 pub use pullback::TaskHeadUpdateErrorV1;
 pub use pullback::TaskHeadUpdateProgressV1;
+pub use pullback::feature_layout;
 pub use pullback::task_head_pullback_feature_digest_v1;
 
 const MAX_MANIFEST_BYTES: usize = 64 * 1024;

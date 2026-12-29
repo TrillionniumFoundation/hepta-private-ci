@@ -2,6 +2,11 @@
 //! private work account. The numeric seed remains a caller claim; there is no
 //! invented terminal-assessor/law VJP, Encoder execution, or adoption authority.
 
+#[path = "riccati_feature_layout_pullback.rs"]
+mod feature_layout;
+pub use feature_layout::RiccatiFeatureLayoutPullbackErrorV1;
+pub use feature_layout::RiccatiFeatureLayoutPullbackProgressV1;
+
 use super::EpisodeRiccatiGraphV1;
 use crate::episode_work::EpisodeWorkAccountV1;
 use crate::episode_work::EpisodeWorkFailureV1;
@@ -41,6 +46,9 @@ pub struct RiccatiTaskHeadPullbackProgressV1 {
     completed: bool,
     graph_digest: Option<Digest32>,
     numeric: TaskHeadPullbackProgressV1,
+    account: Option<EpisodeWorkAccountV1>,
+    counter_identity: Option<u64>,
+    layout_started: bool,
     charged_work_units: u64,
     first_error: Option<RiccatiTaskHeadPullbackErrorV1>,
 }
@@ -150,6 +158,8 @@ impl EpisodeRiccatiGraphV1 {
         output.charged_work_units = self.counter.spent() - initial;
         match result {
             Ok(()) => {
+                output.account = Some(self.counter.account().clone());
+                output.counter_identity = Some(self.counter.identity());
                 output.completed = true;
                 Ok(())
             }

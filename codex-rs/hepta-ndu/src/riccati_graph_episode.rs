@@ -5,6 +5,8 @@ use codex_hepta_bellman_operator::JointWorldModelV1;
 
 #[path = "riccati_task_head_pullback.rs"]
 mod task_head_pullback;
+pub use task_head_pullback::RiccatiFeatureLayoutPullbackErrorV1;
+pub use task_head_pullback::RiccatiFeatureLayoutPullbackProgressV1;
 pub use task_head_pullback::RiccatiTaskHeadPullbackErrorV1;
 pub use task_head_pullback::RiccatiTaskHeadPullbackProgressV1;
 

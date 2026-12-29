@@ -220,6 +220,11 @@ pub(crate) struct EpisodeCounter {
 }
 
 impl EpisodeCounter {
+    // Trusted handoffs pair this identity with the private account Arc.
+    pub(crate) fn identity(&self) -> u64 {
+        self.identity
+    }
+
     pub(crate) fn spent(&self) -> u64 {
         self.spent
     }

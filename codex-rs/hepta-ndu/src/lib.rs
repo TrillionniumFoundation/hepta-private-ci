@@ -13,6 +13,7 @@ mod coefficient_profile;
 mod cohort_event_source_v2;
 mod compact_qp;
 mod conditional_moments;
+mod controlled_action_capture;
 mod covariance;
 mod covariance_profile;
 mod episode_work;
@@ -90,6 +91,24 @@ pub use compact_qp::CompactQpStageV1;
 pub use compact_qp::CompactQpSubsetDispositionV1;
 pub use compact_qp::CompactQpSubsetRecordV1;
 pub use compact_qp::EpisodeCompactQpV1;
+
+pub use controlled_action_capture::CONTROLLED_CAPTURE_MAX_OUTPUT_BYTES_V1;
+pub use controlled_action_capture::ControlledActionCaptureOwnerV1;
+pub use controlled_action_capture::ControlledCaptureAckV1;
+pub use controlled_action_capture::ControlledCaptureClockV1;
+pub use controlled_action_capture::ControlledCaptureContractV1;
+pub use controlled_action_capture::ControlledCaptureErrorV1;
+pub use controlled_action_capture::ControlledCaptureOutputV1;
+pub use controlled_action_capture::ControlledCapturePaymentV1;
+pub use controlled_action_capture::ControlledCapturePortErrorV1;
+pub use controlled_action_capture::ControlledCapturePortV1;
+pub use controlled_action_capture::ControlledCaptureProducedV1;
+pub use controlled_action_capture::ControlledCaptureProgressV1;
+pub use controlled_action_capture::ControlledCaptureWorkV1;
+pub use controlled_action_capture::ControlledImageActionV1;
+pub use controlled_action_capture::ControlledImageContextV1;
+pub use controlled_action_capture::controlled_capture_disclosure_digest_v1;
+pub use controlled_action_capture::controlled_capture_numeric_profile_digest_v1;
 
 pub use episode_work::EpisodePredictionAccountingV2;
 pub use episode_work::EpisodeWorkAccountV1;
@@ -425,6 +444,8 @@ pub use riccati_graph::ContinuousAffineSeedV1;
 pub use riccati_graph::ContinuousAffineVjpErrorV1;
 pub use riccati_graph::ContinuousAffineVjpProgressV1;
 
+pub use riccati_graph::RiccatiFeatureLayoutPullbackErrorV1;
+pub use riccati_graph::RiccatiFeatureLayoutPullbackProgressV1;
 pub use riccati_graph::RiccatiTaskHeadPullbackErrorV1;
 pub use riccati_graph::RiccatiTaskHeadPullbackProgressV1;
 

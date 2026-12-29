@@ -11,6 +11,9 @@ use codex_hepta_types::Digest32;
 use std::error::Error;
 use std::fmt;
 
+#[path = "task_feature_layout_pullback.rs"]
+pub mod feature_layout;
+
 #[path = "task_head_pullback_interval.rs"]
 mod interval;
 #[path = "task_head_pullback_nonlinear.rs"]

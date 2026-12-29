@@ -312,6 +312,7 @@ pub use task_head_native::TaskHeadTrainableV1;
 pub use task_head_native::TaskHeadUpdateErrorV1;
 pub use task_head_native::TaskHeadUpdateProgressV1;
 pub use task_head_native::TaskPredictionV1;
+pub use task_head_native::feature_layout;
 pub use task_head_native::task_head_pullback_feature_digest_v1;
 pub use weight_edit::AffineEditConstraintV1;
 pub use weight_edit::AffineEditGoalV1;

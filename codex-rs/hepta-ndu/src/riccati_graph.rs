@@ -41,6 +41,8 @@ pub use episode::ContinuousAffineVjpProgressV1;
 pub use episode::EpisodeCountedPortfolioTableV1;
 pub use episode::EpisodeRiccatiGraphV1;
 pub use episode::RiccatiCotangentQ32V1;
+pub use episode::RiccatiFeatureLayoutPullbackErrorV1;
+pub use episode::RiccatiFeatureLayoutPullbackProgressV1;
 pub use episode::RiccatiGraphCreditErrorV1;
 pub use episode::RiccatiGraphCreditProgressV1;
 pub use episode::RiccatiNodeCotangentV1;
