@@ -1,0 +1,5603 @@
+{
+  "schema": "hepta.circuit-conditional-theorems.fraction-check.v1",
+  "python": "3.12.16",
+  "source_sha256": "2e5c3a9b0adb07cad46592c5c6c48a31a5ad8c57f7ad8131179c222ae9fcf0cc",
+  "exact_arithmetic": true,
+  "production_contract_claimed": false,
+  "finite_checks_are_not_global_lipschitz_proof": true,
+  "parameters": {
+    "A": [
+      [
+        "0",
+        "3/5"
+      ],
+      [
+        "1/5",
+        "0"
+      ]
+    ],
+    "v": [
+      "3",
+      "2"
+    ],
+    "q": "2/5",
+    "b": [
+      "1/7",
+      "-1/11"
+    ],
+    "delta": [
+      "1/100",
+      "-1/200"
+    ],
+    "d": [
+      "1/100",
+      "1/200"
+    ],
+    "domain": [
+      [
+        -4,
+        4
+      ],
+      [
+        -4,
+        4
+      ]
+    ],
+    "Av": [
+      "6/5",
+      "3/5"
+    ],
+    "perturbed_domain_absolute_image_bounds": [
+      "1787/700",
+      "1971/2200"
+    ]
+  },
+  "fixed_points": {
+    "F": [
+      "85/847",
+      "-60/847"
+    ],
+    "G": [
+      "7339/67760",
+      "-5031/67760"
+    ],
+    "I_minus_A_inverse": [
+      [
+        "25/22",
+        "15/22"
+      ],
+      [
+        "5/22",
+        "25/22"
+      ]
+    ],
+    "absolute_difference": [
+      "7/880",
+      "3/880"
+    ],
+    "component_bound": [
+      "13/880",
+      "7/880"
+    ],
+    "weighted_difference": "7/2640",
+    "beta": "1/300",
+    "weighted_bound": "1/180",
+    "all_exact_checks_passed": true
+  },
+  "asynchronous_unperturbed": {
+    "slots": 125,
+    "states_checked": 126,
+    "delay": 2,
+    "fairness_window": 3,
+    "initial_history": {
+      "-2": [
+        "-4",
+        "3"
+      ],
+      "-1": [
+        "-4",
+        "3"
+      ],
+      "0": [
+        "-4",
+        "3"
+      ]
+    },
+    "E0": "2601/1694",
+    "radius": "0",
+    "all_bounds_passed": true,
+    "rows": [
+      {
+        "state_index": 0,
+        "state": [
+          "-4",
+          "3"
+        ],
+        "coordinate_errors": [
+          "3473/847",
+          "2601/847"
+        ],
+        "weighted_error": "2601/1694",
+        "bound": "2601/1694",
+        "passed": true
+      },
+      {
+        "state_index": 1,
+        "state": [
+          "68/35",
+          "3"
+        ],
+        "coordinate_errors": [
+          "7803/4235",
+          "2601/847"
+        ],
+        "weighted_error": "2601/1694",
+        "bound": "2601/1694",
+        "passed": true,
+        "origin_slot": 0,
+        "updated_block": 0,
+        "read_state_indices": [
+          0,
+          -2
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 2,
+        "state": [
+          "68/35",
+          "-49/55"
+        ],
+        "coordinate_errors": [
+          "7803/4235",
+          "3473/4235"
+        ],
+        "weighted_error": "2601/4235",
+        "bound": "2601/1694",
+        "passed": true,
+        "origin_slot": 1,
+        "updated_block": 1,
+        "read_state_indices": [
+          0,
+          1
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 3,
+        "state": [
+          "68/35",
+          "-49/55"
+        ],
+        "coordinate_errors": [
+          "7803/4235",
+          "3473/4235"
+        ],
+        "weighted_error": "2601/4235",
+        "bound": "2601/1694",
+        "passed": true,
+        "origin_slot": 2,
+        "updated_block": 0,
+        "read_state_indices": [
+          0,
+          1
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 4,
+        "state": [
+          "68/35",
+          "-49/55"
+        ],
+        "coordinate_errors": [
+          "7803/4235",
+          "3473/4235"
+        ],
+        "weighted_error": "2601/4235",
+        "bound": "2601/1694",
+        "passed": true,
+        "origin_slot": 3,
+        "updated_block": 0,
+        "read_state_indices": [
+          3,
+          1
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 5,
+        "state": [
+          "68/35",
+          "573/1925"
+        ],
+        "coordinate_errors": [
+          "7803/4235",
+          "7803/21175"
+        ],
+        "weighted_error": "2601/4235",
+        "bound": "2601/4235",
+        "passed": true,
+        "origin_slot": 4,
+        "updated_block": 1,
+        "read_state_indices": [
+          3,
+          4
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 6,
+        "state": [
+          "-754/1925",
+          "573/1925"
+        ],
+        "coordinate_errors": [
+          "10419/21175",
+          "7803/21175"
+        ],
+        "weighted_error": "7803/42350",
+        "bound": "2601/4235",
+        "passed": true,
+        "origin_slot": 5,
+        "updated_block": 0,
+        "read_state_indices": [
+          3,
+          4
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 7,
+        "state": [
+          "-754/1925",
+          "573/1925"
+        ],
+        "coordinate_errors": [
+          "10419/21175",
+          "7803/21175"
+        ],
+        "weighted_error": "7803/42350",
+        "bound": "2601/4235",
+        "passed": true,
+        "origin_slot": 6,
+        "updated_block": 0,
+        "read_state_indices": [
+          6,
+          4
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 8,
+        "state": [
+          "-754/1925",
+          "-1629/9625"
+        ],
+        "coordinate_errors": [
+          "10419/21175",
+          "10419/105875"
+        ],
+        "weighted_error": "3473/21175",
+        "bound": "2601/4235",
+        "passed": true,
+        "origin_slot": 7,
+        "updated_block": 1,
+        "read_state_indices": [
+          6,
+          7
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 9,
+        "state": [
+          "442/1375",
+          "-1629/9625"
+        ],
+        "coordinate_errors": [
+          "23409/105875",
+          "10419/105875"
+        ],
+        "weighted_error": "7803/105875",
+        "bound": "2601/4235",
+        "passed": true,
+        "origin_slot": 8,
+        "updated_block": 0,
+        "read_state_indices": [
+          6,
+          7
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 10,
+        "state": [
+          "442/1375",
+          "-1629/9625"
+        ],
+        "coordinate_errors": [
+          "23409/105875",
+          "10419/105875"
+        ],
+        "weighted_error": "7803/105875",
+        "bound": "5202/21175",
+        "passed": true,
+        "origin_slot": 9,
+        "updated_block": 0,
+        "read_state_indices": [
+          9,
+          7
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 11,
+        "state": [
+          "442/1375",
+          "-183/6875"
+        ],
+        "coordinate_errors": [
+          "23409/105875",
+          "23409/529375"
+        ],
+        "weighted_error": "7803/105875",
+        "bound": "5202/21175",
+        "passed": true,
+        "origin_slot": 10,
+        "updated_block": 1,
+        "read_state_indices": [
+          9,
+          10
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 12,
+        "state": [
+          "284/6875",
+          "-183/6875"
+        ],
+        "coordinate_errors": [
+          "31257/529375",
+          "23409/529375"
+        ],
+        "weighted_error": "23409/1058750",
+        "bound": "5202/21175",
+        "passed": true,
+        "origin_slot": 11,
+        "updated_block": 0,
+        "read_state_indices": [
+          9,
+          10
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 13,
+        "state": [
+          "284/6875",
+          "-183/6875"
+        ],
+        "coordinate_errors": [
+          "31257/529375",
+          "23409/529375"
+        ],
+        "weighted_error": "23409/1058750",
+        "bound": "5202/21175",
+        "passed": true,
+        "origin_slot": 12,
+        "updated_block": 0,
+        "read_state_indices": [
+          12,
+          10
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 14,
+        "state": [
+          "284/6875",
+          "-2841/34375"
+        ],
+        "coordinate_errors": [
+          "31257/529375",
+          "31257/2646875"
+        ],
+        "weighted_error": "10419/529375",
+        "bound": "5202/21175",
+        "passed": true,
+        "origin_slot": 13,
+        "updated_block": 1,
+        "read_state_indices": [
+          12,
+          13
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 15,
+        "state": [
+          "30532/240625",
+          "-2841/34375"
+        ],
+        "coordinate_errors": [
+          "70227/2646875",
+          "31257/2646875"
+        ],
+        "weighted_error": "23409/2646875",
+        "bound": "10404/105875",
+        "passed": true,
+        "origin_slot": 14,
+        "updated_block": 0,
+        "read_state_indices": [
+          12,
+          13
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 16,
+        "state": [
+          "30532/240625",
+          "-2841/34375"
+        ],
+        "coordinate_errors": [
+          "70227/2646875",
+          "31257/2646875"
+        ],
+        "weighted_error": "23409/2646875",
+        "bound": "10404/105875",
+        "passed": true,
+        "origin_slot": 15,
+        "updated_block": 0,
+        "read_state_indices": [
+          15,
+          13
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 17,
+        "state": [
+          "30532/240625",
+          "-78843/1203125"
+        ],
+        "coordinate_errors": [
+          "70227/2646875",
+          "70227/13234375"
+        ],
+        "weighted_error": "23409/2646875",
+        "bound": "10404/105875",
+        "passed": true,
+        "origin_slot": 16,
+        "updated_block": 1,
+        "read_state_indices": [
+          15,
+          16
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 18,
+        "state": [
+          "112214/1203125",
+          "-78843/1203125"
+        ],
+        "coordinate_errors": [
+          "93771/13234375",
+          "70227/13234375"
+        ],
+        "weighted_error": "70227/26468750",
+        "bound": "10404/105875",
+        "passed": true,
+        "origin_slot": 17,
+        "updated_block": 0,
+        "read_state_indices": [
+          15,
+          16
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 19,
+        "state": [
+          "112214/1203125",
+          "-78843/1203125"
+        ],
+        "coordinate_errors": [
+          "93771/13234375",
+          "70227/13234375"
+        ],
+        "weighted_error": "70227/26468750",
+        "bound": "10404/105875",
+        "passed": true,
+        "origin_slot": 18,
+        "updated_block": 0,
+        "read_state_indices": [
+          18,
+          16
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 20,
+        "state": [
+          "112214/1203125",
+          "-434661/6015625"
+        ],
+        "coordinate_errors": [
+          "93771/13234375",
+          "93771/66171875"
+        ],
+        "weighted_error": "31257/13234375",
+        "bound": "20808/529375",
+        "passed": true,
+        "origin_slot": 19,
+        "updated_block": 1,
+        "read_state_indices": [
+          18,
+          19
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 21,
+        "state": [
+          "88978/859375",
+          "-434661/6015625"
+        ],
+        "coordinate_errors": [
+          "210681/66171875",
+          "93771/66171875"
+        ],
+        "weighted_error": "70227/66171875",
+        "bound": "20808/529375",
+        "passed": true,
+        "origin_slot": 20,
+        "updated_block": 0,
+        "read_state_indices": [
+          18,
+          19
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 22,
+        "state": [
+          "88978/859375",
+          "-434661/6015625"
+        ],
+        "coordinate_errors": [
+          "210681/66171875",
+          "93771/66171875"
+        ],
+        "weighted_error": "70227/66171875",
+        "bound": "20808/529375",
+        "passed": true,
+        "origin_slot": 21,
+        "updated_block": 0,
+        "read_state_indices": [
+          21,
+          19
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 23,
+        "state": [
+          "88978/859375",
+          "-301647/4296875"
+        ],
+        "coordinate_errors": [
+          "210681/66171875",
+          "210681/330859375"
+        ],
+        "weighted_error": "70227/66171875",
+        "bound": "20808/529375",
+        "passed": true,
+        "origin_slot": 22,
+        "updated_block": 1,
+        "read_state_indices": [
+          21,
+          22
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 24,
+        "state": [
+          "427556/4296875",
+          "-301647/4296875"
+        ],
+        "coordinate_errors": [
+          "281313/330859375",
+          "210681/330859375"
+        ],
+        "weighted_error": "210681/661718750",
+        "bound": "20808/529375",
+        "passed": true,
+        "origin_slot": 23,
+        "updated_block": 0,
+        "read_state_indices": [
+          21,
+          22
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 25,
+        "state": [
+          "427556/4296875",
+          "-301647/4296875"
+        ],
+        "coordinate_errors": [
+          "281313/330859375",
+          "210681/330859375"
+        ],
+        "weighted_error": "210681/661718750",
+        "bound": "41616/2646875",
+        "passed": true,
+        "origin_slot": 24,
+        "updated_block": 0,
+        "read_state_indices": [
+          24,
+          22
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 26,
+        "state": [
+          "427556/4296875",
+          "-1525569/21484375"
+        ],
+        "coordinate_errors": [
+          "281313/330859375",
+          "281313/1654296875"
+        ],
+        "weighted_error": "93771/330859375",
+        "bound": "41616/2646875",
+        "passed": true,
+        "origin_slot": 25,
+        "updated_block": 1,
+        "read_state_indices": [
+          24,
+          25
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 27,
+        "state": [
+          "15149788/150390625",
+          "-1525569/21484375"
+        ],
+        "coordinate_errors": [
+          "632043/1654296875",
+          "281313/1654296875"
+        ],
+        "weighted_error": "210681/1654296875",
+        "bound": "41616/2646875",
+        "passed": true,
+        "origin_slot": 26,
+        "updated_block": 0,
+        "read_state_indices": [
+          24,
+          25
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 28,
+        "state": [
+          "15149788/150390625",
+          "-1525569/21484375"
+        ],
+        "coordinate_errors": [
+          "632043/1654296875",
+          "281313/1654296875"
+        ],
+        "weighted_error": "210681/1654296875",
+        "bound": "41616/2646875",
+        "passed": true,
+        "origin_slot": 27,
+        "updated_block": 0,
+        "read_state_indices": [
+          27,
+          25
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 29,
+        "state": [
+          "15149788/150390625",
+          "-53209587/751953125"
+        ],
+        "coordinate_errors": [
+          "632043/1654296875",
+          "632043/8271484375"
+        ],
+        "weighted_error": "210681/1654296875",
+        "bound": "41616/2646875",
+        "passed": true,
+        "origin_slot": 28,
+        "updated_block": 1,
+        "read_state_indices": [
+          27,
+          28
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 30,
+        "state": [
+          "75384926/751953125",
+          "-53209587/751953125"
+        ],
+        "coordinate_errors": [
+          "843939/8271484375",
+          "632043/8271484375"
+        ],
+        "weighted_error": "632043/16542968750",
+        "bound": "83232/13234375",
+        "passed": true,
+        "origin_slot": 29,
+        "updated_block": 0,
+        "read_state_indices": [
+          27,
+          28
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 31,
+        "state": [
+          "75384926/751953125",
+          "-53209587/751953125"
+        ],
+        "coordinate_errors": [
+          "843939/8271484375",
+          "632043/8271484375"
+        ],
+        "weighted_error": "632043/16542968750",
+        "bound": "83232/13234375",
+        "passed": true,
+        "origin_slot": 30,
+        "updated_block": 0,
+        "read_state_indices": [
+          30,
+          28
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 32,
+        "state": [
+          "75384926/751953125",
+          "-266411949/3759765625"
+        ],
+        "coordinate_errors": [
+          "843939/8271484375",
+          "843939/41357421875"
+        ],
+        "weighted_error": "281313/8271484375",
+        "bound": "83232/13234375",
+        "passed": true,
+        "origin_slot": 31,
+        "updated_block": 1,
+        "read_state_indices": [
+          30,
+          31
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 33,
+        "state": [
+          "53925802/537109375",
+          "-266411949/3759765625"
+        ],
+        "coordinate_errors": [
+          "1896129/41357421875",
+          "843939/41357421875"
+        ],
+        "weighted_error": "632043/41357421875",
+        "bound": "83232/13234375",
+        "passed": true,
+        "origin_slot": 32,
+        "updated_block": 0,
+        "read_state_indices": [
+          30,
+          31
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 34,
+        "state": [
+          "53925802/537109375",
+          "-266411949/3759765625"
+        ],
+        "coordinate_errors": [
+          "1896129/41357421875",
+          "843939/41357421875"
+        ],
+        "weighted_error": "632043/41357421875",
+        "bound": "83232/13234375",
+        "passed": true,
+        "origin_slot": 33,
+        "updated_block": 0,
+        "read_state_indices": [
+          33,
+          31
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 35,
+        "state": [
+          "53925802/537109375",
+          "-190214823/2685546875"
+        ],
+        "coordinate_errors": [
+          "1896129/41357421875",
+          "1896129/206787109375"
+        ],
+        "weighted_error": "632043/41357421875",
+        "bound": "166464/66171875",
+        "passed": true,
+        "origin_slot": 34,
+        "updated_block": 1,
+        "read_state_indices": [
+          33,
+          34
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 36,
+        "state": [
+          "269473004/2685546875",
+          "-190214823/2685546875"
+        ],
+        "coordinate_errors": [
+          "2531817/206787109375",
+          "1896129/206787109375"
+        ],
+        "weighted_error": "1896129/413574218750",
+        "bound": "166464/66171875",
+        "passed": true,
+        "origin_slot": 35,
+        "updated_block": 0,
+        "read_state_indices": [
+          33,
+          34
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 37,
+        "state": [
+          "269473004/2685546875",
+          "-190214823/2685546875"
+        ],
+        "coordinate_errors": [
+          "2531817/206787109375",
+          "1896129/206787109375"
+        ],
+        "weighted_error": "1896129/413574218750",
+        "bound": "166464/66171875",
+        "passed": true,
+        "origin_slot": 36,
+        "updated_block": 0,
+        "read_state_indices": [
+          36,
+          34
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 38,
+        "state": [
+          "269473004/2685546875",
+          "-951230121/13427734375"
+        ],
+        "coordinate_errors": [
+          "2531817/206787109375",
+          "2531817/1033935546875"
+        ],
+        "weighted_error": "843939/206787109375",
+        "bound": "166464/66171875",
+        "passed": true,
+        "origin_slot": 37,
+        "updated_block": 1,
+        "read_state_indices": [
+          36,
+          37
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 39,
+        "state": [
+          "9433223092/93994140625",
+          "-951230121/13427734375"
+        ],
+        "coordinate_errors": [
+          "5688387/1033935546875",
+          "2531817/1033935546875"
+        ],
+        "weighted_error": "1896129/1033935546875",
+        "bound": "166464/66171875",
+        "passed": true,
+        "origin_slot": 38,
+        "updated_block": 0,
+        "read_state_indices": [
+          36,
+          37
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 40,
+        "state": [
+          "9433223092/93994140625",
+          "-951230121/13427734375"
+        ],
+        "coordinate_errors": [
+          "5688387/1033935546875",
+          "2531817/1033935546875"
+        ],
+        "weighted_error": "1896129/1033935546875",
+        "bound": "332928/330859375",
+        "passed": true,
+        "origin_slot": 39,
+        "updated_block": 0,
+        "read_state_indices": [
+          39,
+          37
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 41,
+        "state": [
+          "9433223092/93994140625",
+          "-33291386283/469970703125"
+        ],
+        "coordinate_errors": [
+          "5688387/1033935546875",
+          "5688387/5169677734375"
+        ],
+        "weighted_error": "1896129/1033935546875",
+        "bound": "332928/330859375",
+        "passed": true,
+        "origin_slot": 40,
+        "updated_block": 1,
+        "read_state_indices": [
+          39,
+          40
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 42,
+        "state": [
+          "47162839334/469970703125",
+          "-33291386283/469970703125"
+        ],
+        "coordinate_errors": [
+          "7595451/5169677734375",
+          "5688387/5169677734375"
+        ],
+        "weighted_error": "5688387/10339355468750",
+        "bound": "332928/330859375",
+        "passed": true,
+        "origin_slot": 41,
+        "updated_block": 0,
+        "read_state_indices": [
+          39,
+          40
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 43,
+        "state": [
+          "47162839334/469970703125",
+          "-33291386283/469970703125"
+        ],
+        "coordinate_errors": [
+          "7595451/5169677734375",
+          "5688387/5169677734375"
+        ],
+        "weighted_error": "5688387/10339355468750",
+        "bound": "332928/330859375",
+        "passed": true,
+        "origin_slot": 42,
+        "updated_block": 0,
+        "read_state_indices": [
+          42,
+          40
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 44,
+        "state": [
+          "47162839334/469970703125",
+          "-166460207541/2349853515625"
+        ],
+        "coordinate_errors": [
+          "7595451/5169677734375",
+          "7595451/25848388671875"
+        ],
+        "weighted_error": "2531817/5169677734375",
+        "bound": "332928/330859375",
+        "passed": true,
+        "origin_slot": 43,
+        "updated_block": 1,
+        "read_state_indices": [
+          42,
+          43
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 45,
+        "state": [
+          "33688457218/335693359375",
+          "-166460207541/2349853515625"
+        ],
+        "coordinate_errors": [
+          "17065161/25848388671875",
+          "7595451/25848388671875"
+        ],
+        "weighted_error": "5688387/25848388671875",
+        "bound": "665856/1654296875",
+        "passed": true,
+        "origin_slot": 44,
+        "updated_block": 0,
+        "read_state_indices": [
+          42,
+          43
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 46,
+        "state": [
+          "33688457218/335693359375",
+          "-166460207541/2349853515625"
+        ],
+        "coordinate_errors": [
+          "17065161/25848388671875",
+          "7595451/25848388671875"
+        ],
+        "weighted_error": "5688387/25848388671875",
+        "bound": "665856/1654296875",
+        "passed": true,
+        "origin_slot": 45,
+        "updated_block": 0,
+        "read_state_indices": [
+          45,
+          43
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 47,
+        "state": [
+          "33688457218/335693359375",
+          "-118899433407/1678466796875"
+        ],
+        "coordinate_errors": [
+          "17065161/25848388671875",
+          "17065161/129241943359375"
+        ],
+        "weighted_error": "5688387/25848388671875",
+        "bound": "665856/1654296875",
+        "passed": true,
+        "origin_slot": 46,
+        "updated_block": 1,
+        "read_state_indices": [
+          45,
+          46
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 48,
+        "state": [
+          "168440882036/1678466796875",
+          "-118899433407/1678466796875"
+        ],
+        "coordinate_errors": [
+          "22786353/129241943359375",
+          "17065161/129241943359375"
+        ],
+        "weighted_error": "17065161/258483886718750",
+        "bound": "665856/1654296875",
+        "passed": true,
+        "origin_slot": 47,
+        "updated_block": 0,
+        "read_state_indices": [
+          45,
+          46
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 49,
+        "state": [
+          "168440882036/1678466796875",
+          "-118899433407/1678466796875"
+        ],
+        "coordinate_errors": [
+          "22786353/129241943359375",
+          "17065161/129241943359375"
+        ],
+        "weighted_error": "17065161/258483886718750",
+        "bound": "665856/1654296875",
+        "passed": true,
+        "origin_slot": 48,
+        "updated_block": 0,
+        "read_state_indices": [
+          48,
+          46
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 50,
+        "state": [
+          "168440882036/1678466796875",
+          "-594498571089/8392333984375"
+        ],
+        "coordinate_errors": [
+          "22786353/129241943359375",
+          "22786353/646209716796875"
+        ],
+        "weighted_error": "7595451/129241943359375",
+        "bound": "1331712/8271484375",
+        "passed": true,
+        "origin_slot": 49,
+        "updated_block": 1,
+        "read_state_indices": [
+          48,
+          49
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 51,
+        "state": [
+          "5895445882828/58746337890625",
+          "-594498571089/8392333984375"
+        ],
+        "coordinate_errors": [
+          "51195483/646209716796875",
+          "22786353/646209716796875"
+        ],
+        "weighted_error": "17065161/646209716796875",
+        "bound": "1331712/8271484375",
+        "passed": true,
+        "origin_slot": 50,
+        "updated_block": 0,
+        "read_state_indices": [
+          48,
+          49
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 52,
+        "state": [
+          "5895445882828/58746337890625",
+          "-594498571089/8392333984375"
+        ],
+        "coordinate_errors": [
+          "51195483/646209716796875",
+          "22786353/646209716796875"
+        ],
+        "weighted_error": "17065161/646209716796875",
+        "bound": "1331712/8271484375",
+        "passed": true,
+        "origin_slot": 51,
+        "updated_block": 0,
+        "read_state_indices": [
+          51,
+          49
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 53,
+        "state": [
+          "5895445882828/58746337890625",
+          "-20807434976547/293731689453125"
+        ],
+        "coordinate_errors": [
+          "51195483/646209716796875",
+          "51195483/3231048583984375"
+        ],
+        "weighted_error": "17065161/646209716796875",
+        "bound": "1331712/8271484375",
+        "passed": true,
+        "origin_slot": 52,
+        "updated_block": 1,
+        "read_state_indices": [
+          51,
+          52
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 54,
+        "state": [
+          "29477199929006/293731689453125",
+          "-20807434976547/293731689453125"
+        ],
+        "coordinate_errors": [
+          "68359059/3231048583984375",
+          "51195483/3231048583984375"
+        ],
+        "weighted_error": "51195483/6462097167968750",
+        "bound": "1331712/8271484375",
+        "passed": true,
+        "origin_slot": 53,
+        "updated_block": 0,
+        "read_state_indices": [
+          51,
+          52
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 55,
+        "state": [
+          "29477199929006/293731689453125",
+          "-20807434976547/293731689453125"
+        ],
+        "coordinate_errors": [
+          "68359059/3231048583984375",
+          "51195483/3231048583984375"
+        ],
+        "weighted_error": "51195483/6462097167968750",
+        "bound": "2663424/41357421875",
+        "passed": true,
+        "origin_slot": 54,
+        "updated_block": 0,
+        "read_state_indices": [
+          54,
+          52
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 56,
+        "state": [
+          "29477199929006/293731689453125",
+          "-104037204367869/1468658447265625"
+        ],
+        "coordinate_errors": [
+          "68359059/3231048583984375",
+          "68359059/16155242919921875"
+        ],
+        "weighted_error": "22786353/3231048583984375",
+        "bound": "2663424/41357421875",
+        "passed": true,
+        "origin_slot": 55,
+        "updated_block": 1,
+        "read_state_indices": [
+          54,
+          55
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 57,
+        "state": [
+          "21055149239962/209808349609375",
+          "-104037204367869/1468658447265625"
+        ],
+        "coordinate_errors": [
+          "153586449/16155242919921875",
+          "68359059/16155242919921875"
+        ],
+        "weighted_error": "51195483/16155242919921875",
+        "bound": "2663424/41357421875",
+        "passed": true,
+        "origin_slot": 56,
+        "updated_block": 0,
+        "read_state_indices": [
+          54,
+          55
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 58,
+        "state": [
+          "21055149239962/209808349609375",
+          "-104037204367869/1468658447265625"
+        ],
+        "coordinate_errors": [
+          "153586449/16155242919921875",
+          "68359059/16155242919921875"
+        ],
+        "weighted_error": "51195483/16155242919921875",
+        "bound": "2663424/41357421875",
+        "passed": true,
+        "origin_slot": 57,
+        "updated_block": 0,
+        "read_state_indices": [
+          57,
+          55
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 59,
+        "state": [
+          "21055149239962/209808349609375",
+          "-74312282400663/1049041748046875"
+        ],
+        "coordinate_errors": [
+          "153586449/16155242919921875",
+          "153586449/80776214599609375"
+        ],
+        "weighted_error": "51195483/16155242919921875",
+        "bound": "2663424/41357421875",
+        "passed": true,
+        "origin_slot": 58,
+        "updated_block": 1,
+        "read_state_indices": [
+          57,
+          58
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 60,
+        "state": [
+          "105275733563324/1049041748046875",
+          "-74312282400663/1049041748046875"
+        ],
+        "coordinate_errors": [
+          "205077177/80776214599609375",
+          "153586449/80776214599609375"
+        ],
+        "weighted_error": "153586449/161552429199218750",
+        "bound": "5326848/206787109375",
+        "passed": true,
+        "origin_slot": 59,
+        "updated_block": 0,
+        "read_state_indices": [
+          57,
+          58
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 61,
+        "state": [
+          "105275733563324/1049041748046875",
+          "-74312282400663/1049041748046875"
+        ],
+        "coordinate_errors": [
+          "205077177/80776214599609375",
+          "153586449/80776214599609375"
+        ],
+        "weighted_error": "153586449/161552429199218750",
+        "bound": "5326848/206787109375",
+        "passed": true,
+        "origin_slot": 60,
+        "updated_block": 0,
+        "read_state_indices": [
+          60,
+          58
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 62,
+        "state": [
+          "105275733563324/1049041748046875",
+          "-33778311330891/476837158203125"
+        ],
+        "coordinate_errors": [
+          "205077177/80776214599609375",
+          "205077177/403881072998046875"
+        ],
+        "weighted_error": "68359059/80776214599609375",
+        "bound": "5326848/206787109375",
+        "passed": true,
+        "origin_slot": 61,
+        "updated_block": 1,
+        "read_state_indices": [
+          60,
+          61
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 63,
+        "state": [
+          "3684650809820452/36716461181640625",
+          "-33778311330891/476837158203125"
+        ],
+        "coordinate_errors": [
+          "460759347/403881072998046875",
+          "205077177/403881072998046875"
+        ],
+        "weighted_error": "153586449/403881072998046875",
+        "bound": "5326848/206787109375",
+        "passed": true,
+        "origin_slot": 62,
+        "updated_block": 0,
+        "read_state_indices": [
+          60,
+          61
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 64,
+        "state": [
+          "3684650809820452/36716461181640625",
+          "-33778311330891/476837158203125"
+        ],
+        "coordinate_errors": [
+          "460759347/403881072998046875",
+          "205077177/403881072998046875"
+        ],
+        "weighted_error": "153586449/403881072998046875",
+        "bound": "5326848/206787109375",
+        "passed": true,
+        "origin_slot": 63,
+        "updated_block": 0,
+        "read_state_indices": [
+          63,
+          61
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 65,
+        "state": [
+          "3684650809820452/36716461181640625",
+          "-1182240884298993/16689300537109375"
+        ],
+        "coordinate_errors": [
+          "460759347/403881072998046875",
+          "460759347/2019405364990234375"
+        ],
+        "weighted_error": "153586449/403881072998046875",
+        "bound": "10653696/1033935546875",
+        "passed": true,
+        "origin_slot": 64,
+        "updated_block": 1,
+        "read_state_indices": [
+          63,
+          64
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 66,
+        "state": [
+          "1674841253066914/16689300537109375",
+          "-1182240884298993/16689300537109375"
+        ],
+        "coordinate_errors": [
+          "615231531/2019405364990234375",
+          "460759347/2019405364990234375"
+        ],
+        "weighted_error": "460759347/4038810729980468750",
+        "bound": "10653696/1033935546875",
+        "passed": true,
+        "origin_slot": 65,
+        "updated_block": 0,
+        "read_state_indices": [
+          63,
+          64
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 67,
+        "state": [
+          "1674841253066914/16689300537109375",
+          "-1182240884298993/16689300537109375"
+        ],
+        "coordinate_errors": [
+          "615231531/2019405364990234375",
+          "460759347/2019405364990234375"
+        ],
+        "weighted_error": "460759347/4038810729980468750",
+        "bound": "10653696/1033935546875",
+        "passed": true,
+        "origin_slot": 66,
+        "updated_block": 0,
+        "read_state_indices": [
+          66,
+          64
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 68,
+        "state": [
+          "1674841253066914/16689300537109375",
+          "-65023248901810821/917911529541015625"
+        ],
+        "coordinate_errors": [
+          "615231531/2019405364990234375",
+          "615231531/10097026824951171875"
+        ],
+        "weighted_error": "205077177/2019405364990234375",
+        "bound": "10653696/1033935546875",
+        "passed": true,
+        "origin_slot": 67,
+        "updated_block": 1,
+        "read_state_indices": [
+          66,
+          67
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 69,
+        "state": [
+          "1196315186025878/11920928955078125",
+          "-65023248901810821/917911529541015625"
+        ],
+        "coordinate_errors": [
+          "1382278041/10097026824951171875",
+          "615231531/10097026824951171875"
+        ],
+        "weighted_error": "460759347/10097026824951171875",
+        "bound": "10653696/1033935546875",
+        "passed": true,
+        "origin_slot": 68,
+        "updated_block": 0,
+        "read_state_indices": [
+          66,
+          67
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 70,
+        "state": [
+          "1196315186025878/11920928955078125",
+          "-65023248901810821/917911529541015625"
+        ],
+        "coordinate_errors": [
+          "1382278041/10097026824951171875",
+          "615231531/10097026824951171875"
+        ],
+        "weighted_error": "460759347/10097026824951171875",
+        "bound": "21307392/5169677734375",
+        "passed": true,
+        "origin_slot": 69,
+        "updated_block": 0,
+        "read_state_indices": [
+          69,
+          67
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 71,
+        "state": [
+          "1196315186025878/11920928955078125",
+          "-46445177729105967/655651092529296875"
+        ],
+        "coordinate_errors": [
+          "1382278041/10097026824951171875",
+          "1382278041/50485134124755859375"
+        ],
+        "weighted_error": "460759347/10097026824951171875",
+        "bound": "21307392/5169677734375",
+        "passed": true,
+        "origin_slot": 70,
+        "updated_block": 1,
+        "read_state_indices": [
+          69,
+          70
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 72,
+        "state": [
+          "65797335117694916/655651092529296875",
+          "-46445177729105967/655651092529296875"
+        ],
+        "coordinate_errors": [
+          "1845694593/50485134124755859375",
+          "1382278041/50485134124755859375"
+        ],
+        "weighted_error": "1382278041/100970268249511718750",
+        "bound": "21307392/5169677734375",
+        "passed": true,
+        "origin_slot": 71,
+        "updated_block": 0,
+        "read_state_indices": [
+          69,
+          70
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 73,
+        "state": [
+          "65797335117694916/655651092529296875",
+          "-46445177729105967/655651092529296875"
+        ],
+        "coordinate_errors": [
+          "1845694593/50485134124755859375",
+          "1382278041/50485134124755859375"
+        ],
+        "weighted_error": "1382278041/100970268249511718750",
+        "bound": "21307392/5169677734375",
+        "passed": true,
+        "origin_slot": 72,
+        "updated_block": 0,
+        "read_state_indices": [
+          72,
+          70
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 74,
+        "state": [
+          "65797335117694916/655651092529296875",
+          "-232225888759258209/3278255462646484375"
+        ],
+        "coordinate_errors": [
+          "1845694593/50485134124755859375",
+          "1845694593/252425670623779296875"
+        ],
+        "weighted_error": "615231531/50485134124755859375",
+        "bound": "21307392/5169677734375",
+        "passed": true,
+        "origin_slot": 73,
+        "updated_block": 1,
+        "read_state_indices": [
+          72,
+          73
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 75,
+        "state": [
+          "2302906730335259068/22947788238525390625",
+          "-232225888759258209/3278255462646484375"
+        ],
+        "coordinate_errors": [
+          "4146834123/252425670623779296875",
+          "1845694593/252425670623779296875"
+        ],
+        "weighted_error": "1382278041/252425670623779296875",
+        "bound": "42614784/25848388671875",
+        "passed": true,
+        "origin_slot": 74,
+        "updated_block": 0,
+        "read_state_indices": [
+          72,
+          73
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 76,
+        "state": [
+          "2302906730335259068/22947788238525390625",
+          "-232225888759258209/3278255462646484375"
+        ],
+        "coordinate_errors": [
+          "4146834123/252425670623779296875",
+          "1845694593/252425670623779296875"
+        ],
+        "weighted_error": "1382278041/252425670623779296875",
+        "bound": "42614784/25848388671875",
+        "passed": true,
+        "origin_slot": 75,
+        "updated_block": 0,
+        "read_state_indices": [
+          75,
+          73
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 77,
+        "state": [
+          "2302906730335259068/22947788238525390625",
+          "-8127906105358100307/114738941192626953125"
+        ],
+        "coordinate_errors": [
+          "4146834123/252425670623779296875",
+          "4146834123/1262128353118896484375"
+        ],
+        "weighted_error": "1382278041/252425670623779296875",
+        "bound": "42614784/25848388671875",
+        "passed": true,
+        "origin_slot": 76,
+        "updated_block": 1,
+        "read_state_indices": [
+          75,
+          76
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 78,
+        "state": [
+          "11514533649287999486/114738941192626953125",
+          "-8127906105358100307/114738941192626953125"
+        ],
+        "coordinate_errors": [
+          "5537083779/1262128353118896484375",
+          "4146834123/1262128353118896484375"
+        ],
+        "weighted_error": "4146834123/2524256706237792968750",
+        "bound": "42614784/25848388671875",
+        "passed": true,
+        "origin_slot": 77,
+        "updated_block": 0,
+        "read_state_indices": [
+          75,
+          76
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 79,
+        "state": [
+          "11514533649287999486/114738941192626953125",
+          "-8127906105358100307/114738941192626953125"
+        ],
+        "coordinate_errors": [
+          "5537083779/1262128353118896484375",
+          "4146834123/1262128353118896484375"
+        ],
+        "weighted_error": "4146834123/2524256706237792968750",
+        "bound": "42614784/25848388671875",
+        "passed": true,
+        "origin_slot": 78,
+        "updated_block": 0,
+        "read_state_indices": [
+          78,
+          76
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 80,
+        "state": [
+          "11514533649287999486/114738941192626953125",
+          "-40639530529178797389/573694705963134765625"
+        ],
+        "coordinate_errors": [
+          "5537083779/1262128353118896484375",
+          "5537083779/6310641765594482421875"
+        ],
+        "weighted_error": "1845694593/1262128353118896484375",
+        "bound": "85229568/129241943359375",
+        "passed": true,
+        "origin_slot": 79,
+        "updated_block": 1,
+        "read_state_indices": [
+          78,
+          79
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 81,
+        "state": [
+          "8224666892869686922/81956386566162109375",
+          "-40639530529178797389/573694705963134765625"
+        ],
+        "coordinate_errors": [
+          "12440502369/6310641765594482421875",
+          "5537083779/6310641765594482421875"
+        ],
+        "weighted_error": "4146834123/6310641765594482421875",
+        "bound": "85229568/129241943359375",
+        "passed": true,
+        "origin_slot": 80,
+        "updated_block": 0,
+        "read_state_indices": [
+          78,
+          79
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 82,
+        "state": [
+          "8224666892869686922/81956386566162109375",
+          "-40639530529178797389/573694705963134765625"
+        ],
+        "coordinate_errors": [
+          "12440502369/6310641765594482421875",
+          "5537083779/6310641765594482421875"
+        ],
+        "weighted_error": "4146834123/6310641765594482421875",
+        "bound": "85229568/129241943359375",
+        "passed": true,
+        "origin_slot": 81,
+        "updated_block": 0,
+        "read_state_indices": [
+          81,
+          79
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 83,
+        "state": [
+          "8224666892869686922/81956386566162109375",
+          "-29028236091749453703/409781932830810546875"
+        ],
+        "coordinate_errors": [
+          "12440502369/6310641765594482421875",
+          "12440502369/31553208827972412109375"
+        ],
+        "weighted_error": "4146834123/6310641765594482421875",
+        "bound": "85229568/129241943359375",
+        "passed": true,
+        "origin_slot": 82,
+        "updated_block": 1,
+        "read_state_indices": [
+          81,
+          82
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 84,
+        "state": [
+          "41123334463324879244/409781932830810546875",
+          "-29028236091749453703/409781932830810546875"
+        ],
+        "coordinate_errors": [
+          "16611251337/31553208827972412109375",
+          "12440502369/31553208827972412109375"
+        ],
+        "weighted_error": "12440502369/63106417655944824218750",
+        "bound": "85229568/129241943359375",
+        "passed": true,
+        "origin_slot": 83,
+        "updated_block": 0,
+        "read_state_indices": [
+          81,
+          82
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 85,
+        "state": [
+          "41123334463324879244/409781932830810546875",
+          "-29028236091749453703/409781932830810546875"
+        ],
+        "coordinate_errors": [
+          "16611251337/31553208827972412109375",
+          "12440502369/31553208827972412109375"
+        ],
+        "weighted_error": "12440502369/63106417655944824218750",
+        "bound": "170459136/646209716796875",
+        "passed": true,
+        "origin_slot": 84,
+        "updated_block": 0,
+        "read_state_indices": [
+          84,
+          82
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 86,
+        "state": [
+          "41123334463324879244/409781932830810546875",
+          "-145141180459770823881/2048909664154052734375"
+        ],
+        "coordinate_errors": [
+          "16611251337/31553208827972412109375",
+          "16611251337/157766044139862060546875"
+        ],
+        "weighted_error": "5537083779/31553208827972412109375",
+        "bound": "170459136/646209716796875",
+        "passed": true,
+        "origin_slot": 85,
+        "updated_block": 1,
+        "read_state_indices": [
+          84,
+          85
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 87,
+        "state": [
+          "1439316706227314206612/14342367649078369140625",
+          "-145141180459770823881/2048909664154052734375"
+        ],
+        "coordinate_errors": [
+          "37321507107/157766044139862060546875",
+          "16611251337/157766044139862060546875"
+        ],
+        "weighted_error": "12440502369/157766044139862060546875",
+        "bound": "170459136/646209716796875",
+        "passed": true,
+        "origin_slot": 86,
+        "updated_block": 0,
+        "read_state_indices": [
+          84,
+          85
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 88,
+        "state": [
+          "1439316706227314206612/14342367649078369140625",
+          "-145141180459770823881/2048909664154052734375"
+        ],
+        "coordinate_errors": [
+          "37321507107/157766044139862060546875",
+          "16611251337/157766044139862060546875"
+        ],
+        "weighted_error": "12440502369/157766044139862060546875",
+        "bound": "170459136/646209716796875",
+        "passed": true,
+        "origin_slot": 87,
+        "updated_block": 0,
+        "read_state_indices": [
+          87,
+          85
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 89,
+        "state": [
+          "1439316706227314206612/14342367649078369140625",
+          "-5079941316081035402763/71711838245391845703125"
+        ],
+        "coordinate_errors": [
+          "37321507107/157766044139862060546875",
+          "37321507107/788830220699310302734375"
+        ],
+        "weighted_error": "12440502369/157766044139862060546875",
+        "bound": "170459136/646209716796875",
+        "passed": true,
+        "origin_slot": 88,
+        "updated_block": 1,
+        "read_state_indices": [
+          87,
+          88
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 90,
+        "state": [
+          "7196583531115076370374/71711838245391845703125",
+          "-5079941316081035402763/71711838245391845703125"
+        ],
+        "coordinate_errors": [
+          "49833754011/788830220699310302734375",
+          "37321507107/788830220699310302734375"
+        ],
+        "weighted_error": "37321507107/1577660441398620605468750",
+        "bound": "340918272/3231048583984375",
+        "passed": true,
+        "origin_slot": 89,
+        "updated_block": 0,
+        "read_state_indices": [
+          87,
+          88
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 91,
+        "state": [
+          "7196583531115076370374/71711838245391845703125",
+          "-5079941316081035402763/71711838245391845703125"
+        ],
+        "coordinate_errors": [
+          "49833754011/788830220699310302734375",
+          "37321507107/788830220699310302734375"
+        ],
+        "weighted_error": "37321507107/1577660441398620605468750",
+        "bound": "340918272/3231048583984375",
+        "passed": true,
+        "origin_slot": 90,
+        "updated_block": 0,
+        "read_state_indices": [
+          90,
+          88
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 92,
+        "state": [
+          "7196583531115076370374/71711838245391845703125",
+          "-25399706580426671676501/358559191226959228515625"
+        ],
+        "coordinate_errors": [
+          "49833754011/788830220699310302734375",
+          "49833754011/3944151103496551513671875"
+        ],
+        "weighted_error": "16611251337/788830220699310302734375",
+        "bound": "340918272/3231048583984375",
+        "passed": true,
+        "origin_slot": 91,
+        "updated_block": 1,
+        "read_state_indices": [
+          90,
+          91
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 93,
+        "state": [
+          "5140416807944030307298/51222741603851318359375",
+          "-25399706580426671676501/358559191226959228515625"
+        ],
+        "coordinate_errors": [
+          "111964521321/3944151103496551513671875",
+          "49833754011/3944151103496551513671875"
+        ],
+        "weighted_error": "37321507107/3944151103496551513671875",
+        "bound": "340918272/3231048583984375",
+        "passed": true,
+        "origin_slot": 92,
+        "updated_block": 0,
+        "read_state_indices": [
+          90,
+          91
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 94,
+        "state": [
+          "5140416807944030307298/51222741603851318359375",
+          "-25399706580426671676501/358559191226959228515625"
+        ],
+        "coordinate_errors": [
+          "111964521321/3944151103496551513671875",
+          "49833754011/3944151103496551513671875"
+        ],
+        "weighted_error": "37321507107/3944151103496551513671875",
+        "bound": "340918272/3231048583984375",
+        "passed": true,
+        "origin_slot": 93,
+        "updated_block": 0,
+        "read_state_indices": [
+          93,
+          91
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 95,
+        "state": [
+          "5140416807944030307298/51222741603851318359375",
+          "-18142647557442932583327/256113708019256591796875"
+        ],
+        "coordinate_errors": [
+          "111964521321/3944151103496551513671875",
+          "111964521321/19720755517482757568359375"
+        ],
+        "weighted_error": "37321507107/3944151103496551513671875",
+        "bound": "681836544/16155242919921875",
+        "passed": true,
+        "origin_slot": 94,
+        "updated_block": 1,
+        "read_state_indices": [
+          93,
+          94
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 96,
+        "state": [
+          "25702084039710939538196/256113708019256591796875",
+          "-18142647557442932583327/256113708019256591796875"
+        ],
+        "coordinate_errors": [
+          "149501262033/19720755517482757568359375",
+          "111964521321/19720755517482757568359375"
+        ],
+        "weighted_error": "111964521321/39441511034965515136718750",
+        "bound": "681836544/16155242919921875",
+        "passed": true,
+        "origin_slot": 95,
+        "updated_block": 0,
+        "read_state_indices": [
+          93,
+          94
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 97,
+        "state": [
+          "25702084039710939538196/256113708019256591796875",
+          "-18142647557442932583327/256113708019256591796875"
+        ],
+        "coordinate_errors": [
+          "149501262033/19720755517482757568359375",
+          "111964521321/19720755517482757568359375"
+        ],
+        "weighted_error": "111964521321/39441511034965515136718750",
+        "bound": "681836544/16155242919921875",
+        "passed": true,
+        "origin_slot": 96,
+        "updated_block": 0,
+        "read_state_indices": [
+          96,
+          94
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 98,
+        "state": [
+          "25702084039710939538196/256113708019256591796875",
+          "-90713237787223874914929/1280568540096282958984375"
+        ],
+        "coordinate_errors": [
+          "149501262033/19720755517482757568359375",
+          "149501262033/98603777587413787841796875"
+        ],
+        "weighted_error": "49833754011/19720755517482757568359375",
+        "bound": "681836544/16155242919921875",
+        "passed": true,
+        "origin_slot": 97,
+        "updated_block": 1,
+        "read_state_indices": [
+          96,
+          97
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 99,
+        "state": [
+          "899572941389981374734508/8963979780673980712890625",
+          "-90713237787223874914929/1280568540096282958984375"
+        ],
+        "coordinate_errors": [
+          "335893563963/98603777587413787841796875",
+          "149501262033/98603777587413787841796875"
+        ],
+        "weighted_error": "111964521321/98603777587413787841796875",
+        "bound": "681836544/16155242919921875",
+        "passed": true,
+        "origin_slot": 98,
+        "updated_block": 0,
+        "read_state_indices": [
+          96,
+          97
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 100,
+        "state": [
+          "899572941389981374734508/8963979780673980712890625",
+          "-90713237787223874914929/1280568540096282958984375"
+        ],
+        "coordinate_errors": [
+          "335893563963/98603777587413787841796875",
+          "149501262033/98603777587413787841796875"
+        ],
+        "weighted_error": "111964521321/98603777587413787841796875",
+        "bound": "1363673088/80776214599609375",
+        "passed": true,
+        "origin_slot": 99,
+        "updated_block": 0,
+        "read_state_indices": [
+          99,
+          97
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 101,
+        "state": [
+          "899572941389981374734508/8963979780673980712890625",
+          "-3174963322552737131124867/44819898903369903564453125"
+        ],
+        "coordinate_errors": [
+          "335893563963/98603777587413787841796875",
+          "335893563963/493018887937068939208984375"
+        ],
+        "weighted_error": "111964521321/98603777587413787841796875",
+        "bound": "1363673088/80776214599609375",
+        "passed": true,
+        "origin_slot": 100,
+        "updated_block": 1,
+        "read_state_indices": [
+          99,
+          100
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 102,
+        "state": [
+          "4497864706949713421708366/44819898903369903564453125",
+          "-3174963322552737131124867/44819898903369903564453125"
+        ],
+        "coordinate_errors": [
+          "448503786099/493018887937068939208984375",
+          "335893563963/493018887937068939208984375"
+        ],
+        "weighted_error": "335893563963/986037775874137878417968750",
+        "bound": "1363673088/80776214599609375",
+        "passed": true,
+        "origin_slot": 101,
+        "updated_block": 0,
+        "read_state_indices": [
+          99,
+          100
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 103,
+        "state": [
+          "4497864706949713421708366/44819898903369903564453125",
+          "-3174963322552737131124867/44819898903369903564453125"
+        ],
+        "coordinate_errors": [
+          "448503786099/493018887937068939208984375",
+          "335893563963/493018887937068939208984375"
+        ],
+        "weighted_error": "335893563963/986037775874137878417968750",
+        "bound": "1363673088/80776214599609375",
+        "passed": true,
+        "origin_slot": 102,
+        "updated_block": 0,
+        "read_state_indices": [
+          102,
+          100
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 104,
+        "state": [
+          "4497864706949713421708366/44819898903369903564453125",
+          "-15874816612763879107588509/224099494516849517822265625"
+        ],
+        "coordinate_errors": [
+          "448503786099/493018887937068939208984375",
+          "448503786099/2465094439685344696044921875"
+        ],
+        "weighted_error": "149501262033/493018887937068939208984375",
+        "bound": "1363673088/80776214599609375",
+        "passed": true,
+        "origin_slot": 103,
+        "updated_block": 1,
+        "read_state_indices": [
+          102,
+          103
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 105,
+        "state": [
+          "3212760504964123225890682/32014213502407073974609375",
+          "-15874816612763879107588509/224099494516849517822265625"
+        ],
+        "coordinate_errors": [
+          "1007680691889/2465094439685344696044921875",
+          "448503786099/2465094439685344696044921875"
+        ],
+        "weighted_error": "335893563963/2465094439685344696044921875",
+        "bound": "2727346176/403881072998046875",
+        "passed": true,
+        "origin_slot": 104,
+        "updated_block": 0,
+        "read_state_indices": [
+          102,
+          103
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 106,
+        "state": [
+          "3212760504964123225890682/32014213502407073974609375",
+          "-15874816612763879107588509/224099494516849517822265625"
+        ],
+        "coordinate_errors": [
+          "1007680691889/2465094439685344696044921875",
+          "448503786099/2465094439685344696044921875"
+        ],
+        "weighted_error": "335893563963/2465094439685344696044921875",
+        "bound": "2727346176/403881072998046875",
+        "passed": true,
+        "origin_slot": 105,
+        "updated_block": 0,
+        "read_state_indices": [
+          105,
+          103
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 107,
+        "state": [
+          "3212760504964123225890682/32014213502407073974609375",
+          "-11339154723402728580749943/160071067512035369873046875"
+        ],
+        "coordinate_errors": [
+          "1007680691889/2465094439685344696044921875",
+          "1007680691889/12325472198426723480224609375"
+        ],
+        "weighted_error": "335893563963/2465094439685344696044921875",
+        "bound": "2727346176/403881072998046875",
+        "passed": true,
+        "origin_slot": 106,
+        "updated_block": 1,
+        "read_state_indices": [
+          105,
+          106
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 108,
+        "state": [
+          "16063802524820533221468764/160071067512035369873046875",
+          "-11339154723402728580749943/160071067512035369873046875"
+        ],
+        "coordinate_errors": [
+          "1345511358297/12325472198426723480224609375",
+          "1007680691889/12325472198426723480224609375"
+        ],
+        "weighted_error": "1007680691889/24650944396853446960449218750",
+        "bound": "2727346176/403881072998046875",
+        "passed": true,
+        "origin_slot": 107,
+        "updated_block": 0,
+        "read_state_indices": [
+          105,
+          106
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 109,
+        "state": [
+          "16063802524820533221468764/160071067512035369873046875",
+          "-11339154723402728580749943/160071067512035369873046875"
+        ],
+        "coordinate_errors": [
+          "1345511358297/12325472198426723480224609375",
+          "1007680691889/12325472198426723480224609375"
+        ],
+        "weighted_error": "1007680691889/24650944396853446960449218750",
+        "bound": "2727346176/403881072998046875",
+        "passed": true,
+        "origin_slot": 108,
+        "updated_block": 0,
+        "read_state_indices": [
+          108,
+          106
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 110,
+        "state": [
+          "16063802524820533221468764/160071067512035369873046875",
+          "-56695773617013725811734361/800355337560176849365234375"
+        ],
+        "coordinate_errors": [
+          "1345511358297/12325472198426723480224609375",
+          "1345511358297/61627360992133617401123046875"
+        ],
+        "weighted_error": "448503786099/12325472198426723480224609375",
+        "bound": "5454692352/2019405364990234375",
+        "passed": true,
+        "origin_slot": 109,
+        "updated_block": 1,
+        "read_state_indices": [
+          108,
+          109
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 111,
+        "state": [
+          "562233088368719549169485572/5602487362921237945556640625",
+          "-56695773617013725811734361/800355337560176849365234375"
+        ],
+        "coordinate_errors": [
+          "3023042075667/61627360992133617401123046875",
+          "1345511358297/61627360992133617401123046875"
+        ],
+        "weighted_error": "1007680691889/61627360992133617401123046875",
+        "bound": "5454692352/2019405364990234375",
+        "passed": true,
+        "origin_slot": 110,
+        "updated_block": 0,
+        "read_state_indices": [
+          108,
+          109
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 112,
+        "state": [
+          "562233088368719549169485572/5602487362921237945556640625",
+          "-56695773617013725811734361/800355337560176849365234375"
+        ],
+        "coordinate_errors": [
+          "3023042075667/61627360992133617401123046875",
+          "1345511358297/61627360992133617401123046875"
+        ],
+        "weighted_error": "1007680691889/61627360992133617401123046875",
+        "bound": "5454692352/2019405364990234375",
+        "passed": true,
+        "origin_slot": 111,
+        "updated_block": 0,
+        "read_state_indices": [
+          111,
+          109
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 113,
+        "state": [
+          "562233088368719549169485572/5602487362921237945556640625",
+          "-1984352076595479516992623803/28012436814606189727783203125"
+        ],
+        "coordinate_errors": [
+          "3023042075667/61627360992133617401123046875",
+          "3023042075667/308136804960668087005615234375"
+        ],
+        "weighted_error": "1007680691889/61627360992133617401123046875",
+        "bound": "5454692352/2019405364990234375",
+        "passed": true,
+        "origin_slot": 112,
+        "updated_block": 1,
+        "read_state_indices": [
+          111,
+          112
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 114,
+        "state": [
+          "2811165441843596004779750294/28012436814606189727783203125",
+          "-1984352076595479516992623803/28012436814606189727783203125"
+        ],
+        "coordinate_errors": [
+          "4036534074891/308136804960668087005615234375",
+          "3023042075667/308136804960668087005615234375"
+        ],
+        "weighted_error": "3023042075667/616273609921336174011230468750",
+        "bound": "5454692352/2019405364990234375",
+        "passed": true,
+        "origin_slot": 113,
+        "updated_block": 0,
+        "read_state_indices": [
+          111,
+          112
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 115,
+        "state": [
+          "2811165441843596004779750294/28012436814606189727783203125",
+          "-1984352076595479516992623803/28012436814606189727783203125"
+        ],
+        "coordinate_errors": [
+          "4036534074891/308136804960668087005615234375",
+          "3023042075667/308136804960668087005615234375"
+        ],
+        "weighted_error": "3023042075667/616273609921336174011230468750",
+        "bound": "10909384704/10097026824951171875",
+        "passed": true,
+        "origin_slot": 114,
+        "updated_block": 0,
+        "read_state_indices": [
+          114,
+          112
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 116,
+        "state": [
+          "2811165441843596004779750294/28012436814606189727783203125",
+          "-9921760382977399326030796581/140062184073030948638916015625"
+        ],
+        "coordinate_errors": [
+          "4036534074891/308136804960668087005615234375",
+          "4036534074891/1540684024803340435028076171875"
+        ],
+        "weighted_error": "1345511358297/308136804960668087005615234375",
+        "bound": "10909384704/10097026824951171875",
+        "passed": true,
+        "origin_slot": 115,
+        "updated_block": 1,
+        "read_state_indices": [
+          114,
+          115
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 117,
+        "state": [
+          "2007975315602568954736141138/20008883439004421234130859375",
+          "-9921760382977399326030796581/140062184073030948638916015625"
+        ],
+        "coordinate_errors": [
+          "9069126227001/1540684024803340435028076171875",
+          "4036534074891/1540684024803340435028076171875"
+        ],
+        "weighted_error": "3023042075667/1540684024803340435028076171875",
+        "bound": "10909384704/10097026824951171875",
+        "passed": true,
+        "origin_slot": 116,
+        "updated_block": 0,
+        "read_state_indices": [
+          114,
+          115
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 118,
+        "state": [
+          "2007975315602568954736141138/20008883439004421234130859375",
+          "-9921760382977399326030796581/140062184073030948638916015625"
+        ],
+        "coordinate_errors": [
+          "9069126227001/1540684024803340435028076171875",
+          "4036534074891/1540684024803340435028076171875"
+        ],
+        "weighted_error": "3023042075667/1540684024803340435028076171875",
+        "bound": "10909384704/10097026824951171875",
+        "passed": true,
+        "origin_slot": 117,
+        "updated_block": 0,
+        "read_state_indices": [
+          117,
+          115
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 119,
+        "state": [
+          "2007975315602568954736141138/20008883439004421234130859375",
+          "-7086971702126713424414249487/100044417195022106170654296875"
+        ],
+        "coordinate_errors": [
+          "9069126227001/1540684024803340435028076171875",
+          "9069126227001/7703420124016702175140380859375"
+        ],
+        "weighted_error": "3023042075667/1540684024803340435028076171875",
+        "bound": "10909384704/10097026824951171875",
+        "passed": true,
+        "origin_slot": 118,
+        "updated_block": 1,
+        "read_state_indices": [
+          117,
+          118
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 120,
+        "state": [
+          "10039876578012844027508843876/100044417195022106170654296875",
+          "-7086971702126713424414249487/100044417195022106170654296875"
+        ],
+        "coordinate_errors": [
+          "12109602224673/7703420124016702175140380859375",
+          "9069126227001/7703420124016702175140380859375"
+        ],
+        "weighted_error": "9069126227001/15406840248033404350280761718750",
+        "bound": "21818769408/50485134124755859375",
+        "passed": true,
+        "origin_slot": 119,
+        "updated_block": 0,
+        "read_state_indices": [
+          117,
+          118
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 121,
+        "state": [
+          "10039876578012844027508843876/100044417195022106170654296875",
+          "-7086971702126713424414249487/100044417195022106170654296875"
+        ],
+        "coordinate_errors": [
+          "12109602224673/7703420124016702175140380859375",
+          "9069126227001/7703420124016702175140380859375"
+        ],
+        "weighted_error": "9069126227001/15406840248033404350280761718750",
+        "bound": "21818769408/50485134124755859375",
+        "passed": true,
+        "origin_slot": 120,
+        "updated_block": 0,
+        "read_state_indices": [
+          120,
+          118
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 122,
+        "state": [
+          "10039876578012844027508843876/100044417195022106170654296875",
+          "-35434858510633567868243109249/500222085975110530853271484375"
+        ],
+        "coordinate_errors": [
+          "12109602224673/7703420124016702175140380859375",
+          "12109602224673/38517100620083510875701904296875"
+        ],
+        "weighted_error": "4036534074891/7703420124016702175140380859375",
+        "bound": "21818769408/50485134124755859375",
+        "passed": true,
+        "origin_slot": 121,
+        "updated_block": 1,
+        "read_state_indices": [
+          120,
+          121
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 123,
+        "state": [
+          "351395680230449548940572245148/3501554601825773715972900390625",
+          "-35434858510633567868243109249/500222085975110530853271484375"
+        ],
+        "coordinate_errors": [
+          "27207378681003/38517100620083510875701904296875",
+          "12109602224673/38517100620083510875701904296875"
+        ],
+        "weighted_error": "9069126227001/38517100620083510875701904296875",
+        "bound": "21818769408/50485134124755859375",
+        "passed": true,
+        "origin_slot": 122,
+        "updated_block": 0,
+        "read_state_indices": [
+          120,
+          121
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 124,
+        "state": [
+          "351395680230449548940572245148/3501554601825773715972900390625",
+          "-35434858510633567868243109249/500222085975110530853271484375"
+        ],
+        "coordinate_errors": [
+          "27207378681003/38517100620083510875701904296875",
+          "12109602224673/38517100620083510875701904296875"
+        ],
+        "weighted_error": "9069126227001/38517100620083510875701904296875",
+        "bound": "21818769408/50485134124755859375",
+        "passed": true,
+        "origin_slot": 123,
+        "updated_block": 0,
+        "read_state_indices": [
+          123,
+          121
+        ],
+        "perturbation_sign": 0
+      },
+      {
+        "state_index": 125,
+        "state": [
+          "351395680230449548940572245148/3501554601825773715972900390625",
+          "-1240220047872174867410746114227/17507773009128868579864501953125"
+        ],
+        "coordinate_errors": [
+          "27207378681003/38517100620083510875701904296875",
+          "27207378681003/192585503100417554378509521484375"
+        ],
+        "weighted_error": "9069126227001/38517100620083510875701904296875",
+        "bound": "43637538816/252425670623779296875",
+        "passed": true,
+        "origin_slot": 124,
+        "updated_block": 1,
+        "read_state_indices": [
+          123,
+          124
+        ],
+        "perturbation_sign": 0
+      }
+    ]
+  },
+  "asynchronous_alternating_perturbation": {
+    "slots": 125,
+    "states_checked": 126,
+    "delay": 2,
+    "fairness_window": 3,
+    "initial_history": {
+      "-2": [
+        "-4",
+        "3"
+      ],
+      "-1": [
+        "-4",
+        "3"
+      ],
+      "0": [
+        "-4",
+        "3"
+      ]
+    },
+    "E0": "2601/1694",
+    "radius": "1/180",
+    "all_bounds_passed": true,
+    "rows": [
+      {
+        "state_index": 0,
+        "state": [
+          "-4",
+          "3"
+        ],
+        "coordinate_errors": [
+          "3473/847",
+          "2601/847"
+        ],
+        "weighted_error": "2601/1694",
+        "bound": "2601/1694",
+        "passed": true
+      },
+      {
+        "state_index": 1,
+        "state": [
+          "1367/700",
+          "3"
+        ],
+        "coordinate_errors": [
+          "156907/84700",
+          "2601/847"
+        ],
+        "weighted_error": "2601/1694",
+        "bound": "2601/1694",
+        "passed": true,
+        "origin_slot": 0,
+        "updated_block": 0,
+        "read_state_indices": [
+          0,
+          -2
+        ],
+        "perturbation_sign": 1
+      },
+      {
+        "state_index": 2,
+        "state": [
+          "1367/700",
+          "-1949/2200"
+        ],
+        "coordinate_errors": [
+          "156907/84700",
+          "138073/169400"
+        ],
+        "weighted_error": "156907/254100",
+        "bound": "2601/1694",
+        "passed": true,
+        "origin_slot": 1,
+        "updated_block": 1,
+        "read_state_indices": [
+          0,
+          1
+        ],
+        "perturbation_sign": -1
+      },
+      {
+        "state_index": 3,
+        "state": [
+          "1367/700",
+          "-1949/2200"
+        ],
+        "coordinate_errors": [
+          "156907/84700",
+          "138073/169400"
+        ],
+        "weighted_error": "156907/254100",
+        "bound": "2601/1694",
+        "passed": true,
+        "origin_slot": 2,
+        "updated_block": 0,
+        "read_state_indices": [
+          0,
+          1
+        ],
+        "perturbation_sign": 1
+      },
+      {
+        "state_index": 4,
+        "state": [
+          "1353/700",
+          "-1949/2200"
+        ],
+        "coordinate_errors": [
+          "155213/84700",
+          "138073/169400"
+        ],
+        "weighted_error": "155213/254100",
+        "bound": "2601/1694",
+        "passed": true,
+        "origin_slot": 3,
+        "updated_block": 0,
+        "read_state_indices": [
+          3,
+          1
+        ],
+        "perturbation_sign": -1
+      },
+      {
+        "state_index": 5,
+        "state": [
+          "1353/700",
+          "22689/77000"
+        ],
+        "coordinate_errors": [
+          "155213/84700",
+          "309579/847000"
+        ],
+        "weighted_error": "155213/254100",
+        "bound": "156907/254100",
+        "passed": true,
+        "origin_slot": 4,
+        "updated_block": 1,
+        "read_state_indices": [
+          3,
+          4
+        ],
+        "perturbation_sign": 1
+      },
+      {
+        "state_index": 6,
+        "state": [
+          "-30699/77000",
+          "22689/77000"
+        ],
+        "coordinate_errors": [
+          "422689/847000",
+          "309579/847000"
+        ],
+        "weighted_error": "309579/1694000",
+        "bound": "156907/254100",
+        "passed": true,
+        "origin_slot": 5,
+        "updated_block": 0,
+        "read_state_indices": [
+          3,
+          4
+        ],
+        "perturbation_sign": -1
+      },
+      {
+        "state_index": 7,
+        "state": [
+          "-29159/77000",
+          "22689/77000"
+        ],
+        "coordinate_errors": [
+          "405749/847000",
+          "309579/847000"
+        ],
+        "weighted_error": "309579/1694000",
+        "bound": "156907/254100",
+        "passed": true,
+        "origin_slot": 6,
+        "updated_block": 0,
+        "read_state_indices": [
+          6,
+          4
+        ],
+        "perturbation_sign": 1
+      },
+      {
+        "state_index": 8,
+        "state": [
+          "-29159/77000",
+          "-31887/192500"
+        ],
+        "coordinate_errors": [
+          "405749/847000",
+          "200757/2117500"
+        ],
+        "weighted_error": "405749/2541000",
+        "bound": "156907/254100",
+        "passed": true,
+        "origin_slot": 7,
+        "updated_block": 1,
+        "read_state_indices": [
+          6,
+          7
+        ],
+        "perturbation_sign": -1
+      },
+      {
+        "state_index": 9,
+        "state": [
+          "18131/55000",
+          "-31887/192500"
+        ],
+        "coordinate_errors": [
+          "971087/4235000",
+          "200757/2117500"
+        ],
+        "weighted_error": "971087/12705000",
+        "bound": "156907/254100",
+        "passed": true,
+        "origin_slot": 8,
+        "updated_block": 0,
+        "read_state_indices": [
+          6,
+          7
+        ],
+        "perturbation_sign": 1
+      },
+      {
+        "state_index": 10,
+        "state": [
+          "17031/55000",
+          "-31887/192500"
+        ],
+        "coordinate_errors": [
+          "886387/4235000",
+          "200757/2117500"
+        ],
+        "weighted_error": "886387/12705000",
+        "bound": "318049/1270500",
+        "passed": true,
+        "origin_slot": 9,
+        "updated_block": 0,
+        "read_state_indices": [
+          9,
+          7
+        ],
+        "perturbation_sign": -1
+      },
+      {
+        "state_index": 11,
+        "state": [
+          "17031/55000",
+          "-2061/68750"
+        ],
+        "coordinate_errors": [
+          "886387/4235000",
+          "216303/5293750"
+        ],
+        "weighted_error": "886387/12705000",
+        "bound": "318049/1270500",
+        "passed": true,
+        "origin_slot": 10,
+        "updated_block": 1,
+        "read_state_indices": [
+          9,
+          10
+        ],
+        "perturbation_sign": 1
+      },
+      {
+        "state_index": 12,
+        "state": [
+          "2301/68750",
+          "-2061/68750"
+        ],
+        "coordinate_errors": [
+          "354073/5293750",
+          "216303/5293750"
+        ],
+        "weighted_error": "354073/15881250",
+        "bound": "318049/1270500",
+        "passed": true,
+        "origin_slot": 11,
+        "updated_block": 0,
+        "read_state_indices": [
+          9,
+          10
+        ],
+        "perturbation_sign": -1
+      },
+      {
+        "state_index": 13,
+        "state": [
+          "1838/34375",
+          "-2061/68750"
+        ],
+        "coordinate_errors": [
+          "124099/2646875",
+          "216303/5293750"
+        ],
+        "weighted_error": "216303/10587500",
+        "bound": "318049/1270500",
+        "passed": true,
+        "origin_slot": 12,
+        "updated_block": 0,
+        "read_state_indices": [
+          12,
+          10
+        ],
+        "perturbation_sign": 1
+      },
+      {
+        "state_index": 14,
+        "state": [
+          "1838/34375",
+          "-108921/1375000"
+        ],
+        "coordinate_errors": [
+          "124099/2646875",
+          "886917/105875000"
+        ],
+        "weighted_error": "124099/7940625",
+        "bound": "318049/1270500",
+        "passed": true,
+        "origin_slot": 13,
+        "updated_block": 1,
+        "read_state_indices": [
+          12,
+          13
+        ],
+        "perturbation_sign": -1
+      },
+      {
+        "state_index": 15,
+        "state": [
+          "649063/4812500",
+          "-108921/1375000"
+        ],
+        "coordinate_errors": [
+          "1827193/52937500",
+          "886917/105875000"
+        ],
+        "weighted_error": "1827193/158812500",
+        "bound": "219091/2117500",
+        "passed": true,
+        "origin_slot": 14,
+        "updated_block": 0,
+        "read_state_indices": [
+          12,
+          13
+        ],
+        "perturbation_sign": 1
+      },
+      {
+        "state_index": 16,
+        "state": [
+          "552813/4812500",
+          "-108921/1375000"
+        ],
+        "coordinate_errors": [
+          "768443/52937500",
+          "886917/105875000"
+        ],
+        "weighted_error": "768443/158812500",
+        "bound": "219091/2117500",
+        "passed": true,
+        "origin_slot": 15,
+        "updated_block": 0,
+        "read_state_indices": [
+          15,
+          13
+        ],
+        "perturbation_sign": -1
+      },
+      {
+        "state_index": 17,
+        "state": [
+          "552813/4812500",
+          "-3317499/48125000"
+        ],
+        "coordinate_errors": [
+          "768443/52937500",
+          "1007511/529375000"
+        ],
+        "weighted_error": "768443/158812500",
+        "bound": "219091/2117500",
+        "passed": true,
+        "origin_slot": 16,
+        "updated_block": 1,
+        "read_state_indices": [
+          15,
+          16
+        ],
+        "perturbation_sign": 1
+      },
+      {
+        "state_index": 18,
+        "state": [
+          "4106409/48125000",
+          "-3317499/48125000"
+        ],
+        "coordinate_errors": [
+          "7954501/529375000",
+          "1007511/529375000"
+        ],
+        "weighted_error": "7954501/1588125000",
+        "bound": "219091/2117500",
+        "passed": true,
+        "origin_slot": 17,
+        "updated_block": 0,
+        "read_state_indices": [
+          15,
+          16
+        ],
+        "perturbation_sign": -1
+      },
+      {
+        "state_index": 19,
+        "state": [
+          "5068909/48125000",
+          "-3317499/48125000"
+        ],
+        "coordinate_errors": [
+          "2632999/529375000",
+          "1007511/529375000"
+        ],
+        "weighted_error": "2632999/1588125000",
+        "bound": "219091/2117500",
+        "passed": true,
+        "origin_slot": 18,
+        "updated_block": 0,
+        "read_state_indices": [
+          18,
+          16
+        ],
+        "perturbation_sign": 1
+      },
+      {
+        "state_index": 20,
+        "state": [
+          "5068909/48125000",
+          "-8282733/120312500"
+        ],
+        "coordinate_errors": [
+          "2632999/529375000",
+          "2639937/1323437500"
+        ],
+        "weighted_error": "2632999/1588125000",
+        "bound": "1420421/31762500",
+        "passed": true,
+        "origin_slot": 19,
+        "updated_block": 1,
+        "read_state_indices": [
+          18,
+          19
+        ],
+        "perturbation_sign": -1
+      },
+      {
+        "state_index": 21,
+        "state": [
+          "3832679/34375000",
+          "-8282733/120312500"
+        ],
+        "coordinate_errors": [
+          "29491283/2646875000",
+          "2639937/1323437500"
+        ],
+        "weighted_error": "29491283/7940625000",
+        "bound": "1420421/31762500",
+        "passed": true,
+        "origin_slot": 20,
+        "updated_block": 0,
+        "read_state_indices": [
+          18,
+          19
+        ],
+        "perturbation_sign": 1
+      },
+      {
+        "state_index": 22,
+        "state": [
+          "3145179/34375000",
+          "-8282733/120312500"
+        ],
+        "coordinate_errors": [
+          "23446217/2646875000",
+          "2639937/1323437500"
+        ],
+        "weighted_error": "23446217/7940625000",
+        "bound": "1420421/31762500",
+        "passed": true,
+        "origin_slot": 21,
+        "updated_block": 0,
+        "read_state_indices": [
+          21,
+          19
+        ],
+        "perturbation_sign": -1
+      },
+      {
+        "state_index": 23,
+        "state": [
+          "3145179/34375000",
+          "-1581462/21484375"
+        ],
+        "coordinate_errors": [
+          "23446217/2646875000",
+          "4585074/1654296875"
+        ],
+        "weighted_error": "23446217/7940625000",
+        "bound": "1420421/31762500",
+        "passed": true,
+        "origin_slot": 22,
+        "updated_block": 1,
+        "read_state_indices": [
+          21,
+          22
+        ],
+        "perturbation_sign": 1
+      },
+      {
+        "state_index": 24,
+        "state": [
+          "1966917/21484375",
+          "-1581462/21484375"
+        ],
+        "coordinate_errors": [
+          "14563016/1654296875",
+          "4585074/1654296875"
+        ],
+        "weighted_error": "14563016/4962890625",
+        "bound": "1420421/31762500",
+        "passed": true,
+        "origin_slot": 23,
+        "updated_block": 0,
+        "read_state_indices": [
+          21,
+          22
+        ],
+        "perturbation_sign": -1
+      },
+      {
+        "state_index": 25,
+        "state": [
+          "4793209/42968750",
+          "-1581462/21484375"
+        ],
+        "coordinate_errors": [
+          "37045843/3308593750",
+          "4585074/1654296875"
+        ],
+        "weighted_error": "37045843/9925781250",
+        "bound": "3370217/158812500",
+        "passed": true,
+        "origin_slot": 24,
+        "updated_block": 0,
+        "read_state_indices": [
+          24,
+          22
+        ],
+        "perturbation_sign": 1
+      },
+      {
+        "state_index": 26,
+        "state": [
+          "4793209/42968750",
+          "-58092789/859375000"
+        ],
+        "coordinate_errors": [
+          "37045843/3308593750",
+          "214355247/66171875000"
+        ],
+        "weighted_error": "37045843/9925781250",
+        "bound": "3370217/158812500",
+        "passed": true,
+        "origin_slot": 25,
+        "updated_block": 1,
+        "read_state_indices": [
+          24,
+          25
+        ],
+        "perturbation_sign": -1
+      },
+      {
+        "state_index": 27,
+        "state": [
+          "326922817/3007812500",
+          "-58092789/859375000"
+        ],
+        "coordinate_errors": [
+          "275838487/33085937500",
+          "214355247/66171875000"
+        ],
+        "weighted_error": "275838487/99257812500",
+        "bound": "3370217/158812500",
+        "passed": true,
+        "origin_slot": 26,
+        "updated_block": 0,
+        "read_state_indices": [
+          24,
+          25
+        ],
+        "perturbation_sign": 1
+      },
+      {
+        "state_index": 28,
+        "state": [
+          "266766567/3007812500",
+          "-58092789/859375000"
+        ],
+        "coordinate_errors": [
+          "385880263/33085937500",
+          "214355247/66171875000"
+        ],
+        "weighted_error": "385880263/99257812500",
+        "bound": "3370217/158812500",
+        "passed": true,
+        "origin_slot": 27,
+        "updated_block": 0,
+        "read_state_indices": [
+          27,
+          25
+        ],
+        "perturbation_sign": -1
+      },
+      {
+        "state_index": 29,
+        "state": [
+          "266766567/3007812500",
+          "-2230919991/30078125000"
+        ],
+        "coordinate_errors": [
+          "385880263/33085937500",
+          "1102619901/330859375000"
+        ],
+        "weighted_error": "385880263/99257812500",
+        "bound": "3370217/158812500",
+        "passed": true,
+        "origin_slot": 28,
+        "updated_block": 1,
+        "read_state_indices": [
+          27,
+          28
+        ],
+        "perturbation_sign": 1
+      },
+      {
+        "state_index": 30,
+        "state": [
+          "2776145181/30078125000",
+          "-2230919991/30078125000"
+        ],
+        "coordinate_errors": [
+          "2665528009/330859375000",
+          "1102619901/330859375000"
+        ],
+        "weighted_error": "2665528009/992578125000",
+        "bound": "3129103/264687500",
+        "passed": true,
+        "origin_slot": 29,
+        "updated_block": 0,
+        "read_state_indices": [
+          27,
+          28
+        ],
+        "perturbation_sign": -1
+      },
+      {
+        "state_index": 31,
+        "state": [
+          "3377707681/30078125000",
+          "-2230919991/30078125000"
+        ],
+        "coordinate_errors": [
+          "3951659491/330859375000",
+          "1102619901/330859375000"
+        ],
+        "weighted_error": "3951659491/992578125000",
+        "bound": "3129103/264687500",
+        "passed": true,
+        "origin_slot": 30,
+        "updated_block": 0,
+        "read_state_indices": [
+          30,
+          28
+        ],
+        "perturbation_sign": 1
+      },
+      {
+        "state_index": 32,
+        "state": [
+          "3377707681/30078125000",
+          "-5071888347/75195312500"
+        ],
+        "coordinate_errors": [
+          "3951659491/330859375000",
+          "2802978183/827148437500"
+        ],
+        "weighted_error": "3951659491/992578125000",
+        "bound": "3129103/264687500",
+        "passed": true,
+        "origin_slot": 31,
+        "updated_block": 1,
+        "read_state_indices": [
+          30,
+          31
+        ],
+        "perturbation_sign": -1
+      },
+      {
+        "state_index": 33,
+        "state": [
+          "2327931611/21484375000",
+          "-5071888347/75195312500"
+        ],
+        "coordinate_errors": [
+          "13235109047/1654296875000",
+          "2802978183/827148437500"
+        ],
+        "weighted_error": "13235109047/4962890625000",
+        "bound": "3129103/264687500",
+        "passed": true,
+        "origin_slot": 32,
+        "updated_block": 0,
+        "read_state_indices": [
+          30,
+          31
+        ],
+        "perturbation_sign": 1
+      },
+      {
+        "state_index": 34,
+        "state": [
+          "1898244111/21484375000",
+          "-5071888347/75195312500"
+        ],
+        "coordinate_errors": [
+          "19850828453/1654296875000",
+          "2802978183/827148437500"
+        ],
+        "weighted_error": "19850828453/4962890625000",
+        "bound": "3129103/264687500",
+        "passed": true,
+        "origin_slot": 33,
+        "updated_block": 0,
+        "read_state_indices": [
+          33,
+          31
+        ],
+        "perturbation_sign": -1
+      },
+      {
+        "state_index": 35,
+        "state": [
+          "1898244111/21484375000",
+          "-1993700691/26855468750"
+        ],
+        "coordinate_errors": [
+          "19850828453/1654296875000",
+          "7030578207/2067871093750"
+        ],
+        "weighted_error": "19850828453/4962890625000",
+        "bound": "32008993/3970312500",
+        "passed": true,
+        "origin_slot": 34,
+        "updated_block": 1,
+        "read_state_indices": [
+          33,
+          34
+        ],
+        "perturbation_sign": 1
+      },
+      {
+        "state_index": 36,
+        "state": [
+          "2481107631/26855468750",
+          "-1993700691/26855468750"
+        ],
+        "coordinate_errors": [
+          "16474243663/2067871093750",
+          "7030578207/2067871093750"
+        ],
+        "weighted_error": "16474243663/6203613281250",
+        "bound": "32008993/3970312500",
+        "passed": true,
+        "origin_slot": 35,
+        "updated_block": 0,
+        "read_state_indices": [
+          33,
+          34
+        ],
+        "perturbation_sign": -1
+      },
+      {
+        "state_index": 37,
+        "state": [
+          "1509108503/13427734375",
+          "-1993700691/26855468750"
+        ],
+        "coordinate_errors": [
+          "12441589106/1033935546875",
+          "7030578207/2067871093750"
+        ],
+        "weighted_error": "12441589106/3101806640625",
+        "bound": "32008993/3970312500",
+        "passed": true,
+        "origin_slot": 36,
+        "updated_block": 0,
+        "read_state_indices": [
+          36,
+          34
+        ],
+        "perturbation_sign": 1
+      },
+      {
+        "state_index": 38,
+        "state": [
+          "1509108503/13427734375",
+          "-36218147601/537109375000"
+        ],
+        "coordinate_errors": [
+          "12441589106/1033935546875",
+          "140890134723/41357421875000"
+        ],
+        "weighted_error": "12441589106/3101806640625",
+        "bound": "32008993/3970312500",
+        "passed": true,
+        "origin_slot": 37,
+        "updated_block": 1,
+        "read_state_indices": [
+          36,
+          37
+        ],
+        "perturbation_sign": -1
+      },
+      {
+        "state_index": 39,
+        "state": [
+          "203618086603/1879882812500",
+          "-36218147601/537109375000"
+        ],
+        "coordinate_errors": [
+          "164603640133/20678710937500",
+          "140890134723/41357421875000"
+        ],
+        "weighted_error": "164603640133/62036132812500",
+        "bound": "32008993/3970312500",
+        "passed": true,
+        "origin_slot": 38,
+        "updated_block": 0,
+        "read_state_indices": [
+          36,
+          37
+        ],
+        "perturbation_sign": 1
+      },
+      {
+        "state_index": 40,
+        "state": [
+          "166020430353/1879882812500",
+          "-36218147601/537109375000"
+        ],
+        "coordinate_errors": [
+          "248970578617/20678710937500",
+          "140890134723/41357421875000"
+        ],
+        "weighted_error": "248970578617/62036132812500",
+        "bound": "130189861/19851562500",
+        "passed": true,
+        "origin_slot": 39,
+        "updated_block": 0,
+        "read_state_indices": [
+          39,
+          37
+        ],
+        "perturbation_sign": -1
+      },
+      {
+        "state_index": 41,
+        "state": [
+          "166020430353/1879882812500",
+          "-1395742342419/18798828125000"
+        ],
+        "coordinate_errors": [
+          "248970578617/20678710937500",
+          "704728266609/206787109375000"
+        ],
+        "weighted_error": "248970578617/62036132812500",
+        "bound": "130189861/19851562500",
+        "passed": true,
+        "origin_slot": 40,
+        "updated_block": 1,
+        "read_state_indices": [
+          39,
+          40
+        ],
+        "perturbation_sign": 1
+      },
+      {
+        "state_index": 42,
+        "state": [
+          "1736977494129/18798828125000",
+          "-1395742342419/18798828125000"
+        ],
+        "coordinate_errors": [
+          "1645200689581/206787109375000",
+          "704728266609/206787109375000"
+        ],
+        "weighted_error": "1645200689581/620361328125000",
+        "bound": "130189861/19851562500",
+        "passed": true,
+        "origin_slot": 41,
+        "updated_block": 0,
+        "read_state_indices": [
+          39,
+          40
+        ],
+        "perturbation_sign": -1
+      },
+      {
+        "state_index": 43,
+        "state": [
+          "2112954056629/18798828125000",
+          "-1395742342419/18798828125000"
+        ],
+        "coordinate_errors": [
+          "2490541497919/206787109375000",
+          "704728266609/206787109375000"
+        ],
+        "weighted_error": "2490541497919/620361328125000",
+        "bound": "130189861/19851562500",
+        "passed": true,
+        "origin_slot": 42,
+        "updated_block": 0,
+        "read_state_indices": [
+          42,
+          40
+        ],
+        "perturbation_sign": 1
+      },
+      {
+        "state_index": 44,
+        "state": [
+          "2112954056629/18798828125000",
+          "-3168986838873/46997070312500"
+        ],
+        "coordinate_errors": [
+          "2490541497919/206787109375000",
+          "1762238522397/516967773437500"
+        ],
+        "weighted_error": "2490541497919/620361328125000",
+        "bound": "130189861/19851562500",
+        "passed": true,
+        "origin_slot": 43,
+        "updated_block": 1,
+        "read_state_indices": [
+          42,
+          43
+        ],
+        "perturbation_sign": -1
+      },
+      {
+        "state_index": 45,
+        "state": [
+          "1454349821999/13427734375000",
+          "-3168986838873/46997070312500"
+        ],
+        "coordinate_errors": [
+          "8225170668923/1033935546875000",
+          "1762238522397/516967773437500"
+        ],
+        "weighted_error": "8225170668923/3101806640625000",
+        "bound": "197079699/33085937500",
+        "passed": true,
+        "origin_slot": 44,
+        "updated_block": 0,
+        "read_state_indices": [
+          42,
+          43
+        ],
+        "perturbation_sign": 1
+      },
+      {
+        "state_index": 46,
+        "state": [
+          "1185795134499/13427734375000",
+          "-3168986838873/46997070312500"
+        ],
+        "coordinate_errors": [
+          "12453540268577/1033935546875000",
+          "1762238522397/516967773437500"
+        ],
+        "weighted_error": "12453540268577/3101806640625000",
+        "bound": "197079699/33085937500",
+        "passed": true,
+        "origin_slot": 45,
+        "updated_block": 0,
+        "read_state_indices": [
+          45,
+          43
+        ],
+        "perturbation_sign": -1
+      },
+      {
+        "state_index": 47,
+        "state": [
+          "1185795134499/13427734375000",
+          "-623107395297/8392333984375"
+        ],
+        "coordinate_errors": [
+          "12453540268577/1033935546875000",
+          "2202902250369/646209716796875"
+        ],
+        "weighted_error": "12453540268577/3101806640625000",
+        "bound": "197079699/33085937500",
+        "passed": true,
+        "origin_slot": 46,
+        "updated_block": 1,
+        "read_state_indices": [
+          45,
+          46
+        ],
+        "perturbation_sign": 1
+      },
+      {
+        "state_index": 48,
+        "state": [
+          "775447210902/8392333984375",
+          "-623107395297/8392333984375"
+        ],
+        "coordinate_errors": [
+          "5140418276171/646209716796875",
+          "2202902250369/646209716796875"
+        ],
+        "weighted_error": "5140418276171/1938629150390625",
+        "bound": "197079699/33085937500",
+        "passed": true,
+        "origin_slot": 47,
+        "updated_block": 0,
+        "read_state_indices": [
+          45,
+          46
+        ],
+        "perturbation_sign": -1
+      },
+      {
+        "state_index": 49,
+        "state": [
+          "1886587781179/16784667968750",
+          "-623107395297/8392333984375"
+        ],
+        "coordinate_errors": [
+          "15567552119533/1292419433593750",
+          "2202902250369/646209716796875"
+        ],
+        "weighted_error": "15567552119533/3877258300781250",
+        "bound": "197079699/33085937500",
+        "passed": true,
+        "origin_slot": 48,
+        "updated_block": 0,
+        "read_state_indices": [
+          48,
+          46
+        ],
+        "perturbation_sign": 1
+      },
+      {
+        "state_index": 50,
+        "state": [
+          "1886587781179/16784667968750",
+          "-22635533640909/335693359375000"
+        ],
+        "coordinate_errors": [
+          "15567552119533/1292419433593750",
+          "88118597150007/25848388671875000"
+        ],
+        "weighted_error": "15567552119533/3877258300781250",
+        "bound": "2836775069/496289062500",
+        "passed": true,
+        "origin_slot": 49,
+        "updated_block": 1,
+        "read_state_indices": [
+          48,
+          49
+        ],
+        "perturbation_sign": -1
+      },
+      {
+        "state_index": 51,
+        "state": [
+          "127254926060677/1174926757812500",
+          "-22635533640909/335693359375000"
+        ],
+        "coordinate_errors": [
+          "102807116354947/12924194335937500",
+          "88118597150007/25848388671875000"
+        ],
+        "weighted_error": "102807116354947/38772583007812500",
+        "bound": "2836775069/496289062500",
+        "passed": true,
+        "origin_slot": 50,
+        "updated_block": 0,
+        "read_state_indices": [
+          48,
+          49
+        ],
+        "perturbation_sign": 1
+      },
+      {
+        "state_index": 52,
+        "state": [
+          "103756390904427/1174926757812500",
+          "-22635533640909/335693359375000"
+        ],
+        "coordinate_errors": [
+          "155676770363803/12924194335937500",
+          "88118597150007/25848388671875000"
+        ],
+        "weighted_error": "155676770363803/38772583007812500",
+        "bound": "2836775069/496289062500",
+        "passed": true,
+        "origin_slot": 51,
+        "updated_block": 0,
+        "read_state_indices": [
+          51,
+          49
+        ],
+        "perturbation_sign": -1
+      },
+      {
+        "state_index": 53,
+        "state": [
+          "103756390904427/1174926757812500",
+          "-872351720144271/11749267578125000"
+        ],
+        "coordinate_errors": [
+          "155676770363803/12924194335937500",
+          "440595484086981/129241943359375000"
+        ],
+        "weighted_error": "155676770363803/38772583007812500",
+        "bound": "2836775069/496289062500",
+        "passed": true,
+        "origin_slot": 52,
+        "updated_block": 1,
+        "read_state_indices": [
+          51,
+          52
+        ],
+        "perturbation_sign": 1
+      },
+      {
+        "state_index": 54,
+        "state": [
+          "1085627914634661/11749267578125000",
+          "-872351720144271/11749267578125000"
+        ],
+        "coordinate_errors": [
+          "1028063642143729/129241943359375000",
+          "440595484086981/129241943359375000"
+        ],
+        "weighted_error": "1028063642143729/387725830078125000",
+        "bound": "2836775069/496289062500",
+        "passed": true,
+        "origin_slot": 53,
+        "updated_block": 0,
+        "read_state_indices": [
+          51,
+          52
+        ],
+        "perturbation_sign": -1
+      },
+      {
+        "state_index": 55,
+        "state": [
+          "1320613266197161/11749267578125000",
+          "-872351720144271/11749267578125000"
+        ],
+        "coordinate_errors": [
+          "1556775225043771/129241943359375000",
+          "440595484086981/129241943359375000"
+        ],
+        "weighted_error": "1556775225043771/387725830078125000",
+        "bound": "13945034513/2481445312500",
+        "passed": true,
+        "origin_slot": 54,
+        "updated_block": 0,
+        "read_state_indices": [
+          54,
+          52
+        ],
+        "perturbation_sign": 1
+      },
+      {
+        "state_index": 56,
+        "state": [
+          "1320613266197161/11749267578125000",
+          "-1980608283893607/29373168945312500"
+        ],
+        "coordinate_errors": [
+          "1556775225043771/129241943359375000",
+          "1101492470920323/323104858398437500"
+        ],
+        "weighted_error": "1556775225043771/387725830078125000",
+        "bound": "13945034513/2481445312500",
+        "passed": true,
+        "origin_slot": 55,
+        "updated_block": 1,
+        "read_state_indices": [
+          54,
+          55
+        ],
+        "perturbation_sign": -1
+      },
+      {
+        "state_index": 57,
+        "state": [
+          "908963171835491/8392333984375000",
+          "-1980608283893607/29373168945312500"
+        ],
+        "coordinate_errors": [
+          "5140310715707807/646209716796875000",
+          "1101492470920323/323104858398437500"
+        ],
+        "weighted_error": "5140310715707807/1938629150390625000",
+        "bound": "13945034513/2481445312500",
+        "passed": true,
+        "origin_slot": 56,
+        "updated_block": 0,
+        "read_state_indices": [
+          54,
+          55
+        ],
+        "perturbation_sign": 1
+      },
+      {
+        "state_index": 58,
+        "state": [
+          "741116492147991/8392333984375000",
+          "-1980608283893607/29373168945312500"
+        ],
+        "coordinate_errors": [
+          "7783883620229693/646209716796875000",
+          "1101492470920323/323104858398437500"
+        ],
+        "weighted_error": "7783883620229693/1938629150390625000",
+        "bound": "13945034513/2481445312500",
+        "passed": true,
+        "origin_slot": 57,
+        "updated_block": 0,
+        "read_state_indices": [
+          57,
+          55
+        ],
+        "perturbation_sign": -1
+      },
+      {
+        "state_index": 59,
+        "state": [
+          "741116492147991/8392333984375000",
+          "-778885610849721/10490417480468750"
+        ],
+        "coordinate_errors": [
+          "7783883620229693/646209716796875000",
+          "2753733051053517/807762145996093750"
+        ],
+        "weighted_error": "7783883620229693/1938629150390625000",
+        "bound": "13945034513/2481445312500",
+        "passed": true,
+        "origin_slot": 58,
+        "updated_block": 1,
+        "read_state_indices": [
+          57,
+          58
+        ],
+        "perturbation_sign": 1
+      },
+      {
+        "state_index": 60,
+        "state": [
+          "969310832999361/10490417480468750",
+          "-778885610849721/10490417480468750"
+        ],
+        "coordinate_errors": [
+          "6425382753580453/807762145996093750",
+          "2753733051053517/807762145996093750"
+        ],
+        "weighted_error": "6425382753580453/2423286437988281250",
+        "bound": "23082496967/4135742187500",
+        "passed": true,
+        "origin_slot": 59,
+        "updated_block": 0,
+        "read_state_indices": [
+          57,
+          58
+        ],
+        "perturbation_sign": -1
+      },
+      {
+        "state_index": 61,
+        "state": [
+          "589559591304368/5245208740234375",
+          "-778885610849721/10490417480468750"
+        ],
+        "coordinate_errors": [
+          "4864930083170711/403881072998046875",
+          "2753733051053517/807762145996093750"
+        ],
+        "weighted_error": "4864930083170711/1211643218994140625",
+        "bound": "23082496967/4135742187500",
+        "passed": true,
+        "origin_slot": 60,
+        "updated_block": 0,
+        "read_state_indices": [
+          60,
+          58
+        ],
+        "perturbation_sign": 1
+      },
+      {
+        "state_index": 62,
+        "state": [
+          "589559591304368/5245208740234375",
+          "-1286109204370971/19073486328125000"
+        ],
+        "coordinate_errors": [
+          "4864930083170711/403881072998046875",
+          "55074683585287563/16155242919921875000"
+        ],
+        "weighted_error": "4864930083170711/1211643218994140625",
+        "bound": "23082496967/4135742187500",
+        "passed": true,
+        "origin_slot": 61,
+        "updated_block": 1,
+        "read_state_indices": [
+          60,
+          61
+        ],
+        "perturbation_sign": -1
+      },
+      {
+        "state_index": 63,
+        "state": [
+          "79534271385327343/734329223632812500",
+          "-1286109204370971/19073486328125000"
+        ],
+        "coordinate_errors": [
+          "64253816293288273/8077621459960937500",
+          "55074683585287563/16155242919921875000"
+        ],
+        "weighted_error": "64253816293288273/24232864379882812500",
+        "bound": "23082496967/4135742187500",
+        "passed": true,
+        "origin_slot": 62,
+        "updated_block": 0,
+        "read_state_indices": [
+          60,
+          61
+        ],
+        "perturbation_sign": 1
+      },
+      {
+        "state_index": 64,
+        "state": [
+          "64847686912671093/734329223632812500",
+          "-1286109204370971/19073486328125000"
+        ],
+        "coordinate_errors": [
+          "97298612905930477/8077621459960937500",
+          "55074683585287563/16155242919921875000"
+        ],
+        "weighted_error": "97298612905930477/24232864379882812500",
+        "bound": "23082496967/4135742187500",
+        "passed": true,
+        "origin_slot": 63,
+        "updated_block": 0,
+        "read_state_indices": [
+          63,
+          61
+        ],
+        "perturbation_sign": -1
+      },
+      {
+        "state_index": 65,
+        "state": [
+          "64847686912671093/734329223632812500",
+          "-49565449081396449/667572021484375000"
+        ],
+        "coordinate_errors": [
+          "97298612905930477/8077621459960937500",
+          "275373440411470329/80776214599609375000"
+        ],
+        "weighted_error": "97298612905930477/24232864379882812500",
+        "bound": "345282091177/62036132812500",
+        "passed": true,
+        "origin_slot": 64,
+        "updated_block": 1,
+        "read_state_indices": [
+          63,
+          64
+        ],
+        "perturbation_sign": 1
+      },
+      {
+        "state_index": 66,
+        "state": [
+          "61683418133990859/667572021484375000",
+          "-49565449081396449/667572021484375000"
+        ],
+        "coordinate_errors": [
+          "642538095240231061/80776214599609375000",
+          "275373440411470329/80776214599609375000"
+        ],
+        "weighted_error": "642538095240231061/242328643798828125000",
+        "bound": "345282091177/62036132812500",
+        "passed": true,
+        "origin_slot": 65,
+        "updated_block": 0,
+        "read_state_indices": [
+          63,
+          64
+        ],
+        "perturbation_sign": -1
+      },
+      {
+        "state_index": 67,
+        "state": [
+          "75034858563678359/667572021484375000",
+          "-49565449081396449/667572021484375000"
+        ],
+        "coordinate_errors": [
+          "972986196751956439/80776214599609375000",
+          "275373440411470329/80776214599609375000"
+        ],
+        "weighted_error": "972986196751956439/242328643798828125000",
+        "bound": "345282091177/62036132812500",
+        "passed": true,
+        "origin_slot": 66,
+        "updated_block": 0,
+        "read_state_indices": [
+          66,
+          64
+        ],
+        "perturbation_sign": 1
+      },
+      {
+        "state_index": 68,
+        "state": [
+          "75034858563678359/667572021484375000",
+          "-1237880101019886213/18358230590820312500"
+        ],
+        "coordinate_errors": [
+          "972986196751956439/80776214599609375000",
+          "688433634875001657/201940536499023437500"
+        ],
+        "weighted_error": "972986196751956439/242328643798828125000",
+        "bound": "345282091177/62036132812500",
+        "passed": true,
+        "origin_slot": 67,
+        "updated_block": 1,
+        "read_state_indices": [
+          66,
+          67
+        ],
+        "perturbation_sign": -1
+      },
+      {
+        "state_index": 69,
+        "state": [
+          "51645630290450629/476837158203125000",
+          "-1237880101019886213/18358230590820312500"
+        ],
+        "coordinate_errors": [
+          "3212690408746057763/403881072998046875000",
+          "688433634875001657/201940536499023437500"
+        ],
+        "weighted_error": "3212690408746057763/1211643218994140625000",
+        "bound": "345282091177/62036132812500",
+        "passed": true,
+        "origin_slot": 68,
+        "updated_block": 0,
+        "read_state_indices": [
+          66,
+          67
+        ],
+        "perturbation_sign": 1
+      },
+      {
+        "state_index": 70,
+        "state": [
+          "42108887126388129/476837158203125000",
+          "-1237880101019886213/18358230590820312500"
+        ],
+        "coordinate_errors": [
+          "4864931051214879737/403881072998046875000",
+          "688433634875001657/201940536499023437500"
+        ],
+        "weighted_error": "4864931051214879737/1211643218994140625000",
+        "bound": "1724499729229/310180664062500",
+        "passed": true,
+        "origin_slot": 69,
+        "updated_block": 0,
+        "read_state_indices": [
+          69,
+          67
+        ],
+        "perturbation_sign": -1
+      },
+      {
+        "state_index": 71,
+        "state": [
+          "42108887126388129/476837158203125000",
+          "-243401759540815932/3278255462646484375"
+        ],
+        "coordinate_errors": [
+          "4864931051214879737/403881072998046875000",
+          "860542052025639264/252425670623779296875"
+        ],
+        "weighted_error": "4864931051214879737/1211643218994140625000",
+        "bound": "1724499729229/310180664062500",
+        "passed": true,
+        "origin_slot": 70,
+        "updated_block": 1,
+        "read_state_indices": [
+          69,
+          70
+        ],
+        "perturbation_sign": 1
+      },
+      {
+        "state_index": 72,
+        "state": [
+          "302909643499473687/3278255462646484375",
+          "-243401759540815932/3278255462646484375"
+        ],
+        "coordinate_errors": [
+          "2007931480081541726/252425670623779296875",
+          "860542052025639264/252425670623779296875"
+        ],
+        "weighted_error": "2007931480081541726/757277011871337890625",
+        "bound": "1724499729229/310180664062500",
+        "passed": true,
+        "origin_slot": 71,
+        "updated_block": 0,
+        "read_state_indices": [
+          69,
+          70
+        ],
+        "perturbation_sign": -1
+      },
+      {
+        "state_index": 73,
+        "state": [
+          "736949505504806749/6556510925292968750",
+          "-243401759540815932/3278255462646484375"
+        ],
+        "coordinate_errors": [
+          "6081163864788088423/504851341247558593750",
+          "860542052025639264/252425670623779296875"
+        ],
+        "weighted_error": "6081163864788088423/1514554023742675781250",
+        "bound": "1724499729229/310180664062500",
+        "passed": true,
+        "origin_slot": 72,
+        "updated_block": 0,
+        "read_state_indices": [
+          72,
+          70
+        ],
+        "perturbation_sign": 1
+      },
+      {
+        "state_index": 74,
+        "state": [
+          "736949505504806749/6556510925292968750",
+          "-8842000714553038629/131130218505859375000"
+        ],
+        "coordinate_errors": [
+          "6081163864788088423/504851341247558593750",
+          "34421682284103525567/10097026824951171875000"
+        ],
+        "weighted_error": "6081163864788088423/1514554023742675781250",
+        "bound": "1724499729229/310180664062500",
+        "passed": true,
+        "origin_slot": 73,
+        "updated_block": 1,
+        "read_state_indices": [
+          72,
+          73
+        ],
+        "perturbation_sign": -1
+      },
+      {
+        "state_index": 75,
+        "state": [
+          "49708919099206227337/458955764770507812500",
+          "-8842000714553038629/131130218505859375000"
+        ],
+        "coordinate_errors": [
+          "40158629500448188207/5048513412475585937500",
+          "34421682284103525567/10097026824951171875000"
+        ],
+        "weighted_error": "40158629500448188207/15145540237426757812500",
+        "bound": "2872892397611/516967773437500",
+        "passed": true,
+        "origin_slot": 74,
+        "updated_block": 0,
+        "read_state_indices": [
+          72,
+          73
+        ],
+        "perturbation_sign": 1
+      },
+      {
+        "state_index": 76,
+        "state": [
+          "40529803803796071087/458955764770507812500",
+          "-8842000714553038629/131130218505859375000"
+        ],
+        "coordinate_errors": [
+          "60811638749063530543/5048513412475585937500",
+          "34421682284103525567/10097026824951171875000"
+        ],
+        "weighted_error": "60811638749063530543/15145540237426757812500",
+        "bound": "2872892397611/516967773437500",
+        "passed": true,
+        "origin_slot": 75,
+        "updated_block": 0,
+        "read_state_indices": [
+          75,
+          73
+        ],
+        "perturbation_sign": -1
+      },
+      {
+        "state_index": 77,
+        "state": [
+          "40529803803796071087/458955764770507812500",
+          "-340762463467847310951/4589557647705078125000"
+        ],
+        "coordinate_errors": [
+          "60811638749063530543/5048513412475585937500",
+          "172108411622882920461/50485134124755859375000"
+        ],
+        "weighted_error": "60811638749063530543/15145540237426757812500",
+        "bound": "2872892397611/516967773437500",
+        "passed": true,
+        "origin_slot": 76,
+        "updated_block": 1,
+        "read_state_indices": [
+          75,
+          76
+        ],
+        "perturbation_sign": 1
+      },
+      {
+        "state_index": 78,
+        "state": [
+          "424073501046632282541/4589557647705078125000",
+          "-340762463467847310951/4589557647705078125000"
+        ],
+        "coordinate_errors": [
+          "401586294395248017049/50485134124755859375000",
+          "172108411622882920461/50485134124755859375000"
+        ],
+        "weighted_error": "401586294395248017049/151455402374267578125000",
+        "bound": "2872892397611/516967773437500",
+        "passed": true,
+        "origin_slot": 77,
+        "updated_block": 0,
+        "read_state_indices": [
+          75,
+          76
+        ],
+        "perturbation_sign": -1
+      },
+      {
+        "state_index": 79,
+        "state": [
+          "515864654000733845041/4589557647705078125000",
+          "-340762463467847310951/4589557647705078125000"
+        ],
+        "coordinate_errors": [
+          "608116388099869170451/50485134124755859375000",
+          "172108411622882920461/50485134124755859375000"
+        ],
+        "weighted_error": "608116388099869170451/151455402374267578125000",
+        "bound": "2872892397611/516967773437500",
+        "passed": true,
+        "origin_slot": 78,
+        "updated_block": 0,
+        "read_state_indices": [
+          78,
+          76
+        ],
+        "perturbation_sign": 1
+      },
+      {
+        "state_index": 80,
+        "state": [
+          "515864654000733845041/4589557647705078125000",
+          "-773675062449706319667/11473894119262695312500"
+        ],
+        "coordinate_errors": [
+          "608116388099869170451/50485134124755859375000",
+          "430271029361824233663/126212835311889648437500"
+        ],
+        "weighted_error": "608116388099869170451/151455402374267578125000",
+        "bound": "43085743057541/7754516601562500",
+        "passed": true,
+        "origin_slot": 79,
+        "updated_block": 1,
+        "read_state_indices": [
+          78,
+          79
+        ],
+        "perturbation_sign": -1
+      },
+      {
+        "state_index": 81,
+        "state": [
+          "355063707804028049771/3278255462646484375000",
+          "-773675062449706319667/11473894119262695312500"
+        ],
+        "coordinate_errors": [
+          "2007931471369144207367/252425670623779296875000",
+          "430271029361824233663/126212835311889648437500"
+        ],
+        "weighted_error": "2007931471369144207367/757277011871337890625000",
+        "bound": "43085743057541/7754516601562500",
+        "passed": true,
+        "origin_slot": 80,
+        "updated_block": 0,
+        "read_state_indices": [
+          78,
+          79
+        ],
+        "perturbation_sign": 1
+      },
+      {
+        "state_index": 82,
+        "state": [
+          "289498598551098362271/3278255462646484375000",
+          "-773675062449706319667/11473894119262695312500"
+        ],
+        "coordinate_errors": [
+          "3040581941106441730133/252425670623779296875000",
+          "430271029361824233663/126212835311889648437500"
+        ],
+        "weighted_error": "3040581941106441730133/757277011871337890625000",
+        "bound": "43085743057541/7754516601562500",
+        "passed": true,
+        "origin_slot": 81,
+        "updated_block": 0,
+        "read_state_indices": [
+          81,
+          79
+        ],
+        "perturbation_sign": -1
+      },
+      {
+        "state_index": 83,
+        "state": [
+          "289498598551098362271/3278255462646484375000",
+          "-304252199536724921151/4097819328308105468750"
+        ],
+        "coordinate_errors": [
+          "3040581941106441730133/252425670623779296875000",
+          "1075677573556334553627/315532088279724121093750"
+        ],
+        "weighted_error": "3040581941106441730133/757277011871337890625000",
+        "bound": "43085743057541/7754516601562500",
+        "passed": true,
+        "origin_slot": 82,
+        "updated_block": 1,
+        "read_state_indices": [
+          81,
+          82
+        ],
+        "perturbation_sign": 1
+      },
+      {
+        "state_index": 84,
+        "state": [
+          "378637054521711229491/4097819328308105468750",
+          "-304252199536724921151/4097819328308105468750"
+        ],
+        "coordinate_errors": [
+          "2509914338754504860443/315532088279724121093750",
+          "1075677573556334553627/315532088279724121093750"
+        ],
+        "weighted_error": "2509914338754504860443/946596264839172363281250",
+        "bound": "43085743057541/7754516601562500",
+        "passed": true,
+        "origin_slot": 83,
+        "updated_block": 0,
+        "read_state_indices": [
+          81,
+          82
+        ],
+        "perturbation_sign": -1
+      },
+      {
+        "state_index": 85,
+        "state": [
+          "230296720543936669433/2048909664154052734375",
+          "-304252199536724921151/4097819328308105468750"
+        ],
+        "coordinate_errors": [
+          "1900363713419988780716/157766044139862060546875",
+          "1075677573556334553627/315532088279724121093750"
+        ],
+        "weighted_error": "1900363713419988780716/473298132419586181640625",
+        "bound": "215413429474457/38772583007812500",
+        "passed": true,
+        "origin_slot": 84,
+        "updated_block": 0,
+        "read_state_indices": [
+          84,
+          82
+        ],
+        "perturbation_sign": 1
+      },
+      {
+        "state_index": 86,
+        "state": [
+          "230296720543936669433/2048909664154052734375",
+          "-5526250446006172660161/81956386566162109375000"
+        ],
+        "coordinate_errors": [
+          "1900363713419988780716/157766044139862060546875",
+          "21513551472954392667603/6310641765594482421875000"
+        ],
+        "weighted_error": "1900363713419988780716/473298132419586181640625",
+        "bound": "215413429474457/38772583007812500",
+        "passed": true,
+        "origin_slot": 85,
+        "updated_block": 1,
+        "read_state_indices": [
+          84,
+          85
+        ],
+        "perturbation_sign": -1
+      },
+      {
+        "state_index": 87,
+        "state": [
+          "31068074432354281827283/286847352981567382812500",
+          "-5526250446006172660161/81956386566162109375000"
+        ],
+        "coordinate_errors": [
+          "25099143386634404787613/3155320882797241210937500",
+          "21513551472954392667603/6310641765594482421875000"
+        ],
+        "weighted_error": "25099143386634404787613/9465962648391723632812500",
+        "bound": "215413429474457/38772583007812500",
+        "passed": true,
+        "origin_slot": 86,
+        "updated_block": 0,
+        "read_state_indices": [
+          84,
+          85
+        ],
+        "perturbation_sign": 1
+      },
+      {
+        "state_index": 88,
+        "state": [
+          "25331127372722934171033/286847352981567382812500",
+          "-5526250446006172660161/81956386566162109375000"
+        ],
+        "coordinate_errors": [
+          "38007274269310419431137/3155320882797241210937500",
+          "21513551472954392667603/6310641765594482421875000"
+        ],
+        "weighted_error": "38007274269310419431137/9465962648391723632812500",
+        "bound": "215413429474457/38772583007812500",
+        "passed": true,
+        "origin_slot": 87,
+        "updated_block": 0,
+        "read_state_indices": [
+          87,
+          85
+        ],
+        "perturbation_sign": -1
+      },
+      {
+        "state_index": 89,
+        "state": [
+          "25331127372722934171033/286847352981567382812500",
+          "-212976539676703789861059/2868473529815673828125000"
+        ],
+        "coordinate_errors": [
+          "38007274269310419431137/3155320882797241210937500",
+          "107567757366593250971649/31553208827972412109375000"
+        ],
+        "weighted_error": "38007274269310419431137/9465962648391723632812500",
+        "bound": "215413429474457/38772583007812500",
+        "passed": true,
+        "origin_slot": 88,
+        "updated_block": 1,
+        "read_state_indices": [
+          87,
+          88
+        ],
+        "perturbation_sign": 1
+      },
+      {
+        "state_index": 90,
+        "state": [
+          "265045938166524182730369/2868473529815673828125000",
+          "-212976539676703789861059/2868473529815673828125000"
+        ],
+        "coordinate_errors": [
+          "250991433860860943090941/31553208827972412109375000",
+          "107567757366593250971649/31553208827972412109375000"
+        ],
+        "weighted_error": "250991433860860943090941/94659626483917236328125000",
+        "bound": "359012191915263/64620971679687500",
+        "passed": true,
+        "origin_slot": 89,
+        "updated_block": 0,
+        "read_state_indices": [
+          87,
+          88
+        ],
+        "perturbation_sign": -1
+      },
+      {
+        "state_index": 91,
+        "state": [
+          "322415408762837659292869/2868473529815673828125000",
+          "-212976539676703789861059/2868473529815673828125000"
+        ],
+        "coordinate_errors": [
+          "380072742698587299096559/31553208827972412109375000",
+          "107567757366593250971649/31553208827972412109375000"
+        ],
+        "weighted_error": "380072742698587299096559/94659626483917236328125000",
+        "bound": "359012191915263/64620971679687500",
+        "passed": true,
+        "origin_slot": 90,
+        "updated_block": 0,
+        "read_state_indices": [
+          90,
+          88
+        ],
+        "perturbation_sign": 1
+      },
+      {
+        "state_index": 92,
+        "state": [
+          "322415408762837659292869/2868473529815673828125000",
+          "-483546914024876946720753/7171183824539184570312500"
+        ],
+        "coordinate_errors": [
+          "380072742698587299096559/31553208827972412109375000",
+          "268919393419224679821717/78883022069931030273437500"
+        ],
+        "weighted_error": "380072742698587299096559/94659626483917236328125000",
+        "bound": "359012191915263/64620971679687500",
+        "passed": true,
+        "origin_slot": 91,
+        "updated_block": 1,
+        "read_state_indices": [
+          90,
+          91
+        ],
+        "perturbation_sign": -1
+      },
+      {
+        "state_index": 93,
+        "state": [
+          "221914817373532150885439/2048909664154052734375000",
+          "-483546914024876946720753/7171183824539184570312500"
+        ],
+        "coordinate_errors": [
+          "1254957169298840852553803/157766044139862060546875000",
+          "268919393419224679821717/78883022069931030273437500"
+        ],
+        "weighted_error": "1254957169298840852553803/473298132419586181640625000",
+        "bound": "359012191915263/64620971679687500",
+        "passed": true,
+        "origin_slot": 92,
+        "updated_block": 0,
+        "read_state_indices": [
+          90,
+          91
+        ],
+        "perturbation_sign": 1
+      },
+      {
+        "state_index": 94,
+        "state": [
+          "180936624090451096197939/2048909664154052734375000",
+          "-483546914024876946720753/7171183824539184570312500"
+        ],
+        "coordinate_errors": [
+          "1900363713498400358383697/157766044139862060546875000",
+          "268919393419224679821717/78883022069931030273437500"
+        ],
+        "weighted_error": "1900363713498400358383697/473298132419586181640625000",
+        "bound": "359012191915263/64620971679687500",
+        "passed": true,
+        "origin_slot": 93,
+        "updated_block": 0,
+        "read_state_indices": [
+          93,
+          91
+        ],
+        "perturbation_sign": -1
+      },
+      {
+        "state_index": 95,
+        "state": [
+          "180936624090451096197939/2048909664154052734375000",
+          "-95078812355724710387367/1280568540096282958984375"
+        ],
+        "coordinate_errors": [
+          "1900363713498400358383697/157766044139862060546875000",
+          "336149241774713832639759/98603777587413787841796875"
+        ],
+        "weighted_error": "1900363713498400358383697/473298132419586181640625000",
+        "bound": "5385121735475953/969314575195312500",
+        "passed": true,
+        "origin_slot": 94,
+        "updated_block": 1,
+        "read_state_indices": [
+          93,
+          94
+        ],
+        "perturbation_sign": 1
+      },
+      {
+        "state_index": 96,
+        "state": [
+          "118324079538697920259272/1280568540096282958984375",
+          "-95078812355724710387367/1280568540096282958984375"
+        ],
+        "coordinate_errors": [
+          "784348230809719368551681/98603777587413787841796875",
+          "336149241774713832639759/98603777587413787841796875"
+        ],
+        "weighted_error": "784348230809719368551681/295811332762241363525390625",
+        "bound": "5385121735475953/969314575195312500",
+        "passed": true,
+        "origin_slot": 95,
+        "updated_block": 0,
+        "read_state_indices": [
+          93,
+          94
+        ],
+        "perturbation_sign": -1
+      },
+      {
+        "state_index": 97,
+        "state": [
+          "287870900681247158877919/2561137080192565917968750",
+          "-95078812355724710387367/1280568540096282958984375"
+        ],
+        "coordinate_errors": [
+          "2375454641877112776568513/197207555174827575683593750",
+          "336149241774713832639759/98603777587413787841796875"
+        ],
+        "weighted_error": "2375454641877112776568513/591622665524482727050781250",
+        "bound": "5385121735475953/969314575195312500",
+        "passed": true,
+        "origin_slot": 96,
+        "updated_block": 0,
+        "read_state_indices": [
+          96,
+          94
+        ],
+        "perturbation_sign": 1
+      },
+      {
+        "state_index": 98,
+        "state": [
+          "287870900681247158877919/2561137080192565917968750",
+          "-3453906528748552624253949/51222741603851318359375000"
+        ],
+        "coordinate_errors": [
+          "2375454641877112776568513/197207555174827575683593750",
+          "13445969671005002619945927/3944151103496551513671875000"
+        ],
+        "weighted_error": "2375454641877112776568513/591622665524482727050781250",
+        "bound": "5385121735475953/969314575195312500",
+        "passed": true,
+        "origin_slot": 97,
+        "updated_block": 1,
+        "read_state_indices": [
+          96,
+          97
+        ],
+        "perturbation_sign": -1
+      },
+      {
+        "state_index": 99,
+        "state": [
+          "19417546520179579649726797/179279595613479614257812500",
+          "-3453906528748552624253949/51222741603851318359375000"
+        ],
+        "coordinate_errors": [
+          "15686964616186191576682267/1972075551748275756835937500",
+          "13445969671005002619945927/3944151103496551513671875000"
+        ],
+        "weighted_error": "15686964616186191576682267/5916226655244827270507812500",
+        "bound": "5385121735475953/969314575195312500",
+        "passed": true,
+        "origin_slot": 98,
+        "updated_block": 0,
+        "read_state_indices": [
+          96,
+          97
+        ],
+        "perturbation_sign": 1
+      },
+      {
+        "state_index": 100,
+        "state": [
+          "15831954607909987364570547/179279595613479614257812500",
+          "-3453906528748552624253949/51222741603851318359375000"
+        ],
+        "coordinate_errors": [
+          "23754546418779323560036483/1972075551748275756835937500",
+          "13445969671005002619945927/3944151103496551513671875000"
+        ],
+        "weighted_error": "23754546418779323560036483/5916226655244827270507812500",
+        "bound": "26925486390873781/4846572875976562500",
+        "passed": true,
+        "origin_slot": 99,
+        "updated_block": 0,
+        "read_state_indices": [
+          99,
+          97
+        ],
+        "perturbation_sign": -1
+      },
+      {
+        "state_index": 101,
+        "state": [
+          "15831954607909987364570547/179279595613479614257812500",
+          "-133110337298023561647812031/1792795956134796142578125000"
+        ],
+        "coordinate_errors": [
+          "23754546418779323560036483/1972075551748275756835937500",
+          "67229848355041404688432341/19720755517482757568359375000"
+        ],
+        "weighted_error": "23754546418779323560036483/5916226655244827270507812500",
+        "bound": "26925486390873781/4846572875976562500",
+        "passed": true,
+        "origin_slot": 100,
+        "updated_block": 1,
+        "read_state_indices": [
+          99,
+          100
+        ],
+        "perturbation_sign": 1
+      },
+      {
+        "state_index": 102,
+        "state": [
+          "165653711354189025261760821/1792795956134796142578125000",
+          "-133110337298023561647812031/1792795956134796142578125000"
+        ],
+        "coordinate_errors": [
+          "156869646161812567823755969/19720755517482757568359375000",
+          "67229848355041404688432341/19720755517482757568359375000"
+        ],
+        "weighted_error": "156869646161812567823755969/59162266552448272705078125000",
+        "bound": "26925486390873781/4846572875976562500",
+        "passed": true,
+        "origin_slot": 101,
+        "updated_block": 0,
+        "read_state_indices": [
+          99,
+          100
+        ],
+        "perturbation_sign": -1
+      },
+      {
+        "state_index": 103,
+        "state": [
+          "201509630476884948113323321/1792795956134796142578125000",
+          "-133110337298023561647812031/1792795956134796142578125000"
+        ],
+        "coordinate_errors": [
+          "237545464187842583543431531/19720755517482757568359375000",
+          "67229848355041404688432341/19720755517482757568359375000"
+        ],
+        "weighted_error": "237545464187842583543431531/59162266552448272705078125000",
+        "bound": "26925486390873781/4846572875976562500",
+        "passed": true,
+        "origin_slot": 102,
+        "updated_block": 0,
+        "read_state_indices": [
+          102,
+          100
+        ],
+        "perturbation_sign": 1
+      },
+      {
+        "state_index": 104,
+        "state": [
+          "201509630476884948113323321/1792795956134796142578125000",
+          "-302216821265492386172830527/4481989890336990356445312500"
+        ],
+        "coordinate_errors": [
+          "237545464187842583543431531/19720755517482757568359375000",
+          "168074620887628185692614203/49301888793706893920898437500"
+        ],
+        "weighted_error": "237545464187842583543431531/59162266552448272705078125000",
+        "bound": "26925486390873781/4846572875976562500",
+        "passed": true,
+        "origin_slot": 103,
+        "updated_block": 1,
+        "read_state_indices": [
+          102,
+          103
+        ],
+        "perturbation_sign": -1
+      },
+      {
+        "state_index": 105,
+        "state": [
+          "138696760858421725881406451/1280568540096282958984375000",
+          "-302216821265492386172830527/4481989890336990356445312500"
+        ],
+        "coordinate_errors": [
+          "784348230809013664352671727/98603777587413787841796875000",
+          "168074620887628185692614203/49301888793706893920898437500"
+        ],
+        "weighted_error": "784348230809013664352671727/295811332762241363525390625000",
+        "bound": "44875729127118979/8077621459960937500",
+        "passed": true,
+        "origin_slot": 104,
+        "updated_block": 0,
+        "read_state_indices": [
+          102,
+          103
+        ],
+        "perturbation_sign": 1
+      },
+      {
+        "state_index": 106,
+        "state": [
+          "113085390056496066701718951/1280568540096282958984375000",
+          "-302216821265492386172830527/4481989890336990356445312500"
+        ],
+        "coordinate_errors": [
+          "1187727320939262092483265773/98603777587413787841796875000",
+          "168074620887628185692614203/49301888793706893920898437500"
+        ],
+        "weighted_error": "1187727320939262092483265773/295811332762241363525390625000",
+        "bound": "44875729127118979/8077621459960937500",
+        "passed": true,
+        "origin_slot": 105,
+        "updated_block": 0,
+        "read_state_indices": [
+          105,
+          103
+        ],
+        "perturbation_sign": -1
+      },
+      {
+        "state_index": 107,
+        "state": [
+          "113085390056496066701718951/1280568540096282958984375000",
+          "-118848515444664855089706981/1600710675120353698730468750"
+        ],
+        "coordinate_errors": [
+          "1187727320939262092483265773/98603777587413787841796875000",
+          "420186552219082757923062537/123254721984267234802246093750"
+        ],
+        "weighted_error": "1187727320939262092483265773/295811332762241363525390625000",
+        "bound": "44875729127118979/8077621459960937500",
+        "passed": true,
+        "origin_slot": 106,
+        "updated_block": 1,
+        "read_state_indices": [
+          105,
+          106
+        ],
+        "perturbation_sign": 1
+      },
+      {
+        "state_index": 108,
+        "state": [
+          "147905099423384337222870021/1600710675120353698730468750",
+          "-118848515444664855089706981/1600710675120353698730468750"
+        ],
+        "coordinate_errors": [
+          "980435288511230069483539633/123254721984267234802246093750",
+          "420186552219082757923062537/123254721984267234802246093750"
+        ],
+        "weighted_error": "980435288511230069483539633/369764165952801704406738281250",
+        "bound": "44875729127118979/8077621459960937500",
+        "passed": true,
+        "origin_slot": 107,
+        "updated_block": 0,
+        "read_state_indices": [
+          105,
+          106
+        ],
+        "perturbation_sign": -1
+      },
+      {
+        "state_index": 109,
+        "state": [
+          "89959656462895705598739698/800355337560176849365234375",
+          "-118848515444664855089706981/1600710675120353698730468750"
+        ],
+        "coordinate_errors": [
+          "742329575587057313280691121/61627360992133617401123046875",
+          "420186552219082757923062537/123254721984267234802246093750"
+        ],
+        "weighted_error": "742329575587057313280691121/184882082976400852203369140625",
+        "bound": "44875729127118979/8077621459960937500",
+        "passed": true,
+        "origin_slot": 108,
+        "updated_block": 0,
+        "read_state_indices": [
+          108,
+          106
+        ],
+        "perturbation_sign": 1
+      },
+      {
+        "state_index": 110,
+        "state": [
+          "89959656462895705598739698/800355337560176849365234375",
+          "-2158691580467797642563598041/32014213502407073974609375000"
+        ],
+        "coordinate_errors": [
+          "742329575587057313280691121/61627360992133617401123046875",
+          "8403731044381803202290450843/2465094439685344696044921875000"
+        ],
+        "weighted_error": "742329575587057313280691121/184882082976400852203369140625",
+        "bound": "673135447760760749/121164321899414062500",
+        "passed": true,
+        "origin_slot": 109,
+        "updated_block": 1,
+        "read_state_indices": [
+          108,
+          109
+        ],
+        "perturbation_sign": -1
+      },
+      {
+        "state_index": 111,
+        "state": [
+          "12135966575111860662648322423/112049747258424758911132812500",
+          "-2158691580467797642563598041/32014213502407073974609375000"
+        ],
+        "coordinate_errors": [
+          "9804352885112226932686234153/1232547219842672348022460937500",
+          "8403731044381803202290450843/2465094439685344696044921875000"
+        ],
+        "weighted_error": "9804352885112226932686234153/3697641659528017044067382812500",
+        "bound": "673135447760760749/121164321899414062500",
+        "passed": true,
+        "origin_slot": 110,
+        "updated_block": 0,
+        "read_state_indices": [
+          108,
+          109
+        ],
+        "perturbation_sign": 1
+      },
+      {
+        "state_index": 112,
+        "state": [
+          "9894971629943365484425666173/112049747258424758911132812500",
+          "-2158691580467797642563598041/32014213502407073974609375000"
+        ],
+        "coordinate_errors": [
+          "14846591511741220027762984597/1232547219842672348022460937500",
+          "8403731044381803202290450843/2465094439685344696044921875000"
+        ],
+        "weighted_error": "14846591511741220027762984597/3697641659528017044067382812500",
+        "bound": "673135447760760749/121164321899414062500",
+        "passed": true,
+        "origin_slot": 111,
+        "updated_block": 0,
+        "read_state_indices": [
+          111,
+          109
+        ],
+        "perturbation_sign": -1
+      },
+      {
+        "state_index": 113,
+        "state": [
+          "9894971629943365484425666173/112049747258424758911132812500",
+          "-83193960811265479266744370779/1120497472584247589111328125000"
+        ],
+        "coordinate_errors": [
+          "14846591511741220027762984597/1232547219842672348022460937500",
+          "42018655221909163535750578569/12325472198426723480224609375000"
+        ],
+        "weighted_error": "14846591511741220027762984597/3697641659528017044067382812500",
+        "bound": "673135447760760749/121164321899414062500",
+        "passed": true,
+        "origin_slot": 112,
+        "updated_block": 1,
+        "read_state_indices": [
+          111,
+          112
+        ],
+        "perturbation_sign": 1
+      },
+      {
+        "state_index": 114,
+        "state": [
+          "103533569596369143488098034889/1120497472584247589111328125000",
+          "-83193960811265479266744370779/1120497472584247589111328125000"
+        ],
+        "coordinate_errors": [
+          "98043528851121825195374741221/12325472198426723480224609375000",
+          "42018655221909163535750578569/12325472198426723480224609375000"
+        ],
+        "weighted_error": "98043528851121825195374741221/36976416595280170440673828125000",
+        "bound": "673135447760760749/121164321899414062500",
+        "passed": true,
+        "origin_slot": 113,
+        "updated_block": 0,
+        "read_state_indices": [
+          111,
+          112
+        ],
+        "perturbation_sign": -1
+      },
+      {
+        "state_index": 115,
+        "state": [
+          "125943519048054095270324597389/1120497472584247589111328125000",
+          "-83193960811265479266744370779/1120497472584247589111328125000"
+        ],
+        "coordinate_errors": [
+          "148465915117412644409117446279/12325472198426723480224609375000",
+          "42018655221909163535750578569/12325472198426723480224609375000"
+        ],
+        "weighted_error": "148465915117412644409117446279/36976416595280170440673828125000",
+        "bound": "3365676260511755873/605821609497070312500",
+        "passed": true,
+        "origin_slot": 114,
+        "updated_block": 0,
+        "read_state_indices": [
+          114,
+          112
+        ],
+        "perturbation_sign": 1
+      },
+      {
+        "state_index": 116,
+        "state": [
+          "125943519048054095270324597389/1120497472584247589111328125000",
+          "-188885513290932240008270318493/2801243681460618972778320312500"
+        ],
+        "coordinate_errors": [
+          "148465915117412644409117446279/12325472198426723480224609375000",
+          "105046638054773130905120246577/30813680496066808700561523437500"
+        ],
+        "weighted_error": "148465915117412644409117446279/36976416595280170440673828125000",
+        "bound": "3365676260511755873/605821609497070312500",
+        "passed": true,
+        "origin_slot": 115,
+        "updated_block": 1,
+        "read_state_indices": [
+          114,
+          115
+        ],
+        "perturbation_sign": -1
+      },
+      {
+        "state_index": 117,
+        "state": [
+          "86685475536513255860081095559/800355337560176849365234375000",
+          "-188885513290932240008270318493/2801243681460618972778320312500"
+        ],
+        "coordinate_errors": [
+          "490217644255608683403978733043/61627360992133617401123046875000",
+          "105046638054773130905120246577/30813680496066808700561523437500"
+        ],
+        "weighted_error": "490217644255608683403978733043/184882082976400852203369140625000",
+        "bound": "3365676260511755873/605821609497070312500",
+        "passed": true,
+        "origin_slot": 116,
+        "updated_block": 0,
+        "read_state_indices": [
+          114,
+          115
+        ],
+        "perturbation_sign": 1
+      },
+      {
+        "state_index": 118,
+        "state": [
+          "70678368785309718872776408059/800355337560176849365234375000",
+          "-188885513290932240008270318493/2801243681460618972778320312500"
+        ],
+        "coordinate_errors": [
+          "742329575587063664618482204457/61627360992133617401123046875000",
+          "105046638054773130905120246577/30813680496066808700561523437500"
+        ],
+        "weighted_error": "742329575587063664618482204457/184882082976400852203369140625000",
+        "bound": "3365676260511755873/605821609497070312500",
+        "passed": true,
+        "origin_slot": 117,
+        "updated_block": 0,
+        "read_state_indices": [
+          117,
+          115
+        ],
+        "perturbation_sign": -1
+      },
+      {
+        "state_index": 119,
+        "state": [
+          "70678368785309718872776408059/800355337560176849365234375000",
+          "-37140161076457807567508173602/500222085975110530853271484375"
+        ],
+        "coordinate_errors": [
+          "742329575587063664618482204457/61627360992133617401123046875000",
+          "131308297568466468953012179854/38517100620083510875701904296875"
+        ],
+        "weighted_error": "742329575587063664618482204457/184882082976400852203369140625000",
+        "bound": "3365676260511755873/605821609497070312500",
+        "passed": true,
+        "origin_slot": 118,
+        "updated_block": 1,
+        "read_state_indices": [
+          117,
+          118
+        ],
+        "perturbation_sign": 1
+      },
+      {
+        "state_index": 120,
+        "state": [
+          "46220343569807659098191391657/500222085975110530853271484375",
+          "-37140161076457807567508173602/500222085975110530853271484375"
+        ],
+        "coordinate_errors": [
+          "306386027659755260578178858036/38517100620083510875701904296875",
+          "131308297568466468953012179854/38517100620083510875701904296875"
+        ],
+        "weighted_error": "306386027659755260578178858036/115551301860250532627105712890625",
+        "bound": "5609459781991561207/1009702682495117187500",
+        "passed": true,
+        "origin_slot": 119,
+        "updated_block": 0,
+        "read_state_indices": [
+          117,
+          118
+        ],
+        "perturbation_sign": -1
+      },
+      {
+        "state_index": 121,
+        "state": [
+          "112449570578619739430513642689/1000444171950221061706542968750",
+          "-37140161076457807567508173602/500222085975110530853271484375"
+        ],
+        "coordinate_errors": [
+          "927911969483829913871718455803/77034201240167021751403808593750",
+          "131308297568466468953012179854/38517100620083510875701904296875"
+        ],
+        "weighted_error": "927911969483829913871718455803/231102603720501065254211425781250",
+        "bound": "5609459781991561207/1009702682495117187500",
+        "passed": true,
+        "origin_slot": 120,
+        "updated_block": 0,
+        "read_state_indices": [
+          120,
+          118
+        ],
+        "perturbation_sign": 1
+      },
+      {
+        "state_index": 122,
+        "state": [
+          "112449570578619739430513642689/1000444171950221061706542968750",
+          "-1349182237792373096873892694869/20008883439004421234130859375000"
+        ],
+        "coordinate_errors": [
+          "927911969483829913871718455803/77034201240167021751403808593750",
+          "5252331902738660090514949995087/1540684024803340435028076171875000"
+        ],
+        "weighted_error": "927911969483829913871718455803/231102603720501065254211425781250",
+        "bound": "5609459781991561207/1009702682495117187500",
+        "passed": true,
+        "origin_slot": 121,
+        "updated_block": 1,
+        "read_state_indices": [
+          120,
+          121
+        ],
+        "perturbation_sign": -1
+      },
+      {
+        "state_index": 123,
+        "state": [
+          "7584979109444909524589323183057/70031092036515474319458007812500",
+          "-1349182237792373096873892694869/20008883439004421234130859375000"
+        ],
+        "coordinate_errors": [
+          "6127720553195104547704234701127/770342012401670217514038085937500",
+          "5252331902738660090514949995087/1540684024803340435028076171875000"
+        ],
+        "weighted_error": "6127720553195104547704234701127/2311026037205010652542114257812500",
+        "bound": "5609459781991561207/1009702682495117187500",
+        "passed": true,
+        "origin_slot": 122,
+        "updated_block": 0,
+        "read_state_indices": [
+          120,
+          121
+        ],
+        "perturbation_sign": 1
+      },
+      {
+        "state_index": 124,
+        "state": [
+          "6184357268714600038200163026807/70031092036515474319458007812500",
+          "-1349182237792373096873892694869/20008883439004421234130859375000"
+        ],
+        "coordinate_errors": [
+          "9279119694838299802576527017623/770342012401670217514038085937500",
+          "5252331902738660090514949995087/1540684024803340435028076171875000"
+        ],
+        "weighted_error": "9279119694838299802576527017623/2311026037205010652542114257812500",
+        "bound": "5609459781991561207/1009702682495117187500",
+        "passed": true,
+        "origin_slot": 123,
+        "updated_block": 0,
+        "read_state_indices": [
+          123,
+          121
+        ],
+        "perturbation_sign": -1
+      },
+      {
+        "state_index": 125,
+        "state": [
+          "6184357268714600038200163026807/70031092036515474319458007812500",
+          "-51996225507040931320846988399511/700310920365154743194580078125000"
+        ],
+        "coordinate_errors": [
+          "9279119694838299802576527017623/770342012401670217514038085937500",
+          "26261659513693301780293434894621/7703420124016702175140380859375000"
+        ],
+        "weighted_error": "9279119694838299802576527017623/2311026037205010652542114257812500",
+        "bound": "84141892816705226617/15145540237426757812500",
+        "passed": true,
+        "origin_slot": 124,
+        "updated_block": 1,
+        "read_state_indices": [
+          123,
+          124
+        ],
+        "perturbation_sign": 1
+      }
+    ]
+  },
+  "no_common_weight_switching_counterexample": {
+    "matrices": [
+      [
+        [
+          "0",
+          "2"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ],
+      [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "2",
+          "0"
+        ]
+      ]
+    ],
+    "each_matrix_square_zero": true,
+    "each_individual_weights": [
+      [
+        3,
+        1
+      ],
+      [
+        1,
+        3
+      ]
+    ],
+    "each_individual_contraction_factor": "2/3",
+    "common_weights_would_require": "4 <= q^2, impossible for q<1",
+    "rows": [
+      {
+        "step": 0,
+        "state": [
+          "1",
+          "1"
+        ],
+        "infinity_norm": "1"
+      },
+      {
+        "step": 1,
+        "matrix_index": 0,
+        "state": [
+          "2",
+          "0"
+        ],
+        "infinity_norm": "2"
+      },
+      {
+        "step": 2,
+        "matrix_index": 1,
+        "state": [
+          "0",
+          "4"
+        ],
+        "infinity_norm": "4"
+      },
+      {
+        "step": 3,
+        "matrix_index": 0,
+        "state": [
+          "8",
+          "0"
+        ],
+        "infinity_norm": "8"
+      },
+      {
+        "step": 4,
+        "matrix_index": 1,
+        "state": [
+          "0",
+          "16"
+        ],
+        "infinity_norm": "16"
+      },
+      {
+        "step": 5,
+        "matrix_index": 0,
+        "state": [
+          "32",
+          "0"
+        ],
+        "infinity_norm": "32"
+      },
+      {
+        "step": 6,
+        "matrix_index": 1,
+        "state": [
+          "0",
+          "64"
+        ],
+        "infinity_norm": "64"
+      },
+      {
+        "step": 7,
+        "matrix_index": 0,
+        "state": [
+          "128",
+          "0"
+        ],
+        "infinity_norm": "128"
+      },
+      {
+        "step": 8,
+        "matrix_index": 1,
+        "state": [
+          "0",
+          "256"
+        ],
+        "infinity_norm": "256"
+      },
+      {
+        "step": 9,
+        "matrix_index": 0,
+        "state": [
+          "512",
+          "0"
+        ],
+        "infinity_norm": "512"
+      },
+      {
+        "step": 10,
+        "matrix_index": 1,
+        "state": [
+          "0",
+          "1024"
+        ],
+        "infinity_norm": "1024"
+      },
+      {
+        "step": 11,
+        "matrix_index": 0,
+        "state": [
+          "2048",
+          "0"
+        ],
+        "infinity_norm": "2048"
+      },
+      {
+        "step": 12,
+        "matrix_index": 1,
+        "state": [
+          "0",
+          "4096"
+        ],
+        "infinity_norm": "4096"
+      }
+    ]
+  },
+  "bounded_nonconvergence_counterexample": {
+    "domain": [
+      "-1/100",
+      "1/100"
+    ],
+    "maps": [
+      "constant +1/100",
+      "constant -1/100"
+    ],
+    "A": 0,
+    "q": 0,
+    "fixed_reference": 0,
+    "uniform_error": "1/100",
+    "radius": "1/100",
+    "observed_values": [
+      "1/100",
+      "-1/100",
+      "1/100",
+      "-1/100",
+      "1/100",
+      "-1/100",
+      "1/100",
+      "-1/100",
+      "1/100",
+      "-1/100",
+      "1/100",
+      "-1/100"
+    ],
+    "analytic_infinite_period": 2,
+    "scope": "bounded common error contract; not a claim inferred only from 12 samples"
+  },
+  "all_checks_passed": true,
+  "elapsed_seconds": 0.03853956200327957
+}
