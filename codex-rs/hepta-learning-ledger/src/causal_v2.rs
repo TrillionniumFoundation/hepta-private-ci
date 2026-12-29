@@ -18,7 +18,7 @@ use codex_hepta_types::StableId;
 
 #[path = "credit_canonical.rs"]
 mod credit_canonical;
-pub(crate) use credit_canonical::canonical_credit_batch_receipt;
+pub(crate) use credit_canonical::historical_credit_digest;
 
 const MAX_CANDIDATES: u32 = 128;
 const MAX_CREDIT_ALLOCATIONS: usize = 256;
@@ -274,7 +274,7 @@ pub fn finalize_credit_batch(
     now: u64,
 ) -> Result<CreditAllocationReceiptV1, CausalV2Error> {
     batch.allocator.validate(now)?;
-    canonical_credit_batch_receipt(batch)
+    credit_canonical::canonical_credit_batch(batch)
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]

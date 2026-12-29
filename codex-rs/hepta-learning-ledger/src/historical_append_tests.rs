@@ -573,6 +573,9 @@ fn source_withdrawal_and_signer_revocation_preserve_only_exact_historical_facts(
 }
 
 #[path = "historical_credit_tests.rs"]
+mod historical_credit_tests;
+
+#[path = "historical_credit_recovery_tests.rs"]
 mod credit_tests;
 
 #[path = "current_frontier_tests.rs"]

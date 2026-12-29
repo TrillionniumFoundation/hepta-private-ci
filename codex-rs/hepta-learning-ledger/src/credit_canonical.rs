@@ -1,8 +1,5 @@
-//! Canonical conserved-credit structure and content identity.
-//!
-//! The production finalizer checks current principal validity before this pure
-//! core. Historical reconciliation uses the same content rules and the original
-//! ledger authentication commitment without refreshing expired authority.
+//! The write path validates the live allocator before entering this module.
+//! Historical comparison uses only the commitment of an already stored event.
 
 use codex_hepta_types::AuthorityPosture;
 use codex_hepta_types::Digest32;
@@ -15,7 +12,17 @@ use super::push_id;
 use super::push_principal;
 use super::require_digest;
 
-pub(crate) fn canonical_credit_batch_receipt(
+pub(crate) fn historical_credit_digest(
+    batch: &CreditAllocationBatchV1,
+) -> Result<Digest32, CausalV2Error> {
+    // Bound the borrowed input before copying the vector for canonical sorting.
+    if batch.allocations.len() > MAX_CREDIT_ALLOCATIONS {
+        return Err(CausalV2Error::CreditLimit);
+    }
+    Ok(canonical_credit_batch(batch.clone())?.batch_digest)
+}
+
+pub(super) fn canonical_credit_batch(
     mut batch: CreditAllocationBatchV1,
 ) -> Result<CreditAllocationReceiptV1, CausalV2Error> {
     require_digest(batch.support_digest, "credit support")?;
