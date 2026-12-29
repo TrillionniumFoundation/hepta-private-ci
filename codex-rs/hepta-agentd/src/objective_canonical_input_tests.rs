@@ -2,6 +2,9 @@
 #[path = "objective_prompt_registry_tests.rs"]
 mod prompt_registry;
 
+#[path = "objective_publication_provider_tests.rs"]
+mod publication_provider;
+
 #[path = "objective_provider_budget_tests.rs"]
 mod provider_budget;
 

@@ -108,3 +108,46 @@ pub(crate) async fn prepare_published_fixture(
         run_snapshot_digest,
     }
 }
+
+impl crate::AgentdIntelligenceInvocationV1 {
+    /// Assemble test values for six readers after a real Objective publication.
+    /// No authority file, runtime installation or signed evaluation is created.
+    pub(crate) fn unprepared_publication_readers(
+        record: &codex_hepta_learning_ledger::RunStartRecordV1,
+        objective: &crate::AgentdCanonicalObjectiveMaterialV1<'_>,
+    ) -> Self {
+        let mut fixture = fixture_for_objective(
+            owner_bindings(),
+            ObjectiveFixture {
+                profile: objective.objective_profile().clone(),
+                envelope: objective.objective_envelope().clone(),
+                objective_context: objective.objective_context().clone(),
+                run_id: record.snapshot.run_id.clone(),
+                authority_epoch: record.snapshot.authority_epoch,
+                body_generation: record.snapshot.generation,
+            },
+        );
+        assert_eq!(
+            fixture.request.snapshot.objective_digest(),
+            record.snapshot.objective_digest
+        );
+        fixture.request.snapshot =
+            CanonicalIntelligenceSnapshotV1::admit(CanonicalSnapshotRequestV1 {
+                objective_digest: record.snapshot.objective_digest,
+                authority_epoch: record.snapshot.authority_epoch,
+                body_generation: generation(record.snapshot.generation),
+                configuration_digest: Self::configuration_digest(record),
+                revocation_frontier_digest: fixture.request.snapshot.revocation_frontier_digest(),
+                owner_bindings: fixture.owners,
+            })
+            .expect("test request for the actual record");
+        fixture.inputs.neural_tick.body_digest = record.runtime_body_digest;
+        fixture.inputs.prompt_request.registry_snapshot_digest =
+            record.snapshot.prompt_registry_digest;
+        Self {
+            request: fixture.request,
+            inputs: fixture.inputs,
+            intuition_product: None,
+        }
+    }
+}

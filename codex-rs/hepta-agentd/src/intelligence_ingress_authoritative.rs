@@ -20,6 +20,9 @@ use codex_hepta_objective::ObjectiveSourceEnvelopeV1;
 use codex_hepta_prompt_optimizer::OptimizationRequest;
 use codex_hepta_types::Digest32;
 
+#[path = "intelligence_ingress_publication.rs"]
+mod publication;
+
 use super::AgentdIntelligenceInvocationProviderV1;
 use super::AgentdIntelligenceInvocationV1;
 use super::AgentdIntuitionProductInvocationV1;
@@ -169,11 +172,13 @@ impl AgentdIntelligenceInvocationV1 {
             + 'static,
     {
         Arc::new(AuthoritativeInvocationProviderV1 {
-            request_owner: Box::new(request_owner),
-            objective_owner: Box::new(objective_owner),
+            source: RecordOwnersV1 {
+                request_owner: Box::new(request_owner),
+                objective_owner: Box::new(objective_owner),
+                prompt_owner: Box::new(prompt_owner),
+            },
             utility_owner: Box::new(utility_owner),
             neuron_owner: Box::new(neuron_owner),
-            prompt_owner: Box::new(prompt_owner),
             intuition_owner: Box::new(intuition_owner),
             context_owner: Box::new(context_owner),
             evaluation_owner: Box::new(evaluation_owner),
@@ -209,24 +214,52 @@ impl AgentdIntelligenceInvocationV1 {
     }
 }
 
-struct AuthoritativeInvocationProviderV1 {
+struct RecordOwnersV1 {
     request_owner: Box<RequestOwnerV1>,
     objective_owner: Box<ObjectiveOwnerV1>,
+    prompt_owner: Box<PromptOwnerV1>,
+}
+
+type ObjectiveInputsV1 = (
+    ObjectiveSourceEnvelopeV1,
+    ObjectiveAdmissionProfileV1,
+    ObjectiveAdmissionContextV1,
+);
+
+struct AuthoritativeInvocationProviderV1<S> {
+    source: S,
     utility_owner: Box<UtilityOwnerV1>,
     neuron_owner: Box<NeuronOwnerV1>,
-    prompt_owner: Box<PromptOwnerV1>,
     intuition_owner: Box<IntuitionOwnerV1>,
     context_owner: Box<ContextOwnerV1>,
     evaluation_owner: Box<EvaluationOwnerV1>,
 }
 
-impl AgentdIntelligenceInvocationProviderV1 for AuthoritativeInvocationProviderV1 {
+impl AgentdIntelligenceInvocationProviderV1 for AuthoritativeInvocationProviderV1<RecordOwnersV1> {
     fn build(
         &self,
         identity: &AgentdIdentity,
         record: &RunStartRecordV1,
     ) -> Result<AgentdIntelligenceInvocationV1, AgentdError> {
-        let request = (self.request_owner)(identity, record)?;
+        self.assemble(
+            identity,
+            record,
+            (self.source.request_owner)(identity, record)?,
+            || (self.source.objective_owner)(identity, record),
+            || (self.source.prompt_owner)(identity, record),
+        )
+    }
+}
+
+impl<S> AuthoritativeInvocationProviderV1<S> {
+    fn assemble(
+        &self,
+        identity: &AgentdIdentity,
+        record: &RunStartRecordV1,
+        request: CanonicalIntelligenceRunRequestV1,
+        read_objective: impl FnOnce() -> Result<ObjectiveInputsV1, AgentdError>,
+        read_prompt: impl FnOnce() -> Result<OptimizationRequest, AgentdError>,
+    ) -> Result<AgentdIntelligenceInvocationV1, AgentdError> {
         validate_request_identity(&request, identity, record)?;
         if request.snapshot.configuration_digest()
             != AgentdIntelligenceInvocationV1::configuration_digest(record)
@@ -236,12 +269,11 @@ impl AgentdIntelligenceInvocationProviderV1 for AuthoritativeInvocationProviderV
                     .to_string(),
             ));
         }
-        let (objective_envelope, objective_profile, objective_context) =
-            (self.objective_owner)(identity, record)?;
+        let (objective_envelope, objective_profile, objective_context) = read_objective()?;
         let (utility_contributions, utility_profile, utility_scalarization, utility_policy) =
             (self.utility_owner)(identity, record)?;
         let (neural_config, neural_tick, neural_previous) = (self.neuron_owner)(identity, record)?;
-        let prompt_request = (self.prompt_owner)(identity, record)?;
+        let prompt_request = read_prompt()?;
         let (intuition_request, intuition_product) = (self.intuition_owner)(identity, record)?;
         let context_request = (self.context_owner)(identity, record)?;
         let (evaluation_request, signed_evaluation) = (self.evaluation_owner)(identity, record)?;
