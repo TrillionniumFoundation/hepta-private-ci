@@ -99,3 +99,152 @@ fn versioned_full_i128_checkpoint_matches_independent_canonical_bytes() {
     };
     assert_ne!(checked(config.digest()), checked(legacy.digest()));
 }
+
+#[test]
+fn a_forged_low_bit_with_the_same_q24_projection_is_rejected() {
+    let config = config();
+    let mut input = tick();
+    let initial = checked(config.step(&input, /*previous*/ None)).0;
+    input.sequence = 2;
+    input.monotonic_micros = 2;
+    input.drive_q24[0] = Q;
+    let state = checked(config.step(&input, Some(&initial))).0;
+    let mut corrupt = state.clone();
+    corrupt.trace_q61[0] += 1;
+    assert_eq!(
+        corrupt.trace_q24().collect::<Vec<_>>(),
+        state.trace_q24().collect::<Vec<_>>()
+    );
+    assert_ne!(corrupt.calculate_digest(), state.digest());
+    input.sequence = 3;
+    input.monotonic_micros = 3;
+    assert_eq!(
+        config.step(&input, Some(&corrupt)),
+        Err(CellExecutionError::StateTransitionRejected)
+    );
+}
+
+#[test]
+fn config_lineage_sequence_and_clock_changes_are_rejected() {
+    let config = config();
+    let prior = checked(config.step(&tick(), /*previous*/ None)).0;
+    let mut next = tick();
+    next.sequence = 2;
+    next.monotonic_micros = 2;
+    let mut wrong_scope = next.clone();
+    wrong_scope.scope_digest = d("other-scope");
+    let mut wrong_objective = next.clone();
+    wrong_objective.objective_digest = d("other-objective");
+    let mut wrong_body = next.clone();
+    wrong_body.body_digest = d("other-body");
+    let mut wrong_sequence = next.clone();
+    wrong_sequence.sequence = 3;
+    let mut equal_clock = next.clone();
+    equal_clock.monotonic_micros = 1;
+    let mut zero_clock = next.clone();
+    zero_clock.monotonic_micros = 0;
+    for input in [
+        wrong_scope,
+        wrong_objective,
+        wrong_body,
+        wrong_sequence,
+        equal_clock,
+        zero_clock,
+    ] {
+        assert_eq!(
+            config.step(&input, Some(&prior)),
+            Err(CellExecutionError::StateTransitionRejected)
+        );
+    }
+    let mut wrong_tau = config.clone();
+    wrong_tau.time_constant_micros -= 1;
+    let mut wrong_width = config.clone();
+    wrong_width.width = 2;
+    let mut wrong_model = config;
+    wrong_model.model_digest = d("other-model");
+    for other in [wrong_tau, wrong_width, wrong_model] {
+        assert_eq!(
+            other.step(&next, Some(&prior)),
+            Err(CellExecutionError::StateTransitionRejected)
+        );
+    }
+}
+
+#[test]
+fn invalid_config_and_out_of_bound_states_fail_before_arithmetic() {
+    let config = config();
+    let prior = checked(config.step(&tick(), /*previous*/ None)).0;
+    let mut next = tick();
+    next.sequence = 2;
+    next.monotonic_micros = u64::MAX;
+    for value in [i128::MIN, -STATE_LIMIT - 1, STATE_LIMIT + 1, i128::MAX] {
+        let mut corrupt = prior.clone();
+        corrupt.trace_q61[0] = value;
+        assert_eq!(
+            config.step(&next, Some(&corrupt)),
+            Err(CellExecutionError::StateTransitionRejected)
+        );
+    }
+    for width in [0, 257] {
+        let mut invalid = config.clone();
+        invalid.width = width;
+        assert_eq!(invalid.digest(), Err(CellExecutionError::InvalidDefinition));
+    }
+    for tau in [0, MAX_TAU_MICROS + 1] {
+        let mut invalid = config.clone();
+        invalid.time_constant_micros = tau;
+        assert_eq!(invalid.digest(), Err(CellExecutionError::InvalidDefinition));
+    }
+    for values in [vec![], vec![0, 0]] {
+        let mut corrupt = prior.clone();
+        corrupt.trace_q61 = values;
+        assert_eq!(
+            config.step(&next, Some(&corrupt)),
+            Err(CellExecutionError::StateTransitionRejected)
+        );
+    }
+}
+
+#[test]
+fn maximum_width_uses_full_precision_accounting_and_extreme_clock_stays_bounded() {
+    let mut config = config();
+    config.width = 256;
+    let mut input = tick();
+    input.drive_q24 = (0..256).map(|i| if i % 2 == 0 { H } else { -H }).collect();
+    input.prediction_q24 = vec![0; 256];
+    let initial = checked(config.step(&input, /*previous*/ None)).0;
+    assert_eq!(initial.bounded_encoded_bytes(), 4344);
+    assert_eq!(initial.trace_q24().collect::<Vec<_>>(), input.drive_q24);
+    input.sequence = 2;
+    input.monotonic_micros = u64::MAX;
+    input
+        .drive_q24
+        .iter_mut()
+        .for_each(|value| *value = -*value);
+    let (next, signal) = checked(config.step(&input, Some(&initial)));
+    assert_eq!(next.bounded_encoded_bytes(), 4344);
+    assert!(
+        next.trace_q61()
+            .iter()
+            .all(|value| (-STATE_LIMIT..=STATE_LIMIT).contains(value))
+    );
+    assert!(
+        signal
+            .activation_q24
+            .iter()
+            .all(|value| (-H..=H).contains(value))
+    );
+}
+
+#[test]
+fn remaining_lsb_dead_zone_has_more_than_one_fixed_state() {
+    let tau = i128::from(MAX_TAU_MICROS);
+    let below = F - tau;
+    assert_eq!(integrate_q61(F, F, tau, /*dt*/ 1), F);
+    assert_eq!(integrate_q61(below, F, tau, /*dt*/ 1), below);
+    assert_ne!(below, F);
+    assert_eq!(below / F, 0);
+}
+
+#[path = "temporal_trace_v2_oracle_tests.rs"]
+mod oracle;
