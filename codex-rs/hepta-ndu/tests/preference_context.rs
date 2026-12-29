@@ -21,7 +21,8 @@ fn context() -> NduIterationContextV1 {
         subject_id: id("context-agent"),
         subject_class: SubjectClass::Agent,
         objective_digest: Digest32::of_bytes(b"objective"),
-        generation: Generation::new(1).unwrap_or_else(|error| panic!("nonzero generation: {error:?}")),
+        generation: Generation::new(1)
+            .unwrap_or_else(|error| panic!("nonzero generation: {error:?}")),
         event_digest: Digest32::of_bytes(b"event"),
         coefficient_digest: Digest32::of_bytes(b"coefficient"),
     }

@@ -43,7 +43,10 @@ impl ExactAuthority {
     }
 
     fn assert_checked_exactly(&self) {
-        let observations = self.observations.lock().unwrap_or_else(|error| panic!("verifier observations: {error:?}"));
+        let observations = self
+            .observations
+            .lock()
+            .unwrap_or_else(|error| panic!("verifier observations: {error:?}"));
         assert!(
             !observations.is_empty(),
             "external verifier was never called"
@@ -82,14 +85,16 @@ struct RecoveryFixture {
 }
 
 fn empty_layout() -> (TempDir, HeptaAgentLayout) {
-    let directory = tempfile::tempdir().unwrap_or_else(|error| panic!("temporary fleet: {error:?}"));
+    let directory =
+        tempfile::tempdir().unwrap_or_else(|error| panic!("temporary fleet: {error:?}"));
     let root = directory
         .path()
         .canonicalize()
         .unwrap_or_else(|error| panic!("canonical temporary root: {error:?}"))
         .join("fleet");
     fs::create_dir(&root).unwrap_or_else(|error| panic!("new fleet root: {error:?}"));
-    let owner = AgentId::parse("00000000-0000-4000-8000-000000000c01").unwrap_or_else(|error| panic!("owner: {error:?}"));
+    let owner = AgentId::parse("00000000-0000-4000-8000-000000000c01")
+        .unwrap_or_else(|error| panic!("owner: {error:?}"));
     let layout = HeptaFleetRoot::parse(root)
         .unwrap_or_else(|error| panic!("fleet root: {error:?}"))
         .layout()
@@ -121,10 +126,19 @@ fn directory_image(root: &Path) -> BTreeMap<String, Vec<u8>> {
         .unwrap_or_else(|error| panic!("cognitive directory: {error:?}"))
         .map(|entry| {
             let entry = entry.unwrap_or_else(|error| panic!("cognitive entry: {error:?}"));
-            assert!(entry.file_type().unwrap_or_else(|error| panic!("entry type: {error:?}")).is_file());
+            assert!(
+                entry
+                    .file_type()
+                    .unwrap_or_else(|error| panic!("entry type: {error:?}"))
+                    .is_file()
+            );
             (
-                entry.file_name().into_string().unwrap_or_else(|error| panic!("fixture filename: {error:?}")),
-                fs::read(entry.path()).unwrap_or_else(|error| panic!("cognitive file bytes: {error:?}")),
+                entry
+                    .file_name()
+                    .into_string()
+                    .unwrap_or_else(|error| panic!("fixture filename: {error:?}")),
+                fs::read(entry.path())
+                    .unwrap_or_else(|error| panic!("cognitive file bytes: {error:?}")),
             )
         })
         .collect()
@@ -150,7 +164,10 @@ impl RecoveryFixture {
             .await
             .unwrap_or_else(|error| panic!("initialize nonempty owner history: {error:?}"));
         let original_path = store.path().to_path_buf();
-        let anchor = store.recovery_anchor().await.unwrap_or_else(|error| panic!("retain exact cut: {error:?}"));
+        let anchor = store
+            .recovery_anchor()
+            .await
+            .unwrap_or_else(|error| panic!("retain exact cut: {error:?}"));
         store.close().await;
         let original_image = directory_image(layout.cognitive_root());
         let authority = authority_for(layout.agent_id());

@@ -49,7 +49,8 @@ impl Fixture {
     }
 
     fn input(&self, name: &str) -> Vec<u8> {
-        std::fs::read(self.0.join(name)).unwrap_or_else(|error| panic!("actual complete pipe input: {error:?}"))
+        std::fs::read(self.0.join(name))
+            .unwrap_or_else(|error| panic!("actual complete pipe input: {error:?}"))
     }
 
     fn assert_reaped_and_absent(&self) {
