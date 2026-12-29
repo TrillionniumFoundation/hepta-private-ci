@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "verify.py", line 63, in <module>
+    if __name__=='__main__':print(json.dumps(report(),sort_keys=True,indent=2))
+                                             ^^^^^^^^
+  File "verify.py", line 62, in report
+    return dict(results=validate(data),domains_independently_attested=0,production_bound=False)
+                        ^^^^^^^^^^^^^^
+  File "verify.py", line 56, in validate
+    res[name]=assess([tuple(p[i]for i in ix) for p in rows])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "verify.py", line 13, in assess
+    need(all(i[1]<j[0] and i[3]<j[2] for i,j in zip(samples,samples[1:])),'disjoint')
+  File "verify.py", line 8, in need
+    if not v:raise ValueError(s)
+             ^^^^^^^^^^^^^^^^^^^
+ValueError: disjoint
