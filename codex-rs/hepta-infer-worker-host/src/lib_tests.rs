@@ -112,3 +112,30 @@ fn token_limit_is_enforced() {
         Err(Error::TokenLimitExceeded)
     );
 }
+
+/// Extracts successful fixture values with the original label at the call site.
+/// Implementations stop the test on a missing value or error, without a fallback.
+pub(crate) trait FixtureValue<T> {
+    #[track_caller]
+    fn fixture_value(self, label: &str) -> T;
+}
+
+impl<T, E: std::fmt::Debug> FixtureValue<T> for Result<T, E> {
+    #[track_caller]
+    fn fixture_value(self, label: &str) -> T {
+        match self {
+            Ok(value) => value,
+            Err(error) => panic!("{label}: {error:?}"),
+        }
+    }
+}
+
+impl<T> FixtureValue<T> for Option<T> {
+    #[track_caller]
+    fn fixture_value(self, label: &str) -> T {
+        match self {
+            Some(value) => value,
+            None => panic!("{label}"),
+        }
+    }
+}

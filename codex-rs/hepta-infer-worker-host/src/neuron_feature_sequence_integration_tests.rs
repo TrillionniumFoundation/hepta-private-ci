@@ -13,6 +13,7 @@ use crate::model_worker::SequenceHeadBindingV3;
 use crate::model_worker::SequenceHeadParametersV3;
 use crate::model_worker::SequenceReadFenceV3;
 use crate::model_worker::evaluate_sequence_heads_v3;
+use crate::tests::FixtureValue as _;
 use codex_hepta_infer_core::sequence_feature_v3::FeatureCoordinatesV3;
 use codex_hepta_infer_core::sequence_feature_v3::FeatureModalityV3;
 use codex_hepta_infer_core::sequence_feature_v3::FeatureSequenceIdentityV3;
@@ -73,7 +74,7 @@ impl NeuronFeatureBackendV2 for SequenceBackend {
                     * std::mem::size_of::<i64>())
                     as u64,
                 queue_age_micros: 0,
-                latency_micros: u64::try_from(began.elapsed().as_micros()).expect("latency"),
+                latency_micros: u64::try_from(began.elapsed().as_micros()).fixture_value("latency"),
                 status: NeuronFeatureTerminalStatusV1::Succeeded,
             },
         })
@@ -116,7 +117,7 @@ fn sequence_fixture(values: Vec<i64>) -> (Fixture, SequenceBackend) {
             Arc::from(vec![1, 1]),
             Arc::from(vec![FeatureCoordinatesV3::default(); 2]),
         )
-        .expect("actual immutable sequence"),
+        .fixture_value("actual immutable sequence"),
     );
     let head = Arc::new(
         SequenceCellHeadV3::new(
@@ -139,7 +140,7 @@ fn sequence_fixture(values: Vec<i64>) -> (Fixture, SequenceBackend) {
                 bias_q24: 0,
             },
         )
-        .expect("actual Reader head"),
+        .fixture_value("actual Reader head"),
     );
     let runtime = NeuronModelRuntimeTupleV1 {
         model_id: id("sequence-reader"),
@@ -164,12 +165,15 @@ fn sequence_fixture(values: Vec<i64>) -> (Fixture, SequenceBackend) {
     };
     let mut frozen_identity = fixture.plan.plan.snapshot.identity().clone();
     frozen_identity.source_digest = Digest32::of_parts(&[
-        identity.digest().expect("identity digest").as_array(),
+        identity
+            .digest()
+            .fixture_value("identity digest")
+            .as_array(),
         sequence.content_digest().as_array(),
     ]);
     let snapshot = Arc::new(
         NeuronFrozenFeatureV1::freeze(frozen_identity, request.feature_vector_q24.clone())
-            .expect("source binding"),
+            .fixture_value("source binding"),
     );
     fixture.plan = NeuronFeaturePlanV2::freeze(
         id("worker"),
@@ -179,7 +183,7 @@ fn sequence_fixture(values: Vec<i64>) -> (Fixture, SequenceBackend) {
         request,
         runtime.clone(),
     )
-    .expect("full frozen plan");
+    .fixture_value("full frozen plan");
     (
         fixture,
         SequenceBackend {
@@ -205,7 +209,7 @@ fn existing_sequence_reader_runs_under_final_use_and_recovers_exact_order_sensit
         let signed = fixture.signed(fixture.plan.final_use_binding());
         let receipt = fixture
             .run(&mut control, &mut worker, &mut backend, &signed)
-            .expect("existing numerical backend");
+            .fixture_value("existing numerical backend");
         assert_eq!(receipt.drive_q24, vec![expected]);
         assert_eq!(receipt.runtime_tuple, backend.runtime);
         assert_eq!(backend.calls, 1);
@@ -213,13 +217,15 @@ fn existing_sequence_reader_runs_under_final_use_and_recovers_exact_order_sensit
         drop(worker);
         drop(control);
         drop(authority);
-        let before = fs::read(fixture.root.path().join("control")).expect("control bytes");
-        let metric_before = fs::read(fixture.root.path().join("metrics")).expect("metrics bytes");
+        let before = fs::read(fixture.root.path().join("control")).fixture_value("control bytes");
+        let metric_before =
+            fs::read(fixture.root.path().join("metrics")).fixture_value("metrics bytes");
         let authority = fixture.authority();
         let mut worker = fixture.worker(&authority);
         let mut control = fixture.control();
         assert_eq!(
-            recover_neuron_feature_v2(&control, &worker, &fixture.plan).expect("joint readback"),
+            recover_neuron_feature_v2(&control, &worker, &fixture.plan)
+                .fixture_value("joint readback"),
             Some(receipt)
         );
         assert_eq!(
@@ -230,11 +236,11 @@ fn existing_sequence_reader_runs_under_final_use_and_recovers_exact_order_sensit
         drop(worker);
         drop(control);
         assert_eq!(
-            fs::read(fixture.root.path().join("control")).expect("control bytes"),
+            fs::read(fixture.root.path().join("control")).fixture_value("control bytes"),
             before
         );
         assert_eq!(
-            fs::read(fixture.root.path().join("metrics")).expect("metrics bytes"),
+            fs::read(fixture.root.path().join("metrics")).fixture_value("metrics bytes"),
             metric_before
         );
     }
