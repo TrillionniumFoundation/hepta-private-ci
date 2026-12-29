@@ -5,6 +5,7 @@ use crate::AnchorWitnessStore;
 use crate::CellCandidateKindV1;
 use crate::CellDefinitionV1;
 use crate::CellExecutionError;
+use crate::CellKernelV1;
 use crate::CellStepInputV1;
 use crate::CellWitnessedCheckpointV1;
 use crate::canonical_cell_step_request_digest_v1;
@@ -59,8 +60,8 @@ impl<W: AnchorWitnessStore> CellPopulationRunV1<W> {
     }
 }
 
-pub(super) fn allowed_action_ids(
-    definition: &CellDefinitionV1,
+pub(super) fn allowed_action_ids<K: CellKernelV1>(
+    definition: &CellDefinitionV1<K>,
     input: &CellStepInputV1,
 ) -> Vec<StableId> {
     let mut ids: Vec<_> = definition

@@ -61,7 +61,7 @@ MEM 内部还应分开“已经接受的事实”和“可被新证据更新的 
 
 需要重构的重点是：
 
-1. **执行接口从固定 Sparse 过渡到有类型的内核／状态组合。** 将 robust 的实现按依赖分阶段合入；不能将描述层的 11 roles 当成主线已运行的七族。
+1. **执行接口从固定 Sparse 过渡到有类型的内核／状态组合。** 本轮已整合25份 typed/mixed 核心源文件，348项测试及三个直接消费者编译通过；实际消费者安装、异质历史查询及全部学习接口仍待接通。不能将接口绑定和恢复测试当成七种自然任务能力。
 2. **装配入口与实际 provider 接通。** RSI 分支已有原子 bootstrap，但真实 invocation provider、独立 outcome 采集、学习 adapter 仍须来自实际部署。已有 Arc 身份／trust 校验应继续使用。
 3. **建立普通请求的学习事务。** 从真实 Decision、执行结果、独立 Outcome、守恒 Credit，到冻结数据、候选、独立比较、采用或保持、下一次实际消费和冷恢复，逐段保留 owner 身份。
 4. **将预测／记忆／控制的专用学习接口接到有类型后继。** 目前泛型执行不等于 `propose_cell_update` 已泛型化，更不等于所有 role-bound kernel 已有训练和采用路径。
@@ -96,6 +96,8 @@ e_i(k+1)\le q_i e_i(k)+\sum_j g_{ij}e_j(k)+\epsilon_i,
 \]
 
 则需在共同合法比较域内分析逐项非负的误差增益上界矩阵 `G = diag(q_i) + (g_ij)`，并要求 `epsilon >= 0`。一个足够条件是存在正权重向量 `w` 和 `0 <= eta < 1`，使 `G w <= eta w`；这给出加权最大范数下齐次误差传播的收缩，以及非零扰动下的累计误差界。带符号连接权重或 Jacobian 中的正负抵消不能代替这一非负上界。各单元 `q_i < 1` 本身不足以推出该条件，异步旧消息还需要有界延迟及明确更新顺序。这里是条件性设计要求，尚未测得整个 Hepta 网络的这些常数。
+
+本轮进一步从真实 TemporalTrace V1 整数更新中推导出量化停滞反例：tau=86,400,000,000微秒、dt=1微秒，初态0、后续drive=2^24，每步仍为0。有界性成立，严格收缩与唯一吸引子不成立。该误差不能从组合界中删除；应保留旧版本并引入经过单独验证的高精度状态。完整假设、归纳与误差递推见 [typed_integration/ARGUMENTS.md](typed_integration/ARGUMENTS.md)。
 
 精确记忆方向可以有增益 1。已有研究已给出活动状态受有界记忆误差驱动时的条件性界：
 
@@ -172,5 +174,13 @@ E_x(k)\le\eta^k E_x(0)+\frac{1-\eta^k}{1-\eta}(\beta M+\epsilon).
 主线 `1301606207b80cc445290ab14850603a9cb3af2a` 又增加了四份 `tools/parameter_field` 研究 API／测试文件；本轮补读了 [接口与推导](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/1301606207b80cc445290ab14850603a9cb3af2a/tools/parameter_field/README.md) 和实际 solver。该接口在隐藏特征已知、完整归一化有限 log-probabilities 已知时，用保留奇异空间上的最小改变量求解 readout，并保留先验中不可观测的分量和 common-row gauge。默认拒绝超容差残差，显式选项才接受带残差的投影最小二乘。
 
 这适合 PRED／LEARN 的受限 readout 编辑候选：先固定 encoder、坐标系、数据来源、rank cutoff 和观测误差，再进入原有 next-snapshot 评价。它不识别未知 backbone，也不从输出 token 唯一恢复整个参数场；其文稿保留了 R17 的独立质量失败。该并发提交自带的十项测试与256行兼容性记录属于其原执行，本轮没有重跑或将其记为本轮训练结果。这里新增的是具体可复用 API，不是“已全面替代 BP”的证据。
+
+### 6.3 可合并 readout 摘要的准确用途
+
+主线 [mergeable readout](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/b075c7ea4dfb2443656cb98576c0a12e247e7a59/tools/parameter_field/MERGEABLE_READOUT.md) 将固定特征、完整词表中心化 score 的二次目标表示为 `(R,G,e)`，对任意候选保留 `||R(CW)^T-G||_F^2+e`；正交残差 e 对完整损失不可省略。共同特征／词表／模型坐标且原始观测不重复时，分片可归约合并，无须中央重访全部观测；充分性仅针对该固定二次目标，不要求 IID。
+
+实际稠密传输量包含 `8(kd+kV+1)` 字节及原始行 ID；d=128、V=50,304、满秩时约49.25 MiB，不能只写成 O(d²)，也不能由矩阵形式推定网络速度优势。任意重叠 gossip、重复合并、坐标标签真实性均不由这个摘要自动解决。
+
+新 `recover` 返回带残差的受限最小二乘候选，不自动继承前一接口默认的一致性拒绝门。接入时必须固定特征及输出单位，独立校验拟合与质量；总平方损失摘要不能替代逐任务尾部风险、R17 mean/CVaR、未观测输入或未知 backbone 学习。原提交的测试属于其自身记录，本轮只审阅源码与前提，没有重算或登记为新训练。
 
 **下一项科学里程碑应是：在同一生产式 owner 链上，得到改进器改变实际决策且优于强对照的独立未来结果。** 在此之前，七族类型化、状态恢复、数值核和更长训练分别是必要进展，不应合并写成“所有 RSI blocker 已闭合”。
