@@ -1,0 +1,34 @@
+{
+  "schema": "hepta.cell.T4.native-source-restoration.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "upstream_commit": "ba07f07097de1d64331057398fdab0dce1e9a08f",
+  "existing_provenance_link": "../README.md cites this exact full fixed-image refinement commit",
+  "upstream_directory": "tools/cells/hia_plasticity_q32_20261226",
+  "retrieved_via": "authorized GitHub connector fetch_file at exact commit",
+  "recovered_file": {
+    "path": "../kernel.hiaasm",
+    "upstream_path": "tools/cells/hia_plasticity_q32_20261226/kernel.hiaasm",
+    "git_blob_sha": "5305529dc60c373cddd6f6a65b2ec7fb73c8c30f",
+    "bytes": 4205,
+    "sha256": "e18fc0e6fd7a068e556eed8a10db67a82705880eb37b2671d4d13ffc3f85fa27"
+  },
+  "retained_original_evidence": [
+    {"local": "UPSTREAM_ARTIFACTS.json", "upstream": "evidence/ARTIFACTS.json", "git_blob_sha": "e4c7d0fb363e39b6c9b27816644efb366cbeae1a"},
+    {"local": "UPSTREAM_PROTOCOL.json", "upstream": "frozen/PROTOCOL.json", "git_blob_sha": "34597b5b95fa19c4ad2a324add3bfd593ff9f928"},
+    {"local": "UPSTREAM_WORKLOAD.json", "upstream": "frozen/WORKLOAD.json", "git_blob_sha": "fe2b91cb65bb61fb82425256931cea17fe68a686"}
+  ],
+  "historical_source_lock_sha256": "fb8cea776573099c62637b3a7350159ab8ebb8fbce4a7ad756a91045d140575d",
+  "historical_source_lock_members_verified": 14,
+  "historical_source_lock_modified": false,
+  "native_image_sha256": "89f1f72ae942c163dc481579fb56ccaf75512ae69a81641d7c512f514d27f099",
+  "native_image_rebuilt": false,
+  "restoration_performed_after_original_T4_training": true,
+  "failure_reproduced_before_restoration": {
+    "command": "python3 -B research/cell_system_review_20261227/t4/source/native_reference/prepare.py --out /tmp/hepta-t4-before-restore-6b832395c6d8",
+    "exit_code": 1,
+    "exception": "FileNotFoundError",
+    "missing_path": "native_reference/kernel.hiaasm",
+    "location": "prepare.py:153"
+  },
+  "scope": "Restores standalone workload preparation from authentic existing source; no change to arithmetic, training, production integration, original cloud bundles, or original results."
+}
