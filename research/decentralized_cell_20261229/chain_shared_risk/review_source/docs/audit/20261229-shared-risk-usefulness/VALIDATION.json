@@ -1,0 +1,115 @@
+{
+  "schema": "trnm.shared-risk-rebuilt-validation.v1",
+  "baseline": "1537e4bf38af4a87c8039b297b7e465dbbd2f37c",
+  "recovered_multicontrol_patch_sha256": "41075fc8b7ebee42106a0c375372e73e04a38585f0922e017a21f940a3cc9f49",
+  "distinct_tests_passed": 149,
+  "records": [
+    {
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "-v",
+        "test_dev_shared_risk_usefulness"
+      ],
+      "cwd": "scripts",
+      "exit_code": 0,
+      "elapsed_seconds": 1.9112636420031777,
+      "source_sha256": {
+        "scripts/dev_shared_risk_usefulness.py": "29acb30af6e1e5d30110e78ba106caf75265f793af2e06a7158d7cdbf61e62b2",
+        "scripts/test_dev_shared_risk_usefulness.py": "6d138a1420551a61169ec3b6d4428fd0d4d0003094a5bfb49913e675e6219ee1"
+      },
+      "distinct_tests": 11,
+      "stdout": "shared-rebuilt.stdout.txt",
+      "stderr": "shared-rebuilt.stderr.txt"
+    },
+    {
+      "name": "multicontrol",
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "-v",
+        "test_dev_multicontrol_usefulness"
+      ],
+      "cwd": "scripts",
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_seconds": 2.2593307600036496,
+      "distinct_tests": 13,
+      "stdout": "multicontrol.stdout.txt",
+      "stderr": "multicontrol.stderr.txt"
+    },
+    {
+      "name": "clustered",
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "-v",
+        "test_dev_clustered_usefulness",
+        "test_dev_clustered_usefulness_v2"
+      ],
+      "cwd": "scripts",
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_seconds": 27.293535748998693,
+      "distinct_tests": 27,
+      "stdout": "clustered.stdout.txt",
+      "stderr": "clustered.stderr.txt"
+    },
+    {
+      "name": "source-integrity",
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "-v",
+        "test_ci_source_integrity"
+      ],
+      "cwd": "scripts/ci",
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_seconds": 11.044052532997739,
+      "distinct_tests": 43,
+      "stdout": "source-integrity.stdout.txt",
+      "stderr": "source-integrity.stderr.txt"
+    },
+    {
+      "name": "project-boundary",
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "-v",
+        "test_project_boundary"
+      ],
+      "cwd": "scripts/ci",
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_seconds": 103.30113873899973,
+      "distinct_tests": 55,
+      "stdout": "project-boundary.stdout.txt",
+      "stderr": "project-boundary.stderr.txt"
+    }
+  ],
+  "source_sha256": {
+    "scripts/dev_shared_risk_usefulness.py": "29acb30af6e1e5d30110e78ba106caf75265f793af2e06a7158d7cdbf61e62b2",
+    "scripts/test_dev_shared_risk_usefulness.py": "6d138a1420551a61169ec3b6d4428fd0d4d0003094a5bfb49913e675e6219ee1",
+    "scripts/dev_multicontrol_usefulness.py": "65d9663e3210a0fa97f467baa5fe26370ca909df13789dfbe375a919d64c2c79",
+    "scripts/test_dev_multicontrol_usefulness.py": "3274a7c72e63605674c3d5d15911f11741e46515c252e2c6211f2eb6bb9f3f9a",
+    "scripts/dev_clustered_usefulness.py": "264d9268b13783e9ee3ad4e3d66ed309f84121b4a954988ed2692e001d4db40c",
+    "scripts/test_dev_clustered_usefulness.py": "3a6836294089970874736e964db73df349332f5051fa7045330a2771218a30dd",
+    "scripts/test_dev_clustered_usefulness_v2.py": "6a1ccded380916a7851bd950573d4ef3621a8545ef97ecc6f18a54e569819564",
+    "scripts/ci/test_ci_source_integrity.py": "d46d92b789dc95798e5406a0ccd685e4449dbc38ab040d8035621268fa4f5f6e",
+    "scripts/ci/test_project_boundary.py": "c08779cc57ec252d4c9c0e0f9f2b98621719425cb286523a6584053c9ad4db17"
+  },
+  "tested_new_source_unchanged": true,
+  "historical_invocation_failures": "EXECUTOR_RECOVERY.json",
+  "no_native_source_changes": true,
+  "whole_workspace_rust_clippy_qualification": false,
+  "models_fitted": 0,
+  "claimed_independent_users": 0,
+  "production_adopted": false,
+  "settlement_authorized": false
+}

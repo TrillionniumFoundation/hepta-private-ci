@@ -1,0 +1,28 @@
+{
+  "schema": "trnm.shared-risk-review-bundle.v1",
+  "baseline": "1537e4bf38af4a87c8039b297b7e465dbbd2f37c",
+  "candidate": "fix/chain-rust-consolidation-v6-20261226",
+  "contains_prior_14_file_patch": true,
+  "changed_files": 40,
+  "patch_uncompressed_bytes": 166119,
+  "patch_sha256": "f61b76a2f98ad2d9963d0b043c27624ad8f1f8afb7963e85680441799a14d900",
+  "gzip_bytes": 34953,
+  "gzip_sha256": "5d1937f591dac0063455e09467f385b0fa2642811543c7bf326b73f77d0b1515",
+  "tested_distinct_controls": 149,
+  "fresh_baseline_index_apply_check": "PASS",
+  "diff_check": "PASS",
+  "final_index_tree": null,
+  "final_staged_gate": {
+    "exit_code": 2,
+    "stdout": "",
+    "stderr": "project boundary failed: PQ source preflight: current metadata commit is not direct reviewed source child\n"
+  },
+  "chain_commit_created": false,
+  "chain_push_performed": false,
+  "scope": "Participating worker views of one preserved SQLite owner; independent custody, rollback resistance, ordinary product integration and settlement remain open.",
+  "index_tree_attempt": {
+    "exit_code": 128,
+    "stderr": "error: invalid object 100755 2148e91174f7b80ee88b60a193be8dd2648ec519 for '.githooks/pre-commit'\nfatal: git-write-tree: error building trees\n",
+    "scope": "Sparse alternate-object checkout; whole index tree was not materialized. Patch apply-check uses a fresh baseline index and does not claim full source-tree qualification."
+  }
+}

@@ -1,0 +1,267 @@
+{
+  "seed": 29122027,
+  "all_checks_passed": true,
+  "construction": "All priors and probability targets are synthetic, with exact fixture-generating fields. No human knowledge, held-out task, or training advantage is evaluated.",
+  "readout_commit": "1301606207b80cc445290ab14850603a9cb3af2a",
+  "versions": {
+    "python": "3.12.16",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39"
+  },
+  "feature_contract": {
+    "columns": [
+      "final_boundary_readout",
+      "final_ready",
+      "total_expected_events",
+      "constant_one"
+    ],
+    "rows": 24,
+    "tokens_per_row": 8,
+    "rank": 4,
+    "singular_values": [
+      6.922799790803862,
+      1.5022959716901148,
+      0.3938768617307757,
+      0.05381855749681665
+    ],
+    "original_theta": [
+      0.08,
+      0.02,
+      0.23,
+      0.6,
+      0.27,
+      0.01,
+      1.0,
+      6.39,
+      61.68
+    ],
+    "changed_theta": [
+      0.08,
+      0.02,
+      0.35,
+      0.6,
+      0.27,
+      0.01,
+      1.0,
+      6.39,
+      61.68
+    ],
+    "normalization": "none; exact stated coordinates",
+    "dtype": "float64"
+  },
+  "reachable_fit": {
+    "replay": {
+      "admitted": true,
+      "centered_log_probability_max_abs_residual": 1.3322676295501878e-15,
+      "log_probability_max_abs_residual": 1.1102230246251565e-15,
+      "probability_max_abs_residual": 1.942890293094024e-16
+    },
+    "solver_diagnostics": {
+      "observations": 24,
+      "features": 4,
+      "outcomes": 7,
+      "numerical_rank": 4,
+      "relative_cutoff": 5.329070518200751e-15,
+      "absolute_cutoff": 3.689208826857919e-14,
+      "smallest_retained_singular_value": 0.053818557496816626,
+      "retained_condition_number": 128.6322063019498,
+      "retained_inverse_noise_gain": 18.580951376468054,
+      "retained_observable_parameter_dimensions": 24,
+      "remaining_parameter_dimensions": 4,
+      "normalization_max_abs_error": 2.220446049250313e-16,
+      "centered_log_probability_max_abs_residual": 1.1102230246251565e-15,
+      "centered_log_probability_frobenius_residual": 5.819759152661592e-15,
+      "update_frobenius_norm": 2.8178899094597876,
+      "consistent_at_tolerance": true,
+      "atol": 1e-08,
+      "rtol": 1e-08,
+      "prior_supplied": true,
+      "coordinate_scope": "the supplied hidden feature coordinates",
+      "population_quality_evaluated": false,
+      "original_weight_uniqueness_claimed": false
+    }
+  },
+  "retained_edit": {
+    "edit_rows": 22,
+    "keep_rows": 2,
+    "keep_rank": 2,
+    "target_construction": "Synthetic change deliberately lies in the keep-feature nullspace",
+    "edit_replay": {
+      "admitted": true,
+      "centered_log_probability_max_abs_residual": 4.440892098500626e-16,
+      "log_probability_max_abs_residual": 8.881784197001252e-16,
+      "probability_max_abs_residual": 1.1102230246251565e-16
+    },
+    "keep_replay": {
+      "admitted": true,
+      "centered_log_probability_max_abs_residual": 4.440892098500626e-16,
+      "log_probability_max_abs_residual": 4.440892098500626e-16,
+      "probability_max_abs_residual": 5.551115123125783e-17
+    },
+    "retained_logit_change_norm": 3.351620885307707e-16,
+    "solver_diagnostics": {
+      "observations": 24,
+      "features": 4,
+      "outcomes": 7,
+      "numerical_rank": 4,
+      "relative_cutoff": 5.329070518200751e-15,
+      "absolute_cutoff": 3.6892088268579185e-14,
+      "smallest_retained_singular_value": 0.0538185574968166,
+      "retained_condition_number": 128.63220630194982,
+      "retained_inverse_noise_gain": 18.580951376468064,
+      "retained_observable_parameter_dimensions": 24,
+      "remaining_parameter_dimensions": 4,
+      "normalization_max_abs_error": 2.220446049250313e-16,
+      "centered_log_probability_max_abs_residual": 5.551115123125783e-16,
+      "centered_log_probability_frobenius_residual": 2.7797870643037513e-15,
+      "update_frobenius_norm": 0.7266509986256082,
+      "consistent_at_tolerance": true,
+      "atol": 1e-08,
+      "rtol": 1e-08,
+      "prior_supplied": true,
+      "coordinate_scope": "the supplied hidden feature coordinates",
+      "population_quality_evaluated": false,
+      "original_weight_uniqueness_claimed": false
+    }
+  },
+  "rank_deficient_consistent": {
+    "replay": {
+      "admitted": true,
+      "centered_log_probability_max_abs_residual": 4.440892098500626e-16,
+      "log_probability_max_abs_residual": 4.440892098500626e-16,
+      "probability_max_abs_residual": 2.7755575615628914e-17
+    },
+    "solver_diagnostics": {
+      "observations": 3,
+      "features": 4,
+      "outcomes": 7,
+      "numerical_rank": 1,
+      "relative_cutoff": 8.881784197001252e-16,
+      "absolute_cutoff": 2.1458051679216956e-15,
+      "smallest_retained_singular_value": 2.415961838665458,
+      "retained_condition_number": 1.0,
+      "retained_inverse_noise_gain": 0.41391382264232507,
+      "retained_observable_parameter_dimensions": 6,
+      "remaining_parameter_dimensions": 22,
+      "normalization_max_abs_error": 0.0,
+      "centered_log_probability_max_abs_residual": 4.440892098500626e-16,
+      "centered_log_probability_frobenius_residual": 1.3253105708780713e-15,
+      "update_frobenius_norm": 1.3610150556764284,
+      "consistent_at_tolerance": true,
+      "atol": 1e-08,
+      "rtol": 1e-08,
+      "prior_supplied": true,
+      "coordinate_scope": "the supplied hidden feature coordinates",
+      "population_quality_evaluated": false,
+      "original_weight_uniqueness_claimed": false
+    }
+  },
+  "explicit_rejections": {
+    "contradictory_identical_input": "centered observation residual exceeds tolerance: max_abs=0.37142857142857166",
+    "unreachable_after_rank_truncation": "centered observation residual exceeds tolerance: max_abs=0.15679754599216045",
+    "conflicting_edit_with_full_rank_keep_set": "centered observation residual exceeds tolerance: max_abs=0.5204139493763762"
+  },
+  "explicit_projected_fit": {
+    "solver_diagnostics": {
+      "observations": 24,
+      "features": 4,
+      "outcomes": 7,
+      "numerical_rank": 2,
+      "relative_cutoff": 0.1369512979372693,
+      "absolute_cutoff": 0.9480864167104454,
+      "smallest_retained_singular_value": 1.5022959716901148,
+      "retained_condition_number": 4.6081464113995905,
+      "retained_inverse_noise_gain": 0.6656477943390734,
+      "retained_observable_parameter_dimensions": 12,
+      "remaining_parameter_dimensions": 16,
+      "normalization_max_abs_error": 2.220446049250313e-16,
+      "centered_log_probability_max_abs_residual": 0.15679754599216045,
+      "centered_log_probability_frobenius_residual": 0.4482876064815239,
+      "update_frobenius_norm": 2.2201422230897503,
+      "consistent_at_tolerance": false,
+      "atol": 1e-08,
+      "rtol": 1e-08,
+      "prior_supplied": true,
+      "coordinate_scope": "the supplied hidden feature coordinates",
+      "population_quality_evaluated": false,
+      "original_weight_uniqueness_claimed": false
+    },
+    "replay": {
+      "admitted": false,
+      "centered_log_probability_max_abs_residual": 0.15679754599216045,
+      "log_probability_max_abs_residual": 0.17769457695478197,
+      "probability_max_abs_residual": 0.03691735646922495
+    }
+  },
+  "coordinate_replay": {
+    "permutation": [
+      1,
+      0,
+      2,
+      3
+    ],
+    "stale_candidate": {
+      "admitted": false,
+      "centered_log_probability_max_abs_residual": 0.765959624615163,
+      "log_probability_max_abs_residual": 0.8242565553612835,
+      "probability_max_abs_residual": 0.20506080561451795
+    },
+    "corrected_columns": {
+      "admitted": true,
+      "centered_log_probability_max_abs_residual": 1.3322676295501878e-15,
+      "log_probability_max_abs_residual": 1.1102230246251565e-15,
+      "probability_max_abs_residual": 1.942890293094024e-16
+    }
+  },
+  "changed_dynamics_replay": {
+    "admitted": false,
+    "centered_log_probability_max_abs_residual": 0.5056991561643194,
+    "log_probability_max_abs_residual": 0.4212987529429515,
+    "probability_max_abs_residual": 0.11833139016285243
+  },
+  "cost": {
+    "stages_wall_seconds": {
+      "load_and_verify_hx": 0.006287063999998566,
+      "load_and_verify_readout": 0.0022711509999950863,
+      "original_feature_generation": 0.29223496400000215,
+      "synthetic_target_generation": 0.0002382229999966512,
+      "reachable_readout_solve": 0.00031477599999618633,
+      "reachable_candidate_replay": 0.00022570000000143864,
+      "synthetic_retained_target_construction": 0.00033595600000069226,
+      "retained_joint_solve": 0.00021848699999793553,
+      "retained_candidate_replay": 0.0003623049999958994,
+      "rank_deficient_consistent_solve": 0.000195433999998329,
+      "contradictory_identical_input": 0.00019944200000310275,
+      "unreachable_after_rank_truncation": 0.00020226699999881248,
+      "explicit_projected_fit": 0.0002079770000023018,
+      "conflicting_edit_with_full_rank_keep_set": 0.00021400899999690637,
+      "stale_coordinate_replay": 0.00017944400000402538,
+      "corrected_coordinate_replay": 0.00020182600000140383,
+      "changed_dynamics_feature_generation": 0.2926489549999971,
+      "changed_dynamics_stale_replay": 0.0002502070000005574
+    },
+    "script_body_wall_seconds": 0.8952421700000031,
+    "script_body_cpu_seconds": 0.889889333,
+    "feature_sequences_evaluated": 48,
+    "hx_tokens_evaluated": 384,
+    "frozen_sequence_ten_column_sensitivities_also_computed": true,
+    "complete_probability_observation_shape": [
+      24,
+      7
+    ],
+    "field_shape": [
+      7,
+      4
+    ],
+    "primary_array_bytes": {
+      "hidden": 768,
+      "log_probabilities": 1344,
+      "field": 224
+    },
+    "peak_process_rss_native_units": 414664,
+    "rss_unit": "KiB on Linux; bytes on macOS",
+    "timing_scope": "Script body including imports, source verification, features, synthetic target construction, fits and replay; excludes interpreter startup and external data/model acquisition."
+  },
+  "remaining_scope": "Complete target distributions and fixed feature coordinates must still be supplied. Numerical inversion does not provide a knowledge-to-hidden-target map, held-out quality, a nonlinear backbone solution, or native low-precision activation."
+}

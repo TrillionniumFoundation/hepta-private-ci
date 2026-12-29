@@ -1,0 +1,624 @@
+{
+  "schema": "hepta.current-upstream-audit.v1",
+  "identity": {
+    "base": "b075c7ea4dfb2443656cb98576c0a12e247e7a59",
+    "head": "380dc7fabb66e6516cfb79bb6a2a55d2039009fe",
+    "repo": "TrillionniumFoundation/hepta-private-ci"
+  },
+  "compare": {
+    "commits": 22,
+    "paths": 182,
+    "rust_files": 37,
+    "ahead": 22,
+    "behind": 0
+  },
+  "evidence_levels": {
+    "static_source": "Read frozen implementation/diff; no execution implied",
+    "verified_archived_execution": "Original historical log bytes and source manifests checked; not rerun by this audit",
+    "live_ci_readback": "Queried an existing authoritative Actions run and retained artifact; no new submission",
+    "this_audit_identity_check": "Actually executed hashing/manifest/log consistency checks",
+    "this_audit_exact_integer_check": "Actually executed tiny independent integer arithmetic check, not Rust/HIA",
+    "upstream_research_report": "Read named upstream report; all underlying external raw runs not revalidated here",
+    "upstream_independent_review_record": "Read retained independent-review receipt, not this agent's new replay",
+    "upstream_mathematical_argument": "Inspected conditional mathematical argument; not general machine proof",
+    "upstream_integration_audit": "Reported call-site inspection combined with current selected source/diff"
+  },
+  "findings": [
+    {
+      "id": "UP-01",
+      "topic": "typed checkpoint and mixed owner",
+      "status": "implemented_upstream_r2_merge_requires_own_validation",
+      "claim": "Sealed built-in kernels carry K::Checkpoint through execution and CJ03; mixed supports only Sparse and Temporal.",
+      "levels": [
+        "static_source",
+        "verified_archived_execution"
+      ],
+      "sources": [
+        {
+          "commit": "380dc7fabb66e6516cfb79bb6a2a55d2039009fe",
+          "path": "codex-rs/hepta-neuron/src/cell_kernel.rs",
+          "git_blob": "5d239066eeda1727b42aad6e16896346dd39e1e0",
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/380dc7fabb66e6516cfb79bb6a2a55d2039009fe/codex-rs/hepta-neuron/src/cell_kernel.rs",
+          "lines": [
+            20,
+            87
+          ]
+        },
+        {
+          "commit": "380dc7fabb66e6516cfb79bb6a2a55d2039009fe",
+          "path": "codex-rs/hepta-neuron/src/cell_types.rs",
+          "git_blob": "d1e4092324c2e161ba79a8324e01e53e1e7ddbb5",
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/380dc7fabb66e6516cfb79bb6a2a55d2039009fe/codex-rs/hepta-neuron/src/cell_types.rs"
+        },
+        {
+          "commit": "380dc7fabb66e6516cfb79bb6a2a55d2039009fe",
+          "path": "codex-rs/hepta-neuron/src/cell_mixed.rs",
+          "git_blob": "e7bd405ab22de11504d67c6ec4e3d1fce05a59c1",
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/380dc7fabb66e6516cfb79bb6a2a55d2039009fe/codex-rs/hepta-neuron/src/cell_mixed.rs"
+        }
+      ]
+    },
+    {
+      "id": "UP-02",
+      "topic": "typed roles",
+      "status": "responsibility_binding_not_semantic_learning",
+      "claim": "Seven families, 11 roles and 17 legal bindings; independent measurement, authority and acceptance remain external.",
+      "levels": [
+        "static_source",
+        "verified_archived_execution"
+      ],
+      "sources": [
+        {
+          "commit": "380dc7fabb66e6516cfb79bb6a2a55d2039009fe",
+          "path": "codex-rs/hepta-neuron/src/cell_role.rs",
+          "git_blob": "2d6b25c5e7ab3e1460a62c388d696e06f7f800d6",
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/380dc7fabb66e6516cfb79bb6a2a55d2039009fe/codex-rs/hepta-neuron/src/cell_role.rs",
+          "lines": [
+            25,
+            63
+          ]
+        },
+        {
+          "commit": "380dc7fabb66e6516cfb79bb6a2a55d2039009fe",
+          "path": "codex-rs/hepta-neuron/src/cell_role.rs",
+          "git_blob": "2d6b25c5e7ab3e1460a62c388d696e06f7f800d6",
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/380dc7fabb66e6516cfb79bb6a2a55d2039009fe/codex-rs/hepta-neuron/src/cell_role.rs",
+          "lines": [
+            125,
+            188
+          ]
+        },
+        {
+          "commit": "380dc7fabb66e6516cfb79bb6a2a55d2039009fe",
+          "path": "codex-rs/hepta-neuron/src/cell_role.rs",
+          "git_blob": "2d6b25c5e7ab3e1460a62c388d696e06f7f800d6",
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/380dc7fabb66e6516cfb79bb6a2a55d2039009fe/codex-rs/hepta-neuron/src/cell_role.rs",
+          "lines": [
+            231,
+            299
+          ]
+        },
+        {
+          "commit": "380dc7fabb66e6516cfb79bb6a2a55d2039009fe",
+          "path": "codex-rs/hepta-neuron/src/cell_role_journal_tests.rs",
+          "git_blob": "4d3017b17cf911f1a7f9893c9f7e1c2668969a7e",
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/380dc7fabb66e6516cfb79bb6a2a55d2039009fe/codex-rs/hepta-neuron/src/cell_role_journal_tests.rs"
+        }
+      ]
+    },
+    {
+      "id": "UP-03",
+      "topic": "CJ03 transition integrity",
+      "status": "implemented_conditional_compatibility",
+      "claim": "Durable append recomputes and compares complete checkpoint before persistence; cold replay uses same pure validation, no model dispatch.",
+      "levels": [
+        "static_source",
+        "verified_archived_execution"
+      ],
+      "sources": [
+        {
+          "commit": "380dc7fabb66e6516cfb79bb6a2a55d2039009fe",
+          "path": "codex-rs/hepta-neuron/src/cell_journal_transition.rs",
+          "git_blob": "8831f0073fc16989f69dbd54de9098bf255e3937",
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/380dc7fabb66e6516cfb79bb6a2a55d2039009fe/codex-rs/hepta-neuron/src/cell_journal_transition.rs"
+        },
+        {
+          "commit": "380dc7fabb66e6516cfb79bb6a2a55d2039009fe",
+          "path": "codex-rs/hepta-neuron/src/cell_journal.rs",
+          "git_blob": "f6f260d40035bac637e05c45b72f809dfdec0082",
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/380dc7fabb66e6516cfb79bb6a2a55d2039009fe/codex-rs/hepta-neuron/src/cell_journal.rs",
+          "lines": [
+            435,
+            464
+          ]
+        },
+        {
+          "commit": "380dc7fabb66e6516cfb79bb6a2a55d2039009fe",
+          "path": "codex-rs/hepta-neuron/src/cell_kernel_compat_tests.rs",
+          "git_blob": "7e3bc0b8f7b55fc15749ecd974bce1681ac5ea68",
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/380dc7fabb66e6516cfb79bb6a2a55d2039009fe/codex-rs/hepta-neuron/src/cell_kernel_compat_tests.rs"
+        },
+        {
+          "commit": "380dc7fabb66e6516cfb79bb6a2a55d2039009fe",
+          "path": "research/cell_system_review_20261229/typed_integration/ARGUMENTS.md",
+          "git_blob": "4984b1c00fcd52d642bebedf990da4629624617e",
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/380dc7fabb66e6516cfb79bb6a2a55d2039009fe/research/cell_system_review_20261229/typed_integration/ARGUMENTS.md"
+        }
+      ]
+    },
+    {
+      "id": "UP-04",
+      "topic": "TemporalTrace quantization",
+      "status": "open_known_counterexample",
+      "claim": "V1 is interval preserving but not strictly contracting or free of macroscopic stalling; high-precision V2 remains design only at fixed head.",
+      "levels": [
+        "static_source",
+        "this_audit_exact_integer_check",
+        "upstream_mathematical_argument"
+      ],
+      "sources": [
+        {
+          "commit": "380dc7fabb66e6516cfb79bb6a2a55d2039009fe",
+          "path": "codex-rs/hepta-neuron/src/temporal_trace.rs",
+          "git_blob": "36041f73c19df78922bb83c31390e1e862c898c6",
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/380dc7fabb66e6516cfb79bb6a2a55d2039009fe/codex-rs/hepta-neuron/src/temporal_trace.rs",
+          "lines": [
+            196,
+            218
+          ]
+        },
+        {
+          "commit": "380dc7fabb66e6516cfb79bb6a2a55d2039009fe",
+          "path": "research/cell_system_review_20261229/typed_integration/ARGUMENTS.md",
+          "git_blob": "4984b1c00fcd52d642bebedf990da4629624617e",
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/380dc7fabb66e6516cfb79bb6a2a55d2039009fe/research/cell_system_review_20261229/typed_integration/ARGUMENTS.md"
+        }
+      ],
+      "counterexample": {
+        "tau": 86400000000,
+        "dt": 1,
+        "prior": 0,
+        "drive": 16777216,
+        "next": 0
+      }
+    },
+    {
+      "id": "UP-05",
+      "topic": "Agentd readiness",
+      "status": "narrow_upstream_fix_with_execution",
+      "claim": "Plasticity and new run work now share full automation admission; reconciliation remains available.",
+      "levels": [
+        "static_source",
+        "verified_archived_execution"
+      ],
+      "sources": [
+        {
+          "commit": "380dc7fabb66e6516cfb79bb6a2a55d2039009fe",
+          "path": "codex-rs/hepta-agentd/src/state.rs",
+          "git_blob": "8b9bf1619965a6df0615e0124f575bf2832e21b7",
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/380dc7fabb66e6516cfb79bb6a2a55d2039009fe/codex-rs/hepta-agentd/src/state.rs",
+          "lines": [
+            608,
+            631
+          ]
+        },
+        {
+          "commit": "380dc7fabb66e6516cfb79bb6a2a55d2039009fe",
+          "path": "codex-rs/hepta-agentd/src/state_control.rs",
+          "git_blob": "c9bd9de5c5747b8aabee43d9ee45aed2771e3e2c",
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/380dc7fabb66e6516cfb79bb6a2a55d2039009fe/codex-rs/hepta-agentd/src/state_control.rs"
+        },
+        {
+          "commit": "380dc7fabb66e6516cfb79bb6a2a55d2039009fe",
+          "path": "codex-rs/hepta-agentd/src/plasticity_runtime_admission_tests.rs",
+          "git_blob": "99f8dad236ee97099726c746b293fcc9e2e2b094",
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/380dc7fabb66e6516cfb79bb6a2a55d2039009fe/codex-rs/hepta-agentd/src/plasticity_runtime_admission_tests.rs"
+        },
+        {
+          "commit": "380dc7fabb66e6516cfb79bb6a2a55d2039009fe",
+          "path": "codex-rs/hepta-agentd/src/state_run_admission_tests.rs",
+          "git_blob": "1c1dc57b6bf2d9250bdde4baf88431788e22e73d",
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/380dc7fabb66e6516cfb79bb6a2a55d2039009fe/codex-rs/hepta-agentd/src/state_run_admission_tests.rs"
+        }
+      ]
+    },
+    {
+      "id": "UP-06",
+      "topic": "historical credit",
+      "status": "narrow_upstream_fix_with_execution",
+      "claim": "Exact historical credit lookup is read-only, retains ACK distinction and rejects changed original intent/evidence; no global utility risk budget or cross-ledger reward proof is added.",
+      "levels": [
+        "static_source",
+        "verified_archived_execution"
+      ],
+      "sources": [
+        {
+          "commit": "380dc7fabb66e6516cfb79bb6a2a55d2039009fe",
+          "path": "codex-rs/hepta-learning-ledger/src/historical_append.rs",
+          "git_blob": "38aeeb6ff00c0256caee840729766582a09184b8",
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/380dc7fabb66e6516cfb79bb6a2a55d2039009fe/codex-rs/hepta-learning-ledger/src/historical_append.rs",
+          "lines": [
+            163,
+            274
+          ]
+        },
+        {
+          "commit": "380dc7fabb66e6516cfb79bb6a2a55d2039009fe",
+          "path": "codex-rs/hepta-learning-ledger/src/credit_canonical.rs",
+          "git_blob": "44fbcdcdb6fa1ca9d6d0ad21303f67d493105618",
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/380dc7fabb66e6516cfb79bb6a2a55d2039009fe/codex-rs/hepta-learning-ledger/src/credit_canonical.rs"
+        },
+        {
+          "commit": "380dc7fabb66e6516cfb79bb6a2a55d2039009fe",
+          "path": "codex-rs/hepta-learning-ledger/src/historical_credit_tests.rs",
+          "git_blob": "6b6a27ee73234e9fb9f00cf455fb5ec2b677cbe1",
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/380dc7fabb66e6516cfb79bb6a2a55d2039009fe/codex-rs/hepta-learning-ledger/src/historical_credit_tests.rs"
+        }
+      ]
+    },
+    {
+      "id": "UP-07",
+      "topic": "generic learning and adoption",
+      "status": "open",
+      "claim": "Update, legacy historical/readback helpers and RuntimeBindingV2 remain Sparse; publication and model adoption are external.",
+      "levels": [
+        "static_source"
+      ],
+      "sources": [
+        {
+          "commit": "380dc7fabb66e6516cfb79bb6a2a55d2039009fe",
+          "path": "codex-rs/hepta-neuron/src/cell_update.rs",
+          "git_blob": "98450a43ac2306f79dfe309628be23108f020094",
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/380dc7fabb66e6516cfb79bb6a2a55d2039009fe/codex-rs/hepta-neuron/src/cell_update.rs",
+          "lines": [
+            68,
+            147
+          ]
+        },
+        {
+          "commit": "380dc7fabb66e6516cfb79bb6a2a55d2039009fe",
+          "path": "codex-rs/hepta-neuron/src/cell_journal_history.rs",
+          "git_blob": "eda8f661def69fe931227b99c3385b467e049437",
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/380dc7fabb66e6516cfb79bb6a2a55d2039009fe/codex-rs/hepta-neuron/src/cell_journal_history.rs",
+          "lines": [
+            47,
+            94
+          ]
+        },
+        {
+          "commit": "380dc7fabb66e6516cfb79bb6a2a55d2039009fe",
+          "path": "codex-rs/hepta-neuron/src/cell_journal_readback.rs",
+          "git_blob": "19b1a46ddd506833227eaa7ba29de728ab7893f2",
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/380dc7fabb66e6516cfb79bb6a2a55d2039009fe/codex-rs/hepta-neuron/src/cell_journal_readback.rs",
+          "lines": [
+            25,
+            42
+          ]
+        },
+        {
+          "commit": "380dc7fabb66e6516cfb79bb6a2a55d2039009fe",
+          "path": "codex-rs/hepta-neuron/src/runtime_binding.rs",
+          "git_blob": "53cd320f74c8d448b6c00beadc36d07c82c8be95",
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/380dc7fabb66e6516cfb79bb6a2a55d2039009fe/codex-rs/hepta-neuron/src/runtime_binding.rs",
+          "lines": [
+            58,
+            85
+          ]
+        },
+        {
+          "commit": "380dc7fabb66e6516cfb79bb6a2a55d2039009fe",
+          "path": "codex-rs/hepta-neuron/src/cell_population.rs",
+          "git_blob": "e24566421cf6e216dbc6abbd996c05523ba45d87",
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/380dc7fabb66e6516cfb79bb6a2a55d2039009fe/codex-rs/hepta-neuron/src/cell_population.rs"
+        }
+      ]
+    },
+    {
+      "id": "UP-08",
+      "topic": "ordinary Agent provider and observer",
+      "status": "not_closed_by_increment",
+      "claim": "Host-owned invocation still needs original owner material; fixed diff does not supply production provider, selected native execution handoff or deployed independent Observer.",
+      "levels": [
+        "static_source",
+        "upstream_integration_audit"
+      ],
+      "sources": [
+        {
+          "commit": "380dc7fabb66e6516cfb79bb6a2a55d2039009fe",
+          "path": "codex-rs/hepta-agentd/src/intelligence_ingress.rs",
+          "git_blob": "ffbe3b17e4dd1926ba87dfeea7764c9b30ff08e4",
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/380dc7fabb66e6516cfb79bb6a2a55d2039009fe/codex-rs/hepta-agentd/src/intelligence_ingress.rs",
+          "lines": [
+            122,
+            134
+          ]
+        },
+        {
+          "commit": "380dc7fabb66e6516cfb79bb6a2a55d2039009fe",
+          "path": "research/cell_system_review_20261229/INTEGRATION_PATH.md",
+          "git_blob": "40ff98399793503a6da33500a969c932ffc212d5",
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/380dc7fabb66e6516cfb79bb6a2a55d2039009fe/research/cell_system_review_20261229/INTEGRATION_PATH.md"
+        }
+      ]
+    },
+    {
+      "id": "UP-09",
+      "topic": "Rust execution provenance",
+      "status": "verified_records_not_new_rerun",
+      "claim": "472+348 belong to distinct source stages; current 37 final files match manifests, with two recorded post-test transformations.",
+      "levels": [
+        "this_audit_identity_check",
+        "verified_archived_execution"
+      ],
+      "sources": [
+        {
+          "commit": "380dc7fabb66e6516cfb79bb6a2a55d2039009fe",
+          "path": "research/cell_system_review_20261229/validation/RUST_TEST_INITIAL.json",
+          "git_blob": "b444a1063da8ad8848969e7ee782ec323b9217ed",
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/380dc7fabb66e6516cfb79bb6a2a55d2039009fe/research/cell_system_review_20261229/validation/RUST_TEST_INITIAL.json"
+        },
+        {
+          "commit": "380dc7fabb66e6516cfb79bb6a2a55d2039009fe",
+          "path": "research/cell_system_review_20261229/validation/RUST_TEST_PASSED.json",
+          "git_blob": "88515852d16272420ec0242aab11af9b3be52372",
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/380dc7fabb66e6516cfb79bb6a2a55d2039009fe/research/cell_system_review_20261229/validation/RUST_TEST_PASSED.json"
+        },
+        {
+          "commit": "380dc7fabb66e6516cfb79bb6a2a55d2039009fe",
+          "path": "research/cell_system_review_20261229/validation/RUST_FIX_FMT.json",
+          "git_blob": "7ad38b5ad777853cb615e373ef2d245e739836ff",
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/380dc7fabb66e6516cfb79bb6a2a55d2039009fe/research/cell_system_review_20261229/validation/RUST_FIX_FMT.json"
+        },
+        {
+          "commit": "380dc7fabb66e6516cfb79bb6a2a55d2039009fe",
+          "path": "research/cell_system_review_20261229/typed_integration/TEST_RESULT.json",
+          "git_blob": "a668b6a01d71142e0f77bb698eddfe2e4985418e",
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/380dc7fabb66e6516cfb79bb6a2a55d2039009fe/research/cell_system_review_20261229/typed_integration/TEST_RESULT.json"
+        },
+        {
+          "commit": "380dc7fabb66e6516cfb79bb6a2a55d2039009fe",
+          "path": "research/cell_system_review_20261229/typed_integration/FINAL_SOURCE.json",
+          "git_blob": "ddd68f069e353250bbbcab994868e498b3951a80",
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/380dc7fabb66e6516cfb79bb6a2a55d2039009fe/research/cell_system_review_20261229/typed_integration/FINAL_SOURCE.json"
+        }
+      ]
+    },
+    {
+      "id": "UP-10",
+      "topic": "long-duration HCSN",
+      "status": "qualified_in_specific_cpu_profiles",
+      "claim": "Adapted historical49-check CPU run and newly collected existing CI original4-method suite both pass; scopes and profiles differ.",
+      "levels": [
+        "static_source",
+        "verified_archived_execution",
+        "live_ci_readback"
+      ],
+      "sources": [
+        {
+          "commit": "380dc7fabb66e6516cfb79bb6a2a55d2039009fe",
+          "path": "tools/hcsn/direct_stem_20261227/upstream/model.py",
+          "git_blob": "36f6c71d0b01cfab16bb28f2d6e22041587444cd",
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/380dc7fabb66e6516cfb79bb6a2a55d2039009fe/tools/hcsn/direct_stem_20261227/upstream/model.py"
+        },
+        {
+          "commit": "380dc7fabb66e6516cfb79bb6a2a55d2039009fe",
+          "path": "tools/hcsn/direct_stem_20261227/test_long_duration.py",
+          "git_blob": "328e5353f37984c3414e4ec1622d69e27b17fb09",
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/380dc7fabb66e6516cfb79bb6a2a55d2039009fe/tools/hcsn/direct_stem_20261227/test_long_duration.py"
+        },
+        {
+          "commit": "380dc7fabb66e6516cfb79bb6a2a55d2039009fe",
+          "path": "research/hcsn_rollover_theta_20261229/torch_qualification/EXECUTION.json",
+          "git_blob": "9aa26c0ec052d018c0795e21470724d4d8211377",
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/380dc7fabb66e6516cfb79bb6a2a55d2039009fe/research/hcsn_rollover_theta_20261229/torch_qualification/EXECUTION.json"
+        }
+      ],
+      "ci_run": 52471737049
+    },
+    {
+      "id": "UP-11",
+      "topic": "theta negative-control portability",
+      "status": "confirmed_open_after_current_ci",
+      "claim": "Existing CI source1466940 is identical to current380 memory.py/qualify.py; three rounding controls produced zero actual drift, so the predicted violation premise failed. Preserve failure and repair witnesses without thresholds or workflow changes.",
+      "levels": [
+        "static_source",
+        "live_ci_readback",
+        "this_audit_identity_check"
+      ],
+      "sources": [
+        {
+          "commit": "380dc7fabb66e6516cfb79bb6a2a55d2039009fe",
+          "path": "tools/hcsn/theta_memory_20261229/memory.py",
+          "git_blob": "b65e4ad9439284301ed2e1b6d898b758874d5517",
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/380dc7fabb66e6516cfb79bb6a2a55d2039009fe/tools/hcsn/theta_memory_20261229/memory.py",
+          "lines": [
+            186,
+            282
+          ]
+        },
+        {
+          "commit": "380dc7fabb66e6516cfb79bb6a2a55d2039009fe",
+          "path": "tools/hcsn/theta_memory_20261229/qualify.py",
+          "git_blob": "d819ae73f3d92f0ab64513320e36c70c8c7e9298",
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/380dc7fabb66e6516cfb79bb6a2a55d2039009fe/tools/hcsn/theta_memory_20261229/qualify.py",
+          "lines": [
+            212,
+            256
+          ]
+        }
+      ],
+      "ci": {
+        "run_id": 52471737049,
+        "job_id": 162324806304,
+        "artifact_id": 18124564358,
+        "artifact_sha256": "ac14e3ae33078417e0ad0b741504972a5fc7280449af1f06d31999246a03fac0",
+        "checked": 42,
+        "passed": 39,
+        "failed": 3
+      },
+      "followup_authorized_by_root": true,
+      "followup_outside_audited_head": true
+    },
+    {
+      "id": "UP-12",
+      "topic": "theta selection and risk spending",
+      "status": "finite_result_not_global_holdout_authority",
+      "claim": "Known scalar fixed-feature success; preregistration not enforced by entry; single-use holdout marker has only per-directory scope; signed readout does not inherit positive spectrum.",
+      "levels": [
+        "static_source",
+        "upstream_independent_review_record",
+        "this_audit_identity_check"
+      ],
+      "sources": [
+        {
+          "commit": "380dc7fabb66e6516cfb79bb6a2a55d2039009fe",
+          "path": "tools/hcsn/theta_edit_selection_20261229/qualify.py",
+          "git_blob": "ebbff0d3b26c8415b179b0b68f6a9632be17b462",
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/380dc7fabb66e6516cfb79bb6a2a55d2039009fe/tools/hcsn/theta_edit_selection_20261229/qualify.py"
+        },
+        {
+          "commit": "380dc7fabb66e6516cfb79bb6a2a55d2039009fe",
+          "path": "tools/hcsn/theta_edit_selection_20261229/RESULTS.local.json",
+          "git_blob": "11c2979b7cd7c6e070732953183b32465b318951",
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/380dc7fabb66e6516cfb79bb6a2a55d2039009fe/tools/hcsn/theta_edit_selection_20261229/RESULTS.local.json"
+        },
+        {
+          "commit": "380dc7fabb66e6516cfb79bb6a2a55d2039009fe",
+          "path": "research/hcsn_rollover_theta_20261229/SELECTION_INDEPENDENT_REVIEW_20261229.md",
+          "git_blob": "8d6bd75d49ec3c0302e412c81c734ad3dafeb000",
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/380dc7fabb66e6516cfb79bb6a2a55d2039009fe/research/hcsn_rollover_theta_20261229/SELECTION_INDEPENDENT_REVIEW_20261229.md"
+        }
+      ]
+    },
+    {
+      "id": "UP-13",
+      "topic": "HCSN stability and circuit composition",
+      "status": "conditional_mathematics_not_organization_proof",
+      "claim": "Real renewal contraction, positive mode and small-gain arguments require fixed domains, clocks and coupling; cannot imply integer temporal contraction or arbitrary self-organized circuit quality.",
+      "levels": [
+        "upstream_mathematical_argument",
+        "static_source",
+        "live_ci_readback"
+      ],
+      "sources": [
+        {
+          "commit": "380dc7fabb66e6516cfb79bb6a2a55d2039009fe",
+          "path": "research/hcsn_rollover_theta_20261229/MATHEMATICS_ZH.md",
+          "git_blob": "5c147fa056c7f14772924e452d0210b25b52b857",
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/380dc7fabb66e6516cfb79bb6a2a55d2039009fe/research/hcsn_rollover_theta_20261229/MATHEMATICS_ZH.md"
+        },
+        {
+          "commit": "380dc7fabb66e6516cfb79bb6a2a55d2039009fe",
+          "path": "tools/hcsn/hx_renewal_20261229/model.py",
+          "git_blob": "e5b51df43b62437990803d17732fc302db7724a2",
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/380dc7fabb66e6516cfb79bb6a2a55d2039009fe/tools/hcsn/hx_renewal_20261229/model.py"
+        },
+        {
+          "commit": "380dc7fabb66e6516cfb79bb6a2a55d2039009fe",
+          "path": "research/hcsn_rollover_theta_20261229/LATEST_CELL_DELTA_ZH.md",
+          "git_blob": "7206ed2211d848bb6e48ed19b44dea53de112d65",
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/380dc7fabb66e6516cfb79bb6a2a55d2039009fe/research/hcsn_rollover_theta_20261229/LATEST_CELL_DELTA_ZH.md"
+        }
+      ]
+    },
+    {
+      "id": "UP-14",
+      "topic": "PFT and BP-free",
+      "status": "fixed_feature_special_case_general_goal_open",
+      "claim": "Fixed-feature full-probability readout and mergeable QR are earlier implementations; unknown backbone/teacher token trajectories do not provide identifiability or hidden training targets. R17 uses manual iterative gradients.",
+      "levels": [
+        "upstream_research_report"
+      ],
+      "sources": [
+        {
+          "commit": "380dc7fabb66e6516cfb79bb6a2a55d2039009fe",
+          "path": "tools/parameter_field/RESEARCH_PROGRESS_R17_ZH.md",
+          "git_blob": "72d6ea765873ca9db6d56b19945a1ecf36289211",
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/380dc7fabb66e6516cfb79bb6a2a55d2039009fe/tools/parameter_field/RESEARCH_PROGRESS_R17_ZH.md"
+        },
+        {
+          "commit": "380dc7fabb66e6516cfb79bb6a2a55d2039009fe",
+          "path": "research/hcsn_rollover_theta_20261229/LATEST_PFT_HIA_ADDENDUM_ZH.md",
+          "git_blob": "0074b48353e14f4f0f858df0ffda9cad1eaededb",
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/380dc7fabb66e6516cfb79bb6a2a55d2039009fe/research/hcsn_rollover_theta_20261229/LATEST_PFT_HIA_ADDENDUM_ZH.md"
+        }
+      ]
+    },
+    {
+      "id": "UP-15",
+      "topic": "quality and cost",
+      "status": "open_with_preserved_negative_results",
+      "claim": "Reported R17 independent holdout ΔNLL and tailCVaR worsen; two actual distributed protocols slower than single-machine; no general training or foundation-model advantage.",
+      "levels": [
+        "upstream_research_report"
+      ],
+      "sources": [
+        {
+          "commit": "380dc7fabb66e6516cfb79bb6a2a55d2039009fe",
+          "path": "tools/parameter_field/RESEARCH_PROGRESS_R17_ZH.md",
+          "git_blob": "72d6ea765873ca9db6d56b19945a1ecf36289211",
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/380dc7fabb66e6516cfb79bb6a2a55d2039009fe/tools/parameter_field/RESEARCH_PROGRESS_R17_ZH.md"
+        }
+      ],
+      "reported_holdout": {
+        "delta_nll": 0.0110175,
+        "delta_tail_cvar_nll": 0.07173769,
+        "kl": 0.00353518
+      },
+      "raw_external_r17_bundle_fully_retrieved_this_audit": false
+    },
+    {
+      "id": "UP-16",
+      "topic": "HIA scope",
+      "status": "conditional_kernel_execution_not_bp_replacement",
+      "claim": "Typed temporal Rust test checks a frozen3888-coordinate digest, not new native HIA invocations; external HIA profile qualifications and root new budget kernels are distinct identities.",
+      "levels": [
+        "static_source",
+        "upstream_research_report"
+      ],
+      "sources": [
+        {
+          "commit": "380dc7fabb66e6516cfb79bb6a2a55d2039009fe",
+          "path": "codex-rs/hepta-neuron/src/temporal_trace_tests.rs",
+          "git_blob": "92038cde4394df9d5509a38db322eb1797ae0686",
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/380dc7fabb66e6516cfb79bb6a2a55d2039009fe/codex-rs/hepta-neuron/src/temporal_trace_tests.rs",
+          "lines": [
+            102,
+            142
+          ]
+        },
+        {
+          "commit": "380dc7fabb66e6516cfb79bb6a2a55d2039009fe",
+          "path": "research/hcsn_rollover_theta_20261229/LATEST_PFT_HIA_ADDENDUM_ZH.md",
+          "git_blob": "0074b48353e14f4f0f858df0ffda9cad1eaededb",
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/380dc7fabb66e6516cfb79bb6a2a55d2039009fe/research/hcsn_rollover_theta_20261229/LATEST_PFT_HIA_ADDENDUM_ZH.md"
+        }
+      ]
+    }
+  ],
+  "artifacts": {
+    "report": "CURRENT_UPSTREAM_AUDIT.md",
+    "verification": "AUDIT_RECORD_VERIFICATION.json",
+    "retrieval": "UPSTREAM_RETRIEVAL.json",
+    "ci": "ci-observation/SNAPSHOT.json"
+  },
+  "this_audit_new_execution": {
+    "rust_test_count": 0,
+    "scientific_studies": 0,
+    "training_jobs": 0,
+    "hia_calls": 0,
+    "source_blob_checks": 96,
+    "old_log_stream_checks": 5,
+    "exact_integer_counterexamples": 2
+  },
+  "ci_observed_at_utc": "2026-12-29T07:59:31Z",
+  "ci_observed_at_user_local": "2026-12-29T02:59:31-05:00",
+  "mutations": {
+    "source_repo": false,
+    "workflow": false,
+    "thresholds": false,
+    "admission": false,
+    "shared_branch_push": false
+  },
+  "later_qualification_fix_is_separate_scope": true
+}
