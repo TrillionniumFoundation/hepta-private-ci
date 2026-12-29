@@ -39,9 +39,7 @@ use crate::SharedTerminalRuntimeErrorV1;
 use crate::SharedTerminalRuntimeHandleV1;
 use crate::SharedTerminalRuntimeRequestV1;
 use crate::bootstrap_agentd_intelligence_v1;
-
-#[path = "native_terminal_owners_test_support.rs"]
-mod owners;
+use crate::native_terminal_owners_test_support as owners;
 
 #[derive(Default)]
 struct UncalledProvider(AtomicUsize);
