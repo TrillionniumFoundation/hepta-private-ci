@@ -1,0 +1,752 @@
+{
+  "anchored_descriptive_reference": {
+    "anchor_gru_minus_hcsn": [
+      0.23616791368589896,
+      0.019304083470655264
+    ],
+    "budget": 204800,
+    "historical_start_digest": false,
+    "parameters": 25088,
+    "seed": 2931,
+    "selected": 400,
+    "test_nll": 2.0790070694244718,
+    "validation": [
+      [
+        0,
+        5.7599043097932405
+      ],
+      [
+        100,
+        2.4896327794325313
+      ],
+      [
+        200,
+        2.2566657524782867
+      ],
+      [
+        300,
+        2.1523524801554865
+      ],
+      [
+        400,
+        2.114663800507951
+      ]
+    ]
+  },
+  "bigram": 2.2894023730715856,
+  "bigram_minus_previous": 0.0,
+  "duration": {
+    "budget_ratio": 3,
+    "distinct_targets_added": 15182,
+    "earlier_selected": 400,
+    "extra_observations": 409600,
+    "prefix": {
+      "same_first_5_validation": true,
+      "same_initial": true,
+      "same_through_400_parameters": true,
+      "same_through_400_starts": true
+    },
+    "selected": 1200,
+    "short_minus_long": {
+      "batch_signs": {
+        "negative": 0,
+        "positive": 48,
+        "zero": 0
+      },
+      "chapter_batch_envelopes": [
+        [
+          0.4074588095622029,
+          0.6147950659379696
+        ],
+        [
+          0.4067271464579814,
+          0.5924468230528116
+        ]
+      ],
+      "chapter_deltas_from_block_means": [
+        0.5173801080597176,
+        0.4939857794848619
+      ],
+      "equal_block_mean": 0.5045017103891115,
+      "equal_block_risk_beta2": 0.46813144211571833,
+      "full_block_signs": {
+        "negative": 0,
+        "positive": 368,
+        "zero": 0
+      },
+      "full_blocks": 0.5059095724769263,
+      "overall": 0.5050396345141617,
+      "tail_signs": {
+        "negative": 0,
+        "positive": 2,
+        "zero": 0
+      },
+      "tails": 0.2667980194091797
+    }
+  },
+  "inputs": {
+    "P435": "dce5cda807cf03b970d650bf5c64b75a40e2fa6915bfcb8c87191e7ab5762491",
+    "P447": "7df95f8aada0988ad28e6c2dcc49e7609f8952bfa241b7c13cfbf18f96a3ef9b",
+    "memory": "49becff9d976743eae1087be2d881ec387abe1fd6e64c74bbb8322eb76bd5511",
+    "plan": "cef80bace53c4b2e327205b7a523d8695fece5a60e078a38eb93a8f49a2427c8",
+    "script": "37a5bf511785b1140156e46fe7ee0ed22daee31bd383364bba10e2941047bda5"
+  },
+  "observations": [
+    {
+      "different_targets": 88375,
+      "distinct_windows": 3149,
+      "lr": 0.003,
+      "nll_minus_bigram": 0.02577261003878517,
+      "observations": 204800,
+      "parameters": 29312,
+      "repeated": 116425,
+      "score": {
+        "bits_per_target": 3.3400914669235218,
+        "chapter_intervals_on_batch_totals": [
+          [
+            2.2105034028889294,
+            2.3252901648843243
+          ],
+          [
+            2.306114395634768,
+            2.4089336549760594
+          ]
+        ],
+        "chapter_nll_from_block_means": [
+          2.293763800405519,
+          2.334353879475347
+        ],
+        "complete_nll": 2.314680705899778,
+        "equal_block_mean": 2.314531593065004,
+        "equal_block_risk_beta2": 2.3574747900438795,
+        "max_group_mean_discrepancy": 2.682209014892578e-07,
+        "nll": 2.3151749831103707,
+        "tails_nll": 2.450537969899732,
+        "targets": 23638
+      },
+      "seconds": 21.437106242000002,
+      "seed": 2931,
+      "selected": 400,
+      "starts": "e46b479ca5c6ca43020488ce7f1371985ab09ea4c56916fa8650f84b890817e1",
+      "steps": 400,
+      "validation": [
+        [
+          0,
+          5.533739038104377
+        ],
+        [
+          100,
+          3.3175354348919788
+        ],
+        [
+          200,
+          3.0673180392351136
+        ],
+        [
+          300,
+          2.5423789219654034
+        ],
+        [
+          400,
+          2.3417064758727344
+        ]
+      ]
+    },
+    {
+      "different_targets": 88375,
+      "distinct_windows": 3149,
+      "lr": 0.01,
+      "nll_minus_bigram": -0.19109122017645852,
+      "observations": 204800,
+      "parameters": 29312,
+      "repeated": 116425,
+      "score": {
+        "bits_per_target": 3.0272230945238032,
+        "chapter_intervals_on_batch_totals": [
+          [
+            1.992640705093273,
+            2.0976970674998223
+          ],
+          [
+            2.0988612146306433,
+            2.1929645518444336
+          ]
+        ],
+        "chapter_nll_from_block_means": [
+          2.0671413316222056,
+          2.1262312351113306
+        ],
+        "complete_nll": 2.096665812575299,
+        "equal_block_mean": 2.0979903668970676,
+        "equal_block_risk_beta2": 2.1706077903417693,
+        "max_group_mean_discrepancy": 2.980232238769531e-07,
+        "nll": 2.098311152895127,
+        "tails_nll": 2.548904818157817,
+        "targets": 23638
+      },
+      "seconds": 22.183265955000003,
+      "seed": 2931,
+      "selected": 400,
+      "starts": "e46b479ca5c6ca43020488ce7f1371985ab09ea4c56916fa8650f84b890817e1",
+      "steps": 400,
+      "validation": [
+        [
+          0,
+          5.533739038104377
+        ],
+        [
+          100,
+          2.669336798341604
+        ],
+        [
+          200,
+          2.3194186315558745
+        ],
+        [
+          300,
+          2.2133701664662286
+        ],
+        [
+          400,
+          2.1334306553602813
+        ]
+      ]
+    },
+    {
+      "different_targets": 88859,
+      "distinct_windows": 3150,
+      "lr": 0.003,
+      "nll_minus_bigram": 0.5454642056209345,
+      "observations": 204800,
+      "parameters": 29312,
+      "repeated": 115941,
+      "score": {
+        "bits_per_target": 4.089847954661561,
+        "chapter_intervals_on_batch_totals": [
+          [
+            2.722347583646089,
+            2.858015189015862
+          ],
+          [
+            2.8141314091760066,
+            2.9356545052041563
+          ]
+        ],
+        "chapter_nll_from_block_means": [
+          2.821537558271866,
+          2.8468060000914694
+        ],
+        "complete_nll": 2.8339006019675215,
+        "equal_block_mean": 2.8348210656965103,
+        "equal_block_risk_beta2": 2.8571367839387234,
+        "max_group_mean_discrepancy": 2.980232238769531e-07,
+        "nll": 2.83486657869252,
+        "tails_nll": 3.0994094138921695,
+        "targets": 23638
+      },
+      "seconds": 21.983317977000002,
+      "seed": 2932,
+      "selected": 400,
+      "starts": "20d1f64340119c004b75160e2d456616909223cfcdddc365121e7c91412b96dc",
+      "steps": 400,
+      "validation": [
+        [
+          0,
+          5.56582737811469
+        ],
+        [
+          100,
+          3.359322486532282
+        ],
+        [
+          200,
+          3.3463324091257505
+        ],
+        [
+          300,
+          3.357929553669759
+        ],
+        [
+          400,
+          2.862555023962747
+        ]
+      ]
+    },
+    {
+      "different_targets": 88859,
+      "distinct_windows": 3150,
+      "lr": 0.01,
+      "nll_minus_bigram": -0.11824619352874377,
+      "observations": 204800,
+      "parameters": 29312,
+      "repeated": 115941,
+      "score": {
+        "bits_per_target": 3.132316253221886,
+        "chapter_intervals_on_batch_totals": [
+          [
+            2.0581263035751944,
+            2.1682520212423984
+          ],
+          [
+            2.1737575544772914,
+            2.272401723265887
+          ]
+        ],
+        "chapter_nll_from_block_means": [
+          2.1377612174341762,
+          2.2010694911709594
+        ],
+        "complete_nll": 2.1706909666890684,
+        "equal_block_mean": 2.1705203252869683,
+        "equal_block_risk_beta2": 2.2276242130609534,
+        "max_group_mean_discrepancy": 2.980232238769531e-07,
+        "nll": 2.171156179542842,
+        "tails_nll": 2.298559588055278,
+        "targets": 23638
+      },
+      "seconds": 19.996345549,
+      "seed": 2932,
+      "selected": 400,
+      "starts": "20d1f64340119c004b75160e2d456616909223cfcdddc365121e7c91412b96dc",
+      "steps": 400,
+      "validation": [
+        [
+          0,
+          5.56582737811469
+        ],
+        [
+          100,
+          3.074321932462421
+        ],
+        [
+          200,
+          2.8408205850461075
+        ],
+        [
+          300,
+          2.4092486967360833
+        ],
+        [
+          400,
+          2.1945456672003814
+        ]
+      ]
+    },
+    {
+      "different_targets": 89705,
+      "distinct_windows": 3149,
+      "lr": 0.003,
+      "nll_minus_bigram": -0.13903863460273191,
+      "observations": 204800,
+      "parameters": 29312,
+      "repeated": 115095,
+      "score": {
+        "bits_per_target": 3.1023191015964673,
+        "chapter_intervals_on_batch_totals": [
+          [
+            2.036255524913929,
+            2.14444505812947
+          ],
+          [
+            2.155665345711662,
+            2.2525751938538043
+          ]
+        ],
+        "chapter_nll_from_block_means": [
+          2.1154895488401912,
+          2.1816019920121508
+        ],
+        "complete_nll": 2.150307974089747,
+        "equal_block_mean": 2.149607029154494,
+        "equal_block_risk_beta2": 2.195502675867135,
+        "max_group_mean_discrepancy": 3.5762786865234375e-07,
+        "nll": 2.1503637384688536,
+        "tails_nll": 2.165635397267896,
+        "targets": 23638
+      },
+      "seconds": 22.781671211000003,
+      "seed": 2933,
+      "selected": 400,
+      "starts": "7d0b46ce0e3991719d8388d0d3a5a5e700c67be212e9f03e2360e22d6b505381",
+      "steps": 400,
+      "validation": [
+        [
+          0,
+          5.555381278608027
+        ],
+        [
+          100,
+          3.1618167078924926
+        ],
+        [
+          200,
+          2.576054065677649
+        ],
+        [
+          300,
+          2.3229634101962793
+        ],
+        [
+          400,
+          2.1766958307265285
+        ]
+      ]
+    },
+    {
+      "different_targets": 89705,
+      "distinct_windows": 3149,
+      "lr": 0.01,
+      "nll_minus_bigram": -0.27052734928161115,
+      "observations": 204800,
+      "parameters": 29312,
+      "repeated": 115095,
+      "score": {
+        "bits_per_target": 2.912620984996384,
+        "chapter_intervals_on_batch_totals": [
+          [
+            1.915641541830673,
+            2.015469395257289
+          ],
+          [
+            2.0219255863917516,
+            2.111345531449244
+          ]
+        ],
+        "chapter_nll_from_block_means": [
+          1.9884118393633228,
+          2.0461621391753146
+        ],
+        "complete_nll": 2.0187519788742065,
+        "equal_block_mean": 2.0182601532420597,
+        "equal_block_risk_beta2": 2.074886766109012,
+        "max_group_mean_discrepancy": 2.682209014892578e-07,
+        "nll": 2.0188750237899744,
+        "tails_nll": 2.052572161652321,
+        "targets": 23638
+      },
+      "seconds": 22.568910951000003,
+      "seed": 2933,
+      "selected": 400,
+      "starts": "7d0b46ce0e3991719d8388d0d3a5a5e700c67be212e9f03e2360e22d6b505381",
+      "steps": 400,
+      "validation": [
+        [
+          0,
+          5.555381278608027
+        ],
+        [
+          100,
+          2.547934566666881
+        ],
+        [
+          200,
+          2.2458061242843024
+        ],
+        [
+          300,
+          2.1448397173964135
+        ],
+        [
+          400,
+          2.070618479615384
+        ]
+      ]
+    },
+    {
+      "different_targets": 103557,
+      "distinct_windows": 9178,
+      "lr": 0.003,
+      "nll_minus_bigram": -0.4792670244753765,
+      "observations": 614400,
+      "parameters": 29312,
+      "repeated": 510843,
+      "score": {
+        "bits_per_target": 2.6114732907575657,
+        "chapter_intervals_on_batch_totals": [
+          [
+            1.7104950989463548,
+            1.8030445933267267
+          ],
+          [
+            1.8164868319232477,
+            1.8993872491767865
+          ]
+        ],
+        "chapter_nll_from_block_means": [
+          1.7763836923458014,
+          1.840368099990485
+        ],
+        "complete_nll": 1.8087711334228516,
+        "equal_block_mean": 1.8100298826758925,
+        "equal_block_risk_beta2": 1.8893433479281612,
+        "max_group_mean_discrepancy": 2.682209014892578e-07,
+        "nll": 1.810135348596209,
+        "tails_nll": 2.183739950490552,
+        "targets": 23638
+      },
+      "seconds": 63.430961630000006,
+      "seed": 2931,
+      "selected": 1200,
+      "starts": "611147ed5951193641bb61f14228f21e4feb43c3040938e459c8710d6f986b54",
+      "steps": 1200,
+      "validation": [
+        [
+          0,
+          5.533739038104377
+        ],
+        [
+          100,
+          3.3175354348919788
+        ],
+        [
+          200,
+          3.0673180392351136
+        ],
+        [
+          300,
+          2.5423789219654034
+        ],
+        [
+          400,
+          2.3417064758727344
+        ],
+        [
+          500,
+          2.2098838570259365
+        ],
+        [
+          600,
+          2.1128240883147504
+        ],
+        [
+          700,
+          2.0414600420820586
+        ],
+        [
+          800,
+          1.9880289743131623
+        ],
+        [
+          900,
+          1.9448941674003264
+        ],
+        [
+          1000,
+          1.9162079383913995
+        ],
+        [
+          1100,
+          1.8878569489177488
+        ],
+        [
+          1200,
+          1.8684095258835676
+        ]
+      ]
+    }
+  ],
+  "primary": {
+    "direction": "0.003 minus 0.010",
+    "full_block_counts_by_number_of_positive_seeds": [
+      0,
+      1,
+      27,
+      340
+    ],
+    "lr003": {
+      "better_than_bigram": 1,
+      "equal_to_bigram": 0,
+      "mean_nll": 2.433468433423915,
+      "median_nll": 2.3151749831103707
+    },
+    "lr010": {
+      "better_than_bigram": 3,
+      "equal_to_bigram": 0,
+      "mean_nll": 2.0961141187426477,
+      "median_nll": 2.098311152895127
+    },
+    "mean": 0.33735431468126703,
+    "median": 0.2168638302152437,
+    "pairs": [
+      {
+        "difference": {
+          "batch_signs": {
+            "negative": 1,
+            "positive": 47,
+            "zero": 0
+          },
+          "chapter_batch_envelopes": [
+            [
+              0.11280633538910712,
+              0.33264945979105115
+            ],
+            [
+              0.1131498437903344,
+              0.31007244034541603
+            ]
+          ],
+          "chapter_deltas_from_block_means": [
+            0.22662246878331338,
+            0.20812264436401628
+          ],
+          "equal_block_mean": 0.21654122616793658,
+          "equal_block_risk_beta2": 0.18686699970211018,
+          "full_block_signs": {
+            "negative": 9,
+            "positive": 359,
+            "zero": 0
+          },
+          "full_blocks": 0.218014893324479,
+          "overall": 0.2168638302152437,
+          "tail_signs": {
+            "negative": 1,
+            "positive": 1,
+            "zero": 0
+          },
+          "tails": -0.09836684825808506
+        },
+        "seed": 2931,
+        "validation_deltas": [
+          0.0,
+          0.6481986365503749,
+          0.7478994076792391,
+          0.32900875549917474,
+          0.20827582051245308
+        ]
+      },
+      {
+        "difference": {
+          "batch_signs": {
+            "negative": 0,
+            "positive": 48,
+            "zero": 0
+          },
+          "chapter_batch_envelopes": [
+            [
+              0.5540955624036902,
+              0.7998888854406676
+            ],
+            [
+              0.5417296859101195,
+              0.7618969507268651
+            ]
+          ],
+          "chapter_deltas_from_block_means": [
+            0.6837763408376896,
+            0.64573650892051
+          ],
+          "equal_block_mean": 0.6643007404095418,
+          "equal_block_risk_beta2": 0.62951257087777,
+          "full_block_signs": {
+            "negative": 0,
+            "positive": 368,
+            "zero": 0
+          },
+          "full_blocks": 0.6632096352784531,
+          "overall": 0.6637103991496782,
+          "tail_signs": {
+            "negative": 0,
+            "positive": 2,
+            "zero": 0
+          },
+          "tails": 0.8008498258368917
+        },
+        "seed": 2932,
+        "validation_deltas": [
+          0.0,
+          0.28500055406986124,
+          0.505511824079643,
+          0.9486808569336755,
+          0.6680093567623655
+        ]
+      },
+      {
+        "difference": {
+          "batch_signs": {
+            "negative": 0,
+            "positive": 48,
+            "zero": 0
+          },
+          "chapter_batch_envelopes": [
+            [
+              0.020786129656639785,
+              0.22880351629879667
+            ],
+            [
+              0.04431981426241767,
+              0.2306496074620528
+            ]
+          ],
+          "chapter_deltas_from_block_means": [
+            0.12707770947686847,
+            0.13543985283683613
+          ],
+          "equal_block_mean": 0.13134687591243435,
+          "equal_block_risk_beta2": 0.12061590975812297,
+          "full_block_signs": {
+            "negative": 20,
+            "positive": 348,
+            "zero": 0
+          },
+          "full_blocks": 0.1315559952155403,
+          "overall": 0.13148871467887924,
+          "tail_signs": {
+            "negative": 0,
+            "positive": 2,
+            "zero": 0
+          },
+          "tails": 0.11306323561557496
+        },
+        "seed": 2933,
+        "validation_deltas": [
+          0.0,
+          0.6138821412256115,
+          0.3302479413933468,
+          0.17812369279986573,
+          0.10607735111114458
+        ]
+      }
+    ]
+  },
+  "protocol": "P447-v1",
+  "reproduction": {
+    "equal_fields": {
+      "fingerprint": true,
+      "first_four_spec_fields": true,
+      "parameters": true,
+      "prefix": true,
+      "selected": true,
+      "starts": true,
+      "validation": true,
+      "visits": true
+    },
+    "groups": {
+      "count": 48,
+      "exact": 48,
+      "max_abs": 0.0
+    },
+    "means": {
+      "count": 370,
+      "exact": 370,
+      "max_abs": 0.0
+    },
+    "plan_passed": true,
+    "prior_seconds": 20.865972245000002,
+    "repeat_seconds": 21.437106242000002,
+    "test_error": 0.0,
+    "validation_differences": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "software": {
+    "numpy": "2.4.6",
+    "python": "3.13.18",
+    "threads": 2,
+    "torch": "2.14.1+cpu"
+  },
+  "source": "01b38ea4c710a84bc18d0bd41271a5a1a92b94e97b2812f4dece97d4a694725e"
+}
