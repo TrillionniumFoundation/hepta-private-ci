@@ -1,5 +1,6 @@
 //! Measures the shipped single-writer journal; emits observations, not SLO claims.
 
+use crate::fixture::FixtureValue;
 use std::collections::BTreeMap;
 use std::fs;
 use std::path::PathBuf;
@@ -25,16 +26,16 @@ impl Drop for JournalDirectory {
 fn bounded_single_writer_history_emits_append_update_recovery_memory_and_disk_curve() {
     let nonce = SystemTime::now()
         .duration_since(SystemTime::UNIX_EPOCH)
-        .expect("clock")
+        .fixture_value("clock")
         .as_nanos();
     let directory = JournalDirectory(std::env::temp_dir().join(format!(
         "hepta-infer-history-{}-{nonce}",
         std::process::id()
     )));
-    fs::create_dir(&directory.0).expect("isolated journal directory");
+    fs::create_dir(&directory.0).fixture_value("isolated journal directory");
     let path = directory.0.join("control.journal");
     let capacity = 1_024;
-    let mut control = DurableInferenceControl::open(&path, capacity).expect("journal owner");
+    let mut control = DurableInferenceControl::open(&path, capacity).fixture_value("journal owner");
     let mut requests = BTreeMap::new();
     let mut previous_count = 0;
     let mut previous_bytes = 0;
@@ -53,7 +54,7 @@ fn bounded_single_writer_history_emits_append_update_recovery_memory_and_disk_cu
             let started = Instant::now();
             control
                 .submit(/*now_ms*/ 100, request.clone())
-                .expect("durable append");
+                .fixture_value("durable append");
             append_us.push(started.elapsed().as_micros());
             requests.insert(request.request_id.clone(), request);
         }
@@ -66,13 +67,13 @@ fn bounded_single_writer_history_emits_append_update_recovery_memory_and_disk_cu
         let started = Instant::now();
         control
             .cancel(&last_id, /*expected_revision*/ 1)
-            .expect("durable update");
+            .fixture_value("durable update");
         let update_us = started.elapsed().as_micros();
-        let before_retry = fs::metadata(&path).expect("journal bytes").len();
+        let before_retry = fs::metadata(&path).fixture_value("journal bytes").len();
         assert_eq!(
             control
                 .cancel(&last_id, /*expected_revision*/ 2)
-                .expect("exact cancel retry"),
+                .fixture_value("exact cancel retry"),
             ControlReceipt {
                 request_id: last_id,
                 revision: 2,
@@ -82,44 +83,48 @@ fn bounded_single_writer_history_emits_append_update_recovery_memory_and_disk_cu
             }
         );
         // Conflicting identity rejection and idempotent retries append no bytes.
-        let mut conflict = requests.get("history.0").expect("first request").clone();
+        let mut conflict = requests
+            .get("history.0")
+            .fixture_value("first request")
+            .clone();
         conflict.payload_digest = "4".repeat(64);
         assert_eq!(
             control.submit(/*now_ms*/ 100, conflict),
             Err(Error::Conflict)
         );
         assert_eq!(
-            fs::metadata(&path).expect("unchanged journal").len(),
+            fs::metadata(&path).fixture_value("unchanged journal").len(),
             before_retry
         );
         let expected: Vec<_> = requests
             .keys()
-            .map(|id| control.get(id).expect("record").clone())
+            .map(|id| control.get(id).fixture_value("record").clone())
             .collect();
         drop(control);
         let started = Instant::now();
-        control = DurableInferenceControl::open(&path, capacity).expect("full history recovery");
+        control =
+            DurableInferenceControl::open(&path, capacity).fixture_value("full history recovery");
         let recovery_us = started.elapsed().as_micros();
         let recovered: Vec<_> = requests
             .keys()
-            .map(|id| control.get(id).expect("recovered record").clone())
+            .map(|id| control.get(id).fixture_value("recovered record").clone())
             .collect();
         assert_eq!(recovered, expected);
-        let disk_bytes = fs::metadata(&path).expect("retained history").len();
+        let disk_bytes = fs::metadata(&path).fixture_value("retained history").len();
         assert!(disk_bytes > previous_bytes);
         append_us.sort_unstable();
         let percentile = |percent: usize| append_us[(append_us.len() - 1) * percent / 100];
         #[cfg(target_os = "linux")]
         let resident_kib = Some(
             fs::read_to_string("/proc/self/status")
-                .expect("process memory")
+                .fixture_value("process memory")
                 .lines()
                 .find_map(|line| {
                     line.strip_prefix("VmRSS:")
                         .and_then(|value| value.split_whitespace().next())
                         .and_then(|value| value.parse::<u64>().ok())
                 })
-                .expect("resident memory"),
+                .fixture_value("resident memory"),
         );
         #[cfg(not(target_os = "linux"))]
         let resident_kib: Option<u64> = None;
@@ -145,7 +150,10 @@ fn bounded_single_writer_history_emits_append_update_recovery_memory_and_disk_cu
         previous_count = count;
         previous_bytes = disk_bytes;
     }
-    let mut over_capacity = requests.get("history.0").expect("request template").clone();
+    let mut over_capacity = requests
+        .get("history.0")
+        .fixture_value("request template")
+        .clone();
     over_capacity.request_id = "history.capacity-overflow".into();
     assert_eq!(
         control.submit(/*now_ms*/ 100, over_capacity),
@@ -153,19 +161,19 @@ fn bounded_single_writer_history_emits_append_update_recovery_memory_and_disk_cu
     );
     assert_eq!(
         fs::metadata(&path)
-            .expect("bounded rejection preserves bytes")
+            .fixture_value("bounded rejection preserves bytes")
             .len(),
         previous_bytes
     );
     drop(control);
-    let bytes = fs::read(&path).expect("complete journal");
-    fs::write(&path, &bytes[..bytes.len() - 1]).expect("inject incomplete durable tail");
+    let bytes = fs::read(&path).fixture_value("complete journal");
+    fs::write(&path, &bytes[..bytes.len() - 1]).fixture_value("inject incomplete durable tail");
     assert!(matches!(
         DurableInferenceControl::open(&path, capacity),
         Err(Error::CorruptJournal("incomplete line"))
     ));
-    fs::write(&path, bytes).expect("restore original evidence");
+    fs::write(&path, bytes).fixture_value("restore original evidence");
     let restored = DurableInferenceControl::open(&path, capacity)
-        .expect("recovery after restored complete bytes");
+        .fixture_value("recovery after restored complete bytes");
     assert!(restored.get("history.1023").is_some());
 }

@@ -16,6 +16,10 @@ mod models;
 mod route;
 mod store;
 
+#[cfg(test)]
+#[path = "route_tests.rs"]
+mod route_tests;
+
 use models::Result;
 use serde::Deserialize;
 use serde_json::json;

@@ -102,3 +102,18 @@ A retained indeterminate reservation does not meet these criteria.
 Do not keep the generated patch, disposable binary, fixture home or raw logs in
 the repository. After recording the permitted metadata, discard the dedicated
 test directories. Keep the existing ephemeral default for all regular users.
+
+## Run the source-fixture unit tests
+
+From this support directory, run `python3 -BO -m unittest test_b04_history_fixture`.
+The tests materialize the six original source inputs from
+`b04_history_inputs_v1.json.gz` in a temporary directory. The archive contains
+source bytes from commit `7ae32fefd4c3a2dd8f2e838806166a054c0a572b`; every file
+matches the original SHA-256 pin in `b04_history_fixture.py`.
+
+This keeps historical reproduction independent of later worker implementation
+changes. The original six input checks, 2,917-byte patch identity, read-only
+source check, create-only output and private file permissions remain tested.
+An additional case changes the driver after matching all six inputs and requires
+the original source-identity rejection. The command-line reproducer continues
+to require the explicitly selected, pinned checkout described above.
