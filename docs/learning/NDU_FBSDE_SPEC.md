@@ -1220,6 +1220,26 @@ does not estimate these uniform model-error bounds. Future controlled-output
 evidence must cover the joint next-state law, registered resource/clock mapping
 and fixed external terminal score under matched comparison policies.
 
+### Fresh-data continuation calibration
+
+The [fresh critic calibration analysis](../../experiments/multimodal_output_portfolio/FRESH_CRITIC_CALIBRATION.md)
+converts a frozen continuation critic and fresh conditional successor samples
+into simultaneous action-value intervals. The state model, complete action
+menus, objective, clocks, row counts and error allocation are fixed before
+those outcomes are read. Conditional independence is required within each row;
+cross-row independence is unnecessary. The nonlinear transform is applied to
+the enclosed continuation mean.
+
+Observable optimal and policy residuals propagate backward to true value
+bounds. A policy may be selected from the simultaneously covered action table
+while the critic and problem remain frozen. Training residual alone, incomplete
+action coverage or repeated prompts for one image do not supply this result.
+Comparisons use the same external objective and chronology. Terminal errors
+need valid bounds; probabilistic terminal, clock and representation bounds
+contribute to the total failure probability. Adaptive research rounds require
+fresh samples and a summable predeclared error allocation. The current captured
+CLIP integration split is not such a calibration or an independent final test.
+
 ### Circuit-level controls and continuation semantics
 
 In the augmented control model, include activation/routing, resource allocation,
