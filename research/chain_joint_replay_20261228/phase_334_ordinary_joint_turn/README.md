@@ -4,13 +4,13 @@
 
 ~~~sh
 sha256sum -c SHA256SUMS
-cat part*.b64 | base64 -d > native334.zip
-echo "c09ccb27a7f8ca959b706e7c66f2fccf8f8c221db0aae86de881c75f7aeff1ff  native334.zip" | sha256sum -c -
+cat part*.b64 | base64 -d > native334b.zip
+echo "a48a99b454cf1cddb017468e6dfd63825b92485f5262cb28b0a66fa7ffbd2bb8  native334b.zip" | sha256sum -c -
 ~~~
 
 # 锁定两个接收版本和五个联合程序的会话复算
 
-[已验证] Hepta e9c5d26a863018941701c161d5fa7fcc0c2043db 的五个程序，与接收端 00c9be7e1f92415f6c8d7b52ccc6c1e1252b4f5c 共同完成本地受控用例 ordinary_turn_reopens_completed_checkpoint_after_dispatch_hold。Hepta 的 Cargo 锁引用的六个链组件仍取自 878b8f9bbdd03b642ff9745283126232fa83210e。两个链版本职能不同。未宣称在最新公仓候选重测。
+[已验证] Hepta e9c5d26a863018941701c161d5fa7fcc0c2043db 的五个程序，与接收端 00c9be7e1f92415f6c8d7b52ccc6c1e1252b4f5c 共同完成本地受控用例 ordinary_turn_reopens_completed_checkpoint_after_dispatch_hold。更正此前对锁文件的口径。Cargo 元数据确认依赖为 trnm-crypto-primitives、trnm-protocol、trnm-release-bundle 三个包。每个来源行在 rev 和解析后的提交位置各含一次摘要，因此六处命中只代表三个包，均取自 878b8f9bbdd03b642ff9745283126232fa83210e。两个链版本职能不同。未宣称在最新公仓候选重测。
 
 初次启动在 open106 程序校验处中止，未创建会话。其后原构建副本还缺少两件 Rust 库、接收程序和 8 个索引文件，原因没有确认。已从固定提交按对象恢复 1,424,603 字节，重新核对 5,695 个实际文件，另有 36,222 个 evidence 路径只核对索引。开发检查和暂存检查均通过。离线锁定构建在 131 件工件中复用 53 件，CLI 与四件链接库摘要全部吻合。相对路径编译的初始化程序大小一致而摘要不同，保留两个尝试。用原固定源码绝对路径构建得到原始摘要，随后才启动测试。原程序的源及配对材料已在 phase_211_linked_native_pair 的归档中固定。
 
