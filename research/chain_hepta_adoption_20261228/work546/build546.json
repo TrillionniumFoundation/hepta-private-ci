@@ -1,0 +1,62 @@
+{
+  "chain": {
+    "repository": "TrillionniumFoundation/Trillionnium-Chain",
+    "head": "feature/chain-buffered-read-cbdf5b0-20261229",
+    "base": "5f8e6b0f87a59fb907100e1cc8c6ed8196c94bd1",
+    "parent": "660e56ddb933c9a30740599d86ea932d07dc6f5e",
+    "tree": "68b365a91bc2934698ca429b87ee8fdd338ad453",
+    "refs": [
+      [
+        "trillionnium/crates/trnm-data-availability/src/cell/version_content.rs",
+        "ffc69712cab6e6d7b7d04a58a3c7e611820919be"
+      ]
+    ],
+    "verified": "2026-12-29T15:14:13.595Z"
+  },
+  "rustc": "1.95.0",
+  "sparseCheckout": true,
+  "mainDetached": false,
+  "changedPathCount": 1,
+  "preflight": [
+    "--dev",
+    "--staged"
+  ],
+  "selectedTests": [
+    "cell::version_content::buffered_tests::buffered_read_matches_all_declared_payloads_and_charges_once",
+    "cell::version::tests::complete_version_roundtrip_and_actual_model_environment_readback",
+    "cell::version::tests::complete_version_matches_independent_python_framing_vector",
+    "cell::version_content::tests::full_content_matches_independent_python_actual_byte_vector",
+    "cell::tests::parallel_fetch_uses_exact_response_budget_and_cache_needs_no_network_bytes",
+    "cell_provider_ready_cli::provider_ready_cli_preserves_the_only_connection_for_actual_payload"
+  ],
+  "passed": 6,
+  "workspaceFormat": true,
+  "clippy": {
+    "package": "trnm-data-availability",
+    "allTargets": true,
+    "allFeatures": true,
+    "denyWarnings": true
+  },
+  "sourceCorrespondence": {
+    "method": "direct read of 21 current file hashes",
+    "baseMatches": 21,
+    "candidateMatches": 20,
+    "expected": "4b1df7fd0500303667873e560c66f90a86ed7cae0ae7784cc46bcc49e69ef57c",
+    "actual": "1b50fa4ab935e92c9a75e4b44aab2ebd6ea481b1b2047e3f992216e9905a0f7e"
+  },
+  "superseded": [
+    {
+      "phase": "historical-checkout-test-build",
+      "exit": 101,
+      "missingFixtureFiles": 8,
+      "missingReferences": 11
+    },
+    {
+      "phase": "candidate-format-and-all-target-clippy",
+      "exit": 101,
+      "missingInputs": 3
+    }
+  ],
+  "sourceQualification": false,
+  "merged": false
+}
