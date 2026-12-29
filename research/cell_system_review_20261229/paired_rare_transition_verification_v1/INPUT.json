@@ -1,0 +1,87 @@
+{
+  "schema": "hepta.paired-rare-transition.finite-input.v1",
+  "parameters": {
+    "M": "1",
+    "beta": "1/10",
+    "kappa": "1/64",
+    "time_step": "1/64",
+    "exit_rate_upper": "1",
+    "continuation_drift": "1/20"
+  },
+  "contract": {
+    "n_per_action": 128,
+    "J_complete_pairs": 2,
+    "alpha": "1/100",
+    "rational_threshold": "1/200",
+    "sqrt_precision_bits": [
+      32,
+      64,
+      96
+    ],
+    "no_jump_state": 0,
+    "original_action_laws_unchanged": true,
+    "common_samples_for_old_and_new": true,
+    "current_batch_independent_of_frozen_tables": true
+  },
+  "old_continuation": [
+    "-17/20",
+    "-17/20",
+    "-3/20",
+    "-3/20"
+  ],
+  "new_continuation": [
+    "-9/10",
+    "-4/5",
+    "-1/5",
+    "-1/10"
+  ],
+  "actions": {
+    "A": {
+      "probability_numerators": [
+        378,
+        1,
+        2,
+        3
+      ],
+      "probability_denominator": 384,
+      "generator_row": [
+        "-1",
+        "1/6",
+        "1/3",
+        "1/2"
+      ]
+    },
+    "B": {
+      "probability_numerators": [
+        378,
+        3,
+        2,
+        1
+      ],
+      "probability_denominator": 384,
+      "generator_row": [
+        "-1",
+        "1/2",
+        "1/3",
+        "1/6"
+      ]
+    }
+  },
+  "other_generator_rows": "zero (absorbing states)",
+  "experiment": {
+    "exact_enumeration": true,
+    "random_sampling": false,
+    "seed": null,
+    "training": false,
+    "new_policy_improvement_claim": false,
+    "continuous_time_limit_claim": false,
+    "one_stage_terminal_value_pairs": true
+  },
+  "frozen_math_utilities": {
+    "repository_path": "research/cell_system_review_20261229/paired_encoder_risk_bridge_v1/independent_finite_verification_v2/verify_v2.py",
+    "git_blob": "d2ad1b06685cccc6dd3355b718a3c446957c655b",
+    "sha256": "a285c1f9fd022b6eacbb011612f1c029c1c578610c87c3f3b8818bc216e8f2c6",
+    "source_commit": "a3cabcf4cd22b55d494bc50512aa8d5dbe43d3b0"
+  }
+}
+
