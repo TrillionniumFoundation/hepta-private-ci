@@ -245,3 +245,6 @@ fn role_bound_v2_checkpoint_retains_its_fractional_state_on_reopen() {
     assert_eq!(checked(reopened.snapshot(&scope("run1"))), saved);
     assert_eq!((model.calls, model.reads, encoder.0.get()), (2, 0, 2));
 }
+
+#[path = "cell_temporal_v2_mixed_tests.rs"]
+mod mixed;
