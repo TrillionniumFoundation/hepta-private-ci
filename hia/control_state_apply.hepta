@@ -8,7 +8,11 @@ block entry(source:readbuf,output:mutbuf,workspace:mutbuf)
   v5:usize = const() {"value":608}
   v6:bool = compare.eq(v4,v5)
   v7:bool = bool.and(v3,v6)
-  branch v7 metadata(source,output,workspace) invalid()
+  v103:usize = buffer.len(output)
+  v104:usize = const() {"value":1048576}
+  v105:bool = compare.le(v103,v104)
+  v106:bool = bool.and(v7,v105)
+  branch v106 metadata(source,output,workspace) invalid()
 block metadata(b1_0:readbuf,b1_1:mutbuf,b1_2:mutbuf)
   v8:usize = const() {"value":0}
   v9:u64 = buffer.load.u64.le(b1_0,v8)
