@@ -1,0 +1,198 @@
+--- a/codex-rs/hepta-agentd/src/objective_canonical_input_tests.rs
++++ b/codex-rs/hepta-agentd/src/objective_canonical_input_tests.rs
+@@ -394,3 +394,195 @@
+         task.await.unwrap().unwrap();
+     }
+ }
++
++// Recreate the host, retaining only the fixture's identity and durable inputs.
++// The caller keeps the signed request and comparison values outside this helper.
++async fn reopen_canonical_fixture(fixture: Fixture) -> Fixture {
++    let Fixture {
++        temp,
++        state,
++        registry,
++        key,
++        trust_file,
++        checkpoint_file,
++    } = fixture;
++    let identity = state.identity().clone();
++    let old_state = Arc::downgrade(&state);
++    let old_host = Arc::downgrade(state.objective_runtime.get().unwrap());
++    let old_owner = Arc::downgrade(state.objective_input_owner.get().unwrap());
++    drop(state);
++    tokio::task::yield_now().await;
++    assert!(old_state.upgrade().is_none());
++    assert!(old_host.upgrade().is_none());
++    assert!(old_owner.upgrade().is_none());
++    assert!(!identity.control_socket.try_exists().unwrap());
++
++    let state = Arc::new(
++        crate::AgentdState::new_with_intuition_profile(
++            identity,
++            registry.clone(),
++            /*event_capacity*/ 16,
++            ServingProfile::Development,
++        )
++        .unwrap(),
++    );
++    state.refresh_generation().unwrap();
++    let cognitive =
++        codex_hepta_cognitive_store::DurableCognitiveStore::open(&state.identity().layout)
++            .await
++            .unwrap();
++    state.attach_cognitive_store(Arc::new(cognitive)).unwrap();
++    state.mark_runtime_prerequisites_ready().unwrap();
++    state.mark_app_server_ready().unwrap();
++    let ingress = crate::authbus_ingress::TextIngress::open(
++        state.identity(),
++        trust_file.clone(),
++        checkpoint_file.clone(),
++    )
++    .await
++    .unwrap();
++    assert!(state.authbus.set(Arc::new(ingress)).is_ok());
++    Fixture {
++        temp,
++        state,
++        registry,
++        key,
++        trust_file,
++        checkpoint_file,
++    }
++}
++
++fn install_restart_observer(fixture: &Fixture) -> Arc<ObservingProvider> {
++    let provider = Arc::new(ObservingProvider::default());
++    attach_runner(fixture);
++    assert!(
++        fixture
++            .state
++            .intelligence_invocation
++            .set(crate::intelligence_run_binding::InvocationSource::Provider(
++                provider.clone()
++            ))
++            .is_ok()
++    );
++    provider
++}
++
++#[tokio::test]
++async fn canonical_objective_handoff_reopened_host_waits_for_exact_signed_retry() {
++    let fixture = Fixture::with_profile(ServingProfile::Development).await;
++    let journal = fixture
++        .state
++        .identity()
++        .home_root
++        .join("objective-run-start-v1/journal.bin");
++    let original = request(&fixture, /*sequence*/ 1, &["read"]);
++    let run = id(&original.body.run_id);
++    let (mut expected, wal, old_provider) = {
++        let provider = install_restart_observer(&fixture);
++        let owner = input_owner(&fixture);
++        let (client, cancel, task) = attach(&fixture, Arc::clone(&owner)).await;
++        let error = client.objective_start(original.clone()).await.unwrap_err();
++        assert!(error.to_string().contains(NOT_READY));
++        let [first]: [Captured; 1] = provider
++            .captures
++            .lock()
++            .unwrap()
++            .clone()
++            .try_into()
++            .unwrap();
++        assert_eq!(first.record, *owner.get(&run).unwrap().unwrap().record());
++        assert_eq!(
++            first.envelope,
++            decode_source_envelope_json_v1(original.body.source_envelope_json.as_bytes()).unwrap()
++        );
++        assert_eq!(first.published.authority, AuthorityPosture::DENY_ALL);
++        assert_ne!(
++            first.published.publication.disposition,
++            RunStartAppendDisposition::IdempotentReplay
++        );
++        assert!(client.run_status(run.to_string()).await.unwrap().is_none());
++        cancel.cancel();
++        task.await.unwrap().unwrap();
++        (
++            first,
++            std::fs::read(&journal).unwrap(),
++            Arc::downgrade(&provider),
++        )
++    };
++    assert!(!wal.is_empty());
++    let fixture = reopen_canonical_fixture(fixture).await;
++    assert!(old_provider.upgrade().is_none());
++    let provider = install_restart_observer(&fixture);
++    let owner = input_owner(&fixture);
++    let (client, cancel, task) = attach(&fixture, Arc::clone(&owner)).await;
++    let state = &fixture.state;
++    let generation = state.admitted_generation().unwrap().unwrap();
++    assert_eq!(generation, expected.record.snapshot.generation);
++    assert!(state.canonical_intelligence_enabled());
++    let now = now_ms().unwrap();
++    assert!(now < expected.record.authentication.expires_at_ms);
++    assert!(
++        now < expected
++            .record
++            .admission
++            .deadline_unix_micros
++            .div_ceil(1_000)
++    );
++    state
++        .objective_runtime
++        .get()
++        .unwrap()
++        .reconcile(state, generation, now)
++        .unwrap();
++    assert!(owner.get(&run).unwrap().is_none());
++    assert!(provider.captures.lock().unwrap().is_empty());
++    assert!(client.run_status(run.to_string()).await.unwrap().is_none());
++    assert_eq!(std::fs::read(&journal).unwrap(), wal);
++
++    // First reject an unauthenticated change. Then prove that the reopened
++    // journal already knows this sequence even for a validly signed change.
++    let mut changed = original.clone();
++    changed.body.runtime_body_digest = digest("different runtime").to_string();
++    let error = client.objective_start(changed.clone()).await.unwrap_err();
++    assert!(error.to_string().contains("objective signature"));
++    sign_request(&fixture, &mut changed);
++    let error = client.objective_start(changed).await.unwrap_err();
++    assert!(
++        error
++            .to_string()
++            .contains("objective signed sequence was already consumed")
++    );
++    assert!(owner.get(&run).unwrap().is_none());
++    assert!(provider.captures.lock().unwrap().is_empty());
++    assert!(client.run_status(run.to_string()).await.unwrap().is_none());
++    assert_eq!(std::fs::read(&journal).unwrap(), wal);
++
++    let error = client.objective_start(original).await.unwrap_err();
++    assert!(error.to_string().contains(NOT_READY));
++    let [retry]: [Captured; 1] = provider
++        .captures
++        .lock()
++        .unwrap()
++        .clone()
++        .try_into()
++        .unwrap();
++    expected.published.publication.disposition = RunStartAppendDisposition::IdempotentReplay;
++    assert!(retry.context.now_unix_micros >= expected.context.now_unix_micros);
++    expected.context.now_unix_micros = retry.context.now_unix_micros;
++    assert_eq!(retry, expected);
++    let observed = owner.get(&run).unwrap().unwrap();
++    assert_eq!(*observed.record(), retry.record);
++    assert_eq!(
++        observed.record_digest(),
++        retry.published.publication.record_digest
++    );
++    assert_eq!(
++        observed.chain_digest(),
++        retry.published.publication.chain_digest
++    );
++    assert_eq!(observed.authority(), AuthorityPosture::DENY_ALL);
++    assert!(client.run_status(run.to_string()).await.unwrap().is_none());
++    assert_eq!(std::fs::read(&journal).unwrap(), wal);
++    cancel.cancel();
++    task.await.unwrap().unwrap();
++}

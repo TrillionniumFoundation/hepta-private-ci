@@ -1,0 +1,109 @@
+{
+  "patch_sha256": "c26c8cfa30556c4d26bc3880c606f4b94ce655ae0c206928ceb89daadba6a7d8",
+  "robust_commit": "f564ad396e3142fa306b6a40305c6c24b33f539d",
+  "runs": [
+    {
+      "args": [
+        "test",
+        "--offline",
+        "--locked",
+        "-p",
+        "codex-hepta-agentd",
+        "--lib",
+        "canonical_objective_handoff_",
+        "--",
+        "--test-threads=1"
+      ],
+      "cargo": "cargo 1.96.0 (30a34c682 2026-05-25)",
+      "incremental": false,
+      "jobs": 4,
+      "profile_debug": 0,
+      "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+      "seconds": 90.00865117899957,
+      "status": 0,
+      "stderr_sha256": "23e54053c00d848e4b52de62904af36aed0ad04d858f8de5619d3300b6cb33cc",
+      "stdout": "\nrunning 4 tests\ntest authbus_dispatch::tests::objective_input_tests::canonical_input::canonical_objective_handoff_keeps_half_configuration_and_production_closed ... ok\ntest authbus_dispatch::tests::objective_input_tests::canonical_input::canonical_objective_handoff_rejects_provider_returned_substitution_before_runner ... ok\ntest authbus_dispatch::tests::objective_input_tests::canonical_input::canonical_objective_handoff_reopened_host_waits_for_exact_signed_retry ... ok\ntest authbus_dispatch::tests::objective_input_tests::canonical_input::canonical_objective_handoff_uses_real_publication_and_exact_retry_stays_unready ... ok\n\ntest result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 395 filtered out; finished in 11.97s\n\n",
+      "stdout_sha256": "0e8b3cc7839e9daa2fe42601dc580e732237a8874637d3c5bc83b83b44ec3590",
+      "success": true
+    },
+    {
+      "args": [
+        "test",
+        "--offline",
+        "--locked",
+        "-p",
+        "codex-hepta-agentd",
+        "--lib",
+        "authbus_dispatch::tests::objective_input_tests::canonical_input::canonical_objective_handoff_reopened_host_waits_for_exact_signed_retry",
+        "--",
+        "--exact",
+        "--test-threads=1"
+      ],
+      "cargo": "cargo 1.96.0 (30a34c682 2026-05-25)",
+      "incremental": false,
+      "jobs": 4,
+      "profile_debug": 0,
+      "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+      "seconds": 3.3185222710017115,
+      "status": 0,
+      "stderr_sha256": "5aef50277a3214687e0d52a233fae04f5d02502d696598032d04089eedcc58e6",
+      "stdout": "\nrunning 1 test\ntest authbus_dispatch::tests::objective_input_tests::canonical_input::canonical_objective_handoff_reopened_host_waits_for_exact_signed_retry ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 398 filtered out; finished in 1.44s\n\n",
+      "stdout_sha256": "ba9700426fcee191fd5e5fbb004defe3fda74d0f10f935174948ab0f4a29178e",
+      "success": true
+    },
+    {
+      "args": [
+        "test",
+        "--offline",
+        "--locked",
+        "-p",
+        "codex-hepta-agentd",
+        "--lib",
+        "authbus_dispatch::tests::objective_input_tests::canonical_input::canonical_objective_handoff_reopened_host_waits_for_exact_signed_retry",
+        "--",
+        "--exact",
+        "--test-threads=1"
+      ],
+      "cargo": "cargo 1.96.0 (30a34c682 2026-05-25)",
+      "incremental": false,
+      "jobs": 4,
+      "profile_debug": 0,
+      "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+      "seconds": 3.3138629789755214,
+      "status": 0,
+      "stderr_sha256": "d9ffab7cd3e4cfcf79b01d43eedab8b5ca6ca5654f837f751be9a18110dc98ae",
+      "stdout": "\nrunning 1 test\ntest authbus_dispatch::tests::objective_input_tests::canonical_input::canonical_objective_handoff_reopened_host_waits_for_exact_signed_retry ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 398 filtered out; finished in 1.63s\n\n",
+      "stdout_sha256": "6c30a133133ce64c552981aa89e1519a402932877a77fba46b80cf346cc739b2",
+      "success": true
+    },
+    {
+      "args": [
+        "test",
+        "--offline",
+        "--locked",
+        "-p",
+        "codex-hepta-agentd",
+        "--lib",
+        "authbus_dispatch::tests::objective_input_tests::canonical_input::canonical_objective_handoff_reopened_host_waits_for_exact_signed_retry",
+        "--",
+        "--exact",
+        "--test-threads=1"
+      ],
+      "cargo": "cargo 1.96.0 (30a34c682 2026-05-25)",
+      "incremental": false,
+      "jobs": 4,
+      "profile_debug": 0,
+      "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+      "seconds": 4.069157526013441,
+      "status": 0,
+      "stderr_sha256": "df9f8edec7535e255ff65d7f17619f3f51ab277860f529fe90fb628a237ea765",
+      "stdout": "\nrunning 1 test\ntest authbus_dispatch::tests::objective_input_tests::canonical_input::canonical_objective_handoff_reopened_host_waits_for_exact_signed_retry ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 398 filtered out; finished in 2.39s\n\n",
+      "stdout_sha256": "2592260acf27b3dbc97b7433f6001a2e4bf42e3825f74c8194db925cb29f4cb9",
+      "success": true
+    }
+  ],
+  "trees": [
+    "ab87d5f02570dba8c1ce3901ff7e3648a93699dc",
+    "e839e9ec93434fce26f6dbddacd36e6d195d34c8"
+  ]
+}
