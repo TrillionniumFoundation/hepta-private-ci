@@ -480,3 +480,6 @@ fn unavailable_storage_never_publishes_a_prepared_operation() {
     }
     assert_eq!(std::fs::read(blocked_parent).unwrap(), b"existing bytes");
 }
+
+#[path = "lease_lifecycle_replacement_tests.rs"]
+mod replacements;

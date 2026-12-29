@@ -14,10 +14,7 @@ on:
       - "codex-rs/hepta-agentd/src/automation_effect_host.rs"
       - "codex-rs/ext/hepta-memory/**"
       - "codex-rs/hepta-agentd/**"
-      - "qualification/neuron-stem/q24_bridge.py"
-      - "qualification/neuron-stem/stem_worker_binding.py"
-      - "qualification/neuron-stem/FINAL_USE_RECEIPT_LINK.md"
-      - "qualification/neuron-stem/test_stem_worker_binding.py"
+      - "qualification/neuron-stem/**"
       - ".github/workflows/hepta-neuron-stem-worker-bridge.yml"
 
 permissions:
@@ -33,10 +30,10 @@ jobs:
           persist-credentials: false
       - name: Bind this lane to the event source
         run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-      - name: Compile and test exact-byte Python/Rust scoped Stem fixture
+      - name: Compile and test Stem byte bindings and compact research contracts
         run: |
-          python3 -m compileall -q qualification/neuron-stem/stem_worker_binding.py qualification/neuron-stem/test_stem_worker_binding.py
-          PYTHONPATH=qualification/neuron-stem python3 -m unittest discover -s qualification/neuron-stem -p 'test_stem_worker_binding.py' -v
+          python3 -m compileall -q qualification/neuron-stem
+          PYTHONPATH=qualification/neuron-stem python3 -m unittest discover -s qualification/neuron-stem -p 'test_*.py' -v
 
   transitive-owner-replay-contracts:
     runs-on: ubuntu-24.04

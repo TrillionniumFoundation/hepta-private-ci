@@ -90,9 +90,6 @@ fn shadow_row(cell: &str, scope: &str) -> CheckedShadowStemRow {
 fn shadow_batch(rows: Vec<CheckedShadowStemRow>) -> CheckedShadowStemBatch {
     CheckedShadowStemBatch {
         pipeline_digest: shadow_pipeline().encoder_digest,
-        unique_inputs: 1,
-        actual_forward_calls_reported: 1,
-        backend_latency_micros_reported: 10,
         rows,
         authority: NonAuthorizingPosture::DENY_ALL,
     }

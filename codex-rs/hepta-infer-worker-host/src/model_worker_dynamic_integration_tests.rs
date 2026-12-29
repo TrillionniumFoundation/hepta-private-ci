@@ -35,7 +35,8 @@ fn dynamic_head_seals_catalog_and_refuses_identityless_v1_use() {
     };
     let mut selected = manifest();
     selected.weights_digest =
-        GatedHeadCpuDriverV2::catalog_digest_for_dynamic(&[candidate.clone()]).expect("catalog");
+        GatedHeadCpuDriverV2::catalog_digest_for_dynamic(std::slice::from_ref(&candidate))
+            .expect("catalog");
     let mut driver = GatedHeadCpuDriverV2::new(selected.clone()).expect("driver");
     let digest = driver
         .register_dynamic_head(candidate.clone())

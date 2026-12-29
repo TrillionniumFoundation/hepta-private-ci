@@ -134,7 +134,7 @@ impl<D: ModelDriver> InferenceWorker<D> {
         // An error with no returned handle is not proof that allocation stopped.
         // The entered guard retains the budget and fences this generation.
         let handle = self.driver.load(&manifest)?;
-        let valid = validate_identity(&handle.opaque_id, "model handle").and_then(|()| {
+        let valid = validate_identity(&handle.opaque_id, "model handle").and({
             if handle.observed_memory_bytes > manifest.maximum_resident_bytes {
                 Err(Error::ModelCapacity)
             } else {

@@ -190,6 +190,11 @@ async fn native_operator_private_pairs_enter_real_memory_and_model_consumers_the
             training.prepared_record_bytes(),
             retention.prepared_record_bytes()
         );
+        assert_eq!(
+            training.input_digest(),
+            retention.input_digest(),
+            "the training split must not change the original input identity"
+        );
         let mut tasks = Vec::new();
         for (index, utility) in utilities.into_iter().enumerate() {
             let usage = if index < 4 {
@@ -347,6 +352,7 @@ async fn native_operator_private_pairs_enter_real_memory_and_model_consumers_the
             HostCurrentCutMemoryV1::initialize_absent(&memory_layout, memory_authority, memory_cut)
                 .await?;
         let mut ingress = NativeActionMemoryIngressV1::new(id("original-operator-fit")?);
+        let mut expected_memory_receipts = Vec::with_capacity(samples.len());
         for sample in &samples {
             let first = ingress
                 .receive(sample, &memory, &access, clock.as_ref())
@@ -363,7 +369,19 @@ async fn native_operator_private_pairs_enter_real_memory_and_model_consumers_the
                 cut,
                 "receipt reentry must not write again"
             );
+            expected_memory_receipts.push(serde_json::from_slice::<serde_json::Value>(&first)?);
         }
+        let cut_before_readback = memory.current_anchor().await?;
+        let readback = ingress.readback(&memory, &access).await?;
+        assert_eq!(
+            readback["samples"],
+            serde_json::Value::Array(expected_memory_receipts)
+        );
+        assert_eq!(
+            memory.current_anchor().await?,
+            cut_before_readback,
+            "descriptive receipt readback must not advance the Memory cut"
+        );
         let dataset = NativeCalibratedDatasetV1::new(&parent, &binding, scope, samples)?;
         assert_eq!(
             (

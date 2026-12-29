@@ -89,9 +89,6 @@ pub(crate) struct CheckedShadowStemRow {
 pub(crate) struct CheckedShadowStemBatch {
     pub pipeline_digest: Digest32,
     pub rows: Vec<CheckedShadowStemRow>,
-    pub unique_inputs: usize,
-    pub actual_forward_calls_reported: usize,
-    pub backend_latency_micros_reported: u64,
     pub authority: NonAuthorizingPosture,
 }
 
@@ -102,7 +99,8 @@ struct RawShadowBatch {
     actual_pretrained_forward_calls: usize,
     distinct_inputs: usize,
     total_cell_requests: usize,
-    encoder_latency_micros: u64,
+    #[serde(rename = "encoder_latency_micros")]
+    _encoder_latency_micros: u64,
     rows: Vec<RawShadowRow>,
 }
 
@@ -385,9 +383,6 @@ pub(crate) fn run_pinned_shadow_stem_batch(
         pipeline_digest: Digest32::from_str(&config.expected_pipeline_digest)
             .map_err(|_| Error::FeatureContract)?,
         rows: checked,
-        unique_inputs: response.distinct_inputs,
-        actual_forward_calls_reported: response.actual_pretrained_forward_calls,
-        backend_latency_micros_reported: response.encoder_latency_micros,
         authority: NonAuthorizingPosture::DENY_ALL,
     })
 }
