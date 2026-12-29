@@ -159,6 +159,20 @@ HIA 源为一个函数、七个基本块、71 个操作；ELF 13,720 字节，SH
 
 完整三方逐字节绑定将原学习流的 40 字节记录、原生 32 字节请求和 8 字节返回对应起来，核查模型、源冻结、分片、session reset 与最终查询 payload。选中的八个干净 episode 全部保持正确；四个污染 episode 中两个精确保留了错误 payload。该子集用于执行对应性检查，不新增独立评价样本。原始评价回执中当时的 `native_execution_claimed=false` 保留不改，后续证据单独附加，见 [learned_replay_1](native_memory_hold/learned_replay_1/PUBLIC_FILES.json) 与 [posthoc_binding_1](native_memory_hold/learned_replay_1/posthoc_binding_1/README.md)。
 
+### 冻结学习门也进入原生 HIA
+
+后续提交 `b5b702b3f2cde8a1ae232a6ad6e005fcca1e6286` 将同一冻结模型的仿射写入门移入 HIA，见 [native_memory_gate/README.md](native_memory_gate/README.md)。模型 SHA-256 仍是 `501850f0df6a6f2a8fa16f3a296cfdd47c27bff34ed0571905397731d2e0bcd4`，没有重新训练。原 F32 权重与偏置精确表示为分母 `2^23` 的整数 `(26702118, −26718810, 23670186; −13607653)`；宿主将原 F32 输入按精确最近偶数规则转为 Q24，机器码检验输入域并计算阈值。
+
+全合法域内乘积及部分和的绝对值至多 1,521,672,804,892,672，小于有符号 i64 上限。输入量化造成的实数 logit 误差至多 `38545557/140737488355328`，约 2.739e−7；写入、保持、查询三个声明输入盒的原生分类裕量分别至少 3.170221316、5.285856170、3.649772733。近零处的 F32 sigmoid 舍入另有条件，不能把盒内符号保持扩大成与原 F32 sigmoid 在整个输入域等价。
+
+对原先保存的 12 个 episode，实际执行 50,072 次门控、50,084 次 MEM，再执行 173 次标明用途的门控边界资格，共 **100,329 次新的原生调用**，0 实现／参考不一致。门的实际返回决定 HOLD／WRITE，MEM 的实际返回成为下一步状态；三个完整 MEM 请求／返回日志与上一阶段逐字节相同。八个干净 episode 的最终查询正确；四个污染 episode 仍有两个错误。既有样本的再次执行没有增加独立科学评价样本，精确存储也没有纠正错误写入依据。
+
+GATE ELF 为 13,728 字节，SHA-256 `fad0ead3a978233991058f13e99e0a2f3ea939b86dc81ffeca9b30672165e1ba`；本阶段继续使用前述原始 MEM ELF。实际编译包装耗时 0.474 秒、资格包装耗时 5.182 秒。72 个新增公开文件最大 384,000 字节，原输入、数值输出、Core、ELF 和日志可从分片恢复原字节。四份含私人工作目录的过程／构建元数据采用明确投影，同时记录原始与公开身份；投影文件不能逆推出被移除的私人元数据。
+
+根审阅器独立重算整数权重、最近偶数量化、三个有理区间及全部 **100,329 个保存的请求／返回**，并核查 52 个冻结身份和最终查询，结果通过。该审查不导入实现、不调用 ELF、不新增训练，见 [review_native_memory_gate.py](validation/review_native_memory_gate.py) 和 [NATIVE_MEMORY_GATE_REVIEW.json](validation/NATIVE_MEMORY_GATE_REVIEW.json)。记录中的实际运行使用保留的完整原始布局；公开包中的数值字节保持一致，四份投影元数据的复核必须遵循公开 manifest，不能直接冒称其哈希等于私人原件。
+
+至此，冻结学习门与精确 MEM 更新已在本阶段原生执行。特征及地址／payload 解码、RESET 准入、读出、身份与谱系仍由宿主承担；完整模态 encoder、HIA 训练图、普通 Agentd 接线与污染纠错仍是后续具体任务。
+
 ## 局部信用何时能成为有效学习信号
 
 新增 [credit_identifiability/THEORY.md](credit_identifiability/THEORY.md) 正面处理“全局 NDU 加局部信用是否足以学习”这一缺口。首先构造两个观测上完全相同的环境：A=B 且均匀，环境一 Y=A，环境二 Y=B；在观测分布上都看到 A=B=Y，但干预 do(A=1,B=0) 的结果分别为 1 和 0。因此仅从记录、签名或共现关系不能识别细胞的因果贡献。需要合法随机探索、可识别的结构条件或明确限制的学习目标。
