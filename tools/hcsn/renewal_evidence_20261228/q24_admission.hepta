@@ -1,0 +1,11 @@
+hia-asm.v1 hepta.hia.program.v8 hcsn_q24_admission
+fn q24_admission(confidence:u64,risk:u64) -> (u64) effects(trap) entry(entry)
+block entry(confidence:u64,risk:u64)
+  scale:u64 = const() {"value":16777216}
+  shift:u64 = const() {"value":24}
+  guard_confidence:u64 = int.sub.checked(scale,confidence)
+  safe:u64 = int.sub.checked(scale,risk)
+  product:u64 = int.mul.checked(confidence,safe)
+  answer:u64 = int.shr.checked(product,shift)
+  ret(answer)
+end
