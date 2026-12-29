@@ -1,0 +1,72 @@
+{
+  "scope": "CPU finite numerical domains, no checkpoints",
+  "checker_sha256": "e648281742d167ab0838a2803a288bdaca14cc96cf103dd9596404e38a711798",
+  "numpy": "2.3.5",
+  "builds": {
+    "q27_layers": {
+      "profile": "hepta.hia.program.direct-linux-x86_64-borrowed-bytes.v1",
+      "target": "x86_64-unknown-linux-gnu",
+      "core_sha256": "42fcba9338d09f738248ea9fc08d7a23bfe7bfc89cede5c0ff1d9c2600a20527",
+      "artifact_sha256": "2382635477970924fc054a9ae2257b22ba9b97d4844b91ea549b2801752a7592",
+      "artifact_bytes": 18040,
+      "machine_text_bytes": 6333,
+      "object_sha256": "4b42d53a7e3bb0e8ddc1ae629808d93f60002573045d47b912a7ddc5e25889f9",
+      "implementation_sha256": "d9893c53210a4530a9610828b8793ce8aa29638a6f9d29c4e0ff4fd2c07e8437",
+      "exports": [
+        "isqrt54",
+        "q27_residual",
+        "q27_rms",
+        "q29_mix"
+      ],
+      "source_sha256": "1eac11a39a849c491d94520b3ab616dc22fe227d10d6d8de1fac56d8715be023"
+    },
+    "q29_fields": {
+      "profile": "hepta.hia.program.direct-linux-x86_64-borrowed-bytes.v1",
+      "target": "x86_64-unknown-linux-gnu",
+      "core_sha256": "99395ec899b2c623cb2d74ebc643b559f86b918b7fc1178e617e7602838a2f59",
+      "artifact_sha256": "80c3ffc2fc2b72d50f33457ea92064ca072adc491ee7a25c3ba107481b487779",
+      "artifact_bytes": 22208,
+      "machine_text_bytes": 9480,
+      "object_sha256": "9616dea0de470eb219642a5850363788cf1116df2f66e02a2a54522bb954c4ad",
+      "implementation_sha256": "d9893c53210a4530a9610828b8793ce8aa29638a6f9d29c4e0ff4fd2c07e8437",
+      "exports": [
+        "expneg29",
+        "mul29",
+        "phi29",
+        "q29_channels",
+        "sigmoid29"
+      ],
+      "source_sha256": "546b62c7f92e289eb54d979a7a883e644270d1f166beecf63849f3f1b8b14dca"
+    }
+  },
+  "results": {
+    "channels": 8233,
+    "repeated_decay_drive": 0.15130162448432977,
+    "phi_zero_exact": true,
+    "channel_max_abs": {
+      "db": 9.039718440462252e-08,
+      "cross": 6.034788185144135e-08,
+      "rb": 7.802270046708415e-08,
+      "da": 8.887475955177138e-08,
+      "ra": 8.590174337824719e-08,
+      "sigmoid": 7.742309293679028e-09,
+      "call": 2.1081463269512213e-08,
+      "put": 9.256866972950917e-08,
+      "hit": 4.013744925313034e-08,
+      "decay": 3.570777229455757e-08,
+      "dt": 9.724044347514393e-09,
+      "phi": 1.4119149960301058e-08
+    },
+    "exp_grid": 4097,
+    "exp_max_abs": 1.7486709524838773e-08,
+    "exact_integer_roots": 1032,
+    "rms_vectors": 25,
+    "rms_max_abs": 0.00020051407330612392,
+    "rms_max_abs_over_one_plus_abs": 5.742109474503494e-06,
+    "mixing_lanes": 4096,
+    "mixing_max_abs": 9.311484916452173e-10,
+    "residual_lanes": 16384,
+    "residual_max_abs": 5.584552464910075e-08,
+    "host_negative_cases": 13
+  }
+}
