@@ -1,0 +1,192 @@
+{
+  "backwards": 0,
+  "forwards": 0,
+  "metadata_files": [
+    {
+      "bytes": 134080,
+      "git_blob": "eb317bb8ea859262d9a2c25936ad0ceeb33bb150",
+      "path": "DATA_FREEZE.json",
+      "sha256": "1a46badc33f0ea09da7d05d92f57da626c9c1b9850273caf89a4c1332ea2eb3b"
+    },
+    {
+      "bytes": 5887,
+      "git_blob": "b864e3e4709c6084ee1582f37021aed6eff9e772",
+      "path": "FEATURE_DEPLOYMENT.original.json",
+      "sha256": "d5e414c00dbe5707010ed01ad44753b297ef00a93cf12cb19da5099e715b7436"
+    }
+  ],
+  "model_initializations": 0,
+  "original_model_rewritten": false,
+  "private_feature_payloads_embedded": false,
+  "profile": {
+    "a": 1.0,
+    "b": 2.0,
+    "constructor_seed": 2801,
+    "control": "explicit path ()",
+    "cues": 4,
+    "decoder_or_media_generation": 0,
+    "dimension": 768,
+    "float_mm_atol": 2e-12,
+    "foundation_encoder_updates": 0,
+    "geometry": "original f32 units 2^-149; squared distances denominator 2^298",
+    "global_machine_optimality_certificate": false,
+    "history_eval_is_fresh_holdout": false,
+    "kappa": 0.0625,
+    "limits": {
+      "backwards": 0,
+      "data_admission_words": 49152,
+      "failure_output_bytes": 4194304,
+      "failure_snapshot_bytes": 2097152,
+      "geometry_integer_conversions": 73728,
+      "geometry_pairs": 112,
+      "geometry_square_cells": 258048,
+      "initializations": 1,
+      "input_bytes": 4194304,
+      "inspection_scalar_reserve": 2270124,
+      "mean_scalar_terms": 24576,
+      "mm_alpha_evaluations": 2080,
+      "mm_displacement_cells": 589824,
+      "mm_distance_cells": 4792320,
+      "mm_gradient_cells": 73728,
+      "mm_gradient_square_cells": 9216,
+      "mm_initial_copy_words": 9216,
+      "mm_iterations": 256,
+      "mm_weighted_cells": 4718592,
+      "mode_index_words": 4,
+      "model_bias_adds": 12720,
+      "model_forwards": 4,
+      "model_hash_bytes": 16777216,
+      "model_linear_entries": 24,
+      "model_weight_macs": 336384,
+      "normal_output_bytes": 16777216,
+      "output_files": 300,
+      "parameter_assign_words": 15381,
+      "parameter_zero_words": 126118,
+      "public_materialized_words": 12288,
+      "public_root_hash_bytes": 24651,
+      "public_template_copy_words": 3072,
+      "rng_snapshots": 3,
+      "score_squared_error_cells": 589824,
+      "serialize_float_words": 1000000,
+      "target_scalar_copies": 73728,
+      "template_materialized_words": 768
+    },
+    "loss": "per-world hidden SSE / (3 + hidden SSE)",
+    "maximum_model_backwards": 0,
+    "maximum_model_forwards": 4,
+    "maximum_model_initializations": 1,
+    "mm_iterations_per_cue": 64,
+    "model_output_atol": 2e-11,
+    "native_episode_account": false,
+    "public_inputs": "unchanged cohort mode-only template; no world, split or target",
+    "schema": "ndu.coarsened-train-mm.v1",
+    "step_fee": 0.015625,
+    "training_worlds": 8,
+    "width": 12
+  },
+  "proof": {
+    "bytes": 8268,
+    "git_blob": "5bd9f2ab1701bf1da4b1e6d7d2cd03fb89637b2b",
+    "path": "lineage/PROOF.original.md",
+    "sha256": "4049efc41ab1d4be7bcd29f1e04346f4984e91b0643ccbba528ef7779f388ad9"
+  },
+  "runtime_files": [
+    {
+      "bytes": 79,
+      "git_blob": "f31b09fa738c39fcdb169b6fb9f540c6251b5da1",
+      "path": "source/coarsened_mm/__init__.py",
+      "sha256": "4caf1864d57376ecdad4e7dd08d77d9546073e5715420ed8f4cb61750bf9c29a"
+    },
+    {
+      "bytes": 2942,
+      "git_blob": "099b7527c6cc994d31120b9699921c52f4c3124f",
+      "path": "source/coarsened_mm/config.py",
+      "sha256": "71eb6cd7a9052b46814c8db02012e61c7b543e733c9dd798ff527d334d82012f"
+    },
+    {
+      "bytes": 9824,
+      "git_blob": "44e87b580d9e9e891fd4e80fabb1743c950cc04e",
+      "path": "source/coarsened_mm/construction.py",
+      "sha256": "e8445c8c4f36eeb2c3eaa054d1eab084b4d4c0e0a9c0894365aadb40dfe5c8a3"
+    },
+    {
+      "bytes": 3819,
+      "git_blob": "ca4bc5e0a338ebbd9c7afff7f303462e0a39dd34",
+      "path": "source/coarsened_mm/geometry.py",
+      "sha256": "a7579a0e2fc0db76f51edec6c396c4819d315e21260aaaa99600284e361b5498"
+    },
+    {
+      "bytes": 7275,
+      "git_blob": "6ffca48e5dbde684b58557bc09a331654903da0b",
+      "path": "source/coarsened_mm/optimize.py",
+      "sha256": "2a5b3722fa62131911a42ef04613dd1edc963f3132fb76b985633c54a871fa54"
+    },
+    {
+      "bytes": 12906,
+      "git_blob": "af734acf9bf054b6073165c2d68d58d4272c8eb6",
+      "path": "source/coarsened_mm/run.py",
+      "sha256": "c7688198c32d9bceef9d2b2847c294f742e385946865a30c599a5232fed28b9a"
+    },
+    {
+      "bytes": 4586,
+      "git_blob": "d32441c076a70074fd0ba31d0185029cb12377d3",
+      "path": "source/coarsened_mm/support.py",
+      "sha256": "126678b646da8479e5cc0d328578bd2ac7ee9f4c5f48c1a1c0b637f264c1dcd0"
+    },
+    {
+      "bytes": 7481,
+      "git_blob": "440f9e61fc361c7fbbea7e62c03d90b62a0df59d",
+      "path": "source/experiments/multimodal_output_portfolio/initial_state_hcsn_20261228/model.py",
+      "sha256": "524ca1199a8e190e3b02030d2f411d7ac315d85baa948c441400adb0de0a32fb"
+    },
+    {
+      "bytes": 78,
+      "git_blob": "521661f6222acaceae3987144eb2c5fd4acdd363",
+      "path": "source/public_cohort/__init__.py",
+      "sha256": "277798dd00b0862f980012f74c26b4fc7233425e5af92e89eceef141beafd2af"
+    },
+    {
+      "bytes": 5650,
+      "git_blob": "525aace09417c8e92adb039b8338b2b49ea5085f",
+      "path": "source/public_cohort/binding.py",
+      "sha256": "a35279c9182d039db7a70c85a329569df4733d3df5b28708654d3d45efef322c"
+    },
+    {
+      "bytes": 3990,
+      "git_blob": "f3088e2eba77345e707a3e5deb3e4b2a4cc1db40",
+      "path": "source/public_cohort/config.py",
+      "sha256": "e7229d198f2cc634e9fc352861d16cac023307ff10b06515ad112de43920ec02"
+    },
+    {
+      "bytes": 6131,
+      "git_blob": "aff6fafd74392fab1f485c22a250fad35074a79d",
+      "path": "source/public_cohort/data.py",
+      "sha256": "935b387a689a1760809d273fc8fc4f473f5a157de49eeb369c066c1b48d9a125"
+    },
+    {
+      "bytes": 6272,
+      "git_blob": "6a432bdbe91e38e7531ef1cbb662a0234437edd9",
+      "path": "source/public_cohort/io_bound.py",
+      "sha256": "46514b54bb30eaa5317c33e17f410da53a70322464d9bce57adbb7506c409b18"
+    },
+    {
+      "bytes": 4854,
+      "git_blob": "2d8cece354840fc1aa952d3d54ea67e97fe9d892",
+      "path": "source/tools/hcsn/direct_stem_20261227/upstream/config.py",
+      "sha256": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e"
+    },
+    {
+      "bytes": 12653,
+      "git_blob": "20f95ea5f7994ef2093e98267bae7ecf9dfd8b7e",
+      "path": "source/tools/hcsn/direct_stem_20261227/upstream/model.py",
+      "sha256": "ae37b71c544e7159ed83d7cf728e53e60badd4c351184ad3b82fc3fbbe52cb26"
+    }
+  ],
+  "schema": "ndu.coarsened-train-mm.source-freeze.v1",
+  "scientific_entries": 0,
+  "state": "SOURCE_ONLY",
+  "upstream_cohort_bundle": {
+    "bytes": 482814,
+    "sha256": "6072307a7c641a0776e17aed932672a8a2b9e22ff26651fe9ebc61813397798e"
+  }
+}
