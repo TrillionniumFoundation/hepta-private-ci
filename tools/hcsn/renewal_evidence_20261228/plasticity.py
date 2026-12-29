@@ -9,6 +9,11 @@ import tempfile
 
 import numpy as np
 
+if __package__:
+    from .exact_admission import confirm
+else:
+    from exact_admission import confirm
+
 
 Q = 1 << 24
 ELF_SHA256 = "1e2641a032a2dab4b0ddd262bcbce80ff1c9c512a15b4213c423792538a12536"
@@ -134,8 +139,9 @@ class NativeGate:
         """Constrained line search with fresh post-quantization checks.
 
         The budget is a bound on the Frobenius norm. The tolerance bounds the
-        maximum absolute protected-output shift. Outputs for these checks use
-        Float64 accumulation of the actual Float32 candidate and supplied keys.
+        maximum absolute protected-output shift. Float64 estimates screen candidates.
+        Only changes passing exact checks of the stored F32 values against
+        the supplied machine numbers are accepted. Reported costs are approximate.
         """
         a, b = _pair(old, target)
         w, goal, x, y, p = map(_matrix, (a, b, keys, desired, protect))
@@ -173,6 +179,12 @@ class NativeGate:
             record["trials"].append(dict(step_q24=t, sse=after, shift=shift, cost=cost))
             if (shift <= tolerance and math.sqrt(cost) <= budget
                     and after + penalty * cost < before):
+                checks = confirm(a, candidate, x, y, p, penalty=penalty,
+                                 budget=budget, tolerance=tolerance)
+                record["trials"][-1]["exact"] = checks
+                if not all(checks.values()):
+                    t //= 2
+                    continue
                 chosen = candidate
                 record.update(accepted=True, fraction_q24=t, energy=cost,
                               sse_after=after, max_protected_shift=shift)
