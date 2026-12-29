@@ -1,0 +1,13 @@
+[package]
+name="hcsn-growth-runtime-probe"
+version="0.0.0"
+edition="2024"
+publish=false
+[[bin]]
+name="hcsn-growth-runtime-probe"
+path="main.rs"
+[dependencies]
+codex-hepta-types={path="../crates/hepta-types"}
+codex-hepta-neuron={path="../crates/hepta-neuron"}
+serde_json={workspace=true}
+serde={workspace=true}

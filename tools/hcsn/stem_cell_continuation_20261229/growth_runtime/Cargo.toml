@@ -1,0 +1,9 @@
+[workspace]
+members=["crates/hepta-types","crates/hepta-infer-core","crates/hepta-neuron","harness"]
+resolver="3"
+[workspace.dependencies]
+serde={version="=1.0.229",features=["derive"]}
+serde_json={version="=1.0.157",features=["float_roundtrip"]}
+[profile.dev]
+debug=0
+incremental=false
