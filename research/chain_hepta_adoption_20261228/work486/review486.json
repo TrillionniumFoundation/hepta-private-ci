@@ -1,0 +1,304 @@
+{
+  "groups": {
+    "cohort": [
+      2,
+      12,
+      13,
+      55,
+      59,
+      75,
+      79,
+      80,
+      88
+    ],
+    "history": [
+      31,
+      34,
+      37,
+      45,
+      127,
+      173,
+      187
+    ],
+    "journal": [
+      109,
+      116,
+      117,
+      118,
+      122,
+      195,
+      196,
+      233,
+      234
+    ],
+    "numeric": [
+      209,
+      211,
+      213,
+      214,
+      217,
+      218,
+      229
+    ],
+    "profiles": [
+      147,
+      148,
+      149,
+      150,
+      159,
+      191,
+      192,
+      193
+    ],
+    "timing": [
+      83,
+      85,
+      136,
+      143,
+      158,
+      189,
+      198
+    ]
+  },
+  "lines": {
+    "cell::tests::batch_dispatch_rechecks_queue_age_and_rejects_clock_rollback_after_admission": [
+      "cell_tests.rs",
+      801
+    ],
+    "cell_evidence::tests::evidence_fences_authority_calibration_and_receipt_integrity": [
+      "cell_evidence_tests.rs",
+      142
+    ],
+    "cell_evidence::tests::evidence_fences_cell_and_head_binding": [
+      "cell_evidence_tests.rs",
+      167
+    ],
+    "cell_journal::tests::export::historical_receipts_cannot_replace_current_state_before_or_after_a_frontier_reset": [
+      "cell_journal_export_tests.rs",
+      83
+    ],
+    "cell_journal::tests::history::capacity::real_wide_history_exceeds_material_budget_without_poisoning_the_owner": [
+      "cell_journal_history_capacity_tests.rs",
+      42
+    ],
+    "cell_journal::tests::history::invalid_history_queries_do_not_poison_or_replace_exact_commit_identity": [
+      "cell_journal_history_tests.rs",
+      116
+    ],
+    "cell_journal::tests::mismatched_admission_cannot_write_unreplayable_history": [
+      "cell_journal_tests.rs",
+      116
+    ],
+    "cell_journal::tests::roles::only_the_named_family_role_combinations_and_exact_input_contracts_join": [
+      "cell_role_journal_tests.rs",
+      227
+    ],
+    "cell_journal::tests::roles::wrong_scope_objective_or_changed_definition_cannot_start_work": [
+      "cell_role_journal_tests.rs",
+      271
+    ],
+    "cell_population::tests::duplicate_cells_or_cross_run_agent_principal_table_fail_before_journal_write": [
+      "cell_population_tests.rs",
+      368
+    ],
+    "cell_population::tests::staged::dropped_staged_token_keeps_missing_cost_pending_and_blocks_reset_or_new_work": [
+      "cell_population_staged_tests.rs",
+      60
+    ],
+    "cell_population::tests::staged::staged_preparation_rejects_changed_cohort_or_frontier_and_expired_dispatch": [
+      "cell_population_staged_tests.rs",
+      94
+    ],
+    "continuous_time::tests::exhausted_sequence_is_rejected_before_backend_execution": [
+      "continuous_time_tests.rs",
+      350
+    ],
+    "continuous_time::tests::invalid_clock_intervals_never_advance_checkpoint": [
+      "continuous_time_tests.rs",
+      158
+    ],
+    "deletion::tests::deletion_rebuild_rejects_skipped_generation_and_missing_deletion": [
+      "deletion_tests.rs",
+      39
+    ],
+    "journal::tests::changed_retry_and_stale_compare_and_swap_do_not_mutate_file": [
+      "journal_tests.rs",
+      178
+    ],
+    "journal::tests::independent_writer_is_fenced_and_lock_releases_on_drop": [
+      "journal_tests.rs",
+      197
+    ],
+    "journal::tests::invalid_tick_and_record_cap_do_not_append": [
+      "journal_tests.rs",
+      296
+    ],
+    "journal::tests::owner_drop_releases_lock_with_a_transient_duplicate_alive": [
+      "journal_tests.rs",
+      400
+    ],
+    "journal::tests::wrong_generation_and_scope_do_not_reinitialize_journal": [
+      "journal_tests.rs",
+      275
+    ],
+    "metrics::recovery_tests::unresolved_or_mismatched_terminal_stays_uncompleted_on_cold_replay": [
+      "metrics_recovery_tests.rs",
+      119
+    ],
+    "plasticity::temporal_credit::tests::drift_in_model_owner_generation_source_or_checkpoint_fails_closed": [
+      "plasticity/temporal_credit_tests.rs",
+      334
+    ],
+    "plasticity::temporal_credit::tests::frozen_native_prefix_preserves_owner_drift_and_eval_split_refusal": [
+      "plasticity/temporal_credit_tests.rs",
+      634
+    ],
+    "plasticity::tests::implicit_broadcast_and_overweight_rows_are_rejected": [
+      "plasticity_tests.rs",
+      81
+    ],
+    "population_v2::tests::a_projection_cannot_be_reinterpreted_as_inhibition_on_resume": [
+      "population_v2_tests.rs",
+      208
+    ],
+    "population_v2::tests::every_activation_requires_a_registered_temporal_projection": [
+      "population_v2_tests.rs",
+      154
+    ],
+    "population_v2::tests::population_partition_must_be_complete_and_non_overlapping": [
+      "population_v2_tests.rs",
+      144
+    ],
+    "qualification::tests::resource_summary_rejects_mixed_host_profiles": [
+      "qualification_tests.rs",
+      105
+    ],
+    "runtime::tests::binding_tests::binding_record_rejects_valid_changes_across_the_full_runtime_tuple": [
+      "runtime_binding_tests.rs",
+      59
+    ],
+    "runtime::tests::export_tests::legacy_recovery_cannot_publish_relabelled_canonical_state": [
+      "runtime_export_tests.rs",
+      25
+    ],
+    "runtime::tests::witness_preflight_partial_cold_chain_never_reexecutes_an_acknowledged_tick": [
+      "runtime_tests.rs",
+      852
+    ],
+    "runtime::tests::wrong_journal_context_or_body_never_reaches_model_port": [
+      "runtime_tests.rs",
+      386
+    ],
+    "shared_encoder::tests::first_repeated_input_and_request_error_precedence_are_preserved": [
+      "shared_encoder_tests.rs",
+      221
+    ],
+    "shared_encoder::tests::generation_and_digest_fences_fail_closed": [
+      "shared_encoder_tests.rs",
+      82
+    ],
+    "shared_encoder::tests::maximum_cell_batch_is_shared_once_and_overflow_precedes_duplicates": [
+      "shared_encoder_tests.rs",
+      260
+    ],
+    "sparse::body_scope_tests::reopened_checkpoint_retains_body_scope_and_rejects_before_write": [
+      "sparse_body_scope_tests.rs",
+      110
+    ],
+    "sparse::body_scope_tests::successor_rejects_body_scope_drift": [
+      "sparse_body_scope_tests.rs",
+      98
+    ],
+    "sparse::cell_preflight_tests::cell_preflight_rejects_stale_time_and_objective_before_encoding_or_dispatch": [
+      "cell_preflight_tests.rs",
+      36
+    ],
+    "sparse::tests::invalid_dimensions_and_extreme_top_k_fail_without_overflow": [
+      "sparse_tests.rs",
+      265
+    ],
+    "sparse::tests::missing_digest_invalid_width_and_unbounded_input_are_rejected": [
+      "sparse_tests.rs",
+      358
+    ],
+    "task_head_native::tests::bounded_metadata_rejects_oversized_dimensions_before_tensor_allocation": [
+      "task_head_native_tests.rs",
+      238
+    ],
+    "task_head_native::tests::exact_identity_and_revocation_epoch_are_required_at_use": [
+      "task_head_native_tests.rs",
+      147
+    ],
+    "task_head_native::tests::missing_required_modalities_return_no_prediction_before_arithmetic": [
+      "task_head_native_tests.rs",
+      126
+    ],
+    "task_head_native::tests::nonfinite_parameters_inputs_and_finite_overflow_fail_closed": [
+      "task_head_native_tests.rs",
+      295
+    ],
+    "weight_edit::tests::empty_evidence_nonfinite_values_and_excessive_edits_are_rejected": [
+      "weight_edit_tests.rs",
+      221
+    ],
+    "witness::tests::witness_capacity_and_independent_writer_are_bounded": [
+      "witness_tests.rs",
+      157
+    ],
+    "witness::tests::witness_history_survives_reopen_and_fences_stale_cas": [
+      "witness_tests.rs",
+      74
+    ]
+  },
+  "new_files": [
+    "cell_evidence_tests.rs",
+    "cell_journal_export_tests.rs",
+    "cell_journal_history_capacity_tests.rs",
+    "cell_journal_history_tests.rs",
+    "cell_population_staged_tests.rs",
+    "cell_preflight_tests.rs",
+    "deletion_tests.rs",
+    "journal_tests.rs",
+    "plasticity_tests.rs",
+    "population_v2_tests.rs",
+    "qualification_tests.rs",
+    "runtime_binding_tests.rs",
+    "shared_encoder_tests.rs",
+    "sparse_body_scope_tests.rs",
+    "task_head_native_tests.rs",
+    "witness_tests.rs"
+  ],
+  "plan": "b1a5f8014bfb4597a16b57125eb444ce6de349f30755f6a5fcc7130b63deda37",
+  "previous_selector_sha256": "4cd1c3f832f24364d8af04f0b105d8c1f1cd2ed34e1e42e4e5abcd015f56204f",
+  "selected_from_new_sources": 31,
+  "source_blobs": {
+    "cell_evidence_tests.rs": "82b19b66d7e2fba63c99b25e6b65f060071a2d53",
+    "cell_journal_export_tests.rs": "f96727c63a60781ab37849f59a709dd56049df02",
+    "cell_journal_history_capacity_tests.rs": "151c25e4c205afd1bfcf565723aa6d67ff68b542",
+    "cell_journal_history_tests.rs": "0cfc547c32214f7e2c4194d8173e1c7c43104cfd",
+    "cell_journal_tests.rs": "72073136fc9a09f633d055232f9607ddcdc91a36",
+    "cell_population_staged_tests.rs": "bfe0f0f8c5c8265c62e58f80213db97eaa32d00d",
+    "cell_population_tests.rs": "3362baee5a0c4e9ac743993146cc38d229654c61",
+    "cell_preflight_tests.rs": "03c1eec46846d7f78b1def642f2d5ef4b5544ce7",
+    "cell_role_journal_tests.rs": "4d3017b17cf911f1a7f9893c9f7e1c2668969a7e",
+    "cell_tests.rs": "d37d24f5ea99b60cf07cd32aca91870665fc26f1",
+    "continuous_time_tests.rs": "6b8ab65535810169df152de2aefefd3f4248702f",
+    "deletion_tests.rs": "e2c5d133a305a6c29fa1aa3d020606600d1ede76",
+    "journal_tests.rs": "3cecd1ccfc52d7f498b3d84897678f0791b3b387",
+    "metrics_recovery_tests.rs": "7fc94260ea822ad2d46335da958f24552ccb069f",
+    "plasticity/temporal_credit_tests.rs": "db3146900314f0ba5725b3f934c4d6c1a3c6672b",
+    "plasticity_tests.rs": "5c9a3d33895e647b3666b12f27c0239ad150d6fe",
+    "population_v2_tests.rs": "5960103375642bda383ab7ee2033a92722cc861d",
+    "qualification_tests.rs": "fbcdc46522e47b55476786ca09b88cc8c262c1ed",
+    "runtime_binding_tests.rs": "5afd4b1f33b843ee191a246a99fd0e2acb5ab6b7",
+    "runtime_export_tests.rs": "d90e5913acc19a87cef229a826ffbe1f7c349619",
+    "runtime_tests.rs": "903c681bf5d7821bfbd8ad0c81e6324b6d32807c",
+    "shared_encoder_tests.rs": "552ec9130c3202a8ad8b6d531449ddafbd9590f9",
+    "sparse_body_scope_tests.rs": "3ca0f21747eb4bcea83cbc3d54f8d008b60a831d",
+    "sparse_tests.rs": "2724f18dcffc795cf234d272453cd960ae6ad12d",
+    "task_head_native_tests.rs": "6d244ef0d48c2c3278aa93e6af63625fa8060346",
+    "weight_edit_tests.rs": "fc013de6dff8a8e464867bf64ce8b0998ba770e4",
+    "witness_tests.rs": "3929ffb851bae4aae25afd3d094aab642e911cbe"
+  },
+  "source_index_sha256": "4dc0fbab12886a71d2721b46c186480baf484b7f9655ecae52777907175fd92c"
+}

@@ -1,0 +1,83 @@
+{
+  "added": 5,
+  "cases": {
+    "hcsn_qvi_golden": [
+      "lower_law_does_not_cross_layers_and_rejected_steps_do_not_mutate"
+    ],
+    "hcsn_shadow_readout": [
+      "shared_graph_digest_does_not_make_physical_and_legacy_rows_interchangeable"
+    ],
+    "plasticity_allocation_probe": [
+      "oversized_eligibility_projection_is_rejected_without_copying_payload",
+      "oversized_feedback_is_rejected_without_copying_payload",
+      "oversized_modulator_projection_is_rejected_without_copying_payload"
+    ]
+  },
+  "current_integrations": 11,
+  "measurements": [
+    {
+      "case": "eligibility_projection",
+      "largest_request": 368,
+      "limit_bytes": 16384,
+      "payload_bytes": 32768,
+      "refusal_matches": true,
+      "requested_bytes": 684,
+      "schema": "hepta.plasticity.allocation-probe.v1",
+      "within_budget": true
+    },
+    {
+      "case": "eligibility_projection",
+      "largest_request": 368,
+      "limit_bytes": 16384,
+      "payload_bytes": 65536,
+      "refusal_matches": true,
+      "requested_bytes": 684,
+      "schema": "hepta.plasticity.allocation-probe.v1",
+      "within_budget": true
+    },
+    {
+      "case": "feedback",
+      "largest_request": 368,
+      "limit_bytes": 16384,
+      "payload_bytes": 32768,
+      "refusal_matches": true,
+      "requested_bytes": 699,
+      "schema": "hepta.plasticity.allocation-probe.v1",
+      "within_budget": true
+    },
+    {
+      "case": "feedback",
+      "largest_request": 368,
+      "limit_bytes": 16384,
+      "payload_bytes": 65536,
+      "refusal_matches": true,
+      "requested_bytes": 699,
+      "schema": "hepta.plasticity.allocation-probe.v1",
+      "within_budget": true
+    },
+    {
+      "case": "modulator_projection",
+      "largest_request": 368,
+      "limit_bytes": 16384,
+      "payload_bytes": 32768,
+      "refusal_matches": true,
+      "requested_bytes": 703,
+      "schema": "hepta.plasticity.allocation-probe.v1",
+      "within_budget": true
+    },
+    {
+      "case": "modulator_projection",
+      "largest_request": 368,
+      "limit_bytes": 16384,
+      "payload_bytes": 65536,
+      "refusal_matches": true,
+      "requested_bytes": 703,
+      "schema": "hepta.plasticity.allocation-probe.v1",
+      "within_budget": true
+    }
+  ],
+  "previous_integrations": 6,
+  "receipt": "3be9e7149ba5a2187c943463390e63d3acba25a207f02d865bc6635fd224d395",
+  "total_archived_integrations": 19,
+  "tree": "b4f371b24ff93f8bbd0d25852c62f5e3b48079d4"
+}
