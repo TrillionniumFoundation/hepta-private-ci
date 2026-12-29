@@ -1,0 +1,65 @@
+{
+  "service_catalog": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+  "measured": 158,
+  "program": "3a4cdf7c59a5be6f58edcdb453964e571a6fec4dd0f755eeb085adebef917c55",
+  "native": "5043e8e4e3d840c78aff96828614f79a9c5078fc5b0062b35d421b075ec2c77a",
+  "artifact_bytes": 13720,
+  "baseline_native": "5043e8e4e3d840c78aff96828614f79a9c5078fc5b0062b35d421b075ec2c77a",
+  "workload": "6e6b8a00d3f058f917b2a8833ce00ecc4a84167c883b6c68ad9b80c19737001c",
+  "metric": "artifact_bytes",
+  "outcome": "unchanged",
+  "workload_complete": true,
+  "report_complete": true,
+  "terminated": true,
+  "adopted": false,
+  "evaluation": "f9a3b32b314bc96d21274fd2b0b83e9b252d71568e4abd0ef9d8d0cd0d9cf3d4",
+  "measurements": "e9c215822b67111f2cb8e5a3e308bb1e5f99f04f58b81361b2918d7c03abad76",
+  "observations": {
+    "baseline_vm": {
+      "returned": 155,
+      "trapped": 3
+    },
+    "baseline_native": {
+      "returned": 155,
+      "trapped": 3
+    },
+    "candidate_vm": {
+      "returned": 155,
+      "trapped": 3
+    },
+    "candidate_native": {
+      "returned": 155,
+      "trapped": 3
+    }
+  },
+  "checks": [
+    {
+      "claim": "core_admission",
+      "status": "proved",
+      "domain": "Exact canonical Core accepted by the installed whole-program checker; no behavioral or native claim",
+      "verification": "a79d65f58bd6a8fde2be34974407ee3b0d7ffae4719686e19c93736f4f401dc8",
+      "global_safety_proved": false
+    },
+    {
+      "claim": "behavior_equivalence",
+      "status": "proved",
+      "domain": "Reflexivity for the exact admitted canonical Core bytes, including resources and traps",
+      "verification": "a79d65f58bd6a8fde2be34974407ee3b0d7ffae4719686e19c93736f4f401dc8",
+      "global_safety_proved": false
+    },
+    {
+      "claim": "encoding_check",
+      "status": "proved",
+      "domain": "Exact actual artifact equals reverified Core/plan reemission and linkage by the same installed implementation, with checked closed symbol/ABI inventory; no independent semantic refinement claim",
+      "verification": "2b07d0efd39614f863c5899dbdd08ef4ef9abb96d991343a07f8de06cad8d56f",
+      "global_safety_proved": false
+    },
+    {
+      "claim": "lowering_refinement",
+      "status": "proved",
+      "domain": "hia.agent.safe-core.scalar-supplied-elf.x86_64.v1: exact retained Core/object/final ELF; one unsigned scalar acyclic function, no borrowed or foreign entries. All-input return/abort refinement, modeled memory bounds, SysV saved state and termination under explicit caller/loader assumptions.",
+      "verification": "2b07d0efd39614f863c5899dbdd08ef4ef9abb96d991343a07f8de06cad8d56f",
+      "global_safety_proved": false
+    }
+  ]
+}
