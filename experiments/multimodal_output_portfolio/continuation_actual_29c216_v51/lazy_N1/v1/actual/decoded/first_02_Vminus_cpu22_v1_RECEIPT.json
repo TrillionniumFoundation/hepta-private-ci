@@ -1,0 +1,22 @@
+{
+  "archive": {
+    "bytes": 69243525,
+    "member_count": 2083,
+    "passed": true,
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-lazy-selected-branch-29c21622-v1/first_02_Vminus_cpu22_v1/ORIGINALS.zip",
+    "sha256": "3f22d4876eef4805838b64d0021a20d1acf5731bf576fa70aafadd2aa53d0656"
+  },
+  "automatic_retry": false,
+  "closing_errors": [],
+  "error": {
+    "message": "Only F64 words are sealed",
+    "traceback": "Traceback (most recent call last):\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-lazy-selected-branch-29c21622-v1/source_package/ENTRY.py\", line 121, in main\n    actual = observed('new_common_prefix_selected_transition_and_codecs', lambda: run_once(\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-lazy-selected-branch-29c21622-v1/source_package/ENTRY.py\", line 63, in observed\n    value = fn(); returned = True; return value\n            ^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-lazy-selected-branch-29c21622-v1/source_package/ENTRY.py\", line 121, in <lambda>\n    actual = observed('new_common_prefix_selected_transition_and_codecs', lambda: run_once(\n                                                                                  ^^^^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-lazy-selected-branch-29c21622-v1/source_package/source/ld_step.py\", line 182, in run_once\n    node_id = output_identity(base, owner, kernel, control, packet, parent, physics, flow, state, raws, outputs)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-lazy-selected-branch-29c21622-v1/source_package/source/ld_step.py\", line 88, in output_identity\n    return seal(C.PROFILE + ':selected-output:' + repr(meta), arrays)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-encoder-gc-same-point-29c21622-v1r1/source_package/dependencies/hard_gc/dependencies/gc/dependencies/active/dependencies/joint/dependencies/paired/dependencies/base/vendor/natural400_common.py\", line 22, in seal\n    raise ValueError(\"Only F64 words are sealed\")\nValueError: Only F64 words are sealed\n",
+    "type": "ValueError"
+  },
+  "hard_deadline_retains_only_already_durable_prefix": true,
+  "new_foundation_calls": 0,
+  "owner_commit_performed": false,
+  "passed": false,
+  "schema": "ndu.lazy-selected-branch.original400.n1.v1.receipt",
+  "wall_seconds": 789.0819438509934
+}
