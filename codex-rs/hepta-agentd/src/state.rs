@@ -652,6 +652,15 @@ impl AgentdState {
         record: &RunStartRecordV1,
     ) -> Result<Option<crate::intuition_policy_service::CanonicalIntuitionAdmissionV2>, AgentdError>
     {
+        self.start_published_intelligence(record,None).await
+    }
+
+    pub(crate) async fn start_published_intelligence(
+        &self,
+        record: &RunStartRecordV1,
+        material: Option<&crate::AgentdCanonicalObjectiveMaterialV1<'_>>,
+    ) -> Result<Option<crate::intuition_policy_service::CanonicalIntuitionAdmissionV2>, AgentdError>
+    {
         // This check precedes every early return, including an entirely absent
         // canonical composition. The inner serving gate alone cannot guard it.
         self.require_intuition_host_configuration()?;
@@ -673,7 +682,17 @@ impl AgentdState {
         // The caller authenticates ObjectiveStart; repeat the current trust and Fleet
         // checks at the host-owned provider boundary before any owner work.
         self.require_current_run_start(record)?;
-        let invocation = provider.build(&self.identity, record)?;
+        let (invocation,ordinary) = match material {
+            Some(publication) => provider.build_published(&self.identity,record,publication)?,
+            None => (provider.build(&self.identity,record)?,None),
+        };
+        let (worker,mut stage) = match ordinary {
+            None => (None,None),
+            Some(ports) => {
+                let (work,stage) = ports.split();
+                (Some(work),Some(stage))
+            }
+        };
         invocation.validate(&self.identity, record)?;
         let crate::AgentdIntelligenceInvocationV1 {
             request,
@@ -687,7 +706,7 @@ impl AgentdState {
         // Carry the current, authenticated durable generation and fence into both
         // the prepared run snapshot and its context attachment.
         let outcome = runner
-            .prepare_for_run_start(record, request, inputs)
+            .prepare_published(record, request, inputs, worker)
             .await
             .map_err(|error| {
                 AgentdError::Protocol(format!(
@@ -697,7 +716,7 @@ impl AgentdState {
 
         let policy_now = self.require_current_run_start(record)?;
         let authenticated_intuition =
-            crate::intuition_policy_serving::authenticate_canonical_intuition(
+            crate::intuition_policy_serving::authenticate_with_ordinary(
                 self,
                 intuition_product,
                 intuition_request,
@@ -705,6 +724,7 @@ impl AgentdState {
                 run_snapshot_digest,
                 &outcome,
                 policy_now,
+                stage.as_mut(),
             )?;
 
         // All fallible operations after policy commit stay inside this result.
@@ -765,11 +785,22 @@ impl AgentdState {
                 Ok(crate::AgentdIntelligenceAdmittedOutcomeV1::SlowPath)
             }
         })();
-        crate::intuition_policy_service::finish_canonical_admission(
-            admission,
-            authenticated_intuition,
-        )
-        .map(Some)
+        let admitted = crate::intuition_policy_service::finish_canonical_admission(
+            admission, authenticated_intuition,
+        )?;
+        if let Some(stage) = stage {
+            let delivery = self.require_current_run_start(record)
+                .and_then(|_| stage.deliver(self.identity(),record,&admitted));
+            if let Err(source) = delivery {
+                if let Some(receipt) = admitted.policy_receipt() {
+                    return Err(crate::AgentdIntuitionServiceErrorV1::AdmissionFailedAfterPolicy {
+                        receipt: receipt.clone(), source: Box::new(source),
+                    }.into());
+                }
+                return Err(source);
+            }
+        }
+        Ok(Some(admitted))
     }
 
     /// Revalidate a durable run-start record against the current owner trust,

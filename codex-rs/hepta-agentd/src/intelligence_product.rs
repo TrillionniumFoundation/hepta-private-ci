@@ -29,7 +29,10 @@ use codex_hepta_types::FixedQ32;
 #[path = "intelligence_evaluation.rs"]
 mod evaluation;
 pub use evaluation::AgentdEvaluationBindingV1;
+#[cfg(test)]
 use evaluation::AgentdEvaluationSessionV1;
+use evaluation::{AgentdEvaluationMaterialV1,AgentdEvaluationSourceV1};
+pub use evaluation::AgentdSelectedEvaluationPortV1;
 pub use evaluation::AgentdIntelligenceEvaluationError;
 pub use evaluation::AgentdSignedEvaluationV1;
 pub use evaluation::intelligence_evaluation_binding_payload_v1;
@@ -245,14 +248,15 @@ struct AgentdOwnerPortsV1 {
     intuition_request: Option<CalibratedDecisionRequestV1>,
     context_request: Option<CompilationRequest>,
     evaluation_request: Option<EvaluationRequest>,
-    evaluation_session: Option<AgentdEvaluationSessionV1>,
+    evaluation_session: Option<AgentdEvaluationSourceV1>,
     selected_candidate: Option<StableId>,
+    ordinary: Option<crate::ordinary_run::SelectedWork>,
 }
 
 impl AgentdOwnerPortsV1 {
     fn new(
         value: AgentdIntelligenceOwnerInputsV1,
-        evaluation_session: Option<AgentdEvaluationSessionV1>,
+        evaluation_session: Option<AgentdEvaluationSourceV1>,
     ) -> Self {
         Self {
             objective_envelope: Some(value.objective_envelope),
@@ -271,6 +275,7 @@ impl AgentdOwnerPortsV1 {
             evaluation_request: Some(value.evaluation_request),
             evaluation_session,
             selected_candidate: None,
+            ordinary: None,
         }
     }
 
@@ -446,11 +451,15 @@ impl CanonicalOwnerPortsV1 for AgentdOwnerPortsV1 {
             return Err(Self::reject(input.stage, "prompt objective"));
         }
         let started = Instant::now();
+        let original = self.ordinary.as_ref().map(|_| request.clone());
         let receipt =
             optimize(request).map_err(|_| Self::reject(input.stage, "prompt optimization"))?;
         Self::within_budget(input, started)?;
         if receipt.authority.grants_any() {
             return Err(Self::reject(input.stage, "prompt authority"));
+        }
+        if let (Some(stage),Some(original)) = (self.ordinary.as_mut(),original) {
+            stage.remember(original,receipt.receipt_digest);
         }
         Self::receipt(
             input,
@@ -511,6 +520,13 @@ impl CanonicalOwnerPortsV1 for AgentdOwnerPortsV1 {
             return Err(Self::reject(input.stage, "context binding"));
         }
         let started = Instant::now();
+        if let Some(work) = self.ordinary.take() {
+            let id = self.selected_candidate.as_ref().ok_or_else(|| Self::reject(input.stage,"no selection"))?;
+            let digest = work.compile(id, request, input.budget_micros)
+                .map_err(|_| Self::reject(input.stage,"selected context"))?;
+            Self::within_budget(input,started)?;
+            return Self::receipt(input,"context.compiler",digest,CanonicalPortDecisionV1::Continue);
+        }
         let receipt = compile(request).map_err(|_| Self::reject(input.stage, "context compile"))?;
         Self::within_budget(input, started)?;
         if receipt.authority.grants_any() {
@@ -533,21 +549,15 @@ impl CanonicalOwnerPortsV1 for AgentdOwnerPortsV1 {
             input.stage,
             "evaluation request",
         )?;
-        if request.objective_digest != input.objective_digest
-            || self.selected_candidate.as_ref() != Some(&request.candidate_id)
-        {
-            return Err(Self::reject(input.stage, "evaluation binding"));
-        }
+        let candidate = self.selected_candidate.as_ref()
+            .ok_or_else(|| Self::reject(input.stage,"evaluation selection"))?;
         let session = Self::take(
             &mut self.evaluation_session,
             input.stage,
             "signed evaluation",
         )?;
         let started = Instant::now();
-        let now = wall_clock_ms().map_err(|_| Self::reject(input.stage, "evaluation clock"))?;
-        let receipt = session
-            .evaluate(input, &request.candidate_id, now)
-            .map_err(|_| Self::reject(input.stage, "signed evaluation binding or evidence"))?;
+        let receipt = session.evaluate(input,candidate,request)?;
         Self::within_budget(input, started)?;
         Self::receipt(
             input,

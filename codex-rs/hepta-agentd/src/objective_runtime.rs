@@ -54,6 +54,9 @@ const RUN_START_FILE: &str = "journal.bin";
 
 #[path = "objective_input.rs"]
 mod input;
+#[path = "objective_canonical_input.rs"]
+mod canonical_input;
+pub use canonical_input::AgentdCanonicalObjectiveMaterialV1;
 pub use input::AgentdObjectiveInputOwnerV1;
 pub use input::AgentdObservedObjectiveInputV1;
 pub use input::ObjectiveInputCapacityV1;
@@ -356,7 +359,10 @@ impl ObjectiveRuntimeHost {
 
         let disposition = match record.disposition {
             RunStartObjectiveDispositionV1::Compiled => {
-                match agentd.start_canonical_intelligence(&record).await? {
+                let material = AgentdCanonicalObjectiveMaterialV1::new(
+                    &source, &self.profile, &context, &published, &record, &payload, agentd.prompt_pipeline_owner(),
+                );
+                match agentd.start_published_intelligence(&record, Some(&material)).await? {
                     Some(admission) => {
                         // This terminal event is observational, not a durable
                         // audit or transport acknowledgement. The in-process

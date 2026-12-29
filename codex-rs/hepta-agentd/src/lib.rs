@@ -31,6 +31,17 @@ mod evidence_host;
 mod evidence_trust;
 mod hcsn_pen_model;
 mod intelligence_ingress;
+mod intelligence_bootstrap;
+mod ordinary_run;
+mod selected_request;
+pub use intelligence_bootstrap::{AgentdIntelligenceBootstrapV1, bootstrap_agentd_intelligence_v1};
+pub use intelligence_product::AgentdSelectedEvaluationPortV1;
+pub use objective_runtime::AgentdCanonicalObjectiveMaterialV1;
+pub use ordinary_run::{
+    AgentdAdmittedTurnV1, AgentdDecisionEvidenceOwnerV1, AgentdOrdinaryInputsV1,
+    AgentdOrdinaryOwnerV1, AgentdOrdinaryPortsV1, AgentdOrdinaryProviderV1,
+};
+pub use selected_request::AgentdSelectedTextOwnerV1;
 mod intelligence_product;
 mod intuition_policy;
 mod intuition_policy_service;
@@ -49,6 +60,7 @@ mod plasticity_process_bootstrap;
 mod plasticity_runtime;
 mod production_writer_host;
 mod prompt_runtime;
+pub use prompt_runtime::{PromptRegistryCurrentV1,AgentdPromptGuardV1};
 mod qualification_writer;
 mod research_joint_portfolio;
 pub use research_joint_portfolio::ResearchJointPortfolioV1;
@@ -298,6 +310,8 @@ pub use prompt_runtime::AgentdPromptRuntimeError;
 pub use prompt_runtime::AgentdPromptRuntimeOwner;
 pub use prompt_runtime::PromptRuntimeStageDisposition;
 pub use runtime::run;
+pub use runtime::run_ordinary_agentd_v1;
+pub use codex_arg0::Arg0DispatchPaths as AgentdArg0PathsV1;
 pub use runtime_tasks::RuntimeTaskFailure;
 pub use runtime_tasks::RuntimeTasks;
 pub use topology_plasticity_host::AgentdTopologyAdmissionInputV1;

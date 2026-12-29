@@ -105,6 +105,9 @@ pub use observer_transport::UnixNativeTerminalObserverV1;
 
 #[path = "native_terminal_durable_learning.rs"]
 mod durable_learning;
+#[path = "ordinary_native.rs"]
+mod ordinary;
+pub use ordinary::{OrdinaryNativeConfigV1, OrdinaryNativeWorkerV1, OrdinaryNativeReportV1};
 pub use durable_learning::NativeDurableCaptureV1;
 pub use durable_learning::NativeDurableLearningRunOutputV1;
 pub use durable_learning::NativeDurableTerminalLearningV1;
@@ -183,6 +186,8 @@ pub type TurnStartAuthorityFuture<'a> =
 /// Host-owned final-use port. runtime.codex can request a claim for the exact
 /// final binding, but it cannot construct a VerifiedUseToken itself.
 pub trait TurnStartAuthorizer: Send + Sync {
+    /// Additional freshness fence. Existing claims and FinalUse still apply.
+    fn recheck_prompt(&self, _model:&str) -> Result<()> { Ok(()) }
     fn claim<'a>(&'a self, binding: FinalUseBinding) -> TurnStartAuthorityFuture<'a>;
 }
 
@@ -825,6 +830,13 @@ impl AppServerModelDriver {
             return Err("cancelled before model dispatch".into());
         }
 
+        if let Err(error) = authorizer.recheck_prompt(&started.model) {
+            control.abort_native_before_effect(
+                pre_effect_abort, "registered prompt unavailable before final use".to_string(),
+            )?;
+            let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
+            return Err(error);
+        }
         let send_budget = match remaining_before(adapter_intent.deadline_ms, monotonic_deadline) {
             Ok(budget) => budget.min(RPC_TIMEOUT),
             Err(error) => {

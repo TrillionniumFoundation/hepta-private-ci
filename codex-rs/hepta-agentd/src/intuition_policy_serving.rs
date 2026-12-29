@@ -82,6 +82,20 @@ pub(crate) fn authenticate_canonical_intuition(
     canonical: &AgentdIntelligenceProductOutcomeV1,
     now: u64,
 ) -> Result<Option<AgentdIntuitionDecisionReceiptV2>, AgentdError> {
+    authenticate_with_ordinary(state,product,request,episode_id,run_snapshot_digest,canonical,now,None)
+}
+
+#[allow(clippy::too_many_arguments)]
+pub(crate) fn authenticate_with_ordinary(
+    state: &AgentdState,
+    product: Option<AgentdIntuitionProductInvocationV1>,
+    request: CalibratedDecisionRequestV1,
+    episode_id: StableId,
+    run_snapshot_digest: Digest32,
+    canonical: &AgentdIntelligenceProductOutcomeV1,
+    now: u64,
+    stage: Option<&mut crate::ordinary_run::PolicyStage>,
+) -> Result<Option<AgentdIntuitionDecisionReceiptV2>, AgentdError> {
     let started = Instant::now();
     let profile = state.intuition_serving_profile;
     record_request(profile.as_str());
@@ -144,6 +158,13 @@ pub(crate) fn authenticate_canonical_intuition(
             &policy_prepared.decision().decision.propensities,
         )?;
 
+        let decision_evidence = match stage {
+            None => decision_evidence,
+            Some(stage) if decision_evidence.is_none() => {
+                stage.prepare(&policy_prepared,expected_ledger_head,canonical)?
+            }
+            Some(_) => return Err(AgentdError::Invalid("ambiguous decision source".into())),
+        };
         // The commit samples the owner clock after acquiring the writer.
         let committed = state
             .commit_intuition_policy_v3(policy_prepared, expected_ledger_head, decision_evidence)

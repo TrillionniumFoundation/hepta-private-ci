@@ -83,7 +83,7 @@ impl AgentdIntelligenceProductRunnerV1 {
         fence_bytes.extend_from_slice(&generation.to_be_bytes());
         fence_bytes.extend_from_slice(&generation.to_be_bytes());
         let fence = Digest32::of_bytes(&fence_bytes).to_string();
-        self.prepare_with_run_fence(request, inputs, generation, fence)
+        self.prepare_with_run_fence(request, inputs, generation, fence, None)
             .await
     }
 
@@ -95,11 +95,22 @@ impl AgentdIntelligenceProductRunnerV1 {
         request: CanonicalIntelligenceRunRequestV1,
         inputs: AgentdIntelligenceOwnerInputsV1,
     ) -> Result<AgentdIntelligenceProductOutcomeV1, AgentdIntelligenceProductError> {
+        self.prepare_published(record,request,inputs,None).await
+    }
+
+    pub(crate) async fn prepare_published(
+        &self,
+        record: &codex_hepta_learning_ledger::RunStartRecordV1,
+        request: CanonicalIntelligenceRunRequestV1,
+        inputs: AgentdIntelligenceOwnerInputsV1,
+        worker: Option<crate::ordinary_run::WorkerPorts>,
+    ) -> Result<AgentdIntelligenceProductOutcomeV1, AgentdIntelligenceProductError> {
         self.prepare_with_run_fence(
             request,
             inputs,
             record.snapshot.generation,
             record.snapshot.fence_digest.to_string(),
+            worker,
         )
         .await
     }
@@ -110,6 +121,7 @@ impl AgentdIntelligenceProductRunnerV1 {
         mut inputs: AgentdIntelligenceOwnerInputsV1,
         generation: u64,
         fence_digest: String,
+        worker: Option<crate::ordinary_run::WorkerPorts>,
     ) -> Result<AgentdIntelligenceProductOutcomeV1, AgentdIntelligenceProductError> {
         let candidate_ids = request
             .legal_candidates
@@ -136,9 +148,15 @@ impl AgentdIntelligenceProductRunnerV1 {
             .ok_or(AgentdIntelligenceProductError::Clock)?;
         let authority_file = self.authority_file.clone();
         let authority_verifier = self.authority_verifier.clone();
-        let evaluation_session = match inputs.signed_evaluation.take() {
+        let (material,selected) = match (inputs.signed_evaluation.take(),worker) {
+            (None,None) => (None,None),
+            (Some(signed),None) => (Some(AgentdEvaluationMaterialV1::Prebuilt(Box::new(signed))),None),
+            (None,Some(worker)) => (Some(AgentdEvaluationMaterialV1::ForSelected(worker.evaluation)),Some(worker.selected)),
+            (Some(_),Some(_)) => return Err(AgentdIntelligenceProductError::InvalidAuthorityVerifier),
+        };
+        let evaluation_session = match material {
             None => None,
-            Some(signed) => {
+            Some(material) => {
                 let trust = self
                     .evaluation_trust
                     .as_ref()
@@ -152,16 +170,17 @@ impl AgentdIntelligenceProductRunnerV1 {
                 let current_owner = oracle
                     .current(&owner_id)
                     .map_err(AgentdIntelligenceProductError::Canonical)?;
-                Some(AgentdEvaluationSessionV1 {
+                Some(AgentdEvaluationSourceV1 {
                     run_id: request.run_id.clone(),
                     current_owner,
                     trust: std::sync::Arc::clone(trust),
-                    signed,
+                    material,
                 })
             }
         };
         let mut worker = self.spawn_owner_work(move || {
             let mut ports = AgentdOwnerPortsV1::new(inputs, evaluation_session);
+            ports.ordinary = selected;
             let mut oracle = FileBackedFreshnessOracleV1::new(authority_file, authority_verifier);
             prepare_intelligence_run(request, &mut ports, &mut oracle)
         })?;

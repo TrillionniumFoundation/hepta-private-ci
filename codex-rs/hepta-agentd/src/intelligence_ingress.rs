@@ -126,6 +126,13 @@ impl AgentdIntelligenceInvocationV1 {
 /// and therefore cannot substitute policy, model, artifact, trust, currentness,
 /// signer evidence, or learning-ledger predecessor inputs.
 pub trait AgentdIntelligenceInvocationProviderV1: Send + Sync {
+    fn build_published(
+        &self, identity: &AgentdIdentity, record: &RunStartRecordV1,
+        _material: &crate::AgentdCanonicalObjectiveMaterialV1<'_>,
+    ) -> Result<(AgentdIntelligenceInvocationV1,Option<crate::AgentdOrdinaryPortsV1>), AgentdError> {
+        Ok((self.build(identity,record)?,None))
+    }
+
     fn build(
         &self,
         identity: &AgentdIdentity,

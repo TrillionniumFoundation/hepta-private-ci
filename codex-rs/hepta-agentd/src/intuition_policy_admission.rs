@@ -21,6 +21,10 @@ pub(crate) struct CanonicalIntuitionAdmissionV2 {
 }
 
 impl CanonicalIntuitionAdmissionV2 {
+    pub(crate) fn outcome(&self) -> &AgentdIntelligenceAdmittedOutcomeV1 {
+        &self.outcome
+    }
+
     pub(crate) fn disposition(&self) -> &'static str {
         match &self.outcome {
             AgentdIntelligenceAdmittedOutcomeV1::Ready { .. } => "canonical_ready",

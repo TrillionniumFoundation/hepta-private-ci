@@ -51,10 +51,16 @@ mod pen_tests;
 /// Agentd Unix millisecond clock. Memory grants keep their own seconds clock.
 /// No request executes until the real daemon runs this exact owner composition.
 pub struct SharedTerminalRuntimeBootstrapV1 {
+    paired_sender: mpsc::Sender<protocol::Command>,
     owner: SharedTerminalRuntimeOwnerV1,
 }
 
 impl SharedTerminalRuntimeBootstrapV1 {
+    /// This endpoint belongs to the exact receiver consumed by into_owner.
+    pub fn paired_handle(&self) -> SharedTerminalRuntimeHandleV1 {
+        SharedTerminalRuntimeHandleV1 { sender:self.paired_sender.clone() }
+    }
+
     pub fn new(
         agent_id: AgentId,
         spawn_generation: u64,
@@ -71,6 +77,7 @@ impl SharedTerminalRuntimeBootstrapV1 {
         let (sender, receiver) = mpsc::channel(capacity);
         Ok((
             Self {
+                paired_sender: sender.clone(),
                 owner: SharedTerminalRuntimeOwnerV1 {
                     agent_id,
                     spawn_generation,
