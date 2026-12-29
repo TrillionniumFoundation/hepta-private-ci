@@ -1,0 +1,188 @@
+{
+  "schema": "ndu.mm-exact-gap.published-summary.r342",
+  "status": "V2_COMPLETE",
+  "scope": "fixed training objective; output-space bounds, not parameter distance or holdout bounds",
+  "job": {
+    "host": "rog",
+    "id": "1a2c176d50b-49c7-14dbe",
+    "request_digest": "482dfc1d18dc04709d0a7cd8fc5c103d5d4d562f5ff33f34a6abd81a3e6795ad",
+    "exit_code": 0,
+    "full_logs": true,
+    "durable_synced_eof": true
+  },
+  "source": {
+    "bytes": 25784,
+    "sha256": "bfb54b519f7539481dbf306cf5d30e31f1afb8dea15da229bde0f532c59c8f43",
+    "git_blob": "a910a3f79004b1f61425a835d02af4590c295d44"
+  },
+  "configuration": {
+    "bytes": 14420,
+    "sha256": "a054dff61606e48604db07460ad7d1536e3ca6427482fbda20831bad418bf7d7"
+  },
+  "result": {
+    "bytes": 102583,
+    "sha256": "1cd02d071b2b2f9d1148b86e4bff82dc110f71bb2d2f8fdeed8cce548ae1fae6"
+  },
+  "completed_points": 8,
+  "geometry_objects": 4,
+  "read_identity_records": 36,
+  "all_18_original_inputs_before_after_equal": true,
+  "first_error": null,
+  "late_errors": [],
+  "target_layout": {
+    "actual_permutations": 0,
+    "contract": {
+      "admit_source_sha256": "935b387a689a1760809d273fc8fc4f473f5a157de49eeb369c066c1b48d9a125",
+      "config_source_sha256": "e7229d198f2cc634e9fc352861d16cac023307ff10b06515ad112de43920ec02",
+      "model_order": [
+        "text",
+        "audio",
+        "image",
+        "video"
+      ],
+      "normalization_applied": false,
+      "per_modality_words": 768,
+      "raw_f32_targets": "SOURCE_ORDER; one block permutation at ingress",
+      "saved_actual": "MODEL_ORDER; no permutation, then omit cue",
+      "saved_mm64": "MODEL_ORDER with cue omitted; no permutation",
+      "source_order": [
+        "text",
+        "image",
+        "audio",
+        "video"
+      ],
+      "source_to_model_indices": [
+        0,
+        2,
+        1,
+        3
+      ]
+    },
+    "copied_scalar_words": 24576,
+    "f32_vectors_reordered": 8,
+    "mm64_permutations": 0
+  },
+  "budget_before_result_write": {
+    "elapsed_seconds": 1.2108331180061214,
+    "max_integer_bits": 17841,
+    "operations": 2980052,
+    "read_bytes": 1688752,
+    "write_bytes": 234549
+  },
+  "work": {
+    "decimal_division": 18,
+    "decoded_f32": 24576,
+    "decoded_f64": 21582,
+    "dyadic_reduce": 120492,
+    "gcd_calls": 620,
+    "gcd_steps": 276970,
+    "gradient_coordinates": 18432,
+    "gradient_weighted_terms": 147456,
+    "integer_add": 1124616,
+    "integer_exact_division": 1240,
+    "integer_multiply": 573412,
+    "integer_shift": 239826,
+    "point_distance": 64,
+    "point_distance_coordinates": 147456,
+    "rational_normalize": 556,
+    "target_ingress_scalar_copies": 24576,
+    "target_pair": 112,
+    "target_pair_coordinates": 258048
+  },
+  "new_model_calls": 0,
+  "new_fit_calls": 0,
+  "new_solver_calls": 0,
+  "new_child_calls": 0,
+  "results": {
+    "mm64": {
+      "points": 4,
+      "mean_gap_upper_decimal_60": "0.000000000000000000000000000000062379077456123857991244718509"
+    },
+    "actual": {
+      "points": 4,
+      "mean_gap_upper_decimal_60": "0.000000000000000000000000000001887718825890518999137639289783"
+    }
+  },
+  "point_bounds": [
+    {
+      "cue": 0,
+      "kind": "mm64",
+      "gap_upper_decimal_60": "0.000000000000000000000000000000036739041947321959533341872497",
+      "distance_squared_upper_decimal_60": "0.000000000000000000000000000000551652648864585176050679947828"
+    },
+    {
+      "cue": 0,
+      "kind": "actual",
+      "gap_upper_decimal_60": "0.000000000000000000000000000002089331249684547354418022101461",
+      "distance_squared_upper_decimal_60": "0.000000000000000000000000000031372214874210964557953827894249"
+    },
+    {
+      "cue": 1,
+      "kind": "mm64",
+      "gap_upper_decimal_60": "0.000000000000000000000000000000157725745915686061952221584657",
+      "distance_squared_upper_decimal_60": "0.000000000000000000000000000007476740556879790251434651279857"
+    },
+    {
+      "cue": 1,
+      "kind": "actual",
+      "gap_upper_decimal_60": "0.000000000000000000000000000003185075975513136698143178756464",
+      "distance_squared_upper_decimal_60": "0.000000000000000000000000000150983509918491969957891808591197"
+    },
+    {
+      "cue": 2,
+      "kind": "mm64",
+      "gap_upper_decimal_60": "0.000000000000000000000000000000036530167766291513451233868307",
+      "distance_squared_upper_decimal_60": "0.000000000000000000000000000000643115547283881681685741692118"
+    },
+    {
+      "cue": 2,
+      "kind": "actual",
+      "gap_upper_decimal_60": "0.000000000000000000000000000001390106498657910680508271220694",
+      "distance_squared_upper_decimal_60": "0.000000000000000000000000000024472898875986196436360182307619"
+    },
+    {
+      "cue": 3,
+      "kind": "mm64",
+      "gap_upper_decimal_60": "0.000000000000000000000000000000018521354195195897028181548574",
+      "distance_squared_upper_decimal_60": "0.000000000000000000000000000000332769670739449121832541131630"
+    },
+    {
+      "cue": 3,
+      "kind": "actual",
+      "gap_upper_decimal_60": "0.000000000000000000000000000000886361579706481263481085080515",
+      "distance_squared_upper_decimal_60": "0.000000000000000000000000000015925091001797780837108617742103"
+    }
+  ],
+  "saved_rational_identity_check": {
+    "checks": 306,
+    "all_passed": true,
+    "scope": "Stored N/Q, LCM, norm/curvature/gap and eight-point aggregation identities; does not independently recompute J from original target vectors."
+  },
+  "v1_failure": {
+    "v1_first_error": {
+      "message": "enlarged-hull diameter_squared is not strictly below 1",
+      "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 531, in main\n  File \"<string>\", line 468, in execute\n  File \"<string>\", line 371, in analyze\n  File \"<string>\", line 36, in require\nValueError: enlarged-hull diameter_squared is not strictly below 1\n",
+      "type": "ValueError",
+      "where": "analysis"
+    },
+    "v1_points": 0,
+    "v1_complete": false,
+    "v1_late_errors": []
+  },
+  "evidence_archives": [
+    {
+      "name": "Hepta_NDU_MM_Exact_Gap_V2_Evidence_R342.zip",
+      "bytes": 132488,
+      "sha256": "b9e0c9fe73dab80f847b20c8a965f304d958f49f1af613bf5bb8396967a43e99",
+      "members": 16,
+      "library_file_id": "libfile_fde3_f-1ec0c24a080481919891f18ea005fbb4_8da960a3c0b48191a74898256d846263"
+    },
+    {
+      "name": "Hepta_NDU_MM_Exact_Gap_V1_Failed_R342.zip",
+      "bytes": 17255,
+      "sha256": "74465f2bca8f3b0a45bc1b9e2a7204e2848ad9726dd39d69019a33666d419e6b",
+      "members": 5,
+      "library_file_id": "libfile_fde3_f-a7436e2b57248191b01c50266f9a15c3_8da960a3c0b48191a74898256d846263"
+    }
+  ]
+}
