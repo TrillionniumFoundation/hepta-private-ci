@@ -1,0 +1,171 @@
+{
+  "schema": "ndu.real-enclosure.actual-summary.v1",
+  "source_commit": "f7128f6d5da9f7eeb36e3a1fb70b430e64debfe4",
+  "source_path": "experiments/multimodal_output_portfolio/saved_control_real_enclosure_v1/",
+  "source_blob": "0e6e54be84514b7046a73884140ed557b58ab2e7",
+  "owner_blob": "e3f1dd824b892b529286bb4e6da683266e6d49c5",
+  "math_peer_blob": "76bfd7e8affb51c6cf14f2f5d58fff948aeea2b4",
+  "result_blob": "1f537353bf8614eaa87dc8ff78ca7eb67ffdb441",
+  "host": "rog",
+  "job_id": "1a2c22a8776-49c7-16dfc",
+  "request_digest": "9b18d766543b7c1708b5c59b2ac317ad4a38616c4df7cfc359903ebdb74e7b92",
+  "request_fingerprint": "11175919309819706391",
+  "complete": true,
+  "passed": true,
+  "precision_bits": 160,
+  "counts": {
+    "constant_bound_attempts": 4,
+    "constant_bound_completed": 4,
+    "model_calls": 0,
+    "new_control_solves": 0,
+    "new_root_searches": 0,
+    "root_records_returned": 20,
+    "saved_forward_attempts": 4,
+    "saved_forward_completed": 4,
+    "training_updates": 0
+  },
+  "checkpoint_calls_total": 97398,
+  "elapsed_main_seconds": 0.09994743800052674,
+  "source_before_after_equal": true,
+  "original_text_pins": [
+    {
+      "filename": "RESULT.original.json",
+      "bytes": 189155,
+      "sha256": "a12a9e609d6a86edccb345ade3c9dab9ef7a09844e0008d84387066d5a3d9571"
+    },
+    {
+      "filename": "OUTER_RESULT.original.json",
+      "bytes": 32309,
+      "sha256": "3a15e16aa8ed6c4a2734d0a314b77857f29c2cf3e806ea333053ac9919b0d78b"
+    }
+  ],
+  "cases": [
+    {
+      "name": "M0_asymmetric_initial",
+      "passed": true,
+      "certificate": {
+        "all_integer_bounds_have_denominator_power_of_two": 160,
+        "alpha_saved_floating_comparison": false,
+        "certified_gap_meets_original_observed_threshold": true,
+        "control_distance_upper_integer": "9070121333279773604471240594835114730511336473",
+        "distance_formula": "sqrt(Gamma / (2 * mu_F))",
+        "encoder_or_neural_jacobian_error_included": false,
+        "gamma_upper_integer": "10081431436302408111968919274035937141653",
+        "mixed_hessian_upper_integer": "56501434708103651598535190991227880415035590917845",
+        "mu_F_positive_lower_integer": "130877389561583976056021262988433750267182619",
+        "saved_z_error_formula": "L * sqrt(Gamma / (2 * mu_F)) + numerical_error_z",
+        "saved_z_numerical_error_upper_integer": "287462870564873969547541982683328",
+        "saved_z_optimized_envelope_error_upper_integer": "350649534161866035865198321894843716841981948410",
+        "scope": "declared fixed law/fee/clock/targets and complete two-date feasible control set",
+        "threshold": {
+          "binary64_hex": "0x1.5798ee2308c3ap-27",
+          "denominator": "302231454903657293676544",
+          "numerator": "3022314549036573"
+        },
+        "zero_service_exact_optimum": false
+      }
+    },
+    {
+      "name": "M1_four_targets_binding",
+      "passed": true,
+      "certificate": {
+        "all_integer_bounds_have_denominator_power_of_two": 160,
+        "alpha_saved_floating_comparison": false,
+        "certified_gap_meets_original_observed_threshold": true,
+        "control_distance_upper_integer": "3993846502527504602936829667176836152945969514",
+        "distance_formula": "sqrt(Gamma / (2 * mu_F))",
+        "encoder_or_neural_jacobian_error_included": false,
+        "gamma_upper_integer": "1964447311742941515893456543894872843471",
+        "mixed_hessian_upper_integer": "53685857340411593290144660807124203712465422366507",
+        "mu_F_positive_lower_integer": "131530437033824611361219326278109215441706478",
+        "saved_z_error_formula": "L * sqrt(Gamma / (2 * mu_F)) + numerical_error_z",
+        "saved_z_numerical_error_upper_integer": "538697360760983244014987840809799",
+        "saved_z_optimized_envelope_error_upper_integer": "146707378286465983391737590598436536014221676489",
+        "scope": "declared fixed law/fee/clock/targets and complete two-date feasible control set",
+        "threshold": {
+          "binary64_hex": "0x1.5798ee2308c3ap-27",
+          "denominator": "302231454903657293676544",
+          "numerator": "3022314549036573"
+        },
+        "zero_service_exact_optimum": false
+      }
+    },
+    {
+      "name": "M2_overshoot_stop",
+      "passed": true,
+      "certificate": {
+        "all_integer_bounds_have_denominator_power_of_two": 160,
+        "alpha_saved_floating_comparison": false,
+        "certified_gap_meets_original_observed_threshold": true,
+        "control_distance_upper_integer": "0",
+        "distance_formula": "sqrt(Gamma / (2 * mu_F))",
+        "encoder_or_neural_jacobian_error_included": false,
+        "gamma_upper_integer": "0",
+        "mixed_hessian_upper_integer": "60378160848780121190398396224118672811821001854835",
+        "mu_F_positive_lower_integer": "129880122461329836990889701578876625886338456",
+        "saved_z_error_formula": "L * sqrt(Gamma / (2 * mu_F)) + numerical_error_z",
+        "saved_z_numerical_error_upper_integer": "62290039452230552020595394232180",
+        "saved_z_optimized_envelope_error_upper_integer": "62290039452230552020595394232180",
+        "scope": "declared fixed law/fee/clock/targets and complete two-date feasible control set",
+        "threshold": {
+          "binary64_hex": "0x1.5798ee2308c3ap-27",
+          "denominator": "302231454903657293676544",
+          "numerator": "3022314549036573"
+        },
+        "zero_service_exact_optimum": true
+      }
+    },
+    {
+      "name": "M3_distinct_D_L",
+      "passed": true,
+      "certificate": {
+        "all_integer_bounds_have_denominator_power_of_two": 160,
+        "alpha_saved_floating_comparison": false,
+        "certified_gap_meets_original_observed_threshold": true,
+        "control_distance_upper_integer": "16059434337762019736832798007614254195993711003",
+        "distance_formula": "sqrt(Gamma / (2 * mu_F))",
+        "encoder_or_neural_jacobian_error_included": false,
+        "gamma_upper_integer": "10436446965398097444864573621508013075177",
+        "mixed_hessian_upper_integer": "98803504267786791685608391175522233454987993822182",
+        "mu_F_positive_lower_integer": "43217615292586855522500548070184130419857408",
+        "saved_z_error_formula": "L * sqrt(Gamma / (2 * mu_F)) + numerical_error_z",
+        "saved_z_numerical_error_upper_integer": "918456665151954667730327117500943",
+        "saved_z_optimized_envelope_error_upper_integer": "1085683620599363673333245081922829948481580417653",
+        "scope": "declared fixed law/fee/clock/targets and complete two-date feasible control set",
+        "threshold": {
+          "binary64_hex": "0x1.5798ee2308c3ap-27",
+          "denominator": "302231454903657293676544",
+          "numerator": "3022314549036573"
+        },
+        "zero_service_exact_optimum": false
+      }
+    }
+  ],
+  "archive": {
+    "bytes": 813751,
+    "metadata_decimal": {
+      "ctime_ns": "1798553897841127773",
+      "dev": "66306",
+      "gid": "1000",
+      "ino": "27064780",
+      "mode": "33152",
+      "mtime_ns": "1798553897841127773",
+      "nlink": "1",
+      "size": "813751",
+      "uid": "1000"
+    },
+    "path": "/home/qian-qi/ndu-saved-control-real-enclosure-282018-v1/artifacts/REAL_ENCLOSURE_COMPLETE.tar.gz",
+    "sha256": "a8801072d9c141405dbdae6c3c3944da2870103c0ec74840ffe60316bd9b8d83"
+  },
+  "archive_roundtrip": {
+    "crc32": "0be05729",
+    "decoded_bytes": 4003840,
+    "member_count": 18,
+    "single_gzip_member": true,
+    "whole_member_roundtrip": true
+  },
+  "archive_root_download_complete": false,
+  "scope": "Four original saved binary64 controls interpreted exactly as dyadics; fixed real-valued objective, joint law, fees, clock and targets. Bounds cover control gap, distance, and z-envelope error, excluding encoder Jacobian and population/generalization error.",
+  "new_control_solves": 0,
+  "new_training_updates": 0
+}
