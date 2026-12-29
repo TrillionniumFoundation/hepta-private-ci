@@ -28,14 +28,26 @@ fn scope_of(i: usize) -> CellScopeV1 {
 }
 
 fn table(sparse_only: bool) -> Table {
+    table_for(sparse_only, "run1", None)
+}
+
+fn table_for(
+    sparse_only: bool,
+    run: &str,
+    memory: Option<&CellDefinitionV1<TemporalTraceConfigV1>>,
+) -> Table {
     SLOTS
         .iter()
         .copied()
         .enumerate()
         .map(|(i, (family, role))| {
-            let scope = scope_of(i);
+            let mut scope = scope_of(i);
+            scope.run_id = id(run);
             let (base, original) = if temporal(i) && !sparse_only {
-                let mut trace = temporal_definition();
+                let mut trace = match (i, memory) {
+                    (1, Some(definition)) => definition.clone(),
+                    _ => temporal_definition(),
+                };
                 trace.cell_id = scope.cell_id.clone();
                 trace.runtime.encoder_digest = d("trace-input");
                 let digest = checked(trace.semantic_digest());
@@ -288,3 +300,6 @@ fn mixed_rejects_wrong_checkpoint_kind_and_cannot_change_table_on_reopen() {
     }
     assert_eq!((control.sparse.executions, control.trace.calls), (1, 1));
 }
+
+#[path = "cell_mixed_successor_tests.rs"]
+mod successor;
