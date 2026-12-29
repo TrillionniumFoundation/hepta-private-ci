@@ -504,12 +504,61 @@
         "codex-rs/hepta-agentd/src/cognitive_rank_batch_values_tests.rs"
       ],
       "sourceSemantics": "The value-only batch API returns the immutable signed Q32 values of the same admitted cells in input order, with the existing 512-action transport limit and first input-ordinal error. The default path projects the original single-cell prediction. The opt-in hia-native path uses the same fully checked key-index and result decoder, then copies each admitted cell mean_target without allocating the complete prediction metadata. The real cognitive rank batch caller uses this API over consecutive 512-action windows and preserves all input ordinals and deferred encoding-error precedence. Payload and artifact pin admission, buffer bounds, immutable input validation, cell identity checks and all existing grid limits remain unchanged. The complete predict and predict_batch APIs remain available. CURRENT, metrics, ranking order, caches, persistent state and learning writers remain with their existing owners. Actual complete product execution, performance acceptance and activation remain separate."
+    },
+    {
+      "operation": "fit_predict_joint_transition_model_v1",
+      "designOperation": "fit_predict_joint_transition_model_v1",
+      "nativeSymbol": "pub fn fit_joint_transition_model(",
+      "sourcePath": "codex-rs/hepta-bellman-operator/src/joint_world_model.rs",
+      "sourcePathExists": true,
+      "mappingClass": "owner_native",
+      "state": "source_implemented_rust_not_hia_migrated_not_product_qualified",
+      "authority": "none",
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-bellman-operator/src/joint_world_model.rs",
+          "symbol": "pub fn fit_joint_transition_model_controlled_v1("
+        },
+        {
+          "path": "codex-rs/hepta-bellman-operator/src/joint_world_model.rs",
+          "symbol": "pub fn predict_joint_transition("
+        }
+      ],
+      "tests": [
+        "codex-rs/hepta-bellman-operator/src/joint_world_model_tests.rs"
+      ],
+      "sourceSemantics": "The immutable empirical model preserves each joint next-state and exact signed-Q32 outcome pair, original sample/evidence membership, canonical sample ordering and count law. Fit retains the original 16384-sample and 1024-atom-per-pair bounds; duplicate evidence, unsupported pairs and excess support are rejected rather than coarsened. Largest-remainder Q32 probabilities retain deterministic ties. Controlled fitting uses the same host cancellation/deadline checkpoints. Predictions are detached, synthetic inspection values with DENY_ALL; source digests are not owner authentication. This joint model and its fitting/projection calculations remain Rust."
+    },
+    {
+      "operation": "evaluate_joint_entropic_v1",
+      "designOperation": "evaluate_joint_entropic_v1",
+      "nativeSymbol": "pub fn evaluate_joint_entropic(",
+      "sourcePath": "codex-rs/hepta-bellman-operator/src/joint_entropic.rs",
+      "sourcePathExists": true,
+      "mappingClass": "owner_native",
+      "state": "source_implemented_rust_not_hia_migrated_not_product_qualified",
+      "authority": "none",
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-bellman-operator/src/joint_entropic.rs",
+          "symbol": "pub fn evaluate_joint_entropic_controlled_v1("
+        },
+        {
+          "path": "codex-rs/hepta-bellman-operator/src/joint_world_model.rs",
+          "symbol": "pub fn predict_joint_transition("
+        }
+      ],
+      "tests": [
+        "codex-rs/hepta-bellman-operator/src/joint_entropic_tests.rs"
+      ],
+      "sourceSemantics": "The frozen target binds its ID, reward contract, strictly positive finite eta and canonical finite continuation map. Evaluation reads only the immutable fitted joint model, uses exact count/sample_count mass and node net reward once, requires every supported successor continuation, rejects nonfinite arithmetic and lost positive mass, and retains the original compensated summation and three work units per atom. It returns point estimates and tilted weights with no numerical or population error bound and DENY_ALL authority. The controlled entry retains the original host work/deadline/cancellation checks. The fixed-eta f64 algorithm, target construction and output encoding remain Rust, not an HIA or independently accepted policy."
     }
   ],
   "repositoryControlledGaps": [
     "Compose the default dataset freeze -> verified training -> independent evaluation -> selection -> new-process load shadow loop.",
     "Obtain successful exact-head and deterministic synthetic-merge qualification receipts for this candidate.",
-    "Execute the verified training and independent evidence regressions on the unified candidate."
+    "Execute the verified training and independent evidence regressions on the unified candidate.",
+    "Migrate the immutable empirical joint model and fixed-eta entropic calculation with their full original support, numerical rejection and controlled-work semantics. Final integrated-source tests and independent product evidence are still required; source-level research composition is not the default learning loop."
   ],
   "externalEvidenceGates": [
     "independent scientific and semantic review",

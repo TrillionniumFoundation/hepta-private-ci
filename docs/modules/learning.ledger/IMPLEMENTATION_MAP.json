@@ -572,12 +572,46 @@
           "symbol": "f0"
         }
       ]
+    },
+    {
+      "operation": "reconcile_exact_historical_append_receipts_v1",
+      "designOperation": "reconcile_exact_historical_append_receipts_v1",
+      "nativeSymbol": "pub fn historical_credit_receipt(",
+      "sourcePath": "codex-rs/hepta-learning-ledger/src/historical_append.rs",
+      "sourcePathExists": true,
+      "mappingClass": "owner_native",
+      "state": "source_implemented_rust_not_hia_migrated_not_product_qualified",
+      "authority": "none",
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-learning-ledger/src/historical_append.rs",
+          "symbol": "pub fn historical_decision_receipt("
+        },
+        {
+          "path": "codex-rs/hepta-learning-ledger/src/historical_append.rs",
+          "symbol": "pub fn historical_outcome_receipt("
+        },
+        {
+          "path": "codex-rs/hepta-learning-ledger/src/credit_canonical.rs",
+          "symbol": "pub(crate) fn historical_credit_digest("
+        },
+        {
+          "path": "codex-rs/hepta-learning-ledger/src/causal_v2.rs",
+          "symbol": "pub fn finalize_credit_batch("
+        }
+      ],
+      "tests": [
+        "codex-rs/hepta-learning-ledger/src/historical_append_tests.rs",
+        "codex-rs/hepta-learning-ledger/src/historical_credit_tests.rs"
+      ],
+      "sourceSemantics": "The three read-only historical Decision, Outcome and Credit APIs read the current owner ledger and independent witness, require the original predecessor, complete canonical event and original signed-evidence commitment, and accept only the existing IdempotentReplay record. Witness-acknowledged and committed-but-unacknowledged history remain distinct. Historical credit canonicalization bounds the borrowed allocation list before cloning and uses the same canonical body as live finalize; live finalize still validates allocator authority and time first. Expiry or revocation does not erase an exact historical fact and does not authorize a new append, retry, re-signing or witness advance. These Rust query/canonicalization paths remain an HIA migration and final-source execution obligation."
     }
   ],
   "repositoryControlledGaps": [
     "Bind the durable run-start owner to the authenticated canonical objective/product producer and current-trust Agentd consumer; raw retained records are not self-authenticating current evidence.",
     "Keep restart recovery non-redispatchable after possible external dispatch and reconcile terminal observations through the existing execution owner.",
-    "Run exact-head and deterministic synthetic-merge tests before changing the claim boundary."
+    "Run exact-head and deterministic synthetic-merge tests before changing the claim boundary.",
+    "Migrate and qualify the exact historical Decision/Outcome/Credit query and canonical credit body without turning historical witness/evidence reconciliation into current write authority. Preserve live allocator validation and all original history/witness regressions."
   ],
   "externalEvidenceGates": [
     "exclusive physical writer and directory ownership on the selected live host",

@@ -528,6 +528,109 @@
         "hia/tests/test_memory_cell_q12_abi.py"
       ],
       "sourceSemantics": "The hia-native implementation of the existing MemoryCellArtifactV1::predict_q12 performs the complete two-layer int16/Q12 forward calculation. It preserves signed negative-half rounding, hard-tanh, exact i64 logits and little-bit-order readout across the original 512-input, 1024-hidden and 32-output-bit bounds. The typed host borrows the first-layer weight bytes, validates all input and returned fields, preserves read-only input prefixes and accounts for the native workspace and reply. A native failure returns NativeBoundary with no Rust algorithm fallback. Artifact/header/digest/manifest validation, Q24 input adaptation, the Neuron journal, independent witness and authoritative writer remain with their existing owners."
+    },
+    {
+      "operation": "sealed_cell_kernel_frontier_v1",
+      "designOperation": "sealed_cell_kernel_frontier_v1",
+      "nativeSymbol": "pub trait CellKernelV1",
+      "sourcePath": "codex-rs/hepta-neuron/src/cell_kernel.rs",
+      "sourcePathExists": true,
+      "mappingClass": "owner_native",
+      "state": "source_composed_generic_rust_boundary_preserving_partial_hia_opt_in",
+      "authority": "none",
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-neuron/src/runtime_types.rs",
+          "symbol": "fn validate_kernel_binding("
+        },
+        {
+          "path": "codex-rs/hepta-neuron/src/runtime_types.rs",
+          "symbol": "fn calibrate_kernel_signal("
+        },
+        {
+          "path": "codex-rs/hepta-neuron/src/runtime_calibration_native.rs",
+          "symbol": "fn calibrate("
+        }
+      ],
+      "tests": [
+        "codex-rs/hepta-neuron/src/cell_kernel_compat_tests.rs",
+        "codex-rs/hepta-neuron/src/cell_journal_tests.rs"
+      ],
+      "sourceSemantics": "The sealed generic Cell kernel and checkpoint interfaces preserve typed checkpoint lineage, sequence and bounded encoding, while the sparse implementation delegates to the original sparse frontier and sparse_tick. Original sparse journal bytes remain unchanged. The merged runtime validate_kernel_binding keeps the same ordered digest, generation, head, normalization and runtime-config checks; generic calibration and the sparse wrapper coexist, retaining the existing opt-in HIA numeric adapter and reply admission. This interface does not make every concrete kernel HIA-native or activate the daemon owner."
+    },
+    {
+      "operation": "mixed_cell_kernel_and_checkpoint_v1",
+      "designOperation": "mixed_cell_kernel_and_checkpoint_v1",
+      "nativeSymbol": "pub enum CellMixedKernelV1",
+      "sourcePath": "codex-rs/hepta-neuron/src/cell_mixed.rs",
+      "sourcePathExists": true,
+      "mappingClass": "owner_native",
+      "state": "source_implemented_rust_not_hia_migrated_not_product_qualified",
+      "authority": "none",
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-neuron/src/cell_kernel.rs",
+          "symbol": "pub trait CellKernelV1"
+        },
+        {
+          "path": "codex-rs/hepta-neuron/src/temporal_trace.rs",
+          "symbol": "pub struct TemporalTraceConfigV1"
+        }
+      ],
+      "tests": [
+        "codex-rs/hepta-neuron/src/cell_mixed_journal_tests.rs"
+      ],
+      "sourceSemantics": "The mixed kernel holds the original sparse and temporal configurations and concrete checkpoint types without adding a discriminant to either canonical checkpoint encoding. into_mixed preserves the full definition, runtime, candidates and bounds; mismatched checkpoint variants reject rather than convert or dispatch. Validation/frontier/step route to the selected concrete implementation and preserve its original semantics. The mixed dispatch and temporal implementation remain Rust; sparse HIA support does not establish complete mixed-owner migration."
+    },
+    {
+      "operation": "temporal_trace_cell_kernel_v1",
+      "designOperation": "temporal_trace_cell_kernel_v1",
+      "nativeSymbol": "pub struct TemporalTraceConfigV1",
+      "sourcePath": "codex-rs/hepta-neuron/src/temporal_trace.rs",
+      "sourcePathExists": true,
+      "mappingClass": "owner_native",
+      "state": "source_implemented_rust_not_hia_migrated_not_product_qualified",
+      "authority": "none",
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-neuron/src/cell_kernel.rs",
+          "symbol": "pub trait CellKernelV1"
+        },
+        {
+          "path": "codex-rs/hepta-neuron/src/runtime_types.rs",
+          "symbol": "fn validate_kernel_binding("
+        }
+      ],
+      "tests": [
+        "codex-rs/hepta-neuron/src/temporal_trace_tests.rs",
+        "codex-rs/hepta-neuron/src/cell_temporal_journal_tests.rs"
+      ],
+      "sourceSemantics": "The temporal Cell kernel binds configuration and complete checkpoint lineage, retains original width/time-constant bounds, strictly increasing clocks, sequence continuity, Q24 ranges and canonical digest rechecks. Its i128 implicit-Euler update preserves full u64 time intervals and division toward zero, followed by original prediction-error and active-fraction calculations. The original temporal and durable replay tests remain registered, including sparse/temporal mismatch rejection and pending recovery. The transition, lineage encoding and reductions are implemented in Rust; reference comparisons in tests are not a production HIA routing claim."
+    },
+    {
+      "operation": "role_bound_cell_kernel_and_evidence_v1",
+      "designOperation": "role_bound_cell_kernel_and_evidence_v1",
+      "nativeSymbol": "pub struct CellRoleKernelV1",
+      "sourcePath": "codex-rs/hepta-neuron/src/cell_role.rs",
+      "sourcePathExists": true,
+      "mappingClass": "owner_native",
+      "state": "source_implemented_rust_not_hia_migrated_not_product_qualified",
+      "authority": "none",
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-neuron/src/cell_role.rs",
+          "symbol": "pub fn role_evidence_digest("
+        },
+        {
+          "path": "codex-rs/hepta-neuron/src/cell_role.rs",
+          "symbol": "pub fn check_role_metrics("
+        }
+      ],
+      "tests": [
+        "codex-rs/hepta-neuron/src/cell_role_journal_tests.rs",
+        "codex-rs/hepta-neuron/src/cell_role_population_tests.rs"
+      ],
+      "sourceSemantics": "Role binding retains the seven family distinctions, original role/profile identity and scope checks, and the exact underlying kernel definition and checkpoint type. The role wrapper checks scope before delegating frontier/step. role_evidence_digest requires the actual committed owner receipt for the complete canonical request; check_role_metrics also binds cell, generation, proposer, evaluator and evidence. A proposal or caller declaration alone is insufficient. Durable replay, deferred dispatch, model/authority and independent measurement remain with their existing owners. These role and evidence paths remain Rust and are not product activation or independent acceptance."
     }
   ],
   "repositoryControlledGaps": [
@@ -538,7 +641,8 @@
     "Qualify the final combined Agentd feature build and actual collect_neural_signal consumers at the exact candidate and ordered-parent merge; isolated sparse-kernel and complete neuron-crate receipts do not imply daemon activation.",
     "Keep the standalone native Q24 affine reference CLI separate from the witnessed Cell owner: its operator-declared context, local cohort journal and repeatable pure evaluation do not provide authenticated runtime selection, independent witness, model/effect authority or production activation.",
     "Stack/rebase the compiled AgentdNeuronOwner onto the daemon-owned runtime.agentd run lifecycle and bind a concrete current inference.control feature port plus selected-artifact/witness lifecycle; a compiled owner boundary is not daemon activation.",
-    "Qualify the complete Memory Cell typed inference port through the actual Agentd Memory retrieval/ranking consumer at the final combined source and merge candidate; raw ABI and both complete Neuron feature profiles do not establish this product-host result."
+    "Qualify the complete Memory Cell typed inference port through the actual Agentd Memory retrieval/ranking consumer at the final combined source and merge candidate; raw ABI and both complete Neuron feature profiles do not establish this product-host result.",
+    "Migrate and qualify the new sealed generic, mixed, temporal and role-bound Cell paths on the integrated source. Preserve original sparse/HIA routing, byte-compatible journals, clock and checkpoint rules, role evidence and all incoming mixed/temporal/role tests; generic Rust dispatch and reference-only HIA comparisons are not a complete HIA owner."
   ],
   "externalEvidenceGates": [
     "target-host product execution with authenticated selected model/runtime/device evidence",

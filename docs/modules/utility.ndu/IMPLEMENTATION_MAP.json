@@ -915,6 +915,41 @@
       "sourcePathExists": true,
       "sourceBlob": "3111b64a669a64527d115c08def12b9d25f0d6b1",
       "sourceSemantics": "Under hia-native the sole public multiplication route uses fixed_native::multiply and types_fixed opcode 6 (48-byte request, 24-byte reply). The original Rust default path is unchanged. Only a canonical overflow reply maps to Arithmetic (E010); FFI or malformed replies map to NativeBoundary (E011), an explicit diagnostic change from the historical 32-byte adapter. The old two helper tests are test-only historical contracts. The unchanged legacy raw gate retains 17,697 actual compiled-original cases and 36,338 native calls. An explicitly dependent convergence stage reads that exact Rust answer stream and executes both legacy 32-byte symbols again (35,394 semantic calls) and both current opcode-6 symbols (36,490 semantic/ABI calls). New integrated execution remains pending; no state owner is moved. The public fixed-point primitive retains its existing value API and full signed 64-by-64 product, Q32 nearest-ties-even rounding, carry and signed overflow semantics. Its hia-native implementation still calls the types_fixed kernel, while the default implementation and preference differential oracle use the original i128 reference. The hia-native preference solver now executes the complete damping and convergence loop inside ndu_preference, including its internal nearest-ties-even arithmetic. The existing shared fixed operations retain their original toward-zero and validation behavior."
+    },
+    {
+      "operation": "mp1_research_session_v1",
+      "designOperation": "mp1_research_session_v1",
+      "nativeSymbol": "pub struct SessionV1",
+      "sourcePath": "codex-rs/hepta-ndu/src/modality_portfolio.rs",
+      "sourcePathExists": true,
+      "mappingClass": "owner_native",
+      "state": "source_implemented_rust_research_owner_not_hia_migrated",
+      "authority": "none",
+      "delegatedCallees": [],
+      "tests": [
+        "codex-rs/hepta-ndu/src/modality_portfolio_tests.rs"
+      ],
+      "sourceSemantics": "The separate MP1 research owner admits the exact registered physical cost profile, keeps its policy and profile immutable, and derives eligibility from remaining MACs, depth and policy. choose requires all five finite, correctly priced, unique actions, rejects nonzero ineligible placeholders, preserves the fixed tie order, charges once and enters a pending state. Refinement acknowledgements may change only the selected modality; complete four-output emission seals the session. Snapshot/profile digests preserve declarations but do not authenticate them. This Rust owner does not execute kernels or grant dispatch authority; its state transitions, utility comparison and accounting have not been migrated to HIA."
+    },
+    {
+      "operation": "run_mp1_research_protocol",
+      "designOperation": "run_mp1_research_protocol",
+      "nativeSymbol": "pub fn run(",
+      "sourcePath": "codex-rs/hepta-ndu/src/modality_portfolio_protocol.rs",
+      "sourcePathExists": true,
+      "mappingClass": "owner_native",
+      "state": "source_implemented_rust_not_hia_migrated_not_product_qualified",
+      "authority": "none",
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-ndu/src/modality_portfolio.rs",
+          "symbol": "pub struct SessionV1"
+        }
+      ],
+      "tests": [
+        "codex-rs/hepta-ndu/src/modality_portfolio_protocol_tests.rs"
+      ],
+      "sourceSemantics": "The research TSV transport enforces the original 4096-byte request limit, exact command arity and modality names, flushes every OK/ERR response, requires a completed sealed session before a strictly larger session ID can initialize, and rejects EOF with unfinished work. INIT, CHOOSE, REFINED and EMITTED delegate to the same MP1 owner; the bridge never performs refinement or decoding. Parsing, transport and session ownership remain Rust and are not qualified as default production dispatch."
     }
   ],
   "canonicalReadinessProtocols": [
@@ -986,7 +1021,8 @@
     "Compose NduAuthenticatedOwnerV1 in a named authenticated product bootstrap with a selected NduProjectionStoreV1 and host-managed current fence/revocation feed before changing authenticated production product execution or writer activation claims.",
     "Execute the learning.eval signed convergence and well-posedness paths with real independently controlled producer/evaluator trust and retained evidence; source tests do not establish real independent acceptance.",
     "Select a production stochastic coefficient artifact and exercise the intelligence stochastic admission path against real current artifact and withdrawal frontiers; source composition is not artifact selection or activation.",
-    "Retain passing named-host source-head and synthetic-merge receipts for durability/reopen/capacity/p50/p95/p99/CPU/RSS/filesystem; a GitHub-hosted runner is only the selected target host if separately designated."
+    "Retain passing named-host source-head and synthetic-merge receipts for durability/reopen/capacity/p50/p95/p99/CPU/RSS/filesystem; a GitHub-hosted runner is only the selected target host if separately designated.",
+    "Migrate the separately versioned MP1 research owner and bounded TSV bridge with its complete original cost profile, policy, five-action order, pending acknowledgements and session limits; do not infer HIA or production authority from the research API."
   ],
   "externalEvidenceGates": [
     "independent semantic/security review",
