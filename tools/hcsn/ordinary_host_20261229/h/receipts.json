@@ -1,0 +1,74 @@
+{
+  "actual_service_run": false,
+  "apply": {
+    "extra": {
+      ".cargo/config.toml": "8364f355b9f7065cfa78a617029eeac9523e5fc5a462b91e898613645b3a892a",
+      "apps/hepta-ui-shared/chat_transport.rs": "c878e1ec581247f92c5c5db2c6ff1f4bb537b83153ed1b2dda52ca249bc282d5",
+      "docs/modules/MODULES.json": "be10ee569a0a12c94631e0d5f25e5ee627b337369e8bccf5b75f236c98d444a5"
+    },
+    "patch": "a4c8500f368444e52ea14953419eef79c161510a9ee3a1ee3ca9d33deeb3e95d",
+    "previous": "2acbf83bfe1fa85411c4beec2d569c2e0bc06804",
+    "qualified": false,
+    "root_references": [
+      [
+        "codex-rs/hepta-fleet/src/module_catalog.rs",
+        "docs/modules/MODULES.json"
+      ],
+      [
+        "codex-rs/hepta-matrixd/src/chat.rs",
+        "apps/hepta-ui-shared/chat_transport.rs"
+      ]
+    ],
+    "source": "cdff6fc2262477eca6af8cb80e68d20421657ded"
+  },
+  "check": {
+    "errors": [],
+    "exit": 0,
+    "lines": 87,
+    "local_log_sha256": "4de3b1f4b0fe2a08bd96ae8386101976d0b44c9bfaa8a23609c5f17f2f2fbd82",
+    "qualified": false,
+    "source": "cdff6fc2262477eca6af8cb80e68d20421657ded"
+  },
+  "int02_closed": false,
+  "suite": {
+    "actual_exit": 0,
+    "errors": [],
+    "exact_match": true,
+    "exit": 0,
+    "expected_count": 20,
+    "lines": 126,
+    "local_log_sha256": "aae06275503c43775d8b003c4d72f89a08e47b41797173f19afc212513cbfabb",
+    "passed": [
+      "ordinary_run::int02_ordinary_091_queue::accepted_is_not_durable_or_an_observation",
+      "ordinary_run::int02_ordinary_091_queue::no_turn_enters_a_closed_mailbox_after_precommit_reservation",
+      "ordinary_run::int02_ordinary_091_queue::original_permit_send_does_not_report_missing_receiver",
+      "ordinary_run::int02_ordinary_091_queue::reserved_or_queued_turn_owns_capacity_until_open_or_drop",
+      "ordinary_run::int02_ordinary_091_selection::byte_ceiling_is_inclusive",
+      "ordinary_run::int02_ordinary_091_selection::cancellation_closes_only_this_worker",
+      "ordinary_run::int02_ordinary_091_selection::different_labels_and_reversed_order_use_the_bound_prompt",
+      "ordinary_run::int02_ordinary_091_selection::each_admission_dimension_must_match",
+      "ordinary_run::int02_ordinary_091_selection::equal_labels_never_replace_missing_support",
+      "ordinary_run::int02_ordinary_091_selection::failures_before_dispatch",
+      "ordinary_run::int02_ordinary_091_selection::interleaved_work_preserves_snapshot_isolation",
+      "ordinary_run::int02_ordinary_091_selection::real_optimizer_and_compiler_return_exact_selected_utf8",
+      "ordinary_run::int02_ordinary_091_selection::reject_non_unique_missing_and_conflicting_support",
+      "ordinary_run::int02_ordinary_091_selection::rejection_sends_no_text",
+      "ordinary_run::int02_ordinary_091_selection::request_membership_does_not_prove_selection",
+      "prompt_runtime::registry_read::int02_ordinary_091_registration::cross_snapshot_or_different_content_fails",
+      "prompt_runtime::registry_read::int02_ordinary_091_registration::owner_digest_and_realization_must_both_match",
+      "prompt_runtime::registry_read::int02_ordinary_091_registration::role_is_enforced_even_for_internally_consistent_deliveries",
+      "prompt_runtime::registry_read::int02_ordinary_091_registration::same_support_and_delivery_different_v1_budget_effect",
+      "prompt_runtime::registry_read::int02_ordinary_091_registration::token_price_scope_preserves_exact_binding_cost"
+    ],
+    "qualified": false,
+    "source": "cdff6fc2262477eca6af8cb80e68d20421657ded"
+  },
+  "tests": {
+    "errors": [],
+    "exit": 0,
+    "lines": 107,
+    "local_log_sha256": "af7484ce1151009b84fbcad0cd5d0fb444e92eb53fce83754b11d29f9394b26f",
+    "qualified": false,
+    "source": "cdff6fc2262477eca6af8cb80e68d20421657ded"
+  }
+}

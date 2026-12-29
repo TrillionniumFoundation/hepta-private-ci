@@ -1,0 +1,60 @@
+{
+  "abstract_cases": 6144,
+  "analysis": "necessary conditions and source projections only",
+  "boolean_axes": [
+    "driver_terminal",
+    "driver_observed_ready",
+    "matching_native_record",
+    "agentd_terminal",
+    "same_generation",
+    "newer_revision",
+    "same_context",
+    "same_envelope",
+    "journal_released"
+  ],
+  "correctness_or_current_use_derived": false,
+  "observers_contacted": 0,
+  "pass_necessary_conditions": [
+    [
+      "Completed",
+      "Succeeded"
+    ],
+    [
+      "Failed",
+      "Failed"
+    ],
+    [
+      "Interrupted",
+      "Cancelled"
+    ]
+  ],
+  "physical_executions": 0,
+  "projection_classes": {
+    "capture_and_recovery_variant": 2,
+    "capture_only": 1,
+    "retaining_three_original_branches": 3
+  },
+  "reply_projection": [
+    [
+      "Append",
+      "KnownCommit",
+      "LedgerAcknowledged"
+    ],
+    [
+      "AdmissionChanged after append",
+      "KnownCommit",
+      "LedgerAcknowledged"
+    ],
+    [
+      "IndeterminateAfterLedgerCommit",
+      "KnownCommit",
+      "LedgerCommittedUnacknowledged"
+    ]
+  ],
+  "signatures_created": 0,
+  "terminality_wire": [
+    "Pending",
+    "Censored",
+    "Terminal"
+  ]
+}
