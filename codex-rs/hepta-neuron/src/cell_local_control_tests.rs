@@ -24,11 +24,8 @@ struct Delayed<'a> {
     calls: usize,
 }
 
-impl NeuronInferenceControlPort for Delayed<'_> {
-    fn execute_feature(
-        &mut self,
-        request: &NeuronFeatureRequestV1,
-    ) -> Result<NeuronFeatureReceiptV1, NeuronModelError> {
+impl Delayed<'_> {
+    fn admit(&mut self, request: &NeuronFeatureRequestV1) -> NeuronModelRuntimeTupleV1 {
         self.calls += 1;
         assert_eq!(self.calls, 1);
         let owner = &mut self.owner;
@@ -80,6 +77,16 @@ impl NeuronInferenceControlPort for Delayed<'_> {
             device_digest: r.device_digest,
         };
         checked(owner.begin_neuron_feature(3, request.clone(), runtime.clone()));
+        runtime
+    }
+}
+
+impl NeuronInferenceControlPort for Delayed<'_> {
+    fn execute_feature(
+        &mut self,
+        request: &NeuronFeatureRequestV1,
+    ) -> Result<NeuronFeatureReceiptV1, NeuronModelError> {
+        let runtime = self.admit(request);
         if self.run_backend {
             let mut backend = RecordedModel::default();
             let output = checked(backend.execute_feature(request));
@@ -330,3 +337,6 @@ fn selected_control_readback_commits_once_then_closes() {
         ],
     );
 }
+
+#[path = "cell_local_worker_tests.rs"]
+mod worker;

@@ -1022,3 +1022,7 @@ pub use frozen_stem_v4::canonical_stem_source_digest_v4;
 #[cfg(test)]
 #[path = "model_worker_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "model_worker_cell_tests.rs"]
+mod local_cell;
