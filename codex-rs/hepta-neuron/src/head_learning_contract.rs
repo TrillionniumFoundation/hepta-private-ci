@@ -169,6 +169,20 @@ impl HeadStatisticsV1 {
         self.samples.len()
     }
 
+    /// Pin the exact sample identities and moments, independently of shard order.
+    pub fn digest(&self) -> Result<Digest32, HeadLearningErrorV1> {
+        let mut bytes = b"hepta.head-statistics.q48.unit-weight.v1\0".to_vec();
+        bytes.extend_from_slice(self.contract.digest()?.as_array());
+        bytes.extend_from_slice(&(self.samples.len() as u64).to_be_bytes());
+        for sample in &self.samples {
+            bytes.extend_from_slice(sample.as_array());
+        }
+        for moment in self.gram_q48.iter().chain(&self.rhs_q48) {
+            bytes.extend_from_slice(&moment.to_be_bytes());
+        }
+        Ok(Digest32::of_bytes(&bytes))
+    }
+
     pub fn gram_q48(&self) -> &[i128] {
         &self.gram_q48
     }
