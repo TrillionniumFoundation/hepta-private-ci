@@ -4,7 +4,7 @@
 
 ## 实际验证
 
-四个 Rust 控制与五个 Python 控制首次实际全部通过，stock retry 为 0；`just fix` 和 `just fmt` 都返回 0，1,674 个被绑定输入在控制前、控制后和首次套件末尾逐字不变。测试源始终记为 `1289aad5ddb62add6c61eb651b9bd3c0193923d8`。没有重跑旧 body 模型、旧 45 项资格或旧训练轨迹。
+四个Rust控制与五个Python控制首次实际全部通过；原有重试策略保留（retries=1），本次实际重试次数为0。`just fix` 和 `just fmt` 都返回 0，1,674 个被绑定输入在控制前、控制后和首次套件末尾逐字不变。测试源始终记为 `1289aad5ddb62add6c61eb651b9bd3c0193923d8`。没有重跑旧 body 模型、旧 45 项资格或旧训练轨迹。
 
 首次整套执行仍是 exit 1：最后普通 Bazel 门禁遇到 sparse 输入及共享展开缓存缺件。后继补入 fixed Git 原始 entry 文件，使用独占 output/download/contents cache 与同 pin distdir，第一次后继因 BCR 网络连接超时返回 37。第二次后继只预置经逐 SHA 验证的 264 registry 与 43 archive/patch 原件，版本、哈希、TLS、正常 rc 与检查均保留；实际最终状态和退出码见 `RESULT.json`。没有把原 just 失败改称首次成功。
 
