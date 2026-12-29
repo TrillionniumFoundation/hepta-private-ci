@@ -2147,6 +2147,40 @@ The stopping-time flow result belongs to this continuous BSDE; it is not a
 semigroup assertion about the old finite-step risk map. Reflected BSDE
 existence and an optimal STOP hitting rule require separate conditions.
 
+#### Frozen-jet output-portfolio solver
+
+[The full-covariance portfolio-control proof](../research/ndu_hjb_portfolio_control_r345/README_ZH.md)
+fixes the physical model, resource set and jet \((V,DV,D^2V)\). For affine
+drift and diffusion and quadratic instantaneous cost, it expands the local
+Hamiltonian exactly as
+\[
+ \mathcal H(u)=\kappa_0-
+ \left[\tfrac12u^\top Ru-\ell^\top u+
+       \beta\left(\sqrt{1+\|a+Gu\|^2}-1\right)\right].
+\]
+The expansion retains every covariance cross term. If \(R\succeq0\), this is
+an exact SOCP; \(\beta=0\) gives a convex QP. Positive curvature on feasible
+directions yields a unique local action. It is a new condition on this
+Hamiltonian, not the earlier two-date curvature constant.
+
+For a feasible candidate, the KKT residual norm \(\epsilon_K\), complete
+complementarity slack \(s_K\), and positive Hessian lower bound \(m_H\) give
+\[
+ \operatorname{gap}\le s_K+\epsilon_K^2/(2m_H).
+\]
+A uniform Hamiltonian approximation error \(\epsilon\) plus local solver
+error \(\delta\) gives action regret at most \(2\epsilon+\delta\). Turning it
+into a finite-horizon policy bound requires a verified global value function,
+admissible controlled dynamics, and uniform reachable-domain errors. STOP
+also contributes the obstacle residual and terminal stopping gap.
+
+The separate `FrozenPortfolioJetV1` interface binds public state, budget,
+physical clock, complete law/noise coordinates, parameter and jet identities,
+matrix layouts and numerical errors. Its matrix assembly, norm, factorization
+and optimizer remain new implementation/qualification work. Existing scalar
+HIA leaf results do not provide that qualification, and real algebraic
+expansion does not prove binary64 operation-order identity.
+
 #### Natural video and current quality boundary
 
 [The original residual-video run](../../experiments/multimodal_output_portfolio/video_copy_residual_v1/ACTUAL_README_ZH.md)
