@@ -1,5 +1,4 @@
 use super::*;
-use crate::tests::FixtureValue as _;
 
 #[cfg(target_os = "linux")]
 #[path = "cell_sequence_bridge_readback_tests.rs"]

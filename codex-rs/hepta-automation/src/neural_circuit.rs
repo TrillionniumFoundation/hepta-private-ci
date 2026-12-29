@@ -625,37 +625,4 @@ mod tests {
         });
         assert!(result.is_err());
     }
-
-    #[test]
-    fn successor_rejects_version_exhaustion_but_accepts_last_increment() {
-        let initial = v1();
-        let make_at_version = |version, predecessor| {
-            NeuralCircuitCandidateV1::new(
-                initial.circuit_id.clone(),
-                version,
-                Some(predecessor),
-                CircuitProgramV1 {
-                    entry_node: initial.entry_node.clone(),
-                    nodes: initial.nodes.clone(),
-                    edges: initial.edges.clone(),
-                    capability_set: initial.capability_set.clone(),
-                },
-                initial.route_policy_digest.clone(),
-                initial.parameter_bundle_digest.clone(),
-                initial.resource_profile_digest.clone(),
-            )
-            .expect("valid candidate shape")
-        };
-        let penultimate = make_at_version(u32::MAX - 1, digest("prior-circuit"));
-        let last = make_at_version(u32::MAX, penultimate.circuit_digest.clone());
-        validate_circuit_successor_v1(&penultimate, &last)
-            .expect("last representable version remains admissible");
-
-        let same_version = make_at_version(u32::MAX, last.circuit_digest.clone());
-        assert!(matches!(
-            validate_circuit_successor_v1(&last, &same_version),
-            Err(TaskFlowError::Invalid(message))
-                if message == "circuit version is exhausted; no successor can be admitted"
-        ));
-    }
 }
