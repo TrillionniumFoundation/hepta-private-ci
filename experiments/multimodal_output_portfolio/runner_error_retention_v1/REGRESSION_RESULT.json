@@ -1,0 +1,169 @@
+{
+  "schema": "hepta.runner-retention.local-regression-actual.v2",
+  "complete": true,
+  "records": [
+    {
+      "test": "retention_fault_tests.RetentionTests.test_cleanup_signal_failure_does_not_skip_wait_or_observation",
+      "status": "PASS"
+    },
+    {
+      "test": "retention_fault_tests.RetentionTests.test_cleanup_unknown_descendants_not_complete",
+      "status": "PASS"
+    },
+    {
+      "test": "retention_fault_tests.RetentionTests.test_cleanup_wait_failure_still_checks_group",
+      "status": "PASS"
+    },
+    {
+      "test": "retention_fault_tests.RetentionTests.test_close_only_fault_is_primary",
+      "status": "PASS"
+    },
+    {
+      "test": "retention_fault_tests.RetentionTests.test_completed_capture_write_fault_does_not_skip_other_stream",
+      "status": "PASS"
+    },
+    {
+      "test": "retention_fault_tests.RetentionTests.test_config_read_close_fault_keeps_first_read_error",
+      "status": "PASS"
+    },
+    {
+      "test": "retention_fault_tests.RetentionTests.test_exception_formatting_fault_cannot_replace_primary",
+      "status": "PASS"
+    },
+    {
+      "test": "retention_fault_tests.RetentionTests.test_expected_proc_missing_does_not_poison_success",
+      "status": "PASS"
+    },
+    {
+      "test": "retention_fault_tests.RetentionTests.test_failed_launch_without_identity_keeps_cleanup_unknown",
+      "status": "PASS"
+    },
+    {
+      "test": "retention_fault_tests.RetentionTests.test_fsync_then_close_fault_keeps_primary",
+      "status": "PASS"
+    },
+    {
+      "test": "retention_fault_tests.RetentionTests.test_nonzero_completed_child_status_is_retained",
+      "status": "PASS"
+    },
+    {
+      "test": "retention_fault_tests.RetentionTests.test_open_fault_does_not_close_an_unowned_fd",
+      "status": "PASS"
+    },
+    {
+      "test": "retention_fault_tests.RetentionTests.test_oversized_write_refused",
+      "status": "PASS"
+    },
+    {
+      "test": "retention_fault_tests.RetentionTests.test_pipeline_primary_survives_report_and_stderr_faults",
+      "status": "PASS"
+    },
+    {
+      "test": "retention_fault_tests.RetentionTests.test_pipeline_short_writes",
+      "status": "PASS"
+    },
+    {
+      "test": "retention_fault_tests.RetentionTests.test_read_then_close_fault_keeps_primary",
+      "status": "PASS"
+    },
+    {
+      "test": "retention_fault_tests.RetentionTests.test_real_small_child_timeout_keeps_both_prefixes",
+      "status": "PASS"
+    },
+    {
+      "test": "retention_fault_tests.RetentionTests.test_second_log_open_failure_closes_first_without_launch",
+      "status": "PASS"
+    },
+    {
+      "test": "retention_fault_tests.RetentionTests.test_stage_admission_failure_has_typed_null_exit_and_original_error",
+      "status": "PASS"
+    },
+    {
+      "test": "retention_fault_tests.RetentionTests.test_stage_short_writes",
+      "status": "PASS"
+    },
+    {
+      "test": "retention_fault_tests.RetentionTests.test_successful_owned_cleanup",
+      "status": "PASS"
+    },
+    {
+      "test": "retention_fault_tests.RetentionTests.test_timeout_both_stream_writes_fail_original_survives",
+      "status": "PASS"
+    },
+    {
+      "test": "retention_fault_tests.RetentionTests.test_timeout_none_is_not_empty_observed_stream",
+      "status": "PASS"
+    },
+    {
+      "test": "retention_fault_tests.RetentionTests.test_timeout_two_binary_prefixes_retained",
+      "status": "PASS"
+    },
+    {
+      "test": "retention_fault_tests.RetentionTests.test_timeout_unexpected_retention_error_keeps_original",
+      "status": "PASS"
+    },
+    {
+      "test": "retention_fault_tests.RetentionTests.test_wait_timeout_survives_all_cleanup_faults",
+      "status": "PASS"
+    },
+    {
+      "test": "retention_fault_tests.RetentionTests.test_write_then_close_fault_keeps_primary",
+      "status": "PASS"
+    },
+    {
+      "test": "retention_fault_tests.RetentionTests.test_zero_write_refused",
+      "status": "PASS"
+    }
+  ],
+  "first_error": null,
+  "source_before": [
+    {
+      "path": "candidate/RUN_STAGE.py",
+      "bytes": 14423,
+      "sha256": "e1acc6ea0024899039edd1e7807854a5b95565487480f303376f5f5d53ea71b5"
+    },
+    {
+      "path": "candidate/SCIENCE_PIPELINE.py",
+      "bytes": 14395,
+      "sha256": "1e684abb48f1280079df5879cd69508aae7bcb912dfa75bff2ce2e815d5eebe6"
+    },
+    {
+      "path": "tests/test_retention.py",
+      "bytes": 20400,
+      "sha256": "8b871835a00182695ee155d4b751543efffd1f6bf2d5a7c8f5da23fc068aa701"
+    }
+  ],
+  "source_after": [
+    {
+      "path": "candidate/RUN_STAGE.py",
+      "bytes": 14423,
+      "sha256": "e1acc6ea0024899039edd1e7807854a5b95565487480f303376f5f5d53ea71b5"
+    },
+    {
+      "path": "candidate/SCIENCE_PIPELINE.py",
+      "bytes": 14395,
+      "sha256": "1e684abb48f1280079df5879cd69508aae7bcb912dfa75bff2ce2e815d5eebe6"
+    },
+    {
+      "path": "tests/test_retention.py",
+      "bytes": 20400,
+      "sha256": "8b871835a00182695ee155d4b751543efffd1f6bf2d5a7c8f5da23fc068aa701"
+    }
+  ],
+  "sources_unchanged": true,
+  "elapsed_seconds": 2.3078755879978416,
+  "peak_rss_kib": 23440,
+  "real_child_count": 1,
+  "real_child_timeout_seconds": 2,
+  "real_child_scope": "literal stdout/stderr then timeout; zero descendants started by the fixture",
+  "scientific_entries": 0,
+  "Rust": 0,
+  "Torch": 0,
+  "H": 0,
+  "ordinary_refs_written": 0,
+  "limits": {
+    "wall_seconds": 60,
+    "cpu_seconds": 30,
+    "address_space_bytes": 536870912
+  }
+}
