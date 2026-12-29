@@ -4807,6 +4807,60 @@
         }
       ],
       "historical_qualification_transferred": false
+    },
+    {
+      "module": "control_state_apply",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/control_state_apply.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "The complete existing public Control apply operation and its original crate tests. The original four tests remain byte-identical. Feature forwarding to dependent crates is linkage, not evidence of a downstream product invocation. Snapshot authentication, planner operations, journals and authority issuance are unchanged. HIA performs all original ordered checks, transition, checked next revision, complete state/receipt projection and original canonical SHA256. Typed standard hash checking only rejects inconsistent native digest; no replacement/fallback or authority is added.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-control-plane",
+          "path": "codex-rs/hepta-control-plane"
+        },
+        {
+          "package": "codex-hepta-runtime",
+          "path": "codex-rs/hepta-runtime",
+          "via": [
+            {
+              "package": "codex-hepta-control-plane",
+              "path": "codex-rs/hepta-control-plane"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-supervisor",
+          "path": "codex-rs/hepta-supervisor",
+          "via": [
+            {
+              "package": "codex-hepta-control-plane",
+              "path": "codex-rs/hepta-control-plane"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-control-plane",
+              "path": "codex-rs/hepta-control-plane"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_control_state_apply_abi.py",
+      "source_git_blob": "9caa03c07b138633fe47047ab552766bebe86275",
+      "source_sha256": "f892af44fb95078dc1f044bfd3cadf7757275d298f1cd83eefa7025baec0d279",
+      "authored_from_revision": "0da1f70e8f3e00b2dcd152c6ebb2c492c9e2f869",
+      "abi_contract": "hia/control_state_apply.buffer_contract.json",
+      "historical_qualification_transferred": false
     }
   ],
   "platform_components": [

@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import time
 import tomllib
@@ -81,6 +82,32 @@ def write_materialized(directory, sources, report):
         rows.append(track(report, path))
     return rows
 
+def admit_digest_helpers(original, report):
+    path = ROOT / "hia/control_state_apply.hepta"
+    track(report, path)
+    def functions(raw):
+        matches = list(re.finditer(rb"^fn ([A-Za-z0-9_]+)\(", raw, re.M))
+        found = {}
+        for index, match in enumerate(matches):
+            end = matches[index + 1].start() if index + 1 < len(matches) else len(raw)
+            found[match.group(1).decode()] = raw[match.start():end].rstrip(b"\n") + b"\n"
+        return found
+    before = functions(original)
+    after = functions(path.read_bytes())
+    expected = {
+    "compress_rounds_0_31": "ccf06f0a631b0261ee0ccbebf0c96596b59a2d11e5a05d227d2334e5e0737046",
+    "compress_rounds_32_63": "145003eb81d214803168c4025068bd7bea6b2988efbd247c9c3ef5a27ad08f99",
+    "expand": "9986d2386055e07768c233587d28378b682f3fcd52cc4880469579192916ce69",
+    "initialize": "038519d991847d0cd7cdf80d84d6758ba8ef4ed9c9e0e035ea8377999174e5e6"
+}
+    rows = {}
+    for name, digest in expected.items():
+        assert before[name] == after[name], ("standard SHA helper changed", name)
+        assert hashlib.sha256(before[name]).hexdigest() == digest, name
+        rows[name] = dict(bytes=len(before[name]), sha256=digest, byte_equal=True,
+            scope="Exact function definition with one terminal LF; inter-function empty separators excluded.")
+    report["native_standard_sha_helpers"] = rows
+
 def frozen_sources(work, report):
     path = FIXTURE / "manifest.json"
     track(report, path)
@@ -118,6 +145,7 @@ def frozen_sources(work, report):
     assert (ROOT / "codex-rs/hepta-control-plane/src/lib_tests.rs").read_bytes() == files[
         "codex-rs/hepta-control-plane/src/lib_tests.rs"]
     current = current_control(files[OWNER], report)
+    admit_digest_helpers(files["hia/wire_digest.hepta"], report)
     original = files[OWNER]
     start = original.index(TAIL_START)
     end = original.index(TAIL_END, start)
