@@ -1,4 +1,4 @@
-"""Build the bf2 standard sha2 bytes; reuse the original bounded process runner."""
+"""Build exact original sha2 bytes; reuse the original bounded process runner."""
 from pathlib import Path
 import json
 import os
@@ -10,6 +10,12 @@ from intuition_request_admission_dependencies import (
 )
 REGISTRY = "registry+https://github.com/rust-lang/crates.io-index"
 ORIGINAL_LOCK_SHA = "fcd12a45523ed451a8d7232f6f07efa3ea88c1fe0364e9870c2a903780c906dd"
+# Both complete lock identities are frozen source authorities, not caller-selected hashes.
+ORIGINAL_LOCK_AUTHORITIES = (
+    ORIGINAL_LOCK_SHA,
+    "08d8983e32944b049c3f058fa6fe048a904a38146196fcb4cd6ad5ef0ba7d6e6",  # Control Finalize b65.
+    "fdd8a153087ebb0ee3d8f6d8d4a9e7d4a27148c5a94cf4ba314e56823a6443e9",  # Control snapshot f006.
+)
 ORIGINAL_PACKAGES = {
     "sha2": "0.10.9", "cfg-if": "1.0.4", "cpufeatures": "0.2.17",
     "digest": "0.10.7", "crypto-common": "0.1.7", "block-buffer": "0.10.4",
@@ -18,7 +24,11 @@ ORIGINAL_PACKAGES = {
 }
 
 
-def prepare_sha2(work, rustc, host, fixture, manifest, report):
+def prepare_sha2(
+    work, rustc, host, fixture, manifest, report, *, original_lock_sha256=ORIGINAL_LOCK_SHA,
+):
+    if original_lock_sha256 not in ORIGINAL_LOCK_AUTHORITIES:
+        raise ValueError("original Cargo.lock authority was not reviewed")
     variable = "HIA_PROMPT_LOCAL_SHADOW_SHA2_CUSTODY"
     if variable in os.environ:
         if not os.environ[variable]:
@@ -27,14 +37,20 @@ def prepare_sha2(work, rustc, host, fixture, manifest, report):
         # A rejected explicit custody input never falls back to a Cargo build.
         return admit_sha2_custody(
             Path(os.environ[variable]), work, rustc, host, fixture, manifest, report,
+            original_lock_sha256=original_lock_sha256,
         )
-    result = build_sha2(work, rustc, host, fixture, manifest, report)
+    result = build_sha2(
+        work, rustc, host, fixture, manifest, report,
+        original_lock_sha256=original_lock_sha256,
+    )
     report["sha2_dependency_mode"] = "source-build"
     report["new_cargo_commands"] = 2
     return result
 
 
-def build_sha2(work, rustc, host, fixture, manifest, report):
+def build_sha2(
+    work, rustc, host, fixture, manifest, report, *, original_lock_sha256=ORIGINAL_LOCK_SHA,
+):
     """Two new Cargo commands; no original-oracle or native-library execution."""
     project = work / "sha2-project"
     project.mkdir()
@@ -47,9 +63,11 @@ def build_sha2(work, rustc, host, fixture, manifest, report):
         raise ValueError("the actual compiler's Cargo executable is required")
     track(report, cargo)
     lock_path = fixture / "original_Cargo.lock"
-    track(report, lock_path, manifest["original_cargo_lock"])
-    if manifest["original_cargo_lock"]["sha256"] != ORIGINAL_LOCK_SHA:
+    lock = track(report, lock_path, manifest["original_cargo_lock"])
+    if (original_lock_sha256 not in ORIGINAL_LOCK_AUTHORITIES
+            or lock["sha256"] != original_lock_sha256):
         raise ValueError("original Cargo.lock authority differs")
+    report["sha2_original_lock_authority"] = lock
     locked = {(row["name"], row["version"]): row
               for row in tomllib.loads(lock_path.read_text())["package"]}
     packages = manifest["sha2_packages"]
