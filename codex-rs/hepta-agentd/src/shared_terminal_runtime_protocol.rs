@@ -11,6 +11,7 @@ use codex_hepta_learning_artifacts::LearningArtifactManifestV2;
 use codex_hepta_learning_artifacts::LearningArtifactPublishRequestV1;
 use codex_hepta_learning_ledger::AppendReceipt;
 use codex_hepta_learning_ledger::AuthenticatedOutcomeV1;
+use codex_hepta_learning_ledger::CreditAllocationBatchV1;
 use codex_hepta_learning_ledger::DatasetFreezePlanV2;
 use codex_hepta_learning_ledger::DatasetSnapshotReceiptV3;
 use codex_hepta_learning_ledger::HistoricalAppendReceiptV1;
@@ -53,6 +54,18 @@ pub enum SharedTerminalRuntimeRequestV1 {
     Outcome {
         predecessor: Digest32,
         outcome: Box<AuthenticatedOutcomeV1>,
+        evidence: Box<SignedLearningEvidenceV1>,
+    },
+    /// An independently allocated batch for an admitted terminal outcome.
+    Credit {
+        predecessor: Digest32,
+        batch: Box<CreditAllocationBatchV1>,
+        evidence: Box<SignedLearningEvidenceV1>,
+    },
+    /// Exact read-only reconciliation using the original append intent.
+    HistoricalCredit {
+        predecessor: Digest32,
+        batch: Box<CreditAllocationBatchV1>,
         evidence: Box<SignedLearningEvidenceV1>,
     },
     HistoricalDecision {
@@ -232,6 +245,14 @@ impl SharedTerminalRuntimeHandleV1 {
         // Bound caller-owned vectors before admitting them to the 64-slot queue.
         // Raw coordinates are a fixed array; model references remain opaque and
         // process-local, with no JSON model or token deserialization surface.
+        if let SharedTerminalRuntimeRequestV1::Credit { batch, .. }
+        | SharedTerminalRuntimeRequestV1::HistoricalCredit { batch, .. } = &request
+            && !(1..=256).contains(&batch.allocations.len())
+        {
+            return Err(SharedTerminalRuntimeErrorV1::Binding(
+                "credit allocation bounds",
+            ));
+        }
         if let SharedTerminalRuntimeRequestV1::LoadPenPhase { manifest, .. } = &request
             && (!(1..=64).contains(&manifest.source_dataset_digests.len())
                 || !(1..=1024).contains(&manifest.lineage_digests.len())

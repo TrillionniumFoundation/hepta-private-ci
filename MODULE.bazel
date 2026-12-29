@@ -160,6 +160,7 @@ single_version_override(
     patches = [
         "//patches:rules_rs_build_script_deps_annotation.patch",
         "//patches:rules_rs_windows_msvc_linker.patch",
+        "//patches:rules_rs_extra_compile_data.patch",
     ],
     version = "0.0.96",
 )
@@ -480,6 +481,25 @@ crate.annotation(
 
 inject_repo(crate, "openssl")
 
+crate.annotation(
+    crate = "trnm-crypto-primitives",
+    strip_prefix = "crates/trnm-crypto-primitives",
+    workspace_cargo_toml = "trillionnium/Cargo.toml",
+)
+crate.annotation(
+    crate = "trnm-protocol",
+    # The pinned protocol reads this workspace file with include_bytes!.
+    extra_compile_data = ["//config/pon:work-profile-v1.json"],
+    patch_args = ["-p1"],
+    patches = ["//patches:trnm_work_profile_build.patch"],
+    strip_prefix = "crates/trnm-protocol",
+    workspace_cargo_toml = "trillionnium/Cargo.toml",
+)
+crate.annotation(
+    crate = "trnm-release-bundle",
+    strip_prefix = "crates/trnm-release-bundle",
+    workspace_cargo_toml = "trillionnium/Cargo.toml",
+)
 crate.annotation(
     crate = "runfiles",
     workspace_cargo_toml = "rust/runfiles/Cargo.toml",

@@ -570,3 +570,95 @@ async fn current_dataset_withdrawal_blocks_reuse_while_grant_selection_and_histo
     drop(preview);
     assert_eq!(f.into_ledger_bytes(), before);
 }
+
+/// Keep both test trust domains and both evaluation plans independent. These
+/// synthetic ledger rows predefine outcomes for both actions. An ordinary
+/// advisory decision is never recorded as an executed action or reward.
+pub(crate) async fn observe_admitted_for_selection(
+    prepared: &crate::PreparedAgentdIntelligenceRunV1,
+    legal: &codex_hepta_intelligence::LegalActionCandidateSetV1,
+) {
+    use codex_hepta_intelligence::AdvisoryDecisionV1;
+    use codex_hepta_intelligence_eval::EvaluationClaimScopeV1;
+    use codex_hepta_types::Digest32;
+
+    let envelope = &prepared.envelope;
+    assert!(!envelope.authority.grants_any());
+    assert!(!envelope.decision.authority.grants_any());
+    assert!(!envelope.evaluation_receipt_digest.is_zero());
+    assert_eq!(legal.candidate_set_digest, envelope.candidate_set_digest);
+    assert_eq!(legal.state_digest, envelope.objective_digest);
+    let [abstain, read] = legal.candidates.as_slice() else {
+        panic!("this control requires exactly the two fixture actions");
+    };
+    assert_eq!(abstain.candidate_id, id("abstain"));
+    assert_eq!(read.candidate_id, id("action.read"));
+    let AdvisoryDecisionV1::Selected { candidate_id, .. } = &envelope.decision.decision else {
+        panic!("expected a selected advisory decision");
+    };
+    assert_eq!(candidate_id, &read.candidate_id);
+
+    // Test correlation only. Two fixed-width lowercase hex digests fit the
+    // existing 128-byte ID and survive the selector's signed receipt intact.
+    let evaluation = envelope.evaluation_receipt_digest;
+    let envelope_id = envelope.envelope_digest;
+    let f = Fixture::with_context(fixture::ObservationContext {
+        objective_digest: envelope.objective_digest,
+        run_snapshot_digest: envelope.snapshot_digest,
+        read_action: read.candidate_id.clone(),
+        selection_id: id(&format!("{evaluation}{envelope_id}")),
+    })
+    .await;
+    let bytes = f.ledger_bytes_before.clone();
+    let selection = f.request.selection.receipt();
+    let (consumed, attached) = selection.selection_id.as_str().split_at(64);
+    assert_eq!(consumed.parse::<Digest32>().expect("V2 use"), evaluation);
+    assert_eq!(
+        attached.parse::<Digest32>().expect("host envelope"),
+        envelope_id
+    );
+    assert_eq!(selection.objective_digest, envelope.objective_digest);
+    assert_eq!(
+        f.request.candidate.artifact().sensor_core_digest,
+        envelope.snapshot_digest
+    );
+    assert_eq!(
+        f.request.qualification.claim_scope,
+        EvaluationClaimScopeV1::SystemLongitudinal
+    );
+    assert_eq!(selection.authority, AuthorityPosture::DENY_ALL);
+
+    // Re-check ledger, independent qualification, selection and current
+    // recipient grant through the existing owner API before loading bytes.
+    let admitted = f.prepare(f.request.clone()).await.expect("current reuse");
+    assert_eq!(admitted.authority(), AuthorityPosture::DENY_ALL);
+    assert_eq!(
+        admitted.binding().artifact_digest,
+        selection.candidate_artifact_digest
+    );
+    let (snapshot, payload) = f.files();
+    let mut preview = admitted
+        .load_preview(snapshot, payload, &f.host_b, &f.policy, &f.a, &f.owner)
+        .await
+        .expect("read-only preview");
+    let sensor = id("native-qualified-state");
+    for (action, expected) in [
+        (candidate_id, FixedQ32::ONE),
+        (&abstain.candidate_id, FixedQ32::ZERO),
+    ] {
+        let prediction = preview
+            .predict(&f.host_b, &f.policy, &f.a, &f.owner, &sensor, action)
+            .await
+            .expect("explicit synthetic action preview");
+        assert_eq!(&prediction.action_id, action);
+        assert_eq!(prediction.artifact_id, selection.candidate_id);
+        assert!(prediction.synthetic && prediction.learned);
+        assert_eq!(prediction.value, expected);
+        assert_eq!(prediction.authority, AuthorityPosture::DENY_ALL);
+    }
+    drop(preview);
+    assert_eq!(f.into_ledger_bytes(), bytes);
+    eprintln!(
+        "B05_OBSERVE v3_selected=true receipt_pair=true snapshot_bound=true previews=2 synthetic=true deny_all=true ledgers_unchanged=true"
+    );
+}

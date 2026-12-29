@@ -97,13 +97,13 @@ impl Fixture {
     }
 }
 
-fn definition() -> TaskFlowDefinition {
+fn definition(operation: &str, protocol: &str) -> TaskFlowDefinition {
     TaskFlowDefinition::new(
         "authorized-effect",
         1,
         "effect",
         vec![
-            TaskFlowNodeSpec::effect("effect", "matrix.send", "matrix-send-v1"),
+            TaskFlowNodeSpec::effect("effect", operation, protocol),
             TaskFlowNodeSpec::new("success", TaskFlowNodeKind::TerminalSuccess),
             TaskFlowNodeSpec::new("failure", TaskFlowNodeKind::TerminalFailure),
         ],
@@ -111,7 +111,7 @@ fn definition() -> TaskFlowDefinition {
             TaskFlowEdgeSpec::new("effect", "success"),
             TaskFlowEdgeSpec::new("effect", "failure"),
         ],
-        vec!["matrix.send".to_string()],
+        vec![operation.to_string()],
         Sha256Digest::for_bytes(b"authorized-effect-policy"),
     )
     .expect("definition")
@@ -246,7 +246,10 @@ async fn prepared_effect_store_for(
         .await
         .expect("open store");
     let owner = fence();
-    let definition = definition();
+    let definition = match effect.operation_id.as_str() {
+        "pon.stage" => definition("pon.stage", "pon-stage-v1"),
+        _ => definition("matrix.send", "matrix-send-v1"),
+    };
     store
         .register_taskflow_definition(&definition, &owner, 10)
         .await
@@ -1477,3 +1480,6 @@ async fn indeterminate_absence_reconciliation_allows_only_new_fence_after_cold_o
     assert_eq!(driver.calls, 1);
     cold.close().await;
 }
+
+#[path = "authorized_effect/pon_reference.rs"]
+mod pon_reference;

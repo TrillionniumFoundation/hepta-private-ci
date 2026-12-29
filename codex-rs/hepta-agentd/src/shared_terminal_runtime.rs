@@ -24,6 +24,11 @@ use crate::SharedTerminalCandidateV1;
 use crate::SharedTerminalCellError;
 use crate::shared_terminal_clock::SharedTerminalClockV1;
 
+#[path = "shared_terminal_runtime_credit.rs"]
+mod credit;
+#[cfg(test)]
+#[path = "shared_terminal_runtime_credit_tests.rs"]
+mod credit_tests;
 #[path = "shared_terminal_pen_runtime.rs"]
 mod pen;
 #[path = "shared_terminal_runtime_protocol.rs"]
@@ -176,47 +181,46 @@ impl SharedTerminalRuntimeOwnerV1 {
                     Err(error.into())
                 }
             };
-            let result = match result {
-                Ok(reply) => {
-                    if matches!(state.automation_admission_ready(), Ok(true))
-                        && !cancellation.is_cancelled()
-                    {
-                        Ok(reply)
-                    } else {
-                        self.models.clear();
-                        let recovery = match reply {
-                            SharedTerminalRuntimeReplyV1::Append(receipt) => Some(
-                                SharedTerminalRuntimeRecoveryV1::LedgerAcknowledged(*receipt),
-                            ),
-                            SharedTerminalRuntimeReplyV1::Publication(publication) => {
-                                Some(SharedTerminalRuntimeRecoveryV1::PublicationAcknowledged(
-                                    publication.receipt().clone(),
-                                ))
-                            }
-                            SharedTerminalRuntimeReplyV1::HistoricalAppend(receipt) => {
-                                receipt.map(|receipt| {
-                                    SharedTerminalRuntimeRecoveryV1::HistoricalAppend(*receipt)
-                                })
-                            }
-                            SharedTerminalRuntimeReplyV1::NativeTerminalPrepared(_)
-                            | SharedTerminalRuntimeReplyV1::Snapshot(_)
-                            | SharedTerminalRuntimeReplyV1::Dataset(_)
-                            | SharedTerminalRuntimeReplyV1::Candidate(_)
-                            | SharedTerminalRuntimeReplyV1::Loaded(_)
-                            | SharedTerminalRuntimeReplyV1::Prediction(_)
-                            | SharedTerminalRuntimeReplyV1::PenPhasePrediction(_) => None,
-                        };
-                        Err(SharedTerminalRuntimeErrorV1::AdmissionChanged {
-                            recovery: recovery.map(Box::new),
-                        })
-                    }
-                }
-                Err(error) => Err(error),
-            };
+            let result = result.and_then(|reply| self.finish_reply(reply, &state, &cancellation));
             // Cancelling a producer future does not cancel an admitted operation.
             // A lost reply is reconciled through the existing durable owners.
             let _ = command.response.send(result);
             self.prune_models();
+        }
+    }
+
+    fn finish_reply(
+        &mut self,
+        reply: SharedTerminalRuntimeReplyV1,
+        state: &AgentdState,
+        cancellation: &CancellationToken,
+    ) -> Result<SharedTerminalRuntimeReplyV1, SharedTerminalRuntimeErrorV1> {
+        if matches!(state.automation_admission_ready(), Ok(true)) && !cancellation.is_cancelled() {
+            Ok(reply)
+        } else {
+            self.models.clear();
+            let recovery = match reply {
+                SharedTerminalRuntimeReplyV1::Append(receipt) => Some(
+                    SharedTerminalRuntimeRecoveryV1::LedgerAcknowledged(*receipt),
+                ),
+                SharedTerminalRuntimeReplyV1::Publication(publication) => {
+                    Some(SharedTerminalRuntimeRecoveryV1::PublicationAcknowledged(
+                        publication.receipt().clone(),
+                    ))
+                }
+                SharedTerminalRuntimeReplyV1::HistoricalAppend(receipt) => receipt
+                    .map(|receipt| SharedTerminalRuntimeRecoveryV1::HistoricalAppend(*receipt)),
+                SharedTerminalRuntimeReplyV1::NativeTerminalPrepared(_)
+                | SharedTerminalRuntimeReplyV1::Snapshot(_)
+                | SharedTerminalRuntimeReplyV1::Dataset(_)
+                | SharedTerminalRuntimeReplyV1::Candidate(_)
+                | SharedTerminalRuntimeReplyV1::Loaded(_)
+                | SharedTerminalRuntimeReplyV1::Prediction(_)
+                | SharedTerminalRuntimeReplyV1::PenPhasePrediction(_) => None,
+            };
+            Err(SharedTerminalRuntimeErrorV1::AdmissionChanged {
+                recovery: recovery.map(Box::new),
+            })
         }
     }
 
@@ -321,6 +325,18 @@ impl SharedTerminalRuntimeOwnerV1 {
                     )??;
                 Reply::Append(Box::new(receipt))
             }
+            Request::Credit {
+                predecessor,
+                batch,
+                evidence,
+            } => {
+                self.append_terminal_credit(predecessor, *batch, &evidence, state, cancellation)?
+            }
+            Request::HistoricalCredit {
+                predecessor,
+                batch,
+                evidence,
+            } => self.read_terminal_credit(predecessor, &batch, &evidence, state, cancellation)?,
             Request::HistoricalDecision {
                 predecessor,
                 decision,

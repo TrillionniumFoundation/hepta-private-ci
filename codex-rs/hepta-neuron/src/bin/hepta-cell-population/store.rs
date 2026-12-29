@@ -1,6 +1,9 @@
 //! Single-journal reference owner. File locking serializes complete cohort pins.
 //! This is local durability, not an independent anti-rollback witness or authority.
 
+#[path = "group.rs"]
+mod group;
+
 use std::collections::BTreeMap;
 use std::fs::File;
 use std::fs::OpenOptions;
@@ -230,10 +233,15 @@ pub struct Store {
     state: State,
     head: String,
     healthy: bool,
+    pending: Option<Vec<Command>>,
 }
 
 impl Store {
     pub fn open(path: &Path) -> Result<Self> {
+        Self::open_profile(path, false)
+    }
+
+    fn open_profile(path: &Path, grouped: bool) -> Result<Self> {
         let mut file = OpenOptions::new()
             .read(true)
             .write(true)
@@ -260,9 +268,18 @@ impl Store {
         }
         let mut state = State::default();
         let mut head = digest(&DOMAIN)?;
+        let mut grouped_tail = false;
         for line in bytes[..complete].split_inclusive(|byte| *byte == b'\n') {
             if line.len() > MAX_COMMAND_BYTES + 1024 {
                 return Err("journal frame capacity".into());
+            }
+            if grouped && let Ok(group) = serde_json::from_slice::<group::GroupFrame>(line) {
+                head = group.replay(&mut state, &head)?;
+                grouped_tail = true;
+                continue;
+            }
+            if grouped_tail {
+                return Err("expected grouped journal continuation".into());
             }
             let frame: Frame = serde_json::from_slice(line)?;
             if frame.previous != head
@@ -287,6 +304,7 @@ impl Store {
             state,
             head,
             healthy: true,
+            pending: grouped.then(Vec::new),
         })
     }
 
@@ -301,6 +319,10 @@ impl Store {
         }
         let (reply, changed) = self.state.execute(&command)?;
         if changed {
+            if let Some(pending) = &mut self.pending {
+                pending.push(command);
+                return Ok(reply);
+            }
             self.healthy = false;
             let digest = digest(&(DOMAIN, &self.head, &command))?;
             let frame = Frame {
