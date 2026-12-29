@@ -1,0 +1,66 @@
+pub fn request_execution_grants(
+    snapshot: &GlobalStateSnapshotV1,
+    prepared: &PreparedPlanInputV1,
+    receipt: &FeasiblePlanReceiptV1,
+    now_micros: u64,
+) -> Result<GrantRequestSetV1, PlannerError> {
+    validate_snapshot_for_planning(snapshot, now_micros)?;
+    if receipt.receipt_digest != digest_plan_receipt(receipt)
+        || receipt.authority.grants_any()
+        || prepared.prepared_digest != digest_prepared_plan(prepared)
+        || prepared.candidate_set_digest != digest_candidates(&prepared.feasible_candidates)
+        || prepared.authority.grants_any()
+        || receipt.snapshot_digest != snapshot.snapshot_digest
+        || prepared.snapshot_digest != snapshot.snapshot_digest
+        || receipt.candidate_set_digest != prepared.candidate_set_digest
+        || receipt.prepared_digest != prepared.prepared_digest
+        || receipt.resource_profile_digest != prepared.resource_profile_digest
+        || receipt.evaluation_policy_digest != prepared.evaluation_policy_digest
+        || receipt.objective_digest != snapshot.objective_digest
+        || receipt.body_generation != snapshot.body_generation
+        || receipt.configuration_digest != snapshot.configuration_digest
+        || receipt.revocation_frontier_digest != snapshot.revocation_frontier_digest
+    {
+        return Err(PlannerError::PreparedPlanMismatch);
+    }
+    if now_micros >= receipt.expires_at_micros || now_micros >= snapshot.expires_at_micros {
+        return Err(PlannerError::SnapshotExpired);
+    }
+    let chosen_candidate_id = receipt
+        .chosen_candidate_id
+        .as_ref()
+        .ok_or(PlannerError::NoAdvisoryChoice)?;
+    let chosen_plan_digest = receipt
+        .chosen_plan_digest
+        .ok_or(PlannerError::PreparedPlanMismatch)?;
+    let candidate = prepared
+        .feasible_candidates
+        .iter()
+        .find(|candidate| {
+            &candidate.candidate_id == chosen_candidate_id
+                && candidate.plan_digest == chosen_plan_digest
+        })
+        .ok_or(PlannerError::PreparedPlanMismatch)?;
+
+    let requests: Vec<_> = candidate
+        .final_payload_digests
+        .iter()
+        .map(|payload_digest| GrantRequestV1 {
+            operation_id: candidate.operation_id.clone(),
+            candidate_id: candidate.candidate_id.clone(),
+            plan_digest: candidate.plan_digest,
+            final_payload_digest: *payload_digest,
+            objective_digest: receipt.objective_digest,
+            snapshot_digest: receipt.snapshot_digest,
+            revocation_frontier_digest: receipt.revocation_frontier_digest,
+            expires_at_micros: receipt.expires_at_micros,
+        })
+        .collect();
+    let request_set_digest = digest_grant_requests(receipt.receipt_digest, &requests);
+    Ok(GrantRequestSetV1 {
+        plan_receipt_digest: receipt.receipt_digest,
+        requests,
+        request_set_digest,
+        authority: AuthorityPosture::DENY_ALL,
+    })
+}

@@ -1,0 +1,52 @@
+    pub fn finalize_selected_plan(
+        &mut self,
+        snapshot: &AuthenticatedGlobalStateSnapshotV1,
+        prepared: &PreparedPlanInputV1,
+        evaluation: &NduPlanEvaluationV1,
+        attempt_id: StableId,
+        attempt_deadline_micros: u64,
+    ) -> Result<SelectedExecutionPlanV1, ControlRuntimeOwnerErrorV1> {
+        self.flush_pending_publication()?;
+        if self.attempts.contains_key(&attempt_id) {
+            return Err(ControlRuntimeOwnerErrorV1::DuplicateAttempt(attempt_id));
+        }
+        let finalize_now = self.clock.now_micros()?;
+        let receipt = finalize_plan(snapshot.snapshot(), prepared, evaluation, finalize_now)?;
+        // Re-read the owner-controlled clock after evaluation and immediately
+        // before constructing the final authority request projection.
+        let final_use_now = self.clock.now_micros()?;
+        let grant_requests =
+            request_execution_grants(snapshot.snapshot(), prepared, &receipt, final_use_now)?;
+        let deadline = attempt_deadline_micros.min(receipt.expires_at_micros());
+        let mut attempt = ExecutionAttemptV1::new(
+            attempt_id.clone(),
+            receipt.receipt_digest(),
+            final_use_now,
+            deadline,
+        )?;
+        attempt.record_grant_request(grant_requests.request_set_digest(), final_use_now)?;
+
+        self.journal.record_decision(&receipt)?;
+        self.journal.select_plan(
+            selection_identity_digest(
+                &self.owner_id,
+                self.policy_epoch,
+                &attempt_id,
+                receipt.receipt_digest(),
+            ),
+            &receipt,
+        )?;
+        let payload = decision_bundle_payload(&receipt, &grant_requests, &attempt);
+        let publication = self.publish(
+            ControlRuntimePublicationKindV1::DecisionCommitted,
+            payload,
+            final_use_now,
+            Some(attempt.clone()),
+        )?;
+        Ok(SelectedExecutionPlanV1 {
+            receipt,
+            grant_requests,
+            attempt,
+            publication,
+        })
+    }
