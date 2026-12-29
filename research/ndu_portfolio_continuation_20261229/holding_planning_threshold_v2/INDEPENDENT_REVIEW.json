@@ -1,0 +1,71 @@
+{
+  "schema": "hepta.independent-holding-planning-threshold-review.v1",
+  "reviewer": "general_ndu_solver",
+  "subject": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/holding_planning_threshold_review_v1/holding_planning_threshold_v2",
+  "method": "Full static reading of four pinned files and independent exact Fraction audit of recorded binary64 endpoints; original derive script and NDU/model solvers were not executed.",
+  "sources": [
+    {
+      "path": "THEORY_ZH.md",
+      "bytes": 3277,
+      "sha256": "46aa56eaf64e20c88c5a192c7911c9b86e16121f401e0cb6e476b2e164bf9fe5"
+    },
+    {
+      "path": "derive_thresholds.py",
+      "bytes": 2230,
+      "sha256": "c138060d3f4c824e7a9d9461b5aec9c43f28a24bd86a05ec6035fb64748319ce"
+    },
+    {
+      "path": "SEALED_INPUTS.json",
+      "bytes": 1689,
+      "sha256": "771a51f931bd1ded4ea423135bfaf1ce0b6913ccef54e35d688cf0873726d1d1"
+    },
+    {
+      "path": "DERIVED_THRESHOLDS.json",
+      "bytes": 3234,
+      "sha256": "88b8cd9719106b704d793845d1c90e42e7c4d00d285fade47e4445046a7ba097"
+    }
+  ],
+  "prior_qualification_sha256": "88c880a350bff7656de2445d50bd05c3b63dbfc3c904e96be75d661d3c382897",
+  "prior_independent_actual_review_sha256": "882178fd7c05f752d507a3aa7b94af517f6f11a703ba09245f59af33afb62bc3",
+  "findings": [
+    "Common strictly increasing setup inverse gives exact comparison J_pi-J_b>W/S only with the same setup map, common base charge, finite feasible model and scale.",
+    "Endpoint bounds use the exact dyadic rationals represented by recorded binary64 values. The addition of the qualified generation-policy loss is a valid conservative any-policy upper bound.",
+    "For strict W<x, ceil(x)-1 is correct, including integral x. Independent divmod arithmetic agrees with all reported thresholds.",
+    "First two budgets exclude strict gain by any same-model strategy paying at least one extra integer tick. W=0 is merely not excluded; no positive gain is established at zero fee.",
+    "For the third recorded path both sufficient and necessary integer thresholds are 199231; attainment, latency, and work of any new solver remain unknown.",
+    "Extra-policy bound is conservatively wider than a directly available optimal-value upper endpoint; this does not invalidate it or change the reported integer threshold.",
+    "Work ticks differ between algorithms; neither the threshold nor a tick ratio identifies CPU acceleration or hardware price. Existing native work/time limits remain unchanged.",
+    "All prior negative full-cost results remain part of the record; new preferences, information, or joint kernels require separate binding and qualification."
+  ],
+  "rows": [
+    {
+      "budget": 1000000,
+      "selected_path_sufficient_max_integer": -1,
+      "selected_path_necessary_max_integer": 0,
+      "any_policy_necessary_max_integer": 0,
+      "observed_work": 538776,
+      "exact_fraction_checks_passed": true
+    },
+    {
+      "budget": 1300000,
+      "selected_path_sufficient_max_integer": -1,
+      "selected_path_necessary_max_integer": 0,
+      "any_policy_necessary_max_integer": 0,
+      "observed_work": 2071356,
+      "exact_fraction_checks_passed": true
+    },
+    {
+      "budget": 1610000,
+      "selected_path_sufficient_max_integer": 199231,
+      "selected_path_necessary_max_integer": 199231,
+      "any_policy_necessary_max_integer": 199231,
+      "observed_work": 5423842,
+      "exact_fraction_checks_passed": true
+    }
+  ],
+  "blocking_findings": [],
+  "passed_static_review": true,
+  "new_native_calls": 0,
+  "new_model_calls": 0,
+  "original_derivation_script_runs": 0
+}
