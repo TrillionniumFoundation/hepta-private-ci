@@ -126,10 +126,15 @@ class RenewalInputTests(unittest.TestCase):
                 break
             if line.strip():
                 directories.append(line.strip())
-        checkout = self.fixture.parent / "sparse"
-        revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
-        subprocess.run(["git", "clone", "--shared", "--no-checkout", "--quiet", str(ROOT), str(checkout)],
-                       check=True, capture_output=True, text=True, timeout=60)
+        # Use the checked-out bytes. A GitHub checkout can be both shallow
+        # and filtered, so it need not support a shared local clone.
+        checkout = self.fixture
+        for command in (["init", "--quiet"], ["add", "--force", "--", "."],
+                        ["-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid",
+                         "-c", "commit.gpgsign=false", "commit", "--quiet", "-m", "Frozen inputs"]):
+            subprocess.run(["git", *command], cwd=checkout, check=True,
+                           capture_output=True, text=True, timeout=60)
+        revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=checkout, text=True).strip()
         for selected in (directories, [p for p in directories if p != STOCHASTIC]):
             subprocess.run(["git", "sparse-checkout", "set", "--cone", "--stdin"], cwd=checkout,
                            input="\n".join(selected) + "\n", check=True, capture_output=True, text=True, timeout=60)
