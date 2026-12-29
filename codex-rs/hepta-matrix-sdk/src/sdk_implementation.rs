@@ -38,6 +38,7 @@ use crate::MatrixSession;
 use crate::MatrixSidecarConfig;
 use crate::MatrixSidecarConfigError;
 use crate::MatrixTransportError;
+use crate::session_publication::PersistSessionIoStage;
 use crate::sync::MatrixSyncComposer;
 
 const MATRIX_ROOM_MESSAGE_EVENT_TYPE: &str = "m.room.message";
@@ -687,10 +688,15 @@ fn load_session(path: &std::path::Path) -> Result<Option<MatrixSession>, MatrixS
         .map_err(|_| MatrixSdkError::Initialization)
 }
 
+fn session_persist_io_error(stage: PersistSessionIoStage, error: std::io::Error) -> MatrixSdkError {
+    let _ = crate::session_publication::session_persist_io_error(stage, error);
+    MatrixSdkError::Initialization
+}
+
 fn persist_session(path: &std::path::Path, session: &MatrixSession) -> Result<(), MatrixSdkError> {
     let parent = path.parent().ok_or(MatrixSdkError::Initialization)?;
-    let parent_metadata =
-        std::fs::symlink_metadata(parent).map_err(|_| MatrixSdkError::Initialization)?;
+    let parent_metadata = std::fs::symlink_metadata(parent)
+        .map_err(|error| session_persist_io_error(PersistSessionIoStage::ParentMetadata, error))?;
     if !parent_metadata.file_type().is_dir() {
         return Err(MatrixSdkError::Initialization);
     }
@@ -725,15 +731,15 @@ fn persist_session(path: &std::path::Path, session: &MatrixSession) -> Result<()
             use std::os::unix::fs::OpenOptionsExt;
             options.mode(0o600);
         }
-        let mut output = options
-            .open(&temporary)
-            .map_err(|_| MatrixSdkError::Initialization)?;
-        output
-            .write_all(&bytes)
-            .map_err(|_| MatrixSdkError::Initialization)?;
-        output
-            .sync_all()
-            .map_err(|_| MatrixSdkError::Initialization)?;
+        let mut output = options.open(&temporary).map_err(|error| {
+            session_persist_io_error(PersistSessionIoStage::TemporaryCreate, error)
+        })?;
+        output.write_all(&bytes).map_err(|error| {
+            session_persist_io_error(PersistSessionIoStage::TemporaryWrite, error)
+        })?;
+        output.sync_all().map_err(|error| {
+            session_persist_io_error(PersistSessionIoStage::TemporarySync, error)
+        })?;
         drop(output);
         crate::session_publication::publish_synced_file(&temporary, path)
             .map_err(|_| MatrixSdkError::Initialization)?;
