@@ -6,6 +6,7 @@
 
 /// Reusable state machine; does not install a second runtime owner.
 pub mod authority_port;
+pub mod chain_catalog;
 pub mod lease_ledger;
 pub mod revocation_control;
 
