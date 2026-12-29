@@ -1,0 +1,63 @@
+hia-asm.v1 hepta.hia.program.v9 hcsn_positive_affine_carry_q38_v2
+fn positive_affine_carry_q38(coeff:readbuf,inputs:readbuf,state:mutbuf,carry:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(coeff:readbuf,inputs:readbuf,state:mutbuf,carry:mutbuf)
+  zero:usize = const() {"value":0}
+  jump loop(coeff,inputs,state,carry,zero)
+block loop(loop_coeff:readbuf,loop_inputs:readbuf,loop_state:mutbuf,loop_carry:mutbuf,loop_row:usize)
+  loop_twenty:usize = const() {"value":20}
+  loop_more:bool = compare.lt(loop_row,loop_twenty)
+  branch loop_more body(loop_coeff,loop_inputs,loop_state,loop_carry,loop_row) done(loop_coeff,loop_inputs,loop_state,loop_carry)
+block body(body_coeff:readbuf,body_inputs:readbuf,body_state:mutbuf,body_carry:mutbuf,body_row:usize)
+  body_forty:usize = const() {"value":40}
+  body_eight:usize = const() {"value":8}
+  body_one:usize = const() {"value":1}
+  body_q:i64 = const() {"value":16777216}
+  body_s:i64 = const() {"value":274877906944}
+  body_base:usize = int.mul.checked(body_row,body_forty)
+  body_state_at:usize = int.mul.checked(body_row,body_eight)
+  body_col0_offset:usize = const() {"value":0}
+  body_col0_at:usize = int.add.checked(body_base,body_col0_offset)
+  body_col0_raw:u64 = buffer.load.u64.le(body_coeff,body_col0_at)
+  body_col0:usize = int.cast(body_col0_raw) {"mode":"wrap"}
+  body_col1_offset:usize = const() {"value":8}
+  body_col1_at:usize = int.add.checked(body_base,body_col1_offset)
+  body_col1_raw:u64 = buffer.load.u64.le(body_coeff,body_col1_at)
+  body_col1:usize = int.cast(body_col1_raw) {"mode":"wrap"}
+  body_c0_offset:usize = const() {"value":16}
+  body_c0_at:usize = int.add.checked(body_base,body_c0_offset)
+  body_c0_raw:u64 = buffer.load.u64.le(body_coeff,body_c0_at)
+  body_c0:i64 = int.cast(body_c0_raw) {"mode":"wrap"}
+  body_c1_offset:usize = const() {"value":24}
+  body_c1_at:usize = int.add.checked(body_base,body_c1_offset)
+  body_c1_raw:u64 = buffer.load.u64.le(body_coeff,body_c1_at)
+  body_c1:i64 = int.cast(body_c1_raw) {"mode":"wrap"}
+  body_constant_offset:usize = const() {"value":32}
+  body_constant_at:usize = int.add.checked(body_base,body_constant_offset)
+  body_constant_raw:u64 = buffer.load.u64.le(body_coeff,body_constant_at)
+  body_constant:i64 = int.cast(body_constant_raw) {"mode":"wrap"}
+  body_x0_at:usize = int.mul.checked(body_col0,body_eight)
+  body_x1_at:usize = int.mul.checked(body_col1,body_eight)
+  body_x0_raw:u64 = buffer.load.u64.le(body_inputs,body_x0_at)
+  body_x0:i64 = int.cast(body_x0_raw) {"mode":"wrap"}
+  body_x1_raw:u64 = buffer.load.u64.le(body_inputs,body_x1_at)
+  body_x1:i64 = int.cast(body_x1_raw) {"mode":"wrap"}
+  body_old_carry_raw:u64 = buffer.load.u64.le(body_carry,body_state_at)
+  body_old_carry:i64 = int.cast(body_old_carry_raw) {"mode":"wrap"}
+  body_p0:i64 = int.mul.checked(body_c0,body_x0)
+  body_p1:i64 = int.mul.checked(body_c1,body_x1)
+  body_pconstant:i64 = int.mul.checked(body_constant,body_q)
+  body_sum01:i64 = int.add.checked(body_p0,body_p1)
+  body_affine:i64 = int.add.checked(body_sum01,body_pconstant)
+  body_total:i64 = int.add.checked(body_affine,body_old_carry)
+  body_next_state:i64 = int.div.checked(body_total,body_s)
+  body_next_carry:i64 = int.rem.checked(body_total,body_s)
+  body_state_output_raw:u64 = int.cast(body_next_state) {"mode":"wrap"}
+  _ = buffer.store.u64.le(body_state,body_state_at,body_state_output_raw)
+  body_carry_output_raw:u64 = int.cast(body_next_carry) {"mode":"wrap"}
+  _ = buffer.store.u64.le(body_carry,body_state_at,body_carry_output_raw)
+  body_next_row:usize = int.add.checked(body_row,body_one)
+  jump loop(body_coeff,body_inputs,body_state,body_carry,body_next_row)
+block done(done_coeff:readbuf,done_inputs:readbuf,done_state:mutbuf,done_carry:mutbuf)
+  done_ok:u32 = const() {"value":0}
+  ret(done_ok)
+end

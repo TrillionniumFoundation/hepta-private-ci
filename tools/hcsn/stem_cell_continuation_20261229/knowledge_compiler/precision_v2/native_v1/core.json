@@ -1,0 +1,906 @@
+{
+  "schema": "hepta.hia.program.v9",
+  "module": "hcsn_positive_affine_carry_q38_v2",
+  "functions": [
+    {
+      "name": "positive_affine_carry_q38",
+      "params": [
+        {
+          "name": "coeff",
+          "type": "readbuf"
+        },
+        {
+          "name": "inputs",
+          "type": "readbuf"
+        },
+        {
+          "name": "state",
+          "type": "mutbuf"
+        },
+        {
+          "name": "carry",
+          "type": "mutbuf"
+        }
+      ],
+      "returns": [
+        "u32"
+      ],
+      "effects": [
+        "read",
+        "write",
+        "trap"
+      ],
+      "entry": "entry",
+      "blocks": [
+        {
+          "id": "entry",
+          "params": [
+            {
+              "name": "coeff",
+              "type": "readbuf"
+            },
+            {
+              "name": "inputs",
+              "type": "readbuf"
+            },
+            {
+              "name": "state",
+              "type": "mutbuf"
+            },
+            {
+              "name": "carry",
+              "type": "mutbuf"
+            }
+          ],
+          "ops": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "zero",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 0
+              }
+            }
+          ],
+          "term": {
+            "op": "jump",
+            "target": "loop",
+            "args": [
+              "coeff",
+              "inputs",
+              "state",
+              "carry",
+              "zero"
+            ]
+          }
+        },
+        {
+          "id": "loop",
+          "params": [
+            {
+              "name": "loop_coeff",
+              "type": "readbuf"
+            },
+            {
+              "name": "loop_inputs",
+              "type": "readbuf"
+            },
+            {
+              "name": "loop_state",
+              "type": "mutbuf"
+            },
+            {
+              "name": "loop_carry",
+              "type": "mutbuf"
+            },
+            {
+              "name": "loop_row",
+              "type": "usize"
+            }
+          ],
+          "ops": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "loop_twenty",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 20
+              }
+            },
+            {
+              "op": "compare.lt",
+              "args": [
+                "loop_row",
+                "loop_twenty"
+              ],
+              "out": [
+                {
+                  "name": "loop_more",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            }
+          ],
+          "term": {
+            "op": "branch",
+            "cond": "loop_more",
+            "then": {
+              "target": "body",
+              "args": [
+                "loop_coeff",
+                "loop_inputs",
+                "loop_state",
+                "loop_carry",
+                "loop_row"
+              ]
+            },
+            "else": {
+              "target": "done",
+              "args": [
+                "loop_coeff",
+                "loop_inputs",
+                "loop_state",
+                "loop_carry"
+              ]
+            }
+          }
+        },
+        {
+          "id": "body",
+          "params": [
+            {
+              "name": "body_coeff",
+              "type": "readbuf"
+            },
+            {
+              "name": "body_inputs",
+              "type": "readbuf"
+            },
+            {
+              "name": "body_state",
+              "type": "mutbuf"
+            },
+            {
+              "name": "body_carry",
+              "type": "mutbuf"
+            },
+            {
+              "name": "body_row",
+              "type": "usize"
+            }
+          ],
+          "ops": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "body_forty",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 40
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "body_eight",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 8
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "body_one",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 1
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "body_q",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 16777216
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "body_s",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 274877906944
+              }
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "body_row",
+                "body_forty"
+              ],
+              "out": [
+                {
+                  "name": "body_base",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "body_row",
+                "body_eight"
+              ],
+              "out": [
+                {
+                  "name": "body_state_at",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "body_col0_offset",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 0
+              }
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "body_base",
+                "body_col0_offset"
+              ],
+              "out": [
+                {
+                  "name": "body_col0_at",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "buffer.load.u64.le",
+              "args": [
+                "body_coeff",
+                "body_col0_at"
+              ],
+              "out": [
+                {
+                  "name": "body_col0_raw",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.cast",
+              "args": [
+                "body_col0_raw"
+              ],
+              "out": [
+                {
+                  "name": "body_col0",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "mode": "wrap"
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "body_col1_offset",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 8
+              }
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "body_base",
+                "body_col1_offset"
+              ],
+              "out": [
+                {
+                  "name": "body_col1_at",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "buffer.load.u64.le",
+              "args": [
+                "body_coeff",
+                "body_col1_at"
+              ],
+              "out": [
+                {
+                  "name": "body_col1_raw",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.cast",
+              "args": [
+                "body_col1_raw"
+              ],
+              "out": [
+                {
+                  "name": "body_col1",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "mode": "wrap"
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "body_c0_offset",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 16
+              }
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "body_base",
+                "body_c0_offset"
+              ],
+              "out": [
+                {
+                  "name": "body_c0_at",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "buffer.load.u64.le",
+              "args": [
+                "body_coeff",
+                "body_c0_at"
+              ],
+              "out": [
+                {
+                  "name": "body_c0_raw",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.cast",
+              "args": [
+                "body_c0_raw"
+              ],
+              "out": [
+                {
+                  "name": "body_c0",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "mode": "wrap"
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "body_c1_offset",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 24
+              }
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "body_base",
+                "body_c1_offset"
+              ],
+              "out": [
+                {
+                  "name": "body_c1_at",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "buffer.load.u64.le",
+              "args": [
+                "body_coeff",
+                "body_c1_at"
+              ],
+              "out": [
+                {
+                  "name": "body_c1_raw",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.cast",
+              "args": [
+                "body_c1_raw"
+              ],
+              "out": [
+                {
+                  "name": "body_c1",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "mode": "wrap"
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "body_constant_offset",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 32
+              }
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "body_base",
+                "body_constant_offset"
+              ],
+              "out": [
+                {
+                  "name": "body_constant_at",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "buffer.load.u64.le",
+              "args": [
+                "body_coeff",
+                "body_constant_at"
+              ],
+              "out": [
+                {
+                  "name": "body_constant_raw",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.cast",
+              "args": [
+                "body_constant_raw"
+              ],
+              "out": [
+                {
+                  "name": "body_constant",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "mode": "wrap"
+              }
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "body_col0",
+                "body_eight"
+              ],
+              "out": [
+                {
+                  "name": "body_x0_at",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "body_col1",
+                "body_eight"
+              ],
+              "out": [
+                {
+                  "name": "body_x1_at",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "buffer.load.u64.le",
+              "args": [
+                "body_inputs",
+                "body_x0_at"
+              ],
+              "out": [
+                {
+                  "name": "body_x0_raw",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.cast",
+              "args": [
+                "body_x0_raw"
+              ],
+              "out": [
+                {
+                  "name": "body_x0",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "mode": "wrap"
+              }
+            },
+            {
+              "op": "buffer.load.u64.le",
+              "args": [
+                "body_inputs",
+                "body_x1_at"
+              ],
+              "out": [
+                {
+                  "name": "body_x1_raw",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.cast",
+              "args": [
+                "body_x1_raw"
+              ],
+              "out": [
+                {
+                  "name": "body_x1",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "mode": "wrap"
+              }
+            },
+            {
+              "op": "buffer.load.u64.le",
+              "args": [
+                "body_carry",
+                "body_state_at"
+              ],
+              "out": [
+                {
+                  "name": "body_old_carry_raw",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.cast",
+              "args": [
+                "body_old_carry_raw"
+              ],
+              "out": [
+                {
+                  "name": "body_old_carry",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "mode": "wrap"
+              }
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "body_c0",
+                "body_x0"
+              ],
+              "out": [
+                {
+                  "name": "body_p0",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "body_c1",
+                "body_x1"
+              ],
+              "out": [
+                {
+                  "name": "body_p1",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "body_constant",
+                "body_q"
+              ],
+              "out": [
+                {
+                  "name": "body_pconstant",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "body_p0",
+                "body_p1"
+              ],
+              "out": [
+                {
+                  "name": "body_sum01",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "body_sum01",
+                "body_pconstant"
+              ],
+              "out": [
+                {
+                  "name": "body_affine",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "body_affine",
+                "body_old_carry"
+              ],
+              "out": [
+                {
+                  "name": "body_total",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.div.checked",
+              "args": [
+                "body_total",
+                "body_s"
+              ],
+              "out": [
+                {
+                  "name": "body_next_state",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.rem.checked",
+              "args": [
+                "body_total",
+                "body_s"
+              ],
+              "out": [
+                {
+                  "name": "body_next_carry",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.cast",
+              "args": [
+                "body_next_state"
+              ],
+              "out": [
+                {
+                  "name": "body_state_output_raw",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "mode": "wrap"
+              }
+            },
+            {
+              "op": "buffer.store.u64.le",
+              "args": [
+                "body_state",
+                "body_state_at",
+                "body_state_output_raw"
+              ],
+              "out": [],
+              "attrs": {}
+            },
+            {
+              "op": "int.cast",
+              "args": [
+                "body_next_carry"
+              ],
+              "out": [
+                {
+                  "name": "body_carry_output_raw",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "mode": "wrap"
+              }
+            },
+            {
+              "op": "buffer.store.u64.le",
+              "args": [
+                "body_carry",
+                "body_state_at",
+                "body_carry_output_raw"
+              ],
+              "out": [],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "body_row",
+                "body_one"
+              ],
+              "out": [
+                {
+                  "name": "body_next_row",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {}
+            }
+          ],
+          "term": {
+            "op": "jump",
+            "target": "loop",
+            "args": [
+              "body_coeff",
+              "body_inputs",
+              "body_state",
+              "body_carry",
+              "body_next_row"
+            ]
+          }
+        },
+        {
+          "id": "done",
+          "params": [
+            {
+              "name": "done_coeff",
+              "type": "readbuf"
+            },
+            {
+              "name": "done_inputs",
+              "type": "readbuf"
+            },
+            {
+              "name": "done_state",
+              "type": "mutbuf"
+            },
+            {
+              "name": "done_carry",
+              "type": "mutbuf"
+            }
+          ],
+          "ops": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "done_ok",
+                  "type": "u32"
+                }
+              ],
+              "attrs": {
+                "value": 0
+              }
+            }
+          ],
+          "term": {
+            "op": "ret",
+            "values": [
+              "done_ok"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
