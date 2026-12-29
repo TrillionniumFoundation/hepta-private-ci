@@ -1,0 +1,207 @@
+{
+  "schema": "hepta.moment-risk-v3.bounded-unit-results.v1",
+  "methods": 9,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "all_passed": true,
+  "high_precision_digits": 900,
+  "observations": [
+    {
+      "label": "large_coefficient_ln2_cancellation",
+      "input": {
+        "mean": -3.465735902799726e+307,
+        "variance": 0.0,
+        "reward": 0.0,
+        "dt": 1.0,
+        "rho": 5e+307,
+        "curvature": 5e+307,
+        "beta": 0.0
+      },
+      "result": {
+        "schema": "hepta.moment-risk-numerics.v3",
+        "value": -18.587761158159573,
+        "implicit_residual": 1.059324668035044e+277,
+        "rhs": -3.465735902799726e+307,
+        "rhs_display_rounding_error": 0.0,
+        "risk_scale": 1.0,
+        "mean": -3.465735902799726e+307,
+        "variance": 0.0,
+        "penalty": 0.0,
+        "working_precision_decimal_digits": 800,
+        "residual_scope": "Decimal H versus unrounded Decimal RHS; not an error certificate"
+      },
+      "reference_root": "-18.587761158159571492095898112661704765801191997117325815653571587766165594792461",
+      "absolute_error": "1.479630549463995232833380936909132674184e-15",
+      "root_error_ulps": "0.416478974450753198785775307399794796747"
+    },
+    {
+      "label": "ordinary_-2.0",
+      "input": {
+        "mean": -2.0,
+        "variance": 1.0,
+        "reward": -0.1,
+        "dt": 0.5,
+        "rho": 0.4,
+        "curvature": 0.15,
+        "beta": 0.3
+      },
+      "result": {
+        "schema": "hepta.moment-risk-numerics.v3",
+        "value": -1.8751683664214065,
+        "implicit_residual": 1.1885656447094565e-16,
+        "rhs": -2.1598076211353314,
+        "rhs_display_rounding_error": 1.6919570903300314e-16,
+        "risk_scale": 1.7320508075688772,
+        "mean": -2.0,
+        "variance": 1.0,
+        "penalty": 0.10980762113533159,
+        "working_precision_decimal_digits": 800,
+        "residual_scope": "Decimal H versus unrounded Decimal RHS; not an error certificate"
+      },
+      "reference_root": "-1.8751683664214066014860957467119304365725984458576403111231829684667859291102179",
+      "absolute_error": "1.053276985431677756733508577232013903111e-16",
+      "root_error_ulps": "0.4743537839108023289203720848982136500341"
+    },
+    {
+      "label": "ordinary_0.0",
+      "input": {
+        "mean": 0.0,
+        "variance": 3.0,
+        "reward": 0.0,
+        "dt": 0.5,
+        "rho": 0.4,
+        "curvature": 0.15,
+        "beta": 0.3
+      },
+      "result": {
+        "schema": "hepta.moment-risk-numerics.v3",
+        "value": -0.20704911690567984,
+        "implicit_residual": 8.471719912075188e-18,
+        "rhs": -0.24686269665968857,
+        "rhs_display_rounding_error": 5.320513623973361e-18,
+        "risk_scale": 2.6457513110645907,
+        "mean": 0.0,
+        "variance": 3.0,
+        "penalty": 0.24686269665968857,
+        "working_precision_decimal_digits": 800,
+        "residual_scope": "Decimal H versus unrounded Decimal RHS; not an error certificate"
+      },
+      "reference_root": "-0.20704911690567984909999969783245532847986634469829143288576427024017981723614897",
+      "absolute_error": "7.151004607626301637664894420870166432886e-18",
+      "root_error_ulps": "0.2576420934898440961110737753309884422874"
+    },
+    {
+      "label": "ordinary_2.0",
+      "input": {
+        "mean": 2.0,
+        "variance": 0.5,
+        "reward": 0.1,
+        "dt": 0.5,
+        "rho": 0.4,
+        "curvature": 0.15,
+        "beta": 0.3
+      },
+      "result": {
+        "schema": "hepta.moment-risk-numerics.v3",
+        "value": 1.597523860838891,
+        "implicit_residual": 7.955493240644326e-17,
+        "rhs": 1.9878679656440357,
+        "rhs_display_rounding_error": 7.508699593329319e-17,
+        "risk_scale": 1.4142135623730951,
+        "mean": 2.0,
+        "variance": 0.5,
+        "penalty": 0.062132034355964254,
+        "working_precision_decimal_digits": 800,
+        "residual_scope": "Decimal H versus unrounded Decimal RHS; not an error certificate"
+      },
+      "reference_root": "1.5975238608388911481647524802236909621263887451081946479865859239873143465056617",
+      "absolute_error": "6.268624437739971080951942463378006964799e-17",
+      "root_error_ulps": "0.2823137468193131876285086320860302420158"
+    },
+    {
+      "label": "original_overflow_1.5e+308",
+      "input": {
+        "mean": 1.5e+308,
+        "variance": 0.0,
+        "reward": 0.0,
+        "dt": 0.5,
+        "rho": 0.4,
+        "curvature": 0.15,
+        "beta": 0.3
+      },
+      "result": {
+        "schema": "hepta.moment-risk-numerics.v3",
+        "value": 1.176470588235294e+308,
+        "implicit_residual": 8.001672841766396e+291,
+        "rhs": 1.5e+308,
+        "rhs_display_rounding_error": 0.0,
+        "risk_scale": 1.0,
+        "mean": 1.5e+308,
+        "variance": 0.0,
+        "penalty": 0.0,
+        "working_precision_decimal_digits": 800,
+        "residual_scope": "Decimal H versus unrounded Decimal RHS; not an error certificate"
+      },
+      "reference_root": "1.1764705882352941228803999472645043293879295416296073598493714099293818836992386e+308",
+      "absolute_error": "6.27582183667952560144305863584908291465e+291",
+      "root_error_ulps": "0.3144450889531626056576450230909167585226"
+    },
+    {
+      "label": "original_overflow_-1.5e+308",
+      "input": {
+        "mean": -1.5e+308,
+        "variance": 0.0,
+        "reward": 0.0,
+        "dt": 0.5,
+        "rho": 0.4,
+        "curvature": 0.15,
+        "beta": 0.3
+      },
+      "result": {
+        "schema": "hepta.moment-risk-numerics.v3",
+        "value": -1.3333333333333333e+308,
+        "implicit_residual": 5.634029453046605e+291,
+        "rhs": -1.5e+308,
+        "rhs_display_rounding_error": 0.0,
+        "risk_scale": 1.0,
+        "mean": -1.5e+308,
+        "variance": 0.0,
+        "penalty": 0.0,
+        "working_precision_decimal_digits": 800,
+        "residual_scope": "Decimal H versus unrounded Decimal RHS; not an error certificate"
+      },
+      "reference_root": "-1.3333333333333333315243363262886584985052445502667589746422262947290124040894299e+308",
+      "absolute_error": "5.008026180485871166384443752246388655907e+291",
+      "root_error_ulps": "0.2509231904256592081455048609458241160585"
+    },
+    {
+      "label": "sqrt_rhs_cancellation",
+      "input": {
+        "mean": 5.551115123125783e-17,
+        "variance": 1.1102230246251565e-16,
+        "reward": 0.0,
+        "dt": 1.0,
+        "rho": 0.0,
+        "curvature": 0.0,
+        "beta": 1.0
+      },
+      "result": {
+        "schema": "hepta.moment-risk-numerics.v3",
+        "value": 1.5407439555097887e-33,
+        "implicit_residual": 8.552847072295026e-50,
+        "rhs": 1.5407439555097887e-33,
+        "rhs_display_rounding_error": 8.552847072295026e-50,
+        "risk_scale": 1.0,
+        "mean": 5.551115123125783e-17,
+        "variance": 1.1102230246251565e-16,
+        "penalty": 5.551115123125783e-17,
+        "working_precision_decimal_digits": 800,
+        "residual_scope": "Decimal H versus unrounded Decimal RHS; not an error certificate"
+      },
+      "reference_root": "1.5407439555097885969163116311176871130631554695986463837220530139622492498664876e-33",
+      "absolute_error": "8.552847072295025474176732584897366417247e-50",
+      "root_error_ulps": "0.2499999999999999826527652402319304040317"
+    }
+  ]
+}
