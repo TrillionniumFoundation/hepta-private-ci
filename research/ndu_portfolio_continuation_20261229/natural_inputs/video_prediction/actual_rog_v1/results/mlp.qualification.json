@@ -1,0 +1,93 @@
+{
+  "active_gradient_receipt": {
+    "inactive_with_gradient": [],
+    "missing_or_nonfinite_active": [],
+    "passed": false,
+    "squared_l2_by_group": {
+      "input_encoder": 0.0,
+      "output_decoder": 3.689798364609741e-06,
+      "recurrent_or_mlp_body": 8.421054853561515e-06
+    }
+  },
+  "actual_context_frame_gradient_squared_l2": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "actual_initial_state_gradient_squared_l2": [
+    8.78611439701808e-08
+  ],
+  "actual_initial_state_shapes": [
+    [
+      8,
+      14
+    ]
+  ],
+  "actual_initial_states_detached": false,
+  "checkpoint_sha256": "fcc0e897272f264f0c418e8f0c44a22361577d71abc2aacbdfdf9c72d0aecb33",
+  "configuration_sha256": "2d6a0266bae4e471bc5495ef07fab98c35f4b015f67a40bdc34483495b9fe287",
+  "diagnostics": {
+    "earlier_frames_replaced_by_last_output_change": 0.0,
+    "earlier_frames_replaced_by_last_state_change": 0.0,
+    "earlier_three_frames_reordered_output_change": 0.0,
+    "earlier_three_frames_reordered_state_change": 0.0,
+    "first_frame_state_decode_max_abs_error": 0.0,
+    "full_context_reverse_output_change": 0.0,
+    "full_context_reverse_state_change": 0.0,
+    "future_target_input_gradient_max_abs": 0.0,
+    "future_target_replacement_output_error": 0.0,
+    "hcsn_context_chunking_state_max_abs_error": null,
+    "independent_reload_max_abs_error": 0.0,
+    "initial_state_reference_max_abs_error": 0.0,
+    "state_only_rollout_max_abs_error": 0.0,
+    "swap_matches_donor_output_max_abs_error": 0.0,
+    "swapped_output_max_abs_change": 0.0,
+    "zero_initial_state_across_input_output_spread": 0.0,
+    "zero_output_max_abs_change": 0.21434146165847778
+  },
+  "elapsed_seconds": 0.20071519399789395,
+  "encoded_gradient_squared_l2": 1.963603563693512e-08,
+  "first_generated_frame_gradient_from_later_frames_squared_l2": 0.0,
+  "gates": {
+    "active_gradients": false,
+    "actual_input_intervention": false,
+    "finite_actual_path": true,
+    "hcsn_chunk_state_contract": true,
+    "hcsn_predicted_frame_feedback": true,
+    "inactive_parameters_unchanged": true,
+    "independent_reload": true,
+    "no_future_target_path": true,
+    "nonzero_actual_path_derivatives": false,
+    "selected_checkpoint_trained": true,
+    "state_only_generator": true,
+    "swap_intervention": false,
+    "zero_intervention": true
+  },
+  "input_gradient_squared_l2": 0.0,
+  "input_split": "first eight fixed training windows; no selection",
+  "input_tensor_sha256": "2fdd6dbdbe4e6dd16271b616ab36289007486cc051d8f52eb67680effc3dba6c",
+  "kind": "mlp",
+  "limitations": [
+    "Full-context reversal also changes last observed frame; earlier-frame-only reorder is separately reported even when exactly zero.",
+    "Nonzero derivatives and free-running feedback establish function, not useful motion prediction.",
+    "Actual graph probe uses fixed training windows; quality is evaluated separately on held-out captures."
+  ],
+  "passed": false,
+  "reference_sha256": "03aae9851e493b6335807f25fbf45ff491d13b6f88a24999843012ce8d5ede72",
+  "schema": "hepta.real-video-state-qualification.v1",
+  "subset_sha256": "411fb60aefa6047801adea783b5a24bdb56980abf57eb8b4e32898b04c2e1cdb",
+  "target_detached_for_input_derivative": true,
+  "temporal_diagnostics_are_not_quality_gates": true,
+  "torch": "2.9.1+cpu",
+  "trained_parameter_changes": {
+    "active_squared_l2_by_group": {
+      "input_encoder": 5.842297322681725,
+      "output_decoder": 43.526413483696196,
+      "recurrent_or_mlp_body": 0.13475790565544205
+    },
+    "all_active_groups_updated": true,
+    "inactive_squared_l2_by_tensor": {},
+    "inactive_unchanged": true
+  }
+}

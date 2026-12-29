@@ -1,0 +1,118 @@
+{
+  "capture_plan_sha256": "7f4c7374e69d1c1e17c8f84763542c64691ff40c20672941fcb36e89c61f066f",
+  "capture_selection_sha256": "6c9cda520387a7a0e9e26514c40f86b78808a029ba1d9150cf47a3984c6fcbf3",
+  "collection_receipt_sha256": "27bf0f11ffdfc101bb0412436efd2941054127fd6f97ec21f53aeb2d429a73b6",
+  "context_frames": 4,
+  "elapsed_seconds": 2.8887494819937274,
+  "environment": {
+    "affinity": [
+      0
+    ],
+    "max_rss_kib": 51784,
+    "numpy": "2.3.5",
+    "pillow": "13.0.0",
+    "python": "3.12.3",
+    "rlimit_as": [
+      536870912,
+      536870912
+    ]
+  },
+  "files": {
+    "test.npz": {
+      "bytes": 372130,
+      "captures": 6,
+      "dtype": "uint8",
+      "raw_tensor_sha256": "cd8a139ec514cf19d2fa2015312c16462c8f1215b573712d68eb125a7166b668",
+      "sha256": "f2c5f8e4d4d15a21b31ee2bd76e6f81808c92ac9679fae62d0dfbdbad18c72e6",
+      "shape": [
+        6,
+        24,
+        32,
+        32,
+        3
+      ],
+      "windows": 102
+    },
+    "train.npz": {
+      "bytes": 1302584,
+      "captures": 21,
+      "dtype": "uint8",
+      "raw_tensor_sha256": "fc1f265d36a51a8067b9a91d9d178d9b82d5cf1ca083dd7e7dd72adc485d9540",
+      "sha256": "8a74d5b7fdf7e016318fa7cef7764ce74585518e2c170add67174e63e3f487f0",
+      "shape": [
+        21,
+        24,
+        32,
+        32,
+        3
+      ],
+      "windows": 357
+    },
+    "validation.npz": {
+      "bytes": 443621,
+      "captures": 7,
+      "dtype": "uint8",
+      "raw_tensor_sha256": "d74de4020ba25ff3bd5899f224e62a7980424d4b14b5e856b90cbef7abcae944",
+      "sha256": "0ef4394b2e4812ae7a1e3540c4341ba018cbefb013abe3a3ad2262c2dfbd1e37",
+      "shape": [
+        7,
+        24,
+        32,
+        32,
+        3
+      ],
+      "windows": 119
+    }
+  },
+  "future_frames": 4,
+  "model_execution": false,
+  "pixel_source_accounting_sha256": "890fced244002c8ad85443eafaec7a0fb5a1bd250d591081413ff0efbde7439e",
+  "preprocessor_sha256": "b34a8030a6974c4c8c3381db3a7f6ed1c441372d8f3bd136a32a3f3f5830f314",
+  "resize": "Pillow RGB BILINEAR 32x32",
+  "schema": "hepta.video-v2-private-dataset.v1",
+  "splits": {
+    "test": [
+      "bmx-trees",
+      "car-shadow",
+      "dance-twirl",
+      "horsejump-high",
+      "libby",
+      "scooter-black"
+    ],
+    "train": [
+      "bear",
+      "bmx-bumps",
+      "breakdance-flare",
+      "bus",
+      "car-turn",
+      "elephant",
+      "flamingo",
+      "hike",
+      "kite-walk",
+      "lucia",
+      "mallard-fly",
+      "motorbike",
+      "paragliding",
+      "rhino",
+      "rollerblade",
+      "scooter-gray",
+      "soccerball",
+      "surf",
+      "swing",
+      "tennis",
+      "train"
+    ],
+    "validation": [
+      "blackswan",
+      "car-roundabout",
+      "cows",
+      "dog",
+      "kite-surf",
+      "paragliding-launch",
+      "soapbox"
+    ]
+  },
+  "test_metrics_computed": false,
+  "training": false,
+  "windows_per_capture": 17
+}

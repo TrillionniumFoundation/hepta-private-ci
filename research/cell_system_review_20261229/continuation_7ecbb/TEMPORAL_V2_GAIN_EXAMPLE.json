@@ -1,0 +1,77 @@
+{
+  "schema": "hepta.cell.temporal-v2-incremental-witness.v1",
+  "scope": "exact bigint definition and existing comparison checker; no Rust, HIA or production graph execution",
+  "q": "86400000000/86400000001",
+  "roundoff_q24_lsb": "1/137438953472",
+  "steady_radius_q24_lsb": "86400000001/137438953472",
+  "boundary_scan": {
+    "cases": 24300,
+    "distance_bound_passed": true,
+    "maximum_residual_difference_q61": "172800000000/86400000001",
+    "maximum_positive_distance_excess_q61": "86400000000/86400000001",
+    "scope": "finite arithmetic boundary scan, not an all-input or native proof"
+  },
+  "reachable_fixed_points": {
+    "initial_clock": 1,
+    "common_preparation_dt_micros": 51038953472,
+    "prepared_clock": 51038953473,
+    "states_q61": [
+      137438953472,
+      51038953472
+    ],
+    "projected_q24": [
+      1,
+      0
+    ],
+    "persistent_error_q24_lsb": "10546875/16777216",
+    "with_roundoff": {
+      "schema": "hepta.cell.asynchronous-gain-trace.v1",
+      "transitions": 4,
+      "coordinate_updates": 4,
+      "initial_excess": "0",
+      "steady_radius": "86400000001/137438953472",
+      "final_envelope": "86400000001/137438953472",
+      "final_normalized_error": "10546875/16777216",
+      "peak_observed_to_bound_ratio": "86400000000/86400000001",
+      "scope": "declared gain matrices and supplied finite trace only"
+    },
+    "without_roundoff": "transition exceeds declared error gain"
+  },
+  "unit_feedback": {
+    "initial_error": "1",
+    "next_error": "1",
+    "mismatched_drives": [
+      0,
+      1
+    ],
+    "same_input_bound_is_rejected": "transition exceeds declared error gain"
+  },
+  "hidden_projection": {
+    "preparation_steps": 37,
+    "projected_before": [
+      0,
+      0
+    ],
+    "projected_after_common_drive_2": [
+      1,
+      0
+    ],
+    "full_state_after_q61": [
+      206158430207,
+      68719476736
+    ]
+  },
+  "zero_drive": {
+    "old_q61": 137438953472,
+    "next_q61": 137438953470,
+    "origin_bound_without_disturbance_holds": true
+  },
+  "source_sha256": {
+    "codex-rs/hepta-neuron/src/temporal_trace_v2.rs": "e1a1f48364d34bff7d273d05292ec8b96446bf51eeaa35510ab0a80d33c84c61",
+    "codex-rs/hepta-neuron/src/cell_owner.rs": "e125752923240079e0320e4ffe166d2cb43b1742681d3e0d4941e496dceb0a32",
+    "codex-rs/hepta-neuron/src/cell_journal.rs": "7704a9cd8a10f9323880ab08e10f72750651284e2a3e7554a2032550b7b7dfe2",
+    "codex-rs/hepta-neuron/src/cell_mixed.rs": "dbc4d54314a6292c5e14b6551d9164c731b81b03b3b839f34312cf3ddf32d70b",
+    "tools/hcsn/cell_graph_20261229/gain_bounds.py": "8daf68668902208e48ce5d1846c7b25dee0e2817674b1cca8021e0282488e246"
+  },
+  "example_sha256": "d4ee276e609cf280a162977fd99d81c44c4037473007d26ad1c2427a10425947"
+}

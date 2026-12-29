@@ -1,0 +1,1243 @@
+{
+  "budget_observation": {
+    "events": [
+      {
+        "kind": "create_run",
+        "payload": {
+          "limits": {
+            "dense_macs": 2532864,
+            "events": 171,
+            "neural_calls": 20,
+            "output_bytes": 19536
+          }
+        },
+        "process_id": null,
+        "run_id": "resumed",
+        "sequence": 77
+      },
+      {
+        "kind": "register",
+        "payload": {
+          "epoch": 0,
+          "process_id": "text",
+          "revision": 0,
+          "run_id": "resumed",
+          "state_digest": "1b472f3f29ea0ec3f761ea690049a091e8ec095c2d6a1c152a6214e607773f79"
+        },
+        "process_id": "text",
+        "run_id": "resumed",
+        "sequence": 78
+      },
+      {
+        "kind": "register",
+        "payload": {
+          "epoch": 0,
+          "process_id": "image",
+          "revision": 0,
+          "run_id": "resumed",
+          "state_digest": "c6d2c9d18ab14376bebcb9365ffe58a23fafe6dc8e20925c2f8403c787cb3c30"
+        },
+        "process_id": "image",
+        "run_id": "resumed",
+        "sequence": 79
+      },
+      {
+        "kind": "register",
+        "payload": {
+          "epoch": 0,
+          "process_id": "speech",
+          "revision": 0,
+          "run_id": "resumed",
+          "state_digest": "8e90a27f07d0a883531294fdb8c848208723281b27ddfe9c5389cb4548360a64"
+        },
+        "process_id": "speech",
+        "run_id": "resumed",
+        "sequence": 80
+      },
+      {
+        "kind": "admit",
+        "payload": {
+          "action": "initialize",
+          "cost": {
+            "dense_macs": 254464,
+            "events": 28,
+            "neural_calls": 1,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "image",
+            "revision": 1,
+            "run_id": "resumed",
+            "state_digest": "c6d2c9d18ab14376bebcb9365ffe58a23fafe6dc8e20925c2f8403c787cb3c30"
+          },
+          "operation_id": "image:000"
+        },
+        "process_id": "image",
+        "run_id": "resumed",
+        "sequence": 81
+      },
+      {
+        "kind": "complete",
+        "payload": {
+          "frontier": {
+            "epoch": 0,
+            "process_id": "image",
+            "revision": 1,
+            "run_id": "resumed",
+            "state_digest": "f0f624db9ccaa21ba0da44be5bb7c5482cebec3b984de4f722444718bd7b46de"
+          },
+          "operation_id": "image:000",
+          "outcome": "succeeded"
+        },
+        "process_id": "image",
+        "run_id": "resumed",
+        "sequence": 82
+      },
+      {
+        "kind": "admit",
+        "payload": {
+          "action": "initialize",
+          "cost": {
+            "dense_macs": 655360,
+            "events": 64,
+            "neural_calls": 1,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "speech",
+            "revision": 1,
+            "run_id": "resumed",
+            "state_digest": "8e90a27f07d0a883531294fdb8c848208723281b27ddfe9c5389cb4548360a64"
+          },
+          "operation_id": "speech:000"
+        },
+        "process_id": "speech",
+        "run_id": "resumed",
+        "sequence": 83
+      },
+      {
+        "kind": "complete",
+        "payload": {
+          "frontier": {
+            "epoch": 0,
+            "process_id": "speech",
+            "revision": 1,
+            "run_id": "resumed",
+            "state_digest": "e1e97515242466000f26367fea4db3e068c2081bb12f3c091c3c03b150404771"
+          },
+          "operation_id": "speech:000",
+          "outcome": "succeeded"
+        },
+        "process_id": "speech",
+        "run_id": "resumed",
+        "sequence": 84
+      },
+      {
+        "kind": "admit",
+        "payload": {
+          "action": "initialize",
+          "cost": {
+            "dense_macs": 1048576,
+            "events": 64,
+            "neural_calls": 1,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "text",
+            "revision": 1,
+            "run_id": "resumed",
+            "state_digest": "1b472f3f29ea0ec3f761ea690049a091e8ec095c2d6a1c152a6214e607773f79"
+          },
+          "operation_id": "text:000"
+        },
+        "process_id": "text",
+        "run_id": "resumed",
+        "sequence": 85
+      },
+      {
+        "kind": "complete",
+        "payload": {
+          "frontier": {
+            "epoch": 0,
+            "process_id": "text",
+            "revision": 1,
+            "run_id": "resumed",
+            "state_digest": "3eb803a136fe77bee8c27c0bef4b97da4628bf5d0874b49530461f235ef49925"
+          },
+          "operation_id": "text:000",
+          "outcome": "succeeded"
+        },
+        "process_id": "text",
+        "run_id": "resumed",
+        "sequence": 86
+      },
+      {
+        "kind": "admit",
+        "payload": {
+          "action": "readout",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 1
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "text",
+            "revision": 2,
+            "run_id": "resumed",
+            "state_digest": "3eb803a136fe77bee8c27c0bef4b97da4628bf5d0874b49530461f235ef49925"
+          },
+          "operation_id": "text:001"
+        },
+        "process_id": "text",
+        "run_id": "resumed",
+        "sequence": 87
+      },
+      {
+        "kind": "complete",
+        "payload": {
+          "frontier": {
+            "epoch": 0,
+            "process_id": "text",
+            "revision": 2,
+            "run_id": "resumed",
+            "state_digest": "0c3031a512721d2dbbef59c6ab50a8c9610148067d77be51d1553c1e57f0187e"
+          },
+          "operation_id": "text:001",
+          "outcome": "succeeded"
+        },
+        "process_id": "text",
+        "run_id": "resumed",
+        "sequence": 88
+      },
+      {
+        "kind": "admit",
+        "payload": {
+          "action": "advance",
+          "cost": {
+            "dense_macs": 16384,
+            "events": 1,
+            "neural_calls": 1,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "text",
+            "revision": 3,
+            "run_id": "resumed",
+            "state_digest": "0c3031a512721d2dbbef59c6ab50a8c9610148067d77be51d1553c1e57f0187e"
+          },
+          "operation_id": "text:002"
+        },
+        "process_id": "text",
+        "run_id": "resumed",
+        "sequence": 89
+      },
+      {
+        "kind": "complete",
+        "payload": {
+          "frontier": {
+            "epoch": 0,
+            "process_id": "text",
+            "revision": 3,
+            "run_id": "resumed",
+            "state_digest": "d10476b223e7a42f552c37375adb13c0b8d9ca76c0a9980c400249b986e38f62"
+          },
+          "operation_id": "text:002",
+          "outcome": "succeeded"
+        },
+        "process_id": "text",
+        "run_id": "resumed",
+        "sequence": 90
+      },
+      {
+        "kind": "admit",
+        "payload": {
+          "action": "readout",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 1
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "text",
+            "revision": 4,
+            "run_id": "resumed",
+            "state_digest": "d10476b223e7a42f552c37375adb13c0b8d9ca76c0a9980c400249b986e38f62"
+          },
+          "operation_id": "text:003"
+        },
+        "process_id": "text",
+        "run_id": "resumed",
+        "sequence": 91
+      },
+      {
+        "kind": "complete",
+        "payload": {
+          "frontier": {
+            "epoch": 0,
+            "process_id": "text",
+            "revision": 4,
+            "run_id": "resumed",
+            "state_digest": "fe99e38f4da06ebf9da53f31047fc5c11c77719e98175d7ecb6c1795ffc4e7de"
+          },
+          "operation_id": "text:003",
+          "outcome": "succeeded"
+        },
+        "process_id": "text",
+        "run_id": "resumed",
+        "sequence": 92
+      },
+      {
+        "kind": "admit",
+        "payload": {
+          "action": "advance",
+          "cost": {
+            "dense_macs": 16384,
+            "events": 1,
+            "neural_calls": 1,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "text",
+            "revision": 5,
+            "run_id": "resumed",
+            "state_digest": "fe99e38f4da06ebf9da53f31047fc5c11c77719e98175d7ecb6c1795ffc4e7de"
+          },
+          "operation_id": "text:004"
+        },
+        "process_id": "text",
+        "run_id": "resumed",
+        "sequence": 93
+      },
+      {
+        "kind": "complete",
+        "payload": {
+          "frontier": {
+            "epoch": 0,
+            "process_id": "text",
+            "revision": 5,
+            "run_id": "resumed",
+            "state_digest": "c2c6d8e1e5dd14f2f94502e1bec002eb4afb0d0a9c0b55e814be63d0ee517041"
+          },
+          "operation_id": "text:004",
+          "outcome": "succeeded"
+        },
+        "process_id": "text",
+        "run_id": "resumed",
+        "sequence": 94
+      },
+      {
+        "kind": "admit",
+        "payload": {
+          "action": "readout",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 1
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "text",
+            "revision": 6,
+            "run_id": "resumed",
+            "state_digest": "c2c6d8e1e5dd14f2f94502e1bec002eb4afb0d0a9c0b55e814be63d0ee517041"
+          },
+          "operation_id": "text:005"
+        },
+        "process_id": "text",
+        "run_id": "resumed",
+        "sequence": 95
+      },
+      {
+        "kind": "complete",
+        "payload": {
+          "frontier": {
+            "epoch": 0,
+            "process_id": "text",
+            "revision": 6,
+            "run_id": "resumed",
+            "state_digest": "1beb7ccb43b39b0adc068c43cf7324d87e1c4e6b1159423d2c54355e171bdaaf"
+          },
+          "operation_id": "text:005",
+          "outcome": "succeeded"
+        },
+        "process_id": "text",
+        "run_id": "resumed",
+        "sequence": 96
+      },
+      {
+        "kind": "admit",
+        "payload": {
+          "action": "advance",
+          "cost": {
+            "dense_macs": 16384,
+            "events": 1,
+            "neural_calls": 1,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "text",
+            "revision": 7,
+            "run_id": "resumed",
+            "state_digest": "1beb7ccb43b39b0adc068c43cf7324d87e1c4e6b1159423d2c54355e171bdaaf"
+          },
+          "operation_id": "text:006"
+        },
+        "process_id": "text",
+        "run_id": "resumed",
+        "sequence": 97
+      },
+      {
+        "kind": "complete",
+        "payload": {
+          "frontier": {
+            "epoch": 0,
+            "process_id": "text",
+            "revision": 7,
+            "run_id": "resumed",
+            "state_digest": "5a40ec131987c3397a419892f7aef902d6e07451eee0a2771a6a768765f5bac0"
+          },
+          "operation_id": "text:006",
+          "outcome": "succeeded"
+        },
+        "process_id": "text",
+        "run_id": "resumed",
+        "sequence": 98
+      },
+      {
+        "kind": "admit",
+        "payload": {
+          "action": "readout",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 1
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "text",
+            "revision": 8,
+            "run_id": "resumed",
+            "state_digest": "5a40ec131987c3397a419892f7aef902d6e07451eee0a2771a6a768765f5bac0"
+          },
+          "operation_id": "text:007"
+        },
+        "process_id": "text",
+        "run_id": "resumed",
+        "sequence": 99
+      },
+      {
+        "kind": "complete",
+        "payload": {
+          "frontier": {
+            "epoch": 0,
+            "process_id": "text",
+            "revision": 8,
+            "run_id": "resumed",
+            "state_digest": "685eeaa61316d5eb1a9de22ae6ecfc96d04d259a5e92b439754b58653a202923"
+          },
+          "operation_id": "text:007",
+          "outcome": "succeeded"
+        },
+        "process_id": "text",
+        "run_id": "resumed",
+        "sequence": 100
+      },
+      {
+        "kind": "admit",
+        "payload": {
+          "action": "advance",
+          "cost": {
+            "dense_macs": 16384,
+            "events": 1,
+            "neural_calls": 1,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "text",
+            "revision": 9,
+            "run_id": "resumed",
+            "state_digest": "685eeaa61316d5eb1a9de22ae6ecfc96d04d259a5e92b439754b58653a202923"
+          },
+          "operation_id": "text:008"
+        },
+        "process_id": "text",
+        "run_id": "resumed",
+        "sequence": 101
+      },
+      {
+        "kind": "complete",
+        "payload": {
+          "frontier": {
+            "epoch": 0,
+            "process_id": "text",
+            "revision": 9,
+            "run_id": "resumed",
+            "state_digest": "7e7c963b1b628e324b855c33b0a9746a6fc308697b5927998c2ae678651b9026"
+          },
+          "operation_id": "text:008",
+          "outcome": "succeeded"
+        },
+        "process_id": "text",
+        "run_id": "resumed",
+        "sequence": 102
+      },
+      {
+        "kind": "admit",
+        "payload": {
+          "action": "readout",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 1
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "text",
+            "revision": 10,
+            "run_id": "resumed",
+            "state_digest": "7e7c963b1b628e324b855c33b0a9746a6fc308697b5927998c2ae678651b9026"
+          },
+          "operation_id": "text:009"
+        },
+        "process_id": "text",
+        "run_id": "resumed",
+        "sequence": 103
+      },
+      {
+        "kind": "complete",
+        "payload": {
+          "frontier": {
+            "epoch": 0,
+            "process_id": "text",
+            "revision": 10,
+            "run_id": "resumed",
+            "state_digest": "556232167c8da43c00456e52f762f2a348949a7c88b733c6e09afce61498fd62"
+          },
+          "operation_id": "text:009",
+          "outcome": "succeeded"
+        },
+        "process_id": "text",
+        "run_id": "resumed",
+        "sequence": 104
+      }
+    ],
+    "operations": [
+      {
+        "operation_id": "image:000",
+        "outcome": "succeeded",
+        "process_id": "image",
+        "result_digest": "f0f624db9ccaa21ba0da44be5bb7c5482cebec3b984de4f722444718bd7b46de",
+        "run_id": "resumed",
+        "ticket": {
+          "action": "initialize",
+          "cost": {
+            "dense_macs": 254464,
+            "events": 28,
+            "neural_calls": 1,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "image",
+            "revision": 1,
+            "run_id": "resumed",
+            "state_digest": "c6d2c9d18ab14376bebcb9365ffe58a23fafe6dc8e20925c2f8403c787cb3c30"
+          },
+          "operation_id": "image:000"
+        }
+      },
+      {
+        "operation_id": "speech:000",
+        "outcome": "succeeded",
+        "process_id": "speech",
+        "result_digest": "e1e97515242466000f26367fea4db3e068c2081bb12f3c091c3c03b150404771",
+        "run_id": "resumed",
+        "ticket": {
+          "action": "initialize",
+          "cost": {
+            "dense_macs": 655360,
+            "events": 64,
+            "neural_calls": 1,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "speech",
+            "revision": 1,
+            "run_id": "resumed",
+            "state_digest": "8e90a27f07d0a883531294fdb8c848208723281b27ddfe9c5389cb4548360a64"
+          },
+          "operation_id": "speech:000"
+        }
+      },
+      {
+        "operation_id": "text:000",
+        "outcome": "succeeded",
+        "process_id": "text",
+        "result_digest": "3eb803a136fe77bee8c27c0bef4b97da4628bf5d0874b49530461f235ef49925",
+        "run_id": "resumed",
+        "ticket": {
+          "action": "initialize",
+          "cost": {
+            "dense_macs": 1048576,
+            "events": 64,
+            "neural_calls": 1,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "text",
+            "revision": 1,
+            "run_id": "resumed",
+            "state_digest": "1b472f3f29ea0ec3f761ea690049a091e8ec095c2d6a1c152a6214e607773f79"
+          },
+          "operation_id": "text:000"
+        }
+      },
+      {
+        "operation_id": "text:001",
+        "outcome": "succeeded",
+        "process_id": "text",
+        "result_digest": "0c3031a512721d2dbbef59c6ab50a8c9610148067d77be51d1553c1e57f0187e",
+        "run_id": "resumed",
+        "ticket": {
+          "action": "readout",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 1
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "text",
+            "revision": 2,
+            "run_id": "resumed",
+            "state_digest": "3eb803a136fe77bee8c27c0bef4b97da4628bf5d0874b49530461f235ef49925"
+          },
+          "operation_id": "text:001"
+        }
+      },
+      {
+        "operation_id": "text:002",
+        "outcome": "succeeded",
+        "process_id": "text",
+        "result_digest": "d10476b223e7a42f552c37375adb13c0b8d9ca76c0a9980c400249b986e38f62",
+        "run_id": "resumed",
+        "ticket": {
+          "action": "advance",
+          "cost": {
+            "dense_macs": 16384,
+            "events": 1,
+            "neural_calls": 1,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "text",
+            "revision": 3,
+            "run_id": "resumed",
+            "state_digest": "0c3031a512721d2dbbef59c6ab50a8c9610148067d77be51d1553c1e57f0187e"
+          },
+          "operation_id": "text:002"
+        }
+      },
+      {
+        "operation_id": "text:003",
+        "outcome": "succeeded",
+        "process_id": "text",
+        "result_digest": "fe99e38f4da06ebf9da53f31047fc5c11c77719e98175d7ecb6c1795ffc4e7de",
+        "run_id": "resumed",
+        "ticket": {
+          "action": "readout",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 1
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "text",
+            "revision": 4,
+            "run_id": "resumed",
+            "state_digest": "d10476b223e7a42f552c37375adb13c0b8d9ca76c0a9980c400249b986e38f62"
+          },
+          "operation_id": "text:003"
+        }
+      },
+      {
+        "operation_id": "text:004",
+        "outcome": "succeeded",
+        "process_id": "text",
+        "result_digest": "c2c6d8e1e5dd14f2f94502e1bec002eb4afb0d0a9c0b55e814be63d0ee517041",
+        "run_id": "resumed",
+        "ticket": {
+          "action": "advance",
+          "cost": {
+            "dense_macs": 16384,
+            "events": 1,
+            "neural_calls": 1,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "text",
+            "revision": 5,
+            "run_id": "resumed",
+            "state_digest": "fe99e38f4da06ebf9da53f31047fc5c11c77719e98175d7ecb6c1795ffc4e7de"
+          },
+          "operation_id": "text:004"
+        }
+      },
+      {
+        "operation_id": "text:005",
+        "outcome": "succeeded",
+        "process_id": "text",
+        "result_digest": "1beb7ccb43b39b0adc068c43cf7324d87e1c4e6b1159423d2c54355e171bdaaf",
+        "run_id": "resumed",
+        "ticket": {
+          "action": "readout",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 1
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "text",
+            "revision": 6,
+            "run_id": "resumed",
+            "state_digest": "c2c6d8e1e5dd14f2f94502e1bec002eb4afb0d0a9c0b55e814be63d0ee517041"
+          },
+          "operation_id": "text:005"
+        }
+      },
+      {
+        "operation_id": "text:006",
+        "outcome": "succeeded",
+        "process_id": "text",
+        "result_digest": "5a40ec131987c3397a419892f7aef902d6e07451eee0a2771a6a768765f5bac0",
+        "run_id": "resumed",
+        "ticket": {
+          "action": "advance",
+          "cost": {
+            "dense_macs": 16384,
+            "events": 1,
+            "neural_calls": 1,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "text",
+            "revision": 7,
+            "run_id": "resumed",
+            "state_digest": "1beb7ccb43b39b0adc068c43cf7324d87e1c4e6b1159423d2c54355e171bdaaf"
+          },
+          "operation_id": "text:006"
+        }
+      },
+      {
+        "operation_id": "text:007",
+        "outcome": "succeeded",
+        "process_id": "text",
+        "result_digest": "685eeaa61316d5eb1a9de22ae6ecfc96d04d259a5e92b439754b58653a202923",
+        "run_id": "resumed",
+        "ticket": {
+          "action": "readout",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 1
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "text",
+            "revision": 8,
+            "run_id": "resumed",
+            "state_digest": "5a40ec131987c3397a419892f7aef902d6e07451eee0a2771a6a768765f5bac0"
+          },
+          "operation_id": "text:007"
+        }
+      },
+      {
+        "operation_id": "text:008",
+        "outcome": "succeeded",
+        "process_id": "text",
+        "result_digest": "7e7c963b1b628e324b855c33b0a9746a6fc308697b5927998c2ae678651b9026",
+        "run_id": "resumed",
+        "ticket": {
+          "action": "advance",
+          "cost": {
+            "dense_macs": 16384,
+            "events": 1,
+            "neural_calls": 1,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "text",
+            "revision": 9,
+            "run_id": "resumed",
+            "state_digest": "685eeaa61316d5eb1a9de22ae6ecfc96d04d259a5e92b439754b58653a202923"
+          },
+          "operation_id": "text:008"
+        }
+      },
+      {
+        "operation_id": "text:009",
+        "outcome": "succeeded",
+        "process_id": "text",
+        "result_digest": "556232167c8da43c00456e52f762f2a348949a7c88b733c6e09afce61498fd62",
+        "run_id": "resumed",
+        "ticket": {
+          "action": "readout",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 1
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "text",
+            "revision": 10,
+            "run_id": "resumed",
+            "state_digest": "7e7c963b1b628e324b855c33b0a9746a6fc308697b5927998c2ae678651b9026"
+          },
+          "operation_id": "text:009"
+        }
+      }
+    ],
+    "processes": [
+      {
+        "actions": [
+          "initialize",
+          "readout",
+          "stop"
+        ],
+        "binding": {
+          "legal_actions_digest": "c758fd86015a1b87a6a5d22a5476180736928cbd425036deec6538e7497bd328",
+          "model_generation": "30da62fb1311a4486248bd25f20bbd314efd26690ac1c6172a36a302ed650366",
+          "objective_digest": "d43603d76685ed5cfe7445a3fd422257660704bf17b93aa224e820f30ea69449",
+          "resource_profile_digest": "aba84995884236972740dad33850de26a25006f0721e86f3b48fd48fcdf412aa",
+          "support_digest": "b403e76033648e7514496f9919fe746174f39e7e19546105ff0fc740f49f26a0"
+        },
+        "epoch": 0,
+        "pending_operation": null,
+        "process_id": "image",
+        "revision": 1,
+        "run_id": "resumed",
+        "state_digest": "f0f624db9ccaa21ba0da44be5bb7c5482cebec3b984de4f722444718bd7b46de",
+        "status": "active"
+      },
+      {
+        "actions": [
+          "initialize",
+          "readout",
+          "stop"
+        ],
+        "binding": {
+          "legal_actions_digest": "c758fd86015a1b87a6a5d22a5476180736928cbd425036deec6538e7497bd328",
+          "model_generation": "30da62fb1311a4486248bd25f20bbd314efd26690ac1c6172a36a302ed650366",
+          "objective_digest": "d43603d76685ed5cfe7445a3fd422257660704bf17b93aa224e820f30ea69449",
+          "resource_profile_digest": "aba84995884236972740dad33850de26a25006f0721e86f3b48fd48fcdf412aa",
+          "support_digest": "638829ee71561092f5a414a5dee170976860d79f90a287e5b12af995d36b8b75"
+        },
+        "epoch": 0,
+        "pending_operation": null,
+        "process_id": "speech",
+        "revision": 1,
+        "run_id": "resumed",
+        "state_digest": "e1e97515242466000f26367fea4db3e068c2081bb12f3c091c3c03b150404771",
+        "status": "active"
+      },
+      {
+        "actions": [
+          "advance",
+          "initialize",
+          "readout",
+          "stop"
+        ],
+        "binding": {
+          "legal_actions_digest": "302a8164b92acc9d969abd1358bf6c81bf4c25ea32a774369b786bf3cf6bbcd9",
+          "model_generation": "30da62fb1311a4486248bd25f20bbd314efd26690ac1c6172a36a302ed650366",
+          "objective_digest": "d43603d76685ed5cfe7445a3fd422257660704bf17b93aa224e820f30ea69449",
+          "resource_profile_digest": "aba84995884236972740dad33850de26a25006f0721e86f3b48fd48fcdf412aa",
+          "support_digest": "9587f28e5ab6121bd931f48dddfc8bc6c99ac9cd9f5c76324f37bd07d1558832"
+        },
+        "epoch": 0,
+        "pending_operation": null,
+        "process_id": "text",
+        "revision": 10,
+        "run_id": "resumed",
+        "state_digest": "556232167c8da43c00456e52f762f2a348949a7c88b733c6e09afce61498fd62",
+        "status": "active"
+      }
+    ],
+    "run": {
+      "initial": {
+        "dense_macs": 2532864,
+        "events": 171,
+        "neural_calls": 20,
+        "output_bytes": 19536
+      },
+      "maximum_operations": 1024,
+      "objective": "d43603d76685ed5cfe7445a3fd422257660704bf17b93aa224e820f30ea69449",
+      "remaining": {
+        "dense_macs": 508928,
+        "events": 11,
+        "neural_calls": 13,
+        "output_bytes": 19531
+      },
+      "run_id": "resumed",
+      "used_operations": 12
+    }
+  },
+  "initial_equal": {
+    "image": true,
+    "speech": true,
+    "text": true
+  },
+  "input_digests": {
+    "image": "091a076d33f70403c1e42e65b908d46c9420d7cc0bf3a14708643cb27906ef3d",
+    "speech": "df526ae97249b368007cf649fc7fb3fb7fb4783e6c2f7cb8feaf3a3422645ce2",
+    "text": "ea9807c035aae281a9e71522aade8306de9c174babcc6cc6779ac3f4e71a10ed"
+  },
+  "negative_probes": {
+    "constructor_wrong_binding": {
+      "error": "owner and adapter immutable bindings differ",
+      "facts": {
+        "no_neural_call": true,
+        "owner_unchanged": true,
+        "rejected": true,
+        "state_and_rng_unchanged": true
+      },
+      "passed": true
+    },
+    "duplicate_operation_id": {
+      "error": "operation already admitted",
+      "facts": {
+        "no_neural_call": true,
+        "owner_unchanged": true,
+        "rejected": true,
+        "state_and_rng_unchanged": true
+      },
+      "passed": true
+    },
+    "external_feedback_rejected": {
+      "error": "generation accepts only its own pending emission",
+      "facts": {
+        "no_neural_call": true,
+        "owner_unchanged": true,
+        "rejected": true,
+        "state_and_rng_unchanged": true
+      },
+      "passed": true
+    },
+    "image_cannot_advance": {
+      "error": "action is illegal in the actual process phase",
+      "facts": {
+        "no_neural_call": true,
+        "owner_unchanged": true,
+        "rejected": true,
+        "state_and_rng_unchanged": true
+      },
+      "passed": true
+    },
+    "image_cannot_reinitialize": {
+      "error": "action is illegal in the actual process phase",
+      "facts": {
+        "no_neural_call": true,
+        "owner_unchanged": true,
+        "rejected": true,
+        "state_and_rng_unchanged": true
+      },
+      "passed": true
+    },
+    "image_no_extra_readout_context": {
+      "error": "generation accepts only its own pending emission",
+      "facts": {
+        "no_neural_call": true,
+        "owner_unchanged": true,
+        "rejected": true,
+        "state_and_rng_unchanged": true
+      },
+      "passed": true
+    },
+    "no_budget_before_model": {
+      "error": "budget exhausted",
+      "facts": {
+        "no_neural_call": true,
+        "owner_unchanged": true,
+        "rejected": true,
+        "state_and_rng_unchanged": true
+      },
+      "passed": true
+    },
+    "readout_before_initialize": {
+      "error": "action is illegal in the actual process phase",
+      "facts": {
+        "no_neural_call": true,
+        "owner_unchanged": true,
+        "rejected": true,
+        "state_and_rng_unchanged": true
+      },
+      "passed": true
+    },
+    "registration_wrong_binding": {
+      "error": "owner and adapter immutable bindings differ",
+      "facts": {
+        "no_neural_call": true,
+        "owner_unchanged": true,
+        "rejected": true,
+        "state_and_rng_unchanged": true
+      },
+      "passed": true
+    },
+    "required_video_unavailable": {
+      "error": "required modality unavailable: video",
+      "facts": {
+        "no_neural_call": true,
+        "owner_unchanged": true,
+        "rejected": true,
+        "state_and_rng_unchanged": true
+      },
+      "passed": true
+    },
+    "restore_wrong_binding": {
+      "error": "owner and adapter immutable bindings differ",
+      "facts": {
+        "no_neural_call": true,
+        "owner_unchanged": true,
+        "rejected": true,
+        "state_and_rng_unchanged": true
+      },
+      "passed": true
+    },
+    "speech_cannot_advance": {
+      "error": "action is illegal in the actual process phase",
+      "facts": {
+        "no_neural_call": true,
+        "owner_unchanged": true,
+        "rejected": true,
+        "state_and_rng_unchanged": true
+      },
+      "passed": true
+    },
+    "speech_cannot_reinitialize": {
+      "error": "action is illegal in the actual process phase",
+      "facts": {
+        "no_neural_call": true,
+        "owner_unchanged": true,
+        "rejected": true,
+        "state_and_rng_unchanged": true
+      },
+      "passed": true
+    },
+    "speech_no_extra_readout_context": {
+      "error": "generation accepts only its own pending emission",
+      "facts": {
+        "no_neural_call": true,
+        "owner_unchanged": true,
+        "rejected": true,
+        "state_and_rng_unchanged": true
+      },
+      "passed": true
+    },
+    "uncommitted_tensor_substitution": {
+      "error": "failed process or uncommitted local state",
+      "facts": {
+        "no_neural_call": true,
+        "owner_unchanged": true,
+        "rejected": true,
+        "state_and_rng_unchanged": true
+      },
+      "passed": true
+    }
+  },
+  "snapshots": {
+    "image": {
+      "bytes": 3677,
+      "owner_freshness_proved_by_file": false,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/real_forward_interface_actual_rog_v1/work/hepta-real-forward-v1-itmcmga3/private_results/image.snapshot.pt",
+      "payload_digest": "f0f624db9ccaa21ba0da44be5bb7c5482cebec3b984de4f722444718bd7b46de",
+      "sha256": "1a28e50923856b08f0c5549ba7fe6ac1e7917a067cb07a48ace4a335b114b420",
+      "tensors": [
+        {
+          "dtype": "torch.float32",
+          "logical_bytes": 128,
+          "path": "/states/0/0",
+          "shape": [
+            1,
+            32
+          ],
+          "storage_bytes": 128
+        },
+        {
+          "dtype": "torch.float32",
+          "logical_bytes": 128,
+          "path": "/states/0/1",
+          "shape": [
+            1,
+            32
+          ],
+          "storage_bytes": 128
+        },
+        {
+          "dtype": "torch.float32",
+          "logical_bytes": 128,
+          "path": "/states/1/0",
+          "shape": [
+            1,
+            32
+          ],
+          "storage_bytes": 128
+        },
+        {
+          "dtype": "torch.float32",
+          "logical_bytes": 128,
+          "path": "/states/1/1",
+          "shape": [
+            1,
+            32
+          ],
+          "storage_bytes": 128
+        }
+      ]
+    },
+    "speech": {
+      "bytes": 3677,
+      "owner_freshness_proved_by_file": false,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/real_forward_interface_actual_rog_v1/work/hepta-real-forward-v1-itmcmga3/private_results/speech.snapshot.pt",
+      "payload_digest": "e1e97515242466000f26367fea4db3e068c2081bb12f3c091c3c03b150404771",
+      "sha256": "83866d6fa5a276688e3fa0b4d5c130a279155d034318301d18d69800136c03ab",
+      "tensors": [
+        {
+          "dtype": "torch.float32",
+          "logical_bytes": 128,
+          "path": "/states/0/0",
+          "shape": [
+            1,
+            32
+          ],
+          "storage_bytes": 128
+        },
+        {
+          "dtype": "torch.float32",
+          "logical_bytes": 128,
+          "path": "/states/0/1",
+          "shape": [
+            1,
+            32
+          ],
+          "storage_bytes": 128
+        },
+        {
+          "dtype": "torch.float32",
+          "logical_bytes": 128,
+          "path": "/states/1/0",
+          "shape": [
+            1,
+            32
+          ],
+          "storage_bytes": 128
+        },
+        {
+          "dtype": "torch.float32",
+          "logical_bytes": 128,
+          "path": "/states/1/1",
+          "shape": [
+            1,
+            32
+          ],
+          "storage_bytes": 128
+        }
+      ]
+    },
+    "text": {
+      "bytes": 9173,
+      "owner_freshness_proved_by_file": false,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/real_forward_interface_actual_rog_v1/work/hepta-real-forward-v1-itmcmga3/private_results/text.snapshot.pt",
+      "payload_digest": "556232167c8da43c00456e52f762f2a348949a7c88b733c6e09afce61498fd62",
+      "sha256": "c3bc9feb65e82e57fafdec83b6db1fd8b797e5f9873b9407f5f886558a726a54",
+      "tensors": [
+        {
+          "dtype": "torch.int64",
+          "logical_bytes": 8,
+          "path": "/pending",
+          "shape": [
+            1,
+            1
+          ],
+          "storage_bytes": 8
+        },
+        {
+          "dtype": "torch.uint8",
+          "logical_bytes": 5056,
+          "path": "/rng_state",
+          "shape": [
+            5056
+          ],
+          "storage_bytes": 5056
+        },
+        {
+          "dtype": "torch.float32",
+          "logical_bytes": 128,
+          "path": "/states/0/0",
+          "shape": [
+            1,
+            32
+          ],
+          "storage_bytes": 128
+        },
+        {
+          "dtype": "torch.float32",
+          "logical_bytes": 128,
+          "path": "/states/0/1",
+          "shape": [
+            1,
+            32
+          ],
+          "storage_bytes": 128
+        },
+        {
+          "dtype": "torch.float32",
+          "logical_bytes": 128,
+          "path": "/states/1/0",
+          "shape": [
+            1,
+            32
+          ],
+          "storage_bytes": 128
+        },
+        {
+          "dtype": "torch.float32",
+          "logical_bytes": 128,
+          "path": "/states/1/1",
+          "shape": [
+            1,
+            32
+          ],
+          "storage_bytes": 128
+        }
+      ]
+    }
+  }
+}
