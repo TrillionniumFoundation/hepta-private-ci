@@ -1,0 +1,39 @@
+{
+  "schema": "hepta.hcsn.finite-error-guided-rule-patch.v1",
+  "trials": [
+    {
+      "rule": "repair_bridge_forward",
+      "exact_closures": 12,
+      "target_exact": 12,
+      "program_digest": "1d7a1d84483d973f6ed40bf2322924a24c44b8950b8791be5886ab21b0549ec6",
+      "accepted": true
+    },
+    {
+      "rule": "repair_bridge_reverse",
+      "exact_closures": 8,
+      "target_exact": 11,
+      "program_digest": "e28d7642e48064d8ef2665f25b44f4f1415ea7dab4580fd65900413250f2914d",
+      "accepted": false
+    }
+  ],
+  "selected_rule": "repair_bridge_forward",
+  "candidate_count": 2,
+  "predecessor_model_id": "4d8f1d29e2d2affc66d4047062297c34ed092d484a77add080622c293bbf92c3",
+  "model_id": "743847e6cf5e638ab15a544ef33348d7741798e71e7626cc5e127054bffdb6dc",
+  "selected_program_digest": "1d7a1d84483d973f6ed40bf2322924a24c44b8950b8791be5886ab21b0549ec6",
+  "selected_program_file_sha256": "6bbfa2c221d513242eed543b8484aeec3b638ac929274101c1615f0714935b7c",
+  "temporal_gate_weights_sha256": "db10125011f72f0a51aa4f23a95f2de6836cb463bfe1ea8490cc21789ffa0965",
+  "error_source_sha256": "e2bf2b63a7f0eaece14a7c8cf71139c4b0f774d270f9c1b97078fe5bc3ec307f",
+  "future_examples_seen": 0,
+  "optimizer_steps": 0,
+  "backward_calls": 0,
+  "patch_certificate": {
+    "preserved_conjunction_rows": 819,
+    "appended_conjunction_rows": 36,
+    "preserved_old_or_columns": 1236,
+    "added_conclusion_edges": 36,
+    "parent_weights_sha256": "a89f965ae84cb71c139ccd71a35f52cf29dd79f6a936fc2e7d0b33ea04732a71",
+    "candidate_weights_sha256": "d79fadefb0465e0318f9ab2a09195b8ac3bb7b61cb96abc8546dd2d066265ca2",
+    "certificate": "New conjunctions require the external bridge predicate. If bridge is empty, every new unit is zero at every round; old weights and old state generator are identical."
+  }
+}

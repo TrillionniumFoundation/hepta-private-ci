@@ -1,0 +1,101 @@
+{
+  "schema": "hepta.hcsn.typed-horn-qualification-result.v1",
+  "passed": true,
+  "protocol_id": "8f0d3208dd9cbab95b626f39598a716bca9138ea41fc9c0e759c58f7d470f634",
+  "selected_model_id": "743847e6cf5e638ab15a544ef33348d7741798e71e7626cc5e127054bffdb6dc",
+  "source_rule_count": 23,
+  "relation_count": 34,
+  "canonical_atoms": 417,
+  "canonical_ground_rule_neurons": 855,
+  "canonical_stored_parameters": 4857,
+  "candidate_count": 2,
+  "development_cases": 12,
+  "parent_development_exact": 6,
+  "selected_development_exact": 12,
+  "future_cases": 44,
+  "future_exact_closures": 44,
+  "future_positive_action_queries": 13,
+  "future_max_path_length": 10,
+  "future_max_rounds": 16,
+  "unique_development_relation_patterns": 6,
+  "unique_future_relation_patterns": 21,
+  "pattern_overlap": 0,
+  "equivariance_checks": 6,
+  "capacity_models": {
+    "6": {
+      "atoms": 417,
+      "ground_rules": 855,
+      "stored_parameters": 4857
+    },
+    "7": {
+      "atoms": 492,
+      "ground_rules": 1123,
+      "stored_parameters": 6302
+    },
+    "8": {
+      "atoms": 575,
+      "ground_rules": 1447,
+      "stored_parameters": 8039
+    },
+    "9": {
+      "atoms": 666,
+      "ground_rules": 1833,
+      "stored_parameters": 10098
+    },
+    "10": {
+      "atoms": 765,
+      "ground_rules": 2287,
+      "stored_parameters": 12509
+    },
+    "11": {
+      "atoms": 872,
+      "ground_rules": 2815,
+      "stored_parameters": 15302
+    }
+  },
+  "ablations": {
+    "remove_bridge_rule": {
+      "cases": 44,
+      "exact_closures": 0,
+      "exact_target_queries": 31
+    },
+    "remove_recursive_rule": {
+      "cases": 44,
+      "exact_closures": 0,
+      "exact_target_queries": 31
+    },
+    "reset_history_each_event": {
+      "cases": 44,
+      "exact_closures": 36,
+      "exact_target_queries": 37
+    }
+  },
+  "numeric_checks": {
+    "exact_integer_outputs": 1272,
+    "minimum_boolean_margin_q": 8388608
+  },
+  "native_calls": {
+    "renewal_step": 129,
+    "dense_readout": 41525,
+    "lowpass_q24": 1548
+  },
+  "native_infer_seconds": 9.134120597991569,
+  "symbolic_reference_seconds": 0.33342628702666843,
+  "compile_seconds": 7.8319083619935554,
+  "optimizer_steps": 0,
+  "backward_calls": 0,
+  "gpu_used": false,
+  "frozen_parent_sources_unchanged": true,
+  "frozen_elf_unchanged": true,
+  "packing_median_speedup": 1.4555918389995701,
+  "elapsed_seconds": 62.839910374998,
+  "limits": [
+    "finite typed inputs; no raw-language or image grounding",
+    "23 human-specified semantic rules",
+    "finite error-guided grammar repair is not open-ended knowledge discovery",
+    "domain growth recompiles grounded weights",
+    "host thresholds and scheduling remain",
+    "predicted effects do not execute tools",
+    "reference is a valid same-information symbolic baseline"
+  ]
+}

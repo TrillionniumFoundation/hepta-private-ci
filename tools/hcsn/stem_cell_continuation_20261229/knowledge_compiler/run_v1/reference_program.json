@@ -1,0 +1,913 @@
+{
+  "relations": [
+    {
+      "name": "road",
+      "types": [
+        "Node",
+        "Node"
+      ],
+      "source": "input"
+    },
+    {
+      "name": "bridge",
+      "types": [
+        "Node",
+        "Node"
+      ],
+      "source": "input"
+    },
+    {
+      "name": "available",
+      "types": [
+        "Node"
+      ],
+      "source": "input"
+    },
+    {
+      "name": "blocked",
+      "types": [
+        "Node"
+      ],
+      "source": "input"
+    },
+    {
+      "name": "at",
+      "types": [
+        "User",
+        "Node"
+      ],
+      "source": "input"
+    },
+    {
+      "name": "grant",
+      "types": [
+        "User",
+        "Node"
+      ],
+      "source": "input"
+    },
+    {
+      "name": "delegates",
+      "types": [
+        "User",
+        "User"
+      ],
+      "source": "input"
+    },
+    {
+      "name": "risk_seed",
+      "types": [
+        "Node"
+      ],
+      "source": "input"
+    },
+    {
+      "name": "isolated",
+      "types": [
+        "Node"
+      ],
+      "source": "input"
+    },
+    {
+      "name": "completed",
+      "types": [
+        "Task"
+      ],
+      "source": "input"
+    },
+    {
+      "name": "execution_ack",
+      "types": [
+        "User",
+        "Task"
+      ],
+      "source": "input"
+    },
+    {
+      "name": "root_task",
+      "types": [
+        "Task"
+      ],
+      "source": "input"
+    },
+    {
+      "name": "prerequisite",
+      "types": [
+        "Task",
+        "Task",
+        "Task"
+      ],
+      "source": "input"
+    },
+    {
+      "name": "assigned",
+      "types": [
+        "User",
+        "Task"
+      ],
+      "source": "input"
+    },
+    {
+      "name": "location",
+      "types": [
+        "Task",
+        "Node"
+      ],
+      "source": "input"
+    },
+    {
+      "name": "request",
+      "types": [
+        "User",
+        "Task"
+      ],
+      "source": "input"
+    },
+    {
+      "name": "history_safe",
+      "types": [],
+      "source": "temporal"
+    },
+    {
+      "name": "evidence_held",
+      "types": [],
+      "source": "temporal"
+    },
+    {
+      "name": "ready_window",
+      "types": [],
+      "source": "temporal"
+    },
+    {
+      "name": "edge",
+      "types": [
+        "Node",
+        "Node"
+      ],
+      "source": "derived"
+    },
+    {
+      "name": "route",
+      "types": [
+        "Node",
+        "Node"
+      ],
+      "source": "derived"
+    },
+    {
+      "name": "permit",
+      "types": [
+        "User",
+        "Node"
+      ],
+      "source": "derived"
+    },
+    {
+      "name": "affected",
+      "types": [
+        "Node"
+      ],
+      "source": "derived"
+    },
+    {
+      "name": "done",
+      "types": [
+        "Task"
+      ],
+      "source": "derived"
+    },
+    {
+      "name": "eligible",
+      "types": [
+        "Task"
+      ],
+      "source": "derived"
+    },
+    {
+      "name": "authorized_reach",
+      "types": [
+        "User",
+        "Node"
+      ],
+      "source": "derived"
+    },
+    {
+      "name": "task_enabled",
+      "types": [
+        "User",
+        "Task"
+      ],
+      "source": "derived"
+    },
+    {
+      "name": "action_proposal",
+      "types": [
+        "User",
+        "Task"
+      ],
+      "source": "derived"
+    },
+    {
+      "name": "predicted_done",
+      "types": [
+        "Task"
+      ],
+      "source": "derived"
+    },
+    {
+      "name": "predicted_at",
+      "types": [
+        "User",
+        "Node"
+      ],
+      "source": "derived"
+    },
+    {
+      "name": "review",
+      "types": [
+        "User",
+        "Task"
+      ],
+      "source": "derived"
+    },
+    {
+      "name": "stop",
+      "types": [
+        "User",
+        "Task"
+      ],
+      "source": "derived"
+    },
+    {
+      "name": "observe",
+      "types": [
+        "User",
+        "Task"
+      ],
+      "source": "derived"
+    },
+    {
+      "name": "wait",
+      "types": [
+        "User",
+        "Task"
+      ],
+      "source": "derived"
+    }
+  ],
+  "rules": [
+    {
+      "name": "road_edge",
+      "head": {
+        "relation": "edge",
+        "terms": [
+          "?x",
+          "?y"
+        ],
+        "negative": false
+      },
+      "body": [
+        {
+          "relation": "road",
+          "terms": [
+            "?x",
+            "?y"
+          ],
+          "negative": false
+        }
+      ]
+    },
+    {
+      "name": "bridge_edge",
+      "head": {
+        "relation": "edge",
+        "terms": [
+          "?x",
+          "?y"
+        ],
+        "negative": false
+      },
+      "body": [
+        {
+          "relation": "bridge",
+          "terms": [
+            "?x",
+            "?y"
+          ],
+          "negative": false
+        }
+      ]
+    },
+    {
+      "name": "route_identity",
+      "head": {
+        "relation": "route",
+        "terms": [
+          "?x",
+          "?x"
+        ],
+        "negative": false
+      },
+      "body": [
+        {
+          "relation": "available",
+          "terms": [
+            "?x"
+          ],
+          "negative": false
+        }
+      ]
+    },
+    {
+      "name": "route_base",
+      "head": {
+        "relation": "route",
+        "terms": [
+          "?x",
+          "?y"
+        ],
+        "negative": false
+      },
+      "body": [
+        {
+          "relation": "edge",
+          "terms": [
+            "?x",
+            "?y"
+          ],
+          "negative": false
+        },
+        {
+          "relation": "blocked",
+          "terms": [
+            "?y"
+          ],
+          "negative": true
+        }
+      ]
+    },
+    {
+      "name": "route_transitive",
+      "head": {
+        "relation": "route",
+        "terms": [
+          "?x",
+          "?z"
+        ],
+        "negative": false
+      },
+      "body": [
+        {
+          "relation": "route",
+          "terms": [
+            "?x",
+            "?y"
+          ],
+          "negative": false
+        },
+        {
+          "relation": "edge",
+          "terms": [
+            "?y",
+            "?z"
+          ],
+          "negative": false
+        },
+        {
+          "relation": "blocked",
+          "terms": [
+            "?z"
+          ],
+          "negative": true
+        }
+      ]
+    },
+    {
+      "name": "permit_direct",
+      "head": {
+        "relation": "permit",
+        "terms": [
+          "?u",
+          "?x"
+        ],
+        "negative": false
+      },
+      "body": [
+        {
+          "relation": "grant",
+          "terms": [
+            "?u",
+            "?x"
+          ],
+          "negative": false
+        }
+      ]
+    },
+    {
+      "name": "permit_delegate",
+      "head": {
+        "relation": "permit",
+        "terms": [
+          "?u",
+          "?x"
+        ],
+        "negative": false
+      },
+      "body": [
+        {
+          "relation": "delegates",
+          "terms": [
+            "?u",
+            "?v"
+          ],
+          "negative": false
+        },
+        {
+          "relation": "permit",
+          "terms": [
+            "?v",
+            "?x"
+          ],
+          "negative": false
+        }
+      ]
+    },
+    {
+      "name": "risk_direct",
+      "head": {
+        "relation": "affected",
+        "terms": [
+          "?x"
+        ],
+        "negative": false
+      },
+      "body": [
+        {
+          "relation": "risk_seed",
+          "terms": [
+            "?x"
+          ],
+          "negative": false
+        }
+      ]
+    },
+    {
+      "name": "risk_flow",
+      "head": {
+        "relation": "affected",
+        "terms": [
+          "?y"
+        ],
+        "negative": false
+      },
+      "body": [
+        {
+          "relation": "affected",
+          "terms": [
+            "?x"
+          ],
+          "negative": false
+        },
+        {
+          "relation": "edge",
+          "terms": [
+            "?x",
+            "?y"
+          ],
+          "negative": false
+        },
+        {
+          "relation": "isolated",
+          "terms": [
+            "?y"
+          ],
+          "negative": true
+        }
+      ]
+    },
+    {
+      "name": "done_input",
+      "head": {
+        "relation": "done",
+        "terms": [
+          "?t"
+        ],
+        "negative": false
+      },
+      "body": [
+        {
+          "relation": "completed",
+          "terms": [
+            "?t"
+          ],
+          "negative": false
+        }
+      ]
+    },
+    {
+      "name": "done_ack",
+      "head": {
+        "relation": "done",
+        "terms": [
+          "?t"
+        ],
+        "negative": false
+      },
+      "body": [
+        {
+          "relation": "execution_ack",
+          "terms": [
+            "?u",
+            "?t"
+          ],
+          "negative": false
+        }
+      ]
+    },
+    {
+      "name": "eligible_root",
+      "head": {
+        "relation": "eligible",
+        "terms": [
+          "?t"
+        ],
+        "negative": false
+      },
+      "body": [
+        {
+          "relation": "root_task",
+          "terms": [
+            "?t"
+          ],
+          "negative": false
+        }
+      ]
+    },
+    {
+      "name": "eligible_pair",
+      "head": {
+        "relation": "eligible",
+        "terms": [
+          "?t"
+        ],
+        "negative": false
+      },
+      "body": [
+        {
+          "relation": "prerequisite",
+          "terms": [
+            "?t",
+            "?p",
+            "?q"
+          ],
+          "negative": false
+        },
+        {
+          "relation": "done",
+          "terms": [
+            "?p"
+          ],
+          "negative": false
+        },
+        {
+          "relation": "done",
+          "terms": [
+            "?q"
+          ],
+          "negative": false
+        }
+      ]
+    },
+    {
+      "name": "authorized_reach",
+      "head": {
+        "relation": "authorized_reach",
+        "terms": [
+          "?u",
+          "?y"
+        ],
+        "negative": false
+      },
+      "body": [
+        {
+          "relation": "at",
+          "terms": [
+            "?u",
+            "?x"
+          ],
+          "negative": false
+        },
+        {
+          "relation": "route",
+          "terms": [
+            "?x",
+            "?y"
+          ],
+          "negative": false
+        },
+        {
+          "relation": "permit",
+          "terms": [
+            "?u",
+            "?y"
+          ],
+          "negative": false
+        },
+        {
+          "relation": "blocked",
+          "terms": [
+            "?y"
+          ],
+          "negative": true
+        }
+      ]
+    },
+    {
+      "name": "task_enabled",
+      "head": {
+        "relation": "task_enabled",
+        "terms": [
+          "?u",
+          "?t"
+        ],
+        "negative": false
+      },
+      "body": [
+        {
+          "relation": "assigned",
+          "terms": [
+            "?u",
+            "?t"
+          ],
+          "negative": false
+        },
+        {
+          "relation": "location",
+          "terms": [
+            "?t",
+            "?x"
+          ],
+          "negative": false
+        },
+        {
+          "relation": "authorized_reach",
+          "terms": [
+            "?u",
+            "?x"
+          ],
+          "negative": false
+        },
+        {
+          "relation": "eligible",
+          "terms": [
+            "?t"
+          ],
+          "negative": false
+        }
+      ]
+    },
+    {
+      "name": "action_proposal",
+      "head": {
+        "relation": "action_proposal",
+        "terms": [
+          "?u",
+          "?t"
+        ],
+        "negative": false
+      },
+      "body": [
+        {
+          "relation": "request",
+          "terms": [
+            "?u",
+            "?t"
+          ],
+          "negative": false
+        },
+        {
+          "relation": "task_enabled",
+          "terms": [
+            "?u",
+            "?t"
+          ],
+          "negative": false
+        },
+        {
+          "relation": "history_safe",
+          "terms": [],
+          "negative": false
+        },
+        {
+          "relation": "evidence_held",
+          "terms": [],
+          "negative": false
+        },
+        {
+          "relation": "ready_window",
+          "terms": [],
+          "negative": false
+        }
+      ]
+    },
+    {
+      "name": "predicted_done",
+      "head": {
+        "relation": "predicted_done",
+        "terms": [
+          "?t"
+        ],
+        "negative": false
+      },
+      "body": [
+        {
+          "relation": "action_proposal",
+          "terms": [
+            "?u",
+            "?t"
+          ],
+          "negative": false
+        }
+      ]
+    },
+    {
+      "name": "predicted_at",
+      "head": {
+        "relation": "predicted_at",
+        "terms": [
+          "?u",
+          "?x"
+        ],
+        "negative": false
+      },
+      "body": [
+        {
+          "relation": "action_proposal",
+          "terms": [
+            "?u",
+            "?t"
+          ],
+          "negative": false
+        },
+        {
+          "relation": "location",
+          "terms": [
+            "?t",
+            "?x"
+          ],
+          "negative": false
+        }
+      ]
+    },
+    {
+      "name": "review_risk",
+      "head": {
+        "relation": "review",
+        "terms": [
+          "?u",
+          "?t"
+        ],
+        "negative": false
+      },
+      "body": [
+        {
+          "relation": "request",
+          "terms": [
+            "?u",
+            "?t"
+          ],
+          "negative": false
+        },
+        {
+          "relation": "location",
+          "terms": [
+            "?t",
+            "?x"
+          ],
+          "negative": false
+        },
+        {
+          "relation": "affected",
+          "terms": [
+            "?x"
+          ],
+          "negative": false
+        }
+      ]
+    },
+    {
+      "name": "stop_blocked",
+      "head": {
+        "relation": "stop",
+        "terms": [
+          "?u",
+          "?t"
+        ],
+        "negative": false
+      },
+      "body": [
+        {
+          "relation": "request",
+          "terms": [
+            "?u",
+            "?t"
+          ],
+          "negative": false
+        },
+        {
+          "relation": "location",
+          "terms": [
+            "?t",
+            "?x"
+          ],
+          "negative": false
+        },
+        {
+          "relation": "blocked",
+          "terms": [
+            "?x"
+          ],
+          "negative": false
+        }
+      ]
+    },
+    {
+      "name": "observe_evidence",
+      "head": {
+        "relation": "observe",
+        "terms": [
+          "?u",
+          "?t"
+        ],
+        "negative": false
+      },
+      "body": [
+        {
+          "relation": "request",
+          "terms": [
+            "?u",
+            "?t"
+          ],
+          "negative": false
+        },
+        {
+          "relation": "evidence_held",
+          "terms": [],
+          "negative": true
+        }
+      ]
+    },
+    {
+      "name": "wait_history",
+      "head": {
+        "relation": "wait",
+        "terms": [
+          "?u",
+          "?t"
+        ],
+        "negative": false
+      },
+      "body": [
+        {
+          "relation": "request",
+          "terms": [
+            "?u",
+            "?t"
+          ],
+          "negative": false
+        },
+        {
+          "relation": "history_safe",
+          "terms": [],
+          "negative": true
+        }
+      ]
+    },
+    {
+      "name": "wait_recovery",
+      "head": {
+        "relation": "wait",
+        "terms": [
+          "?u",
+          "?t"
+        ],
+        "negative": false
+      },
+      "body": [
+        {
+          "relation": "request",
+          "terms": [
+            "?u",
+            "?t"
+          ],
+          "negative": false
+        },
+        {
+          "relation": "ready_window",
+          "terms": [],
+          "negative": true
+        }
+      ]
+    }
+  ]
+}
