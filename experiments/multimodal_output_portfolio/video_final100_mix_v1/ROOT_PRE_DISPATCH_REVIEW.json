@@ -1,0 +1,148 @@
+{
+  "schema": "ndu.video-final100-mixture.root-pre-dispatch-review.v1",
+  "decision": "READY_FOR_ONE_FROZEN_DIAGNOSTIC",
+  "science_source_blob": "4dd7affedafa71fd7ef8c770123c39abf05d088a",
+  "owner_source_blob": "5289895e972ddb404fef3fc1b914aa9e3aa2cfc8",
+  "science_pin": {
+    "bytes": 661179,
+    "sha256": "a2c836337b49007e60d75fb71f7c8d5da66904ed0e6c4db99cd615af32d53242"
+  },
+  "owner_pin": {
+    "bytes": 1528720,
+    "sha256": "3884d00a232587595fab10039ea4a41a922e80abd6f7af9f0332aeabebb9ab62"
+  },
+  "source_members": {
+    "count": 40,
+    "all_passed": true
+  },
+  "owner_members": {
+    "count": 24,
+    "all_passed": true
+  },
+  "request_join": {
+    "literal_request_join_passed": true,
+    "deployment_members_verified": 19,
+    "freeze_members_verified": 18,
+    "original_interpreters_exact": true,
+    "private_inputs": [
+      {
+        "member": "input/video_subset.zip",
+        "whole_original_pin_and_metadata_match": true
+      },
+      {
+        "member": "result/residual_hcsn_state.final.pt",
+        "whole_original_pin_and_metadata_match": true
+      },
+      {
+        "member": "result/residual_mlp.final.pt",
+        "whole_original_pin_and_metadata_match": true
+      }
+    ],
+    "request_pin": {
+      "bytes": 275603,
+      "sha256": "4f78d9f34b7c2ad20c81d5c621d852eaf193751a91f6c02ceebaf9ec317ccd0f"
+    },
+    "owner_pin": {
+      "bytes": 41559,
+      "sha256": "8af53c9e28e637cd18af8ace4c3e184ba3601ecff1cbc7958350f4729caac99c"
+    },
+    "payload_pin": {
+      "bytes": 212073,
+      "sha256": "81af10e9bfb6f60416d52e41fb945efda3687d0dd695116429a6302d9f77312c"
+    },
+    "root_encoding_check_correction": "Initial checker assumed JSON string quoting; builder actually uses Python repr. Reconstructed the exact ASCII Python literal and matched the complete owner without changing any source or request."
+  },
+  "dependency_join": [
+    {
+      "path": "deps/research/ndu_portfolio_continuation_20261229/natural_inputs/image_reconstruction/image_models.py",
+      "sha256": "69cf56194a6272859d07ff8c460075314b20516fe29ccf5694d9f36bfb9b73fa",
+      "identical_parent": true
+    },
+    {
+      "path": "deps/research/ndu_portfolio_continuation_20261229/natural_inputs/text_models.py",
+      "sha256": "a2f3f7593ef6db19eb5e5da38350c163e1d6111eb28fdd8ff3ddebe044b5d699",
+      "identical_parent": true
+    },
+    {
+      "path": "deps/research/ndu_portfolio_continuation_20261229/natural_inputs/video_prediction/ATTRIBUTION.md",
+      "sha256": "c1df8fdd0bc5ffb453972e650990537c2bee240e120aab7ce7c4f70dda13f4fc",
+      "identical_parent": true
+    },
+    {
+      "path": "deps/research/ndu_portfolio_continuation_20261229/natural_inputs/video_prediction/UPSTREAM_README.md",
+      "sha256": "a99c97a7c801aae2722f18d503baaffaa073c4161138bccbc8d76429f9c0f0a7",
+      "identical_parent": true
+    },
+    {
+      "path": "deps/research/ndu_portfolio_continuation_20261229/natural_inputs/video_prediction/residual_v1/residual_video_models.py",
+      "sha256": "0307e68eb45223a3c53885ce5ca9f89552b23106af71909bc037d4b0b6552dbf",
+      "identical_parent": true
+    },
+    {
+      "path": "deps/research/ndu_portfolio_continuation_20261229/natural_inputs/video_prediction/video_metrics.py",
+      "sha256": "f36a67a5b9b8e3c6db163786ef04a0b20242358581220a67ca03266ab40651b3",
+      "identical_parent": true
+    },
+    {
+      "path": "deps/research/ndu_portfolio_continuation_20261229/natural_inputs/video_prediction/video_models.py",
+      "sha256": "e4c99a0e2b504026ae684224f5364b587f595691de720a7ecfe9186c00d188b7",
+      "identical_parent": true
+    },
+    {
+      "path": "deps/tools/hcsn/direct_stem_20261227/upstream/config.py",
+      "sha256": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e",
+      "identical_parent": true
+    },
+    {
+      "path": "deps/tools/hcsn/direct_stem_20261227/upstream/model.py",
+      "sha256": "3e9df1af745713b8f974836a91a2ef3c7a95ead66229235cc796e9143de1b8e3",
+      "identical_parent": true
+    }
+  ],
+  "root_full_read": [
+    "THEORY_ZH.md",
+    "PROTOCOL_ZH.md",
+    "IO_AND_OWNER_ZH.md",
+    "OWNER_README_ZH.md",
+    "source/video_mix/config.py",
+    "source/video_mix/counts.py",
+    "source/video_mix/data.py",
+    "source/video_mix/evidence.py",
+    "source/video_mix/run.py",
+    "source/video_mix/statistics.py",
+    "support/LAUNCHER.py",
+    "owner/OWNER.template.py",
+    "owner/CFG.json",
+    "exact generated owner and request identities"
+  ],
+  "scope": {
+    "model_forward_limit": 28,
+    "model_initializations": 2,
+    "final_weight_loads": 2,
+    "backwards": 0,
+    "training_updates": 0,
+    "ndu_evaluations": 0,
+    "ndu_root_calls": 0,
+    "test_pixels_loaded": false,
+    "validation": "Already observed development data; both train policies fsynced before its pixel decoding.",
+    "cost": "Every positive mixture needs the full model activation. Diagnostic forwards remain charged even when gamma is zero.",
+    "root_or_model_retries": false,
+    "positive_quality_required": false,
+    "original_selected_step0_preserved": true,
+    "complete_predictions_bytes": 10027008
+  },
+  "resources": {
+    "host": "rog",
+    "hard_seconds": 180,
+    "cpu_quota_percent": 200,
+    "memory_max_bytes": 2147483648,
+    "cloud_priority": "Prior frozen Colab/Kaggle discovery rejected unbound/not-ready runtimes; no other task runtime adopted.",
+    "same_source_runtime_binding": true
+  },
+  "pre_dispatch": {
+    "H_calls": 0,
+    "new_results": 0,
+    "new_gamma": null
+  },
+  "root_findings": "Full post-rollout mixing preserves a fixed prediction direction; statistics use original equal-window weights. Complete original inputs and generated files are retained. A/B fitting is train-only. Gamma never enters the original recurrent feedback. Conditional NDU formulas remain distinct from this MSE diagnostic; physical units and NDU parameters are unbound."
+}
