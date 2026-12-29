@@ -1,0 +1,52 @@
+hia-asm.v1 hepta.hia.program.v9 theta_anchor_control
+fn repair(input:readbuf,output:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(input:readbuf,output:mutbuf)
+  zero:usize = const() {"value":0}
+  nil:u64 = const() {"value":0}
+  jump add(input,output,zero,zero,nil)
+block add(src:readbuf,dst:mutbuf,i:usize,j:usize,m:u64)
+  stride:usize = const() {"value":8}
+  q:u64 = const() {"value":16777216}
+  base:u64 = buffer.load.u64.le(src,i)
+  tail:usize = int.add.checked(i,stride)
+  shift:u64 = buffer.load.u64.le(src,tail)
+  tmp:u64 = int.add.checked(base,shift)
+  v:u64 = int.sub.checked(tmp,q)
+  _ = buffer.store.u64.le(dst,j,v)
+  total:u64 = int.add.checked(m,v)
+  next:usize = int.add.checked(tail,stride)
+  outpos:usize = int.add.checked(j,stride)
+  n:usize = buffer.len(src)
+  last:bool = compare.eq(next,n)
+  branch last done(dst,outpos,total) add(src,dst,next,outpos,total)
+block done(mem:mutbuf,lastslot:usize,mass:u64)
+  _ = buffer.store.u64.le(mem,lastslot,mass)
+  status:u32 = const() {"value":0}
+  ret(status)
+end
+fn read_theta(w:readbuf,h:readbuf,dst:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(w:readbuf,h:readbuf,dst:mutbuf)
+  start:usize = const() {"value":0}
+  initial:u64 = const() {"value":0}
+  jump dot(w,h,dst,start,initial,initial)
+block dot(weights:readbuf,row:readbuf,out:mutbuf,index:usize,s:u64,t:u64)
+  stride:usize = const() {"value":8}
+  norm:u64 = const() {"value":17179869184}
+  a:u64 = buffer.load.u64.le(weights,index)
+  b:u64 = buffer.load.u64.le(row,index)
+  prod:u64 = int.mul.checked(a,b)
+  accum:u64 = int.add.checked(s,prod)
+  shortened:u64 = int.div.checked(prod,norm)
+  legacy:u64 = int.add.checked(t,shortened)
+  pos:usize = int.add.checked(index,stride)
+  length:usize = buffer.len(weights)
+  finish:bool = compare.eq(pos,length)
+  branch finish result(out,accum,legacy) dot(weights,row,out,pos,accum,legacy)
+block result(buf:mutbuf,total:u64,truncated:u64)
+  zero:usize = const() {"value":0}
+  eight:usize = const() {"value":8}
+  ok:u32 = const() {"value":0}
+  _ = buffer.store.u64.le(buf,zero,total)
+  _ = buffer.store.u64.le(buf,eight,truncated)
+  ret(ok)
+end
