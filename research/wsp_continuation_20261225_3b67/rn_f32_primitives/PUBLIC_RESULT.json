@@ -1,0 +1,124 @@
+{
+  "Torch_equivalence_claim": false,
+  "actual_native_image": {
+    "bytes": 30456,
+    "sha256": "adbe1f4cbb6ef8336a38163d6b7cfbd3d6ba738952de88d9e7fe6074c88d640d"
+  },
+  "backward": 0,
+  "case_categories": {
+    "f32_add_rne": 234,
+    "f32_dot64_rne": 13,
+    "f32_mul_rne": 234
+  },
+  "compile_accounting": {
+    "arithmetic_entrypoint_probes_before_evaluate": 0,
+    "candidate_imports": 1,
+    "core_admission_tool_requests": 1,
+    "encoding_rederivation_requests": 1,
+    "hia_emit_requests": 1,
+    "same_implementation_rederivation_is_not_independent_refinement": true,
+    "zero_workload_evaluations": 0
+  },
+  "four_observations": {
+    "baseline_native": 481,
+    "baseline_vm": 481,
+    "candidate_native": 481,
+    "candidate_vm": 481
+  },
+  "full_search_cost_complete": false,
+  "journal_pairs": 45,
+  "journal_tools": {
+    "hia_artifact": 4,
+    "hia_candidate": 1,
+    "hia_context": 1,
+    "hia_describe": 1,
+    "hia_emit": 1,
+    "hia_evaluate": 1,
+    "hia_read": 34,
+    "hia_verify": 2
+  },
+  "live_mutation": false,
+  "new_model_forwards": 0,
+  "official_ledger_prefix_entries": 12,
+  "official_ledger_scope": "observed request prefix; unscoped calls cannot be uniquely attributed and adoption/future/model cost may be unknown",
+  "owned_calls": 0,
+  "payload_members": 166,
+  "private_archive": {
+    "bytes": 1420883,
+    "sha256": "38626fd610606221a94a9efe5474ee63dcd88ddd81b59a9c3c13867f87225cfa"
+  },
+  "private_manifest": {
+    "bytes": 29471,
+    "sha256": "b0c08d00f945e6ecc8244e1686a444a0823a48572826b13104c24ef897761bf3"
+  },
+  "private_protocol": {
+    "bytes": 51877,
+    "sha256": "bc8f50cbbb2c825ac6206fcaefdceac5920855b764b073eeb0bc126b440d8b40"
+  },
+  "q1_failure_retained": true,
+  "q1_q2_oracle_total": 962,
+  "q2_Core_cases": 962,
+  "q2_native_calls": 962,
+  "q2_oracle": {
+    "case_generator_invocations": 1,
+    "direct_add_cases": 234,
+    "direct_mul_cases": 234,
+    "dot_add_words_invocations": 513,
+    "dot_cases_including_extent_refusal": 13,
+    "dot_mul_words_invocations": 514,
+    "expected_invocations": 481,
+    "independent_rational_reference_only": true
+  },
+  "q2_passed": true,
+  "q2_result": {
+    "bytes": 2963,
+    "sha256": "961e97597fa920d6c7e253044eb83b8afb1cf3f1bb88c16b0f5b3b08712c76d1"
+  },
+  "quality_improvement_claim": false,
+  "record_verifier": {
+    "AST_parsed": true,
+    "executed_during_publication_preparation": false,
+    "source": {
+      "bytes": 11657,
+      "sha256": "ce1e320e8c7a0b668e148952cc38f62715a868743531e93b8d155446ff7c34e8"
+    }
+  },
+  "schema": "hepta.rn-f32-qualified-public-result.v1",
+  "scope": "fixed integer-HIA RN-F32 primitive qualification; no model or Torch equivalence",
+  "scope_not_claimed": [
+    "all-f32-input exhaustive testing",
+    "whole-compiler refinement",
+    "Torch BLAS or full ACT2 equivalence",
+    "native F64 softmax",
+    "model quality improvement",
+    "live adoption"
+  ],
+  "service_cost_records_final": 45,
+  "source_primitives": {
+    "bytes": 16542,
+    "sha256": "34123de8b40732efb734b6549ea8683c76fbfee58981e61ac89f9a13a3dca969"
+  },
+  "source_qualify": {
+    "bytes": 19430,
+    "sha256": "e6849b452be67ebb880920307f85c6380b18f769e5abc09c9f5707850ad69701"
+  },
+  "sqlite_counts": {
+    "contexts": 1,
+    "costs": 45,
+    "execution_budgets": 1,
+    "leases": 0,
+    "requests": 10,
+    "slots": 0
+  },
+  "timing": {
+    "cleanup_seconds": 0.002142112934961915,
+    "coordinator_CPU_seconds": 2.3205835539999997,
+    "coordinator_wall_seconds": 12.793561486992985,
+    "evaluation_through_report_wall_ns": "10206941954",
+    "initialization_seconds": 0.14448436396196485,
+    "native_child_wall_ns": "195364544",
+    "oracle_seconds": 0.020764358108863235,
+    "timing_fields_are_not_disjoint": true
+  },
+  "training_speedup_claim": false
+}

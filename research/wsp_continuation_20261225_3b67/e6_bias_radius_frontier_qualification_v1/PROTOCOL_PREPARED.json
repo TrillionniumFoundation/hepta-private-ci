@@ -1,0 +1,69 @@
+{
+  "actual_data_input": null,
+  "candidate_authorized": false,
+  "cost_scope": "RN counts cover explicit reference add_words only; decode and exact Fraction work included in actual timing",
+  "entry": "TINY_LOADER.qualify(frozen three-source immutable bytes)",
+  "execution_during_preparation": 0,
+  "expected": {
+    "api_requests": 31,
+    "bias_RN_add_attempts": 52,
+    "bias_RN_add_returns": 51,
+    "contract_refusals": 20,
+    "exact_three_bias_distances_completed": 17,
+    "methods": 10,
+    "overflow_refusals": 1,
+    "rank_unproved_refusals": 1,
+    "refusals": 21,
+    "returns": 10,
+    "selection_attempts": 23,
+    "selections_completed": 4
+  },
+  "independent_review": {
+    "bytes": 4120,
+    "sha256": "5dd39473d62a369020d915d017f930b3681251d239d93c3b7834c77c1393b11f"
+  },
+  "mandatory_execution_gates": [
+    "one root source/protocol approval",
+    "same checked bytes compiled and executed",
+    "fresh -I -S no optimization and exact interpreter/dependencies before-after recorded",
+    "original trusted outer terminal plus complete raw stdout/stderr/result",
+    "all source/control before-after equal",
+    "failure kept, no retries or source/menu/budget changes"
+  ],
+  "new_actual_curve_TRAIN_TEST_PMF_model_Core_native_calls": 0,
+  "operation_key": "wsp-3b67-e6-radius-frontier-tiny-v1-q1",
+  "parameter_writes": 0,
+  "resources_requested": {
+    "CPU_hard_seconds": 12,
+    "CPU_soft_seconds": 10,
+    "CPUs": 1,
+    "address_space_bytes": 268435456,
+    "outer_seconds": 30,
+    "output_bytes": 4194304,
+    "wall_seconds": 20
+  },
+  "root_proof": {
+    "bytes": 3039,
+    "sha256": "5a89ea89a1a70a97b7a5b9b745626be14858c1c630ee3ab1aa5948c1e3c8cb64"
+  },
+  "schema": "hepta.e6.radius-frontier.synthetic-protocol.v1",
+  "sources": {
+    "TINY_LOADER.py": {
+      "bytes": 1819,
+      "sha256": "4065892ea563acc9e2b3e981ad54e0ae47291b1af9bc32d0d7ed4cb55a2210dd"
+    },
+    "frontier.py": {
+      "bytes": 5986,
+      "sha256": "5b47ac654e9be2af561cea0b0655b025f4a93ca0f3d5cb76696fcb99a0ce124d"
+    },
+    "rn64_reference.py": {
+      "bytes": 17687,
+      "sha256": "34a6c733b746ba05168a89f25773230385d4aa899947ba15a9d61d61ed9563be"
+    },
+    "test_frontier.py": {
+      "bytes": 8861,
+      "sha256": "f3b8ffc888ebd9c87bd08c50da1f3a0ebb559f093eb39874d2627465d4c7a70f"
+    }
+  },
+  "status": "prepared unexecuted"
+}

@@ -1,0 +1,62 @@
+{
+  "automatic_recovery_authorized": false,
+  "conclusion": "No sufficient terminal evidence found in the explicitly bounded inspected scope; external order state remains unknown.",
+  "date": "2026-12-25",
+  "executed_actions": {
+    "broker_connections": 0,
+    "broker_requests": 0,
+    "checkpoint_mutations": 0,
+    "encrypted_log_reads": 0,
+    "guard_mutations": 0,
+    "journal_mutations": 0,
+    "model_calls": 0,
+    "order_actions": 0,
+    "service_mutations": 0,
+    "token_content_reads": 0
+  },
+  "global_absence_claim": false,
+  "prior_structural_journal": {
+    "accepted_after_checkpoint": 1,
+    "bytes": 53092563,
+    "matching_completed": 0,
+    "matching_valid_zero_fill_cancellations": 0,
+    "records": 47519,
+    "sha256": "1ca0aac88a70ba36cac799b2e6b91805f2a08ab2debc5cf0682a8048a04a2e80"
+  },
+  "record_witnesses": [
+    {
+      "event": "broker_order_accepted",
+      "line": 47511,
+      "sha256": "2d81185081483117a742d603f3947b81be363cac951bd04b18ab297df08fbcad"
+    },
+    {
+      "event": "place_sent",
+      "line": 47512,
+      "sha256": "b6fe38efd7844e05d0687a4069cc948419a4609b7e6ad929ee4fae380230420f"
+    },
+    {
+      "event": "broker_order_status",
+      "line": 47513,
+      "sha256": "9bdd1acd8ba062c91db71a4ce451985072f667eaca14eae69983a541d183cc87"
+    }
+  ],
+  "remaining_gaps": [
+    "Historical terminal and execution evidence linked to the accepted submission",
+    "Required original-owner native receipt or separately reviewed authority-preserving recovery design",
+    "Actual helper and SDK closure identity before external reading",
+    "Explicit external-query approval accounting for local writes, client session, API-visible-account scope and output/storage limits"
+  ],
+  "schema": "hepta.pocket4.readonly-reconciliation-design.public.v1",
+  "scope": "bounded existing local evidence and fixed source review; no external query executed",
+  "source_review": {
+    "all_open_and_completed_filter_account_after_receipt": true,
+    "commit": "f897bdb82071939c530e5c3c55ccadcbcb97a6b6",
+    "complete_installed_import_closure_verified": false,
+    "execution_commit": "9682ccade08f936c1ffe48952e3036d06244a684",
+    "identity_chain_does_not_grant_recovery": true,
+    "known_four_prefixes_contain_recovery_reader": false,
+    "read_subscription_cancels_are_not_order_cancels": true,
+    "recovery_reader_current_day_history_only": true
+  },
+  "timezone": "America/New_York"
+}

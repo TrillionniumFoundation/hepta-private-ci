@@ -1,0 +1,146 @@
+{
+  "historical_npz_identity": "open; semantic reconstruction does not establish historical archive bytes",
+  "original_failures_not_overwritten": true,
+  "projection": true,
+  "records": [
+    {
+      "original_identity": {
+        "bytes": 9679,
+        "git_blob": "273d62d16d1c4d0a1018b1640eac30c48149c69d",
+        "sha256": "f5381fd6964809eef2a61c99a8e570b92e1c76eeea74ab5d6017d083cc50f478"
+      },
+      "original_relative": "environment_prepare_v1/RESULT.json",
+      "scalar_projection": {
+        "backward_steps": 0,
+        "checkpoint_loads": 0,
+        "cpu_seconds": 2.625952665,
+        "dataset_downloads": 0,
+        "error": "private overlay install failed",
+        "error_type": "AssertionError",
+        "model_forwards": 0,
+        "old_environment_file_metadata_unchanged": true,
+        "pip_exit_code": 1,
+        "schema": "hepta.diagnosis-numerical-environment-preparation.v1",
+        "scientific_execution_started": false,
+        "seconds": 156.57669835281558,
+        "status": "failed"
+      }
+    },
+    {
+      "original_identity": {
+        "bytes": 2082,
+        "git_blob": "fc689143257a1e5da4e0b76044e7e3b586d2385b",
+        "sha256": "9bf490d24d71178d1ff8823bd9d53153ccd4bf07d828c77388aaf349c8f79c4c"
+      },
+      "original_relative": "environment_prepare_v2/RESULT.json",
+      "scalar_projection": {
+        "backward_steps": 0,
+        "checkpoint_loads": 0,
+        "correction": "The old file limit covered the compressed wheel, but not its verified CPU-library member. Only the per-file limit is raised to the next MiB above that fixed member.",
+        "cpu_seconds": 0.708303288,
+        "dataset_downloads": 0,
+        "expanded_bytes": 887299414,
+        "largest_verified_member": 427038688,
+        "model_forwards": 0,
+        "network_requests": 0,
+        "new_file_limit": 427819008,
+        "old_environment_file_metadata_unchanged": true,
+        "original_error": "Errno 27 File too large",
+        "original_failure_sha256": "f5381fd6964809eef2a61c99a8e570b92e1c76eeea74ab5d6017d083cc50f478",
+        "pip_exit_code": 0,
+        "preparation_seconds_including_original_failure": 165.02049295580946,
+        "previous_preparation_seconds": 156.57669835281558,
+        "schema": "hepta.diagnosis-environment-offline-recovery.v2",
+        "seconds": 8.443794602993876,
+        "status": "prepared",
+        "wheel_downloads": 0
+      }
+    },
+    {
+      "original_identity": {
+        "bytes": 4817,
+        "git_blob": "0b473aff19571f461023e75595bd1b21f5154f7a",
+        "sha256": "c8739f379037210fe33bef7fc5cc4edd3848a49067275dbd8d72392517e6c514"
+      },
+      "original_relative": "data_prepare_v1/RESULT.json",
+      "scalar_projection": {
+        "backward_steps": 0,
+        "checkpoint_deserializations": 0,
+        "cpu_seconds": 2.5887288450000003,
+        "error": "original repair npz mismatch",
+        "error_type": "AssertionError",
+        "fixed_original_split": true,
+        "max_rss_KiB": 382036,
+        "model_forwards": 0,
+        "new_candidate_selection": 0,
+        "schema": "hepta.diagnosis-original-data-preparation.v1",
+        "status": "failed",
+        "test_predictions": 0,
+        "wall_seconds": 22.04395641782321
+      }
+    },
+    {
+      "original_identity": {
+        "bytes": 24243,
+        "git_blob": "84d3ddcacbe4eb0fa01f59ffdc60ec94ddfc9664",
+        "sha256": "1055c9426dac4c7b0ebb125dab4930efa209ee3913b01d8363ab926ccf83b9b9"
+      },
+      "original_relative": "data_semantic_v2/RESULT.json",
+      "scalar_projection": {
+        "all_eight_raw_files_unchanged_after_construction": true,
+        "backward_steps": 0,
+        "checkpoint_deserializations": 0,
+        "cpu_seconds": 0.724847186,
+        "exact_normalization_values_and_neighbor_checks": 256,
+        "historical_hash_gate_weakened": false,
+        "historical_q1_status_retained": "failed",
+        "historical_reference_archives_available": false,
+        "max_rss_KiB": 63924,
+        "model_forwards": 0,
+        "new_candidate_selection": 0,
+        "numpy_imports": 0,
+        "original_inputs_unchanged": true,
+        "schema": "hepta.diagnosis-semantic-data-preparation.v2",
+        "scientific_executions": 0,
+        "status": "prepared_semantically_reference_archive_missing",
+        "torch_imports": 0,
+        "wall_seconds": 34.657299772137776
+      }
+    },
+    {
+      "cause": "Numerics is in the fixed 24-input manifest, not the older 82-record list.",
+      "error": "KeyError: submission_analysis/numerics.py",
+      "new_science": 0,
+      "original_bytes": "retained in currently offline local executor; not claimed recovered in this remote archive",
+      "phase": "saved_data_auditor_v1",
+      "protocol": {
+        "bytes": 10851,
+        "sha256": "58d9825c7e89ac52e040059907abde2cb9c5f3cd8b9caef0ded00140389037fb"
+      },
+      "result": {
+        "bytes": 3546,
+        "sha256": "fa6c464b75a3d195ed73145bfbb4f03a92a626cf6a1ad9ea006fd8d74d2f664a"
+      },
+      "source": {
+        "bytes": 40015,
+        "sha256": "e121984d12e1970b967f5646b579014d16ef0dede40a477b93f5c9ef5fda8ad7"
+      },
+      "status": "failed_before_metrics"
+    },
+    {
+      "cause": "Strict base64 rejected folded transport; ASCII whitespace only removed before strict decode and SHA/Git blob checks.",
+      "new_science": 0,
+      "phase": "rebuilt_auditor_input_staging_v1",
+      "status": "failed_before_metrics"
+    },
+    {
+      "new_science": 0,
+      "original_v1_restored": false,
+      "phase": "rebuilt_saved_data_auditor_v2",
+      "result_sha256": "186dc67376cee9da4533af706ec1c01c22a6f70e6f2e2f24e9a6b334ecbee6bb",
+      "source_sha256": "61b3f2640ffef7161bd07b8466317afb4d3c6f335bd0e820ae1ef4ae65a3cfa6",
+      "status": "passed"
+    }
+  ],
+  "schema": "hepta.diagnosis-public-failures.v1"
+}

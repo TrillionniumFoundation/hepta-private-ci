@@ -1,0 +1,45 @@
+--- v1/numeric_receipt.py
++++ v2/numeric_receipt.py
+@@ -16,8 +16,8 @@
+ RADIUS = F(708199901541993, 1125899906842624)
+ RESERVATION = F(1099511627775, 1099511627776)
+ RIDGE = F(1, 65536)
+-CONTRACT_SCHEMA = "hepta.lsq159.numeric-receipt-contract.v1"
+-RESULT_SCHEMA = "hepta.lsq159.numeric-receipt.v1"
++CONTRACT_SCHEMA = "hepta.lsq159.numeric-receipt-contract.v2"
++RESULT_SCHEMA = "hepta.lsq159.numeric-receipt.v2"
+ FUNCTION = "ldl159_rne"
+ 
+ 
+@@ -60,6 +60,13 @@
+ def checksum(value):
+     need(type(value) is str and re.fullmatch("[0-9a-f]{64}", value) is not None,
+          "SHA256_DOMAIN")
++
++
++def canonical_generation(value):
++    """Positive canonical-u64 string used by this numeric role; no conversion of records."""
++    return (type(value) is str
++            and re.fullmatch("[1-9][0-9]{0,19}", value) is not None
++            and int(value) < (1 << 64))
+ 
+ 
+ def check_pin(raw, expected, code):
+@@ -160,7 +167,7 @@
+          "LEASE_FIELDS")
+     need(type(lease["id"]) is str and lease["id"]
+          and type(lease["slot"]) is str and lease["slot"]
+-         and type(lease["generation"]) is int and lease["generation"] >= 1, "LEASE_DOMAIN")
++         and canonical_generation(lease["generation"]), "LEASE_DOMAIN")
+     _artifact(lease["artifact"])
+     kernel = contract["kernel"]
+     fields(kernel, ("function", "source_sha256", "image", "metadata_sha256"), "KERNEL_FIELDS")
+@@ -300,7 +307,7 @@
+          "NATIVE_TERMINATION_UNKNOWN")
+     need(response.get("status") == "returned", "NATIVE_TERMINATION_UNKNOWN")
+     need(same(response.get("artifact"), lease["artifact"])
+-         and type(response.get("generation")) is int
++         and canonical_generation(response.get("generation"))
+          and response["generation"] == lease["generation"], "NATIVE_LEASE_IDENTITY")
+     values = response.get("values")
+     need(type(values) is list and len(values) == 1 and type(values[0]) is int

@@ -1,0 +1,105 @@
+--- v1/ENTRY_PROTOCOL.json
++++ v2/ENTRY_PROTOCOL.json
+@@ -158,6 +158,14 @@
+       "bytes": 42026,
+       "sha256": "496b0aedd642a8163c8ec5cf6a5941adccdd7be4821581d9923f00aa7a3ef74d"
+     },
++    "reference/ORIGINAL_PYPROJECT.toml": {
++      "bytes": 426,
++      "sha256": "97b48ef4d10f96bab48f1149d8f4093e4080c4bfb9cb361a9e4951bbbf54eb0e"
++    },
++    "reference/ORIGINAL_PYPROJECT_READ.json": {
++      "bytes": 873,
++      "sha256": "625e0ad54ad5da591a8408e6b1ec25ee22b280fb0c2248b65d424d2be56b0fad"
++    },
+     "reference/ORIGINAL_RECOVERY_RESULT.json": {
+       "bytes": 95833,
+       "sha256": "3515786e53bdba0082bc9a0f95d448f049145f2a8a85d79bd091205a0da8ade7"
+@@ -210,8 +218,8 @@
+   },
+   "failure": "No automatic retry, new key, fixture/source/budget change. Unknown status is reconciled only with original durable job. Any source/resource/identity failure prevents success. Preserve available output prefix.",
+   "inputs": {
+-    "bytes": 133610,
+-    "sha256": "2a0dfae4150a18b60c4ec16e638276c202fb9d6a962f1f2966067a91c1673497"
++    "bytes": 134333,
++    "sha256": "166bfd9f2d5bb8386512b9edd7c53a20eaca70550b31573d6ad69ce132dd36de"
+   },
+   "launch_gate": "External root approval must bind this exact protocol, runner, successful STAGE_RESULT raw hash and trusted original stage job; approval is an additional record and never changes this historical execution_authorized=false.",
+   "limits": {
+@@ -228,16 +236,54 @@
+     "per_output_file_max_bytes": 8388608
+   },
+   "measurement_scope": "Test-module aliases wrap and delegate actual functions unchanged; preserve all raw tiny observations and both child reports. Failures report only saved attempt prefixes and leave full Core count null.",
+-  "operation_key": "wsp25-3b67-native-core-budget-engineering-q1",
++  "operation_key": "wsp25-3b67-native-core-budget-engineering-v2-q1",
+   "original_package_sha256": "b704385a7c3808646848a6006db5e82633e319ff12dba7618204a0e1eb236d54",
+   "original_source": "/home/qian-qi/hepta-wsp-3b67/native_route_v1/hepta_source",
+   "production_or_live_changes": false,
+-  "remote_directory": "/home/qian-qi/hepta-wsp-3b67/native_core_budget_v1_run",
+-  "research_source": "/home/qian-qi/hepta-wsp-3b67/native_core_budget_v1_run/hepta_source",
++  "recovery_v2": {
++    "all_v1_artifacts_preserved": true,
++    "budget_semantics_changed": false,
++    "execution_sources_and_tests_changed": false,
++    "marker": {
++      "bytes": 426,
++      "original_path": "/home/qian-qi/hepta-wsp-3b67/native_route_v1/hepta_source/pyproject.toml",
++      "sha256": "97b48ef4d10f96bab48f1149d8f4093e4080c4bfb9cb361a9e4951bbbf54eb0e"
++    },
++    "not_an_automatic_retry": true,
++    "old_exit_code": 1,
++    "old_failed_result": {
++      "bytes": 2376,
++      "sha256": "69f6796f737c89ef50fa63a73032c4cc70b7c16af2e44c5f603ca91205c06ce5"
++    },
++    "old_full_Core_count_field": null,
++    "old_inputs": {
++      "bytes": 133610,
++      "sha256": "2a0dfae4150a18b60c4ec16e638276c202fb9d6a962f1f2966067a91c1673497"
++    },
++    "old_job_id": "1a2b0288ca1-d253-2b483",
++    "old_observed_direct_and_child_attempts": [
++      0,
++      0
++    ],
++    "old_phase": "preflight_before_test_import_and_suite_construction",
++    "old_protocol": {
++      "bytes": 11646,
++      "sha256": "e1328d49ca1b0e3ae6de66602a23431eb1ce7b60618c2ae8fe73db6efb476ac8"
++    },
++    "old_terminal": {
++      "bytes": 728,
++      "sha256": "33103fc2769b0052d1c9c4ebaa2821eb262a8fdb4a99f8dd3c5f08fb51f63f89"
++    },
++    "old_trusted_state": "failed",
++    "reason": "source_resource_path chooses checkout data only when actual root pyproject.toml is a file; v1 source copy omitted the real 426-byte marker",
++    "resolver_changed": false
++  },
++  "remote_directory": "/home/qian-qi/hepta-wsp-3b67/native_core_budget_v1_recovery_v2",
++  "research_source": "/home/qian-qi/hepta-wsp-3b67/native_core_budget_v1_recovery_v2/hepta_source",
+   "resource_scope": "H request and actual RLIMIT are recorded separately; requested cgroup values do not alone prove runtime enforcement. No claimed arbitrary-matrix completion or inherited full LDL qualification.",
+   "schema": "hepta.core-budget.engineering-protocol.v1",
+-  "source_identity_scope": "Before/after all pinned original310+support203, research311+support203, active121 dependencies, entry and frozen files; exact package/new-directory inventories; actual installation worker/backend/catalog identities and module paths. Local restored514 and overlay pins checked separately before/after.",
+-  "stage_operation_key": "wsp25-3b67-native-core-budget-stage-v1",
++  "source_identity_scope": "Before/after original310+support203+the exact original root pyproject.toml, research311+support203+that same marker, active121 dependencies, entry/frozen files; exact package/new-directory inventories; actual installation worker/backend/catalog identities and module paths. Original marker is separately pinned because worker digest does not encode the checkout-routing predicate.",
++  "stage_operation_key": "wsp25-3b67-native-core-budget-stage-v2",
+   "stage_scope": {
+     "Core": 0,
+     "Hepta_imports": 0,
+@@ -248,11 +294,13 @@
+     "native": 0,
+     "new_package_files": 311,
+     "new_policy_file": 1,
+-    "source_copies": 513,
+-    "support_files": 203,
++    "source_copies": 514,
++    "source_routing_marker_files": 1,
++    "support_files": 204,
++    "support_files_excluding_routing_marker": 203,
+     "tests": 0
+   },
+-  "status": "frozen_entry_pending_root_review",
++  "status": "frozen_recovery_v2_pending_root_entry_review",
+   "test_methods": [
+     "test_authority_caps_and_exact_integer_types",
+     "test_retained_policy_and_selector_binding",

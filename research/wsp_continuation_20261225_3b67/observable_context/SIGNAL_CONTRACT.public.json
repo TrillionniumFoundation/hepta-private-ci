@@ -1,0 +1,180 @@
+{
+  "schema": "hepta-previous-episode-signal-design-v1",
+  "status": "design_only_not_executable",
+  "execution_authorized": false,
+  "new_worlds": 0,
+  "new_LP": 0,
+  "new_PMF": 0,
+  "new_model_calls": 0,
+  "new_observation_collection": 0,
+  "event_source": {
+    "path": "<PRIVATE_RESEARCH_ROOT>/observable_context_design_v1/OBSERVABLE_EVENT_SOURCE.private.json",
+    "bytes": 3164,
+    "sha256": "478becd24bbdbb0186d858d32b42bd1e8fdb0d132a8ef8e756962f9e9fbb89c1"
+  },
+  "existing_witness_source": {
+    "path": "<PRIVATE_RESEARCH_ROOT>/observable_context_design_v1/EXISTING_SECONDARY_WITNESSES.private.json",
+    "bytes": 13169,
+    "sha256": "47fc788c03f32ed23ebba57baafc350c0fc0822f6e4889de903681b98e7dc019"
+  },
+  "capacity_protocol": {
+    "path": "<PRIVATE_RESEARCH_ROOT>/secondary_capacity_eta1_v1/PROTOCOL.json",
+    "bytes": 5255,
+    "sha256": "aab7656318bcf0c9a2d71ec5e79ef1d5c03ee6aa05a1c323e53fb3feb00c73ef"
+  },
+  "public_profile": {
+    "bytes": 960,
+    "sha256": "5dc17fb26801d2b03f288caaf57169afb03bd2fce417528c04e32d489e7e160d"
+  },
+  "law_scope": "Same two source-controlled laws on the exposed fixed public task; not a market-regime claim or fresh-world cohort.",
+  "probe": {
+    "prefix_actions": [
+      2,
+      1
+    ],
+    "completion_action": 0,
+    "total_logical_calls": 3,
+    "terminal_action_name": "STOP",
+    "before_completion_tick": 2,
+    "exact_fee": "2386907802506363/18014398509481984",
+    "positive_event": "source_tick0, observation_tick2, observation1, reliability original F64 .65; complete canonical Owner view must match frozen child3",
+    "allowed_views": [
+      {
+        "state": {
+          "broken": false,
+          "budget": 2,
+          "charges": 0.1325,
+          "elapsed": 0.5,
+          "history": [
+            {
+              "observation": 1,
+              "observation_tick": 2,
+              "reliability": 0.65,
+              "source_tick": 0
+            }
+          ],
+          "last_reliability": 0.65,
+          "last_symbol": 1,
+          "pending": null,
+          "submitted": null,
+          "terminal": false,
+          "tick": 2
+        },
+        "exact_fee": "2386907802506363/18014398509481984",
+        "event": 1
+      },
+      {
+        "state": {
+          "broken": false,
+          "budget": 2,
+          "charges": 0.1325,
+          "elapsed": 0.5,
+          "history": [
+            {
+              "observation": 0,
+              "observation_tick": 2,
+              "reliability": 0.65,
+              "source_tick": 0
+            }
+          ],
+          "last_reliability": 0.65,
+          "last_symbol": -1,
+          "pending": null,
+          "submitted": null,
+          "terminal": false,
+          "tick": 2
+        },
+        "exact_fee": "2386907802506363/18014398509481984",
+        "event": 0
+      },
+      {
+        "state": {
+          "broken": true,
+          "budget": 2,
+          "charges": 0.1325,
+          "elapsed": 0.5,
+          "history": [],
+          "last_reliability": 0.5,
+          "last_symbol": 0,
+          "pending": null,
+          "submitted": null,
+          "terminal": false,
+          "tick": 2
+        },
+        "exact_fee": "2386907802506363/18014398509481984",
+        "event": 0
+      }
+    ],
+    "runtime_node_id_is_not_accepted_as_provenance": true
+  },
+  "signals": [
+    {
+      "m": 0,
+      "formula": "S=0"
+    },
+    {
+      "m": 1,
+      "formula": "S=E1"
+    },
+    {
+      "m": 2,
+      "formula": "S=E1 OR E2"
+    }
+  ],
+  "conditional_distribution": {
+    "p0_sha256": "f1e14f0b2cc10b7e5150db10d6521912f8281bd7005ae45096e28c75f9cf0dc7",
+    "p1_sha256": "a387cffc0ffd4d70599a1e0fe84bf1ccdb3b3339c8c4f0e1e1eab01d693e8864",
+    "delta1": "p0-p1",
+    "delta2_if_independent_resets": "(p0-p1)*(2-p0-p1)",
+    "delta2_equals_full_pair_TV_condition": "p0+p1<1"
+  },
+  "required_assumptions": [
+    "Law persists through chosen past episodes and target episode.",
+    "Episodes independently reset conditional on law and public source.",
+    "Probe and record selection are fixed without consulting outcomes, target labels or law.",
+    "Target controlled T/K remain history-conditional source kernels after conditioning on independent S.",
+    "Controller sees one bit and normal canonical task input only."
+  ],
+  "required_log_gate": {
+    "actual_records_available": false,
+    "actual_persistence_evidence": false,
+    "actual_access_authorization_established": false,
+    "episode_ids": null,
+    "selection_rule": "precommit IDs using outcome-independent metadata, then decode bit",
+    "unique_episodes": true,
+    "completed_before_target": true,
+    "complete_probe_actions_and_terminal_ack": true,
+    "same_public_profile": true,
+    "trusted_Owner_provenance_required": true,
+    "hash_is_not_authentication": true,
+    "missing_or_OOD": "unavailable, never silently E=0"
+  },
+  "forbidden_actor_fields": [
+    "actual law selector",
+    "raw_laws",
+    "law-specific posterior",
+    "teacher Q",
+    "terminal or future target labels",
+    "law-dependent filenames",
+    "private evaluator seeds",
+    "caller-claimed node ID as event evidence"
+  ],
+  "accounting": {
+    "one_probe_objective_cost": "5*f/4+3/100",
+    "m_probe_total_reward_shift": "-m*f",
+    "m_probe_total_loss_shift": "+m*f",
+    "m_probe_total_calls_shift": "+3*m",
+    "two_paid_completed_probes_under_original_total_calls": "strict positive gain impossible for this design; target forced to root terminal and deterministic cost deducted",
+    "historical_reuse": "No actual eligible logs verified; marginal cost may be zero only under separately established authorized sunk-log contract.",
+    "amortization": "New accounting/persistence contract; necessary N>m*(5*f/4+3/100)/t, never an original-budget success.",
+    "physical_CPU_or_time_price": "unknown"
+  },
+  "unclosed_gates": [
+    "Secondary single-law positive capacity versus own root; eta1-only qualification frozen but unrun.",
+    "Full all-eta capacity remains open if eta1 finds no positive witness.",
+    "Actual lawful log availability, provenance and persistence.",
+    "Common policy under the bit and all original costs/budgets.",
+    "Parameter/native/RNG/atomic publication realization and fresh-world validity."
+  ],
+  "next_steps": "Root may review the separately frozen secondary eta1 capacity entry. This signal contract authorizes no collection or controller/world execution."
+}

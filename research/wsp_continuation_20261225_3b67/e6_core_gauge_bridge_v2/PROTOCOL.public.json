@@ -1,0 +1,145 @@
+{
+  "derivative_abs_tolerance": 2e-07,
+  "derivative_rel_tolerance": 0.0002,
+  "difference_steps": [
+    0.000244140625,
+    0.0001220703125
+  ],
+  "distribution_metadata": [
+    {
+      "identity": {
+        "bytes": 62117,
+        "sha256": "6002f29765e5bc1a3be4a1b92ed56b64968a0fecba73e7f81cd536d0c40f4fa3"
+      },
+      "path": "<RESEARCH_ROOT>/pythia_lan_v1/env/lib/python3.11/site-packages/numpy-2.3.5.dist-info/METADATA"
+    },
+    {
+      "identity": {
+        "bytes": 29103,
+        "sha256": "8c7548e1ac8ff4459eb2e8e71e3a8cd7345215fb49bc7d08368fa427666af1ed"
+      },
+      "path": "<RESEARCH_ROOT>/pythia_lan_v1/env/lib/python3.11/site-packages/torch-2.9.1+cpu.dist-info/METADATA"
+    }
+  ],
+  "executable": "<RESEARCH_ROOT>/pythia_lan_v1/env/bin/python",
+  "failure_policy": "Retain first failure and all partial counts. No automatic repeat, threshold change, profile substitution or training.",
+  "finite_scales": [
+    0.998046875,
+    1.001953125
+  ],
+  "gauge_jvp_abs_tolerance": 1e-09,
+  "gauge_score_derivative_abs_tolerance": 1e-09,
+  "inputs": {
+    "PROBE.py": {
+      "bytes": 22125,
+      "sha256": "d410fd3571e8b73eb44e7b4ab0d8c4d0291b470c8ee661ee91171586e1142910"
+    },
+    "inputs/checkpoint.json.gz": {
+      "bytes": 172222,
+      "sha256": "da7e77018f55126fe75cb83b1013ac117b444314228438a1e1abde866b620e3d"
+    },
+    "inputs/train_world0000.json.gz": {
+      "bytes": 9329,
+      "sha256": "257e4ea65597f2e015cf2164db689c462daa87b5ea1dffebf0424c834e0a8dea"
+    },
+    "inputs/train_world0000.npz": {
+      "bytes": 498421,
+      "sha256": "0e771035a3ce9e3065312449ff126da8810b84fee54f39c9a82c71c1b0c37fd6"
+    },
+    "original_loader.py": {
+      "bytes": 2519,
+      "sha256": "207b67bd0091b93bdcbb22e67f593b900ee164571787d65949d3c4d5cee3222b"
+    },
+    "source/joint_deploy.py": {
+      "bytes": 4445,
+      "sha256": "c91ef40c484000e2a2b923425467c03fbbfb4e15a1f54856f6c850f9242c8e26"
+    },
+    "source/joint_kernel.py": {
+      "bytes": 10539,
+      "sha256": "0439cf12f4519c29b1b079adb2ebc66eb86a252c59a2754770acc58ed5cff0e9"
+    },
+    "source/joint_model.py": {
+      "bytes": 10575,
+      "sha256": "250ec083ce30e11ea55c0347ed2fbc549be02a514e97c6da472699820afd3284"
+    },
+    "source/joint_task.py": {
+      "bytes": 12845,
+      "sha256": "51139ba57004f2a5d69381af2f781b3717404318f122d8b6bec8416004efffa5"
+    },
+    "source/joint_train.py": {
+      "bytes": 12375,
+      "sha256": "d39ee3de7b459c72aa7263ed804b391b2487f1a7685a373ca478f2404a59f3f4"
+    },
+    "source/legacy_task.py": {
+      "bytes": 12163,
+      "sha256": "d8e88364932bb344e4df811f40163550e9c198b8e34778b5664c72367f4bde06"
+    }
+  },
+  "interpreter": {
+    "bytes": 21609352,
+    "sha256": "6ec402210289b1d16bf3440775d3595e93f92e1e0ec808d4607b85f528592159"
+  },
+  "numpy_core": {
+    "bytes": 10800745,
+    "sha256": "0d0e64bcc05c6c9b888abaf35c3ac090acc884e955c8acbedb54c774533bbb3a"
+  },
+  "operation_key": "wsp25-3b67-e6-core-gauge-bridge-v2-q1",
+  "original_checkpoint_tables": 12,
+  "planned_completed_counts": {
+    "TEST_reads": 0,
+    "derivative_comparisons": 24,
+    "direct_backward": 1,
+    "finite_difference_perturbations": 48,
+    "finite_gauge_probes": 2,
+    "jvp_API": 1,
+    "jvp_internal_reverse_passes": "not independently counted",
+    "matrix_exp": 272,
+    "new_PMFs": 0,
+    "numpy_original_predict": 554,
+    "optimizer_steps": 0,
+    "torch_batch": 52,
+    "torch_rows": 1370
+  },
+  "probe_indices": "floor(i*(n-1)/15), i=0..15; source order, no outcome selection",
+  "probe_objective": "mean(q dot [0,1/7,-2/7,3/7,4/7,-5/7] + (1/8)*mass dot (arange(33)^2/1024) + (1/16)*bank dot (arange(1,10)/16) + logit/32); functional derivative probe, not a training objective",
+  "reconstruction_abs_tolerance": 5e-11,
+  "resources": {
+    "H_cpu_quota_percent": 100,
+    "H_memory_max_bytes": 2147483648,
+    "H_timeout_seconds": 150,
+    "alarm_seconds": 140,
+    "as_bytes": 8589934592,
+    "cpu_seconds": [
+      90,
+      100
+    ],
+    "file_bytes": 16777216,
+    "nice": 19
+  },
+  "schema": "hepta.e6-core-gauge-bridge.v2",
+  "scope": "Functional reconstruction and complete-chain derivative/gauge qualification on one existing TRAIN world. No optimizer, candidate quality selection, NDU/PMF comparison or TEST. No original parameter file writes.",
+  "site": "<RESEARCH_ROOT>/pythia_lan_v1/env/lib/python3.11/site-packages",
+  "source_revision": {
+    "changes": "Final restoration is an admission gate; guard initialization and restoration errors; enforce previously frozen completed operation counts. No scientific threshold, input, algorithm or resource change.",
+    "predecessor_probe": {
+      "bytes": 20420,
+      "sha256": "84c846506dc24106229071107e96b5bca5c07aee55c0c0c9418e1a4482336af9"
+    },
+    "predecessor_protocol": {
+      "bytes": 5006,
+      "sha256": "d73cce66faafe617a49321a191cd5c847947a82d2e27fefde2bfb0aaa749a296"
+    },
+    "predecessor_scientific_runs": 0
+  },
+  "source_scope": "Original definitions AST-selected without changing their bodies; explicit namespace dependencies. Matrix-exp wrapper counts calls without changing arguments or results. Loaded installed source/cache/library files observed before numerical work are hashed again afterward; late imports separately recorded, no full OS/stdlib provenance claim.",
+  "status": "frozen_not_run",
+  "thread_env": [
+    "OPENBLAS_NUM_THREADS",
+    "OMP_NUM_THREADS",
+    "MKL_NUM_THREADS",
+    "NUMEXPR_NUM_THREADS",
+    "VECLIB_MAXIMUM_THREADS",
+    "BLIS_NUM_THREADS"
+  ],
+  "world_states": 554
+}

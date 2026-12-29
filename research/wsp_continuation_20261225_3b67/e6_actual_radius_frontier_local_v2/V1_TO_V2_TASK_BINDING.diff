@@ -1,0 +1,11 @@
+--- local_v1/SELECT_ACTUAL.py
++++ local_v2/SELECT_ACTUAL.py
+@@ -233,7 +233,7 @@
+         event, threshold, binding = (document(data[n]) for n in ("event_result", "threshold_result", "input_binding"))
+         environment = document(data["event_environment"])
+         need(event["schema"] == "hepta.e6.saved-event-curve-local.result.v1"
+-             and event["task_id"] == "wsp3b67-local-e6-event-sweep-v1-q1" and event["passed"] is True
++             and event["task_id"] == "wsp3b67-local-e6-event-sweep-v2-q1" and event["passed"] is True
+              and event["source_and_inputs_after_equal"] is True and event["after_errors"] == []
+              and event["artifacts_before_result"]["CURVE.private.jsonl.gz"] == pin(data["curve"])
+              and event["artifacts_before_result"]["ENVIRONMENT.json"] == pin(data["event_environment"]),

@@ -1,0 +1,33 @@
+--- run_v1/RUN_FARKAS.py
++++ run_v2/RUN_FARKAS.py
+@@ -383,17 +383,21 @@
+                     num["raw"]=write_blob("SOLVER_RAW.private.npz",buffer.getvalue())
+                 write_json("SOLVER.json",num);R["numerical"]=num
+             if answer is not None:
+-                try:
+-                    with phase("binary64_vector_to_exact_proposal"):
+-                        y,w,note=builder.exact_proposal_from_vector(problem,getattr(answer,"x",None),core)
+-                        write_json("NUMERICAL_EXACT_PROPOSAL.private.json",note)
++                converted=None
++                with phase("binary64_vector_to_exact_proposal"):
++                    try:
++                        converted=builder.exact_proposal_from_vector(problem,getattr(answer,"x",None),core)
++                    except (ValueError,TypeError,OverflowError) as exc:
++                        rejection={"arm":"numerical","contradiction":False,"rejected":True,
++                                   "type":type(exc).__name__,"message":str(exc),
++                                   "traceback":traceback.format_exc(),"fallback":"inherited P"}
++                if converted is None:
++                    write_json("NUMERICAL_REJECTION.json",rejection);R["arms"].append(rejection)
++                else:
++                    y,w,note=converted
++                    write_json("NUMERICAL_EXACT_PROPOSAL.private.json",note)
+                     certificate=certify(problem,y,w,note,"numerical")
+                     R["arms"].append(certificate);certified=certificate["contradiction"]
+-                except (ValueError,TypeError,OverflowError) as exc:
+-                    rejection={"arm":"numerical","contradiction":False,"rejected":True,
+-                               "type":type(exc).__name__,"message":str(exc),
+-                               "traceback":traceback.format_exc(),"fallback":"inherited P"}
+-                    write_json("NUMERICAL_REJECTION.json",rejection);R["arms"].append(rejection)
+             else:
+                 R["arms"].append({"arm":"numerical","contradiction":False,"reason":"no solver return"})
+         else:

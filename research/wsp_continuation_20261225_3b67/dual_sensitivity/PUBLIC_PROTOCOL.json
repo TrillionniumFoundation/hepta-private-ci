@@ -1,0 +1,233 @@
+{
+  "executable": false,
+  "original_protocol_identity": {
+    "bytes": 7751,
+    "sha256": "5a62e74b65ced50164686989f10a7589bded42fc6dc114f7498ccb9ab64217ab"
+  },
+  "projection": {
+    "algorithm": {
+      "arithmetic": "Python Fraction from canonical original hex/hash; outward Q64 integer strings",
+      "backward": 0,
+      "fixed_algebra_groups": {
+        "budget_axis_ratios": 4,
+        "context_branch_bounds": 3,
+        "price_boundary_identities": 2,
+        "reweighted_policy_law_pairs": 6
+      },
+      "new_DP": 0,
+      "new_LP": 0,
+      "new_PMF": 0,
+      "new_dual_columns": 0,
+      "new_eta_objective_scan": 0,
+      "new_model_forward": 0,
+      "new_policy": 0,
+      "new_world": 0,
+      "steps": [
+        "verify source/protocol/all original and extract pins",
+        "bind saved audit and exact original multipliers",
+        "compute low single-axis necessary ratios/high zero-gain boundary",
+        "derive original-coverage-limited secondary-only necessary changes",
+        "decode old native coin metrics and saved eta1 segment identities; no PMF",
+        "three fixed price arms on two laws; two strict boundary identities",
+        "center weighted support and fixed existing-target concession",
+        "three corrected actual-eta context branch TV necessary bounds",
+        "full input/source/protocol after gate"
+      ]
+    },
+    "budget_and_gain_order": [
+      "mean_budget_0",
+      "risk_budget_0",
+      "call_budget_0",
+      "mean_budget_1",
+      "risk_budget_1",
+      "call_budget_1",
+      "fixed_hinge_gain_0",
+      "fixed_hinge_gain_1",
+      "proved_nonnegative_mass_at_most8"
+    ],
+    "budget_slack_semantics": {
+      "calls": "increase upper cap",
+      "mean": "decrease lower bound; RHS of -mean row increases",
+      "risk": "increase upper cap"
+    },
+    "context": {
+      "TV_convention": "sup event probability difference, range [0,1]",
+      "bound": "necessary only for t>inherited U11",
+      "high_dual_tail_sum_required": true,
+      "high_score_left_endpoint": "580063632005319885/576460752303423488",
+      "old_terminal_defect_is_not_TV": true,
+      "primary": "unchanged; original primary eta screen inherited",
+      "reference": "both laws draw signal from original law0 signal distribution",
+      "secondary_branch": "actual policy's optimal eta, not reference VaR",
+      "secondary_tail_RHS_each": "plus TV; both strict and negative-inclusive rows",
+      "signal": "episode-before, independent of original environment conditional on law"
+    },
+    "execution_requires_root_static_review": true,
+    "expected_artifacts": [
+      "INPUTS_BEFORE.json",
+      "BUDGET_PREFIX.private.json",
+      "PRICE_ARMS_PREFIX.private.json",
+      "CALCULATION_BEFORE_AFTER_GATE.private.json",
+      "INPUTS_AFTER.json",
+      "RESULT.json"
+    ],
+    "failure": {
+      "automatic_retry": false,
+      "completed_only_after_all_pins": true,
+      "exception_sets_calculation_null": true,
+      "hard_kill_may_leave_no_RESULT": true,
+      "output_directory_exclusive": true,
+      "partial_prefixes_not_completed_conclusions": true,
+      "preserve_first_failure": true
+    },
+    "inputs": {
+      "coin.FRACTIONS.private.json": {
+        "bytes": 370231,
+        "sha256": "1bc4f1d889a4a525c439aae7ce44106b822597386889a19773cb9000fd9b95c7"
+      },
+      "coin.RESULT.json": {
+        "bytes": 168426,
+        "sha256": "2887835039676c9bf69f43fbe7b94e19e788025365bc40faf35e59e50599b144"
+      },
+      "coin_extract": {
+        "bytes": 41880,
+        "sha256": "54f4d850d83051c677012aa68a7f6b9a74407565163d54461dd25a6a3e4ceb74"
+      },
+      "history_proof": {
+        "bytes": 16282,
+        "sha256": "a8ef7fdc65f305a3c49d4eb65a6ad45cebf1a4e3b4699bd4ebbbd640507c1cb6"
+      },
+      "multiplier_extract": {
+        "bytes": 113572,
+        "sha256": "bf6b593d4e661914022776208ded9391de0f737d3a837eb3af9322d8dabb4b9d"
+      },
+      "proof": {
+        "bytes": 14989,
+        "sha256": "d17330966a6d2b8b8d6927a2ff55ce4044002c242c553afb6708132b59aa4527"
+      },
+      "q1_result": {
+        "bytes": 88569,
+        "sha256": "ba504d9cecdab5afe5c868b91042d51630d2ed16b78e6a40263443484b716c77"
+      },
+      "root_audit": {
+        "bytes": 43288,
+        "sha256": "4731efddbc857165698364c6b7ebb3c4093be0a1d7b522a182d647a937542309"
+      },
+      "tail_builder": {
+        "bytes": 11863,
+        "sha256": "1a41efa3c24334093446a2d7f65e96230afd73555e392f84bdf424a2591fad9d"
+      },
+      "upstream.center_dual": {
+        "bytes": 63601,
+        "sha256": "4cd45a3df19baa96e2dfe36bb1af9a09b509e7eda7681f9077027e26dcc9e2bc"
+      },
+      "upstream.center_fractions": {
+        "bytes": 74807,
+        "sha256": "acaaff57743ba9f4f22be33d4fe4c8914dc5ac2b225ebb2ae0c0c9fcf9407929"
+      },
+      "upstream.eta_results": {
+        "bytes": 211708,
+        "sha256": "6e9afe587a976495c70c8731d7e5e3f6fb0266d1110f60c5153abdacb18ee026"
+      },
+      "upstream.eta_screen": {
+        "bytes": 2176306,
+        "sha256": "8ffcce3c4aa4568c394e237c01e41e49e437dc3f31ab1200c0ce1c4dce9b9ad6"
+      },
+      "upstream.high_certificate": {
+        "bytes": 25032,
+        "sha256": "bb3457b019018be9729b86504e6456ed34e58c601369ec28c1745bfec98078da"
+      },
+      "upstream.high_weights": {
+        "bytes": 110898,
+        "sha256": "3d955150c9e97accbe92de31df4e9ff66bd98c3d67f768f7b9ffeafa7fa00c48"
+      },
+      "upstream.low_certificate": {
+        "bytes": 2634,
+        "sha256": "c421aba6b8da4642e49d0575c91a558c3d4447d412eb7cb9e4702cf2f7d26461"
+      },
+      "upstream.low_weights": {
+        "bytes": 74058,
+        "sha256": "0e2ece1a90378212dacb7793d3c60b3e987d7960640acea4a6cd7e0a91f3e8e6"
+      },
+      "upstream.matrix_source": {
+        "bytes": 19176,
+        "sha256": "0628ebc599ef5a66915e84ee6ff7edc0807e98d7f4913da6f75d7ae182b22a2d"
+      }
+    },
+    "outer_requests": {
+      "cpu_quota_percent": 100,
+      "executable": "/usr/bin/python3",
+      "host": "authorized-private-operator",
+      "isolated": true,
+      "memory_max_bytes": 268435456,
+      "nice": 19,
+      "timeout_seconds": 25
+    },
+    "preparation_executed_scientific_source": false,
+    "price_arms": [
+      [
+        "original",
+        "1/4",
+        "1/100"
+      ],
+      [
+        "call_7_over_1000",
+        "1/4",
+        "7/1000"
+      ],
+      [
+        "risk_1_over_5",
+        "1/5",
+        "1/100"
+      ]
+    ],
+    "resources": {
+      "AS_bytes": 268435456,
+      "CORE_bytes": 0,
+      "CPU_hard_seconds": 15,
+      "CPU_soft_seconds": 10,
+      "FSIZE_bytes": 8388608,
+      "alarm_seconds": 20,
+      "max_fraction_bits": 65536,
+      "max_input_bytes": 8388608,
+      "max_output_file_bytes": 2097152
+    },
+    "schema": "hepta.saved-dual-sensitivity-algebra.v1",
+    "scope": {
+      "kind": "posthoc exact algebra on already-exposed saved dual and coin records",
+      "matrix_and_previous_8814_column_audit_inherited": true,
+      "new_objective_arms_are_not_original_objective_success": true,
+      "no_claim_of_old_NDU_improvement": true,
+      "no_new_world_or_external_signal_acquisition": true,
+      "same_canonical_observation_transition_and_terminal_kernel_contracts_required": true,
+      "unchanged_original_laws_budgets_policy_weights": true
+    },
+    "secondary_eta_partition": {
+      "center": "1",
+      "high": [
+        "580063632005319885/576460752303423488",
+        "75660473739824333/72057594037927936"
+      ],
+      "low": [
+        "-1",
+        "2116691824864133/4503599627370496"
+      ]
+    },
+    "source": {
+      "bytes": 24869,
+      "sha256": "f3d4462f588cd5befdd860a7e6776f9c183bbf773ae3bf48cfd8d020abd9655d"
+    },
+    "status": "frozen",
+    "target": {
+      "selection": "one predeclared exposed target; no sweep",
+      "source": "already-saved native K32 primary J minus its own SUBMIT0 J"
+    },
+    "timing": {
+      "actual_getrlimit_and_python_recorded": true,
+      "before_result_and_through_result_separate": true,
+      "outer_requested_limits_not_called_runtime_enforcement": true
+    }
+  },
+  "requires_private_input_manifest": true,
+  "schema": "hepta.saved-dual-sensitivity-public-protocol-projection.v1"
+}

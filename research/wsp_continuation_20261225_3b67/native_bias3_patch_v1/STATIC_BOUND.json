@@ -1,0 +1,501 @@
+{
+  "case_oracle_or_vm_executed": false,
+  "comparison_limb_iterations_upper": 132,
+  "default_core_step_limit": 10000000,
+  "external_buffer_bytes": 3296,
+  "functions": {
+    "apply_bias3_with_exact_radius": {
+      "blocks": {
+        "budget": {
+          "calls": [
+            "distance_load_mut64"
+          ],
+          "contribution": 67,
+          "maximum_visits": 1,
+          "ops": 7,
+          "terms": 1,
+          "ticks_including_calls_per_visit": 67
+        },
+        "distance": {
+          "calls": [
+            "exact_bias3_distance_ball"
+          ],
+          "contribution": 268791,
+          "maximum_visits": 1,
+          "ops": 3,
+          "terms": 1,
+          "ticks_including_calls_per_visit": 268791
+        },
+        "distance_error": {
+          "calls": [],
+          "contribution": 1,
+          "maximum_visits": 1,
+          "ops": 0,
+          "terms": 1,
+          "ticks_including_calls_per_visit": 1
+        },
+        "done": {
+          "calls": [],
+          "contribution": 2,
+          "maximum_visits": 1,
+          "ops": 1,
+          "terms": 1,
+          "ticks_including_calls_per_visit": 2
+        },
+        "entry": {
+          "calls": [],
+          "contribution": 21,
+          "maximum_visits": 1,
+          "ops": 20,
+          "terms": 1,
+          "ticks_including_calls_per_visit": 21
+        },
+        "extent": {
+          "calls": [],
+          "contribution": 2,
+          "maximum_visits": 1,
+          "ops": 1,
+          "terms": 1,
+          "ticks_including_calls_per_visit": 2
+        },
+        "finite_source": {
+          "calls": [],
+          "contribution": 36,
+          "maximum_visits": 4,
+          "ops": 8,
+          "terms": 1,
+          "ticks_including_calls_per_visit": 9
+        },
+        "match_loop": {
+          "calls": [],
+          "contribution": 20,
+          "maximum_visits": 5,
+          "ops": 3,
+          "terms": 1,
+          "ticks_including_calls_per_visit": 4
+        },
+        "match_word": {
+          "calls": [
+            "load_word64",
+            "distance_load_mut64"
+          ],
+          "contribution": 504,
+          "maximum_visits": 4,
+          "ops": 7,
+          "terms": 1,
+          "ticks_including_calls_per_visit": 126
+        },
+        "nonfinite": {
+          "calls": [],
+          "contribution": 2,
+          "maximum_visits": 1,
+          "ops": 1,
+          "terms": 1,
+          "ticks_including_calls_per_visit": 2
+        },
+        "outside": {
+          "calls": [],
+          "contribution": 2,
+          "maximum_visits": 1,
+          "ops": 1,
+          "terms": 1,
+          "ticks_including_calls_per_visit": 2
+        },
+        "pair_loop": {
+          "calls": [],
+          "contribution": 12,
+          "maximum_visits": 4,
+          "ops": 2,
+          "terms": 1,
+          "ticks_including_calls_per_visit": 3
+        },
+        "pair_word": {
+          "calls": [
+            "load_word64",
+            "load_word64"
+          ],
+          "contribution": 390,
+          "maximum_visits": 3,
+          "ops": 11,
+          "terms": 1,
+          "ticks_including_calls_per_visit": 130
+        },
+        "stale": {
+          "calls": [],
+          "contribution": 2,
+          "maximum_visits": 1,
+          "ops": 1,
+          "terms": 1,
+          "ticks_including_calls_per_visit": 2
+        },
+        "write_loop": {
+          "calls": [],
+          "contribution": 12,
+          "maximum_visits": 4,
+          "ops": 2,
+          "terms": 1,
+          "ticks_including_calls_per_visit": 3
+        },
+        "write_word": {
+          "calls": [
+            "load_word64",
+            "distance_store_mut64"
+          ],
+          "contribution": 369,
+          "maximum_visits": 3,
+          "ops": 12,
+          "terms": 1,
+          "ticks_including_calls_per_visit": 123
+        }
+      },
+      "max_call_depth": 4,
+      "tick_upper": 270234
+    },
+    "distance_load_mut64": {
+      "blocks": {
+        "entry": {
+          "calls": [],
+          "contribution": 58,
+          "maximum_visits": 1,
+          "ops": 57,
+          "terms": 1,
+          "ticks_including_calls_per_visit": 58
+        }
+      },
+      "max_call_depth": 1,
+      "tick_upper": 59
+    },
+    "distance_product_add": {
+      "blocks": {
+        "add_digit": {
+          "calls": [
+            "distance_store_mut64"
+          ],
+          "contribution": 8316,
+          "maximum_visits": 132,
+          "ops": 11,
+          "terms": 1,
+          "ticks_including_calls_per_visit": 63
+        },
+        "carry_check": {
+          "calls": [],
+          "contribution": 3,
+          "maximum_visits": 1,
+          "ops": 2,
+          "terms": 1,
+          "ticks_including_calls_per_visit": 3
+        },
+        "digit": {
+          "calls": [
+            "distance_load_mut64"
+          ],
+          "contribution": 10956,
+          "maximum_visits": 132,
+          "ops": 23,
+          "terms": 1,
+          "ticks_including_calls_per_visit": 83
+        },
+        "digits": {
+          "calls": [],
+          "contribution": 399,
+          "maximum_visits": 133,
+          "ops": 2,
+          "terms": 1,
+          "ticks_including_calls_per_visit": 3
+        },
+        "done": {
+          "calls": [],
+          "contribution": 2,
+          "maximum_visits": 1,
+          "ops": 1,
+          "terms": 1,
+          "ticks_including_calls_per_visit": 2
+        },
+        "entry": {
+          "calls": [],
+          "contribution": 40,
+          "maximum_visits": 1,
+          "ops": 39,
+          "terms": 1,
+          "ticks_including_calls_per_visit": 40
+        },
+        "internal": {
+          "calls": [],
+          "contribution": 2,
+          "maximum_visits": 1,
+          "ops": 1,
+          "terms": 1,
+          "ticks_including_calls_per_visit": 2
+        },
+        "product": {
+          "calls": [],
+          "contribution": 67,
+          "maximum_visits": 1,
+          "ops": 66,
+          "terms": 1,
+          "ticks_including_calls_per_visit": 67
+        }
+      },
+      "max_call_depth": 2,
+      "tick_upper": 19786
+    },
+    "distance_store_mut64": {
+      "blocks": {
+        "entry": {
+          "calls": [],
+          "contribution": 50,
+          "maximum_visits": 1,
+          "ops": 49,
+          "terms": 1,
+          "ticks_including_calls_per_visit": 50
+        }
+      },
+      "max_call_depth": 1,
+      "tick_upper": 51
+    },
+    "exact_bias3_distance_ball": {
+      "blocks": {
+        "borrow_check": {
+          "calls": [],
+          "contribution": 4,
+          "maximum_visits": 1,
+          "ops": 3,
+          "terms": 1,
+          "ticks_including_calls_per_visit": 4
+        },
+        "clear": {
+          "calls": [],
+          "contribution": 1588,
+          "maximum_visits": 397,
+          "ops": 3,
+          "terms": 1,
+          "ticks_including_calls_per_visit": 4
+        },
+        "clear_word": {
+          "calls": [
+            "distance_store_mut64"
+          ],
+          "contribution": 22968,
+          "maximum_visits": 396,
+          "ops": 6,
+          "terms": 1,
+          "ticks_including_calls_per_visit": 58
+        },
+        "compare": {
+          "calls": [],
+          "contribution": 532,
+          "maximum_visits": 133,
+          "ops": 3,
+          "terms": 1,
+          "ticks_including_calls_per_visit": 4
+        },
+        "compare_word": {
+          "calls": [
+            "distance_load_mut64",
+            "distance_load_mut64"
+          ],
+          "contribution": 17688,
+          "maximum_visits": 132,
+          "ops": 15,
+          "terms": 1,
+          "ticks_including_calls_per_visit": 134
+        },
+        "cross_term": {
+          "calls": [
+            "distance_product_add"
+          ],
+          "contribution": 59403,
+          "maximum_visits": 3,
+          "ops": 14,
+          "terms": 1,
+          "ticks_including_calls_per_visit": 19801
+        },
+        "entry": {
+          "calls": [],
+          "contribution": 13,
+          "maximum_visits": 1,
+          "ops": 12,
+          "terms": 1,
+          "ticks_including_calls_per_visit": 13
+        },
+        "error": {
+          "calls": [],
+          "contribution": 1,
+          "maximum_visits": 1,
+          "ops": 0,
+          "terms": 1,
+          "ticks_including_calls_per_visit": 1
+        },
+        "extent": {
+          "calls": [],
+          "contribution": 2,
+          "maximum_visits": 1,
+          "ops": 1,
+          "terms": 1,
+          "ticks_including_calls_per_visit": 2
+        },
+        "finite_loop": {
+          "calls": [],
+          "contribution": 24,
+          "maximum_visits": 8,
+          "ops": 2,
+          "terms": 1,
+          "ticks_including_calls_per_visit": 3
+        },
+        "finite_word": {
+          "calls": [
+            "load_word64"
+          ],
+          "contribution": 497,
+          "maximum_visits": 7,
+          "ops": 11,
+          "terms": 1,
+          "ticks_including_calls_per_visit": 71
+        },
+        "internal": {
+          "calls": [],
+          "contribution": 2,
+          "maximum_visits": 1,
+          "ops": 1,
+          "terms": 1,
+          "ticks_including_calls_per_visit": 2
+        },
+        "new_square": {
+          "calls": [
+            "distance_product_add"
+          ],
+          "contribution": 59376,
+          "maximum_visits": 3,
+          "ops": 5,
+          "terms": 1,
+          "ticks_including_calls_per_visit": 19792
+        },
+        "nonfinite": {
+          "calls": [],
+          "contribution": 2,
+          "maximum_visits": 1,
+          "ops": 1,
+          "terms": 1,
+          "ticks_including_calls_per_visit": 2
+        },
+        "pair_load": {
+          "calls": [
+            "load_word64",
+            "load_word64",
+            "distance_product_add"
+          ],
+          "contribution": 59760,
+          "maximum_visits": 3,
+          "ops": 15,
+          "terms": 1,
+          "ticks_including_calls_per_visit": 19920
+        },
+        "pair_loop": {
+          "calls": [],
+          "contribution": 12,
+          "maximum_visits": 4,
+          "ops": 2,
+          "terms": 1,
+          "ticks_including_calls_per_visit": 3
+        },
+        "radius": {
+          "calls": [
+            "load_word64"
+          ],
+          "contribution": 67,
+          "maximum_visits": 1,
+          "ops": 7,
+          "terms": 1,
+          "ticks_including_calls_per_visit": 67
+        },
+        "radius_domain": {
+          "calls": [],
+          "contribution": 2,
+          "maximum_visits": 1,
+          "ops": 1,
+          "terms": 1,
+          "ticks_including_calls_per_visit": 2
+        },
+        "radius_square": {
+          "calls": [
+            "load_word64",
+            "distance_product_add"
+          ],
+          "contribution": 19857,
+          "maximum_visits": 1,
+          "ops": 11,
+          "terms": 1,
+          "ticks_including_calls_per_visit": 19857
+        },
+        "subtract": {
+          "calls": [],
+          "contribution": 399,
+          "maximum_visits": 133,
+          "ops": 2,
+          "terms": 1,
+          "ticks_including_calls_per_visit": 3
+        },
+        "subtract_digit": {
+          "calls": [
+            "distance_store_mut64"
+          ],
+          "contribution": 8712,
+          "maximum_visits": 132,
+          "ops": 14,
+          "terms": 1,
+          "ticks_including_calls_per_visit": 66
+        },
+        "subtract_word": {
+          "calls": [
+            "distance_load_mut64",
+            "distance_load_mut64"
+          ],
+          "contribution": 17820,
+          "maximum_visits": 132,
+          "ops": 16,
+          "terms": 1,
+          "ticks_including_calls_per_visit": 135
+        },
+        "write_result": {
+          "calls": [
+            "distance_store_mut64"
+          ],
+          "contribution": 57,
+          "maximum_visits": 1,
+          "ops": 5,
+          "terms": 1,
+          "ticks_including_calls_per_visit": 57
+        }
+      },
+      "max_call_depth": 3,
+      "tick_upper": 268787
+    },
+    "load_word64": {
+      "blocks": {
+        "entry": {
+          "calls": [],
+          "contribution": 58,
+          "maximum_visits": 1,
+          "ops": 57,
+          "terms": 1,
+          "ticks_including_calls_per_visit": 58
+        }
+      },
+      "max_call_depth": 1,
+      "tick_upper": 59
+    }
+  },
+  "internal_owner_allocation_instructions": 0,
+  "mantissa_partial_products_upper": 40,
+  "maximum_call_depth": 4,
+  "nonzero_product_limb_iterations_upper": 1320,
+  "product_helper_calls_upper": 10,
+  "schema": "hepta.bias3-patch.source-static-bound.v1",
+  "scope": "entry-reachable loop/integer invariants in PROOF_AND_SCOPE.zh.md",
+  "semantics": "one call-entry tick, one tick per op, one per block terminator",
+  "single_invocation_tick_upper": 270234,
+  "source_bytes": 26150,
+  "source_sha256": "19f731cde74951f46e5f7548fd375edd21da77b2246ff6d69df34cb2718b5256",
+  "subtraction_limb_iterations_upper": 132,
+  "wall_time_completion_proved": false
+}

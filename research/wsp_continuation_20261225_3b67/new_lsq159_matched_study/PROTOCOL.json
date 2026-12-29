@@ -1,0 +1,448 @@
+{
+  "asset_manifest_verification": "ASSETS original bytes and requested identity rechecked before success",
+  "assets": {
+    "bytes": 2192,
+    "sha256": "04a3948d2f0217d06af76fabcffedcd4c0bbbe72302fa32ae9509394a383077d"
+  },
+  "bounds": {
+    "Fraction_max_numerator_denominator_bits": 16384,
+    "canonical_fee_interval": [
+      "0",
+      "2"
+    ],
+    "decision_calls_interval": [
+      "1",
+      "7"
+    ],
+    "derived_visit_bounds_follow_per_world_node_caps_and_request_counts": true,
+    "not_reusing_old_524288_aggregate_cap": true,
+    "payoff_interval": [
+      "-3",
+      "1"
+    ],
+    "per_raw_selected_action_outcomes": 3,
+    "per_world_augmented_states": 32768,
+    "per_world_physical_states": 5461,
+    "raw_train_world_bytes": 16777216,
+    "selection": {
+      "augmented_states": 2097152,
+      "complete_PMFs": 640,
+      "feature53_rows": 2097152,
+      "physical_states": 349504,
+      "positive_decision_visits_derived_upper": 20971520
+    },
+    "selection_world_record_bytes": 1048576,
+    "statistics_rational_field_bits": 8192,
+    "test": {
+      "augmented_states": 67108864,
+      "complete_PMFs": 16384,
+      "feature53_rows": 67108864,
+      "physical_states": 11184128,
+      "positive_decision_visits_derived_upper": 536870912,
+      "positive_flow_edge_visits_derived_upper": 1610612736
+    },
+    "test_raw_record_cap_checked_before_JSON_and_Fraction_parse": true,
+    "test_world_record_bytes": 262144,
+    "train": {
+      "augmented_states": 4194304,
+      "complete_policy_PMFs": 0,
+      "feature53_rows": 4194304,
+      "formal_fee_edges_derived_upper": 37748736,
+      "legal_targets_upper": 12582912,
+      "physical_states": 699008,
+      "restricted_teacher_DPs": 128,
+      "unrestricted_diagnostic_DPs": 128
+    }
+  },
+  "cost_basis": {
+    "TEST_statistics_and_IO_separately_timed": false,
+    "new_cost_guarantee": false,
+    "new_policy_support_may_be_larger": true,
+    "old_PMFs": 4096,
+    "old_exposed_evaluator_CPU_seconds": 8.742385363,
+    "old_worlds": 512,
+    "reference": "reference/EXPOSED512_COST_RESULT.public.json",
+    "resource_caps_are_failure_boundaries_not_padding_work": true,
+    "whole_phase_CPU_includes_shared_work_until_final_writes": true
+  },
+  "execution_authorized_by_this_document": false,
+  "failure_policy": {
+    "filesystem_free_space_preflight_not_quota_proof": true,
+    "first_failure_preserved": true,
+    "no_automatic_retries": true,
+    "no_dropped_worlds": true,
+    "no_failed_pairs_silently_removed": true,
+    "no_post_result_budget_changes": true,
+    "outer_trusted_terminal_and_ENTRY_postcheck_required": true,
+    "output_total_and_file_caps_checked": true,
+    "partial_output_not_full_study_success": true,
+    "submitted_systemd_limits_separate_from_observed_rlimits": true,
+    "unrecovered_work_counts": "unknown or partial; never infer zero from an absent counter"
+  },
+  "fit_constraints": {
+    "matrix_lower_bound": "1/131072",
+    "radius": "708199901541993/1125899906842624",
+    "reservation": "1099511627775/1099511627776",
+    "ridge": "1/65536"
+  },
+  "independent_table_read_order": "candidate manifest and actual parameter identity/radius gates precede raw evaluation bytes and table loading",
+  "information_contract": {
+    "already_computed_world0_diagnostic": {
+      "extra_DP": 0,
+      "extra_PMF": 0,
+      "extra_head": 0,
+      "maximum_bytes": 8388608,
+      "on_cap": "mark unavailable; do not substitute another world",
+      "ordinal": 0,
+      "regret_identity_not_verified": true,
+      "save": [
+        "restricted V exact fractions",
+        "actual terminal F64 score hex"
+      ],
+      "student_occupancy_not_available": true
+    },
+    "candidate_dependent_occupancy_reweighting": false,
+    "common_inputs": "one immutable G/b/c/constraint packet for both fit processes; both receive the same exact bytes",
+    "compiled_f64_objective_not_claimed_exact_row_MSE": true,
+    "fit_only_process_reads_checkpoint": false,
+    "fit_only_process_reads_truth": false,
+    "fit_only_process_reads_worlds": false,
+    "inclusive_call_cost": "1/100",
+    "legal_row_action_weight": "1/(128 * legal continuation row-action pairs in this world)",
+    "loader": "definition allowlist; no legacy load_context or unconditional truth table read",
+    "residual_target": "RN64(t_terminal+(E[V_child]-U_terminal)/A-parent_q)",
+    "shared_prepare_cost_included": true,
+    "teacher": "restricted exact learned-law oracle over actual F64 terminal winner and legal continuation actions",
+    "teacher_V_includes_current_and_future_calls": true,
+    "teacher_risk_hinge_coefficient": "5",
+    "teacher_root_value_omits_policy_common_eta_over_4": true,
+    "terminal_U_excludes_current_call": true,
+    "terminal_actions": [
+      0,
+      4,
+      5
+    ],
+    "terminal_mask": "all three must be legal before terminal first-index selection",
+    "unrestricted_terminal_teacher_diagnostic_separately_counted": true
+  },
+  "namespace": "hepta-new-learned-lsq159-20261225-3b67-v1",
+  "numeric_environment": {
+    "BLAS_threads": 1,
+    "actual_binary_and_pool_profile_bound_by_qualification": true,
+    "numpy": "2.3.5",
+    "python": "3.11.15",
+    "thread_env": [
+      "OPENBLAS_NUM_THREADS",
+      "OMP_NUM_THREADS",
+      "MKL_NUM_THREADS",
+      "NUMEXPR_NUM_THREADS",
+      "VECLIB_MAXIMUM_THREADS",
+      "BLIS_NUM_THREADS"
+    ],
+    "threadpoolctl": {
+      "module_sha256": "12fb9526b6a74d2e686b7ec148dc165c3587999b14fa86984aa180e10802400b",
+      "old_environment_installation_modified": false,
+      "version": "3.6.0"
+    },
+    "torch_imported": false
+  },
+  "optimization": {
+    "adam": {
+      "beta1": "0.9",
+      "beta2": "0.999",
+      "epsilon": "1e-8",
+      "initial_parameters": "canonical all-positive-zero F64 words",
+      "iterate_selection": "minimum compiled F64 objective among 0..4096; earliest tie",
+      "learning_rate": "0.01",
+      "model_backward_calls": 0,
+      "optimization_gradient_updates": 4096,
+      "projection": "same global 159-coordinate reservation ball",
+      "steps": 4096,
+      "whole_encoder_BP": false
+    },
+    "certificate": {
+      "SPD": "strict positive unpivoted LDL of G-mI; fail closed",
+      "actual_ball_required": true,
+      "arithmetic": "exact Fraction of stored IEEE binary64 words",
+      "bound": "lambda*(R^2-||d||^2)+sum||((G+lambda I)d-b)||^2/(m+lambda)",
+      "common_lambda_nonnegative": true,
+      "scope": "compiled quadratic only; no NDU/true-CVaR guarantee"
+    },
+    "direct": {
+      "algorithm": "three eigh blocks; common global ball multiplier",
+      "eigenvalue_clamping": false,
+      "gradient_updates": 0,
+      "initial_lambda_high": "1",
+      "lambda0_if_interior": true,
+      "lambda_bisections_if_boundary": 96,
+      "max_lambda_doublings": 64
+    },
+    "transforms": {
+      "coordinate_normalization": false,
+      "menu_scaling_same_center": true,
+      "whitening": false
+    }
+  },
+  "original_analytic_failure_archive": {
+    "bytes": 175634,
+    "sha256": "8af31cc72e59c8e5a943f22f6f730ddee1007178f95d476326e8e88eac033588"
+  },
+  "phase_gate_qualification_protocol": "PHASE_GATE_QUALIFICATION_PROTOCOL.json",
+  "phase_order": [
+    "qualified analytic fixture and approved source",
+    "train",
+    "fit_direct and fit_adam on same frozen matrix, each independent approved request",
+    "selection",
+    "candidate seal",
+    "test"
+  ],
+  "prior_preparation_freeze": {
+    "bytes": 8630,
+    "sha256": "552b99393dc8efef71e32c7158ec70985c4d88705c14a617eac436dc53820b27"
+  },
+  "prior_receipt_requirements": {
+    "fit_adam": [
+      "train"
+    ],
+    "fit_direct": [
+      "train"
+    ],
+    "selection": [
+      "train",
+      "fit_direct",
+      "fit_adam"
+    ],
+    "test": [
+      "train",
+      "selection"
+    ],
+    "train": []
+  },
+  "prior_receipt_verification": "actual entry reads each exact pin before any scientific/entropy call and again before success; checks phase, exit0, postcheck, no failure, source and protocol",
+  "provider_selection": {
+    "bytes": 1331,
+    "sha256": "88544a9cdbb99a01ef02b2ae661117d5caa5c380cd6d7643cdc0af03cf6fd0e7"
+  },
+  "qualification_protocol": {
+    "bytes": 12325,
+    "sha256": "6e097b07e63f52aa53325654f4917db7e1babe1a348c1526cb0ae222f3fc116d"
+  },
+  "resources": {
+    "fit_adam": {
+      "address_space_bytes": 2147483648,
+      "alarm_seconds": 240,
+      "cpu_hard_seconds": 185,
+      "cpu_soft_seconds": 180,
+      "file_bytes": 33554432,
+      "nice": 19,
+      "outer_timeout_seconds": 270,
+      "output_bytes": 33554432,
+      "requested_cpu_quota_percent": 100,
+      "requested_memory_max_bytes": 536870912
+    },
+    "fit_direct": {
+      "address_space_bytes": 2147483648,
+      "alarm_seconds": 240,
+      "cpu_hard_seconds": 185,
+      "cpu_soft_seconds": 180,
+      "file_bytes": 33554432,
+      "nice": 19,
+      "outer_timeout_seconds": 270,
+      "output_bytes": 33554432,
+      "requested_cpu_quota_percent": 100,
+      "requested_memory_max_bytes": 536870912
+    },
+    "selection": {
+      "address_space_bytes": 2147483648,
+      "alarm_seconds": 900,
+      "cpu_hard_seconds": 610,
+      "cpu_soft_seconds": 600,
+      "file_bytes": 33554432,
+      "nice": 19,
+      "outer_timeout_seconds": 960,
+      "output_bytes": 134217728,
+      "requested_cpu_quota_percent": 100,
+      "requested_memory_max_bytes": 1073741824
+    },
+    "test": {
+      "address_space_bytes": 2147483648,
+      "alarm_seconds": 2400,
+      "cpu_hard_seconds": 1810,
+      "cpu_soft_seconds": 1800,
+      "file_bytes": 33554432,
+      "nice": 19,
+      "outer_timeout_seconds": 2520,
+      "output_bytes": 671088640,
+      "requested_cpu_quota_percent": 100,
+      "requested_memory_max_bytes": 1073741824
+    },
+    "train": {
+      "address_space_bytes": 2147483648,
+      "alarm_seconds": 1800,
+      "cpu_hard_seconds": 1210,
+      "cpu_soft_seconds": 1200,
+      "file_bytes": 33554432,
+      "nice": 19,
+      "outer_timeout_seconds": 1920,
+      "output_bytes": 536870912,
+      "requested_cpu_quota_percent": 100,
+      "requested_memory_max_bytes": 1073741824
+    }
+  },
+  "revision": 2,
+  "revision_scope": "private fixed dependency and phase evidence gates; original numerical qualifier and scientific rules unchanged",
+  "risk_eta": "1",
+  "sampling": {
+    "duplicates_retained": true,
+    "entropy_bytes": {
+      "selection": 1024,
+      "test": 32768,
+      "train": 2048
+    },
+    "failure_worlds_not_dropped": true,
+    "global_history_union_complete": false,
+    "global_no_overlap_claim": false,
+    "independence_scope": "conditional on the declared random-source and fixed-generator assumptions; hashes bind bytes, not randomness",
+    "original_proposal_choices_per_world": 6,
+    "overlap_does_not_reject": true,
+    "per_world_seed": "independent declared uniform 128-bit block, big endian, PCG64",
+    "phase_entropy_acquisitions": {
+      "selection": 1,
+      "test": 1,
+      "train": 1
+    },
+    "proposal_identity_and_pair_id_checked": true,
+    "source": "os.urandom; all fixed-length phase tape bytes committed before any proposal",
+    "test_pair": "independent IID and OOD half; ordered IID/OOD, same pair ordinal",
+    "training_and_selection": "IID original public generator"
+  },
+  "schema": "hepta.new-learned-lsq159.study.v1",
+  "scope": {
+    "automatic_retry": false,
+    "checkpoint_sha256": "da7e77018f55126fe75cb83b1013ac117b444314228438a1e1abde866b620e3d",
+    "current_Laya_trading_model": false,
+    "eta_fixed_before_new_entropy": true,
+    "eta_not_ball_multiplier": true,
+    "eta_not_full_CVaR_teacher_optimization": true,
+    "frozen_E6_encoder": true,
+    "frozen_terminal_decoder": true,
+    "independent_law_is_previously_exposed": true,
+    "learned_law_only_before_final_candidate_seal": true,
+    "new_unseen_law_claim": false,
+    "newly_named_study": true,
+    "no_candidate_replacement_on_failure": true,
+    "old_512_stream_replayed": false,
+    "original_D_A_reconstructed": false,
+    "production_adoption": false,
+    "same_159_coordinate_residual_head": true
+  },
+  "selection": {
+    "J": "mean-CVaR_0.95(loss)/4-expected_calls/100",
+    "average_world_CVaR": false,
+    "cohort": "IID",
+    "conditional_PMFs_requested": 640,
+    "evaluation_laws": [
+      "learned"
+    ],
+    "fallback": "canonical zero159 only; explicitly no automatic E6-safety qualification",
+    "full_conditionals": true,
+    "integer_absolute_sum_upper": "2^61",
+    "menus_sealed_before_selection_entropy": true,
+    "one_final_frozen_candidate_per_arm": true,
+    "outward_integer_scale": "2^48",
+    "policies_per_world": 10,
+    "risk_bounds": "equal-weight full-PMF mixture functional at all source-grid thresholds; min lower minus 2^-38, min upper",
+    "scales": [
+      "0",
+      "1/4",
+      "1/2",
+      "3/4",
+      "1"
+    ],
+    "selection_tie": "highest J lower then earliest menu index",
+    "source_grid_count": 480,
+    "strict_gate": "candidate mean lower >= E6 upper; candidate risk/calls upper <= E6 lower; candidate J lower > E6 upper",
+    "test_not_acquired_before_freeze": true,
+    "unique_parameter_files": 9,
+    "world_count": 64
+  },
+  "selection_worlds": 64,
+  "source_manifest": {
+    "bytes": 2881,
+    "sha256": "5e2a6356326abbc1e813a7f2590bc041331b3213d716ed4bad2d58441d932178"
+  },
+  "stage": "prepared_for_separately_reviewed_phases",
+  "test": {
+    "CVaR_tail_mass": "1/20",
+    "candidate_eta": "1 for every comparison/law/cohort",
+    "cohorts": [
+      "iid",
+      "ood",
+      "pooled"
+    ],
+    "comparisons": [
+      [
+        "spectral_lsq159",
+        "e6"
+      ],
+      [
+        "spectral_lsq159",
+        "zero159"
+      ],
+      [
+        "adam_lsq159",
+        "e6"
+      ],
+      [
+        "adam_lsq159",
+        "zero159"
+      ],
+      [
+        "spectral_lsq159",
+        "adam_lsq159"
+      ]
+    ],
+    "conditional_PMFs_requested": 16384,
+    "empirical_Bernstein_log_upper": "14",
+    "empirical_descriptions": {
+      "Q_scale": "2^40",
+      "pooled_PMF_components": 2048,
+      "population_CI": false,
+      "rows": 24
+    },
+    "family_failure_probability": "1/20",
+    "finite_sample_power_not_promised": true,
+    "grid_counts": {
+      "iid": 480,
+      "ood": 300,
+      "pooled": 729
+    },
+    "grid_penalty": "1/274877906944",
+    "independent_observations_per_cohort": 1024,
+    "laws": [
+      "learned",
+      "independent"
+    ],
+    "no_adaptation_after_TEST": true,
+    "not_2048_confidence_samples": true,
+    "one_sided_CI_coordinates": 15150,
+    "pairs": 1024,
+    "parent_eta": "full source alphabet covering every legal policy, including Adam",
+    "policies": [
+      "e6",
+      "zero159",
+      "spectral_lsq159",
+      "adam_lsq159"
+    ],
+    "policy_information": "learned posterior only even under independent evaluation law",
+    "pooled_sample": "Y_i=(IID functional+OOD functional)/2 at identical pooled grid and candidate eta; store actual Y_i squared including cross term",
+    "primary_rows": "all six pooled spectral-vs-E6/zero159/Adam rows, separately for both laws",
+    "primary_success": "all six mean/risk/calls LCB >=0 and J LCB >0; trusted whole execution and provenance must also complete",
+    "report_rows": 30,
+    "same_world_same_law_paired": true,
+    "shared_generation_and_feature_cache_cost_not_per_arm_end_to_end": true,
+    "worlds": 2048
+  },
+  "test_pairs": 1024,
+  "train_worlds": 128
+}

@@ -1,0 +1,63 @@
+{
+  "CPU_seconds": 0.049047985,
+  "inputs": {
+    "geometry": {
+      "bytes": 5614884,
+      "sha256": "0d02dd297f6d294584adc89eb411aaaab446704a6bca16c6220d0d4a909766ae"
+    },
+    "variable_factor_exact": {
+      "bytes": 326218,
+      "sha256": "c9ea00fbf6eb3bf808a5ef46a4448e8c1d209a89147b13f3fcff96e2f33d7a44"
+    }
+  },
+  "new_bound_head_decoder_optimizer_candidate_calls": 0,
+  "original_layer_limit": {
+    "denominator": "1152921504606846976",
+    "numerator": "5764607523034235"
+  },
+  "publication": {
+    "kind": "post_run_public_projection",
+    "new_scientific_executions": 0,
+    "original_result": {
+      "bytes": 108370,
+      "sha256": "e9f47bc4631fc30b8c3104eda83ebdc89487e34c8f6c4fc7fdafb5b014e742fe"
+    },
+    "removed": [
+      "exact_rows"
+    ]
+  },
+  "schema": "hepta.act-budget-necessity.v1",
+  "scope": [
+    "Post-hoc necessary budget bounds on saved inputs only; no new model, labels, parameter or candidate.",
+    "The original margin bound is affine M(r)=c*r+k. Exact c,k are recovered from saved rational terms, not fitted displayed decimals.",
+    "For reference Q, use r<=L*sqrt_upper(||Q||^2)+sqrt_upper(||Q-W||^2). Raw ESCALATE requires strict negative gap; ideal ACT uses the lower enclosure of the frozen T*ln5 threshold.",
+    "Bounds are necessary, not sufficient or exact minimum budgets. PRICE/global constraints remain omitted, and the original gate plus exact-budget/finite-IEEE and softmax qualifications remain as in the parent protocol.",
+    "Any repair means the minimum of per-row necessary lower bounds; correcting all means their maximum, not a common realizable solution. No automatic budget increase is performed."
+  ],
+  "source": {
+    "bytes": 3886,
+    "sha256": "6aaeacc1ad765e2e0d1fe1eabed1f9d0cb72819ffc2e00f536d826aa49c27cb5"
+  },
+  "status": "completed_necessary_bounds_only",
+  "summaries": [
+    {
+      "ideal_all_correct_ACT_recommendations_L_lower_approx": 0.6562527651403122,
+      "ideal_any_correct_ACT_multiple_of_original_approx": 110.40198976672033,
+      "ideal_any_correct_ACT_recommendation_L_lower_approx": 0.5520099488336017,
+      "raw_all_wrong_repair_L_strict_lower_approx": 0.9181585246308644,
+      "raw_any_repair_multiple_of_original_approx": 183.2716257171144,
+      "raw_any_wrong_repair_L_strict_lower_approx": 0.9163581285855721,
+      "reference": "historical_parent_base"
+    },
+    {
+      "ideal_all_correct_ACT_recommendations_L_lower_approx": 0.6546786951839318,
+      "ideal_any_correct_ACT_multiple_of_original_approx": 110.08435003504145,
+      "ideal_any_correct_ACT_recommendation_L_lower_approx": 0.5504217501752073,
+      "raw_all_wrong_repair_L_strict_lower_approx": 0.9166199524532543,
+      "raw_any_repair_multiple_of_original_approx": 182.96386247773205,
+      "raw_any_wrong_repair_L_strict_lower_approx": 0.9148193123886603,
+      "reference": "prospective_child_merged"
+    }
+  ],
+  "wall_seconds": 0.04904595500011055
+}

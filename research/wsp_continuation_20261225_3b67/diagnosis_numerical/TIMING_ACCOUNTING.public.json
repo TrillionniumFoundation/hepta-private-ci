@@ -1,0 +1,75 @@
+{
+  "original_phase_records": 157,
+  "original_result_sha256": "b3ea6b14c32c9468695e07178e6bf296c3fa1d669b4673e6627961f97a683c75",
+  "phases": {
+    "Fashion-MNIST/training_splits": {
+      "cpu_seconds": 0.039072261000000275,
+      "events": 1,
+      "wall_seconds": 0.03165245079435408
+    },
+    "MNIST/training_splits": {
+      "cpu_seconds": 0.057848143999999824,
+      "events": 1,
+      "wall_seconds": 0.03709376300685108
+    },
+    "adam_generate": {
+      "cpu_seconds": 8.385487206,
+      "events": 9,
+      "wall_seconds": 4.243816223926842
+    },
+    "analytical_assemble": {
+      "cpu_seconds": 0.05335168900000298,
+      "events": 9,
+      "wall_seconds": 0.036483215633779764
+    },
+    "analytical_shared_generate": {
+      "cpu_seconds": 0.051366377999999546,
+      "events": 9,
+      "wall_seconds": 0.033208502223715186
+    },
+    "load_and_features": {
+      "cpu_seconds": 0.05503309199999995,
+      "events": 9,
+      "wall_seconds": 0.043182610999792814
+    },
+    "qp_generate": {
+      "cpu_seconds": 0.09789165099999986,
+      "events": 9,
+      "wall_seconds": 0.10452221217565238
+    },
+    "serialize_selection": {
+      "cpu_seconds": 0.09955909799999851,
+      "events": 9,
+      "wall_seconds": 0.14934756490401924
+    },
+    "source_repair_validation": {
+      "cpu_seconds": 0.00939273099999971,
+      "events": 9,
+      "wall_seconds": 0.007532209157943726
+    },
+    "test_data": {
+      "cpu_seconds": 0.025865445000000875,
+      "events": 2,
+      "wall_seconds": 0.01681916299276054
+    },
+    "test_selected": {
+      "cpu_seconds": 0.06387963600000113,
+      "events": 9,
+      "wall_seconds": 0.033488305285573006
+    },
+    "test_source": {
+      "cpu_seconds": 0.09144159899999948,
+      "events": 9,
+      "wall_seconds": 0.05081126489676535
+    },
+    "validation_all_menus_shared_cache": {
+      "cpu_seconds": 0.7155028770000005,
+      "events": 72,
+      "wall_seconds": 0.5416699750348926
+    }
+  },
+  "schema": "hepta.diagnosis-shared-timing-accounting.v1",
+  "science_cpu_seconds": 12.653288799999999,
+  "science_wall_seconds": 8.848845375003293,
+  "scope": "shared features/factorization/cached metrics; not independently executed per-arm end-to-end runtimes; preparation and audit separate"
+}

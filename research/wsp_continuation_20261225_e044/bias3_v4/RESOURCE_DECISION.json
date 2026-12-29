@@ -1,0 +1,41 @@
+{
+  "schema": "hepta-bias3-v4-resource-decision",
+  "observed_at_utc": "2026-12-26T02:23:55Z",
+  "preferred_routes": [
+    "official hepta-runtime Colab CPU",
+    "official hepta-runtime Kaggle CPU"
+  ],
+  "colab": {
+    "job": "1a2b0295cdf-d253-2b49f",
+    "completed_exit": 0,
+    "accounts": 3,
+    "ready_accounts": 0,
+    "reason": "AUTH_KEYRING_LOCKED"
+  },
+  "kaggle": {
+    "job": "1a2b029624c-d253-2b4a0",
+    "completed_exit": 0,
+    "accounts": 3,
+    "ready_accounts": 0,
+    "reason": "HTTP_ERROR"
+  },
+  "cloud_scientific_execution_dispatched": false,
+  "decision": "unchanged preregistered code with bounded local fallback, after Git preregistration and readback",
+  "limits": {
+    "AS_bytes": 1073741824,
+    "CPU_hard": 46,
+    "CPU_soft": 45,
+    "file_bytes": 4194304,
+    "per_world_states": 5461,
+    "selection_augmented_states": 200000,
+    "test_augmented_states": 500000,
+    "wall_seconds": 60
+  },
+  "local_threads": 1,
+  "nice": 15,
+  "input_manifest_total_bytes_max": 8388608,
+  "evidence_files": [
+    "evidence/v4_resource_readiness_intent.private.json",
+    "evidence/v4_final_resource_readiness.private.json"
+  ]
+}

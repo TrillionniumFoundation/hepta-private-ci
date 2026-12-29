@@ -1,0 +1,109 @@
+{
+  "schema": "hepta.wsp.compute-auth-diagnostic.v1",
+  "observed_at": "2026-12-26T13:31:00Z",
+  "official_command": [
+    "/home/qian-qi/.local/bin/hepta-kaggle-account",
+    "qiqian",
+    "batch",
+    "quota"
+  ],
+  "launch": {
+    "audit_recorded": true,
+    "job": {
+      "args": [
+        "qiqian",
+        "batch",
+        "quota"
+      ],
+      "created_unix_ms": 1798291815978,
+      "cwd": "/home/qian-qi",
+      "env_keys": [],
+      "executable": "/home/qian-qi/.local/bin/hepta-kaggle-account",
+      "execution_mode": "operator",
+      "host": "rog",
+      "id": "1a2b28b7e2a-d253-2fb26",
+      "idempotency_key": "wsp-20261226-e044-kaggle-quota-diagnostic-v1",
+      "launch_error": null,
+      "launch_state": "launched",
+      "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2b28b7e2a-d253-2fb26",
+      "request_digest": "947cd0a25da3953abb28eec074dd31b28f89a53a1b57403d1a171b09b9524f5f",
+      "request_fingerprint": 10699656210499738000,
+      "ssh_target": "rog-ts",
+      "system_jobctl": false,
+      "unit": "hepta-runtime-job-1a2b28b7e2a-d253-2fb26"
+    },
+    "launch": {
+      "backend": "systemd",
+      "launcher_pid": null,
+      "ok": true,
+      "unit": "hepta-runtime-job-1a2b28b7e2a-d253-2fb26"
+    },
+    "local_record_pending": false,
+    "reused": false
+  },
+  "status": {
+    "at_unix_ms": 1798291819691,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 1,
+    "job_id": "1a2b28b7e2a-d253-2fb26",
+    "launch_nonce": "d3da5a46b3e47f6b185ea05a9b5b5d8c",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 240,
+        "stored": 240
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "failed",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "read": {
+    "audit_recorded": true,
+    "job_id": "1a2b28b7e2a-d253-2fb26",
+    "stderr": {
+      "bytes_hex": "",
+      "eof": true,
+      "next_offset": 0,
+      "offset": 0,
+      "size": 0,
+      "text": ""
+    },
+    "stdout": {
+      "bytes_hex": "7b226f6b223a2066616c73652c20226572726f72223a207b22636f6465223a2022485454505f4552524f52222c20226d657373616765223a20224b6167676c6520485454502072657175657374206661696c65642e222c202264657461696c73223a207b227270635f616374696f6e223a202272656672657368222c20226170695f6572726f725f636f6465223a203430312c20226170695f6572726f725f737461747573223a2022554e41555448454e54494341544544222c2022687474705f737461747573223a203430312c202272656d6f74655f6566666563745f756e6b6e6f776e223a20747275657d7d7d0a",
+      "eof": true,
+      "next_offset": 240,
+      "offset": 0,
+      "size": 240,
+      "text": "{\"ok\": false, \"error\": {\"code\": \"HTTP_ERROR\", \"message\": \"Kaggle HTTP request failed.\", \"details\": {\"rpc_action\": \"refresh\", \"api_error_code\": 401, \"api_error_status\": \"UNAUTHENTICATED\", \"http_status\": 401, \"remote_effect_unknown\": true}}}\n"
+    }
+  },
+  "scope": {
+    "cloud_scientific_jobs": 0,
+    "credential_contents_read": false,
+    "authentication_bypass": false,
+    "broker_requests": 0,
+    "orders": 0
+  },
+  "finding": "Official quota path failed during refresh with HTTP 401 UNAUTHENTICATED; generic hepta-compute hides the allowlisted details. Original job output is complete and durable. No repeated authentication attempt."
+}

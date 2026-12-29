@@ -1,0 +1,22 @@
+{
+  "schema": "hepta.cell.ordinary-learning.admission-candidate-plan.v1",
+  "production_change": "AgentdState::plasticity_admission_ready delegates to the existing complete automation_admission_ready predicate",
+  "positive_regression": "existing lifetime/restart test opens actual CognitiveStore and follows real prerequisite then AppServer readiness order",
+  "negative_regression": "four actual-runtime fault states: critical stores, revocation, required ports, closed admission; both request kinds must fail Unavailable; exact proposal/anchor/ledger bytes unchanged after each rejection",
+  "prohibited": [
+    "fake quality/outcome/score/receipt",
+    "mock readiness provider",
+    "scientific run",
+    "Rust execution",
+    "network/H/GitHub",
+    "baseline writes"
+  ],
+  "verification": [
+    "read complete candidate diff",
+    "check only declared modifications",
+    "git apply --check against readonly prepared baseline",
+    "apply in independent minimal copies, byte compare and reverse-check",
+    "preserve input file and git status identities"
+  ],
+  "activation": "requires root source review then standard Rust gates; not active"
+}

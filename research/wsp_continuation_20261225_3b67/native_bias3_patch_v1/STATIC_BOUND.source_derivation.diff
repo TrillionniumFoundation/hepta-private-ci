@@ -1,0 +1,39 @@
+--- qualified_distance/STATIC_BOUND.py
++++ patch/STATIC_BOUND.py
+@@ -5,6 +5,7 @@
+ import re
+ 
+ VISITS = {
++    "apply_bias3_with_exact_radius": {"entry":1,"match_loop":5,"match_word":4,"finite_source":4,"pair_loop":4,"pair_word":3,"distance":1,"budget":1,"write_loop":4,"write_word":3,"done":1,"nonfinite":1,"extent":1,"stale":1,"outside":1,"distance_error":1},
+     "load_word64": {"entry": 1},
+     "distance_load_mut64": {"entry": 1},
+     "distance_store_mut64": {"entry": 1},
+@@ -84,14 +85,14 @@
+         stack.remove(name)
+         computed[name] = {"tick_upper": total, "max_call_depth": depth, "blocks": detail}
+         return computed[name]
+-    top = bound("exact_bias3_distance_ball")
+-    if top["tick_upper"] >= 10000000 or top["max_call_depth"] != 3:
++    top = bound("apply_bias3_with_exact_radius")
++    if top["tick_upper"] >= 10000000 or top["max_call_depth"] != 4:
+         raise ValueError("default Core budget not proved sufficient")
+-    return {"schema": "hepta.bias3-distance.source-static-bound.v1",
++    return {"schema": "hepta.bias3-patch.source-static-bound.v1",
+             "source_bytes": len(raw), "source_sha256": hashlib.sha256(raw).hexdigest(),
+             "functions": computed, "single_invocation_tick_upper": top["tick_upper"],
+-            "default_core_step_limit": 10000000, "maximum_call_depth": 3,
+-            "external_buffer_bytes": 3232, "internal_owner_allocation_instructions": 0,
++            "default_core_step_limit": 10000000, "maximum_call_depth": 4,
++            "external_buffer_bytes": 3296, "internal_owner_allocation_instructions": 0,
+             "product_helper_calls_upper": 10, "mantissa_partial_products_upper": 40,
+             "nonzero_product_limb_iterations_upper": 1320,
+             "subtraction_limb_iterations_upper": 132, "comparison_limb_iterations_upper": 132,
+@@ -102,7 +103,7 @@
+ 
+ if __name__ == "__main__":
+     root = Path(__file__).parent
+-    result = static_bound((root / "BIAS3_DISTANCE.hia").read_bytes())
++    result = static_bound((root / "BIAS3_PATCH.hia").read_bytes())
+     with (root / "STATIC_BOUND.json").open("x") as stream:
+         json.dump(result, stream, sort_keys=True, indent=2)
+         stream.write("\n")

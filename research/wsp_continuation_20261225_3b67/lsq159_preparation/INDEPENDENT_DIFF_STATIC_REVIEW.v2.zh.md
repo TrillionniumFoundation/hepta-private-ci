@@ -1,0 +1,29 @@
+# LS159 v2 三个入口门：独立差分复核
+
+状态：只读静审完成，未见新阻断；0 metadata fixtures、world、Actor、fit、PMF、oracle、solver执行，也未修改源包。旧v1与原首败不变。
+
+对象：new_lsq159_package_v2，FREEZE 3835b1e7a6db5f5bef7f60de10248e7ccf1b699a22922791cdda547fa6bb3b50；study PROTOCOL a8eaa4b843834bffba62fcb8f339848be4e74a060cbc7483acc39d8b36f6b9bd；SOURCE_DIFF_SCOPED.diff f7662af1b8ae244bba6b4dd3b2bc4c9f24e8fd3e17bc339feb72e392a6e94501。
+
+## 差分完整性
+
+对实际读取的旧/new common.py、entry.py、orchestrate.py，以及新增qualify_phase_gates.py，用声明diff逐hunk重建new文本并逐字比较；四文件全部一致。此检查只处理源码文本，不导入或调用科学程序。其它科学算法的结论继承已审原pin；不把该差分审扩成重新执行整个研究。
+
+## 三门已落实
+
+1. entry.verified_prior_receipts 固定各phase应有键集，按请求pin读取真实ENTRY原件；核schema、phase、严格整数exit0、postcheck=True、failure=None、source_manifest/protocol一致。在科学分支前调用一次，成功后再调用并比较原raw；成功receipt记录所绑定的prior pins。空/多键不能跳过门。
+2. orchestrate.run 保留ASSETS初读raw，并在completed前按原pin再次读取且字节比较。原数据文件的before/after仍在。
+3. 顶层初始phase_input_check固定evaluation=False。test()完成candidate manifest、实际1272B参数及精确球门后，才调用evaluation=True读取truth原bytes；随后才是np.load与TEST entropy。末尾evaluation after保持。原caller先后顺序没有改变数学目标或参数选择。
+
+## 私有依赖和成本范围
+
+common.py bcf5c98fd4079891ceb725d90b3f6c4a8e910c0e9b9d5c097c9e5aa41d708d6a 将实际threadpoolctl导入路径限定为任务candidate目录、版本3.6.0、50722B/SHA12fb9526b6a74d2e686b7ec148dc165c3587999b14fa86984aa180e10802400b，并把其身份写入numeric profile。没有改旧环境、NumPy数学、fit规则或teacher；路径/身份不合则拒绝，不静默回退。
+
+失败新增failure_work_counts=unknown_or_partial_not_recovered，明确缺counter不能推0；全phase CPU与TEST统计/I/O未单列的范围写明。wrapper ENTRY_RECEIPT不属于旧Outputs.used的计数事实未被此差分改变；不把三门修复称为重做所有资源证明。
+
+## 新 metadata qualifier
+
+完整读取qualify_phase_gates.py 8220B / 610d8a8ff42a3577bbd20881c1f130cb0d264cf6f811ff18e0d8408d9d8ea6ee 和 PHASE_GATE_QUALIFICATION_PROTOCOL.json 1648B / 0ebc5141cbe4c06f6d147aa27e5dce9338c775c6608ca02eb8a0b2550b27b12b。
+
+5正例覆盖五phase固定键集；11反例覆盖缺/多键、错pin、phase、exit失败/布尔伪零、postcheck未完、failure、source/protocol不符与初读后改原件。均调用真实entry helper，没有复制一套门逻辑来代替。AST只验证现源顺序及ASSETS门存在，并明确not_a_real_TEST_execution。五输入与协议完成前重核，拒绝NumPy/Torch导入；资源是5/10CPU、15alarm、AS256MiB、单file4MiB。静审没有执行这些fixture，因此现在不能报告16通过。
+
+原数值qualifier保持5eff5675…身份，其原case/优化次数不因本修复增加。v2资格的实际通过、可信终态及后续真实phase授权应另由root判断。

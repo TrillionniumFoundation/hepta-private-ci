@@ -1,0 +1,52 @@
+{
+  "Core_observed": 0,
+  "actual_Torch_products_and_logits_exact_before_native": true,
+  "compile_counts": {
+    "admission_intents": 0,
+    "admission_returns": 0,
+    "emit_intents": 0,
+    "emit_returns": 0,
+    "encoding_intents": 0,
+    "encoding_returns": 0,
+    "import_intents": 0,
+    "import_returns": 0
+  },
+  "completed_reference": {
+    "add_intents": 435,
+    "add_returns": 435,
+    "mul_intents": 436,
+    "mul_returns": 436,
+    "reference_scalar_intents": 871,
+    "reference_scalar_returns": 871,
+    "top_level_intents": 222,
+    "top_level_returns": 222
+  },
+  "execution_request_started": false,
+  "failure": [
+    {
+      "message": "hia_context: expected completed, got {\"contract_version\": \"hepta.hia.agent-native.v1\", \"request_id\": \"r-7c6bf7a2332949fa4c8057475e93dc3616517bb2f91932f952b4a1d067724587\", \"status\": \"rejected\", \"error\": {\"code\": \"E_HIA_SCHEMA\", \"phase\": \"admission\", \"message\": \"workload.cases[0].arguments[0]: does not match anyOf\", \"retry_action\": \"correct_input\", \"details_artifact\": null}}",
+      "phase": "artifact_context_admission",
+      "type": "QualificationFailure"
+    }
+  ],
+  "native_observed": 0,
+  "no_wall_time_inference": true,
+  "old_failure_preserved": true,
+  "oracle_identity": {
+    "bytes": 410965,
+    "sha256": "8b0638bbacb602ac81d675ad3df89a8fca00478f7cfa44d49ccba79bdcd9325b"
+  },
+  "original_result": {
+    "bytes": 14945,
+    "sha256": "df178c63362a715e0fcb7462321fdd1c6f4ab4b86246d19ed9db97b8215f461e"
+  },
+  "original_workload": {
+    "bytes": 181593,
+    "sha256": "b822cd352f19a6db8c099f2b9dcb1079b63eac08ecc048333b8a41ea4a46b79a"
+  },
+  "phase": "artifact_context_admission",
+  "schema": "hepta.act2-cache-public-q1-failure.v1",
+  "trusted_exit_code": 1,
+  "trusted_job_id": "1a2af1a9192-d253-29b6b",
+  "zero_execution_evidence": "12 original journal rows form six pairs; final context rejects E_HIA_SCHEMA before candidate/import/evaluate"
+}

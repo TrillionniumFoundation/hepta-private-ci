@@ -1,0 +1,365 @@
+{
+  "CPU_seconds": 0.464193857,
+  "laws": {
+    "independent": {
+      "contrasts": {
+        "adam_raw minus e6": {
+          "J": {
+            "point": -0.011010007339230798,
+            "pointwise_percentile95": [
+              -0.04666195313917533,
+              0.025606506438900816
+            ]
+          },
+          "calls": {
+            "Hoeffding95": [
+              -0.08244637238100205,
+              3.9918581748408566
+            ],
+            "paired_stddev": 2.8660220117402235,
+            "point": 1.9547059012299277,
+            "pointwise_percentile95": [
+              1.2291651535858477,
+              2.633499567369096
+            ]
+          },
+          "mean": {
+            "Hoeffding95": [
+              -1.3475770259558317,
+              1.3686260055254074
+            ],
+            "paired_stddev": 0.16004276017355387,
+            "point": 0.010524489784787816,
+            "pointwise_percentile95": [
+              -0.026865055772112994,
+              0.050597557769980026
+            ]
+          },
+          "pooled_CVaR95": {
+            "point": 0.007949752446877456,
+            "pointwise_percentile95": [
+              -0.021569131878204726,
+              0.04262896851756709
+            ]
+          }
+        },
+        "direct_raw minus adam_raw": {
+          "J": {
+            "point": -0.02607556140695172,
+            "pointwise_percentile95": [
+              -0.05868371543754395,
+              0.004564187560576155
+            ]
+          },
+          "calls": {
+            "Hoeffding95": [
+              -1.9488846612506705,
+              2.125419885971188
+            ],
+            "paired_stddev": 0.4876777410866933,
+            "point": 0.0882676123602586,
+            "pointwise_percentile95": [
+              -0.017549043263529927,
+              0.2162708571399525
+            ]
+          },
+          "mean": {
+            "Hoeffding95": [
+              -1.3833866006148097,
+              1.3328164308664294
+            ],
+            "paired_stddev": 0.1218024265641756,
+            "point": -0.025285084874190032,
+            "pointwise_percentile95": [
+              -0.05697636852819855,
+              0.003288726753983234
+            ]
+          },
+          "pooled_CVaR95": {
+            "point": -0.000368798363363565,
+            "pointwise_percentile95": [
+              -0.01585648689125575,
+              0.01152607771547784
+            ]
+          }
+        },
+        "direct_raw minus e6": {
+          "J": {
+            "point": -0.03708556874618252,
+            "pointwise_percentile95": [
+              -0.08502071999672128,
+              0.010521223871753681
+            ]
+          },
+          "calls": {
+            "Hoeffding95": [
+              0.005821239979256987,
+              4.080125787201116
+            ],
+            "paired_stddev": 2.9962036048636085,
+            "point": 2.0429735135901863,
+            "pointwise_percentile95": [
+              1.2899109434649692,
+              2.746380122200684
+            ]
+          },
+          "mean": {
+            "Hoeffding95": [
+              -1.3728621108300219,
+              1.3433409206512172
+            ],
+            "paired_stddev": 0.20084941063962058,
+            "point": -0.014760595089402216,
+            "pointwise_percentile95": [
+              -0.06307403033425964,
+              0.03626771816714323
+            ]
+          },
+          "pooled_CVaR95": {
+            "point": 0.007580954083513891,
+            "pointwise_percentile95": [
+              -0.021118991709918128,
+              0.03951557454010451
+            ]
+          }
+        },
+        "selected_direct minus selected_adam": {
+          "J": {
+            "point": 0.0,
+            "pointwise_percentile95": [
+              0.0,
+              0.0
+            ]
+          },
+          "calls": {
+            "Hoeffding95": [
+              -2.0371522736109293,
+              2.0371522736109293
+            ],
+            "paired_stddev": 0.0,
+            "point": 0.0,
+            "pointwise_percentile95": [
+              0.0,
+              0.0
+            ]
+          },
+          "mean": {
+            "Hoeffding95": [
+              -1.3581015157406195,
+              1.3581015157406195
+            ],
+            "paired_stddev": 0.0,
+            "point": 0.0,
+            "pointwise_percentile95": [
+              0.0,
+              0.0
+            ]
+          },
+          "pooled_CVaR95": {
+            "point": 0.0,
+            "pointwise_percentile95": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    },
+    "learned": {
+      "contrasts": {
+        "adam_raw minus e6": {
+          "J": {
+            "point": 0.0075762365269804455,
+            "pointwise_percentile95": [
+              -0.02887665400561137,
+              0.04631268166587048
+            ]
+          },
+          "calls": {
+            "Hoeffding95": [
+              -0.0874770827846647,
+              3.986827464437194
+            ],
+            "paired_stddev": 2.8700977525740905,
+            "point": 1.9496751908262642,
+            "pointwise_percentile95": [
+              1.2223565677215138,
+              2.6259996185796677
+            ]
+          },
+          "mean": {
+            "Hoeffding95": [
+              -1.32966164791516,
+              1.3865413835660791
+            ],
+            "paired_stddev": 0.15576893227996996,
+            "point": 0.028439867825459653,
+            "pointwise_percentile95": [
+              -0.007341534033197432,
+              0.06710527618445165
+            ]
+          },
+          "pooled_CVaR95": {
+            "point": 0.005467517560866275,
+            "pointwise_percentile95": [
+              -0.024013920092143405,
+              0.04230669438976919
+            ]
+          }
+        },
+        "direct_raw minus adam_raw": {
+          "J": {
+            "point": -0.0275103103352069,
+            "pointwise_percentile95": [
+              -0.055555879262435694,
+              -0.0014772523663762983
+            ]
+          },
+          "calls": {
+            "Hoeffding95": [
+              -1.9517610879556844,
+              2.1225434592661743
+            ],
+            "paired_stddev": 0.49008387264454045,
+            "point": 0.0853911856552445,
+            "pointwise_percentile95": [
+              -0.02065842032619487,
+              0.2138036328263657
+            ]
+          },
+          "mean": {
+            "Hoeffding95": [
+              -1.38533152337758,
+              1.330871508103659
+            ],
+            "paired_stddev": 0.10117359932783886,
+            "point": -0.0272300076369604,
+            "pointwise_percentile95": [
+              -0.05376593453105666,
+              -0.002830216979454776
+            ]
+          },
+          "pooled_CVaR95": {
+            "point": -0.0022944366332238175,
+            "pointwise_percentile95": [
+              -0.017270214176374494,
+              0.009800367024120588
+            ]
+          }
+        },
+        "direct_raw minus e6": {
+          "J": {
+            "point": -0.019934073808226455,
+            "pointwise_percentile95": [
+              -0.06581392180363456,
+              0.030080969731345084
+            ]
+          },
+          "calls": {
+            "Hoeffding95": [
+              -0.002085897129419756,
+              4.072218650092439
+            ],
+            "paired_stddev": 2.999053170531334,
+            "point": 2.0350663764815087,
+            "pointwise_percentile95": [
+              1.2797896978619725,
+              2.7395138023975982
+            ]
+          },
+          "mean": {
+            "Hoeffding95": [
+              -1.3568916555521202,
+              1.3593113759291189
+            ],
+            "paired_stddev": 0.1936622577311093,
+            "point": 0.001209860188499251,
+            "pointwise_percentile95": [
+              -0.04430671789023504,
+              0.05017628218307607
+            ]
+          },
+          "pooled_CVaR95": {
+            "point": 0.0031730809276424576,
+            "pointwise_percentile95": [
+              -0.026253014908560277,
+              0.0369419818469836
+            ]
+          }
+        },
+        "selected_direct minus selected_adam": {
+          "J": {
+            "point": 0.0,
+            "pointwise_percentile95": [
+              0.0,
+              0.0
+            ]
+          },
+          "calls": {
+            "Hoeffding95": [
+              -2.0371522736109293,
+              2.0371522736109293
+            ],
+            "paired_stddev": 0.0,
+            "point": 0.0,
+            "pointwise_percentile95": [
+              0.0,
+              0.0
+            ]
+          },
+          "mean": {
+            "Hoeffding95": [
+              -1.3581015157406195,
+              1.3581015157406195
+            ],
+            "paired_stddev": 0.0,
+            "point": 0.0,
+            "pointwise_percentile95": [
+              0.0,
+              0.0
+            ]
+          },
+          "pooled_CVaR95": {
+            "point": 0.0,
+            "pointwise_percentile95": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    }
+  },
+  "protocol": {
+    "bootstrap_interval": "pointwise percentile95; no simultaneous or population superiority claim",
+    "bootstrap_replicates": 4000,
+    "bootstrap_seed": 20261225044,
+    "bootstrap_unit": "paired entire world conditional PMF",
+    "bounds": "distribution-free Hoeffding for paired mean/calls only; payoff[-3,1],calls[1,7]",
+    "contrasts": [
+      [
+        "direct_raw",
+        "adam_raw"
+      ],
+      [
+        "direct_raw",
+        "e6"
+      ],
+      [
+        "adam_raw",
+        "e6"
+      ],
+      [
+        "selected_direct",
+        "selected_adam"
+      ]
+    ],
+    "exact_point": "equal-world pooled PMF CVaR, not mean of conditional CVaR"
+  },
+  "resample_weights_sha256": "c0f216a57df4f0ceb7d131851d3202f04eaafed4cdd92b79640d114cac6544a1",
+  "resamples": 4000,
+  "schema": "hepta-ls159-paired-world-statistics-v1",
+  "scope": "pointwise approximate bootstrap intervals; exact finite-mixture points; no simultaneous superiority claim",
+  "wall_seconds": 0.46749948100023175,
+  "worlds": 64
+}

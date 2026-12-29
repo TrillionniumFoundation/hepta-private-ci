@@ -1,0 +1,54 @@
+{
+  "Core_calls": 60,
+  "actual_model_calls": 0,
+  "backward": 0,
+  "compiled_kernel": {
+    "core_sha256": "391f836e8c10fa523639c26628b1ec970065d14ef0635d7ce85a77e41169f363",
+    "native_bytes": 38520,
+    "native_sha256": "ab13ab7e3939cde1ff60c80bdbc260dfe60eaf50ecd9f23c51e5798b82207448"
+  },
+  "coordinator_CPU_seconds": 2.269620507,
+  "finished_child_CPU_seconds": 5.445099,
+  "independent_nested_exact_distance_calls": 18,
+  "independent_reference_cases": 30,
+  "inverse_pairs_32_bytes": [
+    [
+      "apply_bias3_with_exact_radius:signed_zero_forward",
+      "apply_bias3_with_exact_radius:signed_zero_inverse"
+    ],
+    [
+      "apply_bias3_with_exact_radius:minsub_forward",
+      "apply_bias3_with_exact_radius:minsub_inverse"
+    ],
+    [
+      "apply_bias3_with_exact_radius:nonzero_boundary_forward",
+      "apply_bias3_with_exact_radius:nonzero_boundary_inverse"
+    ]
+  ],
+  "max_Core_steps": 176326,
+  "native_calls": 60,
+  "owned_calls": 0,
+  "passed": true,
+  "peak_RSS_KiB": 56932,
+  "production_adoption": false,
+  "qualification_wall_seconds": 54.979425797006115,
+  "saved_observation_audit": {
+    "bytes": 1841,
+    "sha256": "6d6b4c19daa8bf00e2d65efbd890ff9a12ae581f9ea423f359350e6b5287440e"
+  },
+  "schema": "hepta.bias3-patch.public-result.v1",
+  "scope": "Fixed artificial buffers and separately supplied inverse inputs; interrupted live transaction recovery is separate.",
+  "source_HIA": {
+    "bytes": 26150,
+    "sha256": "19f731cde74951f46e5f7548fd375edd21da77b2246ff6d69df34cb2718b5256"
+  },
+  "static_Core_upper": 270234,
+  "status_counts": {
+    "0": 11,
+    "1": 4,
+    "3": 6,
+    "4": 2,
+    "5": 4,
+    "6": 3
+  }
+}

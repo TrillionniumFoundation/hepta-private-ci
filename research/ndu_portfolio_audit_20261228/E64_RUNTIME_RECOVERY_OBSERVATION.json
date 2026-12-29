@@ -1,0 +1,45 @@
+{
+  "schema": "hepta.ndu-portfolio.e64-runtime-recovery-observation.v1",
+  "observed_client_date": "2026-12-28",
+  "target": {
+    "archive_bytes": 1747280,
+    "archive_sha256": "bf8aec643d9de8058c22e4c51fc26481d1ee0b33ffd6eb31c756e5aa2797b3fd",
+    "historical_commit": "7d005e3801343c6b154477c6ffb9909d0a495109"
+  },
+  "checks": [
+    {
+      "host": "rog",
+      "kind": "read_only_router_ledger",
+      "location": "~/.local/state/hepta-compute/router.sqlite3",
+      "job_id": "1a2bfef50f2-49c7-10d84",
+      "sqlite_read_only": true,
+      "exact_archive_sha_matches": 0,
+      "request_name_substring_candidates": 3,
+      "accepted_candidates": 0,
+      "note": "All three substring candidates were unrelated identities/dates/outputs; no artifacts from them were opened."
+    },
+    {
+      "kind": "historical_public_metadata",
+      "path": "research/ndu_natural_p16_20261223/E64_READINESS_ZH.md",
+      "git_blob": "bc29d393958f9ae808dd0d08f796ab746aa3278f",
+      "finding": "E64 used a separately bound private local process after cloud-profile budget/environment mismatch. Source notes say full private process and source binding are not published."
+    },
+    {
+      "kind": "additional_metadata_lookup",
+      "finding": "Two historical GitHub directory metadata requests returned API rate-limit 403. No repeated requests were made after observing the limit."
+    },
+    {
+      "kind": "known_process_inventory_interface",
+      "finding": "Retained inventory projects job ID, host, timestamp and launch state without E64 request/source identity; no exact original E64 process ID was present in available audit caches."
+    }
+  ],
+  "result": {
+    "original_private_bank_recovered": false,
+    "new_runtime_allocated": false,
+    "other_task_adopted_or_cancelled": false,
+    "unrelated_artifact_contents_read": false,
+    "unrelated_account_contents_scanned": false,
+    "global_absence_established": false,
+    "next_required_anchor": "Original E64 process job/request ID or exact private archive/bank path."
+  }
+}

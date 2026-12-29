@@ -1,0 +1,504 @@
+{
+  "baseline": "b46b15eb8009597e4dda0f06fd6603537869bed5",
+  "scope": "Full baseline manifest joined to the 40 canonical module roots and explicit Cargo bindings. File counts are inventory, not execution coverage, capability grades or completion percentages. Semantic review is documented separately.",
+  "modules": [
+    {
+      "module": "platform.types",
+      "architecture_role": "contract",
+      "source_roots": [
+        "codex-rs/hepta-paths",
+        "codex-rs/hepta-types"
+      ],
+      "tracked_files": 60,
+      "rust_files": 42,
+      "rust_test_named_files": 17,
+      "blob_bytes": 416395,
+      "roots_without_tracked_files": []
+    },
+    {
+      "module": "platform.wire",
+      "architecture_role": "contract",
+      "source_roots": [
+        "codex-rs/hepta-wire"
+      ],
+      "tracked_files": 18,
+      "rust_files": 15,
+      "rust_test_named_files": 7,
+      "blob_bytes": 77223,
+      "roots_without_tracked_files": []
+    },
+    {
+      "module": "kernel.authority",
+      "architecture_role": "immutable_kernel",
+      "source_roots": [
+        "codex-rs/hepta-contracts"
+      ],
+      "tracked_files": 53,
+      "rust_files": 46,
+      "rust_test_named_files": 16,
+      "blob_bytes": 1049022,
+      "roots_without_tracked_files": []
+    },
+    {
+      "module": "kernel.operations",
+      "architecture_role": "immutable_kernel",
+      "source_roots": [
+        "codex-rs/hepta-operations"
+      ],
+      "tracked_files": 24,
+      "rust_files": 20,
+      "rust_test_named_files": 8,
+      "blob_bytes": 245589,
+      "roots_without_tracked_files": []
+    },
+    {
+      "module": "kernel.evidence",
+      "architecture_role": "authoritative_store",
+      "source_roots": [
+        "codex-rs/hepta-evidence"
+      ],
+      "tracked_files": 54,
+      "rust_files": 38,
+      "rust_test_named_files": 14,
+      "blob_bytes": 644770,
+      "roots_without_tracked_files": []
+    },
+    {
+      "module": "runtime.supervisor",
+      "architecture_role": "execution_plant",
+      "source_roots": [
+        "codex-rs/hepta-supervisor"
+      ],
+      "tracked_files": 84,
+      "rust_files": 77,
+      "rust_test_named_files": 26,
+      "blob_bytes": 2991158,
+      "roots_without_tracked_files": []
+    },
+    {
+      "module": "runtime.fleet",
+      "architecture_role": "execution_plant",
+      "source_roots": [
+        "codex-rs/hepta-fleet"
+      ],
+      "tracked_files": 23,
+      "rust_files": 21,
+      "rust_test_named_files": 5,
+      "blob_bytes": 232482,
+      "roots_without_tracked_files": []
+    },
+    {
+      "module": "runtime.agentd",
+      "architecture_role": "execution_plant",
+      "source_roots": [
+        "codex-rs/hepta-agent-protocol",
+        "codex-rs/hepta-agentd"
+      ],
+      "tracked_files": 180,
+      "rust_files": 173,
+      "rust_test_named_files": 78,
+      "blob_bytes": 2723911,
+      "roots_without_tracked_files": []
+    },
+    {
+      "module": "runtime.codex",
+      "architecture_role": "execution_plant",
+      "source_roots": [
+        "codex-rs/codex-app-server",
+        "codex-rs/ext/hepta-memory",
+        "codex-rs/ext/hepta-prompt",
+        "codex-rs/hepta-codex-adapter",
+        "codex-rs/hepta-native-gateway"
+      ],
+      "tracked_files": 49,
+      "rust_files": 38,
+      "rust_test_named_files": 11,
+      "blob_bytes": 764130,
+      "roots_without_tracked_files": []
+    },
+    {
+      "module": "auth.authbus",
+      "architecture_role": "immutable_kernel",
+      "source_roots": [
+        "codex-rs/hepta-authbus",
+        "codex-rs/hepta-authbus-p1-3-qualification"
+      ],
+      "tracked_files": 33,
+      "rust_files": 24,
+      "rust_test_named_files": 9,
+      "blob_bytes": 210539,
+      "roots_without_tracked_files": []
+    },
+    {
+      "module": "secrets.heptabao",
+      "architecture_role": "authoritative_store",
+      "source_roots": [
+        "codex-rs/hepta-bao-adapter",
+        "external/HeptaBao"
+      ],
+      "tracked_files": 21,
+      "rust_files": 11,
+      "rust_test_named_files": 4,
+      "blob_bytes": 172919,
+      "roots_without_tracked_files": []
+    },
+    {
+      "module": "inference.control",
+      "architecture_role": "execution_plant",
+      "source_roots": [
+        "codex-rs/hepta-infer-core",
+        "codex-rs/hepta-inferd"
+      ],
+      "tracked_files": 32,
+      "rust_files": 28,
+      "rust_test_named_files": 12,
+      "blob_bytes": 380905,
+      "roots_without_tracked_files": []
+    },
+    {
+      "module": "inference.worker",
+      "architecture_role": "checked_adapter",
+      "source_roots": [
+        "codex-rs/hepta-infer-worker-host"
+      ],
+      "tracked_files": 70,
+      "rust_files": 64,
+      "rust_test_named_files": 26,
+      "blob_bytes": 938825,
+      "roots_without_tracked_files": []
+    },
+    {
+      "module": "objective.compiler",
+      "architecture_role": "objective_compiler",
+      "source_roots": [
+        "codex-rs/hepta-objective"
+      ],
+      "tracked_files": 25,
+      "rust_files": 23,
+      "rust_test_named_files": 7,
+      "blob_bytes": 262017,
+      "roots_without_tracked_files": []
+    },
+    {
+      "module": "utility.ndu",
+      "architecture_role": "preference_utility_controller",
+      "source_roots": [
+        "codex-rs/hepta-ndu"
+      ],
+      "tracked_files": 60,
+      "rust_files": 56,
+      "rust_test_named_files": 22,
+      "blob_bytes": 558748,
+      "roots_without_tracked_files": []
+    },
+    {
+      "module": "neuron.runtime",
+      "architecture_role": "functional_substrate",
+      "source_roots": [
+        "codex-rs/hepta-neuron"
+      ],
+      "tracked_files": 137,
+      "rust_files": 108,
+      "rust_test_named_files": 52,
+      "blob_bytes": 4153677,
+      "roots_without_tracked_files": []
+    },
+    {
+      "module": "intuition.policy",
+      "architecture_role": "intervention_policy",
+      "source_roots": [
+        "codex-rs/hepta-intuition"
+      ],
+      "tracked_files": 17,
+      "rust_files": 13,
+      "rust_test_named_files": 4,
+      "blob_bytes": 169305,
+      "roots_without_tracked_files": []
+    },
+    {
+      "module": "prompt.registry",
+      "architecture_role": "authoritative_store",
+      "source_roots": [
+        "codex-rs/hepta-prompt-registry"
+      ],
+      "tracked_files": 14,
+      "rust_files": 12,
+      "rust_test_named_files": 4,
+      "blob_bytes": 276667,
+      "roots_without_tracked_files": []
+    },
+    {
+      "module": "prompt.optimizer",
+      "architecture_role": "intervention_policy",
+      "source_roots": [
+        "codex-rs/hepta-prompt-optimizer"
+      ],
+      "tracked_files": 26,
+      "rust_files": 24,
+      "rust_test_named_files": 5,
+      "blob_bytes": 334549,
+      "roots_without_tracked_files": []
+    },
+    {
+      "module": "context.compiler",
+      "architecture_role": "intervention_policy",
+      "source_roots": [
+        "codex-rs/hepta-context-compiler"
+      ],
+      "tracked_files": 17,
+      "rust_files": 14,
+      "rust_test_named_files": 6,
+      "blob_bytes": 281103,
+      "roots_without_tracked_files": []
+    },
+    {
+      "module": "intelligence.control",
+      "architecture_role": "composition_facade",
+      "source_roots": [
+        "codex-rs/hepta-intelligence"
+      ],
+      "tracked_files": 50,
+      "rust_files": 44,
+      "rust_test_named_files": 19,
+      "blob_bytes": 635668,
+      "roots_without_tracked_files": []
+    },
+    {
+      "module": "cognitive.types",
+      "architecture_role": "contract",
+      "source_roots": [
+        "codex-rs/hepta-cognitive-types"
+      ],
+      "tracked_files": 22,
+      "rust_files": 19,
+      "rust_test_named_files": 7,
+      "blob_bytes": 210329,
+      "roots_without_tracked_files": []
+    },
+    {
+      "module": "cognitive.store",
+      "architecture_role": "authoritative_store",
+      "source_roots": [
+        "codex-rs/hepta-cognitive-store",
+        "codex-rs/hepta-memory"
+      ],
+      "tracked_files": 119,
+      "rust_files": 97,
+      "rust_test_named_files": 40,
+      "blob_bytes": 2546016,
+      "roots_without_tracked_files": []
+    },
+    {
+      "module": "cognitive.read",
+      "architecture_role": "contract",
+      "source_roots": [
+        "codex-rs/hepta-cognitive-read"
+      ],
+      "tracked_files": 11,
+      "rust_files": 9,
+      "rust_test_named_files": 5,
+      "blob_bytes": 109125,
+      "roots_without_tracked_files": []
+    },
+    {
+      "module": "memory.retrieval",
+      "architecture_role": "execution_plant",
+      "source_roots": [
+        "codex-rs/hepta-memory-retrieval"
+      ],
+      "tracked_files": 19,
+      "rust_files": 17,
+      "rust_test_named_files": 8,
+      "blob_bytes": 379608,
+      "roots_without_tracked_files": []
+    },
+    {
+      "module": "memory.federation",
+      "architecture_role": "checked_adapter",
+      "source_roots": [
+        "codex-rs/hepta-memory-federation"
+      ],
+      "tracked_files": 7,
+      "rust_files": 5,
+      "rust_test_named_files": 2,
+      "blob_bytes": 84951,
+      "roots_without_tracked_files": []
+    },
+    {
+      "module": "knowledge.graph",
+      "architecture_role": "projection",
+      "source_roots": [
+        "codex-rs/hepta-kg"
+      ],
+      "tracked_files": 9,
+      "rust_files": 7,
+      "rust_test_named_files": 3,
+      "blob_bytes": 101768,
+      "roots_without_tracked_files": []
+    },
+    {
+      "module": "compact.engine",
+      "architecture_role": "execution_plant",
+      "source_roots": [
+        "codex-rs/hepta-compact-engine"
+      ],
+      "tracked_files": 28,
+      "rust_files": 25,
+      "rust_test_named_files": 9,
+      "blob_bytes": 471397,
+      "roots_without_tracked_files": []
+    },
+    {
+      "module": "learning.ledger",
+      "architecture_role": "authoritative_store",
+      "source_roots": [
+        "codex-rs/hepta-learning-ledger"
+      ],
+      "tracked_files": 54,
+      "rust_files": 44,
+      "rust_test_named_files": 18,
+      "blob_bytes": 757896,
+      "roots_without_tracked_files": []
+    },
+    {
+      "module": "learning.operator",
+      "architecture_role": "slow_learner",
+      "source_roots": [
+        "codex-rs/hepta-bellman-operator",
+        "codex-rs/hepta-operator-acceptance"
+      ],
+      "tracked_files": 59,
+      "rust_files": 52,
+      "rust_test_named_files": 18,
+      "blob_bytes": 607142,
+      "roots_without_tracked_files": []
+    },
+    {
+      "module": "learning.eval",
+      "architecture_role": "qualification",
+      "source_roots": [
+        "codex-rs/hepta-intelligence-eval",
+        "codex-rs/hepta-shadow-qualification"
+      ],
+      "tracked_files": 124,
+      "rust_files": 114,
+      "rust_test_named_files": 53,
+      "blob_bytes": 1094075,
+      "roots_without_tracked_files": []
+    },
+    {
+      "module": "learning.artifacts",
+      "architecture_role": "authoritative_store",
+      "source_roots": [
+        "codex-rs/hepta-learning-artifacts"
+      ],
+      "tracked_files": 72,
+      "rust_files": 63,
+      "rust_test_named_files": 24,
+      "blob_bytes": 858014,
+      "roots_without_tracked_files": []
+    },
+    {
+      "module": "learning.plasticity",
+      "architecture_role": "slow_learner",
+      "source_roots": [
+        "codex-rs/hepta-plasticity"
+      ],
+      "tracked_files": 26,
+      "rust_files": 24,
+      "rust_test_named_files": 6,
+      "blob_bytes": 368046,
+      "roots_without_tracked_files": []
+    },
+    {
+      "module": "automation.taskflow",
+      "architecture_role": "execution_plant",
+      "source_roots": [
+        "codex-rs/hepta-automation"
+      ],
+      "tracked_files": 73,
+      "rust_files": 49,
+      "rust_test_named_files": 23,
+      "blob_bytes": 1139179,
+      "roots_without_tracked_files": []
+    },
+    {
+      "module": "channel.matrix",
+      "architecture_role": "checked_adapter",
+      "source_roots": [
+        "codex-rs/hepta-matrix-protocol",
+        "codex-rs/hepta-matrix-sdk",
+        "codex-rs/hepta-matrix-store",
+        "codex-rs/hepta-matrixd"
+      ],
+      "tracked_files": 105,
+      "rust_files": 81,
+      "rust_test_named_files": 26,
+      "blob_bytes": 1703320,
+      "roots_without_tracked_files": []
+    },
+    {
+      "module": "browser.servo",
+      "architecture_role": "checked_adapter",
+      "source_roots": [
+        "apps/hepta-browser",
+        "third_party/servo-patches"
+      ],
+      "tracked_files": 34,
+      "rust_files": 1,
+      "rust_test_named_files": 0,
+      "blob_bytes": 436502,
+      "roots_without_tracked_files": []
+    },
+    {
+      "module": "ui.control",
+      "architecture_role": "presentation",
+      "source_roots": [
+        "apps/hepta-control-ui"
+      ],
+      "tracked_files": 51,
+      "rust_files": 38,
+      "rust_test_named_files": 8,
+      "blob_bytes": 419833,
+      "roots_without_tracked_files": []
+    },
+    {
+      "module": "ui.native",
+      "architecture_role": "presentation",
+      "source_roots": [
+        "apps/hepta-native"
+      ],
+      "tracked_files": 6,
+      "rust_files": 0,
+      "rust_test_named_files": 0,
+      "blob_bytes": 22874,
+      "roots_without_tracked_files": []
+    },
+    {
+      "module": "control.runtime",
+      "architecture_role": "preference_utility_controller",
+      "source_roots": [
+        "codex-rs/hepta-control-plane",
+        "codex-rs/hepta-runtime"
+      ],
+      "tracked_files": 77,
+      "rust_files": 68,
+      "rust_test_named_files": 26,
+      "blob_bytes": 1072550,
+      "roots_without_tracked_files": []
+    },
+    {
+      "module": "control.engineering",
+      "architecture_role": "engineering_control",
+      "source_roots": [
+        "codex-rs/ext/hepta-governance",
+        "tools/hepta-engineering-control"
+      ],
+      "tracked_files": 94,
+      "rust_files": 15,
+      "rust_test_named_files": 2,
+      "blob_bytes": 1087625,
+      "roots_without_tracked_files": []
+    }
+  ]
+}

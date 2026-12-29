@@ -1,0 +1,15 @@
+{
+  "blocking_findings": [],
+  "new_experiments": 0,
+  "new_native_or_Actor_calls": 0,
+  "online_softmax": "running max/mass/unnormalized numerator correctly merge all key tiles; wholly masked inactive rows remain (-inf,0,0) without inf subtraction",
+  "protocol_sha256": "df569d63b73d99a21dc1f664d3492dcff75cebc8f73e33d4fddf50537fc3bd43",
+  "reviewer": "hia_wsp_runtime independent static review",
+  "scope_limits": [
+    "not a bound on simultaneously live score/weight/intermediate arrays, KV, BLAS workspace, or RSS",
+    "not universal F64 bitwise equivalence",
+    "finite input matrices may still be rejected on dot-product or unnormalized-numerator overflow; qualification applies to the declared tested numerical domain"
+  ],
+  "source_sha256": "031ee8abac5bd9fd775e0e7d6034fe7640ab328eb627d24ca17c2cf79fd8045e",
+  "two_axis_individual_tile_bound": "nr <= min(nq,isqrt(cap)); keys <= floor(cap/query_rows); each score/weight tile has <= cap elements"
+}

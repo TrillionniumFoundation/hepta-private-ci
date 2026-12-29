@@ -1,0 +1,11 @@
+--- qualified_distance/CASES.py
++++ prepared_threshold/CASES.py
+@@ -85,7 +85,7 @@
+         case("u_above_scale", (ONE + 1, 0, 0, 0, 0), 4),
+         case("u_below_negative_scale", (S | (ONE + 1), 0, 0, 0, 0), 4),
+         case("b_above_scale", (0, ONE + 1, 0, 0, 0), 4),
+-        case("b_below_negative_scale", (0, S | (ONE + 1), 0, 0), 4),
++        case("b_below_negative_scale", (0, S | (ONE + 1), 0, 0, 0), 4),
+         case("negative_nonzero_terminal", (0, 0, S | 1, 0, 0), 4),
+         case("terminal_above_one", (0, 0, ONE + 1, 0, 0), 4),
+     ])

@@ -1,0 +1,48 @@
+{
+  "direct_analytic_gradient_and_derivative_used": true,
+  "direct_strict_gradient_free_claim": false,
+  "fit_only_not_full_pipeline_cost": true,
+  "fits": {
+    "all_policy_occupancy_bound_adam": {
+      "CPU_seconds": 183.023541791,
+      "gradient_scope": "exact weight gradient of the affine action hinge; no encoder backpropagation",
+      "loss": 94.1690307003354,
+      "model_backward_calls": 0,
+      "optimizer_gradient_steps": 4096
+    },
+    "all_policy_occupancy_bound_direct": {
+      "CPU_seconds": 1.254493061999998,
+      "gap": 4.263256414560601e-14,
+      "iterations": 5,
+      "loss": 72.48937683031184,
+      "model_backward_calls": 0,
+      "optimizer_gradient_steps": 0,
+      "projected_gradient_fallbacks": 0
+    },
+    "teacher_occupancy_adam": {
+      "CPU_seconds": 1.2029123330000004,
+      "gradient_scope": "exact weight gradient of the affine action hinge; no encoder backpropagation",
+      "loss": 5.075748425651929,
+      "model_backward_calls": 0,
+      "optimizer_gradient_steps": 4096
+    },
+    "teacher_occupancy_direct": {
+      "CPU_seconds": 0.04000242000000043,
+      "gap": 8.881784197001252e-16,
+      "iterations": 6,
+      "loss": 2.66034525653669,
+      "model_backward_calls": 0,
+      "optimizer_gradient_steps": 0,
+      "projected_gradient_fallbacks": 0
+    }
+  },
+  "new_fit_or_forward_calls": 0,
+  "schema": "hepta.derived.exact-terminology-cost.v1",
+  "source_file": "git_sources/a1_RESULT.public.json",
+  "source_git_blob": "58a371a35c48e633cb0414e1a60cbc9159a41808",
+  "stage_CPU_seconds": {
+    "constraint_compilation": 18.510883743,
+    "original_forward_and_PMFS": 21.66988618299996
+  },
+  "total_CPU_seconds": 327.95524491699996
+}

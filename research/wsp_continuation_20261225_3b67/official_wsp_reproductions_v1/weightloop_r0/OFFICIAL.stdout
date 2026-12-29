@@ -1,0 +1,53 @@
+{
+  "status": "PASS_DISPLAYED_RESULT_REPLAY",
+  "primary": {
+    "primary_comparisons": 4,
+    "final_rows": 8,
+    "range_percent": [
+      5.103674288318014,
+      18.558200416929278
+    ],
+    "feedback_parity": "PASS",
+    "native_updates": 12,
+    "feedback_stream_rows": 24,
+    "protocol_cases": 4
+  },
+  "original_three_seed_summaries": [
+    {
+      "table": "results/additional_functional/summary.tsv",
+      "metric": "BU",
+      "groups": 16,
+      "max_absolute_error": 1.1102230246251565e-16
+    },
+    {
+      "table": "results/additional_sequential/discovery_summary.tsv",
+      "metric": "normalized_discovery",
+      "groups": 30,
+      "max_absolute_error": 6.938893903907228e-18
+    }
+  ],
+  "rna_calibration": {
+    "split_rows": 54,
+    "seed_means": 18,
+    "summary_groups": 6,
+    "split_to_seed_max_absolute_error": 1.734723475976807e-18,
+    "three_seed_checks": [
+      {
+        "table": "results/rna_calibration/summary.tsv",
+        "metric": "MSE",
+        "groups": 6,
+        "max_absolute_error": 1.734723475976807e-18
+      },
+      {
+        "table": "results/rna_calibration/summary.tsv",
+        "metric": "MSE",
+        "groups": 6,
+        "max_absolute_error": 1.734723475976807e-18
+      }
+    ]
+  },
+  "manifest": {
+    "files": 17,
+    "sha256": "PASS"
+  }
+}

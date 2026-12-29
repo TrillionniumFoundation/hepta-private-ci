@@ -1,0 +1,110 @@
+{
+  "actual_model_quality_verified": false,
+  "all_11_frozen_files_before_after_identical": true,
+  "cases": {
+    "bytes": 4266,
+    "sha256": "f223e5b4856b6ccf590e0db3e94ea824307ff0e82be3b04b5ff2d91b3249e6d5"
+  },
+  "completed": true,
+  "count_scope": "top-level functions through the test call wrapper; excludes metadata constructors and internal rational helpers",
+  "decision": null,
+  "errors": 0,
+  "evidence": {
+    "ROOT_EXECUTION_APPROVAL.json": {
+      "bytes": 1022,
+      "sha256": "d485eaf8eb76fe4eb206ec0688d2802dd80c80471e1e20c7978b2a0d09ea9657"
+    },
+    "execution_q1/OUTER_TERMINAL.json": {
+      "bytes": 362,
+      "sha256": "cdcace116d1a54032d4b645950b9a683a5c4f53c81d260671149e35639e64d44"
+    },
+    "execution_q1/stderr.raw": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "execution_q1/stdout.raw": {
+      "bytes": 1414,
+      "sha256": "d77ef1e2c568dde7bf07cef7a41b976ec9974accbf4c2ad467c3422d183d7008"
+    },
+    "results_q1/MANIFEST.json": {
+      "bytes": 863,
+      "sha256": "c357a8f55e62ad0f76ee0996a242725b9f26c80cdde74b5958de07cb8a5f3515"
+    },
+    "results_q1/PUBLIC_API_CALLS.json": {
+      "bytes": 7826,
+      "sha256": "88f3de625976798e77c073e1ff71756fcf0994d204c92b776c3339c99cba90cd"
+    },
+    "results_q1/RESULT.json": {
+      "bytes": 1634,
+      "sha256": "c47ed531b27b182cc99223bb8b8f5de3d6998d8d8d003dd09a5aa26ddd3eb20d"
+    }
+  },
+  "failures": 0,
+  "freeze": {
+    "bytes": 1669,
+    "sha256": "bc408c70db4459c2c8e95f3f9026468cbeeb462f53abc2184e767ecdc2e79457"
+  },
+  "machine": "x86_64",
+  "measured_cost": {
+    "CPU_seconds_before_final_writes": 0.025714093999999993,
+    "max_rss_KiB": 16000,
+    "wall_seconds_before_final_writes": 0.030125351999231498
+  },
+  "new_model_Core_native_DP_PMF_fit_BP_TEST_calls": 0,
+  "new_parameters": 0,
+  "one_actual_execution": true,
+  "operation_key": "wsp-3b67-e6-zero-preserving-algebra-v1-q1",
+  "outer_exit_code": 0,
+  "platform": "linux",
+  "production_mutations": false,
+  "protocol": {
+    "bytes": 3492,
+    "sha256": "02b90f388d48f457b860d52dd5a14e7a9fb6e790c6757d88254640087798c6c6"
+  },
+  "public_api_calls": 60,
+  "public_api_functions": {
+    "anchored_continuation_score": 5,
+    "check_zero_record_pair": 2,
+    "first_argmax": 2,
+    "first_divergence_bounds": 7,
+    "ideal_policy_halfspaces": 6,
+    "nonnegative_combination_contradiction": 8,
+    "pair_ball_obstruction": 13,
+    "score_record": 15,
+    "words": 2
+  },
+  "public_api_outcomes": {
+    "raised": 37,
+    "returned": 23
+  },
+  "python_implementation": "CPython",
+  "python_version": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "qualifier": {
+    "bytes": 10368,
+    "sha256": "0190684402f0f30c9b954008047911d6d75237af29f6288e9886f18f88a5d905"
+  },
+  "resources": {
+    "RLIMIT_AS": [
+      134217728,
+      134217728
+    ],
+    "RLIMIT_CPU": [
+      8,
+      10
+    ],
+    "alarm_seconds": 15,
+    "scope": "this local Python process; no cgroup or whole-host bound claimed"
+  },
+  "schema": "hepta.e6-algebra.public-result.v1",
+  "scope": "synthetic recorded fields and exact algebra only; no actual Actor or quality/adoption qualification",
+  "test_source": {
+    "bytes": 11010,
+    "sha256": "f3242b67cc77f7f667691c9ec4351e60733533630269e389d881ced84b3fd3ac"
+  },
+  "tested_source": {
+    "bytes": 9819,
+    "sha256": "78c630c756ad76819eff73934a852da8c097f0fb8096c4d40fdd02d07f795496"
+  },
+  "tests_run": 9,
+  "timing_limits": "child wall/CPU before final result and manifest writes; outer tool wait metadata is not an end-to-end timing benchmark"
+}

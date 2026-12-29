@@ -1,0 +1,41 @@
+{
+  "builder": {
+    "bytes": 3831,
+    "sha256": "63f4939147db405c5b52cc7ca3d69f1e3a5c701b1ad6fa127adf765d476f498e"
+  },
+  "executed_scientific_phases": 0,
+  "frozen_protocol": {
+    "bytes": 8095,
+    "sha256": "92e49767ee21056f70d0c089ac52e8128aefe40284f01abb3a67c24b0b1fde3e"
+  },
+  "frozen_source_matches_current": true,
+  "limits": {
+    "max_input_files": 16,
+    "per_input_bytes": 4194304,
+    "total_input_bytes": 8388608
+  },
+  "result": "pass static transition and artifact-binding review",
+  "runtime_resource_enforcement": "must be imposed by runner; builder does not execute science",
+  "schema": "independent-head147-v3-packet-builder-review-v1",
+  "source_changes_since_review": {},
+  "test_data_access": false,
+  "transitions": {
+    "evaluate": {
+      "linked_core_member": "FULL_MATERIALIZATION.json",
+      "prior_seal_hash_rechecked": true,
+      "request_hash": "materialization_sha256",
+      "requires_prior_phase": "materialize"
+    },
+    "materialize": {
+      "full_original_only_here": true,
+      "linked_core_member": "CANDIDATES_SEALED.json",
+      "request_hash": "seal_sha256",
+      "requires_prior_phase": "select"
+    },
+    "select": {
+      "linked_core_member": "FIT_COMPLETE.json",
+      "request_hash": "fit_sha256",
+      "requires_prior_phase": "fit"
+    }
+  }
+}

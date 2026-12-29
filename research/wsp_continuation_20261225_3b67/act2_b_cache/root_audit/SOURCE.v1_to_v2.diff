@@ -1,0 +1,32 @@
+--- VERIFY.v1.py
++++ VERIFY.v2.py
+@@ -362,13 +362,14 @@
+                 need(rowpin == pin(expected_vector[8*i:8*i+8]), "V2_LOGIT_ROW_PIN")
+                 if i >= 32:
+                     target = int(not labels[i]["parent_correct"])
+-                    need(labels[i]["target_class"] == target and row["target"] == target
+-                         and row["parent_correct"] == labels[i]["parent_correct"], "ORIGINAL_LABEL_MAPPING")
++                    # target_class remains the original PRICE multiclass label.
++                    need(row["target"] == target and row["parent_correct"] == labels[i]["parent_correct"],
++                         "ORIGINAL_ACT2_LABEL_MAPPING")
+                     count_correct += int(action == target)
+                     count_covered += int(probability is not None)
+-                    need(row["recommendation"] in ("RESEARCH_ONLY_ACT_CANDIDATE", "RESEARCH_ONLY_ESCALATE"),
++                    need(row["recommendation"] in ("RESEARCH_ONLY_ACT_CANDIDATE", "ESCALATE_RESEARCH_ONLY"),
+                          "EXPLICIT_RECOMMENDATION_DOMAIN")
+-                    cost += (Fraction(1,2) if row["recommendation"]=="RESEARCH_ONLY_ESCALATE"
++                    cost += (Fraction(1,2) if row["recommendation"]=="ESCALATE_RESEARCH_ONLY"
+                              else Fraction(0 if labels[i]["parent_correct"] else 3))
+             cost /= 40
+             price = expected_vector[:256] == logits[:256]
+@@ -401,8 +402,8 @@
+         counts=collections.Counter(x["tool"] for x in responses)
+         need(counts=={"hia_artifact":4,"hia_candidate":1,"hia_context":1,"hia_describe":1,
+                       "hia_emit":1,"hia_evaluate":1,"hia_read":28,"hia_verify":2}, "39_OFFICIAL_TOOL_CALLS")
+-        db=sqlite3.connect(":memory:")
+-        db.deserialize(records["q2/service/state.sqlite3"])
++        db_path=Path(ix["entries"]["q2/service/state.sqlite3"]["path"])
++        db=sqlite3.connect(db_path.as_uri()+"?mode=ro&immutable=1",uri=True)
+         db.execute("PRAGMA query_only=ON")
+         need(db.execute("PRAGMA integrity_check").fetchone()==("ok",), "SQLITE_INTEGRITY")
+         expected_counts={"artifacts":64,"contexts":1,"costs":39,"cursors":23,"execution_budgets":1,

@@ -1,0 +1,582 @@
+{
+  "Core_calls": 0,
+  "TEST_queries": 0,
+  "actual_NumPy_candidate_equivalence": false,
+  "after_errors": [],
+  "artifacts_before_result": {
+    "ENVIRONMENT.json": {
+      "bytes": 2917,
+      "sha256": "bc9252dacdc888eac312e5a45900c6e86e193d20e2bc6f9b1667dd07b97d7a14"
+    }
+  },
+  "automatic_retry": false,
+  "candidate_authorized": false,
+  "component_state": {
+    "completed_worlds": 0,
+    "decision": null,
+    "phase": "restore_graph_and_join",
+    "result_available": false,
+    "world": "0000"
+  },
+  "counters": {
+    "action_words_decoded": 554,
+    "augmented_states_built": 569,
+    "complete_graphs_restored": 1,
+    "fee_json_decodes": 1,
+    "formal_fee_edge_visits": 622,
+    "laws_parsed": 1,
+    "normalized_edges": 607,
+    "normalized_rows": 475,
+    "package_payload_provenance_links": 384,
+    "physical_states_parsed": 554,
+    "retained_baseline_pmfs_decoded": 1,
+    "same_byte_inputs_verified_before": 644,
+    "saved_baseline_byte_identities_verified": 129,
+    "saved_pooled_baselines_decoded": 1,
+    "standalone_action_arrays_decoded": 1,
+    "threshold_decoded_bytes": 29507,
+    "threshold_records_decoded": 9,
+    "threshold_row_files_decoded": 1,
+    "world_gzip_decodes": 1
+  },
+  "cpu_seconds": 0.259717341,
+  "data_component_started": true,
+  "decision": null,
+  "execution_backend": "local",
+  "failure": {
+    "message": "FULL_SIX_ACTION_MASK",
+    "traceback": "Traceback (most recent call last):\n  File \"<TASK_RESEARCH_ROOT>/e6_event_sweep_local_v1/RUN_LOCAL.py\", line 441, in main\n    component_result = sys.modules[\"adapter\"].run(data, source[\"INPUT_BINDING.json\"],\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<same-byte-source:adapter.py>\", line 84, in run\n  File \"<same-byte-source:adapter_join.py>\", line 102, in join_world\n  File \"<same-byte-source:source_graph.py>\", line 25, in need\nsource_graph.ContractError: FULL_SIX_ACTION_MASK\n",
+    "type": "ContractError"
+  },
+  "fit_calls": 0,
+  "independent_trusted_original_terminal_and_collection_required": true,
+  "inherited_synthetic_qualification": {
+    "new_synthetic_invocations": 0,
+    "outer": {
+      "bytes": 7422,
+      "sha256": "4a35623af3f81de3b390f39de59dbe509004c997b79b7447e8475f7775392df6"
+    },
+    "reused_without_rerun": true,
+    "tiny": {
+      "bytes": 12271,
+      "sha256": "d274f1204116feccf5df9b4d91c71255c39509f8528dc38437f7a05569b2ab5f"
+    }
+  },
+  "inner_alarm_does_not_cover_final_after_and_reporting": true,
+  "inner_alarm_remaining_when_cancelled": 150,
+  "inner_alarm_seconds": 150,
+  "maxrss": 51716,
+  "maxrss_unit": "KiB on this required Linux process",
+  "native_calls": 0,
+  "new_RN_threshold_calls": 0,
+  "new_model_Actor_hidden_calls": 0,
+  "new_synthetic_menu_invocations": 0,
+  "new_worlds": 0,
+  "original_cloud_task_not_replayed": true,
+  "output_counters": {},
+  "parameter_writes": 0,
+  "passed": false,
+  "phase": "failed",
+  "phase_costs": {
+    "source_and_environment_after": {
+      "cpu_seconds": 0.06643832500000002,
+      "wall_seconds": 0.06857606999983545
+    },
+    "source_and_environment_preflight": {
+      "cpu_seconds": 0.07770882800000004,
+      "wall_seconds": 0.07962126400161651
+    }
+  },
+  "schema": "hepta.e6.saved-event-curve-local.result.v1",
+  "scientific_component_completed": false,
+  "source_and_inputs_after": {
+    "<PINNED_PYTHON_ROOT>/bin/python3.12": {
+      "cap": 134217728,
+      "identity": {
+        "bytes": 13363368,
+        "sha256": "ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796"
+      },
+      "version": [
+        27,
+        9223372036854868195,
+        13363368,
+        1797910339000000000,
+        1797910339000000000,
+        33261,
+        1
+      ]
+    },
+    "<PINNED_PYTHON_ROOT>/lib/python3.12/gzip.py": {
+      "cap": 4194304,
+      "identity": {
+        "bytes": 25402,
+        "sha256": "ea6e194b9df26398bf0d5215e63320c7b9d801b2d8b723fb9c80619df48076e9"
+      },
+      "version": [
+        27,
+        9223372036854869457,
+        25402,
+        1797910339000000000,
+        1797910339000000000,
+        33188,
+        1
+      ]
+    },
+    "<PINNED_PYTHON_ROOT>/lib/python3.12/hashlib.py": {
+      "cap": 4194304,
+      "identity": {
+        "bytes": 9349,
+        "sha256": "6dbdebf270868b391080e21dc9687eddfaf321c965ad979f68d3f5c423c613ab"
+      },
+      "version": [
+        27,
+        9223372036854869460,
+        9349,
+        1797910339000000000,
+        1797910339000000000,
+        33188,
+        1
+      ]
+    },
+    "<PINNED_PYTHON_ROOT>/lib/python3.12/io.py": {
+      "cap": 4194304,
+      "identity": {
+        "bytes": 3582,
+        "sha256": "7cec3cb8ac004058dd0a5af246e6d950fb59c7ddd0058fda48bcb3fcb98d8822"
+      },
+      "version": [
+        27,
+        9223372036854870329,
+        3582,
+        1797910339000000000,
+        1797910339000000000,
+        33188,
+        1
+      ]
+    },
+    "<PINNED_PYTHON_ROOT>/lib/python3.12/json/__init__.py": {
+      "cap": 4194304,
+      "identity": {
+        "bytes": 14020,
+        "sha256": "d5d41e2c29049515d295d81a6d40b4890fbec8d8482cfb401630f8ef2f77e4d5"
+      },
+      "version": [
+        27,
+        9223372036854872302,
+        14020,
+        1797910339000000000,
+        1797910339000000000,
+        33188,
+        1
+      ]
+    },
+    "<PINNED_PYTHON_ROOT>/lib/python3.12/lib-dynload/resource.cpython-312-x86_64-linux-gnu.so": {
+      "cap": 4194304,
+      "identity": {
+        "bytes": 24664,
+        "sha256": "1067111cdd70f6bcfb3654e024805cb55c6706be44d1f1d4f7e0c7ec0c990466"
+      },
+      "version": [
+        27,
+        9223372036854872514,
+        24664,
+        1797910339000000000,
+        1797910339000000000,
+        33261,
+        1
+      ]
+    },
+    "<PINNED_PYTHON_ROOT>/lib/python3.12/lib-dynload/zlib.cpython-312-x86_64-linux-gnu.so": {
+      "cap": 4194304,
+      "identity": {
+        "bytes": 161512,
+        "sha256": "fa0c6f2a3d71060a0517ede1b0ffab3f1283d81dc1baae793008644468fc9422"
+      },
+      "version": [
+        27,
+        9223372036854872535,
+        161512,
+        1797910339000000000,
+        1797910339000000000,
+        33261,
+        1
+      ]
+    },
+    "<PINNED_PYTHON_ROOT>/lib/python3.12/stat.py": {
+      "cap": 4194304,
+      "identity": {
+        "bytes": 5485,
+        "sha256": "052af0327eae6941b69b05c088b3e748f79995635f80ac4cc7125eb333eb4c77"
+      },
+      "version": [
+        27,
+        9223372036854869799,
+        5485,
+        1797910339000000000,
+        1797910339000000000,
+        33188,
+        1
+      ]
+    },
+    "<PINNED_PYTHON_ROOT>/lib/python3.12/zipfile/__init__.py": {
+      "cap": 4194304,
+      "identity": {
+        "bytes": 90763,
+        "sha256": "6190320a1e64275b0b5d8f30eefa620ea6c95a3c2428f10a32140ae477efd32a"
+      },
+      "version": [
+        27,
+        9223372036855018018,
+        90763,
+        1797910339000000000,
+        1797910339000000000,
+        33188,
+        1
+      ]
+    },
+    "<LOCAL_EVENT_V1_ROOT>/ORIGINAL_CLOUD_FAILURE_REVIEW.private.json": {
+      "cap": 1048576,
+      "identity": {
+        "bytes": 9452,
+        "sha256": "683aa3458c566242c9c1f7457405561967a5a0b7fc0063484a0523ff385c4351"
+      },
+      "version": [
+        39,
+        19705,
+        9452,
+        1798273792574285700,
+        1798273792574285700,
+        33188,
+        1
+      ]
+    },
+    "<LOCAL_EVENT_V1_ROOT>/REQUEST.json": {
+      "cap": 65536,
+      "identity": {
+        "bytes": 1694,
+        "sha256": "f234db9ceeb955024476c20fedb5f40c732a51655fcb483ba61d4febdc817aad"
+      },
+      "version": [
+        39,
+        19706,
+        1694,
+        1798273792581799499,
+        1798273792581799499,
+        33188,
+        1
+      ]
+    },
+    "<LOCAL_EVENT_V1_ROOT>/ROOT_APPROVAL.json": {
+      "cap": 65536,
+      "identity": {
+        "bytes": 1392,
+        "sha256": "045fcfff6b05980e9b15b0e03f3575f4b76b0228c3f35bccd364b54cc82a69ab"
+      },
+      "version": [
+        39,
+        19707,
+        1392,
+        1798273792582374995,
+        1798273792582374995,
+        33188,
+        1
+      ]
+    },
+    "<LOCAL_EVENT_V1_ROOT>/inputs/EVENT_SCAN_INPUTS.private.zip": {
+      "cap": 8388608,
+      "identity": {
+        "bytes": 2225206,
+        "sha256": "1fc5ff7789b9b2a4b85b34cb926222e3eb1fd686db79afb13dab0a380cd9d4cd"
+      },
+      "version": [
+        39,
+        17121,
+        2225206,
+        1798273575804394958,
+        1798273575804394958,
+        33188,
+        1
+      ]
+    },
+    "<LOCAL_EVENT_V1_ROOT>/inputs/SOURCE_PAYLOAD.zip": {
+      "cap": 8388608,
+      "identity": {
+        "bytes": 95473,
+        "sha256": "f313bdf69488b38b32bc97c329623445284053c944616fdc56d2362018de4158"
+      },
+      "version": [
+        39,
+        17120,
+        95473,
+        1798273575782196798,
+        1798273575782196798,
+        33188,
+        1
+      ]
+    },
+    "<TASK_RESEARCH_ROOT>/e6_event_sweep_local_v1/RUN_LOCAL.py": {
+      "cap": 262144,
+      "identity": {
+        "bytes": 29815,
+        "sha256": "c5febb732418bd5dc376cdbae079fef0beb73050bb7b9a16aaac419cf5e15f5e"
+      },
+      "version": [
+        65040,
+        1125023,
+        29815,
+        1798273042958976792,
+        1798273042958976792,
+        33188,
+        1
+      ]
+    }
+  },
+  "source_and_inputs_after_equal": true,
+  "source_and_inputs_before": {
+    "<PINNED_PYTHON_ROOT>/bin/python3.12": {
+      "cap": 134217728,
+      "identity": {
+        "bytes": 13363368,
+        "sha256": "ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796"
+      },
+      "version": [
+        27,
+        9223372036854868195,
+        13363368,
+        1797910339000000000,
+        1797910339000000000,
+        33261,
+        1
+      ]
+    },
+    "<PINNED_PYTHON_ROOT>/lib/python3.12/gzip.py": {
+      "cap": 4194304,
+      "identity": {
+        "bytes": 25402,
+        "sha256": "ea6e194b9df26398bf0d5215e63320c7b9d801b2d8b723fb9c80619df48076e9"
+      },
+      "version": [
+        27,
+        9223372036854869457,
+        25402,
+        1797910339000000000,
+        1797910339000000000,
+        33188,
+        1
+      ]
+    },
+    "<PINNED_PYTHON_ROOT>/lib/python3.12/hashlib.py": {
+      "cap": 4194304,
+      "identity": {
+        "bytes": 9349,
+        "sha256": "6dbdebf270868b391080e21dc9687eddfaf321c965ad979f68d3f5c423c613ab"
+      },
+      "version": [
+        27,
+        9223372036854869460,
+        9349,
+        1797910339000000000,
+        1797910339000000000,
+        33188,
+        1
+      ]
+    },
+    "<PINNED_PYTHON_ROOT>/lib/python3.12/io.py": {
+      "cap": 4194304,
+      "identity": {
+        "bytes": 3582,
+        "sha256": "7cec3cb8ac004058dd0a5af246e6d950fb59c7ddd0058fda48bcb3fcb98d8822"
+      },
+      "version": [
+        27,
+        9223372036854870329,
+        3582,
+        1797910339000000000,
+        1797910339000000000,
+        33188,
+        1
+      ]
+    },
+    "<PINNED_PYTHON_ROOT>/lib/python3.12/json/__init__.py": {
+      "cap": 4194304,
+      "identity": {
+        "bytes": 14020,
+        "sha256": "d5d41e2c29049515d295d81a6d40b4890fbec8d8482cfb401630f8ef2f77e4d5"
+      },
+      "version": [
+        27,
+        9223372036854872302,
+        14020,
+        1797910339000000000,
+        1797910339000000000,
+        33188,
+        1
+      ]
+    },
+    "<PINNED_PYTHON_ROOT>/lib/python3.12/lib-dynload/resource.cpython-312-x86_64-linux-gnu.so": {
+      "cap": 4194304,
+      "identity": {
+        "bytes": 24664,
+        "sha256": "1067111cdd70f6bcfb3654e024805cb55c6706be44d1f1d4f7e0c7ec0c990466"
+      },
+      "version": [
+        27,
+        9223372036854872514,
+        24664,
+        1797910339000000000,
+        1797910339000000000,
+        33261,
+        1
+      ]
+    },
+    "<PINNED_PYTHON_ROOT>/lib/python3.12/lib-dynload/zlib.cpython-312-x86_64-linux-gnu.so": {
+      "cap": 4194304,
+      "identity": {
+        "bytes": 161512,
+        "sha256": "fa0c6f2a3d71060a0517ede1b0ffab3f1283d81dc1baae793008644468fc9422"
+      },
+      "version": [
+        27,
+        9223372036854872535,
+        161512,
+        1797910339000000000,
+        1797910339000000000,
+        33261,
+        1
+      ]
+    },
+    "<PINNED_PYTHON_ROOT>/lib/python3.12/stat.py": {
+      "cap": 4194304,
+      "identity": {
+        "bytes": 5485,
+        "sha256": "052af0327eae6941b69b05c088b3e748f79995635f80ac4cc7125eb333eb4c77"
+      },
+      "version": [
+        27,
+        9223372036854869799,
+        5485,
+        1797910339000000000,
+        1797910339000000000,
+        33188,
+        1
+      ]
+    },
+    "<PINNED_PYTHON_ROOT>/lib/python3.12/zipfile/__init__.py": {
+      "cap": 4194304,
+      "identity": {
+        "bytes": 90763,
+        "sha256": "6190320a1e64275b0b5d8f30eefa620ea6c95a3c2428f10a32140ae477efd32a"
+      },
+      "version": [
+        27,
+        9223372036855018018,
+        90763,
+        1797910339000000000,
+        1797910339000000000,
+        33188,
+        1
+      ]
+    },
+    "<LOCAL_EVENT_V1_ROOT>/ORIGINAL_CLOUD_FAILURE_REVIEW.private.json": {
+      "cap": 1048576,
+      "identity": {
+        "bytes": 9452,
+        "sha256": "683aa3458c566242c9c1f7457405561967a5a0b7fc0063484a0523ff385c4351"
+      },
+      "version": [
+        39,
+        19705,
+        9452,
+        1798273792574285700,
+        1798273792574285700,
+        33188,
+        1
+      ]
+    },
+    "<LOCAL_EVENT_V1_ROOT>/REQUEST.json": {
+      "cap": 65536,
+      "identity": {
+        "bytes": 1694,
+        "sha256": "f234db9ceeb955024476c20fedb5f40c732a51655fcb483ba61d4febdc817aad"
+      },
+      "version": [
+        39,
+        19706,
+        1694,
+        1798273792581799499,
+        1798273792581799499,
+        33188,
+        1
+      ]
+    },
+    "<LOCAL_EVENT_V1_ROOT>/ROOT_APPROVAL.json": {
+      "cap": 65536,
+      "identity": {
+        "bytes": 1392,
+        "sha256": "045fcfff6b05980e9b15b0e03f3575f4b76b0228c3f35bccd364b54cc82a69ab"
+      },
+      "version": [
+        39,
+        19707,
+        1392,
+        1798273792582374995,
+        1798273792582374995,
+        33188,
+        1
+      ]
+    },
+    "<LOCAL_EVENT_V1_ROOT>/inputs/EVENT_SCAN_INPUTS.private.zip": {
+      "cap": 8388608,
+      "identity": {
+        "bytes": 2225206,
+        "sha256": "1fc5ff7789b9b2a4b85b34cb926222e3eb1fd686db79afb13dab0a380cd9d4cd"
+      },
+      "version": [
+        39,
+        17121,
+        2225206,
+        1798273575804394958,
+        1798273575804394958,
+        33188,
+        1
+      ]
+    },
+    "<LOCAL_EVENT_V1_ROOT>/inputs/SOURCE_PAYLOAD.zip": {
+      "cap": 8388608,
+      "identity": {
+        "bytes": 95473,
+        "sha256": "f313bdf69488b38b32bc97c329623445284053c944616fdc56d2362018de4158"
+      },
+      "version": [
+        39,
+        17120,
+        95473,
+        1798273575782196798,
+        1798273575782196798,
+        33188,
+        1
+      ]
+    },
+    "<TASK_RESEARCH_ROOT>/e6_event_sweep_local_v1/RUN_LOCAL.py": {
+      "cap": 262144,
+      "identity": {
+        "bytes": 29815,
+        "sha256": "c5febb732418bd5dc376cdbae079fef0beb73050bb7b9a16aaac419cf5e15f5e"
+      },
+      "version": [
+        65040,
+        1125023,
+        29815,
+        1798273042958976792,
+        1798273042958976792,
+        33188,
+        1
+      ]
+    }
+  },
+  "summary": null,
+  "task_id": "wsp3b67-local-e6-event-sweep-v1-q1",
+  "task_owned_runtime_release_required": false,
+  "timing_scope": "process main until immediately before ENVIRONMENT/RESULT serialization and publication",
+  "wall_seconds": 0.26436147300046287
+}

@@ -1,0 +1,48 @@
+{
+  "method": "Whitelisted semantic fields plus explicit New York timestamp conversion and comparison with the earlier public snapshot. Raw originals not rewritten.",
+  "new_remote_reads": 0,
+  "projection": {
+    "bytes": 10133,
+    "sha256": "6df11dc6313843ff41067d8f4197e278ca9825e4b68c2054fe3806b225fe791e"
+  },
+  "removed": [
+    "absolute source/model/receipt paths",
+    "process IDs",
+    "host process and cgroup attribution details",
+    "full local config source manifest"
+  ],
+  "retained_limits": [
+    "not atomic",
+    "source document time versus embedded event time",
+    "segment-only failure counts",
+    "no source/broker admission from calendar",
+    "no model performance inference from closed coverage"
+  ],
+  "schema": "hepta.status-public-projection.v1",
+  "source_files": {
+    "control": {
+      "bytes": 16404,
+      "sha256": "97bac008d57d1969c90f35d67859c186211db41149262c110a370e5ed485f629",
+      "source_age_at_read_end_ms": 36407,
+      "source_at_ms": 1798259304593,
+      "source_time_new_york": "2026-12-25T23:28:24.593000-05:00",
+      "version": "66306:33451556:16404:1798259304594096141:1798259304607600941"
+    },
+    "evaluation": {
+      "bytes": 2893,
+      "sha256": "0446db218029bb6f39b94f6e908d04867973b428fb6ffc5ea6b4cb3a80bd5aea",
+      "source_age_at_read_end_ms": 1277,
+      "source_at_ms": 1798259339723,
+      "source_time_new_york": "2026-12-25T23:28:59.723000-05:00",
+      "version": "66306:33455162:2893:1798259339723872132:1798259339723872132"
+    },
+    "input": {
+      "bytes": 2867,
+      "sha256": "1c21b515ba0cb46bd53ce8bf54e43a96c25b7e1629478f0c619674239cf77529",
+      "source_age_at_read_end_ms": 4598,
+      "source_at_ms": 1798259336402,
+      "source_time_new_york": "2026-12-25T23:28:56.402000-05:00",
+      "version": "66306:33455187:2867:1798259336402326327:1798259336404299129"
+    }
+  }
+}

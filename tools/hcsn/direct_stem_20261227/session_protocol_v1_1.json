@@ -1,0 +1,108 @@
+{
+  "schema": "hepta.hcsn.direct-stem.local-session-test.v1.1",
+  "frozen_date_new_york": "2026-12-27",
+  "scope": "Research-local continuation across independent CPU processes, not production owner/fencing authority, semantic quality or a new frozen-v1 qualification.",
+  "source_policy": "All existing constructor, consumer and functional qualifier sources remain immutable. New versioned module, tests and protocol only.",
+  "model": {
+    "preset": "0.1B",
+    "actual_parameters": 100824092,
+    "base_manifest_sha256": "c66770794b9e197677d8e43bf996466c7853e254d4507988b661f2087361b55c",
+    "head_edit": null
+  },
+  "input": {
+    "shape": [
+      1,
+      7,
+      32
+    ],
+    "dtype": "float32",
+    "generator": "numpy.random.Generator(PCG64(2026122703)).uniform(-0.8,0.8,size=(1,7,32)).astype(float32)",
+    "seed": 2026122703,
+    "meaning": "Explicit bounded numeric coordinates; no semantic encoder claim."
+  },
+  "split": {
+    "prefix_events": 3,
+    "remaining_events": 4,
+    "next_event_index": 3,
+    "generation": 7
+  },
+  "execution": {
+    "device": "cpu",
+    "torch_num_threads": 2,
+    "torch_num_interop_threads": 2,
+    "scan_mode": "sequential",
+    "event_call_shape": [
+      1,
+      1,
+      32
+    ],
+    "deterministic_algorithms": true,
+    "tf32": false,
+    "gradient_steps": 0,
+    "optimizer_steps": 0,
+    "gpu_visibility": "empty",
+    "python_optimize_flag": 0
+  },
+  "gate": {
+    "outputs": [
+      "all hidden suffix events",
+      "all seven raw head suffix events",
+      "terminal b",
+      "terminal ready"
+    ],
+    "equality": "Exact dtype, shape and C-order raw bytes; numeric max-absolute error is diagnostic only.",
+    "absolute_tolerance": 0,
+    "relative_tolerance": 0,
+    "process_isolation": "baseline, prefix-save, reload-resume in three separately launched and exited Python processes"
+  },
+  "admission": {
+    "bind": [
+      "base checkpoint manifest",
+      "consumer source",
+      "head edit identity or explicit null",
+      "generation",
+      "session ID",
+      "encoder ID",
+      "preprocess ID",
+      "projection ID",
+      "exact numerical profile",
+      "state shape",
+      "next event index"
+    ],
+    "dtype": "little-endian float32",
+    "domain": [
+      0,
+      1
+    ],
+    "publish": "fsync temp file; atomic hard link to absent destination; no overwrite; fsync parent",
+    "integrity": "strict exact ZIP members and JSON keys, bounded NPY headers, raw array SHA256 and whole-file receipt"
+  },
+  "negative_cases": [
+    "model identity",
+    "consumer identity",
+    "head identity",
+    "generation",
+    "session ID",
+    "encoder ID",
+    "preprocess ID",
+    "projection ID",
+    "numerical profile",
+    "event cursor",
+    "unknown keys",
+    "dtype/shape/domain",
+    "duplicate ZIP/JSON entries",
+    "payload alteration",
+    "symlink",
+    "overwrite"
+  ],
+  "costs": "Record each subprocess external wall and child CPU seconds, each stage internal wall/CPU/RSS, complete source pins, raw files and snapshot identities. No training or model tuning.",
+  "limitations": [
+    "Caller-supplied expected identities are not authority or authenticated owner credentials.",
+    "Generation must match expected value; this module does not enforce global monotonicity or distributed cutover.",
+    "One same-profile 0.1B continuation case does not establish all-scale or cross-device restart behavior.",
+    "A null head-edit identity covers the unedited model only.",
+    "State and cursor persistence do not establish semantic memory usefulness."
+  ],
+  "correction": "After v1 completed, independent review identified that np.array_equal accepts differently signed zero and assert can be disabled. v1 is preserved; v1.1 strengthens the checker and runtime gates before this new run. Same input, weights, event order and identity tests; no tuning."
+}
+

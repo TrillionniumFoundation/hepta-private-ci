@@ -1,0 +1,227 @@
+{
+  "PRICE_gate_scope": "ACT2 logits on fixed PRICE inputs, not PRICE forecast quality",
+  "arbitrary_B": false,
+  "compiler_admission_counts": {
+    "original": {
+      "Core": 2,
+      "native": 2
+    },
+    "remaining": {
+      "Core": 2,
+      "native": 2
+    },
+    "total_Core": 4,
+    "total_native": 4
+  },
+  "cost": {
+    "no_universal_speedup_claim": true,
+    "original_cleanup_wall_seconds": 1.1180331390351057,
+    "original_coordinator_CPU_seconds": 1.520777963,
+    "original_main_plus_cleanup_wall_seconds": 16.275007677963004,
+    "readonly_audit_CPU_seconds": 0.151764886,
+    "readonly_audit_wall_seconds": 0.3322602310217917,
+    "remaining_cleanup_wall_seconds": 0.011947274906560779,
+    "remaining_coordinator_CPU_seconds": 1.60157198,
+    "remaining_coordinator_maxrss_KiB": 86140,
+    "remaining_local_child_CPU_seconds": 1.853853,
+    "remaining_local_children_exclude_separately_supervised_worker": true,
+    "remaining_main_plus_cleanup_wall_seconds": 26.267661524005234
+  },
+  "evidence": {
+    "original_result": {
+      "bytes": 201772,
+      "sha256": "c17bbab4e3ac6eb01a40ef72a9bda794e4efce30cf841535ae75fd2e9a6bccc9"
+    },
+    "readonly_audit_result": {
+      "bytes": 3081,
+      "sha256": "4963e9728a73a3062b70115b766dd86e44cafcbdb676172b5c72dd90d6a14728"
+    },
+    "record_bridge": {
+      "bytes": 7167,
+      "sha256": "29c56f7499b34eb1a2694efa4e0a6e69f15acd981231142b9c368766f16b23e5"
+    },
+    "remaining_driver": {
+      "bytes": 51908,
+      "sha256": "e40cc42ea8c99625dd9e6cd57b4f20560c4a7d1388ad229b9e9404e889b78535"
+    },
+    "remaining_protocol": {
+      "bytes": 41772,
+      "sha256": "a12e86ea83d80f51068be037afaa2b755607110f6d5694880135dc87b6ae03ca"
+    },
+    "remaining_result": {
+      "bytes": 590129,
+      "sha256": "286e29cf96af1651b71ba102acc5993b8c8558e1972d736b25152eac46fd97fa"
+    }
+  },
+  "fixed_three_profile_domain": true,
+  "frozen_sources": {
+    "NATIVE_QUALITY_B_CACHE.md": {
+      "bytes": 6357,
+      "sha256": "3fc464391db897a612e5979aec4a03d11623b95b577da28d423f14cec46c2f0a"
+    },
+    "tests/test_native_quality.py": {
+      "bytes": 26637,
+      "sha256": "e19f9f1caecd6422024b5ff15be5d00ec56c1e4b196d39fa096bfc8c6ea5dc20"
+    },
+    "weight_runtime/native_factory.py": {
+      "bytes": 16342,
+      "sha256": "cde962a5310290eae197d1a4bee94c58aa499437757c509489fca5a7473068d6"
+    },
+    "weight_runtime/native_lifecycle.py": {
+      "bytes": 29533,
+      "sha256": "eca622013d1528ec9fa23aaa6779c4d67b72f937436bd6634c608d96e4b89f35"
+    },
+    "weight_runtime/native_quality.py": {
+      "bytes": 41456,
+      "sha256": "9b7928a9d1cbc2138f1324358f3268dd448638522e24a986ff2a5f642422dd38"
+    }
+  },
+  "full_native_encoder_base_A_softmax": false,
+  "native_patch_inverse_not_reexecuted_by_this_quality_qualification": true,
+  "new_backward_or_optimizer": 0,
+  "new_holdout": false,
+  "new_reference_RN": 0,
+  "new_torch_model_forward": 0,
+  "new_v2_or_softmax": 0,
+  "not_a_generic_model_quality_or_gain_claim": true,
+  "original_full_qualification_status": "failed_preserved",
+  "original_scientific_job": "1a2af913d0e-d253-2a5a7",
+  "owned_counts": {
+    "active_leases_final": 0,
+    "closed_owners_across_two_sessions": 2,
+    "original_completed": 72,
+    "pending_final": 0,
+    "released_leases_across_two_sessions": 2,
+    "remaining_completed": 144,
+    "total_across_two_sessions": 216
+  },
+  "physical_native_total_including_admission": 220,
+  "production_adoption": false,
+  "profiles": [
+    {
+      "extra_science_in_readonly_audit": 0,
+      "owned_rows": 72,
+      "profile": "original_actual",
+      "quality": {
+        "ACT40_raw_correct": 20,
+        "ACT40_recommendation_cost": [
+          1,
+          2
+        ],
+        "ACT40_v2_covered": 40,
+        "decision": "ACCEPT",
+        "gates": {
+          "ACT40_coverage_not_lower": true,
+          "ACT40_raw_correct_not_lower": true,
+          "ACT40_recommendation_cost_not_higher": true,
+          "PRICE32_ACT2_logits_byte_preserved": true
+        },
+        "status": "EVALUATED"
+      },
+      "scope": "inherited audited completed prefix of failed original qualification",
+      "worker_cost": {
+        "forward_examples_total": 0,
+        "patch_candidates_total": 0,
+        "worker_cpu_seconds": 1.74480131,
+        "worker_wall_seconds": 9.337017150828615
+      }
+    },
+    {
+      "actual_readback_bytes": 576,
+      "changed_content_same_key_refused": true,
+      "lifecycle_links": 72,
+      "owned_rows": 72,
+      "profile": "stage_actual",
+      "quality": {
+        "ACT40_raw_correct": 20,
+        "ACT40_recommendation_cost": [
+          1,
+          2
+        ],
+        "ACT40_v2_covered": 40,
+        "decision": "REJECT",
+        "gates": {
+          "ACT40_coverage_not_lower": true,
+          "ACT40_raw_correct_not_lower": true,
+          "ACT40_recommendation_cost_not_higher": true,
+          "PRICE32_ACT2_logits_byte_preserved": false
+        },
+        "status": "EVALUATED"
+      },
+      "replay_extra_owned_calls": 0,
+      "same_client_job_replay": true,
+      "scope": "new remaining-144 qualification",
+      "worker_cost": {
+        "forward_examples_total": 0,
+        "patch_candidates_total": 0,
+        "worker_cpu_seconds": 1.739567477,
+        "worker_wall_seconds": 8.761537753976882
+      }
+    },
+    {
+      "actual_readback_bytes": 576,
+      "changed_content_same_key_refused": true,
+      "lifecycle_links": 72,
+      "owned_rows": 72,
+      "profile": "inverse_actual",
+      "quality": {
+        "ACT40_raw_correct": 20,
+        "ACT40_recommendation_cost": [
+          1,
+          2
+        ],
+        "ACT40_v2_covered": 40,
+        "decision": "ACCEPT",
+        "gates": {
+          "ACT40_coverage_not_lower": true,
+          "ACT40_raw_correct_not_lower": true,
+          "ACT40_recommendation_cost_not_higher": true,
+          "PRICE32_ACT2_logits_byte_preserved": true
+        },
+        "status": "EVALUATED"
+      },
+      "replay_extra_owned_calls": 0,
+      "same_client_job_replay": true,
+      "scope": "new remaining-144 qualification",
+      "worker_cost": {
+        "forward_examples_total": 0,
+        "patch_candidates_total": 0,
+        "worker_cpu_seconds": 1.774461949,
+        "worker_wall_seconds": 8.143836437026039
+      }
+    }
+  ],
+  "qualification_status": "remaining144_succeeded_with_original72_separately_audited",
+  "readonly_audit_job": "1a2af9cd4c7-d253-2a6f0",
+  "remaining_scientific_job": "1a2afa7f7c0-d253-2a842",
+  "remaining_sequence": {
+    "budget_refusal_decision": null,
+    "budget_refusal_owned": 0,
+    "budget_refusal_reason": "NATIVE_BUDGET",
+    "budget_refusal_status": "NOT_EVALUATED",
+    "cleanup_confirmed": true,
+    "complete_replay_extra_owned": 0,
+    "controller_restart_same_worker": true,
+    "trusted_client_terminals": 6,
+    "worker_termination_confirmed": true
+  },
+  "resource_scope": {
+    "SSH_metadata_supervisor_overhead_not_separately_counted": true,
+    "coordinator_cap_bytes": 2147483648,
+    "declared_three_cgroup_cap_sum_bytes": 4831838208,
+    "serialized_client_cap_bytes": 536870912,
+    "sum_is_not_whole_host_bound": true,
+    "worker_cap_bytes": 2147483648
+  },
+  "schema": "hepta.runtime.formal-act2-quality-public-result.v1",
+  "sessions": 2,
+  "single_session_216_success": false,
+  "source_identity": {
+    "original_before_after_equal": true,
+    "original_watched_files": 410,
+    "readonly_audit_files_unchanged": 1062,
+    "remaining_before_after_equal": true,
+    "remaining_watched_files": 1091
+  },
+  "whole576B_actual_logits_required_before_old_v2_reuse": true
+}
