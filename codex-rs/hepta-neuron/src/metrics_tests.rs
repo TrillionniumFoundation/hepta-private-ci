@@ -215,3 +215,6 @@ fn dispatch_intent_survives_reopen_and_accepts_one_matching_terminal_receipt() {
         Err(NeuronMetricsErrorV1::DuplicatePlan)
     );
 }
+
+#[path = "metrics_retained_invariants_tests.rs"]
+mod retained_invariants_tests;

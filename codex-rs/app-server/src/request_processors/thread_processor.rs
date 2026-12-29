@@ -21,6 +21,7 @@ use codex_protocol::config_types::MultiAgentMode;
 use codex_protocol::error::CodexErrorDetails;
 use codex_protocol::mcp::ClientMcpExtensions;
 use codex_protocol::models::ActivePermissionProfile as RuntimePermissionProfile;
+use codex_protocol::models::PermissionProfile;
 use codex_protocol::protocol::ThreadHistoryMode;
 use codex_thread_store::PersistContext;
 
@@ -33,6 +34,7 @@ const THREAD_ROLLBACK_DEPRECATION_SUMMARY: &str =
 
 struct PersistedResumeEnvironment {
     permission_profile: Option<RuntimePermissionProfile>,
+    effective_permission_profile: PermissionProfile,
     cwd: Option<AbsolutePathBuf>,
     workspace_roots: Vec<AbsolutePathBuf>,
 }
@@ -4222,17 +4224,22 @@ impl ThreadRequestProcessor {
         if let Some(persisted) = persisted_runtime_environment
             && config.permissions.active_permission_profile() == persisted.permission_profile
         {
-            typesafe_overrides.workspace_roots = Some(persisted.workspace_roots.clone());
-            match self
+            let mut overrides_with_environment = typesafe_overrides.clone();
+            overrides_with_environment.workspace_roots = Some(persisted.workspace_roots.clone());
+            let with_environment = match self
                 .config_manager
-                .load_for_cwd(request_overrides, typesafe_overrides, resume_cwd)
+                .load_for_cwd(
+                    request_overrides.clone(),
+                    overrides_with_environment,
+                    resume_cwd.clone(),
+                )
                 .await
             {
                 Ok(with_environment)
                     if with_environment.permissions.active_permission_profile()
                         == persisted.permission_profile =>
                 {
-                    config = with_environment;
+                    with_environment
                 }
                 Ok(_) => {
                     self.outgoing
@@ -4249,11 +4256,34 @@ impl ThreadRequestProcessor {
                         .await;
                     return Ok(());
                 }
+            };
+            // A stable profile name does not authenticate its current policy body.
+            // Compare after materializing the same roots used by the saved turn.
+            if with_environment.permissions.effective_permission_profile()
+                == persisted.effective_permission_profile
+            {
+                config = with_environment;
+                resume_environments = persisted.cwd.as_ref().map(|cwd| {
+                    self.thread_manager
+                        .default_environment_selections(cwd, &persisted.workspace_roots)
+                });
+            } else {
+                // Reload current policy without the rejected inferred roots. This
+                // also observes policy changes between the two configuration reads.
+                config = match self
+                    .config_manager
+                    .load_for_cwd(request_overrides, typesafe_overrides, resume_cwd)
+                    .await
+                {
+                    Ok(config) => config,
+                    Err(err) => {
+                        self.outgoing
+                            .send_error(request_id, config_load_error(&err))
+                            .await;
+                        return Ok(());
+                    }
+                };
             }
-            resume_environments = persisted.cwd.as_ref().map(|cwd| {
-                self.thread_manager
-                    .default_environment_selections(cwd, &persisted.workspace_roots)
-            });
         }
         if !has_explicit_model_resume_override
             && persisted_metadata
@@ -4523,18 +4553,21 @@ impl ThreadRequestProcessor {
                 && !has_raw_workspace_roots_override
                 && !has_explicit_permissions
             {
-                persisted_runtime_environment =
-                    persisted_settings
-                        .runtime_workspace_roots
-                        .map(|workspace_roots| PersistedResumeEnvironment {
+                persisted_runtime_environment = persisted_settings
+                    .runtime_workspace_roots
+                    .zip(persisted_settings.runtime_effective_permission_profile)
+                    .map(|(workspace_roots, effective_permission_profile)| {
+                        PersistedResumeEnvironment {
                             permission_profile: persisted_settings.runtime_permission_profile,
+                            effective_permission_profile,
                             cwd: if typesafe_overrides.cwd.is_none() && !has_raw_cwd_override {
                                 persisted_settings.runtime_cwd
                             } else {
                                 None
                             },
                             workspace_roots,
-                        });
+                        }
+                    });
             }
             if typesafe_overrides.approval_policy.is_none() {
                 typesafe_overrides.approval_policy = Some(persisted_settings.approval_policy);
@@ -5340,6 +5373,7 @@ impl ThreadRequestProcessor {
                     approval_policy: snapshot.approval_policy,
                     approvals_reviewer: Some(snapshot.approvals_reviewer),
                     runtime_permission_profile: snapshot.active_permission_profile.clone(),
+                    runtime_effective_permission_profile: Some(snapshot.permission_profile.clone()),
                     active_permission_profile: snapshot.active_permission_profile,
                     runtime_cwd: Some(snapshot.environments.legacy_fallback_cwd),
                     runtime_workspace_roots: Some(snapshot.workspace_roots),

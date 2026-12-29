@@ -153,3 +153,6 @@ async fn cold_resume_profile_change_preserves_explicit_environment_overrides() -
     }
     Ok(())
 }
+
+#[path = "thread_resume_permission_roots_retained_tests.rs"]
+mod retained_raw_roots;

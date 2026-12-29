@@ -15,10 +15,9 @@ use crate::fs_helper::FsHelperPayload;
 use crate::fs_helper::FsHelperResponse;
 use crate::rpc::internal_error;
 
-fn helper_command(script: &str) -> SandboxExecRequest {
-    let cwd = PathUri::from_host_native_path(std::env::current_dir().expect("current directory"))
-        .expect("native current directory");
-    SandboxExecRequest {
+fn helper_command(script: &str) -> std::io::Result<SandboxExecRequest> {
+    let cwd = PathUri::from_host_native_path(std::env::current_dir()?)?;
+    Ok(SandboxExecRequest {
         command: vec!["/bin/sh".to_string(), "-c".to_string(), script.to_string()],
         cwd: cwd.clone(),
         sandbox_policy_cwd: cwd,
@@ -30,14 +29,14 @@ fn helper_command(script: &str) -> SandboxExecRequest {
         windows_sandbox_private_desktop: false,
         permission_profile: PermissionProfile::Disabled,
         arg0: None,
-    }
+    })
 }
 
 #[tokio::test]
-async fn early_helper_refusal_preserves_exit_status_and_stderr() {
+async fn early_helper_refusal_preserves_exit_status_and_stderr() -> std::io::Result<()> {
     let command = helper_command(
         "exec 0<&-; printf '%s\n' 'fixture refused before reading stdin' >&2; exit 7",
-    );
+    )?;
     // Exceed the pipe capacity so an early close cannot be hidden by buffering.
     let error = tokio::time::timeout(
         Duration::from_secs(/*secs*/ 5),
@@ -54,15 +53,16 @@ async fn early_helper_refusal_preserves_exit_status_and_stderr() {
             "fs sandbox helper failed with status {status}: fixture refused before reading stdin"
         ))
     );
+    Ok(())
 }
 
 #[tokio::test]
-async fn successful_helper_exit_cannot_hide_failed_request_delivery() {
+async fn successful_helper_exit_cannot_hide_failed_request_delivery() -> std::io::Result<()> {
     let response = serde_json::to_string(&FsHelperResponse::Ok(FsHelperPayload::Open(
         FsHelperOpenResponse {},
     )))
     .expect("serialize fixture response");
-    let command = helper_command(&format!("exec 0<&-; printf '%s' '{response}'; exit 0"));
+    let command = helper_command(&format!("exec 0<&-; printf '%s' '{response}'; exit 0"))?;
 
     tokio::time::timeout(
         Duration::from_secs(/*secs*/ 5),
@@ -71,4 +71,5 @@ async fn successful_helper_exit_cannot_hide_failed_request_delivery() {
     .await
     .expect("closed-stdin helper must settle")
     .expect_err("a valid response must not hide failed request delivery");
+    Ok(())
 }
