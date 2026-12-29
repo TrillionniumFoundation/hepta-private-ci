@@ -3,6 +3,9 @@
 use std::collections::BTreeMap;
 use std::collections::BTreeSet;
 use std::fs::OpenOptions;
+use std::io::Read;
+use std::io::Seek;
+use std::io::SeekFrom;
 use std::os::unix::fs::PermissionsExt;
 use std::path::Path;
 use std::path::PathBuf;
@@ -101,6 +104,7 @@ async fn five_real_agents_survive_daemon_restart_and_isolate_one_agent_release_c
     registry.allow_release(&agents[0].agent_id, &release_v2)?;
 
     let log_path = root.join("supervisord-child.log");
+    let _daemon_log = DaemonLogCapture(log_path.clone());
     let mut process_guard = AgentProcessGuard::default();
     let mut daemon = DaemonChild::spawn(&fleet_root, &log_path)?;
     let client = wait_for_daemon(&registry, &mut daemon, &log_path).await?;
@@ -694,6 +698,30 @@ fn require_pid(status: &SupervisordAgentStatus) -> Result<u64> {
     status
         .process_id
         .context("active agent has no process identity")
+}
+
+struct DaemonLogCapture(PathBuf);
+
+impl Drop for DaemonLogCapture {
+    fn drop(&mut self) {
+        let Ok(mut log) = std::fs::File::open(&self.0) else {
+            return;
+        };
+        let Ok(metadata) = log.metadata() else {
+            return;
+        };
+        let start = metadata.len().saturating_sub(65_536);
+        if log.seek(SeekFrom::Start(start)).is_err() {
+            return;
+        }
+        let mut bytes = Vec::new();
+        if log.take(65_536).read_to_end(&mut bytes).is_ok() {
+            eprintln!(
+                "supervisord diagnostic child log tail:\n{}",
+                String::from_utf8_lossy(&bytes)
+            );
+        }
+    }
 }
 
 struct DaemonChild(Child);

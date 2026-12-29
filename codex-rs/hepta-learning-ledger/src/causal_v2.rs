@@ -269,8 +269,6 @@ pub struct CreditAllocationReceiptV1 {
     pub authority: AuthorityPosture,
 }
 
-#[path = "credit_canonical.rs"]
-pub(crate) mod credit_canonical;
 
 pub fn finalize_credit_batch(
     batch: CreditAllocationBatchV1,
