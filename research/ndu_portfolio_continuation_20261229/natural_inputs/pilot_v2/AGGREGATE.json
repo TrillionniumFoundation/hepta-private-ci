@@ -1,0 +1,673 @@
+{
+  "schema": "hepta.natural-text-decoder-qualification.v1",
+  "source": {
+    "schema": "hepta.natural-text-chapters.v1",
+    "source_url": "https://www.gutenberg.org/cache/epub/11/pg11.txt",
+    "catalog_url": "https://www.gutenberg.org/ebooks/11",
+    "title": "Alice's Adventures in Wonderland",
+    "author": "Lewis Carroll",
+    "work_publication_year": 1865,
+    "catalog_copyright_statement": "Public domain in the USA",
+    "catalog_last_update": "2025-06-26",
+    "original_bytes": 174311,
+    "original_sha256": "01b38ea4c710a84bc18d0bd41271a5a1a92b94e97b2812f4dece97d4a694725e",
+    "tokenizer": "identity UTF-8 byte IDs 0..255",
+    "normalization": "none",
+    "chapters": [
+      {
+        "chapter": 1,
+        "offset": 1532,
+        "end": 13533,
+        "bytes": 12001,
+        "sha256": "1e507cd2154adbde78465fb8d8ed7ef6d5b112e8a7570a0915acbc592bd6e10a"
+      },
+      {
+        "chapter": 2,
+        "offset": 13533,
+        "end": 25079,
+        "bytes": 11546,
+        "sha256": "0cecc09899439033f3fd9c51deaa3eb364fb407054835d91964e9d3e7e7fd47f"
+      },
+      {
+        "chapter": 3,
+        "offset": 25079,
+        "end": 34955,
+        "bytes": 9876,
+        "sha256": "74d8964c58f2b34a053293c075b125358c4887b8a89ef229fad61fcfda1518c1"
+      },
+      {
+        "chapter": 4,
+        "offset": 34955,
+        "end": 49598,
+        "bytes": 14643,
+        "sha256": "eaed746ad1f009b06ba3dadb1551124c6a2a2ac90073ac27460ee9014b2b9924"
+      },
+      {
+        "chapter": 5,
+        "offset": 49598,
+        "end": 62483,
+        "bytes": 12885,
+        "sha256": "d965c8397f1f589f8080e3381676022c918b617e576c237f0617324a401b07e3"
+      },
+      {
+        "chapter": 6,
+        "offset": 62483,
+        "end": 77237,
+        "bytes": 14754,
+        "sha256": "3860c05a41bd726a7d1f36103b6c564c566cbf3855906c1c94c2cd36fe311445"
+      },
+      {
+        "chapter": 7,
+        "offset": 77237,
+        "end": 91102,
+        "bytes": 13865,
+        "sha256": "fbb5d4c1ef21ae801878ab9addd906d424db5f3600828be63f9816cec6e62e23"
+      },
+      {
+        "chapter": 8,
+        "offset": 91102,
+        "end": 105601,
+        "bytes": 14499,
+        "sha256": "c45626cea5e131ee383321b9b748bf630838c0c4f0d3449bcfff857ca85aedc2"
+      },
+      {
+        "chapter": 9,
+        "offset": 105601,
+        "end": 119329,
+        "bytes": 13728,
+        "sha256": "2d06ca2b41532bd0626323b4df8c43842efbc6f4d71eb7a41e42e6ea34c076f6"
+      },
+      {
+        "chapter": 10,
+        "offset": 119329,
+        "end": 131752,
+        "bytes": 12423,
+        "sha256": "af8b60ca3722febc53db1ba85734f77f58ce716bb1f3304eddf29a0db6349608"
+      },
+      {
+        "chapter": 11,
+        "offset": 131752,
+        "end": 142922,
+        "bytes": 11170,
+        "sha256": "d405422b765aa59c97cf6a421660c1d2759a4d267aaaa336468fe0d8511d5feb"
+      },
+      {
+        "chapter": 12,
+        "offset": 142922,
+        "end": 155392,
+        "bytes": 12470,
+        "sha256": "5a4454898db44ea1b8c6d2dfdc53ea8d08526f558d6433e0546edc3c40e0a38a"
+      }
+    ],
+    "splits": {
+      "train": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "validation": [
+        9,
+        10
+      ],
+      "test": [
+        11,
+        12
+      ]
+    },
+    "split_unit": "whole ordered chapter; within-book generalization only",
+    "header_footer_and_contents_excluded": true,
+    "unique_nonoverlapping_chapter_ranges": true,
+    "repeated_phrases_within_book_not_deduplicated": true,
+    "original_E64_recovered": false,
+    "natural_modalities": [
+      "text"
+    ]
+  },
+  "config": {
+    "source_sha256": "01b38ea4c710a84bc18d0bd41271a5a1a92b94e97b2812f4dece97d4a694725e",
+    "steps": 100,
+    "eval_every": 50,
+    "seeds": "2911",
+    "arms": "hcsn_mean,hcsn_entropic,gru_mean",
+    "width": 32,
+    "layers": 2,
+    "batch": 8,
+    "length": 64,
+    "beta": 2.0,
+    "lr": 0.003,
+    "threads": 2,
+    "generate_bytes": 64
+  },
+  "frozen_hcsn_source_sha256": {
+    "config.py": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e",
+    "model.py": "3e9df1af745713b8f974836a91a2ef3c7a95ead66229235cc796e9143de1b8e3"
+  },
+  "environment": {
+    "torch": "2.14.1+cpu",
+    "numpy": "2.4.6",
+    "python": "3.13.18",
+    "device": "cpu"
+  },
+  "baseline_bigram": {
+    "validation": {
+      "nll_nats_per_byte": 2.3289291534479037,
+      "bits_per_byte": 3.3599345402610226,
+      "target_bytes": 26149,
+      "train_smoothing": 0.1
+    },
+    "test": {
+      "nll_nats_per_byte": 2.2894023730715856,
+      "bits_per_byte": 3.302909450229801,
+      "target_bytes": 23638,
+      "train_smoothing": 0.1
+    }
+  },
+  "runs": [
+    {
+      "arm": "hcsn_mean",
+      "seed": 2911,
+      "parameters": 25088,
+      "selected_step": 100,
+      "validation_selection": "minimum mean NLL; test never selects",
+      "checkpoint_sha256": "c0f2b1bf1a2df3a34e92b395d9aabd6517904c7351b61899fff92e1f7e88fd3b",
+      "checkpoint_bytes": 106905,
+      "first_update_gradient": {
+        "squared_l2_by_group": {
+          "input_embedding": 0.003912894055247307,
+          "recurrent_body": 0.07304624076573418,
+          "output_decoder": 0.33304234221577644
+        },
+        "missing_or_nonfinite": [],
+        "all_three_groups_receive_gradient": true
+      },
+      "selected_parameter_change": {
+        "squared_l2_by_group": {
+          "input_embedding": 32.39041519165039,
+          "recurrent_body": 77.05374287068844,
+          "output_decoder": 78.58772444725037
+        },
+        "all_three_groups_changed": true
+      },
+      "test": {
+        "nll_nats_per_byte": 2.4387575062875144,
+        "bits_per_byte": 3.518383360251732,
+        "target_bytes": 23638,
+        "chunks": 370,
+        "chunk_entropic_risk_nats": 2.4735327319502765,
+        "chunk_mean_nll_nats": 2.4380305299887786,
+        "chunk_p90_nll_nats": 2.6522510290145873,
+        "risk_beta": 2.0,
+        "state_reset": "each nonoverlapping chunk",
+        "tail_chunks_in_risk_have_equal_weight": true
+      },
+      "validation_history": [
+        {
+          "step": 0,
+          "validation": {
+            "nll_nats_per_byte": 5.7162065502699075,
+            "bits_per_byte": 8.246742842771406,
+            "target_bytes": 26149,
+            "chunks": 410,
+            "chunk_entropic_risk_nats": 5.722491946831641,
+            "chunk_mean_nll_nats": 5.716875355418136,
+            "chunk_p90_nll_nats": 5.811576509475708,
+            "risk_beta": 2.0,
+            "state_reset": "each nonoverlapping chunk",
+            "tail_chunks_in_risk_have_equal_weight": true
+          }
+        },
+        {
+          "step": 50,
+          "train_objective_nats": 2.693234443664551,
+          "pre_clip_gradient_norm": 0.6513966917991638,
+          "validation": {
+            "nll_nats_per_byte": 2.772638435222263,
+            "bits_per_byte": 4.0000717206732945,
+            "target_bytes": 26149,
+            "chunks": 410,
+            "chunk_entropic_risk_nats": 2.81334011408378,
+            "chunk_mean_nll_nats": 2.769405639753109,
+            "chunk_p90_nll_nats": 2.9816655397415164,
+            "risk_beta": 2.0,
+            "state_reset": "each nonoverlapping chunk",
+            "tail_chunks_in_risk_have_equal_weight": true
+          }
+        },
+        {
+          "step": 100,
+          "train_objective_nats": 2.5402941703796387,
+          "pre_clip_gradient_norm": 0.5549423098564148,
+          "validation": {
+            "nll_nats_per_byte": 2.4551224887081577,
+            "bits_per_byte": 3.5419930392342294,
+            "target_bytes": 26149,
+            "chunks": 410,
+            "chunk_entropic_risk_nats": 2.5099134511188144,
+            "chunk_mean_nll_nats": 2.451090384401926,
+            "chunk_p90_nll_nats": 2.6736592531204226,
+            "risk_beta": 2.0,
+            "state_reset": "each nonoverlapping chunk",
+            "tail_chunks_in_risk_have_equal_weight": true
+          }
+        }
+      ],
+      "generations": [
+        {
+          "prompt": "Alice walked into the garden",
+          "prompt_sha256": "bdbf5c6cb8e281b2b33ff0a19b920cb40849189854c4e2ae2fa66188d75f2a78",
+          "prompt_bytes": 28,
+          "initial_state": {
+            "sha256": "be0a7f9e7f4d3af2da932c6715f018efebdab4130872db1df9e79e2b7a9b7cfb",
+            "tensor_shapes": [
+              [
+                1,
+                32
+              ],
+              [
+                1,
+                32
+              ],
+              [
+                1,
+                32
+              ],
+              [
+                1,
+                32
+              ]
+            ]
+          },
+          "generated_bytes": 64,
+          "generated_sha256": "2d3a830b44ccb9d79b28862807cf720abcc38bba22ce39e37790251abeee688e",
+          "utf8_replacement_characters": 2,
+          "unique_output_bytes": 22,
+          "sample_seed": 3811,
+          "temperature": 0.8,
+          "encode_seconds": 0.004483720999928664,
+          "generation_seconds": 0.15212949399995068,
+          "output_bytes_per_second": 420.694227774272,
+          "full_vs_chunked_prompt_max_abs_logit_error": 2.86102294921875e-06,
+          "recurrent_state_reused_for_every_generated_byte": true,
+          "no_template_or_echo_decoder": true
+        },
+        {
+          "prompt": "The little rabbit said",
+          "prompt_sha256": "cbe05e3044ac5a829b2d015553be6606c80b883cc6feb17cd5fc7d71f6051861",
+          "prompt_bytes": 22,
+          "initial_state": {
+            "sha256": "b7b5c5e5055f26cf1d2f899a4d47db3b9c8b00d9134551e73e7654258532744e",
+            "tensor_shapes": [
+              [
+                1,
+                32
+              ],
+              [
+                1,
+                32
+              ],
+              [
+                1,
+                32
+              ],
+              [
+                1,
+                32
+              ]
+            ]
+          },
+          "generated_bytes": 64,
+          "generated_sha256": "c6f0a6e674557c9d650bd713c407ae170ec618ab80cd618ba8673f95c07c3239",
+          "utf8_replacement_characters": 0,
+          "unique_output_bytes": 19,
+          "sample_seed": 3812,
+          "temperature": 0.8,
+          "encode_seconds": 0.005346936999899299,
+          "generation_seconds": 0.16144407199999478,
+          "output_bytes_per_second": 396.42211204882193,
+          "full_vs_chunked_prompt_max_abs_logit_error": 1.9073486328125e-06,
+          "recurrent_state_reused_for_every_generated_byte": true,
+          "no_template_or_echo_decoder": true
+        }
+      ],
+      "generation_artifact_sha256": "ee25d9ad395c1951c0842f54c67c42d124c2472ef23dcd223f13fd168858c90f",
+      "elapsed_seconds": 8.508636905999992,
+      "train_token_updates": 51200,
+      "selected_checkpoint_has_trained_all_three_groups": true
+    },
+    {
+      "arm": "hcsn_entropic",
+      "seed": 2911,
+      "parameters": 25088,
+      "selected_step": 100,
+      "validation_selection": "minimum mean NLL; test never selects",
+      "checkpoint_sha256": "5c2ada6044de6cb115789fcb5d76ec0e7600c2aaf5c7d192138583e6ec8f4420",
+      "checkpoint_bytes": 107005,
+      "first_update_gradient": {
+        "squared_l2_by_group": {
+          "input_embedding": 0.003921660128980875,
+          "recurrent_body": 0.07347266070587466,
+          "output_decoder": 0.33331210166215897
+        },
+        "missing_or_nonfinite": [],
+        "all_three_groups_receive_gradient": true
+      },
+      "selected_parameter_change": {
+        "squared_l2_by_group": {
+          "input_embedding": 30.408790588378906,
+          "recurrent_body": 70.72753286361694,
+          "output_decoder": 79.08788776397705
+        },
+        "all_three_groups_changed": true
+      },
+      "test": {
+        "nll_nats_per_byte": 2.4770171687288105,
+        "bits_per_byte": 3.573580385521876,
+        "target_bytes": 23638,
+        "chunks": 370,
+        "chunk_entropic_risk_nats": 2.507072422135131,
+        "chunk_mean_nll_nats": 2.4762782399718826,
+        "chunk_p90_nll_nats": 2.6793583393096925,
+        "risk_beta": 2.0,
+        "state_reset": "each nonoverlapping chunk",
+        "tail_chunks_in_risk_have_equal_weight": true
+      },
+      "validation_history": [
+        {
+          "step": 0,
+          "validation": {
+            "nll_nats_per_byte": 5.7162065502699075,
+            "bits_per_byte": 8.246742842771406,
+            "target_bytes": 26149,
+            "chunks": 410,
+            "chunk_entropic_risk_nats": 5.722491946831641,
+            "chunk_mean_nll_nats": 5.716875355418136,
+            "chunk_p90_nll_nats": 5.811576509475708,
+            "risk_beta": 2.0,
+            "state_reset": "each nonoverlapping chunk",
+            "tail_chunks_in_risk_have_equal_weight": true
+          }
+        },
+        {
+          "step": 50,
+          "train_objective_nats": 2.736625909805298,
+          "pre_clip_gradient_norm": 0.716343343257904,
+          "validation": {
+            "nll_nats_per_byte": 2.7853278254518052,
+            "bits_per_byte": 4.01837864102936,
+            "target_bytes": 26149,
+            "chunks": 410,
+            "chunk_entropic_risk_nats": 2.822913030525082,
+            "chunk_mean_nll_nats": 2.7819390709807235,
+            "chunk_p90_nll_nats": 2.985713791847229,
+            "risk_beta": 2.0,
+            "state_reset": "each nonoverlapping chunk",
+            "tail_chunks_in_risk_have_equal_weight": true
+          }
+        },
+        {
+          "step": 100,
+          "train_objective_nats": 2.615034818649292,
+          "pre_clip_gradient_norm": 0.6388332843780518,
+          "validation": {
+            "nll_nats_per_byte": 2.496103427502123,
+            "bits_per_byte": 3.6011160364032575,
+            "target_bytes": 26149,
+            "chunks": 410,
+            "chunk_entropic_risk_nats": 2.5408676324038195,
+            "chunk_mean_nll_nats": 2.491895365278895,
+            "chunk_p90_nll_nats": 2.711017417907715,
+            "risk_beta": 2.0,
+            "state_reset": "each nonoverlapping chunk",
+            "tail_chunks_in_risk_have_equal_weight": true
+          }
+        }
+      ],
+      "generations": [
+        {
+          "prompt": "Alice walked into the garden",
+          "prompt_sha256": "bdbf5c6cb8e281b2b33ff0a19b920cb40849189854c4e2ae2fa66188d75f2a78",
+          "prompt_bytes": 28,
+          "initial_state": {
+            "sha256": "199834add760d5321b6a8e16a1c0ddb57ae063f7f3dc680a2efc785ad9f730aa",
+            "tensor_shapes": [
+              [
+                1,
+                32
+              ],
+              [
+                1,
+                32
+              ],
+              [
+                1,
+                32
+              ],
+              [
+                1,
+                32
+              ]
+            ]
+          },
+          "generated_bytes": 64,
+          "generated_sha256": "f9802780c61ea56fab0b503ef40cc6ce60fa64ee22252707d74fbeb309a81884",
+          "utf8_replacement_characters": 1,
+          "unique_output_bytes": 23,
+          "sample_seed": 3811,
+          "temperature": 0.8,
+          "encode_seconds": 0.005289565999987644,
+          "generation_seconds": 0.1640329169999859,
+          "output_bytes_per_second": 390.1655909710214,
+          "full_vs_chunked_prompt_max_abs_logit_error": 1.9073486328125e-06,
+          "recurrent_state_reused_for_every_generated_byte": true,
+          "no_template_or_echo_decoder": true
+        },
+        {
+          "prompt": "The little rabbit said",
+          "prompt_sha256": "cbe05e3044ac5a829b2d015553be6606c80b883cc6feb17cd5fc7d71f6051861",
+          "prompt_bytes": 22,
+          "initial_state": {
+            "sha256": "a241a7c98bfd3259c79b845da2f44a10f9a3e9d894dc1ecc8abb80f245c6dd24",
+            "tensor_shapes": [
+              [
+                1,
+                32
+              ],
+              [
+                1,
+                32
+              ],
+              [
+                1,
+                32
+              ],
+              [
+                1,
+                32
+              ]
+            ]
+          },
+          "generated_bytes": 64,
+          "generated_sha256": "51e587f6ddd293fcdccc3080699e239f6e24b74c0f143a951f7f83f303c5eb2d",
+          "utf8_replacement_characters": 0,
+          "unique_output_bytes": 20,
+          "sample_seed": 3812,
+          "temperature": 0.8,
+          "encode_seconds": 0.010848023999983525,
+          "generation_seconds": 0.16098120699996343,
+          "output_bytes_per_second": 397.5619340462178,
+          "full_vs_chunked_prompt_max_abs_logit_error": 1.430511474609375e-06,
+          "recurrent_state_reused_for_every_generated_byte": true,
+          "no_template_or_echo_decoder": true
+        }
+      ],
+      "generation_artifact_sha256": "ea91953c13380d84dba2fcb2f9da8d3f6f7f4b75d199b2f76e72006ddb4c3f7e",
+      "elapsed_seconds": 9.953237876999992,
+      "train_token_updates": 51200,
+      "selected_checkpoint_has_trained_all_three_groups": true
+    },
+    {
+      "arm": "gru_mean",
+      "seed": 2911,
+      "parameters": 29312,
+      "selected_step": 100,
+      "validation_selection": "minimum mean NLL; test never selects",
+      "checkpoint_sha256": "a15f7c2183605e799b43dff256003e3d3dfa8a2596e26071ee2f4644c8ec88a9",
+      "checkpoint_bytes": 121640,
+      "first_update_gradient": {
+        "squared_l2_by_group": {
+          "input_embedding": 5.043355486122891e-05,
+          "recurrent_body": 0.032223782007349655,
+          "output_decoder": 0.09438396245241165
+        },
+        "missing_or_nonfinite": [],
+        "all_three_groups_receive_gradient": true
+      },
+      "selected_parameter_change": {
+        "squared_l2_by_group": {
+          "input_embedding": 21.371349334716797,
+          "recurrent_body": 96.47415435314178,
+          "output_decoder": 115.41776323318481
+        },
+        "all_three_groups_changed": true
+      },
+      "test": {
+        "nll_nats_per_byte": 3.044942008429286,
+        "bits_per_byte": 4.392922735355412,
+        "target_bytes": 23638,
+        "chunks": 370,
+        "chunk_entropic_risk_nats": 3.074361991000392,
+        "chunk_mean_nll_nats": 3.0451683044433593,
+        "chunk_p90_nll_nats": 3.2428251266479493,
+        "risk_beta": 2.0,
+        "state_reset": "each nonoverlapping chunk",
+        "tail_chunks_in_risk_have_equal_weight": true
+      },
+      "validation_history": [
+        {
+          "step": 0,
+          "validation": {
+            "nll_nats_per_byte": 5.556260245020218,
+            "bits_per_byte": 8.015989101379166,
+            "target_bytes": 26149,
+            "chunks": 410,
+            "chunk_entropic_risk_nats": 5.556764588284749,
+            "chunk_mean_nll_nats": 5.556469303224145,
+            "chunk_p90_nll_nats": 5.577762508392334,
+            "risk_beta": 2.0,
+            "state_reset": "each nonoverlapping chunk",
+            "tail_chunks_in_risk_have_equal_weight": true
+          }
+        },
+        {
+          "step": 50,
+          "train_objective_nats": 3.202314853668213,
+          "pre_clip_gradient_norm": 0.261011004447937,
+          "validation": {
+            "nll_nats_per_byte": 3.338805753426404,
+            "bits_per_byte": 4.8168785029598125,
+            "target_bytes": 26149,
+            "chunks": 410,
+            "chunk_entropic_risk_nats": 3.3858846178154414,
+            "chunk_mean_nll_nats": 3.339534599025075,
+            "chunk_p90_nll_nats": 3.5886914253234865,
+            "risk_beta": 2.0,
+            "state_reset": "each nonoverlapping chunk",
+            "tail_chunks_in_risk_have_equal_weight": true
+          }
+        },
+        {
+          "step": 100,
+          "train_objective_nats": 3.0528810024261475,
+          "pre_clip_gradient_norm": 0.3044481575489044,
+          "validation": {
+            "nll_nats_per_byte": 3.0893219505023253,
+            "bits_per_byte": 4.456949457699125,
+            "target_bytes": 26149,
+            "chunks": 410,
+            "chunk_entropic_risk_nats": 3.1186837681983164,
+            "chunk_mean_nll_nats": 3.0884381288435403,
+            "chunk_p90_nll_nats": 3.276663708686829,
+            "risk_beta": 2.0,
+            "state_reset": "each nonoverlapping chunk",
+            "tail_chunks_in_risk_have_equal_weight": true
+          }
+        }
+      ],
+      "generations": [
+        {
+          "prompt": "Alice walked into the garden",
+          "prompt_sha256": "bdbf5c6cb8e281b2b33ff0a19b920cb40849189854c4e2ae2fa66188d75f2a78",
+          "prompt_bytes": 28,
+          "initial_state": {
+            "sha256": "86b6a2add2f5c013541bac7d2f0bd3626424c7ced781a92f94d4b99be2879ff3",
+            "tensor_shapes": [
+              [
+                2,
+                1,
+                32
+              ]
+            ]
+          },
+          "generated_bytes": 64,
+          "generated_sha256": "9281ffa888d2905c1b264b94636c7b6dee8cdc695e7852c13e2fdb7145379d07",
+          "utf8_replacement_characters": 4,
+          "unique_output_bytes": 24,
+          "sample_seed": 3811,
+          "temperature": 0.8,
+          "encode_seconds": 0.0023720950000551966,
+          "generation_seconds": 0.02206622099993183,
+          "output_bytes_per_second": 2900.3606915836526,
+          "full_vs_chunked_prompt_max_abs_logit_error": 1.430511474609375e-06,
+          "recurrent_state_reused_for_every_generated_byte": true,
+          "no_template_or_echo_decoder": true
+        },
+        {
+          "prompt": "The little rabbit said",
+          "prompt_sha256": "cbe05e3044ac5a829b2d015553be6606c80b883cc6feb17cd5fc7d71f6051861",
+          "prompt_bytes": 22,
+          "initial_state": {
+            "sha256": "f101664ceae22b3ebb9fe56c5a745f938f8054d87ddd85e26650594c01eb3af5",
+            "tensor_shapes": [
+              [
+                2,
+                1,
+                32
+              ]
+            ]
+          },
+          "generated_bytes": 64,
+          "generated_sha256": "1484a3614702b7f26e711a1ec11f9bf5eb82a9ed525db1e1870ade900d33ee7c",
+          "utf8_replacement_characters": 4,
+          "unique_output_bytes": 23,
+          "sample_seed": 3812,
+          "temperature": 0.8,
+          "encode_seconds": 0.001896412000064629,
+          "generation_seconds": 0.022881418999986636,
+          "output_bytes_per_second": 2797.0293275970944,
+          "full_vs_chunked_prompt_max_abs_logit_error": 0.0,
+          "recurrent_state_reused_for_every_generated_byte": true,
+          "no_template_or_echo_decoder": true
+        }
+      ],
+      "generation_artifact_sha256": "5fd55cc5021c442ad4e1d9dd138f7ad1eff8bf45d2a003639951b1d702fc4917",
+      "elapsed_seconds": 6.316812729000048,
+      "train_token_updates": 51200,
+      "selected_checkpoint_has_trained_all_three_groups": true
+    }
+  ],
+  "limitations": [
+    "Within-book byte language model, not a pretrained foundation model.",
+    "Entropic training is a static minibatch risk reduction, not a learned general NDU BSDE solver.",
+    "Only real text is trained/decoded; no image, sound or video decoder is claimed.",
+    "No four-output portfolio controller is connected by this experiment.",
+    "Matched update/token budgets do not imply equal parameter counts or equal wall time.",
+    "No semantic-quality claim follows from lower byte NLL or the existence of a generated artifact.",
+    "Original E64 private feature bank is not restored by this new source version."
+  ],
+  "completed": true
+}

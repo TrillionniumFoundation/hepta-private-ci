@@ -1,5 +1,6 @@
 """Reproducible CPU qualification; independent spectral integrals are the oracle."""
 import argparse
+from fractions import Fraction
 import hashlib
 import json
 import math
@@ -211,30 +212,50 @@ def main():
 
     # Exact-arithmetic K Delta=0 is insufficient: adding a small update to a
     # large base readout rounds each coordinate differently. These independent
-    # two-coordinate constructions passed the old, delta-only gates.
+    # dyadic fixtures have nonzero materialized drift both with separately
+    # rounded products and with an exact two-term sum rounded once.
     rounding_x = np.array([[1.0, 0.0]])
-    rounding_k = np.array([[1.0, -3.0]])
-    analytic_delta = np.array([[0.5], [1.0/6.0]])
-    for scale in (1e12, 1e14, 1e15):
-        rounding_theta = np.array([[3.0*scale], [scale]])
+    retention_k = np.array([[1.0, -7.0]])
+    retention_delta = np.array([[0.5], [0.5/7.0]])
+    linearized_drift = float(np.linalg.norm(retention_k @ retention_delta))
+    def separate_products(vector):
+        first = float(vector[0, 0])
+        second = -7.0 * float(vector[1, 0])
+        return first + second
+    def single_rounding_sum(vector):
+        # Exact products and sum, rounded once to binary64: the FMA path.
+        return float(Fraction.from_float(float(vector[0, 0]))
+                     - 7 * Fraction.from_float(float(vector[1, 0])))
+    for exponent in (43, 46, 49):
+        scale = math.ldexp(1.0, exponent)
+        rounding_theta = np.array([[7.0*scale], [scale]])
         rounding_target = rounding_x @ rounding_theta+0.5
-        independently_rounded = rounding_theta+analytic_delta
+        independently_rounded = rounding_theta+retention_delta
         actual_drift = float(np.linalg.norm(
-            rounding_k @ independently_rounded-rounding_k @ rounding_theta))
+            retention_k @ independently_rounded-retention_k @ rounding_theta))
+        separate_drift = separate_products(independently_rounded)-separate_products(rounding_theta)
+        single_rounding_drift = single_rounding_sum(independently_rounded)-single_rounding_sum(rounding_theta)
         rejection = ""
         try:
             preserved_readout_proposal(
-                rounding_theta, rounding_x, rounding_target, rounding_k,
+                rounding_theta, rounding_x, rounding_target, retention_k,
             )
         except ValueError as error:
             rejection = str(error)
-        check(f"materialized_retention_rounding_scale_{scale:g}",
+        check(f"materialized_retention_dyadic_p{exponent}",
               actual_drift > 1e-10
+              and abs(separate_drift) > 1e-10 and abs(single_rounding_drift) > 1e-10
+              and linearized_drift < 1e-15
               and rejection == "materialized candidate violates affine retention tolerance",
-              scale=scale, independent_materialized_drift=actual_drift,
-              linearized_drift=float(np.linalg.norm(rounding_k @ analytic_delta)),
+              exponent=exponent, scale=scale, independent_materialized_drift=actual_drift,
+              separate_products_drift=separate_drift,
+              exact_sum_rounded_once_drift=single_rounding_drift,
+              linearized_drift=linearized_drift,
               rejection=rejection)
 
+    # Keep the original, independent update-norm control unchanged.
+    rounding_k = np.array([[1.0, -3.0]])
+    analytic_delta = np.array([[0.5], [1.0/6.0]])
     rounding_theta = np.array([[3e14], [1e14]])
     rounding_target = rounding_x @ rounding_theta+0.5
     actual_update_norm = float(np.linalg.norm(rounding_theta+analytic_delta-rounding_theta))
@@ -257,7 +278,7 @@ def main():
 
     files = [Path(__file__), Path(__file__).with_name("memory.py")]
     result = dict(
-        schema="hepta.theta-positive-memory.qualification.v1", qualification_revision=4,
+        schema="hepta.theta-positive-memory.qualification.v1", qualification_revision=5,
         seed=20261229,
         source_theta_commit="787f82f0da061dcf0d4fec34ce8143e9784610d1",
         source_mode_count_blob="17421aa1315e6f5e8e05d8263c1574e5f0bae2c9",

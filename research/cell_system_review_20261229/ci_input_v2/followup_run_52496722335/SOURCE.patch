@@ -1,0 +1,62 @@
+diff --git a/tools/hcsn/qualification_20261229/renewal_inputs_tests.py b/tools/hcsn/qualification_20261229/renewal_inputs_tests.py
+index d6e4b42f39..d76246d095 100644
+--- a/tools/hcsn/qualification_20261229/renewal_inputs_tests.py
++++ b/tools/hcsn/qualification_20261229/renewal_inputs_tests.py
+@@ -126,24 +126,41 @@ class RenewalInputTests(unittest.TestCase):
+                 break
+             if line.strip():
+                 directories.append(line.strip())
++        partial_source = self.fixture.parent / "partial-source"
+         checkout = self.fixture.parent / "sparse"
+         revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+-        subprocess.run(["git", "clone", "--shared", "--no-checkout", "--quiet", str(ROOT), str(checkout)],
+-                       check=True, capture_output=True, text=True, timeout=60)
+-        for selected in (directories, [p for p in directories if p != STOCHASTIC]):
+-            subprocess.run(["git", "sparse-checkout", "set", "--cone", "--stdin"], cwd=checkout,
+-                           input="\n".join(selected) + "\n", check=True, capture_output=True, text=True, timeout=60)
+-            subprocess.run(["git", "checkout", "--detach", "--quiet", revision], cwd=checkout,
+-                           check=True, capture_output=True, text=True, timeout=60)
+-            result = preflight(checkout)
+-            if selected == directories:
+-                self.assertTrue(result["passed"], result)
+-                self.assertEqual(result["observed_sha256"], preflight(ROOT)["observed_sha256"])
+-            else:
+-                self.assertFalse((checkout / STOCHASTIC).exists())
+-                self.assertFalse(result["passed"])
+-                self.assertEqual(result["observed_count"], 37)
+-                self.assertEqual(set(result["errors"]), {p for p in REQUIRED_PATHS if p.startswith(STOCHASTIC + "/")})
++        without_stochastic = [p for p in directories if p != STOCHASTIC]
++        for source, destination, layouts in (
++            (ROOT, partial_source, (directories,)),
++            (partial_source, checkout, (directories, without_stochastic)),
++        ):
++            # CI is a shallow partial clone: an unfiltered clone tries to pack
++            # blobs its upload-pack cannot lazily fetch. Keep the local transfer
++            # filtered, then request only the already-materialized sparse paths.
++            clone = subprocess.run(
++                ["git", "clone", "--no-checkout", "--quiet", "--depth=1", "--filter=blob:none",
++                 "--upload-pack=git -c uploadpack.allowFilter=true upload-pack",
++                 source.as_uri(), str(destination)],
++                capture_output=True, text=True, timeout=60)
++            self.assertEqual(clone.returncode, 0, clone.stderr)
++            self.assertEqual(subprocess.check_output(
++                ["git", "rev-parse", "--is-shallow-repository"], cwd=destination, text=True).strip(), "true")
++            self.assertEqual(subprocess.check_output(
++                ["git", "config", "remote.origin.promisor"], cwd=destination, text=True).strip(), "true")
++            for selected in layouts:
++                subprocess.run(["git", "sparse-checkout", "set", "--cone", "--stdin"], cwd=destination,
++                               input="\n".join(selected) + "\n", check=True, capture_output=True, text=True, timeout=60)
++                subprocess.run(["git", "checkout", "--detach", "--quiet", revision], cwd=destination,
++                               check=True, capture_output=True, text=True, timeout=60)
++                result = preflight(destination)
++                if selected == directories:
++                    self.assertTrue(result["passed"], result)
++                    self.assertEqual(result["observed_sha256"], preflight(ROOT)["observed_sha256"])
++                else:
++                    self.assertFalse((destination / STOCHASTIC).exists())
++                    self.assertFalse(result["passed"])
++                    self.assertEqual(result["observed_count"], 37)
++                    self.assertEqual(set(result["errors"]), {p for p in REQUIRED_PATHS if p.startswith(STOCHASTIC + "/")})
+ 
+ 
+ if __name__ == "__main__":

@@ -1,0 +1,78 @@
+{
+  "schema": "hepta.natural-memory-transport.v1",
+  "all_passed": true,
+  "exit_code": 0,
+  "timed_out": false,
+  "scientific_phase_seconds": 103.15754492799994,
+  "elapsed_seconds": 103.17124876199995,
+  "protocol_sha256": "070567ab3f1739a04f658d4eba1ab80cb564b727749f1296cfd5d0a7539dae85",
+  "source_identities": {
+    "science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/corpus.py": {
+      "bytes": 4924,
+      "sha256": "62eddb7af667ad14783b1a55980739dfb5e336128d7ecf241d21435043fa2285",
+      "role": "scientific_source"
+    },
+    "science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/text_models.py": {
+      "bytes": 2994,
+      "sha256": "a2f3f7593ef6db19eb5e5da38350c163e1d6111eb28fdd8ff3ddebe044b5d699",
+      "role": "scientific_source"
+    },
+    "science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/decode.py": {
+      "bytes": 2815,
+      "sha256": "3bbd4ad0d1f1bfebf12332c39c9423319754577b6d81074634cd8dd8dc0f4dec",
+      "role": "scientific_source"
+    },
+    "science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/train_text.py": {
+      "bytes": 10708,
+      "sha256": "c40cee950e96934f8047af32e301127612c3c7739dd0940e0a48e7a458257d42",
+      "role": "scientific_source"
+    },
+    "science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/memory_profiles.py": {
+      "bytes": 3822,
+      "sha256": "2a9fd587426427bd8eff24afcd2ad13f975570080e9161b1e9f60174d391b969",
+      "role": "scientific_source"
+    },
+    "science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/probe_memory.py": {
+      "bytes": 5555,
+      "sha256": "112b252b797ad58e26eab8ededecbf76b8ba39b6dd4777404fd8598015e4b44f",
+      "role": "scientific_source"
+    },
+    "science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/train_memory.py": {
+      "bytes": 6362,
+      "sha256": "7708660d6b358a51d9fb104f1ffb62e105678f02fd70dae838e16040aded7d99",
+      "role": "scientific_source"
+    },
+    "science_repo/tools/hcsn/direct_stem_20261227/upstream/model.py": {
+      "bytes": 13012,
+      "sha256": "3e9df1af745713b8f974836a91a2ef3c7a95ead66229235cc796e9143de1b8e3",
+      "role": "scientific_source"
+    },
+    "science_repo/tools/hcsn/direct_stem_20261227/upstream/config.py": {
+      "bytes": 4854,
+      "sha256": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e",
+      "role": "scientific_source"
+    },
+    "private_input/pg11.txt": {
+      "bytes": 174311,
+      "sha256": "01b38ea4c710a84bc18d0bd41271a5a1a92b94e97b2812f4dece97d4a694725e",
+      "role": "private_original_text"
+    }
+  },
+  "bundle_sha256": "b15d9c42f2667605c462ffe9a543410b3621067612210889a62b2e09ed61d46b",
+  "python": "3.13.18",
+  "configuration": {
+    "steps": 400,
+    "eval-every": 100,
+    "seeds": "2931",
+    "width": 32,
+    "layers": 2,
+    "batch": 8,
+    "length": 64,
+    "beta": 2,
+    "lr": 0.003,
+    "generate-bytes": 64,
+    "probe-timeout": 30
+  },
+  "selected_trained_checkpoint_in_every_arm": true,
+  "scope": "Fixed three-profile real-text comparison with independent configuration-bound causal memory probes; adverse lags and results retained; no four-modality or free-generation-quality claim"
+}

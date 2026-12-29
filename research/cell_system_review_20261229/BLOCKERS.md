@@ -9,13 +9,13 @@
 | ENG-03 | `hepta-intuition/fuzz` 缺少显式 Cargo owner | 补入已规范声明的 `intuition.policy`；不增加新 module | registry 识别该包，父 owner、独占根和实际 fuzz targets 一致 |
 | INT-01 | 主线缺少 typed/mixed Cell 核心整合 | 核心集成已闭合：25文件接通 sealed kernel、role、Temporal/mixed owner/journal；本轮348通过／0跳过，三个直接消费者全部目标编译通过 | 保留来源、冻结身份和 fix/fmt 差异；真实消费者安装归 INT-02，学习／历史查询覆盖归 LEARN-01，不扩张此项闭合范围 |
 | INT-02 | 普通宿主缺完整 provider／独立观测／学习 adapter 接线 | 已定位 objective 原材料、admission 到 native driver、独立 Observer 三处实际交接；见 INTEGRATION_PATH.md。原子 bootstrap 不补齐这些材料 | 普通请求完成 Decision→实际执行→独立 Outcome→Credit→候选→独立评价→采用／保持→下一次消费→跨进程冷恢复 |
-| LEARN-01 | 泛型执行不等于所有 Cell 的学习与后继采用已经泛型化 | 原 `propose_cell_update` 仍默认 Sparse；MEM/PRED 有各自专门研究入口 | 每种被接纳的 kernel 都有明确参数／状态迁移和 next-snapshot 合同；合法重复、撤销、漂移和重开可验 |
+| LEARN-01 | 泛型执行不等于所有 Cell 的学习与后继采用已经泛型化 | typed 历史读取子缺口已修复，363项回归及三个消费者编译通过；原 `propose_cell_update` 仍默认 Sparse，MEM/PRED 有各自专门研究入口 | 每种被接纳的 kernel 都有明确参数／状态迁移和 next-snapshot 合同；合法重复、撤销、漂移和重开可验 |
 | SCI-01 | 干细胞表征和七族语义能力 | 共享基座、HCSN 与七个数值头已有实现；coordinate probes 不等于通用语义能力 | 独立自然模态任务，统一信息与资源预算，强线性／树／序列模型及成熟 Agent 对照，保留失败与最差子组 |
-| SCI-02 | 深层局部信用与全局 NDU 的一致性 | 有资格受限的 eligibility／向量反馈、有限 law 和伴随结果 | 真实日志满足可见信息、支持域、延迟和梯度条件；说明估计偏差，正确路由优于打乱／标量／无学习对照 |
-| SCI-03 | 改进器本身的可识别收益 | REG125 外层继承／重置决策相同；四格协议和消费者已在 RSI 分支 | 改进器改变决策面；同父代、同数据、同预算下，在独立未来 episode 上改善后代净效用，能跨代复现 |
-| NUM-01 | 长时间常数／短步长下 TemporalTrace V1 量化停滞 | 本轮推导出合法恒定驱动仍永远为0的反例，已独立核对；V1冻结语义保留，另行实现版本化高精度状态 | 新版本给出完整整数域、统一误差界、原反例回归和真实 owner 冷恢复；旧身份／重放不被静默改写，不把有界性误称严格收缩 |
+| SCI-02 | 深层局部信用与全局 NDU 的一致性 | 有资格受限的 eligibility／向量反馈、有限 law 和伴随结果；新增一维周期有限控制的非线性 U/Z、单调 Bellman 证明及固定源 ROG 资格，已只读复核 | 真实日志满足可见信息、支持域、延迟和梯度条件；说明估计偏差，正确路由优于打乱／标量／无学习对照；有限数值 oracle 还须接到真实状态与 owner |
+| SCI-03 | 改进器本身的可识别收益 | REG125 特定外层不变；后续 GROW 开发程序确实改变拟合与动作，但预冻结 H 路线仍未改变程序，独立继承与强基线门未过；RESERVE 为揭示后开发 | 同父代、同信息、同完整预算下，在独立未来 episode 上改善后代净效用，并跨代复现；不能从单一旧反例推出全分支不变 |
+| NUM-01 | 长时间常数／短步长下 TemporalTrace V1 量化停滞 | **版本化工程修复已闭合**：V2 Q61完整状态、合法整数域和不溢出公式、统一误差证明、361项 Rust 回归及 Colab 独立数值实验；typed/role/mixed 真实重开通过 | 关闭范围是V2数值与持久化合同。V1语义保留；V2需显式采用，仍有微小量化死区和多个固定点，不等于严格收缩、闭环误差或RSI证明 |
 | PERF-01 | 原 16 路／4 秒端到端目标 | 保存的 REG96 候选均值约 9.318 秒、八批全部超门；REG130 只是新预注册 | 执行同二进制配对方案，计入空库构造、排队、持久提交、冷读和资源；原门限不变 |
-| HIA-01 | 完整 HIA 学习图及部署资格 | 数值核已有分阶段证据；live manifest 仍是 hosted-Python owner、有界 profile | 完整输入／状态／损失／更新／采用路径的同构比较、实际执行和恢复；单核或 discovery 不能代替 |
+| HIA-01 | 完整 HIA 学习图及部署资格 | 本轮完整 V2 limb Core 已 admission、direct emit、encoding check；独立 lowering_refinement 因 borrowed entry 不受支持而未过，正常 evaluate 返回 E_HIA_CLAIM_REQUIRED；512向量准备、0 native case执行 | 补齐确切 buffer／循环／机器语义的独立验证支持，再走原 claim/evaluate；完整输入／状态／损失／更新／采用路径及恢复仍需各自证据 |
 | GOV-01 | `hepta-compiled-use` 没有规范 module owner | 全部40个 module root 无覆盖；未找到产品 caller。严格 registry 仍失败 | 形成有依据的正式归属和产品边界，再更新 Cargo binding／相关派生投影；不能猜一个 owner 来刷绿 |
 | GOV-02 | 纯路径规则将原始机器回执误分类为历史开发状态文稿 | 已确认实际 job、消费者、290项冻结清单及下游 pin；诊断已完成，现行 gate 仍失败 | 修复通用分类语义或显式迁移解析，保留原始字节和执行身份；成功／失败回执同类处理，真正历史计划仍拒绝，不放行 research 全树 |
 | CLOUD-01 | Kaggle 的当前 CPU 查询失败 | 三账户 `HTTP_ERROR`；已定位 router 丢失 provider 的 `http_status`。`authenticated:false` 是探测错误后的默认值，不能证明凭据失效 | 修复安全诊断字段透传，取得实际 HTTP 错误，再恢复原生 API 查询；本轮没有猜测上游原因或反复试登录 |

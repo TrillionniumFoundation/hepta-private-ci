@@ -57,6 +57,7 @@ mod shared_encoder;
 mod sparse;
 mod task_head_native;
 mod temporal_trace;
+mod temporal_trace_v2;
 mod weight_edit;
 mod witness;
 
@@ -289,6 +290,8 @@ pub use task_head_native::TaskHeadError;
 pub use task_head_native::TaskPredictionV1;
 pub use temporal_trace::TemporalTraceCheckpointV1;
 pub use temporal_trace::TemporalTraceConfigV1;
+pub use temporal_trace_v2::TemporalTraceCheckpointV2;
+pub use temporal_trace_v2::TemporalTraceConfigV2;
 pub use weight_edit::AffineEditConstraintV1;
 pub use weight_edit::AffineEditGoalV1;
 pub use weight_edit::CompiledAffineEditV1;

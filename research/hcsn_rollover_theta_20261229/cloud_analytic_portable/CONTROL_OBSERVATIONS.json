@@ -1,0 +1,40 @@
+{
+  "schema": "hepta.hcsn.cloud-control-observations.v1",
+  "first_launch_rpc": {
+    "content": [
+      {
+        "type": "text",
+        "text": "tool call error: tool call failed for `codex_apps/h.process_start`\n\nCaused by:\n    Mcp error: -32603: MCP request timed out"
+      }
+    ],
+    "isError": true
+  },
+  "same_key_reconciliation_rpc": {
+    "content": [
+      {
+        "type": "text",
+        "text": "tool call error: tool call failed for `codex_apps/h.process_start`\n\nCaused by:\n    Mcp error: -32603: MCP request timed out"
+      }
+    ],
+    "isError": true
+  },
+  "identical_idempotency_identity": true,
+  "new_scientific_request_identity_created_for_retry": false,
+  "inventory_continuation": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "durable inventory source time budget exceeded; no partial inventory returned"
+        }
+      ],
+      "structuredContent": {
+        "error_code": "INVALID_ARGUMENT"
+      },
+      "isError": true
+    }
+  },
+  "recovery": "Read only task-owned source and plan/execute receipts. They established the original request had run and reached provider succeeded. Collected that original request; no second scientific job was submitted.",
+  "scope": "The launch RPCs did not return a durable outer job ID. Do not infer an outer process terminal status from the timeouts. Cloud provider terminal outcome and collected artifact are independently recorded."
+}

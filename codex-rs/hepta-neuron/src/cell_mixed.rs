@@ -15,19 +15,23 @@ use crate::NeuronRuntimeConfigV1;
 use crate::SparseCheckpoint;
 use crate::SparseConfig;
 use crate::TemporalTraceCheckpointV1;
+use crate::TemporalTraceCheckpointV2;
 use crate::TemporalTraceConfigV1;
+use crate::TemporalTraceConfigV2;
 use crate::cell_kernel::sealed;
 
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub enum CellMixedKernelV1 {
     Sparse(Box<SparseConfig>),
     Temporal(TemporalTraceConfigV1),
+    TemporalV2(TemporalTraceConfigV2),
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub enum CellMixedCheckpointV1 {
     Sparse(Box<SparseCheckpoint>),
     Temporal(Box<TemporalTraceCheckpointV1>),
+    TemporalV2(Box<TemporalTraceCheckpointV2>),
 }
 
 impl From<SparseConfig> for CellMixedKernelV1 {
@@ -39,6 +43,12 @@ impl From<SparseConfig> for CellMixedKernelV1 {
 impl From<TemporalTraceConfigV1> for CellMixedKernelV1 {
     fn from(config: TemporalTraceConfigV1) -> Self {
         Self::Temporal(config)
+    }
+}
+
+impl From<TemporalTraceConfigV2> for CellMixedKernelV1 {
+    fn from(config: TemporalTraceConfigV2) -> Self {
+        Self::TemporalV2(config)
     }
 }
 
@@ -67,14 +77,25 @@ impl CellMixedCheckpointV1 {
     fn sparse(&self) -> Result<&SparseCheckpoint, CellExecutionError> {
         match self {
             Self::Sparse(checkpoint) => Ok(checkpoint),
-            Self::Temporal(_) => Err(CellExecutionError::StateTransitionRejected),
+            Self::Temporal(_) | Self::TemporalV2(_) => {
+                Err(CellExecutionError::StateTransitionRejected)
+            }
         }
     }
 
     fn temporal(&self) -> Result<&TemporalTraceCheckpointV1, CellExecutionError> {
         match self {
             Self::Temporal(checkpoint) => Ok(checkpoint),
-            Self::Sparse(_) => Err(CellExecutionError::StateTransitionRejected),
+            Self::Sparse(_) | Self::TemporalV2(_) => {
+                Err(CellExecutionError::StateTransitionRejected)
+            }
+        }
+    }
+
+    fn temporal_v2(&self) -> Result<&TemporalTraceCheckpointV2, CellExecutionError> {
+        match self {
+            Self::TemporalV2(checkpoint) => Ok(checkpoint),
+            Self::Sparse(_) | Self::Temporal(_) => Err(CellExecutionError::StateTransitionRejected),
         }
     }
 }
@@ -85,7 +106,7 @@ impl CellCheckpointV1 for CellMixedCheckpointV1 {
     fn into_sparse_checkpoint(self) -> Result<SparseCheckpoint, CellExecutionError> {
         match self {
             Self::Sparse(state) => Ok(*state),
-            Self::Temporal(_) => Err(CellExecutionError::IncompatibleBundle),
+            Self::Temporal(_) | Self::TemporalV2(_) => Err(CellExecutionError::IncompatibleBundle),
         }
     }
 
@@ -93,6 +114,7 @@ impl CellCheckpointV1 for CellMixedCheckpointV1 {
         match self {
             Self::Sparse(value) => value.digest(),
             Self::Temporal(value) => value.digest(),
+            Self::TemporalV2(value) => value.digest(),
         }
     }
 
@@ -100,6 +122,7 @@ impl CellCheckpointV1 for CellMixedCheckpointV1 {
         match self {
             Self::Sparse(value) => value.sequence(),
             Self::Temporal(value) => value.sequence(),
+            Self::TemporalV2(value) => value.sequence(),
         }
     }
 
@@ -109,6 +132,7 @@ impl CellCheckpointV1 for CellMixedCheckpointV1 {
         match self {
             Self::Sparse(value) => value.bounded_encoded_bytes(),
             Self::Temporal(value) => value.bounded_encoded_bytes(),
+            Self::TemporalV2(value) => value.bounded_encoded_bytes(),
         }
     }
 }
@@ -126,6 +150,7 @@ impl CellKernelV1 for CellMixedKernelV1 {
         match self {
             Self::Sparse(config) => config.validate_runtime(runtime),
             Self::Temporal(config) => config.validate_runtime(runtime),
+            Self::TemporalV2(config) => config.validate_runtime(runtime),
         }
     }
 
@@ -142,6 +167,12 @@ impl CellKernelV1 for CellMixedKernelV1 {
             Self::Temporal(config) => config.validate_frontier(
                 frontier,
                 previous.map(CellMixedCheckpointV1::temporal).transpose()?,
+            ),
+            Self::TemporalV2(config) => config.validate_frontier(
+                frontier,
+                previous
+                    .map(CellMixedCheckpointV1::temporal_v2)
+                    .transpose()?,
             ),
         }
     }
@@ -161,6 +192,13 @@ impl CellKernelV1 for CellMixedKernelV1 {
                 let old = previous.map(CellMixedCheckpointV1::temporal).transpose()?;
                 let (next, signal) = config.step(input, old)?;
                 Ok((CellMixedCheckpointV1::Temporal(Box::new(next)), signal))
+            }
+            Self::TemporalV2(config) => {
+                let old = previous
+                    .map(CellMixedCheckpointV1::temporal_v2)
+                    .transpose()?;
+                let (next, signal) = config.step(input, old)?;
+                Ok((CellMixedCheckpointV1::TemporalV2(Box::new(next)), signal))
             }
         }
     }

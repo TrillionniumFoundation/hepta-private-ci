@@ -1,0 +1,129 @@
+{
+  "schema": "hepta.hcsn.cloud-resource-observation.v1",
+  "command": [
+    "hepta-compute",
+    "evaluate",
+    "--accelerator",
+    "cpu",
+    "--timeout",
+    "120",
+    "--json"
+  ],
+  "result": {
+    "ok": true,
+    "result": {
+      "automatic_account_rotation": false,
+      "candidates": [
+        {
+          "account": "qiqian",
+          "authenticated": false,
+          "blockers": [
+            "HTTP_ERROR"
+          ],
+          "completed_at": "2026-12-29T08:18:11.852054+00:00",
+          "observed_at": "2026-12-29T08:18:07.608808+00:00",
+          "provider": "kaggle",
+          "ready": false,
+          "resource": {
+            "accelerator": "cpu"
+          }
+        },
+        {
+          "account": "sunfo",
+          "authenticated": false,
+          "blockers": [
+            "HTTP_ERROR"
+          ],
+          "completed_at": "2026-12-29T08:18:11.275954+00:00",
+          "observed_at": "2026-12-29T08:18:07.609103+00:00",
+          "provider": "kaggle",
+          "ready": false,
+          "resource": {
+            "accelerator": "cpu"
+          }
+        },
+        {
+          "account": "tomas",
+          "authenticated": false,
+          "blockers": [
+            "HTTP_ERROR"
+          ],
+          "completed_at": "2026-12-29T08:18:09.008407+00:00",
+          "observed_at": "2026-12-29T08:18:07.609280+00:00",
+          "provider": "kaggle",
+          "ready": false,
+          "resource": {
+            "accelerator": "cpu"
+          }
+        },
+        {
+          "account": "qiqian",
+          "active_runtime_count": 0,
+          "allocation_blockers": [],
+          "authenticated": true,
+          "blockers": [],
+          "completed_at": "2026-12-29T08:18:22.978941+00:00",
+          "observed_at": "2026-12-29T08:18:07.609543+00:00",
+          "profile_binding_ready": true,
+          "provider": "colab",
+          "ready": true,
+          "resource": {
+            "accelerator": "cpu",
+            "eligibility_evidence": "public_runtime_specs_eligible_true",
+            "eligible": true
+          }
+        },
+        {
+          "account": "sunfo",
+          "active_runtime_count": 1,
+          "allocation_blockers": [],
+          "authenticated": true,
+          "blockers": [
+            "EXISTING_RUNTIME_REQUIRES_EXPLICIT_BINDING"
+          ],
+          "completed_at": "2026-12-29T08:18:23.203102+00:00",
+          "observed_at": "2026-12-29T08:18:07.609942+00:00",
+          "profile_binding_ready": true,
+          "provider": "colab",
+          "ready": false,
+          "resource": {
+            "accelerator": "cpu",
+            "eligibility_evidence": "public_runtime_specs_eligible_true",
+            "eligible": true
+          }
+        },
+        {
+          "account": "tomas",
+          "active_runtime_count": 0,
+          "allocation_blockers": [],
+          "authenticated": true,
+          "blockers": [],
+          "completed_at": "2026-12-29T08:18:24.627634+00:00",
+          "observed_at": "2026-12-29T08:18:07.610477+00:00",
+          "profile_binding_ready": true,
+          "provider": "colab",
+          "ready": true,
+          "resource": {
+            "accelerator": "cpu",
+            "eligibility_evidence": "public_runtime_specs_eligible_true",
+            "eligible": true
+          }
+        }
+      ],
+      "elapsed_seconds": 17.02,
+      "observed_at": "2026-12-29T08:18:24.628078+00:00",
+      "quota_is_allocation_guarantee": false,
+      "schema": "hepta-compute-evaluation-v1"
+    }
+  },
+  "stdout_bytes": 2373,
+  "stderr": "",
+  "terminal": {
+    "state": "succeeded",
+    "exit_code": 0,
+    "output_complete": true,
+    "output_durable": true,
+    "terminal_publication_confirmed": true
+  },
+  "scope": "Current observation only; ready=true is not an allocation guarantee. Existing sunfo runtime was not adopted or changed."
+}

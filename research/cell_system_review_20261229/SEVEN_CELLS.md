@@ -6,6 +6,18 @@
 
 完整选择与执行记录见 [typed_integration/CANDIDATE.md](typed_integration/CANDIDATE.md)、[typed_integration/TEST_RESULT.json](typed_integration/TEST_RESULT.json)。正文中“没有新增 patch”“没有运行这些 Rust 测试”是首次审计子任务的历史范围；不得据此忽略后续根任务已经完成的集成，也不得把后续348项推广为 robust 分支全部模块通过。
 
+阶段 C 又完成版本化 TemporalTrace V2：361项 neuron 回归通过，Sparse/V1/V2 mixed、role-bound 和真实持久 owner 能保留完整低位状态。V1仍是原数值合同，精确MEM寄存器仍是另一个原语。数值证明、Colab独立实验和执行身份见 [temporal_v2/NUMERICS.md](temporal_v2/NUMERICS.md) 与 [temporal_v2/VALIDATION.md](temporal_v2/VALIDATION.md)。
+
+随后补齐 typed 历史读取：`CellHistoricalCheckpointV1<K>`、`CellWitnessedHistoryV1<K>` 与 `witnessed_history` 保留 kernel 和完整 checkpoint 类型，默认 Sparse 访问兼容。本阶段363项回归通过，三个直接消费者编译通过，见 [typed_history/VALIDATION.md](typed_history/VALIDATION.md)。这解除异质 Cell 取得历史原状态的接口限制；通用参数更新与下一代采用没有随之自动完成。
+
+HIA 已进一步实现完整 V2 limb Core，并取得真实 admission、shared ELF emit 与 encoding-check 回执。当前 independent refinement 不支持该 borrowed-buffer 入口，evaluate 按既定 required claim 被拒。512条向量仅为准备材料，native workload执行数为0。准确状态见 [hia/EXECUTION.md](temporal_v2/hia/EXECUTION.md)；不得将其他旧 MEM 核的全输入资格转记给这一新核。
+
+CTRL 的最新主线增量已到限定问题的有限非线性 NDU 控制：实际求解未知 U、Z 和反馈表；非负转移、实际噪声协方差、隐式唯一根和 Z 单调门支撑有限 Bellman 归纳。固定源的既有 ROG 结果包含独立 Brent 根、完整小树和解析线性对照。本次复核确认其源码／产物身份，详见 [NDU_MAIN_INCREMENT.md](validation/NDU_MAIN_INCREMENT.md)。下一步先将预算、截止、合法动作和状态充分性写进 Cell 控制合同，再为学习近似误差单独预算；此增量没有生产 CTRL adapter、自然媒体 encoder/decoder 或神经求解器训练。
+
+HCSN 的 Call/risk 反向极性变体也已有独立复核：对 Call 作互补变换，并将相应 Jacobian 列乘以 -1，保持原外生输入盒和两维状态收缩条件；旧读出权重的任务资格须重新验证。360组单步和20-token序列的保存结果与固定源一致，见 [HCSN_OPPOSED_INCREMENT.md](validation/HCSN_OPPOSED_INCREMENT.md)。这些是上游已执行研究的审阅，不计入本轮 Rust 或 Colab 次数。
+
+后续研究也已补审：GROW 中受限学习程序真实改变过拟合和动作，但独立继承收益未通过，见 [RESEARCH_BRANCH_UPDATE.md](validation/RESEARCH_BRANCH_UPDATE.md)。并发 main 的 HCSN 长时长修复已有49项限定 Torch CPU检查，固定 theta 读出已有预锁定候选的新合成留出结果，见 [CURRENT_MAIN_RESEARCH_DELTA.md](validation/CURRENT_MAIN_RESEARCH_DELTA.md)；这些是对应上游已执行证据，不是七族自然任务能力或本 root 新运行的结果。
+
 ## 1. 范围、版本与结论
 
 本报告审计七族 PERC、MEM、PRED、CTRL、VERIFY、ACT、LEARN 到 11 个 role、实际 kernel、状态 owner 和学习接口的连接。精读范围是 `hepta-types/src/cell_role.rs`、`hepta-neuron` 的定义、编码、状态、population、runtime binding、head learning 及相关 Agentd 消费边界；不将路径清单可见等同于全仓逐行语义审阅。
