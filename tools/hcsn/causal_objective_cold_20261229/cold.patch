@@ -1,0 +1,354 @@
+--- a/codex-rs/hepta-agentd/src/objective_canonical_input_tests.rs
++++ b/codex-rs/hepta-agentd/src/objective_canonical_input_tests.rs
+@@ -394,3 +394,351 @@
+         task.await.unwrap().unwrap();
+     }
+ }
++
++// Two fresh copies of this test binary. Run only through the isolated tmpfs
++// harness. No signed requests, private keys or diagnostics on the test pipes.
++#[cfg(target_os = "linux")]
++mod cold {
++    use super::*;
++    use codex_hepta_contracts::AgentId;
++    use codex_hepta_fleet::FleetRegistry;
++    use codex_hepta_paths::HeptaFleetRoot;
++    use std::io::{BufRead, BufReader, Write};
++    use std::path::Path;
++    use std::process::{Child, ChildStdout, Command, Stdio};
++
++    const WORKER: &str =
++        "authbus_dispatch::tests::objective_input_tests::canonical_input::cold::host";
++    fn receive() -> String {
++        let mut line = String::new();
++        assert!(std::io::stdin().read_line(&mut line).unwrap() > 0);
++        line.trim_end().to_owned()
++    }
++
++    fn emit(payload: &str) {
++        println!("\nCOLD_INTERNAL {payload}");
++        std::io::stdout().flush().unwrap();
++    }
++
++    fn next(reader: &mut BufReader<ChildStdout>) -> String {
++        loop {
++            let mut line = String::new();
++            assert!(
++                reader.read_line(&mut line).unwrap() > 0,
++                "worker closed before reply"
++            );
++            if let Some(reply) = line.trim_end().strip_prefix("COLD_INTERNAL ") {
++                return reply.to_owned();
++            }
++        }
++    }
++
++    fn send(child: &mut Child, payload: &str) {
++        writeln!(child.stdin.as_mut().unwrap(), "{payload}").unwrap();
++    }
++
++    fn wal(path: &Path) -> String {
++        let bytes = std::fs::read(path).unwrap();
++        assert!(!bytes.is_empty());
++        Digest32::of_bytes(&bytes).to_string()
++    }
++
++    #[tokio::test]
++    #[ignore = "private child of the tmpfs controller"]
++    async fn host() {
++        let root = std::env::current_dir().unwrap();
++        assert!(root.starts_with("/dev/shm") && root == std::env::temp_dir());
++        let (phase, agent, public_key): (u8, String, [u8; 32]) =
++            serde_json::from_str(&receive()).unwrap();
++        assert!(phase == 1 || phase == 2);
++        let agent = AgentId::parse(&agent).unwrap();
++        let fleet = HeptaFleetRoot::parse(root.join("fleet")).unwrap();
++        let registry = FleetRegistry::open_existing(fleet.clone()).unwrap();
++        let record = registry.load_agent(&agent).unwrap();
++        let identity = AgentdIdentity {
++            agent_id: agent,
++            spawn_generation: 1,
++            fleet_root: fleet.as_path().to_path_buf(),
++            workspace: root.join("workspace"),
++            resources: record.manifest.resources,
++            home_root: record.layout.home_root().to_path_buf(),
++            run_root: record.layout.run_root().to_path_buf(),
++            control_socket: record.layout.agentd_control_socket().to_path_buf(),
++            app_server_socket: record.layout.app_server_socket().to_path_buf(),
++            layout: record.layout,
++        };
++        assert!(!identity.control_socket.try_exists().unwrap());
++        let home = identity.home_root.clone();
++        let journal = home.join("objective-run-start-v1/journal.bin");
++        assert_eq!(journal.try_exists().unwrap(), phase == 2);
++        let state = Arc::new(
++            crate::AgentdState::new_with_intuition_profile(
++                identity,
++                registry,
++                16,
++                ServingProfile::Development,
++            )
++            .unwrap(),
++        );
++        state.refresh_generation().unwrap();
++        let cognitive =
++            codex_hepta_cognitive_store::DurableCognitiveStore::open(&state.identity().layout)
++                .await
++                .unwrap();
++        state.attach_cognitive_store(Arc::new(cognitive)).unwrap();
++        state.mark_runtime_prerequisites_ready().unwrap();
++        state.mark_app_server_ready().unwrap();
++        let identity = state.identity();
++        let ingress = crate::authbus_ingress::TextIngress::open(
++            identity,
++            home.join("text-trust.json"),
++            root.join("authbus-replay-checkpoint.json"),
++        )
++        .await
++        .unwrap();
++        assert!(state.authbus.set(Arc::new(ingress)).is_ok());
++        let owner = Arc::new(
++            AgentdObjectiveInputOwnerV1::new(
++                identity.agent_id.clone(),
++                1,
++                ObjectiveInputCapacityV1 {
++                    maximum_records: 4,
++                    maximum_objective_bytes: 1_048_576,
++                },
++            )
++            .unwrap(),
++        );
++        let path = home.join("unprovisioned-canonical-authority.json");
++        assert!(!path.try_exists().unwrap());
++        let runner = AgentdIntelligenceProductRunnerV1::new(
++            path.clone(),
++            IntelligenceAuthorityVerifierV1 {
++                signer_id: "canonical-test-host".to_owned(),
++                verifying_key: public_key,
++            },
++        )
++        .unwrap();
++        assert!(state.intelligence_product.set(Arc::new(runner)).is_ok());
++        let provider = Arc::new(ObservingProvider::default());
++        assert!(
++            state
++                .intelligence_invocation
++                .set(crate::intelligence_run_binding::InvocationSource::Provider(
++                    provider.clone()
++                ))
++                .is_ok()
++        );
++        let host = crate::objective_runtime::ObjectiveRuntimeHost::open(
++            identity,
++            &home.join("objective-capture-profile.json"),
++        )
++        .unwrap();
++        assert!(state.objective_runtime.set(Arc::new(host)).is_ok());
++        assert!(state.objective_input_owner.set(Arc::clone(&owner)).is_ok());
++        let generation = state.admitted_generation().unwrap().unwrap();
++        assert_eq!(generation, 2);
++        assert!(state.canonical_intelligence_enabled());
++        state
++            .objective_runtime
++            .get()
++            .unwrap()
++            .reconcile(&state, generation, now_ms().unwrap())
++            .unwrap();
++        let run = id("run.capture.1");
++        let empty = || {
++            assert!(owner.get(&run).unwrap().is_none());
++            assert!(provider.captures.lock().unwrap().is_empty());
++        };
++        empty();
++        let cancel = CancellationToken::new();
++        let server = AgentdControlServer::bind(
++            identity.control_socket.clone(),
++            Arc::clone(&state),
++            cancel.clone(),
++        )
++        .await
++        .unwrap();
++        let task = tokio::spawn(server.run());
++        emit(&format!("ready {} {phase}", std::process::id()));
++        if phase == 2 {
++            assert!(tokio::task::spawn_blocking(receive).await.unwrap() == "check");
++            empty();
++            emit("still-empty");
++        }
++        assert!(tokio::task::spawn_blocking(receive).await.unwrap() == "finish");
++        let mut capture = {
++            let captures = provider.captures.lock().unwrap();
++            assert_eq!(captures.len(), 1);
++            captures[0].clone()
++        };
++        let observed = owner.get(&run).unwrap().unwrap();
++        assert!(capture.record == *observed.record());
++        assert!(capture.profile == decode_admission_profile_json_v1(&profile_json()).unwrap());
++        assert_eq!(capture.published.authority, AuthorityPosture::DENY_ALL);
++        assert_eq!(capture.record.snapshot.generation, generation);
++        assert_eq!(
++            capture.published.publication.record_digest,
++            observed.record_digest()
++        );
++        assert_eq!(
++            capture.published.publication.chain_digest,
++            observed.chain_digest()
++        );
++        let replay = RunStartAppendDisposition::IdempotentReplay;
++        assert_eq!(
++            capture.published.publication.disposition == replay,
++            phase == 2
++        );
++        let time = capture.context.now_unix_micros;
++        assert!(time.div_ceil(1_000) < capture.record.authentication.expires_at_ms);
++        assert!(time < capture.record.admission.deadline_unix_micros);
++        // Normalize a diagnostic clone only, after the real provider has refused.
++        capture.published.publication.disposition = replay;
++        capture.context.now_unix_micros = 0;
++        let witness = Digest32::of_bytes(format!("{capture:?}").as_bytes());
++        cancel.cancel();
++        task.await.unwrap().unwrap();
++        assert!(!path.try_exists().unwrap());
++        emit(&format!(
++            "{} {} {} {} {} {}",
++            wal(&journal),
++            observed.record_digest(),
++            observed.chain_digest(),
++            observed.record().authentication.signed_body_digest,
++            witness,
++            time
++        ));
++    }
++
++    #[tokio::test]
++    #[ignore = "Linux tmpfs only, invoke with the isolated offline harness"]
++    async fn controller() {
++        let private = std::env::temp_dir();
++        assert!(private.starts_with("/dev/shm") && private == std::env::current_dir().unwrap());
++        let fixture = Fixture::with_profile(ServingProfile::Development).await;
++        let original = request(&fixture, 1, &["read"]);
++        let body_digest =
++            Digest32::of_bytes(&serde_json::to_vec(&original.body).unwrap()).to_string();
++        let mut changed = original.clone();
++        changed.body.runtime_body_digest = digest("different runtime").to_string();
++        let mut resigned = changed.clone();
++        sign_request(&fixture, &mut resigned);
++        let public = fixture.key.verifying_key().to_bytes();
++        let identity = fixture.state.identity().clone();
++        let temp = Arc::clone(&fixture.temp);
++        let root = temp.path().canonicalize().unwrap();
++        assert!(root.parent() == Some(private.as_path()));
++        let old = Arc::downgrade(&fixture.state);
++        drop(fixture);
++        assert!(old.upgrade().is_none());
++        let journal = identity
++            .home_root
++            .join("objective-run-start-v1/journal.bin");
++        assert!(!journal.try_exists().unwrap());
++        let profile = identity.home_root.join("objective-capture-profile.json");
++        std::fs::write(&profile, profile_json()).unwrap();
++        std::fs::set_permissions(&profile, std::fs::Permissions::from_mode(0o600)).unwrap();
++
++        let mut previous = None;
++        let mut committed = Vec::new();
++        for phase in [1u8, 2] {
++            assert!(now_ms().unwrap() < original.expires_at_ms);
++            let mut child = Command::new(std::env::current_exe().unwrap())
++                .args([
++                    "--exact",
++                    WORKER,
++                    "--ignored",
++                    "--test-threads=1",
++                    "--nocapture",
++                ])
++                .current_dir(&root)
++                .env_clear()
++                .env("HOME", &root)
++                .env("TMPDIR", &root)
++                .stdin(Stdio::piped())
++                .stdout(Stdio::piped())
++                .stderr(Stdio::null())
++                .spawn()
++                .unwrap();
++            let pid = child.id();
++            assert_ne!(pid, std::process::id());
++            let mut reader = BufReader::new(child.stdout.take().unwrap());
++            send(
++                &mut child,
++                &serde_json::to_string(&(phase, identity.agent_id.as_str(), public)).unwrap(),
++            );
++            assert_eq!(next(&mut reader), format!("ready {pid} {phase}"));
++            let client = AgentdClient::new(
++                identity.control_socket.clone(),
++                identity.agent_id.clone(),
++                1,
++            )
++            .unwrap();
++            assert!(
++                client
++                    .run_status(original.body.run_id.clone())
++                    .await
++                    .unwrap()
++                    .is_none()
++            );
++            if phase == 2 {
++                assert!(committed == std::fs::read(&journal).unwrap());
++                let error = client.objective_start(changed.clone()).await.unwrap_err();
++                assert!(error.to_string().contains("objective signature"));
++                let error = client.objective_start(resigned.clone()).await.unwrap_err();
++                assert!(
++                    error
++                        .to_string()
++                        .contains("objective signed sequence was already consumed")
++                );
++                send(&mut child, "check");
++                assert!(next(&mut reader) == "still-empty");
++                assert!(
++                    client
++                        .run_status(original.body.run_id.clone())
++                        .await
++                        .unwrap()
++                        .is_none()
++                );
++                assert!(committed == std::fs::read(&journal).unwrap());
++            }
++            assert!(now_ms().unwrap() < original.expires_at_ms);
++            let error = client.objective_start(original.clone()).await.unwrap_err();
++            assert!(error.to_string().contains(NOT_READY));
++            assert!(
++                client
++                    .run_status(original.body.run_id.clone())
++                    .await
++                    .unwrap()
++                    .is_none()
++            );
++            send(&mut child, "finish");
++            let receipt = next(&mut reader);
++            let fields: Vec<_> = receipt.split_ascii_whitespace().collect();
++            assert_eq!(fields.len(), 6);
++            assert!(fields[3] == body_digest);
++            let stamp: u64 = fields[5].parse().unwrap();
++            let fingerprint = fields[..5].join(" ");
++            assert!(child.wait().unwrap().success());
++            assert!(!identity.control_socket.try_exists().unwrap());
++            assert!(fields[0] == wal(&journal));
++            if let Some((previous_pid, previous_fingerprint, previous_stamp)) = previous {
++                assert_ne!(pid, previous_pid);
++                assert!(fingerprint == previous_fingerprint);
++                assert!(stamp >= previous_stamp);
++                assert!(committed == std::fs::read(&journal).unwrap());
++                println!(
++                    "COLD_SECOND distinct_process=1 empty_ready=1 rejected=2 replay=1 denied=1 run=0 unchanged=1 exited=1"
++                );
++            } else {
++                committed = std::fs::read(&journal).unwrap();
++                assert!(!committed.is_empty());
++                println!("COLD_FIRST fresh=1 captured=1 denied=1 run=0 exited=1");
++            }
++            previous = Some((pid, fingerprint, stamp));
++        }
++        Arc::try_unwrap(temp).unwrap().close().unwrap();
++        assert!(!root.try_exists().unwrap());
++        println!("COLD_CLEAN fixture_absent=1");
++    }
++}
