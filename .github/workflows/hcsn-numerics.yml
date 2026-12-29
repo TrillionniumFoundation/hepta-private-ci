@@ -9,6 +9,9 @@ on:
       - 'tools/hcsn/hx_renewal_20261229/**'
       - 'tools/hcsn/theta_memory_20261229/**'
       - 'tools/hcsn/hx_readout_20261229/**'
+      - 'tools/hcsn/hx_opposed_20261229/**'
+      - 'tools/hcsn/analytic_target_20261229/**'
+      - 'tools/hcsn/theta_edit_selection_20261229/**'
       - 'tools/hcsn/qualification_20261229/**'
       - 'tools/parameter_field/observable_readout.py'
   workflow_dispatch:
@@ -34,6 +37,9 @@ jobs:
             tools/hcsn/hx_renewal_20261229
             tools/hcsn/theta_memory_20261229
             tools/hcsn/hx_readout_20261229
+            tools/hcsn/hx_opposed_20261229
+            tools/hcsn/analytic_target_20261229
+            tools/hcsn/theta_edit_selection_20261229
             tools/hcsn/qualification_20261229
             tools/parameter_field
       - uses: actions/setup-python@v5
