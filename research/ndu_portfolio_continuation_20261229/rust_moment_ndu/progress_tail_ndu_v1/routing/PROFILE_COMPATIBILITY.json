@@ -1,0 +1,24 @@
+{
+  "schema": "hepta.progress-tail-native-profile-compatibility.v1",
+  "binary": {
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/rust_progress_tail_ndu_candidate_v1/build_after_fix_v2/retained_binary/progress_tail_ndu_probe",
+    "bytes": 23773000,
+    "sha256": "cd732feaf4d8dc832e2da074b73c6af3ab1149eabea8a23882e2dfc8e47768c4"
+  },
+  "installed_private_profile": {
+    "path": "/home/qian-qi/.hepta-kaggle-adoption-releases/v23-readiness-diagnostics-29c21622-v2/colab_private_cpu600.py",
+    "bytes": 16064,
+    "sha256": "1c300b275fdf0d75d5e25fb012caa829a3979dddd90ba6cee50cc8f4fc5f94c9",
+    "exact_lines_15_26": "SCHEMA = 'hepta-colab-private-inputs-cpu600-v1'\nATTESTATION = 'hepta-input-attestation.json'\nRESOURCE_ATTESTATION = 'hepta-process-resources.json'\nMAX_FILES, MAX_FILE, MAX_TOTAL, MAX_BUNDLE = 16, 4 << 20, 8 << 20, 9 << 20\nPROCESS_PROFILE = {\n    'name': 'private-cpu-process-600-as16g-v1', 'wall_seconds': 600,\n    'cpu_soft_seconds': 550, 'cpu_hard_seconds': 560,\n    'address_space_bytes': 16 << 30, 'file_bytes': 4 << 20,\n    'nofile': 64, 'core_bytes': 0, 'nice': 15, 'affinity_count': 1,\n    'scope': 'scientific-child-process', 'cgroup_enforced': False,\n    'aggregate_memory_or_CPU_quota_claimed': False,\n}"
+  },
+  "private_input_file_cap": 4194304,
+  "private_input_total_cap": 8388608,
+  "colab_compatible": false,
+  "reason": "Exact qualified ELF exceeds the installed formal private per-file and total input caps. No stripping, segmentation, public-source embedding, allocation or rejection is claimed.",
+  "scientific_limits": {
+    "cpu_affinity_count": 1,
+    "per_process_rlimit_as_bytes": 536870912,
+    "whole_tree_seconds": 240
+  },
+  "science_started": false
+}
