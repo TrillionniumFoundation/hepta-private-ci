@@ -1,0 +1,318 @@
+hia-asm.v1 hepta.hia.program.v8 hepta_suffix_three_gap_v1
+fn f0(start_src:readbuf,start_dst:mutbuf,start_work:mutbuf) -> (u32) effects(read,write,trap) entry(start)
+block start(start_src:readbuf,start_dst:mutbuf,start_work:mutbuf)
+  start_sl:usize = buffer.len(start_src)
+  start_dl:usize = buffer.len(start_dst)
+  start_n:u64 = int.cast(start_sl) {"mode":"wrap"}
+  start_m:u64 = int.cast(start_dl) {"mode":"wrap"}
+  start_header:u64 = const() {"value":16}
+  start_ok:bool = compare.ge(start_n,start_header)
+  branch start_ok size(start_src,start_dst,start_n,start_m) shape()
+block shape()
+  shape_code:u32 = const() {"value":1}
+  ret(shape_code)
+block invalid()
+  invalid_code:u32 = const() {"value":2}
+  ret(invalid_code)
+block size(size_src:readbuf,size_dst:mutbuf,size_n:u64,size_m:u64)
+  size_zero:u64 = const() {"value":0}
+  size_count:u64 = call(size_src,size_zero) {"function":"word_load"}
+  size_cap:u64 = const() {"value":256}
+  size_pos:bool = compare.gt(size_count,size_zero)
+  size_small:bool = compare.le(size_count,size_cap)
+  size_yes:bool = bool.and(size_pos,size_small)
+  branch size_yes extent(size_src,size_dst,size_n,size_m,size_count) invalid()
+block extent(extent_src:readbuf,extent_dst:mutbuf,extent_n:u64,extent_m:u64,extent_count:u64)
+  extent_a:u64 = const() {"value":96}
+  extent_b:u64 = const() {"value":264}
+  extent_start:u64 = const() {"value":16}
+  extent_tag:u64 = const() {"value":8}
+  extent_content:u64 = int.mul.wrap(extent_count,extent_a)
+  extent_result:u64 = int.mul.wrap(extent_count,extent_b)
+  extent_end:u64 = int.add.wrap(extent_start,extent_content)
+  extent_out:u64 = int.add.wrap(extent_tag,extent_result)
+  extent_exact:bool = compare.eq(extent_n,extent_end)
+  extent_room:bool = compare.ge(extent_m,extent_out)
+  extent_ready:bool = bool.and(extent_exact,extent_room)
+  branch extent_ready walk(extent_src,extent_dst,extent_start,extent_end) shape()
+block walk(walk_src:readbuf,walk_dst:mutbuf,walk_i:u64,walk_end:u64)
+  walk_more:bool = compare.lt(walk_i,walk_end)
+  branch walk_more inspect(walk_src,walk_dst,walk_i,walk_end) commit(walk_src,walk_dst,walk_end)
+block inspect(inspect_src:readbuf,inspect_dst:mutbuf,inspect_i:u64,inspect_end:u64)
+  inspect_value:u64 = call(inspect_src,inspect_i) {"function":"exponent"}
+  inspect_cap:u64 = const() {"value":4095}
+  inspect_one:u64 = const() {"value":1}
+  inspect_ok:bool = compare.le(inspect_value,inspect_cap)
+  inspect_has:u64 = call(inspect_src,inspect_i) {"function":"peak"}
+  inspect_norm:bool = compare.eq(inspect_has,inspect_one)
+  inspect_pass:bool = bool.and(inspect_ok,inspect_norm)
+  inspect_width:u64 = const() {"value":32}
+  inspect_next:u64 = int.add.wrap(inspect_i,inspect_width)
+  branch inspect_pass walk(inspect_src,inspect_dst,inspect_next,inspect_end) invalid()
+block commit(commit_src:readbuf,commit_dst:mutbuf,commit_end:u64)
+  commit_zero:u64 = const() {"value":0}
+  commit_tag:u64 = const() {"value":8}
+  commit_start:u64 = const() {"value":16}
+  commit_rev:u64 = call(commit_src,commit_tag) {"function":"word_load"}
+  commit_wrote:u64 = call(commit_dst,commit_zero,commit_rev) {"function":"word_store"}
+  jump row(commit_src,commit_dst,commit_start,commit_end,commit_tag)
+block row(row_src:readbuf,row_dst:mutbuf,row_i:u64,row_end:u64,row_out:u64)
+  row_more:bool = compare.lt(row_i,row_end)
+  branch row_more route(row_src,row_dst,row_i,row_end,row_out) done()
+block route(route_src:readbuf,route_dst:mutbuf,route_i:u64,route_end:u64,route_out:u64)
+  route_saved:u64 = call(route_src,route_dst,route_i,route_out) {"function":"decision"}
+  route_step:u64 = const() {"value":96}
+  route_width:u64 = const() {"value":264}
+  route_next:u64 = int.add.wrap(route_i,route_step)
+  route_next_out:u64 = int.add.wrap(route_out,route_width)
+  jump row(route_src,route_dst,route_next,route_end,route_next_out)
+block done()
+  done_code:u32 = const() {"value":0}
+  ret(done_code)
+end
+fn exponent(start_src:readbuf,start_off:u64) -> (u64) effects(read,write,trap) entry(start)
+block start(start_src:readbuf,start_off:u64)
+  start_data:u64 = call(start_src,start_off) {"function":"word_load"}
+  start_mask:u64 = const() {"value":65535}
+  start_exp:u64 = bit.and(start_data,start_mask)
+  ret(start_exp)
+end
+fn peak(start_src:readbuf,start_off:u64) -> (u64) effects(read,write,trap) entry(start)
+block start(start_src:readbuf,start_off:u64)
+  start_two:u64 = const() {"value":2}
+  start_span:u64 = const() {"value":32}
+  start_i:u64 = int.add.wrap(start_off,start_two)
+  start_end:u64 = int.add.wrap(start_off,start_span)
+  jump loop(start_src,start_i,start_end)
+block loop(loop_src:readbuf,loop_i:u64,loop_end:u64)
+  loop_go:bool = compare.lt(loop_i,loop_end)
+  branch loop_go test(loop_src,loop_i,loop_end) fail()
+block test(test_src:readbuf,test_i:u64,test_end:u64)
+  test_index:usize = int.cast(test_i) {"mode":"wrap"}
+  test_byte:u8 = buffer.load(test_src,test_index)
+  test_value:u64 = int.cast(test_byte) {"mode":"wrap"}
+  test_limit:u64 = const() {"value":128}
+  test_ok:bool = compare.ge(test_value,test_limit)
+  test_one:u64 = const() {"value":1}
+  test_next:u64 = int.add.wrap(test_i,test_one)
+  branch test_ok found(test_one) loop(test_src,test_next,test_end)
+block found(found_one:u64)
+  ret(found_one)
+block fail()
+  fail_zero:u64 = const() {"value":0}
+  ret(fail_zero)
+end
+fn decision(start_src:readbuf,start_dst:mutbuf,start_i:u64,start_out:u64) -> (u64) effects(read,write,trap) entry(start)
+block start(start_src:readbuf,start_dst:mutbuf,start_i:u64,start_out:u64)
+  start_z:u64 = const() {"value":0}
+  start_two:u64 = const() {"value":2}
+  start_span:u64 = const() {"value":32}
+  start_j:u64 = int.add.wrap(start_i,start_span)
+  start_k:u64 = int.add.wrap(start_j,start_span)
+  start_a:u64 = call(start_src,start_i) {"function":"exponent"}
+  start_b:u64 = call(start_src,start_j) {"function":"exponent"}
+  start_c:u64 = call(start_src,start_k) {"function":"exponent"}
+  start_less:bool = compare.lt(start_a,start_b)
+  start_ab:u64 = select(start_less,start_a,start_b)
+  start_ok:bool = compare.lt(start_ab,start_c)
+  start_lo:u64 = select(start_ok,start_ab,start_c)
+  start_x:u64 = call(start_a,start_lo) {"function":"shift"}
+  start_y:u64 = call(start_b,start_lo) {"function":"shift"}
+  start_w:u64 = call(start_c,start_lo) {"function":"shift"}
+  start_p:u64 = int.add.wrap(start_i,start_two)
+  jump loop(start_src,start_dst,start_p,start_out,start_x,start_y,start_w,start_z,start_z,start_z,start_z)
+block loop(loop_src:readbuf,loop_dst:mutbuf,loop_p:u64,loop_out:u64,loop_x:u64,loop_y:u64,loop_w:u64,loop_index:u64,loop_high:u64,loop_runner:u64,loop_token:u64)
+  loop_n:u64 = const() {"value":30}
+  loop_more:bool = compare.lt(loop_index,loop_n)
+  branch loop_more visit(loop_src,loop_dst,loop_p,loop_out,loop_x,loop_y,loop_w,loop_index,loop_high,loop_runner,loop_token) finish(loop_dst,loop_out,loop_x,loop_y,loop_w,loop_high,loop_runner,loop_token)
+block visit(visit_src:readbuf,visit_dst:mutbuf,visit_p:u64,visit_out:u64,visit_x:u64,visit_y:u64,visit_w:u64,visit_index:u64,visit_high:u64,visit_runner:u64,visit_token:u64)
+  visit_span:u64 = const() {"value":32}
+  visit_one:u64 = const() {"value":1}
+  visit_eight:u64 = const() {"value":8}
+  visit_b:u64 = int.add.wrap(visit_p,visit_span)
+  visit_c:u64 = int.add.wrap(visit_b,visit_span)
+  visit_first:u64 = call(visit_src,visit_p,visit_x) {"function":"component"}
+  visit_next:u64 = call(visit_src,visit_b,visit_y) {"function":"component"}
+  visit_last:u64 = call(visit_src,visit_c,visit_w) {"function":"component"}
+  visit_pair:u64 = int.add.wrap(visit_first,visit_next)
+  visit_value:u64 = int.add.wrap(visit_pair,visit_last)
+  visit_written:u64 = call(visit_dst,visit_out,visit_value) {"function":"word_store"}
+  visit_top:bool = compare.gt(visit_value,visit_high)
+  visit_second:bool = compare.gt(visit_value,visit_runner)
+  visit_hi:u64 = select(visit_top,visit_value,visit_high)
+  visit_other:u64 = select(visit_second,visit_value,visit_runner)
+  visit_lo:u64 = select(visit_top,visit_high,visit_other)
+  visit_winner:u64 = select(visit_top,visit_index,visit_token)
+  visit_read:u64 = int.add.wrap(visit_p,visit_one)
+  visit_write:u64 = int.add.wrap(visit_out,visit_eight)
+  visit_inc:u64 = int.add.wrap(visit_index,visit_one)
+  jump loop(visit_src,visit_dst,visit_read,visit_write,visit_x,visit_y,visit_w,visit_inc,visit_hi,visit_lo,visit_winner)
+block finish(finish_dst:mutbuf,finish_out:u64,finish_x:u64,finish_y:u64,finish_w:u64,finish_high:u64,finish_runner:u64,finish_token:u64)
+  finish_scale:u64 = const() {"value":16777216}
+  finish_three:u64 = const() {"value":3}
+  finish_eight:u64 = const() {"value":8}
+  finish_defer:u64 = const() {"value":30}
+  finish_a:u64 = int.shr.checked(finish_scale,finish_x)
+  finish_b:u64 = int.shr.checked(finish_scale,finish_y)
+  finish_c:u64 = int.shr.checked(finish_scale,finish_w)
+  finish_ab:u64 = int.add.wrap(finish_a,finish_b)
+  finish_abc:u64 = int.add.wrap(finish_ab,finish_c)
+  finish_margin:u64 = int.add.wrap(finish_abc,finish_three)
+  finish_gap:u64 = int.sub.wrap(finish_high,finish_runner)
+  finish_ok:bool = compare.ge(finish_gap,finish_margin)
+  finish_action:u64 = select(finish_ok,finish_token,finish_defer)
+  finish_i:u64 = int.add.wrap(finish_out,finish_eight)
+  finish_j:u64 = int.add.wrap(finish_i,finish_eight)
+  finish_first:u64 = call(finish_dst,finish_out,finish_action) {"function":"word_store"}
+  finish_second:u64 = call(finish_dst,finish_i,finish_gap) {"function":"word_store"}
+  finish_last:u64 = call(finish_dst,finish_j,finish_margin) {"function":"word_store"}
+  ret(finish_last)
+end
+fn shift(start_e:u64,start_min:u64) -> (u64) effects(read,write,trap) entry(start)
+block start(start_e:u64,start_min:u64)
+  start_cap:u64 = const() {"value":32}
+  start_d:u64 = int.sub.wrap(start_e,start_min)
+  start_small:bool = compare.lt(start_d,start_cap)
+  start_value:u64 = select(start_small,start_d,start_cap)
+  ret(start_value)
+end
+fn component(start_src:readbuf,start_i:u64,start_shift:u64) -> (u64) effects(read,write,trap) entry(start)
+block start(start_src:readbuf,start_i:u64,start_shift:u64)
+  start_ix:usize = int.cast(start_i) {"mode":"wrap"}
+  start_byte:u8 = buffer.load(start_src,start_ix)
+  start_word:u64 = int.cast(start_byte) {"mode":"wrap"}
+  start_bits:u64 = const() {"value":24}
+  start_upper:u64 = int.shl.checked(start_word,start_bits)
+  start_term:u64 = int.shr.checked(start_upper,start_shift)
+  ret(start_term)
+end
+fn word_load(v0:readbuf,v1:u64) -> (u64) effects(read,write,trap) entry(b0)
+block b0(v0:readbuf,v1:u64)
+  a0:u64 = const() {"value":0}
+  z0i:u64 = const() {"value":0}
+  z0t:u64 = int.add.wrap(v1,z0i)
+  z0p:usize = int.cast(z0t) {"mode":"wrap"}
+  z0bits:u64 = const() {"value":0}
+  z0b:u8 = buffer.load(v0,z0p)
+  z0w:u64 = int.cast(z0b) {"mode":"wrap"}
+  z0word:u64 = int.shl.checked(z0w,z0bits)
+  a1:u64 = bit.or(a0,z0word)
+  z1i:u64 = const() {"value":1}
+  z1t:u64 = int.add.wrap(v1,z1i)
+  z1p:usize = int.cast(z1t) {"mode":"wrap"}
+  z1bits:u64 = const() {"value":8}
+  z1b:u8 = buffer.load(v0,z1p)
+  z1w:u64 = int.cast(z1b) {"mode":"wrap"}
+  z1word:u64 = int.shl.checked(z1w,z1bits)
+  a2:u64 = bit.or(a1,z1word)
+  z2i:u64 = const() {"value":2}
+  z2t:u64 = int.add.wrap(v1,z2i)
+  z2p:usize = int.cast(z2t) {"mode":"wrap"}
+  z2bits:u64 = const() {"value":16}
+  z2b:u8 = buffer.load(v0,z2p)
+  z2w:u64 = int.cast(z2b) {"mode":"wrap"}
+  z2word:u64 = int.shl.checked(z2w,z2bits)
+  a3:u64 = bit.or(a2,z2word)
+  z3i:u64 = const() {"value":3}
+  z3t:u64 = int.add.wrap(v1,z3i)
+  z3p:usize = int.cast(z3t) {"mode":"wrap"}
+  z3bits:u64 = const() {"value":24}
+  z3b:u8 = buffer.load(v0,z3p)
+  z3w:u64 = int.cast(z3b) {"mode":"wrap"}
+  z3word:u64 = int.shl.checked(z3w,z3bits)
+  a4:u64 = bit.or(a3,z3word)
+  z4i:u64 = const() {"value":4}
+  z4t:u64 = int.add.wrap(v1,z4i)
+  z4p:usize = int.cast(z4t) {"mode":"wrap"}
+  z4bits:u64 = const() {"value":32}
+  z4b:u8 = buffer.load(v0,z4p)
+  z4w:u64 = int.cast(z4b) {"mode":"wrap"}
+  z4word:u64 = int.shl.checked(z4w,z4bits)
+  a5:u64 = bit.or(a4,z4word)
+  z5i:u64 = const() {"value":5}
+  z5t:u64 = int.add.wrap(v1,z5i)
+  z5p:usize = int.cast(z5t) {"mode":"wrap"}
+  z5bits:u64 = const() {"value":40}
+  z5b:u8 = buffer.load(v0,z5p)
+  z5w:u64 = int.cast(z5b) {"mode":"wrap"}
+  z5word:u64 = int.shl.checked(z5w,z5bits)
+  a6:u64 = bit.or(a5,z5word)
+  z6i:u64 = const() {"value":6}
+  z6t:u64 = int.add.wrap(v1,z6i)
+  z6p:usize = int.cast(z6t) {"mode":"wrap"}
+  z6bits:u64 = const() {"value":48}
+  z6b:u8 = buffer.load(v0,z6p)
+  z6w:u64 = int.cast(z6b) {"mode":"wrap"}
+  z6word:u64 = int.shl.checked(z6w,z6bits)
+  a7:u64 = bit.or(a6,z6word)
+  z7i:u64 = const() {"value":7}
+  z7t:u64 = int.add.wrap(v1,z7i)
+  z7p:usize = int.cast(z7t) {"mode":"wrap"}
+  z7bits:u64 = const() {"value":56}
+  z7b:u8 = buffer.load(v0,z7p)
+  z7w:u64 = int.cast(z7b) {"mode":"wrap"}
+  z7word:u64 = int.shl.checked(z7w,z7bits)
+  a8:u64 = bit.or(a7,z7word)
+  ret(a8)
+end
+fn word_store(v0:mutbuf,v1:u64,v2:u64) -> (u64) effects(read,write,trap) entry(b0)
+block b0(v0:mutbuf,v1:u64,v2:u64)
+  a0:u64 = const() {"value":0}
+  z0i:u64 = const() {"value":0}
+  z0t:u64 = int.add.wrap(v1,z0i)
+  z0p:usize = int.cast(z0t) {"mode":"wrap"}
+  z0bits:u64 = const() {"value":0}
+  z0word:u64 = int.shr.checked(v2,z0bits)
+  z0b:u8 = int.cast(z0word) {"mode":"wrap"}
+  _ = buffer.store(v0,z0p,z0b)
+  z1i:u64 = const() {"value":1}
+  z1t:u64 = int.add.wrap(v1,z1i)
+  z1p:usize = int.cast(z1t) {"mode":"wrap"}
+  z1bits:u64 = const() {"value":8}
+  z1word:u64 = int.shr.checked(v2,z1bits)
+  z1b:u8 = int.cast(z1word) {"mode":"wrap"}
+  _ = buffer.store(v0,z1p,z1b)
+  z2i:u64 = const() {"value":2}
+  z2t:u64 = int.add.wrap(v1,z2i)
+  z2p:usize = int.cast(z2t) {"mode":"wrap"}
+  z2bits:u64 = const() {"value":16}
+  z2word:u64 = int.shr.checked(v2,z2bits)
+  z2b:u8 = int.cast(z2word) {"mode":"wrap"}
+  _ = buffer.store(v0,z2p,z2b)
+  z3i:u64 = const() {"value":3}
+  z3t:u64 = int.add.wrap(v1,z3i)
+  z3p:usize = int.cast(z3t) {"mode":"wrap"}
+  z3bits:u64 = const() {"value":24}
+  z3word:u64 = int.shr.checked(v2,z3bits)
+  z3b:u8 = int.cast(z3word) {"mode":"wrap"}
+  _ = buffer.store(v0,z3p,z3b)
+  z4i:u64 = const() {"value":4}
+  z4t:u64 = int.add.wrap(v1,z4i)
+  z4p:usize = int.cast(z4t) {"mode":"wrap"}
+  z4bits:u64 = const() {"value":32}
+  z4word:u64 = int.shr.checked(v2,z4bits)
+  z4b:u8 = int.cast(z4word) {"mode":"wrap"}
+  _ = buffer.store(v0,z4p,z4b)
+  z5i:u64 = const() {"value":5}
+  z5t:u64 = int.add.wrap(v1,z5i)
+  z5p:usize = int.cast(z5t) {"mode":"wrap"}
+  z5bits:u64 = const() {"value":40}
+  z5word:u64 = int.shr.checked(v2,z5bits)
+  z5b:u8 = int.cast(z5word) {"mode":"wrap"}
+  _ = buffer.store(v0,z5p,z5b)
+  z6i:u64 = const() {"value":6}
+  z6t:u64 = int.add.wrap(v1,z6i)
+  z6p:usize = int.cast(z6t) {"mode":"wrap"}
+  z6bits:u64 = const() {"value":48}
+  z6word:u64 = int.shr.checked(v2,z6bits)
+  z6b:u8 = int.cast(z6word) {"mode":"wrap"}
+  _ = buffer.store(v0,z6p,z6b)
+  z7i:u64 = const() {"value":7}
+  z7t:u64 = int.add.wrap(v1,z7i)
+  z7p:usize = int.cast(z7t) {"mode":"wrap"}
+  z7bits:u64 = const() {"value":56}
+  z7word:u64 = int.shr.checked(v2,z7bits)
+  z7b:u8 = int.cast(z7word) {"mode":"wrap"}
+  _ = buffer.store(v0,z7p,z7b)
+  ret(a0)
+end
