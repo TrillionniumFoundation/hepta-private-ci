@@ -1,0 +1,207 @@
+{
+  "schema": "hepta.paired-rare-transition.independent-readonly-review.v1",
+  "reviewer": "neuroscience_research",
+  "review_date": "2026-12-29",
+  "record_origin": "New record after actual source/result read and post-execution analytic review.",
+  "status": "PASS_SCOPED_READONLY_REVIEW",
+  "pre_execution_commit": "31755cf02e0c2bc1097882bb0598ee1f863d1c83",
+  "remote_freeze_blob_verified": "1dda1f9fab23caa86dc99fe0ce153f0a757865d8",
+  "reviewed_files": {
+    "INPUT.json": {
+      "bytes": 1926,
+      "sha256": "3cffbb7aa629abb24f8bc45b02d1690b01be29a12944ec86d9932a3a5a72d94e",
+      "git_blob": "5a727c105ed98c270e4470110ba3c03e0dd1b89d"
+    },
+    "METHOD_ZH.md": {
+      "bytes": 7751,
+      "sha256": "b017e6487b48a1e0f851b6e2eee54e36dba6e15e6161b437b0aad256743db9b5",
+      "git_blob": "2242df1526a2bd5bfc2e7acb8fada8a243a1b4e1"
+    },
+    "verify.py": {
+      "bytes": 15802,
+      "sha256": "d62c96f3ed214364d32d629e553114265adcf824417d3eeb2789c4f2a1973686",
+      "git_blob": "ebf61afe751de0c04b428f68f28f857cc8c8db42"
+    },
+    "FREEZE.json": {
+      "bytes": 1171,
+      "sha256": "dd82c61c749bf8adf2ba8cbca09f4c9d5ca879c766a0964065b5b002bd8e43a4",
+      "git_blob": "1dda1f9fab23caa86dc99fe0ce153f0a757865d8"
+    },
+    "RARE_VARIANCE_SHARPENING_ZH.md": {
+      "bytes": 4948,
+      "sha256": "e715f86bc53541dbdf467b5eab5e4ba9815ad3ff455a6b639e680eefd1b9c030",
+      "git_blob": "c82ea739ddbbc507561eb9bf0046dd1dedd06cc3"
+    },
+    "run_v1/RESULT.json": {
+      "bytes": 10159,
+      "sha256": "eee02affced5b893e0c16063a41d695fbb38216929d849a95870962ad4adcde5",
+      "git_blob": "bfc552418a04fe3fa1ef18c93b4b31f578a28e2c"
+    },
+    "run_v1/RUN_RECEIPT.json": {
+      "bytes": 2128,
+      "sha256": "5b98d4f29bfa217d4ddbb853634d6d7b77c0b1dcde7f2582fc946b2d786f3dba",
+      "git_blob": "f8de80b1940f7c071c6e7a1b48dc659f5a8758f9"
+    }
+  },
+  "findings": [
+    {
+      "id": "actual-law-and-pairing",
+      "locations": [
+        "INPUT.json",
+        "verify.py:43-83,166-230"
+      ],
+      "result": "No-jump mass is 378/384=1-1/64; A=(378,1,2,3)/384 and B=(378,3,2,1)/384. One count vector evaluates both complete terminal values. J=2 is exactly two complete function pairs."
+    },
+    {
+      "id": "risk-scale-and-units",
+      "locations": [
+        "verify.py:109-150,191-198"
+      ],
+      "result": "kappa=h=1/64 gives sqrt(1+64*v), beta*kappa=1/640. Empirical bounds have units 640*G*2^bits; true bounds have units 640*G*3*2^bits. Empirical multiplication by three and subtraction [empirical_lower-true_upper,empirical_upper-true_lower] use a common positive denominator and outward bounds."
+    },
+    {
+      "id": "strict-tail-and-mass",
+      "locations": [
+        "verify.py:144-150,204-242"
+      ],
+      "result": "Only intervals wholly beyond +/-r are bad; the closed [-r,r] is good, correctly excluding equality from strict >r. Unresolved mass is entirely counted in the upper bound. Actual A/B weights respectively use 378^c0*2^c2*3^c3 and 378^c0*2^c2*3^c1 with multinomial coefficients, denominator384^128. Union across rows needs no cross-row independence."
+    },
+    {
+      "id": "threshold",
+      "locations": [
+        "METHOD_ZH.md:94-119",
+        "verify.py:86-106"
+      ],
+      "result": "Rational exponential bounds and integer powers correctly establish 7<log1600<8, K=43/10, and r=1/200<xi_rare<xi_H. Scientific probability and classification do not use float logarithms."
+    },
+    {
+      "id": "theorem-assumptions",
+      "locations": [
+        "METHOD_ZH.md:7-92"
+      ],
+      "result": "Four widths M,M^2/4,2*delta,2*M*delta and the common complete no-jump atom justify conditional Bernstein. Complete values/full-support delta/physical law must be frozen before fresh within-row IID samples. The paired interpolation and deterministic2delta cap have the stated constants under beta*M<=1. Repeated attempts and probabilistic bounds retain global error budgets; post-selection conditional coverage is not claimed."
+    },
+    {
+      "id": "sharpening",
+      "locations": [
+        "RARE_VARIANCE_SHARPENING_ZH.md"
+      ],
+      "result": "q=Cov(f1-f0,f1+f0) yields |q|<=4*M*delta*qbar*h. Existing q-error plus global true/empirical bounds controls every convex(v,q) segment point by M*delta*min(1,4*qbar*h+6*a_h). The new R_v coefficient and K_sharp require no new probability event. kappa=h statistical convergence uses uniform bounds, separately proved stable propagation, ell_h/(n_h*h)->0 and the stated vanishing/summable budgets for probability/almost-sure conclusions."
+    },
+    {
+      "id": "finite-sharpened-radius",
+      "locations": [
+        "RARE_VARIANCE_SHARPENING_ZH.md:73-93"
+      ],
+      "result": "11/192<a_h<13/192 gives r_h<15/32,23/10<=K_sharp<259/80, and 1/200<253/38400<xi_sharp<3367/307200<1/10. Strict improvement over old radius follows from coefficient comparison at the same a_h, not disjoint coarse intervals. The original strict-r probability bound can be reused analytically without re-execution."
+    },
+    {
+      "id": "identity-and-reported-integer-consistency",
+      "locations": [
+        "FREEZE.json",
+        "run_v1/RESULT.json",
+        "run_v1/RUN_RECEIPT.json"
+      ],
+      "result": "Independent read-only checks matched local identities with FREEZE and the remote frozen FREEZE blob, result SHA/length with receipt, exact mass partitions with384^128, vector totals, and the rational union upper bound. Each action has366145 classifications, all resolved at32bits; unresolved mass is zero."
+    }
+  ],
+  "reported_execution": {
+    "owner": "root execution; not this reviewer",
+    "finite_enumeration_runs": 1,
+    "unique_count_vectors": 366145,
+    "action_count_classifications": 732290,
+    "unresolved_union_mass": "0",
+    "strict_r_union_upper_decimal": "0.000130876699292389221711210635",
+    "wall_elapsed_ns": 3080005353,
+    "cpu_elapsed_ns": 3073869980
+  },
+  "reviewer_execution": {
+    "read_source_and_results": true,
+    "checked_hashes_and_reported_integer_sums": true,
+    "ran_enumerator": false,
+    "imported_utility_module": false,
+    "ran_native_or_HIA": false,
+    "trained_model": false
+  },
+  "limits": [
+    "No re-enumeration or independent scientific execution by this reviewer.",
+    "Previously reviewed frozen integer sqrt/moment utilities are reused by identity; no claim of rereading every historical utility line.",
+    "This is a rational union upper bound via a stricter event, not the exact tail at the irrational theoretical radius.",
+    "Both true increments are negative, approximately -0.0490; coverage success does not establish improvement or admission.",
+    "Post-execution analytic sharpening changes neither frozen input/event nor original result.",
+    "No natural-input learning, production adoption, complete-policy optimality, continuous-time solution or general RSI is established."
+  ],
+  "blocking_findings": [],
+  "metadata_consistency": {
+    "review_operation": "read existing files and verify hashes and reported integer sums only; no enumeration/import/native/train",
+    "identities": {
+      "INPUT.json": {
+        "bytes": 1926,
+        "sha256": "3cffbb7aa629abb24f8bc45b02d1690b01be29a12944ec86d9932a3a5a72d94e",
+        "git_blob": "5a727c105ed98c270e4470110ba3c03e0dd1b89d"
+      },
+      "METHOD_ZH.md": {
+        "bytes": 7751,
+        "sha256": "b017e6487b48a1e0f851b6e2eee54e36dba6e15e6161b437b0aad256743db9b5",
+        "git_blob": "2242df1526a2bd5bfc2e7acb8fada8a243a1b4e1"
+      },
+      "verify.py": {
+        "bytes": 15802,
+        "sha256": "d62c96f3ed214364d32d629e553114265adcf824417d3eeb2789c4f2a1973686",
+        "git_blob": "ebf61afe751de0c04b428f68f28f857cc8c8db42"
+      },
+      "FREEZE.json": {
+        "bytes": 1171,
+        "sha256": "dd82c61c749bf8adf2ba8cbca09f4c9d5ca879c766a0964065b5b002bd8e43a4",
+        "git_blob": "1dda1f9fab23caa86dc99fe0ce153f0a757865d8"
+      },
+      "RARE_VARIANCE_SHARPENING_ZH.md": {
+        "bytes": 4948,
+        "sha256": "e715f86bc53541dbdf467b5eab5e4ba9815ad3ff455a6b639e680eefd1b9c030",
+        "git_blob": "c82ea739ddbbc507561eb9bf0046dd1dedd06cc3"
+      },
+      "run_v1/RESULT.json": {
+        "bytes": 10159,
+        "sha256": "eee02affced5b893e0c16063a41d695fbb38216929d849a95870962ad4adcde5",
+        "git_blob": "bfc552418a04fe3fa1ef18c93b4b31f578a28e2c"
+      },
+      "run_v1/RUN_RECEIPT.json": {
+        "bytes": 2128,
+        "sha256": "5b98d4f29bfa217d4ddbb853634d6d7b77c0b1dcde7f2582fc946b2d786f3dba",
+        "git_blob": "f8de80b1940f7c071c6e7a1b48dc659f5a8758f9"
+      }
+    },
+    "reported_integer_consistency": {
+      "A": {
+        "vectors": {
+          "bad": 361669,
+          "good": 4476,
+          "unresolved": 0
+        },
+        "resolved_at_bits": {
+          "32": 366145,
+          "64": 0,
+          "96": 0
+        },
+        "mass_partition_exact": true
+      },
+      "B": {
+        "vectors": {
+          "bad": 361665,
+          "good": 4480,
+          "unresolved": 0
+        },
+        "resolved_at_bits": {
+          "32": 366145,
+          "64": 0,
+          "96": 0
+        },
+        "mass_partition_exact": true
+      }
+    },
+    "union_fraction_matches_report": true,
+    "tail_upper_decimal": "0.000130876699292389221711210635",
+    "reported_wall_elapsed_ns": 3080005353,
+    "reported_cpu_elapsed_ns": 3073869980
+  }
+}
