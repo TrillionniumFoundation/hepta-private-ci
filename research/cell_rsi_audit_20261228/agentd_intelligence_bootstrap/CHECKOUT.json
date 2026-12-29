@@ -1,0 +1,55 @@
+[
+  {
+    "argv": [
+      "git",
+      "checkout",
+      "--detach",
+      "e5015a496f2f9a67975d40cd446439ed45cc4730"
+    ],
+    "returncode": 0,
+    "stderr": "HEAD is now at e5015a49 Integrate reviewed joint NDU research owner and finite-law upstream changes\n",
+    "stdout": "",
+    "wall_seconds": 1.4923448539993842
+  },
+  {
+    "argv": [
+      "git",
+      "write-tree"
+    ],
+    "returncode": 0,
+    "stderr": "",
+    "stdout": "28f702573e913d65b9075daa180a4c0f6dc6ee8d\n",
+    "wall_seconds": 0.2096806170011405
+  },
+  {
+    "argv": [
+      "git",
+      "status",
+      "--porcelain=v1"
+    ],
+    "returncode": 0,
+    "stderr": "",
+    "stdout": "",
+    "wall_seconds": 0.2397952620012802
+  },
+  {
+    "argv": [
+      "rg",
+      "--files",
+      "-g",
+      "AGENTS.md",
+      "-g",
+      "rust-toolchain.toml",
+      "-g",
+      "justfile",
+      "-g",
+      "Cargo.toml",
+      "codex-rs/hepta-agentd",
+      "codex-rs/.cargo"
+    ],
+    "returncode": 0,
+    "stderr": "",
+    "stdout": "codex-rs/hepta-agentd/Cargo.toml\n",
+    "wall_seconds": 0.004005800999948406
+  }
+]
