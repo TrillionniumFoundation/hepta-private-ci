@@ -41,3 +41,15 @@ The first accounting assertion incorrectly treated logical bytes and distinct re
 The first version uses nine forward calls and reuses eighteen full batches of fold-level features across the 27 seed/fold operations. The successor requires all 27 forward calls. Maximum retained feature storage for reuse is 1,751,040 B on DSADS, 424,704 B on MHEALTH, and zero for the successor. This count concerns arrays held between calls. It excludes live tensors, identity comparisons, model state and Python memory. The complete paired summary was byte-identical to the earlier reference. Both trial records were also equal after removing the added per-fold call statistics. The names of the three heads and results remain separate.
 
 [未解决 / 纯概念] This is specific to deterministic functions under a single fixed owner. It does not apply to cross-user caches, random bodies, mutable recurrent state between requests, different training modes, arbitrary framework modules or a change of implementation or numerical environment. PLAN_ZH.md records the comparison protocol. The number of avoided calls alone gives no speed guarantee.
+
+## Static route and isolated grouping cost
+
+[已验证] The receiver now restricts its equality search to the initial catalog. All three selected members run independently even if a future file happened to match another. Both versions still use their own immutable state and individual heads. The rerun covered cold delivery, all 54 head results, adoption, task reads and receipt reopen. The summary and both sets of measured readout records agree with the prior version. The Cargo checks used this exact receiver embedded at build time.
+
+The earlier four pairs in TIMING.md included a grouping search on the selected catalog. To reproduce those timings, use the script and receiver together from d1a4af1bee37d9e812bd5029f91025954551d6c3. To time only grouping, use the current receiver. Place the staged files in a sibling directory named portable/payload. From the Hepta root run the following in the same Python environment, with the path to this directory in SOURCE.
+
+```sh
+OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=2 "$PYTHON" -B -s - "$SOURCE" < "$SOURCE/group_profile.py"
+```
+
+[已验证] Each version used twelve alternating pairs of 128 calls per arm on restored frozen models. On the selected catalog the median block-average wall cost of searching was 0.9301 ms per call, and direct indexing cost 0.00052 ms. There is one grouping call per review. The observed cost difference is much smaller than the earlier selected-only wall variation. The selected-only timing variation remains unexplained. No whole-run speed gain is credited to this change.

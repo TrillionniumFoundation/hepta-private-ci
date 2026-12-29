@@ -164,7 +164,8 @@ def analyze(mode,state,paths,digest,parts,share):
     need(schema['source']==source_identities(),'source identities')
     seeds=schema['seeds'] if mode=='review'else [0]
     nets=[restore(s,parts[2+s])for s in seeds]
-    groups=group_models(nets,share)
+    # No equality search on the selected catalog. Each distinct seed runs directly.
+    groups=group_models(nets,share and state=='initial')
     with np.load(io.BytesIO(parts[0]),allow_pickle=False)as heads:
         need(len(heads.files)==108,'readout tensors')
         tasks={n:task(Path(p),n,schema,heads,nets,parts,mode,state,groups)for n,p in zip(['dsads','mhealth'],paths)}
