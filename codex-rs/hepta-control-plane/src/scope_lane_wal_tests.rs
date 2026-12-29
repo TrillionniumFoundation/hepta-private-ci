@@ -5,6 +5,7 @@ use std::io::Write;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
+use pretty_assertions::assert_eq;
 use tempfile::tempdir;
 
 use super::ScopeLaneFileWalV1;
@@ -140,6 +141,46 @@ fn file_wal_syncs_frames_and_repairs_torn_tail() {
     assert_eq!(entries[0].envelope, first);
     assert_eq!(entries[1].envelope, second);
     assert_eq!(entries[2].envelope, third);
+}
+
+#[test]
+fn file_wal_reopens_through_locked_handle_and_keeps_other_writers_out() {
+    let directory = must(tempdir());
+    let path = directory.path().join("locked-reopen-scope-lanes.wal");
+    let first = envelope("scope-a", "owner-a", /*generation_value*/ 1, "first");
+    let second = envelope("scope-a", "owner-a", /*generation_value*/ 1, "second");
+    let mut writer = must(ScopeLaneFileWalV1::open(&path));
+    let first_receipt = must(writer.append(first.clone()));
+    let second_receipt = must(writer.append(second.clone()));
+    let committed = writer.wal().clone();
+    assert!(matches!(
+        ScopeLaneFileWalV1::open(&path),
+        Err(ScopeLaneWalError::Busy)
+    ));
+    drop(writer);
+
+    // Reopening a nonempty WAL must replay through its newly locked handle.
+    // Windows rejects reads through a second handle while this lock is held.
+    let mut reopened = must(ScopeLaneFileWalV1::open(&path));
+    assert_eq!(reopened.wal(), &committed);
+    assert!(matches!(
+        ScopeLaneFileWalV1::open(&path),
+        Err(ScopeLaneWalError::Busy)
+    ));
+    assert_eq!(must(reopened.append(first)), first_receipt);
+    assert_eq!(must(reopened.append(second)), second_receipt);
+    assert_eq!(reopened.wal(), &committed);
+
+    must(reopened.append(envelope(
+        "scope-a",
+        "owner-a",
+        /*generation_value*/ 2,
+        "after-reopen",
+    )));
+    let extended = reopened.wal().clone();
+    drop(reopened);
+    let replay = must(ScopeLaneFileWalV1::open(&path));
+    assert_eq!(replay.wal(), &extended);
 }
 
 #[test]
@@ -285,4 +326,260 @@ fn torn_tail_recovery_can_append_again_without_overwriting_predecessor() {
     assert_eq!(entries.len(), 2);
     assert_eq!(entries[0].envelope, first);
     assert_eq!(entries[1].envelope, second);
+}
+
+#[cfg(unix)]
+#[test]
+fn file_wal_refuses_to_write_after_live_path_replacement() {
+    let directory = must(tempdir());
+    let path = directory.path().join("live-path.wal");
+    let orphaned = path.with_extension("orphaned");
+    let first = envelope("scope-a", "owner-a", /*generation_value*/ 1, "first");
+    let mut writer = must(ScopeLaneFileWalV1::open(&path));
+    must(writer.append(first.clone()));
+    let committed = writer.wal().clone();
+    let original_bytes = must(std::fs::read(&path));
+
+    // The lock still protects the old inode after a same-length replacement.
+    must(std::fs::rename(&path, &orphaned));
+    must(std::fs::copy(&orphaned, &path));
+    assert_eq!(
+        writer.append(envelope(
+            "scope-a", "owner-a", /*generation_value*/ 1, "next"
+        )),
+        Err(ScopeLaneWalError::Poisoned)
+    );
+    assert_eq!(writer.wal(), &committed);
+    assert_eq!(must(std::fs::read(&orphaned)), original_bytes);
+    assert_eq!(must(std::fs::read(&path)), original_bytes);
+
+    must(std::fs::remove_file(&path));
+    must(std::fs::rename(&orphaned, &path));
+    assert_eq!(writer.append(first), Err(ScopeLaneWalError::Poisoned));
+    assert_eq!(writer.wal(), &committed);
+    drop(writer);
+    assert_eq!(must(ScopeLaneFileWalV1::open(&path)).wal(), &committed);
+}
+
+#[cfg(unix)]
+#[test]
+fn file_wal_refuses_out_of_band_tail_growth_while_writer_is_live() {
+    let directory = must(tempdir());
+    let path = directory.path().join("external-growth.wal");
+    let first = envelope("scope-a", "owner-a", /*generation_value*/ 1, "first");
+    let mut writer = must(ScopeLaneFileWalV1::open(&path));
+    must(writer.append(first.clone()));
+    let committed = writer.wal().clone();
+    let mut other = must(OpenOptions::new().append(true).open(&path));
+    must(other.write_all(b"unexpected"));
+    must(other.sync_all());
+    let damaged_bytes = must(std::fs::read(&path));
+
+    assert_eq!(
+        writer.append(envelope(
+            "scope-a", "owner-a", /*generation_value*/ 1, "next"
+        )),
+        Err(ScopeLaneWalError::Poisoned)
+    );
+    assert_eq!(writer.append(first), Err(ScopeLaneWalError::Poisoned));
+    assert_eq!(writer.wal(), &committed);
+    assert_eq!(must(std::fs::read(&path)), damaged_bytes);
+    drop(other);
+    drop(writer);
+    assert!(matches!(
+        ScopeLaneFileWalV1::open(&path),
+        Err(ScopeLaneWalError::FrameTooLarge)
+    ));
+    assert_eq!(must(std::fs::read(&path)), damaged_bytes);
+}
+
+#[cfg(unix)]
+#[test]
+fn file_wal_refuses_a_duplicate_after_live_truncation() {
+    let directory = must(tempdir());
+    let path = directory.path().join("live-truncation.wal");
+    let first = envelope("scope-a", "owner-a", /*generation_value*/ 1, "first");
+    let mut writer = must(ScopeLaneFileWalV1::open(&path));
+    must(writer.append(first.clone()));
+    let committed = writer.wal().clone();
+    let original_len = must(std::fs::metadata(&path)).len();
+    let other = must(OpenOptions::new().write(true).open(&path));
+    must(other.set_len(original_len - 1));
+    must(other.sync_all());
+    let damaged_bytes = must(std::fs::read(&path));
+
+    assert_eq!(writer.append(first), Err(ScopeLaneWalError::Poisoned));
+    assert_eq!(writer.wal(), &committed);
+    assert_eq!(must(std::fs::read(&path)), damaged_bytes);
+}
+
+#[cfg(unix)]
+#[test]
+fn file_wal_refuses_a_live_hardlink_and_latches_poison() {
+    let directory = must(tempdir());
+    let path = directory.path().join("live-hardlink.wal");
+    let alias = directory.path().join("wal-alias");
+    let first = envelope("scope-a", "owner-a", /*generation_value*/ 1, "first");
+    let mut writer = must(ScopeLaneFileWalV1::open(&path));
+    must(writer.append(first.clone()));
+    let committed = writer.wal().clone();
+    let original_bytes = must(std::fs::read(&path));
+    must(std::fs::hard_link(&path, &alias));
+
+    assert_eq!(
+        writer.append(first.clone()),
+        Err(ScopeLaneWalError::Poisoned)
+    );
+    must(std::fs::remove_file(&alias));
+    assert_eq!(writer.append(first), Err(ScopeLaneWalError::Poisoned));
+    assert_eq!(writer.wal(), &committed);
+    assert_eq!(must(std::fs::read(&path)), original_bytes);
+}
+
+#[cfg(unix)]
+#[test]
+fn file_wal_refuses_shared_permissions_while_writer_is_live() {
+    use std::os::unix::fs::PermissionsExt;
+
+    let directory = must(tempdir());
+    let path = directory.path().join("live-permissions.wal");
+    let first = envelope("scope-a", "owner-a", /*generation_value*/ 1, "first");
+    let mut writer = must(ScopeLaneFileWalV1::open(&path));
+    must(writer.append(first.clone()));
+    let committed = writer.wal().clone();
+    let original_bytes = must(std::fs::read(&path));
+    must(std::fs::set_permissions(
+        &path,
+        std::fs::Permissions::from_mode(/*mode*/ 0o640),
+    ));
+
+    assert_eq!(
+        writer.append(first.clone()),
+        Err(ScopeLaneWalError::Poisoned)
+    );
+    must(std::fs::set_permissions(
+        &path,
+        std::fs::Permissions::from_mode(/*mode*/ 0o600),
+    ));
+    assert_eq!(writer.append(first), Err(ScopeLaneWalError::Poisoned));
+    assert_eq!(writer.wal(), &committed);
+    assert_eq!(must(std::fs::read(&path)), original_bytes);
+}
+
+#[test]
+fn file_wal_rejects_a_corrupt_complete_frame_without_truncating() {
+    let directory = must(tempdir());
+    let path = directory.path().join("corrupt-complete-frame.wal");
+    let mut writer = must(ScopeLaneFileWalV1::open(&path));
+    must(writer.append(envelope(
+        "scope-a", "owner-a", /*generation_value*/ 1, "first",
+    )));
+    drop(writer);
+    let mut corrupted = must(std::fs::read(&path));
+    *corrupted.last_mut().expect("complete frame checksum") ^= 1;
+    must(std::fs::write(&path, &corrupted));
+
+    assert!(matches!(
+        ScopeLaneFileWalV1::open(&path),
+        Err(ScopeLaneWalError::CorruptFrame)
+    ));
+    assert_eq!(must(std::fs::read(&path)), corrupted);
+}
+
+#[test]
+fn file_wal_rejects_the_legacy_header_without_rewriting_it() {
+    let directory = must(tempdir());
+    let path = directory.path().join("legacy-header.wal");
+    drop(must(ScopeLaneFileWalV1::open(&path)));
+    let legacy = b"HEPTA-CONTROL-SCOPE-WAL-V1\0";
+    must(std::fs::write(&path, legacy));
+
+    assert!(matches!(
+        ScopeLaneFileWalV1::open(&path),
+        Err(ScopeLaneWalError::CorruptHeader)
+    ));
+    assert_eq!(must(std::fs::read(&path)), legacy.to_vec());
+}
+
+#[test]
+fn file_wal_failed_validation_preserves_the_durable_projection() {
+    let directory = must(tempdir());
+    let path = directory.path().join("failed-validation.wal");
+    let first = envelope("scope-a", "owner-a", /*generation_value*/ 2, "first");
+    let mut writer = must(ScopeLaneFileWalV1::open(&path));
+    let receipt = must(writer.append(first.clone()));
+    let committed = writer.wal().clone();
+    let committed_len = must(std::fs::metadata(&path)).len();
+
+    assert_eq!(
+        writer.append(envelope(
+            "scope-a",
+            "owner-b",
+            /*generation_value*/ 3,
+            "wrong-owner"
+        )),
+        Err(ScopeLaneWalError::OwnerConflict)
+    );
+    assert_eq!(
+        writer.append(envelope(
+            "scope-a",
+            "owner-a",
+            /*generation_value*/ 1,
+            "old-generation"
+        )),
+        Err(ScopeLaneWalError::GenerationRegression)
+    );
+    assert_eq!(writer.wal(), &committed);
+    assert_eq!(must(std::fs::metadata(&path)).len(), committed_len);
+    assert_eq!(must(writer.append(first)), receipt);
+    must(writer.append(envelope(
+        "scope-a", "owner-a", /*generation_value*/ 3, "valid",
+    )));
+    let extended = writer.wal().clone();
+    drop(writer);
+    assert_eq!(must(ScopeLaneFileWalV1::open(&path)).wal(), &extended);
+}
+
+#[cfg(windows)]
+#[test]
+fn file_wal_windows_sharing_blocks_live_rename_and_same_length_replacement() {
+    let directory = must(tempdir());
+    let path = directory.path().join("windows-live-path.wal");
+    let renamed = directory.path().join("windows-renamed.wal");
+    let replacement = directory.path().join("windows-replacement.wal");
+    let first = envelope("scope-a", "owner-a", /*generation_value*/ 1, "first");
+    let receipt = {
+        let mut writer = must(ScopeLaneFileWalV1::open(&path));
+        must(writer.append(first.clone()))
+    };
+    // Prepare a distinct, same-length file before taking the exclusive lock.
+    let original_bytes = must(std::fs::read(&path));
+    must(std::fs::write(&replacement, &original_bytes));
+    let mut writer = must(ScopeLaneFileWalV1::open(&path));
+    let committed = writer.wal().clone();
+
+    assert!(std::fs::rename(&path, &renamed).is_err());
+    assert!(!renamed.exists());
+    assert!(std::fs::rename(&replacement, &path).is_err());
+    assert!(replacement.exists());
+    assert_eq!(
+        must(std::fs::metadata(&path)).len(),
+        original_bytes.len() as u64
+    );
+    assert_eq!(writer.wal(), &committed);
+    assert_eq!(must(writer.append(first)), receipt);
+    assert!(matches!(
+        ScopeLaneFileWalV1::open(&path),
+        Err(ScopeLaneWalError::Busy)
+    ));
+
+    drop(writer);
+    assert_eq!(must(std::fs::read(&path)), original_bytes);
+    assert_eq!(must(std::fs::read(&replacement)), original_bytes);
+    // The same operations must succeed once the guarding handle is closed.
+    must(std::fs::rename(&replacement, &path));
+    assert!(!replacement.exists());
+    must(std::fs::rename(&path, &renamed));
+    must(std::fs::rename(&renamed, &path));
+    assert_eq!(must(ScopeLaneFileWalV1::open(&path)).wal(), &committed);
 }

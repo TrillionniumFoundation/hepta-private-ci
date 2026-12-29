@@ -20,6 +20,7 @@ use std::io::Seek;
 use std::io::SeekFrom;
 use std::io::Write;
 use std::path::Path;
+use std::path::PathBuf;
 
 use codex_hepta_types::AuthorityPosture;
 use codex_hepta_types::Digest32;
@@ -33,6 +34,11 @@ use rustix::fs::OFlags;
 use rustix::fs::open;
 #[cfg(unix)]
 use rustix::fs::openat;
+
+#[path = "scope_lane_wal_fence.rs"]
+mod fence;
+
+use fence::verify_live_writer_path;
 
 const MAGIC: &[u8; 8] = b"HCSLWA01";
 const HEADER_BYTES: usize = MAGIC.len();
@@ -299,14 +305,18 @@ impl ScopeLaneWalV1 {
 /// every successful append reaches `sync_all` before the projection advances.
 pub struct ScopeLaneFileWalV1 {
     file: LockedFile,
+    path: PathBuf,
+    expected_len: u64,
     wal: ScopeLaneWalV1,
     poisoned: bool,
 }
 
 impl ScopeLaneFileWalV1 {
     pub fn open(path: impl AsRef<Path>) -> Result<Self, ScopeLaneWalError> {
+        let requested_path = path.as_ref();
+        let path = std::path::absolute(requested_path)?;
         #[cfg(unix)]
-        let (file, directory) = open_unix_wal(path.as_ref())?;
+        let (file, directory) = open_unix_wal(requested_path)?;
         #[cfg(not(unix))]
         let file = {
             // Windows append-only handles cannot truncate incomplete tails.
@@ -314,10 +324,15 @@ impl ScopeLaneFileWalV1 {
             let mut options = OpenOptions::new();
             options.create(true).truncate(false).read(true);
             #[cfg(windows)]
-            options.write(true);
+            {
+                use std::os::windows::fs::OpenOptionsExt;
+                options
+                    .write(true)
+                    .share_mode(fence::WINDOWS_WAL_SHARE_MODE);
+            }
             #[cfg(not(windows))]
             options.append(true);
-            options.open(path.as_ref())?
+            options.open(&path)?
         };
         let mut file = LockedFile::acquire(file)?;
         #[cfg(unix)]
@@ -330,6 +345,7 @@ impl ScopeLaneFileWalV1 {
             }
         }
         let physical_len = file.0.metadata().map_err(ScopeLaneWalError::from)?.len();
+        verify_live_writer_path(&path, &file.0, physical_len)?;
         if physical_len == 0 {
             // Persist the filename before the first header write. If directory
             // sync fails, the next open can retry while the file is still empty.
@@ -366,6 +382,7 @@ impl ScopeLaneFileWalV1 {
         while offset < physical_len {
             let remaining = physical_len - offset;
             if remaining < 4 {
+                verify_live_writer_path(&path, &file.0, physical_len)?;
                 truncate_tail(&mut file.0, offset)?;
                 break;
             }
@@ -384,6 +401,7 @@ impl ScopeLaneFileWalV1 {
                 .and_then(|value| value.checked_add(32))
                 .ok_or(ScopeLaneWalError::FrameTooLarge)?;
             if remaining < frame_bytes {
+                verify_live_writer_path(&path, &file.0, physical_len)?;
                 truncate_tail(&mut file.0, offset)?;
                 break;
             }
@@ -422,8 +440,11 @@ impl ScopeLaneFileWalV1 {
         file.0
             .seek(SeekFrom::End(0))
             .map_err(ScopeLaneWalError::from)?;
+        verify_live_writer_path(&path, &file.0, offset)?;
         Ok(Self {
             file,
+            path,
+            expected_len: offset,
             wal,
             poisoned: false,
         })
@@ -441,19 +462,31 @@ impl ScopeLaneFileWalV1 {
         if self.poisoned {
             return Err(ScopeLaneWalError::Poisoned);
         }
+        if let Err(error) = verify_live_writer_path(&self.path, &self.file.0, self.expected_len) {
+            self.poisoned = true;
+            return Err(error);
+        }
         let (receipt, pending) = self.wal.prepare_append(&envelope)?;
         let Some(entry) = pending else {
             return Ok(receipt);
         };
         let body = encode_entry_body(&entry);
+        let expected_len = self
+            .expected_len
+            .checked_add(4 + body.len() as u64 + 32)
+            .ok_or(ScopeLaneWalError::FrameTooLarge)?;
         // If write/fsync fails, a partial physical frame may be present.
         // Poison this open handle until a fresh locked reopen repairs its tail.
         self.poisoned = true;
         append_frame(&mut self.file.0, &body)?;
+        // A lock follows its inode, not a pathname replaced during the write.
+        // Check the predicted frame length before advancing or acknowledging.
+        verify_live_writer_path(&self.path, &self.file.0, expected_len)?;
         let committed = self.wal.append(envelope)?;
         if committed != receipt {
             return Err(ScopeLaneWalError::CorruptEntryDigest);
         }
+        self.expected_len = expected_len;
         self.poisoned = false;
         Ok(receipt)
     }
