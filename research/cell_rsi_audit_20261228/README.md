@@ -195,6 +195,16 @@ HeptaRuntime 对确切 Core／object／最终 shared ELF 实际执行独立模�
 
 交付审阅还修复了证据核验器的真实问题：首版使用 `assert`，会被 Python `-O` 移除；现全部改为显式拒绝。隔离副本的一字节 SMT 篡改在普通与优化模式下均退出 1，原包两种模式均通过，首版及四个实际控制结果全部保留。根端再次只读核验最终 **115 个清单文件**、5 个查询、源码冻结与完整回归日志通过，未重新执行 ELF 或 solver。
 
+### 原冻结读出进入 HIA
+
+新增 [native_memory_readout/README.md](native_memory_readout/README.md) 完成同一七参数模型的两个读出权重及偏置原生化。51-op、单块 unsigned 入口返回偏置 Q51；对原 Q12 hard state 与 one-hot query，原参数和中间运算均能精确表示，因此解码后保持原 F64 函数，未使用事后 ridge head 或重新训练。
+
+确切 Core／object／最终 ELF 通过独立模型检查：一项 SAT 非空前提、四项 UNSAT 违反查询，`producer_reemission_used=false`。ELF 为 13,728 字节，SHA-256 `11f10cc6319dc452ef3228286a242adce3a875aac48b401b586e96e58f5210de`；验证模型耗时 4.883526 秒。实际随后加载这个映像，完成 **262,443 次调用，0 mismatch**：16,472 个合法结果逐位等于原 F64 读出，245,971 个非法输入拒绝；另有 12 个宿主参数拒绝未调用原生核。
+
+实际循环及日志同步耗时 2.092528 秒、CPU 2.072245 秒、峰值 RSS 18,944 KiB，supervisor 总耗时 4.796 秒。独立保存字节审阅再次核查全部请求／返回、5 份 SMT 查询、源冻结及原 12 个查询，未调用 ELF 或 solver；最终42项文件清单在 Python 优化模式下也通过。源审阅发现的失败路径 query 数误报在首次运行前修复，传输拒绝与恢复单独保留。
+
+同一原始查询子集中，overwrite／dense 两组各4条 payload 正确，污染组仍只有2/4；其原 affine readout 的 MSE 分别为 0.001684446559、0.002388567587、0.687194717549，未把 identity-read 指标替换进来。这里使用此前实际原生回放所保存的最终状态，三核的分阶段执行证据仍需与一次完整组合流水线区分。自然 encoder、HIA 训练、普通 host 接线和错误来源核验继续分别验收。
+
 ## 局部信用何时能成为有效学习信号
 
 新增 [credit_identifiability/THEORY.md](credit_identifiability/THEORY.md) 正面处理“全局 NDU 加局部信用是否足以学习”这一缺口。首先构造两个观测上完全相同的环境：A=B 且均匀，环境一 Y=A，环境二 Y=B；在观测分布上都看到 A=B=Y，但干预 do(A=1,B=0) 的结果分别为 1 和 0。因此仅从记录、签名或共现关系不能识别细胞的因果贡献。需要合法随机探索、可识别的结构条件或明确限制的学习目标。

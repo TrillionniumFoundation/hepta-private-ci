@@ -1,0 +1,105 @@
+{
+  "execution": {
+    "created_unix_ms": 1798520237816,
+    "host": "x230",
+    "job_id": "1a2c028eef8-49c7-11953",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_matches_result": true,
+    "stdout_sha256": "128e0dd1867d8b9816963d2ecb605b77c3a1c1bf88e57ffea61ad7f8228ca60d",
+    "supervisor_elapsed_ms": 4796,
+    "terminal": {
+      "at_unix_ms": 1798520242612,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a2c028eef8-49c7-11953",
+      "launch_nonce": "85d61f35af0051d043d8907060e8959d",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 6256,
+          "stored": 6256
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    }
+  },
+  "first_preparation_rejection": {
+    "error_code": "INVALID_ARGUMENT",
+    "job_created": false,
+    "message": "executable `python3` must be an absolute path without parent traversal"
+  },
+  "local_transfer_attempt": {
+    "first_failure": "Argument list too long (os error 7) before process creation",
+    "native_job_repeated": false,
+    "recovery": "Version-pinned 64KiB remote chunks, separate local writes, full compressed and decompressed SHA256 verified"
+  },
+  "preparation": {
+    "created_unix_ms": 1798520210459,
+    "host": "x230",
+    "job_id": "1a2c028841b-49c7-1193c",
+    "stderr": "",
+    "stdout": "{\"ok\": true, \"files\": 19, \"bytes\": 165161, \"execution_freeze_sha256\": \"339e31377fb367667b4ef2ea79e78b4d4eed9ad3908a0d805d660d8643ad3b2c\"}\n",
+    "terminal": {
+      "at_unix_ms": 1798520211122,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a2c028841b-49c7-1193c",
+      "launch_nonce": "4dcb890910810c681bc55b276d60a41f",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 138,
+          "stored": 138
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    }
+  },
+  "projection": "Original launch arguments and host account paths retained privately. Public job ids, real terminal state and output hashes are unchanged.",
+  "raw_private_sha256": "6334712db459c594b2c888badde998d6e35c9c45b8d2715cb93fb3e31b8d39ad",
+  "schema": "hepta.cell.native-readout.process-observations.v1"
+}
