@@ -1,0 +1,69 @@
+use std::error::Error as StdError;
+use std::fmt;
+
+use codex_hepta_types::AuthorityPosture;
+use codex_hepta_types::Digest32;
+use codex_hepta_types::Revision;
+use codex_hepta_types::StableId;
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum ControlMode {
+    Ready,
+    Quarantined,
+    Recovering,
+    RollbackRequested,
+}
+
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct ControlState {
+    pub revision: Revision,
+    pub authority_epoch: u64,
+    pub mode: ControlMode,
+    pub configuration_digest: Digest32,
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum ControlAction {
+    Quarantine,
+    BeginRecovery,
+    RequestRollback,
+    MarkReady,
+}
+
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct ControlIntent {
+    pub operation_id: StableId,
+    pub expected_revision: Revision,
+    pub expected_authority_epoch: u64,
+    pub action: ControlAction,
+    pub payload_digest: Digest32,
+}
+
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct ControlReceipt {
+    pub operation_id: StableId,
+    pub previous_revision: Revision,
+    pub next_revision: Revision,
+    pub mode: ControlMode,
+    pub state_digest: Digest32,
+    pub authority: AuthorityPosture,
+}
+
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub enum Error {
+    EmptyDigest(&'static str),
+    ZeroAuthorityEpoch,
+    StaleRevision,
+    StaleAuthorityEpoch,
+    InvalidTransition,
+    RevisionOverflow,
+}
+
+impl fmt::Display for Error {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        write!(formatter, "{self:?}")
+    }
+}
+
+impl StdError for Error {}
+
