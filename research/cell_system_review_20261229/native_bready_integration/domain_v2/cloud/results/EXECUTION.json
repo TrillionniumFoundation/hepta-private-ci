@@ -1,0 +1,44 @@
+{
+  "all_commands_passed": true,
+  "commands": [
+    {
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "tools.hcsn.native_bready_20261229.test_domain_v2",
+        "-v"
+      ],
+      "return_code": 0,
+      "stderr_bytes": 794,
+      "stdout_bytes": 0,
+      "wall_ns": "119965406"
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "tools.hcsn.native_bready_20261229.qualify_domain_v2",
+        "--image",
+        "research/cell_system_review_20261229/native_bready_integration/witness/candidate.so",
+        "--original-grid",
+        "research/cell_system_review_20261229/native_bready_integration/cloud/results/qualification/COEFFICIENT_GRID.json",
+        "--output",
+        "result/qualification"
+      ],
+      "return_code": 0,
+      "stderr_bytes": 0,
+      "stdout_bytes": 2267,
+      "wall_ns": "5686274294"
+    }
+  ],
+  "error": null,
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "request_id": "cell-rsi-bready-domain-1596-v2",
+  "rsi_established": false,
+  "schema": "hepta.affine-witness.domain-cloud-execution.v2",
+  "source_payload_sha256": "6bdb1de3dca8430f725e9043a50b07e0fb99cad5b20c7e2b594f8d24d96d73c7"
+}
