@@ -1,0 +1,135 @@
+--- a/OWNER.template.py
++++ b/OWNER.template.py
+@@ -19,7 +19,7 @@
+ READ, WRITTEN = 0, 0
+ CHILD = None
+ CREATED = False
+-STATE = {"schema": "ndu.multitarget-initial-owner.v1", "complete": False,
++STATE = {"schema": "ndu.alpha-state-owner.v1", "complete": False,
+          "capture_complete": False, "scientific_pass": False, "first_error": None,
+          "later_errors": [], "cleanup_errors": [], "child_attempts": 0,
+          "source_before": [], "source_after": [], "counts": {}, "artifact_rows": [], "writes": []}
+@@ -182,34 +182,55 @@
+     value = json.loads(raw)
+     if name == "result/RESULT.json":
+         STATE["scientific_result"] = {k: value.get(k) for k in
+-            ("complete", "passed", "first_error", "cleanup_errors", "wall_seconds", "dependencies",
+-             "candidate_solves", "direct_threshold_calls", "slsqp_calls", "vertex_support_calls")}
+-        if (not value.get("complete") or not value.get("passed") or value.get("first_error") is not None
+-                or value.get("cleanup_errors")
+-                or [row.get("name") for row in value.get("cases", [])] != CFG["case_names"]
++            ("complete", "passed", "first_error", "cleanup_errors", "wall_seconds", "dependencies", "counts")}
++        expected_counts = {"candidate_solves": 17, "direct_full": 2, "oracle_values": 53,
++                           "vertex_support_calls": 19, "augmentation_attempts": 28,
++                           "augmentation_successes": 22, "expected_rejections": 6}
++        cases = value.get("cases", [])
++        if (value.get("schema") != "ndu.alpha-state-qualification.v1"
++                or value.get("complete") is not True or value.get("passed") is not True
++                or value.get("first_error") is not None or value.get("cleanup_errors")
++                or value.get("all_checks_pass") is not True
++                or [row.get("name") for row in cases] != CFG["case_names"]
++                or any(row.get("complete") is not True or not row.get("checks")
++                       or any(check.get("pass") is not True for check in row["checks"]) for row in cases)
++                or value.get("counts") != expected_counts
+                 or value.get("dependencies") != {"numpy": "2.3.5", "scipy": "1.16.3"}
+-                or value.get("candidate_solves") != 12 or value.get("direct_threshold_calls") != 68
+-                or value.get("slsqp_calls") != 8 or not 0 <= value.get("vertex_support_calls", -1) <= 20
+-                or value.get("encoder_forward_backward") != 0 or value.get("neural_forward_backward") != 0
+-                or value.get("physical_generation") != 0 or value.get("old_qualification_replays") != 0
+-                or value.get("law_parameter_derivatives_supported") is not False
+-                or value.get("formal_interval_certificate") is not False):
+-            raise RuntimeError("fixed multi-target initial-state scientific protocol did not pass")
++                or value.get("learned_encoder_forward_backward") != 0
++                or value.get("neural_forward_backward") != 0 or value.get("physical_generation") != 0
++                or value.get("old_menu_replays") != 0 or value.get("native_account_claim") is not False
++                or value.get("formal_interval_certificate") is not False
++                or value.get("all_results_observed_f64") is not True
++                or value.get("allowlist") != CFG["scientific_output_allowlist"]):
++            raise RuntimeError("fixed alpha-state scientific protocol did not pass")
+         STATE["scientific_pass"] = True
+-    elif name.endswith(".candidate.json"):
+-        count = value["counts"]
+-        STATE["counts"][name] = {"counts": count, "outer_updates": value["outer_updates"],
+-                                 "line_bisections": value["line_bisections"], "status": value["status"]}
+-        if (not value["complete"] or value["status"] != "ObservedGapAccepted"
+-                or not value["final_gate"]["accepted"]
+-                or count["evaluation_attempts"] > 10753 or value["outer_updates"] > 256
+-                or value["line_bisections"] > 10240 or count["water_row_attempts"] > 4*10753
++    elif name.startswith("result/SOLVE_"):
++        actual = value["actual"]
++        count = actual["counts"]
++        STATE["counts"][name] = {"counts": count, "outer_updates": actual["outer_updates"],
++                                 "line_bisections": actual["line_bisections"], "status": actual["status"]}
++        if (actual["complete"] is not True or actual["status"] != "ObservedGapAccepted"
++                or actual["first_error"] is not None or actual["final_gate"]["accepted"] is not True
++                or count["evaluation_attempts"] > 10753 or actual["outer_updates"] > 256
++                or actual["line_bisections"] > 10240 or count["water_row_attempts"] > 4*10753
+                 or count["water_demand_calls"] > 4*50*10753 or count["threshold_calls"] > 4*4*50*10753):
+             raise RuntimeError("candidate original acceptance/count gate failed")
+-    elif name.endswith(".oracle.json"):
+-        STATE["counts"][name] = value["counts"]
+-        if value["counts"]["value_attempts"] > 900:
+-            raise RuntimeError("oracle actual count exceeded fixed cap")
++    elif name.startswith("result/CASE_"):
++        index = int(Path(name).stem.split("_")[1])
++        if (value.get("name") != CFG["case_names"][index] or value.get("complete") is not True
++                or not value.get("checks") or any(row.get("pass") is not True for row in value["checks"])):
++            raise RuntimeError("fixed alpha case did not complete or compare successfully")
++    elif name == "result/ORACLE_LOG.json":
++        rows = value["queries"]
++        counts = [row["counts"] for row in rows]
++        attempts = sum(row["implicit_brent_attempts"] for row in counts)
++        residuals = sum(row["implicit_residual_calls"] for row in counts)
++        STATE["counts"][name] = {"queries": len(rows), "root_attempts": attempts, "residual_calls": residuals}
++        if (len(rows) != 53 or attempts > 265 or residuals > 26500
++                or attempts != value["implicit_root_attempts"] or residuals != value["implicit_residual_calls"]
++                or any(row.get("complete") is not True or row.get("current") is not None for row in rows)
++                or any(row["value_attempts"] != 1 or row["value_completions"] != 1 for row in counts)):
++            raise RuntimeError("independent alpha qualification value/root inventory failed")
+     elif name == "logs/LAUNCHER_RESULT.json":
+         STATE["launcher"] = value
+         if (not value["complete"] or value["first_error"] is not None or value["cleanup_errors"]
+@@ -256,8 +277,8 @@
+         raise ValueError("original deployment stdin pin mismatch")
+     package = json.loads(payload)
+     members = {r["filename"]: r for r in package["files"]}
+-    if (len(members) != 43 or len(package["files"]) != 43 or package["entry"]["source_freeze"]["sha256"] != CFG["freeze_sha256"]
+-            or package["entry"]["module"] != "multitarget_control.qualify"):
++    if (len(members) != 30 or len(package["files"]) != 30 or package["entry"]["source_freeze"]["sha256"] != CFG["freeze_sha256"]
++            or package["entry"]["module"] != "alpha_qualify"):
+         raise ValueError("source bundle/freeze binding mismatch")
+     for row in members.values():
+         raw = row["content"].encode()
+@@ -310,8 +331,8 @@
+             raw, after = read(Path(before["path"]), before["bytes"], before)
+             del raw
+             STATE["source_after"].append(after)
+-        if len(STATE["source_before"]) != 12 or STATE["source_after"] != STATE["source_before"]:
+-            raise RuntimeError("twelve source/freeze records before/after mismatch")
++        if len(STATE["source_before"]) != 16 or STATE["source_after"] != STATE["source_before"]:
++            raise RuntimeError("sixteen source/freeze records before/after mismatch")
+         for label, cap, single in (("launcher", 65536, True), ("interpreter", 128*1024*1024, False)):
+             before = STATE[label+"_before"]
+             raw, STATE[label+"_after"] = read(Path(before["path"]), cap, before, single=single)
+@@ -325,7 +346,7 @@
+                 seen = []
+                 for entry in entries:
+                     seen.append(entry.name)
+-                    if len(seen) > 29 or entry.name not in expected:
++                    if len(seen) > 37 or entry.name not in expected:
+                         raise RuntimeError("unexpected scientific artifact; no silent omission")
+         for name in CFG["archive_members"]:
+             path = ROOT/name
+@@ -343,10 +364,10 @@
+         missing = [r["member"] for r in STATE["artifact_rows"] if r.get("missing") and not r.get("optional")]
+         if missing:
+             fail(RuntimeError("fixed artifacts absent: "+repr(missing)), "inventory")
+-        index = write_json(ROOT/"ARTIFACT_INDEX.json", {"schema": "ndu.multitarget-initial-index.v1",
++        index = write_json(ROOT/"ARTIFACT_INDEX.json", {"schema": "ndu.alpha-state-index.v1",
+                            "files": STATE["artifact_rows"], "first_error": STATE["first_error"],
+                            "scientific_pass": STATE["scientific_pass"], "child_attempts": STATE["child_attempts"]})
+-        archive_path = ROOT/"artifacts/MULTITARGET_INITIAL_COMPLETE.tar.gz"
++        archive_path = ROOT/"artifacts/ALPHA_STATE_COMPLETE.tar.gz"
+         with closing(Sink(archive_path, CFG["archive_cap"]), "archive_fd_close") as sink:
+             with closing(gzip.GzipFile(filename="", mode="wb", fileobj=sink, compresslevel=6, mtime=0), "gzip_close") as zipped:
+                 with closing(tarfile.open(fileobj=zipped, mode="w|"), "tar_close") as archive:
