@@ -1,0 +1,78 @@
+hia-asm.v1 hepta.hia.program.v9 hcsn_q24_identity
+fn q24_identity(code:readbuf,table:readbuf,out:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(code:readbuf,table:readbuf,out:mutbuf)
+  start:usize = const() {"value":96}
+  zero:usize = const() {"value":0}
+  jump next(code,table,out,start,zero)
+block next(src:readbuf,book:readbuf,dst:mutbuf,i:usize,j:usize)
+  end:usize = buffer.len(src)
+  done:bool = compare.eq(i,end)
+  branch done finish() address(src,book,dst,i,j)
+block address(s:readbuf,b:readbuf,d:mutbuf,p:usize,q:usize)
+  nil:u64 = const() {"value":0}
+  item:u64 = buffer.load.u64.le(s,p)
+  empty:bool = compare.eq(item,nil)
+  base:usize = const() {"value":0}
+  branch empty finish() lane(s,b,d,p,q,item,base)
+block lane(a:readbuf,weights:readbuf,z:mutbuf,here:usize,cursor:usize,slot:u64,col:usize)
+  unit:u64 = const() {"value":4096}
+  step:u64 = const() {"value":12288}
+  span:usize = const() {"value":96}
+  width:usize = const() {"value":8}
+  offset:u64 = int.sub.checked(slot,unit)
+  phrase:u64 = int.div.checked(offset,step)
+  h:usize = int.cast(phrase) {"mode":"checked"}
+  line:usize = int.mul.checked(h,span)
+  pos:usize = int.add.checked(line,col)
+  weak:usize = int.add.checked(pos,width)
+  maskpos:usize = int.add.checked(weak,width)
+  val:u64 = buffer.load.u64.le(weights,pos)
+  flag:u64 = buffer.load.u64.le(weights,weak)
+  mask:u64 = buffer.load.u64.le(weights,maskpos)
+  no:u64 = const() {"value":0}
+  check:bool = compare.ne(flag,no)
+  branch check search(a,weights,z,here,cursor,slot,col,val,phrase,mask,span) emit(a,weights,z,here,cursor,slot,col,val)
+block search(codes:readbuf,words:readbuf,output:mutbuf,ii:usize,jj:usize,tag:u64,column:usize,value:u64,identity:u64,provenance:u64,k:usize)
+  limit:usize = buffer.len(codes)
+  complete:bool = compare.eq(k,limit)
+  absent:u64 = const() {"value":0}
+  branch complete emit(codes,words,output,ii,jj,tag,column,absent) peer(codes,words,output,ii,jj,tag,column,value,identity,provenance,k)
+block peer(x:readbuf,tab:readbuf,y:mutbuf,si:usize,di:usize,id:u64,axis:usize,v:u64,own:u64,flags:u64,m:usize)
+  peerword:u64 = buffer.load.u64.le(x,m)
+  blank:u64 = const() {"value":0}
+  stop:bool = compare.eq(peerword,blank)
+  branch stop emit(x,tab,y,si,di,id,axis,blank) overlap(x,tab,y,si,di,id,axis,v,own,flags,m,peerword)
+block overlap(u:readbuf,rows:readbuf,result:mutbuf,f:usize,g:usize,label:u64,channel:usize,w:u64,phraseid:u64,bits:u64,n:usize,other:u64)
+  shift:u64 = const() {"value":4096}
+  denom:u64 = const() {"value":12288}
+  length:usize = const() {"value":96}
+  skip:usize = const() {"value":16}
+  stride:usize = const() {"value":8}
+  none:u64 = const() {"value":0}
+  token:u64 = int.sub.checked(other,shift)
+  index:u64 = int.div.checked(token,denom)
+  distinct:bool = compare.ne(index,phraseid)
+  num:usize = int.cast(index) {"mode":"checked"}
+  row:usize = int.mul.checked(num,length)
+  startcol:usize = int.add.checked(row,channel)
+  target:usize = int.add.checked(startcol,skip)
+  active:u64 = buffer.load.u64.le(rows,target)
+  shared:u64 = bit.and(active,bits)
+  same:bool = compare.ne(shared,none)
+  keep:bool = bool.and(same,distinct)
+  after:usize = int.add.checked(n,stride)
+  branch keep emit(u,rows,result,f,g,label,channel,w) search(u,rows,result,f,g,label,channel,w,phraseid,bits,after)
+block emit(input:readbuf,record:readbuf,sink:mutbuf,index0:usize,dest:usize,current:u64,component:usize,answer:u64)
+  _ = buffer.store.u64.le(sink,dest,answer)
+  each:usize = const() {"value":8}
+  pitch:usize = const() {"value":24}
+  stopcol:usize = const() {"value":96}
+  newdest:usize = int.add.checked(dest,each)
+  newcol:usize = int.add.checked(component,pitch)
+  nextid:usize = int.add.checked(index0,each)
+  last:bool = compare.eq(newcol,stopcol)
+  branch last next(input,record,sink,nextid,newdest) lane(input,record,sink,index0,newdest,current,newcol)
+block finish()
+  ok:u32 = const() {"value":0}
+  ret(ok)
+end
