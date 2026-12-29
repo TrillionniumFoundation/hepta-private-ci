@@ -1,0 +1,606 @@
+diff --git a/codex-rs/hepta-agentd/src/intelligence_ingress.rs b/codex-rs/hepta-agentd/src/intelligence_ingress.rs
+index ffbe3b17e4dd1926ba87dfeea7764c9b30ff08e4..3771b9790859f97082e4c386422f2efb6e56936d 100644
+--- a/codex-rs/hepta-agentd/src/intelligence_ingress.rs
++++ b/codex-rs/hepta-agentd/src/intelligence_ingress.rs
+@@ -125,10 +125,14 @@ impl AgentdIntelligenceInvocationV1 {
+ /// their authoritative owners. Request/wire callers cannot provide this object
+ /// and therefore cannot substitute policy, model, artifact, trust, currentness,
+ /// signer evidence, or learning-ledger predecessor inputs.
++/// The borrowed objective material comes from authenticated durable publication.
++/// Implementations must preserve its envelope, profile and context exactly;
++/// other owner inputs still require their own authoritative host sources.
+ pub trait AgentdIntelligenceInvocationProviderV1: Send + Sync {
+     fn build(
+         &self,
+         identity: &AgentdIdentity,
+         record: &RunStartRecordV1,
++        objective: &crate::AgentdCanonicalObjectiveMaterialV1<'_>,
+     ) -> Result<AgentdIntelligenceInvocationV1, AgentdError>;
+ }
+diff --git a/codex-rs/hepta-agentd/src/intelligence_product.rs b/codex-rs/hepta-agentd/src/intelligence_product.rs
+index 1781996175ec7f16f44b9f58ac3e2c2bd41358af..02c1b9fa99070b7a36816db1f811154a6d60181e 100644
+--- a/codex-rs/hepta-agentd/src/intelligence_product.rs
++++ b/codex-rs/hepta-agentd/src/intelligence_product.rs
+@@ -737,6 +737,8 @@ impl StdError for AgentdIntelligenceLedgerError {}
+ #[cfg(test)]
+ #[path = "intelligence_product_tests.rs"]
+ mod tests;
++#[cfg(test)]
++pub(crate) use tests::unprepared_invocation_fixture;
+ 
+ #[cfg(test)]
+ #[path = "intelligence_evaluation_tests.rs"]
+diff --git a/codex-rs/hepta-agentd/src/intelligence_product_tests.rs b/codex-rs/hepta-agentd/src/intelligence_product_tests.rs
+index 2406d2e71efaabded835b0a0bcda1ec7b51c8b2d..30af32bc7cbc397d60accac5daec69c46944c06e 100644
+--- a/codex-rs/hepta-agentd/src/intelligence_product_tests.rs
++++ b/codex-rs/hepta-agentd/src/intelligence_product_tests.rs
+@@ -379,6 +379,16 @@ fn fixture() -> Fixture {
+     fixture_with_owners(owner_bindings())
+ }
+ 
++/// Input shapes only; no prepared or admitted product run is returned.
++pub(crate) fn unprepared_invocation_fixture() -> crate::AgentdIntelligenceInvocationV1 {
++    let fixture = fixture();
++    crate::AgentdIntelligenceInvocationV1 {
++        request: fixture.request,
++        inputs: fixture.inputs,
++        intuition_product: None,
++    }
++}
++
+ fn fixture_with_owners(owners: Vec<OwnerBindingV1>) -> Fixture {
+     let profile = objective_profile();
+     let envelope = objective_envelope();
+diff --git a/codex-rs/hepta-agentd/src/lib.rs b/codex-rs/hepta-agentd/src/lib.rs
+index 5315c43fa5eb774ae2fce2f477e05a0ab2b62df3..54e2638463cfae6726ef4e9472921a90011ec125 100644
+--- a/codex-rs/hepta-agentd/src/lib.rs
++++ b/codex-rs/hepta-agentd/src/lib.rs
+@@ -254,6 +254,7 @@ pub use neuron_runtime::AgentdNeuronOwner;
+ pub use objective_input_replay::AgentdObjectiveReplayInputV1;
+ pub use objective_input_replay::AgentdStoredObjectiveInputV1;
+ pub use objective_input_replay::ObjectiveInputReplayErrorV1;
++pub use objective_runtime::AgentdCanonicalObjectiveMaterialV1;
+ pub use objective_runtime::AgentdObjectiveInputOwnerV1;
+ pub use objective_runtime::AgentdObservedObjectiveInputV1;
+ pub use objective_runtime::ObjectiveInputCapacityV1;
+diff --git a/codex-rs/hepta-agentd/src/objective_input_tests.rs b/codex-rs/hepta-agentd/src/objective_input_tests.rs
+index 984d6c0cededa49aa2646fdc5a50e5314b592a15..a9da822dc2b19126ebb454afc7c1abe77dd58779 100644
+--- a/codex-rs/hepta-agentd/src/objective_input_tests.rs
++++ b/codex-rs/hepta-agentd/src/objective_input_tests.rs
+@@ -424,3 +424,6 @@ async fn objective_input_capture_bounds_before_clone_and_preserves_durable_repla
+ 
+ #[path = "objective_input_replay_tests.rs"]
+ mod replay;
++
++#[path = "objective_canonical_input_tests.rs"]
++mod canonical_input;
+diff --git a/codex-rs/hepta-agentd/src/objective_runtime.rs b/codex-rs/hepta-agentd/src/objective_runtime.rs
+index 1bbc54f28975f1939e280148407cb366ef4408ff..da8bdc8f492e4a614fc5b421b8444e20a5440377 100644
+--- a/codex-rs/hepta-agentd/src/objective_runtime.rs
++++ b/codex-rs/hepta-agentd/src/objective_runtime.rs
+@@ -58,6 +58,10 @@ pub use input::AgentdObjectiveInputOwnerV1;
+ pub use input::AgentdObservedObjectiveInputV1;
+ pub use input::ObjectiveInputCapacityV1;
+ 
++#[path = "objective_canonical_input.rs"]
++mod canonical_input;
++pub use canonical_input::AgentdCanonicalObjectiveMaterialV1;
++
+ pub(crate) enum ObjectiveStartResult {
+     Admitted(ObjectiveRunAdmission),
+     Conflict {
+@@ -356,7 +360,17 @@ impl ObjectiveRuntimeHost {
+ 
+         let disposition = match record.disposition {
+             RunStartObjectiveDispositionV1::Compiled => {
+-                match agentd.start_canonical_intelligence(&record).await? {
++                let objective = AgentdCanonicalObjectiveMaterialV1::new(
++                    &source,
++                    &self.profile,
++                    &context,
++                    &published,
++                    &record,
++                );
++                match agentd
++                    .start_canonical_intelligence(&record, &objective)
++                    .await?
++                {
+                     Some(admission) => {
+                         // This terminal event is observational, not a durable
+                         // audit or transport acknowledgement. The in-process
+diff --git a/codex-rs/hepta-agentd/src/state.rs b/codex-rs/hepta-agentd/src/state.rs
+index 8b9bf1619965a6df0615e0124f575bf2832e21b7..20dd727a8942b6ad4fe5d2f6ac787198dae37301 100644
+--- a/codex-rs/hepta-agentd/src/state.rs
++++ b/codex-rs/hepta-agentd/src/state.rs
+@@ -650,6 +650,7 @@ impl AgentdState {
+     pub(crate) async fn start_canonical_intelligence(
+         &self,
+         record: &RunStartRecordV1,
++        objective: &crate::AgentdCanonicalObjectiveMaterialV1<'_>,
+     ) -> Result<Option<crate::intuition_policy_service::CanonicalIntuitionAdmissionV2>, AgentdError>
+     {
+         // This check precedes every early return, including an entirely absent
+@@ -673,7 +674,13 @@ impl AgentdState {
+         // The caller authenticates ObjectiveStart; repeat the current trust and Fleet
+         // checks at the host-owned provider boundary before any owner work.
+         self.require_current_run_start(record)?;
+-        let invocation = provider.build(&self.identity, record)?;
++        objective.require_record(record)?;
++        let invocation = provider.build(&self.identity, record, objective)?;
++        objective.require_inputs(
++            &invocation.inputs.objective_envelope,
++            &invocation.inputs.objective_profile,
++            &invocation.inputs.objective_context,
++        )?;
+         invocation.validate(&self.identity, record)?;
+         let crate::AgentdIntelligenceInvocationV1 {
+             request,
+diff --git a/codex-rs/hepta-agentd/src/objective_canonical_input.rs b/codex-rs/hepta-agentd/src/objective_canonical_input.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..29f78825a4e0ba33dbc9ecd9234b06b3dc755ad2
+--- /dev/null
++++ b/codex-rs/hepta-agentd/src/objective_canonical_input.rs
+@@ -0,0 +1,129 @@
++//! Borrowed objective material from the authenticated, durable ObjectiveStart path.
++//!
++//! Only ObjectiveRuntime can construct this handoff, after publication/readback
++//! and current trust validation. It grants no owner, model, effect or adoption
++//! authority and cannot be reconstructed from a wire request or a RunStart digest.
++
++use codex_hepta_intelligence::PublishedObjectiveRunV1;
++use codex_hepta_learning_ledger::RunStartAdmissionBindingV1;
++use codex_hepta_learning_ledger::RunStartObjectiveDispositionV1;
++use codex_hepta_learning_ledger::RunStartRecordV1;
++use codex_hepta_objective::CompileDisposition;
++use codex_hepta_objective::ObjectiveAdmissionContextV1;
++use codex_hepta_objective::ObjectiveAdmissionProfileV1;
++use codex_hepta_objective::ObjectiveSourceAuthenticationV1;
++use codex_hepta_objective::ObjectiveSourceEnvelopeV1;
++use codex_hepta_objective::canonical_native_objective_semantic_bytes_v1;
++use codex_hepta_types::AuthorityPosture;
++
++use crate::AgentdError;
++
++/// Exact host-selected objective inputs for one authenticated publication.
++/// Other canonical owner inputs must still come from their authoritative hosts.
++pub struct AgentdCanonicalObjectiveMaterialV1<'a> {
++    envelope: &'a ObjectiveSourceEnvelopeV1,
++    profile: &'a ObjectiveAdmissionProfileV1,
++    context: &'a ObjectiveAdmissionContextV1,
++    published: &'a PublishedObjectiveRunV1,
++    record: &'a RunStartRecordV1,
++}
++
++impl<'a> AgentdCanonicalObjectiveMaterialV1<'a> {
++    pub(super) fn new(
++        envelope: &'a ObjectiveSourceEnvelopeV1,
++        profile: &'a ObjectiveAdmissionProfileV1,
++        context: &'a ObjectiveAdmissionContextV1,
++        published: &'a PublishedObjectiveRunV1,
++        record: &'a RunStartRecordV1,
++    ) -> Self {
++        Self {
++            envelope,
++            profile,
++            context,
++            published,
++            record,
++        }
++    }
++
++    pub fn objective_envelope(&self) -> &ObjectiveSourceEnvelopeV1 {
++        self.envelope
++    }
++
++    pub fn objective_profile(&self) -> &ObjectiveAdmissionProfileV1 {
++        self.profile
++    }
++
++    pub fn objective_context(&self) -> &ObjectiveAdmissionContextV1 {
++        self.context
++    }
++
++    pub fn publication(&self) -> &PublishedObjectiveRunV1 {
++        self.published
++    }
++
++    pub(crate) fn require_record(&self, record: &RunStartRecordV1) -> Result<(), AgentdError> {
++        let admitted = &self.published.admission;
++        let admission = RunStartAdmissionBindingV1 {
++            profile_id: admitted.profile_id.clone(),
++            profile_revision: admitted.profile_revision.get(),
++            profile_digest: admitted.profile_digest,
++            supplied_source_digest: admitted.supplied_source_digest,
++            intent_digest: admitted.intent_digest,
++            admitted_source_digest: admitted.admitted_source_digest,
++            observed_at_unix_micros: admitted.observed_at_unix_micros,
++            deadline_unix_micros: admitted.deadline_unix_micros.ok_or_else(|| {
++                AgentdError::Invalid("canonical objective material has no deadline".to_string())
++            })?,
++            authority: admitted.authority,
++        };
++        let profile_digest = self.profile.digest().map_err(|error| {
++            AgentdError::Invalid(format!("canonical objective material profile: {error}"))
++        })?;
++        if self.record != record
++            || self.published.run_start != record.snapshot
++            || admission != record.admission
++            || record.disposition != RunStartObjectiveDispositionV1::Compiled
++            || self.published.objective.disposition != CompileDisposition::Compiled
++            || self.published.authority != AuthorityPosture::DENY_ALL
++            || admitted.authority != AuthorityPosture::DENY_ALL
++            || profile_digest != admitted.profile_digest
++            || self.context.selected_profile_digest != profile_digest
++            || self.context.revision != self.published.objective.objective.revision
++            || self.envelope.intent_digest != admitted.intent_digest
++            || self.envelope.structured_intent.provenance.source_digest
++                != admitted.supplied_source_digest
++            || !matches!(
++                &self.context.source_authentication,
++                ObjectiveSourceAuthenticationV1::AuthorizedAdapter { source_identity, source_digest }
++                    if source_identity == &record.authentication.issuer_id
++                        && *source_digest == admitted.supplied_source_digest
++            )
++            || canonical_native_objective_semantic_bytes_v1(&self.published.objective.objective)
++                != record.objective_semantic_bytes
++            || self.published.objective_function_v1_digest != record.objective_function_v1_digest
++            || self.published.publication.sequence == 0
++            || self.published.publication.record_digest.is_zero()
++            || self.published.publication.chain_digest.is_zero()
++        {
++            return Err(AgentdError::Invalid(
++                "canonical objective material differs from the authenticated publication"
++                    .to_string(),
++            ));
++        }
++        Ok(())
++    }
++
++    pub(crate) fn require_inputs(
++        &self,
++        envelope: &ObjectiveSourceEnvelopeV1,
++        profile: &ObjectiveAdmissionProfileV1,
++        context: &ObjectiveAdmissionContextV1,
++    ) -> Result<(), AgentdError> {
++        if envelope != self.envelope || profile != self.profile || context != self.context {
++            return Err(AgentdError::Invalid(
++                "canonical provider substituted host-admitted objective inputs".to_string(),
++            ));
++        }
++        Ok(())
++    }
++}
+diff --git a/codex-rs/hepta-agentd/src/objective_canonical_input_tests.rs b/codex-rs/hepta-agentd/src/objective_canonical_input_tests.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..1c936ae10cb3cb7050266ebfbf20546065db3489
+--- /dev/null
++++ b/codex-rs/hepta-agentd/src/objective_canonical_input_tests.rs
+@@ -0,0 +1,328 @@
++//! Real signed control/WAL handoff; the observer never reports owner readiness.
++use super::*;
++use std::sync::Mutex;
++
++use codex_hepta_intelligence::PublishedObjectiveRunV1;
++use codex_hepta_learning_ledger::RunStartAppendDisposition;
++use codex_hepta_learning_ledger::RunStartRecordV1;
++use codex_hepta_objective::ObjectiveAdmissionContextV1;
++use codex_hepta_objective::ObjectiveAdmissionProfileV1;
++use codex_hepta_objective::ObjectiveSourceEnvelopeV1;
++use codex_hepta_objective::decode_admission_profile_json_v1;
++use codex_hepta_types::Revision;
++
++use crate::AgentdCanonicalObjectiveMaterialV1;
++use crate::AgentdError;
++use crate::AgentdIdentity;
++use crate::AgentdIntelligenceInvocationProviderV1;
++use crate::AgentdIntelligenceInvocationV1;
++use crate::AgentdIntelligenceProductRunnerV1;
++use crate::IntelligenceAuthorityVerifierV1;
++
++const NOT_READY: &str = "canonical handoff observed; remaining owners are not ready";
++
++#[derive(Clone, Debug, Eq, PartialEq)]
++struct Captured {
++    record: RunStartRecordV1,
++    envelope: ObjectiveSourceEnvelopeV1,
++    profile: ObjectiveAdmissionProfileV1,
++    context: ObjectiveAdmissionContextV1,
++    published: PublishedObjectiveRunV1,
++}
++
++#[derive(Default)]
++struct ObservingProvider {
++    captures: Mutex<Vec<Captured>>,
++}
++
++impl AgentdIntelligenceInvocationProviderV1 for ObservingProvider {
++    fn build(
++        &self,
++        identity: &AgentdIdentity,
++        record: &RunStartRecordV1,
++        objective: &AgentdCanonicalObjectiveMaterialV1<'_>,
++    ) -> Result<AgentdIntelligenceInvocationV1, AgentdError> {
++        objective.require_record(record)?;
++        assert_eq!(record.snapshot.generation, identity.spawn_generation + 1);
++        let mut changed = record.clone();
++        changed.authentication.sequence += 1;
++        assert!(objective.require_record(&changed).is_err());
++
++        self.captures.lock().unwrap().push(Captured {
++            record: record.clone(),
++            envelope: objective.objective_envelope().clone(),
++            profile: objective.objective_profile().clone(),
++            context: objective.objective_context().clone(),
++            published: objective.publication().clone(),
++        });
++        Err(AgentdError::Protocol(NOT_READY.to_string()))
++    }
++}
++
++fn attach_runner(fixture: &Fixture) {
++    // No authority file is manufactured: the provider must stop before the
++    // real runner can consume owner state or claim successful preparation.
++    let path = fixture
++        .state
++        .identity()
++        .home_root
++        .join("unprovisioned-canonical-authority.json");
++    let runner = AgentdIntelligenceProductRunnerV1::new(
++        path.clone(),
++        IntelligenceAuthorityVerifierV1 {
++            signer_id: "canonical-test-host".to_string(),
++            verifying_key: fixture.key.verifying_key().to_bytes(),
++        },
++    )
++    .unwrap();
++    assert!(!path.exists());
++    assert!(
++        fixture
++            .state
++            .intelligence_product
++            .set(Arc::new(runner))
++            .is_ok()
++    );
++}
++
++fn input_owner(fixture: &Fixture) -> Arc<AgentdObjectiveInputOwnerV1> {
++    Arc::new(
++        AgentdObjectiveInputOwnerV1::new(
++            fixture.state.identity().agent_id.clone(),
++            /*generation*/ 1,
++            ObjectiveInputCapacityV1 {
++                maximum_records: 4,
++                maximum_objective_bytes: 1_048_576,
++            },
++        )
++        .unwrap(),
++    )
++}
++
++#[tokio::test]
++async fn canonical_objective_handoff_uses_real_publication_and_exact_retry_stays_unready() {
++    let fixture = Fixture::with_profile(ServingProfile::Development).await;
++    let owner = input_owner(&fixture);
++    let provider = Arc::new(ObservingProvider::default());
++    attach_runner(&fixture);
++    assert!(
++        fixture
++            .state
++            .intelligence_invocation
++            .set(provider.clone())
++            .is_ok()
++    );
++    let (client, cancellation, task) = attach(&fixture, Arc::clone(&owner)).await;
++    let request = request(&fixture, /*sequence*/ 1, &["read"]);
++    let error = client.objective_start(request.clone()).await.unwrap_err();
++    assert!(error.to_string().contains(NOT_READY), "{error}");
++    let captured = provider.captures.lock().unwrap()[0].clone();
++    let observed = owner.get(&id(&request.body.run_id)).unwrap().unwrap();
++    assert_eq!(captured.record, *observed.record());
++    assert_eq!(
++        captured.envelope,
++        decode_source_envelope_json_v1(request.body.source_envelope_json.as_bytes()).unwrap()
++    );
++    assert_eq!(
++        captured.profile,
++        decode_admission_profile_json_v1(&profile_json()).unwrap()
++    );
++    assert_eq!(
++        captured.context.selected_profile_digest,
++        captured.record.admission.profile_digest
++    );
++    assert_eq!(
++        captured.published.publication.record_digest,
++        observed.record_digest()
++    );
++    assert_eq!(
++        captured.published.publication.chain_digest,
++        observed.chain_digest()
++    );
++    assert_eq!(captured.published.authority, AuthorityPosture::DENY_ALL);
++    assert!(
++        client
++            .run_status(request.body.run_id.clone())
++            .await
++            .unwrap()
++            .is_none()
++    );
++    let journal = fixture
++        .state
++        .identity()
++        .home_root
++        .join("objective-run-start-v1/journal.bin");
++    let original_bytes = std::fs::read(&journal).unwrap();
++
++    let error = client.objective_start(request.clone()).await.unwrap_err();
++    assert!(error.to_string().contains(NOT_READY), "{error}");
++    let second = provider.captures.lock().unwrap()[1].clone();
++    let mut expected = captured;
++    expected.published.publication.disposition = RunStartAppendDisposition::IdempotentReplay;
++    assert!(second.context.now_unix_micros >= expected.context.now_unix_micros);
++    expected.context.now_unix_micros = second.context.now_unix_micros;
++    assert_eq!(second, expected);
++    assert_eq!(std::fs::read(&journal).unwrap(), original_bytes);
++    assert_eq!(
++        owner.get(&id(&request.body.run_id)).unwrap(),
++        Some(observed)
++    );
++
++    let mut unsigned = request.clone();
++    unsigned.body.runtime_body_digest = digest("unsigned replacement").to_string();
++    assert!(client.objective_start(unsigned).await.is_err());
++    let mut wrong_generation = request.clone();
++    wrong_generation.body.spawn_generation += 1;
++    sign_request(&fixture, &mut wrong_generation);
++    assert!(client.objective_start(wrong_generation).await.is_err());
++    fixture.trust(/*revoked*/ true);
++    assert!(client.objective_start(request).await.is_err());
++    assert_eq!(provider.captures.lock().unwrap().len(), 2);
++    assert_eq!(std::fs::read(journal).unwrap(), original_bytes);
++    cancellation.cancel();
++    task.await.unwrap().unwrap();
++}
++
++#[tokio::test]
++async fn canonical_objective_handoff_keeps_half_configuration_and_production_closed() {
++    enum Setup {
++        RunnerOnly,
++        ProviderOnly,
++        ProductionWithoutHost,
++    }
++    for setup in [
++        Setup::RunnerOnly,
++        Setup::ProviderOnly,
++        Setup::ProductionWithoutHost,
++    ] {
++        let profile = match setup {
++            Setup::RunnerOnly | Setup::ProviderOnly => ServingProfile::Development,
++            Setup::ProductionWithoutHost => ServingProfile::Production,
++        };
++        let fixture = Fixture::with_profile(profile).await;
++        let provider = Arc::new(ObservingProvider::default());
++        match setup {
++            Setup::RunnerOnly => attach_runner(&fixture),
++            Setup::ProviderOnly => assert!(
++                fixture
++                    .state
++                    .intelligence_invocation
++                    .set(provider.clone())
++                    .is_ok()
++            ),
++            Setup::ProductionWithoutHost => {
++                attach_runner(&fixture);
++                assert!(
++                    fixture
++                        .state
++                        .intelligence_invocation
++                        .set(provider.clone())
++                        .is_ok()
++                );
++            }
++        }
++        let (client, cancellation, task) = attach(&fixture, input_owner(&fixture)).await;
++        let request = request(&fixture, /*sequence*/ 1, &["read"]);
++        let error = client
++            .objective_start(request.clone())
++            .await
++            .unwrap_err()
++            .to_string();
++        let expected = match setup {
++            Setup::RunnerOnly | Setup::ProviderOnly => "canonical_composition_required",
++            Setup::ProductionWithoutHost => "production_product_host_required",
++        };
++        assert!(error.contains(expected), "{error}");
++        assert!(provider.captures.lock().unwrap().is_empty());
++        assert!(
++            client
++                .run_status(request.body.run_id)
++                .await
++                .unwrap()
++                .is_none()
++        );
++        cancellation.cancel();
++        task.await.unwrap().unwrap();
++    }
++}
++
++#[tokio::test]
++async fn canonical_objective_handoff_rejects_provider_returned_substitution_before_runner() {
++    enum Substitution {
++        Envelope,
++        Profile,
++        Context,
++    }
++    struct SubstitutingProvider(Substitution);
++    impl AgentdIntelligenceInvocationProviderV1 for SubstitutingProvider {
++        fn build(
++            &self,
++            _identity: &AgentdIdentity,
++            _record: &RunStartRecordV1,
++            objective: &AgentdCanonicalObjectiveMaterialV1<'_>,
++        ) -> Result<AgentdIntelligenceInvocationV1, AgentdError> {
++            let mut invocation = crate::intelligence_product::unprepared_invocation_fixture();
++            invocation.inputs.objective_envelope = objective.objective_envelope().clone();
++            invocation.inputs.objective_profile = objective.objective_profile().clone();
++            invocation.inputs.objective_context = objective.objective_context().clone();
++            match self.0 {
++                Substitution::Envelope => {
++                    invocation.inputs.objective_envelope.locale = "substituted".to_string();
++                }
++                Substitution::Profile => {
++                    invocation.inputs.objective_profile.profile_revision =
++                        Revision::new(2).unwrap();
++                }
++                Substitution::Context => {
++                    invocation.inputs.objective_context.now_unix_micros += 1;
++                }
++            }
++            // This is deliberately unprepared. The state boundary must reject
++            // its changed objective before invoking any remaining owner.
++            Ok(invocation)
++        }
++    }
++    for substitution in [
++        Substitution::Envelope,
++        Substitution::Profile,
++        Substitution::Context,
++    ] {
++        let fixture = Fixture::with_profile(ServingProfile::Development).await;
++        let owner = input_owner(&fixture);
++        attach_runner(&fixture);
++        assert!(
++            fixture
++                .state
++                .intelligence_invocation
++                .set(Arc::new(SubstitutingProvider(substitution)))
++                .is_ok()
++        );
++        let (client, cancellation, task) = attach(&fixture, Arc::clone(&owner)).await;
++        let request = request(&fixture, /*sequence*/ 1, &["read"]);
++        let error = client.objective_start(request.clone()).await.unwrap_err();
++        assert!(
++            error
++                .to_string()
++                .contains("canonical provider substituted host-admitted objective inputs"),
++            "{error}"
++        );
++        assert!(owner.get(&id(&request.body.run_id)).unwrap().is_some());
++        assert!(
++            client
++                .run_status(request.body.run_id)
++                .await
++                .unwrap()
++                .is_none()
++        );
++        assert!(
++            !fixture
++                .state
++                .identity()
++                .home_root
++                .join("unprovisioned-canonical-authority.json")
++                .exists()
++        );
++        cancellation.cancel();
++        task.await.unwrap().unwrap();
++    }
++}

@@ -1,0 +1,32 @@
+{
+  "base_commit": "4cafa23b2d2d080d7ea18ae1e37275a8bcad311c",
+  "cleanup": "Restored only two unrelated clippy method-reference edits in compaction_checkpoint_host.rs to exact base bytes.",
+  "diff_check": {
+    "exit_code": 0,
+    "stderr": "",
+    "stdout": ""
+  },
+  "fmt": {
+    "argv": [
+      "/home/qian-qi/.cargo/bin/just",
+      "fmt"
+    ],
+    "elapsed_seconds": 0.36386330099776387,
+    "exit_code": 0,
+    "stderr": "",
+    "stdout": ""
+  },
+  "patch_bytes": 25746,
+  "patch_numstat": "4\t0\tcodex-rs/hepta-agentd/src/intelligence_ingress.rs\n2\t0\tcodex-rs/hepta-agentd/src/intelligence_product.rs\n10\t0\tcodex-rs/hepta-agentd/src/intelligence_product_tests.rs\n1\t0\tcodex-rs/hepta-agentd/src/lib.rs\n3\t0\tcodex-rs/hepta-agentd/src/objective_input_tests.rs\n15\t1\tcodex-rs/hepta-agentd/src/objective_runtime.rs\n8\t1\tcodex-rs/hepta-agentd/src/state.rs\n129\t0\tcodex-rs/hepta-agentd/src/objective_canonical_input.rs\n328\t0\tcodex-rs/hepta-agentd/src/objective_canonical_input_tests.rs\n",
+  "patch_reverse_check": {
+    "exit_code": 0,
+    "stderr": "",
+    "stdout": ""
+  },
+  "patch_sha256": "03beb2b692d28ae882b999c76e1f05830abb62cbc0918007641dd8c3dcc6c258",
+  "patch_stat": " codex-rs/hepta-agentd/src/intelligence_ingress.rs  |    4 \n codex-rs/hepta-agentd/src/intelligence_product.rs  |    2 \n .../hepta-agentd/src/intelligence_product_tests.rs |   10 +\n codex-rs/hepta-agentd/src/lib.rs                   |    1 \n codex-rs/hepta-agentd/src/objective_input_tests.rs |    3 \n codex-rs/hepta-agentd/src/objective_runtime.rs     |   16 +\n codex-rs/hepta-agentd/src/state.rs                 |    9 -\n .../hepta-agentd/src/objective_canonical_input.rs  |  129 ++++++++\n .../src/objective_canonical_input_tests.rs         |  328 ++++++++++++++++++++\n 9 files changed, 500 insertions(+), 2 deletions(-)\n",
+  "restored_base_blob": "5a21330ff6b4058c8dc4699bed2a173d7339996f",
+  "restored_file": "codex-rs/hepta-agentd/src/compaction_checkpoint_host.rs",
+  "status": " M codex-rs/hepta-agentd/src/intelligence_ingress.rs\n M codex-rs/hepta-agentd/src/intelligence_product.rs\n M codex-rs/hepta-agentd/src/intelligence_product_tests.rs\n M codex-rs/hepta-agentd/src/lib.rs\n M codex-rs/hepta-agentd/src/objective_input_tests.rs\n M codex-rs/hepta-agentd/src/objective_runtime.rs\n M codex-rs/hepta-agentd/src/state.rs\n?? codex-rs/hepta-agentd/src/objective_canonical_input.rs\n?? codex-rs/hepta-agentd/src/objective_canonical_input_tests.rs\n",
+  "tests_rerun_after_fix_or_fmt": false
+}

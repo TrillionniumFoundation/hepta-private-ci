@@ -1,0 +1,132 @@
+{
+  "schema": "hepta.production-objective-handoff.validation-summary.v1",
+  "base_commit": "4cafa23b2d2d080d7ea18ae1e37275a8bcad311c",
+  "scope": "Authenticated objective material handoff; not an ordinary provider implementation or complete seven-family RSI integration.",
+  "test": {
+    "command": [
+      "just",
+      "test",
+      "-p",
+      "codex-hepta-agentd",
+      "--lib"
+    ],
+    "host": "rog",
+    "rust": "1.96.0",
+    "job_id": "1a2c3d53ff9-49c7-1a7ea",
+    "exit_code": 0,
+    "passed": 279,
+    "failed": 0,
+    "skipped": 0,
+    "total_seconds": 72.4998651019996,
+    "nextest_seconds": 17.021,
+    "new_tests": 3,
+    "raw_receipt_sha256": "480f2445e2e9b8a1721f1dea905d0268acdfbf474152b5591aabe30b4aec0932",
+    "raw_stderr_sha256": "3895c6d8756460668e2c2df5f856057c71c2d252fe59e5f109ddc6a6c472072d"
+  },
+  "first_attempt": {
+    "job_id": "1a2c3cc555d-49c7-1a6f9",
+    "exit_code": 101,
+    "executed_tests": 0,
+    "cause": "Sparse checkout omitted docs/modules/MODULES.json required by hepta-fleet compile-time include_str!",
+    "raw_receipt_sha256": "070802857c8a7332bb3a84c2531044c91d09010d1733eb4e232fa34b433c2945"
+  },
+  "fix_and_format": {
+    "cwd": "/var/tmp/hepta-rsi-1596-recovery/production-handoff-4cafa/codex-rs",
+    "env_overrides": {
+      "CARGO_BUILD_JOBS": "2",
+      "CARGO_PROFILE_DEV_DEBUG": "0",
+      "CARGO_PROFILE_TEST_DEBUG": "0",
+      "CARGO_TARGET_DIR": "/var/tmp/hepta-rsi-1596-recovery/production-handoff-4cafa-validation/target",
+      "PATH": "/home/qian-qi/.cargo/bin:/home/qian-qi/.cargo/bin:/home/qian-qi/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin",
+      "RUSTUP_TOOLCHAIN": "1.96.0"
+    },
+    "results": [
+      {
+        "argv": [
+          "/home/qian-qi/.cargo/bin/just",
+          "fix",
+          "-p",
+          "codex-hepta-agentd",
+          "--lib"
+        ],
+        "elapsed_seconds": 192.72396913800912,
+        "exit_code": 0,
+        "label": "fix",
+        "stderr_sha256": "b73d4cff06dac994c3837e06f274b5cadad69ef51c2c34cbadb25724a173a998",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "argv": [
+          "/home/qian-qi/.cargo/bin/just",
+          "fmt"
+        ],
+        "elapsed_seconds": 0.3493429240043042,
+        "exit_code": 0,
+        "label": "fmt",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "source_base_commit": "4cafa23b2d2d080d7ea18ae1e37275a8bcad311c",
+    "tests_rerun_after_fix_or_fmt": false
+  },
+  "scope_cleanup": {
+    "base_commit": "4cafa23b2d2d080d7ea18ae1e37275a8bcad311c",
+    "cleanup": "Restored only two unrelated clippy method-reference edits in compaction_checkpoint_host.rs to exact base bytes.",
+    "diff_check": {
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    "fmt": {
+      "argv": [
+        "/home/qian-qi/.cargo/bin/just",
+        "fmt"
+      ],
+      "elapsed_seconds": 0.36386330099776387,
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    "patch_bytes": 25746,
+    "patch_numstat": "4\t0\tcodex-rs/hepta-agentd/src/intelligence_ingress.rs\n2\t0\tcodex-rs/hepta-agentd/src/intelligence_product.rs\n10\t0\tcodex-rs/hepta-agentd/src/intelligence_product_tests.rs\n1\t0\tcodex-rs/hepta-agentd/src/lib.rs\n3\t0\tcodex-rs/hepta-agentd/src/objective_input_tests.rs\n15\t1\tcodex-rs/hepta-agentd/src/objective_runtime.rs\n8\t1\tcodex-rs/hepta-agentd/src/state.rs\n129\t0\tcodex-rs/hepta-agentd/src/objective_canonical_input.rs\n328\t0\tcodex-rs/hepta-agentd/src/objective_canonical_input_tests.rs\n",
+    "patch_reverse_check": {
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    "patch_sha256": "03beb2b692d28ae882b999c76e1f05830abb62cbc0918007641dd8c3dcc6c258",
+    "patch_stat": " codex-rs/hepta-agentd/src/intelligence_ingress.rs  |    4 \n codex-rs/hepta-agentd/src/intelligence_product.rs  |    2 \n .../hepta-agentd/src/intelligence_product_tests.rs |   10 +\n codex-rs/hepta-agentd/src/lib.rs                   |    1 \n codex-rs/hepta-agentd/src/objective_input_tests.rs |    3 \n codex-rs/hepta-agentd/src/objective_runtime.rs     |   16 +\n codex-rs/hepta-agentd/src/state.rs                 |    9 -\n .../hepta-agentd/src/objective_canonical_input.rs  |  129 ++++++++\n .../src/objective_canonical_input_tests.rs         |  328 ++++++++++++++++++++\n 9 files changed, 500 insertions(+), 2 deletions(-)\n",
+    "restored_base_blob": "5a21330ff6b4058c8dc4699bed2a173d7339996f",
+    "restored_file": "codex-rs/hepta-agentd/src/compaction_checkpoint_host.rs",
+    "status": " M codex-rs/hepta-agentd/src/intelligence_ingress.rs\n M codex-rs/hepta-agentd/src/intelligence_product.rs\n M codex-rs/hepta-agentd/src/intelligence_product_tests.rs\n M codex-rs/hepta-agentd/src/lib.rs\n M codex-rs/hepta-agentd/src/objective_input_tests.rs\n M codex-rs/hepta-agentd/src/objective_runtime.rs\n M codex-rs/hepta-agentd/src/state.rs\n?? codex-rs/hepta-agentd/src/objective_canonical_input.rs\n?? codex-rs/hepta-agentd/src/objective_canonical_input_tests.rs\n",
+    "tests_rerun_after_fix_or_fmt": false
+  },
+  "source_equivalence": {
+    "eight_files_byte_identical_to_actual_test": true,
+    "changed_file": "codex-rs/hepta-agentd/src/objective_canonical_input_tests.rs",
+    "before_sha256": "889e3aac5d02e02bb23fb61dc6cccb2cbf63e8daeb235c16d1f7ac4c4f70b3b1",
+    "after_sha256": "4de9e4dd423780760a3cf06ece6de0c02e8312faa4aa2b09493573be5d33b17b",
+    "difference": "One assert! expression line-wrapped by rustfmt; no token or string change.",
+    "original_test_source_saved": "validation/tested_source/objective_canonical_input_tests.rs",
+    "tests_rerun_after_fix_or_fmt": false
+  },
+  "independent_read_review": {
+    "reviewer": "neuroscience_research",
+    "source": "Actual collaboration message after reading five target files and baseline diffs; no reviewer-authored machine-readable record manufactured.",
+    "blocking_findings": 0,
+    "reexecuted_tests": false
+  },
+  "remaining": [
+    "ordinary authenticated provider factory implementation",
+    "authoritative utility/neural/prompt/intuition/context/evaluation inputs",
+    "production bootstrap with actual owner and intuition host material",
+    "production CellUpdatePort and update/evaluate/adopt feedback loop"
+  ],
+  "claims_not_made": [
+    "all repository tests passed",
+    "seven differentiated cell families integrated in ordinary production",
+    "natural-input training or strict RSI completed",
+    "all blockers closed"
+  ]
+}

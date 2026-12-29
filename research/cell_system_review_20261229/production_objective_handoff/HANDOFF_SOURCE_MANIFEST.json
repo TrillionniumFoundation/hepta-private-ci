@@ -1,0 +1,136 @@
+{
+  "schema": "hepta.production-objective-material-handoff.sources.v1",
+  "base_commit": "4cafa23b2d2d080d7ea18ae1e37275a8bcad311c",
+  "source_files": [
+    {
+      "path": "codex-rs/hepta-agentd/src/intelligence_ingress.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3771b9790859f97082e4c386422f2efb6e56936d",
+      "sha256": "5dcba21570d5323c67b2d0f948460a40b331796fe85076a3c1ca71a24d88cf18",
+      "bytes": 6324,
+      "base_blob": "ffbe3b17e4dd1926ba87dfeea7764c9b30ff08e4"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/objective_runtime.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "da8bdc8f492e4a614fc5b421b8444e20a5440377",
+      "sha256": "ad273c32a11c6afa591dcf2527b2d6fd41c0f17675b06c2dc500e8d697741146",
+      "bytes": 26739,
+      "base_blob": "1bbc54f28975f1939e280148407cb366ef4408ff"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/state.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "20dd727a8942b6ad4fe5d2f6ac787198dae37301",
+      "sha256": "70b5f3c4d0604e927aebd3ae0ec794f3330d9be09f9f3b50031a0f3ea2aa3412",
+      "bytes": 38715,
+      "base_blob": "8b9bf1619965a6df0615e0124f575bf2832e21b7"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/lib.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "54e2638463cfae6726ef4e9472921a90011ec125",
+      "sha256": "8441a0f3fe191cdee58c9444dcc8145f809e0fd6ed4d30964edee1c3d44fd240",
+      "bytes": 16798,
+      "base_blob": "5315c43fa5eb774ae2fce2f477e05a0ab2b62df3"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/objective_input_tests.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a9da822dc2b19126ebb454afc7c1abe77dd58779",
+      "sha256": "3bfc54828d1cf7fbe6ad16dbf508679bdd1770e2ac7be64397ddc7abd997969d",
+      "bytes": 17086,
+      "base_blob": "984d6c0cededa49aa2646fdc5a50e5314b592a15"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/intelligence_product_tests.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "30af32bc7cbc397d60accac5daec69c46944c06e",
+      "sha256": "0ab6871f6345816571b8bd95a0ebb43ac5131c7ce42f9cb48a8ab008531cfa2e",
+      "bytes": 43805,
+      "base_blob": "2406d2e71efaabded835b0a0bcda1ec7b51c8b2d"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/intelligence_product.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "02c1b9fa99070b7a36816db1f811154a6d60181e",
+      "sha256": "a8fa40662fcad65d42222fd26d2c08caa414d6c896a1b01ad2475268f399dbcd",
+      "bytes": 28522,
+      "base_blob": "1781996175ec7f16f44b9f58ac3e2c2bd41358af"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/objective_canonical_input.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "29f78825a4e0ba33dbc9ecd9234b06b3dc755ad2",
+      "sha256": "0bafaab16344c78f966efc0c6c99a689db5bd7da77fb3dc2433499a18d264955",
+      "bytes": 5650,
+      "base_blob": null
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/objective_canonical_input_tests.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1c936ae10cb3cb7050266ebfbf20546065db3489",
+      "sha256": "4de9e4dd423780760a3cf06ece6de0c02e8312faa4aa2b09493573be5d33b17b",
+      "bytes": 12005,
+      "base_blob": null
+    }
+  ],
+  "archive_reference": {
+    "path": "research/cell_system_review_20261227/validation/canonical_objective/recovered_candidate/recovered-c8f88207ae0a.patch",
+    "git_blob": "4ad4536a7d71d0633119a17e6288d89ea566f636",
+    "treatment": "Selected authenticated-material subset; no old execution result adopted; prompt/deadline and other candidate changes excluded."
+  },
+  "scope": "Actual ObjectiveRuntimeHost-to-provider handoff only; ordinary provider implementation and other owner inputs remain absent.",
+  "preliminary": false,
+  "test_source_equivalence": {
+    "eight_files_byte_identical_to_actual_test": true,
+    "changed_file": "codex-rs/hepta-agentd/src/objective_canonical_input_tests.rs",
+    "before_sha256": "889e3aac5d02e02bb23fb61dc6cccb2cbf63e8daeb235c16d1f7ac4c4f70b3b1",
+    "after_sha256": "4de9e4dd423780760a3cf06ece6de0c02e8312faa4aa2b09493573be5d33b17b",
+    "difference": "One assert! expression line-wrapped by rustfmt; no token or string change.",
+    "original_test_source_saved": "validation/tested_source/objective_canonical_input_tests.rs",
+    "tests_rerun_after_fix_or_fmt": false
+  },
+  "patch": {
+    "sha256": "03beb2b692d28ae882b999c76e1f05830abb62cbc0918007641dd8c3dcc6c258",
+    "bytes": 25746,
+    "insertions": 500,
+    "deletions": 2
+  },
+  "read_scope": {
+    "whole_codex_rs_provider_and_CellUpdatePort_impl_search": true,
+    "whole_repository_line_by_line_audit": false,
+    "rule_files": [
+      "AGENTS.md",
+      "justfile",
+      "scripts/format.py"
+    ],
+    "files_read_or_targeted_blocks_compared": [
+      "state.rs",
+      "objective_runtime.rs",
+      "intelligence_product_runner.rs",
+      "intelligence_product.rs",
+      "intelligence_ingress.rs",
+      "lib.rs",
+      "objective_runtime_tests.rs",
+      "objective_input_tests.rs",
+      "intelligence_product_tests.rs",
+      "state_isolation_tests.rs",
+      "config.rs",
+      "runtime.rs",
+      "main.rs",
+      "hepta-intelligence/src/objective_run.rs",
+      "hepta-learning-ledger/src/run_start.rs",
+      "hepta-objective/src/objective_admission.rs"
+    ]
+  }
+}
