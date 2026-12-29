@@ -53,7 +53,14 @@ mod runtime_binding;
 mod runtime_types;
 mod shared_encoder;
 mod sparse;
+mod task_feature_capture;
+mod task_feature_head_init;
 mod task_head_native;
+pub use task_feature_capture::TaskFeatureCaptureErrorV1;
+pub use task_feature_capture::TaskFeatureCaptureRowV1;
+pub use task_feature_capture::TaskFeatureCaptureSplitV1;
+pub use task_feature_capture::TaskFeatureCaptureV1;
+pub use task_feature_head_init::CapturedTaskHeadInitialArtifactV1;
 mod weight_edit;
 mod witness;
 

@@ -8,5 +8,13 @@ mod modality_portfolio;
 mod modality_portfolio_protocol;
 
 fn main() -> std::io::Result<()> {
+    if std::env::args_os().nth(1).as_deref()
+        == Some(std::ffi::OsStr::new("--captured-task-loss-v1"))
+    {
+        return codex_hepta_ndu::run_task_loss_capture_cli_v1(
+            std::env::args_os().skip(2),
+            std::io::stdout().lock(),
+        );
+    }
     modality_portfolio_protocol::run(std::io::stdin().lock(), std::io::stdout().lock())
 }
