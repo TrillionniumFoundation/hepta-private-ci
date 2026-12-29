@@ -1,0 +1,458 @@
+{
+ "c1": {
+  "merged": {
+   "blob": "a030fbd7eca57d8811893690300a385af9bc251a",
+   "bytes": 17038,
+   "research_exports": 8,
+   "restored_blob": "5315c43fa5eb774ae2fce2f477e05a0ab2b62df3",
+   "retained_exports": 5,
+   "sha256": "755f7a629a4542754f9bb0e0f1bccb1e7f181cb606ab5a6ca6f62c8bb86208dd"
+  },
+  "nine_files": [
+   {
+    "changed_after_c1_test": false,
+    "joint_883_185_193_197": "a030fbd7eca57d8811893690300a385af9bc251a",
+    "path": "codex-rs/hepta-agentd/src/lib.rs",
+    "publication_and_192": "5315c43fa5eb774ae2fce2f477e05a0ab2b62df3"
+   },
+   {
+    "changed_after_c1_test": true,
+    "joint_883_185_193_197": "c17db24407659289285e2c3fc6e6def03346a70f",
+    "path": "codex-rs/hepta-agentd/src/research_joint_portfolio.rs",
+    "publication_and_192": "c17db24407659289285e2c3fc6e6def03346a70f"
+   },
+   {
+    "changed_after_c1_test": true,
+    "joint_883_185_193_197": "97c7af252e4f3263f31b93f0a501610c9d861f5c",
+    "path": "codex-rs/hepta-agentd/src/research_joint_portfolio_tests.rs",
+    "publication_and_192": "97c7af252e4f3263f31b93f0a501610c9d861f5c"
+   },
+   {
+    "changed_after_c1_test": true,
+    "joint_883_185_193_197": "b738d45f89f134367ca98eafdfb2259ccb71d79e",
+    "path": "codex-rs/hepta-bellman-operator/src/joint_entropic.rs",
+    "publication_and_192": "b738d45f89f134367ca98eafdfb2259ccb71d79e"
+   },
+   {
+    "changed_after_c1_test": true,
+    "joint_883_185_193_197": "d7710dcc7906e9469cc41f3ebb2a24d0844c6185",
+    "path": "codex-rs/hepta-bellman-operator/src/joint_world_model.rs",
+    "publication_and_192": "d7710dcc7906e9469cc41f3ebb2a24d0844c6185"
+   },
+   {
+    "changed_after_c1_test": false,
+    "joint_883_185_193_197": "714ac26c4c901a0d34abb8825ed564c818a81eae",
+    "path": "codex-rs/hepta-ndu/src/bin/ndu-modality-portfolio.rs",
+    "publication_and_192": "714ac26c4c901a0d34abb8825ed564c818a81eae"
+   },
+   {
+    "changed_after_c1_test": true,
+    "joint_883_185_193_197": "ba324815c33cff7756b013353749a877dcceed1d",
+    "path": "codex-rs/hepta-ndu/src/lib.rs",
+    "publication_and_192": "ba324815c33cff7756b013353749a877dcceed1d"
+   },
+   {
+    "changed_after_c1_test": true,
+    "joint_883_185_193_197": "d4f5089bbaa9592a4b952df86fe2c278543bac74",
+    "path": "codex-rs/hepta-ndu/src/modality_portfolio.rs",
+    "publication_and_192": "d4f5089bbaa9592a4b952df86fe2c278543bac74"
+   },
+   {
+    "changed_after_c1_test": false,
+    "joint_883_185_193_197": "b8c53cb4bd67b6f90dd0983431f5179bb58d5d05",
+    "path": "codex-rs/hepta-ndu/src/modality_portfolio_protocol.rs",
+    "publication_and_192": "b8c53cb4bd67b6f90dd0983431f5179bb58d5d05"
+   }
+  ],
+  "original_gate": {
+   "fix": {
+    "command": [
+     "just",
+     "fix",
+     "--locked",
+     "-p",
+     "codex-hepta-ndu",
+     "-p",
+     "codex-hepta-bellman-operator",
+     "-p",
+     "codex-hepta-agentd"
+    ],
+    "rc": 0
+   },
+   "fixture-build": {
+    "command": [
+     "cargo",
+     "build",
+     "--locked",
+     "-p",
+     "codex-cli",
+     "--bin",
+     "codex"
+    ],
+    "rc": 0
+   },
+   "fmt": {
+    "command": [
+     "just",
+     "fmt"
+    ],
+    "rc": 0
+   },
+   "tests": {
+    "command": [
+     "just",
+     "test",
+     "--locked",
+     "-p",
+     "codex-hepta-ndu",
+     "-p",
+     "codex-hepta-bellman-operator",
+     "-p",
+     "codex-hepta-agentd"
+    ],
+    "rc": 101
+   },
+   "tests2": {
+    "command": [
+     "just",
+     "test",
+     "--locked",
+     "-p",
+     "codex-hepta-ndu",
+     "-p",
+     "codex-hepta-bellman-operator",
+     "-p",
+     "codex-hepta-agentd"
+    ],
+    "rc": 100
+   },
+   "tests3": {
+    "command": [
+     "just",
+     "test",
+     "--locked",
+     "-p",
+     "codex-hepta-agentd",
+     "--test",
+     "native_terminal_capture_driver",
+     "--test",
+     "native_terminal_capture_durable_driver",
+     "--test",
+     "native_terminal_capture_durable_history"
+    ],
+    "rc": 0
+   }
+  },
+  "recorded_resource_limits": {
+   "cargo_build_jobs": 3,
+   "cpu_quota_percent": 300,
+   "memory_max_bytes": 17179869184,
+   "nice": 15
+  },
+  "scope_receipt": {
+   "full_scoped_run": {
+    "failed_missing_codex_fixture": 3,
+    "passed": 550,
+    "run": 553,
+    "skipped": 6
+   },
+   "single_all_green_invocation": false,
+   "targeted_rerun_after_fixture_build": {
+    "failed": 0,
+    "passed": 3,
+    "run": 3,
+    "skipped": 0
+   },
+   "tests_rerun_after_fix_and_fmt": false,
+   "unique_unskipped_tests_with_passing_result_after_prerequisite": 553
+  }
+ },
+ "existing_883_tests": [
+  {
+   "command_in_record": [
+    "cargo",
+    "+1.96.0",
+    "test",
+    "--locked",
+    "--offline",
+    "-j",
+    "2",
+    "--lib",
+    "-p",
+    "codex-hepta-agentd",
+    "research_joint_portfolio",
+    "--",
+    "--test-threads=1"
+   ],
+   "filtered": 281,
+   "identities": [
+    "research_joint_portfolio::tests::clean_policy_needs_no_counterfactual_refinement_support",
+    "research_joint_portfolio::tests::complete_table_budget_and_cancellation_fail_before_mutation",
+    "research_joint_portfolio::tests::context_model_target_and_emit_mismatches_leave_snapshot_unchanged",
+    "research_joint_portfolio::tests::immutable_binding_rejects_reward_contract_and_action_aliases",
+    "research_joint_portfolio::tests::native_joint_values_drive_two_real_fixture_steps_then_reserved_four_output_delivery",
+    "research_joint_portfolio::tests::real_ack_rejects_other_modality_mutation_or_missing_execution_source",
+    "research_joint_portfolio::tests::unsupported_eligible_action_and_missing_continuation_do_not_charge"
+   ],
+   "passed": 7,
+   "proposed_nextest_filter": [
+    "just",
+    "test",
+    "--locked",
+    "-p",
+    "codex-hepta-agentd",
+    "--lib",
+    "research_joint_portfolio"
+   ],
+   "rc": 0
+  },
+  {
+   "command_in_record": [
+    "cargo",
+    "+1.96.0",
+    "test",
+    "--locked",
+    "--offline",
+    "-j",
+    "2",
+    "--lib",
+    "-p",
+    "codex-hepta-agentd",
+    "retained_selection",
+    "--",
+    "--test-threads=1"
+   ],
+   "filtered": 284,
+   "identities": [
+    "retained_selection::tests::another_valid_ticket_for_the_same_model_is_not_the_saved_selection",
+    "retained_selection::tests::fresh_digest_principal_stops_at_the_original_retained_selection",
+    "retained_selection::tests::matching_selection_reopens_read_only_and_still_waits_for_a_task",
+    "retained_selection::tests::separate_operations_keep_their_own_scope_and_selection_attestation"
+   ],
+   "passed": 4,
+   "proposed_nextest_filter": [
+    "just",
+    "test",
+    "--locked",
+    "-p",
+    "codex-hepta-agentd",
+    "--lib",
+    "retained_selection"
+   ],
+   "rc": 0
+  },
+  {
+   "command_in_record": [
+    "cargo",
+    "+1.96.0",
+    "test",
+    "--locked",
+    "--offline",
+    "-j",
+    "2",
+    "--lib",
+    "-p",
+    "codex-hepta-bellman-operator",
+    "joint_",
+    "--",
+    "--test-threads=1"
+   ],
+   "filtered": 43,
+   "identities": [
+    "dataset_bound::tests::verified_joint_fit_preserves_paired_rows_and_receipt_identity",
+    "joint_action_table::tests::action_bounds_reject_empty_duplicates_and_overflow_but_accept_sixty_four",
+    "joint_action_table::tests::cancelled_control_rejects_the_whole_table",
+    "joint_action_table::tests::complete_table_matches_individual_estimates_and_repeated_identity",
+    "joint_action_table::tests::input_order_is_preserved_and_changes_table_identity",
+    "joint_action_table::tests::missing_second_continuation_rejects_a_valid_first_estimate",
+    "joint_action_table::tests::unsupported_second_action_rejects_the_entire_table",
+    "joint_action_table::tests::whole_table_rejects_budget_that_each_individual_action_passes",
+    "joint_entropic::tests::constant_translation_small_eta_and_identity_binding",
+    "joint_entropic::tests::controlled_evaluation_has_the_same_target_and_bounded_work",
+    "joint_entropic::tests::numerical_domain_rejects_lost_positive_mass_and_overflow",
+    "joint_entropic::tests::pairing_changes_risk_and_public_prediction_cannot_mutate_model",
+    "joint_entropic::tests::synthetic_equal_marginals_with_different_pairings_flip_portfolio_choice_against_stop",
+    "joint_entropic::tests::target_domain_and_missing_continuation_are_rejected",
+    "joint_entropic::tests::three_samples_use_exact_counts_not_q32_projection",
+    "joint_entropic::tests::tilted_weights_match_frozen_continuation_derivatives_with_shared_successors",
+    "joint_world_model::tests::controlled_fit_honors_cancellation_and_final_group_budget",
+    "joint_world_model::tests::exact_duplicates_merge_with_sources_and_canonical_remainder_ties",
+    "joint_world_model::tests::joint_support_cap_rejects_instead_of_coarsening_same_next_state",
+    "joint_world_model::tests::known_state_action_pairs_do_not_share_atoms_or_dataset_identity",
+    "joint_world_model::tests::pairing_survives_when_mean_and_next_state_marginals_are_identical",
+    "joint_world_model::tests::unsupported_pairs_and_reused_evidence_are_not_new_observations"
+   ],
+   "passed": 22,
+   "proposed_nextest_filter": [
+    "just",
+    "test",
+    "--locked",
+    "-p",
+    "codex-hepta-bellman-operator",
+    "--lib",
+    "joint_"
+   ],
+   "rc": 0
+  },
+  {
+   "command_in_record": [
+    "cargo",
+    "+1.96.0",
+    "test",
+    "--locked",
+    "--offline",
+    "-j",
+    "2",
+    "--lib",
+    "-p",
+    "codex-hepta-ndu",
+    "modality_portfolio",
+    "--",
+    "--test-threads=1"
+   ],
+   "filtered": 153,
+   "identities": [
+    "modality_portfolio::tests::committed_plan_is_immutable_and_emission_seals",
+    "modality_portfolio::tests::finite_complete_tables_and_order_independent_ties",
+    "modality_portfolio::tests::native_selects_each_modality_and_requires_isolated_feedback",
+    "modality_portfolio_protocol::tests::bounded_and_unfinished_protocols_fail",
+    "modality_portfolio_protocol::tests::persistent_protocol_binds_updates_budget_outputs_and_sequence",
+    "modality_portfolio_protocol::tests::profiles_and_committed_action_order_cannot_be_replaced"
+   ],
+   "passed": 6,
+   "proposed_nextest_filter": [
+    "just",
+    "test",
+    "--locked",
+    "-p",
+    "codex-hepta-ndu",
+    "--lib",
+    "modality_portfolio"
+   ],
+   "rc": 0
+  }
+ ],
+ "new_test_runs_here": 0,
+ "prerequisites": {
+  "identities": {
+   "AGENTS.md": {
+    "joint": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a",
+    "main": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a",
+    "older_recipe_blob": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a"
+   },
+   "codex-rs/cli/Cargo.toml": {
+    "joint": "d45ac40321acadbd50dd402641ad94e34fa5fc3f",
+    "main": "d45ac40321acadbd50dd402641ad94e34fa5fc3f",
+    "older_recipe_blob": "d45ac40321acadbd50dd402641ad94e34fa5fc3f"
+   },
+   "codex-rs/hepta-agentd/BUILD.bazel": {
+    "joint": "214cf7e4816da92da7bf18a8a49f78a056791fdd",
+    "main": "214cf7e4816da92da7bf18a8a49f78a056791fdd",
+    "older_recipe_blob": "214cf7e4816da92da7bf18a8a49f78a056791fdd"
+   },
+   "codex-rs/hepta-agentd/Cargo.toml": {
+    "joint": "75b207828f8d29d9eab70aed62ece44ddbf05337",
+    "main": "75b207828f8d29d9eab70aed62ece44ddbf05337",
+    "older_recipe_blob": "75b207828f8d29d9eab70aed62ece44ddbf05337"
+   },
+   "codex-rs/hepta-agentd/tests/native_terminal_capture_driver.rs": {
+    "joint": "58e5d328816a97e9401be723428a8271d8490dd7",
+    "main": "0f22ce049c939679b99d6bd764c6c5249dfdecdc",
+    "older_recipe_blob": "0f22ce049c939679b99d6bd764c6c5249dfdecdc"
+   },
+   "codex-rs/hepta-agentd/tests/native_terminal_capture_durable_driver.rs": {
+    "joint": "d200e9ffd6a4dcc584141c9c875117c3447a8ae4",
+    "main": "b1551301e3c8083cfcb282e6e49b0623fcbc9edf",
+    "older_recipe_blob": "b1551301e3c8083cfcb282e6e49b0623fcbc9edf"
+   },
+   "codex-rs/hepta-agentd/tests/native_terminal_capture_durable_history.rs": {
+    "joint": "431f2510b8c060687bac71d2e930800f8d5f0229",
+    "main": "431f2510b8c060687bac71d2e930800f8d5f0229",
+    "older_recipe_blob": "431f2510b8c060687bac71d2e930800f8d5f0229"
+   },
+   "codex-rs/hepta-agentd/tests/support/native_capture_driver_host.rs": {
+    "joint": "bdcc9e3f9146ebed43e9fb8fbf58783e214162cc",
+    "main": "a2af4607e95de3b1e4b43001b5830d5168ad154d",
+    "older_recipe_blob": "a2af4607e95de3b1e4b43001b5830d5168ad154d"
+   },
+   "codex-rs/utils/cargo-bin/src/lib.rs": {
+    "joint": "10b2bf6ea20dea2b1f588cf52b437c3c8773bbb1",
+    "main": "10b2bf6ea20dea2b1f588cf52b437c3c8773bbb1",
+    "older_recipe_blob": "10b2bf6ea20dea2b1f588cf52b437c3c8773bbb1"
+   },
+   "defs.bzl": {
+    "joint": "2192bc6d945bf42bf02393d4d196ab0817760226",
+    "main": "2192bc6d945bf42bf02393d4d196ab0817760226",
+    "older_recipe_blob": "2192bc6d945bf42bf02393d4d196ab0817760226"
+   },
+   "justfile": {
+    "joint": "a215a76cf407ace9715bca39c20497014e7dd4dc",
+    "main": "a215a76cf407ace9715bca39c20497014e7dd4dc",
+    "older_recipe_blob": "a215a76cf407ace9715bca39c20497014e7dd4dc"
+   },
+   "scripts/run-nextest.py": {
+    "joint": "1ed63abe84267b320cbfb0123a70aac5507f4595",
+    "main": "1ed63abe84267b320cbfb0123a70aac5507f4595",
+    "older_recipe_blob": "1ed63abe84267b320cbfb0123a70aac5507f4595"
+   }
+  },
+  "joint_locks": {
+   "MODULE.bazel.lock": "8e79248692971fec2e3f1bf04b70110286eaf17cc3a64537361bdae4ac47fd71",
+   "codex-rs/Cargo.lock": "73bf08bad9cbc84754a5b67d11fc85128ddb7161a859f33d3148cc4f85df82d0"
+  },
+  "nextest_config_blob": "b4d157a15341bce7a32d6a1eb7003787d3ede138",
+  "recipe_commit": "3f5fbbab3f230fbdd72818b9eba27d8c7124fd83",
+  "subtree_counts": {
+   "codex-rs/.config": 1,
+   "codex-rs/cli": 82,
+   "codex-rs/utils": 172,
+   "docs/modules": 114
+  }
+ },
+ "production_activation": false,
+ "schema": 1,
+ "versions": {
+  "185": {
+   "codex_rs_tree": "5e782c45933792c56d64d9b00512cd0426258e0f",
+   "commit": "cdd4717203fa61fa8e0400eb6accf547bbf700a3",
+   "expected_tracked": 22708,
+   "matching_c1_blobs": 8,
+   "tree": "a1dc45bacc23bceb407d20f25e43be53a8fed2c4"
+  },
+  "192": {
+   "codex_rs_tree": "f9cc49498073f8b3b6dd4168669d47fb867f3dbb",
+   "commit": "26b5b860643ba82f8ce475b364257d4a92e355b2",
+   "expected_tracked": 22789,
+   "matching_c1_blobs": 9,
+   "tree": "a474b0d5f624ec256488648ec7c3bd5122c76e6d"
+  },
+  "193": {
+   "codex_rs_tree": "f78f51839ef09909ea9c406102a9081386d32ed5",
+   "commit": "29adbe859ff80bbc96b52dc3bcc7f68fd6f120d0",
+   "expected_tracked": 22708,
+   "matching_c1_blobs": 8,
+   "tree": "ead2cd2766b4ac3c2f93129960a5613bfe1ef323"
+  },
+  "197": {
+   "codex_rs_tree": "f78f51839ef09909ea9c406102a9081386d32ed5",
+   "commit": null,
+   "expected_tracked": 22838,
+   "matching_c1_blobs": 8,
+   "tree": "92e944589ce1ff2162bd81bc3e4f4a70a2972697"
+  },
+  "883": {
+   "codex_rs_tree": "736db46ace6515e89161290ea633d45093455df5",
+   "commit": "8838165a075d923103098eff8438a61e64bfbfdd",
+   "expected_tracked": 22708,
+   "matching_c1_blobs": 8,
+   "tree": "15075b208bc4e39fe034aced83775f62954987c5"
+  },
+  "c1": {
+   "codex_rs_tree": "f9cc49498073f8b3b6dd4168669d47fb867f3dbb",
+   "commit": "9a3a840ad20dd0a01a04486b4610028d36660c72",
+   "expected_tracked": 22659,
+   "matching_c1_blobs": 9,
+   "tree": "f61fc3b553db921124fd7668f30d43896c113a07"
+  }
+ }
+}
