@@ -1,0 +1,329 @@
+hia-asm.v1 hepta.hia.program.v9 dual_clock_semantics
+fn dot(rows:readbuf,x:readbuf,row:usize,start:usize,width:usize) -> (i64) effects(read,trap) entry(begin)
+block begin(rows:readbuf,x:readbuf,row:usize,start:usize,width:usize)
+  limit:usize = int.add.checked(start,width)
+  initial:i64 = const() {"value":0}
+  jump loop(rows,x,row,start,limit,initial)
+block loop(w:readbuf,k:readbuf,i:usize,j:usize,endpos:usize,sum:i64)
+  step:usize = const() {"value":8}
+  a:u64 = buffer.load.u64.le(w,i)
+  b:u64 = buffer.load.u64.le(k,j)
+  av:i64 = int.cast(a) {"mode":"wrap"}
+  bv:i64 = int.cast(b) {"mode":"wrap"}
+  term:i64 = int.mul.checked(av,bv)
+  total:i64 = int.add.checked(sum,term)
+  ni:usize = int.add.checked(i,step)
+  nj:usize = int.add.checked(j,step)
+  done:bool = compare.eq(nj,endpos)
+  branch done finish(total) loop(w,k,ni,nj,endpos,total)
+block finish(s:i64)
+  unit:i64 = const() {"value":16777216}
+  result:i64 = int.div.checked(s,unit)
+  ret(result)
+end
+fn mul(a:i64,b:i64) -> (i64) effects(trap) entry(begin)
+block begin(a:i64,b:i64)
+  half:i64 = const() {"value":536870912}
+  scale:i64 = const() {"value":1073741824}
+  p:i64 = int.mul.checked(a,b)
+  q:i64 = int.add.checked(p,half)
+  value:i64 = int.div.checked(q,scale)
+  ret(value)
+end
+fn expminus(x:i64) -> (i64) effects(trap) entry(begin)
+block begin(x:i64)
+  a:i64 = const() {"value":8}
+  b:i64 = const() {"value":16}
+  x1:i64 = int.add.checked(x,a)
+  y:i64 = int.div.checked(x1,b)
+  deg:i64 = const() {"value":10}
+  one:i64 = const() {"value":1073741824}
+  jump polynomial(y,deg,one)
+block polynomial(t:i64,k:i64,current:i64)
+  scale:i64 = const() {"value":1073741824}
+  unit:i64 = const() {"value":1}
+  two:i64 = const() {"value":2}
+  div:i64 = int.mul.checked(scale,k)
+  half:i64 = int.div.checked(div,two)
+  p:i64 = int.mul.checked(t,current)
+  rounded:i64 = int.add.checked(p,half)
+  term:i64 = int.div.checked(rounded,div)
+  value:i64 = int.sub.checked(scale,term)
+  km:i64 = int.sub.checked(k,unit)
+  stop:bool = compare.eq(k,unit)
+  branch stop square(value) polynomial(t,km,value)
+block square(e:i64)
+  a2:i64 = call(e,e) {"function":"mul"}
+  a4:i64 = call(a2,a2) {"function":"mul"}
+  a8:i64 = call(a4,a4) {"function":"mul"}
+  a16:i64 = call(a8,a8) {"function":"mul"}
+  ret(a16)
+end
+fn advance(prior:i64,drive:i64,clock:i64) -> (i64) effects(trap) entry(begin)
+block begin(prior:i64,drive:i64,clock:i64)
+  zero:i64 = const() {"value":0}
+  one:i64 = const() {"value":1073741824}
+  sq:i64 = const() {"value":1152921504606846976}
+  halfsq:i64 = const() {"value":576460752303423488}
+  half:i64 = const() {"value":536870912}
+  two:i64 = const() {"value":2}
+  up:i64 = const() {"value":64}
+  q:i64 = const() {"value":16777216}
+  hq:i64 = const() {"value":8388608}
+  down:i64 = const() {"value":68719476736}
+  alpha:i64 = const() {"value":885837005}
+  low:i64 = const() {"value":671088640}
+  high:i64 = const() {"value":402653184}
+  base:i64 = const() {"value":53687091}
+  span:i64 = const() {"value":1020054733}
+  u:i64 = int.mul.checked(drive,up)
+  x:i64 = int.sub.checked(alpha,u)
+  pos:bool = compare.ge(x,zero)
+  nx:i64 = int.neg.checked(x)
+  magnitude:i64 = select(pos,x,nx)
+  twice:i64 = int.mul.checked(magnitude,two)
+  exp:i64 = call(twice) {"function":"expminus"}
+  yhalf:i64 = int.div.checked(magnitude,two)
+  line:i64 = int.add.checked(low,yhalf)
+  left:i64 = call(line,exp) {"function":"mul"}
+  offset:i64 = call(high,exp) {"function":"mul"}
+  right:i64 = int.sub.checked(one,offset)
+  hit:i64 = select(pos,left,right)
+  rate:i64 = int.add.checked(half,hit)
+  eq:i64 = int.div.checked(halfsq,rate)
+  c:i64 = int.mul.checked(clock,up)
+  nc:i64 = int.neg.checked(c)
+  positive:bool = compare.ge(c,zero)
+  absc:i64 = select(positive,c,nc)
+  e:i64 = call(absc) {"function":"expminus"}
+  den:i64 = int.add.checked(one,e)
+  top:i64 = int.div.checked(sq,den)
+  bottom:i64 = int.sub.checked(one,top)
+  sigmoid:i64 = select(positive,top,bottom)
+  stretch:i64 = call(sigmoid,span) {"function":"mul"}
+  dt:i64 = int.add.checked(base,stretch)
+  elapsed:i64 = call(rate,dt) {"function":"mul"}
+  decay:i64 = call(elapsed) {"function":"expminus"}
+  da:i64 = int.div.checked(decay,up)
+  gap:i64 = int.sub.checked(one,decay)
+  mass:i64 = int.mul.checked(gap,eq)
+  ra:i64 = int.div.checked(mass,down)
+  saved:i64 = int.mul.checked(da,prior)
+  rounded:i64 = int.add.checked(saved,hq)
+  old:i64 = int.div.checked(rounded,q)
+  answer:i64 = int.add.checked(old,ra)
+  ret(answer)
+end
+fn residue(old:i64,pct:i64) -> (i64) effects(trap) entry(begin)
+block begin(old:i64,pct:i64)
+  half:i64 = const() {"value":50}
+  whole:i64 = const() {"value":100}
+  p:i64 = int.mul.checked(old,pct)
+  rounded:i64 = int.add.checked(p,half)
+  ans:i64 = int.div.checked(rounded,whole)
+  ret(ans)
+end
+fn normalize(a:i64,res:i64) -> (i64) effects(trap) entry(begin)
+block begin(a:i64,res:i64)
+  up:i64 = const() {"value":64}
+  shift:i64 = const() {"value":369098752}
+  one:i64 = const() {"value":1073741824}
+  six:i64 = const() {"value":6}
+  p:i64 = int.mul.checked(a,up)
+  v:i64 = int.sub.checked(p,shift)
+  num:i64 = int.mul.checked(v,one)
+  mass:i64 = int.sub.checked(one,res)
+  den:i64 = int.mul.checked(mass,six)
+  norm:i64 = int.div.checked(num,den)
+  ret(norm)
+end
+fn calibrate(c:usize,slow:i64,peak:i64) -> (i64) effects(trap) entry(begin)
+block begin(c:usize,slow:i64,peak:i64)
+  id0:usize = const() {"value":0}
+  id1:usize = const() {"value":1}
+  id2:usize = const() {"value":2}
+  id3:usize = const() {"value":3}
+  b0:i64 = const() {"value":167772}
+  b1:i64 = const() {"value":83886}
+  b2:i64 = const() {"value":33554}
+  b3:i64 = const() {"value":0}
+  plain:i64 = const() {"value":100}
+  docs:i64 = const() {"value":145}
+  test:i64 = const() {"value":140}
+  aa:i64 = const() {"value":65}
+  bb:i64 = const() {"value":35}
+  divisor:i64 = const() {"value":10000}
+  fix:bool = compare.eq(c,id0)
+  feat:bool = compare.eq(c,id1)
+  doc:bool = compare.eq(c,id2)
+  tst:bool = compare.eq(c,id3)
+  m:i64 = select(tst,test,plain)
+  factor:i64 = select(doc,docs,m)
+  tmp:i64 = select(doc,b2,b3)
+  tmp2:i64 = select(feat,b1,tmp)
+  bias:i64 = select(fix,b0,tmp2)
+  a:i64 = int.mul.checked(slow,aa)
+  b:i64 = int.mul.checked(peak,bb)
+  combo:i64 = int.add.checked(a,b)
+  prod:i64 = int.mul.checked(combo,factor)
+  score:i64 = int.div.checked(prod,divisor)
+  ans:i64 = int.add.checked(score,bias)
+  ret(ans)
+end
+fn valid(d:i64,c:i64) -> (bool) effects() entry(begin)
+block begin(d:i64,c:i64)
+  dl:i64 = const() {"value":-50331648}
+  dh:i64 = const() {"value":50331648}
+  cl:i64 = const() {"value":-134217728}
+  ch:i64 = const() {"value":134217728}
+  a:bool = compare.ge(d,dl)
+  b:bool = compare.le(d,dh)
+  e:bool = compare.ge(c,cl)
+  f:bool = compare.le(c,ch)
+  x:bool = bool.and(a,b)
+  y:bool = bool.and(e,f)
+  ok:bool = bool.and(x,y)
+  ret(ok)
+end
+fn classify(weights:readbuf,input:readbuf,out:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(weights:readbuf,input:readbuf,out:mutbuf)
+  nw:usize = buffer.len(weights)
+  nx:usize = buffer.len(input)
+  minw:usize = const() {"value":128}
+  maxw:usize = const() {"value":327808}
+  header:usize = const() {"value":8}
+  wlow:bool = compare.ge(nw,minw)
+  whigh:bool = compare.le(nw,maxw)
+  wgood:bool = bool.and(wlow,whigh)
+  xgood:bool = compare.gt(nx,header)
+  beginok:bool = bool.and(wgood,xgood)
+  branch beginok shape(weights,input,out,nw,nx,header) reject()
+block shape(s_w:readbuf,s_x:readbuf,s_y:mutbuf,s_n:usize,s_m:usize,s_header:usize)
+  s_zero:usize = const() {"value":0}
+  s_rows:usize = const() {"value":16}
+  s_align:usize = const() {"value":128}
+  s_bytes:usize = int.div.checked(s_n,s_rows)
+  s_rem:usize = int.rem.checked(s_n,s_align)
+  s_wvalid:bool = compare.eq(s_rem,s_zero)
+  s_length:usize = int.sub.checked(s_m,s_header)
+  s_ticks:usize = int.div.checked(s_length,s_bytes)
+  s_extra:usize = int.rem.checked(s_length,s_bytes)
+  s_xvalid:bool = compare.eq(s_extra,s_zero)
+  s_maxt:usize = const() {"value":12}
+  s_within:bool = compare.le(s_ticks,s_maxt)
+  s_tag:u64 = buffer.load.u64.le(s_x,s_zero)
+  s_tagmax:u64 = const() {"value":31}
+  s_single:usize = const() {"value":1}
+  s_range:bool = compare.le(s_tag,s_tagmax)
+  s_known:bool = compare.lt(s_tag,s_tagmax)
+  s_only:bool = compare.eq(s_ticks,s_single)
+  s_allowed:bool = bool.or(s_known,s_only)
+  s_bit:bool = bool.and(s_range,s_allowed)
+  s_report:usize = const() {"value":48}
+  s_stride:usize = const() {"value":288}
+  s_work:usize = int.mul.checked(s_ticks,s_stride)
+  s_needed:usize = int.add.checked(s_report,s_work)
+  s_allocated:usize = buffer.len(s_y)
+  s_enough:bool = compare.eq(s_needed,s_allocated)
+  s_g1:bool = bool.and(s_wvalid,s_xvalid)
+  s_g2:bool = bool.and(s_within,s_bit)
+  s_g3:bool = bool.and(s_g1,s_g2)
+  s_ok:bool = bool.and(s_g3,s_enough)
+  s_initial:i64 = const() {"value":-4294967296}
+  branch s_ok category(s_w,s_x,s_y,s_bytes,s_zero,s_initial,s_zero,s_report) reject()
+block category(c_matrix:readbuf,c_seq:readbuf,c_dst:mutbuf,c_span:usize,c_cat:usize,c_maximum:i64,c_best:usize,c_cursor:usize)
+  c_initial:i64 = const() {"value":5767168}
+  c_scale:i64 = const() {"value":1073741824}
+  c_offset:usize = const() {"value":8}
+  c_floor:i64 = const() {"value":-4294967296}
+  jump tick(c_matrix,c_seq,c_dst,c_span,c_cat,c_maximum,c_best,c_cursor,c_offset,c_initial,c_initial,c_scale,c_scale,c_floor)
+block tick(t_w:readbuf,t_x:readbuf,t_y:mutbuf,t_d:usize,t_c:usize,t_mx:i64,t_win:usize,t_j:usize,t_i:usize,t_a:i64,t_b:i64,t_r:i64,t_t:i64,t_h:i64)
+  t_four:usize = const() {"value":4}
+  t_blocksize:usize = int.mul.checked(t_four,t_d)
+  t_r0:usize = int.mul.checked(t_c,t_d)
+  t_r1:usize = int.add.checked(t_r0,t_blocksize)
+  t_r2:usize = int.add.checked(t_r1,t_blocksize)
+  t_r3:usize = int.add.checked(t_r2,t_blocksize)
+  t_su:i64 = call(t_w,t_x,t_r0,t_i,t_d) {"function":"dot"}
+  t_fu:i64 = call(t_w,t_x,t_r1,t_i,t_d) {"function":"dot"}
+  t_sc:i64 = call(t_w,t_x,t_r2,t_i,t_d) {"function":"dot"}
+  t_fc:i64 = call(t_w,t_x,t_r3,t_i,t_d) {"function":"dot"}
+  t_sv:bool = call(t_su,t_sc) {"function":"valid"}
+  t_fv:bool = call(t_fu,t_fc) {"function":"valid"}
+  t_inside:bool = bool.and(t_sv,t_fv)
+  branch t_inside update(t_w,t_x,t_y,t_d,t_c,t_mx,t_win,t_j,t_i,t_a,t_b,t_r,t_t,t_h,t_su,t_fu,t_sc,t_fc) reject()
+block update(u_w:readbuf,u_x:readbuf,u_y:mutbuf,u_d:usize,u_c:usize,u_mx:i64,u_win:usize,u_j:usize,u_i:usize,u_a:i64,u_b:i64,u_r:i64,u_t:i64,u_h:i64,u_su:i64,u_fu:i64,u_sc:i64,u_fc:i64)
+  u_slow:i64 = call(u_a,u_su,u_sc) {"function":"advance"}
+  u_fast:i64 = call(u_b,u_fu,u_fc) {"function":"advance"}
+  u_rs:i64 = const() {"value":92}
+  u_rf:i64 = const() {"value":65}
+  u_u:i64 = call(u_r,u_rs) {"function":"residue"}
+  u_v:i64 = call(u_t,u_rf) {"function":"residue"}
+  u_ns:i64 = call(u_slow,u_u) {"function":"normalize"}
+  u_nf:i64 = call(u_fast,u_v) {"function":"normalize"}
+  u_better:bool = compare.gt(u_nf,u_h)
+  u_peak:i64 = select(u_better,u_nf,u_h)
+  u_step:usize = const() {"value":8}
+  u_w0:u64 = int.cast(u_su) {"mode":"wrap"}
+  _ = buffer.store.u64.le(u_y,u_j,u_w0)
+  u_p1:usize = int.add.checked(u_j,u_step)
+  u_w1:u64 = int.cast(u_fu) {"mode":"wrap"}
+  _ = buffer.store.u64.le(u_y,u_p1,u_w1)
+  u_p2:usize = int.add.checked(u_p1,u_step)
+  u_w2:u64 = int.cast(u_sc) {"mode":"wrap"}
+  _ = buffer.store.u64.le(u_y,u_p2,u_w2)
+  u_p3:usize = int.add.checked(u_p2,u_step)
+  u_w3:u64 = int.cast(u_fc) {"mode":"wrap"}
+  _ = buffer.store.u64.le(u_y,u_p3,u_w3)
+  u_p4:usize = int.add.checked(u_p3,u_step)
+  u_w4:u64 = int.cast(u_slow) {"mode":"wrap"}
+  _ = buffer.store.u64.le(u_y,u_p4,u_w4)
+  u_p5:usize = int.add.checked(u_p4,u_step)
+  u_w5:u64 = int.cast(u_fast) {"mode":"wrap"}
+  _ = buffer.store.u64.le(u_y,u_p5,u_w5)
+  u_p6:usize = int.add.checked(u_p5,u_step)
+  u_w6:u64 = int.cast(u_ns) {"mode":"wrap"}
+  _ = buffer.store.u64.le(u_y,u_p6,u_w6)
+  u_p7:usize = int.add.checked(u_p6,u_step)
+  u_w7:u64 = int.cast(u_nf) {"mode":"wrap"}
+  _ = buffer.store.u64.le(u_y,u_p7,u_w7)
+  u_p8:usize = int.add.checked(u_p7,u_step)
+  u_w8:u64 = int.cast(u_peak) {"mode":"wrap"}
+  _ = buffer.store.u64.le(u_y,u_p8,u_w8)
+  u_p9:usize = int.add.checked(u_p8,u_step)
+  u_next:usize = int.add.checked(u_i,u_d)
+  u_size:usize = buffer.len(u_x)
+  u_final:bool = compare.eq(u_next,u_size)
+  branch u_final rank(u_w,u_x,u_y,u_d,u_c,u_mx,u_win,u_p9,u_ns,u_peak) tick(u_w,u_x,u_y,u_d,u_c,u_mx,u_win,u_p9,u_next,u_slow,u_fast,u_u,u_v,u_peak)
+block rank(r_w:readbuf,r_x:readbuf,r_y:mutbuf,r_d:usize,r_c:usize,r_mx:i64,r_win:usize,r_j:usize,r_slow:i64,r_peak:i64)
+  r_score:i64 = call(r_c,r_slow,r_peak) {"function":"calibrate"}
+  r_word:u64 = int.cast(r_score) {"mode":"wrap"}
+  r_step:usize = const() {"value":8}
+  r_at:usize = int.mul.checked(r_c,r_step)
+  _ = buffer.store.u64.le(r_y,r_at,r_word)
+  r_greater:bool = compare.gt(r_score,r_mx)
+  r_winner:usize = select(r_greater,r_c,r_win)
+  r_newmax:i64 = select(r_greater,r_score,r_mx)
+  r_one:usize = const() {"value":1}
+  r_next:usize = int.add.checked(r_c,r_one)
+  r_limit:usize = const() {"value":4}
+  r_done:bool = compare.eq(r_next,r_limit)
+  branch r_done finish(r_x,r_y,r_winner) category(r_w,r_x,r_y,r_d,r_next,r_newmax,r_winner,r_j)
+block finish(f_x:readbuf,f_y:mutbuf,f_choice:usize)
+  f_zero:usize = const() {"value":0}
+  f_tag:u64 = buffer.load.u64.le(f_x,f_zero)
+  f_missing:u64 = const() {"value":31}
+  f_silent:bool = compare.eq(f_tag,f_missing)
+  f_decline:u64 = const() {"value":4}
+  f_best:u64 = int.cast(f_choice) {"mode":"wrap"}
+  f_selective:u64 = select(f_silent,f_decline,f_best)
+  f_fullpos:usize = const() {"value":32}
+  f_selpos:usize = const() {"value":40}
+  _ = buffer.store.u64.le(f_y,f_fullpos,f_best)
+  _ = buffer.store.u64.le(f_y,f_selpos,f_selective)
+  f_ok:u32 = const() {"value":0}
+  ret(f_ok)
+block reject()
+  bad:u32 = const() {"value":1}
+  ret(bad)
+end
