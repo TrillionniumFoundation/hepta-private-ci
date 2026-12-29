@@ -1,0 +1,469 @@
+{
+  "counters": {
+    "GENERAL_NDU_PUBLIC_EXECUTION_RECEIPT.json": {
+      "addendum": {
+        "final_kernel_counter_source": "receipts.release.kernel_submit_attempts",
+        "final_kernel_submit_attempts": 1,
+        "original_field_snapshot_phase": "allocate",
+        "original_kernel_submit_attempts_field": 0,
+        "original_public_receipt_sha256": "e71051ad43730177af4a1c3f187909244250b9495c1a21f6fe38a2d1e6faa772",
+        "phase_counters": {
+          "allocate": {
+            "kernel_submit_attempts": 0,
+            "owned_kernel": false,
+            "owned_runtime": true,
+            "phase": "runtime_ready",
+            "runtime_submit_attempts": 1
+          },
+          "bind": {
+            "kernel_submit_attempts": 1,
+            "owned_kernel": true,
+            "owned_runtime": true,
+            "phase": "bound",
+            "runtime_submit_attempts": 1
+          },
+          "release": {
+            "kernel_submit_attempts": 1,
+            "owned_kernel": true,
+            "owned_runtime": true,
+            "phase": "released",
+            "release_submit_attempts": 1,
+            "runtime_submit_attempts": 1
+          },
+          "run": {
+            "submit_attempts": 1
+          }
+        }
+      },
+      "original": {
+        "kernel_submit_attempts": 0,
+        "release_phase": "released",
+        "release_submit_attempts": 1,
+        "runtime_submit_attempts": 1,
+        "science_submit_attempts": 1
+      }
+    },
+    "R3_HCSN_PUBLIC_EXECUTION_RECEIPT.json": {
+      "addendum": {
+        "final_kernel_counter_source": "receipts.release.kernel_submit_attempts",
+        "final_kernel_submit_attempts": 1,
+        "original_field_snapshot_phase": "allocate",
+        "original_kernel_submit_attempts_field": 0,
+        "original_public_receipt_sha256": "686f32625b2f49675d2ddb22a64e8279c959a7174f487a40b21b16da14c8e24b",
+        "phase_counters": {
+          "allocate": {
+            "kernel_submit_attempts": 0,
+            "owned_kernel": false,
+            "owned_runtime": true,
+            "phase": "runtime_ready",
+            "runtime_submit_attempts": 1
+          },
+          "bind": {
+            "kernel_submit_attempts": 1,
+            "owned_kernel": true,
+            "owned_runtime": true,
+            "phase": "bound",
+            "runtime_submit_attempts": 1
+          },
+          "release": {
+            "kernel_submit_attempts": 1,
+            "owned_kernel": true,
+            "owned_runtime": true,
+            "phase": "released",
+            "release_submit_attempts": 1,
+            "runtime_submit_attempts": 1
+          },
+          "run": {
+            "submit_attempts": 1
+          }
+        }
+      },
+      "original": {
+        "kernel_submit_attempts": 0,
+        "release_phase": "released",
+        "release_submit_attempts": 1,
+        "runtime_submit_attempts": 1,
+        "science_submit_attempts": 1
+      }
+    }
+  },
+  "earlier_review_readme_sha256": "52a5123e1fdc859e9a9273adf3b8b63641ba874a3990380043d8369e94529c1e",
+  "external_profile_reference": {
+    "checks": 51,
+    "parameters": 626,
+    "sha256": "ea633cd4468bfcc6c665e06f5a23df416197a3768960e14809b572beff97ec7f"
+  },
+  "proof_review_mentions": {
+    "bytes": 31687,
+    "sha256": "7444d5914d13c6283c79bf66d1b9b6f2675acf4d7fc8562978cc9293d43a1cb5"
+  },
+  "public": {
+    "actual_spec": {
+      "accelerator": "NONE",
+      "shape": "STANDARD",
+      "variant": "DEFAULT"
+    },
+    "artifact_manifest": {
+      "bundle_evidence.zip": {
+        "sha256": "8a323a24cf77135a31e47cf9ea23eb53c3b2ad2a7aa1e489e0bdcb523f3bd7f5",
+        "size": 7228
+      },
+      "bundle_receipt.json": {
+        "sha256": "fa4f858a3c5a185912b9ce28fcfdb1d676c4cf755a9f942d0c2bec0ad15c6536",
+        "size": 1419
+      },
+      "general_ndu_sensitivity_results.zip": {
+        "sha256": "a30f2acb5d61e353207f8cf1d866416c4929f008c24360e68a14678f3c2bc00f",
+        "size": 13487
+      },
+      "stderr": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "stdout": {
+        "sha256": "760784c1297cb7b7ccbfdd68f89206fa7a0ea08c5eb64b1ca3a90f374cd263ea",
+        "size": 712
+      }
+    },
+    "bundle_all_passed": true,
+    "missing_expected_artifacts": [],
+    "outcome": {
+      "accelerator_execution_verification": "requires_task_specific_artifact",
+      "accelerator_requested": "cpu",
+      "compute_succeeded": true,
+      "provider_terminal_state": "succeeded"
+    },
+    "phase_elapsed_seconds": {
+      "collect": 14.684761189999335,
+      "execute": 67.56152597600158,
+      "plan": 16.397012512999936
+    },
+    "phase_exit_codes": {
+      "collect": 0,
+      "execute": 0,
+      "plan": 0
+    },
+    "provider": "colab",
+    "qualification_elapsed_seconds": 1.2766042970000058,
+    "qualification_steps": [
+      {
+        "argv": [],
+        "artifact": "general_ndu_sensitivity_results.zip",
+        "elapsed_seconds": 1.274399595999995,
+        "entry": "experiments.multimodal_output_portfolio.general_ndu_sensitivity_20261228.qualify",
+        "exit_code": 0,
+        "missing_expected_files": [],
+        "name": "general_ndu_sensitivity",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "9f60c8ce3434e980fddd92be09a9aea32bd3b3d646b69640f71cc65aa23f57bc",
+        "timed_out": false,
+        "timeout_seconds": 180
+      }
+    ],
+    "runtime": {
+      "platform": "linux",
+      "python": "3.13.18"
+    },
+    "schema": "hepta.ndu.general-sensitivity-colab.v1",
+    "scientific_source_sha256": {
+      "science_repo/experiments/multimodal_output_portfolio/general_ndu_sensitivity_20261228/affine_bsde.py": "788f93e65ae57b3a29063b829303003da8b682d14f770a5350a7079da14dc34e",
+      "science_repo/experiments/multimodal_output_portfolio/general_ndu_sensitivity_20261228/qualify.py": "349f20a42b0f136d4eb9caadb7180e01e6ba61f212c4d1f44c618cd84750f202"
+    },
+    "source_bytes": 22279,
+    "source_sha256": "535319a7f5414b0301dfdc57bc42bbc9480b043ffdbec3525af91ace3abf8ce0",
+    "state": "COLLECTED"
+  },
+  "python": {
+    "experiments/multimodal_output_portfolio/general_ndu_sensitivity_20261228/affine_bsde.py": {
+      "calls": {},
+      "definitions": {
+        "AffineDriverNdu": [
+          45
+        ],
+        "__post_init__": [
+          55
+        ],
+        "adjoint_gradient": [
+          105
+        ],
+        "closed_gradient": [
+          87
+        ],
+        "integrated_exponential": [
+          19
+        ],
+        "root_value": [
+          82
+        ],
+        "state": [
+          66
+        ],
+        "value_and_z": [
+          70
+        ]
+      },
+      "imports": [
+        "dataclasses",
+        "math",
+        "numpy",
+        "numpy.polynomial.hermite",
+        "numpy.polynomial.legendre"
+      ]
+    },
+    "experiments/multimodal_output_portfolio/general_ndu_sensitivity_20261228/qualify.py": {
+      "calls": {
+        "chosen.adjoint_gradient": [
+          66
+        ],
+        "chosen.closed_gradient": [
+          65
+        ],
+        "model.adjoint_gradient": [
+          47
+        ],
+        "model.closed_gradient": [
+          46
+        ],
+        "neutral_z.adjoint_gradient": [
+          71,
+          72
+        ]
+      },
+      "definitions": {
+        "finite_difference": [
+          13
+        ],
+        "main": [
+          25
+        ]
+      },
+      "imports": [
+        ".affine_bsde",
+        "hashlib",
+        "json",
+        "numpy",
+        "pathlib",
+        "platform",
+        "time"
+      ]
+    },
+    "tools/hcsn/linear_work_scan_20261228/second_order.py": {
+      "calls": {},
+      "definitions": {
+        "RenewalSecondOrder": [
+          9
+        ],
+        "backward": [
+          18
+        ],
+        "forward": [
+          11
+        ],
+        "renewal_scan": [
+          33
+        ]
+      },
+      "imports": [
+        ".scan",
+        "torch"
+      ]
+    },
+    "tools/hcsn/linear_work_scan_20261228/second_order_stem.py": {
+      "calls": {},
+      "definitions": {
+        "SecondOrderBlock": [
+          6
+        ],
+        "SecondOrderStem": [
+          27
+        ],
+        "_make_blocks": [
+          28
+        ],
+        "flow_from_preact": [
+          7
+        ]
+      },
+      "imports": [
+        ".second_order",
+        "tools.hcsn.direct_stem_20261227.upstream.model",
+        "torch"
+      ]
+    },
+    "tools/hcsn/linear_work_scan_20261228/test_second_order.py": {
+      "calls": {
+        "candidate.load_state_dict": [
+          83
+        ],
+        "old_scalar.backward": [
+          64
+        ],
+        "torch.autograd.grad": [
+          20,
+          23,
+          61
+        ],
+        "torch.autograd.gradcheck": [
+          73
+        ],
+        "torch.autograd.gradgradcheck": [
+          74
+        ]
+      },
+      "definitions": {
+        "SecondOrderRegression": [
+          27
+        ],
+        "clone_leaves": [
+          11
+        ],
+        "derivatives": [
+          19
+        ],
+        "evaluate": [
+          37,
+          88
+        ],
+        "flat": [
+          15
+        ],
+        "function": [
+          68
+        ],
+        "make_case": [
+          28
+        ],
+        "test_all_coefficient_and_initial_hessian_products": [
+          47
+        ],
+        "test_complete_two_layer_stem_and_chunk_state": [
+          76
+        ],
+        "test_independent_numerical_double_backward": [
+          66
+        ]
+      },
+      "imports": [
+        ".scan",
+        ".second_order",
+        ".second_order_stem",
+        "tools.hcsn.direct_stem_20261227.upstream.config",
+        "tools.hcsn.direct_stem_20261227.upstream.model",
+        "torch",
+        "unittest"
+      ]
+    }
+  },
+  "records": {
+    "experiments/multimodal_output_portfolio/general_ndu_sensitivity_20261228/ARTIFACTS_SHA256.json": {
+      "bytes": 2986,
+      "git": "671ebcf7b96525b7e1de6b9361e0024e0add53bd",
+      "sha256": "7857f22b082cb5ddaefbdbe409655586699b7e83d62bf7b5a0abf517172016d2"
+    },
+    "experiments/multimodal_output_portfolio/general_ndu_sensitivity_20261228/CLOUD_VERIFICATION.json": {
+      "bytes": 2008,
+      "git": "60c22c284cad6b3bacc0e54653cadc7bd74675aa",
+      "sha256": "b5b7056842b61991488ec96598e9d3a5e1ff238e6f015def8dfccfd51791c485"
+    },
+    "experiments/multimodal_output_portfolio/general_ndu_sensitivity_20261228/INDEPENDENT_REVIEW.json": {
+      "bytes": 1288,
+      "git": "2d590e41d0c716016810be519eee332e427b7a82",
+      "sha256": "ba2e471a514ce8a36593e54c2c536c3c43de72e4e2032f2ce245880433b3d27c"
+    },
+    "experiments/multimodal_output_portfolio/general_ndu_sensitivity_20261228/INDEPENDENT_REVIEW_ZH.md": {
+      "bytes": 5422,
+      "git": "044b86652eaf27d9b071fd4e32080e1687c20d4b",
+      "sha256": "0ec444efef6d7ac572a14b62915dfd742476238cb8db15ebfceb17b1cad38065"
+    },
+    "experiments/multimodal_output_portfolio/general_ndu_sensitivity_20261228/LOCAL_COLAB_COMPARISON.json": {
+      "bytes": 6968,
+      "git": "87f789143b627a61398dc51d169bd93a7ebcc8ef",
+      "sha256": "7c7f54fa5550184b9bf89103cfdf1cb4ff4e6a9709a68fc5b49ea94fadaf33c0"
+    },
+    "experiments/multimodal_output_portfolio/general_ndu_sensitivity_20261228/LOCAL_EXECUTION_RECEIPT.json": {
+      "bytes": 834,
+      "git": "bbe6234ab5e28ed349fbe84233be1347d4872e7d",
+      "sha256": "cb7ec89bdc9558c9acda88444e3d15acaa573f69386cb1a6ffa8603d161b045b"
+    },
+    "experiments/multimodal_output_portfolio/general_ndu_sensitivity_20261228/README_ZH.md": {
+      "bytes": 5674,
+      "git": "997ba4cbf543722a3cb7af5cda0e34b2f9d6828d",
+      "sha256": "4d2a42df9581dac058e8ea53247374e8d4ec4633b58d1d48e0e287f9b91c1180"
+    },
+    "experiments/multimodal_output_portfolio/general_ndu_sensitivity_20261228/affine_bsde.py": {
+      "bytes": 6772,
+      "git": "b159bddaa3018432ed2245693d0a7859a08d2f2c",
+      "sha256": "788f93e65ae57b3a29063b829303003da8b682d14f770a5350a7079da14dc34e"
+    },
+    "experiments/multimodal_output_portfolio/general_ndu_sensitivity_20261228/independent_review.log": {
+      "bytes": 533,
+      "git": "702faccf882793a798ebae8a6fc3b66d1bc68964",
+      "sha256": "4bed7cd082e0c38f0341ca70c47da0815f347fb0fa96fa553867cad7bcc42e98"
+    },
+    "experiments/multimodal_output_portfolio/general_ndu_sensitivity_20261228/qualification_colab.json": {
+      "bytes": 30006,
+      "git": "1ac2384e014c44dbd196a6e617c146bac38589dd",
+      "sha256": "46031dfb57935dadba13d9100565c4493aa0e2a656adebca153a6e7c39d796d0"
+    },
+    "experiments/multimodal_output_portfolio/general_ndu_sensitivity_20261228/qualification_local.json": {
+      "bytes": 30004,
+      "git": "757c479a58d33209c01984cbdc05682392099ce5",
+      "sha256": "08357c8a3c534f59bb578f05a361eae79ad00b9137c11be0179096f2da709fd7"
+    },
+    "experiments/multimodal_output_portfolio/general_ndu_sensitivity_20261228/qualification_stderr.log": {
+      "bytes": 0,
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "experiments/multimodal_output_portfolio/general_ndu_sensitivity_20261228/qualification_stdout.log": {
+      "bytes": 533,
+      "git": "adcb08a352d324d600879e59138cb9c8eceded7b",
+      "sha256": "9f60c8ce3434e980fddd92be09a9aea32bd3b3d646b69640f71cc65aa23f57bc"
+    },
+    "experiments/multimodal_output_portfolio/general_ndu_sensitivity_20261228/qualify.py": {
+      "bytes": 6270,
+      "git": "167998e06bcd71eef7fc93f6f9a51e3456ab854d",
+      "sha256": "349f20a42b0f136d4eb9caadb7180e01e6ba61f212c4d1f44c618cd84750f202"
+    },
+    "research/ndu_portfolio_audit_20261228/GENERAL_NDU_PROOF_REVIEW_ZH.md": {
+      "bytes": 4102,
+      "git": "03533726081fc02122b3f3b2483f2cdf24853b2c",
+      "sha256": "4a016cf7ba7041efb600d818eae990bf4fc5772c11e75dec4012ec8b3311cf53"
+    },
+    "research/ndu_portfolio_audit_20261228/GENERAL_NDU_PUBLIC_EXECUTION_RECEIPT.json": {
+      "bytes": 3731,
+      "git": "f134c58c9e70d8a2f5e1133c82581a1cbf85872e",
+      "sha256": "e71051ad43730177af4a1c3f187909244250b9495c1a21f6fe38a2d1e6faa772"
+    },
+    "research/ndu_portfolio_audit_20261228/GENERAL_NDU_SENSITIVITY_ZH.md": {
+      "bytes": 31687,
+      "git": "b52cf0f997bce122434184fa9ac0d7186f3efd17",
+      "sha256": "7444d5914d13c6283c79bf66d1b9b6f2675acf4d7fc8562978cc9293d43a1cb5"
+    },
+    "research/ndu_portfolio_audit_20261228/RUNTIME_COUNTERS_ADDENDUM.json": {
+      "bytes": 3363,
+      "git": "627fd068e42d06c32aaa388ad3708b778f3a5608",
+      "sha256": "3d8144cf8503dceff6676ff1205e8b43a32b25fed49242a4864e97242025daaf"
+    },
+    "tools/hcsn/linear_work_scan_20261228/SECOND_ORDER_PROFILE.md": {
+      "bytes": 4001,
+      "git": "287ae5a1be9d54304b31fdff0a3baccfeea21ca7",
+      "sha256": "7883c460a3b3fdcd76b2b02849b5e4cf77666ffe77632179702aa2cbdd32ddc8"
+    },
+    "tools/hcsn/linear_work_scan_20261228/second_order.py": {
+      "bytes": 2130,
+      "git": "94f65fe9bc2ba152ad2ada3e54c751b86e922108",
+      "sha256": "f7bfa31a1827dc3699d50b1df47263456d906493a1c0682e3b1de435a74109a1"
+    },
+    "tools/hcsn/linear_work_scan_20261228/second_order_stem.py": {
+      "bytes": 1708,
+      "git": "3a391b1465b265a1ca64beca0d4616c56012bc84",
+      "sha256": "c18e8ae28704f0f7235a92432533d70a282b14b66650f91fd0696bf88de92378"
+    },
+    "tools/hcsn/linear_work_scan_20261228/test_second_order.py": {
+      "bytes": 5926,
+      "git": "17abc258826462363ae91b28723a67d2f0ad0e07",
+      "sha256": "7e64cabdd562a6fef0f4d27c15f3f823749e76b8a4e010f8689f09cc8cac4376"
+    }
+  }
+}

@@ -1,0 +1,211 @@
+{
+  "adoption_attested": false,
+  "cloud": {
+    "additional_submissions_for_metadata": 0,
+    "archives_declared": 3,
+    "outer_stdout_bytes": 712,
+    "phase_counters": {
+      "GENERAL_NDU_PUBLIC_EXECUTION_RECEIPT.json": {
+        "kernel_allocate": 0,
+        "kernel_bind": 1,
+        "kernel_release": 1,
+        "original_sha256": "e71051ad43730177af4a1c3f187909244250b9495c1a21f6fe38a2d1e6faa772",
+        "science_run": 1
+      },
+      "R3_HCSN_PUBLIC_EXECUTION_RECEIPT.json": {
+        "kernel_allocate": 0,
+        "kernel_bind": 1,
+        "kernel_release": 1,
+        "original_sha256": "686f32625b2f49675d2ddb22a64e8279c959a7174f487a40b21b16da14c8e24b",
+        "science_run": 1
+      }
+    },
+    "provider": "colab",
+    "raw_archive_payloads_verified": 0,
+    "recorded_qualifier_seconds": 1.0541640900000004,
+    "recorded_step_seconds": 1.274399595999995,
+    "reported_phase_sum_seconds": 98.64329967900085,
+    "science_stdout_bytes": 533,
+    "scientific_exit": 0
+  },
+  "colab": {
+    "ablation_beta_zero": 0.0,
+    "ablation_max": 0.41311251809610283,
+    "ablation_max_coordinate": "terminal_scale",
+    "adjoint": {
+      "absolute_max": 6.661338147750939e-16,
+      "coordinates": [
+        "diffusion",
+        "terminal_scale"
+      ],
+      "limit": 2e-11,
+      "raw_error_cells_available": false,
+      "row_locations_zero_based": [
+        [
+          37,
+          1
+        ],
+        [
+          42,
+          1
+        ]
+      ],
+      "stored_input_maxima": 108,
+      "stored_parameter_maxima": 7
+    },
+    "coordinates_checked_per_method": 756,
+    "finite_difference": {
+      "absolute_max": 1.3041789870271714e-12,
+      "coordinates": [
+        "diffusion"
+      ],
+      "limit": 2e-08,
+      "raw_error_cells_available": false,
+      "row_locations_zero_based": [
+        [
+          12,
+          1
+        ]
+      ],
+      "stored_input_maxima": 108,
+      "stored_parameter_maxima": 7
+    },
+    "raw_inputs": 2,
+    "reported_linear_average_max_error": 6.661338147750939e-16,
+    "runtime": {
+      "device": "cpu",
+      "numpy": "2.4.6",
+      "python": "3.13.18"
+    },
+    "unique_configurations": 54
+  },
+  "comparison": {
+    "environment_or_time": 3,
+    "fields": {
+      "finite_difference_errors_by_input": 17,
+      "linear_input_average_max_error": 1,
+      "max_adjoint_error_by_parameter": 3,
+      "quadrature_errors_by_input": 4
+    },
+    "largest": {
+      "absolute_difference": 1.4799272918253337e-13,
+      "colab": 3.561595462997502e-13,
+      "local": 2.0816681711721685e-13,
+      "path": "/cases/47/finite_difference_errors_by_input/1",
+      "within_tolerance": true
+    },
+    "numeric_leaves_including_design_and_indices": 750,
+    "outside_tolerance": 0,
+    "unequal": 25
+  },
+  "decision": "HOLD",
+  "independent": {
+    "declared_sha256": "5fa832bab23c23282a6ac24cc34f5c2a10dad1c1ccbc30e968238395645bbfda",
+    "earlier_readme_raw_present": false,
+    "exit": 0,
+    "independent_result_raw_present": false,
+    "internal_seconds": 1.682969358000264,
+    "matches_local_with_reported_elapsed": true,
+    "new_tasks": 0,
+    "outer_seconds": 2.1058835280018684
+  },
+  "integration_builds_for_new_delta_attested": 0,
+  "learner_optimizer_steps_in_qualification": 0,
+  "limits": [
+    "No neural BSDE solver convergence or model-estimation error bound",
+    "No discrete law, jump, threshold/reset or optimized-policy envelope differentiation",
+    "No natural encoder, media decoder, quality or performance comparison",
+    "Quadrature residual is empirical, not a uniform machine error bound"
+  ],
+  "local": {
+    "ablation_beta_zero": 0.0,
+    "ablation_max": 0.41311251809610283,
+    "ablation_max_coordinate": "terminal_scale",
+    "adjoint": {
+      "absolute_max": 6.661338147750939e-16,
+      "coordinates": [
+        "terminal_scale"
+      ],
+      "limit": 2e-11,
+      "raw_error_cells_available": false,
+      "row_locations_zero_based": [
+        [
+          37,
+          1
+        ]
+      ],
+      "stored_input_maxima": 108,
+      "stored_parameter_maxima": 7
+    },
+    "coordinates_checked_per_method": 756,
+    "finite_difference": {
+      "absolute_max": 1.3041789870271714e-12,
+      "coordinates": [
+        "diffusion"
+      ],
+      "limit": 2e-08,
+      "raw_error_cells_available": false,
+      "row_locations_zero_based": [
+        [
+          12,
+          1
+        ]
+      ],
+      "stored_input_maxima": 108,
+      "stored_parameter_maxima": 7
+    },
+    "raw_inputs": 2,
+    "reported_linear_average_max_error": 5.551115123125783e-16,
+    "runtime": {
+      "device": "cpu",
+      "numpy": "2.3.5",
+      "python": "3.12.16"
+    },
+    "unique_configurations": 54
+  },
+  "natural_tasks_attested": 0,
+  "proof_review_rechecked_as_formal_proof": false,
+  "scope": {
+    "added_bytes": 155946,
+    "added_paths": 22,
+    "all_changed_files_require_source_mode": true,
+    "by_directory": {
+      "experiments/multimodal_output_portfolio/general_ndu_sensitivity_20261228/": 14,
+      "research/ndu_portfolio_audit_20261228/": 4,
+      "tools/hcsn/linear_work_scan_20261228/": 4
+    },
+    "commits": 4,
+    "data_files_checked_against_manifest": 17,
+    "declared_scientific_base": "dcf21de7635ae7f295f87748bee040bc49f62bd5",
+    "earlier_build_pair": {
+      "fixture": "878b8f9bbdd03b642ff9745283126232fa83210e",
+      "hepta": "8838165a075d923103098eff8438a61e64bfbfdd",
+      "receiver": "aeddb9efb55bab13f78dd1a82cab0b815dc6fd68"
+    },
+    "empty_blobs": [
+      "experiments/multimodal_output_portfolio/general_ndu_sensitivity_20261228/qualification_stderr.log"
+    ],
+    "new": "d58520d330c6fe5e2c3a0eb58db904da898f3b6e",
+    "old": "89d163d27b29ea433cd22a4e784b2340d008d18f",
+    "other_project_reference_only": {
+      "checks": 51,
+      "parameters": 626,
+      "sha256": "ea633cd4468bfcc6c665e06f5a23df416197a3768960e14809b572beff97ec7f"
+    },
+    "public_head_recorded": "660e56ddb933c9a30740599d86ea932d07dc6f5e",
+    "raw_changed_files_in_packet": 10,
+    "same_pair_build_attested": false,
+    "second_order_native_receipts_in_delta": 0,
+    "second_order_tests": {
+      "test_all_coefficient_and_initial_hessian_products": [
+        47
+      ],
+      "test_complete_two_layer_stem_and_chunk_state": [
+        76
+      ],
+      "test_independent_numerical_double_backward": [
+        66
+      ]
+    }
+  }
+}
