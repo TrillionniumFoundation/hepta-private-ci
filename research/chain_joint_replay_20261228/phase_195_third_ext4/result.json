@@ -1,0 +1,164 @@
+{
+  "binary": "6d881c8dd86aa6c6be29cc95d826ea55d6455c7ff1343cc16a3053a310967970",
+  "blob": "451c837f089f2612f12004490f88cbedc87a1718",
+  "independent_operator": null,
+  "lab_device": "ext4 259:2",
+  "lock": "86aa87b12d7299990b368a0c07b1236bce99b1f43c5f58482c2adf0266f9a25e",
+  "modes": {
+    "delete": {
+      "calls": 13,
+      "complete_announcements": 0,
+      "failures": [
+        10,
+        11,
+        12
+      ],
+      "passed": 10,
+      "statistics": null
+    },
+    "wal": {
+      "calls": 13,
+      "complete_announcements": 1,
+      "failures": [
+        2,
+        5,
+        9,
+        10,
+        11,
+        12
+      ],
+      "passed": 7,
+      "statistics": {
+        "commit_ns": {
+          "maximum": 158859969,
+          "median": 158859969,
+          "minimum": 158859969,
+          "n": 1
+        },
+        "exchange_ns": {
+          "maximum": 165703896,
+          "median": 165703896,
+          "minimum": 165703896,
+          "n": 1
+        },
+        "header_ns": {
+          "maximum": 165525581,
+          "median": 165525581,
+          "minimum": 165525581,
+          "n": 1
+        },
+        "readback_ns": {
+          "maximum": 287971,
+          "median": 287971,
+          "minimum": 287971,
+          "n": 1
+        }
+      }
+    }
+  },
+  "mount_observations": 28,
+  "outer_exit": 0,
+  "production_activation": false,
+  "roster": "aff7c61c74e6fd05be77b8ce28ecfb69e72ab255584fac8cf262c229f2426145",
+  "same_host_volume_comparison": false,
+  "shared_successes": 0,
+  "snapshots": [
+    {
+      "before_revision": 1,
+      "before_sequence": 1,
+      "changed_columns": [
+        "revision"
+      ],
+      "child_runs": 0,
+      "clock_delta": 0,
+      "exit": 101,
+      "failure_location": "directory.rs:712:5",
+      "harness_seconds": "3.39",
+      "host": "ai395",
+      "independent_reopen": null,
+      "index": 2,
+      "invocation_ns": 3452955928,
+      "invocation_shorter_than_budget": false,
+      "label": "wal-test-2",
+      "left_row_matches_wire": true,
+      "log_sha256": "61f7c3112b008c708b13335dcd26cdb3e62d138e40a6f26c8e720bfa40634464",
+      "mode": "wal",
+      "observed_revision": 2,
+      "observed_sequence": 1,
+      "order": 5,
+      "reader_test_budget_ns": 100000000,
+      "refusal_category": "absolute_deadline_or_database_busy",
+      "returned_ok_under_reader_assertion": false,
+      "right_row_matches_wire": true,
+      "selector": "cell::discovery::directory::deadline_tests::lookup_commit_contention_keeps_original_deadline"
+    },
+    {
+      "before_revision": 1,
+      "before_sequence": 1,
+      "changed_columns": [
+        "revision",
+        "sequence",
+        "wire",
+        "digest"
+      ],
+      "child_runs": 0,
+      "clock_delta": 0,
+      "exit": 101,
+      "failure_location": "directory.rs:712:5",
+      "harness_seconds": "4.95",
+      "host": "ai395",
+      "independent_reopen": null,
+      "index": 5,
+      "invocation_ns": 4972160915,
+      "invocation_shorter_than_budget": false,
+      "label": "wal-test-5",
+      "left_row_matches_wire": true,
+      "log_sha256": "764fa0f91881e655f39b9c6f4911ea72245f3c39fda91f518b16f7ffc548861e",
+      "mode": "wal",
+      "observed_revision": 2,
+      "observed_sequence": 2,
+      "order": 10,
+      "reader_test_budget_ns": 100000000,
+      "refusal_category": "absolute_deadline_or_database_busy",
+      "returned_ok_under_reader_assertion": false,
+      "right_row_matches_wire": true,
+      "selector": "cell::discovery::directory::deadline_tests::publish_commit_contention_keeps_original_deadline"
+    }
+  ],
+  "source": "db73cd192f57f1ed6e9f98d14e9fa1b15deb5087",
+  "stages": {
+    "build-first": [
+      0,
+      3283,
+      "6b8e343a7298f64a411b697de32bc99aecb8a4b44cae812f3df82ba07787e16b"
+    ],
+    "first-dev": [
+      0,
+      183,
+      "f51ceac1fc2202accfb96597ce1ecf1f1760dabd384bb89da4fbcdb4d41ae750"
+    ],
+    "first-format": [
+      0,
+      0,
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    ],
+    "first-lint": [
+      0,
+      2241,
+      "ae7b9d8bcaadbaa503883560d3eec95eb068c6372ca0a6b8afcee8a50628f72f"
+    ],
+    "first-rustfmt": [
+      0,
+      0,
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    ],
+    "staged-first": [
+      0,
+      186,
+      "f3a2fd17c8632ed3aee1565d80de6fc4b6a9faf5d8dd76bd05d33e8fa4dada80"
+    ]
+  },
+  "successful": 17,
+  "terminal": 101,
+  "tree": "1ce7a71f52cb8c0de194a5fa8e92a5875d2df254"
+}
