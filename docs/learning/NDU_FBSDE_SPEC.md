@@ -1173,10 +1173,14 @@ FIX and FMT followed the test gate in the prescribed order. All 60 final delta
 hunks concern formatting, module/export order or equivalent closure layout;
 there was no post-format test replay.
 
-These fixtures exercise the native head-and-graph bridge. Frozen real encoder
-features are its next input boundary. Whole-encoder training additionally
-requires a parameter/tape/VJP interface: the existing shared encoder driver
-exposes encoding only. Real-data improvement remains an empirical gate.
+These fixtures exercise the native head-and-graph bridge. The
+[frozen CLIP capture](../../data_audit/qualification/ndu_clip_captured_features_282018_r319/README.md)
+now preserves one actual image batch of eight and one text batch of two, with
+four distinct image groups and eight image/text pairs in each split. It made
+zero encoder updates or native head entries. The captured-feature executable
+has its own qualification gate. Whole-encoder training additionally requires a
+parameter/tape/VJP interface: the existing shared encoder driver exposes
+encoding only. Real-data improvement remains an empirical gate.
 
 The [real-capture estimand analysis](../../experiments/multimodal_output_portfolio/REAL_CAPTURE_ESTIMAND.md)
 fixes the interpretation of the first captured-feature pilot. With one action,
@@ -1188,6 +1192,33 @@ The analysis also gives an exact two-context controlled-clock contrast and
 specifies separate future data, feasible resource limits and contextual
 comparison policies. Actual Q32/f32 words and the original conditioning order
 remain part of each implementation's qualification.
+
+### Encoder-state error and deployment regret
+
+The [encoder control error analysis](../../experiments/multimodal_output_portfolio/ENCODER_CONTROL_ERROR.md)
+quantifies representation error for the finite public-information Riccati model.
+The compared models share the fixed task objective, feasible action menus and
+observation/decision chronology; both terminal utility functions lie in [-4,0]
+and both log clocks are nonnegative. Each flow row holds its clock fixed at
+entry and preserves the timing of public disclosures and control opportunities.
+
+For a common upper clock factor Ebar, the one-step bound is
+abs(Delta Phi) <= Ebar * abs(Delta continuation mean) + abs(Delta log clock).
+With total variation equal to half the row L1 distance, the backward bound is
+epsilon_T=min(4,delta_g), and
+epsilon_t=min(4,Ebar_t*(epsilon_next+4*delta_P,t)+delta_kappa,t).
+The lifted approximate optimal policy has true regret at most
+min(4,2*epsilon_0+eta), where eta is its proved value gap in the approximate
+model's stated feasible policy space. Optimization within a shared-parameter
+actor class alone does not establish a Bellman-optimality gap.
+
+Encoder abstraction uses actual pushforward conditional laws for every admitted
+state/action pair and an equal abstract action menu. Deployment needs an online
+information-state update or retained public history for re-encoding. Preserved
+feature words and encoder hashes establish input identity; the current capture
+does not estimate these uniform model-error bounds. Future controlled-output
+evidence must cover the joint next-state law, registered resource/clock mapping
+and fixed external terminal score under matched comparison policies.
 
 ### Circuit-level controls and continuation semantics
 
