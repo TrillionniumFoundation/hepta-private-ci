@@ -1,0 +1,44 @@
+hia-asm.v1 hepta.hia.program.v9 hcsn_opposition
+fn opposition(src:readbuf,dst:mutbuf) -> (u32) effects(read,write,trap) entry(start)
+block start(src:readbuf,dst:mutbuf)
+  n:usize = buffer.len(src)
+  m:usize = buffer.len(dst)
+  ni:usize = const() {"value":16}
+  mo:usize = const() {"value":8}
+  vin:bool = compare.eq(n,ni)
+  vout:bool = compare.eq(m,mo)
+  valid:bool = bool.and(vin,vout)
+  branch valid read(src,dst) bad()
+block read(data:readbuf,mem:mutbuf)
+  i:usize = const() {"value":0}
+  j:usize = const() {"value":8}
+  a:u64 = buffer.load.u64.le(data,i)
+  b:u64 = buffer.load.u64.le(data,j)
+  limit:u64 = const() {"value":33554432}
+  left:bool = compare.le(a,limit)
+  right:bool = compare.le(b,limit)
+  ok:bool = bool.and(left,right)
+  branch ok compute(mem,a,b) bad()
+block compute(out:mutbuf,x:u64,y:u64)
+  q:u64 = const() {"value":16777216}
+  z:u64 = const() {"value":0}
+  xp:bool = compare.ge(x,q)
+  yp:bool = compare.ge(y,q)
+  xhi:u64 = select(xp,x,q)
+  xlo:u64 = select(xp,q,x)
+  yhi:u64 = select(yp,y,q)
+  ylo:u64 = select(yp,q,y)
+  ax:u64 = int.sub.checked(xhi,xlo)
+  ay:u64 = int.sub.checked(yhi,ylo)
+  product:u64 = int.mul.checked(ax,ay)
+  neg:u64 = select(yp,z,product)
+  pos:u64 = select(yp,product,z)
+  value:u64 = select(xp,neg,pos)
+  offset:usize = const() {"value":0}
+  _ = buffer.store.u64.le(out,offset,value)
+  done:u32 = const() {"value":0}
+  ret(done)
+block bad()
+  no:u32 = const() {"value":1}
+  ret(no)
+end
