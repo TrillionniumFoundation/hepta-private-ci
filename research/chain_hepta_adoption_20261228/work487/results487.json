@@ -1,0 +1,231 @@
+{
+  "cases": {
+    "departure": {
+      "overhead_B": 2986,
+      "plans": [
+        {
+          "alternatives": 256,
+          "issued": true,
+          "model_min_ns": 43695667,
+          "optimum_count": 36,
+          "prior_capacity": 6,
+          "round": 2,
+          "same_selection_shared_ns": 43695667,
+          "selected": [
+            0,
+            2,
+            3,
+            3,
+            0,
+            2,
+            1,
+            0
+          ]
+        },
+        {
+          "alternatives": 16,
+          "issued": true,
+          "model_min_ns": 17143,
+          "optimum_count": 1,
+          "prior_capacity": 2,
+          "round": 3,
+          "same_selection_shared_ns": 17143,
+          "selected": [
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "alternatives": 4,
+          "issued": false,
+          "model_min_ns": 20500000,
+          "optimum_count": 2,
+          "prior_capacity": 1,
+          "round": 5,
+          "same_selection_shared_ns": 20500000,
+          "selected": [
+            2,
+            0
+          ]
+        },
+        {
+          "alternatives": 2,
+          "issued": true,
+          "model_min_ns": 21850334,
+          "optimum_count": 1,
+          "prior_capacity": 1,
+          "round": 8,
+          "same_selection_shared_ns": 21850334,
+          "selected": [
+            0,
+            1
+          ]
+        }
+      ],
+      "sum_shared_ns": 65563144,
+      "transport": {
+        "data_batches": 8,
+        "inventory_B": 2618,
+        "payload_B": 163844,
+        "pieces": 14,
+        "request_B": 184,
+        "requests": 23,
+        "response_B": 166646,
+        "total_B": 166830
+      }
+    },
+    "independent": {
+      "overhead_B": 2224,
+      "plans": [
+        {
+          "alternatives": 256,
+          "issued": true,
+          "model_min_ns": 35124286,
+          "optimum_count": 4,
+          "prior_capacity": 6,
+          "round": 2,
+          "same_selection_shared_ns": 65541000,
+          "selected": [
+            1,
+            2,
+            1,
+            0,
+            0,
+            3,
+            1,
+            0
+          ]
+        },
+        {
+          "alternatives": 16,
+          "issued": true,
+          "model_min_ns": 17143,
+          "optimum_count": 1,
+          "prior_capacity": 2,
+          "round": 3,
+          "same_selection_shared_ns": 17143,
+          "selected": [
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "alternatives": 4,
+          "issued": true,
+          "model_min_ns": 11718572,
+          "optimum_count": 1,
+          "prior_capacity": 0,
+          "round": 8,
+          "same_selection_shared_ns": 21850334,
+          "selected": [
+            0,
+            1
+          ]
+        }
+      ],
+      "sum_shared_ns": 87408477,
+      "transport": {
+        "data_batches": 8,
+        "inventory_B": 1904,
+        "payload_B": 163844,
+        "pieces": 14,
+        "request_B": 160,
+        "requests": 20,
+        "response_B": 165908,
+        "total_B": 166068
+      }
+    },
+    "shared": {
+      "overhead_B": 2224,
+      "plans": [
+        {
+          "alternatives": 256,
+          "issued": true,
+          "model_min_ns": 43695667,
+          "optimum_count": 36,
+          "prior_capacity": 6,
+          "round": 2,
+          "same_selection_shared_ns": 43695667,
+          "selected": [
+            0,
+            2,
+            3,
+            3,
+            0,
+            2,
+            1,
+            0
+          ]
+        },
+        {
+          "alternatives": 16,
+          "issued": true,
+          "model_min_ns": 17143,
+          "optimum_count": 1,
+          "prior_capacity": 2,
+          "round": 3,
+          "same_selection_shared_ns": 17143,
+          "selected": [
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "alternatives": 4,
+          "issued": true,
+          "model_min_ns": 20500000,
+          "optimum_count": 2,
+          "prior_capacity": 1,
+          "round": 8,
+          "same_selection_shared_ns": 20500000,
+          "selected": [
+            2,
+            0
+          ]
+        }
+      ],
+      "sum_shared_ns": 64212810,
+      "transport": {
+        "data_batches": 8,
+        "inventory_B": 1904,
+        "payload_B": 163844,
+        "pieces": 14,
+        "request_B": 160,
+        "requests": 20,
+        "response_B": 165908,
+        "total_B": 166068
+      }
+    }
+  },
+  "exit_control_increment_B": 762,
+  "final": {
+    "chunks": 12,
+    "head": "A",
+    "held": [],
+    "payload_B": 131076,
+    "receipts": 3,
+    "references": 12,
+    "resident": [
+      "A"
+    ],
+    "rollback": null,
+    "seq": 3
+  },
+  "hypothetical_A": {
+    "assignments": 4096,
+    "executed": false,
+    "minimum_one_mixed_batch_ns": 43697000,
+    "split_minus_mixed_ns": 15810
+  },
+  "observed_wall_time": false,
+  "operations_per_case": 13,
+  "production": false,
+  "real_network": false,
+  "shared_model_difference_ns": 23195667
+}
