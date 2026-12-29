@@ -1,0 +1,329 @@
+{
+  "config": {
+    "dev": {
+      "block_subsidy_units": 1000,
+      "byte_fee_units": 1,
+      "production_activation": false,
+      "reward_maturity_blocks": 20,
+      "subsidy_halving_interval": 100000
+    },
+    "ledger": {
+      "claim": {
+        "base_fee_units": 200,
+        "fixed_payload_bytes": null,
+        "name": "claim_reward",
+        "payload": [
+          {
+            "name": "release",
+            "type": "hash32"
+          },
+          {
+            "name": "contribution",
+            "type": "hash32"
+          },
+          {
+            "name": "score",
+            "type": "u64"
+          },
+          {
+            "name": "siblings",
+            "type": "proof8"
+          }
+        ],
+        "tag": 9
+      },
+      "envelope": [
+        "network:32",
+        "sender_ed25519:32",
+        "nonce:LE64",
+        "expiry_height:LE64",
+        "fee_limit:LE64",
+        "tag:u8",
+        "payload_length:LE16",
+        "payload",
+        "signature:64"
+      ],
+      "magic": "PNX1"
+    }
+  },
+  "outputs": {
+    "desktop-explicit": {
+      "original_sha256": "3fb2e81885f5bce2dd9db59be9e16e55b590a8f410a1945e2132179cfd6b6e8f",
+      "projection_sha256": "fa6a39f4cb42297f373248301c1d715474289a173bf8fe0d958259b0bfd56e7e"
+    },
+    "desktop-normal": {
+      "original_sha256": "570e0c56815f62f34e1c3995ee5b30d1f2f275e8d53aae8579ea2c763ea6623f",
+      "projection_sha256": "1d914fa77f6ef29754162674de3c23899123a7582a1951a634021277c97e04c4"
+    },
+    "direct": {
+      "original_sha256": "062591792240a4fd868dc30753ed3b0096535219c2e18df49d04a4c89295a046",
+      "projection_sha256": "c8cccabdb801693651347fb4ce97616fec2ca37aba2ee109da84fc0cffc4a9f0"
+    },
+    "normal": {
+      "original_sha256": "cdfa941434078eda75ae54dd0767f5f8418611604c037c6618744118727b5076",
+      "projection_sha256": "5a85b5b79cb04d2f5cfb78f414c2a30ae0de7bf0ed560a1aa667869befd2f401"
+    },
+    "prior": {
+      "original_sha256": "f5e9f9b8a8562886c7850dcb5498b20507def80edba90023b1837f2dab904a16",
+      "projection_sha256": "d5ad4a6ca910c35e39609f9468cfbe0b3f84e81a24c44e616c4c422e8a88b6b2"
+    },
+    "rog-archive": {
+      "original_sha256": "c5c1d94a12474df4a8247359ee8248e5ae35a234f67370166df64597d83c36c0",
+      "projection_sha256": "143e12d1d25f3f931eae263b14c14602fe8e1e65edecce566118f8ba364d977f"
+    }
+  },
+  "steps": [
+    {
+      "branch": {
+        "after": "3d6423ea9d3feb5539713af41888a7dd027ffa0c",
+        "ancestor": "eb96facb236a5fb3fdd6858ac4656746789ffbfd",
+        "branch": "feature/chain-cell-transition-evidence-20261227-ce49",
+        "dest": "3d6423ea9d3feb5539713af41888a7dd027ffa0c",
+        "files": [
+          [
+            "trillionnium/crates/trnm-pon-node/src/store/funding/tests.rs",
+            "9b6fcea92a1a339ff3c6c28c7672999b819cc664"
+          ]
+        ],
+        "idx": 0,
+        "parent": "8115db44df8d1cec656fb28747a6bb71441ca83b",
+        "tree": "462ddedf6eb777970deb30fafd17c36f751a774f"
+      },
+      "commands": [
+        {
+          "bytes": 183,
+          "command": [
+            "bash",
+            "scripts/project-preflight.sh",
+            "--dev"
+          ],
+          "exit": 0,
+          "label": "dev",
+          "sha256": "f51ceac1fc2202accfb96597ce1ecf1f1760dabd384bb89da4fbcdb4d41ae750"
+        },
+        {
+          "bytes": 186,
+          "command": [
+            "bash",
+            "scripts/project-preflight.sh",
+            "--staged"
+          ],
+          "exit": 0,
+          "label": "staged",
+          "sha256": "f3a2fd17c8632ed3aee1565d80de6fc4b6a9faf5d8dd76bd05d33e8fa4dada80"
+        },
+        {
+          "bytes": 0,
+          "command": [
+            "cargo",
+            "fmt",
+            "--manifest-path",
+            "trillionnium/Cargo.toml",
+            "--all",
+            "--",
+            "--check"
+          ],
+          "exit": 0,
+          "label": "fmt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 6376,
+          "command": [
+            "cargo",
+            "test",
+            "--locked",
+            "--offline",
+            "--manifest-path",
+            "trillionnium/Cargo.toml",
+            "-p",
+            "trnm-pon-node",
+            "--lib",
+            "store::funding::tests::",
+            "--",
+            "--nocapture",
+            "--test-threads=1"
+          ],
+          "exit": 0,
+          "label": "normal",
+          "sha256": "cdfa941434078eda75ae54dd0767f5f8418611604c037c6618744118727b5076"
+        },
+        {
+          "bytes": 6016,
+          "command": [
+            "cargo",
+            "test",
+            "--locked",
+            "--offline",
+            "--manifest-path",
+            "trillionnium/Cargo.toml",
+            "-p",
+            "trnm-pon-node",
+            "--lib",
+            "store::funding::tests::first_release_claim_after_mature_reopen_reconciles_balance_and_reward",
+            "--",
+            "--ignored",
+            "--exact",
+            "--nocapture",
+            "--test-threads=1"
+          ],
+          "exit": 0,
+          "label": "prior",
+          "sha256": "f5e9f9b8a8562886c7850dcb5498b20507def80edba90023b1837f2dab904a16"
+        },
+        {
+          "bytes": 16032,
+          "command": [
+            "cargo",
+            "test",
+            "--locked",
+            "--offline",
+            "--manifest-path",
+            "trillionnium/Cargo.toml",
+            "-p",
+            "trnm-pon-node",
+            "--lib",
+            "store::funding::tests::first_release_claim_replays_across_distinct_processes",
+            "--",
+            "--ignored",
+            "--exact",
+            "--nocapture",
+            "--test-threads=1"
+          ],
+          "exit": 0,
+          "label": "direct",
+          "sha256": "062591792240a4fd868dc30753ed3b0096535219c2e18df49d04a4c89295a046"
+        },
+        {
+          "bytes": 3688,
+          "command": [
+            "cargo",
+            "clippy",
+            "--locked",
+            "--offline",
+            "--manifest-path",
+            "trillionnium/Cargo.toml",
+            "-p",
+            "trnm-pon-node",
+            "--lib",
+            "--tests",
+            "--",
+            "-D",
+            "warnings"
+          ],
+          "exit": 0,
+          "label": "lint",
+          "sha256": "1149b1c9abbaa087ce0b35d9d68d39c2d01328143b8c6d01dce45901c49972e3"
+        }
+      ],
+      "exit": 0,
+      "state": "succeeded",
+      "tree": "462ddedf6eb777970deb30fafd17c36f751a774f"
+    },
+    {
+      "branch": {
+        "after": "d3f1e0222d6f905722017bc370ab4c701b379b04",
+        "ancestor": "462ddedf6eb777970deb30fafd17c36f751a774f",
+        "branch": "feature/chain-cell-transition-evidence-20261227-ce49",
+        "dest": "d3f1e0222d6f905722017bc370ab4c701b379b04",
+        "files": [
+          [
+            "trillionnium/crates/trnm-data-availability/src/cell/archive.rs",
+            "cd9ad3b324e19ad96a4cb893b2c10cfe6a063a24"
+          ],
+          [
+            "trillionnium/crates/trnm-data-availability/src/cell/archive_tests.rs",
+            "d4633c7dbf902990bb39fed7fa01bdc06d7aaa3f"
+          ]
+        ],
+        "idx": 0,
+        "parent": "3d6423ea9d3feb5539713af41888a7dd027ffa0c",
+        "tree": "27cba21f2ffaff819e9c195f1ddf8b6f4e266fb3"
+      },
+      "commands": [
+        {
+          "bytes": 183,
+          "command": [
+            "bash",
+            "scripts/project-preflight.sh",
+            "--dev"
+          ],
+          "exit": 0,
+          "label": "dev",
+          "sha256": "f51ceac1fc2202accfb96597ce1ecf1f1760dabd384bb89da4fbcdb4d41ae750"
+        },
+        {
+          "bytes": 186,
+          "command": [
+            "bash",
+            "scripts/project-preflight.sh",
+            "--staged"
+          ],
+          "exit": 0,
+          "label": "staged",
+          "sha256": "f3a2fd17c8632ed3aee1565d80de6fc4b6a9faf5d8dd76bd05d33e8fa4dada80"
+        },
+        {
+          "bytes": 0,
+          "command": [
+            "cargo",
+            "fmt",
+            "--manifest-path",
+            "trillionnium/Cargo.toml",
+            "--all",
+            "--",
+            "--check"
+          ],
+          "exit": 0,
+          "label": "fmt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 7510,
+          "command": [
+            "cargo",
+            "test",
+            "--locked",
+            "--offline",
+            "--manifest-path",
+            "trillionnium/Cargo.toml",
+            "-p",
+            "trnm-data-availability",
+            "--lib",
+            "cell::archive::tests::",
+            "--",
+            "--nocapture",
+            "--test-threads=1"
+          ],
+          "exit": 0,
+          "label": "archive",
+          "sha256": "c5c1d94a12474df4a8247359ee8248e5ae35a234f67370166df64597d83c36c0"
+        },
+        {
+          "bytes": 2265,
+          "command": [
+            "cargo",
+            "clippy",
+            "--locked",
+            "--offline",
+            "--manifest-path",
+            "trillionnium/Cargo.toml",
+            "-p",
+            "trnm-data-availability",
+            "--lib",
+            "--tests",
+            "--",
+            "-D",
+            "warnings"
+          ],
+          "exit": 0,
+          "label": "lint",
+          "sha256": "ddd082f6d8442d9dda3c68d767ed673163417b11fce5c161d95cc5f28e9e4cb6"
+        }
+      ],
+      "exit": 0,
+      "state": "succeeded",
+      "tree": "27cba21f2ffaff819e9c195f1ddf8b6f4e266fb3"
+    }
+  ]
+}
