@@ -1,0 +1,137 @@
+{
+  "schema": "hepta.memory-hold.predeclared-plan.v1",
+  "training": {
+    "seed": 2026122881,
+    "episodes": 256,
+    "length_min": 16,
+    "length_max": 32,
+    "writes_min": 2,
+    "writes_max": 5,
+    "payload_abs_q12_min": 1024,
+    "payload_abs_q12_max": 3686,
+    "optimizer": "Adam",
+    "steps": 600,
+    "learning_rate": 0.03,
+    "torch_seed": 2026122884,
+    "supervision": "terminal continuous last-write query target only; no event-kind labels",
+    "hard_gate_threshold": 0.5,
+    "head_refit_ridge_per_example": 1e-08,
+    "baseline_ridge_per_example": 0.01,
+    "scale_floor": 1e-06,
+    "initialization": "gate weights/bias zero; read weights one; read bias zero"
+  },
+  "tests": [
+    {
+      "name": "fresh_overwrite_schedule",
+      "seed": 2026122882,
+      "episodes": 64,
+      "prefix_length": 64,
+      "writes_min": 4,
+      "writes_max": 8,
+      "gaps": [
+        37,
+        257,
+        2049,
+        8193
+      ],
+      "payload_abs_q12_min": 205,
+      "payload_abs_q12_max": 4014,
+      "nuisance": "uniform_wider",
+      "false_write_marker_probability": 0.0
+    },
+    {
+      "name": "fresh_dense_interference",
+      "seed": 2026122883,
+      "episodes": 64,
+      "prefix_length": 96,
+      "writes_min": 8,
+      "writes_max": 16,
+      "gaps": [
+        257,
+        2049
+      ],
+      "payload_abs_q12_min": 205,
+      "payload_abs_q12_max": 4014,
+      "nuisance": "correlated_bursts",
+      "false_write_marker_probability": 0.0
+    },
+    {
+      "name": "fresh_marker_corruption_negative_control",
+      "seed": 2026122885,
+      "episodes": 64,
+      "prefix_length": 64,
+      "writes_min": 4,
+      "writes_max": 8,
+      "gaps": [
+        257,
+        2049
+      ],
+      "payload_abs_q12_min": 205,
+      "payload_abs_q12_max": 4014,
+      "nuisance": "uniform_wider",
+      "false_write_marker_probability": 0.002
+    }
+  ],
+  "methods": [
+    "oracle_write_identity_read_classical_table",
+    "learned_soft_gate_soft_read",
+    "learned_hard_gate_same_soft_read",
+    "learned_hard_gate_refit_read",
+    "oracle_gate_refit_read",
+    "classical_window8",
+    "oracle_write_running_mean",
+    "source_temporal_tau8_ridge",
+    "frozen_direct_stem_ridge",
+    "query_only_ridge"
+  ],
+  "input_contract": {
+    "dimensions": 32,
+    "payload": 0,
+    "address_onehot": [
+      1,
+      2
+    ],
+    "event_code": [
+      3,
+      4,
+      5
+    ],
+    "nuisance": [
+      6,
+      31
+    ],
+    "write_code": [
+      0.7,
+      -0.7,
+      0.2
+    ],
+    "hold_code": [
+      -0.7,
+      0.7,
+      0.2
+    ],
+    "query_code": [
+      0.0,
+      0.0,
+      -0.8
+    ],
+    "code_jitter": 0.025,
+    "payload_quantization": "signed Q12 integer, exactly representable in float32",
+    "value_range": [
+      -1.0,
+      1.0
+    ],
+    "declared_priors": "payload coordinate, two address coordinates, terminal query and gate feature coordinates are architectural knowledge for all methods; which event code writes is oracle task knowledge or learned from terminal targets"
+  },
+  "execution": {
+    "device": "cpu",
+    "threads": 1,
+    "evaluation_chunk_tokens": 64,
+    "test_generation_after_model_seal": true,
+    "new_test_generator": true,
+    "no_selection_after_test": true,
+    "all_methods_and_failures_retained": true,
+    "maximum_public_blob_bytes": 512000,
+    "invalid_window_query_placeholder": 0.0
+  }
+}

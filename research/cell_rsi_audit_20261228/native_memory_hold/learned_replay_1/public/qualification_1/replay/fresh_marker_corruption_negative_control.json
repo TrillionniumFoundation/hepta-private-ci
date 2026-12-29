@@ -1,0 +1,49 @@
+{
+  "chunks": [
+    {
+      "bytes": 338400,
+      "path": "replay/fresh_marker_corruption_negative_control.000.bin",
+      "sha256": "bf808b3e20422a81d063ad40d12d15fa55960be9478d618279c04f46011dff96"
+    }
+  ],
+  "counts": {
+    "hold": 8412,
+    "reset": 4,
+    "write": 44
+  },
+  "episodes": 4,
+  "events_per_episode": 2114,
+  "final_packed_state": 17033133174,
+  "gap": 2049,
+  "input": {
+    "actual_events": 135296,
+    "episodes": 64,
+    "input_sha256": "b29e6e771a73ca9d1cf5cf46587aee8a9230a390c8e5769725d396248b225c71",
+    "lengths_sha256": "39b7cb194fa4794fe8d8812a3766898c270990e322bd38ec3e5b26eadbc31566",
+    "maximum_length": 2114,
+    "targets_sha256": "40dac3b49e350c5821c7e3df9ccaad83482d3983f48abc3718950a4f9ccfae15"
+  },
+  "journals": {
+    "REQUESTS.bin": {
+      "bytes": 270720,
+      "sha256": "c4379046dd45bf98ae3ff3edf4a650063193aca829ba6966ad582b5294e16512"
+    },
+    "RETURNS.bin": {
+      "bytes": 67680,
+      "sha256": "d9da65d7f89531c27155b36df480b552782a6361d7e0f2e97ede501e685f3fe3"
+    }
+  },
+  "manifest": {
+    "bytes": 1206,
+    "sha256": "ba331f2d3046f5a8e5c9b69b37d40a5959c8cf8469996da22969d53ae5f8902d"
+  },
+  "mismatch_count": 0,
+  "native_calls": {
+    "attempted": 8460,
+    "journal_scope": "requests written before entry; returns after entry; unbuffered OS writes, no per-call fsync",
+    "journaled": 8460,
+    "returned": 8460
+  },
+  "profile": "fresh_marker_corruption_negative_control",
+  "records": 8460
+}

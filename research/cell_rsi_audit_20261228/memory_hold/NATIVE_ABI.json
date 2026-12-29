@@ -1,0 +1,14 @@
+{
+  "schema": "hepta.memory-hold.native-replay-abi.v1",
+  "signature": "uint64 step(uint64 packed_state, uint64 op, uint64 address, int64 payload_q12)",
+  "state": "bits0..15 signed int16 m0; bits16..31 signed int16 m1; bits32..33 validity; high bits zero",
+  "payload_range_inclusive": [-4096, 4096],
+  "uninitialized_slot_payload": 0,
+  "operations": {"0": "HOLD: address=0,payload=0; preserve state bits", "1": "WRITE: address0/1; replace addressed payload, set valid", "2": "RESET: address=0,payload=0; return zero; host authorizes new session"},
+  "invalid_return": 18446744073709551615,
+  "replay_record": "little-endian <QQQqQ: expected prior, op, address, payload, expected next",
+  "native_replay_rule": "Feed each actual returned state into the next call; expected states are comparison references only.",
+  "learned_gate": "F32 logistic gate; write iff probability>=0.5; choices frozen before test",
+  "training_or_gate_prediction_in_native": false,
+  "error_budget_q12_words": 0
+}
