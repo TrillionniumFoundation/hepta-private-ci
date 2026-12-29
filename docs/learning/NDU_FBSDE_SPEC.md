@@ -1278,6 +1278,29 @@ The error transforms have their own numeric domain and cannot bypass the
 physical kernel's factor checks. Model/encoder error and the conditioning
 of a parameterized optimizer remain separate questions.
 
+### Relative transition error under an encoder
+
+The [encoder-transfer analysis](../../experiments/multimodal_output_portfolio/RELATIVE_ENCODER_TRANSFER.md)
+compares the true pushforward of each full public state with its frozen
+encoded transition row. Equal legal menus, aligned disclosure intervals,
+equivalent support and bounded probability ratios yield an additive
+log-odds error recursion, including relative clock error.
+This removes maximum-clock amplification under those stronger assumptions.
+The recursion is conditional mean followed by the registered flow; fees
+are represented once in resource state and terminal net value.
+
+The relation covers the full-state optimum and each deployed lift of an
+encoded policy. It yields direct deployment-regret endpoints and a
+B-squared-A bound that keeps surrogate optimization error explicit.
+Small total variation alone does not give a uniform odds bound near utility
+endpoints; a fixed-TV counterexample is included. Zero probability lower
+bounds leave the relative method unavailable without changing the objective.
+
+The exact reference covers 432 four-to-two-state models, 6,912 policy lifts
+and 1,184,144 checks. It uses known finite laws. A learned encoder still
+requires actual state updates, lawful support/interval evidence and a
+separate empirical evaluation after any weight change.
+
 ### Circuit-level controls and continuation semantics
 
 In the augmented control model, include activation/routing, resource allocation,
