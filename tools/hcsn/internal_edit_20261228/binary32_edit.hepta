@@ -1,0 +1,117 @@
+hia-asm.v1 hepta.hia.program.v9 hcsn_drive_edit
+fn add32(lhs:u64,rhs:u64) -> (u64) effects(trap) entry(entry)
+block entry(lhs:u64,rhs:u64)
+  mask:u64 = const() {"value":2147483647}
+  signbit:u64 = const() {"value":2147483648}
+  nil:u64 = const() {"value":0}
+  x:u64 = bit.and(lhs,mask)
+  y:u64 = bit.and(rhs,mask)
+  forward:bool = compare.ge(x,y)
+  large:u64 = select(forward,x,y)
+  small:u64 = select(forward,y,x)
+  head:u64 = select(forward,lhs,rhs)
+  common:u64 = bit.and(lhs,rhs)
+  zeroes:bool = compare.eq(large,nil)
+  null:bool = compare.eq(small,nil)
+  trivial:u64 = select(zeroes,common,head)
+  polar:u64 = bit.and(head,signbit)
+  flip:u64 = bit.xor(lhs,rhs)
+  subflag:u64 = bit.and(flip,signbit)
+  plus:bool = compare.eq(subflag,nil)
+  branch null done(trivial) align(large,small,head,polar,plus)
+block align(a:u64,b:u64,maxword:u64,sgn:u64,same:bool)
+  width:u64 = const() {"value":23}
+  cutoff:u64 = const() {"value":26}
+  frac:u64 = const() {"value":8388607}
+  hidden:u64 = const() {"value":8388608}
+  ea:u64 = int.shr.checked(a,width)
+  eb:u64 = int.shr.checked(b,width)
+  diff:u64 = int.sub.checked(ea,eb)
+  fa:u64 = bit.and(a,frac)
+  fb:u64 = bit.and(b,frac)
+  ma:u64 = bit.or(fa,hidden)
+  mb:u64 = bit.or(fb,hidden)
+  ignore:bool = compare.ge(diff,cutoff)
+  branch ignore done(maxword) combine(ma,mb,diff,eb,sgn,same)
+block combine(left:u64,right:u64,gap:u64,exponent:u64,sign:u64,positive:bool)
+  zero:u64 = const() {"value":0}
+  big:u64 = int.shl.checked(left,gap)
+  sum:u64 = int.add.checked(big,right)
+  difference:u64 = int.sub.checked(big,right)
+  mag:u64 = select(positive,sum,difference)
+  cancel:bool = compare.eq(mag,zero)
+  branch cancel done(zero) normalize(mag,exponent,sign)
+block normalize(m:u64,e:u64,p:u64)
+  unit:u64 = const() {"value":8388608}
+  tiny:bool = compare.lt(m,unit)
+  branch tiny expand(m,e,p) reduce(m,e,p,m)
+block expand(raw:u64,base:u64,polarity:u64)
+  step:u64 = const() {"value":1}
+  bigger:u64 = int.shl.checked(raw,step)
+  lower:u64 = int.sub.checked(base,step)
+  jump normalize(bigger,lower,polarity)
+block reduce(exact:u64,offset:u64,pol:u64,top:u64)
+  limit:u64 = const() {"value":16777216}
+  first:u64 = const() {"value":0}
+  jump shrink(exact,offset,pol,top,limit,first)
+block shrink(initial:u64,exp:u64,bit:u64,part:u64,bound:u64,shift:u64)
+  small_enough:bool = compare.lt(part,bound)
+  branch small_enough check(initial,exp,bit,part,shift) halve(initial,exp,bit,part,bound,shift)
+block halve(original:u64,bias:u64,high:u64,current:u64,threshold:u64,amount:u64)
+  inc:u64 = const() {"value":1}
+  divided:u64 = int.shr.checked(current,inc)
+  advance:u64 = int.add.checked(amount,inc)
+  jump shrink(original,bias,high,divided,threshold,advance)
+block check(source:u64,base_exp:u64,signword:u64,retained:u64,drop:u64)
+  no:u64 = const() {"value":0}
+  exact_fit:bool = compare.eq(drop,no)
+  branch exact_fit pack(base_exp,signword,retained) nearest(source,base_exp,signword,retained,drop)
+block nearest(full:u64,start_exp:u64,upper:u64,kept:u64,bits:u64)
+  one:u64 = const() {"value":1}
+  prev:u64 = int.sub.checked(bits,one)
+  half:u64 = int.shl.checked(one,prev)
+  adjust:u64 = int.sub.checked(half,one)
+  odd:u64 = bit.and(kept,one)
+  correction:u64 = int.add.checked(adjust,odd)
+  updated:u64 = int.add.checked(full,correction)
+  final:u64 = int.shr.checked(updated,bits)
+  newexp:u64 = int.add.checked(start_exp,bits)
+  jump pack(newexp,upper,final)
+block pack(power:u64,polarity_bit:u64,mantissa:u64)
+  implicit:u64 = const() {"value":1}
+  mantissa_bits:u64 = const() {"value":23}
+  adj:u64 = int.sub.checked(power,implicit)
+  shifted:u64 = int.shl.checked(adj,mantissa_bits)
+  magnitude:u64 = int.add.checked(shifted,mantissa)
+  encoded:u64 = bit.or(polarity_bit,magnitude)
+  jump done(encoded)
+block done(result:u64)
+  ret(result)
+end
+fn binary32_edit(matrix:mutbuf,row:readbuf,initial:u64) -> (u32) effects(read,write,trap) entry(entry)
+block entry(matrix:mutbuf,row:readbuf,initial:u64)
+  first:usize = const() {"value":0}
+  jump modify(matrix,row,first,first,initial)
+block modify(dst:mutbuf,src:readbuf,i:usize,j:usize,sign:u64)
+  stride:usize = const() {"value":8}
+  zero:usize = const() {"value":0}
+  signbit:u64 = const() {"value":2147483648}
+  old:u64 = buffer.load.u64.le(dst,i)
+  delta:u64 = buffer.load.u64.le(src,j)
+  signed:u64 = bit.xor(delta,sign)
+  result:u64 = call(old,signed) {"function":"add32"}
+  _ = buffer.store.u64.le(dst,i,result)
+  limit:usize = buffer.len(dst)
+  width:usize = buffer.len(src)
+  after:usize = int.add.checked(i,stride)
+  next:usize = int.add.checked(j,stride)
+  flip:u64 = bit.xor(sign,signbit)
+  edge:bool = compare.eq(next,width)
+  start:usize = select(edge,zero,next)
+  polarity:u64 = select(edge,flip,sign)
+  done:bool = compare.eq(after,limit)
+  branch done finish() modify(dst,src,after,start,polarity)
+block finish()
+  status:u32 = const() {"value":0}
+  ret(status)
+end
