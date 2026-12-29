@@ -1,0 +1,80 @@
+{
+  "models": [
+    {
+      "tag": "0.1B",
+      "events": 1440,
+      "reopened": 720,
+      "journal_bytes": 5232180,
+      "elapsed_us": 5929458,
+      "feature_duration_us": {
+        "p50": 153,
+        "p95": 166,
+        "p99": 244,
+        "max": 310
+      },
+      "choices": "6cc258c2c832b4e532a500f61f9a348cd031d35d065eac8dc084ff26e66d0f03"
+    },
+    {
+      "tag": "0.5B",
+      "events": 1440,
+      "reopened": 720,
+      "journal_bytes": 5232180,
+      "elapsed_us": 5820350,
+      "feature_duration_us": {
+        "p50": 151,
+        "p95": 165,
+        "p99": 204,
+        "max": 261
+      },
+      "choices": "f06b9b33027ed1465924a511ee4cd886e774fa4c55d8996fbc8e3dfddf121250"
+    },
+    {
+      "tag": "1B",
+      "events": 1440,
+      "reopened": 720,
+      "journal_bytes": 5232180,
+      "elapsed_us": 5893855,
+      "feature_duration_us": {
+        "p50": 152,
+        "p95": 176,
+        "p99": 259,
+        "max": 275
+      },
+      "choices": "341d14c5f99844ce21d12f961f7e53fe1c321668082a5ccfc1eb556cc9d0862b"
+    }
+  ],
+  "command": [
+    "cargo",
+    "test",
+    "--locked",
+    "--offline",
+    "-p",
+    "codex-hepta-neuron",
+    "--",
+    "--test-threads=1",
+    "--show-output"
+  ],
+  "run_seconds": 48.237253423001675,
+  "compiled_sources": {
+    "spoken_readout.rs": "04db0d8b7f2b89eab394d9ee31c688bb05e0824c5c79074e316d65fb960e1856",
+    "frozen17.rs": "290f054f64cb8bbc1a29acbb1d1f2b205210350feeafe4bceb33f21b5fb794f7",
+    "hcsn_event.rs": "bb2d5fa3ac0e24286fb812ac743b95502912ca9830f4f743affc46a049ce8fbe",
+    "cell_hcsn_event_journal_tests.rs": "27c9689dfe5f034645dbeb4eea432d8da69576d637cea85a3a3d063dc3894e7f"
+  },
+  "tests": 378,
+  "build_warnings": [],
+  "exit": 0,
+  "summaries": [
+    "test result: ok. 359 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 19.73s",
+    "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+    "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s",
+    "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s",
+    "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.79s",
+    "test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s",
+    "test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+  ],
+  "stdout_hash": "409b54ec0962bfa49da381fd6866399af68cd5f808e4f3f488e5bac5348f9720",
+  "stderr_hash": "460badf77643519912cb46c203ff5b21b3489acd29423bc1079c8ff74a83123c",
+  "lock": "a250bb3b5d587f908826308cf1dc81cfdbb826ec987ca64a0f0755bb685ada0a",
+  "receipt_class": "offline typed role with test calibration, no production authority"
+}
