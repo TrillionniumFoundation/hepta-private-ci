@@ -1,0 +1,188 @@
+{
+  "schema": "ndu.scalar-seam.supplement-summary.v1",
+  "status": "ACTUAL_COMPLETED",
+  "job": {
+    "host": "rog",
+    "id": "1a2c19a34c9-49c7-15384",
+    "request_digest": "55fed0da3fbb440f9fa6f6d3e56d77b7de3466082213aba514e6bf4c35dd3741",
+    "request_fingerprint": "6196619773099066383"
+  },
+  "original_qualification": {
+    "checks": 102,
+    "passed": 101,
+    "all_passed": false,
+    "result_blob": "32722fe35a582f50d94daf6be2b304ef8dc5c3a9",
+    "failed_check": {
+      "name": "optimal_carry_seam:service_cost:reoptimized_value_fd",
+      "observed": {
+        "activities": [
+          "carry_binding",
+          "target_interior"
+        ],
+        "analytic": -0.5186421641127384,
+        "difference": 0.0000051744362866701366,
+        "finite_difference": -0.5186369896764518,
+        "scheme": "central",
+        "step": 0.0000152587890625,
+        "values": [
+          -0.32535033348234943,
+          -0.3253661610272004
+        ]
+      },
+      "passed": false
+    }
+  },
+  "supplement": {
+    "complete": true,
+    "all_passed": true,
+    "checks": 37,
+    "passed": 37,
+    "counts": {
+      "core_solve_begin": 10,
+      "core_solve_complete": 10,
+      "curvature_curve_evaluations": 2,
+      "curvature_diagnostics": 1,
+      "fd_directions": 5,
+      "half_step_perturbations": 10,
+      "neural_forward_backward": 0,
+      "optimizer_updates": 0,
+      "original_result_parses": 1,
+      "profile_construction_attempts": 10,
+      "richardson_estimates": 5,
+      "rng_calls": 0,
+      "saved_fd_recomputations": 35,
+      "scientific_entry_attempts": 1,
+      "selected_cross_rows": 5,
+      "torch_import_requests": 0
+    },
+    "core_counts": {
+      "early_bisection_updates": 400,
+      "implicit_iterations": 0,
+      "implicit_residual_evaluations": 440,
+      "implicit_root_calls": 440,
+      "implicit_root_completions": 440,
+      "integer_action_enumerations": 0,
+      "maximum_observed_root_residual": 1.1102230246251565e-16,
+      "neural_forward_backward": 0,
+      "reduced_evaluation_attempts": 430,
+      "reduced_evaluations": 430
+    },
+    "elapsed_seconds": 0.021190281004237477,
+    "comparisons": [
+      {
+        "field": "budget",
+        "analytic": -0.07052575834258472,
+        "original_step": 0.0000152587890625,
+        "half_step": 0.00000762939453125,
+        "original_fd": -0.07052564363948477,
+        "richardson": -0.07052575834131858,
+        "error": 1.266139970645952e-12,
+        "tolerance": 3.410515166851694e-7,
+        "activities": [
+          "carry_binding",
+          "target_interior"
+        ]
+      },
+      {
+        "field": "deadline_probability",
+        "analytic": -0.6840190018668589,
+        "original_step": 0.0000152587890625,
+        "half_step": 0.00000762939453125,
+        "original_fd": -0.6840198374393367,
+        "richardson": -0.6840190018647263,
+        "error": 2.132627408002463e-12,
+        "tolerance": 0.000001568038003733718,
+        "activities": [
+          "target_interior",
+          "carry_binding"
+        ]
+      },
+      {
+        "field": "dt",
+        "analytic": 0.1296407294923977,
+        "original_step": 0.0000152587890625,
+        "half_step": 0.00000762939453125,
+        "original_fd": 0.12964072940849292,
+        "richardson": 0.12964072948489047,
+        "error": -7.507217070212846e-12,
+        "tolerance": 4.5928145898479535e-7,
+        "activities": [
+          "target_interior",
+          "carry_binding"
+        ]
+      },
+      {
+        "field": "discount",
+        "analytic": 0.16205091186549708,
+        "original_step": 0.0000152587890625,
+        "half_step": 0.00000762939453125,
+        "original_fd": 0.16205091174015251,
+        "richardson": 0.16205091186020582,
+        "error": -5.291267424212265e-12,
+        "tolerance": 5.241018237309941e-7,
+        "activities": [
+          "target_interior",
+          "carry_binding"
+        ]
+      },
+      {
+        "field": "service_cost",
+        "analytic": -0.5186421641127384,
+        "original_step": 0.0000152587890625,
+        "half_step": 0.00000762939453125,
+        "original_fd": -0.5186369896764518,
+        "richardson": -0.5186421641119523,
+        "error": 7.861489237370733e-13,
+        "tolerance": 0.0000012372843282254769,
+        "activities": [
+          "carry_binding",
+          "target_interior"
+        ]
+      }
+    ],
+    "price_curvature": {
+      "K_second": -8.114228088320171,
+      "M_prime": -1.5757302971501346,
+      "a": 1.2,
+      "binding_second_d": 0.1535324108763937,
+      "ideal_seam_early_stationarity_residual_at_saved_profile": 0,
+      "ideal_seam_marginal_residual_at_saved_profile": 0,
+      "interior_second_d": 1.5099830032184174,
+      "observed_old_central_error": 0.0000051744362866701366,
+      "old_error_minus_leading": -1.2078892392387527e-11,
+      "positive_square_form": 1.356450592342024,
+      "predicted_leading_old_central_bias": 0.000005174448365562529,
+      "price_coordinate_budget": 1,
+      "profile": {
+        "budget": 1,
+        "deadline_probability": 0.3178917527747339,
+        "discount": 0.4,
+        "dt": 0.5,
+        "risk_weight": 0,
+        "service_cost": 0.14137707784628242,
+        "utility_curvature": 0
+      },
+      "s0": 0.90625,
+      "s_derivative_interior_d": -0.6346263709015431,
+      "saved_u": 0.03125000000011369,
+      "saved_v": 0.8749999999995453,
+      "scope": "F64 diagnostic at predeclared rational u0/s0; not a derivative-error certificate",
+      "second_derivative_jump": 1.3564505923420236,
+      "u0": 0.03125,
+      "u_derivative_binding_d": -0.10672436396094362,
+      "u_derivative_interior_d": -0.422908553135832,
+      "w": 0.5684235393543884
+    }
+  },
+  "evidence": {
+    "original_result_sha256": "2d2648f725e6f9a8740e47cdd021e12bca3258755b26b049a293f1d5d39010a4",
+    "archive": {
+      "file": "Hepta_NDU_Seam_Supplement_Evidence_R342.zip",
+      "bytes": 118620,
+      "sha256": "fbb085e629084dda0d6e29c010b1d7b2698db6766c42c9a04514591fd3805fc8",
+      "members": 19,
+      "library_file_id": "libfile_fde3_f-c824047c36448191993cf83b1b197595_8da960a3c0b48191a74898256d846263"
+    }
+  },
+  "scope": "Five predetermined C1 crossing directions; original 101/102 remains failed; no model or optimization update"
+}
