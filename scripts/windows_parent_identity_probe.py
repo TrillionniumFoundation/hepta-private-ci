@@ -451,14 +451,17 @@ class Native:
         return {"path": str(path), "snapshot": created}
 
 
-def file_identity(path):
+def file_identity(path, line_endings=False):
     before = path.stat()
     data = path.read_bytes()
     after = path.stat()
     stable = lambda s: (s.st_dev, s.st_ino, s.st_size, s.st_mtime_ns, s.st_ctime_ns)
     if stable(before) != stable(after):
         raise RuntimeError(f"input changed while reading: {path}")
-    return {"path": str(path), "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
+    record = {"path": str(path), "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
+    if line_endings:
+        record.update(lf_count=data.count(b"\n"), crlf_count=data.count(b"\r\n"))
+    return record
 
 def source_identity(repo, expected_head):
     def git(*args):
@@ -471,9 +474,15 @@ def source_identity(repo, expected_head):
         raise RuntimeError("diagnostic requires a clean actual checkout")
     files = {}
     for relative, expected in SOURCE_HASHES.items():
-        record = file_identity(repo / relative)
-        if record["sha256"] != expected:
-            raise RuntimeError(f"diagnostic source projection changed: {relative}")
+        record = file_identity(repo / relative, line_endings=True)
+        blob = git("cat-file", "blob", f"{head}:{relative}")
+        record["git_blob_sha256"] = hashlib.sha256(blob).hexdigest()
+        if record["git_blob_sha256"] != expected or record["sha256"] != expected:
+            raise RuntimeError(
+                f"diagnostic source projection changed: {relative}; "
+                f"expected={expected}; git_blob={record['git_blob_sha256']}; "
+                f"worktree={record['sha256']}; worktree_bytes={record['bytes']}; "
+                f"lf_count={record['lf_count']}; crlf_count={record['crlf_count']}")
         files[relative] = record
     return {"head": head, "tree": git("rev-parse", "HEAD^{tree}").decode().strip(), "files": files}
 
@@ -531,11 +540,16 @@ def main():
     if args.repo is None or args.expected_head is None or args.rustc is None:
         parser.error("--repo, --expected-head, and --rustc are required")
     args.output.mkdir(parents=False, exist_ok=False)
-    before = source_identity(args.repo, args.expected_head)
-    (args.output / "source-before.json").write_text(json.dumps(before, indent=2) + "\n")
-    receipt = {"source": before, "commands": [], "qualification_pass_claimed": False,
+    before = None
+    receipt = {"expected_head": args.expected_head, "commands": [],
+               "qualification_pass_claimed": False, "diagnostic_status": "starting",
+               "native_probe_worker_started": False,
                "scope": "read-only standard TEMP observation plus isolated private fixture construction"}
+    (args.output / "receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
     try:
+        before = source_identity(args.repo, args.expected_head)
+        receipt["source"] = before
+        (args.output / "source-before.json").write_text(json.dumps(before, indent=2) + "\n")
         version = subprocess.run([str(args.rustc), "-vV"], check=True, capture_output=True,
                                  text=True, timeout=30).stdout
         if not version.startswith("rustc 1.96.0 ") or "-pc-windows-msvc" not in version:
@@ -567,6 +581,7 @@ def main():
         with (args.output / "probe.stdout").open("wb") as stdout, (
                 args.output / "probe.stderr").open("wb") as stderr:
             child = subprocess.Popen(argv, stdout=stdout, stderr=stderr)
+            receipt["native_probe_worker_started"] = True
             try:
                 returncode = child.wait(timeout=60)
                 timed_out = False
@@ -578,13 +593,28 @@ def main():
                                      "timed_out": timed_out, "seconds": time.monotonic() - started})
         receipt["diagnostic_status"] = "timed_out" if timed_out else "completed" if returncode == 0 else "failed"
         return 1 if timed_out else returncode
+    except BaseException as error:
+        receipt["diagnostic_status"] = "failed"
+        receipt["error"] = {"type": type(error).__name__, "message": str(error)}
+        raise
     finally:
-        after = source_identity(args.repo, args.expected_head)
-        (args.output / "source-after.json").write_text(json.dumps(after, indent=2) + "\n")
-        receipt["source_unchanged"] = after == before
+        after_error = None
+        try:
+            after = source_identity(args.repo, args.expected_head)
+            (args.output / "source-after.json").write_text(json.dumps(after, indent=2) + "\n")
+            receipt["source_unchanged"] = before is not None and after == before
+            if before is not None and after != before:
+                raise RuntimeError("diagnostic source identity changed during execution")
+        except Exception as error:
+            after_error = error
+            receipt["diagnostic_status"] = "failed"
+            receipt["source_unchanged"] = False
+            receipt["source_after_error"] = {"type": type(error).__name__, "message": str(error)}
         receipt["python"] = {"executable": sys.executable, "version": sys.version}
         receipt["script"] = file_identity(Path(__file__).resolve())
         (args.output / "receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
+        if after_error is not None and sys.exception() is None:
+            raise after_error
 
 if __name__ == "__main__":
     raise SystemExit(main())
