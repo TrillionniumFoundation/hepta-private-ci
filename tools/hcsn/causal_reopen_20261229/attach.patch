@@ -1,0 +1,10 @@
+diff --git a/codex-rs/hepta-neuron/src/causal_worker.rs b/codex-rs/hepta-neuron/src/causal_worker.rs
+--- a/codex-rs/hepta-neuron/src/causal_worker.rs
++++ b/codex-rs/hepta-neuron/src/causal_worker.rs
+@@ -313,3 +313,6 @@
+     }
+     assert_eq!((commits,pending_reopens,replayed,proposals),(16,8,16,4));
+ }
++
++#[path = "causal_reopen.rs"]
++mod reopen;

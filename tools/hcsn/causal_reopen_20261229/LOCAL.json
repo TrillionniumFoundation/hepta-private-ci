@@ -1,0 +1,51 @@
+{
+  "kind": "offline_source_and_attachment_preflight",
+  "host": "f49b329c57c5ac812d5a6dbf1a5c3675b64e538c",
+  "host_sources_rechecked": [
+    "lib.rs",
+    "cell_inference.rs",
+    "cell_owner.rs",
+    "cell_types.rs",
+    "cell.rs",
+    "cell_binding.rs",
+    "inference_control.rs"
+  ],
+  "cell_inference_rs_ordered_calls": {
+    "pub fn infer_cell_with_clock": 92,
+    "owner.admit_inference(admission)?": 115,
+    "let dispatch_at_micros = clock_micros()": 116,
+    "control.execute_feature_view(&request)": 124,
+    "owner.record_host_queue_age(": 125,
+    "pub fn recover_cell_inference": 163,
+    ".ok_or(CellExecutionError::UnmeasuredQueueCost)?": 199,
+    ".read_feature(&request)": 202
+  },
+  "files": {
+    "verify.py": "07e971c2e1014fe4ddec5f4ef0f2e6711b6715e014692398dd69db9a7afa4559",
+    "causal_reopen.rs": "8927633fd08daf796516fcac2949b8e74b45a05ec9c078e1f251a07b7f050932",
+    "attach.patch": "46216a1a2f3abbec9a43c077136e4ca423e455e707f8843956fdbd88534a3f78"
+  },
+  "temporary_three_module_tree": {
+    "causal_registered.rs": "47954a04477f183f6e7b1a44fda002de88fdda60be2f9bfe1c9768cf8fcc92dd",
+    "causal_reopen.rs": "8927633fd08daf796516fcac2949b8e74b45a05ec9c078e1f251a07b7f050932",
+    "causal_worker.rs": "f6e6139dcc2b45d017f08182638c533689dce1e14653dd3d1beb95b6a4c97498",
+    "lib.rs": "fd3c2e5913a6f7539af3582878bb0d7b137a0fa34204cbe44d9995dda8c396fb",
+    "readouts.json": "297a88de9a61997330d10cc9908dfc3d721fc0df6757bf15cf2dc1aaffd96bc4"
+  },
+  "ran_rust_in_this_verifier": false,
+  "expected_child_exit_counts": {
+    "71": 8,
+    "72": 8,
+    "73": 8,
+    "74": 8
+  },
+  "expected_only": {
+    "unmeasured_holds": 16,
+    "post_measurement_recoveries": 8,
+    "committed_replays": 8,
+    "negative_readback_trials": 32,
+    "pairs_of_equal_decisions": 8
+  },
+  "external_workers": 0,
+  "authority": "DENY_ALL"
+}
