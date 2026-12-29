@@ -1,0 +1,431 @@
+{
+  "finite_observation": {
+    "common_business": [
+      {
+        "active": 1,
+        "balances": [
+          9998701,
+          1000
+        ],
+        "confirmed": false,
+        "depth": 5,
+        "height": 9,
+        "included_block": "37f276639a18a31c2b16db133d274ddd77231e2817dfaf1c0788ddb24f165d56",
+        "nonce": 2,
+        "tip": "c5920d7f9c3350e4bd344f0eeb7c78722837235dc7722287aceaffcb6796d13d",
+        "work": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000a"
+      },
+      {
+        "active": 1,
+        "balances": [
+          9998701,
+          1000
+        ],
+        "confirmed": true,
+        "depth": 6,
+        "height": 10,
+        "included_block": "37f276639a18a31c2b16db133d274ddd77231e2817dfaf1c0788ddb24f165d56",
+        "nonce": 2,
+        "tip": "4e5fcbc10a86b5141f8557d5bd18bf51c5f1a48c21a01a77efd50deb9e53d749",
+        "work": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000c"
+      },
+      {
+        "active": 0,
+        "balances": [
+          9998701,
+          1000
+        ],
+        "confirmed": true,
+        "depth": 9,
+        "height": 11,
+        "included_block": "a60b13fef6f3c35e96b0a7cbc4d533fff119b09e3850e48db1d208e2f8b3ea37",
+        "nonce": 2,
+        "tip": "6fb917dc11476961d2520ddd734c8cfdc1ecb50b46e182f2579ffc6dc79ed75c",
+        "work": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000012"
+      }
+    ],
+    "cross_order_projection_equal": true,
+    "distinct_projected_views": 4,
+    "generation_equal_across_orders": false,
+    "paid": [
+      9998701,
+      1000
+    ],
+    "projected_rows": 16,
+    "receiver_histories": 4,
+    "references": {
+      "A11": "6fb917dc11476961d2520ddd734c8cfdc1ecb50b46e182f2579ffc6dc79ed75c",
+      "A2": "a60b13fef6f3c35e96b0a7cbc4d533fff119b09e3850e48db1d208e2f8b3ea37",
+      "A8": "d320a4fcc3ab73411c99f1fa4f60d039f01c88d8fc07e8ff61dc3d583eef3113",
+      "B10": "4e5fcbc10a86b5141f8557d5bd18bf51c5f1a48c21a01a77efd50deb9e53d749",
+      "B4": "37f276639a18a31c2b16db133d274ddd77231e2817dfaf1c0788ddb24f165d56",
+      "B9": "c5920d7f9c3350e4bd344f0eeb7c78722837235dc7722287aceaffcb6796d13d"
+    },
+    "repeated_observations_exported_separately": false,
+    "required_increment": 12,
+    "sender_next_nonce": 2,
+    "traces": [
+      {
+        "first": "A",
+        "first_recovery": "recover",
+        "model_views": {
+          "confirmed": {
+            "active": "B",
+            "confirmed": true,
+            "delta": 12,
+            "depth": 6,
+            "generation": 3,
+            "height": 10
+          },
+          "hold": {
+            "active": "B",
+            "confirmed": true,
+            "delta": 12,
+            "depth": 6,
+            "generation": 3,
+            "height": 10
+          },
+          "pending": {
+            "active": "B",
+            "confirmed": false,
+            "delta": 10,
+            "depth": 5,
+            "generation": 2,
+            "height": 9
+          },
+          "reopened": {
+            "active": "A",
+            "confirmed": true,
+            "delta": 18,
+            "depth": 9,
+            "generation": 4,
+            "height": 11
+          },
+          "restored": {
+            "active": "A",
+            "confirmed": true,
+            "delta": 18,
+            "depth": 9,
+            "generation": 4,
+            "height": 11
+          },
+          "start": {
+            "active": "A",
+            "confirmed": true,
+            "delta": 12,
+            "depth": 6,
+            "generation": 1,
+            "height": 8
+          }
+        },
+        "recorded_generations": [
+          1,
+          2,
+          4
+        ],
+        "second_recovery": "reopen"
+      },
+      {
+        "first": "B",
+        "first_recovery": "reopen",
+        "model_views": {
+          "confirmed": {
+            "active": "B",
+            "confirmed": true,
+            "delta": 12,
+            "depth": 6,
+            "generation": 2,
+            "height": 10
+          },
+          "hold": {
+            "active": "B",
+            "confirmed": true,
+            "delta": 12,
+            "depth": 6,
+            "generation": 2,
+            "height": 10
+          },
+          "pending": {
+            "active": "B",
+            "confirmed": false,
+            "delta": 10,
+            "depth": 5,
+            "generation": 1,
+            "height": 9
+          },
+          "reopened": {
+            "active": "A",
+            "confirmed": true,
+            "delta": 18,
+            "depth": 9,
+            "generation": 3,
+            "height": 11
+          },
+          "restored": {
+            "active": "A",
+            "confirmed": true,
+            "delta": 18,
+            "depth": 9,
+            "generation": 3,
+            "height": 11
+          },
+          "start": {
+            "active": "B",
+            "confirmed": false,
+            "delta": 10,
+            "depth": 5,
+            "generation": 1,
+            "height": 9
+          }
+        },
+        "recorded_generations": [
+          1,
+          1,
+          3
+        ],
+        "second_recovery": "recover"
+      },
+      {
+        "first": "A",
+        "first_recovery": "reopen",
+        "model_views": {
+          "confirmed": {
+            "active": "B",
+            "confirmed": true,
+            "delta": 12,
+            "depth": 6,
+            "generation": 3,
+            "height": 10
+          },
+          "hold": {
+            "active": "B",
+            "confirmed": true,
+            "delta": 12,
+            "depth": 6,
+            "generation": 3,
+            "height": 10
+          },
+          "pending": {
+            "active": "B",
+            "confirmed": false,
+            "delta": 10,
+            "depth": 5,
+            "generation": 2,
+            "height": 9
+          },
+          "reopened": {
+            "active": "A",
+            "confirmed": true,
+            "delta": 18,
+            "depth": 9,
+            "generation": 4,
+            "height": 11
+          },
+          "restored": {
+            "active": "A",
+            "confirmed": true,
+            "delta": 18,
+            "depth": 9,
+            "generation": 4,
+            "height": 11
+          },
+          "start": {
+            "active": "A",
+            "confirmed": true,
+            "delta": 12,
+            "depth": 6,
+            "generation": 1,
+            "height": 8
+          }
+        },
+        "recorded_generations": [
+          1,
+          2,
+          4
+        ],
+        "second_recovery": "recover"
+      },
+      {
+        "first": "B",
+        "first_recovery": "recover",
+        "model_views": {
+          "confirmed": {
+            "active": "B",
+            "confirmed": true,
+            "delta": 12,
+            "depth": 6,
+            "generation": 2,
+            "height": 10
+          },
+          "hold": {
+            "active": "B",
+            "confirmed": true,
+            "delta": 12,
+            "depth": 6,
+            "generation": 2,
+            "height": 10
+          },
+          "pending": {
+            "active": "B",
+            "confirmed": false,
+            "delta": 10,
+            "depth": 5,
+            "generation": 1,
+            "height": 9
+          },
+          "reopened": {
+            "active": "A",
+            "confirmed": true,
+            "delta": 18,
+            "depth": 9,
+            "generation": 3,
+            "height": 11
+          },
+          "restored": {
+            "active": "A",
+            "confirmed": true,
+            "delta": 18,
+            "depth": 9,
+            "generation": 3,
+            "height": 11
+          },
+          "start": {
+            "active": "B",
+            "confirmed": false,
+            "delta": 10,
+            "depth": 5,
+            "generation": 1,
+            "height": 9
+          }
+        },
+        "recorded_generations": [
+          1,
+          1,
+          3
+        ],
+        "second_recovery": "reopen"
+      }
+    ]
+  },
+  "native": {
+    "exe_sha256": "0c21a28236fc5aefbade06c1220f69a88037231f356999655ec6581d9c969d97",
+    "first_two_wrapper_exits": [
+      1,
+      1
+    ],
+    "independent_selector_count": 5,
+    "initial_set_ignored": 1,
+    "initial_set_passed": 4,
+    "last_two_wrapper_exits": [
+      0,
+      0
+    ],
+    "listed": 1710,
+    "original_and_second_order_equal": true,
+    "original_one_receiver_repeat": 1,
+    "repeat_order": 1,
+    "second_attempt_ignored": 1,
+    "set_including_single": 5,
+    "single": 1,
+    "tree": "d24e368386b7adad3c1a445a640aa65316685761"
+  },
+  "publication": {
+    "branch": "feature/chain-cell-transition-evidence-20261227-ce49",
+    "changed_files": 1,
+    "changed_production_sources": 0,
+    "clippy_exit": 0,
+    "commit": "da71c6c86b853fae7dd2bf0fcce020b9ca704e67",
+    "mainline_merge_proved": false,
+    "parent": "aeddb9efb55bab13f78dd1a82cab0b815dc6fd68",
+    "preflight": [
+      "--dev",
+      "--staged",
+      "--push"
+    ],
+    "tree": "d24e368386b7adad3c1a445a640aa65316685761"
+  },
+  "registry": {
+    "checked_sources": 23,
+    "checker_exit": 0,
+    "common_prefix": {
+      "contract": "formal/pon-nakamoto-v1/NATIVE_FORK_MAPPING_V1.md",
+      "required": "Connect native cross-node prefix failure, initial inventory and all chosen confirmation starts to a tail event.",
+      "status": "open"
+    },
+    "execution_authority": false,
+    "finality": false,
+    "full_build_closure": false,
+    "historical_gate_sources": [
+      "b8aacd0cacfcc399b6dbd0131f4754225a3f4f93",
+      "d00c48b13c296983eb9b7e5e14c5bb7df07e3178"
+    ],
+    "lifetime_probability": null,
+    "native_to_model": {
+      "contract": "formal/pon-nakamoto-v1/NATIVE_FORK_MAPPING_V1.md",
+      "required": "Map both native owners, complete validity, target, clocks, selection and recovery to one model.",
+      "status": "open"
+    },
+    "new_qualification_run": false,
+    "open_obligations": 13,
+    "production_activation": false,
+    "production_authorization": false,
+    "qualification": "HOLD_NO_GO",
+    "register_sha256": "31f8d97b2f22efa969b597b175fb09e620b3d8dd0a041ce92868b5945b3fff90",
+    "require_qualified_exit": 3,
+    "unknown_parameters": 18
+  },
+  "scope": "fixed growth development histories, one process per test invocation",
+  "separate_reference": {
+    "change_to_receiver": 1000,
+    "comparison_count": 16,
+    "decrease_at_sender": 1299,
+    "different_projection_fields": [],
+    "forward_observations": 12,
+    "full_row_authority": false,
+    "full_row_finalized": false,
+    "initial": [
+      10000000,
+      0
+    ],
+    "matching_complete_projections": 16,
+    "paid": [
+      9998701,
+      1000
+    ],
+    "principal": 1000,
+    "reference_batches": 6,
+    "reference_generations": [
+      2,
+      3,
+      4,
+      4,
+      5,
+      5
+    ],
+    "repeated_in_reverse": true,
+    "same_block_references": true,
+    "same_transaction_in_reference": true,
+    "sender_decrease_beyond_principal": 299,
+    "transaction": "15469e26277a6b356120f59646a9bdcd0f9c9c11893516568619fb451badb7fc",
+    "transaction_identifier_independently_exported_in_four": false
+  },
+  "source": {
+    "base_tree": "1b238743f323e942efd8ca43aaff8b363bc6d69d",
+    "combined": {
+      "blob": "4cedd332746486be9c26a3b798cb4ce66d5ff461",
+      "bytes": 152256,
+      "sha256": "14e3f87cd582946ac11b11af10277ca1c13841fb8dc8a715220c50d43ff40041"
+    },
+    "formatted_delta": {
+      "blob": "bd5e4aff4ba93d40431691615fed2d7a40d3e500",
+      "bytes": 6547,
+      "sha256": "b316e5b0ba5d2b8a0418a5561f651a5e53b07ad8bdedffb940a6ca4917cc26d4"
+    },
+    "original": {
+      "blob": "f7899417267332a36d06819d3ca637a38e64a39b",
+      "bytes": 145709,
+      "sha256": "486d6bb82a91b31ba04dee6d9edf6600be31e5a3309ca2294064b9c4a06eb25b"
+    },
+    "public_source": "trillionnium/crates/trnm-pon-node/src/store/growth/tests/confirmation.rs"
+  }
+}
