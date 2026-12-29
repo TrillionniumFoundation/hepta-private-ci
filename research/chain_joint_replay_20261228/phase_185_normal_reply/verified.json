@@ -1,0 +1,274 @@
+{
+  "all_features_checked": false,
+  "build": {
+    "cargo": "1.96.0",
+    "cargo_revision": "878b8f9bbdd03b642ff9745283126232fa83210e",
+    "cargo_trnm_packages": 3,
+    "commands": [
+      [
+        "build",
+        "--locked",
+        "--offline",
+        "-j",
+        "2",
+        "-p",
+        "codex-cli",
+        "--bin",
+        "codex",
+        "-p",
+        "codex-hepta-neuron",
+        "--bin",
+        "hepta-cell-population",
+        "-p",
+        "codex-hepta-infer-worker-host",
+        "--bin",
+        "hepta-infer-worker",
+        "-p",
+        "codex-hepta-agentd",
+        "--bin",
+        "codex-hepta-agentd"
+      ],
+      [
+        "test",
+        "--locked",
+        "--offline",
+        "--no-run",
+        "-p",
+        "codex-hepta-agentd",
+        "--test",
+        "b04_ordinary"
+      ]
+    ],
+    "compile_outputs": {
+      "bins": "878f7eeced07f92df900ef4bd030649ed150e809cf0a337b814b193220e51284",
+      "fixture": "1bd140c01efc469f3318fd301d344aabebf4bdd7325469d5a1b92983c9cf4ae0"
+    },
+    "locks": [
+      "73bf08bad9cbc84754a5b67d11fc85128ddb7161a859f33d3148cc4f85df82d0",
+      "8e79248692971fec2e3f1bf04b70110286eaf17cc3a64537361bdae4ac47fd71"
+    ],
+    "observed_warnings": {
+      "codex_tui": 3,
+      "ordinary_test": 1
+    },
+    "partial_agentd": {
+      "hash": "7e28d014073f7022588b7b22a66cd76131e26d0b82a9aac380752232dc8d115c",
+      "size": 496083096
+    },
+    "production": false,
+    "programs": {
+      "codex": {
+        "hash": "cd0b82d948529bb82f4fc24149a38b7e6a92f458ca0ba214a6b6e49cba1f7d9b",
+        "size": 563998024
+      },
+      "codex-hepta-agentd": {
+        "hash": "b4bc03776a46319dc4b149fff2e0e3a795541f800ddb8766a3013a08ff9cbeb6",
+        "size": 495320632
+      },
+      "deps/b04_ordinary-b45df9b484a6363c": {
+        "hash": "3ee2b03041213d0535e5556feebfac00d7dcef0edc1b9afc8806b74de469b522",
+        "size": 134872352
+      },
+      "hepta-cell-population": {
+        "hash": "1ea982ccae03d6bd37729583f1077818b6c5128c9e05c961f17695272bbe7c1c",
+        "size": 2827920
+      },
+      "hepta-infer-worker": {
+        "hash": "cbc295ad9267e9df7a100a9cd22134cf234089c7511c3ea9e0c5ea655e366239",
+        "size": 94849136
+      }
+    },
+    "roster_sha256": "8d369833237843309a5350cf8313b7614890a5a7e9f3c0450a3d93867aac79c2",
+    "stock_worker": true
+  },
+  "ci_status": null,
+  "external_adoption": false,
+  "learning_credit_confirmed": false,
+  "production": false,
+  "published": {
+    "ancestor": "15075b208bc4e39fe034aced83775f62954987c5",
+    "commit": "cdd4717203fa61fa8e0400eb6accf547bbf700a3",
+    "initial_exit": 1,
+    "leaf": "295801bd612e07f103463389a0348b4572652389",
+    "only_test_changed": true,
+    "parent": "8838165a075d923103098eff8438a61e64bfbfdd",
+    "patch_sha256": "c092a7200f48018e0523c7d90a75aa03f724bee7a14b413a474dd84d42a8d20f",
+    "rejected_before_apply": "02bb02ef09dc63511d104d3ec3136678519ca47e76c81906819c440e1d3048f9",
+    "tree": "a1dc45bacc23bceb407d20f25e43be53a8fed2c4"
+  },
+  "receiver": {
+    "cli": {
+      "sha256": "bf5496370580b5dd4956cf777deea0d462579a1b1cc5ca95b3eb5ade0a97e9f3",
+      "size": 44903400
+    },
+    "cli_calls": [
+      {
+        "command": "packet-status",
+        "depth": null,
+        "exit": 0,
+        "height": 0,
+        "input_bytes": 53571,
+        "name": "init-0",
+        "output_sha256": "049976550de0a13fedf791c85bab0e27423153b8c2a10f287a476de575392e87"
+      },
+      {
+        "command": "submit",
+        "depth": null,
+        "exit": 0,
+        "height": 1,
+        "input_bytes": 53571,
+        "name": "init-1",
+        "output_sha256": "740f6549159f2ca51a3c53b0a57c098f9d3724f8683d6ee60d06818d2aca7e0b"
+      },
+      {
+        "command": "packet-status",
+        "depth": 0,
+        "exit": 0,
+        "height": 1,
+        "input_bytes": 53571,
+        "name": "init-2",
+        "output_sha256": "f8889d9dc79392b4a64044eb641018b551533b7b669b39026a72db49025e7f51"
+      },
+      {
+        "command": "packet-status",
+        "depth": null,
+        "exit": 0,
+        "height": 1,
+        "input_bytes": 57412,
+        "name": "init-3",
+        "output_sha256": "bc014b83e21284bf3175e0d19855494be17dd70eaa5a5ceffee2b9527e798634"
+      },
+      {
+        "command": "packet-status",
+        "depth": null,
+        "exit": 0,
+        "height": 1,
+        "input_bytes": 57412,
+        "name": "task-0",
+        "output_sha256": "bc014b83e21284bf3175e0d19855494be17dd70eaa5a5ceffee2b9527e798634"
+      },
+      {
+        "command": "submit",
+        "depth": null,
+        "exit": 0,
+        "height": 2,
+        "input_bytes": 57412,
+        "name": "task-1",
+        "output_sha256": "13187e4e27d68bdb3b683dd85a5d0825fa48328cf1f2d80f44bdd9c83ae6d661"
+      },
+      {
+        "command": "packet-status",
+        "depth": 0,
+        "exit": 0,
+        "height": 2,
+        "input_bytes": 57412,
+        "name": "task-2",
+        "output_sha256": "fe69ea751f3c68b37bcadf5ac893facac0386967d767eca0a456a6b4e590f6c8"
+      },
+      {
+        "command": "packet-status",
+        "depth": 0,
+        "exit": 0,
+        "height": 2,
+        "input_bytes": 57412,
+        "name": "task-3",
+        "output_sha256": "fe69ea751f3c68b37bcadf5ac893facac0386967d767eca0a456a6b4e590f6c8"
+      },
+      {
+        "command": "packet-status",
+        "depth": 0,
+        "exit": 0,
+        "height": 2,
+        "input_bytes": 57412,
+        "name": "task-4",
+        "output_sha256": "fe69ea751f3c68b37bcadf5ac893facac0386967d767eca0a456a6b4e590f6c8"
+      },
+      {
+        "command": "packet-status",
+        "depth": 0,
+        "exit": 0,
+        "height": 2,
+        "input_bytes": 57412,
+        "name": "task-5",
+        "output_sha256": "fe69ea751f3c68b37bcadf5ac893facac0386967d767eca0a456a6b4e590f6c8"
+      },
+      {
+        "command": "packet-status",
+        "depth": 0,
+        "exit": 0,
+        "height": 2,
+        "input_bytes": 57412,
+        "name": "task-6",
+        "output_sha256": "fe69ea751f3c68b37bcadf5ac893facac0386967d767eca0a456a6b4e590f6c8"
+      },
+      {
+        "command": "packet-status",
+        "depth": 1,
+        "exit": 0,
+        "height": 2,
+        "input_bytes": 53571,
+        "name": "after-prefix",
+        "output_sha256": "b450b7b08b5c38fe922dc3aa1312342907d586b6870b6871769a8a593187abd8"
+      },
+      {
+        "command": "packet-status",
+        "depth": 0,
+        "exit": 0,
+        "height": 2,
+        "input_bytes": 57412,
+        "name": "after-task",
+        "output_sha256": "fe69ea751f3c68b37bcadf5ac893facac0386967d767eca0a456a6b4e590f6c8"
+      }
+    ],
+    "final_depths": [
+      1,
+      0
+    ],
+    "fixture": "878b8f9bbdd03b642ff9745283126232fa83210e",
+    "helper": {
+      "sha256": "c8d606ee9d5a34ecd4b809b219cea26a13991ce4589be6bb5eada10285d357dd",
+      "size": 25091064
+    },
+    "helper_admissions": 0,
+    "helper_exit": 0,
+    "independent_operator_verified": false,
+    "link_hashes_recomputed": 3,
+    "local_status_reads": 11,
+    "prefix_submits": 1,
+    "receiver": "aeddb9efb55bab13f78dd1a82cab0b815dc6fd68",
+    "reference_deliveries": 1,
+    "task_accepted_authority": false,
+    "task_submits": 1,
+    "tree": "1b238743f323e942efd8ca43aaff8b363bc6d69d"
+  },
+  "rust": {
+    "acknowledged_old_record_after_fifth_marker": true,
+    "caller_sha256": "562dcf451956516bac5945f14c20145468cad174b9a1807dfe48cd4e878c90f8",
+    "child_exit": 0,
+    "durable_frames": 3,
+    "filtered": 27,
+    "fourth_grant": 3,
+    "independent_chain_verified_here": false,
+    "marker_count": 63,
+    "normal_capture_count": 0,
+    "old_record_revalidated_under_grant": 5,
+    "original_generations_numeric_exported": false,
+    "population_operations": 8,
+    "predecessor_matching_markers": [
+      66,
+      66
+    ],
+    "production": false,
+    "provider_calls": 5,
+    "records_survived": true,
+    "reference_deliveries": 1,
+    "remaining_ms": 293603,
+    "rev5_fifth_read_denied": true,
+    "rev5_fourth_direct_denial_observed": false,
+    "rust_result_passed": 1,
+    "seconds": 306.74,
+    "selector": "ordinary_turn_denies_saved_fifth_after_normal_stock_delivery",
+    "uninterrupted_fourth_receipt_marker": true,
+    "worker_generation_relation": "fourth < fifth < after_final_restart"
+  }
+}
