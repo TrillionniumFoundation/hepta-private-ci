@@ -1,0 +1,91 @@
+"""Compile one SQLx lookup control from the pinned diagnostic's own offline libraries."""
+from hashlib import file_digest,sha256
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import json,os,re,resource,shutil,sqlite3,subprocess,sys
+
+PINS=__REPLACE_PINS__
+RUST=__REPLACE_SOURCE__
+def check(ok,why):
+    if not ok:raise ValueError(why)
+def digest(file):
+    check(file.resolve()==file and file.is_file(),'file')
+    with file.open('rb') as f:return file_digest(f,'sha256').hexdigest()
+def libs(root,pin):
+    record=root/'protocol/pin130.json'
+    check(digest(record)==pin,'pin')
+    info=json.loads(record.read_bytes())
+    check(info['revision'] in ('2dc22900727997967d89dcae010c09b70a6dfd0b',
+                               '89f17073951b94ff7b273f1cb852a0330def2a50'),'revision')
+    t=root/'trial130Build/signedcheck'
+    unit=t/'deps'/info['program']
+    check(unit.parent==t/'deps' and digest(unit)==info['unit'] and digest(t/'codex')==info['cli'],'binary')
+    mark=t/'.fingerprint'/('codex-hepta-agentd-'+unit.name.rsplit('-',1)[-1])/'test-lib-codex_hepta_agentd.json'
+    check(mark.resolve()==mark and mark.is_file(),'libtest manifest')
+    anchors={r[1]:r[-1] for r in json.loads(mark.read_bytes())['deps']}
+    found={}
+    for name in ('sqlx','rustix','serde_json','tokio'):
+        for fp in (t/'.fingerprint').glob('*-*/lib-'+name):
+            check(fp.resolve()==fp and fp.is_file(),'fingerprint')
+            if int.from_bytes(bytes.fromhex(fp.read_text().strip()),'little')!=anchors.get(name):continue
+            h=fp.parent.name.rsplit('-',1)[1]
+            v=t/'deps'/('lib'+name+'-'+h+'.rlib')
+            check(re.fullmatch('[a-f0-9]{16}',h) and name not in found and v.is_file(),'library')
+            found[name]=v
+    check(len(found)==4,'required libraries')
+    return found,{k:digest(v) for k,v in found.items()}
+def run(root,pin):
+    os.umask(0o077)
+    resource.setrlimit(resource.RLIMIT_CORE,(0,0))
+    cpus=os.sched_getaffinity(0)
+    os.sched_setaffinity(0,{1 if 1 in cpus else min(cpus)})
+    src=root/'codex-rs/hepta-memory'
+    check(all(digest(src/name)==h for name,h in PINS.items()),'public data')
+    out,ident=libs(root,pin)
+    env={k:v for k,v in os.environ.items() if k in ('HOME','PATH','CARGO_HOME','RUSTUP_HOME')}
+    env.update(RUSTUP_AUTO_INSTALL='0',RUSTUP_SKIP_UPDATE_CHECK='1',RUSTUP_TOOLCHAIN='1.96.0',
+               CARGO_NET_OFFLINE='true',OMP_NUM_THREADS='1',RAYON_NUM_THREADS='1')
+    with TemporaryDirectory(dir='.') as tmp:
+        d=Path(tmp).resolve()
+        check(not d.is_relative_to(root),'independent scratch')
+        env.update(TMPDIR=str(d))
+        db=sqlite3.connect(d/'seed.sqlite',isolation_level=None)
+        try:
+            check(db.execute('PRAGMA journal_mode=WAL').fetchone()==('wal',),'WAL')
+            db.execute('PRAGMA foreign_keys=ON')
+            for name in sorted(k for k in PINS if k.startswith('migrations/')):
+                db.executescript('BEGIN;\n'+(src/name).read_text()+'\nCOMMIT;')
+            check(db.execute('PRAGMA wal_checkpoint(TRUNCATE)').fetchone()==(0,0,0),'checkpoint')
+        finally:db.close()
+        source=d/'meter.rs'
+        source.write_text(RUST)
+        flags=['rustc','--edition=2024','-C','opt-level=2','-C','debuginfo=0',
+               '-C','debug-assertions=yes','-C','overflow-checks=yes','-C','codegen-units=16',
+               '-L','dependency='+str(out['tokio'].parent),'-o','meter']
+        for k,v in sorted(out.items()):flags.extend(['--extern',k+'='+str(v)])
+        flags.append('meter.rs')
+        def execute(command,timeout):
+            return subprocess.run(command,env=env,cwd=d,stdin=subprocess.DEVNULL,capture_output=True,text=True,timeout=timeout)
+        rustc=execute(['rustc','--version'],25)
+        check(rustc.returncode==0 and rustc.stdout.startswith('rustc 1.96.0 '),'compiler')
+        rec=dict(source=digest(source),libraries=ident,pin=pin,agentd=False,qualification=False,
+                 compiler=rustc.stdout.strip(),seed=digest(d/'seed.sqlite'),seed_sqlite=sqlite3.sqlite_version)
+        for name,args,timeout in [('compile',flags,440),('measure',['./meter'],180)]:
+            v=execute(args,timeout)
+            rec[name+'_exit']=v.returncode
+            if v.returncode:
+                rec['diagnostic_sha']=sha256(v.stderr.encode()).hexdigest()
+                rec['error_codes']=re.findall('error\\[(E[0-9]{4})\\]',v.stderr)[:10]
+                rec['lines']=re.findall(r'meter\.rs:([0-9]+):',v.stderr)[:12]
+                return rec
+            rec['binary']=digest(d/'meter')
+        rec['result']=json.loads(v.stdout)
+        check(rec['result']['queries']==512 and len(rec['result']['total_ns'])==4,'sample count')
+        check(libs(root,pin)[1]==ident,'input drift')
+        return rec
+if __name__=='__main__':
+    root,pin=sys.argv[1:]
+    check(re.fullmatch('[0-9a-f]{64}',pin),'digest')
+    result=run(Path(root).resolve(strict=True),pin)
+    print(json.dumps(result,sort_keys=True))
+    raise SystemExit(0 if 'result' in result else 1)
