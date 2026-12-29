@@ -1,0 +1,41 @@
+{
+  "external_tip": "42ce10de6e8465d7ca45895c8932be67f51e9b087af750400e267ce443e9918a",
+  "historical_state_sha256": "0ef8cc06d680cf54a0b87532fadc96bf6287905c83296f52abd709e23ec92ae6",
+  "remote_replies": {
+    "kind": "post hoc local recovery using the two actual job messages",
+    "first": "recorded",
+    "stale_first_reply": "rejected",
+    "after_local_rollback": "repair-only",
+    "restored_frame": "08a59205aaa6d8f9bc961f51b5c1ef4d503545245fff390f24857c03e0ffec3f",
+    "marker_matches": true
+  },
+  "isolated_controls": {
+    "no_request": "defer",
+    "lost_after_commit": "defer",
+    "partitioned_retries": [
+      "defer",
+      "defer",
+      "defer"
+    ],
+    "rejoin": "repair-only",
+    "local_repeat": "unchanged",
+    "partition_when_closed": "defer",
+    "supervisor_only": "repair-only",
+    "primary_only": "rejected",
+    "both_and_partition": "defer",
+    "both_and_rejoin": "repair-only",
+    "external_only": "rejected",
+    "primary_and_external": "rejected",
+    "supervisor_and_external": "rejected",
+    "all_three_reverted": "recorded",
+    "wrong_local_ticket": "rejected",
+    "new_ticket_old_slot": "rejected",
+    "no_journal_suffix": "prior-journal-required",
+    "torn_local": "rejected"
+  },
+  "new_model_updates": 0,
+  "new_production_commits": 0,
+  "issued_authority": false,
+  "third_site_trusted": true,
+  "all_sites_rollback_protection": false
+}

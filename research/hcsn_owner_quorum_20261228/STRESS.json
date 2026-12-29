@@ -1,0 +1,145 @@
+{
+  "scope": "77998590d225f2a045a30d5b6d036ce4c1acdb49b9a4876236db8feb5cd58481",
+  "signal": [
+    {
+      "stage": "locked",
+      "exit": -9,
+      "visible": false,
+      "private_lengths": [],
+      "retry": "stored",
+      "subsequent": "conflict"
+    },
+    {
+      "stage": "partial",
+      "exit": -9,
+      "visible": false,
+      "private_lengths": [
+        387
+      ],
+      "retry": "stored",
+      "subsequent": "conflict"
+    },
+    {
+      "stage": "synced",
+      "exit": -9,
+      "visible": false,
+      "private_lengths": [
+        775
+      ],
+      "retry": "stored",
+      "subsequent": "conflict"
+    },
+    {
+      "stage": "linked",
+      "exit": -9,
+      "visible": true,
+      "private_lengths": [
+        775
+      ],
+      "retry": "already",
+      "subsequent": "conflict"
+    },
+    {
+      "stage": "durable",
+      "exit": -9,
+      "visible": true,
+      "private_lengths": [],
+      "retry": "already",
+      "subsequent": "conflict"
+    }
+  ],
+  "races": [
+    {
+      "kind": "duplicate",
+      "processes": 8,
+      "already": 7,
+      "stored": 1
+    },
+    {
+      "kind": "distinct",
+      "processes": 8,
+      "conflict": 7,
+      "stored": 1
+    },
+    {
+      "kind": "duplicate",
+      "processes": 8,
+      "already": 7,
+      "stored": 1
+    },
+    {
+      "kind": "distinct",
+      "processes": 8,
+      "conflict": 7,
+      "stored": 1
+    },
+    {
+      "kind": "duplicate",
+      "processes": 8,
+      "already": 7,
+      "stored": 1
+    },
+    {
+      "kind": "distinct",
+      "processes": 8,
+      "conflict": 7,
+      "stored": 1
+    },
+    {
+      "kind": "duplicate",
+      "processes": 8,
+      "already": 7,
+      "stored": 1
+    },
+    {
+      "kind": "distinct",
+      "processes": 8,
+      "conflict": 7,
+      "stored": 1
+    }
+  ],
+  "invalid": [
+    [
+      "8.json",
+      "empty",
+      "halt"
+    ],
+    [
+      "8.json",
+      "short",
+      "halt"
+    ],
+    [
+      "8.json",
+      "extended",
+      "halt"
+    ],
+    [
+      "8.json",
+      "different",
+      "halt"
+    ],
+    [
+      "9.json",
+      "empty",
+      "halt"
+    ],
+    [
+      "9.json",
+      "short",
+      "halt"
+    ],
+    [
+      "9.json",
+      "extended",
+      "halt"
+    ],
+    [
+      "9.json",
+      "different",
+      "halt"
+    ]
+  ],
+  "machine_power_loss_tested": false,
+  "state": "single external ledger under an exclusive file lock"
+}
