@@ -1,109 +1,99 @@
-"""Independent reconstruction of forward, reverse and deletion candidates on each split."""
-from hashlib import sha256
+"""Review all sealed checkpoint rows and cache controls without private data."""
 import json
+from math import isfinite,fsum
+from hashlib import sha256
 from pathlib import Path
-import sys
 
-import numpy as np
-
-from edit_input import dataset,projected
-from edit_verify import ONE,rounded
-from prefix import HERE,require
-from talk_eval import score
-from talk_stream import spread
-
-KEYS = ("first","rebuilt","joint","recent","preserve","rev_recent","rev_preserve","rounded",
-        "subtract_joint","subtract_recent","subtract_preserve")
-FILES = ("memory.rs","memory_verify.py","memory_install.py","EDIT_MEMORY_PLAN.md","edit_input.py",
-         "edit_verify.py","edit_results.json","mentor_probe.rs")
+HERE = Path(__file__).resolve().parent
+TRIAL = "0913b49d85899aadf8905c425214d6e7b3fc15dde8a216b3d49705a3b3cafc92"
+FIT = "6378aa69c9ea5c3909df876bc065fb1c606d63077b65c67a2bbcc2d49407d713"
+PLAN = "46aa34bcf00df1ae6caa8865e690bd240e61769b"
+LOCK = "b79f99ff2ed30b19e0e8c5cad108bc3a42bf6d64"
+PRIOR = "d972b5651e0d903506e00fd7dab2df0f83c9810c6ec35c7aa551c22518e0dbbc"
+SEEDS = (2963,2965,2967)
+KEYS = ("fast_baseline","duration_spectrum","hybrid_fast_slow","gru29")
+TAGS = ("original","remaining")
 
 
-def operator(u):
-    s = u@u.T
-    return np.linalg.solve(s,u).T
+def check(cond):
+    if not cond:
+        raise ValueError("memory evidence")
 
 
-def solutions(a,b,ya,yb):
-    both = np.vstack((a,b))
-    ia,ib,ij = map(operator,(a,b,both))
-    first,alone = ia@ya,ib@yb
-    joint = ij@np.concatenate([ya,yb])
-    recent = first+ib@(yb-b@first)
-    backward = alone+ia@(ya-a@alone)
-    keep = first+ij@np.concatenate([np.zeros(len(a)),yb-b@first])
-    reverse = alone+ij@np.concatenate([ya-a@alone,np.zeros(len(b))])
-    q = np.rint(ONE*first)/ONE
-    coarse = q+ij@np.concatenate([np.zeros(len(a)),yb-b@q])
-    leakage = ib@(b@first)
-    require(np.max(abs(recent-first-alone+leakage))<1e-10,"subtraction identity")
-    return np.stack([first,alone,joint,recent,keep,backward,reverse,coarse,
-                     joint-first,recent-first,keep-first])
+def digest(name):
+    return sha256((HERE/name).read_bytes()).hexdigest()
 
 
-def cases(rows,public_root):
-    x,y,g,orders = dataset(public_root)
-    u = np.column_stack([projected(x,256),np.ones(len(g),dtype=np.int64)])
-    for i,(trial,order) in enumerate(zip(rows,orders,strict=True)):
-        require("Ok" in trial and trial["Ok"]["index"]==i,"native refusal or wrong trial")
-        info = trial["Ok"]
-        a,b = [np.concatenate([np.flatnonzero(g==v) for v in part]) for part in (order[:8],order[8:32])]
-        c = ~np.isin(g,order[:32])
-        require(len(a)+len(b)+int(c.sum())==230 and len(np.unique(g[c]))==46,"blocks")
-        n = len(a)+len(b)
-        require(info["ranks"]==[len(a),len(b),n,len(b),n,len(a),n,n],"rank")
-        bits = np.array(info["decisions"])
-        require(bits.shape==(len(y),) and (bits>=0).all() and (bits<2**len(KEYS)).all(),"actions")
-        actions = (bits[None,:]&(1<<np.arange(len(KEYS)))[:,None])!=0
-        params = solutions(u[a],u[b],y[a]-.5,y[b]-.5)
-        repro = np.stack([rounded(u,v) for v in params])
-        require(np.array_equal(actions,repro),"Q24 decision")
-        eps = []
-        for key,j in (("distance_joint",2),("distance_rebuilt",1)):
-            expected = np.sqrt(2)*np.linalg.norm(params-params[j],axis=1)
-            eps.append(max(abs(expected-info[key])))
-        for key,idx in (("drift_first",a),("drift_second",b)):
-            expected = np.max(abs(params@u[idx].T-(y[idx]-.5)),axis=1)
-            eps.append(max(abs(expected-info[key])))
-        origin = np.stack([np.zeros(u.shape[1])]*3+[params[0],params[0],params[1],params[1],
-                         np.rint(ONE*params[0])/ONE])
-        moves = np.sqrt(2)*np.linalg.norm(params[:8]-origin,axis=1)
-        eps.append(max(abs(moves-info["jumps"])))
-        require(max(eps)<1e-9 and max(info["jumps"])<=8 and max(info["residuals"])<1e-9,"geometry")
-        per = {}
-        for j,k in enumerate(KEYS):
-            p = actions[j]
-            r = score(p[c],y[c],g[c])
-            per[k] = dict(first_errors=int((p[a]!=y[a]).sum()),second_errors=int((p[b]!=y[b]).sum()),
-                later_false=r[0],later_miss=r[1],later_balanced=r[2],later_perfect=r[3],
-                all_vs_rebuilt=int((p!=actions[1]).sum()),later_vs_rebuilt=int((p[c]!=actions[1,c]).sum()),
-                all_vs_joint=int((p!=actions[2]).sum()),later_vs_joint=int((p[c]!=actions[2,c]).sum()),
-                earlier_vs_first=int((p[a]!=actions[0,a]).sum()),
-                d_joint=info["distance_joint"][j],d_rebuilt=info["distance_rebuilt"][j],
-                first_max_error=info["drift_first"][j],second_max_error=info["drift_second"][j])
-            if j<8:
-                per[k]["jump"] = info["jumps"][j]
-                per[k]["residual"] = info["residuals"][j]
-        yield per,float(max(eps))
+def read(name,h):
+    check(digest(name)==h)
+    return json.loads((HERE/name).read_bytes())
 
 
-def main(root,raw):
-    data = raw.read_bytes()
-    rows = json.loads(data)
-    samples,err = zip(*cases(rows,root))
-    summary = {}
-    for k in KEYS:
-        summary[k] = {}
-        for name in samples[0][k]:
-            vals = [b[k][name] for b in samples]
-            summary[k][name] = {**spread(vals),"positive":sum(v>0 for v in vals)}
-    prior = json.loads((HERE/"edit_results.json").read_bytes())["panels"]["256_32"]["scores"]["edit"]
-    require(summary["joint"]["later_balanced"]["mean"]==prior["balanced"]["mean"],"published joint")
-    report = dict(trials=len(samples),native_calls=8*len(samples),heads=len(KEYS),
-                  native_sha256=sha256(data).hexdigest(),max_check_error=max(err),
-                  files={k:sha256((HERE/k).read_bytes()).hexdigest() for k in FILES},
-                  metrics=summary)
-    print(json.dumps(report,sort_keys=True,indent=2))
+def window(a,n):
+    check(len(a)==4)
+    for v in a:
+        check(len(v)==11 and all(isfinite(z) for z in v) and v[0]>0)
+        for j in (1,6):
+            check(0<=v[j+1] and 0<=v[j+2] and v[j+1]+v[j+2]<=n and
+                  v[j+3]-1.e-11<=v[j]<=v[j+4]+1.e-11)
+    return min(v[j] for v in a[2:] for j in (1,6)),min(v[j] for v in a[2:] for j in (4,9))
+
+
+def audit():
+    x = read("memory_trial.json",TRIAL)
+    fit = read("memory_fit.json",FIT)
+    check(x["fit"]==FIT and x["lock"]==LOCK and x["plan"]==fit["plan"]==PLAN and
+          x["seal"]==fit["seal"] and x["original"]==PRIOR and
+          x["source"]==fit["source"] and not x["production"] and not x["settlement"])
+    for a in (x,fit):
+        for k,h in a["scripts"].items():
+            check(digest(k)==h)
+    check(x["lags"]==[0,32,128,256] and x["targets"]==173278 and fit["targets"]==26149
+       and fit["alphas"]==[4,16,64,256] and fit["keys"]==x["keys"]>0 and
+       x["alpha"]==fit["alpha"]==fit["alphas"][fit["validation"].index(min(fit["validation"]))]
+       and fit["mix"]==[0.,1/64,1/16,.25,.5,1.] and x["train_ns"]>0 and x["book_ns"]>0)
+    expected = set()
+    controls = {}
+    for k,n in zip(TAGS,(128,317),strict=True):
+        row = x["groups"][k]
+        check(row["n"]==n and row["chapters"]>1 and 0<=row["identity"]<=n and
+              0<=row["training_matches"]<=n)
+        for name in ("static","cache","clear"):
+            expected.add(k+"_"+name)
+            vals = window(row[name],n)
+            if name=="cache":
+                controls[k] = vals
+            else:
+                check(all(v[j]==0 for v in row[name][2:] for j in (1,2,3,6,7,8)))
+    checks = []
+    fast = {v["seed"]:v["original"] for v in x["rows"] if v["key"]=="fast_baseline"}
+    for pair,r,f in zip(((s,k) for s in SEEDS for k in KEYS),x["rows"],fit["rows"],strict=True):
+        s,k = pair
+        check(pair==(r["seed"],r["key"])==(f["seed"],f["key"]) and f["check"]==r["check"] and
+              len(f["grid"])==6 and abs(f["grid"][0]-min(fit["validation"]))<1.e-12 and
+              f["beta"]==fit["mix"][f["grid"].index(min(f["grid"]))]==r["beta"]==1/16 and
+              r["prefix_error"]<2.e-7 and r["book_error"]<2.e-7 and
+              r["book_ns"]>0 and abs(r["original"]-r["neural"])<1.e-6)
+        mix = []
+        raw = []
+        for tag in TAGS:
+            for part,dst in (("mix",mix),("raw",raw)):
+                name = tag+"_"+part
+                expected.add(k+"_"+str(s)+"_"+name)
+                dst.append(window(r[name],x["groups"][tag]["n"]))
+        checks.append(dict(seed=s,key=k,loss=r["mix"],min_gap=min(z[0] for z in mix),
+              min_delete=min(z[1] for z in mix),vs_cache=x["cache"]-r["mix"],
+              vs_fast=fast[s]-r["mix"],raw_min=min(z[0] for z in raw),
+              passed=r["mix"]<min(x["baseline"],fast[s]) and min(z[0] for z in mix)>0))
+    check(set(x["vectors"])==expected and all(len(h)==64 for h in x["vectors"].values()))
+    both = min(v[0] for v in controls.values())>0 and x["cache"]<min(x["baseline"],*fast.values())
+    return dict(plan=PLAN,lock=LOCK,trial=TRIAL,checks=checks,controls=controls,
+        book=dict(bigram=x["baseline"],static=x["static"],cache=x["cache"]),
+        primary=both and all(a["passed"] for a in checks if a["key"]=="hybrid_fast_slow"),
+        cache_pass=both,original_windows=12*128*4,
+        max_error=max(max(a["book_error"],a["prefix_error"]) for a in x["rows"]),
+        production=False,settlement=False)
 
 
 if __name__=="__main__":
-    main(*(Path(v) for v in sys.argv[1:]))
+    print(json.dumps(audit(),sort_keys=True,separators=(",",":"),allow_nan=False))
