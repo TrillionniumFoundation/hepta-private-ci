@@ -1,14 +1,29 @@
 //! One prescribed end-to-end pass; no model/optimizer or timing search here.
-use codex_hcsn_event_bridge::{
-    BridgeSource, EventStemDriver, consumer, source_pins,
-    wire::{Context, Frame, Projection, Q24, Result, pin, q24, require, verified},
-};
+use codex_hcsn_event_bridge::BridgeSource;
+use codex_hcsn_event_bridge::EventStemDriver;
+use codex_hcsn_event_bridge::consumer;
+use codex_hcsn_event_bridge::source_pins;
+use codex_hcsn_event_bridge::wire::Context;
+use codex_hcsn_event_bridge::wire::Frame;
+use codex_hcsn_event_bridge::wire::Projection;
+use codex_hcsn_event_bridge::wire::Q24;
+use codex_hcsn_event_bridge::wire::Result;
+use codex_hcsn_event_bridge::wire::pin;
+use codex_hcsn_event_bridge::wire::q24;
+use codex_hcsn_event_bridge::wire::require;
+use codex_hcsn_event_bridge::wire::verified;
 use codex_hepta_infer_core::shared_feature_v2::SharedFeatureIdentityV2;
 use codex_hepta_neuron::SharedEncoderDriver;
-use codex_hepta_types::{Digest32, Generation, StableId};
+use codex_hepta_types::Digest32;
+use codex_hepta_types::Generation;
+use codex_hepta_types::StableId;
 use serde::Deserialize;
-use serde_json::{Value, json};
-use std::path::{Component, Path};
+use serde_json::Value;
+use serde_json::json;
+use std::path::Path;
+
+mod bounded_file;
+use bounded_file::bytes;
 
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -33,22 +48,6 @@ struct Spec {
     sha256: String,
     expected_q24: Vec<Vec<i64>>,
     expected_f32: Vec<Vec<f64>>,
-}
-
-fn bytes(directory: &Path, relative: &str, limit: usize) -> Result<Vec<u8>> {
-    require(
-        Path::new(relative)
-            .components()
-            .all(|c| matches!(c, Component::Normal(_))),
-        "evidence path",
-    )?;
-    let path = directory.join(relative);
-    let metadata = std::fs::symlink_metadata(&path).map_err(|e| e.to_string())?;
-    require(
-        metadata.is_file() && metadata.len() <= limit as u64,
-        "bounded evidence file",
-    )?;
-    std::fs::read(path).map_err(|e| e.to_string())
 }
 
 fn identity(frame: &Frame, projection_pin: &str, row: usize) -> Result<SharedFeatureIdentityV2> {
@@ -334,7 +333,7 @@ fn run(directory: &Path, cases_pin: &str, report: &mut Value) -> Result<()> {
 
 fn main() {
     let args: Vec<_> = std::env::args().collect();
-    let mut report = json!({"schema":"hepta.hcsn.native-event-consumer-qualification.v1","passed":false,"checks":[],"rows":[]});
+    let mut report = json!({"schema":"hepta.hcsn.native-event-consumer-qualification.v2","passed":false,"checks":[],"rows":[]});
     let outcome = if args.len() == 3 {
         run(Path::new(&args[1]), &args[2], &mut report)
     } else {

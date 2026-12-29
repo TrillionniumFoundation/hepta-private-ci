@@ -6,7 +6,6 @@ import os
 from pathlib import Path
 import resource
 import shutil
-import subprocess
 import sys
 import threading
 import time
@@ -20,6 +19,8 @@ from tools.hcsn.direct_stem_20261227.head_patch import save_candidate
 from tools.hcsn.direct_stem_20261227.qualification_reference import protected_head_candidate
 from tools.hcsn.direct_stem_20261227.session_replay_v1_2 import configure, checked_source_pins
 from .session import HERE, WORK, LocalSession, encoded, read_json, sha, sources
+
+from .stage_execution import run_recorded_stage
 
 PROTOCOL = json.loads((HERE / "PROTOCOL.json").read_text())
 IDENTIFIERS = dict(session_id="edited-session-20261228", encoder_id="numeric32-pcg64-v1",
@@ -261,14 +262,7 @@ def main():
             command = [sys.executable, "-m", "tools.hcsn.editing_continuation_20261228.qualify",
                 "--worker", stage, "--model", str(model), "--output", str(output / stage),
                 "--baseline", str(output / "baseline"), "--adoption", str(output / "adopt")]
-            started = time.perf_counter()
-            result = subprocess.run(command, capture_output=True, text=True, timeout=1800)
-            (output / (stage+".stdout")).write_text(result.stdout)
-            (output / (stage+".stderr")).write_text(result.stderr)
-            report["stages"].append(dict(stage=stage, returncode=result.returncode, external_wall_seconds=time.perf_counter()-started))
-            write(output / "EXECUTION.json", report)
-            if result.returncode:
-                raise RuntimeError("stage failed: " + stage)
+            run_recorded_stage(command, output, stage, report, write, timeout_seconds=1800)
         report["status"] = "passed"
     except Exception:
         report["status"] = "failed"
