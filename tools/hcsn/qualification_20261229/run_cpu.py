@@ -45,13 +45,33 @@ def main():
         "positive_weight_q48_20261229/compiler.py", "positive_weight_q48_20261229/qualify.py",
         "positive_weight_q48_20261229/PROTOCOL.json",
         "theta_edit_selection_20261229/RESULTS.local.json",
+        "theta_edit_selection_20261229/SELECTION.lock.json",
     ]
+    # These are read by the renewal qualification, including baseline
+    # material outside the Python package. Require the frozen input set.
+    history = ROOT / "research/hcsn_rollover_theta_20261229"
+    archived = [ROOT / "tools/hcsn/stochastic_renewal_20261229",
+                history / "torch_qualification", history / "cloud_three_qualification",
+                history / "cloud_analytic_portable"]
+    frozen = [p for folder in archived for p in folder.rglob("*")
+              if p.is_file() and "__pycache__" not in p.parts]
+    frozen.append(history / "STOCHASTIC_RENEWAL_LIFT_ZH.md")
+    expected = json.loads((Path(__file__).with_name("renewal_inputs.json")).read_bytes())
+
+    def baseline():
+        return {p.relative_to(ROOT).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+                for p in sorted(frozen)}
+
+    if baseline() != expected:
+        raise ValueError("renewal qualification needs the pinned history")
+    inputs = [ROOT / "tools/hcsn" / name for name in paths]
+    inputs += [ROOT / "tools/parameter_field/observable_readout.py",
+               Path(__file__).resolve().with_name("renewal_inputs.json")]
     report["source_sha256"] = {
-        "tools/hcsn/" + p: hashlib.sha256((ROOT / "tools/hcsn" / p).read_bytes()).hexdigest()
-        for p in paths
+        p.relative_to(ROOT).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+        for p in inputs
     }
-    api = ROOT / "tools/parameter_field/observable_readout.py"
-    report["source_sha256"]["tools/parameter_field/observable_readout.py"] = hashlib.sha256(api.read_bytes()).hexdigest()
+    report["source_sha256"].update(expected)
     try:
         import numpy
         import scipy
@@ -96,6 +116,8 @@ def main():
             passed = passed and payload.get("checked") == payload.get("passed") == 41
         if name == "renewal_risk":
             passed = passed and payload.get("checked") == payload.get("passed") == 1550
+            passed = (passed and payload.get("frozen_before_sha256") == expected
+                      and payload.get("frozen_after_sha256") == expected and baseline() == expected)
         if name == "positive_weight_q48":
             passed = passed and payload.get("checked") == payload.get("passed") == 195
         report["sections"][name] = {"passed": bool(passed), "returncode": process.returncode,

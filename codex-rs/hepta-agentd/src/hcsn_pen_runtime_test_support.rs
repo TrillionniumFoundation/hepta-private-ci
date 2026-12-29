@@ -37,6 +37,7 @@ pub(super) const ROWS: &[u8] =
 pub(super) struct Publication {
     pub manifest: artifacts::LearningArtifactManifestV2,
     pub source: SharedExperienceUseV1,
+    pub signed_head: artifacts::SignedCurrentArtifactHeadV1,
     pub snapshot: PathBuf,
     pub payload: PathBuf,
 }
@@ -65,6 +66,42 @@ pub(super) async fn load(
         panic!("expected model handle")
     };
     model
+}
+
+pub(super) fn frozen_manifest(
+    payload: &[u8],
+    source: &SharedExperienceUseV1,
+    now: u64,
+) -> artifacts::LearningArtifactManifestV2 {
+    let profile = HcsnPenPhaseProfileV1::native_scalar();
+    artifacts::LearningArtifactManifestV2 {
+        artifact_id: id("native-pen-frozen-model"),
+        kind: artifacts::ArtifactKind::Model,
+        generation: Generation::new(1).expect("generation"),
+        provenance_mode: artifacts::ProvenanceModeV1::DatasetDerived,
+        source_dataset_digests: vec![
+            "1e02bea023613c2b11c9492f6f34caf975420455934f3527d270cee9a1f03b64"
+                .parse()
+                .expect("archive SHA"),
+        ],
+        lineage_digests: vec![
+            HcsnPenPhaseProfileV1::source_use_digest(source).expect("source pin"),
+        ],
+        predecessor_ids: Vec::new(),
+        rollback_predecessor: None,
+        bytes_digest: Digest32::of_bytes(payload),
+        encoded_size_bytes: payload.len() as u64,
+        training_code_digest: digest("synthetic-publication-fixture-not-new-training-evidence"),
+        runtime_tuple_digest: profile.runtime,
+        device_profile_digest: profile.device,
+        objective_class_digest: profile.objective,
+        compatibility_digest: profile.compatibility,
+        schema_profile_digest: profile.schema,
+        normalization_digest: Digest32::of_bytes(&payload[8..24]),
+        producer_id: id("native-cell-producer"),
+        created_at: now,
+        expires_at: now + 30_000,
+    }
 }
 
 pub(super) async fn publish(
@@ -132,35 +169,7 @@ pub(super) async fn publish(
         .await
         .expect("explicit test Replay grant");
     let now = crate::authbus_ingress::now_ms().expect("clock");
-    let profile = HcsnPenPhaseProfileV1::native_scalar();
-    let mut manifest = artifacts::LearningArtifactManifestV2 {
-        artifact_id: id("native-pen-frozen-model"),
-        kind: artifacts::ArtifactKind::Model,
-        generation: Generation::new(1).expect("generation"),
-        provenance_mode: artifacts::ProvenanceModeV1::DatasetDerived,
-        source_dataset_digests: vec![
-            "1e02bea023613c2b11c9492f6f34caf975420455934f3527d270cee9a1f03b64"
-                .parse()
-                .expect("archive SHA"),
-        ],
-        lineage_digests: vec![
-            HcsnPenPhaseProfileV1::source_use_digest(&source).expect("source pin"),
-        ],
-        predecessor_ids: Vec::new(),
-        rollback_predecessor: None,
-        bytes_digest: Digest32::of_bytes(payload),
-        encoded_size_bytes: payload.len() as u64,
-        training_code_digest: digest("synthetic-publication-fixture-not-new-training-evidence"),
-        runtime_tuple_digest: profile.runtime,
-        device_profile_digest: profile.device,
-        objective_class_digest: profile.objective,
-        compatibility_digest: profile.compatibility,
-        schema_profile_digest: profile.schema,
-        normalization_digest: Digest32::of_bytes(&payload[8..24]),
-        producer_id: id("native-cell-producer"),
-        created_at: now,
-        expires_at: now + 30_000,
-    };
+    let mut manifest = frozen_manifest(payload, &source, now);
     edit(&mut manifest);
     let owner = &mut fixture.owner.as_mut().expect("unstarted owner").artifacts;
     let withdrawals = owner.withdrawal_registry();
@@ -229,7 +238,7 @@ pub(super) async fn publish(
             operation_id,
             admission,
             payload: payload.to_vec(),
-            signed_current_head,
+            signed_current_head: signed_current_head.clone(),
             expected_registry_predecessor_head: predecessor,
             now,
         })
@@ -252,6 +261,7 @@ pub(super) async fn publish(
     Publication {
         manifest,
         source,
+        signed_head: signed_current_head,
         snapshot,
         payload,
     }
