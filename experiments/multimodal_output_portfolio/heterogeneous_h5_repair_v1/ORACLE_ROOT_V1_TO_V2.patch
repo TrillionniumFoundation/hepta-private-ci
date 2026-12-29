@@ -1,0 +1,82 @@
+--- before/source/heterogeneous_control/reference.py
++++ after/source/heterogeneous_control/reference.py
+@@ -22,26 +22,59 @@
+     def root(self, rhs):
+         p = self.profile
+         self.counts["implicit_brent_attempts"] += 1
+-        if rhs == 0:
+-            return 0.0
+-        low, high = (rhs/(p.h_linear-p.h_curvature), rhs/p.h_linear) if rhs < 0 else (
+-            rhs/(p.h_linear+p.h_curvature), rhs/p.h_linear)
+-        calls = 0
+-
+-        def residual(v):
+-            nonlocal calls
+-            self.check_time()
+-            calls += 1
+-            self.counts["implicit_residual_calls"] += 1
+-            if calls > 100:
+-                raise RuntimeError("independent implicit residual cap")
+-            log_cosh = float(np.logaddexp(v, -v))-math.log(2)
+-            return p.h_linear*v+p.h_curvature*log_cosh-rhs
+-
+-        if low == high:
+-            return low
+-        return float(brentq(residual, low, high, xtol=1e-14,
+-                            rtol=4*np.finfo(float).eps, maxiter=96))
++        context = {"rhs": rhs, "bracket": None, "endpoint_residuals": None,
++                   "residual_queries": [], "calls": 0, "method": "zero_and_wide_far_v2"}
++        try:
++            if not math.isfinite(rhs):
++                raise ValueError("finite independent implicit rhs required")
++            a, b = p.h_linear, p.h_curvature
++            if not math.isfinite(a) or not math.isfinite(b) or not a > b >= 0:
++                raise ValueError("independent implicit coefficients outside monotone domain")
++            if rhs == 0:
++                self.counts["implicit_zero_rhs"] = self.counts.get("implicit_zero_rhs", 0)+1
++                return 0.0
++            if b == 0:
++                value = rhs/a
++                if not math.isfinite(value):
++                    raise ArithmeticError("nonfinite independent linear inverse")
++                self.counts["implicit_linear_inverse"] = self.counts.get("implicit_linear_inverse", 0)+1
++                return value
++            magnitude = max(abs(rhs), 2*(abs(rhs)/(a-b)))
++            far = math.copysign(magnitude, rhs)
++            if not math.isfinite(far) or far == 0:
++                raise ArithmeticError("unrepresentable independent wide endpoint")
++            low, high = (far, 0.0) if rhs < 0 else (0.0, far)
++            context["bracket"] = [low, high]
++
++            def residual(v):
++                self.check_time()
++                context["calls"] += 1
++                self.counts["implicit_residual_calls"] += 1
++                if context["calls"] > 100:
++                    raise RuntimeError("independent implicit residual cap")
++                log_cosh = (math.log1p(2*math.sinh(v/2)**2) if abs(v) <= 20
++                            else float(np.logaddexp(v, -v))-math.log(2))
++                value = a*v+b*log_cosh-rhs
++                context["residual_queries"].append({"x": v, "residual": value})
++                if not math.isfinite(value):
++                    raise ArithmeticError("nonfinite independent implicit residual")
++                return value
++
++            left, right = residual(low), residual(high)
++            context["endpoint_residuals"] = [left, right]
++            if not left < 0 < right:
++                raise ArithmeticError("observed wide bracket does not straddle zero")
++            value = float(brentq(residual, low, high, xtol=1e-14,
++                                 rtol=4*np.finfo(float).eps, maxiter=96))
++            if not math.isfinite(value) or not low <= value <= high:
++                raise ArithmeticError("independent Brent result outside observed bracket")
++            self.counts["implicit_wide_completions"] = self.counts.get("implicit_wide_completions", 0)+1
++            return value
++        except BaseException as error:
++            context["cause"] = getattr(error, "diagnostics", None)
++            context["oracle_counts"] = dict(self.counts)
++            error.diagnostics = context
++            raise
+ 
+     def threshold(self, i):
+         p = self.profile
