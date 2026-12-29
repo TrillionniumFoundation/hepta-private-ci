@@ -1,0 +1,70 @@
+hia-asm.v1 hepta.hia.program.v8 byte_recurrence
+fn pulse(state:u64,hits:u64) -> (u64) effects(trap) entry(entry)
+block entry(state:u64,hits:u64)
+  one:u64 = const() {"value":1}
+  three:u64 = const() {"value":3}
+  five:u64 = const() {"value":5}
+  six:u64 = const() {"value":6}
+  offset:u64 = const() {"value":16}
+  keep:u64 = const() {"value":31}
+  q:u64 = const() {"value":134217728}
+  radix:u64 = const() {"value":268435456}
+  mask:u64 = const() {"value":268435455}
+  bits:u64 = const() {"value":28}
+  f:u64 = int.shr.checked(state,bits)
+  s:u64 = bit.and(state,mask)
+  z:u64 = int.mul.checked(hits,q)
+  r:u64 = int.add.checked(z,three)
+  signal:u64 = int.div.checked(r,six)
+  a:u64 = int.add.checked(f,signal)
+  b:u64 = int.add.checked(a,one)
+  next_f:u64 = int.shr.checked(b,one)
+  c:u64 = int.mul.checked(s,keep)
+  d:u64 = int.add.checked(c,signal)
+  e:u64 = int.add.checked(d,offset)
+  next_s:u64 = int.shr.checked(e,five)
+  left:u64 = int.mul.checked(next_f,radix)
+  result:u64 = int.add.checked(left,next_s)
+  ret(result)
+end
+fn strength(state:u64,maturity:u64) -> (u64) effects(trap) entry(entry)
+block entry(state:u64,maturity:u64)
+  q4:u64 = const() {"value":536870912}
+  three:u64 = const() {"value":3}
+  mask:u64 = const() {"value":268435455}
+  bits:u64 = const() {"value":28}
+  half4:u64 = const() {"value":268435456}
+  axis:u64 = const() {"value":29}
+  f:u64 = int.shr.checked(state,bits)
+  s:u64 = bit.and(state,mask)
+  a:u64 = int.mul.checked(f,three)
+  b:u64 = int.mul.checked(s,three)
+  c:u64 = int.add.checked(q4,a)
+  d:u64 = int.sub.checked(c,b)
+  raw:u64 = int.mul.checked(maturity,d)
+  offset:u64 = int.add.checked(raw,half4)
+  result:u64 = int.shr.checked(offset,axis)
+  ret(result)
+end
+fn combine(parent:u64,n:u64,types:u64,rate:u64) -> (u64) effects(trap) entry(entry)
+block entry(parent:u64,n:u64,types:u64,rate:u64)
+  q:u64 = const() {"value":134217728}
+  prior:u64 = const() {"value":100663296}
+  one:u64 = const() {"value":1}
+  root:bool = compare.lt(parent,one)
+  total:u64 = select(root,n,parent)
+  extra:u64 = int.sub.checked(total,n)
+  adj:u64 = int.shr.checked(total,one)
+  a:u64 = int.mul.checked(extra,rate)
+  b:u64 = int.add.checked(a,adj)
+  scale:u64 = int.div.checked(b,total)
+  gain:u64 = select(root,prior,scale)
+  seen:u64 = int.mul.checked(gain,n)
+  new:u64 = int.mul.checked(types,q)
+  denominator:u64 = int.add.checked(seen,new)
+  weight:u64 = int.mul.checked(seen,q)
+  half:u64 = int.shr.checked(denominator,one)
+  numerator:u64 = int.add.checked(weight,half)
+  result:u64 = int.div.checked(numerator,denominator)
+  ret(result)
+end
