@@ -1,0 +1,10 @@
+diff --git a/codex-rs/hepta-neuron/src/causal_handoff.rs b/codex-rs/hepta-neuron/src/causal_handoff.rs
+--- a/codex-rs/hepta-neuron/src/causal_handoff.rs
++++ b/codex-rs/hepta-neuron/src/causal_handoff.rs
+@@ -376,3 +376,6 @@
+     let root=std::env::var_os("HCSN_TEST_ROOT").expect("HCSN_TEST_ROOT");
+     run(Dense::load(s,Path::new(&root)),&s.base,&s.events);
+ }
++
++#[path = "causal_relay.rs"]
++mod relay;
