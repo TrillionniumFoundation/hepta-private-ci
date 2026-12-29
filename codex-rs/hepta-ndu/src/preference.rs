@@ -449,6 +449,22 @@ fn digest_state(
     predecessor_digest: Digest32,
     values: &[AxisValue],
 ) -> Digest32 {
+    Digest32::of_bytes(&canonical_preference_state_bytes(
+        subject_id,
+        subject_class,
+        revision,
+        predecessor_digest,
+        values,
+    ))
+}
+
+pub(crate) fn canonical_preference_state_bytes(
+    subject_id: &StableId,
+    subject_class: SubjectClass,
+    revision: Revision,
+    predecessor_digest: Digest32,
+    values: &[AxisValue],
+) -> Vec<u8> {
     let mut bytes = Vec::new();
     push_id(&mut bytes, subject_id);
     bytes.push(subject_class.tag());
@@ -458,7 +474,7 @@ fn digest_state(
         push_id(&mut bytes, &value.axis);
         bytes.extend_from_slice(&value.value.raw().to_be_bytes());
     }
-    Digest32::of_bytes(&bytes)
+    bytes
 }
 
 fn push_id(bytes: &mut Vec<u8>, value: &StableId) {

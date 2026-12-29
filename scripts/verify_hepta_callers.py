@@ -38,6 +38,7 @@ ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "CALLERS.toml"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from hepta_typed_callers import (
+    AuthorityFields,
     UnresolvedTypedReceiver,
     authority_fields,
     has_authority_call,
@@ -483,6 +484,7 @@ def _verify_boundary(
     boundary: Boundary,
     source_index: dict[str, str],
     ignored_fragments: tuple[str, ...],
+    field_indexes: dict[str, AuthorityFields] | None = None,
 ) -> dict[str, Any]:
     definition = root / boundary.definition_path
     if not definition.is_file():
@@ -499,11 +501,16 @@ def _verify_boundary(
     else:
         call_pattern = re.compile(boundary.call_pattern)
     try:
-        fields = (
-            authority_fields(source_index, boundary.receiver_type)
-            if boundary.receiver_type
-            else {}
-        )
+        if not boundary.receiver_type:
+            fields = {}
+        elif field_indexes is None:
+            fields = authority_fields(source_index, boundary.receiver_type)
+        else:
+            if boundary.receiver_type not in field_indexes:
+                field_indexes[boundary.receiver_type] = authority_fields(
+                    source_index, boundary.receiver_type
+                )
+            fields = field_indexes[boundary.receiver_type]
     except UnresolvedTypedReceiver as error:
         raise VerificationFailure(f"{boundary.identifier}: {error}") from error
     observed: set[str] = set()
@@ -606,8 +613,11 @@ def verify(root: Path = ROOT, manifest_path: Path | None = None) -> dict[str, An
         source_index[source_path.relative_to(root).as_posix()] = _strip_cfg_test_items(
             code
         )
+    # This index is private to one immutable source snapshot. Matching only reads
+    # the cached fields; the first typed boundary still computes them lazily.
+    field_indexes: dict[str, AuthorityFields] = {}
     results = [
-        _verify_boundary(root, boundary, source_index, ignored)
+        _verify_boundary(root, boundary, source_index, ignored, field_indexes)
         for boundary in boundaries
     ]
     protected = _verify_protected_files(root, data)

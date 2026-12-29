@@ -1,0 +1,41 @@
+{
+  "schema": "hepta.ndu.odds-envelope.exact-reference.v1",
+  "complete": true,
+  "counters": {
+    "models": 648,
+    "policies": 10368,
+    "rows": 88128,
+    "ops": 5887562,
+    "checks": 1577333,
+    "max_bits": 68,
+    "mixture_rows": 4860,
+    "bellman_cases": 1620,
+    "boundary_rejected": 972,
+    "odds_narrower": 8661,
+    "signed_narrower": 12147,
+    "intersection_improves_signed": 16356,
+    "separated_positive": 255,
+    "selected": 648
+  },
+  "caps": {
+    "models": 648,
+    "policies": 10368,
+    "rows": 100000,
+    "ops": 15000000,
+    "checks": 3000000,
+    "bits": 4096,
+    "mixture_rows": 25000,
+    "wall_ms": 45000
+  },
+  "example": {
+    "intervals": 2,
+    "critic": "-192/49",
+    "truth": "-64/17",
+    "B": "3/1",
+    "lower": "-576/145",
+    "upper": "-64/17",
+    "width": "512/2465"
+  },
+  "scope": "Exact finite known-law models and oracle-containing mean intervals; no sampling, neural training, CLIP, H job, physical-clock inference or deployment.",
+  "elapsed_ms": 3613
+}

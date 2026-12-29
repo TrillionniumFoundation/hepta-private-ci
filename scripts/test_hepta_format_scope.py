@@ -110,6 +110,50 @@ class FormatterScopeTests(unittest.TestCase):
         self.assertIn("--diff", groups[0].commands[0].args)
         self.assertIn("--check", groups[0].commands[1].args)
 
+    def test_json_build_records_are_not_sent_to_starlark_formatter(self):
+        starlark = [
+            "BUILD",
+            "BUILD.bazel",
+            "nested/BUILD.extra",
+            "WORKSPACE",
+            "WORKSPACE.bazel",
+            "nested/WORKSPACE.local",
+            "MODULE.bazel",
+            "nested/tool.BUILD.bazel",
+            "nested/tool.MODULE.bazel",
+            "rules/example.bzl",
+            "rules/example.bzl.oss",
+            "rules/example.sky",
+        ]
+        records = [
+            "qualification/BUILD.json",
+            "qualification/WORKSPACE.json",
+            "qualification/BUILD.JSON",
+            "qualification/rules.bzl.json",
+            "qualification/rules.sky.json",
+        ]
+        for path in starlark:
+            self.write(path, "# Starlark source\n")
+        for path in records:
+            self.write(path, '{"status": "passed"}\n')
+        changed = FMT.changed_paths()
+        for check in (False, True):
+            with self.subTest(check=check, scope="changed"):
+                groups = FMT.scoped_formatter_groups(changed, check=check)
+                self.assertEqual([group.name for group in groups], ["Bazel/Starlark"])
+                self.assertEqual(
+                    groups[0].commands[0].args[4:], tuple(sorted(starlark))
+                )
+            with self.subTest(check=check, scope="all"):
+                group = FMT.buildifier_formatter_group(check=check)
+                self.assertEqual(group.commands[0].args[4:], tuple(sorted(starlark)))
+
+    def test_only_json_build_records_start_no_starlark_formatter(self):
+        self.write("qualification/BUILD.json", '{"status": "passed"}\n')
+        self.assertEqual(
+            FMT.scoped_formatter_groups(FMT.changed_paths(), check=True), ()
+        )
+
     def test_rust_uses_own_edition_without_recursively_formatting_neighbors(self):
         self.write("codex-rs/Cargo.toml", '[workspace.package]\nedition = "2024"\n')
         self.write(

@@ -285,6 +285,77 @@ fn probabilities(
     Ok(atoms)
 }
 
+/// An immutable, lifetime-bound view made only by the original model owner.
+/// No constructor accepts a detached public prediction or a caller-declared shape.
+pub struct BorrowedJointPredictionV2<'m> {
+    model: &'m JointWorldModelV1,
+    key: &'m (StableId, StableId),
+    estimate: &'m Estimate,
+}
+
+/// Constant-size metadata access; this performs no scan, fit, or prediction clone.
+#[must_use]
+pub fn joint_transition_pair_count_v2(model: &JointWorldModelV1) -> usize {
+    model.estimates.len()
+}
+
+/// The two temporary lookup-ID clones occur here. Strong callers precharge them.
+/// get_key_value returns the STORED key, so neither retained reference borrows
+/// the temporary tuple or the caller's state/action arguments.
+pub fn borrow_joint_transition_v2<'m>(
+    model: &'m JointWorldModelV1,
+    state_id: &StableId,
+    action_id: &StableId,
+) -> Result<BorrowedJointPredictionV2<'m>, WorldModelError> {
+    let lookup = (state_id.clone(), action_id.clone());
+    let (key, estimate) = model
+        .estimates
+        .get_key_value(&lookup)
+        .ok_or(WorldModelError::UnsupportedStateAction)?;
+    Ok(BorrowedJointPredictionV2 {
+        model,
+        key,
+        estimate,
+    })
+}
+
+impl BorrowedJointPredictionV2<'_> {
+    /// The existing private fitter establishes sum(atom.sources.len()) = this N.
+    #[must_use]
+    pub fn sample_count(&self) -> u32 {
+        self.estimate.sample_count
+    }
+
+    /// Existing fitted Estimate owns this bounded vector; no public shape import.
+    #[must_use]
+    pub fn atom_count(&self) -> usize {
+        self.estimate.atoms.len()
+    }
+
+    /// Exactly the old owned prediction contents, including every source row.
+    /// This performs the real deep clone. It is intentionally NOT free.
+    /// Strong callers calculate the price from this same live view beforehand.
+    #[must_use]
+    pub fn into_owned_prediction(self) -> JointWorldModelPredictionV1 {
+        JointWorldModelPredictionV1 {
+            model_id: self.model.model_id.clone(),
+            dataset_digest: self.model.dataset_digest,
+            model_digest: self.model.model_digest,
+            state_id: self.key.0.clone(),
+            action_id: self.key.1.clone(),
+            sample_count: self.estimate.sample_count,
+            atoms: self.estimate.atoms.clone(),
+            estimate_digest: self.estimate.digest,
+            synthetic: true,
+            authority: AuthorityPosture::DENY_ALL,
+        }
+    }
+}
+
 #[cfg(test)]
 #[path = "joint_world_model_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "joint_world_model_borrowed_tests.rs"]
+mod borrowed_tests;

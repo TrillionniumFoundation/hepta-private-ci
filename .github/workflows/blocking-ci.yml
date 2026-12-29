@@ -16,7 +16,8 @@ jobs:
   scope:
     name: Select blocking CI scope
     runs-on: ubuntu-24.04-arm
-    timeout-minutes: 5
+    # Exact checkout and base retrieval share this bounded transport window.
+    timeout-minutes: 15
     outputs:
       inference: ${{ steps.scope.outputs.inference }}
       effects: ${{ steps.scope.outputs.effects }}
@@ -140,9 +141,9 @@ jobs:
       matrix:
         shard: [0, 1, 2, 3]
     runs-on: ubuntu-24.04
-    # The full-workspace fallback retains one feature-unified test run on shard 0.
-    # Allow its cold helper and test compilation without changing per-test limits.
-    timeout-minutes: ${{ matrix.shard == 0 && 120 || 40 }}
+    # Full-workspace shards retain identical Cargo selection and compile locally.
+    # Nextest partitions test execution; the 3600s command limit remains unchanged.
+    timeout-minutes: 120
     env:
       CARGO_BUILD_JOBS: "2"
       CARGO_INCREMENTAL: "0"

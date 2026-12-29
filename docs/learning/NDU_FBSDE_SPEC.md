@@ -175,6 +175,1258 @@ candidate copies concurrently against named references; they cannot silently
 select incompatible updates into the same running generation. Local inferred
 advantages and successful numerical residuals do not establish longitudinal gain.
 
+### Quantized encoder proposals under recursive utility
+
+For T1, define a distinct stochastic-rounding (SR) training profile for a named round-to-nearest,
+ties-to-even (RNE) encoder boundary. Bind the exact forward owner and its rounding/overflow
+contract: a toward-zero projector keeps its rule, and a pinned RNE projection that rejects
+out-of-range values still rejects them. The profile below changes no existing forward implementation
+or ABI. Fix the objective, filtration, grid scales, admissible parameter mask, terminal contract and
+cost accounting before generating proposals. Rounding randomness belongs to an existing conditional
+transition; it introduces no additional utility time step, discount, risk clock or terminal reward.
+
+#### Finite-sample RNE and a differentiable proposal
+
+For finitely many fixed examples or history nodes, let the objective be
+$H(Q_{\rm RN}(z_\theta(x_1)),\ldots,Q_{\rm RN}(z_\theta(x_N)))$, with fixed $H$. Suppose each
+encoder output is continuous in $\theta$, and these quantized values are the only
+parameter-dependent inputs to $H$. At a parameter point where none of the finitely many coordinates
+lies on an RNE threshold, every coordinate has a positive margin to its nearest threshold.
+Continuity and a finite intersection give a neighborhood with unchanged quantized outputs; the
+empirical objective is constant there and its gradient is zero. A nonzero straight-through estimator
+(STE) is therefore a proposal surrogate for this objective.
+
+This statement does not cover parameter dependence through unquantized costs, transition laws,
+decoder parameters or clocks. It also does not commute a derivative with a population expectation:
+if $X$ is uniform on $(0,1)$, unit-grid RNE of $\theta-X+1/2$ has expectation $\theta$ for
+$0<\theta<1$, although every fixed finite sample gives a step function. Population moving-boundary
+terms need their own argument.
+
+For a fixed history, fixed positive scales $\Delta_i$ and an open grid cell, write
+
+$$
+z_i=\Delta_i(k_i+p_i),\qquad k_i\in\mathbb Z,\quad 0<p_i<1,\qquad
+B_i\mid{\cal H}\sim{\rm Bernoulli}(p_i),\qquad Q_i=\Delta_i(k_i+B_i).
+$$
+
+The bits are conditionally independent under this declared proposal law. Every corner used below
+must have a defined admissible continuation. Let $F(b)$ be the conditional expectation of the
+existing transition's cost plus continuation, holding its child values fixed. Costs already included
+in $F$ are not charged again at an extra rounding node. With
+$\pi_p(b)=\prod_i p_i^{b_i}(1-p_i)^{1-b_i}$,
+
+$$
+m(z)=\sum_{b\in\{0,1\}^d}\pi_p(b)F(b),\qquad
+\left.\frac{\partial m}{\partial z_i}\right|_F
+=\frac{\mathbb E_{B_{-i}}[F(1,B_{-i})-F(0,B_{-i})]}{\Delta_i}.
+$$
+
+To prove the identity, condition on $B_{-i}$: the inner expectation is
+$p_iF(1,B_{-i})+(1-p_i)F(0,B_{-i})$, and $\partial p_i/\partial z_i=1/\Delta_i$. No derivative of
+the hard corner map $F$ is needed. At grid-cell endpoints use the appropriate one-sided expression;
+the two sides need not agree. Parameter-dependent scales, clipping, overflow, coupled feasibility
+masks or a different rounding law require their own terms. The displayed identity holds $F$ and the
+other coordinates' law fixed; direct parameter dependence of $F$ is added separately.
+
+The sum over $2^d$ corners defines the estimand, not a required implementation. For a fixed active
+mask, sample $I$ with probabilities $\rho_i>0$ known at the current $\theta$ and history, then draw
+$B_{-I}$ from its correct conditional law. Evaluate both corners using that same realized $B_{-I}$.
+The two-branch estimator
+
+$$
+\widehat{\nabla_z m}
+=\frac{F(1,B_{-I})-F(0,B_{-I})}{\rho_I\Delta_I}\,e_I
+$$
+
+is conditionally unbiased for the corresponding masked gradient. Feed this seed through the
+encoder's actual $z_\theta$ VJP; charge both branch evaluations and the VJP to the training resource
+account, with measured shared work counted once. Alternatively, evaluate all coordinates with two
+branches per coordinate. Correct marginal conditional laws are required when using common random
+numbers. A recorded outcome from one action cannot stand in for both counterfactual branches without
+an identified model or estimator. Exact finite-bit sampling probabilities, coordinate-selection
+probabilities and their numerical errors are part of the estimator definition.
+
+#### Recursive adjoint for shared encoder parameters
+
+Use the following real-arithmetic Riccati profile on a fixed finite causal DAG:
+
+$$
+D_E(m)=4+(1-E)m,\qquad
+\Phi_E(m)=\frac{4Em}{D_E(m)},\qquad -4\leq m\leq0,\quad E=e^\lambda\geq1.
+$$
+
+All evaluated conditional means and comparison segments must stay in this domain under the
+registered costs and normalization. At each nonterminal node,
+
+$$
+m_v=\sum_wP_{vw}(\theta)\,[c_{vw}(\theta)+J_w(\theta)],\qquad
+J_v=\Phi_{E_v}(m_v),\qquad J_w=g_w(\theta)\ \hbox{at terminals},
+$$
+
+where $P_{vw}\geq0$ and $\sum_wP_{vw}=1$. Edges represent complete existing transition outcomes,
+including any routing/reset outcome; their costs and continuations are defined even when an edge
+currently has zero probability. Histories may be unfolded without inserting an extra temporal
+aggregation. Coefficients and $\lambda_v$ depend on the fixed history and $\theta$, not implicitly
+on the child-utility argument. Assume differentiability at the parameter point of the admitted
+coefficients, terminal values and encoder outputs within their current cells. Define
+
+$$
+\chi_v=\frac{\partial\Phi_{E_v}}{\partial m}(m_v)
+       =\frac{16E_v}{D_{E_v}(m_v)^2},\qquad
+\psi_v=\frac{\partial\Phi_{e^{\lambda_v}}}{\partial\lambda_v}(m_v)
+       =\frac{4E_vm_v(4+m_v)}{D_{E_v}(m_v)^2}.
+$$
+
+In particular $1/E_v\leq\chi_v\leq E_v$. Let $b_v$ denote the partial parameter gradient of this
+node with child values held fixed:
+
+$$
+b_v=\chi_v\sum_w
+ \big[(\nabla_\theta P_{vw})(c_{vw}+J_w)+P_{vw}\nabla_\theta c_{vw}\big]
+ +\psi_v\nabla_\theta\lambda_v.
+$$
+
+A quantized-encoder contribution to $b_v$ is
+$\chi_v\,\mathbb E[F(1,B_{-i})-F(0,B_{-i})]\nabla_\theta z_i/\Delta_i$. It replaces that part of the
+probability derivative in the displayed sum; it is not added a second time. Include any remaining
+law, cost and clock derivatives. A terminal derivative is through the allowed state/output
+dependence of the fixed terminal functional, never through a rewritten success measure.
+
+Starting with $\mu_{\rm root}=1$ and all other entries zero, traverse the DAG in forward topological
+order and accumulate
+
+$$
+\mu_w\mathrel{+}=\mu_v\chi_vP_{vw}.
+$$
+
+Then the complete shared-parameter derivative is
+
+$$
+\nabla_\theta J_{\rm root}
+=\sum_{v\ {\rm nonterminal}}\mu_v b_v
+ +\sum_{w\ {\rm terminal}}\mu_w\nabla_\theta g_w.
+$$
+
+Indeed differentiation gives $\nabla_\theta J_v=b_v+\chi_v\sum_wP_{vw}\nabla_\theta J_w$;
+substitution along the finite DAG collects every path contribution in $\mu$. Multiple incoming edges
+and every use of a shared parameter accumulate. These adjoints are not probability occupancies:
+$\chi_v$ can exceed one. This calculation supplies the full derivative of the stated finite model;
+optimizing isolated output heads omits their shared continuation contributions.
+
+The paired estimator is locally unbiased with exact $F$ and the fixed stated conditional law.
+Unbiased branch differences do not make a product of estimated critic values, $\chi$, and adjoints
+unbiased, including estimates from the same random batch. In particular $\chi(\widehat m)$ is a
+nonlinear plug-in even with an unbiased $\widehat m$. A frozen or cross-fitted critic defines a
+documented proposal objective; record its bias and uncertainty separately from the exact
+finite-model identity.
+
+#### Exact mean coins and an unbiased sensitivity estimator
+
+A nonlinear mean transform needs more than an unbiased estimate of its input. The following
+construction evaluates the fixed-$E$ Riccati transform from a fresh bounded-sample oracle and
+provides a nonnegative estimator of its mean derivative. It leaves the original conditional
+law, clock, objective and cost placement fixed.
+
+Let $X\in[-4,0]$, $m=\mathbb E X$, $p=-m/4$, and let $1\le E<\infty$ be known.
+A fresh independent $X$ and continuous $U\sim{\rm Unif}[0,1]$ give the coin
+$B=\mathbf 1\{U\le-X/4\}\sim{\rm Bern}(p)$. Continuous-to-coin reduction and Bernoulli
+races are existing tools; see Dughmi, Hartline, Kleinberg and Niazadeh,
+[Bernoulli Factories and Black-Box Reductions in Mechanism Design, STOC 2017,
+Section 2.2, Lemma 2.4 and Section 3.1](https://www.cs.cornell.edu/~rdk/papers/stoc17-rad.pdf).
+The Riccati identities and resource bounds below follow directly.
+
+Each trial draws a fresh $B$. If $B=1$, return $Y=1$. Otherwise draw an independent
+$A\sim{\rm Bern}(1/E)$; return $Y=0$ if $A=1$, and retry otherwise. Define
+
+$$
+r=(1-p)(1-1/E),\qquad s=1-r=p+(1-p)/E.
+$$
+
+Then $1/E\le s\le1$, and for every $t\ge1$,
+
+$$
+\Pr(T=t,Y=1)=r^{t-1}p,\qquad
+\Pr(T=t,Y=0)=r^{t-1}(1-p)/E.
+$$
+
+Consequently $T$ is geometric on $\{1,2,\ldots\}$, independent of the final $Y$, and
+
+$$
+\mathbb E[-4Y]=-\frac{4p}{s}=\Phi_E(m),\qquad
+\mathbb E T=\frac1s\le E.
+$$
+
+The expected numbers of $B$ and $A$ requests are $1/s$ and $(1-p)/s$, respectively.
+This is expected oracle work. The stopping time has unbounded support when $r>0$.
+Exact coins and fresh conditional independence are assumptions about the sampler;
+a finite RNG, an approximate exponential for $E$, or a scripted callback does not establish them.
+
+**Sensitivity and variance.** With the point derivative
+$\chi_E(m)=16E/[4+(1-E)m]^2$, set $C=T(T+1)/(2E)$.
+The geometric probability generating function $sz/(1-rz)$ yields
+
+$$
+\begin{aligned}
+\mu_1&=1/s,&
+\mu_2&=(1+r)/s^2,\\
+\mu_3&=(1+4r+r^2)/s^3,&
+\mu_4&=(1+11r+11r^2+r^3)/s^4.
+\end{aligned}
+$$
+
+These also follow from the falling factorial moments
+$\mathbb E(T)_j=j!r^{j-1}/s^j$ for $j\ge1$, with $r^0=1$.
+Since $4+(1-E)m=4Es$,
+
+$$
+\mathbb E C=\frac1{Es^2}=\chi_E(m),\quad
+\mathbb E C^2=\frac{1+4r+r^2}{E^2s^4},\quad
+\frac{\operatorname{Var}C}{\chi_E(m)^2}=4r+r^2<5.
+$$
+
+For independent copies $T_1,T_2$, $C_2=T_1T_2/E$ has the same mean and relative variance
+$2r+r^2$, using $2/s$ expected $B$ requests. The product of variance and expected $B$
+requests for $C_2$ exceeds that for $C$ by $\chi_E(m)^2r^2/s$.
+This compares those two estimators under the stated work proxy; it does not establish
+optimality among all estimators or justify a hard production budget.
+At $E=1$, $C=1$; at $p=1$, $C=1/E$; at $p=0$, $\mathbb EC=E$.
+A score involving $1/p$ still requires its own open-support condition.
+
+**The sample joins matter.** For $E=2$, $p=1/2$ and $X=-4B$,
+
+$$
+\chi_2(\mathbb EX)=8/9,\qquad
+\mathbb E[\chi_2(X)]=5/4,
+$$
+
+so the plug-in bias is $13/36$. More generally,
+
+$$
+\partial_m^2\chi_E(m)
+=\frac{96E(E-1)^2}{[4+(1-E)m]^4}\ge0.
+$$
+
+Thus an unbiased nondegenerate $\widehat m\in[-4,0]$ gives an upward-biased
+$\chi_E(\widehat m)$ when $E>1$. This statement fixes $E$.
+For $p\in(0,1)$, the local seed $S=-4B_{\rm first}/p$ has mean $m'(p)=-4$.
+Reusing the first factory coin in that seed gives $B_{\rm first}=1\Rightarrow T=1$, hence
+
+$$
+\mathbb E[CS]=-4/E.
+$$
+
+At $E=2,p=1/2$ this is $-2$, whereas the correct derivative is $-32/9$:
+the bias is $14/9$. With conditional independence at the same public state and an
+integrable, correctly specified seed, $\mathbb E[CS]=\chi_E(m)\mathbb ES$.
+The factory does not supply missing law, clock, reset or shared-parameter derivatives.
+Changes in $E$ require the separate direct derivative already present in the full adjoint.
+Reusing one $B$ for the entire retry loop instead gives $Y=B$, changing the example's
+value from $-8/3$ to $-2$. Fresh samples from a fixed empirical law establish the
+conditional empirical identity; they do not identify the physical generative law.
+
+**Hard caps retain a censored result.** With a cap of $K\ge0$ complete trials, an unfinished
+factory returns CENSORED and its actual prefix, with no numeric value or sensitivity.
+Its censoring probability is $r^K$, including $r^0=1$ at $K=0$. On a positive-probability
+tail, memorylessness gives $T=K+G$ with $G\sim{\rm Geom}(s)$. Therefore
+
+$$
+\mathbb E[C;T>K]
+=\frac{r^K}{E}\left(\frac{K(K+1)}2+\frac K s+\frac1{s^2}\right).
+$$
+
+Zero-imputing $C$ loses this positive tail. Zero-imputing $-4Y$ produces
+$\mathbb E[-4Y\mathbf1_{\{T\le K\}}]=\Phi_E(m)(1-r^K)$, an optimistic bias
+$-\Phi_E(m)r^K$. Independence of $Y$ and $T$ does not remove the sensitivity tail.
+With $a=K(K+1)$ and $b=2K+1$,
+
+$$
+\mathbb E[C^2;T>K]
+=\frac{r^K}{4E^2}
+\left(a^2+2ab\mu_1+(b^2+2a)\mu_2+2b\mu_3+\mu_4\right).
+$$
+
+The tails of $T$ and $T^2$ are $r^K(K+\mu_1)$ and
+$r^K(K^2+2K\mu_1+\mu_2)$. These formulas also give zero for zero-probability tails,
+without conditioning on an impossible event. Callback exceptions retain the same first
+exception and completed prefix; an error is distinct from censoring.
+
+A fixed query cap cannot generally retain exact unbiasedness. Suppose an algorithm has
+only an unknown-$p$ Bernoulli oracle, uses at most $K$ queries, and has fixed code and
+additional randomness independent of $p$. Pre-sample all $K$ coins, including unused ones.
+For a real output absolutely integrable at one $p_0\in(0,1)$, its conditional mean $a_b$
+given each word $b\in\{0,1\}^K$ is independent of $p$ and finite. Its mean is
+
+$$
+\sum_{b\in\{0,1\}^K}a_b\,p^{|b|}(1-p)^{K-|b|},
+$$
+
+a polynomial of degree at most $K$. For $E>1$, neither
+$Ep/[1+(E-1)p]$ nor $E/[1+(E-1)p]^2$ is polynomial on an open interval.
+Multiplication by the denominator gives a polynomial identity; substitution of
+$p_*=-1/(E-1)$ then gives respectively $0=Ep_*$ or $0=E$, both impossible.
+Thus no such fixed-cap algorithm is unbiased for all $p$ for the Riccati coin
+or its sensitivity. At $E=1$ one coin gives the linear value and the sensitivity
+is the constant one. A CENSORED result or conditioning on DONE is not an unconditional
+numeric estimator; retrying until DONE removes the fixed total cap. Direct access
+to $p$, an extra tail oracle, and explicit approximation are different computational models.
+
+**Fixed-policy finite DAG extension.** For a finite public DAG with normalized conditional
+kernels and bounded terminal utilities, suppose its service nodes have exactly the form
+
+$$
+J_v=\Phi_{E_v}\left(\sum_wP_{vw}J_w\right),\qquad
+g_{\rm leaf}\in[-4,0].
+$$
+
+At a leaf draw $\operatorname{Bern}(-g/4)$. At each nonterminal trial sample $w$ from
+the original complete conditional kernel and call a fresh child factory before the
+local factory gate. Reverse induction gives $\mathbb E[-4Y_v]=J_v$. Shared code or
+fixed laws may be reused; realized child coins may not be reused as independent trials.
+A public policy coin outside a service flow remains an independent mixture node
+with $E=1$; introducing a hidden source or another risk clock changes the model.
+
+If one terminal oracle query costs one unit, expected leaf work satisfies
+
+$$
+L_{\rm leaf}=1,\qquad
+L_v=\frac{\sum_wP_{vw}L_w}{s_v}
+\le\max_{\text{paths from }v\text{ to a leaf}}\prod_{h\text{ on path}}E_h.
+$$
+
+Indeed the first trial's child cost $W$ may be correlated with its outcome, but the
+fresh remainder after a retry has mean $L_v$, so $L_v=\mathbb EW+r_vL_v$.
+No independence between $W$ and the current stopping event is needed. The bound can
+grow multiplicatively with depth and is not a bound linear in the number of DAG nodes.
+
+This construction requires repeatable access to the same conditional generative law.
+It evaluates a fixed feasible policy. It does not turn physical actions into free
+retries, replace environment transitions with a Head posterior, or solve a max-control
+problem by sampling one policy. Added running costs or continuations must themselves
+have a proved sampler within the stated utility range; a general $c+J_w$ is insufficient.
+The original terminal net-cost and reset-cost placement remain in force.
+
+**Executed bounded reference.** The exact source
+[riccati_coin_reference.cjs](../../experiments/multimodal_output_portfolio/riccati_coin_reference.cjs)
+and its retained
+[actual result](../../experiments/multimodal_output_portfolio/riccati_coin_reference.actual.json)
+cover $E\in\{1,3/2,2,4\}$ and $p\in\{0,1/4,1/2,3/4,1\}$: 20 profiles, each with
+$K\in\{0,1,2,8,16\}$, giving 100 finite prefix/tail decompositions.
+Independent hand values, quotient forward duals, geometric factorial moments,
+direct prefix sums and analytic tails are compared. The fixed negative controls retain
+the plug-in, correlated-seed and reused-coin errors. Eight scripted traces and five
+expected rejection cases cover completion, censoring and the original callback error.
+
+One V8 execution completed all 1,587 assertions, using 23,887 exact rationals,
+75,166 GCD remainders, a maximum observed integer size of 139 bits and 52 callbacks.
+The frozen caps were 100,000 rationals, 1,000,000 GCD remainders, 1,024 bits,
+128 callbacks and 10 seconds. It made no random, model, optimizer, native or H calls.
+These are exact reference identities and failure-semantics checks; the conditional
+sampler assumptions, real costs, real encoder data, learned critic error and full
+multimodal training results remain separate implementation obligations.
+
+#### Clock credit and the complete fixed-policy gradient
+
+The mean sensitivity above holds the clock and the conditional law fixed.
+A shared encoder or control parameter can also change the complete transition
+kernel, the clock, and terminal task utility. The following construction includes
+all three derivatives in the same finite public-state DAG.
+
+Fix differentiable normalized kernels \(P_{vw}(\theta)\), terminal utilities
+\(g_w(\theta)\in[-4,0]\), and \(E_v(\theta)=e^{\kappa_v(\theta)}\ge1\).
+The graph and positive support are fixed in a neighborhood of the parameter.
+Write \(m_v=\sum_wP_{vw}J_w\) and \(J_v=\Phi_{E_v}(m_v)\).
+These derivatives refer to the declared continuous model. The original
+terminal net cost is included once in \(g\); its location is not changed.
+
+**Bounded clock credit.** Put \(p=-m/4\), \(s=p+(1-p)/E\), and
+\(q=p/s=-\Phi_E(m)/4\). Direct differentiation yields
+
+$$
+\partial_\kappa\Phi_E(m)=E\partial_E\Phi_E(m)=-4q(1-q).
+$$
+
+Generate two independent complete value factories with final outcomes
+\(Y_1,Y_2\sim\operatorname{Bern}(q)\), and set
+\(D=-2\,\mathbf1_{\{Y_1\ne Y_2\}}\). With \(h=q(1-q)\),
+
+$$
+\mathbb ED=-4h,\qquad \mathbb ED^2=8h\le2,\qquad
+\operatorname{Var}(D)=8h-16h^2\le1.
+$$
+
+The output is bounded; the total sampling work remains random. At \(E=1\)
+the clock derivative is the right derivative within the admitted domain.
+The first factory's stopping time \(T_1\) is independent of its final \(Y_1\).
+Independence of the second factory therefore gives
+
+$$
+C=\frac{T_1(T_1+1)}{2E}\ \perp\ D,\qquad
+\mathbb EC=\chi,\qquad \mathbb EC^2\le6\chi^2\le6E^2.
+$$
+
+Here \(T_1\) counts top-level factory trials. It is not the recursive leaf-work
+count, which can be correlated with the final outcome.
+
+**Recursive gradient.** Let
+\(\ell_{vw}=\nabla_\theta\log P_{vw}\) and \(k_v=\nabla_\theta\kappa_v\).
+At a terminal use \(G_w=\nabla g_w\), or an integrable unbiased derivative oracle.
+At a nonterminal, independently of both complete factories, draw \(W\sim P_v\).
+Obtain a child gradient \(G_W\) and a fresh child value coin \(Z_W=-4Y_W\).
+Then return
+
+$$
+S_v=G_W+Z_W\ell_{vW},\qquad
+G_v=C_vS_v+D_vk_v.
+$$
+
+The seed \(S_v\) is independent of \((C_v,D_v)\). Conditional independence of
+\(G_W\) and \(Z_W\) is required for the exact second-moment formula below;
+linearity makes it unnecessary for the first-moment identity. Reverse induction
+and \(\sum_w\nabla P_{vw}=0\) give
+
+$$
+\mathbb EG_v
+=\chi_v\left[\sum_wP_{vw}\nabla J_w+
+             \sum_w(\nabla P_{vw})J_w\right]
+ -4q_v(1-q_v)\nabla\kappa_v
+=\nabla J_v.
+$$
+
+This vector identity accumulates every use of a shared parameter, including a
+shared terminal. Computing deterministic moments once per DAG node is valid;
+reusing a sampled result as a fresh independent draw is a different algorithm.
+The kernel must be the complete normalized conditional law. An actor score or a
+task-head posterior does not supply a missing physical-law derivative.
+Changing support needs a separate derivative representation.
+
+**Integrability and variance.** In Euclidean norm, sufficient bounds for
+\(M_v\ge\mathbb E\|G_v\|\) and \(V_v\ge\mathbb E\|G_v\|^2\) are
+
+$$
+\begin{aligned}
+M_v&=E_v\sum_wP_{vw}M_w+
+     4E_v\sum_wP_{vw}\|\ell_{vw}\|+\|k_v\|,\\
+V_v&=24E_v^2\sum_wP_{vw}V_w+
+     384E_v^2\sum_wP_{vw}\|\ell_{vw}\|^2+4\|k_v\|^2.
+\end{aligned}
+$$
+
+For deterministic terminal derivatives use \(M_w=\|\nabla g_w\|\) and
+\(V_w=\|\nabla g_w\|^2\). The first bound uses
+\(\mathbb EC\le E\), \(|Z|\le4\), and \(\mathbb E|D|\le1\).
+For the second, apply \(\|a+b\|^2\le2\|a\|^2+2\|b\|^2\) twice and use the
+independence of \(C\) and \(S\), \(\mathbb EC^2\le6E^2\), and
+\(\mathbb ED^2\le2\). A finite DAG with finite admitted scores and derivatives
+then gives finite first and second moments by reverse induction.
+
+For scalar parameters and conditionally independent child gradient/value calls,
+
+$$
+\begin{aligned}
+\mathbb ES_v^2
+ &=\sum_wP_{vw}\left[
+     \mathbb EG_w^2+2\ell_{vw}(\mathbb EG_w)J_w+
+     \ell_{vw}^2(-4J_w)\right],\\
+\mathbb EG_v^2
+ &=\mathbb EC_v^2\,\mathbb ES_v^2+
+   2\chi_v(\mathbb ES_v)(\mathbb ED_v)\kappa'_v+
+   (\mathbb ED_v^2)(\kappa'_v)^2.
+\end{aligned}
+$$
+
+The cross term is present because both terms estimate derivatives of the same
+utility. The formula uses \(Z_w^2=-4Z_w\), independence of \(S_v\) from the
+two factories, and independence of \(C_v\) and \(D_v\).
+
+**Explicit work and a biased finite-budget alternative.** Count each terminal
+value or derivative oracle request as one. Expected value-factory work \(L\)
+and gradient work \(H\) satisfy
+
+$$
+L_{\rm leaf}=H_{\rm leaf}=1,\qquad
+L_v=\frac{\sum_wP_{vw}L_w}{s_v},\qquad
+H_v=2L_v+\sum_wP_{vw}(H_w+L_w).
+$$
+
+Two complete value factories provide \(C,D\); the independent seed requires
+one child derivative and one child value call. Kernel draws, gate draws,
+arithmetic, storage, physical fees and elapsed time need additional accounting.
+This \(H\) is a terminal-request expectation, not a total compute bound.
+
+Let \(N\) be the uncapped algorithm's integer terminal-request count. Couple
+an attempt stopped before request \(B+1\) to the same original draws.
+For a separately declared zero-imputed approximation
+\(G_B=G\,\mathbf1_{\{N\le B\}}\), Cauchy-Schwarz and Markov give
+
+$$
+\|\mathbb EG_B-\nabla J_{\rm root}\|^2
+\le V_{\rm root}\Pr(N>B)
+\le V_{\rm root}\min\!\left(1,\frac{H_{\rm root}}{B+1}\right).
+$$
+
+No independence of \(G\) and \(N\) is assumed. This approximation is biased;
+conditioning on completed attempts would define another estimator.
+The exact factory retains its existing CENSORED result with no numeric estimate.
+This bound alone does not establish that a proposed finite step improves utility.
+
+**Executed reference.** The immutable new source was independently reviewed
+and evaluated once in V8:
+[clock and DAG reference](../../experiments/multimodal_output_portfolio/riccati_clock_dag_reference.cjs)
+and its [complete actual result](../../experiments/multimodal_output_portfolio/riccati_clock_dag_reference.actual.json).
+
+The run passed 167 exact rational assertions across twelve clock profiles and
+three six-node DAG parameter settings. It checked the clock mean and moments,
+the mixed \(CD\) moment using a finite stopping-time prefix plus its analytic
+tail, the complete gradient against independent forward-dual differentiation,
+and scalar second moments against the sufficient bounds. Each parameter setting
+detected omission of law, clock and terminal credit separately. Fifteen budget
+rows are analytic censoring/bias bounds; no capped sampler was executed.
+
+At the middle setting, the exact root gradient was
+\(-131893928/272395805\). Omitting law credit gave
+\(-63991964/272395805\); omitting clock credit gave
+\(-36161596/272395805\); omitting terminal credit gave
+\(-163634296/272395805\). These are counterexamples to dropping any of the
+three terms, not estimates from repeated stochastic training.
+
+The actual accounting retained 4,741 completed rational constructions,
+49,135 integer operations, 88,500 integer comparisons, 27,421 GCD iterations,
+and a maximum observed integer width of 381 bits. The single 125 ms V8
+observation is provenance, not a performance comparison. No prior reference,
+RNG, model, native program, optimizer or cloud job was invoked.
+
+The theorem assumes fresh repeatable conditional draws and an exact known
+\(\operatorname{Bern}(1/E)\) gate. It supplies a fixed feasible-policy gradient.
+Real encoder learning additionally needs the corresponding parameter/tape
+interface, complete-law and clock derivatives, data lineage, and a measured
+finite update. Quantized deployment and unresolved maximum-policy ties retain
+their separate analysis and acceptance requirements.
+
+#### Stopping-time reuse and expected-work allocation
+
+##### Independent information already produced by the value factories
+
+Keep the fixed public-state DAG, complete normalized positive-support kernels,
+clock and differentiability assumptions of the complete-gradient construction.
+At a node write r=(1-p)(1-1/E), s=1-r, q=p/s and
+chi=1/(E*s^2). For independent complete factories (T_i,Y_i), the original
+joint masses factor as
+P(T_i=t,Y_i=1)=r^(t-1)*p and
+P(T_i=t,Y_i=0)=r^(t-1)*(1-p)/E.
+Consequently the whole vector (T_1,...,T_n) is independent of
+(Y_1,...,Y_n), not merely each marginal pair.
+
+Let C_i=T_i(T_i+1)/(2E). Then E C_i=chi and
+v_C=Var(C_i)=chi^2(4r+r^2).
+Averaging Cbar_n=sum_i C_i/n preserves its mean and gives
+Var(Cbar_n)=v_C/n.
+
+The existing two-factory clock estimator D=-2*1{Y_1!=Y_2} already requires
+both complete factories. Retaining T_2 and using Cbar_2 therefore adds no value,
+gate or terminal-oracle draw. It adds ordinary arithmetic and retained state;
+those costs must still be charged in an implementation.
+
+The result requires independent fresh factories under the same public state.
+No factory time is replaced by its correlated recursive leaf-work count.
+The fixed n and m below are selected before this block's random draws.
+
+##### Clock credit from all pairs in a fixed batch
+
+For n>=2 put K=sum_i Y_i and
+
+$
+D_n=-\frac{4K(n-K)}{n(n-1)}.
+$
+
+This is the average of -2*1{Y_i!=Y_j} over unordered pairs. Writing
+h=q(1-q), direct Bernoulli pair enumeration gives
+
+$
+\mathbb ED_n=-4h,\qquad
+\operatorname{Var}(D_n)=\frac{16h(1-4h)}n+\frac{32h^2}{n(n-1)}.
+$
+
+For example, the half-disagreement kernel H_ij=1{Y_i!=Y_j}/2 has
+Var(H_ij)=h/2-h^2 and covariance h(1-4h)/4 for two pairs sharing one index;
+disjoint pairs are independent. Expanding the variance of the pair average
+gives the displayed formula. This proof includes the endpoint q=0 or1.
+
+D_n lies in [-4 floor(n^2/4)/(n(n-1)),0]. The bound concerns its output,
+not a hard bound on factory work. Cbar_n is independent of D_n because
+their full stopping-time and final-output vectors are independent.
+
+Among estimators that depend only on these n final Bernoulli outputs and
+independent auxiliary randomness whose law does not depend on q, the symmetric estimator D_n is the unique
+unbiased function of K and is uniformly minimum-variance after conditioning
+on K. To see uniqueness, an expectation identically zero on an interval has
+all coefficients zero in the degree-n Bernstein basis
+binom(n,k)q^k(1-q)^(n-k). Conditioning on K is parameter-free for iid
+Bernoulli trials. This claim is limited to final-output information; it does
+not optimize over all stopped transcripts, correlated schemes or physical
+oracles.
+
+For even n, compare to averaging n/2 independent original two-output clock
+estimators. The all-pairs construction lowers variance by exactly
+
+$
+\frac{32h^2(n-2)}{n(n-1)},
+$
+
+with the same n factory calls. For n=2 the two constructions coincide.
+
+##### Exact local covariance and allocation
+
+Independently of the factory block, take m>=1 independent seed calls S_j
+with mean a=E S and covariance Sigma_S. Each seed is the existing
+G_W+Z_W ell_W, with its complete-law score and conditionally independent
+child-gradient and child-value calls. Let Sbar_m be their average and let
+k=grad kappa. The new vector gradient is
+
+$
+G_{n,m}=\bar C_n\bar S_m+D_n k.
+$
+
+Its mean remains chi*a-4h*k=grad J. Since Cbar_n is independent of D_n
+and the whole seed block is independent of both,
+
+$
+\operatorname{Cov}(G_{n,m})
+=\left(\chi^2+\frac{v_C}{n}\right)\frac{\Sigma_S}{m}
++\frac{v_C}{n}aa^\top+\operatorname{Var}(D_n)kk^\top.
+$
+
+There is no missing cross covariance: independence gives
+E[Cbar_n*Sbar_m*D_n]=chi*a*E D_n, which cancels the product of means.
+Finite second moments follow from the original finite-DAG bounds.
+
+If L is expected work for one complete value factory and
+A=sum_w P_vw(H_w+L_w) is expected seed terminal work, then
+
+$
+H_{n,m}=nL+mA.
+$
+
+This is expected terminal-request work. Fixed n,m and an expected-cost
+constraint do not produce a hard almost-sure leaf cap. Source copying, local
+arithmetic, storage, kernel/gate work, elapsed time and physical fees remain
+separate measurements.
+
+For fixed public-state moments and finite admitted n,m ranges, local trace
+variance can be minimized by exact integer enumeration subject to the declared
+expected-cost bound. For fixed n it is nonincreasing in m, so the largest feasible m
+is sufficient unless a separate constraint changes the objective. The chosen
+pair must not depend on the current block's uncorrected outputs or stopping
+times. This is an estimator-allocation result, not the output-policy optimizer.
+
+##### A full-DAG covariance improvement at unchanged oracle work
+
+Use n=2,m=1 at every nonterminal, retaining both existing stopping times.
+Compare with the parent algorithm that uses C_1 and the same D_2. Leaves,
+all complete-law draws, clock parameters and the independent seed layout are
+unchanged. Means coincide by the complete-gradient induction.
+
+At a node suppose the improved children have covariance no greater in positive
+semidefinite order. Conditional independence of each child G and fresh Z makes
+
+  Delta_S=Sigma_S_old-Sigma_S_new
+         =sum_w P_vw(Cov(G_w_old)-Cov(G_w_new)) >= 0.
+
+All score/mean/cross-mean terms remain equal. Let A_new=chi^2+v_C/2.
+Subtraction of the exact local covariance formulas gives
+
+$
+\operatorname{Cov}(G_{\rm old})-\operatorname{Cov}(G_{\rm new})
+=A_{\rm new}\Delta_S+\frac{v_C}{2}
+ (\Sigma_{S,\rm old}+aa^\top)\succeq0.
+$
+
+Reverse induction proves the positive-semidefinite covariance ordering at every
+node, including the root. The original oracle-call tree can be coupled exactly:
+both methods use the same two value factories and same seed calls at each node;
+only the numerical combination of retained T_1,T_2 changes. Therefore terminal
+and gate request counts agree path by path in that coupling. Ordinary arithmetic
+counts need not agree.
+
+Strict improvement is not universal: v_C=0 at r=0, and a zero seed can remove
+the gain. With no child covariance change, the reduction is exactly
+(v_C/2)*E[S*S^T]. A trace or coordinate variance claim must use the actual
+corresponding matrix or scalar moment.
+
+##### Nonnegative coefficient form
+
+Define
+$
+\begin{aligned}
+\alpha&=\chi^2\operatorname{tr}\Sigma_S,&
+\beta&=v_C\operatorname{tr}\Sigma_S,\\
+\gamma&=v_C\|a\|^2+16h(1-4h)\|k\|^2,&
+\delta&=32h^2\|k\|^2.
+\end{aligned}
+$
+
+Positive semidefiniteness of Sigma_S, v_C>=0 and 0<=h<=1/4 give four nonnegative
+coefficients. Therefore
+$
+F(n,m)=\operatorname{tr}\operatorname{Cov}(G_{n,m})
+=\frac{\alpha}{m}+\frac{\beta}{nm}+\frac{\gamma}{n}
+ +\frac{\delta}{n(n-1)}.
+$
+
+For fixed n, F is nonincreasing in m. It is strictly decreasing when
+alpha+beta/n>0. Zero coefficients are legitimate equality cases; a larger
+count need not improve an already deterministic seed.
+
+Let L>0 be the expected terminal requests of one value factory and A>0 those
+of one complete seed draw. The declared constraint is Ln+Am<=B, with
+B>=2L+A. L and A include recursively requested leaves under the fixed child
+estimator. Ordinary arithmetic, allocation and pilot costs remain separate
+and must be charged when using this rule in a runtime.
+
+##### Continuous relaxation and unique scalar stationary point
+
+In the continuous relaxation, n>=2 and m>=1. For every feasible n a minimizer
+can be selected with m=(B-Ln)/A; if alpha+beta/n>0, every minimizer at that n
+uses this m. The resulting domain is
+ 2<=n<=(B-A)/L.
+
+Using 1/[n(B-Ln)]=1/(Bn)+L/[B(B-Ln)], the reduced objective is
+$
+F_B(n)=\frac{A(\alpha+\beta L/B)}{B-Ln}
++\frac{\gamma+A\beta/B}{n}
++\delta\left(\frac1{n-1}-\frac1n\right).
+$
+
+Differentiation gives
+$
+\begin{aligned}
+F_B'(n)&=\frac{AL(\alpha+\beta L/B)}{(B-Ln)^2}
+-\frac{\gamma+A\beta/B}{n^2}
++\delta\left(\frac1{n^2}-\frac1{(n-1)^2}\right),\\
+F_B''(n)&=\frac{2AL^2(\alpha+\beta L/B)}{(B-Ln)^3}
++\frac{2(\gamma+A\beta/B)}{n^3}
++2\delta\left(\frac1{(n-1)^3}-\frac1{n^3}\right).
+\end{aligned}
+$
+
+Every second-derivative term is nonnegative on the feasible interval because
+B-Ln>=A>0 and n>=2. If at least one coefficient is positive and the interval
+has positive length, F_B is strictly convex.
+If all coefficients vanish, F_B is identically zero.
+If B=2L+A the feasible interval contains only n=2, m=1.
+
+In the strictly convex case the minimizer is:
+- n=2 when F_B'(2)>=0;
+- n=(B-A)/L when the derivative there is <=0;
+- otherwise the unique interior zero of F_B', with m=(B-Ln)/A.
+
+Monotonicity of F_B' permits a bracketed scalar solve. Rational parameters
+allow exact derivative sign checks; bounded rational bisection produces a
+declared interval, not an unlabelled exact irrational minimizer. The relaxed
+minimum is a lower bound for the integer problem. Rounding the relaxed
+minimizer to its two nearest integers is not justified because the floor in
+the feasible integer m changes the reduced objective discontinuously.
+
+##### Exact finite integer search
+
+For each integer n in
+ 2,...,floor((B-A)/L),
+define m(n)=floor((B-Ln)/A).
+All such m(n) are at least one. For any feasible (n,m),
+m<=m(n) and F(n,m(n))<=F(n,m). Hence an exact minimizer is obtained by
+enumerating these n values and choosing the smallest F(n,m(n)).
+With externally declared finite caps N,M, enumerate
+2<=n<=min(N,floor((B-A)/L)) and use min(M,m(n)).
+Equal-variance choices can have different work; the tie convention must be
+declared. The reduction preserves the minimum variance value. Secondary minimum-work
+or lexicographic selection over the original full grid must retain the relevant ties. A fixed lexicographic order is valid. A smaller m may attain the
+same variance at lower cost when its coefficient is zero.
+
+If the declared finite caps admit no pair, the result is INFEASIBLE.
+This reduces an exhaustive rectangular count search to one dimension
+without changing the integer feasible set's minimum. In the executed V2
+reference the n=2..8, m=1..8 full grid and this maximum-feasible-m search agree
+for all nine fixed budget views. That execution does not establish the
+formula for arbitrary coefficients; the proof above does.
+
+##### Using estimated coefficients
+
+A pilot may estimate the coefficients and choose counts, then fresh value
+factories and seeds can preserve the derivative mean conditionally on that
+pilot. Estimated coefficients do not make the selected counts oracle-optimal.
+Their estimation work and uncertainty belong in the declared objective and
+budget. Replacing L and A by estimates alone does not guarantee the true expected
+budget; admitted cost upper bounds or an independent cost assessment are needed. Reusing the same draws to choose stopping counts changes the sampling
+law and requires a separate argument; it is outside this theorem.
+
+##### Executed reference and retained first failure
+
+The [stopping-time reuse reference](../../experiments/multimodal_output_portfolio/riccati_stopping_reuse_reference.cjs)
+and its [complete result](../../experiments/multimodal_output_portfolio/riccati_stopping_reuse_reference.actual.json)
+contain 25 clock profiles, 18 two-dimensional covariance cases, 3 DAGs,
+3 zero-gain controls and 9 fixed allocation configurations.
+All 931 exact rational checks passed. The 168 computed moment rows support all 504
+budget views; rectangular enumeration and maximum-feasible-m reduction agree.
+
+| DAG parameter | Parent root variance | Reuse root variance | Relative reduction |
+| --- | ---: | ---: | ---: |
+| -1/2 | 2.4346479999 | 1.7428384174 | 28.4152% |
+| 0 | 2.2627423181 | 1.5630098520 | 30.9241% |
+| 1/2 | 1.9860279494 | 1.3508569683 | 31.9820% |
+
+These are rounded displays of exact stored fractions. Root gradients and expected
+terminal-request work equal the parent quantities. For each setting, the fixed
+n=2..8,m=1..8 grid selects (2,1),(4,2),(4,5) at budgets H,2H,4H, respectively,
+where H is that setting's original gradient work.
+
+The [first source and failed result](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/7d75d17c0c0929c491613c327cab777132498967/experiments/multimodal_output_portfolio)
+remain in reachable parent history. Its original unique run stopped at integer
+comparison 2,000,001 after completing 7 of 9 allocation views.
+The successor caches repeated moment calculations within the same invocation.
+All original scientific grids, arithmetic limits, output limits and time limits
+remain unchanged, and all completed original prefixes match exactly.
+The successor used 48,819 completed rational constructions, 638,427 integer
+operations, 1,200,786 comparisons and 428,324 GCD iterations, with maximum observed
+integer width 476 bits. The single 1,921 ms observation identifies this V8 run;
+it is not a controlled implementation-speed comparison.
+
+The fixed-query-cap impossibility and separate quantized-deployment analysis
+remain applicable. These results compare finite-model gradient moments.
+Real parameter interfaces, finite-step effects and learning curves require
+their own measured integration.
+
+#### Conditioning order and deployment can change the sign
+
+Keep conditional averaging at the original node. With $E=2$ and $F=-4,0$ with equal probabilities,
+
+$$
+\Phi_2(\mathbb EF)=-8/3,\qquad \mathbb E[\Phi_2(F)]=-2.
+$$
+
+Moving the nonlinear aggregator inside the rounding expectation changes the objective. Applying
+another $\Phi$ merely because a rounding bit was introduced also changes the temporal recursion.
+
+SR improvement alone can reduce RNE deployment utility. Consider one existing root with $E=2$, two
+equiprobable contexts, unit grid, a shared scalar parameter, and no additional time/cost node:
+
+$$
+z_1=49/100+\theta,\quad z_2=1/10+\theta;\qquad
+F_1(0)=-3,\ F_1(1)=-4,\quad F_2(0)=-4,\ F_2(1)=0.
+$$
+
+For $\theta:0\longrightarrow1/50$, both SR coordinates remain in the same open grid cell. Exact
+conditional means and root values are
+
+| Profile | Mean before | Mean after | Root value before | Root value after | Root change |
+|---|---:|---:|---:|---:|---:|
+| SR | $-709/200$ | $-703/200$ | $-5672/1509$ | $-5624/1503$ | $12800/756009>0$ |
+| RNE | $-7/2$ | $-4$ | $-56/15$ | $-4$ | $-4/15$ |
+
+The RNE output in the first context changes from zero to one; the second remains zero. All branch
+payoffs, conditional means and root values lie in $[-4,0]$; neither parameter point is a tie. This
+is an exact counterexample to automatic transfer of SR improvement, rather than a reported encoder
+experiment.
+
+#### A transfer bound for RNE deployment
+
+Compare SR and RNE at the same frozen $\theta$ on a common finite history DAG covering both
+supports, with the same terminal functional and horizon. Define RNE continuation values also at
+histories reached only under SR; a missing off-support continuation cannot be silently assigned
+zero. Write $J_{\rm SR,v}=T_{\rm SR,v}(J_{\rm SR})$ and likewise for RNE. Suppose
+
+$$
+|T_{\rm SR,v}(J_{\rm RN})-T_{\rm RN,v}(J_{\rm RN})|\leq e_v,\qquad
+|T_{\rm SR,v}(U)-T_{\rm SR,v}(V)|
+ \leq\sum_wL_{vw}|U_w-V_w|,\quad L_{vw}\geq0,
+$$
+
+for the child-value comparison segment used in the recursion. In the above profile, where
+$P_{\rm SR,vw}$, $c_{vw}$ and $\lambda_v$ are fixed with respect to the child-value argument and the
+segment remains in $[-4,0]$, one valid choice is $L_{vw}=\overline E_vP_{\rm SR,vw}$ with
+$\overline E_v\geq E_v$. The local error $e_v$ includes all admitted differences between the two
+operators.
+
+Set $a_{\rm root}=1$, initialize other entries to zero, and accumulate $a_w\mathrel{+}=a_vL_{vw}$ in
+topological order. Then
+
+$$
+|J_{\rm SR,root}(\theta)-J_{\rm RN,root}(\theta)|
+ \leq \varepsilon_\theta:=\sum_{v\ {\rm nonterminal}}a_ve_v.
+$$
+
+For proof, the triangle inequality gives $\delta_v\leq e_v+\sum_wL_{vw}\delta_w$ for
+$\delta_v=|J_{\rm SR,v}-J_{\rm RN,v}|$; terminal differences are zero. Finite backward substitution
+gives the displayed sum. If terminal differences are bounded by $t_w$ instead, add
+$\sum_{w\ {\rm terminal}}a_wt_w$. The weights $a$ need not sum to one or yield a contraction.
+Applying the bound separately at the old and proposed parameter values yields
+
+$$
+J_{\rm RN,root}(\theta')-J_{\rm RN,root}(\theta)
+\geq J_{\rm SR,root}(\theta')-J_{\rm SR,root}(\theta)
+      -\varepsilon_{\theta'}-\varepsilon_\theta.
+$$
+
+This comparison does not require the parameter step to stay in one grid cell. Its local bounds must
+hold at each of the two frozen parameter values.
+
+For a rounding-only operator difference, hold the non-rounding conditional law, costs, clock and
+child continuation fixed. Suppose every coordinate edge of the relevant corner table satisfies
+$|F(1,b_{-i})-F(0,b_{-i})|\leq L_i\Delta_i$ uniformly. Couple the SR bits with the deterministic
+nearest bits $r_i$; ties use the declared ties-to-even choice. Since
+$\Pr(B_i\ne r_i)=\min(p_i,1-p_i)$, telescoping coordinate changes gives
+
+$$
+|m_{\rm SR}-m_{\rm RN}|
+ \leq \sum_iL_i\Delta_i\min(p_i,1-p_i),\qquad
+e_v\leq \overline E_v\sum_iL_i\Delta_i\min(p_i,1-p_i).
+$$
+
+This needs a uniform corner bound, not just a few sampled differences. Hard routing or
+first-passage/reset changes can make $L_i$ large; small coordinate rounding error alone does not
+imply small utility error. If a finite-bit sampler uses probabilities $\widetilde p_i$, the same
+coupling argument adds $\sum_iL_i\Delta_i|\widetilde p_i-p_i|$ to the corresponding mean-error
+bound. Clipping, unsupported corners and changed physical costs require explicit operator-error
+terms or direct deployment evaluation.
+
+#### T1 encoder training implementation
+
+Implement this as a bounded proposal followed by a deployment comparison:
+
+1. Bind the named encoder boundary, grid/overflow rule, parameter mask and source/weight
+   identities. Expose real pre-quantization $z_\theta$ and its selected-parameter VJP.
+   Keep the objective, terminal assessor, filtration, physical costs and continuation
+   reference fixed while estimating the proposal; preserve the deployed forward owner.
+2. Register the SR and coordinate-selection laws; evaluate both admissible branches
+   with the same $B_{-I}$ and record their actual resource costs. Existing continuation,
+   first-passage/reset semantics and once-only costs remain in $F$. Extra training
+   branches are not free generation steps or new physical risk clocks.
+3. Accumulate the recursive adjoint and every direct parameter term before a bounded
+   candidate-copy update. Existing `task_head_pullback` and `riccati_affine_vjp` are explicit
+   anchored-real extensions: preserve each anchor/domain and the caller seed's conditional
+   scope. A local seed does not establish the global adjoint or an encoder optimizer step.
+4. Compare candidate and frozen parent under the exact named deterministic deployment
+   arithmetic and existing independent terminal/future/retention assessment. Record the
+   SR objective separately. Estimated gains and error bounds need their stated joint
+   coverage and selection control; local unbiasedness does not replace this comparison.
+5. Preserve candidate identities, failed proposals, branch costs and the no-change option
+   in existing experiment/resource records. Successors still satisfy the fixed contract.
+
+These derivatives use the real-arithmetic Riccati reference. Actual fixed-point utility arithmetic,
+probability quantization and projection rounding need separate error treatment. A finite-bit sampler
+using $\widetilde p_i$ need not have the ideal $p_i$ law's derivative; randomizing only the encoder
+does not make all digital operations differentiable. Include admitted numerical discrepancies in
+transfer-bound operator errors and distinguish the ideal-law estimator from the actual sampled law
+in every result.
+
+This supplies a mathematical and interface contract for T1. Real encoder VJP, optimizer, branch
+evaluator and deterministic deployment measurements remain necessary. It reports no large-model
+gain, global optimum or demonstrated replacement of BP by WSP.
+
+The exact finite reference in
+[quantized_encoder_reference.cjs](../../experiments/multimodal_output_portfolio/quantized_encoder_reference.cjs)
+compares dual differentiation with paired recursive adjoints and includes the deployment
+counterexample. It runs no encoder, optimizer or native backend.
+
+Related primary results have narrower scopes.
+[Connolly, Higham and Mary, SIAM J. Sci. Comput. 43(1), A566–A585 (2021)](https://epubs.siam.org/doi/abs/10.1137/20M1334796)
+analyze stochastic rounding and numerical backward error. The bit independence, utility and
+continuation assumptions here are separate; their guarantees are not inherited.
+[Yin et al., ICLR 2019](https://openreview.net/references/pdf?id=Hyhv6GezN) justify particular STE
+choices for a two-layer binarized-ReLU/Gaussian-population model. This does not identify an STE with
+this finite empirical RNE objective's exact gradient or establish Hepta deployment improvement.
+
+#### Native task-loss training bridge
+
+The bounded native bridge now connects actual task-head forward probabilities,
+a fixed assessor, graph terminal credit, parameter pullbacks and stored
+candidate weights. Its implementations are
+[task_head_loss.rs](../../codex-rs/hepta-neuron/src/task_head_loss.rs),
+[task_head_update.rs](../../codex-rs/hepta-neuron/src/task_head_update.rs) and
+[task_loss_training.rs](../../codex-rs/hepta-ndu/src/task_loss_training.rs).
+
+The assessor uses quarter-Brier loss
+\(\ell(p,y)=\frac14\sum_k(p_k-\mathbf1_{\{k=y\}})^2\) on actual native words.
+Its completed private progress binds the head manifest, feature identity and
+words, modality mask, target and evidence. The same graph's terminal credit
+\(\lambda\) generates the anchored seed \(-\lambda(p-y)/2\) internally.
+The pullback preserves the original forward words and its anchored-real
+arithmetic interpretation.
+
+One private work account spans immutable training/heldout datasets, graph
+solves, assessments, pullbacks, candidate construction and comparison.
+Sample/source overlap is rejected before forward execution. Completed head
+assessments supply graph terminals, including each net cost once.
+A bounded candidate-copy proposal sums the anchored pullbacks, applies the
+declared mask and step, and writes actual little-endian f32 words.
+Outward bounds apply to the stored-coordinate and squared-L2 changes.
+The original loader reloads the resulting artifact. Head lineage changes
+while the frozen encoder identity is preserved; zero change is a valid outcome.
+
+The heldout comparison runs the parent and reloaded candidate through actual
+forward and graph owners. Eligibility requires strict interval improvement,
+no increase in class errors and no decrease in accepted rows.
+The resulting shadow candidate retains the existing installation rules.
+
+The [14-file bridge publication](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/f7969f7b26c5d927761b0ef53bb3f32da122d9fc)
+has 852 unique test passes, including all 23 new bridge tests, and 2 unmodified
+runner skips. Three attempted Clippy-fix diagnostics remain in its evidence.
+FIX and FMT followed the test gate in the prescribed order. All 60 final delta
+hunks concern formatting, module/export order or equivalent closure layout;
+there was no post-format test replay.
+
+The [frozen CLIP capture](../../data_audit/qualification/ndu_clip_captured_features_282018_r319/README.md)
+preserves one actual image batch of eight and one text batch of two, with four
+distinct image groups and eight image/text pairs in each split. That capture
+made zero encoder updates or native head entries. The later captured-feature
+CLI successor completed its separate PREPARE, CALLER, TEST, FIX, FMT and final
+source capture. Its normal TEST has 875 unique passes, zero failed attempts
+and two original skips; the earlier 13-file journal timeout remains recorded.
+All 385 journal recovery boundaries are covered by eight real partitions,
+with the original timeout/retry policy and no TEST replay after FIX/FMT.
+
+The [original native CLIP-feature experiment](../../data_audit/qualification/ndu_clip_native_head_282018_r327/README.md)
+then completed one real non-test native invocation under the original account.
+All seven native output files, both child streams, request, terminal receipts
+and fixed-version output transport are archived. The actual-run envelope is
+Git blob d6d6da7032a2863d3cb1456aefcc095860309f1c. The candidate reloads
+10,249 f32 words; 4,032 of the 4,100 TaskOutput words change and all 6,149
+frozen words remain bitwise equal. A saved-byte audit reconstructs every
+proposal word from the retained 10,249 gradient intervals, midpoint rule and
+fixed step 1/32. The actual squared L2 change is approximately 1.462450301729235e-7,
+inside the original outward interval; no clipping was applied.
+Of the changed coordinates, 1,982 are tiny nonzero rounding residuals in
+ideally cancelling text/image/bias terms, rather than independent useful
+learned features. Four positive-match validation pairs have worse Brier loss
+and four negative pairs improve. The unchanged class-error count and paired
+image groups remain essential to interpreting the small aggregate gain.
+
+The heldout NDU Q32 intervals are [-570346605,-570346604] for the baseline
+and [-570340925,-570340923] for the candidate. Their conservative difference
+is 5679/2^32. Class errors remain 4/8 and accepted rows remain eight.
+The original decision is EligibleShadowCandidate, with SHADOW_ONLY and
+DENY_ALL; no candidate was adopted. Each split contains four image groups,
+not eight independent image samples. The fixed validation split has now
+served this candidate decision and is not an independent final test.
+
+The original account spent 174,683,467 structural units, below its predeclared
+195,842,955 whole-run bound and 200,000,000 maximum. There are 24 loss-evaluation
+predictions plus eight original prediction/tape replays inside the pullbacks;
+encoder invocations in this native run are zero. Work units and recorded
+wall-clock provenance do not establish measured end-to-end performance.
+Whole-encoder integration into this native NDU path still requires a same-forward
+parameter/tape/JVP/VJP interface. A separate existing HCSN body already supports
+first-order BP, as described below. Multiaction control and independent future
+efficacy remain separate empirical gates.
+
+The [real-capture estimand analysis](../../experiments/multimodal_output_portfolio/REAL_CAPTURE_ESTIMAND.md)
+fixes the interpretation of the first captured-feature pilot. With one action,
+a parameter-independent law and one fixed clock, J=Phi_E(mean g) is strictly
+increasing in the mean assessment. Its exact argmax set is unchanged and its
+real gradient differs by a common positive scalar. A matched-step mean-loss
+baseline is therefore required before attributing gains to portfolio control.
+The analysis also gives an exact two-context controlled-clock contrast and
+specifies separate future data, feasible resource limits and contextual
+comparison policies. Actual Q32/f32 words and the original conditioning order
+remain part of each implementation's qualification.
+
+
+#### Random prepayment and public-event continuation
+
+The [finite public-history derivation](../../experiments/multimodal_output_portfolio/public_history_prepay_v1/PROOF_ZH.md)
+keeps random prepayment, subsequent service, public marks and actual fees in
+one complete trace. At a known waiting segment with no intervening disclosure
+or choice, the recursion first averages continuation values under the current
+complete public history and then applies that segment's Riccati flow.
+A zero-tick observation uses the identity flow while retaining event order,
+fees and work. The original numerical transport already permits duration zero;
+the old Cohort observation/profile restrictions remain unchanged.
+
+A two-world declared mathematical example has prepayment durations 1 and 3,
+fees 0 and 1, gross terminal values -1 and -2, and one further service tick.
+With a declared factor 2 per tick, late disclosure has value -68/21 and a real
+initial disclosure has value -152/49. Their difference is 20/147 even though
+the terminal duration/fee/gross joint distribution is the same. Replacing
+random duration by its mean gives -32/9, a different model. This factor is a
+mathematical example, not canonical P=(0,0) at one tick.
+
+Each conditional group references the same original complete trace indices;
+it does not create fresh independent samples at every age. Known actual fees
+enter the original cumulative cost once, and the post-paid Done fee is zero.
+Missing or Unknown outcomes cannot be removed as if they were free successes.
+The [interface design](../../experiments/multimodal_output_portfolio/public_history_prepay_v1/INTERFACE_DESIGN.md)
+separates committed conditional valuation from a full selected-action menu.
+The latter also needs the original Plan prefix, complete controlled kernels,
+the original pending owner and actual public delivery. These are explicit
+implementation requirements; the published proof/design package executes no
+new reference or production Rust entry.
+
+A separate [executed exact reference](../../experiments/multimodal_output_portfolio/public_history_prepay_reference/README.md)
+now checks the frozen example and invalid-input boundaries. Its single entry
+completed 29 checks using 2,270 exact-fraction operations, 108 tree nodes and
+124 original-row membership references. All seven declared invalid inputs
+were rejected. The original result is Git blob
+a1f037ffbeeeb7c8d81171590c8883f3e38df28a; its complete source, failure-aware
+wrapper, peer review and original intent are retained. The reference runs no
+encoder, native solver, physical payment or output provider. The earlier
+source-only proof/design package retains its original execution status.
+
+#### Reuse of the existing HCSN body
+
+Main commit dcf21de7635ae7f295f87748bee040bc49f62bd5 contains a complete
+Python HCSN training path in
+[models.py](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/dcf21de7635ae7f295f87748bee040bc49f62bd5/tools/hcsn/event_encoder_task_20261228/models.py)
+and [fit.py](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/dcf21de7635ae7f295f87748bee040bc49f62bd5/tools/hcsn/event_encoder_task_20261228/fit.py).
+The unfrozen HCSN arm differentiates its task loss through both body and head.
+The reused [linear-work scan](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/dcf21de7635ae7f295f87748bee040bc49f62bd5/tools/hcsn/linear_work_scan_20261228/scan.py)
+implements an explicit first-order reverse adjoint, marked once_differentiable.
+It is a BP implementation with input-conditioned coefficients; it does not
+support a claim that ordinary BP or all layer-state feedback has been removed.
+
+The existing [EventStemDriver](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/dcf21de7635ae7f295f87748bee040bc49f62bd5/tools/hcsn/editing_continuation_20261228/native_bridge/rust/lib.rs)
+consumes pinned, already-produced float frames and calls the original native
+projection/cache/SharedEncoder interfaces. It does not execute the HCSN body
+or preserve that producer's reverse graph. Its accompanying echo/negate Cell
+heads are numeric interface fixtures, rather than a learned output policy.
+
+The integration task can therefore reuse the existing body and scan. It must
+retain the actual forward graph, parameter/source/profile/random-state binding,
+and the contribution from every shared use before applying the global NDU
+cotangent. A parameter-independent conditional law, fee and clock must be
+explicitly declared, or their direct derivative terms must be included.
+A floating research backward is a separate profile from the native interval
+owner, original EpisodeCounter and Q24/Q32 deployment arithmetic. Converting
+saved frame identities into a same-forward body tape is not a valid shortcut.
+
+### Encoder-state error and deployment regret
+
+The [encoder control error analysis](../../experiments/multimodal_output_portfolio/ENCODER_CONTROL_ERROR.md)
+quantifies representation error for the finite public-information Riccati model.
+The compared models share the fixed task objective, feasible action menus and
+observation/decision chronology; both terminal utility functions lie in [-4,0]
+and both log clocks are nonnegative. Each flow row holds its clock fixed at
+entry and preserves the timing of public disclosures and control opportunities.
+
+For a common upper clock factor Ebar, the one-step bound is
+abs(Delta Phi) <= Ebar * abs(Delta continuation mean) + abs(Delta log clock).
+With total variation equal to half the row L1 distance, the backward bound is
+epsilon_T=min(4,delta_g), and
+epsilon_t=min(4,Ebar_t*(epsilon_next+4*delta_P,t)+delta_kappa,t).
+The lifted approximate optimal policy has true regret at most
+min(4,2*epsilon_0+eta), where eta is its proved value gap in the approximate
+model's stated feasible policy space. Optimization within a shared-parameter
+actor class alone does not establish a Bellman-optimality gap.
+
+Encoder abstraction uses actual pushforward conditional laws for every admitted
+state/action pair and an equal abstract action menu. Deployment needs an online
+information-state update or retained public history for re-encoding. Preserved
+feature words and encoder hashes establish input identity; the current capture
+does not estimate these uniform model-error bounds. Future controlled-output
+evidence must cover the joint next-state law, registered resource/clock mapping
+and fixed external terminal score under matched comparison policies.
+
+### Fresh-data continuation calibration
+
+The [fresh critic calibration analysis](../../experiments/multimodal_output_portfolio/FRESH_CRITIC_CALIBRATION.md)
+converts a frozen continuation critic and fresh conditional successor samples
+into simultaneous action-value intervals. The state model, complete action
+menus, objective, clocks, row counts and error allocation are fixed before
+those outcomes are read. Conditional independence is required within each row;
+cross-row independence is unnecessary. The nonlinear transform is applied to
+the enclosed continuation mean.
+
+Observable optimal and policy residuals propagate backward to true value
+bounds. A policy may be selected from the simultaneously covered action table
+while the critic and problem remain frozen. Training residual alone, incomplete
+action coverage or repeated prompts for one image do not supply this result.
+Comparisons use the same external objective and chronology. Terminal errors
+need valid bounds; probabilistic terminal, clock and representation bounds
+contribute to the total failure probability. Adaptive research rounds require
+fresh samples and a summable predeclared error allocation. The current captured
+CLIP integration split is not such a calibration or an independent final test.
+
+### Signed continuation enclosures
+
+The [signed calibration analysis](../../experiments/multimodal_output_portfolio/SIGNED_CALIBRATION_ENCLOSURES.md)
+propagates lower and upper continuation errors on the same simultaneous
+fresh-data event. Positivity of transition rows and monotonicity of the exact
+Riccati map give value intervals by backward induction. With identical inputs,
+these intervals refine the symmetric residual-radius construction. They give
+a direct optimal-value versus policy-value regret bound and a sufficient
+candidate-improvement condition by separated endpoints.
+
+Known terminal values initialize the signed error exactly. Unknown terminal
+values require a separately justified enclosure and any associated probability
+allocation. Empty intersections with the declared range are rejected.
+The fixed rational reference covers 648 finite models and 10,368 policies;
+944,257 exact checks passed. Its intervals contain known oracle means, so this
+is an algebraic verification rather than a sampled calibration experiment.
+Floating implementations need outward rounding. Changed clocks, disclosure
+chronology, model error and encoder abstraction still require their own bounds.
+
+### Nonexpansive odds coordinates
+
+The [odds-coordinate analysis](../../experiments/multimodal_output_portfolio/ODDS_COORDINATE_ENCLOSURES.md)
+shows that the finite Riccati flow is translation in log odds. Probability
+mixtures and the complete-action Bellman maximum are nonexpansive in the
+corresponding sup distance when the transition rows, menus and clocks agree.
+Calibrated residuals therefore accumulate additively in that distance,
+without the primal maximum-clock Lipschitz factor.
+
+The resulting value endpoints can be intersected with the signed enclosures
+on the same simultaneous event. The exact reference checks 648 models,
+10,368 policies and both interior and closed-endpoint relations; all
+1,577,333 checks passed. It uses known finite laws and oracle-containing
+intervals, with no transition sampling or neural model execution.
+Endpoint mismatch or exceeded precision limits requires the primal fallback.
+The error transforms have their own numeric domain and cannot bypass the
+physical kernel's factor checks. Model/encoder error and the conditioning
+of a parameterized optimizer remain separate questions.
+
+### Relative transition error under an encoder
+
+The [encoder-transfer analysis](../../experiments/multimodal_output_portfolio/RELATIVE_ENCODER_TRANSFER.md)
+compares the true pushforward of each full public state with its frozen
+encoded transition row. Equal legal menus, aligned disclosure intervals,
+equivalent support and bounded probability ratios yield an additive
+log-odds error recursion, including relative clock error.
+This removes maximum-clock amplification under those stronger assumptions.
+The recursion is conditional mean followed by the registered flow; fees
+are represented once in resource state and terminal net value.
+
+The relation covers the full-state optimum and each deployed lift of an
+encoded policy. It yields direct deployment-regret endpoints and a
+B-squared-A bound that keeps surrogate optimization error explicit.
+Small total variation alone does not give a uniform odds bound near utility
+endpoints; a fixed-TV counterexample is included. Zero probability lower
+bounds leave the relative method unavailable without changing the objective.
+
+The exact reference covers 432 four-to-two-state models, 6,912 policy lifts
+and 1,184,144 checks. It uses known finite laws. A learned encoder still
+requires actual state updates, lawful support/interval evidence and a
+separate empirical evaluation after any weight change.
+
+### Interval cotangents and encoder parameter directions
+
+The [parameter-direction analysis](../../experiments/multimodal_output_portfolio/INTERVAL_COTANGENT_PARAMETER_DIRECTION.md)
+retains the whole output-cotangent enclosure while comparing parameter
+directions through the same encoder Jacobian. A midpoint or nearest-zero
+embedding seed can produce parameter descent. The minimum-norm point of
+the complete parameter-gradient set gives the optimal unit-ball worst-case
+first-order margin; bounded VJP/JVP proposals still require checking their
+actual directional margin.
+
+The complete scalar objective must include every parameter-dependent
+path. Direct cost, timing or transition-law contributions require their
+own justified gradients and cannot be dropped from the pullback.
+Finite-step bounds require smoothness on the actual represented parameter
+segment after rounding or projection. A hand counterexample shows why
+a constant valid only on the planned segment is insufficient.
+
+The fixed exact grid covers 2,916 models and 118,009 checks, with globally
+L=1 quadratic objectives. It preserves adverse and zero updates.
+The current per-pair feature bridge still needs a same-forward body tape,
+correct aggregation and justified numerical JVP enclosures before this
+theory can authorize an actual encoder parameter update.
+
 ### Circuit-level controls and continuation semantics
 
 In the augmented control model, include activation/routing, resource allocation,

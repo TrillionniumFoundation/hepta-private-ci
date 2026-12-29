@@ -1,0 +1,139 @@
+{
+  "schema": "hepta.public-history-prepay-exact-reference.v2",
+  "complete": true,
+  "first_error": null,
+  "current_case": "complete",
+  "scope": "Declared finite rational-clock examples only; no physical-law inference, native Q32 claim, model run, source admission or deployment.",
+  "cases": [
+    {
+      "name": "random-prepay",
+      "late": "-68/21",
+      "early": "-152/49",
+      "gap": "20/147",
+      "wrong_mean": "-32/9",
+      "late_nodes": 8,
+      "early_nodes": 10,
+      "late_membership_references": 9,
+      "early_membership_references": 11,
+      "original_samples": 2
+    },
+    {
+      "name": "declared-rational-clock-profiles",
+      "profiles": [
+        {
+          "clock": "1",
+          "late": "-2",
+          "early": "-2",
+          "gap": "0"
+        },
+        {
+          "clock": "17/16",
+          "late": "-8691964/4045503",
+          "early": "-101770772/47730949",
+          "gap": "451675279360/27585099624621"
+        },
+        {
+          "clock": "3/2",
+          "late": "-498/175",
+          "early": "-708/259",
+          "gap": "726/6475"
+        },
+        {
+          "clock": "2",
+          "late": "-68/21",
+          "early": "-152/49",
+          "gap": "20/147"
+        }
+      ],
+      "canonical_p0_clock_claim": false
+    },
+    {
+      "name": "hidden-source-membership",
+      "value": "-8/3",
+      "illegal_private_flow": "-88/35",
+      "public_best_action": "-2",
+      "illegal_private_selector": "-1",
+      "memberships": [
+        {
+          "prefix": [],
+          "original_indices": [
+            0,
+            1
+          ]
+        },
+        {
+          "prefix": [
+            "[1,0,\"ack\",\"same.public.ack\",0]"
+          ],
+          "original_indices": [
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "name": "zero-tick",
+      "value": "-3",
+      "wrong_added_tick": "-24/7",
+      "wrong_double_fee": "-4",
+      "nodes": 4,
+      "original_samples": 1
+    }
+  ],
+  "rejections": [
+    {
+      "name": "unknown-row-retained",
+      "expected": "INCOMPLETE_ROW",
+      "actual": "INCOMPLETE_ROW"
+    },
+    {
+      "name": "duplicate-source-id",
+      "expected": "SAMPLE_ID",
+      "actual": "SAMPLE_ID"
+    },
+    {
+      "name": "duplicate-evidence",
+      "expected": "EVIDENCE",
+      "actual": "EVIDENCE"
+    },
+    {
+      "name": "unannounced-private-duration",
+      "expected": "NEXT_PUBLIC_INSTANT_MISMATCH",
+      "actual": "NEXT_PUBLIC_INSTANT_MISMATCH"
+    },
+    {
+      "name": "zero-tick-ordinal-backtrack",
+      "expected": "EVENT_ORDER",
+      "actual": "EVENT_ORDER"
+    },
+    {
+      "name": "double-prepay",
+      "expected": "REPEATED_PREPAYMENT",
+      "actual": "REPEATED_PREPAYMENT"
+    },
+    {
+      "name": "empty-source",
+      "expected": "ROW_DOMAIN",
+      "actual": "ROW_DOMAIN"
+    }
+  ],
+  "counters": {
+    "checks": 29,
+    "fraction_operations": 2270,
+    "nodes": 108,
+    "membership_references": 124
+  },
+  "caps": {
+    "checks": 256,
+    "fraction_operations": 30000,
+    "fraction_bits": 1024,
+    "nodes": 4096,
+    "rows": 64,
+    "events_per_row": 32
+  },
+  "reference_entry_calls": 1,
+  "model_calls": 0,
+  "native_calls": 0,
+  "H_calls": 0
+}

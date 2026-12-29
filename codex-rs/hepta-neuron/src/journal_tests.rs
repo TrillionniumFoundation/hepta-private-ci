@@ -206,8 +206,9 @@ fn independent_writer_is_fenced_and_lock_releases_on_drop() {
     assert_eq!(checked(second.current()), None);
 }
 
-#[test]
-fn every_partial_frame_boundary_recovers_only_the_predecessor() {
+fn check_partial_frame_boundaries(partition: usize) {
+    const PARTITIONS: usize = 8;
+    assert!(partition < PARTITIONS);
     let fixture = Fixture::new();
     let (first, second) = {
         let mut journal = fixture.open();
@@ -217,7 +218,11 @@ fn every_partial_frame_boundary_recovers_only_the_predecessor() {
     };
     let full = checked(fs::read(fixture.path()));
     let frame = (full.len() - HEADER) / 2;
-    for tail in 0..=frame {
+    assert_eq!(frame, 384);
+    // Eight real fixtures cover all 385 byte boundaries exactly once.
+    let first_tail = partition * (frame + 1) / PARTITIONS;
+    let past_last_tail = (partition + 1) * (frame + 1) / PARTITIONS;
+    for tail in first_tail..past_last_tail {
         checked(fs::write(fixture.path(), &full[..HEADER + frame + tail]));
         let recovered = fixture.open();
         let expected = if tail == frame {
@@ -235,6 +240,46 @@ fn every_partial_frame_boundary_recovers_only_the_predecessor() {
             (HEADER + count * frame) as u64
         );
     }
+}
+
+#[test]
+fn every_partial_frame_boundary_partition_0_recovers_only_the_predecessor() {
+    check_partial_frame_boundaries(0);
+}
+
+#[test]
+fn every_partial_frame_boundary_partition_1_recovers_only_the_predecessor() {
+    check_partial_frame_boundaries(1);
+}
+
+#[test]
+fn every_partial_frame_boundary_partition_2_recovers_only_the_predecessor() {
+    check_partial_frame_boundaries(2);
+}
+
+#[test]
+fn every_partial_frame_boundary_partition_3_recovers_only_the_predecessor() {
+    check_partial_frame_boundaries(3);
+}
+
+#[test]
+fn every_partial_frame_boundary_partition_4_recovers_only_the_predecessor() {
+    check_partial_frame_boundaries(4);
+}
+
+#[test]
+fn every_partial_frame_boundary_partition_5_recovers_only_the_predecessor() {
+    check_partial_frame_boundaries(5);
+}
+
+#[test]
+fn every_partial_frame_boundary_partition_6_recovers_only_the_predecessor() {
+    check_partial_frame_boundaries(6);
+}
+
+#[test]
+fn every_partial_frame_boundary_partition_7_recovers_only_the_predecessor() {
+    check_partial_frame_boundaries(7);
 }
 
 #[test]

@@ -11,6 +11,32 @@ use codex_hepta_types::Digest32;
 use serde::Deserialize;
 use serde::Serialize;
 
+#[path = "task_head_pullback.rs"]
+mod pullback;
+pub use pullback::TASK_HEAD_PULLBACK_MAX_PAYLOAD_V1;
+pub use pullback::TASK_HEAD_PULLBACK_MAX_SEED_V1;
+pub use pullback::TASK_HEAD_PULLBACK_METADATA_UNITS_V1;
+pub use pullback::TASK_HEAD_UPDATE_MAX_ROWS_V1;
+pub use pullback::TaskHeadCandidateArtifactV1;
+pub use pullback::TaskHeadLossErrorV1;
+pub use pullback::TaskHeadLossProgressV1;
+pub use pullback::TaskHeadPullbackActivationV1;
+pub use pullback::TaskHeadPullbackAnchorKindV1;
+pub use pullback::TaskHeadPullbackAnchorV1;
+pub use pullback::TaskHeadPullbackBindingV1;
+pub use pullback::TaskHeadPullbackBranchV1;
+pub use pullback::TaskHeadPullbackErrorV1;
+pub use pullback::TaskHeadPullbackIntervalV1;
+pub use pullback::TaskHeadPullbackProgressV1;
+pub use pullback::TaskHeadPullbackSeedV1;
+pub use pullback::TaskHeadPullbackShapeV1;
+pub use pullback::TaskHeadPullbackTapeV1;
+pub use pullback::TaskHeadStepV1;
+pub use pullback::TaskHeadTrainableV1;
+pub use pullback::TaskHeadUpdateErrorV1;
+pub use pullback::TaskHeadUpdateProgressV1;
+pub use pullback::task_head_pullback_feature_digest_v1;
+
 const MAX_MANIFEST_BYTES: usize = 64 * 1024;
 const MAX_PARAMETERS: usize = 262_144;
 const KNOWN_MODALITIES: u8 = 0b1_1111; // text, image, audio, video, ui_event
@@ -29,7 +55,7 @@ pub struct TaskFeatureIdentityV1 {
     pub revocation_epoch: u64,
 }
 
-#[derive(Deserialize)]
+#[derive(Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
 struct TaskHeadManifestV1 {
     schema: String,

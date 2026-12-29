@@ -483,11 +483,12 @@ impl SparseJournal {
                 .file
                 .sync_all()
                 .map_err(|_| JournalError::Indeterminate)?;
+        } else {
+            journal
+                .file
+                .sync_data()
+                .map_err(|_| JournalError::Indeterminate)?;
         }
-        journal
-            .file
-            .sync_data()
-            .map_err(|_| JournalError::Indeterminate)?;
         Ok(journal)
     }
 
