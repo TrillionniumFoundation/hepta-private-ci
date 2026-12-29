@@ -28,7 +28,11 @@ fn execution() -> Execution {
         fees: sum(b"no-payments"),
         root_authority: sum(b"local-readout-only"),
         node_software: sum(include_bytes!("sealed.rs")),
-        protocol_configuration: sum(include_bytes!("adoption.rs")),
+        protocol_configuration: sum(&[
+            include_bytes!("adoption.rs").as_slice(),
+            include_bytes!("adoption/traces.rs").as_slice(),
+        ]
+        .concat()),
     }
 }
 fn limits_ram() -> da::CellResidencyConfigV1 {
@@ -431,3 +435,5 @@ pub(super) fn step(n: usize) {
         })
     );
 }
+
+pub(super) mod traces;

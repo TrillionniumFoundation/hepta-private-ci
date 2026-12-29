@@ -557,6 +557,7 @@ mod adoption;
 fn main() -> Result<()> {
     let args: Vec<_> = std::env::args().skip(1).collect();
     match args.as_slice() {
+        [op, manifest, output] if op == "enumerate" => adoption::traces::run(manifest, output),
         [op, step] if op == "decision" => adoption::step(step.parse().map_err(|_| "step 0 to 4")?),
         [op, folder] if op == "catalog" => adoption::catalog(folder),
         [operation, source] if operation == "publish" => publish(source),
