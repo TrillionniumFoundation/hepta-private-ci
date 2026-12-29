@@ -1,0 +1,1335 @@
+{
+  "bridge_returned_to_caller": false,
+  "committed_frontier": {
+    "epoch": 0,
+    "process_id": "video",
+    "revision": 4,
+    "run_id": "crash-resume",
+    "state_digest": "265b49b50de98d263543848c0aa613a9bc6ec90ee6b9c7020904c190ff83471e"
+  },
+  "complete_transaction_returned": true,
+  "exit_code": 62,
+  "global_cpu_rng_unchanged": true,
+  "measured_model_forwards": {
+    "image": {
+      "dense_macs": 254464,
+      "events": 28,
+      "neural_calls": 1
+    },
+    "speech": {
+      "dense_macs": 655360,
+      "events": 64,
+      "neural_calls": 1
+    },
+    "text": {
+      "dense_macs": 1114112,
+      "events": 68,
+      "neural_calls": 5
+    },
+    "video": {
+      "dense_macs": 1370112,
+      "events": 320,
+      "neural_calls": 4
+    }
+  },
+  "measured_totals": {
+    "dense_macs": 3394048,
+    "events": 480,
+    "neural_calls": 11
+  },
+  "no_manual_tensor_snapshot_written": true,
+  "operation_id": "video:003",
+  "owner": {
+    "events": [
+      {
+        "kind": "create_durable_run",
+        "payload": {
+          "limits": {
+            "dense_macs": 4726272,
+            "events": 619,
+            "neural_calls": 28,
+            "output_bytes": 68688
+          },
+          "maximum_retained_bytes": 67108864
+        },
+        "process_id": null,
+        "run_id": "crash-resume",
+        "sequence": 98
+      },
+      {
+        "kind": "register_state",
+        "payload": {
+          "frontier": {
+            "epoch": 0,
+            "process_id": "text",
+            "revision": 0,
+            "run_id": "crash-resume",
+            "state_digest": "d0bd1e17e698564111abeb3b12e3c9a2afe53569dd1b4fde9c3537cfbd538df6"
+          },
+          "payload_bytes": 6889,
+          "payload_digest": "20879145957ba453a3473f931a3cc1dd98f76850e206788cd43491f866e9a645"
+        },
+        "process_id": "text",
+        "run_id": "crash-resume",
+        "sequence": 99
+      },
+      {
+        "kind": "register_state",
+        "payload": {
+          "frontier": {
+            "epoch": 0,
+            "process_id": "image",
+            "revision": 0,
+            "run_id": "crash-resume",
+            "state_digest": "cc74a100087d45f4eb8547d4068f7baa493aed91d81757487787a61263896dfc"
+          },
+          "payload_bytes": 1517,
+          "payload_digest": "a34f71a04f88106eba085fb1413e6ec5573e7d0ac6821e6f7ede34f6e5affd36"
+        },
+        "process_id": "image",
+        "run_id": "crash-resume",
+        "sequence": 100
+      },
+      {
+        "kind": "register_state",
+        "payload": {
+          "frontier": {
+            "epoch": 0,
+            "process_id": "speech",
+            "revision": 0,
+            "run_id": "crash-resume",
+            "state_digest": "74fabb049d62d91460a0e25d2ad9819423c95afa3fbd22259e391f5aba54a0f7"
+          },
+          "payload_bytes": 1517,
+          "payload_digest": "a1181640d7bad4c6a6d9c5c64da4d6780f218d744e2f3f0ee6875f460cf8b90f"
+        },
+        "process_id": "speech",
+        "run_id": "crash-resume",
+        "sequence": 101
+      },
+      {
+        "kind": "register_state",
+        "payload": {
+          "frontier": {
+            "epoch": 0,
+            "process_id": "video",
+            "revision": 0,
+            "run_id": "crash-resume",
+            "state_digest": "15ce27d6b4f6b817afa647bafec5b2125de4d6bc22c8df3f5dea7b06fdd68cc6"
+          },
+          "payload_bytes": 1517,
+          "payload_digest": "4eebe297496aebf16cee41a70b043facfd1d55e58e71cb46e9a4a4b0e0907f1e"
+        },
+        "process_id": "video",
+        "run_id": "crash-resume",
+        "sequence": 102
+      },
+      {
+        "kind": "admit",
+        "payload": {
+          "action": "initialize",
+          "cost": {
+            "dense_macs": 254464,
+            "events": 28,
+            "neural_calls": 1,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "image",
+            "revision": 1,
+            "run_id": "crash-resume",
+            "state_digest": "cc74a100087d45f4eb8547d4068f7baa493aed91d81757487787a61263896dfc"
+          },
+          "operation_id": "image:000"
+        },
+        "process_id": "image",
+        "run_id": "crash-resume",
+        "sequence": 103
+      },
+      {
+        "kind": "complete_state",
+        "payload": {
+          "emission_bytes": 0,
+          "emission_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "frontier": {
+            "epoch": 0,
+            "process_id": "image",
+            "revision": 1,
+            "run_id": "crash-resume",
+            "state_digest": "cefc4f71c1d49167b7a0098b7dec44c4368c75fd1e002e18cd568e87a1932da6"
+          },
+          "operation_id": "image:000",
+          "outcome": "succeeded",
+          "payload_bytes": 2909,
+          "payload_digest": "3bfe953a69d296c07379a3bb3c553f22907e029da59158c7e969efbf8f659c7f"
+        },
+        "process_id": "image",
+        "run_id": "crash-resume",
+        "sequence": 104
+      },
+      {
+        "kind": "admit",
+        "payload": {
+          "action": "initialize",
+          "cost": {
+            "dense_macs": 655360,
+            "events": 64,
+            "neural_calls": 1,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "speech",
+            "revision": 1,
+            "run_id": "crash-resume",
+            "state_digest": "74fabb049d62d91460a0e25d2ad9819423c95afa3fbd22259e391f5aba54a0f7"
+          },
+          "operation_id": "speech:000"
+        },
+        "process_id": "speech",
+        "run_id": "crash-resume",
+        "sequence": 105
+      },
+      {
+        "kind": "complete_state",
+        "payload": {
+          "emission_bytes": 0,
+          "emission_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "frontier": {
+            "epoch": 0,
+            "process_id": "speech",
+            "revision": 1,
+            "run_id": "crash-resume",
+            "state_digest": "784bebfde1b29e2c5b3a67e55f38041a13ce06d2905feb92bbcaadfc5c137718"
+          },
+          "operation_id": "speech:000",
+          "outcome": "succeeded",
+          "payload_bytes": 2909,
+          "payload_digest": "0d0459e1606d191e4f2f212d6887bb70c9355f910e42c139ee0c7c0b813a9681"
+        },
+        "process_id": "speech",
+        "run_id": "crash-resume",
+        "sequence": 106
+      },
+      {
+        "kind": "admit",
+        "payload": {
+          "action": "initialize",
+          "cost": {
+            "dense_macs": 1048576,
+            "events": 64,
+            "neural_calls": 1,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "text",
+            "revision": 1,
+            "run_id": "crash-resume",
+            "state_digest": "d0bd1e17e698564111abeb3b12e3c9a2afe53569dd1b4fde9c3537cfbd538df6"
+          },
+          "operation_id": "text:000"
+        },
+        "process_id": "text",
+        "run_id": "crash-resume",
+        "sequence": 107
+      },
+      {
+        "kind": "complete_state",
+        "payload": {
+          "emission_bytes": 0,
+          "emission_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "frontier": {
+            "epoch": 0,
+            "process_id": "text",
+            "revision": 1,
+            "run_id": "crash-resume",
+            "state_digest": "fc5efefb78ca891691c03b6046e7007e39b35293a28992609b276f50ed55237b"
+          },
+          "operation_id": "text:000",
+          "outcome": "succeeded",
+          "payload_bytes": 9365,
+          "payload_digest": "2ea0b66dec789b2bb2c10078a0b6a4cd598c5240b2da6f756d2b29398f4e17bd"
+        },
+        "process_id": "text",
+        "run_id": "crash-resume",
+        "sequence": 108
+      },
+      {
+        "kind": "admit",
+        "payload": {
+          "action": "initialize",
+          "cost": {
+            "dense_macs": 729088,
+            "events": 256,
+            "neural_calls": 1,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "video",
+            "revision": 1,
+            "run_id": "crash-resume",
+            "state_digest": "15ce27d6b4f6b817afa647bafec5b2125de4d6bc22c8df3f5dea7b06fdd68cc6"
+          },
+          "operation_id": "video:000"
+        },
+        "process_id": "video",
+        "run_id": "crash-resume",
+        "sequence": 109
+      },
+      {
+        "kind": "complete_state",
+        "payload": {
+          "emission_bytes": 0,
+          "emission_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "frontier": {
+            "epoch": 0,
+            "process_id": "video",
+            "revision": 1,
+            "run_id": "crash-resume",
+            "state_digest": "9fa2aea08fa76ec4faf4fa633a45c56342e4551038c116837e6b0cf5c42672c4"
+          },
+          "operation_id": "video:000",
+          "outcome": "succeeded",
+          "payload_bytes": 31257,
+          "payload_digest": "9a8e04afc1de51e220963f6479ef465119389c0f5273d10cf431cdb9fd78f218"
+        },
+        "process_id": "video",
+        "run_id": "crash-resume",
+        "sequence": 110
+      },
+      {
+        "kind": "admit",
+        "payload": {
+          "action": "readout",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 1
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "text",
+            "revision": 2,
+            "run_id": "crash-resume",
+            "state_digest": "fc5efefb78ca891691c03b6046e7007e39b35293a28992609b276f50ed55237b"
+          },
+          "operation_id": "text:001"
+        },
+        "process_id": "text",
+        "run_id": "crash-resume",
+        "sequence": 111
+      },
+      {
+        "kind": "complete_state",
+        "payload": {
+          "emission_bytes": 1577,
+          "emission_digest": "412da90f7753c228bc0b483d242f336304f4c8fbcd14882ec77f1baf7e682b21",
+          "frontier": {
+            "epoch": 0,
+            "process_id": "text",
+            "revision": 2,
+            "run_id": "crash-resume",
+            "state_digest": "f3ede07a2258e578c3369660ca8c86a2873f14bedd99209cf38b132624d69986"
+          },
+          "operation_id": "text:001",
+          "outcome": "succeeded",
+          "payload_bytes": 8469,
+          "payload_digest": "3d357ece13c518dfb45ce93828716725515c294eb4738ed49607bc493592bf3d"
+        },
+        "process_id": "text",
+        "run_id": "crash-resume",
+        "sequence": 112
+      },
+      {
+        "kind": "admit",
+        "payload": {
+          "action": "advance",
+          "cost": {
+            "dense_macs": 16384,
+            "events": 1,
+            "neural_calls": 1,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "text",
+            "revision": 3,
+            "run_id": "crash-resume",
+            "state_digest": "f3ede07a2258e578c3369660ca8c86a2873f14bedd99209cf38b132624d69986"
+          },
+          "operation_id": "text:002"
+        },
+        "process_id": "text",
+        "run_id": "crash-resume",
+        "sequence": 113
+      },
+      {
+        "kind": "complete_state",
+        "payload": {
+          "emission_bytes": 0,
+          "emission_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "frontier": {
+            "epoch": 0,
+            "process_id": "text",
+            "revision": 3,
+            "run_id": "crash-resume",
+            "state_digest": "3f659469582de62b8ded9239d78d9dbef28b248cee2f0b00a14751465bfd7d91"
+          },
+          "operation_id": "text:002",
+          "outcome": "succeeded",
+          "payload_bytes": 9365,
+          "payload_digest": "44cf8f8b02bc74ddbb2e4b705efa2f0ccce6153c17430237a886d96eb631c794"
+        },
+        "process_id": "text",
+        "run_id": "crash-resume",
+        "sequence": 114
+      },
+      {
+        "kind": "admit",
+        "payload": {
+          "action": "readout",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 1
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "text",
+            "revision": 4,
+            "run_id": "crash-resume",
+            "state_digest": "3f659469582de62b8ded9239d78d9dbef28b248cee2f0b00a14751465bfd7d91"
+          },
+          "operation_id": "text:003"
+        },
+        "process_id": "text",
+        "run_id": "crash-resume",
+        "sequence": 115
+      },
+      {
+        "kind": "complete_state",
+        "payload": {
+          "emission_bytes": 1577,
+          "emission_digest": "bf81375a26104c6c21302f64443af171329b4c02dd3c34382c44e9b524c9c67a",
+          "frontier": {
+            "epoch": 0,
+            "process_id": "text",
+            "revision": 4,
+            "run_id": "crash-resume",
+            "state_digest": "00b543ba2586f01e12301887936de1c085e1cfef0ad0f419162fbf955e0088f7"
+          },
+          "operation_id": "text:003",
+          "outcome": "succeeded",
+          "payload_bytes": 8469,
+          "payload_digest": "5557c8097257d4e840e6b2d60f2b9576221effdefd0e69ad76af8be275479aca"
+        },
+        "process_id": "text",
+        "run_id": "crash-resume",
+        "sequence": 116
+      },
+      {
+        "kind": "admit",
+        "payload": {
+          "action": "advance",
+          "cost": {
+            "dense_macs": 16384,
+            "events": 1,
+            "neural_calls": 1,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "text",
+            "revision": 5,
+            "run_id": "crash-resume",
+            "state_digest": "00b543ba2586f01e12301887936de1c085e1cfef0ad0f419162fbf955e0088f7"
+          },
+          "operation_id": "text:004"
+        },
+        "process_id": "text",
+        "run_id": "crash-resume",
+        "sequence": 117
+      },
+      {
+        "kind": "complete_state",
+        "payload": {
+          "emission_bytes": 0,
+          "emission_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "frontier": {
+            "epoch": 0,
+            "process_id": "text",
+            "revision": 5,
+            "run_id": "crash-resume",
+            "state_digest": "ffa1787ef74927e57be04a9832d88d5388064cd30bce053d8e4ea1faf3823666"
+          },
+          "operation_id": "text:004",
+          "outcome": "succeeded",
+          "payload_bytes": 9365,
+          "payload_digest": "55d5484e2240e241284053639c3e959de20529e133ecbbe8389aa360583f1dd8"
+        },
+        "process_id": "text",
+        "run_id": "crash-resume",
+        "sequence": 118
+      },
+      {
+        "kind": "admit",
+        "payload": {
+          "action": "readout",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 1
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "text",
+            "revision": 6,
+            "run_id": "crash-resume",
+            "state_digest": "ffa1787ef74927e57be04a9832d88d5388064cd30bce053d8e4ea1faf3823666"
+          },
+          "operation_id": "text:005"
+        },
+        "process_id": "text",
+        "run_id": "crash-resume",
+        "sequence": 119
+      },
+      {
+        "kind": "complete_state",
+        "payload": {
+          "emission_bytes": 1577,
+          "emission_digest": "58d7d36b1e7f03cfe272b844b8a0f4626a454d5b72bd3d17411ec55dd0da58fe",
+          "frontier": {
+            "epoch": 0,
+            "process_id": "text",
+            "revision": 6,
+            "run_id": "crash-resume",
+            "state_digest": "a886af03675800d1ec879feb62e8440e9a3ab1d74ec0046b4983df566d879066"
+          },
+          "operation_id": "text:005",
+          "outcome": "succeeded",
+          "payload_bytes": 8469,
+          "payload_digest": "e6fa85c7bbb40d8a19d47d89ce021aaaf7539e3218ca4dc87aabae0b32fb4b5f"
+        },
+        "process_id": "text",
+        "run_id": "crash-resume",
+        "sequence": 120
+      },
+      {
+        "kind": "admit",
+        "payload": {
+          "action": "advance",
+          "cost": {
+            "dense_macs": 16384,
+            "events": 1,
+            "neural_calls": 1,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "text",
+            "revision": 7,
+            "run_id": "crash-resume",
+            "state_digest": "a886af03675800d1ec879feb62e8440e9a3ab1d74ec0046b4983df566d879066"
+          },
+          "operation_id": "text:006"
+        },
+        "process_id": "text",
+        "run_id": "crash-resume",
+        "sequence": 121
+      },
+      {
+        "kind": "complete_state",
+        "payload": {
+          "emission_bytes": 0,
+          "emission_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "frontier": {
+            "epoch": 0,
+            "process_id": "text",
+            "revision": 7,
+            "run_id": "crash-resume",
+            "state_digest": "4212686ef39ca6fe11900ea7b279cf2f028b3a041c9b6c939c0e2c1e0b6e634c"
+          },
+          "operation_id": "text:006",
+          "outcome": "succeeded",
+          "payload_bytes": 9365,
+          "payload_digest": "defdfde56752dca8a93d67510072f0c1a7d9d5ded953e473b5856c1d7648040d"
+        },
+        "process_id": "text",
+        "run_id": "crash-resume",
+        "sequence": 122
+      },
+      {
+        "kind": "admit",
+        "payload": {
+          "action": "readout",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 1
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "text",
+            "revision": 8,
+            "run_id": "crash-resume",
+            "state_digest": "4212686ef39ca6fe11900ea7b279cf2f028b3a041c9b6c939c0e2c1e0b6e634c"
+          },
+          "operation_id": "text:007"
+        },
+        "process_id": "text",
+        "run_id": "crash-resume",
+        "sequence": 123
+      },
+      {
+        "kind": "complete_state",
+        "payload": {
+          "emission_bytes": 1577,
+          "emission_digest": "9c4664b0c3c39f301d2b00ab2b35e9fad269745e0b106ee5c99b9ee4f3b8523b",
+          "frontier": {
+            "epoch": 0,
+            "process_id": "text",
+            "revision": 8,
+            "run_id": "crash-resume",
+            "state_digest": "5af79794e9e5a6aa05e7381685f2ad6cb9fe519f9657607a7e972345475c926b"
+          },
+          "operation_id": "text:007",
+          "outcome": "succeeded",
+          "payload_bytes": 8469,
+          "payload_digest": "ddd7c80d09732fa0bc95146c2e73b4c3c4fd40b5150403794125223c40af2fe6"
+        },
+        "process_id": "text",
+        "run_id": "crash-resume",
+        "sequence": 124
+      },
+      {
+        "kind": "admit",
+        "payload": {
+          "action": "advance",
+          "cost": {
+            "dense_macs": 16384,
+            "events": 1,
+            "neural_calls": 1,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "text",
+            "revision": 9,
+            "run_id": "crash-resume",
+            "state_digest": "5af79794e9e5a6aa05e7381685f2ad6cb9fe519f9657607a7e972345475c926b"
+          },
+          "operation_id": "text:008"
+        },
+        "process_id": "text",
+        "run_id": "crash-resume",
+        "sequence": 125
+      },
+      {
+        "kind": "complete_state",
+        "payload": {
+          "emission_bytes": 0,
+          "emission_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "frontier": {
+            "epoch": 0,
+            "process_id": "text",
+            "revision": 9,
+            "run_id": "crash-resume",
+            "state_digest": "1cdc23fd70ffa133c6b8dc57cc392a23175e9d08634f0f1b8c3645f4f8be6b01"
+          },
+          "operation_id": "text:008",
+          "outcome": "succeeded",
+          "payload_bytes": 9365,
+          "payload_digest": "4514dc3df019e9c330edc3db5f60b906e43c61e4a61b9a80c44feb9d3ca2ee4d"
+        },
+        "process_id": "text",
+        "run_id": "crash-resume",
+        "sequence": 126
+      },
+      {
+        "kind": "admit",
+        "payload": {
+          "action": "readout",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 1
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "text",
+            "revision": 10,
+            "run_id": "crash-resume",
+            "state_digest": "1cdc23fd70ffa133c6b8dc57cc392a23175e9d08634f0f1b8c3645f4f8be6b01"
+          },
+          "operation_id": "text:009"
+        },
+        "process_id": "text",
+        "run_id": "crash-resume",
+        "sequence": 127
+      },
+      {
+        "kind": "complete_state",
+        "payload": {
+          "emission_bytes": 1577,
+          "emission_digest": "37992c38254a9320a47440869f0b8562971b52f72fab3c712935ffdefb0d472a",
+          "frontier": {
+            "epoch": 0,
+            "process_id": "text",
+            "revision": 10,
+            "run_id": "crash-resume",
+            "state_digest": "ad74ebfb31b5f6e6701048920b09f78b14cc2bef9495cc293a6138a3041a8328"
+          },
+          "operation_id": "text:009",
+          "outcome": "succeeded",
+          "payload_bytes": 8469,
+          "payload_digest": "11b00f05297a8c8b8ac3b769cd4abf3e2b836244f17d230c42fde33fb87b5251"
+        },
+        "process_id": "text",
+        "run_id": "crash-resume",
+        "sequence": 128
+      },
+      {
+        "kind": "admit",
+        "payload": {
+          "action": "readout",
+          "cost": {
+            "dense_macs": 229376,
+            "events": 0,
+            "neural_calls": 1,
+            "output_bytes": 12288
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "video",
+            "revision": 2,
+            "run_id": "crash-resume",
+            "state_digest": "9fa2aea08fa76ec4faf4fa633a45c56342e4551038c116837e6b0cf5c42672c4"
+          },
+          "operation_id": "video:001"
+        },
+        "process_id": "video",
+        "run_id": "crash-resume",
+        "sequence": 129
+      },
+      {
+        "kind": "complete_state",
+        "payload": {
+          "emission_bytes": 13865,
+          "emission_digest": "50ba8e01addc6f76f936b436e550820fc4c3c638d5a08ba26ccfb94d30a27e3e",
+          "frontier": {
+            "epoch": 0,
+            "process_id": "video",
+            "revision": 2,
+            "run_id": "crash-resume",
+            "state_digest": "54bebf8ca5eb8afd027e58ed7eb83ad5383c62ff5a275b828ab2fdf5f1991949"
+          },
+          "operation_id": "video:001",
+          "outcome": "succeeded",
+          "payload_bytes": 56273,
+          "payload_digest": "854fc8a38a22f621a0a411c0c9e02c77af17cdb796c10cfd57cd8ff1d7ffcb43"
+        },
+        "process_id": "video",
+        "run_id": "crash-resume",
+        "sequence": 130
+      },
+      {
+        "kind": "admit",
+        "payload": {
+          "action": "advance",
+          "cost": {
+            "dense_macs": 182272,
+            "events": 64,
+            "neural_calls": 1,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "video",
+            "revision": 3,
+            "run_id": "crash-resume",
+            "state_digest": "54bebf8ca5eb8afd027e58ed7eb83ad5383c62ff5a275b828ab2fdf5f1991949"
+          },
+          "operation_id": "video:002"
+        },
+        "process_id": "video",
+        "run_id": "crash-resume",
+        "sequence": 131
+      },
+      {
+        "kind": "complete_state",
+        "payload": {
+          "emission_bytes": 0,
+          "emission_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "frontier": {
+            "epoch": 0,
+            "process_id": "video",
+            "revision": 3,
+            "run_id": "crash-resume",
+            "state_digest": "0bf0235236427c4dfeaf1dab563ba6c6cf83b77d486b2998d8d2c99ecd2b5a2a"
+          },
+          "operation_id": "video:002",
+          "outcome": "succeeded",
+          "payload_bytes": 43797,
+          "payload_digest": "020141a0677dd186a42810ac4f26541d633f9345112a9b54b05d5f061194a986"
+        },
+        "process_id": "video",
+        "run_id": "crash-resume",
+        "sequence": 132
+      },
+      {
+        "kind": "admit",
+        "payload": {
+          "action": "readout",
+          "cost": {
+            "dense_macs": 229376,
+            "events": 0,
+            "neural_calls": 1,
+            "output_bytes": 12288
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "video",
+            "revision": 4,
+            "run_id": "crash-resume",
+            "state_digest": "0bf0235236427c4dfeaf1dab563ba6c6cf83b77d486b2998d8d2c99ecd2b5a2a"
+          },
+          "operation_id": "video:003"
+        },
+        "process_id": "video",
+        "run_id": "crash-resume",
+        "sequence": 133
+      },
+      {
+        "kind": "complete_state",
+        "payload": {
+          "emission_bytes": 13865,
+          "emission_digest": "b25e0dfbb2fa84f28458d8a246d59b4ecb8582372577301c4311e81b2911fda5",
+          "frontier": {
+            "epoch": 0,
+            "process_id": "video",
+            "revision": 4,
+            "run_id": "crash-resume",
+            "state_digest": "265b49b50de98d263543848c0aa613a9bc6ec90ee6b9c7020904c190ff83471e"
+          },
+          "operation_id": "video:003",
+          "outcome": "succeeded",
+          "payload_bytes": 68749,
+          "payload_digest": "b29bed3b00bdc37ced4288a8bbe89885969bbf395d7f2eabccc2e5f03cb5f3ac"
+        },
+        "process_id": "video",
+        "run_id": "crash-resume",
+        "sequence": 134
+      }
+    ],
+    "operations": [
+      {
+        "operation_id": "image:000",
+        "outcome": "succeeded",
+        "process_id": "image",
+        "result_digest": "cefc4f71c1d49167b7a0098b7dec44c4368c75fd1e002e18cd568e87a1932da6",
+        "run_id": "crash-resume",
+        "ticket": {
+          "action": "initialize",
+          "cost": {
+            "dense_macs": 254464,
+            "events": 28,
+            "neural_calls": 1,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "image",
+            "revision": 1,
+            "run_id": "crash-resume",
+            "state_digest": "cc74a100087d45f4eb8547d4068f7baa493aed91d81757487787a61263896dfc"
+          },
+          "operation_id": "image:000"
+        }
+      },
+      {
+        "operation_id": "speech:000",
+        "outcome": "succeeded",
+        "process_id": "speech",
+        "result_digest": "784bebfde1b29e2c5b3a67e55f38041a13ce06d2905feb92bbcaadfc5c137718",
+        "run_id": "crash-resume",
+        "ticket": {
+          "action": "initialize",
+          "cost": {
+            "dense_macs": 655360,
+            "events": 64,
+            "neural_calls": 1,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "speech",
+            "revision": 1,
+            "run_id": "crash-resume",
+            "state_digest": "74fabb049d62d91460a0e25d2ad9819423c95afa3fbd22259e391f5aba54a0f7"
+          },
+          "operation_id": "speech:000"
+        }
+      },
+      {
+        "operation_id": "text:000",
+        "outcome": "succeeded",
+        "process_id": "text",
+        "result_digest": "fc5efefb78ca891691c03b6046e7007e39b35293a28992609b276f50ed55237b",
+        "run_id": "crash-resume",
+        "ticket": {
+          "action": "initialize",
+          "cost": {
+            "dense_macs": 1048576,
+            "events": 64,
+            "neural_calls": 1,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "text",
+            "revision": 1,
+            "run_id": "crash-resume",
+            "state_digest": "d0bd1e17e698564111abeb3b12e3c9a2afe53569dd1b4fde9c3537cfbd538df6"
+          },
+          "operation_id": "text:000"
+        }
+      },
+      {
+        "operation_id": "text:001",
+        "outcome": "succeeded",
+        "process_id": "text",
+        "result_digest": "f3ede07a2258e578c3369660ca8c86a2873f14bedd99209cf38b132624d69986",
+        "run_id": "crash-resume",
+        "ticket": {
+          "action": "readout",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 1
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "text",
+            "revision": 2,
+            "run_id": "crash-resume",
+            "state_digest": "fc5efefb78ca891691c03b6046e7007e39b35293a28992609b276f50ed55237b"
+          },
+          "operation_id": "text:001"
+        }
+      },
+      {
+        "operation_id": "text:002",
+        "outcome": "succeeded",
+        "process_id": "text",
+        "result_digest": "3f659469582de62b8ded9239d78d9dbef28b248cee2f0b00a14751465bfd7d91",
+        "run_id": "crash-resume",
+        "ticket": {
+          "action": "advance",
+          "cost": {
+            "dense_macs": 16384,
+            "events": 1,
+            "neural_calls": 1,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "text",
+            "revision": 3,
+            "run_id": "crash-resume",
+            "state_digest": "f3ede07a2258e578c3369660ca8c86a2873f14bedd99209cf38b132624d69986"
+          },
+          "operation_id": "text:002"
+        }
+      },
+      {
+        "operation_id": "text:003",
+        "outcome": "succeeded",
+        "process_id": "text",
+        "result_digest": "00b543ba2586f01e12301887936de1c085e1cfef0ad0f419162fbf955e0088f7",
+        "run_id": "crash-resume",
+        "ticket": {
+          "action": "readout",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 1
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "text",
+            "revision": 4,
+            "run_id": "crash-resume",
+            "state_digest": "3f659469582de62b8ded9239d78d9dbef28b248cee2f0b00a14751465bfd7d91"
+          },
+          "operation_id": "text:003"
+        }
+      },
+      {
+        "operation_id": "text:004",
+        "outcome": "succeeded",
+        "process_id": "text",
+        "result_digest": "ffa1787ef74927e57be04a9832d88d5388064cd30bce053d8e4ea1faf3823666",
+        "run_id": "crash-resume",
+        "ticket": {
+          "action": "advance",
+          "cost": {
+            "dense_macs": 16384,
+            "events": 1,
+            "neural_calls": 1,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "text",
+            "revision": 5,
+            "run_id": "crash-resume",
+            "state_digest": "00b543ba2586f01e12301887936de1c085e1cfef0ad0f419162fbf955e0088f7"
+          },
+          "operation_id": "text:004"
+        }
+      },
+      {
+        "operation_id": "text:005",
+        "outcome": "succeeded",
+        "process_id": "text",
+        "result_digest": "a886af03675800d1ec879feb62e8440e9a3ab1d74ec0046b4983df566d879066",
+        "run_id": "crash-resume",
+        "ticket": {
+          "action": "readout",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 1
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "text",
+            "revision": 6,
+            "run_id": "crash-resume",
+            "state_digest": "ffa1787ef74927e57be04a9832d88d5388064cd30bce053d8e4ea1faf3823666"
+          },
+          "operation_id": "text:005"
+        }
+      },
+      {
+        "operation_id": "text:006",
+        "outcome": "succeeded",
+        "process_id": "text",
+        "result_digest": "4212686ef39ca6fe11900ea7b279cf2f028b3a041c9b6c939c0e2c1e0b6e634c",
+        "run_id": "crash-resume",
+        "ticket": {
+          "action": "advance",
+          "cost": {
+            "dense_macs": 16384,
+            "events": 1,
+            "neural_calls": 1,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "text",
+            "revision": 7,
+            "run_id": "crash-resume",
+            "state_digest": "a886af03675800d1ec879feb62e8440e9a3ab1d74ec0046b4983df566d879066"
+          },
+          "operation_id": "text:006"
+        }
+      },
+      {
+        "operation_id": "text:007",
+        "outcome": "succeeded",
+        "process_id": "text",
+        "result_digest": "5af79794e9e5a6aa05e7381685f2ad6cb9fe519f9657607a7e972345475c926b",
+        "run_id": "crash-resume",
+        "ticket": {
+          "action": "readout",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 1
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "text",
+            "revision": 8,
+            "run_id": "crash-resume",
+            "state_digest": "4212686ef39ca6fe11900ea7b279cf2f028b3a041c9b6c939c0e2c1e0b6e634c"
+          },
+          "operation_id": "text:007"
+        }
+      },
+      {
+        "operation_id": "text:008",
+        "outcome": "succeeded",
+        "process_id": "text",
+        "result_digest": "1cdc23fd70ffa133c6b8dc57cc392a23175e9d08634f0f1b8c3645f4f8be6b01",
+        "run_id": "crash-resume",
+        "ticket": {
+          "action": "advance",
+          "cost": {
+            "dense_macs": 16384,
+            "events": 1,
+            "neural_calls": 1,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "text",
+            "revision": 9,
+            "run_id": "crash-resume",
+            "state_digest": "5af79794e9e5a6aa05e7381685f2ad6cb9fe519f9657607a7e972345475c926b"
+          },
+          "operation_id": "text:008"
+        }
+      },
+      {
+        "operation_id": "text:009",
+        "outcome": "succeeded",
+        "process_id": "text",
+        "result_digest": "ad74ebfb31b5f6e6701048920b09f78b14cc2bef9495cc293a6138a3041a8328",
+        "run_id": "crash-resume",
+        "ticket": {
+          "action": "readout",
+          "cost": {
+            "dense_macs": 0,
+            "events": 0,
+            "neural_calls": 0,
+            "output_bytes": 1
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "text",
+            "revision": 10,
+            "run_id": "crash-resume",
+            "state_digest": "1cdc23fd70ffa133c6b8dc57cc392a23175e9d08634f0f1b8c3645f4f8be6b01"
+          },
+          "operation_id": "text:009"
+        }
+      },
+      {
+        "operation_id": "video:000",
+        "outcome": "succeeded",
+        "process_id": "video",
+        "result_digest": "9fa2aea08fa76ec4faf4fa633a45c56342e4551038c116837e6b0cf5c42672c4",
+        "run_id": "crash-resume",
+        "ticket": {
+          "action": "initialize",
+          "cost": {
+            "dense_macs": 729088,
+            "events": 256,
+            "neural_calls": 1,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "video",
+            "revision": 1,
+            "run_id": "crash-resume",
+            "state_digest": "15ce27d6b4f6b817afa647bafec5b2125de4d6bc22c8df3f5dea7b06fdd68cc6"
+          },
+          "operation_id": "video:000"
+        }
+      },
+      {
+        "operation_id": "video:001",
+        "outcome": "succeeded",
+        "process_id": "video",
+        "result_digest": "54bebf8ca5eb8afd027e58ed7eb83ad5383c62ff5a275b828ab2fdf5f1991949",
+        "run_id": "crash-resume",
+        "ticket": {
+          "action": "readout",
+          "cost": {
+            "dense_macs": 229376,
+            "events": 0,
+            "neural_calls": 1,
+            "output_bytes": 12288
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "video",
+            "revision": 2,
+            "run_id": "crash-resume",
+            "state_digest": "9fa2aea08fa76ec4faf4fa633a45c56342e4551038c116837e6b0cf5c42672c4"
+          },
+          "operation_id": "video:001"
+        }
+      },
+      {
+        "operation_id": "video:002",
+        "outcome": "succeeded",
+        "process_id": "video",
+        "result_digest": "0bf0235236427c4dfeaf1dab563ba6c6cf83b77d486b2998d8d2c99ecd2b5a2a",
+        "run_id": "crash-resume",
+        "ticket": {
+          "action": "advance",
+          "cost": {
+            "dense_macs": 182272,
+            "events": 64,
+            "neural_calls": 1,
+            "output_bytes": 0
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "video",
+            "revision": 3,
+            "run_id": "crash-resume",
+            "state_digest": "54bebf8ca5eb8afd027e58ed7eb83ad5383c62ff5a275b828ab2fdf5f1991949"
+          },
+          "operation_id": "video:002"
+        }
+      },
+      {
+        "operation_id": "video:003",
+        "outcome": "succeeded",
+        "process_id": "video",
+        "result_digest": "265b49b50de98d263543848c0aa613a9bc6ec90ee6b9c7020904c190ff83471e",
+        "run_id": "crash-resume",
+        "ticket": {
+          "action": "readout",
+          "cost": {
+            "dense_macs": 229376,
+            "events": 0,
+            "neural_calls": 1,
+            "output_bytes": 12288
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "video",
+            "revision": 4,
+            "run_id": "crash-resume",
+            "state_digest": "0bf0235236427c4dfeaf1dab563ba6c6cf83b77d486b2998d8d2c99ecd2b5a2a"
+          },
+          "operation_id": "video:003"
+        }
+      }
+    ],
+    "processes": [
+      {
+        "actions": [
+          "initialize",
+          "readout",
+          "stop"
+        ],
+        "binding": {
+          "legal_actions_digest": "c758fd86015a1b87a6a5d22a5476180736928cbd425036deec6538e7497bd328",
+          "model_generation": "30da62fb1311a4486248bd25f20bbd314efd26690ac1c6172a36a302ed650366",
+          "objective_digest": "3dd73fe71a91a2ff0e1ae7ca8728ecc51fb2cfefde8f83d17cd8d8722ecb1583",
+          "resource_profile_digest": "2a58e0ff1f9a63e98b0b54f01d214135a6853a5408a90b2792543e68dafd0b6a",
+          "support_digest": "b403e76033648e7514496f9919fe746174f39e7e19546105ff0fc740f49f26a0"
+        },
+        "epoch": 0,
+        "pending_operation": null,
+        "process_id": "image",
+        "revision": 1,
+        "run_id": "crash-resume",
+        "state_digest": "cefc4f71c1d49167b7a0098b7dec44c4368c75fd1e002e18cd568e87a1932da6",
+        "status": "active"
+      },
+      {
+        "actions": [
+          "initialize",
+          "readout",
+          "stop"
+        ],
+        "binding": {
+          "legal_actions_digest": "c758fd86015a1b87a6a5d22a5476180736928cbd425036deec6538e7497bd328",
+          "model_generation": "30da62fb1311a4486248bd25f20bbd314efd26690ac1c6172a36a302ed650366",
+          "objective_digest": "3dd73fe71a91a2ff0e1ae7ca8728ecc51fb2cfefde8f83d17cd8d8722ecb1583",
+          "resource_profile_digest": "2a58e0ff1f9a63e98b0b54f01d214135a6853a5408a90b2792543e68dafd0b6a",
+          "support_digest": "638829ee71561092f5a414a5dee170976860d79f90a287e5b12af995d36b8b75"
+        },
+        "epoch": 0,
+        "pending_operation": null,
+        "process_id": "speech",
+        "revision": 1,
+        "run_id": "crash-resume",
+        "state_digest": "784bebfde1b29e2c5b3a67e55f38041a13ce06d2905feb92bbcaadfc5c137718",
+        "status": "active"
+      },
+      {
+        "actions": [
+          "advance",
+          "initialize",
+          "readout",
+          "stop"
+        ],
+        "binding": {
+          "legal_actions_digest": "302a8164b92acc9d969abd1358bf6c81bf4c25ea32a774369b786bf3cf6bbcd9",
+          "model_generation": "30da62fb1311a4486248bd25f20bbd314efd26690ac1c6172a36a302ed650366",
+          "objective_digest": "3dd73fe71a91a2ff0e1ae7ca8728ecc51fb2cfefde8f83d17cd8d8722ecb1583",
+          "resource_profile_digest": "2a58e0ff1f9a63e98b0b54f01d214135a6853a5408a90b2792543e68dafd0b6a",
+          "support_digest": "9587f28e5ab6121bd931f48dddfc8bc6c99ac9cd9f5c76324f37bd07d1558832"
+        },
+        "epoch": 0,
+        "pending_operation": null,
+        "process_id": "text",
+        "revision": 10,
+        "run_id": "crash-resume",
+        "state_digest": "ad74ebfb31b5f6e6701048920b09f78b14cc2bef9495cc293a6138a3041a8328",
+        "status": "active"
+      },
+      {
+        "actions": [
+          "advance",
+          "initialize",
+          "readout",
+          "stop"
+        ],
+        "binding": {
+          "legal_actions_digest": "302a8164b92acc9d969abd1358bf6c81bf4c25ea32a774369b786bf3cf6bbcd9",
+          "model_generation": "cb70ff78a3638f53704692c3cda0a39de12eff7b0109273557e9321df366f77f",
+          "objective_digest": "3dd73fe71a91a2ff0e1ae7ca8728ecc51fb2cfefde8f83d17cd8d8722ecb1583",
+          "resource_profile_digest": "d4d62fd008ba9968a9af358c1702eb246ae26e143c11ffd701c2533ef4899b11",
+          "support_digest": "c1be277c1f02da54ac4ca0157723c41e6cc2e98a47dde99889ca59a5e2576bf2"
+        },
+        "epoch": 0,
+        "pending_operation": null,
+        "process_id": "video",
+        "revision": 4,
+        "run_id": "crash-resume",
+        "state_digest": "265b49b50de98d263543848c0aa613a9bc6ec90ee6b9c7020904c190ff83471e",
+        "status": "active"
+      }
+    ],
+    "run": {
+      "initial": {
+        "dense_macs": 4726272,
+        "events": 619,
+        "neural_calls": 28,
+        "output_bytes": 68688
+      },
+      "maximum_operations": 64,
+      "objective": "3dd73fe71a91a2ff0e1ae7ca8728ecc51fb2cfefde8f83d17cd8d8722ecb1583",
+      "remaining": {
+        "dense_macs": 1332224,
+        "events": 139,
+        "neural_calls": 17,
+        "output_bytes": 44107
+      },
+      "run_id": "crash-resume",
+      "used_operations": 16
+    }
+  },
+  "parameters_unchanged": true,
+  "pid": 1731237,
+  "schema": "hepta.video-forward-committed-exit.v1",
+  "storage": {
+    "maximum_bytes": 67108864,
+    "physical_database_size_is_not_retained_payload_bytes": true,
+    "retained_bytes": 118651,
+    "snapshot_bytes": 83036,
+    "unacknowledged_emission_bytes": 35615
+  }
+}
