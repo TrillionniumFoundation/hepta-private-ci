@@ -1,0 +1,724 @@
+{
+  "schema": "hepta.causal-semantic.public-issues.v1",
+  "query": "repo:OWNER/NAME is:issue created:<2026-12-25 label:\"LABEL\"",
+  "order": "created descending, no state restriction, 60 max per search, 12 max per class and repository after screening",
+  "eligibility": "Issue URL must equal https://github.com/OWNER/NAME/issues/ID. Filter exact class labels, sanitize title and omit PRs. Retain newest numbers per repository and class. Serialize by SHA-256 of repo#number to remove label-group order.",
+  "url": "https://github.com/{repo}/issues/{id}",
+  "collection_date": "2026-12-29",
+  "collection": "GitHub get_repo, search_issues, fetch_issue. Endpoint consistency is not independent label validation. Results reflect one retrieval snapshot, not guaranteed future label stability.",
+  "issue_vs_pr": "Only individually confirmed /issues/ URLs. No /pull/ URLs selected.",
+  "local_input_sha256": "f1fc6abb20cf1898875dd728e6cef935b742554410a00abd5d975ab44b5f14ad",
+  "local_input_policy": "issues.json contains normalized title tokens for offline use only. Exclude it from publication. Only publish public IDs, targets, non-reconstructive model events and aggregate statistics.",
+  "total": 216,
+  "repositories": {
+    "pandas-dev/pandas": {
+      "visibility": "public",
+      "repository_id": "858127",
+      "queries": {
+        "bug": {
+          "ok": true,
+          "rows": 60
+        },
+        "docs": {
+          "ok": true,
+          "rows": 60
+        },
+        "documentation": {
+          "ok": true,
+          "rows": 0
+        },
+        "enhancement": {
+          "ok": true,
+          "rows": 60
+        },
+        "feature": {
+          "ok": true,
+          "rows": 0
+        },
+        "feature request": {
+          "ok": true,
+          "rows": 0
+        },
+        "new feature": {
+          "ok": true,
+          "rows": 0
+        },
+        "test": {
+          "ok": true,
+          "rows": 0
+        },
+        "testing": {
+          "ok": true,
+          "rows": 60
+        },
+        "tests": {
+          "ok": true,
+          "rows": 0
+        }
+      },
+      "sampling": {
+        "search_rows": 240,
+        "duplicate_id": 2,
+        "privacy_or_format": 2,
+        "mixed_or_unknown": 33,
+        "unique_issue_numbers": 238,
+        "eligible_before_cap": 203,
+        "retained": 48,
+        "manual_privacy_removed": 0,
+        "over_cap": 155
+      },
+      "retained_issue_numbers": [
+        60378,
+        61557,
+        61588,
+        62435,
+        63119,
+        63120,
+        63803,
+        65911,
+        66675,
+        66761,
+        67984,
+        68459,
+        70876,
+        71060,
+        71142,
+        71259,
+        71736,
+        71775,
+        71996,
+        72099,
+        72246,
+        72256,
+        72282,
+        72574,
+        72575,
+        72576,
+        72577,
+        72578,
+        72579,
+        72580,
+        72909,
+        72970,
+        73064,
+        73104,
+        73128,
+        73129,
+        73130,
+        73145,
+        73151,
+        73152,
+        73162,
+        73177,
+        73185,
+        73187,
+        73188,
+        73211,
+        73214,
+        73217
+      ],
+      "individual_recheck": {
+        "verified": 48,
+        "retrievals": 48
+      }
+    },
+    "scikit-learn/scikit-learn": {
+      "visibility": "public",
+      "repository_id": "843222",
+      "queries": {
+        "bug": {
+          "ok": true,
+          "rows": 60
+        },
+        "docs": {
+          "ok": true,
+          "rows": 0
+        },
+        "documentation": {
+          "ok": true,
+          "rows": 60
+        },
+        "enhancement": {
+          "ok": true,
+          "rows": 60
+        },
+        "feature": {
+          "ok": true,
+          "rows": 0
+        },
+        "feature request": {
+          "ok": true,
+          "rows": 0
+        },
+        "new feature": {
+          "ok": true,
+          "rows": 60
+        },
+        "test": {
+          "ok": true,
+          "rows": 0
+        },
+        "testing": {
+          "ok": true,
+          "rows": 0
+        },
+        "tests": {
+          "ok": true,
+          "rows": 0
+        }
+      },
+      "sampling": {
+        "search_rows": 240,
+        "mixed_or_unknown": 6,
+        "privacy_or_format": 1,
+        "unique_issue_numbers": 240,
+        "eligible_before_cap": 233,
+        "retained": 36,
+        "manual_privacy_removed": 0,
+        "over_cap": 197
+      },
+      "retained_issue_numbers": [
+        34880,
+        34900,
+        34979,
+        34989,
+        34992,
+        35018,
+        35033,
+        35246,
+        35338,
+        35367,
+        35383,
+        35388,
+        35420,
+        35634,
+        35684,
+        35692,
+        35709,
+        35738,
+        35742,
+        35757,
+        35758,
+        35763,
+        35764,
+        35765,
+        35768,
+        35774,
+        35775,
+        35807,
+        35808,
+        35812,
+        35817,
+        35834,
+        35839,
+        35841,
+        35849,
+        35851
+      ],
+      "individual_recheck": {
+        "verified": 36,
+        "retrievals": 36
+      }
+    },
+    "matplotlib/matplotlib": {
+      "visibility": "public",
+      "repository_id": "1385122",
+      "queries": {
+        "bug": {
+          "ok": true,
+          "rows": 0
+        },
+        "docs": {
+          "ok": true,
+          "rows": 0
+        },
+        "documentation": {
+          "ok": true,
+          "rows": 60
+        },
+        "enhancement": {
+          "ok": true,
+          "rows": 0
+        },
+        "feature": {
+          "ok": true,
+          "rows": 0
+        },
+        "feature request": {
+          "ok": true,
+          "rows": 0
+        },
+        "new feature": {
+          "ok": true,
+          "rows": 60
+        },
+        "test": {
+          "ok": true,
+          "rows": 0
+        },
+        "testing": {
+          "ok": true,
+          "rows": 0
+        },
+        "tests": {
+          "ok": true,
+          "rows": 0
+        }
+      },
+      "sampling": {
+        "search_rows": 120,
+        "privacy_or_format": 2,
+        "unique_issue_numbers": 120,
+        "eligible_before_cap": 118,
+        "retained": 24,
+        "manual_privacy_removed": 0,
+        "over_cap": 94
+      },
+      "retained_issue_numbers": [
+        31699,
+        31723,
+        31763,
+        31869,
+        31880,
+        31912,
+        31971,
+        32044,
+        32071,
+        32074,
+        32145,
+        32146,
+        32245,
+        32246,
+        32314,
+        32320,
+        32467,
+        32518,
+        32542,
+        32678,
+        32708,
+        32723,
+        32781,
+        32807
+      ],
+      "individual_recheck": {
+        "verified": 24,
+        "retrievals": 24
+      }
+    },
+    "scipy/scipy": {
+      "visibility": "public",
+      "repository_id": "1460385",
+      "queries": {
+        "bug": {
+          "ok": true,
+          "rows": 0
+        },
+        "docs": {
+          "ok": true,
+          "rows": 0
+        },
+        "documentation": {
+          "ok": true,
+          "rows": 60
+        },
+        "enhancement": {
+          "ok": true,
+          "rows": 60
+        },
+        "feature": {
+          "ok": true,
+          "rows": 0
+        },
+        "feature request": {
+          "ok": true,
+          "rows": 0
+        },
+        "new feature": {
+          "ok": true,
+          "rows": 0
+        },
+        "test": {
+          "ok": true,
+          "rows": 0
+        },
+        "testing": {
+          "ok": true,
+          "rows": 0
+        },
+        "tests": {
+          "ok": true,
+          "rows": 0
+        }
+      },
+      "sampling": {
+        "search_rows": 120,
+        "duplicate_id": 1,
+        "mixed_or_unknown": 1,
+        "privacy_or_format": 1,
+        "unique_issue_numbers": 119,
+        "eligible_before_cap": 117,
+        "retained": 24,
+        "manual_privacy_removed": 0,
+        "over_cap": 93
+      },
+      "retained_issue_numbers": [
+        26690,
+        26738,
+        26743,
+        26762,
+        26828,
+        26936,
+        26945,
+        27017,
+        27018,
+        27037,
+        27091,
+        27099,
+        27102,
+        27142,
+        27143,
+        27161,
+        27263,
+        27282,
+        27294,
+        27301,
+        27302,
+        27346,
+        27384,
+        27385
+      ],
+      "individual_recheck": {
+        "verified": 24,
+        "retrievals": 24
+      }
+    },
+    "pytest-dev/pytest": {
+      "visibility": "public",
+      "repository_id": "37489525",
+      "queries": {
+        "bug": {
+          "ok": true,
+          "rows": 0
+        },
+        "docs": {
+          "ok": true,
+          "rows": 0
+        },
+        "documentation": {
+          "ok": true,
+          "rows": 0
+        },
+        "enhancement": {
+          "ok": true,
+          "rows": 0
+        },
+        "feature": {
+          "ok": true,
+          "rows": 0
+        },
+        "feature request": {
+          "ok": true,
+          "rows": 0
+        },
+        "new feature": {
+          "ok": true,
+          "rows": 0
+        },
+        "test": {
+          "ok": true,
+          "rows": 0
+        },
+        "testing": {
+          "ok": true,
+          "rows": 0
+        },
+        "tests": {
+          "ok": true,
+          "rows": 0
+        }
+      },
+      "sampling": {
+        "unique_issue_numbers": 0,
+        "eligible_before_cap": 0,
+        "retained": 0,
+        "manual_privacy_removed": 0,
+        "over_cap": 0
+      },
+      "retained_issue_numbers": [],
+      "individual_recheck": {
+        "verified": 0,
+        "retrievals": 0
+      }
+    },
+    "jupyterlab/jupyterlab": {
+      "visibility": "public",
+      "repository_id": "60374819",
+      "queries": {
+        "bug": {
+          "ok": true,
+          "rows": 60
+        },
+        "docs": {
+          "ok": true,
+          "rows": 0
+        },
+        "documentation": {
+          "ok": true,
+          "rows": 60
+        },
+        "enhancement": {
+          "ok": true,
+          "rows": 60
+        },
+        "feature": {
+          "ok": true,
+          "rows": 13
+        },
+        "feature request": {
+          "ok": true,
+          "rows": 0
+        },
+        "new feature": {
+          "ok": true,
+          "rows": 0
+        },
+        "test": {
+          "ok": true,
+          "rows": 0
+        },
+        "testing": {
+          "ok": true,
+          "rows": 0
+        },
+        "tests": {
+          "ok": true,
+          "rows": 0
+        }
+      },
+      "sampling": {
+        "search_rows": 193,
+        "privacy_or_format": 6,
+        "mixed_or_unknown": 44,
+        "unique_issue_numbers": 193,
+        "eligible_before_cap": 143,
+        "retained": 36,
+        "manual_privacy_removed": 0,
+        "over_cap": 107
+      },
+      "retained_issue_numbers": [
+        15576,
+        15729,
+        15749,
+        15939,
+        16076,
+        16179,
+        16320,
+        17084,
+        17260,
+        17311,
+        17446,
+        17606,
+        20024,
+        20035,
+        20159,
+        20311,
+        20377,
+        20383,
+        20389,
+        20534,
+        20569,
+        20709,
+        20717,
+        20767,
+        20790,
+        20816,
+        20835,
+        20842,
+        20846,
+        20866,
+        20871,
+        20884,
+        20890,
+        20893,
+        20897,
+        20908
+      ],
+      "individual_recheck": {
+        "verified": 36,
+        "retrievals": 36
+      }
+    },
+    "networkx/networkx": {
+      "visibility": "public",
+      "repository_id": "890377",
+      "queries": {
+        "bug": {
+          "ok": true,
+          "rows": 0
+        },
+        "docs": {
+          "ok": true,
+          "rows": 0
+        },
+        "documentation": {
+          "ok": true,
+          "rows": 0
+        },
+        "enhancement": {
+          "ok": true,
+          "rows": 0
+        },
+        "feature": {
+          "ok": true,
+          "rows": 0
+        },
+        "feature request": {
+          "ok": true,
+          "rows": 0
+        },
+        "new feature": {
+          "ok": true,
+          "rows": 60
+        },
+        "test": {
+          "ok": true,
+          "rows": 0
+        },
+        "testing": {
+          "ok": true,
+          "rows": 0
+        },
+        "tests": {
+          "ok": true,
+          "rows": 0
+        }
+      },
+      "sampling": {
+        "search_rows": 60,
+        "privacy_or_format": 1,
+        "unique_issue_numbers": 60,
+        "eligible_before_cap": 59,
+        "retained": 12,
+        "manual_privacy_removed": 0,
+        "over_cap": 47
+      },
+      "retained_issue_numbers": [
+        2068,
+        2072,
+        2139,
+        2185,
+        2195,
+        2315,
+        2361,
+        2401,
+        2409,
+        2518,
+        6475,
+        8275
+      ],
+      "individual_recheck": {
+        "verified": 12,
+        "retrievals": 12
+      }
+    },
+    "psf/requests": {
+      "visibility": "public",
+      "repository_id": "1362490",
+      "queries": {
+        "bug": {
+          "ok": true,
+          "rows": 60
+        },
+        "docs": {
+          "ok": true,
+          "rows": 0
+        },
+        "documentation": {
+          "ok": true,
+          "rows": 30
+        },
+        "enhancement": {
+          "ok": true,
+          "rows": 0
+        },
+        "feature": {
+          "ok": true,
+          "rows": 0
+        },
+        "feature request": {
+          "ok": true,
+          "rows": 60
+        },
+        "new feature": {
+          "ok": true,
+          "rows": 0
+        },
+        "test": {
+          "ok": true,
+          "rows": 0
+        },
+        "testing": {
+          "ok": true,
+          "rows": 0
+        },
+        "tests": {
+          "ok": true,
+          "rows": 0
+        }
+      },
+      "sampling": {
+        "search_rows": 150,
+        "duplicate_id": 3,
+        "privacy_or_format": 5,
+        "mixed_or_unknown": 4,
+        "unique_issue_numbers": 147,
+        "eligible_before_cap": 138,
+        "retained": 36,
+        "manual_privacy_removed": 0,
+        "over_cap": 102
+      },
+      "retained_issue_numbers": [
+        3201,
+        3863,
+        3894,
+        4267,
+        4323,
+        4465,
+        4716,
+        4746,
+        4748,
+        4959,
+        4965,
+        4986,
+        5436,
+        5504,
+        5558,
+        5773,
+        5855,
+        5888,
+        5891,
+        5902,
+        5921,
+        6027,
+        6104,
+        6544,
+        6902,
+        6906,
+        6915,
+        6921,
+        7047,
+        7079,
+        7132,
+        7134,
+        7558,
+        7601,
+        7615,
+        7621
+      ],
+      "individual_recheck": {
+        "verified": 36,
+        "retrievals": 36
+      }
+    }
+  }
+}
