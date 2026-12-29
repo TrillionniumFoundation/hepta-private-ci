@@ -1,0 +1,61 @@
+{
+  "schema": "hepta.memory-utility-tv-execution.v2",
+  "location": "local executor; bounded exact-arithmetic verification",
+  "source_freeze_sha256": "6e6db62c98baa120e552e02e7f825110461f26c8e83eb96308587cf77e39666b",
+  "source_before": {
+    "THEORY_V2_ZH.md": {
+      "sha256": "8d18da752bb51894381d42b07dfe3eb391966f0016811c90c6e1dc6edab4b6ab",
+      "bytes": 5727
+    },
+    "check_variance_bound_v2.py": {
+      "sha256": "fa9951c48332363fef77b7ca7a97e6dc687a6cbaef3c6339512621acfa46c8ae",
+      "bytes": 3843
+    }
+  },
+  "source_unchanged_after": true,
+  "executions": [
+    {
+      "label": "normal",
+      "started_utc": "2026-12-29T10:55:44.449942+00:00",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "check_variance_bound_v2.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 1.1920570119982585,
+      "result_sha256": "f8c73afe8c8a581be93fb1357ffe9587081e009cbbb3fd8fcd7276b6bb404ef5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "actual_python_optimization_level": 0,
+      "actual_python_debug": true,
+      "explicit_checks_executed": 49961,
+      "passed": true
+    },
+    {
+      "label": "optimized",
+      "started_utc": "2026-12-29T10:55:45.646063+00:00",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-O",
+        "-B",
+        "check_variance_bound_v2.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 5.048237725000945,
+      "result_sha256": "55f4dc7a36669dbad7c2434b71579bd2d31b98a9cda055e82238aec5648d012c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "actual_python_optimization_level": 1,
+      "actual_python_debug": false,
+      "explicit_checks_executed": 49961,
+      "passed": true
+    }
+  ],
+  "all_passed": true,
+  "paired_same_grid_not_independent_tasks": true,
+  "model_training_steps": 0,
+  "ndu_solver_executions": 0,
+  "policy_optimizations": 0,
+  "original_v1_source_and_execution_retained": true
+}
