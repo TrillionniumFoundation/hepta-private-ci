@@ -2,7 +2,7 @@
 
 研究日期按 America/New_York 计。固定主线 `6f9c1d5adba582098378573a56cee66a112c15ec`；重点研究分支 `research/seven-cell-robust-credit-f6484b50` 固定到 `f564ad396e3142fa306b6a40305c6c24b33f539d`。新增交付分支 `research/cell-rsi-20261228-6b832395`。
 
-交付前 main 更新到 `dcf21de7635ae7f295f87748bee040bc49f62bd5`。本轮另审阅其 9 个新提交、59 个文件，并在交付树保留上游原始 blobs；与本轮此前 384 个差异路径无交集。原全文清单仍准确描述固定科学基线，新主线增量单独记录于 [UPSTREAM_DELTA.json](validation/UPSTREAM_DELTA.json)，没有把旧扫描冒称为新树的重新全量扫描。
+交付期间 main 持续推进，当前已审阅到 `89d163d27b29ea433cd22a4e784b2340d008d18f`。新增主线按四次增量分别审阅 59、38、30、31 个文件，合入时保留原始 Git blobs 和 mode；首批见 [UPSTREAM_DELTA.json](validation/UPSTREAM_DELTA.json)，后续精确范围与结果见本文对应章节。原全文清单描述固定科学基线，增量审阅不冒称对每个新树重新完成了全量扫描。
 
 ## 对三个核心问题的回答
 
@@ -107,7 +107,7 @@ Q30 输出包含真值的区间；全输入算法证明给出 φ 宽度至多 10
 
 ### 普通入口的实际宿主组合出口
 
-进一步精读 17 份研究分支源码与 4 份 main owner 基础实现，确认可复用 `with_published_committed_intelligence_v1(runner, open)`，由真实宿主按原 RunStart 打开 `{request, inputs, cell, evaluation}`，再组合产品策略、共享 terminal 和 panel learning host。该构造内部已经安装 runner，不能在当前 CLI 的 runner 安装之后再重复调用。当前 CLI 的 authority 三参数和 `--evidence-trust-file` 也不等于向 runner 注入 `ActivatedLearningTrustV1`。
+进一步精读 17 份研究分支源码与 4 份 main owner 基础实现，确认固定研究快照已有 `with_published_committed_intelligence_v1(runner, open)`，由宿主按原 RunStart 打开 `{request, inputs, cell, evaluation}`，再组合产品策略、共享 terminal 和 panel learning host。该研究构造内部已经安装 runner，不能在 CLI 的 runner 安装之后再重复调用。后续对共同主线 `e5015a49` 的读取确认，它尚无研究快照的 `intelligence_run_binding.rs`、RunOpen／CommittedRun API；主线可用的是 `with_intelligence_product_runner` 与 `with_intelligence_invocation_provider`。研究接线方案与主线现有 API 必须分开，主线 bootstrap 正基于真实已有类型实现。当前 CLI 的 authority 三参数和 `--evidence-trust-file` 也不等于向 runner 注入 `ActivatedLearningTrustV1`。
 
 尚未绑定的材料包括真实独立评价端、当前 root 签发的信任分发、Replay 许可、artifact writer lease、唯一 ledger／witness 及六个实际学习阶段适配器。它们同时涉及适配代码与宿主资源，补一个 provider 调用不能替代这些材料。这里只断言此次所审阅普通入口未绑定，不断言所有外部部署均不存在资源。未用 fixture 或自行签发信任构造表面闭环。
 
@@ -277,6 +277,18 @@ HOLD 的增益为 1 并不妨碍上述结论；关键是记忆方向不逐步累
 新增 [dirichlet_joint_20261228](../../experiments/multimodal_output_portfolio/dirichlet_joint_20261228/README_ZH.md) 将二原子方法推进到任意预先声明的完整有限联合支撑，以固定 Dirichlet prior 的 likelihood mixture 控制所有 row 与访问时刻，再求 reverse-KL 球上的 entropic 上下值。证明包含未见原子的质量分配与边界分支；其条件仍要求固定条件 law、完整支撑与预定 prior，F64 实现没有有向舍入的总体误差保证。
 
 根审阅重新计算三份科学源的 SHA-256，并逐字段比较已有本地／Colab 结果，除 runtime 与耗时外完全相等。两端原日志各有八项测试通过；256 条、每条 4,096 次访问的合成序列中保留了三条 coverage 失败，36 个风险条件保留方法的保守机会成本。这些是上游已完成实验的核查，本轮没有将它们重新计成新增训练或实际自然媒体生成。新 README 所链接的独立 C2c 审阅文档在该固定 main 尚返回 NOT_FOUND，已明确记录，未借此宣称额外独立验证完成。
+
+## 有限时域 HCSN 抽样训练与 root 梯度的最新进展
+
+主线从 `6bb85878` 到 `89d163d2` 新增五个提交、31 个文件，合计 873,431 字节，最大 312,355 字节；没有 Rust 变化，与合入前本 PR 的 686 个差异路径无交集。根端逐字节核查 29 个源码／文稿／结果文件、三个原有 HCSN 依赖及完整保存结果；两张图保留原 Git 对象身份，未把看图当数值验证。见 [UPSTREAM_6BB85878_89D163D_REVIEW.json](validation/UPSTREAM_6BB85878_89D163D_REVIEW.json) 与可独立运行的 [保存结果核查器](validation/review_upstream_sampled_training.py)。
+
+新增 [initial_state_hcsn_sampling_20261228](../../experiments/multimodal_output_portfolio/initial_state_hcsn_sampling_20261228/README_ZH.md) 已将 HCSN 特征模型接到真实停止路径采样，保留 STOP 的一次概率及 rates 对连续前态的全部梯度。接口接受 H=1…128，本次实际资格运行 H=2、4、32。四种观察模态的 21 条枚举路径与旧图一致；四种梯度模式各 388 条采样路径，全部 29 个参数张量接图，最大参数梯度误差约 2.91434e−16。H=4 上对 128 个 IID 合成输入做了一次真实全参数 SGD 更新，位移范数约 0.000524864。隐藏模态标签的改变不影响 128 条 H=32 请求的生成路径／预测／log law。这里的 128 是请求数，不能写成已经执行 H=128 的资格。
+
+新增 [sampled_root_training_20261228](../../experiments/multimodal_output_portfolio/sampled_root_training_20261228/README_ZH.md) 明确区分指数矩梯度、有限批次归一化 root 梯度和随机 reciprocal。固定风险、输入 law、目标与可行集时，指数矩和 log root 成本具有相同极小点，前者可直接使用条件无偏的抽样梯度；优化尺度、外加正则和 weight decay 不能无条件照搬。root 比值在有限批次一般有偏；H=64 的资格模型真梯度约 +0.0434465，单样本比值的精确期望约 −0.0274967，遗漏 score 的总体梯度约 −0.0305830，连更新方向都可能改变。随机 reciprocal 在声明条件下恢复实数无偏，同时保留其随机工作量和方差；硬截止会引入可计算偏差。
+
+原始本地与 Colab 各八项测试、完整 toy 实验均成功；这两次是上游已执行工作，本轮只核对，不重新计数。根端独立遍历所有保存科学字段：固定 theta 的 224 个差异均满足所列相对／绝对 isclose 规则；自适应训练有 488 个差异，355 个超出该规则，最大绝对差约 0.175687。完整四种子运行末端 loss 在两端都改善，遗漏 score 的四条消融都变差，所有单步上升和环境差异保留。它们是两个输入、二项充分统计量的 toy 训练，不是自然 decoder 的 H 次调用，也未建立自然任务优越性。
+
+实际 Colab 组合任务已回收并释放：HCSN 内部资格 7.838 秒，抽样 root 完整资格 10.973 秒，整个 plan／execute／collect 205.440 秒。记录包含完整调度成本，未用核耗时替代它。下一步应把这条已接通的特征域学习图与来源明确的自然 encoder／decoder、实际成本、独立未来任务和 owner 采用链连接，同时另证长时域的导数／方差界。共同支持、微分交换与固定条件 law 仍是各自需要验证的前提；本增量不能替代原生 HIA 全训练或一般 RSI。
 
 ## 架构实施次序与尚需建立的结果
 
