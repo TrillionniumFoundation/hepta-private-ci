@@ -1,0 +1,80 @@
+hia-asm.v1 hepta.hia.program.v9 hcsn_paired_heads
+fn blend(input:readbuf,output:mutbuf) -> (u32) effects(read,write,trap) entry(start)
+block start(input:readbuf,output:mutbuf)
+  src:usize = buffer.len(input)
+  dst:usize = buffer.len(output)
+  cap:usize = const() {"value":1048576}
+  zero:usize = const() {"value":0}
+  word:usize = const() {"value":8}
+  head:usize = const() {"value":16}
+  shape:usize = int.add.checked(dst,head)
+  tail:usize = int.rem.checked(dst,head)
+  fit:bool = compare.le(src,cap)
+  matches:bool = compare.eq(src,shape)
+  align:bool = compare.eq(tail,zero)
+  live:bool = compare.gt(dst,zero)
+  sizeok:bool = bool.and(fit,matches)
+  layout:bool = bool.and(live,align)
+  ready:bool = bool.and(sizeok,layout)
+  branch ready header(input,output,zero,word,head) error()
+block header(s:readbuf,t:mutbuf,i0:usize,i1:usize,i2:usize)
+  tag:u64 = buffer.load.u64.le(s,i0)
+  mix:u64 = buffer.load.u64.le(s,i1)
+  one:u64 = const() {"value":1}
+  five:u64 = const() {"value":5}
+  two:u64 = const() {"value":2}
+  low:bool = compare.eq(tag,one)
+  high:bool = compare.eq(tag,five)
+  half:bool = compare.eq(mix,one)
+  all:bool = compare.eq(mix,two)
+  valid:bool = bool.or(low,high)
+  known:bool = bool.or(half,all)
+  allowed:bool = bool.and(valid,known)
+  l:u64 = const() {"value":8388607}
+  h:u64 = const() {"value":13981013}
+  capword:u64 = select(low,l,h)
+  floorword:u64 = int.add.checked(capword,one)
+  branch allowed row(s,t,i2,i0,all,capword,floorword) error()
+block row(x:readbuf,y:mutbuf,i:usize,j:usize,full:bool,upper:u64,lower:u64)
+  stride:usize = const() {"value":8}
+  pos:usize = int.add.checked(i,stride)
+  parent:u64 = buffer.load.u64.le(x,i)
+  expert:u64 = buffer.load.u64.le(x,pos)
+  unit:u64 = const() {"value":16777216}
+  px:bool = compare.le(parent,unit)
+  ex:bool = compare.le(expert,unit)
+  ok:bool = bool.and(px,ex)
+  branch ok apply(x,y,i,j,full,upper,lower,parent,expert) error()
+block apply(a_x:readbuf,a_y:mutbuf,a_i:usize,a_j:usize,a_full:bool,a_u:u64,a_l:u64,p:u64,e:u64)
+  add:u64 = int.add.checked(p,e)
+  u:u64 = const() {"value":1}
+  divisor:u64 = const() {"value":2}
+  rnd:u64 = int.add.checked(add,u)
+  average:u64 = int.div.checked(rnd,divisor)
+  q:u64 = select(a_full,e,average)
+  alarm:bool = compare.le(p,a_u)
+  oldside:bool = compare.le(q,a_u)
+  limited:u64 = select(oldside,q,a_u)
+  raised:u64 = select(oldside,a_l,q)
+  projected:u64 = select(alarm,limited,raised)
+  correct:bool = compare.le(projected,a_u)
+  same:bool = compare.eq(alarm,correct)
+  branch same emit(a_x,a_y,a_i,a_j,a_full,a_u,a_l,q,projected) error()
+block emit(b_x:readbuf,b_y:mutbuf,b_i:usize,b_j:usize,b_full:bool,b_u:u64,b_l:u64,b_raw:u64,b_new:u64)
+  cell:usize = const() {"value":8}
+  step:usize = const() {"value":16}
+  at:usize = int.add.checked(b_j,cell)
+  _ = buffer.store.u64.le(b_y,b_j,b_raw)
+  _ = buffer.store.u64.le(b_y,at,b_new)
+  ni:usize = int.add.checked(b_i,step)
+  nj:usize = int.add.checked(b_j,step)
+  limit:usize = buffer.len(b_x)
+  finish:bool = compare.eq(ni,limit)
+  branch finish done() row(b_x,b_y,ni,nj,b_full,b_u,b_l)
+block done()
+  good:u32 = const() {"value":0}
+  ret(good)
+block error()
+  bad:u32 = const() {"value":1}
+  ret(bad)
+end
