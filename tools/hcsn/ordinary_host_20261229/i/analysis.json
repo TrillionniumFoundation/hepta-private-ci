@@ -1,0 +1,38 @@
+{
+  "analysis": "necessary predicates only, no claimed authorized transactions",
+  "establishes_correctness": false,
+  "identity": {
+    "axes": [
+      "principal",
+      "controller",
+      "credential_chain",
+      "signing_key"
+    ],
+    "cases": 16,
+    "disagreement": [
+      [
+        "controller"
+      ]
+    ],
+    "generic_compatible": 2,
+    "writer_compatible": 1
+  },
+  "ledger_package": "998dbfce8ac3e79c72ad94f86c03c53609c321b4",
+  "ledger_writes": 0,
+  "new_model_calls": 0,
+  "observer_calls": 0,
+  "postcheck": {
+    "J_only_with_readable_drift_and_inner_gate": 31,
+    "J_predicate": 66,
+    "K_predicate": 1,
+    "assignments": 396
+  },
+  "qualified": false,
+  "receipt": {
+    "I_live_ack": 6,
+    "J_new_record": 3,
+    "J_nonterminal_new_record": 2,
+    "J_replay_new_record": 0,
+    "abstract": 36
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "actual_service_run": false,
+  "int02_closed": false,
+  "job_sha256": "046f8aff9c31c58d62c75ee2e6445c15bc1186ec795974f2c7a14890272c4b69",
+  "not_recorded": [],
+  "tested": {
+    "apply": {
+      "extra": {
+        ".cargo/config.toml": "8364f355b9f7065cfa78a617029eeac9523e5fc5a462b91e898613645b3a892a",
+        "apps/hepta-ui-shared/chat_transport.rs": "c878e1ec581247f92c5c5db2c6ff1f4bb537b83153ed1b2dda52ca249bc282d5",
+        "docs/modules/MODULES.json": "be10ee569a0a12c94631e0d5f25e5ee627b337369e8bccf5b75f236c98d444a5"
+      },
+      "patch": "30fb1a10baede3840b4753c75019eace21f8e8cf4572096cfae9175fa843721e",
+      "previous": "cdff6fc2262477eca6af8cb80e68d20421657ded",
+      "qualified": false,
+      "root_references": [
+        [
+          "codex-rs/hepta-fleet/src/module_catalog.rs",
+          "docs/modules/MODULES.json"
+        ],
+        [
+          "codex-rs/hepta-matrixd/src/chat.rs",
+          "apps/hepta-ui-shared/chat_transport.rs"
+        ]
+      ],
+      "source": "64f99d4cdff6bc9a02f4abb438c0754248c04976"
+    },
+    "check": {
+      "errors": [],
+      "exit": 0,
+      "lines": 85,
+      "local_log_sha256": "a2b0899323b899351d5a6fbb728c824c00dbe677bb686c21baec1479273abce0",
+      "qualified": false,
+      "source": "64f99d4cdff6bc9a02f4abb438c0754248c04976"
+    },
+    "regress": {
+      "actual_exit": 0,
+      "errors": [],
+      "exact_match": true,
+      "exit": 0,
+      "expected_count": 20,
+      "lines": 124,
+      "local_log_sha256": "fd2b84b00eb0b2213a1d9214a036d6fa4a34b677ce93f66cd1e08f6ecbb447b2",
+      "passed": [
+        "ordinary_run::int02_ordinary_091_queue::accepted_is_not_durable_or_an_observation",
+        "ordinary_run::int02_ordinary_091_queue::no_turn_enters_a_closed_mailbox_after_precommit_reservation",
+        "ordinary_run::int02_ordinary_091_queue::original_permit_send_does_not_report_missing_receiver",
+        "ordinary_run::int02_ordinary_091_queue::reserved_or_queued_turn_owns_capacity_until_open_or_drop",
+        "ordinary_run::int02_ordinary_091_selection::byte_ceiling_is_inclusive",
+        "ordinary_run::int02_ordinary_091_selection::cancellation_closes_only_this_worker",
+        "ordinary_run::int02_ordinary_091_selection::different_labels_and_reversed_order_use_the_bound_prompt",
+        "ordinary_run::int02_ordinary_091_selection::each_admission_dimension_must_match",
+        "ordinary_run::int02_ordinary_091_selection::equal_labels_never_replace_missing_support",
+        "ordinary_run::int02_ordinary_091_selection::failures_before_dispatch",
+        "ordinary_run::int02_ordinary_091_selection::interleaved_work_preserves_snapshot_isolation",
+        "ordinary_run::int02_ordinary_091_selection::real_optimizer_and_compiler_return_exact_selected_utf8",
+        "ordinary_run::int02_ordinary_091_selection::reject_non_unique_missing_and_conflicting_support",
+        "ordinary_run::int02_ordinary_091_selection::rejection_sends_no_text",
+        "ordinary_run::int02_ordinary_091_selection::request_membership_does_not_prove_selection",
+        "prompt_runtime::registry_read::int02_ordinary_091_registration::cross_snapshot_or_different_content_fails",
+        "prompt_runtime::registry_read::int02_ordinary_091_registration::owner_digest_and_realization_must_both_match",
+        "prompt_runtime::registry_read::int02_ordinary_091_registration::role_is_enforced_even_for_internally_consistent_deliveries",
+        "prompt_runtime::registry_read::int02_ordinary_091_registration::same_support_and_delivery_different_v1_budget_effect",
+        "prompt_runtime::registry_read::int02_ordinary_091_registration::token_price_scope_preserves_exact_binding_cost"
+      ],
+      "qualified": false,
+      "source": "64f99d4cdff6bc9a02f4abb438c0754248c04976"
+    },
+    "suite": {
+      "actual_exit": 0,
+      "errors": [],
+      "exact_match": true,
+      "exit": 0,
+      "expected_count": 6,
+      "lines": 104,
+      "local_log_sha256": "86b24c3d630bb40ca5e955bce67c883b0467d10d0daa17179c6249f8945cc076",
+      "passed": [
+        "native_app_server::durable_learning::int02_commit_091::no_reply_has_no_observation",
+        "native_app_server::durable_learning::int02_commit_091::postcheck_cannot_collapse_into_clean_ack",
+        "native_app_server::durable_learning::int02_commit_091::transport_ack_does_not_finalize_pending_or_censored",
+        "native_app_server::durable_learning::int02_commit_091::transport_state_is_distinct_from_signed_watermark",
+        "native_app_server::durable_learning::int02_commit_091::unconfirmed_witness_blocks_all_paths",
+        "native_app_server::durable_learning::int02_commit_091::unknown_ack_does_not_gain_attribution"
+      ],
+      "qualified": false,
+      "source": "64f99d4cdff6bc9a02f4abb438c0754248c04976"
+    },
+    "tests": {
+      "errors": [],
+      "exit": 0,
+      "lines": 106,
+      "local_log_sha256": "84429884ed197db6d082052df92aab46d69aa42673120bcda6ecd4edd0585dc8",
+      "qualified": false,
+      "source": "64f99d4cdff6bc9a02f4abb438c0754248c04976"
+    }
+  }
+}

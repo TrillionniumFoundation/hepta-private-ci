@@ -1,0 +1,60 @@
+from tempfile import TemporaryDirectory
+
+def compile_consumer(dst):
+    require(identity(dst)==CANDIDATE, 'requires K26')
+    extra(dst)
+    raw=CONSUMER.encode()
+    require(hashlib.sha256(raw).hexdigest()==CONSUMER_SHA, 'consumer digest changed')
+    build=dst/'INT02Build'
+    require(not build.is_symlink(), 'target path')
+    env=dict(ENV, CARGO_TARGET_DIR=str(build), RUSTUP_TOOLCHAIN="1.96.0", CARGO_INCREMENTAL="0",
+             CARGO_PROFILE_DEV_DEBUG="0", TMPDIR=str(dst))
+    args=["cargo","check","--locked","--offline","-j","1","--lib",
+          "-p","codex-hepta-agentd","-p","codex-hepta-infer-worker-host","--message-format=json"]
+    wanted={'codex_hepta_agentd','codex_hepta_infer_worker_host','codex_hepta_infer_core'}
+    deps=build/'debug/deps'
+    found={}
+    print(json.dumps(dict(check_start=CANDIDATE,consumer=CONSUMER_SHA)),flush=True)
+    with TemporaryDirectory(dir=dst,prefix='consumer-') as temp:
+        t=Path(temp)
+        with (t/'messages').open('xb') as out, (t/'errors').open('xb') as err:
+            cargo=subprocess.run(args,cwd=dst/'codex-rs',env=env,stdin=subprocess.DEVNULL,stdout=out,stderr=err)
+        require(cargo.returncode==0, 'cargo check failed')
+        with (t/'messages').open('r') as stream:
+            for line in stream:
+                if not line.startswith('{'):continue
+                item=json.loads(line)
+                if item.get('reason')!='compiler-artifact':continue
+                target=item['target']
+                name=target['name']
+                if name not in wanted or target['kind']!=['lib']:continue
+                require(Path(target['src_path']).resolve()==dst/'codex-rs'/name[6:].replace('_','-')/'src/lib.rs','unexpected source')
+                for file in item['filenames']:
+                    f=Path(file)
+                    if f.suffix!='.rmeta':continue
+                    require(f.resolve().parent==deps and not f.is_symlink() and f.is_file(),'metadata file')
+                    require(found.get(name,f)==f,'multiple profiles for a direct dependency')
+                    found[name]=f
+        require(set(found)==wanted, 'missing metadata')
+        rust=['rustc','--edition=2024','--crate-name','int02_status','--crate-type=lib',
+              '--emit=metadata','--out-dir',str(t),'-L','dependency='+str(deps),'--error-format=short']
+        for name,f in sorted(found.items()):rust.extend(['--extern',name+'='+str(f)])
+        rust.append('-')
+        check=subprocess.run(rust,cwd=t,env=env,input=raw,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+        errors=[s[:260].replace(str(dst),'<trial>').replace(str(Path.home()),'<home>')
+                for s in check.stdout.decode(errors='replace').splitlines() if 'error' in s]
+        generated=(t/'libint02_status.rmeta').is_file()
+        result=dict(source=CANDIDATE,consumer_sha256=CONSUMER_SHA,cargo_exit=cargo.returncode,
+                    rustc_exit=check.returncode,metadata=generated,externs=sorted(found),
+                    errors=errors[:12],service_executed=False,qualified=False,
+                    exit=check.returncode or int(not generated))
+    require(identity(dst)==CANDIDATE, 'source drift')
+    extra(dst)
+    return result
+
+if __name__=='__main__':
+    os.umask(0o077)
+    if len(sys.argv)!=3 or sys.argv[1]!='consumer':raise SystemExit('consumer NEW')
+    record=compile_consumer(Path(sys.argv[2]).resolve())
+    print(json.dumps(record,sort_keys=True),flush=True)
+    sys.exit(record['exit'])
