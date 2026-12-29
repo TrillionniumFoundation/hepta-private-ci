@@ -69,26 +69,85 @@ fn slots(
     Ok(out)
 }
 
-// The coordinator retains both owners throughout admission and dispatch.
-// Its only recovery cursor is the current state of their witnessed journals.
+// The old two-slot table remains a reference for this fixture only. All
+// actual admission, classification and retirement now use the public link.
+fn pins_for(
+    specs: &Table,
+    slots: &[usize],
+    epoch: u64,
+    retired_epoch: u64,
+) -> Vec<CellFrontierSlotV1> {
+    slots
+        .iter()
+        .map(|&slot| {
+            let member = &specs[slot];
+            CellFrontierSlotV1 {
+                scope: member.scope.clone(),
+                definition_digest: checked(member.definition.semantic_digest()),
+                generation: member.definition.runtime.generation,
+                writer_epoch: epoch,
+                retired_epoch,
+            }
+        })
+        .collect()
+}
+
+type Link<'a> =
+    CellFrontierLinkV1<'a, FileAnchorWitnessStore, Bound, FileAnchorWitnessStore, Bound>;
+
 struct Linked {
     trial: Trial,
     source: MixedRun,
     consumer: MixedRun,
     packet: Vec<u8>,
+    producers: Vec<CellFrontierSlotV1>,
+    dependents: Vec<CellFrontierSlotV1>,
+}
+
+fn projection(trial: Trial, phase: CellFrontierProgressV1) -> State {
+    match phase {
+        CellFrontierProgressV1::CheckSelection => State::Live,
+        CellFrontierProgressV1::Hold => State::Hold,
+        CellFrontierProgressV1::Closed => State::Closed,
+        CellFrontierProgressV1::ResetNext(scope) => State::Reset(checked(
+            SLOTS_USED
+                .into_iter()
+                .find(|&slot| key(trial.run, slot) == scope)
+                .ok_or("scope outside the fixture"),
+        )),
+    }
 }
 
 impl Linked {
     fn load(trial: Trial) -> Self {
+        let epoch = if trial.run == INITIAL.run { 1 } else { 3 };
         Self {
             trial,
             source: open("run1", table(false), /*create*/ false),
             consumer: trial.reopen(),
             packet: checked(fs::read(trial.packet())),
+            producers: pins_for(&table(false), &SLOTS_USED, epoch, epoch + 1),
+            dependents: pins_for(
+                &trial.specs(&trial.archived_recipe()),
+                &SLOTS_USED,
+                /*epoch*/ 1,
+                /*retired_epoch*/ 2,
+            ),
         }
     }
 
-    fn state(&self) -> Result<State, CellExecutionError> {
+    fn link(&mut self) -> Result<Link<'_>, CellExecutionError> {
+        CellFrontierLinkV1::attach(
+            &self.source,
+            &mut self.consumer,
+            &self.producers,
+            &self.dependents,
+            d(self.trial.source),
+            (self.trial.run == INITIAL.run).then(|| d("retired")),
+        )
+    }
+
+    fn state(&mut self) -> Result<State, CellExecutionError> {
         let epoch = if self.trial.run == INITIAL.run { 1 } else { 3 };
         let source = slots(&self.source, "run1", self.trial.source, epoch)?;
         let consumer = slots(
@@ -97,69 +156,57 @@ impl Linked {
             self.trial.source,
             /*epoch*/ 1,
         )?;
-        let stage = classify(self.trial, source, consumer);
-        if stage != State::Live {
-            return Ok(stage);
-        }
-
-        // Frontier equality alone does not validate a selection. Recompute
-        // the exact proposal against BOTH still-current source receipts.
-        let Some(accepted) = receive(&self.source, &self.trial.observations(), &self.packet)?
-        else {
+        let expected = classify(self.trial, source, consumer);
+        let current = projection(self.trial, self.link()?.progress()?);
+        assert_eq!(current, expected);
+        if current == State::Live
+            && !selected(self.trial, &self.packet, &self.source, &self.consumer)?
+        {
             return Ok(State::Hold);
-        };
-        let memory = key(self.trial.run, MEMORY);
-        let matches = self.consumer.bound_roles().any(|(scope, role)| {
-            scope == &memory
-                && role.parameter_bundle_digest == accepted.bundle_digest
-                && role.generation == accepted.native.generation
-                && role.authority == AuthorityPosture::DENY_ALL
-        });
-        Ok(if matches { State::Live } else { State::Hold })
+        }
+        Ok(current)
     }
 
-    // None means withheld before execution. Do not turn a gap into a
-    // model result, an externally authorized rejection or a credit.
     fn step(
         &mut self,
         ports: &mut Ports,
         input: CellStepInputV1,
     ) -> Result<Option<CellDecisionReceiptV1>, CellExecutionError> {
-        if !SLOTS_USED
-            .into_iter()
-            .any(|slot| key(self.trial.run, slot) == input.scope)
-        {
-            return Err(CellExecutionError::ScopeMismatch);
-        }
-        if input.source_frontier != d(self.trial.source) {
-            return Err(CellExecutionError::StaleSource);
-        }
-        if self.state()? != State::Live {
-            return Ok(None);
-        }
+        let trial = self.trial;
+        let packet = self.packet.clone();
         let now = input.monotonic_micros + 1;
-        self.consumer
-            .step(
-                &CellRoleEncoderV1(&ports.encoders),
-                &mut ports.control,
-                input,
-                || now,
-            )
-            .map(Some)
+        self.link()?.step_if_current(
+            &CellRoleEncoderV1(&ports.encoders),
+            &mut ports.control,
+            input,
+            || now,
+            |source, consumer, _| selected(trial, &packet, source, consumer),
+        )
     }
 
     fn reconcile_one(&mut self) -> Result<State, CellExecutionError> {
-        let state = self.state()?;
-        let State::Reset(slot) = state else {
-            return Ok(state);
-        };
-        self.consumer.reset_at_frontier(
-            &key(self.trial.run, slot),
-            d("retired"),
-            /*writer_epoch*/ 2,
-        )?;
-        self.state()
+        let actual = projection(self.trial, self.link()?.reconcile_one()?);
+        assert_eq!(actual, self.state()?);
+        Ok(actual)
     }
+}
+
+fn selected(
+    trial: Trial,
+    packet: &[u8],
+    source: &MixedRun,
+    consumer: &MixedRun,
+) -> Result<bool, CellExecutionError> {
+    let Some(accepted) = receive(source, &trial.observations(), packet)? else {
+        return Ok(false);
+    };
+    let memory = key(trial.run, MEMORY);
+    Ok(consumer.bound_roles().any(|(scope, role)| {
+        scope == &memory
+            && role.parameter_bundle_digest == accepted.bundle_digest
+            && role.generation == accepted.native.generation
+            && role.authority == AuthorityPosture::DENY_ALL
+    }))
 }
 
 fn consume_guarded(trial: Trial) {
@@ -386,4 +433,197 @@ fn every_mixed_frontier_pair_holds_unless_current_or_explicitly_retiring() {
         }
     }
     assert_eq!(counts, [2, 157, 2, 1]);
+}
+
+fn group(run: &str, epoch: u64) -> Table {
+    let mut specs = table_for(false, run, None);
+    for item in &mut specs {
+        item.source_frontier = d("group-frontier");
+        item.writer_epoch = epoch;
+    }
+    specs
+}
+
+fn initialize(owner: &mut MixedRun, members: &[usize], run: &str) {
+    let mut ports = Ports::new();
+    for &slot in members {
+        let mut input = step(slot, "start", /*time*/ 10, /*first*/ true);
+        input.scope = key(run, slot);
+        input.source_frontier = d("group-frontier");
+        ports.apply(owner, &input);
+    }
+}
+
+#[test]
+fn configured_groups_resume_in_plan_order_without_changing_an_unlisted_peer() {
+    let producer = Fixture::new();
+    let receiver = Fixture::new();
+    let active = d("group-frontier");
+    let target = d("group-retirement");
+    let upstream = group("origin", /*epoch*/ 7);
+    let downstream = group("dependent", /*epoch*/ 4);
+    let a = pins_for(
+        &upstream,
+        &[2, 3],
+        /*epoch*/ 7,
+        /*retired_epoch*/ 12,
+    );
+    let b = pins_for(
+        &downstream,
+        &[5, 0, 1],
+        /*epoch*/ 4,
+        /*retired_epoch*/ 9,
+    );
+    let mut source = checked(open_mixed(&producer, upstream.clone()));
+    let mut consumer = checked(open_mixed(&receiver, downstream.clone()));
+    initialize(&mut source, &[2, 3], "origin");
+    initialize(&mut consumer, &[0, 1, 5, 6], "dependent");
+    let unaffected = checked(consumer.snapshot(&key("dependent", /*slot*/ 6)));
+    let mut ports = Ports::new();
+    let mut input = step(
+        /*i*/ 5,
+        "pending-use",
+        /*time*/ 40,
+        /*first*/ false,
+    );
+    input.scope = b[0].scope.clone();
+    input.source_frontier = active;
+    {
+        let mut link = checked(CellFrontierLinkV1::attach(
+            &source,
+            &mut consumer,
+            &a,
+            &b,
+            active,
+            Some(target),
+        ));
+        assert_eq!(
+            checked(link.progress()),
+            CellFrontierProgressV1::CheckSelection
+        );
+        let mut checked_by_host = false;
+        let result = checked(link.step_if_current(
+            &CellRoleEncoderV1(&ports.encoders),
+            &mut ports.control,
+            input.clone(),
+            || 41,
+            |_, _, query| {
+                assert_eq!(query, &input);
+                checked_by_host = true;
+                Ok(false)
+            },
+        ));
+        assert!(checked_by_host && result.is_none());
+        ports.counts(/*trace*/ 0, /*sparse*/ 0);
+    }
+    for slot in &a {
+        checked(source.reset_at_frontier(&slot.scope, target, slot.retired_epoch));
+    }
+    let mut disabled = checked(CellFrontierLinkV1::attach(
+        &source,
+        &mut consumer,
+        &a,
+        &b,
+        active,
+        None,
+    ));
+    assert_eq!(
+        checked(disabled.reconcile_one()),
+        CellFrontierProgressV1::Hold
+    );
+    drop(source);
+    drop(consumer);
+
+    for (i, member) in b.iter().enumerate() {
+        let source = checked(open_mixed(&producer, upstream.clone()));
+        let mut consumer = checked(open_mixed(&receiver, downstream.clone()));
+        let mut link = checked(CellFrontierLinkV1::attach(
+            &source,
+            &mut consumer,
+            &a,
+            &b,
+            active,
+            Some(target),
+        ));
+        assert_eq!(
+            checked(link.progress()),
+            CellFrontierProgressV1::ResetNext(member.scope.clone())
+        );
+        let expected = b.get(i + 1).map_or(CellFrontierProgressV1::Closed, |next| {
+            CellFrontierProgressV1::ResetNext(next.scope.clone())
+        });
+        assert_eq!(checked(link.reconcile_one()), expected);
+        let reset = checked(consumer.snapshot(&member.scope));
+        assert_eq!(reset.writer_epoch, member.retired_epoch);
+        assert_eq!(reset.source_frontier, target);
+        assert!(reset.checkpoint.is_none());
+        assert_eq!(checked(consumer.snapshot(&unaffected.scope)), unaffected);
+    }
+    let source = checked(open_mixed(&producer, upstream));
+    let mut consumer = checked(open_mixed(&receiver, downstream));
+    let mut link = checked(CellFrontierLinkV1::attach(
+        &source,
+        &mut consumer,
+        &a,
+        &b,
+        active,
+        Some(target),
+    ));
+    assert_eq!(
+        checked(link.reconcile_one()),
+        CellFrontierProgressV1::Closed
+    );
+    assert!(
+        checked(link.step_if_current(
+            &CellRoleEncoderV1(&ports.encoders),
+            &mut ports.control,
+            input,
+            || 41,
+            |_, _, _| panic!("selection called after retirement"),
+        ))
+        .is_none()
+    );
+    ports.counts(/*trace*/ 0, /*sparse*/ 0);
+}
+
+#[test]
+fn only_the_pinned_generation_and_order_allow_reconciliation() {
+    let producer = Fixture::new();
+    let receiver = Fixture::new();
+    let active = d("group-frontier");
+    let target = d("group-retirement");
+    let upstream = group("parent", /*epoch*/ 4);
+    let downstream = group("child", /*epoch*/ 7);
+    let a = pins_for(&upstream, &[2], /*epoch*/ 4, /*retired_epoch*/ 5);
+    let b = pins_for(
+        &downstream,
+        &[1, 6],
+        /*epoch*/ 7,
+        /*retired_epoch*/ 8,
+    );
+    let mut source = checked(open_mixed(&producer, upstream));
+    let mut consumer = checked(open_mixed(&receiver, downstream));
+    initialize(&mut source, &[2], "parent");
+    initialize(&mut consumer, &[1, 6], "child");
+    let mut other = b.clone();
+    other[1].generation = checked(Generation::new(/*value*/ 2));
+    assert!(matches!(
+        CellFrontierLinkV1::attach(&source, &mut consumer, &a, &other, active, Some(target)),
+        Err(CellExecutionError::IncompatibleBundle)
+    ));
+    checked(source.reset_at_frontier(&a[0].scope, target, a[0].retired_epoch));
+    // A different plan has already retired the second member. Do not infer
+    // permission to fill the hole by changing the first.
+    checked(consumer.reset_at_frontier(&b[1].scope, target, b[1].retired_epoch));
+    let before = checked(consumer.snapshot(&b[0].scope));
+    let mut link = checked(CellFrontierLinkV1::attach(
+        &source,
+        &mut consumer,
+        &a,
+        &b,
+        active,
+        Some(target),
+    ));
+    assert_eq!(checked(link.reconcile_one()), CellFrontierProgressV1::Hold);
+    assert_eq!(checked(consumer.snapshot(&b[0].scope)), before);
 }

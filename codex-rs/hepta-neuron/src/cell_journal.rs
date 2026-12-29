@@ -188,6 +188,20 @@ impl<W: AnchorWitnessStore, K: CellKernelV1> CellOwnerJournalV1<W, K> {
             .ok_or(CellExecutionError::ScopeMismatch)
     }
 
+    /// Frontier resets can legitimately leave no numerical checkpoint. The
+    /// independent journal anchor must still match before coordinating them.
+    pub(crate) fn check_frontier_anchor(&self) -> Result<(), CellExecutionError> {
+        self.require_healthy()?;
+        let observed = self
+            .witness
+            .current()
+            .map_err(|_| CellExecutionError::OwnerUnavailable)?;
+        if observed != self.head {
+            return Err(CellExecutionError::CommitUncertain);
+        }
+        Ok(())
+    }
+
     fn require_healthy(&self) -> Result<(), CellExecutionError> {
         if self.healthy {
             Ok(())

@@ -276,6 +276,12 @@ impl<W: AnchorWitnessStore, K: CellKernelV1> CellPopulationRunV1<W, crate::CellR
     }
 }
 
+#[path = "cell_population_coordination.rs"]
+mod coordination;
+pub use coordination::CellFrontierLinkV1;
+pub use coordination::CellFrontierProgressV1;
+pub use coordination::CellFrontierSlotV1;
+
 #[path = "cell_population_staged.rs"]
 mod staged;
 pub use staged::CellDeferredPreparationV1;
