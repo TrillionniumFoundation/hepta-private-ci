@@ -30,6 +30,9 @@ CALLER_MODULES = (
     "control_grant_request_digest",
     "control_prepared_plan_digest",
     "control_ndu_evaluation_digest",
+    "control_snapshot_digest",
+    "control_plan_receipt_digest",
+    "control_candidate_digest",
 )
 OWNER_PATTERNS = (
     "planner*.rs",
@@ -41,6 +44,9 @@ OWNER_PATTERNS = (
     "grant_request_digest_native*.rs",
     "prepared_plan_digest_native*.rs",
     "ndu_evaluation_digest_native*.rs",
+    "snapshot_digest_native*.rs",
+    "plan_receipt_digest_native*.rs",
+    "candidate_digest_native*.rs",
 )
 SUPPORT = (
     "control_prepared_plan_digest_originals.py",

@@ -51,6 +51,9 @@ CALLER_MODULES=(
     "control_grant_request_digest",
     "control_prepared_plan_digest",
     "control_ndu_evaluation_digest",
+    "control_snapshot_digest",
+    "control_plan_receipt_digest",
+    "control_candidate_digest",
 )
 
 
@@ -229,7 +232,8 @@ def callers(spec,work,report,expected):
     for path in sorted(set(owner.glob("planner*.rs"))|set(owner.glob("snapshot_native*.rs"))|
                        set(owner.glob("ndu_binding*.rs"))|set(owner.glob("finalize*.rs"))|
                        set(owner.glob("grant_requests_native*.rs"))|set(owner.glob("owner_set_digest_native*.rs"))|set(owner.glob("grant_request_digest_native*.rs"))
-                       |set(owner.glob("prepared_plan_digest_native*.rs"))|set(owner.glob("ndu_evaluation_digest_native*.rs"))):
+                       |set(owner.glob("prepared_plan_digest_native*.rs"))|set(owner.glob("ndu_evaluation_digest_native*.rs"))
+                       |set(owner.glob("snapshot_digest_native*.rs"))|set(owner.glob("plan_receipt_digest_native*.rs"))|set(owner.glob("candidate_digest_native*.rs"))):
         original=track(report,path);raw=path.read_bytes();append=b""
         if path.name=="planner.rs":
             assert b'#[path = "grant_requests_native.rs"]\nmod grant_requests_native;' in raw
@@ -297,7 +301,7 @@ def callers(spec,work,report,expected):
         "Some(ZERO), first matching candidate and DENY_ALL. "
         "The admission probe is appended below the unchanged copied production native module and uses "
         "the real private decoder; correct replies are accepted and coordinated mutations rejected. "
-        "All nine Control native libraries are linked for the complete current planner module closure; "
+        "All twelve Control native libraries are linked for the complete current planner module closure; "
         "linkage alone does not claim execution coverage for all other operators. "
         "Four complete primitive type modules remain frozen/default sources. "
         "Full-feature owners and Agentd are separate gates; no such execution is inferred.")

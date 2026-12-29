@@ -32,6 +32,9 @@ CALLER_MODULES=(
     "control_grant_request_digest",
     "control_prepared_plan_digest",
     "control_ndu_evaluation_digest",
+    "control_snapshot_digest",
+    "control_plan_receipt_digest",
+    "control_candidate_digest",
 )
 FILES={"planner","ingress","context","owner_lib","planner_tests","ingress_tests",
        "context_tests","ndu_tests","agentd_context_caller","agentd_candidate_caller",
@@ -189,7 +192,8 @@ def callers(spec,work,report,expected):
     for path in sorted(set(owner.glob("planner*.rs"))|set(owner.glob("snapshot_native*.rs"))
                        |set(owner.glob("ndu_binding*.rs"))|set(owner.glob("finalize*.rs"))
                        |set(owner.glob("grant_requests_native*.rs"))|set(owner.glob("owner_set_digest_native*.rs"))|set(owner.glob("grant_request_digest_native*.rs"))
-                       |set(owner.glob("prepared_plan_digest_native*.rs"))|set(owner.glob("ndu_evaluation_digest_native*.rs"))):
+                       |set(owner.glob("prepared_plan_digest_native*.rs"))|set(owner.glob("ndu_evaluation_digest_native*.rs"))
+                       |set(owner.glob("snapshot_digest_native*.rs"))|set(owner.glob("plan_receipt_digest_native*.rs"))|set(owner.glob("candidate_digest_native*.rs"))):
         track(report,path);target=current/path.name;shutil.copyfile(path,target)
         assert target.read_bytes()==path.read_bytes();copied.append(track(report,target))
     for name in ("main.rs","wire.rs"):
@@ -234,7 +238,7 @@ def callers(spec,work,report,expected):
     report["actual_caller_native_modules"]=list(CALLER_MODULES)
     report["caller_scope"]=(
         "Complete current internal and public collect_snapshot through the actual safe FFI bridge; "
-        "all nine current Control native libraries are linked and two Rust profiles compare full sealed snapshots, "
+        "all twelve current Control native libraries are linked and two Rust profiles compare full sealed snapshots, "
         "all original owner fields, canonical digest bytes and exact errors. Four complete primitive type "
         "modules remain the frozen/default sources. Authentication, trusted-clock selection and publication "
         "remain unchanged in their actual owner. Full-feature owners and coordinated corruption tests "

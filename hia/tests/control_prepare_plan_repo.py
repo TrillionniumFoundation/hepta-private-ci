@@ -32,6 +32,9 @@ CALLER_MODULES=(
     "control_grant_request_digest",
     "control_prepared_plan_digest",
     "control_ndu_evaluation_digest",
+    "control_snapshot_digest",
+    "control_plan_receipt_digest",
+    "control_candidate_digest",
 )
 FILES={"planner","ingress","context","owner_lib","planner_tests","ingress_tests",
        "context_tests","ndu_tests","agentd_context_caller","agentd_candidate_caller",
@@ -181,7 +184,8 @@ def callers(spec,work,report,expected):
     for path in sorted(set(owner.glob("planner*.rs"))|set(owner.glob("ndu_binding*.rs"))
                        |set(owner.glob("finalize*.rs"))|set(owner.glob("snapshot_native*.rs"))
                        |set(owner.glob("grant_requests_native*.rs"))|set(owner.glob("owner_set_digest_native*.rs"))|set(owner.glob("grant_request_digest_native*.rs"))
-                       |set(owner.glob("prepared_plan_digest_native*.rs"))|set(owner.glob("ndu_evaluation_digest_native*.rs"))):
+                       |set(owner.glob("prepared_plan_digest_native*.rs"))|set(owner.glob("ndu_evaluation_digest_native*.rs"))
+                       |set(owner.glob("snapshot_digest_native*.rs"))|set(owner.glob("plan_receipt_digest_native*.rs"))|set(owner.glob("candidate_digest_native*.rs"))):
         track(report,path);target=current/path.name;shutil.copyfile(path,target)
         assert target.read_bytes()==path.read_bytes();copied.append(track(report,target))
     for name in ("main.rs","wire.rs"):
@@ -227,7 +231,7 @@ def callers(spec,work,report,expected):
     report["caller_scope"]=(
         "Complete current inner prepare_plan and unchanged public ingress through the actual safe FFI bridge; "
         "two Rust profiles compare whole prepared objects, original digests, exact errors and authority. "
-        "All nine current Control native libraries are linked for the actual planner module closure; "
+        "All twelve current Control native libraries are linked for the actual planner module closure; "
         "linking alone does not claim execution coverage for all other operators. "
         "The four complete primitive type modules are frozen/default here. Real full-feature owner suites "
         "and coordinated reply-corruption tests remain separate required gates; no Agentd invocation is claimed.")
