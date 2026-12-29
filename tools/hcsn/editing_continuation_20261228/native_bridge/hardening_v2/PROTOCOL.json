@@ -1,0 +1,151 @@
+{
+  "schema": "hepta.hcsn.native-bridge-hardening-protocol.v2",
+  "status": "prospective_source_not_executed",
+  "base_commit": "6f9c1d5adba582098378573a56cee66a112c15ec",
+  "scope": "only outer fail-closed and descriptor-bounded fixture I/O",
+  "preserved_v1_prefix": "research/hcsn_continuation_20261228/editing/native_bridge",
+  "old_qualification_invocations": 0,
+  "body_model_calls": 0,
+  "cell_calls": 0,
+  "solve_calls": 0,
+  "python_controls": [
+    {
+      "id": "P01",
+      "actual_processes": "one -I -O outer, no probe",
+      "required": "actual optimize=1 logged, nonzero/failed, dispatch0, no source_before/no PROBE_ENTERED"
+    },
+    {
+      "id": "P02",
+      "actual_processes": "one outer plus one Python-only probe",
+      "required": "exit0 + passed=false raw stdout retained; outer nonzero/failed"
+    },
+    {
+      "id": "P03",
+      "actual_processes": "one outer plus one Python-only probe",
+      "required": "exit3 + passed=true raw stdout retained; outer nonzero/failed"
+    },
+    {
+      "id": "P04",
+      "actual_processes": "one outer plus one Python-only probe",
+      "required": "probe creates FINISH.json directory; valid result cannot hide actual terminal publication failure"
+    },
+    {
+      "id": "P05",
+      "actual_processes": "one outer plus one Python-only probe",
+      "required": "strict positive I/O-only control, durable FINISH and actual outer exit0"
+    }
+  ],
+  "python_budget": {
+    "outer_processes": 5,
+    "probe_children": 4,
+    "control_harness_processes": 1,
+    "model_calls": 0,
+    "native_model_calls": 0,
+    "retry": 0
+  },
+  "rust_controls": [
+    {
+      "name": "bounded_file::tests::r01_exact_limit_file_is_accepted",
+      "operation": "regular32-byte file,limit32",
+      "expected": "returns all32 bytes"
+    },
+    {
+      "name": "bounded_file::tests::r02_growth_after_open_is_limited_to_one_sentinel",
+      "operation": "samefd prepared/fstat at4, real thread appends8192 before read",
+      "expected": "read-limit observed33 buffer33, writer acknowledged/joined"
+    },
+    {
+      "name": "bounded_file::tests::r03_replacement_keeps_old_descriptor_then_rejects_path_identity",
+      "operation": "samefd remains old4 while name replaced by8192-byte file",
+      "expected": "final-lstat refusal, observed4 buffer33"
+    },
+    {
+      "name": "bounded_file::tests::r04_last_component_symlink_is_not_followed",
+      "operation": "real final symlink to regular target",
+      "expected": "open refusal, observed0 buffer0"
+    }
+  ],
+  "rust_budget": {
+    "selected_first_attempts": 4,
+    "open_calls_first_attempts": 4,
+    "writer_threads": 1,
+    "stock_retries_per_test": 1,
+    "maximum_stock_test_attempts": 8,
+    "any_retry_rejects_first_attempt_qualification": true,
+    "old_45_qualification_calls": 0,
+    "model_calls": 0,
+    "prepared_read_method_invocations_first_attempts": 3,
+    "file_read_or_os_read_syscall_count": "not fixed; method invocations include loops and normal EOF reads"
+  },
+  "prospective_commands": [
+    {
+      "phase": "stock dependency governance",
+      "argv": [
+        "just",
+        "bazel-lock-update"
+      ],
+      "scope": "normal root recipe; actual result retained; no claim yet"
+    },
+    {
+      "phase": "targeted Rust unit control",
+      "argv": [
+        "just",
+        "test",
+        "--manifest-path",
+        "<WORKTREE>/tools/hcsn/editing_continuation_20261228/native_bridge/rust/Cargo.toml",
+        "--config-file",
+        "<WORKTREE>/codex-rs/.config/nextest.toml",
+        "-p",
+        "codex-hcsn-event-bridge",
+        "--bin",
+        "qualify-event-bridge",
+        "-E",
+        "test(bounded_file::tests::)",
+        "--offline",
+        "--locked",
+        "--test-threads",
+        "1"
+      ],
+      "scope": "stock just/nextest/local retries; no qualifier main"
+    },
+    {
+      "phase": "Python finite controls",
+      "argv": [
+        "<PINNED_PYTHON>",
+        "-I",
+        "<WORKTREE>/tools/hcsn/editing_continuation_20261228/native_bridge/hardening_v2/python_controls.py",
+        "<NEW_PYTHON_OUTPUT>",
+        "<WORKTREE>/tools/hcsn/editing_continuation_20261228/native_bridge/hardening_v2/outer.py",
+        "<WORKTREE>/tools/hcsn/editing_continuation_20261228/native_bridge/hardening_v2/io_probe.py"
+      ]
+    },
+    {
+      "phase": "post-control style",
+      "argv": [
+        "just",
+        "fix",
+        "--manifest-path",
+        "<WORKTREE>/tools/hcsn/editing_continuation_20261228/native_bridge/rust/Cargo.toml",
+        "-p",
+        "codex-hcsn-event-bridge",
+        "--bin",
+        "qualify-event-bridge",
+        "--offline",
+        "--locked"
+      ],
+      "scope": "scoped stock fix then just fmt; no control rerun after style"
+    }
+  ],
+  "required_before_execution": [
+    "root and runtime full diff review",
+    "exact source/old-v1 prefix pins",
+    "actual tool paths/version and nextest report path",
+    "final absolute command/host guard with no compiler-killing administrative timeout",
+    "source-before/source-after union",
+    "complete stdout/stderr/JUnit and first-attempt extraction"
+  ],
+  "failure_policy": "preserve first failure, partial/unknown tails and all stock retry costs; do not claim V1 replay, full workspace pass or new production authority",
+  "read_bound_scope": "one requested Rust payload buffer <=limit+1 and observed read bytes<=limit+1, excluding allocator/kernel/log overhead",
+  "authority_scope": "no parent-directory lease, no authenticated source/revocation owner, no utility/reward",
+  "cache_scope": "same retained cache only; not cross-driver/global"
+}
