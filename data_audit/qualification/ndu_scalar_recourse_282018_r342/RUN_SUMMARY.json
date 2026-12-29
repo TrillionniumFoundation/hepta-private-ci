@@ -1,0 +1,144 @@
+{
+  "schema": "ndu.scalar-recourse.observed-qualification.v1",
+  "complete": true,
+  "all_passed": true,
+  "case_count": 80,
+  "check_count": 1233,
+  "model_forward": 0,
+  "model_backward": 0,
+  "training_entries": 0,
+  "scope": "Fixed homogeneous four-process, two-date, complete eight-event NDU control; finite F64 qualification, not natural-model or interval-wide claims.",
+  "reference_main": "31d260c8bfb49391f11be8cf73d928e331c7e391",
+  "candidate_blob": "a59274ac959d18b63229b4a6a2065436dac16f27",
+  "candidate_sha256": "1275ec18a835694e23a1108ae8acc595fad50be01bc327fb7f4b4f0ce3884d34",
+  "source_freeze_sha256": "48ab1e44c2b9eaa0cd3e31b03ccd86427bf4bbcc4a84ee23bcf78692e9e35cd1",
+  "actual_route": {
+    "host": "rog",
+    "python": "3.14.4",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "installations": 0,
+    "job_id": "1a2c170e483-49c7-14d68",
+    "request_digest": "e2661d50cea5e137911cb578bfe15fbdda941307bc738f9d3d26d90b2e748137",
+    "status": {
+      "at_unix_ms": 1798541734559,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a2c170e483-49c7-14d68",
+      "launch_nonce": "cd4f60d84ab6644f5fdc5ea8a8a3b682",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 272,
+          "stored": 272
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "requested_memory_bytes": 2147483648,
+    "requested_cpu_percent": 100,
+    "timeout_seconds": 600
+  },
+  "preferred_route_outcomes": [
+    {
+      "provider": "colab",
+      "job_id": "1a2c155cd1c-49c7-14911",
+      "outcome": "NO_READY_ACCOUNT / ACCOUNT_OR_REQUEST_BUSY",
+      "scientific_entries": 0
+    },
+    {
+      "provider": "kaggle",
+      "job_id": "1a2c1594e02-49c7-149a3",
+      "ready": false,
+      "authenticated": false,
+      "outcome": "HTTP_ERROR",
+      "scientific_entries": 0
+    }
+  ],
+  "counts": {
+    "brent_attempts": 13448,
+    "brent_function_evaluations": 113081,
+    "candidate_reduced_calls": 8,
+    "candidate_solves": 62,
+    "cases": 80,
+    "checks": 1233,
+    "dp_calls": 3,
+    "finite_difference_coordinates": 1240,
+    "gamma_vertices": 38998,
+    "late_brent_attempts": 77,
+    "oracle_values": 2677,
+    "policy_batch_constructions": 65,
+    "policy_batch_evaluations": 3527,
+    "slsqp_attempts": 124,
+    "slsqp_callbacks": 1593,
+    "slsqp_objective_calls": 1678
+  },
+  "candidate_counts": {
+    "early_bisection_updates": 2200,
+    "implicit_iterations": 4957,
+    "implicit_residual_evaluations": 7398,
+    "implicit_root_calls": 2441,
+    "implicit_root_completions": 2441,
+    "integer_action_enumerations": 0,
+    "neural_forward_backward": 0,
+    "reduced_evaluation_attempts": 2379,
+    "reduced_evaluations": 2379
+  },
+  "observed_metrics": {
+    "all_1233_flags_true": true,
+    "max_candidate_gamma_abs": 3.341632526243643e-13,
+    "max_gamma_aggregation_difference": 0,
+    "max_full_gradient_chain_difference": 8.881784197001252e-16,
+    "max_20D_finite_difference_error": 1.1256590885105888e-10,
+    "max_slsqp_observed_gap_abs": 4.045035631797256e-7,
+    "max_candidate_slsqp_value_difference_abs": 1.2434497875801753e-13
+  },
+  "science_elapsed_seconds": 1.9091393050039187,
+  "owner_elapsed_seconds": 2.124970512006257,
+  "original_hardware_benchmark_claim": false,
+  "original_qualification": {
+    "bytes": 262238,
+    "sha256": "da9dcbc9fcdc7fc4b4252ebcd0451f7aa96eba4ed1d353ff362a87f7ee870b5f",
+    "archive_member": "science/QUALIFICATION.json"
+  },
+  "archive": {
+    "path": "/home/qian-qi/ndu-scalar-qualification-r341-282018-v1/ndu_scalar_qualification_r339_v1/artifacts/QUALIFICATION_COMPLETE.zip",
+    "bytes": 889985,
+    "sha256": "c0a0a61f0e9c95a5840b7565ee5064013252d1d5c62104b41dbbed6d702bc278",
+    "version": "66306:27598452:889985:1798541734487485235:1798541734487485235",
+    "pages": 14,
+    "final_identity_equal": true,
+    "library_file_id": "libfile_fde3_f-1b8dba4c0ad88191b25bf780228786c4_8da960a3c0b48191a74898256d846263",
+    "library_file_name": "Hepta_NDU_Scalar_80_Case_Evidence_R342.zip",
+    "library_url": "https://chatgpt.com/library?file_id=libfile_fde3_f-1b8dba4c0ad88191b25bf780228786c4_8da960a3c0b48191a74898256d846263&account_id=personal",
+    "members": 87,
+    "every_member_size_sha256_crc_and_compressed_size_checked": true,
+    "local_replay_entries": 0
+  },
+  "first_error": null,
+  "cleanup_errors": [],
+  "warnings": [],
+  "formal_float_interval_claim": false
+}
