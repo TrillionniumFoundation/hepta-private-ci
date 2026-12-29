@@ -1,0 +1,10 @@
+# Historical held-out Cell replay
+
+Source: the previously exposed six-workflow GitHub panel, 638 completed binary events and 590 warm-start forecasts, matched to recorded update timestamps. This is retrospective. No fresh user traces, no deployment and no claim of independent events.
+
+For the target at index j starting at 8 (zero-based), forecast from the prefix ending at j−1. Evaluate the existing dense PRED outputs, both previously edited clocks, compact renewal, EMA, matched two-rate average, running Beta mean, last observation and fixed 0.5. Do not update network parameters. Signed-input channels and forecast indices must match the original panel exactly.
+
+1. Primary: within each workflow independently, the earliest floor((n−8)/2) targets are calibration, the next target is embargoed, the remaining targets are evaluated. Do not pool calibration across workflows. The latest calibration signal must strictly precede the first evaluation decision input. Never recalibrate with test outcomes.
+2. Secondary: pool all calibration targets before the timestamp at rank 296 among all 590 targets, selected by time alone. Exclude decisions at or before this cutoff. Score all later decisions. Check the domain mix and time gap explicitly.
+3. Retain the four equal forecast bins from the earlier Cell test. The uncertainty is the old empirical RMSE of the forecast bin. Require at least 5 historical observations and RMSE no more than 0.50 after nearest-even Q24 export. With missing support, use an uncertainty of 1. No transformation of PRED. The two legal advisory classes are success and failure in that order. A tie is success. Abstentions are explicit. Require every uncalibrated comparison to defer.
+4. Report total Brier, total and retained accuracy, retention and rejected counts, retained Brier, calibration-to-future shifts and comparisons on exactly the same retained events. Verify quantization error and stored prediction immutability. Repeat the full body with the future signed outcomes inverted after the first test decision per stream. Require the prefix scores to match the original scores to 2e−5. Check clock and generation isolation separately.
