@@ -210,7 +210,8 @@ the caller's task and retained trajectories before replacing the state.
                 raise ValueError('state changed during proposal')
             if len(self._issued) >= self._max_pending:
                 raise ValueError('pending proposal limit reached; discard a candidate')
-            self._issued[id(candidate)] = (candidate, candidate.theta, float(trust_radius))
+            self._issued[id(candidate)] = (candidate, candidate.theta, float(trust_radius),
+                                            tuple(vars(candidate).items()))
         return candidate
 
     def discard(self, candidate):
@@ -250,14 +251,20 @@ Exceptions and rejected decisions preserve the original state object.
             issued = self._issued.get(id(candidate))
             if issued is None or issued[0] is not candidate:
                 return decision(False, 'unissued_or_replaced_candidate')
-            _, checked_theta, trust_radius = issued
+            _, checked_theta, trust_radius, issued_fields = issued
+            def issued_contract_unchanged():
+                return (self._issued.get(id(candidate)) is issued
+                        and all(getattr(candidate, name) is value
+                                for name, value in issued_fields))
             if (not isinstance(candidate.theta, np.ndarray)
                     or candidate.theta.shape != checked_theta.shape
                     or not np.isfinite(candidate.theta).all()
                     or not np.array_equal(candidate.theta, checked_theta)):
                 return decision(False, 'issued_candidate_weights_changed')
-            x = design(features, len(candidate.theta))
-            delta = candidate.theta - self._state.theta
+            if not issued_contract_unchanged():
+                return decision(False, 'issued_candidate_contract_changed')
+            x = design(features, len(checked_theta))
+            delta = checked_theta - self._state.theta
             metrics['actual_update_norm'] = float(np.linalg.norm(delta))
             metrics['issued_trust_radius'] = trust_radius
             if not math.isfinite(metrics['actual_update_norm']) or metrics['actual_update_norm'] > trust_radius:
@@ -265,7 +272,7 @@ Exceptions and rejected decisions preserve the original state object.
             metrics['retained_action_leakage'] = float(np.linalg.norm(self._state.retained_design @ delta))
             if metrics['retained_action_leakage'] > gates.preserve_tolerance:
                 return decision(False, 'retained_action_leakage')
-            controls = self.operator.raw_control(x @ candidate.theta)
+            controls = self.operator.raw_control(x @ checked_theta)
             steps = [self.operator.step(s, c) for s, c in zip(before, controls)]
             pairs = np.asarray([s.observation.value[[2, 1]] for s in steps])
             metrics['anchor_pair_error'] = float(np.max(abs(pairs - candidate.plan.desired_pairs)))
@@ -275,10 +282,14 @@ Exceptions and rejected decisions preserve the original state object.
             old = evaluator(self._state.theta)
             if not isinstance(old, Evaluation):
                 raise ValueError('evaluator must return Evaluation')
+            if not issued_contract_unchanged():
+                return decision(False, 'issued_candidate_changed_during_evaluation')
             retained_old = frozen(old.retained)
-            new = evaluator(candidate.theta)
+            new = evaluator(checked_theta)
             if not isinstance(new, Evaluation):
                 raise ValueError('evaluator must return Evaluation')
+            if not issued_contract_unchanged():
+                return decision(False, 'issued_candidate_changed_during_evaluation')
             retained_new = frozen(new.retained)
             valid = (math.isfinite(old.loss) and math.isfinite(new.loss)
                      and retained_old.shape == retained_new.shape and retained_old.size > 0
@@ -299,7 +310,7 @@ Exceptions and rejected decisions preserve the original state object.
                     or candidate.feature_version != self.feature_version
                     or candidate.evaluator_version != self.evaluator_version):
                 return decision(False, 'changed_during_evaluation')
-            self._state = State(self._state.version + 1, candidate.theta,
+            self._state = State(self._state.version + 1, checked_theta,
                                 frozen(np.vstack((self._state.retained_design, x))))
             self._issued.clear()
             return decision(True, 'accepted')
