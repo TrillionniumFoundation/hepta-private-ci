@@ -1,0 +1,214 @@
+{
+  "combined": {
+    "counts": {
+      "read_ticks": 850366,
+      "reads": 1161,
+      "write_ticks": 1960,
+      "writes": 392
+    },
+    "hosts": {
+      "11x12": "8db2edad2440c91dd81c43bce478403a42875b8e2c501ff6dc255cd809af2dd8",
+      "12x11": "e30a32481249cbafc6d346f8892dabdec5b756bdfb19ea055613cd97b9ee6f10",
+      "12x12": "f2ea39b07ceb22348b259ce431f2ce18ad9d1e25692f5d310c0eb4d292e69d25"
+    },
+    "native_read": {
+      "artifact_bytes": 17816,
+      "artifact_sha256": "df3a5105c2ecd9f2050736fddeef1982f8308f073ac5b2ca9bedf5f8437bef26",
+      "core_sha256": "5bb9f61ed8f1048ab999ff7b31a3c7966dbc38c4783b3450c94a995a4322002d",
+      "implementation_sha256": "d9893c53210a4530a9610828b8793ce8aa29638a6f9d29c4e0ff4fd2c07e8437",
+      "machine_text_bytes": 5548,
+      "profile": "hepta.hia.program.direct-linux-x86_64-borrowed-bytes.v1",
+      "source": "1a786c0b5d0ef755e0c9816c7fd26cb09c4d679159c5aac585ed3030623b527d",
+      "target": "x86_64-unknown-linux-gnu"
+    },
+    "native_write": {
+      "artifact_bytes": 13720,
+      "artifact_sha256": "5043e8e4e3d840c78aff96828614f79a9c5078fc5b0062b35d421b075ec2c77a",
+      "assembly": "e814c3d5e288353ad0d92e8662b615b95643be33defc04fc2568274471d828bd",
+      "core_sha256": "3a4cdf7c59a5be6f58edcdb453964e571a6fec4dd0f755eeb085adebef917c55",
+      "implementation_sha256": "d9893c53210a4530a9610828b8793ce8aa29638a6f9d29c4e0ff4fd2c07e8437",
+      "machine_text_bytes": 233,
+      "profile": "hepta.hia.program.direct-linux-x86_64.v1",
+      "target": "x86_64-unknown-linux-gnu"
+    },
+    "reader": "5bb9f61ed8f1048ab999ff7b31a3c7966dbc38c4783b3450c94a995a4322002d",
+    "status": {
+      "0": 1118,
+      "1": 2,
+      "2": 38,
+      "3": 3
+    },
+    "transcript": "49fb464bb37d67005e61bcb36f216012117269b6e22a81213848ef764570fa94",
+    "writer": "3a4cdf7c59a5be6f58edcdb453964e571a6fec4dd0f755eeb085adebef917c55"
+  },
+  "diagnostic": {
+    "random": 1024,
+    "rejections": 5,
+    "ties": 10
+  },
+  "external_data": false,
+  "modules": {
+    "hepta.artifact_publication": "09e17b2982a990706e8ee2ee23d3c009b1d2753261c5da2cf76927529122360d",
+    "hepta.clang_capture": "9e57d955ec8456ebee4b78148c8542faaf3142f9521b17e171749ca7349733a7",
+    "hepta.elf_shared_abi": "f9afbaa95a3aa5a9163546da42b601d3ac98648d8da68e6122008e381177ed02",
+    "hepta.hia_agent_assembly": "2c7c2a62ec3a118f7118bc586adc6dd53ce38c9a51f7997548a0f887c9b6f2a7",
+    "hepta.hia_bounded_memory": "3413e3f7dfb77b7672eba6b99b1a2320cb6bd61c3842f37976ee4507ed1a4a3d",
+    "hepta.hia_byte_wrapper_native": "a090a59b49296aa5ab94cc90a2e61f01e91d452350c3cb6a08c66480d1dc3368",
+    "hepta.hia_byte_wrapper_selection": "b126f85c0d8ffd05fd10754c502efdf341a2f4235754fdc6f1536bd98bdcd29f",
+    "hepta.hia_capability_flow": "305b5f747761f72c57dd5ff726ef6ef1350242cbdd5524931b7548eb5d7a5587",
+    "hepta.hia_core_admission_native": "0a815c2c82bcef64d7e26656cb4499df97e7f3d1edc142d9b8f522d4eb1e8624",
+    "hepta.hia_core_api": "dd153d863e91e77f017630e0b5fb2e2dab718aced03fdf76324324636a114b1e",
+    "hepta.hia_core_emitter_native": "7823b44924666a31ddc60fc8fa67da10ac98bc5ea575863dc9b8c53f63bd0a1a",
+    "hepta.hia_core_emitter_selection": "de87f0103c4d8f462cb1053e3f2fddfca0c65b787b918549f2e692ab46081644",
+    "hepta.hia_core_lowering_native": "1318348b9c435dd8481281f7616ca5f33b498ddcd59f864e8beea1c07d9712d6",
+    "hepta.hia_core_lowering_selection": "8684ba2008a44efadf20ec0736b98a0f8848a509bfe5854c7a072de645834c8d",
+    "hepta.hia_diagnostics": "41a95831631ea04d0fc1708567a6271a3f5a37f8e52cb98eaa1a76a3b3becdee",
+    "hepta.hia_execution_observation_native": "3e0256ce0a4cc80ce8d1331db531894f7b1ab2744a1d7f2b9e831a82f6732858",
+    "hepta.hia_execution_observation_selection": "6c1d40e0d821b2a7c1205f3b8ef878033b4f398d785c773960920962904f679d",
+    "hepta.hia_function_shape_native": "c13520b9aa18f0fb52167e0d35f4cf67e5c57cf5b3156c881847141eb32b3bed",
+    "hepta.hia_host_import": "f58b477c044929b8228fc7dc30f66ba33c377654c521098c2f2bdbfe9a93af93",
+    "hepta.hia_instruction_policy_native": "73e771f4819199849f2d6148ec9d6e6c1ad9e90c847e6f95c7f32214e5e30e23",
+    "hepta.hia_json_canonical_native": "002480a3af657bc6d28668d742a2f94425686db294b724ccbd9fe283b503357d",
+    "hepta.hia_json_decode": "0f122e34ed779ed7eb1e2ed43e3cba18c0e6ff342c47a2d7c83cab5e8aec2e7e",
+    "hepta.hia_json_decode_native": "5ed167e86808547e48e0d4cf75b97d678e421dda7f388adb2bdf82b7e7e4dbca",
+    "hepta.hia_json_preflight": "026841bfdc0729838e739e5943b5571ed2b3f6338747bb543e001b25b5231964",
+    "hepta.hia_json_preflight_native": "d5c3cefcaf95d90369bb77f1b96bf0cfde2579831ee9c1224e0d695768e50dff",
+    "hepta.hia_loaded_source": "5a87d223045d7d1f0042b0ccccbd1e38bb5f5619c5fa15115246a01406cc6781",
+    "hepta.hia_machine_elf": "c577ec1ef6cb1fb1e0bf58db2df66ae1b29c0685d40477c7d6d1a0ff37b09e31",
+    "hepta.hia_machine_object_native": "3dbde86e89e1fd3202d209cca9cb0e3c07b9fd0e55c43cf0bfc2178e5d742d59",
+    "hepta.hia_machine_object_selection": "25672cb6ea4ca6ecb5615888abf89ee2eb75c729e9e2a0139d6c53cade9497fe",
+    "hepta.hia_machine_plan": "9d79d2a80d474af87b1ba77fb1087b92b7e0f5167e3ffe9e633fdcb873cd95b1",
+    "hepta.hia_machine_x64": "8f0ee4e739c56c2465594e49f2da0f007a57236c06a1a70832af99e5d6aae875",
+    "hepta.hia_native_admission_io": "0fd10458b236c0732a5ff797bf1d1696b81ff5e45900c7006a38c244192d7f67",
+    "hepta.hia_native_byte_abi": "65393efd9d0fee950b45e06976f07c917e77843ad6ba151e39f20c763e54be39",
+    "hepta.hia_native_helpers": "9c70153d11a86b2d1cb9f5c97627fd04a335ed76ae2c8713aecc8099a2f49dc5",
+    "hepta.hia_opcodes": "89b65445d62f2b2c1476a8b70bb7dddf432aedba9bc021793c66cdcb5e705a75",
+    "hepta.hia_producer_scope_state": "43e5a2a38bf8f812a9947ab226bb88357b35df3f9d3761ca07f2a8bf827e96f9",
+    "hepta.hia_program": "be01d89f00518a23ebd229a6fa906fec9fac00607f4b451b501a37c8b61ede11",
+    "hepta.hia_program_native": "fe115d2a21eedb410a16d9f674d4f63320256ef4259cf4ecbc798bfd76f068bc",
+    "hepta.hia_program_runtime": "db118314608168799a0d2c1210cec04ba38981a329e8da6cf4debcd07b267aa0",
+    "hepta.hia_program_shape_native": "e69825796cea37b008f585d589f597cd40efa74e42ba4d8ea6dfecb8a1cffb0a",
+    "hepta.hia_program_tools": "ab6b1916832b3a2e5b3e32f39cb2255a9e9d7616b9ef7880e767975aad0377fd",
+    "hepta.hia_schema": "5fcd97ac08de8ab618f047a47388e15c543c0ec7ac109cb9666eedae670e067d",
+    "hepta.hia_sha256_native": "0f7fd574dfcc886e559c594eccb8f2aec163154a3c61080aabe9a93332a02013",
+    "hepta.hia_source_map": "a1cb584ada1ca3c77984318a835cd6e333df495f4a2f32c0cc385de5c4752a93",
+    "hepta.native_tool_identity": "0a67117d44d32154c0743a7111fd96170891386d0bd0164ae2955cc793846810",
+    "hepta.object_structure": "4fb0b3d962e4b7f6ba508257bf605f4403d402e4f3d7e05cffa084b91651f5a8",
+    "hepta.object_symbols": "aff81d724d08ed4a8c3189e3370f75e234daa010ec9e9855aedc1019d55a693f"
+  },
+  "production": false,
+  "training": false,
+  "trial": {
+    "counts": {
+      "read_ticks": 771578,
+      "reads": 1039,
+      "write_ticks": 1960,
+      "writes": 392
+    },
+    "hosts": {
+      "11x12": "8db2edad2440c91dd81c43bce478403a42875b8e2c501ff6dc255cd809af2dd8",
+      "12x11": "e30a32481249cbafc6d346f8892dabdec5b756bdfb19ea055613cd97b9ee6f10",
+      "12x12": "f2ea39b07ceb22348b259ce431f2ce18ad9d1e25692f5d310c0eb4d292e69d25"
+    },
+    "native_read": {
+      "artifact_bytes": 17816,
+      "artifact_sha256": "df3a5105c2ecd9f2050736fddeef1982f8308f073ac5b2ca9bedf5f8437bef26",
+      "core_sha256": "5bb9f61ed8f1048ab999ff7b31a3c7966dbc38c4783b3450c94a995a4322002d",
+      "implementation_sha256": "d9893c53210a4530a9610828b8793ce8aa29638a6f9d29c4e0ff4fd2c07e8437",
+      "machine_text_bytes": 5548,
+      "profile": "hepta.hia.program.direct-linux-x86_64-borrowed-bytes.v1",
+      "source": "1a786c0b5d0ef755e0c9816c7fd26cb09c4d679159c5aac585ed3030623b527d",
+      "target": "x86_64-unknown-linux-gnu"
+    },
+    "native_write": {
+      "artifact_bytes": 13720,
+      "artifact_sha256": "5043e8e4e3d840c78aff96828614f79a9c5078fc5b0062b35d421b075ec2c77a",
+      "assembly": "e814c3d5e288353ad0d92e8662b615b95643be33defc04fc2568274471d828bd",
+      "core_sha256": "3a4cdf7c59a5be6f58edcdb453964e571a6fec4dd0f755eeb085adebef917c55",
+      "implementation_sha256": "d9893c53210a4530a9610828b8793ce8aa29638a6f9d29c4e0ff4fd2c07e8437",
+      "machine_text_bytes": 233,
+      "profile": "hepta.hia.program.direct-linux-x86_64.v1",
+      "target": "x86_64-unknown-linux-gnu"
+    },
+    "reader": "5bb9f61ed8f1048ab999ff7b31a3c7966dbc38c4783b3450c94a995a4322002d",
+    "status": {
+      "0": 1034,
+      "1": 2,
+      "2": 2,
+      "3": 1
+    },
+    "transcript": "c15a738226204267fd0f50b06dddc0e97c39d4b36de84ec852160a6a9693708a",
+    "writer": "3a4cdf7c59a5be6f58edcdb453964e571a6fec4dd0f755eeb085adebef917c55"
+  },
+  "trial_source": "7cce0d4b26272627ed360e261d59a284d29431acce17f4df7f76bce5901c5bf1",
+  "vm_only": [
+    {
+      "fn": "row_host",
+      "limits": {
+        "max_steps": 744
+      },
+      "live_at_stop": 0,
+      "reason": "steps",
+      "tick": 745
+    },
+    {
+      "fn": "row_host",
+      "limits": {
+        "max_heap_bytes": 335
+      },
+      "live_at_stop": 288,
+      "reason": "heap",
+      "tick": 83
+    },
+    {
+      "fn": "row_host",
+      "limits": {
+        "max_call_depth": 1
+      },
+      "live_at_stop": 336,
+      "reason": "calls",
+      "tick": 89
+    },
+    {
+      "fn": "row_host",
+      "limits": {
+        "allocation_fail_at": 1
+      },
+      "live_at_stop": 0,
+      "reason": "allocation",
+      "tick": 3
+    },
+    {
+      "fn": "row_host",
+      "limits": {
+        "allocation_fail_at": 2
+      },
+      "live_at_stop": 96,
+      "reason": "allocation",
+      "tick": 31
+    },
+    {
+      "fn": "row_host",
+      "limits": {
+        "allocation_fail_at": 3
+      },
+      "live_at_stop": 288,
+      "reason": "allocation",
+      "tick": 83
+    },
+    {
+      "fn": "edit_mass",
+      "limits": {},
+      "live_at_stop": 0,
+      "reason": "overflow",
+      "tick": 4
+    },
+    {
+      "fn": "edit_mass",
+      "limits": {},
+      "live_at_stop": 0,
+      "reason": "overflow",
+      "tick": 3
+    }
+  ]
+}
