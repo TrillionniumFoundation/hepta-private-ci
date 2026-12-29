@@ -276,6 +276,29 @@ def bazel_args_without_remote_execution(
             if not option_contains_value(prefix, option, value):
                 injected_args.append(f"{option}={value}")
 
+    if (
+        requested_native_windows_msvc
+        and not requested_windows_cross
+        and not uses_remote_execution(args)
+        and not any(
+            arg == "--remote_executor" or arg.startswith("--remote_executor=")
+            for arg in prefix
+        )
+    ):
+        # A local MSVC target needs a matching host and an ABI-qualified
+        # execution platform. Explicit remote execution remains caller-owned.
+        if not any(
+            arg == "--host_platform" or arg.startswith("--host_platform=")
+            for arg in prefix
+        ):
+            injected_args.append("--host_platform=//:local_windows_msvc")
+        if not option_contains_value(
+            prefix, "--extra_execution_platforms", LOCAL_WINDOWS_MSVC_EXEC_PLATFORM
+        ):
+            injected_args.append(
+                f"--extra_execution_platforms={LOCAL_WINDOWS_MSVC_EXEC_PLATFORM}"
+            )
+
     if requested_windows_cross or requested_native_windows_msvc:
         # Keep native archives on the same ABI as the Rust action that links
         # them. Without this bounded override, globally registered hermetic
@@ -376,12 +399,33 @@ def bazel_args_with_remote_config(
         for env_name, option_prefix in (
             ("BAZEL_REPO_CONTENTS_CACHE", "--repo_contents_cache="),
             ("BAZEL_REPOSITORY_CACHE", "--repository_cache="),
+            ("BAZEL_DISK_CACHE", "--disk_cache="),
         )
         if env.get(env_name)
+        and not (
+            env_name == "BAZEL_DISK_CACHE"
+            and "--nodisk_cache" in configured_args[:separator_idx]
+        )
         and not any(
-            arg.startswith(option_prefix) for arg in configured_args[:separator_idx]
+            arg == option_prefix.removesuffix("=") or arg.startswith(option_prefix)
+            for arg in configured_args[:separator_idx]
         )
     ]
+    native_disk_cache = env.get("BAZEL_NATIVE_DISK_CACHE")
+    if (
+        native_disk_cache
+        and args[command_idx] in {"build", "test", "run", "coverage"}
+        and env.get("RUNNER_OS") in {"Linux", "macOS"}
+        and is_private_managed_invocation(args, env, allowed_configs=NATIVE_CI_CONFIGS)
+        and not any(
+            arg.split("=", 1)[0] in {"--disk_cache", "--nodisk_cache"}
+            for arg in [*configured_args[:separator_idx], *cache_args]
+        )
+    ):
+        # Keep caller cache options, explicit opt-outs, and general defaults
+        # ahead of this private native action-cache fallback.
+        cache_args.append(f"--disk_cache={native_disk_cache}")
+
     return [
         *configured_args[:separator_idx],
         *cache_args,

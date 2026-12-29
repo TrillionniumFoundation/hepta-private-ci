@@ -49,10 +49,12 @@ class LinuxSocketWorkflowTests(unittest.TestCase):
         )
         # Intercept allocation inside this shell so fixtures stay in the test
         # directory while retaining the workflow's actual requested template.
+        # Native Python under Git Bash would otherwise rewrite Linux arguments.
+        # Disable that conversion only for the fixture's recording commands.
         python = shlex.quote(Path(sys.executable).as_posix())
         self.script = (
-            f'mktemp() {{ {python} {shlex.quote(allocator.as_posix())} "$@"; }}\n'
-            + self.script
+            f'mktemp() {{ MSYS2_ARG_CONV_EXCL="*" {python} '
+            f'{shlex.quote(allocator.as_posix())} "$@"; }}\n' + self.script
         )
         recorder = self.root / "record.py"
         recorder.write_text(
@@ -67,7 +69,9 @@ class LinuxSocketWorkflowTests(unittest.TestCase):
         wrapper = self.root / ".github/scripts/run-bazel-ci.sh"
         wrapper.parent.mkdir(parents=True)
         wrapper.write_text(
-            f'#!/usr/bin/env bash\nexec {python} {shlex.quote(recorder.as_posix())} "$@"\n'
+            "#!/usr/bin/env bash\n"
+            "export MSYS2_ARG_CONV_EXCL='*'\n"
+            f'exec {python} {shlex.quote(recorder.as_posix())} "$@"\n'
         )
         wrapper.chmod(0o755)
 

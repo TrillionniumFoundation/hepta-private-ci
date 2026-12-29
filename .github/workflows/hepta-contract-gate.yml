@@ -21,17 +21,22 @@ jobs:
     name: Validate canonical branch and contract metadata
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    env:
+      HEPTA_CONTRACT_CHECKOUT_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+      HEPTA_CONTRACT_BASE_SHA: ${{ github.event.pull_request.base.sha || github.sha }}
     steps:
       - name: Check out repository
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           fetch-depth: 1
           persist-credentials: false
       - name: Fetch exact contract qualification history
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          python3 scripts/hepta_ci_history.py --full-history --with-blobs --commit "$GITHUB_SHA"
+          python3 scripts/hepta_ci_history.py --full-history --with-blobs \
+            --commit "$HEPTA_CONTRACT_CHECKOUT_SHA" --commit "$HEPTA_CONTRACT_BASE_SHA"
       - name: Validate branch policy
         shell: bash
         run: |
@@ -72,7 +77,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD)" = "$HEPTA_CONTRACT_CHECKOUT_SHA"
           git diff --check
           git diff --quiet
           git diff --cached --quiet
@@ -83,5 +88,5 @@ jobs:
           # Includes module, algorithm, readiness, CNS and HNMF checks.
           # Historical source evidence is revalidated only by qualification.
           python3 scripts/hepta-docs.py verify --profile "$VERIFICATION_PROFILE"
-          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD)" = "$HEPTA_CONTRACT_CHECKOUT_SHA"
           test -z "$(git status --porcelain --untracked-files=no)"

@@ -26,6 +26,17 @@ jobs:
         working-directory: codex-rs
         shell: bash
     steps:
+      - name: Enable Git long paths before checkout (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        working-directory: ${{ runner.temp }}
+        run: |
+          $ErrorActionPreference = "Stop"
+          git config --global core.longpaths true
+          if ($LASTEXITCODE -ne 0) { throw "Failed to enable Git long paths" }
+          $longPaths = git config --get --bool core.longpaths
+          if ($LASTEXITCODE -ne 0 -or $longPaths -ne 'true') { throw "Git long paths verification failed" }
+
       - name: Checkout exact PR head without write credentials
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:

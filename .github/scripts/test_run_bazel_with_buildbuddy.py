@@ -12,6 +12,40 @@ import run_bazel_with_buildbuddy
 
 
 class RunBazelWithBuildBuddyTest(unittest.TestCase):
+    def test_native_msvc_defaults_preserve_explicit_remote_execution(self) -> None:
+        args = [
+            "build",
+            "--config=ci-windows",
+            "--platforms=//:windows_x86_64_msvc",
+            "--remote_executor=grpcs://caller.example",
+            "--extra_execution_platforms=//:caller_exec",
+            "--",
+            "//caller:target",
+        ]
+        result = run_bazel_with_buildbuddy.bazel_args_without_remote_execution(
+            args, {"RUNNER_OS": "Windows"}
+        )
+        self.assertIn("--remote_executor=grpcs://caller.example", result)
+        self.assertIn("--extra_execution_platforms=//:caller_exec", result)
+        self.assertNotIn("--host_platform=//:local_windows_msvc", result)
+        self.assertNotIn("--extra_execution_platforms=//:windows_x86_64_msvc", result)
+        self.assertEqual(result[result.index("--") :], args[-2:])
+
+    def test_split_repository_cache_options_override_environment_defaults(self) -> None:
+        for option, variable in (
+            ("--repo_contents_cache", "BAZEL_REPO_CONTENTS_CACHE"),
+            ("--repository_cache", "BAZEL_REPOSITORY_CACHE"),
+        ):
+            for value in ("", "/caller/cache"):
+                with self.subTest(option=option, value=value):
+                    args = ["build", option, value, "--", "//caller:target"]
+                    self.assertEqual(
+                        run_bazel_with_buildbuddy.bazel_args_with_remote_config(
+                            args, {variable: "/environment/default"}
+                        ),
+                        args,
+                    )
+
     def test_raw_target_patterns_still_reject_embedded_and_trailing_line_breaks(
         self,
     ) -> None:
@@ -690,6 +724,233 @@ class RunBazelWithBuildBuddyTest(unittest.TestCase):
                         ),
                         ["test-bazel", *args],
                     )
+
+    def test_native_windows_msvc_registers_abi_qualified_exec_platform(self) -> None:
+        args = [
+            "build",
+            "--config=ci-windows",
+            "--platforms=//:windows_x86_64_msvc",
+            "--",
+            "//codex-rs/cli:codex",
+        ]
+
+        result = run_bazel_with_buildbuddy.bazel_args_without_remote_execution(
+            args, {"RUNNER_OS": "Windows"}
+        )
+
+        self.assertIn("--host_platform=//:local_windows_msvc", result)
+        self.assertIn("--extra_execution_platforms=//:windows_x86_64_msvc", result)
+        self.assertIn("--extra_toolchains=//:local_windows_msvc_cc_toolchain", result)
+
+    def test_native_windows_msvc_preserves_explicit_host_platform(self) -> None:
+        args = [
+            "build",
+            "--config=ci-windows",
+            "--host_platform=//:caller_host",
+            "--platforms=//:windows_x86_64_msvc",
+            "--",
+            "//codex-rs/cli:codex",
+        ]
+
+        result = run_bazel_with_buildbuddy.bazel_args_without_remote_execution(
+            args, {"RUNNER_OS": "Windows"}
+        )
+
+        self.assertIn("--host_platform=//:caller_host", result)
+        self.assertNotIn("--host_platform=//:local_windows_msvc", result)
+
+    def test_native_windows_gnullvm_does_not_force_msvc_exec_platform(self) -> None:
+        args = [
+            "build",
+            "--config=ci-windows",
+            "--host_platform=//:local_windows",
+            "--platforms=//:windows_x86_64_gnullvm",
+            "--",
+            "//codex-rs/cli:codex",
+        ]
+
+        result = run_bazel_with_buildbuddy.bazel_args_without_remote_execution(
+            args, {"RUNNER_OS": "Windows"}
+        )
+
+        self.assertNotIn("--extra_execution_platforms=//:windows_x86_64_msvc", result)
+        self.assertNotIn("--host_platform=//:local_windows_msvc", result)
+
+    def test_native_disk_cache_follows_ci_config_and_preserves_remote_policy(
+        self,
+    ) -> None:
+        env = {
+            "GITHUB_ACTIONS": "true",
+            "GITHUB_REPOSITORY": "TrillionniumFoundation/hepta-private-ci",
+            "RUNNER_OS": "Linux",
+            "BUILDBUDDY_API_KEY": "test-token",
+            "BAZEL_DISK_CACHE": "/tmp/owned build cache",
+        }
+        command = run_bazel_with_buildbuddy.bazel_command(
+            "build",
+            "--config=ci-linux-native",
+            "--config=argument-comment-lint",
+            "--",
+            "//codex-rs/...",
+            env=env,
+        )
+        self.assertIn("--config=buildbuddy-generic-native", command)
+        self.assertIn("--remote_header=x-buildbuddy-api-key=test-token", command)
+        cache_arg = "--disk_cache=/tmp/owned build cache"
+        self.assertGreater(
+            command.index(cache_arg), command.index("--config=ci-linux-native")
+        )
+        self.assertLess(command.index(cache_arg), command.index("--"))
+        self.assertEqual(command[command.index("--") + 1 :], ["//codex-rs/..."])
+
+    def test_caller_disk_cache_settings_override_environment_default(self) -> None:
+        for settings in (
+            ["--disk_cache="],
+            ["--disk_cache", ""],
+            ["--disk_cache", "/caller cache"],
+        ):
+            with self.subTest(settings=settings):
+                command = run_bazel_with_buildbuddy.bazel_command(
+                    "build",
+                    *settings,
+                    "--",
+                    "//codex-rs/...",
+                    env={"BAZEL_DISK_CACHE": "/tmp/default-cache"},
+                )
+                self.assertEqual(
+                    command, ["bazel", "build", *settings, "--", "//codex-rs/..."]
+                )
+
+    def test_private_native_disk_cache_precedes_program_arguments(self) -> None:
+        for runner_os in ("Linux", "macOS"):
+            for command in ("build", "test", "run", "coverage"):
+                for api_key in ("", "fixture-key"):
+                    with self.subTest(
+                        runner_os=runner_os, command=command, keyed=bool(api_key)
+                    ):
+                        env = {
+                            "GITHUB_ACTIONS": "true",
+                            "GITHUB_REPOSITORY": "TrillionniumFoundation/hepta-private-ci",
+                            "RUNNER_OS": runner_os,
+                            "BAZEL_NATIVE_DISK_CACHE": "/cache/native actions",
+                            "BUILDBUDDY_API_KEY": api_key,
+                        }
+                        args = [
+                            command,
+                            "--config=ci-v8-native",
+                            "//fixture:target",
+                            "--",
+                            "--disk_cache=/program/argument",
+                            "--nodisk_cache",
+                        ]
+                        actual = (
+                            run_bazel_with_buildbuddy.bazel_args_with_remote_config(
+                                args, env
+                            )
+                        )
+                        separator = actual.index("--")
+                        self.assertEqual(actual[separator:], args[-3:])
+                        self.assertEqual(
+                            [
+                                arg
+                                for arg in actual[:separator]
+                                if arg.startswith("--disk_cache=")
+                            ],
+                            ["--disk_cache=/cache/native actions"],
+                        )
+                        self.assertIn("--config=ci-v8-native", actual[:separator])
+
+    def test_private_native_disk_cache_preserves_explicit_caller_policy(self) -> None:
+        env = {
+            "GITHUB_ACTIONS": "true",
+            "GITHUB_REPOSITORY": "TrillionniumFoundation/hepta-private-ci",
+            "RUNNER_OS": "Linux",
+            "BAZEL_NATIVE_DISK_CACHE": "/restored/native",
+        }
+        for options in (
+            ["--disk_cache=/caller/cache"],
+            ["--disk_cache", "/caller/cache"],
+            ["--disk_cache="],
+            ["--disk_cache", ""],
+            ["--nodisk_cache"],
+        ):
+            with self.subTest(options=options):
+                args = ["build", "--config=ci-linux-native", *options, "//fixture:t"]
+                actual = run_bazel_with_buildbuddy.bazel_args_with_remote_config(
+                    args, env
+                )
+                self.assertEqual(actual, args)
+
+    def test_native_disk_cache_requires_private_unix_action_execution(self) -> None:
+        env = {
+            "GITHUB_ACTIONS": "true",
+            "GITHUB_REPOSITORY": "TrillionniumFoundation/hepta-private-ci",
+            "RUNNER_OS": "Linux",
+            "BAZEL_NATIVE_DISK_CACHE": "/restored/native",
+        }
+        cases = [
+            (["build", "--config=ci-linux-native"], {"GITHUB_ACTIONS": ""}),
+            (
+                ["build", "--config=ci-linux-native"],
+                {"GITHUB_REPOSITORY": "openai/codex"},
+            ),
+            (["build", "--config=ci-windows"], {"RUNNER_OS": "Windows"}),
+            (["build", "--config=ci-linux-native"], {"BAZEL_NATIVE_DISK_CACHE": ""}),
+            (["build", "--config=caller-custom"], {}),
+            (["build", "--config=remote"], {}),
+            (
+                [
+                    "build",
+                    "--config=ci-linux-native",
+                    "--remote_executor=grpc://caller",
+                ],
+                {},
+            ),
+            *(
+                ([command, "--config=ci-linux-native"], {})
+                for command in ("query", "cquery", "aquery", "info", "shutdown")
+            ),
+        ]
+        for args, overrides in cases:
+            with self.subTest(args=args, overrides=overrides):
+                actual = run_bazel_with_buildbuddy.bazel_args_with_remote_config(
+                    args, env | overrides
+                )
+                self.assertFalse(
+                    any(arg.startswith("--disk_cache=") for arg in actual), actual
+                )
+
+    def test_two_disk_cache_environments_preserve_generic_and_explicit_policy(self):
+        env = {
+            "GITHUB_ACTIONS": "true",
+            "GITHUB_REPOSITORY": "TrillionniumFoundation/hepta-private-ci",
+            "RUNNER_OS": "Linux",
+            "BAZEL_DISK_CACHE": "/general/cache",
+            "BAZEL_NATIVE_DISK_CACHE": "/native/fallback",
+        }
+        for options, expected in (
+            ([], ["--disk_cache=/general/cache"]),
+            (["--nodisk_cache"], ["--nodisk_cache"]),
+            (["--disk_cache", "/caller/cache"], ["--disk_cache", "/caller/cache"]),
+        ):
+            with self.subTest(options=options):
+                args = [
+                    "build",
+                    "--config=ci-linux-native",
+                    *options,
+                    "--",
+                    "//fixture:t",
+                ]
+                self.assertEqual(
+                    run_bazel_with_buildbuddy.bazel_args_with_remote_config(args, env),
+                    [
+                        "build",
+                        "--config=ci-linux-native",
+                        *expected,
+                        "--",
+                        "//fixture:t",
+                    ],
+                )
 
 
 if __name__ == "__main__":

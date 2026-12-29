@@ -486,6 +486,22 @@ class DocumentInputTests(unittest.TestCase):
 
 
 class ExecutionShardTests(unittest.TestCase):
+    def test_shard_indices_require_exact_integers(self):
+        selected = {"packages": ["a", "b"], "full_workspace": False}
+        for index, count in (
+            (True, 4),
+            (False, 4),
+            (0, True),
+            (0, False),
+            (0.0, 4),
+            (0, 2.0),
+            ("0", 4),
+            (0, "4"),
+        ):
+            with self.subTest(index=index, count=count):
+                with self.assertRaises(ValueError):
+                    ci.execution_shard(selected, index, count)
+
     def test_shards_run_every_selected_package_once(self):
         packages = [f"package-{index:03d}" for index in range(137)]
         selected = {"packages": packages, "full_workspace": False}
@@ -897,6 +913,100 @@ class RuntimeBinaryTests(unittest.TestCase):
                 self.assertEqual(status, expected)
                 self.assertNotIn("runtime_binary_artifacts", result)
                 self.assertFalse(any(cmd[:2] == ["just", "test"] for cmd in self.calls))
+
+    def test_dirty_preparation_preserves_build_failure_and_stops_success(self):
+        self.select("codex-rmcp-client")
+        original_native = self.native
+        source = "codex-rs/rmcp-client/src/lib.rs"
+
+        def native(command, **kwargs):
+            result = original_native(command, **kwargs)
+            if command[:2] == ["cargo", "build"]:
+                self.fixture.write(source, "// fixture changed during preparation\n")
+            return result
+
+        for code, expected in ((23, 23), (-9, 137), (0, 1)):
+            with self.subTest(code=code):
+                self.fixture.write(source, "// selected change\n")
+                self.build_code = code
+                errors = io.StringIO()
+                with (
+                    patch.object(self, "native", side_effect=native),
+                    contextlib.redirect_stderr(errors),
+                ):
+                    status, result = self.dispatch()
+                self.assertEqual(
+                    (
+                        status,
+                        any(cmd[:2] == ["just", "test"] for cmd in self.calls),
+                        "runtime_binary_artifacts" in result,
+                    ),
+                    (expected, False, False),
+                )
+                diagnostic = json.loads(errors.getvalue().splitlines()[-1])
+                self.assertEqual(
+                    (
+                        diagnostic["kind"],
+                        diagnostic["source_unchanged"],
+                        diagnostic["preparation_failed"],
+                    ),
+                    ("runtime_binary_source_check", False, code != 0),
+                )
+
+    def test_preparation_dispatch_error_stops_suite(self):
+        self.select("codex-rmcp-client")
+        original_native = self.native
+
+        def native(command, **kwargs):
+            if command[:2] == ["cargo", "build"]:
+                raise OSError(errno.EACCES, "fixture compiler dispatch denied")
+            return original_native(command, **kwargs)
+
+        errors = io.StringIO()
+        with (
+            patch.object(self, "native", side_effect=native),
+            contextlib.redirect_stderr(errors),
+        ):
+            status, result = self.dispatch()
+        self.assertEqual(status, 2)
+        self.assertNotIn("runtime_binary_artifacts", result)
+        self.assertFalse(any(cmd[:2] == ["just", "test"] for cmd in self.calls))
+        diagnostic = json.loads(errors.getvalue())
+        self.assertEqual(
+            (diagnostic["kind"], diagnostic["status"], diagnostic["exit_code"]),
+            ("runtime_binary_preparation", "failed", 2),
+        )
+
+    def test_source_check_io_failure_cannot_start_suite_or_mask_build_failure(self):
+        self.select("codex-rmcp-client")
+        original_git = ci.git
+        for code, expected in ((0, 2), (23, 23)):
+            with self.subTest(code=code):
+                self.build_code = code
+                checks = 0
+
+                def git(root, *args):
+                    nonlocal checks
+                    if args[:3] == ("diff", "--no-ext-diff", "--quiet"):
+                        checks += 1
+                        if checks == 2:
+                            raise OSError(errno.EACCES, "fixture source check denied")
+                    return original_git(root, *args)
+
+                errors = io.StringIO()
+                with (
+                    patch.object(ci, "git", side_effect=git),
+                    contextlib.redirect_stderr(errors),
+                ):
+                    status, result = self.dispatch()
+                self.assertEqual(status, expected)
+                self.assertNotIn("runtime_binary_artifacts", result)
+                self.assertFalse(any(cmd[:2] == ["just", "test"] for cmd in self.calls))
+                diagnostic = json.loads(errors.getvalue().splitlines()[-1])
+                self.assertEqual(
+                    (diagnostic["source_unchanged"], diagnostic["preparation_failed"]),
+                    (None, code != 0),
+                )
 
     def test_recorded_builds_keep_separate_records_and_the_original_test_command(self):
         self.select("codex-core")
