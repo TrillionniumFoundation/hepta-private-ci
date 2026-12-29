@@ -1,0 +1,313 @@
+{
+  "schema": "hepta.topology-cloud-review.v1",
+  "request_id": "ce99-cell-topology-r2-20261229-v1",
+  "state": "COLLECTED",
+  "provider": "colab",
+  "artifact": {
+    "name": "topology-evidence.zip",
+    "bytes": 70820,
+    "sha256": "83f414b3560b08c18c5334552be8ae5bd122016050c6363361f1550357c4f589"
+  },
+  "wrapper_sha256": "947875da3fd404c197bfd48d90ab71f862677c449a2f3b9fd2e654593dfad823",
+  "frozen_commit": "8bab0eae0c975322ba5e0313734268f72fa3f01b",
+  "source_files": {
+    "topology_experiment.py": {
+      "git_blob": "bc3e709c1abb6d6434b322b6c9ff58ea6f4dc8ac",
+      "bytes": 17216,
+      "sha256": "03cf5c75d4b2c3fd936f0ab7934cd9b0aa20afc54be03f05e9966fedcbf9e05a"
+    },
+    "test_topology_experiment.py": {
+      "git_blob": "b81b4b9bff565812fd37d6626f58b8bd23e0cf5a",
+      "bytes": 3564,
+      "sha256": "912f495e4cdc02409a688ae6187783dc36d71a9411200c900852e18ef134c170"
+    },
+    "PROTOCOL.md": {
+      "git_blob": "121bcc242eeff2748b94a209e7cf58202d1ad5c0",
+      "bytes": 4573,
+      "sha256": "48c19bf2ca98c5666b9a07d96784b5627715ccda4c7807fc86b150910d118194"
+    }
+  },
+  "unit_tests": {
+    "run": 5,
+    "successful": true,
+    "failures": 0,
+    "errors": 0
+  },
+  "outcome": {
+    "accelerator_execution_verification": "requires_task_specific_artifact",
+    "accelerator_requested": "cpu",
+    "compute_succeeded": true,
+    "provider_terminal_state": "succeeded"
+  },
+  "release": {
+    "phase": "released",
+    "effect_status": "confirmed"
+  },
+  "summary": {
+    "candidates": 48,
+    "rows": 576,
+    "accepted": 26,
+    "elapsed_seconds": 5.878742570999975,
+    "python": "3.13.18",
+    "numpy": "2.4.6"
+  },
+  "study_summary": [
+    {
+      "context": "factor_cues",
+      "split": "seen",
+      "method": "actual_factor_oracle",
+      "seeds": 24,
+      "mean_mse": 7.141727812890948e-06,
+      "std_mse": 1.6335503848098337e-06,
+      "mean_net_loss": 0.0011717854319532228,
+      "mean_calls": 2
+    },
+    {
+      "context": "factor_cues",
+      "split": "seen",
+      "method": "best_fixed",
+      "seeds": 24,
+      "mean_mse": 0.021780139544184368,
+      "std_mse": 0.004209604402757972,
+      "mean_net_loss": 0.006615034886046093,
+      "mean_calls": 2
+    },
+    {
+      "context": "factor_cues",
+      "split": "seen",
+      "method": "composed_sparse",
+      "seeds": 24,
+      "mean_mse": 7.141727812890948e-06,
+      "std_mse": 1.6335503848098337e-06,
+      "mean_net_loss": 0.0015617854319532228,
+      "mean_calls": 2
+    },
+    {
+      "context": "factor_cues",
+      "split": "seen",
+      "method": "dense_compatible",
+      "seeds": 24,
+      "mean_mse": 1.0758237030483343e-05,
+      "std_mse": 1.468166765065439e-06,
+      "mean_net_loss": 0.012342689559257622,
+      "mean_calls": 20
+    },
+    {
+      "context": "factor_cues",
+      "split": "seen",
+      "method": "observed_route",
+      "seeds": 24,
+      "mean_mse": 9.000330127360097e-06,
+      "std_mse": 5.539895297490712e-06,
+      "mean_net_loss": 0.00156725008253184,
+      "mean_calls": 2
+    },
+    {
+      "context": "factor_cues",
+      "split": "seen",
+      "method": "pooled_head",
+      "seeds": 24,
+      "mean_mse": 0.0034843861744481147,
+      "std_mse": 0.0008369167043228081,
+      "mean_net_loss": 0.0020010965436120286,
+      "mean_calls": 1
+    },
+    {
+      "context": "factor_cues",
+      "split": "unseen",
+      "method": "actual_factor_oracle",
+      "seeds": 24,
+      "mean_mse": 2.8823306238795436e-05,
+      "std_mse": 3.175130200926666e-05,
+      "mean_net_loss": 0.001177205826559699,
+      "mean_calls": 2
+    },
+    {
+      "context": "factor_cues",
+      "split": "unseen",
+      "method": "best_fixed",
+      "seeds": 24,
+      "mean_mse": 0.02917205588463312,
+      "std_mse": 0.007065239523989627,
+      "mean_net_loss": 0.008463013971158282,
+      "mean_calls": 2
+    },
+    {
+      "context": "factor_cues",
+      "split": "unseen",
+      "method": "composed_sparse",
+      "seeds": 24,
+      "mean_mse": 2.9328220101607165e-05,
+      "std_mse": 3.2456671931571305e-05,
+      "mean_net_loss": 0.001567332055025402,
+      "mean_calls": 2
+    },
+    {
+      "context": "factor_cues",
+      "split": "unseen",
+      "method": "dense_compatible",
+      "seeds": 24,
+      "mean_mse": 4.7014987900380465e-05,
+      "std_mse": 3.237289687838821e-05,
+      "mean_net_loss": 0.012351753746975095,
+      "mean_calls": 20
+    },
+    {
+      "context": "factor_cues",
+      "split": "unseen",
+      "method": "observed_route",
+      "seeds": 24,
+      "mean_mse": 0.03354479544034171,
+      "std_mse": 0.006179957797573396,
+      "mean_net_loss": 0.009951198860085428,
+      "mean_calls": 2
+    },
+    {
+      "context": "factor_cues",
+      "split": "unseen",
+      "method": "pooled_head",
+      "seeds": 24,
+      "mean_mse": 0.03648094694570834,
+      "std_mse": 0.009409335274787503,
+      "mean_net_loss": 0.010250236736427084,
+      "mean_calls": 1
+    },
+    {
+      "context": "opaque_pair_cues",
+      "split": "seen",
+      "method": "actual_factor_oracle",
+      "seeds": 24,
+      "mean_mse": 7.141727812890948e-06,
+      "std_mse": 1.6335503848098337e-06,
+      "mean_net_loss": 0.0011717854319532228,
+      "mean_calls": 2
+    },
+    {
+      "context": "opaque_pair_cues",
+      "split": "seen",
+      "method": "best_fixed",
+      "seeds": 24,
+      "mean_mse": 0.021780139544184368,
+      "std_mse": 0.004209604402757972,
+      "mean_net_loss": 0.006615034886046093,
+      "mean_calls": 2
+    },
+    {
+      "context": "opaque_pair_cues",
+      "split": "seen",
+      "method": "composed_sparse",
+      "seeds": 24,
+      "mean_mse": 0.0006815247383343439,
+      "std_mse": 0.0009691118708536581,
+      "mean_net_loss": 0.001730381184583586,
+      "mean_calls": 2
+    },
+    {
+      "context": "opaque_pair_cues",
+      "split": "seen",
+      "method": "dense_compatible",
+      "seeds": 24,
+      "mean_mse": 0.0005554835750622134,
+      "std_mse": 0.0006937201198902135,
+      "mean_net_loss": 0.012478870893765552,
+      "mean_calls": 20
+    },
+    {
+      "context": "opaque_pair_cues",
+      "split": "seen",
+      "method": "observed_route",
+      "seeds": 24,
+      "mean_mse": 8.668096275339078e-05,
+      "std_mse": 0.00015995632975442466,
+      "mean_net_loss": 0.0015866702406883478,
+      "mean_calls": 2
+    },
+    {
+      "context": "opaque_pair_cues",
+      "split": "seen",
+      "method": "pooled_head",
+      "seeds": 24,
+      "mean_mse": 0.0019582288436342907,
+      "std_mse": 0.0008024186756083228,
+      "mean_net_loss": 0.0016195572109085725,
+      "mean_calls": 1
+    },
+    {
+      "context": "opaque_pair_cues",
+      "split": "unseen",
+      "method": "actual_factor_oracle",
+      "seeds": 24,
+      "mean_mse": 2.8823306238795436e-05,
+      "std_mse": 3.175130200926666e-05,
+      "mean_net_loss": 0.001177205826559699,
+      "mean_calls": 2
+    },
+    {
+      "context": "opaque_pair_cues",
+      "split": "unseen",
+      "method": "best_fixed",
+      "seeds": 24,
+      "mean_mse": 0.02917205588463312,
+      "std_mse": 0.007065239523989627,
+      "mean_net_loss": 0.008463013971158282,
+      "mean_calls": 2
+    },
+    {
+      "context": "opaque_pair_cues",
+      "split": "unseen",
+      "method": "composed_sparse",
+      "seeds": 24,
+      "mean_mse": 0.03355469409910561,
+      "std_mse": 0.006267411910530595,
+      "mean_net_loss": 0.009948673524776401,
+      "mean_calls": 2
+    },
+    {
+      "context": "opaque_pair_cues",
+      "split": "unseen",
+      "method": "dense_compatible",
+      "seeds": 24,
+      "mean_mse": 0.029382629724141348,
+      "std_mse": 0.006018013832027856,
+      "mean_net_loss": 0.019685657431035338,
+      "mean_calls": 20
+    },
+    {
+      "context": "opaque_pair_cues",
+      "split": "unseen",
+      "method": "observed_route",
+      "seeds": 24,
+      "mean_mse": 0.0339980783253394,
+      "std_mse": 0.006266673555413666,
+      "mean_net_loss": 0.01006451958133485,
+      "mean_calls": 2
+    },
+    {
+      "context": "opaque_pair_cues",
+      "split": "unseen",
+      "method": "pooled_head",
+      "seeds": 24,
+      "mean_mse": 0.06405103453814882,
+      "std_mse": 0.025109267038539988,
+      "mean_net_loss": 0.017142758634537205,
+      "mean_calls": 1
+    }
+  ],
+  "accepted_by_context": {
+    "factor_cues": 24,
+    "opaque_pair_cues": 2
+  },
+  "reported_cloud_charge": null,
+  "charge_evidence": "provider charge not reported by retained compute receipt",
+  "scope": "synthetic numeric trajectories; declared inference cost only; no real users or teacher API requests",
+  "execution_source_binding": {
+    "planned_source_sha256": "947875da3fd404c197bfd48d90ab71f862677c449a2f3b9fd2e654593dfad823",
+    "retained_frozen_source_sha256": "947875da3fd404c197bfd48d90ab71f862677c449a2f3b9fd2e654593dfad823",
+    "matches_reviewed_wrapper": true,
+    "artifact_module_sha256": "03cf5c75d4b2c3fd936f0ab7934cd9b0aa20afc54be03f05e9966fedcbf9e05a"
+  },
+  "resource_profile": "public-ml-600s-work1g-art32m-v1",
+  "timeout_seconds": 600,
+  "runtime_release_scope": "original provision key verified by existing router before release",
+  "receipt_files_private_retained": true
+}

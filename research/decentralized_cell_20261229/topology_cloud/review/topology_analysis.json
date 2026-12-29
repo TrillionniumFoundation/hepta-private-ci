@@ -1,0 +1,5098 @@
+{
+  "schema": "hepta.topology-posthoc-review.v1",
+  "date": "2026-12-29",
+  "validation": {
+    "candidates": 48,
+    "reporting_rows": 576,
+    "paired_worlds": 24,
+    "csv_json_consistent": true,
+    "saved_summaries_recomputed": true,
+    "operation_counts_and_costs_recomputed": true,
+    "source_pins_match": true,
+    "prefix_fields_consistent": true,
+    "full_prefix_paths_available": false,
+    "frozen_commit": "8bab0eae0c975322ba5e0313734268f72fa3f01b",
+    "input_sha256": {
+      "run/results.json": "18b8a3c942e6256028e4dde7d5dc40d5a55a4f23bf7fb15feeabb17f48deb86b",
+      "run/metrics.csv": "20144b7e68ac74971d893fad4b30dacde6181b13215c1f84c6842757d7a8430b",
+      "CLOUD_REVIEW.json": "cb61c1ec0452d9e7222b8ad10f6c4030304a74bd739f081b47d3b70edafdd191",
+      "frozen/topology_experiment.py": "03cf5c75d4b2c3fd936f0ab7934cd9b0aa20afc54be03f05e9966fedcbf9e05a",
+      "frozen/PROTOCOL.md": "48c19bf2ca98c5666b9a07d96784b5627715ccda4c7807fc86b150910d118194",
+      "topology-evidence.zip": "83f414b3560b08c18c5334552be8ae5bd122016050c6363361f1550357c4f589"
+    },
+    "acceptance": {
+      "factor_cues": 24,
+      "opaque_pair_cues": 2
+    },
+    "log_threshold": 6.866933284461882,
+    "threshold": 960.0
+  },
+  "costs": {
+    "composed_sparse": {
+      "cell_calls": 2,
+      "affine_macs": 102,
+      "other_scalar_units": 10,
+      "scalar_units": 112,
+      "exp_count": 0,
+      "declared_cost": 0.0015600000000000002
+    },
+    "observed_route": {
+      "cell_calls": 2,
+      "affine_macs": 102,
+      "other_scalar_units": 11,
+      "scalar_units": 113,
+      "exp_count": 0,
+      "declared_cost": 0.001565
+    },
+    "best_fixed": {
+      "cell_calls": 2,
+      "affine_macs": 30,
+      "other_scalar_units": 4,
+      "scalar_units": 34,
+      "exp_count": 0,
+      "declared_cost": 0.00117
+    },
+    "pooled_head": {
+      "cell_calls": 1,
+      "affine_macs": 90,
+      "other_scalar_units": 36,
+      "scalar_units": 126,
+      "exp_count": 0,
+      "declared_cost": 0.00113
+    },
+    "dense_compatible": {
+      "cell_calls": 20,
+      "affine_macs": 344,
+      "other_scalar_units": 116,
+      "scalar_units": 460,
+      "exp_count": 8,
+      "declared_cost": 0.01234
+    },
+    "actual_factor_oracle": {
+      "cell_calls": 2,
+      "affine_macs": 30,
+      "other_scalar_units": 4,
+      "scalar_units": 34,
+      "exp_count": 0,
+      "declared_cost": 0.00117
+    }
+  },
+  "summaries": [
+    {
+      "context": "factor_cues",
+      "split": "seen",
+      "method": "composed_sparse",
+      "mse": {
+        "n_worlds": 24,
+        "mean": 7.141727812890948e-06,
+        "sd": 1.6335503848098337e-06,
+        "median": 6.805713168200446e-06,
+        "minimum": 5.046094465131615e-06,
+        "maximum": 1.2061280467740075e-05,
+        "descriptive_bootstrap_95": [
+          6.540378294340705e-06,
+          7.823595669366843e-06
+        ],
+        "positive_worlds": 24,
+        "negative_worlds": 0,
+        "zero_worlds": 0
+      },
+      "net_loss": {
+        "n_worlds": 24,
+        "mean": 0.0015617854319532228,
+        "sd": 4.0838759620244684e-07,
+        "median": 0.0015617014282920502,
+        "minimum": 0.0015612615236162831,
+        "maximum": 0.0015630153201169352,
+        "descriptive_bootstrap_95": [
+          0.0015616350945735853,
+          0.0015619558989173417
+        ],
+        "positive_worlds": 24,
+        "negative_worlds": 0,
+        "zero_worlds": 0
+      },
+      "route_accuracy": {
+        "n_worlds": 24,
+        "mean": 1.0,
+        "sd": 0.0,
+        "median": 1.0,
+        "minimum": 1.0,
+        "maximum": 1.0,
+        "descriptive_bootstrap_95": [
+          1.0,
+          1.0
+        ],
+        "positive_worlds": 24,
+        "negative_worlds": 0,
+        "zero_worlds": 0
+      }
+    },
+    {
+      "context": "factor_cues",
+      "split": "seen",
+      "method": "observed_route",
+      "mse": {
+        "n_worlds": 24,
+        "mean": 9.000330127360097e-06,
+        "sd": 5.539895297490712e-06,
+        "median": 7.39336448941432e-06,
+        "minimum": 5.046094465131615e-06,
+        "maximum": 2.8840017008214744e-05,
+        "descriptive_bootstrap_95": [
+          7.135414252843192e-06,
+          1.1378165905539595e-05
+        ],
+        "positive_worlds": 24,
+        "negative_worlds": 0,
+        "zero_worlds": 0
+      },
+      "net_loss": {
+        "n_worlds": 24,
+        "mean": 0.00156725008253184,
+        "sd": 1.3849738243726602e-06,
+        "median": 0.0015668483411223535,
+        "minimum": 0.001566261523616283,
+        "maximum": 0.0015722100042520537,
+        "descriptive_bootstrap_95": [
+          0.0015667838535632108,
+          0.001567844541476385
+        ],
+        "positive_worlds": 24,
+        "negative_worlds": 0,
+        "zero_worlds": 0
+      }
+    },
+    {
+      "context": "factor_cues",
+      "split": "seen",
+      "method": "best_fixed",
+      "mse": {
+        "n_worlds": 24,
+        "mean": 0.021780139544184368,
+        "sd": 0.004209604402757972,
+        "median": 0.02214814465597266,
+        "minimum": 0.014340451282542618,
+        "maximum": 0.03110466264329565,
+        "descriptive_bootstrap_95": [
+          0.020125571854567703,
+          0.0234615768982285
+        ],
+        "positive_worlds": 24,
+        "negative_worlds": 0,
+        "zero_worlds": 0
+      },
+      "net_loss": {
+        "n_worlds": 24,
+        "mean": 0.006615034886046093,
+        "sd": 0.001052401100689493,
+        "median": 0.006707036163993165,
+        "minimum": 0.004755112820635655,
+        "maximum": 0.008946165660823912,
+        "descriptive_bootstrap_95": [
+          0.006201392963641925,
+          0.007035394224557125
+        ],
+        "positive_worlds": 24,
+        "negative_worlds": 0,
+        "zero_worlds": 0
+      }
+    },
+    {
+      "context": "factor_cues",
+      "split": "seen",
+      "method": "pooled_head",
+      "mse": {
+        "n_worlds": 24,
+        "mean": 0.0034843861744481147,
+        "sd": 0.0008369167043228081,
+        "median": 0.0034793624933158085,
+        "minimum": 0.002097089335211148,
+        "maximum": 0.005625798674254304,
+        "descriptive_bootstrap_95": [
+          0.003157934919580988,
+          0.003814869630874504
+        ],
+        "positive_worlds": 24,
+        "negative_worlds": 0,
+        "zero_worlds": 0
+      },
+      "net_loss": {
+        "n_worlds": 24,
+        "mean": 0.0020010965436120286,
+        "sd": 0.00020922917608070203,
+        "median": 0.001999840623328952,
+        "minimum": 0.0016542723338027869,
+        "maximum": 0.0025364496685635757,
+        "descriptive_bootstrap_95": [
+          0.001919483729895247,
+          0.0020837174077186255
+        ],
+        "positive_worlds": 24,
+        "negative_worlds": 0,
+        "zero_worlds": 0
+      }
+    },
+    {
+      "context": "factor_cues",
+      "split": "seen",
+      "method": "dense_compatible",
+      "mse": {
+        "n_worlds": 24,
+        "mean": 1.0758237030483343e-05,
+        "sd": 1.468166765065439e-06,
+        "median": 1.0597210469173557e-05,
+        "minimum": 8.162274444476003e-06,
+        "maximum": 1.4684588387361073e-05,
+        "descriptive_bootstrap_95": [
+          1.0204988296825719e-05,
+          1.1364021053468395e-05
+        ],
+        "positive_worlds": 24,
+        "negative_worlds": 0,
+        "zero_worlds": 0
+      },
+      "net_loss": {
+        "n_worlds": 24,
+        "mean": 0.012342689559257622,
+        "sd": 3.6704169126638983e-07,
+        "median": 0.012342649302617293,
+        "minimum": 0.012342040568611119,
+        "maximum": 0.01234367114709684,
+        "descriptive_bootstrap_95": [
+          0.012342551247074207,
+          0.012342841005263368
+        ],
+        "positive_worlds": 24,
+        "negative_worlds": 0,
+        "zero_worlds": 0
+      }
+    },
+    {
+      "context": "factor_cues",
+      "split": "seen",
+      "method": "actual_factor_oracle",
+      "mse": {
+        "n_worlds": 24,
+        "mean": 7.141727812890948e-06,
+        "sd": 1.6335503848098337e-06,
+        "median": 6.805713168200446e-06,
+        "minimum": 5.046094465131615e-06,
+        "maximum": 1.2061280467740075e-05,
+        "descriptive_bootstrap_95": [
+          6.540378294340705e-06,
+          7.823595669366843e-06
+        ],
+        "positive_worlds": 24,
+        "negative_worlds": 0,
+        "zero_worlds": 0
+      },
+      "net_loss": {
+        "n_worlds": 24,
+        "mean": 0.0011717854319532228,
+        "sd": 4.0838759620244684e-07,
+        "median": 0.00117170142829205,
+        "minimum": 0.001171261523616283,
+        "maximum": 0.001173015320116935,
+        "descriptive_bootstrap_95": [
+          0.0011716350945735854,
+          0.0011719558989173417
+        ],
+        "positive_worlds": 24,
+        "negative_worlds": 0,
+        "zero_worlds": 0
+      }
+    },
+    {
+      "context": "factor_cues",
+      "split": "unseen",
+      "method": "composed_sparse",
+      "mse": {
+        "n_worlds": 24,
+        "mean": 2.9328220101607165e-05,
+        "sd": 3.2456671931571305e-05,
+        "median": 1.7926116453933462e-05,
+        "minimum": 7.593842264340846e-06,
+        "maximum": 0.00016127488144719007,
+        "descriptive_bootstrap_95": [
+          1.8994720095341288e-05,
+          4.419688704241402e-05
+        ],
+        "positive_worlds": 24,
+        "negative_worlds": 0,
+        "zero_worlds": 0
+      },
+      "net_loss": {
+        "n_worlds": 24,
+        "mean": 0.001567332055025402,
+        "sd": 8.114167982892803e-06,
+        "median": 0.0015644815291134834,
+        "minimum": 0.0015618984605660854,
+        "maximum": 0.0016003187203617977,
+        "descriptive_bootstrap_95": [
+          0.0015647486800238356,
+          0.0015710492217606037
+        ],
+        "positive_worlds": 24,
+        "negative_worlds": 0,
+        "zero_worlds": 0
+      },
+      "route_accuracy": {
+        "n_worlds": 24,
+        "mean": 0.9999593098958334,
+        "sd": 0.00013785637269855467,
+        "median": 1.0,
+        "minimum": 0.99951171875,
+        "maximum": 1.0,
+        "descriptive_bootstrap_95": [
+          0.9998982747395834,
+          1.0
+        ],
+        "positive_worlds": 24,
+        "negative_worlds": 0,
+        "zero_worlds": 0
+      }
+    },
+    {
+      "context": "factor_cues",
+      "split": "unseen",
+      "method": "observed_route",
+      "mse": {
+        "n_worlds": 24,
+        "mean": 0.03354479544034171,
+        "sd": 0.006179957797573396,
+        "median": 0.03331189485521413,
+        "minimum": 0.021560678136084692,
+        "maximum": 0.04556716407001675,
+        "descriptive_bootstrap_95": [
+          0.031140531142107266,
+          0.036011294137920494
+        ],
+        "positive_worlds": 24,
+        "negative_worlds": 0,
+        "zero_worlds": 0
+      },
+      "net_loss": {
+        "n_worlds": 24,
+        "mean": 0.009951198860085428,
+        "sd": 0.001544989449393349,
+        "median": 0.009892973713803533,
+        "minimum": 0.006955169534021173,
+        "maximum": 0.012956791017504188,
+        "descriptive_bootstrap_95": [
+          0.009350132785526818,
+          0.010567823534480124
+        ],
+        "positive_worlds": 24,
+        "negative_worlds": 0,
+        "zero_worlds": 0
+      }
+    },
+    {
+      "context": "factor_cues",
+      "split": "unseen",
+      "method": "best_fixed",
+      "mse": {
+        "n_worlds": 24,
+        "mean": 0.02917205588463312,
+        "sd": 0.007065239523989627,
+        "median": 0.02798726765532725,
+        "minimum": 0.016520464960501424,
+        "maximum": 0.04387336669446856,
+        "descriptive_bootstrap_95": [
+          0.02647502174043513,
+          0.032001772139244385
+        ],
+        "positive_worlds": 24,
+        "negative_worlds": 0,
+        "zero_worlds": 0
+      },
+      "net_loss": {
+        "n_worlds": 24,
+        "mean": 0.008463013971158282,
+        "sd": 0.001766309880997407,
+        "median": 0.008166816913831813,
+        "minimum": 0.005300116240125356,
+        "maximum": 0.012138341673617142,
+        "descriptive_bootstrap_95": [
+          0.007788755435108785,
+          0.009170443034811094
+        ],
+        "positive_worlds": 24,
+        "negative_worlds": 0,
+        "zero_worlds": 0
+      }
+    },
+    {
+      "context": "factor_cues",
+      "split": "unseen",
+      "method": "pooled_head",
+      "mse": {
+        "n_worlds": 24,
+        "mean": 0.03648094694570834,
+        "sd": 0.009409335274787503,
+        "median": 0.03479699853516666,
+        "minimum": 0.020240839560015253,
+        "maximum": 0.05505190728616903,
+        "descriptive_bootstrap_95": [
+          0.0328800704510182,
+          0.04028355144727883
+        ],
+        "positive_worlds": 24,
+        "negative_worlds": 0,
+        "zero_worlds": 0
+      },
+      "net_loss": {
+        "n_worlds": 24,
+        "mean": 0.010250236736427084,
+        "sd": 0.0023523338186968753,
+        "median": 0.009829249633791663,
+        "minimum": 0.006190209890003813,
+        "maximum": 0.014892976821542257,
+        "descriptive_bootstrap_95": [
+          0.009350017612754549,
+          0.011200887861819709
+        ],
+        "positive_worlds": 24,
+        "negative_worlds": 0,
+        "zero_worlds": 0
+      }
+    },
+    {
+      "context": "factor_cues",
+      "split": "unseen",
+      "method": "dense_compatible",
+      "mse": {
+        "n_worlds": 24,
+        "mean": 4.7014987900380465e-05,
+        "sd": 3.237289687838821e-05,
+        "median": 3.698364612091708e-05,
+        "minimum": 2.1924351825721004e-05,
+        "maximum": 0.0001750845650078072,
+        "descriptive_bootstrap_95": [
+          3.653495690285268e-05,
+          6.167676652343904e-05
+        ],
+        "positive_worlds": 24,
+        "negative_worlds": 0,
+        "zero_worlds": 0
+      },
+      "net_loss": {
+        "n_worlds": 24,
+        "mean": 0.012351753746975095,
+        "sd": 8.093224219597205e-06,
+        "median": 0.012349245911530228,
+        "minimum": 0.01234548108795643,
+        "maximum": 0.012383771141251953,
+        "descriptive_bootstrap_95": [
+          0.012349133739225714,
+          0.01235541919163086
+        ],
+        "positive_worlds": 24,
+        "negative_worlds": 0,
+        "zero_worlds": 0
+      }
+    },
+    {
+      "context": "factor_cues",
+      "split": "unseen",
+      "method": "actual_factor_oracle",
+      "mse": {
+        "n_worlds": 24,
+        "mean": 2.8823306238795436e-05,
+        "sd": 3.175130200926666e-05,
+        "median": 1.7926116453933462e-05,
+        "minimum": 7.593842264340846e-06,
+        "maximum": 0.00015642797602782133,
+        "descriptive_bootstrap_95": [
+          1.8612374959556836e-05,
+          4.33013062635585e-05
+        ],
+        "positive_worlds": 24,
+        "negative_worlds": 0,
+        "zero_worlds": 0
+      },
+      "net_loss": {
+        "n_worlds": 24,
+        "mean": 0.001177205826559699,
+        "sd": 7.937825502316671e-06,
+        "median": 0.0011744815291134833,
+        "minimum": 0.0011718984605660853,
+        "maximum": 0.0012091069940069555,
+        "descriptive_bootstrap_95": [
+          0.0011746530937398892,
+          0.0011808253265658895
+        ],
+        "positive_worlds": 24,
+        "negative_worlds": 0,
+        "zero_worlds": 0
+      }
+    },
+    {
+      "context": "opaque_pair_cues",
+      "split": "seen",
+      "method": "composed_sparse",
+      "mse": {
+        "n_worlds": 24,
+        "mean": 0.0006815247383343439,
+        "sd": 0.0009691118708536581,
+        "median": 0.00019261342638181604,
+        "minimum": 6.649593012338382e-06,
+        "maximum": 0.003106055006533934,
+        "descriptive_bootstrap_95": [
+          0.0003293612479121539,
+          0.0010838757358993356
+        ],
+        "positive_worlds": 24,
+        "negative_worlds": 0,
+        "zero_worlds": 0
+      },
+      "net_loss": {
+        "n_worlds": 24,
+        "mean": 0.001730381184583586,
+        "sd": 0.00024227796771341453,
+        "median": 0.0016081533565954543,
+        "minimum": 0.0015616623982530847,
+        "maximum": 0.002336513751633484,
+        "descriptive_bootstrap_95": [
+          0.0016423403119780386,
+          0.001830968933974834
+        ],
+        "positive_worlds": 24,
+        "negative_worlds": 0,
+        "zero_worlds": 0
+      },
+      "route_accuracy": {
+        "n_worlds": 24,
+        "mean": 0.9817911783854166,
+        "sd": 0.02396949130856052,
+        "median": 0.992431640625,
+        "minimum": 0.9130859375,
+        "maximum": 1.0,
+        "descriptive_bootstrap_95": [
+          0.9718221028645834,
+          0.9904586791992187
+        ],
+        "positive_worlds": 24,
+        "negative_worlds": 0,
+        "zero_worlds": 0
+      }
+    },
+    {
+      "context": "opaque_pair_cues",
+      "split": "seen",
+      "method": "observed_route",
+      "mse": {
+        "n_worlds": 24,
+        "mean": 8.668096275339078e-05,
+        "sd": 0.00015995632975442466,
+        "median": 9.022145573869222e-06,
+        "minimum": 5.466298253448848e-06,
+        "maximum": 0.0005488975780543781,
+        "descriptive_bootstrap_95": [
+          3.1071883026701084e-05,
+          0.00015589059686562282
+        ],
+        "positive_worlds": 24,
+        "negative_worlds": 0,
+        "zero_worlds": 0
+      },
+      "net_loss": {
+        "n_worlds": 24,
+        "mean": 0.0015866702406883478,
+        "sd": 3.9989082438606166e-05,
+        "median": 0.0015672555363934674,
+        "minimum": 0.0015663665745633622,
+        "maximum": 0.0017022243945135945,
+        "descriptive_bootstrap_95": [
+          0.001572767970756675,
+          0.0016039726492164058
+        ],
+        "positive_worlds": 24,
+        "negative_worlds": 0,
+        "zero_worlds": 0
+      }
+    },
+    {
+      "context": "opaque_pair_cues",
+      "split": "seen",
+      "method": "best_fixed",
+      "mse": {
+        "n_worlds": 24,
+        "mean": 0.021780139544184368,
+        "sd": 0.004209604402757972,
+        "median": 0.02214814465597266,
+        "minimum": 0.014340451282542618,
+        "maximum": 0.03110466264329565,
+        "descriptive_bootstrap_95": [
+          0.020125571854567703,
+          0.0234615768982285
+        ],
+        "positive_worlds": 24,
+        "negative_worlds": 0,
+        "zero_worlds": 0
+      },
+      "net_loss": {
+        "n_worlds": 24,
+        "mean": 0.006615034886046093,
+        "sd": 0.001052401100689493,
+        "median": 0.006707036163993165,
+        "minimum": 0.004755112820635655,
+        "maximum": 0.008946165660823912,
+        "descriptive_bootstrap_95": [
+          0.006201392963641925,
+          0.007035394224557125
+        ],
+        "positive_worlds": 24,
+        "negative_worlds": 0,
+        "zero_worlds": 0
+      }
+    },
+    {
+      "context": "opaque_pair_cues",
+      "split": "seen",
+      "method": "pooled_head",
+      "mse": {
+        "n_worlds": 24,
+        "mean": 0.0019582288436342907,
+        "sd": 0.0008024186756083228,
+        "median": 0.00196514538996933,
+        "minimum": 0.0007259961110035716,
+        "maximum": 0.004179989768383867,
+        "descriptive_bootstrap_95": [
+          0.0016555047192136714,
+          0.0022851584866117247
+        ],
+        "positive_worlds": 24,
+        "negative_worlds": 0,
+        "zero_worlds": 0
+      },
+      "net_loss": {
+        "n_worlds": 24,
+        "mean": 0.0016195572109085725,
+        "sd": 0.0002006046689020807,
+        "median": 0.0016212863474923324,
+        "minimum": 0.0013114990277508928,
+        "maximum": 0.0021749974420959667,
+        "descriptive_bootstrap_95": [
+          0.0015438761798034174,
+          0.001701289621652931
+        ],
+        "positive_worlds": 24,
+        "negative_worlds": 0,
+        "zero_worlds": 0
+      }
+    },
+    {
+      "context": "opaque_pair_cues",
+      "split": "seen",
+      "method": "dense_compatible",
+      "mse": {
+        "n_worlds": 24,
+        "mean": 0.0005554835750622134,
+        "sd": 0.0006937201198902135,
+        "median": 0.0002813997423305269,
+        "minimum": 8.093497762908652e-06,
+        "maximum": 0.0023479681239635944,
+        "descriptive_bootstrap_95": [
+          0.00030197151891580307,
+          0.000845237495984303
+        ],
+        "positive_worlds": 24,
+        "negative_worlds": 0,
+        "zero_worlds": 0
+      },
+      "net_loss": {
+        "n_worlds": 24,
+        "mean": 0.012478870893765552,
+        "sd": 0.00017343002997255357,
+        "median": 0.012410349935582633,
+        "minimum": 0.012342023374440727,
+        "maximum": 0.012926992030990899,
+        "descriptive_bootstrap_95": [
+          0.012415492879728951,
+          0.012551309373996079
+        ],
+        "positive_worlds": 24,
+        "negative_worlds": 0,
+        "zero_worlds": 0
+      }
+    },
+    {
+      "context": "opaque_pair_cues",
+      "split": "seen",
+      "method": "actual_factor_oracle",
+      "mse": {
+        "n_worlds": 24,
+        "mean": 7.141727812890948e-06,
+        "sd": 1.6335503848098337e-06,
+        "median": 6.805713168200446e-06,
+        "minimum": 5.046094465131615e-06,
+        "maximum": 1.2061280467740075e-05,
+        "descriptive_bootstrap_95": [
+          6.540378294340705e-06,
+          7.823595669366843e-06
+        ],
+        "positive_worlds": 24,
+        "negative_worlds": 0,
+        "zero_worlds": 0
+      },
+      "net_loss": {
+        "n_worlds": 24,
+        "mean": 0.0011717854319532228,
+        "sd": 4.0838759620244684e-07,
+        "median": 0.00117170142829205,
+        "minimum": 0.001171261523616283,
+        "maximum": 0.001173015320116935,
+        "descriptive_bootstrap_95": [
+          0.0011716350945735854,
+          0.0011719558989173417
+        ],
+        "positive_worlds": 24,
+        "negative_worlds": 0,
+        "zero_worlds": 0
+      }
+    },
+    {
+      "context": "opaque_pair_cues",
+      "split": "unseen",
+      "method": "composed_sparse",
+      "mse": {
+        "n_worlds": 24,
+        "mean": 0.03355469409910561,
+        "sd": 0.006267411910530595,
+        "median": 0.03338689479623158,
+        "minimum": 0.018855999514142723,
+        "maximum": 0.04698832289608736,
+        "descriptive_bootstrap_95": [
+          0.03109769627419565,
+          0.036033307245208354
+        ],
+        "positive_worlds": 24,
+        "negative_worlds": 0,
+        "zero_worlds": 0
+      },
+      "net_loss": {
+        "n_worlds": 24,
+        "mean": 0.009948673524776401,
+        "sd": 0.0015668529776326492,
+        "median": 0.009906723699057898,
+        "minimum": 0.0062739998785356806,
+        "maximum": 0.013307080724021841,
+        "descriptive_bootstrap_95": [
+          0.009334424068548912,
+          0.010568326811302091
+        ],
+        "positive_worlds": 24,
+        "negative_worlds": 0,
+        "zero_worlds": 0
+      },
+      "route_accuracy": {
+        "n_worlds": 24,
+        "mean": 0.015625,
+        "sd": 0.026039233992467735,
+        "median": 0.0009765625,
+        "minimum": 0.0,
+        "maximum": 0.0859375,
+        "descriptive_bootstrap_95": [
+          0.00634765625,
+          0.026367696126302038
+        ],
+        "positive_worlds": 13,
+        "negative_worlds": 0,
+        "zero_worlds": 11
+      }
+    },
+    {
+      "context": "opaque_pair_cues",
+      "split": "unseen",
+      "method": "observed_route",
+      "mse": {
+        "n_worlds": 24,
+        "mean": 0.0339980783253394,
+        "sd": 0.006266673555413666,
+        "median": 0.03341105574869167,
+        "minimum": 0.021920228257135195,
+        "maximum": 0.04618166139971148,
+        "descriptive_bootstrap_95": [
+          0.03156127520735908,
+          0.03649550383865357
+        ],
+        "positive_worlds": 24,
+        "negative_worlds": 0,
+        "zero_worlds": 0
+      },
+      "net_loss": {
+        "n_worlds": 24,
+        "mean": 0.01006451958133485,
+        "sd": 0.0015666683888534167,
+        "median": 0.009917763937172919,
+        "minimum": 0.007045057064283799,
+        "maximum": 0.01311041534992787,
+        "descriptive_bootstrap_95": [
+          0.009455318801839769,
+          0.010688875959663393
+        ],
+        "positive_worlds": 24,
+        "negative_worlds": 0,
+        "zero_worlds": 0
+      }
+    },
+    {
+      "context": "opaque_pair_cues",
+      "split": "unseen",
+      "method": "best_fixed",
+      "mse": {
+        "n_worlds": 24,
+        "mean": 0.02917205588463312,
+        "sd": 0.007065239523989627,
+        "median": 0.02798726765532725,
+        "minimum": 0.016520464960501424,
+        "maximum": 0.04387336669446856,
+        "descriptive_bootstrap_95": [
+          0.02647502174043513,
+          0.032001772139244385
+        ],
+        "positive_worlds": 24,
+        "negative_worlds": 0,
+        "zero_worlds": 0
+      },
+      "net_loss": {
+        "n_worlds": 24,
+        "mean": 0.008463013971158282,
+        "sd": 0.001766309880997407,
+        "median": 0.008166816913831813,
+        "minimum": 0.005300116240125356,
+        "maximum": 0.012138341673617142,
+        "descriptive_bootstrap_95": [
+          0.007788755435108785,
+          0.009170443034811094
+        ],
+        "positive_worlds": 24,
+        "negative_worlds": 0,
+        "zero_worlds": 0
+      }
+    },
+    {
+      "context": "opaque_pair_cues",
+      "split": "unseen",
+      "method": "pooled_head",
+      "mse": {
+        "n_worlds": 24,
+        "mean": 0.06405103453814882,
+        "sd": 0.025109267038539988,
+        "median": 0.06141041600274812,
+        "minimum": 0.032641525480005235,
+        "maximum": 0.14944205594266752,
+        "descriptive_bootstrap_95": [
+          0.05495217455897451,
+          0.07456877161489689
+        ],
+        "positive_worlds": 24,
+        "negative_worlds": 0,
+        "zero_worlds": 0
+      },
+      "net_loss": {
+        "n_worlds": 24,
+        "mean": 0.017142758634537205,
+        "sd": 0.006277316759634996,
+        "median": 0.016482604000687028,
+        "minimum": 0.009290381370001308,
+        "maximum": 0.03849051398566688,
+        "descriptive_bootstrap_95": [
+          0.014868043639743627,
+          0.01977219290372422
+        ],
+        "positive_worlds": 24,
+        "negative_worlds": 0,
+        "zero_worlds": 0
+      }
+    },
+    {
+      "context": "opaque_pair_cues",
+      "split": "unseen",
+      "method": "dense_compatible",
+      "mse": {
+        "n_worlds": 24,
+        "mean": 0.029382629724141348,
+        "sd": 0.006018013832027856,
+        "median": 0.028597040480697205,
+        "minimum": 0.01648640493501175,
+        "maximum": 0.04228252318882592,
+        "descriptive_bootstrap_95": [
+          0.027038132379421213,
+          0.031777880558021054
+        ],
+        "positive_worlds": 24,
+        "negative_worlds": 0,
+        "zero_worlds": 0
+      },
+      "net_loss": {
+        "n_worlds": 24,
+        "mean": 0.019685657431035338,
+        "sd": 0.0015045034580069643,
+        "median": 0.019489260120174302,
+        "minimum": 0.01646160123375294,
+        "maximum": 0.022910630797206483,
+        "descriptive_bootstrap_95": [
+          0.019099533094855303,
+          0.02028447013950526
+        ],
+        "positive_worlds": 24,
+        "negative_worlds": 0,
+        "zero_worlds": 0
+      }
+    },
+    {
+      "context": "opaque_pair_cues",
+      "split": "unseen",
+      "method": "actual_factor_oracle",
+      "mse": {
+        "n_worlds": 24,
+        "mean": 2.8823306238795436e-05,
+        "sd": 3.175130200926666e-05,
+        "median": 1.7926116453933462e-05,
+        "minimum": 7.593842264340846e-06,
+        "maximum": 0.00015642797602782133,
+        "descriptive_bootstrap_95": [
+          1.8612374959556836e-05,
+          4.33013062635585e-05
+        ],
+        "positive_worlds": 24,
+        "negative_worlds": 0,
+        "zero_worlds": 0
+      },
+      "net_loss": {
+        "n_worlds": 24,
+        "mean": 0.001177205826559699,
+        "sd": 7.937825502316671e-06,
+        "median": 0.0011744815291134833,
+        "minimum": 0.0011718984605660853,
+        "maximum": 0.0012091069940069555,
+        "descriptive_bootstrap_95": [
+          0.0011746530937398892,
+          0.0011808253265658895
+        ],
+        "positive_worlds": 24,
+        "negative_worlds": 0,
+        "zero_worlds": 0
+      }
+    }
+  ],
+  "paired_method_differences": [
+    {
+      "context": "factor_cues",
+      "split": "seen",
+      "comparator": "observed_route",
+      "definition": "comparator minus composed_sparse; positive favors sparse",
+      "mse": {
+        "n_worlds": 24,
+        "mean": 1.8586023144691497e-06,
+        "sd": 5.5663184791101916e-06,
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 2.3245703938104424e-05,
+        "descriptive_bootstrap_95": [
+          0.0,
+          4.315403489946138e-06
+        ],
+        "positive_worlds": 3,
+        "negative_worlds": 0,
+        "zero_worlds": 21
+      },
+      "net_loss": {
+        "n_worlds": 24,
+        "mean": 5.464650578617084e-06,
+        "sd": 1.3915796197775547e-06,
+        "median": 4.999999999999796e-06,
+        "minimum": 4.999999999999796e-06,
+        "maximum": 1.0811425984525976e-05,
+        "descriptive_bootstrap_95": [
+          4.999999999999796e-06,
+          6.078850872486329e-06
+        ],
+        "positive_worlds": 24,
+        "negative_worlds": 0,
+        "zero_worlds": 0
+      }
+    },
+    {
+      "context": "factor_cues",
+      "split": "seen",
+      "comparator": "best_fixed",
+      "definition": "comparator minus composed_sparse; positive favors sparse",
+      "mse": {
+        "n_worlds": 24,
+        "mean": 0.021772997816371476,
+        "sd": 0.004209495902862096,
+        "median": 0.022140401744001895,
+        "minimum": 0.01433414382851272,
+        "maximum": 0.031096581890435637,
+        "descriptive_bootstrap_95": [
+          0.02011837217043771,
+          0.023454469095947318
+        ],
+        "positive_worlds": 24,
+        "negative_worlds": 0,
+        "zero_worlds": 0
+      },
+      "net_loss": {
+        "n_worlds": 24,
+        "mean": 0.005053249454092869,
+        "sd": 0.001052373975715524,
+        "median": 0.005145100436000474,
+        "minimum": 0.00319353595712818,
+        "maximum": 0.007384145472608908,
+        "descriptive_bootstrap_95": [
+          0.004639593042609427,
+          0.005473617273986831
+        ],
+        "positive_worlds": 24,
+        "negative_worlds": 0,
+        "zero_worlds": 0
+      }
+    },
+    {
+      "context": "factor_cues",
+      "split": "seen",
+      "comparator": "pooled_head",
+      "definition": "comparator minus composed_sparse; positive favors sparse",
+      "mse": {
+        "n_worlds": 24,
+        "mean": 0.003477244446635224,
+        "sd": 0.0008373619863766214,
+        "median": 0.003471896298145523,
+        "minimum": 0.002088859194117917,
+        "maximum": 0.005620013222992532,
+        "descriptive_bootstrap_95": [
+          0.003150583514089526,
+          0.0038081110308204524
+        ],
+        "positive_worlds": 24,
+        "negative_worlds": 0,
+        "zero_worlds": 0
+      },
+      "net_loss": {
+        "n_worlds": 24,
+        "mean": 0.0004393111116588058,
+        "sd": 0.0002093404965941553,
+        "median": 0.00043797407453638037,
+        "minimum": 9.221479852947884e-05,
+        "maximum": 0.0009750033057481324,
+        "descriptive_bootstrap_95": [
+          0.0003576458785223811,
+          0.0005220277577051128
+        ],
+        "positive_worlds": 24,
+        "negative_worlds": 0,
+        "zero_worlds": 0
+      }
+    },
+    {
+      "context": "factor_cues",
+      "split": "seen",
+      "comparator": "dense_compatible",
+      "definition": "comparator minus composed_sparse; positive favors sparse",
+      "mse": {
+        "n_worlds": 24,
+        "mean": 3.6165092175923927e-06,
+        "sd": 8.459096964108594e-07,
+        "median": 3.427235730996096e-06,
+        "minimum": 2.41585216496583e-06,
+        "maximum": 6.043275789000647e-06,
+        "descriptive_bootstrap_95": [
+          3.3069597616717864e-06,
+          3.973249956823536e-06
+        ],
+        "positive_worlds": 24,
+        "negative_worlds": 0,
+        "zero_worlds": 0
+      },
+      "net_loss": {
+        "n_worlds": 24,
+        "mean": 0.010780904127304397,
+        "sd": 2.1147742410270471e-07,
+        "median": 0.010780856808932749,
+        "minimum": 0.01078060396304124,
+        "maximum": 0.01078151081894725,
+        "descriptive_bootstrap_95": [
+          0.010780826739940417,
+          0.010780993312489206
+        ],
+        "positive_worlds": 24,
+        "negative_worlds": 0,
+        "zero_worlds": 0
+      }
+    },
+    {
+      "context": "factor_cues",
+      "split": "seen",
+      "comparator": "actual_factor_oracle",
+      "definition": "comparator minus composed_sparse; positive favors sparse",
+      "mse": {
+        "n_worlds": 24,
+        "mean": 0.0,
+        "sd": 0.0,
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0,
+        "descriptive_bootstrap_95": [
+          0.0,
+          0.0
+        ],
+        "positive_worlds": 0,
+        "negative_worlds": 0,
+        "zero_worlds": 24
+      },
+      "net_loss": {
+        "n_worlds": 24,
+        "mean": -0.00039000000000000016,
+        "sd": 0.0,
+        "median": -0.00039000000000000016,
+        "minimum": -0.00039000000000000016,
+        "maximum": -0.00039000000000000016,
+        "descriptive_bootstrap_95": [
+          -0.00039000000000000016,
+          -0.00039000000000000016
+        ],
+        "positive_worlds": 0,
+        "negative_worlds": 24,
+        "zero_worlds": 0
+      }
+    },
+    {
+      "context": "factor_cues",
+      "split": "unseen",
+      "comparator": "observed_route",
+      "definition": "comparator minus composed_sparse; positive favors sparse",
+      "mse": {
+        "n_worlds": 24,
+        "mean": 0.033515467220240104,
+        "sd": 0.006177567221251865,
+        "median": 0.0332991807961899,
+        "minimum": 0.021546795359062707,
+        "maximum": 0.045552030558881886,
+        "descriptive_bootstrap_95": [
+          0.031110210773580088,
+          0.0359831767393496
+        ],
+        "positive_worlds": 24,
+        "negative_worlds": 0,
+        "zero_worlds": 0
+      },
+      "net_loss": {
+        "n_worlds": 24,
+        "mean": 0.008383866805060026,
+        "sd": 0.0015443918053129663,
+        "median": 0.008329795199047476,
+        "minimum": 0.0053916988397656775,
+        "maximum": 0.011393007639720471,
+        "descriptive_bootstrap_95": [
+          0.007782552693395023,
+          0.0090007941848374
+        ],
+        "positive_worlds": 24,
+        "negative_worlds": 0,
+        "zero_worlds": 0
+      }
+    },
+    {
+      "context": "factor_cues",
+      "split": "unseen",
+      "comparator": "best_fixed",
+      "definition": "comparator minus composed_sparse; positive favors sparse",
+      "mse": {
+        "n_worlds": 24,
+        "mean": 0.029142727664531517,
+        "sd": 0.007061833369183867,
+        "median": 0.027932363327626004,
+        "minimum": 0.016499289283913508,
+        "maximum": 0.04384301661669189,
+        "descriptive_bootstrap_95": [
+          0.026447680359532103,
+          0.031974725944953944
+        ],
+        "positive_worlds": 24,
+        "negative_worlds": 0,
+        "zero_worlds": 0
+      },
+      "net_loss": {
+        "n_worlds": 24,
+        "mean": 0.006895681916132879,
+        "sd": 0.0017654583422959667,
+        "median": 0.0065930908319065,
+        "minimum": 0.003734822320978377,
+        "maximum": 0.010570754154172973,
+        "descriptive_bootstrap_95": [
+          0.006221920089883025,
+          0.007603681486238486
+        ],
+        "positive_worlds": 24,
+        "negative_worlds": 0,
+        "zero_worlds": 0
+      }
+    },
+    {
+      "context": "factor_cues",
+      "split": "unseen",
+      "comparator": "pooled_head",
+      "definition": "comparator minus composed_sparse; positive favors sparse",
+      "mse": {
+        "n_worlds": 24,
+        "mean": 0.036451618725606726,
+        "sd": 0.009410614391143313,
+        "median": 0.034712564173310895,
+        "minimum": 0.020226956782993268,
+        "maximum": 0.055036773775034166,
+        "descriptive_bootstrap_95": [
+          0.032849558737408684,
+          0.040255786290080295
+        ],
+        "positive_worlds": 24,
+        "negative_worlds": 0,
+        "zero_worlds": 0
+      },
+      "net_loss": {
+        "n_worlds": 24,
+        "mean": 0.008682904681401682,
+        "sd": 0.0023526535977858283,
+        "median": 0.00824814104332772,
+        "minimum": 0.004626739195748317,
+        "maximum": 0.01332919344375854,
+        "descriptive_bootstrap_95": [
+          0.007782389684352171,
+          0.009633946572520074
+        ],
+        "positive_worlds": 24,
+        "negative_worlds": 0,
+        "zero_worlds": 0
+      }
+    },
+    {
+      "context": "factor_cues",
+      "split": "unseen",
+      "comparator": "dense_compatible",
+      "definition": "comparator minus composed_sparse; positive favors sparse",
+      "mse": {
+        "n_worlds": 24,
+        "mean": 1.76867677987733e-05,
+        "sd": 3.570713881992972e-06,
+        "median": 1.8035481492903836e-05,
+        "minimum": 1.2150310471624572e-05,
+        "maximum": 2.4927626159472166e-05,
+        "descriptive_bootstrap_95": [
+          1.6330690915858134e-05,
+          1.911501858506134e-05
+        ],
+        "positive_worlds": 24,
+        "negative_worlds": 0,
+        "zero_worlds": 0
+      },
+      "net_loss": {
+        "n_worlds": 24,
+        "mean": 0.010784421691949694,
+        "sd": 8.926784704982297e-07,
+        "median": 0.010784508870373225,
+        "minimum": 0.010783037577617907,
+        "maximum": 0.010786231906539868,
+        "descriptive_bootstrap_95": [
+          0.010784082672728967,
+          0.010784778754646266
+        ],
+        "positive_worlds": 24,
+        "negative_worlds": 0,
+        "zero_worlds": 0
+      }
+    },
+    {
+      "context": "factor_cues",
+      "split": "unseen",
+      "comparator": "actual_factor_oracle",
+      "definition": "comparator minus composed_sparse; positive favors sparse",
+      "mse": {
+        "n_worlds": 24,
+        "mean": -5.049138628117326e-07,
+        "sd": 1.7475674740492293e-06,
+        "median": 0.0,
+        "minimum": -7.271027288112842e-06,
+        "maximum": 0.0,
+        "descriptive_bootstrap_95": [
+          -1.3127871959615001e-06,
+          0.0
+        ],
+        "positive_worlds": 0,
+        "negative_worlds": 2,
+        "zero_worlds": 22
+      },
+      "net_loss": {
+        "n_worlds": 24,
+        "mean": -0.0003901262284657031,
+        "sd": 4.368918685123095e-07,
+        "median": -0.00039000000000000016,
+        "minimum": -0.0003918177568220285,
+        "maximum": -0.00039000000000000016,
+        "descriptive_bootstrap_95": [
+          -0.00039032819679899047,
+          -0.00039000000000000016
+        ],
+        "positive_worlds": 0,
+        "negative_worlds": 24,
+        "zero_worlds": 0
+      }
+    },
+    {
+      "context": "opaque_pair_cues",
+      "split": "seen",
+      "comparator": "observed_route",
+      "definition": "comparator minus composed_sparse; positive favors sparse",
+      "mse": {
+        "n_worlds": 24,
+        "mean": -0.0005948437755809531,
+        "sd": 0.0009271381476483824,
+        "median": -0.00013947094379540543,
+        "minimum": -0.003097037885056502,
+        "maximum": 0.0001497346368806784,
+        "descriptive_bootstrap_95": [
+          -0.0009845370175273099,
+          -0.000259995379429801
+        ],
+        "positive_worlds": 4,
+        "negative_worlds": 18,
+        "zero_worlds": 2
+      },
+      "net_loss": {
+        "n_worlds": 24,
+        "mean": -0.00014371094389523846,
+        "sd": 0.00023178453691209564,
+        "median": -2.98677359488516e-05,
+        "minimum": -0.0007692594712641258,
+        "maximum": 4.243365922016948e-05,
+        "descriptive_bootstrap_95": [
+          -0.0002411342543818277,
+          -5.9998844857450435e-05
+        ],
+        "positive_worlds": 7,
+        "negative_worlds": 17,
+        "zero_worlds": 0
+      }
+    },
+    {
+      "context": "opaque_pair_cues",
+      "split": "seen",
+      "comparator": "best_fixed",
+      "definition": "comparator minus composed_sparse; positive favors sparse",
+      "mse": {
+        "n_worlds": 24,
+        "mean": 0.021098614805850024,
+        "sd": 0.003949681708354538,
+        "median": 0.022140401744001895,
+        "minimum": 0.014214926993020358,
+        "maximum": 0.027998607636761718,
+        "descriptive_bootstrap_95": [
+          0.019536431477485433,
+          0.022651609436697532
+        ],
+        "positive_worlds": 24,
+        "negative_worlds": 0,
+        "zero_worlds": 0
+      },
+      "net_loss": {
+        "n_worlds": 24,
+        "mean": 0.004884653701462506,
+        "sd": 0.0009874204270886343,
+        "median": 0.005145100436000474,
+        "minimum": 0.0031637317482550893,
+        "maximum": 0.006609651909190428,
+        "descriptive_bootstrap_95": [
+          0.0044941078693713585,
+          0.005272902359174382
+        ],
+        "positive_worlds": 24,
+        "negative_worlds": 0,
+        "zero_worlds": 0
+      }
+    },
+    {
+      "context": "opaque_pair_cues",
+      "split": "seen",
+      "comparator": "pooled_head",
+      "definition": "comparator minus composed_sparse; positive favors sparse",
+      "mse": {
+        "n_worlds": 24,
+        "mean": 0.001276704105299947,
+        "sd": 0.0007938653227696618,
+        "median": 0.001208787408471293,
+        "minimum": -0.0008087009078307501,
+        "maximum": 0.0028597626058327412,
+        "descriptive_bootstrap_95": [
+          0.0009597759842447694,
+          0.0015833224729319148
+        ],
+        "positive_worlds": 23,
+        "negative_worlds": 1,
+        "zero_worlds": 0
+      },
+      "net_loss": {
+        "n_worlds": 24,
+        "mean": -0.00011082397367501353,
+        "sd": 0.00019846633069241546,
+        "median": -0.0001278031478821771,
+        "minimum": -0.0006321752269576879,
+        "maximum": 0.00028494065145818494,
+        "descriptive_bootstrap_95": [
+          -0.00019005600393880788,
+          -3.416938176702156e-05
+        ],
+        "positive_worlds": 8,
+        "negative_worlds": 16,
+        "zero_worlds": 0
+      }
+    },
+    {
+      "context": "opaque_pair_cues",
+      "split": "seen",
+      "comparator": "dense_compatible",
+      "definition": "comparator minus composed_sparse; positive favors sparse",
+      "mse": {
+        "n_worlds": 24,
+        "mean": -0.00012604116327213057,
+        "sd": 0.0003000172842327919,
+        "median": 6.167814353157747e-06,
+        "minimum": -0.0009950273178749988,
+        "maximum": 0.00023904252371142006,
+        "descriptive_bootstrap_95": [
+          -0.0002526999037546799,
+          -1.7023475224459003e-05
+        ],
+        "positive_worlds": 14,
+        "negative_worlds": 10,
+        "zero_worlds": 0
+      },
+      "net_loss": {
+        "n_worlds": 24,
+        "mean": 0.010748489709181968,
+        "sd": 7.500432105819784e-05,
+        "median": 0.010781541953588289,
+        "minimum": 0.010531243170531251,
+        "maximum": 0.010839760630927855,
+        "descriptive_bootstrap_95": [
+          0.010716825024061332,
+          0.010775744131193886
+        ],
+        "positive_worlds": 24,
+        "negative_worlds": 0,
+        "zero_worlds": 0
+      }
+    },
+    {
+      "context": "opaque_pair_cues",
+      "split": "seen",
+      "comparator": "actual_factor_oracle",
+      "definition": "comparator minus composed_sparse; positive favors sparse",
+      "mse": {
+        "n_worlds": 24,
+        "mean": -0.0006743830105214529,
+        "sd": 0.0009690850241004221,
+        "median": -0.0001852741170217974,
+        "minimum": -0.0030979742536739185,
+        "maximum": 0.0,
+        "descriptive_bootstrap_95": [
+          -0.001076914887186129,
+          -0.0003220126514308144
+        ],
+        "positive_worlds": 0,
+        "negative_worlds": 22,
+        "zero_worlds": 2
+      },
+      "net_loss": {
+        "n_worlds": 24,
+        "mean": -0.0005585957526303634,
+        "sd": 0.00024227125602510553,
+        "median": -0.00043631852925544946,
+        "minimum": -0.00116449356341848,
+        "maximum": -0.00039000000000000016,
+        "descriptive_bootstrap_95": [
+          -0.0006592287217965324,
+          -0.0004705031628577037
+        ],
+        "positive_worlds": 0,
+        "negative_worlds": 24,
+        "zero_worlds": 0
+      }
+    },
+    {
+      "context": "opaque_pair_cues",
+      "split": "unseen",
+      "comparator": "observed_route",
+      "definition": "comparator minus composed_sparse; positive favors sparse",
+      "mse": {
+        "n_worlds": 24,
+        "mean": 0.0004433842262337938,
+        "sd": 0.004804927283596331,
+        "median": -0.0006061462106109767,
+        "minimum": -0.007931321677555843,
+        "maximum": 0.013626182327224942,
+        "descriptive_bootstrap_95": [
+          -0.0013474129641475048,
+          0.002419591850032652
+        ],
+        "positive_worlds": 10,
+        "negative_worlds": 14,
+        "zero_worlds": 0
+      },
+      "net_loss": {
+        "n_worlds": 24,
+        "mean": 0.00011584605655844836,
+        "sd": 0.001201231820899083,
+        "median": -0.00014653655265274394,
+        "minimum": -0.001977830419388961,
+        "maximum": 0.0034115455818062353,
+        "descriptive_bootstrap_95": [
+          -0.0003318532410368764,
+          0.0006098979625081629
+        ],
+        "positive_worlds": 10,
+        "negative_worlds": 14,
+        "zero_worlds": 0
+      }
+    },
+    {
+      "context": "opaque_pair_cues",
+      "split": "unseen",
+      "comparator": "best_fixed",
+      "definition": "comparator minus composed_sparse; positive favors sparse",
+      "mse": {
+        "n_worlds": 24,
+        "mean": -0.004382638214472481,
+        "sd": 0.007119911809565549,
+        "median": -0.004016642673339637,
+        "minimum": -0.01995433332278037,
+        "maximum": 0.013504554805052967,
+        "descriptive_bootstrap_95": [
+          -0.007131931231908211,
+          -0.0015622523788527633
+        ],
+        "positive_worlds": 5,
+        "negative_worlds": 19,
+        "zero_worlds": 0
+      },
+      "net_loss": {
+        "n_worlds": 24,
+        "mean": -0.0014856595536181204,
+        "sd": 0.0017799779523913876,
+        "median": -0.0013941606683349097,
+        "minimum": -0.005378583330695093,
+        "maximum": 0.002986138701263243,
+        "descriptive_bootstrap_95": [
+          -0.002172982807977053,
+          -0.0007805630947131907
+        ],
+        "positive_worlds": 4,
+        "negative_worlds": 20,
+        "zero_worlds": 0
+      }
+    },
+    {
+      "context": "opaque_pair_cues",
+      "split": "unseen",
+      "comparator": "pooled_head",
+      "definition": "comparator minus composed_sparse; positive favors sparse",
+      "mse": {
+        "n_worlds": 24,
+        "mean": 0.03049634043904322,
+        "sd": 0.023739032848873826,
+        "median": 0.028375974431979027,
+        "minimum": 0.0013652730106106653,
+        "maximum": 0.11574349762325031,
+        "descriptive_bootstrap_95": [
+          0.021985530552635402,
+          0.04053504639045381
+        ],
+        "positive_worlds": 24,
+        "negative_worlds": 0,
+        "zero_worlds": 0
+      },
+      "net_loss": {
+        "n_worlds": 24,
+        "mean": 0.007194085109760803,
+        "sd": 0.005934758212218456,
+        "median": 0.006663993607994756,
+        "minimum": -8.868174734733524e-05,
+        "maximum": 0.02850587440581258,
+        "descriptive_bootstrap_95": [
+          0.005066382638158851,
+          0.009703761597613452
+        ],
+        "positive_worlds": 23,
+        "negative_worlds": 1,
+        "zero_worlds": 0
+      }
+    },
+    {
+      "context": "opaque_pair_cues",
+      "split": "unseen",
+      "comparator": "dense_compatible",
+      "definition": "comparator minus composed_sparse; positive favors sparse",
+      "mse": {
+        "n_worlds": 24,
+        "mean": -0.004172064374964258,
+        "sd": 0.0017638807154709201,
+        "median": -0.004019037444448011,
+        "minimum": -0.008526698813810123,
+        "maximum": -0.0019309544246153103,
+        "descriptive_bootstrap_95": [
+          -0.00489381210733516,
+          -0.003512796931032578
+        ],
+        "positive_worlds": 0,
+        "negative_worlds": 24,
+        "zero_worlds": 0
+      },
+      "net_loss": {
+        "n_worlds": 24,
+        "mean": 0.009736983906258935,
+        "sd": 0.00044097017886773074,
+        "median": 0.009775240638887996,
+        "minimum": 0.008648325296547467,
+        "maximum": 0.010297261393846175,
+        "descriptive_bootstrap_95": [
+          0.00955654697316621,
+          0.009901800767241854
+        ],
+        "positive_worlds": 24,
+        "negative_worlds": 0,
+        "zero_worlds": 0
+      }
+    },
+    {
+      "context": "opaque_pair_cues",
+      "split": "unseen",
+      "comparator": "actual_factor_oracle",
+      "definition": "comparator minus composed_sparse; positive favors sparse",
+      "mse": {
+        "n_worlds": 24,
+        "mean": -0.033525870792866806,
+        "sd": 0.006259228504347006,
+        "median": -0.03337250476386321,
+        "minimum": -0.046941627539923904,
+        "maximum": -0.01884211673712074,
+        "descriptive_bootstrap_95": [
+          -0.03600164985673931,
+          -0.031071915934016356
+        ],
+        "positive_worlds": 0,
+        "negative_worlds": 24,
+        "zero_worlds": 0
+      },
+      "net_loss": {
+        "n_worlds": 24,
+        "mean": -0.008771467698216703,
+        "sd": 0.0015648071260867518,
+        "median": -0.008733126190965805,
+        "minimum": -0.012125406884980976,
+        "maximum": -0.005100529184280184,
+        "descriptive_bootstrap_95": [
+          -0.009390412464184828,
+          -0.008157978983504089
+        ],
+        "positive_worlds": 0,
+        "negative_worlds": 24,
+        "zero_worlds": 0
+      }
+    }
+  ],
+  "paired_context_differences": [
+    {
+      "split": "seen",
+      "method": "composed_sparse",
+      "definition": "opaque minus factor in the same world",
+      "mse": {
+        "n_worlds": 24,
+        "mean": 0.0006743830105214529,
+        "sd": 0.0009690850241004221,
+        "median": 0.0001852741170217974,
+        "minimum": 0.0,
+        "maximum": 0.0030979742536739185,
+        "descriptive_bootstrap_95": [
+          0.00032201265143081374,
+          0.0010769148871861288
+        ],
+        "positive_worlds": 22,
+        "negative_worlds": 0,
+        "zero_worlds": 2
+      },
+      "net_loss": {
+        "n_worlds": 24,
+        "mean": 0.00016859575263036323,
+        "sd": 0.00024227125602510553,
+        "median": 4.631852925544931e-05,
+        "minimum": 0.0,
+        "maximum": 0.0007744935634184799,
+        "descriptive_bootstrap_95": [
+          8.050316285770342e-05,
+          0.0002692287217965322
+        ],
+        "positive_worlds": 22,
+        "negative_worlds": 0,
+        "zero_worlds": 2
+      }
+    },
+    {
+      "split": "seen",
+      "method": "observed_route",
+      "definition": "opaque minus factor in the same world",
+      "mse": {
+        "n_worlds": 24,
+        "mean": 7.768063262603068e-05,
+        "sd": 0.00016132701781020035,
+        "median": 0.0,
+        "minimum": -2.3245703938104424e-05,
+        "maximum": 0.0005432765473615345,
+        "descriptive_bootstrap_95": [
+          2.1596113967719716e-05,
+          0.00014771363798423857
+        ],
+        "positive_worlds": 11,
+        "negative_worlds": 3,
+        "zero_worlds": 10
+      },
+      "net_loss": {
+        "n_worlds": 24,
+        "mean": 1.9420158156507676e-05,
+        "sd": 4.0331754452550066e-05,
+        "median": 0.0,
+        "minimum": -5.81142598452618e-06,
+        "maximum": 0.00013581913684038356,
+        "descriptive_bootstrap_95": [
+          5.399028491929946e-06,
+          3.692840949605965e-05
+        ],
+        "positive_worlds": 11,
+        "negative_worlds": 3,
+        "zero_worlds": 10
+      }
+    },
+    {
+      "split": "seen",
+      "method": "best_fixed",
+      "definition": "opaque minus factor in the same world",
+      "mse": {
+        "n_worlds": 24,
+        "mean": 0.0,
+        "sd": 0.0,
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0,
+        "descriptive_bootstrap_95": [
+          0.0,
+          0.0
+        ],
+        "positive_worlds": 0,
+        "negative_worlds": 0,
+        "zero_worlds": 24
+      },
+      "net_loss": {
+        "n_worlds": 24,
+        "mean": 0.0,
+        "sd": 0.0,
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0,
+        "descriptive_bootstrap_95": [
+          0.0,
+          0.0
+        ],
+        "positive_worlds": 0,
+        "negative_worlds": 0,
+        "zero_worlds": 24
+      }
+    },
+    {
+      "split": "seen",
+      "method": "pooled_head",
+      "definition": "opaque minus factor in the same world",
+      "mse": {
+        "n_worlds": 24,
+        "mean": -0.0015261573308138242,
+        "sd": 0.0010828605660610888,
+        "median": -0.001663655904502108,
+        "minimum": -0.0036136998243050237,
+        "maximum": 0.0008939498827768167,
+        "descriptive_bootstrap_95": [
+          -0.0019496232834638697,
+          -0.0010921131534088382
+        ],
+        "positive_worlds": 1,
+        "negative_worlds": 23,
+        "zero_worlds": 0
+      },
+      "net_loss": {
+        "n_worlds": 24,
+        "mean": -0.0003815393327034561,
+        "sd": 0.00027071514151527214,
+        "median": -0.00041591397612552705,
+        "minimum": -0.0009034249560762558,
+        "maximum": 0.00022348747069420418,
+        "descriptive_bootstrap_95": [
+          -0.0004874058208659674,
+          -0.0002730282883522095
+        ],
+        "positive_worlds": 1,
+        "negative_worlds": 23,
+        "zero_worlds": 0
+      }
+    },
+    {
+      "split": "seen",
+      "method": "dense_compatible",
+      "definition": "opaque minus factor in the same world",
+      "mse": {
+        "n_worlds": 24,
+        "mean": 0.00054472533803173,
+        "sd": 0.0006936776785859525,
+        "median": 0.00026993191814252485,
+        "minimum": -2.4549299172414535e-06,
+        "maximum": 0.002336889758040311,
+        "descriptive_bootstrap_95": [
+          0.00029121540113434015,
+          0.0008346163872857183
+        ],
+        "positive_worlds": 23,
+        "negative_worlds": 1,
+        "zero_worlds": 0
+      },
+      "net_loss": {
+        "n_worlds": 24,
+        "mean": 0.0001361813345079327,
+        "sd": 0.00017341941964648842,
+        "median": 6.748297953563121e-05,
+        "minimum": -6.137324793098475e-07,
+        "maximum": 0.0005842224395100782,
+        "descriptive_bootstrap_95": [
+          7.280385028358493e-05,
+          0.0002086540968214298
+        ],
+        "positive_worlds": 23,
+        "negative_worlds": 1,
+        "zero_worlds": 0
+      }
+    },
+    {
+      "split": "seen",
+      "method": "actual_factor_oracle",
+      "definition": "opaque minus factor in the same world",
+      "mse": {
+        "n_worlds": 24,
+        "mean": 0.0,
+        "sd": 0.0,
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0,
+        "descriptive_bootstrap_95": [
+          0.0,
+          0.0
+        ],
+        "positive_worlds": 0,
+        "negative_worlds": 0,
+        "zero_worlds": 24
+      },
+      "net_loss": {
+        "n_worlds": 24,
+        "mean": 0.0,
+        "sd": 0.0,
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0,
+        "descriptive_bootstrap_95": [
+          0.0,
+          0.0
+        ],
+        "positive_worlds": 0,
+        "negative_worlds": 0,
+        "zero_worlds": 24
+      }
+    },
+    {
+      "split": "unseen",
+      "method": "composed_sparse",
+      "definition": "opaque minus factor in the same world",
+      "mse": {
+        "n_worlds": 24,
+        "mean": 0.033525365879003996,
+        "sd": 0.0062591123403188086,
+        "median": 0.03337250476386321,
+        "minimum": 0.01884211673712074,
+        "maximum": 0.046941627539923904,
+        "descriptive_bootstrap_95": [
+          0.031071214114620885,
+          0.03600113736888973
+        ],
+        "positive_worlds": 24,
+        "negative_worlds": 0,
+        "zero_worlds": 0
+      },
+      "net_loss": {
+        "n_worlds": 24,
+        "mean": 0.008381341469751,
+        "sd": 0.0015647780850797021,
+        "median": 0.008343126190965803,
+        "minimum": 0.004710529184280185,
+        "maximum": 0.011735406884980976,
+        "descriptive_bootstrap_95": [
+          0.007767803528655221,
+          0.009000284342222433
+        ],
+        "positive_worlds": 24,
+        "negative_worlds": 0,
+        "zero_worlds": 0
+      }
+    },
+    {
+      "split": "unseen",
+      "method": "observed_route",
+      "definition": "opaque minus factor in the same world",
+      "mse": {
+        "n_worlds": 24,
+        "mean": 0.0004532828849976899,
+        "sd": 0.006156852402027913,
+        "median": 0.000723360958536947,
+        "minimum": -0.014821699943258212,
+        "maximum": 0.010821439397510312,
+        "descriptive_bootstrap_95": [
+          -0.002026994129164684,
+          0.002773348673246813
+        ],
+        "positive_worlds": 14,
+        "negative_worlds": 10,
+        "zero_worlds": 0
+      },
+      "net_loss": {
+        "n_worlds": 24,
+        "mean": 0.0001133207212494224,
+        "sd": 0.0015392131005069784,
+        "median": 0.00018084023963423675,
+        "minimum": -0.003705424985814554,
+        "maximum": 0.002705359849377578,
+        "descriptive_bootstrap_95": [
+          -0.0005067485322911712,
+          0.0006933371683117033
+        ],
+        "positive_worlds": 14,
+        "negative_worlds": 10,
+        "zero_worlds": 0
+      }
+    },
+    {
+      "split": "unseen",
+      "method": "best_fixed",
+      "definition": "opaque minus factor in the same world",
+      "mse": {
+        "n_worlds": 24,
+        "mean": 0.0,
+        "sd": 0.0,
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0,
+        "descriptive_bootstrap_95": [
+          0.0,
+          0.0
+        ],
+        "positive_worlds": 0,
+        "negative_worlds": 0,
+        "zero_worlds": 24
+      },
+      "net_loss": {
+        "n_worlds": 24,
+        "mean": 0.0,
+        "sd": 0.0,
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0,
+        "descriptive_bootstrap_95": [
+          0.0,
+          0.0
+        ],
+        "positive_worlds": 0,
+        "negative_worlds": 0,
+        "zero_worlds": 24
+      }
+    },
+    {
+      "split": "unseen",
+      "method": "pooled_head",
+      "definition": "opaque minus factor in the same world",
+      "mse": {
+        "n_worlds": 24,
+        "mean": 0.02757008759244049,
+        "sd": 0.02646021151368226,
+        "median": 0.023353075573609824,
+        "minimum": -0.017888034341227814,
+        "maximum": 0.11532704384244297,
+        "descriptive_bootstrap_95": [
+          0.017879831998387913,
+          0.03859894368109703
+        ],
+        "positive_worlds": 22,
+        "negative_worlds": 2,
+        "zero_worlds": 0
+      },
+      "net_loss": {
+        "n_worlds": 24,
+        "mean": 0.006892521898110122,
+        "sd": 0.006615052878420565,
+        "median": 0.005838268893402455,
+        "minimum": -0.004472008585306952,
+        "maximum": 0.02883176096061074,
+        "descriptive_bootstrap_95": [
+          0.004469957999596978,
+          0.009649735920274257
+        ],
+        "positive_worlds": 22,
+        "negative_worlds": 2,
+        "zero_worlds": 0
+      }
+    },
+    {
+      "split": "unseen",
+      "method": "dense_compatible",
+      "definition": "opaque minus factor in the same world",
+      "mse": {
+        "n_worlds": 24,
+        "mean": 0.029335614736240967,
+        "sd": 0.006009602113656627,
+        "median": 0.02856073002196414,
+        "minimum": 0.016455755813279523,
+        "maximum": 0.042216328688564696,
+        "descriptive_bootstrap_95": [
+          0.02699394606931056,
+          0.0317293214266573
+        ],
+        "positive_worlds": 24,
+        "negative_worlds": 0,
+        "zero_worlds": 0
+      },
+      "net_loss": {
+        "n_worlds": 24,
+        "mean": 0.007333903684060242,
+        "sd": 0.001502400528414157,
+        "median": 0.0071401825054910354,
+        "minimum": 0.004113938953319882,
+        "maximum": 0.010554082172141176,
+        "descriptive_bootstrap_95": [
+          0.006748486517327639,
+          0.007932330356664324
+        ],
+        "positive_worlds": 24,
+        "negative_worlds": 0,
+        "zero_worlds": 0
+      }
+    },
+    {
+      "split": "unseen",
+      "method": "actual_factor_oracle",
+      "definition": "opaque minus factor in the same world",
+      "mse": {
+        "n_worlds": 24,
+        "mean": 0.0,
+        "sd": 0.0,
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0,
+        "descriptive_bootstrap_95": [
+          0.0,
+          0.0
+        ],
+        "positive_worlds": 0,
+        "negative_worlds": 0,
+        "zero_worlds": 24
+      },
+      "net_loss": {
+        "n_worlds": 24,
+        "mean": 0.0,
+        "sd": 0.0,
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0,
+        "descriptive_bootstrap_95": [
+          0.0,
+          0.0
+        ],
+        "positive_worlds": 0,
+        "negative_worlds": 0,
+        "zero_worlds": 24
+      }
+    }
+  ],
+  "all_candidate_decisions": [
+    {
+      "seed": 29122026,
+      "context": "factor_cues",
+      "decision": {
+        "accepted": true,
+        "first_all_crossing": 1954,
+        "samples": 8192,
+        "alpha": 0.0010416666666666667,
+        "final_log_evidence": {
+          "observed_route": 33.35541948485843,
+          "best_fixed": 52.417205693399765,
+          "pooled_head": 31.65096071569208,
+          "dense_compatible": 77.05889045946847
+        },
+        "mean_normalized_gains": {
+          "observed_route": 0.00472519062526425,
+          "best_fixed": 0.007328653555240435,
+          "pooled_head": 0.004486802138401224,
+          "dense_compatible": 0.01065152072333169
+        },
+        "bound": 1.01234
+      },
+      "qualification_seen_count": 4069,
+      "reporting": {
+        "seen": {
+          "seed": 29122026,
+          "context": "factor_cues",
+          "split": "seen",
+          "method": "composed_sparse",
+          "mse": 8.836230929189018e-06,
+          "net_loss": 0.0015622090577322974,
+          "route_accuracy": 1.0,
+          "cell_calls": 2,
+          "affine_macs": 102,
+          "other_scalar_units": 10,
+          "scalar_units": 112,
+          "exp_count": 0,
+          "declared_cost": 0.0015600000000000002
+        },
+        "unseen": {
+          "seed": 29122026,
+          "context": "factor_cues",
+          "split": "unseen",
+          "method": "composed_sparse",
+          "mse": 7.898758428440509e-05,
+          "net_loss": 0.0015797468960711014,
+          "route_accuracy": 1.0,
+          "cell_calls": 2,
+          "affine_macs": 102,
+          "other_scalar_units": 10,
+          "scalar_units": 112,
+          "exp_count": 0,
+          "declared_cost": 0.0015600000000000002
+        }
+      },
+      "final_weakest_control": "pooled_head"
+    },
+    {
+      "seed": 29122026,
+      "context": "opaque_pair_cues",
+      "decision": {
+        "accepted": true,
+        "first_all_crossing": 6329,
+        "samples": 8192,
+        "alpha": 0.0010416666666666667,
+        "final_log_evidence": {
+          "observed_route": 9.08191939520054,
+          "best_fixed": 27.27115569210974,
+          "pooled_head": 25.876539585290153,
+          "dense_compatible": 74.84892430150504
+        },
+        "mean_normalized_gains": {
+          "observed_route": 0.0014041148756658917,
+          "best_fixed": 0.0038898499033964344,
+          "pooled_head": 0.003740707433621487,
+          "dense_compatible": 0.010350173145151485
+        },
+        "bound": 1.01234
+      },
+      "qualification_seen_count": 4069,
+      "reporting": {
+        "seen": {
+          "seed": 29122026,
+          "context": "opaque_pair_cues",
+          "split": "seen",
+          "method": "composed_sparse",
+          "mse": 8.836230929189018e-06,
+          "net_loss": 0.0015622090577322974,
+          "route_accuracy": 1.0,
+          "cell_calls": 2,
+          "affine_macs": 102,
+          "other_scalar_units": 10,
+          "scalar_units": 112,
+          "exp_count": 0,
+          "declared_cost": 0.0015600000000000002
+        },
+        "unseen": {
+          "seed": 29122026,
+          "context": "opaque_pair_cues",
+          "split": "unseen",
+          "method": "composed_sparse",
+          "mse": 0.028678483753454474,
+          "net_loss": 0.008729620938363618,
+          "route_accuracy": 0.0859375,
+          "cell_calls": 2,
+          "affine_macs": 102,
+          "other_scalar_units": 10,
+          "scalar_units": 112,
+          "exp_count": 0,
+          "declared_cost": 0.0015600000000000002
+        }
+      },
+      "final_weakest_control": "observed_route"
+    },
+    {
+      "seed": 29122027,
+      "context": "factor_cues",
+      "decision": {
+        "accepted": true,
+        "first_all_crossing": 3620,
+        "samples": 8192,
+        "alpha": 0.0010416666666666667,
+        "final_log_evidence": {
+          "observed_route": 24.802178278346926,
+          "best_fixed": 29.051742118121844,
+          "pooled_head": 18.237999668455515,
+          "dense_compatible": 77.05002236338922
+        },
+        "mean_normalized_gains": {
+          "observed_route": 0.003538747711811528,
+          "best_fixed": 0.0041103836933246395,
+          "pooled_head": 0.002639876394064977,
+          "dense_compatible": 0.01065030625378613
+        },
+        "bound": 1.01234
+      },
+      "qualification_seen_count": 3981,
+      "reporting": {
+        "seen": {
+          "seed": 29122027,
+          "context": "factor_cues",
+          "split": "seen",
+          "method": "composed_sparse",
+          "mse": 5.466298253448848e-06,
+          "net_loss": 0.0015613665745633624,
+          "route_accuracy": 1.0,
+          "cell_calls": 2,
+          "affine_macs": 102,
+          "other_scalar_units": 10,
+          "scalar_units": 112,
+          "exp_count": 0,
+          "declared_cost": 0.0015600000000000002
+        },
+        "unseen": {
+          "seed": 29122027,
+          "context": "factor_cues",
+          "split": "unseen",
+          "method": "composed_sparse",
+          "mse": 2.1175676587914783e-05,
+          "net_loss": 0.001565293919146979,
+          "route_accuracy": 1.0,
+          "cell_calls": 2,
+          "affine_macs": 102,
+          "other_scalar_units": 10,
+          "scalar_units": 112,
+          "exp_count": 0,
+          "declared_cost": 0.0015600000000000002
+        }
+      },
+      "final_weakest_control": "pooled_head"
+    },
+    {
+      "seed": 29122027,
+      "context": "opaque_pair_cues",
+      "decision": {
+        "accepted": false,
+        "first_all_crossing": null,
+        "samples": 8192,
+        "alpha": 0.0010416666666666667,
+        "final_log_evidence": {
+          "observed_route": 2.1229217205737045,
+          "best_fixed": 0.7272703825667259,
+          "pooled_head": 28.379373135283636,
+          "dense_compatible": 74.52861248644346
+        },
+        "mean_normalized_gains": {
+          "observed_route": 0.00040310277982592385,
+          "best_fixed": 0.00017360317062399826,
+          "pooled_head": 0.004070821624230883,
+          "dense_compatible": 0.010306226603329985
+        },
+        "bound": 1.01234
+      },
+      "qualification_seen_count": 3981,
+      "reporting": {
+        "seen": {
+          "seed": 29122027,
+          "context": "opaque_pair_cues",
+          "split": "seen",
+          "method": "composed_sparse",
+          "mse": 7.263431190345112e-06,
+          "net_loss": 0.0015618158577975865,
+          "route_accuracy": 0.99951171875,
+          "cell_calls": 2,
+          "affine_macs": 102,
+          "other_scalar_units": 10,
+          "scalar_units": 112,
+          "exp_count": 0,
+          "declared_cost": 0.0015600000000000002
+        },
+        "unseen": {
+          "seed": 29122027,
+          "context": "opaque_pair_cues",
+          "split": "unseen",
+          "method": "composed_sparse",
+          "mse": 0.03101523691530844,
+          "net_loss": 0.009313809228827111,
+          "route_accuracy": 0.0,
+          "cell_calls": 2,
+          "affine_macs": 102,
+          "other_scalar_units": 10,
+          "scalar_units": 112,
+          "exp_count": 0,
+          "declared_cost": 0.0015600000000000002
+        }
+      },
+      "final_weakest_control": "best_fixed"
+    },
+    {
+      "seed": 29122028,
+      "context": "factor_cues",
+      "decision": {
+        "accepted": true,
+        "first_all_crossing": 2139,
+        "samples": 8192,
+        "alpha": 0.0010416666666666667,
+        "final_log_evidence": {
+          "observed_route": 28.29001068945818,
+          "best_fixed": 42.789107420189254,
+          "pooled_head": 33.23019127390135,
+          "dense_compatible": 77.05485548670886
+        },
+        "mean_normalized_gains": {
+          "observed_route": 0.004023213788578334,
+          "best_fixed": 0.005998240382854188,
+          "pooled_head": 0.004708855144837724,
+          "dense_compatible": 0.010650968211750017
+        },
+        "bound": 1.01234
+      },
+      "qualification_seen_count": 4169,
+      "reporting": {
+        "seen": {
+          "seed": 29122028,
+          "context": "factor_cues",
+          "split": "seen",
+          "method": "composed_sparse",
+          "mse": 5.046094465131615e-06,
+          "net_loss": 0.0015612615236162831,
+          "route_accuracy": 1.0,
+          "cell_calls": 2,
+          "affine_macs": 102,
+          "other_scalar_units": 10,
+          "scalar_units": 112,
+          "exp_count": 0,
+          "declared_cost": 0.0015600000000000002
+        },
+        "unseen": {
+          "seed": 29122028,
+          "context": "factor_cues",
+          "split": "unseen",
+          "method": "composed_sparse",
+          "mse": 1.783427578410828e-05,
+          "net_loss": 0.0015644585689460274,
+          "route_accuracy": 0.99951171875,
+          "cell_calls": 2,
+          "affine_macs": 102,
+          "other_scalar_units": 10,
+          "scalar_units": 112,
+          "exp_count": 0,
+          "declared_cost": 0.0015600000000000002
+        }
+      },
+      "final_weakest_control": "observed_route"
+    },
+    {
+      "seed": 29122028,
+      "context": "opaque_pair_cues",
+      "decision": {
+        "accepted": false,
+        "first_all_crossing": null,
+        "samples": 8192,
+        "alpha": 0.0010416666666666667,
+        "final_log_evidence": {
+          "observed_route": -1.4706996907777459,
+          "best_fixed": 16.15803126194505,
+          "pooled_head": 37.342537427392905,
+          "dense_compatible": 75.06252373561145
+        },
+        "mean_normalized_gains": {
+          "observed_route": -0.00039256422072063456,
+          "best_fixed": 0.0023832790749163243,
+          "pooled_head": 0.005341321628573641,
+          "dense_compatible": 0.01037954960667612
+        },
+        "bound": 1.01234
+      },
+      "qualification_seen_count": 4169,
+      "reporting": {
+        "seen": {
+          "seed": 29122028,
+          "context": "opaque_pair_cues",
+          "split": "seen",
+          "method": "composed_sparse",
+          "mse": 1.5920277462019042e-05,
+          "net_loss": 0.0015639800693655048,
+          "route_accuracy": 0.99951171875,
+          "cell_calls": 2,
+          "affine_macs": 102,
+          "other_scalar_units": 10,
+          "scalar_units": 112,
+          "exp_count": 0,
+          "declared_cost": 0.0015600000000000002
+        },
+        "unseen": {
+          "seed": 29122028,
+          "context": "opaque_pair_cues",
+          "split": "unseen",
+          "method": "composed_sparse",
+          "mse": 0.03016702491638897,
+          "net_loss": 0.009101756229097242,
+          "route_accuracy": 0.0,
+          "cell_calls": 2,
+          "affine_macs": 102,
+          "other_scalar_units": 10,
+          "scalar_units": 112,
+          "exp_count": 0,
+          "declared_cost": 0.0015600000000000002
+        }
+      },
+      "final_weakest_control": "observed_route"
+    },
+    {
+      "seed": 29122029,
+      "context": "factor_cues",
+      "decision": {
+        "accepted": true,
+        "first_all_crossing": 2093,
+        "samples": 8192,
+        "alpha": 0.0010416666666666667,
+        "final_log_evidence": {
+          "observed_route": 30.488085781274773,
+          "best_fixed": 54.822614413775156,
+          "pooled_head": 35.81245679121771,
+          "dense_compatible": 77.05768681908775
+        },
+        "mean_normalized_gains": {
+          "observed_route": 0.004328474378656919,
+          "best_fixed": 0.007657147407746158,
+          "pooled_head": 0.005063963315904579,
+          "dense_compatible": 0.010651356055195
+        },
+        "bound": 1.01234
+      },
+      "qualification_seen_count": 4012,
+      "reporting": {
+        "seen": {
+          "seed": 29122029,
+          "context": "factor_cues",
+          "split": "seen",
+          "method": "composed_sparse",
+          "mse": 9.027169670306374e-06,
+          "net_loss": 0.0015622567924175768,
+          "route_accuracy": 1.0,
+          "cell_calls": 2,
+          "affine_macs": 102,
+          "other_scalar_units": 10,
+          "scalar_units": 112,
+          "exp_count": 0,
+          "declared_cost": 0.0015600000000000002
+        },
+        "unseen": {
+          "seed": 29122029,
+          "context": "factor_cues",
+          "split": "unseen",
+          "method": "composed_sparse",
+          "mse": 3.0350077776671858e-05,
+          "net_loss": 0.001567587519444168,
+          "route_accuracy": 1.0,
+          "cell_calls": 2,
+          "affine_macs": 102,
+          "other_scalar_units": 10,
+          "scalar_units": 112,
+          "exp_count": 0,
+          "declared_cost": 0.0015600000000000002
+        }
+      },
+      "final_weakest_control": "observed_route"
+    },
+    {
+      "seed": 29122029,
+      "context": "opaque_pair_cues",
+      "decision": {
+        "accepted": false,
+        "first_all_crossing": null,
+        "samples": 8192,
+        "alpha": 0.0010416666666666667,
+        "final_log_evidence": {
+          "observed_route": -0.6302957516366183,
+          "best_fixed": 21.813248300202297,
+          "pooled_head": 9.893504497614162,
+          "dense_compatible": 72.8899919729194
+        },
+        "mean_normalized_gains": {
+          "observed_route": -0.0001439060059152019,
+          "best_fixed": 0.0031503585061215403,
+          "pooled_head": 0.001525773205929879,
+          "dense_compatible": 0.010084476212432966
+        },
+        "bound": 1.01234
+      },
+      "qualification_seen_count": 4012,
+      "reporting": {
+        "seen": {
+          "seed": 29122029,
+          "context": "opaque_pair_cues",
+          "split": "seen",
+          "method": "composed_sparse",
+          "mse": 5.694147628104741e-05,
+          "net_loss": 0.001574235369070262,
+          "route_accuracy": 0.9990234375,
+          "cell_calls": 2,
+          "affine_macs": 102,
+          "other_scalar_units": 10,
+          "scalar_units": 112,
+          "exp_count": 0,
+          "declared_cost": 0.0015600000000000002
+        },
+        "unseen": {
+          "seed": 29122029,
+          "context": "opaque_pair_cues",
+          "split": "unseen",
+          "method": "composed_sparse",
+          "mse": 0.03689655768456207,
+          "net_loss": 0.010784139421140518,
+          "route_accuracy": 0.0732421875,
+          "cell_calls": 2,
+          "affine_macs": 102,
+          "other_scalar_units": 10,
+          "scalar_units": 112,
+          "exp_count": 0,
+          "declared_cost": 0.0015600000000000002
+        }
+      },
+      "final_weakest_control": "observed_route"
+    },
+    {
+      "seed": 29122030,
+      "context": "factor_cues",
+      "decision": {
+        "accepted": true,
+        "first_all_crossing": 1674,
+        "samples": 8192,
+        "alpha": 0.0010416666666666667,
+        "final_log_evidence": {
+          "observed_route": 37.16790276725799,
+          "best_fixed": 50.28318786917459,
+          "pooled_head": 41.25027860144175,
+          "dense_compatible": 77.05617693941025
+        },
+        "mean_normalized_gains": {
+          "observed_route": 0.005249955538580337,
+          "best_fixed": 0.007024010524960324,
+          "pooled_head": 0.005812745708012565,
+          "dense_compatible": 0.010651149058468062
+        },
+        "bound": 1.01234
+      },
+      "qualification_seen_count": 4165,
+      "reporting": {
+        "seen": {
+          "seed": 29122030,
+          "context": "factor_cues",
+          "split": "seen",
+          "method": "composed_sparse",
+          "mse": 6.96183332406251e-06,
+          "net_loss": 0.0015617404583310158,
+          "route_accuracy": 1.0,
+          "cell_calls": 2,
+          "affine_macs": 102,
+          "other_scalar_units": 10,
+          "scalar_units": 112,
+          "exp_count": 0,
+          "declared_cost": 0.0015600000000000002
+        },
+        "unseen": {
+          "seed": 29122030,
+          "context": "factor_cues",
+          "split": "unseen",
+          "method": "composed_sparse",
+          "mse": 1.700299632783096e-05,
+          "net_loss": 0.001564250749081958,
+          "route_accuracy": 1.0,
+          "cell_calls": 2,
+          "affine_macs": 102,
+          "other_scalar_units": 10,
+          "scalar_units": 112,
+          "exp_count": 0,
+          "declared_cost": 0.0015600000000000002
+        }
+      },
+      "final_weakest_control": "observed_route"
+    },
+    {
+      "seed": 29122030,
+      "context": "opaque_pair_cues",
+      "decision": {
+        "accepted": false,
+        "first_all_crossing": null,
+        "samples": 8192,
+        "alpha": 0.0010416666666666667,
+        "final_log_evidence": {
+          "observed_route": -1.6975952402276022,
+          "best_fixed": 19.133963212193336,
+          "pooled_head": 23.660703206109087,
+          "dense_compatible": 74.6388232854731
+        },
+        "mean_normalized_gains": {
+          "observed_route": -0.0004702608472398376,
+          "best_fixed": 0.0027850137594500673,
+          "pooled_head": 0.0034282913945808844,
+          "dense_compatible": 0.010322946815229054
+        },
+        "bound": 1.01234
+      },
+      "qualification_seen_count": 4165,
+      "reporting": {
+        "seen": {
+          "seed": 29122030,
+          "context": "opaque_pair_cues",
+          "split": "seen",
+          "method": "composed_sparse",
+          "mse": 0.00048676098025657115,
+          "net_loss": 0.001681690245064143,
+          "route_accuracy": 0.98291015625,
+          "cell_calls": 2,
+          "affine_macs": 102,
+          "other_scalar_units": 10,
+          "scalar_units": 112,
+          "exp_count": 0,
+          "declared_cost": 0.0015600000000000002
+        },
+        "unseen": {
+          "seed": 29122030,
+          "context": "opaque_pair_cues",
+          "split": "unseen",
+          "method": "composed_sparse",
+          "mse": 0.03112323272058808,
+          "net_loss": 0.00934080818014702,
+          "route_accuracy": 0.001953125,
+          "cell_calls": 2,
+          "affine_macs": 102,
+          "other_scalar_units": 10,
+          "scalar_units": 112,
+          "exp_count": 0,
+          "declared_cost": 0.0015600000000000002
+        }
+      },
+      "final_weakest_control": "observed_route"
+    },
+    {
+      "seed": 29122031,
+      "context": "factor_cues",
+      "decision": {
+        "accepted": true,
+        "first_all_crossing": 2831,
+        "samples": 8192,
+        "alpha": 0.0010416666666666667,
+        "final_log_evidence": {
+          "observed_route": 22.2126744938593,
+          "best_fixed": 26.090752886778777,
+          "pooled_head": 27.386294809413695,
+          "dense_compatible": 77.05526667482238
+        },
+        "mean_normalized_gains": {
+          "observed_route": 0.0031847218672834427,
+          "best_fixed": 0.0037035439832922255,
+          "pooled_head": 0.0038953494004537294,
+          "dense_compatible": 0.010651024438684289
+        },
+        "bound": 1.01234
+      },
+      "qualification_seen_count": 4125,
+      "reporting": {
+        "seen": {
+          "seed": 29122031,
+          "context": "factor_cues",
+          "split": "seen",
+          "method": "composed_sparse",
+          "mse": 6.307454029897796e-06,
+          "net_loss": 0.0015615768635074746,
+          "route_accuracy": 1.0,
+          "cell_calls": 2,
+          "affine_macs": 102,
+          "other_scalar_units": 10,
+          "scalar_units": 112,
+          "exp_count": 0,
+          "declared_cost": 0.0015600000000000002
+        },
+        "unseen": {
+          "seed": 29122031,
+          "context": "factor_cues",
+          "split": "unseen",
+          "method": "composed_sparse",
+          "mse": 1.4393528320943447e-05,
+          "net_loss": 0.001563598382080236,
+          "route_accuracy": 1.0,
+          "cell_calls": 2,
+          "affine_macs": 102,
+          "other_scalar_units": 10,
+          "scalar_units": 112,
+          "exp_count": 0,
+          "declared_cost": 0.0015600000000000002
+        }
+      },
+      "final_weakest_control": "observed_route"
+    },
+    {
+      "seed": 29122031,
+      "context": "opaque_pair_cues",
+      "decision": {
+        "accepted": false,
+        "first_all_crossing": null,
+        "samples": 8192,
+        "alpha": 0.0010416666666666667,
+        "final_log_evidence": {
+          "observed_route": 1.7733073700092534,
+          "best_fixed": 5.569462574683888,
+          "pooled_head": 19.31435422356159,
+          "dense_compatible": 73.46189861153465
+        },
+        "mean_normalized_gains": {
+          "observed_route": 0.0003386510983327943,
+          "best_fixed": 0.0009096563435570446,
+          "pooled_head": 0.002806069486744025,
+          "dense_compatible": 0.010160833854328838
+        },
+        "bound": 1.01234
+      },
+      "qualification_seen_count": 4125,
+      "reporting": {
+        "seen": {
+          "seed": 29122031,
+          "context": "opaque_pair_cues",
+          "split": "seen",
+          "method": "composed_sparse",
+          "mse": 0.00012552428952226097,
+          "net_loss": 0.0015913810723805655,
+          "route_accuracy": 0.9931640625,
+          "cell_calls": 2,
+          "affine_macs": 102,
+          "other_scalar_units": 10,
+          "scalar_units": 112,
+          "exp_count": 0,
+          "declared_cost": 0.0015600000000000002
+        },
+        "unseen": {
+          "seed": 29122031,
+          "context": "opaque_pair_cues",
+          "split": "unseen",
+          "method": "composed_sparse",
+          "mse": 0.023841925047098093,
+          "net_loss": 0.007520481261774523,
+          "route_accuracy": 0.0009765625,
+          "cell_calls": 2,
+          "affine_macs": 102,
+          "other_scalar_units": 10,
+          "scalar_units": 112,
+          "exp_count": 0,
+          "declared_cost": 0.0015600000000000002
+        }
+      },
+      "final_weakest_control": "observed_route"
+    },
+    {
+      "seed": 29122032,
+      "context": "factor_cues",
+      "decision": {
+        "accepted": true,
+        "first_all_crossing": 1657,
+        "samples": 8192,
+        "alpha": 0.0010416666666666667,
+        "final_log_evidence": {
+          "observed_route": 35.63869457542413,
+          "best_fixed": 58.62845257456031,
+          "pooled_head": 35.629187417255196,
+          "dense_compatible": 77.0639906916548
+        },
+        "mean_normalized_gains": {
+          "observed_route": 0.0050376011077781615,
+          "best_fixed": 0.008179539781330495,
+          "pooled_head": 0.005036088294177497,
+          "dense_compatible": 0.010652219536508464
+        },
+        "bound": 1.01234
+      },
+      "qualification_seen_count": 4111,
+      "reporting": {
+        "seen": {
+          "seed": 29122032,
+          "context": "factor_cues",
+          "split": "seen",
+          "method": "composed_sparse",
+          "mse": 8.08075286001552e-06,
+          "net_loss": 0.001562020188215004,
+          "route_accuracy": 1.0,
+          "cell_calls": 2,
+          "affine_macs": 102,
+          "other_scalar_units": 10,
+          "scalar_units": 112,
+          "exp_count": 0,
+          "declared_cost": 0.0015600000000000002
+        },
+        "unseen": {
+          "seed": 29122032,
+          "context": "factor_cues",
+          "split": "unseen",
+          "method": "composed_sparse",
+          "mse": 4.66953561634614e-05,
+          "net_loss": 0.0015716738390408656,
+          "route_accuracy": 1.0,
+          "cell_calls": 2,
+          "affine_macs": 102,
+          "other_scalar_units": 10,
+          "scalar_units": 112,
+          "exp_count": 0,
+          "declared_cost": 0.0015600000000000002
+        }
+      },
+      "final_weakest_control": "pooled_head"
+    },
+    {
+      "seed": 29122032,
+      "context": "opaque_pair_cues",
+      "decision": {
+        "accepted": false,
+        "first_all_crossing": null,
+        "samples": 8192,
+        "alpha": 0.0010416666666666667,
+        "final_log_evidence": {
+          "observed_route": -1.979549010396858,
+          "best_fixed": 12.605503608177868,
+          "pooled_head": 29.97639022950437,
+          "dense_compatible": 71.09855578948913
+        },
+        "mean_normalized_gains": {
+          "observed_route": -0.0005651380256856735,
+          "best_fixed": 0.0019362455903881447,
+          "pooled_head": 0.004409551922075336,
+          "dense_compatible": 0.009842357958280964
+        },
+        "bound": 1.01234
+      },
+      "qualification_seen_count": 4111,
+      "reporting": {
+        "seen": {
+          "seed": 29122032,
+          "context": "opaque_pair_cues",
+          "split": "seen",
+          "method": "composed_sparse",
+          "mse": 0.003106055006533934,
+          "net_loss": 0.002336513751633484,
+          "route_accuracy": 0.9423828125,
+          "cell_calls": 2,
+          "affine_macs": 102,
+          "other_scalar_units": 10,
+          "scalar_units": 112,
+          "exp_count": 0,
+          "declared_cost": 0.0015600000000000002
+        },
+        "unseen": {
+          "seed": 29122032,
+          "context": "opaque_pair_cues",
+          "split": "unseen",
+          "method": "composed_sparse",
+          "mse": 0.04698832289608736,
+          "net_loss": 0.013307080724021841,
+          "route_accuracy": 0.0,
+          "cell_calls": 2,
+          "affine_macs": 102,
+          "other_scalar_units": 10,
+          "scalar_units": 112,
+          "exp_count": 0,
+          "declared_cost": 0.0015600000000000002
+        }
+      },
+      "final_weakest_control": "observed_route"
+    },
+    {
+      "seed": 29122033,
+      "context": "factor_cues",
+      "decision": {
+        "accepted": true,
+        "first_all_crossing": 2077,
+        "samples": 8192,
+        "alpha": 0.0010416666666666667,
+        "final_log_evidence": {
+          "observed_route": 31.116940913824767,
+          "best_fixed": 44.29993619147255,
+          "pooled_head": 30.466607346204423,
+          "dense_compatible": 77.05358600578023
+        },
+        "mean_normalized_gains": {
+          "observed_route": 0.00440719235168086,
+          "best_fixed": 0.006203956021772147,
+          "pooled_head": 0.004317163911301799,
+          "dense_compatible": 0.0106507944983528
+        },
+        "bound": 1.01234
+      },
+      "qualification_seen_count": 4074,
+      "reporting": {
+        "seen": {
+          "seed": 29122033,
+          "context": "factor_cues",
+          "split": "seen",
+          "method": "composed_sparse",
+          "mse": 1.2061280467740075e-05,
+          "net_loss": 0.0015630153201169352,
+          "route_accuracy": 1.0,
+          "cell_calls": 2,
+          "affine_macs": 102,
+          "other_scalar_units": 10,
+          "scalar_units": 112,
+          "exp_count": 0,
+          "declared_cost": 0.0015600000000000002
+        },
+        "unseen": {
+          "seed": 29122033,
+          "context": "factor_cues",
+          "split": "unseen",
+          "method": "composed_sparse",
+          "mse": 0.00016127488144719007,
+          "net_loss": 0.0016003187203617977,
+          "route_accuracy": 0.99951171875,
+          "cell_calls": 2,
+          "affine_macs": 102,
+          "other_scalar_units": 10,
+          "scalar_units": 112,
+          "exp_count": 0,
+          "declared_cost": 0.0015600000000000002
+        }
+      },
+      "final_weakest_control": "pooled_head"
+    },
+    {
+      "seed": 29122033,
+      "context": "opaque_pair_cues",
+      "decision": {
+        "accepted": false,
+        "first_all_crossing": null,
+        "samples": 8192,
+        "alpha": 0.0010416666666666667,
+        "final_log_evidence": {
+          "observed_route": 0.3799487541589238,
+          "best_fixed": 4.185637846019872,
+          "pooled_head": 54.22655830313732,
+          "dense_compatible": 73.38214400971599
+        },
+        "mean_normalized_gains": {
+          "observed_route": 8.816685614162946e-05,
+          "best_fixed": 0.0007462856799222954,
+          "pooled_head": 0.007685802624156954,
+          "dense_compatible": 0.010150668909426647
+        },
+        "bound": 1.01234
+      },
+      "qualification_seen_count": 4074,
+      "reporting": {
+        "seen": {
+          "seed": 29122033,
+          "context": "opaque_pair_cues",
+          "split": "seen",
+          "method": "composed_sparse",
+          "mse": 8.690363020903275e-05,
+          "net_loss": 0.0015817259075522584,
+          "route_accuracy": 0.9970703125,
+          "cell_calls": 2,
+          "affine_macs": 102,
+          "other_scalar_units": 10,
+          "scalar_units": 112,
+          "exp_count": 0,
+          "declared_cost": 0.0015600000000000002
+        },
+        "unseen": {
+          "seed": 29122033,
+          "context": "opaque_pair_cues",
+          "split": "unseen",
+          "method": "composed_sparse",
+          "mse": 0.04219438294814455,
+          "net_loss": 0.012108595737036138,
+          "route_accuracy": 0.0,
+          "cell_calls": 2,
+          "affine_macs": 102,
+          "other_scalar_units": 10,
+          "scalar_units": 112,
+          "exp_count": 0,
+          "declared_cost": 0.0015600000000000002
+        }
+      },
+      "final_weakest_control": "observed_route"
+    },
+    {
+      "seed": 29122034,
+      "context": "factor_cues",
+      "decision": {
+        "accepted": true,
+        "first_all_crossing": 2614,
+        "samples": 8192,
+        "alpha": 0.0010416666666666667,
+        "final_log_evidence": {
+          "observed_route": 23.253091900926183,
+          "best_fixed": 38.67203309832458,
+          "pooled_head": 25.957844661279353,
+          "dense_compatible": 77.05784233592995
+        },
+        "mean_normalized_gains": {
+          "observed_route": 0.0033239804652926506,
+          "best_fixed": 0.005423127749356816,
+          "pooled_head": 0.003697803696372923,
+          "dense_compatible": 0.010651377467912053
+        },
+        "bound": 1.01234
+      },
+      "qualification_seen_count": 4095,
+      "reporting": {
+        "seen": {
+          "seed": 29122034,
+          "context": "factor_cues",
+          "split": "seen",
+          "method": "composed_sparse",
+          "mse": 6.0961594113822766e-06,
+          "net_loss": 0.0015615240398528457,
+          "route_accuracy": 1.0,
+          "cell_calls": 2,
+          "affine_macs": 102,
+          "other_scalar_units": 10,
+          "scalar_units": 112,
+          "exp_count": 0,
+          "declared_cost": 0.0015600000000000002
+        },
+        "unseen": {
+          "seed": 29122034,
+          "context": "factor_cues",
+          "split": "unseen",
+          "method": "composed_sparse",
+          "mse": 1.7348710335139627e-05,
+          "net_loss": 0.0015643371775837852,
+          "route_accuracy": 1.0,
+          "cell_calls": 2,
+          "affine_macs": 102,
+          "other_scalar_units": 10,
+          "scalar_units": 112,
+          "exp_count": 0,
+          "declared_cost": 0.0015600000000000002
+        }
+      },
+      "final_weakest_control": "observed_route"
+    },
+    {
+      "seed": 29122034,
+      "context": "opaque_pair_cues",
+      "decision": {
+        "accepted": false,
+        "first_all_crossing": null,
+        "samples": 8192,
+        "alpha": 0.0010416666666666667,
+        "final_log_evidence": {
+          "observed_route": -2.3341137860624643,
+          "best_fixed": 2.579111680315406,
+          "pooled_head": 18.50381528177989,
+          "dense_compatible": 73.74277102733339
+        },
+        "mean_normalized_gains": {
+          "observed_route": -0.0007074450945450836,
+          "best_fixed": 0.0004904009341196278,
+          "pooled_head": 0.002764481493392295,
+          "dense_compatible": 0.01019943259655343
+        },
+        "bound": 1.01234
+      },
+      "qualification_seen_count": 4095,
+      "reporting": {
+        "seen": {
+          "seed": 29122034,
+          "context": "opaque_pair_cues",
+          "split": "seen",
+          "method": "composed_sparse",
+          "mse": 0.0017075002154382972,
+          "net_loss": 0.0019868750538595747,
+          "route_accuracy": 0.9130859375,
+          "cell_calls": 2,
+          "affine_macs": 102,
+          "other_scalar_units": 10,
+          "scalar_units": 112,
+          "exp_count": 0,
+          "declared_cost": 0.0015600000000000002
+        },
+        "unseen": {
+          "seed": 29122034,
+          "context": "opaque_pair_cues",
+          "split": "unseen",
+          "method": "composed_sparse",
+          "mse": 0.037900862113243464,
+          "net_loss": 0.011035215528310867,
+          "route_accuracy": 0.0,
+          "cell_calls": 2,
+          "affine_macs": 102,
+          "other_scalar_units": 10,
+          "scalar_units": 112,
+          "exp_count": 0,
+          "declared_cost": 0.0015600000000000002
+        }
+      },
+      "final_weakest_control": "observed_route"
+    },
+    {
+      "seed": 29122035,
+      "context": "factor_cues",
+      "decision": {
+        "accepted": true,
+        "first_all_crossing": 1703,
+        "samples": 8192,
+        "alpha": 0.0010416666666666667,
+        "final_log_evidence": {
+          "observed_route": 36.89028474829714,
+          "best_fixed": 46.828468890681656,
+          "pooled_head": 46.89690823165032,
+          "dense_compatible": 77.06938339758622
+        },
+        "mean_normalized_gains": {
+          "observed_route": 0.005208012226383882,
+          "best_fixed": 0.006552252141204867,
+          "pooled_head": 0.006614298303714426,
+          "dense_compatible": 0.010652960105179753
+        },
+        "bound": 1.01234
+      },
+      "qualification_seen_count": 3974,
+      "reporting": {
+        "seen": {
+          "seed": 29122035,
+          "context": "factor_cues",
+          "split": "seen",
+          "method": "composed_sparse",
+          "mse": 5.051761521055856e-06,
+          "net_loss": 0.0015612629403802642,
+          "route_accuracy": 1.0,
+          "cell_calls": 2,
+          "affine_macs": 102,
+          "other_scalar_units": 10,
+          "scalar_units": 112,
+          "exp_count": 0,
+          "declared_cost": 0.0015600000000000002
+        },
+        "unseen": {
+          "seed": 29122035,
+          "context": "factor_cues",
+          "split": "unseen",
+          "method": "composed_sparse",
+          "mse": 8.611101518978561e-06,
+          "net_loss": 0.0015621527753797448,
+          "route_accuracy": 1.0,
+          "cell_calls": 2,
+          "affine_macs": 102,
+          "other_scalar_units": 10,
+          "scalar_units": 112,
+          "exp_count": 0,
+          "declared_cost": 0.0015600000000000002
+        }
+      },
+      "final_weakest_control": "observed_route"
+    },
+    {
+      "seed": 29122035,
+      "context": "opaque_pair_cues",
+      "decision": {
+        "accepted": false,
+        "first_all_crossing": null,
+        "samples": 8192,
+        "alpha": 0.0010416666666666667,
+        "final_log_evidence": {
+          "observed_route": 0.21066327261918075,
+          "best_fixed": 12.456329870725543,
+          "pooled_head": 9.497755387511033,
+          "dense_compatible": 71.51050849192879
+        },
+        "mean_normalized_gains": {
+          "observed_route": 6.218817593813335e-05,
+          "best_fixed": 0.001870762902802707,
+          "pooled_head": 0.0014785852855203124,
+          "dense_compatible": 0.009895069404940435
+        },
+        "bound": 1.01234
+      },
+      "qualification_seen_count": 3974,
+      "reporting": {
+        "seen": {
+          "seed": 29122035,
+          "context": "opaque_pair_cues",
+          "split": "seen",
+          "method": "composed_sparse",
+          "mse": 0.00027740304793722826,
+          "net_loss": 0.0016293507619843071,
+          "route_accuracy": 0.9921875,
+          "cell_calls": 2,
+          "affine_macs": 102,
+          "other_scalar_units": 10,
+          "scalar_units": 112,
+          "exp_count": 0,
+          "declared_cost": 0.0015600000000000002
+        },
+        "unseen": {
+          "seed": 29122035,
+          "context": "opaque_pair_cues",
+          "split": "unseen",
+          "method": "composed_sparse",
+          "mse": 0.03639331731869841,
+          "net_loss": 0.010658329329674603,
+          "route_accuracy": 0.0,
+          "cell_calls": 2,
+          "affine_macs": 102,
+          "other_scalar_units": 10,
+          "scalar_units": 112,
+          "exp_count": 0,
+          "declared_cost": 0.0015600000000000002
+        }
+      },
+      "final_weakest_control": "observed_route"
+    },
+    {
+      "seed": 29122036,
+      "context": "factor_cues",
+      "decision": {
+        "accepted": true,
+        "first_all_crossing": 2036,
+        "samples": 8192,
+        "alpha": 0.0010416666666666667,
+        "final_log_evidence": {
+          "observed_route": 30.99736614647274,
+          "best_fixed": 41.91419925950218,
+          "pooled_head": 29.391798777564905,
+          "dense_compatible": 77.05784978575625
+        },
+        "mean_normalized_gains": {
+          "observed_route": 0.004395456761828446,
+          "best_fixed": 0.0058701929029086304,
+          "pooled_head": 0.0041775894493317565,
+          "dense_compatible": 0.010651378308985032
+        },
+        "bound": 1.01234
+      },
+      "qualification_seen_count": 4092,
+      "reporting": {
+        "seen": {
+          "seed": 29122036,
+          "context": "factor_cues",
+          "split": "seen",
+          "method": "composed_sparse",
+          "mse": 6.649593012338382e-06,
+          "net_loss": 0.0015616623982530847,
+          "route_accuracy": 1.0,
+          "cell_calls": 2,
+          "affine_macs": 102,
+          "other_scalar_units": 10,
+          "scalar_units": 112,
+          "exp_count": 0,
+          "declared_cost": 0.0015600000000000002
+        },
+        "unseen": {
+          "seed": 29122036,
+          "context": "factor_cues",
+          "split": "unseen",
+          "method": "composed_sparse",
+          "mse": 1.7567952125205355e-05,
+          "net_loss": 0.0015643919880313016,
+          "route_accuracy": 1.0,
+          "cell_calls": 2,
+          "affine_macs": 102,
+          "other_scalar_units": 10,
+          "scalar_units": 112,
+          "exp_count": 0,
+          "declared_cost": 0.0015600000000000002
+        }
+      },
+      "final_weakest_control": "pooled_head"
+    },
+    {
+      "seed": 29122036,
+      "context": "opaque_pair_cues",
+      "decision": {
+        "accepted": false,
+        "first_all_crossing": null,
+        "samples": 8192,
+        "alpha": 0.0010416666666666667,
+        "final_log_evidence": {
+          "observed_route": 1.106928190235557,
+          "best_fixed": 11.34585188359204,
+          "pooled_head": 23.558644434467315,
+          "dense_compatible": 74.12980750363678
+        },
+        "mean_normalized_gains": {
+          "observed_route": 0.0002237159714016271,
+          "best_fixed": 0.0017166714371764026,
+          "pooled_head": 0.003431895695680213,
+          "dense_compatible": 0.010252135873249463
+        },
+        "bound": 1.01234
+      },
+      "qualification_seen_count": 4092,
+      "reporting": {
+        "seen": {
+          "seed": 29122036,
+          "context": "opaque_pair_cues",
+          "split": "seen",
+          "method": "composed_sparse",
+          "mse": 6.649593012338382e-06,
+          "net_loss": 0.0015616623982530847,
+          "route_accuracy": 1.0,
+          "cell_calls": 2,
+          "affine_macs": 102,
+          "other_scalar_units": 10,
+          "scalar_units": 112,
+          "exp_count": 0,
+          "declared_cost": 0.0015600000000000002
+        },
+        "unseen": {
+          "seed": 29122036,
+          "context": "opaque_pair_cues",
+          "split": "unseen",
+          "method": "composed_sparse",
+          "mse": 0.03169545968623924,
+          "net_loss": 0.009483864921559811,
+          "route_accuracy": 0.04345703125,
+          "cell_calls": 2,
+          "affine_macs": 102,
+          "other_scalar_units": 10,
+          "scalar_units": 112,
+          "exp_count": 0,
+          "declared_cost": 0.0015600000000000002
+        }
+      },
+      "final_weakest_control": "observed_route"
+    },
+    {
+      "seed": 29122037,
+      "context": "factor_cues",
+      "decision": {
+        "accepted": true,
+        "first_all_crossing": 2451,
+        "samples": 8192,
+        "alpha": 0.0010416666666666667,
+        "final_log_evidence": {
+          "observed_route": 26.305127489474724,
+          "best_fixed": 39.600210870732276,
+          "pooled_head": 25.48498371327013,
+          "dense_compatible": 77.05643150062797
+        },
+        "mean_normalized_gains": {
+          "observed_route": 0.003748077443897288,
+          "best_fixed": 0.005555464085192762,
+          "pooled_head": 0.003637617179738345,
+          "dense_compatible": 0.010651184306645751
+        },
+        "bound": 1.01234
+      },
+      "qualification_seen_count": 4054,
+      "reporting": {
+        "seen": {
+          "seed": 29122037,
+          "context": "factor_cues",
+          "split": "seen",
+          "method": "composed_sparse",
+          "mse": 6.4155406174995725e-06,
+          "net_loss": 0.001561603885154375,
+          "route_accuracy": 1.0,
+          "cell_calls": 2,
+          "affine_macs": 102,
+          "other_scalar_units": 10,
+          "scalar_units": 112,
+          "exp_count": 0,
+          "declared_cost": 0.0015600000000000002
+        },
+        "unseen": {
+          "seed": 29122037,
+          "context": "factor_cues",
+          "split": "unseen",
+          "method": "composed_sparse",
+          "mse": 1.785906956893839e-05,
+          "net_loss": 0.0015644647673922348,
+          "route_accuracy": 1.0,
+          "cell_calls": 2,
+          "affine_macs": 102,
+          "other_scalar_units": 10,
+          "scalar_units": 112,
+          "exp_count": 0,
+          "declared_cost": 0.0015600000000000002
+        }
+      },
+      "final_weakest_control": "pooled_head"
+    },
+    {
+      "seed": 29122037,
+      "context": "opaque_pair_cues",
+      "decision": {
+        "accepted": false,
+        "first_all_crossing": null,
+        "samples": 8192,
+        "alpha": 0.0010416666666666667,
+        "final_log_evidence": {
+          "observed_route": -1.7652778297289573,
+          "best_fixed": 8.50786117682242,
+          "pooled_head": 49.87600558122204,
+          "dense_compatible": 69.51723086368645
+        },
+        "mean_normalized_gains": {
+          "observed_route": -0.0004914353245615631,
+          "best_fixed": 0.0013306569971198198,
+          "pooled_head": 0.007227294469818757,
+          "dense_compatible": 0.009623536002439391
+        },
+        "bound": 1.01234
+      },
+      "qualification_seen_count": 4054,
+      "reporting": {
+        "seen": {
+          "seed": 29122037,
+          "context": "opaque_pair_cues",
+          "split": "seen",
+          "method": "composed_sparse",
+          "mse": 1.442260490582805e-05,
+          "net_loss": 0.0015636056512264571,
+          "route_accuracy": 0.99853515625,
+          "cell_calls": 2,
+          "affine_macs": 102,
+          "other_scalar_units": 10,
+          "scalar_units": 112,
+          "exp_count": 0,
+          "declared_cost": 0.0015600000000000002
+        },
+        "unseen": {
+          "seed": 29122037,
+          "context": "opaque_pair_cues",
+          "split": "unseen",
+          "method": "composed_sparse",
+          "mse": 0.033931027688375096,
+          "net_loss": 0.010042756922093775,
+          "route_accuracy": 0.02392578125,
+          "cell_calls": 2,
+          "affine_macs": 102,
+          "other_scalar_units": 10,
+          "scalar_units": 112,
+          "exp_count": 0,
+          "declared_cost": 0.0015600000000000002
+        }
+      },
+      "final_weakest_control": "observed_route"
+    },
+    {
+      "seed": 29122038,
+      "context": "factor_cues",
+      "decision": {
+        "accepted": true,
+        "first_all_crossing": 2673,
+        "samples": 8192,
+        "alpha": 0.0010416666666666667,
+        "final_log_evidence": {
+          "observed_route": 27.28138416151701,
+          "best_fixed": 47.78578570724192,
+          "pooled_head": 22.29566276243009,
+          "dense_compatible": 77.05433308641926
+        },
+        "mean_normalized_gains": {
+          "observed_route": 0.0038766424924614362,
+          "best_fixed": 0.006682207142174636,
+          "pooled_head": 0.0031919346837193875,
+          "dense_compatible": 0.010650896633584324
+        },
+        "bound": 1.01234
+      },
+      "qualification_seen_count": 3987,
+      "reporting": {
+        "seen": {
+          "seed": 29122038,
+          "context": "factor_cues",
+          "split": "seen",
+          "method": "composed_sparse",
+          "mse": 6.127637393019912e-06,
+          "net_loss": 0.0015615319093482552,
+          "route_accuracy": 1.0,
+          "cell_calls": 2,
+          "affine_macs": 102,
+          "other_scalar_units": 10,
+          "scalar_units": 112,
+          "exp_count": 0,
+          "declared_cost": 0.0015600000000000002
+        },
+        "unseen": {
+          "seed": 29122038,
+          "context": "factor_cues",
+          "split": "unseen",
+          "method": "composed_sparse",
+          "mse": 1.2076749677706443e-05,
+          "net_loss": 0.001563019187419427,
+          "route_accuracy": 1.0,
+          "cell_calls": 2,
+          "affine_macs": 102,
+          "other_scalar_units": 10,
+          "scalar_units": 112,
+          "exp_count": 0,
+          "declared_cost": 0.0015600000000000002
+        }
+      },
+      "final_weakest_control": "pooled_head"
+    },
+    {
+      "seed": 29122038,
+      "context": "opaque_pair_cues",
+      "decision": {
+        "accepted": false,
+        "first_all_crossing": null,
+        "samples": 8192,
+        "alpha": 0.0010416666666666667,
+        "final_log_evidence": {
+          "observed_route": -1.7909631986715144,
+          "best_fixed": 15.598677868421174,
+          "pooled_head": 22.759767995708742,
+          "dense_compatible": 72.84894294043323
+        },
+        "mean_normalized_gains": {
+          "observed_route": -0.0005051882851670492,
+          "best_fixed": 0.0022946265919483234,
+          "pooled_head": 0.0032965438034431678,
+          "dense_compatible": 0.01007736040600122
+        },
+        "bound": 1.01234
+      },
+      "qualification_seen_count": 3987,
+      "reporting": {
+        "seen": {
+          "seed": 29122038,
+          "context": "opaque_pair_cues",
+          "split": "seen",
+          "method": "composed_sparse",
+          "mse": 9.078296690618718e-05,
+          "net_loss": 0.001582695741726547,
+          "route_accuracy": 0.99853515625,
+          "cell_calls": 2,
+          "affine_macs": 102,
+          "other_scalar_units": 10,
+          "scalar_units": 112,
+          "exp_count": 0,
+          "declared_cost": 0.0015600000000000002
+        },
+        "unseen": {
+          "seed": 29122038,
+          "context": "opaque_pair_cues",
+          "split": "unseen",
+          "method": "composed_sparse",
+          "mse": 0.034306365514610415,
+          "net_loss": 0.010136591378652604,
+          "route_accuracy": 0.0,
+          "cell_calls": 2,
+          "affine_macs": 102,
+          "other_scalar_units": 10,
+          "scalar_units": 112,
+          "exp_count": 0,
+          "declared_cost": 0.0015600000000000002
+        }
+      },
+      "final_weakest_control": "observed_route"
+    },
+    {
+      "seed": 29122039,
+      "context": "factor_cues",
+      "decision": {
+        "accepted": true,
+        "first_all_crossing": 2210,
+        "samples": 8192,
+        "alpha": 0.0010416666666666667,
+        "final_log_evidence": {
+          "observed_route": 28.80237753382464,
+          "best_fixed": 41.552903673455894,
+          "pooled_head": 32.16727833166017,
+          "dense_compatible": 77.05939137685229
+        },
+        "mean_normalized_gains": {
+          "observed_route": 0.004089482996717483,
+          "best_fixed": 0.005821100377689018,
+          "pooled_head": 0.004546889265293664,
+          "dense_compatible": 0.010651589561205575
+        },
+        "bound": 1.01234
+      },
+      "qualification_seen_count": 4039,
+      "reporting": {
+        "seen": {
+          "seed": 29122039,
+          "context": "factor_cues",
+          "split": "seen",
+          "method": "composed_sparse",
+          "mse": 7.791818302032977e-06,
+          "net_loss": 0.0015619479545755084,
+          "route_accuracy": 1.0,
+          "cell_calls": 2,
+          "affine_macs": 102,
+          "other_scalar_units": 10,
+          "scalar_units": 112,
+          "exp_count": 0,
+          "declared_cost": 0.0015600000000000002
+        },
+        "unseen": {
+          "seed": 29122039,
+          "context": "factor_cues",
+          "split": "unseen",
+          "method": "composed_sparse",
+          "mse": 2.2677237628783834e-05,
+          "net_loss": 0.001565669309407196,
+          "route_accuracy": 1.0,
+          "cell_calls": 2,
+          "affine_macs": 102,
+          "other_scalar_units": 10,
+          "scalar_units": 112,
+          "exp_count": 0,
+          "declared_cost": 0.0015600000000000002
+        }
+      },
+      "final_weakest_control": "observed_route"
+    },
+    {
+      "seed": 29122039,
+      "context": "opaque_pair_cues",
+      "decision": {
+        "accepted": false,
+        "first_all_crossing": null,
+        "samples": 8192,
+        "alpha": 0.0010416666666666667,
+        "final_log_evidence": {
+          "observed_route": -3.366387877292335,
+          "best_fixed": -0.40503411426856517,
+          "pooled_head": -0.03819046849253887,
+          "dense_compatible": 71.73525205160767
+        },
+        "mean_normalized_gains": {
+          "observed_route": -0.0011430150885438886,
+          "best_fixed": -5.9801211743368674e-05,
+          "pooled_head": 4.329297791950155e-05,
+          "dense_compatible": 0.009926602043271648
+        },
+        "bound": 1.01234
+      },
+      "qualification_seen_count": 4039,
+      "reporting": {
+        "seen": {
+          "seed": 29122039,
+          "context": "opaque_pair_cues",
+          "split": "seen",
+          "method": "composed_sparse",
+          "mse": 0.0018663359117436784,
+          "net_loss": 0.00202658397793592,
+          "route_accuracy": 0.9619140625,
+          "cell_calls": 2,
+          "affine_macs": 102,
+          "other_scalar_units": 10,
+          "scalar_units": 112,
+          "exp_count": 0,
+          "declared_cost": 0.0015600000000000002
+        },
+        "unseen": {
+          "seed": 29122039,
+          "context": "opaque_pair_cues",
+          "split": "unseen",
+          "method": "composed_sparse",
+          "mse": 0.04614158211258961,
+          "net_loss": 0.013095395528147404,
+          "route_accuracy": 0.0009765625,
+          "cell_calls": 2,
+          "affine_macs": 102,
+          "other_scalar_units": 10,
+          "scalar_units": 112,
+          "exp_count": 0,
+          "declared_cost": 0.0015600000000000002
+        }
+      },
+      "final_weakest_control": "observed_route"
+    },
+    {
+      "seed": 29122040,
+      "context": "factor_cues",
+      "decision": {
+        "accepted": true,
+        "first_all_crossing": 2212,
+        "samples": 8192,
+        "alpha": 0.0010416666666666667,
+        "final_log_evidence": {
+          "observed_route": 28.6414113621433,
+          "best_fixed": 38.46380185032709,
+          "pooled_head": 30.670435081922392,
+          "dense_compatible": 77.05319217341754
+        },
+        "mean_normalized_gains": {
+          "observed_route": 0.004065097707953973,
+          "best_fixed": 0.005396967305273491,
+          "pooled_head": 0.004345000977810223,
+          "dense_compatible": 0.010650740327660013
+        },
+        "bound": 1.01234
+      },
+      "qualification_seen_count": 4116,
+      "reporting": {
+        "seen": {
+          "seed": 29122040,
+          "context": "factor_cues",
+          "split": "seen",
+          "method": "composed_sparse",
+          "mse": 5.594313070110319e-06,
+          "net_loss": 0.0015613985782675277,
+          "route_accuracy": 1.0,
+          "cell_calls": 2,
+          "affine_macs": 102,
+          "other_scalar_units": 10,
+          "scalar_units": 112,
+          "exp_count": 0,
+          "declared_cost": 0.0015600000000000002
+        },
+        "unseen": {
+          "seed": 29122040,
+          "context": "factor_cues",
+          "split": "unseen",
+          "method": "composed_sparse",
+          "mse": 7.593842264340846e-06,
+          "net_loss": 0.0015618984605660854,
+          "route_accuracy": 1.0,
+          "cell_calls": 2,
+          "affine_macs": 102,
+          "other_scalar_units": 10,
+          "scalar_units": 112,
+          "exp_count": 0,
+          "declared_cost": 0.0015600000000000002
+        }
+      },
+      "final_weakest_control": "observed_route"
+    },
+    {
+      "seed": 29122040,
+      "context": "opaque_pair_cues",
+      "decision": {
+        "accepted": false,
+        "first_all_crossing": null,
+        "samples": 8192,
+        "alpha": 0.0010416666666666667,
+        "final_log_evidence": {
+          "observed_route": -1.971195063191419,
+          "best_fixed": 5.882588994128449,
+          "pooled_head": 93.18727811668917,
+          "dense_compatible": 74.01379494390602
+        },
+        "mean_normalized_gains": {
+          "observed_route": -0.0005710057758799615,
+          "best_fixed": 0.0009660633179441733,
+          "pooled_head": 0.013247002944102332,
+          "dense_compatible": 0.010236700965895407
+        },
+        "bound": 1.01234
+      },
+      "qualification_seen_count": 4116,
+      "reporting": {
+        "seen": {
+          "seed": 29122040,
+          "context": "opaque_pair_cues",
+          "split": "seen",
+          "method": "composed_sparse",
+          "mse": 5.481244598398967e-05,
+          "net_loss": 0.0015737031114959976,
+          "route_accuracy": 0.998046875,
+          "cell_calls": 2,
+          "affine_macs": 102,
+          "other_scalar_units": 10,
+          "scalar_units": 112,
+          "exp_count": 0,
+          "declared_cost": 0.0015600000000000002
+        },
+        "unseen": {
+          "seed": 29122040,
+          "context": "opaque_pair_cues",
+          "split": "unseen",
+          "method": "composed_sparse",
+          "mse": 0.033698558319417204,
+          "net_loss": 0.009984639579854302,
+          "route_accuracy": 0.0,
+          "cell_calls": 2,
+          "affine_macs": 102,
+          "other_scalar_units": 10,
+          "scalar_units": 112,
+          "exp_count": 0,
+          "declared_cost": 0.0015600000000000002
+        }
+      },
+      "final_weakest_control": "observed_route"
+    },
+    {
+      "seed": 29122041,
+      "context": "factor_cues",
+      "decision": {
+        "accepted": true,
+        "first_all_crossing": 2142,
+        "samples": 8192,
+        "alpha": 0.0010416666666666667,
+        "final_log_evidence": {
+          "observed_route": 28.91098898585088,
+          "best_fixed": 46.010211265743536,
+          "pooled_head": 34.73371396630469,
+          "dense_compatible": 77.0684942208439
+        },
+        "mean_normalized_gains": {
+          "observed_route": 0.0041064652123219605,
+          "best_fixed": 0.006434211548797735,
+          "pooled_head": 0.004923110346809447,
+          "dense_compatible": 0.010652840809652401
+        },
+        "bound": 1.01234
+      },
+      "qualification_seen_count": 4114,
+      "reporting": {
+        "seen": {
+          "seed": 29122041,
+          "context": "factor_cues",
+          "split": "seen",
+          "method": "composed_sparse",
+          "mse": 6.4713915684530435e-06,
+          "net_loss": 0.0015616178478921135,
+          "route_accuracy": 1.0,
+          "cell_calls": 2,
+          "affine_macs": 102,
+          "other_scalar_units": 10,
+          "scalar_units": 112,
+          "exp_count": 0,
+          "declared_cost": 0.0015600000000000002
+        },
+        "unseen": {
+          "seed": 29122041,
+          "context": "factor_cues",
+          "split": "unseen",
+          "method": "composed_sparse",
+          "mse": 1.7993163338928536e-05,
+          "net_loss": 0.0015644982908347323,
+          "route_accuracy": 1.0,
+          "cell_calls": 2,
+          "affine_macs": 102,
+          "other_scalar_units": 10,
+          "scalar_units": 112,
+          "exp_count": 0,
+          "declared_cost": 0.0015600000000000002
+        }
+      },
+      "final_weakest_control": "observed_route"
+    },
+    {
+      "seed": 29122041,
+      "context": "opaque_pair_cues",
+      "decision": {
+        "accepted": false,
+        "first_all_crossing": null,
+        "samples": 8192,
+        "alpha": 0.0010416666666666667,
+        "final_log_evidence": {
+          "observed_route": -1.7499941148029632,
+          "best_fixed": 15.411978030702391,
+          "pooled_head": 27.06380592513348,
+          "dense_compatible": 75.36239897882604
+        },
+        "mean_normalized_gains": {
+          "observed_route": -0.0004893095891263486,
+          "best_fixed": 0.002279234210846877,
+          "pooled_head": 0.003914800086773644,
+          "dense_compatible": 0.010420093280939109
+        },
+        "bound": 1.01234
+      },
+      "qualification_seen_count": 4114,
+      "reporting": {
+        "seen": {
+          "seed": 29122041,
+          "context": "opaque_pair_cues",
+          "split": "seen",
+          "method": "composed_sparse",
+          "mse": 0.00019014280965496617,
+          "net_loss": 0.0016075357024137418,
+          "route_accuracy": 0.99365234375,
+          "cell_calls": 2,
+          "affine_macs": 102,
+          "other_scalar_units": 10,
+          "scalar_units": 112,
+          "exp_count": 0,
+          "declared_cost": 0.0015600000000000002
+        },
+        "unseen": {
+          "seed": 29122041,
+          "context": "opaque_pair_cues",
+          "split": "unseen",
+          "method": "composed_sparse",
+          "mse": 0.033715264800535286,
+          "net_loss": 0.009988816200133822,
+          "route_accuracy": 0.0,
+          "cell_calls": 2,
+          "affine_macs": 102,
+          "other_scalar_units": 10,
+          "scalar_units": 112,
+          "exp_count": 0,
+          "declared_cost": 0.0015600000000000002
+        }
+      },
+      "final_weakest_control": "observed_route"
+    },
+    {
+      "seed": 29122042,
+      "context": "factor_cues",
+      "decision": {
+        "accepted": true,
+        "first_all_crossing": 2504,
+        "samples": 8192,
+        "alpha": 0.0010416666666666667,
+        "final_log_evidence": {
+          "observed_route": 23.875384164292054,
+          "best_fixed": 27.253344034764062,
+          "pooled_head": 24.89958988210384,
+          "dense_compatible": 77.05372965155888
+        },
+        "mean_normalized_gains": {
+          "observed_route": 0.003411130616594964,
+          "best_fixed": 0.0038662855598122327,
+          "pooled_head": 0.003556690916119571,
+          "dense_compatible": 0.01065081392522971
+        },
+        "bound": 1.01234
+      },
+      "qualification_seen_count": 4156,
+      "reporting": {
+        "seen": {
+          "seed": 29122042,
+          "context": "factor_cues",
+          "split": "seen",
+          "method": "composed_sparse",
+          "mse": 8.207227151584282e-06,
+          "net_loss": 0.0015620518067878963,
+          "route_accuracy": 1.0,
+          "cell_calls": 2,
+          "affine_macs": 102,
+          "other_scalar_units": 10,
+          "scalar_units": 112,
+          "exp_count": 0,
+          "declared_cost": 0.0015600000000000002
+        },
+        "unseen": {
+          "seed": 29122042,
+          "context": "factor_cues",
+          "split": "unseen",
+          "method": "composed_sparse",
+          "mse": 4.350251220847844e-05,
+          "net_loss": 0.0015708756280521199,
+          "route_accuracy": 1.0,
+          "cell_calls": 2,
+          "affine_macs": 102,
+          "other_scalar_units": 10,
+          "scalar_units": 112,
+          "exp_count": 0,
+          "declared_cost": 0.0015600000000000002
+        }
+      },
+      "final_weakest_control": "observed_route"
+    },
+    {
+      "seed": 29122042,
+      "context": "opaque_pair_cues",
+      "decision": {
+        "accepted": false,
+        "first_all_crossing": null,
+        "samples": 8192,
+        "alpha": 0.0010416666666666667,
+        "final_log_evidence": {
+          "observed_route": -0.18675322380671602,
+          "best_fixed": 1.665486606444854,
+          "pooled_head": 15.984274012734968,
+          "dense_compatible": 74.00897332301042
+        },
+        "mean_normalized_gains": {
+          "observed_route": -3.4186771291985074e-05,
+          "best_fixed": 0.0003314287009077063,
+          "pooled_head": 0.0023533819449070457,
+          "dense_compatible": 0.010235647985531763
+        },
+        "bound": 1.01234
+      },
+      "qualification_seen_count": 4156,
+      "reporting": {
+        "seen": {
+          "seed": 29122042,
+          "context": "opaque_pair_cues",
+          "split": "seen",
+          "method": "composed_sparse",
+          "mse": 0.0001950840431086659,
+          "net_loss": 0.0016087710107771666,
+          "route_accuracy": 0.99267578125,
+          "cell_calls": 2,
+          "affine_macs": 102,
+          "other_scalar_units": 10,
+          "scalar_units": 112,
+          "exp_count": 0,
+          "declared_cost": 0.0015600000000000002
+        },
+        "unseen": {
+          "seed": 29122042,
+          "context": "opaque_pair_cues",
+          "split": "unseen",
+          "method": "composed_sparse",
+          "mse": 0.0286477858364149,
+          "net_loss": 0.008721946459103725,
+          "route_accuracy": 0.0146484375,
+          "cell_calls": 2,
+          "affine_macs": 102,
+          "other_scalar_units": 10,
+          "scalar_units": 112,
+          "exp_count": 0,
+          "declared_cost": 0.0015600000000000002
+        }
+      },
+      "final_weakest_control": "observed_route"
+    },
+    {
+      "seed": 29122043,
+      "context": "factor_cues",
+      "decision": {
+        "accepted": true,
+        "first_all_crossing": 1983,
+        "samples": 8192,
+        "alpha": 0.0010416666666666667,
+        "final_log_evidence": {
+          "observed_route": 33.19480915635282,
+          "best_fixed": 43.58402051918451,
+          "pooled_head": 42.223798661980744,
+          "dense_compatible": 77.05340767615479
+        },
+        "mean_normalized_gains": {
+          "observed_route": 0.004695687685292075,
+          "best_fixed": 0.006102159659504932,
+          "pooled_head": 0.005955703006366572,
+          "dense_compatible": 0.010650769825249885
+        },
+        "bound": 1.01234
+      },
+      "qualification_seen_count": 4145,
+      "reporting": {
+        "seen": {
+          "seed": 29122043,
+          "context": "factor_cues",
+          "split": "seen",
+          "method": "composed_sparse",
+          "mse": 7.659609242514315e-06,
+          "net_loss": 0.0015619149023106287,
+          "route_accuracy": 1.0,
+          "cell_calls": 2,
+          "affine_macs": 102,
+          "other_scalar_units": 10,
+          "scalar_units": 112,
+          "exp_count": 0,
+          "declared_cost": 0.0015600000000000002
+        },
+        "unseen": {
+          "seed": 29122043,
+          "context": "factor_cues",
+          "split": "unseen",
+          "method": "composed_sparse",
+          "mse": 2.115395234858282e-05,
+          "net_loss": 0.001565288488087146,
+          "route_accuracy": 1.0,
+          "cell_calls": 2,
+          "affine_macs": 102,
+          "other_scalar_units": 10,
+          "scalar_units": 112,
+          "exp_count": 0,
+          "declared_cost": 0.0015600000000000002
+        }
+      },
+      "final_weakest_control": "observed_route"
+    },
+    {
+      "seed": 29122043,
+      "context": "opaque_pair_cues",
+      "decision": {
+        "accepted": true,
+        "first_all_crossing": 5680,
+        "samples": 8192,
+        "alpha": 0.0010416666666666667,
+        "final_log_evidence": {
+          "observed_route": 10.62098410642205,
+          "best_fixed": 16.443095484832174,
+          "pooled_head": 19.692845942872914,
+          "dense_compatible": 72.12145926046469
+        },
+        "mean_normalized_gains": {
+          "observed_route": 0.0016109739129539012,
+          "best_fixed": 0.0024186289586137677,
+          "pooled_head": 0.0028991645013412273,
+          "dense_compatible": 0.009979685278415784
+        },
+        "bound": 1.01234
+      },
+      "qualification_seen_count": 4145,
+      "reporting": {
+        "seen": {
+          "seed": 29122043,
+          "context": "opaque_pair_cues",
+          "split": "seen",
+          "method": "composed_sparse",
+          "mse": 0.0004116067494709818,
+          "net_loss": 0.0016629016873677457,
+          "route_accuracy": 0.98779296875,
+          "cell_calls": 2,
+          "affine_macs": 102,
+          "other_scalar_units": 10,
+          "scalar_units": 112,
+          "exp_count": 0,
+          "declared_cost": 0.0015600000000000002
+        },
+        "unseen": {
+          "seed": 29122043,
+          "context": "opaque_pair_cues",
+          "split": "unseen",
+          "method": "composed_sparse",
+          "mse": 0.029746108644626935,
+          "net_loss": 0.008996527161156734,
+          "route_accuracy": 0.06396484375,
+          "cell_calls": 2,
+          "affine_macs": 102,
+          "other_scalar_units": 10,
+          "scalar_units": 112,
+          "exp_count": 0,
+          "declared_cost": 0.0015600000000000002
+        }
+      },
+      "final_weakest_control": "observed_route"
+    },
+    {
+      "seed": 29122044,
+      "context": "factor_cues",
+      "decision": {
+        "accepted": true,
+        "first_all_crossing": 3721,
+        "samples": 8192,
+        "alpha": 0.0010416666666666667,
+        "final_log_evidence": {
+          "observed_route": 19.089483265414305,
+          "best_fixed": 28.98149445208431,
+          "pooled_head": 16.80625362164805,
+          "dense_compatible": 77.0507023841667
+        },
+        "mean_normalized_gains": {
+          "observed_route": 0.002756491629785118,
+          "best_fixed": 0.004102993068489167,
+          "pooled_head": 0.0024443555019819994,
+          "dense_compatible": 0.010650399330331444
+        },
+        "bound": 1.01234
+      },
+      "qualification_seen_count": 4058,
+      "reporting": {
+        "seen": {
+          "seed": 29122044,
+          "context": "factor_cues",
+          "split": "seen",
+          "method": "composed_sparse",
+          "mse": 8.230141093231177e-06,
+          "net_loss": 0.001562057535273308,
+          "route_accuracy": 1.0,
+          "cell_calls": 2,
+          "affine_macs": 102,
+          "other_scalar_units": 10,
+          "scalar_units": 112,
+          "exp_count": 0,
+          "declared_cost": 0.0015600000000000002
+        },
+        "unseen": {
+          "seed": 29122044,
+          "context": "factor_cues",
+          "split": "unseen",
+          "method": "composed_sparse",
+          "mse": 1.3882777021983028e-05,
+          "net_loss": 0.001563470694255496,
+          "route_accuracy": 1.0,
+          "cell_calls": 2,
+          "affine_macs": 102,
+          "other_scalar_units": 10,
+          "scalar_units": 112,
+          "exp_count": 0,
+          "declared_cost": 0.0015600000000000002
+        }
+      },
+      "final_weakest_control": "pooled_head"
+    },
+    {
+      "seed": 29122044,
+      "context": "opaque_pair_cues",
+      "decision": {
+        "accepted": false,
+        "first_all_crossing": null,
+        "samples": 8192,
+        "alpha": 0.0010416666666666667,
+        "final_log_evidence": {
+          "observed_route": 1.7091382712777352,
+          "best_fixed": 10.903641394404605,
+          "pooled_head": 11.982125334917772,
+          "dense_compatible": 74.27037852512697
+        },
+        "mean_normalized_gains": {
+          "observed_route": 0.00033157676535222516,
+          "best_fixed": 0.0016421289115902582,
+          "pooled_head": 0.001798615178232639,
+          "dense_compatible": 0.010271007457954867
+        },
+        "bound": 1.01234
+      },
+      "qualification_seen_count": 4058,
+      "reporting": {
+        "seen": {
+          "seed": 29122044,
+          "context": "opaque_pair_cues",
+          "split": "seen",
+          "method": "composed_sparse",
+          "mse": 0.0007664203558160084,
+          "net_loss": 0.0017516050889540022,
+          "route_accuracy": 0.97119140625,
+          "cell_calls": 2,
+          "affine_macs": 102,
+          "other_scalar_units": 10,
+          "scalar_units": 112,
+          "exp_count": 0,
+          "declared_cost": 0.0015600000000000002
+        },
+        "unseen": {
+          "seed": 29122044,
+          "context": "opaque_pair_cues",
+          "split": "unseen",
+          "method": "composed_sparse",
+          "mse": 0.018855999514142723,
+          "net_loss": 0.0062739998785356806,
+          "route_accuracy": 0.03173828125,
+          "cell_calls": 2,
+          "affine_macs": 102,
+          "other_scalar_units": 10,
+          "scalar_units": 112,
+          "exp_count": 0,
+          "declared_cost": 0.0015600000000000002
+        }
+      },
+      "final_weakest_control": "observed_route"
+    },
+    {
+      "seed": 29122045,
+      "context": "factor_cues",
+      "decision": {
+        "accepted": true,
+        "first_all_crossing": 1948,
+        "samples": 8192,
+        "alpha": 0.0010416666666666667,
+        "final_log_evidence": {
+          "observed_route": 35.72234027679432,
+          "best_fixed": 52.04126462765247,
+          "pooled_head": 43.38454115891474,
+          "dense_compatible": 77.05967266855868
+        },
+        "mean_normalized_gains": {
+          "observed_route": 0.005045156132326568,
+          "best_fixed": 0.007272366038566172,
+          "pooled_head": 0.006135207728220267,
+          "dense_compatible": 0.010651628038284348
+        },
+        "bound": 1.01234
+      },
+      "qualification_seen_count": 4172,
+      "reporting": {
+        "seen": {
+          "seed": 29122045,
+          "context": "factor_cues",
+          "split": "seen",
+          "method": "composed_sparse",
+          "mse": 5.6210306928436296e-06,
+          "net_loss": 0.0015614052576732112,
+          "route_accuracy": 1.0,
+          "cell_calls": 2,
+          "affine_macs": 102,
+          "other_scalar_units": 10,
+          "scalar_units": 112,
+          "exp_count": 0,
+          "declared_cost": 0.0015600000000000002
+        },
+        "unseen": {
+          "seed": 29122045,
+          "context": "factor_cues",
+          "split": "unseen",
+          "method": "composed_sparse",
+          "mse": 1.0751803781537762e-05,
+          "net_loss": 0.0015626879509453846,
+          "route_accuracy": 1.0,
+          "cell_calls": 2,
+          "affine_macs": 102,
+          "other_scalar_units": 10,
+          "scalar_units": 112,
+          "exp_count": 0,
+          "declared_cost": 0.0015600000000000002
+        }
+      },
+      "final_weakest_control": "observed_route"
+    },
+    {
+      "seed": 29122045,
+      "context": "opaque_pair_cues",
+      "decision": {
+        "accepted": false,
+        "first_all_crossing": null,
+        "samples": 8192,
+        "alpha": 0.0010416666666666667,
+        "final_log_evidence": {
+          "observed_route": 3.076074912222631,
+          "best_fixed": 16.314570554622335,
+          "pooled_head": 27.233874402159643,
+          "dense_compatible": 74.23921393720822
+        },
+        "mean_normalized_gains": {
+          "observed_route": 0.0005483447884884409,
+          "best_fixed": 0.0024019450382865982,
+          "pooled_head": 0.003914253565993452,
+          "dense_compatible": 0.010267849289777418
+        },
+        "bound": 1.01234
+      },
+      "qualification_seen_count": 4172,
+      "reporting": {
+        "seen": {
+          "seed": 29122045,
+          "context": "opaque_pair_cues",
+          "split": "seen",
+          "method": "composed_sparse",
+          "mse": 0.00039916294117369974,
+          "net_loss": 0.001659790735293425,
+          "route_accuracy": 0.98583984375,
+          "cell_calls": 2,
+          "affine_macs": 102,
+          "other_scalar_units": 10,
+          "scalar_units": 112,
+          "exp_count": 0,
+          "declared_cost": 0.0015600000000000002
+        },
+        "unseen": {
+          "seed": 29122045,
+          "context": "opaque_pair_cues",
+          "split": "unseen",
+          "method": "composed_sparse",
+          "mse": 0.03967141027082595,
+          "net_loss": 0.011477852567706488,
+          "route_accuracy": 0.00146484375,
+          "cell_calls": 2,
+          "affine_macs": 102,
+          "other_scalar_units": 10,
+          "scalar_units": 112,
+          "exp_count": 0,
+          "declared_cost": 0.0015600000000000002
+        }
+      },
+      "final_weakest_control": "observed_route"
+    },
+    {
+      "seed": 29122046,
+      "context": "factor_cues",
+      "decision": {
+        "accepted": true,
+        "first_all_crossing": 2550,
+        "samples": 8192,
+        "alpha": 0.0010416666666666667,
+        "final_log_evidence": {
+          "observed_route": 24.107512577154047,
+          "best_fixed": 45.73242488587465,
+          "pooled_head": 25.235494738103768,
+          "dense_compatible": 77.06063266929425
+        },
+        "mean_normalized_gains": {
+          "observed_route": 0.003445845331350099,
+          "best_fixed": 0.006394185164844373,
+          "pooled_head": 0.003599978164168841,
+          "dense_compatible": 0.010651759679692997
+        },
+        "bound": 1.01234
+      },
+      "qualification_seen_count": 4151,
+      "reporting": {
+        "seen": {
+          "seed": 29122046,
+          "context": "factor_cues",
+          "split": "seen",
+          "method": "composed_sparse",
+          "mse": 7.514739262402419e-06,
+          "net_loss": 0.0015618786848156008,
+          "route_accuracy": 1.0,
+          "cell_calls": 2,
+          "affine_macs": 102,
+          "other_scalar_units": 10,
+          "scalar_units": 112,
+          "exp_count": 0,
+          "declared_cost": 0.0015600000000000002
+        },
+        "unseen": {
+          "seed": 29122046,
+          "context": "factor_cues",
+          "split": "unseen",
+          "method": "composed_sparse",
+          "mse": 2.1186222472400626e-05,
+          "net_loss": 0.0015652965556181004,
+          "route_accuracy": 1.0,
+          "cell_calls": 2,
+          "affine_macs": 102,
+          "other_scalar_units": 10,
+          "scalar_units": 112,
+          "exp_count": 0,
+          "declared_cost": 0.0015600000000000002
+        }
+      },
+      "final_weakest_control": "observed_route"
+    },
+    {
+      "seed": 29122046,
+      "context": "opaque_pair_cues",
+      "decision": {
+        "accepted": false,
+        "first_all_crossing": null,
+        "samples": 8192,
+        "alpha": 0.0010416666666666667,
+        "final_log_evidence": {
+          "observed_route": 3.5706676425634996,
+          "best_fixed": 16.550346694558176,
+          "pooled_head": 1.7480883381818555,
+          "dense_compatible": 72.43842969844675
+        },
+        "mean_normalized_gains": {
+          "observed_route": 0.0006271708759275151,
+          "best_fixed": 0.0024264284201246716,
+          "pooled_head": 0.00035058158872042406,
+          "dense_compatible": 0.010022362102189594
+        },
+        "bound": 1.01234
+      },
+      "qualification_seen_count": 4151,
+      "reporting": {
+        "seen": {
+          "seed": 29122046,
+          "context": "opaque_pair_cues",
+          "split": "seen",
+          "method": "composed_sparse",
+          "mse": 0.00016723979136085013,
+          "net_loss": 0.0016018099478402126,
+          "route_accuracy": 0.99169921875,
+          "cell_calls": 2,
+          "affine_macs": 102,
+          "other_scalar_units": 10,
+          "scalar_units": 112,
+          "exp_count": 0,
+          "declared_cost": 0.0015600000000000002
+        },
+        "unseen": {
+          "seed": 29122046,
+          "context": "opaque_pair_cues",
+          "split": "unseen",
+          "method": "composed_sparse",
+          "mse": 0.033075231273045964,
+          "net_loss": 0.009828807818261492,
+          "route_accuracy": 0.0,
+          "cell_calls": 2,
+          "affine_macs": 102,
+          "other_scalar_units": 10,
+          "scalar_units": 112,
+          "exp_count": 0,
+          "declared_cost": 0.0015600000000000002
+        }
+      },
+      "final_weakest_control": "pooled_head"
+    },
+    {
+      "seed": 29122047,
+      "context": "factor_cues",
+      "decision": {
+        "accepted": true,
+        "first_all_crossing": 2297,
+        "samples": 8192,
+        "alpha": 0.0010416666666666667,
+        "final_log_evidence": {
+          "observed_route": 28.029917521533505,
+          "best_fixed": 40.40095668016418,
+          "pooled_head": 25.22908098109884,
+          "dense_compatible": 77.05264551967282
+        },
+        "mean_normalized_gains": {
+          "observed_route": 0.003987880915748829,
+          "best_fixed": 0.0056682388386581194,
+          "pooled_head": 0.0036010655441798805,
+          "dense_compatible": 0.010650665474223761
+        },
+        "bound": 1.01234
+      },
+      "qualification_seen_count": 4090,
+      "reporting": {
+        "seen": {
+          "seed": 29122047,
+          "context": "factor_cues",
+          "split": "seen",
+          "method": "composed_sparse",
+          "mse": 7.127119736314324e-06,
+          "net_loss": 0.0015617817799340788,
+          "route_accuracy": 1.0,
+          "cell_calls": 2,
+          "affine_macs": 102,
+          "other_scalar_units": 10,
+          "scalar_units": 112,
+          "exp_count": 0,
+          "declared_cost": 0.0015600000000000002
+        },
+        "unseen": {
+          "seed": 29122047,
+          "context": "factor_cues",
+          "split": "unseen",
+          "method": "composed_sparse",
+          "mse": 1.8276256514173905e-05,
+          "net_loss": 0.0015645690641285437,
+          "route_accuracy": 1.0,
+          "cell_calls": 2,
+          "affine_macs": 102,
+          "other_scalar_units": 10,
+          "scalar_units": 112,
+          "exp_count": 0,
+          "declared_cost": 0.0015600000000000002
+        }
+      },
+      "final_weakest_control": "pooled_head"
+    },
+    {
+      "seed": 29122047,
+      "context": "opaque_pair_cues",
+      "decision": {
+        "accepted": false,
+        "first_all_crossing": null,
+        "samples": 8192,
+        "alpha": 0.0010416666666666667,
+        "final_log_evidence": {
+          "observed_route": -1.5541724822752525,
+          "best_fixed": 10.068692473058707,
+          "pooled_head": -0.7133977929902298,
+          "dense_compatible": 70.1636701246118
+        },
+        "mean_normalized_gains": {
+          "observed_route": -0.0004194562831875691,
+          "best_fixed": 0.0015545742728840751,
+          "pooled_head": -0.00016174930082830529,
+          "dense_compatible": 0.009713148898016527
+        },
+        "bound": 1.01234
+      },
+      "qualification_seen_count": 4090,
+      "reporting": {
+        "seen": {
+          "seed": 29122047,
+          "context": "opaque_pair_cues",
+          "split": "seen",
+          "method": "composed_sparse",
+          "mse": 0.0025440373018758974,
+          "net_loss": 0.0021960093254689743,
+          "route_accuracy": 0.93701171875,
+          "cell_calls": 2,
+          "affine_macs": 102,
+          "other_scalar_units": 10,
+          "scalar_units": 112,
+          "exp_count": 0,
+          "declared_cost": 0.0015600000000000002
+        },
+        "unseen": {
+          "seed": 29122047,
+          "context": "opaque_pair_cues",
+          "split": "unseen",
+          "method": "composed_sparse",
+          "mse": 0.03127625246939457,
+          "net_loss": 0.009379063117348643,
+          "route_accuracy": 0.0,
+          "cell_calls": 2,
+          "affine_macs": 102,
+          "other_scalar_units": 10,
+          "scalar_units": 112,
+          "exp_count": 0,
+          "declared_cost": 0.0015600000000000002
+        }
+      },
+      "final_weakest_control": "observed_route"
+    },
+    {
+      "seed": 29122048,
+      "context": "factor_cues",
+      "decision": {
+        "accepted": true,
+        "first_all_crossing": 2534,
+        "samples": 8192,
+        "alpha": 0.0010416666666666667,
+        "final_log_evidence": {
+          "observed_route": 23.607149357568556,
+          "best_fixed": 31.756419825212244,
+          "pooled_head": 28.938133253553428,
+          "dense_compatible": 77.05793665153679
+        },
+        "mean_normalized_gains": {
+          "observed_route": 0.0033767728361408277,
+          "best_fixed": 0.004481558904099403,
+          "pooled_head": 0.004109421546633392,
+          "dense_compatible": 0.010651390120305235
+        },
+        "bound": 1.01234
+      },
+      "qualification_seen_count": 4048,
+      "reporting": {
+        "seen": {
+          "seed": 29122048,
+          "context": "factor_cues",
+          "split": "seen",
+          "method": "composed_sparse",
+          "mse": 9.270820173036238e-06,
+          "net_loss": 0.0015623177050432592,
+          "route_accuracy": 1.0,
+          "cell_calls": 2,
+          "affine_macs": 102,
+          "other_scalar_units": 10,
+          "scalar_units": 112,
+          "exp_count": 0,
+          "declared_cost": 0.0015600000000000002
+        },
+        "unseen": {
+          "seed": 29122048,
+          "context": "factor_cues",
+          "split": "unseen",
+          "method": "composed_sparse",
+          "mse": 5.054804380600252e-05,
+          "net_loss": 0.0015726370109515008,
+          "route_accuracy": 1.0,
+          "cell_calls": 2,
+          "affine_macs": 102,
+          "other_scalar_units": 10,
+          "scalar_units": 112,
+          "exp_count": 0,
+          "declared_cost": 0.0015600000000000002
+        }
+      },
+      "final_weakest_control": "observed_route"
+    },
+    {
+      "seed": 29122048,
+      "context": "opaque_pair_cues",
+      "decision": {
+        "accepted": false,
+        "first_all_crossing": null,
+        "samples": 8192,
+        "alpha": 0.0010416666666666667,
+        "final_log_evidence": {
+          "observed_route": 0.39261383747813977,
+          "best_fixed": 1.5581713515198157,
+          "pooled_head": 24.45507170635316,
+          "dense_compatible": 72.86085362241887
+        },
+        "mean_normalized_gains": {
+          "observed_route": 9.700093913251755e-05,
+          "best_fixed": 0.00031999261742177745,
+          "pooled_head": 0.0035466165496657346,
+          "dense_compatible": 0.010079107897075253
+        },
+        "bound": 1.01234
+      },
+      "qualification_seen_count": 4048,
+      "reporting": {
+        "seen": {
+          "seed": 29122048,
+          "context": "opaque_pair_cues",
+          "split": "seen",
+          "method": "composed_sparse",
+          "mse": 0.000949987861471208,
+          "net_loss": 0.0017974969653678022,
+          "route_accuracy": 0.97900390625,
+          "cell_calls": 2,
+          "affine_macs": 102,
+          "other_scalar_units": 10,
+          "scalar_units": 112,
+          "exp_count": 0,
+          "declared_cost": 0.0015600000000000002
+        },
+        "unseen": {
+          "seed": 29122048,
+          "context": "opaque_pair_cues",
+          "split": "unseen",
+          "method": "composed_sparse",
+          "mse": 0.030856398011945587,
+          "net_loss": 0.009274099502986397,
+          "route_accuracy": 0.00244140625,
+          "cell_calls": 2,
+          "affine_macs": 102,
+          "other_scalar_units": 10,
+          "scalar_units": 112,
+          "exp_count": 0,
+          "declared_cost": 0.0015600000000000002
+        }
+      },
+      "final_weakest_control": "observed_route"
+    },
+    {
+      "seed": 29122049,
+      "context": "factor_cues",
+      "decision": {
+        "accepted": true,
+        "first_all_crossing": 1592,
+        "samples": 8192,
+        "alpha": 0.0010416666666666667,
+        "final_log_evidence": {
+          "observed_route": 39.656692925976365,
+          "best_fixed": 42.853932807190745,
+          "pooled_head": 51.37836378925239,
+          "dense_compatible": 77.05980640215509
+        },
+        "mean_normalized_gains": {
+          "observed_route": 0.005603977014331329,
+          "best_fixed": 0.0060048016727522946,
+          "pooled_head": 0.007210037752515553,
+          "dense_compatible": 0.01065164628674808
+        },
+        "bound": 1.01234
+      },
+      "qualification_seen_count": 4166,
+      "reporting": {
+        "seen": {
+          "seed": 29122049,
+          "context": "factor_cues",
+          "split": "seen",
+          "method": "composed_sparse",
+          "mse": 5.785451261772276e-06,
+          "net_loss": 0.0015614463628154432,
+          "route_accuracy": 1.0,
+          "cell_calls": 2,
+          "affine_macs": 102,
+          "other_scalar_units": 10,
+          "scalar_units": 112,
+          "exp_count": 0,
+          "declared_cost": 0.0015600000000000002
+        },
+        "unseen": {
+          "seed": 29122049,
+          "context": "factor_cues",
+          "split": "unseen",
+          "method": "composed_sparse",
+          "mse": 1.5133511134865482e-05,
+          "net_loss": 0.0015637833777837166,
+          "route_accuracy": 1.0,
+          "cell_calls": 2,
+          "affine_macs": 102,
+          "other_scalar_units": 10,
+          "scalar_units": 112,
+          "exp_count": 0,
+          "declared_cost": 0.0015600000000000002
+        }
+      },
+      "final_weakest_control": "observed_route"
+    },
+    {
+      "seed": 29122049,
+      "context": "opaque_pair_cues",
+      "decision": {
+        "accepted": false,
+        "first_all_crossing": null,
+        "samples": 8192,
+        "alpha": 0.0010416666666666667,
+        "final_log_evidence": {
+          "observed_route": -2.8610070750753325,
+          "best_fixed": 8.453980955062104,
+          "pooled_head": -1.6313920603195182,
+          "dense_compatible": 70.4328398938646
+        },
+        "mean_normalized_gains": {
+          "observed_route": -0.0009234878608210717,
+          "best_fixed": 0.0013311564237249796,
+          "pooled_head": -0.00043531270186549843,
+          "dense_compatible": 0.009750424185706347
+        },
+        "bound": 1.01234
+      },
+      "qualification_seen_count": 4166,
+      "reporting": {
+        "seen": {
+          "seed": 29122049,
+          "context": "opaque_pair_cues",
+          "split": "seen",
+          "method": "composed_sparse",
+          "mse": 0.0028207997577800303,
+          "net_loss": 0.0022651999394450078,
+          "route_accuracy": 0.9482421875,
+          "cell_calls": 2,
+          "affine_macs": 102,
+          "other_scalar_units": 10,
+          "scalar_units": 112,
+          "exp_count": 0,
+          "declared_cost": 0.0015600000000000002
+        },
+        "unseen": {
+          "seed": 29122049,
+          "context": "opaque_pair_cues",
+          "split": "unseen",
+          "method": "composed_sparse",
+          "mse": 0.0344958679227971,
+          "net_loss": 0.010183966980699276,
+          "route_accuracy": 0.0302734375,
+          "cell_calls": 2,
+          "affine_macs": 102,
+          "other_scalar_units": 10,
+          "scalar_units": 112,
+          "exp_count": 0,
+          "declared_cost": 0.0015600000000000002
+        }
+      },
+      "final_weakest_control": "observed_route"
+    }
+  ],
+  "accepted_opaque_cases": [
+    {
+      "seed": 29122026,
+      "first_all_crossing": 6329,
+      "qualification_seen_count": 4069,
+      "unseen_sparse": {
+        "seed": 29122026,
+        "context": "opaque_pair_cues",
+        "split": "unseen",
+        "method": "composed_sparse",
+        "mse": 0.028678483753454474,
+        "net_loss": 0.008729620938363618,
+        "route_accuracy": 0.0859375,
+        "cell_calls": 2,
+        "affine_macs": 102,
+        "other_scalar_units": 10,
+        "scalar_units": 112,
+        "exp_count": 0,
+        "declared_cost": 0.0015600000000000002
+      },
+      "controls": [
+        {
+          "control": "observed_route",
+          "qualification_mean_normalized_gain": 0.0014041148756658917,
+          "qualification_mean_net_gain": 0.0014214416532316088,
+          "qualification_mean_mse_difference": 0.005665766612926436,
+          "declared_cost_difference": 4.999999999999796e-06,
+          "qualification_final_log_e": 9.08191939520054,
+          "reporting_mse_differences": {
+            "seen": 0.0,
+            "unseen": 0.01062128707457773
+          },
+          "reporting_net_differences": {
+            "seen": 4.999999999999796e-06,
+            "unseen": 0.002660321768644433
+          },
+          "reporting_equal_mixture_net_difference": 0.0013326608843222164
+        },
+        {
+          "control": "best_fixed",
+          "qualification_mean_normalized_gain": 0.0038898499033964344,
+          "qualification_mean_net_gain": 0.003937850651204346,
+          "qualification_mean_mse_difference": 0.017311402604817387,
+          "declared_cost_difference": -0.00039000000000000016,
+          "qualification_final_log_e": 27.27115569210974,
+          "reporting_mse_differences": {
+            "seen": 0.022007572303636848,
+            "unseen": 0.013504554805052967
+          },
+          "reporting_net_differences": {
+            "seen": 0.005111893075909212,
+            "unseen": 0.002986138701263243
+          },
+          "reporting_equal_mixture_net_difference": 0.004049015888586228
+        },
+        {
+          "control": "pooled_head",
+          "qualification_mean_normalized_gain": 0.003740707433621487,
+          "qualification_mean_net_gain": 0.0037868677633523763,
+          "qualification_mean_mse_difference": 0.016867471053409508,
+          "declared_cost_difference": -0.00043000000000000026,
+          "qualification_final_log_e": 25.876539585290153,
+          "reporting_mse_differences": {
+            "seen": 0.0010172079702920188,
+            "unseen": 0.033594290318337494
+          },
+          "reporting_net_differences": {
+            "seen": -0.0001756980074269954,
+            "unseen": 0.007968572579584372
+          },
+          "reporting_equal_mixture_net_difference": 0.0038964372860786885
+        },
+        {
+          "control": "dense_compatible",
+          "qualification_mean_normalized_gain": 0.010350173145151485,
+          "qualification_mean_net_gain": 0.010477894281762655,
+          "qualification_mean_mse_difference": -0.0012084228729493801,
+          "declared_cost_difference": 0.01078,
+          "qualification_final_log_e": 74.84892430150504,
+          "reporting_mse_differences": {
+            "seen": 2.4553774375039288e-05,
+            "unseen": -0.0023629030911894514
+          },
+          "reporting_net_differences": {
+            "seen": 0.01078613844359376,
+            "unseen": 0.010189274227202639
+          },
+          "reporting_equal_mixture_net_difference": 0.010487706335398198
+        }
+      ]
+    },
+    {
+      "seed": 29122043,
+      "first_all_crossing": 5680,
+      "qualification_seen_count": 4145,
+      "unseen_sparse": {
+        "seed": 29122043,
+        "context": "opaque_pair_cues",
+        "split": "unseen",
+        "method": "composed_sparse",
+        "mse": 0.029746108644626935,
+        "net_loss": 0.008996527161156734,
+        "route_accuracy": 0.06396484375,
+        "cell_calls": 2,
+        "affine_macs": 102,
+        "other_scalar_units": 10,
+        "scalar_units": 112,
+        "exp_count": 0,
+        "declared_cost": 0.0015600000000000002
+      },
+      "controls": [
+        {
+          "control": "observed_route",
+          "qualification_mean_normalized_gain": 0.0016109739129539012,
+          "qualification_mean_net_gain": 0.0016308533310397523,
+          "qualification_mean_mse_difference": 0.00650341332415901,
+          "declared_cost_difference": 4.999999999999796e-06,
+          "qualification_final_log_e": 10.62098410642205,
+          "reporting_mse_differences": {
+            "seen": -0.0004039471402284675,
+            "unseen": 0.013626182327224942
+          },
+          "reporting_net_differences": {
+            "seen": -9.598678505711713e-05,
+            "unseen": 0.0034115455818062353
+          },
+          "reporting_equal_mixture_net_difference": 0.001657779398374559
+        },
+        {
+          "control": "best_fixed",
+          "qualification_mean_normalized_gain": 0.0024186289586137677,
+          "qualification_mean_net_gain": 0.0024484748399630617,
+          "qualification_mean_mse_difference": 0.011353899359852248,
+          "declared_cost_difference": -0.00039000000000000016,
+          "qualification_final_log_e": 16.443095484832174,
+          "reporting_mse_differences": {
+            "seen": 0.027737165311946223,
+            "unseen": -0.004022526848800306
+          },
+          "reporting_net_differences": {
+            "seen": 0.006544291327986555,
+            "unseen": -0.0013956317122000772
+          },
+          "reporting_equal_mixture_net_difference": 0.002574329807893239
+        },
+        {
+          "control": "pooled_head",
+          "qualification_mean_normalized_gain": 0.0028991645013412273,
+          "qualification_mean_net_gain": 0.002934940191287778,
+          "qualification_mean_mse_difference": 0.013459760765151114,
+          "declared_cost_difference": -0.00043000000000000026,
+          "qualification_final_log_e": 19.692845942872914,
+          "reporting_mse_differences": {
+            "seen": 0.0021269064878324446,
+            "unseen": 0.02562946417908507
+          },
+          "reporting_net_differences": {
+            "seen": 0.00010172662195811078,
+            "unseen": 0.005977366044771268
+          },
+          "reporting_equal_mixture_net_difference": 0.0030395463333646893
+        },
+        {
+          "control": "dense_compatible",
+          "qualification_mean_normalized_gain": 0.009979685278415784,
+          "qualification_mean_net_gain": 0.010102834594751435,
+          "qualification_mean_mse_difference": -0.002708661620994257,
+          "declared_cost_difference": 0.01078,
+          "qualification_final_log_e": 72.12145926046469,
+          "reporting_mse_differences": {
+            "seen": -8.615163259006802e-05,
+            "unseen": -0.005577706672202407
+          },
+          "reporting_net_differences": {
+            "seen": 0.010758462091852484,
+            "unseen": 0.009385573331949396
+          },
+          "reporting_equal_mixture_net_difference": 0.01007201771190094
+        }
+      ]
+    }
+  ],
+  "statistical_scope": {
+    "unit": "24 paired synthetic worlds, not rows or individual examples",
+    "bootstrap_replicates": 20000,
+    "bootstrap_seed": 20261229,
+    "interval": "pointwise percentile 95% world bootstrap; descriptive, post hoc",
+    "multiplicity_adjusted": false,
+    "no_p_values": true,
+    "qualification_alpha_changed": false,
+    "original_campaign_alpha": 0.05,
+    "adoption_changed": false,
+    "experimental_models_refit": false
+  },
+  "original_run": {
+    "arguments": {
+      "seeds": 24,
+      "train": 2048,
+      "selection": 512,
+      "qualification": 8192,
+      "test": 2048,
+      "output": "/content/hepta_jobs/16081b09-796c-4fbe-89e0-37006ede8d0c/work/topology-evidence/run"
+    },
+    "elapsed_seconds": 5.878742570999975,
+    "reported_cloud_charge": null,
+    "charge_evidence": "provider charge not reported by retained compute receipt",
+    "provider": "colab",
+    "unit_tests": {
+      "run": 5,
+      "successful": true,
+      "failures": 0,
+      "errors": 0
+    },
+    "release": {
+      "phase": "released",
+      "effect_status": "confirmed"
+    }
+  },
+  "limitations": [
+    "No per-example reporting losses or full qualification e-process paths retained here.",
+    "Intervals resample world summaries and do not separately estimate within-world sampling error.",
+    "Cell calls are algorithmic evaluations, not measured kernels, RPCs, wall time or energy.",
+    "Aggregate qualification gain cannot recover separate qualification-stratum gains.",
+    "All rejections and both contexts remain in this post hoc review."
+  ],
+  "analysis_environment": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "matplotlib": "3.10.8"
+  },
+  "analysis_source_sha256": {
+    "analyze_topology_results.py": "f5995a13fb30dda22923e7593881b069db989352604d9abc35c775fe20cb1334",
+    "topology_review_outputs.py": "0e85b1002e4709a4256a65f16372479a325e9cf7fbe9c37ebbf0afb38163474a"
+  }
+}
