@@ -1,0 +1,229 @@
+use std::error::Error;
+use std::io;
+use std::io::BufReader;
+use std::io::BufWriter;
+use std::io::Read;
+use std::io::Write;
+
+use codex_hepta_types::AuthorityPosture;
+use codex_hepta_types::Digest32;
+use codex_hepta_types::Generation;
+use codex_hepta_types::StableId;
+
+#[path = "planner.rs"]
+mod planner;
+
+type Result<T> = std::result::Result<T, Box<dyn Error>>;
+
+struct Cursor<'a> {
+    remaining: &'a [u8],
+}
+
+impl<'a> Cursor<'a> {
+    fn take(&mut self, count: usize) -> Result<&'a [u8]> {
+        if count > self.remaining.len() {
+            return Err(io::Error::new(io::ErrorKind::InvalidData, "truncated original input").into());
+        }
+        let (part, rest) = self.remaining.split_at(count);
+        self.remaining = rest;
+        Ok(part)
+    }
+
+    fn word(&mut self) -> Result<u64> {
+        Ok(u64::from_le_bytes(self.take(8)?.try_into()?))
+    }
+
+    fn digest(&mut self) -> Result<Digest32> {
+        Ok(Digest32::from_array(self.take(32)?.try_into()?))
+    }
+
+    fn identifier(&mut self) -> Result<StableId> {
+        let length = usize::try_from(self.word()?)?;
+        let value = std::str::from_utf8(self.take(length)?)?;
+        Ok(StableId::new(value)?)
+    }
+
+    fn identifiers(&mut self) -> Result<Vec<StableId>> {
+        let count = usize::try_from(self.word()?)?;
+        // Bound only the supplied record extent, not the original Vec domain.
+        if count > self.remaining.len() / 9 {
+            return Err(io::Error::new(io::ErrorKind::InvalidData, "collection count exceeds record extent").into());
+        }
+        let mut values = Vec::new();
+        values.try_reserve_exact(count)?;
+        for _ in 0..count {
+            values.push(self.identifier()?);
+        }
+        Ok(values)
+    }
+
+    fn optional_identifier(&mut self) -> Result<Option<StableId>> {
+        match self.take(1)?[0] {
+            0 => Ok(None),
+            1 => Ok(Some(self.identifier()?)),
+            _ => Err(io::Error::new(io::ErrorKind::InvalidData, "invalid optional identifier tag").into()),
+        }
+    }
+
+    fn disposition(&mut self) -> Result<planner::PlanningEvaluationDispositionV1> {
+        use planner::PlanningEvaluationDispositionV1 as Disposition;
+        match self.take(1)?[0] {
+            0 => Ok(Disposition::InfeasibleExplicitAbstain),
+            1 => Ok(Disposition::UniqueParetoRecommendation),
+            2 => Ok(Disposition::ParetoSetRequiresSlowPath),
+            3 => Ok(Disposition::ScalarizedRecommendation),
+            4 => Ok(Disposition::ScalarizationTieRequiresSlowPath),
+            _ => Err(io::Error::new(io::ErrorKind::InvalidData, "invalid disposition transport tag").into()),
+        }
+    }
+
+    fn optional_digest(&mut self) -> Result<Option<Digest32>> {
+        match self.take(1)?[0] {
+            0 => Ok(None),
+            1 => Ok(Some(self.digest()?)),
+            _ => Err(io::Error::new(io::ErrorKind::InvalidData, "invalid optional digest tag").into()),
+        }
+    }
+
+    fn disclosure(&mut self) -> Result<planner::SearchDisclosureV1> {
+        use planner::SearchDisclosureV1 as Disclosure;
+        match self.take(1)?[0] {
+            0 => Ok(Disclosure::BoundedCandidateSetOnly),
+            1 => Ok(Disclosure::UniqueParetoOnBoundedSet),
+            2 => Ok(Disclosure::ScalarizedBoundedSet),
+            3 => Ok(Disclosure::UnresolvedParetoFrontier),
+            _ => Err(io::Error::new(io::ErrorKind::InvalidData, "invalid search disclosure transport tag").into()),
+        }
+    }
+
+    fn finish(self) -> Result<()> {
+        if !self.remaining.is_empty() {
+            return Err(io::Error::new(io::ErrorKind::InvalidData, "trailing original input").into());
+        }
+        Ok(())
+    }
+}
+
+fn read_record(reader: &mut impl Read) -> Result<Option<Vec<u8>>> {
+    let mut header = [0_u8; 8];
+    loop {
+        match reader.read(&mut header[..1]) {
+            Ok(0) => return Ok(None),
+            Ok(_) => break,
+            Err(error) if error.kind() == io::ErrorKind::Interrupted => continue,
+            Err(error) => return Err(error.into()),
+        }
+    }
+    reader.read_exact(&mut header[1..])?;
+    let count = usize::try_from(u64::from_le_bytes(header))?;
+    let mut bytes = Vec::new();
+    bytes.try_reserve_exact(count)?;
+    bytes.resize(count, /*value*/ 0);
+    reader.read_exact(&mut bytes)?;
+    Ok(Some(bytes))
+}
+
+fn write_record(writer: &mut impl Write, bytes: &[u8]) -> Result<()> {
+    writer.write_all(&u64::try_from(bytes.len())?.to_le_bytes())?;
+    writer.write_all(bytes)?;
+    Ok(())
+}
+
+fn receipt(record: &[u8]) -> Result<planner::FeasiblePlanReceiptV1> {
+    let mut cursor = Cursor { remaining: record };
+    let plan_id = cursor.identifier()?;
+    let objective_digest = cursor.digest()?;
+    let body_generation = Generation::new(cursor.word()?)?;
+    let configuration_digest = cursor.digest()?;
+    let revocation_frontier_digest = cursor.digest()?;
+    let snapshot_digest = cursor.digest()?;
+    let source_candidate_set_digest = cursor.digest()?;
+    let candidate_set_digest = cursor.digest()?;
+    let prepared_digest = cursor.digest()?;
+    let resource_profile_digest = cursor.digest()?;
+    let resource_rejected_candidate_ids = cursor.identifiers()?;
+    let evaluation_policy_digest = cursor.digest()?;
+    let ndu_evaluation_digest = cursor.digest()?;
+    let ndu_binding_digest = cursor.digest()?;
+    let evaluation_disposition = cursor.disposition()?;
+    let chosen_candidate_id = cursor.optional_identifier()?;
+    let chosen_plan_digest = cursor.optional_digest()?;
+    let uncertainty_digest = cursor.digest()?;
+    let expires_at_micros = cursor.word()?;
+    let search_disclosure = cursor.disclosure()?;
+    let receipt_digest = cursor.digest()?;
+    let authority = AuthorityPosture::try_from_wire_bytes(cursor.take(1)?)?;
+    cursor.finish()?;
+    Ok(planner::plan_receipt_digest_actual_driver_bridge::materialize(
+        planner::plan_receipt_digest_actual_driver_bridge::Fields {
+            plan_id,
+            objective_digest,
+            body_generation,
+            configuration_digest,
+            revocation_frontier_digest,
+            snapshot_digest,
+            source_candidate_set_digest,
+            candidate_set_digest,
+            prepared_digest,
+            resource_profile_digest,
+            resource_rejected_candidate_ids,
+            evaluation_policy_digest,
+            ndu_evaluation_digest,
+            ndu_binding_digest,
+            evaluation_disposition,
+            chosen_candidate_id,
+            chosen_plan_digest,
+            uncertainty_digest,
+            expires_at_micros,
+            search_disclosure,
+            receipt_digest,
+            authority,
+        },
+    ))
+}
+
+fn main() -> Result<()> {
+    if std::mem::size_of::<usize>() != 8 {
+        return Err(io::Error::new(io::ErrorKind::InvalidInput, "original usize64 target required").into());
+    }
+    let arguments: Vec<_> = std::env::args().skip(1).collect();
+    let [mode] = arguments.as_slice() else {
+        return Err(io::Error::new(io::ErrorKind::InvalidInput, "expected receipt, capture or admit mode").into());
+    };
+    if mode != "receipt" && mode != "capture" && mode != "admit" {
+        return Err(io::Error::new(io::ErrorKind::InvalidInput, "unknown actual-caller mode").into());
+    }
+    #[cfg(not(feature = "hia-native"))]
+    if mode != "receipt" {
+        return Err(io::Error::new(io::ErrorKind::InvalidInput, "capture/admit require actual native feature").into());
+    }
+    let mut input = BufReader::new(io::stdin().lock());
+    let mut output = BufWriter::new(io::stdout().lock());
+    while let Some(record) = read_record(&mut input)? {
+        if mode == "admit" {
+            #[cfg(feature = "hia-native")]
+            {
+                let admitted = planner::plan_receipt_digest_actual_driver_bridge::admit_sample(&record)?;
+                write_record(&mut output, &[admitted])?;
+            }
+        } else {
+            let value = receipt(&record)?;
+            let before = value.clone();
+            if mode == "receipt" {
+                let digest = planner::plan_receipt_digest_actual_driver_bridge::digest(&value);
+                write_record(&mut output, digest.as_array())?;
+            } else {
+                #[cfg(feature = "hia-native")]
+                {
+                    let samples = planner::plan_receipt_digest_actual_driver_bridge::capture(&value)?;
+                    write_record(&mut output, &samples)?;
+                }
+            }
+            if value != before {
+                return Err(io::Error::new(io::ErrorKind::InvalidData, "actual receipt object changed").into());
+            }
+        }
+    }
+    output.flush()?;
+    Ok(())
+}
