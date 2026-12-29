@@ -1229,6 +1229,29 @@ comparison policies. Actual Q32/f32 words and the original conditioning order
 remain part of each implementation's qualification.
 
 
+#### Qualified stored-feature pullback and controlled capture
+
+The [original 32-source normal sequence](../../data_audit/qualification/ndu_feature_capture_282018_r331/README.md)
+completed PREPARE, CALLER, two-crate TEST, FIX, FMT and final source capture.
+The original TEST passed 922 cases with two original skips, including 27 new
+feature-layout and 20 new controlled-capture cases. No TEST ran after FIX/FMT.
+Twenty changed source files were published through
+421279128f76ec63e327439fe9aa59ea742247d4; twelve already matched the capture.
+
+The feature-layout consumer propagates the original task-head cotangents from
+the retained 2049-word layout into 512 text and 512 image interval coordinates.
+It retains the original graph/account/counter and one-use head handoff. Its
+anchors define a continuous extension of retained float words; normalization
+and an actual encoder-body reverse graph are separate interfaces.
+
+Controlled capture now preserves actual payment, bounded output bytes, ACK,
+original monotonic timestamps and failure prefixes. The post-payment Cohort
+conversion includes already-paid cumulative cost once and zero new Done fee.
+Its two declared image actions and post-payment conditional valuation do not
+supply the full multimodal menu or the original EpisodePortfolioLedger pending
+service. The separate public-history and original-ledger integrations retain
+those obligations. These source tests are distinct from a new model experiment.
+
 #### Random prepayment and public-event continuation
 
 The [finite public-history derivation](../../experiments/multimodal_output_portfolio/public_history_prepay_v1/PROOF_ZH.md)
