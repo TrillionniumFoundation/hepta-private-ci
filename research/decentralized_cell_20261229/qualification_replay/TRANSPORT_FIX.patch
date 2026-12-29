@@ -1,0 +1,48 @@
+--- a/research/decentralized_cell_20261229/qualification_replay/build_cloud_wrapper.py
++++ b/research/decentralized_cell_20261229/qualification_replay/build_cloud_wrapper.py
+@@ -1,6 +1,8 @@
+ #!/usr/bin/env python3
+ """Package a reviewed replay revision into a self-contained, offline cloud entry."""
+ import argparse
++import base64
++import gzip
+ import hashlib
+ import json
+ from pathlib import Path
+@@ -12,7 +14,9 @@
+ REQUEST_ID = "ce99-cell-qualification-replay-20261229-v1"
+ 
+ ENTRY = '''
++import base64
+ import contextlib
++import gzip
+ import hashlib
+ import io
+ import json
+@@ -35,7 +39,12 @@
+ started, failure = time.monotonic(), None
+ try:
+     for name, record in FILES.items():
+-        data = record["content"].encode("utf-8")
++        if name == "inputs/original_results.json":
++            if record.get("encoding") != "gzip+base64":
++                raise ValueError("reference data transport encoding")
++            data = gzip.decompress(base64.b64decode(record["data_base64"], validate=True))
++        else:
++            data = record["content"].encode("utf-8")
+         if hashlib.sha256(data).hexdigest() != record["sha256"]:
+             raise ValueError("packaged input identity mismatch: " + name)
+         path = root / name
+@@ -122,6 +131,12 @@
+         git_blob = hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
+         files[name] = dict(content=data.decode("utf-8"), sha256=actual,
+                            git_blob_sha1=git_blob, bytes=len(data))
++        if name == "inputs/original_results.json":
++            packed = gzip.compress(data, compresslevel=9, mtime=0)
++            if gzip.decompress(packed) != data:
++                raise ValueError("reference data transport roundtrip mismatch")
++            del files[name]["content"]
++            files[name].update(encoding="gzip+base64", data_base64=base64.b64encode(packed).decode("ascii"))
+     wrapper = ("# Frozen observation and numerical replay; no new campaign.\n"
+                + "REPLAY_COMMIT = " + repr(args.replay_commit) + "\n"
+                + "REQUEST_ID = " + repr(REQUEST_ID) + "\n"

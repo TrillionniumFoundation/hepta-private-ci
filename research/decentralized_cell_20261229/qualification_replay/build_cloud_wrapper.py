@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Package a reviewed replay revision into a self-contained, offline cloud entry."""
 import argparse
+import base64
+import gzip
 import hashlib
 import json
 from pathlib import Path
@@ -12,7 +14,9 @@ PROTOCOL_SHA = "48c19bf2ca98c5666b9a07d96784b5627715ccda4c7807fc86b150910d118194
 REQUEST_ID = "ce99-cell-qualification-replay-20261229-v1"
 
 ENTRY = '''
+import base64
 import contextlib
+import gzip
 import hashlib
 import io
 import json
@@ -35,7 +39,12 @@ manifest = dict(schema="hepta.qualification-replay-execution.v1", request_id=REQ
 started, failure = time.monotonic(), None
 try:
     for name, record in FILES.items():
-        data = record["content"].encode("utf-8")
+        if name == "inputs/original_results.json":
+            if record.get("encoding") != "gzip+base64":
+                raise ValueError("reference data transport encoding")
+            data = gzip.decompress(base64.b64decode(record["data_base64"], validate=True))
+        else:
+            data = record["content"].encode("utf-8")
         if hashlib.sha256(data).hexdigest() != record["sha256"]:
             raise ValueError("packaged input identity mismatch: " + name)
         path = root / name
@@ -122,6 +131,12 @@ def main():
         git_blob = hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
         files[name] = dict(content=data.decode("utf-8"), sha256=actual,
                            git_blob_sha1=git_blob, bytes=len(data))
+        if name == "inputs/original_results.json":
+            packed = gzip.compress(data, compresslevel=9, mtime=0)
+            if gzip.decompress(packed) != data:
+                raise ValueError("reference data transport roundtrip mismatch")
+            del files[name]["content"]
+            files[name].update(encoding="gzip+base64", data_base64=base64.b64encode(packed).decode("ascii"))
     wrapper = ("# Frozen observation and numerical replay; no new campaign.\n"
                + "REPLAY_COMMIT = " + repr(args.replay_commit) + "\n"
                + "REQUEST_ID = " + repr(REQUEST_ID) + "\n"
