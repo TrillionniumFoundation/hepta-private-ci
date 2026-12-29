@@ -1,0 +1,38 @@
+{
+  "schema": "hepta.moment-risk-v3.bounded-pre-run.v1",
+  "v2_commit": "1475073bd1d1262860d016f28a4cbc3aeee1d30d",
+  "v2_source_sha256": "d23410f7ce8738e3ea7677d923977f9eb083056bfc0d88ab17dd5c772e23c24c",
+  "v2_manifest_sha256": "7284c4b0c7f26597b2f2fb55135e703196ee38c8d9f172527c06c5ecdabefd4f",
+  "scope": "New explicit scalar DriverV3/from_moments_v3; slower standard-library Decimal reference path only",
+  "precision_decimal_digits": 800,
+  "reference": {
+    "library": "mpmath",
+    "decimal_digits": 900,
+    "equation": "Original H and original sqrt RHS, independently recomputed",
+    "solver": "Newton with analytic derivative, at most 80 iterations",
+    "tolerance": "1e-150 on normalized equation",
+    "selected_case_root_error_ulps_maximum": 8,
+    "ordinary_brent_difference_maximum": 2e-13,
+    "not_a_global_error_bound": true
+  },
+  "bounded_cases": [
+    "variance=2^-53, mean=2^-54, dt=beta=1, rho=curvature=reward=0",
+    "dt=1, rho=curvature=5e307, beta=variance=reward=0, mean=float(-rho*math.log(2))",
+    "both signs of half-min-subnormal exact linear roots reject",
+    "identity zero, both signed min-subnormal and maximum finite roots",
+    "both signs of original 1.5e308 overflow input",
+    "three ordinary inputs versus high precision and Brent",
+    "one exact partial-sum cancellation",
+    "invalid input/version and unrepresentable derived-domain rejection"
+  ],
+  "no_legacy_128_case_replay": true,
+  "no_v2_unit_suite_replay": true,
+  "execution": "Local CPU; no installation, Rust, training or cloud allocation",
+  "retention": "Each V3 run gets a new directory with source snapshots, full stdout/stderr and status; never overwrite a failed run",
+  "v2_freeze": "All 19 V2 files are immutable; their identities must match before and after each V3 execution",
+  "limitations": [
+    "No all-domain correct-rounding claim",
+    "Diagnostic residual excludes Decimal and transcendental rounding error",
+    "No aggregation, gradient, probability or policy API"
+  ]
+}
