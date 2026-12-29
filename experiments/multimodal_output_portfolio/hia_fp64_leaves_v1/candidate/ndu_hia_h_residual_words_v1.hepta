@@ -1,0 +1,75 @@
+hia-asm.v1 hepta.hia.program.fp64_words_research.v1 ndu_hia_h_residual_words_v1
+fn ndu_hia_h_residual_words_v1(source:readbuf,destination:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(source:readbuf,destination:mutbuf)
+  source_len:usize = buffer.len(source)
+  destination_len:usize = buffer.len(destination)
+  source_expected:usize = const() {"value":40}
+  destination_expected:usize = const() {"value":16}
+  source_shape:bool = compare.eq(source_len,source_expected)
+  destination_shape:bool = compare.eq(destination_len,destination_expected)
+  shape:bool = bool.and(source_shape,destination_shape)
+  branch shape load(source,destination) bad_shape()
+block load(input:readbuf,out:mutbuf)
+  exponent_mask:u64 = const() {"value":9218868437227405312}
+  offset_a:usize = const() {"value":0}
+  word_a:u64 = buffer.load.u64.le(input,offset_a)
+  exponent_a:u64 = bit.and(word_a,exponent_mask)
+  finite_a:bool = compare.ne(exponent_a,exponent_mask)
+  offset_b:usize = const() {"value":8}
+  word_b:u64 = buffer.load.u64.le(input,offset_b)
+  exponent_b:u64 = bit.and(word_b,exponent_mask)
+  finite_b:bool = compare.ne(exponent_b,exponent_mask)
+  offset_x:usize = const() {"value":16}
+  word_x:u64 = buffer.load.u64.le(input,offset_x)
+  exponent_x:u64 = bit.and(word_x,exponent_mask)
+  finite_x:bool = compare.ne(exponent_x,exponent_mask)
+  offset_ell:usize = const() {"value":24}
+  word_ell:u64 = buffer.load.u64.le(input,offset_ell)
+  exponent_ell:u64 = bit.and(word_ell,exponent_mask)
+  finite_ell:bool = compare.ne(exponent_ell,exponent_mask)
+  offset_rhs:usize = const() {"value":32}
+  word_rhs:u64 = buffer.load.u64.le(input,offset_rhs)
+  exponent_rhs:u64 = bit.and(word_rhs,exponent_mask)
+  finite_rhs:bool = compare.ne(exponent_rhs,exponent_mask)
+  inputs_finite_1:bool = bool.and(finite_a,finite_b)
+  inputs_finite_2:bool = bool.and(inputs_finite_1,finite_x)
+  inputs_finite_3:bool = bool.and(inputs_finite_2,finite_ell)
+  inputs_finite_4:bool = bool.and(inputs_finite_3,finite_rhs)
+  branch inputs_finite_4 calculate(out,word_a,word_b,word_x,word_ell,word_rhs) bad_input()
+block calculate(output:mutbuf,a:u64,b:u64,x:u64,ell:u64,rhs:u64)
+  result_exponent_mask:u64 = const() {"value":9218868437227405312}
+  ax:u64 = f64.bits.mul.rne(a,x)
+  bell:u64 = f64.bits.mul.rne(b,ell)
+  h:u64 = f64.bits.add.rne(ax,bell)
+  sign_mask:u64 = const() {"value":9223372036854775808}
+  negative_rhs:u64 = bit.xor(rhs,sign_mask)
+  residual:u64 = f64.bits.add.rne(h,negative_rhs)
+  exponent_result_ax:u64 = bit.and(ax,result_exponent_mask)
+  finite_result_ax:bool = compare.ne(exponent_result_ax,result_exponent_mask)
+  exponent_result_bell:u64 = bit.and(bell,result_exponent_mask)
+  finite_result_bell:bool = compare.ne(exponent_result_bell,result_exponent_mask)
+  exponent_result_h:u64 = bit.and(h,result_exponent_mask)
+  finite_result_h:bool = compare.ne(exponent_result_h,result_exponent_mask)
+  exponent_result_residual:u64 = bit.and(residual,result_exponent_mask)
+  finite_result_residual:bool = compare.ne(exponent_result_residual,result_exponent_mask)
+  results_finite_1:bool = bool.and(finite_result_ax,finite_result_bell)
+  results_finite_2:bool = bool.and(results_finite_1,finite_result_h)
+  results_finite_3:bool = bool.and(results_finite_2,finite_result_residual)
+  branch results_finite_3 commit(output,h,residual) bad_arithmetic()
+block commit(committed_output:mutbuf,committed_h:u64,committed_residual:u64)
+  store_offset_0:usize = const() {"value":0}
+  _ = buffer.store.u64.le(committed_output,store_offset_0,committed_h)
+  store_offset_1:usize = const() {"value":8}
+  _ = buffer.store.u64.le(committed_output,store_offset_1,committed_residual)
+  success:u32 = const() {"value":0}
+  ret(success)
+block bad_shape()
+  bad_shape_status:u32 = const() {"value":1}
+  ret(bad_shape_status)
+block bad_input()
+  bad_input_status:u32 = const() {"value":2}
+  ret(bad_input_status)
+block bad_arithmetic()
+  bad_arithmetic_status:u32 = const() {"value":3}
+  ret(bad_arithmetic_status)
+end

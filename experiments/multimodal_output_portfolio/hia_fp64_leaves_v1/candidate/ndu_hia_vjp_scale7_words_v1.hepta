@@ -1,0 +1,110 @@
+hia-asm.v1 hepta.hia.program.fp64_words_research.v1 ndu_hia_vjp_scale7_words_v1
+fn ndu_hia_vjp_scale7_words_v1(source:readbuf,destination:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(source:readbuf,destination:mutbuf)
+  source_len:usize = buffer.len(source)
+  destination_len:usize = buffer.len(destination)
+  source_expected:usize = const() {"value":64}
+  destination_expected:usize = const() {"value":56}
+  source_shape:bool = compare.eq(source_len,source_expected)
+  destination_shape:bool = compare.eq(destination_len,destination_expected)
+  shape:bool = bool.and(source_shape,destination_shape)
+  branch shape load(source,destination) bad_shape()
+block load(input:readbuf,out:mutbuf)
+  exponent_mask:u64 = const() {"value":9218868437227405312}
+  offset_seed:usize = const() {"value":0}
+  word_seed:u64 = buffer.load.u64.le(input,offset_seed)
+  exponent_seed:u64 = bit.and(word_seed,exponent_mask)
+  finite_seed:bool = compare.ne(exponent_seed,exponent_mask)
+  offset_budget:usize = const() {"value":8}
+  word_budget:u64 = buffer.load.u64.le(input,offset_budget)
+  exponent_budget:u64 = bit.and(word_budget,exponent_mask)
+  finite_budget:bool = compare.ne(exponent_budget,exponent_mask)
+  offset_deadline_probability:usize = const() {"value":16}
+  word_deadline_probability:u64 = buffer.load.u64.le(input,offset_deadline_probability)
+  exponent_deadline_probability:u64 = bit.and(word_deadline_probability,exponent_mask)
+  finite_deadline_probability:bool = compare.ne(exponent_deadline_probability,exponent_mask)
+  offset_dt:usize = const() {"value":24}
+  word_dt:u64 = buffer.load.u64.le(input,offset_dt)
+  exponent_dt:u64 = bit.and(word_dt,exponent_mask)
+  finite_dt:bool = compare.ne(exponent_dt,exponent_mask)
+  offset_discount:usize = const() {"value":32}
+  word_discount:u64 = buffer.load.u64.le(input,offset_discount)
+  exponent_discount:u64 = bit.and(word_discount,exponent_mask)
+  finite_discount:bool = compare.ne(exponent_discount,exponent_mask)
+  offset_utility_curvature:usize = const() {"value":40}
+  word_utility_curvature:u64 = buffer.load.u64.le(input,offset_utility_curvature)
+  exponent_utility_curvature:u64 = bit.and(word_utility_curvature,exponent_mask)
+  finite_utility_curvature:bool = compare.ne(exponent_utility_curvature,exponent_mask)
+  offset_risk_weight:usize = const() {"value":48}
+  word_risk_weight:u64 = buffer.load.u64.le(input,offset_risk_weight)
+  exponent_risk_weight:u64 = bit.and(word_risk_weight,exponent_mask)
+  finite_risk_weight:bool = compare.ne(exponent_risk_weight,exponent_mask)
+  offset_service_cost:usize = const() {"value":56}
+  word_service_cost:u64 = buffer.load.u64.le(input,offset_service_cost)
+  exponent_service_cost:u64 = bit.and(word_service_cost,exponent_mask)
+  finite_service_cost:bool = compare.ne(exponent_service_cost,exponent_mask)
+  inputs_finite_1:bool = bool.and(finite_seed,finite_budget)
+  inputs_finite_2:bool = bool.and(inputs_finite_1,finite_deadline_probability)
+  inputs_finite_3:bool = bool.and(inputs_finite_2,finite_dt)
+  inputs_finite_4:bool = bool.and(inputs_finite_3,finite_discount)
+  inputs_finite_5:bool = bool.and(inputs_finite_4,finite_utility_curvature)
+  inputs_finite_6:bool = bool.and(inputs_finite_5,finite_risk_weight)
+  inputs_finite_7:bool = bool.and(inputs_finite_6,finite_service_cost)
+  branch inputs_finite_7 calculate(out,word_seed,word_budget,word_deadline_probability,word_dt,word_discount,word_utility_curvature,word_risk_weight,word_service_cost) bad_input()
+block calculate(output:mutbuf,seed:u64,budget:u64,deadline_probability:u64,dt:u64,discount:u64,utility_curvature:u64,risk_weight:u64,service_cost:u64)
+  result_exponent_mask:u64 = const() {"value":9218868437227405312}
+  vjp_budget:u64 = f64.bits.mul.rne(seed,budget)
+  vjp_deadline_probability:u64 = f64.bits.mul.rne(seed,deadline_probability)
+  vjp_dt:u64 = f64.bits.mul.rne(seed,dt)
+  vjp_discount:u64 = f64.bits.mul.rne(seed,discount)
+  vjp_utility_curvature:u64 = f64.bits.mul.rne(seed,utility_curvature)
+  vjp_risk_weight:u64 = f64.bits.mul.rne(seed,risk_weight)
+  vjp_service_cost:u64 = f64.bits.mul.rne(seed,service_cost)
+  exponent_result_vjp_budget:u64 = bit.and(vjp_budget,result_exponent_mask)
+  finite_result_vjp_budget:bool = compare.ne(exponent_result_vjp_budget,result_exponent_mask)
+  exponent_result_vjp_deadline_probability:u64 = bit.and(vjp_deadline_probability,result_exponent_mask)
+  finite_result_vjp_deadline_probability:bool = compare.ne(exponent_result_vjp_deadline_probability,result_exponent_mask)
+  exponent_result_vjp_dt:u64 = bit.and(vjp_dt,result_exponent_mask)
+  finite_result_vjp_dt:bool = compare.ne(exponent_result_vjp_dt,result_exponent_mask)
+  exponent_result_vjp_discount:u64 = bit.and(vjp_discount,result_exponent_mask)
+  finite_result_vjp_discount:bool = compare.ne(exponent_result_vjp_discount,result_exponent_mask)
+  exponent_result_vjp_utility_curvature:u64 = bit.and(vjp_utility_curvature,result_exponent_mask)
+  finite_result_vjp_utility_curvature:bool = compare.ne(exponent_result_vjp_utility_curvature,result_exponent_mask)
+  exponent_result_vjp_risk_weight:u64 = bit.and(vjp_risk_weight,result_exponent_mask)
+  finite_result_vjp_risk_weight:bool = compare.ne(exponent_result_vjp_risk_weight,result_exponent_mask)
+  exponent_result_vjp_service_cost:u64 = bit.and(vjp_service_cost,result_exponent_mask)
+  finite_result_vjp_service_cost:bool = compare.ne(exponent_result_vjp_service_cost,result_exponent_mask)
+  results_finite_1:bool = bool.and(finite_result_vjp_budget,finite_result_vjp_deadline_probability)
+  results_finite_2:bool = bool.and(results_finite_1,finite_result_vjp_dt)
+  results_finite_3:bool = bool.and(results_finite_2,finite_result_vjp_discount)
+  results_finite_4:bool = bool.and(results_finite_3,finite_result_vjp_utility_curvature)
+  results_finite_5:bool = bool.and(results_finite_4,finite_result_vjp_risk_weight)
+  results_finite_6:bool = bool.and(results_finite_5,finite_result_vjp_service_cost)
+  branch results_finite_6 commit(output,vjp_budget,vjp_deadline_probability,vjp_dt,vjp_discount,vjp_utility_curvature,vjp_risk_weight,vjp_service_cost) bad_arithmetic()
+block commit(committed_output:mutbuf,committed_vjp_budget:u64,committed_vjp_deadline_probability:u64,committed_vjp_dt:u64,committed_vjp_discount:u64,committed_vjp_utility_curvature:u64,committed_vjp_risk_weight:u64,committed_vjp_service_cost:u64)
+  store_offset_0:usize = const() {"value":0}
+  _ = buffer.store.u64.le(committed_output,store_offset_0,committed_vjp_budget)
+  store_offset_1:usize = const() {"value":8}
+  _ = buffer.store.u64.le(committed_output,store_offset_1,committed_vjp_deadline_probability)
+  store_offset_2:usize = const() {"value":16}
+  _ = buffer.store.u64.le(committed_output,store_offset_2,committed_vjp_dt)
+  store_offset_3:usize = const() {"value":24}
+  _ = buffer.store.u64.le(committed_output,store_offset_3,committed_vjp_discount)
+  store_offset_4:usize = const() {"value":32}
+  _ = buffer.store.u64.le(committed_output,store_offset_4,committed_vjp_utility_curvature)
+  store_offset_5:usize = const() {"value":40}
+  _ = buffer.store.u64.le(committed_output,store_offset_5,committed_vjp_risk_weight)
+  store_offset_6:usize = const() {"value":48}
+  _ = buffer.store.u64.le(committed_output,store_offset_6,committed_vjp_service_cost)
+  success:u32 = const() {"value":0}
+  ret(success)
+block bad_shape()
+  bad_shape_status:u32 = const() {"value":1}
+  ret(bad_shape_status)
+block bad_input()
+  bad_input_status:u32 = const() {"value":2}
+  ret(bad_input_status)
+block bad_arithmetic()
+  bad_arithmetic_status:u32 = const() {"value":3}
+  ret(bad_arithmetic_status)
+end
