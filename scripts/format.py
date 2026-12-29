@@ -596,7 +596,14 @@ def retained_temporal_reference_paths(paths: set[str]) -> set[str]:
             if original.is_absolute() or ".." in original.parts:
                 raise ValueError("invalid retained Temporal reference path")
             expected = (originals / original).as_posix()
-            if row.get("source_path") != relative or row.get("fixture_path") != expected:
+            fields = {"bytes", "fixture_path", "git_blob", "git_mode", "sha256"}
+            if not relative.startswith("codex-rs/third_party/getrandom-0.2.17/"):
+                fields |= {"source_path", "mode"}
+            if (
+                set(row) != fields
+                or row.get("source_path", relative) != relative
+                or row.get("fixture_path") != expected
+            ):
                 raise ValueError("unexpected retained Temporal reference entry")
             source = REPO_ROOT / expected
             if (
@@ -611,8 +618,8 @@ def retained_temporal_reference_paths(paths: set[str]) -> set[str]:
                 not stat.S_ISREG(before.st_mode)
                 or before.st_nlink != 1
                 or row.get("git_mode") not in ("100644", "100755")
-                or stat.S_IMODE(before.st_mode) != row.get("mode")
-                or row["mode"] != (int(row["git_mode"], 8) & 0o777)
+                or stat.S_IMODE(before.st_mode) != (int(row["git_mode"], 8) & 0o777)
+                or ("mode" in row and row["mode"] != stat.S_IMODE(before.st_mode))
             ):
                 raise ValueError(f"retained Temporal reference mode: {expected}")
             data = source.read_bytes()
