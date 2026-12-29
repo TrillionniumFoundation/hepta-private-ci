@@ -1,0 +1,392 @@
+{
+  "parent": "e31eacc9f55bb3358ec379863d2929892447f83eb02421e136095e5177cb1f3b",
+  "candidate": "96646173827ed8511eced8b0899d2052db8d2140c7ff000ffad22e913d9146d5",
+  "changed": 2561,
+  "native": {
+    "core_sha256": "8d64f3e7a8e8be98abfd71e79a20fe9fd66507a5ff01246b1c22eed96f03d099",
+    "artifact_sha256": "8faf81042255fbeee1230eb5a5c08f4372284891639accece8c3f9d9b9464363",
+    "artifact_bytes": 13720,
+    "object_sha256": "b7b8464814b64a48618d6201b8177ba67196a81a9af17075ae164a0539528813",
+    "implementation_sha256": "d9893c53210a4530a9610828b8793ce8aa29638a6f9d29c4e0ff4fd2c07e8437",
+    "source_sha256": "3c31f98105b538d1b6f680d5f2fb0926b4abca0cb984250a503898bf736ff63f",
+    "calls": 2698,
+    "pairs": 43776000
+  },
+  "max_bypass_error": 1.1324882509544665e-07,
+  "all": {
+    "workflows": 64,
+    "repos": 22,
+    "failures": 8,
+    "n": 256,
+    "scores": {
+      "parent": {
+        "brier": 0.04829336426496957,
+        "missed": 6,
+        "false_alarm": 4,
+        "by": {
+          "NixOS/nixpkgs": 0.06838486917007842,
+          "angular/angular": 0.055273065751684225,
+          "apache/airflow": 0.03034945453432858,
+          "apache/kafka": 0.11242189877803757,
+          "django/django": 0.053170703315778486,
+          "docker/compose": 0.03034945453432858,
+          "grafana/grafana": 0.03034945453432858,
+          "home-assistant/core": 0.03865732494011379,
+          "huggingface/transformers": 0.045740982337899895,
+          "microsoft/TypeScript": 0.03034945453432858,
+          "microsoft/vscode": 0.03034945453432858,
+          "neovim/neovim": 0.053642779857512486,
+          "nodejs/node": 0.07014148625583765,
+          "numpy/numpy": 0.03034945453432858,
+          "pandas-dev/pandas": 0.03034945453432858,
+          "python/cpython": 0.03034945453432858,
+          "pytorch/pytorch": 0.03034945453432858,
+          "rust-lang/rust": 0.03034945453432858,
+          "scikit-learn/scikit-learn": 0.03034945453432858,
+          "spring-projects/spring-boot": 0.17047799447611656,
+          "vercel/next.js": 0.03034945453432858,
+          "vuejs/core": 0.03034945453432858
+        }
+      },
+      "assigned": {
+        "brier": 0.04053476226224248,
+        "missed": 7,
+        "false_alarm": 0,
+        "by": {
+          "NixOS/nixpkgs": 0.04800521421214358,
+          "angular/angular": 0.040120720461848336,
+          "apache/airflow": 0.02417399299473022,
+          "apache/kafka": 0.10359300476854064,
+          "django/django": 0.038472725725178236,
+          "docker/compose": 0.02417399299473022,
+          "grafana/grafana": 0.02417399299473022,
+          "home-assistant/core": 0.029489568817102924,
+          "huggingface/transformers": 0.03392138936495659,
+          "microsoft/TypeScript": 0.02417399299473022,
+          "microsoft/vscode": 0.02417399299473022,
+          "neovim/neovim": 0.05457981867750673,
+          "nodejs/node": 0.06335407668282418,
+          "numpy/numpy": 0.02417399299473022,
+          "pandas-dev/pandas": 0.02417399299473022,
+          "python/cpython": 0.02417399299473022,
+          "pytorch/pytorch": 0.02417399299473022,
+          "rust-lang/rust": 0.02417399299473022,
+          "scikit-learn/scikit-learn": 0.02417399299473022,
+          "spring-projects/spring-boot": 0.16596634212774042,
+          "vercel/next.js": 0.02417399299473022,
+          "vuejs/core": 0.02417399299473022
+        }
+      },
+      "bypass": {
+        "brier": 0.040534775965886866,
+        "missed": 7,
+        "false_alarm": 0,
+        "by": {
+          "NixOS/nixpkgs": 0.04800522923761353,
+          "angular/angular": 0.04012073354007259,
+          "apache/airflow": 0.024174006275242167,
+          "apache/kafka": 0.10359301626817677,
+          "django/django": 0.03847274005266498,
+          "docker/compose": 0.024174006275242167,
+          "grafana/grafana": 0.024174006275242167,
+          "home-assistant/core": 0.029489582030185642,
+          "huggingface/transformers": 0.033921400482267834,
+          "microsoft/TypeScript": 0.024174006275242167,
+          "microsoft/vscode": 0.024174006275242167,
+          "neovim/neovim": 0.05457982709850903,
+          "nodejs/node": 0.0633540934669859,
+          "numpy/numpy": 0.024174006275242167,
+          "pandas-dev/pandas": 0.024174006275242167,
+          "python/cpython": 0.024174006275242167,
+          "pytorch/pytorch": 0.024174006275242167,
+          "rust-lang/rust": 0.024174006275242167,
+          "scikit-learn/scikit-learn": 0.024174006275242167,
+          "spring-projects/spring-boot": 0.16596636749488686,
+          "vercel/next.js": 0.024174006275242167,
+          "vuejs/core": 0.024174006275242167
+        }
+      },
+      "reset": {
+        "brier": 0.15789319762387896,
+        "missed": 5,
+        "false_alarm": 9,
+        "by": {
+          "NixOS/nixpkgs": 0.16715565118985243,
+          "angular/angular": 0.1484866669277416,
+          "apache/airflow": 0.1484866669277416,
+          "apache/kafka": 0.19382151257550823,
+          "django/django": 0.15968805748500808,
+          "docker/compose": 0.1484866669277416,
+          "grafana/grafana": 0.1484866669277416,
+          "home-assistant/core": 0.1484866669277416,
+          "huggingface/transformers": 0.15968805748500808,
+          "microsoft/TypeScript": 0.1484866669277416,
+          "microsoft/vscode": 0.1484866669277416,
+          "neovim/neovim": 0.1612657089411901,
+          "nodejs/node": 0.1711540897516249,
+          "numpy/numpy": 0.1484866669277416,
+          "pandas-dev/pandas": 0.1484866669277416,
+          "python/cpython": 0.1484866669277416,
+          "pytorch/pytorch": 0.1484866669277416,
+          "rust-lang/rust": 0.1484866669277416,
+          "scikit-learn/scikit-learn": 0.1484866669277416,
+          "spring-projects/spring-boot": 0.23357726638102116,
+          "vercel/next.js": 0.1484866669277416,
+          "vuejs/core": 0.1484866669277416
+        }
+      },
+      "compact": {
+        "brier": 0.04131093458454546,
+        "missed": 6,
+        "false_alarm": 4,
+        "by": {
+          "NixOS/nixpkgs": 0.06310699286172167,
+          "angular/angular": 0.048102629019413125,
+          "apache/airflow": 0.022657937018666408,
+          "apache/kafka": 0.10729040762642399,
+          "django/django": 0.046927370524499565,
+          "docker/compose": 0.022657937018666408,
+          "grafana/grafana": 0.022657937018666405,
+          "home-assistant/core": 0.031139501018915317,
+          "huggingface/transformers": 0.037530061809811735,
+          "microsoft/TypeScript": 0.022657937018666405,
+          "microsoft/vscode": 0.022657937018666408,
+          "neovim/neovim": 0.04716957921395077,
+          "nodejs/node": 0.06465667816856875,
+          "numpy/numpy": 0.022657937018666408,
+          "pandas-dev/pandas": 0.022657937018666408,
+          "python/cpython": 0.022657937018666408,
+          "pytorch/pytorch": 0.022657937018666405,
+          "rust-lang/rust": 0.022657937018666405,
+          "scikit-learn/scikit-learn": 0.022657937018666405,
+          "spring-projects/spring-boot": 0.16836415937403218,
+          "vercel/next.js": 0.022657937018666408,
+          "vuejs/core": 0.022657937018666405
+        }
+      },
+      "compact_assigned": {
+        "brier": 0.03585007293160853,
+        "missed": 7,
+        "false_alarm": 0,
+        "by": {
+          "NixOS/nixpkgs": 0.04438134094016277,
+          "angular/angular": 0.035370612200495075,
+          "apache/airflow": 0.018895039600465673,
+          "apache/kafka": 0.10060189379486836,
+          "django/django": 0.03418682040428393,
+          "docker/compose": 0.018895039600465673,
+          "grafana/grafana": 0.018895039600465673,
+          "home-assistant/core": 0.024386897133808805,
+          "huggingface/transformers": 0.028414174248609918,
+          "microsoft/TypeScript": 0.018895039600465673,
+          "microsoft/vscode": 0.018895039600465673,
+          "neovim/neovim": 0.05017027526565168,
+          "nodejs/node": 0.0598770127716998,
+          "numpy/numpy": 0.018895039600465673,
+          "pandas-dev/pandas": 0.018895039600465673,
+          "python/cpython": 0.018895039600465673,
+          "pytorch/pytorch": 0.018895039600465673,
+          "rust-lang/rust": 0.018895039600465673,
+          "scikit-learn/scikit-learn": 0.018895039600465673,
+          "spring-projects/spring-boot": 0.16567706292975345,
+          "vercel/next.js": 0.018895039600465673,
+          "vuejs/core": 0.018895039600465673
+        }
+      },
+      "prior": {
+        "brier": 0.027575757575757576,
+        "missed": 8,
+        "false_alarm": 0,
+        "by": {
+          "NixOS/nixpkgs": 0.009999999999999995,
+          "angular/angular": 0.009999999999999995,
+          "apache/airflow": 0.009999999999999995,
+          "apache/kafka": 0.09000000000000001,
+          "django/django": 0.009999999999999998,
+          "docker/compose": 0.009999999999999995,
+          "grafana/grafana": 0.009999999999999995,
+          "home-assistant/core": 0.009999999999999995,
+          "huggingface/transformers": 0.009999999999999998,
+          "microsoft/TypeScript": 0.009999999999999995,
+          "microsoft/vscode": 0.009999999999999995,
+          "neovim/neovim": 0.07666666666666666,
+          "nodejs/node": 0.05,
+          "numpy/numpy": 0.009999999999999995,
+          "pandas-dev/pandas": 0.009999999999999995,
+          "python/cpython": 0.009999999999999995,
+          "pytorch/pytorch": 0.009999999999999995,
+          "rust-lang/rust": 0.009999999999999995,
+          "scikit-learn/scikit-learn": 0.009999999999999995,
+          "spring-projects/spring-boot": 0.21000000000000002,
+          "vercel/next.js": 0.009999999999999995,
+          "vuejs/core": 0.009999999999999995
+        }
+      },
+      "persistence": {
+        "brier": 0.04154040404040404,
+        "missed": 5,
+        "false_alarm": 9,
+        "by": {
+          "NixOS/nixpkgs": 0.08333333333333333,
+          "angular/angular": 0.0,
+          "apache/airflow": 0.0,
+          "apache/kafka": 0.2,
+          "django/django": 0.05,
+          "docker/compose": 0.0,
+          "grafana/grafana": 0.0,
+          "home-assistant/core": 0.0,
+          "huggingface/transformers": 0.05,
+          "microsoft/TypeScript": 0.0,
+          "microsoft/vscode": 0.0,
+          "neovim/neovim": 0.05555555555555555,
+          "nodejs/node": 0.1,
+          "numpy/numpy": 0.0,
+          "pandas-dev/pandas": 0.0,
+          "python/cpython": 0.0,
+          "pytorch/pytorch": 0.0,
+          "rust-lang/rust": 0.0,
+          "scikit-learn/scikit-learn": 0.0,
+          "spring-projects/spring-boot": 0.375,
+          "vercel/next.js": 0.0,
+          "vuejs/core": 0.0
+        }
+      },
+      "laplace": {
+        "brier": 0.03804026362930134,
+        "missed": 7,
+        "false_alarm": 0,
+        "by": {
+          "NixOS/nixpkgs": 0.06981023505081045,
+          "angular/angular": 0.04759788753464349,
+          "apache/airflow": 0.019039155013857396,
+          "apache/kafka": 0.09898116654069035,
+          "django/django": 0.04950180303602924,
+          "docker/compose": 0.019039155013857396,
+          "grafana/grafana": 0.0190391550138574,
+          "home-assistant/core": 0.028558732520786095,
+          "huggingface/transformers": 0.03046264802217184,
+          "microsoft/TypeScript": 0.0190391550138574,
+          "microsoft/vscode": 0.019039155013857396,
+          "neovim/neovim": 0.04536984546905182,
+          "nodejs/node": 0.05839100686570925,
+          "numpy/numpy": 0.019039155013857396,
+          "pandas-dev/pandas": 0.019039155013857396,
+          "python/cpython": 0.019039155013857396,
+          "pytorch/pytorch": 0.0190391550138574,
+          "rust-lang/rust": 0.0190391550138574,
+          "scikit-learn/scikit-learn": 0.0190391550138574,
+          "spring-projects/spring-boot": 0.16070345962459057,
+          "vercel/next.js": 0.019039155013857396,
+          "vuejs/core": 0.0190391550138574
+        }
+      }
+    }
+  },
+  "unseen": {
+    "workflows": 6,
+    "repos": 4,
+    "failures": 0,
+    "n": 24,
+    "scores": {
+      "parent": {
+        "brier": 0.03034945453432858,
+        "missed": 0,
+        "false_alarm": 0,
+        "by": {
+          "docker/compose": 0.03034945453432858,
+          "grafana/grafana": 0.03034945453432858,
+          "numpy/numpy": 0.03034945453432858,
+          "scikit-learn/scikit-learn": 0.03034945453432858
+        }
+      },
+      "assigned": {
+        "brier": 0.02417399299473022,
+        "missed": 0,
+        "false_alarm": 0,
+        "by": {
+          "docker/compose": 0.02417399299473022,
+          "grafana/grafana": 0.02417399299473022,
+          "numpy/numpy": 0.02417399299473022,
+          "scikit-learn/scikit-learn": 0.02417399299473022
+        }
+      },
+      "bypass": {
+        "brier": 0.024174006275242167,
+        "missed": 0,
+        "false_alarm": 0,
+        "by": {
+          "docker/compose": 0.024174006275242167,
+          "grafana/grafana": 0.024174006275242167,
+          "numpy/numpy": 0.024174006275242167,
+          "scikit-learn/scikit-learn": 0.024174006275242167
+        }
+      },
+      "reset": {
+        "brier": 0.1484866669277416,
+        "missed": 0,
+        "false_alarm": 0,
+        "by": {
+          "docker/compose": 0.1484866669277416,
+          "grafana/grafana": 0.1484866669277416,
+          "numpy/numpy": 0.1484866669277416,
+          "scikit-learn/scikit-learn": 0.1484866669277416
+        }
+      },
+      "compact": {
+        "brier": 0.022657937018666405,
+        "missed": 0,
+        "false_alarm": 0,
+        "by": {
+          "docker/compose": 0.022657937018666408,
+          "grafana/grafana": 0.022657937018666405,
+          "numpy/numpy": 0.022657937018666408,
+          "scikit-learn/scikit-learn": 0.022657937018666405
+        }
+      },
+      "compact_assigned": {
+        "brier": 0.018895039600465673,
+        "missed": 0,
+        "false_alarm": 0,
+        "by": {
+          "docker/compose": 0.018895039600465673,
+          "grafana/grafana": 0.018895039600465673,
+          "numpy/numpy": 0.018895039600465673,
+          "scikit-learn/scikit-learn": 0.018895039600465673
+        }
+      },
+      "prior": {
+        "brier": 0.009999999999999995,
+        "missed": 0,
+        "false_alarm": 0,
+        "by": {
+          "docker/compose": 0.009999999999999995,
+          "grafana/grafana": 0.009999999999999995,
+          "numpy/numpy": 0.009999999999999995,
+          "scikit-learn/scikit-learn": 0.009999999999999995
+        }
+      },
+      "persistence": {
+        "brier": 0.0,
+        "missed": 0,
+        "false_alarm": 0,
+        "by": {
+          "docker/compose": 0.0,
+          "grafana/grafana": 0.0,
+          "numpy/numpy": 0.0,
+          "scikit-learn/scikit-learn": 0.0
+        }
+      },
+      "laplace": {
+        "brier": 0.019039155013857396,
+        "missed": 0,
+        "false_alarm": 0,
+        "by": {
+          "docker/compose": 0.019039155013857396,
+          "grafana/grafana": 0.0190391550138574,
+          "numpy/numpy": 0.019039155013857396,
+          "scikit-learn/scikit-learn": 0.0190391550138574
+        }
+      }
+    }
+  }
+}
