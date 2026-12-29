@@ -1,0 +1,275 @@
+--- reviewed-snapshot/PROTOCOL_DRAFT.md
++++ retention-fix/PROTOCOL.md
+@@ -1,6 +1,6 @@
+-# 真实文本：冻结随机 HCSN 解析 readout 与 full BP 的探索性对照协议（待冻结）
++# 真实文本：冻结随机 HCSN 解析 readout 与 full BP 的探索性对照协议
+ 
+-日期：2026-12-29。此文件是执行前草稿；根代理审阅并推送固定 commit 后，才允许 Colab plan/execute。原资格重放的 ZIP 与统计结果不改。
++日期：2026-12-29。此协议为执行前版本；根代理审阅并推送固定 commit 后，才允许 Colab plan/execute。原资格重放的 ZIP 与统计结果不改。
+ 
+ ## 问题与既有观察
+ 
+@@ -55,7 +55,7 @@
+ 
+ ## 验证选择与评价
+ 
+-所有神经方法按**验证平均 Brier**选候选；BP checkpoints 固定为 step 0、50、100，平分时较早者入选。zero-BP 在固定 λ grid 选；验证候选个数与搜索成本如实分别报告，不声称等超参预算。每个 seed 的所有选择完成后才读取该 seed 的测试评价；没有自动化测试分数反馈或重选。
++所有神经方法按**验证平均 Brier**选候选；BP checkpoints 固定为 step 0、50、100，平分时较早者入选。zero-BP 在固定 λ grid 选；验证候选个数与搜索成本如实分别报告，不声称等超参预算。全部四个 seed、全部神经臂的选择完成后才构造任何测试批次或测试 hidden；没有自动化测试分数反馈或重选。
+ 
+ 主描述指标为 sum-of-squares Brier/target（不是除以 256 的版本）。同时报告统一 δ 概率下的 NLL nats/byte、bits/byte 与 top-1 accuracy。CE 训练目标本身使用原标准 CE，但测试指标全部基于统一概率定义。每次评价需核验覆盖数、有限性、非负性及概率行和。保留所有原始 seed/方法分数、paired 差值、均值、中位数、范围；4 个 seed 只是初始化/采样流，不是 4 本独立书或用户。不输出确认性 p 值、不追加 alpha、不自动采纳。
+ 
+@@ -71,7 +71,17 @@
+ 
+ ## 保存范围和未闭合范围
+ 
+-全部失败、partial JSON、参数/特征/样本摘要、实际计时和源文件都保留。原始文本、此次任务自己的 checkpoints 与逐例输出保存在私有运行证据包；GitHub 仅发布协议/源码/来源 manifest/聚合报告/私有产物索引，不发布原始 CLI 账户回执。
++全部失败、partial JSON、参数/特征/样本摘要、实际计时和源文件都保留。原始文本、此次任务自己的 checkpoints，以及选定模型的 test 逐 target target/predicted/Brier/NLL/correct/chunk_lengths 保存在私有运行证据包；验证候选保留聚合值与摘要，不承诺保存全部验证概率；GitHub 仅发布协议/源码/来源 manifest/聚合报告/私有产物索引，不发布原始 CLI 账户回执。
+ 
+ 即使 zero-BP 在此小预算中更快或质量接近，也只支持这个冻结随机表示/小文本 readout 条件；不能推出深层表示学习普遍不需要 BP、多用户协同已经发生、真实数据权限已经认证、HIA 已实现运行时加速或 foundation model 已完成。
+ 
++
++## 实现审阅后的明确细节
++
++训练/验证 hidden 实际缓存；五个 lambda 共享缓存与同一份充分统计量。测试 hidden 只在所有四个 seed、所有臂的选择完成后构造。任何 BP 权重从未进入 frozen encoder。
++
++训练观测中 min==max 的严格常数特征，其中心化 Gram 行列和 label cross moment 精确设为零。这保留常数设计列的 ridge 目标，避免中心化浮点减法经 1e-6 scale floor 放大伪相关；初版数值发现与原源代码另存。其余求解仍为 float64 近似，残差/condition 不等于一般浮点域证明。
++
++选中模型的逐 target test 输出使用 int64 标签与预测、float64 Brier/NLL 和正确性标记，另存 chunk 长度，避免静默整数截断；不保存完整256概率矩阵。共17份：12份神经臂、4份 matched-window bigram 和1份共享 full-training bigram。总未压缩数值条目约13.3MB；全部代码/数据/checkpoint 实际包尺寸在运行后核对32MiB合同。
++
++测试计时区分完整 scoring/retention、NPZ写盘及文件hash、扣除该写盘后的 forward/probability/metric observation。后者仍包含观测和评分成本，不冒充单token产品生成延迟。每臂训练/选择总额明确计入初始化、实际cache/统计、全部候选solve/projection/validation、checkpoint留存；共同来源解析及窗口生成成本单独记录，不能通过遗漏共享成本宣称全流程速度。
+--- reviewed-snapshot/ridge_readout.py
++++ retention-fix/ridge_readout.py
+@@ -1,6 +1,8 @@
+ """Analytic frozen-feature readout and explicitly normalized byte probabilities."""
+ from dataclasses import dataclass
+ import hashlib
++from pathlib import Path
++import time
+ import numpy as np
+ 
+ DELTA = 1e-6
+@@ -128,12 +130,14 @@
+                             xy=self.xy, counts=self.counts, minimum=self.minimum, maximum=self.maximum)
+ 
+ class Metrics:
+-    def __init__(self):
++    def __init__(self, retain=False):
+         self.count = 0
+         self.brier_sum = self.nll_sum = 0.0
+         self.correct = 0
+         self.maximum_probability_sum_error = 0.0
+         self.digest = hashlib.sha256()
++        self.retained = [] if retain else None
++        self.classes = None
+ 
+     def add(self, probabilities, targets):
+         p = np.asarray(probabilities, dtype=np.float64)
+@@ -143,6 +147,9 @@
+         error = float(np.max(np.abs(p.sum(axis=1) - 1.0), initial=0))
+         if error > 1e-10:
+             raise ValueError("probability sum invalid")
++        if self.classes is not None and self.classes != p.shape[1]:
++            raise ValueError("vocabulary changed within one metric stream")
++        self.classes = p.shape[1]
+         truth_p = p[np.arange(y.size), y]
+         loss = np.einsum("ij,ij->i", p, p) - 2.0 * truth_p + 1.0
+         if np.any(loss < -1e-12):
+@@ -152,11 +159,31 @@
+         self.count += y.size
+         self.brier_sum += float(loss.sum(dtype=np.float64))
+         self.nll_sum += float(nll.sum(dtype=np.float64))
+-        self.correct += int(np.sum(np.argmax(p, axis=1) == y))
++        prediction = np.argmax(p, axis=1)
++        self.correct += int(np.sum(prediction == y))
++        if self.retained is not None:
++            self.retained.append((y.copy(), prediction.copy(), loss.copy(), nll.copy()))
+         self.maximum_probability_sum_error = max(self.maximum_probability_sum_error, error)
+         self.digest.update(np.ascontiguousarray(y, dtype="<i8").tobytes())
+         self.digest.update(np.ascontiguousarray(loss, dtype="<f8").tobytes())
+         self.digest.update(np.ascontiguousarray(nll, dtype="<f8").tobytes())
++
++    def save(self, path):
++        if not self.retained:
++            raise ValueError("per-target retention was not enabled or is empty")
++        start = time.perf_counter()
++        target = np.concatenate([r[0] for r in self.retained]).astype(np.int64)
++        predicted = np.concatenate([r[1] for r in self.retained]).astype(np.int64)
++        brier = np.concatenate([r[2] for r in self.retained])
++        nll = np.concatenate([r[3] for r in self.retained])
++        np.savez_compressed(path, target=target, predicted=predicted, brier=brier, nll=nll,
++                            correct=(target == predicted).astype(np.uint8),
++                            chunk_lengths=np.array([len(r[0]) for r in self.retained], dtype=np.int64))
++        written = Path(path)
++        raw = written.read_bytes()
++        return dict(file=written.name, bytes=len(raw), sha256=hashlib.sha256(raw).hexdigest(),
++                    write_seconds=time.perf_counter() - start, target_count=int(target.size),
++                    includes_full_probability_matrix=False)
+ 
+     def result(self, expected_count):
+         if self.count != expected_count or self.count == 0:
+@@ -167,7 +194,8 @@
+                     accuracy=self.correct / self.count,
+                     maximum_probability_sum_error=self.maximum_probability_sum_error,
+                     target_loss_digest_sha256=self.digest.hexdigest(),
+-                    brier_convention="sum over 256 classes, then mean over targets",
++                    brier_convention=f"sum over {self.classes} classes, then mean over targets",
++                    vocabulary_size=self.classes,
+                     probability_uniform_mix=DELTA)
+ 
+ def fit_window_bigram(xs, ys, smoothing=0.1):
+--- reviewed-snapshot/test_ridge_readout.py
++++ retention-fix/test_ridge_readout.py
+@@ -1,6 +1,8 @@
+ import itertools
+ from fractions import Fraction
+ import unittest
++import tempfile
++from pathlib import Path
+ import numpy as np
+ from ridge_readout import DELTA, Metrics, RidgeStatistics, fit_window_bigram, mixed_probabilities, simplex_projection
+ 
+@@ -13,6 +15,21 @@
+     raise AssertionError("KKT active set missing")
+ 
+ class ReadoutTests(unittest.TestCase):
++    def test_retained_targets_preserve_values_and_chunk_boundaries(self):
++        m = Metrics(retain=True)
++        p = mixed_probabilities(np.full((2,257),1/257))
++        m.add(p[:1],np.array([256]));m.add(p[1:],np.array([1]))
++        with tempfile.TemporaryDirectory() as directory:
++            path=Path(directory)/"targets.npz";receipt=m.save(path)
++            with np.load(path,allow_pickle=False) as z:
++                np.testing.assert_array_equal(z["target"],[256,1])
++                np.testing.assert_array_equal(z["chunk_lengths"],[1,1])
++                np.testing.assert_allclose(z["nll"],np.log(257),atol=1e-14)
++                np.testing.assert_allclose(z["brier"],1-1/257,atol=1e-14)
++                self.assertEqual(int(z["correct"].sum()),0)
++            self.assertEqual(receipt["target_count"],2)
++            self.assertFalse(receipt["includes_full_probability_matrix"])
++
+     def test_independent_augmented_least_squares(self):
+         rng = np.random.default_rng(204)
+         x = rng.normal(size=(43, 5)) * np.arange(1, 6) + np.arange(5)
+--- reviewed-snapshot/run_text_comparison.py
++++ retention-fix/run_text_comparison.py
+@@ -123,30 +123,39 @@
+         cache_sha256=digest.hexdigest(), feature_dtype="float32",
+         reuse="one actual hidden cache; no repeated encoder forward per lambda")
+ 
+-def ridge_metrics(readout, cache, expected, budget, phase):
+-    metrics = Metrics()
++def ridge_metrics(readout, cache, expected, budget, phase, artifact=None):
++    metrics = Metrics(retain=artifact is not None)
+     for hidden, y in cache:
+         budget.check(phase)
+         metrics.add(readout.probabilities(hidden), y)
+-    return metrics.result(expected)
+-
+-def model_metrics(model, batches, expected, budget, phase):
++    result = metrics.result(expected)
++    if artifact is not None:
++        result["per_target_output"] = metrics.save(artifact)
++    return result
++
++def model_metrics(model, batches, expected, budget, phase, artifact=None):
+     model.eval()
+-    metrics = Metrics()
++    metrics = Metrics(retain=artifact is not None)
+     with torch.no_grad():
+         for x, y in batches:
+             budget.check(phase)
+             logits = model(torch.from_numpy(x))["logits"]
+             p = torch.softmax(logits.double(), dim=-1).reshape(-1, 256).cpu().numpy()
+             metrics.add(mixed_probabilities(p), y.reshape(-1))
+-    return metrics.result(expected)
+-
+-def bigram_metrics(table, batches, expected, budget, phase):
+-    metrics = Metrics()
++    result = metrics.result(expected)
++    if artifact is not None:
++        result["per_target_output"] = metrics.save(artifact)
++    return result
++
++def bigram_metrics(table, batches, expected, budget, phase, artifact=None):
++    metrics = Metrics(retain=artifact is not None)
+     for x, y in batches:
+         budget.check(phase)
+         metrics.add(mixed_probabilities(table[x.reshape(-1)]), y.reshape(-1))
+-    return metrics.result(expected)
++    result = metrics.result(expected)
++    if artifact is not None:
++        result["per_target_output"] = metrics.save(artifact)
++    return result
+ 
+ def train_ridge(model, x, y, validation, expected, record, budget, output, seed):
+     started = time.perf_counter()
+@@ -160,7 +169,9 @@
+         budget.check("ridge sufficient statistics")
+         statistics.add(hidden, labels)
+     record["statistics_seconds"] = time.perf_counter() - t
++    t = time.perf_counter()
+     statistics.save(output / f"ridge_statistics_{seed}.npz")
++    record["statistics_write_seconds"] = time.perf_counter() - t
+     validation_cache, record["validation_hidden_cache"] = cache_hidden(
+         model, validation, budget, "ridge validation hidden")
+     record["regularizer_candidates"] = []
+@@ -188,7 +199,9 @@
+         raise RuntimeError("all predeclared ridge candidates failed")
+     if state_hash(model) != frozen_hash or any(p.grad is not None for p in model.parameters()):
+         raise AssertionError("zero-BP encoder changed or acquired gradients")
++    t = time.perf_counter()
+     best.save(output / f"ridge_readout_{seed}.npz")
++    record["readout_write_seconds"] = time.perf_counter() - t
+     checkpoint = save_checkpoint(model, output / f"zero_bp_ridge_{seed}.pt")
+     record.update(selection_complete=True, selected_regularizer=best.regularizer,
+                   validation=best_metric, backward_calls=0, encoder_frozen_hash=frozen_hash,
+@@ -384,6 +397,9 @@
+             for arm in ("full_bp_brier", "full_bp_ce"):
+                 train_bp(models[arm], arm, x, y, validation, val_count, records[arm],
+                          budget, output, seed, text_models)
++            for record in records.values():
++                record["training_selection_including_initialization_seconds"] = (
++                    record["initialization_seconds"] + record["train_and_selection_seconds"])
+             t = time.perf_counter()
+             matched = fit_window_bigram(x, y, smoothing=.1)
+             matched_record = dict(seed=seed, method="bigram_matched_windows", selection_complete=True,
+@@ -407,7 +423,7 @@
+         if test_count != 23638:
+             raise AssertionError("frozen test size changed")
+         t = time.perf_counter()
+-        result["full_training_bigram"]["test"] = bigram_metrics(full_bigram, test, test_count, budget, "full bigram test")
++        result["full_training_bigram"]["test"] = bigram_metrics(full_bigram, test, test_count, budget, "full bigram test", output / "test_bigram_full_train.npz")
+         result["full_training_bigram"]["test_inference_seconds"] = time.perf_counter() - t
+         for seed, records, matched, matched_record in cases:
+             for method in METHODS:
+@@ -424,21 +440,27 @@
+                             z["weight"], float(z["regularizer"]), {})
+                     t = time.perf_counter()
+                     cache, record["test_hidden_cache"] = cache_hidden(model, test, budget, "ridge test hidden")
+-                    record["test"] = ridge_metrics(readout, cache, test_count, budget, "ridge test probability")
++                    record["test"] = ridge_metrics(readout, cache, test_count, budget, "ridge test probability", output / f"test_zero_bp_ridge_{seed}.npz")
+                     record["test_inference_seconds"] = time.perf_counter() - t
+                     if state_hash(model) != record["initial_state_sha256"] or any(p.grad is not None for p in model.parameters()):
+                         raise AssertionError("zero-BP inference changed frozen parameters")
+                     del cache, readout
+                 else:
+                     t = time.perf_counter()
+-                    record["test"] = model_metrics(model, test, test_count, budget, method + " test")
++                    record["test"] = model_metrics(model, test, test_count, budget, method + " test", output / f"test_{method}_{seed}.npz")
+                     record["test_inference_seconds"] = time.perf_counter() - t
+                 record["cold_reload_verified"] = True
+                 del model
+             t = time.perf_counter()
+-            matched_record["test"] = bigram_metrics(matched, test, test_count, budget, "matched bigram test")
++            matched_record["test"] = bigram_metrics(matched, test, test_count, budget, "matched bigram test", output / f"test_bigram_matched_windows_{seed}.npz")
+             matched_record["test_inference_seconds"] = time.perf_counter() - t
+             write_json(output / "RESULTS.partial.json", result)
++        for record in [*result["runs"], result["full_training_bigram"]]:
++            record["test_scoring_and_retention_seconds"] = record["test_inference_seconds"]
++            write_seconds = record["test"]["per_target_output"]["write_seconds"]
++            record["test_output_write_seconds"] = write_seconds
++            record["test_inference_seconds"] -= write_seconds
++            record["test_time_scope"] = "forward/probability/metric observation; NPZ serialization and file hash separately timed"
+         result["summary"] = paired_summary(result["runs"], result["full_training_bigram"])
+         result["completed"] = True
+     except BaseException as exc:

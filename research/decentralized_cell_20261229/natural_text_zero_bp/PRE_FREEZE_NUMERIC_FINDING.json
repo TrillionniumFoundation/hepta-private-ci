@@ -1,0 +1,12 @@
+{
+  "tests_run": 6,
+  "passed": 5,
+  "failed": 1,
+  "initial_source_sha256": "b9f99729d18b9aaf147d0b7ceef681b06149b22c5156f791ddc64b952a54cb41",
+  "failed_test": "test_chunked_moments_and_constant_intercept",
+  "observed_max_abs_constant_weight": 2.220446049250313e-12,
+  "expected_constant_weight": 0,
+  "cause": "float64 subtraction in centered feature/label cross moment, divided by scale floor",
+  "repair": "Track exact observed feature minima/maxima and explicitly zero known constant-column centered covariance/cross moments before solve. No tolerance relaxation or test deletion.",
+  "scientific_experiment_run": false
+}

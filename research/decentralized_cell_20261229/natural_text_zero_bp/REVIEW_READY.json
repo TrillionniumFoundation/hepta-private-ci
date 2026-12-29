@@ -1,0 +1,123 @@
+{
+  "schema": "hepta.natural-text-zero-bp-review-ready.v1",
+  "status": "source ready; independent retention delta review passed; awaiting root Git freeze; no cloud plan or execute",
+  "request_id": "ce99-natural-text-zero-bp-20261229-v1",
+  "source_bytes": 174311,
+  "source_sha256": "01b38ea4c710a84bc18d0bd41271a5a1a92b94e97b2812f4dece97d4a694725e",
+  "upstream_commit": "489409ae14c07c2c8cded4b9ecb9719625cb45ad",
+  "torch_available_locally": false,
+  "local_tests": {
+    "count": 7,
+    "passed": 7,
+    "failed": 0
+  },
+  "prior_failed_check_retained": "PRE_FREEZE_NUMERIC_FINDING.json",
+  "wrapper_static": {
+    "source_bytes": 174311,
+    "source_sha256": "01b38ea4c710a84bc18d0bd41271a5a1a92b94e97b2812f4dece97d4a694725e",
+    "embedded_source_count": 10,
+    "all_embedded_bytes_match": true,
+    "review_only_guard_refused_before_work_directory_creation": true,
+    "guard_expected_exit": 1,
+    "wrapper_bytes": 182941,
+    "wrapper_sha256": "f47e94e9562a4302a59c46cfbb158338bcb7ca24f93f1f4a4eaa1dda3acd6573",
+    "neural_execution_performed": false,
+    "existing_source_limit_bytes": 262144
+  },
+  "files": [
+    {
+      "path": "DATA_QUALIFICATION.json",
+      "bytes": 3787,
+      "sha256": "c23fce86a61cea63d382396fb0887e953a5664ddc28c9f634368828aa27025ee"
+    },
+    {
+      "path": "PRE_FREEZE_NUMERIC_FINDING.json",
+      "bytes": 629,
+      "sha256": "0f7e3a7c1c164f6dd56149969fee126a7bf9a672b8d66174750609c76b1afb04"
+    },
+    {
+      "path": "PROTOCOL.md",
+      "bytes": 10399,
+      "sha256": "2b8e969c69689c908aba8d60bb1b3eb847ccf3219955e1f4ffba0f5c4982a2a8"
+    },
+    {
+      "path": "PROTOCOL_DRAFT.md",
+      "bytes": 8786,
+      "sha256": "718af093fc0390ed5fd5e67f9142e29907e64e93d0782a117255bc8dd59c1d9b"
+    },
+    {
+      "path": "SOURCE_FETCH_RECEIPT.json",
+      "bytes": 612,
+      "sha256": "90725166dd1caa99494188b949ae26f080ed483241465c1e725119f64ac9ec23"
+    },
+    {
+      "path": "SOURCE_PINS.json",
+      "bytes": 1788,
+      "sha256": "31891b7c56b28ad771e0e4406ff30e3b6e4ffd1d30600472f056c674bcc2d9d3"
+    },
+    {
+      "path": "UNIT_CHECKS.txt",
+      "bytes": 1035,
+      "sha256": "608cdf25f5f39a83dc74cbd329fe5376d368cd8edc9c18860645b18215be6e11"
+    },
+    {
+      "path": "WRAPPER_STATIC_CHECKS.json",
+      "bytes": 474,
+      "sha256": "d792ba6b7369133170724977ca3f27b20aa06387bc9cd69309687ac6fc3003d5"
+    },
+    {
+      "path": "build_cloud_wrapper.py",
+      "bytes": 10138,
+      "sha256": "5e0b2fc058d36912d703a41351d1460080c8df3066b0c95ecbafcc39cd2c12e1"
+    },
+    {
+      "path": "frozen/research/ndu_portfolio_continuation_20261229/natural_inputs/corpus.py",
+      "bytes": 4924,
+      "sha256": "62eddb7af667ad14783b1a55980739dfb5e336128d7ecf241d21435043fa2285"
+    },
+    {
+      "path": "frozen/research/ndu_portfolio_continuation_20261229/natural_inputs/text_models.py",
+      "bytes": 2994,
+      "sha256": "a2f3f7593ef6db19eb5e5da38350c163e1d6111eb28fdd8ff3ddebe044b5d699"
+    },
+    {
+      "path": "frozen/research/ndu_portfolio_continuation_20261229/natural_inputs/train_text.py",
+      "bytes": 10708,
+      "sha256": "c40cee950e96934f8047af32e301127612c3c7739dd0940e0a48e7a458257d42"
+    },
+    {
+      "path": "frozen/tools/hcsn/direct_stem_20261227/upstream/config.py",
+      "bytes": 4854,
+      "sha256": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e"
+    },
+    {
+      "path": "frozen/tools/hcsn/direct_stem_20261227/upstream/model.py",
+      "bytes": 13012,
+      "sha256": "3e9df1af745713b8f974836a91a2ef3c7a95ead66229235cc796e9143de1b8e3"
+    },
+    {
+      "path": "ridge_readout.initial.py.txt",
+      "bytes": 8643,
+      "sha256": "b9f99729d18b9aaf147d0b7ceef681b06149b22c5156f791ddc64b952a54cb41"
+    },
+    {
+      "path": "ridge_readout.py",
+      "bytes": 10746,
+      "sha256": "8f5cf6a89707ae74bdcee3520ee42678358ab8cd77d38e83b7999e1be7d693a4"
+    },
+    {
+      "path": "run_text_comparison.py",
+      "bytes": 27118,
+      "sha256": "6488f7c285e2e64b54a862a4570d083148da3d24550d942f7b7d5028f754629a"
+    },
+    {
+      "path": "test_ridge_readout.py",
+      "bytes": 5446,
+      "sha256": "96d940360f6055a69ccbfe58acd8e4534d3cd83c299231217ec08663d42c1fab"
+    }
+  ],
+  "independent_retention_review": {
+    "path": "/workspace/scratch/ce99eb881a38/chain-r2-delivery/ridge-readout-independent-review/RETENTION_FIX_REVIEW.json",
+    "sha256": "8b5ac380db599b62b83dfb40a4668d53af1e8c0abdee063661e6e79f26fbec27"
+  }
+}
