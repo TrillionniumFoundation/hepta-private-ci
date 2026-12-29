@@ -215,6 +215,63 @@ class PreservedEditTests(unittest.TestCase):
         new_candidate = self.candidate()
         self.assertTrue(self.accept(new_candidate).accepted)
 
+    def test_callback_weight_replacement_cannot_change_checked_or_committed_weights(self):
+        records = []
+        for at_call in (1, 2):
+            with self.subTest(evaluator_call=at_call):
+                self.editor = AtomicEditor(self.op, self.prior,
+                    preserved_features=np.zeros((1, 3)), feature_version='inputs.v1',
+                    evaluator_version='replay-mse.v1')
+                candidate = self.candidate()
+                state, checked_theta = self.editor.state, candidate.theta
+                changed = checked_theta.copy()
+                changed[2] += [10., 10.]
+                changed = preserved.frozen(changed)
+                evaluate = self.evaluator()
+                evaluated = []
+                def changing(theta):
+                    evaluated.append(theta)
+                    result = evaluate(theta)
+                    if len(evaluated) == at_call:
+                        object.__setattr__(candidate, 'theta', changed)
+                    return result
+                result = self.accept(candidate, changing)
+                self.assertFalse(result.accepted)
+                self.assertEqual(result.reason, 'issued_candidate_changed_during_evaluation')
+                self.assertIs(self.editor.state, state)
+                self.assertEqual(len(evaluated), at_call)
+                if at_call == 2:
+                    self.assertIs(evaluated[1], checked_theta)
+                records.append(dict(evaluator_call=at_call, reason=result.reason,
+                                    actual_replay_calls=len(evaluated), state_unchanged=True))
+        OBSERVATIONS['callback_weight_replacement'] = records
+
+    def test_callback_discard_or_contract_change_invalidates_pending_admission(self):
+        records = []
+        for change in ('discard', 'signature'):
+            with self.subTest(change=change):
+                self.editor = AtomicEditor(self.op, self.prior,
+                    preserved_features=np.zeros((1, 3)), feature_version='inputs.v1',
+                    evaluator_version='replay-mse.v1')
+                candidate = self.candidate()
+                state = self.editor.state
+                evaluate, calls = self.evaluator(), []
+                def changing(theta):
+                    calls.append(theta)
+                    result = evaluate(theta)
+                    if len(calls) == 2:
+                        if change == 'discard':
+                            self.editor.discard(candidate)
+                        else:
+                            object.__setattr__(candidate, 'signature', 'changed-in-callback')
+                    return result
+                result = self.accept(candidate, changing)
+                self.assertFalse(result.accepted)
+                self.assertEqual(result.reason, 'issued_candidate_changed_during_evaluation')
+                self.assertIs(self.editor.state, state)
+                records.append(dict(change=change, reason=result.reason, state_unchanged=True))
+        OBSERVATIONS['callback_issued_contract_change'] = records
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -1,0 +1,30 @@
+{
+  "protocol": "sampled-root-cloud-v2",
+  "source_sha256": {
+    "sampled_root.py": "35d3e2367f45706db9fbb6d35debf46911717d3399068fa92e492ff0d749a8bc",
+    "test_sampled_root.py": "cbabb3b32a0fb61aa576a8e9a5f981ea8db15d156236706a3a33a81039275640",
+    "experiment.py": "ca0c26f4f37e40283b66ddfa09030bff6f35ae9f82f8ca37be9f7f06faa8669b"
+  },
+  "runner_sha256": "c8d39f0b19f14cdba1edefe77cc9c1f35bc5dd0e2a76cd9a407993e22e3910f3",
+  "commands": [
+    {
+      "argv": [
+        "-m",
+        "unittest",
+        "-v",
+        "test_sampled_root.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.21476834099985354
+    },
+    {
+      "argv": [
+        "experiment.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 10.756817071999649
+    }
+  ],
+  "elapsed_seconds": 10.972569193000254,
+  "all_passed": true
+}

@@ -5,6 +5,22 @@ endogenous boundary. It tests the existing R11 implementation, including its
 internal zero-liquidity limit. It does not change any frozen financial kernel
 or expand its public input contract.
 
+For very small positive discount rates, use the separate
+[`cashflow_oracle.py`](cashflow_oracle.py) v2 reference. It removes the `c/q`
+cancellation, declares a finite numerical profile and rejects unresolved
+error budgets. [RESULTS.cashflow_v2.local.json](RESULTS.cashflow_v2.local.json)
+records 413 profiles checked against independent 120/180-digit evaluation,
+including four rates down to `1e-16` and eight low-rate edge cases. The largest
+scaled error was `6.4701e-16`; two locally inadmissible profiles were rejected
+by both implementations. Exact zero rate and zero payout remain outside the
+API. The frozen v1 code and its Colab reproduction remain unchanged; their
+standard-profile results below do not qualify v1 at arbitrary small rates.
+See [the derivation and limits](../../../research/hcsn_rollover_review_20261228/MATHEMATICS_ZH.md).
+
+```sh
+python3 tools/hcsn/rollover_oracle_20261228/qualify_cashflow.py --samples 400
+```
+
 ## Result
 
 `RESULTS.local.json` records the actual run, source digests, environment, all
