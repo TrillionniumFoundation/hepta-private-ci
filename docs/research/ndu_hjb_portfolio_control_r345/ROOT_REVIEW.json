@@ -1,0 +1,59 @@
+{
+  "schema": "hepta.ndu.hjb-portfolio.root-review.v1",
+  "decision": "ACCEPT_CONDITIONAL_REAL_THEORY_AND_SOURCE_ONLY_INTERFACE",
+  "source_blob": "cbd7fb9acff555351697677459380799470be0a7",
+  "source_pin": {
+    "bytes": 474717,
+    "sha256": "5ae6a49fac928355ad9e4f0dff13d9ad4f2fc7fd05d7228c56c7e13e2a94176b"
+  },
+  "proof_pin": {
+    "bytes": 38105,
+    "sha256": "cff1ee1d0171a9e6110b232f4c1544b02bc7cdad405500b480aacbab4a37d3a7"
+  },
+  "member_pins": {
+    "verified": 21,
+    "all_passed": true,
+    "minimal_text_correction_exact": true
+  },
+  "reviewed_sections": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "root_findings": {
+    "full_covariance_expansion": "Checked sigma0 cross term, M symmetry and shared noise basis.",
+    "curvature": "m_H is a new Hessian lower bound; Taylor coefficient m_H/2. Restricted feasible-direction positivity is explicit.",
+    "convex_form": "PSD R gives exact rotated-cone quadratic epigraph plus norm epigraph; beta=0 QP. No indefinite-R Cholesky or generic convex-QCQP assertion.",
+    "dual_and_gap": "Checked dual norm ball, singular range condition, multiplier signs and all complementarity slack.",
+    "error_and_horizon": "Checked two-epsilon local policy bound, gradient/m_H distance, Girsanov sign nu=-b and both STOP error terms.",
+    "float_scope": "Real expansion does not claim binary64 reordering identity or a new native solver.",
+    "editorial_correction": "Two literal TAB-frac tokens corrected; prior immutable proof and checker limitation retained.",
+    "authorization_wording": "Existing user authorization persists. Technical preparation, not new user permission, governs later dispatch."
+  },
+  "primary_source": {
+    "url": "https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf",
+    "root_refs": [
+      "turn937248758view0",
+      "turn676936479view0",
+      "turn676936479view1",
+      "turn676936479view2"
+    ],
+    "scope": "SOCP versus convex QCQP, affine refined Slater, convex KKT sufficiency"
+  },
+  "new_scientific_entries": 0,
+  "new_H": 0,
+  "new_solver_calls": 0,
+  "global_feedback_optimality_claim": false,
+  "true_jet_calibration_claim": false,
+  "existing_negative_actuals_changed": false
+}
