@@ -1,0 +1,97 @@
+{
+  "after": {
+    "blob_paths": 23841,
+    "commit": "aa857ad8b1d6e908a1b58897bb03a54311026914",
+    "index_sha256": "5562e81d03d9aac8bf6e327cbdbad4119c78e4cdee74141867e4ff8e0c7351bf",
+    "inventory": [],
+    "verify": "pass"
+  },
+  "before": {
+    "blob_paths": 23725,
+    "commit": "f8348ee430fcb6ec201c673b10bda82125c4d060",
+    "index_sha256": "2de4c5a5d075e061f746390812468938a84723760da10729e4150346600cabc2",
+    "inventory": [
+      {
+        "path": "research/hcsn_continuation_20261228/editing/results/pocket4_v1/QUALIFICATION_STATUS.json",
+        "rule": "versioned-development-plan"
+      }
+    ],
+    "verify": "path"
+  },
+  "fixtures": {
+    "checks": {
+      "absent": "path",
+      "archive_after_naming_rule": "path",
+      "bad_timestamp": "path",
+      "boolean_is_not_integer": "path",
+      "cancelled": "pass",
+      "duplicate_nested_field": "path",
+      "exit_code_range": "path",
+      "extra_development_field": "path",
+      "invalid_utf8": "path",
+      "missing_job_id": "path",
+      "nested_extra": "path",
+      "nonjson_name": "path",
+      "nonterminal_state": "path",
+      "not_json": "path",
+      "plan_with_digest_and_claim": "path",
+      "preserve_disabled": "path",
+      "reference_check_still_runs": "reference",
+      "retired_tree_after_naming_rule": "path",
+      "saved_failure_nested_object": "pass",
+      "saved_failure_other_name": "pass",
+      "saved_packaging_renamed": "pass",
+      "saved_success": "pass",
+      "shape_only_unrelated_job": "pass",
+      "timeout_partial": "pass",
+      "unknown_protocol": "path"
+    },
+    "denied_archive_controls": [
+      [
+        "mismatched_pair",
+        "execution identity"
+      ],
+      [
+        "manifest_reserialized",
+        "manifest identity"
+      ],
+      [
+        "receipt_reserialized",
+        "manifest file"
+      ]
+    ]
+  },
+  "old_tree_with_new_classifier": {
+    "inventory": [],
+    "verify": "pass"
+  },
+  "origin": "b8994a2f7039091abe3d0002fa8a277d9a361e58",
+  "registry_unchanged": true,
+  "retired": {
+    "descendants": 138,
+    "directory_objects_verified": 13,
+    "retired_paths_absent_both": 143,
+    "tree": "5e22095f331292c6a58bda1c47d8cedd1bb48c58"
+  },
+  "saved_evidence": {
+    "consumer_status_fields": [
+      "exit_code",
+      "job_id",
+      "output_complete",
+      "output_durable",
+      "state"
+    ],
+    "failure_blob": "c61baa5a011259806052300ffc7e3e520e44a7a4",
+    "publication_sha256": "08fe5268eb3a909a6aa6d03e646eabb8612a34fdcc98f1e6144de15ab03e91db",
+    "same_job_and_log_bytes": {
+      "stderr": 110,
+      "stdout": 83
+    },
+    "status_blob": "0b0e217441e0c11318a21a3fa1c3e9d49bc47e42",
+    "status_sha256": "341dab5a675954d781987cc0b559a0bf7fdef1184a4ea801dfef487a98337a99",
+    "total_bytes": 5742229,
+    "unchanged_verified_files": 290
+  },
+  "scope": "path control plus selected references, not a full documentation CI run",
+  "upstream_test_blob": "3afce5257eaaa04f62b9bf54d6fc4d0b932cb2a9"
+}
