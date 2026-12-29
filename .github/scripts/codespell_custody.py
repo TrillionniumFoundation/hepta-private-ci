@@ -515,6 +515,11 @@ QUALIFICATION_SOURCE_SHA256 = {
     (
         "tools/hcsn/foundation_20261227/hia_phase/build_source.py"
     ): "0a2e7f70e75558fe5f936c2bb9d59d44067858ddfe7fcf2f76a4e0b9a733b9bf",
+    # Preserve the captured remote parser error as evidence; match only these bytes.
+    (
+        "research/hcsn_continuation_20261228/editing/results/pocket4_v1/"
+        "COLLECTION_LOG.json"
+    ): "509ec9da0701d14ea623b7c4617e8326769235c18c0187809974d8144b282e47",
 }
 
 
