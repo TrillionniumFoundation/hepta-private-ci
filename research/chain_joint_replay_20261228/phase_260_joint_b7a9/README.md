@@ -1,0 +1,7 @@
+# Five locked packages on 819352ad
+
+[已验证] The parent is b7a9acca. 30 upstream commits across two consecutive intervals contributed 174 changed paths and no Rust package changes. The 115-path private candidate includes the local Cell client of 80a7b3c0 and a 39-file qualification change. This candidate predates upstream's further v4 changes and the later client recovery command. No main mutation.
+
+The ROG index had 23546 entries, of which 23079 were read back with byte and mode checks. 467 research or experiment files were index-only. All 39 qualification inputs were materialized including 25 formerly index-only entries. The five-package cargo-nextest invocation used zero retries, 40 binaries, 1099 passes and 39 skips. All previous 1094 names and the separate 385 Neuron names match. The CLI, worker and example were built separately, with three trnm packages still bound to 878b8f9b. Tool output is sanitized for local home names. The run contains original digests before substitution. Prior and current .zb64 files use base64 over compressed JSON.
+
+Check offline with `sha256sum -c SHA256SUMS` and `python3 -IBO verify.py | cmp - verified.json`. The independently executed 385-case roster comes from the separate client receipt of phase 254. The exact numerical source comparison is in phase 262. Required GitHub checks on this feature branch were not observed. This is not joint production authorization, a whole-workspace test, an independent deployment, or a Bazel build of this tree.
