@@ -284,3 +284,6 @@ fn every_mixed_checkpoint_kind_mismatch_is_rejected_without_conversion() {
         );
     }
 }
+
+#[path = "cell_journal_typed_history_tests.rs"]
+mod history;
