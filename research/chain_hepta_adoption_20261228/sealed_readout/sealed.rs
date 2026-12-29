@@ -553,9 +553,12 @@ fn restore(mode: &str, filename: &str, reverse: bool) {
         })
     );
 }
+mod adoption;
 fn main() -> Result<()> {
     let args: Vec<_> = std::env::args().skip(1).collect();
     match args.as_slice() {
+        [op, step] if op == "decision" => adoption::step(step.parse().map_err(|_| "step 0 to 4")?),
+        [op, folder] if op == "catalog" => adoption::catalog(folder),
         [operation, source] if operation == "publish" => publish(source),
         [mode, file, order]
             if matches!(mode.as_str(), "cold" | "cache")
