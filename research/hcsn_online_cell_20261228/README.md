@@ -41,3 +41,5 @@ python3 -B -m unittest "$M.test_online"
 OPENBLAS_NUM_THREADS=6 python3 -B -m "$M.replay" models installed "$P" "$R/panel.json" online_replay 0.1B 0.5B 1B
 python3 -B -m "$M.gate" online_replay "$R/panel.json"
 ~~~
+
+[128 步完整主干与原生八专家](NATIVE_CHAIN_ZH.md)把全层 HIA 隐藏态、MEM 和 LEARN、六个传统专家、后验与三系数改权读出在同一工作流上接通。三档均漏报该流全部 20 次失败。[面板风险审计](RISK_AUDIT_ZH.md)和[新仓迁移](../hcsn_frequency_transfer_20261228/README.md)分别核对成本与外推。
