@@ -1,0 +1,128 @@
+{
+  "schema": "hepta.cell-rsi.scoped-rust-test.v1",
+  "run": "initial_missing_cli_prerequisite",
+  "baseline": "b46b15eb8009597e4dda0f06fd6603537869bed5",
+  "source_manifest": "TESTED_SOURCE_BEFORE.json",
+  "source_payload_sha256": "f21b2339fa0fad47351b3ece0242a2caf428b161d62e65f2a253f784cb06bc23",
+  "job_id": "1a2c07514f9-49c7-1284a",
+  "host_alias": "rog",
+  "command": [
+    "just",
+    "test",
+    "-p",
+    "codex-hepta-learning-ledger",
+    "-p",
+    "codex-hepta-agentd",
+    "--locked",
+    "--retries",
+    "0"
+  ],
+  "status": {
+    "at_unix_ms": 1798525494656,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 100,
+    "job_id": "1a2c07514f9-49c7-1284a",
+    "launch_nonce": "664ba16feae23d79a72131fc696813bb",
+    "log_bytes": {
+      "stderr": {
+        "seen": 151011,
+        "stored": 151011
+      },
+      "stdout": {
+        "seen": 563,
+        "stored": 563
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "failed",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "logs": {
+    "stdout": {
+      "file": "RUST_TEST_INITIAL.stdout.log.gz",
+      "raw_bytes": 563,
+      "raw_sha256": "3ff775ad290c378f887856382d52378ab560b748e01581cb588342d1726600a3",
+      "published_bytes": 563,
+      "published_sha256": "964b3a54adf56c6309554f9264db44d8c9b530cf897694d2178980b190bbfb03",
+      "compressed_sha256": "ae31556118b3dbf82692f82c6015e4ab5a53681b28bbc1dfaee860b73a41c436",
+      "complete": true
+    },
+    "stderr": {
+      "file": "RUST_TEST_INITIAL.stderr.log.gz",
+      "raw_bytes": 151011,
+      "raw_sha256": "342d65e650895773d6cd07e0b70e19e5bf88d1508e177a2c2631eb32c5c1d947",
+      "published_bytes": 147378,
+      "published_sha256": "07bcb204033972f0345806b30fb3f217530117a855d56fa6a5339a0e9b7dd662",
+      "compressed_sha256": "7384a29affc57e7f7918079c8736d082cfa6c3567a79d87fa14d6abe8beab0ac",
+      "complete": true
+    }
+  },
+  "log_path_replacements": {
+    "/var/tmp/hepta-test-82bfb0d6061d": "<TEST_ROOT>",
+    "/home/qian-qi": "<REMOTE_HOME>"
+  },
+  "summary": {
+    "tests_run": 472,
+    "passed": 469,
+    "failed": 3,
+    "skipped": 7,
+    "binaries": 24,
+    "new_historical_credit_tests_passed": 7,
+    "failure_cause": "All three native_terminal_capture integration binaries could not locate required target/debug/codex. No test assertions failed after driver invocation because invocation did not occur."
+  },
+  "failure_names": [
+    "actual_driver_captures_censored_evidence_and_recovers_cancelled_reply",
+    "cold_history_preserves_outcome_ack_without_claiming_relation_admission",
+    "actual_driver_journals_before_observer_and_cold_recovery_never_resubmits_or_appends"
+  ],
+  "driver_stdout_records": [
+    {
+      "phase": "test-start",
+      "command": [
+        "/home/qian-qi/.cargo/bin/just",
+        "test",
+        "-p",
+        "codex-hepta-learning-ledger",
+        "-p",
+        "codex-hepta-agentd",
+        "--locked",
+        "--retries",
+        "0"
+      ],
+      "source_payload_sha256": "f21b2339fa0fad47351b3ece0242a2caf428b161d62e65f2a253f784cb06bc23"
+    },
+    {
+      "command": [
+        "/home/qian-qi/.cargo/bin/just",
+        "test",
+        "-p",
+        "codex-hepta-learning-ledger",
+        "-p",
+        "codex-hepta-agentd",
+        "--locked",
+        "--retries",
+        "0"
+      ],
+      "exit_code": 100,
+      "wall_seconds": 265.80838287000006,
+      "source_payload_sha256": "f21b2339fa0fad47351b3ece0242a2caf428b161d62e65f2a253f784cb06bc23"
+    }
+  ]
+}
