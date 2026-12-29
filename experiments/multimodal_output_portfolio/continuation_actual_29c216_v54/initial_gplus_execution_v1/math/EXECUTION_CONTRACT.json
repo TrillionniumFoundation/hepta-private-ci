@@ -1,0 +1,105 @@
+{
+  "schema": "ndu.initial-gplus.execution-contract.v1",
+  "status": "SOURCE_ONLY_NOT_RUN",
+  "namespace": "ndu-initial-gplus-joint-law-colab-29c21622-v1",
+  "preferred_account": "tomas",
+  "preferred_profile": "public-ml-600s-work1g-art32m-v1",
+  "inputs": {
+    "producer": {
+      "path": "RUN_SOURCE.py",
+      "bytes": 54661,
+      "sha256": "51ce77dc663c23409424839128d5feb1c8071dc2c6c7f685da02484fb5cc5419"
+    },
+    "reader": {
+      "path": "SAVED_READER.py",
+      "bytes": 62619,
+      "sha256": "4f24c33f394ea1cb42ac5903b6233cb72ba17db3d69a5e1c70f90066f1aa3ff0"
+    }
+  },
+  "external_private_data": false,
+  "registered_cloud_profile_not_modified": true,
+  "root_review": null,
+  "actual": null,
+  "independent_saved_reader_actual": null,
+  "carrier_actual": null,
+  "carrier_must_be_separately_frozen_and_reviewed": true,
+  "work_limits": {
+    "producer_cooperative_seconds": 240,
+    "reader_cooperative_seconds": 240,
+    "recommended_parent_work_deadline_seconds": 560,
+    "recommended_hard_close_seconds": 590,
+    "platform_wall_seconds": 600,
+    "scientific_CPU_soft_seconds": 270,
+    "scientific_CPU_hard_seconds": 280,
+    "reader_CPU_soft_seconds": 270,
+    "reader_CPU_hard_seconds": 280,
+    "child_address_space_bytes": 536870912,
+    "one_CPU": true,
+    "nice": 15,
+    "child_file_size_bytes": 4194304,
+    "child_nofile": 48
+  },
+  "all_child_deadlines_must_fit_one_parent_absolute_deadline": true,
+  "hard_close_semantics": "Only already fsynced originals and platform logs guaranteed; complete bundle/state may be absent",
+  "producer": {
+    "argv": [
+      "/usr/bin/python3",
+      "../source/RUN_SOURCE.py"
+    ],
+    "cwd_relative": "math",
+    "output_files": [
+      "INITIAL_GPLUS_ACTUAL.json.gz",
+      "IGP_PROCESS.json",
+      "IGP_PROGRESS.jsonl"
+    ],
+    "create_only": true
+  },
+  "reader": {
+    "argv": [
+      "/usr/bin/python3",
+      "../source/SAVED_READER.py",
+      "--source",
+      "../source/RUN_SOURCE.py",
+      "--result",
+      "../math/INITIAL_GPLUS_ACTUAL.json.gz",
+      "--process",
+      "../math/IGP_PROCESS.json",
+      "--progress",
+      "../math/IGP_PROGRESS.jsonl",
+      "--output",
+      "IGP_SAVED_READER_RESULT.json"
+    ],
+    "cwd_relative": "reader",
+    "output_files": [
+      "IGP_SAVED_READER_RESULT.json"
+    ],
+    "create_only": true,
+    "original_directories_read_only": true,
+    "model_solver_training_FD_calls": 0
+  },
+  "caps": {
+    "source_bytes": 262144,
+    "compressed_result_bytes": 4194304,
+    "expanded_result_bytes": 25165824,
+    "process_bytes": 65536,
+    "progress_bytes": 65536,
+    "reader_result_bytes": 65536,
+    "rational_bits": 8192,
+    "json_depth": 48,
+    "reader_decoded_nodes": 600000,
+    "reader_relations": 4000000
+  },
+  "logical_counts": {
+    "value_solves": 33,
+    "law_tables": 27,
+    "linear_solves": 12,
+    "initial_value_aggregations": 35,
+    "initial_gradient_assemblies": 2,
+    "sweeps_max": 19008,
+    "flow_evaluations_max": 276840,
+    "square_root_enclosures_max": 276969
+  },
+  "source_before_after_required": true,
+  "automatic_retry": false,
+  "refs_modified": false
+}

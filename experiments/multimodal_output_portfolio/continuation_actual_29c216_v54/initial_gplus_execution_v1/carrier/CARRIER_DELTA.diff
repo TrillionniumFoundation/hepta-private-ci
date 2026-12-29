@@ -1,0 +1,169 @@
+--- a99/author/carrier.template.py
++++ initial_gplus/author/carrier.template.py
+@@ -1,4 +1,4 @@
+-"""New public synthetic task: frozen c886 producer plus independent saved reader."""
++"""New public synthetic task: frozen initial-Gplus producer plus independent saved reader."""
+ from pathlib import Path
+ import base64
+ import hashlib
+@@ -17,13 +17,14 @@
+ PAYLOAD_B64 = '__PAYLOAD_BASE64__'
+ PAYLOAD_PIN = __PAYLOAD_PIN__
+ RUNTIME_FILES = __RUNTIME_FILES__
+-TASK = 'ndu-trainable-joint-law-colab-29c21622-v1r1'
++TASK = 'ndu-initial-gplus-joint-law-colab-29c21622-v1'
+ PROFILE = 'public-ml-600s-work1g-art32m-v1'
+-SOURCE_PIN = {'bytes': 44764, 'sha256': '3826413a963ab1b939c25327035309f3215fbe8acb1481076e04d50899b418df'}
+-READER_PIN = {'bytes': 50934, 'sha256': 'ab8bd0e2355f76a1e12e73121a61773ffdb7a17db998a685a05835cf8ba70f3e'}
+-SOURCE_MANIFEST = {'bytes': 4093, 'sha256': 'c8866425f2054efbffb28bf24b0323d0676179761971f218e00167802b558188'}
++SOURCE_PIN = {"bytes":54661,"sha256":"51ce77dc663c23409424839128d5feb1c8071dc2c6c7f685da02484fb5cc5419"}
++READER_PIN = {"bytes":62619,"sha256":"4f24c33f394ea1cb42ac5903b6233cb72ba17db3d69a5e1c70f90066f1aa3ff0"}
++SOURCE_MANIFEST = {"bytes":7048,"sha256":"d2be5f1ea5295176aa25259c114743b553ad97d94699f1fb93e1617d047dc54c"}
+ TOKEN = ('st_dev', 'st_ino', 'st_mode', 'st_nlink', 'st_size', 'st_mtime_ns', 'st_ctime_ns')
+ ACTIVE = None
++PLANNED_COUNTS = {"value_solves":33,"law_tables":27,"linear_solves":12,"initial_value_aggregations":35,"initial_gradient_assemblies":2}
+ 
+ 
+ def need(ok, message):
+@@ -178,7 +179,7 @@
+         ACTIVE = subprocess.Popen(argv, cwd=root, stdin=subprocess.DEVNULL,
+                                   stdout=subprocess.PIPE, stderr=subprocess.PIPE, start_new_session=True)
+         try:
+-            write(root / 'START.json', {'schema': 'ndu.joint-law.carrier-child-start.v1', 'pid': ACTIVE.pid,
++            write(root / 'START.json', {'schema': 'ndu.initial-gplus.carrier-child-start.v1', 'pid': ACTIVE.pid,
+                   'source': str(source), 'args': args, 'bootstrap_sha256': hashlib.sha256(BOOTSTRAP.encode()).hexdigest(),
+                   'wall_limit_seconds': wall, 'requested_cpu_soft_hard': [270, 280],
+                   'requested_file_bytes': 4 << 20, 'process_created': True,
+@@ -206,7 +207,7 @@
+             selector.close(); stdout.flush(); stderr.flush()
+             os.fsync(stdout.fileno()); os.fsync(stderr.fileno()); sync(root)
+     sb, sm = read(stdout_path, 1 << 20); _eb, em = read(stderr_path, 1 << 20)
+-    record = {'schema': 'ndu.joint-law.carrier-child.v1', 'source': str(source), 'args': args,
++    record = {'schema': 'ndu.initial-gplus.carrier-child.v1', 'source': str(source), 'args': args,
+               'pid': pid, 'exit_code': code, 'failure_reason': reason, 'stdout': sm, 'stderr': em,
+               'complete_eof': eof, 'elapsed_seconds': time.monotonic() - started,
+               'absolute_child_deadline_monotonic': deadline,
+@@ -219,7 +220,7 @@
+ def main():
+     global ACTIVE
+     os.umask(0o077); sys.dont_write_bytecode = True
+-    started = time.monotonic(); out = Path.cwd().resolve(); work = out / 'JL_RUN'
++    started = time.monotonic(); out = Path.cwd().resolve(); work = out / 'IGP_RUN'
+     work_deadline = started + 560; close_deadline = started + 590
+     owned = False; passed = False; error = None; preservation = []; children = []
+     before = after = outer_before = outer_after = resources = bundle = None
+@@ -241,27 +242,29 @@
+         write(work / 'CARRIER_RESOURCES.json', resources)
+         extract(source); before = snapshot(source); write(work / 'SOURCE_BEFORE.json', before)
+         need(RUNTIME_FILES == {'RUN_SOURCE.py': SOURCE_PIN, 'SAVED_READER.py': READER_PIN},
+-             'Exact frozen c886 two-entry runtime, no replacement helpers')
++             'Exact frozen initial-Gplus two-entry runtime, no replacement helpers')
+         mathdir = work / 'math'
+         record, stdout = child(mathdir, source / 'RUN_SOURCE.py', [], 285, work_deadline); children.append(record)
+         need(record['exit_code'] == 0 and record['failure_reason'] is None
+              and all(record['complete_eof'].values()) and record['stderr']['pin']['bytes'] == 0,
+              'Actual scientific producer complete success')
+         actual = parse(stdout)
+-        need(actual['schema'] == 'ndu.trainable-joint-law-process.v1' and actual['passed'] is True
++        need(actual['schema'] == 'ndu.initial-gplus-joint-law-process.v1' and actual['passed'] is True
+              and actual['error'] is None and actual['preservation_errors'] == [], 'Complete successful original scientific process')
+-        process_raw, process_original = read(mathdir / 'JL_PROCESS.json', 64 << 10)
++        need({key: actual['counters'][key] for key in PLANNED_COUNTS} == PLANNED_COUNTS,
++             'Exact declared continuation and new initial-risk workload')
++        process_raw, process_original = read(mathdir / 'IGP_PROCESS.json', 64 << 10)
+         need(process_raw == stdout and parse(process_raw) == actual, 'Exact original process-file/stdout identity')
+         gzip_pin = {key: actual['artifact'][key] for key in ('bytes', 'sha256')}
+-        need(actual['artifact']['path'] == 'JOINT_LAW_ACTUAL.json.gz' and gzip_pin['bytes'] <= 4 << 20,
++        need(actual['artifact']['path'] == 'INITIAL_GPLUS_ACTUAL.json.gz' and gzip_pin['bytes'] <= 4 << 20,
+              'Original successful gzip identity')
+-        gzip_path = mathdir / 'JOINT_LAW_ACTUAL.json.gz'
++        gzip_path = mathdir / 'INITIAL_GPLUS_ACTUAL.json.gz'
+         read(gzip_path, 4 << 20, gzip_pin)
+-        need(actual['progress']['path'] == 'JL_PROGRESS.jsonl', 'Original progress identity')
+-        read(mathdir / 'JL_PROGRESS.jsonl', 64 << 10, {key: actual['progress'][key] for key in ('bytes', 'sha256')})
++        need(actual['progress']['path'] == 'IGP_PROGRESS.jsonl', 'Original progress identity')
++        read(mathdir / 'IGP_PROGRESS.jsonl', 64 << 10, {key: actual['progress'][key] for key in ('bytes', 'sha256')})
+         reader_args = ['--source', str(source / 'RUN_SOURCE.py'), '--result', str(gzip_path),
+-                       '--process', str(mathdir / 'JL_PROCESS.json'), '--progress', str(mathdir / 'JL_PROGRESS.jsonl')]
+-        write(work / 'READER_INPUT.json', {'schema': 'ndu.joint-law.saved-input.v1',
++                       '--process', str(mathdir / 'IGP_PROCESS.json'), '--progress', str(mathdir / 'IGP_PROGRESS.jsonl')]
++        write(work / 'READER_INPUT.json', {'schema': 'ndu.initial-gplus.saved-input.v1',
+               'producer_source': SOURCE_PIN, 'reader_source': READER_PIN, 'source_manifest': SOURCE_MANIFEST,
+               'gzip': gzip_pin, 'logical_json': actual['logical_result'],
+               'process_original': process_original, 'argv': reader_args, 'scientific_result_preexisting': True})
+@@ -270,13 +273,17 @@
+         need(record['exit_code'] == 0 and record['failure_reason'] is None
+              and all(record['complete_eof'].values()) and record['stderr']['pin']['bytes'] == 0,
+              'Actual independent saved reader complete success')
+-        reader_raw, _reader_original = read(readerdir / 'JL_SAVED_READER_RESULT.json', 64 << 10)
++        reader_raw, _reader_original = read(readerdir / 'IGP_SAVED_READER_RESULT.json', 64 << 10)
+         need(reader_raw == stdout, 'Exact original reader-file/stdout identity')
+         result = parse(reader_raw)
+-        need(result['schema'] == 'ndu.trainable-joint-law.saved-reader.v1' and result['passed'] is True
++        need(result['schema'] == 'ndu.initial-gplus-joint-law.saved-reader.v1' and result['passed'] is True
+              and result['error'] is None and result['source_sha256'] == SOURCE_PIN['sha256']
+              and result['model_solver_training_FD_calls'] == 0 and result['producer_imported_or_executed'] is False,
+              'Complete independent mathematical saved admission')
++        need(result['complete_logical_counts'] == actual['counters']
++             and result['initial_q_law_direct_and_gradient_error_checked'] is True
++             and result['old_J_and_new_U_gates_checked_separately'] is True,
++             'Complete saved initial-risk relations, two objectives and original logical counts')
+         after = snapshot(source); need(before == after, 'Complete source before/after unchanged')
+         _entry, outer_after = read(Path(__file__).resolve(), 1 << 20, outer_before['pin'])
+         need(outer_before == outer_after, 'Carrier original full bytes/token unchanged')
+@@ -305,13 +312,13 @@
+             except Exception as exc:
+                 preservation.append('source-after:' + type(exc).__name__ + ':' + str(exc)[:1000])
+             try:
+-                write(work / 'RUN_STATUS.json', {'schema': 'ndu.joint-law.carrier-run.v1',
++                write(work / 'RUN_STATUS.json', {'schema': 'ndu.initial-gplus.carrier-run.v1',
+                       'passed': passed and not preservation, 'error': error, 'children': children,
+                       'resources': resources, 'elapsed_seconds': time.monotonic() - started,
+                       'absolute_work_deadline_monotonic': work_deadline,
+                       'absolute_close_deadline_monotonic': close_deadline,
+                       'preservation_errors': preservation, 'platform_actual': None, 'task_namespace': TASK,
+-                      'operator_identity': 'Fixed synthetic G+ joint-law NDU with outer initial expectation',
++                      'operator_identity': 'Fixed synthetic continuation NDU with initial Gplus U; old outer-expectation J retained separately',
+                       'ordinary_paid_J_adoption': False, 'real_encoder_execution': None})
+                 files = {}
+                 for path in sorted(work.rglob('*')):
+@@ -319,11 +326,11 @@
+                         files[path.relative_to(work).as_posix()] = pin(read(path, 32 << 20)[0])
+                 need(len(files) <= 40 and sum(item['bytes'] for item in files.values()) <= 30 << 20,
+                      'Finite complete failure/success prefix')
+-                write(work / 'BUNDLE_MANIFEST.json', {'schema': 'ndu.joint-law.complete-prefix-manifest.v1',
++                write(work / 'BUNDLE_MANIFEST.json', {'schema': 'ndu.initial-gplus.complete-prefix-manifest.v1',
+                       'files': files, 'passed': passed and not preservation,
+                       'producer_source': SOURCE_PIN, 'reader_source': READER_PIN,
+                       'exact_member_scope': 'all owned regular files before this manifest'})
+-                target = out / 'JL_BUNDLE.zip'
++                target = out / 'IGP_BUNDLE.zip'
+                 fd = os.open(target, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+                 with os.fdopen(fd, 'w+b') as sink:
+                     with zipfile.ZipFile(sink, 'w', compression=zipfile.ZIP_STORED, allowZip64=False) as archive:
+@@ -343,20 +350,21 @@
+                 bundle = pin(archive_raw)
+             except Exception as exc:
+                 preservation.append('prefix-preservation:' + type(exc).__name__ + ':' + str(exc)[:1000])
+-        state = {'schema': 'ndu.joint-law.public-carrier-state.v1',
++        state = {'schema': 'ndu.initial-gplus.public-carrier-state.v1',
+                  'passed': passed and not preservation and bundle is not None,
+                  'error': error, 'preservation_errors': preservation, 'bundle': bundle,
+                  'task_namespace': TASK, 'profile': PROFILE, 'account_identity': None, 'platform_actual': None,
+                  'source_manifest': SOURCE_MANIFEST, 'science_source': SOURCE_PIN, 'reader_source': READER_PIN,
+-                 'completed_children': len(children), 'elapsed_seconds': time.monotonic() - started,
++                 'completed_children': len(children), 'planned_logical_counts': PLANNED_COUNTS,
++                 'elapsed_seconds': time.monotonic() - started,
+                  'absolute_work_deadline_monotonic': work_deadline,
+                  'absolute_close_deadline_monotonic': close_deadline,
+                  'ordinary_paid_J_adoption': False, 'real_encoder_abstraction_admission': None}
+         try:
+-            write(out / 'JL_STATE.json', state)
++            write(out / 'IGP_STATE.json', state)
+         finally:
+             signal.setitimer(signal.ITIMER_REAL, 0)
+-    print(json.dumps({'passed': state['passed'], 'bundle': bundle, 'state': 'JL_STATE.json',
++    print(json.dumps({'passed': state['passed'], 'bundle': bundle, 'state': 'IGP_STATE.json',
+                       'completed_children': len(children)}, sort_keys=True, separators=(',', ':')), flush=True)
+     return 0 if state['passed'] else 1
+ 

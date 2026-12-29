@@ -1,0 +1,61 @@
+{
+  "schema": "ndu.initial-gplus.root-pre-execution.v1",
+  "passed": true,
+  "full_math_reader_review": "../root_initial_gplus_source_review_v1/ROOT_SOURCE_REVIEW.json",
+  "full_carrier_and_normal_review": "ROOT_SOURCE_REVIEW.json",
+  "carrier_manifest_sha256": "7a3f3b417904184a471a4eeffa3fd62b94b6b80a99c1eaed7751447bb9a9d1bc",
+  "math_manifest_sha256": "d2be5f1ea5295176aa25259c114743b553ad97d94699f1fb93e1617d047dc54c",
+  "fresh_account_assessment": {
+    "account": "tomas",
+    "account_identity_sha256": "b79925d6457bbc4938c59afd736e8dd44b42955006f4dfa8a974f974f2f45cc0",
+    "active_runtime_count": 0,
+    "allocation_blockers": [],
+    "authenticated": true,
+    "blockers": [],
+    "completed_at": "2026-12-29T21:39:57.343102+00:00",
+    "observed_at": "2026-12-29T21:39:45.336969+00:00",
+    "profile_binding_ready": true,
+    "provider": "colab",
+    "ready": true,
+    "resource": {
+      "accelerator": "cpu",
+      "eligibility_evidence": "public_runtime_specs_eligible_true",
+      "eligible": true
+    }
+  },
+  "actual_plan_intent_review": {
+    "passed": true,
+    "job_id": "1a2c3bf0736-49c7-1a4d7",
+    "plan_digest": "c17909e2da979739b71c32eb6fc0b83f8f74313344ee82e93e5bb066f8b6f847",
+    "provider_request_id": "hc-30d31b128e86b15757ec4e7e288c4928537ddc0c",
+    "intent": {
+      "accelerator": "cpu",
+      "artifacts": [
+        "IGP_BUNDLE.zip",
+        "IGP_STATE.json"
+      ],
+      "colab_resource_contract": {
+        "limits": {
+          "max_artifact_bytes": 33554432,
+          "max_output_bytes": 8388608,
+          "max_wall_seconds": 600,
+          "max_work_file_bytes": 1073741824
+        },
+        "name": "public-ml-600s-work1g-art32m-v1",
+        "schema": "hepta-colab-resource-v2",
+        "sha256": "ae67f2071ef73784efbfd9ffdff3e5a8c36cdbcda4095247412ae3c14525d1cc"
+      },
+      "colab_resource_profile": "public-ml-600s-work1g-art32m-v1",
+      "kaggle_internet": false,
+      "kaggle_private": true,
+      "requested_account": "tomas",
+      "requested_provider": "colab",
+      "source_sha256": "0ce07cc4e9c995d13060c7da127ed10556582d11371497345ed815e194725516",
+      "timeout": 600
+    }
+  },
+  "execution_authorized": "one declared frozen producer followed by one independent saved reader in the owned Colab runtime",
+  "automatic_science_retry": false,
+  "actual": null,
+  "root_runtime_release_verification": null
+}
