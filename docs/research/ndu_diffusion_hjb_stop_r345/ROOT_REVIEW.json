@@ -1,0 +1,44 @@
+{
+  "schema": "ndu.diffusion-hjb-stop.root-review.v1",
+  "source_blob": "163bfb93fa524fc4bd5c47bb323ec6ebf8503a30",
+  "source_pin": {
+    "bytes": 146967,
+    "sha256": "9521dbb45b55a5750b50063db415a48ca3df15515228ac4ae18d301e4966c2a9"
+  },
+  "proof_pin": {
+    "bytes": 32699,
+    "sha256": "1f2b2fd6221a91d60c27e950e12f95c92b8cd0720226332636cc35d2805ca492"
+  },
+  "member_verification": {
+    "checked": 16,
+    "bad": []
+  },
+  "full_proof_read": true,
+  "accepted_scope": "Uniform local consistency for stated controlled diffusion and exact implicit NDU driver; conditional HJB/STOP and encoder-state interface.",
+  "accepted_results": [
+    "Local risk limit retains Dphi^T sigma sigma^T Dphi and full cross-modal covariance.",
+    "Inverse-root expansion yields reaction rho V + lambda logcosh V with physical cost in its original position.",
+    "STOP obstacle is a separate available action, not zero service with two charged dates.",
+    "Changing encoder coordinates alone cannot increase physical value if the entire state, law, action, reward, cost and clock process is unchanged.",
+    "Moving accumulated cost into the state transforms the nonlinear reaction; it cannot be subtracted after recursion without changing the model."
+  ],
+  "open_conditions": [
+    "Fixed-policy BSDE existence and robust-dual representation are addressed by a separate successor proof.",
+    "Adaptive-control DPP, viscosity comparison and a coherent h-to-zero approximation family are not established by local consistency alone.",
+    "All numerical errors must be o(h); existing fixed atom, time-step and residual caps do not define that family.",
+    "Real encoder/decoder transition, quality evaluator, full event law, filtration, actual cost and clock require binding."
+  ],
+  "runtime_hjb_qualification": false,
+  "new_scientific_execution": false,
+  "primary_references": [
+    {
+      "url": "https://benjaminmoll.com/wp-content/uploads/2021/04/barles-souganidis.pdf",
+      "reviewed": "Theorem 2.1 monotonicity, stability, consistency and comparison conditions."
+    },
+    {
+      "url": "https://arxiv.org/abs/math/9207212",
+      "publication": "Crandall, Ishii and Lions, Bulletin of the AMS 27 (1992), 1–67."
+    }
+  ],
+  "original_text_preserved": true
+}
