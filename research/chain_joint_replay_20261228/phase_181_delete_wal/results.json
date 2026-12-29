@@ -1,0 +1,488 @@
+{
+ "comparable_units": "same host, case and announcement, successful exchanges only",
+ "followup_failures": [
+  {
+   "caller_deadline_at": 14572205526,
+   "caller_header_ns": 205064945,
+   "caller_process": "same",
+   "clock_cas_ns": 112036,
+   "commit_minus_caller_limit_ns": 104421242,
+   "commit_minus_server_limit_ns": 49215748,
+   "error": "Some((\"io\", Some(WouldBlock), Some(11)))",
+   "exchange_ns": 205406173,
+   "header_commit_overlap_ns": 198818745,
+   "host": "desktop",
+   "index": 10,
+   "kind": 1,
+   "last_stage": "reply_header",
+   "local": 1,
+   "mode": "wal",
+   "response_bytes": 0,
+   "retained_identities": 0,
+   "server_commit_begin_at": 14378720025,
+   "server_commit_end_at": 14676626768,
+   "server_commit_ns": 297906743,
+   "server_frame_bytes": 9,
+   "server_ordinal": 2,
+   "server_readback_ns": null,
+   "server_request_deadline_at": 14627411020,
+   "server_write": "TimedOut"
+  },
+  {
+   "actual_validations": 0,
+   "caller_deadline_at": null,
+   "caller_header_ns": null,
+   "caller_process": "child",
+   "clock_cas_ns": 66423,
+   "commit_minus_caller_limit_ns": null,
+   "commit_minus_server_limit_ns": 272379174,
+   "error": "Some((\"io\", Some(WouldBlock), Some(11)))",
+   "exchange_ns": 204921903,
+   "expected_bytes": 345,
+   "expected_validations": 1,
+   "header_commit_overlap_ns": null,
+   "host": "desktop",
+   "index": 11,
+   "kind": 1,
+   "last_stage": "reply_header",
+   "local": 1,
+   "mode": "wal",
+   "response_bytes": 0,
+   "server_commit_begin_at": 4383437522,
+   "server_commit_end_at": 4905055300,
+   "server_commit_ns": 521617778,
+   "server_frame_bytes": 9,
+   "server_ordinal": 2,
+   "server_readback_ns": null,
+   "server_request_deadline_at": 4632676126,
+   "server_write": "TimedOut"
+  }
+ ],
+ "hosts": {
+  "desktop": {
+   "complete_pair_count": 0,
+   "modes": {
+    "delete": {
+     "calls": 13,
+     "categories": {
+      "confirmed_clock": {
+       "cases": [
+        8
+       ],
+       "passed": 1
+      },
+      "deferred_reader": {
+       "cases": [
+        2,
+        5,
+        9
+       ],
+       "passed": 3
+      },
+      "isolated_files": {
+       "cases": [
+        0,
+        1
+       ],
+       "passed": 2
+      },
+      "network": {
+       "cases": [
+        10,
+        11,
+        12
+       ],
+       "passed": 0
+      },
+      "other_writer": {
+       "cases": [
+        4,
+        7
+       ],
+       "passed": 2
+      },
+      "owner": {
+       "cases": [
+        3,
+        6
+       ],
+       "passed": 2
+      }
+     },
+     "completed_stats": null,
+     "failed_announcements": 3,
+     "failures": [
+      10,
+      11,
+      12
+     ],
+     "passed": 10,
+     "peak_sample_bytes": 16384,
+     "reader_assertions": [],
+     "successful_announcements": 0
+    },
+    "wal": {
+     "calls": 13,
+     "categories": {
+      "confirmed_clock": {
+       "cases": [
+        8
+       ],
+       "passed": 1
+      },
+      "deferred_reader": {
+       "cases": [
+        2,
+        5,
+        9
+       ],
+       "passed": 0
+      },
+      "isolated_files": {
+       "cases": [
+        0,
+        1
+       ],
+       "passed": 2
+      },
+      "network": {
+       "cases": [
+        10,
+        11,
+        12
+       ],
+       "passed": 0
+      },
+      "other_writer": {
+       "cases": [
+        4,
+        7
+       ],
+       "passed": 2
+      },
+      "owner": {
+       "cases": [
+        3,
+        6
+       ],
+       "passed": 2
+      }
+     },
+     "completed_stats": {
+      "commit_ns": {
+       "maximum": 142524924,
+       "median": 116521775.5,
+       "minimum": 90518627,
+       "n": 2
+      },
+      "exchange_ns": {
+       "maximum": 149298277,
+       "median": 123421549.0,
+       "minimum": 97544821,
+       "n": 2
+      },
+      "header_ns": {
+       "maximum": 148926298,
+       "median": 123041165.5,
+       "minimum": 97156033,
+       "n": 2
+      },
+      "readback_ns": {
+       "maximum": 786623,
+       "median": 672825.0,
+       "minimum": 559027,
+       "n": 2
+      }
+     },
+     "failed_announcements": 1,
+     "failures": [
+      2,
+      5,
+      9,
+      10,
+      11,
+      12
+     ],
+     "passed": 7,
+     "peak_sample_bytes": 73976,
+     "reader_assertions": [
+      {
+       "budget_ns": 100000000,
+       "index": 5,
+       "invocation_ns": 1318328986,
+       "outer_duration_below_budget": false
+      },
+      {
+       "budget_ns": 50000000,
+       "index": 9,
+       "invocation_ns": 2638707814,
+       "outer_duration_below_budget": false
+      }
+     ],
+     "successful_announcements": 2
+    }
+   },
+   "passed": 17,
+   "physical_sha256": "763213d3f6a7ec56435abbf202b5be14cf3eb0035de808ccdbad31d358f5145e",
+   "terminal": 101,
+   "total": 26
+  },
+  "rog": {
+   "complete_pair_count": 5,
+   "modes": {
+    "delete": {
+     "calls": 13,
+     "categories": {
+      "confirmed_clock": {
+       "cases": [
+        8
+       ],
+       "passed": 1
+      },
+      "deferred_reader": {
+       "cases": [
+        2,
+        5,
+        9
+       ],
+       "passed": 3
+      },
+      "isolated_files": {
+       "cases": [
+        0,
+        1
+       ],
+       "passed": 2
+      },
+      "network": {
+       "cases": [
+        10,
+        11,
+        12
+       ],
+       "passed": 3
+      },
+      "other_writer": {
+       "cases": [
+        4,
+        7
+       ],
+       "passed": 2
+      },
+      "owner": {
+       "cases": [
+        3,
+        6
+       ],
+       "passed": 2
+      }
+     },
+     "completed_stats": {
+      "commit_ns": {
+       "maximum": 7072584,
+       "median": 4782186,
+       "minimum": 3056825,
+       "n": 5
+      },
+      "exchange_ns": {
+       "maximum": 12555722,
+       "median": 10475627,
+       "minimum": 8516489,
+       "n": 5
+      },
+      "header_ns": {
+       "maximum": 12445015,
+       "median": 10358267,
+       "minimum": 8384060,
+       "n": 5
+      },
+      "readback_ns": {
+       "maximum": 125785,
+       "median": 102852,
+       "minimum": 71894,
+       "n": 5
+      }
+     },
+     "failed_announcements": 0,
+     "failures": [],
+     "passed": 13,
+     "peak_sample_bytes": 16384,
+     "reader_assertions": [],
+     "successful_announcements": 5
+    },
+    "wal": {
+     "calls": 13,
+     "categories": {
+      "confirmed_clock": {
+       "cases": [
+        8
+       ],
+       "passed": 1
+      },
+      "deferred_reader": {
+       "cases": [
+        2,
+        5,
+        9
+       ],
+       "passed": 0
+      },
+      "isolated_files": {
+       "cases": [
+        0,
+        1
+       ],
+       "passed": 2
+      },
+      "network": {
+       "cases": [
+        10,
+        11,
+        12
+       ],
+       "passed": 3
+      },
+      "other_writer": {
+       "cases": [
+        4,
+        7
+       ],
+       "passed": 2
+      },
+      "owner": {
+       "cases": [
+        3,
+        6
+       ],
+       "passed": 2
+      }
+     },
+     "completed_stats": {
+      "commit_ns": {
+       "maximum": 1609775,
+       "median": 884316,
+       "minimum": 711382,
+       "n": 5
+      },
+      "exchange_ns": {
+       "maximum": 7326249,
+       "median": 6308494,
+       "minimum": 6103650,
+       "n": 5
+      },
+      "header_ns": {
+       "maximum": 7178503,
+       "median": 6214968,
+       "minimum": 5984336,
+       "n": 5
+      },
+      "readback_ns": {
+       "maximum": 157736,
+       "median": 65312,
+       "minimum": 61264,
+       "n": 5
+      }
+     },
+     "failed_announcements": 0,
+     "failures": [
+      2,
+      5,
+      9
+     ],
+     "passed": 10,
+     "peak_sample_bytes": 73976,
+     "reader_assertions": [
+      {
+       "budget_ns": 100000000,
+       "index": 2,
+       "invocation_ns": 31832140,
+       "outer_duration_below_budget": true
+      },
+      {
+       "budget_ns": 100000000,
+       "index": 5,
+       "invocation_ns": 64092924,
+       "outer_duration_below_budget": true
+      },
+      {
+       "budget_ns": 50000000,
+       "index": 9,
+       "invocation_ns": 15693458,
+       "outer_duration_below_budget": true
+      }
+     ],
+     "successful_announcements": 5
+    }
+   },
+   "passed": 23,
+   "physical_sha256": "1cd2d27cbbe869bc71962b4c5dab251c8966de74c743149f2afe4edbed8ac3d1",
+   "terminal": 101,
+   "total": 26,
+   "wal_minus_delete_shared_success": {
+    "commit_ns": {
+     "maximum": -1474111,
+     "median": -4070804,
+     "minimum": -6347606,
+     "n": 5,
+     "negative": 5
+    },
+    "exchange_ns": {
+     "maximum": -1190240,
+     "median": -4306474,
+     "minimum": -6390126,
+     "n": 5,
+     "negative": 5
+    },
+    "header_ns": {
+     "maximum": -1205557,
+     "median": -4373931,
+     "minimum": -6399283,
+     "n": 5,
+     "negative": 5
+    },
+    "readback_ns": {
+     "maximum": 85842,
+     "median": -37060,
+     "minimum": -64521,
+     "n": 5,
+     "negative": 4
+    }
+   }
+  }
+ },
+ "main_file_bound_bytes": 16777216,
+ "main_file_limit_includes_sidecars": false,
+ "parent_tree": "bfe65a15dbffd956c818c689b3d6ba99cdd0276f",
+ "production_activation": false,
+ "scratch_tree": "1ce7a71f52cb8c0de194a5fa8e92a5875d2df254",
+ "sidecar_peak_upper_bound": null,
+ "snapshots": [
+  {
+   "before_revision": 1,
+   "before_sequence": 1,
+   "changed_columns": [
+    "revision"
+   ],
+   "child_runs": 0,
+   "clock_delta": 0,
+   "exit": 101,
+   "failure_location": "directory.rs:712:5",
+   "harness_seconds": "2.49",
+   "host": "desktop",
+   "independent_reopen": null,
+   "index": 2,
+   "invocation_ns": 2625362935,
+   "invocation_shorter_than_budget": false,
+   "label": "wal-test-2",
+   "log_sha256": "1d36a31030ff2e97583be8a7f6a6ed55b7b5cb36338fdd65d3a1335ae524029c",
+   "mode": "wal",
+   "observed_revision": 2,
+   "observed_sequence": 1,
+   "order": 5,
+   "reader_test_budget_ns": 100000000,
+   "refusal_category": "absolute_deadline_or_database_busy",
+   "returned_ok_under_reader_assertion": false,
+   "selector": "cell::discovery::directory::deadline_tests::lookup_commit_contention_keeps_original_deadline"
+  }
+ ]
+}

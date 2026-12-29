@@ -1,0 +1,217 @@
+--- a/trillionnium/crates/trnm-data-availability/src/cell/discovery/directory.rs
++++ b/trillionnium/crates/trnm-data-availability/src/cell/discovery/directory.rs
+@@ -18,6 +18,16 @@
+ };
+ 
+ const APPLICATION: i64 = 0x4344_5031;
++// Scratch-only, no deployment path. Never migrate an existing directory.
++fn scratch_journal() -> (i64, i64, &'static str) {
++    #[cfg(test)]
++    if std::env::var_os("TC_LAB_JOURNAL").as_deref() == Some(std::ffi::OsStr::new("isolated-wal-2"))
++    {
++        return (0x4344_5832, 2, "wal");
++    }
++    (APPLICATION, 1, "delete")
++}
++
+ const MAX_IDENTITIES: u64 = 512;
+ const MAX_OWNER: u64 = 16;
+ const MAX_MANIFEST: u64 = 16;
+@@ -100,18 +110,23 @@
+         db.pragma_update(None, "trusted_schema", false)?;
+         let app: i64 = db.pragma_query_value(None, "application_id", |r| r.get(0))?;
+         let version: i64 = db.pragma_query_value(None, "user_version", |r| r.get(0))?;
++        let (format, revision, mode) = scratch_journal();
++        require(
++            (app, version) == (0, 0) || (app, version) == (format, revision),
++            "scratch journal namespace",
++        )?;
+         if app == 0 && version == 0 {
+             let count: i64 =
+                 db.query_row("SELECT count(*) FROM sqlite_schema", [], |r| r.get(0))?;
+             require(count == 0, "foreign discovery database")?;
+             db.pragma_update(None, "page_size", 4096)?;
+-            db.pragma_update(None, "journal_mode", "DELETE")?;
++            db.pragma_update(None, "journal_mode", mode)?;
+             db.pragma_update(None, "synchronous", "FULL")?;
+             let tx = db.transaction_with_behavior(TransactionBehavior::Immediate)?;
+             tx.execute_batch(META)?;
+             tx.execute_batch(RECORDS)?;
+-            tx.pragma_update(None, "application_id", APPLICATION)?;
+-            tx.pragma_update(None, "user_version", 1)?;
++            tx.pragma_update(None, "application_id", format)?;
++            tx.pragma_update(None, "user_version", revision)?;
+             require(
+                 tx.execute(
+                     "INSERT INTO discovery_meta_v1 VALUES(1,?1,?2,?3)",
+@@ -575,10 +590,13 @@
+     let page: u64 = db.pragma_query_value(None, "page_size", |r| r.get(0))?;
+     let maximum: u64 = db.pragma_query_value(None, "max_page_count", |r| r.get(0))?;
+     let pages: u64 = db.pragma_query_value(None, "page_count", |r| r.get(0))?;
++    let (format, revision, mode) = scratch_journal();
++    let sync: u64 = db.pragma_query_value(None, "synchronous", |r| r.get(0))?;
+     require(
+-        app == APPLICATION
+-            && version == 1
+-            && journal == "delete"
++        app == format
++            && version == revision
++            && journal == mode
++            && sync == 2
+             && page == 4096
+             && maximum == MAX_PAGES
+             && pages <= MAX_PAGES,
+@@ -861,3 +879,85 @@
+     check(&final_owner, 3, &[&second, &next]);
+     assert_eq!(final_owner.state.lock().unwrap().db.total_changes(), 0);
+ }
++
++#[cfg(all(test, unix))]
++#[test]
++fn scratch_journal_reopen_and_first_two_updates() {
++    let root = tempfile::tempdir().unwrap();
++    let path = root.path().join("lab");
++    let (d, first, second, now) = deadline_fixture::fixture(&path);
++    let context = first.statement.request.context;
++    let (format, rev, mode) = scratch_journal();
++    let foreign = root.path().join("other");
++    {
++        let other = Connection::open(&foreign).unwrap();
++        let alt = if rev == 2 {
++            (APPLICATION, 1)
++        } else {
++            (0x4344_5832, 2)
++        };
++        other.pragma_update(None, "application_id", alt.0).unwrap();
++        other.pragma_update(None, "user_version", alt.1).unwrap();
++    }
++    let before = fs::read(&foreign).unwrap();
++    assert!(CellProviderDirectoryV1::open(&foreign, context).is_err());
++    assert_eq!(fs::read(&foreign).unwrap(), before);
++    let measure = |phase: &str, expect: u64| {
++        let fresh = Connection::open_with_flags(&path, OpenFlags::SQLITE_OPEN_READ_ONLY).unwrap();
++        let actual: i64 = fresh
++            .pragma_query_value(None, "application_id", |x| x.get(0))
++            .unwrap();
++        assert_eq!(actual, format);
++        let recorded: i64 = fresh
++            .pragma_query_value(None, "user_version", |x| x.get(0))
++            .unwrap();
++        assert_eq!(recorded, rev);
++        let actual: String = fresh
++            .pragma_query_value(None, "journal_mode", |x| x.get(0))
++            .unwrap();
++        assert_eq!(actual, mode);
++        let (_, n) = metadata(&fresh, context).unwrap();
++        assert_eq!(n, expect);
++        if n > 0 {
++            let row = stored(
++                &fresh,
++                first.statement.request.manifest,
++                first.statement.owner,
++            )
++            .unwrap()
++            .unwrap();
++            assert_eq!(
++                row.wire,
++                if n == 1 {
++                    first.encode()
++                } else {
++                    second.encode()
++                }
++            );
++        }
++        let sizes = ["lab", "lab-wal", "lab-shm", "lab-journal"].map(|file| {
++            match fs::metadata(root.path().join(file)) {
++                Ok(m) => m.len(),
++                Err(e) if e.kind() == std::io::ErrorKind::NotFound => 0,
++                Err(e) => panic!("{e}"),
++            }
++        });
++        eprintln!("JOURNAL_SAMPLE {phase} {mode} {n} {sizes:?}");
++    };
++    measure("new", 0);
++    for (n, row) in [(1, &first), (2, &second)] {
++        row.verify_signature().unwrap();
++        d.accept_verified(
++            row,
++            row.statement.endpoint.ip(),
++            now,
++            Instant::now() + Duration::from_secs(10),
++        )
++        .unwrap();
++        measure("written", n);
++    }
++    drop(d);
++    let fresh = CellProviderDirectoryV1::open(&path, context).unwrap();
++    measure("reopened", 2);
++    assert_eq!(fresh.state.lock().unwrap().observed_revision, 2);
++}
+--- a/trillionnium/crates/trnm-data-availability/src/cell/discovery/tests.rs
++++ b/trillionnium/crates/trnm-data-availability/src/cell/discovery/tests.rs
+@@ -482,14 +482,22 @@
+ 
+ #[test]
+ fn first_manifest_read_preserves_cold_warm_status_and_exact_rejection_counts() {
++    let capture = std::env::var_os("TRNM_TRACE_DISCOVERY_BUDGET")
++        .filter(|value| value == "1")
++        .map(|_| super::timing_probe::Capture::new());
++    let _caller = capture
++        .as_ref()
++        .map(|trace| trace.token().install("caller", None));
+     let temp = tempfile::tempdir().unwrap();
+     let (origin, manifest, bytes, path) = fixture(temp.path());
+     let provider = Peer::start(&path);
+     let absent = TcpListener::bind("127.0.0.1:0").unwrap();
+     let unavailable = absent.local_addr().unwrap();
+-    let bootstrap = Rendezvous::start(
++    let bootstrap = Rendezvous::start_observed(
+         &temp.path().join("rendezvous"),
+         &[unavailable, provider.address],
++        || {},
++        capture.as_ref().map(super::timing_probe::Capture::token),
+     );
+     let addresses = policy(&[unavailable, provider.address, bootstrap.address]);
+     let pin = request(manifest.id());
+@@ -499,6 +507,10 @@
+     let mut owners = [1_u64, 2];
+     owners.sort_by_key(|owner| key(*owner).verifying_key().to_bytes());
+     for (owner, endpoint) in owners.into_iter().zip([unavailable, provider.address]) {
++        if capture.is_some() {
++            let index = if endpoint == unavailable { 1 } else { 2 };
++            super::timing_probe::mark("fixture_announce", None, index);
++        }
+         announce_cell_provider(
+             &record(pin, endpoint, owner, 1, now),
+             bootstrap.address,
+@@ -1430,8 +1442,19 @@
+     let root = temp.path().join("consumer");
+     fs::create_dir(&root).unwrap();
+     for sequence in 1..=2 {
++        let capture = std::env::var_os("TRNM_TRACE_DISCOVERY_BUDGET")
++            .filter(|value| value == "1")
++            .map(|_| super::timing_probe::Capture::new());
++        let _caller = capture
++            .as_ref()
++            .map(|trace| trace.token().install("caller", None));
+         let provider = Peer::start(&path);
+-        let bootstrap = Rendezvous::start(&temp.path().join("rendezvous"), &[provider.address]);
++        let bootstrap = Rendezvous::start_observed(
++            &temp.path().join("rendezvous"),
++            &[provider.address],
++            || {},
++            capture.as_ref().map(super::timing_probe::Capture::token),
++        );
+         let value = record(
+             request(manifest.id()),
+             provider.address,
+@@ -1440,6 +1463,9 @@
+             wall_now().unwrap().as_secs(),
+         );
+         let addresses = policy(&[provider.address, bootstrap.address]);
++        if capture.is_some() {
++            super::timing_probe::mark("fixture_announce", None, sequence);
++        }
+         let ack =
+             announce_cell_provider(&value, bootstrap.address, &addresses, limits(), deadline())
+                 .unwrap();
