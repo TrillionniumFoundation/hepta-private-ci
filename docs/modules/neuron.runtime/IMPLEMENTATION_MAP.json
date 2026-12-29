@@ -589,7 +589,7 @@
       "sourcePath": "codex-rs/hepta-neuron/src/temporal_trace.rs",
       "sourcePathExists": true,
       "mappingClass": "owner_native",
-      "state": "source_implemented_rust_not_hia_migrated_not_product_qualified",
+      "state": "source_implemented_partial_hia_opt_in_existing_typed_callers",
       "authority": "none",
       "delegatedCallees": [
         {
@@ -599,13 +599,27 @@
         {
           "path": "codex-rs/hepta-neuron/src/runtime_types.rs",
           "symbol": "fn validate_kernel_binding("
+        },
+        {
+          "path": "codex-rs/hepta-neuron/src/temporal_trace_native.rs",
+          "symbol": "pub(super) fn step("
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/neuron_temporal_trace.rs",
+          "symbol": "neuron_temporal_trace"
+        },
+        {
+          "path": "hia/neuron_temporal_trace.hepta",
+          "symbol": "f0"
         }
       ],
       "tests": [
         "codex-rs/hepta-neuron/src/temporal_trace_tests.rs",
-        "codex-rs/hepta-neuron/src/cell_temporal_journal_tests.rs"
+        "codex-rs/hepta-neuron/src/cell_temporal_journal_tests.rs",
+        "codex-rs/hepta-neuron/src/temporal_trace_native_tests.rs",
+        "hia/tests/test_neuron_temporal_trace_abi.py"
       ],
-      "sourceSemantics": "The temporal Cell kernel binds configuration and complete checkpoint lineage, retains original width/time-constant bounds, strictly increasing clocks, sequence continuity, Q24 ranges and canonical digest rechecks. Its i128 implicit-Euler update preserves full u64 time intervals and division toward zero, followed by original prediction-error and active-fraction calculations. The original temporal and durable replay tests remain registered, including sparse/temporal mismatch rejection and pending recovery. The transition, lineage encoding and reductions are implemented in Rust; reference comparisons in tests are not a production HIA routing claim."
+      "sourceSemantics": "The existing temporal CellKernelV1::step retains original configuration, binding, checkpoint lineage, strictly increasing clocks, sequence continuity, Q24 ranges and canonical digest checks. With hia-native, the implicit-Euler vector update and prediction-error/active-fraction reductions use the HIA Temporal kernel, including full u64 intervals, original i128 range and signed division toward zero. Typed admission checks the complete reply echo, shape, ranges, aggregates and an independent integer quotient bracket before any checkpoint publication; native failure returns NativeBoundary without a host numerical fallback. The default path retains the original Rust arithmetic. The complete original/current-default/current-native object differential in two Rust profiles and both raw exports is mandatory; this source mapping is not execution, whole-owner, persistence or product-host qualification."
     },
     {
       "operation": "role_bound_cell_kernel_and_evidence_v1",
@@ -642,7 +656,7 @@
     "Keep the standalone native Q24 affine reference CLI separate from the witnessed Cell owner: its operator-declared context, local cohort journal and repeatable pure evaluation do not provide authenticated runtime selection, independent witness, model/effect authority or production activation.",
     "Stack/rebase the compiled AgentdNeuronOwner onto the daemon-owned runtime.agentd run lifecycle and bind a concrete current inference.control feature port plus selected-artifact/witness lifecycle; a compiled owner boundary is not daemon activation.",
     "Qualify the complete Memory Cell typed inference port through the actual Agentd Memory retrieval/ranking consumer at the final combined source and merge candidate; raw ABI and both complete Neuron feature profiles do not establish this product-host result.",
-    "Migrate and qualify the new sealed generic, mixed, temporal and role-bound Cell paths on the integrated source. Preserve original sparse/HIA routing, byte-compatible journals, clock and checkpoint rules, role evidence and all incoming mixed/temporal/role tests; generic Rust dispatch and reference-only HIA comparisons are not a complete HIA owner."
+    "Qualify the final integrated sealed generic, mixed, temporal and role-bound Cell paths. The temporal vector arithmetic and reductions now have an opt-in HIA production route; generic dispatch, canonical checkpoint/lineage digests, journals, persistence and role evidence remain with their original Rust owners. Preserve every incoming mixed/temporal/role test and original sparse routing. The Temporal complete-object/raw gates do not establish a complete HIA owner or daemon activation."
   ],
   "externalEvidenceGates": [
     "target-host product execution with authenticated selected model/runtime/device evidence",
