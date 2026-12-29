@@ -15,3 +15,21 @@
 R=research/hcsn_perfplan_actual_20261229
 python3 -IBS tools/hcsn/perfplan_20261229/score_strict.py "$R/FIRST.json" | cmp - "$R/FIRST_SCORE.json"
 ```
+
+## 十批结束后的独立重测
+
+使用相同二进制、六个链接库、迁移过程及评分程序，在十批结束后、重新开启本项目的其他构建和评分前，单独再运行一次。没有控制机器上其他用户或系统负荷。另生成 1024 个副本。首轮结果保留在原文件，重测为 [SECOND.json](SECOND.json) 和 [SECOND_SCORE.json](SECOND_SCORE.json)。每轮独立建库，模板同为 614400 字节，摘要分别以 13457dcb、95f34717 开头。没有核对两个模板的逐字节差异来源。四臂比较均在各轮之内配对。
+
+| 相减的两臂 | 每 64 次查询加校验 CPU 均差，毫秒 | 四组两指标都下降 |
+|---|---:|---|
+| 原查询借用减原查询持有 | −2.611 | 是 |
+| 单参数持有减原查询持有 | −16.408 | 是 |
+| 单参数借用减单参数持有 | −1.142 | 否 |
+| 单参数借用减原查询持有 | −17.550 | 是 |
+
+预定组合规则在复测中**未通过**。单参数查询之上继续借用时，第一组查询加校验多用 0.881 毫秒，组件共多用 2.843 毫秒。两轮共同支持的改动是单参数查询。继续保留全部独立校验，暂不合入借用改动。旧测量树和本轮调度器的构建均没有改动。
+
+```sh
+R=research/hcsn_perfplan_actual_20261229
+python3 -IBS tools/hcsn/perfplan_20261229/score_strict.py "$R/SECOND.json" | cmp - "$R/SECOND_SCORE.json"
+```
