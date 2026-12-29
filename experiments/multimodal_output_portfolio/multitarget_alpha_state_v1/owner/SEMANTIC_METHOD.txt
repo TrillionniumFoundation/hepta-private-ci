@@ -1,0 +1,58 @@
+def semantic(name, raw):
+    value = json.loads(raw)
+    if name == "result/RESULT.json":
+        STATE["scientific_result"] = {k: value.get(k) for k in
+            ("complete", "passed", "first_error", "cleanup_errors", "wall_seconds", "dependencies", "counts")}
+        expected_counts = {"candidate_solves": 17, "direct_full": 2, "oracle_values": 53,
+                           "vertex_support_calls": 19, "augmentation_attempts": 28,
+                           "augmentation_successes": 22, "expected_rejections": 6}
+        cases = value.get("cases", [])
+        if (value.get("schema") != "ndu.alpha-state-qualification.v1"
+                or value.get("complete") is not True or value.get("passed") is not True
+                or value.get("first_error") is not None or value.get("cleanup_errors")
+                or value.get("all_checks_pass") is not True
+                or [row.get("name") for row in cases] != CFG["case_names"]
+                or any(row.get("complete") is not True or not row.get("checks")
+                       or any(check.get("pass") is not True for check in row["checks"]) for row in cases)
+                or value.get("counts") != expected_counts
+                or value.get("dependencies") != {"numpy": "2.3.5", "scipy": "1.16.3"}
+                or value.get("learned_encoder_forward_backward") != 0
+                or value.get("neural_forward_backward") != 0 or value.get("physical_generation") != 0
+                or value.get("old_menu_replays") != 0 or value.get("native_account_claim") is not False
+                or value.get("formal_interval_certificate") is not False
+                or value.get("all_results_observed_f64") is not True
+                or value.get("allowlist") != CFG["scientific_output_allowlist"]):
+            raise RuntimeError("fixed alpha-state scientific protocol did not pass")
+        STATE["scientific_pass"] = True
+    elif name.startswith("result/SOLVE_"):
+        actual = value["actual"]
+        count = actual["counts"]
+        STATE["counts"][name] = {"counts": count, "outer_updates": actual["outer_updates"],
+                                 "line_bisections": actual["line_bisections"], "status": actual["status"]}
+        if (actual["complete"] is not True or actual["status"] != "ObservedGapAccepted"
+                or actual["first_error"] is not None or actual["final_gate"]["accepted"] is not True
+                or count["evaluation_attempts"] > 10753 or actual["outer_updates"] > 256
+                or actual["line_bisections"] > 10240 or count["water_row_attempts"] > 4*10753
+                or count["water_demand_calls"] > 4*50*10753 or count["threshold_calls"] > 4*4*50*10753):
+            raise RuntimeError("candidate original acceptance/count gate failed")
+    elif name.startswith("result/CASE_"):
+        index = int(Path(name).stem.split("_")[1])
+        if (value.get("name") != CFG["case_names"][index] or value.get("complete") is not True
+                or not value.get("checks") or any(row.get("pass") is not True for row in value["checks"])):
+            raise RuntimeError("fixed alpha case did not complete or compare successfully")
+    elif name == "result/ORACLE_LOG.json":
+        rows = value["queries"]
+        counts = [row["counts"] for row in rows]
+        attempts = sum(row["implicit_brent_attempts"] for row in counts)
+        residuals = sum(row["implicit_residual_calls"] for row in counts)
+        STATE["counts"][name] = {"queries": len(rows), "root_attempts": attempts, "residual_calls": residuals}
+        if (len(rows) != 53 or attempts > 265 or residuals > 26500
+                or attempts != value["implicit_root_attempts"] or residuals != value["implicit_residual_calls"]
+                or any(row.get("complete") is not True or row.get("current") is not None for row in rows)
+                or any(row["value_attempts"] != 1 or row["value_completions"] != 1 for row in counts)):
+            raise RuntimeError("independent alpha qualification value/root inventory failed")
+    elif name == "logs/LAUNCHER_RESULT.json":
+        STATE["launcher"] = value
+        if (not value["complete"] or value["first_error"] is not None or value["cleanup_errors"]
+                or value["scientific_runpy_calls"] != 1 or value["numpy"] != "2.3.5" or value["scipy"] != "1.16.3"):
+            raise RuntimeError("launcher identity or single-entry gate failed")

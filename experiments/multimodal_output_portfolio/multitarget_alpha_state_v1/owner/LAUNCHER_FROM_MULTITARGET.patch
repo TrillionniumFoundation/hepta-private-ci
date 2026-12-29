@@ -1,0 +1,26 @@
+--- a/LAUNCHER.py
++++ b/LAUNCHER.py
+@@ -8,7 +8,7 @@
+ 
+ source, output, freeze, freeze_sha, profile_file = sys.argv[1:]
+ started = time.monotonic()
+-record = {"schema": "ndu.multitarget-initial-launcher.v1", "complete": False,
++record = {"schema": "ndu.alpha-state-launcher.v1", "complete": False,
+           "first_error": None, "cleanup_errors": [], "scientific_runpy_calls": 0,
+           "python": sys.version, "executable": sys.executable,
+           "isolated": sys.flags.isolated, "dont_write_bytecode": sys.dont_write_bytecode}
+@@ -22,12 +22,12 @@
+     if (record["numpy"], record["scipy"]) != ("2.3.5", "1.16.3"):
+         raise RuntimeError("required NumPy/SciPy profile mismatch; no fallback")
+     sys.path.insert(0, source)
+-    sys.argv = ["multitarget_control.qualify", "--output", output,
++    sys.argv = ["alpha_qualify", "--output", output,
+                 "--source-freeze", freeze, "--freeze-sha256", freeze_sha]
+     record["scientific_runpy_calls"] = 1
+     record["runpy_started_monotonic"] = time.monotonic()
+     try:
+-        runpy.run_module("multitarget_control.qualify", run_name="__main__", alter_sys=True)
++        runpy.run_module("alpha_qualify", run_name="__main__", alter_sys=True)
+         status = 0
+     except SystemExit as exit_result:
+         if exit_result.code is None:
