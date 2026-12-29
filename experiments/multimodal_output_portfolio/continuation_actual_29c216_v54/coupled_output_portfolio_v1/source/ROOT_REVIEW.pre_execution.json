@@ -1,0 +1,44 @@
+{
+  "schema": "ndu.coupled-output.root-pre-execution-review.v1",
+  "passed": true,
+  "source_review": "ROOT_SOURCE_REVIEW.json",
+  "source_checks": 249,
+  "stage_admission": "ROOT_STAGE_ADMISSION.json",
+  "account_admission": "ROOT_ACCOUNT_ADMISSION.json",
+  "plan_digest": "e59455ce1fc13445a634f1bb56333dd5a7c6935d9872159dbbb5db9dc0692f08",
+  "account": "tomas",
+  "account_identity_sha256": "b79925d6457bbc4938c59afd736e8dd44b42955006f4dfa8a974f974f2f45cc0",
+  "request_id": "ndu-coupled-output-portfolio-29c21622-v1",
+  "provider_request_id": "hc-960061d2da68f1c0283946e0a402bd33502c8b2f",
+  "provision_key": "hc-960061d2da68f1c0283946e0a402bd33502c8b2f",
+  "intent": {
+    "accelerator": "cpu",
+    "artifacts": [
+      "CP_BUNDLE.zip",
+      "CP_STATE.json"
+    ],
+    "colab_resource_contract": {
+      "limits": {
+        "max_artifact_bytes": 33554432,
+        "max_output_bytes": 8388608,
+        "max_wall_seconds": 600,
+        "max_work_file_bytes": 1073741824
+      },
+      "name": "public-ml-600s-work1g-art32m-v1",
+      "schema": "hepta-colab-resource-v2",
+      "sha256": "ae67f2071ef73784efbfd9ffdff3e5a8c36cdbcda4095247412ae3c14525d1cc"
+    },
+    "colab_resource_profile": "public-ml-600s-work1g-art32m-v1",
+    "kaggle_internet": false,
+    "kaggle_private": true,
+    "requested_account": "tomas",
+    "requested_provider": "colab",
+    "source_sha256": "d8f2f1a2c34dceff0d43e5c4e9491a601bfd011a99462950e0ac4934737a2675",
+    "timeout": 600
+  },
+  "one_scientific_execution_authorized": true,
+  "automatic_scientific_retry": false,
+  "finite_caps_are_not_time_guarantees": true,
+  "root_full_semantic_review": true,
+  "actual": null
+}
