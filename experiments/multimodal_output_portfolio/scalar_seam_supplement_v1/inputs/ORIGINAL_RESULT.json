@@ -1,0 +1,2074 @@
+{
+  "active_core": null,
+  "all_passed": false,
+  "checks": [
+    {
+      "name": "nominal:status",
+      "observed": "observed_interior_bracket",
+      "passed": true
+    },
+    {
+      "name": "nominal:finite_gradient",
+      "observed": [
+        -0.07057549008472001,
+        -0.6986273893861158,
+        0.1366893735179656,
+        0.1848698577800778,
+        -0.030550962360383214,
+        -0.05735811342206171,
+        -0.49944410729305716
+      ],
+      "passed": true
+    },
+    {
+      "name": "nominal:price_sensitivity_nonpositive",
+      "observed": -0.49944410729305716,
+      "passed": true
+    },
+    {
+      "name": "different_driver:status",
+      "observed": "observed_interior_bracket",
+      "passed": true
+    },
+    {
+      "name": "different_driver:finite_gradient",
+      "observed": [
+        -0.061291367034590614,
+        -0.5784938873389935,
+        0.38698166613360413,
+        0.14191755644168058,
+        -0.03719659833770637,
+        -0.04356847351683314,
+        -0.5184083668839053
+      ],
+      "passed": true
+    },
+    {
+      "name": "different_driver:price_sensitivity_nonpositive",
+      "observed": -0.5184083668839053,
+      "passed": true
+    },
+    {
+      "name": "left_boundary:status",
+      "observed": "observed_left_boundary",
+      "passed": true
+    },
+    {
+      "name": "left_boundary:finite_gradient",
+      "observed": [
+        -0.04922379645311071,
+        -0.2735370040268108,
+        0.31959437397420415,
+        0.41841921968352175,
+        -0.11340519626787972,
+        -0.012872150232106179,
+        -0.11938426070777784
+      ],
+      "passed": true
+    },
+    {
+      "name": "left_boundary:price_sensitivity_nonpositive",
+      "observed": -0.11938426070777784,
+      "passed": true
+    },
+    {
+      "name": "left_boundary:left_optimum",
+      "observed": 0.0,
+      "passed": true
+    },
+    {
+      "name": "zero_cost:status",
+      "observed": "observed_interior_bracket",
+      "passed": true
+    },
+    {
+      "name": "zero_cost:finite_gradient",
+      "observed": [
+        0.010069700446746285,
+        -0.636654426542416,
+        0.1820560077626761,
+        0.15279547622838566,
+        -0.02989479262182863,
+        -0.05542542885285405,
+        -0.4004689495451454
+      ],
+      "passed": true
+    },
+    {
+      "name": "zero_cost:price_sensitivity_nonpositive",
+      "observed": -0.4004689495451454,
+      "passed": true
+    },
+    {
+      "name": "zero_cost:interior_early",
+      "observed": 0.09192931666132154,
+      "passed": true
+    },
+    {
+      "name": "optimal_carry_seam:status",
+      "observed": "observed_interior_bracket",
+      "passed": true
+    },
+    {
+      "name": "optimal_carry_seam:finite_gradient",
+      "observed": [
+        -0.07052575834258472,
+        -0.6840190018668589,
+        0.1296407294923977,
+        0.16205091186549708,
+        -0.023153060569756037,
+        -0.05697674181028064,
+        -0.5186421641127384
+      ],
+      "passed": true
+    },
+    {
+      "name": "optimal_carry_seam:price_sensitivity_nonpositive",
+      "observed": -0.5186421641127384,
+      "passed": true
+    },
+    {
+      "name": "optimal_carry_seam:u",
+      "observed": 0.03125000000011369,
+      "passed": true
+    },
+    {
+      "name": "optimal_carry_seam:v",
+      "observed": 0.8749999999995453,
+      "passed": true
+    },
+    {
+      "name": "nominal:budget:reoptimized_value_fd",
+      "observed": {
+        "activities": [
+          "carry_binding",
+          "carry_binding"
+        ],
+        "analytic": -0.07057549008472001,
+        "difference": 1.2682910277561632e-13,
+        "finite_difference": -0.07057549008459318,
+        "scheme": "central",
+        "step": 1.52587890625e-05,
+        "values": [
+          -0.3731354287178256,
+          -0.373137582510858
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "nominal:deadline_probability:reoptimized_value_fd",
+      "observed": {
+        "activities": [
+          "carry_binding",
+          "carry_binding"
+        ],
+        "analytic": -0.6986273893861158,
+        "difference": 2.56983323509985e-12,
+        "finite_difference": -0.698627389383546,
+        "scheme": "central",
+        "step": 1.52587890625e-05,
+        "values": [
+          -0.3731258453619245,
+          -0.3731471657778603
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "nominal:dt:reoptimized_value_fd",
+      "observed": {
+        "activities": [
+          "carry_binding",
+          "carry_binding"
+        ],
+        "analytic": 0.1366893735179656,
+        "difference": -3.8199998719790074e-13,
+        "finite_difference": 0.1366893735175836,
+        "scheme": "central",
+        "step": 1.52587890625e-05,
+        "values": [
+          -0.37313859133898475,
+          -0.37313441991034957
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "nominal:discount:reoptimized_value_fd",
+      "observed": {
+        "activities": [
+          "carry_binding",
+          "carry_binding"
+        ],
+        "analytic": 0.1848698577800778,
+        "difference": 1.2286394124316757e-11,
+        "finite_difference": 0.1848698577923642,
+        "scheme": "central",
+        "step": 1.52587890625e-05,
+        "values": [
+          -0.3731393265256654,
+          -0.37313368474533726
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "nominal:utility_curvature:reoptimized_value_fd",
+      "observed": {
+        "activities": [
+          "carry_binding",
+          "carry_binding"
+        ],
+        "analytic": -0.030550962360383214,
+        "difference": -9.201771289379934e-13,
+        "finite_difference": -0.03055096236130339,
+        "scheme": "central",
+        "step": 1.52587890625e-05,
+        "values": [
+          -0.37313603944482965,
+          -0.3731369717862103
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "nominal:risk_weight:reoptimized_value_fd",
+      "observed": {
+        "activities": [
+          "carry_binding",
+          "carry_binding"
+        ],
+        "analytic": -0.05735811342206171,
+        "difference": -1.0445533327185785e-12,
+        "finite_difference": -0.05735811342310626,
+        "scheme": "central",
+        "step": 1.52587890625e-05,
+        "values": [
+          -0.37313563039838205,
+          -0.37313738082908954
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "nominal:service_cost:reoptimized_value_fd",
+      "observed": {
+        "activities": [
+          "carry_binding",
+          "carry_binding"
+        ],
+        "analytic": -0.49944410729305716,
+        "difference": -9.818257318272572e-13,
+        "finite_difference": -0.499444107294039,
+        "scheme": "central",
+        "step": 1.52587890625e-05,
+        "values": [
+          -0.373128884681764,
+          -0.3731441265063274
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "different_driver:budget:reoptimized_value_fd",
+      "observed": {
+        "activities": [
+          "target_interior",
+          "target_interior"
+        ],
+        "analytic": -0.061291367034590614,
+        "difference": -6.531088170280697e-12,
+        "finite_difference": -0.0612913670411217,
+        "scheme": "central",
+        "step": 1.52587890625e-05,
+        "values": [
+          -0.5921879905298686,
+          -0.5921898609939507
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "different_driver:deadline_probability:reoptimized_value_fd",
+      "observed": {
+        "activities": [
+          "target_interior",
+          "target_interior"
+        ],
+        "analytic": -0.5784938873389935,
+        "difference": -1.9497070624652224e-11,
+        "finite_difference": -0.5784938873584906,
+        "scheme": "central",
+        "step": 1.52587890625e-05,
+        "values": [
+          -0.5921800986081553,
+          -0.5921977528405576
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "different_driver:dt:reoptimized_value_fd",
+      "observed": {
+        "activities": [
+          "target_interior",
+          "target_interior"
+        ],
+        "analytic": 0.38698166613360413,
+        "difference": 2.7259694501680087e-11,
+        "finite_difference": 0.3869816661608638,
+        "scheme": "central",
+        "step": 1.52587890625e-05,
+        "values": [
+          -0.5921948306947503,
+          -0.5921830209515203
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "different_driver:discount:reoptimized_value_fd",
+      "observed": {
+        "activities": [
+          "target_interior",
+          "target_interior"
+        ],
+        "analytic": 0.14191755644168058,
+        "difference": -1.077360423096252e-12,
+        "finite_difference": 0.14191755644060322,
+        "scheme": "central",
+        "step": 1.52587890625e-05,
+        "values": [
+          -0.5921910912650263,
+          -0.5921867602849104
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "different_driver:utility_curvature:reoptimized_value_fd",
+      "observed": {
+        "activities": [
+          "target_interior",
+          "target_interior"
+        ],
+        "analytic": -0.03719659833770637,
+        "difference": 1.83861953440001e-12,
+        "finite_difference": -0.03719659833586775,
+        "scheme": "central",
+        "step": 1.52587890625e-05,
+        "values": [
+          -0.5921883581930752,
+          -0.592189493343171
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "different_driver:risk_weight:reoptimized_value_fd",
+      "observed": {
+        "activities": [
+          "target_interior",
+          "target_interior"
+        ],
+        "analytic": -0.04356847351683314,
+        "difference": 3.8278408220904225e-12,
+        "finite_difference": -0.0435684735130053,
+        "scheme": "central",
+        "step": 1.52587890625e-05,
+        "values": [
+          -0.5921882609642927,
+          -0.5921895905685869
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "different_driver:service_cost:reoptimized_value_fd",
+      "observed": {
+        "activities": [
+          "target_interior",
+          "target_interior"
+        ],
+        "analytic": -0.5184083668839053,
+        "difference": -7.528744294660328e-11,
+        "finite_difference": -0.5184083669591928,
+        "scheme": "central",
+        "step": 1.52587890625e-05,
+        "values": [
+          -0.5921810151653536,
+          -0.5921968357331929
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "left_boundary:budget:reoptimized_value_fd",
+      "observed": {
+        "activities": [
+          "target_interior",
+          "target_interior"
+        ],
+        "analytic": -0.04922379645311071,
+        "difference": 3.159812689279562e-12,
+        "finite_difference": -0.049223796449950896,
+        "scheme": "central",
+        "step": 1.52587890625e-05,
+        "values": [
+          -0.5521596645474972,
+          -0.552161166738551
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "left_boundary:deadline_probability:reoptimized_value_fd",
+      "observed": {
+        "activities": [
+          "target_interior",
+          "target_interior"
+        ],
+        "analytic": -0.2735370040268108,
+        "difference": -1.3742340598810188e-12,
+        "finite_difference": -0.27353700402818504,
+        "scheme": "central",
+        "step": 1.52587890625e-05,
+        "values": [
+          -0.5521562418055964,
+          -0.5521645894924869
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "left_boundary:dt:reoptimized_value_fd",
+      "observed": {
+        "activities": [
+          "target_interior",
+          "target_interior"
+        ],
+        "analytic": 0.31959437397420415,
+        "difference": 1.4161838368664803e-11,
+        "finite_difference": 0.319594373988366,
+        "scheme": "central",
+        "step": 1.52587890625e-05,
+        "values": [
+          -0.5521652923112859,
+          -0.5521555390650094
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "left_boundary:discount:reoptimized_value_fd",
+      "observed": {
+        "activities": [
+          "target_interior",
+          "target_interior"
+        ],
+        "analytic": 0.41841921968352175,
+        "difference": 4.8209825020961716e-11,
+        "finite_difference": 0.4184192197317316,
+        "scheme": "central",
+        "step": 1.52587890625e-05,
+        "values": [
+          -0.5521668002889478,
+          -0.5521540311477207
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "left_boundary:utility_curvature:reoptimized_value_fd",
+      "observed": {
+        "activities": [
+          "target_interior",
+          "target_interior"
+        ],
+        "analytic": -0.11340519626787972,
+        "difference": 2.504010887527386e-12,
+        "finite_difference": -0.11340519626537571,
+        "scheme": "central",
+        "step": 1.52587890625e-05,
+        "values": [
+          -0.5521586852335159,
+          -0.5521621460854527
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "left_boundary:risk_weight:reoptimized_value_fd",
+      "observed": {
+        "activities": [
+          "target_interior",
+          "target_interior"
+        ],
+        "analytic": -0.012872150232106179,
+        "difference": -1.2002777244335405e-12,
+        "finite_difference": -0.012872150233306456,
+        "scheme": "central",
+        "step": 1.52587890625e-05,
+        "values": [
+          -0.5521602192364684,
+          -0.5521606120633188
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "left_boundary:service_cost:reoptimized_value_fd",
+      "observed": {
+        "activities": [
+          "target_interior",
+          "target_interior"
+        ],
+        "analytic": -0.11938426070777784,
+        "difference": -5.7815002785233105e-12,
+        "finite_difference": -0.11938426071355934,
+        "scheme": "central",
+        "step": 1.52587890625e-05,
+        "values": [
+          -0.5521585939629859,
+          -0.5521622372814892
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "zero_cost:budget:reoptimized_value_fd",
+      "observed": {
+        "activities": [
+          "carry_binding",
+          "carry_binding"
+        ],
+        "analytic": 0.010069700446746285,
+        "difference": 2.3476585259141203e-12,
+        "finite_difference": 0.010069700449093943,
+        "scheme": "central",
+        "step": 1.52587890625e-05,
+        "values": [
+          -0.4241507848789437,
+          -0.42415047757607355
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "zero_cost:deadline_probability:reoptimized_value_fd",
+      "observed": {
+        "activities": [
+          "carry_binding",
+          "carry_binding"
+        ],
+        "analytic": -0.636654426542416,
+        "difference": 2.951094923986375e-11,
+        "finite_difference": -0.636654426512905,
+        "scheme": "central",
+        "step": 1.52587890625e-05,
+        "values": [
+          -0.4241409165843256,
+          -0.42416034573552536
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "zero_cost:dt:reoptimized_value_fd",
+      "observed": {
+        "activities": [
+          "carry_binding",
+          "carry_binding"
+        ],
+        "analytic": 0.1820560077626761,
+        "difference": 4.1827652452752773e-13,
+        "finite_difference": 0.18205600776309439,
+        "scheme": "central",
+        "step": 1.52587890625e-05,
+        "values": [
+          -0.4241534091978423,
+          -0.42414785328940224
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "zero_cost:discount:reoptimized_value_fd",
+      "observed": {
+        "activities": [
+          "carry_binding",
+          "carry_binding"
+        ],
+        "analytic": 0.15279547622838566,
+        "difference": 6.656203366262048e-12,
+        "finite_difference": 0.15279547623504186,
+        "scheme": "central",
+        "step": 1.52587890625e-05,
+        "values": [
+          -0.4241529627137023,
+          -0.42414829976581914
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "zero_cost:utility_curvature:reoptimized_value_fd",
+      "observed": {
+        "activities": [
+          "carry_binding",
+          "carry_binding"
+        ],
+        "analytic": -0.02989479262182863,
+        "difference": -2.134809690135242e-12,
+        "finite_difference": -0.02989479262396344,
+        "scheme": "central",
+        "step": 1.52587890625e-05,
+        "values": [
+          -0.4241501750699586,
+          -0.42415108738662805
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "zero_cost:risk_weight:reoptimized_value_fd",
+      "observed": {
+        "activities": [
+          "carry_binding",
+          "carry_binding"
+        ],
+        "analytic": -0.05542542885285405,
+        "difference": -1.6512485823128031e-12,
+        "finite_difference": -0.0554254288545053,
+        "scheme": "central",
+        "step": 1.52587890625e-05,
+        "values": [
+          -0.4241497855008098,
+          -0.42415147695066496
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "zero_cost:service_cost:reoptimized_value_fd",
+      "observed": {
+        "activities": [
+          "carry_binding",
+          "carry_binding"
+        ],
+        "analytic": -0.4004689495451454,
+        "difference": 5.5730420278621295e-12,
+        "finite_difference": -0.40046894953957235,
+        "scheme": "forward_order2",
+        "step": 1.52587890625e-05,
+        "values": [
+          -0.4241567418702036,
+          -0.42416285245631263
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "optimal_carry_seam:budget:reoptimized_value_fd",
+      "observed": {
+        "activities": [
+          "carry_binding",
+          "target_interior"
+        ],
+        "analytic": -0.07052575834258472,
+        "difference": 1.1470309994876526e-07,
+        "finite_difference": -0.07052564363948477,
+        "scheme": "central",
+        "step": 1.52587890625e-05,
+        "values": [
+          -0.32535717121383784,
+          -0.3253593234856774
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "optimal_carry_seam:deadline_probability:reoptimized_value_fd",
+      "observed": {
+        "activities": [
+          "target_interior",
+          "carry_binding"
+        ],
+        "analytic": -0.6840190018668589,
+        "difference": -8.355724777642237e-07,
+        "finite_difference": -0.6840198374393367,
+        "scheme": "central",
+        "step": 1.52587890625e-05,
+        "values": [
+          -0.3253478099987726,
+          -0.3253686846276007
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "optimal_carry_seam:dt:reoptimized_value_fd",
+      "observed": {
+        "activities": [
+          "target_interior",
+          "carry_binding"
+        ],
+        "analytic": 0.1296407294923977,
+        "difference": -8.390477201913882e-11,
+        "finite_difference": 0.12964072940849292,
+        "scheme": "central",
+        "step": 1.52587890625e-05,
+        "values": [
+          -0.32536022552384986,
+          -0.32535626920276195
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "optimal_carry_seam:discount:reoptimized_value_fd",
+      "observed": {
+        "activities": [
+          "target_interior",
+          "carry_binding"
+        ],
+        "analytic": 0.16205091186549708,
+        "difference": -1.253445680582388e-10,
+        "finite_difference": 0.16205091174015251,
+        "scheme": "central",
+        "step": 1.52587890625e-05,
+        "values": [
+          -0.325360720070568,
+          -0.32535577466920873
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "optimal_carry_seam:utility_curvature:reoptimized_value_fd",
+      "observed": {
+        "activities": [
+          "target_interior",
+          "target_interior"
+        ],
+        "analytic": -0.023153060569756037,
+        "difference": -2.684116817697202e-12,
+        "finite_difference": -0.023153060572440154,
+        "scheme": "forward_order2",
+        "step": 1.52587890625e-05,
+        "values": [
+          -0.3253586006399934,
+          -0.32535895392982656
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "optimal_carry_seam:risk_weight:reoptimized_value_fd",
+      "observed": {
+        "activities": [
+          "carry_binding",
+          "carry_binding"
+        ],
+        "analytic": -0.05697674181028064,
+        "difference": -9.82750686384648e-12,
+        "finite_difference": -0.056976741820108145,
+        "scheme": "forward_order2",
+        "step": 1.52587890625e-05,
+        "values": [
+          -0.32535911674705964,
+          -0.3253599861412566
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "optimal_carry_seam:service_cost:reoptimized_value_fd",
+      "observed": {
+        "activities": [
+          "carry_binding",
+          "target_interior"
+        ],
+        "analytic": -0.5186421641127384,
+        "difference": 5.1744362866701366e-06,
+        "finite_difference": -0.5186369896764518,
+        "scheme": "central",
+        "step": 1.52587890625e-05,
+        "values": [
+          -0.32535033348234943,
+          -0.3253661610272004
+        ]
+      },
+      "passed": false
+    },
+    {
+      "name": "seam:lower_price_carry",
+      "observed": [
+        "carry_binding",
+        "target_interior"
+      ],
+      "passed": true
+    },
+    {
+      "name": "seam:higher_price_interior",
+      "observed": [
+        "carry_binding",
+        "target_interior"
+      ],
+      "passed": true
+    },
+    {
+      "name": "batch:noncontiguous_input",
+      "observed": [
+        1,
+        5
+      ],
+      "passed": true
+    },
+    {
+      "name": "batch:shape",
+      "observed": [
+        5
+      ],
+      "passed": true
+    },
+    {
+      "name": "batch:values",
+      "observed": [
+        -0.3731365056144147,
+        -0.5921889257671185,
+        -0.5521604156498928,
+        -0.42415063122734914,
+        -0.32535824735160407
+      ],
+      "passed": true
+    },
+    {
+      "name": "batch:profile_vjp",
+      "observed": {
+        "actual": [
+          [
+            0.08821936260590002,
+            0.8732842367326448,
+            -0.170861716897457,
+            -0.23108732222509726,
+            0.03818870295047902,
+            0.07169764177757713,
+            0.6243051341163215
+          ],
+          [
+            -0.030645683517295307,
+            -0.28924694366949677,
+            0.19349083306680206,
+            0.07095877822084029,
+            -0.018598299168853184,
+            -0.02178423675841657,
+            -0.2592041834419527
+          ],
+          [
+            -0.09844759290622142,
+            -0.5470740080536216,
+            0.6391887479484083,
+            0.8368384393670435,
+            -0.22681039253575944,
+            -0.025744300464212357,
+            -0.23876852141555568
+          ],
+          [
+            -0.007552275335059713,
+            0.47749081990681197,
+            -0.1365420058220071,
+            -0.11459660717128925,
+            0.022421094466371472,
+            0.041569071639640534,
+            0.30035171215885903
+          ],
+          [
+            -0.10578863751387707,
+            -1.0260285028002885,
+            0.19446109423859653,
+            0.24307636779824562,
+            -0.034729590854634056,
+            -0.08546511271542095,
+            -0.7779632461691077
+          ]
+        ],
+        "expected": [
+          [
+            0.08821936260590002,
+            0.8732842367326448,
+            -0.170861716897457,
+            -0.23108732222509726,
+            0.03818870295047902,
+            0.07169764177757713,
+            0.6243051341163215
+          ],
+          [
+            -0.030645683517295307,
+            -0.28924694366949677,
+            0.19349083306680206,
+            0.07095877822084029,
+            -0.018598299168853184,
+            -0.02178423675841657,
+            -0.2592041834419527
+          ],
+          [
+            -0.09844759290622142,
+            -0.5470740080536216,
+            0.6391887479484083,
+            0.8368384393670435,
+            -0.22681039253575944,
+            -0.025744300464212357,
+            -0.23876852141555568
+          ],
+          [
+            -0.007552275335059713,
+            0.47749081990681197,
+            -0.1365420058220071,
+            -0.11459660717128925,
+            0.022421094466371472,
+            0.041569071639640534,
+            0.30035171215885903
+          ],
+          [
+            -0.10578863751387707,
+            -1.0260285028002885,
+            0.19446109423859653,
+            0.24307636779824562,
+            -0.034729590854634056,
+            -0.08546511271542095,
+            -0.7779632461691077
+          ]
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "scalar:shape",
+      "observed": [],
+      "passed": true
+    },
+    {
+      "name": "scalar:value",
+      "observed": -0.5921889257671185,
+      "passed": true
+    },
+    {
+      "name": "scalar:profile_vjp",
+      "observed": {
+        "actual": [
+          0.10725989231053358,
+          1.0123643028432388,
+          -0.6772179157338072,
+          -0.24835572377294102,
+          0.06509404709098614,
+          0.076244828654458,
+          0.9072146420468343
+        ],
+        "expected": [
+          0.10725989231053358,
+          1.0123643028432388,
+          -0.6772179157338072,
+          -0.24835572377294102,
+          0.06509404709098614,
+          0.076244828654458,
+          0.9072146420468343
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "encoder:stdlib_profile_map",
+      "observed": {
+        "stdlib": [
+          [
+            0.999755859375,
+            0.3505859375,
+            0.500244140625,
+            0.40107421875000004,
+            0.150732421875,
+            0.3015625,
+            0.151220703125
+          ],
+          [
+            1.499462890625,
+            0.599267578125,
+            0.249072265625,
+            0.698876953125,
+            0.048681640625,
+            0.198486328125,
+            0.198291015625
+          ],
+          [
+            1.200146484375,
+            0.451220703125,
+            0.601123046875,
+            0.552197265625,
+            0.122099609375,
+            0.183173828125,
+            0.30307617187499997
+          ]
+        ],
+        "torch": [
+          [
+            0.999755859375,
+            0.3505859375,
+            0.500244140625,
+            0.40107421875000004,
+            0.150732421875,
+            0.3015625,
+            0.151220703125
+          ],
+          [
+            1.499462890625,
+            0.599267578125,
+            0.249072265625,
+            0.698876953125,
+            0.048681640625,
+            0.198486328125,
+            0.198291015625
+          ],
+          [
+            1.200146484375,
+            0.451220703125,
+            0.601123046875,
+            0.552197265625,
+            0.122099609375,
+            0.183173828125,
+            0.30307617187499997
+          ]
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "encoder:fixed_observation_calibration_gradient",
+      "observed": {
+        "actual": [
+          0.0002826690673828126,
+          -0.0001235008239746092,
+          1.4686584472655788e-05
+        ],
+        "expected": [
+          0.00028266906738281264,
+          -0.0001235008239746092,
+          1.4686584472655788e-05
+        ],
+        "loss": 2.3763179779052698e-05
+      },
+      "passed": true
+    },
+    {
+      "name": "encoder:shared_parameter_accumulation",
+      "observed": {
+        "actual": [
+          0.001918767238731659,
+          0.0011034103474042956,
+          -0.00013417315571110202
+        ],
+        "explicit_chain": [
+          0.001918767238731658,
+          0.0011034103474042956,
+          -0.0001341731557111022
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "encoder:theta:0",
+      "observed": {
+        "autograd": 0.001918767238731659,
+        "difference": -3.6207959373812937e-12,
+        "finite_difference": 0.0019187672351108631,
+        "step": 6.103515625e-05,
+        "values": [
+          -0.7486968945730756,
+          -0.7486966603485596
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "encoder:theta:1",
+      "observed": {
+        "autograd": 0.0011034103474042956,
+        "difference": 1.6558453826837072e-12,
+        "finite_difference": 0.001103410349060141,
+        "step": 6.103515625e-05,
+        "values": [
+          -0.7486968448082533,
+          -0.7486967101146071
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "encoder:theta:2",
+      "observed": {
+        "autograd": -0.00013417315571110202,
+        "difference": 2.5827434808889382e-12,
+        "finite_difference": -0.00013417315312835854,
+        "step": 6.103515625e-05,
+        "values": [
+          -0.7486967692726645,
+          -0.7486967856512232
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "count:fixture_builds",
+      "observed": {
+        "actual": 1,
+        "expected": 1
+      },
+      "passed": true
+    },
+    {
+      "name": "count:fixture_curve_evals",
+      "observed": {
+        "actual": 2,
+        "expected": 2
+      },
+      "passed": true
+    },
+    {
+      "name": "count:scientific_entry_attempts",
+      "observed": {
+        "actual": 1,
+        "expected": 1
+      },
+      "passed": true
+    },
+    {
+      "name": "count:torch_import_requests",
+      "observed": {
+        "actual": 1,
+        "expected": 1
+      },
+      "passed": true
+    },
+    {
+      "name": "count:core_solve_begin",
+      "observed": {
+        "actual": 102,
+        "expected": 102
+      },
+      "passed": true
+    },
+    {
+      "name": "count:core_solve_complete",
+      "observed": {
+        "actual": 102,
+        "expected": 102
+      },
+      "passed": true
+    },
+    {
+      "name": "count:envelope_begin",
+      "observed": {
+        "actual": 14,
+        "expected": 14
+      },
+      "passed": true
+    },
+    {
+      "name": "count:envelope_complete",
+      "observed": {
+        "actual": 14,
+        "expected": 14
+      },
+      "passed": true
+    },
+    {
+      "name": "count:torch_value_forward_begin",
+      "observed": {
+        "actual": 3,
+        "expected": 3
+      },
+      "passed": true
+    },
+    {
+      "name": "count:torch_value_forward_complete",
+      "observed": {
+        "actual": 3,
+        "expected": 3
+      },
+      "passed": true
+    },
+    {
+      "name": "count:torch_value_row",
+      "observed": {
+        "actual": 9,
+        "expected": 9
+      },
+      "passed": true
+    },
+    {
+      "name": "count:torch_value_backward_begin",
+      "observed": {
+        "actual": 3,
+        "expected": 3
+      },
+      "passed": true
+    },
+    {
+      "name": "count:torch_value_backward_complete",
+      "observed": {
+        "actual": 3,
+        "expected": 3
+      },
+      "passed": true
+    },
+    {
+      "name": "count:profile_fd_coordinates",
+      "observed": {
+        "actual": 35,
+        "expected": 35
+      },
+      "passed": true
+    },
+    {
+      "name": "count:profile_fd_perturbations",
+      "observed": {
+        "actual": 70,
+        "expected": 70
+      },
+      "passed": true
+    },
+    {
+      "name": "count:encoder_fd_coordinates",
+      "observed": {
+        "actual": 3,
+        "expected": 3
+      },
+      "passed": true
+    },
+    {
+      "name": "count:encoder_fd_perturbations",
+      "observed": {
+        "actual": 6,
+        "expected": 6
+      },
+      "passed": true
+    },
+    {
+      "name": "count:encoder_fd_profile_solves",
+      "observed": {
+        "actual": 18,
+        "expected": 18
+      },
+      "passed": true
+    },
+    {
+      "name": "count:encoder_linear_forward",
+      "observed": {
+        "actual": 1,
+        "expected": 1
+      },
+      "passed": true
+    },
+    {
+      "name": "count:encoder_backward",
+      "observed": {
+        "actual": 2,
+        "expected": 2
+      },
+      "passed": true
+    },
+    {
+      "name": "count:autograd_calls",
+      "observed": {
+        "actual": 4,
+        "expected": 4
+      },
+      "passed": true
+    },
+    {
+      "name": "count:optimizer_updates",
+      "observed": {
+        "actual": 0,
+        "expected": 0
+      },
+      "passed": true
+    },
+    {
+      "name": "count:rng_calls",
+      "observed": {
+        "actual": 0,
+        "expected": 0
+      },
+      "passed": true
+    },
+    {
+      "name": "core_upper:reduced_evaluation_attempts",
+      "observed": {
+        "actual": 3443,
+        "upper": 4386
+      },
+      "passed": true
+    },
+    {
+      "name": "core_upper:reduced_evaluations",
+      "observed": {
+        "actual": 3443,
+        "upper": 4386
+      },
+      "passed": true
+    },
+    {
+      "name": "core_upper:implicit_root_calls",
+      "observed": {
+        "actual": 3545,
+        "upper": 4488
+      },
+      "passed": true
+    },
+    {
+      "name": "core_upper:implicit_root_completions",
+      "observed": {
+        "actual": 3545,
+        "upper": 4488
+      },
+      "passed": true
+    },
+    {
+      "name": "core_upper:implicit_iterations",
+      "observed": {
+        "actual": 5786,
+        "upper": 287232
+      },
+      "passed": true
+    },
+    {
+      "name": "core_upper:implicit_residual_evaluations",
+      "observed": {
+        "actual": 9331,
+        "upper": 291720
+      },
+      "passed": true
+    },
+    {
+      "name": "core_upper:early_bisection_updates",
+      "observed": {
+        "actual": 3160,
+        "upper": 4080
+      },
+      "passed": true
+    },
+    {
+      "name": "core:all_roots_completed",
+      "observed": {
+        "implicit_root_calls": 3545,
+        "implicit_root_completions": 3545
+      },
+      "passed": true
+    },
+    {
+      "name": "core:residual_accounting",
+      "observed": {
+        "implicit_iterations": 5786,
+        "implicit_residual_evaluations": 9331,
+        "implicit_root_calls": 3545
+      },
+      "passed": true
+    },
+    {
+      "name": "check_count",
+      "observed": 101,
+      "passed": true
+    }
+  ],
+  "cleanup_errors": [],
+  "complete": true,
+  "core_count_scope": "The core reports zero neural calls; outer Torch/encoder events above are separate.",
+  "core_counts_from_completed_solves": {
+    "early_bisection_updates": 3160,
+    "implicit_iterations": 5786,
+    "implicit_residual_evaluations": 9331,
+    "implicit_root_calls": 3545,
+    "implicit_root_completions": 3545,
+    "integer_action_enumerations": 0,
+    "maximum_observed_root_residual": 3.574918139293004e-14,
+    "neural_forward_backward": 0,
+    "reduced_evaluation_attempts": 3443,
+    "reduced_evaluations": 3443
+  },
+  "counter_scope": "Before final RESULT.json write; stdout returns its exact identity.",
+  "counts": {
+    "autograd_calls": 4,
+    "core_solve_begin": 102,
+    "core_solve_complete": 102,
+    "encoder_backward": 2,
+    "encoder_fd_coordinates": 3,
+    "encoder_fd_perturbations": 6,
+    "encoder_fd_profile_solves": 18,
+    "encoder_linear_forward": 1,
+    "envelope_begin": 14,
+    "envelope_complete": 14,
+    "fixture_builds": 1,
+    "fixture_curve_evals": 2,
+    "optimizer_updates": 0,
+    "profile_fd_coordinates": 35,
+    "profile_fd_perturbations": 70,
+    "rng_calls": 0,
+    "scientific_entry_attempts": 1,
+    "torch_import_requests": 1,
+    "torch_value_backward_begin": 3,
+    "torch_value_backward_complete": 3,
+    "torch_value_forward_begin": 3,
+    "torch_value_forward_complete": 3,
+    "torch_value_row": 9
+  },
+  "current_case": "fixed_count_join",
+  "elapsed_seconds": 0.93036043200118,
+  "envelopes": [
+    {
+      "formal_envelope_gradient_certificate": false,
+      "gradient": [
+        -0.07057549008472001,
+        -0.6986273893861158,
+        0.1366893735179656,
+        0.1848698577800778,
+        -0.030550962360383214,
+        -0.05735811342206171,
+        -0.49944410729305716
+      ],
+      "gradient_fields": [
+        "budget",
+        "deadline_probability",
+        "dt",
+        "discount",
+        "utility_curvature",
+        "risk_weight",
+        "service_cost"
+      ],
+      "profile": {
+        "budget": 1.0,
+        "deadline_probability": 0.35,
+        "discount": 0.4,
+        "dt": 0.5,
+        "risk_weight": 0.3,
+        "service_cost": 0.15,
+        "utility_curvature": 0.15
+      },
+      "semantics": "reported-profile sensitivity; not task improvement",
+      "status": "observed_interior_bracket",
+      "u": 0.04063739502282715,
+      "v": 0.8374504199086914,
+      "value": -0.3731365056144147
+    },
+    {
+      "formal_envelope_gradient_certificate": false,
+      "gradient": [
+        -0.061291367034590614,
+        -0.5784938873389935,
+        0.38698166613360413,
+        0.14191755644168058,
+        -0.03719659833770637,
+        -0.04356847351683314,
+        -0.5184083668839053
+      ],
+      "gradient_fields": [
+        "budget",
+        "deadline_probability",
+        "dt",
+        "discount",
+        "utility_curvature",
+        "risk_weight",
+        "service_cost"
+      ],
+      "profile": {
+        "budget": 1.5,
+        "deadline_probability": 0.6,
+        "discount": 0.7,
+        "dt": 0.25,
+        "risk_weight": 0.2,
+        "service_cost": 0.2,
+        "utility_curvature": 0.05
+      },
+      "semantics": "reported-profile sensitivity; not task improvement",
+      "status": "observed_interior_bracket",
+      "u": 0.04159619766039668,
+      "v": 0.746639733096754,
+      "value": -0.5921889257671185
+    },
+    {
+      "formal_envelope_gradient_certificate": false,
+      "gradient": [
+        -0.04922379645311071,
+        -0.2735370040268108,
+        0.31959437397420415,
+        0.41841921968352175,
+        -0.11340519626787972,
+        -0.012872150232106179,
+        -0.11938426070777784
+      ],
+      "gradient_fields": [
+        "budget",
+        "deadline_probability",
+        "dt",
+        "discount",
+        "utility_curvature",
+        "risk_weight",
+        "service_cost"
+      ],
+      "profile": {
+        "budget": 1.75,
+        "deadline_probability": 0.45,
+        "discount": 0.6,
+        "dt": 0.75,
+        "risk_weight": 0.1,
+        "service_cost": 0.9,
+        "utility_curvature": 0.1
+      },
+      "semantics": "reported-profile sensitivity; not task improvement",
+      "status": "observed_left_boundary",
+      "u": 0.0,
+      "v": 0.251075527413094,
+      "value": -0.5521604156498928
+    },
+    {
+      "formal_envelope_gradient_certificate": false,
+      "gradient": [
+        0.010069700446746285,
+        -0.636654426542416,
+        0.1820560077626761,
+        0.15279547622838566,
+        -0.02989479262182863,
+        -0.05542542885285405,
+        -0.4004689495451454
+      ],
+      "gradient_fields": [
+        "budget",
+        "deadline_probability",
+        "dt",
+        "discount",
+        "utility_curvature",
+        "risk_weight",
+        "service_cost"
+      ],
+      "profile": {
+        "budget": 0.8,
+        "deadline_probability": 0.55,
+        "discount": 0.5,
+        "dt": 0.4,
+        "risk_weight": 0.15,
+        "service_cost": 0.0,
+        "utility_curvature": 0.1
+      },
+      "semantics": "reported-profile sensitivity; not task improvement",
+      "status": "observed_interior_bracket",
+      "u": 0.09192931666132154,
+      "v": 0.6322827333547139,
+      "value": -0.42415063122734914
+    },
+    {
+      "formal_envelope_gradient_certificate": false,
+      "gradient": [
+        -0.07052575834258472,
+        -0.6840190018668589,
+        0.1296407294923977,
+        0.16205091186549708,
+        -0.023153060569756037,
+        -0.05697674181028064,
+        -0.5186421641127384
+      ],
+      "gradient_fields": [
+        "budget",
+        "deadline_probability",
+        "dt",
+        "discount",
+        "utility_curvature",
+        "risk_weight",
+        "service_cost"
+      ],
+      "profile": {
+        "budget": 1.0,
+        "deadline_probability": 0.3178917527747339,
+        "discount": 0.4,
+        "dt": 0.5,
+        "risk_weight": 0.0,
+        "service_cost": 0.14137707784628242,
+        "utility_curvature": 0.0
+      },
+      "semantics": "reported-profile sensitivity; not task improvement",
+      "status": "observed_interior_bracket",
+      "u": 0.03125000000011369,
+      "v": 0.8749999999995453,
+      "value": -0.32535824735160407
+    },
+    {
+      "formal_envelope_gradient_certificate": false,
+      "gradient": [
+        -0.07057549008472001,
+        -0.6986273893861158,
+        0.1366893735179656,
+        0.1848698577800778,
+        -0.030550962360383214,
+        -0.05735811342206171,
+        -0.49944410729305716
+      ],
+      "gradient_fields": [
+        "budget",
+        "deadline_probability",
+        "dt",
+        "discount",
+        "utility_curvature",
+        "risk_weight",
+        "service_cost"
+      ],
+      "profile": {
+        "budget": 1.0,
+        "deadline_probability": 0.35,
+        "discount": 0.4,
+        "dt": 0.5,
+        "risk_weight": 0.3,
+        "service_cost": 0.15,
+        "utility_curvature": 0.15
+      },
+      "semantics": "reported-profile sensitivity; not task improvement",
+      "status": "observed_interior_bracket",
+      "u": 0.04063739502282715,
+      "v": 0.8374504199086914,
+      "value": -0.3731365056144147
+    },
+    {
+      "formal_envelope_gradient_certificate": false,
+      "gradient": [
+        -0.061291367034590614,
+        -0.5784938873389935,
+        0.38698166613360413,
+        0.14191755644168058,
+        -0.03719659833770637,
+        -0.04356847351683314,
+        -0.5184083668839053
+      ],
+      "gradient_fields": [
+        "budget",
+        "deadline_probability",
+        "dt",
+        "discount",
+        "utility_curvature",
+        "risk_weight",
+        "service_cost"
+      ],
+      "profile": {
+        "budget": 1.5,
+        "deadline_probability": 0.6,
+        "discount": 0.7,
+        "dt": 0.25,
+        "risk_weight": 0.2,
+        "service_cost": 0.2,
+        "utility_curvature": 0.05
+      },
+      "semantics": "reported-profile sensitivity; not task improvement",
+      "status": "observed_interior_bracket",
+      "u": 0.04159619766039668,
+      "v": 0.746639733096754,
+      "value": -0.5921889257671185
+    },
+    {
+      "formal_envelope_gradient_certificate": false,
+      "gradient": [
+        -0.04922379645311071,
+        -0.2735370040268108,
+        0.31959437397420415,
+        0.41841921968352175,
+        -0.11340519626787972,
+        -0.012872150232106179,
+        -0.11938426070777784
+      ],
+      "gradient_fields": [
+        "budget",
+        "deadline_probability",
+        "dt",
+        "discount",
+        "utility_curvature",
+        "risk_weight",
+        "service_cost"
+      ],
+      "profile": {
+        "budget": 1.75,
+        "deadline_probability": 0.45,
+        "discount": 0.6,
+        "dt": 0.75,
+        "risk_weight": 0.1,
+        "service_cost": 0.9,
+        "utility_curvature": 0.1
+      },
+      "semantics": "reported-profile sensitivity; not task improvement",
+      "status": "observed_left_boundary",
+      "u": 0.0,
+      "v": 0.251075527413094,
+      "value": -0.5521604156498928
+    },
+    {
+      "formal_envelope_gradient_certificate": false,
+      "gradient": [
+        0.010069700446746285,
+        -0.636654426542416,
+        0.1820560077626761,
+        0.15279547622838566,
+        -0.02989479262182863,
+        -0.05542542885285405,
+        -0.4004689495451454
+      ],
+      "gradient_fields": [
+        "budget",
+        "deadline_probability",
+        "dt",
+        "discount",
+        "utility_curvature",
+        "risk_weight",
+        "service_cost"
+      ],
+      "profile": {
+        "budget": 0.8,
+        "deadline_probability": 0.55,
+        "discount": 0.5,
+        "dt": 0.4,
+        "risk_weight": 0.15,
+        "service_cost": 0.0,
+        "utility_curvature": 0.1
+      },
+      "semantics": "reported-profile sensitivity; not task improvement",
+      "status": "observed_interior_bracket",
+      "u": 0.09192931666132154,
+      "v": 0.6322827333547139,
+      "value": -0.42415063122734914
+    },
+    {
+      "formal_envelope_gradient_certificate": false,
+      "gradient": [
+        -0.07052575834258472,
+        -0.6840190018668589,
+        0.1296407294923977,
+        0.16205091186549708,
+        -0.023153060569756037,
+        -0.05697674181028064,
+        -0.5186421641127384
+      ],
+      "gradient_fields": [
+        "budget",
+        "deadline_probability",
+        "dt",
+        "discount",
+        "utility_curvature",
+        "risk_weight",
+        "service_cost"
+      ],
+      "profile": {
+        "budget": 1.0,
+        "deadline_probability": 0.3178917527747339,
+        "discount": 0.4,
+        "dt": 0.5,
+        "risk_weight": 0.0,
+        "service_cost": 0.14137707784628242,
+        "utility_curvature": 0.0
+      },
+      "semantics": "reported-profile sensitivity; not task improvement",
+      "status": "observed_interior_bracket",
+      "u": 0.03125000000011369,
+      "v": 0.8749999999995453,
+      "value": -0.32535824735160407
+    },
+    {
+      "formal_envelope_gradient_certificate": false,
+      "gradient": [
+        -0.061291367034590614,
+        -0.5784938873389935,
+        0.38698166613360413,
+        0.14191755644168058,
+        -0.03719659833770637,
+        -0.04356847351683314,
+        -0.5184083668839053
+      ],
+      "gradient_fields": [
+        "budget",
+        "deadline_probability",
+        "dt",
+        "discount",
+        "utility_curvature",
+        "risk_weight",
+        "service_cost"
+      ],
+      "profile": {
+        "budget": 1.5,
+        "deadline_probability": 0.6,
+        "discount": 0.7,
+        "dt": 0.25,
+        "risk_weight": 0.2,
+        "service_cost": 0.2,
+        "utility_curvature": 0.05
+      },
+      "semantics": "reported-profile sensitivity; not task improvement",
+      "status": "observed_interior_bracket",
+      "u": 0.04159619766039668,
+      "v": 0.746639733096754,
+      "value": -0.5921889257671185
+    },
+    {
+      "formal_envelope_gradient_certificate": false,
+      "gradient": [
+        -0.07104632751419769,
+        -0.6977698935439551,
+        0.13733484699961987,
+        0.1853837446046485,
+        -0.03070543187494502,
+        -0.05728566989861729,
+        -0.4984180827639745
+      ],
+      "gradient_fields": [
+        "budget",
+        "deadline_probability",
+        "dt",
+        "discount",
+        "utility_curvature",
+        "risk_weight",
+        "service_cost"
+      ],
+      "profile": {
+        "budget": 0.999755859375,
+        "deadline_probability": 0.3505859375,
+        "discount": 0.40107421875000004,
+        "dt": 0.500244140625,
+        "risk_weight": 0.3015625,
+        "service_cost": 0.151220703125,
+        "utility_curvature": 0.150732421875
+      },
+      "semantics": "reported-profile sensitivity; not task improvement",
+      "status": "observed_interior_bracket",
+      "u": 0.04060318248582462,
+      "v": 0.8375872700567015,
+      "value": -0.3740170462668698
+    },
+    {
+      "formal_envelope_gradient_certificate": false,
+      "gradient": [
+        -0.06138845970163835,
+        -0.5790350743688057,
+        0.3860928424918907,
+        0.14122520087645266,
+        -0.03695785500242042,
+        -0.04361711941986076,
+        -0.5235701453076815
+      ],
+      "gradient_fields": [
+        "budget",
+        "deadline_probability",
+        "dt",
+        "discount",
+        "utility_curvature",
+        "risk_weight",
+        "service_cost"
+      ],
+      "profile": {
+        "budget": 1.499462890625,
+        "deadline_probability": 0.599267578125,
+        "discount": 0.698876953125,
+        "dt": 0.249072265625,
+        "risk_weight": 0.198486328125,
+        "service_cost": 0.198291015625,
+        "utility_curvature": 0.048681640625
+      },
+      "semantics": "reported-profile sensitivity; not task improvement",
+      "status": "observed_interior_bracket",
+      "u": 0.04230767641990951,
+      "v": 0.7475888587816402,
+      "value": -0.591244447905395
+    },
+    {
+      "formal_envelope_gradient_certificate": false,
+      "gradient": [
+        -0.06688804130931453,
+        -0.5869771608823936,
+        0.22137773724748316,
+        0.25315795933730006,
+        -0.05108827134469449,
+        -0.05190408045298323,
+        -0.2777837643916345
+      ],
+      "gradient_fields": [
+        "budget",
+        "deadline_probability",
+        "dt",
+        "discount",
+        "utility_curvature",
+        "risk_weight",
+        "service_cost"
+      ],
+      "profile": {
+        "budget": 1.200146484375,
+        "deadline_probability": 0.451220703125,
+        "discount": 0.552197265625,
+        "dt": 0.601123046875,
+        "risk_weight": 0.183173828125,
+        "service_cost": 0.30307617187499997,
+        "utility_curvature": 0.122099609375
+      },
+      "semantics": "reported-profile sensitivity; not task improvement",
+      "status": "observed_left_boundary",
+      "u": 0.0,
+      "v": 0.7643291088729596,
+      "value": -0.45285365853319154
+    }
+  ],
+  "files": [
+    {
+      "bytes": 3787,
+      "name": "PLAN.json",
+      "sha256": "afde046594e2199f893ffd125bc4da6bb83ae7df80038e556da7c31f758720e9"
+    },
+    {
+      "bytes": 2044345,
+      "name": "TRACE.jsonl",
+      "sha256": "a068621f50de9dfd6b9b5ce7e392f6a31401153a4f5de386377c298744d8484b"
+    }
+  ],
+  "first_error": null,
+  "first_failed_check": {
+    "name": "optimal_carry_seam:service_cost:reoptimized_value_fd",
+    "observed": {
+      "activities": [
+        "carry_binding",
+        "target_interior"
+      ],
+      "analytic": -0.5186421641127384,
+      "difference": 5.1744362866701366e-06,
+      "finite_difference": -0.5186369896764518,
+      "scheme": "central",
+      "step": 1.52587890625e-05,
+      "values": [
+        -0.32535033348234943,
+        -0.3253661610272004
+      ]
+    },
+    "passed": false
+  },
+  "formal_gradient_certificate": false,
+  "model_training_updates": 0,
+  "pending_event": null,
+  "runtime": {
+    "cpu_float64_only": true,
+    "executable": "/home/qian-qi/ndu-hcsn-graph-env-282018-r330-v1/.venv/bin/python",
+    "installations": 0,
+    "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "torch_file": "/home/qian-qi/ndu-hcsn-graph-env-282018-r330-v1/.venv/lib/python3.12/site-packages/torch/__init__.py",
+    "torch_file_identity": {
+      "bytes": 102969,
+      "sha256": "3caf7f40140ede2465bde40b9003af10cbbc8f7bcf436fa1de026471daa1b288"
+    },
+    "torch_interop_threads": 1,
+    "torch_threads": 1,
+    "torch_version": "2.9.1+cpu"
+  },
+  "schema": "ndu.scalar-envelope.gradient-qualification.v1",
+  "scope": "gradient qualification only; no task improvement experiment",
+  "source_after": [
+    {
+      "bytes": 57,
+      "path": "source/scalar_envelope/__init__.py",
+      "sha256": "357f91fcde433c837788be346b6f7b7f3f5700888a3da7d1cea8c75e178dcdaa"
+    },
+    {
+      "bytes": 11200,
+      "path": "source/scalar_envelope/cases.py",
+      "sha256": "b12db30c703915a282f6e85871a47effd1c92eb8497d25a788d4e65b31fc5f21"
+    },
+    {
+      "bytes": 1927,
+      "path": "source/scalar_envelope/config.py",
+      "sha256": "9d582485aa6568894d155396a6d179a7532218c32f27c210363b91a777258c13"
+    },
+    {
+      "bytes": 4752,
+      "path": "source/scalar_envelope/envelope.py",
+      "sha256": "480465381055d9f2ed9d4f740cc136917e14921c55c49844852c865086651be3"
+    },
+    {
+      "bytes": 7245,
+      "path": "source/scalar_envelope/evidence.py",
+      "sha256": "714dcf152c099fa906318d35591c0a115fecbad49026127f46b0b65ddcc0ecf5"
+    },
+    {
+      "bytes": 6411,
+      "path": "source/scalar_envelope/qualify.py",
+      "sha256": "9e85561302f517f190d13f0f5844bcc5471172cf539b428f0c2f5ff7347a6d60"
+    },
+    {
+      "bytes": 11850,
+      "path": "source/scalar_envelope/scalar_control.py",
+      "sha256": "1275ec18a835694e23a1108ae8acc595fad50be01bc327fb7f4b4f0ce3884d34"
+    },
+    {
+      "bytes": 2977,
+      "path": "source/scalar_envelope/torch_value.py",
+      "sha256": "5272a89f125a7d30266f3cc43cfee949ca6f916807e02ae5e6abd6bc81f4c0ac"
+    },
+    {
+      "bytes": 9716,
+      "path": "PROTOCOL_ZH.md",
+      "sha256": "0a48ed21bf53d508e86a8cbe42b170be62b9d33ac0f32478f92e0db9870d395f"
+    },
+    {
+      "bytes": 1684,
+      "path": "RESOURCE_PLAN.json",
+      "sha256": "d1373166ef9c26745707960e45b26adbd7ef70f6316b0d41df9e17f1932506a2"
+    }
+  ],
+  "source_before": [
+    {
+      "bytes": 57,
+      "path": "source/scalar_envelope/__init__.py",
+      "sha256": "357f91fcde433c837788be346b6f7b7f3f5700888a3da7d1cea8c75e178dcdaa"
+    },
+    {
+      "bytes": 11200,
+      "path": "source/scalar_envelope/cases.py",
+      "sha256": "b12db30c703915a282f6e85871a47effd1c92eb8497d25a788d4e65b31fc5f21"
+    },
+    {
+      "bytes": 1927,
+      "path": "source/scalar_envelope/config.py",
+      "sha256": "9d582485aa6568894d155396a6d179a7532218c32f27c210363b91a777258c13"
+    },
+    {
+      "bytes": 4752,
+      "path": "source/scalar_envelope/envelope.py",
+      "sha256": "480465381055d9f2ed9d4f740cc136917e14921c55c49844852c865086651be3"
+    },
+    {
+      "bytes": 7245,
+      "path": "source/scalar_envelope/evidence.py",
+      "sha256": "714dcf152c099fa906318d35591c0a115fecbad49026127f46b0b65ddcc0ecf5"
+    },
+    {
+      "bytes": 6411,
+      "path": "source/scalar_envelope/qualify.py",
+      "sha256": "9e85561302f517f190d13f0f5844bcc5471172cf539b428f0c2f5ff7347a6d60"
+    },
+    {
+      "bytes": 11850,
+      "path": "source/scalar_envelope/scalar_control.py",
+      "sha256": "1275ec18a835694e23a1108ae8acc595fad50be01bc327fb7f4b4f0ce3884d34"
+    },
+    {
+      "bytes": 2977,
+      "path": "source/scalar_envelope/torch_value.py",
+      "sha256": "5272a89f125a7d30266f3cc43cfee949ca6f916807e02ae5e6abd6bc81f4c0ac"
+    },
+    {
+      "bytes": 9716,
+      "path": "PROTOCOL_ZH.md",
+      "sha256": "0a48ed21bf53d508e86a8cbe42b170be62b9d33ac0f32478f92e0db9870d395f"
+    },
+    {
+      "bytes": 1684,
+      "path": "RESOURCE_PLAN.json",
+      "sha256": "d1373166ef9c26745707960e45b26adbd7ef70f6316b0d41df9e17f1932506a2"
+    }
+  ],
+  "written_bytes": 2048132
+}
