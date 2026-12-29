@@ -1364,6 +1364,16 @@ fn stable_id(value: &str) -> Result<StableId, PlannerError> {
     StableId::new(value).map_err(|_| PlannerError::Arithmetic)
 }
 
+#[cfg(feature = "hia-native")]
+#[path = "owner_set_digest_native.rs"]
+mod owner_set_digest_native;
+
+#[cfg(feature = "hia-native")]
+fn digest_owner_set(owners: &[StableId]) -> Digest32 {
+    owner_set_digest_native::digest_owner_set(owners)
+}
+
+#[cfg(not(feature = "hia-native"))]
 fn digest_owner_set(owners: &[StableId]) -> Digest32 {
     let mut bytes = b"hepta.control.required-owner-set.v1".to_vec();
     push_ids(&mut bytes, owners);
