@@ -183,7 +183,8 @@ fn definition(reader: &CellSequenceReaderV1<'_>) -> CellDefinitionV1 {
         normalization_digest: d("normalizer"),
         generation: Generation::new(/*value*/ 1).expect("generation"),
         width: reader.output_width(),
-        top_k: 1,
+        // Smallest legal sparse capacity for this readout. Width 5 retains top-1.
+        top_k: reader.output_width().div_ceil(100),
         temporal_decay_q24: Q / 2,
         inhibition_gain_q24: Q,
         inhibition: vec![],
