@@ -1,0 +1,120 @@
+{
+  "actual_f32": {
+    "clock": -4,
+    "drive": 0,
+    "final": [
+      [
+        0.2739604413509369,
+        0.7150487303733826
+      ],
+      [
+        0.27396100759506226,
+        0.7150499820709229
+      ]
+    ],
+    "initial": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "ready_gap": 1.2516975402832031e-06,
+    "steps": 2048,
+    "unchanged_on_next_step": true
+  },
+  "dependencies": {
+    "direct_stem_20261227/program.py": "3561face7e8c69e268644b49630a9be29f78e08be2c00c01da5627823ba7a562",
+    "direct_stem_20261227/upstream/config.py": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e",
+    "direct_stem_20261227/upstream/model.py": "ae37b71c544e7159ed83d7cf728e53e60badd4c351184ad3b82fc3fbbe52cb26",
+    "foundation_20261227/artifacts.py": "9cbe03abfb79acf7a00991c7f9b1f867bd08253b2aa647bd81bb50b2fd44b57f",
+    "internal_edit_20261228/infer.py": "a027a7d9390c0a8c88cc37cbae8efc54052f4930e5d4c434bbbb584aeaa2acc1",
+    "internal_edit_20261228/local.py": "2cb0610f3130e1e39af06ae4a0e5002682cc9a09eb527e4746ae5d1c05033a4b",
+    "renewal_evidence_20261228/program.py": "9542750188350d1fbfed44610e69036f487210b540bb6f476463ba16b7534e0a",
+    "renewal_evidence_20261228/runtime.py": "98b91862d51003aadb4286854df2a5652449584b0dca234d864d0d38545cd66d"
+  },
+  "hard_switch": {
+    "drive_odd": "0.15181619475516666393975027129558042",
+    "hit_even": "0.6495983478514340214163578920642531",
+    "hit_odd": "0.25019047619047619047619047619047619",
+    "inner_minus_outer_g": "-1.3843293052391589415409852447748098e-20",
+    "layer1_step301_delta_b": "-3.3725692266372951377177340407392115e-60",
+    "odd_limit_delta_b": "4.2225820987955926184793739476760701e-21",
+    "ready_before_odd": "0.50025167864688750676118847638086704",
+    "stationary_odd": "0.6664973974863526723371842071854767",
+    "step301_delta_b": "4.22258209879559261847937394767607e-21",
+    "unweighted_two_layer_abs_partial": "135.99184065299308234762421145685242"
+  },
+  "local": {
+    "cases": 490,
+    "collision_drive": 0.1513016244843295,
+    "max_drive_clock": [
+      0.33537483403425905,
+      0.11811953073736053
+    ],
+    "max_errors_state_drive_clock_original64": [
+      2.220446049250313e-16,
+      2.220446049250313e-16,
+      4.163336342344337e-17,
+      2.220446049250313e-16
+    ],
+    "max_ratio_to_state_bound": 1.0
+  },
+  "numerical_checks_passed": true,
+  "out_of_profile_f32": {
+    "clock": -13.907899856567383,
+    "drive": -14.0,
+    "error": "state bound",
+    "in_edited_profile_bound": false,
+    "ready": 1.0000001192092896
+  },
+  "packages": {
+    "mpmath": "1.3.0",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0"
+  },
+  "polynomial": {
+    "bound_value_slope": [
+      7.969938619667111e-23,
+      2.125316965244563e-21
+    ],
+    "grid": 1025,
+    "max_value_slope": [
+      6.0020830829794e-23,
+      1.5979098373782584e-21
+    ]
+  },
+  "programs": {
+    "check.py": "395154f80589a262514ad7a99d4c972e7f20f463fdbbdbe0119aeac98ce58c09",
+    "counter.py": "378835dbf6dcaa8b9d78c43149e8c009d59d2ebf5cdd5a55bec253d9d4468680",
+    "flow.py": "f028cbf8b786aa7367603edff25019b41b9bd8a0e57a7e73431f36a8e3b7339f",
+    "physical.py": "bef28e4922391b88a32dc1a342da0f0b1db61832ff290935f3246b4fe829090c"
+  },
+  "python": "3.12.16",
+  "stack": {
+    "full_difference_errors": {
+      "bias": 1.2501305546308572e-11,
+      "drive": 8.911649196363669e-12,
+      "gate": 7.219438913873277e-12,
+      "head": 2.972656842903376e-13,
+      "initial": 6.263265080186375e-12,
+      "input": 2.0906026909628395e-11,
+      "joint": 1.6556692128411044e-10,
+      "out": 7.116365222797905e-12,
+      "time": 8.744077727509958e-12,
+      "x": 7.170634745701232e-12
+    },
+    "full_value_error": 2.220446049250313e-16,
+    "maximum_ratio_to_triangular_bound": 0.7101828008730748,
+    "seed": 287003,
+    "shape": [
+      4,
+      12,
+      4
+    ],
+    "unchanged_prefix": 6
+  }
+}
