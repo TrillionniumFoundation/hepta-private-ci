@@ -18,6 +18,8 @@
   状态分裂产物。它们不等同于生产细胞的分区迁移或已经形成通用器官。
 - HIA Core v9直接生成的三个原生数值核；CPU生成权重只在GPU上做推理测试。
 - 现有Population JSON精确导出与真实`CellHeadV1`读出；旧请求保持旧头。
+- 原始 Event 经真实 SharedEncoderDriver/Owner、HIA 状态推进和 CellHead
+  的外层持久化桥接；54 个独立 scope 在新进程恢复后继续处理下一事件。
 - 实际前后权重、冻结协议、原始日志、执行身份、数值结果和可复现脚本。
 
 入口：[源码说明](../../tools/hcsn/stem_cell_20261229/README.md)、
@@ -115,6 +117,25 @@ GPU回执与Rust重放之间的摘要已经核对。`just fmt`按仓库规则执
 默认格式器报告本次修改路径没有需要处理的文件，不等于对全仓做了格式检查。
 
 来源：[独立审查](CONDITIONAL_THEORY_REVIEW.md)、[格式命令回执](evidence/format_receipt.json)。
+
+### 原始事件、有状态编码与冷恢复
+
+后续接入从原始六字段 Event 开始，完整运行 HIA 状态更新、现有
+SharedEncoderOwner、真实 CellHead 和 FileAnchorWitnessStore。两进程处理
+54 个独立 scope，共 108 次推进与持久 ACK。恢复后的完整状态、26 维特征和
+44 个 HIA 输出，与不中断运行逐位相同；54 个续算结果均不同于从初态重算。
+648 个 CellHead 整数输出全部一致，七个身份/状态/anchor 负控被拒绝。
+
+最初严格比较发现两个 JSON 回执值有 1 ULP 漂移。仅在独立 harness 启用
+真实 serde_json 的 float_roundtrip 后，使用新 owner 按原协议完整重跑通过；
+失败记录一并保留。既有生产源码、旧 owner 和 v3 17 个 Python 文件未改变。
+
+这闭合了开放 SharedEncoderDriver 与外层 checkpoint/witness 的研究接入。
+生产 sealed CellKernel、CellOwnerJournal 的 HCSN codec/replay、完整生命周期
+及 Agentd 采用仍未实现。来源：[完整状态接入报告](stateful_owner/REPORT.md)、
+[结果](stateful_owner/RESULT.json)、
+[明确到生产文件和类型的后续补丁设计](stateful_owner/SEALED_KERNEL_PATCH_DESIGN.md)、
+[按清单保存的原始事件、状态和调用证据](stateful_owner/qualified_public_package.tar.xz)。
 
 ### 新增有限电脑效果验证
 
