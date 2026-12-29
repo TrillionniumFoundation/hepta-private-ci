@@ -1,0 +1,94 @@
+hia-asm.v1 hepta.hia.program.v8 hcsn_scene
+fn scene_step(packed:u64,p:u64) -> (u64) effects(trap) entry(entry)
+block entry(packed:u64,p:u64)
+  q:u64 = const() {"value":134217728}
+  radix:u64 = const() {"value":268435456}
+  mask:u64 = const() {"value":268435455}
+  shift:u64 = const() {"value":28}
+  half:u64 = const() {"value":67108864}
+  unit:u64 = const() {"value":1}
+  zero:u64 = const() {"value":0}
+  two:u64 = const() {"value":2}
+  three:u64 = const() {"value":3}
+  eight:u64 = const() {"value":8}
+  d16:u64 = const() {"value":16}
+  d32:u64 = const() {"value":32}
+  f:u64 = int.shr.checked(packed,shift)
+  s:u64 = bit.and(packed,mask)
+  term:u64 = int.mul.checked(p,d32)
+  denominator:u64 = int.add.checked(q,term)
+  bias:u64 = int.shr.checked(denominator,unit)
+  square:u64 = int.mul.checked(q,q)
+  raised:u64 = int.add.checked(square,bias)
+  e:u64 = int.div.checked(raised,denominator)
+  less:bool = compare.lt(s,e)
+  high:u64 = select(less,e,s)
+  low:u64 = select(less,s,e)
+  distance:u64 = int.sub.checked(high,low)
+  quiet:bool = compare.lt(distance,half)
+  d:u64 = select(quiet,d32,d16)
+  offset:u64 = select(quiet,d16,eight)
+  flag:u64 = select(quiet,zero,unit)
+  keep:u64 = int.sub.checked(d,unit)
+  weighted:u64 = int.mul.checked(s,keep)
+  next_s:u64 = int.add.checked(weighted,e)
+  rounded_s:u64 = int.add.checked(next_s,offset)
+  ss:u64 = int.div.checked(rounded_s,d)
+  thrice:u64 = int.mul.checked(e,three)
+  next_f:u64 = int.add.checked(f,thrice)
+  rounded_f:u64 = int.add.checked(next_f,two)
+  ff:u64 = int.shr.checked(rounded_f,two)
+  upper:u64 = int.mul.checked(ff,radix)
+  out:u64 = int.add.checked(upper,ss)
+  twice:u64 = int.mul.checked(out,two)
+  result:u64 = int.add.checked(twice,flag)
+  ret(result)
+end
+fn scene_gate(packed:u64) -> (u64) effects(trap) entry(entry)
+block entry(packed:u64)
+  q:u64 = const() {"value":134217728}
+  shift:u64 = const() {"value":28}
+  mask:u64 = const() {"value":268435455}
+  half:u64 = const() {"value":67108864}
+  threshold:u64 = const() {"value":50331648}
+  bits:u64 = const() {"value":27}
+  four:u64 = const() {"value":4}
+  f:u64 = int.shr.checked(packed,shift)
+  s:u64 = bit.and(packed,mask)
+  small:bool = compare.lt(s,threshold)
+  high:u64 = select(small,threshold,s)
+  excess:u64 = int.sub.checked(high,threshold)
+  residual:u64 = int.sub.checked(q,f)
+  amount:u64 = int.mul.checked(excess,residual)
+  scaled:u64 = int.mul.checked(amount,four)
+  near:u64 = int.add.checked(scaled,half)
+  adj:u64 = int.shr.checked(near,bits)
+  gain:u64 = int.add.checked(q,adj)
+  twice:u64 = int.add.checked(f,f)
+  base:u64 = int.add.checked(threshold,twice)
+  product:u64 = int.mul.checked(gain,base)
+  tmp:u64 = int.add.checked(product,half)
+  m:u64 = int.shr.checked(tmp,bits)
+  ret(m)
+end
+fn scene_mass(count:u64,weight:u64,gate:u64,p_j:u64,p_h:u64) -> (u64) effects(trap) entry(entry)
+block entry(count:u64,weight:u64,gate:u64,p_j:u64,p_h:u64)
+  q:u64 = const() {"value":134217728}
+  half:u64 = const() {"value":67108864}
+  bits:u64 = const() {"value":27}
+  one:u64 = const() {"value":1}
+  eight:u64 = const() {"value":8}
+  a:u64 = int.mul.checked(weight,gate)
+  b:u64 = int.add.checked(a,half)
+  coefficient:u64 = int.shr.checked(b,bits)
+  t_j:u64 = int.mul.checked(eight,p_j)
+  t_h:u64 = int.mul.checked(eight,p_h)
+  num:u64 = int.add.checked(q,t_j)
+  den:u64 = int.add.checked(q,t_h)
+  adjust:u64 = int.shr.checked(den,one)
+  c:u64 = int.mul.checked(coefficient,num)
+  d:u64 = int.add.checked(c,adjust)
+  unit:u64 = int.div.checked(d,den)
+  mass:u64 = int.mul.checked(unit,count)
+  ret(mass)
+end
