@@ -1,0 +1,190 @@
+{
+  "cache_only": {
+    "auto_reprepare": 0,
+    "final_bytes": 16384,
+    "final_sha256": "0b7b5e7e7dac7f7b610a2d80bffa07caa3a798e776f3a2a6b0874f8919b53d63",
+    "open_calls": 3,
+    "prepares_at_open": [],
+    "publication_notes": [
+      {
+        "cold_plan_misses": 4,
+        "executions": 6,
+        "phase": "publication_1",
+        "programs": [
+          "row",
+          "counts",
+          "insert",
+          "clock",
+          "row",
+          "row"
+        ],
+        "reuses": 2
+      },
+      {
+        "cold_plan_misses": 0,
+        "executions": 6,
+        "phase": "publication_2",
+        "programs": [
+          "row",
+          "counts",
+          "insert",
+          "clock",
+          "row",
+          "row"
+        ],
+        "reuses": 6
+      },
+      {
+        "cold_plan_misses": 3,
+        "executions": 5,
+        "phase": "publication_3",
+        "programs": [
+          "row",
+          "update",
+          "clock",
+          "row",
+          "row"
+        ],
+        "reuses": 2
+      }
+    ],
+    "sqlite": "3.46.1",
+    "total_steps_in_tracked_set": 17,
+    "tracked_plan_compiles": 7
+  },
+  "early_prepare": {
+    "auto_reprepare": 0,
+    "final_bytes": 16384,
+    "final_sha256": "0b7b5e7e7dac7f7b610a2d80bffa07caa3a798e776f3a2a6b0874f8919b53d63",
+    "open_calls": 3,
+    "prepares_at_open": [
+      {
+        "changes": 0,
+        "prepared": 5,
+        "read_snapshot": true,
+        "steps": 0
+      },
+      {
+        "changes": 0,
+        "prepared": 5,
+        "read_snapshot": true,
+        "steps": 0
+      },
+      {
+        "changes": 0,
+        "prepared": 5,
+        "read_snapshot": true,
+        "steps": 0
+      }
+    ],
+    "publication_notes": [
+      {
+        "cold_plan_misses": 0,
+        "executions": 6,
+        "phase": "publication_1",
+        "programs": [
+          "row",
+          "counts",
+          "insert",
+          "clock",
+          "row",
+          "row"
+        ],
+        "reuses": 6
+      },
+      {
+        "cold_plan_misses": 0,
+        "executions": 6,
+        "phase": "publication_2",
+        "programs": [
+          "row",
+          "counts",
+          "insert",
+          "clock",
+          "row",
+          "row"
+        ],
+        "reuses": 6
+      },
+      {
+        "cold_plan_misses": 0,
+        "executions": 5,
+        "phase": "publication_3",
+        "programs": [
+          "row",
+          "update",
+          "clock",
+          "row",
+          "row"
+        ],
+        "reuses": 5
+      }
+    ],
+    "sqlite": "3.46.1",
+    "total_steps_in_tracked_set": 17,
+    "tracked_plan_compiles": 15
+  },
+  "equality": "publication SQL, args, order and final bytes",
+  "prior": {
+    "auto_reprepare": 0,
+    "final_bytes": 16384,
+    "final_sha256": "0b7b5e7e7dac7f7b610a2d80bffa07caa3a798e776f3a2a6b0874f8919b53d63",
+    "open_calls": 3,
+    "prepares_at_open": [],
+    "publication_notes": [
+      {
+        "cold_plan_misses": 4,
+        "executions": 6,
+        "phase": "publication_1",
+        "programs": [
+          "row",
+          "counts",
+          "insert",
+          "clock",
+          "row",
+          "row"
+        ],
+        "reuses": 2
+      },
+      {
+        "cold_plan_misses": 3,
+        "executions": 6,
+        "phase": "publication_2",
+        "programs": [
+          "row",
+          "counts",
+          "insert",
+          "clock",
+          "row",
+          "row"
+        ],
+        "reuses": 3
+      },
+      {
+        "cold_plan_misses": 3,
+        "executions": 5,
+        "phase": "publication_3",
+        "programs": [
+          "row",
+          "update",
+          "clock",
+          "row",
+          "row"
+        ],
+        "reuses": 2
+      }
+    ],
+    "sqlite": "3.46.1",
+    "total_steps_in_tracked_set": 17,
+    "tracked_plan_compiles": 10
+  },
+  "scope": "SQLite preparation counts, synthetic fixed-length fields. No Rust, signatures, TCP or durations.",
+  "tracked": [
+    "row",
+    "counts",
+    "insert",
+    "update",
+    "clock"
+  ],
+  "unchanged_publication_sql_calls": 101
+}

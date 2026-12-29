@@ -1,0 +1,201 @@
+--- a/trillionnium/crates/trnm-data-availability/src/cell/discovery/directory.rs
++++ b/trillionnium/crates/trnm-data-availability/src/cell/discovery/directory.rs
+@@ -26,6 +26,28 @@
+ const MAX_PAGES: u64 = 4096;
+ const META: &str="CREATE TABLE discovery_meta_v1 (singleton INTEGER PRIMARY KEY CHECK(singleton=1),context BLOB NOT NULL CHECK(length(context)=128),clock BLOB NOT NULL CHECK(length(clock)=8),revision BLOB NOT NULL CHECK(length(revision)=8)) STRICT";
+ const RECORDS: &str="CREATE TABLE discovery_providers_v1 (manifest BLOB NOT NULL CHECK(length(manifest)=32),owner BLOB NOT NULL CHECK(length(owner)=32),sequence BLOB NOT NULL CHECK(length(sequence)=8),wire BLOB NOT NULL CHECK(length(wire)=335),digest BLOB NOT NULL CHECK(length(digest)=32),source BLOB NOT NULL CHECK(length(source)=17),prefix BLOB NOT NULL CHECK(length(prefix)=17),PRIMARY KEY(manifest,owner)) STRICT";
++
++const READ_PROVIDER: &str = "SELECT substr(sequence,1,9),substr(wire,1,336),substr(digest,1,33),substr(source,1,18),substr(prefix,1,18) FROM discovery_providers_v1 WHERE manifest=?1 AND owner=?2";
++const COUNT_PROVIDER_LIMITS: &str = "SELECT count(*),coalesce(sum(owner=?1),0),coalesce(sum(manifest=?2),0),coalesce(sum(source=?3),0),coalesce(sum(prefix=?4),0) FROM discovery_providers_v1";
++const INSERT_PROVIDER: &str = "INSERT INTO discovery_providers_v1 VALUES(?1,?2,?3,?4,?5,?6,?7)";
++const UPDATE_PROVIDER: &str = "UPDATE discovery_providers_v1 SET sequence=?1,wire=?2,digest=?3 WHERE manifest=?4 AND owner=?5 AND sequence=?6 AND digest=?7";
++const UPDATE_CLOCK: &str = "UPDATE discovery_meta_v1 SET clock=?1,revision=?2 WHERE singleton=1 AND clock=?3 AND revision=?4";
++
++#[cfg(unix)]
++fn prepare_publication(db: &Connection) -> CellResultV1<()> {
++    // Only compile these fixed programs. Do not bind, step or retain a snapshot.
++    // Every request still checks out its own statement and binds all parameters.
++    for sql in [
++        READ_PROVIDER,
++        COUNT_PROVIDER_LIMITS,
++        INSERT_PROVIDER,
++        UPDATE_PROVIDER,
++        UPDATE_CLOCK,
++    ] {
++        drop(db.prepare_cached(sql)?);
++    }
++    Ok(())
++}
+ 
+ #[derive(Clone, Debug, Eq, PartialEq)]
+ pub struct CellProviderDirectoryUsageV1 {
+@@ -135,6 +157,7 @@
+         let readback = db.transaction()?;
+         validate_schema(&readback)?;
+         let (_, revision) = metadata(&readback, context)?;
++        prepare_publication(&readback)?;
+         readback.commit()?;
+         check_identity(&path, &identity)?;
+         Ok(Self {
+@@ -252,10 +275,30 @@
+                 if record.statement.sequence == old.statement.sequence {
+                     require(prior.wire == wire, "discovery sequence equivocation")?;
+                 } else {
+-                    require(tx.execute("UPDATE discovery_providers_v1 SET sequence=?1,wire=?2,digest=?3 WHERE manifest=?4 AND owner=?5 AND sequence=?6 AND digest=?7",params![sequence.as_slice(),&wire,digest.as_slice(),record.statement.request.manifest.as_slice(),record.statement.owner.as_slice(),prior.sequence.to_be_bytes().as_slice(),prior.digest.as_slice()])?==1,"discovery sequence CAS")?;
++                    require(
++                        tx.prepare_cached(UPDATE_PROVIDER)?.execute(params![
++                            sequence.as_slice(),
++                            &wire,
++                            digest.as_slice(),
++                            record.statement.request.manifest.as_slice(),
++                            record.statement.owner.as_slice(),
++                            prior.sequence.to_be_bytes().as_slice(),
++                            prior.digest.as_slice()
++                        ])? == 1,
++                        "discovery sequence CAS",
++                    )?;
+                 }
+             } else {
+-                let counts:(u64,u64,u64,u64,u64)=tx.query_row("SELECT count(*),coalesce(sum(owner=?1),0),coalesce(sum(manifest=?2),0),coalesce(sum(source=?3),0),coalesce(sum(prefix=?4),0) FROM discovery_providers_v1",params![record.statement.owner.as_slice(),record.statement.request.manifest.as_slice(),origin.as_slice(),prefix.as_slice()],|r|Ok((r.get(0)?,r.get(1)?,r.get(2)?,r.get(3)?,r.get(4)?)))?;
++                let counts: (u64, u64, u64, u64, u64) =
++                    tx.prepare_cached(COUNT_PROVIDER_LIMITS)?.query_row(
++                        params![
++                            record.statement.owner.as_slice(),
++                            record.statement.request.manifest.as_slice(),
++                            origin.as_slice(),
++                            prefix.as_slice()
++                        ],
++                        |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?, r.get(4)?)),
++                    )?;
+                 require(
+                     counts.0 < MAX_IDENTITIES
+                         && counts.1 < MAX_OWNER
+@@ -265,18 +308,15 @@
+                     "discovery identity capacity",
+                 )?;
+                 require(
+-                    tx.execute(
+-                        "INSERT INTO discovery_providers_v1 VALUES(?1,?2,?3,?4,?5,?6,?7)",
+-                        params![
+-                            record.statement.request.manifest.as_slice(),
+-                            record.statement.owner.as_slice(),
+-                            sequence.as_slice(),
+-                            &wire,
+-                            digest.as_slice(),
+-                            origin.as_slice(),
+-                            prefix.as_slice()
+-                        ],
+-                    )? == 1,
++                    tx.prepare_cached(INSERT_PROVIDER)?.execute(params![
++                        record.statement.request.manifest.as_slice(),
++                        record.statement.owner.as_slice(),
++                        sequence.as_slice(),
++                        &wire,
++                        digest.as_slice(),
++                        origin.as_slice(),
++                        prefix.as_slice()
++                    ])? == 1,
+                     "discovery record insert",
+                 )?;
+             }
+@@ -513,7 +553,7 @@
+         })
+         .collect()
+ }
+-// Keep only compiled SELECTs for row, metadata and schema reads. Each
++// Store only plans, never row, metadata or schema results. Each
+ // invocation binds its own values and steps against the current snapshot.
+ // PRAGMAs stay uncached and every post-commit read uses a new transaction.
+ type RawStored = (Vec<u8>, Vec<u8>, Vec<u8>, Vec<u8>, Vec<u8>);
+@@ -522,7 +562,12 @@
+     manifest: CellDigestV1,
+     owner: CellDigestV1,
+ ) -> CellResultV1<Option<Stored>> {
+-    let raw:Option<RawStored>=db.prepare_cached("SELECT substr(sequence,1,9),substr(wire,1,336),substr(digest,1,33),substr(source,1,18),substr(prefix,1,18) FROM discovery_providers_v1 WHERE manifest=?1 AND owner=?2")?.query_row(params![manifest.as_slice(),owner.as_slice()],|r|Ok((r.get(0)?,r.get(1)?,r.get(2)?,r.get(3)?,r.get(4)?))).optional()?;
++    let raw: Option<RawStored> = db
++        .prepare_cached(READ_PROVIDER)?
++        .query_row(params![manifest.as_slice(), owner.as_slice()], |r| {
++            Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?, r.get(4)?))
++        })
++        .optional()?;
+     raw.map(|(sequence, wire, digest, source, prefix)| {
+         let out = Stored {
+             sequence: u64::from_be_bytes(fixed(sequence)?),
+@@ -565,7 +610,15 @@
+     let next = revision
+         .checked_add(1)
+         .ok_or(CellErrorV1::Invalid("discovery revision overflow"))?;
+-    require(db.execute("UPDATE discovery_meta_v1 SET clock=?1,revision=?2 WHERE singleton=1 AND clock=?3 AND revision=?4",params![now.to_be_bytes().as_slice(),next.to_be_bytes().as_slice(),clock.to_be_bytes().as_slice(),revision.to_be_bytes().as_slice()])?==1,"discovery clock CAS")?;
++    require(
++        db.prepare_cached(UPDATE_CLOCK)?.execute(params![
++            now.to_be_bytes().as_slice(),
++            next.to_be_bytes().as_slice(),
++            clock.to_be_bytes().as_slice(),
++            revision.to_be_bytes().as_slice()
++        ])? == 1,
++        "discovery clock CAS",
++    )?;
+     Ok(next)
+ }
+ fn validate_schema(db: &Connection) -> CellResultV1<()> {
+@@ -861,3 +914,60 @@
+     check(&final_owner, 3, &[&second, &next]);
+     assert_eq!(final_owner.state.lock().unwrap().db.total_changes(), 0);
+ }
++
++#[cfg(all(test, unix))]
++#[test]
++fn publication_plans_do_not_publish_or_skip_the_clock_on_replay() {
++    let temp = tempfile::tempdir().unwrap();
++    let path = temp.path().join("directory");
++    let (owner, first, next, now) = deadline_fixture::fixture(&path);
++    let pin = first.statement.request;
++    let context = pin.context;
++    let author = first.statement.owner;
++    let warm = |d: &CellProviderDirectoryV1, changes: u64| {
++        let state = d.state.lock().unwrap();
++        assert!(state.db.is_autocommit());
++        assert_eq!(state.db.total_changes(), changes);
++        let before = metadata(&state.db, context).unwrap();
++        let row = stored(&state.db, pin.manifest, author).unwrap();
++        prepare_publication(&state.db).unwrap();
++        assert!(state.db.is_autocommit());
++        assert_eq!(state.db.total_changes(), changes);
++        assert_eq!(metadata(&state.db, context).unwrap(), before);
++        assert!(stored(&state.db, pin.manifest, author).unwrap() == row);
++    };
++    let confirm = |record: &CellProviderRecordV1, revision: u64| {
++        let db = Connection::open_with_flags(&path, OpenFlags::SQLITE_OPEN_READ_ONLY).unwrap();
++        assert_eq!(metadata(&db, context).unwrap(), (now, revision));
++        let current = stored(&db, pin.manifest, author).unwrap().unwrap();
++        assert_eq!(current.wire, record.encode());
++        assert_eq!(current.record().unwrap(), *record);
++    };
++    let publish = |d: &CellProviderDirectoryV1, record: &CellProviderRecordV1| {
++        record.verify_signature().unwrap();
++        let deadline = Instant::now() + Duration::from_secs(10);
++        d.accept_verified(record, record.statement.endpoint.ip(), now, deadline)
++            .unwrap();
++    };
++    warm(&owner, 1);
++    assert_eq!(owner.usage().unwrap().retained_identities, 0);
++    publish(&owner, &first);
++    confirm(&first, 1);
++    warm(&owner, 3);
++    drop(owner);
++
++    let reopened = CellProviderDirectoryV1::open(&path, context).unwrap();
++    warm(&reopened, 0);
++    publish(&reopened, &first);
++    confirm(&first, 2);
++    warm(&reopened, 1);
++    publish(&reopened, &next);
++    confirm(&next, 3);
++    warm(&reopened, 3);
++    drop(reopened);
++
++    let final_owner = CellProviderDirectoryV1::open(&path, context).unwrap();
++    warm(&final_owner, 0);
++    confirm(&next, 3);
++    assert_eq!(final_owner.usage().unwrap().retained_identities, 1);
++}

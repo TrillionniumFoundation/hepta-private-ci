@@ -1,0 +1,490 @@
+{
+  "native": {
+    "all_164_failed": [
+      1,
+      2,
+      3,
+      14,
+      15,
+      16
+    ],
+    "archive_164": {
+      "archive_sha256": "4ccd00aae2801f3f82415443f32f2a87c0b7011a117f05896a7f3c38f1483b35",
+      "bytes": 3880,
+      "journal_sha256": "a403e0cd80ff0068fa57631b48468b9bb4cd1bfa7ba6bf1e6d8da8b6712f1ceb",
+      "payload_bytes": 17653,
+      "payload_sha256": "0e372c9ac82e57613a51b45d73e4de8b89c7f043d657c498d8066ad1b581f518"
+    },
+    "archive_175": {
+      "archive_sha256": "c8ec90fd9fb614ed5a2de38ea012f429b29864619759c7d473adb6fa8294f0c6",
+      "bytes": 3260,
+      "journal_sha256": "f06def5c429c401b33ddfd608566ebf83000215bb378c844712556567c44577b",
+      "payload_bytes": 15125,
+      "payload_sha256": "fc8d9ebad36f2706141d9de368bd46e286ee44d8c20c41d745a2504373f00d3d"
+    },
+    "calls": [
+      {
+        "elapsed_ns": 114253026,
+        "rc": 0,
+        "selector": "cell::discovery::directory::publication_plans_do_not_publish_or_skip_the_clock_on_replay",
+        "sha256": "c719493421ca903267b947cd761b53245c234f8589806c9659eb91c5871ecd3c"
+      },
+      {
+        "elapsed_ns": 364864724,
+        "rc": 0,
+        "selector": "cell::discovery::directory::first_publication_rebinds_reads_and_reopens_without_metadata_writes",
+        "sha256": "d85832243dcd3c7a4ba58df6e08b660effff1336f11d2a043003a498f6aa06ae"
+      },
+      {
+        "elapsed_ns": 615145532,
+        "rc": 0,
+        "selector": "cell::discovery::directory::deadline_tests::lookup_commit_contention_keeps_original_deadline",
+        "sha256": "17c33d9a3e0c943aa7bcf9007f5cdf0856ac1008673fd0adf8abef649b24ddc6"
+      },
+      {
+        "elapsed_ns": 364614495,
+        "rc": 0,
+        "selector": "cell::discovery::directory::deadline_tests::lookup_owner_contention_keeps_original_deadline",
+        "sha256": "0738c828468025d69f43a85be2cd743800ceb9735f3604a70c8f94eb50f98972"
+      },
+      {
+        "elapsed_ns": 2218555616,
+        "rc": 0,
+        "selector": "cell::discovery::directory::deadline_tests::lookup_writer_contention_keeps_original_deadline",
+        "sha256": "96e7a78d9e5fd3b42d207c9c0566e7c6ee3b71a63ea0bcf3f3fc61742839fbdd"
+      },
+      {
+        "elapsed_ns": 765702262,
+        "rc": 0,
+        "selector": "cell::discovery::directory::deadline_tests::publish_commit_contention_keeps_original_deadline",
+        "sha256": "213379ea79639a00d6ed8166d7901fb14153ec4c8448fa3fe062aacba843a5e5"
+      },
+      {
+        "elapsed_ns": 214208147,
+        "rc": 0,
+        "selector": "cell::discovery::directory::deadline_tests::publish_owner_contention_keeps_original_deadline",
+        "sha256": "9b3cad83b8de4bed9b4a081c94870e9682c61ba3f5a3849cabb3c99e28d5e638"
+      },
+      {
+        "elapsed_ns": 264509904,
+        "rc": 0,
+        "selector": "cell::discovery::directory::deadline_tests::publish_writer_contention_keeps_original_deadline",
+        "sha256": "7e2b58d8221cc7b6c6f332c1ccbe2d4516c8860f5e2e778ae2f3499b55f8f0a5"
+      },
+      {
+        "elapsed_ns": 217817225,
+        "rc": 0,
+        "selector": "cell::discovery::directory::same_clock_tests::server_lookup_reuses_only_a_confirmed_clock_and_rechecks_after_reopen",
+        "sha256": "be071b0b4dd1ff2d28d75b95e048ac5d92ebdde095be7d7683e34f4e94e80f34"
+      },
+      {
+        "elapsed_ns": 164493689,
+        "rc": 0,
+        "selector": "cell::discovery::directory::same_clock_tests::server_lookup_still_waits_for_commit_and_preserves_the_original_deadline",
+        "sha256": "c84a9487563b168f85fc1984a992649f7f71d60612d136d3ea2945368fcafcbe"
+      },
+      {
+        "elapsed_ns": 916606552,
+        "rc": 0,
+        "selector": "cell::discovery::tests::discovery_and_cell_requests_share_original_connection_and_actual_byte_budgets",
+        "sha256": "edd88eceb99eb155b4afa5bdeaaec8f6092d4d65ae8c19fb0c61405342317d5f"
+      },
+      {
+        "elapsed_ns": 916085266,
+        "rc": 0,
+        "selector": "cell::discovery::tests::provider_identity_survives_budget_refusal_and_consumer_process_restart",
+        "sha256": "c6bec8ca2383c9dad0608e662bbf836723546f839dc1e558b936590f5cb1202c"
+      },
+      {
+        "elapsed_ns": 464951861,
+        "rc": 101,
+        "selector": "cell::discovery::tests::first_manifest_read_preserves_cold_warm_status_and_exact_rejection_counts",
+        "sha256": "8580b0deeddbc409a05b8221e80dcb6b9180c84bebae2d1689aadef19d74723c"
+      }
+    ],
+    "client_exchange_175": [
+      [
+        {
+          "bytes": 41,
+          "call_in_output": 1,
+          "elapsed_ns": 160381549,
+          "excess_over_200ms_ns": 0,
+          "failure": null,
+          "local_ordinal": 1,
+          "stage": "complete"
+        }
+      ],
+      [
+        {
+          "bytes": 41,
+          "call_in_output": 1,
+          "elapsed_ns": 22405197,
+          "excess_over_200ms_ns": 0,
+          "failure": null,
+          "local_ordinal": 1,
+          "stage": "complete"
+        },
+        {
+          "bytes": 41,
+          "call_in_output": 2,
+          "elapsed_ns": 17936709,
+          "excess_over_200ms_ns": 0,
+          "failure": null,
+          "local_ordinal": 1,
+          "stage": "complete"
+        }
+      ],
+      [
+        {
+          "bytes": 0,
+          "call_in_output": 1,
+          "elapsed_ns": 208273092,
+          "excess_over_200ms_ns": 8273092,
+          "failure": "WouldBlock-11",
+          "local_ordinal": 1,
+          "stage": "reply_header"
+        }
+      ]
+    ],
+    "discovery_164_passed": 9,
+    "discovery_164_total": 12,
+    "failed_index": 12,
+    "header_failure_175": "first observed announcement, no bytes, no known server phase",
+    "outer": {
+      "binary_sha256": "61f90cdc84c973de0b3024af71d699d76f93f57abe00c20151a5acbbdc28c8c5",
+      "exit": 0,
+      "host": "rog",
+      "roster_count": 1001,
+      "roster_sha256": "2901ed23b8ce8569c28c5fb2ec5f2c57b047c5cdcea83f8444e89ba3044d4ab3",
+      "source_log_sha256": "ce19f47ed22dc3336f317a0227b2d159019ade61edb5e5216d6344f4f3d16d69",
+      "steps": [
+        {
+          "label": "first-dev",
+          "rc": 0,
+          "sha256": "f51ceac1fc2202accfb96597ce1ecf1f1760dabd384bb89da4fbcdb4d41ae750",
+          "size": 183
+        },
+        {
+          "label": "first-rustfmt",
+          "rc": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0
+        },
+        {
+          "label": "first-format",
+          "rc": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0
+        },
+        {
+          "label": "staged-first",
+          "rc": 0,
+          "sha256": "f3a2fd17c8632ed3aee1565d80de6fc4b6a9faf5d8dd76bd05d33e8fa4dada80",
+          "size": 186
+        },
+        {
+          "label": "build-first",
+          "rc": 0,
+          "sha256": "36cdf576f706f7aa8fd368e093689ab2a9fdf13a33d558f01cbbffb96c76a029",
+          "size": 3299
+        },
+        {
+          "label": "first-lint",
+          "rc": 0,
+          "sha256": "06d9d151dbf662f74e0a76dd3f5576aee51de2c4239a1b33f6384f4c4f82c796",
+          "size": 2253
+        }
+      ],
+      "terminal": 101
+    },
+    "passed": 12,
+    "reference_exchange_164": [
+      [
+        {
+          "bytes": 0,
+          "call_in_output": 1,
+          "elapsed_ns": 201383322,
+          "excess_over_200ms_ns": 1383322,
+          "failure": "WouldBlock-11",
+          "local_ordinal": 1,
+          "stage": "reply_header"
+        }
+      ],
+      [
+        {
+          "bytes": 0,
+          "call_in_output": 1,
+          "elapsed_ns": 205122089,
+          "excess_over_200ms_ns": 5122089,
+          "failure": "WouldBlock-11",
+          "local_ordinal": 1,
+          "stage": "reply_header"
+        }
+      ],
+      [
+        {
+          "bytes": 0,
+          "call_in_output": 1,
+          "elapsed_ns": 202385815,
+          "excess_over_200ms_ns": 2385815,
+          "failure": "WouldBlock-11",
+          "local_ordinal": 1,
+          "stage": "reply_header"
+        }
+      ]
+    ],
+    "retained_consumer_children": 2,
+    "same_selectors": 12,
+    "server_175_commit": null,
+    "total": 13
+  },
+  "prior": {
+    "archived_announcements": [
+      {
+        "after_commit_ns": 46018,
+        "announcement": "io",
+        "commit_end_minus_client_return_ns": 626787212,
+        "commit_ns": 773628982,
+        "commit_result": "ok",
+        "group": "machine-1/final-B",
+        "observed_frame_bytes": 9,
+        "outer_test_exit": 101,
+        "prior_to_commit_ns": 50832426,
+        "readback_entered": false,
+        "server_result": "absolute_deadline",
+        "server_write": "io",
+        "sync_total_ns": null
+      },
+      {
+        "after_commit_ns": 48611,
+        "announcement": "io",
+        "commit_end_minus_client_return_ns": 186028777,
+        "commit_ns": 381086501,
+        "commit_result": "ok",
+        "group": "machine-1/final-B",
+        "observed_frame_bytes": 9,
+        "outer_test_exit": 101,
+        "prior_to_commit_ns": 4779927,
+        "readback_entered": false,
+        "server_result": "absolute_deadline",
+        "server_write": "io",
+        "sync_total_ns": null
+      },
+      {
+        "after_commit_ns": 240952,
+        "announcement": "ok",
+        "commit_end_minus_client_return_ns": -301996,
+        "commit_ns": 6125538,
+        "commit_result": "ok",
+        "group": "machine-2/final-B",
+        "observed_frame_bytes": 41,
+        "outer_test_exit": 0,
+        "prior_to_commit_ns": 410980,
+        "readback_entered": true,
+        "server_result": "ok",
+        "server_write": "ok",
+        "sync_total_ns": null
+      },
+      {
+        "after_commit_ns": 137588,
+        "announcement": "ok",
+        "commit_end_minus_client_return_ns": -238797,
+        "commit_ns": 3091423,
+        "commit_result": "ok",
+        "group": "machine-2/final-B",
+        "observed_frame_bytes": 41,
+        "outer_test_exit": 0,
+        "prior_to_commit_ns": 598151,
+        "readback_entered": true,
+        "server_result": "ok",
+        "server_write": "ok",
+        "sync_total_ns": null
+      },
+      {
+        "after_commit_ns": 2839515,
+        "announcement": "ok",
+        "commit_end_minus_client_return_ns": -5886015,
+        "commit_ns": 89141829,
+        "commit_result": "ok",
+        "group": "machine-1/sampling-sync",
+        "observed_frame_bytes": 41,
+        "outer_test_exit": 101,
+        "prior_to_commit_ns": 2445541,
+        "readback_entered": true,
+        "server_result": "ok",
+        "server_write": "ok",
+        "sync_total_ns": 86605000
+      },
+      {
+        "after_commit_ns": 3017523,
+        "announcement": "ok",
+        "commit_end_minus_client_return_ns": -5881557,
+        "commit_ns": 100847974,
+        "commit_result": "ok",
+        "group": "machine-1/sampling-sync",
+        "observed_frame_bytes": 41,
+        "outer_test_exit": 101,
+        "prior_to_commit_ns": 2219031,
+        "readback_entered": true,
+        "server_result": "ok",
+        "server_write": "ok",
+        "sync_total_ns": 98721000
+      },
+      {
+        "after_commit_ns": 2680007,
+        "announcement": "ok",
+        "commit_end_minus_client_return_ns": -5278033,
+        "commit_ns": 101671289,
+        "commit_result": "ok",
+        "group": "machine-1/sampling-sync",
+        "observed_frame_bytes": 41,
+        "outer_test_exit": 0,
+        "prior_to_commit_ns": 2881328,
+        "readback_entered": true,
+        "server_result": "ok",
+        "server_write": "ok",
+        "sync_total_ns": 97814000
+      },
+      {
+        "after_commit_ns": 1030854,
+        "announcement": "io",
+        "commit_end_minus_client_return_ns": 843636401,
+        "commit_ns": 1043006784,
+        "commit_result": "ok",
+        "group": "machine-1/sampling-sync",
+        "observed_frame_bytes": 9,
+        "outer_test_exit": 101,
+        "prior_to_commit_ns": 3072629,
+        "readback_entered": false,
+        "server_result": "absolute_deadline",
+        "server_write": "io",
+        "sync_total_ns": 995336000
+      },
+      {
+        "after_commit_ns": 669526,
+        "announcement": "ok",
+        "commit_end_minus_client_return_ns": -1289580,
+        "commit_ns": 15467069,
+        "commit_result": "ok",
+        "group": "machine-2/sampling-sync",
+        "observed_frame_bytes": 41,
+        "outer_test_exit": 0,
+        "prior_to_commit_ns": 962606,
+        "readback_entered": true,
+        "server_result": "ok",
+        "server_write": "ok",
+        "sync_total_ns": 14873000
+      },
+      {
+        "after_commit_ns": 565571,
+        "announcement": "ok",
+        "commit_end_minus_client_return_ns": -1083633,
+        "commit_ns": 21428774,
+        "commit_result": "ok",
+        "group": "machine-2/sampling-sync",
+        "observed_frame_bytes": 41,
+        "outer_test_exit": 0,
+        "prior_to_commit_ns": 572223,
+        "readback_entered": true,
+        "server_result": "ok",
+        "server_write": "ok",
+        "sync_total_ns": 20244000
+      },
+      {
+        "after_commit_ns": 620614,
+        "announcement": "ok",
+        "commit_end_minus_client_return_ns": -1120282,
+        "commit_ns": 24779200,
+        "commit_result": "ok",
+        "group": "machine-2/sampling-sync",
+        "observed_frame_bytes": 41,
+        "outer_test_exit": 0,
+        "prior_to_commit_ns": 583054,
+        "readback_entered": true,
+        "server_result": "ok",
+        "server_write": "ok",
+        "sync_total_ns": 24224000
+      },
+      {
+        "after_commit_ns": 397045,
+        "announcement": "ok",
+        "commit_end_minus_client_return_ns": -916900,
+        "commit_ns": 20427024,
+        "commit_result": "ok",
+        "group": "machine-2/sampling-sync",
+        "observed_frame_bytes": 41,
+        "outer_test_exit": 0,
+        "prior_to_commit_ns": 952037,
+        "readback_entered": true,
+        "server_result": "ok",
+        "server_write": "ok",
+        "sync_total_ns": 19870000
+      }
+    ],
+    "attribution_to_175": false,
+    "commit_exceeds_200ms": 3,
+    "commit_succeeded_without_readback": 3,
+    "longest_measured_sync_excess_ns": 795336000,
+    "observed_publications": 12
+  },
+  "published": false,
+  "release_ready": false,
+  "scope": {
+    "draft_patch": "106b6c77bfaf8fb90fdf0d4ea37082b704ddb095c230996cbaf803979fdd3243",
+    "early_plans": [
+      "READ_PROVIDER",
+      "COUNT_PROVIDER_LIMITS",
+      "INSERT_PROVIDER",
+      "UPDATE_PROVIDER",
+      "UPDATE_CLOCK"
+    ],
+    "formatted_patch": "cc3e274483acbde1d0485f658cb668090bca26758a1519239d622adac2cf5de4",
+    "formatted_sha256": "6cedf0107ebb6b4c0b7ecba930f13161476af6194f1b3e9985a0fcf521a42c5a",
+    "original_blob": "f26775106504ce1eab9d8170e2d72f895eac3dd1",
+    "parent": "b701c4de3fa7dc8965cab0d75e7b7cb244954305",
+    "parent_tree": "573c14646c086c0c1eae169bc01ffb5ffc0a5ff0",
+    "path": "trillionnium/crates/trnm-data-availability/src/cell/discovery/directory.rs",
+    "production": false,
+    "queries": 13,
+    "source_receipt_only": true,
+    "tested_blob": "6f43bee4e7fca0d4bcd10cb58001ff94f8341753",
+    "tested_tree": "a33c905179b7f69674c39ac8b190e3a8de8eb586",
+    "typed_bindings": 6
+  },
+  "sqlite": {
+    "details": {
+      "cache_only": {
+        "compilations_at_open": 0,
+        "compilations_in_publication": [
+          4,
+          0,
+          3
+        ],
+        "tracked_compilations": 7
+      },
+      "early_prepare": {
+        "compilations_at_open": 15,
+        "compilations_in_publication": [
+          0,
+          0,
+          0
+        ],
+        "tracked_compilations": 15
+      },
+      "prior": {
+        "compilations_at_open": 0,
+        "compilations_in_publication": [
+          4,
+          3,
+          3
+        ],
+        "tracked_compilations": 10
+      }
+    },
+    "final_bytes": 16384,
+    "final_sha256": "0b7b5e7e7dac7f7b610a2d80bffa07caa3a798e776f3a2a6b0874f8919b53d63",
+    "latency_claim": false,
+    "statement_calls_checked": 101,
+    "tracked_executions": 17
+  }
+}

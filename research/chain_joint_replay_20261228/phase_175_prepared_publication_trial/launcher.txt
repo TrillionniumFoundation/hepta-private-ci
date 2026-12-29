@@ -1,0 +1,109 @@
+device='rog'
+import sys,base64,zlib
+r=base/'r4' if device=='rog'else base
+w=r/'step120-capacity'
+s=w/'source'
+tmp=w/'tmp'
+t=s/'trillionnium/crates/trnm-data-availability/tests'
+os.environ.update(PATH=str(Path.home()/'.cargo/bin')+':'+os.environ['PATH'],PYTHONDONTWRITEBYTECODE='1',RUSTUP_OFFLINE='1',CARGO_HOME=str(w/'cargo' if device=='rog' else Path.home()/'.cargo'),CARGO_TARGET_DIR=str(w/'artifacts'),CARGO_NET_OFFLINE='true',GIT_NO_LAZY_FETCH='1',GIT_ALLOW_PROTOCOL='file',GIT_OPTIONAL_LOCKS='0',CARGO_TERM_COLOR='never',CARGO_INCREMENTAL='0',CARGO_PROFILE_DEV_DEBUG='0',CARGO_PROFILE_TEST_DEBUG='0',CARGO_BUILD_JOBS='1',TMPDIR=str(tmp),TMP=str(tmp),TEMP=str(tmp))
+
+def git(*args):return run('git',*args,cwd=s).strip()
+def identity():
+ tree=git('write-tree','--missing-ok')
+ present=missing=0
+ for line in run('git','ls-files','-s','-z',cwd=s).split('\0')[:-1]:
+  idx,name=line.split('\t',1)
+  mode,h,slot=idx.split()
+  p=s/name
+  assert slot=='0'
+  if not p.exists() and not p.is_symlink():
+   assert name.startswith('evidence/'),name
+   missing+=1;continue
+  b=os.fsencode(os.readlink(p))if p.is_symlink()else p.read_bytes()
+  assert ('120000' if p.is_symlink() else '100755' if p.stat().st_mode&0o111 else '100644')==mode,name
+  assert hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()==h,name
+  present+=1
+ print('tree',tree,present,missing,flush=True)
+ assert present in (5693,5694,5695) and missing==36222
+ return tree
+
+
+def lock():assert pin((s/'trillionnium/Cargo.lock').read_bytes())=='86aa87b12d7299990b368a0c07b1236bce99b1f43c5f58482c2adf0266f9a25e'
+def execute(label,cmd):
+ logfile=w/(label+'.log')
+ print('begin',label,time.strftime('%FT%TZ',time.gmtime()),flush=True)
+ with logfile.open('xb')as fd:v=subprocess.run(cmd,cwd=s,stdout=fd,stderr=subprocess.STDOUT,timeout=4800)
+ b=logfile.read_bytes()
+ with (w/'calls.jsonl').open('a') as f:f.write(json.dumps(dict(cmd=cmd,log=logfile.name,size=len(b),sha256=pin(b),rc=v.returncode))+'\n')
+ print(label,v.returncode,len(b),pin(b),b.decode(errors='replace')[-(900 if v.returncode else 280):],time.strftime('%FT%TZ',time.gmtime()),flush=True)
+ assert v.returncode==0
+args=['--locked','--offline','--manifest-path','trillionnium/Cargo.toml','-p','trnm-data-availability']
+test=['cargo','test',*args,'--test','route_hot']
+parent='afbc1f953d34cbc86cfe687f254ce94db068b111'
+sel='cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_initial_128_profile_accepts_complete_65_and_128_chunk_catalogs'
+lib=['cargo','test',*args,'--lib']
+def compile_case(label,tree):
+ lock()
+ assert identity()==tree
+ execute('staged-'+label,['bash','scripts/project-preflight.sh','--staged'])
+ execute('build-'+label,lib+['--no-run'])
+ [p]=[f for f in (w/'artifacts/debug/deps').glob('trnm_data_availability-*')if not f.suffix and f.is_file() and os.access(f,os.X_OK)]
+ case=w/('case-'+label);case.mkdir(mode=0o700)
+ path=case/p.name
+ with p.open('rb')as inf,path.open('xb')as out:shutil.copyfileobj(inf,out)
+ path.chmod(0o700)
+ roster=run(str(path),'--list','--format','terse',cwd=s)
+ assert roster.splitlines().count(sel+': test')==1
+ print('ready',label,path.name,pin(path.read_bytes()),pin(roster.encode()),len(roster.splitlines()),flush=True)
+ assert identity()==tree
+ return path
+def original(label,path,case=sel):
+ before=pin(path.read_bytes())
+ cmd=[str(path),case,'--exact','--nocapture','--test-threads=1']+(['--ignored']if case.endswith('consumer_process_restart')else [])
+ output=w/(label+'.log')
+ start=time.monotonic_ns()
+ with output.open('xb')as f:v=subprocess.run(cmd,cwd=t.parent,stdout=f,stderr=subprocess.STDOUT,timeout=560)
+ raw=output.read_bytes();rc=v.returncode
+ record=dict(label=label,binary=path.name,sha256=before,argv=cmd[1:],file=output.name,bytes=len(raw),output_sha256=pin(raw),rc=rc,elapsed_ns=time.monotonic_ns()-start)
+ with (w/'attempts.jsonl').open('a')as fd:fd.write(json.dumps(record)+'\n')
+ print('run',label,rc,pin(raw),raw.decode(errors='replace')[-800:],time.strftime('%FT%TZ',time.gmtime()),flush=True)
+ assert pin(path.read_bytes())==before and rc in (0,101)
+ assert ('test result: ok. 1 passed;' in raw.decode())==(rc==0)
+ return rc
+old=r/'step174-resume'
+w=r/'step175-plan'
+w.mkdir(mode=0o700)
+tmp=w/'tmp';tmp.mkdir(mode=0o700)
+os.environ.update(CARGO_TARGET_DIR=str(w/'artifacts'),TMPDIR=str(tmp),TMP=str(tmp),TEMP=str(tmp))
+label='first'
+s=w/label
+run('cp','-a','--reflink=auto',str(old/'batches'),str(s),timeout=1480)
+t=s/'trillionnium/crates/trnm-data-availability/tests'
+assert identity()=='573c14646c086c0c1eae169bc01ffb5ffc0a5ff0'
+execute(label+'-dev',['bash','scripts/project-preflight.sh','--dev'])
+name='trillionnium/crates/trnm-data-availability/src/cell/discovery/directory.rs'
+file=s/name
+assert not file.is_symlink() and git('hash-object',name)=='f26775106504ce1eab9d8170e2d72f895eac3dd1'
+patch="--- a/trillionnium/crates/trnm-data-availability/src/cell/discovery/directory.rs\n+++ b/trillionnium/crates/trnm-data-availability/src/cell/discovery/directory.rs\n@@ -26,6 +26,28 @@\n const MAX_PAGES: u64 = 4096;\n const META: &str=\"CREATE TABLE discovery_meta_v1 (singleton INTEGER PRIMARY KEY CHECK(singleton=1),context BLOB NOT NULL CHECK(length(context)=128),clock BLOB NOT NULL CHECK(length(clock)=8),revision BLOB NOT NULL CHECK(length(revision)=8)) STRICT\";\n const RECORDS: &str=\"CREATE TABLE discovery_providers_v1 (manifest BLOB NOT NULL CHECK(length(manifest)=32),owner BLOB NOT NULL CHECK(length(owner)=32),sequence BLOB NOT NULL CHECK(length(sequence)=8),wire BLOB NOT NULL CHECK(length(wire)=335),digest BLOB NOT NULL CHECK(length(digest)=32),source BLOB NOT NULL CHECK(length(source)=17),prefix BLOB NOT NULL CHECK(length(prefix)=17),PRIMARY KEY(manifest,owner)) STRICT\";\n+\n+const READ_PROVIDER: &str = \"SELECT substr(sequence,1,9),substr(wire,1,336),substr(digest,1,33),substr(source,1,18),substr(prefix,1,18) FROM discovery_providers_v1 WHERE manifest=?1 AND owner=?2\";\n+const COUNT_PROVIDER_LIMITS: &str = \"SELECT count(*),coalesce(sum(owner=?1),0),coalesce(sum(manifest=?2),0),coalesce(sum(source=?3),0),coalesce(sum(prefix=?4),0) FROM discovery_providers_v1\";\n+const INSERT_PROVIDER: &str = \"INSERT INTO discovery_providers_v1 VALUES(?1,?2,?3,?4,?5,?6,?7)\";\n+const UPDATE_PROVIDER: &str = \"UPDATE discovery_providers_v1 SET sequence=?1,wire=?2,digest=?3 WHERE manifest=?4 AND owner=?5 AND sequence=?6 AND digest=?7\";\n+const UPDATE_CLOCK: &str = \"UPDATE discovery_meta_v1 SET clock=?1,revision=?2 WHERE singleton=1 AND clock=?3 AND revision=?4\";\n+\n+#[cfg(unix)]\n+fn prepare_publication(db: &Connection) -> CellResultV1<()> {\n+    // Only compile these fixed programs. Do not bind, step or retain a snapshot.\n+    // Every request still checks out its own statement and binds all parameters.\n+    for sql in [\n+        READ_PROVIDER,\n+        COUNT_PROVIDER_LIMITS,\n+        INSERT_PROVIDER,\n+        UPDATE_PROVIDER,\n+        UPDATE_CLOCK,\n+    ] {\n+        drop(db.prepare_cached(sql)?);\n+    }\n+    Ok(())\n+}\n \n #[derive(Clone, Debug, Eq, PartialEq)]\n pub struct CellProviderDirectoryUsageV1 {\n@@ -135,6 +157,7 @@\n         let readback = db.transaction()?;\n         validate_schema(&readback)?;\n         let (_, revision) = metadata(&readback, context)?;\n+        prepare_publication(&readback)?;\n         readback.commit()?;\n         check_identity(&path, &identity)?;\n         Ok(Self {\n@@ -252,10 +275,29 @@\n                 if record.statement.sequence == old.statement.sequence {\n                     require(prior.wire == wire, \"discovery sequence equivocation\")?;\n                 } else {\n-                    require(tx.execute(\"UPDATE discovery_providers_v1 SET sequence=?1,wire=?2,digest=?3 WHERE manifest=?4 AND owner=?5 AND sequence=?6 AND digest=?7\",params![sequence.as_slice(),&wire,digest.as_slice(),record.statement.request.manifest.as_slice(),record.statement.owner.as_slice(),prior.sequence.to_be_bytes().as_slice(),prior.digest.as_slice()])?==1,\"discovery sequence CAS\")?;\n+                    require(\n+                        tx.prepare_cached(UPDATE_PROVIDER)?.execute(params![\n+                            sequence.as_slice(),\n+                            &wire,\n+                            digest.as_slice(),\n+                            record.statement.request.manifest.as_slice(),\n+                            record.statement.owner.as_slice(),\n+                            prior.sequence.to_be_bytes().as_slice(),\n+                            prior.digest.as_slice()\n+                        ])? == 1,\n+                        \"discovery sequence CAS\",\n+                    )?;\n                 }\n             } else {\n-                let counts:(u64,u64,u64,u64,u64)=tx.query_row(\"SELECT count(*),coalesce(sum(owner=?1),0),coalesce(sum(manifest=?2),0),coalesce(sum(source=?3),0),coalesce(sum(prefix=?4),0) FROM discovery_providers_v1\",params![record.statement.owner.as_slice(),record.statement.request.manifest.as_slice(),origin.as_slice(),prefix.as_slice()],|r|Ok((r.get(0)?,r.get(1)?,r.get(2)?,r.get(3)?,r.get(4)?)))?;\n+                let counts: (u64, u64, u64, u64, u64) = tx.prepare_cached(COUNT_PROVIDER_LIMITS)?.query_row(\n+                    params![\n+                        record.statement.owner.as_slice(),\n+                        record.statement.request.manifest.as_slice(),\n+                        origin.as_slice(),\n+                        prefix.as_slice()\n+                    ],\n+                    |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?, r.get(4)?)),\n+                )?;\n                 require(\n                     counts.0 < MAX_IDENTITIES\n                         && counts.1 < MAX_OWNER\n@@ -265,18 +307,15 @@\n                     \"discovery identity capacity\",\n                 )?;\n                 require(\n-                    tx.execute(\n-                        \"INSERT INTO discovery_providers_v1 VALUES(?1,?2,?3,?4,?5,?6,?7)\",\n-                        params![\n-                            record.statement.request.manifest.as_slice(),\n-                            record.statement.owner.as_slice(),\n-                            sequence.as_slice(),\n-                            &wire,\n-                            digest.as_slice(),\n-                            origin.as_slice(),\n-                            prefix.as_slice()\n-                        ],\n-                    )? == 1,\n+                    tx.prepare_cached(INSERT_PROVIDER)?.execute(params![\n+                        record.statement.request.manifest.as_slice(),\n+                        record.statement.owner.as_slice(),\n+                        sequence.as_slice(),\n+                        &wire,\n+                        digest.as_slice(),\n+                        origin.as_slice(),\n+                        prefix.as_slice()\n+                    ])? == 1,\n                     \"discovery record insert\",\n                 )?;\n             }\n@@ -513,7 +552,7 @@\n         })\n         .collect()\n }\n-// Keep only compiled SELECTs for row, metadata and schema reads. Each\n+// Store only plans, never row, metadata or schema results. Each\n // invocation binds its own values and steps against the current snapshot.\n // PRAGMAs stay uncached and every post-commit read uses a new transaction.\n type RawStored = (Vec<u8>, Vec<u8>, Vec<u8>, Vec<u8>, Vec<u8>);\n@@ -522,7 +561,12 @@\n     manifest: CellDigestV1,\n     owner: CellDigestV1,\n ) -> CellResultV1<Option<Stored>> {\n-    let raw:Option<RawStored>=db.prepare_cached(\"SELECT substr(sequence,1,9),substr(wire,1,336),substr(digest,1,33),substr(source,1,18),substr(prefix,1,18) FROM discovery_providers_v1 WHERE manifest=?1 AND owner=?2\")?.query_row(params![manifest.as_slice(),owner.as_slice()],|r|Ok((r.get(0)?,r.get(1)?,r.get(2)?,r.get(3)?,r.get(4)?))).optional()?;\n+    let raw: Option<RawStored> = db\n+        .prepare_cached(READ_PROVIDER)?\n+        .query_row(params![manifest.as_slice(), owner.as_slice()], |r| {\n+            Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?, r.get(4)?))\n+        })\n+        .optional()?;\n     raw.map(|(sequence, wire, digest, source, prefix)| {\n         let out = Stored {\n             sequence: u64::from_be_bytes(fixed(sequence)?),\n@@ -565,7 +609,15 @@\n     let next = revision\n         .checked_add(1)\n         .ok_or(CellErrorV1::Invalid(\"discovery revision overflow\"))?;\n-    require(db.execute(\"UPDATE discovery_meta_v1 SET clock=?1,revision=?2 WHERE singleton=1 AND clock=?3 AND revision=?4\",params![now.to_be_bytes().as_slice(),next.to_be_bytes().as_slice(),clock.to_be_bytes().as_slice(),revision.to_be_bytes().as_slice()])?==1,\"discovery clock CAS\")?;\n+    require(\n+        db.prepare_cached(UPDATE_CLOCK)?.execute(params![\n+            now.to_be_bytes().as_slice(),\n+            next.to_be_bytes().as_slice(),\n+            clock.to_be_bytes().as_slice(),\n+            revision.to_be_bytes().as_slice()\n+        ])? == 1,\n+        \"discovery clock CAS\",\n+    )?;\n     Ok(next)\n }\n fn validate_schema(db: &Connection) -> CellResultV1<()> {\n@@ -861,3 +913,60 @@\n     check(&final_owner, 3, &[&second, &next]);\n     assert_eq!(final_owner.state.lock().unwrap().db.total_changes(), 0);\n }\n+\n+#[cfg(all(test, unix))]\n+#[test]\n+fn publication_plans_do_not_publish_or_skip_the_clock_on_replay() {\n+    let temp = tempfile::tempdir().unwrap();\n+    let path = temp.path().join(\"directory\");\n+    let (owner, first, next, now) = deadline_fixture::fixture(&path);\n+    let pin = first.statement.request;\n+    let context = pin.context;\n+    let author = first.statement.owner;\n+    let warm = |d: &CellProviderDirectoryV1, changes: u64| {\n+        let state = d.state.lock().unwrap();\n+        assert!(state.db.is_autocommit());\n+        assert_eq!(state.db.total_changes(), changes);\n+        let before = metadata(&state.db, context).unwrap();\n+        let row = stored(&state.db, pin.manifest, author).unwrap();\n+        prepare_publication(&state.db).unwrap();\n+        assert!(state.db.is_autocommit());\n+        assert_eq!(state.db.total_changes(), changes);\n+        assert_eq!(metadata(&state.db, context).unwrap(), before);\n+        assert!(stored(&state.db, pin.manifest, author).unwrap() == row);\n+    };\n+    let confirm = |record: &CellProviderRecordV1, revision: u64| {\n+        let db = Connection::open_with_flags(&path, OpenFlags::SQLITE_OPEN_READ_ONLY).unwrap();\n+        assert_eq!(metadata(&db, context).unwrap(), (now, revision));\n+        let current = stored(&db, pin.manifest, author).unwrap().unwrap();\n+        assert_eq!(current.wire, record.encode());\n+        assert_eq!(current.record().unwrap(), *record);\n+    };\n+    let publish = |d: &CellProviderDirectoryV1, record: &CellProviderRecordV1| {\n+        record.verify_signature().unwrap();\n+        let deadline = Instant::now() + Duration::from_secs(10);\n+        d.accept_verified(record, record.statement.endpoint.ip(), now, deadline)\n+            .unwrap();\n+    };\n+    warm(&owner, 1);\n+    assert_eq!(owner.usage().unwrap().retained_identities, 0);\n+    publish(&owner, &first);\n+    confirm(&first, 1);\n+    warm(&owner, 3);\n+    drop(owner);\n+\n+    let reopened = CellProviderDirectoryV1::open(&path, context).unwrap();\n+    warm(&reopened, 0);\n+    publish(&reopened, &first);\n+    confirm(&first, 2);\n+    warm(&reopened, 1);\n+    publish(&reopened, &next);\n+    confirm(&next, 3);\n+    warm(&reopened, 3);\n+    drop(reopened);\n+\n+    let final_owner = CellProviderDirectoryV1::open(&path, context).unwrap();\n+    warm(&final_owner, 0);\n+    confirm(&next, 3);\n+    assert_eq!(final_owner.usage().unwrap().retained_identities, 1);\n+}\n".encode()
+assert pin(patch)=='106b6c77bfaf8fb90fdf0d4ea37082b704ddb095c230996cbaf803979fdd3243'
+subprocess.run(['git','apply','--whitespace=error','-'],input=patch,cwd=s,check=True)
+assert git('hash-object',name)=='440aa26c7411c4282e025db0085cbdaa57372432'
+execute(label+'-rustfmt',['rustfmt','--edition','2021','--config','skip_children=true',name])
+git('add','-f','--',name)
+tree=identity()
+print('tree-candidate',tree,git('hash-object',name),pin(file.read_bytes()),flush=True)
+execute(label+'-format',['cargo','fmt','--manifest-path','trillionnium/Cargo.toml','-p','trnm-data-availability','--','--check'])
+x=compile_case(label,tree)
+roster=run(str(x),'--list','--format','terse',cwd=s).splitlines()
+pfx='cell::discovery::'
+target=pfx+'directory::'
+names=[target+'publication_plans_do_not_publish_or_skip_the_clock_on_replay',target+'first_publication_rebinds_reads_and_reopens_without_metadata_writes']
+names.extend(y.removesuffix(': test')for y in roster if y.startswith((target+'deadline_tests::',target+'same_clock_tests::')))
+names.extend([pfx+'tests::'+v for v in ['discovery_and_cell_requests_share_original_connection_and_actual_byte_budgets','provider_identity_survives_budget_refusal_and_consumer_process_restart','first_manifest_read_preserves_cold_warm_status_and_exact_rejection_counts']])
+print('selected',len(names),flush=True)
+assert len(names)==13 and all(roster.count(n+': test')==1 for n in names)
+codes=[original(label+'-test-'+str(i),x,n)for i,n in enumerate(names)]
+print('codes',codes,flush=True)
+execute(label+'-lint',['cargo','clippy',*args,'--lib','--tests','--','-D','warnings'])
+assert identity()==tree
+print('terminal',max(codes),tree,flush=True)
