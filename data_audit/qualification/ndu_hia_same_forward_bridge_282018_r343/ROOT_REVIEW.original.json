@@ -1,0 +1,111 @@
+{
+  "schema": "ndu.hia.same-forward.root-review.v1",
+  "reviewer": "/root",
+  "state": "SOURCE_AND_PARENT_IDENTITIES_REVIEWED_ACTUAL_UNRUN",
+  "source_bundle": {
+    "git_blob": "8c0f8126996f895fc23ef3f76b1eed0fa6ddde15",
+    "bytes": 1896753,
+    "sha256": "777df8b29409a3721b6961d450ff55a8931fe214bad972917e305316a9bd6883"
+  },
+  "identity_checks": {
+    "bundle_members": 53,
+    "deployed_source_files": 24,
+    "source_freeze": {
+      "bytes": 3365,
+      "sha256": "ced221f5048b39a4567fcc50db0c6dcd73c735c205b485ec6427e5959fd38aae"
+    },
+    "parent_actual_results_exact": 2,
+    "images": [
+      {
+        "kind": "residual",
+        "path": "/home/qian-qi/ndu-hia-fp64-leaves-282018-r340-v1/residual.so",
+        "bytes": 13736,
+        "sha256": "2a38c499d695fe6d11d949b9cb3068272b200f847692dd5601402501371073d5",
+        "parent_record_matches": 3
+      },
+      {
+        "kind": "slope",
+        "path": "/home/qian-qi/ndu-hia-fp64-leaves-282018-r340-v1/slope.so",
+        "bytes": 13728,
+        "sha256": "4c90580f6053a2f031d51b577610e69f7c0c96dfda2ee2308fb2b350c87adedc",
+        "parent_record_matches": 3
+      },
+      {
+        "kind": "scale7",
+        "path": "/home/qian-qi/ndu-hia-fp64-leaves-282018-r340-v1/scale7.so",
+        "bytes": 17832,
+        "sha256": "d7a56f3c08f5df5f56235aab2bf6625de2ed22f9c539c5eb1bca31b242422431",
+        "parent_record_matches": 3
+      },
+      {
+        "kind": "MXCSR",
+        "path": "/home/qian-qi/ndu-hia-fp64-leaves-282018-r340-v1/MXCSR.so",
+        "bytes": 13728,
+        "sha256": "f928d9c81bb65d988cf565214d4c47437f50577e591667eb5bfaeeac610abc42",
+        "parent_record_matches": 3
+      },
+      {
+        "kind": "division",
+        "path": "/home/qian-qi/ndu-hia-fp64-division-282018-r340-v1/checked.so",
+        "bytes": 13736,
+        "sha256": "b4c94863f44486525bc6f69165b5ff9cf3683b9677a051df45988555f2885634",
+        "parent_record_matches": 3
+      }
+    ]
+  },
+  "semantically_read": [
+    "PROOF_AND_SCOPE_ZH.md",
+    "INTERFACE_ZH.md",
+    "RESOURCE_CONTRACT_ZH.md",
+    "source/ndu_bridge/identity.py",
+    "source/ndu_bridge/node.py",
+    "source/ndu_bridge/root_loop.py",
+    "source/ndu_bridge/pullback.py",
+    "source/ndu_bridge/native.py",
+    "source/ndu_bridge/verification.py",
+    "source/ndu_bridge/contract_cases.py",
+    "source/ndu_bridge/torch_port.py",
+    "source/qualify.py",
+    "source/evidence_io.py",
+    "source/runtime_bindings.py",
+    "BOOTSTRAP.py.in",
+    "BIND_REQUEST.py",
+    "CONFIG.json",
+    "FIXED_MENU.json",
+    "ROOT_ACCEPTANCE.template.json"
+  ],
+  "findings": [
+    "Eight fixed new nodes use actual hybrid root evaluations; N03 obtains both continuation values and identities from this owner's prior N01/N02.",
+    "Every Newton update follows its own returned residual and convergence gate; successful final residual causes no extra forward slope/division.",
+    "Backward consumes the same published private tape once and records actual slope/direct division/product receipts.",
+    "Full known law probability tangent and logit projection, five driver derivatives and continuation derivatives retain original multiplication order.",
+    "Detached forecast law gradients are hidden from operative output; upstream truth/public data admission is explicitly outside the interface.",
+    "Caller work port is shared, charged before work, and poisoned on failed stages; mock contracts are explicitly not native nodes.",
+    "Source, interpreter, runtime and five original images are bound before and after the single run; fixed archive/collection remains a separate read-only step."
+  ],
+  "scope_limits": [
+    "Host moments, sqrt, logcosh, tanh and root control remain; this is not a fully native NDU implementation.",
+    "Optional Torch source is not executed by the fixed eight-node qualification.",
+    "Python object privacy is a trusted-code discipline, not protection against arbitrary reflection or memory mutation.",
+    "The qualification's work account is not the original Rust EpisodeCounter.",
+    "No model update, neural global optimality, physical output artifact or external-law calibration is claimed."
+  ],
+  "execution": {
+    "fixed_new_nodes": 8,
+    "backward_nodes": 8,
+    "reference_roots": 8,
+    "local_vjp_references": 8,
+    "contract_mocks": 27,
+    "scale7_success_calls": 71,
+    "native_total_formula": "95 + 3 * actual Newton updates",
+    "native_cap": 1024,
+    "H_seconds": 600,
+    "cpu_percent": 100,
+    "memory_bytes": 2147483648,
+    "compiler_calls": 0,
+    "model_calls": 0,
+    "torch_calls": 0,
+    "old_menu_replays": 0,
+    "H_dispatches_at_review": 0
+  }
+}

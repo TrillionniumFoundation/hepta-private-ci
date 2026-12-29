@@ -1,0 +1,101 @@
+{
+  "schema": "hepta-ndu-hia-same-forward-actual-v1",
+  "status": "ACTUAL_PASS_WITH_EXPLICIT_SCOPE",
+  "source_bundle": {
+    "blob": "8c0f8126996f895fc23ef3f76b1eed0fa6ddde15",
+    "bytes": 1896753,
+    "sha256": "777df8b29409a3721b6961d450ff55a8931fe214bad972917e305316a9bd6883",
+    "members": 53
+  },
+  "source_publication_head": "05218af65b22c52fe26fa6f7c2c13c45010fe952",
+  "host": "rog",
+  "job_id": "1a2c20f09cd-49c7-16983",
+  "idempotency_key": "ndu-hia-same-forward-node-282018-r343-v1-qualify",
+  "runtime_request_digest": "fa5087dd8a2573ea5b40981ed37fc22f84a7dc0a235c866c7056b29da7346260",
+  "runtime_fingerprint_decimal": "18037065893194068970",
+  "terminal_observation": {
+    "exit_code": 0,
+    "state": "succeeded",
+    "output_complete": true,
+    "output_durable": true,
+    "stdout_bytes": 819,
+    "stderr_bytes": 0,
+    "both_eof": true,
+    "automatic_retry": false
+  },
+  "result": {
+    "blob": "555949dfb7fe4634a15b3ce4bd6c985b7eb05dad",
+    "bytes": 381893,
+    "sha256": "3b389a8695e43bb59749f21e61caab29da898c7cf0f6719a8a7ef0dd8915b314"
+  },
+  "integration_checks": {
+    "total": 260,
+    "passed": 260
+  },
+  "mock_contracts": {
+    "total": 27,
+    "passed": 27,
+    "actual_elf_model_root_entries": 0
+  },
+  "counts": {
+    "native": {
+      "by_kernel": {
+        "division": 26,
+        "residual": 26,
+        "scale7": 71,
+        "slope": 26
+      },
+      "image_load_attempts": 5,
+      "image_loads": 5,
+      "mprotect": 298,
+      "native_intents": 149,
+      "native_returns": 149,
+      "shim_get": 444,
+      "shim_mask": 1,
+      "shim_set": 97
+    },
+    "node": {
+      "backward_completed": 8,
+      "backward_started": 8,
+      "forward_completed": 8,
+      "forward_started": 8,
+      "hybrid_root_calls": 8,
+      "ingress_completed": 0,
+      "ingress_started": 0,
+      "leaf_calls": 149,
+      "structural_units_charged": 27826544
+    },
+    "work_first_error": null,
+    "work_units": 27864432
+  },
+  "actual_root_updates": 18,
+  "reference_structural_units_charged": 37888,
+  "elapsed_science_seconds": 1.107169208000414,
+  "identity_checks": {
+    "source_files": 24,
+    "parent_runtime_files": 31,
+    "preflight_files": 129,
+    "elf_images": 5,
+    "auxiliary_files": 4,
+    "actual_runtime_files": 18,
+    "all_file_identities_equal_before_after": true,
+    "memory_maps_equal": false,
+    "memory_maps_before_bytes": 11518,
+    "memory_maps_after_bytes": 13219,
+    "memory_maps_originals_retained": true
+  },
+  "compiler_calls": 0,
+  "torch_calls": 0,
+  "model_calls": 0,
+  "old_menu_replays": 0,
+  "fallbacks": 0,
+  "retries": 0,
+  "scope": [
+    "Finite hybrid host/native same-forward node and pullback qualification.",
+    "Five retained HIA-generated ELF images; host retains moments, transcendental functions and root control.",
+    "Actual child/parent tapes and seed accumulation are qualified within the fixed eight-case menu.",
+    "The historical optional Torch adapter was not entered; a separate reviewed successor is required for actual PyTorch qualification.",
+    "No neural model training, full-native NDU, global numerical-error enclosure, performance superiority or production security claim.",
+    "Per-output paths, bytes, SHA256 and metadata are in RESULT.original.json; complete remote journals remain available, but full local archive download is still pending."
+  ]
+}
