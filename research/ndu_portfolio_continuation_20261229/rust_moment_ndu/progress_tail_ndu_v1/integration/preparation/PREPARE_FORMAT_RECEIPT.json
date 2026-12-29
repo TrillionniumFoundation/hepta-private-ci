@@ -1,0 +1,1880 @@
+{
+  "all_original_inputs_unchanged": true,
+  "all_passed": true,
+  "base_commit": "28cb55193e2fb9373c293635dd464d9910f3790b",
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/publication-main-20261229-v4",
+      "elapsed_seconds": 0.0013623359991470352,
+      "exit_code": 0,
+      "label": "publisher-head-before",
+      "stderr": {
+        "bytes": 0,
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 41,
+        "git_blob_sha1": "b343e742c469e26fb1a7c0ca33cba0245271188c",
+        "sha256": "5d16fca41b9b62b0cf8878501e70b4c6f173250a7b17687d0943aed507e42dbe"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "status",
+        "--porcelain=v1",
+        "-z"
+      ],
+      "cwd": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/publication-main-20261229-v4",
+      "elapsed_seconds": 0.008171504996425938,
+      "exit_code": 0,
+      "label": "publisher-status-before",
+      "stderr": {
+        "bytes": 0,
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "merge-base",
+        "--is-ancestor",
+        "28cb55193e2fb9373c293635dd464d9910f3790b",
+        "cbe826b006fc2ad5a850f7ca76029838b5a9fa2c"
+      ],
+      "cwd": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/publication-main-20261229-v4",
+      "elapsed_seconds": 0.002673889001016505,
+      "exit_code": 0,
+      "label": "base-ancestor",
+      "stderr": {
+        "bytes": 0,
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "28cb55193e2fb9373c293635dd464d9910f3790b:codex-rs/hepta-bellman-operator/src/lib.rs"
+      ],
+      "cwd": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/publication-main-20261229-v4",
+      "elapsed_seconds": 0.0028866949942312203,
+      "exit_code": 0,
+      "label": "base-lib",
+      "stderr": {
+        "bytes": 0,
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 14835,
+        "git_blob_sha1": "64fc7c71d712546537792f8334bd7e8ed161c435",
+        "sha256": "d4407edc783896e47b2d6cd742403731148693a45db3552577bd97320ba65ab9"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "cbe826b006fc2ad5a850f7ca76029838b5a9fa2c:codex-rs/hepta-bellman-operator/src/lib.rs"
+      ],
+      "cwd": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/publication-main-20261229-v4",
+      "elapsed_seconds": 0.0023225050026667304,
+      "exit_code": 0,
+      "label": "publisher-lib",
+      "stderr": {
+        "bytes": 0,
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 14835,
+        "git_blob_sha1": "64fc7c71d712546537792f8334bd7e8ed161c435",
+        "sha256": "d4407edc783896e47b2d6cd742403731148693a45db3552577bd97320ba65ab9"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "cbe826b006fc2ad5a850f7ca76029838b5a9fa2c:AGENTS.md"
+      ],
+      "cwd": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/publication-main-20261229-v4",
+      "elapsed_seconds": 0.002731585998844821,
+      "exit_code": 0,
+      "label": "dependency-0",
+      "stderr": {
+        "bytes": 0,
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 22519,
+        "git_blob_sha1": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a",
+        "sha256": "c3f80e8386eb170b00af1e21de40d770c4941e464915687e728e2d14a7e79480"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "cbe826b006fc2ad5a850f7ca76029838b5a9fa2c:codex-rs/.cargo/config.toml"
+      ],
+      "cwd": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/publication-main-20261229-v4",
+      "elapsed_seconds": 0.0027534870023373514,
+      "exit_code": 0,
+      "label": "dependency-1",
+      "stderr": {
+        "bytes": 0,
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 634,
+        "git_blob_sha1": "8a6f2c11ee7afbb11f7033ef3390fb1c57b4cd44",
+        "sha256": "b8ae1cea341beb2d4a3c8fb81f97a96f4aee1fd53f769c57f140dfe949806a80"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "cbe826b006fc2ad5a850f7ca76029838b5a9fa2c:codex-rs/Cargo.lock"
+      ],
+      "cwd": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/publication-main-20261229-v4",
+      "elapsed_seconds": 0.002856609004084021,
+      "exit_code": 0,
+      "label": "dependency-2",
+      "stderr": {
+        "bytes": 0,
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 419825,
+        "git_blob_sha1": "f6e76802cbc4c30923a7324a28086d9860588155",
+        "sha256": "7fb40fdd6a468b3fde0dd359b1740ffa945fcc8f2f5149e045102ed8cae2119a"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "cbe826b006fc2ad5a850f7ca76029838b5a9fa2c:codex-rs/Cargo.toml"
+      ],
+      "cwd": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/publication-main-20261229-v4",
+      "elapsed_seconds": 0.0014887619981891476,
+      "exit_code": 0,
+      "label": "dependency-3",
+      "stderr": {
+        "bytes": 0,
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 23519,
+        "git_blob_sha1": "7dce4790c11fdbfdf8ab858e47c93ab71f06c9f8",
+        "sha256": "cb63197f0a3515da3b36c5ff5985b0ab6cea7a4ac3fa93f84082d3883354981d"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "cbe826b006fc2ad5a850f7ca76029838b5a9fa2c:codex-rs/hepta-bellman-operator/Cargo.toml"
+      ],
+      "cwd": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/publication-main-20261229-v4",
+      "elapsed_seconds": 0.003419066000788007,
+      "exit_code": 0,
+      "label": "dependency-4",
+      "stderr": {
+        "bytes": 0,
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 435,
+        "git_blob_sha1": "5231fed894f15b6e5ba6255523709067ea656e3d",
+        "sha256": "db68575b26afdda63239bde887d56830f2b46d74c93d4b7bdb567fe51efab352"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "cbe826b006fc2ad5a850f7ca76029838b5a9fa2c:codex-rs/hepta-bellman-operator/src/authenticated.rs"
+      ],
+      "cwd": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/publication-main-20261229-v4",
+      "elapsed_seconds": 0.002977404001285322,
+      "exit_code": 0,
+      "label": "dependency-5",
+      "stderr": {
+        "bytes": 0,
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 5600,
+        "git_blob_sha1": "b051815e3f38374fd4a3261d5e977de0a897e47c",
+        "sha256": "56ea8013cb669221199a215f124ae72937bc7fa20eda187d65a660fbee4dd1c4"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "cbe826b006fc2ad5a850f7ca76029838b5a9fa2c:codex-rs/hepta-bellman-operator/src/authenticated_tests.rs"
+      ],
+      "cwd": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/publication-main-20261229-v4",
+      "elapsed_seconds": 0.00290972700167913,
+      "exit_code": 0,
+      "label": "dependency-6",
+      "stderr": {
+        "bytes": 0,
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 7390,
+        "git_blob_sha1": "c7ef304ad2cb5223c8379312e6764b908466632b",
+        "sha256": "fe5ce856cbdcb88c8a465e743278100720fd7aa6ea1899135f9242a64af3fab1"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "cbe826b006fc2ad5a850f7ca76029838b5a9fa2c:codex-rs/hepta-bellman-operator/src/dataset_bound.rs"
+      ],
+      "cwd": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/publication-main-20261229-v4",
+      "elapsed_seconds": 0.0029140050028217956,
+      "exit_code": 0,
+      "label": "dependency-7",
+      "stderr": {
+        "bytes": 0,
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 6045,
+        "git_blob_sha1": "ce380a85020d14da0bc0a5e0ac133f167dddc6ef",
+        "sha256": "1bc6898c1e09befcf099ead8797bbc46af1c6a259cdb1e0259ab7c5f5d0f9c37"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "cbe826b006fc2ad5a850f7ca76029838b5a9fa2c:codex-rs/hepta-bellman-operator/src/dataset_bound_tests.rs"
+      ],
+      "cwd": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/publication-main-20261229-v4",
+      "elapsed_seconds": 0.0033316539993393235,
+      "exit_code": 0,
+      "label": "dependency-8",
+      "stderr": {
+        "bytes": 0,
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 7638,
+        "git_blob_sha1": "bf1555fc52fc37a394532d31dd7b94dff5ecc553",
+        "sha256": "c915394434b784223ff52a0a3744fde05b4611c189055a675ec134365fd4b6cb"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "cbe826b006fc2ad5a850f7ca76029838b5a9fa2c:codex-rs/hepta-bellman-operator/src/joint_action_table.rs"
+      ],
+      "cwd": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/publication-main-20261229-v4",
+      "elapsed_seconds": 0.0030886509994161315,
+      "exit_code": 0,
+      "label": "dependency-9",
+      "stderr": {
+        "bytes": 0,
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 5404,
+        "git_blob_sha1": "17acd6a685cb78b9a304fcee34b5c446b8e9de1c",
+        "sha256": "d4fb5c7e78c1680adb80bbde307210c19cb9878a4d0025a222d6d4ed53327c16"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "cbe826b006fc2ad5a850f7ca76029838b5a9fa2c:codex-rs/hepta-bellman-operator/src/joint_action_table_tests.rs"
+      ],
+      "cwd": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/publication-main-20261229-v4",
+      "elapsed_seconds": 0.0030468930053757504,
+      "exit_code": 0,
+      "label": "dependency-10",
+      "stderr": {
+        "bytes": 0,
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 7893,
+        "git_blob_sha1": "8ee69b57b23568d90c3d08461ec2c620ee2b1ab9",
+        "sha256": "8bfcd0893316afe6623d199f3518b842707521100c2d9a12ae69d447b7dfb460"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "cbe826b006fc2ad5a850f7ca76029838b5a9fa2c:codex-rs/hepta-bellman-operator/src/joint_entropic.rs"
+      ],
+      "cwd": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/publication-main-20261229-v4",
+      "elapsed_seconds": 0.0029993139978614636,
+      "exit_code": 0,
+      "label": "dependency-11",
+      "stderr": {
+        "bytes": 0,
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 12212,
+        "git_blob_sha1": "b738d45f89f134367ca98eafdfb2259ccb71d79e",
+        "sha256": "229cce0109a5a68a51556b3903a10112232e079418dfee23701717a1e7e571f8"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "cbe826b006fc2ad5a850f7ca76029838b5a9fa2c:codex-rs/hepta-bellman-operator/src/joint_entropic_tests.rs"
+      ],
+      "cwd": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/publication-main-20261229-v4",
+      "elapsed_seconds": 0.0029982830019434914,
+      "exit_code": 0,
+      "label": "dependency-12",
+      "stderr": {
+        "bytes": 0,
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 12234,
+        "git_blob_sha1": "2ce0eb3e80f0a2ce154bdf83511e72b13c2d8986",
+        "sha256": "288d9942ba13f4fb634ce789c3bcd83fe35f69e89202f158552813b750be4637"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "cbe826b006fc2ad5a850f7ca76029838b5a9fa2c:codex-rs/hepta-bellman-operator/src/joint_world_model.rs"
+      ],
+      "cwd": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/publication-main-20261229-v4",
+      "elapsed_seconds": 0.002718361996812746,
+      "exit_code": 0,
+      "label": "dependency-13",
+      "stderr": {
+        "bytes": 0,
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 10621,
+        "git_blob_sha1": "d7710dcc7906e9469cc41f3ebb2a24d0844c6185",
+        "sha256": "c875ffb18fa725540dccc236a2a6f6f9919eba264a676145d7e467a2bf5353e8"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "cbe826b006fc2ad5a850f7ca76029838b5a9fa2c:codex-rs/hepta-bellman-operator/src/joint_world_model_tests.rs"
+      ],
+      "cwd": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/publication-main-20261229-v4",
+      "elapsed_seconds": 0.0021658029945683666,
+      "exit_code": 0,
+      "label": "dependency-14",
+      "stderr": {
+        "bytes": 0,
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 8330,
+        "git_blob_sha1": "b1dc978db0a9f90607565e3803b20dfc47609e0a",
+        "sha256": "fbfb8c0ceb5be7d9214383e8afe4341ba6e47986f017785fe6b363d620755e0f"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "cbe826b006fc2ad5a850f7ca76029838b5a9fa2c:codex-rs/hepta-bellman-operator/src/learned.rs"
+      ],
+      "cwd": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/publication-main-20261229-v4",
+      "elapsed_seconds": 0.003147351002553478,
+      "exit_code": 0,
+      "label": "dependency-15",
+      "stderr": {
+        "bytes": 0,
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 19055,
+        "git_blob_sha1": "d3c69947553c8c108c7c7dc3cfc33ee1ccb40f22",
+        "sha256": "096e386bfb85559d91886a1bf7c3ca85166d7d4100661238680cb3077fbfd41c"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "cbe826b006fc2ad5a850f7ca76029838b5a9fa2c:codex-rs/hepta-bellman-operator/src/learned_strict.rs"
+      ],
+      "cwd": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/publication-main-20261229-v4",
+      "elapsed_seconds": 0.0030725110045750625,
+      "exit_code": 0,
+      "label": "dependency-16",
+      "stderr": {
+        "bytes": 0,
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 6609,
+        "git_blob_sha1": "9b14f10b9296a14e5a9fb8bde2e5ac69805f3abf",
+        "sha256": "ba817b71e97b1bebe98908031c90107c0e12c0cbafc666eb183a929f70e931c6"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "cbe826b006fc2ad5a850f7ca76029838b5a9fa2c:codex-rs/hepta-bellman-operator/src/learned_tests.rs"
+      ],
+      "cwd": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/publication-main-20261229-v4",
+      "elapsed_seconds": 0.003082880000874866,
+      "exit_code": 0,
+      "label": "dependency-17",
+      "stderr": {
+        "bytes": 0,
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 9636,
+        "git_blob_sha1": "3170f2bd7bf90344acfdbe94c48ab2b517384bc6",
+        "sha256": "22f67f0c035f615fd9419835bd786e782b6b1495962052803a81b71d2d5d4b8c"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "cbe826b006fc2ad5a850f7ca76029838b5a9fa2c:codex-rs/hepta-bellman-operator/src/lib_tests.rs"
+      ],
+      "cwd": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/publication-main-20261229-v4",
+      "elapsed_seconds": 0.002669891000550706,
+      "exit_code": 0,
+      "label": "dependency-18",
+      "stderr": {
+        "bytes": 0,
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 4105,
+        "git_blob_sha1": "c013fdbff9150e16bfeea371e7e0584e6496f5c7",
+        "sha256": "d91a8052611c39c78a457d230e604e62afb6a1c3afabee78043815674e9b44b7"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "cbe826b006fc2ad5a850f7ca76029838b5a9fa2c:codex-rs/hepta-bellman-operator/src/loaded.rs"
+      ],
+      "cwd": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/publication-main-20261229-v4",
+      "elapsed_seconds": 0.0029884739997214638,
+      "exit_code": 0,
+      "label": "dependency-19",
+      "stderr": {
+        "bytes": 0,
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 9072,
+        "git_blob_sha1": "5897971b93e1769c56cad9a6c6226465c159ec6d",
+        "sha256": "0d341e0032e7d659f8727a04b5feef4f21cbd1008e85188054f94d0bcef0b369"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "cbe826b006fc2ad5a850f7ca76029838b5a9fa2c:codex-rs/hepta-bellman-operator/src/loaded_tests.rs"
+      ],
+      "cwd": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/publication-main-20261229-v4",
+      "elapsed_seconds": 0.0029810410051140934,
+      "exit_code": 0,
+      "label": "dependency-20",
+      "stderr": {
+        "bytes": 0,
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 10248,
+        "git_blob_sha1": "629b36757ff16637cd85030418afead577849dc5",
+        "sha256": "a6e9545cd816b5ad1fc6592c92a988292639554d89f4a2ff882150987c001956"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "cbe826b006fc2ad5a850f7ca76029838b5a9fa2c:codex-rs/hepta-bellman-operator/src/owner_terminal.rs"
+      ],
+      "cwd": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/publication-main-20261229-v4",
+      "elapsed_seconds": 0.002888709001126699,
+      "exit_code": 0,
+      "label": "dependency-21",
+      "stderr": {
+        "bytes": 0,
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 8500,
+        "git_blob_sha1": "66563aa4ca9758d6f1d9491ece8eaef6d07f75c4",
+        "sha256": "8af754fef83e1b5f403c154d153ed3cd7fde5575a06aa1210c5bc8aaf7292000"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "cbe826b006fc2ad5a850f7ca76029838b5a9fa2c:codex-rs/hepta-bellman-operator/src/reference.rs"
+      ],
+      "cwd": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/publication-main-20261229-v4",
+      "elapsed_seconds": 0.0030168869998306036,
+      "exit_code": 0,
+      "label": "dependency-22",
+      "stderr": {
+        "bytes": 0,
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 28441,
+        "git_blob_sha1": "4c3d6b80134a1e2487734268278b5fb9fd571b3b",
+        "sha256": "3f53773db07d97e626e73b535c7d856a37aebc5d0fa6a0e272ea3c6431b1b73a"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "cbe826b006fc2ad5a850f7ca76029838b5a9fa2c:codex-rs/hepta-bellman-operator/src/reference_tests.rs"
+      ],
+      "cwd": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/publication-main-20261229-v4",
+      "elapsed_seconds": 0.002974928996991366,
+      "exit_code": 0,
+      "label": "dependency-23",
+      "stderr": {
+        "bytes": 0,
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 11061,
+        "git_blob_sha1": "f24cb7d1a209a4657309ca5f9c2df60fdd78be8f",
+        "sha256": "590ec6560af63c431dccfa18dc5a8a68ac3e951f31d346c421031562078c3bde"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "cbe826b006fc2ad5a850f7ca76029838b5a9fa2c:codex-rs/hepta-bellman-operator/src/work_control.rs"
+      ],
+      "cwd": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/publication-main-20261229-v4",
+      "elapsed_seconds": 0.0030157549990690313,
+      "exit_code": 0,
+      "label": "dependency-24",
+      "stderr": {
+        "bytes": 0,
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 3472,
+        "git_blob_sha1": "e5d070ea8162e98353961aa133636c5d965bbfdc",
+        "sha256": "d938c2796e21ec0e08718fdac97189cd2b97db255ab345b0689bf5748317288d"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "cbe826b006fc2ad5a850f7ca76029838b5a9fa2c:codex-rs/hepta-bellman-operator/src/world_model.rs"
+      ],
+      "cwd": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/publication-main-20261229-v4",
+      "elapsed_seconds": 0.0030890319976606406,
+      "exit_code": 0,
+      "label": "dependency-25",
+      "stderr": {
+        "bytes": 0,
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 17221,
+        "git_blob_sha1": "556313af114ccfcc3e1215f4da8cd20529f9ae24",
+        "sha256": "187d835b25e81fe9b14137d3320f624e2627074aa18a90606aa36d261976bcac"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "cbe826b006fc2ad5a850f7ca76029838b5a9fa2c:codex-rs/hepta-bellman-operator/src/world_model_tests.rs"
+      ],
+      "cwd": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/publication-main-20261229-v4",
+      "elapsed_seconds": 0.0029455140029313043,
+      "exit_code": 0,
+      "label": "dependency-26",
+      "stderr": {
+        "bytes": 0,
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 7872,
+        "git_blob_sha1": "290d18a6a5fa4b9c9c16f0bdb8126dcb52ac5a58",
+        "sha256": "a73f45cad4779bf96200c3177ac783fee9deec24507ae5697d90fa8c78350a9d"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "cbe826b006fc2ad5a850f7ca76029838b5a9fa2c:codex-rs/hepta-types/Cargo.toml"
+      ],
+      "cwd": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/publication-main-20261229-v4",
+      "elapsed_seconds": 0.0034966300008818507,
+      "exit_code": 0,
+      "label": "dependency-27",
+      "stderr": {
+        "bytes": 0,
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 268,
+        "git_blob_sha1": "753e54835f933be4bf647417b2fb4c90a5e55181",
+        "sha256": "0df592ec8d8b63b9c8e7f9ca9f74feca802ffbd3b71dd0959c4127b4ad3109b0"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "cbe826b006fc2ad5a850f7ca76029838b5a9fa2c:codex-rs/hepta-types/src/bin/platform-types-registry-bench.rs"
+      ],
+      "cwd": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/publication-main-20261229-v4",
+      "elapsed_seconds": 0.002971231995616108,
+      "exit_code": 0,
+      "label": "dependency-28",
+      "stderr": {
+        "bytes": 0,
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 4293,
+        "git_blob_sha1": "ea1acffb0ea2fc43ceed3db01e0105e8de83f12c",
+        "sha256": "59a5428d6e5536073986f796396cf6af4ac2aa88e2d1b5164073268063d12a1a"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "cbe826b006fc2ad5a850f7ca76029838b5a9fa2c:codex-rs/hepta-types/src/bounded.rs"
+      ],
+      "cwd": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/publication-main-20261229-v4",
+      "elapsed_seconds": 0.0030667200044263154,
+      "exit_code": 0,
+      "label": "dependency-29",
+      "stderr": {
+        "bytes": 0,
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 3413,
+        "git_blob_sha1": "5b8afd7be362d5383283d03b785b57b6128fa28d",
+        "sha256": "5907602ef8128b3237991e737e2fc687eb5ac9c716505cc7d884eed9523ea2a9"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "cbe826b006fc2ad5a850f7ca76029838b5a9fa2c:codex-rs/hepta-types/src/bounded_tests.rs"
+      ],
+      "cwd": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/publication-main-20261229-v4",
+      "elapsed_seconds": 0.002996809998876415,
+      "exit_code": 0,
+      "label": "dependency-30",
+      "stderr": {
+        "bytes": 0,
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 1642,
+        "git_blob_sha1": "b82714a659ef1bc0505a9aa2fb1ebd2f443a9589",
+        "sha256": "3145c56c2882e91420bc994dd93f3375e1b532b03331826868d0ecfc019077bc"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "cbe826b006fc2ad5a850f7ca76029838b5a9fa2c:codex-rs/hepta-types/src/canonical_digest.rs"
+      ],
+      "cwd": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/publication-main-20261229-v4",
+      "elapsed_seconds": 0.0026635789981810376,
+      "exit_code": 0,
+      "label": "dependency-31",
+      "stderr": {
+        "bytes": 0,
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 15418,
+        "git_blob_sha1": "cbee1b36b6744f4cf91faed5672e8690a1c6824a",
+        "sha256": "d3e38771d1b4c8153690d77f9d5cbac3e46b1a03e28078091b8b987c2e41a153"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "cbe826b006fc2ad5a850f7ca76029838b5a9fa2c:codex-rs/hepta-types/src/canonical_digest_tests.rs"
+      ],
+      "cwd": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/publication-main-20261229-v4",
+      "elapsed_seconds": 0.0023331539996434003,
+      "exit_code": 0,
+      "label": "dependency-32",
+      "stderr": {
+        "bytes": 0,
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 14679,
+        "git_blob_sha1": "3f85f0d52ad0198b83476d051d36f0992ac6c106",
+        "sha256": "9985f3ac27b0f357653206f4788cb366b623548c53502d277cd81f1a0f3d8fbe"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "cbe826b006fc2ad5a850f7ca76029838b5a9fa2c:codex-rs/hepta-types/src/cell_role.rs"
+      ],
+      "cwd": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/publication-main-20261229-v4",
+      "elapsed_seconds": 0.0023898700019344687,
+      "exit_code": 0,
+      "label": "dependency-33",
+      "stderr": {
+        "bytes": 0,
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 22522,
+        "git_blob_sha1": "b199071fc551314263d1904c537c83bae3e5084b",
+        "sha256": "2f9378c1211a14c4f52aee8944374d27f7231ef77e4f7de35500dcc5ba594ae6"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "cbe826b006fc2ad5a850f7ca76029838b5a9fa2c:codex-rs/hepta-types/src/cell_role_gates.rs"
+      ],
+      "cwd": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/publication-main-20261229-v4",
+      "elapsed_seconds": 0.0034168720012530684,
+      "exit_code": 0,
+      "label": "dependency-34",
+      "stderr": {
+        "bytes": 0,
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 8491,
+        "git_blob_sha1": "0975d6140e558e8a8ba49f7c93726876831b724a",
+        "sha256": "28a95e597ee7f0566685b8eebf05edd2d208ad1b37499d2867cae27d52031677"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "cbe826b006fc2ad5a850f7ca76029838b5a9fa2c:codex-rs/hepta-types/src/cell_role_gates/metric_kind.rs"
+      ],
+      "cwd": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/publication-main-20261229-v4",
+      "elapsed_seconds": 0.002219511996372603,
+      "exit_code": 0,
+      "label": "dependency-35",
+      "stderr": {
+        "bytes": 0,
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 12531,
+        "git_blob_sha1": "d149c7690b505884f50baa2c1823c328c65c684d",
+        "sha256": "41f11797fbdf480f0ca75dbbf646330d0f3b3836a6a4fa83caea83e2f4c1085f"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "cbe826b006fc2ad5a850f7ca76029838b5a9fa2c:codex-rs/hepta-types/src/cell_role_gates/metric_receipts.rs"
+      ],
+      "cwd": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/publication-main-20261229-v4",
+      "elapsed_seconds": 0.0029755909999948926,
+      "exit_code": 0,
+      "label": "dependency-36",
+      "stderr": {
+        "bytes": 0,
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 9758,
+        "git_blob_sha1": "0f6701c1ff594f4462c3134f2510888ac0e7f308",
+        "sha256": "4b7a2b6c03f1a07e494585514938cf574ed55a6c38d25428d4a590928e27cd07"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "cbe826b006fc2ad5a850f7ca76029838b5a9fa2c:codex-rs/hepta-types/src/cell_role_gates/tests.rs"
+      ],
+      "cwd": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/publication-main-20261229-v4",
+      "elapsed_seconds": 0.0029278810034156777,
+      "exit_code": 0,
+      "label": "dependency-37",
+      "stderr": {
+        "bytes": 0,
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 5946,
+        "git_blob_sha1": "c8d1e3b107017629a2b0a18193bdf83464f9fbf6",
+        "sha256": "626161feec109e779b739f3fa0850642a39ed00056d85ac005bdb6b2069b0cf4"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "cbe826b006fc2ad5a850f7ca76029838b5a9fa2c:codex-rs/hepta-types/src/cell_role_metric_policy.rs"
+      ],
+      "cwd": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/publication-main-20261229-v4",
+      "elapsed_seconds": 0.002946225999039598,
+      "exit_code": 0,
+      "label": "dependency-38",
+      "stderr": {
+        "bytes": 0,
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 13178,
+        "git_blob_sha1": "788a27848663f2f6b56031ae073a66a972c8f783",
+        "sha256": "7a1fb4defa5c954cdfc9e2fcc68589927a9d8aa7bf762a1fea6c42108db40a28"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "cbe826b006fc2ad5a850f7ca76029838b5a9fa2c:codex-rs/hepta-types/src/cell_role_metric_policy_tests.rs"
+      ],
+      "cwd": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/publication-main-20261229-v4",
+      "elapsed_seconds": 0.002660924001247622,
+      "exit_code": 0,
+      "label": "dependency-39",
+      "stderr": {
+        "bytes": 0,
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 4913,
+        "git_blob_sha1": "8a89089af92a59c5f3bb7a89020747834f154067",
+        "sha256": "0fbafedb414ee7f1d0414812fbaeccfcad5c09bb02d407375303cf5a5d4449d0"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "cbe826b006fc2ad5a850f7ca76029838b5a9fa2c:codex-rs/hepta-types/src/cell_role_split_admission.rs"
+      ],
+      "cwd": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/publication-main-20261229-v4",
+      "elapsed_seconds": 0.002934885000286158,
+      "exit_code": 0,
+      "label": "dependency-40",
+      "stderr": {
+        "bytes": 0,
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 12503,
+        "git_blob_sha1": "34bdf5d8ab6c3527d1c0af671289fc9696acd24c",
+        "sha256": "4bc6fe108672595e6ed471261279a62477aa9497fc5dd7f39d226c6c2de7d084"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "cbe826b006fc2ad5a850f7ca76029838b5a9fa2c:codex-rs/hepta-types/src/cell_role_split_admission_tests.rs"
+      ],
+      "cwd": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/publication-main-20261229-v4",
+      "elapsed_seconds": 0.003009362997545395,
+      "exit_code": 0,
+      "label": "dependency-41",
+      "stderr": {
+        "bytes": 0,
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 4910,
+        "git_blob_sha1": "48310f7d9b1fffdc5fe216abca06eac634441c22",
+        "sha256": "d4e77c224943031473bb8431f834139f1f9a7c93d1777b7b6419f9b7b550aecd"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "cbe826b006fc2ad5a850f7ca76029838b5a9fa2c:codex-rs/hepta-types/src/cell_role_split_metrics.rs"
+      ],
+      "cwd": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/publication-main-20261229-v4",
+      "elapsed_seconds": 0.0028945290032424964,
+      "exit_code": 0,
+      "label": "dependency-42",
+      "stderr": {
+        "bytes": 0,
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 9871,
+        "git_blob_sha1": "14b1804fa3282bd2bcdb5c907e0727811e503146",
+        "sha256": "40e9e53c3281e30c032a09d4177896486b1eb9956c43541e2e901bfc8090df35"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "cbe826b006fc2ad5a850f7ca76029838b5a9fa2c:codex-rs/hepta-types/src/cell_role_split_metrics_tests.rs"
+      ],
+      "cwd": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/publication-main-20261229-v4",
+      "elapsed_seconds": 0.0023922850014059804,
+      "exit_code": 0,
+      "label": "dependency-43",
+      "stderr": {
+        "bytes": 0,
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 3288,
+        "git_blob_sha1": "489241fef899874c41b026ea97304c5266cde29b",
+        "sha256": "46986e6bf0918bf53ff155544e3afca2ce2c4868bf4eae88f6f7446f2aa46657"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "cbe826b006fc2ad5a850f7ca76029838b5a9fa2c:codex-rs/hepta-types/src/cell_split.rs"
+      ],
+      "cwd": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/publication-main-20261229-v4",
+      "elapsed_seconds": 0.0034227430005557835,
+      "exit_code": 0,
+      "label": "dependency-44",
+      "stderr": {
+        "bytes": 0,
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 30984,
+        "git_blob_sha1": "5a941404e8d5a42121c8b45611861c96ca02e774",
+        "sha256": "3a9b70731ea081168612ff40eba32a9eb9e3255fbfd6b256d46af6e39f2b644a"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "cbe826b006fc2ad5a850f7ca76029838b5a9fa2c:codex-rs/hepta-types/src/cell_split_proposal.rs"
+      ],
+      "cwd": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/publication-main-20261229-v4",
+      "elapsed_seconds": 0.0029198569973232225,
+      "exit_code": 0,
+      "label": "dependency-45",
+      "stderr": {
+        "bytes": 0,
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 9082,
+        "git_blob_sha1": "c493d382ef072340cc39966ce4b14dd6b6b473df",
+        "sha256": "26e042bcf5348bfa9f98746a52b3cbdffbbdf4419ad6126fd41a78ce43178f14"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "cbe826b006fc2ad5a850f7ca76029838b5a9fa2c:codex-rs/hepta-types/src/cell_split_proposal_tests.rs"
+      ],
+      "cwd": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/publication-main-20261229-v4",
+      "elapsed_seconds": 0.002991289999044966,
+      "exit_code": 0,
+      "label": "dependency-46",
+      "stderr": {
+        "bytes": 0,
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 3409,
+        "git_blob_sha1": "2a7b5df0324c0b3c55d837447d888344cca7182c",
+        "sha256": "5f27ea8a8b28f5278080ea4a940f9a9d20c41d78bbc483172b4b15b616c6ed82"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "cbe826b006fc2ad5a850f7ca76029838b5a9fa2c:codex-rs/hepta-types/src/cell_split_tests.rs"
+      ],
+      "cwd": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/publication-main-20261229-v4",
+      "elapsed_seconds": 0.0030489269993267953,
+      "exit_code": 0,
+      "label": "dependency-47",
+      "stderr": {
+        "bytes": 0,
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 13251,
+        "git_blob_sha1": "1b3a9a99f9b0962f30fabdbb8145c9366e4c4be9",
+        "sha256": "9337307cb6eb05a36d8104587031872825fd0b9d6b53722332df1812f83edeab"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "cbe826b006fc2ad5a850f7ca76029838b5a9fa2c:codex-rs/hepta-types/src/digest.rs"
+      ],
+      "cwd": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/publication-main-20261229-v4",
+      "elapsed_seconds": 0.002103556995280087,
+      "exit_code": 0,
+      "label": "dependency-48",
+      "stderr": {
+        "bytes": 0,
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 4681,
+        "git_blob_sha1": "c85e530f710878c4e0bcaaf58b3e0908a19e5b06",
+        "sha256": "76de22474c4c4c9838bd185c23bad28e7889fa25f918deee6468e946a883abc1"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "cbe826b006fc2ad5a850f7ca76029838b5a9fa2c:codex-rs/hepta-types/src/digest_stream_tests.rs"
+      ],
+      "cwd": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/publication-main-20261229-v4",
+      "elapsed_seconds": 0.0021325400011846796,
+      "exit_code": 0,
+      "label": "dependency-49",
+      "stderr": {
+        "bytes": 0,
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 2067,
+        "git_blob_sha1": "142e503cf30d13c39ad0c60f1b14bf5840713aeb",
+        "sha256": "1f17aa8db764ca395264c0b5afd173e7efd69ac4b6378ff75ecff0664283b2c5"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "cbe826b006fc2ad5a850f7ca76029838b5a9fa2c:codex-rs/hepta-types/src/digest_tests.rs"
+      ],
+      "cwd": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/publication-main-20261229-v4",
+      "elapsed_seconds": 0.0030741139999008738,
+      "exit_code": 0,
+      "label": "dependency-50",
+      "stderr": {
+        "bytes": 0,
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 1719,
+        "git_blob_sha1": "9479823a601803f9c43c4e9a465907f4d466fc2b",
+        "sha256": "838dc12e305735321c1028dabb7c5dd4e363f1bced8126d2c50eb7527febe37c"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "cbe826b006fc2ad5a850f7ca76029838b5a9fa2c:codex-rs/hepta-types/src/execution_contract.rs"
+      ],
+      "cwd": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/publication-main-20261229-v4",
+      "elapsed_seconds": 0.0027827809972222894,
+      "exit_code": 0,
+      "label": "dependency-51",
+      "stderr": {
+        "bytes": 0,
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 14878,
+        "git_blob_sha1": "e704520b165782d04a32d3d3795ec1c62157d3b7",
+        "sha256": "039f6aa3250dfd9b6dd9356ef643c079c310ef38f0e1e797b61f7cd38d0e8e34"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "cbe826b006fc2ad5a850f7ca76029838b5a9fa2c:codex-rs/hepta-types/src/fixed.rs"
+      ],
+      "cwd": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/publication-main-20261229-v4",
+      "elapsed_seconds": 0.0019864290006808005,
+      "exit_code": 0,
+      "label": "dependency-52",
+      "stderr": {
+        "bytes": 0,
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 3717,
+        "git_blob_sha1": "3c2674dce405fd20f254f5f1816654aae99d7c13",
+        "sha256": "38de891c6a9dd6a2889c0d6a83fd0bcecf6ed17e2b7090739df8d2effe0b2cff"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "cbe826b006fc2ad5a850f7ca76029838b5a9fa2c:codex-rs/hepta-types/src/fixed_tests.rs"
+      ],
+      "cwd": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/publication-main-20261229-v4",
+      "elapsed_seconds": 0.0029844169985153712,
+      "exit_code": 0,
+      "label": "dependency-53",
+      "stderr": {
+        "bytes": 0,
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 2115,
+        "git_blob_sha1": "0b6194dd7ec6f14c966faa951abbbc8289e3ffdb",
+        "sha256": "cfa86da0bc63fa273c3124bbd0988fd6bd22383a0338b15ac2a944c80aa5544b"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "cbe826b006fc2ad5a850f7ca76029838b5a9fa2c:codex-rs/hepta-types/src/identity.rs"
+      ],
+      "cwd": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/publication-main-20261229-v4",
+      "elapsed_seconds": 0.003016495997144375,
+      "exit_code": 0,
+      "label": "dependency-54",
+      "stderr": {
+        "bytes": 0,
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 13353,
+        "git_blob_sha1": "5dd1c69efc956909c17662932ce08daf973c178c",
+        "sha256": "b3a20bdfa31e21380c29b3061a77c9aa552fa0d4ac8a1f7b5f51f2854d31cc9d"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "cbe826b006fc2ad5a850f7ca76029838b5a9fa2c:codex-rs/hepta-types/src/identity_tests.rs"
+      ],
+      "cwd": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/publication-main-20261229-v4",
+      "elapsed_seconds": 0.0030385770005523227,
+      "exit_code": 0,
+      "label": "dependency-55",
+      "stderr": {
+        "bytes": 0,
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 5482,
+        "git_blob_sha1": "a51092759c8ac8da9d494f920637a291ef1a38a1",
+        "sha256": "c3bba7041a11ead1ccb655fb6491c5835a3020c3f26d4deb22edc94a4f8e34be"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "cbe826b006fc2ad5a850f7ca76029838b5a9fa2c:codex-rs/hepta-types/src/lib.rs"
+      ],
+      "cwd": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/publication-main-20261229-v4",
+      "elapsed_seconds": 0.003252315000281669,
+      "exit_code": 0,
+      "label": "dependency-56",
+      "stderr": {
+        "bytes": 0,
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 7350,
+        "git_blob_sha1": "388287159b3052df9311f670b6e1cb7db396d5d1",
+        "sha256": "7f880011d6ec539f07143035758a5cca85d0c61ddc158b9da41b0e642ec3d1f8"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "cbe826b006fc2ad5a850f7ca76029838b5a9fa2c:codex-rs/hepta-types/src/numeric_conversion.rs"
+      ],
+      "cwd": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/publication-main-20261229-v4",
+      "elapsed_seconds": 0.0017363730003125966,
+      "exit_code": 0,
+      "label": "dependency-57",
+      "stderr": {
+        "bytes": 0,
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 9561,
+        "git_blob_sha1": "b7fb413b4ad7b17ab554802f67a8e3a6a422ace4",
+        "sha256": "5a1b77d29c9505a63549c7bf0cfe9e675a080003ddd8fe5036c067059a7c94cf"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "cbe826b006fc2ad5a850f7ca76029838b5a9fa2c:codex-rs/hepta-types/src/numeric_conversion_tests.rs"
+      ],
+      "cwd": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/publication-main-20261229-v4",
+      "elapsed_seconds": 0.0030146829958539456,
+      "exit_code": 0,
+      "label": "dependency-58",
+      "stderr": {
+        "bytes": 0,
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 11101,
+        "git_blob_sha1": "dcaadc76f2563010e955cc5a61e64909bd3b7312",
+        "sha256": "554d51398fdef4cd69ccc43b3f0d4a002a2a8eed20552a8228770bfde364883a"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "cbe826b006fc2ad5a850f7ca76029838b5a9fa2c:codex-rs/hepta-types/src/numeric_profile.rs"
+      ],
+      "cwd": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/publication-main-20261229-v4",
+      "elapsed_seconds": 0.002524850999179762,
+      "exit_code": 0,
+      "label": "dependency-59",
+      "stderr": {
+        "bytes": 0,
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 9382,
+        "git_blob_sha1": "9fed9828bcd2c1534b2971c6bb87770034a0f1ed",
+        "sha256": "982c119e70fff515326f9ce2e321a4cacb250c72c928f11183a456fa228ca2ca"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "cbe826b006fc2ad5a850f7ca76029838b5a9fa2c:codex-rs/hepta-types/src/numeric_profile_tests.rs"
+      ],
+      "cwd": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/publication-main-20261229-v4",
+      "elapsed_seconds": 0.0023348570030066185,
+      "exit_code": 0,
+      "label": "dependency-60",
+      "stderr": {
+        "bytes": 0,
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 1969,
+        "git_blob_sha1": "87f2a3388516610ac96da38fb2e1c36feba41a72",
+        "sha256": "fab0d6bd469412e77191e43cb17dde7f9638b07292ea5e2df5ad242cf616ea1a"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "cbe826b006fc2ad5a850f7ca76029838b5a9fa2c:codex-rs/hepta-types/src/prompt_delivery.rs"
+      ],
+      "cwd": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/publication-main-20261229-v4",
+      "elapsed_seconds": 0.003049839004233945,
+      "exit_code": 0,
+      "label": "dependency-61",
+      "stderr": {
+        "bytes": 0,
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 4948,
+        "git_blob_sha1": "11494905ff09b30a51e0131d81364df87cd41475",
+        "sha256": "f01b741add536a597bf9c87664f83909fd77989d19ff4e2fc2c752d98cfbf593"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "cbe826b006fc2ad5a850f7ca76029838b5a9fa2c:codex-rs/hepta-types/src/prompt_delivery_tests.rs"
+      ],
+      "cwd": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/publication-main-20261229-v4",
+      "elapsed_seconds": 0.003397626001969911,
+      "exit_code": 0,
+      "label": "dependency-62",
+      "stderr": {
+        "bytes": 0,
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 2578,
+        "git_blob_sha1": "a87cfe27c12292278e4db2a7b3fc13c860255cf9",
+        "sha256": "1ad1075b9433c1a31629ba3df0509ce16ae7c70060797d2ea08f21b5a2c63f1a"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "cbe826b006fc2ad5a850f7ca76029838b5a9fa2c:codex-rs/hepta-types/src/registry.rs"
+      ],
+      "cwd": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/publication-main-20261229-v4",
+      "elapsed_seconds": 0.002346888999454677,
+      "exit_code": 0,
+      "label": "dependency-63",
+      "stderr": {
+        "bytes": 0,
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 10254,
+        "git_blob_sha1": "54e86afe44e7844bf3e7399a01759c7f494f0774",
+        "sha256": "772d38bc06fe0aeae2b5a4ad6c62a6418ca97cf5395e7e3c51c8cb1da33df7c3"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "cbe826b006fc2ad5a850f7ca76029838b5a9fa2c:codex-rs/hepta-types/src/registry_tests.rs"
+      ],
+      "cwd": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/publication-main-20261229-v4",
+      "elapsed_seconds": 0.003055047993257176,
+      "exit_code": 0,
+      "label": "dependency-64",
+      "stderr": {
+        "bytes": 0,
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 6786,
+        "git_blob_sha1": "08761314b3fc782bbcc721fd7aa695d01b852396",
+        "sha256": "cfd768908187256605fbba6640a596c6157f99e1ba6a80dd531944f7d4569eab"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "cbe826b006fc2ad5a850f7ca76029838b5a9fa2c:codex-rs/hepta-types/src/topology.rs"
+      ],
+      "cwd": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/publication-main-20261229-v4",
+      "elapsed_seconds": 0.0029417679979815148,
+      "exit_code": 0,
+      "label": "dependency-65",
+      "stderr": {
+        "bytes": 0,
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 14155,
+        "git_blob_sha1": "5043686985c553152743c201330d96fa388d8670",
+        "sha256": "a01261e049b984500fb6c7c8b1900b36e377fc1d3a528e5bbeb6fd8a0b412850"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "cbe826b006fc2ad5a850f7ca76029838b5a9fa2c:codex-rs/rust-toolchain.toml"
+      ],
+      "cwd": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/publication-main-20261229-v4",
+      "elapsed_seconds": 0.0023390159985865466,
+      "exit_code": 0,
+      "label": "dependency-66",
+      "stderr": {
+        "bytes": 0,
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 78,
+        "git_blob_sha1": "917d2492264a35bc9c0feaef41878d8825870866",
+        "sha256": "e8b379eaa492bf59d35187de269afd1c4f55d85e0322f6fea32803a3fec1a380"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "cbe826b006fc2ad5a850f7ca76029838b5a9fa2c:codex-rs/rustfmt.toml"
+      ],
+      "cwd": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/publication-main-20261229-v4",
+      "elapsed_seconds": 0.0022840329984319396,
+      "exit_code": 0,
+      "label": "dependency-67",
+      "stderr": {
+        "bytes": 0,
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 164,
+        "git_blob_sha1": "f9686f9732d3d48311c41c4fd06b40781928b8ec",
+        "sha256": "384d5d8a1366a86cd6fc01aecde2b0a5806a9e77073ff53abd97b4f6cad94d1c"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "cbe826b006fc2ad5a850f7ca76029838b5a9fa2c:justfile"
+      ],
+      "cwd": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/publication-main-20261229-v4",
+      "elapsed_seconds": 0.0025737920004758053,
+      "exit_code": 0,
+      "label": "dependency-68",
+      "stderr": {
+        "bytes": 0,
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 7838,
+        "git_blob_sha1": "a215a76cf407ace9715bca39c20497014e7dd4dc",
+        "sha256": "74f869224eba12fc4212b043428e7f5b35b551d26f5b06161c25d8aca525f124"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "cbe826b006fc2ad5a850f7ca76029838b5a9fa2c:scripts/format.py"
+      ],
+      "cwd": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/publication-main-20261229-v4",
+      "elapsed_seconds": 0.0023707139989710413,
+      "exit_code": 0,
+      "label": "dependency-69",
+      "stderr": {
+        "bytes": 0,
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 18117,
+        "git_blob_sha1": "4daa7e471c5ccb8b80ec8c7ebc47ddd187e1afbb",
+        "sha256": "40078eb696c3a4ca278c308de5d5ea80644db50b367da5d0d6dec3fe31a6dab5"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "cbe826b006fc2ad5a850f7ca76029838b5a9fa2c:scripts/just-shell.py"
+      ],
+      "cwd": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/publication-main-20261229-v4",
+      "elapsed_seconds": 0.002302557993971277,
+      "exit_code": 0,
+      "label": "dependency-70",
+      "stderr": {
+        "bytes": 0,
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 2030,
+        "git_blob_sha1": "bb2db6ebc4312a301ee39d2793fde16289d046d8",
+        "sha256": "444d6b328d44abf6453b77b6acce2a0c881fc162ff30b20f352c85067797fbe9"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--name-status",
+        "28cb55193e2fb9373c293635dd464d9910f3790b",
+        "cbe826b006fc2ad5a850f7ca76029838b5a9fa2c",
+        "--",
+        "codex-rs",
+        "scripts",
+        "AGENTS.md",
+        "justfile"
+      ],
+      "cwd": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/publication-main-20261229-v4",
+      "elapsed_seconds": 0.0022276079980656505,
+      "exit_code": 0,
+      "label": "concurrent-related-delta",
+      "stderr": {
+        "bytes": 0,
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "worktree",
+        "add",
+        "--detach",
+        "--no-checkout",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/rust_macro_stochastic_integration_candidate_v1/repo",
+        "28cb55193e2fb9373c293635dd464d9910f3790b"
+      ],
+      "cwd": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/publication-main-20261229-v4",
+      "elapsed_seconds": 0.0033338670036755502,
+      "exit_code": 0,
+      "label": "create-worktree",
+      "stderr": {
+        "bytes": 44,
+        "git_blob_sha1": "d2e54587f3ba8f500634803cc9825265efc94394",
+        "sha256": "0a79d1877aacd94b07135e28f789e1f0b82e1e0f2da10ec4728141fa4b5a8889"
+      },
+      "stdout": {
+        "bytes": 0,
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "read-tree",
+        "HEAD"
+      ],
+      "cwd": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/rust_macro_stochastic_integration_candidate_v1/repo",
+      "elapsed_seconds": 0.07650621000357205,
+      "exit_code": 0,
+      "label": "read-tree",
+      "stderr": {
+        "bytes": 0,
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "ls-files",
+        "-z"
+      ],
+      "cwd": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/rust_macro_stochastic_integration_candidate_v1/repo",
+      "elapsed_seconds": 0.004737481001939159,
+      "exit_code": 0,
+      "label": "tracked-paths",
+      "stderr": {
+        "bytes": 0,
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 2030214,
+        "git_blob_sha1": "185a06a6dd7941b6eea6fb6d333b9b5cc6f7ab5d",
+        "sha256": "42aefa2164843a76be6bd08056832928045756c742724623d64b05817b554bac"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "ls-files",
+        "-v",
+        "-z"
+      ],
+      "cwd": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/rust_progress_tail_ndu_candidate_v1/repo",
+      "elapsed_seconds": 0.01208766700437991,
+      "exit_code": 0,
+      "label": "macro-active-index",
+      "stderr": {
+        "bytes": 0,
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 1735985,
+        "git_blob_sha1": "a7981c35c0c9541ec70d9e5d40640f01c69f82e4",
+        "sha256": "12e6171c74a2c8451d46b63f04b39b18f998c60882c53ea29c1c6ea3e199fa7c"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "update-index",
+        "--skip-worktree",
+        "-z",
+        "--stdin"
+      ],
+      "cwd": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/rust_macro_stochastic_integration_candidate_v1/repo",
+      "elapsed_seconds": 0.01991612200072268,
+      "exit_code": 0,
+      "label": "skip-unneeded",
+      "stderr": {
+        "bytes": 0,
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "checkout-index",
+        "--all"
+      ],
+      "cwd": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/rust_macro_stochastic_integration_candidate_v1/repo",
+      "elapsed_seconds": 0.6448411739984294,
+      "exit_code": 0,
+      "label": "materialize-baseline",
+      "stderr": {
+        "bytes": 0,
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.cargo/bin/just",
+        "fmt"
+      ],
+      "cwd": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/rust_macro_stochastic_integration_candidate_v1/repo/codex-rs",
+      "elapsed_seconds": 1.0975704790034797,
+      "exit_code": 0,
+      "label": "just-fmt",
+      "stderr": {
+        "bytes": 0,
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/publication-main-20261229-v4",
+      "elapsed_seconds": 0.0011327890024404041,
+      "exit_code": 0,
+      "label": "publisher-head-after",
+      "stderr": {
+        "bytes": 0,
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 41,
+        "git_blob_sha1": "b343e742c469e26fb1a7c0ca33cba0245271188c",
+        "sha256": "5d16fca41b9b62b0cf8878501e70b4c6f173250a7b17687d0943aed507e42dbe"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "status",
+        "--porcelain=v1",
+        "-z"
+      ],
+      "cwd": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/publication-main-20261229-v4",
+      "elapsed_seconds": 0.009346883001853712,
+      "exit_code": 0,
+      "label": "publisher-status-after",
+      "stderr": {
+        "bytes": 0,
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "compile_count": 0,
+  "format_diff": {
+    "bytes": 0,
+    "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/rust_macro_stochastic_integration_candidate_v1/FORMAT.diff",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "formatter_changed_paths": [],
+  "integration_diff": {
+    "bytes": 940,
+    "git_blob_sha1": "5a316d1536fb69d67e55855f75ac87216b5fcbf4",
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/rust_macro_stochastic_integration_candidate_v1/INTEGRATION.diff",
+    "sha256": "aa4f694b3bc84fdb68a754dea6c850b6e5b8da0f36ca1a41c497d09201e51393"
+  },
+  "lib": {
+    "bytes": 15194,
+    "git_blob_sha1": "160ef58aecd6867b70ec7ae9c2b547c9b9cfe728",
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/rust_macro_stochastic_integration_candidate_v1/repo/codex-rs/hepta-bellman-operator/src/lib.rs",
+    "sha256": "fcebf7fce08fb101a4065c0a3418d56d60723224f5f27c6ea71b75434e118758"
+  },
+  "new_macro_rust_files": {
+    "codex-rs/hepta-bellman-operator/examples/progress_tail_ndu_probe.rs": {
+      "bytes": 4015,
+      "git_blob_sha1": "da7783dff8b8f842c9bf019081d5fb23e1921950",
+      "sha256": "878ec15cdb1341bc2b1be35797814cc6c6dd9732f4df2a2815ed92d8f0d75912"
+    },
+    "codex-rs/hepta-bellman-operator/src/progress_tail_ndu.rs": {
+      "bytes": 8948,
+      "git_blob_sha1": "97ce1be2e4c5d5fde5a0134e2745018ba99cf345",
+      "sha256": "436bf8723cc42341975df4af495be7dd09860c0560a78b8441a0359cbcd0e8e3"
+    },
+    "codex-rs/hepta-bellman-operator/src/progress_tail_ndu_tests.rs": {
+      "bytes": 7782,
+      "git_blob_sha1": "620834754086dea4c1108bcb7c383174a6a571c5",
+      "sha256": "55a9b0d02c347dc9b651b911c9057fcf63044ca7be2ab2181ea002834f6e4ad1"
+    }
+  },
+  "publication_head": "cbe826b006fc2ad5a850f7ca76029838b5a9fa2c",
+  "publisher_head_status_unchanged": true,
+  "repository": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/rust_macro_stochastic_integration_candidate_v1/repo",
+  "rust_files_hashed": 6708,
+  "schema": "hepta.macro-stochastic-integration.prepare-format.v1",
+  "scientific_execution_count": 0,
+  "source_count": 172,
+  "source_freeze": {
+    "bytes": 91351,
+    "git_blob_sha1": "3bc1152f90bd4f43b469518f81538797bbbec547",
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/rust_macro_stochastic_integration_candidate_v1/INTEGRATION_SOURCE_FREEZE_V1.json",
+    "sha256": "85116e5f3354cd80bf8092d27424a1ad3d4e02f46527f6f1ecc0022255fdc0b9"
+  }
+}

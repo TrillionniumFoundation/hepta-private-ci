@@ -1,0 +1,79 @@
+{
+  "schema": "hepta.holding-planning-threshold-derivation.v2",
+  "sealed_input_sha256": "771a51f931bd1ded4ea423135bfaf1ce0b6913ccef54e35d688cf0873726d1d1",
+  "basis": "Strict monotonicity of the common setup inverse, already established in control_cost_bound_v1; exact rational arithmetic on recorded binary64 endpoints.",
+  "ticks_per_cu": 10000000000,
+  "ticks_per_native_work": 1,
+  "rows": [
+    {
+      "budget": 1000000,
+      "baseline": "priority_text_speech_image",
+      "generation_gain_exact": [
+        "-139/2251799813685248",
+        "139/2251799813685248"
+      ],
+      "generation_gain_approx": [
+        -6.17284001691587e-14,
+        6.17284001691587e-14
+      ],
+      "strict_gain_necessary_work_upper_integer": 0,
+      "strict_gain_sufficient_work_upper_integer": -1,
+      "observed_native_work": 538776,
+      "any_policy_generation_gain_upper_exact": "9781255440695297/79228162514264337593543950336",
+      "any_policy_strict_gain_necessary_work_upper_integer": 0,
+      "observed_gain_after_extra_setup_fee_exact": [
+        "-1184780954890706227/21990232555520000000000",
+        "-1184780952175862477/21990232555520000000000"
+      ]
+    },
+    {
+      "budget": 1300000,
+      "baseline": "priority_speech_text_image",
+      "generation_gain_exact": [
+        "-357/9007199254740992",
+        "357/9007199254740992"
+      ],
+      "generation_gain_approx": [
+        -3.963496197911809e-14,
+        3.963496197911809e-14
+      ],
+      "strict_gain_necessary_work_upper_integer": 0,
+      "strict_gain_sufficient_work_upper_integer": -1,
+      "observed_native_work": 2071356,
+      "any_policy_generation_gain_upper_exact": "12560820835713025/158456325028528675187087900672",
+      "any_policy_strict_gain_necessary_work_upper_integer": 0,
+      "observed_gain_after_extra_setup_fee_exact": [
+        "-18219840061595002173/87960930222080000000000",
+        "-18219840054622345923/87960930222080000000000"
+      ]
+    },
+    {
+      "budget": 1610000,
+      "baseline": "priority_image_text_speech",
+      "generation_gain_exact": [
+        "717807990223/36028797018963968",
+        "358903996083/18014398509481984"
+      ],
+      "generation_gain_approx": [
+        1.9923173950137096e-05,
+        1.992317400406618e-05
+      ],
+      "strict_gain_necessary_work_upper_integer": 199231,
+      "strict_gain_sufficient_work_upper_integer": 199231,
+      "observed_native_work": 5423842,
+      "any_policy_generation_gain_upper_exact": "6313905879726289745608705/316912650057057350374175801344",
+      "any_policy_strict_gain_necessary_work_upper_integer": 199231,
+      "observed_gain_after_extra_setup_fee_exact": [
+        "-183824631424513248169/351843720888320000000000",
+        "-91912315702769319397/175921860444160000000000"
+      ]
+    }
+  ],
+  "new_native_calls": 0,
+  "new_model_calls": 0,
+  "limits": [
+    "Path thresholds apply to recorded generation paths. The any-policy bound adds the qualified actual generation-policy gap under the same frozen feasible model and one-tick planning price.",
+    "Does not establish the work, latency, or path of a new solver.",
+    "Negative sufficient-work bounds mean the existing enclosures do not prove strict gain even at zero extra work."
+  ]
+}

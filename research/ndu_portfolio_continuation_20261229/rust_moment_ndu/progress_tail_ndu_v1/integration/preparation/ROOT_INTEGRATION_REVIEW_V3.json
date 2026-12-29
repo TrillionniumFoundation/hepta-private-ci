@@ -1,0 +1,52 @@
+{
+  "approved_gate": "first just test --locked -p codex-hepta-bellman-operator, expected117; required scoped fix; isolated target; no native-science repeat",
+  "existing_stochastic_exports_preserved": true,
+  "formatter_diff_empty": true,
+  "lib": {
+    "bytes": 15194,
+    "git_blob_sha1": "160ef58aecd6867b70ec7ae9c2b547c9b9cfe728",
+    "sha256": "fcebf7fce08fb101a4065c0a3418d56d60723224f5f27c6ea71b75434e118758"
+  },
+  "mechanical_diff": {
+    "bytes": 940,
+    "git_blob_sha1": "5a316d1536fb69d67e55855f75ac87216b5fcbf4",
+    "sha256": "aa4f694b3bc84fdb68a754dea6c850b6e5b8da0f36ca1a41c497d09201e51393"
+  },
+  "non_lib_parent_source_identities_preserved": 171,
+  "only_lib_additions": [
+    "mod progress_tail_ndu;\n",
+    "pub use progress_tail_ndu::ProgressTailNduChoiceV1;\n",
+    "pub use progress_tail_ndu::ProgressTailNduErrorKindV1;\n",
+    "pub use progress_tail_ndu::ProgressTailNduErrorV1;\n",
+    "pub use progress_tail_ndu::ProgressTailNduNumericStatsV1;\n",
+    "pub use progress_tail_ndu::ProgressTailNduPlanV1;\n",
+    "pub use progress_tail_ndu::solve_progress_tail_ndu_tsv_controlled_v1;\n"
+  ],
+  "passed": true,
+  "prepare_receipt": {
+    "bytes": 68238,
+    "git_blob_sha1": "624dbd9547068a8dc54388e09469da4dcf65f78b",
+    "sha256": "2b8b6bbdae61521b6e4a58a472caaaa7227760ce5049cf9d02df8703e88d02a6"
+  },
+  "root_compilation": 0,
+  "root_imports": 0,
+  "root_reviewer_v1_failure_preserved": {
+    "exit_code": 1,
+    "job": "1a2c334ff1b-49c7-192f7",
+    "reason": "Reviewer expected a flat files key in original parent freezes; their actual schema uses three disjoint fields. Candidate source was not changed and no compile/science was run."
+  },
+  "root_reviewer_v2_failure_preserved": {
+    "exit_code": 1,
+    "job": "1a2c336e855-49c7-19336",
+    "reason": "Reviewer assumed a shared total_files metadata key; original stochastic schema omits it. V3 checks explicit previously reviewed counts151/148 and exact union."
+  },
+  "root_scientific_runs": 0,
+  "schema": "hepta.root-macro-stochastic-integration-review.v1",
+  "scope": "Mechanical integration of separately qualified source histories; gate evidence remains required.",
+  "source_freeze": {
+    "bytes": 91351,
+    "git_blob_sha1": "3bc1152f90bd4f43b469518f81538797bbbec547",
+    "sha256": "85116e5f3354cd80bf8092d27424a1ad3d4e02f46527f6f1ecc0022255fdc0b9"
+  },
+  "union_sources": 172
+}
