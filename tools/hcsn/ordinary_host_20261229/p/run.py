@@ -11,7 +11,7 @@ from dual import subs,update,KEYS
 ACTOR='int02_hia_credit'
 original=dual.rust
 def rust(roots):
-    t=original(roots).decode()
+    with patch.object(dual,'ACTOR',ACTOR):t=original(roots).decode()
     t=subs(t,
         ('Two public fixture roles, one isolated process.', 'Four public fixture roles. Closed ledger inspection in a fresh process.'),
         ('keys: [SigningKey; 3],','keys: [SigningKey; 4],'),
