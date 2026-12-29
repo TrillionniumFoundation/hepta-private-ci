@@ -1,0 +1,65 @@
+{
+  "schema": "hepta.bounded-rust-build-pipeline.v1",
+  "stage": "stochastic-finite-ndu-v1-build-only",
+  "started_unix": 1798566009.9573672,
+  "source_freeze": {
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/rust_stochastic_finite_ndu_candidate_v2/repo/research/ndu_portfolio_continuation_20261229/rust_moment_ndu/stochastic_finite_ndu_v1/SOURCE_FREEZE_V1.json",
+    "bytes": 33050,
+    "sha256": "7a6570cde3578b52daa0c821e11892f19a1e72f9edac1c14e2e70352cd57fc96"
+  },
+  "runner": {
+    "bytes": 5366,
+    "sha256": "a6dbf7d6629061bc5d62d150b0d5e374a93a0c966232192a94695a48c4d79441"
+  },
+  "stage_runner": {
+    "bytes": 5206,
+    "sha256": "4aaa3620f1be4f975175976b2fdd9cc508ba0f3a08125b699ff98abb038c3df9"
+  },
+  "stages": [
+    {
+      "name": "just-test",
+      "wrapper_exit_code": 0,
+      "elapsed_seconds": 53.96913280199806,
+      "receipt": {
+        "bytes": 56053,
+        "sha256": "4df304afacd88a59701b3a233cd2e072b051e05af72fec1bb91f2bd5387472de"
+      },
+      "child_exit_code": 0,
+      "source_changed": false
+    },
+    {
+      "name": "just-fix",
+      "wrapper_exit_code": 0,
+      "elapsed_seconds": 5.9721893370006,
+      "receipt": {
+        "bytes": 56035,
+        "sha256": "8b83a9ad68c73257eeb04690bca2b0e8f7eb8b3f4415e1066bbaa09f4a92a766"
+      },
+      "child_exit_code": 0,
+      "source_changed": false
+    },
+    {
+      "name": "build-probe",
+      "wrapper_exit_code": 0,
+      "elapsed_seconds": 0.4429175330005819,
+      "receipt": {
+        "bytes": 56128,
+        "sha256": "c5c119518b7f53485e482c50b2704167569d5f8d339bc038845e3c54a170090c"
+      },
+      "child_exit_code": 0,
+      "source_changed": false
+    }
+  ],
+  "tests_repeated_after_fix": false,
+  "prior_stationary_failed_qualification_changed": false,
+  "execution_route": "authorized-isolated-ROG-native-candidate",
+  "all_build_gates_passed": true,
+  "scientific_execution": false,
+  "scientific_qualification_status": "pending-separate-runner-gate",
+  "retained_binary": {
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/rust_stochastic_finite_ndu_candidate_v2/build_gates_v1/retained_binary/stochastic_finite_ndu_probe",
+    "bytes": 23738064,
+    "sha256": "16c438c52bee83a2459d6a69160c3bb1ee5e16b1080e5aafa8ef8f60e558aab2"
+  },
+  "finished_unix": 1798566070.4393182
+}
