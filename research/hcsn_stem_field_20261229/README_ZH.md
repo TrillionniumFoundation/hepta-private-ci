@@ -2,9 +2,13 @@
 
 日期：2026-12-29（America/New_York）。
 
+源码执行基线固定于 `4d328bcbf01400e869a8cb0206411a577e471ec0`；
+主线增量审计截止 `08224d23147d45716c604c9da0f314483bba46b7`
+（2026-12-29 09:37:28−05:00 的提交）。
+
 **本轮已实际构造并修改一个有限HCSN干细胞数值原型，完成CPU、真实HIA、
 真实GPU和现有Rust细胞消费者的对照。它目前是可执行基座构件，尚未成为
-具备开放语言、全模态、真实设备闭环和自主RSI能力的foundation model。**
+具备开放语言、全模态、多应用电脑及手机任务闭环和自主RSI能力的foundation model。**
 
 ## 1. 已交付内容
 
@@ -24,7 +28,8 @@
 
 入口：[源码说明](../../tools/hcsn/stem_cell_20261229/README.md)、
 [架构与设计](DESIGN_ZH.md)、[实际权重](evidence/weights.json)、
-[证据清单](evidence_manifest.json)。
+[四份实际权重的集中读取](weights/README_ZH.md)、
+[基础执行证据清单](evidence_manifest.json)、[全阶段交付索引](DELIVERY_INDEX.json)。
 
 ## 2. 实际任务结果
 
@@ -134,6 +139,7 @@ SharedEncoderOwner、真实 CellHead 和 FileAnchorWitnessStore。两进程处�
 生产 sealed CellKernel、CellOwnerJournal 的 HCSN codec/replay、完整生命周期
 及 Agentd 采用仍未实现。来源：[完整状态接入报告](stateful_owner/REPORT.md)、
 [结果](stateful_owner/RESULT.json)、
+[原始事件与持久状态的独立复核](STATEFUL_OWNER_REVIEW_ZH.md)、
 [明确到生产文件和类型的后续补丁设计](stateful_owner/SEALED_KERNEL_PATCH_DESIGN.md)、
 [按清单保存的原始事件、状态和调用证据](stateful_owner/qualified_public_package.tar.xz)。
 
@@ -184,11 +190,17 @@ construction provenance、后继bundle、生命周期、Agentd owner和不同run
 [一手权重编辑研究](WEIGHT_EDITING_RESEARCH_ZH.md)。
 
 固定主线增量另见[main a73eafa 复核](MAIN_DELTA_a73eafa_ZH.md)。
+最终截止增量另见[main 08224d2 复核](MAIN_DELTA_08224d2_ZH.md)：新增17个提交、
+130条净变化路径，所用生产接口未变。新视频V2的有限未来帧候选优于复制末帧，
+但MLP聚合误差更低、梯度更新时间更短；视频V2使用CPU AdamW与反向传播，
+属于上游另一项研究，不能转记为本轮直接赋权或完整跨进程恢复成果。
+fixed-gain linear/guarded候选仍因lowering_refinement超时而未执行native用例，
+其资格与本轮固定renewal/readout ELF分别记录。
 2,547 份命名文件、257 条命名分支均已逐行交付，详见
 [完整清点表和方法](audit/HCSN_INVENTORY_METHOD_ZH.md)；这些清点不冒充逐份内容审读。
 
 仍待闭合的核心包括：原始多模态语义表示、知识与程序到权重的丰富编译、
-实际多模态解码、生产HCSN状态owner与迁移、真实电脑/手机结果闭环、
+实际多模态解码、生产HCSN状态owner与迁移、开放任务及多应用电脑/手机结果闭环、
 扩表示后的旧轨迹保持，以及强父模型和改进器在未来任务上的净收益。
 本轮没有通用RSI完成证据，也没有连续40小时研究已经完成的记录；没有创建
 定时续研任务或以长时间计算替代这些研究工作。

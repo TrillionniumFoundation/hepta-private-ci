@@ -47,6 +47,12 @@ Cell、Population、artifact owner 和 PFT 接口仍未改变；新增 Bellman �
 [主线增量复核](MAIN_DELTA_a73eafa_ZH.md)。逐条文件和分支引用见
 [完整清点方法及清单](audit/HCSN_INVENTORY_METHOD_ZH.md)。
 
+最终增量审计截止 `08224d23147d45716c604c9da0f314483bba46b7`，见
+[最终主线增量](MAIN_DELTA_08224d2_ZH.md)。相对a73eafa的17个提交、130条净变更
+没有改变本轮依赖的codex-rs或PFT生产接口。视频V2另有真实梯度训练的有限未来帧
+正面证据，同时MLP基线的聚合误差和梯度更新时间更好；不能从结构优势推出
+HCSN在所有任务上的性能最优，也不能把这项训练转记为本轮零步直接构造。
+
 ## 3. 现有架构的取舍
 
 | 路线 | 已有实质能力 | 对本次基座的定位 |
@@ -112,7 +118,7 @@ mixed kernel和inference-only更新拒绝均已存在。下面同时列出真正
 | Memory | MemoryRead | 时间状态、事实更新/撤销、作用域隔离 | 风险三时间尺度与慢证据状态 |
 | Prediction | Predictor | 动作条件预测与校准不确定性 | 指定b/ready状态读出 |
 | Control | Value/Decision/Planner/Router | NDU价值、合法策略、规划与预算 | 明确价值公式、四动作评分和有限规划/路由指标 |
-| Action | ActionProposal | 观测绑定动作、真实执行与结果 | 四个数值动作评分；未自动操作设备 |
+| Action | ActionProposal | 观测绑定动作、真实执行与结果 | 四个数值动作评分；后续接入已完成一项显式 UI 合同下的真实隔离表单输入与提交 |
 | Verification | Evaluator | 独立误差、OOD和任务结果判断 | 有限证据、风险、恢复与预算指标 |
 | Learning | Plasticity | 参数候选、保持、采用与未来任务改进 | 可编辑指标和累计约束编辑器 |
 
@@ -120,6 +126,11 @@ Communication是第十一角色，可绑定明确家族；它不是通配权限�
 通信信号并保存独立角色快照。`differentiate`只计算选定角色，避免仅改标签。
 七路split复制实际状态并分配独立scope；它是研究模型克隆，不冒充生产
 `cell_split.rs`的状态分区、writer交接、artifact发布与CAS迁移。
+
+后续接入分别完成了[原始事件的真实HIA状态更新与跨进程续算](stateful_owner/REPORT.md)、
+[隔离桌面表单效果](desktop_effect/REPORT_ZH.md)和[26→27→28维特征增长](feature_growth/REPORT_ZH.md)。
+前两条使用冻结的26维模型；增长版另有真实HIA读出资格，尚未取得完整encoder/owner/GPU/设备资格。
+三条研究验证路径不能合称一个已完成生产部署的器官网络。
 
 ## 6. 从明确知识到实际权重
 
@@ -219,8 +230,10 @@ B→B+G、D_r→D_r−G这样的表示自由度，不改变任何有效输出。
 5. 完整Cell自编辑的诚实构造合同：普通artifact的DatasetIndependent路径已允许无数据构造，
    但CellUpdate、后继bundle、生命周期与iteration coordinator仍需明确Constructed路径；
    零optimizer步不能伪造为训练步，inference-only保持原约束。
-6. 真实桌面/手机观测、动作执行、独立结果、超时/部分效果和冷恢复。
-7. 增加表示/状态参数后对旧任务的完整轨迹保持与容量增长策略。
+6. 开放任务、多应用桌面及手机的原始观测、动作执行、独立结果、超时/部分效果和冷恢复；
+   本轮已经取得一项显式 UI 合同下的真实隔离表单效果证据。
+7. 增加状态生成元或丰富语义表示后的旧任务轨迹保持与容量增长；本轮26→27→28维增长
+   已在新特征于旧域恒零的条件下保留旧算子，并保存有限锚点不足以保证全域保持的反例。
 8. RSI的强父模型×改进器2×2、未参与设计的未来任务、全部计算/验证/回滚成本。
 
 这些目标不能由本轮有限控制测试推定完成。新增实现与执行证据使直接赋权、
