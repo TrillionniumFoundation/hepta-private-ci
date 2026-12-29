@@ -1,0 +1,79 @@
+hia-asm.v1 hepta.hia.program.v9 lexical_q48
+fn interpolate(src:readbuf,dst:mutbuf) -> (u32) effects(read,write,trap) entry(start)
+block start(src:readbuf,dst:mutbuf)
+  a:usize = buffer.len(src)
+  b:usize = buffer.len(dst)
+  ni:usize = const() {"value":4112}
+  no:usize = const() {"value":2048}
+  x:bool = compare.eq(a,ni)
+  y:bool = compare.eq(b,no)
+  both:bool = bool.and(x,y)
+  branch both header(src,dst) invalid()
+block header(h:readbuf,o:mutbuf)
+  zero:usize = const() {"value":0}
+  eight:usize = const() {"value":8}
+  alpha:u64 = buffer.load.u64.le(h,zero)
+  total:u64 = buffer.load.u64.le(h,eight)
+  limit:u64 = const() {"value":4096}
+  maxalpha:u64 = const() {"value":256}
+  z:u64 = const() {"value":0}
+  p:bool = compare.gt(alpha,z)
+  q:bool = compare.le(alpha,maxalpha)
+  fits:bool = compare.le(total,limit)
+  valid:bool = bool.and(p,q)
+  ok:bool = bool.and(valid,fits)
+  branch ok scan(h,o,zero,z,z,alpha,total) invalid()
+block scan(data:readbuf,out:mutbuf,i:usize,prev:u64,old:u64,u:u64,n:u64)
+  offset:usize = const() {"value":16}
+  half:usize = const() {"value":2048}
+  step:usize = const() {"value":8}
+  j:usize = int.add.checked(i,offset)
+  k:usize = int.add.checked(j,half)
+  prior:u64 = buffer.load.u64.le(data,j)
+  count:u64 = buffer.load.u64.le(data,k)
+  inc:bool = compare.gt(prior,prev)
+  mono:bool = compare.ge(count,old)
+  normal:bool = bool.and(inc,mono)
+  next:usize = int.add.checked(i,step)
+  branch normal advance(data,out,next,prior,count,u,n) invalid()
+block advance(a0:readbuf,o0:mutbuf,at:usize,p0:u64,c0:u64,g0:u64,n0:u64)
+  width:usize = const() {"value":2048}
+  done:bool = compare.eq(at,width)
+  branch done endscan(a0,o0,p0,c0,g0,n0) scan(a0,o0,at,p0,c0,g0,n0)
+block endscan(a1:readbuf,o1:mutbuf,p1:u64,c1:u64,g1:u64,n1:u64)
+  unit:u64 = const() {"value":281474976710656}
+  pgood:bool = compare.eq(unit,p1)
+  cgood:bool = compare.eq(n1,c1)
+  valid1:bool = bool.and(pgood,cgood)
+  denom:u64 = int.add.checked(g1,n1)
+  startbyte:usize = const() {"value":0}
+  first:u64 = const() {"value":1}
+  branch valid1 emit(a1,o1,startbyte,first,g1,denom) invalid()
+block emit(buf:readbuf,mem:mutbuf,pos:usize,rank:u64,g:u64,d:u64)
+  head:usize = const() {"value":16}
+  size:usize = const() {"value":2048}
+  stride:usize = const() {"value":8}
+  mass:u64 = const() {"value":281474976710400}
+  one:u64 = const() {"value":1}
+  index:usize = int.add.checked(pos,head)
+  location:usize = int.add.checked(index,size)
+  prior1:u64 = buffer.load.u64.le(buf,index)
+  observations:u64 = buffer.load.u64.le(buf,location)
+  unreserved:u64 = int.sub.checked(prior1,rank)
+  left:u64 = int.mul.checked(unreserved,g)
+  right:u64 = int.mul.checked(observations,mass)
+  sum:u64 = int.add.checked(left,right)
+  down:u64 = int.div.checked(sum,d)
+  cumulative:u64 = int.add.checked(down,rank)
+  _ = buffer.store.u64.le(mem,pos,cumulative)
+  cursor:usize = int.add.checked(pos,stride)
+  rank1:u64 = int.add.checked(rank,one)
+  stop:bool = compare.eq(cursor,size)
+  branch stop finished() emit(buf,mem,cursor,rank1,g,d)
+block finished()
+  success:u32 = const() {"value":0}
+  ret(success)
+block invalid()
+  failure:u32 = const() {"value":1}
+  ret(failure)
+end
