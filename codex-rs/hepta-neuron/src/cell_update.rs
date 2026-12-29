@@ -71,6 +71,17 @@ pub fn propose_cell_update(
     learner: &mut impl CellUpdatePortV1,
     request: &CellUpdateRequestV1,
 ) -> Result<CellUpdateOutcomeV1, CellExecutionError> {
+    propose_for_kernel(definition, owner, learner, request)
+}
+
+// Preserve the original Sparse API and its validation path. Typed callers
+// must supply the exact definition admitted by their population owner.
+pub(crate) fn propose_for_kernel<K: crate::CellKernelV1>(
+    definition: &CellDefinitionV1<K>,
+    owner: &impl CellStateOwnerV1<K>,
+    learner: &mut impl CellUpdatePortV1,
+    request: &CellUpdateRequestV1,
+) -> Result<CellUpdateOutcomeV1, CellExecutionError> {
     let definition_digest = definition.semantic_digest()?;
     let before = owner.snapshot(&request.scope)?;
     if before.scope != request.scope || request.scope.cell_id != definition.cell_id {
