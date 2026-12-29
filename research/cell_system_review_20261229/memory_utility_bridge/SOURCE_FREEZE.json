@@ -1,0 +1,32 @@
+{
+  "schema": "hepta.memory-utility-tv-source-freeze.v1",
+  "frozen_utc": "2026-12-29T10:32:16.949195+00:00",
+  "files": {
+    "THEORY_ZH.md": {
+      "sha256": "205b5dd4f4e3835ee875c213b623a42bf23e1763226f46665641ee8b9a6b075c",
+      "bytes": 5076
+    },
+    "check_variance_bound.py": {
+      "sha256": "46e796c410ca8c528d057f2ad9832f0f846c10c82afa90c5cabb889673f610dd",
+      "bytes": 3293
+    }
+  },
+  "entry": [
+    "python3",
+    "check_variance_bound.py"
+  ],
+  "scope": "Exact rational validation of the TV mean/variance lemma only; no NDU solving or learning.",
+  "training_steps": 0,
+  "protocol": {
+    "denominator": 12,
+    "value_profiles": [
+      "0,1/2,1",
+      "-2,-1,0",
+      "-10,-3,-1"
+    ],
+    "all_ordered_law_pairs": true,
+    "sharpness_epsilon": "1/2^54",
+    "negative_control": "D^2/4 coefficient must fail for Bernoulli boundary case"
+  },
+  "execution_recorded": false
+}

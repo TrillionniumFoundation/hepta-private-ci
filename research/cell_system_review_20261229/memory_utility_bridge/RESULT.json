@@ -1,0 +1,38 @@
+{
+  "schema": "hepta.memory-utility-tv-lemma-check.v1",
+  "all_passed": true,
+  "python": "3.12.16",
+  "arithmetic": "fractions.Fraction; assertions use no floating tolerance",
+  "grid_denominator": 12,
+  "probability_laws": 91,
+  "value_profiles": [
+    [
+      "0",
+      "1/2",
+      "1"
+    ],
+    [
+      "-2",
+      "-1",
+      "0"
+    ],
+    [
+      "-10",
+      "-3",
+      "-1"
+    ]
+  ],
+  "ordered_law_profile_comparisons": 24843,
+  "zero_distance_comparisons": 273,
+  "largest_mean_bound_ratio": "1",
+  "largest_variance_bound_ratio": "11/12",
+  "sharpness_epsilon": "1/18014398509481984",
+  "sharpness_variance_bound_ratio": "18014398509481983/18014398509481984",
+  "invalid_quarter_constant_rejected": true,
+  "elapsed_seconds": 0.7097470509979757,
+  "source_sha256": "46e796c410ca8c528d057f2ad9832f0f846c10c82afa90c5cabb889673f610dd",
+  "training_steps": 0,
+  "ndu_solver_executions": 0,
+  "policy_optimizations": 0,
+  "scope": "Exact mean/variance TV checks, including zero probabilities; not independent tasks or a replacement for the conditional NDU proof."
+}
