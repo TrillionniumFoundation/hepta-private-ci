@@ -74,13 +74,13 @@ Mixed 提供身份包装和分派，没有因此增加七套独立算法。
 
 |族|当前基础|下一项研究|HIA 开发出口|最小有效验收|
 |---|---|---|---|---|
-|PERC|有界多模态 projection、共享 encoder owner、Representation 绑定|预测残差表征、跨模态一致性、事件适应|固定输入布局、量化与特征核，保留序列/模态边界|原始文本/图像/语音留出任务；同 token/pooling/预算强基线|
+|PERC|有界多模态 projection、共享 encoder owner、Representation 绑定；新增自然 RGB patch 训练见 §8|预测残差表征、跨模态一致性、事件适应|固定输入布局、量化与特征核，保留序列/模态边界|原始文本/图像/语音留出任务；同 token/pooling/预算强基线|
 |MEM|typed 时序状态、事实存储与 memory model adapter|多时间尺度保留、检索信用、事实与神经记忆协作|读写/查询原语与完整 checkpoint 编码|延迟检索、来源撤回、冷恢复和旧任务保持；收益确由记忆带来|
-|PRED|prediction 通道、校准、状态提交|条件分布预测、行动条件世界模型、局部误差反馈|预测头、误差统计、边界检查，再接所选 HCSN profile|真实未来标签、校准及分布变化；预测改善帮助控制|
+|PRED|prediction 通道、校准、状态提交；自然视频 V2 已有小规模留出预测结果|条件分布预测、行动条件世界模型、局部误差反馈|预测头、误差统计、边界检查，再接所选 HCSN profile|真实未来标签、校准及分布变化；预测改善帮助控制|
 |CTRL|Value/Decision/Planner/Router、合法候选与成本后退|NDU 价值、预算分配、兴奋/抑制式路由|有界价值算子、合法掩码、资源成本和决策核|同环境同预算回报，计入执行费用与截止失败|
 |VERIFY|Evaluator、metric/evidence owner 绑定、状态准入|独立未来评价、适应性选择控制、成本联合评价|精确比较、统计累积、候选身份及结果绑定|故意变坏/篡改的候选被拒；有效候选在新任务有净收益|
 |ACT|ActionProposal、推理准入、提交和精确重放|动作条件预测、可恢复外部执行与结果反馈|参数编解码、受限执行 adapter、持久去重|实际效果、丢 ACK、重开、重试与取消；建议不计作效果|
-|LEARN|typed update proposal、参数掩码、下一代 candidate|eligibility×学习信号、直接编辑、再生、改进器更新|有界局部更新和编辑核，经现有采用 owner 发布|未来任务收益、旧任务保持、训练成本及后继请求消费|
+|LEARN|typed update proposal、参数掩码、下一代 candidate；独立研究已有真实视频 BP/AdamW 训练|eligibility×学习信号、直接编辑、再生、改进器更新|有界局部更新和编辑核，经现有采用 owner 发布|未来任务收益、旧任务保持、训练成本及后继请求消费|
 
 PRED 的误差、CTRL 的价值和 VERIFY 的采用评价不能合成同一个自我评分。
 局部更新可接受 NDU 调制，但全局价值估计的偏差仍须由独立评价暴露。
@@ -204,6 +204,21 @@ NDU 已在 18 个有限模型的反转初始策略中产生合计 66 个状态�
 已知模型的受门控策略改进，API 的生产权限为 `DENY_ALL`，没有新增普通
 Agentd、真实 learner、后继采用或 HCSN 持久 kernel 接线。执行记录属于
 上游已保存的运行，未计入本轮测试。证据与边界见 [MAIN_INCREMENT.md](MAIN_INCREMENT.md)。
+
+再对 `ececf3c5 → f778b75abdfa0d370d7958394f1b8ece5211d77e` 的
+12 提交、85 个新增路径作了固定范围复核。自然视频 V2 已完成四臂各
+400 次 AdamW 更新；按 21/7/6 个 capture 分离 D/V/H，并先按 V 选择
+checkpoint、封存选择后读取 H。HCSN 两个 seed 的测试 MSE 均值为
+0.009777538561，低于复制末帧的 0.010498451035；MLP 为
+0.009536693522，总体误差更低，梯度更新时间也更短。不能再把全仓
+概括为“没有自然视频学习”或“视频候选都停在 step 0”。
+
+这项新增结果来自上游实际 Torch CPU 运行；本轮只读核对源码和原始
+误差矩阵、重聚合训练记录，没有重跑训练。状态与早期帧的功能干预在
+固定训练窗口上进行，不能当作留出消融的质量收益；恢复资格限于同一
+OS 进程的新模型对象。64 个共享参数 patch cell 没有接到七族持久
+owner 或普通 Agentd，且 MLP、成本、未来任务与递归收益门仍须保留。
+完整协议、逐臂结果和独立重聚合见 [LATEST_INCREMENT.md](LATEST_INCREMENT.md)。
 
 正式评价保留四种匹配条件：固定 solver/固定 improver、可改 solver/固定
 improver、固定父代/继承 improver、联合继承；加入同总预算的较强固定系统、
