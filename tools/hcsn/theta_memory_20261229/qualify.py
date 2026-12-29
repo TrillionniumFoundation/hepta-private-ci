@@ -4,6 +4,7 @@ import hashlib
 import json
 import math
 import platform
+from fractions import Fraction
 from pathlib import Path
 import time
 
@@ -29,6 +30,106 @@ def spectral_integral(t, rho):
     complement = sum(quad(integrand, left, right, epsabs=2e-13, epsrel=2e-13,
                           limit=200)[0] for left, right in zip(points[:-1], points[1:]))
     return 1-2*math.sqrt(alpha)*complement/math.pi
+
+
+def _dot2_profiles(row, column):
+    """Exact-rational references for two-term binary64 dot products; no BLAS."""
+    products = [Fraction.from_float(float(a))*Fraction.from_float(float(b))
+                for a, b in zip(row, column)]
+    assert len(products) == 2
+    a, b = products
+    rounded_a, rounded_b = Fraction.from_float(float(a)), Fraction.from_float(float(b))
+    return {"separate_multiply_add": float(rounded_a+rounded_b),
+            "fused_first_product": float(a+rounded_b),
+            "fused_second_product": float(rounded_a+b),
+            "exact_accumulator": float(a+b)}
+
+
+def _portable_retention_controls(exponent):
+    """Dyadic violation and exact positive control, without random search.
+
+    s=2**exponent, u=ulp(3*s)=2*ulp(s). The exact constrained delta is
+    (u,u/3), but materialization is (3*s+u,s+u/2), so exact retained drift
+    is -u/2. Separate multiplication gives -u; fused/exact accumulation
+    gives -u/2. Both violate the unchanged 1e-10 default retention gate.
+    """
+    if exponent not in (40, 48, 50):
+        raise ValueError("use the three declared binary scale controls")
+    scale = math.ldexp(1.0, exponent)
+    unit = math.ulp(3.0*scale)
+    theta = np.array([[3.0*scale], [scale]])
+    design = np.array([[1.0, 0.0]])
+    retained = np.array([[1.0, -3.0]])
+    target = design @ theta+unit
+    analytic_delta = np.array([[unit], [unit/3.0]])
+    rounded = theta+analytic_delta
+    expected = np.array([[math.nextafter(3.0*scale, math.inf)],
+                         [math.nextafter(scale, math.inf)]])
+    exact_drift = (Fraction.from_float(float(rounded[0, 0]))
+                   -3*Fraction.from_float(float(rounded[1, 0])))
+    profiles = _dot2_profiles(retained[0], rounded[:, 0])
+    original_profiles = _dot2_profiles(retained[0], theta[:, 0])
+    exact_unit = Fraction.from_float(unit)
+    tolerance = 1e-10
+    actual_drift = float(np.linalg.norm(retained @ rounded-retained @ theta))
+    linearized_drift = float(np.linalg.norm(retained @ analytic_delta))
+    rejection = ""
+    try:
+        preserved_readout_proposal(theta, design, target, retained)
+    except ValueError as error:
+        rejection = str(error)
+    # Only inspect the refused candidate under a different diagnostic profile.
+    # This is not qualification: the unchanged default call above MUST refuse.
+    diagnostic_error, candidate_matches = "", False
+    try:
+        candidate, _ = preserved_readout_proposal(
+            theta, design, target, retained, retention_tolerance=1.0,
+        )
+        candidate_matches = bool(np.array_equal(candidate, expected))
+    except ValueError as error:
+        diagnostic_error = str(error)
+    oracle_passed = (
+        np.array_equal(rounded, expected) and exact_drift == -exact_unit/2
+        and all(value == 0.0 for value in original_profiles.values())
+        and all(abs(value) >= unit/2 for value in profiles.values())
+        and unit/2 > tolerance)
+    negative = dict(
+        name=f"portable_materialized_retention_violation_pow2_{exponent}",
+        passed=bool(oracle_passed and candidate_matches and actual_drift >= unit/2
+                    and linearized_drift < tolerance
+                    and rejection == "materialized candidate violates affine retention tolerance"),
+        exponent=exponent, scale=scale, unit=unit,
+        qualification_retention_tolerance=tolerance,
+        exact_materialized_drift=str(exact_drift), rounded_dot_profiles=profiles,
+        oracle_candidate_hex=[float(x).hex() for x in expected[:, 0]],
+        actual_candidate_matches_oracle=candidate_matches,
+        actual_materialized_drift=actual_drift, linearized_drift=linearized_drift,
+        default_gate_rejection=rejection,
+        diagnostic_retention_tolerance=1.0, diagnostic_error=diagnostic_error,
+        diagnostic_candidate_is_not_admitted=True)
+    # delta=(3*u,u) materializes exactly and must pass the original default gate.
+    positive_expected = theta+np.array([[3.0*unit], [unit]])
+    positive_error, positive_matches, positive_drift = "", False, None
+    try:
+        candidate, _ = preserved_readout_proposal(
+            theta, design, design @ theta+3.0*unit, retained,
+        )
+        positive_matches = bool(np.array_equal(candidate, positive_expected))
+        positive_drift = float(np.linalg.norm(retained @ candidate-retained @ theta))
+    except ValueError as error:
+        positive_error = str(error)
+    positive_profiles = _dot2_profiles(retained[0], positive_expected[:, 0])
+    positive = dict(
+        name=f"portable_materialized_retention_positive_pow2_{exponent}",
+        passed=bool(positive_matches and positive_drift == 0.0
+                    and all(value == 0.0 for value in positive_profiles.values())),
+        exponent=exponent, scale=scale, unit=unit,
+        qualification_retention_tolerance=tolerance,
+        rounded_dot_profiles=positive_profiles,
+        oracle_candidate_hex=[float(x).hex() for x in positive_expected[:, 0]],
+        actual_candidate_matches_oracle=positive_matches,
+        actual_materialized_drift=positive_drift, rejection=positive_error)
+    return negative, positive
 
 
 def main():
@@ -215,6 +316,7 @@ def main():
     rounding_x = np.array([[1.0, 0.0]])
     rounding_k = np.array([[1.0, -3.0]])
     analytic_delta = np.array([[0.5], [1.0/6.0]])
+    legacy_rounding_observations = []
     for scale in (1e12, 1e14, 1e15):
         rounding_theta = np.array([[3.0*scale], [scale]])
         rounding_target = rounding_x @ rounding_theta+0.5
@@ -228,12 +330,19 @@ def main():
             )
         except ValueError as error:
             rejection = str(error)
-        check(f"materialized_retention_rounding_scale_{scale:g}",
-              actual_drift > 1e-10
-              and rejection == "materialized candidate violates affine retention tolerance",
-              scale=scale, independent_materialized_drift=actual_drift,
-              linearized_drift=float(np.linalg.norm(rounding_k @ analytic_delta)),
-              rejection=rejection)
+        # Keep the exact revision-4 predicate outcome as historical observation.
+        # Some BLAS orders return zero here; zero is not a retention violation.
+        # Revision 5 qualifies the independent dyadic witnesses below instead.
+        legacy_rounding_observations.append(dict(
+            name=f"materialized_retention_rounding_scale_{scale:g}",
+            original_predicate_passed=bool(actual_drift > 1e-10
+                and rejection == "materialized candidate violates affine retention tolerance"),
+            scale=scale, independent_materialized_drift=actual_drift,
+            linearized_drift=float(np.linalg.norm(rounding_k @ analytic_delta)),
+            rejection=rejection))
+
+    for exponent in (40, 48, 50):
+        checks.extend(_portable_retention_controls(exponent))
 
     rounding_theta = np.array([[3e14], [1e14]])
     rounding_target = rounding_x @ rounding_theta+0.5
@@ -257,7 +366,7 @@ def main():
 
     files = [Path(__file__), Path(__file__).with_name("memory.py")]
     result = dict(
-        schema="hepta.theta-positive-memory.qualification.v1", qualification_revision=4,
+        schema="hepta.theta-positive-memory.qualification.v1", qualification_revision=5,
         seed=20261229,
         source_theta_commit="787f82f0da061dcf0d4fec34ce8143e9784610d1",
         source_mode_count_blob="17421aa1315e6f5e8e05d8263c1574e5f0bae2c9",
@@ -266,6 +375,7 @@ def main():
         environment=dict(python=platform.python_version(), numpy=np.__version__, scipy=scipy.__version__),
         checked=len(checks), passed=sum(row["passed"] for row in checks),
         checks=checks, uniform_construction=rows, windowed_construction=windowed,
+        legacy_rounding_observations=legacy_rounding_observations,
         kernel_baselines=baseline, frozen_readout_edit=edit,
         elapsed_seconds=time.perf_counter()-started,
         source_sha256={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in files},
