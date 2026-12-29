@@ -94,4 +94,9 @@ Historical ridge/RLS, CE/Newton and forward-feedback evidence is unchanged.
 The [2026-12-28 review](../../../research/hcsn_rollover_review_20261228/TRAINING_AND_BASELINES_ZH.md)
 adds three regressions for replaced candidates, altered candidate fields and
 bounded proposal retention. Its separate current receipt records 12 passing
-tests; the nine-test historical receipt above remains unchanged.
+tests; the nine-test historical receipt above remains unchanged. A second
+admission review additionally checks the issued contract after each evaluator
+callback and commits the exact internally retained weight snapshot. Its
+separate `_ADMISSION_V2` receipts record 14 behavioral tests and the supervised
+and temporal callers. Replacing or discarding a candidate during either
+callback now rejects admission without committing unreviewed weights.
