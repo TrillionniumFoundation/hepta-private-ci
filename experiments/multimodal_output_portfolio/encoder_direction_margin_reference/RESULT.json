@@ -1,0 +1,65 @@
+{
+  "schema": "hepta.ndu.encoder-direction-margin.exact-reference.v1",
+  "complete": true,
+  "counters": {
+    "models": 2916,
+    "projections": 2916,
+    "directions": 20412,
+    "enclosures": 40824,
+    "steps": 14580,
+    "zero_projection": 1604,
+    "positive_projection": 1312,
+    "zero_payload": 9332,
+    "positive_step": 3936,
+    "nonpositive_step": 10644,
+    "checks": 118009,
+    "ops": 4325276,
+    "max_bits": 10
+  },
+  "caps": {
+    "models": 2916,
+    "projections": 2916,
+    "directions": 20412,
+    "enclosures": 40824,
+    "steps": 14580,
+    "checks": 2000000,
+    "ops": 15000000,
+    "bits": 4096,
+    "wall_ms": 45000
+  },
+  "counterexample": {
+    "jacobian": [
+      "3/1",
+      "-2/1"
+    ],
+    "box": [
+      [
+        "1/1",
+        "2/1"
+      ],
+      [
+        "1/1",
+        "2/1"
+      ]
+    ],
+    "nearest_seed": [
+      "1/1",
+      "1/1"
+    ],
+    "naive_parameter_direction": "1/1",
+    "actual_cotangent": [
+      "1/1",
+      "2/1"
+    ],
+    "actual_derivative": "-1/1",
+    "midpoint_parameter_direction": "3/2",
+    "midpoint_actual_derivative": "-3/2",
+    "parameter_gradient_range": [
+      "-1/1",
+      "4/1"
+    ],
+    "best_robust_margin": "0/1"
+  },
+  "scope": "Exact known two-dimensional Jacobians and cotangent boxes, convex projection and quadratic real objectives. No body tape, autodiff execution, H, native training or population guarantee.",
+  "elapsed_ms": 2349
+}
