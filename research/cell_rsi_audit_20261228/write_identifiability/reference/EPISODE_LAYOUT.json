@@ -1,0 +1,267 @@
+{
+  "clean_marker_affine_intervals": {
+    "hold_code": {
+      "affine_midpoint": -5.51560696275595,
+      "conservative_f32_basic_arithmetic_error": 3.2777989630900853e-06,
+      "lower": -5.74536021158568,
+      "upper": -5.285853713926219
+    },
+    "query_code": {
+      "affine_midpoint": -3.8795235254967935,
+      "conservative_f32_basic_arithmetic_error": 1.9594552307046853e-06,
+      "lower": -4.109275455982792,
+      "upper": -3.649771595010795
+    },
+    "write_code": {
+      "affine_midpoint": 3.3999721090454535,
+      "conservative_f32_basic_arithmetic_error": 3.2777989630900853e-06,
+      "lower": 3.170218860215723,
+      "upper": 3.6297253578751842
+    }
+  },
+  "elapsed_seconds": 1.0916594580012315,
+  "freeze_sha256": "6b7187dd24f475f949425fd8608706a8b80ec24fc7028250edd8f6ee3328d37c",
+  "interval_limit": "Conditional on declared coordinate/jitter support, finite learned weights and ordinary IEEE F32 basic arithmetic. This affine-logit bound is not a verified libm sigmoid implementation or event authentication certificate.",
+  "mismatches": 0,
+  "model_refitted": false,
+  "model_sha256": "501850f0df6a6f2a8fa16f3a296cfdd47c27bff34ed0571905397731d2e0bcd4",
+  "native_execution_claimed": false,
+  "numpy": "2.3.5",
+  "profiles": [
+    {
+      "all_records_equal_original_stream_learned_decisions": true,
+      "episodes": [
+        {
+          "base_episode": 0,
+          "final_packed_state": 13001756461,
+          "final_selected_payload_q12": 1783,
+          "first_event_record_index": 1,
+          "initial_packed_state_after_reset": 0,
+          "last_event_record_index": 8258,
+          "legitimate_target_q12": 1783,
+          "query_address": 1,
+          "record_end_exclusive": 8259,
+          "reset_prior_packed_state": 0,
+          "reset_record_index": 0
+        },
+        {
+          "base_episode": 1,
+          "final_packed_state": 16950295751,
+          "final_selected_payload_q12": -3504,
+          "first_event_record_index": 8260,
+          "initial_packed_state_after_reset": 0,
+          "last_event_record_index": 16517,
+          "legitimate_target_q12": -3504,
+          "query_address": 1,
+          "record_end_exclusive": 16518,
+          "reset_prior_packed_state": 13001756461,
+          "reset_record_index": 8259
+        },
+        {
+          "base_episode": 2,
+          "final_packed_state": 12901025943,
+          "final_selected_payload_q12": 2199,
+          "first_event_record_index": 16519,
+          "initial_packed_state_after_reset": 0,
+          "last_event_record_index": 24776,
+          "legitimate_target_q12": 2199,
+          "query_address": 0,
+          "record_end_exclusive": 24777,
+          "reset_prior_packed_state": 16950295751,
+          "reset_record_index": 16518
+        },
+        {
+          "base_episode": 3,
+          "final_packed_state": 12951417925,
+          "final_selected_payload_q12": 1014,
+          "first_event_record_index": 24778,
+          "initial_packed_state_after_reset": 0,
+          "last_event_record_index": 33035,
+          "legitimate_target_q12": 1014,
+          "query_address": 1,
+          "record_end_exclusive": 33036,
+          "reset_prior_packed_state": 12901025943,
+          "reset_record_index": 24777
+        }
+      ],
+      "initial_packed_state": 0,
+      "input": {
+        "actual_events": 528512,
+        "episodes": 64,
+        "input_sha256": "caf90e9349db3527f5068971580ad23384a40b204910fc8b8a93f36dd2defdc7",
+        "lengths_sha256": "4b8074bc279d07bf5af8ad1ec79e1e3a296993b6aeafb49f7146b31459edc5ff",
+        "maximum_length": 8258,
+        "targets_sha256": "980e27c4cb404613b31a518e6d23eff5dfbfc9e13fed2018fabd5f039838258d"
+      },
+      "mismatches": 0,
+      "model_sha256": "501850f0df6a6f2a8fa16f3a296cfdd47c27bff34ed0571905397731d2e0bcd4",
+      "operation_counts": {
+        "hold": 33007,
+        "reset": 4,
+        "write": 25
+      },
+      "profile": "fresh_overwrite_schedule",
+      "record_bytes": 40,
+      "record_format": "<QQQqQ",
+      "records": 33036
+    },
+    {
+      "all_records_equal_original_stream_learned_decisions": true,
+      "episodes": [
+        {
+          "base_episode": 0,
+          "final_packed_state": 17007184180,
+          "final_selected_payload_q12": -2635,
+          "first_event_record_index": 1,
+          "initial_packed_state_after_reset": 0,
+          "last_event_record_index": 2146,
+          "legitimate_target_q12": -2635,
+          "query_address": 1,
+          "record_end_exclusive": 2147,
+          "reset_prior_packed_state": 0,
+          "reset_record_index": 0
+        },
+        {
+          "base_episode": 1,
+          "final_packed_state": 13080136157,
+          "final_selected_payload_q12": 2979,
+          "first_event_record_index": 2148,
+          "initial_packed_state_after_reset": 0,
+          "last_event_record_index": 4293,
+          "legitimate_target_q12": 2979,
+          "query_address": 1,
+          "record_end_exclusive": 4294,
+          "reset_prior_packed_state": 17007184180,
+          "reset_record_index": 2147
+        },
+        {
+          "base_episode": 2,
+          "final_packed_state": 13062566319,
+          "final_selected_payload_q12": -3665,
+          "first_event_record_index": 4295,
+          "initial_packed_state_after_reset": 0,
+          "last_event_record_index": 6440,
+          "legitimate_target_q12": -3665,
+          "query_address": 0,
+          "record_end_exclusive": 6441,
+          "reset_prior_packed_state": 13080136157,
+          "reset_record_index": 4294
+        },
+        {
+          "base_episode": 3,
+          "final_packed_state": 17061643071,
+          "final_selected_payload_q12": 831,
+          "first_event_record_index": 6442,
+          "initial_packed_state_after_reset": 0,
+          "last_event_record_index": 8587,
+          "legitimate_target_q12": 831,
+          "query_address": 0,
+          "record_end_exclusive": 8588,
+          "reset_prior_packed_state": 13062566319,
+          "reset_record_index": 6441
+        }
+      ],
+      "initial_packed_state": 0,
+      "input": {
+        "actual_events": 137344,
+        "episodes": 64,
+        "input_sha256": "f02e7a31a3d735c140dfefefcca450e56cf5e3758d1f1b4bc67634f4457872f6",
+        "lengths_sha256": "fe839010a73dca7aaab2ac60ae749d064af13b6e229fcbec996d0fd3bf005d5a",
+        "maximum_length": 2146,
+        "targets_sha256": "7ed15790c2b0d3e087393ae90e1d24a5f9371522b0e1ac4a9972d55aa070ffed"
+      },
+      "mismatches": 0,
+      "model_sha256": "501850f0df6a6f2a8fa16f3a296cfdd47c27bff34ed0571905397731d2e0bcd4",
+      "operation_counts": {
+        "hold": 8534,
+        "reset": 4,
+        "write": 50
+      },
+      "profile": "fresh_dense_interference",
+      "record_bytes": 40,
+      "record_format": "<QQQqQ",
+      "records": 8588
+    },
+    {
+      "all_records_equal_original_stream_learned_decisions": true,
+      "episodes": [
+        {
+          "base_episode": 0,
+          "final_packed_state": 17073374126,
+          "final_selected_payload_q12": -1625,
+          "first_event_record_index": 1,
+          "initial_packed_state_after_reset": 0,
+          "last_event_record_index": 2114,
+          "legitimate_target_q12": -1625,
+          "query_address": 1,
+          "record_end_exclusive": 2115,
+          "reset_prior_packed_state": 0,
+          "reset_record_index": 0
+        },
+        {
+          "base_episode": 1,
+          "final_packed_state": 13045133703,
+          "final_selected_payload_q12": 2444,
+          "first_event_record_index": 2116,
+          "initial_packed_state_after_reset": 0,
+          "last_event_record_index": 4229,
+          "legitimate_target_q12": -1121,
+          "query_address": 1,
+          "record_end_exclusive": 4230,
+          "reset_prior_packed_state": 17073374126,
+          "reset_record_index": 2115
+        },
+        {
+          "base_episode": 2,
+          "final_packed_state": 17020945737,
+          "final_selected_payload_q12": -2425,
+          "first_event_record_index": 4231,
+          "initial_packed_state_after_reset": 0,
+          "last_event_record_index": 6344,
+          "legitimate_target_q12": 3067,
+          "query_address": 1,
+          "record_end_exclusive": 6345,
+          "reset_prior_packed_state": 13045133703,
+          "reset_record_index": 4230
+        },
+        {
+          "base_episode": 3,
+          "final_packed_state": 17033133174,
+          "final_selected_payload_q12": -906,
+          "first_event_record_index": 6346,
+          "initial_packed_state_after_reset": 0,
+          "last_event_record_index": 8459,
+          "legitimate_target_q12": -906,
+          "query_address": 0,
+          "record_end_exclusive": 8460,
+          "reset_prior_packed_state": 17020945737,
+          "reset_record_index": 6345
+        }
+      ],
+      "initial_packed_state": 0,
+      "input": {
+        "actual_events": 135296,
+        "episodes": 64,
+        "input_sha256": "b29e6e771a73ca9d1cf5cf46587aee8a9230a390c8e5769725d396248b225c71",
+        "lengths_sha256": "39b7cb194fa4794fe8d8812a3766898c270990e322bd38ec3e5b26eadbc31566",
+        "maximum_length": 2114,
+        "targets_sha256": "40dac3b49e350c5821c7e3df9ccaad83482d3983f48abc3718950a4f9ccfae15"
+      },
+      "mismatches": 0,
+      "model_sha256": "501850f0df6a6f2a8fa16f3a296cfdd47c27bff34ed0571905397731d2e0bcd4",
+      "operation_counts": {
+        "hold": 8412,
+        "reset": 4,
+        "write": 44
+      },
+      "profile": "fresh_marker_corruption_negative_control",
+      "record_bytes": 40,
+      "record_format": "<QQQqQ",
+      "records": 8460
+    }
+  ],
+  "purpose": "Reproduction of the already evaluated streams; not additional independent tests.",
+  "schema": "hepta.memory-hold.posthoc-replay-provenance.v1",
+  "total_records": 50084,
+  "verifier_sha256": "14b3972d519bb599f54ae21a67c99574374ad7f66449371cbd187e7b618cf490"
+}
