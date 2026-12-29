@@ -230,6 +230,103 @@ pub enum NativeDurableCaptureV1 {
     },
 }
 
+/// This process's *live* observation. Neither an attestation nor a retry permit.
+/// Historical lookup, lost replies and local failures cannot upgrade this state.
+#[derive(Debug, Clone, Copy, Eq, PartialEq)]
+pub enum NativeAppendStageV1 {
+    NoFreshAppendReply,
+    LiveObserverPending,
+    LiveObserverRefused,
+    AcknowledgedAfterChecks,
+    AcknowledgedPostcheckFailed,
+    CommittedWitnessUnconfirmed,
+    OtherRecoveredAcknowledgement,
+}
+
+/// An in-process join key, available only after an ordinary Append reply.
+/// Never serialize this as a proof. A Terminal watermark can describe a
+/// negative result and does not establish task correctness or current use.
+pub struct NativeObserverAttributionV1 {
+    pub attempt_id: String,
+    pub run_id: codex_hepta_types::StableId,
+    pub decision_record_id: codex_hepta_types::StableId,
+    pub decision_event_digest: Digest32,
+    pub output_digest: Digest32,
+    pub ledger_binding_digest: Digest32,
+    pub outcome_record_id: codex_hepta_types::StableId,
+    pub outcome_id: codex_hepta_types::StableId,
+    pub correction_predecessor: Option<codex_hepta_types::StableId>,
+    pub outcome_support_digest: Digest32,
+    pub outcome_payload_digest: Digest32,
+    pub relation_payload_digest: Digest32,
+    pub observer_principal: codex_hepta_types::StableId,
+    pub unit_profile_digest: Digest32,
+    pub terminality: codex_hepta_agentd::NativeObserverTerminalityV1,
+}
+
+pub struct NativeAppendTraceV1 {
+    disposition: Option<codex_hepta_agentd::NativeAppendDispositionV1>,
+    stage: NativeAppendStageV1,
+    observation: Option<Box<NativeObserverAttributionV1>>,
+}
+
+impl NativeAppendTraceV1 {
+    pub(super) fn unavailable() -> Self {
+        Self { stage: NativeAppendStageV1::NoFreshAppendReply, disposition: None, observation: None }
+    }
+
+    pub fn stage(&self) -> NativeAppendStageV1 {
+        self.stage
+    }
+
+    /// A live reply may acknowledge an idempotent replay. None means
+    /// unknown for this execution, including cold historical reconciliation.
+    pub fn disposition(&self) -> Option<codex_hepta_agentd::NativeAppendDispositionV1> {
+        self.disposition
+    }
+
+    /// Only a newly appended record with completed postchecks. A correction
+    /// can be a new record for an existing episode. Never count it twice.
+    pub fn observation(&self) -> Option<&NativeObserverAttributionV1> {
+        self.observation.as_deref()
+    }
+}
+
+#[derive(Debug, Clone, Copy, Eq, PartialEq)]
+enum CommitPath {
+    Normal,
+    PostcheckFailed,
+    Recovered,
+}
+
+fn append_stage(path: CommitPath, witnessed: bool) -> NativeAppendStageV1 {
+    use NativeAppendStageV1 as Stage;
+    if !witnessed {
+        return Stage::CommittedWitnessUnconfirmed;
+    }
+    match path {
+        CommitPath::Normal => Stage::AcknowledgedAfterChecks,
+        CommitPath::PostcheckFailed => Stage::AcknowledgedPostcheckFailed,
+        CommitPath::Recovered => Stage::OtherRecoveredAcknowledgement,
+    }
+}
+
+fn fresh_observation<T>(
+    stage: NativeAppendStageV1,
+    disposition: codex_hepta_agentd::NativeAppendDispositionV1,
+    evidence: T,
+) -> Option<T> {
+    use codex_hepta_agentd::NativeAppendDispositionV1;
+    match disposition {
+        NativeAppendDispositionV1::Appended => after_checks(stage, evidence),
+        NativeAppendDispositionV1::IdempotentReplay => None,
+    }
+}
+
+fn after_checks<T>(stage: NativeAppendStageV1, evidence: T) -> Option<T> {
+    (stage == NativeAppendStageV1::AcknowledgedAfterChecks).then_some(evidence)
+}
+
 impl AppServerModelDriver {
     pub async fn run_intelligence_with_durable_learning(
         &self,
@@ -237,6 +334,34 @@ impl AppServerModelDriver {
         request: NativeIntelligenceLearningRunV1,
         learning: Option<&NativeDurableTerminalLearningV1>,
         cancellation: &CancellationToken,
+    ) -> Result<NativeDurableLearningRunOutputV1> {
+        self.run_intelligence_with_durable_learning_detailed(
+            control, request, learning, cancellation,
+        ).await.map(|(out, _)| out)
+    }
+
+    /// Single execution. The trace is live metadata, never a proof or approval.
+    pub async fn run_intelligence_with_durable_learning_detailed(
+        &self,
+        control: &mut DurableInferenceControl,
+        request: NativeIntelligenceLearningRunV1,
+        learning: Option<&NativeDurableTerminalLearningV1>,
+        cancellation: &CancellationToken,
+    ) -> Result<(NativeDurableLearningRunOutputV1, NativeAppendTraceV1)> {
+        let mut trace = NativeAppendTraceV1::unavailable();
+        let out = self.run_durable_traced(
+            control, request, learning, cancellation, &mut trace,
+        ).await?;
+        Ok((out, trace))
+    }
+
+    async fn run_durable_traced(
+        &self,
+        control: &mut DurableInferenceControl,
+        request: NativeIntelligenceLearningRunV1,
+        learning: Option<&NativeDurableTerminalLearningV1>,
+        cancellation: &CancellationToken,
+        trace: &mut NativeAppendTraceV1,
     ) -> Result<NativeDurableLearningRunOutputV1> {
         let request_id = request.admission.request_id.clone();
         let intelligence = request.intelligence;
@@ -304,8 +429,8 @@ impl AppServerModelDriver {
                             &output,
                             learning,
                             prepared,
-                            deadline,
-                            cancellation,
+                            (deadline, cancellation),
+                            trace,
                         )
                         .await
                     }
@@ -322,9 +447,10 @@ async fn capture_prepared(
     output: &NativeRunOutput,
     learning: &NativeDurableTerminalLearningV1,
     prepared: Box<PreparedNativeTerminalCaptureV1>,
-    deadline: Instant,
-    cancellation: &CancellationToken,
+    limit: (Instant, &CancellationToken),
+    trace: &mut NativeAppendTraceV1,
 ) -> NativeDurableCaptureV1 {
+    let (deadline, cancellation) = limit;
     let prepare_record = || -> Result<NativeCaptureRequestV1> {
         if cancellation.is_cancelled() || Instant::now() >= deadline {
             return Err("capture cancelled before request journal".into());
@@ -369,9 +495,11 @@ async fn capture_prepared(
     };
     match response.decoded.result {
         NativeObserverResponseStateV1::Pending => {
+            trace.stage = NativeAppendStageV1::LiveObserverPending;
             return pending(&record, "Observer response pending");
         }
         NativeObserverResponseStateV1::Refused { reason } => {
+            trace.stage = NativeAppendStageV1::LiveObserverRefused;
             return pending(&record, &format!("Observer refused: {reason}"));
         }
         NativeObserverResponseStateV1::Signed { .. } => {}
@@ -397,6 +525,26 @@ async fn capture_prepared(
     if cancellation.is_cancelled() || Instant::now() >= deadline {
         return stored(&record, "capture cancelled after storing signed intent");
     }
+    // The wire response alone is untrusted. Keep these identifiers local until
+    // the original owner has verified both signatures and returned a fresh ack.
+    let binding = prepared.binding();
+    let candidate = Box::new(NativeObserverAttributionV1 {
+        attempt_id: record.request.attempt_id.clone(),
+        run_id: binding.observation.run_id.clone(),
+        decision_record_id: binding.decision_record_id.clone(),
+        decision_event_digest: binding.decision_event_digest,
+        output_digest: binding.observation.output_digest,
+        ledger_binding_digest: prepared.ledger_binding_digest(),
+        outcome_record_id: signed.outcome.record_id.clone(),
+        outcome_id: signed.outcome.outcome_id.clone(),
+        correction_predecessor: signed.outcome.watermark.correction_predecessor.clone(),
+        outcome_support_digest: signed.outcome.support_digest,
+        outcome_payload_digest: signed.outcome_evidence.payload_digest,
+        relation_payload_digest: signed.relation_evidence.payload_digest,
+        observer_principal: signed.outcome.observer.principal_id.clone(),
+        unit_profile_digest: signed.outcome.unit_profile_digest,
+        terminality: signed.outcome.watermark.terminality,
+    });
     let commit = learning
         .runtime
         .call(SharedTerminalRuntimeRequestV1::CommitNativeTerminal {
@@ -411,18 +559,38 @@ async fn capture_prepared(
             Err(_) => return stored(&record, "append reply timed out; query exact history"),
         },
     };
-    let recovery = match reply {
-        Ok(SharedTerminalRuntimeReplyV1::Append(receipt)) => {
-            SharedTerminalRuntimeRecoveryV1::LedgerAcknowledged(*receipt)
-        }
+    let (path, recovery) = match reply {
+        Ok(SharedTerminalRuntimeReplyV1::Append(receipt)) => (
+            CommitPath::Normal,
+            SharedTerminalRuntimeRecoveryV1::LedgerAcknowledged(*receipt),
+        ),
         Ok(_) => return stored(&record, "unexpected append reply"),
-        Err(error) => match error.recovery() {
-            Some(
-                value @ (SharedTerminalRuntimeRecoveryV1::LedgerAcknowledged(_)
-                | SharedTerminalRuntimeRecoveryV1::LedgerCommittedUnacknowledged(_)),
-            ) => value,
-            _ => return stored(&record, &error.to_string()),
-        },
+        Err(error) => {
+            let path = match &error {
+                codex_hepta_agentd::SharedTerminalRuntimeErrorV1::AdmissionChanged { .. } => {
+                    CommitPath::PostcheckFailed
+                }
+                _ => CommitPath::Recovered,
+            };
+            match error.recovery() {
+                Some(value @ (SharedTerminalRuntimeRecoveryV1::LedgerAcknowledged(_)
+                    | SharedTerminalRuntimeRecoveryV1::LedgerCommittedUnacknowledged(_))) => {
+                    (path, value)
+                }
+                _ => return stored(&record, &error.to_string()),
+            }
+        }
+    };
+    let (witnessed, disposition) = match &recovery {
+        SharedTerminalRuntimeRecoveryV1::LedgerAcknowledged(receipt) => (true, receipt.disposition),
+        SharedTerminalRuntimeRecoveryV1::LedgerCommittedUnacknowledged(receipt) => (false, receipt.disposition),
+        _ => return stored(&record, "unexpected append recovery"),
+    };
+    let stage = append_stage(path, witnessed);
+    *trace = NativeAppendTraceV1 {
+        stage,
+        disposition: Some(disposition),
+        observation: fresh_observation(stage, disposition, candidate),
     };
     NativeDurableCaptureV1::KnownCommit {
         attempt_id: record.request.attempt_id,
@@ -510,4 +678,87 @@ fn stored(record: &NativeCaptureRecordV1, reason: &str) -> NativeDurableCaptureV
 
 fn bounded(reason: String) -> String {
     reason.chars().take(1024).collect()
+}
+
+#[cfg(test)]
+mod int02_commit_091 {
+    use super::CommitPath;
+    use super::NativeAppendStageV1 as Stage;
+    use super::NativeAppendTraceV1;
+    use super::after_checks;
+    use super::append_stage;
+    use codex_hepta_agentd::NativeObserverTerminalityV1 as Watermark;
+
+    #[test]
+    fn no_reply_has_no_observation() {
+        let trace = NativeAppendTraceV1::unavailable();
+        assert_eq!(trace.stage(), Stage::NoFreshAppendReply);
+        assert!(trace.observation().is_none());
+    }
+
+    #[test]
+    fn postcheck_cannot_collapse_into_clean_ack() {
+        let normal = append_stage(CommitPath::Normal, true);
+        let changed = append_stage(CommitPath::PostcheckFailed, true);
+        assert_eq!(normal, Stage::AcknowledgedAfterChecks);
+        assert_eq!(changed, Stage::AcknowledgedPostcheckFailed);
+        assert_ne!(normal, changed);
+        assert!(after_checks(changed, 1u8).is_none());
+    }
+
+    #[test]
+    fn unknown_ack_does_not_gain_attribution() {
+        let stage = append_stage(CommitPath::Recovered, true);
+        assert_eq!(stage, Stage::OtherRecoveredAcknowledgement);
+        assert!(after_checks(stage, 1u8).is_none());
+    }
+
+    #[test]
+    fn unconfirmed_witness_blocks_all_paths() {
+        for path in [CommitPath::Normal, CommitPath::Recovered, CommitPath::PostcheckFailed] {
+            let stage = append_stage(path, false);
+            assert_eq!(stage, Stage::CommittedWitnessUnconfirmed);
+            assert!(after_checks(stage, 1u8).is_none());
+        }
+    }
+
+    #[test]
+    fn transport_state_is_distinct_from_signed_watermark() {
+        assert_ne!(Stage::LiveObserverPending, Stage::LiveObserverRefused);
+        for stage in [Stage::LiveObserverPending, Stage::LiveObserverRefused, Stage::NoFreshAppendReply] {
+            assert!(after_checks(stage, Watermark::Terminal).is_none());
+        }
+    }
+
+    #[test]
+    fn transport_ack_does_not_finalize_pending_or_censored() {
+        for mark in [Watermark::Pending, Watermark::Censored, Watermark::Terminal] {
+            let stage = append_stage(CommitPath::Normal, true);
+            assert_eq!(after_checks(stage, mark), Some(mark));
+        }
+    }
+
+    #[test]
+    fn idempotent_replay_never_introduces_a_new_observation() {
+        use codex_hepta_agentd::NativeAppendDispositionV1::{Appended, IdempotentReplay};
+        for path in [CommitPath::Normal, CommitPath::Recovered, CommitPath::PostcheckFailed] {
+            for witnessed in [false, true] {
+                let stage = append_stage(path, witnessed);
+                for mark in [Watermark::Pending, Watermark::Censored, Watermark::Terminal] {
+                    assert_eq!(super::fresh_observation(stage, IdempotentReplay, mark), None);
+                    let out = super::fresh_observation(stage, Appended, mark);
+                    assert_eq!(out.is_some(), witnessed && path == CommitPath::Normal);
+                    if let Some(projected) = out {
+                        assert_eq!(projected, mark);
+                    }
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn no_reply_preserves_unknown_write_disposition() {
+        let trace = NativeAppendTraceV1::unavailable();
+        assert_eq!(trace.disposition(), None);
+    }
 }

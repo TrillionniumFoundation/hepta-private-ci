@@ -1,5 +1,6 @@
 //! Only a post-admission, single-consumer handoff enters the existing
 //! authorized worker. The worker reports physical status and capture separately.
+use super::NativeAppendTraceV1;
 use std::sync::Arc;
 use std::time::Duration;
 use codex_hepta_agentd::{
@@ -79,6 +80,14 @@ impl OrdinaryNativeWorkerV1 {
         control: &mut DurableInferenceControl,
         cancellation: &CancellationToken,
     ) -> Result<NativeDurableLearningRunOutputV1> {
+        self.run_next_detailed(control, cancellation).await.map(|(out, _)| out)
+    }
+
+    pub async fn run_next_detailed(
+        &mut self,
+        control: &mut DurableInferenceControl,
+        cancellation: &CancellationToken,
+    ) -> Result<(NativeDurableLearningRunOutputV1, NativeAppendTraceV1)> {
         let turn = tokio::select! {
             biased;
             _ = cancellation.cancelled() => return Err("native worker cancelled".into()),
@@ -92,7 +101,7 @@ impl OrdinaryNativeWorkerV1 {
         turn: AgentdAdmittedTurnV1,
         control: &mut DurableInferenceControl,
         cancellation: &CancellationToken,
-    ) -> Result<NativeDurableLearningRunOutputV1> {
+    ) -> Result<(NativeDurableLearningRunOutputV1, NativeAppendTraceV1)> {
         let (expected_revision,context,envelope,prompt,decision,guard) = turn.into_local_turn(
             &self.driver.config.agent_id.to_string(),
             self.driver.config.generation,
@@ -132,7 +141,7 @@ impl OrdinaryNativeWorkerV1 {
             observation_owner:self.driver.observation_owner.clone(),
             turn_start_authorizer:Some(Arc::new(authorizer)),
         };
-        driver.run_intelligence_with_durable_learning(
+        driver.run_intelligence_with_durable_learning_detailed(
             control,request,Some(&learning),cancellation,
         ).await
     }
@@ -173,6 +182,23 @@ impl OrdinaryNativeWorkerV1 {
     /// through Self::bind. Keep the sole journal owner on this worker. The
     /// local report acceptor must be bounded, nonblocking and fail on loss.
     pub async fn serve<R>(
+        self,
+        agentd: AgentdConfig,
+        arg0_paths: codex_hepta_agentd::AgentdArg0PathsV1,
+        control: DurableInferenceControl,
+        mut report: R,
+    ) -> std::result::Result<(), codex_hepta_agentd::AgentdError>
+    where
+        R: FnMut(OrdinaryNativeReportV1) -> std::result::Result<(), codex_hepta_agentd::AgentdError>
+            + Send + 'static,
+    {
+        self.serve_detailed(
+            agentd, arg0_paths, control, move |old, _| report(old),
+        ).await
+    }
+
+    /// Reports the live-only trace alongside the original unmodified result.
+    pub async fn serve_detailed<R>(
         mut self,
         agentd: AgentdConfig,
         arg0_paths: codex_hepta_agentd::AgentdArg0PathsV1,
@@ -180,7 +206,7 @@ impl OrdinaryNativeWorkerV1 {
         mut report: R,
     ) -> std::result::Result<(), codex_hepta_agentd::AgentdError>
     where
-        R: FnMut(OrdinaryNativeReportV1) -> std::result::Result<(), codex_hepta_agentd::AgentdError>
+        R: FnMut(OrdinaryNativeReportV1, NativeAppendTraceV1) -> std::result::Result<(), codex_hepta_agentd::AgentdError>
             + Send + 'static,
     {
         let provider = self.bound_provider.upgrade().ok_or_else(|| {
@@ -199,8 +225,11 @@ impl OrdinaryNativeWorkerV1 {
                         })?,
                     };
                     let run_id = turn.run_id().to_string();
-                    let result = self.execute_turn(turn, &mut control, &cancellation).await;
-                    report(OrdinaryNativeReportV1 { run_id, result })?;
+                    let (result, trace) = match self.execute_turn(turn, &mut control, &cancellation).await {
+                        Ok((out, trace)) => (Ok(out), trace),
+                        Err(error) => (Err(error), NativeAppendTraceV1::unavailable()),
+                    };
+                    report(OrdinaryNativeReportV1 { run_id, result }, trace)?;
                 }
             },
         ).await

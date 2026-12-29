@@ -109,6 +109,9 @@ mod durable_learning;
 mod ordinary;
 pub use ordinary::{OrdinaryNativeConfigV1, OrdinaryNativeWorkerV1, OrdinaryNativeReportV1};
 pub use durable_learning::NativeDurableCaptureV1;
+pub use durable_learning::NativeAppendStageV1;
+pub use durable_learning::NativeAppendTraceV1;
+pub use durable_learning::NativeObserverAttributionV1;
 pub use durable_learning::NativeDurableLearningRunOutputV1;
 pub use durable_learning::NativeDurableTerminalLearningV1;
 
