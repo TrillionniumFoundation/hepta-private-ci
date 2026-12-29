@@ -1,0 +1,40 @@
+{
+  "schema": "root.fresh-F2.failure-stage-review.v1",
+  "job_id": "1a2bf671748-49c7-f029",
+  "outcome": "FAIL",
+  "all_21_stage_samples_complete": true,
+  "opening_interval": {
+    "start_stage": "observed_payloads_complete_model_environment_open_begin",
+    "end_stage": "model_environment_open_complete_four_mode_forward_begin",
+    "start_wall_seconds": 3.787115757004358,
+    "end_wall_seconds": 1188.3743641519977,
+    "deltas": {
+      "wall_seconds": 1184.5872483949934,
+      "cpu_seconds": 102.684535,
+      "read_bytes": 5545459712,
+      "write_bytes": 10067968,
+      "major_faults": 2478,
+      "main_thread_runtime_seconds": 97.983256877,
+      "main_thread_runqueue_seconds": 2.9141558229999998
+    }
+  },
+  "failure": {
+    "requested_call": 8,
+    "role": "model_forward",
+    "tower": "audio",
+    "location": "self_attn query_states * q_scale * F.softplus(per_dim_scale)",
+    "work_deadline_seconds": 1200,
+    "last_call_returned": false,
+    "last_call_durable": false
+  },
+  "interpretation": [
+    "The large observed wall interval precedes four-mode forward, inside the model/environment open path.",
+    "Stage snapshots include original retention and observer work and are not atomic.",
+    "read_bytes is process-accounted storage traffic, not elapsed I/O time; main-thread runqueue accounting is not a full process waiting-time decomposition.",
+    "Model-load progress on stderr alone does not account for the full environment open path.",
+    "No global encoder output is admitted by this failed attempt.",
+    "The 13,717,897-byte output ZIP was reported by producer; root has not independently reread that complete ZIP."
+  ],
+  "source_summary_sha256": "4f0eaa2c1f68234bd73309a8a2cd210b48341315f6a7e5bf5cd42ebcd7275045",
+  "next_finite_work": "Inspect source and retained open-stage originals, isolate repeated inventory/hash/import/model phases, then prepare a new bounded profile preserving full environment and output checks."
+}
