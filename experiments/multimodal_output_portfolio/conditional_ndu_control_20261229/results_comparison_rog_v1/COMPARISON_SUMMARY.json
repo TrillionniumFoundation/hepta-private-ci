@@ -1,0 +1,57 @@
+{
+  "schema": "hepta.conditional-ndu-development-comparison.v1",
+  "execution_complete": true,
+  "source_freeze_sha256": "09b7548a4f91ec9cb556973c24aaa4bee686862799bf2f4ee0f49c43a75f3ed7",
+  "training_steps": 0,
+  "fresh_dp_oracle_calls": 0,
+  "context_scope": "24 old training + 36 already observed development + one known regression; no fresh heldout claim",
+  "replay_sha256": "f97ddb4d46a34ad2cf1cc526034e8fce17da540b1f962081448d80bb78a8155d",
+  "qualification_sha256": "ca12bb08c9a09ce8df017930e96dfbc03cd26b28db62fb096f38d1cb653a7742",
+  "conditional_target_passed": true,
+  "slsqp_target_passed": true,
+  "diagnostic_identities_passed": true,
+  "train_value_replay_passed": true,
+  "grid_bounds_passed": true,
+  "observed_development_regret_mean": [
+    [
+      0.0006034485014074413,
+      0.0006034485014074413,
+      0.0006034485014074413,
+      0.002819624318975558
+    ],
+    [
+      0.00018330152274947866,
+      0.00018330152274947866,
+      0.00018330152274947866,
+      0.0022856881250045056
+    ]
+  ],
+  "cold_observed_timing": {
+    "calls": 37,
+    "seconds_sum": 0.0866948019938718,
+    "seconds_median": 0.0025657469996076543,
+    "policy_evaluations_sum": 268,
+    "policy_evaluations_min": 2,
+    "policy_evaluations_max": 9
+  },
+  "warm_observed_timing": {
+    "calls": 148,
+    "seconds_sum": 0.3060809439593868,
+    "seconds_median": 0.0018775575008476153,
+    "policy_evaluations_sum": 1059,
+    "policy_evaluations_min": 2,
+    "policy_evaluations_max": 9
+  },
+  "slsqp_observed_timing": {
+    "calls": 148,
+    "seconds_sum": 0.33500498800276546,
+    "seconds_median": 0.0022890485015523154,
+    "policy_evaluations_sum": 998,
+    "policy_evaluations_min": 5,
+    "policy_evaluations_max": 11
+  },
+  "grid_axes": "seed,37 observed contexts,K12/K24,cold/warm/SLSQP/late-only; cold is deterministic and repeated for aligned tables",
+  "scope": "Post-observation diagnosis; forced SLSQP also runs the 31 cases skipped by the old protocol. No training, new DP search, or general wall-time advantage claim.",
+  "elapsed_seconds": 1.3880448320014693,
+  "original_result_sha256": "9a616c66b02973d3ea35ccd5a29c4c2586bc2c418351f41d7a5d399d4fadfe8d"
+}
