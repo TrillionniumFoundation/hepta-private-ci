@@ -84,7 +84,7 @@ def main():
         if name == "theta_memory":
             passed = passed and payload.get("checked") == payload.get("passed") == 42
         if name == "analytic_target":
-            passed = passed and payload.get("checked") == payload.get("passed") == 37
+            passed = passed and payload.get("checked") == payload.get("passed") == 41
         report["sections"][name] = {"passed": bool(passed), "returncode": process.returncode,
                                     "result": payload}
     report["elapsed_seconds"] = time.perf_counter() - started

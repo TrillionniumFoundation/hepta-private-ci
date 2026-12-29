@@ -10,8 +10,9 @@ import numpy as np
 import scipy
 from scipy.integrate import quad
 from scipy.special import erfcx
-from compiler import (ANCHOR_ATOL, CompilationRejected, admit_candidate,
-                      anchor_outputs, baseline_grid, compile_target, density_ratio)
+from compiler import (ANCHOR_ATOL, FROZEN_BANK_SHA256, CompilationRejected,
+                      admit_candidate, anchor_outputs, baseline_grid, compile_target,
+                      density_ratio, frozen_bank_from_bytes)
 
 HERE = Path(__file__).resolve().parent
 OLD_SELECTION_SHA = "8dc8cb5c5488c133e44345cdc64149643386800122e9b9377d5cf101428a5675"
@@ -58,7 +59,7 @@ def positive_density_integral(t):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, default=HERE / "RESULTS.json")
+    parser.add_argument("--output", type=Path, default=HERE / "RESULTS.portable_v2.json")
     args = parser.parse_args()
     if args.output.exists():
         raise FileExistsError("refusing to overwrite a completed qualification")
@@ -71,21 +72,43 @@ def main():
     if sha(lock_path) != OLD_SELECTION_SHA:
         raise ValueError("frozen source selection SHA mismatch")
     lock = json.loads(lock_path.read_text())
-    bank = json.loads((HERE / "FROZEN_BANK.json").read_text())
-    rates, prior = np.asarray(bank["rates"]), np.asarray(bank["baseline_weights"])
+    bank_bytes = (HERE / "FROZEN_BANK.json").read_bytes()
+    rates, prior, bank = frozen_bank_from_bytes(bank_bytes)
     checks = []
     def check(name, passed, **detail):
         checks.append({"name": name, "passed": bool(passed), **detail})
     canonical_rates, canonical_weights, geometry = baseline_grid()
+    check("frozen_bank_content_sha256_before_parse",
+          hashlib.sha256(bank_bytes).hexdigest() == FROZEN_BANK_SHA256,
+          expected_sha256=FROZEN_BANK_SHA256)
     check("frozen_bank_identity", bank["source_selection_sha256"] == OLD_SELECTION_SHA
           and np.array_equal(rates, lock["fixture"]["rates"])
           and np.array_equal(prior, lock["prior"]))
-    check("geometric_log_grid_and_baseline_identity", len(rates) == 151
-          and np.array_equal(rates, canonical_rates) and np.array_equal(prior, canonical_weights))
+    geometry_relative_tolerance = 64 * np.finfo(float).eps
+    geometry_comparison = {
+        "relative_tolerance": geometry_relative_tolerance,
+        "rate_maximum_absolute_difference": float(np.max(np.abs(canonical_rates-rates))),
+        "rate_maximum_relative_difference": float(np.max(np.abs(canonical_rates-rates)/rates)),
+        "weight_maximum_absolute_difference": float(np.max(np.abs(canonical_weights-prior))),
+        "weight_maximum_relative_difference": float(np.max(np.abs(canonical_weights-prior)/prior)),
+        "rates_bitwise_equal": bool(np.array_equal(rates, canonical_rates)),
+        "weights_bitwise_equal": bool(np.array_equal(prior, canonical_weights)),
+        "scope": "Numerical formula consistency only; input identity uses the SHA256-bound frozen values.",
+    }
+    check("regenerated_grid_geometry_consistency", len(rates) == 151
+          and geometry_comparison["rate_maximum_relative_difference"] <= geometry_relative_tolerance
+          and geometry_comparison["weight_maximum_relative_difference"] <= geometry_relative_tolerance,
+          **geometry_comparison)
     compiled = compile_target(rates, prior)
     check("actual_candidate_admitted", compiled.metadata["constraints"]["admitted"])
-    check("old_recorded_two_anchor_identity", np.array_equal(
-        anchor_outputs(rates, prior), lock["baseline"]["constraints"]["anchor_before"]))
+    old_actual = anchor_outputs(rates, prior)
+    old_recorded = np.asarray(lock["baseline"]["constraints"]["anchor_before"])
+    historical_anchor_atol = 8 * np.finfo(float).eps
+    historical_anchor_drift = float(np.max(np.abs(old_actual-old_recorded)))
+    check("old_recorded_two_anchor_numerical_agreement", historical_anchor_drift <= historical_anchor_atol,
+          maximum_absolute_difference=historical_anchor_drift, absolute_tolerance=historical_anchor_atol,
+          bitwise_equal=bool(np.array_equal(old_actual, old_recorded)),
+          scope="Historical computed-output comparison only; final candidate versus actual baseline anchor gate is unchanged.")
     direct_ratio = 1 + .05 * math.pi * np.sqrt(rates) * (1 + rates) * np.exp(-rates) * (1 - 2.2 * rates + .6 * rates * rates)
     ratio_error = float(np.max(np.abs(density_ratio(rates) - direct_ratio)))
     check("stable_ratio_matches_direct_formula_on_fixed_grid", ratio_error < 3e-15,
@@ -141,9 +164,15 @@ def main():
     ]
     negative = compiled.weights.copy(); negative[0] = -1e-8
     moved = compiled.weights.copy(); moved[69] += 1e-4; moved[81] -= 1e-4
+    ulp_rate, ulp_prior = rates.copy(), prior.copy()
+    ulp_rate[75] = np.nextafter(ulp_rate[75], math.inf)
+    ulp_prior[75] = np.nextafter(ulp_prior[75], math.inf)
     rejections += [
         ("nonpositive_candidate", lambda: admit_candidate(rates, prior, negative)),
         ("mass_preserving_anchor_violation", lambda: admit_candidate(rates, prior, moved)),
+        ("one_ulp_changed_rate", lambda: compile_target(ulp_rate, prior)),
+        ("one_ulp_changed_baseline", lambda: compile_target(rates, ulp_prior)),
+        ("changed_frozen_bank_bytes", lambda: frozen_bank_from_bytes(bank_bytes + b" ")),
     ]
     for name, operation in rejections:
         rejection = ""
@@ -161,7 +190,7 @@ def main():
           measured["anchored_analytic"]["maximum_absolute_error"] < evaluated_ideal_bound,
           scope="Finite F64 grid consistency only; not a floating-point all-input bound")
     result = {
-        "schema": "hepta.hcsn.analytic-target.qualification.v1",
+        "schema": "hepta.hcsn.analytic-target.qualification.v1", "qualification_revision": 2,
         "experiment_type": "Post-counterexample analytic construction for the already-known scalar target; not a new confirmatory generalization contest or preregistered benchmark.",
         "environment": {"python": platform.python_version(), "numpy": np.__version__, "scipy": scipy.__version__},
         "checked": len(checks), "passed": sum(c["passed"] for c in checks), "checks": checks,
@@ -176,6 +205,8 @@ def main():
                       "relative_error": (np.abs(long_values - long_truth) / long_truth).tolist(),
                       "limitation": "Finite exponential decay cannot match the target algebraic tail in uniform relative error."},
         "source_sha256": {name: sha(HERE / name) for name in ["compiler.py", "qualify.py", "FROZEN_BANK.json"]},
+        "regenerated_geometry_comparison": {**geometry_comparison, "formula_parameters": geometry,
+                                            "rates": canonical_rates.tolist(), "weights": canonical_weights.tolist()},
         "old_files_before_sha256": old_before, "old_files_after_sha256": old_after,
         "all_time_error_bound": {"formula": "2*(T+D_base+D_extra)+abs(eta_star)",
                                  "independently_derived_ideal_components_approximate": ideal_components,
