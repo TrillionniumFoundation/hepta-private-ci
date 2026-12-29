@@ -1,0 +1,29 @@
+{
+  "schema": "hepta.cell-rsi.improver-root-review.v1",
+  "reviewer": "root",
+  "source_package_manifest_sha256": "40f39359e0c85ca65da2a0a040f4cc9503b34a4993db400108ac6345ee354351",
+  "source_freeze_sha256": "80ee037f3e58c7a8680db2bea71ea64b2bcc6ad725f94fa9693135bea4284633",
+  "readonly_verifier_sha256": "feecbff27167e89e5679c0cb8f84347fefc26d7f8dff359c03f7d1e80660a139",
+  "readonly_command": "python -B research/cell_rsi_audit_20261228/improver_identifiability/verify_evidence.py",
+  "readonly_exit_code": 0,
+  "package_files_excluding_manifest": 56,
+  "package_files_including_manifest": 57,
+  "package_bytes_including_manifest": 333995,
+  "source_review": [
+    "admission.py and THEORY.md reviewed against contrast support, conditional targets, alpha spending and outward rational arithmetic",
+    "VALIDITY_ADDENDUM.md explicitly supplies nonnegative cost weights and pre-feedback family allocation",
+    "ENTRYPOINTS.md preserves existing executable REG125 and HCSN training functions rather than claiming they are absent",
+    "METRIC_BIAS.md and metric_bias_check.py independently reviewed: exp(2) >= 19/3, exp(6/5) <= 10376/3125 < 11/3 and reported single-draw improvement = 1/10",
+    "Saved CLI records normal and optimized modes; no root rerun of training or finite-case producer"
+  ],
+  "limitations": [
+    "Declarative identifiers do not authenticate experimental lineage, evaluator isolation or a global ledger",
+    "No actual four-arm future-task improvement experiment or autonomous improver proposal is claimed",
+    "Read-only manifest verification is not a machine proof of a scientific theorem"
+  ],
+  "new_model_calls": 0,
+  "new_training_steps": 0,
+  "new_native_calls": 0,
+  "new_scientific_task_samples": 0,
+  "general_rsi_established": false
+}

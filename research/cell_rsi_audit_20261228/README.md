@@ -331,3 +331,14 @@ HOLD 的增益为 1 并不妨碍上述结论；关键是记忆方向不逐步累
 
 现有 HIA acquire／invoke／release 接口可承载数值核，但本轮观察未确认它们已成为普通 Agentd 的 committed invocation provider。十项普通学习接线——身份、当前 owner authority、activated trust、run factory、cell scorer、独立选择评价者、唯一 ledger／witness、Replay、writer lease、六阶段 adapter——尚无完整绑定证据。现有 domain 配置和推理服务提供了可复用材料，其 principal、scope、模型质量和评价独立性需要在实际接口上核验。应增加明确的部署绑定与 bootstrap，复用当前生命周期和权限约束；不能用测试 fixture 或临时自签信任填补生产缺口。
 
+
+
+## 改进器可识别性、采用界与训练指标接线
+
+新增 [improver_identifiability](improver_identifiability/README.md)：两父代 × 两改进器的四格协议，以及可实际运行的 JSON 记录消费者 `admission.py`。它按真实收益和成本支持推导每个预声明 contrast 的范围，按候选编号和预定 family 权重分配全局 alpha，明确区分独立改进 episode 与固定后代上的多题评价。它不认证输入字符串的运行来源，不替 owner 授予采用权；生成更强 A1、独立未来评价与真实下一代消费仍是实际系统实验的开放出口。
+
+精确有限推导保留四类会使 RSI 结论失效的情形：只有两个对角观察可对应相反的改进器效果；单位收益的四格交互范围为 [-2,2]，在八个独立 ±2 块上错误按宽度 2 采用会把假阳性变成 37/256，而正确宽度得到 1/256；一个随机后代的 64 个完全相关问题不能按 64 个改进 episode 计；把已见评价反馈用于挑选候选无法由之后套用固定候选界修复。收益/成本的条件、固定样本量及全局错误预算均保留，未把既有架构中已正确声明的条件改写成旧实现缺陷。
+
+新增的两点风险例进一步说明评价量必须正确：eta=2，父代恒成本 3/5，候选成本公平取 0 或 1；候选的真实 root cost 更差，但内部一个样本的日志平均显示收益 +1/10。证明使用有限有理 Taylor 上下界，零随机采样。训练的 surrogate 或有限 batch root-cost 日志可以用于优化记录，最终采用若指向总体风险，必须先控制各臂指数矩／风险估计误差。新的 HCSN `train_step` 和 REG125 `learn` 均已按精确源码读取，未否认仓库已有实际训练能力，也未重跑旧任务冒充新盲测。
+
+实际检查为 8 组有限构造、96 个线性顶点、255 个条件均值节点、12 个拒绝契约，耗时约 0.0211 秒。普通 Python 与 `-O` 的合法格式／未知成本拒绝共四次 CLI 调用均记录；零新训练、模型、native 或科学任务样本。公开清单 SHA-256 `40f39359e0c85ca65da2a0a040f4cc9503b34a4993db400108ac6345ee354351` 包含 56 个文件，清单自身另列，最大文件 52,641 字节。根审阅已核对全部公开文件及原始来源身份，并检查新增 root-cost 反例；见 [IMPROVER_ROOT_REVIEW.json](validation/IMPROVER_ROOT_REVIEW.json)。逐族研发入口已同步更新 [SEVEN_CELLS.md](SEVEN_CELLS.md)。
