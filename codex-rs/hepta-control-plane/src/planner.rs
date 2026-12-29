@@ -1380,6 +1380,16 @@ fn digest_owner_set(owners: &[StableId]) -> Digest32 {
     Digest32::of_bytes(&bytes)
 }
 
+#[cfg(feature = "hia-native")]
+#[path = "snapshot_digest_native.rs"]
+mod snapshot_digest_native;
+
+#[cfg(feature = "hia-native")]
+fn digest_snapshot(snapshot: &GlobalStateSnapshotV1) -> Digest32 {
+    snapshot_digest_native::digest_snapshot(snapshot)
+}
+
+#[cfg(not(feature = "hia-native"))]
 fn digest_snapshot(snapshot: &GlobalStateSnapshotV1) -> Digest32 {
     let mut bytes = Vec::new();
     bytes.extend_from_slice(b"hepta.control.global-state-snapshot.v1");
