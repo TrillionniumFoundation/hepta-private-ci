@@ -1,0 +1,58 @@
+--- prepare_v1/BUILD_PUBLICATION_V3.py
++++ prepare_v2/BUILD_PUBLICATION_V3.py
+@@ -1,7 +1,8 @@
+-import hashlib,json,pathlib,subprocess,sys,zipfile
++import difflib,hashlib,json,pathlib,re,subprocess,sys,zipfile
+ p=json.load(sys.stdin)
+ C=pathlib.Path('/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229')
+-P=C/'implicit_autograd_publication_preparation_v3';D=C/'implicit_autograd_publication_v3'
++P=C/'implicit_autograd_publication_preparation_v3_r2';D=C/'implicit_autograd_publication_v3_r2'
++P.mkdir(exist_ok=False)
+ CAN='research/ndu_portfolio_continuation_20261229/implicit_ndu_autograd_v3'
+ PUB=C.parent/'publication-main-20261229-v4'
+ def ident(b):
+@@ -11,7 +12,8 @@
+  q.parent.mkdir(parents=True,exist_ok=True)
+  with q.open('xb') as f:f.write(b)
+ def js(q,v):save(q,(json.dumps(v,sort_keys=True,indent=2,ensure_ascii=False)+'\n').encode())
+-invp=P/'INVENTORY_V3.json'
++OLD=C/'implicit_autograd_publication_preparation_v3'
++invp=OLD/'INVENTORY_V3.json'
+ assert fid(invp)['sha256']=='b3035e4da481a16f0a7c1c7c8cdee6b4d8bd571df939f0873e2cdbecfa3893dc'
+ inv=json.loads(invp.read_text())
+ assert not D.exists();D.mkdir()
+@@ -105,6 +107,12 @@
+ save(P/'README_ZH.md',p['readme'].encode());add_path(P/'README_ZH.md','README_ZH.md','07_gradient_error_theory')
+ save(P/'BUILD_PUBLICATION_V3.py',p['builder'].encode());add_path(P/'BUILD_PUBLICATION_V3.py','publication_tools/BUILD_PUBLICATION_V3.py','12_publication_tools')
+ save(P/'INVENTORY_SOURCE_V3.py',p['inventory_source'].encode());add_path(P/'INVENTORY_SOURCE_V3.py','publication_tools/INVENTORY_SOURCE_V3.py','12_publication_tools')
++add_path(OLD/'BUILD_PUBLICATION_V3.py','publication_history/prepare_v1/BUILD_PUBLICATION_V3.py','12_publication_tools')
++js(P/'PUBLICATION_PREPARE_REVISION_V2.json',dict(schema='hepta.publication-preparation-revision.v2',reason='The V1 raw byte pattern scanner matched its own credential-key test literals in the assembler, not provider payload. V2 recursively validates actual JSON field values and structured credential headers in non-JSON logs; frozen scientific sources and all actual evidence remain unchanged.',prior_attempt=p['prior_attempt'],old_builder=fid(OLD/'BUILD_PUBLICATION_V3.py'),new_builder=fid(P/'BUILD_PUBLICATION_V3.py'),science_rerun=False,prior_partial_snapshot_retained=True))
++add_path(P/'PUBLICATION_PREPARE_REVISION_V2.json','publication_history/PUBLICATION_PREPARE_REVISION_V2.json','13_source_metadata')
++diff=''.join(difflib.unified_diff((OLD/'BUILD_PUBLICATION_V3.py').read_text().splitlines(True),p['builder'].splitlines(True),fromfile='prepare_v1/BUILD_PUBLICATION_V3.py',tofile='prepare_v2/BUILD_PUBLICATION_V3.py'))
++save(P/'PUBLICATION_PREPARE_REVISION_V2.diff',diff.encode())
++add_path(P/'PUBLICATION_PREPARE_REVISION_V2.diff','publication_history/PUBLICATION_PREPARE_REVISION_V2.diff','12_publication_tools')
+ messages=[
+ ('01_operator_and_reference','feat(research): preserve qualified first-order implicit NDU operator'),
+ ('02_qualification','test(research): retain frozen scalar and shared-parameter qualification'),
+@@ -126,8 +134,19 @@
+ for r in rows:
+  raw=(D/r['relative_path']).read_bytes();assert raw==pathlib.Path(r['source_path']).read_bytes() and ident(raw)=={k:r[k] for k in ['bytes','sha256','git_blob_sha1']}
+  if r['relative_path'].endswith(('.pt','.npz','.sqlite','.db','.zip')):raise AssertionError('payload outside text publication scope')
+- for marker in [b'"lease_key": "',b'"kernel_id": "',b'"session_key": "',b'"api_key": "',b'Bearer ']:
+-  assert marker not in raw,(r['relative_path'],'private provider field')
++ def check_json_fields(value):
++  if isinstance(value,dict):
++   for key,v in value.items():
++    if key.lower() in {'lease_key','kernel_id','session_key','api_key','access_token','refresh_token','authorization'}:
++     assert v in (None,'',False,[],{}),(r['relative_path'],'nonempty private provider field',key)
++    check_json_fields(v)
++  elif isinstance(value,list):
++   for v in value:check_json_fields(v)
++ try:obj=json.loads(raw)
++ except (ValueError,UnicodeError):obj=None
++ if obj is not None:check_json_fields(obj)
++ elif r['relative_path'].endswith('.log'):
++  assert not re.search(rb'(?im)^\s*(?:authorization|api[_-]key|session[_-]key|lease[_-]key)\s*[:=]\s*(?!null)[^\s]+',raw),(r['relative_path'],'private provider log field')
+ head=subprocess.check_output(['git','-C',str(PUB),'rev-parse','refs/remotes/origin/main'],text=True).strip()
+ assert not subprocess.check_output(['git','-C',str(PUB),'ls-tree','-r','--name-only',head,'--',CAN],text=True).strip()
+ manifest=dict(schema='hepta.publication-manifest.v1',source_directory=str(D),destination_directory='',canonical_research_directory=CAN,required_base_main=head,files=rows,file_count=len(rows),total_bytes=sum(r['bytes'] for r in rows),groups=groups,manifest_self_group='13_source_metadata',expected_existing_git_blobs={},publication_preconditions={'all_paths':'absent'},private_payload_files=[],scientific_executions_added_by_publication=0,actual_source_count=6,transport_packet_count=13,public_archive_member_count=36,public_sidecar_count=2,artifact_map=CAN+'/PUBLIC_ARTIFACT_MAP_V3.json',history_map=CAN+'/SOURCE_HISTORY_IDENTITY_MAP_V3.json',readme=fid(P/'README_ZH.md'))

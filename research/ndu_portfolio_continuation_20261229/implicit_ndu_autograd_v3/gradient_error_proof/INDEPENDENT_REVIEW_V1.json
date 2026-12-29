@@ -1,0 +1,69 @@
+{
+  "schema": "hepta.independent-mathematical-source-review.v1",
+  "reviewer": "general_ndu_solver",
+  "status": "PASS_WITH_EXPLICIT_CONDITIONS",
+  "reviewed_files": [
+    {
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/implicit_ndu_gradient_error_source_v1/THEORY_SOURCE_ONLY_V1_ZH.md",
+      "bytes": 10022,
+      "sha256": "cdec6b7534d78a9419478337e6d1a92843ffe2a1b23d9042ff61708a9de9a374"
+    },
+    {
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/implicit_ndu_gradient_error_source_v1/REVIEW_PROTOCOL_V1_ZH.md",
+      "bytes": 801,
+      "sha256": "88acc84a1d7bd53da88c23efdb1e85b55eb527b9f0c95820037867955b155252"
+    },
+    {
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/implicit_ndu_gradient_error_source_v1/SOURCE_CANDIDATE_V1.json",
+      "bytes": 1533,
+      "sha256": "c4546a8924050b2771e51e7d2a173559130d5c9bff85dbd94cf2d76211bcba2e"
+    },
+    {
+      "bytes": 6398,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/ndu_implicit_autograd_source_v2/implicit_ndu.py",
+      "sha256": "74919dc251b441193f877a6b427ad8e4fbe705b445126327033c7d9b87f52535"
+    }
+  ],
+  "checks": [
+    {
+      "id": "domain_and_inverse",
+      "finding": "Under fixed Delta>0, rho>lambda>=0, beta M<=1 and R<=kappa M, the finite-law backup is monotone on the continuation box and preserves it. H' has the global lower bound d=1+Delta kappa; existence, uniqueness and C inverse Lipschitz follow."
+    },
+    {
+      "id": "local_jacobians",
+      "finding": "A, L and T match direct differentiation, including the softmax-centered probability derivative and sum L=0. A is nonnegative and sums to 1/D. Popoviciu's bound and E|z|<=M/2 give the stated support-independent L1 bound L0/D."
+    },
+    {
+      "id": "residual_C_cubed",
+      "finding": "A true real residual tau gives root error C tau; tanh Lipschitz and inverse-denominator product give Delta lambda C^3 tau. The unchanged numerator masses produce all three bounds in (1), including Delta squared for the rate derivative. Lambda zero removes only this root-location contribution."
+    },
+    {
+      "id": "continuation_constants",
+      "finding": "Along the box segment, gradient variance L1<=M proves |dv|<=M e; centered-coordinate changes are <=2e. Bounds 4Me+Me and |z^2-v|<=M^2 yield K_L exactly; reciprocal-s changes produce the displayed 1/Delta terms. K_A and all factors in (3) are valid."
+    },
+    {
+      "id": "DAG_and_shared_parameters",
+      "finding": "With identical direct maps/Jacobians, no hidden output dependencies and all continuation edges listed, the chain decomposition in (6) is complete. Approximate continuation remains in the box and approximate implicit A has nonnegative mass <=C. Repeated parents/shared theta are covered without independent-parameter assumptions."
+    },
+    {
+      "id": "depth_bounds",
+      "finding": "Solving e<=C(e_parent+tau) yields E_h=tau(1-C^h)/(Delta kappa). The G-bar invariant follows from C/(1-C)=1/(Delta kappa). Substitution in (6) gives the stated B and (7); maximum-depth use is valid without fictitious time steps."
+    },
+    {
+      "id": "arithmetic_and_objective_scope",
+      "finding": "True real residuals, identical direct maps and a bound on all local coefficient/assembly arithmetic error eta are required. The paper correctly does not obtain these from a float residual or finite differences. Fixed branches/support are required; hard-max ties, reset boundaries, learned dynamics Jacobians and Delta-to-zero uniformity remain outside scope."
+    },
+    {
+      "id": "qualification_status_wording",
+      "finding": "Section 7 is read as the scope of the designed scalar/shared-chain qualification, not an assertion of a completed run. This review performed no roots, autograd, model or native calls; any actual qualification result must be cited separately."
+    }
+  ],
+  "scientific_runs": 0,
+  "candidate_imports": 0,
+  "scalar_roots": 0,
+  "forward_calls": 0,
+  "backward_calls": 0,
+  "training_updates": 0,
+  "mathematical_blockers": [],
+  "limitation": "Conditional real-arithmetic perturbation theorem; no end-to-end floating-point training guarantee or global neural optimum."
+}

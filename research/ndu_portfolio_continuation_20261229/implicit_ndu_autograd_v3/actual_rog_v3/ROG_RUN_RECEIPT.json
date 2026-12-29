@@ -1,0 +1,65 @@
+{
+  "actual_resources": {
+    "affinity": [
+      0
+    ],
+    "per_process_rlimit_as": [
+      17179869184,
+      17179869184
+    ],
+    "resource_scope": "owned driver and inherited descendants; AS is per process",
+    "whole_tree_memory_cap_claim": false
+  },
+  "aggregate_enforcement_observed": false,
+  "archive": {
+    "bytes": 101730,
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/implicit_autograd_qualification_actual_rog_v3/implicit_ndu_public_results.zip",
+    "sha256": "5c1972d607bb77c8467d9c309036d51d7ce8fbd9451d31f0902e809b15f2c3df"
+  },
+  "authoritative_exit_code": 0,
+  "authoritative_state": "succeeded",
+  "host_wall_seconds": null,
+  "idempotency_key": "ndu-implicit-autograd-qualification-rog-ca8ebade3ce1-v3",
+  "job_id": "1a2c3e50df1-49c7-1a9ca",
+  "original_job_invocation": {
+    "bytes": 725,
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/implicit_autograd_qualification_bundle_v3/ROG_INVOCATION_V3.json",
+    "sha256": "867f427f47efcb1be1cbc6b1aeb80086ef79741aa085ff9465711d80d36c8145"
+  },
+  "output_complete": true,
+  "output_durable": true,
+  "passed": true,
+  "qualification": {
+    "bytes": 191377,
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/implicit_autograd_qualification_actual_rog_v3/public_review/results/QUALIFICATION.json",
+    "sha256": "b580de4e265756a287c263e58bf8a8599ccf1e3bb7c4550acae0c0e8e5d1c3b4"
+  },
+  "reported_driver_timer_seconds": 14.911888371992973,
+  "requested_rog_resources": {
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 2147483648,
+    "timeout_seconds": 600
+  },
+  "resource_scope": "Per-process AS16GiB and actual one-CPU affinity verified; requested H memory limit is separate and not promoted to an observed aggregate bound.",
+  "run_freeze": {
+    "bytes": 4570,
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/implicit_autograd_qualification_bundle_v3/RUN_FREEZE_V3.json",
+    "sha256": "a7b5b8037da2d3f22cff9c3010b0c7f5f38b80b8b50a68d7012c3dc49009be3c"
+  },
+  "schema": "hepta.implicit-autograd-rog-run.v3",
+  "science_attempts": 1,
+  "scientific_reruns": 0,
+  "source": {
+    "bytes": 42761,
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/implicit_autograd_qualification_bundle_v3/source.py",
+    "sha256": "bfa51da7bbe6a5b2928f7736ff2bed9214c1d2acee859a151fc1aa054496b65a"
+  },
+  "supervisor_elapsed_seconds": null,
+  "supervisor_receipt": {
+    "bytes": 794,
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/implicit_autograd_qualification_actual_rog_v3/public_review/SUPERVISOR_RECEIPT.json",
+    "sha256": "64ed21921466aadc7c9fe306eb0e3925252351698da0c51e0a1b2268acc9f407"
+  },
+  "timed_out": false,
+  "timer_scope": "Driver timer begins after source preparation and covers supervision through public ZIP construction; authoritative host wall duration is not exposed."
+}

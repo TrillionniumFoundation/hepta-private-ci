@@ -1,0 +1,82 @@
+{
+  "schema": "hepta.calls4-core-independent-static-review.v1",
+  "status": "source_review_passed_no_execution",
+  "scope": "Read-only complete portfolio/controller/controller_state and protocol review; no candidate imports, graph construction, native or model execution.",
+  "candidate": {
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/four_modal_ndu_tail_calls4_core_source_v1/CORE_CANDIDATE_V1.json",
+    "bytes": 9139,
+    "sha256": "d4a7a3413cdc54ece22e051cf4a376ef6662d683188b3a7902a9012232144a13"
+  },
+  "read_sources": [
+    {
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/four_modal_ndu_tail_calls4_core_source_v1/controller.py",
+      "bytes": 9599,
+      "sha256": "76d66107f1eee9ac4520ad2c7a66f15b62121afb32399266aaa0f53d99d5d113"
+    },
+    {
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/four_modal_ndu_tail_calls4_core_source_v1/controller_state.py",
+      "bytes": 13590,
+      "sha256": "38a7116abb71c89bb05c0a993cb60be840a13b5e7cc97837723f969dd8831992"
+    },
+    {
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/four_modal_ndu_tail_calls4_core_source_v1/portfolio.py",
+      "bytes": 5535,
+      "sha256": "1d6e250b31147026cd441c61cd7b951f08d7f527a6ebc24bc68a1e1dbf1842e8"
+    },
+    {
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/four_modal_ndu_tail_calls4_core_source_v1/CORE_PROTOCOL_SOURCE_ONLY_V1_ZH.md",
+      "bytes": 5049,
+      "sha256": "63e43e12ea3c052ff3d0fae63a63d56c1ddcbafefd6896cf956068445d913382"
+    }
+  ],
+  "findings": [
+    {
+      "area": "Actual nominal types and all-member bindings",
+      "conclusion": "Uses unchanged FourRegistry/JointOwner/JointForward and the new package NativeIdentity/NativeRunner. The constructor checks coordinator/model binding equality and actual model identity; restored controls preserve exact input/table/source/objective identities."
+    },
+    {
+      "area": "Explicit request limits",
+      "conclusion": "create, choose, physical-node validation and owner initial/remaining checks use HARD_LIMITS=(4726272,4,619,68688). No old module constants are mutated. Resource capability digest and request limit fields remain distinct."
+    },
+    {
+      "area": "Finite graph interpretation",
+      "conclusion": "The build path and physical_node reject padding as a model/controller state or service successor. All 28 disconnected records remain bound to numerical input/context and their solver work remains charged. Only the 93 physical prefix coordinates enter ids."
+    },
+    {
+      "area": "Real selected policy",
+      "conclusion": "require_tail_path checks the decoded returned table, rejecting any path other than four services to (0,2,2,0) followed by TAIL. It does not inject or replace a choice. setup calls it before commit; restore revalidates the stored table without a runner."
+    },
+    {
+      "area": "TAIL and operations",
+      "conclusion": "TAIL remains in controller state. Every subsequent slot calls a real controller-only joint wait; time advances exactly once per slot. An expected path uses 45 owner operations, including setup, four service tickets, 36 slot tickets, cleanup of text/video and close. The general feasible-profile upper bound is 51, under quota80."
+    },
+    {
+      "area": "Cost commit timing",
+      "conclusion": "setup work price is frozen from actual native receipt; each slot records its actual declared fee. cleanup charges stops and terminal preference, close adds its own charge only in the corresponding committed update. Physical Cost remains an owner reservation separate from declared utility ticks."
+    },
+    {
+      "area": "Persistence and nominal codec",
+      "conclusion": "Complete original native TSV and finite timing metadata are strings; progress, charges and modes use supported scalar/container types. The five actual model payloads remain in the original private tensor codec. This is a source argument, not a serialization test result."
+    },
+    {
+      "area": "Scope",
+      "conclusion": "The source-only design's execution flags are excluded from runtime objective construction. H36/full-budget original results are a distinct request; this core makes no output-quality or full setup-value optimality claim."
+    }
+  ],
+  "blocking_findings": [],
+  "qualification_still_required": [
+    "actual native selected table and work",
+    "first WAIT DB commit and exit75",
+    "all-five epoch restoration with missing raw inputs",
+    "31 subsequent paid WAITs with zero model/native work",
+    "fixed 20 rejection cases",
+    "source/input/resource/whole-tree runtime identities"
+  ],
+  "execution": {
+    "candidate_imports": 0,
+    "graph_function_calls": 0,
+    "native_calls": 0,
+    "model_calls": 0,
+    "training_updates": 0
+  }
+}
