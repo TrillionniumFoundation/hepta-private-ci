@@ -1,0 +1,95 @@
+{
+  "schema": "ndu.local-law-qualification.resources.v1",
+  "status": "SOURCE_ONLY_NOT_EXECUTED",
+  "scope": {
+    "new_scientific_entry_when_dispatched": 1,
+    "subprocesses": 0,
+    "model_calls": 0,
+    "torch_calls": 0,
+    "control_solver_calls": 0,
+    "training_updates": 0,
+    "old_entries_replayed": 0
+  },
+  "route": {
+    "preferred": "Root selects admitted canonical route",
+    "available_request_template": "existing ROG CPython, no installation",
+    "executable": "/home/qian-qi/ndu-hcsn-graph-env-282018-r330-v1/.venv/bin/python",
+    "root": "/home/qian-qi/ndu-local-law-vjp-282018-v2",
+    "key": "ndu-local-law-vjp-282018-v2"
+  },
+  "limits": {
+    "outer_seconds": 120,
+    "scientific_cooperative_seconds": 60,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 536870912,
+    "nice": 15,
+    "payload_bytes_max": 262144,
+    "trace_bytes": 8388608,
+    "result_bytes": 2097152,
+    "failure_bytes": 4194304,
+    "total_files_bytes": 16777216,
+    "runtime_identity_file_bytes_max": 33554432,
+    "maximum_runtime_identity_read_bytes": 134217728,
+    "runtime_identity_snapshot_bytes_max": 67108864,
+    "runtime_maps_metadata_bytes_max_per_snapshot": 1048576,
+    "runtime_maps_metadata_reads_max": 2,
+    "runtime_maps_overlimit_probe_bytes_max": 2
+  },
+  "expected": {
+    "reference_nodes": 147,
+    "reference_implicit_roots": 141,
+    "reference_closed_roots": 6,
+    "reference_score_calls": 48,
+    "vjp_attempts": 26,
+    "vjp_returns": 18,
+    "vjp_expected_rejections": 8,
+    "log_attempts": 10,
+    "log_returns": 8,
+    "log_expected_rejections": 2,
+    "brier_attempts": 10,
+    "brier_returns": 8,
+    "brier_expected_rejections": 2,
+    "fd_coordinates": 75,
+    "shared_batch_forwards": 7,
+    "counterexample_profiles": 4,
+    "checks": 128
+  },
+  "upper": {
+    "reference_h_evaluations": 13824,
+    "reference_bisection_updates": 13536,
+    "bisection_updates_per_implicit_root": 96
+  },
+  "decomposition": {
+    "nodes": {
+      "five_bases": 5,
+      "central_44_coordinates": 88,
+      "boundary_and_zero_atom": 4,
+      "shared_two_tree_batches": 42,
+      "counterexample": 4,
+      "reward_composition": 4
+    },
+    "finite_differences": {
+      "local_central": 44,
+      "boundary_law": 1,
+      "zero_atom_continuation": 1,
+      "shared_theta": 3,
+      "proper_log": 16,
+      "proper_brier": 8,
+      "reward_composition": 2
+    },
+    "vjp_normal": {
+      "bases": 5,
+      "cotangents": 3,
+      "shared_nodes": 6,
+      "counterexample": 4
+    }
+  },
+  "solver_dependency": null,
+  "external_noninvoked_multitarget_source": "766a6488a0e6fec82a02c8eaf64cdf1cd6981284",
+  "limitations": [
+    "All counts here are planned, not observed execution.",
+    "The 60 second gate is cooperative; outer 120 seconds covers failure and finalization.",
+    "Reference and candidate imports/calls are zero during SOURCE_ONLY construction.",
+    "No numeric pass is prefilled; all comparisons, raw endpoints and failures must be retained."
+  ]
+}
