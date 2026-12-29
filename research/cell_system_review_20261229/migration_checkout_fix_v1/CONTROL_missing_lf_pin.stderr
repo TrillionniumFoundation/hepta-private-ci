@@ -1,0 +1,17 @@
+test_windows_checkout_preserves_the_exact_migration_schema (test_hepta_cognitive_migration_checkout.CognitiveMigrationCheckoutTests.test_windows_checkout_preserves_the_exact_migration_schema) ... FAIL
+
+======================================================================
+FAIL: test_windows_checkout_preserves_the_exact_migration_schema (test_hepta_cognitive_migration_checkout.CognitiveMigrationCheckoutTests.test_windows_checkout_preserves_the_exact_migration_schema)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/82bfb0d6061d/hepta-cell-rsi-restored/research/cell_system_review_20261229/migration_checkout_fix_v1/candidate-l2n52dk_/CONTROL_missing_lf_pin/scripts/test_hepta_cognitive_migration_checkout.py", line 93, in test_windows_checkout_preserves_the_exact_migration_schema
+    self.assertEqual(schema_oracle(checkout), EXPECTED)
+AssertionError: '77e33210f96e36214ecfe42477face33002dfbce0b9a454d77b4be15b0358760' != '8dd19df2a61d0598fc052edb5b80f2726f31b334ec869a05a82f7234de2f36e8'
+- 77e33210f96e36214ecfe42477face33002dfbce0b9a454d77b4be15b0358760
++ 8dd19df2a61d0598fc052edb5b80f2726f31b334ec869a05a82f7234de2f36e8
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.138s
+
+FAILED (failures=1)
