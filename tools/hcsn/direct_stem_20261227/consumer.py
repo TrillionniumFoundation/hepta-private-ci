@@ -11,9 +11,20 @@ import math
 from pathlib import Path
 
 from ..foundation_20261227.artifacts import ArtifactError, CheckpointReader
-from .program import (SCHEMA, UPSTREAM, INTERPRETATION, METADATA_KEYS, check_upstream_source,
+from .program import (SCHEMA, LEGACY_UPSTREAM, LEGACY_COMPILER_SHA256, checked_profile,
+                      INTERPRETATION, METADATA_KEYS, check_upstream_source,
                       compiler_source_hash, config_for, construction_contract, head_contract,
                       ideal_bounds, tensor_specs)
+
+
+def _verify_source_binding(metadata, source_hashes):
+    profile = checked_profile(source_hashes)
+    if metadata.get("source") != profile or metadata.get("typed_contract") != head_contract():
+        raise ArtifactError("checkpoint source or typed contract mismatch")
+    compiler = metadata.get("compiler_source_sha256")
+    if compiler != compiler_source_hash() and not (
+            profile == LEGACY_UPSTREAM and compiler == LEGACY_COMPILER_SHA256):
+        raise ArtifactError("checkpoint compiler source identity mismatch")
 
 
 def load_direct_stem(directory, *, copy_slice_scalars=1_048_576):
@@ -21,9 +32,6 @@ def load_direct_stem(directory, *, copy_slice_scalars=1_048_576):
     if type(copy_slice_scalars) is not int or not 1 <= copy_slice_scalars <= 16_777_216:
         raise ValueError("copy_slice_scalars must be 1..16777216")
     source_hashes = check_upstream_source()
-    import torch
-    from .upstream.model import HCSNStem
-
     with CheckpointReader(directory, cache_chunks=2,
                           max_slice_scalars=copy_slice_scalars) as reader:
         metadata = reader.manifest["metadata"]
@@ -32,10 +40,7 @@ def load_direct_stem(directory, *, copy_slice_scalars=1_048_576):
         config = config_for(metadata.get("preset"))
         if metadata.get("config") != asdict(config):
             raise ArtifactError("checkpoint config does not match fixed preset")
-        if metadata.get("source") != UPSTREAM or metadata.get("typed_contract") != head_contract():
-            raise ArtifactError("checkpoint source or typed contract mismatch")
-        if metadata.get("compiler_source_sha256") != compiler_source_hash():
-            raise ArtifactError("checkpoint compiler source identity mismatch")
+        _verify_source_binding(metadata, source_hashes)
         if (metadata.get("construction") != construction_contract() or
                 metadata.get("interpretation") != INTERPRETATION or
                 metadata.get("ideal_bounds") != ideal_bounds(config)):
@@ -61,6 +66,9 @@ def load_direct_stem(directory, *, copy_slice_scalars=1_048_576):
         counts = reader.manifest["counts"]
         if counts["buffer_scalars"] != 0 or counts["parameter_scalars"] != sum(s.numel for s in expected.values()):
             raise ArtifactError("checkpoint count mismatch")
+
+        import torch
+        from .upstream.model import HCSNStem
 
         rng_before = torch.random.get_rng_state().clone()
         model = HCSNStem(config, device="meta", dtype=torch.float32)
@@ -99,7 +107,7 @@ def load_direct_stem(directory, *, copy_slice_scalars=1_048_576):
         report = {
             "schema": "hepta.hcsn.direct-stem.cpu-load-receipt.v1",
             "checkpoint": str(Path(directory).resolve()), "manifest_sha256": manifest_sha,
-            "preset": metadata["preset"], "source": UPSTREAM,
+            "preset": metadata["preset"], "source": metadata["source"],
             "normalized_upstream_sha256": source_hashes,
             "compiler_source_sha256": metadata["compiler_source_sha256"],
             "consumer_source_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),

@@ -5,6 +5,7 @@ The result is a bounded programmed event stem, not a pretrained language model.
 """
 
 import argparse
+from copy import deepcopy
 from dataclasses import asdict
 import hashlib
 import json
@@ -20,7 +21,8 @@ SCHEMA = "hepta.hcsn.direct-orthonormal-programmed-stem.v1"
 FAMILIES = ("PERC", "MEM", "PRED", "CTRL", "VERIFY", "ACT", "LEARN")
 HEADS = {name: {"kind": "mse", "dim": 4} for name in FAMILIES}
 PRESETS = {"smoke": (2, 64), **CORE_PRESETS}
-UPSTREAM = {
+LEGACY_COMPILER_SHA256 = "3561face7e8c69e268644b49630a9be29f78e08be2c00c01da5627823ba7a562"
+LEGACY_UPSTREAM = {
     "repository": "TrillionniumFoundation/hepta-private-ci",
     "branch": "research/hcsn-rsi-stem-20261227-49878",
     "commit": "143a05e75e0c2bc3bb2b7d23196316dff5968eb0",
@@ -34,6 +36,23 @@ UPSTREAM = {
         "model.py": "ae37b71c544e7159ed83d7cf728e53e60badd4c351184ad3b82fc3fbbe52cb26",
     },
     "normalization": "config.py unchanged; model.py only removes the future annotations import",
+}
+# The stabilized integral is a new execution profile. Keep the historical
+# descriptor intact so its checkpoints can only replay on the matching source.
+UPSTREAM = {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "branch": "main",
+    "commit": "1466940fc26191200410096cf40a2a9f9c02e963",
+    "source_directory": "tools/hcsn/direct_stem_20261227/upstream",
+    "original_git_blobs": {
+        "config.py": "2d8cece354840fc1aa952d3d54ea67e97fe9d892",
+        "model.py": "36f6c71d0b01cfab16bb28f2d6e22041587444cd",
+    },
+    "normalized_sha256": {
+        "config.py": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e",
+        "model.py": "3e9df1af745713b8f974836a91a2ef3c7a95ead66229235cc796e9143de1b8e3",
+    },
+    "normalization": "exact Git bytes including the stabilized cross-decay integral",
 }
 INTERPRETATION = ("Fully materialized F32, no padding. Scalar count does not measure independent "
                   "knowledge; analytic initialization and coordinate probes do not establish "
@@ -68,14 +87,19 @@ def config_for(preset):
                       scan_mode="sequential", bias=True)
 
 
+def checked_profile(hashes):
+    """Select a complete pinned pair, never independent per-file alternatives."""
+    for profile in (UPSTREAM, LEGACY_UPSTREAM):
+        if hashes == profile["normalized_sha256"]:
+            return deepcopy(profile)
+    raise ValueError("frozen upstream source changed: config.py or model.py")
+
+
 def check_upstream_source():
     root = Path(__file__).parent / "upstream"
-    hashes = {}
-    for name, expected in UPSTREAM["normalized_sha256"].items():
-        observed = hashlib.sha256((root / name).read_bytes()).hexdigest()
-        if observed != expected:
-            raise ValueError("frozen upstream source changed: " + name)
-        hashes[name] = observed
+    hashes = {name: hashlib.sha256((root / name).read_bytes()).hexdigest()
+              for name in ("config.py", "model.py")}
+    checked_profile(hashes)
     return hashes
 
 
@@ -156,7 +180,7 @@ def ideal_bounds(config):
 
 class DirectProgram:
     def __init__(self, preset):
-        check_upstream_source()
+        self.source = checked_profile(check_upstream_source())
         self.compiler_hash = compiler_source_hash()
         self.preset = preset
         self.config = config_for(preset)
@@ -225,7 +249,7 @@ class DirectProgram:
         return {
             "schema": SCHEMA, "preset": self.preset, "config": asdict(self.config),
             "compiler_source_sha256": self.compiler_hash,
-            "source": UPSTREAM, "typed_contract": head_contract(), "ideal_bounds": ideal_bounds(self.config),
+            "source": deepcopy(self.source), "typed_contract": head_contract(), "ideal_bounds": ideal_bounds(self.config),
             "assigned_f32_rownorm_bound_before_execution_roundoff": {
                 "input_max_row_l1": input_bound, "out_max_row_l1": out_bound,
                 "hidden_abs": input_bound + 3.75 * math.sqrt(self.config.layers) * out_bound,
