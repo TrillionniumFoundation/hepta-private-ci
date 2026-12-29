@@ -1,0 +1,79 @@
+from pathlib import Path
+import json,subprocess,os,shutil,collections,hashlib,time
+base=Path.home()/'work'/'pon-joint-660e56d-a09f6a4-ce49'
+repos=["TrillionniumFoundation/Trillionnium-Chain","TrillionniumFoundation/hepta-private-ci"]
+tips=['660e56ddb933c9a30740599d86ea932d07dc6f5e','6f9c1d5adba582098378573a56cee66a112c15ec']
+pin=lambda b:hashlib.sha256(b).hexdigest()
+def run(*args,cwd=base,timeout=260):
+ c=subprocess.run(args,cwd=cwd,capture_output=True,env={**os.environ,'GIT_TERMINAL_PROMPT':'0','GH_PROMPT_DISABLED':'1'},timeout=timeout)
+ if c.returncode: print(c.returncode,c.stderr.decode()[-300:]);raise RuntimeError(args[:3])
+ return c.stdout.decode()
+import zlib,base64,tempfile,sys
+sys.dont_write_bytecode=True
+r=base/'r4'
+p=r/'step20/strict/pair57'
+initial=r/'step115/build/joint'
+d=r/'step151-main'
+root=d/'joint'
+target=d/'artifacts'
+scratch=d/'tmp'
+new='15075b208bc4e39fe034aced83775f62954987c5'
+old='042d1f5d74e785ae20323d7aff9e69cbff641935'
+os.environ.update(GIT_ALLOW_PROTOCOL='file',GIT_NO_LAZY_FETCH='1',GIT_OPTIONAL_LOCKS='0')
+def git(*argv):return run('git',*argv,cwd=root).strip()
+def identity(want,count):
+ assert git('write-tree','--missing-ok')==want
+ rows=run('git','ls-files','-s','-z',cwd=root).split('\0')[:-1]
+ assert len(rows)==count
+ for row in rows:
+    head,name=row.split('\t',1)
+    m,h,idx=head.split()
+    f=root/name
+    b=os.fsencode(os.readlink(f))if f.is_symlink()else f.read_bytes()
+    assert idx=='0' and m==('120000'if f.is_symlink()else '100755'if f.stat().st_mode&0o111 else '100644'),name
+    assert hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()==h,name
+ print('verified',want,count,time.strftime('%FT%TZ',time.gmtime()),flush=True)
+def fixed():
+ assert run('git','write-tree',cwd=root).strip()=='15075b208bc4e39fe034aced83775f62954987c5' and not run('git','diff','--name-only',cwd=root)
+ assert pin((root/'codex-rs/Cargo.lock').read_bytes())=='73bf08bad9cbc84754a5b67d11fc85128ddb7161a859f33d3148cc4f85df82d0'
+ assert pin((root/'MODULE.bazel.lock').read_bytes())=='8e79248692971fec2e3f1bf04b70110286eaf17cc3a64537361bdae4ac47fd71'
+fixed()
+assert shutil.disk_usage(d).free>45*1024**3
+os.environ.update(CARGO_HOME=str(p/'cargo'),CARGO_TARGET_DIR=str(target),PATH=str(Path.home()/'.cargo/bin')+':'+os.environ['PATH'],GIT_TERMINAL_PROMPT='0',CARGO_NET_OFFLINE='true',GIT_NO_LAZY_FETCH='1',GIT_ALLOW_PROTOCOL='file',CARGO_TERM_COLOR='never',CARGO_INCREMENTAL='0',CARGO_PROFILE_DEV_DEBUG='0',CARGO_PROFILE_TEST_DEBUG='0',CARGO_BUILD_JOBS='2',TMPDIR=str(scratch),TMP=str(scratch),TEMP=str(scratch))
+cargo=['cargo','+1.96.0']
+manifest=json.loads(run(*cargo,'metadata','--locked','--offline','--format-version','1',cwd=root/'codex-rs',timeout=620))
+pkgs=[q['source']for q in manifest['packages']if q['name'].startswith('trnm-')]
+print('metadata',len(pkgs),flush=True)
+assert len(pkgs)==3 and all(k.endswith('#878b8f9bbdd03b642ff9745283126232fa83210e') for k in pkgs)
+os.nice(7)
+results={}
+identity(new,22708)
+def execute(n,args):
+ fp=d/(n+'.log')
+ print('start',n,time.strftime('%FT%TZ',time.gmtime()),flush=True)
+ with fp.open('xb')as fd:z=subprocess.run(cargo+args,cwd=root/'codex-rs',stdout=fd,stderr=subprocess.STDOUT,timeout=7800)
+ print('finish',n,z.returncode,pin(fp.read_bytes()),fp.read_text(errors='replace')[-340:],time.strftime('%FT%TZ',time.gmtime()),flush=True)
+ results[n]=z.returncode
+ with (d/'tasks.jsonl').open('a')as fd:fd.write(json.dumps(dict(task=n,rc=z.returncode,file=fp.name,bytes=fp.stat().st_size,sha256=pin(fp.read_bytes()),argv=cargo+args))+'\n')
+ if n in ('bins','fixture'): assert z.returncode==0
+ fixed()
+opts=['test','--locked','--offline','-j','2','--lib']
+for label,package,sub in [('agent-portfolio','agentd','research_joint_portfolio'),('agent-retain','agentd','retained_selection'),('bellman','bellman-operator','joint_'),('ndu','ndu','modality_portfolio')]:
+ execute(label,opts+['-p','codex-hepta-'+package,sub,'--','--test-threads=1'])
+identity(new,22708)
+execute('bins',['build','--locked','--offline','-j','2','-p','codex-cli','--bin','codex','-p','codex-hepta-neuron','--bin','hepta-cell-population','-p','codex-hepta-infer-worker-host','--bin','hepta-infer-worker','-p','codex-hepta-agentd','--bin','codex-hepta-agentd'])
+execute('fixture',['test','--locked','--offline','--no-run','-p','codex-hepta-agentd','--test','b04_ordinary'])
+exe=target/'debug'
+[bin]=[f for f in (exe/'deps').glob('b04_ordinary-*')if not f.suffix and os.access(f,os.X_OK)]
+roster=run(str(bin),'--list','--format','terse',cwd=root)
+extra='ordinary_turn_denies_saved_fifth_after_stock_fourth_reopen: test\n'
+assert roster.count(extra)==1
+print('roster',pin(roster.encode()),len(roster.splitlines()),flush=True)
+assert pin(roster.replace(extra,'').encode())=='96a13d72605da436d8e2933db058046108a0e39fc3fc3559a5ae8d3617e0f1d5'
+assert not (exe/'hepta-infer-worker-b04-retained').exists()
+for f in [bin,exe/'codex',exe/'hepta-cell-population',exe/'hepta-infer-worker',exe/'codex-hepta-agentd']:
+ print('ready',f.relative_to(exe),f.stat().st_size,pin(f.read_bytes()),flush=True)
+print('complete',time.strftime('%FT%TZ',time.gmtime()),flush=True)
+
+identity(new,22708)
+print('results',results,flush=True)
