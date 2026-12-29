@@ -1,0 +1,303 @@
+{
+  "automatic_regrant": false,
+  "build": {
+    "binary_identities": {
+      "codex": {
+        "hash": "ed674455678747bf48aa04f15b743f1ea63fef9067f02277a829c776120c60d4",
+        "size": 563998024
+      },
+      "codex-hepta-agentd": {
+        "hash": "339d87daf092a688ea9c3f64480d088033e2537282a730ba74d1eab2aa3417a6",
+        "size": 495320632
+      },
+      "deps/b04_ordinary-b45df9b484a6363c": {
+        "hash": "4bff59421a1abea4ce7126ea421bf8cb03c5d4baac2090c1431893b5dfccac47",
+        "size": 134893088
+      },
+      "hepta-cell-population": {
+        "hash": "1ea982ccae03d6bd37729583f1077818b6c5128c9e05c961f17695272bbe7c1c",
+        "size": 2827920
+      },
+      "hepta-infer-worker": {
+        "hash": "cbc295ad9267e9df7a100a9cd22134cf234089c7511c3ea9e0c5ea655e366239",
+        "size": 94849136
+      }
+    },
+    "cargo": "1.96.0",
+    "cargo_trnm_count": 3,
+    "cargo_trnm_rev": "878b8f9bbdd03b642ff9745283126232fa83210e",
+    "commands": [
+      [
+        "build",
+        "--locked",
+        "--offline",
+        "-j",
+        "2",
+        "-p",
+        "codex-cli",
+        "--bin",
+        "codex",
+        "-p",
+        "codex-hepta-neuron",
+        "--bin",
+        "hepta-cell-population",
+        "-p",
+        "codex-hepta-infer-worker-host",
+        "--bin",
+        "hepta-infer-worker",
+        "-p",
+        "codex-hepta-agentd",
+        "--bin",
+        "codex-hepta-agentd"
+      ],
+      [
+        "test",
+        "--locked",
+        "--offline",
+        "--no-run",
+        "-p",
+        "codex-hepta-agentd",
+        "--test",
+        "b04_ordinary"
+      ]
+    ],
+    "compilation_log_pins": {
+      "bins": "0f854de20e5d7c35e8a2fc3bb5517231054888dfbfad3aa3ad1d42608f2038b9",
+      "fixture": "dd98d7f67228819d92729c6903bf68dabfddbfd963f194b9ab05b351e845228a"
+    },
+    "locks": [
+      "73bf08bad9cbc84754a5b67d11fc85128ddb7161a859f33d3148cc4f85df82d0",
+      "8e79248692971fec2e3f1bf04b70110286eaf17cc3a64537361bdae4ac47fd71"
+    ],
+    "roster": "15d05176ca65b4aa273c7a1de80e89e7bd297f26691b0e790805e59d697ec7d1",
+    "roster_count": 29,
+    "rust_warnings_reported": {
+      "codex_tui": 3,
+      "ordinary": 1
+    },
+    "same_as_185": {
+      "codex": false,
+      "codex-hepta-agentd": false,
+      "hepta-cell-population": true,
+      "hepta-infer-worker": true
+    },
+    "weights_sha256": "72c6294cd28a71254f3581e96c72a06c1085f54d4b5a2aa6f124d8d1ad921dfe"
+  },
+  "external_adoption": false,
+  "first_calibration_receiver_helper_same_as_second": false,
+  "hepta_main_merge_checked": false,
+  "learning_credit_claimed": false,
+  "only_one_test": true,
+  "production": false,
+  "published": {
+    "commit": "29adbe859ff80bbc96b52dc3bcc7f68fd6f120d0",
+    "denial_order_in_source": [
+      "fifth",
+      "fourth"
+    ],
+    "files": {
+      "codex-rs/hepta-agentd/tests/b04_ordinary.rs": {
+        "blob": "d24fca7b2b50ab268243a34dc058919f4a799982",
+        "bytes": 98109,
+        "sha256": "d899ad7316fec2282c4f66ef0399c048ff6ab92ec294638f59d3803fd402d761"
+      },
+      "codex-rs/hepta-agentd/tests/support/b04_probe.rs": {
+        "blob": "0263b29ac1376e726ea8f6d1325bdfcbc3c6096d",
+        "bytes": 59436,
+        "sha256": "781d8f6219314fa58c32a7a21d83aeb44f7032534cbb0344096ff915d6c8317c"
+      }
+    },
+    "parent": "cdd4717203fa61fa8e0400eb6accf547bbf700a3",
+    "patch_sha256": "a88c10efad038d611460bf585e541f95da91ddab3cab201cf4e22219b27e55a9",
+    "pre_format_tree": "68785e238e49c2611e6670ceb2ffde584e931596",
+    "summary_order": [
+      "fourth",
+      "fifth"
+    ],
+    "test_only": true,
+    "tree": "ead2cd2766b4ac3c2f93129960a5613bfe1ef323"
+  },
+  "receiver": {
+    "cli": {
+      "sha256": "bf5496370580b5dd4956cf777deea0d462579a1b1cc5ca95b3eb5ade0a97e9f3",
+      "size": 44903400
+    },
+    "cli_calls": [
+      {
+        "command": "packet-status",
+        "depth": null,
+        "exit": 0,
+        "height": 0,
+        "input_bytes": 53571,
+        "name": "init-0",
+        "output_sha256": "049976550de0a13fedf791c85bab0e27423153b8c2a10f287a476de575392e87"
+      },
+      {
+        "command": "submit",
+        "depth": null,
+        "exit": 0,
+        "height": 1,
+        "input_bytes": 53571,
+        "name": "init-1",
+        "output_sha256": "740f6549159f2ca51a3c53b0a57c098f9d3724f8683d6ee60d06818d2aca7e0b"
+      },
+      {
+        "command": "packet-status",
+        "depth": 0,
+        "exit": 0,
+        "height": 1,
+        "input_bytes": 53571,
+        "name": "init-2",
+        "output_sha256": "f8889d9dc79392b4a64044eb641018b551533b7b669b39026a72db49025e7f51"
+      },
+      {
+        "command": "packet-status",
+        "depth": null,
+        "exit": 0,
+        "height": 1,
+        "input_bytes": 57412,
+        "name": "init-3",
+        "output_sha256": "bc014b83e21284bf3175e0d19855494be17dd70eaa5a5ceffee2b9527e798634"
+      },
+      {
+        "command": "packet-status",
+        "depth": null,
+        "exit": 0,
+        "height": 1,
+        "input_bytes": 57412,
+        "name": "task-0",
+        "output_sha256": "bc014b83e21284bf3175e0d19855494be17dd70eaa5a5ceffee2b9527e798634"
+      },
+      {
+        "command": "submit",
+        "depth": null,
+        "exit": 0,
+        "height": 2,
+        "input_bytes": 57412,
+        "name": "task-1",
+        "output_sha256": "13187e4e27d68bdb3b683dd85a5d0825fa48328cf1f2d80f44bdd9c83ae6d661"
+      },
+      {
+        "command": "packet-status",
+        "depth": 0,
+        "exit": 0,
+        "height": 2,
+        "input_bytes": 57412,
+        "name": "task-2",
+        "output_sha256": "fe69ea751f3c68b37bcadf5ac893facac0386967d767eca0a456a6b4e590f6c8"
+      },
+      {
+        "command": "packet-status",
+        "depth": 0,
+        "exit": 0,
+        "height": 2,
+        "input_bytes": 57412,
+        "name": "task-3",
+        "output_sha256": "fe69ea751f3c68b37bcadf5ac893facac0386967d767eca0a456a6b4e590f6c8"
+      },
+      {
+        "command": "packet-status",
+        "depth": 0,
+        "exit": 0,
+        "height": 2,
+        "input_bytes": 57412,
+        "name": "task-4",
+        "output_sha256": "fe69ea751f3c68b37bcadf5ac893facac0386967d767eca0a456a6b4e590f6c8"
+      },
+      {
+        "command": "packet-status",
+        "depth": 0,
+        "exit": 0,
+        "height": 2,
+        "input_bytes": 57412,
+        "name": "task-5",
+        "output_sha256": "fe69ea751f3c68b37bcadf5ac893facac0386967d767eca0a456a6b4e590f6c8"
+      },
+      {
+        "command": "packet-status",
+        "depth": 0,
+        "exit": 0,
+        "height": 2,
+        "input_bytes": 57412,
+        "name": "task-6",
+        "output_sha256": "fe69ea751f3c68b37bcadf5ac893facac0386967d767eca0a456a6b4e590f6c8"
+      },
+      {
+        "command": "packet-status",
+        "depth": 1,
+        "exit": 0,
+        "height": 2,
+        "input_bytes": 53571,
+        "name": "after-prefix",
+        "output_sha256": "b450b7b08b5c38fe922dc3aa1312342907d586b6870b6871769a8a593187abd8"
+      },
+      {
+        "command": "packet-status",
+        "depth": 0,
+        "exit": 0,
+        "height": 2,
+        "input_bytes": 57412,
+        "name": "after-task",
+        "output_sha256": "fe69ea751f3c68b37bcadf5ac893facac0386967d767eca0a456a6b4e590f6c8"
+      }
+    ],
+    "final_depths": [
+      1,
+      0
+    ],
+    "fixture": "878b8f9bbdd03b642ff9745283126232fa83210e",
+    "helper": {
+      "sha256": "86d33ce0dc3a18c9562ad570e75b526ed81ae476be552cbef6893b26abc52672",
+      "size": 25091064
+    },
+    "helper_admissions": 0,
+    "helper_exit": 0,
+    "independent_operator_verified": false,
+    "link_hashes_recomputed": 3,
+    "local_status_reads": 11,
+    "prefix_submits": 1,
+    "receiver": "b8268b81d86139bd6705a12b55c90f46d3f359a9",
+    "reference_deliveries": 1,
+    "task_accepted_authority": false,
+    "task_submits": 1,
+    "tree": "8115338ac6964e52f3717fe210632c8bfa2522e1"
+  },
+  "rust": {
+    "actual_worker_received_denied_requests": false,
+    "calibration_controller_rc": 0,
+    "caller_outer_seconds": 308.219,
+    "controller_rc": 0,
+    "cooldown_policy_ms": 300000,
+    "denied_children_nonzero_asserted_by_rust": 2,
+    "denied_exit_codes_in_outer_log": false,
+    "journal_frames": 3,
+    "module_operations": 8,
+    "new_marker_index_zero_based": 60,
+    "provider_fixture_requests": 5,
+    "reference_deliveries": 1,
+    "restarts_in_new_window": 3,
+    "rust_rc": 0,
+    "saved_receipts_unchanged": true,
+    "standalone": {
+      "acknowledged_old_record_after_fifth_marker": true,
+      "after_final_revoke_fourth_and_fifth_denied": true,
+      "caller_sha256": "5a34d5c7e9a4775443c92c3b1cbcd3e3bf0fa50a37342c50c623d3bcb3654a4b",
+      "filtered": 28,
+      "independent_chain_verified_here": false,
+      "marker_count": 64,
+      "official_worker_processed_denied_read": false,
+      "other_owner_verified": false,
+      "outer_process_exit_checked": false,
+      "production": false,
+      "remaining_ms": 292877,
+      "rust_result_passed": 1,
+      "seconds": 308.18,
+      "selector": "ordinary_turn_denies_both_saved_requests_after_final_revoke",
+      "source_denial_before_worker": true,
+      "uninterrupted_fourth_receipt_marker": true
+    },
+    "timer_only_index_zero_based": 49,
+    "unchanged_194_first_markers": 62
+  },
+  "second_calibration_used": true
+}
