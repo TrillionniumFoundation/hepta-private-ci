@@ -1,0 +1,117 @@
+use codex_hepta_types::Digest32;
+use codex_hepta_types::Revision;
+use codex_hepta_types::StableId;
+use crate::ControlAction;
+use crate::ControlIntent;
+use crate::ControlMode;
+use crate::ControlReceipt;
+use crate::ControlState;
+use crate::Error;
+
+pub const REQUEST_BYTES: usize = 288;
+pub const REPLY_BYTES: usize = 576;
+
+pub fn u32_word(bytes: &[u8]) -> u32 {
+    let mut value = [0; 4];
+    value.copy_from_slice(bytes);
+    u32::from_le_bytes(value)
+}
+
+fn u64_word(bytes: &[u8], offset: usize) -> u64 {
+    let mut value = [0; 8];
+    value.copy_from_slice(&bytes[offset..offset + 8]);
+    u64::from_le_bytes(value)
+}
+
+fn put_word(bytes: &mut [u8], offset: usize, value: u64) {
+    bytes[offset..offset + 8].copy_from_slice(&value.to_le_bytes());
+}
+
+fn digest(bytes: &[u8]) -> Digest32 {
+    let mut value = [0; 32];
+    value.copy_from_slice(bytes);
+    Digest32::from_array(value)
+}
+
+fn mode(code: u64) -> Result<ControlMode, &'static str> {
+    match code {
+        0 => Ok(ControlMode::Ready), 1 => Ok(ControlMode::Quarantined),
+        2 => Ok(ControlMode::Recovering), 3 => Ok(ControlMode::RollbackRequested),
+        _ => Err("control mode"),
+    }
+}
+
+fn mode_code(mode: ControlMode) -> u64 {
+    match mode {
+        ControlMode::Ready => 0, ControlMode::Quarantined => 1,
+        ControlMode::Recovering => 2, ControlMode::RollbackRequested => 3,
+    }
+}
+
+pub fn decode_request(source: &[u8]) -> Result<(ControlState, ControlIntent), &'static str> {
+    if source.len() != REQUEST_BYTES || u64_word(source, 0) != 1 {
+        return Err("request extent or protocol");
+    }
+    let length = u64_word(source, 56);
+    if !(1..=128).contains(&length) || source[128 + length as usize..288].iter().any(|byte| *byte != 0) {
+        return Err("operation ID extent or padding");
+    }
+    let name = std::str::from_utf8(&source[128..128 + length as usize]).map_err(|_| "operation ID UTF-8")?;
+    let operation_id = StableId::new(name).map_err(|_| "operation ID domain")?;
+    let revision = Revision::new(u64_word(source, 8)).map_err(|_| "revision domain")?;
+    let expected_revision = Revision::new(u64_word(source, 32)).map_err(|_| "expected revision domain")?;
+    let action = match u64_word(source, 48) {
+        0 => ControlAction::Quarantine, 1 => ControlAction::BeginRecovery,
+        2 => ControlAction::RequestRollback, 3 => ControlAction::MarkReady,
+        _ => return Err("control action"),
+    };
+    Ok((
+        ControlState {
+            revision, authority_epoch: u64_word(source, 16),
+            mode: mode(u64_word(source, 24))?,
+            configuration_digest: digest(&source[64..96]),
+        },
+        ControlIntent {
+            operation_id, expected_revision,
+            expected_authority_epoch: u64_word(source, 40), action,
+            payload_digest: digest(&source[96..128]),
+        },
+    ))
+}
+
+pub fn complete_result(
+    request: &[u8],
+    result: Result<(ControlState, ControlReceipt), Error>,
+) -> [u8; REPLY_BYTES] {
+    assert_eq!(request.len(), REQUEST_BYTES);
+    let mut reply = [0; REPLY_BYTES];
+    put_word(&mut reply, /*offset*/ 0, /*value*/ 1);
+    reply[288..576].copy_from_slice(request);
+    match result {
+        Err(error) => {
+            let status = match error {
+                Error::EmptyDigest("configuration") => 1,
+                Error::EmptyDigest("intent payload") => 2,
+                Error::EmptyDigest(_) => panic!("unknown original digest field"),
+                Error::ZeroAuthorityEpoch => 3, Error::StaleRevision => 4,
+                Error::StaleAuthorityEpoch => 5, Error::InvalidTransition => 6,
+                Error::RevisionOverflow => 7,
+            };
+            put_word(&mut reply, /*offset*/ 8, status);
+        }
+        Ok((next, receipt)) => {
+            for (offset, value) in [
+                (16, next.revision.get()), (24, next.authority_epoch),
+                (32, mode_code(next.mode)), (40, receipt.previous_revision.get()),
+                (48, receipt.next_revision.get()), (56, mode_code(receipt.mode)),
+                (64, u64::from(receipt.authority.flags().wire_mask())),
+                (144, receipt.operation_id.as_str().len() as u64),
+            ] { put_word(&mut reply, offset, value); }
+            reply[80..112].copy_from_slice(receipt.state_digest.as_array());
+            reply[112..144].copy_from_slice(next.configuration_digest.as_array());
+            let operation_id = receipt.operation_id.as_str().as_bytes();
+            reply[152..152 + operation_id.len()].copy_from_slice(operation_id);
+        }
+    }
+    reply
+}
