@@ -380,3 +380,6 @@ fn fresh_process_uses_the_accepted_trace_then_fences_and_replaces_the_source() {
         println!("LEARN220 phase={stage} exit=0 tests=1");
     }
 }
+
+#[path = "cell_mixed_coordination_tests.rs"]
+mod coordination;
