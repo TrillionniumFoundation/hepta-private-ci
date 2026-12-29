@@ -1,0 +1,198 @@
+{
+  "schema": "ndu.public-cohort.source-freeze.v1",
+  "status": "SOURCE_ONLY_UNRUN",
+  "entry_point": "public_cohort.run:main",
+  "source_files": [
+    {
+      "path": "public_cohort/__init__.py",
+      "bytes": 78,
+      "sha256": "277798dd00b0862f980012f74c26b4fc7233425e5af92e89eceef141beafd2af"
+    },
+    {
+      "path": "public_cohort/attempt.py",
+      "bytes": 12253,
+      "sha256": "4f1f5c56b88e9133958eb4468354ba830e45389a54f20f284918b1228c49d60e"
+    },
+    {
+      "path": "public_cohort/binding.py",
+      "bytes": 5650,
+      "sha256": "a35279c9182d039db7a70c85a329569df4733d3df5b28708654d3d45efef322c"
+    },
+    {
+      "path": "public_cohort/config.py",
+      "bytes": 3990,
+      "sha256": "e7229d198f2cc634e9fc352861d16cac023307ff10b06515ad112de43920ec02"
+    },
+    {
+      "path": "public_cohort/data.py",
+      "bytes": 6131,
+      "sha256": "935b387a689a1760809d273fc8fc4f473f5a157de49eeb369c066c1b48d9a125"
+    },
+    {
+      "path": "public_cohort/evaluation.py",
+      "bytes": 4883,
+      "sha256": "c017f911c13159f381aff87324633685aa3b919fb36a77d5081eedb33cd35288"
+    },
+    {
+      "path": "public_cohort/io_bound.py",
+      "bytes": 6272,
+      "sha256": "46514b54bb30eaa5317c33e17f410da53a70322464d9bce57adbb7506c409b18"
+    },
+    {
+      "path": "public_cohort/objective.py",
+      "bytes": 8817,
+      "sha256": "a7e435534ed734762727e8eb64422cae332259bafb5bafa76bf31fc6863f3d4c"
+    },
+    {
+      "path": "public_cohort/run.py",
+      "bytes": 13454,
+      "sha256": "408655fbd8893788770fda11b1d70eab2d2b91683c02f42c2a5add98c0e45a29"
+    },
+    {
+      "path": "public_cohort/training.py",
+      "bytes": 4275,
+      "sha256": "c089800a42a3cd530b13c27eaa5226a5827c6e1d24bfd034d193e80021397bfc"
+    }
+  ],
+  "dependency_files": [
+    {
+      "path": "experiments/multimodal_output_portfolio/initial_state_hcsn_20261228/model.py",
+      "bytes": 7481,
+      "sha256": "524ca1199a8e190e3b02030d2f411d7ac315d85baa948c441400adb0de0a32fb"
+    },
+    {
+      "path": "tools/hcsn/direct_stem_20261227/upstream/model.py",
+      "bytes": 12653,
+      "sha256": "ae37b71c544e7159ed83d7cf728e53e60badd4c351184ad3b82fc3fbbe52cb26"
+    },
+    {
+      "path": "tools/hcsn/direct_stem_20261227/upstream/config.py",
+      "bytes": 4854,
+      "sha256": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e"
+    }
+  ],
+  "absent_parent_initializers": [
+    "experiments/__init__.py",
+    "experiments/multimodal_output_portfolio/__init__.py",
+    "experiments/multimodal_output_portfolio/initial_state_hcsn_20261228/__init__.py",
+    "tools/__init__.py",
+    "tools/hcsn/__init__.py",
+    "tools/hcsn/direct_stem_20261227/__init__.py",
+    "tools/hcsn/direct_stem_20261227/upstream/__init__.py"
+  ],
+  "profile": {
+    "schema": "ndu.public-cohort-c7fa.run.v1",
+    "dimension": 768,
+    "width": 12,
+    "cohorts": 4,
+    "worlds_per_split": 8,
+    "seeds": [
+      2801,
+      2802
+    ],
+    "arms": [
+      "cohort_ndu",
+      "cohort_risk_neutral",
+      "row_first_ndu"
+    ],
+    "steps": 32,
+    "learning_rate": 0.015625,
+    "gradient_norm_cap": 1.0,
+    "step_fee": 0.015625,
+    "kappa": 0.0625,
+    "numeric_atol": 2e-12,
+    "source_order": [
+      "text",
+      "image",
+      "audio",
+      "video"
+    ],
+    "model_order": [
+      "text",
+      "audio",
+      "image",
+      "video"
+    ],
+    "permutation": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "limits": {
+      "initializations": 6,
+      "forwards": 200,
+      "backwards": 192,
+      "updates": 192,
+      "linear_calls": 22800,
+      "forward_weight_macs": 1290960800,
+      "backward_weight_mac_reserve": 2478644736,
+      "forward_bias_adds": 52100000,
+      "assessor_calls": 208,
+      "assessor_squared_error_cells": 429391872,
+      "valuation_nodes": 4160,
+      "variance_cells": 133120,
+      "public_materialized_words": 2457600,
+      "template_materialized_words": 153600,
+      "public_template_copy_words": 614400,
+      "mode_index_words": 800,
+      "public_root_hash_bytes": 4930200,
+      "target_materialized_words": 5111808,
+      "initial_output_rescale_words": 460800,
+      "attempt_records": 200,
+      "step_records": 192,
+      "gradient_clone_words": 24214656,
+      "gradient_norm_square_words": 24214656,
+      "proposal_words": 24214656,
+      "parameter_commit_words": 24214656,
+      "baseline_calls": 1,
+      "baseline_mean_coordinates": 3072,
+      "baseline_fit_scalar_terms": 24576,
+      "baseline_squared_error_cells": 49152,
+      "baseline_output_words": 3072,
+      "input_bytes": 33554432,
+      "normal_output_bytes": 117440512,
+      "failure_output_bytes": 16777216,
+      "model_hash_bytes": 17179869184
+    },
+    "template_amplitude_hex": "0x1.279a74590331dp-5",
+    "template_sha256": "6d211f30bf7092445ecfd1a8ebca273c4a1a489ac2c35297fd4fdf1bdd70b170",
+    "public_information": "mode cue and fixed template; original observed features discarded",
+    "coarsener": "C(observed_mode, original_features)=observed_mode",
+    "world_law": "uniform eight training worlds per cue, fixed independently of theta",
+    "root_law": "uniform four mode cues",
+    "new_external_feedback": false,
+    "nonzero_belief_or_observation_law_or_clock_derivatives_tested": false,
+    "encoder_null_directions_at_least": 36816,
+    "all_parameters_identifiable": false,
+    "full_parameter_coordinate_gradient_certificate": false,
+    "initialization": "original seeded constructor, f64, each output weight/bias divided by sqrt(768) once",
+    "loss": "per-world s/(1+s), s=mean hidden-three SSE; terminal fee once",
+    "objective": "world expectation before Phi for cohort; same public graph for row-first comparator",
+    "historical_eval_is_fresh_holdout": false,
+    "population_conditional_law_identified": false,
+    "foundation_encoder_updates": 0,
+    "media_decoder_calls": 0,
+    "native_episode_account": false,
+    "internal_seconds": 1680,
+    "last_stage_probability_fold_applied": false,
+    "train_mean_stop_baseline": true,
+    "baseline_added_after_original_natural_development_report": true
+  },
+  "data_freeze": {
+    "path": "DATA_FREEZE.json",
+    "bytes": 134080,
+    "sha256": "1a46badc33f0ea09da7d05d92f57da626c9c1b9850273caf89a4c1332ea2eb3b"
+  },
+  "proof": {
+    "path": "PUBLIC_COHORT_NDU_ZH.md",
+    "bytes": 18970,
+    "sha256": "aaa7deaa7607d2424710e3240ddfd447403a020289f2a31a0702c59385e1ff25"
+  },
+  "parent_natural_source_blob": "fe705ef47e7cc9512872ecf3961af6e5826e88e5",
+  "original_dependency_ref": "6bb85878eed3cacb0e1f11a18efcae0d610e734e",
+  "candidate_imports": 0,
+  "model_entries": 0,
+  "reference_entries": 0,
+  "H_entries": 0
+}
