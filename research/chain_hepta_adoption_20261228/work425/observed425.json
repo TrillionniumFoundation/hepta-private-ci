@@ -1,0 +1,1005 @@
+{
+  "modules": {
+    "reader408.py": "26b0528b560bd1003ce43ac921d56942700528bafe9ce16ba0f1fbb5f753cb2d",
+    "requests412.py": "43553bdf0aa1afb94fbbfc51ec8cbbb696fb91419df55081361e7874e15ddd67",
+    "resume425.py": "8a259963e6c285f83207c25036b93e93e45c56537a92da433413ecd74d1d23a7",
+    "stripe412.py": "95fed0f50719885964493bbb2c373f80a9ab7f525cf0e425fdc97b5b762867d9",
+    "worker419.py": "7c5a0f05533efc0ae046afbb2386d58c8ea282677eef9f648a29b096bdd2741a"
+  },
+  "python": "3.12.16",
+  "source": "1e07b9307ebda22bef4f94b068976a6f74f79f3dbd9dca47cccf2e19bba6425a",
+  "sqlite": "3.55.0",
+  "trials": [
+    {
+      "cold": {
+        "applied": {
+          "batches": 0,
+          "new_share_B": 0,
+          "payload_B": 0,
+          "request_B": 0,
+          "response_B": 0,
+          "wire_B": 0
+        },
+        "n": 0,
+        "storage": {
+          "bytes": 628,
+          "gzip9": 651,
+          "sha256": "bddb70ffdff44a9ffc5355f1b41b71552a98a7f7e1520072c1b4dc8fdd32b785"
+        },
+        "trust_sha256": "efb4044bc8c59bae9c566a72e9cb8ce93b96563022b5deb07decbf3c44af53c6"
+      },
+      "exit": 0,
+      "final": {
+        "identity": "56462b74c26ca0c743c659c6f23aa8470e81aa5fdcce102b83d701d8e936e826",
+        "prior_reads": 4,
+        "seq": 4
+      },
+      "mode": "compact",
+      "prefix": 0,
+      "steps": [
+        {
+          "after": {
+            "applied": {
+              "batches": 3,
+              "new_share_B": 1384,
+              "payload_B": 1384,
+              "request_B": 123,
+              "response_B": 1507,
+              "wire_B": 1630
+            },
+            "old_readbacks": 1,
+            "seq": 1,
+            "storage": {
+              "bytes": 2258,
+              "gzip9": 1994,
+              "sha256": "5b77c1d15649ce6b4965b368694550a64b4a5e353c219e4c526c861b35cb038f"
+            }
+          },
+          "expected": "6785a842c21105f753c1a4b496f46ab7c469a1f90891790585a2e77c0dc753a0",
+          "request": {
+            "queries": {
+              "A": "48535132bddb70ffdff44a9ffc5355f1b41b71552a98a7f7e1520072c1b4dc8fdd32b7854100000003",
+              "B": "48535132bddb70ffdff44a9ffc5355f1b41b71552a98a7f7e1520072c1b4dc8fdd32b7854200000005",
+              "C": "48535132bddb70ffdff44a9ffc5355f1b41b71552a98a7f7e1520072c1b4dc8fdd32b7854300000006"
+            },
+            "seq": 1,
+            "slots": [
+              [
+                0,
+                7,
+                2
+              ],
+              [
+                1,
+                7,
+                2
+              ],
+              [
+                2,
+                7,
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "after": {
+            "applied": {
+              "batches": 5,
+              "new_share_B": 1774,
+              "payload_B": 1774,
+              "request_B": 205,
+              "response_B": 1979,
+              "wire_B": 2184
+            },
+            "old_readbacks": 2,
+            "seq": 2,
+            "storage": {
+              "bytes": 2812,
+              "gzip9": 2210,
+              "sha256": "87e742995789e8a939f8189665743cc6db846bdf27ed090d3502bedd91b1c3ff"
+            }
+          },
+          "expected": "0d9a2bd988a4c330a9738dd8b6bfe4b0b4e8de35675f1ba010675de6b37dfb08",
+          "request": {
+            "queries": {
+              "A": "48535132bddb70ffdff44a9ffc5355f1b41b71552a98a7f7e1520072c1b4dc8fdd32b7854100000008",
+              "C": "48535132bddb70ffdff44a9ffc5355f1b41b71552a98a7f7e1520072c1b4dc8fdd32b7854300000008"
+            },
+            "seq": 2,
+            "slots": [
+              [
+                3,
+                5,
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "after": {
+            "applied": {
+              "batches": 7,
+              "new_share_B": 2092,
+              "payload_B": 2092,
+              "request_B": 287,
+              "response_B": 2379,
+              "wire_B": 2666
+            },
+            "old_readbacks": 3,
+            "seq": 3,
+            "storage": {
+              "bytes": 3294,
+              "gzip9": 2484,
+              "sha256": "ab15238a373ca51e0e2f5c348240ad1efd0ed92638903832733431572d504a11"
+            }
+          },
+          "expected": "4517a01146ea495b2a876dff300483491791fcdeb4b5a60eff189f4503393bf0",
+          "request": {
+            "queries": {
+              "B": "48535132bddb70ffdff44a9ffc5355f1b41b71552a98a7f7e1520072c1b4dc8fdd32b7854200000010",
+              "C": "48535132bddb70ffdff44a9ffc5355f1b41b71552a98a7f7e1520072c1b4dc8fdd32b7854300000010"
+            },
+            "seq": 3,
+            "slots": [
+              [
+                4,
+                6,
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "after": {
+            "applied": {
+              "batches": 9,
+              "new_share_B": 2902,
+              "payload_B": 2902,
+              "request_B": 369,
+              "response_B": 3271,
+              "wire_B": 3640
+            },
+            "old_readbacks": 4,
+            "seq": 4,
+            "storage": {
+              "bytes": 4268,
+              "gzip9": 2779,
+              "sha256": "0b40dc7f43f6647c6303b42a211439edf83729e23aaccf6b7ebaf13a8c36c247"
+            }
+          },
+          "expected": "3a776aac4745796083ffafc2bc83ee107142089c99434317acaa7cc88080f9d3",
+          "request": {
+            "queries": {
+              "A": "48535132bddb70ffdff44a9ffc5355f1b41b71552a98a7f7e1520072c1b4dc8fdd32b7854100000020",
+              "B": "48535132bddb70ffdff44a9ffc5355f1b41b71552a98a7f7e1520072c1b4dc8fdd32b7854200000020"
+            },
+            "seq": 4,
+            "slots": [
+              [
+                5,
+                3,
+                2
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "cold": {
+        "applied": {
+          "batches": 3,
+          "new_share_B": 1384,
+          "payload_B": 1384,
+          "request_B": 123,
+          "response_B": 1507,
+          "wire_B": 1630
+        },
+        "n": 1,
+        "storage": {
+          "bytes": 2258,
+          "gzip9": 1994,
+          "sha256": "5b77c1d15649ce6b4965b368694550a64b4a5e353c219e4c526c861b35cb038f"
+        },
+        "trust_sha256": "9e263b33fb3f131d5eae9442a0d13b5e3447067578676f365ab7099a9143b0a9"
+      },
+      "exit": 0,
+      "final": {
+        "identity": "56462b74c26ca0c743c659c6f23aa8470e81aa5fdcce102b83d701d8e936e826",
+        "prior_reads": 3,
+        "seq": 4
+      },
+      "mode": "compact",
+      "prefix": 1,
+      "steps": [
+        {
+          "after": {
+            "applied": {
+              "batches": 5,
+              "new_share_B": 1774,
+              "payload_B": 1774,
+              "request_B": 205,
+              "response_B": 1979,
+              "wire_B": 2184
+            },
+            "old_readbacks": 1,
+            "seq": 2,
+            "storage": {
+              "bytes": 2812,
+              "gzip9": 2210,
+              "sha256": "87e742995789e8a939f8189665743cc6db846bdf27ed090d3502bedd91b1c3ff"
+            }
+          },
+          "expected": "0d9a2bd988a4c330a9738dd8b6bfe4b0b4e8de35675f1ba010675de6b37dfb08",
+          "request": {
+            "queries": {
+              "A": "48535132bddb70ffdff44a9ffc5355f1b41b71552a98a7f7e1520072c1b4dc8fdd32b7854100000008",
+              "C": "48535132bddb70ffdff44a9ffc5355f1b41b71552a98a7f7e1520072c1b4dc8fdd32b7854300000008"
+            },
+            "seq": 2,
+            "slots": [
+              [
+                3,
+                5,
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "after": {
+            "applied": {
+              "batches": 7,
+              "new_share_B": 2092,
+              "payload_B": 2092,
+              "request_B": 287,
+              "response_B": 2379,
+              "wire_B": 2666
+            },
+            "old_readbacks": 2,
+            "seq": 3,
+            "storage": {
+              "bytes": 3294,
+              "gzip9": 2484,
+              "sha256": "ab15238a373ca51e0e2f5c348240ad1efd0ed92638903832733431572d504a11"
+            }
+          },
+          "expected": "4517a01146ea495b2a876dff300483491791fcdeb4b5a60eff189f4503393bf0",
+          "request": {
+            "queries": {
+              "B": "48535132bddb70ffdff44a9ffc5355f1b41b71552a98a7f7e1520072c1b4dc8fdd32b7854200000010",
+              "C": "48535132bddb70ffdff44a9ffc5355f1b41b71552a98a7f7e1520072c1b4dc8fdd32b7854300000010"
+            },
+            "seq": 3,
+            "slots": [
+              [
+                4,
+                6,
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "after": {
+            "applied": {
+              "batches": 9,
+              "new_share_B": 2902,
+              "payload_B": 2902,
+              "request_B": 369,
+              "response_B": 3271,
+              "wire_B": 3640
+            },
+            "old_readbacks": 3,
+            "seq": 4,
+            "storage": {
+              "bytes": 4268,
+              "gzip9": 2779,
+              "sha256": "0b40dc7f43f6647c6303b42a211439edf83729e23aaccf6b7ebaf13a8c36c247"
+            }
+          },
+          "expected": "3a776aac4745796083ffafc2bc83ee107142089c99434317acaa7cc88080f9d3",
+          "request": {
+            "queries": {
+              "A": "48535132bddb70ffdff44a9ffc5355f1b41b71552a98a7f7e1520072c1b4dc8fdd32b7854100000020",
+              "B": "48535132bddb70ffdff44a9ffc5355f1b41b71552a98a7f7e1520072c1b4dc8fdd32b7854200000020"
+            },
+            "seq": 4,
+            "slots": [
+              [
+                5,
+                3,
+                2
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "cold": {
+        "applied": {
+          "batches": 5,
+          "new_share_B": 1774,
+          "payload_B": 1774,
+          "request_B": 205,
+          "response_B": 1979,
+          "wire_B": 2184
+        },
+        "n": 2,
+        "storage": {
+          "bytes": 2812,
+          "gzip9": 2210,
+          "sha256": "87e742995789e8a939f8189665743cc6db846bdf27ed090d3502bedd91b1c3ff"
+        },
+        "trust_sha256": "b64ce14a518ca2c19c12f4e0728e11fc733d4471ec1b7dbc9a01206086dc6b0d"
+      },
+      "exit": 0,
+      "final": {
+        "identity": "56462b74c26ca0c743c659c6f23aa8470e81aa5fdcce102b83d701d8e936e826",
+        "prior_reads": 2,
+        "seq": 4
+      },
+      "mode": "compact",
+      "prefix": 2,
+      "steps": [
+        {
+          "after": {
+            "applied": {
+              "batches": 7,
+              "new_share_B": 2092,
+              "payload_B": 2092,
+              "request_B": 287,
+              "response_B": 2379,
+              "wire_B": 2666
+            },
+            "old_readbacks": 1,
+            "seq": 3,
+            "storage": {
+              "bytes": 3294,
+              "gzip9": 2484,
+              "sha256": "ab15238a373ca51e0e2f5c348240ad1efd0ed92638903832733431572d504a11"
+            }
+          },
+          "expected": "4517a01146ea495b2a876dff300483491791fcdeb4b5a60eff189f4503393bf0",
+          "request": {
+            "queries": {
+              "B": "48535132bddb70ffdff44a9ffc5355f1b41b71552a98a7f7e1520072c1b4dc8fdd32b7854200000010",
+              "C": "48535132bddb70ffdff44a9ffc5355f1b41b71552a98a7f7e1520072c1b4dc8fdd32b7854300000010"
+            },
+            "seq": 3,
+            "slots": [
+              [
+                4,
+                6,
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "after": {
+            "applied": {
+              "batches": 9,
+              "new_share_B": 2902,
+              "payload_B": 2902,
+              "request_B": 369,
+              "response_B": 3271,
+              "wire_B": 3640
+            },
+            "old_readbacks": 2,
+            "seq": 4,
+            "storage": {
+              "bytes": 4268,
+              "gzip9": 2779,
+              "sha256": "0b40dc7f43f6647c6303b42a211439edf83729e23aaccf6b7ebaf13a8c36c247"
+            }
+          },
+          "expected": "3a776aac4745796083ffafc2bc83ee107142089c99434317acaa7cc88080f9d3",
+          "request": {
+            "queries": {
+              "A": "48535132bddb70ffdff44a9ffc5355f1b41b71552a98a7f7e1520072c1b4dc8fdd32b7854100000020",
+              "B": "48535132bddb70ffdff44a9ffc5355f1b41b71552a98a7f7e1520072c1b4dc8fdd32b7854200000020"
+            },
+            "seq": 4,
+            "slots": [
+              [
+                5,
+                3,
+                2
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "cold": {
+        "applied": {
+          "batches": 7,
+          "new_share_B": 2092,
+          "payload_B": 2092,
+          "request_B": 287,
+          "response_B": 2379,
+          "wire_B": 2666
+        },
+        "n": 3,
+        "storage": {
+          "bytes": 3294,
+          "gzip9": 2484,
+          "sha256": "ab15238a373ca51e0e2f5c348240ad1efd0ed92638903832733431572d504a11"
+        },
+        "trust_sha256": "1ec8f3cb97ec68b7440fea8d6429c697901e05e8f4b158e9bb92748ec0156d31"
+      },
+      "exit": 0,
+      "final": {
+        "identity": "56462b74c26ca0c743c659c6f23aa8470e81aa5fdcce102b83d701d8e936e826",
+        "prior_reads": 1,
+        "seq": 4
+      },
+      "mode": "compact",
+      "prefix": 3,
+      "steps": [
+        {
+          "after": {
+            "applied": {
+              "batches": 9,
+              "new_share_B": 2902,
+              "payload_B": 2902,
+              "request_B": 369,
+              "response_B": 3271,
+              "wire_B": 3640
+            },
+            "old_readbacks": 1,
+            "seq": 4,
+            "storage": {
+              "bytes": 4268,
+              "gzip9": 2779,
+              "sha256": "0b40dc7f43f6647c6303b42a211439edf83729e23aaccf6b7ebaf13a8c36c247"
+            }
+          },
+          "expected": "3a776aac4745796083ffafc2bc83ee107142089c99434317acaa7cc88080f9d3",
+          "request": {
+            "queries": {
+              "A": "48535132bddb70ffdff44a9ffc5355f1b41b71552a98a7f7e1520072c1b4dc8fdd32b7854100000020",
+              "B": "48535132bddb70ffdff44a9ffc5355f1b41b71552a98a7f7e1520072c1b4dc8fdd32b7854200000020"
+            },
+            "seq": 4,
+            "slots": [
+              [
+                5,
+                3,
+                2
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "cold": {
+        "applied": {
+          "batches": 9,
+          "new_share_B": 2902,
+          "payload_B": 2902,
+          "request_B": 369,
+          "response_B": 3271,
+          "wire_B": 3640
+        },
+        "n": 4,
+        "storage": {
+          "bytes": 4268,
+          "gzip9": 2779,
+          "sha256": "0b40dc7f43f6647c6303b42a211439edf83729e23aaccf6b7ebaf13a8c36c247"
+        },
+        "trust_sha256": "84a38abd3aa38637dc244421f9cbe6cd4ee92f451e8830c4c4446f817b016780"
+      },
+      "exit": 0,
+      "final": {
+        "identity": "56462b74c26ca0c743c659c6f23aa8470e81aa5fdcce102b83d701d8e936e826",
+        "prior_reads": 0,
+        "seq": 4
+      },
+      "mode": "compact",
+      "prefix": 4,
+      "steps": []
+    },
+    {
+      "cold": {
+        "applied": {
+          "batches": 0,
+          "new_share_B": 0,
+          "payload_B": 0,
+          "request_B": 0,
+          "response_B": 0,
+          "wire_B": 0
+        },
+        "n": 0,
+        "storage": {
+          "bytes": 28672,
+          "gzip9": 1543,
+          "sha256": "0ea2aa8fceb96fdac4f41073eddafc0382a3f4056dce06d3ac8e04bb58e40844"
+        },
+        "trust_sha256": "efb4044bc8c59bae9c566a72e9cb8ce93b96563022b5deb07decbf3c44af53c6"
+      },
+      "exit": 0,
+      "final": {
+        "identity": "56462b74c26ca0c743c659c6f23aa8470e81aa5fdcce102b83d701d8e936e826",
+        "prior_reads": 4,
+        "seq": 4
+      },
+      "mode": "sqlite",
+      "prefix": 0,
+      "steps": [
+        {
+          "after": {
+            "applied": {
+              "batches": 3,
+              "new_share_B": 1384,
+              "payload_B": 1384,
+              "request_B": 123,
+              "response_B": 1507,
+              "wire_B": 1630
+            },
+            "old_readbacks": 1,
+            "seq": 1,
+            "storage": {
+              "bytes": 28672,
+              "gzip9": 2871,
+              "sha256": "ac92ac44739da129a7ed4c1b82520e52a51b4a240b05e41f77298880be91829b"
+            }
+          },
+          "expected": "6785a842c21105f753c1a4b496f46ab7c469a1f90891790585a2e77c0dc753a0",
+          "request": {
+            "queries": {
+              "A": "48535132bddb70ffdff44a9ffc5355f1b41b71552a98a7f7e1520072c1b4dc8fdd32b7854100000003",
+              "B": "48535132bddb70ffdff44a9ffc5355f1b41b71552a98a7f7e1520072c1b4dc8fdd32b7854200000005",
+              "C": "48535132bddb70ffdff44a9ffc5355f1b41b71552a98a7f7e1520072c1b4dc8fdd32b7854300000006"
+            },
+            "seq": 1,
+            "slots": [
+              [
+                0,
+                7,
+                2
+              ],
+              [
+                1,
+                7,
+                2
+              ],
+              [
+                2,
+                7,
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "after": {
+            "applied": {
+              "batches": 5,
+              "new_share_B": 1774,
+              "payload_B": 1774,
+              "request_B": 205,
+              "response_B": 1979,
+              "wire_B": 2184
+            },
+            "old_readbacks": 2,
+            "seq": 2,
+            "storage": {
+              "bytes": 28672,
+              "gzip9": 3173,
+              "sha256": "20ed9e8ce42c97a1f61aa1f43c9668471d5124ad68d044bbbd5edc1177b0b9b1"
+            }
+          },
+          "expected": "0d9a2bd988a4c330a9738dd8b6bfe4b0b4e8de35675f1ba010675de6b37dfb08",
+          "request": {
+            "queries": {
+              "A": "48535132bddb70ffdff44a9ffc5355f1b41b71552a98a7f7e1520072c1b4dc8fdd32b7854100000008",
+              "C": "48535132bddb70ffdff44a9ffc5355f1b41b71552a98a7f7e1520072c1b4dc8fdd32b7854300000008"
+            },
+            "seq": 2,
+            "slots": [
+              [
+                3,
+                5,
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "after": {
+            "applied": {
+              "batches": 7,
+              "new_share_B": 2092,
+              "payload_B": 2092,
+              "request_B": 287,
+              "response_B": 2379,
+              "wire_B": 2666
+            },
+            "old_readbacks": 3,
+            "seq": 3,
+            "storage": {
+              "bytes": 28672,
+              "gzip9": 3503,
+              "sha256": "70d13c099602ce8e660766cb2ba18c55d90544e5cbf84406805067ef0e040d92"
+            }
+          },
+          "expected": "4517a01146ea495b2a876dff300483491791fcdeb4b5a60eff189f4503393bf0",
+          "request": {
+            "queries": {
+              "B": "48535132bddb70ffdff44a9ffc5355f1b41b71552a98a7f7e1520072c1b4dc8fdd32b7854200000010",
+              "C": "48535132bddb70ffdff44a9ffc5355f1b41b71552a98a7f7e1520072c1b4dc8fdd32b7854300000010"
+            },
+            "seq": 3,
+            "slots": [
+              [
+                4,
+                6,
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "after": {
+            "applied": {
+              "batches": 9,
+              "new_share_B": 2902,
+              "payload_B": 2902,
+              "request_B": 369,
+              "response_B": 3271,
+              "wire_B": 3640
+            },
+            "old_readbacks": 4,
+            "seq": 4,
+            "storage": {
+              "bytes": 28672,
+              "gzip9": 3854,
+              "sha256": "1cb90942dc1c2dcef7d28a133597f283ceb69cac0084013432984b55cdd4447c"
+            }
+          },
+          "expected": "3a776aac4745796083ffafc2bc83ee107142089c99434317acaa7cc88080f9d3",
+          "request": {
+            "queries": {
+              "A": "48535132bddb70ffdff44a9ffc5355f1b41b71552a98a7f7e1520072c1b4dc8fdd32b7854100000020",
+              "B": "48535132bddb70ffdff44a9ffc5355f1b41b71552a98a7f7e1520072c1b4dc8fdd32b7854200000020"
+            },
+            "seq": 4,
+            "slots": [
+              [
+                5,
+                3,
+                2
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "cold": {
+        "applied": {
+          "batches": 3,
+          "new_share_B": 1384,
+          "payload_B": 1384,
+          "request_B": 123,
+          "response_B": 1507,
+          "wire_B": 1630
+        },
+        "n": 1,
+        "storage": {
+          "bytes": 28672,
+          "gzip9": 2871,
+          "sha256": "ac92ac44739da129a7ed4c1b82520e52a51b4a240b05e41f77298880be91829b"
+        },
+        "trust_sha256": "9e263b33fb3f131d5eae9442a0d13b5e3447067578676f365ab7099a9143b0a9"
+      },
+      "exit": 0,
+      "final": {
+        "identity": "56462b74c26ca0c743c659c6f23aa8470e81aa5fdcce102b83d701d8e936e826",
+        "prior_reads": 3,
+        "seq": 4
+      },
+      "mode": "sqlite",
+      "prefix": 1,
+      "steps": [
+        {
+          "after": {
+            "applied": {
+              "batches": 5,
+              "new_share_B": 1774,
+              "payload_B": 1774,
+              "request_B": 205,
+              "response_B": 1979,
+              "wire_B": 2184
+            },
+            "old_readbacks": 1,
+            "seq": 2,
+            "storage": {
+              "bytes": 28672,
+              "gzip9": 3173,
+              "sha256": "20ed9e8ce42c97a1f61aa1f43c9668471d5124ad68d044bbbd5edc1177b0b9b1"
+            }
+          },
+          "expected": "0d9a2bd988a4c330a9738dd8b6bfe4b0b4e8de35675f1ba010675de6b37dfb08",
+          "request": {
+            "queries": {
+              "A": "48535132bddb70ffdff44a9ffc5355f1b41b71552a98a7f7e1520072c1b4dc8fdd32b7854100000008",
+              "C": "48535132bddb70ffdff44a9ffc5355f1b41b71552a98a7f7e1520072c1b4dc8fdd32b7854300000008"
+            },
+            "seq": 2,
+            "slots": [
+              [
+                3,
+                5,
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "after": {
+            "applied": {
+              "batches": 7,
+              "new_share_B": 2092,
+              "payload_B": 2092,
+              "request_B": 287,
+              "response_B": 2379,
+              "wire_B": 2666
+            },
+            "old_readbacks": 2,
+            "seq": 3,
+            "storage": {
+              "bytes": 28672,
+              "gzip9": 3503,
+              "sha256": "70d13c099602ce8e660766cb2ba18c55d90544e5cbf84406805067ef0e040d92"
+            }
+          },
+          "expected": "4517a01146ea495b2a876dff300483491791fcdeb4b5a60eff189f4503393bf0",
+          "request": {
+            "queries": {
+              "B": "48535132bddb70ffdff44a9ffc5355f1b41b71552a98a7f7e1520072c1b4dc8fdd32b7854200000010",
+              "C": "48535132bddb70ffdff44a9ffc5355f1b41b71552a98a7f7e1520072c1b4dc8fdd32b7854300000010"
+            },
+            "seq": 3,
+            "slots": [
+              [
+                4,
+                6,
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "after": {
+            "applied": {
+              "batches": 9,
+              "new_share_B": 2902,
+              "payload_B": 2902,
+              "request_B": 369,
+              "response_B": 3271,
+              "wire_B": 3640
+            },
+            "old_readbacks": 3,
+            "seq": 4,
+            "storage": {
+              "bytes": 28672,
+              "gzip9": 3854,
+              "sha256": "1cb90942dc1c2dcef7d28a133597f283ceb69cac0084013432984b55cdd4447c"
+            }
+          },
+          "expected": "3a776aac4745796083ffafc2bc83ee107142089c99434317acaa7cc88080f9d3",
+          "request": {
+            "queries": {
+              "A": "48535132bddb70ffdff44a9ffc5355f1b41b71552a98a7f7e1520072c1b4dc8fdd32b7854100000020",
+              "B": "48535132bddb70ffdff44a9ffc5355f1b41b71552a98a7f7e1520072c1b4dc8fdd32b7854200000020"
+            },
+            "seq": 4,
+            "slots": [
+              [
+                5,
+                3,
+                2
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "cold": {
+        "applied": {
+          "batches": 5,
+          "new_share_B": 1774,
+          "payload_B": 1774,
+          "request_B": 205,
+          "response_B": 1979,
+          "wire_B": 2184
+        },
+        "n": 2,
+        "storage": {
+          "bytes": 28672,
+          "gzip9": 3173,
+          "sha256": "20ed9e8ce42c97a1f61aa1f43c9668471d5124ad68d044bbbd5edc1177b0b9b1"
+        },
+        "trust_sha256": "b64ce14a518ca2c19c12f4e0728e11fc733d4471ec1b7dbc9a01206086dc6b0d"
+      },
+      "exit": 0,
+      "final": {
+        "identity": "56462b74c26ca0c743c659c6f23aa8470e81aa5fdcce102b83d701d8e936e826",
+        "prior_reads": 2,
+        "seq": 4
+      },
+      "mode": "sqlite",
+      "prefix": 2,
+      "steps": [
+        {
+          "after": {
+            "applied": {
+              "batches": 7,
+              "new_share_B": 2092,
+              "payload_B": 2092,
+              "request_B": 287,
+              "response_B": 2379,
+              "wire_B": 2666
+            },
+            "old_readbacks": 1,
+            "seq": 3,
+            "storage": {
+              "bytes": 28672,
+              "gzip9": 3503,
+              "sha256": "70d13c099602ce8e660766cb2ba18c55d90544e5cbf84406805067ef0e040d92"
+            }
+          },
+          "expected": "4517a01146ea495b2a876dff300483491791fcdeb4b5a60eff189f4503393bf0",
+          "request": {
+            "queries": {
+              "B": "48535132bddb70ffdff44a9ffc5355f1b41b71552a98a7f7e1520072c1b4dc8fdd32b7854200000010",
+              "C": "48535132bddb70ffdff44a9ffc5355f1b41b71552a98a7f7e1520072c1b4dc8fdd32b7854300000010"
+            },
+            "seq": 3,
+            "slots": [
+              [
+                4,
+                6,
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "after": {
+            "applied": {
+              "batches": 9,
+              "new_share_B": 2902,
+              "payload_B": 2902,
+              "request_B": 369,
+              "response_B": 3271,
+              "wire_B": 3640
+            },
+            "old_readbacks": 2,
+            "seq": 4,
+            "storage": {
+              "bytes": 28672,
+              "gzip9": 3854,
+              "sha256": "1cb90942dc1c2dcef7d28a133597f283ceb69cac0084013432984b55cdd4447c"
+            }
+          },
+          "expected": "3a776aac4745796083ffafc2bc83ee107142089c99434317acaa7cc88080f9d3",
+          "request": {
+            "queries": {
+              "A": "48535132bddb70ffdff44a9ffc5355f1b41b71552a98a7f7e1520072c1b4dc8fdd32b7854100000020",
+              "B": "48535132bddb70ffdff44a9ffc5355f1b41b71552a98a7f7e1520072c1b4dc8fdd32b7854200000020"
+            },
+            "seq": 4,
+            "slots": [
+              [
+                5,
+                3,
+                2
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "cold": {
+        "applied": {
+          "batches": 7,
+          "new_share_B": 2092,
+          "payload_B": 2092,
+          "request_B": 287,
+          "response_B": 2379,
+          "wire_B": 2666
+        },
+        "n": 3,
+        "storage": {
+          "bytes": 28672,
+          "gzip9": 3503,
+          "sha256": "70d13c099602ce8e660766cb2ba18c55d90544e5cbf84406805067ef0e040d92"
+        },
+        "trust_sha256": "1ec8f3cb97ec68b7440fea8d6429c697901e05e8f4b158e9bb92748ec0156d31"
+      },
+      "exit": 0,
+      "final": {
+        "identity": "56462b74c26ca0c743c659c6f23aa8470e81aa5fdcce102b83d701d8e936e826",
+        "prior_reads": 1,
+        "seq": 4
+      },
+      "mode": "sqlite",
+      "prefix": 3,
+      "steps": [
+        {
+          "after": {
+            "applied": {
+              "batches": 9,
+              "new_share_B": 2902,
+              "payload_B": 2902,
+              "request_B": 369,
+              "response_B": 3271,
+              "wire_B": 3640
+            },
+            "old_readbacks": 1,
+            "seq": 4,
+            "storage": {
+              "bytes": 28672,
+              "gzip9": 3854,
+              "sha256": "1cb90942dc1c2dcef7d28a133597f283ceb69cac0084013432984b55cdd4447c"
+            }
+          },
+          "expected": "3a776aac4745796083ffafc2bc83ee107142089c99434317acaa7cc88080f9d3",
+          "request": {
+            "queries": {
+              "A": "48535132bddb70ffdff44a9ffc5355f1b41b71552a98a7f7e1520072c1b4dc8fdd32b7854100000020",
+              "B": "48535132bddb70ffdff44a9ffc5355f1b41b71552a98a7f7e1520072c1b4dc8fdd32b7854200000020"
+            },
+            "seq": 4,
+            "slots": [
+              [
+                5,
+                3,
+                2
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "cold": {
+        "applied": {
+          "batches": 9,
+          "new_share_B": 2902,
+          "payload_B": 2902,
+          "request_B": 369,
+          "response_B": 3271,
+          "wire_B": 3640
+        },
+        "n": 4,
+        "storage": {
+          "bytes": 28672,
+          "gzip9": 3854,
+          "sha256": "1cb90942dc1c2dcef7d28a133597f283ceb69cac0084013432984b55cdd4447c"
+        },
+        "trust_sha256": "84a38abd3aa38637dc244421f9cbe6cd4ee92f451e8830c4c4446f817b016780"
+      },
+      "exit": 0,
+      "final": {
+        "identity": "56462b74c26ca0c743c659c6f23aa8470e81aa5fdcce102b83d701d8e936e826",
+        "prior_reads": 0,
+        "seq": 4
+      },
+      "mode": "sqlite",
+      "prefix": 4,
+      "steps": []
+    }
+  ],
+  "zlib": "1.4"
+}
