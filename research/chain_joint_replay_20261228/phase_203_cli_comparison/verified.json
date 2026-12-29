@@ -1,0 +1,848 @@
+{
+  "comparison": {
+    "adjacent_pairs": {
+      "both": 2,
+      "neither": 0,
+      "only_A": 0,
+      "only_B": 8
+    },
+    "attempts_per_arm": 10,
+    "by_source": [
+      {
+        "pairs": [
+          {
+            "indices": [
+              0,
+              1
+            ],
+            "observed": "only_B",
+            "order": "AB"
+          },
+          {
+            "indices": [
+              2,
+              3
+            ],
+            "observed": "only_B",
+            "order": "BA"
+          }
+        ],
+        "passes_A": 0,
+        "passes_B": 2,
+        "sequence": "ABBA",
+        "source": 23,
+        "test_name": "ordinary_create_recovers_real_parent_and_resume_keeps_original_campaign_and_pins",
+        "test_target": "pq_parent_cli"
+      },
+      {
+        "pairs": [
+          {
+            "indices": [
+              4,
+              5
+            ],
+            "observed": "both",
+            "order": "BA"
+          },
+          {
+            "indices": [
+              6,
+              7
+            ],
+            "observed": "both",
+            "order": "AB"
+          }
+        ],
+        "passes_A": 2,
+        "passes_B": 2,
+        "sequence": "BAAB",
+        "source": 24,
+        "test_name": "ordinary_paired_tls_and_history_observe_one_actual_node_without_plaintext_native_fallback",
+        "test_target": "pq_parent_cli"
+      },
+      {
+        "pairs": [
+          {
+            "indices": [
+              8,
+              9
+            ],
+            "observed": "only_B",
+            "order": "AB"
+          },
+          {
+            "indices": [
+              10,
+              11
+            ],
+            "observed": "only_B",
+            "order": "BA"
+          }
+        ],
+        "passes_A": 0,
+        "passes_B": 2,
+        "sequence": "ABBA",
+        "source": 25,
+        "test_name": "ordinary_npq6_create_recovers_signed_account_parent_and_cold_resume_retains_epoch",
+        "test_target": "pq_parent_npq6_cli"
+      },
+      {
+        "pairs": [
+          {
+            "indices": [
+              12,
+              13
+            ],
+            "observed": "only_B",
+            "order": "BA"
+          },
+          {
+            "indices": [
+              14,
+              15
+            ],
+            "observed": "only_B",
+            "order": "AB"
+          }
+        ],
+        "passes_A": 0,
+        "passes_B": 2,
+        "sequence": "BAAB",
+        "source": 26,
+        "test_name": "ordinary_npq6_witness_selection_dispatches_account_packet_without_owner_downgrade",
+        "test_target": "pq_parent_npq6_cli"
+      },
+      {
+        "pairs": [
+          {
+            "indices": [
+              16,
+              17
+            ],
+            "observed": "only_B",
+            "order": "AB"
+          },
+          {
+            "indices": [
+              18,
+              19
+            ],
+            "observed": "only_B",
+            "order": "BA"
+          }
+        ],
+        "passes_A": 0,
+        "passes_B": 2,
+        "sequence": "ABBA",
+        "source": 27,
+        "test_name": "ordinary_binary_pq_tls_serve_dispatches_original_node_and_preserves_replay_after_exit",
+        "test_target": "pq_tls_cli"
+      }
+    ],
+    "counterfactual_cause_identified": false,
+    "descriptive_difference_percentage_points": 80,
+    "descriptive_pairs": 10,
+    "distinct_selectors": 5,
+    "failures_by_arm": {
+      "A": 8,
+      "B": 0
+    },
+    "first_by_position": [
+      {
+        "A_attempts": 3,
+        "A_passes": 0,
+        "B_attempts": 2,
+        "B_passes": 2
+      },
+      {
+        "A_attempts": 2,
+        "A_passes": 1,
+        "B_attempts": 3,
+        "B_passes": 3
+      },
+      {
+        "A_attempts": 2,
+        "A_passes": 1,
+        "B_attempts": 3,
+        "B_passes": 3
+      },
+      {
+        "A_attempts": 3,
+        "A_passes": 0,
+        "B_attempts": 2,
+        "B_passes": 2
+      }
+    ],
+    "four_of_five_selectors_higher_B": true,
+    "independent_trials_assumed": false,
+    "order_counts": {
+      "AB": 5,
+      "BA": 5
+    },
+    "passes_A": 2,
+    "passes_B": 10,
+    "randomized": false,
+    "sequence": [
+      "ABBA",
+      "BAAB",
+      "ABBA",
+      "BAAB",
+      "ABBA"
+    ]
+  },
+  "controllers": {
+    "s196cap": {
+      "exit": 0,
+      "script_sha256": "085d3694871ad85d831aefea72a94fde7b99f8de926a09091731a9a8b0d312fb",
+      "state": "succeeded"
+    },
+    "s196list": {
+      "exit": 0,
+      "script_sha256": "2a27177a7e0220f75f4ba86f7e07ea82d0e0cadbf4c9129206217aa5032dab84",
+      "state": "succeeded"
+    },
+    "s196native": {
+      "exit": 1,
+      "script_sha256": "7e3285906242ad9584a198f3b0e78a98c9d8c58affb3d4f71a9745b8cfea93bc",
+      "state": "failed"
+    },
+    "s196resume": {
+      "exit": 0,
+      "script_sha256": "149368765b77ad3e4d62d68f9495221f1187115c775011e5cbaf64efd584220b",
+      "state": "succeeded"
+    },
+    "s203capture": {
+      "exit": 0,
+      "script_sha256": "de8440e4db313841fd1d148ec17d8d5eb776685e7365a6556f0993cf3bad6b84",
+      "state": "succeeded"
+    },
+    "s203cross": {
+      "exit": 0,
+      "script_sha256": "1a194ea005ca8005923d5bf87b73a68e5418bc7d1226ae855967b7ffa8727ef6",
+      "state": "succeeded"
+    },
+    "s203paths": {
+      "exit": 0,
+      "script_sha256": "5ce0711db113bd84ae9ba89aa0031599cf667f385ebf49605f93d61baaa4a4cf",
+      "state": "succeeded"
+    }
+  },
+  "cross": {
+    "attempted": 20,
+    "failed_attempts": [
+      0,
+      3,
+      8,
+      11,
+      13,
+      14,
+      16,
+      19
+    ],
+    "jsonl_sha256": "5b501bf5bf629164573918fcb892d2a0de312d752c62df7d6f4c2f6d90eb088c",
+    "passed": 12,
+    "records": [
+      {
+        "begin": "2026-12-29T06:40:23Z",
+        "binary_target": "pq_parent_cli",
+        "caller": "child_status_not_success_no_message",
+        "condition": "A",
+        "elapsed_ns": 38026381697,
+        "end": "2026-12-29T06:41:01Z",
+        "failure_site": "pq_parent_cli/support.rs:149:5",
+        "ignored_override": false,
+        "index": 0,
+        "log_bytes": 571,
+        "log_sha256": "1cfb0c641374660ff4a92c0d7866ea39e761170698121da1ae0acd66fd9e979b",
+        "native_code": 101,
+        "rust_seconds": "38.02",
+        "source": 23
+      },
+      {
+        "begin": "2026-12-29T06:41:02Z",
+        "binary_target": "pq_parent_cli",
+        "condition": "B",
+        "elapsed_ns": 30345335603,
+        "end": "2026-12-29T06:41:32Z",
+        "ignored_override": false,
+        "index": 1,
+        "log_bytes": 206,
+        "log_sha256": "5f1b751956057a92a24304e8f2dbe98f98c1eb5da1e519c0323a47fa95ed3e90",
+        "native_code": 0,
+        "rust_seconds": "30.34",
+        "source": 23
+      },
+      {
+        "begin": "2026-12-29T06:41:33Z",
+        "binary_target": "pq_parent_cli",
+        "condition": "B",
+        "elapsed_ns": 30319589472,
+        "end": "2026-12-29T06:42:03Z",
+        "ignored_override": false,
+        "index": 2,
+        "log_bytes": 206,
+        "log_sha256": "c496c1db8a45d7b2e9921e6f5470e145d2e14e44ece63b72fdf67750d5f5e20e",
+        "native_code": 0,
+        "rust_seconds": "30.32",
+        "source": 23
+      },
+      {
+        "begin": "2026-12-29T06:42:03Z",
+        "binary_target": "pq_parent_cli",
+        "caller": "child_status_not_success_no_message",
+        "condition": "A",
+        "elapsed_ns": 35066086350,
+        "end": "2026-12-29T06:42:39Z",
+        "failure_site": "pq_parent_cli/support.rs:149:5",
+        "ignored_override": false,
+        "index": 3,
+        "log_bytes": 571,
+        "log_sha256": "36c1d2c24eeba1297b0aaa50b70173530db21e7e47060de741007bfb294ab540",
+        "native_code": 101,
+        "rust_seconds": "35.06",
+        "source": 23
+      },
+      {
+        "begin": "2026-12-29T06:42:40Z",
+        "binary_target": "pq_parent_cli",
+        "condition": "B",
+        "diagnostic": {
+          "bio_error_code": null,
+          "deadline_elapsed": false,
+          "elapsed_us": 970,
+          "error_code": null,
+          "ingress_charge_calls": 1,
+          "ingress_charge_us": 309,
+          "stage": "tls_handshake",
+          "stage_elapsed_us": 538
+        },
+        "elapsed_ns": 30240106610,
+        "end": "2026-12-29T06:43:10Z",
+        "ignored_override": false,
+        "index": 4,
+        "log_bytes": 516,
+        "log_sha256": "fc950e76155a1ce98155eada67a9c6a04378d847b4a00504ced6ba43eb303c1f",
+        "native_code": 0,
+        "rust_seconds": "30.23",
+        "source": 24
+      },
+      {
+        "begin": "2026-12-29T06:43:10Z",
+        "binary_target": "pq_parent_cli",
+        "condition": "A",
+        "diagnostic": {
+          "bio_error_code": null,
+          "deadline_elapsed": false,
+          "elapsed_us": 321943,
+          "error_code": null,
+          "ingress_charge_calls": 1,
+          "ingress_charge_us": 139909,
+          "stage": "tls_handshake",
+          "stage_elapsed_us": 140210
+        },
+        "elapsed_ns": 35856500379,
+        "end": "2026-12-29T06:43:46Z",
+        "ignored_override": false,
+        "index": 5,
+        "log_bytes": 525,
+        "log_sha256": "0663184c62b3bda535407f7a230c8eb126eae3a0faa5f38ebdefab7efc10296c",
+        "native_code": 0,
+        "rust_seconds": "35.85",
+        "source": 24
+      },
+      {
+        "begin": "2026-12-29T06:43:46Z",
+        "binary_target": "pq_parent_cli",
+        "condition": "A",
+        "diagnostic": {
+          "bio_error_code": null,
+          "deadline_elapsed": false,
+          "elapsed_us": 457231,
+          "error_code": null,
+          "ingress_charge_calls": 1,
+          "ingress_charge_us": 232957,
+          "stage": "tls_handshake",
+          "stage_elapsed_us": 233241
+        },
+        "elapsed_ns": 36484250330,
+        "end": "2026-12-29T06:44:23Z",
+        "ignored_override": false,
+        "index": 6,
+        "log_bytes": 525,
+        "log_sha256": "294ba81f65a8a003886da0c5d0ef69252cc8b63d76bf145290ead5c007bc8ed1",
+        "native_code": 0,
+        "rust_seconds": "36.48",
+        "source": 24
+      },
+      {
+        "begin": "2026-12-29T06:44:23Z",
+        "binary_target": "pq_parent_cli",
+        "condition": "B",
+        "diagnostic": {
+          "bio_error_code": null,
+          "deadline_elapsed": false,
+          "elapsed_us": 1428,
+          "error_code": null,
+          "ingress_charge_calls": 1,
+          "ingress_charge_us": 440,
+          "stage": "tls_handshake",
+          "stage_elapsed_us": 676
+        },
+        "elapsed_ns": 30275808221,
+        "end": "2026-12-29T06:44:54Z",
+        "ignored_override": false,
+        "index": 7,
+        "log_bytes": 517,
+        "log_sha256": "7b885353513b8f31ca258cfc39e6aba7999fb4e3c85529db640b875f41da26cb",
+        "native_code": 0,
+        "rust_seconds": "30.27",
+        "source": 24
+      },
+      {
+        "begin": "2026-12-29T06:44:54Z",
+        "binary_target": "pq_parent_npq6_cli",
+        "caller": "child_status_not_success_no_message",
+        "condition": "A",
+        "elapsed_ns": 35731993873,
+        "end": "2026-12-29T06:45:30Z",
+        "failure_site": "pq_parent_cli/support.rs:149:5",
+        "ignored_override": false,
+        "index": 8,
+        "log_bytes": 574,
+        "log_sha256": "0fcea611957753de8e48fbc48477c8fefe796f985cdcd9aa79d10de91ba4d464",
+        "native_code": 101,
+        "rust_seconds": "35.73",
+        "source": 25
+      },
+      {
+        "begin": "2026-12-29T06:45:31Z",
+        "binary_target": "pq_parent_npq6_cli",
+        "condition": "B",
+        "elapsed_ns": 30769863533,
+        "end": "2026-12-29T06:46:02Z",
+        "ignored_override": false,
+        "index": 9,
+        "log_bytes": 207,
+        "log_sha256": "dd5cf1e21493f7df624cecccadbe8816b75d72658955af72b23ee1f6f94fd368",
+        "native_code": 0,
+        "rust_seconds": "30.76",
+        "source": 25
+      },
+      {
+        "begin": "2026-12-29T06:46:02Z",
+        "binary_target": "pq_parent_npq6_cli",
+        "condition": "B",
+        "elapsed_ns": 30724833786,
+        "end": "2026-12-29T06:46:33Z",
+        "ignored_override": false,
+        "index": 10,
+        "log_bytes": 207,
+        "log_sha256": "8e032c4ef9d4ac63cb10ed11008648f8eb9e91ce8f8eeab04eb7db859f563bf4",
+        "native_code": 0,
+        "rust_seconds": "30.72",
+        "source": 25
+      },
+      {
+        "begin": "2026-12-29T06:46:33Z",
+        "binary_target": "pq_parent_npq6_cli",
+        "caller": "child_status_not_success_no_message",
+        "condition": "A",
+        "elapsed_ns": 37486157707,
+        "end": "2026-12-29T06:47:11Z",
+        "failure_site": "pq_parent_cli/support.rs:149:5",
+        "ignored_override": false,
+        "index": 11,
+        "log_bytes": 574,
+        "log_sha256": "e4a5feb077c293e5cca696af32380f5ab129dccfa73c2db86acf5ee08e797296",
+        "native_code": 101,
+        "rust_seconds": "37.48",
+        "source": 25
+      },
+      {
+        "begin": "2026-12-29T06:47:11Z",
+        "binary_target": "pq_parent_npq6_cli",
+        "condition": "B",
+        "elapsed_ns": 31000264035,
+        "end": "2026-12-29T06:47:42Z",
+        "ignored_override": false,
+        "index": 12,
+        "log_bytes": 207,
+        "log_sha256": "1023759f66699f36ba7c3d8212bf7208431b31693b52525995f4f0d42308ff31",
+        "native_code": 0,
+        "rust_seconds": "31.00",
+        "source": 26
+      },
+      {
+        "begin": "2026-12-29T06:47:43Z",
+        "binary_target": "pq_parent_npq6_cli",
+        "caller": "ConnectionReset",
+        "condition": "A",
+        "diagnostic": {
+          "bio_error_code": null,
+          "deadline_elapsed": false,
+          "elapsed_us": 267518,
+          "error_code": "PQ_WITNESS_DEADLINE",
+          "ingress_charge_calls": 0,
+          "ingress_charge_us": 0,
+          "stage": "ingress_admission",
+          "stage_elapsed_us": 267521
+        },
+        "elapsed_ns": 9581376991,
+        "end": "2026-12-29T06:47:52Z",
+        "failure_site": "pq_parent_npq6_cli.rs:238:10",
+        "ignored_override": false,
+        "index": 13,
+        "log_bytes": 1183,
+        "log_sha256": "4b0dd62d9f4b996bf72aa48c651ac7b7aaeea45398d8c6bdce14446c70281e13",
+        "native_code": 101,
+        "rust_seconds": "9.58",
+        "source": 26
+      },
+      {
+        "begin": "2026-12-29T06:47:53Z",
+        "binary_target": "pq_parent_npq6_cli",
+        "caller": "ConnectionReset",
+        "condition": "A",
+        "diagnostic": {
+          "bio_error_code": null,
+          "deadline_elapsed": false,
+          "elapsed_us": 277960,
+          "error_code": "PQ_WITNESS_DEADLINE",
+          "ingress_charge_calls": 0,
+          "ingress_charge_us": 0,
+          "stage": "ingress_admission",
+          "stage_elapsed_us": 277968
+        },
+        "elapsed_ns": 8727542780,
+        "end": "2026-12-29T06:48:02Z",
+        "failure_site": "pq_parent_npq6_cli.rs:238:10",
+        "ignored_override": false,
+        "index": 14,
+        "log_bytes": 1183,
+        "log_sha256": "8bff5810da5d42fae1b79dd899335e0a25503301871bd15382cdd4ea4750c5f3",
+        "native_code": 101,
+        "rust_seconds": "8.72",
+        "source": 26
+      },
+      {
+        "begin": "2026-12-29T06:48:02Z",
+        "binary_target": "pq_parent_npq6_cli",
+        "condition": "B",
+        "elapsed_ns": 30982941347,
+        "end": "2026-12-29T06:48:33Z",
+        "ignored_override": false,
+        "index": 15,
+        "log_bytes": 207,
+        "log_sha256": "369ce7412ff98bc6a18d646114e93aa9d07264984690140612852864a1392874",
+        "native_code": 0,
+        "rust_seconds": "30.98",
+        "source": 26
+      },
+      {
+        "begin": "2026-12-29T06:48:33Z",
+        "binary_target": "pq_tls_cli",
+        "caller": "ConnectionReset",
+        "condition": "A",
+        "diagnostic": {
+          "bio_error_code": null,
+          "deadline_elapsed": true,
+          "elapsed_us": 3037629,
+          "error_code": "PQ_NETWORK_DEADLINE",
+          "ingress_charge_calls": 4,
+          "ingress_charge_us": 1835099,
+          "stage": "request_read",
+          "stage_elapsed_us": 738845
+        },
+        "elapsed_ns": 11562086482,
+        "end": "2026-12-29T06:48:45Z",
+        "failure_site": "pq_tls_cli.rs:176:10",
+        "ignored_override": false,
+        "index": 16,
+        "log_bytes": 1161,
+        "log_sha256": "99af7b674b4c765cab731f882050ef5f1d75eddd312b691f09a3941dcce6d001",
+        "native_code": 101,
+        "rust_seconds": "11.56",
+        "source": 27
+      },
+      {
+        "begin": "2026-12-29T06:48:45Z",
+        "binary_target": "pq_tls_cli",
+        "condition": "B",
+        "elapsed_ns": 5260006944,
+        "end": "2026-12-29T06:48:51Z",
+        "ignored_override": false,
+        "index": 17,
+        "log_bytes": 210,
+        "log_sha256": "5bf080b9728d6f0d91056f20b7345a36dfc78b170069f5cfb9f6874f6f9e4b28",
+        "native_code": 0,
+        "rust_seconds": "5.25",
+        "source": 27
+      },
+      {
+        "begin": "2026-12-29T06:48:51Z",
+        "binary_target": "pq_tls_cli",
+        "condition": "B",
+        "elapsed_ns": 5275834023,
+        "end": "2026-12-29T06:48:57Z",
+        "ignored_override": false,
+        "index": 18,
+        "log_bytes": 210,
+        "log_sha256": "5bf9151fa68facbf4b9272172d1566e94842dec6c7cb459fd9220ee1be892ade",
+        "native_code": 0,
+        "rust_seconds": "5.27",
+        "source": 27
+      },
+      {
+        "begin": "2026-12-29T06:48:57Z",
+        "binary_target": "pq_tls_cli",
+        "caller": "ConnectionReset",
+        "condition": "A",
+        "diagnostic": {
+          "bio_error_code": "PQ_NETWORK_DEADLINE",
+          "deadline_elapsed": true,
+          "elapsed_us": 2350091,
+          "error_code": null,
+          "ingress_charge_calls": 6,
+          "ingress_charge_us": 1936020,
+          "stage": "request_read",
+          "stage_elapsed_us": 1240989
+        },
+        "elapsed_ns": 11638160067,
+        "end": "2026-12-29T06:49:09Z",
+        "failure_site": "pq_tls_cli.rs:176:10",
+        "ignored_override": false,
+        "index": 19,
+        "log_bytes": 1169,
+        "log_sha256": "85db004a2c3ca2dec675e772e249c1d9a68ecb96739f1b869b5de97bda526f8c",
+        "native_code": 101,
+        "rust_seconds": "11.63",
+        "source": 27
+      }
+    ],
+    "temporary_directory_conditions": {
+      "A": [
+        "ext4",
+        "8:2"
+      ],
+      "B": [
+        "tmpfs",
+        "0:24"
+      ]
+    }
+  },
+  "inference_about_cryptographic_security": false,
+  "initial": {
+    "attempted": 28,
+    "failures": [
+      23,
+      24,
+      25,
+      26,
+      27
+    ],
+    "jsonl_sha256": "8d30bef28e9ea42b9940abd863e9c160b390b48c1772bfbe426316c8ac9b0a5a",
+    "old_five": [
+      {
+        "begin": "2026-12-29T06:35:59Z",
+        "binary_target": "pq_parent_cli",
+        "caller": "child_status_not_success_no_message",
+        "condition": null,
+        "diagnostic": {
+          "bio_error_code": "PQ_NETWORK_DEADLINE",
+          "deadline_elapsed": true,
+          "elapsed_us": 2343016,
+          "error_code": null,
+          "ingress_charge_calls": 8,
+          "ingress_charge_us": 1938009,
+          "stage": "request_read",
+          "stage_elapsed_us": 1308322
+        },
+        "elapsed_ns": 35981282963,
+        "end": "2026-12-29T06:36:35Z",
+        "failure_site": "pq_parent_cli/support.rs:149:5",
+        "ignored_override": false,
+        "index": 23,
+        "log_bytes": 903,
+        "log_sha256": "0d76bf45ded46f5dcb278463c60f4287075418c5bebf9db797b940d3bd45c374",
+        "native_code": 101,
+        "rust_seconds": "35.98",
+        "source": 23
+      },
+      {
+        "begin": "2026-12-29T06:36:35Z",
+        "binary_target": "pq_parent_cli",
+        "caller": "WouldBlock",
+        "condition": null,
+        "elapsed_ns": 11067527625,
+        "end": "2026-12-29T06:36:47Z",
+        "failure_site": "pq_parent_cli.rs:88:10",
+        "ignored_override": false,
+        "index": 24,
+        "log_bytes": 860,
+        "log_sha256": "66f235683ff5b449dd52098835dc744fb3fa87691b6a0340b461beee325ce137",
+        "native_code": 101,
+        "rust_seconds": "11.06",
+        "source": 24
+      },
+      {
+        "begin": "2026-12-29T06:36:47Z",
+        "binary_target": "pq_parent_npq6_cli",
+        "caller": "child_status_not_success_no_message",
+        "condition": null,
+        "elapsed_ns": 38264080760,
+        "end": "2026-12-29T06:37:26Z",
+        "failure_site": "pq_parent_cli/support.rs:149:5",
+        "ignored_override": false,
+        "index": 25,
+        "log_bytes": 574,
+        "log_sha256": "ef7e4ef375e5b18db7e1f6a1e344cf9a2a8519f27cabc11cc14095cd4d2b04ab",
+        "native_code": 101,
+        "rust_seconds": "38.26",
+        "source": 25
+      },
+      {
+        "begin": "2026-12-29T06:37:26Z",
+        "binary_target": "pq_parent_npq6_cli",
+        "caller": "ConnectionReset",
+        "condition": null,
+        "elapsed_ns": 9116834759,
+        "end": "2026-12-29T06:37:35Z",
+        "failure_site": "pq_parent_npq6_cli.rs:238:10",
+        "ignored_override": false,
+        "index": 26,
+        "interleaved_visible_tokens": [
+          "PQ_WITNESS_DEADLINE",
+          "ingress_admission"
+        ],
+        "log_bytes": 1183,
+        "log_sha256": "36a5139bcca214752f7d3706f0dd05098773b34137b9ad6bceb9f7f4ee5a3bc3",
+        "native_code": 101,
+        "rust_seconds": "9.11",
+        "source": 26
+      },
+      {
+        "begin": "2026-12-29T06:37:35Z",
+        "binary_target": "pq_tls_cli",
+        "caller": "UnexpectedEof",
+        "condition": null,
+        "diagnostic": {
+          "bio_error_code": null,
+          "deadline_elapsed": true,
+          "elapsed_us": 3169763,
+          "error_code": "PQ_NETWORK_DEADLINE",
+          "ingress_charge_calls": 9,
+          "ingress_charge_us": 1940854,
+          "stage": "request_dispatch",
+          "stage_elapsed_us": 935603
+        },
+        "elapsed_ns": 10725277820,
+        "end": "2026-12-29T06:37:46Z",
+        "failure_site": "pq_tls_cli.rs:176:10",
+        "ignored_override": false,
+        "index": 27,
+        "log_bytes": 1146,
+        "log_sha256": "3aab1083c28244a5962adeffa87b50022512d01359876b12fb2dcbeb1c874d25",
+        "native_code": 101,
+        "rust_seconds": "10.72",
+        "source": 27
+      }
+    ],
+    "passed": 23,
+    "separate_mount_observation_for_old_run": false
+  },
+  "production_activation": false,
+  "proof_of_transport_stability": false,
+  "scope": {
+    "binary_bytes_locally_available": false,
+    "cli": {
+      "bytes": 31090784,
+      "sha256": "baf2b27966e724f1cdf45cb92913a30c384a2969115fa0faf54d04af54e8a68b",
+      "target": [
+        "trnm-pon-node",
+        "bin",
+        "trnm-pon-node"
+      ]
+    },
+    "commit": "5e401b0dd3417c2e7327b1ddb0ee524d76de1b24",
+    "evidence_only_missing": 36222,
+    "harness": {
+      "pq_parent_cli": {
+        "bytes": 20769680,
+        "sha256": "29a3c3797f21641e856c0476ae5f763f77fe1f25d337146f4c34083e7fe94386",
+        "target": [
+          "trnm-pon-node",
+          "test",
+          "pq_parent_cli"
+        ]
+      },
+      "pq_parent_npq6_cli": {
+        "bytes": 21182624,
+        "sha256": "bc6b2af30c94f5afba20cc3568215309434be68341afbe309c5525a41a421668",
+        "target": [
+          "trnm-pon-node",
+          "test",
+          "pq_parent_npq6_cli"
+        ]
+      },
+      "pq_tls_cli": {
+        "bytes": 20322304,
+        "sha256": "3cc686f5e1d8e5b7a565fa101fbdc1c692b9e9062230c1fe6c3ad2bb7aed762c",
+        "target": [
+          "trnm-pon-node",
+          "test",
+          "pq_tls_cli"
+        ]
+      }
+    },
+    "ledger_sha256": "d5320bb5029351111e4e57abb5dc9d1ab563ab50f1c8843a262d188d59a8c206",
+    "provider_report": "provider OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026)",
+    "provider_sha256": "025d702440db4b11d6a1b482bd50a43a8bc4cf018fc907b9d149f3aa64a2e58a",
+    "source_observations": {
+      "file_sha256": {
+        "pq_parent_cli.rs": "75d666267a6eedd197fe26f2e59d2b7404bfbca6f3b70410242f8d154ffce9d0",
+        "pq_parent_cli/support.rs": "c1c2ad3e5264a5d15ac51aecd39000f98c1de817dda073e77c5e72e833bcee32",
+        "pq_parent_npq6_cli.rs": "f5ca50f60d1d6a5706a58479a9b590f883e862f3fb001a878ece503c500b465a",
+        "pq_tls_cli.rs": "392d23322002d3b65b2c95520ff581805189a9b5f1d3b331d3c6c0f071bc8a8c"
+      },
+      "full_sources_rehashed_here": false,
+      "observed_local_policy_ms": 2000,
+      "process_timeout_s": 740,
+      "source_excerpts_only": true,
+      "tempfile_lines": {
+        "pq_parent_cli.rs": [
+          33,
+          52,
+          137,
+          185,
+          188,
+          292,
+          311
+        ],
+        "pq_parent_npq6_cli.rs": [
+          39,
+          58,
+          66,
+          189,
+          201,
+          204
+        ],
+        "pq_tls_cli.rs": [
+          105,
+          124,
+          236,
+          254,
+          283
+        ]
+      },
+      "three_visible_send_timeouts_s": 5
+    },
+    "tracked_present": 5694,
+    "tree": "c4f720be7cbc23de6bd12b678e5031e045597cc2",
+    "tree_checked_on_host": true
+  },
+  "setup": {
+    "first_controller_exit": 1,
+    "reason": "FileExistsError",
+    "tests_launched": 0
+  }
+}
