@@ -604,7 +604,6 @@ block bad()
   v11:bool = const() {"value":false}
   ret(v11)
 end
-
 fn clear(work:mutbuf,count:usize) -> () effects(write,trap) entry(entry)
 block entry(work:mutbuf,count:usize)
   v1:usize = const() {"value":0}
@@ -621,7 +620,6 @@ block octet(octet_work:mutbuf,octet_at:usize,octet_count:usize)
 block done()
   ret()
 end
-
 fn copy(source:readbuf,work:mutbuf,from:usize,to:usize,count:usize) -> () effects(read,write,trap) entry(entry)
 block entry(source:readbuf,work:mutbuf,from:usize,to:usize,count:usize)
   jump scan(source,work,from,to,count)
@@ -642,7 +640,6 @@ block octet(octet_source:readbuf,octet_work:mutbuf,octet_from:usize,octet_to:usi
 block done()
   ret()
 end
-
 fn id_valid(source:readbuf,at:usize) -> (bool) effects(read,trap) entry(entry)
 block entry(source:readbuf,at:usize)
   v1:u64 = buffer.load.u64.le(source,at)
@@ -708,7 +705,6 @@ block bad()
   v51:bool = const() {"value":false}
   ret(v51)
 end
-
 fn id_compare(source:readbuf,left:usize,right:usize) -> (u64) effects(read,trap) entry(entry)
 block entry(source:readbuf,left:usize,right:usize)
   v1:u64 = buffer.load.u64.le(source,left)
@@ -754,7 +750,6 @@ block equal()
   v25:u64 = const() {"value":0}
   ret(v25)
 end
-
 fn digest_equal(source:readbuf,left:usize,right:usize) -> (bool) effects(read,trap) entry(entry)
 block entry(source:readbuf,left:usize,right:usize)
   v1:usize = const() {"value":0}
@@ -790,4 +785,3 @@ block entry(source:readbuf,left:usize,right:usize)
   v31:bool = bool.and(v30,v28)
   ret(v31)
 end
-
