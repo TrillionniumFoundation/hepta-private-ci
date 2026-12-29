@@ -1,0 +1,298 @@
+[
+  {
+    "cmd": [
+      "bash",
+      "scripts/project-preflight.sh",
+      "--dev"
+    ],
+    "log": "baseline-dev.log",
+    "size": 183,
+    "sha256": "f51ceac1fc2202accfb96597ce1ecf1f1760dabd384bb89da4fbcdb4d41ae750",
+    "rc": 0
+  },
+  {
+    "cmd": [
+      "cargo",
+      "test",
+      "--locked",
+      "--offline",
+      "--manifest-path",
+      "trillionnium/Cargo.toml",
+      "-p",
+      "trnm-data-availability",
+      "--test",
+      "route_hot",
+      "adopted::cached_route_replays_rollback_after_writer_exit",
+      "--",
+      "--exact",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "log": "baseline.log",
+    "size": 5777,
+    "sha256": "6fc6f8dd2ebea1ac792490f5c39e4d539c89817b9ade5790ac6ec4a7d6ff4ba5",
+    "rc": 0,
+    "projection": "af8ed36327553a69d6fbc0a6fdccdb4f8ef63eec12b2b4d6c9ca08fc7fb21c75"
+  },
+  {
+    "cmd": [
+      "rustfmt",
+      "--edition",
+      "2021",
+      "--config",
+      "skip_children=true",
+      "trillionnium/crates/trnm-data-availability/tests/route_hot.rs",
+      "trillionnium/crates/trnm-data-availability/tests/adopted/route_delta.rs"
+    ],
+    "log": "fmt-first.log",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "rc": 0
+  },
+  {
+    "cmd": [
+      "bash",
+      "scripts/project-preflight.sh",
+      "--staged"
+    ],
+    "log": "staged-first.log",
+    "size": 186,
+    "sha256": "f3a2fd17c8632ed3aee1565d80de6fc4b6a9faf5d8dd76bd05d33e8fa4dada80",
+    "rc": 0
+  },
+  {
+    "cmd": [
+      "cargo",
+      "fmt",
+      "--manifest-path",
+      "trillionnium/Cargo.toml",
+      "--all",
+      "--",
+      "--check"
+    ],
+    "log": "format-first.log",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "rc": 0
+  },
+  {
+    "cmd": [
+      "cargo",
+      "test",
+      "--locked",
+      "--offline",
+      "--manifest-path",
+      "trillionnium/Cargo.toml",
+      "-p",
+      "trnm-data-availability",
+      "--test",
+      "route_hot",
+      "adopted::tcx1_route_fetches_one_changed_tensor_and_replays_rollback",
+      "--",
+      "--exact",
+      "--nocapture",
+      "--test-threads=1"
+    ],
+    "log": "only-first.log",
+    "size": 1464,
+    "sha256": "6e6f9e69885307d725b367f844db8ec246caf42723c3668faace7a0cd218c960",
+    "rc": 101,
+    "projection": "c830cf59d81c3acc6ec8803f9b79ce25c685ade41db2365b430f1c3f9097f257"
+  },
+  {
+    "cmd": [
+      "rustfmt",
+      "--edition",
+      "2021",
+      "--config",
+      "skip_children=true",
+      "trillionnium/crates/trnm-data-availability/tests/route_hot.rs",
+      "trillionnium/crates/trnm-data-availability/tests/adopted/route_delta.rs"
+    ],
+    "log": "fmt-second.log",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "rc": 0
+  },
+  {
+    "cmd": [
+      "bash",
+      "scripts/project-preflight.sh",
+      "--staged"
+    ],
+    "log": "staged-second.log",
+    "size": 186,
+    "sha256": "f3a2fd17c8632ed3aee1565d80de6fc4b6a9faf5d8dd76bd05d33e8fa4dada80",
+    "rc": 0,
+    "projection": "f3a2fd17c8632ed3aee1565d80de6fc4b6a9faf5d8dd76bd05d33e8fa4dada80"
+  },
+  {
+    "cmd": [
+      "cargo",
+      "fmt",
+      "--manifest-path",
+      "trillionnium/Cargo.toml",
+      "--all",
+      "--",
+      "--check"
+    ],
+    "log": "format-second.log",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "rc": 0
+  },
+  {
+    "cmd": [
+      "cargo",
+      "test",
+      "--locked",
+      "--offline",
+      "--manifest-path",
+      "trillionnium/Cargo.toml",
+      "-p",
+      "trnm-data-availability",
+      "--test",
+      "route_hot",
+      "adopted::tcx1_route_fetches_one_changed_tensor_and_replays_rollback",
+      "--",
+      "--exact",
+      "--nocapture",
+      "--test-threads=1"
+    ],
+    "log": "only-second.log",
+    "size": 3084,
+    "sha256": "2eab15800a69ccc2d3987624e9e4d7578b634ce0cad021cac0362f5bf0ef86e7",
+    "rc": 0,
+    "projection": "70eb4341a4220b234b7a41a991f54b37ea103b63a76688a6c9b745fbb4d9f50e"
+  },
+  {
+    "cmd": [
+      "cargo",
+      "test",
+      "--locked",
+      "--offline",
+      "--manifest-path",
+      "trillionnium/Cargo.toml",
+      "-p",
+      "trnm-data-availability",
+      "--test",
+      "route_hot",
+      "--",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "log": "suite-second.log",
+    "size": 11204,
+    "sha256": "c4474ffedd3f91b6981ac842deae3989979a21276f3e80a774b70b47c48feaec",
+    "rc": 0,
+    "projection": "cc75d8e35ffdb7eb1b1799587883bb24ed8947e724888cb77e5b5364f5982cc5"
+  },
+  {
+    "cmd": [
+      "cargo",
+      "clippy",
+      "--locked",
+      "--offline",
+      "--manifest-path",
+      "trillionnium/Cargo.toml",
+      "-p",
+      "trnm-data-availability",
+      "--lib",
+      "--tests",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    "log": "lint-second.log",
+    "size": 2253,
+    "sha256": "46894126b795d959e62de1069b676f45c606b758bc1757516c8a7554b4cf99ad",
+    "rc": 0,
+    "projection": "31aba882da9c1ec693fe7978eb3b1788e20fd3777b90e05fe8f5bf166aca86e3"
+  },
+  {
+    "cmd": [
+      "cargo",
+      "test",
+      "--locked",
+      "--offline",
+      "--manifest-path",
+      "trillionnium/Cargo.toml",
+      "-p",
+      "trnm-data-availability",
+      "--test",
+      "route_hot",
+      "--",
+      "--list",
+      "--format",
+      "terse"
+    ],
+    "log": "list.log",
+    "size": 818,
+    "sha256": "753c21639e69947977c65f9ffae4bbd4c3cd66881242a023403d9d6bd63b2d6d",
+    "rc": 0,
+    "projection": "63739b66dd8fa1ce58f057538bac884c60a3597547a036fbc910b13b80552459"
+  },
+  {
+    "cmd": [
+      "cargo",
+      "test",
+      "--locked",
+      "--offline",
+      "--manifest-path",
+      "trillionnium/Cargo.toml",
+      "-p",
+      "trnm-data-availability",
+      "--test",
+      "route_hot",
+      "--",
+      "--list",
+      "--format",
+      "terse",
+      "--ignored"
+    ],
+    "log": "ignored.log",
+    "size": 404,
+    "sha256": "651a1e154341dbcaddf81ad002bc92d11a0f8d1500d0c51c676f72016dc5d292",
+    "rc": 0,
+    "projection": "79412c768de39b0a3680e83572773d479c67e93782ca123f8dd79c5843e04a5b"
+  },
+  {
+    "cmd": [
+      "cargo",
+      "test",
+      "--locked",
+      "--offline",
+      "--manifest-path",
+      "trillionnium/Cargo.toml",
+      "-p",
+      "trnm-data-availability",
+      "--test",
+      "route_hot",
+      "--",
+      "--ignored",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "log": "explicit.log",
+    "size": 19758,
+    "sha256": "a1ce9fb8912c6d9eb756a1f2f84095ff1998f363d2208be6d9b2be982ab01126",
+    "rc": 0,
+    "projection": "3e3983cc631b1db5c7eed856f1f89d93259e85bad86b1e7d75e3ff205f8d246e"
+  },
+  {
+    "cmd": [
+      "cargo",
+      "metadata",
+      "--locked",
+      "--offline",
+      "--format-version",
+      "1",
+      "--manifest-path",
+      "trillionnium/Cargo.toml"
+    ],
+    "log": "manifest.log",
+    "size": 921320,
+    "sha256": "283f0031fab766eabaf339ca5aab2d8850e88fa04543d92075c2d6647c19fc84",
+    "rc": 0
+  }
+]

@@ -1,0 +1,22 @@
+   Compiling trnm-data-availability v0.1.0 (<RUN>/source/trillionnium/crates/trnm-data-availability)
+error[E0373]: closure may outlive the current function, but it borrows `cap`, which is owned by the current function
+   --> crates/trnm-data-availability/tests/adopted/route_delta.rs:111:34
+    |
+103 |     let (recipe, got) = thread::scope(|scope| {
+    |                                        ----- has type `&'1 Scope<'1, '_>`
+...
+111 |         let server = scope.spawn(|| serve_cells_bounded(&listener, &origin, &stop, cap));
+    |                                  ^^ may outlive borrowed value `cap`               --- `cap` is borrowed here
+    |
+note: function requires argument type to outlive `'1`
+   --> crates/trnm-data-availability/tests/adopted/route_delta.rs:111:22
+    |
+111 |         let server = scope.spawn(|| serve_cells_bounded(&listener, &origin, &stop, cap));
+    |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: to force the closure to take ownership of `cap` (and any other referenced variables), use the `move` keyword
+    |
+111 |         let server = scope.spawn(move || serve_cells_bounded(&listener, &origin, &stop, cap));
+    |                                  ++++
+
+For more information about this error, try `rustc --explain E0373`.
+error: could not compile `trnm-data-availability` (test "route_hot") due to 1 previous error
