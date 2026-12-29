@@ -4,7 +4,10 @@ No fitting, candidate search, SVD, automatic differentiation or gradient
 updates are used. This is not an unknown-knowledge extraction API.
 """
 from dataclasses import dataclass
+import hashlib
+import json
 import math
+from pathlib import Path
 import numpy as np
 
 TOLERANCE = 1e-6
@@ -12,13 +15,24 @@ ANCHOR_TIME = .2
 ANCHOR_ATOL = 1e-12
 TRANSFER_RATE_TARGETS = (.1, 10.)
 FACTOR_LOWER_BOUND = 1 - 61 * math.pi / (600 * math.e)
+FROZEN_BANK_SHA256 = "f8e90262a2460675dff4d9310c072baa9af0772aa1abfcd855082ca7ecc20d10"
 
 
 class CompilationRejected(ValueError):
     """The declared construction failed an actual floating-point gate."""
 
 
+def frozen_bank_from_bytes(content):
+    """Verify the declared byte identity before parsing its fixed F64 values."""
+    if hashlib.sha256(content).hexdigest() != FROZEN_BANK_SHA256:
+        raise ValueError("frozen bank SHA256 mismatch")
+    bank = json.loads(content)
+    return (np.asarray(bank["rates"], dtype=np.float64),
+            np.asarray(bank["baseline_weights"], dtype=np.float64), bank)
+
+
 def baseline_grid():
+    """Recompute the real-grid formula for a separate numerical comparison."""
     strip = math.pi / 6
     h = 2 * math.pi * strip / math.log1p(8 / (math.cos(strip) * TOLERANCE))
     cutoff = math.log(16 * h / (math.pi * TOLERANCE * -math.expm1(-h)))
@@ -94,10 +108,12 @@ class CompiledTarget:
 def compile_target(rates, baseline_weights):
     rates, baseline_weights = [np.array(v, dtype=np.float64, copy=True)
                                for v in (rates, baseline_weights)]
-    expected_rates, expected_weights, geometry = baseline_grid()
+    expected_rates, expected_weights, _ = frozen_bank_from_bytes(
+        Path(__file__).with_name("FROZEN_BANK.json").read_bytes())
     if not (np.array_equal(rates, expected_rates)
             and np.array_equal(baseline_weights, expected_weights)):
         raise ValueError("the declared frozen 151-rate baseline is required")
+    _, _, geometry = baseline_grid()
     ratio = density_ratio(rates)
     unnormalized = baseline_weights * ratio
     mass = float(unnormalized.sum())
@@ -118,6 +134,8 @@ def compile_target(rates, baseline_weights):
     constraints = admit_candidate(rates, baseline_weights, candidate)
     metadata = {
         "target": "erfcx(sqrt(t)) + .05*t*(t-.2)/(1+t)^3", "geometry": geometry,
+        "input_identity": {"frozen_bank_sha256": FROZEN_BANK_SHA256,
+                           "comparison": "exact array_equal against SHA256-bound JSON F64 values"},
         "normalization_mass_relative_to_old_baseline": mass,
         "factor_minimum_on_frozen_grid": float(ratio.min()),
         "real_arithmetic_factor_lower_bound": FACTOR_LOWER_BOUND,
