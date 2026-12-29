@@ -1,0 +1,200 @@
+{
+  "schema": "ndu.local-law-vjp.actual-summary.v1",
+  "status": "COMPLETED_128_CHECKS_V1_PRE_SCIENCE_FAILURE_RETAINED",
+  "v1": {
+    "host": "rog",
+    "job_id": "1a2c1cea686-49c7-15de4",
+    "exit_code": 1,
+    "scientific_entries": 0,
+    "failure": "AttributeError: built-in math module has no __file__",
+    "stdout_blob": "7e0be98be1203977043d817115aab52dffc93cab",
+    "bytes": 18891,
+    "sha256": "48f866e817b1b5f3eeb34e0050b2bd11e0b9d7e51850dd4e6969571251f2791b"
+  },
+  "v2": {
+    "host": "rog",
+    "job_id": "1a2c1d7b253-49c7-15fdf",
+    "request_digest": "e23c7959300962dccc4acd1e5deb8e90d96b8b87010101fd73cde522a045ffa1",
+    "request_fingerprint": "16302038175139324636",
+    "exit_code": 0,
+    "complete": true,
+    "all_passed": true,
+    "checks": 128,
+    "passed_checks": 128,
+    "first_error": null,
+    "cleanup_errors": [],
+    "science_seconds": 0.04113105699798325,
+    "counts": {
+      "brier_attempts": 10,
+      "brier_expected_rejections": 2,
+      "brier_returns": 8,
+      "counterexample_profiles": 4,
+      "fd_coordinates": 75,
+      "log_attempts": 10,
+      "log_expected_rejections": 2,
+      "log_returns": 8,
+      "reference_bisection_updates": 7614,
+      "reference_closed_roots": 6,
+      "reference_h_evaluations": 7902,
+      "reference_implicit_roots": 141,
+      "reference_nodes": 147,
+      "reference_score_calls": 48,
+      "shared_batch_forwards": 7,
+      "vjp_attempts": 26,
+      "vjp_expected_rejections": 8,
+      "vjp_returns": 18
+    },
+    "source_before_after_equal": true
+  },
+  "fd": {
+    "coordinate_checks": 75,
+    "max_absolute_error": {
+      "check": "fd:asymmetric8:direct:rho",
+      "coordinate": "",
+      "absolute_error": 4.132350017727049e-11
+    },
+    "tolerance": {
+      "absolute": 2e-7,
+      "relative": 0.000002
+    },
+    "shared_theta_checks": [
+      {
+        "name": "fd:shared_batch:theta:0",
+        "coordinates": [
+          {
+            "actual": -0.12844508468333515,
+            "coordinate": "",
+            "difference": -3.608502385787915e-12,
+            "expected": -0.12844508467972665,
+            "limit": 4.568901693594533e-7,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "name": "fd:shared_batch:theta:1",
+        "coordinates": [
+          {
+            "actual": 0.0358323947621102,
+            "coordinate": "",
+            "difference": -1.1531331445269188e-12,
+            "expected": 0.03583239476326333,
+            "limit": 2.7166478952652663e-7,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "name": "fd:shared_batch:theta:2",
+        "coordinates": [
+          {
+            "actual": -0.008105927401629742,
+            "coordinate": "",
+            "difference": -1.56979984566874e-12,
+            "expected": -0.008105927400059942,
+            "limit": 2.1621185480011987e-7,
+            "passed": true
+          }
+        ]
+      }
+    ]
+  },
+  "counterexample": {
+    "scope": "fixed synthetic true two-atom law; no external observational calibration claimed",
+    "predicted": {
+      "values": [
+        -0.2795084971874737,
+        -0.14743118397129212,
+        -0.07581718041176122,
+        -0.0384699630180364
+      ]
+    },
+    "true_value": {
+      "absolute": 2e-12,
+      "coordinates": [
+        {
+          "actual": -0.2795084971874737,
+          "coordinate": "",
+          "difference": 0,
+          "expected": -0.2795084971874737,
+          "limit": 7.590169943749474e-12,
+          "passed": true
+        }
+      ],
+      "relative": 2e-11
+    },
+    "log_losses": {
+      "losses": [
+        0.6931471805599453,
+        0.8369882167858358,
+        1.1064864671521792,
+        1.4185636216886761
+      ]
+    },
+    "brier_losses": {
+      "losses": [
+        0.5,
+        0.625,
+        0.78125,
+        0.8828125
+      ]
+    },
+    "opposed_updates": {
+      "directions": [
+        {
+          "forecast_value_ascent_bad_logit": -0.1045038625251826,
+          "proper_log_descent_bad_logit": 0.25,
+          "q": 0.25
+        },
+        {
+          "forecast_value_ascent_bad_logit": -0.06442281828987145,
+          "proper_log_descent_bad_logit": 0.375,
+          "q": 0.125
+        },
+        {
+          "forecast_value_ascent_bad_logit": -0.035525679455003185,
+          "proper_log_descent_bad_logit": 0.4375,
+          "q": 0.0625
+        }
+      ]
+    }
+  },
+  "originals": {
+    "result": {
+      "sha": "aea96d84e5efe53ac688c82b6f1205829d5258e5",
+      "bytes": 63156,
+      "sha256": "e7be6a9b0538c35e266a0ffd3d360db9495faa259a34914971ff014da2ab9d00"
+    },
+    "trace": {
+      "path": "/home/qian-qi/ndu-local-law-vjp-282018-v2/output/TRACE.jsonl",
+      "bytes": 836474,
+      "sha256": "1479cf4873bdfa0939d85a6508af7c92ef54cc067a9205a781a25f24e1d4e8a3",
+      "version": "66306:27803891:836474:1798548468735078890:1798548468735078890",
+      "pages": 13,
+      "final_identity_equal": true
+    },
+    "v2_source": {
+      "blob": "b3e966fb2d85fc27c99bd0981aa84184cee3d918",
+      "bytes": 582545,
+      "sha256": "6cc71369f193966328bdfc0a777194bb050eef6f171c4b0e7a95f2ff0fde284e"
+    },
+    "v2_owner": {
+      "blob": "f84c1186fb86a6cb0f4adfbe295c91fbff2655a0",
+      "bytes": 233223,
+      "sha256": "e83bab2c845d2d741caae0722163099a012e27ac164c8db469524d0010e9de52"
+    }
+  },
+  "library": {
+    "local_path": "/tmp/ndu_r342_recovery_282018/Hepta_NDU_Law_VJP_V1_Failure_V2_Evidence_R343.zip",
+    "purpose": "create_library_file",
+    "status": "succeeded",
+    "file_id": "file_00000000da489212bd8d31c34f84cbe8",
+    "library_file_id": "libfile_fde3_f-ae634ff9cc4081919c75110ed5a24433_8da960a3c0b48191a74898256d846263",
+    "file_name": "Hepta_NDU_Law_VJP_V1_Failure_V2_Evidence_R343.zip",
+    "local_metadata_applied": true,
+    "path": "/Hepta_NDU_Law_VJP_V1_Failure_V2_Evidence_R343.zip",
+    "current_version_number": 0
+  },
+  "scope": "Local recursive NDU VJP, law tangents, direct parameters, shared synthetic parameters, proper scores. Zero control solves, model training, or old qualification replay.",
+  "numerical_status": "Fixed finite-difference and residual diagnostics; no complete floating-point error enclosure."
+}
