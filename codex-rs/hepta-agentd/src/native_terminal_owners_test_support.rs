@@ -13,9 +13,9 @@ use codex_hepta_types::StableId;
 use ed25519_dalek::Signer;
 use ed25519_dalek::SigningKey;
 
-pub(crate) type TestResult<T> = Result<T, Box<dyn std::error::Error + Send + Sync>>;
+pub type TestResult<T> = Result<T, Box<dyn std::error::Error + Send + Sync>>;
 
-pub(crate) fn now_ms() -> TestResult<u64> {
+pub fn now_ms() -> TestResult<u64> {
     Ok(u64::try_from(
         std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH)?
@@ -23,20 +23,20 @@ pub(crate) fn now_ms() -> TestResult<u64> {
     )?)
 }
 
-pub(crate) fn id(value: &str) -> TestResult<StableId> {
+pub fn id(value: &str) -> TestResult<StableId> {
     Ok(StableId::new(value)?)
 }
 
-pub(crate) fn digest(value: &str) -> Digest32 {
+pub fn digest(value: &str) -> Digest32 {
     Digest32::of_bytes(value.as_bytes())
 }
 
-pub(crate) enum WitnessMode {
+pub enum WitnessMode {
     Writable,
     ReadOnly,
 }
 
-pub(crate) struct Signing {
+pub struct Signing {
     pub now: u64,
     pub verifier: Arc<LearningEvidenceVerifierV1>,
     pub principals: Vec<AuthenticatedPrincipalV1>,
@@ -83,7 +83,7 @@ impl Signing {
     }
 }
 
-pub(crate) fn open_directory(path: &Path) -> std::io::Result<File> {
+pub fn open_directory(path: &Path) -> std::io::Result<File> {
     #[cfg(windows)]
     {
         use std::os::windows::fs::OpenOptionsExt;
@@ -99,11 +99,7 @@ pub(crate) fn open_directory(path: &Path) -> std::io::Result<File> {
     }
 }
 
-pub(crate) fn learning(
-    path: &Path,
-    mode: WitnessMode,
-    now: u64,
-) -> TestResult<(LedgerWriter, Signing)> {
+pub fn learning(path: &Path, mode: WitnessMode, now: u64) -> TestResult<(LedgerWriter, Signing)> {
     std::fs::create_dir(path)?;
     let keys = [
         SigningKey::from_bytes(&[11; 32]),
@@ -204,7 +200,7 @@ pub(crate) fn learning(
     ))
 }
 
-pub(crate) fn artifact_owner(path: &Path, now: u64) -> TestResult<LearningArtifactOwnerService> {
+pub fn artifact_owner(path: &Path, now: u64) -> TestResult<LearningArtifactOwnerService> {
     std::fs::create_dir(path)?;
     let key = SigningKey::from_bytes(&[9; 32]);
     let withdrawals = DatasetWithdrawalRegistry::new_scoped(DatasetWithdrawalScopeV1 {
@@ -258,7 +254,7 @@ pub(crate) fn artifact_owner(path: &Path, now: u64) -> TestResult<LearningArtifa
     )?)
 }
 
-pub(crate) fn decision(name: &str) -> TestResult<ProductionDecisionV2> {
+pub fn decision(name: &str) -> TestResult<ProductionDecisionV2> {
     let candidates = vec![id("read")?, id("abstain")?];
     Ok(ProductionDecisionV2 {
         record_id: id(&format!("{name}.decision"))?,

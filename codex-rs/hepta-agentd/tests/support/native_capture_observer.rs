@@ -19,12 +19,12 @@ use crate::owners::digest;
 use crate::owners::id;
 use crate::owners::{self};
 
-pub(super) enum ObserverMode {
+pub enum ObserverMode {
     Censored,
     NeverReturns,
 }
 
-pub(super) struct Observer {
+pub struct Observer {
     signing: Arc<Signing>,
     mode: ObserverMode,
     pub entered: Notify,

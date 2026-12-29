@@ -23,11 +23,11 @@ mod effect;
 #[path = "support/native_capture_observer_endpoint.rs"]
 mod endpoint;
 #[path = "support/native_capture_driver_host.rs"]
-mod host;
+pub mod host;
 #[path = "support/native_capture_observer.rs"]
-mod observer;
+pub mod observer;
 #[path = "../src/native_terminal_owners_test_support.rs"]
-mod owners;
+pub mod owners;
 
 #[path = "support/native_capture_durable_response.rs"]
 mod response;

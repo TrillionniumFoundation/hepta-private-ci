@@ -30,7 +30,7 @@ use crate::owners::Signing;
 use crate::owners::digest;
 use crate::owners::{self};
 
-pub(super) struct DriverHost {
+pub struct DriverHost {
     pub root: tempfile::TempDir,
     pub identity: AgentdIdentity,
     pub handle: SharedTerminalRuntimeHandleV1,
