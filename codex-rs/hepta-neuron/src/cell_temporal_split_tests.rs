@@ -575,3 +575,6 @@ mod process_tests;
 
 #[path = "cell_parent_fence_tests.rs"]
 mod parent_fence;
+
+#[path = "cell_parent_fence_fault_tests.rs"]
+mod parent_fence_faults;
