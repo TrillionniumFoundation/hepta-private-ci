@@ -1,0 +1,128 @@
+{
+  "comparison": {
+    "baseline_q32": [
+      -570346605,
+      -570346604
+    ],
+    "candidate_q32": [
+      -570340925,
+      -570340923
+    ],
+    "row_count": 8,
+    "baseline_class_errors": 4,
+    "candidate_class_errors": 4,
+    "baseline_accepted": 8,
+    "candidate_accepted": 8
+  },
+  "decision": "EligibleShadowCandidate",
+  "changed_parameters": 4032,
+  "total_parameters": 10249,
+  "squared_l2_interval": [
+    1.4624503017289282e-7,
+    1.4624503017295386e-7
+  ],
+  "losses": [
+    {
+      "sample": "cifar10-b2-r00005-p0",
+      "group": "dc0e0145da71d7650bda8521c6362055ed107daa0d39eb2c67e735a5cc97b869",
+      "target": 1,
+      "prediction": 0,
+      "loss_interval": [
+        0.12500234579133607,
+        0.1250023457913363
+      ]
+    },
+    {
+      "sample": "cifar10-b2-r00005-p1",
+      "group": "dc0e0145da71d7650bda8521c6362055ed107daa0d39eb2c67e735a5cc97b869",
+      "target": 0,
+      "prediction": 0,
+      "loss_interval": [
+        0.12499285059121237,
+        0.12499285059121248
+      ]
+    },
+    {
+      "sample": "cifar10-b2-r00011-p0",
+      "group": "43fc62488d99f1edc0bbd7b6e2cce0d2d1b916a5f773e9ee45844588a5bda3d0",
+      "target": 1,
+      "prediction": 0,
+      "loss_interval": [
+        0.1250020850323469,
+        0.1250020850323471
+      ]
+    },
+    {
+      "sample": "cifar10-b2-r00011-p1",
+      "group": "43fc62488d99f1edc0bbd7b6e2cce0d2d1b916a5f773e9ee45844588a5bda3d0",
+      "target": 0,
+      "prediction": 0,
+      "loss_interval": [
+        0.1249948893491252,
+        0.12499488934912531
+      ]
+    },
+    {
+      "sample": "cifar10-b2-r00014-p0",
+      "group": "98c9eed57ac0b9c3de8bac940cd43433a2857cd8783b4a733c56c65b7dd5eea1",
+      "target": 0,
+      "prediction": 0,
+      "loss_interval": [
+        0.12499421862139905,
+        0.12499421862139916
+      ]
+    },
+    {
+      "sample": "cifar10-b2-r00014-p1",
+      "group": "98c9eed57ac0b9c3de8bac940cd43433a2857cd8783b4a733c56c65b7dd5eea1",
+      "target": 1,
+      "prediction": 0,
+      "loss_interval": [
+        0.12500517326984634,
+        0.12500517326984656
+      ]
+    },
+    {
+      "sample": "cifar10-b2-r00033-p0",
+      "group": "b509faf08686242ed4b671a2a3ab8495119244c36613af636ae308e6bda601d3",
+      "target": 0,
+      "prediction": 0,
+      "loss_interval": [
+        0.12499544044405232,
+        0.12499544044405243
+      ]
+    },
+    {
+      "sample": "cifar10-b2-r00033-p1",
+      "group": "b509faf08686242ed4b671a2a3ab8495119244c36613af636ae308e6bda601d3",
+      "target": 1,
+      "prediction": 0,
+      "loss_interval": [
+        0.12500301520093832,
+        0.12500301520093854
+      ]
+    }
+  ],
+  "baseline_value": [
+    -0.13279416714794934,
+    -0.1327941669151187
+  ],
+  "candidate_value": [
+    -0.13279284466989338,
+    -0.1327928442042321
+  ],
+  "conservative_gain": 0.0000013222452253103256,
+  "work": {
+    "spent_units": 174683467,
+    "preparation_counter_units": 36126273,
+    "issued_counters": 7,
+    "first_failure": null,
+    "first_rejected_units": null
+  },
+  "scope": [
+    "physical joint law",
+    "iid final test",
+    "encoder backward",
+    "deployment grant"
+  ]
+}
