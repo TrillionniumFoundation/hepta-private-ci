@@ -1,0 +1,120 @@
+hia-asm.v1 hepta.hia.program.v8 selfhost_elf
+fn f0(src:readbuf,dst:mutbuf,scratch:mutbuf) -> (u32) effects(read,write,trap) entry(start)
+block start(src:readbuf,dst:mutbuf,scratch:mutbuf)
+  nsrc:usize = buffer.len(src)
+  ndst:usize = buffer.len(dst)
+  need:usize = const() {"value":76296}
+  right_in:bool = compare.eq(nsrc,need)
+  right_out:bool = compare.eq(ndst,need)
+  exact:bool = bool.and(right_in,right_out)
+  zero:u64 = const() {"value":0}
+  branch exact copy(src,dst,zero) shape()
+block shape()
+  failshape:u32 = const() {"value":1}
+  ret(failshape)
+block badinput()
+  failinput:u32 = const() {"value":2}
+  ret(failinput)
+block singular()
+  failpivot:u32 = const() {"value":3}
+  ret(failpivot)
+block badoutput()
+  failoutput:u32 = const() {"value":4}
+  ret(failoutput)
+block passed()
+  success:u32 = const() {"value":0}
+  ret(success)
+block copy(ci:readbuf,co:mutbuf,cj:u64)
+  cx:usize = int.cast(cj) {"mode":"wrap"}
+  cw:u64 = buffer.load64(ci,cx)
+  cm:u64 = const() {"value":9223372036854775807}
+  high:u64 = const() {"value":9218868437227405312}
+  cmag:u64 = bit.and(cw,cm)
+  cf:bool = compare.lt(cmag,high)
+  branch cf place(ci,co,cj,cw) badinput()
+block place(pi:readbuf,po:mutbuf,pj:u64,pw:u64)
+  px:usize = int.cast(pj) {"mode":"wrap"}
+  _ = buffer.store64(po,px,pw)
+  pstep:u64 = const() {"value":8}
+  pn:u64 = int.add.wrap(pj,pstep)
+  pcap:u64 = const() {"value":76296}
+  more:bool = compare.lt(pn,pcap)
+  pz:u64 = const() {"value":0}
+  branch more copy(pi,po,pn) pivot(po,pz,pz)
+block pivot(a:mutbuf,r:u64,k:u64)
+  diag:u64 = int.add.wrap(r,k)
+  at:usize = int.cast(diag) {"mode":"wrap"}
+  v:u64 = buffer.load64(a,at)
+  lo:u64 = const() {"value":4575657221408423936}
+  hi:u64 = const() {"value":4679240012837945344}
+  above:bool = compare.ge(v,lo)
+  below:bool = compare.le(v,hi)
+  ok:bool = bool.and(above,below)
+  z:u64 = const() {"value":0}
+  branch ok normalize(a,r,k,v,z) singular()
+block normalize(na:mutbuf,nr:u64,nk:u64,nv:u64,nj:u64)
+  np:u64 = int.add.wrap(nr,nj)
+  nx:usize = int.cast(np) {"mode":"wrap"}
+  nw:u64 = buffer.load64(na,nx)
+  nn:u64 = fp64.div(nw,nv)
+  _ = buffer.store64(na,nx,nn)
+  nstep:u64 = const() {"value":8}
+  nnext:u64 = int.add.wrap(nj,nstep)
+  width:u64 = const() {"value":2312}
+  nmore:bool = compare.lt(nnext,width)
+  nz:u64 = const() {"value":0}
+  branch nmore normalize(na,nr,nk,nv,nnext) choose(na,nr,nk,nz)
+block choose(aa:mutbuf,ar:u64,ak:u64,ai:u64)
+  keep:bool = compare.eq(ar,ai)
+  branch keep advance(aa,ar,ak,ai) factor(aa,ar,ak,ai)
+block factor(fa:mutbuf,fr:u64,fk:u64,fi:u64)
+  fp:u64 = int.add.wrap(fi,fk)
+  fx:usize = int.cast(fp) {"mode":"wrap"}
+  fw:u64 = buffer.load64(fa,fx)
+  fz:u64 = const() {"value":0}
+  jump subtract(fa,fr,fk,fi,fw,fz)
+block subtract(sa:mutbuf,sr:u64,sk:u64,si:u64,sw:u64,sj:u64)
+  sp:u64 = int.add.wrap(sr,sj)
+  sq:u64 = int.add.wrap(si,sj)
+  sx:usize = int.cast(sp) {"mode":"wrap"}
+  sy:usize = int.cast(sq) {"mode":"wrap"}
+  sv:u64 = buffer.load64(sa,sx)
+  su:u64 = buffer.load64(sa,sy)
+  st:u64 = fp64.mul(sw,sv)
+  sd:u64 = fp64.sub(su,st)
+  _ = buffer.store64(sa,sy,sd)
+  step:u64 = const() {"value":8}
+  snext:u64 = int.add.wrap(sj,step)
+  slim:u64 = const() {"value":2312}
+  again:bool = compare.lt(snext,slim)
+  branch again subtract(sa,sr,sk,si,sw,snext) advance(sa,sr,sk,si)
+block advance(va:mutbuf,vr:u64,vk:u64,vi:u64)
+  stride:u64 = const() {"value":2312}
+  inc:u64 = int.add.wrap(vi,stride)
+  vlim:u64 = const() {"value":76296}
+  remain:bool = compare.lt(inc,vlim)
+  branch remain choose(va,vr,vk,inc) progress(va,vr,vk)
+block progress(ga:mutbuf,gr:u64,gk:u64)
+  gstride:u64 = const() {"value":2312}
+  gstep:u64 = const() {"value":8}
+  nextrow:u64 = int.add.wrap(gr,gstride)
+  nextcol:u64 = int.add.wrap(gk,gstep)
+  glim:u64 = const() {"value":76296}
+  gmore:bool = compare.lt(nextrow,glim)
+  gz:u64 = const() {"value":0}
+  branch gmore pivot(ga,nextrow,nextcol) validate(ga,gz)
+block validate(ta:mutbuf,tj:u64)
+  tx:usize = int.cast(tj) {"mode":"wrap"}
+  tw:u64 = buffer.load64(ta,tx)
+  tm:u64 = const() {"value":9223372036854775807}
+  tinf:u64 = const() {"value":9218868437227405312}
+  tabs:u64 = bit.and(tw,tm)
+  tf:bool = compare.lt(tabs,tinf)
+  branch tf checking(ta,tj) badoutput()
+block checking(ka:mutbuf,kj:u64)
+  stepk:u64 = const() {"value":8}
+  knext:u64 = int.add.wrap(kj,stepk)
+  klim:u64 = const() {"value":76296}
+  kmore:bool = compare.lt(knext,klim)
+  branch kmore validate(ka,knext) passed()
+end
