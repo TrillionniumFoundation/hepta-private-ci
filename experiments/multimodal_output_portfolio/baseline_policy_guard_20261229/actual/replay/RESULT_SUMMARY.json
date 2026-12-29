@@ -1,0 +1,309 @@
+{
+  "schema": "hepta.baseline-guard.independent-result-summary.v1",
+  "source_freeze_sha256": "5de2c0e70341f800aee563be61ee669b16e9f11c1efbc552bac03c04b4859760",
+  "exact_cases_passed": 160,
+  "exact_case_count": 160,
+  "exact_science_seconds": 0.04007784800342051,
+  "replay_cases_passed": 54,
+  "replay_case_count": 54,
+  "replay_science_seconds": 0.022473696997622028,
+  "replay_replaced_states": 0,
+  "replay_groups": [
+    {
+      "case": 0,
+      "label": "normal",
+      "cases": 18,
+      "replaced_states": 0,
+      "cases_evaluation_error_at_domain_cap": 0,
+      "candidate_lower_max_exact": "-3107089330348437699565566583/96665101089743982667607715086336",
+      "candidate_lower_max_display": -3.2142823990468005e-05
+    },
+    {
+      "case": 1,
+      "label": "reversed_policy",
+      "cases": 18,
+      "replaced_states": 0,
+      "cases_evaluation_error_at_domain_cap": 0,
+      "candidate_lower_max_exact": "-35596731065562285754696991976049/336537759349479189546296858902528",
+      "candidate_lower_max_display": -0.10577336443426158
+    },
+    {
+      "case": 2,
+      "label": "zero_anchor",
+      "cases": 18,
+      "replaced_states": 0,
+      "cases_evaluation_error_at_domain_cap": 0,
+      "candidate_lower_max_exact": "-70640292669861106749487074276437/773320808717951861340861720690688",
+      "candidate_lower_max_display": -0.09134668545512431
+    }
+  ],
+  "all_replay_policy_value_changes_exactly_zero": true,
+  "nontrivial_nonlinear_policy_improvement_observed": false,
+  "named_exact_cases": {
+    "positive_known_model": {
+      "decision": {
+        "baseline": [
+          0,
+          0
+        ],
+        "policy": [
+          1,
+          0
+        ],
+        "baseline_residual_upper": "0",
+        "baseline_value_error_upper": "0",
+        "lower_advantages": [
+          [
+            "0",
+            "17/100"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ],
+        "selected_gain_lowers": [
+          "17/100",
+          "0"
+        ],
+        "threshold": "0",
+        "replacements": 1,
+        "arithmetic": "exact rational on supplied encoded values",
+        "true_operator_assumptions_checked_by_this_function": false
+      },
+      "baseline_values": [
+        "-1/5",
+        "-1/25"
+      ],
+      "selected_values": [
+        "-3/100",
+        "-1/25"
+      ],
+      "anchor": [
+        "-1/5",
+        "-1/25"
+      ],
+      "interval_width": "0",
+      "true_evaluation_error": "0"
+    },
+    "unsafe_anchor_difference": {
+      "decision": {
+        "baseline": [
+          0,
+          0
+        ],
+        "policy": [
+          0,
+          0
+        ],
+        "baseline_residual_upper": "7/20",
+        "baseline_value_error_upper": "7/10",
+        "lower_advantages": [
+          [
+            "0",
+            "-7/20"
+          ],
+          [
+            "0",
+            "-7/10"
+          ]
+        ],
+        "selected_gain_lowers": [
+          "0",
+          "0"
+        ],
+        "threshold": "0",
+        "replacements": 0,
+        "arithmetic": "exact rational on supplied encoded values",
+        "true_operator_assumptions_checked_by_this_function": false
+      },
+      "baseline_values": [
+        "-1/5",
+        "-4/5"
+      ],
+      "selected_values": [
+        "-1/5",
+        "-4/5"
+      ],
+      "anchor": [
+        "-3/5",
+        "-1/10"
+      ],
+      "interval_width": "0",
+      "true_evaluation_error": "7/10",
+      "naive_anchor_gain": "7/20",
+      "naive_true_value_change": "-1/5"
+    },
+    "unsafe_omitted_model_error": {
+      "decision": {
+        "baseline": [
+          0
+        ],
+        "policy": [
+          0
+        ],
+        "baseline_residual_upper": "0",
+        "baseline_value_error_upper": "0",
+        "lower_advantages": [
+          [
+            "0",
+            "-1/4"
+          ]
+        ],
+        "selected_gain_lowers": [
+          "0"
+        ],
+        "threshold": "0",
+        "replacements": 0,
+        "arithmetic": "exact rational on supplied encoded values",
+        "true_operator_assumptions_checked_by_this_function": false
+      },
+      "true_gain": "0",
+      "naive_observed_gain": "1/4",
+      "naive_true_value_change": "-1/4",
+      "false_assumptions_decision": {
+        "baseline": [
+          0
+        ],
+        "policy": [
+          1
+        ],
+        "baseline_residual_upper": "0",
+        "baseline_value_error_upper": "0",
+        "lower_advantages": [
+          [
+            "0",
+            "1/4"
+          ]
+        ],
+        "selected_gain_lowers": [
+          "1/4"
+        ],
+        "threshold": "0",
+        "replacements": 1,
+        "arithmetic": "exact rational on supplied encoded values",
+        "true_operator_assumptions_checked_by_this_function": false
+      }
+    },
+    "smallest_positive_f64": {
+      "decision": {
+        "baseline": [
+          0
+        ],
+        "policy": [
+          1
+        ],
+        "baseline_residual_upper": "0",
+        "baseline_value_error_upper": "0",
+        "lower_advantages": [
+          [
+            "0",
+            "1/202402253307310618352495346718917307049556649764142118356901358027430339567995346891960383701437124495187077864316811911389808737385793476867013399940738509921517424276566361364466907742093216341239767678472745068562007483424692698618103355649159556340810056512358769552333414615230502532186327508646006263307707741093494784"
+          ]
+        ],
+        "selected_gain_lowers": [
+          "1/202402253307310618352495346718917307049556649764142118356901358027430339567995346891960383701437124495187077864316811911389808737385793476867013399940738509921517424276566361364466907742093216341239767678472745068562007483424692698618103355649159556340810056512358769552333414615230502532186327508646006263307707741093494784"
+        ],
+        "threshold": "0",
+        "replacements": 1,
+        "arithmetic": "exact rational on supplied encoded values",
+        "true_operator_assumptions_checked_by_this_function": false
+      },
+      "true_gain": "1/202402253307310618352495346718917307049556649764142118356901358027430339567995346891960383701437124495187077864316811911389808737385793476867013399940738509921517424276566361364466907742093216341239767678472745068562007483424692698618103355649159556340810056512358769552333414615230502532186327508646006263307707741093494784"
+    },
+    "conservative_contraction_rejection": {
+      "decision": {
+        "baseline": [
+          0
+        ],
+        "policy": [
+          0
+        ],
+        "baseline_residual_upper": "1/9007199254740992",
+        "baseline_value_error_upper": "1",
+        "lower_advantages": [
+          [
+            "0",
+            "-7/4"
+          ]
+        ],
+        "selected_gain_lowers": [
+          "0"
+        ],
+        "threshold": "0",
+        "replacements": 0,
+        "arithmetic": "exact rational on supplied encoded values",
+        "true_operator_assumptions_checked_by_this_function": false
+      },
+      "true_gain": "0",
+      "available_true_gain": "1/4"
+    },
+    "strict_threshold_equality": {
+      "decision": {
+        "baseline": [
+          0
+        ],
+        "policy": [
+          0
+        ],
+        "baseline_residual_upper": "0",
+        "baseline_value_error_upper": "0",
+        "lower_advantages": [
+          [
+            "0",
+            "1/4"
+          ]
+        ],
+        "selected_gain_lowers": [
+          "0"
+        ],
+        "threshold": "1/4",
+        "replacements": 0,
+        "arithmetic": "exact rational on supplied encoded values",
+        "true_operator_assumptions_checked_by_this_function": false
+      },
+      "true_gain": "0"
+    }
+  },
+  "interpretation": "Finite guard consistency and conditional nondecrease validated; all 54 nonlinear cases retained the baseline, so no nonlinear improvement or natural-quality benefit was observed.",
+  "training_steps": 0,
+  "natural_model_calls": 0,
+  "new_nonlinear_reference_root_solves": 0,
+  "raw_artifacts": [
+    {
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/baseline_policy_guard_exact_v1/results/QUALIFICATION.json",
+      "bytes": 168418,
+      "sha256": "65beb26574c8ad95fc6e3124c80933d6df126700e2d63aa4db70fcc03cde3ce3"
+    },
+    {
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/baseline_policy_guard_exact_v1/RUN_RECEIPT.json",
+      "bytes": 5083,
+      "sha256": "ab95242de057027a3c040f828297d590630dcbbed753f36e8aaa27f2fbb1ca09"
+    },
+    {
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/baseline_policy_guard_replay_v1/results/REPLAY_QUALIFICATION.json",
+      "bytes": 39891,
+      "sha256": "206d4d068eab3fa9c75f13b9f8514b22c86d0a3eb2afa70ef6c0538df274b694"
+    },
+    {
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/baseline_policy_guard_replay_v1/results/DECISIONS.json",
+      "bytes": 71890,
+      "sha256": "868e355ebc1d1b859d4eb9d289144ed98edb3b2080b71f01c62c0ee681e9f1bd"
+    },
+    {
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/baseline_policy_guard_replay_v1/results/SEAL.json",
+      "bytes": 1875,
+      "sha256": "6b1fd9ebcece8f43a47ae50754e432012e505506c28fbda89a8cfc3013718609"
+    },
+    {
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/baseline_policy_guard_replay_v1/RUN_RECEIPT.json",
+      "bytes": 8197,
+      "sha256": "87e522c1ad25c8b7b3798c08f05ee90f131c3e0b41655640db624910320d4da4"
+    },
+    {
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/baseline_policy_guard_replay_inputs_v1/INPUT_MANIFEST.json",
+      "bytes": 2196,
+      "sha256": "77c1748099ee36173942a672266b63e4d3cfb8deec00ef63ebf18446946cc91c"
+    }
+  ]
+}
