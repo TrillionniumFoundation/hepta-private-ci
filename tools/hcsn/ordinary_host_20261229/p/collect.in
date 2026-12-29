@@ -1,0 +1,24 @@
+def collect_credit(work,rc):
+    if rc:return None
+    p=work/'credit.json'
+    require(p.resolve()==p and p.is_file() and p.stat().st_size<4096,'credit file')
+    v=json.loads(p.read_bytes())
+    require(set(v)=={'rows','ledger','witness','frontier'} and len(v['rows'])==2,'credit rows')
+    def h(x):
+        require(re.fullmatch('[a-f0-9]{64}',x) and int(x,16)>0,'digest')
+        return bytes.fromhex(x)
+    for k in ('ledger','witness','frontier'):h(v[k])
+    for i,row in enumerate(v['rows']):
+        keys=['decision','outcome','support','response','weights']
+        digests=keys+['credit_support','credit','parent','head']
+        require(set(row)==set(digests+['value_q32','allocated_q32','residual_q32']),'fields')
+        for k in digests:h(row[k])
+        bound=b'fixture.numeric-match-only.v1\0'+b''.join(h(row[k]) for k in keys)
+        require(row['credit_support']==hashlib.sha256(bound).hexdigest(),'support digest')
+        ref=json.loads(REFERENCE)['rows'][i]['record']
+        require(row['response']==hashlib.sha256(ref.encode()).hexdigest(),'response')
+        require(row['weights']==json.loads(ref)['weights'],'target')
+        require(row['allocated_q32']==row['value_q32']==1<<32 and row['residual_q32']==0,'conservation')
+    a,b=v['rows']
+    require(a['head']==b['parent'] and b['head']==v['frontier'],'chain')
+    return v
