@@ -1,0 +1,26 @@
+101 
+running 5 tests
+test all_input_failures_leave_state_unchanged ... ok
+test one_unit_fixed_points_remain_distinct ... ok
+test opposite_sign_extremes_saturate_without_overflow ... FAILED
+test restart_preserves_all_fractional_state ... ok
+test truncation_across_zero_uses_remainder ... ok
+
+failures:
+
+---- opposite_sign_extremes_saturate_without_overflow stdout ----
+
+thread 'opposite_sign_extremes_saturate_without_overflow' (2937202) panicked at tests.rs:56:5:
+assertion `left == right` failed
+  left: [134217726, -134217726]
+ right: [134217727, -134217727]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    opposite_sign_extremes_saturate_without_overflow
+
+test result: FAILED. 4 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+ 
+
