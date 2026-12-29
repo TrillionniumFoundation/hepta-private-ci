@@ -1,0 +1,142 @@
+{
+  "original_tree": "b83ec8ca57a014eaebce216e3daa77e5127c1b09",
+  "original_sequence": {
+    "argv": [
+      "cell::discovery::sequence_tests::tcp_two_bootstraps_newer_owner_sequence_never_dials_superseded_endpoint",
+      "--exact",
+      "--nocapture",
+      "--test-threads=1"
+    ],
+    "exit": 101,
+    "binary": "11c6135a0d722136cf5518ed7894f3f5eb54174d952703f16960bc531c6a96aa",
+    "duration_ns": 15440982401,
+    "startup_elapsed_ns": 12325531081,
+    "setup_failed_ns": 15406397323,
+    "sha256": "979288db83e3d95033d99b46a7aedfa78accdd66fa66c10d006a31a2dc136e09"
+  },
+  "supplement_tree": "ffe95bf4e508198cd291f5899e2253c095aed3b2",
+  "supplement_binary": "055c513f07d570796f7538a5d7434148e56f8652f8562360d602da68b27ed07c",
+  "supplement_roster": "149cfcf7a723475f7d42233c8dde0b29265964333856ba4bf3465a801ad0d17c",
+  "supplement_attempts": [
+    {
+      "label": "supplement-0",
+      "binary": "trnm_data_availability-977febcec44511c8",
+      "sha256": "055c513f07d570796f7538a5d7434148e56f8652f8562360d602da68b27ed07c",
+      "argv": [
+        "cell::discovery::tests::reopened_rendezvous_serves_a_durable_record_to_a_fresh_tcp_client",
+        "--exact",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "file": "supplement-0.log",
+      "bytes": 7043,
+      "output_sha256": "e414aaecd0774281d34f716667d93e8444faacd73a7831c793c19f57ee2acb5f",
+      "rc": 101,
+      "elapsed_ns": 27510130192
+    },
+    {
+      "label": "supplement-1",
+      "binary": "trnm_data_availability-977febcec44511c8",
+      "sha256": "055c513f07d570796f7538a5d7434148e56f8652f8562360d602da68b27ed07c",
+      "argv": [
+        "cell::discovery::directory::deadline_tests::publish_commit_contention_keeps_original_deadline",
+        "--exact",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "file": "supplement-1.log",
+      "bytes": 690,
+      "output_sha256": "7836061a3207e5cd1b7be25623e22526aaa0920cd409a4d98bf8b658a44ab1e6",
+      "rc": 101,
+      "elapsed_ns": 20549817620
+    }
+  ],
+  "probe": {
+    "roles": {
+      "server": {
+        "events": 2,
+        "clock_cas": 0,
+        "reuse": 0,
+        "completed_readbacks": 0
+      },
+      "caller": {
+        "events": 22,
+        "clock_cas": 2,
+        "reuse": 0,
+        "completed_readbacks": 1
+      }
+    },
+    "commits": [
+      {
+        "role": "caller",
+        "sequence": 6,
+        "ordinal": 0,
+        "kind": "None",
+        "outcome": "ok",
+        "begin_ns": 11094510582,
+        "elapsed_ns": 6127494593,
+        "expired": "false"
+      },
+      {
+        "role": "caller",
+        "sequence": 20,
+        "ordinal": 0,
+        "kind": "None",
+        "outcome": "ok",
+        "begin_ns": 17223543090,
+        "elapsed_ns": 10278203360,
+        "expired": "true"
+      }
+    ]
+  },
+  "first_overrun_ns": 278404583,
+  "reverse": {
+    "attempts": [
+      {
+        "argv": [
+          "cell::discovery::directory::deadline_tests::publish_commit_contention_keeps_original_deadline",
+          "--exact",
+          "--nocapture",
+          "--test-threads=1"
+        ],
+        "exit": 0,
+        "log_sha256": "a5aded2ea6250198dcb43e828d7f7dc56d098b8b0d872231fc901a502b68381c",
+        "elapsed_ns": 33038868671
+      },
+      {
+        "argv": [
+          "cell::discovery::tests::reopened_rendezvous_serves_a_durable_record_to_a_fresh_tcp_client",
+          "--exact",
+          "--nocapture",
+          "--test-threads=1"
+        ],
+        "exit": 101,
+        "log_sha256": "7175003d5612036787eabda35fc0f05255542a0a9b9ca5d655137b1feb5116c5",
+        "elapsed_ns": 37908869715
+      }
+    ],
+    "probe": {
+      "roles": {
+        "caller": {
+          "events": 8,
+          "clock_cas": 1,
+          "reuse": 0,
+          "completed_readbacks": 0
+        }
+      },
+      "commits": [
+        {
+          "role": "caller",
+          "sequence": 6,
+          "ordinal": 0,
+          "kind": "None",
+          "outcome": "ok",
+          "begin_ns": 26790660072,
+          "elapsed_ns": 11042987080,
+          "expired": "true"
+        }
+      ]
+    }
+  },
+  "second_overrun_ns": 1266460219
+}

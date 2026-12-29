@@ -1,0 +1,278 @@
+{
+  "trees": [
+    "b83ec8ca57a014eaebce216e3daa77e5127c1b09",
+    "ffe95bf4e508198cd291f5899e2253c095aed3b2"
+  ],
+  "patches": {
+    "181": "d0b5b855fa4e1b4150801241479d4a694e38cc9095003c16120f6baf66a7fa0f",
+    "202": "7055ae6dd5b8c38aa946deb6d6a20aeb1ab0febd8604008233dc492c77be8de5",
+    "supplement": "f6622e2ec839b444a0ef37e20f7533f2e76922ea80ed8d842fe3af3ca8556bb5"
+  },
+  "disk": {
+    "minimum_preflight_bytes": 92018307072,
+    "first_volume": "a85d9c357e4881315c4a7b6d99610014452681efdc93c78b17adff8e808a2f1f",
+    "rog_volume": "91427ea679a02be7fe276eccbc51d59662cdbaa15f7cae252b96b9dafdacbefe",
+    "filesystem": "ext4",
+    "minimum_sampled_free_bytes": 96864948224,
+    "placements": 51
+  },
+  "images": {
+    "first": {
+      "exe": "c0e04a1a4473fab953c3d62ed1bd1c7466cb52e59753d1d6b3cd7d2c53d97bec",
+      "roster": "389d013247e381726a9491bbb35ea7b4edb36fac5166867a6d4c69645527f85d",
+      "size": 1003
+    },
+    "second": {
+      "exe": "cf3bdbcb552f8404d7d19e006495c517079b7dab3d4f049ed29f2bd394f50bba",
+      "roster": "149cfcf7a723475f7d42233c8dde0b29265964333856ba4bf3465a801ad0d17c",
+      "size": 1004
+    }
+  },
+  "trials": [
+    {
+      "label": "first-0",
+      "selector": "cell::discovery::directory::client_read_tests::same_request_reads_respect_readers_and_the_original_absolute_deadline",
+      "profile": "first",
+      "backtrace": false,
+      "ai_exit": 0,
+      "ai_ns": 3519903366,
+      "rog_exit": 0,
+      "rog_ns": 163917337,
+      "sha256": "dd1c412588dcfc256ff6eb65388f415c9776dba5f96cb6daeb13c2128a4ef927"
+    },
+    {
+      "label": "first-1",
+      "selector": "cell::discovery::directory::client_read_tests::same_request_reads_reuse_only_the_confirmed_second_and_revision",
+      "profile": "first",
+      "backtrace": false,
+      "ai_exit": 0,
+      "ai_ns": 10236864142,
+      "rog_exit": 0,
+      "rog_ns": 113727401,
+      "sha256": "e968fdfce2eba430e298d4f1ccec204e04f16b824d4285e755fd7223c125f335"
+    },
+    {
+      "label": "first-2",
+      "selector": "cell::discovery::directory::deadline_tests::lookup_commit_contention_keeps_original_deadline",
+      "profile": "first",
+      "backtrace": false,
+      "ai_exit": 0,
+      "ai_ns": 4070265927,
+      "rog_exit": 0,
+      "rog_ns": 163689761,
+      "sha256": "f558c1301ad78c1d9354b9e7888c2f9d98ad6f83ca7fa7560324020b7e4dcb4f"
+    },
+    {
+      "label": "first-3",
+      "selector": "cell::discovery::directory::deadline_tests::lookup_owner_contention_keeps_original_deadline",
+      "profile": "first",
+      "backtrace": false,
+      "ai_exit": 0,
+      "ai_ns": 14440361968,
+      "rog_exit": 0,
+      "rog_ns": 164672331,
+      "sha256": "0600e5d54e10e4f920cc013f553005fdb373c5f6d173798a999cbc495127694c"
+    },
+    {
+      "label": "first-4",
+      "selector": "cell::discovery::directory::deadline_tests::lookup_writer_contention_keeps_original_deadline",
+      "profile": "first",
+      "backtrace": false,
+      "ai_exit": 0,
+      "ai_ns": 18447219810,
+      "rog_exit": 0,
+      "rog_ns": 314074724,
+      "sha256": "27d8c5341c65cdaf3ebbd0709572366f3433cd79006561497aff18093bfdaa13"
+    },
+    {
+      "label": "first-5",
+      "selector": "cell::discovery::directory::deadline_tests::publish_commit_contention_keeps_original_deadline",
+      "profile": "first",
+      "backtrace": false,
+      "ai_exit": 101,
+      "ai_ns": 28327439339,
+      "rog_exit": 0,
+      "rog_ns": 163940812,
+      "sha256": "7388739ea32ca4c7b95f8e7b62863da33cd1aa2bf27d97760efb770ad8d0f47d"
+    },
+    {
+      "label": "first-6",
+      "selector": "cell::discovery::directory::deadline_tests::publish_owner_contention_keeps_original_deadline",
+      "profile": "first",
+      "backtrace": false,
+      "ai_exit": 0,
+      "ai_ns": 24209358047,
+      "rog_exit": 0,
+      "rog_ns": 163888323,
+      "sha256": "dbd2dff6c18829629cd40ff9ae66200f06fde674fd38a65fbc9a8e49472631ff"
+    },
+    {
+      "label": "first-7",
+      "selector": "cell::discovery::directory::deadline_tests::publish_writer_contention_keeps_original_deadline",
+      "profile": "first",
+      "backtrace": false,
+      "ai_exit": 0,
+      "ai_ns": 22216887755,
+      "rog_exit": 0,
+      "rog_ns": 164015000,
+      "sha256": "cee648bd863a4b0e1a6c48984a8b43e0ae3877f0ad10d8374484a9f902e104b4"
+    },
+    {
+      "label": "first-8",
+      "selector": "cell::discovery::directory::first_publication_rebinds_reads_and_reopens_without_metadata_writes",
+      "profile": "first",
+      "backtrace": false,
+      "ai_exit": 101,
+      "ai_ns": 21954015067,
+      "rog_exit": 0,
+      "rog_ns": 63769369,
+      "sha256": "caf494e1b7f9be19673420128be0cc63048f5b506db3fb1ed12d20dbcbdf61f3"
+    },
+    {
+      "label": "first-9",
+      "selector": "cell::discovery::directory::same_clock_tests::server_lookup_reuses_only_a_confirmed_clock_and_rechecks_after_reopen",
+      "profile": "first",
+      "backtrace": false,
+      "ai_exit": 0,
+      "ai_ns": 29911669087,
+      "rog_exit": 0,
+      "rog_ns": 63703786,
+      "sha256": "75fa6d92496ecd9c3a91e05bd2c4f855d3c9933a53bd921a02e8a204314f333a"
+    },
+    {
+      "label": "first-10",
+      "selector": "cell::discovery::directory::same_clock_tests::server_lookup_still_waits_for_commit_and_preserves_the_original_deadline",
+      "profile": "first",
+      "backtrace": false,
+      "ai_exit": 101,
+      "ai_ns": 35468979466,
+      "rog_exit": 0,
+      "rog_ns": 114192772,
+      "sha256": "5d607c86169eae907bdbe3d2964e4992c1f57c0fee0e30ec098f60a1f0c7b279"
+    },
+    {
+      "label": "first-11",
+      "selector": "cell::discovery::tests::discovery_and_cell_requests_share_original_connection_and_actual_byte_budgets",
+      "profile": "first",
+      "backtrace": false,
+      "ai_exit": 101,
+      "ai_ns": 83507828475,
+      "rog_exit": 0,
+      "rog_ns": 214038295,
+      "sha256": "42df6cfc896ceab81f5526f05e12447b66e7ba5fdde3d1dd97005ffe9d9b4217"
+    },
+    {
+      "label": "first-12",
+      "selector": "cell::discovery::tests::provider_identity_survives_budget_refusal_and_consumer_process_restart",
+      "profile": "first",
+      "backtrace": false,
+      "ai_exit": 101,
+      "ai_ns": 32921404770,
+      "rog_exit": 0,
+      "rog_ns": 514483434,
+      "sha256": "baa1f1eeea9b6fd33f0ca0b304a7fd017f80a566df9e1e4341ea195a6ab643a9"
+    },
+    {
+      "label": "first-13",
+      "selector": "cell::discovery::tests::first_manifest_read_preserves_cold_warm_status_and_exact_rejection_counts",
+      "profile": "first",
+      "backtrace": false,
+      "ai_exit": 101,
+      "ai_ns": 40031814527,
+      "rog_exit": 0,
+      "rog_ns": 264309513,
+      "sha256": "fa1aa5c2881bb68686816ea1053b3f1bced677f73e52ad31a37a5d6e9692e079"
+    },
+    {
+      "label": "review-5",
+      "selector": "cell::discovery::directory::deadline_tests::publish_commit_contention_keeps_original_deadline",
+      "profile": "first",
+      "backtrace": true,
+      "ai_exit": 101,
+      "ai_ns": 20878040197,
+      "rog_exit": 0,
+      "rog_ns": 264145548,
+      "sha256": "6d6fea7997d6cc009b246ba79493ca24ab4734a105f4b0fe46571eda6204d2ff"
+    },
+    {
+      "label": "review-8",
+      "selector": "cell::discovery::directory::first_publication_rebinds_reads_and_reopens_without_metadata_writes",
+      "profile": "first",
+      "backtrace": true,
+      "ai_exit": 0,
+      "ai_ns": 13206308324,
+      "rog_exit": 0,
+      "rog_ns": 63875708,
+      "sha256": "caf494e1b7f9be19673420128be0cc63048f5b506db3fb1ed12d20dbcbdf61f3"
+    },
+    {
+      "label": "review-10",
+      "selector": "cell::discovery::directory::same_clock_tests::server_lookup_still_waits_for_commit_and_preserves_the_original_deadline",
+      "profile": "first",
+      "backtrace": true,
+      "ai_exit": 0,
+      "ai_ns": 8500672623,
+      "rog_exit": 0,
+      "rog_ns": 114009830,
+      "sha256": "8ff515856269df5623ce9993d9e83ab23d3c9a6264c3db48071dae8b313a6bd8"
+    },
+    {
+      "label": "sequence",
+      "selector": "cell::discovery::sequence_tests::tcp_two_bootstraps_newer_owner_sequence_never_dials_superseded_endpoint",
+      "profile": "first",
+      "backtrace": false,
+      "ai_exit": 101,
+      "ai_ns": 15440982401,
+      "rog_exit": 0,
+      "rog_ns": 163890187,
+      "sha256": "e1ea904530d69faed2a684e9b5af3cad602007694a3774467ba61f89c844593d",
+      "setup_ns": 68649739
+    },
+    {
+      "label": "second-0",
+      "selector": "cell::discovery::tests::reopened_rendezvous_serves_a_durable_record_to_a_fresh_tcp_client",
+      "profile": "second",
+      "backtrace": false,
+      "ai_exit": 101,
+      "ai_ns": 27510130192,
+      "rog_exit": 0,
+      "rog_ns": 63667178,
+      "sha256": "695fc3001099aa308af6d91195dc4809be3ffd00cddb002b4b6a39a694562476",
+      "confirmed_revision": 2
+    },
+    {
+      "label": "second-1",
+      "selector": "cell::discovery::directory::deadline_tests::publish_commit_contention_keeps_original_deadline",
+      "profile": "second",
+      "backtrace": false,
+      "ai_exit": 101,
+      "ai_ns": 20549817620,
+      "rog_exit": 0,
+      "rog_ns": 214035912,
+      "sha256": "be9c68eb7cc71fdcefb6a68ae8d83335abc09d992e0331bf402e88fa6781003f"
+    },
+    {
+      "label": "reverse-1",
+      "selector": "cell::discovery::directory::deadline_tests::publish_commit_contention_keeps_original_deadline",
+      "profile": "second",
+      "backtrace": false,
+      "ai_exit": 0,
+      "ai_ns": 33038868671,
+      "rog_exit": 0,
+      "rog_ns": 163883746,
+      "sha256": "be9c68eb7cc71fdcefb6a68ae8d83335abc09d992e0331bf402e88fa6781003f"
+    },
+    {
+      "label": "reverse-0",
+      "selector": "cell::discovery::tests::reopened_rendezvous_serves_a_durable_record_to_a_fresh_tcp_client",
+      "profile": "second",
+      "backtrace": false,
+      "ai_exit": 101,
+      "ai_ns": 37908869715,
+      "rog_exit": 0,
+      "rog_ns": 63607957,
+      "sha256": "7eed3d228c52b841323f54fa48c0368d62efe8e1d3c8947ae6ad2a64179967c5",
+      "confirmed_revision": 2
+    }
+  ]
+}

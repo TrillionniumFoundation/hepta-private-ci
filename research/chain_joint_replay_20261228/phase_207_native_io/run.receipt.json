@@ -1,0 +1,7 @@
+{
+  "host": "rog",
+  "job_id": "1a2c09e3d49-49c7-12eb3",
+  "state": "failed",
+  "exit": 1,
+  "output": "priority 18 idle 1\nplacement start 91427ea679a02be7fe276eccbc51d59662cdbaa15f7cae252b96b9dafdacbefe ext4 259:2 103317700608 103317700608\ntree 1ce7a71f52cb8c0de194a5fa8e92a5875d2df254 5694 36222\ntool rustc rustc 1.95.0 (59807616e 2026-04-14)\ntool cargo cargo 1.95.0 (f2d3ce0bd 2026-03-21)\ntool rustfmt rustfmt 1.9.0-stable (59807616e1 2026-04-14)\ntool cargo-clippy clippy 0.1.95 (59807616e1 2026-04-14)\ncache 162 86aa87b12d7299990b368a0c07b1236bce99b1f43c5f58482c2adf0266f9a25e\nbegin restore-dev 2026-12-29T07:05:27Z\ncommand restore-dev 0 183 f51ceac1fc2202accfb96597ce1ecf1f1760dabd384bb89da4fbcdb4d41ae750 [\"bash\", \"scripts/project-preflight.sh\", \"--dev\"]\napplied 181 d0b5b855fa4e1b4150801241479d4a694e38cc9095003c16120f6baf66a7fa0f\ntree bfe65a15dbffd956c818c689b3d6ba99cdd0276f 5694 36222\nbegin first-dev 2026-12-29T07:05:28Z\ncommand first-dev 0 183 f51ceac1fc2202accfb96597ce1ecf1f1760dabd384bb89da4fbcdb4d41ae750 [\"bash\", \"scripts/project-preflight.sh\", \"--dev\"]\napplied 202 7055ae6dd5b8c38aa946deb6d6a20aeb1ab0febd8604008233dc492c77be8de5\nfailure 128 fatal: unable to read aa06359f95f52b568af7014fdbbcfda2ab273302\n\n\nTraceback (most recent call last):\n  File \"<stdin>\", line 188, in <module>\n  File \"<stdin>\", line 48, in run\nRuntimeError: ('git', 'diff')\n"
+}

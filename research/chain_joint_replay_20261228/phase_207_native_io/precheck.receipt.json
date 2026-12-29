@@ -1,0 +1,7 @@
+{
+  "host": "rog",
+  "job_id": "1a2c09b8290-49c7-12e61",
+  "state": "failed",
+  "exit": 1,
+  "output": "disk ('ext4 259:2', (259, 2), '91427ea679a02be7fe276eccbc51d59662cdbaa15f7cae252b96b9dafdacbefe', 93182488576)\nexists False\nsource True 241078272\ndeps True 297766912\nregistry True 380944384\ncatalog True 12120064\narchives True 38944768\nsrc True 329871360\nlocal True 353644544\n\nfatal: ambiguous argument 'HEAD': unknown revision or path not in the working tree.\nUse '--' to separate paths from revisions, like this:\n'git <command> [<revision>...] -- [<file>...]'\nTraceback (most recent call last):\n  File \"<stdin>\", line 21, in <module>\n  File \"<stdin>\", line 10, in run\n  File \"/usr/lib/python3.14/subprocess.py\", line 473, in check_output\n    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,\n           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n               **kwargs).stdout\n               ^^^^^^^^^\n  File \"/usr/lib/python3.14/subprocess.py\", line 578, in run\n    raise CalledProcessError(retcode, process.args,\n                             output=stdout, stderr=stderr)\nsubprocess.CalledProcessError: Command '('git', 'rev-parse', 'HEAD')' returned non-zero exit status 128.\n"
+}
