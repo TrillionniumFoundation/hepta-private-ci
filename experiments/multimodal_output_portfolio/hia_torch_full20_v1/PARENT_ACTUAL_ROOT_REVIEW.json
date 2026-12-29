@@ -1,0 +1,37 @@
+{
+  "schema": "ndu.hia.torch-parent.root-actual-review.v1",
+  "reviewer": "/root",
+  "result_bytes": 1747610,
+  "result_sha256": "29580f92ee44d734f79e9bc9781a2a5f09c4fb01532af8e91716aceb9ef34fab",
+  "job": "rog/1a2c24de4f0-49c7-1735d",
+  "root_complete_original_recovered": true,
+  "counts_selected_leaf_comparisons": 55,
+  "actual_integration_checks": 76,
+  "complete": true,
+  "native_calls": 60,
+  "forward": 9,
+  "backward": 4,
+  "newton_updates": 3,
+  "standard_named_files": 101,
+  "standard_comparison_fields": [
+    "path",
+    "bytes",
+    "sha256",
+    "metadata_decimal"
+  ],
+  "whole_dynamic_runtime_object_equal_claim": false,
+  "library_file_id": "libfile_fde3_f-edeff3d7bbac819199b13fbcaa4b0da6_8da960a3c0b48191a74898256d846263",
+  "actual_case_checks": 60,
+  "all_136_integration_and_case_checks_passed": true,
+  "checks_scope": "76 integration checks and 60 case checks counted separately; no new science.",
+  "local_review_issues": [
+    {
+      "kind": "review_schema_assumption",
+      "detail": "The expectation is a selected field extract; whole-object equality was overbroad. All 55 selected leaves match, and extra original fields remain in the complete result."
+    },
+    {
+      "kind": "review_schema_assumption",
+      "detail": "Case checks and integration checks are different arrays; reported 76 refers to original integration checks only, not their sum."
+    }
+  ]
+}
