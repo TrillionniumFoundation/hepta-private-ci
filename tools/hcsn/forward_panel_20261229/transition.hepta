@@ -1,0 +1,52 @@
+hia-asm.v1 hepta.hia.program.v9 hcsn_transition_readout
+fn transition_child(parent:readbuf,child:mutbuf,top:u64,den:u64) -> (u32) effects(read,write,trap) entry(entry)
+block entry(parent:readbuf,child:mutbuf,top:u64,den:u64)
+  zero:usize = const() {"value":0}
+  two:u64 = const() {"value":2}
+  four:u64 = const() {"value":4}
+  six:u64 = const() {"value":6}
+  eight:u64 = const() {"value":8}
+  a:u64 = int.mul.checked(top,six)
+  val:u64 = int.add.checked(a,den)
+  m:u64 = int.mul.checked(den,eight)
+  low_lim:u64 = int.mul.checked(den,two)
+  mid_lim:u64 = int.mul.checked(den,four)
+  small:bool = compare.lt(val,low_lim)
+  middle:bool = compare.lt(val,mid_lim)
+  scale0:u64 = const() {"value":67108864}
+  scale1:u64 = const() {"value":33554432}
+  scale2:u64 = const() {"value":16777216}
+  base0:u64 = const() {"value":1031798784}
+  base1:u64 = const() {"value":1040187392}
+  base2:u64 = const() {"value":1048576000}
+  rem_s:u64 = select(middle,scale1,scale2)
+  rem_b:u64 = select(middle,base1,base2)
+  scale:u64 = select(small,scale0,rem_s)
+  base:u64 = select(small,base0,rem_b)
+  times:u64 = int.mul.checked(val,scale)
+  rounded:u64 = int.add.checked(times,mid_lim)
+  fraction:u64 = int.div.checked(rounded,m)
+  bias:u64 = int.add.checked(fraction,base)
+  jump word(parent,child,zero,bias)
+block word(src:readbuf,dst:mutbuf,at:usize,intercept:u64)
+  stride:usize = const() {"value":8}
+  exponent:u64 = const() {"value":16777216}
+  sign:u64 = const() {"value":2147483648}
+  nil:u64 = const() {"value":0}
+  bits:u64 = buffer.load.u64.le(src,at)
+  negative:bool = compare.ge(bits,sign)
+  mask:u64 = select(negative,sign,nil)
+  magnitude:u64 = int.sub.checked(bits,mask)
+  empty:bool = compare.eq(magnitude,nil)
+  shift:u64 = select(empty,nil,exponent)
+  out:u64 = int.sub.checked(bits,shift)
+  _ = buffer.store.u64.le(dst,at,out)
+  length:usize = buffer.len(src)
+  next:usize = int.add.checked(at,stride)
+  done:bool = compare.eq(length,next)
+  branch done finish(dst,next,intercept) word(src,dst,next,intercept)
+block finish(result:mutbuf,pos:usize,b:u64)
+  ok:u32 = const() {"value":0}
+  _ = buffer.store.u64.le(result,pos,b)
+  ret(ok)
+end
