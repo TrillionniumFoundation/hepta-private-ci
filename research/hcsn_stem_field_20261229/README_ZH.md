@@ -54,6 +54,7 @@ CPU求解器只接收角色、坐标基与指定算子，不接收行为验收�
 | AMD890M、float64、前后两模型 | 108/108事件动作一致；最大头误差2.220446049250313e−16 |
 | AMD890M、float32、前后两模型 | 108/108事件动作一致；最大头误差1.0721450571793412e−7，最大时钟误差1.5258789076710855e−6秒 |
 | 现有Rust Population消费者 | 108真实特征行×6输出=648项Q24整数精确一致；2版head digest一致；旧请求保持父头 |
+| Pocket4 隔离 X11 表单 | HCSN/HIA 输出 OBSERVE→ACT；3 个真实键鼠命令完成输入和提交；独立界面收到 24 个按键事件与准确文本 |
 
 GPU执行环境为AMD Radeon 890M、PyTorch 2.13.0+ROCm7.14.0。四组执行均在
 inference_mode下进行，requires_grad和grad_fn检查为空，optimizer/backward为0，
@@ -113,6 +114,17 @@ GPU回执与Rust重放之间的摘要已经核对。`just fmt`按仓库规则执
 
 来源：[独立审查](CONDITIONAL_THEORY_REVIEW.md)、[格式命令回执](evidence/format_receipt.json)。
 
+### 新增有限电脑效果验证
+
+冻结的实际 HIA 候选权重已在 Pocket4 新建的独立 Xvfb 显示中执行。模型先观察
+显式表单元数据，再决定 ACT；预定义执行程序经真实 X11 按键输入文本并提交，
+独立 GUI 进程记录结果。同一首事件的父模型反事实是 ACT。来源：
+[完整电脑效果报告与截图](desktop_effect/REPORT_ZH.md)、
+[独立复核](DEVICE_EFFECT_REVIEW_ZH.md)。
+
+这是一项明确 UI 合同的效果接入。原始屏幕语义、多应用开放任务、手机执行和
+生产 Agentd 采用仍未由它验证；没有修改模型来迎合该测试。
+
 ## 5. 架构判断与原目标差距
 
 后续采用稳定共享HCSN事件核、多尺度记忆、现有可寻址事实记忆、角色增量和
@@ -127,6 +139,10 @@ construction provenance、后继bundle、生命周期、Agentd owner和不同run
 完整要求与证据分别见[架构审计](ARCHITECTURE_AUDIT_ZH.md)、
 [细胞需求](CELL_HIA_REQUIREMENTS_ZH.md)、[接入计划](DIRECT_CONSTRUCTION_ADMISSION_ZH.md)、
 [一手权重编辑研究](WEIGHT_EDITING_RESEARCH_ZH.md)。
+
+固定主线增量另见[main a73eafa 复核](MAIN_DELTA_a73eafa_ZH.md)。
+2,547 份命名文件、257 条命名分支均已逐行交付，详见
+[完整清点表和方法](audit/HCSN_INVENTORY_METHOD_ZH.md)；这些清点不冒充逐份内容审读。
 
 仍待闭合的核心包括：原始多模态语义表示、知识与程序到权重的丰富编译、
 实际多模态解码、生产HCSN状态owner与迁移、真实电脑/手机结果闭环、
