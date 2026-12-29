@@ -566,3 +566,6 @@ fn cold_open_rejects_changed_source_legacy_mode_and_oversized_frame() {
     assert_eq!(checked(fs::read(fixture.0.join("children"))), oversized);
     assert_eq!(checked(fs::read(fixture.0.join("witness"))), witness);
 }
+
+#[path = "cell_temporal_split_fault_tests.rs"]
+mod faults;
