@@ -253,7 +253,7 @@ impl Case {
         assert_eq!(mask >> 25, 0);
         assert_eq!(mask & ((1_u64 << 7) | (1_u64 << 10)), 0,
                    "AuthorityPosture only permits DENY_ALL; no fabricated original authority values");
-        let fault = |stage| mask & (1_u64 << (stage - 1)) != 0;
+        let fault = |stage: u32| mask & (1_u64 << (stage - 1_u32)) != 0_u64;
         if fault(2) {
             if self.snapshot.collected_at_micros == 0 { self.snapshot.collected_at_micros = 1; }
             self.now = self.snapshot.collected_at_micros - 1;
