@@ -1,0 +1,74 @@
+{
+  "schema": "hepta.runner-retention.stdlib-regression-source.v2",
+  "sources": [
+    {
+      "path": "candidate/RUN_STAGE.py",
+      "bytes": 14423,
+      "sha256": "e1acc6ea0024899039edd1e7807854a5b95565487480f303376f5f5d53ea71b5",
+      "lines": 288,
+      "test_names": []
+    },
+    {
+      "path": "candidate/SCIENCE_PIPELINE.py",
+      "bytes": 14395,
+      "sha256": "1e684abb48f1280079df5879cd69508aae7bcb912dfa75bff2ce2e815d5eebe6",
+      "lines": 257,
+      "test_names": []
+    },
+    {
+      "path": "tests/test_retention.py",
+      "bytes": 20400,
+      "sha256": "8b871835a00182695ee155d4b751543efffd1f6bf2d5a7c8f5da23fc068aa701",
+      "lines": 286,
+      "test_names": [
+        "test_stage_short_writes",
+        "test_pipeline_short_writes",
+        "test_zero_write_refused",
+        "test_oversized_write_refused",
+        "test_write_then_close_fault_keeps_primary",
+        "test_fsync_then_close_fault_keeps_primary",
+        "test_open_fault_does_not_close_an_unowned_fd",
+        "test_read_then_close_fault_keeps_primary",
+        "test_config_read_close_fault_keeps_first_read_error",
+        "test_expected_proc_missing_does_not_poison_success",
+        "test_timeout_unexpected_retention_error_keeps_original",
+        "test_close_only_fault_is_primary",
+        "test_cleanup_signal_failure_does_not_skip_wait_or_observation",
+        "test_cleanup_wait_failure_still_checks_group",
+        "test_cleanup_unknown_descendants_not_complete",
+        "test_wait_timeout_survives_all_cleanup_faults",
+        "test_second_log_open_failure_closes_first_without_launch",
+        "test_failed_launch_without_identity_keeps_cleanup_unknown",
+        "test_successful_owned_cleanup",
+        "test_timeout_two_binary_prefixes_retained",
+        "test_timeout_none_is_not_empty_observed_stream",
+        "test_timeout_both_stream_writes_fail_original_survives",
+        "test_completed_capture_write_fault_does_not_skip_other_stream",
+        "test_nonzero_completed_child_status_is_retained",
+        "test_exception_formatting_fault_cannot_replace_primary",
+        "test_stage_admission_failure_has_typed_null_exit_and_original_error",
+        "test_pipeline_primary_survives_report_and_stderr_faults",
+        "test_real_small_child_timeout_keeps_both_prefixes"
+      ]
+    }
+  ],
+  "local_only": true,
+  "maximum_wall_seconds": 60,
+  "maximum_address_space_bytes": 536870912,
+  "maximum_cpu_seconds": 30,
+  "real_child_processes": 1,
+  "real_child_timeout_seconds": 2,
+  "real_child_payload": "write two literal byte prefixes then sleep; no model/native/science",
+  "scientific_entries": 0,
+  "Rust": 0,
+  "Torch": 0,
+  "H": 0,
+  "ordinary_refs": 0,
+  "state": "SOURCE_ONLY_BEFORE_LOCAL_REGRESSION",
+  "static_clarification": "A source-admission failure precedes run_owned: ensure exit/launch/cleanup fields are explicit null/false so parent cannot mask the child report with missing exit_code. Preserve prior 24 and 27 tests and sources. One additional meaningful case.",
+  "prior_local_actual": {
+    "bytes": 4821,
+    "sha256": "358fc6b162d9f007c1176da5e2f7b3e04c40ecf5e9699559587e6a38fd1ad03b"
+  },
+  "prior_source_blob": "2f32e47fcdc340ae6f59d6724c267bfcf8002eec"
+}
