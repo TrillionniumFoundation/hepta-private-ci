@@ -1,0 +1,10 @@
+diff --git a/codex-rs/hepta-neuron/src/causal_registered.rs b/codex-rs/hepta-neuron/src/causal_registered.rs
+--- a/codex-rs/hepta-neuron/src/causal_registered.rs
++++ b/codex-rs/hepta-neuron/src/causal_registered.rs
+@@ -243,3 +243,6 @@
+         }
+     }
+ }
++
++#[path = "causal_worker.rs"]
++mod worker;
