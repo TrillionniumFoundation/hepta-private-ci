@@ -1,0 +1,59 @@
+{
+  "all_library_tests": true,
+  "authority": false,
+  "build_command": [
+    "cargo",
+    "test",
+    "-p",
+    "codex-hepta-neuron",
+    "--lib",
+    "--offline",
+    "-j",
+    "1",
+    "--no-run"
+  ],
+  "build_seconds": 42.359,
+  "cleanup": true,
+  "deployment": false,
+  "elapsed_seconds": 361.952,
+  "exact_cases": {
+    "cell_journal::tests::temporal::v2::real::actions_seven_head_prefix_and_successor": [
+      "REAL-COUNTS 92 1472 41216 552 94300 644 460",
+      "REAL-SQUARED 12341730654763514 12274428288142301 24934583830740287 11554335088048355 12272301722361271 12299922866204939"
+    ]
+  },
+  "listed": 355,
+  "lock": "385c32cedc0dae1a7e26528bda4dee580f1c06a2c8e757d616a7ac3815db4a3d",
+  "manifest": "16583f2baae80b6dcb1610d9dd7a894b8dc8dc706296e466a852283e55c7be0a",
+  "max_child_rss_kib": 605596,
+  "names_sha256": "0229171cf35965355209b6946fed7cac9f94931f2ec6de566a3210e1f9db6a70",
+  "patch": "51d0776cbb206c65a4963d53d0b12e3069a5f21c50d1fa72fce8a26c7712a0e1",
+  "production": false,
+  "replay": {
+    "denominator": 181269885001662464,
+    "features": "578e7ef4b19048fc8dc23d3a09ddd7fc534bd622dd0f32f86a2cca41014949ff",
+    "full_trunk_in_rust": false,
+    "numerator": [
+      12341730654763514,
+      12274428288142301,
+      24934583830740287,
+      11554335088048355,
+      12272301722361271,
+      12299922866204939
+    ],
+    "online": false,
+    "packet": "2264fdee4ce3a31d61bcb98fd58e7956a380919a8203f376711bd0e9405381ee",
+    "scores": "192477403ab7879aa7ee5ed5de300ca959849d1de9af3f85751f93adbdeca8b1",
+    "xz": "dde16a9554b476e5bf43d7edf9275428b5e2d17237c6188ddcec4631f4d5e615"
+  },
+  "revision": "c2ac0ba882a14cf3fff6d838cba6daa81ebee54b",
+  "rust": "rustc 1.95.0 (59807616e 2026-04-14)",
+  "source": "ff567ad89391cabb8213d4c6196be3e5613b685df1a99a8c92571edbbe4815c1",
+  "tree": "043b3d9c3fac0894ac33086724e27e87d48ad498896906878af5677a37d215cb",
+  "upstream_update": [
+    "cell_journal::tests::temporal::v2::mixed::update::mixed_update_proposals_preserve_every_partition_and_reopen_without_adoption",
+    "cell_journal::tests::temporal::v2::mixed::update::role_bound_v2_update_proposals_preserve_seal_generation_and_durable_state",
+    "cell_journal::tests::temporal::v2::mixed::update::temporal_v2_update_proposals_preserve_fractional_durable_state"
+  ],
+  "warnings": 0
+}
