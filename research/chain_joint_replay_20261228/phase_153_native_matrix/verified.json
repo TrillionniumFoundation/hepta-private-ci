@@ -1,0 +1,352 @@
+{
+  "common_desktop_selectors": 26,
+  "common_exit_pairs_be": {
+    "0,0": 24,
+    "0,101": 1,
+    "101,0": 1,
+    "101,101": 0
+  },
+  "desktop": {
+    "B": {
+      "additional_child_summaries": 0,
+      "archive_journal_sha256": "510e04056a808e7b151a1e1b8f6d205d261acb76b209e672634bed9d1669ec57",
+      "attempted": 28,
+      "binary_sha256": "fa38a766de246d39d467d870cacabee028f8f98ccb846e287a33d1e4a775d9ff",
+      "changed": 6,
+      "codes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        101,
+        0,
+        0
+      ],
+      "commands": {
+        "build-joint": {
+          "exit": 0,
+          "output_bytes": 3291,
+          "reported_sha256": "649bf0b6375cc1bf85aa04c163d0149dc91bd09d95a82e5edafcdc2cb85264dc"
+        },
+        "joint-dev-2": {
+          "exit": 0,
+          "output_bytes": 183,
+          "reported_sha256": "f51ceac1fc2202accfb96597ce1ecf1f1760dabd384bb89da4fbcdb4d41ae750"
+        },
+        "joint-format": {
+          "exit": 0,
+          "output_bytes": 0,
+          "reported_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "joint-lint": {
+          "exit": 0,
+          "output_bytes": 2247,
+          "reported_sha256": "ae23bdec2a297cc073093ab43c099fa02ce13c25eee27493195e2efdc4867021"
+        },
+        "staged-joint": {
+          "exit": 0,
+          "output_bytes": 186,
+          "reported_sha256": "f3a2fd17c8632ed3aee1565d80de6fc4b6a9faf5d8dd76bd05d33e8fa4dada80"
+        }
+      },
+      "compared": 10,
+      "failed": 1,
+      "failed_cases": [
+        {
+          "elapsed_ns": 204602246,
+          "exit": 101,
+          "kind": "WouldBlock",
+          "log_sha256": "b2e37de0a3111e3641abcd7a419fcb97dd36b55a642ea51c87790fb2cbd5906d",
+          "os_code": 11,
+          "received_bytes": 0,
+          "selector": "cell::discovery::tests::provider_identity_survives_budget_refusal_and_consumer_process_restart",
+          "stage": "reply_header",
+          "tag": "joint-case-25"
+        }
+      ],
+      "outer_exit": 0,
+      "passed": 27,
+      "roster_sha256": "16041cbc2ce0271436e2d4216d8279f32420678da3d148fe899ec25dcc541fd2",
+      "selectors": [
+        "cell::store::manifest_chunk_batch_tests::cold_codewords_preserve_all_rows_at_boundary_and_reopen_after_refusal",
+        "cell::retention::tests::compact_plan_source_preserves_original_prefix_when_short_on_rows_or_bytes",
+        "cell::retention::tests::compact_plan_source_cold_bytes_match_across_admission_edges",
+        "cell::retention::tests::retention_population_batch_boundaries_preserve_complete_cold_bytes_and_duty",
+        "cell::retention::tests::retention_population_tail_quota_rolls_back_current_batch_and_keeps_cold_prefix",
+        "cell::retention::tests::retained_prefix_later_failure_preserves_first_batch_across_reopen",
+        "cell::retention::tests::retained_prefix_first_batch_quota_failure_leaves_no_manifest_after_reopen",
+        "cell::retention::tests::retained_prefix_requires_ordered_members_and_original_deadline",
+        "cell::store::manifest_chunk_batch_tests::codeword_window_reopens_after_quota_refusal_and_idempotent_rewrite",
+        "cell::store::manifest_chunk_batch_tests::codeword_window_enforces_full_groups_combined_bytes_and_original_deadline",
+        "cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_preserves_whole_words_at_window_quota_after_reopen",
+        "cell::version_retention::tests::shard_plan::retained_shard_plan_read_only_prefix_survives_unpublished_retry_and_reopen",
+        "cell::version_retention::tests::shard_plan::retained_shard_plan_read_only_prefix_confirms_all_reopened_codewords",
+        "cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_resume_requires_originals_and_preserves_quota",
+        "cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_resume_preserves_gaps_gate_and_funding_after_reopen",
+        "cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_open_from_cached_request_rechecks_original_after_reopen",
+        "cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_open_from_cached_request_requires_all_slots_without_writing",
+        "cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_reuses_only_local_immutable_encodings",
+        "cell::version_retention::tests::shard_plan::capacity::paged::paged_six_slot_batch_keeps_first_codeword_on_later_refusal_and_retry",
+        "cell::version_retention::tests::shard_plan::capacity::paged::paged_six_slot_batch_last_pair_quota_failure_has_no_prefix_after_reopen",
+        "cell::store::manifest_chunk_batch_tests::single_chunk_batch_real_sqlite_full_rolls_back_pairs_and_preserves_cold_prefix",
+        "cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_current_read_matches_two_fresh_reads_across_owners",
+        "cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_batched_source_matches_direct_65_and_128_chunk_plans",
+        "cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_initial_128_profile_accepts_complete_65_and_128_chunk_catalogs",
+        "cell::discovery::tests::discovery_and_cell_requests_share_original_connection_and_actual_byte_budgets",
+        "cell::discovery::tests::provider_identity_survives_budget_refusal_and_consumer_process_restart",
+        "cell::discovery::directory::same_clock_tests::server_lookup_reuses_only_a_confirmed_clock_and_rechecks_after_reopen",
+        "cell::discovery::directory::same_clock_tests::server_lookup_still_waits_for_commit_and_preserves_the_original_deadline"
+      ],
+      "terminal": 101,
+      "tree": "a2cdb87027e8783c15747e86c45e8f3ade385b9a"
+    },
+    "E": {
+      "additional_child_summaries": 2,
+      "archive_journal_sha256": "68a3b6de1ad4c528fb0e6df19c8b713133d547e7c0600ff9cfc59f346d4de80d",
+      "attempted": 29,
+      "binary_sha256": "20dbaa1f911693fb3b9d8a046124cc810f7a4531a7f7fd1ea34671128d6bd47f",
+      "codes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        101,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "commands": {
+        "build-restore": {
+          "exit": 0,
+          "output_bytes": 3313,
+          "reported_sha256": "d0cffe3cb2e9a88b312d08a6ba6a4e1b55d5b03250476e94c4575963dab5afe6"
+        },
+        "restore-lint": {
+          "exit": 0,
+          "output_bytes": 2265,
+          "reported_sha256": "e25145642783187530347f60af39a5f7e488e65833506c1576d500cabca6d3b4"
+        },
+        "staged-restore": {
+          "exit": 0,
+          "output_bytes": 186,
+          "reported_sha256": "f3a2fd17c8632ed3aee1565d80de6fc4b6a9faf5d8dd76bd05d33e8fa4dada80"
+        }
+      },
+      "failed": 1,
+      "failed_cases": [
+        {
+          "batch_number": null,
+          "capacity": null,
+          "column": 14,
+          "exit": 101,
+          "first_batch_succeeded": true,
+          "kind": "CacheWriterBusy",
+          "line": 374,
+          "log_sha256": "a5a3b788db1b5e2081020d3c74cfa8b1788f291c801eba48e4aa021ab907d264",
+          "operation": "put_chunk_batch_with_deadline",
+          "possible_capacities": [
+            65,
+            128
+          ],
+          "reached_create_for_failing_capacity": false,
+          "selector": "cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_batched_source_matches_direct_65_and_128_chunk_plans",
+          "source": "fcfbef79cee0844e7ff6cbee27e3edc01dc6af35",
+          "stage": "write_capacity_batches",
+          "tag": "restore-case-23"
+        }
+      ],
+      "outer_exit": 0,
+      "passed": 28,
+      "roster_sha256": "0f7d8a89a9c4aa38b7d47c9965e32185f216e2237a2d195462c6f915622c4f30",
+      "selectors": [
+        "cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_last_original_window_stays_atomic_after_reopen",
+        "cell::store::manifest_chunk_batch_tests::cold_codewords_preserve_all_rows_at_boundary_and_reopen_after_refusal",
+        "cell::retention::tests::retained_source_preserves_original_prefix_when_short_on_rows_or_bytes",
+        "cell::retention::tests::retained_source_cold_bytes_match_across_profile_edges",
+        "cell::retention::tests::retention_population_batch_boundaries_preserve_complete_cold_bytes_and_duty",
+        "cell::retention::tests::retention_population_tail_quota_rolls_back_current_batch_and_keeps_cold_prefix",
+        "cell::retention::tests::retained_prefix_later_failure_preserves_first_batch_across_reopen",
+        "cell::retention::tests::retained_prefix_first_batch_quota_failure_leaves_no_manifest_after_reopen",
+        "cell::retention::tests::retained_prefix_requires_ordered_members_and_original_deadline",
+        "cell::store::manifest_chunk_batch_tests::codeword_window_reopens_after_quota_refusal_and_idempotent_rewrite",
+        "cell::store::manifest_chunk_batch_tests::codeword_window_enforces_full_groups_combined_bytes_and_original_deadline",
+        "cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_preserves_whole_words_at_window_quota_after_reopen",
+        "cell::version_retention::tests::shard_plan::retained_shard_plan_read_only_prefix_survives_unpublished_retry_and_reopen",
+        "cell::version_retention::tests::shard_plan::retained_shard_plan_read_only_prefix_confirms_all_reopened_codewords",
+        "cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_resume_requires_originals_and_preserves_quota",
+        "cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_resume_preserves_gaps_gate_and_funding_after_reopen",
+        "cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_open_from_cached_request_rechecks_original_after_reopen",
+        "cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_open_from_cached_request_requires_all_slots_without_writing",
+        "cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_reuses_only_local_immutable_encodings",
+        "cell::version_retention::tests::shard_plan::capacity::paged::paged_six_slot_batch_keeps_first_codeword_on_later_refusal_and_retry",
+        "cell::version_retention::tests::shard_plan::capacity::paged::paged_six_slot_batch_last_pair_quota_failure_has_no_prefix_after_reopen",
+        "cell::store::manifest_chunk_batch_tests::single_chunk_batch_real_sqlite_full_rolls_back_pairs_and_preserves_cold_prefix",
+        "cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_current_read_matches_two_fresh_reads_across_owners",
+        "cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_batched_source_matches_direct_65_and_128_chunk_plans",
+        "cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_initial_128_profile_accepts_complete_65_and_128_chunk_catalogs",
+        "cell::discovery::tests::discovery_and_cell_requests_share_original_connection_and_actual_byte_budgets",
+        "cell::discovery::tests::provider_identity_survives_budget_refusal_and_consumer_process_restart",
+        "cell::discovery::directory::same_clock_tests::server_lookup_reuses_only_a_confirmed_clock_and_rechecks_after_reopen",
+        "cell::discovery::directory::same_clock_tests::server_lookup_still_waits_for_commit_and_preserves_the_original_deadline"
+      ],
+      "terminal": 101,
+      "tree": "1a0be51a5e3673ec7bbe06b1677b9c6ed5412d3e"
+    }
+  },
+  "desktop_cross_readers": 0,
+  "desktop_prepare": {
+    "initial_B": {
+      "assertion_file": "trillionnium/crates/trnm-pon-node/src/store/growth/tests/confirmation.rs",
+      "commands": {
+        "joint-dev": {
+          "exit": 0,
+          "output_bytes": 183,
+          "reported_sha256": "f51ceac1fc2202accfb96597ce1ecf1f1760dabd384bb89da4fbcdb4d41ae750"
+        }
+      },
+      "outer_exit": 1,
+      "source": "eaedde85ec8d8591dcb2c5f49f6afdbbcfcbe8e5",
+      "tests_started": 0
+    },
+    "prepare_E": {
+      "commands": {
+        "restore-dev-2": {
+          "exit": 0,
+          "output_bytes": 183,
+          "reported_sha256": "f51ceac1fc2202accfb96597ce1ecf1f1760dabd384bb89da4fbcdb4d41ae750"
+        },
+        "restore-format": {
+          "exit": 0,
+          "output_bytes": 0,
+          "reported_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "inputs": {
+        "changed": 6,
+        "compared": 6
+      },
+      "outer_exit": 0,
+      "source": "a2cdb87027e8783c15747e86c45e8f3ade385b9a",
+      "target": "1a0be51a5e3673ec7bbe06b1677b9c6ed5412d3e",
+      "tests_started": 0
+    }
+  },
+  "lock_sha256": "86aa87b12d7299990b368a0c07b1236bce99b1f43c5f58482c2adf0266f9a25e",
+  "rog": {
+    "cold": 3,
+    "cross": 6,
+    "fixture_digest": "6a7344dcdcaa7292da5751f26eac5b7ede4df695673421f77703952a62d480c0",
+    "mount": "ext4",
+    "processes": 12,
+    "protocol_pin": "ce5c0fd53ff122fa7fad6a684012ee3c024e85b4d00bf5393e2a9bc44d3fdde0",
+    "same": 3,
+    "schema": {
+      "manifest": [
+        770,
+        237076,
+        "f5572e5d401361b5797556764a5ca35bc4b15c2f21302222b542d523858d9592"
+      ],
+      "payload": [
+        896,
+        5292847,
+        "b5b7c26906faf75931c3d6bed68fef0974fca44a426fea81d72d1238f6e0992a"
+      ],
+      "plan": [
+        1440802,
+        "19762e61dc440ee151362120fc770d40a52e9e9118b8c2661b42e53ee2fbe832"
+      ]
+    },
+    "summaries": {
+      "A": {
+        "creation_sha256": "bf71a2b345e96d1f57f801852fa0f024d93196e599f2948beaa9abf6bcda373d",
+        "elapsed_ns": 582320131,
+        "readbacks": {
+          "A": "8ffaf8f72ae89eba52bf7689c561ab722e1291bca894227da2c37aa8d1a10073",
+          "B": "1b4610fe0598c0165a38c4ef6828349b3cb72e69ddc91dd47b7e0cf7d5b142a5",
+          "E": "93987006f9cd93c46ae40fc0da76ecf8619eecafa185399329dedf67d419a9de"
+        }
+      },
+      "B": {
+        "creation_sha256": "6b34ce428e4777e087cf3de6baf1df7bb19c1fe20ab54e9c181dc2797fd3716a",
+        "elapsed_ns": 323524703,
+        "readbacks": {
+          "A": "2f43ac9b3c973c384b615ae4e117f6c0c9521319d5af9ea94270d030a406f6f0",
+          "B": "16e025ba9985a73d66f2f6b5f26edad72e16f422b922982f68c27c43d9587b88",
+          "E": "c86c458e1beccc4544a34be17e9502d3e06aee892cbf780dd78f6a9764686add"
+        }
+      },
+      "E": {
+        "creation_sha256": "4e5d4cda273d93d80f29e7bbcd6135031ae42c54ae5ca699a56dc30b9f923df3",
+        "elapsed_ns": 439581404,
+        "readbacks": {
+          "A": "1def699f9619ee67ae1ffdce25da75e8ccd82d037c39dfe8d179f18614e677a5",
+          "B": "9fb19358d5e08c60359d0ad998f2d6d9340c7d038e4e7d4c06bde3b4be4b8e9d",
+          "E": "5417ed4323f5f969c5805ac6b877782d180d573636ae0383b2038a2e43180d6d"
+        }
+      }
+    }
+  },
+  "scope": "frozen functional evidence only; separate from discovery runs; no deployment decision",
+  "versions": {
+    "A": {
+      "binary": "133a31faac7c00dc1e38f1e1d1acf038edece505dc46093cce1c7bc8ccb5ac48",
+      "commit": "1b2bedcd13554c7abe07aa0a37b3c27a923fe3a7",
+      "roster": "ee785e954484798bd6c1fdbcd0c9b5e5ef0b42a6112397e54c0ab9ad619270c4",
+      "tree": "4da0381bd957badcffaac57f64cfb4c8eacddab9"
+    },
+    "B": {
+      "binary": "933eba32ea6852c2d4f45e1cbe9e8c9c0ed21460ff785ad6bc7f825172eebba4",
+      "commit": "f233aef5d0749e14900734eddf900bb8d12d80f9",
+      "roster": "16041cbc2ce0271436e2d4216d8279f32420678da3d148fe899ec25dcc541fd2",
+      "tree": "a2cdb87027e8783c15747e86c45e8f3ade385b9a"
+    },
+    "E": {
+      "binary": "f78344258dafa8504337c558bd85a8dd85b1216106cf1099aa4a2a3817b85162",
+      "commit": "0fe983d8f9eb10f42748fe63b9a75c374d9d9756",
+      "roster": "0f7d8a89a9c4aa38b7d47c9965e32185f216e2237a2d195462c6f915622c4f30",
+      "tree": "1a0be51a5e3673ec7bbe06b1677b9c6ed5412d3e"
+    }
+  }
+}

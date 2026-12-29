@@ -1,0 +1,343 @@
+{
+  "events": {
+    "s139joint": {
+      "exit": 1,
+      "host": "desktop",
+      "job_sha256": "90704788f370289c5ee9e312815286df7dda145594406f12a7848ba538938096",
+      "locations_normalized": false,
+      "output": "tree eaedde85ec8d8591dcb2c5f49f6afdbbcfcbe8e5 5694 36222\nbegin joint-dev 2026-12-29T04:02:22Z\njoint-dev 0 183 f51ceac1fc2202accfb96597ce1ecf1f1760dabd384bb89da4fbcdb4d41ae750 {\"result\": \"PASS\", \"mode\": \"--dev\", \"project\": \"trillionnium-chain\", \"packages\": 26, \"branch\": \"feature/chain-cell-transition-evidence-20261227-ce49\", \"remote_policy_mutated\": false}\n 2026-12-29T04:02:23Z\n\nTraceback (most recent call last):\n  File \"<stdin>\", line 101, in <module>\nAssertionError: trillionnium/crates/trnm-pon-node/src/store/growth/tests/confirmation.rs\n",
+      "output_sha256": "481c9d93020dee1de8abf7fc85e15e0b608341398bc56027cac1ec444508dea5",
+      "state": "failed"
+    },
+    "s139objects": {
+      "exit": 0,
+      "host": "desktop",
+      "job_sha256": "83da182a676c193d8e4fb7ad420daa63ff08675a60849beca2895365da15c270",
+      "locations_normalized": true,
+      "output": "tree eaedde85ec8d8591dcb2c5f49f6afdbbcfcbe8e5 5694 36222\nbegin joint-dev-2 2026-12-29T04:04:59Z\njoint-dev-2 0 183 f51ceac1fc2202accfb96597ce1ecf1f1760dabd384bb89da4fbcdb4d41ae750 {\"result\": \"PASS\", \"mode\": \"--dev\", \"project\": \"trillionnium-chain\", \"packages\": 26, \"branch\": \"feature/chain-cell-transition-evidence-20261227-ce49\", \"remote_policy_mutated\": false}\n 2026-12-29T04:04:59Z\nedits ['trillionnium/crates/trnm-data-availability/src/cell/cache_manifest_chunk_batch_tests.rs', 'trillionnium/crates/trnm-data-availability/src/cell/discovery/directory.rs', 'trillionnium/crates/trnm-data-availability/src/cell/discovery/transport.rs', 'trillionnium/crates/trnm-data-availability/src/cell/erasure/provider.rs', 'trillionnium/crates/trnm-data-availability/src/cell/store.rs', 'trillionnium/crates/trnm-pon-node/src/store/growth/tests/confirmation.rs']\ninput trillionnium/crates/trnm-pon-node/src/store/growth/tests/confirmation.rs f7899417267332a36d06819d3ca637a38e64a39b\ninput trillionnium/crates/trnm-data-availability/src/cell/discovery/directory.rs d983b1ad97cf0fb605708b38de0041a7b5ae5c8b\ninput trillionnium/crates/trnm-data-availability/src/cell/discovery/transport.rs efeefe78e2630e9130c7fe8cbc0ff62208a2c6e8\ninput trillionnium/crates/trnm-data-availability/src/cell/store.rs ff3ea04c3ff03abf35863a5bd8efd381323cfad9\ninput trillionnium/crates/trnm-data-availability/src/cell/retention.rs 9dfb44f779a7c83a87dcaa67539b806a0ab0d7da\ninput trillionnium/crates/trnm-data-availability/src/cell/retention/tests.rs 8d231a253f3854c3c3b6f018c5ed6433a8e98764\ninput trillionnium/crates/trnm-data-availability/src/cell/version_retention/owner.rs 05254c90bb5232be7394dca30fa7dea5898b1024\ninput trillionnium/crates/trnm-data-availability/src/cell/erasure/retained_plan.rs 7893475f126e08a4b2818669987843a2b990f0ce\ninput trillionnium/crates/trnm-data-availability/src/cell/erasure/provider.rs 0fecac2d01f153eb5fe09f267b9c9809987263f2\ninput trillionnium/crates/trnm-data-availability/src/cell/cache_manifest_chunk_batch_tests.rs 9e0b7316a254ffb4698dcadd35a06fccc58d4897\ntree a2cdb87027e8783c15747e86c45e8f3ade385b9a 5694 36222\njoint a2cdb87027e8783c15747e86c45e8f3ade385b9a\nbegin joint-format 2026-12-29T04:07:13Z\njoint-format 0 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  2026-12-29T04:07:59Z\ntree a2cdb87027e8783c15747e86c45e8f3ade385b9a 5694 36222\nbegin staged-joint 2026-12-29T04:11:52Z\nstaged-joint 0 186 f3a2fd17c8632ed3aee1565d80de6fc4b6a9faf5d8dd76bd05d33e8fa4dada80 {\"result\": \"PASS\", \"mode\": \"--staged\", \"project\": \"trillionnium-chain\", \"packages\": 26, \"branch\": \"feature/chain-cell-transition-evidence-20261227-ce49\", \"remote_policy_mutated\": false}\n 2026-12-29T04:11:53Z\nbegin build-joint 2026-12-29T04:11:53Z\nbuild-joint 0 3291 649bf0b6375cc1bf85aa04c163d0149dc91bd09d95a82e5edafcdc2cb85264dc -joint/joint/trillionnium/crates/trnm-data-availability)\n    Finished `test` profile [unoptimized] target(s) in 4m 11s\n  Executable unittests src/lib.rs (<RUN>)\n 2026-12-29T04:16:05Z\nready joint trnm_data_availability-977febcec44511c8 fa38a766de246d39d467d870cacabee028f8f98ccb846e287a33d1e4a775d9ff 16041cbc2ce0271436e2d4216d8279f32420678da3d148fe899ec25dcc541fd2 995\ntree a2cdb87027e8783c15747e86c45e8f3ade385b9a 5694 36222\nrun joint-case-0 0 0b5b0b0adb1edb64e173dc7662a222e4236e6e588a7dc392f1aa6e43d9c580f4 \nrunning 1 test\ntest cell::store::manifest_chunk_batch_tests::cold_codewords_preserve_all_rows_at_boundary_and_reopen_after_refusal ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 994 filtered out; finished in 0.33s\n\n 2026-12-29T04:16:24Z\nrun joint-case-1 0 b1e58f629f277f2fe4d04e55df29270838310dfb2805f684674749cadf9fe17a \nrunning 1 test\ntest cell::retention::tests::compact_plan_source_preserves_original_prefix_when_short_on_rows_or_bytes ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 994 filtered out; finished in 1.97s\n\n 2026-12-29T04:16:26Z\nrun joint-case-2 0 bdb03de5526e19831f6dfebfc6c485e166c37a5d99a6443ff5ee14cb266eea6d \nrunning 1 test\ntest cell::retention::tests::compact_plan_source_cold_bytes_match_across_admission_edges ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 994 filtered out; finished in 26.95s\n\n 2026-12-29T04:16:54Z\nrun joint-case-3 0 78b2389bb7626af3c1b9ad92c99f13da32dd430e2fded0a6664e4a78ea4ded7b \nrunning 1 test\ntest cell::retention::tests::retention_population_batch_boundaries_preserve_complete_cold_bytes_and_duty ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 994 filtered out; finished in 4.18s\n\n 2026-12-29T04:16:58Z\nrun joint-case-4 0 ee1de5e9f347e69eb033515b44eb407788c9759b18d27b7bbf4f51c701d3f2f3 \nrunning 1 test\ntest cell::retention::tests::retention_population_tail_quota_rolls_back_current_batch_and_keeps_cold_prefix ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 994 filtered out; finished in 1.35s\n\n 2026-12-29T04:17:00Z\nrun joint-case-5 0 ae473f1dbec0e66638ffe6bea53cc128fc802578ad35293ad1d6906783735064 \nrunning 1 test\ntest cell::retention::tests::retained_prefix_later_failure_preserves_first_batch_across_reopen ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 994 filtered out; finished in 1.44s\n\n 2026-12-29T04:17:02Z\nrun joint-case-6 0 72b514bb4caf52d5c039678c3d55f3a52132ce896f552b29fe1ecd77dec80859 \nrunning 1 test\ntest cell::retention::tests::retained_prefix_first_batch_quota_failure_leaves_no_manifest_after_reopen ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 994 filtered out; finished in 1.02s\n\n 2026-12-29T04:17:03Z\nrun joint-case-7 0 b0132c84831e320eacece02543d7fa4de0cf203945114e6160e94dd5f72e2309 \nrunning 1 test\ntest cell::retention::tests::retained_prefix_requires_ordered_members_and_original_deadline ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 994 filtered out; finished in 0.50s\n\n 2026-12-29T04:17:04Z\nrun joint-case-8 0 fe4bf12b3cdf47b20ca8fabaeb05448fe52aa199f166cdc18e56a46831912bdb \nrunning 1 test\ntest cell::store::manifest_chunk_batch_tests::codeword_window_reopens_after_quota_refusal_and_idempotent_rewrite ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 994 filtered out; finished in 0.18s\n\n 2026-12-29T04:17:05Z\nrun joint-case-9 0 735e9eb24a7010a5d2b1ced32bae12159bca5a3cb04a65edd9ba4154ae174553 \nrunning 1 test\ntest cell::store::manifest_chunk_batch_tests::codeword_window_enforces_full_groups_combined_bytes_and_original_deadline ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 994 filtered out; finished in 0.34s\n\n 2026-12-29T04:17:06Z\nrun joint-case-10 0 e30bdc931a09eb1948788cb7430f959bb62559c46962a907896d505e5d5f7465 \nrunning 1 test\ntest cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_preserves_whole_words_at_window_quota_after_reopen ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 994 filtered out; finished in 2.73s\n\n 2026-12-29T04:17:09Z\nrun joint-case-11 0 db007639c65073523ba325112964a9925b267046ae8ed14f84e2a98bed38cb4e \nrunning 1 test\ntest cell::version_retention::tests::shard_plan::retained_shard_plan_read_only_prefix_survives_unpublished_retry_and_reopen ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 994 filtered out; finished in 1.79s\n\n 2026-12-29T04:17:11Z\nrun joint-case-12 0 e16fea77805b2151e8c4963d0ffb62d12e64655b2cd0c0e3e77bb4fa8e7d89b0 \nrunning 1 test\ntest cell::version_retention::tests::shard_plan::retained_shard_plan_read_only_prefix_confirms_all_reopened_codewords ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 994 filtered out; finished in 1.54s\n\n 2026-12-29T04:17:13Z\nrun joint-case-13 0 d1b2f222f4de5a75ef9bf8d9a17c4df33958c6e2898f0e370f4594350dac757b \nrunning 1 test\ntest cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_resume_requires_originals_and_preserves_quota ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 994 filtered out; finished in 0.75s\n\n 2026-12-29T04:17:15Z\nrun joint-case-14 0 791c6b2b9eecfc18f745e8d2d718b34c782528adfc76441dd2c537b8f6363ee5 \nrunning 1 test\ntest cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_resume_preserves_gaps_gate_and_funding_after_reopen ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 994 filtered out; finished in 1.51s\n\n 2026-12-29T04:17:16Z\nrun joint-case-15 0 cbd478ecb8e7dfc853ecb3090a290d0b349f2d81804d550aab6b8eba55fb9b80 \nrunning 1 test\ntest cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_open_from_cached_request_rechecks_original_after_reopen ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 994 filtered out; finished in 1.01s\n\n 2026-12-29T04:17:18Z\nrun joint-case-16 0 7d097783ced618b6f8455dee1181f887ed0b73a7ba6f7ec1f781afc0ecc6dee7 \nrunning 1 test\ntest cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_open_from_cached_request_requires_all_slots_without_writing ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 994 filtered out; finished in 2.00s\n\n 2026-12-29T04:17:20Z\nrun joint-case-17 0 fcd678e07fdf927bd2017e1219b7556ae0ec1ccde07efc49e4cd05ca20580bab \nrunning 1 test\ntest cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_reuses_only_local_immutable_encodings ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 994 filtered out; finished in 1.51s\n\n 2026-12-29T04:17:22Z\nrun joint-case-18 0 d1c2d127b7b404f7c95f4267edc1e6bbfc61889bf955dea9551be822135e1456 \nrunning 1 test\ntest cell::version_retention::tests::shard_plan::capacity::paged::paged_six_slot_batch_keeps_first_codeword_on_later_refusal_and_retry ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 994 filtered out; finished in 0.99s\n\n 2026-12-29T04:17:24Z\nrun joint-case-19 0 d370c1e20e25b39b7b82c1c2d947c9795e9ef4d8787d881be5d87a37ee37f92b \nrunning 1 test\ntest cell::version_retention::tests::shard_plan::capacity::paged::paged_six_slot_batch_last_pair_quota_failure_has_no_prefix_after_reopen ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 994 filtered out; finished in 1.05s\n\n 2026-12-29T04:17:25Z\nrun joint-case-20 0 1e34f1607f65338d600ad05c42d70bb26fa5a124fa7eac2c79deb5d2e4a98b28 \nrunning 1 test\ntest cell::store::manifest_chunk_batch_tests::single_chunk_batch_real_sqlite_full_rolls_back_pairs_and_preserves_cold_prefix ... actual SQLite error: Error { code: DiskFull, extended_code: 13 } Some(\"database or disk is full\")\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 994 filtered out; finished in 0.30s\n\n 2026-12-29T04:17:26Z\nrun joint-case-21 0 45d6b8785ad9b8086716e16c7ef7bb5e84ae83313f384a7162470447be45e995 \nrunning 1 test\ntest cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_current_read_matches_two_fresh_reads_across_owners ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 994 filtered out; finished in 2.81s\n\n 2026-12-29T04:17:29Z\nrun joint-case-22 0 022840471e9a9e73fe77da51230a6506fc01b6ca77f3c7a389393cdda9fa4a49 \nrunning 1 test\ntest cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_batched_source_matches_direct_65_and_128_chunk_plans ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 994 filtered out; finished in 9.10s\n\n 2026-12-29T04:17:39Z\nrun joint-case-23 0 eab606c12d100621a90100428646043fad5f5c0b3c53f454be2e62133af5c5cb \nrunning 1 test\ntest cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_initial_128_profile_accepts_complete_65_and_128_chunk_catalogs ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 994 filtered out; finished in 31.55s\n\n 2026-12-29T04:18:11Z\nrun joint-case-24 0 84c29b56a454b5b5e25003546cc560a560c4eae6b02212d2e131bb3244a48bd0 connection_attempts: 1, received_response_bytes: 345, record_validation_attempts: 1, rejected_records: 0, capacity_rejections: 0, rejected_bootstraps: 0 }\ncell_discovery phase=exchange ordinal=1 kind=1 last_stage=complete elapsed_ns=49519894 received_bytes=345 failure=None\ncell_discovery phase=bootstrap round=0 source=0 elapsed_ns=49618697 complete=true failure=None\ncell_discovery phase=record_validation round=0 source=0 slot=0 accepted=true failure=None\ncell_discovery phase=selection candidates=1 observation=CellDiscoveryObservationV1 { connection_attempts: 1, received_response_bytes: 345, record_validation_attempts: 1, rejected_records: 0, capacity_rejections: 0, rejected_bootstraps: 0 }\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 994 filtered out; finished in 4.21s\n\n 2026-12-29T04:18:15Z\nrun joint-case-25 101 b2e37de0a3111e3641abcd7a419fcb97dd36b55a642ea51c87790fb2cbd5906d _restart ... cell_discovery phase=exchange ordinal=1 kind=2 last_stage=reply_header elapsed_ns=204602246 received_bytes=0 failure=Some((\"io\", Some(WouldBlock), Some(11)))\n\nthread 'cell::discovery::tests::provider_identity_survives_budget_refusal_and_consumer_process_restart' (103712) panicked at crates/trnm-data-availability/src/cell/discovery/tests.rs:1445:18:\ncalled `Result::unwrap()` on an `Err` value: Io(Os { code: 11, kind: WouldBlock, message: \"Resource temporarily unavailable\" })\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\nFAILED\n\nfailures:\n\nfailures:\n    cell::discovery::tests::provider_identity_survives_budget_refusal_and_consumer_process_restart\n\ntest result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 994 filtered out; finished in 3.75s\n\n 2026-12-29T04:18:20Z\nrun joint-case-26 0 c667c2b3261ce3b40e372a29052e31d3c40f52b952ed37d5479ac284662b87f9 \nrunning 1 test\ntest cell::discovery::directory::same_clock_tests::server_lookup_reuses_only_a_confirmed_clock_and_rechecks_after_reopen ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 994 filtered out; finished in 1.19s\n\n 2026-12-29T04:18:21Z\nrun joint-case-27 0 44e9cffb8f69cb909f1748e2acb7a3e791bb76a8b6f017051d9b68d1d2178b87 \nrunning 1 test\ntest cell::discovery::directory::same_clock_tests::server_lookup_still_waits_for_commit_and_preserves_the_original_deadline ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 994 filtered out; finished in 0.39s\n\n 2026-12-29T04:18:22Z\ncodes [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 101, 0, 0]\nbegin joint-lint 2026-12-29T04:18:22Z\njoint-lint 0 2247 ae23bdec2a297cc073093ab43c099fa02ce13c25eee27493195e2efdc4867021     Checking once_cell v1.21.4\n    Checking tempfile v3.27.0\n    Checking trnm-data-availability v0.1.0 (<RUN>)\n    Finished `dev` profile [unoptimized] target(s) in 1m 26s\n 2026-12-29T04:19:49Z\ntree a2cdb87027e8783c15747e86c45e8f3ade385b9a 5694 36222\nterminal 101 a2cdb87027e8783c15747e86c45e8f3ade385b9a 2026-12-29T04:19:56Z\n\n",
+      "output_sha256": "be8b5eb074331a150356a540b83bb744c2b66fc01b9ee22a07173c0dc5b0cebb",
+      "state": "succeeded"
+    },
+    "s148joint": {
+      "exit": 0,
+      "host": "rog",
+      "job_sha256": "6884d9b63b3e36008e2e84114b872d679bd72ec4106c7b77ba798b97b1025452",
+      "locations_normalized": false,
+      "output": "tree 4da0381bd957badcffaac57f64cfb4c8eacddab9 5694 36222\ntree a2cdb87027e8783c15747e86c45e8f3ade385b9a 5694 36222\ntree 1a0be51a5e3673ec7bbe06b1677b9c6ed5412d3e 5694 36222\ninitialized ext4\nE-E-cold.log 0 1421579 439581404\nE-E-readback.log 0 1421660 None\nE-A-readback.log 0 1421689 None\nE-B-readback.log 0 1421743 None\nA-A-cold.log 0 1421785 582320131\nA-A-readback.log 0 1421867 None\nA-E-readback.log 0 1421892 None\nA-B-readback.log 0 1421921 None\nB-B-cold.log 0 1421972 323524703\nB-B-readback.log 0 1422028 None\nB-E-readback.log 0 1422030 None\nB-A-readback.log 0 1422038 None\nsealed 17437 e8b5a3a3e820f56768227ab1e949d846677c88ee4b08e64c24562ff8009613a2 12\n\n",
+      "output_sha256": "6160d1ce4079598a1646055d44d6eff20f6a227a63e64100627b4a949d731d06",
+      "state": "succeeded"
+    },
+    "s149run": {
+      "exit": 0,
+      "host": "desktop",
+      "job_sha256": "272c021bf11e08dd7e942c44da6e4911432f448bc1ed716a0cee51b73d77ae08",
+      "locations_normalized": true,
+      "output": "tree 1a0be51a5e3673ec7bbe06b1677b9c6ed5412d3e 5694 36222\nbegin staged-restore 2026-12-29T04:17:23Z\nstaged-restore 0 186 f3a2fd17c8632ed3aee1565d80de6fc4b6a9faf5d8dd76bd05d33e8fa4dada80 {\"result\": \"PASS\", \"mode\": \"--staged\", \"project\": \"trillionnium-chain\", \"packages\": 26, \"branch\": \"feature/chain-cell-transition-evidence-20261227-ce49\", \"remote_policy_mutated\": false}\n 2026-12-29T04:17:24Z\nbegin build-restore 2026-12-29T04:17:24Z\nbuild-restore 0 3313 d0cffe3cb2e9a88b312d08a6ba6a4e1b55d5b03250476e94c4575963dab5afe6 /restore/trillionnium/crates/trnm-data-availability)\n    Finished `test` profile [unoptimized] target(s) in 3m 47s\n  Executable unittests src/lib.rs (<RUN>)\n 2026-12-29T04:21:13Z\nready restore trnm_data_availability-977febcec44511c8 20dbaa1f911693fb3b9d8a046124cc810f7a4531a7f7fd1ea34671128d6bd47f 0f7d8a89a9c4aa38b7d47c9965e32185f216e2237a2d195462c6f915622c4f30 996\ntree 1a0be51a5e3673ec7bbe06b1677b9c6ed5412d3e 5694 36222\nrun restore-case-0 0 e9e456200b3d7fc8ec288d74fed7a64041993998bcbe50b95d2862d71a538d06 \nrunning 1 test\ntest cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_last_original_window_stays_atomic_after_reopen ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 995 filtered out; finished in 10.12s\n\n 2026-12-29T04:22:36Z\nrun restore-case-1 0 32927e02d38b22b3743af7fccec8d361f0635ef6ec03379815a10aba37285999 \nrunning 1 test\ntest cell::store::manifest_chunk_batch_tests::cold_codewords_preserve_all_rows_at_boundary_and_reopen_after_refusal ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 995 filtered out; finished in 0.78s\n\n 2026-12-29T04:22:37Z\nrun restore-case-2 0 0ab06c74a3dfbbe3590adb3a0f07f19771740b0ff5f2ebf0143694ae55cc1a64 \nrunning 1 test\ntest cell::retention::tests::retained_source_preserves_original_prefix_when_short_on_rows_or_bytes ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 995 filtered out; finished in 5.21s\n\n 2026-12-29T04:22:42Z\nrun restore-case-3 0 5f43fa3f218f3fa27e97f7d444092ad393fafc784795299f3313a883822d00d1 \nrunning 1 test\ntest cell::retention::tests::retained_source_cold_bytes_match_across_profile_edges ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 995 filtered out; finished in 45.84s\n\n 2026-12-29T04:23:29Z\nrun restore-case-4 0 cdfb6b344f099f2cb0581ef490050838f2bbe5949b931d9b12a651193634ed97 \nrunning 1 test\ntest cell::retention::tests::retention_population_batch_boundaries_preserve_complete_cold_bytes_and_duty ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 995 filtered out; finished in 23.23s\n\n 2026-12-29T04:23:52Z\nrun restore-case-5 0 668650419642f69ca2999a4c1760885e69c28966c0162de931ec4d30e84f484c \nrunning 1 test\ntest cell::retention::tests::retention_population_tail_quota_rolls_back_current_batch_and_keeps_cold_prefix ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 995 filtered out; finished in 4.21s\n\n 2026-12-29T04:23:57Z\nrun restore-case-6 0 a58a05f318bf20e404e5479e2ac100d4cd6056b3eab9763e538d0b9bbcf2a2ca \nrunning 1 test\ntest cell::retention::tests::retained_prefix_later_failure_preserves_first_batch_across_reopen ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 995 filtered out; finished in 2.68s\n\n 2026-12-29T04:24:00Z\nrun restore-case-7 0 01559becc537d467dd368744a0373f8266f7148b97207b79f2ad0e478dd27c46 \nrunning 1 test\ntest cell::retention::tests::retained_prefix_first_batch_quota_failure_leaves_no_manifest_after_reopen ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 995 filtered out; finished in 6.20s\n\n 2026-12-29T04:24:07Z\nrun restore-case-8 0 7f208fb35e7de0aa1d27b6414f8262a2add8eabbb3df96f9d7405b74f93f1485 \nrunning 1 test\ntest cell::retention::tests::retained_prefix_requires_ordered_members_and_original_deadline ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 995 filtered out; finished in 1.20s\n\n 2026-12-29T04:24:08Z\nrun restore-case-9 0 0665e73d4a53b436ede0011c5cbd8c7b43e0dd3fb6297ef9cf44fbc008e1e77b \nrunning 1 test\ntest cell::store::manifest_chunk_batch_tests::codeword_window_reopens_after_quota_refusal_and_idempotent_rewrite ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 995 filtered out; finished in 0.39s\n\n 2026-12-29T04:24:09Z\nrun restore-case-10 0 8eba84f27b631647f0fa0d366968f8f3667fb8036a51161ef0790efe8e9edef5 \nrunning 1 test\ntest cell::store::manifest_chunk_batch_tests::codeword_window_enforces_full_groups_combined_bytes_and_original_deadline ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 995 filtered out; finished in 0.46s\n\n 2026-12-29T04:24:10Z\nrun restore-case-11 0 3089a16e8456fa16d745535b39acdae333defcc67f8af92ac638e510f8364de8 \nrunning 1 test\ntest cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_preserves_whole_words_at_window_quota_after_reopen ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 995 filtered out; finished in 10.14s\n\n 2026-12-29T04:24:20Z\nrun restore-case-12 0 6e349fc7c0614fc25e7a155a34dd3d9421e9fac436a71e7efe45e583ceed0698 \nrunning 1 test\ntest cell::version_retention::tests::shard_plan::retained_shard_plan_read_only_prefix_survives_unpublished_retry_and_reopen ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 995 filtered out; finished in 7.69s\n\n 2026-12-29T04:24:29Z\nrun restore-case-13 0 90568afe8f134fb98700e43df2c73a8ce78326698165413cab020176cdb805c8 \nrunning 1 test\ntest cell::version_retention::tests::shard_plan::retained_shard_plan_read_only_prefix_confirms_all_reopened_codewords ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 995 filtered out; finished in 7.90s\n\n 2026-12-29T04:24:37Z\nrun restore-case-14 0 b401f31fedf04d272d9c657d4758c5743cc0ec5f77d5ffda6b2ccf23b02577b5 \nrunning 1 test\ntest cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_resume_requires_originals_and_preserves_quota ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 995 filtered out; finished in 6.27s\n\n 2026-12-29T04:24:44Z\nrun restore-case-15 0 4ba7da2be0b9e5f660c7ddb7138a347f72b5135292086af6be7dab3377472d47 \nrunning 1 test\ntest cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_resume_preserves_gaps_gate_and_funding_after_reopen ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 995 filtered out; finished in 10.86s\n\n 2026-12-29T04:24:55Z\nrun restore-case-16 0 6a98cd7a4713d144da62f28bdb757cd096e13692d9942acb5bf01280fe5d6b02 \nrunning 1 test\ntest cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_open_from_cached_request_rechecks_original_after_reopen ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 995 filtered out; finished in 1.91s\n\n 2026-12-29T04:24:57Z\nrun restore-case-17 0 ed2e0cb6aabc7528fb657c8e7aa791203cfa3489027123f0740b828a71be4f74 \nrunning 1 test\ntest cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_open_from_cached_request_requires_all_slots_without_writing ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 995 filtered out; finished in 7.06s\n\n 2026-12-29T04:25:05Z\nrun restore-case-18 0 edfaea9e022ea2c6dabb712b06e692ec2b6cd2c27d035ac8647c27efd44fe367 \nrunning 1 test\ntest cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_reuses_only_local_immutable_encodings ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 995 filtered out; finished in 3.84s\n\n 2026-12-29T04:25:09Z\nrun restore-case-19 0 2030888a23fd3c14d0c27fd636287c97a2a7ad74c2dbb09affddc9bb656b574b \nrunning 1 test\ntest cell::version_retention::tests::shard_plan::capacity::paged::paged_six_slot_batch_keeps_first_codeword_on_later_refusal_and_retry ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 995 filtered out; finished in 5.04s\n\n 2026-12-29T04:25:14Z\nrun restore-case-20 0 a03b39abd842f609217d59b7f3e60d5dbb45b1688476247d5e286f885c7e1826 \nrunning 1 test\ntest cell::version_retention::tests::shard_plan::capacity::paged::paged_six_slot_batch_last_pair_quota_failure_has_no_prefix_after_reopen ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 995 filtered out; finished in 3.37s\n\n 2026-12-29T04:25:18Z\nrun restore-case-21 0 80dbad1add92ad9d93067a0f25869d08854508f8e6f1ae3966e5aa13663afc88 \nrunning 1 test\ntest cell::store::manifest_chunk_batch_tests::single_chunk_batch_real_sqlite_full_rolls_back_pairs_and_preserves_cold_prefix ... actual SQLite error: Error { code: DiskFull, extended_code: 13 } Some(\"database or disk is full\")\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 995 filtered out; finished in 0.71s\n\n 2026-12-29T04:25:19Z\nrun restore-case-22 0 ed01574584cf96d54cc934e29f3e13d63bda3a999137797baef18eacbef3e254 \nrunning 1 test\ntest cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_current_read_matches_two_fresh_reads_across_owners ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 995 filtered out; finished in 4.27s\n\n 2026-12-29T04:25:24Z\nrun restore-case-23 101 a5a3b788db1b5e2081020d3c74cfa8b1788f291c801eba48e4aa021ab907d264 ng 1 test\ntest cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_batched_source_matches_direct_65_and_128_chunk_plans ... \nthread 'cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_batched_source_matches_direct_65_and_128_chunk_plans' (139109) panicked at crates/trnm-data-availability/src/cell/version_retention/tests/shard_plan_capacity.rs:374:14:\ncalled `Result::unwrap()` on an `Err` value: CacheWriterBusy\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\nFAILED\n\nfailures:\n\nfailures:\n    cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_batched_source_matches_direct_65_and_128_chunk_plans\n\ntest result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 995 filtered out; finished in 26.33s\n\n 2026-12-29T04:25:51Z\nrun restore-case-24 0 ae0903a50cba93f2715e9d63153a0b2a26f4add17afe99ce3538a5335c3bc4f4 \nrunning 1 test\ntest cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_initial_128_profile_accepts_complete_65_and_128_chunk_catalogs ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 995 filtered out; finished in 41.80s\n\n 2026-12-29T04:26:33Z\nrun restore-case-25 0 9a5b2e45f1daa2f1e58f50658ecd6229232105778215fbf8f63e5f682fdee8f2 connection_attempts: 1, received_response_bytes: 345, record_validation_attempts: 1, rejected_records: 0, capacity_rejections: 0, rejected_bootstraps: 0 }\ncell_discovery phase=exchange ordinal=1 kind=1 last_stage=complete elapsed_ns=72642554 received_bytes=345 failure=None\ncell_discovery phase=bootstrap round=0 source=0 elapsed_ns=72717079 complete=true failure=None\ncell_discovery phase=record_validation round=0 source=0 slot=0 accepted=true failure=None\ncell_discovery phase=selection candidates=1 observation=CellDiscoveryObservationV1 { connection_attempts: 1, received_response_bytes: 345, record_validation_attempts: 1, rejected_records: 0, capacity_rejections: 0, rejected_bootstraps: 0 }\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 995 filtered out; finished in 2.61s\n\n 2026-12-29T04:26:36Z\nrun restore-case-26 0 090211d7d888f81798a0ce5bf778c1d7b06facf70f87a5396a1867aeead7e3c3 d=1\ncell_discovery phase=exchange ordinal=1 kind=1 last_stage=complete elapsed_ns=4396787 received_bytes=345 failure=None\ncell_discovery phase=bootstrap round=0 source=0 elapsed_ns=4469136 complete=true failure=None\ncell_discovery phase=record_validation round=0 source=0 slot=0 accepted=true failure=None\ncell_discovery phase=selection candidates=1 observation=CellDiscoveryObservationV1 { connection_attempts: 1, received_response_bytes: 345, record_validation_attempts: 1, rejected_records: 0, capacity_rejections: 0, rejected_bootstraps: 0 }\nconsumer pid=143864 sequence=2 case=byte retained=1\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 995 filtered out; finished in 1.32s\n\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 995 filtered out; finished in 3.79s\n\n 2026-12-29T04:26:40Z\nrun restore-case-27 0 07611a57ed1dc677f0738840adc10a58d0ba30bf5ea8610ab54bc7b733d10852 \nrunning 1 test\ntest cell::discovery::directory::same_clock_tests::server_lookup_reuses_only_a_confirmed_clock_and_rechecks_after_reopen ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 995 filtered out; finished in 0.40s\n\n 2026-12-29T04:26:41Z\nrun restore-case-28 0 13e8c4275898887791d6cec16d11a097153afd29c1e00dc326493a7ade260166 \nrunning 1 test\ntest cell::discovery::directory::same_clock_tests::server_lookup_still_waits_for_commit_and_preserves_the_original_deadline ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 995 filtered out; finished in 0.19s\n\n 2026-12-29T04:26:42Z\ncodes [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 101, 0, 0, 0, 0, 0]\nbegin restore-lint 2026-12-29T04:26:42Z\nrestore-lint 0 2265 e25145642783187530347f60af39a5f7e488e65833506c1576d500cabca6d3b4 Checking fastrand v2.3.0\n    Checking tempfile v3.27.0\n    Checking trnm-data-availability v0.1.0 (<RUN>)\n    Finished `dev` profile [unoptimized] target(s) in 1m 11s\n 2026-12-29T04:27:54Z\ntree 1a0be51a5e3673ec7bbe06b1677b9c6ed5412d3e 5694 36222\nterminal 101 1a0be51a5e3673ec7bbe06b1677b9c6ed5412d3e 2026-12-29T04:27:56Z\n\n",
+      "output_sha256": "214fc9a23f04830886379e7946fbe62e458ff4005e04b1ab59dd2bdbdf048e67",
+      "state": "succeeded"
+    },
+    "s149stage": {
+      "exit": 0,
+      "host": "desktop",
+      "job_sha256": "b9c06b996cecdfb22eabcc2b981bf12ead5dff8ff06f57cdb90a855b2deec93b",
+      "locations_normalized": false,
+      "output": "start copy 2026-12-29T04:16:03Z\ntree a2cdb87027e8783c15747e86c45e8f3ade385b9a 5694 36222\nbegin restore-dev-2 2026-12-29T04:16:32Z\nrestore-dev-2 0 183 f51ceac1fc2202accfb96597ce1ecf1f1760dabd384bb89da4fbcdb4d41ae750 {\"result\": \"PASS\", \"mode\": \"--dev\", \"project\": \"trillionnium-chain\", \"packages\": 26, \"branch\": \"feature/chain-cell-transition-evidence-20261227-ce49\", \"remote_policy_mutated\": false}\n 2026-12-29T04:16:32Z\nedits ['trillionnium/crates/trnm-data-availability/src/cell/erasure/retained_plan.rs', 'trillionnium/crates/trnm-data-availability/src/cell/retention.rs', 'trillionnium/crates/trnm-data-availability/src/cell/retention/tests.rs', 'trillionnium/crates/trnm-data-availability/src/cell/store.rs', 'trillionnium/crates/trnm-data-availability/src/cell/version_retention/owner.rs', 'trillionnium/crates/trnm-data-availability/src/cell/version_retention/tests/shard_plan_capacity.rs']\ninput trillionnium/crates/trnm-data-availability/src/cell/store.rs b76e9565cd722d47ae06c95aaa7d546911bf93d7\ninput trillionnium/crates/trnm-data-availability/src/cell/retention.rs 3b3646771524e00cbae2a4205a062cb25034b8c1\ninput trillionnium/crates/trnm-data-availability/src/cell/retention/tests.rs 837ccf30af5fa7f12898ae6e15665c53aa48ff5b\ninput trillionnium/crates/trnm-data-availability/src/cell/version_retention/owner.rs 785ef4b82e9ab5c886d2869f9ec1b4ca5ad3d034\ninput trillionnium/crates/trnm-data-availability/src/cell/erasure/retained_plan.rs cb519f67585073e79f9c862530ad4d96e9e4afc1\ninput trillionnium/crates/trnm-data-availability/src/cell/version_retention/tests/shard_plan_capacity.rs fcfbef79cee0844e7ff6cbee27e3edc01dc6af35\ntree 1a0be51a5e3673ec7bbe06b1677b9c6ed5412d3e 5694 36222\nrestore 1a0be51a5e3673ec7bbe06b1677b9c6ed5412d3e\nprepared 1a0be51a5e3673ec7bbe06b1677b9c6ed5412d3e 2026-12-29T04:16:37Z\nbegin restore-format 2026-12-29T04:16:37Z\nrestore-format 0 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  2026-12-29T04:16:42Z\n\n",
+      "output_sha256": "e55b5df952678dff0b4efe35d3022309adcf00c0a6155c59e57fa90259c9efa7",
+      "state": "succeeded"
+    },
+    "s153rawjoint": {
+      "exit": 0,
+      "host": "desktop",
+      "job_sha256": "d97b4a7cc5805453abcd8d8614d03a686687d52ec7fccf902dba898e297d82ed",
+      "locations_normalized": false,
+      "output": "length 28\nsealed 5384 10e447459cce81c34ce97a3e9d86637bf1e2f569944a4dffdc3f7912a3874e11 24529 dda91d43d5855c2dc5a39ee8419cabaa6fcbe00e24ca94ef27e0aa52191be20a\n\n",
+      "output_sha256": "da635325b7455a02fec1fd16b2508ccf58182f9908defa5ecab967ec74a5e580",
+      "state": "succeeded"
+    },
+    "s153rawrestore": {
+      "exit": 0,
+      "host": "desktop",
+      "job_sha256": "8aca0d9f0836b90f7308c4d2ead94db0c961cb7c761208acd8dd0551657208f6",
+      "locations_normalized": false,
+      "output": "length 29\nsealed 5628 f7e8b3644127bdfc12db41acef9fe4663aa107cdfe95353e6527751b636f99ca 28474 49057a5f7cc1817301dda063a622055b5758d7b4ef5ac905b46d4a08ee0231b2\n\n",
+      "output_sha256": "cb4ab776cfbef07d8d5ba593af2cc6a5416940bd69a67132aca8df23cab7c9ef",
+      "state": "succeeded"
+    }
+  },
+  "inputs": {
+    "s139joint": {
+      "trillionnium/crates/trnm-data-availability/src/cell/cache_manifest_chunk_batch_tests.rs": "9e0b7316a254ffb4698dcadd35a06fccc58d4897",
+      "trillionnium/crates/trnm-data-availability/src/cell/discovery/directory.rs": "d983b1ad97cf0fb605708b38de0041a7b5ae5c8b",
+      "trillionnium/crates/trnm-data-availability/src/cell/discovery/transport.rs": "efeefe78e2630e9130c7fe8cbc0ff62208a2c6e8",
+      "trillionnium/crates/trnm-data-availability/src/cell/erasure/provider.rs": "0fecac2d01f153eb5fe09f267b9c9809987263f2",
+      "trillionnium/crates/trnm-data-availability/src/cell/erasure/retained_plan.rs": "7893475f126e08a4b2818669987843a2b990f0ce",
+      "trillionnium/crates/trnm-data-availability/src/cell/retention.rs": "9dfb44f779a7c83a87dcaa67539b806a0ab0d7da",
+      "trillionnium/crates/trnm-data-availability/src/cell/retention/tests.rs": "8d231a253f3854c3c3b6f018c5ed6433a8e98764",
+      "trillionnium/crates/trnm-data-availability/src/cell/store.rs": "ff3ea04c3ff03abf35863a5bd8efd381323cfad9",
+      "trillionnium/crates/trnm-data-availability/src/cell/version_retention/owner.rs": "05254c90bb5232be7394dca30fa7dea5898b1024",
+      "trillionnium/crates/trnm-pon-node/src/store/growth/tests/confirmation.rs": "f7899417267332a36d06819d3ca637a38e64a39b"
+    },
+    "s139objects": {
+      "trillionnium/crates/trnm-data-availability/src/cell/cache_manifest_chunk_batch_tests.rs": "9e0b7316a254ffb4698dcadd35a06fccc58d4897",
+      "trillionnium/crates/trnm-data-availability/src/cell/discovery/directory.rs": "d983b1ad97cf0fb605708b38de0041a7b5ae5c8b",
+      "trillionnium/crates/trnm-data-availability/src/cell/discovery/transport.rs": "efeefe78e2630e9130c7fe8cbc0ff62208a2c6e8",
+      "trillionnium/crates/trnm-data-availability/src/cell/erasure/provider.rs": "0fecac2d01f153eb5fe09f267b9c9809987263f2",
+      "trillionnium/crates/trnm-data-availability/src/cell/erasure/retained_plan.rs": "7893475f126e08a4b2818669987843a2b990f0ce",
+      "trillionnium/crates/trnm-data-availability/src/cell/retention.rs": "9dfb44f779a7c83a87dcaa67539b806a0ab0d7da",
+      "trillionnium/crates/trnm-data-availability/src/cell/retention/tests.rs": "8d231a253f3854c3c3b6f018c5ed6433a8e98764",
+      "trillionnium/crates/trnm-data-availability/src/cell/store.rs": "ff3ea04c3ff03abf35863a5bd8efd381323cfad9",
+      "trillionnium/crates/trnm-data-availability/src/cell/version_retention/owner.rs": "05254c90bb5232be7394dca30fa7dea5898b1024",
+      "trillionnium/crates/trnm-pon-node/src/store/growth/tests/confirmation.rs": "f7899417267332a36d06819d3ca637a38e64a39b"
+    },
+    "s149stage": {
+      "trillionnium/crates/trnm-data-availability/src/cell/erasure/retained_plan.rs": "cb519f67585073e79f9c862530ad4d96e9e4afc1",
+      "trillionnium/crates/trnm-data-availability/src/cell/retention.rs": "3b3646771524e00cbae2a4205a062cb25034b8c1",
+      "trillionnium/crates/trnm-data-availability/src/cell/retention/tests.rs": "837ccf30af5fa7f12898ae6e15665c53aa48ff5b",
+      "trillionnium/crates/trnm-data-availability/src/cell/store.rs": "b76e9565cd722d47ae06c95aaa7d546911bf93d7",
+      "trillionnium/crates/trnm-data-availability/src/cell/version_retention/owner.rs": "785ef4b82e9ab5c886d2869f9ec1b4ca5ad3d034",
+      "trillionnium/crates/trnm-data-availability/src/cell/version_retention/tests/shard_plan_capacity.rs": "fcfbef79cee0844e7ff6cbee27e3edc01dc6af35"
+    }
+  },
+  "lock": "86aa87b12d7299990b368a0c07b1236bce99b1f43c5f58482c2adf0266f9a25e",
+  "pins": {
+    "bazel125/clock/candidate.rs": "486d6bb82a91b31ba04dee6d9edf6600be31e5a3309ca2294064b9c4a06eb25b",
+    "cache130/parent/erasure/retained_plan.rs": "c0ce5e93a8d6bb2cd1909b1efff18be128ebf08df166678f395171b4dd06b537",
+    "cache130/parent/retention.rs": "538fa26a526d8d3ceb1c5a8205142ab3ffc3d359ebf3e75f309cdc7be8310b2d",
+    "cache130/parent/version_retention/owner.rs": "ed3672bea24dface8c55bdc145dcb092b797d609ba87fa4dd0cee485c7ccef2f",
+    "cache130/parent/version_retention/tests/shard_plan_capacity.rs": "bb5eb501bf07de8e39e4a81d43cac2a2398058384df63e3115ea91b661413164",
+    "cache130/ready/trillionnium/crates/trnm-data-availability/src/cell/erasure/retained_plan.rs": "97816179c2e781079a80aa78bc530e53416e7733b409d2fe785a7f5736b2fa06",
+    "cache130/ready/trillionnium/crates/trnm-data-availability/src/cell/retention.rs": "b0d25707db6e78cbc1dddee3313a091dcad141188722eceb497f05c6d4edfd14",
+    "cache130/ready/trillionnium/crates/trnm-data-availability/src/cell/retention/tests.rs": "15c5c02d5b47c2403e1c43d196665c53a4b14ed6c6b176e550374316ad9b1ff9",
+    "cache130/ready/trillionnium/crates/trnm-data-availability/src/cell/version_retention/owner.rs": "3f1f1059f8f71160ac479b749f35ff293ed54aab4250c8a0a4f01d84f520d390",
+    "clock131-config.json": "b6a8f1fd76a7b99d2569f7a210e0ddfcf5ed9a6dec520b64104ffcff668dc97f",
+    "clock131-published.json": "8bbfdd28164906f741cb4f4ab063591c28e88764aed69daa140d563dc8968b32",
+    "clock131-review.json": "de37ce1def250f5acdf8bf67eac0e609c7f0119ad84c540b11a725bbb9adf6b0",
+    "cold133-config.json": "cfa6f12f10ae6c248d7f88b8fcd21e916d013fdb9c3986f57383ede9d773b783",
+    "cold133-published.json": "f3e36512e716cb5fe3d101e192caa05d3fe8eb8223d7b2575e18998fa11556e1",
+    "cold133-review.json": "8745dd8c1c1023ca39aa03c08727486de523c5d8b513c450e7bcd807f3f14d12",
+    "discovery124/joint131/source/trillionnium/crates/trnm-data-availability/src/cell/discovery/directory.rs": "f55942e338030344dc8cc67bde39731c011db58c2d9afcca4d3133542a1ba63c",
+    "discovery124/joint131/source/trillionnium/crates/trnm-data-availability/src/cell/discovery/transport.rs": "1b44a17fb11c71cd38eb00f98c2c419c80de13670ee9b2dc0c869e48d9f48e0b",
+    "discovery132-config.json": "b4130235cffa50ba156dc46e25b6a25d74a010c91eb101e8c86cfaa6daa74fa1",
+    "discovery132-published.json": "c347564a423f5bfed0647cdd4fb8d80bf2f2ed3932c301605a57f377b9a3aeb0",
+    "discovery132-review.json": "de38d79c80d408171c30c68a551f026ab652c753f256b6fd51013a41c6f7a23b",
+    "four141/groups/trillionnium/crates/trnm-data-availability/src/cell/store.rs": "4ca919132e2a1377562d122d7b84bbe788b01ea08584de16b627247c3666e5f1",
+    "keep144-config.json": "4f68aa144110a6bf906750961386410a9fdfeafeab75a2a69cbab80b5ec3c34e",
+    "keep144-published.json": "b0cf96b8a4618cf9e37e3c4e5986455c3e25c5c37e5f232ad42ed6fc2b81d4be",
+    "keep144-review.json": "c80968b9ba54a0955f42409afb937d0fdd09923dc140cb9fc5ca1c5669a0db66",
+    "keep144/correct/trillionnium/crates/trnm-data-availability/src/cell/version_retention/tests/shard_plan_capacity.rs": "4928dea820ccb4e0f46dc7e66e6080a1b7e1ee299d209520caad779399d20bb6",
+    "keep144/ready/trillionnium/crates/trnm-data-availability/src/cell/retention/tests.rs": "8ce7ca44c459ddec060cde1df886ab17b45ecaf5a3afa3d2ec2957b28fbf58ec",
+    "logs/desktop-s139joint-failed.json": "d447557b0f833847145042a76ee5f39a37b259e4b8b141898fa4b76d058f6255",
+    "logs/desktop-s139objects-succeeded.json": "223825e120af9cd740dd977943a0bb16caa39115c7e419e6d80da35afedcb80b",
+    "logs/desktop-s149run-succeeded.json": "0aa437a6799e764df78487155db86ecbd6263ff22863dfb164bad3d18d7044c3",
+    "logs/desktop-s149stage-succeeded.json": "0c52b8ba1f789d586519efffb84746bc1155f23d556ff27fd55d962d4abd4d72",
+    "logs/desktop-s153rawjoint-succeeded.json": "0b3236beda0c49bb7112c40f5a49b2f099817822eb441025bbcf9870274e400a",
+    "logs/desktop-s153rawrestore-succeeded.json": "726c4b09e6c89ebcc16ccaf6389c90c0a220310fdca2168e81f71461bbef50ad",
+    "logs/rog-s148joint-succeeded.json": "25306a829776dec79f7518b81a4a3e7f6f803895d4a9a4bc511308e7d9d54f3e",
+    "redo148/desktopPrep.py": "93dec10112b67b5603f5912f6e98c8c886f4d62413241072fa0fb823fea6d2d1",
+    "redo148/desktopRun.py": "b47112c49c866ebf46e37d336c449bc85b1dcdb45e3ce536487a9e36a2f84b8e",
+    "redo148/joint153.zb64": "10e447459cce81c34ce97a3e9d86637bf1e2f569944a4dffdc3f7912a3874e11",
+    "redo148/matrix.json": "e8b5a3a3e820f56768227ab1e949d846677c88ee4b08e64c24562ff8009613a2",
+    "redo148/matrix.py": "ed91252ceb575c02d46ea5f88469040f98ae6d4c62e0db89bbee942906395f80",
+    "redo148/restore153.zb64": "f7e8b3644127bdfc12db41acef9fe4663aa107cdfe95353e6527751b636f99ca",
+    "runs/desktop-s139joint.job": "47a37f560019107f9a055859217fe28eae9446fed0f93c22c48395e06324db14",
+    "runs/desktop-s139joint.py": "ba5b25997d402b01015c5d59b6c3c07b1975af5b761cb5f7b4b5deb092a98ab9",
+    "runs/desktop-s139objects.job": "ce802cff15426d2217246ce73558f40e7e88bc39ce30fa34b72f96542ef50a02",
+    "runs/desktop-s139objects.py": "4e53d20c6276c97577d7bead4196935aa04f88fa45c9efacb5f6c7354e7a0369",
+    "runs/desktop-s149run.job": "52d2478cbb8ceb89c60343f90e4592978d706b68996378ba076722cf0a7414ba",
+    "runs/desktop-s149run.py": "676f681efee1337d34bc709cd07aee1a801efaefd9a5fe80105e86073aef307b",
+    "runs/desktop-s149stage.job": "ad6b356d42a9757e1f5cefad5cac66cb15d1abd900211d04250a93ffd1655894",
+    "runs/desktop-s149stage.py": "772db09e85e0f23a7ea980218a290c7146cae08192e1f1088f209485720c031f",
+    "runs/desktop-s153rawjoint.job": "32fa1f0a3b31f6182dd79d7c46f029c0ab83e3cb3acd19a8d7a44a0514b1891e",
+    "runs/desktop-s153rawjoint.py": "d33b58195160b871a75b89d2b096441299430826885d26815b53d6c5cdf32265",
+    "runs/desktop-s153rawrestore.job": "5f920e6f5ebf2ad7dbf361488d729e126d5ba394994bc5503e1c018d1380a7b9",
+    "runs/desktop-s153rawrestore.py": "9537d120b643ce7cd93cb5f59b8a86e2cf5081111c2f6df07eae138f3f834300",
+    "runs/rog-s148joint.job": "bae448e4d5b4efbf1be934289a9d77cf4adc50722edc3c31d711cf97a5562af4",
+    "runs/rog-s148joint.py": "dc5f52d0946c615e47c126fcba62eb2a9fcc5acf5025c99f47fefe3bd46064d9",
+    "window132/ready/trillionnium/crates/trnm-data-availability/src/cell/cache_manifest_chunk_batch_tests.rs": "eb77c20f295991900683b2b95d62461348d9ea7f57345777d70ee634d3080b5f",
+    "window132/ready/trillionnium/crates/trnm-data-availability/src/cell/erasure/provider.rs": "54198df3ff5da65630e6fa529cfddc3a6f40a06a38c369e70a3043817015a61a",
+    "window132/ready/trillionnium/crates/trnm-data-availability/src/cell/store.rs": "b052161deefd90c1a38914c0ba6cb02f02fdf38c5556ea6c5029c04ce7279465"
+  },
+  "releases": {
+    "A": {
+      "ancestor": "ee4e6ab72d9e326e04bce72b7ddd3b015d5927ad",
+      "commit": "1b2bedcd13554c7abe07aa0a37b3c27a923fe3a7",
+      "files": {
+        "trillionnium/crates/trnm-data-availability/src/cell/discovery/directory.rs": "d983b1ad97cf0fb605708b38de0041a7b5ae5c8b",
+        "trillionnium/crates/trnm-data-availability/src/cell/discovery/transport.rs": "efeefe78e2630e9130c7fe8cbc0ff62208a2c6e8"
+      },
+      "parent": "c748098f20b77034b734a8acddc3f4526d9d8030",
+      "review": {
+        "commit": "1b2bedcd13554c7abe07aa0a37b3c27a923fe3a7",
+        "exit": 0,
+        "tree": "4da0381bd957badcffaac57f64cfb4c8eacddab9"
+      },
+      "tree": "4da0381bd957badcffaac57f64cfb4c8eacddab9"
+    },
+    "B": {
+      "ancestor": "4da0381bd957badcffaac57f64cfb4c8eacddab9",
+      "commit": "f233aef5d0749e14900734eddf900bb8d12d80f9",
+      "files": {
+        "trillionnium/crates/trnm-data-availability/src/cell/cache_manifest_chunk_batch_tests.rs": "9e0b7316a254ffb4698dcadd35a06fccc58d4897",
+        "trillionnium/crates/trnm-data-availability/src/cell/erasure/provider.rs": "0fecac2d01f153eb5fe09f267b9c9809987263f2",
+        "trillionnium/crates/trnm-data-availability/src/cell/erasure/retained_plan.rs": "7893475f126e08a4b2818669987843a2b990f0ce",
+        "trillionnium/crates/trnm-data-availability/src/cell/retention.rs": "9dfb44f779a7c83a87dcaa67539b806a0ab0d7da",
+        "trillionnium/crates/trnm-data-availability/src/cell/retention/tests.rs": "8d231a253f3854c3c3b6f018c5ed6433a8e98764",
+        "trillionnium/crates/trnm-data-availability/src/cell/store.rs": "ff3ea04c3ff03abf35863a5bd8efd381323cfad9",
+        "trillionnium/crates/trnm-data-availability/src/cell/version_retention/owner.rs": "05254c90bb5232be7394dca30fa7dea5898b1024"
+      },
+      "parent": "1b2bedcd13554c7abe07aa0a37b3c27a923fe3a7",
+      "review": {
+        "commit": "f233aef5d0749e14900734eddf900bb8d12d80f9",
+        "exit": 0,
+        "tree": "a2cdb87027e8783c15747e86c45e8f3ade385b9a"
+      },
+      "tree": "a2cdb87027e8783c15747e86c45e8f3ade385b9a"
+    },
+    "E": {
+      "ancestor": "a2cdb87027e8783c15747e86c45e8f3ade385b9a",
+      "capacity_source": {
+        "file": "trillionnium/crates/trnm-data-availability/src/cell/version_retention/tests/shard_plan_capacity.rs",
+        "git_blob": "fcfbef79cee0844e7ff6cbee27e3edc01dc6af35",
+        "lines_sha256": {
+          "144": "fc55574d170ff6910988ee75c20702fa41be9c7755eeaba1b8af44ed85ae6ce8",
+          "149": "58db1b661fde1d264cd77e4f6353a93a01bf9f32907190a41d8f86874c37fdc0",
+          "156": "bd2756a42b4b8dd7b998300e1aac9d9a46870d301fa9d7e917a1bf3af1b18428",
+          "160": "0dee37e3346efebe261d14ca279c6c2c5a20072faf47bc950f8523e15814c3cc",
+          "1828": "9a4a52741390bf9b9e8e8ef383b2e48cc0594625b34a90827500ac9d4748c302",
+          "1834": "1f1889e56c424715c2a012590ff06b09863739b34142d74c1be282ac0190f492",
+          "1839": "2555cad520cf861e810d38d3b6887b024ef1d1cf76b441dd668422e2152d760d",
+          "1843": "7f39b03436e8c9edfe04bdbb430a3424ff3971395ba25e2892cad16234f92c03",
+          "1849": "5a7ff42ffda2166372c666da96447c0fcd44ab6ac2528b35faa52608a7c4e62f",
+          "1854": "3b4d265d2ce9bca56c9947b64fd2b2a7ae866ce0f0f75cb024e837c13774f606",
+          "186": "cbeaffc82ed35e441d29232e23cc9a9a7e2534008c7c547040d23634ee7267ca",
+          "355": "b111645fc6ca11219eb677aa0b361776a02165a798aa92d78bcca864d72dc3eb",
+          "369": "a6005da2b78b04c45aee9843c90fc49162dd973281018f489dbec3c8a4c5a739",
+          "370": "0eed9c917d8f4a6efbc542ca0d6dd9b3daf866d73db0f8a277e59f8faa0f8704",
+          "371": "d4674b81fcfa82f6ed1d9e4cde12166c2237f54343cb3c234aacbbd4d742da9f",
+          "373": "3117edcd136125620e510db6c7ac78aaf8c35718a31f2d47077a7d4880a054d3",
+          "374": "5841b23185fc2b035f1d1e9b28b09a6dc6525c51c30cbdb41a76ebc2adc6d381",
+          "82": "fc3727ea86c3377eaddc5e54c6150b2021ef1ed31df8e8aefa3037de99d16182"
+        }
+      },
+      "commit": "0fe983d8f9eb10f42748fe63b9a75c374d9d9756",
+      "files": {
+        "trillionnium/crates/trnm-data-availability/src/cell/erasure/retained_plan.rs": "cb519f67585073e79f9c862530ad4d96e9e4afc1",
+        "trillionnium/crates/trnm-data-availability/src/cell/retention.rs": "3b3646771524e00cbae2a4205a062cb25034b8c1",
+        "trillionnium/crates/trnm-data-availability/src/cell/retention/tests.rs": "837ccf30af5fa7f12898ae6e15665c53aa48ff5b",
+        "trillionnium/crates/trnm-data-availability/src/cell/store.rs": "b76e9565cd722d47ae06c95aaa7d546911bf93d7",
+        "trillionnium/crates/trnm-data-availability/src/cell/version_retention/owner.rs": "785ef4b82e9ab5c886d2869f9ec1b4ca5ad3d034",
+        "trillionnium/crates/trnm-data-availability/src/cell/version_retention/tests/shard_plan_capacity.rs": "fcfbef79cee0844e7ff6cbee27e3edc01dc6af35"
+      },
+      "parent": "f233aef5d0749e14900734eddf900bb8d12d80f9",
+      "review": {
+        "commit": "0fe983d8f9eb10f42748fe63b9a75c374d9d9756",
+        "exit": 0,
+        "tree": "1a0be51a5e3673ec7bbe06b1677b9c6ed5412d3e"
+      },
+      "tree": "1a0be51a5e3673ec7bbe06b1677b9c6ed5412d3e"
+    },
+    "earlier": {
+      "ancestor": "e19b20fac87a1d2b1a788cfa9bebe126cfad67a8",
+      "commit": "c748098f20b77034b734a8acddc3f4526d9d8030",
+      "files": {
+        "trillionnium/crates/trnm-pon-node/src/store/growth/tests/confirmation.rs": "f7899417267332a36d06819d3ca637a38e64a39b"
+      },
+      "parent": "2a93405a6bc565c8281553794884b08b42e735e8",
+      "review": {
+        "commit": "c748098f20b77034b734a8acddc3f4526d9d8030",
+        "exit": 0,
+        "tree": "ee4e6ab72d9e326e04bce72b7ddd3b015d5927ad"
+      },
+      "tree": "ee4e6ab72d9e326e04bce72b7ddd3b015d5927ad"
+    }
+  },
+  "schedules": {
+    "B": [
+      "cold_codewords_preserve_all_rows_at_boundary_and_reopen_after_refusal",
+      "compact_plan_source_preserves_original_prefix_when_short_on_rows_or_bytes",
+      "compact_plan_source_cold_bytes_match_across_admission_edges",
+      "retention_population_batch_boundaries_preserve_complete_cold_bytes_and_duty",
+      "retention_population_tail_quota_rolls_back_current_batch_and_keeps_cold_prefix",
+      "retained_prefix_later_failure_preserves_first_batch_across_reopen",
+      "retained_prefix_first_batch_quota_failure_leaves_no_manifest_after_reopen",
+      "retained_prefix_requires_ordered_members_and_original_deadline",
+      "codeword_window_reopens_after_quota_refusal_and_idempotent_rewrite",
+      "codeword_window_enforces_full_groups_combined_bytes_and_original_deadline",
+      "retained_shard_plan_preserves_whole_words_at_window_quota_after_reopen",
+      "retained_shard_plan_read_only_prefix_survives_unpublished_retry_and_reopen",
+      "retained_shard_plan_read_only_prefix_confirms_all_reopened_codewords",
+      "retained_shard_plan_resume_requires_originals_and_preserves_quota",
+      "retained_shard_plan_resume_preserves_gaps_gate_and_funding_after_reopen",
+      "retained_shard_plan_open_from_cached_request_rechecks_original_after_reopen",
+      "retained_shard_plan_open_from_cached_request_requires_all_slots_without_writing",
+      "retained_shard_plan_reuses_only_local_immutable_encodings",
+      "paged_six_slot_batch_keeps_first_codeword_on_later_refusal_and_retry",
+      "paged_six_slot_batch_last_pair_quota_failure_has_no_prefix_after_reopen",
+      "single_chunk_batch_real_sqlite_full_rolls_back_pairs_and_preserves_cold_prefix",
+      "retained_shard_plan_current_read_matches_two_fresh_reads_across_owners",
+      "retained_shard_plan_batched_source_matches_direct_65_and_128_chunk_plans",
+      "retained_shard_plan_initial_128_profile_accepts_complete_65_and_128_chunk_catalogs",
+      "discovery_and_cell_requests_share_original_connection_and_actual_byte_budgets",
+      "provider_identity_survives_budget_refusal_and_consumer_process_restart",
+      "server_lookup_reuses_only_a_confirmed_clock_and_rechecks_after_reopen",
+      "server_lookup_still_waits_for_commit_and_preserves_the_original_deadline"
+    ],
+    "E": [
+      "retained_shard_plan_last_original_window_stays_atomic_after_reopen",
+      "cold_codewords_preserve_all_rows_at_boundary_and_reopen_after_refusal",
+      "retained_source_preserves_original_prefix_when_short_on_rows_or_bytes",
+      "retained_source_cold_bytes_match_across_profile_edges",
+      "retention_population_batch_boundaries_preserve_complete_cold_bytes_and_duty",
+      "retention_population_tail_quota_rolls_back_current_batch_and_keeps_cold_prefix",
+      "retained_prefix_later_failure_preserves_first_batch_across_reopen",
+      "retained_prefix_first_batch_quota_failure_leaves_no_manifest_after_reopen",
+      "retained_prefix_requires_ordered_members_and_original_deadline",
+      "codeword_window_reopens_after_quota_refusal_and_idempotent_rewrite",
+      "codeword_window_enforces_full_groups_combined_bytes_and_original_deadline",
+      "retained_shard_plan_preserves_whole_words_at_window_quota_after_reopen",
+      "retained_shard_plan_read_only_prefix_survives_unpublished_retry_and_reopen",
+      "retained_shard_plan_read_only_prefix_confirms_all_reopened_codewords",
+      "retained_shard_plan_resume_requires_originals_and_preserves_quota",
+      "retained_shard_plan_resume_preserves_gaps_gate_and_funding_after_reopen",
+      "retained_shard_plan_open_from_cached_request_rechecks_original_after_reopen",
+      "retained_shard_plan_open_from_cached_request_requires_all_slots_without_writing",
+      "retained_shard_plan_reuses_only_local_immutable_encodings",
+      "paged_six_slot_batch_keeps_first_codeword_on_later_refusal_and_retry",
+      "paged_six_slot_batch_last_pair_quota_failure_has_no_prefix_after_reopen",
+      "single_chunk_batch_real_sqlite_full_rolls_back_pairs_and_preserves_cold_prefix",
+      "retained_shard_plan_current_read_matches_two_fresh_reads_across_owners",
+      "retained_shard_plan_batched_source_matches_direct_65_and_128_chunk_plans",
+      "retained_shard_plan_initial_128_profile_accepts_complete_65_and_128_chunk_catalogs",
+      "discovery_and_cell_requests_share_original_connection_and_actual_byte_budgets",
+      "provider_identity_survives_budget_refusal_and_consumer_process_restart",
+      "server_lookup_reuses_only_a_confirmed_clock_and_rechecks_after_reopen",
+      "server_lookup_still_waits_for_commit_and_preserves_the_original_deadline"
+    ],
+    "layouts": [
+      [
+        "A",
+        "step124-discovery/merge-clock131",
+        "case-floor",
+        "4da0381bd957badcffaac57f64cfb4c8eacddab9",
+        "133a31faac7c00dc1e38f1e1d1acf038edece505dc46093cce1c7bc8ccb5ac48",
+        "ee785e954484798bd6c1fdbcd0c9b5e5ef0b42a6112397e54c0ab9ad619270c4"
+      ],
+      [
+        "B",
+        "step133-joint",
+        "case-joint",
+        "a2cdb87027e8783c15747e86c45e8f3ade385b9a",
+        "933eba32ea6852c2d4f45e1cbe9e8c9c0ed21460ff785ad6bc7f825172eebba4",
+        "16041cbc2ce0271436e2d4216d8279f32420678da3d148fe899ec25dcc541fd2"
+      ],
+      [
+        "E",
+        "step144-retain",
+        "case-restore",
+        "1a0be51a5e3673ec7bbe06b1677b9c6ed5412d3e",
+        "f78344258dafa8504337c558bd85a8dd85b1216106cf1099aa4a2a3817b85162",
+        "0f7d8a89a9c4aa38b7d47c9965e32185f216e2237a2d195462c6f915622c4f30"
+      ]
+    ]
+  }
+}
