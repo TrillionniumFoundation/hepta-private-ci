@@ -1,0 +1,59 @@
+{
+  "lib91": {
+    "argv": [
+      "cargo",
+      "build",
+      "--locked",
+      "--offline",
+      "--release",
+      "-j",
+      "1",
+      "-p",
+      "trnm-data-availability",
+      "--lib",
+      "--message-format=json-render-diagnostics"
+    ],
+    "note": "compiled public M09 library",
+    "rc": 0,
+    "sha256_stderr": "62732f86801ac595d562bbd1ad49fc5428f3064d6f6df55284f9bdda6ca33493"
+  },
+  "read01": {
+    "note": "wrong workspace compiler (1.100 vs pinned 1.95)",
+    "rc": 1,
+    "sha256_stderr": "3a602a6832b01f65e2fb203d841b1430d201ef31e6bc080866a83fac669994ad"
+  },
+  "read02": {
+    "note": "private caller expected a report from prepare_cached, which returns unit",
+    "rc": 1,
+    "sha256_stderr": "f6dfe77b20080f3244797aece25b1e03cd311472cdc6bb33067b5772ba490c0c"
+  },
+  "read03": {
+    "argv": [
+      "rustc",
+      "--edition=2021",
+      "-Dwarnings",
+      "-Copt-level=3",
+      "-Cstrip=symbols",
+      "-Cdebuginfo=0",
+      "-Coverflow-checks=yes",
+      "-L",
+      "dependency=$TRIAL/target/release/deps",
+      "--remap-path-prefix=$TRIAL=/trial",
+      "--remap-path-prefix=$HOME=/local",
+      "--extern",
+      "serde=$TRIAL/target/release/deps/libserde-d8eb4a5095c50370.rlib",
+      "--extern",
+      "serde_json=$TRIAL/target/release/deps/libserde_json-b4807dfad2b2077e.rlib",
+      "--extern",
+      "sha2=$TRIAL/target/release/deps/libsha2-7455b4ba1dc2760b.rlib",
+      "--extern",
+      "trnm_data_availability=$TRIAL/target/release/libtrnm_data_availability.rlib",
+      "$TRIAL/read03/reader.rs",
+      "-o",
+      "$TRIAL/read03/reader"
+    ],
+    "note": "compiled with workspace compiler and pool.usage()",
+    "rc": 0,
+    "sha256_stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}
