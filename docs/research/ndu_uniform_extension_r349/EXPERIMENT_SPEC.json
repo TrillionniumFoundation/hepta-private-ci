@@ -1,0 +1,221 @@
+{
+  "schema": "hepta.r349.continuous-calibration-proposal.v1",
+  "status": "SOURCE_ONLY_UNEXECUTED",
+  "scope": "continuous synthetic public Markov task; no natural-media or learned-encoder qualification",
+  "parent_calibration": {
+    "source_bundle": "fd6dcbd9b584c1f7e4a907886d7ca67a60dcab8e",
+    "calibration_sha256": "705fdee7fb7d11eb50f686272a823f499c3a0fbd48c2a2df2997366f8c03aeb5",
+    "unchanged_profile": {
+      "h": "1",
+      "rho": "1",
+      "lambda": "1/4",
+      "beta": "1/4",
+      "M": "1"
+    },
+    "contraction": "4/7"
+  },
+  "state": {
+    "domain": [
+      "0",
+      "1"
+    ],
+    "distance": "absolute rational difference",
+    "complete_public_state_for_this_synthetic_task": true,
+    "finite_budget_or_deadline": false,
+    "real_task_budget_clock_must_be_added_if_present": true
+  },
+  "actions": [
+    "a0",
+    "a1",
+    "a2",
+    "STOP"
+  ],
+  "successor": {
+    "formula": "s/2+a_index/8+j/12",
+    "joint_indices": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "counts": [
+      1,
+      3,
+      3,
+      1
+    ],
+    "denominator": 8,
+    "primitive_draw": "getrandbits(3), cumulative exact integer counts",
+    "same_joint_outcome_reused_across_critics": true
+  },
+  "total_costs": {
+    "a0": "1/16",
+    "a1": "3/32",
+    "a2": "1/8"
+  },
+  "stop": "-(1-s)^2",
+  "critics": {
+    "baseline": {
+      "formula": "-(1-s)^2",
+      "lipschitz": "2"
+    },
+    "candidate": {
+      "formula": "-(1-s)/2-1/4",
+      "lipschitz": "1/2"
+    }
+  },
+  "critics_frozen_before_calibration": true,
+  "training": false,
+  "neural": false,
+  "cover": {
+    "anchors": [
+      "0/8",
+      "1/8",
+      "2/8",
+      "3/8",
+      "4/8",
+      "5/8",
+      "6/8",
+      "7/8",
+      "8/8"
+    ],
+    "radius": "1/16",
+    "nearest_tie": "smaller numeric anchor index",
+    "kernel_W1_constant": "1/2",
+    "cost_state_lipschitz": "0",
+    "backup_action_constants": {
+      "baseline": "5/7",
+      "candidate": "5/28"
+    },
+    "stop_lipschitz": "2",
+    "common_backup_lipschitz": "2",
+    "verified_geometric_cover_required": true
+  },
+  "menu": {
+    "seed": 39003,
+    "n": [
+      64,
+      4096
+    ],
+    "stream": "Random(seed+10000000+n), one stream per n; iterate anchor increasing then action a0,a1,a2",
+    "comparisons": 108,
+    "delta": "1/32",
+    "log_upper": "10",
+    "calibrator_constructor_exact_exp_gate_kept": true,
+    "baseline_policy": "a0 for every state",
+    "candidate_policy": "g1 grid max-lower including STOP, piecewise nearest-anchor extension, alphabetic action ties",
+    "root": "1/3",
+    "off_grid_reference_points": [
+      "1/16",
+      "3/16",
+      "5/16",
+      "7/16",
+      "9/16",
+      "11/16",
+      "13/16",
+      "15/16"
+    ],
+    "no_data_dependent_mesh_or_n": true
+  },
+  "phases": [
+    {
+      "name": "freeze",
+      "outputs": [
+        "TASK_AND_CRITICS.json",
+        "COVER_PROOF_BINDING.json",
+        "MENU.json"
+      ],
+      "before_any_draw": true
+    },
+    {
+      "name": "calibration",
+      "outputs": [
+        "raw/n64/anchorXX-action.bin",
+        "raw/n4096/anchorXX-action.bin",
+        "MOMENT_ROWS.jsonl",
+        "BACKUP_ROWS.jsonl"
+      ],
+      "all_raw_returned_indices_retained": true
+    },
+    {
+      "name": "policy_and_uniform_bounds",
+      "outputs": [
+        "POLICIES_FROZEN.json",
+        "UNIFORM_BOUNDS.json"
+      ],
+      "both_batches_all_policies_frozen_before_true_law_reference": true
+    },
+    {
+      "name": "reference",
+      "outputs": [
+        "TRUTH_GRID.jsonl",
+        "TRUTH_OFFGRID.jsonl",
+        "EVENT_AUDIT.jsonl"
+      ],
+      "exact_critic_fraction_values": true,
+      "truth_grid_backups_computed_once_and_reused_across_n": true,
+      "continuous_optimal_value_solve": false,
+      "reference_grid_DP_not_used_as_true_Vstar": true
+    },
+    {
+      "name": "finalize",
+      "outputs": [
+        "RESULT.json",
+        "SOURCE_BEFORE_AFTER.json",
+        "R349_CONTINUOUS_EVIDENCE.tar.gz"
+      ],
+      "negative_false_unresolved_retained": true
+    }
+  ],
+  "counts": {
+    "calibration_joint_indices": 112320,
+    "calibrated_value_terms": 224640,
+    "calibrated_backups": 108,
+    "true_grid_reference_backups": 54,
+    "true_offgrid_reference_backups": 48,
+    "true_reference_backups_max": 102,
+    "inverses_max": 210,
+    "point_roots_max": 210,
+    "point_root_steps_max": 11760,
+    "raw_batches": 54,
+    "statistical_moment_rows": 108,
+    "offgrid_interval_comparisons": 96,
+    "uniform_bound_reports": 4,
+    "root_C10_lower_bounds": 2,
+    "training": 0,
+    "backward": 0,
+    "control_optimization": 0,
+    "adoptions": 0
+  },
+  "proposed_limits": {
+    "one_work_operations": 2000000,
+    "max_integer_bits": 4096,
+    "science_seconds": 480,
+    "final_seconds": 580,
+    "provider_timeout_seconds": 600,
+    "cpu_cores": 1,
+    "address_space_bytes": 1073741824,
+    "per_output_bytes": 2097152,
+    "archive_bytes": 4194303,
+    "total_output_bytes": 8388608,
+    "task_artifact_bytes": 33554432,
+    "subprocesses": 0,
+    "network_calls": 0,
+    "pip_calls": 0
+  },
+  "failure_rules": [
+    "missing required law/critic/coverage/legality binding rejects uniform claim",
+    "confidence event false remains false with original data",
+    "incomplete raw batch remains incomplete; no automatic retry/resampling",
+    "operation/bit/IO/time caps are hard; retain first error and completed prefix",
+    "numerical interval error or undefined probability relation is not filled with zero",
+    "no change to n/mesh/Lipschitz constants/risk/cost in response to observed outcome"
+  ],
+  "not_yet_frozen": {
+    "runtime_identity": null,
+    "complete_execution_owner": null,
+    "physical_source_or_output_root": null,
+    "canonical_request": null
+  },
+  "reason_no_executable_request": "This handoff is the requested complete mathematical/menu specification plus two unimported thin modules. Actual owner/runtime/request must be separately frozen before Root dispatch."
+}
