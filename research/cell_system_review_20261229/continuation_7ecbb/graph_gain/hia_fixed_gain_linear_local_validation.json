@@ -1,0 +1,41 @@
+{
+  "schema": "hepta.cell.fixed-gain-linear-local-validation.v1",
+  "command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tools/hcsn/cell_graph_20261229",
+    "-p",
+    "test_hia_fixed_gain_linear.py",
+    "-v"
+  ],
+  "exit_code": 0,
+  "tool_wall_seconds": 0.670387706,
+  "tests_passed": 7,
+  "complete_output": "test_all_residues_and_extreme_quotients_match_independent_integer_formula (test_hia_fixed_gain_linear.LinearFixedGainTests.test_all_residues_and_extreme_quotients_match_independent_integer_formula) ... ok\ntest_build_preserves_all_frozen_workload_and_policy_bytes (test_hia_fixed_gain_linear.LinearFixedGainTests.test_build_preserves_all_frozen_workload_and_policy_bytes) ... ok\ntest_every_frozen_case_matches_original_and_expected (test_hia_fixed_gain_linear.LinearFixedGainTests.test_every_frozen_case_matches_original_and_expected) ... ok\ntest_every_product_has_a_constant_factor (test_hia_fixed_gain_linear.LinearFixedGainTests.test_every_product_has_a_constant_factor) ... ok\ntest_invalid_words_modes_and_quotient_aliases_preserve_traps (test_hia_fixed_gain_linear.LinearFixedGainTests.test_invalid_words_modes_and_quotient_aliases_preserve_traps) ... ok\ntest_missing_quotient_guard_exposes_wrap_alias (test_hia_fixed_gain_linear.LinearFixedGainTests.test_missing_quotient_guard_exposes_wrap_alias) ... ok\ntest_reversed_mode_select_is_detected_in_both_modes (test_hia_fixed_gain_linear.LinearFixedGainTests.test_reversed_mode_select_is_detected_in_both_modes) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 0.119s\n\nOK\n",
+  "source_sha256": {
+    "builder": "38b617086546fd6f0899c19333f497e3db2896a27a3d0ad166942e3fe55d85a4",
+    "tests": "345f5136b8d2ad46c801064f36a8c72bcdbf2495f393c1395e31eb56dc730368",
+    "core": "202f456a77b6592eab844bbd43eda33fe83f2a8f8c6ab7670bcb39eb9de0fd4f"
+  },
+  "frozen_cases": 512,
+  "case_counts": {
+    "returned": 399,
+    "trapped": 113
+  },
+  "independent_integer_combinations": 1280,
+  "targeted_invalid_cases": 104,
+  "operation_count": 53,
+  "byte_identical_inherited_inputs": [
+    "workload.json",
+    "objective.json",
+    "cost_policy.json",
+    "CONTRACT.json"
+  ],
+  "native_execution": false,
+  "lowering_refinement_established": false,
+  "scope": "Python Core semantic checks and algebraic equivalence only"
+}
