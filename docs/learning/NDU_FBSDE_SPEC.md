@@ -1909,6 +1909,129 @@ Memory policy evaluation uses new-task and retention benefit on held-out receivi
 Agents, not agreement between a producer's reflection and its own critic. Replay
 selection is not permission to rerun a historical effect or mutate current weights.
 
+### Verified finite output-portfolio continuation: R343
+
+The current finite-control work links an encoded initial state to an explicit
+multitarget generation curve, a fixed event law, bounded early/late allocations,
+and the same recursive NDU forward. The fixed-main audit and complete 550-path
+tree delta are recorded in
+[the R343 repository audit](../../data_audit/repository/ndu_main_9198f5_282018_r343/README_ZH.md).
+Its source and natural-modality result scopes remain distinct from the
+qualification results on this research branch.
+
+#### Same-forward state and curve parameters
+
+For the qualified profile, the encoder coordinates are \(\eta=(z,\alpha)\).
+The fixed lengths satisfy \(L_i\geq1\), initial states satisfy
+\(0\leq z_i\leq L_i-1\), and \(0<\alpha_iL_i\leq\kappa<\log2\).
+The actual generated quality is
+\[
+ h_i(s,\alpha_i)=\frac{1-e^{-\alpha_i s}}{1-e^{-\alpha_iL_i}}.
+\]
+Early state is \(z+x\); branch \(j\) late state is \(z+x+y_j\).
+Initial state does not consume this profile's declared remaining service budget.
+Initialization and encoder work still require separate physical accounting.
+
+Four deadline and four late targets may differ. Their squared-error values,
+fixed costs, fixed positive event weights, and the nested implicit NDU roots
+define one scalar forward. An initial-state partial includes all event paths;
+it equals the full early-control partial plus the early-cost partial.
+It does not subtract the continuation-budget multiplier.
+The alpha partial differentiates both numerator and normalization denominator.
+
+The [multitarget qualification](../../data_audit/qualification/ndu_multitarget_initial_282018_r342/README.md)
+completed 12 cases and 308 checks, including full twenty-coordinate support,
+independent optimization, fixed-initial and reoptimized-initial differences.
+It made no encoder or model call. The [H5 repair](../../data_audit/qualification/ndu_h5_oracle_repair_282018_r343/README.md)
+retains the original 240-of-242 failed heterogeneous run and the separately
+completed ten-check independent-root repair. The repaired wide bracket and
+near-zero log-cosh calculation do not alter the saved candidate or original gates.
+
+#### Explicit approximate-envelope control
+
+[The independently reviewed explicit bound](../../experiments/multimodal_output_portfolio/multitarget_encoder_bounds_v1/PROOF.md)
+derives finite \(\mathcal L\) and \(\mu_F>0\) from this declared profile.
+It bounds the full mixed Hessian in \((q,z,\alpha)\), including both implicit-root
+levels, and proves \(\nabla_q^2V\preceq-2\mu_F I\).
+
+For a feasible approximate control and its exact full support gap \(\Gamma\),
+strong antimonotonicity and the optimal feasible first-order condition imply
+\[
+ 2\mu_F\|\widehat q-q^*\|^2\leq\Gamma,\qquad
+ \|\partial_\eta V(\widehat q,\eta)-\nabla_\eta\max_qV(q,\eta)\|
+ \leq\mathcal L\sqrt{\Gamma/(2\mu_F)}.
+\]
+The feasible control set, event law, costs, targets, lengths and utility profile
+are fixed in this result. Moving constraints or a control-dependent law need
+their additional terms. Unique control optimality does not imply convexity
+or global optimization in neural parameters.
+
+A machine-level use requires outward bounds
+\(\overline\Gamma\geq\Gamma\), \(\mathcal L_+\geq\mathcal L\), and
+\(0<\mu_-\leq\mu_F\), plus the complete numerical partial-gradient error:
+\[
+ \|\widehat g_\eta-\nabla_\eta\max_qV\|
+ \leq\mathcal L_+\sqrt{\overline\Gamma/(2\mu_-)}
+       +\epsilon_{\rm num}.
+\]
+The error term includes curve cancellation, saved-root error, slopes, risk
+partials, accumulation and cotangent scaling. A numerical encoder Jacobian
+needs its own norm bound and pullback error. Observed F64 gaps and finite
+differences alone do not provide these outward bounds.
+
+#### Probability gradients and forecast calibration
+
+[The local-law VJP qualification](../../data_audit/qualification/ndu_local_law_vjp_282018_r343/README.md)
+completed 128 checks, including 75 finite-difference directions and two
+three-node recursive trees sharing parameters. It includes continuation,
+probability-simplex/logit and direct driver/clock/reward paths.
+The original V1 launcher failed before scientific entry because math was a
+built-in module without a file path. V2 repaired runtime identity handling
+while retaining the scientific source, menu and tolerances.
+
+The fixed two-atom example holds the true law at probability one half for
+values zero and minus one. Reducing only the predicted bad-event probability
+raises predicted NDU while true NDU is unchanged and true-law expected proper
+scores worsen. Forecast fitting therefore needs an observed-event calibration
+objective and the correct true-objective evaluation. A shared backbone can
+change forecasts even when the forecast-head weights are frozen.
+
+A same-objective envelope gradient is valid for a controller optimized under
+the same law used by its outer value. If optimization uses a forecast law and
+evaluation uses a different true law, omitting the controller response requires
+a separate justification. A utility-gradient stop at a forecast tensor must
+cover every shared path that changes that tensor.
+
+#### Native numeric leaves and integration state
+
+The [three-leaf HIA qualification](../../data_audit/qualification/ndu_hia_fp64_leaves_282018_r342/README.md)
+completed 96 native cases and five compiler/ABI contract cases.
+The [direct-division qualification](../../data_audit/qualification/ndu_hia_fp64_division_282018_r343/README.md)
+completed 118 native cases, two contracts, and a complete 568-entry journal.
+It uses direct binary64 division, with an independent integer-rounding reference.
+Rounded reciprocal multiplication is a different operation and is explicitly
+distinguished by the fixed 5/3 example.
+
+These leaves are qualified under their declared research profiles. The new
+same-forward bridge must bind actual event law, driver, root, residual acceptance,
+slope, numerator and VJP content before invoking them. Full moments,
+transcendentals, implicit-root orchestration and learned generation are still
+host responsibilities until their own native implementation and execution exist.
+
+At this checkpoint the new z/alpha adapter source is frozen and reviewed;
+its separate fixed 15-case qualification is pending execution. The shared
+80-parameter encoder's two-seed/four-arm/four-step training menu is frozen,
+with all positive and negative gains to be retained. These source/plan states
+are not counted as trained models or successful executions.
+
+Natural-image reconstruction has an observed mean-MSE gain over its MLP and
+mean-image comparisons, with adverse class results retained and unequal MAC
+budgets disclosed. The current speech reconstruction is worse than silence
+and mean-waveform baselines. The cross-book memory confirmation is worse
+than bigram and fails its declared hybrid-versus-fast gate. These original
+results identify the next quality and matched-cost comparisons; they do not
+close end-to-end multimodal foundation-model efficacy.
+
 ## 6. Data, protocol and lineage schema
 
 Canonical production protocols remain owned by `docs/contracts/CONTRACTS.json` and `docs/contracts/PROTOCOL_SCHEMAS.json`. This correction adds no unregistered field to an existing wire version.
