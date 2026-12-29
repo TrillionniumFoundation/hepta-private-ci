@@ -1,6 +1,8 @@
 use super::super::NeuronMicrobatchPlanV1;
 use super::super::NeuronSnapshotIdentityV1;
 use super::*;
+use crate::tests::FixtureError as _;
+use crate::tests::FixtureValue as _;
 use codex_hepta_contracts::FinalUseAuthority;
 use codex_hepta_contracts::FinalUseBinding;
 use codex_hepta_contracts::FinalUseError;
@@ -24,13 +26,13 @@ const Q: i64 = 1 << 24;
 const WEIGHTS: [i64; 4] = [Q, Q / 2, -Q / 4, Q];
 
 fn id(name: &str) -> StableId {
-    StableId::new(name).expect("id")
+    StableId::new(name).fixture_value("id")
 }
 fn d(name: &str) -> Digest32 {
     Digest32::of_bytes(name.as_bytes())
 }
 fn generation() -> Generation {
-    Generation::new(/*value*/ 1).expect("generation")
+    Generation::new(/*value*/ 1).fixture_value("generation")
 }
 
 fn runtime() -> NeuronModelRuntimeTupleV1 {
@@ -60,7 +62,7 @@ struct Fixture {
 
 impl Fixture {
     fn new() -> Self {
-        let now = system_unix_ms().expect("clock");
+        let now = system_unix_ms().fixture_value("clock");
         let snapshot = Arc::new(
             NeuronFrozenFeatureV1::freeze(
                 NeuronSnapshotIdentityV1 {
@@ -76,7 +78,7 @@ impl Fixture {
                 },
                 vec![Q, -Q / 2],
             )
-            .expect("snapshot"),
+            .fixture_value("snapshot"),
         );
         let request = NeuronFeatureRequestV1 {
             request_id: id("request"),
@@ -90,7 +92,7 @@ impl Fixture {
             expected_output_width: 2,
         };
         Self {
-            root: tempfile::tempdir().expect("root"),
+            root: tempfile::tempdir().fixture_value("root"),
             key: SigningKey::from_bytes(&[23; 32]),
             now,
             plan: NeuronFeaturePlanV2::freeze(
@@ -101,13 +103,13 @@ impl Fixture {
                 request,
                 runtime(),
             )
-            .expect("plan"),
+            .fixture_value("plan"),
         }
     }
 
     fn control(&self) -> DurableInferenceControl {
         DurableInferenceControl::open(self.root.path().join("control"), /*capacity*/ 8)
-            .expect("control")
+            .fixture_value("control")
     }
 
     fn authority(&self) -> FinalUseAuthority {
@@ -121,7 +123,7 @@ impl Fixture {
                 revoked_grant_ids: BTreeSet::new(),
             },
         )
-        .expect("fixture verifier")
+        .fixture_value("fixture verifier")
     }
 
     fn metrics_file(&self) -> fs::File {
@@ -131,7 +133,7 @@ impl Fixture {
             .create(true)
             .truncate(false)
             .open(self.root.path().join("metrics"))
-            .expect("metrics file")
+            .fixture_value("metrics file")
     }
 
     fn worker(&self, authority: &FinalUseAuthority) -> NeuronMicrobatchWorkerV1 {
@@ -148,10 +150,10 @@ impl Fixture {
             generation(),
             d("scope"),
             NeuronMetricsGroupCommitWriterV1::open(file, d("scope"), generation())
-                .expect("metrics"),
+                .fixture_value("metrics"),
             authority.clone(),
         )
-        .expect("worker")
+        .fixture_value("worker")
     }
 
     fn assign(&self, control: &mut DurableInferenceControl) {
@@ -163,14 +165,14 @@ impl Fixture {
                     principal_id: "subject".into(),
                     model_digest: self.plan.runtime().model_manifest_digest.to_string(),
                     payload_digest: neuron_feature_request_digest_v1(self.plan.request())
-                        .expect("digest")
+                        .fixture_value("digest")
                         .to_string(),
                     maximum_tokens: 1,
                     deadline_ms: self.now + 60_000,
                     semantic_digest: self.plan.digest().to_string(),
                 },
             )
-            .expect("submit");
+            .fixture_value("submit");
         let reserved = control
             .reserve(
                 self.now,
@@ -184,7 +186,7 @@ impl Fixture {
                     valid_until_ms: self.now + 60_000,
                 },
             )
-            .expect("reserve");
+            .fixture_value("reserve");
         control
             .assign(
                 "request",
@@ -195,7 +197,7 @@ impl Fixture {
                     assignment_digest: d("assignment").to_string(),
                 },
             )
-            .expect("assign");
+            .fixture_value("assign");
     }
 
     fn signed(&self, binding: FinalUseBinding) -> SignedFinalUseGrant {
@@ -221,7 +223,7 @@ impl Fixture {
         SignedFinalUseGrant {
             signature: self
                 .key
-                .sign(&grant.signing_bytes().expect("bytes"))
+                .sign(&grant.signing_bytes().fixture_value("bytes"))
                 .to_bytes()
                 .to_vec(),
             grant,
@@ -252,15 +254,17 @@ fn fixture_file_bytes(file: &fs::File) -> Vec<u8> {
     use std::io::Seek;
     use std::io::SeekFrom;
 
-    let mut file = file.try_clone().expect("fixture journal handle");
-    let position = file.stream_position().expect("fixture journal position");
+    let mut file = file.try_clone().fixture_value("fixture journal handle");
+    let position = file
+        .stream_position()
+        .fixture_value("fixture journal position");
     let mut bytes = Vec::new();
     let read = file
         .seek(SeekFrom::Start(0))
         .and_then(|_| file.read_to_end(&mut bytes));
     let restored = file.seek(SeekFrom::Start(position));
-    restored.expect("restore fixture journal position");
-    read.expect("fixture journal bytes");
+    restored.fixture_value("restore fixture journal position");
+    read.fixture_value("fixture journal bytes");
     bytes
 }
 
@@ -298,7 +302,7 @@ impl NeuronFeatureBackendV2 for MatrixBackend {
                     .sum::<i128>()
                     / i128::from(Q)
             })
-            .map(|value| i64::try_from(value).expect("bounded matrix"))
+            .map(|value| i64::try_from(value).fixture_value("bounded matrix"))
             .collect::<Vec<_>>();
         let mut actual_runtime = runtime();
         match &self.fault {
@@ -310,22 +314,24 @@ impl NeuronFeatureBackendV2 for MatrixBackend {
                 use std::io::SeekFrom;
                 use std::io::Write;
 
-                let mut file = file.try_clone().expect("fixture metrics handle");
-                let position = file.stream_position().expect("fixture metrics position");
+                let mut file = file.try_clone().fixture_value("fixture metrics handle");
+                let position = file
+                    .stream_position()
+                    .fixture_value("fixture metrics position");
                 let append = (|| -> std::io::Result<()> {
                     file.seek(SeekFrom::End(0))?;
                     file.write_all(&[0])?;
                     file.sync_all()
                 })();
                 let restored = file.seek(SeekFrom::Start(position));
-                restored.expect("restore fixture metrics position");
-                append.expect("partial trailing frame");
+                restored.fixture_value("restore fixture metrics position");
+                append.fixture_value("partial trailing frame");
             }
             #[cfg(unix)]
             Fault::ReceiptPermission(path) => {
                 use std::os::unix::fs::PermissionsExt;
                 fs::set_permissions(path, fs::Permissions::from_mode(0o644))
-                    .expect("change fixture permission");
+                    .fixture_value("change fixture permission");
             }
         }
         Ok(NeuronFeatureObservedV2 {
@@ -338,7 +344,7 @@ impl NeuronFeatureBackendV2 for MatrixBackend {
                 observed_memory_bytes: 32,
                 transient_allocation_bytes: 32,
                 queue_age_micros: 0,
-                latency_micros: u64::try_from(began.elapsed().as_micros()).expect("elapsed"),
+                latency_micros: u64::try_from(began.elapsed().as_micros()).fixture_value("elapsed"),
                 status: NeuronFeatureTerminalStatusV1::Succeeded,
             },
         })
@@ -357,7 +363,7 @@ fn signed_matrix_fixture_recovers_from_both_journals_without_execution_or_budget
     let mut backend = MatrixBackend::default();
     let receipt = fixture
         .run(&mut control, &mut worker, &mut backend, &signed)
-        .expect("authorized result");
+        .fixture_value("authorized result");
     assert_eq!(receipt.drive_q24, vec![3 * Q / 4, -3 * Q / 4]);
     assert_eq!(backend.calls, 1);
     assert_eq!(worker.metrics.recorded_sequence(), 2);
@@ -366,12 +372,12 @@ fn signed_matrix_fixture_recovers_from_both_journals_without_execution_or_budget
     drop(worker);
     drop(control);
     drop(authority);
-    let bytes = fs::read(fixture.root.path().join("control")).expect("bytes");
+    let bytes = fs::read(fixture.root.path().join("control")).fixture_value("bytes");
     let authority = fixture.authority();
     let mut worker = fixture.worker(&authority);
     let mut control = fixture.control();
     assert_eq!(
-        recover_neuron_feature_v2(&control, &worker, &fixture.plan).expect("readback"),
+        recover_neuron_feature_v2(&control, &worker, &fixture.plan).fixture_value("readback"),
         Some(receipt)
     );
     let mut after = MatrixBackend::default();
@@ -383,12 +389,12 @@ fn signed_matrix_fixture_recovers_from_both_journals_without_execution_or_budget
     assert_eq!(
         authority
             .claim(&signed, &fixture.plan.final_use_binding())
-            .unwrap_err(),
+            .fixture_error("called `Result::unwrap_err()` on an `Ok` value"),
         FinalUseError::AlreadyClaimed
     );
     drop(control);
     assert_eq!(
-        fs::read(fixture.root.path().join("control")).expect("bytes"),
+        fs::read(fixture.root.path().join("control")).fixture_value("bytes"),
         bytes
     );
 }
@@ -399,20 +405,25 @@ fn fresh_valid_grant_cannot_replay_a_completed_feature_after_reopen() {
     let authority = fixture.authority();
     let mut control = fixture.control();
     fixture.assign(&mut control);
-    let owner = control.get("request").cloned().expect("assigned owner");
+    let owner = control
+        .get("request")
+        .cloned()
+        .fixture_value("assigned owner");
     let mut worker = fixture.worker(&authority);
     let signed = fixture.signed(fixture.plan.final_use_binding());
     let mut backend = MatrixBackend::default();
     let receipt = fixture
         .run(&mut control, &mut worker, &mut backend, &signed)
-        .expect("durable numerical result");
+        .fixture_value("durable numerical result");
     assert_eq!(backend.calls, 1);
     assert!(!receipt.authority.grants_any());
     drop(worker);
     drop(control);
     drop(authority);
-    let control_bytes = fs::read(fixture.root.path().join("control")).expect("closed control");
-    let metric_bytes = fs::read(fixture.root.path().join("metrics")).expect("closed metrics");
+    let control_bytes =
+        fs::read(fixture.root.path().join("control")).fixture_value("closed control");
+    let metric_bytes =
+        fs::read(fixture.root.path().join("metrics")).fixture_value("closed metrics");
 
     let authority = fixture.authority();
     let mut worker = fixture.worker(&authority);
@@ -431,23 +442,24 @@ fn fresh_valid_grant_cannot_replay_a_completed_feature_after_reopen() {
     assert_eq!(worker.metrics.recorded_sequence(), 2);
     assert_eq!(control.get("request"), Some(&owner));
     assert_eq!(
-        recover_neuron_feature_v2(&control, &worker, &fixture.plan).expect("historical readback"),
+        recover_neuron_feature_v2(&control, &worker, &fixture.plan)
+            .fixture_value("historical readback"),
         Some(receipt)
     );
     // The owner cut, not an already-claimed or invalid signature, stopped replay.
     drop(
         authority
             .claim(&fresh, &fixture.plan.final_use_binding())
-            .expect("fresh signed grant remained valid and unclaimed"),
+            .fixture_value("fresh signed grant remained valid and unclaimed"),
     );
     drop(worker);
     drop(control);
     assert_eq!(
-        fs::read(fixture.root.path().join("control")).expect("closed control"),
+        fs::read(fixture.root.path().join("control")).fixture_value("closed control"),
         control_bytes
     );
     assert_eq!(
-        fs::read(fixture.root.path().join("metrics")).expect("closed metrics"),
+        fs::read(fixture.root.path().join("metrics")).fixture_value("closed metrics"),
         metric_bytes
     );
 }
@@ -458,27 +470,33 @@ fn persisted_feature_intent_rejects_a_fresh_valid_grant_after_reopen() {
     let authority = fixture.authority();
     let mut control = fixture.control();
     fixture.assign(&mut control);
-    let owner = control.get("request").cloned().expect("assigned owner");
+    let owner = control
+        .get("request")
+        .cloned()
+        .fixture_value("assigned owner");
     let mut worker = fixture.worker(&authority);
     // Follow the real V2 durability order and stop before the backend call.
     worker
         .metrics
         .record_dispatch_intent(fixture.plan.digest(), /*request_count*/ 1)
-        .expect("durable worker intent");
+        .fixture_value("durable worker intent");
     control
         .begin_neuron_feature(fixture.now, fixture.plan.request().clone(), runtime())
-        .expect("durable feature intent");
+        .fixture_value("durable feature intent");
     drop(worker);
     drop(control);
     drop(authority);
-    let control_bytes = fs::read(fixture.root.path().join("control")).expect("closed control");
-    let metric_bytes = fs::read(fixture.root.path().join("metrics")).expect("closed metrics");
+    let control_bytes =
+        fs::read(fixture.root.path().join("control")).fixture_value("closed control");
+    let metric_bytes =
+        fs::read(fixture.root.path().join("metrics")).fixture_value("closed metrics");
 
     let authority = fixture.authority();
     let mut worker = fixture.worker(&authority);
     let mut control = fixture.control();
     assert_eq!(
-        recover_neuron_feature_v2(&control, &worker, &fixture.plan).expect("unresolved intent"),
+        recover_neuron_feature_v2(&control, &worker, &fixture.plan)
+            .fixture_value("unresolved intent"),
         None
     );
     let fresh = fixture.signed_with_identity(
@@ -497,24 +515,24 @@ fn persisted_feature_intent_rejects_a_fresh_valid_grant_after_reopen() {
     assert!(
         control
             .neuron_feature_record(fixture.plan.request())
-            .expect("intent lookup")
-            .expect("persisted intent")
+            .fixture_value("intent lookup")
+            .fixture_value("persisted intent")
             .receipt
             .is_none()
     );
     drop(
         authority
             .claim(&fresh, &fixture.plan.final_use_binding())
-            .expect("fresh signed grant remained valid and unclaimed"),
+            .fixture_value("fresh signed grant remained valid and unclaimed"),
     );
     drop(worker);
     drop(control);
     assert_eq!(
-        fs::read(fixture.root.path().join("control")).expect("closed control"),
+        fs::read(fixture.root.path().join("control")).fixture_value("closed control"),
         control_bytes
     );
     assert_eq!(
-        fs::read(fixture.root.path().join("metrics")).expect("closed metrics"),
+        fs::read(fixture.root.path().join("metrics")).fixture_value("closed metrics"),
         metric_bytes
     );
 }

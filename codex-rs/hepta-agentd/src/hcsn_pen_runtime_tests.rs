@@ -269,3 +269,191 @@ async fn pen_current_registry_corruption_never_falls_back_to_cached_bytes() {
     fixture.cancellation.cancel();
     task.await.expect("join").expect("shutdown");
 }
+
+type PenTestResult<T> = Result<T, Box<dyn std::error::Error + Send + Sync>>;
+
+// Reconstruct the terminal actor, Replay store and sole artifact owner. Agentd's
+// admission state, workspace, generation and original learning sink stay live.
+async fn reopen_pen_owner(
+    mut fixture: Fixture,
+    publication: &support::Publication,
+    pins: &codex_hepta_learning_artifacts::LearningArtifactOwnerServiceConfigV1,
+    manifest_digest: Digest32,
+) -> PenTestResult<Fixture> {
+    use codex_hepta_memory::CognitiveStore;
+    use codex_hepta_memory::FederationConsumerAccess;
+    use std::sync::Arc;
+
+    assert!(fixture.owner.is_none());
+    assert!(fixture.cancellation.is_cancelled());
+    let identity = &fixture.identity;
+    let fleet = codex_hepta_paths::HeptaFleetRoot::parse(identity.fleet_root.clone())?;
+    let layout = fleet.layout().agent(fixture.source.owner_agent_id());
+    assert_eq!(Arc::strong_count(&fixture.source), 1);
+    drop(fixture.source);
+    fixture.source = Arc::new(CognitiveStore::open(&layout).await?);
+    let replay = crate::AgentdSharedReplayHostV1::new(
+        Arc::clone(&fixture.source),
+        FederationConsumerAccess::new(
+            identity.agent_id.clone(),
+            codex_hepta_memory::workspace_binding_digest(&identity.workspace),
+        ),
+        "native.terminal".into(),
+        identity.agent_id.clone(),
+    )?;
+
+    let now = crate::authbus_ingress::now_ms()?;
+    let mut config = pins.clone();
+    config.required_current_head = Some(publication.signed_head.clone());
+    config.now = now;
+    let owner = codex_hepta_learning_artifacts::LearningArtifactOwnerService::open(config)?;
+    let current = owner.current_registry_view(now)?;
+    assert!(owner.status(now).ready);
+    assert_eq!(
+        current.receipt().head_digest,
+        publication.signed_head.witness.head_digest
+    );
+    let record = current
+        .registry()
+        .manifest(&publication.manifest.artifact_id)
+        .ok_or("missing signed Pen model")?;
+    assert_eq!(record.content_digest, Digest32::of_bytes(MODEL));
+    assert_eq!(record.support_digest, manifest_digest);
+    let (bootstrap, handle) = crate::SharedTerminalRuntimeBootstrapV1::new(
+        identity.agent_id.clone(),
+        identity.spawn_generation,
+        replay,
+        Arc::clone(&fixture.learning),
+        owner,
+        /*capacity*/ 1,
+    )?;
+    fixture.config = fixture.config.with_shared_terminal_runtime(bootstrap)?;
+    fixture.owner = fixture.config.take_shared_terminal_runtime();
+    fixture.handle = handle;
+    fixture.cancellation = tokio_util::sync::CancellationToken::new();
+    Ok(fixture)
+}
+
+async fn pen_prediction(
+    fixture: &Fixture,
+    publication: &support::Publication,
+    model: crate::SharedTerminalRuntimeModelV1,
+    row: &[u8],
+) -> PenTestResult<crate::HcsnPenModelPredictionV1> {
+    let points = row[2..18].try_into()?;
+    let Reply::PenPhasePrediction(output) = fixture
+        .handle
+        .call(Request::PredictPenPhase { model, points })
+        .await?
+    else {
+        return Err("missing Pen prediction".into());
+    };
+    assert_eq!(output.authority, AuthorityPosture::DENY_ALL);
+    assert_eq!(output.artifact_id, publication.manifest.artifact_id);
+    assert_eq!(output.input_digest, Digest32::of_bytes(&points));
+    assert_eq!(
+        output.prediction.spike_count,
+        u16::from_le_bytes([row[19], row[20]])
+    );
+    for (actual, reference) in output
+        .prediction
+        .logits
+        .iter()
+        .zip(row[21..].chunks_exact(4))
+    {
+        let expected = f32::from_le_bytes(reference.try_into()?);
+        assert!((actual - expected).abs() <= 0.003);
+    }
+    Ok(output)
+}
+
+#[tokio::test]
+#[ignore = "opt in to local signed Pen model inference across terminal restarts"]
+async fn pen_reopens_original_publication_for_next_input_and_keeps_revocation() -> PenTestResult<()>
+{
+    use crate::HcsnPenModelErrorV1;
+    use crate::SharedTerminalCellError;
+    use codex_hepta_memory::CognitiveStoreError;
+
+    assert_eq!(
+        Digest32::of_bytes(MODEL).to_string(),
+        "2efca33c1270f0f38ca8489db93dbc4ca3326111a48700a3014efe792dcc4f74"
+    );
+    assert_eq!(
+        Digest32::of_bytes(ROWS).to_string(),
+        "284a5cc89d5de03322252d533c2d444b7a44ebc210d200e7afe23561a3507e10"
+    );
+    let (mut fixture, pins) = Fixture::with_artifact_pins(WitnessMode::Writable).await;
+    let publication = publish(&mut fixture, MODEL, |_| {}).await;
+    fixture.state.mark_app_server_ready()?;
+    let task = fixture.start();
+    let mut rows = ROWS[12..].chunks_exact(61);
+    let first_row = rows.next().ok_or("first frozen input")?;
+    let next_row = rows.next().ok_or("next frozen input")?;
+    let model = load(&fixture, &publication).await;
+    let first = pen_prediction(&fixture, &publication, model.clone(), first_row).await?;
+    fixture.cancellation.cancel();
+    task.await??;
+    drop(model);
+
+    let mut fixture = Box::pin(reopen_pen_owner(
+        fixture,
+        &publication,
+        &pins,
+        first.manifest_digest,
+    ))
+    .await?;
+    fixture
+        .source
+        .revalidate_shared_experience(&publication.source)
+        .await?;
+    let task = fixture.start();
+    let model = load(&fixture, &publication).await;
+    let next = pen_prediction(&fixture, &publication, model.clone(), next_row).await?;
+    assert_ne!(next.input_digest, first.input_digest);
+    assert_eq!(next.manifest_digest, first.manifest_digest);
+    assert_eq!(
+        pen_prediction(&fixture, &publication, model, first_row).await?,
+        first
+    );
+    let access = CognitiveAccess::agent_private(fixture.source.owner_agent_id().clone());
+    fixture
+        .source
+        .revoke_shared_experience(&access, &publication.source)
+        .await?;
+    fixture.cancellation.cancel();
+    task.await??;
+
+    let mut fixture = Box::pin(reopen_pen_owner(
+        fixture,
+        &publication,
+        &pins,
+        first.manifest_digest,
+    ))
+    .await?;
+    assert!(matches!(
+        fixture
+            .source
+            .revalidate_shared_experience(&publication.source)
+            .await,
+        Err(CognitiveStoreError::AccessDenied(_))
+    ));
+    let task = fixture.start();
+    let result = fixture.handle.call(publication.request()).await;
+    fixture.cancellation.cancel();
+    task.await??;
+    assert!(matches!(
+        result,
+        Err(Error::PenPhase(HcsnPenModelErrorV1::Source(
+            SharedTerminalCellError::Source(CognitiveStoreError::AccessDenied(_))
+        )))
+    ));
+    assert!(crate::authbus_ingress::now_ms()? < publication.manifest.expires_at);
+    println!(
+        "PEN_REOPEN publication=1 actors=3 pinned_reopens=2 distinct_rows=2 repeated_equal=true replay_revoked=true cold_load=access_denied authority=deny_all"
+    );
+    Ok(())
+}
+
+#[path = "hcsn_pen_process_tests.rs"]
+mod process;

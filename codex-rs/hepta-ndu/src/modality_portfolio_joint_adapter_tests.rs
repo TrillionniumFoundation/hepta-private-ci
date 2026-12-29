@@ -402,7 +402,10 @@ fn public_research_menu_tracks_joint_owner_acknowledgments() {
         .unwrap();
 
     let sealed = owner.snapshot();
-    assert_eq!(owner.eligible_actions(), Err(crate::Mp1PortfolioError::Sealed));
+    assert_eq!(
+        owner.eligible_actions(),
+        Err(crate::Mp1PortfolioError::Sealed)
+    );
     assert_eq!(owner.snapshot(), sealed);
     assert_eq!(owner.profile_digest(), profile_digest);
 }

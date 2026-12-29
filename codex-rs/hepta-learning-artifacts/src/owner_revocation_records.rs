@@ -2,9 +2,23 @@
 
 use super::*;
 use crate::DatasetRevocationRequest;
+use crate::DatasetRevocationSummary;
 
 pub(super) const DIRECTORY: &str = "dataset-revocations-v1";
 const MAGIC: &str = "HEPTA-ARTIFACT-DATASET-REVOCATION-CHECKPOINT-V1";
+
+/// Owner-returned record of a persisted revocation and signed registry successor.
+/// Public receipt fields alone are not authority; readers verify original CURRENT.
+/// This is not source-outbox acknowledgement, erasure, selection or activation.
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct DatasetRevocationPublicationReceiptV1 {
+    pub operation_id: StableId,
+    pub summary: DatasetRevocationSummary,
+    pub registry_receipt: RegistrySnapshotReceipt,
+    pub witness_receipt: RegistryHeadWitnessReceipt,
+    pub acknowledged_at: u64,
+    pub authority: AuthorityPosture,
+}
 
 #[derive(Clone, Copy, Debug, Eq, Ord, PartialEq, PartialOrd)]
 pub(super) enum Phase {
@@ -158,7 +172,7 @@ impl Checkpoint {
 }
 
 /// Scan a bounded new family without changing interpretation of old checkpoints.
-fn latest(root: &Path) -> Result<Vec<Checkpoint>, ArtifactOwnerHostError> {
+pub(super) fn latest(root: &Path) -> Result<Vec<Checkpoint>, ArtifactOwnerHostError> {
     let path = root.join(DIRECTORY);
     let metadata = match fs::symlink_metadata(&path) {
         Ok(metadata) => metadata,

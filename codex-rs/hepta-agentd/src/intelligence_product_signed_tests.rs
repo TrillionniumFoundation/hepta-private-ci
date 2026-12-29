@@ -129,3 +129,43 @@ async fn signed_input_cannot_install_host_trust_or_change_actual_context() {
         ))
     ));
 }
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn signed_ordinary_run_observes_separate_longitudinal_selection_without_effect() {
+    let (value, trust) = signed_fixture();
+    let legal = build_legal_candidates(value.request.legal_candidates.clone())
+        .expect("fixed test action set before admission");
+    let directory = tempfile::tempdir().expect("directory");
+    let path = directory.path().join("authority.json");
+    write_authority_file(
+        &path,
+        &value.owners,
+        value.request.snapshot.revocation_frontier_digest(),
+    );
+    let runner = AgentdIntelligenceProductRunnerV1::new(path, authority_verifier())
+        .expect("runner")
+        .with_evaluation_trust(trust)
+        .expect("host-root trust");
+    let mut coordinator = product_test_coordinator();
+    let admitted = runner
+        .prepare_and_admit(&mut coordinator, value.request, value.inputs)
+        .await
+        .expect("ordinary signed preparation and run admission");
+    let AgentdIntelligenceAdmittedOutcomeV1::Ready {
+        prepared,
+        run_receipt,
+    } = &admitted
+    else {
+        panic!("ordinary signed fixture must be ready");
+    };
+    assert_eq!(run_receipt.phase, crate::RunPhase::ContextAttached);
+    assert_eq!(run_receipt.run_id, prepared.run_snapshot().run_id);
+    assert_eq!(
+        run_receipt.compilation_receipt_digest.as_deref(),
+        Some(prepared.envelope.envelope_digest.to_string().as_str())
+    );
+    let before = admitted.clone();
+    crate::cross_owner_terminal::observe_admitted_for_selection(prepared, &legal).await;
+    assert_eq!(admitted, before);
+    eprintln!("B05_OBSERVE v2_ready=true context_attached=true admitted_unchanged=true");
+}

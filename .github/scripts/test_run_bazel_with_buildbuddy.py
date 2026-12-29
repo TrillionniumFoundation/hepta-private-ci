@@ -256,6 +256,195 @@ class RunBazelWithBuildBuddyTest(unittest.TestCase):
             )
         )
 
+    def test_private_macos_v8_keeps_rbe_with_downloader_fallback(self) -> None:
+        env = {
+            "GITHUB_ACTIONS": "true",
+            "GITHUB_REPOSITORY": "TrillionniumFoundation/hepta-private-ci",
+            "RUNNER_OS": "macOS",
+            "BUILDBUDDY_API_KEY": "test-only-token",
+            "CODEX_BAZEL_BIN": "test-bazel",
+        }
+        for cpu, platform, target in (
+            ("x64", "macos_amd64", "x86_64_apple_darwin"),
+            ("arm64", "macos_arm64", "aarch64_apple_darwin"),
+        ):
+            for sandbox in (False, True):
+                with self.subTest(cpu=cpu, sandbox=sandbox):
+                    pair = "sandbox_release_pair" if sandbox else "release_pair"
+                    args = [
+                        "--noexperimental_remote_repo_contents_cache",
+                        "build",
+                        f"--platforms=@llvm//platforms:{platform}",
+                        "--config=rusty-v8-upstream-libcxx",
+                        f"--config=v8-target-{cpu}",
+                        f"//third_party/v8:rusty_v8_{pair}_{target}",
+                        "--build_metadata=COMMIT_SHA=frozen-test-head",
+                    ]
+                    if not sandbox:
+                        args.append("--config=v8-release-compat")
+                    args.append("--config=ci-macos")
+                    self.assertEqual(
+                        run_bazel_with_buildbuddy.bazel_command(*args, env=env),
+                        [
+                            "test-bazel",
+                            *args[:2],
+                            "--config=buildbuddy-generic-rbe",
+                            "--remote_header=x-buildbuddy-api-key=test-only-token",
+                            "--experimental_remote_downloader_local_fallback",
+                            *args[2:],
+                        ],
+                    )
+
+    def test_downloader_fallback_preserves_caller_policy_and_program_arguments(
+        self,
+    ) -> None:
+        env = {
+            "GITHUB_ACTIONS": "true",
+            "GITHUB_REPOSITORY": "TrillionniumFoundation/hepta-private-ci",
+            "RUNNER_OS": "macOS",
+            "BUILDBUDDY_API_KEY": "test-only-token",
+        }
+        for options in (
+            ["--experimental_remote_downloader=grpcs://caller.example"],
+            ["--noexperimental_remote_downloader_local_fallback"],
+            ["--experimental_remote_downloader_local_fallback=false"],
+            ["--remote_executor", "grpcs://caller.example"],
+            ["--remote_cache=grpcs://caller.example"],
+            ["--remote_header=x-caller=unchanged"],
+            ["--bes_upload_mode=wait_for_upload_complete"],
+            ["--config=custom"],
+            ["--bazelrc=caller.bazelrc"],
+            ["--strategy=CppCompile=remote"],
+        ):
+            with self.subTest(options=options):
+                args = ["build", "--config=ci-macos", *options, "//tool:target"]
+                self.assertEqual(
+                    run_bazel_with_buildbuddy.bazel_args_with_remote_config(args, env),
+                    [
+                        "build",
+                        "--config=buildbuddy-generic-rbe",
+                        "--remote_header=x-buildbuddy-api-key=test-only-token",
+                        *args[1:],
+                    ],
+                )
+        args = [
+            "run",
+            "--config=ci-macos",
+            "//tool:main",
+            "--",
+            "--noexperimental_remote_downloader_local_fallback",
+        ]
+        self.assertEqual(
+            run_bazel_with_buildbuddy.bazel_args_with_remote_config(args, env),
+            [
+                "run",
+                "--config=buildbuddy-generic-rbe",
+                "--remote_header=x-buildbuddy-api-key=test-only-token",
+                "--experimental_remote_downloader_local_fallback",
+                *args[1:],
+            ],
+        )
+
+    def test_downloader_fallback_does_not_change_other_tenants_or_local_calls(
+        self,
+    ) -> None:
+        env = {
+            "GITHUB_ACTIONS": "true",
+            "GITHUB_EVENT_NAME": "push",
+            "GITHUB_REPOSITORY": "TrillionniumFoundation/hepta-private-ci",
+            "RUNNER_OS": "macOS",
+            "BUILDBUDDY_API_KEY": "test-only-token",
+        }
+        for change, config in (
+            ({"GITHUB_ACTIONS": "false"}, "buildbuddy-generic-rbe"),
+            ({"GITHUB_REPOSITORY": "contributor/codex"}, "buildbuddy-generic-rbe"),
+            ({"GITHUB_REPOSITORY": "openai/codex"}, "buildbuddy-openai-rbe"),
+            ({"RUNNER_OS": "other"}, "buildbuddy-generic-rbe"),
+        ):
+            with self.subTest(change=change):
+                self.assertEqual(
+                    run_bazel_with_buildbuddy.bazel_args_with_remote_config(
+                        ["build", "--config=ci-macos", "//tool:target"], env | change
+                    ),
+                    [
+                        "build",
+                        f"--config={config}",
+                        "--remote_header=x-buildbuddy-api-key=test-only-token",
+                        "--config=ci-macos",
+                        "//tool:target",
+                    ],
+                )
+
+    def test_private_rbe_cli_preserves_each_child_exit_without_retry(self) -> None:
+        with TemporaryDirectory(prefix="bazel rbe status ") as directory:
+            root = Path(directory)
+            log = root / "argv.jsonl"
+            probe = root / "probe.py"
+            probe.write_text(
+                "import json, os, sys\n"
+                "from pathlib import Path\n"
+                "with Path(os.environ['PROBE_LOG']).open('a', encoding='utf-8') as out:\n"
+                "    out.write(json.dumps(sys.argv[1:]) + '\\n')\n"
+                "print('child diagnostic preserved', file=sys.stderr)\n"
+                "sys.exit(int(os.environ['PROBE_EXIT']))\n",
+                encoding="utf-8",
+            )
+            executable = root / ("bazel.cmd" if os.name == "nt" else "bazel")
+            executable.write_text(
+                f'@"{sys.executable}" "{probe}" %*\n'
+                if os.name == "nt"
+                else f'#!/bin/sh\nexec "{sys.executable}" "{probe}" "$@"\n',
+                encoding="utf-8",
+            )
+            executable.chmod(0o755)
+            env = {
+                key: value
+                for key, value in os.environ.items()
+                if not key.startswith(
+                    ("BAZEL_", "BUILDBUDDY_", "CODEX_BAZEL_", "GITHUB_")
+                )
+            }
+            env.update(
+                GITHUB_ACTIONS="true",
+                GITHUB_REPOSITORY="TrillionniumFoundation/hepta-private-ci",
+                RUNNER_OS="macOS",
+                BUILDBUDDY_API_KEY="test-only-token",
+                CODEX_BAZEL_BIN=str(executable),
+                PROBE_LOG=str(log),
+            )
+            args = [
+                "--noexperimental_remote_repo_contents_cache",
+                "build",
+                "--config=ci-macos",
+                "--build_metadata=NOTE=with space",
+                "//third_party/v8:pair",
+            ]
+            expected = [
+                *args[:2],
+                "--config=buildbuddy-generic-rbe",
+                "--remote_header=x-buildbuddy-api-key=test-only-token",
+                "--experimental_remote_downloader_local_fallback",
+                *args[2:],
+            ]
+            for index, status in enumerate((0, 2, 37), 1):
+                with self.subTest(status=status):
+                    result = subprocess.run(
+                        [
+                            sys.executable,
+                            str(Path(run_bazel_with_buildbuddy.__file__)),
+                            *args,
+                        ],
+                        env=env | {"PROBE_EXIT": str(status)},
+                        check=False,
+                        capture_output=True,
+                        text=True,
+                        timeout=30,
+                    )
+                    self.assertEqual(result.returncode, status, result.stderr)
+                    self.assertIn("child diagnostic preserved", result.stderr)
+                    calls = [json.loads(line) for line in log.read_text().splitlines()]
+                    self.assertEqual(calls, [expected] * index)
+
     def test_native_availability_profile_preserves_caller_remote_policy(self) -> None:
         env = {
             "GITHUB_ACTIONS": "true",

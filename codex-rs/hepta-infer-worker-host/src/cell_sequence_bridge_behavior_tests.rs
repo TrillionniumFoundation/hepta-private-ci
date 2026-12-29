@@ -1,5 +1,9 @@
 use super::*;
 
+#[cfg(target_os = "linux")]
+#[path = "cell_sequence_bridge_readback_tests.rs"]
+mod child_readback;
+
 #[tokio::test]
 async fn nonassigned_ordinary_owner_is_rejected_before_cell_pending_or_issuer_contact()
 -> issuer::Result<()> {
@@ -23,7 +27,7 @@ async fn nonassigned_ordinary_owner_is_rejected_before_cell_pending_or_issuer_co
     host.assign(&mut control, &plan);
     let revision = control
         .get(host.context.request_id.as_str())
-        .expect("owner")
+        .fixture_value("owner")
         .revision;
     control.cancel(host.context.request_id.as_str(), revision)?;
     let before = fs::read(host.root.path().join("cell-journal"))?;
@@ -106,13 +110,13 @@ async fn cell_deadline_and_queue_are_checked_after_durable_intents_before_arithm
                         }
                         assert!(
                             fs::metadata(host.root.path().join("control"))
-                                .expect("control")
+                                .fixture_value("control")
                                 .len()
                                 > before.0.len() as u64
                         );
                         assert!(
                             fs::metadata(host.root.path().join("metrics"))
-                                .expect("metrics")
+                                .fixture_value("metrics")
                                 .len()
                                 > before.1.len() as u64
                         );
@@ -132,7 +136,7 @@ async fn cell_deadline_and_queue_are_checked_after_durable_intents_before_arithm
         assert!(
             control
                 .neuron_feature_record(plan.request())?
-                .expect("original intent")
+                .fixture_value("original intent")
                 .receipt
                 .is_none()
         );
@@ -294,7 +298,7 @@ async fn cold_pending_recovers_original_two_wal_result_without_reexecution() -> 
                     resources: NeuronHostResourceSampleV1::default(),
                     prepared,
                 },
-                || times.next().expect("three original samples")
+                || times.next().fixture_value("three original samples")
             )
             .await,
         Err(CellSequenceBridgeErrorV1::Cell(
@@ -304,10 +308,10 @@ async fn cold_pending_recovers_original_two_wal_result_without_reexecution() -> 
     server.await??;
     let original = control
         .neuron_feature_record(plan.request())?
-        .expect("full record")
+        .fixture_value("full record")
         .receipt
         .clone()
-        .expect("result");
+        .fixture_value("result");
     assert_eq!(run.snapshot(&input.scope)?.revision, 0);
     let bytes = original_bytes(&host)?;
     drop(run);
@@ -337,6 +341,23 @@ async fn cold_pending_recovers_original_two_wal_result_without_reexecution() -> 
             .is_err()
     );
     assert_eq!(original_bytes(&host)?, bytes);
+    #[cfg(target_os = "linux")]
+    {
+        let snapshot = reopened.snapshot(&input.scope)?;
+        let checkpoint = snapshot.checkpoint.ok_or("missing recovered checkpoint")?;
+        assert_eq!(receipt.checkpoint_after, checkpoint.digest());
+        drop(reopened);
+        child_readback::compare_fresh_process(&host, &receipt, &checkpoint)?;
+        assert_eq!(original_bytes(&host)?, bytes);
+        assert!(
+            tokio::time::timeout(Duration::from_millis(50), listener.accept())
+                .await
+                .is_err()
+        );
+        println!(
+            "HEPTA_CELL_COLD_READER current=true receipt_debug_digest_equal=true checkpoint_digest_equal=true revision=1 journal_unchanged=true witness_unchanged=true control_unchanged=true metrics_unchanged=true acquire_unchanged=true contacts=0"
+        );
+    }
     println!(
         "HEPTA_CELL_ASYNC_RECOVER original_queue_us=20 numerical_executions=1 committed_ticks=1 new_socket_contacts=0"
     );
@@ -401,13 +422,13 @@ async fn real_cell_inputs_change_numeric_output_and_commit_original_bound_receip
                         // original Cell clock is sampled at the actual backend boundary.
                         assert!(
                             fs::metadata(host.root.path().join("control"))
-                                .expect("control")
+                                .fixture_value("control")
                                 .len()
                                 > before.0.len() as u64
                         );
                         assert!(
                             fs::metadata(host.root.path().join("metrics"))
-                                .expect("metrics")
+                                .fixture_value("metrics")
                                 .len()
                                 > before.1.len() as u64
                         );
@@ -429,7 +450,7 @@ async fn real_cell_inputs_change_numeric_output_and_commit_original_bound_receip
         assert_eq!(
             run.snapshot(&input.scope)?
                 .checkpoint
-                .expect("committed state")
+                .fixture_value("committed state")
                 .sequence(),
             1
         );

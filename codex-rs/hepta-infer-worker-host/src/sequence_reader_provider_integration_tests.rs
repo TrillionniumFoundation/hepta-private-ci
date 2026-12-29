@@ -6,6 +6,7 @@ mod async_host;
 
 use super::*;
 use crate::neuron_microbatch::recover_neuron_feature_v2;
+use crate::tests::FixtureError as _;
 use codex_hepta_contracts::FinalUseAuthority;
 use codex_hepta_contracts::FinalUseError;
 use codex_hepta_contracts::FinalUseGrant;
@@ -31,9 +32,9 @@ struct Host {
 impl Host {
     fn new(expiry: u64) -> Self {
         Self {
-            root: tempfile::tempdir().expect("host files"),
+            root: tempfile::tempdir().fixture_value("host files"),
             key: SigningKey::from_bytes(&[37; 32]),
-            now: unix_ms().expect("clock"),
+            now: unix_ms().fixture_value("clock"),
             context: context(expiry),
         }
     }
@@ -49,7 +50,7 @@ impl Host {
                 revoked_grant_ids: BTreeSet::new(),
             },
         )
-        .expect("existing verifier")
+        .fixture_value("existing verifier")
     }
 
     fn worker(&self, authority: &FinalUseAuthority) -> NeuronMicrobatchWorkerV1 {
@@ -59,22 +60,22 @@ impl Host {
             .create(true)
             .truncate(false)
             .open(self.root.path().join("metrics"))
-            .expect("metrics");
-        let generation = Generation::new(/*value*/ 1).expect("generation");
+            .fixture_value("metrics");
+        let generation = Generation::new(/*value*/ 1).fixture_value("generation");
         NeuronMicrobatchWorkerV1::new_authorized(
             self.context.worker_id.clone(),
             generation,
             self.context.scope_digest,
             NeuronMetricsGroupCommitWriterV1::open(file, self.context.scope_digest, generation)
-                .expect("metrics owner"),
+                .fixture_value("metrics owner"),
             authority.clone(),
         )
-        .expect("worker")
+        .fixture_value("worker")
     }
 
     fn control(&self) -> DurableInferenceControl {
         DurableInferenceControl::open(self.root.path().join("control"), /*capacity*/ 8)
-            .expect("control")
+            .fixture_value("control")
     }
 
     fn assign(&self, control: &mut DurableInferenceControl, plan: &NeuronFeaturePlanV2) {
@@ -86,14 +87,14 @@ impl Host {
                     principal_id: "subject".into(),
                     model_digest: plan.runtime().model_manifest_digest.to_string(),
                     payload_digest: neuron_feature_request_digest_v1(plan.request())
-                        .expect("request digest")
+                        .fixture_value("request digest")
                         .to_string(),
                     maximum_tokens: 1,
                     deadline_ms: self.context.deadline_unix_ms,
                     semantic_digest: plan.digest().to_string(),
                 },
             )
-            .expect("submit");
+            .fixture_value("submit");
         let reserved = control
             .reserve(
                 self.now,
@@ -107,7 +108,7 @@ impl Host {
                     valid_until_ms: self.context.deadline_unix_ms,
                 },
             )
-            .expect("reserve");
+            .fixture_value("reserve");
         control
             .assign(
                 self.context.request_id.as_str(),
@@ -118,7 +119,7 @@ impl Host {
                     assignment_digest: d("fixture assignment").to_string(),
                 },
             )
-            .expect("assign");
+            .fixture_value("assign");
     }
 
     fn signed(&self, plan: &NeuronFeaturePlanV2) -> SignedFinalUseGrant {
@@ -135,7 +136,7 @@ impl Host {
         SignedFinalUseGrant {
             signature: self
                 .key
-                .sign(&grant.signing_bytes().expect("signing bytes"))
+                .sign(&grant.signing_bytes().fixture_value("signing bytes"))
                 .to_bytes()
                 .to_vec(),
             grant,
@@ -150,7 +151,7 @@ fn actual_loaded_artifact_and_executable_run_numerical_reader_and_recover_both_w
         (vec![Q, 0, 0, Q], 10_485_760),
         (vec![0, Q, Q, 0], 5_592_405),
     ] {
-        let expiry = unix_ms().expect("clock") + 60_000;
+        let expiry = unix_ms().fixture_value("clock") + 60_000;
         let source = sequence(
             identity(FeatureModalityV3::Text),
             values,
@@ -161,23 +162,23 @@ fn actual_loaded_artifact_and_executable_run_numerical_reader_and_recover_both_w
         let host = Host::new(expiry);
         let bytes = artifact_bytes(source.identity(), /*width*/ 2);
         let path = host.root.path().join("selected-head.json");
-        fs::write(&path, &bytes).expect("host artifact");
+        fs::write(&path, &bytes).fixture_value("host artifact");
         let selected = Digest32::of_bytes(&bytes);
         let config = SequenceReaderHostConfigV1 {
             model_id: id("loaded-reader"),
             maximum_attention_pairs: 3,
         };
         let reader = SequenceReaderProviderV1::bind(
-            LoadedSequenceHeadV1::load(File::open(&path).expect("selected file"), selected)
-                .expect("verified artifact"),
+            LoadedSequenceHeadV1::load(File::open(&path).fixture_value("selected file"), selected)
+                .fixture_value("verified artifact"),
             Arc::clone(&source),
             runtime.clone(),
             config.clone(),
         )
-        .expect("bound provider");
-        let plan = reader.freeze_plan(&host.context).expect("full plan");
+        .fixture_value("bound provider");
+        let plan = reader.freeze_plan(&host.context).fixture_value("full plan");
         // A later path change cannot change the already loaded parameter object.
-        fs::write(&path, b"replaced after immutable load").expect("replace fixture path");
+        fs::write(&path, b"replaced after immutable load").fixture_value("replace fixture path");
         let authority = host.authority();
         let mut worker = host.worker(&authority);
         let mut control = host.control();
@@ -192,7 +193,7 @@ fn actual_loaded_artifact_and_executable_run_numerical_reader_and_recover_both_w
                 signed: &signed,
                 resources: NeuronHostResourceSampleV1::default(),
             })
-            .expect("actual provider under existing FinalUse");
+            .fixture_value("actual provider under existing FinalUse");
         assert_eq!(receipt.drive_q24, vec![expected]);
         assert_eq!(receipt.runtime_tuple, reader.runtime().clone());
         assert!(receipt.observed_memory_bytes > 0);
@@ -200,7 +201,7 @@ fn actual_loaded_artifact_and_executable_run_numerical_reader_and_recover_both_w
         assert_eq!(
             authority
                 .claim(&signed, &plan.final_use_binding())
-                .unwrap_err(),
+                .fixture_error("called `Result::unwrap_err()` on an `Ok` value"),
             FinalUseError::AlreadyClaimed
         );
         println!(
@@ -217,24 +218,30 @@ fn actual_loaded_artifact_and_executable_run_numerical_reader_and_recover_both_w
         drop(worker);
         drop(control);
         drop(authority);
-        fs::write(&path, &bytes).expect("restore separately retained selected artifact");
+        fs::write(&path, &bytes).fixture_value("restore separately retained selected artifact");
         let reloaded = SequenceReaderProviderV1::bind(
-            LoadedSequenceHeadV1::load(File::open(&path).expect("original artifact"), selected)
-                .expect("cold load"),
+            LoadedSequenceHeadV1::load(
+                File::open(&path).fixture_value("original artifact"),
+                selected,
+            )
+            .fixture_value("cold load"),
             source,
             runtime.clone(),
             config,
         )
-        .expect("same provider material");
-        let rebuilt = reloaded.freeze_plan(&host.context).expect("same plan");
+        .fixture_value("same provider material");
+        let rebuilt = reloaded
+            .freeze_plan(&host.context)
+            .fixture_value("same plan");
         assert_eq!(rebuilt.digest(), plan.digest());
         let authority = host.authority();
         let mut worker = host.worker(&authority);
         let mut control = host.control();
-        let before = fs::read(host.root.path().join("control")).expect("control bytes");
-        let metric_before = fs::read(host.root.path().join("metrics")).expect("metrics bytes");
+        let before = fs::read(host.root.path().join("control")).fixture_value("control bytes");
+        let metric_before =
+            fs::read(host.root.path().join("metrics")).fixture_value("metrics bytes");
         assert_eq!(
-            recover_neuron_feature_v2(&control, &worker, &rebuilt).expect("joint readback"),
+            recover_neuron_feature_v2(&control, &worker, &rebuilt).fixture_value("joint readback"),
             Some(receipt)
         );
         assert!(matches!(
@@ -250,11 +257,11 @@ fn actual_loaded_artifact_and_executable_run_numerical_reader_and_recover_both_w
             ))
         ));
         assert_eq!(
-            fs::read(host.root.path().join("control")).expect("control bytes"),
+            fs::read(host.root.path().join("control")).fixture_value("control bytes"),
             before
         );
         assert_eq!(
-            fs::read(host.root.path().join("metrics")).expect("metrics bytes"),
+            fs::read(host.root.path().join("metrics")).fixture_value("metrics bytes"),
             metric_before
         );
     }
@@ -263,7 +270,7 @@ fn actual_loaded_artifact_and_executable_run_numerical_reader_and_recover_both_w
 #[test]
 fn changed_host_scope_or_ndu_cannot_reuse_the_original_selection_or_consume_its_grant() {
     let _runtime = runtime_profile();
-    let expiry = unix_ms().expect("clock") + 60_000;
+    let expiry = unix_ms().fixture_value("clock") + 60_000;
     let reader = provider(
         sequence(
             identity(FeatureModalityV3::Text),
@@ -275,7 +282,9 @@ fn changed_host_scope_or_ndu_cannot_reuse_the_original_selection_or_consume_its_
         3,
     );
     let host = Host::new(expiry);
-    let plan = reader.freeze_plan(&host.context).expect("selected plan");
+    let plan = reader
+        .freeze_plan(&host.context)
+        .fixture_value("selected plan");
     let authority = host.authority();
     let mut worker = host.worker(&authority);
     let mut control = host.control();
@@ -301,7 +310,7 @@ fn changed_host_scope_or_ndu_cannot_reuse_the_original_selection_or_consume_its_
         assert_eq!(
             control
                 .neuron_feature_record(plan.request())
-                .expect("record"),
+                .fixture_value("record"),
             None
         );
     }
@@ -314,23 +323,7 @@ fn changed_host_scope_or_ndu_cannot_reuse_the_original_selection_or_consume_its_
             signed: &signed,
             resources: NeuronHostResourceSampleV1::default(),
         })
-        .expect("original one-shot grant");
-}
-
-/// Extracts an ordinary-turn fixture value with its original failure label.
-trait TurnFixtureValue<T> {
-    #[track_caller]
-    fn fixture_value(self, label: &str) -> T;
-}
-
-impl<T, E: std::fmt::Debug> TurnFixtureValue<T> for Result<T, E> {
-    #[track_caller]
-    fn fixture_value(self, label: &str) -> T {
-        match self {
-            Ok(value) => value,
-            Err(error) => panic!("{label}: {error:?}"),
-        }
-    }
+        .fixture_value("original one-shot grant");
 }
 
 impl Host {

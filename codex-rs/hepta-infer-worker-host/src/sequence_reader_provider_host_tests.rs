@@ -1,4 +1,5 @@
 use super::*;
+use crate::tests::FixtureValue as _;
 use codex_hepta_infer_core::sequence_feature_v3::FeatureCoordinatesV3;
 use codex_hepta_infer_core::sequence_feature_v3::FeatureModalityV3;
 use codex_hepta_infer_core::sequence_feature_v3::FeatureSequenceIdentityV3;
@@ -11,7 +12,7 @@ use std::sync::OnceLock;
 const Q: i64 = 1 << 24;
 
 fn id(value: &str) -> StableId {
-    StableId::new(value).expect("id")
+    StableId::new(value).fixture_value("id")
 }
 fn d(value: &str) -> Digest32 {
     Digest32::of_bytes(value.as_bytes())
@@ -25,21 +26,21 @@ fn runtime_profile() -> SequenceReaderRuntimeV1 {
             // using the standard Linux utility rather than self-validating
             // against the same Rust implementation twice.
             let image = format!("/proc/{}/exe", std::process::id());
-            let metadata = std::fs::metadata(&image).expect("actual process image");
+            let metadata = std::fs::metadata(&image).fixture_value("actual process image");
             assert!(metadata.is_file() && metadata.len() <= 2 * 1024 * 1024 * 1024);
             let output = std::process::Command::new("sha256sum")
                 .arg(image)
                 .output()
-                .expect("Linux coreutils sha256sum");
+                .fixture_value("Linux coreutils sha256sum");
             assert!(output.status.success());
-            let text = String::from_utf8(output.stdout).expect("digest output");
+            let text = String::from_utf8(output.stdout).fixture_value("digest output");
             let digest = text
                 .split_whitespace()
                 .next()
-                .expect("digest")
+                .fixture_value("digest")
                 .parse::<Digest32>()
-                .expect("selected image digest");
-            SequenceReaderRuntimeV1::bootstrap(digest).expect("independent host selection")
+                .fixture_value("selected image digest");
+            SequenceReaderRuntimeV1::bootstrap(digest).fixture_value("independent host selection")
         })
         .clone()
 }
@@ -50,7 +51,7 @@ fn identity(modality: FeatureModalityV3) -> FeatureSequenceIdentityV3 {
             principal_id: id("subject"),
             purpose_id: id("reader"),
             scope_id: id("scope"),
-            generation: Generation::new(/*value*/ 1).expect("generation"),
+            generation: Generation::new(/*value*/ 1).fixture_value("generation"),
             authority_epoch: 1,
             encoder_digest: d("encoder"),
             tokenizer_digest: d("tokenizer"),
@@ -82,13 +83,13 @@ fn artifact_bytes(identity: &FeatureSequenceIdentityV3, width: usize) -> Vec<u8>
         "modality": match identity.modality { FeatureModalityV3::Text => "text", FeatureModalityV3::Video => "video", _ => panic!("test modality") },
         "attention":"causal", "query_q24":first, "key_q24":last,
         "value_q24":first, "local_q24":last, "bias_q24":0
-    })).expect("real parameter artifact")
+    })).fixture_value("real parameter artifact")
 }
 
 fn loaded(bytes: &[u8]) -> LoadedSequenceHeadV1 {
-    let mut file = tempfile::tempfile().expect("artifact file");
-    file.write_all(bytes).expect("artifact bytes");
-    LoadedSequenceHeadV1::load(file, Digest32::of_bytes(bytes)).expect("selected head")
+    let mut file = tempfile::tempfile().fixture_value("artifact file");
+    file.write_all(bytes).fixture_value("artifact bytes");
+    LoadedSequenceHeadV1::load(file, Digest32::of_bytes(bytes)).fixture_value("selected head")
 }
 
 fn sequence(
@@ -108,7 +109,7 @@ fn sequence(
             Arc::from(mask),
             Arc::from(coordinates),
         )
-        .expect("immutable sequence"),
+        .fixture_value("immutable sequence"),
     )
 }
 
@@ -123,7 +124,7 @@ fn provider(sequence: Arc<ImmutableFeatureSequenceV3>, cap: u64) -> SequenceRead
             maximum_attention_pairs: cap,
         },
     )
-    .expect("bind provider")
+    .fixture_value("bind provider")
 }
 
 fn context(expiry: u64) -> SequenceReaderPlanContextV1 {
@@ -146,7 +147,7 @@ fn actual_executable_selection_is_stable_and_source_fingerprint_is_not_an_execut
     );
     let original = runtime_profile();
     let again = SequenceReaderRuntimeV1::bootstrap(original.executable_digest())
-        .expect("same actual image");
+        .fixture_value("same actual image");
     assert_eq!(original, again);
     assert_ne!(original.executable_digest(), original.source_fingerprint());
     assert_eq!(
@@ -158,7 +159,7 @@ fn actual_executable_selection_is_stable_and_source_fingerprint_is_not_an_execut
 #[test]
 fn original_mask_coordinates_expiry_and_work_cap_are_bound_to_actual_requests_and_plans() {
     let identity = identity(FeatureModalityV3::Video);
-    let expiry = unix_ms().expect("clock") + 60_000;
+    let expiry = unix_ms().fixture_value("clock") + 60_000;
     let base = sequence(
         identity.clone(),
         vec![Q, 0, 0, 0],
@@ -203,7 +204,7 @@ fn original_mask_coordinates_expiry_and_work_cap_are_bound_to_actual_requests_an
         provider(base, /*cap*/ 4),
     ];
     let context = context(expiry);
-    let original_plan = original.freeze_plan(&context).expect("plan");
+    let original_plan = original.freeze_plan(&context).fixture_value("plan");
     assert_eq!(original_plan.final_use_binding().subject_id, "subject");
     assert_eq!(original_plan.request(), &original.request(id("request")));
     for changed in variants {
@@ -212,7 +213,7 @@ fn original_mask_coordinates_expiry_and_work_cap_are_bound_to_actual_requests_an
             original_plan.final_use_binding(),
             changed
                 .freeze_plan(&context)
-                .expect("changed plan")
+                .fixture_value("changed plan")
                 .final_use_binding()
         );
     }
@@ -221,7 +222,7 @@ fn original_mask_coordinates_expiry_and_work_cap_are_bound_to_actual_requests_an
 #[test]
 fn complete_wire_limit_and_actual_attention_budget_are_checked_without_truncation() {
     let identity = identity(FeatureModalityV3::Text);
-    let expiry = unix_ms().expect("clock") + 60_000;
+    let expiry = unix_ms().fixture_value("clock") + 60_000;
     let exact = sequence(
         identity.clone(),
         vec![0; 512],

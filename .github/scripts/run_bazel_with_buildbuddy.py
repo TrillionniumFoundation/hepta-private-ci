@@ -132,8 +132,10 @@ def uses_remote_execution(args: Sequence[str]) -> bool:
     return any(arg in REMOTE_EXECUTION_CONFIGS for arg in args[:separator_idx])
 
 
-def is_private_native_invocation(args: Sequence[str], env: Mapping[str, str]) -> bool:
-    """Keep cache-only availability defaults out of caller-owned remote policies."""
+def is_private_managed_invocation(
+    args: Sequence[str], env: Mapping[str, str], *, allowed_configs: set[str]
+) -> bool:
+    """Keep availability defaults out of caller-owned remote policies."""
     if (
         env.get("GITHUB_ACTIONS") != "true"
         or env.get("GITHUB_REPOSITORY") != PRIVATE_CI_REPOSITORY
@@ -149,7 +151,7 @@ def is_private_native_invocation(args: Sequence[str], env: Mapping[str, str]) ->
                 if idx + 1 == len(prefix):
                     return False
                 value = prefix[idx + 1]
-            if value not in NATIVE_CI_CONFIGS:
+            if value not in allowed_configs:
                 return False
         if option in {
             "--bazelrc",
@@ -189,7 +191,9 @@ def remote_config(args: Sequence[str], env: Mapping[str, str]) -> str | None:
     config = OPENAI_REMOTE_CONFIG if uses_openai_host(env) else GENERIC_REMOTE_CONFIG
     if uses_remote_execution(args):
         config += "-rbe"
-    elif config == GENERIC_REMOTE_CONFIG and is_private_native_invocation(args, env):
+    elif config == GENERIC_REMOTE_CONFIG and is_private_managed_invocation(
+        args, env, allowed_configs=NATIVE_CI_CONFIGS
+    ):
         config = PRIVATE_NATIVE_REMOTE_CONFIG
     return config
 
@@ -342,6 +346,16 @@ def bazel_args_with_remote_config(
             f"--config={config}",
             f"--remote_header=x-buildbuddy-api-key={api_key}",
         ]
+        if config == f"{GENERIC_REMOTE_CONFIG}-rbe" and is_private_managed_invocation(
+            args,
+            env,
+            allowed_configs=NATIVE_CI_CONFIGS
+            | {option.removeprefix("--config=") for option in REMOTE_EXECUTION_CONFIGS},
+        ):
+            # Repository downloads can use their original URLs and checksums
+            # when BuildBuddy's downloader/capabilities endpoint is unavailable.
+            # Keep the selected remote executor, action cache, BES and exit status.
+            remote_args.append("--experimental_remote_downloader_local_fallback")
 
         # Insert immediately after the Bazel command. This keeps wrapper-added
         # options out of positional payloads and lets later CI configs override

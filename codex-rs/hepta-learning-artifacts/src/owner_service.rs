@@ -50,6 +50,11 @@ pub use request_store::FsOwnerDurableStoreV1;
 pub use request_store::OwnerDurableStoreV1;
 pub use request_store::OwnerJournalBindingV1;
 pub use request_store::OwnerJournalError;
+#[path = "owner_service_revocation.rs"]
+mod revocation;
+
+#[path = "owner_service_provenance_restore.rs"]
+mod provenance_restore;
 
 #[derive(Clone, Debug)]
 pub struct LearningArtifactOwnerServiceConfigV1 {
@@ -141,13 +146,16 @@ impl LearningArtifactOwnerService {
         };
         let draining = host.has_durable_drain(config.storage_binding)?;
         let registry = host.recover_current_registry(config.now)?;
-        let recovery = host.recovery_required_operations()?;
+        let mut recovery: Vec<_> = host
+            .recovery_required_operations()?
+            .into_iter()
+            .map(|checkpoint| checkpoint.operation_id)
+            .collect();
+        recovery.extend(host.pending_dataset_revocations()?);
         if recovery.len() > 1 {
             return Err(LearningArtifactOwnerServiceError::RecoveryConflict);
         }
-        let recovery_required = recovery
-            .first()
-            .map(|checkpoint| checkpoint.operation_id.clone());
+        let recovery_required = recovery.first().cloned();
         Ok(Self {
             host,
             withdrawal_registry: config.withdrawal_registry,
@@ -386,6 +394,7 @@ impl LearningArtifactOwnerService {
         request: &LearningArtifactPublishRequestV1,
         payload: &PublicationPayloadV1<'_>,
     ) -> Result<ArtifactPublicationReceiptV1, LearningArtifactOwnerServiceError> {
+        self.host.require_no_pending_dataset_revocation()?;
         self.validate_request(request)?;
         payload.validate_bytes(request)?;
 
@@ -421,9 +430,10 @@ impl LearningArtifactOwnerService {
                 return Err(LearningArtifactOwnerServiceError::RequestMismatch);
             }
         }
-        let predecessor = self
-            .host
-            .recover_registry_by_head(request.expected_registry_predecessor_head)?;
+        let predecessor = self.host.recover_registry_from_current_chain(
+            request.expected_registry_predecessor_head,
+            request.now,
+        )?;
         let mut staged = predecessor.clone();
         // Pure preview: invalid content, signature, lineage or head must not
         // leave a Prepared checkpoint that blocks subsequent valid operations.

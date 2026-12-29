@@ -234,6 +234,8 @@ impl Fixture {
 }
 
 impl Fixture {
+    // Shared fixtures are compiled separately by binaries that need different owner operations.
+    #[allow(dead_code)]
     pub(super) fn recover_writer(
         &self,
         limit: usize,
