@@ -158,6 +158,9 @@ fn main() {
     if std::env::var_os("CARGO_FEATURE_COMPACT_RETENTION").is_some() {
         link_native("compact_retention");
     }
+    if std::env::var_os("CARGO_FEATURE_COMPACT_LOSS_ACCOUNTING").is_some() {
+        link_native("compact_loss_accounting");
+    }
     if std::env::var_os("CARGO_FEATURE_INFERENCE_JOURNAL_BUDGET").is_some() {
         link_native("inference_journal_budget");
     }

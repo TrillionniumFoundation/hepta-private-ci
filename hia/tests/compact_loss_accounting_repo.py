@@ -194,6 +194,7 @@ def prepare(args, work, report):
         "codex-rs/hepta-compact-engine/src/lib.rs", "codex-rs/hepta-compact-engine/Cargo.toml",
         "codex-rs/utils/hia-native/src/compact_loss_accounting.rs",
         "codex-rs/utils/hia-native/src/lib.rs", "codex-rs/utils/hia-native/src/borrowed.rs",
+        "codex-rs/utils/hia-native/build.rs",
         "codex-rs/utils/hia-native/Cargo.toml", *OWNER_PATHS.values(),
         *{"hia/tests/fixtures/compact_loss_accounting/" + name for name in
           (*WRAPPERS, "driver_admission.rs.txt", "manifest.json", "source_commit.txt")},
