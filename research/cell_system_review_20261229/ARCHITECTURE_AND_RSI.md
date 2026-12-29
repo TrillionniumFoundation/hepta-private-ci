@@ -61,7 +61,7 @@ MEM 内部还应分开“已经接受的事实”和“可被新证据更新的 
 
 需要重构的重点是：
 
-1. **执行接口从固定 Sparse 过渡到有类型的内核／状态组合。** 本轮已整合25份 typed/mixed 核心源文件，348项测试及三个直接消费者编译通过；实际消费者安装、异质历史查询及全部学习接口仍待接通。不能将接口绑定和恢复测试当成七种自然任务能力。
+1. **执行接口从固定 Sparse 过渡到有类型的内核／状态组合。** 本轮已整合25份 typed/mixed 核心源文件，随后加入 V2 数值核和 typed 历史查询；最新历史读取阶段363项测试及三个直接消费者编译通过。实际消费者安装及全部学习接口仍待接通。不能将接口绑定和恢复测试当成七种自然任务能力。
 2. **装配入口与实际 provider 接通。** RSI 分支已有原子 bootstrap，但真实 invocation provider、独立 outcome 采集、学习 adapter 仍须来自实际部署。已有 Arc 身份／trust 校验应继续使用。
 3. **建立普通请求的学习事务。** 从真实 Decision、执行结果、独立 Outcome、守恒 Credit，到冻结数据、候选、独立比较、采用或保持、下一次实际消费和冷恢复，逐段保留 owner 身份。
 4. **将预测／记忆／控制的专用学习接口接到有类型后继。** 目前泛型执行不等于 `propose_cell_update` 已泛型化，更不等于所有 role-bound kernel 已有训练和采用路径。
@@ -115,6 +115,33 @@ E_x(k)\le\eta^k E_x(0)+\frac{1-\eta^k}{1-\eta}(\beta M+\epsilon).
 
 权重编辑可以在有边界的局部位置提供快速候选，但应与梯度法、闭式读出和无编辑基线比较。能编辑权重、能通过数值验证、能改善独立未来任务是三个验收层。当前不能由 HCSN 的解析结构推导“BP 已可全面退役”。
 
+#### 4.2.1 有限 NDU 参考与数值 Cell 如何接到同一决策合同
+
+新增主线的有限非线性 NDU 求解器已经提供一个明确参考：固定一维周期状态、三个动作及有界时间网格；转移非负、实际噪声协方差可逆、隐式根唯一且 Z 通道满足单调门时，有限 Bellman 归纳覆盖全部非预见历史策略。固定源的 ROG 资格和本轮独立只读复核见 [NDU_MAIN_INCREMENT.md](validation/NDU_MAIN_INCREMENT.md)。其根预算不覆盖全部浮点舍入、连续离散化或学习近似误差；进入 Cell 图时应将这些误差项分别加入。
+
+下面给出数值状态误差影响动作的一个条件性桥梁。对有限动作集合，设真实分数为 `Q(s,a)`，实现分数为 `Qhat(shat,a)`。假设在明确的状态域内，每个动作的 Q 对状态具有共同的无穷范数 Lipschitz 常数 L，且实现近似满足统一误差 δ。若 `||shat-s||_inf <= epsilon`，则三角不等式直接给出
+
+\[
+\max_a|\widehat Q(\widehat s,a)-Q(s,a)|\le E:=\delta+L\epsilon.
+\]
+
+令 `ahat` 为实现选中的最大分动作。若实现最大分与所有其他动作的分差 `gammahat>2E`，那么对任意 `a!=ahat`：
+
+\[
+Q(s,\widehat a)-Q(s,a)
+\ge\widehat Q(\widehat s,\widehat a)-\widehat Q(\widehat s,a)-2E>0.
+\]
+
+所以这次动作与真实最大分动作一致。没有该分离条件时，仍有单步分数损失
+
+\[
+0\le\max_a Q(s,a)-Q(s,\widehat a)\le2E.
+\]
+
+这里 ε 可以在**同输入、同初态、同时间**的已证明范围内取 Temporal V2 的投影误差界；若 Q 使用物理 Q24 尺度，应把 `<1.629` 乘以 `2^-24`。输入先经其他编码或缩放时，还须加入相应误差／Lipschitz 因子。有限 NDU 的根项、读出近似项和机器数值项分别贡献 δ，不能把单一根残差当作整个 δ。
+
+对动作又影响后续 drive 的反馈系统，可在共同外部创新、确定的同动作输入生成和相同初态假设下归纳：只要前面动作一致，下一步仍具有同输入 trace 条件；本步再由上述分差门证明动作一致。这个归纳只持续到第一个无法证明分离的时刻。它提供将数值界接入 CTRL 验收的方式，尚未给出当前任务的 L、统一 δ 或所有时刻的分差，因此没有据此关闭闭环误差或 RSI 缺口。
+
 ### 4.3 RSI 的可识别评价
 
 最新 RSI 分支已提供 [improver_identifiability](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/4c70ce172c273b4acd582653c9253a76ae28609f/research/cell_rsi_audit_20261228/improver_identifiability) 的四格协议及可运行消费者。应复用其完整范围和错误预算，不另造一套相冲突的评分器。
@@ -145,7 +172,9 @@ E_x(k)\le\eta^k E_x(0)+\frac{1-\eta^k}{1-\eta}(\beta M+\epsilon).
 
 ## 6. 基于 HIA 的下一阶段开发计划
 
-当前 live HIA discovery 声明可用的 x86-64 direct backend 和有界执行能力，同时编译器 owner 仍为 hosted Python，whole-worker self-hosted 与 whole-native-delivery qualification 为 false。该 observation 是接口发现，不是本轮新执行的 HIA kernel。完整记录应与本轮验证材料一起读。
+初始 live HIA discovery 声明可用的 x86-64 direct backend 和有界执行能力，同时编译器 owner 仍为 hosted Python，whole-worker self-hosted 与 whole-native-delivery qualification 为 false。随后本轮完成完整 V2 limb Core 的实际 admission、shared ELF 构建和 encoding check，详见 [hia/EXECUTION.md](temporal_v2/hia/EXECUTION.md)。Core 自反等价与同实现编码重派生均不提供 Rust/oracle 到实际机器的独立语义证明。当前 borrowed-byte entry 未取得 lowering_refinement，正常 evaluate 按 required claim 被拒，512向量准备数不能写成执行通过数。
+
+下一项具体 HIA 工程是为这一确切程序补齐独立验证支持：双 borrowed range 与实际 wrapper、102轮有界循环及421操作、u64进借位／checked算术／wrap编码的机器语义，最后绑定 Core／object／ELF／ABI 生成可被原流程消费的精化结果。源码级算术复核已经完成，见 [HIA_TEMPORAL_REVIEW.md](validation/HIA_TEMPORAL_REVIEW.md)；该复核和有限数据准备都不替代现有 gate。接口支持完成后才继续同一冻结 workload 和完整 Cell 接入。
 
 建议先把 HIA 用在测得成本高、语义明确的数值核及稳定 ABI 上。迁移期间，已有 Rust owner／journal 继续负责持久一致性，HIA 输出进入同一候选和评价链。保留的是模块职责、持久协议和恢复语义，并不要求实现语言永远保留 Rust；后续 HIA owner 必须在同一持久数据与故障模型下完成等价迁移，再替换对应实现。完成数值内核不等于完成训练、部署或 RSI。
 
