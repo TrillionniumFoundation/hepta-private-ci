@@ -1482,9 +1482,11 @@ two seeds and four arms. Its original scientific elapsed time was
 historical training and eight historical development worlds; it is not a
 fresh holdout. Evaluation NDU was -0.3084306880803501 and
 -0.3031079149534322. Both remain below fixed STOP (-0.2798380716 and
--0.2782784827) and train-mean STOP (-0.1001494329571866). The full 1433-file
-physical index is retained; complete archive transfer is a distinct recovery
-step and does not rerun the experiment.
+-0.2782784827) and train-mean STOP (-0.1001494329571866). The full 1433-file physical index is retained. Its complete 24,963,573-byte
+archive has been recovered across 381 pinned pages, verified against the
+original SHA256 and all 1434 archive members, and retained in
+[Library](https://chatgpt.com/library?file_id=libfile_fde3_f-d3d275b7c7748191a794cc4eae85a97c_8da960a3c0b48191a74898256d846263&account_id=personal).
+This transfer did not rerun the experiment.
 
 The [separate public-cohort run](../../data_audit/qualification/ndu_public_cohort_c7fa_282018_r338/README.md)
 completed 6 initializations, 200 forwards, 192 backwards and 192 updates.
@@ -1526,11 +1528,85 @@ The stochastic actor value is bounded above by its path-score average and
 by the best deterministic public path; neither bound is a parameter-global
 optimality claim. The generator gap relative to mean STOP remains signed.
 
-A separately frozen saved-data analyzer will select each path only on the
-training law and evaluate that same path on the historical evaluation law.
-Its evaluation argmax is only a post-hoc upper bound. Primary binary64
-scores preserve one flow per original edge; the real semigroup identity
-does not imply bitwise identity with a single exp(depth*kappa) flow.
+The frozen saved-data analyzer has executed 68,914 comparisons across 36
+families with zero model calls. All eight snapshots select STOP for all four
+cues using only the training law. Their same selected policies are evaluated
+on the historical evaluation law; its separate evaluation argmax remains a
+post-hoc upper bound. At the two final NDU snapshots, actor-to-fixed-generator
+control gaps are 0.04923303497685934 and 0.04367871961884141. Signed
+fixed-generator-to-mean-STOP gaps are 0.15889014646311003 and
+0.15916976477666944. The larger saved generator gaps are retained; the old
+evaluation data do not become a new holdout. Primary binary64 scores retain
+one flow per original edge; the real semigroup identity does not imply
+bitwise identity with a single exp(depth*kappa) flow.
+The [unchanged saved analyzer](../../experiments/multimodal_output_portfolio/public_tree_control_v1/saved_analysis/source/public_tree/)
+and original ANALYSIS SHA256
+74267e820199d4f2169c2b8f6a72f48391b8ef929d3503d181eb7b3ccaa8b6dc
+bind these results.
+
+#### Direct scalar control and complete-policy curvature
+
+The [scalar qualification](../../data_audit/qualification/ndu_scalar_recourse_282018_r342/README_ZH.md)
+executed all 80 frozen cases and passed all 1233 checks: 62 complete profiles,
+124 predetermined full20D SLSQP starts, 1240 independent gradient-difference
+coordinates and 38998 explicit support vertices. Maximum observed candidate
+Gamma is 3.341632526243643e-13; maximum value difference from those SLSQP
+results is 1.2434497875801753e-13. All 87 archive members were recovered with
+their original size, hash and CRC. Actual execution used existing ROG CPU
+Python3.14.4/NumPy2.3.5/SciPy1.16.3 after normal Colab/Kaggle routes reported
+unavailable. There were zero model calls and zero training updates.
+
+This covers the original homogeneous four-process, two-date, complete
+eight-event non-entropic NDU model. The
+[complete-policy curvature proof](../../experiments/multimodal_output_portfolio/scalar_recourse_v1/FULL_POLICY_CURVATURE_ZH.md)
+provides a positive strong-concavity constant on each admitted profile and
+a uniform positive bound on the frozen 62-profile menu. For a genuinely
+feasible policy and exact complete residual, distance to the unique optimizer
+is at most sqrt(Gamma/mu). Observed F64 residuals and toleranced feasibility
+do not supply an outward rounding bound by themselves.
+
+#### Heterogeneous outputs, simultaneous targets and encoder initial states
+
+The [heterogeneous reduction](../../experiments/multimodal_output_portfolio/heterogeneous_recourse_v1/THEORY_ZH.md)
+allows unequal rates, prices and a non-product eight-event law. Its one-hot
+late decision reduces analytically while early allocation remains coupled.
+
+The independently reviewed
+[multiple-target extension](../../experiments/multimodal_output_portfolio/heterogeneous_recourse_v1/MULTITARGET_WATERFILL_ZH.md)
+permits four simultaneous nonzero targets. Four scalar late water levels
+replace one-hot pruning; exact canonical recourse equates full20D and reduced
+early-simplex support residuals. A feasible dual-price bracket supplies an
+explicit late-value error, propagated through risk weights and both H inverses.
+
+The reviewed
+[encoder initial-state extension](../../experiments/multimodal_output_portfolio/heterogeneous_recourse_v1/ENCODER_INITIAL_STATE_ZH.md)
+places E_theta(observation) into the actual initial service state z, with a
+fixed state box and alpha_i L_i < log(2). Its value derivative is full
+g_x+d/H'(V). The reduced early-control gradient additionally subtracts recourse
+shadow prices and must not replace the initial-state derivative. Same public
+state/history and profile imply the same canonical control; initialization
+cost remains in the physical resource account. These new numerical interfaces
+require their own qualification beyond the reviewed real-arithmetic results.
+
+#### Value-envelope implementation and retained seam failure
+
+The [seven-parameter value interface](../../experiments/multimodal_output_portfolio/scalar_envelope_v1/)
+implements a stdlib envelope and CPU float64 first-order Torch custom VJP.
+Its original run completed 102 core solves, 14 envelope evaluations, 35 profile
+FD coordinates, 3 shared-encoder FD coordinates, custom value3F/3B and
+encoder1F/2B, with zero updates. 101 of 102 checks passed. The remaining
+original check is the service-cost central difference at the optimal carry
+seam: analytic -0.5186421641127384 versus FD -0.5186369896764518 at h=2^-16.
+The complete original result is Git blob
+32722fe35a582f50d94daf6be2b304ef8dc5c3a9, SHA256
+065d4fbce38d56c857dd3e7b6567e854972bd7980e6d466d8121ef14cc52816f.
+
+A C1 value may have different second derivatives across this active-set seam,
+leaving a first-order central-difference error. A separate fixed half-step
+supplement for all five crossing directions is being prepared; original
+thresholds, values and the failed verdict remain. Profile sensitivities do
+not permit changing true prices or preferences to increase self-reported
+utility. The four new initial-state derivatives remain a distinct interface.
 
 #### Executed shared-state decoder cache
 
