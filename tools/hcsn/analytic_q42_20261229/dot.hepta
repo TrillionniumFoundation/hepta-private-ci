@@ -1,0 +1,94 @@
+hia-asm.v1 hepta.hia.program.v9 spectrum_read
+fn exact_dot(w:readbuf,h:readbuf,dst:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(w:readbuf,h:readbuf,dst:mutbuf)
+  stride_n:usize = const() {"value":1208}
+  output_n:usize = const() {"value":32}
+  len_w:usize = buffer.len(w)
+  len_h:usize = buffer.len(h)
+  len_o:usize = buffer.len(dst)
+  wok:bool = compare.eq(len_w,stride_n)
+  hok:bool = compare.eq(len_h,stride_n)
+  ook:bool = compare.eq(len_o,output_n)
+  first:bool = bool.and(wok,hok)
+  ok:bool = bool.and(first,ook)
+  start:usize = const() {"value":0}
+  zero:u64 = const() {"value":0}
+  branch ok dot(w,h,dst,start,zero,zero,zero,zero) badlength()
+block dot(weights:readbuf,row:readbuf,out:mutbuf,index:usize,s:u64,t:u64,u:u64,mass:u64)
+  a:u64 = buffer.load.u64.le(weights,index)
+  b:u64 = buffer.load.u64.le(row,index)
+  q:u64 = const() {"value":4398046511104}
+  z:u64 = const() {"value":0}
+  positive:bool = compare.ne(a,z)
+  bounded:bool = compare.le(a,q)
+  wn:bool = bool.and(positive,bounded)
+  hn:bool = compare.le(b,q)
+  domain:bool = bool.and(wn,hn)
+  branch domain process(weights,row,out,index,s,t,u,mass,a,b) badentry()
+block process(wa:readbuf,ha:readbuf,oa:mutbuf,ix:usize,low:u64,middle:u64,high:u64,total:u64,x:u64,y:u64)
+  shift:u64 = const() {"value":21}
+  mask:u64 = const() {"value":2097151}
+  xl:u64 = bit.and(x,mask)
+  yl:u64 = bit.and(y,mask)
+  xh:u64 = int.shr.checked(x,shift)
+  yh:u64 = int.shr.checked(y,shift)
+  p00:u64 = int.mul.checked(xl,yl)
+  p01:u64 = int.mul.checked(xl,yh)
+  p10:u64 = int.mul.checked(xh,yl)
+  p11:u64 = int.mul.checked(xh,yh)
+  ll:u64 = int.add.checked(low,p00)
+  mid:u64 = int.add.checked(middle,p01)
+  mm:u64 = int.add.checked(mid,p10)
+  hh:u64 = int.add.checked(high,p11)
+  n:u64 = int.add.checked(total,x)
+  stride:usize = const() {"value":8}
+  pos:usize = int.add.checked(ix,stride)
+  endpos:usize = const() {"value":1208}
+  finish:bool = compare.eq(pos,endpos)
+  branch finish check(oa,ll,mm,hh,n) dot(wa,ha,oa,pos,ll,mm,hh,n)
+block check(ob:mutbuf,r0:u64,r1:u64,r2:u64,sm:u64)
+  unit:u64 = const() {"value":4398046511104}
+  valid:bool = compare.eq(sm,unit)
+  branch valid result(ob,r0,r1,r2) badsum()
+block result(buf:mutbuf,l:u64,m:u64,r:u64)
+  bits:u64 = const() {"value":21}
+  modmask:u64 = const() {"value":2097151}
+  d0:u64 = bit.and(l,modmask)
+  carry0:u64 = int.shr.checked(l,bits)
+  sum1:u64 = int.add.checked(m,carry0)
+  d1:u64 = bit.and(sum1,modmask)
+  carry1:u64 = int.shr.checked(sum1,bits)
+  d2:u64 = int.add.checked(r,carry1)
+  left:u64 = int.shl.checked(d1,bits)
+  residue:u64 = bit.or(left,d0)
+  half:u64 = const() {"value":2199023255552}
+  one:u64 = const() {"value":1}
+  nil:u64 = const() {"value":0}
+  oddword:u64 = bit.and(d2,one)
+  odd:bool = compare.ne(oddword,nil)
+  tie:bool = compare.eq(residue,half)
+  roundtie:bool = bool.and(tie,odd)
+  above:bool = compare.lt(half,residue)
+  go:bool = bool.or(above,roundtie)
+  inc:u64 = select(go,one,nil)
+  rounded:u64 = int.add.checked(d2,inc)
+  i0:usize = const() {"value":0}
+  i1:usize = const() {"value":8}
+  i2:usize = const() {"value":16}
+  i3:usize = const() {"value":24}
+  _ = buffer.store.u64.le(buf,i0,d0)
+  _ = buffer.store.u64.le(buf,i1,d1)
+  _ = buffer.store.u64.le(buf,i2,d2)
+  _ = buffer.store.u64.le(buf,i3,rounded)
+  success:u32 = const() {"value":0}
+  ret(success)
+block badlength()
+  lengthcode:u32 = const() {"value":1}
+  ret(lengthcode)
+block badentry()
+  rangeerr:u32 = const() {"value":2}
+  ret(rangeerr)
+block badsum()
+  sumerr:u32 = const() {"value":3}
+  ret(sumerr)
+end
