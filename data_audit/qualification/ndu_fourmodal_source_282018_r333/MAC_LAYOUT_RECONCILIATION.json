@@ -1,0 +1,108 @@
+{
+  "schema": "hepta.fourmodal-source-mac-and-layout-audit.v1",
+  "kind": "static source arithmetic; no execution or measured runtime",
+  "neural_media_source": "S12",
+  "mp1_source": "S06",
+  "codec_source": "S11",
+  "layout_source": "S10",
+  "rows": [
+    {
+      "modality": "text",
+      "head_output_words": 16448,
+      "head_input_width": 16,
+      "dense_weight_mac": 263168,
+      "mp1_decoder_mac": 6656
+    },
+    {
+      "modality": "image",
+      "head_output_words": 3072,
+      "head_input_width": 16,
+      "dense_weight_mac": 49152,
+      "mp1_decoder_mac": 53248
+    },
+    {
+      "modality": "audio",
+      "head_output_words": 16000,
+      "head_input_width": 16,
+      "dense_weight_mac": 256000,
+      "mp1_decoder_mac": 69632
+    },
+    {
+      "modality": "video",
+      "head_output_words": 12288,
+      "head_input_width": 16,
+      "dense_weight_mac": 196608,
+      "mp1_decoder_mac": 200704
+    }
+  ],
+  "four_head_dense_weight_macs": 764928,
+  "four_head_parameters_including_bias": 812736,
+  "full_neural_media_parameters": 827123,
+  "full_f32_checkpoint_bytes": 3308492,
+  "typed_initial_adapter_dense_weight_macs": 12288,
+  "mp1_init_macs": 3584,
+  "mp1_emit_macs": 330240,
+  "mp1_total_budget_macs": 351232,
+  "excludes": [
+    "bias additions",
+    "nonlinear activation",
+    "model flow and policy",
+    "input and output copies",
+    "serialization and parsing",
+    "hashing",
+    "host overhead",
+    "shared-counter structural charges"
+  ],
+  "conclusion": "Existing NeuralMedia model is not admitted by existing MP1 fixed MAC contract; this does not estimate wall time or a new profile upper bound.",
+  "canonical_order": [
+    "text",
+    "image",
+    "audio",
+    "video"
+  ],
+  "mp1_owner_order": [
+    "text",
+    "audio",
+    "image",
+    "video"
+  ],
+  "wire_to_canonical": [
+    {
+      "modality": "text",
+      "wire": "UTF-8 up to63 bytes when old decoder reports valid; immediate EOS may be empty;64-byte no-EOS output is invalid",
+      "raw": "nonempty UTF-8",
+      "join": "empty successful old output is rejected by present RawLayout::Utf8"
+    },
+    {
+      "modality": "image",
+      "wire": "PNG 32x32 RGB filter0 zlib0",
+      "raw": "RGB8 width32 height32, 3072 bytes",
+      "join": "bounded decode; pin both wire and raw bytes"
+    },
+    {
+      "modality": "audio",
+      "wire": "WAV mono16kHz PCM16LE 16000 frames",
+      "raw": "PCM S16LE mono16kHz 16000 frames, 32000 bytes",
+      "join": "remove and validate container; retain original wire identity"
+    },
+    {
+      "modality": "video",
+      "wire": "AVI four32x32 RGB frames at4fps with DIB/BGR wire representation",
+      "raw": "VideoRgb8 32x32x4 fps4/1, 12288 bytes",
+      "join": "bounded parse/channel-row-order normalization; pin transform"
+    }
+  ],
+  "optional_new_hcsn_head_bridge": {
+    "status": "design only, not implemented or qualified",
+    "state_shape_default": [
+      4,
+      2,
+      12
+    ],
+    "flattened_state_words": 96,
+    "projection_output_words": 16,
+    "projection_dense_weight_macs": 1536,
+    "projection_parameters_including_bias": 1552,
+    "warning": "This additional projection can reuse existing head(h,mode) without duplicating the initializer; it does not make the full path fit MP1."
+  }
+}
