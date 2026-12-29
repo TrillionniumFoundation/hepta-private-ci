@@ -1,0 +1,116 @@
+--- v1/EXECUTION_ZH.md
++++ v2/EXECUTION_ZH.md
+@@ -1,12 +1,12 @@
+ # 根的最短执行顺序
+ 
+-所有 actual 仍为空。作者只源/AST/身份核；根独占 H 科学和 refs。冻结旧 sampler、58b6、FULL94、三臂均不改。
++本新 R2 actual 仍为空；旧 V1 的实际计数合同失败保留在 provenance/v1_failure，详见 R2_COUNTER_SCHEMA_ZH.md。作者只源/AST/身份核；根独占 H 科学和 refs。冻结旧 sampler、58b6、FULL94、三臂均不改。
+ 
+ 1. 使用 delivery 的 `NORMAL_INSTALL_REQUEST.json`。真实源脚本在包内 `controls/INSTALL_SOURCE.py`；request把它完整嵌入 Python `-c`，正式stdin为完整ZIP packet，≤1MiB。安装只字节/AST，不运行候选。目标新 namespace/create-only；失败保持目录，不覆盖。
+ 2. 当前 NumPy/解释器准入：用 delivery `NORMAL_ENVIRONMENT_REQUEST.json` 运行 `controls/OBSERVE_ENVIRONMENT.py`，只元数据，deadline30s，normal60s。完整返回 descriptor 指向新ROOT的 `CURRENT_ENVIRONMENT.original.json`。根核实际环境和资源后再授权科学。
+ 3. `controls/BUILD_REQUEST.py --environment-descriptor DESCRIPTOR.json --output NEW_DRAFT_DIR` 只生成 draft，所有root flags false。原 point 的四normal/binding/output位置已逐字固定在 `provenance/PREPARE_TEN_INPUT.original.json`，不需要新增目标/权重/模型运输。
+ 4. 根完成 draft review 六flags；保留global_first_run_assertion=null、new_target_access_authorized=false、new_generation_or_training_authorized=false。再次 builder `--review-original ROOT_REVIEW.json` 生成最终 BINDING/NORMAL_REQUEST，原句法不改变。将最终两原JSON写入新远端ROOT。review不是源包的一部分，不能写入 frozen SOURCE_MANIFEST。
+-5. 唯一 normal key `ndu-sampler-retained-gc-three-routes-29c21622-v1`。入口参数固定 `-I -B -u source_package/ENTRY.py --source-sha MF --binding ROOT/BINDING.json --binding-sha SHA --output ROOT/first_three_routes_v1`；780s/2GiB/100%CPU/nice15。
++5. 唯一 normal key `ndu-sampler-retained-gc-three-routes-29c21622-v2`。入口参数固定 `-I -B -u source_package/ENTRY.py --source-sha MF --binding ROOT/BINDING.json --binding-sha SHA --output ROOT/first_three_routes_v2`；780s/2GiB/100%CPU/nice15。
+ 6. 保存 REQUEST/START/STATUS/LOGS 完整normal、RECEIPT、archive、RESULT、PROCESS、SELECTED_ORIGINALS、SAMPLER_INDEX、TYPED_INDEX。未知或失败只对账，不新key重试。PASS须同一次完整root readback，不能凭一个stdout片段。
+ 
+ ## 必需的旧现场来源
+--- v1/controls/INSTALL_SOURCE.py
++++ v2/controls/INSTALL_SOURCE.py
+@@ -3,7 +3,7 @@
+ START=time.monotonic()
+ import ast,base64,hashlib,io,json,os,signal,stat,sys,zipfile
+ from pathlib import Path,PurePosixPath
+-REMOTE=Path('/home/qian-qi/HeptaRuntimeTasks/ndu-sampler-retained-gc-three-routes-29c21622-v1')
++REMOTE=Path('/home/qian-qi/HeptaRuntimeTasks/ndu-sampler-retained-gc-three-routes-29c21622-v2')
+ TARGET=REMOTE/'source_package'
+ def timeout(*unused):os._exit(124)
+ signal.signal(signal.SIGALRM,timeout);signal.setitimer(signal.ITIMER_REAL,max(.000001,START+100-time.monotonic()))
+--- v1/metadata/ACTUAL_RESULT.template.json
++++ v2/metadata/ACTUAL_RESULT.template.json
+@@ -7,6 +7,6 @@
+   "passed": null,
+   "producer_receipt": null,
+   "root_sole_actual_operator": true,
+-  "schema": "ndu.sampler.saved-gc.actual.v1",
++  "schema": "ndu.sampler.saved-gc.actual.v2",
+   "source_install": null
+ }
+--- v1/source/route_contract.py
++++ v2/source/route_contract.py
+@@ -1,11 +1,11 @@
+ """Independent saved-view functional route; no live GC capability is restored."""
+ from pathlib import Path
+ 
+-PROFILE = 'ndu.sampler.actual-saved-GC.three-fixed-routes.v1'
+-KEY = 'ndu-sampler-retained-gc-three-routes-29c21622-v1'
++PROFILE = 'ndu.sampler.actual-saved-GC.three-fixed-routes.v2'
++KEY = 'ndu-sampler-retained-gc-three-routes-29c21622-v2'
+ REMOTE = Path('/home/qian-qi/HeptaRuntimeTasks/' + KEY)
+ SOURCE = REMOTE / 'source_package'
+-OUTPUT = REMOTE / 'first_three_routes_v1'
++OUTPUT = REMOTE / 'first_three_routes_v2'
+ SAMPLER_SHA = '2b7a2ca5079639d29be7957a6ba31e6e997449a9982332f612e7bef98c01f2ed'
+ POINT_SHA = '58b6b8de988f271dcb033c8bfeff6691a044492d196bde5658170118dcf19353'
+ POINT_JOB = '1a2bd0a8d65-49c7-97b0'
+@@ -31,6 +31,12 @@
+     'codec_request_return_captures': 88, 'typed_captures': 100, 'payloads': 12,
+     'new_generator_calls': 0, 'new_native_calls': 0, 'new_target_calls': 0,
+     'system_random_calls': 0, 'new_owner_updates': 0}
++# Math.counts has the entire inherited vendor profile, including unused zeros.
++# This explicit twelve-key schema is separate from the route/codec call ledger.
++MATH_COUNTS = {'exp_intervals': 287, 'exp_points': 574,
++    'log_intervals': 4, 'log_points': 8, 'ln2_series': 4,
++    'cubic_intervals': 0, 'cubic_endpoint_steps': 0, 'endpoint_rows': 0,
++    'endpoint_contexts': 0, 'endpoint_C0': 0, 'ce_cells': 0, 'terminal_nodes': 0}
+ SOURCE_EVIDENCE_CAP = 96 << 20
+ TYPED_CAP, JOURNAL_CAP, DATA_CAP, ZIP_CAP = 64 << 20, 24 << 20, 192 << 20, 208 << 20
+ ROOT_FLAGS = ('source_review_passed', 'original_point_and_selected_scope_admitted',
+--- v1/source/route_work.py
++++ v2/source/route_work.py
+@@ -11,6 +11,23 @@
+     return {'packet_identity':C.PACKET,'node_identity':node['identity'],
+         'owner_identity':view['index']['owner_identity'],'source_manifest_sha256':C.POINT_SHA,
+         'observation_identity':view['index']['root_identity']}
++
++
++def add_math_counts(totals,value):
++    counts=value['math_counts']
++    need(type(counts) is dict and set(counts)==set(C.MATH_COUNTS)
++         and type(totals) is dict and set(totals)==set(C.MATH_COUNTS),
++         'Entire inherited twelve-field Math.counts schema, including unused zeros')
++    for key,expected in C.MATH_COUNTS.items():
++        amount=counts[key]
++        need(type(amount) is int and 0<=amount<=expected,
++             'Nonnegative integer counter; each unused primitive must remain exactly zero')
++        need(type(totals[key]) is int and 0<=totals[key]<=expected-amount,
++             'Whole returned counter accumulation within the original fixed matrix')
++        totals[key]+=amount
++    ops=value['math_ops']
++    need(type(ops) is int and 0<=ops<=100000,'Original complete per-law operation bound')
++    return ops
+ 
+ 
+ def plans(view):
+@@ -73,17 +90,15 @@
+                             retain=journal.retain,guard=files.budget.work_check)
+     ev=view['events'][3]
+     event=prepare_event_words(ev['q_f64_le'],ev['p_f64_le'],context(view,root),retain=journal.retain)
+-    prepared={}; totals={k:0 for k in ('exp_intervals','exp_points','log_intervals','log_points','ln2_series')}
+-    total_ops=action['value']['math_ops']
+-    for k,v in action['value']['math_counts'].items():totals[k]+=v
++    prepared={}; totals={k:0 for k in C.MATH_COUNTS}
++    total_ops=add_math_counts(totals,action['value'])
+     for key in (('stop',),('paid',3,-1),('paid',3,1)):
+         node=view['nodes'][key]
+         words=tuple(node['outputs'][0][pos:pos+1,c:c+1].tobytes().hex() for c in range(33,127))
+         prepared[key]=prepare_log_words('ascii94',words,context(view,node),
+             retain=journal.retain,guard=files.budget.work_check)
+-        total_ops+=prepared[key]['value']['math_ops']
+-        for k,v in prepared[key]['value']['math_counts'].items():totals[k]+=v
+-    need(total_ops<=400000 and all(totals[k]==C.COUNTS[k] for k in totals),
++        total_ops+=add_math_counts(totals,prepared[key]['value'])
++    need(total_ops<=400000 and totals==C.MATH_COUNTS,
+          'Fixed four-law complete strict arithmetic counts')
+     answers=[]; codec_calls=5
+     for name,aw,ew,tw,expected_key,expected_char in C.CASES:

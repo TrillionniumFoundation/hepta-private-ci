@@ -1,0 +1,31 @@
+{
+  "args": [
+    "-I",
+    "-B",
+    "-S",
+    "-c",
+    "import os, sys, json\ncore = int(sys.argv[1])\navailable = os.sched_getaffinity(0)\nif core not in available:\n    raise RuntimeError(\"Requested independent reader CPU unavailable\")\nos.sched_setaffinity(0, {core})\nif os.sched_getaffinity(0) != {core}:\n    raise RuntimeError(\"Reader CPU placement did not persist\")\nprint(json.dumps({\"schema\": \"ndu.reader.preexec-placement.v1\", \"cpu\": core, \"pid\": os.getpid(), \"available_count\": len(available)}, sort_keys=True), flush=True)\nos.execv(sys.argv[2], sys.argv[2:])\n",
+    "22",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-desktop-projection-29c21622-v4/shared_environment_v1/venv/bin/python",
+    "-I",
+    "-B",
+    "-u",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-sampler-retained-gc-three-routes-29c21622-v2/source_package/ENTRY.py",
+    "--source-sha",
+    "c04012bfc3c0acff379dd121ca83c32acc82233936e914ec78625418efe44f72",
+    "--binding",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-sampler-retained-gc-three-routes-29c21622-v2/BINDING.json",
+    "--binding-sha",
+    "1ae511585a91db9c86136e87064c103745d561b5b2413f6b68938f2e0a6df41a",
+    "--output",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-sampler-retained-gc-three-routes-29c21622-v2/first_three_routes_v2"
+  ],
+  "cpu_quota_percent": 100,
+  "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-sampler-retained-gc-three-routes-29c21622-v2",
+  "executable": "/usr/bin/python3",
+  "host": "desktop",
+  "idempotency_key": "ndu-sampler-retained-gc-three-routes-29c21622-v2-cpu22",
+  "memory_max_bytes": 2147483648,
+  "nice": 15,
+  "timeout_seconds": 780
+}

@@ -1,0 +1,239 @@
+{
+  "OS_page_cache_reset": false,
+  "checks": 64,
+  "complete_readback_calls": 16,
+  "expected_fault_kinds": [
+    "compressed_flip",
+    "zlib_eof",
+    "entry_flip",
+    "midpass_change",
+    "deadline"
+  ],
+  "metadata_check_only_no_scientific_functions": true,
+  "old_failure_retained": "root_full94_cache_qualification_execution_v1",
+  "passed_for_fixed_saved_corpus": true,
+  "population_speedup_inferred": false,
+  "root_read_complete_result_process_receipt_archive_report": true,
+  "schema": "ndu.root.cached-full94.qualification-review.v1",
+  "source_manifest_sha256": "9a8ee67849c72b28e4e7a93678c6804cd9c99b856592b6dd06fd93ae198142c4",
+  "warm_cold_original_observations": [
+    {
+      "mode": "original",
+      "ordinal": 0,
+      "read_call_timing": {
+        "C_read_calls": 64,
+        "C_read_calls_entered": 64,
+        "C_read_exceptions": 0,
+        "event_match": "same frame and receiver identity, exact method name/module, LIFO",
+        "method_wrapper_rebindings": 60,
+        "open_read_calls": 0,
+        "read_call_process_cpu_ns": 3001210,
+        "read_call_wall_ns": 1669093,
+        "same_profiler_on_original_cold_warm": true,
+        "scope": "C read operations, including cached copies; not pure physical-disk wait"
+      },
+      "timing": {
+        "CPU_IO_separate": true,
+        "input_blocks": 0,
+        "max_rss_kib": 49348,
+        "output_blocks": 0,
+        "page_cache_reset_or_flush": false,
+        "proc_io_delta": {
+          "cancelled_write_bytes": 0,
+          "rchar": 1544618,
+          "read_bytes": 0,
+          "syscr": 132,
+          "syscw": 0,
+          "wchar": 0,
+          "write_bytes": 0
+        },
+        "system_seconds": 0.0022150000000000225,
+        "user_seconds": 0.744146,
+        "wall_ns": 785438515
+      }
+    },
+    {
+      "mode": "cold",
+      "ordinal": 1,
+      "read_call_timing": {
+        "C_read_calls": 30,
+        "C_read_calls_entered": 30,
+        "C_read_exceptions": 0,
+        "event_match": "same frame and receiver identity, exact method name/module, LIFO",
+        "method_wrapper_rebindings": 26,
+        "open_read_calls": 0,
+        "read_call_process_cpu_ns": 0,
+        "read_call_wall_ns": 740347,
+        "same_profiler_on_original_cold_warm": true,
+        "scope": "C read operations, including cached copies; not pure physical-disk wait"
+      },
+      "timing": {
+        "CPU_IO_separate": true,
+        "input_blocks": 0,
+        "max_rss_kib": 49348,
+        "output_blocks": 0,
+        "page_cache_reset_or_flush": false,
+        "proc_io_delta": {
+          "cancelled_write_bytes": 0,
+          "rchar": 687370,
+          "read_bytes": 0,
+          "syscr": 58,
+          "syscw": 0,
+          "wchar": 0,
+          "write_bytes": 0
+        },
+        "system_seconds": 0.0007909999999999862,
+        "user_seconds": 1.3069259999999998,
+        "wall_ns": 1398406359
+      }
+    },
+    {
+      "mode": "warm",
+      "ordinal": 2,
+      "read_call_timing": {
+        "C_read_calls": 30,
+        "C_read_calls_entered": 30,
+        "C_read_exceptions": 0,
+        "event_match": "same frame and receiver identity, exact method name/module, LIFO",
+        "method_wrapper_rebindings": 26,
+        "open_read_calls": 0,
+        "read_call_process_cpu_ns": 0,
+        "read_call_wall_ns": 731171,
+        "same_profiler_on_original_cold_warm": true,
+        "scope": "C read operations, including cached copies; not pure physical-disk wait"
+      },
+      "timing": {
+        "CPU_IO_separate": true,
+        "input_blocks": 0,
+        "max_rss_kib": 49348,
+        "output_blocks": 0,
+        "page_cache_reset_or_flush": false,
+        "proc_io_delta": {
+          "cancelled_write_bytes": 0,
+          "rchar": 687370,
+          "read_bytes": 0,
+          "syscr": 58,
+          "syscw": 0,
+          "wchar": 0,
+          "write_bytes": 0
+        },
+        "system_seconds": 0.0010070000000000079,
+        "user_seconds": 0.055842999999999865,
+        "wall_ns": 57995318
+      }
+    },
+    {
+      "mode": "original",
+      "ordinal": 3,
+      "read_call_timing": {
+        "C_read_calls": 64,
+        "C_read_calls_entered": 64,
+        "C_read_exceptions": 0,
+        "event_match": "same frame and receiver identity, exact method name/module, LIFO",
+        "method_wrapper_rebindings": 60,
+        "open_read_calls": 0,
+        "read_call_process_cpu_ns": 1000443,
+        "read_call_wall_ns": 1659301,
+        "same_profiler_on_original_cold_warm": true,
+        "scope": "C read operations, including cached copies; not pure physical-disk wait"
+      },
+      "timing": {
+        "CPU_IO_separate": true,
+        "input_blocks": 0,
+        "max_rss_kib": 49348,
+        "output_blocks": 0,
+        "page_cache_reset_or_flush": false,
+        "proc_io_delta": {
+          "cancelled_write_bytes": 0,
+          "rchar": 1544618,
+          "read_bytes": 0,
+          "syscr": 132,
+          "syscw": 0,
+          "wchar": 0,
+          "write_bytes": 0
+        },
+        "system_seconds": 0.004137000000000002,
+        "user_seconds": 1.098261,
+        "wall_ns": 1118010324
+      }
+    },
+    {
+      "mode": "cold",
+      "ordinal": 4,
+      "read_call_timing": {
+        "C_read_calls": 30,
+        "C_read_calls_entered": 30,
+        "C_read_exceptions": 0,
+        "event_match": "same frame and receiver identity, exact method name/module, LIFO",
+        "method_wrapper_rebindings": 26,
+        "open_read_calls": 0,
+        "read_call_process_cpu_ns": 0,
+        "read_call_wall_ns": 740579,
+        "same_profiler_on_original_cold_warm": true,
+        "scope": "C read operations, including cached copies; not pure physical-disk wait"
+      },
+      "timing": {
+        "CPU_IO_separate": true,
+        "input_blocks": 0,
+        "max_rss_kib": 49348,
+        "output_blocks": 0,
+        "page_cache_reset_or_flush": false,
+        "proc_io_delta": {
+          "cancelled_write_bytes": 0,
+          "rchar": 687370,
+          "read_bytes": 0,
+          "syscr": 58,
+          "syscw": 0,
+          "wchar": 0,
+          "write_bytes": 0
+        },
+        "system_seconds": 0.0015040000000000053,
+        "user_seconds": 1.3066000000000004,
+        "wall_ns": 1384723212
+      }
+    },
+    {
+      "mode": "warm",
+      "ordinal": 5,
+      "read_call_timing": {
+        "C_read_calls": 30,
+        "C_read_calls_entered": 30,
+        "C_read_exceptions": 0,
+        "event_match": "same frame and receiver identity, exact method name/module, LIFO",
+        "method_wrapper_rebindings": 26,
+        "open_read_calls": 0,
+        "read_call_process_cpu_ns": 1246685,
+        "read_call_wall_ns": 783597,
+        "same_profiler_on_original_cold_warm": true,
+        "scope": "C read operations, including cached copies; not pure physical-disk wait"
+      },
+      "timing": {
+        "CPU_IO_separate": true,
+        "input_blocks": 0,
+        "max_rss_kib": 49348,
+        "output_blocks": 0,
+        "page_cache_reset_or_flush": false,
+        "proc_io_delta": {
+          "cancelled_write_bytes": 0,
+          "rchar": 687370,
+          "read_bytes": 0,
+          "syscr": 58,
+          "syscw": 0,
+          "wchar": 0,
+          "write_bytes": 0
+        },
+        "system_seconds": 0.0049809999999999854,
+        "user_seconds": 0.05337899999999962,
+        "wall_ns": 62781266
+      }
+    }
+  ],
+  "whole_FULL94_completed_or_faster": null,
+  "whole_archive_locally_downloaded": false,
+  "whole_archive_remains_remote": {
+    "bytes": 5309326,
+    "members": 359,
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-full94-cache-qualification-29c21622-v1r1/first_saved_qualification_v1/ORIGINALS.zip",
+    "sha256": "8aa1e104e28784e1f0d0274cf2a36311c567319aed13a0224388f87ca83ee53a"
+  }
+}

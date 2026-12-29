@@ -1,0 +1,406 @@
+--- v1/PROTOCOL.md
++++ v1r1/PROTOCOL.md
+@@ -1,4 +1,11 @@
+-# Fixed saved-only cache qualification v1
++# Fixed saved-only cache qualification v1r1
++
++This is the independent observer correction after the actual v1 failure. Read
++`REVISION_REVIEW_ZH.md` for the exact event identity defect and its correction.
++The previous source/normal/failure originals are retained under `revision/`.
++The cache implementation, corpus selection, six performance passes, five fault
++pairs and all sixteen readback calls are unchanged. A new source-identical
++preparation is required in the new namespace; the old prepare is not relabelled.
+ 
+ ## Scope
+ 
+--- v1/RESOURCE_AND_MEASUREMENT.md
++++ v1r1/RESOURCE_AND_MEASUREMENT.md
+@@ -34,6 +34,16 @@
+ 
+ The same Python C-call profiler runs for original, cold and warm passes. It excludes `/proc/` counter reads. Read-call wall duration includes page-cache copies and operating-system waiting; it is not described as pure physical-disk time. Wall minus CPU is not relabelled as I/O wait.
+ 
++Revision v1r1 matches every observed exit by the same calling frame and receiver
++identity, exact method name/module and strict LIFO order. Temporary bound-method
++wrapper identity is a reported diagnostic, not the pairing key. Entered and
++completed call counts must match, the stack must be empty, and the same profiler
++must remain installed through the call. A mismatched or missing event rejects
++qualification. The same observer is used for the ten fault calls as well. An
++expected data error cannot conceal a timing/sample or observation-retention
++failure: the latter is a separate RuntimeError with the original error preserved
++as its cause. No read call, original byte audit or expected refusal is removed.
++
+ The original comparator has a separately timed mandatory full-CAS audit before the unchanged original readback. This prevents an apparently cheaper baseline from omitting the gate required of the cached pass. Both the baseline's audit/readback phases and total time are retained. Performance results must state this cost model.
+ 
+ There are two observations per mode, fixed order original/cold/warm repeated twice. The OS page cache is not flushed, external contention is not controlled, and no causal population-level speedup inference is made. Cache cold means empty Python memos, not cold storage. A faster result is never a qualification pass condition.
+--- v1/ROOT_SEQUENCE.md
++++ v1r1/ROOT_SEQUENCE.md
+@@ -8,11 +8,11 @@
+ 
+ Expected source destination:
+ 
+-`/home/qian-qi/HeptaRuntimeTasks/ndu-full94-cache-qualification-29c21622-v1/source`
++`/home/qian-qi/HeptaRuntimeTasks/ndu-full94-cache-qualification-29c21622-v1r1/source`
+ 
+ Expected installation result:
+ 
+-`/home/qian-qi/HeptaRuntimeTasks/ndu-full94-cache-qualification-29c21622-v1/INSTALL_RESULT.json`
++`/home/qian-qi/HeptaRuntimeTasks/ndu-full94-cache-qualification-29c21622-v1r1/INSTALL_RESULT.json`
+ 
+ Preserve the actual normal request/start/status/logs. Do not use a source-install pass as a saved-graph qualification.
+ 
+@@ -22,7 +22,7 @@
+ 
+ Output:
+ 
+-`/home/qian-qi/HeptaRuntimeTasks/ndu-full94-cache-qualification-29c21622-v1/first_prepare_v1`
++`/home/qian-qi/HeptaRuntimeTasks/ndu-full94-cache-qualification-29c21622-v1r1/first_prepare_v1`
+ 
+ Read `RECEIPT.json`, `run/RESULT.json`, `ARCHIVE_REPORT.json` and the complete `ORIGINALS.zip`. Preparation success means the declared existing bytes were copied and fully checked; it does not claim qualification or original producer terminal success.
+ 
+@@ -41,7 +41,7 @@
+ 
+ The helper fully verifies the preparation originals and archive and writes `NORMAL_REQUEST.json`. The actual qualifier receipt/result slots remain null until the root executes that request. It never fills future PASS.
+ 
+-The generated request uses output `<task>/first_saved_qualification_v1`, the fixed key `ndu-full94-cache-qualification-29c21622-v1-fixed`, 360 s formal normal, 240+60 s internal walls, 210/240 s CPU and 1 GiB address space. Submit it once.
++The generated request uses output `<task>/first_saved_qualification_v1`, the fixed key `ndu-full94-cache-qualification-29c21622-v1r1-fixed`, 360 s formal normal, 240+60 s internal walls, 210/240 s CPU and 1 GiB address space. Submit it once.
+ 
+ ## 4. Read the complete saved qualification
+ 
+--- v1/executor/INSTALL_SOURCE.py
++++ v1r1/executor/INSTALL_SOURCE.py
+@@ -14,7 +14,7 @@
+ import traceback
+ import zipfile
+ 
+-TASK='/home/qian-qi/HeptaRuntimeTasks/ndu-full94-cache-qualification-29c21622-v1'
++TASK='/home/qian-qi/HeptaRuntimeTasks/ndu-full94-cache-qualification-29c21622-v1r1'
+ TARGET=TASK+'/source'
+ 
+ def main():
+--- v1/metadata/STATIC_AUTHOR_REVIEW.json
++++ v1r1/metadata/STATIC_AUTHOR_REVIEW.json
+@@ -1,197 +1,24 @@
+ {
+-  "AST_compile_only": [
+-    {
+-      "bytes": 327,
+-      "lines": 9,
+-      "path": "ENTRY.py",
+-      "sha256": "6835b499d3b303b1a0dad054081eec33268b0aba23c1f2a81426b67c84eb19cc"
+-    },
+-    {
+-      "bytes": 7058,
+-      "lines": 156,
+-      "path": "dependencies/frozen/gain_dense.py",
+-      "sha256": "71865c3c5f457057a5c2ea57f78d3b613d246c53c24f60777b5c00f40c499abf"
+-    },
+-    {
+-      "bytes": 3842,
+-      "lines": 63,
+-      "path": "dependencies/frozen/gh_contract.py",
+-      "sha256": "b79ead41aa6de55a1e231c2550870c86838afa49baf2a0eff0e418af7ee687b3"
+-    },
+-    {
+-      "bytes": 8722,
+-      "lines": 173,
+-      "path": "dependencies/frozen/gh_io.py",
+-      "sha256": "65bb0e0676c3cb2229facdfc89a995a633939181d8cfb9f4521e4ea44118677c"
+-    },
+-    {
+-      "bytes": 21566,
+-      "lines": 378,
+-      "path": "dependencies/frozen/gh_retention.py",
+-      "sha256": "07f7794076074b03cc3b1f34af5671efc7dd37581cf62573319662a24141e9bf"
+-    },
+-    {
+-      "bytes": 3046,
+-      "lines": 62,
+-      "path": "dependencies/frozen/hl_contract.py",
+-      "sha256": "990f531ef8c04de2936204ab51e2a97596cc9b953fa77049e6339d552f32e8ad"
+-    },
+-    {
+-      "bytes": 9906,
+-      "lines": 220,
+-      "path": "dependencies/frozen/hl_io.py",
+-      "sha256": "c86ab3df2af1ad3bb5ee1757b66375fe5e354c75034115e00866b561a3aea832"
+-    },
+-    {
+-      "bytes": 15557,
+-      "lines": 263,
+-      "path": "dependencies/frozen/hl_retention.py",
+-      "sha256": "8cc33f7ca590b8521855c5e563e2852e535ddd4e2dde1a6ef637356a376ee041"
+-    },
+-    {
+-      "bytes": 30440,
+-      "lines": 519,
+-      "path": "dependencies/frozen/mm4_typed.py",
+-      "sha256": "7aad042b2b9c32533cbfbcbcccf7e93ee34f01993a7a90d417d794ad401eccce"
+-    },
+-    {
+-      "bytes": 1613,
+-      "lines": 37,
+-      "path": "dependencies/frozen/n4_fraction.py",
+-      "sha256": "8eb130654e92ad3012ccdb9572a9309fd3bbae7a99a70507e5f6a433fa137d76"
+-    },
+-    {
+-      "bytes": 32272,
+-      "lines": 633,
+-      "path": "dependencies/frozen/n4_return_pack.py",
+-      "sha256": "8ed2470ef0c2a978b06353e04f2d66fc90353ed16f91e287deb049d299b82174"
+-    },
+-    {
+-      "bytes": 5627,
+-      "lines": 150,
+-      "path": "dependencies/frozen/rb_cache.py",
+-      "sha256": "10cdb73bbc5a785075ce188bcac9d8e93f27598532bffcbb643a2773f2208cae"
+-    },
+-    {
+-      "bytes": 4301,
+-      "lines": 86,
+-      "path": "dependencies/frozen/rb_dense.py",
+-      "sha256": "5c9ae19b6f34765fe7f2b2f354f6f1fbd51c8ffdc06a7969b192a6c944bff7fa"
+-    },
+-    {
+-      "bytes": 3878,
+-      "lines": 91,
+-      "path": "dependencies/frozen/rb_graph.py",
+-      "sha256": "417708fb38b20f726746652ca0679f94699cb86913a7ff6289c9ad8fef610cdc"
+-    },
+-    {
+-      "bytes": 14652,
+-      "lines": 317,
+-      "path": "dependencies/frozen/rb_store.py",
+-      "sha256": "ed232f77b0a3df45162bb34a523e74ae7ee53fc3ff733a968be851971c57f51c"
+-    },
+-    {
+-      "bytes": 7070,
+-      "lines": 136,
+-      "path": "executor/INSTALL_SOURCE.py",
+-      "sha256": "47be98def51b68ecaacd90873f29011e3c0bc676075d38c36098dfeda2f3a08c"
+-    },
+-    {
+-      "bytes": 2844,
+-      "lines": 55,
+-      "path": "executor/MAKE_FULL94_SPEC.py",
+-      "sha256": "64075714f495174d43c1d9eb870cf850cd19aca1f018ca54b5df72a1cdcb336a"
+-    },
+-    {
+-      "bytes": 4596,
+-      "lines": 78,
+-      "path": "executor/MAKE_QUALIFY_REQUEST.py",
+-      "sha256": "d6f680bc5c0d30e6fe0987a4bd69a029112b7798ad92eba7118575c3724ee171"
+-    },
+-    {
+-      "bytes": 2082,
+-      "lines": 56,
+-      "path": "source/cq_budget.py",
+-      "sha256": "7c694fa80b61bc49738c84d85f5df58fb53c73611cb6320074d1afa0550872d1"
+-    },
+-    {
+-      "bytes": 1843,
+-      "lines": 35,
+-      "path": "source/cq_contract.py",
+-      "sha256": "702471b50caf7e8183c2f287388391496a3cbd635e8023e5c8a77983c06b1568"
+-    },
+-    {
+-      "bytes": 12027,
+-      "lines": 196,
+-      "path": "source/cq_corpus.py",
+-      "sha256": "c7d4c924ed5312eeb14051ad059ce6b54ab54cc9d9bea260b5625bf4bf8dc063"
+-    },
+-    {
+-      "bytes": 2584,
+-      "lines": 54,
+-      "path": "source/cq_finish.py",
+-      "sha256": "9d38cd9dec938c2ae9a112cdcf9b165246ba8af8fd43a2d0d99437820e5ba350"
+-    },
+-    {
+-      "bytes": 4787,
+-      "lines": 123,
+-      "path": "source/cq_io.py",
+-      "sha256": "8f355b379993930594b77ec45fc93092ba58e18ea7cabd4e73f1385143d14ccc"
+-    },
+-    {
+-      "bytes": 11190,
+-      "lines": 170,
+-      "path": "source/cq_main.py",
+-      "sha256": "b77dc09234270cbb3c7e0cd08bd5dfc49c5aac55845289c0f05e5b1b30ccac46"
+-    },
+-    {
+-      "bytes": 7515,
+-      "lines": 143,
+-      "path": "source/cq_saved.py",
+-      "sha256": "ff736ca1009dc21d823c7890323770be1fc037cf092e6d514f78a8beb091f56f"
+-    },
+-    {
+-      "bytes": 4811,
+-      "lines": 86,
+-      "path": "source/cq_sources.py",
+-      "sha256": "b192a1403a4cbf44497479cbefec61aba9935bccae84271cf53d3646b18ff55c"
+-    },
+-    {
+-      "bytes": 20456,
+-      "lines": 312,
+-      "path": "source/cq_suite.py",
+-      "sha256": "14f8a4897aec43155bf759803da71eb046a4ea9451a80066cccb504bd2da4123"
+-    },
+-    {
+-      "bytes": 4590,
+-      "lines": 91,
+-      "path": "source/cq_words.py",
+-      "sha256": "e7ac21cc5bb5136c497a5e89b1b68aeea1df3b64e4c56cbb5e74bd9a386f4e74"
+-    }
+-  ],
+   "Git_ref_writes": 0,
+   "H_calls": 0,
+-  "actual_lane_CLOSE_INDEX_CAS_read": false,
+-  "actual_prepare": null,
+-  "actual_qualification": null,
+-  "additional_full_CAS_semantic_sessions": 1,
+-  "cached_Store_functions_called": 0,
+-  "fixed_readback_calls_if_complete": 16,
+-  "inert_decoders_called": 0,
+-  "inherited_exact_files": 15,
+-  "limits_are_rejection_boundaries_not_performance_predictions": true,
+-  "new_Python": 14,
+-  "new_Python_lines": 1544,
+-  "original_lane_identity_definitions_exact": 2,
+-  "qualification_functions_called": 0,
+-  "schema": "ndu.saved-cache-qualification.static-author-review.v1",
++  "actual_previous_job": "1a2bed58dd5-49c7-daa7",
++  "cache_source_unchanged": "0e249b93265bfbdf8b6ad4b4d9d9086aee8c4be29052b8a3cb408507ebf52cd7",
++  "external_reference_scope": "Official 3.12.3 event adapter; not a source attestation for the observed custom interpreter binary",
++  "fault_pairs": 5,
++  "fixed_readback_calls": 16,
++  "new_prepare_actual": null,
++  "new_prepare_required": "Original source-identical preparation/result gates remain unchanged",
++  "new_qualification_actual": null,
++  "parent_source_manifest": {
++    "bytes": 7065,
++    "sha256": "c253753a315b92204e5a0f43001f3b547fd343e26d79c07bb0bd903bbddca0c2"
++  },
++  "performance_passes": 6,
++  "previous_qualification_passed": false,
++  "qualifier_or_timer_fixture_calls": 0,
++  "schema": "ndu.saved-cache-qualification.observer-revision.v1r1",
+   "scientific_candidate_calls": 0,
+-  "scope": [
+-    "all new active source and three control entries",
+-    "inherited Store/RetainedView/GraphView/dense/cache ABI",
+-    "real original FULL94 request/start/binding/environment metadata",
+-    "cache/prefix/deadline and separate CPU/read-call timing contracts"
+-  ],
+-  "status": "SOURCE_ONLY_NOT_EXECUTED",
+-  "warnings": []
++  "semantic_sessions": 1,
++  "status": "SOURCE_ONLY_READY_FOR_ROOT_REVIEW",
++  "upstream_reference": "https://github.com/python/cpython/blob/v3.12.3/Python/legacy_tracing.c"
+ }
+--- v1/source/cq_contract.py
++++ v1r1/source/cq_contract.py
+@@ -1,6 +1,6 @@
+ """Fixed saved-only qualification; none of these constants is an actual result."""
+-PROFILE = 'ndu.full94.saved-cache-qualification.v1'
+-ROOT = '/home/qian-qi/HeptaRuntimeTasks/ndu-full94-cache-qualification-29c21622-v1'
++PROFILE = 'ndu.full94.saved-cache-qualification.v1r1'
++ROOT = '/home/qian-qi/HeptaRuntimeTasks/ndu-full94-cache-qualification-29c21622-v1r1'
+ PYTHON = '/home/qian-qi/HeptaRuntimeTasks/ndu-desktop-projection-29c21622-v4/shared_environment_v1/venv/bin/python'
+ ORIGIN_ROOT = '/home/qian-qi/HeptaRuntimeTasks/ndu-full94-text-law-29c21622-v1/first_full94_once_v1'
+ ORIGIN_JOB = '1a2be577d33-49c7-c7f3'
+@@ -10,8 +10,8 @@
+ PARENT_SOURCE = '0610c433831d16eb128b581d38ae58d8b969263bfae036583caecc84393f4c0f'
+ LANE = 'before_r0_n00_generate'
+ LANE_ROOT = ORIGIN_ROOT + '/run/node_lanes/' + LANE
+-PREPARE_KEY = 'ndu-full94-cache-qualification-29c21622-v1-prepare'
+-QUALIFY_KEY = 'ndu-full94-cache-qualification-29c21622-v1-fixed'
++PREPARE_KEY = 'ndu-full94-cache-qualification-29c21622-v1r1-prepare'
++QUALIFY_KEY = 'ndu-full94-cache-qualification-29c21622-v1r1-fixed'
+ PREPARE_LIMITS = (120, 30, 150, 180, 90, 120, 512 << 20)
+ QUALIFY_LIMITS = (240, 60, 300, 360, 210, 240, 1 << 30)
+ FILE_CAP = 16 << 20
+--- v1/source/cq_saved.py
++++ v1r1/source/cq_saved.py
+@@ -96,29 +96,50 @@
+     """
+     def __init__(self):
+         self.stack=[];self.wall_ns=0;self.cpu_ns=0;self.calls=0
++        self.entered=0;self.exceptions=0;self.rebound=0;self.error=None
++        self.callback=self.event
+     def event(self,frame,event,arg):
++        if event not in ('c_call','c_return','c_exception') or self.error is not None:return
++        name=getattr(arg,'__name__','')
++        owner=getattr(arg,'__self__',None)
++        module=getattr(arg,'__module__','')
++        observed_name=getattr(owner,'name',None)
++        if type(observed_name) is str and observed_name.startswith('/proc/'):return
++        if not (name in ('read','readall','readinto','read1') and (
++                module in ('posix','os') or type(owner).__module__=='_io')):return
+         if event=='c_call':
+-            name=getattr(arg,'__name__','')
+-            owner=getattr(arg,'__self__',None)
+-            module=getattr(arg,'__module__','')
+-            observed_name=getattr(owner,'name',None)
+-            if type(observed_name) is str and observed_name.startswith('/proc/'):return
+-            if name in ('read','readall','readinto','read1') and (
+-                    module in ('posix','os') or type(owner).__module__=='_io'):
+-                self.stack.append((arg,time.perf_counter_ns(),time.process_time_ns()))
+-        elif event in ('c_return','c_exception') and self.stack and self.stack[-1][0] is arg:
+-            _,wall,cpu=self.stack.pop();self.calls+=1
++            # CPython 3.12 can freshly bind a method descriptor for EACH event.
++            # Keep receiver/frame references; the temporary wrapper is diagnostic.
++            self.stack.append((frame,owner,name,module,arg,time.perf_counter_ns(),time.process_time_ns()))
++            self.entered+=1
++        else:
++            if not self.stack:
++                self.error={'event':event,'name':name,'module':module,'reason':'unmatched read exit'}
++                return
++            prior,receiver,method,namespace,wrapper,wall,cpu=self.stack[-1]
++            if not (prior is frame and receiver is owner and method==name and namespace==module):
++                self.error={'event':event,'name':name,'module':module,'reason':'read LIFO identity mismatch'}
++                return
++            self.stack.pop();self.calls+=1
++            self.exceptions+=int(event=='c_exception')
++            self.rebound+=int(wrapper is not arg)
+             if not self.stack:
+                 self.wall_ns+=time.perf_counter_ns()-wall
+                 self.cpu_ns+=time.process_time_ns()-cpu
+     def start(self):
+         if sys.getprofile() is not None:raise ValueError('No preexisting profiler to override')
+-        sys.setprofile(self.event)
++        sys.setprofile(self.callback)
+     def stop(self):
++        owned=sys.getprofile() is self.callback
+         sys.setprofile(None)
+-        if self.stack:raise ValueError('Complete read-call timing stack')
++        if not owned:raise ValueError('Complete read-call observer remained installed')
++        if self.error is not None:raise ValueError('Complete read-call event matching: '+repr(self.error))
++        if self.stack or self.entered!=self.calls:raise ValueError('Complete read-call timing stack')
+         return {'C_read_calls':self.calls,'read_call_wall_ns':self.wall_ns,
+                 'read_call_process_cpu_ns':self.cpu_ns,
++                'C_read_calls_entered':self.entered,'C_read_exceptions':self.exceptions,
++                'method_wrapper_rebindings':self.rebound,'open_read_calls':len(self.stack),
++                'event_match':'same frame and receiver identity, exact method name/module, LIFO',
+                 'scope':'C read operations, including cached copies; not pure physical-disk wait',
+                 'same_profiler_on_original_cold_warm':True}
+ 
+--- v1/source/cq_suite.py
++++ v1r1/source/cq_suite.py
+@@ -61,13 +61,16 @@
+             except BaseException as secondary:
+                 if primary is not None:
+                     primary.add_note('Call observation preservation also failed: '+repr(secondary))
+-                    raise primary
++                    # An expected data rejection cannot ACK a missing observation.
++                    raise RuntimeError('Complete readback observation preservation unavailable: '+repr(secondary)) from primary
+                 raise
+             self.returns.append(record)
+             if observer_errors:
+                 if primary is not None:
+                     primary.add_note('Observation failure after primary error: '+repr(observer_errors))
+-                    raise primary
++                    # Fault controls catch ValueError/TimeoutError only. Keep the
++                    # original error as cause, but fail the observer independently.
++                    raise RuntimeError('Complete readback observations unavailable: '+repr(observer_errors)) from primary
+                 raise RuntimeError('Complete readback observations unavailable: '+repr(observer_errors))
+         if returned is not None:
+             raw=words.token(returned,self.budget.work_check)

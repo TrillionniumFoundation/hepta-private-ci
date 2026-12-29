@@ -1,0 +1,160 @@
+{
+  "GPU_allocation_or_quota_inferred": false,
+  "fallback_reason": "Colab AUTH_KEYRING_LOCKED; Kaggle separated recheck HTTP_ERROR for each configured candidate; no ready cloud provider was observed",
+  "observations": [
+    {
+      "job_id": "1a2befaef8f-49c7-dfcd",
+      "label": "COLAB",
+      "result": {
+        "automatic_account_rotation": false,
+        "candidates": [
+          {
+            "account": "qiqian",
+            "authenticated": false,
+            "blockers": [
+              "AUTH_KEYRING_LOCKED"
+            ],
+            "completed_at": "2026-12-28T23:27:28.083390+00:00",
+            "observed_at": "2026-12-28T23:27:27.020225+00:00",
+            "provider": "colab",
+            "ready": false,
+            "resource": {
+              "accelerator": "cpu"
+            }
+          }
+        ],
+        "elapsed_seconds": 1.064,
+        "observed_at": "2026-12-28T23:27:28.083933+00:00",
+        "quota_is_allocation_guarantee": false,
+        "schema": "hepta-compute-evaluation-v1"
+      }
+    },
+    {
+      "job_id": "1a2befaf6e7-49c7-dfce",
+      "label": "KAGGLE_first",
+      "result": {
+        "automatic_account_rotation": false,
+        "candidates": [
+          {
+            "account": "qiqian",
+            "authenticated": false,
+            "blockers": [
+              "AUTH_REFRESH_BUSY"
+            ],
+            "completed_at": "2026-12-28T23:27:29.076662+00:00",
+            "observed_at": "2026-12-28T23:27:28.878200+00:00",
+            "provider": "kaggle",
+            "ready": false,
+            "resource": {
+              "accelerator": "cpu"
+            }
+          },
+          {
+            "account": "sunfo",
+            "authenticated": false,
+            "blockers": [
+              "AUTH_REFRESH_BUSY"
+            ],
+            "completed_at": "2026-12-28T23:27:29.079504+00:00",
+            "observed_at": "2026-12-28T23:27:28.878476+00:00",
+            "provider": "kaggle",
+            "ready": false,
+            "resource": {
+              "accelerator": "cpu"
+            }
+          },
+          {
+            "account": "tomas",
+            "authenticated": false,
+            "blockers": [
+              "AUTH_REFRESH_BUSY"
+            ],
+            "completed_at": "2026-12-28T23:27:29.090286+00:00",
+            "observed_at": "2026-12-28T23:27:28.878684+00:00",
+            "provider": "kaggle",
+            "ready": false,
+            "resource": {
+              "accelerator": "cpu"
+            }
+          }
+        ],
+        "elapsed_seconds": 0.213,
+        "observed_at": "2026-12-28T23:27:29.090531+00:00",
+        "quota_is_allocation_guarantee": false,
+        "schema": "hepta-compute-evaluation-v1"
+      }
+    },
+    {
+      "job_id": "1a2befd64ed-49c7-e01e",
+      "label": "KAGGLE_separate",
+      "result": {
+        "automatic_account_rotation": false,
+        "candidates": [
+          {
+            "account": "qiqian",
+            "authenticated": false,
+            "blockers": [
+              "HTTP_ERROR"
+            ],
+            "completed_at": "2026-12-28T23:30:10.886550+00:00",
+            "observed_at": "2026-12-28T23:30:08.309165+00:00",
+            "provider": "kaggle",
+            "ready": false,
+            "resource": {
+              "accelerator": "cpu"
+            }
+          },
+          {
+            "account": "sunfo",
+            "authenticated": false,
+            "blockers": [
+              "HTTP_ERROR"
+            ],
+            "completed_at": "2026-12-28T23:30:10.886385+00:00",
+            "observed_at": "2026-12-28T23:30:08.309476+00:00",
+            "provider": "kaggle",
+            "ready": false,
+            "resource": {
+              "accelerator": "cpu"
+            }
+          },
+          {
+            "account": "tomas",
+            "authenticated": false,
+            "blockers": [
+              "HTTP_ERROR"
+            ],
+            "completed_at": "2026-12-28T23:30:10.559975+00:00",
+            "observed_at": "2026-12-28T23:30:08.309622+00:00",
+            "provider": "kaggle",
+            "ready": false,
+            "resource": {
+              "accelerator": "cpu"
+            }
+          }
+        ],
+        "elapsed_seconds": 2.578,
+        "observed_at": "2026-12-28T23:30:10.886707+00:00",
+        "quota_is_allocation_guarantee": false,
+        "schema": "hepta-compute-evaluation-v1"
+      }
+    }
+  ],
+  "original_file_texts": {
+    "COLAB.LOGS_01.original.json": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\n  \\\"audit_recorded\\\": true,\\n  \\\"job_id\\\": \\\"1a2befaef8f-49c7-dfcd\\\",\\n  \\\"stderr\\\": {\\n    \\\"bytes_hex\\\": \\\"\\\",\\n    \\\"eof\\\": true,\\n    \\\"next_offset\\\": 0,\\n    \\\"offset\\\": 0,\\n    \\\"size\\\": 0,\\n    \\\"text\\\": \\\"\\\"\\n  },\\n  \\\"stdout\\\": {\\n    \\\"bytes_hex\\\": \\\"7b226f6b223a747275652c22726573756c74223a7b226175746f6d617469635f6163636f756e745f726f746174696f6e223a66616c73652c2263616e64696461746573223a5b7b226163636f756e74223a2271697169616e222c2261757468656e74696361746564223a66616c73652c22626c6f636b657273223a5b22415554485f4b455952494e475f4c4f434b4544225d2c22636f6d706c657465645f6174223a22323032362d31322d32385432333a32373a32382e3038333339302b30303a3030222c226f627365727665645f6174223a22323032362d31322d32385432333a32373a32372e3032303232352b30303a3030222c2270726f7669646572223a22636f6c6162222c227265616479223a66616c73652c227265736f75726365223a7b22616363656c657261746f72223a22637075227d7d5d2c22656c61707365645f7365636f6e6473223a312e3036342c226f627365727665645f6174223a22323032362d31322d32385432333a32373a32382e3038333933332b30303a3030222c2271756f74615f69735f616c6c6f636174696f6e5f67756172616e746565223a66616c73652c22736368656d61223a2268657074612d636f6d707574652d6576616c756174696f6e2d7631227d7d0a\\\",\\n    \\\"eof\\\": true,\\n    \\\"next_offset\\\": 466,\\n    \\\"offset\\\": 0,\\n    \\\"size\\\": 466,\\n    \\\"text\\\": \\\"{\\\\\\\"ok\\\\\\\":true,\\\\\\\"result\\\\\\\":{\\\\\\\"automatic_account_rotation\\\\\\\":false,\\\\\\\"candidates\\\\\\\":[{\\\\\\\"account\\\\\\\":\\\\\\\"qiqian\\\\\\\",\\\\\\\"authenticated\\\\\\\":false,\\\\\\\"blockers\\\\\\\":[\\\\\\\"AUTH_KEYRING_LOCKED\\\\\\\"],\\\\\\\"completed_at\\\\\\\":\\\\\\\"2026-12-28T23:27:28.083390+00:00\\\\\\\",\\\\\\\"observed_at\\\\\\\":\\\\\\\"2026-12-28T23:27:27.020225+00:00\\\\\\\",\\\\\\\"provider\\\\\\\":\\\\\\\"colab\\\\\\\",\\\\\\\"ready\\\\\\\":false,\\\\\\\"resource\\\\\\\":{\\\\\\\"accelerator\\\\\\\":\\\\\\\"cpu\\\\\\\"}}],\\\\\\\"elapsed_seconds\\\\\\\":1.064,\\\\\\\"observed_at\\\\\\\":\\\\\\\"2026-12-28T23:27:28.083933+00:00\\\\\\\",\\\\\\\"quota_is_allocation_guarantee\\\\\\\":false,\\\\\\\"schema\\\\\\\":\\\\\\\"hepta-compute-evaluation-v1\\\\\\\"}}\\\\n\\\"\\n  }\\n}\"}],\"structuredContent\":null,\"isError\":false}",
+    "COLAB.NORMAL_CURRENT.json": "{\n  \"host\": \"rog\",\n  \"executable\": \"/home/qian-qi/.local/bin/hepta-compute\",\n  \"args\": [\n    \"evaluate\",\n    \"--provider\",\n    \"colab\",\n    \"--account\",\n    \"qiqian\",\n    \"--accelerator\",\n    \"cpu\",\n    \"--timeout\",\n    \"60\",\n    \"--json\"\n  ],\n  \"cwd\": \"/home/qian-qi/work\",\n  \"idempotency_key\": \"ndu-v50-colab-eligibility-29c21622-v1\",\n  \"timeout_seconds\": 120,\n  \"memory_max_bytes\": 1073741824,\n  \"cpu_quota_percent\": 100,\n  \"nice\": 15\n}\n",
+    "COLAB.START.original.json": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\n  \\\"audit_recorded\\\": true,\\n  \\\"job\\\": {\\n    \\\"args\\\": [\\n      \\\"evaluate\\\",\\n      \\\"--provider\\\",\\n      \\\"colab\\\",\\n      \\\"--account\\\",\\n      \\\"qiqian\\\",\\n      \\\"--accelerator\\\",\\n      \\\"cpu\\\",\\n      \\\"--timeout\\\",\\n      \\\"60\\\",\\n      \\\"--json\\\"\\n    ],\\n    \\\"created_unix_ms\\\": 1798500446095,\\n    \\\"cwd\\\": \\\"/home/qian-qi/work\\\",\\n    \\\"env_keys\\\": [],\\n    \\\"executable\\\": \\\"/home/qian-qi/.local/bin/hepta-compute\\\",\\n    \\\"execution_mode\\\": \\\"operator\\\",\\n    \\\"host\\\": \\\"rog\\\",\\n    \\\"id\\\": \\\"1a2befaef8f-49c7-dfcd\\\",\\n    \\\"idempotency_key\\\": \\\"ndu-v50-colab-eligibility-29c21622-v1\\\",\\n    \\\"launch_error\\\": null,\\n    \\\"launch_state\\\": \\\"launched\\\",\\n    \\\"remote_job_dir\\\": \\\"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2befaef8f-49c7-dfcd\\\",\\n    \\\"request_digest\\\": \\\"6aced5792bfb23454f5d9679be7ef55474fd8a575676008373c7cbd5cd41e1fb\\\",\\n    \\\"request_fingerprint\\\": 7696323529628394309,\\n    \\\"ssh_target\\\": \\\"rog-ts\\\",\\n    \\\"system_jobctl\\\": false,\\n    \\\"unit\\\": \\\"hepta-runtime-job-1a2befaef8f-49c7-dfcd\\\"\\n  },\\n  \\\"launch\\\": {\\n    \\\"backend\\\": \\\"systemd\\\",\\n    \\\"launcher_pid\\\": null,\\n    \\\"ok\\\": true,\\n    \\\"unit\\\": \\\"hepta-runtime-job-1a2befaef8f-49c7-dfcd\\\"\\n  },\\n  \\\"local_record_pending\\\": false,\\n  \\\"reused\\\": false\\n}\"}],\"structuredContent\":null,\"isError\":false}",
+    "COLAB.STATUS_01.original.json": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\n  \\\"at_unix_ms\\\": 1798500448152,\\n  \\\"audit_recorded\\\": true,\\n  \\\"automatic_retry\\\": false,\\n  \\\"cancelled\\\": false,\\n  \\\"exit_code\\\": 0,\\n  \\\"job_id\\\": \\\"1a2befaef8f-49c7-dfcd\\\",\\n  \\\"launch_nonce\\\": \\\"993f252d00a429b8f4741289c30b908e\\\",\\n  \\\"log_bytes\\\": {\\n    \\\"stderr\\\": {\\n      \\\"seen\\\": 0,\\n      \\\"stored\\\": 0\\n    },\\n    \\\"stdout\\\": {\\n      \\\"seen\\\": 466,\\n      \\\"stored\\\": 466\\n    }\\n  },\\n  \\\"log_errors\\\": {\\n    \\\"stderr\\\": null,\\n    \\\"stdout\\\": null\\n  },\\n  \\\"log_synced\\\": {\\n    \\\"stderr\\\": true,\\n    \\\"stdout\\\": true\\n  },\\n  \\\"log_truncated\\\": {\\n    \\\"stderr\\\": false,\\n    \\\"stdout\\\": false\\n  },\\n  \\\"output_complete\\\": true,\\n  \\\"output_durable\\\": true,\\n  \\\"state\\\": \\\"succeeded\\\",\\n  \\\"terminal_publication_confirmed\\\": true,\\n  \\\"terminal_publication_protocol\\\": 1,\\n  \\\"timed_out\\\": false\\n}\"}],\"structuredContent\":null,\"isError\":false}",
+    "KAGGLE.LOGS_01.original.json": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\n  \\\"audit_recorded\\\": true,\\n  \\\"job_id\\\": \\\"1a2befaf6e7-49c7-dfce\\\",\\n  \\\"stderr\\\": {\\n    \\\"bytes_hex\\\": \\\"\\\",\\n    \\\"eof\\\": true,\\n    \\\"next_offset\\\": 0,\\n    \\\"offset\\\": 0,\\n    \\\"size\\\": 0,\\n    \\\"text\\\": \\\"\\\"\\n  },\\n  \\\"stdout\\\": {\\n    \\\"bytes_hex\\\": \\\"7b226f6b223a747275652c22726573756c74223a7b226175746f6d617469635f6163636f756e745f726f746174696f6e223a66616c73652c2263616e64696461746573223a5b7b226163636f756e74223a2271697169616e222c2261757468656e74696361746564223a66616c73652c22626c6f636b657273223a5b22415554485f524546524553485f42555359225d2c22636f6d706c657465645f6174223a22323032362d31322d32385432333a32373a32392e3037363636322b30303a3030222c226f627365727665645f6174223a22323032362d31322d32385432333a32373a32382e3837383230302b30303a3030222c2270726f7669646572223a226b6167676c65222c227265616479223a66616c73652c227265736f75726365223a7b22616363656c657261746f72223a22637075227d7d2c7b226163636f756e74223a2273756e666f222c2261757468656e74696361746564223a66616c73652c22626c6f636b657273223a5b22415554485f524546524553485f42555359225d2c22636f6d706c657465645f6174223a22323032362d31322d32385432333a32373a32392e3037393530342b30303a3030222c226f627365727665645f6174223a22323032362d31322d32385432333a32373a32382e3837383437362b30303a3030222c2270726f7669646572223a226b6167676c65222c227265616479223a66616c73652c227265736f75726365223a7b22616363656c657261746f72223a22637075227d7d2c7b226163636f756e74223a22746f6d6173222c2261757468656e74696361746564223a66616c73652c22626c6f636b657273223a5b22415554485f524546524553485f42555359225d2c22636f6d706c657465645f6174223a22323032362d31322d32385432333a32373a32392e3039303238362b30303a3030222c226f627365727665645f6174223a22323032362d31322d32385432333a32373a32382e3837383638342b30303a3030222c2270726f7669646572223a226b6167676c65222c227265616479223a66616c73652c227265736f75726365223a7b22616363656c657261746f72223a22637075227d7d5d2c22656c61707365645f7365636f6e6473223a302e3231332c226f627365727665645f6174223a22323032362d31322d32385432333a32373a32392e3039303533312b30303a3030222c2271756f74615f69735f616c6c6f636174696f6e5f67756172616e746565223a66616c73652c22736368656d61223a2268657074612d636f6d707574652d6576616c756174696f6e2d7631227d7d0a\\\",\\n    \\\"eof\\\": true,\\n    \\\"next_offset\\\": 947,\\n    \\\"offset\\\": 0,\\n    \\\"size\\\": 947,\\n    \\\"text\\\": \\\"{\\\\\\\"ok\\\\\\\":true,\\\\\\\"result\\\\\\\":{\\\\\\\"automatic_account_rotation\\\\\\\":false,\\\\\\\"candidates\\\\\\\":[{\\\\\\\"account\\\\\\\":\\\\\\\"qiqian\\\\\\\",\\\\\\\"authenticated\\\\\\\":false,\\\\\\\"blockers\\\\\\\":[\\\\\\\"AUTH_REFRESH_BUSY\\\\\\\"],\\\\\\\"completed_at\\\\\\\":\\\\\\\"2026-12-28T23:27:29.076662+00:00\\\\\\\",\\\\\\\"observed_at\\\\\\\":\\\\\\\"2026-12-28T23:27:28.878200+00:00\\\\\\\",\\\\\\\"provider\\\\\\\":\\\\\\\"kaggle\\\\\\\",\\\\\\\"ready\\\\\\\":false,\\\\\\\"resource\\\\\\\":{\\\\\\\"accelerator\\\\\\\":\\\\\\\"cpu\\\\\\\"}},{\\\\\\\"account\\\\\\\":\\\\\\\"sunfo\\\\\\\",\\\\\\\"authenticated\\\\\\\":false,\\\\\\\"blockers\\\\\\\":[\\\\\\\"AUTH_REFRESH_BUSY\\\\\\\"],\\\\\\\"completed_at\\\\\\\":\\\\\\\"2026-12-28T23:27:29.079504+00:00\\\\\\\",\\\\\\\"observed_at\\\\\\\":\\\\\\\"2026-12-28T23:27:28.878476+00:00\\\\\\\",\\\\\\\"provider\\\\\\\":\\\\\\\"kaggle\\\\\\\",\\\\\\\"ready\\\\\\\":false,\\\\\\\"resource\\\\\\\":{\\\\\\\"accelerator\\\\\\\":\\\\\\\"cpu\\\\\\\"}},{\\\\\\\"account\\\\\\\":\\\\\\\"tomas\\\\\\\",\\\\\\\"authenticated\\\\\\\":false,\\\\\\\"blockers\\\\\\\":[\\\\\\\"AUTH_REFRESH_BUSY\\\\\\\"],\\\\\\\"completed_at\\\\\\\":\\\\\\\"2026-12-28T23:27:29.090286+00:00\\\\\\\",\\\\\\\"observed_at\\\\\\\":\\\\\\\"2026-12-28T23:27:28.878684+00:00\\\\\\\",\\\\\\\"provider\\\\\\\":\\\\\\\"kaggle\\\\\\\",\\\\\\\"ready\\\\\\\":false,\\\\\\\"resource\\\\\\\":{\\\\\\\"accelerator\\\\\\\":\\\\\\\"cpu\\\\\\\"}}],\\\\\\\"elapsed_seconds\\\\\\\":0.213,\\\\\\\"observed_at\\\\\\\":\\\\\\\"2026-12-28T23:27:29.090531+00:00\\\\\\\",\\\\\\\"quota_is_allocation_guarantee\\\\\\\":false,\\\\\\\"schema\\\\\\\":\\\\\\\"hepta-compute-evaluation-v1\\\\\\\"}}\\\\n\\\"\\n  }\\n}\"}],\"structuredContent\":null,\"isError\":false}",
+    "KAGGLE.NORMAL_CURRENT.json": "{\n  \"host\": \"rog\",\n  \"executable\": \"/home/qian-qi/.local/bin/hepta-compute\",\n  \"args\": [\n    \"evaluate\",\n    \"--provider\",\n    \"kaggle\",\n    \"--accelerator\",\n    \"cpu\",\n    \"--timeout\",\n    \"60\",\n    \"--json\"\n  ],\n  \"cwd\": \"/home/qian-qi/work\",\n  \"idempotency_key\": \"ndu-v50-kaggle-eligibility-29c21622-v1\",\n  \"timeout_seconds\": 120,\n  \"memory_max_bytes\": 1073741824,\n  \"cpu_quota_percent\": 100,\n  \"nice\": 15\n}\n",
+    "KAGGLE.NORMAL_SEQUENTIAL.json": "{\n  \"host\": \"rog\",\n  \"executable\": \"/home/qian-qi/.local/bin/hepta-compute\",\n  \"args\": [\n    \"evaluate\",\n    \"--provider\",\n    \"kaggle\",\n    \"--accelerator\",\n    \"cpu\",\n    \"--timeout\",\n    \"60\",\n    \"--json\"\n  ],\n  \"cwd\": \"/home/qian-qi/work\",\n  \"idempotency_key\": \"ndu-v50-kaggle-eligibility-29c21622-v2\",\n  \"timeout_seconds\": 120,\n  \"memory_max_bytes\": 1073741824,\n  \"cpu_quota_percent\": 100,\n  \"nice\": 15\n}\n",
+    "KAGGLE.SEQUENTIAL_LOGS.original.json": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\n  \\\"audit_recorded\\\": true,\\n  \\\"job_id\\\": \\\"1a2befd64ed-49c7-e01e\\\",\\n  \\\"stderr\\\": {\\n    \\\"bytes_hex\\\": \\\"\\\",\\n    \\\"eof\\\": true,\\n    \\\"next_offset\\\": 0,\\n    \\\"offset\\\": 0,\\n    \\\"size\\\": 0,\\n    \\\"text\\\": \\\"\\\"\\n  },\\n  \\\"stdout\\\": {\\n    \\\"bytes_hex\\\": \\\"7b226f6b223a747275652c22726573756c74223a7b226175746f6d617469635f6163636f756e745f726f746174696f6e223a66616c73652c2263616e64696461746573223a5b7b226163636f756e74223a2271697169616e222c2261757468656e74696361746564223a66616c73652c22626c6f636b657273223a5b22485454505f4552524f52225d2c22636f6d706c657465645f6174223a22323032362d31322d32385432333a33303a31302e3838363535302b30303a3030222c226f627365727665645f6174223a22323032362d31322d32385432333a33303a30382e3330393136352b30303a3030222c2270726f7669646572223a226b6167676c65222c227265616479223a66616c73652c227265736f75726365223a7b22616363656c657261746f72223a22637075227d7d2c7b226163636f756e74223a2273756e666f222c2261757468656e74696361746564223a66616c73652c22626c6f636b657273223a5b22485454505f4552524f52225d2c22636f6d706c657465645f6174223a22323032362d31322d32385432333a33303a31302e3838363338352b30303a3030222c226f627365727665645f6174223a22323032362d31322d32385432333a33303a30382e3330393437362b30303a3030222c2270726f7669646572223a226b6167676c65222c227265616479223a66616c73652c227265736f75726365223a7b22616363656c657261746f72223a22637075227d7d2c7b226163636f756e74223a22746f6d6173222c2261757468656e74696361746564223a66616c73652c22626c6f636b657273223a5b22485454505f4552524f52225d2c22636f6d706c657465645f6174223a22323032362d31322d32385432333a33303a31302e3535393937352b30303a3030222c226f627365727665645f6174223a22323032362d31322d32385432333a33303a30382e3330393632322b30303a3030222c2270726f7669646572223a226b6167676c65222c227265616479223a66616c73652c227265736f75726365223a7b22616363656c657261746f72223a22637075227d7d5d2c22656c61707365645f7365636f6e6473223a322e3537382c226f627365727665645f6174223a22323032362d31322d32385432333a33303a31302e3838363730372b30303a3030222c2271756f74615f69735f616c6c6f636174696f6e5f67756172616e746565223a66616c73652c22736368656d61223a2268657074612d636f6d707574652d6576616c756174696f6e2d7631227d7d0a\\\",\\n    \\\"eof\\\": true,\\n    \\\"next_offset\\\": 926,\\n    \\\"offset\\\": 0,\\n    \\\"size\\\": 926,\\n    \\\"text\\\": \\\"{\\\\\\\"ok\\\\\\\":true,\\\\\\\"result\\\\\\\":{\\\\\\\"automatic_account_rotation\\\\\\\":false,\\\\\\\"candidates\\\\\\\":[{\\\\\\\"account\\\\\\\":\\\\\\\"qiqian\\\\\\\",\\\\\\\"authenticated\\\\\\\":false,\\\\\\\"blockers\\\\\\\":[\\\\\\\"HTTP_ERROR\\\\\\\"],\\\\\\\"completed_at\\\\\\\":\\\\\\\"2026-12-28T23:30:10.886550+00:00\\\\\\\",\\\\\\\"observed_at\\\\\\\":\\\\\\\"2026-12-28T23:30:08.309165+00:00\\\\\\\",\\\\\\\"provider\\\\\\\":\\\\\\\"kaggle\\\\\\\",\\\\\\\"ready\\\\\\\":false,\\\\\\\"resource\\\\\\\":{\\\\\\\"accelerator\\\\\\\":\\\\\\\"cpu\\\\\\\"}},{\\\\\\\"account\\\\\\\":\\\\\\\"sunfo\\\\\\\",\\\\\\\"authenticated\\\\\\\":false,\\\\\\\"blockers\\\\\\\":[\\\\\\\"HTTP_ERROR\\\\\\\"],\\\\\\\"completed_at\\\\\\\":\\\\\\\"2026-12-28T23:30:10.886385+00:00\\\\\\\",\\\\\\\"observed_at\\\\\\\":\\\\\\\"2026-12-28T23:30:08.309476+00:00\\\\\\\",\\\\\\\"provider\\\\\\\":\\\\\\\"kaggle\\\\\\\",\\\\\\\"ready\\\\\\\":false,\\\\\\\"resource\\\\\\\":{\\\\\\\"accelerator\\\\\\\":\\\\\\\"cpu\\\\\\\"}},{\\\\\\\"account\\\\\\\":\\\\\\\"tomas\\\\\\\",\\\\\\\"authenticated\\\\\\\":false,\\\\\\\"blockers\\\\\\\":[\\\\\\\"HTTP_ERROR\\\\\\\"],\\\\\\\"completed_at\\\\\\\":\\\\\\\"2026-12-28T23:30:10.559975+00:00\\\\\\\",\\\\\\\"observed_at\\\\\\\":\\\\\\\"2026-12-28T23:30:08.309622+00:00\\\\\\\",\\\\\\\"provider\\\\\\\":\\\\\\\"kaggle\\\\\\\",\\\\\\\"ready\\\\\\\":false,\\\\\\\"resource\\\\\\\":{\\\\\\\"accelerator\\\\\\\":\\\\\\\"cpu\\\\\\\"}}],\\\\\\\"elapsed_seconds\\\\\\\":2.578,\\\\\\\"observed_at\\\\\\\":\\\\\\\"2026-12-28T23:30:10.886707+00:00\\\\\\\",\\\\\\\"quota_is_allocation_guarantee\\\\\\\":false,\\\\\\\"schema\\\\\\\":\\\\\\\"hepta-compute-evaluation-v1\\\\\\\"}}\\\\n\\\"\\n  }\\n}\"}],\"structuredContent\":null,\"isError\":false}",
+    "KAGGLE.SEQUENTIAL_START.original.json": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\n  \\\"audit_recorded\\\": true,\\n  \\\"job\\\": {\\n    \\\"args\\\": [\\n      \\\"evaluate\\\",\\n      \\\"--provider\\\",\\n      \\\"kaggle\\\",\\n      \\\"--accelerator\\\",\\n      \\\"cpu\\\",\\n      \\\"--timeout\\\",\\n      \\\"60\\\",\\n      \\\"--json\\\"\\n    ],\\n    \\\"created_unix_ms\\\": 1798500607213,\\n    \\\"cwd\\\": \\\"/home/qian-qi/work\\\",\\n    \\\"env_keys\\\": [],\\n    \\\"executable\\\": \\\"/home/qian-qi/.local/bin/hepta-compute\\\",\\n    \\\"execution_mode\\\": \\\"operator\\\",\\n    \\\"host\\\": \\\"rog\\\",\\n    \\\"id\\\": \\\"1a2befd64ed-49c7-e01e\\\",\\n    \\\"idempotency_key\\\": \\\"ndu-v50-kaggle-eligibility-29c21622-v2\\\",\\n    \\\"launch_error\\\": null,\\n    \\\"launch_state\\\": \\\"launched\\\",\\n    \\\"remote_job_dir\\\": \\\"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2befd64ed-49c7-e01e\\\",\\n    \\\"request_digest\\\": \\\"69653765a980dd1aa95192c4e8ce97e6bbf7120c0992392b09a4a7f0e49a3d92\\\",\\n    \\\"request_fingerprint\\\": 7594537256405228826,\\n    \\\"ssh_target\\\": \\\"rog-ts\\\",\\n    \\\"system_jobctl\\\": false,\\n    \\\"unit\\\": \\\"hepta-runtime-job-1a2befd64ed-49c7-e01e\\\"\\n  },\\n  \\\"launch\\\": {\\n    \\\"backend\\\": \\\"systemd\\\",\\n    \\\"launcher_pid\\\": null,\\n    \\\"ok\\\": true,\\n    \\\"unit\\\": \\\"hepta-runtime-job-1a2befd64ed-49c7-e01e\\\"\\n  },\\n  \\\"local_record_pending\\\": false,\\n  \\\"reused\\\": false\\n}\"}],\"structuredContent\":null,\"isError\":false}",
+    "KAGGLE.SEQUENTIAL_STATUS.original.json": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\n  \\\"at_unix_ms\\\": 1798500610952,\\n  \\\"audit_recorded\\\": true,\\n  \\\"automatic_retry\\\": false,\\n  \\\"cancelled\\\": false,\\n  \\\"exit_code\\\": 0,\\n  \\\"job_id\\\": \\\"1a2befd64ed-49c7-e01e\\\",\\n  \\\"launch_nonce\\\": \\\"c23845e77147e21ab7fa7eea4e0a6dae\\\",\\n  \\\"log_bytes\\\": {\\n    \\\"stderr\\\": {\\n      \\\"seen\\\": 0,\\n      \\\"stored\\\": 0\\n    },\\n    \\\"stdout\\\": {\\n      \\\"seen\\\": 926,\\n      \\\"stored\\\": 926\\n    }\\n  },\\n  \\\"log_errors\\\": {\\n    \\\"stderr\\\": null,\\n    \\\"stdout\\\": null\\n  },\\n  \\\"log_synced\\\": {\\n    \\\"stderr\\\": true,\\n    \\\"stdout\\\": true\\n  },\\n  \\\"log_truncated\\\": {\\n    \\\"stderr\\\": false,\\n    \\\"stdout\\\": false\\n  },\\n  \\\"output_complete\\\": true,\\n  \\\"output_durable\\\": true,\\n  \\\"state\\\": \\\"succeeded\\\",\\n  \\\"terminal_publication_confirmed\\\": true,\\n  \\\"terminal_publication_protocol\\\": 1,\\n  \\\"timed_out\\\": false\\n}\"}],\"structuredContent\":null,\"isError\":false}",
+    "KAGGLE.START.original.json": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\n  \\\"audit_recorded\\\": true,\\n  \\\"job\\\": {\\n    \\\"args\\\": [\\n      \\\"evaluate\\\",\\n      \\\"--provider\\\",\\n      \\\"kaggle\\\",\\n      \\\"--accelerator\\\",\\n      \\\"cpu\\\",\\n      \\\"--timeout\\\",\\n      \\\"60\\\",\\n      \\\"--json\\\"\\n    ],\\n    \\\"created_unix_ms\\\": 1798500447975,\\n    \\\"cwd\\\": \\\"/home/qian-qi/work\\\",\\n    \\\"env_keys\\\": [],\\n    \\\"executable\\\": \\\"/home/qian-qi/.local/bin/hepta-compute\\\",\\n    \\\"execution_mode\\\": \\\"operator\\\",\\n    \\\"host\\\": \\\"rog\\\",\\n    \\\"id\\\": \\\"1a2befaf6e7-49c7-dfce\\\",\\n    \\\"idempotency_key\\\": \\\"ndu-v50-kaggle-eligibility-29c21622-v1\\\",\\n    \\\"launch_error\\\": null,\\n    \\\"launch_state\\\": \\\"launched\\\",\\n    \\\"remote_job_dir\\\": \\\"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2befaf6e7-49c7-dfce\\\",\\n    \\\"request_digest\\\": \\\"69653765a980dd1aa95192c4e8ce97e6bbf7120c0992392b09a4a7f0e49a3d92\\\",\\n    \\\"request_fingerprint\\\": 7594537256405228826,\\n    \\\"ssh_target\\\": \\\"rog-ts\\\",\\n    \\\"system_jobctl\\\": false,\\n    \\\"unit\\\": \\\"hepta-runtime-job-1a2befaf6e7-49c7-dfce\\\"\\n  },\\n  \\\"launch\\\": {\\n    \\\"backend\\\": \\\"systemd\\\",\\n    \\\"launcher_pid\\\": null,\\n    \\\"ok\\\": true,\\n    \\\"unit\\\": \\\"hepta-runtime-job-1a2befaf6e7-49c7-dfce\\\"\\n  },\\n  \\\"local_record_pending\\\": false,\\n  \\\"reused\\\": false\\n}\"}],\"structuredContent\":null,\"isError\":false}",
+    "KAGGLE.STATUS_01.original.json": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\n  \\\"at_unix_ms\\\": 1798500449147,\\n  \\\"audit_recorded\\\": true,\\n  \\\"automatic_retry\\\": false,\\n  \\\"cancelled\\\": false,\\n  \\\"exit_code\\\": 0,\\n  \\\"job_id\\\": \\\"1a2befaf6e7-49c7-dfce\\\",\\n  \\\"launch_nonce\\\": \\\"a16471935330fbf435aee618edc8b4e1\\\",\\n  \\\"log_bytes\\\": {\\n    \\\"stderr\\\": {\\n      \\\"seen\\\": 0,\\n      \\\"stored\\\": 0\\n    },\\n    \\\"stdout\\\": {\\n      \\\"seen\\\": 947,\\n      \\\"stored\\\": 947\\n    }\\n  },\\n  \\\"log_errors\\\": {\\n    \\\"stderr\\\": null,\\n    \\\"stdout\\\": null\\n  },\\n  \\\"log_synced\\\": {\\n    \\\"stderr\\\": true,\\n    \\\"stdout\\\": true\\n  },\\n  \\\"log_truncated\\\": {\\n    \\\"stderr\\\": false,\\n    \\\"stdout\\\": false\\n  },\\n  \\\"output_complete\\\": true,\\n  \\\"output_durable\\\": true,\\n  \\\"state\\\": \\\"succeeded\\\",\\n  \\\"terminal_publication_confirmed\\\": true,\\n  \\\"terminal_publication_protocol\\\": 1,\\n  \\\"timed_out\\\": false\\n}\"}],\"structuredContent\":null,\"isError\":false}"
+  },
+  "query_scope": "CPU eligibility via existing hepta-compute evaluate; no job submission or credential modification",
+  "schema": "ndu.root.v50.provider-readiness.v1",
+  "selected_fallback": "desktop"
+}

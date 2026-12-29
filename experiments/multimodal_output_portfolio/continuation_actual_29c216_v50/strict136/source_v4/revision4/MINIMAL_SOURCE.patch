@@ -1,0 +1,93 @@
+--- v3/ENTRY.py
++++ v4/ENTRY.py
+@@ -102,7 +102,7 @@
+         p=argparse.ArgumentParser()
+         for name in ('source-sha','input','input-sha','output'):p.add_argument('--'+name,required=True)
+         args=p.parse_args()
+-        need(PACKAGE==C.REMOTE/'source_package' and absolute(args.output)==C.REMOTE/'first_saved_v3'
++        need(PACKAGE==C.REMOTE/'source_package' and absolute(args.output)==C.REMOTE/'first_saved_v4'
+           and absolute(args.input)==C.REMOTE/'INPUT.json','Fixed independent create-only reader namespace')
+         files=Files(args.output,budget);checks=Checks(files)
+         files.json('REQUEST.json',vars(args))
+--- v3/source/sr_contract.py
++++ v4/source/sr_contract.py
+@@ -1,10 +1,10 @@
+ """A new saved-record audit; no numerical evaluator or candidate imports."""
+ from pathlib import Path
+ 
+-PROFILE = 'ndu.samepoint58.Q192.saved-record-audit.v3'
++PROFILE = 'ndu.samepoint58.Q192.saved-record-audit.v4'
+ INPUT_SCHEMA = PROFILE + '.input'
+-KEY = 'ndu-samepoint58-Q192-saved-record-29c21622-v3'
+-REMOTE = Path('/home/qian-qi/HeptaRuntimeTasks/ndu-samepoint58-Q192-readback-29c21622-v3')
++KEY = 'ndu-samepoint58-Q192-saved-record-29c21622-v4'
++REMOTE = Path('/home/qian-qi/HeptaRuntimeTasks/ndu-samepoint58-Q192-readback-29c21622-v4')
+ PRODUCER = Path('/home/qian-qi/HeptaRuntimeTasks/ndu-samepoint58-strict-literal-29c21622-v1')
+ PRODUCER_OUTPUT = PRODUCER / 'first_literal_value_v1'
+ PRODUCER_SHA = '82bccdbe57ee705f7b1445b051bfa39d090215bb1b68770f86f4baa9b23b9124'
+@@ -35,7 +35,7 @@
+     return {'host': 'desktop', 'executable': PYTHON,
+             'args': ['-I', '-B', '-u', str(REMOTE / 'source_package/ENTRY.py'),
+                      '--source-sha', source_sha, '--input', str(REMOTE / 'INPUT.json'),
+-                     '--input-sha', input_sha, '--output', str(REMOTE / 'first_saved_v3')],
++                     '--input-sha', input_sha, '--output', str(REMOTE / 'first_saved_v4')],
+             'cwd': str(REMOTE), 'idempotency_key': KEY, 'timeout_seconds': NORMAL,
+             'cpu_quota_percent': 100, 'memory_max_bytes': 2 << 30, 'nice': 15,
+             'env': {'OMP_NUM_THREADS': '1', 'OPENBLAS_NUM_THREADS': '1', 'MKL_NUM_THREADS': '1'}}
+--- v3/source/sr_mapping.py
++++ v4/source/sr_mapping.py
+@@ -116,7 +116,7 @@
+           'raw_weight_f64_le':[be_word(x) for x in cond['raw_weight_words']],
+           'increment_f64_le':[be_word(x) for x in cond['increment_words']],
+           'quality_log_f64_le':logs,
+-          **{k:original_scalar(v)['f64_le'] for k,v in [('rho',rho),('kappa',kappa),('amplitude',amplitude)]}}
++          **{k+'_f64_le':original_scalar(v)['f64_le'] for k,v in [('rho',rho),('kappa',kappa),('amplitude',amplitude)]}}
+         check('mapping.row%d.event%d.complete_original_words'%(index,m),e==expected
+           and emap['gc_request']['label']=='gc.native.'+str(m)+'.request'
+           and emap['native_request']['label']==emap['native_return']['label']=='gc.native_callback'
+--- v3/controls/MAKE_INPUT.py
++++ v4/controls/MAKE_INPUT.py
+@@ -1,10 +1,10 @@
+ """Metadata serialization only. No reader, producer or evaluator import."""
+ from pathlib import Path
+ import argparse,hashlib,json,os
+-REMOTE='/home/qian-qi/HeptaRuntimeTasks/ndu-samepoint58-Q192-readback-29c21622-v3'
++REMOTE='/home/qian-qi/HeptaRuntimeTasks/ndu-samepoint58-Q192-readback-29c21622-v4'
+ PRODUCER='/home/qian-qi/HeptaRuntimeTasks/ndu-samepoint58-strict-literal-29c21622-v1'
+ PYTHON='/home/qian-qi/HeptaRuntimeTasks/ndu-desktop-projection-29c21622-v4/shared_environment_v1/venv/bin/python'
+-SCHEMA='ndu.samepoint58.Q192.saved-record-audit.v3.input'
++SCHEMA='ndu.samepoint58.Q192.saved-record-audit.v4.input'
+ 
+ def pin(raw):return {'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest()}
+ def encoded(x):return (json.dumps(x,sort_keys=True,separators=(',',':'),allow_nan=False)+'\n').encode()
+@@ -40,8 +40,8 @@
+     d=put('INPUT.json',encoded(data))
+     normal={'host':'desktop','executable':PYTHON,
+       'args':['-I','-B','-u',REMOTE+'/source_package/ENTRY.py','--source-sha',source_sha,
+-              '--input',REMOTE+'/INPUT.json','--input-sha',d['sha256'],'--output',REMOTE+'/first_saved_v3'],
+-      'cwd':REMOTE,'idempotency_key':'ndu-samepoint58-Q192-saved-record-29c21622-v3',
++              '--input',REMOTE+'/INPUT.json','--input-sha',d['sha256'],'--output',REMOTE+'/first_saved_v4'],
++      'cwd':REMOTE,'idempotency_key':'ndu-samepoint58-Q192-saved-record-29c21622-v4',
+       'timeout_seconds':780,'cpu_quota_percent':100,'memory_max_bytes':2<<30,'nice':15,
+       'env':{'OMP_NUM_THREADS':'1','OPENBLAS_NUM_THREADS':'1','MKL_NUM_THREADS':'1'}}
+     put('NORMAL_REQUEST.json',encoded(normal))
+--- v3/controls/INSTALL_SOURCE.py
++++ v4/controls/INSTALL_SOURCE.py
+@@ -10,7 +10,7 @@
+     p=argparse.ArgumentParser();p.add_argument('--root',required=True);p.add_argument('--zip-sha',required=True)
+     p.add_argument('--source-sha',required=True);p.add_argument('--input-sha',required=True);a=p.parse_args()
+     root=Path(a.root)
+-    if root!=Path('/home/qian-qi/HeptaRuntimeTasks/ndu-samepoint58-Q192-readback-29c21622-v3'):
++    if root!=Path('/home/qian-qi/HeptaRuntimeTasks/ndu-samepoint58-Q192-readback-29c21622-v4'):
+         raise ValueError('Fixed independent installation namespace')
+     root.mkdir(mode=0o700,parents=False,exist_ok=False)
+     def check():
+@@ -72,7 +72,7 @@
+                 put(root/'source_package'/name,value)
+         sync(root/'source_package');sync(root)
+         inp=json.loads(input_raw)
+-        if inp['reader_source_manifest_sha256']!=a.source_sha or inp['schema']!='ndu.samepoint58.Q192.saved-record-audit.v3.input':raise ValueError('Input explicit reader binding')
++        if inp['reader_source_manifest_sha256']!=a.source_sha or inp['schema']!='ndu.samepoint58.Q192.saved-record-audit.v4.input':raise ValueError('Input explicit reader binding')
+         put(root/'INPUT.json',input_raw)
+         result={'passed':True,'source_manifest_sha256':a.source_sha,'source_members':len(names),'AST_only':count,
+                 'reader_calls':0,'new_scientific_calls':0,'elapsed_seconds':time.monotonic()-start}
