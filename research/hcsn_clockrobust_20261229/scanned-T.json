@@ -1,0 +1,1021 @@
+{
+  "dictionary_sha256": "8bfee3684d3ebc9861a6d359df61f9246a5708280ea88ed7d38098641c0d3bd9",
+  "hia": {
+    "artifact_bytes": 13720,
+    "artifact_sha256": "f2e97674d36b348ffe2731d900b0fba77d8cd6592c9cc9870eaf8e99fc1f1d0c",
+    "core_sha256": "4663077bfd725ab7b26a14917b5d79ab8a206472ef972abc9f757ccdbc15478a",
+    "implementation_sha256": "d9893c53210a4530a9610828b8793ce8aa29638a6f9d29c4e0ff4fd2c07e8437",
+    "machine_text_bytes": 1463,
+    "profile": "hepta.hia.program.direct-linux-x86_64-borrowed-bytes.v1",
+    "source_sha256": "193074b0487201a6ac03e68fa6bc5c6aab8e6fc7b73fca60bc4df3c157d1bdf6",
+    "target": "x86_64-unknown-linux-gnu"
+  },
+  "keys_per_page": [
+    320,
+    320,
+    320,
+    320,
+    319,
+    319
+  ],
+  "layouts": {
+    "eight": {
+      "cases": {
+        "aligned": {
+          "above_bit_tolerance": 1868,
+          "max_bit_error": 0.29040735960006714,
+          "mean_case_linf": 0.28861773014068604,
+          "mode": "aligned",
+          "outcome": {
+            "exact": 0,
+            "extra": 0,
+            "short": 1868,
+            "wrong": 0
+          },
+          "p99_case_linf": 0.2898792028427124,
+          "path_sha256": "4ed61836c4443f53dfc28189a15ea6dc4f86450c382a83cb3a3b511c72b36a15",
+          "sample": {
+            "dense_sha256": "d4c10398e86c906a88de71f6e197f6f2985660829077298f6ba2de70aa1352ae",
+            "different_paths": 0,
+            "hidden_linf": 1.2755393981933594e-05,
+            "n": 48,
+            "tensors": 208
+          },
+          "seconds": 1.29000905799694,
+          "versus_plain": {
+            "recovered": 0,
+            "regressed": 0
+          }
+        },
+        "fp16": {
+          "above_bit_tolerance": 0,
+          "max_bit_error": 1.1563301086425781e-05,
+          "mean_case_linf": 1.145959959103493e-05,
+          "mode": "fp16",
+          "outcome": {
+            "exact": 1868,
+            "extra": 0,
+            "short": 0,
+            "wrong": 0
+          },
+          "p99_case_linf": 1.1563301086425781e-05,
+          "path_sha256": "8bfee3684d3ebc9861a6d359df61f9246a5708280ea88ed7d38098641c0d3bd9",
+          "sample": {
+            "dense_sha256": "b904695f3be439693a34a1a8f546efb58125b1e8ad063b38fd782dadd8c3ae19",
+            "different_paths": 0,
+            "hidden_linf": 2.384185791015625e-07,
+            "n": 48,
+            "tensors": 208
+          },
+          "seconds": 0.9464804390008794,
+          "versus_plain": {
+            "recovered": 0,
+            "regressed": 0
+          }
+        },
+        "minus10": {
+          "above_bit_tolerance": 0,
+          "max_bit_error": 0.0002340078353881836,
+          "mean_case_linf": 0.00023333878198172897,
+          "mode": "minus10",
+          "outcome": {
+            "exact": 1868,
+            "extra": 0,
+            "short": 0,
+            "wrong": 0
+          },
+          "p99_case_linf": 0.0002340078353881836,
+          "path_sha256": "8bfee3684d3ebc9861a6d359df61f9246a5708280ea88ed7d38098641c0d3bd9",
+          "sample": {
+            "dense_sha256": "b904695f3be439693a34a1a8f546efb58125b1e8ad063b38fd782dadd8c3ae19",
+            "different_paths": 0,
+            "hidden_linf": 4.172325134277344e-07,
+            "n": 48,
+            "tensors": 208
+          },
+          "seconds": 1.000052252002206,
+          "versus_plain": {
+            "recovered": 1868,
+            "regressed": 0
+          }
+        },
+        "minus4": {
+          "above_bit_tolerance": 0,
+          "max_bit_error": 0.01465916633605957,
+          "mean_case_linf": 0.014641685411334038,
+          "mode": "minus4",
+          "outcome": {
+            "exact": 1868,
+            "extra": 0,
+            "short": 0,
+            "wrong": 0
+          },
+          "p99_case_linf": 0.01465296745300293,
+          "path_sha256": "8bfee3684d3ebc9861a6d359df61f9246a5708280ea88ed7d38098641c0d3bd9",
+          "sample": {
+            "dense_sha256": "b904695f3be439693a34a1a8f546efb58125b1e8ad063b38fd782dadd8c3ae19",
+            "different_paths": 0,
+            "hidden_linf": 7.152557373046875e-07,
+            "n": 48,
+            "tensors": 208
+          },
+          "seconds": 1.3969391609971353,
+          "versus_plain": {
+            "recovered": 1868,
+            "regressed": 0
+          }
+        },
+        "minus6": {
+          "above_bit_tolerance": 0,
+          "max_bit_error": 0.003621816635131836,
+          "mean_case_linf": 0.0036154943518340588,
+          "mode": "minus6",
+          "outcome": {
+            "exact": 1868,
+            "extra": 0,
+            "short": 0,
+            "wrong": 0
+          },
+          "p99_case_linf": 0.0036215782165527344,
+          "path_sha256": "8bfee3684d3ebc9861a6d359df61f9246a5708280ea88ed7d38098641c0d3bd9",
+          "sample": {
+            "dense_sha256": "b904695f3be439693a34a1a8f546efb58125b1e8ad063b38fd782dadd8c3ae19",
+            "different_paths": 0,
+            "hidden_linf": 4.172325134277344e-07,
+            "n": 48,
+            "tensors": 208
+          },
+          "seconds": 1.411601140996936,
+          "versus_plain": {
+            "recovered": 1868,
+            "regressed": 0
+          }
+        },
+        "page": {
+          "above_bit_tolerance": 0,
+          "max_bit_error": 0.00023323297500610352,
+          "mean_case_linf": 0.00023260046145878732,
+          "mode": "page",
+          "outcome": {
+            "exact": 1868,
+            "extra": 0,
+            "short": 0,
+            "wrong": 0
+          },
+          "p99_case_linf": 0.00023323297500610352,
+          "path_sha256": "8bfee3684d3ebc9861a6d359df61f9246a5708280ea88ed7d38098641c0d3bd9",
+          "sample": {
+            "dense_sha256": "b904695f3be439693a34a1a8f546efb58125b1e8ad063b38fd782dadd8c3ae19",
+            "different_paths": 0,
+            "hidden_linf": 4.76837158203125e-07,
+            "n": 48,
+            "tensors": 208
+          },
+          "seconds": 1.4342997649982863,
+          "versus_plain": {
+            "recovered": 0,
+            "regressed": 0
+          }
+        },
+        "phase": {
+          "above_bit_tolerance": 0,
+          "max_bit_error": 0.00022619962692260742,
+          "mean_case_linf": 0.0002256128063891083,
+          "mode": "phase",
+          "outcome": {
+            "exact": 1868,
+            "extra": 0,
+            "short": 0,
+            "wrong": 0
+          },
+          "p99_case_linf": 0.00022614002227783203,
+          "path_sha256": "8bfee3684d3ebc9861a6d359df61f9246a5708280ea88ed7d38098641c0d3bd9",
+          "sample": {
+            "dense_sha256": "b904695f3be439693a34a1a8f546efb58125b1e8ad063b38fd782dadd8c3ae19",
+            "different_paths": 0,
+            "hidden_linf": 2.384185791015625e-07,
+            "n": 48,
+            "tensors": 208
+          },
+          "seconds": 1.469941977000417,
+          "versus_plain": {
+            "recovered": 0,
+            "regressed": 0
+          }
+        },
+        "plus10": {
+          "above_bit_tolerance": 0,
+          "max_bit_error": 0.0002340078353881836,
+          "mean_case_linf": 0.00023326813243329525,
+          "mode": "plus10",
+          "outcome": {
+            "exact": 1868,
+            "extra": 0,
+            "short": 0,
+            "wrong": 0
+          },
+          "p99_case_linf": 0.0002340078353881836,
+          "path_sha256": "8bfee3684d3ebc9861a6d359df61f9246a5708280ea88ed7d38098641c0d3bd9",
+          "sample": {
+            "dense_sha256": "b904695f3be439693a34a1a8f546efb58125b1e8ad063b38fd782dadd8c3ae19",
+            "different_paths": 0,
+            "hidden_linf": 4.76837158203125e-07,
+            "n": 48,
+            "tensors": 208
+          },
+          "seconds": 0.9496418729977449,
+          "versus_plain": {
+            "recovered": 1868,
+            "regressed": 0
+          }
+        },
+        "plus4": {
+          "above_bit_tolerance": 0,
+          "max_bit_error": 0.01418304443359375,
+          "mean_case_linf": 0.014178760349750519,
+          "mode": "plus4",
+          "outcome": {
+            "exact": 1868,
+            "extra": 0,
+            "short": 0,
+            "wrong": 0
+          },
+          "p99_case_linf": 0.01418304443359375,
+          "path_sha256": "8bfee3684d3ebc9861a6d359df61f9246a5708280ea88ed7d38098641c0d3bd9",
+          "sample": {
+            "dense_sha256": "b904695f3be439693a34a1a8f546efb58125b1e8ad063b38fd782dadd8c3ae19",
+            "different_paths": 0,
+            "hidden_linf": 1.0728836059570312e-06,
+            "n": 48,
+            "tensors": 208
+          },
+          "seconds": 1.3778603799983102,
+          "versus_plain": {
+            "recovered": 1868,
+            "regressed": 0
+          }
+        },
+        "plus6": {
+          "above_bit_tolerance": 0,
+          "max_bit_error": 0.0035980939865112305,
+          "mean_case_linf": 0.0035967007279396057,
+          "mode": "plus6",
+          "outcome": {
+            "exact": 1868,
+            "extra": 0,
+            "short": 0,
+            "wrong": 0
+          },
+          "p99_case_linf": 0.0035979747772216797,
+          "path_sha256": "8bfee3684d3ebc9861a6d359df61f9246a5708280ea88ed7d38098641c0d3bd9",
+          "sample": {
+            "dense_sha256": "b904695f3be439693a34a1a8f546efb58125b1e8ad063b38fd782dadd8c3ae19",
+            "different_paths": 0,
+            "hidden_linf": 3.5762786865234375e-07,
+            "n": 48,
+            "tensors": 208
+          },
+          "seconds": 1.4607904679978674,
+          "versus_plain": {
+            "recovered": 1868,
+            "regressed": 0
+          }
+        },
+        "random": {
+          "above_bit_tolerance": 1868,
+          "max_bit_error": 0.04404258728027344,
+          "mean_case_linf": 0.04383356496691704,
+          "mode": "random",
+          "outcome": {
+            "exact": 6,
+            "extra": 0,
+            "short": 1862,
+            "wrong": 0
+          },
+          "p99_case_linf": 0.0440373420715332,
+          "path_sha256": "4e0323dd71ff388e2d9f578fafb9dea9ff107e00a6139423679ba9772c31d988",
+          "sample": {
+            "dense_sha256": "8ffb3b51d74ed4a887e2334539c3c791ff0e55288c22b3c439fe0ce49ae31ba7",
+            "different_paths": 0,
+            "hidden_linf": 1.0728836059570312e-06,
+            "n": 48,
+            "tensors": 208
+          },
+          "seconds": 1.4586805030012329,
+          "versus_plain": {
+            "recovered": 0,
+            "regressed": 1862
+          }
+        },
+        "zero": {
+          "above_bit_tolerance": 0,
+          "max_bit_error": 0.0,
+          "mean_case_linf": 0.0,
+          "mode": "zero",
+          "outcome": {
+            "exact": 1868,
+            "extra": 0,
+            "short": 0,
+            "wrong": 0
+          },
+          "p99_case_linf": 0.0,
+          "path_sha256": "8bfee3684d3ebc9861a6d359df61f9246a5708280ea88ed7d38098641c0d3bd9",
+          "sample": {
+            "dense_sha256": "b904695f3be439693a34a1a8f546efb58125b1e8ad063b38fd782dadd8c3ae19",
+            "different_paths": 0,
+            "hidden_linf": 0.0,
+            "n": 48,
+            "tensors": 208
+          },
+          "seconds": 0.9399574750023021,
+          "versus_plain": {
+            "recovered": 0,
+            "regressed": 0
+          }
+        }
+      },
+      "install": {
+        "additional_output_fields": 6144,
+        "capacity": 6096,
+        "max_abs_reference": 337.86065673828125,
+        "max_sum_residual": 1.52587890625e-05,
+        "model_sha256": "925ae6e40f3f6c2e3bd5d326d23464b56917332c878a908c416e93962f09b74f",
+        "nonzero_reference_fields": 6040,
+        "reference_rows": 192
+      }
+    },
+    "plain": {
+      "cases": {
+        "aligned": {
+          "above_bit_tolerance": 1868,
+          "max_bit_error": 0.29040735960006714,
+          "mean_case_linf": 0.28861773014068604,
+          "mode": "aligned",
+          "outcome": {
+            "exact": 0,
+            "extra": 0,
+            "short": 1868,
+            "wrong": 0
+          },
+          "p99_case_linf": 0.2898792028427124,
+          "path_sha256": "4ed61836c4443f53dfc28189a15ea6dc4f86450c382a83cb3a3b511c72b36a15",
+          "sample": {
+            "dense_sha256": "d4c10398e86c906a88de71f6e197f6f2985660829077298f6ba2de70aa1352ae",
+            "different_paths": 0,
+            "hidden_linf": 1.2755393981933594e-05,
+            "n": 48,
+            "tensors": 208
+          },
+          "seconds": 0.9418286990003253,
+          "versus_plain": {
+            "recovered": 0,
+            "regressed": 0
+          }
+        },
+        "fp16": {
+          "above_bit_tolerance": 0,
+          "max_bit_error": 0.00768714863806963,
+          "mean_case_linf": 0.007687140256166458,
+          "mode": "fp16",
+          "outcome": {
+            "exact": 1868,
+            "extra": 0,
+            "short": 0,
+            "wrong": 0
+          },
+          "p99_case_linf": 0.00768714863806963,
+          "path_sha256": "8bfee3684d3ebc9861a6d359df61f9246a5708280ea88ed7d38098641c0d3bd9",
+          "sample": {
+            "dense_sha256": "b904695f3be439693a34a1a8f546efb58125b1e8ad063b38fd782dadd8c3ae19",
+            "different_paths": 0,
+            "hidden_linf": 0.0,
+            "n": 48,
+            "tensors": 208
+          },
+          "seconds": 1.0327961149996554,
+          "versus_plain": {
+            "recovered": 0,
+            "regressed": 0
+          }
+        },
+        "minus10": {
+          "above_bit_tolerance": 1868,
+          "max_bit_error": 350.9885559082031,
+          "mean_case_linf": 158.67674255371094,
+          "mode": "minus10",
+          "outcome": {
+            "exact": 0,
+            "extra": 0,
+            "short": 1868,
+            "wrong": 0
+          },
+          "p99_case_linf": 318.2157287597656,
+          "path_sha256": "4ed61836c4443f53dfc28189a15ea6dc4f86450c382a83cb3a3b511c72b36a15",
+          "sample": {
+            "dense_sha256": "d4c10398e86c906a88de71f6e197f6f2985660829077298f6ba2de70aa1352ae",
+            "different_paths": 0,
+            "hidden_linf": 0.003871917724609375,
+            "n": 48,
+            "tensors": 208
+          },
+          "seconds": 1.6193775440005993,
+          "versus_plain": {
+            "recovered": 0,
+            "regressed": 0
+          }
+        },
+        "minus4": {
+          "above_bit_tolerance": 1868,
+          "max_bit_error": 1050.918212890625,
+          "mean_case_linf": 1035.7127685546875,
+          "mode": "minus4",
+          "outcome": {
+            "exact": 0,
+            "extra": 0,
+            "short": 1868,
+            "wrong": 0
+          },
+          "p99_case_linf": 1040.8690185546875,
+          "path_sha256": "4ed61836c4443f53dfc28189a15ea6dc4f86450c382a83cb3a3b511c72b36a15",
+          "sample": {
+            "dense_sha256": "d4c10398e86c906a88de71f6e197f6f2985660829077298f6ba2de70aa1352ae",
+            "different_paths": 0,
+            "hidden_linf": 0.001129150390625,
+            "n": 48,
+            "tensors": 208
+          },
+          "seconds": 0.979594571999769,
+          "versus_plain": {
+            "recovered": 0,
+            "regressed": 0
+          }
+        },
+        "minus6": {
+          "above_bit_tolerance": 1868,
+          "max_bit_error": 973.5254516601562,
+          "mean_case_linf": 853.96142578125,
+          "mode": "minus6",
+          "outcome": {
+            "exact": 0,
+            "extra": 0,
+            "short": 1868,
+            "wrong": 0
+          },
+          "p99_case_linf": 951.464599609375,
+          "path_sha256": "4ed61836c4443f53dfc28189a15ea6dc4f86450c382a83cb3a3b511c72b36a15",
+          "sample": {
+            "dense_sha256": "d4c10398e86c906a88de71f6e197f6f2985660829077298f6ba2de70aa1352ae",
+            "different_paths": 0,
+            "hidden_linf": 0.0030517578125,
+            "n": 48,
+            "tensors": 208
+          },
+          "seconds": 1.2310288050030067,
+          "versus_plain": {
+            "recovered": 0,
+            "regressed": 0
+          }
+        },
+        "page": {
+          "above_bit_tolerance": 0,
+          "max_bit_error": 0.009555816650390625,
+          "mean_case_linf": 0.00950673222541809,
+          "mode": "page",
+          "outcome": {
+            "exact": 1868,
+            "extra": 0,
+            "short": 0,
+            "wrong": 0
+          },
+          "p99_case_linf": 0.009555816650390625,
+          "path_sha256": "8bfee3684d3ebc9861a6d359df61f9246a5708280ea88ed7d38098641c0d3bd9",
+          "sample": {
+            "dense_sha256": "b904695f3be439693a34a1a8f546efb58125b1e8ad063b38fd782dadd8c3ae19",
+            "different_paths": 0,
+            "hidden_linf": 0.0,
+            "n": 48,
+            "tensors": 208
+          },
+          "seconds": 1.0474867390003055,
+          "versus_plain": {
+            "recovered": 0,
+            "regressed": 0
+          }
+        },
+        "phase": {
+          "above_bit_tolerance": 0,
+          "max_bit_error": 0.011358916759490967,
+          "mean_case_linf": 0.011297409422695637,
+          "mode": "phase",
+          "outcome": {
+            "exact": 1868,
+            "extra": 0,
+            "short": 0,
+            "wrong": 0
+          },
+          "p99_case_linf": 0.011358797550201416,
+          "path_sha256": "8bfee3684d3ebc9861a6d359df61f9246a5708280ea88ed7d38098641c0d3bd9",
+          "sample": {
+            "dense_sha256": "b904695f3be439693a34a1a8f546efb58125b1e8ad063b38fd782dadd8c3ae19",
+            "different_paths": 0,
+            "hidden_linf": 0.0,
+            "n": 48,
+            "tensors": 208
+          },
+          "seconds": 0.9552914240011887,
+          "versus_plain": {
+            "recovered": 0,
+            "regressed": 0
+          }
+        },
+        "plus10": {
+          "above_bit_tolerance": 1868,
+          "full": {
+            "dense_sha256": "4ed61836c4443f53dfc28189a15ea6dc4f86450c382a83cb3a3b511c72b36a15",
+            "different_paths": 0,
+            "hidden_linf": 0.0,
+            "n": 1868,
+            "tensors": 208
+          },
+          "max_bit_error": 1.2885645627975464,
+          "mean_case_linf": 1.2853525876998901,
+          "mode": "plus10",
+          "outcome": {
+            "exact": 0,
+            "extra": 0,
+            "short": 1868,
+            "wrong": 0
+          },
+          "p99_case_linf": 1.2885645627975464,
+          "path_sha256": "4ed61836c4443f53dfc28189a15ea6dc4f86450c382a83cb3a3b511c72b36a15",
+          "sample": {
+            "dense_sha256": "d4c10398e86c906a88de71f6e197f6f2985660829077298f6ba2de70aa1352ae",
+            "different_paths": 0,
+            "hidden_linf": 0.0,
+            "n": 48,
+            "tensors": 208
+          },
+          "seconds": 0.9398055619967636,
+          "versus_plain": {
+            "recovered": 0,
+            "regressed": 0
+          }
+        },
+        "plus4": {
+          "above_bit_tolerance": 1868,
+          "max_bit_error": 19.188949584960938,
+          "mean_case_linf": 19.188411712646484,
+          "mode": "plus4",
+          "outcome": {
+            "exact": 0,
+            "extra": 0,
+            "short": 1868,
+            "wrong": 0
+          },
+          "p99_case_linf": 19.188949584960938,
+          "path_sha256": "4ed61836c4443f53dfc28189a15ea6dc4f86450c382a83cb3a3b511c72b36a15",
+          "sample": {
+            "dense_sha256": "d4c10398e86c906a88de71f6e197f6f2985660829077298f6ba2de70aa1352ae",
+            "different_paths": 0,
+            "hidden_linf": 0.0,
+            "n": 48,
+            "tensors": 208
+          },
+          "seconds": 0.8753972710001108,
+          "versus_plain": {
+            "recovered": 0,
+            "regressed": 0
+          }
+        },
+        "plus6": {
+          "above_bit_tolerance": 1868,
+          "max_bit_error": 5.600447654724121,
+          "mean_case_linf": 5.599377155303955,
+          "mode": "plus6",
+          "outcome": {
+            "exact": 0,
+            "extra": 0,
+            "short": 1868,
+            "wrong": 0
+          },
+          "p99_case_linf": 5.600447654724121,
+          "path_sha256": "4ed61836c4443f53dfc28189a15ea6dc4f86450c382a83cb3a3b511c72b36a15",
+          "sample": {
+            "dense_sha256": "d4c10398e86c906a88de71f6e197f6f2985660829077298f6ba2de70aa1352ae",
+            "different_paths": 0,
+            "hidden_linf": 0.0,
+            "n": 48,
+            "tensors": 208
+          },
+          "seconds": 0.9211503050028114,
+          "versus_plain": {
+            "recovered": 0,
+            "regressed": 0
+          }
+        },
+        "random": {
+          "above_bit_tolerance": 0,
+          "max_bit_error": 0.013432145118713379,
+          "mean_case_linf": 0.013167135417461395,
+          "mode": "random",
+          "outcome": {
+            "exact": 1868,
+            "extra": 0,
+            "short": 0,
+            "wrong": 0
+          },
+          "p99_case_linf": 0.013429999351501465,
+          "path_sha256": "8bfee3684d3ebc9861a6d359df61f9246a5708280ea88ed7d38098641c0d3bd9",
+          "sample": {
+            "dense_sha256": "b904695f3be439693a34a1a8f546efb58125b1e8ad063b38fd782dadd8c3ae19",
+            "different_paths": 0,
+            "hidden_linf": 0.0,
+            "n": 48,
+            "tensors": 208
+          },
+          "seconds": 0.8458876160002546,
+          "versus_plain": {
+            "recovered": 0,
+            "regressed": 0
+          }
+        },
+        "zero": {
+          "above_bit_tolerance": 0,
+          "max_bit_error": 0.0,
+          "mean_case_linf": 0.0,
+          "mode": "zero",
+          "outcome": {
+            "exact": 1868,
+            "extra": 0,
+            "short": 0,
+            "wrong": 0
+          },
+          "p99_case_linf": 0.0,
+          "path_sha256": "8bfee3684d3ebc9861a6d359df61f9246a5708280ea88ed7d38098641c0d3bd9",
+          "sample": {
+            "dense_sha256": "b904695f3be439693a34a1a8f546efb58125b1e8ad063b38fd782dadd8c3ae19",
+            "different_paths": 0,
+            "hidden_linf": 0.0,
+            "n": 48,
+            "tensors": 208
+          },
+          "seconds": 1.2272270770008618,
+          "versus_plain": {
+            "recovered": 0,
+            "regressed": 0
+          }
+        }
+      },
+      "install": {
+        "additional_output_fields": 0,
+        "capacity": 6144,
+        "max_abs_reference": 0.0,
+        "max_sum_residual": 0.0,
+        "model_sha256": "aa7bf2f289b14072cca06c9499f2a51fd78ad37ca3743412bb46d8454fe580fb",
+        "nonzero_reference_fields": 0,
+        "reference_rows": 0
+      }
+    },
+    "shared": {
+      "cases": {
+        "aligned": {
+          "above_bit_tolerance": 1868,
+          "max_bit_error": 0.29040735960006714,
+          "mean_case_linf": 0.28861773014068604,
+          "mode": "aligned",
+          "outcome": {
+            "exact": 0,
+            "extra": 0,
+            "short": 1868,
+            "wrong": 0
+          },
+          "p99_case_linf": 0.2898792028427124,
+          "path_sha256": "4ed61836c4443f53dfc28189a15ea6dc4f86450c382a83cb3a3b511c72b36a15",
+          "sample": {
+            "dense_sha256": "d4c10398e86c906a88de71f6e197f6f2985660829077298f6ba2de70aa1352ae",
+            "different_paths": 0,
+            "hidden_linf": 1.2755393981933594e-05,
+            "n": 48,
+            "tensors": 208
+          },
+          "seconds": 0.8790557579995948,
+          "versus_plain": {
+            "recovered": 0,
+            "regressed": 0
+          }
+        },
+        "fp16": {
+          "above_bit_tolerance": 0,
+          "max_bit_error": 1.1682510375976562e-05,
+          "mean_case_linf": 1.1517480743350461e-05,
+          "mode": "fp16",
+          "outcome": {
+            "exact": 1868,
+            "extra": 0,
+            "short": 0,
+            "wrong": 0
+          },
+          "p99_case_linf": 1.1682510375976562e-05,
+          "path_sha256": "8bfee3684d3ebc9861a6d359df61f9246a5708280ea88ed7d38098641c0d3bd9",
+          "sample": {
+            "dense_sha256": "b904695f3be439693a34a1a8f546efb58125b1e8ad063b38fd782dadd8c3ae19",
+            "different_paths": 0,
+            "hidden_linf": 1.72283021182551e-10,
+            "n": 48,
+            "tensors": 208
+          },
+          "seconds": 0.9539717140032735,
+          "versus_plain": {
+            "recovered": 0,
+            "regressed": 0
+          }
+        },
+        "minus10": {
+          "above_bit_tolerance": 0,
+          "max_bit_error": 0.00023430585861206055,
+          "mean_case_linf": 0.0002334809978492558,
+          "mode": "minus10",
+          "outcome": {
+            "exact": 1868,
+            "extra": 0,
+            "short": 0,
+            "wrong": 0
+          },
+          "p99_case_linf": 0.00023430585861206055,
+          "path_sha256": "8bfee3684d3ebc9861a6d359df61f9246a5708280ea88ed7d38098641c0d3bd9",
+          "sample": {
+            "dense_sha256": "b904695f3be439693a34a1a8f546efb58125b1e8ad063b38fd782dadd8c3ae19",
+            "different_paths": 0,
+            "hidden_linf": 1.1920928955078125e-07,
+            "n": 48,
+            "tensors": 208
+          },
+          "seconds": 1.0690259080001852,
+          "versus_plain": {
+            "recovered": 1868,
+            "regressed": 0
+          }
+        },
+        "minus4": {
+          "above_bit_tolerance": 0,
+          "max_bit_error": 0.014658629894256592,
+          "mean_case_linf": 0.01464146375656128,
+          "mode": "minus4",
+          "outcome": {
+            "exact": 1868,
+            "extra": 0,
+            "short": 0,
+            "wrong": 0
+          },
+          "p99_case_linf": 0.014651954174041748,
+          "path_sha256": "8bfee3684d3ebc9861a6d359df61f9246a5708280ea88ed7d38098641c0d3bd9",
+          "sample": {
+            "dense_sha256": "b904695f3be439693a34a1a8f546efb58125b1e8ad063b38fd782dadd8c3ae19",
+            "different_paths": 0,
+            "hidden_linf": 4.76837158203125e-07,
+            "n": 48,
+            "tensors": 208
+          },
+          "seconds": 0.9862646879992099,
+          "versus_plain": {
+            "recovered": 1868,
+            "regressed": 0
+          }
+        },
+        "minus6": {
+          "above_bit_tolerance": 0,
+          "max_bit_error": 0.0036216378211975098,
+          "mean_case_linf": 0.003615395165979862,
+          "mode": "minus6",
+          "outcome": {
+            "exact": 1868,
+            "extra": 0,
+            "short": 0,
+            "wrong": 0
+          },
+          "p99_case_linf": 0.003621399402618408,
+          "path_sha256": "8bfee3684d3ebc9861a6d359df61f9246a5708280ea88ed7d38098641c0d3bd9",
+          "sample": {
+            "dense_sha256": "b904695f3be439693a34a1a8f546efb58125b1e8ad063b38fd782dadd8c3ae19",
+            "different_paths": 0,
+            "hidden_linf": 1.7881393432617188e-07,
+            "n": 48,
+            "tensors": 208
+          },
+          "seconds": 0.8536436510003114,
+          "versus_plain": {
+            "recovered": 1868,
+            "regressed": 0
+          }
+        },
+        "page": {
+          "above_bit_tolerance": 0,
+          "max_bit_error": 0.00023353099822998047,
+          "mean_case_linf": 0.00023275164130609483,
+          "mode": "page",
+          "outcome": {
+            "exact": 1868,
+            "extra": 0,
+            "short": 0,
+            "wrong": 0
+          },
+          "p99_case_linf": 0.00023353099822998047,
+          "path_sha256": "8bfee3684d3ebc9861a6d359df61f9246a5708280ea88ed7d38098641c0d3bd9",
+          "sample": {
+            "dense_sha256": "b904695f3be439693a34a1a8f546efb58125b1e8ad063b38fd782dadd8c3ae19",
+            "different_paths": 0,
+            "hidden_linf": 1.1920928955078125e-07,
+            "n": 48,
+            "tensors": 208
+          },
+          "seconds": 0.9725424040007056,
+          "versus_plain": {
+            "recovered": 0,
+            "regressed": 0
+          }
+        },
+        "phase": {
+          "above_bit_tolerance": 1868,
+          "max_bit_error": 1.2888646125793457,
+          "mean_case_linf": 1.285652756690979,
+          "mode": "phase",
+          "outcome": {
+            "exact": 0,
+            "extra": 0,
+            "short": 1868,
+            "wrong": 0
+          },
+          "p99_case_linf": 1.2888646125793457,
+          "path_sha256": "4ed61836c4443f53dfc28189a15ea6dc4f86450c382a83cb3a3b511c72b36a15",
+          "sample": {
+            "dense_sha256": "d4c10398e86c906a88de71f6e197f6f2985660829077298f6ba2de70aa1352ae",
+            "different_paths": 0,
+            "hidden_linf": 1.1920928955078125e-07,
+            "n": 48,
+            "tensors": 208
+          },
+          "seconds": 0.9660714339988772,
+          "versus_plain": {
+            "recovered": 0,
+            "regressed": 1868
+          }
+        },
+        "plus10": {
+          "above_bit_tolerance": 0,
+          "full": {
+            "dense_sha256": "8bfee3684d3ebc9861a6d359df61f9246a5708280ea88ed7d38098641c0d3bd9",
+            "different_paths": 0,
+            "hidden_linf": 1.1920928955078125e-07,
+            "n": 1868,
+            "tensors": 208
+          },
+          "max_bit_error": 0.00023424625396728516,
+          "mean_case_linf": 0.0002334288292331621,
+          "mode": "plus10",
+          "outcome": {
+            "exact": 1868,
+            "extra": 0,
+            "short": 0,
+            "wrong": 0
+          },
+          "p99_case_linf": 0.00023424625396728516,
+          "path_sha256": "8bfee3684d3ebc9861a6d359df61f9246a5708280ea88ed7d38098641c0d3bd9",
+          "sample": {
+            "dense_sha256": "b904695f3be439693a34a1a8f546efb58125b1e8ad063b38fd782dadd8c3ae19",
+            "different_paths": 0,
+            "hidden_linf": 1.1920928955078125e-07,
+            "n": 48,
+            "tensors": 208
+          },
+          "seconds": 0.8879851169986068,
+          "versus_plain": {
+            "recovered": 1868,
+            "regressed": 0
+          }
+        },
+        "plus4": {
+          "above_bit_tolerance": 0,
+          "max_bit_error": 0.014183759689331055,
+          "mean_case_linf": 0.014179419726133347,
+          "mode": "plus4",
+          "outcome": {
+            "exact": 1868,
+            "extra": 0,
+            "short": 0,
+            "wrong": 0
+          },
+          "p99_case_linf": 0.014183759689331055,
+          "path_sha256": "8bfee3684d3ebc9861a6d359df61f9246a5708280ea88ed7d38098641c0d3bd9",
+          "sample": {
+            "dense_sha256": "b904695f3be439693a34a1a8f546efb58125b1e8ad063b38fd782dadd8c3ae19",
+            "different_paths": 0,
+            "hidden_linf": 4.76837158203125e-07,
+            "n": 48,
+            "tensors": 208
+          },
+          "seconds": 0.8317375269980403,
+          "versus_plain": {
+            "recovered": 1868,
+            "regressed": 0
+          }
+        },
+        "plus6": {
+          "above_bit_tolerance": 0,
+          "max_bit_error": 0.0035979747772216797,
+          "mean_case_linf": 0.003596666269004345,
+          "mode": "plus6",
+          "outcome": {
+            "exact": 1868,
+            "extra": 0,
+            "short": 0,
+            "wrong": 0
+          },
+          "p99_case_linf": 0.003597855567932129,
+          "path_sha256": "8bfee3684d3ebc9861a6d359df61f9246a5708280ea88ed7d38098641c0d3bd9",
+          "sample": {
+            "dense_sha256": "b904695f3be439693a34a1a8f546efb58125b1e8ad063b38fd782dadd8c3ae19",
+            "different_paths": 0,
+            "hidden_linf": 2.384185791015625e-07,
+            "n": 48,
+            "tensors": 208
+          },
+          "seconds": 0.8572347010012891,
+          "versus_plain": {
+            "recovered": 1868,
+            "regressed": 0
+          }
+        },
+        "random": {
+          "above_bit_tolerance": 1868,
+          "max_bit_error": 1.142129898071289,
+          "mean_case_linf": 0.3770366311073303,
+          "mode": "random",
+          "outcome": {
+            "exact": 6,
+            "extra": 0,
+            "short": 1862,
+            "wrong": 0
+          },
+          "p99_case_linf": 1.1396574974060059,
+          "path_sha256": "4e0323dd71ff388e2d9f578fafb9dea9ff107e00a6139423679ba9772c31d988",
+          "sample": {
+            "dense_sha256": "8ffb3b51d74ed4a887e2334539c3c791ff0e55288c22b3c439fe0ce49ae31ba7",
+            "different_paths": 0,
+            "hidden_linf": 1.1920928955078125e-07,
+            "n": 48,
+            "tensors": 208
+          },
+          "seconds": 0.9127815579995513,
+          "versus_plain": {
+            "recovered": 0,
+            "regressed": 1862
+          }
+        },
+        "zero": {
+          "above_bit_tolerance": 0,
+          "max_bit_error": 0.0,
+          "mean_case_linf": 0.0,
+          "mode": "zero",
+          "outcome": {
+            "exact": 1868,
+            "extra": 0,
+            "short": 0,
+            "wrong": 0
+          },
+          "p99_case_linf": 0.0,
+          "path_sha256": "8bfee3684d3ebc9861a6d359df61f9246a5708280ea88ed7d38098641c0d3bd9",
+          "sample": {
+            "dense_sha256": "b904695f3be439693a34a1a8f546efb58125b1e8ad063b38fd782dadd8c3ae19",
+            "different_paths": 0,
+            "hidden_linf": 0.0,
+            "n": 48,
+            "tensors": 208
+          },
+          "seconds": 1.026676844998292,
+          "versus_plain": {
+            "recovered": 0,
+            "regressed": 0
+          }
+        }
+      },
+      "install": {
+        "additional_output_fields": 768,
+        "capacity": 6138,
+        "max_abs_reference": 2702.88525390625,
+        "max_sum_residual": 0.0001220703125,
+        "model_sha256": "d512f69174e4e73f458aafbc42d3e75c325d91b607904c4dccb16d5c1ab8573f",
+        "nonzero_reference_fields": 768,
+        "reference_rows": 24
+      }
+    }
+  },
+  "numpy": "2.3.5",
+  "parameters": 100824092,
+  "parent": "d3968a3fe59cae347683c3e441c0467b9b0d0de8e66408de8850ff232b1c2a66",
+  "peak_kib": 478868,
+  "physical_restoration": true,
+  "queries": 1868,
+  "tensors": 208,
+  "threads": 1,
+  "world": "T"
+}
