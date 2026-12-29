@@ -1,0 +1,549 @@
+{
+  "schema": "ce99.upstream489.incremental-audit.v1",
+  "base": "380dc7fabb66e6516cfb79bb6a2a55d2039009fe",
+  "head": "489409ae14c07c2c8cded4b9ecb9719625cb45ad",
+  "commit_count": 44,
+  "path_count": 350,
+  "downloaded_sources": 54,
+  "scope": "Selected new NDU/HCSN/analytic/stochastic research and Chain exact-ref refresh; Rust/Temporal/typed-history handled separately",
+  "scientific_experiments_rerun": false,
+  "new_cloud_jobs": 0,
+  "proof_evidence": "Independent manual derivation/source review and recorded evidence consistency; no formal proof assistant",
+  "recorded_evidence_check_count": 101,
+  "recorded_evidence_pass_count": 101,
+  "unretrieved_artifact_entries": [
+    {
+      "label": "general-archived-artifact",
+      "path": "experiments/multimodal_output_portfolio/general_ndu_control_20261229/qualification_rog_v2.stderr.log",
+      "reason": "not retrieved in this read-only audit"
+    },
+    {
+      "label": "general-archived-artifact",
+      "path": "experiments/multimodal_output_portfolio/general_ndu_control_20261229/qualification_rog_v2.stdout.log",
+      "reason": "not retrieved in this read-only audit"
+    },
+    {
+      "label": "general-archived-artifact",
+      "path": "experiments/multimodal_output_portfolio/general_ndu_control_20261229/results_rog_v2/CONTROL_NUMERICS.npz",
+      "reason": "not retrieved in this read-only audit"
+    },
+    {
+      "label": "finite-independent-review-copy",
+      "path": "experiments/multimodal_output_portfolio/finite_ndu_hcsn_bridge_20261229/results_colab_v1/TORCH_FLOW_CONTROL.npz",
+      "reason": "not retrieved in this read-only audit"
+    },
+    {
+      "label": "finite-independent-review-copy",
+      "path": "experiments/multimodal_output_portfolio/finite_ndu_hcsn_bridge_20261229/results_colab_v1/torch_bridge.stdout.log",
+      "reason": "not retrieved in this read-only audit"
+    },
+    {
+      "label": "finite-independent-review-copy",
+      "path": "experiments/multimodal_output_portfolio/finite_ndu_hcsn_bridge_20261229/results_colab_v1/torch_bridge.stderr.log",
+      "reason": "not retrieved in this read-only audit"
+    },
+    {
+      "label": "finite-basis-supplement",
+      "path": "experiments/multimodal_output_portfolio/finite_ndu_hcsn_bridge_20261229/basis_local_v1.stderr.log",
+      "reason": "not retrieved in this read-only audit"
+    },
+    {
+      "label": "finite-basis-supplement",
+      "path": "experiments/multimodal_output_portfolio/finite_ndu_hcsn_bridge_20261229/basis_local_v1.stdout.log",
+      "reason": "not retrieved in this read-only audit"
+    },
+    {
+      "label": "finite-basis-supplement",
+      "path": "experiments/multimodal_output_portfolio/finite_ndu_hcsn_bridge_20261229/results_basis_local_v1/BASIS_CHANGE.npz",
+      "reason": "not retrieved in this read-only audit"
+    }
+  ],
+  "findings": [
+    {
+      "id": "U489-01",
+      "topic": "finite_scalar_nonlinear_control",
+      "status": "implemented_and_historically_qualified_with_declared_conditions",
+      "supports": [
+        "Unknown U/Z and finite action policy solver",
+        "Actual covariance and orthogonal remainder",
+        "Independent scalar roots and complete small tree"
+      ],
+      "remaining": [
+        "All-roundoff certificate",
+        "Continuous Z/policy convergence",
+        "Neural or semantic controller"
+      ],
+      "sources": [
+        {
+          "source_commit": "489409ae14c07c2c8cded4b9ecb9719625cb45ad",
+          "path": "experiments/multimodal_output_portfolio/general_ndu_control_20261229/THEORY_ZH.md",
+          "git_blob": "87db6816b51cc34c629b030ede09177f9a77fe88",
+          "sha256": "b1619b37ac3dcf72736bb2f2d44ee0bc2526455aab995bb113df6a453176484d",
+          "size": 12115,
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/489409ae14c07c2c8cded4b9ecb9719625cb45ad/experiments/multimodal_output_portfolio/general_ndu_control_20261229/THEORY_ZH.md"
+        },
+        {
+          "source_commit": "489409ae14c07c2c8cded4b9ecb9719625cb45ad",
+          "path": "experiments/multimodal_output_portfolio/general_ndu_control_20261229/solver.py",
+          "git_blob": "5fc6c513b14f7a5e8c2961b2f6f911794454137f",
+          "sha256": "8702b4439f45e5c6085cb173a83d6e800a2b875923760eca41f3d3ca2399b11f",
+          "size": 9868,
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/489409ae14c07c2c8cded4b9ecb9719625cb45ad/experiments/multimodal_output_portfolio/general_ndu_control_20261229/solver.py"
+        },
+        {
+          "source_commit": "489409ae14c07c2c8cded4b9ecb9719625cb45ad",
+          "path": "experiments/multimodal_output_portfolio/general_ndu_control_20261229/qualify.py",
+          "git_blob": "3f23e0830527c5d959b16e66adceada0bd3a983f",
+          "sha256": "3ec2e2bec37daf35e793760c9176200207e850aecf6b46de979017d051d4f110",
+          "size": 15078,
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/489409ae14c07c2c8cded4b9ecb9719625cb45ad/experiments/multimodal_output_portfolio/general_ndu_control_20261229/qualify.py"
+        },
+        {
+          "source_commit": "489409ae14c07c2c8cded4b9ecb9719625cb45ad",
+          "path": "experiments/multimodal_output_portfolio/general_ndu_control_20261229/results_rog_v2/QUALIFICATION.json",
+          "git_blob": "1bc4a04da4c925bedcae2eca70c852d910f6bc16",
+          "sha256": "88a14873a266bc30ebe7c021aceb00fcb733689abf8dabed74666ddf0ac59da3",
+          "size": 177409,
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/489409ae14c07c2c8cded4b9ecb9719625cb45ad/experiments/multimodal_output_portfolio/general_ndu_control_20261229/results_rog_v2/QUALIFICATION.json"
+        },
+        {
+          "source_commit": "489409ae14c07c2c8cded4b9ecb9719625cb45ad",
+          "path": "experiments/multimodal_output_portfolio/general_ndu_control_20261229/ROG_RUN_RECEIPT.json",
+          "git_blob": "f367d1a511eed5ce0057f4b4394462873d63189c",
+          "sha256": "bcba0bf90f01a165ea638600630fbc12a416bae299470f95dc24c5e5a4a1e698",
+          "size": 3285,
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/489409ae14c07c2c8cded4b9ecb9719625cb45ad/experiments/multimodal_output_portfolio/general_ndu_control_20261229/ROG_RUN_RECEIPT.json"
+        }
+      ]
+    },
+    {
+      "id": "U489-02",
+      "topic": "actual_hcsn_finite_control_bridge",
+      "status": "actual_pinned_torch_flow_historical_execution",
+      "recorded_profiles": 5,
+      "trained_parameters": 0,
+      "zero_wait_gain_units": [
+        2,
+        3,
+        4,
+        6,
+        8
+      ],
+      "remaining": [
+        "Natural encoder/decoder and live trajectories",
+        "Resource costs in measured units",
+        "Runtime utility-domain admission for arbitrary external output tables"
+      ],
+      "sources": [
+        {
+          "source_commit": "489409ae14c07c2c8cded4b9ecb9719625cb45ad",
+          "path": "experiments/multimodal_output_portfolio/finite_ndu_hcsn_bridge_20261229/THEORY_ZH.md",
+          "git_blob": "a027ccd11054a6cce00555d4f9909a5dcf93afca",
+          "sha256": "e42bfd1bc6e735aafd0a55bf4e0b9a691b5525e0ab6908b2f393e27689392334",
+          "size": 8530,
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/489409ae14c07c2c8cded4b9ecb9719625cb45ad/experiments/multimodal_output_portfolio/finite_ndu_hcsn_bridge_20261229/THEORY_ZH.md"
+        },
+        {
+          "source_commit": "489409ae14c07c2c8cded4b9ecb9719625cb45ad",
+          "path": "experiments/multimodal_output_portfolio/finite_ndu_hcsn_bridge_20261229/finite_control.py",
+          "git_blob": "3cc47688ff8bd6115b4eed1ddb256d3df7845975",
+          "sha256": "640a638a72815344d269f831420de1b4478f845ce7db7c0d6d4269e7b4c25261",
+          "size": 11199,
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/489409ae14c07c2c8cded4b9ecb9719625cb45ad/experiments/multimodal_output_portfolio/finite_ndu_hcsn_bridge_20261229/finite_control.py"
+        },
+        {
+          "source_commit": "489409ae14c07c2c8cded4b9ecb9719625cb45ad",
+          "path": "experiments/multimodal_output_portfolio/finite_ndu_hcsn_bridge_20261229/torch_bridge.py",
+          "git_blob": "f9b22f347f5d5ae92d54fa9583adcae28a17f240",
+          "sha256": "b451ba46889b1a22f6aaad33437047d0160bde80539509c488edd4b28ba60c68",
+          "size": 5596,
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/489409ae14c07c2c8cded4b9ecb9719625cb45ad/experiments/multimodal_output_portfolio/finite_ndu_hcsn_bridge_20261229/torch_bridge.py"
+        },
+        {
+          "source_commit": "489409ae14c07c2c8cded4b9ecb9719625cb45ad",
+          "path": "experiments/multimodal_output_portfolio/finite_ndu_hcsn_bridge_20261229/results_colab_v1/TORCH_QUALIFICATION.json",
+          "git_blob": "d114db5ad45434e0ef610b83ab44f9c8e61c6477",
+          "sha256": "81b9a1a2e7cbfcbdf46308875a331c531c0e074b14ff6908d9383e77b01a247b",
+          "size": 11122,
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/489409ae14c07c2c8cded4b9ecb9719625cb45ad/experiments/multimodal_output_portfolio/finite_ndu_hcsn_bridge_20261229/results_colab_v1/TORCH_QUALIFICATION.json"
+        },
+        {
+          "source_commit": "489409ae14c07c2c8cded4b9ecb9719625cb45ad",
+          "path": "experiments/multimodal_output_portfolio/finite_ndu_hcsn_bridge_20261229/results_colab_v1/RUN_RECEIPT.json",
+          "git_blob": "12823237e1fe184406a9cd660fe124527c373a8a",
+          "sha256": "7f23f629bdf1c4005db4ba5b8881f73ec7c01b0c674e1f39fead4295432515ae",
+          "size": 2302,
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/489409ae14c07c2c8cded4b9ecb9719625cb45ad/experiments/multimodal_output_portfolio/finite_ndu_hcsn_bridge_20261229/results_colab_v1/RUN_RECEIPT.json"
+        },
+        {
+          "source_commit": "489409ae14c07c2c8cded4b9ecb9719625cb45ad",
+          "path": "experiments/multimodal_output_portfolio/finite_ndu_hcsn_bridge_20261229/results_local_v1/QUALIFICATION.json",
+          "git_blob": "c6d53564dc38d7cad6b47c66e3a2f5bad7b6b89d",
+          "sha256": "9058ae0bdfc434618f86aebc692745d25502a8684acbfa760baaf6cb92611d29",
+          "size": 28027,
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/489409ae14c07c2c8cded4b9ecb9719625cb45ad/experiments/multimodal_output_portfolio/finite_ndu_hcsn_bridge_20261229/results_local_v1/QUALIFICATION.json"
+        }
+      ]
+    },
+    {
+      "id": "U489-03",
+      "topic": "independent_review_scope",
+      "status": "separate_original_oracle_and_same_algorithm_replay",
+      "facts": [
+        "Small-budget complete tree uses independent terminal calculation and Brent roots",
+        "Cross-environment Colab-output replay uses the same Bellman algorithm",
+        "This audit did not fetch or replay original NPZ arrays"
+      ],
+      "sources": [
+        {
+          "source_commit": "489409ae14c07c2c8cded4b9ecb9719625cb45ad",
+          "path": "experiments/multimodal_output_portfolio/finite_ndu_hcsn_bridge_20261229/independent_checks.py",
+          "git_blob": "131cc56ca3a882f5289f982746ee420b22b61fb7",
+          "sha256": "ed80cc438bbd32cf2babc322ddebe1d7292e7285742347005b617e46e936426d",
+          "size": 7863,
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/489409ae14c07c2c8cded4b9ecb9719625cb45ad/experiments/multimodal_output_portfolio/finite_ndu_hcsn_bridge_20261229/independent_checks.py"
+        },
+        {
+          "source_commit": "489409ae14c07c2c8cded4b9ecb9719625cb45ad",
+          "path": "experiments/multimodal_output_portfolio/finite_ndu_hcsn_bridge_20261229/results_colab_v1/INDEPENDENT_REVIEW.json",
+          "git_blob": "9115222660197e58da1b86978b588227e2d398df",
+          "sha256": "617e207a402c0b8a67ef4f74fbd15aa066822baa6254a557c0b822d79a0683f7",
+          "size": 3109,
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/489409ae14c07c2c8cded4b9ecb9719625cb45ad/experiments/multimodal_output_portfolio/finite_ndu_hcsn_bridge_20261229/results_colab_v1/INDEPENDENT_REVIEW.json"
+        },
+        {
+          "source_commit": "489409ae14c07c2c8cded4b9ecb9719625cb45ad",
+          "path": "experiments/multimodal_output_portfolio/finite_ndu_hcsn_bridge_20261229/results_colab_v1/REPLAY_PROVENANCE.json",
+          "git_blob": "52b3ced59534a1dea81a762b7daf181ccabff2ad",
+          "sha256": "eb17032512d8c5e99186f8800d4b8720e6d0f322a5861b1cd390f145698fd36b",
+          "size": 357,
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/489409ae14c07c2c8cded4b9ecb9719625cb45ad/experiments/multimodal_output_portfolio/finite_ndu_hcsn_bridge_20261229/results_colab_v1/REPLAY_PROVENANCE.json"
+        }
+      ]
+    },
+    {
+      "id": "U489-04",
+      "topic": "latent_basis_risk_metric",
+      "status": "nonorthogonal_metric_condition_explicit",
+      "condition": "Xi_new=Xi A requires Sigma_new=A^T Sigma A and transformed risk metric; raw Euclidean norm of new Z changes objective",
+      "recorded_unadjusted_value_change": 0.11068467114378672,
+      "sources": [
+        {
+          "source_commit": "489409ae14c07c2c8cded4b9ecb9719625cb45ad",
+          "path": "experiments/multimodal_output_portfolio/finite_ndu_hcsn_bridge_20261229/basis_change_check.py",
+          "git_blob": "1871b2f17b1111b702b197333b10b9103f7b8079",
+          "sha256": "62c14e23254dbdf55b9482f653d1067e83572cf6a094ca9e750a79328edc0d1b",
+          "size": 3110,
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/489409ae14c07c2c8cded4b9ecb9719625cb45ad/experiments/multimodal_output_portfolio/finite_ndu_hcsn_bridge_20261229/basis_change_check.py"
+        },
+        {
+          "source_commit": "489409ae14c07c2c8cded4b9ecb9719625cb45ad",
+          "path": "experiments/multimodal_output_portfolio/finite_ndu_hcsn_bridge_20261229/results_basis_local_v1/BASIS_QUALIFICATION.json",
+          "git_blob": "869885e8ea5db606aae4717c425a8a3706a7cf14",
+          "sha256": "e3e64f962b5539a138bfebbdfa4a75efb129663c70b422e481d02c5d0b4398bb",
+          "size": 1480,
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/489409ae14c07c2c8cded4b9ecb9719625cb45ad/experiments/multimodal_output_portfolio/finite_ndu_hcsn_bridge_20261229/results_basis_local_v1/BASIS_QUALIFICATION.json"
+        },
+        {
+          "source_commit": "489409ae14c07c2c8cded4b9ecb9719625cb45ad",
+          "path": "experiments/multimodal_output_portfolio/moment_ndu_risk_20261229/THEORY_ZH.md",
+          "git_blob": "2cac504c16371fdadb0aa456d72baf44b17c5d3c",
+          "sha256": "a27b67a84d043ef188217e893a99ef5ffb2139bb3447ea678390e790b5c5a1be",
+          "size": 7075,
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/489409ae14c07c2c8cded4b9ecb9719625cb45ad/experiments/multimodal_output_portfolio/moment_ndu_risk_20261229/THEORY_ZH.md"
+        }
+      ]
+    },
+    {
+      "id": "U489-05",
+      "topic": "complete_innovation_moment_representation",
+      "status": "conditional_exact_identity_and_historical_128_case_qualification",
+      "proof_review": "Read derivation independently; not a machine-checked formal proof",
+      "conditions": [
+        "Complete innovation or explicitly changed residual-risk objective",
+        "Fixed event law and utility domain",
+        "Positive dt, rho>=curvature>=0, beta>=0",
+        "Caller checks monotonicity factor before policy admission"
+      ],
+      "remaining": [
+        "Uniform critic error under adaptive fitting",
+        "Machine-level roundoff enclosure",
+        "Automatic runtime admission"
+      ],
+      "sources": [
+        {
+          "source_commit": "489409ae14c07c2c8cded4b9ecb9719625cb45ad",
+          "path": "experiments/multimodal_output_portfolio/moment_ndu_risk_20261229/THEORY_ZH.md",
+          "git_blob": "2cac504c16371fdadb0aa456d72baf44b17c5d3c",
+          "sha256": "a27b67a84d043ef188217e893a99ef5ffb2139bb3447ea678390e790b5c5a1be",
+          "size": 7075,
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/489409ae14c07c2c8cded4b9ecb9719625cb45ad/experiments/multimodal_output_portfolio/moment_ndu_risk_20261229/THEORY_ZH.md"
+        },
+        {
+          "source_commit": "489409ae14c07c2c8cded4b9ecb9719625cb45ad",
+          "path": "experiments/multimodal_output_portfolio/moment_ndu_risk_20261229/moment_risk.py",
+          "git_blob": "eb373c5b6d36abbc1455fe8d3166cdabf33b6acc",
+          "sha256": "a03626e97176fd46bdc49c9015b261cbb04daf948514992f5e7b7fac9b74dbec",
+          "size": 5880,
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/489409ae14c07c2c8cded4b9ecb9719625cb45ad/experiments/multimodal_output_portfolio/moment_ndu_risk_20261229/moment_risk.py"
+        },
+        {
+          "source_commit": "489409ae14c07c2c8cded4b9ecb9719625cb45ad",
+          "path": "experiments/multimodal_output_portfolio/moment_ndu_risk_20261229/qualify.py",
+          "git_blob": "49b456079671f87cc1a71967d8486d23702bf3b7",
+          "sha256": "50cbf3d02aafc1bb08415add96df6e1768e9e3562c293a1d1f8d02d53a1214db",
+          "size": 6773,
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/489409ae14c07c2c8cded4b9ecb9719625cb45ad/experiments/multimodal_output_portfolio/moment_ndu_risk_20261229/qualify.py"
+        },
+        {
+          "source_commit": "489409ae14c07c2c8cded4b9ecb9719625cb45ad",
+          "path": "experiments/multimodal_output_portfolio/moment_ndu_risk_20261229/results_rog_v1/QUALIFICATION.json",
+          "git_blob": "eb404c02402ee376d06ca1ea99a9440738742c74",
+          "sha256": "f4dd6967b874b4a370f780314aaa37bbf3bcc94570c59de12578e78f26630884",
+          "size": 73029,
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/489409ae14c07c2c8cded4b9ecb9719625cb45ad/experiments/multimodal_output_portfolio/moment_ndu_risk_20261229/results_rog_v1/QUALIFICATION.json"
+        },
+        {
+          "source_commit": "489409ae14c07c2c8cded4b9ecb9719625cb45ad",
+          "path": "experiments/multimodal_output_portfolio/moment_ndu_risk_20261229/RUN_RECEIPT.json",
+          "git_blob": "52375512b6bf7054890700d8bdfb8b264a3fb9aa",
+          "sha256": "497eb699491ea8f902fa6c5c5f3228952cfa5b7f8dc70bf61886b7216b010b15",
+          "size": 1117,
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/489409ae14c07c2c8cded4b9ecb9719625cb45ad/experiments/multimodal_output_portfolio/moment_ndu_risk_20261229/RUN_RECEIPT.json"
+        }
+      ]
+    },
+    {
+      "id": "U489-06",
+      "topic": "direct_positive_weight_compilation",
+      "status": "known_analytic_target_only",
+      "recorded_local_checks": 41,
+      "training_steps": 0,
+      "construct": "Fixed 151 rates; analytic density reweighting; fixed two-node mass transfer; actual materialized anchors",
+      "remaining": [
+        "Unknown semantic target extraction",
+        "Nonlinear backbone editing",
+        "All-old-input retention",
+        "Equal-budget training advantage",
+        "R2 cloud qualification in this frozen source record"
+      ],
+      "sources": [
+        {
+          "source_commit": "489409ae14c07c2c8cded4b9ecb9719625cb45ad",
+          "path": "tools/hcsn/analytic_target_20261229/compiler.py",
+          "git_blob": "be4dc5a96ac582e73888c2b8b3bbd9fff2b284cb",
+          "sha256": "ba09dd085a3da3c56c46f263f457e4c8f1d604e96618ce1f39ca1f213ea5d1b9",
+          "size": 7407,
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/489409ae14c07c2c8cded4b9ecb9719625cb45ad/tools/hcsn/analytic_target_20261229/compiler.py"
+        },
+        {
+          "source_commit": "489409ae14c07c2c8cded4b9ecb9719625cb45ad",
+          "path": "tools/hcsn/analytic_target_20261229/README.md",
+          "git_blob": "b2f08365545162850f338140b7e3dc24916fc3da",
+          "sha256": "46bd05fdbdc8910c397ed0c260a222edf02637eb91c4d07115898a3cee45db05",
+          "size": 11426,
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/489409ae14c07c2c8cded4b9ecb9719625cb45ad/tools/hcsn/analytic_target_20261229/README.md"
+        },
+        {
+          "source_commit": "489409ae14c07c2c8cded4b9ecb9719625cb45ad",
+          "path": "tools/hcsn/analytic_target_20261229/RESULTS.portable_v2.json",
+          "git_blob": "60b92dbf808735d54bda5b837a01d80994f2acfd",
+          "sha256": "51dbefeffef009b093179292f4b20966025ca8ff23e9ccc821912552d5514e1b",
+          "size": 210373,
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/489409ae14c07c2c8cded4b9ecb9719625cb45ad/tools/hcsn/analytic_target_20261229/RESULTS.portable_v2.json"
+        },
+        {
+          "source_commit": "489409ae14c07c2c8cded4b9ecb9719625cb45ad",
+          "path": "tools/hcsn/analytic_target_20261229/SOURCE_MANIFEST.portable_v2.json",
+          "git_blob": "eb337ea6dbbb4aca796503d3d8c98aa08d601baa",
+          "sha256": "c45c8125d5d2cf2a29d24f877151ba9d4a83e79fb224af325c21301cd9a6dc78",
+          "size": 1889,
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/489409ae14c07c2c8cded4b9ecb9719625cb45ad/tools/hcsn/analytic_target_20261229/SOURCE_MANIFEST.portable_v2.json"
+        },
+        {
+          "source_commit": "489409ae14c07c2c8cded4b9ecb9719625cb45ad",
+          "path": "research/hcsn_rollover_theta_20261229/ANALYTIC_TARGET_POSITIVITY_ZH.md",
+          "git_blob": "bc25d9362c5dac52efc8dfa96c5bc15eb8c4c9c5",
+          "sha256": "403963e8c657e0d06bc1c6f3260a6c701b08c46501ee67765963139c1f6379be",
+          "size": 13590,
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/489409ae14c07c2c8cded4b9ecb9719625cb45ad/research/hcsn_rollover_theta_20261229/ANALYTIC_TARGET_POSITIVITY_ZH.md"
+        }
+      ]
+    },
+    {
+      "id": "U489-07",
+      "topic": "stochastic_renewal_lift",
+      "status": "fixed_exogenous_mean_closure_and_historical_matrix_integral_checks",
+      "recorded_comparisons": 1195,
+      "conditions": [
+        "Exogenous input path, or suitable conditional independence from driving noise",
+        "Linear mean outputs"
+      ],
+      "remaining": [
+        "Random interconnected mean closure",
+        "Nonlinear B/N joint utility",
+        "Sample-path gradient estimators",
+        "Production sampled-event integration"
+      ],
+      "sources": [
+        {
+          "source_commit": "489409ae14c07c2c8cded4b9ecb9719625cb45ad",
+          "path": "research/hcsn_rollover_theta_20261229/STOCHASTIC_RENEWAL_LIFT_ZH.md",
+          "git_blob": "2b2edd6f33a4fd7113e8a97b28ff7fd2b4633722",
+          "sha256": "90aa4958b648291e785e342ff3f12a75b446763f74719adea17364ea03741a9f",
+          "size": 12106,
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/489409ae14c07c2c8cded4b9ecb9719625cb45ad/research/hcsn_rollover_theta_20261229/STOCHASTIC_RENEWAL_LIFT_ZH.md"
+        },
+        {
+          "source_commit": "489409ae14c07c2c8cded4b9ecb9719625cb45ad",
+          "path": "tools/hcsn/stochastic_renewal_20261229/qualify.py",
+          "git_blob": "a79c6ce4024af15b61d17d64f51c984db43a41a2",
+          "sha256": "2040854e9cd75e3c93810a7403f99c580abf446cc80d8919e5acade6981b6beb",
+          "size": 6928,
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/489409ae14c07c2c8cded4b9ecb9719625cb45ad/tools/hcsn/stochastic_renewal_20261229/qualify.py"
+        },
+        {
+          "source_commit": "489409ae14c07c2c8cded4b9ecb9719625cb45ad",
+          "path": "tools/hcsn/stochastic_renewal_20261229/RESULTS.local.v1.json",
+          "git_blob": "c076d9608be375e00ac4e75b14f6856220af0ff8",
+          "sha256": "f9556131191b8ac0fda2595bd4113107ff98935c18ee5e926669bc2a85304845",
+          "size": 2650,
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/489409ae14c07c2c8cded4b9ecb9719625cb45ad/tools/hcsn/stochastic_renewal_20261229/RESULTS.local.v1.json"
+        }
+      ]
+    },
+    {
+      "id": "U489-08",
+      "topic": "unbounded_count_risk_domain",
+      "status": "obstruction_explicitly_documented",
+      "facts": [
+        "EN<=T does not imply pathwise N<=T",
+        "Positive unbounded count rewards violate global monotonicity of positive-beta mean-variance utility on high tails",
+        "Finite-context bounded Hoeffding does not apply to untruncated counts"
+      ],
+      "remaining": [
+        "Bounded task readout or fixed tail aggregation with separate target-bias budget",
+        "Actual renewal-to-moment adapter qualification"
+      ],
+      "sources": [
+        {
+          "source_commit": "489409ae14c07c2c8cded4b9ecb9719625cb45ad",
+          "path": "research/hcsn_rollover_theta_20261229/LATEST_MOMENT_NDU_DELTA_ZH.md",
+          "git_blob": "99f07bc6bf939aab639687b273f41c82c7f649dd",
+          "sha256": "3fca9e8eb3f6a1d7d740077a0d685e2f7d36b305b82718feb2356cc54adf58a5",
+          "size": 8768,
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/489409ae14c07c2c8cded4b9ecb9719625cb45ad/research/hcsn_rollover_theta_20261229/LATEST_MOMENT_NDU_DELTA_ZH.md"
+        },
+        {
+          "source_commit": "489409ae14c07c2c8cded4b9ecb9719625cb45ad",
+          "path": "research/hcsn_rollover_theta_20261229/STOCHASTIC_RENEWAL_LIFT_ZH.md",
+          "git_blob": "2b2edd6f33a4fd7113e8a97b28ff7fd2b4633722",
+          "sha256": "90aa4958b648291e785e342ff3f12a75b446763f74719adea17364ea03741a9f",
+          "size": 12106,
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/489409ae14c07c2c8cded4b9ecb9719625cb45ad/research/hcsn_rollover_theta_20261229/STOCHASTIC_RENEWAL_LIFT_ZH.md"
+        },
+        {
+          "source_commit": "489409ae14c07c2c8cded4b9ecb9719625cb45ad",
+          "path": "experiments/multimodal_output_portfolio/moment_ndu_risk_20261229/THEORY_ZH.md",
+          "git_blob": "2cac504c16371fdadb0aa456d72baf44b17c5d3c",
+          "sha256": "a27b67a84d043ef188217e893a99ef5ffb2139bb3447ea678390e790b5c5a1be",
+          "size": 7075,
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/489409ae14c07c2c8cded4b9ecb9719625cb45ad/experiments/multimodal_output_portfolio/moment_ndu_risk_20261229/THEORY_ZH.md"
+        }
+      ]
+    },
+    {
+      "id": "U489-09",
+      "topic": "new_stochastic_notes",
+      "status": "mathematical_notes_without_new_implementation_qualification",
+      "facts": [
+        "Entropic positive-eta count formula does not inherit old z-in-[0,1] numerical qualification",
+        "Small-T cancellation and F64 representability remain implementation duties",
+        "Shared Brownian modes require full joint innovation covariance",
+        "Finite-time mean-square bound is not E-sup or infinite-time variance preservation"
+      ],
+      "sources": [
+        {
+          "source_commit": "489409ae14c07c2c8cded4b9ecb9719625cb45ad",
+          "path": "research/hcsn_rollover_theta_20261229/STOCHASTIC_RENEWAL_ENTROPIC_NOTE_ZH.md",
+          "git_blob": "c5666690842d5184fb45fc4e064e3504957757f4",
+          "sha256": "740bc647080ca8de7a875d213c11ab314e1c5e7ca02b59fa855152eb07707775",
+          "size": 3354,
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/489409ae14c07c2c8cded4b9ecb9719625cb45ad/research/hcsn_rollover_theta_20261229/STOCHASTIC_RENEWAL_ENTROPIC_NOTE_ZH.md"
+        },
+        {
+          "source_commit": "489409ae14c07c2c8cded4b9ecb9719625cb45ad",
+          "path": "research/hcsn_rollover_theta_20261229/STOCHASTIC_MEMORY_BOUND_ZH.md",
+          "git_blob": "d9bbeec0b2fb001c8f2334735402795ed038ea3f",
+          "sha256": "7bd83e4aaa5eb7c9cc405c3c99e0491473caa3d42a1597023290ac1b81695558",
+          "size": 4149,
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/489409ae14c07c2c8cded4b9ecb9719625cb45ad/research/hcsn_rollover_theta_20261229/STOCHASTIC_MEMORY_BOUND_ZH.md"
+        }
+      ]
+    },
+    {
+      "id": "U489-10",
+      "topic": "circuit_and_pouw_scope",
+      "status": "useful_oracles_and_contracts_but_no_foundation_model_closure",
+      "facts": [
+        "Fixed finite bridge gives a local Lipschitz bound; arbitrary recurrent network contract is separate",
+        "HIA/typed ports can carry basis/law/source/utility identities but do not by syntax prove utility or convergence",
+        "No new independent users, pooled trajectory learning, Chain settlement or naturally emerging foundation model demonstrated by this increment"
+      ],
+      "sources": [
+        {
+          "source_commit": "489409ae14c07c2c8cded4b9ecb9719625cb45ad",
+          "path": "experiments/multimodal_output_portfolio/general_ndu_control_20261229/THEORY_ZH.md",
+          "git_blob": "87db6816b51cc34c629b030ede09177f9a77fe88",
+          "sha256": "b1619b37ac3dcf72736bb2f2d44ee0bc2526455aab995bb113df6a453176484d",
+          "size": 12115,
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/489409ae14c07c2c8cded4b9ecb9719625cb45ad/experiments/multimodal_output_portfolio/general_ndu_control_20261229/THEORY_ZH.md"
+        },
+        {
+          "source_commit": "489409ae14c07c2c8cded4b9ecb9719625cb45ad",
+          "path": "experiments/multimodal_output_portfolio/finite_ndu_hcsn_bridge_20261229/THEORY_ZH.md",
+          "git_blob": "a027ccd11054a6cce00555d4f9909a5dcf93afca",
+          "sha256": "e42bfd1bc6e735aafd0a55bf4e0b9a691b5525e0ab6908b2f393e27689392334",
+          "size": 8530,
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/489409ae14c07c2c8cded4b9ecb9719625cb45ad/experiments/multimodal_output_portfolio/finite_ndu_hcsn_bridge_20261229/THEORY_ZH.md"
+        },
+        {
+          "source_commit": "489409ae14c07c2c8cded4b9ecb9719625cb45ad",
+          "path": "experiments/multimodal_output_portfolio/moment_ndu_risk_20261229/THEORY_ZH.md",
+          "git_blob": "2cac504c16371fdadb0aa456d72baf44b17c5d3c",
+          "sha256": "a27b67a84d043ef188217e893a99ef5ffb2139bb3447ea678390e790b5c5a1be",
+          "size": 7075,
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/489409ae14c07c2c8cded4b9ecb9719625cb45ad/experiments/multimodal_output_portfolio/moment_ndu_risk_20261229/THEORY_ZH.md"
+        },
+        {
+          "source_commit": "489409ae14c07c2c8cded4b9ecb9719625cb45ad",
+          "path": "tools/hcsn/analytic_target_20261229/README.md",
+          "git_blob": "b2f08365545162850f338140b7e3dc24916fc3da",
+          "sha256": "46bd05fdbdc8910c397ed0c260a222edf02637eb91c4d07115898a3cee45db05",
+          "size": 11426,
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/489409ae14c07c2c8cded4b9ecb9719625cb45ad/tools/hcsn/analytic_target_20261229/README.md"
+        }
+      ]
+    },
+    {
+      "id": "U489-11",
+      "topic": "chain_candidate_publication",
+      "status": "same_fixed_commit_same_previously_reviewed_gate_blocker",
+      "observed_at_utc": "2026-12-29 09:26:46 UTC",
+      "candidate": "1537e4bf38af4a87c8039b297b7e465dbbd2f37c",
+      "main": "660e56ddb933c9a30740599d86ea932d07dc6f5e",
+      "exact_diff": {
+        "status": "identical",
+        "commits": 0,
+        "paths": 0
+      },
+      "evidence": [
+        "CHAIN_REF_REFRESH.json",
+        "CHAIN_NO_CHANGE_COMPARE.json",
+        "../PUBLICATION_FLOW.md"
+      ],
+      "gate_changed": false,
+      "chain_push": false
+    }
+  ]
+}
