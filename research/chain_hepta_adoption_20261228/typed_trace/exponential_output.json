@@ -1,0 +1,56 @@
+{
+  "coefficient_supplied": {
+    "bytes": 1949,
+    "sha256": "94ed03e6cc2126567e738c9b989ff3b5ad965ebe2c85a7cb60be62767eb25e3f"
+  },
+  "filtered": 332,
+  "libtest_keys": "cc568a49d8f7c412eedb472bf4d4512849590ab5e47a28c3a739633b0bca2789",
+  "module_projection": {
+    "coefficient": {
+      "bytes": 1426,
+      "sha256": "3726d8ec2039a13d20fe0ebb7045dab809ab71d6b3f3cba7866d93e69604a9c0"
+    },
+    "temporal_trace_exponential": {
+      "bytes": 43828,
+      "sha256": "02c9ec06621ba5c5159a6b5a05a7beb79b759216883912ec2387aeaf8222cc41"
+    },
+    "temporal_trace_v2": {
+      "bytes": 18962,
+      "sha256": "193278fd1984edc1bfbc0a5577671e9a06748f92a5c6abe397d6b198638aafe8"
+    }
+  },
+  "origin_sha256": "d5ffc3ca76a1b79b34880ad6c38264dbbcfc9c03c698e4ba37e01adf80eb29ab",
+  "plan": "53dca293e208d18cb22c32529321ba6685215ddcdb7515ea320d98b1aed90af9",
+  "registered": 335,
+  "runs": [
+    {
+      "executable": [
+        16732752,
+        "a350c0e616f9b2470c52aa2bebc614a067199d0b27f2699e3e563639cc14e0c2"
+      ],
+      "exercised": 3,
+      "filtered": 332,
+      "inputs": [
+        14,
+        111
+      ],
+      "listed": 335,
+      "mode": "--exponential",
+      "modules": {
+        "coefficient": "3726d8ec2039a13d20fe0ebb7045dab809ab71d6b3f3cba7866d93e69604a9c0",
+        "temporal_trace_exponential": "02c9ec06621ba5c5159a6b5a05a7beb79b759216883912ec2387aeaf8222cc41",
+        "temporal_trace_v2": "193278fd1984edc1bfbc0a5577671e9a06748f92a5c6abe397d6b198638aafe8"
+      },
+      "passed": 3,
+      "receipt": "3520734e965d0c3595297c4d7ffc31d04114bbd64ef2e5830ababa349d66e5df",
+      "tree": "5cf9e1446ae361bb40af9ea2705acfd4b324341c"
+    }
+  ],
+  "selected": [
+    "temporal_trace_exponential::tests::spectrum_151_exact",
+    "temporal_trace_exponential::tests::signed_resume_and_advance",
+    "temporal_trace_exponential::tests::owner_reopens_and_replays"
+  ],
+  "source": "39a992754acf646c66c76aba0215ec368e2a2b29",
+  "typed_hash": "5c6155de47c6d442316755b6a75a1760670e3b943a08dcf3e6d7fe33e6a98b28"
+}
