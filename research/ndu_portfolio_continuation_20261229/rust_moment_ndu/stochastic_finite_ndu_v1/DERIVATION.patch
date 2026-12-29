@@ -1,0 +1,315 @@
+--- frozen_parent/finite_moment_ndu.rs
++++ stochastic/stochastic_finite_ndu.rs
+@@ -1,4 +1,4 @@
+-//! Bounded deterministic finite-horizon NDU; no production activation.
++//! Bounded stochastic finite-horizon NDU; no production activation.
+ use crate::MomentContinuationAtomV1;
+ use crate::MomentNduError;
+ use crate::MomentNduProfileV1;
+@@ -11,29 +11,30 @@
+ use std::fmt;
+ 
+ #[derive(Clone, Debug, Eq, PartialEq)]
+-pub enum FiniteMomentNduErrorV1 {
++pub enum StochasticFiniteNduErrorV1 {
+     InvalidInput(&'static str),
+     Backup(MomentNduError),
+ }
+-impl fmt::Display for FiniteMomentNduErrorV1 {
++impl fmt::Display for StochasticFiniteNduErrorV1 {
+     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { write!(f, "{self:?}") }
+ }
+-impl Error for FiniteMomentNduErrorV1 {}
++impl Error for StochasticFiniteNduErrorV1 {}
+ 
+ #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+-pub enum FiniteMomentNduChoiceV1 { Terminal, Action(usize) }
++pub enum StochasticFiniteNduChoiceV1 { Terminal, Action(usize) }
+ 
+-/// Every state/edge concerns the exact supplied tick model, not an inferred decoder.
++/// Every declared state/action/count law concerns the exact supplied tick model, not an inferred decoder.
+ #[derive(Clone, Debug, PartialEq)]
+-pub struct FiniteMomentNduPlanV1 {
++pub struct StochasticFiniteNduPlanV1 {
+     pub input_digest: Digest32,
+     pub binding_digests: [Digest32; 4],
+     pub profile_words: [u64; 6],
+     pub layer_count: usize,
+-    pub edge_count: usize,
++    pub action_count: usize,
++    pub outcome_count: usize,
+     pub initial_state: usize,
+     pub state_layers: Vec<usize>,
+-    pub choices: Vec<FiniteMomentNduChoiceV1>,
++    pub choices: Vec<StochasticFiniteNduChoiceV1>,
+     pub optimal_value_intervals_f64: Vec<[f64; 2]>,
+     pub policy_value_intervals_f64: Vec<[f64; 2]>,
+     pub action_intervals_f64: Vec<Vec<[f64; 2]>>,
+@@ -42,7 +43,8 @@
+     pub authority: AuthorityPosture,
+ }
+ 
+-struct Action { reward: [f64; 2], next: usize }
++struct Outcome { count: u32, next: usize }
++struct Action { reward: [f64; 2], outcomes: Vec<Outcome> }
+ enum Node { Terminal { layer: usize, value: [f64; 2] }, Decision { layer: usize, actions: Vec<Action> } }
+ impl Node {
+     fn layer(&self) -> usize {
+@@ -55,46 +57,53 @@
+     bindings: [Digest32; 4],
+     nodes: Vec<Node>,
+     layers: usize,
+-    edges: usize,
++    actions: usize,
++    outcomes: usize,
+     initial: usize,
+ }
+ 
+-fn tick(control: &WorkControlV1, completed: &mut u64) -> Result<(), FiniteMomentNduErrorV1> {
+-    moment_ndu::tick(control, completed).map_err(FiniteMomentNduErrorV1::Backup)
++fn tick(control: &WorkControlV1, completed: &mut u64) -> Result<(), StochasticFiniteNduErrorV1> {
++    moment_ndu::tick(control, completed).map_err(StochasticFiniteNduErrorV1::Backup)
+ }
+ 
+ fn scalar(
+-    graph: &Graph, value: f64, reward: f64, control: &WorkControlV1, completed: &mut u64,
+-) -> Result<[f64; 2], FiniteMomentNduErrorV1> {
+-    let atoms = [MomentContinuationAtomV1 { count: 1, value }];
++    graph: &Graph, action: &Action, values: &[[f64; 2]], endpoint: usize,
++    control: &WorkControlV1, completed: &mut u64,
++) -> Result<[f64; 2], StochasticFiniteNduErrorV1> {
++    let mut atoms = Vec::with_capacity(action.outcomes.len());
++    for outcome in &action.outcomes {
++        tick(control, completed)?;
++        atoms.push(MomentContinuationAtomV1 { count: outcome.count, value: values[outcome.next][endpoint] });
++    }
++    let reward = action.reward[endpoint];
+     let point = moment_ndu::evaluate(&graph.profile, &atoms, reward, control, completed)
+-        .map_err(FiniteMomentNduErrorV1::Backup)?;
++        .map_err(StochasticFiniteNduErrorV1::Backup)?;
+     Ok(moment_ndu_enclosure::enclose(&graph.profile, &atoms, reward, point.value_f64, control, completed)
+-        .map_err(FiniteMomentNduErrorV1::Backup)?.root_interval_f64)
++        .map_err(StochasticFiniteNduErrorV1::Backup)?.root_interval_f64)
+ }
+ 
+ fn backup(
+-    graph: &Graph, next: [f64; 2], reward: [f64; 2], control: &WorkControlV1, completed: &mut u64,
+-) -> Result<[f64; 2], FiniteMomentNduErrorV1> {
+-    let lo = scalar(graph, next[0], reward[0], control, completed)?;
+-    let hi = scalar(graph, next[1], reward[1], control, completed)?;
+-    if lo[0] > hi[1] { return Err(FiniteMomentNduErrorV1::InvalidInput("crossed action enclosure")); }
++    graph: &Graph, action: &Action, values: &[[f64; 2]], control: &WorkControlV1, completed: &mut u64,
++) -> Result<[f64; 2], StochasticFiniteNduErrorV1> {
++    let lo = scalar(graph, action, values, /*endpoint*/ 0, control, completed)?;
++    let hi = scalar(graph, action, values, /*endpoint*/ 1, control, completed)?;
++    if lo[0] > hi[1] { return Err(StochasticFiniteNduErrorV1::InvalidInput("crossed action enclosure")); }
+     Ok([lo[0], hi[1]])
+ }
+ 
+ /// Parse, validate and solve one complete bounded TSV under one shared counter.
+ /// Returns no partial policy on error; host I/O and raw-byte hashing are bounded
+ /// overhead, not CPU instructions represented by completed_operations.
+-pub fn solve_finite_moment_ndu_tsv_controlled_v1(
++pub fn solve_stochastic_finite_ndu_tsv_controlled_v1(
+     bytes: &[u8], control: &WorkControlV1,
+-) -> Result<FiniteMomentNduPlanV1, FiniteMomentNduErrorV1> {
++) -> Result<StochasticFiniteNduPlanV1, StochasticFiniteNduErrorV1> {
+     let mut completed = 0;
+     tick(control, &mut completed)?;
+     let graph = input::parse(bytes, control, &mut completed)?;
+     let n = graph.nodes.len();
+     let mut optimal = vec![[0.0, 0.0]; n];
+     let mut policy = vec![[0.0, 0.0]; n];
+-    let mut choices = vec![FiniteMomentNduChoiceV1::Terminal; n];
++    let mut choices = vec![StochasticFiniteNduChoiceV1::Terminal; n];
+     let mut all_actions = vec![Vec::new(); n];
+     for state in (0..n).rev() {
+         tick(control, &mut completed)?;
+@@ -105,28 +114,28 @@
+                 let mut chosen = 0;
+                 for (index, action) in actions.iter().enumerate() {
+                     tick(control, &mut completed)?;
+-                    let interval = backup(&graph, optimal[action.next], action.reward, control, &mut completed)?;
++                    let interval = backup(&graph, action, &optimal, control, &mut completed)?;
+                     if interval[0] > best[0] { best[0] = interval[0]; chosen = index; }
+                     best[1] = best[1].max(interval[1]);
+                     all_actions[state].push(interval);
+                 }
+                 optimal[state] = best;
+                 let selected = &actions[chosen];
+-                policy[state] = backup(&graph, policy[selected.next], selected.reward, control, &mut completed)?;
++                policy[state] = backup(&graph, selected, &policy, control, &mut completed)?;
+                 if optimal[state][1] < policy[state][0] {
+-                    return Err(FiniteMomentNduErrorV1::InvalidInput("contradictory optimal and policy intervals"));
++                    return Err(StochasticFiniteNduErrorV1::InvalidInput("contradictory optimal and policy intervals"));
+                 }
+-                choices[state] = FiniteMomentNduChoiceV1::Action(chosen);
++                choices[state] = StochasticFiniteNduChoiceV1::Action(chosen);
+             }
+         }
+     }
+     let gap = (optimal[graph.initial][1] - policy[graph.initial][0]).next_up().min(graph.profile.parameters.bound);
+-    if !gap.is_finite() || gap < 0.0 { return Err(FiniteMomentNduErrorV1::InvalidInput("invalid root gap")); }
++    if !gap.is_finite() || gap < 0.0 { return Err(StochasticFiniteNduErrorV1::InvalidInput("invalid root gap")); }
+     let digest = Digest32::of_bytes(bytes);
+     tick(control, &mut completed)?;
+-    Ok(FiniteMomentNduPlanV1 {
++    Ok(StochasticFiniteNduPlanV1 {
+         input_digest: digest, binding_digests: graph.bindings, profile_words: graph.words,
+-        layer_count: graph.layers, edge_count: graph.edges, initial_state: graph.initial,
++        layer_count: graph.layers, action_count: graph.actions, outcome_count: graph.outcomes, initial_state: graph.initial,
+         state_layers: graph.nodes.iter().map(Node::layer).collect(), choices,
+         optimal_value_intervals_f64: optimal, policy_value_intervals_f64: policy,
+         action_intervals_f64: all_actions, root_policy_gap_upper_f64: gap,
+@@ -134,9 +143,9 @@
+     })
+ }
+ 
+-#[path = "finite_moment_ndu_input.rs"]
++#[path = "stochastic_finite_ndu_input.rs"]
+ mod input;
+ 
+ #[cfg(test)]
+-#[path = "finite_moment_ndu_tests.rs"]
++#[path = "stochastic_finite_ndu_tests.rs"]
+ mod tests;
+--- frozen_parent/finite_moment_ndu_input.rs
++++ stochastic/stochastic_finite_ndu_input.rs
+@@ -1,4 +1,4 @@
+-use super::{Action, FiniteMomentNduErrorV1 as E, Graph, Node, tick};
++use super::{Action, Outcome, StochasticFiniteNduErrorV1 as E, Graph, Node, tick};
+ use crate::{MomentNduParametersV1, MomentNduProfileV1, WorkControlV1};
+ use codex_hepta_types::Digest32;
+ 
+@@ -66,7 +66,7 @@
+     }
+     let text = std::str::from_utf8(bytes).map_err(|_| E::InvalidInput("input encoding"))?;
+     let mut reader = Reader { lines: text.lines(), control, completed };
+-    reader.row("HEPTA_FINITE_NDU_DAG_V1", 1)?;
++    reader.row("HEPTA_STOCHASTIC_FINITE_NDU_V1", 1)?;
+     let bind = reader.row("BIND", 5)?;
+     let mut bindings = [Digest32::ZERO; 4];
+     for (out, value) in bindings.iter_mut().zip(&bind[1..]) {
+@@ -80,14 +80,18 @@
+         delta: p[0], rho: p[1], lambda: p[2], beta: p[3], bound: p[4], reward_bound: p[5],
+     }).map_err(E::Backup)?;
+     if p[4] > 4.0 { return Err(E::InvalidInput("scalar enclosure domain")); }
+-    let row = reader.row("GRAPH", 6)?;
+-    let (layers, n, edges, initial) = (index(row[1])?, index(row[2])?, index(row[3])?, index(row[4])?);
+-    if !(1..=40).contains(&layers) || !(1..=4096).contains(&n) || edges > 16_384
+-        || initial >= n || integer(row[5])? != SCALE { return Err(E::InvalidInput("graph bounds")); }
++    let row = reader.row("GRAPH", 7)?;
++    let (layers, n, action_count, outcome_count, initial) =
++        (index(row[1])?, index(row[2])?, index(row[3])?, index(row[4])?, index(row[5])?);
++    if !(1..=40).contains(&layers) || !(1..=4096).contains(&n) || action_count > 4096
++        || outcome_count > 16_384 || initial >= n || integer(row[6])? != SCALE {
++        return Err(E::InvalidInput("graph bounds"));
++    }
+     let mut nodes = Vec::with_capacity(n);
+     let mut sizes = vec![0_usize; layers];
+     let mut previous_layer = 0;
+-    let mut seen_edges = 0;
++    let mut seen_actions = 0;
++    let mut seen_outcomes = 0;
+     for id in 0..n {
+         let row = reader.row("NODE", 4)?;
+         let (actual_id, layer, count) = (index(row[1])?, index(row[2])?, index(row[3])?);
+@@ -110,18 +114,36 @@
+             nodes.push(Node::Terminal { layer, value: negative_ticks(loss, p[4])? });
+         } else {
+             if count == 0 { return Err(E::InvalidInput("nonterminal without action")); }
+-            seen_edges += count;
+-            if seen_edges > edges { return Err(E::InvalidInput("edge count exceeded")); }
++            seen_actions += count;
++            if seen_actions > action_count { return Err(E::InvalidInput("action count exceeded")); }
+             let mut actions = Vec::with_capacity(count);
+             for order in 0..count {
+                 let row = reader.row("ACTION", 5)?;
+                 if index(row[1])? != id || index(row[2])? != order { return Err(E::InvalidInput("action order")); }
+-                actions.push(Action { reward: negative_ticks(integer(row[3])?, p[5])?, next: index(row[4])? });
++                let reward = negative_ticks(integer(row[3])?, p[5])?;
++                let atoms = index(row[4])?;
++                if !(1..=128).contains(&atoms) { return Err(E::InvalidInput("action atom bound")); }
++                seen_outcomes += atoms;
++                if seen_outcomes > outcome_count { return Err(E::InvalidInput("outcome count exceeded")); }
++                let mut outcomes = Vec::with_capacity(atoms);
++                let mut total = 0_u64;
++                for ordinal in 0..atoms {
++                    let row = reader.row("OUTCOME", 6)?;
++                    if index(row[1])? != id || index(row[2])? != order || index(row[3])? != ordinal {
++                        return Err(E::InvalidInput("outcome order"));
++                    }
++                    let weight = u32::try_from(integer(row[4])?).map_err(|_| E::InvalidInput("count overflow"))?;
++                    total += u64::from(weight);
++                    if total > 1_000_000_000 { return Err(E::InvalidInput("total count bound")); }
++                    outcomes.push(Outcome { count: weight, next: index(row[5])? });
++                }
++                if total == 0 { return Err(E::InvalidInput("zero total count")); }
++                actions.push(Action { reward, outcomes });
+             }
+             nodes.push(Node::Decision { layer, actions });
+         }
+     }
+-    if reader.lines.next().is_some() || seen_edges != edges || sizes.contains(&0) || nodes[initial].layer() != 0 {
++    if reader.lines.next().is_some() || seen_actions != action_count || seen_outcomes != outcome_count || sizes.contains(&0) || nodes[initial].layer() != 0 {
+         return Err(E::InvalidInput("record count or initial layer"));
+     }
+     for node in &nodes {
+@@ -129,11 +151,14 @@
+         if let Node::Decision { layer, actions } = node {
+             for action in actions {
+                 tick(control, completed)?;
+-                if action.next >= n || nodes[action.next].layer() != layer + 1 {
+-                    return Err(E::InvalidInput("edge must enter the next layer"));
++                for outcome in &action.outcomes {
++                    tick(control, completed)?;
++                    if outcome.next >= n || nodes[outcome.next].layer() != layer + 1 {
++                        return Err(E::InvalidInput("every outcome must enter the next layer"));
++                    }
+                 }
+             }
+         }
+     }
+-    Ok(Graph { profile, words, bindings, nodes, layers, edges, initial })
++    Ok(Graph { profile, words, bindings, nodes, layers, actions: action_count, outcomes: outcome_count, initial })
+ }
+--- frozen_parent/finite_moment_ndu_probe.rs
++++ stochastic/stochastic_finite_ndu_probe.rs
+@@ -1,6 +1,6 @@
+-use codex_hepta_bellman_operator::FiniteMomentNduChoiceV1;
++use codex_hepta_bellman_operator::StochasticFiniteNduChoiceV1;
+ use codex_hepta_bellman_operator::WorkControlV1;
+-use codex_hepta_bellman_operator::solve_finite_moment_ndu_tsv_controlled_v1;
++use codex_hepta_bellman_operator::solve_stochastic_finite_ndu_tsv_controlled_v1;
+ use codex_hepta_types::AuthorityPosture;
+ use std::error::Error;
+ use std::fmt::Write as _;
+@@ -11,23 +11,23 @@
+     if std::env::args_os().len() != 1 { return Err("this probe accepts no arguments".into()); }
+     let mut bytes = Vec::new();
+     std::io::stdin().lock().take(2_097_153).read_to_end(&mut bytes)?;
+-    let (control, _) = WorkControlV1::new(30_000, 10_000_000)?;
+-    let plan = solve_finite_moment_ndu_tsv_controlled_v1(&bytes, &control)?;
++    let (control, _) = WorkControlV1::new(/*max_duration_millis*/ 30_000, /*max_operations*/ 10_000_000)?;
++    let plan = solve_stochastic_finite_ndu_tsv_controlled_v1(&bytes, &control)?;
+     if plan.authority != AuthorityPosture::DENY_ALL { return Err("unexpected authority".into()); }
+     let mut out = String::new();
+-    writeln!(out, "HEPTA_FINITE_NDU_DAG_RESULT_V1")?;
++    writeln!(out, "HEPTA_STOCHASTIC_FINITE_NDU_RESULT_V1")?;
+     writeln!(out, "BIND\t{}\t{}\t{}\t{}", plan.binding_digests[0], plan.binding_digests[1], plan.binding_digests[2], plan.binding_digests[3])?;
+     writeln!(out, "INPUT\t{}", plan.input_digest)?;
+     write!(out, "PROFILE")?;
+     for word in plan.profile_words { write!(out, "\t{word:016x}")?; }
+     writeln!(out)?;
+-    writeln!(out, "COUNTS\t{}\t{}\t{}", plan.layer_count, plan.choices.len(), plan.edge_count)?;
++    writeln!(out, "COUNTS\t{}\t{}\t{}\t{}", plan.layer_count, plan.choices.len(), plan.action_count, plan.outcome_count)?;
+     let i = plan.initial_state;
+     let (v, p) = (plan.optimal_value_intervals_f64[i], plan.policy_value_intervals_f64[i]);
+     writeln!(out, "ROOT\t{i}\t{:.17e}\t{:.17e}\t{:.17e}\t{:.17e}\t{:.17e}\t{}", v[0], v[1], p[0], p[1], plan.root_policy_gap_upper_f64, plan.completed_operations)?;
+     writeln!(out, "AUTHORITY\tDENY_ALL")?;
+     for (id, choice) in plan.choices.iter().enumerate() {
+-        let selected = match choice { FiniteMomentNduChoiceV1::Terminal => "-".to_owned(), FiniteMomentNduChoiceV1::Action(a) => a.to_string() };
++        let selected = match choice { StochasticFiniteNduChoiceV1::Terminal => "-".to_owned(), StochasticFiniteNduChoiceV1::Action(a) => a.to_string() };
+         let (v, p) = (plan.optimal_value_intervals_f64[id], plan.policy_value_intervals_f64[id]);
+         writeln!(out, "STATE\t{id}\t{}\t{selected}\t{:.17e}\t{:.17e}\t{:.17e}\t{:.17e}", plan.state_layers[id], v[0], v[1], p[0], p[1])?;
+         for (a, interval) in plan.action_intervals_f64[id].iter().enumerate() {

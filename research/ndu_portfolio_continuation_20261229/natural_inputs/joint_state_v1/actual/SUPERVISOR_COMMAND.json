@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "-I",
+    "-S",
+    "-B",
+    "-c",
+    "import runpy,sys;sys.path.insert(0,sys.argv.pop(1));runpy.run_module('joint_state_v1.qualify_joint',run_name='__main__')",
+    "/content/hepta_jobs/fe627d94-72d0-41b6-8ce0-cace61cadbbb/work/joint_state_ca8ebade3ce1_work_v1/source",
+    "--public-output",
+    "/content/hepta_jobs/fe627d94-72d0-41b6-8ce0-cace61cadbbb/work/joint_state_ca8ebade3ce1_work_v1/public",
+    "--private-output",
+    "/content/hepta_jobs/fe627d94-72d0-41b6-8ce0-cace61cadbbb/work/joint_state_ca8ebade3ce1_work_v1/private",
+    "--source-freeze",
+    "/content/hepta_jobs/fe627d94-72d0-41b6-8ce0-cace61cadbbb/work/joint_state_ca8ebade3ce1_work_v1/source/joint_state_v1/SOURCE_FREEZE.json",
+    "--expected-freeze-sha256",
+    "55affc12d9187ca9fd7dcf50fd244a17bf364b8d7ab267b76ecb4aa33a463978"
+  ],
+  "deadline_seconds": 60,
+  "schema": "hepta.completion-supervisor-command.v1",
+  "stderr": "/content/hepta_jobs/fe627d94-72d0-41b6-8ce0-cace61cadbbb/work/joint_state_ca8ebade3ce1_work_v1/logs/science.stderr.log",
+  "stdout": "/content/hepta_jobs/fe627d94-72d0-41b6-8ce0-cace61cadbbb/work/joint_state_ca8ebade3ce1_work_v1/logs/science.stdout.log"
+}

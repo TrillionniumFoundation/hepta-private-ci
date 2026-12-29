@@ -1,0 +1,627 @@
+{
+  "schema": "hepta.cmov-independent-review.v1",
+  "status": "passed_for_frozen_scalar_core_native_refinement_and_complete_workload",
+  "review_scope": "Independent read-only binding/proof, complete frozen measurement and complete retained cost-ledger review. This is not an execution rerun or production-system qualification.",
+  "reviewer_new_native_executions": 0,
+  "reviewer_new_vm_executions": 0,
+  "reviewer_git_operations": 0,
+  "proof_files_revalidated_unchanged": [
+    {
+      "file": "canonical.core.json",
+      "bytes": 6245,
+      "sha256": "1cedc468b4b2fc84b263b7d6c78429e74f5fc071c1690e0a1718701a1bf3cf83",
+      "unchanged": true
+    },
+    {
+      "file": "native.so",
+      "bytes": 13728,
+      "sha256": "525ac3d5a98e3c8ff55d4c02379f943cfd33766f5b62f811b876707756030c31",
+      "unchanged": true
+    },
+    {
+      "file": "native.o",
+      "bytes": 2536,
+      "sha256": "a39c26e64006ac432e18f3f4277bb21c0aafaeff35b711711cb07be0b9f0fe95",
+      "unchanged": true
+    },
+    {
+      "file": "build_receipt.json",
+      "bytes": 9687,
+      "sha256": "b96f78486a332ec505c7f5d978462ca04bb392f0997252d53b6b7f5b34ae1ed7",
+      "unchanged": true
+    },
+    {
+      "file": "evaluation_receipt.json",
+      "bytes": 2233,
+      "sha256": "4feef1ad1dd8154a44ab8b5a616d435ed3c7070b5de2e22a6adadf1a145955af",
+      "unchanged": true
+    },
+    {
+      "file": "WORKFLOW.json",
+      "bytes": 67421,
+      "sha256": "723e7d22fbb44110c4b8b526478634c2b5ab25058dd02eb4cde9990734e997cc",
+      "unchanged": true
+    },
+    {
+      "file": "NATIVE_EVIDENCE.json",
+      "bytes": 36319,
+      "sha256": "0c7b042bd2c4d17d7144d42522bf175aa307c2c66c86675041d31a70576150c8",
+      "unchanged": true
+    },
+    {
+      "file": "PLAN_EVIDENCE.json",
+      "bytes": 7320,
+      "sha256": "ef3320de378bf7dfd10db3d31b7d189ffa05a550c677d0e379f80501d8c65377",
+      "unchanged": true
+    },
+    {
+      "file": "RETAINED_BYTES.json",
+      "bytes": 1912,
+      "sha256": "fcb34ef276b93866496f438793ac0ab9e99f11491ab28d3ed03a44b4ea241966",
+      "unchanged": true
+    }
+  ],
+  "proof_and_binding": {
+    "schema": "hepta.cmov-binding-precheck.v1",
+    "reviewer_native_executions": 0,
+    "retained_file_identities": [
+      {
+        "file": "canonical.core.json",
+        "bytes": 6245,
+        "sha256": "1cedc468b4b2fc84b263b7d6c78429e74f5fc071c1690e0a1718701a1bf3cf83"
+      },
+      {
+        "file": "native.so",
+        "bytes": 13728,
+        "sha256": "525ac3d5a98e3c8ff55d4c02379f943cfd33766f5b62f811b876707756030c31"
+      },
+      {
+        "file": "native.o",
+        "bytes": 2536,
+        "sha256": "a39c26e64006ac432e18f3f4277bb21c0aafaeff35b711711cb07be0b9f0fe95"
+      },
+      {
+        "file": "build_receipt.json",
+        "bytes": 9687,
+        "sha256": "b96f78486a332ec505c7f5d978462ca04bb392f0997252d53b6b7f5b34ae1ed7"
+      },
+      {
+        "file": "evaluation_receipt.json",
+        "bytes": 2233,
+        "sha256": "4feef1ad1dd8154a44ab8b5a616d435ed3c7070b5de2e22a6adadf1a145955af"
+      }
+    ],
+    "core": {
+      "id": "a-0beb5aee7a6842699c3bdb5b136a8447",
+      "sha256": "1cedc468b4b2fc84b263b7d6c78429e74f5fc071c1690e0a1718701a1bf3cf83",
+      "uri": "hia://artifacts/814398b99a214610a6abdd9864b0b694"
+    },
+    "plan_artifact": {
+      "id": "a-77d5cd146f4f49cc81ead1223e32fe98",
+      "sha256": "841dcfb1552b773928ee4c3a49ed50cd368108af1d8ea1e5f877b11d3454027f",
+      "uri": "hia://artifacts/5de3048dbc594ee29e629c6fd9cc3ef8"
+    },
+    "normalized_plan_sha256": "0ceba94852688f5a4c10f6e55d320fa8134e34895658a949553fefae46041550",
+    "native_artifact": {
+      "id": "a-f69b71cae37b43b2a09a55cb31386883",
+      "sha256": "525ac3d5a98e3c8ff55d4c02379f943cfd33766f5b62f811b876707756030c31",
+      "uri": "hia://artifacts/bc272b2dffe64abfb4accf6f36e0d330"
+    },
+    "object_artifact": {
+      "id": "a-7836b20853db48d8ad1873aeb6a5abed",
+      "sha256": "a39c26e64006ac432e18f3f4277bb21c0aafaeff35b711711cb07be0b9f0fe95",
+      "uri": "hia://artifacts/e923123d805342628f5222fc66d3eaab"
+    },
+    "context": {
+      "id": "ctx-8363791fa9364f92b71a37d7e5f338c7",
+      "sha256": "11b903feb5901ffac555172b8153006d86c5c666bdfab7acbca348ee5bd49eaa"
+    },
+    "required_claims": [
+      {
+        "claim": "core_admission",
+        "status": "proved",
+        "subject_kind": "core",
+        "checker_method": "core_admission"
+      },
+      {
+        "claim": "behavior_equivalence",
+        "status": "proved",
+        "subject_kind": "core",
+        "checker_method": "canonical_core_identity"
+      },
+      {
+        "claim": "encoding_check",
+        "status": "proved",
+        "subject_kind": "native_artifact",
+        "checker_method": "complete_native_rederivation"
+      },
+      {
+        "claim": "lowering_refinement",
+        "status": "proved",
+        "subject_kind": "native_artifact",
+        "checker_method": "independent_safe_core_machine_validation"
+      }
+    ],
+    "plan_check": {
+      "status": "proved",
+      "checker_method": "checked_explicit_machine_choices",
+      "relative_to_assumed_canonical_lowering": true,
+      "substituted_for_native_refinement": false
+    },
+    "independent_native_check": {
+      "checker_method": "independent_safe_core_machine_validation",
+      "producer_reemission_used": false,
+      "elapsed_seconds": 13.828255714848638,
+      "model_counts": {
+        "core_terminal_paths": 11,
+        "decoded_instructions": 283,
+        "machine_terminal_paths": 11,
+        "maximum_observed_stack_bytes": 704,
+        "symbolic_machine_steps": 291
+      },
+      "obligations": [
+        {
+          "elapsed_seconds": 0.0060332720167934895,
+          "expected": "sat",
+          "name": "caller_contract_nonvacuous",
+          "query_file": "00-caller_contract_nonvacuous.smt2",
+          "query_sha256": "088dbc8f1c236bb887dccc6f0ce750250570e9b8aee9c29ead77080eeb59fb6f",
+          "reason_unknown": null,
+          "result": "sat",
+          "solver_timeout_ms": 59903
+        },
+        {
+          "elapsed_seconds": 0.00018165819346904755,
+          "expected": "unsat",
+          "name": "machine_memory_access_bounds",
+          "query_file": "01-machine_memory_access_bounds.smt2",
+          "query_sha256": "6bd7adeec0b1bcdc7f8ac2641aa29cf8a0eb17f54f6e6b110cf88f2e2a200e83",
+          "reason_unknown": null,
+          "result": "unsat",
+          "solver_timeout_ms": 59895
+        },
+        {
+          "elapsed_seconds": 0.0006977950688451529,
+          "expected": "unsat",
+          "name": "sysv_stack_alignment_and_preservation",
+          "query_file": "02-sysv_stack_alignment_and_preservation.smt2",
+          "query_sha256": "8ceca9a4f0da97fc3912288d60b6f65cef9e709833e1b8e14cbceca1be1a4671",
+          "reason_unknown": null,
+          "result": "unsat",
+          "solver_timeout_ms": 59894
+        },
+        {
+          "elapsed_seconds": 0.024907630868256092,
+          "expected": "unsat",
+          "name": "all_inputs_reach_a_terminal_model_outcome",
+          "query_file": "03-all_inputs_reach_a_terminal_model_outcome.smt2",
+          "query_sha256": "e744ed57c6730664ba2b5e350750886b7fc9b6dae82940082a9c264a2da6db19",
+          "reason_unknown": null,
+          "result": "unsat",
+          "solver_timeout_ms": 59887
+        },
+        {
+          "elapsed_seconds": 13.58186189015396,
+          "expected": "unsat",
+          "name": "core_to_final_image_return_abort_and_caller_bytes",
+          "query_file": "04-core_to_final_image_return_abort_and_caller_bytes.smt2",
+          "query_sha256": "30db63af0a335e5ca3993a87994fcef5a50703b3972916a778c6afc149b15369",
+          "reason_unknown": null,
+          "result": "unsat",
+          "solver_timeout_ms": 59857
+        }
+      ],
+      "assumptions": [
+        {
+          "id": "identified_checker_execution",
+          "statement": "The identified Python runtime, checker source and hashing implementation execute their specified checks faithfully."
+        },
+        {
+          "id": "safe_core_assumption_0",
+          "statement": "The caller obeys SysV AMD64, provides a live nonwrapping stack with 16 KiB available below RSP, and uses a conforming return address."
+        },
+        {
+          "id": "safe_core_assumption_1",
+          "statement": "For ABI-admitted nonempty borrowed ranges the caller supplies a live initialized allocation disjoint from the active stack; mutable ranges are exclusive for the synchronous call."
+        },
+        {
+          "id": "safe_core_assumption_2",
+          "statement": "The loader maps the inspected file bytes with the checked permissions and resolves the immediately bound abort slot to a nonreturning libc abort; hostile interposition is outside the contract."
+        },
+        {
+          "id": "safe_core_assumption_3",
+          "statement": "The independent Python Core/x86/ELF models, canonical Core verifier and the identified Z3 implementation are trusted; their refinement to the complete hardware ISA is not kernel-proved."
+        },
+        {
+          "id": "safe_core_assumption_4",
+          "statement": "Native traps are observed as nonreturning abort, with preceding caller-memory effects retained; distinct HIA trap codes are not promised by the existing native ABI."
+        },
+        {
+          "id": "safe_core_assumption_5",
+          "statement": "No concurrency, signals, hardware faults, stack exhaustion, timing, side-channel or arbitrary native-caller safety claim is made."
+        },
+        {
+          "id": "agent_scalar_projection",
+          "statement": "The Agent path admits only the final shared ELF of one unsigned scalar acyclic function and an empty foreign export manifest; the broader raw checker's borrowed-range support is not exposed here."
+        }
+      ],
+      "unproved_obligations": [
+        {
+          "id": "checker_soundness",
+          "statement": "No machine-checked soundness proof of the Python checker, its models or optional solver is supplied."
+        },
+        {
+          "id": "whole_language_soundness",
+          "statement": "No safety theorem for the complete HIA language or arbitrary programs is established."
+        },
+        {
+          "id": "termination_outside_profile",
+          "statement": "Termination outside the checker's stated domain is not established."
+        },
+        {
+          "id": "concurrency_and_side_channels",
+          "statement": "Concurrency, signals, hardware faults, timing and side-channel properties are not established."
+        },
+        {
+          "id": "complete_hardware_isa_refinement",
+          "statement": "The independent Core/x86/ELF models are trusted; their refinement to the complete hardware ISA and actual CPU behavior is not kernel-proved."
+        },
+        {
+          "id": "caller_ffi_loader_validity",
+          "statement": "Modeled SysV saved state, stack alignment and memory bounds are checked; real caller validity, stack liveness, loader mapping, abort resolution and absence of hostile interposition remain assumptions."
+        },
+        {
+          "id": "resources_outside_machine_model",
+          "statement": "The model admits a live 16 KiB stack and acyclic execution; real stack exhaustion, heap/process resources, wall time and native execution costs are not proved."
+        },
+        {
+          "id": "distinct_native_trap_codes",
+          "statement": "Native traps are observed as nonreturning abort; preservation of individual HIA trap codes is not established."
+        }
+      ]
+    },
+    "input_snapshot": {
+      "WORKFLOW.json": "723e7d22fbb44110c4b8b526478634c2b5ab25058dd02eb4cde9990734e997cc",
+      "NATIVE_EVIDENCE.json": "0c7b042bd2c4d17d7144d42522bf175aa307c2c66c86675041d31a70576150c8",
+      "PLAN_EVIDENCE.json": "ef3320de378bf7dfd10db3d31b7d189ffa05a550c677d0e379f80501d8c65377",
+      "RETAINED_BYTES.json": "fcb34ef276b93866496f438793ac0ab9e99f11491ab28d3ed03a44b4ea241966"
+    }
+  },
+  "measurements": {
+    "status": "all_512_cases_and_both_arms_verified",
+    "review_method": "Read immutable raw bytes with Python arbitrary-precision JSON integers; independently calculate guarded six-word mathematical ABI; compare every workload/observation/native-run/VM-run entry. No evaluator or native execution.",
+    "raw": {
+      "path": "/tmp/hepta-cmov-complete-7ecbb/measurements.json",
+      "bytes": 2020651,
+      "sha256": "14055f94c62f6140a6fc69e13dd9d55cb70a15fca8165474882fe1aaac8f5250"
+    },
+    "frozen_workload": {
+      "path": "/hepta-cell-audit-7ecbb5178714/hepta-private-ci/research/cell_system_review_20261229/continuation_7ecbb/graph_gain/hia_fixed_gain_masked_inputs/workload.json",
+      "bytes": 67173,
+      "sha256": "d42ea3db21ff6a884da8e4b4184eedd077402ec69c6cf8a767d3ef76ca5d73d0"
+    },
+    "unique_six_word_tuples": 512,
+    "max_input_word": "18446744073709551615",
+    "input_words_above_binary64_exact_integer_limit": 19,
+    "formula": "ceil(((4+mode)*x+(2-mode)*y)/8)+noise; u32 x/y, q<=2^29-1, mode<=1, noise<=2^30-1, exact quotient remainder 0..7",
+    "accepted_cases": 399,
+    "rejected_cases": 113,
+    "per_arm": {
+      "baseline": {
+        "measured_return_calls": 399,
+        "isolated_abort_probes": 113,
+        "unique_workload_cases_exercised": 512,
+        "normal_subprocesses": 1,
+        "abort_subprocesses": 113,
+        "all_native_subprocesses_started_and_terminated": true,
+        "normal_returncode": 0,
+        "abort_returncode": -6,
+        "warmup_calls": 0,
+        "repetitions": 1,
+        "measured_return_call_ns_sum": "1091690",
+        "normal_subprocess_wall_ns": "271678926",
+        "abort_subprocess_wall_ns_sum": "22851823006",
+        "vm_case_executions": 512,
+        "vm_subprocess_wall_ns": "3520800427",
+        "vm_executed_native_code": false
+      },
+      "candidate": {
+        "measured_return_calls": 399,
+        "isolated_abort_probes": 113,
+        "unique_workload_cases_exercised": 512,
+        "normal_subprocesses": 1,
+        "abort_subprocesses": 113,
+        "all_native_subprocesses_started_and_terminated": true,
+        "normal_returncode": 0,
+        "abort_returncode": -6,
+        "warmup_calls": 0,
+        "repetitions": 1,
+        "measured_return_call_ns_sum": "1039050",
+        "normal_subprocess_wall_ns": "274775850",
+        "abort_subprocess_wall_ns_sum": "22536940766",
+        "vm_case_executions": 512,
+        "vm_subprocess_wall_ns": "3561476317",
+        "vm_executed_native_code": false
+      }
+    },
+    "total_measured_return_calls": 798,
+    "total_isolated_abort_probes": 226,
+    "total_native_case_exercises": 1024,
+    "total_unique_native_inputs": 512,
+    "total_vm_case_executions": 1024,
+    "new_native_executions_by_this_review": 0,
+    "reported_reference_wall_ns": "7097090306",
+    "reference_subprocess_wall_ns_sum": "7082276744",
+    "reported_reference_wall_minus_subprocess_sum_ns": "14813562",
+    "reference_wall_scope_note": "Reported reference_wall_ns differs from the sum of the two recorded subprocess wall_ns. Preserve both scopes; do not treat them as identical or double-count them.",
+    "metric": "artifact_bytes",
+    "baseline_value": "13728",
+    "candidate_value": "13728",
+    "outcome": "unchanged",
+    "self_baseline": true,
+    "scope": "399 returned values and 113 expected aborts per arm; abort probes have no per-call latency report. Finite measurements do not replace separately retained all-input refinement. Self-baseline shows no optimization or adoption."
+  },
+  "cost_ledger": {
+    "raw": {
+      "path": "/tmp/hepta-cmov-complete-7ecbb/full_cost_ledger.json",
+      "bytes": 1481701,
+      "sha256": "60dd630b33d979e24bcd78a6a01499c72192faea634982161a9b5816610cea86"
+    },
+    "scope": "observed request prefix; unscoped calls cannot be uniquely attributed and adoption/future/model cost may be unknown",
+    "selected_entries": 6680,
+    "entries_truncated": false,
+    "entry_sequence_range": [
+      1,
+      8393
+    ],
+    "sequence_ids_unique_and_increasing": true,
+    "sequence_ids_contiguous": false,
+    "context_entries": 8,
+    "context_tool_wall_ns_before_evaluation": "81430416269",
+    "context_records": [
+      {
+        "context_id": "ctx-8363791fa9364f92b71a37d7e5f338c7",
+        "details": {
+          "error": null,
+          "replayed": false
+        },
+        "request_id": "r-0da679f74a14ffb0933cb47ac565d52a09d51742a45a2e669dd603e4a72e35c5",
+        "sequence": 8372,
+        "status": "completed",
+        "tool": "hia_candidate",
+        "wall_ns": "689345909"
+      },
+      {
+        "context_id": "ctx-8363791fa9364f92b71a37d7e5f338c7",
+        "details": {
+          "error": null,
+          "replayed": false
+        },
+        "request_id": "r-5931abfda386a84ea886a6b83b50452cf61dc84df6135c3d63ffe3a7407c0fec",
+        "sequence": 8375,
+        "status": "completed",
+        "tool": "hia_verify",
+        "wall_ns": "728825227"
+      },
+      {
+        "context_id": "ctx-8363791fa9364f92b71a37d7e5f338c7",
+        "details": {
+          "error": null,
+          "replayed": false
+        },
+        "request_id": "r-b68fd2faae01d9c3a35984a1b9150cfb2425624dc06e04ed33011ae31680016b",
+        "sequence": 8376,
+        "status": "completed",
+        "tool": "hia_emit",
+        "wall_ns": "886340244"
+      },
+      {
+        "context_id": "ctx-8363791fa9364f92b71a37d7e5f338c7",
+        "details": {
+          "error": null,
+          "replayed": false
+        },
+        "request_id": "r-c504bb3263dca9e2cbcd695d7989188f8dedd02dd6309e80a5456591ccac5c6a",
+        "sequence": 8379,
+        "status": "completed",
+        "tool": "hia_verify",
+        "wall_ns": "61333971951"
+      },
+      {
+        "context_id": "ctx-8363791fa9364f92b71a37d7e5f338c7",
+        "details": {
+          "error": {
+            "code": "E_HIA_CLAIM_REQUIRED",
+            "details_artifact": null,
+            "message": "missing exact proved acceptance claim: lowering_refinement",
+            "phase": "verification",
+            "retry_action": "correct_input"
+          },
+          "replayed": false
+        },
+        "request_id": "r-908bc10e3ad714a50fd88d61befa2f0377e6a53f3d859a5c69ad7e937cacfe2b",
+        "sequence": 8380,
+        "status": "rejected",
+        "tool": "hia_evaluate",
+        "wall_ns": "947019953"
+      },
+      {
+        "context_id": "ctx-8363791fa9364f92b71a37d7e5f338c7",
+        "details": {
+          "error": null,
+          "replayed": false
+        },
+        "request_id": "r-9042a09cd68fed5d40215adf4527ea41bbe036417c82a677b1650e7332cbf4f4",
+        "sequence": 8386,
+        "status": "completed",
+        "tool": "hia_verify",
+        "wall_ns": "811148412"
+      },
+      {
+        "context_id": "ctx-8363791fa9364f92b71a37d7e5f338c7",
+        "details": {
+          "error": null,
+          "replayed": false
+        },
+        "request_id": "r-8c618dbdd18cbbbda1746b7dfae3d22749c8de721738907a418c1b3ffeb01881",
+        "sequence": 8387,
+        "status": "completed",
+        "tool": "hia_emit",
+        "wall_ns": "960316684"
+      },
+      {
+        "context_id": "ctx-8363791fa9364f92b71a37d7e5f338c7",
+        "details": {
+          "error": null,
+          "replayed": false
+        },
+        "request_id": "r-99408a4ec8434c4a8f3bec8fb008f6753e40c73dc62402ecb600161f6baa6bca",
+        "sequence": 8388,
+        "status": "completed",
+        "tool": "hia_verify",
+        "wall_ns": "15073447889"
+      }
+    ],
+    "unscoped_entries": 6672,
+    "unscoped_tool_counts": {
+      "hia_describe": 283,
+      "hia_read": 5026,
+      "hia_artifact": 993,
+      "hia_context": 364,
+      "hia_slot_status": 6
+    },
+    "unscoped_status_counts": {
+      "completed": 6660,
+      "rejected": 12
+    },
+    "unattributed_discovery_artifact_read_wall_ns": "2338720249816",
+    "other_context_entries_in_this_selected_report": 0,
+    "evaluation_wall_ns_through_report": "54019744487",
+    "native_child_wall_ns": "45935218548",
+    "native_normal_child_wall_ns_sum": "546454776",
+    "native_abort_child_wall_ns_sum": "45388763772",
+    "native_child_wall_matches_measurement_subprocess_sum": true,
+    "external_cost_source": "caller-supplied report, independently unmeasured",
+    "external_costs": {
+      "discovery_wall_ns": null,
+      "model_tokens": null,
+      "model_wall_ns": null
+    },
+    "external_costs_complete": false,
+    "full_search_cost_complete": false,
+    "failed_attempts_retained_in_reported_scope": true,
+    "same_context_rejected_evaluation_count": 1,
+    "adoption_wall_ns": null,
+    "future_execution_count": "0",
+    "net_optimization_benefit_proved": false,
+    "interpretation": [
+      "The 6672 unscoped entries are an unattributed observed prefix and cannot all be charged uniquely to this candidate or this research run.",
+      "The current evaluation-through-report cost is separate from the eight earlier context-tagged requests. Native child wall time is nested inside evaluation wall time and must not be added a second time.",
+      "The selected sequence IDs have gaps. entries_truncated=false describes this retained selected report, not a complete contiguous global tool history.",
+      "The failed old masked evaluation and its preceding timeout request are retained in this context; this is not a complete cost reconstruction of every earlier candidate in other contexts.",
+      "Unknown caller/model/discovery costs remain null. No future invocation or adopted optimization is demonstrated."
+    ]
+  },
+  "objective": {
+    "allow_unchanged": true,
+    "metric": "artifact_bytes",
+    "min_improvement_ratio": 0,
+    "required_claims": [
+      "core_admission",
+      "behavior_equivalence",
+      "encoding_check",
+      "lowering_refinement"
+    ],
+    "schema": "hepta.hia.agent.objective.v1"
+  },
+  "cost_policy": {
+    "expected_invocations": "0",
+    "external_costs": {
+      "discovery_wall_ns": null,
+      "model_tokens": null,
+      "model_wall_ns": null
+    },
+    "external_costs_complete": false,
+    "schema": "hepta.hia.agent.cost-policy.v1"
+  },
+  "evaluation_receipt": {
+    "adopted": false,
+    "baseline_artifact": {
+      "id": "a-f69b71cae37b43b2a09a55cb31386883",
+      "sha256": "525ac3d5a98e3c8ff55d4c02379f943cfd33766f5b62f811b876707756030c31",
+      "uri": "hia://artifacts/bc272b2dffe64abfb4accf6f36e0d330"
+    },
+    "baseline_core_sha256": "1cedc468b4b2fc84b263b7d6c78429e74f5fc071c1690e0a1718701a1bf3cf83",
+    "build_receipt": {
+      "id": "a-d54af2eebce1473eb5f088067a0b9231",
+      "sha256": "b96f78486a332ec505c7f5d978462ca04bb392f0997252d53b6b7f5b34ae1ed7",
+      "uri": "hia://artifacts/1b3a9b30139b498592af9af9930ed22e"
+    },
+    "candidate_artifact": {
+      "id": "a-f69b71cae37b43b2a09a55cb31386883",
+      "sha256": "525ac3d5a98e3c8ff55d4c02379f943cfd33766f5b62f811b876707756030c31",
+      "uri": "hia://artifacts/bc272b2dffe64abfb4accf6f36e0d330"
+    },
+    "candidate_core_sha256": "1cedc468b4b2fc84b263b7d6c78429e74f5fc071c1690e0a1718701a1bf3cf83",
+    "context": {
+      "id": "ctx-8363791fa9364f92b71a37d7e5f338c7",
+      "sha256": "11b903feb5901ffac555172b8153006d86c5c666bdfab7acbca348ee5bd49eaa"
+    },
+    "full_cost_ledger": {
+      "id": "a-479faa52c80745f1ab6810c5bd6d3ba8",
+      "sha256": "60dd630b33d979e24bcd78a6a01499c72192faea634982161a9b5816610cea86",
+      "uri": "hia://artifacts/efa93bb7aeb8483894e2d7967b6fb573"
+    },
+    "installation": {
+      "backend_sha256": "b657c65daaf6932af8847853e0952514b5ea973421d827917ef54504b2f52e98",
+      "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+      "native_helpers_sha256": "7989f17fd12929886b3dc33c00a51efbc42fe886bffd9d5850e1fed090f7f9cc",
+      "worker_sha256": "66cafa9be89f637b5cff3ac4d66430d2282c16830399542db4920a44426d7498"
+    },
+    "measurements": {
+      "id": "a-fb47f263e31e47a8988238022d93b967",
+      "sha256": "14055f94c62f6140a6fc69e13dd9d55cb70a15fca8165474882fe1aaac8f5250",
+      "uri": "hia://artifacts/cdc65b7d040546b4987024c22aa92d58"
+    },
+    "net_optimization_benefit_proved": false,
+    "outcome": "unchanged",
+    "planned_workload_complete": true,
+    "report_complete": true,
+    "schema": "hepta.hia.agent.evaluation.v1",
+    "termination_confirmed": true,
+    "verification_receipts": [
+      {
+        "id": "a-90dce7b6e3c04757bfde4c6aed75ce93",
+        "sha256": "43d152adbe3fa88ffc89bba21d552952b8a0133c9a943aeb79a1df1ab739b1a6",
+        "uri": "hia://artifacts/33e4931b82e048c4b0c0d9893fdc9315"
+      },
+      {
+        "id": "a-409babe3f80d49eca5feb759217a87da",
+        "sha256": "331868b2e9c7b77a23b6906539d4792afbfb568f189001b5d56d54ddcc86d2d7",
+        "uri": "hia://artifacts/a78f1e1ee9934297bc70934d1f6092b5"
+      }
+    ]
+  },
+  "raw_evaluation_artifacts_exactly_bound_to_receipt": true,
+  "all_four_original_required_claims_retained_and_proved": true,
+  "machine_plan_preservation_substituted_for_independent_refinement": false,
+  "pending_required_artifacts": [],
+  "remaining_boundaries": [
+    "One unsigned scalar acyclic six-word fixed-gain ABI under the declared caller/loader and independent-model assumptions.",
+    "Core behavior_equivalence is canonical identity; plan preservation is relative to canonical lowering; final native lowering_refinement is the separate independent check.",
+    "Measurements exercise 512 unique inputs twice, once per self-baseline arm; they do not constitute 1024 different inputs or another universal proof.",
+    "Native abort observations preserve return-versus-abort behavior; individual HIA trap codes are not preserved by the native ABI.",
+    "artifact_bytes baseline=candidate=13728, outcome unchanged, adopted=false, net optimization benefit not proved.",
+    "No production TemporalV2 borrowed-buffer qualification, seven-role production gain, complete graph native execution, learner improvement, routing adoption or RSI benefit is established."
+  ],
+  "reproduction_audit_sources": {
+    "CMOV_MEASUREMENTS_REVIEW.py": {
+      "bytes": 8724,
+      "sha256": "2934d7a5e176043cfffeca99cbe8532266678cbbfd3b177b8e7f174f1575dd0f"
+    },
+    "CMOV_FINALIZE_REVIEW.py": {
+      "bytes": 9652,
+      "sha256": "10dc19e6fce1788782900baa88b9b75eb3fb5dba9ea57e3ac8916bf7cd7b6c05"
+    }
+  }
+}

@@ -248,3 +248,6 @@ fn role_bound_v2_checkpoint_retains_its_fractional_state_on_reopen() {
 
 #[path = "cell_temporal_v2_mixed_tests.rs"]
 mod mixed;
+
+#[path = "cell_temporal_split_tests.rs"]
+mod split;

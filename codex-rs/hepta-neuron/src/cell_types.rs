@@ -289,6 +289,11 @@ impl<K: CellKernelV1> CellStateProposalV1<K> {
 /// Uncertain outcomes require readback of the same operation before new work.
 /// Commit closes its matching admission atomically with state and receipt.
 pub trait CellStateOwnerV1<K: CellKernelV1 = SparseConfig> {
+    /// Refuse new preparation, learning proposals and writes on a fenced scope.
+    /// Durable owners must restore this gate from the original witnessed log;
+    /// uncertain owners fail closed. Implementers must not default to allowing.
+    fn require_writable(&self, scope: &CellScopeV1) -> Result<(), CellExecutionError>;
+
     /// Atomically save the full original request before any dispatch. A durable
     /// owner must witness this boundary before returning success. Re-admission,
     /// including an identical pending request, must never authorize dispatch.
@@ -355,6 +360,7 @@ pub enum CellExecutionError {
     Backend(NeuronModelError),
     ModelBindingMismatch,
     StateTransitionRejected,
+    PartitionFenced,
     CommitConflict,
     OperationConflict,
     OperationAlreadyCommitted,

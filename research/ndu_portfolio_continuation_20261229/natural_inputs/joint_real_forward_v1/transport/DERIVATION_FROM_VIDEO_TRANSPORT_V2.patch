@@ -1,0 +1,156 @@
+--- qualified_video_v2/TRANSPORT_DRIVER.py
++++ joint_real_v2/TRANSPORT_DRIVER.py
+@@ -1,4 +1,4 @@
+-"""Transport only: one frozen four-request video-owner qualification.
++"""Transport only: one frozen real joint-controller qualification.
+ 
+ This dedicated OS process reads its exact packet by filename. The unchanged
+ qualified Linux subreaper owns the scientific tree. Notebook limits are untouched.
+@@ -48,6 +48,9 @@
+     members = (group/"cgroup.procs").read_text().splitlines()
+     if maximum!="2147483648" or str(os.getpid()) not in members:
+         raise ValueError("dedicated driver lacks the exact frozen 2-GiB whole-tree hard cap")
++    quota,period = (group/"cpu.max").read_text().split()
++    if quota=="max" or int(quota)!=2*int(period):
++        raise ValueError("dedicated joint-real driver requires CPUQuota exactly 200 percent")
+     return dict(pid=os.getpid(),membership=rows[0],path=str(group),memory_max_bytes=int(maximum),
+         driver_present_in_cgroup=True,cpu_max=(group/"cpu.max").read_text().strip(),
+         scope="frozen descendants inherit this cgroup; per-process AS is a separate limit")
+@@ -75,21 +78,21 @@
+     joined = b"".join((artifacts/row["file"]).read_bytes() for row in parts)
+     if dict(bytes=len(joined),sha256=hashlib.sha256(joined).hexdigest()) != original:
+         raise ValueError("mechanical artifact parts do not reassemble exactly")
+-    return dict(group=group,visibility="public" if group=="video_forward_public" else "private",
++    return dict(group=group,visibility="public" if group=="joint_real_public" else "private",
+                 original_private_archive=dict(file=target.name,**original),parts=parts)
+ 
+ 
+ def run(packet):
+     began = time.perf_counter()
+-    if packet["schema"] != "hepta.video-forward-transport-packet.v2":
++    if packet["schema"] != "hepta.joint-real-transport-packet.v2":
+         raise ValueError("transport packet schema")
+-    base = Path.cwd()/"video_forward_work"
++    base = Path.cwd()/"joint_real_work"
+     base.mkdir(mode=0o700,exist_ok=False)
+     repo,inputs,logs,archives,artifacts = [base/name for name in
+         ("science_repo","private_inputs","logs","private_archives","artifacts")]
+     for path in (repo,inputs,logs,archives,artifacts):
+         path.mkdir(mode=0o700)
+-    for name in ("old","video"):
++    for name in ("old","native"):
+         (inputs/name).mkdir(mode=0o700)
+     private_root = Path(os.environ["HEPTA_PRIVATE_INPUT_ROOT"]).resolve(strict=True)
+     source_before = {}
+@@ -106,7 +109,7 @@
+         source_before[relative] = identity(path)
+     input_before = {}
+     for name,record in packet["private_inputs"].items():
+-        if Path(name).name != name or record["group"] not in ("old","video"):
++        if Path(name).name != name or record["group"] not in ("old","native"):
+             raise ValueError("private input basename")
+         source = private_root/name
+         require_identity(source,record["identity"])
+@@ -115,18 +118,22 @@
+         with os.fdopen(descriptor,"wb") as stream:
+             stream.write(source.read_bytes())
+         require_identity(destination,record["identity"])
++        if record["group"]=="native":
++            os.chmod(destination,0o700)
+         input_before[name] = record
+     scientific = repo/packet["scientific_directory"]
+     run_freeze = repo/packet["run_freeze_path"]
+     require_identity(run_freeze,packet["run_freeze_identity"])
+     frozen_run = json.loads(run_freeze.read_text())
+-    if (frozen_run["schema"] != "hepta.video-forward-run-freeze.v2"
++    if (frozen_run["schema"] != "hepta.joint-real-run-freeze.v2"
+             or frozen_run["private_inputs"] != packet["private_inputs"]
+             or frozen_run["public_result_paths"] != packet["public_result_paths"]
+             or frozen_run["source_freeze"] != dict(path=packet["source_freeze_path"],**packet["source_freeze_identity"])):
+         raise ValueError("run input, result whitelist or source declaration changed")
+     source_freeze = repo/packet["source_freeze_path"]
+     require_identity(source_freeze,packet["source_freeze_identity"])
++    route = frozen_run["routing_compatibility"]
++    require_identity(repo/route["path"],{key:route[key] for key in ("bytes","sha256")})
+     if frozen_run["required_external_cgroup_memory_max_bytes"]!=2147483648:
+         raise ValueError("whole-tree resource contract changed")
+     actual_tree_limit = require_tree_memory_limit()
+@@ -134,14 +141,17 @@
+     write_json(tree_limit_path,actual_tree_limit)
+     stdout,stderr = logs/"qualify.stdout.log",logs/"qualify.stderr.log"
+     results = base/"results"
+-    command = [sys.executable,"-B",str(scientific/"qualify_video_forward.py"),"--mode","full",
++    command = [sys.executable,"-B",str(scientific/"qualify_joint_real.py"),"--mode","full",
+         "--repo",str(repo),"--private-inputs",str(inputs/"old"),
+         "--manifest-sha256",frozen_run["old_input_manifest_sha256"],
+-        "--video-inputs",str(inputs/"video"),"--video-manifest-sha256",frozen_run["video_input_manifest_sha256"],
+-        "--model-source-relative",frozen_run["original_video_model_relative"],"--output",str(results),
+-        "--source-freeze",str(source_freeze),"--freeze-sha256",packet["source_freeze_identity"]["sha256"]]
++        "--output",str(results),"--source-freeze",str(source_freeze),
++        "--freeze-sha256",packet["source_freeze_identity"]["sha256"],
++        "--core-sha256",frozen_run["core_manifest_sha256"],
++        "--native",str(inputs/"native"/"finite_moment_ndu_probe")]
+     allowed = sorted(os.sched_getaffinity(0))
+-    os.sched_setaffinity(0,allowed[:min(2,len(allowed))])
++    if len(allowed)<2:
++        raise ValueError("frozen joint-real profile requires two available CPUs")
++    os.sched_setaffinity(0,allowed[:2])
+     soft,hard = resource.getrlimit(resource.RLIMIT_AS)
+     bound = min(2*1024**3,soft if soft!=resource.RLIM_INFINITY else 2*1024**3,
+                 hard if hard!=resource.RLIM_INFINITY else 2*1024**3)
+@@ -190,11 +200,11 @@
+         pass
+     if not isinstance(supervision,dict) or supervision.get("complete_tree_quiescent") is not True:
+         # No artifact/log reads, hashes or archives while an owned descendant may write.
+-        failure = dict(schema="hepta.video-forward-artifact-manifest.v2",passed=False,groups=[],
++        failure = dict(schema="hepta.joint-real-artifact-manifest.v2",passed=False,groups=[],
+             reason="owned scientific tree quiescence unconfirmed; artifact I/O refused",
+             supervisor_returncode=supervisor_code,launch_error=launch_error,
+             original_work_directory_retained=True,scientific_reexecution=False)
+-        write_json(artifacts/"video_forward_artifact_manifest.json",failure)
++        write_json(artifacts/"joint_real_artifact_manifest.json",failure)
+         print(json.dumps(failure))
+         raise SystemExit(1)
+     exit_code = supervision["scientific_exit_code"]
+@@ -229,7 +239,7 @@
+     except (OSError,ValueError) as error:
+         scientific_passed = False
+         qualification_read_error = dict(type=type(error).__name__,message=str(error)[:1024])
+-    receipt = dict(schema="hepta.video-forward-transport-receipt.v2",command=command,
++    receipt = dict(schema="hepta.joint-real-transport-receipt.v2",command=command,
+         run_freeze=packet["run_freeze_identity"],scientific_exit_code=exit_code,launch_error=launch_error,
+         scientific_timeout=timeout,scientific_deadline_seconds=240,scientific_seconds=scientific_seconds,
+         killed_owned_processes=killed,scientific_passed=scientific_passed,
+@@ -243,26 +253,26 @@
+         whole_tree_memory_enforcement=actual_tree_limit,
+         private_tensor_content_in_public_archive=False,
+         scientific_launch_count=int(supervision["scientific_leader_pid"] is not None),
+-        training_updates=0,native_ndu_invocations=0)
++        training_updates=0,native_invocations_reported_by_scientific_qualification=True)
+     receipt_path = base/"RUN_RECEIPT.json"
+     write_json(receipt_path,receipt)
+     public_files.append((receipt_path.name,receipt_path))
+-    groups = [archive("video_forward_public",public_files,archives,artifacts)]
++    groups = [archive("joint_real_public",public_files,archives,artifacts)]
+     tensor_files = [(name,path) for name,path in private_files if path.suffix==".pt"]
+     owner_files = [(name,path) for name,path in private_files if path.suffix!=".pt"]
+     if tensor_files:
+-        groups.append(archive("video_forward_private_tensors",tensor_files,archives,artifacts))
++        groups.append(archive("joint_real_private_tensors",tensor_files,archives,artifacts))
+     if owner_files:
+-        groups.append(archive("video_forward_private_state",owner_files,archives,artifacts))
++        groups.append(archive("joint_real_private_state",owner_files,archives,artifacts))
+     all_artifact_bytes = sum(row["bytes"] for group in groups for row in group["parts"])
+     success = (supervisor_code==0 and supervision["passed"] and launch_error is None
+                and exit_code==0 and not timeout and scientific_passed and sources_unchanged
+                and inputs_unchanged and all_artifact_bytes<=96*1024*1024)
+-    outer = dict(schema="hepta.video-forward-artifact-manifest.v2",passed=success,groups=groups,
++    outer = dict(schema="hepta.joint-real-artifact-manifest.v2",passed=success,groups=groups,
+         all_artifact_bytes=all_artifact_bytes,total_transport_seconds=time.perf_counter()-began,
+         original_archives_retained_in_private_work_directory=True,
+         scientific_reexecution_on_packaging_failure=False)
+-    write_json(artifacts/"video_forward_artifact_manifest.json",outer)
++    write_json(artifacts/"joint_real_artifact_manifest.json",outer)
+     print(json.dumps(dict(passed=success,scientific_exit_code=exit_code,
+         scientific_seconds=scientific_seconds,artifact_directory=str(artifacts),groups=groups)))
+     raise SystemExit(0 if success else 1)

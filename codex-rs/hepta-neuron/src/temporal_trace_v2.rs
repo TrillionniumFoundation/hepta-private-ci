@@ -58,7 +58,8 @@ impl TemporalTraceConfigV2 {
 }
 
 /// A single trace vector and replay lineage. This layout has no Sparse
-/// thresholds, eligibility or inhibition. Only validated transitions create it.
+/// thresholds, eligibility or inhibition. Validated transitions and the private
+/// exact split-genesis codec are its only constructors.
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct TemporalTraceCheckpointV2 {
     config: Digest32,
@@ -283,6 +284,9 @@ fn integrate_q61(old: i128, drive: i128, tau: i128, dt: i128) -> i128 {
         base
     }
 }
+
+#[path = "temporal_trace_v2_codec.rs"]
+mod codec;
 
 #[cfg(test)]
 #[path = "temporal_trace_v2_tests.rs"]

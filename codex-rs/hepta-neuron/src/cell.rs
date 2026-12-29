@@ -32,6 +32,7 @@ pub fn prepare_cell_step<K: CellKernelV1>(
     {
         return Err(CellExecutionError::OperationAlreadyCommitted);
     }
+    owner.require_writable(&input.scope)?;
     let snapshot = owner.snapshot(&input.scope)?;
     prepare_from_snapshot(
         definition,

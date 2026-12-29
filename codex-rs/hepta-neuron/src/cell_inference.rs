@@ -168,6 +168,7 @@ pub fn recover_cell_inference<K: CellKernelV1>(
     readback: &mut impl CellInferenceReadbackPortV1,
     now_micros: u64,
 ) -> Result<InferredCellStepV1<K>, CellExecutionError> {
+    owner.require_writable(&input.scope)?;
     let pending = owner
         .pending_inference(&input.scope)?
         .ok_or(CellExecutionError::InferenceNotAdmitted)?;

@@ -1,0 +1,364 @@
+--- parent/phase_graph.py
++++ holding_deployment_v1/phase_graph.py
+@@ -47,7 +47,7 @@
+                 raise ValueError("edge cannot preserve deadline and cleanup quota")
+             actions.append(dict(state_id=state_id, local_index=local_index, action=action,
+                 next_state_id=next_id, count=1, resource_cost=dict(zip(AXES, physical)),
+-                owner_operation_cost=op_cost, fee_ticks=slot_fee_ticks(action),
++                owner_operation_cost=op_cost, fee_ticks=slot_fee_ticks(action, progress),
+                 next_resources_remaining=dict(zip(AXES, post_balance)),
+                 next_owner_operations_remaining=post_quota))
+     if len(actions) > 16384:
+@@ -56,7 +56,7 @@
+     declaration = objective(mac_budget)
+     bindings = dict(objective_digest=digest(declaration), model_generation=MODEL_GENERATION,
+                     cost_schema_digest=digest(cost_schema()), state_map_digest=state_map_digest)
+-    graph = dict(schema="hepta.completion-phase-dag.v1", bindings=bindings,
++    graph = dict(schema="hepta.holding-completion-phase-dag.v1", bindings=bindings,
+         layer_count=len(levels), initial_state_id=indices[(0, (0, 0, 0))],
+         profile_words=profile_words(), ticks_per_cu=TICKS_PER_CU,
+         mac_budget=mac_budget, objective=declaration, nodes=nodes, actions=actions,
+--- parent/dispatcher.py
++++ holding_deployment_v1/dispatcher.py
+@@ -131,7 +131,7 @@
+         after = observe(self.owner,self.run_id,self.processes,self.pending.frontier,self.binding,
+             slot+1,following,self.budget,controller_pending=True)
+         row = dict(slot=slot,state_id=node["id"],progress_before=list(self.progress),
+-            action=action,progress_after=list(following),fee_ticks=slot_fee_ticks(action),
++            action=action,progress_after=list(following),fee_ticks=slot_fee_ticks(action,self.progress),
+             legal_actions=current["legal_actions"],shared_before=current,shared_after=after,
+             decision_purity=pure,decision_seconds=decision_seconds,physical_record=record)
+         state = dict(self.control_state,slot=slot+1,progress=list(following),
+@@ -182,7 +182,7 @@
+         snapshot = self.owner.inspect(self.run_id)
+         counters = {kind:{axis:value-before_counters[kind][axis] for axis,value in row.items()}
+                     for kind,row in self.meter.rows.items()}
+-        report = dict(schema="hepta.completion-controller-execution.v1",run_id=self.run_id,
++        report = dict(schema="hepta.holding-completion-controller-execution.v1",run_id=self.run_id,
+             policy=self.policy,mac_budget=self.budget,passed=error is None,error=error,
+             graph_bindings=None if self.graph is None else self.graph["bindings"],
+             graph_digest=None if self.graph is None else self.graph["semantic_graph_digest"],
+--- parent/value_audit.py
++++ holding_deployment_v1/value_audit.py
+@@ -31,7 +31,7 @@
+         for slot, row in enumerate(rows):
+             legal = dict(legal_actions(slot, progress, mac_budget))
+             if (row["slot"] != slot or row["action"] not in legal
+-                    or row["fee_ticks"] != slot_fee_ticks(row["action"])):
++                    or row["fee_ticks"] != slot_fee_ticks(row["action"],progress)):
+                 raise ValueError("observed action does not match the frozen quotient")
+             progress = legal[row["action"]]
+             if row["progress_after"] != list(progress):
+@@ -66,7 +66,7 @@
+                 fee_ticks=report["slots"][time_index]["fee_ticks"],
+                 next_state_id=state+width, action=report["slots"][time_index]["action"]))
+     bindings["state_map_digest"] = digest(nodes)
+-    graph = dict(schema="hepta.completion-fixed-policy-value-audit.v1", bindings=bindings,
++    graph = dict(schema="hepta.holding-completion-fixed-policy-value-audit.v1", bindings=bindings,
+         layer_count=HORIZON+2, initial_state_id=0, profile_words=profile_words(),
+         ticks_per_cu=TICKS_PER_CU, mac_budget=mac_budget, nodes=nodes, actions=actions,
+         policy_names=list(POLICY_NAMES), deployment_actions_already_committed=True,
+@@ -91,8 +91,13 @@
+         upper = math.nextafter(values["native_ndu"][1]-values[name][0], math.inf)
+         comparisons.append(dict(baseline=name, native_minus_baseline_interval=[lower,upper],
+                                 native_strictly_better=lower > 0, baseline_strictly_better=upper < 0))
+-    return dict(schema="hepta.completion-offline-value-comparison.v1", mac_budget=graph["mac_budget"],
++    generation_values = {name:result["states"][1+index]["policy"]
++                         for index,name in enumerate(POLICY_NAMES)}
++    return dict(schema="hepta.holding-completion-offline-value-comparison.v1", mac_budget=graph["mac_budget"],
+         full_values_in_declared_cu=values, comparisons=comparisons,
++        generation_values_in_declared_cu=generation_values,
++        setup_fee_ticks={row["policy"]:row["setup_fee_ticks"] for row in reports},
++        holding_is_declared_preference_not_natural_quality=True,
+         audit_completed_operations=result["completed_operations"], audit_cost_is_experimental=True,
+         setup_included_once=True, physical_cost_included_once=True,
+         statistical_or_semantic_quality_claim=False, stochastic_risk_diversification_claim=False,
+--- parent/qualify_control.py
++++ holding_deployment_v1/qualify_control.py
+@@ -1,4 +1,4 @@
+-"""Frozen actual-model qualification of a completion-NDU research dispatcher."""
++"""Frozen actual-model comparison under the new residual-aware holding objective."""
+ import argparse
+ import hashlib
+ import json
+@@ -24,7 +24,7 @@
+     if len(raw) > 131072 or sha(raw) != expected:
+         raise ValueError("run-freeze exact byte identity")
+     run = json.loads(raw)
+-    if run["schema"] != "hepta.completion-controller-run-freeze.v1":
++    if run["schema"] != "hepta.holding-completion-controller-run-freeze.v1":
+         raise ValueError("run-freeze schema")
+     manifest_path = repo/run["source_manifest"]["path"]
+     manifest_raw = manifest_path.read_bytes()
+@@ -61,9 +61,11 @@
+ 
+     import torch
+     from torch import nn
+-    from contract import (AXES, INPUT_MANIFEST_SHA256, KINDS, MAC_BUDGETS, MODEL_GENERATION,
++    from contract import (AXES, HOLDING_SOURCE_FREEZE_SHA256, HOLDING_ACTUAL_QUALIFICATION_SHA256,
++                          INPUT_MANIFEST_SHA256, KINDS, MAC_BUDGETS, MODEL_GENERATION,
+                           NEXT_COST, canonical, digest, objective)
+     from dispatcher import ControllerRun
++    from holding_validation import validate_holding_run
+     from model_store import ModelStore
+     from native_runner import NativeRunner, write
+     from preservation import RunEvidence
+@@ -77,7 +79,9 @@
+     if (freeze["input_manifest_sha256"] != INPUT_MANIFEST_SHA256
+             or freeze["model_generation"] != MODEL_GENERATION
+             or freeze["mac_budgets"] != list(MAC_BUDGETS)
+-            or freeze["policy_names"] != list(POLICY_NAMES)):
++            or freeze["policy_names"] != list(POLICY_NAMES)
++            or freeze["holding_source_freeze_sha256"] != HOLDING_SOURCE_FREEZE_SHA256
++            or freeze["holding_qualification_sha256"] != HOLDING_ACTUAL_QUALIFICATION_SHA256):
+         raise ValueError("run-freeze changed data, model, budget or declared comparison policies")
+     public, private = Path(args.public_output), Path(args.private_output)
+     public.mkdir(mode=0o700,exist_ok=False)
+@@ -112,11 +116,14 @@
+             report = execution.execute()
+             evidence.returned(attempt,report)
+             validation = validate_run(report,execution)
++            validation["holding"] = validate_holding_run(report,execution)
++            validation["passed"] = validation["passed"] and validation["holding"]["passed"]
+             evidence.validated(attempt,validation)
+             grouped[budget].append((execution,report,validation))
+             runs.append((execution,report,validation))
+-            if not report["passed"]:
+-                failures.append(dict(run_id=run_id,error=report["error"]))
++            if not report["passed"] or not validation["passed"]:
++                failures.append(dict(run_id=run_id,error=report["error"],
++                    holding_validation_passed=validation["holding"]["passed"]))
+             if policy == "native_ndu" and report["passed"]:
+                 mark = purity_mark(store,inputs,execution.processes,meter)
+                 parser_negatives.extend(dict(run_id=run_id,**row) for row in
+@@ -216,8 +223,10 @@
+         raise ValueError("private serialization changed the global Torch RNG")
+     if not failures and len(parser_negatives) != 16:
+         raise ValueError("not all sixteen frozen malformed-result probes were recorded")
+-    result = dict(schema="hepta.completion-control-qualification.v1",passed=not failures,
++    result = dict(schema="hepta.holding-completion-control-qualification.v1",passed=not failures,
+         source_freeze_sha256=freeze["source_manifest"]["sha256"],run_freeze_sha256=args.expected_run_freeze_sha256,
++        holding_source_freeze_sha256=HOLDING_SOURCE_FREEZE_SHA256,
++        holding_qualification_sha256=HOLDING_ACTUAL_QUALIFICATION_SHA256,
+         native_binary=freeze["native_binary"],source_and_input_unchanged=source_and_input_unchanged,
+         all_policy_runs=[dict(run_id=report["run_id"],policy=report["policy"],mac_budget=report["mac_budget"],
+             passed=report["passed"],validation=validation,completed=report["completed"],
+@@ -236,7 +245,9 @@
+         entire_experiment_neural_counters=meter.rows,global_torch_rng_preserved=rng_preserved,
+         model_loading_seconds=loading_seconds,elapsed_seconds=time.perf_counter()-began,
+         capabilities=CAPABILITIES,three_independent_requests=True,training_steps=0,
+-        unit="declared completion CU, not semantic quality",variance_on_each_modeled_edge=0,
++        unit="declared completion and holding CU, not semantic quality",variance_on_each_modeled_edge=0,
++        all_three_budgets_are_development_observations=True,
++        native_beating_any_baseline_is_not_a_pass_requirement=True,
+         environment=dict(python=sys.version,torch=torch.__version__,affinity=sorted(os.sched_getaffinity(0)),
+             torch_threads=torch.get_num_threads(),torch_interop_threads=torch.get_num_interop_threads(),
+             per_process_inherited_rlimit_as=list(resource.getrlimit(resource.RLIMIT_AS)),
+@@ -264,7 +275,7 @@
+         trace = traceback.format_exc()
+         evidence = recovery.get("evidence")
+         preservation_errors = [] if evidence is None else evidence.preserve_pending()
+-        report = dict(schema="hepta.completion-control-qualification.v1",passed=False,
++        report = dict(schema="hepta.holding-completion-control-qualification.v1",passed=False,
+             incomplete_qualification=True,error=dict(type=type(error).__name__,message=str(error)[:1024]),
+             run_freeze_sha256=recovery.get("run_freeze_sha256"),
+             source_freeze_sha256=recovery.get("source_freeze_sha256"),
+--- /dev/null
++++ holding_deployment_v1/contract.py
+@@ -0,0 +1,56 @@
++"""New holding objective over the unchanged historical completion-service graph."""
++import json
++from pathlib import Path
++
++import frozen_contract as parent
++from frozen_contract import (AXES, CLEANUP_TICKS, COMPLETION_LOSS_TICKS, DISPATCH_TICKS,
++    HORIZON, INPUT_MANIFEST_SHA256, KINDS, MAC_BUDGETS, MAXIMUM_OWNER_OPERATIONS,
++    MAX_PROGRESS, MODEL_GENERATION, NATIVE_MAX_MILLISECONDS, NATIVE_MAX_OPERATIONS,
++    NATIVE_OPERATION_TICKS, NEXT_COST, POLICY_GAP_CU, PROFILE, RESOURCE_PRICE_TICKS,
++    SETUP_TICKS, TICKS_PER_CU, canonical, cleanup_operations, cumulative_cost, digest,
++    integer, legal_actions, limits, next_action, owner_remaining, phase, profile_words,
++    remaining, spent, terminal_loss_ticks, validate_progress)
++from holding_profile import compile_profile, fee_ticks, holding_ticks
++
++HOLDING_SOURCE_FREEZE_SHA256 = "1900c12bb6b4a0bac626fd3af6afafae91e7563814e1a08ca31d01873219f54b"
++HOLDING_ACTUAL_QUALIFICATION_SHA256 = "d2090a6e0484af682b679c8755e0a386875b7fd25bbbeb05a6f9b891ee8a5bfe"
++_metadata = json.loads((Path(__file__).with_name("FROZEN_CONTRACT_METADATA.json")).read_text())
++HOLDING_PROFILE = compile_profile(_metadata)
++
++
++def slot_fee_ticks(action, progress):
++    """Charge potential at the start of this slot, including an idle slot."""
++    validate_progress(progress)
++    return fee_ticks(HOLDING_PROFILE, progress, action)
++
++
++def cost_schema():
++    result = parent.cost_schema()
++    result.update(schema="hepta.holding-completion-service-costs.v1",
++        parent_cost_schema_digest=digest(parent.cost_schema()),
++        holding=dict(schema="hepta.residual-aware-holding.v2",
++            source_freeze_sha256=HOLDING_SOURCE_FREEZE_SHA256,
++            qualification_sha256=HOLDING_ACTUAL_QUALIFICATION_SHA256,
++            weight="ceil(exact_binary64(delta)*exact_binary64(rho)*action_ticks)+256",
++            per_phase_weights=HOLDING_PROFILE["weights"],
++            margin_ticks=HOLDING_PROFILE["margin_ticks"],
++            initial_holding_ticks=HOLDING_PROFILE["initial_holding_ticks"],
++            maximum_slot_fee_ticks=HOLDING_PROFILE["maximum_fee_ticks"],
++            charged_at="start of every generation slot before the selected action",
++            potential="sum of every declared remaining phase weight",
++            unaffordable_remaining_phases_included=True,
++            setup_and_terminal_cleanup_potential_charges=False,
++            holding_is_declared_preference_not_measured_latency=True))
++    return result
++
++
++def objective(mac_budget):
++    result = parent.objective(mac_budget)
++    result.update(schema="hepta.holding-completion-service-objective.v1",
++        parent_objective_digest=digest(parent.objective(mac_budget)),
++        cost_schema=cost_schema(),
++        source_goal="remove profitable WAIT-action inversions within the fixed control-loss gate",
++        holding_model_is_new_objective=True,
++        actual_comparison_requires_complete_setup_fee=True,
++        preference_improvement_is_not_natural_output_quality=True)
++    return result
+--- /dev/null
++++ holding_deployment_v1/holding_validation.py
+@@ -0,0 +1,95 @@
++"""Independent exact fee and observed-order checks; no model or native calls."""
++from fractions import Fraction as F
++
++import frozen_contract as parent
++from contract import HOLDING_PROFILE, cost_schema, digest, objective
++
++
++def _independent_weights():
++    delta, rho = F.from_float(parent.PROFILE["delta"]), F.from_float(parent.PROFILE["rho"])
++    rows = []
++    for kind, maximum in zip(parent.KINDS, parent.MAX_PROGRESS):
++        row = []
++        for position in range(maximum):
++            action = parent.next_action(kind, position)
++            cost = sum(a*b for a, b in zip(parent.NEXT_COST[action], parent.RESOURCE_PRICE_TICKS))
++            value = delta*rho*cost
++            row.append((action, cost, -((-value.numerator)//value.denominator)+256))
++        rows.append(row)
++    return rows
++
++
++def _holding(rows, progress):
++    return sum(sum(weight for _, _, weight in row[position:])
++               for row, position in zip(rows, progress))
++
++
++def validate_holding_run(report, execution):
++    if not report["passed"]:
++        return dict(passed=False, incomplete_execution=True, comparable_successful_value=False)
++    rows = _independent_weights()
++    expected_weights = {kind:[entry[2] for entry in row] for kind, row in zip(parent.KINDS, rows)}
++    if expected_weights != HOLDING_PROFILE["weights"]:
++        raise ValueError("independent exact holding weights differ from deployment")
++    graph = execution.graph
++    expected = dict(objective_digest=digest(objective(execution.budget)),
++                    cost_schema_digest=digest(cost_schema()))
++    if (any(graph["bindings"][key] != value for key, value in expected.items())
++            or expected["objective_digest"] == digest(parent.objective(execution.budget))
++            or expected["cost_schema_digest"] == digest(parent.cost_schema())):
++        raise ValueError("new holding objective is unbound or aliases its parent")
++    for edge in graph["actions"]:
++        progress = tuple(graph["nodes"][edge["state_id"]]["progress"])
++        expected_fee = parent.slot_fee_ticks(edge["action"]) + _holding(rows, progress)
++        if edge["fee_ticks"] != expected_fee:
++            raise ValueError("native graph did not receive the exact new holding fee")
++    delta, rho = F.from_float(parent.PROFILE["delta"]), F.from_float(parent.PROFILE["rho"])
++    A, scale = 1+delta*rho, parent.TICKS_PER_CU
++    smallest_margin = min(F(weight)-delta*rho*cost for row in rows for _, cost, weight in row)
++    global_gain_lower = smallest_margin/(scale*A**parent.HORIZON)
++    cap = F.from_float(parent.POLICY_GAP_CU)
++    if global_gain_lower <= cap:
++        raise ValueError("new potential lacks its predeclared strict control-loss margin")
++    progress, fees, holdings, incremental, inversions = (0, 0, 0), [], [], [], []
++    observed_slots = report["slots"]
++    for slot, item in enumerate(observed_slots):
++        action = item["action"]
++        legal = dict(parent.legal_actions(slot, progress, execution.budget))
++        holding = _holding(rows, progress)
++        fee = parent.slot_fee_ticks(action)+holding
++        if (item["slot"] != slot or item["progress_before"] != list(progress)
++                or action not in legal or item["progress_after"] != list(legal[action])
++                or item["fee_ticks"] != fee):
++            raise ValueError("actual dispatch trace differs from exact start-state holding charge")
++        fees.append(fee)
++        holdings.append(holding)
++        incremental.append(fee-holding-parent.DISPATCH_TICKS)
++        if action == "wait" and slot+1 < len(observed_slots):
++            next_action = observed_slots[slot+1]["action"]
++            if next_action != "wait":
++                if next_action not in legal:
++                    raise ValueError("observed WAIT-action pair was not legally swappable")
++                after_action = legal[next_action]
++                after_wait = dict(parent.legal_actions(slot+1, after_action, execution.budget))
++                if after_wait.get("wait") != after_action:
++                    raise ValueError("early action cannot preserve its following idle slot")
++                cost = parent.slot_fee_ticks(next_action)-parent.DISPATCH_TICKS
++                lower = (F(holding-_holding(rows, after_action))-delta*rho*cost)/(scale*A**(slot+2))
++                inversions.append(dict(slot=slot, action=next_action,
++                    initial_gain_lower_exact=str(lower), exceeds_fixed_control_gate=lower > cap))
++        progress = legal[action]
++    native = report["policy"] == "native_ndu"
++    gap = None if not native else F.from_float(report["native_gap_upper"])
++    passed = not native or (gap <= cap and not inversions)
++    return dict(passed=passed, holding_objective_bound=True, graph_edges_checked=len(graph["actions"]),
++        independent_phase_weights=expected_weights, observed_slots=len(observed_slots),
++        start_state_holding_ticks=holdings, slot_fee_ticks=fees,
++        summed_holding_ticks=sum(holdings), summed_incremental_resource_fee_ticks=sum(incremental),
++        summed_dispatch_ticks=len(fees)*parent.DISPATCH_TICKS,
++        fee_sums_are_diagnostics_not_the_recursive_objective=True,
++        adjacent_wait_action_pairs=inversions, no_wait_before_later_service=not inversions,
++        fixed_global_gain_lower_exact=str(global_gain_lower), fixed_control_gate_exact=str(cap),
++        actual_native_gap_exact=None if gap is None else str(gap),
++        exclusion_applies_to_native_generation_value_only=True,
++        complete_setup_value_requires_separate_offline_audit=True,
++        holding_is_not_a_physical_cost_or_semantic_quality_measure=True)
+--- /dev/null
++++ holding_deployment_v1/PROTOCOL_V1_ZH.md
+@@ -0,0 +1,39 @@
++# 新持有费用目标下的实际部署对照 V1
++
++## 阶段与固定问题
++
++接续 holding_exchange V2 已完成的数学资格：source freeze `1900c12bb6b4a0bac626fd3af6afafae91e7563814e1a08ca31d01873219f54b`，qualification `d2090a6e0484af682b679c8755e0a386875b7fd25bbbeb05a6f9b891ee8a5bfe`。本阶段使用新目标，不改旧 completion、native 核、模型或未运行的 holding V1。三个预算与三个历史输入都已成为开发观察，本次不是新持出泛化证据。
++
++固定执行全部九政策乘三预算，共 27 个完整实际轨迹：native_ndu；text-image-speech、text-speech-image、image-text-speech、image-speech-text、speech-text-image、speech-image-text 六 priority；greedy_completion_per_remaining_mac；all_wait。预算依次 1000000、1300000、1610000 MAC，其他三轴与 80 次 owner quota 不变。固定基线算法原字节继承，不根据新结果选择。问题是新目标是否消除满足原数值门的 native 策略中的 WAIT-A 逆序，以及完整计入规划费用后的九政策比较。任何基线胜出、数值门失败、运行失败均保留，不以 native 胜出为通过门。
++
++## 精确目标与理论条件
++
++S=10^10 ticks/CU，H=36，实际 binary64 参数 delta=1、rho=.02、lambda=.005、beta=.1、M=4、R=.02，原 generation gap 门 binary64 1e-8 不变。每个原声明阶段 j 的整数增量资源价格 c_j 对应 w_j=ceil(exact(delta) exact(rho)c_j)+256。h(p) 为所有声明剩余阶段权重之和，包含当前预算无法完成的阶段。每个生成 slot 开始收 dispatch+h(p)+该动作原增量价格；WAIT 增量为零。setup 和终端 cleanup 不另收 h。
++
++七类权重为 text.initialize=2245409、text.advance=55025、text.readout=259、image.initialize=585185、image.readout=143265、speech.initialize=1458977、speech.readout=593697 ticks，按原阶段次数重复。初始 h=5856052 ticks；最坏 slot fee=119113652 ticks=.0119113652 CU，处于原 R 内。终端损失、cleanup、四轴物理费用和合法性不变。holding 是声明偏好，不是物理成本、真实耗时、自然质量或失败概率。
++
++负域隐式逆 g=H^{-1}，H(u)=(1+delta rho)u+delta lambda logcosh(u)，满足 g'>=1/A，A=1+delta rho。共同成功轨迹、相同后继 continuation 与核、无新信息、合法相邻交换及开始状态收费下，WAIT-A 改 A-WAIT 的初值改善至少 (D-delta rho c)/(S A^(k+2))。V2 已证明旧图 quota 交换并核全 4628 合法 pair；256>S epsilon A^36，故任一相邻逆序违反 generation epsilon 最优性。新观察用 Fraction 从原价格表独立重算 ceil/余量，不把样本浮点差当证明。setup 前缀改变完整值，generation 结论不等于完整费用最优性。
++
++## 源码与新绑定
++
++`frozen_contract.py`、`exchange_core.py`、`holding_profile.py` 及元信息逐字继承。新 `contract.py` 显式复用原合法性/物理 API，只替换带 progress 的 slot fee、新 cost schema/objective，并绑定父目标摘要与 holding 源/实际资格身份。新旧目标不可混用。
++
++`phase_graph.py`、`dispatcher.py`、`value_audit.py` 将 fee 接到实际开始 progress；value audit 另报告 generation intervals。`qualify_control.py` 增加 holding 观察与新 freeze/schema 门。`baselines.py`、`native_codec.py`、`native_runner.py`、`runtime_checks.py`、`validation.py`、`preservation.py` 均原字节继承。`DERIVATION.patch`、`INHERITED_IDENTITIES.json` 固定来源和差异。图拓扑预计仍为 248/521、971/2000、2187/5584 states/edges；新费用/绑定必须实际由新源生成，禁止使用旧 stdout。
++
++## 执行、完整费用与实际门
++
++每 run 建独立 shared owner/模型状态；先准入再实际调用。setup 只生成纯元数据图，native 只解 36-slot generation。原数值门未过则该 run 失败，不能偷偷换成 oracle/基线。全部 27 run 返回或失败后，才构造三个 38-layer 离线审计图。每个 audit 根的九条边各收一次已冻结 setup_fee=10000000+实际部署 completed_operations ticks；baseline W=0。后继各含该 policy 已提交的 36 个实际 slot 和原终端值。audit 自身 W/wall 独立计量，不反馈动作、不回收进 setup。
++
++原 native 二进制 23645016 bytes，SHA `ca7ae31b490aa7e9cde54610768b0a061e97208f978778df01f3949c871e5321`；内部 30 s/10^7 累计工作单位、40 layers/128 states per layer/4096 total states/16384 edges 固定，M4/profile 不变。单次 host deadline45s；原整树 supervisor/subreaper/cgroup 门继承。不得因新目标超时、工作门或 residual 未过提高限额或重试科学。
++
++先保存各 run 私有实际 payload/emission，再断言。公开保留实际 action/progress/fee、measured/reserved 四轴、owner frontier/binding、state/emission digest、原生 stdout/receipt。新 `holding_validation.py` 独立核全部图边和实际 slot 的开始状态费用、绑定、Fraction 余量；native 若有 WAIT-A 逆序，qualification=false，仍保留其余预声明 run。基线逆序不构成执行失败。无逆序不证明自然质量改善。
++
++原 16 个绑定/格式/权限/工作门/最优-policy 矛盾坏输出探针保持，均不执行模型。原 admitted image first-linear failure fixture 只跑一次，保留报价预留、实际进入模型 1 次、owner 操作 3 次、poison 和 retry 前后 meter 不变。它不属于成功有限模型或 27-policy 比较，不退款、不重试物理调用。旧私有 codec 规范保留，含 timing 的 physical history 以有限 JSON 字符串保存。
++
++## 资源、保存与固定解释
++
++0 training；原历史 checkpoint/input。science 最多 2 CPU affinity，Torch2/interop1，2 GiB 每进程地址空间与整 cgroup 内存硬门，240s 整树期限。正常 Colab/Kaggle admission 优先；无合适 profile 时由唯一执行方按授权隔离 ROG 并保存真实 route，不把 CLI 拒绝称作云科学运行。transport/RUN_FREEZE 需独立冻结和根审，本 source candidate 不启动模型/native。
++
++原输入、模型、PT/tensor/SQLite 留 private。公共只含白名单数值/源码/hash。源、输入和 native 在前后核身份；新输出目录拒绝覆盖。数值输出 DENY_ALL 不产生执行授权。异常、stdout/stderr、部分进度和已知状态先保存；失败不删样、不改目标。再执行需独立版本和审查。
++
++功能通过要求 27 个执行、实际费用/共享预算/reference/输入不变/RNG/poison 门全对；三个成功 native 过原 gap 门且无 WAIT-A 逆序；完整九条 audit 值绑定一致。失败 run 不造合成成功值。每个 baseline 报 outward native-minus-baseline interval，分列 native-better、baseline-better、无法判定，无必须获胜门。完整 generation 和 setup-inclusive 值、最终 W、wall/hook 全部保存；累计费用和调用数不换算未测物理延迟。研究仍限三个独立历史请求，未加入共同语境 encoder、video、自然质量、随机 joint kernel、连续高维 NDU 或正式生产 policy。
