@@ -1,0 +1,10 @@
+// Offline playback. This process receives only state IDs, current rows and replies.
+const {readFileSync} = require("node:fs")
+const {createHash} = require("node:crypto")
+const {advance} = require("./suffix_advance.cjs")
+const [input, states, ...files] = process.argv.slice(2)
+const bytes = readFileSync(input)
+const key = createHash("sha256").update(bytes).digest("hex")
+const sheets = files.map(p => readFileSync(p))
+const result = advance(JSON.parse(bytes), JSON.parse(states), key, sheets)
+process.stdout.write(JSON.stringify(result) + "\n")
