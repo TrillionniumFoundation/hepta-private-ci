@@ -45,3 +45,11 @@ OPENBLAS_NUM_THREADS=2 python -B -m "$W.run" models restored_drives "$L" "$P" du
 OPENBLAS_NUM_THREADS=1 python -B -m "$W.review" "$P" online_replay durable durable_review 0.1B 0.5B 1B
 OPENBLAS_NUM_THREADS=1 python -B -m "$W.intervals" online_replay "$P" intervals 0.1B 0.5B 1B
 ~~~
+
+## 无损分段存档
+
+[portable.py](../../tools/hcsn/durable_cell_20261228/portable.py)只在文件中保留每段新生成的隐藏态部分。各段的实际状态、行、偏置、选择和使用记录均保留。解包时按顺序恢复全部前缀，重新序列化并核对原始代次和收据的逐字节摘要。三档共 473,237,654 个版本与使用记录字节，重新独立验证通过。档案含 driver.jsonl 与 run.json，计数未包括这两个索引。用 NumPy 2.3.5 在空路径还原后可运行上述 review 命令。
+
+~~~bash
+python -B -m tools.hcsn.durable_cell_20261228.portable unpack restart durable 0.1B 0.5B 1B
+~~~
