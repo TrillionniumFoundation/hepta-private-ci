@@ -41,7 +41,12 @@ no neuron step or VJP. It never changes the model.
 
 `accept` checks the exact source hashes, operator signature, original state
 version, feature/evaluator version strings, and supplied anchor arrays. It
-checks retained affine leakage, runs actual neuron anchor steps, and invokes
+also requires the exact candidate issued by this editor, unchanged issued
+weights, and an independently recomputed update norm within the original
+trust radius. Candidate diagnostics cannot override that radius. At most
+32 proposals are pending by default; `discard(candidate)` releases an unused
+proposal, and successful admission clears all pending proposals. It checks
+retained affine leakage, runs actual neuron anchor steps, and invokes
 `evaluator(theta)` on both old and proposed weights. The evaluator returns
 `Evaluation(loss, retained, steps)`: the task loss, a nonempty fixed retained
 trajectory vector, and the actual positive forward-step count. Both losses
@@ -85,3 +90,8 @@ replay decisions, environment details, source hashes and the complete test log.
 The [initial receipt](QUALIFICATION_initial.json) is retained from before the
 memory allocation refinement and redundant-row regression were added.
 Historical ridge/RLS, CE/Newton and forward-feedback evidence is unchanged.
+
+The [2026-12-28 review](../../../research/hcsn_rollover_review_20261228/TRAINING_AND_BASELINES_ZH.md)
+adds three regressions for replaced candidates, altered candidate fields and
+bounded proposal retention. Its separate current receipt records 12 passing
+tests; the nine-test historical receipt above remains unchanged.
