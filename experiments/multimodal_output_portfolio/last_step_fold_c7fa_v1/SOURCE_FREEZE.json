@@ -1,0 +1,84 @@
+{
+  "schema": "ndu.natural-fixed.counterfactual-source-freeze.v1",
+  "status": "SOURCE_ONLY_UNRUN",
+  "entry_point": "natural_counterfactual.run",
+  "files": [
+    {
+      "path": "natural_counterfactual/__init__.py",
+      "bytes": 68,
+      "sha256": "d378c47a1af57c14d823e6435dc4a7677b2a3ccaaee7a09c3dab619f7eae1eaa"
+    },
+    {
+      "path": "natural_counterfactual/config.py",
+      "bytes": 1279,
+      "sha256": "0b1caeb66251c36109d8f5f8d99c0e4398b2cca60ec2a8759d5a5a522f6ee1e3"
+    },
+    {
+      "path": "natural_counterfactual/bounded_io.py",
+      "bytes": 7128,
+      "sha256": "b8950be560e7300e4f9ba525775c2f49c01b81b5e81623ce1f6da0262edb4749"
+    },
+    {
+      "path": "natural_counterfactual/math_profile.py",
+      "bytes": 8535,
+      "sha256": "98fb342e28d8568f40e72ab65ccd3e9e12569ccfc2007a2b976704265ed3642f"
+    },
+    {
+      "path": "natural_counterfactual/binding.py",
+      "bytes": 6445,
+      "sha256": "1fd39515d8d8fb331647cf041d5856a510fbba419d54ee575a90c2bef46b91ab"
+    },
+    {
+      "path": "natural_counterfactual/run.py",
+      "bytes": 9922,
+      "sha256": "eeb5461a1029e83c14d63369fcbf06affe4152bb411effd0b3573f67c9026898"
+    },
+    {
+      "path": "REFERENCE_BINDING.json",
+      "bytes": 16424,
+      "sha256": "18bf2dae9d4e4acabcee3df32557e7ee8bbca36e31c60f0f2428d78e528fa586"
+    },
+    {
+      "path": "INPUT_BINDING.json",
+      "bytes": 4843,
+      "sha256": "3e2fb337960da03901b8e97281fc4fbdf9db53a7bc7a95d5e29f0592adbae60c"
+    }
+  ],
+  "tolerances": {
+    "mass_absolute": 1e-12,
+    "loss_absolute": 2e-12,
+    "ndu_reconstruction_absolute": 2e-11,
+    "rn_reconstruction_absolute": 2e-11,
+    "float_bound_slack_absolute": 2e-11,
+    "dominated_hidden_loss_absolute": 0
+  },
+  "limits": {
+    "input_bytes": 12582912,
+    "output_bytes": 4194304,
+    "snapshots": 6,
+    "rows": 384,
+    "flows": 9216,
+    "fraction_operations": 100000,
+    "groups": 96
+  },
+  "absolute_seconds": 30,
+  "fraction_bits": 4096,
+  "proof": {
+    "blob": "ed11c5faa61f1265aeb7ae886c5a24172b7f5988",
+    "bytes": 10536,
+    "sha256": "970e4720e248f6b6acdc76ce11dc1c856ba669941df149437d01a65f1426b530"
+  },
+  "peer": {
+    "blob": "6ef1033f140490d91174354db906623f52d320f6",
+    "bytes": 3516,
+    "sha256": "bb7fa1c32f257d00fa04485b997bfb26d71d5a26033936f99ca14df2d85dad86"
+  },
+  "numeric_executions": 0,
+  "candidate_imports": 0,
+  "model_forwards": 0,
+  "model_backwards": 0,
+  "training_entries": 0,
+  "H_entries_by_author": 0,
+  "input_selection": "exact six snapshots; only pins/metadata read before this freeze",
+  "root_probability_handling": "raw stored root masses; secondary explicit normalized representation only"
+}
