@@ -1,0 +1,50 @@
+{
+  "scope": "offline CPU Linux x86_64, captured test summary subset, no live calls or independent signatures",
+  "host_commit": "f49b329c57c5ac812d5a6dbf1a5c3675b64e538c",
+  "tree": "0a492d6f3207afb37e70f2963dc75603cec70870",
+  "regular_files": 10449,
+  "manifest_sha256": "8b1fd92a82ff9166131a74cfc2a2e7ed6f78566c41ceab0ef0ff000678088873",
+  "toolchain": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+  "records": {
+    "dense": {
+      "tests": [
+        "test causal_registered::dense::dense_cell_executes ... ok"
+      ],
+      "result": "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 348 filtered out; finished in 480.51s",
+      "labels": [
+        "size",
+        "commits",
+        "recovered",
+        "max_abs_vs_hia",
+        "max_temporal_change",
+        "max_edit_change"
+      ],
+      "lines": [
+        "DENSE 0.1B 4 2 0.0000008140 0.1770173609 0.1169708073",
+        "DENSE 0.5B 4 2 0.0000012964 0.1977348924 0.1105257273",
+        "DENSE 1B 4 2 0.0000010729 0.1805138588 0.1127578616"
+      ]
+    },
+    "clock": {
+      "tests": [
+        "test causal_registered::worker::reopen::registered_bound_clock ... ok"
+      ],
+      "result": "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 349 filtered out; finished in 54.33s"
+    },
+    "clock_suite": {
+      "tests": [
+        "test causal_registered::registered_physical_cell ... ok",
+        "test causal_registered::worker::registered_journal_handoff ... ok",
+        "test causal_registered::worker::reopen::registered_bound_clock ... ok"
+      ],
+      "result": "test result: ok. 350 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 137.01s",
+      "files": {
+        "lib.rs": "fd3c2e5913a6f7539af3582878bb0d7b137a0fa34204cbe44d9995dda8c396fb",
+        "causal_registered.rs": "47954a04477f183f6e7b1a44fda002de88fdda60be2f9bfe1c9768cf8fcc92dd",
+        "readouts.json": "297a88de9a61997330d10cc9908dfc3d721fc0df6757bf15cf2dc1aaffd96bc4",
+        "causal_worker.rs": "f6e6139dcc2b45d017f08182638c533689dce1e14653dd3d1beb95b6a4c97498",
+        "causal_reopen.rs": "6a3ee6df93b5293d897621fa69da257f891638915a51327b8a1000f50e74a442"
+      }
+    }
+  }
+}
