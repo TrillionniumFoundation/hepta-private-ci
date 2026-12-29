@@ -1,11 +1,7 @@
 name: Rust consolidation Windows failure evidence
 
 on:
-  push:
-    branches:
-      - feature/rust-consolidation-log-20261220-ae9f
-    paths:
-      - .github/workflows/rust-consolidation-log-20261220-ae9f.yml
+  workflow_dispatch:
 
 permissions:
   actions: read
