@@ -311,6 +311,9 @@ fn main() {
     if std::env::var_os("CARGO_FEATURE_CONTROL_COLLECT_SNAPSHOT").is_some() {
         link_native("control_collect_snapshot");
     }
+    if std::env::var_os("CARGO_FEATURE_CONTROL_GRANT_REQUESTS").is_some() {
+        link_native("control_grant_requests");
+    }
     if std::env::var_os("CARGO_FEATURE_PROMPT_LIFECYCLE_REVISION").is_some() {
         link_native("prompt_lifecycle_revision");
     }

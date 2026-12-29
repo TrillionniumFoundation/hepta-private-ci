@@ -480,3 +480,12 @@ filegroup(
     srcs = ["tests/fixtures/control_collect_snapshot/original_collect_function.rs.txt"],
     visibility = ["//codex-rs/hepta-control-plane:__pkg__"],
 )
+
+filegroup(
+    name = "control_grant_requests_original_fixture",
+    srcs = [
+        "tests/fixtures/control_grant_requests/original_grant_function.rs.txt",
+        "tests/fixtures/control_grant_requests/original_snapshot_validation.rs.txt",
+    ],
+    visibility = ["//codex-rs/hepta-control-plane:__pkg__"],
+)

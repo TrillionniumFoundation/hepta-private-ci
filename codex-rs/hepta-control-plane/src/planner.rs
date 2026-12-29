@@ -638,6 +638,10 @@ impl StdError for PlannerError {}
 mod snapshot_native;
 
 #[cfg(feature = "hia-native")]
+#[path = "grant_requests_native.rs"]
+mod grant_requests_native;
+
+#[cfg(feature = "hia-native")]
 pub fn collect_snapshot(
     request: SnapshotRequestV1,
     owners: Vec<OwnerSummaryV1>,
@@ -1017,6 +1021,17 @@ pub fn finalize_plan(
     Ok(receipt)
 }
 
+#[cfg(feature = "hia-native")]
+pub fn request_execution_grants(
+    snapshot: &GlobalStateSnapshotV1,
+    prepared: &PreparedPlanInputV1,
+    receipt: &FeasiblePlanReceiptV1,
+    now_micros: u64,
+) -> Result<GrantRequestSetV1, PlannerError> {
+    grant_requests_native::request(snapshot, prepared, receipt, now_micros)
+}
+
+#[cfg(not(feature = "hia-native"))]
 pub fn request_execution_grants(
     snapshot: &GlobalStateSnapshotV1,
     prepared: &PreparedPlanInputV1,
