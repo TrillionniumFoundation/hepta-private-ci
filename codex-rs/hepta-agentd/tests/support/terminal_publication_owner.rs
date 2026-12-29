@@ -110,9 +110,8 @@ impl PublicationFixture {
         source_use_digest: Digest32,
     ) -> LearningArtifactPublishRequestV1 {
         let payload = encode_tabular_payload_v1(artifact).fixture();
-        let admission = admit_manifest_at_withdrawal_head_v3(
-            owner.withdrawal_registry(),
-            owner.withdrawal_registry().head_digest(),
+        self.request_payload(
+            owner,
             LearningArtifactManifestV2 {
                 artifact_id: artifact.artifact_id.clone(),
                 kind: ArtifactKind::Policy,
@@ -140,6 +139,20 @@ impl PublicationFixture {
                 created_at: 50,
                 expires_at: 500,
             },
+            payload,
+        )
+    }
+
+    pub fn request_payload(
+        &self,
+        owner: &LearningArtifactOwnerService,
+        manifest: LearningArtifactManifestV2,
+        payload: Vec<u8>,
+    ) -> LearningArtifactPublishRequestV1 {
+        let admission = admit_manifest_at_withdrawal_head_v3(
+            owner.withdrawal_registry(),
+            owner.withdrawal_registry().head_digest(),
+            manifest,
             50,
         )
         .fixture();
@@ -210,17 +223,30 @@ impl PublicationFixture {
         owner: &LearningArtifactOwnerService,
         artifact: &TabularOperatorArtifactV1,
     ) -> (File, File) {
+        self.files_for_payload(
+            owner,
+            &artifact.artifact_id,
+            Digest32::of_bytes(&encode_tabular_payload_v1(artifact).fixture()),
+        )
+    }
+
+    pub fn files_for_payload(
+        &self,
+        owner: &LearningArtifactOwnerService,
+        artifact_id: &StableId,
+        payload_digest: Digest32,
+    ) -> (File, File) {
         let view = owner.current_registry_view(50).fixture();
         let receipt = view.receipt();
         let snapshot = self.directory.path().join("registries").join(format!(
             "{}-{}.snapshot",
             receipt.head_digest, receipt.file_digest
         ));
-        let payload = self.directory.path().join("payloads").join(format!(
-            "{}-{}.bin",
-            artifact.artifact_id,
-            Digest32::of_bytes(&encode_tabular_payload_v1(artifact).fixture())
-        ));
+        let payload = self
+            .directory
+            .path()
+            .join("payloads")
+            .join(format!("{artifact_id}-{payload_digest}.bin"));
         (
             File::open(snapshot).fixture(),
             File::open(payload).fixture(),

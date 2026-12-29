@@ -1,0 +1,101 @@
+{
+  "schema": "hepta.cell-head.frozen-source.v1",
+  "stage": "v3 post-fix source reviewed; pre-fix tests preserved; v4 targeted followup pending",
+  "review": {
+    "schema": "hepta.cell-head.postfix-review.v1",
+    "at_utc": "2026-12-29T09:13:58.948844+00:00",
+    "stage": "v3 post-fix source reviewed; pre-fix tests preserved; v4 targeted followup pending",
+    "all_gate_commands_exit_zero": true,
+    "zero_warning_claim": false,
+    "source_tested_verbatim": false,
+    "changes": {
+      "codex-rs/hepta-agentd/src/compaction_checkpoint_host.rs": "Two PoisonError::into_inner method-pointer substitutions; pre-fix equals tracked baseline and scope hash. Retained as explicitly reviewed lint cleanup.",
+      "codex-rs/hepta-agentd/tests/cell_head_trajectory_publication.rs": "Two digest method-pointer substitutions; no assertion or fixture change.",
+      "codex-rs/hepta-agentd/tests/support/terminal_publication_owner.rs": "Equivalent inline format arguments only."
+    },
+    "v3_manifest_sha256": "96ac3830d8823d8ef607fb04dee4bf67471b0199aa74f52417158ebfb8abb20a",
+    "next_step": "Install independent v4 and run affected Agentd and trajectory checks. No change to production Neuron sources."
+  },
+  "files": [
+    {
+      "path": "codex-rs/hepta-neuron/src/lib.rs",
+      "sha256": "5e0e484a728471c587de02be9df940cb3bb998f68a0127ef74455e029f16ba70",
+      "size": 19070
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_ridge.rs",
+      "sha256": "3e5ddaa59b13cff2edae89000fb4283aa45fb73e9d5ac75192c2e41c1c3471c4",
+      "size": 6936
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_payload.rs",
+      "sha256": "640c2113d2ee7e381fb7b4dcbaaeef4199507fdaeac45310d657e260823ecf31",
+      "size": 9991
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_payload_tests.rs",
+      "sha256": "a56c6879d6d452511a6ac8dc8c395c0d3a928fc199f8def7c817c44f3f175e16",
+      "size": 7765
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/trajectory_head.rs",
+      "sha256": "d609f4d4163efe8b8e9986202c1351ea8e0740b00208d9813fa08997d5b296bb",
+      "size": 14865
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/trajectory_head_tests.rs",
+      "sha256": "4f184011486e6c7aedda87a2ba20e3d3bc22f661aae6c54cc7a6a0f6a933e126",
+      "size": 13393
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/trajectory_head_mcp.rs",
+      "sha256": "4c6c5037545d0b4a20e04cb6acbafb4909ee536d44697d11909d2413aa7eb21e",
+      "size": 5283
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/trajectory_head_mcp_tests.rs",
+      "sha256": "98690e6654a358b3b9673194ededf27b42d6cd2fe978b20d27bb4c54ba24d411",
+      "size": 7631
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/lib.rs",
+      "sha256": "572042b270d64013f2f5cef2183cd7e9db8d37e67ce76960041953c491c14fd1",
+      "size": 17001
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_head_publication.rs",
+      "sha256": "0a6b8dbe1e7761bbf8d9eb6e4000a4294bfaab085e609aaffb6c6c1e4f9b3076",
+      "size": 12096
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/cell_head_publication.rs",
+      "sha256": "0c3b646e7e4427d3fd57f4ab836464f40e975ef1522f3d995721844457edb02c",
+      "size": 6744
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/cell_head_trajectory_publication.rs",
+      "sha256": "fb1bc0b6d6f46d19c67469c085797642070b7401772f9013c5d70bfbaab4764b",
+      "size": 6227
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/support/cell_head_publication_fixture.rs",
+      "sha256": "99ae874f83aa7b46e38546921fb35445ef8f7b685207a65374695ff715bfb5b7",
+      "size": 6654
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/support/terminal_publication_owner.rs",
+      "sha256": "1895ee79f09107edf62c4332739d651b15f46e7ec7f890009be5fbec1d876474",
+      "size": 9508
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/support/trajectory_head_fixture.rs",
+      "sha256": "b70ce29dfa7d1422ff71f3d0b3668c0ff65704284090a65a384d8b9340d90bd0",
+      "size": 7505
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/compaction_checkpoint_host.rs",
+      "sha256": "d7d236334629b59b0cb26746fee8ec8aafe933cc0e5383982f5038304b0842df",
+      "size": 13425
+    }
+  ]
+}

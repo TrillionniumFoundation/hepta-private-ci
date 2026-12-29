@@ -1,0 +1,31 @@
+--- tested/codex-rs/hepta-agentd/tests/cell_head_trajectory_publication.rs
++++ post-fix/codex-rs/hepta-agentd/tests/cell_head_trajectory_publication.rs
+@@ -39,7 +39,7 @@
+         assert_eq!(merged.sample_count(), 2);
+         let lineage = batches
+             .iter()
+-            .map(|batch| batch.digest())
++            .map(codex_hepta_neuron::TrajectoryHeadBatchV1::digest)
+             .collect::<Vec<_>>();
+         let expected_head = candidate.head().clone();
+         let fixture = PublicationFixture::new(id("fixture:producer"));
+@@ -132,7 +132,7 @@
+     ));
+     let lineage = batches
+         .iter()
+-        .map(|batch| batch.digest())
++        .map(codex_hepta_neuron::TrajectoryHeadBatchV1::digest)
+         .collect::<Vec<_>>();
+     let complete = request(&fixture, &owner, &candidate, &lineage);
+     let duplicate_batches = [batches[0].clone(), batches[0].clone()];
+--- tested/codex-rs/hepta-agentd/tests/support/terminal_publication_owner.rs
++++ post-fix/codex-rs/hepta-agentd/tests/support/terminal_publication_owner.rs
+@@ -246,7 +246,7 @@
+             .directory
+             .path()
+             .join("payloads")
+-            .join(format!("{}-{}.bin", artifact_id, payload_digest));
++            .join(format!("{artifact_id}-{payload_digest}.bin"));
+         (
+             File::open(snapshot).fixture(),
+             File::open(payload).fixture(),

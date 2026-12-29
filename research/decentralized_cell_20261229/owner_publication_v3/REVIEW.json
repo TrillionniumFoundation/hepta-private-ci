@@ -1,0 +1,15 @@
+{
+  "schema": "hepta.cell-head.postfix-review.v1",
+  "at_utc": "2026-12-29T09:13:58.948844+00:00",
+  "stage": "v3 post-fix source reviewed; pre-fix tests preserved; v4 targeted followup pending",
+  "all_gate_commands_exit_zero": true,
+  "zero_warning_claim": false,
+  "source_tested_verbatim": false,
+  "changes": {
+    "codex-rs/hepta-agentd/src/compaction_checkpoint_host.rs": "Two PoisonError::into_inner method-pointer substitutions; pre-fix equals tracked baseline and scope hash. Retained as explicitly reviewed lint cleanup.",
+    "codex-rs/hepta-agentd/tests/cell_head_trajectory_publication.rs": "Two digest method-pointer substitutions; no assertion or fixture change.",
+    "codex-rs/hepta-agentd/tests/support/terminal_publication_owner.rs": "Equivalent inline format arguments only."
+  },
+  "v3_manifest_sha256": "96ac3830d8823d8ef607fb04dee4bf67471b0199aa74f52417158ebfb8abb20a",
+  "next_step": "Install independent v4 and run affected Agentd and trajectory checks. No change to production Neuron sources."
+}
