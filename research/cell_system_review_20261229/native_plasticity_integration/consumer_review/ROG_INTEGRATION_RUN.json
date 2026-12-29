@@ -1,0 +1,59 @@
+{
+  "adoption_authority_granted": false,
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    "tools/hcsn/native_plasticity_20261229/test_native_projected_edit.py",
+    "--output",
+    "/var/tmp/hepta-rsi-1596-recovery/root-native/research/cell_system_review_20261229/native_plasticity_integration/consumer_review/ROG_INTEGRATION_TEST_RESULT.json"
+  ],
+  "completed_real_native_calls": 652,
+  "cwd": "/var/tmp/hepta-rsi-1596-recovery/root-native",
+  "elapsed_wall_ns": 89965559,
+  "environment": {
+    "executable": "/usr/bin/python3",
+    "machine": "x86_64",
+    "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+    "system": "Linux"
+  },
+  "evidence_directory_override_passed": false,
+  "exit_code": 0,
+  "historical_result_replaced": false,
+  "host": "rog",
+  "live_owner_modified": false,
+  "new_execution": true,
+  "original_evidence_files": 17,
+  "original_evidence_sha256": {
+    "NATIVE_EVIDENCE.json": "ee02e5e358c5c0cfe19b3811ac957254ef433c726a87a1a92f63a5dc75565306",
+    "build_receipt.json": "e6517dd992dfc925c0d0e1ad6069d6d3f82d9b8a4c29cdd31ff3354914437585",
+    "evaluation_receipt.json": "232a0eedbc6fa3b58cb8018df6d7288f1d47b5020a96cad0ffb6af509e93bd90",
+    "evaluation_result.json": "3b18c1c78bd97c400afa89a3c1c839fd0de32c8c4e3018fe64155c58d7fdbb2a",
+    "inputs/canonical.core.json": "fc9ccc742cee8bd12e4f962d8eba7f1add1d078647e76afbd748ce3899ad9d27",
+    "inputs/cost_policy.json": "77f5db9985d40459190a3e3ce18e3a774809f8cb2866fc7bd944475be261866a",
+    "inputs/objective.json": "6da596a6796a6a979f8bee76ea76de0b921fdcb71e0d0608b49f997dd50ba2ca",
+    "inputs/workload.json": "fddb5dfae711d897d821301c75ec2c2cdd204aacef24371f12da4db12199388c",
+    "native.o": "9838ea55100463cbff6b18386706e79becf56c4f473901a7e300c66e47b86fdb",
+    "native.so": "6538729a9b496df07653e073ff16a0f86d7e2c6c5b576be528321457baf03cc6",
+    "workflow/candidate_result.json": "6fd694d61762b0c12958dfb130f3abad0b2f76e564e472b2d884df14cf458a4a",
+    "workflow/context_result.json": "d1e851f69c1314d545324214f59fe7ed6f304a23ff91c7785bd4d5a3c2e9dcf6",
+    "workflow/core_verify_result.json": "1fcbef8c939d72dfabfbb5f92a4e433e0aee876812d64aa991f719b9de45136a",
+    "workflow/emit_result.json": "cdc77eb89101ba77434346aff560c48264bb9037f8919d164ffaef5b874d252b",
+    "workflow/evaluate_request.json": "8e6014f484dba0e758bbeb5c474e32db7fe583c8b97dcd7aa26973e6d304ffa5",
+    "workflow/evaluate_result.json": "664d7b411b7e61242b851d2815fc8b796371b10365c14ec2169fd1391d36bef4",
+    "workflow/native_verify_result.json": "89c95bd2028076cc81a7394147e76926eb9562dda67aeb05231a22e97c800626"
+  },
+  "original_evidence_unchanged": true,
+  "proofs_rerun": false,
+  "rsi_completion_claimed": false,
+  "schema": "hepta.projected-edit.rog-default-path-integration.v1",
+  "source_matches_frozen": true,
+  "source_sha256": {
+    "tools/hcsn/native_plasticity_20261229/native_projected_edit.py": "0ac9b610c4a6f78af83ca28a71a40ccdeabd141296b8f7c964ea0453389afd0e",
+    "tools/hcsn/native_plasticity_20261229/test_native_projected_edit.py": "addad880c0301bde3803e8cd8b2345814ed17a0252b3f150d81921754a6a22db"
+  },
+  "status": "passed",
+  "stderr": "test_batch_prevalidates_every_row (__main__.NativeProjectedEditTests.test_batch_prevalidates_every_row) ... ok\ntest_cancellation_and_reflection_invariants (__main__.NativeProjectedEditTests.test_cancellation_and_reflection_invariants) ... ok\ntest_changed_evidence_after_loading_closes_before_ffi (__main__.NativeProjectedEditTests.test_changed_evidence_after_loading_closes_before_ffi) ... ok\ntest_closed_consumer_rejects_and_cleans_snapshot (__main__.NativeProjectedEditTests.test_closed_consumer_rejects_and_cleans_snapshot) ... ok\ntest_each_changed_evidence_file_rejected_before_loader (__main__.NativeProjectedEditTests.test_each_changed_evidence_file_rejected_before_loader) ... ok\ntest_failed_load_removes_snapshot (__main__.NativeProjectedEditTests.test_failed_load_removes_snapshot) ... ok\ntest_ffi_exception_has_no_python_fallback (__main__.NativeProjectedEditTests.test_ffi_exception_has_no_python_fallback) ... ok\ntest_frozen_valid_workload_executes_native (__main__.NativeProjectedEditTests.test_frozen_valid_workload_executes_native) ... ok\ntest_invalid_domain_and_exact_integer_rejection_before_ffi (__main__.NativeProjectedEditTests.test_invalid_domain_and_exact_integer_rejection_before_ffi) ... ok\ntest_known_boundaries_and_large_cancellation (__main__.NativeProjectedEditTests.test_known_boundaries_and_large_cancellation) ... ok\ntest_loader_uses_checked_private_snapshot (__main__.NativeProjectedEditTests.test_loader_uses_checked_private_snapshot) ... ok\ntest_symbol_failure_unloads_successfully_opened_handle (__main__.NativeProjectedEditTests.test_symbol_failure_unloads_successfully_opened_handle) ... ok\n\n----------------------------------------------------------------------\nRan 12 tests in 0.032s\n\nOK\n",
+  "stdout": "{\"status\": \"passed\", \"tests_run\": 12, \"failures\": 0, \"errors\": 0, \"skipped\": 0, \"completed_real_native_calls\": 652}\n",
+  "test_result_sha256": "3788c34ad1c9bb8c388da0a65ed04277d7dbbd4d37b99cbb01a7a2563ae3b676",
+  "tests_run": 12
+}

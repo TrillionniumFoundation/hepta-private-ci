@@ -1,0 +1,96 @@
+{
+  "adoption_authority_granted": false,
+  "completed_real_native_calls": 652,
+  "errors": 0,
+  "evidence_directory": "/var/tmp/hepta-rsi-1596-recovery/root-native/research/cell_system_review_20261229/native_plasticity_integration",
+  "evidence_unchanged": true,
+  "failures": 0,
+  "frozen_evidence_sha256": {
+    "NATIVE_EVIDENCE.json": "ee02e5e358c5c0cfe19b3811ac957254ef433c726a87a1a92f63a5dc75565306",
+    "build_receipt.json": "e6517dd992dfc925c0d0e1ad6069d6d3f82d9b8a4c29cdd31ff3354914437585",
+    "evaluation_receipt.json": "232a0eedbc6fa3b58cb8018df6d7288f1d47b5020a96cad0ffb6af509e93bd90",
+    "evaluation_result.json": "3b18c1c78bd97c400afa89a3c1c839fd0de32c8c4e3018fe64155c58d7fdbb2a",
+    "inputs/canonical.core.json": "fc9ccc742cee8bd12e4f962d8eba7f1add1d078647e76afbd748ce3899ad9d27",
+    "inputs/workload.json": "fddb5dfae711d897d821301c75ec2c2cdd204aacef24371f12da4db12199388c",
+    "native.o": "9838ea55100463cbff6b18386706e79becf56c4f473901a7e300c66e47b86fdb",
+    "native.so": "6538729a9b496df07653e073ff16a0f86d7e2c6c5b576be528321457baf03cc6",
+    "workflow/core_verify_result.json": "1fcbef8c939d72dfabfbb5f92a4e433e0aee876812d64aa991f719b9de45136a",
+    "workflow/native_verify_result.json": "89c95bd2028076cc81a7394147e76926eb9562dda67aeb05231a22e97c800626"
+  },
+  "live_owner_modified": false,
+  "per_test": [
+    {
+      "completed_real_native_calls": 0,
+      "rejected_batches": 6,
+      "test": "test_batch_prevalidates_every_row"
+    },
+    {
+      "cancellation_identities": 27,
+      "completed_real_native_calls": 135,
+      "reflection_pairs": 54,
+      "test": "test_cancellation_and_reflection_invariants"
+    },
+    {
+      "completed_real_native_calls": 0,
+      "test": "test_changed_evidence_after_loading_closes_before_ffi"
+    },
+    {
+      "completed_real_native_calls": 1,
+      "dlclose_calls": 1,
+      "mapping_removal_observed": true,
+      "test": "test_closed_consumer_rejects_and_cleans_snapshot"
+    },
+    {
+      "completed_real_native_calls": 0,
+      "mutated_files_rejected_before_loader": 10,
+      "test": "test_each_changed_evidence_file_rejected_before_loader"
+    },
+    {
+      "completed_real_native_calls": 0,
+      "test": "test_failed_load_removes_snapshot"
+    },
+    {
+      "completed_real_native_calls": 0,
+      "test": "test_ffi_exception_has_no_python_fallback"
+    },
+    {
+      "completed_real_native_calls": 500,
+      "fixture_records": 512,
+      "fixture_unique_arguments": 506,
+      "test": "test_frozen_valid_workload_executes_native",
+      "valid_fixture_calls": 500
+    },
+    {
+      "completed_real_native_calls": 0,
+      "frozen_trap_inputs_rejected_in_python": 12,
+      "rejected_inputs": 44,
+      "test": "test_invalid_domain_and_exact_integer_rejection_before_ffi"
+    },
+    {
+      "completed_real_native_calls": 15,
+      "test": "test_known_boundaries_and_large_cancellation"
+    },
+    {
+      "completed_real_native_calls": 1,
+      "test": "test_loader_uses_checked_private_snapshot"
+    },
+    {
+      "completed_real_native_calls": 0,
+      "dlclose_calls_after_symbol_failure": 1,
+      "mapping_removal_observed": true,
+      "test": "test_symbol_failure_unloads_successfully_opened_handle"
+    }
+  ],
+  "proofs_rerun": false,
+  "raw_invalid_abi_calls_executed": 0,
+  "rsi_completion_claimed": false,
+  "schema": "hepta.projected-edit.native-consumer-tests.v1",
+  "skipped": 0,
+  "source_sha256": {
+    "native_projected_edit.py": "0ac9b610c4a6f78af83ca28a71a40ccdeabd141296b8f7c964ea0453389afd0e",
+    "test_native_projected_edit.py": "addad880c0301bde3803e8cd8b2345814ed17a0252b3f150d81921754a6a22db"
+  },
+  "status": "passed",
+  "tests_run": 12,
+  "unittest_output": "test_batch_prevalidates_every_row (__main__.NativeProjectedEditTests.test_batch_prevalidates_every_row) ... ok\ntest_cancellation_and_reflection_invariants (__main__.NativeProjectedEditTests.test_cancellation_and_reflection_invariants) ... ok\ntest_changed_evidence_after_loading_closes_before_ffi (__main__.NativeProjectedEditTests.test_changed_evidence_after_loading_closes_before_ffi) ... ok\ntest_closed_consumer_rejects_and_cleans_snapshot (__main__.NativeProjectedEditTests.test_closed_consumer_rejects_and_cleans_snapshot) ... ok\ntest_each_changed_evidence_file_rejected_before_loader (__main__.NativeProjectedEditTests.test_each_changed_evidence_file_rejected_before_loader) ... ok\ntest_failed_load_removes_snapshot (__main__.NativeProjectedEditTests.test_failed_load_removes_snapshot) ... ok\ntest_ffi_exception_has_no_python_fallback (__main__.NativeProjectedEditTests.test_ffi_exception_has_no_python_fallback) ... ok\ntest_frozen_valid_workload_executes_native (__main__.NativeProjectedEditTests.test_frozen_valid_workload_executes_native) ... ok\ntest_invalid_domain_and_exact_integer_rejection_before_ffi (__main__.NativeProjectedEditTests.test_invalid_domain_and_exact_integer_rejection_before_ffi) ... ok\ntest_known_boundaries_and_large_cancellation (__main__.NativeProjectedEditTests.test_known_boundaries_and_large_cancellation) ... ok\ntest_loader_uses_checked_private_snapshot (__main__.NativeProjectedEditTests.test_loader_uses_checked_private_snapshot) ... ok\ntest_symbol_failure_unloads_successfully_opened_handle (__main__.NativeProjectedEditTests.test_symbol_failure_unloads_successfully_opened_handle) ... ok\n\n----------------------------------------------------------------------\nRan 12 tests in 0.032s\n\nOK\n"
+}

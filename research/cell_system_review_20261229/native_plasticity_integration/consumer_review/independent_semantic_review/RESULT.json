@@ -1,0 +1,95 @@
+{
+  "cancellation_at_upper": {
+    "args": [
+      10,
+      10,
+      4294967295,
+      4294967295
+    ],
+    "result": 10
+  },
+  "edge_grid": {
+    "returned": 375,
+    "trapped": 3721
+  },
+  "edge_grid_cases": 4096,
+  "edge_grid_values": [
+    0,
+    1,
+    2,
+    4294967294,
+    4294967295,
+    4294967296,
+    9223372036854775808,
+    18446744073709551615
+  ],
+  "frozen_workload": {
+    "returned": 500,
+    "trapped": 12
+  },
+  "frozen_workload_cases": 512,
+  "frozen_workload_unique_arguments": 506,
+  "hia_proofs_rerun": false,
+  "input_identities": {
+    "canonical.core.json": {
+      "bytes": 1732,
+      "exact_generated_match": true,
+      "sha256": "fc9ccc742cee8bd12e4f962d8eba7f1add1d078647e76afbd748ce3899ad9d27"
+    },
+    "cost_policy.json": {
+      "bytes": 189,
+      "exact_generated_match": true,
+      "sha256": "77f5db9985d40459190a3e3ce18e3a774809f8cb2866fc7bd944475be261866a"
+    },
+    "objective.json": {
+      "bytes": 243,
+      "exact_generated_match": true,
+      "sha256": "6da596a6796a6a979f8bee76ea76de0b921fdcb71e0d0608b49f997dd50ba2ca"
+    },
+    "workload.json": {
+      "bytes": 58508,
+      "exact_generated_match": true,
+      "sha256": "fddb5dfae711d897d821301c75ec2c2cdd204aacef24371f12da4db12199388c"
+    }
+  },
+  "limits": [
+    "Finite checks do not enumerate the full u64 domain; the report gives the domain argument.",
+    "Python reference type rejection is separate from the u64 Core ABI.",
+    "Signed-bias equivalence requires one integer scale and interval width at most 2^32-1.",
+    "No generated machine code, HIA proof, learning signal, or production adoption is qualified here."
+  ],
+  "native_execution_performed": false,
+  "reference_invalid_type_rejections": 24,
+  "repo_path": "/tmp/hepta_rsi_1596/repo",
+  "review_method": "independent scalar interpreter and mathematical domain review",
+  "review_script_sha256": "9264daab813118163af1fd066e1349e2ac575fec97f8364b8948ddcf54a4c0ca",
+  "scalar_operations": 11,
+  "schema": "hepta.projected-edit.independent-semantic-review.v1",
+  "signed_bias_cases": 135,
+  "signed_bias_intervals": [
+    [
+      -2147483648,
+      2147483647
+    ],
+    [
+      -10,
+      10
+    ],
+    [
+      -4294967295,
+      0
+    ],
+    [
+      5,
+      5
+    ],
+    [
+      9,
+      4294967304
+    ]
+  ],
+  "source_and_frozen_inputs_unchanged": true,
+  "source_path": "tools/hcsn/native_plasticity_20261229/prepare.py",
+  "source_sha256": "b47bcbd41dae1eec68499712d6c29e7029824689d7bbc330fc40880c54664550",
+  "status": "passed"
+}
