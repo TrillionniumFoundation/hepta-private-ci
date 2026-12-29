@@ -62,3 +62,5 @@ python -B -m "$G.measure" freq_replay "$B" second 0.1B 0.5B 1B
 python -B -m "$G.audit" first online_replay "$A" 0.1B 0.5B 1B
 python -B -m "$G.audit" second freq_replay "$B" 0.1B 0.5B 1B
 ~~~
+
+后续检验见[第三批 42 条工作流](RESERVE_RESULTS_ZH.md)和[专家集合对照](FAIR_ZH.md)。
