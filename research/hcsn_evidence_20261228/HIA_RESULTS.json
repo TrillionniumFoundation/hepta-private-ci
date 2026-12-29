@@ -1,0 +1,279 @@
+{
+  "scope": "CPU head arithmetic and a stored seven-event trace only",
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "builds": {
+    "q24_admission": {
+      "profile": "hepta.hia.program.direct-linux-x86_64.v1",
+      "target": "x86_64-unknown-linux-gnu",
+      "core_sha256": "f9f7097212cf487dbdf7518e758cc5468b86839fd336708bbce30272c81cd6f5",
+      "artifact_sha256": "4a6049ad80adff2c9bb08404fd8da5a3bb85ce7c554150f12e02a46e7d41ca50",
+      "artifact_bytes": 13720,
+      "machine_text_bytes": 326,
+      "object_sha256": "14a46934facfda59b1cd76ed0ea0a6086037c7c8d6c5ac7286ac49a44a0f7ead",
+      "implementation_sha256": "d9893c53210a4530a9610828b8793ce8aa29638a6f9d29c4e0ff4fd2c07e8437",
+      "exports": [
+        "q24_admission"
+      ],
+      "source_sha256": "7130ccf11c81c0fd60e806c4817df56884ea7dbd88aaef90a08474e8786a366b",
+      "interpreter_cases": 15
+    },
+    "q24_dot": {
+      "profile": "hepta.hia.program.direct-linux-x86_64-borrowed-bytes.v1",
+      "target": "x86_64-unknown-linux-gnu",
+      "core_sha256": "3d94530fd6e7a17c4167393250a1ad0856f6bb32232effd07a41eb14586cf40a",
+      "artifact_sha256": "57da1c115aa860d0c545f6534ed3608aa80e0ed1d587e35fef8bc3e707c3fd92",
+      "artifact_bytes": 13712,
+      "machine_text_bytes": 1593,
+      "object_sha256": "16a48071e3975fdbc0d2cab93ce2df102631dc5b000f10d44a8781830384f3a7",
+      "implementation_sha256": "d9893c53210a4530a9610828b8793ce8aa29638a6f9d29c4e0ff4fd2c07e8437",
+      "exports": [
+        "q24_dot"
+      ],
+      "source_sha256": "d259c4b6f845de1d4d2e4921a1f9e0f7cfcc243df1f5a396e20fbb77687d17ce"
+    }
+  },
+  "fixtures": {
+    "0.1B": "b5d2516e73030d3a8f454286e9df489a9438baa53daf94c427aac48f2fe20ee9",
+    "0.5B": "6c2938da78d8509275cbca3aa071a00e6d943cf5dd6dd13e1c2b7587bcd66eb0",
+    "1B": "65a4bb91fc15e8acafa7eb75254e1a05788510d222265451b2efab194566b37d",
+    "trace": "b9e39ec1c756cf35a447b5eaa840303c055d073986ef9bb31b2778b93d6a8aea",
+    "head": "a9e1e870b29aa94048f65554cf92060b15b229ba95a20354945a3babd66d2098"
+  },
+  "cap_cases": 1027,
+  "dot_invalid_rejected": 3,
+  "head_probes": {
+    "0.1B": {
+      "shape": [
+        4,
+        1025
+      ],
+      "generated_keys": 8,
+      "max_weight_error": 4.656612873077393e-10,
+      "q24_readout_max_error": 6.145286169656483e-07,
+      "changed_coefficients": 1025
+    },
+    "0.5B": {
+      "shape": [
+        4,
+        2049
+      ],
+      "generated_keys": 8,
+      "max_weight_error": 2.3283064365386963e-10,
+      "q24_readout_max_error": 8.995694972535606e-07,
+      "changed_coefficients": 2049
+    },
+    "1B": {
+      "shape": [
+        4,
+        2561
+      ],
+      "generated_keys": 8,
+      "max_weight_error": 2.3283064365386963e-10,
+      "q24_readout_max_error": 9.965397808758825e-07,
+      "changed_coefficients": 2561
+    }
+  },
+  "replay": {
+    "original": {
+      "control": {
+        "accepted": true,
+        "fraction_q24": 12582912,
+        "cap_q24": 12582912,
+        "confidence_q24": 16777216,
+        "risk_q24": 4194304,
+        "budget": 1.0,
+        "tolerance": 1e-06,
+        "penalty": 1,
+        "sse_before": 0.0009765625000000009,
+        "sse_after": 6.103528281177274e-05,
+        "energy": 4.694389388820497e-06,
+        "max_protected_shift": 2.528972074616019e-09,
+        "trials": [
+          {
+            "step_q24": 12582912,
+            "sse": 6.103528281177274e-05,
+            "shift": 2.528972074616019e-09,
+            "cost": 4.694389388820497e-06
+          }
+        ],
+        "native_calls": 1026
+      },
+      "protected": [
+        0,
+        1
+      ],
+      "shifts": [
+        1.6640600505619246e-09,
+        2.528972074670229e-09,
+        -0.000793529803918649,
+        0.023437491900050764,
+        0.0040891586160913315,
+        -0.0029721681056936607,
+        0.0006399269383581335
+      ],
+      "native_shifts": [
+        -3.589479078414115e-07,
+        -2.7748005493322125e-07,
+        -0.0007935716235785151,
+        0.02343789341106728,
+        0.004089838645228383,
+        -0.0029721199675663,
+        0.0006395242422101433
+      ],
+      "untouched_diagnostic_max": 0.0029721681056936607,
+      "native_protected_max": 3.589479078414115e-07
+    },
+    "expanded": {
+      "control": {
+        "accepted": true,
+        "fraction_q24": 12582912,
+        "cap_q24": 12582912,
+        "confidence_q24": 16777216,
+        "risk_q24": 4194304,
+        "budget": 1.0,
+        "tolerance": 1e-06,
+        "penalty": 1,
+        "sse_before": 0.0009765625000000009,
+        "sse_after": 6.10352035934847e-05,
+        "energy": 4.840473113515393e-06,
+        "max_protected_shift": 6.326101801743759e-09,
+        "trials": [
+          {
+            "step_q24": 12582912,
+            "sse": 6.10352035934847e-05,
+            "shift": 6.326101801743759e-09,
+            "cost": 4.840473113515393e-06
+          }
+        ],
+        "native_calls": 1026
+      },
+      "protected": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "shifts": [
+        2.895869221503089e-11,
+        -2.3199402463111238e-10,
+        3.903191311501776e-09,
+        0.023437496970017586,
+        -6.32610180223165e-09,
+        -0.00328293519702083,
+        0.00024323116763193497
+      ],
+      "native_shifts": [
+        -1.4696640349143308e-07,
+        3.555841487923317e-08,
+        -4.454371094197995e-09,
+        0.0234378631780352,
+        4.546809364569526e-07,
+        -0.0032830557971408325,
+        0.00024309689863244444
+      ],
+      "untouched_diagnostic_max": 0.00328293519702083,
+      "native_protected_max": 4.546809364569526e-07
+    }
+  },
+  "sequence": [
+    {
+      "index": 3,
+      "target_increment": 0.03125,
+      "native_increment": 0.02343789341106728,
+      "native_previous_max": 3.589479078414115e-07,
+      "control": {
+        "accepted": true,
+        "fraction_q24": 12582912,
+        "cap_q24": 12582912,
+        "confidence_q24": 12582912,
+        "risk_q24": 0,
+        "budget": 1.0,
+        "tolerance": 1e-06,
+        "penalty": 0.0,
+        "sse_before": 0.0009765625,
+        "sse_after": 6.103528281177247e-05,
+        "energy": 4.694389388820497e-06,
+        "max_protected_shift": 2.528972074616019e-09,
+        "trials": [
+          {
+            "step_q24": 12582912,
+            "sse": 6.103528281177247e-05,
+            "shift": 2.528972074616019e-09,
+            "cost": 4.694389388820497e-06
+          }
+        ],
+        "native_calls": 1026
+      }
+    },
+    {
+      "index": 2,
+      "target_increment": -0.015625,
+      "native_increment": -0.011718938268852952,
+      "native_previous_max": 4.2181247650319165e-07,
+      "control": {
+        "accepted": true,
+        "fraction_q24": 12582912,
+        "cap_q24": 12582912,
+        "confidence_q24": 12582912,
+        "risk_q24": 0,
+        "budget": 1.0,
+        "tolerance": 1e-06,
+        "penalty": 0.0,
+        "sse_before": 0.000244140625,
+        "sse_after": 1.5258736527939212e-05,
+        "energy": 1.4927375333354236e-06,
+        "max_protected_shift": 4.691265633393563e-09,
+        "trials": [
+          {
+            "step_q24": 12582912,
+            "sse": 1.5258736527939212e-05,
+            "shift": 4.691265633393563e-09,
+            "cost": 1.4927375333354236e-06
+          }
+        ],
+        "native_calls": 1026
+      }
+    },
+    {
+      "index": 4,
+      "target_increment": 0.0078125,
+      "native_increment": 0.005859797715949355,
+      "native_previous_max": 4.850717090221224e-07,
+      "control": {
+        "accepted": true,
+        "fraction_q24": 12582912,
+        "cap_q24": 12582912,
+        "confidence_q24": 12582912,
+        "risk_q24": 0,
+        "budget": 1.0,
+        "tolerance": 1e-06,
+        "penalty": 0.0,
+        "sse_before": 6.103515625e-05,
+        "sse_after": 3.814695308035345e-06,
+        "energy": 2.6424506426882225e-07,
+        "max_protected_shift": 4.87648001546001e-09,
+        "trials": [
+          {
+            "step_q24": 12582912,
+            "sse": 3.814695308035345e-06,
+            "shift": 4.87648001546001e-09,
+            "cost": 2.6424506426882225e-07
+          }
+        ],
+        "native_calls": 1026
+      }
+    }
+  ],
+  "sequence_total_shifts": [
+    -7.240826249699239e-08,
+    -4.4401827992146536e-07,
+    -0.01251299496414049,
+    0.023437490709792286,
+    0.007525213251540208,
+    -0.0003626538374419397,
+    0.00461052588493871
+  ],
+  "exact_integer_dot_checks": 180,
+  "admission_and_lerp_calls": 11795
+}
