@@ -1,0 +1,36 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-B",
+      "-c",
+      "\"\"\"Stage exact source bytes and record one bounded ROG storage test; no installation.\"\"\"\nimport datetime\nimport hashlib\nimport json\nimport os\nfrom pathlib import Path\nimport platform\nimport subprocess\nimport sys\nimport time\n\n\ndef digest(raw):\n    return hashlib.sha256(raw).hexdigest()\n\n\ndef main():\n    request = json.load(sys.stdin)\n    run = Path(request[\"run_root\"])\n    run.mkdir(parents=True, exist_ok=False)\n    repo, public = run/\"repo\", run/\"public\"\n    public.mkdir()\n    before = {}\n    for name, item in request[\"files\"].items():\n        relative = Path(name)\n        if relative.is_absolute() or \"..\" in relative.parts:\n            raise ValueError(\"relative source path required\")\n        raw = item[\"text\"].encode(\"utf-8\")\n        if digest(raw) != item[\"sha256\"]:\n            raise ValueError(\"source transfer mismatch: \"+name)\n        path = repo/relative\n        path.parent.mkdir(parents=True, exist_ok=True)\n        path.write_bytes(raw)\n        before[name] = dict(bytes=len(raw), sha256=digest(raw))\n    affinity = sorted(os.sched_getaffinity(0))[:2]\n    os.sched_setaffinity(0, affinity)\n    source_dir = \"research/cell_system_review_20261229/image_artifact_v2\"\n    aggregate = repo/\"research/ndu_portfolio_continuation_20261229/natural_inputs/image_reconstruction/actual_rog_v1/results/AGGREGATE.json\"\n    command = [sys.executable, \"-B\", str(repo/source_dir/\"image_artifacts_v2_tests.py\"),\n        \"--archive\", request[\"archive\"], \"--archive-sha256\", request[\"archive_sha256\"],\n        \"--aggregate\", str(aggregate), \"--aggregate-sha256\", request[\"aggregate_sha256\"],\n        \"--source-freeze-sha256\", request[\"source_freeze_sha256\"],\n        \"--private-workdir\", str(run/\"private\")]\n    started = datetime.datetime.now(datetime.timezone.utc).isoformat()\n    clock = time.perf_counter()\n    env = dict(os.environ, PYTHONDONTWRITEBYTECODE=\"1\", OMP_NUM_THREADS=\"2\",\n               MKL_NUM_THREADS=\"2\", OPENBLAS_NUM_THREADS=\"2\")\n    timed_out = False\n    try:\n        completed = subprocess.run(command, cwd=repo, env=env, capture_output=True, timeout=120)\n        code, stdout, stderr = completed.returncode, completed.stdout, completed.stderr\n    except subprocess.TimeoutExpired as exc:\n        timed_out = True\n        code, stdout, stderr = 124, exc.stdout or b\"\", exc.stderr or b\"\"\n    elapsed = time.perf_counter()-clock\n    (public/\"stdout.log\").write_bytes(stdout)\n    (public/\"stderr.log\").write_bytes(stderr)\n    try:\n        results = json.loads(stdout)\n        (public/\"UNIT_RESULTS.json\").write_text(json.dumps(results, indent=2, sort_keys=True)+\"\\n\")\n    except (ValueError, UnicodeDecodeError):\n        results = None\n    after = {name: dict(bytes=(repo/name).stat().st_size, sha256=digest((repo/name).read_bytes()))\n             for name in before}\n    for name in (\"pack.stdout.log\", \"pack.stderr.log\"):\n        path = run/\"private\"/name\n        if path.exists():\n            (public/name).write_bytes(path.read_bytes())\n    compaction = run/\"private/actual_compaction/COMPACTION_RECEIPT.json\"\n    if compaction.exists():\n        (public/\"COMPACTION_RECEIPT.json\").write_bytes(compaction.read_bytes())\n    receipt = dict(schema=\"hepta.image-artifact-v2.rog-execution.v1\",\n        started_utc=started, elapsed_seconds=elapsed, executable=sys.executable, argv=command,\n        exit_code=code, timed_out=timed_out, python=platform.python_version(),\n        torch=results.get(\"torch\") if results else None, numpy=results.get(\"numpy\") if results else None,\n        cpu_affinity=affinity, threads=2, timeout_seconds=120,\n        source_freeze_sha256=request[\"source_freeze_sha256\"],\n        sources_before=before, sources_unchanged_after=before==after,\n        private_archive_sha256_before=request[\"archive_sha256\"],\n        private_archive_sha256_after=digest(Path(request[\"archive\"]).read_bytes()),\n        original_aggregate_sha256=request[\"aggregate_sha256\"],\n        stdout_sha256=digest(stdout), stderr_sha256=digest(stderr),\n        scientific_training_steps=0, model_forward_calls=0, qualification_reruns=0,\n        original_scientific_records_rewritten=False, environment_installed_or_modified=False)\n    (public/\"EXECUTION.json\").write_text(json.dumps(receipt, indent=2, sort_keys=True)+\"\\n\")\n    print(json.dumps(dict(run_root=str(run), public=str(public), exit_code=code,\n                         timed_out=timed_out, sources_unchanged=before==after)))\n    return code\n\n\nif __name__ == \"__main__\":\n    raise SystemExit(main())\n"
+    ],
+    "created_unix_ms": 1798539510795,
+    "cwd": null,
+    "env_keys": [
+      "PYTHONDONTWRITEBYTECODE"
+    ],
+    "executable": "/home/qian-qi/ndu-hcsn-graph-env-282018-r330-v1/.venv/bin/python",
+    "execution_mode": "operator",
+    "host": "rog",
+    "id": "1a2c14f040b-49c7-1481d",
+    "idempotency_key": "image-artifact-v2-regression-82bfb0d6061d-20261229-run1",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2c14f040b-49c7-1481d",
+    "request_digest": "2907cc430d8f08c61e69a18f7cb73f097ab238b63637157bcf60eb5b91692a71",
+    "request_fingerprint": 2956556268754372806,
+    "ssh_target": "rog-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a2c14f040b-49c7-1481d"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a2c14f040b-49c7-1481d"
+  },
+  "local_record_pending": false,
+  "reused": false
+}
