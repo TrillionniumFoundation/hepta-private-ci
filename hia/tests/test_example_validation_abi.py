@@ -50,9 +50,26 @@ INPUT_BYTES = 6697751
 INPUT_CASES = 1231
 
 
+def admit_native_build(library, args, report):
+    # The shared helper initializes its own input set. Preserve tool custody
+    # and retain partially admitted native inputs even when admission fails.
+    native_report = {"inputs": {}}
+    try:
+        native_inputs(library / "network_host.so", ROOT / "hia/network_host.hepta",
+                      args.build_profile, native_report)
+    finally:
+        conflicts = []
+        inputs = report.setdefault("inputs", {})
+        for path, digest in native_report["inputs"].items():
+            previous = inputs.setdefault(path, digest)
+            if previous != digest:
+                conflicts.append(path)
+        assert not conflicts, ("conflicting native input identities", conflicts)
+    report.update({key: value for key, value in native_report.items() if key != "inputs"})
+
+
 def admit_sources(library, args, report):
-    native_inputs(library / "network_host.so", ROOT / "hia/network_host.hepta",
-                  args.build_profile, report)
+    admit_native_build(library, args, report)
     build = json.loads((library / "build.json").read_bytes())
     assert set(NATIVE_MODULES) <= set(build["modules"])
     contract_path = ROOT / "hia/example_validation.buffer_contract.json"
