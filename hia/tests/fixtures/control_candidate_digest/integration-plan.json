@@ -1,0 +1,82 @@
+{
+  "schema": "hia914-candidate-current-caller-draft-v1",
+  "source_only": true,
+  "qualified": false,
+  "module": "control_candidate_digest",
+  "original_head": "0da1f70e8f3e00b2dcd152c6ebb2c492c9e2f869",
+  "oracle_root": "/home/qq/hia-914-control-candidate-digest-oracle-v1",
+  "typed_root": "/home/qq/hia-914-control-candidate-digest-typed-v1",
+  "bridge_root": "/home/qq/hia-914-control-candidate-digest-bridge-draft-v1",
+  "original_case_count": 3261,
+  "complete_object_fields": 6,
+  "original_input_bytes": 19889406,
+  "original_input_sha256": "3fc43451dc22aa7a80e3cd6350c4d0b83d0566cdf5a8ca04f613706046324acf",
+  "profiles": [
+    "current-default-checked",
+    "current-default-optimized",
+    "current-native-checked",
+    "current-native-optimized"
+  ],
+  "compile_deadline_seconds": 300,
+  "execute_deadline_seconds": 60,
+  "new_cargo_executions": 0,
+  "whole_modes": [
+    "candidate"
+  ],
+  "native_only_modes": [
+    "capture",
+    "admit"
+  ],
+  "capture": {
+    "per_object_frames": 1,
+    "per_native_profile_frames": 3261,
+    "outer_records": "length LEu64 then one whole actual sample",
+    "sample_words": [
+      "candidates",
+      "canonical_bytes",
+      "expected_workspace_bytes",
+      "written",
+      "reply_len",
+      "work_len"
+    ],
+    "sample_bytes": "6*8 + 64 + actual workspace_bytes",
+    "reply_bytes": 64,
+    "workspace_bytes": "640 + 16*(candidate_count + maximum individual nested count)",
+    "actual_required_workspace_over_1MiB_cases": 2,
+    "actual_source_over_1MiB_cases": 13
+  },
+  "admission": {
+    "entry": "real production candidate_digest_native private admit",
+    "results": {
+      "0": "rejected",
+      "1": "admitted"
+    },
+    "metadata": "Keep the first three caller-derived metadata words unchanged for every reply/workspace mutation.",
+    "boundary": "Private synchronous workspace consistency; no claim to authenticate arbitrary externally replaced memory or coordinated replacement of both digest copies."
+  },
+  "memory_profile": "candidate-owned-slice-extents-v1",
+  "build_admission": "Full B3 only with explicit dynamic-profile admission. Seed-only must reject this module; preserve old generic 1 MiB constraints.",
+  "known_planner_native_modules_at_draft": [
+    "control_prepare_plan",
+    "control_ndu_binding",
+    "control_finalize",
+    "control_collect_snapshot",
+    "control_grant_requests",
+    "control_owner_set_digest",
+    "control_grant_request_digest",
+    "control_prepared_plan_digest",
+    "control_ndu_evaluation_digest",
+    "control_snapshot_digest",
+    "control_plan_receipt_digest",
+    "control_candidate_digest"
+  ],
+  "closure_policy": "Final integration must derive and bind all real current planner modules, whole types, full bridge, features and static archives; this is not an execution-ready fixed closure.",
+  "original_projection": "The whole six-field parser prefix through fn main is unchanged from the frozen original driver. The complete original child helper bridge is retained as a prefix. Strip only exact reviewed cfg wrappers to compare whole default planner and all 50 original type sources.",
+  "whole_comparison": "All 3261 complete object outputs in all four profiles must byte-match independently executed frozen original Rust. No host expected digest, ordering implementation or fallback.",
+  "scalar_projection": "15 original push_len projections remain Rust-only and distinct from complete native object execution.",
+  "pending": [
+    "Merged exact complete source and explicit dynamic build admission",
+    "Four-profile compilation/execution and dedicated bridge tests",
+    "Capture comparison and real private admission mutation gate"
+  ]
+}

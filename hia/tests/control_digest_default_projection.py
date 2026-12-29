@@ -1,4 +1,4 @@
-"""Strict whole-file projection for the four reviewed native digest wrappers."""
+"""Strict whole-file projection for the seven reviewed native digest wrappers."""
 import json
 from prompt_portfolio_selection_repo import checked_row, track
 
@@ -7,6 +7,9 @@ WRAPPER_FIXTURES = (
     "control_grant_requests_digest",
     "control_prepared_plan_digest",
     "control_ndu_evaluation_digest",
+    "control_snapshot_digest",
+    "control_plan_receipt_digest",
+    "control_candidate_digest",
 )
 
 def admit(repo, fixture, manifest_sha256, report):

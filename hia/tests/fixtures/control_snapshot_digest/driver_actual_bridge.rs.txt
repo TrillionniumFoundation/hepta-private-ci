@@ -1,0 +1,57 @@
+//! Thin descendant construction and calls within the complete current planner.
+use super::Digest32;
+use super::Generation;
+use super::GlobalStateSnapshotV1;
+use super::OwnerSummaryV1;
+use super::StableId;
+
+/// Independent input transport fields, not a replacement business constructor.
+pub struct Fields {
+    pub objective_digest: Digest32,
+    pub body_generation: Generation,
+    pub configuration_digest: Digest32,
+    pub revocation_frontier_digest: Digest32,
+    pub snapshot_policy_digest: Digest32,
+    pub maximum_owner_age_micros: u64,
+    pub required_owner_set_digest: Digest32,
+    pub collected_at_micros: u64,
+    pub expires_at_micros: u64,
+    pub owner_summaries: Vec<OwnerSummaryV1>,
+    pub missing_owner_ids: Vec<StableId>,
+    pub stale_owner_ids: Vec<StableId>,
+    pub unavailable_owner_ids: Vec<StableId>,
+    pub snapshot_digest: Digest32,
+}
+
+pub fn materialize(fields: Fields) -> GlobalStateSnapshotV1 {
+    GlobalStateSnapshotV1 {
+        objective_digest: fields.objective_digest,
+        body_generation: fields.body_generation,
+        configuration_digest: fields.configuration_digest,
+        revocation_frontier_digest: fields.revocation_frontier_digest,
+        snapshot_policy_digest: fields.snapshot_policy_digest,
+        maximum_owner_age_micros: fields.maximum_owner_age_micros,
+        required_owner_set_digest: fields.required_owner_set_digest,
+        collected_at_micros: fields.collected_at_micros,
+        expires_at_micros: fields.expires_at_micros,
+        owner_summaries: fields.owner_summaries,
+        missing_owner_ids: fields.missing_owner_ids,
+        stale_owner_ids: fields.stale_owner_ids,
+        unavailable_owner_ids: fields.unavailable_owner_ids,
+        snapshot_digest: fields.snapshot_digest,
+    }
+}
+
+pub fn digest(snapshot: &GlobalStateSnapshotV1) -> Digest32 {
+    super::digest_snapshot(snapshot)
+}
+
+#[cfg(feature = "hia-native")]
+pub fn capture(snapshot: &GlobalStateSnapshotV1) -> Result<Vec<u8>, Box<dyn std::error::Error>> {
+    super::snapshot_digest_native::admission_probe::capture(snapshot)
+}
+
+#[cfg(feature = "hia-native")]
+pub fn admit_sample(sample: &[u8]) -> Result<u8, Box<dyn std::error::Error>> {
+    super::snapshot_digest_native::admission_probe::admit_sample(sample)
+}
