@@ -1434,6 +1434,16 @@ fn digest_candidates(candidates: &[PlanCandidateV1]) -> Digest32 {
     Digest32::of_bytes(&bytes)
 }
 
+#[cfg(feature = "hia-native")]
+#[path = "prepared_plan_digest_native.rs"]
+mod prepared_plan_digest_native;
+
+#[cfg(feature = "hia-native")]
+fn digest_prepared_plan(prepared: &PreparedPlanInputV1) -> Digest32 {
+    prepared_plan_digest_native::digest_prepared_plan(prepared)
+}
+
+#[cfg(not(feature = "hia-native"))]
 fn digest_prepared_plan(prepared: &PreparedPlanInputV1) -> Digest32 {
     let mut bytes = Vec::new();
     bytes.extend_from_slice(b"hepta.control.prepared-plan.v1");
