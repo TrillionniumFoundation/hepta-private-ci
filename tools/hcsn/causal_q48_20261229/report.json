@@ -1,0 +1,131 @@
+{
+  "bank": {
+    "deficit": 71,
+    "distance": "9652847409/75557863725914323419136",
+    "distance_in_units": 38611389636,
+    "input_mass": "75557863725914341992131/75557863725914323419136",
+    "maximum": 17612164739417,
+    "minimum": 7658771,
+    "remainders_verified": 151,
+    "sum": 281474976710656,
+    "weights": 151,
+    "weights_le_sha256": "cfdff796931c4e2f1e624c0a30d844f57605dd693cd3ebc8d5de70dbbf0f172a"
+  },
+  "build": {
+    "artifact_bytes": 30712,
+    "artifact_sha256": "8d547673d86faeeccbe696f38cb394e7ab84d0335f201516f8b0db76ad77f497",
+    "core_sha256": "5c5a33c198dc46e255a4960f8e3db3f238a8d2dd9929829e481b7da0cbd0a62c",
+    "exports": [
+      "lt128",
+      "q48_aggregate",
+      "q48_compile",
+      "q48_round"
+    ],
+    "foreign_buffer_exports": [
+      [
+        "q48_aggregate",
+        8192
+      ],
+      [
+        "q48_compile",
+        8192
+      ],
+      [
+        "q48_round",
+        8192
+      ]
+    ],
+    "hia_source_sha256": "8df8735a4fdcae3eb1d85a56f8a98eb6e2dc671fa4673840e77f17b3e375c3f6",
+    "implementation_sha256": "d9893c53210a4530a9610828b8793ce8aa29638a6f9d29c4e0ff4fd2c07e8437",
+    "machine_text_bytes": 18878,
+    "object_sha256": "c7c553365ef6f737d8245e2649eecdca41a804f5571e5e9560d40869e5ff45d9"
+  },
+  "checks": 2303,
+  "commit": "fafda0b3fd1d593c5483574316be414ce3ef801f",
+  "counts": {
+    "accepted_l1_boundary": 2,
+    "cancellation": 1,
+    "constructed_half_neighbours": 768,
+    "extra_compiler": 18,
+    "extra_half_neighbours": 768,
+    "extra_invalid": 37,
+    "extra_random_aggregate": 512,
+    "extra_round_endpoints": 7,
+    "original_aggregate": 171,
+    "original_compiler": 1,
+    "original_invalid": 6,
+    "original_rounding": 12
+  },
+  "exact_aggregate_and_round_io_sha256": "c0c2cabc369301bc3bf3abb1337e7b928c5bb058bf11e58258fad8a8f87c029a",
+  "external_actions": 0,
+  "gpu_used": false,
+  "inputs": {
+    "analytic": [
+      "analytic_target_20261229/RESULTS.portable_v2.json",
+      "51dbefeffef009b093179292f4b20966025ca8ff23e9ccc821912552d5514e1b"
+    ],
+    "protocol": [
+      "positive_weight_q48_20261229/PROTOCOL.json",
+      "f9fe4d78ccea422ec022613dc583aad96e3cc7335be2311474d7d50f4bfcb415"
+    ],
+    "result": [
+      "positive_weight_q48_20261229/RESULTS.local.v1.json",
+      "9ed993e01027ca387e78879a8f4254f1aad82f1fb05fa0cafad2f50dfc9837c3"
+    ]
+  },
+  "max_abs_accumulator": 5192296858534827628530496329220096,
+  "max_abs_output": 18446744073709551616,
+  "native_calls": {
+    "q48_aggregate": 1467,
+    "q48_compile": 39,
+    "q48_round": 797
+  },
+  "native_matches_oracle": true,
+  "rejections": {
+    "failed_l1": 7,
+    "float_inf": 6,
+    "float_negative_inf": 6,
+    "float_negative_zero": 6,
+    "float_one": 6,
+    "float_subnormal": 6,
+    "float_too_small": 6,
+    "l1_one_unit_over": 7,
+    "over_mass": 2,
+    "over_state": 3,
+    "q48_aggregate_input_length_0": 1,
+    "q48_aggregate_input_length_1": 1,
+    "q48_aggregate_input_length_2": 1,
+    "q48_aggregate_output_length_0": 1,
+    "q48_aggregate_output_length_39": 1,
+    "q48_aggregate_output_length_41": 1,
+    "q48_compile_input_length_0": 1,
+    "q48_compile_input_length_1": 1,
+    "q48_compile_input_length_2": 1,
+    "q48_compile_output_length_0": 1,
+    "q48_compile_output_length_3655": 1,
+    "q48_compile_output_length_3657": 1,
+    "q48_round_input_length_0": 1,
+    "q48_round_input_length_1": 1,
+    "q48_round_input_length_2": 1,
+    "q48_round_output_length_0": 1,
+    "q48_round_output_length_39": 1,
+    "q48_round_output_length_41": 1,
+    "round_extent_0": 5,
+    "round_extent_1": 5,
+    "round_extent_2": 5,
+    "round_extent_3": 5,
+    "source_nan": 6,
+    "source_negative": 6,
+    "source_short": 1,
+    "source_zero": 6,
+    "state_high_limb": 3,
+    "state_negative_overshoot": 3,
+    "state_negative_zero": 3,
+    "state_wrong_sign": 3,
+    "u64_max": 2,
+    "under_mass": 4,
+    "zero_weight": 2
+  },
+  "schema": "hepta.positive-spectrum.hia-q48.v1",
+  "synthetic_only": false
+}
