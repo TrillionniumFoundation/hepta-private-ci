@@ -1,0 +1,191 @@
+{
+  "schema": "hepta.cell-rsi-readiness-native-gates.v1",
+  "baseCommit": "6f9c1d5adba582098378573a56cee66a112c15ec",
+  "tools": {
+    "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+    "cargo": "cargo 1.96.0 (30a34c682 2026-05-25)",
+    "nextest": "cargo-nextest 0.9.154 (9849ad241 2026-12-14)\nrelease: 0.9.154\ncommit-hash: 9849ad24192005e6bea8180681ceb80686fcd5ee\ncommit-date: 2026-12-14\nhost: x86_64-unknown-linux-gnu",
+    "just": "just 1.58.0"
+  },
+  "profile": "repository default dev build and local nextest profile",
+  "cargoBuildJobs": 4,
+  "requestedRuntimeLimits": {
+    "cpuQuotaPercent": 800,
+    "nice": 5
+  },
+  "buildEnvironmentObservation": {
+    "CARGO_TARGET_DIR": null,
+    "RUSTFLAGS": null,
+    "RUSTC_WRAPPER": null,
+    "CARGO_INCREMENTAL": null,
+    "CARGO_PROFILE_DEV_DEBUG": null,
+    "CARGO_BUILD_TARGET": null
+  },
+  "focusedRegression": {
+    "executed": 4,
+    "passed": 4,
+    "filteredOut": 326,
+    "executionSeconds": 0.162
+  },
+  "fullCrate": {
+    "executed": 324,
+    "passed": 324,
+    "failed": 0,
+    "notExecutedByExistingConfiguration": 6,
+    "executionSeconds": 27.158
+  },
+  "junitExecutedTestsOnly": {
+    "name": "nextest-run",
+    "tests": "324",
+    "skipped": "0",
+    "failures": "0",
+    "errors": "0",
+    "uuid": "bff2ef0f-1032-4f21-a8eb-a25ccfb65893",
+    "timestamp": "2026-12-28T21:03:10.447-05:00",
+    "time": "27.158"
+  },
+  "attempts": [
+    {
+      "base": "6f9c1d5adba582098378573a56cee66a112c15ec",
+      "patch_sha256": "47edca5e183ee417fe733285afcfee3f61524ed853a61aa31d8dd487a939df1c",
+      "cwd": "__HEPTA_CANDIDATE__/codex-rs",
+      "CARGO_BUILD_JOBS": 4,
+      "TMPDIR": "__TEST_TMP__",
+      "steps": [
+        {
+          "name": "01_focused",
+          "argv": [
+            "just",
+            "test",
+            "-p",
+            "codex-hepta-agentd",
+            "--locked",
+            "-E",
+            "test(plasticity_owner_rejects_each_closed_prerequisite_without_durable_writes) | test(agentd_lifetime_owner_submits_restarts_and_reconciles_idempotently) | test(run_control_rejects_closed_prerequisites_and_preserves_reconciliation) | test(daemon_control_owns_the_run_lifecycle_and_advertises_it)"
+          ],
+          "exit_code": 101,
+          "seconds": 321.209,
+          "log": "__EVIDENCE__/01_focused.log"
+        }
+      ]
+    },
+    {
+      "base": "6f9c1d5adba582098378573a56cee66a112c15ec",
+      "patch_sha256": "809de7b44f70655721ccea30327c25a5c149ee8f2f8b9e2fd5cec3a339c4ead8",
+      "cwd": "__HEPTA_CANDIDATE__/codex-rs",
+      "CARGO_BUILD_JOBS": 4,
+      "TMPDIR": "__TEST_TMP__",
+      "steps": [
+        {
+          "name": "02_focused_repaired",
+          "argv": [
+            "just",
+            "test",
+            "-p",
+            "codex-hepta-agentd",
+            "--locked",
+            "-E",
+            "test(plasticity_owner_rejects_each_closed_prerequisite_without_durable_writes) | test(agentd_lifetime_owner_submits_restarts_and_reconciles_idempotently) | test(run_control_rejects_closed_prerequisites_and_preserves_reconciliation) | test(daemon_control_owns_the_run_lifecycle_and_advertises_it)"
+          ],
+          "exit_code": 0,
+          "seconds": 27.314,
+          "log": "__EVIDENCE__/02_focused_repaired.log"
+        },
+        {
+          "name": "03_crate",
+          "argv": [
+            "just",
+            "test",
+            "-p",
+            "codex-hepta-agentd",
+            "--locked"
+          ],
+          "exit_code": 100,
+          "seconds": 29.142,
+          "log": "__EVIDENCE__/03_crate.log"
+        }
+      ]
+    },
+    {
+      "base": "6f9c1d5adba582098378573a56cee66a112c15ec",
+      "patch_sha256": "809de7b44f70655721ccea30327c25a5c149ee8f2f8b9e2fd5cec3a339c4ead8",
+      "cwd": "__HEPTA_CANDIDATE__/codex-rs",
+      "CARGO_BUILD_JOBS": 4,
+      "TMPDIR": "__TEST_TMP__",
+      "steps": [
+        {
+          "name": "06_cli_build",
+          "argv": [
+            "cargo",
+            "build",
+            "--locked",
+            "-p",
+            "codex-cli",
+            "--bin",
+            "codex"
+          ],
+          "exit_code": 0,
+          "seconds": 280.222,
+          "log": "__EVIDENCE__/06_cli_build.log"
+        },
+        {
+          "name": "07_crate_with_cli",
+          "argv": [
+            "just",
+            "test",
+            "-p",
+            "codex-hepta-agentd",
+            "--locked"
+          ],
+          "exit_code": 0,
+          "seconds": 28.493,
+          "log": "__EVIDENCE__/07_crate_with_cli.log"
+        },
+        {
+          "name": "08_fix",
+          "argv": [
+            "just",
+            "fix",
+            "-p",
+            "codex-hepta-agentd",
+            "--locked"
+          ],
+          "exit_code": 0,
+          "seconds": 231.228,
+          "log": "__EVIDENCE__/08_fix.log"
+        },
+        {
+          "name": "09_fmt",
+          "argv": [
+            "just",
+            "fmt"
+          ],
+          "exit_code": 0,
+          "seconds": 0.308,
+          "log": "__EVIDENCE__/09_fmt.log"
+        }
+      ],
+      "after_files": {
+        "codex-rs/hepta-agentd/src/state.rs": "1b463e27100668b8a96010f94e479e02b5fe1bdf5d513fb22b1942d54f812109",
+        "codex-rs/hepta-agentd/src/plasticity_runtime_lifetime_tests.rs": "56979f55b672b405a1bf18de35a76b9535545c65c55eeb34f1ea06b42cdb1e45",
+        "codex-rs/hepta-agentd/src/state_plasticity_admission_test_support.rs": "3fbec7321673e8d7d0307ac82e4a800cacbc087a3f30ba0a2bddefd86de7179c",
+        "codex-rs/hepta-agentd/src/plasticity_runtime_admission_tests.rs": "87c6674b75213bbbab72c2e696344f65b3a2c04073896def0a849d147fd08b14",
+        "codex-rs/hepta-agentd/src/state_control.rs": "f5ce2460262b189d8f47e38bd46602549667e05754fc339772ea38de74a42aca",
+        "codex-rs/hepta-agentd/src/state_isolation_tests.rs": "dc7bb537ba2975c436afa3fc30961a778a32b0a214ea792e1639f2e7572e1968",
+        "codex-rs/hepta-agentd/src/state_run_admission_tests.rs": "9b128ade15b4a5f0d754bbda97b40f60726d53f86a36a7409ef0a2ceb22f28eb"
+      },
+      "status": " M codex-rs/hepta-agentd/src/compaction_checkpoint_host.rs\n M codex-rs/hepta-agentd/src/plasticity_runtime_lifetime_tests.rs\n M codex-rs/hepta-agentd/src/state.rs\n M codex-rs/hepta-agentd/src/state_control.rs\n M codex-rs/hepta-agentd/src/state_isolation_tests.rs\n?? codex-rs/hepta-agentd/src/plasticity_runtime_admission_tests.rs\n?? codex-rs/hepta-agentd/src/state_plasticity_admission_test_support.rs\n?? codex-rs/hepta-agentd/src/state_run_admission_tests.rs\n"
+    }
+  ],
+  "codexBinary": {
+    "path": "__HEPTA_CANDIDATE__/codex-rs/target/debug/codex",
+    "bytes": 1457220424,
+    "sha256": "ba5af5353bbbae6448f33c2e3d81ecad870ab0657f90903609e2041adfe92ec7"
+  },
+  "testsRerunAfterFixOrFormat": false,
+  "claims": {
+    "ordinaryRuntimeLearningEstablished": false,
+    "productionRsiEstablished": false,
+    "wholeRepositoryTestsPassed": false
+  }
+}
