@@ -1,0 +1,92 @@
+hia-asm.v1 hepta.hia.program.v9 hcsn_brier_reserve
+fn protect(input:readbuf,output:mutbuf) -> (u32) effects(read,write,trap) entry(start)
+block start(input:readbuf,output:mutbuf)
+  src:usize = buffer.len(input)
+  dst:usize = buffer.len(output)
+  shape:usize = const() {"value":24}
+  s_ok:bool = compare.eq(src,shape)
+  d_ok:bool = compare.eq(dst,shape)
+  ready:bool = bool.and(s_ok,d_ok)
+  branch ready parse(input,output) error()
+block parse(x:readbuf,y:mutbuf)
+  i:usize = const() {"value":0}
+  j:usize = const() {"value":8}
+  k:usize = const() {"value":16}
+  p:u64 = buffer.load.u64.le(x,i)
+  r:u64 = buffer.load.u64.le(x,j)
+  cash:u64 = buffer.load.u64.le(x,k)
+  unit:u64 = const() {"value":16777216}
+  cap:u64 = const() {"value":281474976710656}
+  p_ok:bool = compare.le(p,unit)
+  r_ok:bool = compare.le(r,unit)
+  both:bool = bool.and(p_ok,r_ok)
+  w_ok:bool = compare.le(cash,cap)
+  domain:bool = bool.and(both,w_ok)
+  branch domain limits(y,p,r,cash,unit,cap) error()
+block limits(dest:mutbuf,base:u64,want:u64,fund:u64,q:u64,q2:u64)
+  zero:u64 = const() {"value":0}
+  small:u64 = const() {"value":8388607}
+  nextsmall:u64 = const() {"value":8388608}
+  big:u64 = const() {"value":13981013}
+  nextbig:u64 = const() {"value":13981014}
+  first:bool = compare.le(base,small)
+  last:bool = compare.gt(base,big)
+  l1:u64 = select(first,zero,nextsmall)
+  l:u64 = select(last,nextbig,l1)
+  u1:u64 = select(first,small,big)
+  u:u64 = select(last,q,u1)
+  toolow:bool = compare.lt(want,l)
+  toohigh:bool = compare.gt(want,u)
+  tmp:u64 = select(toolow,l,want)
+  goal:u64 = select(toohigh,u,tmp)
+  falls:bool = compare.lt(goal,base)
+  beta:u64 = int.sub.checked(q,base)
+  reverse:u64 = int.sub.checked(q,goal)
+  low:u64 = select(falls,beta,base)
+  high:u64 = select(falls,reverse,goal)
+  startloss:u64 = int.mul.checked(low,low)
+  maxloss:u64 = int.add.checked(startloss,fund)
+  jump loop(dest,base,fund,q,q2,falls,maxloss,low,high)
+block loop(a:mutbuf,b:u64,w:u64,v:u64,c:u64,flip:bool,budget:u64,lo:u64,hi:u64)
+  one:u64 = const() {"value":1}
+  two:u64 = const() {"value":2}
+  total:u64 = int.add.checked(lo,hi)
+  above:u64 = int.add.checked(total,one)
+  mid:u64 = int.div.checked(above,two)
+  square:u64 = int.mul.checked(mid,mid)
+  allow:bool = compare.le(square,budget)
+  cut:u64 = select(allow,one,mid)
+  prev:u64 = int.sub.checked(cut,one)
+  top:u64 = select(allow,hi,prev)
+  bottom:u64 = select(allow,mid,lo)
+  endloop:bool = compare.eq(top,bottom)
+  branch endloop emit(a,b,w,v,c,flip,bottom) loop(a,b,w,v,c,flip,budget,bottom,top)
+block emit(out:mutbuf,old:u64,purse:u64,s:u64,limit:u64,invert:bool,z:u64)
+  mirror:u64 = int.sub.checked(s,z)
+  value:u64 = select(invert,mirror,z)
+  p1:u64 = int.sub.checked(s,old)
+  y1:u64 = int.sub.checked(s,value)
+  a0:u64 = int.mul.checked(old,old)
+  a1:u64 = int.mul.checked(p1,p1)
+  s0:u64 = int.add.checked(purse,a0)
+  s1:u64 = int.add.checked(purse,a1)
+  b0:u64 = int.mul.checked(value,value)
+  b1:u64 = int.mul.checked(y1,y1)
+  c0:u64 = int.sub.checked(s0,b0)
+  c1:u64 = int.sub.checked(s1,b1)
+  large0:bool = compare.gt(c0,limit)
+  large1:bool = compare.gt(c1,limit)
+  after0:u64 = select(large0,limit,c0)
+  after1:u64 = select(large1,limit,c1)
+  off0:usize = const() {"value":0}
+  off1:usize = const() {"value":8}
+  off2:usize = const() {"value":16}
+  _ = buffer.store.u64.le(out,off0,value)
+  _ = buffer.store.u64.le(out,off1,after0)
+  _ = buffer.store.u64.le(out,off2,after1)
+  good:u32 = const() {"value":0}
+  ret(good)
+block error()
+  bad:u32 = const() {"value":1}
+  ret(bad)
+end
