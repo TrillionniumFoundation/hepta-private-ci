@@ -1,0 +1,453 @@
+{
+  "desktop": {
+    "argv": [
+      "cell::archive::tests::partial_physical_reservation_keeps_complete_pending_root_across_restart",
+      "--exact",
+      "--nocapture",
+      "--test-threads=1"
+    ],
+    "arms": {
+      "A": {
+        "blobs": [
+          "f4fdacb2d186172244f403e948d42175f45496a6",
+          "0033aaf4e6ceb3a2f8d63d4c707e2e71699bb80b"
+        ],
+        "cargo": "cargo 1.95.0 (f2d3ce0bd 2026-03-21)",
+        "case_sha256": "9432bc90659316e65e3b84656ca1c3f5c178168ec5f75d0f78e0f348bd297879",
+        "files": 5692,
+        "free_after_copy": 38785679360,
+        "lock": "86aa87b12d7299990b368a0c07b1236bce99b1f43c5f58482c2adf0266f9a25e",
+        "preflight": "PASS",
+        "rustc": "rustc 1.95.0 (59807616e 2026-04-14)",
+        "staged": "PASS",
+        "tree": "538f5baf08762f5d5a1ca34b44334ee6a2001b1b"
+      },
+      "B": {
+        "blobs": [
+          "cd9ad3b324e19ad96a4cb893b2c10cfe6a063a24",
+          "d4633c7dbf902990bb39fed7fa01bdc06d7aaa3f"
+        ],
+        "cargo": "cargo 1.95.0 (f2d3ce0bd 2026-03-21)",
+        "case_sha256": "9432bc90659316e65e3b84656ca1c3f5c178168ec5f75d0f78e0f348bd297879",
+        "files": 5692,
+        "free_after_copy": 38770671616,
+        "lock": "86aa87b12d7299990b368a0c07b1236bce99b1f43c5f58482c2adf0266f9a25e",
+        "preflight": "PASS",
+        "rustc": "rustc 1.95.0 (59807616e 2026-04-14)",
+        "staged": "PASS",
+        "tree": "bbbf433552c6e4d97db6611fef04d861b7695c49"
+      }
+    },
+    "binary_refs": {
+      "A": {
+        "bytes": 159099672,
+        "name": "trnm_data_availability-393d9a643b9d133a",
+        "sha256": "fb5dbb34122bcad5dfe5ffd788bd9ae1239939a1fa8e9bdfc110352d29593220",
+        "tree": "538f5baf08762f5d5a1ca34b44334ee6a2001b1b"
+      },
+      "B": {
+        "bytes": 159141768,
+        "name": "trnm_data_availability-393d9a643b9d133a",
+        "sha256": "8aa76008f3d5b31a4695c0b1dc6cad781d78e5f3296f53e3bcaa041564ce2940",
+        "tree": "bbbf433552c6e4d97db6611fef04d861b7695c49"
+      }
+    },
+    "cases": [
+      {
+        "arm": "A",
+        "bytes": 220,
+        "failure": null,
+        "filtered": 983,
+        "harness_s": "2.08",
+        "index": 0,
+        "passed": true,
+        "rc": 0,
+        "sha256": "e857193bc51a4e7ff33f93a8696cf740aac7bd56551a93048f08611c000034d3"
+      },
+      {
+        "arm": "B",
+        "bytes": 220,
+        "failure": null,
+        "filtered": 984,
+        "harness_s": "1.88",
+        "index": 1,
+        "passed": true,
+        "rc": 0,
+        "sha256": "df40c94098c5bec76098e43e1946192e7a107d60d2faed471e3aa87302a5ac77"
+      },
+      {
+        "arm": "B",
+        "bytes": 220,
+        "failure": null,
+        "filtered": 984,
+        "harness_s": "2.31",
+        "index": 2,
+        "passed": true,
+        "rc": 0,
+        "sha256": "132eef99803a7e89422a1adad5c5ce37363e7b7e1d857db2ce523d040ddf7c2c"
+      },
+      {
+        "arm": "A",
+        "bytes": 220,
+        "failure": null,
+        "filtered": 983,
+        "harness_s": "3.07",
+        "index": 3,
+        "passed": true,
+        "rc": 0,
+        "sha256": "2da6f5f48547a0d098c3d5d3eb65d33af5c239a4e762e38b2b996ffdca338490"
+      }
+    ],
+    "filesystem": "ext4 8:2",
+    "first_each": [
+      {
+        "arm": "A",
+        "bytes": 220,
+        "failure": null,
+        "filtered": 983,
+        "harness_s": "2.08",
+        "index": 0,
+        "passed": true,
+        "rc": 0,
+        "sha256": "e857193bc51a4e7ff33f93a8696cf740aac7bd56551a93048f08611c000034d3"
+      },
+      {
+        "arm": "B",
+        "bytes": 220,
+        "failure": null,
+        "filtered": 984,
+        "harness_s": "1.88",
+        "index": 1,
+        "passed": true,
+        "rc": 0,
+        "sha256": "df40c94098c5bec76098e43e1946192e7a107d60d2faed471e3aa87302a5ac77"
+      }
+    ],
+    "passed_of_two": {
+      "A": 2,
+      "B": 2
+    },
+    "selector": "cell::archive::tests::partial_physical_reservation_keeps_complete_pending_root_across_restart"
+  },
+  "historical": {
+    "cases": {
+      "cell::archive::tests::partial_physical_reservation_keeps_complete_pending_root_across_restart": [
+        {
+          "bytes": 220,
+          "failure": null,
+          "file": "0-0-0.log",
+          "filtered": 975,
+          "harness_s": "0.85",
+          "passed": true,
+          "sha256": "52166668c09a438fdc3a88ef2d3c045a778fe2101e577b18ac3a66df6df59edf"
+        },
+        {
+          "bytes": 220,
+          "failure": null,
+          "file": "0-0-1.log",
+          "filtered": 976,
+          "harness_s": "1.08",
+          "passed": true,
+          "sha256": "3abf0834ec0f3ad1b18a6e1d36111caf1a53b52c5249e5186467efcdd6342482"
+        },
+        {
+          "bytes": 220,
+          "failure": null,
+          "file": "0-0-2.log",
+          "filtered": 976,
+          "harness_s": "1.04",
+          "passed": true,
+          "sha256": "e8b5e97cbbaa398edc44341f6e20f53e84e10cbf8e66437d85ed0c2d3199aa0f"
+        },
+        {
+          "bytes": 220,
+          "failure": null,
+          "file": "0-0-3.log",
+          "filtered": 975,
+          "harness_s": "0.81",
+          "passed": true,
+          "sha256": "849d0edfede5734de040a0a610f8c5e20d55e1268a56e54c7a492f14cc94777b"
+        },
+        {
+          "bytes": 220,
+          "failure": null,
+          "file": "1-0-0.log",
+          "filtered": 976,
+          "harness_s": "5.55",
+          "passed": true,
+          "sha256": "1ee9899452a3804275857d270520b07eda8d65d369d8959f8b23bebae9f6d3f0"
+        },
+        {
+          "bytes": 652,
+          "failure": "crates/trnm-data-availability/src/cell/archive_tests.rs:469:5:\nInvalid(\"archive operation deadline\")\n",
+          "file": "1-0-1.log",
+          "filtered": 975,
+          "harness_s": "7.34",
+          "passed": false,
+          "sha256": "3ec1d9bb09ddf365fdf50407bd31f42df72098e85205a18525e1be0e31dcac0b"
+        },
+        {
+          "bytes": 652,
+          "failure": "crates/trnm-data-availability/src/cell/archive_tests.rs:469:5:\nInvalid(\"archive operation deadline\")\n",
+          "file": "1-0-2.log",
+          "filtered": 975,
+          "harness_s": "9.47",
+          "passed": false,
+          "sha256": "a41484db71d9cc351f706c2cf81b60bfd1423d1f0c201875324dd926a9f11f64"
+        },
+        {
+          "bytes": 652,
+          "failure": "crates/trnm-data-availability/src/cell/archive_tests.rs:469:5:\nInvalid(\"archive operation deadline\")\n",
+          "file": "1-0-3.log",
+          "filtered": 976,
+          "harness_s": "8.01",
+          "passed": false,
+          "sha256": "bb9270a71ef9e6ce795b9495fc5a4d7d9f3caa961120004a10e9ee2885c10b9d"
+        }
+      ],
+      "cell::discovery::tests::discovery_and_cell_requests_share_original_connection_and_actual_byte_budgets": [
+        {
+          "bytes": 1434,
+          "failure": null,
+          "file": "0-1-0.log",
+          "filtered": 976,
+          "harness_s": "1.15",
+          "passed": true,
+          "sha256": "ea3a06551606fcec354ec12ed0d1d8c2eba880f71dd232724be4cfffcd9f32c7"
+        },
+        {
+          "bytes": 1434,
+          "failure": null,
+          "file": "0-1-1.log",
+          "filtered": 975,
+          "harness_s": "1.25",
+          "passed": true,
+          "sha256": "13ba0ac38d5acdea9210bdf1fbb5f0dfad73280223975df760e4327b6c516557"
+        },
+        {
+          "bytes": 1434,
+          "failure": null,
+          "file": "0-1-2.log",
+          "filtered": 975,
+          "harness_s": "1.32",
+          "passed": true,
+          "sha256": "7892b8c05683d30bdc2926e01c03d2068f09e3caa704590d0152b972d5a1739f"
+        },
+        {
+          "bytes": 1434,
+          "failure": null,
+          "file": "0-1-3.log",
+          "filtered": 976,
+          "harness_s": "1.30",
+          "passed": true,
+          "sha256": "3b74a1e8db6a3a352ca901c45b1d483b80f8f1ffc4c42d1a4c5854407d0c3152"
+        },
+        {
+          "bytes": 1437,
+          "failure": null,
+          "file": "1-1-0.log",
+          "filtered": 975,
+          "harness_s": "3.23",
+          "passed": true,
+          "sha256": "9d87dbeda8a8bb0a3847b6c32baf7e80d9733db13bae96050f6164d6136f797a"
+        },
+        {
+          "bytes": 2178,
+          "failure": "crates/trnm-data-availability/src/cell/discovery/tests.rs:462:9:\nassertion `left == right` failed\n  left: 0\n right: 1\n",
+          "file": "1-1-1.log",
+          "filtered": 976,
+          "harness_s": "4.41",
+          "passed": false,
+          "sha256": "6765d4c8d06c9181b08c55d3caf7cd80aea6589011931c62262cd9ac85658730"
+        },
+        {
+          "bytes": 927,
+          "failure": "crates/trnm-data-availability/src/cell/discovery/tests.rs:427:89:\ncalled `Result::unwrap()` on an `Err` value: Io(Os { code: 11, kind: WouldBlock, message: \"Resource temporarily unavailable\" })\n",
+          "file": "1-1-2.log",
+          "filtered": 976,
+          "harness_s": "5.81",
+          "passed": false,
+          "sha256": "ff4a58f96cb02b3dd67f28fa45a4ffb2c9fadb250063fdb05c4d131d5969ce67"
+        },
+        {
+          "bytes": 2175,
+          "failure": "crates/trnm-data-availability/src/cell/discovery/tests.rs:462:9:\nassertion `left == right` failed\n  left: 0\n right: 1\n",
+          "file": "1-1-3.log",
+          "filtered": 975,
+          "harness_s": "6.01",
+          "passed": false,
+          "sha256": "2c460096637468ceee53dac170e12de8e1d9888b7725986c06fcac2db2b35ac9"
+        }
+      ],
+      "cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_initial_128_profile_accepts_complete_65_and_128_chunk_catalogs": [
+        {
+          "bytes": 836,
+          "failure": "crates/trnm-data-availability/src/cell/version_retention/tests/shard_plan_capacity.rs:193:10:\ncalled `Result::unwrap()` on an `Err` value: CacheWriterBusy\n",
+          "file": "0-2-0.log",
+          "filtered": 975,
+          "harness_s": "32.02",
+          "passed": false,
+          "sha256": "eb6e16d5f45f7a723d44bde98cbaf541228bc28f9dc6822a9542d549a8e148cd"
+        },
+        {
+          "bytes": 264,
+          "failure": null,
+          "file": "0-2-1.log",
+          "filtered": 976,
+          "harness_s": "29.89",
+          "passed": true,
+          "sha256": "8375cc822a778153781b193d9dddc4b3716d2eb2b7057cfdff287e3d3537579a"
+        },
+        {
+          "bytes": 854,
+          "failure": "crates/trnm-data-availability/src/cell/version_retention/tests/shard_plan_capacity.rs:193:10:\ncalled `Result::unwrap()` on an `Err` value: Invalid(\"RS46 provider deadline\")\n",
+          "file": "0-2-2.log",
+          "filtered": 976,
+          "harness_s": "27.58",
+          "passed": false,
+          "sha256": "1843bfc444c529b8224187798bca4f7e8128152cb5f02bc1e8b3e949884a08d6"
+        },
+        {
+          "bytes": 854,
+          "failure": "crates/trnm-data-availability/src/cell/version_retention/tests/shard_plan_capacity.rs:193:10:\ncalled `Result::unwrap()` on an `Err` value: Invalid(\"RS46 provider deadline\")\n",
+          "file": "0-2-3.log",
+          "filtered": 975,
+          "harness_s": "31.90",
+          "passed": false,
+          "sha256": "2cf4961312c6557ac9132e48025907815b3f5e8658bf5dcc43f5e10c4fcf392c"
+        },
+        {
+          "bytes": 854,
+          "failure": "crates/trnm-data-availability/src/cell/version_retention/tests/shard_plan_capacity.rs:193:10:\ncalled `Result::unwrap()` on an `Err` value: Invalid(\"RS46 provider deadline\")\n",
+          "file": "1-2-0.log",
+          "filtered": 976,
+          "harness_s": "23.44",
+          "passed": false,
+          "sha256": "ea4c7fcbee9fb0c8e3b9b5f1da83ff0872e0d299a812018cfe3fe5d446234ebc"
+        },
+        {
+          "bytes": 836,
+          "failure": "crates/trnm-data-availability/src/cell/version_retention/tests/shard_plan_capacity.rs:193:10:\ncalled `Result::unwrap()` on an `Err` value: CacheWriterBusy\n",
+          "file": "1-2-1.log",
+          "filtered": 975,
+          "harness_s": "29.63",
+          "passed": false,
+          "sha256": "e18d558455a0e0f06f34d64712e31a97983070757984acb0e2970d94d598e3c1"
+        },
+        {
+          "bytes": 854,
+          "failure": "crates/trnm-data-availability/src/cell/version_retention/tests/shard_plan_capacity.rs:193:10:\ncalled `Result::unwrap()` on an `Err` value: Invalid(\"RS46 provider deadline\")\n",
+          "file": "1-2-2.log",
+          "filtered": 975,
+          "harness_s": "62.85",
+          "passed": false,
+          "sha256": "3e56be9e5d0acaedf3808c25983319d858db03371b94bfb437330b8d93698965"
+        },
+        {
+          "bytes": 836,
+          "failure": "crates/trnm-data-availability/src/cell/version_retention/tests/shard_plan_capacity.rs:193:10:\ncalled `Result::unwrap()` on an `Err` value: CacheWriterBusy\n",
+          "file": "1-2-3.log",
+          "filtered": 976,
+          "harness_s": "53.81",
+          "passed": false,
+          "sha256": "4b36c6eac01bbaf9fd2ee5275a46b48327af8aee783acbfdaa01f9a30d5b3426"
+        }
+      ]
+    },
+    "passed_of_eight": [
+      5,
+      5,
+      1
+    ],
+    "selectors": [
+      "cell::archive::tests::partial_physical_reservation_keeps_complete_pending_root_across_restart",
+      "cell::discovery::tests::discovery_and_cell_requests_share_original_connection_and_actual_byte_budgets",
+      "cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_initial_128_profile_accepts_complete_65_and_128_chunk_catalogs"
+    ]
+  },
+  "inputs": {
+    "assertion_columns": [
+      "transactional",
+      "outside",
+      "hits",
+      "inserts"
+    ],
+    "assertion_values": {
+      "control": [
+        [
+          3,
+          2,
+          4,
+          1
+        ],
+        [
+          4,
+          3,
+          7,
+          0
+        ],
+        [
+          6,
+          4,
+          9,
+          1
+        ],
+        [
+          6,
+          5,
+          11,
+          0
+        ]
+      ],
+      "source": [
+        [
+          1,
+          2,
+          3,
+          1
+        ],
+        [
+          2,
+          3,
+          5,
+          0
+        ],
+        [
+          4,
+          4,
+          8,
+          1
+        ],
+        [
+          4,
+          5,
+          9,
+          0
+        ]
+      ]
+    },
+    "blobs": {
+      "base": [
+        "f4fdacb2d186172244f403e948d42175f45496a6",
+        "0033aaf4e6ceb3a2f8d63d4c707e2e71699bb80b"
+      ],
+      "control": [
+        "5137d104d8ba90e134dc8b00b451b5ff57deeb64",
+        "26d21825dbb4a58abde9980cb1fa600f52dd48c6"
+      ],
+      "source": [
+        "cd9ad3b324e19ad96a4cb893b2c10cfe6a063a24",
+        "d4633c7dbf902990bb39fed7fa01bdc06d7aaa3f"
+      ]
+    },
+    "case_sha256": "9432bc90659316e65e3b84656ca1c3f5c178168ec5f75d0f78e0f348bd297879",
+    "patch_sha256": {
+      "control": "3742ae03079d578fb7893e85d6c41390647f2ab1f10d25445be1fb388c17195c",
+      "source": "a84cdeb2c8bfd046fd16f030c15c941f4ceaa69d67dc970bd1313273127f80d3"
+    },
+    "trees": {
+      "A": "538f5baf08762f5d5a1ca34b44334ee6a2001b1b",
+      "B": "bbbf433552c6e4d97db6611fef04d861b7695c49"
+    }
+  }
+}

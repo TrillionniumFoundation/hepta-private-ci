@@ -1,0 +1,27 @@
+
+running 1 test
+test cell::discovery::tests::discovery_and_cell_requests_share_original_connection_and_actual_byte_budgets ... cell_discovery phase=exchange ordinal=1 kind=2 last_stage=complete elapsed_ns=54459116 received_bytes=41 failure=None
+cell_discovery phase=exchange ordinal=1 kind=1 last_stage=complete elapsed_ns=59693494 received_bytes=345 failure=None
+cell_discovery phase=bootstrap round=0 source=0 elapsed_ns=59775765 complete=true failure=None
+cell_discovery phase=record_validation round=0 source=0 slot=0 accepted=true failure=None
+cell_discovery phase=selection candidates=1 observation=CellDiscoveryObservationV1 { connection_attempts: 1, received_response_bytes: 345, record_validation_attempts: 1, rejected_records: 0, capacity_rejections: 0, rejected_bootstraps: 0 }
+cell_discovery phase=exchange ordinal=1 kind=1 last_stage=reply_header elapsed_ns=205821168 received_bytes=0 failure=Some(("io", Some(WouldBlock), Some(11)))
+cell_discovery phase=bootstrap round=0 source=0 elapsed_ns=205912771 complete=false failure=Some(("io", Some(WouldBlock), Some(11)))
+cell_discovery phase=exchange ordinal=2 kind=1 last_stage=reply_header elapsed_ns=207880901 received_bytes=0 failure=Some(("io", Some(WouldBlock), Some(11)))
+cell_discovery phase=bootstrap round=1 source=0 elapsed_ns=392409125 complete=false failure=Some(("io", Some(WouldBlock), Some(11)))
+cell_discovery phase=selection candidates=0 observation=CellDiscoveryObservationV1 { connection_attempts: 2, received_response_bytes: 0, record_validation_attempts: 0, rejected_records: 0, capacity_rejections: 0, rejected_bootstraps: 2 }
+
+thread 'cell::discovery::tests::discovery_and_cell_requests_share_original_connection_and_actual_byte_budgets' (486685) panicked at crates/trnm-data-availability/src/cell/discovery/tests.rs:462:9:
+assertion `left == right` failed
+  left: 0
+ right: 1
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+
+failures:
+
+failures:
+    cell::discovery::tests::discovery_and_cell_requests_share_original_connection_and_actual_byte_budgets
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 975 filtered out; finished in 6.01s
+

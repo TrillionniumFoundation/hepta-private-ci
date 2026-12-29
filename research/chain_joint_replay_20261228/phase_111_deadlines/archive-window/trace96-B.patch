@@ -1,0 +1,346 @@
+diff --git a/trillionnium/crates/trnm-data-availability/src/cell/archive.rs b/trillionnium/crates/trnm-data-availability/src/cell/archive.rs
+index cd9ad3b324e19ad96a4cb893b2c10cfe6a063a24..32d45fc4c22f3eb30f340c3adf9d071cdce40e69 100644
+--- a/trillionnium/crates/trnm-data-availability/src/cell/archive.rs
++++ b/trillionnium/crates/trnm-data-availability/src/cell/archive.rs
+@@ -440,6 +440,8 @@
+         self.check(deadline)?;
+         contract.validate(&self.config)?;
+         check_deadline(deadline)?;
++        #[cfg(test)]
++        tests::meter96::mark("intent_begin");
+         write_catalog_until(&mut self.catalog, deadline, |tx| {
+             let before = audit_catalog(tx, &self.config, deadline, Some(&contract))?;
+             if let Some(prior) = before.target {
+@@ -504,8 +506,12 @@
+                     all_operations.len() <= self.config.retention.maximum_obligations as usize,
+                     "archive physical record capacity",
+                 )?;
++                #[cfg(test)]
++                tests::meter96::first("preflight_begin");
+                 self.retention
+                     .check_reservation_set(&contract.objects, deadline)?;
++                #[cfg(test)]
++                tests::meter96::first("write_begin");
+                 write_row(
+                     tx,
+                     &DutyRow {
+@@ -523,12 +529,16 @@
+                 "archive intent readback",
+             )
+         })?;
++        #[cfg(test)]
++        tests::meter96::mark("intent_return");
+         self.check(deadline)?;
+         let durable = required_row(&self.catalog, &self.config, contract.operation)?;
+         require(
+             durable.contract == contract && durable.status != 2,
+             "archive intent readback",
+         )?;
++        #[cfg(test)]
++        tests::meter96::mark("intent_reread");
+         let objects = if BATCHED {
+             self.retention.reserve_catalog_objects_batched(
+                 &contract.objects,
+@@ -539,7 +549,11 @@
+             let mut objects = Vec::with_capacity(contract.objects.len());
+             for object in &contract.objects {
+                 check_deadline(deadline)?;
++                #[cfg(test)]
++                tests::meter96::mark("physical_begin");
+                 let readback = self.retention.reserve_until(object.clone(), deadline)?;
++                #[cfg(test)]
++                tests::meter96::mark("physical_ok");
+                 require(!readback.retired, "archive physical object retired")?;
+                 objects.push(readback);
+             }
+@@ -1024,16 +1038,28 @@
+         .busy_timeout(original_busy.min(deadline.saturating_duration_since(Instant::now())))?;
+     let result = (|| {
+         check_deadline(deadline)?;
++        #[cfg(test)]
++        tests::meter96::mark("catalog_begin");
+         let transaction =
+             connection.transaction_with_behavior(rusqlite::TransactionBehavior::Immediate)?;
++        #[cfg(test)]
++        tests::meter96::mark("catalog_acquired");
+         check_deadline(deadline)?;
+         let result = write(&transaction)?;
++        #[cfg(test)]
++        tests::meter96::mark("catalog_body_ok");
+         check_deadline(deadline)?;
+         transaction
+             .busy_timeout(original_busy.min(deadline.saturating_duration_since(Instant::now())))?;
+         check_deadline(deadline)?;
++        #[cfg(test)]
++        tests::meter96::mark("catalog_commit");
+         transaction.commit()?;
+-        check_deadline(deadline)?;
++        #[cfg(test)]
++        tests::meter96::mark("catalog_committed");
++        check_deadline(deadline)?;
++        #[cfg(test)]
++        tests::meter96::mark("catalog_on_time");
+         Ok(result)
+     })();
+     connection.busy_timeout(original_busy)?;
+@@ -1158,6 +1184,8 @@
+         ids.push(id);
+     }
+     check_deadline(deadline)?;
++    #[cfg(test)]
++    tests::meter96::first("scan_done");
+     Ok(CatalogAudit { ids, target })
+ }
+ 
+@@ -1166,6 +1194,12 @@
+     config: &CellReleaseRetentionConfigV2,
+     operation: CellDigestV1,
+ ) -> CellResultV1<Option<DutyRow>> {
++    #[cfg(test)]
++    tests::meter96::first(if connection.is_autocommit() {
++        "outside_lookup"
++    } else {
++        "transaction_lookup"
++    });
+     let raw = connection.query_row(
+         "SELECT funding,CASE WHEN length(wire) BETWEEN 1 AND 4194304 THEN wire ELSE NULL END,status,checksum FROM release_duties WHERE operation=?1",
+         [operation.as_slice()],
+@@ -1174,6 +1208,8 @@
+     #[cfg(test)]
+     tests::observe_duty_lookup(connection.is_autocommit(), raw.is_some());
+     let Some((funding, wire, status, checksum)) = raw else {
++        #[cfg(test)]
++        tests::meter96::first("lookup_miss");
+         return Ok(None);
+     };
+     let wire = wire.ok_or(CellErrorV1::Invalid("archive contract size"))?;
+@@ -1185,6 +1221,8 @@
+             && checksum == row_checksum(&wire, status),
+         "archive row integrity",
+     )?;
++    #[cfg(test)]
++    tests::meter96::first("lookup_hit");
+     Ok(Some(DutyRow { contract, status }))
+ }
+ 
+@@ -1222,6 +1260,8 @@
+         )?
+     };
+     require(changed == 1, "archive catalog write")?;
++    #[cfg(test)]
++    tests::meter96::first("raw_readback");
+     let actual: (Vec<u8>, Vec<u8>, u8, Vec<u8>) = connection.query_row(
+         "SELECT funding,wire,status,checksum FROM release_duties WHERE operation=?1",
+         [row.contract.operation.as_slice()],
+@@ -1276,3 +1316,8 @@
+ #[cfg(test)]
+ #[path = "archive_tests.rs"]
+ mod tests;
++
++#[cfg(test)]
++pub(super) fn mark_physical96(label: &'static str) {
++    tests::meter96::first(label);
++}
+diff --git a/trillionnium/crates/trnm-data-availability/src/cell/archive_tests.rs b/trillionnium/crates/trnm-data-availability/src/cell/archive_tests.rs
+index d4633c7dbf902990bb39fed7fa01bdc06d7aaa3f..b03a1b5949fa5f5a80e0c4eea06dd650543f3c0d 100644
+--- a/trillionnium/crates/trnm-data-availability/src/cell/archive_tests.rs
++++ b/trillionnium/crates/trnm-data-availability/src/cell/archive_tests.rs
+@@ -446,11 +446,14 @@
+ 
+ #[test]
+ fn partial_physical_reservation_keeps_complete_pending_root_across_restart() {
++    let _archive96 = meter96::Scope::begin();
+     let directory = tempfile::tempdir().unwrap();
+     let (source, duty) = fixture(directory.path());
++    meter96::mark("fixture_ready");
+     let path = directory.path().join("archive");
+     let cfg = config(12_288);
+     let mut store = CellReleaseRetentionStoreV2::create(&path, cfg.clone()).unwrap();
++    meter96::mark("archive_created");
+     // A legal existing first member plus real physical-writer contention.
+     // The public release call must persist its complete intent, then fail its
+     // bounded physical reservation instead of manufacturing an ACK or retry.
+@@ -458,13 +461,17 @@
+         .retention
+         .reserve_until(duty.objects[0].clone(), deadline())
+         .unwrap();
++    meter96::mark("first_object");
+     let foreign = Connection::open(path.join("objects/retention.sqlite")).unwrap();
+     foreign.execute_batch("BEGIN IMMEDIATE").unwrap();
+     let started = Instant::now();
++    meter96::mark_at("attempt", started);
+     let result = store.reserve_release(duty.clone(), started + Duration::from_millis(100));
+     let elapsed = started.elapsed();
++    meter96::mark_at("returned", started + elapsed);
+     foreign.execute_batch("ROLLBACK").unwrap();
+     drop(foreign);
++    meter96::mark("foreign_released");
+     let error = result.unwrap_err();
+     assert!(
+         matches!(
+@@ -477,6 +484,7 @@
+         ),
+         "{error:?}"
+     );
++    meter96::mark("expected_busy");
+     assert!(
+         elapsed < Duration::from_millis(600),
+         "{elapsed:?}: {error:?}"
+@@ -486,8 +494,11 @@
+     assert_eq!(row.contract.objects.len(), 3);
+     let first = physical_rows(&path);
+     assert_eq!(first.len(), 1);
++    meter96::mark("pending_checked");
+     drop(store);
++    meter96::mark("reopen_begin");
+     let mut store = CellReleaseRetentionStoreV2::open(&path, cfg).unwrap();
++    meter96::mark("reopen_end");
+     assert!(matches!(
+         store.retire_release(duty.operation, 1000, deadline()),
+         Err(CellErrorV1::Invalid("archive pending duty"))
+@@ -501,21 +512,26 @@
+         ));
+     }
+     assert_eq!(store.contract(duty.operation, deadline()).unwrap(), duty);
++    meter96::mark("resume_begin");
+     let resumed = store.reserve_release(duty.clone(), deadline()).unwrap();
++    meter96::mark("resume_end");
+     assert!(!resumed.acknowledged);
+     assert_eq!(resumed.objects.len(), 3);
+     let rows = physical_rows(&path);
+     assert_eq!(rows.len(), 3);
+     assert!(rows.contains(&first[0]));
++    meter96::mark("ack_begin");
+     assert!(
+         store
+             .acknowledge_release(duty.operation, &source, deadline())
+             .unwrap()
+             .acknowledged
+     );
++    meter96::mark("ack_end");
+     store
+         .retire_release(duty.operation, 10, deadline())
+         .unwrap();
++    meter96::mark("duty_retired");
+     for object in &duty.objects {
+         assert!(
+             store
+@@ -524,6 +540,7 @@
+                 .retired
+         );
+     }
++    meter96::mark("all_retired");
+ }
+ 
+ #[test]
+@@ -1765,6 +1782,84 @@
+     );
+ }
+ 
++// Installed by the single archive restart test only. Buffer on the calling
++// thread until after the bounds and assertions (also during unwinding).
++pub(super) mod meter96 {
++    use std::{cell::RefCell, time::Instant};
++
++    struct Trace {
++        start: Instant,
++        events: Vec<(&'static str, u64)>,
++        lost: usize,
++        first: bool,
++    }
++
++    thread_local! {
++        static LOG: RefCell<Option<Trace>> = const { RefCell::new(None) };
++    }
++
++    pub(super) struct Scope;
++
++    impl Scope {
++        pub(super) fn begin() -> Option<Self> {
++            if std::env::var_os("TRNM_TRACE_ARCHIVE96").as_deref()
++                != Some(std::ffi::OsStr::new("1"))
++            {
++                return None;
++            }
++            let events = Vec::with_capacity(128);
++            LOG.with(|log| {
++                *log.borrow_mut() = Some(Trace {
++                    start: Instant::now(),
++                    events,
++                    lost: 0,
++                    first: false,
++                });
++            });
++            Some(Self)
++        }
++    }
++
++    pub(in crate::cell::archive) fn mark(label: &'static str) {
++        mark_at(label, Instant::now());
++    }
++
++    pub(super) fn mark_at(label: &'static str, now: Instant) {
++        LOG.with(|log| {
++            if let Some(trace) = log.borrow_mut().as_mut() {
++                match label {
++                    "attempt" => trace.first = true,
++                    "returned" => trace.first = false,
++                    _ => {}
++                }
++                if trace.events.len() < 128 {
++                    trace.events.push((label, now.duration_since(trace.start).as_nanos() as u64));
++                } else {
++                    trace.lost += 1;
++                }
++            }
++        });
++    }
++
++    pub(in crate::cell::archive) fn first(label: &'static str) {
++        let enabled = LOG.with(|log| log.borrow().as_ref().is_some_and(|trace| trace.first));
++        if enabled {
++            mark(label);
++        }
++    }
++
++    impl Drop for Scope {
++        fn drop(&mut self) {
++            if let Some(trace) = LOG.with(|log| log.borrow_mut().take()) {
++                eprintln!("ARCH96 {}", serde_json::json!({
++                    "events": trace.events, "lost": trace.lost, "pid": std::process::id(),
++                    "panicking": std::thread::panicking(),
++                }));
++            }
++        }
++    }
++}
++
+ #[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
+ struct DutyLookups {
+     transactional: usize,
+diff --git a/trillionnium/crates/trnm-data-availability/src/cell/retention.rs b/trillionnium/crates/trnm-data-availability/src/cell/retention.rs
+index 3b3646771524e00cbae2a4205a062cb25034b8c1..427a490ffd7503d4ea1a2982f36890a45fca09d7 100644
+--- a/trillionnium/crates/trnm-data-availability/src/cell/retention.rs
++++ b/trillionnium/crates/trnm-data-availability/src/cell/retention.rs
+@@ -1891,8 +1891,12 @@
+     )?;
+     let result = (|| {
+         control.check()?;
++        #[cfg(test)]
++        super::archive::mark_physical96("physical_lock_begin");
+         let transaction =
+             connection.transaction_with_behavior(rusqlite::TransactionBehavior::Immediate)?;
++        #[cfg(test)]
++        super::archive::mark_physical96("physical_lock_acquired");
+         control.check()?;
+         let value = write(&transaction, control)?;
+         control.check()?;
+@@ -1904,6 +1908,8 @@
+         control.check()?;
+         Ok(value)
+     })();
++    #[cfg(test)]
++    super::archive::mark_physical96("physical_tx_return");
+     connection.busy_timeout(original_busy)?;
+     result
+ }

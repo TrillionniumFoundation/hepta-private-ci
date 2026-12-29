@@ -1,0 +1,16 @@
+
+running 1 test
+test cell::discovery::tests::discovery_and_cell_requests_share_original_connection_and_actual_byte_budgets ... cell_discovery phase=exchange ordinal=1 kind=2 last_stage=reply_header elapsed_ns=208308482 received_bytes=0 failure=Some(("io", Some(WouldBlock), Some(11)))
+
+thread 'cell::discovery::tests::discovery_and_cell_requests_share_original_connection_and_actual_byte_budgets' (486518) panicked at crates/trnm-data-availability/src/cell/discovery/tests.rs:427:89:
+called `Result::unwrap()` on an `Err` value: Io(Os { code: 11, kind: WouldBlock, message: "Resource temporarily unavailable" })
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+
+failures:
+
+failures:
+    cell::discovery::tests::discovery_and_cell_requests_share_original_connection_and_actual_byte_budgets
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 976 filtered out; finished in 5.81s
+

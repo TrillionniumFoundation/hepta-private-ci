@@ -1,0 +1,105 @@
+from pathlib import Path
+program = (Path(__file__).resolve().parent / 'run96.py').read_text()
+from pathlib import Path
+import os,json,hashlib,shutil,subprocess,time
+base=Path.cwd(); dst=base/'step96/archive'; orig=base/'step81/pinned91/source'
+os.environ.update(GIT_OPTIONAL_LOCKS='0',GIT_ALLOW_PROTOCOL='',GIT_NO_LAZY_FETCH='1')
+def need(ok,e):
+ if not ok:raise ValueError(e)
+def sha(b):return hashlib.sha256(b).hexdigest()
+def get(f):return json.loads((dst/'records'/f).read_bytes())
+def available():return shutil.disk_usage(base).free
+
+os.umask(0o077)
+def blob(data):return hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()
+def cmd(path,*args):return subprocess.check_output(args,cwd=path).decode()
+def gate(src,mode='--dev'):
+ d=json.loads(cmd(src,'bash','scripts/project-preflight.sh',mode))
+ need(d['result']=='PASS','preflight')
+ return d['result']
+def record(file,data):
+ with file.open('x')as f:f.write(data if isinstance(data,str)else json.dumps(data,sort_keys=True,indent=2)+'\n')
+def inventory(src):
+ result={}
+ for row in cmd(src,'git','ls-files','-s','-z').split('\0'):
+  if not row:continue
+  attrs,name=row.split('\t',1)
+  if name.startswith('evidence/'):continue
+  mode,obj,stage=attrs.split()
+  need(stage=='0'and mode in ('100644','100755'),'mode')
+  result[name]=(mode,obj)
+ need(len(result)==5692,'inventory')
+ return result
+def check(src):
+ content=inventory(src)
+ for rel,(mode,obj) in content.items():
+  f=src/rel
+  need(f.is_file()and f.resolve()==f and f.is_relative_to(src) and (mode=='100755')==bool(f.stat().st_mode&0o111)and blob(f.read_bytes())==obj,'check '+rel)
+ return content
+p=dst/'records'
+a=dst/'A';b=dst/'B'
+need(sha((p/'plan.json').read_bytes())=='ef33592225d6ecd93c939ddc3058e26cb303ce71e874d7827484b74af1533625','plan')
+need(available()>28*2**30 and not b.exists() and not any(p.glob('read-*.log')),'workspace')
+need(a.resolve()==a and a.is_relative_to(base),'src')
+gate(orig);gate(a)
+entries=inventory(a)
+miss=[name for name in entries if not(a/name).exists()]
+need(len(miss)==1056 and all('/evidence/'in f and f.startswith('formal/')for f in miss),'missing files')
+record(p/'initial-copy.json',dict(reason='The initial copy rule excluded nested evidence directories. Before any cargo build, the materialized-file check stopped. Copy the omitted indexed files from the unchanged source.',missing=len(miss),no_compilation=True,first=miss[0]))
+for name in miss:
+ q=orig/name
+ need(q.is_file()and q.resolve()==q and q.is_relative_to(orig)and blob(q.read_bytes())==entries[name][1],'original')
+ f=a/name
+ f.parent.mkdir(exist_ok=True,parents=True)
+ shutil.copyfile(q,f)
+ if entries[name][0]=='100755':f.chmod(0o700)
+print('repaired',len(miss),'available',available(),flush=True)
+need(check(a)==entries,'A')
+print('verified A',flush=True)
+need(available()>28*2**30,'space')
+shutil.copytree(a,b)
+need((b/'.git/index').stat().st_ino!=(a/'.git/index').stat().st_ino,'index')
+need(cmd(b,'git','write-tree','--missing-ok').strip()==get('plan.json')['arms']['A'],'base')
+rel=Path('trillionnium/crates/trnm-data-availability/src/cell')
+need(sha((dst/'source95.patch').read_bytes())==get('plan.json')['patch_sha256'],'delta')
+gate(b)
+cmd(b,'git','apply','--check',dst/'source95.patch')
+cmd(b,'git','apply',dst/'source95.patch')
+cmd(b,'git','add','--',rel/'archive.rs',rel/'archive_tests.rs')
+edits=check(b)
+need({k for k,v in entries.items()if edits[k]!=v}=={str(rel/f)for f in ('archive.rs','archive_tests.rs')},'delta')
+print('verified B',flush=True)
+trees={}
+for t,src in [('A',a),('B',b)]:
+ pre=gate(src);st=gate(src,'--staged')
+ ids=[blob((src/rel/f).read_bytes())for f in ('archive.rs','archive_tests.rs')]
+ need(ids==(['f4fdacb2d186172244f403e948d42175f45496a6','0033aaf4e6ceb3a2f8d63d4c707e2e71699bb80b']if t=='A'else['cd9ad3b324e19ad96a4cb893b2c10cfe6a063a24','d4633c7dbf902990bb39fed7fa01bdc06d7aaa3f']),'blobs')
+ oldtest=(src/rel/'archive_tests.rs').read_text().split('fn '+get('plan.json')['argv_after_exe'][0].split('::')[-1]+'()',1)[1].split('\n#[test]',1)[0]
+ need('started + Duration::from_millis(100)'in oldtest and 'elapsed < Duration::from_millis(600)' in oldtest,'limits')
+ trees[t]=dict(tree=cmd(src,'git','write-tree','--missing-ok').strip(),blobs=ids,files=5692,case_sha256=sha(oldtest.encode()),lock=sha((src/'trillionnium/Cargo.lock').read_bytes()),preflight=pre,staged=st,rustc=cmd(src,'rustc','-V').strip(),cargo=cmd(src,'cargo','-V').strip(),free_after_copy=available())
+ print(t,trees[t],flush=True)
+record(p/'trees.json',trees)
+cache=next((Path.home()/'.cargo/registry/cache').glob('index.crates.io-*'))
+index=cache.parent.parent/'index'/cache.name
+def install(q):
+ need(q.is_file()and not q.is_symlink(),'missing '+q.name)
+ out=dst/'cargo/registry'/q.relative_to(cache.parent.parent)
+ out.parent.mkdir(exist_ok=True,parents=True)
+ if not out.exists():shutil.copyfile(q,out)
+install(index/'config.json')
+import re,sys
+for part in (orig/'trillionnium/Cargo.lock').read_text().split('[[package]]')[1:]:
+ if 'source = "registry+'not in part:continue
+ name,ver,digest=re.findall(r'^(?:name|version|checksum) = "([^"]+)"',part,re.M)
+ q=cache/f'{name}-{ver}.crate'
+ need(sha(q.read_bytes())==digest,'crate '+name)
+ install(q)
+ n=name.lower()
+ prefix=str(len(n)) if len(n)<3 else '3/'+n[0]if len(n)==3 else n[:2]+'/'+n[2:4]
+ install(index/'.cache'/prefix/n)
+need(sha(program.encode())=='9db62b962a0c1a39d1949789dfa9e463c2afb505c232b19efb2ad42a2220ae14','runner')
+record(dst/'run96.py',program)
+print('Starting fixed ABBA',available(),flush=True)
+sys.stdout.flush()
+os.chdir(dst)
+os.execv('/usr/bin/python3',['/usr/bin/python3','-IB','run96.py'])

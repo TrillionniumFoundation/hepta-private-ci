@@ -1,0 +1,221 @@
+{
+  "archived44_catalog_body_ns": [
+    2844822,
+    3984364,
+    2827171,
+    3604501
+  ],
+  "arms": {
+    "A": {
+      "binary": {
+        "bytes": 159078008,
+        "name": "trnm_data_availability-393d9a643b9d133a",
+        "sha256": "e36ce01fcb180ebbc91b3dd3687f6da21b0a41b3d7926472d2c4b21d382f3967",
+        "tree": "72ab85be42c0ee43aa84f9e8b46c40af39ade146"
+      },
+      "deadline_analysis": {
+        "absent_lookup_ns": 81529,
+        "conditional_excess_if_unchanged_except_for_miss_ns": 3957495,
+        "entry_to_first_scan_ns": 38244197,
+        "miss_to_preflight_ns": 59326663,
+        "preflight_begin_ns": 104039024,
+        "preflight_late_ns": 4039024
+      },
+      "harness_in_prior_range": false,
+      "instrumented_harness_s": 5.52,
+      "raw_sha256": "fb56e07f1b5a0b8c738f80d8d7e413f92a8d75e228acf666e498423283c0886d",
+      "result": {
+        "failure": "crates/trnm-data-availability/src/cell/archive_tests.rs:476:5:\nInvalid(\"retention deadline\")",
+        "first_counts": {
+          "lookup_hit": 0,
+          "lookup_miss": 1,
+          "outside_lookup": 0,
+          "physical_lock_acquired": 0,
+          "physical_lock_begin": 0,
+          "physical_tx_return": 0,
+          "raw_readback": 0,
+          "scan_done": 2,
+          "transaction_lookup": 1
+        },
+        "first_lookup_windows_ns": [
+          [
+            "transaction_lookup",
+            "lookup_miss",
+            81529
+          ]
+        ],
+        "first_path": [
+          [
+            "attempt",
+            0
+          ],
+          [
+            "scan_done",
+            38244197
+          ],
+          [
+            "intent_begin",
+            43833118
+          ],
+          [
+            "catalog_begin",
+            43950886
+          ],
+          [
+            "catalog_acquired",
+            44008063
+          ],
+          [
+            "scan_done",
+            44622941
+          ],
+          [
+            "transaction_lookup",
+            44630832
+          ],
+          [
+            "lookup_miss",
+            44712361
+          ],
+          [
+            "preflight_begin",
+            104039024
+          ],
+          [
+            "returned",
+            107165973
+          ]
+        ],
+        "pass_assertions": false,
+        "pid": 3832265,
+        "reached": "preflight_begin",
+        "total_ns": 107165973
+      },
+      "tree": "72ab85be42c0ee43aa84f9e8b46c40af39ade146",
+      "uninstrumented_harness_s": [
+        2.08,
+        3.07
+      ]
+    },
+    "B": {
+      "binary": {
+        "bytes": 159211024,
+        "name": "trnm_data_availability-393d9a643b9d133a",
+        "sha256": "9095d8e7a1130795f0dc986860887b2384e641641ef47ecc2d50c3932b854080",
+        "tree": "78b5c679247911ea042939ed0abb3b51d7c950fa"
+      },
+      "deadline_analysis": {
+        "catalog_acquired_ns": 991828,
+        "catalog_body_ns": 2741272,
+        "commit_entry_ns": 3738644,
+        "commit_return_ns": 119535961,
+        "commit_window_ns": 115797317,
+        "conditional_excess_if_only_commit_window_ns": 15797317,
+        "late_at_commit_return_ns": 19535961,
+        "remaining_at_commit_ns": 96261356,
+        "target_lookup_ns": 710494
+      },
+      "harness_in_prior_range": false,
+      "instrumented_harness_s": 1.52,
+      "raw_sha256": "11a651cebcc79bc525023aed6078cee9c049a89dd108ccac4b3a49bccb8fba92",
+      "result": {
+        "failure": "crates/trnm-data-availability/src/cell/archive_tests.rs:476:5:\nInvalid(\"archive operation deadline\")",
+        "first_counts": {
+          "lookup_hit": 1,
+          "lookup_miss": 0,
+          "outside_lookup": 0,
+          "physical_lock_acquired": 0,
+          "physical_lock_begin": 0,
+          "physical_tx_return": 0,
+          "raw_readback": 1,
+          "scan_done": 3,
+          "transaction_lookup": 1
+        },
+        "first_lookup_windows_ns": [
+          [
+            "transaction_lookup",
+            "lookup_hit",
+            710494
+          ]
+        ],
+        "first_path": [
+          [
+            "attempt",
+            0
+          ],
+          [
+            "scan_done",
+            521862
+          ],
+          [
+            "intent_begin",
+            937372
+          ],
+          [
+            "catalog_begin",
+            969442
+          ],
+          [
+            "catalog_acquired",
+            991828
+          ],
+          [
+            "scan_done",
+            1205949
+          ],
+          [
+            "preflight_begin",
+            1466260
+          ],
+          [
+            "write_begin",
+            2196340
+          ],
+          [
+            "raw_readback",
+            2510715
+          ],
+          [
+            "transaction_lookup",
+            2829505
+          ],
+          [
+            "lookup_hit",
+            3539999
+          ],
+          [
+            "scan_done",
+            3723605
+          ],
+          [
+            "catalog_body_ok",
+            3733100
+          ],
+          [
+            "catalog_commit",
+            3738644
+          ],
+          [
+            "catalog_committed",
+            119535961
+          ],
+          [
+            "returned",
+            119565265
+          ]
+        ],
+        "pass_assertions": false,
+        "pid": 3832544,
+        "reached": "catalog_committed",
+        "total_ns": 119565265
+      },
+      "tree": "78b5c679247911ea042939ed0abb3b51d7c950fa",
+      "uninstrumented_harness_s": [
+        1.88,
+        2.31
+      ]
+    }
+  },
+  "calls_per_arm": 1,
+  "exact_instrumentation_overhead_ns": null
+}

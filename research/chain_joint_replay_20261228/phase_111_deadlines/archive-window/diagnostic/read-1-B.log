@@ -1,0 +1,16 @@
+
+running 1 test
+test cell::archive::tests::partial_physical_reservation_keeps_complete_pending_root_across_restart ... 
+thread 'cell::archive::tests::partial_physical_reservation_keeps_complete_pending_root_across_restart' (3832545) panicked at crates/trnm-data-availability/src/cell/archive_tests.rs:476:5:
+Invalid("archive operation deadline")
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+ARCH96 {"events":[["fixture_ready",703666165],["archive_created",1230174433],["first_object",1245962300],["attempt",1246534361],["scan_done",1247056223],["intent_begin",1247471733],["catalog_begin",1247503803],["catalog_acquired",1247526189],["scan_done",1247740310],["preflight_begin",1248000621],["write_begin",1248730701],["raw_readback",1249045076],["transaction_lookup",1249363866],["lookup_hit",1250074360],["scan_done",1250257966],["catalog_body_ok",1250267461],["catalog_commit",1250273005],["catalog_committed",1366070322],["returned",1366099626],["foreign_released",1366221743]],"lost":0,"panicking":true,"pid":3832544}
+FAILED
+
+failures:
+
+failures:
+    cell::archive::tests::partial_physical_reservation_keeps_complete_pending_root_across_restart
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 984 filtered out; finished in 1.52s
+
