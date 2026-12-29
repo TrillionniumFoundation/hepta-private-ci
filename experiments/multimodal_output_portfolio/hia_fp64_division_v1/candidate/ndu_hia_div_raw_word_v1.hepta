@@ -1,0 +1,6 @@
+hia-asm.v1 hepta.hia.program.fp64_words_research.v2 ndu_hia_div_raw_word_v1
+fn ndu_hia_div_raw_word_v1(numerator:u64,denominator:u64) -> (u64) effects() entry(entry)
+block entry(numerator:u64,denominator:u64)
+  quotient:u64 = f64.bits.div.rne(numerator,denominator)
+  ret(quotient)
+end
