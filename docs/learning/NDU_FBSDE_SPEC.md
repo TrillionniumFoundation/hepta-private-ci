@@ -2018,11 +2018,9 @@ slope, numerator and VJP content before invoking them. Full moments,
 transcendentals, implicit-root orchestration and learned generation are still
 host responsibilities until their own native implementation and execution exist.
 
-At this checkpoint the new z/alpha adapter source is frozen and reviewed;
-its separate fixed 15-case qualification is pending execution. The shared
-80-parameter encoder's two-seed/four-arm/four-step training menu is frozen,
-with all positive and negative gains to be retained. These source/plan states
-are not counted as trained models or successful executions.
+The R343 adapter and shared-encoder entries above were source-only at that
+checkpoint. The R345 execution records below now supersede those pending
+statuses for their explicitly declared menus and environments.
 
 Natural-image reconstruction has an observed mean-MSE gain over its MLP and
 mean-image comparisons, with adverse class results retained and unequal MAC
@@ -2031,6 +2029,135 @@ and mean-waveform baselines. The cross-book memory confirmation is worse
 than bigram and fails its declared hybrid-versus-fast gate. These original
 results identify the next quality and matched-cost comparisons; they do not
 close end-to-end multimodal foundation-model efficacy.
+
+### Verified training, diffusion and risk continuation: R345
+
+The implementation now separates three questions: whether the same NDU forward
+and its complete cotangent are executed correctly; whether an update improves
+that fixed objective; and whether the physical generators improve multimodal
+output quality under a calibrated law and measured resource account.
+
+#### Shared encoder and full-coordinate native integration
+
+[The original shared-encoder execution](../../experiments/multimodal_output_portfolio/shared_encoder_joint_v1/README_ZH.md)
+completed two seeds, four arms and four updates per arm: 32 updates, 68
+forwards, 32 backwards and 136 control solves, with 143 original checks.
+The 80-parameter encoder uses a shared three-input/six-hidden-unit trunk and
+separate four-coordinate z/alpha heads. The four public contexts include two
+training and two historical evaluation contexts. Their law, prices, physical
+clock and risk parameters remain fixed throughout the updates.
+
+All eight saved arm/seed training and evaluation gains are positive. The
+deliberately wrong pullback arm also gains more than the joint arm in both
+seeds. [The saved-gradient analysis](../../experiments/multimodal_output_portfolio/shared_encoder_saved_gradient_v1/ANALYSIS_ZH.md)
+reconstructs 32 clipped updates without a new model entry. At the two common
+initial parameter vectors the wrong arm takes a longer, less aligned step;
+the remaining six comparisons use different parameter vectors. Neither the
+observed gains nor the incorrect arm's result establishes parameter-global
+optimality or a causal explanation for the four-update trajectories.
+
+[The full twenty-control Torch/HIA execution](../../experiments/multimodal_output_portfolio/hia_torch_full20_v1/ACTUAL_README_ZH.md)
+completed four graphs, 20 forwards, 20 backwards, 156 ABI guards and 390
+native scalar-leaf calls. It passed 486 integration gates and the declared
+floating-tolerance comparisons. Of the 132 comparisons against independent
+P160 intervals, 48 values are strictly contained and 84 are not; passing the
+separate floating-tolerance gate does not change these containment results.
+The saved-original independent audit completed 1181 checks without rerunning
+a model or native leaf. The complete source, original weights, logs and
+negative results are retained.
+
+These two experiments use distinct event laws: denominator 20 for the shared
+encoder and denominator 16 for full20. Constants and oracle identities must
+be checked against their own complete law; a similar state layout is not a
+transfer rule. Root orchestration, transcendental functions and Torch graph
+execution remain host responsibilities in the full20 profile.
+
+#### From an approximate control to an encoder update
+
+[The training-error proof](../research/ndu_encoder_training_error_r345/README_ZH.md)
+treats \(V(s)=\max_{q\in Q}f(s,q)\) on a fixed feasible set. With
+\(-f_{qq}\succeq2\mu I\), full mixed derivative bound \(M\), and state
+second-derivative bound \(L_{ss}\), it establishes
+\[
+ \operatorname{Lip}(q^*)\le M/(2\mu),\qquad
+ \operatorname{Lip}(\nabla V)\le L_{ss}+M^2/(2\mu).
+\]
+A complete encoder pullback must include all z and alpha cotangents and the
+numerical encoder/Jacobian errors. If its error is bounded by
+\(\epsilon_\theta\), the actual parameter step satisfies
+\[
+ V(E_{\theta+\Delta})-V(E_\theta)
+ \ge \widehat g_\theta^\top\Delta
+       -\epsilon_\theta\|\Delta\|
+       -\tfrac12 L_\theta\|\Delta\|^2
+\]
+when the stated smoothness bound holds on the whole step segment. For moving
+feasible sets, multiplier terms and directional differentiability must be
+handled separately.
+
+[The shared-profile curvature proof](../research/ndu_shared_encoder_uniform_curvature_r345/UNIFORM_CURVATURE_ZH.md)
+gives \(\mu=97/1225125\) for its four fixed contexts and full declared
+z/alpha box. The complete state derivative bounds are \(M=L_{ss}=136\)
+and \(G=81/8\). This supplies analytic constants, while outward numerical
+cotangent/Jacobian bounds and actual-segment qualification remain additional
+requirements for accepting a machine update. The observed learning rate
+0.25 is not certified by those constants alone. An alternative is a direct
+endpoint comparison: \(L_{\rm new}>U_{\rm old}+\Gamma_{\rm old}\), where
+\(\Gamma_{\rm old}\) bounds the old control's full feasible support gap.
+A fixed-policy value comparison without that term has a narrower scope.
+
+#### Diffusion limit, recursive utility and physical control
+
+[The diffusion/STOP proof](../research/ndu_diffusion_hjb_stop_r345/README_ZH.md)
+scales the conditional variance in the same finite-step driver as
+\[
+ F_h(Y)=\mathbb E Y-\beta h
+       \left(\sqrt{1+\operatorname{Var}(Y)/h}-1\right).
+\]
+For the declared regular diffusion and frozen action, its local consistency
+limit is
+\[
+ V_t+\sup_{u\in Q}
+ \left\{b^u\!\cdot DV+\tfrac12
+       \operatorname{tr}(\sigma^u(\sigma^u)^\top D^2V)
+       -c^u-\rho V-\lambda\log\cosh V
+       -\beta\left(\sqrt{1+\|(\sigma^u)^\top DV\|^2}-1\right)
+ \right\}=0.
+\]
+Cross-modal covariance enters both the diffusion term and the risk term.
+Controlled dynamic programming, comparison and numerical convergence need
+their own uniform conditions; fixed-step tolerances and atom caps do not
+define a vanishing-step scheme. A coordinate change in the encoder alone
+cannot improve physical value when the entire physical law, actions, costs
+and clock are carried through unchanged.
+
+[The risk-dual and BSDE proof](../research/ndu_risk_dual_bsde_r345/README_ZH.md)
+derives, for \(f_\beta(q)=\beta(\sqrt{1+\|q\|^2}-1)\),
+\[
+ -f_\beta(q)=\inf_{\|\nu\|\le\beta}
+   \{\nu^\top q+\beta-\sqrt{\beta^2-\|\nu\|^2}\}.
+\]
+It proves fixed-policy square-integrable well-posedness under Brownian
+martingale representation and the declared driver bounds. With bounded
+terminal value and cost, a separate changed-measure energy estimate justifies
+the attained robust representation. An arbitrary square-integrable terminal
+value under the original measure is insufficient for that measure change.
+The proof does not interchange controller and risk-player optimizations.
+The stopping-time flow result belongs to this continuous BSDE; it is not a
+semigroup assertion about the old finite-step risk map. Reflected BSDE
+existence and an optimal STOP hitting rule require separate conditions.
+
+#### Natural video and current quality boundary
+
+[The original residual-video run](../../experiments/multimodal_output_portfolio/video_copy_residual_v1/ACTUAL_README_ZH.md)
+completed 100 updates per learned arm, 254 forwards, 204 backwards and 28
+separate rollout entries. Its functional and capture gates pass, while both
+learned-quality gates fail. Validation COPY MSE is 0.0003829452809911789;
+the final HCSN and MLP values are 0.0005939383753381954 and
+0.0005136159452894396. Both arms select the step-zero COPY checkpoint.
+Original selected and final weights are preserved. These are already observed
+development splits, and their NDU field remains unbound. A generator-quality
+claim needs a same-task comparison and an explicit physical cost/law binding.
 
 ## 6. Data, protocol and lineage schema
 
