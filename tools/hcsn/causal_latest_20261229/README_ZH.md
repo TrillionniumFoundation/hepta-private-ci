@@ -1,0 +1,9 @@
+# 主线目录和已改变的判断
+
+本次固定 [fafda0b3](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/fafda0b3fd1d593c5483574316be414ce3ef801f)。Git 根树 56 项，含 33 个文件和 23 个一级目录。逐目录读取未截断的 Git 递归树，得到 26,546 项、23,325 条文件路径。路径不分大小写含 HCSN 的有 2,490 条，对应 2,193 个不同 Git blob，路径字节合计 130,347,223。相比[前一轮 cd7b07de](../causal_survey_20261229/README_ZH.md)分别净增 346 条文件、129 条 HCSN 路径及 120 个不同 HCSN blob。净增数不等于修改数。完整路径、长度、对象号见 [hcsn_paths.tsv](hcsn_paths.tsv)。[manifest.json](manifest.json) 列出每个一级目录的独立树号。
+
+- 目录清点不覆盖文件的所有正文、无 HCSN 字样的相关路径或全部已删除历史。[253 分支](../causal_branches_20261229)的 tools/hcsn、[资格目录](../causal_qualification_20261229)及[研究目录](../causal_research_20261229)另有固定版本的去重计数，不能直接相加。这里的主线快照与研究分支互不合并。
+- [Cell 更新提案入口](../causal_integration_20261229/README.md)已支持泛型内核。仍缺此次新 Rust 测试的真实执行和独立用户消费。上游其他测试的记录不可归到这个补丁。
+- [解析权重 R2](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/47bb63e2d91d9511447086115368cbf6d1381b4c/research/hcsn_rollover_theta_20261229/cloud_analytic_portable)有单独 Colab CPU 41/41 资格记录，区分固定数组的逐位身份和运行时数学重建误差。另有[六模块 CPU CI 记录](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/8f4aadcf5c1780b47d1be3b2ade05eb9bec30194/research/hcsn_rollover_theta_20261229/ci_qualification)。这些记录不覆盖本次字节端口。
+- [正谱权重 Q48](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/fafda0b3fd1d593c5483574316be414ce3ef801f/tools/hcsn/positive_weight_q48_20261229)将 151 个正权重编译为总质量恰为 2⁴⁸ 的整数，主线保存 195 项 Python 参考检查。在此固定提交中 HIA 实现尚缺。权重的有限精度界不能代替对衰减率、时钟以及全系统任务的验证。
+- [自然字节试验](../causal_natural_audit_20261229/README_ZH.md)和[固定词法容量对照](../causal_width_20261229/README_ZH.md)改变了基座选择依据。手写知识容量是这些实验中最清楚的差异来源。模型的展开规模没有给出通用的额外收益证据。
