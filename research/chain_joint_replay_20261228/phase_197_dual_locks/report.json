@@ -1,0 +1,138 @@
+{
+ "added_fact_keys": 8,
+ "added_package_identities": [
+  "keccak@0.2.2",
+  "ml-dsa@0.1.1",
+  "module-lattice@0.2.7",
+  "shake@0.1.0",
+  "sponge-cursor@0.1.0",
+  "trnm-crypto-primitives@0.1.0",
+  "trnm-protocol@0.1.0",
+  "trnm-release-bundle@0.1.0"
+ ],
+ "additional_keys": 221,
+ "all_added_keys_match": true,
+ "all_features_verified": false,
+ "build_approval": false,
+ "cargo_classes": {
+  "git": 9,
+  "no_source": 214,
+  "registry": 1310
+ },
+ "cargo_packages": 1533,
+ "changed_existing_fact_entries": 7,
+ "changed_existing_package_entries": [
+  "codex-hepta-fleet@0.0.0",
+  "hybrid-array@0.4.15",
+  "sha3@0.10.9"
+ ],
+ "crate_extension_facts": 1540,
+ "key_presence_only": true,
+ "locks": {
+  "MODULE.bazel.lock": {
+   "bytes": 1757163,
+   "captured": "2026-12-29T06:18:20Z",
+   "git_blob": "5c1695c62896d51760c93bfa2e98e5dd504b690c",
+   "main_previous_blob": "f936f3864e540dd8e6b80fe80274bfd77b31a08a",
+   "sha256": "8e79248692971fec2e3f1bf04b70110286eaf17cc3a64537361bdae4ac47fd71",
+   "version": 28
+  },
+  "codex-rs/Cargo.lock": {
+   "bytes": 422162,
+   "captured": "2026-12-29T06:17:53Z",
+   "git_blob": "485ec9f37e0db9354a07f05bec7f318814268e02",
+   "main_previous_blob": "f6e76802cbc4c30923a7324a28086d9860588155",
+   "sha256": "73bf08bad9cbc84754a5b67d11fc85128ddb7161a859f33d3148cc4f85df82d0",
+   "version": 4
+  }
+ },
+ "matched_external_keys": 1319,
+ "prior_bazel_format": 26,
+ "prior_cargo_format": 4,
+ "prior_cargo_packages": 1525,
+ "prior_fact_count": 1532,
+ "prior_main_commit": "9a3a840ad20dd0a01a04486b4610028d36660c72",
+ "prior_main_locks": {
+  "MODULE.bazel.lock": {
+   "bytes": 1750757,
+   "git_blob": "f936f3864e540dd8e6b80fe80274bfd77b31a08a",
+   "segments": 33,
+   "sha256": "0e69d65397445cb33f2b811d46d221099452059e76433598586d646f7d8e6f29"
+  },
+  "codex-rs/Cargo.lock": {
+   "bytes": 419825,
+   "git_blob": "f6e76802cbc4c30923a7324a28086d9860588155",
+   "segments": 10,
+   "sha256": "7fb40fdd6a468b3fde0dd359b1740ffa945fcc8f2f5149e045102ed8cae2119a"
+  }
+ },
+ "prior_registry_files": 264,
+ "production_activation": false,
+ "registry_files": 265,
+ "removed_cargo_identities": 0,
+ "roots": {
+  "base": "a631a7f6830d77f69c54febe7145b5ed51d3e1d8",
+  "joint": "15075b208bc4e39fe034aced83775f62954987c5",
+  "main": "f61fc3b553db921124fd7668f30d43896c113a07",
+  "private": "042d1f5d74e785ae20323d7aff9e69cbff641935"
+ },
+ "selected_public": {
+  "trnm-crypto-primitives": {
+   "active_manifest_features_not_inferred": true,
+   "declared_only": [
+    "openssl"
+   ],
+   "feature_declarations": {
+    "default": [],
+    "pq-native-openssl": [
+     "dep:openssl"
+    ]
+   },
+   "locked_dependencies": [
+    "anyhow",
+    "ed25519-dalek",
+    "hex",
+    "ml-dsa",
+    "serde_json",
+    "sha2",
+    "trnm-protocol",
+    "zeroize"
+   ],
+   "revision": "878b8f9bbdd03b642ff9745283126232fa83210e",
+   "version": "0.1.0"
+  },
+  "trnm-protocol": {
+   "active_manifest_features_not_inferred": true,
+   "declared_only": [],
+   "feature_declarations": {},
+   "locked_dependencies": [
+    "hex",
+    "serde",
+    "sha2",
+    "thiserror"
+   ],
+   "revision": "878b8f9bbdd03b642ff9745283126232fa83210e",
+   "version": "0.1.0"
+  },
+  "trnm-release-bundle": {
+   "active_manifest_features_not_inferred": true,
+   "declared_only": [
+    "openssl"
+   ],
+   "feature_declarations": {
+    "default": [],
+    "pq-root-v3": [
+     "trnm-crypto-primitives/pq-native-openssl",
+     "dep:openssl"
+    ]
+   },
+   "locked_dependencies": [
+    "sha2",
+    "trnm-crypto-primitives",
+    "trnm-protocol"
+   ],
+   "revision": "878b8f9bbdd03b642ff9745283126232fa83210e",
+   "version": "0.1.0"
+  }
+ }
+}
