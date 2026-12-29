@@ -1,4 +1,5 @@
 """Numerical admission tests on the existing MovingImplicit dynamics."""
+from dataclasses import replace
 import unittest
 from unittest.mock import patch
 import numpy as np
@@ -175,6 +176,44 @@ class PreservedEditTests(unittest.TestCase):
         drift = float(np.max(abs(wrong.states - actual.states)))
         self.assertGreater(drift, 1e-5)
         OBSERVATIONS['stale_recurrent_feature_drift'] = drift
+
+    def test_replaced_candidate_cannot_bypass_the_issued_trust_radius(self):
+        candidate = self.candidate()
+        changed = candidate.theta.copy()
+        changed[2] += [10., 10.]
+        replacement = replace(candidate, theta=preserved.frozen(changed))
+        self.assertGreater(np.linalg.norm(changed - candidate.base.theta),
+                           candidate.diagnostics['trust_radius'])
+        state = self.editor.state
+        def forbidden(theta):
+            raise AssertionError('unissued candidate reached replay')
+        result = self.accept(replacement, forbidden)
+        self.assertEqual(result.reason, 'unissued_or_replaced_candidate')
+        self.assertIs(self.editor.state, state)
+        self.assertTrue(self.accept(candidate).accepted)
+
+    def test_issued_weight_snapshot_is_independent_of_candidate_fields(self):
+        candidate = self.candidate()
+        changed = candidate.theta.copy()
+        changed[2] += [10., 10.]
+        object.__setattr__(candidate, 'theta', preserved.frozen(changed))
+        state = self.editor.state
+        result = self.accept(candidate)
+        self.assertEqual(result.reason, 'issued_candidate_weights_changed')
+        self.assertIs(self.editor.state, state)
+
+    def test_pending_proposals_are_bounded_and_discardable(self):
+        self.editor = AtomicEditor(self.op, self.prior, preserved_features=np.zeros((1, 3)),
+            feature_version='inputs.v1', evaluator_version='replay-mse.v1', max_pending=1)
+        candidate = self.candidate()
+        state = self.editor.state
+        with self.assertRaisesRegex(ValueError, 'pending proposal limit'):
+            self.candidate()
+        self.editor.discard(candidate)
+        self.assertIs(self.editor.state, state)
+        self.assertEqual(self.accept(candidate).reason, 'unissued_or_replaced_candidate')
+        new_candidate = self.candidate()
+        self.assertTrue(self.accept(new_candidate).accepted)
 
 
 if __name__ == '__main__':
