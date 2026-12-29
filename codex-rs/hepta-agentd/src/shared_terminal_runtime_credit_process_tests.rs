@@ -248,10 +248,14 @@ async fn lost_credit_reply_reopens_in_a_new_process() {
     let before = case.bytes();
     let files = into_files(case);
     for _ in 0..2 {
+        // Keep the reader isolated while honoring the parent's choice of scratch filesystem.
+        let scratch = tempfile::tempdir().expect("reader scratch");
+        let tmp = scratch.path().canonicalize().expect("absolute scratch");
         let out = Command::new(std::env::current_exe().expect("same libtest binary"))
             .args(["--exact", SELECTOR, "--nocapture", "--test-threads", "1"])
             .current_dir(files.path())
             .env_clear()
+            .env("TMPDIR", tmp)
             .env(CHILD, &pins)
             .output()
             .expect("native test reader");
