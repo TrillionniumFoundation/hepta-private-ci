@@ -26,6 +26,10 @@ impl<K: CellKernelV1> CellDefinitionV1<K> {
         self.native.validate_runtime(&self.runtime)?;
         if self.bundle_digest.is_zero()
             || self.state_schema_digest.is_zero()
+            || self
+                .native
+                .state_schema_digest()
+                .is_some_and(|schema| schema != self.state_schema_digest)
             || !(1..=65_536).contains(&self.max_input_bytes)
             || self.max_queue_age_micros == 0
             || self.max_resident_bytes == 0
@@ -98,7 +102,7 @@ impl<K: CellKernelV1> CellDefinitionV1<K> {
             bytes.extend_from_slice(&number.to_be_bytes());
         }
         for candidate in &self.candidates {
-            if candidate.activation_index >= r.state_width
+            if candidate.activation_index >= self.native.activation_width(r.state_width)
                 || !ids.insert(candidate.candidate_id.as_str())
                 || !indices.insert(candidate.activation_index)
             {

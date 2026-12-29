@@ -20,6 +20,22 @@ pub type CellKernelTickV1 = SparseTick;
 pub(crate) mod sealed {
     /// Marker limiting the owner to audited built-in transition implementations.
     pub trait Kernel {
+        /// Number of real activation coordinates, which may differ from a
+        /// versioned coefficient transport's width.
+        fn activation_width(&self, transport_width: usize) -> usize {
+            transport_width
+        }
+
+        /// Unqualified built-in profiles retain abstention even if a caller
+        /// supplies permissive legacy calibration thresholds.
+        fn requires_abstention(&self) -> bool {
+            false
+        }
+
+        fn state_schema_digest(&self) -> Option<codex_hepta_types::Digest32> {
+            None
+        }
+
         /// A readout contract of the concrete kernel, independent of role.
         fn uses_sparse_checkpoint(&self) -> bool {
             false

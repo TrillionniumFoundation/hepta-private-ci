@@ -85,7 +85,9 @@ pub(crate) fn validate_commit<K: CellKernelV1>(
         .iter()
         .find(|c| c.kind == CellCandidateKindV1::Abstain)
         .ok_or(CellExecutionError::InvalidInput)?;
-    if receipt.deadline_exceeded && receipt.selected_candidate != abstain_candidate.candidate_id {
+    if (receipt.deadline_exceeded || spec.definition.native.requires_abstention())
+        && receipt.selected_candidate != abstain_candidate.candidate_id
+    {
         return Err(CellExecutionError::InvalidInput);
     }
     Ok(checkpoint)

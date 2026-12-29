@@ -234,7 +234,7 @@ pub fn decide_cell<K: CellKernelV1>(
         .position(|c| c.kind == CellCandidateKindV1::Abstain)
         .ok_or(CellExecutionError::InvalidDefinition)?;
     let abstain_candidate = definition.candidates[selected].candidate_id.clone();
-    if !calibrated_abstain && !over_budget {
+    if !definition.native.requires_abstention() && !calibrated_abstain && !over_budget {
         // Canonical order breaks ties. The mask prevents any masked output
         // from being selected; no positive legal signal results in abstention.
         let mut best = 0;
