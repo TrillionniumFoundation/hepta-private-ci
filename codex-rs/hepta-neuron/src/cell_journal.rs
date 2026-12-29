@@ -412,6 +412,11 @@ fn apply_frame<K: CellKernelV1>(
 }
 
 impl<W: AnchorWitnessStore, K: CellKernelV1> CellStateOwnerV1<K> for CellOwnerJournalV1<W, K> {
+    fn require_writable(&self, scope: &CellScopeV1) -> Result<(), CellExecutionError> {
+        self.require_healthy()?;
+        self.owner.require_writable(scope)
+    }
+
     fn admit_inference(
         &mut self,
         admission: CellInferenceAdmissionV1<K>,

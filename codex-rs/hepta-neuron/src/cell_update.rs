@@ -74,6 +74,7 @@ pub fn propose_cell_update<K: CellKernelV1>(
     request: &CellUpdateRequestV1,
 ) -> Result<CellUpdateOutcomeV1, CellExecutionError> {
     let definition_digest = definition.semantic_digest()?;
+    owner.require_writable(&request.scope)?;
     let before = owner.snapshot(&request.scope)?;
     if before.scope != request.scope || request.scope.cell_id != definition.cell_id {
         return Err(CellExecutionError::ScopeMismatch);
@@ -117,6 +118,7 @@ pub fn propose_cell_update<K: CellKernelV1>(
         return Err(CellExecutionError::InvalidInput);
     }
     let outcome = learner.propose(request)?;
+    owner.require_writable(&request.scope)?;
     let after = owner.snapshot(&request.scope)?;
     if after.scope != before.scope
         || after.definition_digest != before.definition_digest
