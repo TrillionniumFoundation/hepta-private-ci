@@ -1,0 +1,16 @@
+
+running 1 test
+test ordinary_npq6_witness_selection_dispatches_account_packet_without_owner_downgrade ... TRNM_PQ_TLS_CONNECTION_REFUSAL {"bio_error_code":"PQ_WITNESS_DEADLINE","bio_error_kind":"Unclassified","deadline_elapsed":false,"elapsed_us":1599986,"error_code":null,"error_kind":"Transport","ingress_charge_calls":6,"
+thread 'ordinary_npq6_witness_selection_dispatches_account_packet_without_owner_downgrade' (1182375) panicked at crates/trnm-pon-node/tests/pq_parent_npq6_cli.rs:244:14:
+called `Result::unwrap()` on an `Err` value: Error { code: None, kind: Transport, message: "IO: Connection reset by peer (os error 104)", source: Some(Os { code: 104, kind: ConnectionReset, message: "Connection reset by peer" }), request_history_budget: false }
+ingress_charge_usnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+":1245290,"schema":"pq-tls-connection-refusal-v1","stage":"request_read","stage_elapsed_us":725436}
+FAILED
+
+failures:
+
+failures:
+    ordinary_npq6_witness_selection_dispatches_account_packet_without_owner_downgrade
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 5 filtered out; finished in 6.26s
+
