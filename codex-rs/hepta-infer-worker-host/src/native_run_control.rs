@@ -164,8 +164,10 @@ impl AppServerModelDriver {
             .run_once(
                 control,
                 &request_id,
-                prompt,
-                context_query,
+                super::NativeTurnText {
+                    prompt,
+                    context_query,
+                },
                 intelligence,
                 cancellation,
                 &mut pending_capture,

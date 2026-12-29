@@ -208,6 +208,11 @@ pub struct AppServerModelDriver {
     observation_owner: Option<Arc<NativeTurnObservationOwnerV1>>,
 }
 
+struct NativeTurnText {
+    prompt: String,
+    context_query: Option<String>,
+}
+
 #[derive(Clone)]
 struct CodexTurnBinding {
     intent: CodexOperationIntent,
@@ -490,8 +495,10 @@ impl AppServerModelDriver {
         &self,
         control: &mut DurableInferenceControl,
         request_id: &str,
-        prompt: String,
-        context_query: Option<String>,
+        NativeTurnText {
+            prompt,
+            context_query,
+        }: NativeTurnText,
         intelligence: Option<&NativeIntelligenceRunBinding>,
         cancellation: &CancellationToken,
         pending_capture: &mut Option<PendingNativeTurn>,
