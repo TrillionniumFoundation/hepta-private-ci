@@ -1,0 +1,11 @@
+# 根执行材料
+
+先读source的LIVE_FORWARD_PROFILE_ZH.md、ROOT_SEQUENCE_ZH.md和provenance/FRESH_V1_TO_PLACEMENT_V2.patch。原数值模块同字；新CPU/data/观测控制另有身份。NORMAL_INSTALL_REQUEST.json完整可执行，仅安装源码，300208B；formal stdin292155B。安装器不运行observer或模型。
+
+观察模板带dispatchable=false包装；根保存真实RELATED_PIDS.actual.json（允许空，但仅表示未提供），填该实际SHA后仅发送request字段。完整原normal由根另保全。根读0.5秒样本后显式选择CPU并保存PLACEMENT_02.actual.json；模板cpu_id及observer pins均null。
+
+MAKE_FORWARD_INTENT的02/03请求同样仅是future-null模板，填实际placement SHA后发送request。其真实输出含CONTROL.NORMAL_REQUEST，再由CONTROL构造真正科学normal。1200work不变；当前没有新的F通过、没有CPU预选或性能结果。
+
+最终保存完整normal四件、forward_once_v1.RECEIPT.json、整个original.zip与原CONTROL admit。performance原件在该同一archive内；receipt有archive之后的rusage等原快照，采样前后间隔包括保全/observer，并非纯算子时间。
+
+本交付完成source/AST/hash/CRC核，0候选/观察器/H/模型调用。独立peer未在本handoff预填。
