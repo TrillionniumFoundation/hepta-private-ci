@@ -1,0 +1,502 @@
+{
+  "result_keys": [
+    "completed",
+    "config",
+    "environment",
+    "exploratory_existing_test",
+    "exposure",
+    "frozen_hcsn_source_sha256",
+    "full_training_bigram",
+    "limitations",
+    "main_elapsed_seconds",
+    "maximum_rss_kib_linux",
+    "new_alpha",
+    "production_adoption",
+    "runs",
+    "schema",
+    "seeds",
+    "selection_before_any_test_features",
+    "source",
+    "source_parse_seconds",
+    "summary",
+    "test_not_used_for_selection"
+  ],
+  "manifest_keys": [
+    "adoption_changed",
+    "all_selections_before_test_features",
+    "artifact_contains_public_corpus_and_this_task_own_weights",
+    "elapsed_seconds",
+    "existing_book_test_already_seen",
+    "experiment_completed",
+    "experiment_failure",
+    "failures",
+    "frozen_commit",
+    "new_alpha",
+    "overall_consistent",
+    "raw_cli_account_receipts_included",
+    "request_id",
+    "retained_files",
+    "run_count",
+    "schema",
+    "source",
+    "source_files_unchanged",
+    "training_process",
+    "unit_tests",
+    "upstream_commit",
+    "working_file_bytes"
+  ],
+  "result_shape": {
+    "schema": "hepta.natural-text-zero-bp-comparison.v1",
+    "completed": true,
+    "exploratory_existing_test": true,
+    "new_alpha": 0,
+    "production_adoption": false,
+    "seeds": {
+      "type": "list",
+      "length": 4,
+      "first_keys": []
+    },
+    "runs": {
+      "type": "list",
+      "length": 16,
+      "first_keys": [
+        "all_five_lambdas_share_same_statistics",
+        "backward_calls",
+        "checkpoint",
+        "cold_reload_seconds",
+        "cold_reload_verified",
+        "encoder_frozen_hash",
+        "encoder_parameters_require_grad",
+        "encoder_unchanged",
+        "exact_window_stream_sha256",
+        "feature_standardization_parameters",
+        "initial_state_sha256",
+        "initialization_seconds",
+        "method",
+        "paired_initializations_verified",
+        "parameters",
+        "readout_write_seconds",
+        "regularizer_candidates",
+        "seed",
+        "selected_regularizer",
+        "selection_complete",
+        "selection_metric",
+        "statistics_seconds",
+        "statistics_write_seconds",
+        "test",
+        "test_hidden_cache",
+        "test_inference_seconds",
+        "test_output_write_seconds",
+        "test_scoring_and_retention_seconds",
+        "test_time_scope",
+        "train_and_selection_seconds",
+        "train_target_updates",
+        "trained_readout_parameters",
+        "training_hidden_cache",
+        "training_selection_including_initialization_seconds",
+        "validation",
+        "validation_hidden_cache"
+      ]
+    },
+    "exposure": {
+      "type": "list",
+      "length": 4,
+      "first_keys": [
+        "batch",
+        "exact_input_target_sha256",
+        "length",
+        "repeated_phrases_not_deduplicated",
+        "rng_seed",
+        "seed",
+        "source_sha256",
+        "steps",
+        "stream_generation_and_identity_seconds",
+        "target_updates",
+        "unique_source_target_offsets"
+      ]
+    },
+    "selection_before_any_test_features": true,
+    "config": {
+      "type": "dict",
+      "length": 14,
+      "first_keys": []
+    },
+    "environment": {
+      "type": "dict",
+      "length": 5,
+      "first_keys": []
+    },
+    "limitations": {
+      "type": "list",
+      "length": 6,
+      "first_keys": []
+    },
+    "source": {
+      "type": "dict",
+      "length": 20,
+      "first_keys": []
+    },
+    "source_parse_seconds": 0.0061215449999849625,
+    "frozen_hcsn_source_sha256": {
+      "type": "dict",
+      "length": 2,
+      "first_keys": []
+    },
+    "full_training_bigram": {
+      "type": "dict",
+      "length": 12,
+      "first_keys": []
+    },
+    "summary": {
+      "type": "dict",
+      "length": 3,
+      "first_keys": []
+    },
+    "main_elapsed_seconds": 93.30904856299998,
+    "maximum_rss_kib_linux": 374792,
+    "test_not_used_for_selection": true
+  },
+  "results_sha256": "ac6d74d2495af39cc131191e8f87ce48470a4251c3c59e3cf79dd2ed9f04ebdb",
+  "results_parts": [
+    {
+      "name": "RESULTS.part0.txt",
+      "offset": 0,
+      "bytes": 60000,
+      "sha256": "2ceceada1cbb042dd1de6b0861270c4250ff90ee09b29417d8cf276efe82fd55"
+    },
+    {
+      "name": "RESULTS.part1.txt",
+      "offset": 60000,
+      "bytes": 60000,
+      "sha256": "d6414f59a078ad9850a7e554d0554d008ca636c271518b0d1917feec588e15dc"
+    },
+    {
+      "name": "RESULTS.part2.txt",
+      "offset": 120000,
+      "bytes": 30766,
+      "sha256": "78d6efcd732ab359c6b6c4437c4a2af0f73483289d843015093d9ac20c603f0a"
+    }
+  ],
+  "small_results": {
+    "schema": "hepta.natural-text-zero-bp-comparison.v1",
+    "completed": true,
+    "exploratory_existing_test": true,
+    "new_alpha": 0,
+    "production_adoption": false,
+    "seeds": [
+      2941,
+      2942,
+      2943,
+      2944
+    ],
+    "exposure": [
+      {
+        "seed": 2941,
+        "rng_seed": 102941,
+        "steps": 100,
+        "batch": 8,
+        "length": 64,
+        "target_updates": 51200,
+        "unique_source_target_offsets": 40784,
+        "exact_input_target_sha256": "a93989c64e4f9ba6e122a6748496852f858936aabf433521a2ea78fb66af1024",
+        "source_sha256": "01b38ea4c710a84bc18d0bd41271a5a1a92b94e97b2812f4dece97d4a694725e",
+        "repeated_phrases_not_deduplicated": true,
+        "stream_generation_and_identity_seconds": 0.11663079400000242
+      },
+      {
+        "seed": 2942,
+        "rng_seed": 102942,
+        "steps": 100,
+        "batch": 8,
+        "length": 64,
+        "target_updates": 51200,
+        "unique_source_target_offsets": 40709,
+        "exact_input_target_sha256": "02c80e16dddec6e7be2189b8a6042945dcf7f8eb3f85f21dd61a0dd77f4bf008",
+        "source_sha256": "01b38ea4c710a84bc18d0bd41271a5a1a92b94e97b2812f4dece97d4a694725e",
+        "repeated_phrases_not_deduplicated": true,
+        "stream_generation_and_identity_seconds": 0.258844780000004
+      },
+      {
+        "seed": 2943,
+        "rng_seed": 102943,
+        "steps": 100,
+        "batch": 8,
+        "length": 64,
+        "target_updates": 51200,
+        "unique_source_target_offsets": 40150,
+        "exact_input_target_sha256": "aa57074bf7cc88631c0852645bf5d6dfe6f6d380667593115281091c9beaecab",
+        "source_sha256": "01b38ea4c710a84bc18d0bd41271a5a1a92b94e97b2812f4dece97d4a694725e",
+        "repeated_phrases_not_deduplicated": true,
+        "stream_generation_and_identity_seconds": 0.1229140600000278
+      },
+      {
+        "seed": 2944,
+        "rng_seed": 102944,
+        "steps": 100,
+        "batch": 8,
+        "length": 64,
+        "target_updates": 51200,
+        "unique_source_target_offsets": 39782,
+        "exact_input_target_sha256": "2e7bec2d22109dcd15c6420c531f7e351bc17e3f5e119eeae3213160b8d2750d",
+        "source_sha256": "01b38ea4c710a84bc18d0bd41271a5a1a92b94e97b2812f4dece97d4a694725e",
+        "repeated_phrases_not_deduplicated": true,
+        "stream_generation_and_identity_seconds": 0.11478551099997958
+      }
+    ],
+    "selection_before_any_test_features": true,
+    "config": {
+      "width": 32,
+      "layers": 2,
+      "steps": 100,
+      "batch": 8,
+      "length": 64,
+      "threads": 2,
+      "learning_rate": 0.003,
+      "weight_decay": 0.001,
+      "gradient_clip": 5,
+      "ridge_lambdas": [
+        1e-06,
+        0.0001,
+        0.01,
+        1.0,
+        100.0
+      ],
+      "uniform_mix": 1e-06,
+      "soft_deadline_seconds": 520,
+      "common_validation_metric": "mean sum-of-class Brier",
+      "state_reset": "each window/chunk"
+    },
+    "environment": {
+      "python": "3.13.18",
+      "torch": "2.14.1+cpu",
+      "numpy": "2.4.6",
+      "device": "cpu",
+      "platform": "Linux-6.6.159+-x86_64-with-glibc2.39"
+    },
+    "limitations": [
+      "One already-seen within-book test, not a new blind test.",
+      "Four paired seeds are not four independent corpora or users.",
+      "Random frozen feature ridge differs in function family and numerical precision from full BP.",
+      "Matched training windows do not imply matched wall time or hyperparameter selection budget.",
+      "No universal replacement of deep representation learning or BP is established.",
+      "No production adoption or proof-of-useful-work reward is authorized."
+    ],
+    "source": {
+      "schema": "hepta.natural-text-chapters.v1",
+      "source_url": "https://www.gutenberg.org/cache/epub/11/pg11.txt",
+      "catalog_url": "https://www.gutenberg.org/ebooks/11",
+      "title": "Alice's Adventures in Wonderland",
+      "author": "Lewis Carroll",
+      "work_publication_year": 1865,
+      "catalog_copyright_statement": "Public domain in the USA",
+      "catalog_last_update": "2025-06-26",
+      "original_bytes": 174311,
+      "original_sha256": "01b38ea4c710a84bc18d0bd41271a5a1a92b94e97b2812f4dece97d4a694725e",
+      "tokenizer": "identity UTF-8 byte IDs 0..255",
+      "normalization": "none",
+      "chapters": [
+        {
+          "chapter": 1,
+          "offset": 1532,
+          "end": 13533,
+          "bytes": 12001,
+          "sha256": "1e507cd2154adbde78465fb8d8ed7ef6d5b112e8a7570a0915acbc592bd6e10a"
+        },
+        {
+          "chapter": 2,
+          "offset": 13533,
+          "end": 25079,
+          "bytes": 11546,
+          "sha256": "0cecc09899439033f3fd9c51deaa3eb364fb407054835d91964e9d3e7e7fd47f"
+        },
+        {
+          "chapter": 3,
+          "offset": 25079,
+          "end": 34955,
+          "bytes": 9876,
+          "sha256": "74d8964c58f2b34a053293c075b125358c4887b8a89ef229fad61fcfda1518c1"
+        },
+        {
+          "chapter": 4,
+          "offset": 34955,
+          "end": 49598,
+          "bytes": 14643,
+          "sha256": "eaed746ad1f009b06ba3dadb1551124c6a2a2ac90073ac27460ee9014b2b9924"
+        },
+        {
+          "chapter": 5,
+          "offset": 49598,
+          "end": 62483,
+          "bytes": 12885,
+          "sha256": "d965c8397f1f589f8080e3381676022c918b617e576c237f0617324a401b07e3"
+        },
+        {
+          "chapter": 6,
+          "offset": 62483,
+          "end": 77237,
+          "bytes": 14754,
+          "sha256": "3860c05a41bd726a7d1f36103b6c564c566cbf3855906c1c94c2cd36fe311445"
+        },
+        {
+          "chapter": 7,
+          "offset": 77237,
+          "end": 91102,
+          "bytes": 13865,
+          "sha256": "fbb5d4c1ef21ae801878ab9addd906d424db5f3600828be63f9816cec6e62e23"
+        },
+        {
+          "chapter": 8,
+          "offset": 91102,
+          "end": 105601,
+          "bytes": 14499,
+          "sha256": "c45626cea5e131ee383321b9b748bf630838c0c4f0d3449bcfff857ca85aedc2"
+        },
+        {
+          "chapter": 9,
+          "offset": 105601,
+          "end": 119329,
+          "bytes": 13728,
+          "sha256": "2d06ca2b41532bd0626323b4df8c43842efbc6f4d71eb7a41e42e6ea34c076f6"
+        },
+        {
+          "chapter": 10,
+          "offset": 119329,
+          "end": 131752,
+          "bytes": 12423,
+          "sha256": "af8b60ca3722febc53db1ba85734f77f58ce716bb1f3304eddf29a0db6349608"
+        },
+        {
+          "chapter": 11,
+          "offset": 131752,
+          "end": 142922,
+          "bytes": 11170,
+          "sha256": "d405422b765aa59c97cf6a421660c1d2759a4d267aaaa336468fe0d8511d5feb"
+        },
+        {
+          "chapter": 12,
+          "offset": 142922,
+          "end": 155392,
+          "bytes": 12470,
+          "sha256": "5a4454898db44ea1b8c6d2dfdc53ea8d08526f558d6433e0546edc3c40e0a38a"
+        }
+      ],
+      "splits": {
+        "train": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "validation": [
+          9,
+          10
+        ],
+        "test": [
+          11,
+          12
+        ]
+      },
+      "split_unit": "whole ordered chapter; within-book generalization only",
+      "header_footer_and_contents_excluded": true,
+      "unique_nonoverlapping_chapter_ranges": true,
+      "repeated_phrases_within_book_not_deduplicated": true,
+      "original_E64_recovered": false,
+      "natural_modalities": [
+        "text"
+      ]
+    },
+    "source_parse_seconds": 0.0061215449999849625,
+    "frozen_hcsn_source_sha256": {
+      "config.py": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e",
+      "model.py": "3e9df1af745713b8f974836a91a2ef3c7a95ead66229235cc796e9143de1b8e3"
+    },
+    "full_training_bigram": {
+      "fit_seconds": 0.011899516999960724,
+      "training_target_transitions": 104061,
+      "smoothing": 0.1,
+      "fit_count": 1,
+      "independent_of_model_seed": true,
+      "validation": {
+        "target_bytes": 26149,
+        "brier_per_target": 0.7941294919422985,
+        "nll_nats_per_byte": 2.3289297051380777,
+        "bits_per_byte": 3.359935336181701,
+        "accuracy": 0.32804313740487206,
+        "maximum_probability_sum_error": 1.2212453270876722e-15,
+        "target_loss_digest_sha256": "0996e8ad052391f11a304e0e0ac8f75f5803bca225dfa4d4fd9c28ae6775c73b",
+        "brier_convention": "sum over 256 classes, then mean over targets",
+        "vocabulary_size": 256,
+        "probability_uniform_mix": 1e-06
+      },
+      "validation_seconds": 0.06850544399998171,
+      "test": {
+        "target_bytes": 23638,
+        "brier_per_target": 0.7893636552666894,
+        "nll_nats_per_byte": 2.2894029831083578,
+        "bits_per_byte": 3.302910330326827,
+        "accuracy": 0.3416109653947034,
+        "maximum_probability_sum_error": 1.2212453270876722e-15,
+        "target_loss_digest_sha256": "c47408fb5aa813aa76caa34854760f98d35894292e005ee53290229f64c9bb2b",
+        "brier_convention": "sum over 256 classes, then mean over targets",
+        "vocabulary_size": 256,
+        "probability_uniform_mix": 1e-06,
+        "per_target_output": {
+          "file": "test_bigram_full_train.npz",
+          "bytes": 86793,
+          "sha256": "6f8a6295f21afdc016d5af3a55be2fe76ef339ae190b1c703d843ab6eeec5a0f",
+          "write_seconds": 0.02160895999998047,
+          "target_count": 23638,
+          "includes_full_probability_matrix": false
+        }
+      },
+      "test_inference_seconds": 0.061366615000054026,
+      "test_scoring_and_retention_seconds": 0.0829755750000345,
+      "test_output_write_seconds": 0.02160895999998047,
+      "test_time_scope": "forward/probability/metric observation; NPZ serialization and file hash separately timed"
+    },
+    "main_elapsed_seconds": 93.30904856299998,
+    "maximum_rss_kib_linux": 374792,
+    "test_not_used_for_selection": true
+  },
+  "small_manifest": {
+    "schema": "hepta.natural-text-zero-bp-cloud.v1",
+    "request_id": "ce99-natural-text-zero-bp-20261229-v1",
+    "frozen_commit": "428200f5e990abfddf3dda73795091ed79646dfd",
+    "upstream_commit": "489409ae14c07c2c8cded4b9ecb9719625cb45ad",
+    "overall_consistent": true,
+    "failures": [],
+    "new_alpha": 0,
+    "adoption_changed": false,
+    "existing_book_test_already_seen": true,
+    "artifact_contains_public_corpus_and_this_task_own_weights": true,
+    "raw_cli_account_receipts_included": false,
+    "source_files_unchanged": true,
+    "source": {
+      "bytes": 174311,
+      "sha256": "01b38ea4c710a84bc18d0bd41271a5a1a92b94e97b2812f4dece97d4a694725e"
+    },
+    "unit_tests": {
+      "exit_code": 0,
+      "elapsed_seconds": 0.33651589300001206
+    },
+    "training_process": {
+      "exit_code": 0,
+      "elapsed_seconds": 97.41534322599995,
+      "timed_out": false
+    },
+    "experiment_completed": true,
+    "experiment_failure": null,
+    "run_count": 16,
+    "all_selections_before_test_features": true,
+    "elapsed_seconds": 97.76028074999999,
+    "working_file_bytes": 9990928
+  },
+  "operator_analysis_packages": {
+    "numpy": true,
+    "torch": false
+  }
+}

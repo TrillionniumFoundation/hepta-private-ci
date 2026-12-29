@@ -1,0 +1,3534 @@
+{
+  "schema": "hepta.natural-text-zero-bp-comparison.v1",
+  "completed": true,
+  "exploratory_existing_test": true,
+  "new_alpha": 0,
+  "production_adoption": false,
+  "seeds": [
+    2941,
+    2942,
+    2943,
+    2944
+  ],
+  "runs": [
+    {
+      "seed": 2941,
+      "method": "zero_bp_ridge",
+      "selection_complete": true,
+      "initialization_seconds": 0.04421539399999119,
+      "initial_state_sha256": "c76ac6a55f54fae3793122f5b318ec8b5ac0f6eb8c0fa659916782a697e499b2",
+      "exact_window_stream_sha256": "a93989c64e4f9ba6e122a6748496852f858936aabf433521a2ea78fb66af1024",
+      "train_target_updates": 51200,
+      "parameters": 25088,
+      "paired_initializations_verified": true,
+      "training_hidden_cache": {
+        "wall_seconds": 1.150052114999994,
+        "model_forward_seconds": 1.1155555540001387,
+        "forward_calls": 100,
+        "target_bytes": 51200,
+        "cache_bytes": 6963200,
+        "cache_sha256": "a2fdae3e1a334b5af99f29ce9da6c70e953a50f12adde34dcf5b423f5795b5cd",
+        "feature_dtype": "float32",
+        "reuse": "one actual hidden cache; no repeated encoder forward per lambda"
+      },
+      "statistics_seconds": 0.09520672100001093,
+      "statistics_write_seconds": 0.004860871000005318,
+      "validation_hidden_cache": {
+        "wall_seconds": 0.5935859399999686,
+        "model_forward_seconds": 0.5749139109998396,
+        "forward_calls": 53,
+        "target_bytes": 26149,
+        "cache_bytes": 3556264,
+        "cache_sha256": "1a2ccbd99336a7218ee57da70651a88be5e082e2987510f4e40784b672446810",
+        "feature_dtype": "float32",
+        "reuse": "one actual hidden cache; no repeated encoder forward per lambda"
+      },
+      "regularizer_candidates": [
+        {
+          "regularizer": 1e-06,
+          "completed": true,
+          "solve_and_diagnostics_seconds": 0.0014979570000264175,
+          "diagnostics": {
+            "training_targets": 51200,
+            "regularizer": 1e-06,
+            "regularizer_convention": "mean squared sum-of-class error + lambda*||W||_F^2",
+            "standardized_gram_condition": 162.90492512359478,
+            "relative_normal_equation_residual": 4.963247134319655e-16,
+            "training_raw_surrogate_brier": 0.82699961528672,
+            "penalized_training_objective": 0.8269999691748523,
+            "feature_scale_floor": 1e-06,
+            "bias_regularized": false,
+            "exact_observed_constant_features": 0
+          },
+          "validation": {
+            "target_bytes": 26149,
+            "brier_per_target": 0.8192181488431544,
+            "nll_nats_per_byte": 2.98929975915971,
+            "bits_per_byte": 4.3126479382702865,
+            "accuracy": 0.3085395234999426,
+            "maximum_probability_sum_error": 7.771561172376096e-16,
+            "target_loss_digest_sha256": "88ec7625154f2fd7d20c06bbc9c35621b675ca18b98bb99b8f15b66a0caa2991",
+            "brier_convention": "sum over 256 classes, then mean over targets",
+            "vocabulary_size": 256,
+            "probability_uniform_mix": 1e-06
+          },
+          "probability_and_score_seconds": 0.4909908579999751
+        },
+        {
+          "regularizer": 0.0001,
+          "completed": true,
+          "solve_and_diagnostics_seconds": 0.001184966000039367,
+          "diagnostics": {
+            "training_targets": 51200,
+            "regularizer": 0.0001,
+            "regularizer_convention": "mean squared sum-of-class error + lambda*||W||_F^2",
+            "standardized_gram_condition": 162.39734130692685,
+            "relative_normal_equation_residual": 4.689595193541535e-16,
+            "training_raw_surrogate_brier": 0.8269996570276653,
+            "penalized_training_objective": 0.827034963103304,
+            "feature_scale_floor": 1e-06,
+            "bias_regularized": false,
+            "exact_observed_constant_features": 0
+          },
+          "validation": {
+            "target_bytes": 26149,
+            "brier_per_target": 0.8192289236577999,
+            "nll_nats_per_byte": 2.989325751418731,
+            "bits_per_byte": 4.312685437173477,
+            "accuracy": 0.3084630387395311,
+            "maximum_probability_sum_error": 7.771561172376096e-16,
+            "target_loss_digest_sha256": "d03a7068e3d80e329729b6635281302d4e665c8b7fd194daf8a9f64070265f30",
+            "brier_convention": "sum over 256 classes, then mean over targets",
+            "vocabulary_size": 256,
+            "probability_uniform_mix": 1e-06
+          },
+          "probability_and_score_seconds": 0.4948336229999768
+        },
+        {
+          "regularizer": 0.01,
+          "completed": true,
+          "solve_and_diagnostics_seconds": 0.0011707060000389902,
+          "diagnostics": {
+            "training_targets": 51200,
+            "regularizer": 0.01,
+            "regularizer_convention": "mean squared sum-of-class error + lambda*||W||_F^2",
+            "standardized_gram_condition": 123.87509704349779,
+            "relative_normal_equation_residual": 3.742361503782181e-16,
+            "training_raw_surrogate_brier": 0.8272944396835625,
+            "penalized_training_objective": 0.830188322001288,
+            "feature_scale_floor": 1e-06,
+            "bias_regularized": false,
+            "exact_observed_constant_features": 0
+          },
+          "validation": {
+            "target_bytes": 26149,
+            "brier_per_target": 0.820353693926196,
+            "nll_nats_per_byte": 2.973486989184442,
+            "bits_per_byte": 4.28983493344425,
+            "accuracy": 0.3073157673333588,
+            "maximum_probability_sum_error": 6.661338147750939e-16,
+            "target_loss_digest_sha256": "debec4fe50320854db747d1bfd5106362a149381fb8f3dd38eaa8eec58d30793",
+            "brier_convention": "sum over 256 classes, then mean over targets",
+            "vocabulary_size": 256,
+            "probability_uniform_mix": 1e-06
+          },
+          "probability_and_score_seconds": 0.47992660500000284
+        },
+        {
+          "regularizer": 1.0,
+          "completed": true,
+          "solve_and_diagnostics_seconds": 0.0011744679999878826,
+          "diagnostics": {
+            "training_targets": 51200,
+            "regularizer": 1.0,
+            "regularizer_convention": "mean squared sum-of-class error + lambda*||W||_F^2",
+            "standardized_gram_condition": 5.941101858549918,
+            "relative_normal_equation_residual": 2.390468995313499e-16,
+            "training_raw_surrogate_brier": 0.8670084733059393,
+            "penalized_training_objective": 0.8884188138659703,
+            "feature_scale_floor": 1e-06,
+            "bias_regularized": false,
+            "exact_observed_constant_features": 0
+          },
+          "validation": {
+            "target_bytes": 26149,
+            "brier_per_target": 0.8675494493688031,
+            "nll_nats_per_byte": 2.8387870375810786,
+            "bits_per_byte": 4.095503981258093,
+            "accuracy": 0.2702589009139929,
+            "maximum_probability_sum_error": 5.551115123125783e-16,
+            "target_loss_digest_sha256": "e0524a57acc912a8218136306cf7e376dcd326ef4fe7d89a290d0b55aa189a39",
+            "brier_convention": "sum over 256 classes, then mean over targets",
+            "vocabulary_size": 256,
+            "probability_uniform_mix": 1e-06
+          },
+          "probability_and_score_seconds": 0.5129342569999835
+        },
+        {
+          "regularizer": 100.0,
+          "completed": true,
+          "solve_and_diagnostics_seconds": 0.0012307920000012018,
+          "diagnostics": {
+            "training_targets": 51200,
+            "regularizer": 100.0,
+            "regularizer_convention": "mean squared sum-of-class error + lambda*||W||_F^2",
+            "standardized_gram_condition": 1.05095035067247,
+            "relative_normal_equation_residual": 2.353424347987701e-16,
+            "training_raw_surrogate_brier": 0.9372489021656892,
+            "penalized_training_objective": 0.9387231743981564,
+            "feature_scale_floor": 1e-06,
+            "bias_regularized": false,
+            "exact_observed_constant_features": 0
+          },
+          "validation": {
+            "target_bytes": 26149,
+            "brier_per_target": 0.9432356653659653,
+            "nll_nats_per_byte": 3.2871098702936545,
+            "bits_per_byte": 4.74229710872982,
+            "accuracy": 0.14891582852116717,
+            "maximum_probability_sum_error": 4.440892098500626e-16,
+            "target_loss_digest_sha256": "d1626c38742faf4f12200baba324b60cc869a46fe7ab59ec6743046aa8499aea",
+            "brier_convention": "sum over 256 classes, then mean over targets",
+            "vocabulary_size": 256,
+            "probability_uniform_mix": 1e-06
+          },
+          "probability_and_score_seconds": 0.46712152899999637
+        }
+      ],
+      "readout_write_seconds": 0.006184608000012304,
+      "selected_regularizer": 1e-06,
+      "validation": {
+        "target_bytes": 26149,
+        "brier_per_target": 0.8192181488431544,
+        "nll_nats_per_byte": 2.98929975915971,
+        "bits_per_byte": 4.3126479382702865,
+        "accuracy": 0.3085395234999426,
+        "maximum_probability_sum_error": 7.771561172376096e-16,
+        "target_loss_digest_sha256": "88ec7625154f2fd7d20c06bbc9c35621b675ca18b98bb99b8f15b66a0caa2991",
+        "brier_convention": "sum over 256 classes, then mean over targets",
+        "vocabulary_size": 256,
+        "probability_uniform_mix": 1e-06
+      },
+      "backward_calls": 0,
+      "encoder_frozen_hash": "c76ac6a55f54fae3793122f5b318ec8b5ac0f6eb8c0fa659916782a697e499b2",
+      "encoder_unchanged": true,
+      "encoder_parameters_require_grad": false,
+      "checkpoint": {
+        "file": "zero_bp_ridge_2941.pt",
+        "bytes": 107453,
+        "sha256": "31b597b2ea1a96997e9601cc18208ce6d3dc9e349e8efbc20882841b65ca1746",
+        "state_sha256": "c76ac6a55f54fae3793122f5b318ec8b5ac0f6eb8c0fa659916782a697e499b2",
+        "save_seconds": 0.011846273000003293
+      },
+      "train_and_selection_seconds": 4.316753770000048,
+      "selection_metric": "minimum validation mean Brier; lambda list order breaks exact ties",
+      "trained_readout_parameters": 8448,
+      "feature_standardization_parameters": 64,
+      "all_five_lambdas_share_same_statistics": true,
+      "training_selection_including_initialization_seconds": 4.360969164000039,
+      "cold_reload_seconds": 0.007796466000002056,
+      "test_hidden_cache": {
+        "wall_seconds": 0.4386457130000281,
+        "model_forward_seconds": 0.4221698290004383,
+        "forward_calls": 48,
+        "target_bytes": 23638,
+        "cache_bytes": 3214768,
+        "cache_sha256": "99cb54232f6f467e67764b054dea9fa2d7d423327b76019a83ac98b7bf67325c",
+        "feature_dtype": "float32",
+        "reuse": "one actual hidden cache; no repeated encoder forward per lambda"
+      },
+      "test": {
+        "target_bytes": 23638,
+        "brier_per_target": 0.8169288919168534,
+        "nll_nats_per_byte": 2.8771321377578527,
+        "bits_per_byte": 4.150824267125516,
+        "accuracy": 0.3162704120483967,
+        "maximum_probability_sum_error": 6.661338147750939e-16,
+        "target_loss_digest_sha256": "f5e04f7934f8f9ebd743d1066351c47b3757555724225cb0d4ef1e2a6b2f086d",
+        "brier_convention": "sum over 256 classes, then mean over targets",
+        "vocabulary_size": 256,
+        "probability_uniform_mix": 1e-06,
+        "per_target_output": {
+          "file": "test_zero_bp_ridge_2941.npz",
+          "bytes": 384780,
+          "sha256": "7597dc60767854347cc2824050d778f18b7d91a8fd9acd2ed3e98d1f99d89f15",
+          "write_seconds": 0.0440502350000429,
+          "target_count": 23638,
+          "includes_full_probability_matrix": false
+        }
+      },
+      "test_inference_seconds": 0.7307309479999731,
+      "cold_reload_verified": true,
+      "test_scoring_and_retention_seconds": 0.774781183000016,
+      "test_output_write_seconds": 0.0440502350000429,
+      "test_time_scope": "forward/probability/metric observation; NPZ serialization and file hash separately timed"
+    },
+    {
+      "seed": 2941,
+      "method": "full_bp_brier",
+      "selection_complete": true,
+      "initialization_seconds": 0.0022874230000411444,
+      "initial_state_sha256": "c76ac6a55f54fae3793122f5b318ec8b5ac0f6eb8c0fa659916782a697e499b2",
+      "exact_window_stream_sha256": "a93989c64e4f9ba6e122a6748496852f858936aabf433521a2ea78fb66af1024",
+      "train_target_updates": 51200,
+      "parameters": 25088,
+      "backward_calls": 100,
+      "last_completed_step": 100,
+      "validation_history": [
+        {
+          "step": 0,
+          "metrics": {
+            "target_bytes": 26149,
+            "brier_per_target": 0.9979534434390837,
+            "nll_nats_per_byte": 5.7366009279514145,
+            "bits_per_byte": 8.276165710314531,
+            "accuracy": 0.0014914528280240162,
+            "maximum_probability_sum_error": 4.440892098500626e-16,
+            "target_loss_digest_sha256": "c52cdc8e3b9b2ef634819650074c6a744d09b1e5654aa3a657d5d0bdd9b8b031",
+            "brier_convention": "sum over 256 classes, then mean over targets",
+            "vocabulary_size": 256,
+            "probability_uniform_mix": 1e-06
+          },
+          "evaluation_seconds": 0.7356467459999863,
+          "checkpoint": {
+            "file": "full_bp_brier_2941_step0.pt",
+            "bytes": 107667,
+            "sha256": "ab5102d14be07773b26f973295eb54bd77bba838c56cca950a5cddedbd1835dc",
+            "state_sha256": "c76ac6a55f54fae3793122f5b318ec8b5ac0f6eb8c0fa659916782a697e499b2",
+            "save_seconds": 0.0037261569999600397
+          }
+        },
+        {
+          "step": 50,
+          "metrics": {
+            "target_bytes": 26149,
+            "brier_per_target": 0.8305343728905225,
+            "nll_nats_per_byte": 2.896251626850943,
+            "bits_per_byte": 4.178407859224448,
+            "accuracy": 0.30402692263566483,
+            "maximum_probability_sum_error": 7.771561172376096e-16,
+            "target_loss_digest_sha256": "ed6eb2444048f09ac686d36f97a3499f7b237626d6c247d31c4c0a88418906b0",
+            "brier_convention": "sum over 256 classes, then mean over targets",
+            "vocabulary_size": 256,
+            "probability_uniform_mix": 1e-06
+          },
+          "evaluation_seconds": 0.6564679210000008,
+          "checkpoint": {
+            "file": "full_bp_brier_2941_step50.pt",
+            "bytes": 107692,
+            "sha256": "f0d229c57b9bdf0fac8b487f276a3d3c461ca7086100f4620d4de4f336fb3be2",
+            "state_sha256": "20fb74bfe7c9110b573081557b70f02e2617c7b1304fedbfee0b72ff8aac0e3c",
+            "save_seconds": 0.0034032130000127836
+          }
+        },
+        {
+          "step": 100,
+          "metrics": {
+            "target_bytes": 26149,
+            "brier_per_target": 0.7861100298965,
+            "nll_nats_per_byte": 2.6654101022169097,
+            "bits_per_byte": 3.8453739364036807,
+            "accuracy": 0.3436077861486099,
+            "maximum_probability_sum_error": 7.771561172376096e-16,
+            "target_loss_digest_sha256": "23cd51d51ae7bbf12c0708f5e5cb7e59182fda8ec42be7e6c9a1c7125649a799",
+            "brier_convention": "sum over 256 classes, then mean over targets",
+            "vocabulary_size": 256,
+            "probability_uniform_mix": 1e-06
+          },
+          "evaluation_seconds": 1.1449139439999954,
+          "checkpoint": {
+            "file": "full_bp_brier_2941_step100.pt",
+            "bytes": 107717,
+            "sha256": "a48c208d535d49e9bd817c40e7f75f613707272b31c8923e38c383b96d4ca096",
+            "state_sha256": "e856d4ff0ba977d377b3e3cb57636107485801ed718691aac626eb5d0f0dfbc0",
+            "save_seconds": 0.0033951569999999265
+          }
+        }
+      ],
+      "forward_objective_seconds": 2.5044527089999065,
+      "backward_seconds": 2.770075759000008,
+      "clip_optimizer_seconds": 0.5594814500001348,
+      "best_so_far_step": 100,
+      "first_gradient": {
+        "squared_l2_by_group": {
+          "input_embedding": 3.061846598484408e-07,
+          "recurrent_body": 5.75965228319375e-06,
+          "output_decoder": 3.207395502613508e-05
+        },
+        "missing_or_nonfinite": [],
+        "all_three_groups_receive_gradient": true
+      },
+      "last_objective": 0.7861033082008362,
+      "last_pre_clip_gradient_norm": 0.1439087837934494,
+      "selected_step": 100,
+      "validation": {
+        "target_bytes": 26149,
+        "brier_per_target": 0.7861100298965,
+        "nll_nats_per_byte": 2.6654101022169097,
+        "bits_per_byte": 3.8453739364036807,
+        "accuracy": 0.3436077861486099,
+        "maximum_probability_sum_error": 7.771561172376096e-16,
+        "target_loss_digest_sha256": "23cd51d51ae7bbf12c0708f5e5cb7e59182fda8ec42be7e6c9a1c7125649a799",
+        "brier_convention": "sum over 256 classes, then mean over targets",
+        "vocabulary_size": 256,
+        "probability_uniform_mix": 1e-06
+      },
+      "checkpoint": {
+        "file": "full_bp_brier_2941_step100.pt",
+        "bytes": 107717,
+        "sha256": "a48c208d535d49e9bd817c40e7f75f613707272b31c8923e38c383b96d4ca096",
+        "state_sha256": "e856d4ff0ba977d377b3e3cb57636107485801ed718691aac626eb5d0f0dfbc0",
+        "save_seconds": 0.0033951569999999265
+      },
+      "selected_state_sha256": "e856d4ff0ba977d377b3e3cb57636107485801ed718691aac626eb5d0f0dfbc0",
+      "parameter_change": {
+        "squared_l2_by_group": {
+          "input_embedding": 31.44620132446289,
+          "recurrent_body": 68.05461665987968,
+          "output_decoder": 91.70041227340698
+        },
+        "all_three_groups_changed": true
+      },
+      "train_and_selection_seconds": 8.420366615999967,
+      "selection_metric": "minimum validation mean Brier; earlier step breaks exact ties",
+      "training_objective": "mean sum-of-squared probability error",
+      "training_probability_dtype": "float32",
+      "evaluation_probability_dtype": "float64",
+      "training_selection_including_initialization_seconds": 8.422654039000008,
+      "cold_reload_seconds": 0.009571380000011231,
+      "test": {
+        "target_bytes": 23638,
+        "brier_per_target": 0.7851010790941163,
+        "nll_nats_per_byte": 2.6334701807539704,
+        "bits_per_byte": 3.7992943701027153,
+        "accuracy": 0.35294864201709114,
+        "maximum_probability_sum_error": 7.771561172376096e-16,
+        "target_loss_digest_sha256": "822ec3aa634eaf07d11d9b1e0f98f0c7557c17264a3808e7f9dfb9ce4807214e",
+        "brier_convention": "sum over 256 classes, then mean over targets",
+        "vocabulary_size": 256,
+        "probability_uniform_mix": 1e-06,
+        "per_target_output": {
+          "file": "test_full_bp_brier_2941.npz",
+          "bytes": 390641,
+          "sha256": "2792df91f79ac94616e894207ea49c10f72ac52c1d454c6b5995dda4c790383f",
+          "write_seconds": 0.037528790000010304,
+          "target_count": 23638,
+          "includes_full_probability_matrix": false
+        }
+      },
+      "test_inference_seconds": 0.6163672449999922,
+      "cold_reload_verified": true,
+      "test_scoring_and_retention_seconds": 0.6538960350000025,
+      "test_output_write_seconds": 0.037528790000010304,
+      "test_time_scope": "forward/probability/metric observation; NPZ serialization and file hash separately timed"
+    },
+    {
+      "seed": 2941,
+      "method": "full_bp_ce",
+      "selection_complete": true,
+      "initialization_seconds": 0.0021888740000122198,
+      "initial_state_sha256": "c76ac6a55f54fae3793122f5b318ec8b5ac0f6eb8c0fa659916782a697e499b2",
+      "exact_window_stream_sha256": "a93989c64e4f9ba6e122a6748496852f858936aabf433521a2ea78fb66af1024",
+      "train_target_updates": 51200,
+      "parameters": 25088,
+      "backward_calls": 100,
+      "last_completed_step": 100,
+      "validation_history": [
+        {
+          "step": 0,
+          "metrics": {
+            "target_bytes": 26149,
+            "brier_per_target": 0.9979534434390837,
+            "nll_nats_per_byte": 5.7366009279514145,
+            "bits_per_byte": 8.276165710314531,
+            "accuracy": 0.0014914528280240162,
+            "maximum_probability_sum_error": 4.440892098500626e-16,
+            "target_loss_digest_sha256": "c52cdc8e3b9b2ef634819650074c6a744d09b1e5654aa3a657d5d0bdd9b8b031",
+            "brier_convention": "sum over 256 classes, then mean over targets",
+            "vocabulary_size": 256,
+            "probability_uniform_mix": 1e-06
+          },
+          "evaluation_seconds": 1.4050779030000058,
+          "checkpoint": {
+            "file": "full_bp_ce_2941_step0.pt",
+            "bytes": 107528,
+            "sha256": "1fcbee38c33bcfc95d1a3a129073f378191879075371175a98f95fbfb7588574",
+            "state_sha256": "c76ac6a55f54fae3793122f5b318ec8b5ac0f6eb8c0fa659916782a697e499b2",
+            "save_seconds": 0.0033682960000191997
+          }
+        },
+        {
+          "step": 50,
+          "metrics": {
+            "target_bytes": 26149,
+            "brier_per_target": 0.8442537258393489,
+            "nll_nats_per_byte": 2.7514068483491103,
+            "bits_per_byte": 3.969441015581194,
+            "accuracy": 0.29037439290221423,
+            "maximum_probability_sum_error": 7.771561172376096e-16,
+            "target_loss_digest_sha256": "6f01d6c3a0c0c9812b68348fbac9aebe92b2336ecf2b7c507a9d6a8ee0e231a8",
+            "brier_convention": "sum over 256 classes, then mean over targets",
+            "vocabulary_size": 256,
+            "probability_uniform_mix": 1e-06
+          },
+          "evaluation_seconds": 0.7018810440000038,
+          "checkpoint": {
+            "file": "full_bp_ce_2941_step50.pt",
+            "bytes": 107617,
+            "sha256": "73e5dca91d2f748af21d7b8a8196a855d0548eca26e22f7e5b32bba496a04e4b",
+            "state_sha256": "d8036b69f8ad59263dde66a5759114fc73e8f7451deb782b00d0557e774cd143",
+            "save_seconds": 0.0034348949999980505
+          }
+        },
+        {
+          "step": 100,
+          "metrics": {
+            "target_bytes": 26149,
+            "brier_per_target": 0.7961671566525026,
+            "nll_nats_per_byte": 2.454519878836129,
+            "bits_per_byte": 3.541123656960263,
+            "accuracy": 0.336571188190753,
+            "maximum_probability_sum_error": 7.771561172376096e-16,
+            "target_loss_digest_sha256": "9aa721a17cd3fcf2aab8271d948c150b76af1a66a05388c69f76c45145352cab",
+            "brier_convention": "sum over 256 classes, then mean over targets",
+            "vocabulary_size": 256,
+            "probability_uniform_mix": 1e-06
+          },
+          "evaluation_seconds": 0.6564341950000312,
+          "checkpoint": {
+            "file": "full_bp_ce_2941_step100.pt",
+            "bytes": 107642,
+            "sha256": "815b2937514b69b3975f36262a415e5bab2ed22039a3f6bef7d4e504616d55d0",
+            "state_sha256": "798c32c3a844c946f267c05137e937ff4dcdd28973c5bde0678588d6d9ed7826",
+            "save_seconds": 0.0034238509999795497
+          }
+        }
+      ],
+      "forward_objective_seconds": 1.4449099489997934,
+      "backward_seconds": 2.0195269669995923,
+      "clip_optimizer_seconds": 0.2775813380000045,
+      "best_so_far_step": 100,
+      "first_gradient": {
+        "squared_l2_by_group": {
+          "input_embedding": 0.0037541447672992945,
+          "recurrent_body": 0.08280351861640156,
+          "output_decoder": 0.3900170959532261
+        },
+        "missing_or_nonfinite": [],
+        "all_three_groups_receive_gradient": true
+      },
+      "last_objective": 2.38252592086792,
+      "last_pre_clip_gradient_norm": 0.5245938897132874,
+      "selected_step": 100,
+      "validation": {
+        "target_bytes": 26149,
+        "brier_per_target": 0.7961671566525026,
+        "nll_nats_per_byte": 2.454519878836129,
+        "bits_per_byte": 3.541123656960263,
+        "accuracy": 0.336571188190753,
+        "maximum_probability_sum_error": 7.771561172376096e-16,
+        "target_loss_digest_sha256": "9aa721a17cd3fcf2aab8271d948c150b76af1a66a05388c69f76c45145352cab",
+        "brier_convention": "sum over 256 classes, then mean over targets",
+        "vocabulary_size": 256,
+        "probability_uniform_mix": 1e-06
+      },
+      "checkpoint": {
+        "file": "full_bp_ce_2941_step100.pt",
+        "bytes": 107642,
+        "sha256": "815b2937514b69b3975f36262a415e5bab2ed22039a3f6bef7d4e504616d55d0",
+        "state_sha256": "798c32c3a844c946f267c05137e937ff4dcdd28973c5bde0678588d6d9ed7826",
+        "save_seconds": 0.0034238509999795497
+      },
+      "selected_state_sha256": "798c32c3a844c946f267c05137e937ff4dcdd28973c5bde0678588d6d9ed7826",
+      "parameter_change": {
+        "squared_l2_by_group": {
+          "input_embedding": 29.63860511779785,
+          "recurrent_body": 79.31221713125706,
+          "output_decoder": 73.0689446926117
+        },
+        "all_three_groups_changed": true
+      },
+      "train_and_selection_seconds": 6.547796417000029,
+      "selection_metric": "minimum validation mean Brier; earlier step breaks exact ties",
+      "training_objective": "mean cross entropy",
+      "training_probability_dtype": "float32",
+      "evaluation_probability_dtype": "float64",
+      "training_selection_including_initialization_seconds": 6.549985291000041,
+      "cold_reload_seconds": 0.008440734000032535,
+      "test": {
+        "target_bytes": 23638,
+        "brier_per_target": 0.7946880197036565,
+        "nll_nats_per_byte": 2.4393094362849363,
+        "bits_per_byte": 3.5191796269219306,
+        "accuracy": 0.34567222269227516,
+        "maximum_probability_sum_error": 6.661338147750939e-16,
+        "target_loss_digest_sha256": "ba8d573374af4f304ed19c0f9974bce70868674a94c3e5aeb1456530fd0e7999",
+        "brier_convention": "sum over 256 classes, then mean over targets",
+        "vocabulary_size": 256,
+        "probability_uniform_mix": 1e-06,
+        "per_target_output": {
+          "file": "test_full_bp_ce_2941.npz",
+          "bytes": 390074,
+          "sha256": "5c0819156d7ee83a5067d288548ff2a767dc3baebadf0f3aa71ecdb161d2ab5f",
+          "write_seconds": 0.0658009929999821,
+          "target_count": 23638,
+          "includes_full_probability_matrix": false
+        }
+      },
+      "test_inference_seconds": 0.9413045109999985,
+      "cold_reload_verified": true,
+      "test_scoring_and_retention_seconds": 1.0071055039999806,
+      "test_output_write_seconds": 0.0658009929999821,
+      "test_time_scope": "forward/probability/metric observation; NPZ serialization and file hash separately timed"
+    },
+    {
+      "seed": 2941,
+      "method": "bigram_matched_windows",
+      "selection_complete": true,
+      "fit_seconds": 0.0021156090000431504,
+      "train_target_updates": 51200,
+      "exact_window_stream_sha256": "a93989c64e4f9ba6e122a6748496852f858936aabf433521a2ea78fb66af1024",
+      "smoothing": 0.1,
+      "validation": {
+        "target_bytes": 26149,
+        "brier_per_target": 0.7952519030425694,
+        "nll_nats_per_byte": 2.3510521824895427,
+        "bits_per_byte": 3.3918513245488375,
+        "accuracy": 0.3287697426287812,
+        "maximum_probability_sum_error": 1.1102230246251565e-15,
+        "target_loss_digest_sha256": "8227742ebb2b77acbe56d7294e5d18db4c462649d2a8926f3973cac31e0720a6",
+        "brier_convention": "sum over 256 classes, then mean over targets",
+        "vocabulary_size": 256,
+        "probability_uniform_mix": 1e-06
+      },
+      "validation_seconds": 0.06664801900001294,
+      "test": {
+        "target_bytes": 23638,
+        "brier_per_target": 0.7918510072440256,
+        "nll_nats_per_byte": 2.315606698454765,
+        "bits_per_byte": 3.340714300509955,
+        "accuracy": 0.34190709873931807,
+        "maximum_probability_sum_error": 1.1102230246251565e-15,
+        "target_loss_digest_sha256": "416e931cc472708c55b0e7e9a9ded2b99af9813791eb44daf4bd561e8ff71a4b",
+        "brier_convention": "sum over 256 classes, then mean over targets",
+        "vocabulary_size": 256,
+        "probability_uniform_mix": 1e-06,
+        "per_target_output": {
+          "file": "test_bigram_matched_windows_2941.npz",
+          "bytes": 85563,
+          "sha256": "9d44552ebfbe717f589bc0fecb9d1508353d977833d4e188d08632fa68a278ce",
+          "write_seconds": 0.027745630999959303,
+          "target_count": 23638,
+          "includes_full_probability_matrix": false
+        }
+      },
+      "test_inference_seconds": 0.08367890600004557,
+      "test_scoring_and_retention_seconds": 0.11142453700000488,
+      "test_output_write_seconds": 0.027745630999959303,
+      "test_time_scope": "forward/probability/metric observation; NPZ serialization and file hash separately timed"
+    },
+    {
+      "seed": 2942,
+      "method": "zero_bp_ridge",
+      "selection_complete": true,
+      "initialization_seconds": 0.0019296990000157166,
+      "initial_state_sha256": "1604ab9687c6faf823b2aeaff19b479e06cec7d50c3945c80531571fb8724680",
+      "exact_window_stream_sha256": "02c80e16dddec6e7be2189b8a6042945dcf7f8eb3f85f21dd61a0dd77f4bf008",
+      "train_target_updates": 51200,
+      "parameters": 25088,
+      "paired_initializations_verified": true,
+      "training_hidden_cache": {
+        "wall_seconds": 0.9994058400000085,
+        "model_forward_seconds": 0.9659716529998263,
+        "forward_calls": 100,
+        "target_bytes": 51200,
+        "cache_bytes": 6963200,
+        "cache_sha256": "ed2b089fc5467d58a08806c22ce102a8e26adba470c53cea35ac706874cfa27d",
+        "feature_dtype": "float32",
+        "reuse": "one actual hidden cache; no repeated encoder forward per lambda"
+      },
+      "statistics_seconds": 0.1327895949999629,
+      "statistics_write_seconds": 0.0050990930000125445,
+      "validation_hidden_cache": {
+        "wall_seconds": 0.5513302049999993,
+        "model_forward_seconds": 0.5334139079999431,
+        "forward_calls": 53,
+        "target_bytes": 26149,
+        "cache_bytes": 3556264,
+        "cache_sha256": "8dc7d132e6a4c6d8c5c618ff2384a3ee1488bd72ba42405accd274880acd39c3",
+        "feature_dtype": "float32",
+        "reuse": "one actual hidden cache; no repeated encoder forward per lambda"
+      },
+      "regularizer_candidates": [
+        {
+          "regularizer": 1e-06,
+          "completed": true,
+          "solve_and_diagnostics_seconds": 0.001234154000030685,
+          "diagnostics": {
+            "training_targets": 51200,
+            "regularizer": 1e-06,
+            "regularizer_convention": "mean squared sum-of-class error + lambda*||W||_F^2",
+            "standardized_gram_condition": 172.61080195589494,
+            "relative_normal_equation_residual": 4.563159653654102e-16,
+            "training_raw_surrogate_brier": 0.8316176723266446,
+            "penalized_training_objective": 0.8316180530357488,
+            "feature_scale_floor": 1e-06,
+            "bias_regularized": false,
+            "exact_observed_constant_features": 0
+          },
+          "validation": {
+            "target_bytes": 26149,
+            "brier_per_target": 0.8205038364241563,
+            "nll_nats_per_byte": 2.987880542701331,
+            "bits_per_byte": 4.310600441723835,
+            "accuracy": 0.31974454090022564,
+            "maximum_probability_sum_error": 6.661338147750939e-16,
+            "target_loss_digest_sha256": "0040d2e1915db59d0c451c65332fc0eb40b72559d12421b722058e7f80f612b5",
+            "brier_convention": "sum over 256 classes, then mean over targets",
+            "vocabulary_size": 256,
+            "probability_uniform_mix": 1e-06
+          },
+          "probability_and_score_seconds": 0.30681852700001855
+        },
+        {
+          "regularizer": 0.0001,
+          "completed": true,
+          "solve_and_diagnostics_seconds": 0.0011707180000257722,
+          "diagnostics": {
+            "training_targets": 51200,
+            "regularizer": 0.0001,
+            "regularizer_convention": "mean squared sum-of-class error + lambda*||W||_F^2",
+            "standardized_gram_condition": 172.04641497074036,
+            "relative_normal_equation_residual": 4.686676593307315e-16,
+            "training_raw_surrogate_brier": 0.831617723079259,
+            "penalized_training_objective": 0.8316556933817252,
+            "feature_scale_floor": 1e-06,
+            "bias_regularized": false,
+            "exact_observed_constant_features": 0
+          },
+          "validation": {
+            "target_bytes": 26149,
+            "brier_per_target": 0.8205205179033703,
+            "nll_nats_per_byte": 2.9876649265918434,
+            "bits_per_byte": 4.310289373431941,
+            "accuracy": 0.31978278328043136,
+            "maximum_probability_sum_error": 7.771561172376096e-16,
+            "target_loss_digest_sha256": "a636f1b427e68da32b39d9b524192b6ac81a091727d81edff26b934ec99e33c5",
+            "brier_convention": "sum over 256 classes, then mean over targets",
+            "vocabulary_size": 256,
+            "probability_uniform_mix": 1e-06
+          },
+          "probability_and_score_seconds": 0.33037235599999804
+        },
+        {
+          "regularizer": 0.01,
+          "completed": true,
+          "solve_and_diagnostics_seconds": 0.0012600709999901483,
+          "diagnostics": {
+            "training_targets": 51200,
+            "regularizer": 0.01,
+            "regularizer_convention": "mean squared sum-of-class error + lambda*||W||_F^2",
+            "standardized_gram_condition": 129.71509204866499,
+            "relative_normal_equation_residual": 3.749673077921726e-16,
+            "training_raw_surrogate_brier": 0.8319666516381115,
+            "penalized_training_objective": 0.8350045411809941,
+            "feature_scale_floor": 1e-06,
+            "bias_regularized": false,
+            "exact_observed_constant_features": 0
+          },
+          "validation": {
+            "target_bytes": 26149,
+            "brier_per_target": 0.8221621448060806,
+            "nll_nats_per_byte": 2.9660791426614352,
+            "bits_per_byte": 4.279147670001841,
+            "accuracy": 0.31966805613981414,
+            "maximum_probability_sum_error": 7.771561172376096e-16,
+            "target_loss_digest_sha256": "8b7332eca062d43aaf62c095d29e14235a8e8da4b9c7a1692c57a2a2198965a2",
+            "brier_convention": "sum over 256 classes, then mean over targets",
+            "vocabulary_size": 256,
+            "probability_uniform_mix": 1e-06
+          },
+          "probability_and_score_seconds": 0.31122694499998715
+        },
+        {
+          "regularizer": 1.0,
+          "completed": true,
+          "solve_and_diagnostics_seconds": 0.001153919000046244,
+          "diagnostics": {
+            "training_targets": 51200,
+            "regularizer": 1.0,
+            "regularizer_convention": "mean squared sum-of-class error + lambda*||W||_F^2",
+            "standardized_gram_condition": 5.998946798337013,
+            "relative_normal_equation_residual": 2.1699177378949304e-16,
+            "training_raw_surrogate_brier": 0.8717179816954883,
+            "penalized_training_objective": 0.8921599883854163,
+            "feature_scale_floor": 1e-06,
+            "bias_regularized": false,
+            "exact_observed_constant_features": 0
+          },
+          "validation": {
+            "target_bytes": 26149,
+            "brier_per_target": 0.871928175418903,
+            "nll_nats_per_byte": 2.8121614858887547,
+            "bits_per_byte": 4.0570914298706455,
+            "accuracy": 0.27056483995563885,
+            "maximum_probability_sum_error": 6.661338147750939e-16,
+            "target_loss_digest_sha256": "1d0c062b47403c433b3af33b1bcdc1be875b6a9b1b67675ea076fd8ef29b5dbe",
+            "brier_convention": "sum over 256 classes, then mean over targets",
+            "vocabulary_size": 256,
+            "probability_uniform_mix": 1e-06
+          },
+          "probability_and_score_seconds": 0.39353617199998325
+        },
+        {
+          "regularizer": 100.0,
+          "completed": true,
+          "solve_and_diagnostics_seconds": 0.0012589280000270264,
+          "diagnostics": {
+            "training_targets": 51200,
+            "regularizer": 100.0,
+            "regularizer_convention": "mean squared sum-of-class error + lambda*||W||_F^2",
+            "standardized_gram_condition": 1.0514738344511394,
+            "relative_normal_equation_residual": 2.0822051984862542e-16,
+            "training_raw_surrogate_brier": 0.9374900506907389,
+            "penalized_training_objective": 0.9388605866288456,
+            "feature_scale_floor": 1e-06,
+            "bias_regularized": false,
+            "exact_observed_constant_features": 0
+          },
+          "validation": {
+            "target_bytes": 26149,
+            "brier_per_target": 0.9435365674990934,
+            "nll_nats_per_byte": 3.294650841493352,
+            "bits_per_byte": 4.7531764304831094,
+            "accuracy": 0.14891582852116717,
+            "maximum_probability_sum_error": 4.440892098500626e-16,
+            "target_loss_digest_sha256": "640ea5e48d469e5eda9b18f5cdf53662d0f29fb1fdca6724e526d6875f4269d9",
+            "brier_convention": "sum over 256 classes, then mean over targets",
+            "vocabulary_size": 256,
+            "probability_uniform_mix": 1e-06
+          },
+          "probability_and_score_seconds": 0.5254511690000072
+        }
+      ],
+      "readout_write_seconds": 0.007302115000015874,
+      "selected_regularizer": 1e-06,
+      "validation": {
+        "target_bytes": 26149,
+        "brier_per_target": 0.8205038364241563,
+        "nll_nats_per_byte": 2.987880542701331,
+        "bits_per_byte": 4.310600441723835,
+        "accuracy": 0.31974454090022564,
+        "maximum_probability_sum_error": 6.661338147750939e-16,
+        "target_loss_digest_sha256": "0040d2e1915db59d0c451c65332fc0eb40b72559d12421b722058e7f80f612b5",
+        "brier_convention": "sum over 256 classes, then mean over targets",
+        "vocabulary_size": 256,
+        "probability_uniform_mix": 1e-06
+      },
+      "backward_calls": 0,
+      "encoder_frozen_hash": "1604ab9687c6faf823b2aeaff19b479e06cec7d50c3945c80531571fb8724680",
+      "encoder_unchanged": true,
+      "encoder_parameters_require_grad": false,
+      "checkpoint": {
+        "file": "zero_bp_ridge_2942.pt",
+        "bytes": 107453,
+        "sha256": "59bf091f8b0bbdd41a7187ddee6092a9c17c54e609ad379c81d20d906b4a4545",
+        "state_sha256": "1604ab9687c6faf823b2aeaff19b479e06cec7d50c3945c80531571fb8724680",
+        "save_seconds": 0.008699167999964175
+      },
+      "train_and_selection_seconds": 3.582860332999985,
+      "selection_metric": "minimum validation mean Brier; lambda list order breaks exact ties",
+      "trained_readout_parameters": 8448,
+      "feature_standardization_parameters": 64,
+      "all_five_lambdas_share_same_statistics": true,
+      "training_selection_including_initialization_seconds": 3.584790032000001,
+      "cold_reload_seconds": 0.01014597299996467,
+      "test_hidden_cache": {
+        "wall_seconds": 2.4761366220000127,
+        "model_forward_seconds": 2.45865885700033,
+        "forward_calls": 48,
+        "target_bytes": 23638,
+        "cache_bytes": 3214768,
+        "cache_sha256": "6cb92a0b733ffa94657e9bc45165aaae31bde746e3ba21dd279c3b54259ff50a",
+        "feature_dtype": "float32",
+        "reuse": "one actual hidden cache; no repeated encoder forward per lambda"
+      },
+      "test": {
+        "target_bytes": 23638,
+        "brier_per_target": 0.8174233389424962,
+        "nll_nats_per_byte": 2.9191545319028256,
+        "bits_per_byte": 4.21144976676475,
+        "accuracy": 0.32532363144090026,
+        "maximum_probability_sum_error": 6.661338147750939e-16,
+        "target_loss_digest_sha256": "9833a35f37679b71142290f1d65fabfc40bb1f03e8b016aa8cd4589dd68e7703",
+        "brier_convention": "sum over 256 classes, then mean over targets",
+        "vocabulary_size": 256,
+        "probability_uniform_mix": 1e-06,
+        "per_target_output": {
+          "file": "test_zero_bp_ridge_2942.npz",
+          "bytes": 383691,
+          "sha256": "5534f2505140893180069ef063f5c3a542231a68f477f3c353e45392f9be9575",
+          "write_seconds": 0.04430832299999565,
+          "target_count": 23638,
+          "includes_full_probability_matrix": false
+        }
+      },
+      "test_inference_seconds": 2.7565039410000054,
+      "cold_reload_verified": true,
+      "test_scoring_and_retention_seconds": 2.800812264000001,
+      "test_output_write_seconds": 0.04430832299999565,
+      "test_time_scope": "forward/probability/metric observation; NPZ serialization and file hash separately timed"
+    },
+    {
+      "seed": 2942,
+      "method": "full_bp_brier",
+      "selection_complete": true,
+      "initialization_seconds": 0.0018020260000071175,
+      "initial_state_sha256": "1604ab9687c6faf823b2aeaff19b479e06cec7d50c3945c80531571fb8724680",
+      "exact_window_stream_sha256": "02c80e16dddec6e7be2189b8a6042945dcf7f8eb3f85f21dd61a0dd77f4bf008",
+      "train_target_updates": 51200,
+      "parameters": 25088,
+      "backward_calls": 100,
+      "last_completed_step": 100,
+      "validation_history": [
+        {
+          "step": 0,
+          "metrics": {
+            "target_bytes": 26149,
+            "brier_per_target": 0.9980293753660557,
+            "nll_nats_per_byte": 5.7503046515794844,
+            "bits_per_byte": 8.295936004434461,
+            "accuracy": 0.0015296952082297602,
+            "maximum_probability_sum_error": 4.440892098500626e-16,
+            "target_loss_digest_sha256": "5a4fcc67de7263c2a86482cceb898f35f9064508e29039883970ce267b01a675",
+            "brier_convention": "sum over 256 classes, then mean over targets",
+            "vocabulary_size": 256,
+            "probability_uniform_mix": 1e-06
+          },
+          "evaluation_seconds": 2.7927367479999816,
+          "checkpoint": {
+            "file": "full_bp_brier_2942_step0.pt",
+            "bytes": 107667,
+            "sha256": "58870fb1448e9321fed8c1011918be0f1d6b7fb70f4cdf4273f61b3d713c1acc",
+            "state_sha256": "1604ab9687c6faf823b2aeaff19b479e06cec7d50c3945c80531571fb8724680",
+            "save_seconds": 0.0038672520000204713
+          }
+        },
+        {
+          "step": 50,
+          "metrics": {
+            "target_bytes": 26149,
+            "brier_per_target": 0.8405374298912498,
+            "nll_nats_per_byte": 2.920828988574489,
+            "bits_per_byte": 4.213865497101143,
+            "accuracy": 0.2936632375999082,
+            "maximum_probability_sum_error": 6.661338147750939e-16,
+            "target_loss_digest_sha256": "7a7f7e8e0132718048052bc6f710e629d363dbd63f0adb16868423dd8ddf6ecf",
+            "brier_convention": "sum over 256 classes, then mean over targets",
+            "vocabulary_size": 256,
+            "probability_uniform_mix": 1e-06
+          },
+          "evaluation_seconds": 0.6736440479999715,
+          "checkpoint": {
+            "file": "full_bp_brier_2942_step50.pt",
+            "bytes": 107692,
+            "sha256": "6f44db23078ed494281bcbadadea4bda125115c46d2288d3d13410e39fe351fd",
+            "state_sha256": "6589737ca53671eca94bb7d19c07ad61b8b7c14d1325255655f89a3cc817fcd0",
+            "save_seconds": 0.003293482000003678
+          }
+        },
+        {
+          "step": 100,
+          "metrics": {
+            "target_bytes": 26149,
+            "brier_per_target": 0.7819888764490851,
+            "nll_nats_per_byte": 2.6149415847983484,
+            "bits_per_byte": 3.772563256602904,
+            "accuracy": 0.36165818960572105,
+            "maximum_probability_sum_error": 9.992007221626409e-16,
+            "target_loss_digest_sha256": "e5f305a10af1e21c16e233d8ac3493dacd423ba58c5072885fd77abbe1960fc8",
+            "brier_convention": "sum over 256 classes, then mean over targets",
+            "vocabulary_size": 256,
+            "probability_uniform_mix": 1e-06
+          },
+          "evaluation_seconds": 0.6926543670000456,
+          "checkpoint": {
+            "file": "full_bp_brier_2942_step100.pt",
+            "bytes": 107717,
+            "sha256": "7b96ebff830dc627c381abc4ba522cb02baac8a5cf7c472e97e2d58738bdf3e8",
+            "state_sha256": "90c8462654ca9685d85ace7fe01b4c6607605f5f42b3128c1fa4a8a94737d85c",
+            "save_seconds": 0.0037892639999768107
+          }
+        }
+      ],
+      "forward_objective_seconds": 1.5202318159999777,
+      "backward_seconds": 2.0026885160000916,
+      "clip_optimizer_seconds": 0.27398086299956503,
+      "best_so_far_step": 100,
+      "first_gradient": {
+        "squared_l2_by_group": {
+          "input_embedding": 2.1925927740085172e-07,
+          "recurrent_body": 2.5707762450616345e-06,
+          "output_decoder": 2.560990128586127e-05
+        },
+        "missing_or_nonfinite": [],
+        "all_three_groups_receive_gradient": true
+      },
+      "last_objective": 0.8122707605361938,
+      "last_pre_clip_gradient_norm": 0.17941084504127502,
+      "selected_step": 100,
+      "validation": {
+        "target_bytes": 26149,
+        "brier_per_target": 0.7819888764490851,
+        "nll_nats_per_byte": 2.6149415847983484,
+        "bits_per_byte": 3.772563256602904,
+        "accuracy": 0.36165818960572105,
+        "maximum_probability_sum_error": 9.992007221626409e-16,
+        "target_loss_digest_sha256": "e5f305a10af1e21c16e233d8ac3493dacd423ba58c5072885fd77abbe1960fc8",
+        "brier_convention": "sum over 256 classes, then mean over targets",
+        "vocabulary_size": 256,
+        "probability_uniform_mix": 1e-06
+      },
+      "checkpoint": {
+        "file": "full_bp_brier_2942_step100.pt",
+        "bytes": 107717,
+        "sha256": "7b96ebff830dc627c381abc4ba522cb02baac8a5cf7c472e97e2d58738bdf3e8",
+        "state_sha256": "90c8462654ca9685d85ace7fe01b4c6607605f5f42b3128c1fa4a8a94737d85c",
+        "save_seconds": 0.0037892639999768107
+      },
+      "selected_state_sha256": "90c8462654ca9685d85ace7fe01b4c6607605f5f42b3128c1fa4a8a94737d85c",
+      "parameter_change": {
+        "squared_l2_by_group": {
+          "input_embedding": 32.86689758300781,
+          "recurrent_body": 88.01666289567947,
+          "output_decoder": 116.62796592712402
+        },
+        "all_three_groups_changed": true
+      },
+      "train_and_selection_seconds": 8.002132603999996,
+      "selection_metric": "minimum validation mean Brier; earlier step breaks exact ties",
+      "training_objective": "mean sum-of-squared probability error",
+      "training_probability_dtype": "float32",
+      "evaluation_probability_dtype": "float64",
+      "training_selection_including_initialization_seconds": 8.003934630000003,
+      "cold_reload_seconds": 0.009527008999953068,
+      "test": {
+        "target_bytes": 23638,
+        "brier_per_target": 0.77888537973741,
+        "nll_nats_per_byte": 2.578545315410141,
+        "bits_per_byte": 3.720054539249679,
+        "accuracy": 0.3715627379642948,
+        "maximum_probability_sum_error": 6.661338147750939e-16,
+        "target_loss_digest_sha256": "2a770ad5a80a8a28fd36b8c1bce561bca13bf1cd7e79f855a7db6d14ece36da4",
+        "brier_convention": "sum over 256 classes, then mean over targets",
+        "vocabulary_size": 256,
+        "probability_uniform_mix": 1e-06,
+        "per_target_output": {
+          "file": "test_full_bp_brier_2942.npz",
+          "bytes": 390254,
+          "sha256": "d5d727e516e92c29baff8e954aa809f4686207fb653cef549d996d789e1e0a61",
+          "write_seconds": 0.036854231999996045,
+          "target_count": 23638,
+          "includes_full_probability_matrix": false
+        }
+      },
+      "test_inference_seconds": 0.6342060150000179,
+      "cold_reload_verified": true,
+      "test_scoring_and_retention_seconds": 0.671060247000014,
+      "test_output_write_seconds": 0.036854231999996045,
+      "test_time_scope": "forward/probability/metric observation; NPZ serialization and file hash separately timed"
+    },
+    {
+      "seed": 2942,
+      "method": "full_bp_ce",
+      "selection_complete": true,
+      "initialization_seconds": 0.0016638640000223859,
+      "initial_state_sha256": "1604ab9687c6faf823b2aeaff19b479e06cec7d50c3945c80531571fb8724680",
+      "exact_window_stream_sha256": "02c80e16dddec6e7be2189b8a6042945dcf7f8eb3f85f21dd61a0dd77f4bf008",
+      "train_target_updates": 51200,
+      "parameters": 25088,
+      "backward_calls": 100,
+      "last_completed_step": 100,
+      "validation_history": [
+        {
+          "step": 0,
+          "metrics": {
+            "target_bytes": 26149,
+            "brier_per_target": 0.9980293753660557,
+            "nll_nats_per_byte": 5.7503046515794844,
+            "bits_per_byte": 8.295936004434461,
+            "accuracy": 0.0015296952082297602,
+            "maximum_probability_sum_error": 4.440892098500626e-16,
+            "target_loss_digest_sha256": "5a4fcc67de7263c2a86482cceb898f35f9064508e29039883970ce267b01a675",
+            "brier_convention": "sum over 256 classes, then mean over targets",
+            "vocabulary_size": 256,
+            "probability_uniform_mix": 1e-06
+          },
+          "evaluation_seconds": 0.6693503309999755,
+          "checkpoint": {
+            "file": "full_bp_ce_2942_step0.pt",
+            "bytes": 107528,
+            "sha256": "abae37330f85057d7fc94e15add2c037b6af9dcbe6820b9806eb9b64e47de3b0",
+            "state_sha256": "1604ab9687c6faf823b2aeaff19b479e06cec7d50c3945c80531571fb8724680",
+            "save_seconds": 0.003738763999990624
+          }
+        },
+        {
+          "step": 50,
+          "metrics": {
+            "target_bytes": 26149,
+            "brier_per_target": 0.8522601004558674,
+            "nll_nats_per_byte": 2.787533135681877,
+            "bits_per_byte": 4.0215602311619065,
+            "accuracy": 0.28505870205361583,
+            "maximum_probability_sum_error": 6.661338147750939e-16,
+            "target_loss_digest_sha256": "6e762fe21d7fc2618026b6b2053ddcb320df41804301ef5c2a22e7f782f2aa33",
+            "brier_convention": "sum over 256 classes, then mean over targets",
+            "vocabulary_size": 256,
+            "probability_uniform_mix": 1e-06
+          },
+          "evaluation_seconds": 0.6602561139999921,
+          "checkpoint": {
+            "file": "full_bp_ce_2942_step50.pt",
+            "bytes": 107617,
+            "sha256": "a9a9eef380e5f8711d4b4c41db06014e4dceb479eb7b01ebb340d118db8fb04e",
+            "state_sha256": "344a481528dd7d45775048c2a7111679cc10c4b518e9951f7b1987797435538a",
+            "save_seconds": 0.0034967380000239245
+          }
+        },
+        {
+          "step": 100,
+          "metrics": {
+            "target_bytes": 26149,
+            "brier_per_target": 0.7943196433816067,
+            "nll_nats_per_byte": 2.4329084557594327,
+            "bits_per_byte": 3.50994496406096,
+            "accuracy": 0.3424987571226433,
+            "maximum_probability_sum_error": 6.661338147750939e-16,
+            "target_loss_digest_sha256": "62beebcbdad40a45387b93961706bfb7486e7c71be3efd396d4cee4cf1611227",
+            "brier_convention": "sum over 256 classes, then mean over targets",
+            "vocabulary_size": 256,
+            "probability_uniform_mix": 1e-06
+          },
+          "evaluation_seconds": 2.7142897319999975,
+          "checkpoint": {
+            "file": "full_bp_ce_2942_step100.pt",
+            "bytes": 107642,
+            "sha256": "d37774cabfaf9440540c7b4f93624fb3fc37947a4537eac270c5fc8971401dea",
+            "state_sha256": "4237817d5502d398ee84ea48dd595ee811a76580da6e16ee1f4d21fde21dcba5",
+            "save_seconds": 0.0034500040000011722
+          }
+        }
+      ],
+      "forward_objective_seconds": 1.6463706289999323,
+      "backward_seconds": 2.219744040000478,
+      "clip_optimizer_seconds": 0.31811257200024556,
+      "best_so_far_step": 100,
+      "first_gradient": {
+        "squared_l2_by_group": {
+          "input_embedding": 0.00338765443302691,
+          "recurrent_body": 0.03985448499940958,
+          "output_decoder": 0.3907524421811104
+        },
+        "missing_or_nonfinite": [],
+        "all_three_groups_receive_gradient": true
+      },
+      "last_objective": 2.4564075469970703,
+      "last_pre_clip_gradient_norm": 0.6635309457778931,
+      "selected_step": 100,
+      "validation": {
+        "target_bytes": 26149,
+        "brier_per_target": 0.7943196433816067,
+        "nll_nats_per_byte": 2.4329084557594327,
+        "bits_per_byte": 3.50994496406096,
+        "accuracy": 0.3424987571226433,
+        "maximum_probability_sum_error": 6.661338147750939e-16,
+        "target_loss_digest_sha256": "62beebcbdad40a45387b93961706bfb7486e7c71be3efd396d4cee4cf1611227",
+        "brier_convention": "sum over 256 classes, then mean over targets",
+        "vocabulary_size": 256,
+        "probability_uniform_mix": 1e-06
+      },
+      "checkpoint": {
+        "file": "full_bp_ce_2942_step100.pt",
+        "bytes": 107642,
+        "sha256": "d37774cabfaf9440540c7b4f93624fb3fc37947a4537eac270c5fc8971401dea",
+        "state_sha256": "4237817d5502d398ee84ea48dd595ee811a76580da6e16ee1f4d21fde21dcba5",
+        "save_seconds": 0.0034500040000011722
+      },
+      "selected_state_sha256": "4237817d5502d398ee84ea48dd595ee811a76580da6e16ee1f4d21fde21dcba5",
+      "parameter_change": {
+        "squared_l2_by_group": {
+          "input_embedding": 32.5037841796875,
+          "recurrent_body": 90.03588326275349,
+          "output_decoder": 77.98952329158783
+        },
+        "all_three_groups_changed": true
+      },
+      "train_and_selection_seconds": 8.272603463999985,
+      "selection_metric": "minimum validation mean Brier; earlier step breaks exact ties",
+      "training_objective": "mean cross entropy",
+      "training_probability_dtype": "float32",
+      "evaluation_probability_dtype": "float64",
+      "training_selection_including_initialization_seconds": 8.274267328000008,
+      "cold_reload_seconds": 0.0067931039999962195,
+      "test": {
+        "target_bytes": 23638,
+        "brier_per_target": 0.791235143599162,
+        "nll_nats_per_byte": 2.4156882682052525,
+        "bits_per_byte": 3.485101484873366,
+        "accuracy": 0.349521956172265,
+        "maximum_probability_sum_error": 7.771561172376096e-16,
+        "target_loss_digest_sha256": "f86aaac0fea341e31b945d0fc4741f6d8367e367e1bb6102b28f2a77954b7f5f",
+        "brier_convention": "sum over 256 classes, then mean over targets",
+        "vocabulary_size": 256,
+        "probability_uniform_mix": 1e-06,
+        "per_target_output": {
+          "file": "test_full_bp_ce_2942.npz",
+          "bytes": 389455,
+          "sha256": "49f709f4f3f0d53f847524f470a38aa8c609def36f1857f18d8fe6ed8cb3687e",
+          "write_seconds": 0.03666262799998776,
+          "target_count": 23638,
+          "includes_full_probability_matrix": false
+        }
+      },
+      "test_inference_seconds": 0.5726645570000528,
+      "cold_reload_verified": true,
+      "test_scoring_and_retention_seconds": 0.6093271850000406,
+      "test_output_write_seconds": 0.03666262799998776,
+      "test_time_scope": "forward/probability/metric observation; NPZ serialization and file hash separately timed"
+    },
+    {
+      "seed": 2942,
+      "method": "bigram_matched_windows",
+      "selection_complete": true,
+      "fit_seconds": 0.002141743000038332,
+      "train_target_updates": 51200,
+      "exact_window_stream_sha256": "02c80e16dddec6e7be2189b8a6042945dcf7f8eb3f85f21dd61a0dd77f4bf008",
+      "smoothing": 0.1,
+      "validation": {
+        "target_bytes": 26149,
+        "brier_per_target": 0.7954584572727955,
+        "nll_nats_per_byte": 2.359734553626393,
+        "bits_per_byte": 3.404377338331129,
+        "accuracy": 0.32880798500898695,
+        "maximum_probability_sum_error": 6.661338147750939e-16,
+        "target_loss_digest_sha256": "4c5bc28c877cc6f09e782081c1bce1c516f916cc11b41a43c8bd70d6c4781a95",
+        "brier_convention": "sum over 256 classes, then mean over targets",
+        "vocabulary_size": 256,
+        "probability_uniform_mix": 1e-06
+      },
+      "validation_seconds": 0.07107453300000088,
+      "test": {
+        "target_bytes": 23638,
+        "brier_per_target": 0.791885886085853,
+        "nll_nats_per_byte": 2.318288152674104,
+        "bits_per_byte": 3.344582821214566,
+        "accuracy": 0.33966494627295035,
+        "maximum_probability_sum_error": 6.661338147750939e-16,
+        "target_loss_digest_sha256": "dfac481da02c3c52f210d5bae226abb03651168d154d81d04f2f998e2142b73e",
+        "brier_convention": "sum over 256 classes, then mean over targets",
+        "vocabulary_size": 256,
+        "probability_uniform_mix": 1e-06,
+        "per_target_output": {
+          "file": "test_bigram_matched_windows_2942.npz",
+          "bytes": 85166,
+          "sha256": "b72abc9e61cd5dbee06068f7fcc5c40539edd894e1a80547fd651f6398ae5959",
+          "write_seconds": 0.021113861000003453,
+          "target_count": 23638,
+          "includes_full_probability_matrix": false
+        }
+      },
+      "test_inference_seconds": 0.06146155399994768,
+      "test_scoring_and_retention_seconds": 0.08257541499995114,
+      "test_output_write_seconds": 0.021113861000003453,
+      "test_time_scope": "forward/probability/metric observation; NPZ serialization and file hash separately timed"
+    },
+    {
+      "seed": 2943,
+      "method": "zero_bp_ridge",
+      "selection_complete": true,
+      "initialization_seconds": 0.0021021460000270054,
+      "initial_state_sha256": "82f9a5a7f80441a85fd8bd40004c56200f71dfcc08da879f7a154f2f0487a515",
+      "exact_window_stream_sha256": "aa57074bf7cc88631c0852645bf5d6dfe6f6d380667593115281091c9beaecab",
+      "train_target_updates": 51200,
+      "parameters": 25088,
+      "paired_initializations_verified": true,
+      "training_hidden_cache": {
+        "wall_seconds": 0.985467798000002,
+        "model_forward_seconds": 0.9522116630002984,
+        "forward_calls": 100,
+        "target_bytes": 51200,
+        "cache_bytes": 6963200,
+        "cache_sha256": "2528778b07aa12a7af8d1086c84e274fb47967455104be6dfee7afdf151a7354",
+        "feature_dtype": "float32",
+        "reuse": "one actual hidden cache; no repeated encoder forward per lambda"
+      },
+      "statistics_seconds": 0.09682198399997333,
+      "statistics_write_seconds": 0.004676071999995202,
+      "validation_hidden_cache": {
+        "wall_seconds": 0.5963818019999962,
+        "model_forward_seconds": 0.5784580530000198,
+        "forward_calls": 53,
+        "target_bytes": 26149,
+        "cache_bytes": 3556264,
+        "cache_sha256": "5222da4c0d15a12741aa1a99620a2c78077c7dd6c0be7dde1acb4a619cb22245",
+        "feature_dtype": "float32",
+        "reuse": "one actual hidden cache; no repeated encoder forward per lambda"
+      },
+      "regularizer_candidates": [
+        {
+          "regularizer": 1e-06,
+          "completed": true,
+          "solve_and_diagnostics_seconds": 0.0012021819999858963,
+          "diagnostics": {
+            "training_targets": 51200,
+            "regularizer": 1e-06,
+            "regularizer_convention": "mean squared sum-of-class error + lambda*||W||_F^2",
+            "standardized_gram_condition": 291.4620627488787,
+            "relative_normal_equation_residual": 4.575381300453344e-16,
+            "training_raw_surrogate_brier": 0.8318196147279835,
+            "penalized_training_objective": 0.8318199911943323,
+            "feature_scale_floor": 1e-06,
+            "bias_regularized": false,
+            "exact_observed_constant_features": 0
+          },
+          "validation": {
+            "target_bytes": 26149,
+            "brier_per_target": 0.8194014311935592,
+            "nll_nats_per_byte": 3.026727085775668,
+            "bits_per_byte": 4.36664415677286,
+            "accuracy": 0.3194386018585797,
+            "maximum_probability_sum_error": 7.771561172376096e-16,
+            "target_loss_digest_sha256": "885658327b7ea0cafe0a912b6a593de397d4c9b4e09012c7fe98a4af444bf728",
+            "brier_convention": "sum over 256 classes, then mean over targets",
+            "vocabulary_size": 256,
+            "probability_uniform_mix": 1e-06
+          },
+          "probability_and_score_seconds": 0.314340030999972
+        },
+        {
+          "regularizer": 0.0001,
+          "completed": true,
+          "solve_and_diagnostics_seconds": 0.0012250620000031631,
+          "diagnostics": {
+            "training_targets": 51200,
+            "regularizer": 0.0001,
+            "regularizer_convention": "mean squared sum-of-class error + lambda*||W||_F^2",
+            "standardized_gram_condition": 289.682678419543,
+            "relative_normal_equation_residual": 4.428220644498629e-16,
+            "training_raw_surrogate_brier": 0.8318196817060558,
+            "penalized_training_objective": 0.8318571954425549,
+            "feature_scale_floor": 1e-06,
+            "bias_regularized": false,
+            "exact_observed_constant_features": 0
+          },
+          "validation": {
+            "target_bytes": 26149,
+            "brier_per_target": 0.8194161466607759,
+            "nll_nats_per_byte": 3.0260144498338577,
+            "bits_per_byte": 4.365616040433651,
+            "accuracy": 0.3193238747179624,
+            "maximum_probability_sum_error": 8.881784197001252e-16,
+            "target_loss_digest_sha256": "9fc5269db1de0c2b6bbec634119b005e4a6773c5af9e1ae0ef1da7f641956cd2",
+            "brier_convention": "sum over 256 classes, then mean over targets",
+            "vocabulary_size": 256,
+            "probability_uniform_mix": 1e-06
+          },
+          "probability_and_score_seconds": 0.31143910499997673
+        },
+        {
+          "regularizer": 0.01,
+          "completed": true,
+          "solve_and_diagnostics_seconds": 0.0012227759999632326,
+          "diagnostics": {
+            "training_targets": 51200,
+            "regularizer": 0.01,
+            "regularizer_convention": "mean squared sum-of-class error + lambda*||W||_F^2",
+            "standardized_gram_condition": 180.0163909443791,
+            "relative_normal_equation_residual": 3.892004584460095e-16,
+            "training_raw_surrogate_brier": 0.8321876109123346,
+            "penalized_training_objective": 0.8350936575496449,
+            "feature_scale_floor": 1e-06,
+            "bias_regularized": false,
+            "exact_observed_constant_features": 0
+          },
+          "validation": {
+            "target_bytes": 26149,
+            "brier_per_target": 0.8208549568495327,
+            "nll_nats_per_byte": 2.9668497348784073,
+            "bits_per_byte": 4.280259399571814,
+            "accuracy": 0.31679987762438333,
+            "maximum_probability_sum_error": 8.881784197001252e-16,
+            "target_loss_digest_sha256": "68a37889dce7a89fb5e9545122a240bec1032e59cfa8033e5cd42682c38e5eeb",
+            "brier_convention": "sum over 256 classes, then mean over targets",
+            "vocabulary_size": 256,
+            "probability_uniform_mix": 1e-06
+          },
+          "probability_and_score_seconds": 0.33137551500004747
+        },
+        {
+          "regularizer": 1.0,
+          "completed": true,
+          "solve_and_diagnostics_seconds": 0.0011779480000200238,
+          "diagnostics": {
+            "training_targets": 51200,
+            "regularizer": 1.0,
+            "regularizer_convention": "mean squared sum-of-class error + lambda*||W||_F^2",
+            "standardized_gram_condition": 5.5915149979536505,
+            "relative_normal_equation_residual": 2.251006861748899e-16,
+            "training_raw_surrogate_brier": 0.8722367979272481,
+            "penalized_training_objective": 0.8924590322841596,
+            "feature_scale_floor": 1e-06,
+            "bias_regularized": false,
+            "exact_observed_constant_features": 0
+          },
+          "validation": {
+            "target_bytes": 26149,
+            "brier_per_target": 0.8702005288369722,
+            "nll_nats_per_byte": 2.823839908966123,
+            "bits_per_byte": 4.073939832929767,
+            "accuracy": 0.2782515583769934,
+            "maximum_probability_sum_error": 5.551115123125783e-16,
+            "target_loss_digest_sha256": "8761819dc158a757723882425629ba98655553183d5495b1ef39ef04a08dbfcf",
+            "brier_convention": "sum over 256 classes, then mean over targets",
+            "vocabulary_size": 256,
+            "probability_uniform_mix": 1e-06
+          },
+          "probability_and_score_seconds": 0.31692879600001334
+        },
+        {
+          "regularizer": 100.0,
+          "completed": true,
+          "solve_and_diagnostics_seconds": 0.001251787000001059,
+          "diagnostics": {
+            "training_targets": 51200,
+            "regularizer": 100.0,
+            "regularizer_convention": "mean squared sum-of-class error + lambda*||W||_F^2",
+            "standardized_gram_condition": 1.046645078908869,
+            "relative_normal_equation_residual": 2.713794531232744e-16,
+            "training_raw_surrogate_brier": 0.9379605559346097,
+            "penalized_training_objective": 0.9393796071565932,
+            "feature_scale_floor": 1e-06,
+            "bias_regularized": false,
+            "exact_observed_constant_features": 0
+          },
+          "validation": {
+            "target_bytes": 26149,
+            "brier_per_target": 0.9432166002987259,
+            "nll_nats_per_byte": 3.2904095980155135,
+            "bits_per_byte": 4.747057609550429,
+            "accuracy": 0.14891582852116717,
+            "maximum_probability_sum_error": 4.440892098500626e-16,
+            "target_loss_digest_sha256": "ad7d8f6c1553753e7a71b2e31dc20312d649452dc803cb316e065f2aa165c8be",
+            "brier_convention": "sum over 256 classes, then mean over targets",
+            "vocabulary_size": 256,
+            "probability_uniform_mix": 1e-06
+          },
+          "probability_and_score_seconds": 0.29239412399999765
+        }
+      ],
+      "readout_write_seconds": 0.002736685000002126,
+      "selected_regularizer": 1e-06,
+      "validation": {
+        "target_bytes": 26149,
+        "brier_per_target": 0.8194014311935592,
+        "nll_nats_per_byte": 3.026727085775668,
+        "bits_per_byte": 4.36664415677286,
+        "accuracy": 0.3194386018585797,
+        "maximum_probability_sum_error": 7.771561172376096e-16,
+        "target_loss_digest_sha256": "885658327b7ea0cafe0a912b6a593de397d4c9b4e09012c7fe98a4af444bf728",
+        "brier_convention": "sum over 256 classes, then mean over targets",
+        "vocabulary_size": 256,
+        "probability_uniform_mix": 1e-06
+      },
+      "backward_calls": 0,
+      "encoder_frozen_hash": "82f9a5a7f80441a85fd8bd40004c56200f71dfcc08da879f7a154f2f0487a515",
+      "encoder_unchanged": true,
+      "encoder_parameters_require_grad": false,
+      "checkpoint": {
+        "file": "zero_bp_ridge_2943.pt",
+        "bytes": 107453,
+        "sha256": "510a63a277ec0342d2bace64f94af5135d04d5a0728e5b7546bf52310293dcad",
+        "state_sha256": "82f9a5a7f80441a85fd8bd40004c56200f71dfcc08da879f7a154f2f0487a515",
+        "save_seconds": 0.003940321000015956
+      },
+      "train_and_selection_seconds": 3.2651290300000255,
+      "selection_metric": "minimum validation mean Brier; lambda list order breaks exact ties",
+      "trained_readout_parameters": 8448,
+      "feature_standardization_parameters": 64,
+      "all_five_lambdas_share_same_statistics": true,
+      "training_selection_including_initialization_seconds": 3.2672311760000525,
+      "cold_reload_seconds": 0.0066967330000125,
+      "test_hidden_cache": {
+        "wall_seconds": 0.4592444719999662,
+        "model_forward_seconds": 0.44313048100008245,
+        "forward_calls": 48,
+        "target_bytes": 23638,
+        "cache_bytes": 3214768,
+        "cache_sha256": "d211bf22706b462cfc813d0f0d2bab59c9e95bbc8c88cbe5612eeef4093449ad",
+        "feature_dtype": "float32",
+        "reuse": "one actual hidden cache; no repeated encoder forward per lambda"
+      },
+      "test": {
+        "target_bytes": 23638,
+        "brier_per_target": 0.8160096478372515,
+        "nll_nats_per_byte": 2.8855915467484192,
+        "bits_per_byte": 4.163028614525058,
+        "accuracy": 0.32697351721803875,
+        "maximum_probability_sum_error": 7.771561172376096e-16,
+        "target_loss_digest_sha256": "f523a4a87e2912f038b7aa2d20643fae1b492d982bead46b3682c046b0dfc3e0",
+        "brier_convention": "sum over 256 classes, then mean over targets",
+        "vocabulary_size": 256,
+        "probability_uniform_mix": 1e-06,
+        "per_target_output": {
+          "file": "test_zero_bp_ridge_2943.npz",
+          "bytes": 385055,
+          "sha256": "8bc4cba6145463a45d20794e82951f5f0a87091b11cd193430016c370e96436f",
+          "write_seconds": 0.044926070000030904,
+          "target_count": 23638,
+          "includes_full_probability_matrix": false
+        }
+      },
+      "test_inference_seconds": 0.7528322999999659,
+      "cold_reload_verified": true,
+      "test_scoring_and_retention_seconds": 0.7977583699999968,
+      "test_output_write_seconds": 0.044926070000030904,
+      "test_time_scope": "forward/probability/metric observation; NPZ serialization and file hash separately timed"
+    },
+    {
+      "seed": 2943,
+      "method": "full_bp_brier",
+      "selection_complete": true,
+      "initialization_seconds": 0.0017394199999785087,
+      "initial_state_sha256": "82f9a5a7f80441a85fd8bd40004c56200f71dfcc08da879f7a154f2f0487a515",
+      "exact_window_stream_sha256": "aa57074bf7cc88631c0852645bf5d6dfe6f6d380667593115281091c9beaecab",
+      "train_target_updates": 51200,
+      "parameters": 25088,
+      "backward_calls": 100,
+      "last_completed_step": 100,
+      "validation_history": [
+        {
+          "step": 0,
+          "metrics": {
+            "target_bytes": 26149,
+            "brier_per_target": 0.9981390303303184,
+            "nll_nats_per_byte": 5.7447182473052925,
+            "bits_per_byte": 8.287876526691683,
+            "accuracy": 0.0,
+            "maximum_probability_sum_error": 4.440892098500626e-16,
+            "target_loss_digest_sha256": "87ba0c0aeba4253f8e0594fa3ffb74fed81527f32bc49d4c5fb49ddb3a48448c",
+            "brier_convention": "sum over 256 classes, then mean over targets",
+            "vocabulary_size": 256,
+            "probability_uniform_mix": 1e-06
+          },
+          "evaluation_seconds": 0.7145248399999673,
+          "checkpoint": {
+            "file": "full_bp_brier_2943_step0.pt",
+            "bytes": 107667,
+            "sha256": "521901272fa04ba9226a141c5ced0ffd622bd3cab8974dd2d6ce46feb77fe965",
+            "state_sha256": "82f9a5a7f80441a85fd8bd40004c56200f71dfcc08da879f7a154f2f0487a515",
+            "save_seconds": 0.003366534999997839
+          }
+        },
+        {
+          "step": 50,
+          "metrics": {
+            "target_bytes": 26149,
+            "brier_per_target": 0.8289104981494956,
+            "nll_nats_per_byte": 2.9144470316978985,
+            "bits_per_byte": 4.204658279564118,
+            "accuracy": 0.30532716356266015,
+            "maximum_probability_sum_error": 7.771561172376096e-16,
+            "target_loss_digest_sha256": "f04ea6fec6ceacc750e764369f13e3ed43aa51e72868696d991a8e1cf28fea92",
+            "brier_convention": "sum over 256 classes, then mean over targets",
+            "vocabulary_size": 256,
+            "probability_uniform_mix": 1e-06
+          },
+          "evaluation_seconds": 0.6498098920000075,
+          "checkpoint": {
+            "file": "full_bp_brier_2943_step50.pt",
+            "bytes": 107692,
+            "sha256": "c89fa27baf315ce05c372b43d07a7879e0b9d220c39c5305f71d405cef80207e",
+            "state_sha256": "fdc824cae3bd0645c8d2f72cff99719acac7b9bd592cd96788d930b0b440127f",
+            "save_seconds": 0.0034016420000284597
+          }
+        },
+        {
+          "step": 100,
+          "metrics": {
+            "target_bytes": 26149,
+            "brier_per_target": 0.7843431001379281,
+            "nll_nats_per_byte": 2.632768601421075,
+            "bits_per_byte": 3.7982822050783573,
+            "accuracy": 0.34624651038280624,
+            "maximum_probability_sum_error": 7.771561172376096e-16,
+            "target_loss_digest_sha256": "1c2aaf0333661cbe493f51f112cb00669abb0fddf08ea365d0e6dad00152008e",
+            "brier_convention": "sum over 256 classes, then mean over targets",
+            "vocabulary_size": 256,
+            "probability_uniform_mix": 1e-06
+          },
+          "evaluation_seconds": 0.6746068389999778,
+          "checkpoint": {
+            "file": "full_bp_brier_2943_step100.pt",
+            "bytes": 107717,
+            "sha256": "da1f0a2ee26ff142edd2461bb2e4bcd8de7abbdff05d795278a28ee31d476a89",
+            "state_sha256": "ece9c2e5a2eb4e033ba92832a675e0c5e57c4fc6d0354b1ad31aff5d0a3824eb",
+            "save_seconds": 0.0034072899999841866
+          }
+        }
+      ],
+      "forward_objective_seconds": 1.5604827110003043,
+      "backward_seconds": 2.0017217230004007,
+      "clip_optimizer_seconds": 0.27750753000009354,
+      "best_so_far_step": 100,
+      "first_gradient": {
+        "squared_l2_by_group": {
+          "input_embedding": 2.177497435695841e-07,
+          "recurrent_body": 3.6564292150848e-06,
+          "output_decoder": 2.0178968497930327e-05
+        },
+        "missing_or_nonfinite": [],
+        "all_three_groups_receive_gradient": true
+      },
+      "last_objective": 0.7669854760169983,
+      "last_pre_clip_gradient_norm": 0.0770592987537384,
+      "selected_step": 100,
+      "validation": {
+        "target_bytes": 26149,
+        "brier_per_target": 0.7843431001379281,
+        "nll_nats_per_byte": 2.632768601421075,
+        "bits_per_byte": 3.7982822050783573,
+        "accuracy": 0.34624651038280624,
+        "maximum_probability_sum_error": 7.771561172376096e-16,
+        "target_loss_digest_sha256": "1c2aaf0333661cbe493f51f112cb00669abb0fddf08ea365d0e6dad00152008e",
+        "brier_convention": "sum over 256 classes, then mean over targets",
+        "vocabulary_size": 256,
+        "probability_uniform_mix": 1e-06
+      },
+      "checkpoint": {
+        "file": "full_bp_brier_2943_step100.pt",
+        "bytes": 107717,
+        "sha256": "da1f0a2ee26ff142edd2461bb2e4bcd8de7abbdff05d795278a28ee31d476a89",
+        "state_sha256": "ece9c2e5a2eb4e033ba92832a675e0c5e57c4fc6d0354b1ad31aff5d0a3824eb",
+        "save_seconds": 0.0034072899999841866
+      },
+      "selected_state_sha256": "ece9c2e5a2eb4e033ba92832a675e0c5e57c4fc6d0354b1ad31aff5d0a3824eb",
+      "parameter_change": {
+        "squared_l2_by_group": {
+          "input_embedding": 33.8475341796875,
+          "recurrent_body": 76.12085619568825,
+          "output_decoder": 95.81852865219116
+        },
+        "all_three_groups_changed": true
+      },
+      "train_and_selection_seconds": 5.922031720999996,
+      "selection_metric": "minimum validation mean Brier; earlier step breaks exact ties",
+      "training_objective": "mean sum-of-squared probability error",
+      "training_probability_dtype": "float32",
+      "evaluation_probability_dtype": "float64",
+      "training_selection_including_initialization_seconds": 5.923771140999975,
+      "cold_reload_seconds": 0.00943228400001317,
+      "test": {
+        "target_bytes": 23638,
+        "brier_per_target": 0.7818917021179695,
+        "nll_nats_per_byte": 2.6037257570773558,
+        "bits_per_byte": 3.7563822375703633,
+        "accuracy": 0.35189102292918184,
+        "maximum_probability_sum_error": 7.771561172376096e-16,
+        "target_loss_digest_sha256": "4362b0afe46333ab83e843ecbe0a074e6854688fe4663bf23dc1188102006b1e",
+        "brier_convention": "sum over 256 classes, then mean over targets",
+        "vocabulary_size": 256,
+        "probability_uniform_mix": 1e-06,
+        "per_target_output": {
+          "file": "test_full_bp_brier_2943.npz",
+          "bytes": 390909,
+          "sha256": "6ab5ca8af8b331b89029fec4b8a9738044bc26fb8f52f75f31f73822ca8bd8d9",
+          "write_seconds": 0.03852256599998327,
+          "target_count": 23638,
+          "includes_full_probability_matrix": false
+        }
+      },
+      "test_inference_seconds": 0.6166369790000203,
+      "cold_reload_verified": true,
+      "test_scoring_and_retention_seconds": 0.6551595450000036,
+      "test_output_write_seconds": 0.03852256599998327,
+      "test_time_scope": "forward/probability/metric observation; NPZ serialization and file hash separately timed"
+    },
+    {
+      "seed": 2943,
+      "method": "full_bp_ce",
+      "selection_complete": true,
+      "initialization_seconds": 0.0015926369999874623,
+      "initial_state_sha256": "82f9a5a7f80441a85fd8bd40004c56200f71dfcc08da879f7a154f2f0487a515",
+      "exact_window_stream_sha256": "aa57074bf7cc88631c0852645bf5d6dfe6f6d380667593115281091c9beaecab",
+      "train_target_updates": 51200,
+      "parameters": 25088,
+      "backward_calls": 100,
+      "last_completed_step": 100,
+      "validation_history": [
+        {
+          "step": 0,
+          "metrics": {
+            "target_bytes": 26149,
+            "brier_per_target": 0.9981390303303184,
+            "nll_nats_per_byte": 5.7447182473052925,
+            "bits_per_byte": 8.287876526691683,
+            "accuracy": 0.0,
+            "maximum_probability_sum_error": 4.440892098500626e-16,
+            "target_loss_digest_sha256": "87ba0c0aeba4253f8e0594fa3ffb74fed81527f32bc49d4c5fb49ddb3a48448c",
+            "brier_convention": "sum over 256 classes, then mean over targets",
+            "vocabulary_size": 256,
+            "probability_uniform_mix": 1e-06
+          },
+          "evaluation_seconds": 0.7260590629999797,
+          "checkpoint": {
+            "file": "full_bp_ce_2943_step0.pt",
+            "bytes": 107528,
+            "sha256": "afdf624b7483ac27ac1650050878ae4de9359f73a0b54b9ead3da8ee419d56a6",
+            "state_sha256": "82f9a5a7f80441a85fd8bd40004c56200f71dfcc08da879f7a154f2f0487a515",
+            "save_seconds": 0.004548347000024933
+          }
+        },
+        {
+          "step": 50,
+          "metrics": {
+            "target_bytes": 26149,
+            "brier_per_target": 0.8470969701321888,
+            "nll_nats_per_byte": 2.754430422832743,
+            "bits_per_byte": 3.9738031114944894,
+            "accuracy": 0.2867031244024628,
+            "maximum_probability_sum_error": 7.771561172376096e-16,
+            "target_loss_digest_sha256": "b1a4d94ee31193842d905cf36e9f288b52bddf9139472f730304f3686047dd6d",
+            "brier_convention": "sum over 256 classes, then mean over targets",
+            "vocabulary_size": 256,
+            "probability_uniform_mix": 1e-06
+          },
+          "evaluation_seconds": 0.6676429540000299,
+          "checkpoint": {
+            "file": "full_bp_ce_2943_step50.pt",
+            "bytes": 107617,
+            "sha256": "529db5c4b1e31756d338539ed0efd7fa4cbbb64193dbb65f5e20f2ad60218c80",
+            "state_sha256": "8e8c9ba7674a1f3beb23a9585c7516bf12811147c2f9a0234df615c46d3dd506",
+            "save_seconds": 0.00334506000001511
+          }
+        },
+        {
+          "step": 100,
+          "metrics": {
+            "target_bytes": 26149,
+            "brier_per_target": 0.8017222592618836,
+            "nll_nats_per_byte": 2.469640951390203,
+            "bits_per_byte": 3.562938753346948,
+            "accuracy": 0.3250219893686183,
+            "maximum_probability_sum_error": 8.881784197001252e-16,
+            "target_loss_digest_sha256": "0b2a0dd5fa1e10babf543950c472f876a4e64bbd469885d4fa51a330ace33441",
+            "brier_convention": "sum over 256 classes, then mean over targets",
+            "vocabulary_size": 256,
+            "probability_uniform_mix": 1e-06
+          },
+          "evaluation_seconds": 0.6382252469999798,
+          "checkpoint": {
+            "file": "full_bp_ce_2943_step100.pt",
+            "bytes": 107642,
+            "sha256": "f16e0794706cd160395f4b2d6067f144236255c49a4696d2c1a46bb107964e47",
+            "state_sha256": "7f386a4a24e752d3b97ecb1fb45e158138d2681cdd8894a7a61f70101d03c417",
+            "save_seconds": 0.0033494509999627553
+          }
+        }
+      ],
+      "forward_objective_seconds": 2.353826861000016,
+      "backward_seconds": 2.9492303350000384,
+      "clip_optimizer_seconds": 0.6424113420001731,
+      "best_so_far_step": 100,
+      "first_gradient": {
+        "squared_l2_by_group": {
+          "input_embedding": 0.0037326395977288485,
+          "recurrent_body": 0.07585537271074827,
+          "output_decoder": 0.3704012557864189
+        },
+        "missing_or_nonfinite": [],
+        "all_three_groups_receive_gradient": true
+      },
+      "last_objective": 2.3504233360290527,
+      "last_pre_clip_gradient_norm": 0.43035343289375305,
+      "selected_step": 100,
+      "validation": {
+        "target_bytes": 26149,
+        "brier_per_target": 0.8017222592618836,
+        "nll_nats_per_byte": 2.469640951390203,
+        "bits_per_byte": 3.562938753346948,
+        "accuracy": 0.3250219893686183,
+        "maximum_probability_sum_error": 8.881784197001252e-16,
+        "target_loss_digest_sha256": "0b2a0dd5fa1e10babf543950c472f876a4e64bbd469885d4fa51a330ace33441",
+        "brier_convention": "sum over 256 classes, then mean over targets",
+        "vocabulary_size": 256,
+        "probability_uniform_mix": 1e-06
+      },
+      "checkpoint": {
+        "file": "full_bp_ce_2943_step100.pt",
+        "bytes": 107642,
+        "sha256": "f16e0794706cd160395f4b2d6067f144236255c49a4696d2c1a46bb107964e47",
+        "state_sha256": "7f386a4a24e752d3b97ecb1fb45e158138d2681cdd8894a7a61f70101d03c417",
+        "save_seconds": 0.0033494509999627553
+      },
+      "selected_state_sha256": "7f386a4a24e752d3b97ecb1fb45e158138d2681cdd8894a7a61f70101d03c417",
+      "parameter_change": {
+        "squared_l2_by_group": {
+          "input_embedding": 32.85664749145508,
+          "recurrent_body": 75.26415580511093,
+          "output_decoder": 72.39926481246948
+        },
+        "all_three_groups_changed": true
+      },
+      "train_and_selection_seconds": 8.024905015000002,
+      "selection_metric": "minimum validation mean Brier; earlier step breaks exact ties",
+      "training_objective": "mean cross entropy",
+      "training_probability_dtype": "float32",
+      "evaluation_probability_dtype": "float64",
+      "training_selection_including_initialization_seconds": 8.026497651999989,
+      "cold_reload_seconds": 0.008166308999989269,
+      "test": {
+        "target_bytes": 23638,
+        "brier_per_target": 0.7998779958436502,
+        "nll_nats_per_byte": 2.446740546343688,
+        "bits_per_byte": 3.529900452551992,
+        "accuracy": 0.3339961079617565,
+        "maximum_probability_sum_error": 7.771561172376096e-16,
+        "target_loss_digest_sha256": "b0d4051a8c2a4f59e5f786c22db9655072c70e1c2e916cf278ae8c719b208bc5",
+        "brier_convention": "sum over 256 classes, then mean over targets",
+        "vocabulary_size": 256,
+        "probability_uniform_mix": 1e-06,
+        "per_target_output": {
+          "file": "test_full_bp_ce_2943.npz",
+          "bytes": 389420,
+          "sha256": "fb2490e7615145d12f4436561dad1cda8d32a01de1a64685a1957207d0a1d92b",
+          "write_seconds": 0.03668028999999251,
+          "target_count": 23638,
+          "includes_full_probability_matrix": false
+        }
+      },
+      "test_inference_seconds": 0.5634878300000423,
+      "cold_reload_verified": true,
+      "test_scoring_and_retention_seconds": 0.6001681200000348,
+      "test_output_write_seconds": 0.03668028999999251,
+      "test_time_scope": "forward/probability/metric observation; NPZ serialization and file hash separately timed"
+    },
+    {
+      "seed": 2943,
+      "method": "bigram_matched_windows",
+      "selection_complete": true,
+      "fit_seconds": 0.002404743000056442,
+      "train_target_updates": 51200,
+      "exact_window_stream_sha256": "aa57074bf7cc88631c0852645bf5d6dfe6f6d380667593115281091c9beaecab",
+      "smoothing": 0.1,
+      "validation": {
+        "target_bytes": 26149,
+        "brier_per_target": 0.7949819167587967,
+        "nll_nats_per_byte": 2.359026343432493,
+        "bits_per_byte": 3.4033556069964828,
+        "accuracy": 0.3278136831236376,
+        "maximum_probability_sum_error": 7.771561172376096e-16,
+        "target_loss_digest_sha256": "415997b1bef338e44cfd14969b48e28b437d6a74a0d0a4afb8c0d79fa3d2867c",
+        "brier_convention": "sum over 256 classes, then mean over targets",
+        "vocabulary_size": 256,
+        "probability_uniform_mix": 1e-06
+      },
+      "validation_seconds": 0.08695638099999314,
+      "test": {
+        "target_bytes": 23638,
+        "brier_per_target": 0.7910630417132324,
+        "nll_nats_per_byte": 2.3152168984372192,
+        "bits_per_byte": 3.340151937957703,
+        "accuracy": 0.34131483205008883,
+        "maximum_probability_sum_error": 7.771561172376096e-16,
+        "target_loss_digest_sha256": "0b725cd7ad49b9a6a020b7eaa8fb1305967f972bfd5759e6994c99090c54079e",
+        "brier_convention": "sum over 256 classes, then mean over targets",
+        "vocabulary_size": 256,
+        "probability_uniform_mix": 1e-06,
+        "per_target_output": {
+          "file": "test_bigram_matched_windows_2943.npz",
+          "bytes": 85814,
+          "sha256": "2eb26cb0e80635e0c600d575cb014f3260e7bfda3a46590f72d604c2f0078fad",
+          "write_seconds": 0.02124968399999716,
+          "target_count": 23638,
+          "includes_full_probability_matrix": false
+        }
+      },
+      "test_inference_seconds": 0.058149310999965564,
+      "test_scoring_and_retention_seconds": 0.07939899499996272,
+      "test_output_write_seconds": 0.02124968399999716,
+      "test_time_scope": "forward/probability/metric observation; NPZ serialization and file hash separately timed"
+    },
+    {
+      "seed": 2944,
+      "method": "zero_bp_ridge",
+      "selection_complete": true,
+      "initialization_seconds": 0.002045323000004373,
+      "initial_state_sha256": "f6b8159acf1a5a0c41de161aef32c1edcdf028969d4cf3003d2590fe026d930b",
+      "exact_window_stream_sha256": "2e7bec2d22109dcd15c6420c531f7e351bc17e3f5e119eeae3213160b8d2750d",
+      "train_target_updates": 51200,
+      "parameters": 25088,
+      "paired_initializations_verified": true,
+      "training_hidden_cache": {
+        "wall_seconds": 0.9684173750000014,
+        "model_forward_seconds": 0.9349123469999086,
+        "forward_calls": 100,
+        "target_bytes": 51200,
+        "cache_bytes": 6963200,
+        "cache_sha256": "bf14d3dfd8aa866e2d424ddbc6cc5c565a57ebecb665e5f0c3b41997c01ba4c2",
+        "feature_dtype": "float32",
+        "reuse": "one actual hidden cache; no repeated encoder forward per lambda"
+      },
+      "statistics_seconds": 0.09579721000000063,
+      "statistics_write_seconds": 0.004720817999952942,
+      "validation_hidden_cache": {
+        "wall_seconds": 0.5371202740000172,
+        "model_forward_seconds": 0.5194506610000076,
+        "forward_calls": 53,
+        "target_bytes": 26149,
+        "cache_bytes": 3556264,
+        "cache_sha256": "99630a69c1d0d62d482c7c6f7f7f7039c1bc34d127e740d18bfb61fcd8efca04",
+        "feature_dtype": "float32",
+        "reuse": "one actual hidden cache; no repeated encoder forward per lambda"
+      },
+      "regularizer_candidates": [
+        {
+          "regularizer": 1e-06,
+          "completed": true,
+          "solve_and_diagnostics_seconds": 0.0011323650000463203,
+          "diagnostics": {
+            "training_targets": 51200,
+            "regularizer": 1e-06,
+            "regularizer_convention": "mean squared sum-of-class error + lambda*||W||_F^2",
+            "standardized_gram_condition": 267.3909821112042,
+            "relative_normal_equation_residual": 4.700934783801053e-16,
+            "training_raw_surrogate_brier": 0.824027941559819,
+            "penalized_training_objective": 0.8240283461308835,
+            "feature_scale_floor": 1e-06,
+            "bias_regularized": false,
+            "exact_observed_constant_features": 0
+          },
+          "validation": {
+            "target_bytes": 26149,
+            "brier_per_target": 0.8130146997731101,
+            "nll_nats_per_byte": 2.870136361704477,
+            "bits_per_byte": 4.140731495706142,
+            "accuracy": 0.3175647252284982,
+            "maximum_probability_sum_error": 6.661338147750939e-16,
+            "target_loss_digest_sha256": "ec3f4e5390ca425fd4362de1901f88bbecb22836f6f82547f4536c204aafef3c",
+            "brier_convention": "sum over 256 classes, then mean over targets",
+            "vocabulary_size": 256,
+            "probability_uniform_mix": 1e-06
+          },
+          "probability_and_score_seconds": 0.3064472789999968
+        },
+        {
+          "regularizer": 0.0001,
+          "completed": true,
+          "solve_and_diagnostics_seconds": 0.0011690380000004552,
+          "diagnostics": {
+            "training_targets": 51200,
+            "regularizer": 0.0001,
+            "regularizer_convention": "mean squared sum-of-class error + lambda*||W||_F^2",
+            "standardized_gram_condition": 266.29504352433787,
+            "relative_normal_equation_residual": 5.184692295064408e-16,
+            "training_raw_surrogate_brier": 0.8240280034526833,
+            "penalized_training_objective": 0.8240683378371537,
+            "feature_scale_floor": 1e-06,
+            "bias_regularized": false,
+            "exact_observed_constant_features": 0
+          },
+          "validation": {
+            "target_bytes": 26149,
+            "brier_per_target": 0.813026923872097,
+            "nll_nats_per_byte": 2.8699227484605503,
+            "bits_per_byte": 4.14042331693846,
+            "accuracy": 0.31741175570767527,
+            "maximum_probability_sum_error": 6.661338147750939e-16,
+            "target_loss_digest_sha256": "830ed6c392092624c51be7fdbf9d788e35f6f1463a705936aa462c0ed660d9b5",
+            "brier_convention": "sum over 256 classes, then mean over targets",
+            "vocabulary_size": 256,
+            "probability_uniform_mix": 1e-06
+          },
+          "probability_and_score_seconds": 0.379723915999989
+        },
+        {
+          "regularizer": 0.01,
+          "completed": true,
+          "solve_and_diagnostics_seconds": 0.001176186999998663,
+          "diagnostics": {
+            "training_targets": 51200,
+            "regularizer": 0.01,
+            "regularizer_convention": "mean squared sum-of-class error + lambda*||W||_F^2",
+            "standardized_gram_condition": 188.96557606879534,
+            "relative_normal_equation_residual": 4.222466047153266e-16,
+            "training_raw_surrogate_brier": 0.8244250189206445,
+            "penalized_training_objective": 0.8275794240496848,
+            "feature_scale_floor": 1e-06,
+            "bias_regularized": false,
+            "exact_observed_constant_features": 0
+          },
+          "validation": {
+            "target_bytes": 26149,
+            "brier_per_target": 0.8142345143850376,
+            "nll_nats_per_byte": 2.81614460448193,
+            "bits_per_byte": 4.062837855312291,
+            "accuracy": 0.31454357719224446,
+            "maximum_probability_sum_error": 6.661338147750939e-16,
+            "target_loss_digest_sha256": "384670e1f855074459d5a4e8e73e4ee3a50fcca0513a385954cecb36dc88406d",
+            "brier_convention": "sum over 256 classes, then mean over targets",
+            "vocabulary_size": 256,
+            "probability_uniform_mix": 1e-06
+          },
+          "probability_and_score_seconds": 0.3093839560000333
+        },
+        {
+          "regularizer": 1.0,
+          "completed": true,
+          "solve_and_diagnostics_seconds": 0.0011675029999764774,
+          "diagnostics": {
+            "training_targets": 51200,
+            "regularizer": 1.0,
+            "regularizer_convention": "mean squared sum-of-class error + lambda*||W||_F^2",
+            "standardized_gram_condition": 7.23466219192571,
+            "relative_normal_equation_residual": 2.3408475213876766e-16,
+            "training_raw_surrogate_brier": 0.8657778139926642,
+            "penalized_training_objective": 0.8872902846029889,
+            "feature_scale_floor": 1e-06,
+            "bias_regularized": false,
+            "exact_observed_constant_features": 0
+          },
+          "validation": {
+            "target_bytes": 26149,
+            "brier_per_target": 0.8652087554044288,
+            "nll_nats_per_byte": 2.7756067918391563,
+            "bits_per_byte": 4.004354154044076,
+            "accuracy": 0.2563004321388963,
+            "maximum_probability_sum_error": 5.551115123125783e-16,
+            "target_loss_digest_sha256": "e109656fdca0ceed2c2bab5ddbde417036839907c6bebe0e3450fb23b5711ea6",
+            "brier_convention": "sum over 256 classes, then mean over targets",
+            "vocabulary_size": 256,
+            "probability_uniform_mix": 1e-06
+          },
+          "probability_and_score_seconds": 0.311567134000029
+        },
+        {
+          "regularizer": 100.0,
+          "completed": true,
+          "solve_and_diagnostics_seconds": 0.0011807029999886254,
+          "diagnostics": {
+            "training_targets": 51200,
+            "regularizer": 100.0,
+            "regularizer_convention": "mean squared sum-of-class error + lambda*||W||_F^2",
+            "standardized_gram_condition": 1.0638254035599886,
+            "relative_normal_equation_residual": 2.1743174721274838e-16,
+            "training_raw_surrogate_brier": 0.9356291690674389,
+            "penalized_training_objective": 0.9371541358209241,
+            "feature_scale_floor": 1e-06,
+            "bias_regularized": false,
+            "exact_observed_constant_features": 0
+          },
+          "validation": {
+            "target_bytes": 26149,
+            "brier_per_target": 0.943329725596163,
+            "nll_nats_per_byte": 3.289693733683743,
+            "bits_per_byte": 4.746024835629035,
+            "accuracy": 0.14891582852116717,
+            "maximum_probability_sum_error": 4.440892098500626e-16,
+            "target_loss_digest_sha256": "7b87ac315b1208c620cca942928aca85ea1f33371e759fd1e26cf63bae62b5b9",
+            "brier_convention": "sum over 256 classes, then mean over targets",
+            "vocabulary_size": 256,
+            "probability_uniform_mix": 1e-06
+          },
+          "probability_and_score_seconds": 0.3178804179999588
+        }
+      ],
+      "readout_write_seconds": 0.002735637000000679,
+      "selected_regularizer": 1e-06,
+      "validation": {
+        "target_bytes": 26149,
+        "brier_per_target": 0.8130146997731101,
+        "nll_nats_per_byte": 2.870136361704477,
+        "bits_per_byte": 4.140731495706142,
+        "accuracy": 0.3175647252284982,
+        "maximum_probability_sum_error": 6.661338147750939e-16,
+        "target_loss_digest_sha256": "ec3f4e5390ca425fd4362de1901f88bbecb22836f6f82547f4536c204aafef3c",
+        "brier_convention": "sum over 256 classes, then mean over targets",
+        "vocabulary_size": 256,
+        "probability_uniform_mix": 1e-06
+      },
+      "backward_calls": 0,
+      "encoder_frozen_hash": "f6b8159acf1a5a0c41de161aef32c1edcdf028969d4cf3003d2590fe026d930b",
+      "encoder_unchanged": true,
+      "encoder_parameters_require_grad": false,
+      "checkpoint": {
+        "file": "zero_bp_ridge_2944.pt",
+        "bytes": 107453,
+        "sha256": "46bcf00e6f127cf7d2db7dd2361974af888bfa9eb1c244290d225630554334da",
+        "state_sha256": "f6b8159acf1a5a0c41de161aef32c1edcdf028969d4cf3003d2590fe026d930b",
+        "save_seconds": 0.003958438999973168
+      },
+      "train_and_selection_seconds": 3.2462215470000046,
+      "selection_metric": "minimum validation mean Brier; lambda list order breaks exact ties",
+      "trained_readout_parameters": 8448,
+      "feature_standardization_parameters": 64,
+      "all_five_lambdas_share_same_statistics": true,
+      "training_selection_including_initialization_seconds": 3.248266870000009,
+      "cold_reload_seconds": 0.006910339999990356,
+      "test_hidden_cache": {
+        "wall_seconds": 0.46636279699998795,
+        "model_forward_seconds": 0.45004656300005763,
+        "forward_calls": 48,
+        "target_bytes": 23638,
+        "cache_bytes": 3214768,
+        "cache_sha256": "afb6a99ae1e22dacae3f35854c37014e2fc240eb2b81db0fe0bdfb3d713b8dfa",
+        "feature_dtype": "float32",
+        "reuse": "one actual hidden cache; no repeated encoder forward per lambda"
+      },
+      "test": {
+        "target_bytes": 23638,
+        "brier_per_target": 0.8126165770092051,
+        "nll_nats_per_byte": 2.8164245761728797,
+        "bits_per_byte": 4.063241769082414,
+        "accuracy": 0.3240121837718927,
+        "maximum_probability_sum_error": 6.661338147750939e-16,
+        "target_loss_digest_sha256": "4673ce4b0db7a2cf4e471cb5889468c0373c5a57ae467718c3c9aaf0c42ba8be",
+        "brier_convention": "sum over 256 classes, then mean over targets",
+        "vocabulary_size": 256,
+        "probability_uniform_mix": 1e-06,
+        "per_target_output": {
+          "file": "test_zero_bp_ridge_2944.npz",
+          "bytes": 384870,
+          "sha256": "4e98b49ed03e9ff9f61b1c3b0e879c9099c1b85321869d2e9b5710a2407f9639",
+          "write_seconds": 0.044581316999995124,
+          "target_count": 23638,
+          "includes_full_probability_matrix": false
+        }
+      },
+      "test_inference_seconds": 0.7406241710000359,
+      "cold_reload_verified": true,
+      "test_scoring_and_retention_seconds": 0.785205488000031,
+      "test_output_write_seconds": 0.044581316999995124,
+      "test_time_scope": "forward/probability/metric observation; NPZ serialization and file hash separately timed"
+    },
+    {
+      "seed": 2944,
+      "method": "full_bp_brier",
+      "selection_complete": true,
+      "initialization_seconds": 0.0016751100000078623,
+      "initial_state_sha256": "f6b8159acf1a5a0c41de161aef32c1edcdf028969d4cf3003d2590fe026d930b",
+      "exact_window_stream_sha256": "2e7bec2d22109dcd15c6420c531f7e351bc17e3f5e119eeae3213160b8d2750d",
+      "train_target_updates": 51200,
+      "parameters": 25088,
+      "backward_calls": 100,
+      "last_completed_step": 100,
+      "validation_history": [
+        {
+          "step": 0,
+          "metrics": {
+            "target_bytes": 26149,
+            "brier_per_target": 0.9972345746232196,
+            "nll_nats_per_byte": 5.694395846773636,
+            "bits_per_byte": 8.215276648999035,
+            "accuracy": 0.014149680676125282,
+            "maximum_probability_sum_error": 4.440892098500626e-16,
+            "target_loss_digest_sha256": "a6cc20d9f7519b23a553be41bc4ca3cafdb0ec1cc724c1e0f44281cfd89768b9",
+            "brier_convention": "sum over 256 classes, then mean over targets",
+            "vocabulary_size": 256,
+            "probability_uniform_mix": 1e-06
+          },
+          "evaluation_seconds": 0.7052932640000336,
+          "checkpoint": {
+            "file": "full_bp_brier_2944_step0.pt",
+            "bytes": 107667,
+            "sha256": "30b1584fca4f30d42459e5c28e5dab3ac0bf31380dfd18eb328959f9489a1312",
+            "state_sha256": "f6b8159acf1a5a0c41de161aef32c1edcdf028969d4cf3003d2590fe026d930b",
+            "save_seconds": 0.0034109970000031353
+          }
+        },
+        {
+          "step": 50,
+          "metrics": {
+            "target_bytes": 26149,
+            "brier_per_target": 0.8322236348572811,
+            "nll_nats_per_byte": 3.0185992782155577,
+            "bits_per_byte": 4.35491820911259,
+            "accuracy": 0.30605376878656926,
+            "maximum_probability_sum_error": 7.771561172376096e-16,
+            "target_loss_digest_sha256": "d1b650a97bee3c4564f5b160eb4e0f89c741a78f967af301a4df1b587d92f1cf",
+            "brier_convention": "sum over 256 classes, then mean over targets",
+            "vocabulary_size": 256,
+            "probability_uniform_mix": 1e-06
+          },
+          "evaluation_seconds": 2.637592901000005,
+          "checkpoint": {
+            "file": "full_bp_brier_2944_step50.pt",
+            "bytes": 107692,
+            "sha256": "9aa1b4f2b35b389399ed7cdcea4ffd1eecd69112d2b1f66047a63f36d5a6a88f",
+            "state_sha256": "a372f1d0124078d7815adf627c3bfbb570499534d71f860f1a11c06e2a730932",
+            "save_seconds": 0.012116386999991846
+          }
+        },
+        {
+          "step": 100,
+          "metrics": {
+            "target_bytes": 26149,
+            "brier_per_target": 0.7895108514581644,
+            "nll_nats_per_byte": 2.724328880830588,
+            "bits_per_byte": 3.930375766124869,
+            "accuracy": 0.3666679414126735,
+            "maximum_probability_sum_error": 8.881784197001252e-16,
+            "target_loss_digest_sha256": "d01a76f40bdce8a6e16f9a39f776d5d4fa19ebc9eff95333c2b6915fd7a3dce8",
+            "brier_convention": "sum over 256 classes, then mean over targets",
+            "vocabulary_size": 256,
+            "probability_uniform_mix": 1e-06
+          },
+          "evaluation_seconds": 0.6441802670000243,
+          "checkpoint": {
+            "file": "full_bp_brier_2944_step100.pt",
+            "bytes": 107717,
+            "sha256": "79755d7b31d3615f6942b7153943fde50a752fd72674105278cfbc4fe183fc80",
+            "state_sha256": "5201235ec34ebc62450b89af932f4901b75571841dbc54c854bd685aa54f1986",
+            "save_seconds": 0.0034391949999985627
+          }
+        }
+      ],
+      "forward_objective_seconds": 1.7484506349998696,
+      "backward_seconds": 2.196362924999903,
+      "clip_optimizer_seconds": 0.3329839840000659,
+      "best_so_far_step": 100,
+      "first_gradient": {
+        "squared_l2_by_group": {
+          "input_embedding": 5.356568522074667e-07,
+          "recurrent_body": 7.97291868953609e-06,
+          "output_decoder": 8.084140245046001e-05
+        },
+        "missing_or_nonfinite": [],
+        "all_three_groups_receive_gradient": true
+      },
+      "last_objective": 0.8019083738327026,
+      "last_pre_clip_gradient_norm": 0.10949838161468506,
+      "selected_step": 100,
+      "validation": {
+        "target_bytes": 26149,
+        "brier_per_target": 0.7895108514581644,
+        "nll_nats_per_byte": 2.724328880830588,
+        "bits_per_byte": 3.930375766124869,
+        "accuracy": 0.3666679414126735,
+        "maximum_probability_sum_error": 8.881784197001252e-16,
+        "target_loss_digest_sha256": "d01a76f40bdce8a6e16f9a39f776d5d4fa19ebc9eff95333c2b6915fd7a3dce8",
+        "brier_convention": "sum over 256 classes, then mean over targets",
+        "vocabulary_size": 256,
+        "probability_uniform_mix": 1e-06
+      },
+      "checkpoint": {
+        "file": "full_bp_brier_2944_step100.pt",
+        "bytes": 107717,
+        "sha256": "79755d7b31d3615f6942b7153943fde50a752fd72674105278cfbc4fe183fc80",
+        "state_sha256": "5201235ec34ebc62450b89af932f4901b75571841dbc54c854bd685aa54f1986",
+        "save_seconds": 0.0034391949999985627
+      },
+      "selected_state_sha256": "5201235ec34ebc62450b89af932f4901b75571841dbc54c854bd685aa54f1986",
+      "parameter_change": {
+        "squared_l2_by_group": {
+          "input_embedding": 30.514177322387695,
+          "recurrent_body": 68.64888080954552,
+          "output_decoder": 98.03041553497314
+        },
+        "all_three_groups_changed": true
+      },
+      "train_and_selection_seconds": 8.31666177400001,
+      "selection_metric": "minimum validation mean Brier; earlier step breaks exact ties",
+      "training_objective": "mean sum-of-squared probability error",
+      "training_probability_dtype": "float32",
+      "evaluation_probability_dtype": "float64",
+      "training_selection_including_initialization_seconds": 8.318336884000018,
+      "cold_reload_seconds": 0.010444327000016074,
+      "test": {
+        "target_bytes": 23638,
+        "brier_per_target": 0.7843505632959666,
+        "nll_nats_per_byte": 2.6856912028737163,
+        "bits_per_byte": 3.8746333797450254,
+        "accuracy": 0.375454776207801,
+        "maximum_probability_sum_error": 6.661338147750939e-16,
+        "target_loss_digest_sha256": "cfc0d4d7a2e655ab986354b91834af0ddfdc36c83f9072bad7d68f508029e8a3",
+        "brier_convention": "sum over 256 classes, then mean over targets",
+        "vocabulary_size": 256,
+        "probability_uniform_mix": 1e-06,
+        "per_target_output": {
+          "file": "test_full_bp_brier_2944.npz",
+          "bytes": 390885,
+          "sha256": "17807e589ff0581a37b52af221581d2357a0c2123a9dc0efba53db372085f9b9",
+          "write_seconds": 0.03667764499999748,
+          "target_count": 23638,
+          "includes_full_probability_matrix": false
+        }
+      },
+      "test_inference_seconds": 0.6454794659999834,
+      "cold_reload_verified": true,
+      "test_scoring_and_retention_seconds": 0.6821571109999809,
+      "test_output_write_seconds": 0.03667764499999748,
+      "test_time_scope": "forward/probability/metric observation; NPZ serialization and file hash separately timed"
+    },
+    {
+      "seed": 2944,
+      "method": "full_bp_ce",
+      "selection_complete": true,
+      "initialization_seconds": 0.00160148399999116,
+      "initial_state_sha256": "f6b8159acf1a5a0c41de161aef32c1edcdf028969d4cf3003d2590fe026d930b",
+      "exact_window_stream_sha256": "2e7bec2d22109dcd15c6420c531f7e351bc17e3f5e119eeae3213160b8d2750d",
+      "train_target_updates": 51200,
+      "parameters": 25088,
+      "backward_calls": 100,
+      "last_completed_step": 100,
+      "validation_history": [
+        {
+          "step": 0,
+          "metrics": {
+            "target_bytes": 26149,
+            "brier_per_target": 0.9972345746232196,
+            "nll_nats_per_byte": 5.694395846773636,
+            "bits_per_byte": 8.215276648999035,
+            "accuracy": 0.014149680676125282,
+            "maximum_probability_sum_error": 4.440892098500626e-16,
+            "target_loss_digest_sha256": "a6cc20d9f7519b23a553be41bc4ca3cafdb0ec1cc724c1e0f44281cfd89768b9",
+            "brier_convention": "sum over 256 classes, then mean over targets",
+            "vocabulary_size": 256,
+            "probability_uniform_mix": 1e-06
+          },
+          "evaluation_seconds": 0.6636383059999957,
+          "checkpoint": {
+            "file": "full_bp_ce_2944_step0.pt",
+            "bytes": 107528,
+            "sha256": "9efd99bcfc337a0ab8ab64f6f815e3ced9a3f621197dbc12d908a8e6871d540f",
+            "state_sha256": "f6b8159acf1a5a0c41de161aef32c1edcdf028969d4cf3003d2590fe026d930b",
+            "save_seconds": 0.003380961000004845
+          }
+        },
+        {
+          "step": 50,
+          "metrics": {
+            "target_bytes": 26149,
+            "brier_per_target": 0.845101151281384,
+            "nll_nats_per_byte": 2.757366489726256,
+            "bits_per_byte": 3.978038960641479,
+            "accuracy": 0.27438907797621326,
+            "maximum_probability_sum_error": 6.661338147750939e-16,
+            "target_loss_digest_sha256": "864c357736c8f8d90c0124503d84e6a694f1629ff9c375962531e3f2150a020b",
+            "brier_convention": "sum over 256 classes, then mean over targets",
+            "vocabulary_size": 256,
+            "probability_uniform_mix": 1e-06
+          },
+          "evaluation_seconds": 0.6346149969999715,
+          "checkpoint": {
+            "file": "full_bp_ce_2944_step50.pt",
+            "bytes": 107617,
+            "sha256": "5079ec6c699f58aec6836b90b1b9e247431c094a322a03662879a81f0a6e27e4",
+            "state_sha256": "eb7e22f0e4a0cf9052eeb4e84574a6fd4a52a01e7cfcc74a85dd10eb7a932d9b",
+            "save_seconds": 0.0039019509999889124
+          }
+        },
+        {
+          "step": 100,
+          "metrics": {
+            "target_bytes": 26149,
+            "brier_per_target": 0.7995706849406352,
+            "nll_nats_per_byte": 2.4531757530569127,
+            "bits_per_byte": 3.5391844933642562,
+            "accuracy": 0.33974530574782974,
+            "maximum_probability_sum_error": 6.661338147750939e-16,
+            "target_loss_digest_sha256": "13ed65764a6fcc66945837a70eefb2312073f4a36e0cd4e231889fd53996e2b2",
+            "brier_convention": "sum over 256 classes, then mean over targets",
+            "vocabulary_size": 256,
+            "probability_uniform_mix": 1e-06
+          },
+          "evaluation_seconds": 0.6799396690000208,
+          "checkpoint": {
+            "file": "full_bp_ce_2944_step100.pt",
+            "bytes": 107642,
+            "sha256": "1bcaf03c017f5cdb3fc4ea73d722813836d0f1038a3bc26f06d3f4321aca4c80",
+            "state_sha256": "4060c3118a3fde46ee33a14bc44eab331f80944a3a883ab01f4dfcee05bc87e7",
+            "save_seconds": 0.0033991260000334478
+          }
+        }
+      ],
+      "forward_objective_seconds": 1.4291339850001918,
+      "backward_seconds": 1.939963062999709,
+      "clip_optimizer_seconds": 0.28104519400017125,
+      "best_so_far_step": 100,
+      "first_gradient": {
+        "squared_l2_by_group": {
+          "input_embedding": 0.003732610261067748,
+          "recurrent_body": 0.07696384489554475,
+          "output_decoder": 0.44567305222153664
+        },
+        "missing_or_nonfinite": [],
+        "all_three_groups_receive_gradient": true
+      },
+      "last_objective": 2.59293794631958,
+      "last_pre_clip_gradient_norm": 0.7485858201980591,
+      "selected_step": 100,
+      "validation": {
+        "target_bytes": 26149,
+        "brier_per_target": 0.7995706849406352,
+        "nll_nats_per_byte": 2.4531757530569127,
+        "bits_per_byte": 3.5391844933642562,
+        "accuracy": 0.33974530574782974,
+        "maximum_probability_sum_error": 6.661338147750939e-16,
+        "target_loss_digest_sha256": "13ed65764a6fcc66945837a70eefb2312073f4a36e0cd4e231889fd53996e2b2",
+        "brier_convention": "sum over 256 classes, then mean over targets",
+        "vocabulary_size": 256,
+        "probability_uniform_mix": 1e-06
+      },
+      "checkpoint": {
+        "file": "full_bp_ce_2944_step100.pt",
+        "bytes": 107642,
+        "sha256": "1bcaf03c017f5cdb3fc4ea73d722813836d0f1038a3bc26f06d3f4321aca4c80",
+        "state_sha256": "4060c3118a3fde46ee33a14bc44eab331f80944a3a883ab01f4dfcee05bc87e7",
+        "save_seconds": 0.0033991260000334478
+      },
+      "selected_state_sha256": "4060c3118a3fde46ee33a14bc44eab331f80944a3a883ab01f4dfcee05bc87e7",
+      "parameter_change": {
+        "squared_l2_by_group": {
+          "input_embedding": 31.62629508972168,
+          "recurrent_body": 77.19145369529724,
+          "output_decoder": 78.10946989059448
+        },
+        "all_three_groups_changed": true
+      },
+      "train_and_selection_seconds": 5.672064282999997,
+      "selection_metric": "minimum validation mean Brier; earlier step breaks exact ties",
+      "training_objective": "mean cross entropy",
+      "training_probability_dtype": "float32",
+      "evaluation_probability_dtype": "float64",
+      "training_selection_including_initialization_seconds": 5.673665766999989,
+      "cold_reload_seconds": 0.006682275000002846,
+      "test": {
+        "target_bytes": 23638,
+        "brier_per_target": 0.7950280183248098,
+        "nll_nats_per_byte": 2.4299100659543456,
+        "bits_per_byte": 3.5056192019585084,
+        "accuracy": 0.3449530417124968,
+        "maximum_probability_sum_error": 6.661338147750939e-16,
+        "target_loss_digest_sha256": "69e8a0c23777fc2978435885970926fb82ea8a051305a9944023990749f58724",
+        "brier_convention": "sum over 256 classes, then mean over targets",
+        "vocabulary_size": 256,
+        "probability_uniform_mix": 1e-06,
+        "per_target_output": {
+          "file": "test_full_bp_ce_2944.npz",
+          "bytes": 389315,
+          "sha256": "0392d6a9bd064eb894aa21a453b964b52217d764524f26ab89af0236a757138b",
+          "write_seconds": 0.036839579999991656,
+          "target_count": 23638,
+          "includes_full_probability_matrix": false
+        }
+      },
+      "test_inference_seconds": 0.555134980000048,
+      "cold_reload_verified": true,
+      "test_scoring_and_retention_seconds": 0.5919745600000397,
+      "test_output_write_seconds": 0.036839579999991656,
+      "test_time_scope": "forward/probability/metric observation; NPZ serialization and file hash separately timed"
+    },
+    {
+      "seed": 2944,
+      "method": "bigram_matched_windows",
+      "selection_complete": true,
+      "fit_seconds": 0.002263925000022482,
+      "train_target_updates": 51200,
+      "exact_window_stream_sha256": "2e7bec2d22109dcd15c6420c531f7e351bc17e3f5e119eeae3213160b8d2750d",
+      "smoothing": 0.1,
+      "validation": {
+        "target_bytes": 26149,
+        "brier_per_target": 0.7949354854542932,
+        "nll_nats_per_byte": 2.357960231040472,
+        "bits_per_byte": 3.4018175319354835,
+        "accuracy": 0.3311790125817431,
+        "maximum_probability_sum_error": 1.3322676295501878e-15,
+        "target_loss_digest_sha256": "c10bd2ed46e5746c3b74fd4b8e5466bf79dbe24abf54c9d5a1024a613a32446c",
+        "brier_convention": "sum over 256 classes, then mean over targets",
+        "vocabulary_size": 256,
+        "probability_uniform_mix": 1e-06
+      },
+      "validation_seconds": 0.06892707200000814,
+      "test": {
+        "target_bytes": 23638,
+        "brier_per_target": 0.7917290153005155,
+        "nll_nats_per_byte": 2.323012748906226,
+        "bits_per_byte": 3.3513989727688513,
+        "accuracy": 0.3411879177595397,
+        "maximum_probability_sum_error": 1.3322676295501878e-15,
+        "target_loss_digest_sha256": "58dd435dfa2cfc40dde64d4abc3f3e3ffd0679f124214133390a3e119c4a8ce3",
+        "brier_convention": "sum over 256 classes, then mean over targets",
+        "vocabulary_size": 256,
+        "probability_uniform_mix": 1e-06,
+        "per_target_output": {
+          "file": "test_bigram_matched_windows_2944.npz",
+          "bytes": 85328,
+          "sha256": "2b33d9abfeaa87e68ca150dabd70d5adabc8c91e8bcdd2a688cd6b34c736fc9d",
+          "write_seconds": 0.02121010500002285,
+          "target_count": 23638,
+          "includes_full_probability_matrix": false
+        }
+      },
+      "test_inference_seconds": 0.060622995000017,
+      "test_scoring_and_retention_seconds": 0.08183310000003985,
+      "test_output_write_seconds": 0.02121010500002285,
+      "test_time_scope": "forward/probability/metric observation; NPZ serialization and file hash separately timed"
+    }
+  ],
+  "exposure": [
+    {
+      "seed": 2941,
+      "rng_seed": 102941,
+      "steps": 100,
+      "batch": 8,
+      "length": 64,
+      "target_updates": 51200,
+      "unique_source_target_offsets": 40784,
+      "exact_input_target_sha256": "a93989c64e4f9ba6e122a6748496852f858936aabf433521a2ea78fb66af1024",
+      "source_sha256": "01b38ea4c710a84bc18d0bd41271a5a1a92b94e97b2812f4dece97d4a694725e",
+      "repeated_phrases_not_deduplicated": true,
+      "stream_generation_and_identity_seconds": 0.11663079400000242
+    },
+    {
+      "seed": 2942,
+      "rng_seed": 102942,
+      "steps": 100,
+      "batch": 8,
+      "length": 64,
+      "target_updates": 51200,
+      "unique_source_target_offsets": 40709,
+      "exact_input_target_sha256": "02c80e16dddec6e7be2189b8a6042945dcf7f8eb3f85f21dd61a0dd77f4bf008",
+      "source_sha256": "01b38ea4c710a84bc18d0bd41271a5a1a92b94e97b2812f4dece97d4a694725e",
+      "repeated_phrases_not_deduplicated": true,
+      "stream_generation_and_identity_seconds": 0.258844780000004
+    },
+    {
+      "seed": 2943,
+      "rng_seed": 102943,
+      "steps": 100,
+      "batch": 8,
+      "length": 64,
+      "target_updates": 51200,
+      "unique_source_target_offsets": 40150,
+      "exact_input_target_sha256": "aa57074bf7cc88631c0852645bf5d6dfe6f6d380667593115281091c9beaecab",
+      "source_sha256": "01b38ea4c710a84bc18d0bd41271a5a1a92b94e97b2812f4dece97d4a694725e",
+      "repeated_phrases_not_deduplicated": true,
+      "stream_generation_and_identity_seconds": 0.1229140600000278
+    },
+    {
+      "seed": 2944,
+      "rng_seed": 102944,
+      "steps": 100,
+      "batch": 8,
+      "length": 64,
+      "target_updates": 51200,
+      "unique_source_target_offsets": 39782,
+      "exact_input_target_sha256": "2e7bec2d22109dcd15c6420c531f7e351bc17e3f5e119eeae3213160b8d2750d",
+      "source_sha256": "01b38ea4c710a84bc18d0bd41271a5a1a92b94e97b2812f4dece97d4a694725e",
+      "repeated_phrases_not_deduplicated": true,
+      "stream_generation_and_identity_seconds": 0.11478551099997958
+    }
+  ],
+  "selection_before_any_test_features": true,
+  "config": {
+    "width": 32,
+    "layers": 2,
+    "steps": 100,
+    "batch": 8,
+    "length": 64,
+    "threads": 2,
+    "learning_rate": 0.003,
+    "weight_decay": 0.001,
+    "gradient_clip": 5,
+    "ridge_lambdas": [
+      1e-06,
+      0.0001,
+      0.01,
+      1.0,
+      100.0
+    ],
+    "uniform_mix": 1e-06,
+    "soft_deadline_seconds": 520,
+    "common_validation_metric": "mean sum-of-class Brier",
+    "state_reset": "each window/chunk"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "torch": "2.14.1+cpu",
+    "numpy": "2.4.6",
+    "device": "cpu",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39"
+  },
+  "limitations": [
+    "One already-seen within-book test, not a new blind test.",
+    "Four paired seeds are not four independent corpora or users.",
+    "Random frozen feature ridge differs in function family and numerical precision from full BP.",
+    "Matched training windows do not imply matched wall time or hyperparameter selection budget.",
+    "No universal replacement of deep representation learning or BP is established.",
+    "No production adoption or proof-of-useful-work reward is authorized."
+  ],
+  "source": {
+    "schema": "hepta.natural-text-chapters.v1",
+    "source_url": "https://www.gutenberg.org/cache/epub/11/pg11.txt",
+    "catalog_url": "https://www.gutenberg.org/ebooks/11",
+    "title": "Alice's Adventures in Wonderland",
+    "author": "Lewis Carroll",
+    "work_publication_year": 1865,
+    "catalog_copyright_statement": "Public domain in the USA",
+    "catalog_last_update": "2025-06-26",
+    "original_bytes": 174311,
+    "original_sha256": "01b38ea4c710a84bc18d0bd41271a5a1a92b94e97b2812f4dece97d4a694725e",
+    "tokenizer": "identity UTF-8 byte IDs 0..255",
+    "normalization": "none",
+    "chapters": [
+      {
+        "chapter": 1,
+        "offset": 1532,
+        "end": 13533,
+        "bytes": 12001,
+        "sha256": "1e507cd2154adbde78465fb8d8ed7ef6d5b112e8a7570a0915acbc592bd6e10a"
+      },
+      {
+        "chapter": 2,
+        "offset": 13533,
+        "end": 25079,
+        "bytes": 11546,
+        "sha256": "0cecc09899439033f3fd9c51deaa3eb364fb407054835d91964e9d3e7e7fd47f"
+      },
+      {
+        "chapter": 3,
+        "offset": 25079,
+        "end": 34955,
+        "bytes": 9876,
+        "sha256": "74d8964c58f2b34a053293c075b125358c4887b8a89ef229fad61fcfda1518c1"
+      },
+      {
+        "chapter": 4,
+        "offset": 34955,
+        "end": 49598,
+        "bytes": 14643,
+        "sha256": "eaed746ad1f009b06ba3dadb1551124c6a2a2ac90073ac27460ee9014b2b9924"
+      },
+      {
+        "chapter": 5,
+        "offset": 49598,
+        "end": 62483,
+        "bytes": 12885,
+        "sha256": "d965c8397f1f589f8080e3381676022c918b617e576c237f0617324a401b07e3"
+      },
+      {
+        "chapter": 6,
+        "offset": 62483,
+        "end": 77237,
+        "bytes": 14754,
+        "sha256": "3860c05a41bd726a7d1f36103b6c564c566cbf3855906c1c94c2cd36fe311445"
+      },
+      {
+        "chapter": 7,
+        "offset": 77237,
+        "end": 91102,
+        "bytes": 13865,
+        "sha256": "fbb5d4c1ef21ae801878ab9addd906d424db5f3600828be63f9816cec6e62e23"
+      },
+      {
+        "chapter": 8,
+        "offset": 91102,
+        "end": 105601,
+        "bytes": 14499,
+        "sha256": "c45626cea5e131ee383321b9b748bf630838c0c4f0d3449bcfff857ca85aedc2"
+      },
+      {
+        "chapter": 9,
+        "offset": 105601,
+        "end": 119329,
+        "bytes": 13728,
+        "sha256": "2d06ca2b41532bd0626323b4df8c43842efbc6f4d71eb7a41e42e6ea34c076f6"
+      },
+      {
+        "chapter": 10,
+        "offset": 119329,
+        "end": 131752,
+        "bytes": 12423,
+        "sha256": "af8b60ca3722febc53db1ba85734f77f58ce716bb1f3304eddf29a0db6349608"
+      },
+      {
+        "chapter": 11,
+        "offset": 131752,
+        "end": 142922,
+        "bytes": 11170,
+        "sha256": "d405422b765aa59c97cf6a421660c1d2759a4d267aaaa336468fe0d8511d5feb"
+      },
+      {
+        "chapter": 12,
+        "offset": 142922,
+        "end": 155392,
+        "bytes": 12470,
+        "sha256": "5a4454898db44ea1b8c6d2dfdc53ea8d08526f558d6433e0546edc3c40e0a38a"
+      }
+    ],
+    "splits": {
+      "train": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "validation": [
+        9,
+        10
+      ],
+      "test": [
+        11,
+        12
+      ]
+    },
+    "split_unit": "whole ordered chapter; within-book generalization only",
+    "header_footer_and_contents_excluded": true,
+    "unique_nonoverlapping_chapter_ranges": true,
+    "repeated_phrases_within_book_not_deduplicated": true,
+    "original_E64_recovered": false,
+    "natural_modalities": [
+      "text"
+    ]
+  },
+  "source_parse_seconds": 0.0061215449999849625,
+  "frozen_hcsn_source_sha256": {
+    "config.py": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e",
+    "model.py": "3e9df1af745713b8f974836a91a2ef3c7a95ead66229235cc796e9143de1b8e3"
+  },
+  "full_training_bigram": {
+    "fit_seconds": 0.011899516999960724,
+    "training_target_transitions": 104061,
+    "smoothing": 0.1,
+    "fit_count": 1,
+    "independent_of_model_seed": true,
+    "validation": {
+      "target_bytes": 26149,
+      "brier_per_target": 0.7941294919422985,
+      "nll_nats_per_byte": 2.3289297051380777,
+      "bits_per_byte": 3.359935336181701,
+      "accuracy": 0.32804313740487206,
+      "maximum_probability_sum_error": 1.2212453270876722e-15,
+      "target_loss_digest_sha256": "0996e8ad052391f11a304e0e0ac8f75f5803bca225dfa4d4fd9c28ae6775c73b",
+      "brier_convention": "sum over 256 classes, then mean over targets",
+      "vocabulary_size": 256,
+      "probability_uniform_mix": 1e-06
+    },
+    "validation_seconds": 0.06850544399998171,
+    "test": {
+      "target_bytes": 23638,
+      "brier_per_target": 0.7893636552666894,
+      "nll_nats_per_byte": 2.2894029831083578,
+      "bits_per_byte": 3.302910330326827,
+      "accuracy": 0.3416109653947034,
+      "maximum_probability_sum_error": 1.2212453270876722e-15,
+      "target_loss_digest_sha256": "c47408fb5aa813aa76caa34854760f98d35894292e005ee53290229f64c9bb2b",
+      "brier_convention": "sum over 256 classes, then mean over targets",
+      "vocabulary_size": 256,
+      "probability_uniform_mix": 1e-06,
+      "per_target_output": {
+        "file": "test_bigram_full_train.npz",
+        "bytes": 86793,
+        "sha256": "6f8a6295f21afdc016d5af3a55be2fe76ef339ae190b1c703d843ab6eeec5a0f",
+        "write_seconds": 0.02160895999998047,
+        "target_count": 23638,
+        "includes_full_probability_matrix": false
+      }
+    },
+    "test_inference_seconds": 0.061366615000054026,
+    "test_scoring_and_retention_seconds": 0.0829755750000345,
+    "test_output_write_seconds": 0.02160895999998047,
+    "test_time_scope": "forward/probability/metric observation; NPZ serialization and file hash separately timed"
+  },
+  "summary": {
+    "rows": [
+      {
+        "seed": 2941,
+        "method": "zero_bp_ridge",
+        "target_bytes": 23638,
+        "brier_per_target": 0.8169288919168534,
+        "nll_nats_per_byte": 2.8771321377578527,
+        "bits_per_byte": 4.150824267125516,
+        "accuracy": 0.3162704120483967,
+        "maximum_probability_sum_error": 6.661338147750939e-16,
+        "target_loss_digest_sha256": "f5e04f7934f8f9ebd743d1066351c47b3757555724225cb0d4ef1e2a6b2f086d",
+        "brier_convention": "sum over 256 classes, then mean over targets",
+        "vocabulary_size": 256,
+        "probability_uniform_mix": 1e-06,
+        "per_target_output": {
+          "file": "test_zero_bp_ridge_2941.npz",
+          "bytes": 384780,
+          "sha256": "7597dc60767854347cc2824050d778f18b7d91a8fd9acd2ed3e98d1f99d89f15",
+          "write_seconds": 0.0440502350000429,
+          "target_count": 23638,
+          "includes_full_probability_matrix": false
+        }
+      },
+      {
+        "seed": 2941,
+        "method": "full_bp_brier",
+        "target_bytes": 23638,
+        "brier_per_target": 0.7851010790941163,
+        "nll_nats_per_byte": 2.6334701807539704,
+        "bits_per_byte": 3.7992943701027153,
+        "accuracy": 0.35294864201709114,
+        "maximum_probability_sum_error": 7.771561172376096e-16,
+        "target_loss_digest_sha256": "822ec3aa634eaf07d11d9b1e0f98f0c7557c17264a3808e7f9dfb9ce4807214e",
+        "brier_convention": "sum over 256 classes, then mean over targets",
+        "vocabulary_size": 256,
+        "probability_uniform_mix": 1e-06,
+        "per_target_output": {
+          "file": "test_full_bp_brier_2941.npz",
+          "bytes": 390641,
+          "sha256": "2792df91f79ac94616e894207ea49c10f72ac52c1d454c6b5995dda4c790383f",
+          "write_seconds": 0.037528790000010304,
+          "target_count": 23638,
+          "includes_full_probability_matrix": false
+        }
+      },
+      {
+        "seed": 2941,
+        "method": "full_bp_ce",
+        "target_bytes": 23638,
+        "brier_per_target": 0.7946880197036565,
+        "nll_nats_per_byte": 2.4393094362849363,
+        "bits_per_byte": 3.5191796269219306,
+        "accuracy": 0.34567222269227516,
+        "maximum_probability_sum_error": 6.661338147750939e-16,
+        "target_loss_digest_sha256": "ba8d573374af4f304ed19c0f9974bce70868674a94c3e5aeb1456530fd0e7999",
+        "brier_convention": "sum over 256 classes, then mean over targets",
+        "vocabulary_size": 256,
+        "probability_uniform_mix": 1e-06,
+        "per_target_output": {
+          "file": "test_full_bp_ce_2941.npz",
+          "bytes": 390074,
+          "sha256": "5c0819156d7ee83a5067d288548ff2a767dc3baebadf0f3aa71ecdb161d2ab5f",
+          "write_seconds": 0.0658009929999821,
+          "target_count": 23638,
+          "includes_full_probability_matrix": false
+        }
+      },
+      {
+        "seed": 2941,
+        "method": "bigram_matched_windows",
+        "target_bytes": 23638,
+        "brier_per_target": 0.7918510072440256,
+        "nll_nats_per_byte": 2.315606698454765,
+        "bits_per_byte": 3.340714300509955,
+        "accuracy": 0.34190709873931807,
+        "maximum_probability_sum_error": 1.1102230246251565e-15,
+        "target_loss_digest_sha256": "416e931cc472708c55b0e7e9a9ded2b99af9813791eb44daf4bd561e8ff71a4b",
+        "brier_convention": "sum over 256 classes, then mean over targets",
+        "vocabulary_size": 256,
+        "probability_uniform_mix": 1e-06,
+        "per_target_output": {
+          "file": "test_bigram_matched_windows_2941.npz",
+          "bytes": 85563,
+          "sha256": "9d44552ebfbe717f589bc0fecb9d1508353d977833d4e188d08632fa68a278ce",
+          "write_seconds": 0.027745630999959303,
+          "target_count": 23638,
+          "includes_full_probability_matrix": false
+        }
+      },
+      {
+        "seed": 2942,
+        "method": "zero_bp_ridge",
+        "target_bytes": 23638,
+        "brier_per_target": 0.8174233389424962,
+        "nll_nats_per_byte": 2.9191545319028256,
+        "bits_per_byte": 4.21144976676475,
+        "accuracy": 0.32532363144090026,
+        "maximum_probability_sum_error": 6.661338147750939e-16,
+        "target_loss_digest_sha256": "9833a35f37679b71142290f1d65fabfc40bb1f03e8b016aa8cd4589dd68e7703",
+        "brier_convention": "sum over 256 classes, then mean over targets",
+        "vocabulary_size": 256,
+        "probability_uniform_mix": 1e-06,
+        "per_target_output": {
+          "file": "test_zero_bp_ridge_2942.npz",
+          "bytes": 383691,
+          "sha256": "5534f2505140893180069ef063f5c3a542231a68f477f3c353e45392f9be9575",
+          "write_seconds": 0.04430832299999565,
+          "target_count": 23638,
+          "includes_full_probability_matrix": false
+        }
+      },
+      {
+        "seed": 2942,
+        "method": "full_bp_brier",
+        "target_bytes": 23638,
+        "brier_per_target": 0.77888537973741,
+        "nll_nats_per_byte": 2.578545315410141,
+        "bits_per_byte": 3.720054539249679,
+        "accuracy": 0.3715627379642948,
+        "maximum_probability_sum_error": 6.661338147750939e-16,
+        "target_loss_digest_sha256": "2a770ad5a80a8a28fd36b8c1bce561bca13bf1cd7e79f855a7db6d14ece36da4",
+        "brier_convention": "sum over 256 classes, then mean over targets",
+        "vocabulary_size": 256,
+        "probability_uniform_mix": 1e-06,
+        "per_target_output": {
+          "file": "test_full_bp_brier_2942.npz",
+          "bytes": 390254,
+          "sha256": "d5d727e516e92c29baff8e954aa809f4686207fb653cef549d996d789e1e0a61",
+          "write_seconds": 0.036854231999996045,
+          "target_count": 23638,
+          "includes_full_probability_matrix": false
+        }
+      },
+      {
+        "seed": 2942,
+        "method": "full_bp_ce",
+        "target_bytes": 23638,
+        "brier_per_target": 0.791235143599162,
+        "nll_nats_per_byte": 2.4156882682052525,
+        "bits_per_byte": 3.485101484873366,
+        "accuracy": 0.349521956172265,
+        "maximum_probability_sum_error": 7.771561172376096e-16,
+        "target_loss_digest_sha256": "f86aaac0fea341e31b945d0fc4741f6d8367e367e1bb6102b28f2a77954b7f5f",
+        "brier_convention": "sum over 256 classes, then mean over targets",
+        "vocabulary_size": 256,
+        "probability_uniform_mix": 1e-06,
+        "per_target_output": {
+          "file": "test_full_bp_ce_2942.npz",
+          "bytes": 389455,
+          "sha256": "49f709f4f3f0d53f847524f470a38aa8c609def36f1857f18d8fe6ed8cb3687e",
+          "write_seconds": 0.03666262799998776,
+          "target_count": 23638,
+          "includes_full_probability_matrix": false
+        }
+      },
+      {
+        "seed": 2942,
+        "method": "bigram_matched_windows",
+        "target_bytes": 23638,
+        "brier_per_target": 0.791885886085853,
+        "nll_nats_per_byte": 2.318288152674104,
+        "bits_per_byte": 3.344582821214566,
+        "accuracy": 0.33966494627295035,
+        "maximum_probability_sum_error": 6.661338147750939e-16,
+        "target_loss_digest_sha256": "dfac481da02c3c52f210d5bae226abb03651168d154d81d04f2f998e2142b73e",
+        "brier_convention": "sum over 256 classes, then mean over targets",
+        "vocabulary_size": 256,
+        "probability_uniform_mix": 1e-06,
+        "per_target_output": {
+          "file": "test_bigram_matched_windows_2942.npz",
+          "bytes": 85166,
+          "sha256": "b72abc9e61cd5dbee06068f7fcc5c40539edd894e1a80547fd651f6398ae5959",
+          "write_seconds": 0.021113861000003453,
+          "target_count": 23638,
+          "includes_full_probability_matrix": false
+        }
+      },
+      {
+        "seed": 2943,
+        "method": "zero_bp_ridge",
+        "target_bytes": 23638,
+        "brier_per_target": 0.8160096478372515,
+        "nll_nats_per_byte": 2.8855915467484192,
+        "bits_per_byte": 4.163028614525058,
+        "accuracy": 0.32697351721803875,
+        "maximum_probability_sum_error": 7.771561172376096e-16,
+        "target_loss_digest_sha256": "f523a4a87e2912f038b7aa2d20643fae1b492d982bead46b3682c046b0dfc3e0",
+        "brier_convention": "sum over 256 classes, then mean over targets",
+        "vocabulary_size": 256,
+        "probability_uniform_mix": 1e-06,
+        "per_target_output": {
+          "file": "test_zero_bp_ridge_2943.npz",
+          "bytes": 385055,
+          "sha256": "8bc4cba6145463a45d20794e82951f5f0a87091b11cd193430016c370e96436f",
+          "write_seconds": 0.044926070000030904,
+          "target_count": 23638,
+          "includes_full_probability_matrix": false
+        }
+      },
+      {
+        "seed": 2943,
+        "method": "full_bp_brier",
+        "target_bytes": 23638,
+        "brier_per_target": 0.7818917021179695,
+        "nll_nats_per_byte": 2.6037257570773558,
+        "bits_per_byte": 3.7563822375703633,
+        "accuracy": 0.35189102292918184,
+        "maximum_probability_sum_error": 7.771561172376096e-16,
+        "target_loss_digest_sha256": "4362b0afe46333ab83e843ecbe0a074e6854688fe4663bf23dc1188102006b1e",
+        "brier_convention": "sum over 256 classes, then mean over targets",
+        "vocabulary_size": 256,
+        "probability_uniform_mix": 1e-06,
+        "per_target_output": {
+          "file": "test_full_bp_brier_2943.npz",
+          "bytes": 390909,
+          "sha256": "6ab5ca8af8b331b89029fec4b8a9738044bc26fb8f52f75f31f73822ca8bd8d9",
+          "write_seconds": 0.03852256599998327,
+          "target_count": 23638,
+          "includes_full_probability_matrix": false
+        }
+      },
+      {
+        "seed": 2943,
+        "method": "full_bp_ce",
+        "target_bytes": 23638,
+        "brier_per_target": 0.7998779958436502,
+        "nll_nats_per_byte": 2.446740546343688,
+        "bits_per_byte": 3.529900452551992,
+        "accuracy": 0.3339961079617565,
+        "maximum_probability_sum_error": 7.771561172376096e-16,
+        "target_loss_digest_sha256": "b0d4051a8c2a4f59e5f786c22db9655072c70e1c2e916cf278ae8c719b208bc5",
+        "brier_convention": "sum over 256 classes, then mean over targets",
+        "vocabulary_size": 256,
+        "probability_uniform_mix": 1e-06,
+        "per_target_output": {
+          "file": "test_full_bp_ce_2943.npz",
+          "bytes": 389420,
+          "sha256": "fb2490e7615145d12f4436561dad1cda8d32a01de1a64685a1957207d0a1d92b",
+          "write_seconds": 0.03668028999999251,
+          "target_count": 23638,
+          "includes_full_probability_matrix": false
+        }
+      },
+      {
+        "seed": 2943,
+        "method": "bigram_matched_windows",
+        "target_bytes": 23638,
+        "brier_per_target": 0.7910630417132324,
+        "nll_nats_per_byte": 2.3152168984372192,
+        "bits_per_byte": 3.340151937957703,
+        "accuracy": 0.34131483205008883,
+        "maximum_probability_sum_error": 7.771561172376096e-16,
+        "target_loss_digest_sha256": "0b725cd7ad49b9a6a020b7eaa8fb1305967f972bfd5759e6994c99090c54079e",
+        "brier_convention": "sum over 256 classes, then mean over targets",
+        "vocabulary_size": 256,
+        "probability_uniform_mix": 1e-06,
+        "per_target_output": {
+          "file": "test_bigram_matched_windows_2943.npz",
+          "bytes": 85814,
+          "sha256": "2eb26cb0e80635e0c600d575cb014f3260e7bfda3a46590f72d604c2f0078fad",
+          "write_seconds": 0.02124968399999716,
+          "target_count": 23638,
+          "includes_full_probability_matrix": false
+        }
+      },
+      {
+        "seed": 2944,
+        "method": "zero_bp_ridge",
+        "target_bytes": 23638,
+        "brier_per_target": 0.8126165770092051,
+        "nll_nats_per_byte": 2.8164245761728797,
+        "bits_per_byte": 4.063241769082414,
+        "accuracy": 0.3240121837718927,
+        "maximum_probability_sum_error": 6.661338147750939e-16,
+        "target_loss_digest_sha256": "4673ce4b0db7a2cf4e471cb5889468c0373c5a57ae467718c3c9aaf0c42ba8be",
+        "brier_convention": "sum over 256 classes, then mean over targets",
+        "vocabulary_size": 256,
+        "probability_uniform_mix": 1e-06,
+        "per_target_output": {
+          "file": "test_zero_bp_ridge_2944.npz",
+          "bytes": 384870,
+          "sha256": "4e98b49ed03e9ff9f61b1c3b0e879c9099c1b85321869d2e9b5710a2407f9639",
+          "write_seconds": 0.044581316999995124,
+          "target_count": 23638,
+          "includes_full_probability_matrix": false
+        }
+      },
+      {
+        "seed": 2944,
+        "method": "full_bp_brier",
+        "target_bytes": 23638,
+        "brier_per_target": 0.7843505632959666,
+        "nll_nats_per_byte": 2.6856912028737163,
+        "bits_per_byte": 3.8746333797450254,
+        "accuracy": 0.375454776207801,
+        "maximum_probability_sum_error": 6.661338147750939e-16,
+        "target_loss_digest_sha256": "cfc0d4d7a2e655ab986354b91834af0ddfdc36c83f9072bad7d68f508029e8a3",
+        "brier_convention": "sum over 256 classes, then mean over targets",
+        "vocabulary_size": 256,
+        "probability_uniform_mix": 1e-06,
+        "per_target_output": {
+          "file": "test_full_bp_brier_2944.npz",
+          "bytes": 390885,
+          "sha256": "17807e589ff0581a37b52af221581d2357a0c2123a9dc0efba53db372085f9b9",
+          "write_seconds": 0.03667764499999748,
+          "target_count": 23638,
+          "includes_full_probability_matrix": false
+        }
+      },
+      {
+        "seed": 2944,
+        "method": "full_bp_ce",
+        "target_bytes": 23638,
+        "brier_per_target": 0.7950280183248098,
+        "nll_nats_per_byte": 2.4299100659543456,
+        "bits_per_byte": 3.5056192019585084,
+        "accuracy": 0.3449530417124968,
+        "maximum_probability_sum_error": 6.661338147750939e-16,
+        "target_loss_digest_sha256": "69e8a0c23777fc2978435885970926fb82ea8a051305a9944023990749f58724",
+        "brier_convention": "sum over 256 classes, then mean over targets",
+        "vocabulary_size": 256,
+        "probability_uniform_mix": 1e-06,
+        "per_target_output": {
+          "file": "test_full_bp_ce_2944.npz",
+          "bytes": 389315,
+          "sha256": "0392d6a9bd064eb894aa21a453b964b52217d764524f26ab89af0236a757138b",
+          "write_seconds": 0.036839579999991656,
+          "target_count": 23638,
+          "includes_full_probability_matrix": false
+        }
+      },
+      {
+        "seed": 2944,
+        "method": "bigram_matched_windows",
+        "target_bytes": 23638,
+        "brier_per_target": 0.7917290153005155,
+        "nll_nats_per_byte": 2.323012748906226,
+        "bits_per_byte": 3.3513989727688513,
+        "accuracy": 0.3411879177595397,
+        "maximum_probability_sum_error": 1.3322676295501878e-15,
+        "target_loss_digest_sha256": "58dd435dfa2cfc40dde64d4abc3f3e3ffd0679f124214133390a3e119c4a8ce3",
+        "brier_convention": "sum over 256 classes, then mean over targets",
+        "vocabulary_size": 256,
+        "probability_uniform_mix": 1e-06,
+        "per_target_output": {
+          "file": "test_bigram_matched_windows_2944.npz",
+          "bytes": 85328,
+          "sha256": "2b33d9abfeaa87e68ca150dabd70d5adabc8c91e8bcdd2a688cd6b34c736fc9d",
+          "write_seconds": 0.02121010500002285,
+          "target_count": 23638,
+          "includes_full_probability_matrix": false
+        }
+      },
+      {
+        "seed": 2941,
+        "method": "bigram_full_train",
+        "target_bytes": 23638,
+        "brier_per_target": 0.7893636552666894,
+        "nll_nats_per_byte": 2.2894029831083578,
+        "bits_per_byte": 3.302910330326827,
+        "accuracy": 0.3416109653947034,
+        "maximum_probability_sum_error": 1.2212453270876722e-15,
+        "target_loss_digest_sha256": "c47408fb5aa813aa76caa34854760f98d35894292e005ee53290229f64c9bb2b",
+        "brier_convention": "sum over 256 classes, then mean over targets",
+        "vocabulary_size": 256,
+        "probability_uniform_mix": 1e-06,
+        "per_target_output": {
+          "file": "test_bigram_full_train.npz",
+          "bytes": 86793,
+          "sha256": "6f8a6295f21afdc016d5af3a55be2fe76ef339ae190b1c703d843ab6eeec5a0f",
+          "write_seconds": 0.02160895999998047,
+          "target_count": 23638,
+          "includes_full_probability_matrix": false
+        }
+      },
+      {
+        "seed": 2942,
+        "method": "bigram_full_train",
+        "target_bytes": 23638,
+        "brier_per_target": 0.7893636552666894,
+        "nll_nats_per_byte": 2.2894029831083578,
+        "bits_per_byte": 3.302910330326827,
+        "accuracy": 0.3416109653947034,
+        "maximum_probability_sum_error": 1.2212453270876722e-15,
+        "target_loss_digest_sha256": "c47408fb5aa813aa76caa34854760f98d35894292e005ee53290229f64c9bb2b",
+        "brier_convention": "sum over 256 classes, then mean over targets",
+        "vocabulary_size": 256,
+        "probability_uniform_mix": 1e-06,
+        "per_target_output": {
+          "file": "test_bigram_full_train.npz",
+          "bytes": 86793,
+          "sha256": "6f8a6295f21afdc016d5af3a55be2fe76ef339ae190b1c703d843ab6eeec5a0f",
+          "write_seconds": 0.02160895999998047,
+          "target_count": 23638,
+          "includes_full_probability_matrix": false
+        }
+      },
+      {
+        "seed": 2943,
+        "method": "bigram_full_train",
+        "target_bytes": 23638,
+        "brier_per_target": 0.7893636552666894,
+        "nll_nats_per_byte": 2.2894029831083578,
+        "bits_per_byte": 3.302910330326827,
+        "accuracy": 0.3416109653947034,
+        "maximum_probability_sum_error": 1.2212453270876722e-15,
+        "target_loss_digest_sha256": "c47408fb5aa813aa76caa34854760f98d35894292e005ee53290229f64c9bb2b",
+        "brier_convention": "sum over 256 classes, then mean over targets",
+        "vocabulary_size": 256,
+        "probability_uniform_mix": 1e-06,
+        "per_target_output": {
+          "file": "test_bigram_full_train.npz",
+          "bytes": 86793,
+          "sha256": "6f8a6295f21afdc016d5af3a55be2fe76ef339ae190b1c703d843ab6eeec5a0f",
+          "write_seconds": 0.02160895999998047,
+          "target_count": 23638,
+          "includes_full_probability_matrix": false
+        }
+      },
+      {
+        "seed": 2944,
+        "method": "bigram_full_train",
+        "target_bytes": 23638,
+        "brier_per_target": 0.7893636552666894,
+        "nll_nats_per_byte": 2.2894029831083578,
+        "bits_per_byte": 3.302910330326827,
+        "accuracy": 0.3416109653947034,
+        "maximum_probability_sum_error": 1.2212453270876722e-15,
+        "target_loss_digest_sha256": "c47408fb5aa813aa76caa34854760f98d35894292e005ee53290229f64c9bb2b",
+        "brier_convention": "sum over 256 classes, then mean over targets",
+        "vocabulary_size": 256,
+        "probability_uniform_mix": 1e-06,
+        "per_target_output": {
+          "file": "test_bigram_full_train.npz",
+          "bytes": 86793,
+          "sha256": "6f8a6295f21afdc016d5af3a55be2fe76ef339ae190b1c703d843ab6eeec5a0f",
+          "write_seconds": 0.02160895999998047,
+          "target_count": 23638,
+          "includes_full_probability_matrix": false
+        }
+      }
+    ],
+    "paired_contrasts": [
+      {
+        "control": "full_bp_brier",
+        "metric": "brier_per_target",
+        "convention": "zero_bp minus control",
+        "seeds": [
+          2941,
+          2942,
+          2943,
+          2944
+        ],
+        "paired_differences": [
+          0.031827812822737056,
+          0.03853795920508618,
+          0.03411794571928195,
+          0.028266013713238447
+        ],
+        "mean": 0.03318743286508591,
+        "median": 0.0329728792710095,
+        "minimum": 0.028266013713238447,
+        "maximum": 0.03853795920508618
+      },
+      {
+        "control": "full_bp_brier",
+        "metric": "nll_nats_per_byte",
+        "convention": "zero_bp minus control",
+        "seeds": [
+          2941,
+          2942,
+          2943,
+          2944
+        ],
+        "paired_differences": [
+          0.24366195700388227,
+          0.3406092164926844,
+          0.28186578967106346,
+          0.13073337329916335
+        ],
+        "mean": 0.24921758411669837,
+        "median": 0.26276387333747286,
+        "minimum": 0.13073337329916335,
+        "maximum": 0.3406092164926844
+      },
+      {
+        "control": "full_bp_brier",
+        "metric": "bits_per_byte",
+        "convention": "zero_bp minus control",
+        "seeds": [
+          2941,
+          2942,
+          2943,
+          2944
+        ],
+        "paired_differences": [
+          0.35152989702280113,
+          0.4913952275150715,
+          0.40664637695469485,
+          0.18860838933738888
+        ],
+        "mean": 0.3595449727074891,
+        "median": 0.379088136988748,
+        "minimum": 0.18860838933738888,
+        "maximum": 0.4913952275150715
+      },
+      {
+        "control": "full_bp_brier",
+        "metric": "accuracy",
+        "convention": "zero_bp minus control",
+        "seeds": [
+          2941,
+          2942,
+          2943,
+          2944
+        ],
+        "paired_differences": [
+          -0.036678229968694465,
+          -0.046239106523394524,
+          -0.024917505711143095,
+          -0.05144259243590826
+        ],
+        "mean": -0.03981935865978509,
+        "median": -0.041458668246044494,
+        "minimum": -0.05144259243590826,
+        "maximum": -0.024917505711143095
+      },
+      {
+        "control": "full_bp_ce",
+        "metric": "brier_per_target",
+        "convention": "zero_bp minus control",
+        "seeds": [
+          2941,
+          2942,
+          2943,
+          2944
+        ],
+        "paired_differences": [
+          0.022240872213196816,
+          0.026188195343334164,
+          0.016131651993601337,
+          0.01758855868439524
+        ],
+        "mean": 0.02053731955863189,
+        "median": 0.019914715448796028,
+        "minimum": 0.016131651993601337,
+        "maximum": 0.026188195343334164
+      },
+      {
+        "control": "full_bp_ce",
+        "metric": "nll_nats_per_byte",
+        "convention": "zero_bp minus control",
+        "seeds": [
+          2941,
+          2942,
+          2943,
+          2944
+        ],
+        "paired_differences": [
+          0.43782270147291635,
+          0.5034662636975731,
+          0.438851000404731,
+          0.3865145102185341
+        ],
+        "mean": 0.44166361894843864,
+        "median": 0.4383368509388237,
+        "minimum": 0.3865145102185341,
+        "maximum": 0.5034662636975731
+      },
+      {
+        "control": "full_bp_ce",
+        "metric": "bits_per_byte",
+        "convention": "zero_bp minus control",
+        "seeds": [
+          2941,
+          2942,
+          2943,
+          2944
+        ],
+        "paired_differences": [
+          0.6316446402035858,
+          0.7263482818913842,
+          0.6331281619730662,
+          0.5576225671239059
+        ],
+        "mean": 0.6371859127979855,
+        "median": 0.632386401088326,
+        "minimum": 0.5576225671239059,
+        "maximum": 0.7263482818913842
+      },
+      {
+        "control": "full_bp_ce",
+        "metric": "accuracy",
+        "convention": "zero_bp minus control",
+        "seeds": [
+          2941,
+          2942,
+          2943,
+          2944
+        ],
+        "paired_differences": [
+          -0.02940181064387848,
+          -0.02419832473136474,
+          -0.007022590743717749,
+          -0.020940857940604074
+        ],
+        "mean": -0.02039089601489126,
+        "median": -0.022569591335984407,
+        "minimum": -0.02940181064387848,
+        "maximum": -0.007022590743717749
+      },
+      {
+        "control": "bigram_matched_windows",
+        "metric": "brier_per_target",
+        "convention": "zero_bp minus control",
+        "seeds": [
+          2941,
+          2942,
+          2943,
+          2944
+        ],
+        "paired_differences": [
+          0.025077884672827788,
+          0.025537452856643217,
+          0.02494660612401911,
+          0.02088756170868955
+        ],
+        "mean": 0.024112376340544917,
+        "median": 0.02501224539842345,
+        "minimum": 0.02088756170868955,
+        "maximum": 0.025537452856643217
+      },
+      {
+        "control": "bigram_matched_windows",
+        "metric": "nll_nats_per_byte",
+        "convention": "zero_bp minus control",
+        "seeds": [
+          2941,
+          2942,
+          2943,
+          2944
+        ],
+        "paired_differences": [
+          0.5615254393030877,
+          0.6008663792287217,
+          0.5703746483112,
+          0.49341182726665345
+        ],
+        "mean": 0.5565445735274157,
+        "median": 0.5659500438071439,
+        "minimum": 0.49341182726665345,
+        "maximum": 0.6008663792287217
+      },
+      {
+        "control": "bigram_matched_windows",
+        "metric": "bits_per_byte",
+        "convention": "zero_bp minus control",
+        "seeds": [
+          2941,
+          2942,
+          2943,
+          2944
+        ],
+        "paired_differences": [
+          0.8101099666155616,
+          0.8668669455501843,
+          0.822876676567355,
+          0.711842796313563
+        ],
+        "mean": 0.8029240962616659,
+        "median": 0.8164933215914583,
+        "minimum": 0.711842796313563,
+        "maximum": 0.8668669455501843
+      },
+      {
+        "control": "bigram_matched_windows",
+        "metric": "accuracy",
+        "convention": "zero_bp minus control",
+        "seeds": [
+          2941,
+          2942,
+          2943,
+          2944
+        ],
+        "paired_differences": [
+          -0.025636686690921395,
+          -0.01434131483205009,
+          -0.01434131483205009,
+          -0.01717573398764699
+        ],
+        "mean": -0.01787376258566714,
+        "median": -0.01575852440984854,
+        "minimum": -0.025636686690921395,
+        "maximum": -0.01434131483205009
+      },
+      {
+        "control": "bigram_full_train",
+        "metric": "brier_per_target",
+        "convention": "zero_bp minus control",
+        "seeds": [
+          2941,
+          2942,
+          2943,
+          2944
+        ],
+        "paired_differences": [
+          0.02756523665016397,
+          0.0280596836758068,
+          0.026645992570562105,
+          0.023252921742515698
+        ],
+        "mean": 0.026380958659762144,
+        "median": 0.027105614610363038,
+        "minimum": 0.023252921742515698,
+        "maximum": 0.0280596836758068
+      },
+      {
+        "control": "bigram_full_train",
+        "metric": "nll_nats_per_byte",
+        "convention": "zero_bp minus control",
+        "seeds": [
+          2941,
+          2942,
+          2943,
+          2944
+        ],
+        "paired_differences": [
+          0.5877291546494949,
+          0.6297515487944678,
+          0.5961885636400615,
+          0.5270215930645219
+        ],
+        "mean": 0.5851727150371365,
+        "median": 0.5919588591447782,
+        "minimum": 0.5270215930645219,
+        "maximum": 0.6297515487944678
+      },
+      {
+        "control": "bigram_full_train",
+        "metric": "bits_per_byte",
+        "convention": "zero_bp minus control",
+        "seeds": [
+          2941,
+          2942,
+          2943,
+          2944
+        ],
+        "paired_differences": [
+          0.8479139367986894,
+          0.9085394364379233,
+          0.8601182841982311,
+          0.7603314387555873
+        ],
+        "mean": 0.8442257740476078,
+        "median": 0.8540161104984603,
+        "minimum": 0.7603314387555873,
+        "maximum": 0.9085394364379233
+      },
+      {
+        "control": "bigram_full_train",
+        "metric": "accuracy",
+        "convention": "zero_bp minus control",
+        "seeds": [
+          2941,
+          2942,
+          2943,
+          2944
+        ],
+        "paired_differences": [
+          -0.02534055334630675,
+          -0.016287333953803163,
+          -0.01463744817666468,
+          -0.0175987816228107
+        ],
+        "mean": -0.018466029274896323,
+        "median": -0.01694305778830693,
+        "minimum": -0.02534055334630675,
+        "maximum": -0.01463744817666468
+      }
+    ],
+    "inference_scope": "four exploratory initialization/window seeds on one already-seen book test; no p-value or new alpha"
+  },
+  "main_elapsed_seconds": 93.30904856299998,
+  "maximum_rss_kib_linux": 374792,
+  "test_not_used_for_selection": true
+}

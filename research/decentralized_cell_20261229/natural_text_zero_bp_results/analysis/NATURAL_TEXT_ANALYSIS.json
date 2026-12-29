@@ -1,0 +1,1226 @@
+{
+  "schema": "hepta.natural-text-first-run-descriptive-analysis.v1",
+  "source_results_sha256": "ac6d74d2495af39cc131191e8f87ce48470a4251c3c59e3cf79dd2ed9f04ebdb",
+  "archive_bytes": 8595331,
+  "archive_sha256": "08f9763ef352b8782e097a82e6073fc975c79ab9102916e1d13d325b890fbd85",
+  "exploratory_existing_test": true,
+  "paired_unit": "initialization/window seed on the SAME book",
+  "new_alpha": 0,
+  "adoption_changed": false,
+  "confidence_intervals_or_pvalues_reported": false,
+  "full_training_bigram_fits": 1,
+  "full_training_bigram_not_four_independent_replicates": true,
+  "rows": [
+    {
+      "seed": 2941,
+      "method": "zero_bp_ridge",
+      "brier_per_target": 0.8169288919168534,
+      "nll_nats_per_byte": 2.8771321377578527,
+      "bits_per_byte": 4.150824267125516,
+      "accuracy": 0.3162704120483967,
+      "fit_validation_seconds": 4.360969164000039,
+      "test_observation_seconds": 0.7307309479999731,
+      "test_npz_write_seconds": 0.0440502350000429,
+      "selected_regularizer": 1e-06,
+      "selected_step": null
+    },
+    {
+      "seed": 2941,
+      "method": "full_bp_brier",
+      "brier_per_target": 0.7851010790941163,
+      "nll_nats_per_byte": 2.6334701807539704,
+      "bits_per_byte": 3.7992943701027153,
+      "accuracy": 0.35294864201709114,
+      "fit_validation_seconds": 8.422654039000008,
+      "test_observation_seconds": 0.6163672449999922,
+      "test_npz_write_seconds": 0.037528790000010304,
+      "selected_regularizer": null,
+      "selected_step": 100
+    },
+    {
+      "seed": 2941,
+      "method": "full_bp_ce",
+      "brier_per_target": 0.7946880197036565,
+      "nll_nats_per_byte": 2.4393094362849363,
+      "bits_per_byte": 3.5191796269219306,
+      "accuracy": 0.34567222269227516,
+      "fit_validation_seconds": 6.549985291000041,
+      "test_observation_seconds": 0.9413045109999985,
+      "test_npz_write_seconds": 0.0658009929999821,
+      "selected_regularizer": null,
+      "selected_step": 100
+    },
+    {
+      "seed": 2941,
+      "method": "bigram_matched_windows",
+      "brier_per_target": 0.7918510072440256,
+      "nll_nats_per_byte": 2.315606698454765,
+      "bits_per_byte": 3.340714300509955,
+      "accuracy": 0.34190709873931807,
+      "fit_validation_seconds": 0.06876362800005609,
+      "test_observation_seconds": 0.08367890600004557,
+      "test_npz_write_seconds": 0.027745630999959303,
+      "selected_regularizer": null,
+      "selected_step": null
+    },
+    {
+      "seed": 2942,
+      "method": "zero_bp_ridge",
+      "brier_per_target": 0.8174233389424962,
+      "nll_nats_per_byte": 2.9191545319028256,
+      "bits_per_byte": 4.21144976676475,
+      "accuracy": 0.32532363144090026,
+      "fit_validation_seconds": 3.584790032000001,
+      "test_observation_seconds": 2.7565039410000054,
+      "test_npz_write_seconds": 0.04430832299999565,
+      "selected_regularizer": 1e-06,
+      "selected_step": null
+    },
+    {
+      "seed": 2942,
+      "method": "full_bp_brier",
+      "brier_per_target": 0.77888537973741,
+      "nll_nats_per_byte": 2.578545315410141,
+      "bits_per_byte": 3.720054539249679,
+      "accuracy": 0.3715627379642948,
+      "fit_validation_seconds": 8.003934630000003,
+      "test_observation_seconds": 0.6342060150000179,
+      "test_npz_write_seconds": 0.036854231999996045,
+      "selected_regularizer": null,
+      "selected_step": 100
+    },
+    {
+      "seed": 2942,
+      "method": "full_bp_ce",
+      "brier_per_target": 0.791235143599162,
+      "nll_nats_per_byte": 2.4156882682052525,
+      "bits_per_byte": 3.485101484873366,
+      "accuracy": 0.349521956172265,
+      "fit_validation_seconds": 8.274267328000008,
+      "test_observation_seconds": 0.5726645570000528,
+      "test_npz_write_seconds": 0.03666262799998776,
+      "selected_regularizer": null,
+      "selected_step": 100
+    },
+    {
+      "seed": 2942,
+      "method": "bigram_matched_windows",
+      "brier_per_target": 0.791885886085853,
+      "nll_nats_per_byte": 2.318288152674104,
+      "bits_per_byte": 3.344582821214566,
+      "accuracy": 0.33966494627295035,
+      "fit_validation_seconds": 0.07321627600003922,
+      "test_observation_seconds": 0.06146155399994768,
+      "test_npz_write_seconds": 0.021113861000003453,
+      "selected_regularizer": null,
+      "selected_step": null
+    },
+    {
+      "seed": 2943,
+      "method": "zero_bp_ridge",
+      "brier_per_target": 0.8160096478372515,
+      "nll_nats_per_byte": 2.8855915467484192,
+      "bits_per_byte": 4.163028614525058,
+      "accuracy": 0.32697351721803875,
+      "fit_validation_seconds": 3.2672311760000525,
+      "test_observation_seconds": 0.7528322999999659,
+      "test_npz_write_seconds": 0.044926070000030904,
+      "selected_regularizer": 1e-06,
+      "selected_step": null
+    },
+    {
+      "seed": 2943,
+      "method": "full_bp_brier",
+      "brier_per_target": 0.7818917021179695,
+      "nll_nats_per_byte": 2.6037257570773558,
+      "bits_per_byte": 3.7563822375703633,
+      "accuracy": 0.35189102292918184,
+      "fit_validation_seconds": 5.923771140999975,
+      "test_observation_seconds": 0.6166369790000203,
+      "test_npz_write_seconds": 0.03852256599998327,
+      "selected_regularizer": null,
+      "selected_step": 100
+    },
+    {
+      "seed": 2943,
+      "method": "full_bp_ce",
+      "brier_per_target": 0.7998779958436502,
+      "nll_nats_per_byte": 2.446740546343688,
+      "bits_per_byte": 3.529900452551992,
+      "accuracy": 0.3339961079617565,
+      "fit_validation_seconds": 8.026497651999989,
+      "test_observation_seconds": 0.5634878300000423,
+      "test_npz_write_seconds": 0.03668028999999251,
+      "selected_regularizer": null,
+      "selected_step": 100
+    },
+    {
+      "seed": 2943,
+      "method": "bigram_matched_windows",
+      "brier_per_target": 0.7910630417132324,
+      "nll_nats_per_byte": 2.3152168984372192,
+      "bits_per_byte": 3.340151937957703,
+      "accuracy": 0.34131483205008883,
+      "fit_validation_seconds": 0.08936112400004959,
+      "test_observation_seconds": 0.058149310999965564,
+      "test_npz_write_seconds": 0.02124968399999716,
+      "selected_regularizer": null,
+      "selected_step": null
+    },
+    {
+      "seed": 2944,
+      "method": "zero_bp_ridge",
+      "brier_per_target": 0.8126165770092051,
+      "nll_nats_per_byte": 2.8164245761728797,
+      "bits_per_byte": 4.063241769082414,
+      "accuracy": 0.3240121837718927,
+      "fit_validation_seconds": 3.248266870000009,
+      "test_observation_seconds": 0.7406241710000359,
+      "test_npz_write_seconds": 0.044581316999995124,
+      "selected_regularizer": 1e-06,
+      "selected_step": null
+    },
+    {
+      "seed": 2944,
+      "method": "full_bp_brier",
+      "brier_per_target": 0.7843505632959666,
+      "nll_nats_per_byte": 2.6856912028737163,
+      "bits_per_byte": 3.8746333797450254,
+      "accuracy": 0.375454776207801,
+      "fit_validation_seconds": 8.318336884000018,
+      "test_observation_seconds": 0.6454794659999834,
+      "test_npz_write_seconds": 0.03667764499999748,
+      "selected_regularizer": null,
+      "selected_step": 100
+    },
+    {
+      "seed": 2944,
+      "method": "full_bp_ce",
+      "brier_per_target": 0.7950280183248098,
+      "nll_nats_per_byte": 2.4299100659543456,
+      "bits_per_byte": 3.5056192019585084,
+      "accuracy": 0.3449530417124968,
+      "fit_validation_seconds": 5.673665766999989,
+      "test_observation_seconds": 0.555134980000048,
+      "test_npz_write_seconds": 0.036839579999991656,
+      "selected_regularizer": null,
+      "selected_step": 100
+    },
+    {
+      "seed": 2944,
+      "method": "bigram_matched_windows",
+      "brier_per_target": 0.7917290153005155,
+      "nll_nats_per_byte": 2.323012748906226,
+      "bits_per_byte": 3.3513989727688513,
+      "accuracy": 0.3411879177595397,
+      "fit_validation_seconds": 0.07119099700003062,
+      "test_observation_seconds": 0.060622995000017,
+      "test_npz_write_seconds": 0.02121010500002285,
+      "selected_regularizer": null,
+      "selected_step": null
+    },
+    {
+      "seed": null,
+      "method": "bigram_full_train",
+      "brier_per_target": 0.7893636552666894,
+      "nll_nats_per_byte": 2.2894029831083578,
+      "bits_per_byte": 3.302910330326827,
+      "accuracy": 0.3416109653947034,
+      "fit_validation_seconds": 0.08040496099994243,
+      "test_observation_seconds": 0.061366615000054026,
+      "test_npz_write_seconds": 0.02160895999998047,
+      "selected_regularizer": null,
+      "selected_step": null
+    }
+  ],
+  "descriptive_by_method": {
+    "zero_bp_ridge": {
+      "brier_per_target": {
+        "values": [
+          0.8169288919168534,
+          0.8174233389424962,
+          0.8160096478372515,
+          0.8126165770092051
+        ],
+        "mean": 0.8157446139264515,
+        "median": 0.8164692698770524,
+        "minimum": 0.8126165770092051,
+        "maximum": 0.8174233389424962,
+        "n": 4
+      },
+      "nll_nats_per_byte": {
+        "values": [
+          2.8771321377578527,
+          2.9191545319028256,
+          2.8855915467484192,
+          2.8164245761728797
+        ],
+        "mean": 2.8745756981454944,
+        "median": 2.8813618422531357,
+        "minimum": 2.8164245761728797,
+        "maximum": 2.9191545319028256,
+        "n": 4
+      },
+      "accuracy": {
+        "values": [
+          0.3162704120483967,
+          0.32532363144090026,
+          0.32697351721803875,
+          0.3240121837718927
+        ],
+        "mean": 0.3231449361198071,
+        "median": 0.3246679076063965,
+        "minimum": 0.3162704120483967,
+        "maximum": 0.32697351721803875,
+        "n": 4
+      },
+      "fit_validation_seconds": {
+        "values": [
+          4.360969164000039,
+          3.584790032000001,
+          3.2672311760000525,
+          3.248266870000009
+        ],
+        "mean": 3.6153143105000254,
+        "median": 3.4260106040000267,
+        "minimum": 3.248266870000009,
+        "maximum": 4.360969164000039,
+        "n": 4
+      },
+      "test_observation_seconds": {
+        "values": [
+          0.7307309479999731,
+          2.7565039410000054,
+          0.7528322999999659,
+          0.7406241710000359
+        ],
+        "mean": 1.245172839999995,
+        "median": 0.7467282355000009,
+        "minimum": 0.7307309479999731,
+        "maximum": 2.7565039410000054,
+        "n": 4
+      }
+    },
+    "full_bp_brier": {
+      "brier_per_target": {
+        "values": [
+          0.7851010790941163,
+          0.77888537973741,
+          0.7818917021179695,
+          0.7843505632959666
+        ],
+        "mean": 0.7825571810613656,
+        "median": 0.783121132706968,
+        "minimum": 0.77888537973741,
+        "maximum": 0.7851010790941163,
+        "n": 4
+      },
+      "nll_nats_per_byte": {
+        "values": [
+          2.6334701807539704,
+          2.578545315410141,
+          2.6037257570773558,
+          2.6856912028737163
+        ],
+        "mean": 2.625358114028796,
+        "median": 2.618597968915663,
+        "minimum": 2.578545315410141,
+        "maximum": 2.6856912028737163,
+        "n": 4
+      },
+      "accuracy": {
+        "values": [
+          0.35294864201709114,
+          0.3715627379642948,
+          0.35189102292918184,
+          0.375454776207801
+        ],
+        "mean": 0.3629642947795922,
+        "median": 0.36225568999069296,
+        "minimum": 0.35189102292918184,
+        "maximum": 0.375454776207801,
+        "n": 4
+      },
+      "fit_validation_seconds": {
+        "values": [
+          8.422654039000008,
+          8.003934630000003,
+          5.923771140999975,
+          8.318336884000018
+        ],
+        "mean": 7.667174173500001,
+        "median": 8.161135757000011,
+        "minimum": 5.923771140999975,
+        "maximum": 8.422654039000008,
+        "n": 4
+      },
+      "test_observation_seconds": {
+        "values": [
+          0.6163672449999922,
+          0.6342060150000179,
+          0.6166369790000203,
+          0.6454794659999834
+        ],
+        "mean": 0.6281724262500035,
+        "median": 0.6254214970000191,
+        "minimum": 0.6163672449999922,
+        "maximum": 0.6454794659999834,
+        "n": 4
+      }
+    },
+    "full_bp_ce": {
+      "brier_per_target": {
+        "values": [
+          0.7946880197036565,
+          0.791235143599162,
+          0.7998779958436502,
+          0.7950280183248098
+        ],
+        "mean": 0.7952072943678197,
+        "median": 0.7948580190142331,
+        "minimum": 0.791235143599162,
+        "maximum": 0.7998779958436502,
+        "n": 4
+      },
+      "nll_nats_per_byte": {
+        "values": [
+          2.4393094362849363,
+          2.4156882682052525,
+          2.446740546343688,
+          2.4299100659543456
+        ],
+        "mean": 2.4329120791970555,
+        "median": 2.434609751119641,
+        "minimum": 2.4156882682052525,
+        "maximum": 2.446740546343688,
+        "n": 4
+      },
+      "accuracy": {
+        "values": [
+          0.34567222269227516,
+          0.349521956172265,
+          0.3339961079617565,
+          0.3449530417124968
+        ],
+        "mean": 0.34353583213469835,
+        "median": 0.34531263220238595,
+        "minimum": 0.3339961079617565,
+        "maximum": 0.349521956172265,
+        "n": 4
+      },
+      "fit_validation_seconds": {
+        "values": [
+          6.549985291000041,
+          8.274267328000008,
+          8.026497651999989,
+          5.673665766999989
+        ],
+        "mean": 7.131104009500007,
+        "median": 7.288241471500015,
+        "minimum": 5.673665766999989,
+        "maximum": 8.274267328000008,
+        "n": 4
+      },
+      "test_observation_seconds": {
+        "values": [
+          0.9413045109999985,
+          0.5726645570000528,
+          0.5634878300000423,
+          0.555134980000048
+        ],
+        "mean": 0.6581479695000354,
+        "median": 0.5680761935000476,
+        "minimum": 0.555134980000048,
+        "maximum": 0.9413045109999985,
+        "n": 4
+      }
+    },
+    "bigram_matched_windows": {
+      "brier_per_target": {
+        "values": [
+          0.7918510072440256,
+          0.791885886085853,
+          0.7910630417132324,
+          0.7917290153005155
+        ],
+        "mean": 0.7916322375859066,
+        "median": 0.7917900112722706,
+        "minimum": 0.7910630417132324,
+        "maximum": 0.791885886085853,
+        "n": 4
+      },
+      "nll_nats_per_byte": {
+        "values": [
+          2.315606698454765,
+          2.318288152674104,
+          2.3152168984372192,
+          2.323012748906226
+        ],
+        "mean": 2.3180311246180785,
+        "median": 2.3169474255644342,
+        "minimum": 2.3152168984372192,
+        "maximum": 2.323012748906226,
+        "n": 4
+      },
+      "accuracy": {
+        "values": [
+          0.34190709873931807,
+          0.33966494627295035,
+          0.34131483205008883,
+          0.3411879177595397
+        ],
+        "mean": 0.34101869870547424,
+        "median": 0.3412513749048143,
+        "minimum": 0.33966494627295035,
+        "maximum": 0.34190709873931807,
+        "n": 4
+      },
+      "fit_validation_seconds": {
+        "values": [
+          0.06876362800005609,
+          0.07321627600003922,
+          0.08936112400004959,
+          0.07119099700003062
+        ],
+        "mean": 0.07563300625004388,
+        "median": 0.07220363650003492,
+        "minimum": 0.06876362800005609,
+        "maximum": 0.08936112400004959,
+        "n": 4
+      },
+      "test_observation_seconds": {
+        "values": [
+          0.08367890600004557,
+          0.06146155399994768,
+          0.058149310999965564,
+          0.060622995000017
+        ],
+        "mean": 0.06597819149999395,
+        "median": 0.06104227449998234,
+        "minimum": 0.058149310999965564,
+        "maximum": 0.08367890600004557,
+        "n": 4
+      }
+    },
+    "bigram_full_train": {
+      "brier_per_target": {
+        "values": [
+          0.7893636552666894
+        ],
+        "mean": 0.7893636552666894,
+        "median": 0.7893636552666894,
+        "minimum": 0.7893636552666894,
+        "maximum": 0.7893636552666894,
+        "n": 1
+      },
+      "nll_nats_per_byte": {
+        "values": [
+          2.2894029831083578
+        ],
+        "mean": 2.2894029831083578,
+        "median": 2.2894029831083578,
+        "minimum": 2.2894029831083578,
+        "maximum": 2.2894029831083578,
+        "n": 1
+      },
+      "accuracy": {
+        "values": [
+          0.3416109653947034
+        ],
+        "mean": 0.3416109653947034,
+        "median": 0.3416109653947034,
+        "minimum": 0.3416109653947034,
+        "maximum": 0.3416109653947034,
+        "n": 1
+      },
+      "fit_validation_seconds": {
+        "values": [
+          0.08040496099994243
+        ],
+        "mean": 0.08040496099994243,
+        "median": 0.08040496099994243,
+        "minimum": 0.08040496099994243,
+        "maximum": 0.08040496099994243,
+        "n": 1
+      },
+      "test_observation_seconds": {
+        "values": [
+          0.061366615000054026
+        ],
+        "mean": 0.061366615000054026,
+        "median": 0.061366615000054026,
+        "minimum": 0.061366615000054026,
+        "maximum": 0.061366615000054026,
+        "n": 1
+      }
+    }
+  },
+  "paired_differences": [
+    {
+      "control": "full_bp_brier",
+      "metric": "brier_per_target",
+      "convention": "zero-BP minus control",
+      "seeds": [
+        2941,
+        2942,
+        2943,
+        2944
+      ],
+      "values": [
+        0.031827812822737056,
+        0.03853795920508618,
+        0.03411794571928195,
+        0.028266013713238447
+      ],
+      "mean": 0.03318743286508591,
+      "median": 0.0329728792710095,
+      "minimum": 0.028266013713238447,
+      "maximum": 0.03853795920508618,
+      "n": 4
+    },
+    {
+      "control": "full_bp_brier",
+      "metric": "nll_nats_per_byte",
+      "convention": "zero-BP minus control",
+      "seeds": [
+        2941,
+        2942,
+        2943,
+        2944
+      ],
+      "values": [
+        0.24366195700388227,
+        0.3406092164926844,
+        0.28186578967106346,
+        0.13073337329916335
+      ],
+      "mean": 0.24921758411669837,
+      "median": 0.26276387333747286,
+      "minimum": 0.13073337329916335,
+      "maximum": 0.3406092164926844,
+      "n": 4
+    },
+    {
+      "control": "full_bp_brier",
+      "metric": "accuracy",
+      "convention": "zero-BP minus control",
+      "seeds": [
+        2941,
+        2942,
+        2943,
+        2944
+      ],
+      "values": [
+        -0.036678229968694465,
+        -0.046239106523394524,
+        -0.024917505711143095,
+        -0.05144259243590826
+      ],
+      "mean": -0.03981935865978509,
+      "median": -0.041458668246044494,
+      "minimum": -0.05144259243590826,
+      "maximum": -0.024917505711143095,
+      "n": 4
+    },
+    {
+      "control": "full_bp_ce",
+      "metric": "brier_per_target",
+      "convention": "zero-BP minus control",
+      "seeds": [
+        2941,
+        2942,
+        2943,
+        2944
+      ],
+      "values": [
+        0.022240872213196816,
+        0.026188195343334164,
+        0.016131651993601337,
+        0.01758855868439524
+      ],
+      "mean": 0.02053731955863189,
+      "median": 0.019914715448796028,
+      "minimum": 0.016131651993601337,
+      "maximum": 0.026188195343334164,
+      "n": 4
+    },
+    {
+      "control": "full_bp_ce",
+      "metric": "nll_nats_per_byte",
+      "convention": "zero-BP minus control",
+      "seeds": [
+        2941,
+        2942,
+        2943,
+        2944
+      ],
+      "values": [
+        0.43782270147291635,
+        0.5034662636975731,
+        0.438851000404731,
+        0.3865145102185341
+      ],
+      "mean": 0.44166361894843864,
+      "median": 0.4383368509388237,
+      "minimum": 0.3865145102185341,
+      "maximum": 0.5034662636975731,
+      "n": 4
+    },
+    {
+      "control": "full_bp_ce",
+      "metric": "accuracy",
+      "convention": "zero-BP minus control",
+      "seeds": [
+        2941,
+        2942,
+        2943,
+        2944
+      ],
+      "values": [
+        -0.02940181064387848,
+        -0.02419832473136474,
+        -0.007022590743717749,
+        -0.020940857940604074
+      ],
+      "mean": -0.02039089601489126,
+      "median": -0.022569591335984407,
+      "minimum": -0.02940181064387848,
+      "maximum": -0.007022590743717749,
+      "n": 4
+    },
+    {
+      "control": "bigram_matched_windows",
+      "metric": "brier_per_target",
+      "convention": "zero-BP minus control",
+      "seeds": [
+        2941,
+        2942,
+        2943,
+        2944
+      ],
+      "values": [
+        0.025077884672827788,
+        0.025537452856643217,
+        0.02494660612401911,
+        0.02088756170868955
+      ],
+      "mean": 0.024112376340544917,
+      "median": 0.02501224539842345,
+      "minimum": 0.02088756170868955,
+      "maximum": 0.025537452856643217,
+      "n": 4
+    },
+    {
+      "control": "bigram_matched_windows",
+      "metric": "nll_nats_per_byte",
+      "convention": "zero-BP minus control",
+      "seeds": [
+        2941,
+        2942,
+        2943,
+        2944
+      ],
+      "values": [
+        0.5615254393030877,
+        0.6008663792287217,
+        0.5703746483112,
+        0.49341182726665345
+      ],
+      "mean": 0.5565445735274157,
+      "median": 0.5659500438071439,
+      "minimum": 0.49341182726665345,
+      "maximum": 0.6008663792287217,
+      "n": 4
+    },
+    {
+      "control": "bigram_matched_windows",
+      "metric": "accuracy",
+      "convention": "zero-BP minus control",
+      "seeds": [
+        2941,
+        2942,
+        2943,
+        2944
+      ],
+      "values": [
+        -0.025636686690921395,
+        -0.01434131483205009,
+        -0.01434131483205009,
+        -0.01717573398764699
+      ],
+      "mean": -0.01787376258566714,
+      "median": -0.01575852440984854,
+      "minimum": -0.025636686690921395,
+      "maximum": -0.01434131483205009,
+      "n": 4
+    },
+    {
+      "control": "bigram_full_train",
+      "metric": "brier_per_target",
+      "convention": "zero-BP minus control",
+      "seeds": [
+        2941,
+        2942,
+        2943,
+        2944
+      ],
+      "values": [
+        0.02756523665016397,
+        0.0280596836758068,
+        0.026645992570562105,
+        0.023252921742515698
+      ],
+      "mean": 0.026380958659762144,
+      "median": 0.027105614610363038,
+      "minimum": 0.023252921742515698,
+      "maximum": 0.0280596836758068,
+      "n": 4
+    },
+    {
+      "control": "bigram_full_train",
+      "metric": "nll_nats_per_byte",
+      "convention": "zero-BP minus control",
+      "seeds": [
+        2941,
+        2942,
+        2943,
+        2944
+      ],
+      "values": [
+        0.5877291546494949,
+        0.6297515487944678,
+        0.5961885636400615,
+        0.5270215930645219
+      ],
+      "mean": 0.5851727150371365,
+      "median": 0.5919588591447782,
+      "minimum": 0.5270215930645219,
+      "maximum": 0.6297515487944678,
+      "n": 4
+    },
+    {
+      "control": "bigram_full_train",
+      "metric": "accuracy",
+      "convention": "zero-BP minus control",
+      "seeds": [
+        2941,
+        2942,
+        2943,
+        2944
+      ],
+      "values": [
+        -0.02534055334630675,
+        -0.016287333953803163,
+        -0.01463744817666468,
+        -0.0175987816228107
+      ],
+      "mean": -0.018466029274896323,
+      "median": -0.01694305778830693,
+      "minimum": -0.02534055334630675,
+      "maximum": -0.01463744817666468,
+      "n": 4
+    }
+  ],
+  "stage_times": {
+    "zero_bp_ridge": {
+      "initialization_seconds": {
+        "values": [
+          0.04421539399999119,
+          0.0019296990000157166,
+          0.0021021460000270054,
+          0.002045323000004373
+        ],
+        "mean": 0.012573140500009572,
+        "median": 0.0020737345000156893,
+        "minimum": 0.0019296990000157166,
+        "maximum": 0.04421539399999119,
+        "n": 4
+      },
+      "train_and_selection_seconds": {
+        "values": [
+          4.316753770000048,
+          3.582860332999985,
+          3.2651290300000255,
+          3.2462215470000046
+        ],
+        "mean": 3.602741170000016,
+        "median": 3.4239946815000053,
+        "minimum": 3.2462215470000046,
+        "maximum": 4.316753770000048,
+        "n": 4
+      },
+      "cold_reload_seconds": {
+        "values": [
+          0.007796466000002056,
+          0.01014597299996467,
+          0.0066967330000125,
+          0.006910339999990356
+        ],
+        "mean": 0.007887377999992395,
+        "median": 0.007353402999996206,
+        "minimum": 0.0066967330000125,
+        "maximum": 0.01014597299996467,
+        "n": 4
+      },
+      "test_output_write_seconds": {
+        "values": [
+          0.0440502350000429,
+          0.04430832299999565,
+          0.044926070000030904,
+          0.044581316999995124
+        ],
+        "mean": 0.044466486250016146,
+        "median": 0.04444481999999539,
+        "minimum": 0.0440502350000429,
+        "maximum": 0.044926070000030904,
+        "n": 4
+      },
+      "training_cache_wall_seconds": {
+        "values": [
+          1.150052114999994,
+          0.9994058400000085,
+          0.985467798000002,
+          0.9684173750000014
+        ],
+        "mean": 1.0258357820000015,
+        "median": 0.9924368190000052,
+        "minimum": 0.9684173750000014,
+        "maximum": 1.150052114999994,
+        "n": 4
+      },
+      "training_cache_forward_seconds": {
+        "values": [
+          1.1155555540001387,
+          0.9659716529998263,
+          0.9522116630002984,
+          0.9349123469999086
+        ],
+        "mean": 0.992162804250043,
+        "median": 0.9590916580000624,
+        "minimum": 0.9349123469999086,
+        "maximum": 1.1155555540001387,
+        "n": 4
+      },
+      "validation_cache_wall_seconds": {
+        "values": [
+          0.5935859399999686,
+          0.5513302049999993,
+          0.5963818019999962,
+          0.5371202740000172
+        ],
+        "mean": 0.5696045552499953,
+        "median": 0.5724580724999839,
+        "minimum": 0.5371202740000172,
+        "maximum": 0.5963818019999962,
+        "n": 4
+      },
+      "validation_cache_forward_seconds": {
+        "values": [
+          0.5749139109998396,
+          0.5334139079999431,
+          0.5784580530000198,
+          0.5194506610000076
+        ],
+        "mean": 0.5515591332499525,
+        "median": 0.5541639094998914,
+        "minimum": 0.5194506610000076,
+        "maximum": 0.5784580530000198,
+        "n": 4
+      },
+      "test_cache_wall_seconds": {
+        "values": [
+          0.4386457130000281,
+          2.4761366220000127,
+          0.4592444719999662,
+          0.46636279699998795
+        ],
+        "mean": 0.9600974009999987,
+        "median": 0.4628036344999771,
+        "minimum": 0.4386457130000281,
+        "maximum": 2.4761366220000127,
+        "n": 4
+      },
+      "test_cache_forward_seconds": {
+        "values": [
+          0.4221698290004383,
+          2.45865885700033,
+          0.44313048100008245,
+          0.45004656300005763
+        ],
+        "mean": 0.9435014325002271,
+        "median": 0.44658852200007004,
+        "minimum": 0.4221698290004383,
+        "maximum": 2.45865885700033,
+        "n": 4
+      },
+      "statistics_seconds": {
+        "values": [
+          0.09520672100001093,
+          0.1327895949999629,
+          0.09682198399997333,
+          0.09579721000000063
+        ],
+        "mean": 0.10515387749998695,
+        "median": 0.09630959699998698,
+        "minimum": 0.09520672100001093,
+        "maximum": 0.1327895949999629,
+        "n": 4
+      },
+      "all_five_solves_seconds": {
+        "values": [
+          0.006258889000093859,
+          0.006077790000119876,
+          0.006079754999973375,
+          0.005825796000010541
+        ],
+        "mean": 0.006060557500049413,
+        "median": 0.006078772500046625,
+        "minimum": 0.005825796000010541,
+        "maximum": 0.006258889000093859,
+        "n": 4
+      },
+      "all_five_validation_probability_score_seconds": {
+        "values": [
+          2.4458068719999346,
+          1.8674051689999942,
+          1.5664775710000072,
+          1.625002703000007
+        ],
+        "mean": 1.8761730787499857,
+        "median": 1.7462039360000006,
+        "minimum": 1.5664775710000072,
+        "maximum": 2.4458068719999346,
+        "n": 4
+      }
+    },
+    "full_bp_brier": {
+      "initialization_seconds": {
+        "values": [
+          0.0022874230000411444,
+          0.0018020260000071175,
+          0.0017394199999785087,
+          0.0016751100000078623
+        ],
+        "mean": 0.0018759947500086582,
+        "median": 0.0017707229999928131,
+        "minimum": 0.0016751100000078623,
+        "maximum": 0.0022874230000411444,
+        "n": 4
+      },
+      "train_and_selection_seconds": {
+        "values": [
+          8.420366615999967,
+          8.002132603999996,
+          5.922031720999996,
+          8.31666177400001
+        ],
+        "mean": 7.6652981787499925,
+        "median": 8.159397189000003,
+        "minimum": 5.922031720999996,
+        "maximum": 8.420366615999967,
+        "n": 4
+      },
+      "cold_reload_seconds": {
+        "values": [
+          0.009571380000011231,
+          0.009527008999953068,
+          0.00943228400001317,
+          0.010444327000016074
+        ],
+        "mean": 0.009743749999998386,
+        "median": 0.00954919449998215,
+        "minimum": 0.00943228400001317,
+        "maximum": 0.010444327000016074,
+        "n": 4
+      },
+      "test_output_write_seconds": {
+        "values": [
+          0.037528790000010304,
+          0.036854231999996045,
+          0.03852256599998327,
+          0.03667764499999748
+        ],
+        "mean": 0.037395808249996776,
+        "median": 0.037191511000003175,
+        "minimum": 0.03667764499999748,
+        "maximum": 0.03852256599998327,
+        "n": 4
+      },
+      "forward_objective_seconds": {
+        "values": [
+          2.5044527089999065,
+          1.5202318159999777,
+          1.5604827110003043,
+          1.7484506349998696
+        ],
+        "mean": 1.8334044677500145,
+        "median": 1.654466673000087,
+        "minimum": 1.5202318159999777,
+        "maximum": 2.5044527089999065,
+        "n": 4
+      },
+      "backward_seconds": {
+        "values": [
+          2.770075759000008,
+          2.0026885160000916,
+          2.0017217230004007,
+          2.196362924999903
+        ],
+        "mean": 2.242712230750101,
+        "median": 2.0995257204999973,
+        "minimum": 2.0017217230004007,
+        "maximum": 2.770075759000008,
+        "n": 4
+      },
+      "clip_optimizer_seconds": {
+        "values": [
+          0.5594814500001348,
+          0.27398086299956503,
+          0.27750753000009354,
+          0.3329839840000659
+        ],
+        "mean": 0.3609884567499648,
+        "median": 0.3052457570000797,
+        "minimum": 0.27398086299956503,
+        "maximum": 0.5594814500001348,
+        "n": 4
+      },
+      "all_three_validation_evaluations_seconds": {
+        "values": [
+          2.5370286109999824,
+          4.159035162999999,
+          2.0389415709999525,
+          3.987066432000063
+        ],
+        "mean": 3.180517944249999,
+        "median": 3.2620475215000226,
+        "minimum": 2.0389415709999525,
+        "maximum": 4.159035162999999,
+        "n": 4
+      }
+    },
+    "full_bp_ce": {
+      "initialization_seconds": {
+        "values": [
+          0.0021888740000122198,
+          0.0016638640000223859,
+          0.0015926369999874623,
+          0.00160148399999116
+        ],
+        "mean": 0.001761714750003307,
+        "median": 0.001632674000006773,
+        "minimum": 0.0015926369999874623,
+        "maximum": 0.0021888740000122198,
+        "n": 4
+      },
+      "train_and_selection_seconds": {
+        "values": [
+          6.547796417000029,
+          8.272603463999985,
+          8.024905015000002,
+          5.672064282999997
+        ],
+        "mean": 7.129342294750003,
+        "median": 7.286350716000015,
+        "minimum": 5.672064282999997,
+        "maximum": 8.272603463999985,
+        "n": 4
+      },
+      "cold_reload_seconds": {
+        "values": [
+          0.008440734000032535,
+          0.0067931039999962195,
+          0.008166308999989269,
+          0.006682275000002846
+        ],
+        "mean": 0.0075206055000052174,
+        "median": 0.007479706499992744,
+        "minimum": 0.006682275000002846,
+        "maximum": 0.008440734000032535,
+        "n": 4
+      },
+      "test_output_write_seconds": {
+        "values": [
+          0.0658009929999821,
+          0.03666262799998776,
+          0.03668028999999251,
+          0.036839579999991656
+        ],
+        "mean": 0.04399587274998851,
+        "median": 0.03675993499999208,
+        "minimum": 0.03666262799998776,
+        "maximum": 0.0658009929999821,
+        "n": 4
+      },
+      "forward_objective_seconds": {
+        "values": [
+          1.4449099489997934,
+          1.6463706289999323,
+          2.353826861000016,
+          1.4291339850001918
+        ],
+        "mean": 1.7185603559999834,
+        "median": 1.5456402889998628,
+        "minimum": 1.4291339850001918,
+        "maximum": 2.353826861000016,
+        "n": 4
+      },
+      "backward_seconds": {
+        "values": [
+          2.0195269669995923,
+          2.219744040000478,
+          2.9492303350000384,
+          1.939963062999709
+        ],
+        "mean": 2.2821161012499545,
+        "median": 2.119635503500035,
+        "minimum": 1.939963062999709,
+        "maximum": 2.9492303350000384,
+        "n": 4
+      },
+      "clip_optimizer_seconds": {
+        "values": [
+          0.2775813380000045,
+          0.31811257200024556,
+          0.6424113420001731,
+          0.28104519400017125
+        ],
+        "mean": 0.3797876115001486,
+        "median": 0.2995788830002084,
+        "minimum": 0.2775813380000045,
+        "maximum": 0.6424113420001731,
+        "n": 4
+      },
+      "all_three_validation_evaluations_seconds": {
+        "values": [
+          2.763393142000041,
+          4.043896176999965,
+          2.0319272639999895,
+          1.978192971999988
+        ],
+        "mean": 2.704352388749996,
+        "median": 2.397660203000015,
+        "minimum": 1.978192971999988,
+        "maximum": 4.043896176999965,
+        "n": 4
+      }
+    }
+  },
+  "timing_scope": {
+    "fit_validation": "neural includes model initialization, caches, all prescribed selection candidates and own checkpoint writes; count baselines include fit and validation",
+    "shared_stream_generation": "recorded separately, not included in each arm total",
+    "test_observation": "forward/probability/metric observation; excludes separately recorded NPZ serialization and cold reload; not product serving latency",
+    "fixed_order": "no timing randomization or benchmark warmup; all observed outliers retained",
+    "main_seconds": 93.30904856299998,
+    "child_seconds": 97.41534322599995,
+    "wrapper_before_final_packaging_seconds": 97.76028074999999,
+    "cloud_execute_control_seconds": 213.2264225559993
+  },
+  "verification": {
+    "checks": 64,
+    "passed": true,
+    "maximum_metric_difference": 1.7763568394002505e-15,
+    "v1_failed_oracle_retained": true,
+    "neural_forward_reexecuted": false
+  }
+}

@@ -1,0 +1,692 @@
+{
+  "schema": "hepta.natural-text-retention-independent-verification.v1",
+  "archive_sha256": "08f9763ef352b8782e097a82e6073fc975c79ab9102916e1d13d325b890fbd85",
+  "checks": [
+    {
+      "name": "archive_manifest_and_frozen_source",
+      "passed": true,
+      "evidence": {
+        "members": 90,
+        "retained_file_hashes": 89,
+        "frozen_source_pins": 10,
+        "all_members_matched": true,
+        "raw_cli_receipts_included": false
+      }
+    },
+    {
+      "name": "per_target/test_zero_bp_ridge_2941.npz",
+      "passed": false,
+      "error_type": "AssertionError",
+      "message": "test target order/identity"
+    },
+    {
+      "name": "per_target/test_full_bp_brier_2941.npz",
+      "passed": false,
+      "error_type": "AssertionError",
+      "message": "test target order/identity"
+    },
+    {
+      "name": "per_target/test_full_bp_ce_2941.npz",
+      "passed": false,
+      "error_type": "AssertionError",
+      "message": "test target order/identity"
+    },
+    {
+      "name": "per_target/test_bigram_matched_windows_2941.npz",
+      "passed": false,
+      "error_type": "AssertionError",
+      "message": "test target order/identity"
+    },
+    {
+      "name": "per_target/test_zero_bp_ridge_2942.npz",
+      "passed": false,
+      "error_type": "AssertionError",
+      "message": "test target order/identity"
+    },
+    {
+      "name": "per_target/test_full_bp_brier_2942.npz",
+      "passed": false,
+      "error_type": "AssertionError",
+      "message": "test target order/identity"
+    },
+    {
+      "name": "per_target/test_full_bp_ce_2942.npz",
+      "passed": false,
+      "error_type": "AssertionError",
+      "message": "test target order/identity"
+    },
+    {
+      "name": "per_target/test_bigram_matched_windows_2942.npz",
+      "passed": false,
+      "error_type": "AssertionError",
+      "message": "test target order/identity"
+    },
+    {
+      "name": "per_target/test_zero_bp_ridge_2943.npz",
+      "passed": false,
+      "error_type": "AssertionError",
+      "message": "test target order/identity"
+    },
+    {
+      "name": "per_target/test_full_bp_brier_2943.npz",
+      "passed": false,
+      "error_type": "AssertionError",
+      "message": "test target order/identity"
+    },
+    {
+      "name": "per_target/test_full_bp_ce_2943.npz",
+      "passed": false,
+      "error_type": "AssertionError",
+      "message": "test target order/identity"
+    },
+    {
+      "name": "per_target/test_bigram_matched_windows_2943.npz",
+      "passed": false,
+      "error_type": "AssertionError",
+      "message": "test target order/identity"
+    },
+    {
+      "name": "per_target/test_zero_bp_ridge_2944.npz",
+      "passed": false,
+      "error_type": "AssertionError",
+      "message": "test target order/identity"
+    },
+    {
+      "name": "per_target/test_full_bp_brier_2944.npz",
+      "passed": false,
+      "error_type": "AssertionError",
+      "message": "test target order/identity"
+    },
+    {
+      "name": "per_target/test_full_bp_ce_2944.npz",
+      "passed": false,
+      "error_type": "AssertionError",
+      "message": "test target order/identity"
+    },
+    {
+      "name": "per_target/test_bigram_matched_windows_2944.npz",
+      "passed": false,
+      "error_type": "AssertionError",
+      "message": "test target order/identity"
+    },
+    {
+      "name": "per_target/test_bigram_full_train.npz",
+      "passed": false,
+      "error_type": "AssertionError",
+      "message": "test target order/identity"
+    },
+    {
+      "name": "window_source_correspondence/2941",
+      "passed": true,
+      "evidence": {
+        "ledger_rows": 800,
+        "target_updates": 51200,
+        "unique_targets": 40784,
+        "source_byte_correspondence": true,
+        "pcg64_draws_exact": true
+      }
+    },
+    {
+      "name": "selection_and_training_controls/2941",
+      "passed": true,
+      "evidence": {
+        "common_initial_state_sha256": "c76ac6a55f54fae3793122f5b318ec8b5ac0f6eb8c0fa659916782a697e499b2",
+        "ridge_selected_regularizer": 1e-06,
+        "bp_selected_steps": [
+          100,
+          100
+        ],
+        "test_selection_repeated": false,
+        "cold_reload_flags_all_true": true
+      }
+    },
+    {
+      "name": "analytic_payload/2941",
+      "passed": true,
+      "evidence": {
+        "relative_normal_equation_residual": 4.963247134319655e-16,
+        "features": 32,
+        "targets": 51200,
+        "hidden_features_reexecuted": false
+      }
+    },
+    {
+      "name": "window_source_correspondence/2942",
+      "passed": true,
+      "evidence": {
+        "ledger_rows": 800,
+        "target_updates": 51200,
+        "unique_targets": 40709,
+        "source_byte_correspondence": true,
+        "pcg64_draws_exact": true
+      }
+    },
+    {
+      "name": "selection_and_training_controls/2942",
+      "passed": true,
+      "evidence": {
+        "common_initial_state_sha256": "1604ab9687c6faf823b2aeaff19b479e06cec7d50c3945c80531571fb8724680",
+        "ridge_selected_regularizer": 1e-06,
+        "bp_selected_steps": [
+          100,
+          100
+        ],
+        "test_selection_repeated": false,
+        "cold_reload_flags_all_true": true
+      }
+    },
+    {
+      "name": "analytic_payload/2942",
+      "passed": true,
+      "evidence": {
+        "relative_normal_equation_residual": 4.563159653654102e-16,
+        "features": 32,
+        "targets": 51200,
+        "hidden_features_reexecuted": false
+      }
+    },
+    {
+      "name": "window_source_correspondence/2943",
+      "passed": true,
+      "evidence": {
+        "ledger_rows": 800,
+        "target_updates": 51200,
+        "unique_targets": 40150,
+        "source_byte_correspondence": true,
+        "pcg64_draws_exact": true
+      }
+    },
+    {
+      "name": "selection_and_training_controls/2943",
+      "passed": true,
+      "evidence": {
+        "common_initial_state_sha256": "82f9a5a7f80441a85fd8bd40004c56200f71dfcc08da879f7a154f2f0487a515",
+        "ridge_selected_regularizer": 1e-06,
+        "bp_selected_steps": [
+          100,
+          100
+        ],
+        "test_selection_repeated": false,
+        "cold_reload_flags_all_true": true
+      }
+    },
+    {
+      "name": "analytic_payload/2943",
+      "passed": true,
+      "evidence": {
+        "relative_normal_equation_residual": 4.575381300453344e-16,
+        "features": 32,
+        "targets": 51200,
+        "hidden_features_reexecuted": false
+      }
+    },
+    {
+      "name": "window_source_correspondence/2944",
+      "passed": true,
+      "evidence": {
+        "ledger_rows": 800,
+        "target_updates": 51200,
+        "unique_targets": 39782,
+        "source_byte_correspondence": true,
+        "pcg64_draws_exact": true
+      }
+    },
+    {
+      "name": "selection_and_training_controls/2944",
+      "passed": true,
+      "evidence": {
+        "common_initial_state_sha256": "f6b8159acf1a5a0c41de161aef32c1edcdf028969d4cf3003d2590fe026d930b",
+        "ridge_selected_regularizer": 1e-06,
+        "bp_selected_steps": [
+          100,
+          100
+        ],
+        "test_selection_repeated": false,
+        "cold_reload_flags_all_true": true
+      }
+    },
+    {
+      "name": "analytic_payload/2944",
+      "passed": true,
+      "evidence": {
+        "relative_normal_equation_residual": 4.700934783801053e-16,
+        "features": 32,
+        "targets": 51200,
+        "hidden_features_reexecuted": false
+      }
+    },
+    {
+      "name": "checkpoint_inventory",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "checkpoint_tensor_bytes/full_bp_brier_2941_step0.pt",
+      "passed": true,
+      "evidence": {
+        "state_sha256": "c76ac6a55f54fae3793122f5b318ec8b5ac0f6eb8c0fa659916782a697e499b2",
+        "tensor_count": 19,
+        "stored_state_elements": 25088
+      }
+    },
+    {
+      "name": "checkpoint_tensor_bytes/full_bp_brier_2941_step100.pt",
+      "passed": true,
+      "evidence": {
+        "state_sha256": "e856d4ff0ba977d377b3e3cb57636107485801ed718691aac626eb5d0f0dfbc0",
+        "tensor_count": 19,
+        "stored_state_elements": 25088
+      }
+    },
+    {
+      "name": "checkpoint_tensor_bytes/full_bp_brier_2941_step50.pt",
+      "passed": true,
+      "evidence": {
+        "state_sha256": "20fb74bfe7c9110b573081557b70f02e2617c7b1304fedbfee0b72ff8aac0e3c",
+        "tensor_count": 19,
+        "stored_state_elements": 25088
+      }
+    },
+    {
+      "name": "checkpoint_tensor_bytes/full_bp_brier_2942_step0.pt",
+      "passed": true,
+      "evidence": {
+        "state_sha256": "1604ab9687c6faf823b2aeaff19b479e06cec7d50c3945c80531571fb8724680",
+        "tensor_count": 19,
+        "stored_state_elements": 25088
+      }
+    },
+    {
+      "name": "checkpoint_tensor_bytes/full_bp_brier_2942_step100.pt",
+      "passed": true,
+      "evidence": {
+        "state_sha256": "90c8462654ca9685d85ace7fe01b4c6607605f5f42b3128c1fa4a8a94737d85c",
+        "tensor_count": 19,
+        "stored_state_elements": 25088
+      }
+    },
+    {
+      "name": "checkpoint_tensor_bytes/full_bp_brier_2942_step50.pt",
+      "passed": true,
+      "evidence": {
+        "state_sha256": "6589737ca53671eca94bb7d19c07ad61b8b7c14d1325255655f89a3cc817fcd0",
+        "tensor_count": 19,
+        "stored_state_elements": 25088
+      }
+    },
+    {
+      "name": "checkpoint_tensor_bytes/full_bp_brier_2943_step0.pt",
+      "passed": true,
+      "evidence": {
+        "state_sha256": "82f9a5a7f80441a85fd8bd40004c56200f71dfcc08da879f7a154f2f0487a515",
+        "tensor_count": 19,
+        "stored_state_elements": 25088
+      }
+    },
+    {
+      "name": "checkpoint_tensor_bytes/full_bp_brier_2943_step100.pt",
+      "passed": true,
+      "evidence": {
+        "state_sha256": "ece9c2e5a2eb4e033ba92832a675e0c5e57c4fc6d0354b1ad31aff5d0a3824eb",
+        "tensor_count": 19,
+        "stored_state_elements": 25088
+      }
+    },
+    {
+      "name": "checkpoint_tensor_bytes/full_bp_brier_2943_step50.pt",
+      "passed": true,
+      "evidence": {
+        "state_sha256": "fdc824cae3bd0645c8d2f72cff99719acac7b9bd592cd96788d930b0b440127f",
+        "tensor_count": 19,
+        "stored_state_elements": 25088
+      }
+    },
+    {
+      "name": "checkpoint_tensor_bytes/full_bp_brier_2944_step0.pt",
+      "passed": true,
+      "evidence": {
+        "state_sha256": "f6b8159acf1a5a0c41de161aef32c1edcdf028969d4cf3003d2590fe026d930b",
+        "tensor_count": 19,
+        "stored_state_elements": 25088
+      }
+    },
+    {
+      "name": "checkpoint_tensor_bytes/full_bp_brier_2944_step100.pt",
+      "passed": true,
+      "evidence": {
+        "state_sha256": "5201235ec34ebc62450b89af932f4901b75571841dbc54c854bd685aa54f1986",
+        "tensor_count": 19,
+        "stored_state_elements": 25088
+      }
+    },
+    {
+      "name": "checkpoint_tensor_bytes/full_bp_brier_2944_step50.pt",
+      "passed": true,
+      "evidence": {
+        "state_sha256": "a372f1d0124078d7815adf627c3bfbb570499534d71f860f1a11c06e2a730932",
+        "tensor_count": 19,
+        "stored_state_elements": 25088
+      }
+    },
+    {
+      "name": "checkpoint_tensor_bytes/full_bp_ce_2941_step0.pt",
+      "passed": true,
+      "evidence": {
+        "state_sha256": "c76ac6a55f54fae3793122f5b318ec8b5ac0f6eb8c0fa659916782a697e499b2",
+        "tensor_count": 19,
+        "stored_state_elements": 25088
+      }
+    },
+    {
+      "name": "checkpoint_tensor_bytes/full_bp_ce_2941_step100.pt",
+      "passed": true,
+      "evidence": {
+        "state_sha256": "798c32c3a844c946f267c05137e937ff4dcdd28973c5bde0678588d6d9ed7826",
+        "tensor_count": 19,
+        "stored_state_elements": 25088
+      }
+    },
+    {
+      "name": "checkpoint_tensor_bytes/full_bp_ce_2941_step50.pt",
+      "passed": true,
+      "evidence": {
+        "state_sha256": "d8036b69f8ad59263dde66a5759114fc73e8f7451deb782b00d0557e774cd143",
+        "tensor_count": 19,
+        "stored_state_elements": 25088
+      }
+    },
+    {
+      "name": "checkpoint_tensor_bytes/full_bp_ce_2942_step0.pt",
+      "passed": true,
+      "evidence": {
+        "state_sha256": "1604ab9687c6faf823b2aeaff19b479e06cec7d50c3945c80531571fb8724680",
+        "tensor_count": 19,
+        "stored_state_elements": 25088
+      }
+    },
+    {
+      "name": "checkpoint_tensor_bytes/full_bp_ce_2942_step100.pt",
+      "passed": true,
+      "evidence": {
+        "state_sha256": "4237817d5502d398ee84ea48dd595ee811a76580da6e16ee1f4d21fde21dcba5",
+        "tensor_count": 19,
+        "stored_state_elements": 25088
+      }
+    },
+    {
+      "name": "checkpoint_tensor_bytes/full_bp_ce_2942_step50.pt",
+      "passed": true,
+      "evidence": {
+        "state_sha256": "344a481528dd7d45775048c2a7111679cc10c4b518e9951f7b1987797435538a",
+        "tensor_count": 19,
+        "stored_state_elements": 25088
+      }
+    },
+    {
+      "name": "checkpoint_tensor_bytes/full_bp_ce_2943_step0.pt",
+      "passed": true,
+      "evidence": {
+        "state_sha256": "82f9a5a7f80441a85fd8bd40004c56200f71dfcc08da879f7a154f2f0487a515",
+        "tensor_count": 19,
+        "stored_state_elements": 25088
+      }
+    },
+    {
+      "name": "checkpoint_tensor_bytes/full_bp_ce_2943_step100.pt",
+      "passed": true,
+      "evidence": {
+        "state_sha256": "7f386a4a24e752d3b97ecb1fb45e158138d2681cdd8894a7a61f70101d03c417",
+        "tensor_count": 19,
+        "stored_state_elements": 25088
+      }
+    },
+    {
+      "name": "checkpoint_tensor_bytes/full_bp_ce_2943_step50.pt",
+      "passed": true,
+      "evidence": {
+        "state_sha256": "8e8c9ba7674a1f3beb23a9585c7516bf12811147c2f9a0234df615c46d3dd506",
+        "tensor_count": 19,
+        "stored_state_elements": 25088
+      }
+    },
+    {
+      "name": "checkpoint_tensor_bytes/full_bp_ce_2944_step0.pt",
+      "passed": true,
+      "evidence": {
+        "state_sha256": "f6b8159acf1a5a0c41de161aef32c1edcdf028969d4cf3003d2590fe026d930b",
+        "tensor_count": 19,
+        "stored_state_elements": 25088
+      }
+    },
+    {
+      "name": "checkpoint_tensor_bytes/full_bp_ce_2944_step100.pt",
+      "passed": true,
+      "evidence": {
+        "state_sha256": "4060c3118a3fde46ee33a14bc44eab331f80944a3a883ab01f4dfcee05bc87e7",
+        "tensor_count": 19,
+        "stored_state_elements": 25088
+      }
+    },
+    {
+      "name": "checkpoint_tensor_bytes/full_bp_ce_2944_step50.pt",
+      "passed": true,
+      "evidence": {
+        "state_sha256": "eb7e22f0e4a0cf9052eeb4e84574a6fd4a52a01e7cfcc74a85dd10eb7a932d9b",
+        "tensor_count": 19,
+        "stored_state_elements": 25088
+      }
+    },
+    {
+      "name": "checkpoint_tensor_bytes/zero_bp_ridge_2941.pt",
+      "passed": true,
+      "evidence": {
+        "state_sha256": "c76ac6a55f54fae3793122f5b318ec8b5ac0f6eb8c0fa659916782a697e499b2",
+        "tensor_count": 19,
+        "stored_state_elements": 25088
+      }
+    },
+    {
+      "name": "checkpoint_tensor_bytes/zero_bp_ridge_2942.pt",
+      "passed": true,
+      "evidence": {
+        "state_sha256": "1604ab9687c6faf823b2aeaff19b479e06cec7d50c3945c80531571fb8724680",
+        "tensor_count": 19,
+        "stored_state_elements": 25088
+      }
+    },
+    {
+      "name": "checkpoint_tensor_bytes/zero_bp_ridge_2943.pt",
+      "passed": true,
+      "evidence": {
+        "state_sha256": "82f9a5a7f80441a85fd8bd40004c56200f71dfcc08da879f7a154f2f0487a515",
+        "tensor_count": 19,
+        "stored_state_elements": 25088
+      }
+    },
+    {
+      "name": "checkpoint_tensor_bytes/zero_bp_ridge_2944.pt",
+      "passed": true,
+      "evidence": {
+        "state_sha256": "f6b8159acf1a5a0c41de161aef32c1edcdf028969d4cf3003d2590fe026d930b",
+        "tensor_count": 19,
+        "stored_state_elements": 25088
+      }
+    },
+    {
+      "name": "independent_bigram_replay/None",
+      "passed": false,
+      "error_type": "KeyError",
+      "message": "'test_bigram_full_train.npz'"
+    },
+    {
+      "name": "independent_bigram_replay/2941",
+      "passed": false,
+      "error_type": "KeyError",
+      "message": "'test_bigram_matched_windows_2941.npz'"
+    },
+    {
+      "name": "independent_bigram_replay/2942",
+      "passed": false,
+      "error_type": "KeyError",
+      "message": "'test_bigram_matched_windows_2942.npz'"
+    },
+    {
+      "name": "independent_bigram_replay/2943",
+      "passed": false,
+      "error_type": "KeyError",
+      "message": "'test_bigram_matched_windows_2943.npz'"
+    },
+    {
+      "name": "independent_bigram_replay/2944",
+      "passed": false,
+      "error_type": "KeyError",
+      "message": "'test_bigram_matched_windows_2944.npz'"
+    }
+  ],
+  "failures": [
+    {
+      "name": "per_target/test_zero_bp_ridge_2941.npz",
+      "passed": false,
+      "error_type": "AssertionError",
+      "message": "test target order/identity"
+    },
+    {
+      "name": "per_target/test_full_bp_brier_2941.npz",
+      "passed": false,
+      "error_type": "AssertionError",
+      "message": "test target order/identity"
+    },
+    {
+      "name": "per_target/test_full_bp_ce_2941.npz",
+      "passed": false,
+      "error_type": "AssertionError",
+      "message": "test target order/identity"
+    },
+    {
+      "name": "per_target/test_bigram_matched_windows_2941.npz",
+      "passed": false,
+      "error_type": "AssertionError",
+      "message": "test target order/identity"
+    },
+    {
+      "name": "per_target/test_zero_bp_ridge_2942.npz",
+      "passed": false,
+      "error_type": "AssertionError",
+      "message": "test target order/identity"
+    },
+    {
+      "name": "per_target/test_full_bp_brier_2942.npz",
+      "passed": false,
+      "error_type": "AssertionError",
+      "message": "test target order/identity"
+    },
+    {
+      "name": "per_target/test_full_bp_ce_2942.npz",
+      "passed": false,
+      "error_type": "AssertionError",
+      "message": "test target order/identity"
+    },
+    {
+      "name": "per_target/test_bigram_matched_windows_2942.npz",
+      "passed": false,
+      "error_type": "AssertionError",
+      "message": "test target order/identity"
+    },
+    {
+      "name": "per_target/test_zero_bp_ridge_2943.npz",
+      "passed": false,
+      "error_type": "AssertionError",
+      "message": "test target order/identity"
+    },
+    {
+      "name": "per_target/test_full_bp_brier_2943.npz",
+      "passed": false,
+      "error_type": "AssertionError",
+      "message": "test target order/identity"
+    },
+    {
+      "name": "per_target/test_full_bp_ce_2943.npz",
+      "passed": false,
+      "error_type": "AssertionError",
+      "message": "test target order/identity"
+    },
+    {
+      "name": "per_target/test_bigram_matched_windows_2943.npz",
+      "passed": false,
+      "error_type": "AssertionError",
+      "message": "test target order/identity"
+    },
+    {
+      "name": "per_target/test_zero_bp_ridge_2944.npz",
+      "passed": false,
+      "error_type": "AssertionError",
+      "message": "test target order/identity"
+    },
+    {
+      "name": "per_target/test_full_bp_brier_2944.npz",
+      "passed": false,
+      "error_type": "AssertionError",
+      "message": "test target order/identity"
+    },
+    {
+      "name": "per_target/test_full_bp_ce_2944.npz",
+      "passed": false,
+      "error_type": "AssertionError",
+      "message": "test target order/identity"
+    },
+    {
+      "name": "per_target/test_bigram_matched_windows_2944.npz",
+      "passed": false,
+      "error_type": "AssertionError",
+      "message": "test target order/identity"
+    },
+    {
+      "name": "per_target/test_bigram_full_train.npz",
+      "passed": false,
+      "error_type": "AssertionError",
+      "message": "test target order/identity"
+    },
+    {
+      "name": "independent_bigram_replay/None",
+      "passed": false,
+      "error_type": "KeyError",
+      "message": "'test_bigram_full_train.npz'"
+    },
+    {
+      "name": "independent_bigram_replay/2941",
+      "passed": false,
+      "error_type": "KeyError",
+      "message": "'test_bigram_matched_windows_2941.npz'"
+    },
+    {
+      "name": "independent_bigram_replay/2942",
+      "passed": false,
+      "error_type": "KeyError",
+      "message": "'test_bigram_matched_windows_2942.npz'"
+    },
+    {
+      "name": "independent_bigram_replay/2943",
+      "passed": false,
+      "error_type": "KeyError",
+      "message": "'test_bigram_matched_windows_2943.npz'"
+    },
+    {
+      "name": "independent_bigram_replay/2944",
+      "passed": false,
+      "error_type": "KeyError",
+      "message": "'test_bigram_matched_windows_2944.npz'"
+    }
+  ],
+  "scope": "artifact and source identity, independent numeric target replay and restricted tensor-byte hashing; no neural forward re-execution or training",
+  "neural_training_repeated": false,
+  "neural_forward_repeated": false,
+  "new_alpha": 0,
+  "adoption_changed": false,
+  "verifier_sha256": "21605031f3b4faa709a9ff2c7c97a45736a84c99865bd0499df3fbbb9905eab4",
+  "environment": {
+    "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+    "numpy": "2.3.5"
+  },
+  "passed": false,
+  "elapsed_seconds": 0.2304828449996421
+}

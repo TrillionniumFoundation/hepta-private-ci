@@ -1,0 +1,49 @@
+--- verify_retained.py
++++ verify_retained_v2.py
+@@ -199,9 +199,35 @@
+             data = source[c['offset']:c['end']]
+             require(len(data) == c['bytes'] and sha(data) == c['sha256'], 'chapter range bytes')
+             chapters[c['chapter']] = np.frombuffer(data, dtype=np.uint8).astype(np.int64)
+-        test_targets = np.concatenate([chapters[i][1:] for i in (11, 12)])
+-        test_previous = np.concatenate([chapters[i][:-1] for i in (11, 12)])
+-        require(test_targets.size == 23638, 'complete chapter test coverage')
++        # The frozen corpus contract emits ALL full 64-target rows first,
++        # batched by eight, then the two chapter tails.  It does not concatenate
++        # whole chapters in natural order.  Derive positions independently and
++        # prove unique source-position coverage before reading retained labels.
++        full_positions, tail_positions, tail_lengths = [], [], []
++        full_row_count = 0
++        for chapter in (11, 12):
++            targets = len(chapters[chapter]) - 1
++            full_targets = (targets // 64) * 64
++            full_positions.extend((chapter, offset) for offset in range(1, full_targets + 1))
++            full_row_count += targets // 64
++            if targets > full_targets:
++                tail_positions.extend((chapter, offset) for offset in range(full_targets + 1, targets + 1))
++                tail_lengths.append(targets - full_targets)
++        positions = full_positions + tail_positions
++        expected_positions = {(chapter, offset) for chapter in (11, 12)
++                              for offset in range(1, len(chapters[chapter]))}
++        require(len(positions) == len(set(positions)) == 23638
++                and set(positions) == expected_positions, 'each held-out source target occurs exactly once')
++        expected_chunk_lengths = [min(8, full_row_count - i) * 64
++                                  for i in range(0, full_row_count, 8)] + tail_lengths
++        test_targets = np.array([chapters[c][offset] for c, offset in positions], dtype=np.int64)
++        test_previous = np.array([chapters[c][offset - 1] for c, offset in positions], dtype=np.int64)
++        report['evaluation_order_contract'] = {
++            'source_sha256': SOURCE_PINS['repo/research/ndu_portfolio_continuation_20261229/natural_inputs/corpus.py'],
++            'ordering': 'all full 64-target rows across both chapters in groups of eight, then chapter tails',
++            'unique_source_positions': len(expected_positions),
++            'chunk_lengths': expected_chunk_lengths,
++            'v1_oracle_failure_retained': 'v1 assumed natural chapter concatenation; experiment and retained arrays unchanged'}
+         test_arrays = {}
+         metrics_records = [*r['runs'], dict(method='bigram_full_train', seed=None, test=r['full_training_bigram']['test'])]
+         require(len({x['test']['per_target_output']['file'] for x in metrics_records})==17, '17 distinct retained test streams')
+@@ -221,6 +247,7 @@
+                 require(np.isfinite(a['nll']).all() and np.all((a['nll'] >= 0) & (a['nll'] <= -math.log(1e-6 / 256) + 1e-12)), 'mixed probability NLL bounds')
+                 lengths = a['chunk_lengths']
+                 require(lengths.ndim == 1 and str(lengths.dtype) == 'int64' and np.all(lengths > 0) and int(lengths.sum()) == 23638, 'complete chunk boundaries')
++                require(lengths.tolist() == expected_chunk_lengths, 'exact frozen full-rows-before-tails chunk boundaries')
+                 h = hashlib.sha256(); position = 0
+                 for length in lengths:
+                     end = position + int(length)
