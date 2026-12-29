@@ -514,6 +514,7 @@ pub(super) enum ResponsePhase {
     ReadTerminal,
     ReadRestoredFourth,
     ReadDispatchCopy,
+    ReadCheckpoint,
     Fifth,
     FifthReplay,
 }
@@ -548,6 +549,8 @@ impl RenewedRequest {
     fn journal_path(&self, probe: &Probe) -> PathBuf {
         let name = if self.phase == ResponsePhase::ReadDispatchCopy {
             "dispatch-copy.journal"
+        } else if self.phase == ResponsePhase::ReadCheckpoint {
+            "fourth-completed.journal"
         } else {
             "ordinary.journal"
         };
@@ -617,6 +620,114 @@ impl ColdPins {
         let result = Self::receipt(probe, &request, pid)?;
         assert_eq!(result.revision, revision);
         assert!(std::fs::read(&journal)? == before);
+        Ok(result)
+    }
+
+    // The provider hook took the prefix before sending its response. A
+    // complete copy is admissible here only because this owner observed the
+    // original stock worker finish and still owns the entire committed log.
+    pub(super) async fn hold_stock_prefix(
+        &self,
+        probe: &Probe,
+        template: &RenewedRequest,
+        prefix: &[u8],
+    ) -> TestResult<Vec<u8>> {
+        use std::os::unix::fs::OpenOptionsExt;
+
+        assert!(template.phase == ResponsePhase::Normal);
+        assert!(
+            template
+                .worker_pin
+                .as_ref()
+                .is_some_and(WorkerPin::stock_reopen)
+        );
+        let mut request = template.clone();
+        request.phase = ResponsePhase::ReadDispatchCopy;
+        let replica = request.journal_path(probe);
+        let mut checkpoint = template.clone();
+        checkpoint.phase = ResponsePhase::ReadCheckpoint;
+        let full = checkpoint.journal_path(probe);
+        let original = std::fs::read(template.journal_path(probe))?;
+        assert!(original.len() > prefix.len() && original.starts_with(prefix));
+        for (path, bytes) in [(&full, original.as_slice()), (&replica, prefix)] {
+            let mut file = File::options()
+                .write(true)
+                .create_new(true)
+                .mode(0o600)
+                .open(path)?;
+            file.write_all(bytes)?;
+            file.sync_all()?;
+        }
+        let prior = {
+            let saved = super::DurableInferenceControl::open(&full, 32)?;
+            let done = saved.native_record(RENEWED).ok_or("no completed fourth")?;
+            let dispatch = done.dispatch.as_ref().ok_or("no dispatch")?;
+            let output = done.observation.as_ref().ok_or("no terminal")?;
+            assert!(output.terminal_observed && output.succeeded());
+            assert!(output.thread_id == dispatch.thread_id && !output.turn_id.is_empty());
+            assert!(output.model_provider == dispatch.model_provider);
+            assert_eq!(done.request.worker_generation, template.generation);
+            let old = super::DurableInferenceControl::open(&replica, 32)?;
+            let pending = old.native_record(RENEWED).ok_or("no live dispatch")?;
+            assert!(pending.request == done.request && pending.dispatch == done.dispatch);
+            assert!(pending.observation.is_none());
+            if let Some(turn) = &pending.turn_id {
+                assert!(turn == &output.turn_id);
+            }
+            assert!(old.native_record(super::STOP).is_none());
+            assert!(saved.native_record(super::STOP).is_none());
+            pending.clone()
+        };
+        assert!(std::fs::read(&replica)? == prefix);
+        // Only the prefix is passed to the stock reconciliation path. Its
+        // caller must never receive a result from this inspection.
+        let pid = self.invoke_caller(probe, &request).await?;
+        assert!(
+            !probe
+                .root
+                .join(format!("renewed-{pid}.json"))
+                .try_exists()?
+        );
+        let held = std::fs::read(&replica)?;
+        assert!(held.len() > prefix.len() && held.starts_with(prefix));
+        let reopened = super::DurableInferenceControl::open(&replica, 32)?;
+        let item = reopened.native_record(RENEWED).ok_or("lost held fourth")?;
+        assert!(item.request == prior.request && item.dispatch == prior.dispatch);
+        assert!(item.observation.as_ref().is_some_and(held_without_evidence));
+        assert!(std::fs::read(full)? == original);
+        eprintln!(
+            "B04_CHECKPOINT revision=3 exact_prefix=true same_dispatch=true prefix_worker_exit=1 held=true terminal=false caller_receipt=false"
+        );
+        Ok(held)
+    }
+
+    // Never settle or append to the held log. The old generation identifies
+    // the saved request. The new one proves the owner restarted.
+    pub(super) async fn read_stock_checkpoint(
+        &self,
+        probe: &Probe,
+        template: &RenewedRequest,
+        current: u64,
+        original: &[u8],
+        held: &[u8],
+    ) -> TestResult<RenewedResult> {
+        let mut request = Self::stock_fourth_request(template, current, 3)?;
+        request.phase = ResponsePhase::ReadDispatchCopy;
+        let replica = request.journal_path(probe);
+        request.phase = ResponsePhase::ReadCheckpoint;
+        let full = request.journal_path(probe);
+        assert!(std::fs::read(&full)? == original);
+        assert!(std::fs::read(&replica)? == held);
+        let pid = self.invoke_caller(probe, &request).await?;
+        let result = Self::receipt(probe, &request, pid)?;
+        assert_eq!(result.revision, 3);
+        assert!(std::fs::read(&full)? == original);
+        assert!(std::fs::read(&replica)? == held);
+        std::fs::remove_file(replica)?;
+        std::fs::remove_file(full)?;
+        eprintln!(
+            "B04_CHECKPOINT revision=3 restarted=true checkpoint_worker_exit=0 terminal=true unchanged=true held_unchanged=true caller_receipt=true"
+        );
         Ok(result)
     }
 
@@ -1044,9 +1155,20 @@ async fn deliver(through_cli: bool) -> TestResult<()> {
     } else if matches!(
         request.phase,
         ResponsePhase::ReadTerminal
+            | ResponsePhase::ReadCheckpoint
             | ResponsePhase::ReadRestoredFourth
             | ResponsePhase::FifthReplay
     ) {
+        if request.phase == ResponsePhase::ReadCheckpoint {
+            assert!(
+                request
+                    .worker_pin
+                    .as_ref()
+                    .is_some_and(WorkerPin::stock_reopen)
+            );
+            assert_eq!(request.key(), RENEWED);
+            assert_eq!(revision, 3);
+        }
         let saved = journal
             .native_record(request.key())
             .ok_or("lost durable result")?;

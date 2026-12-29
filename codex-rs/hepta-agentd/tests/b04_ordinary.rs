@@ -666,12 +666,19 @@ async fn ordinary_turn_denies_both_saved_requests_after_final_revoke() -> TestRe
     Box::pin(run_stock_case(FourthDelivery::RecheckDenied)).await
 }
 
+#[tokio::test(flavor = "multi_thread", worker_threads = 4)]
+#[ignore = "requires the disposable B04 owner, local receiver and pinned stock worker"]
+async fn ordinary_turn_reopens_completed_checkpoint_after_dispatch_hold() -> TestResult<()> {
+    Box::pin(run_stock_case(FourthDelivery::Checkpoint)).await
+}
+
 #[derive(Clone, Copy, Default, Eq, PartialEq)]
 enum FourthDelivery {
     #[default]
     Discard,
     Normal,
     RecheckDenied,
+    Checkpoint,
 }
 
 async fn run_stock_case(fourth_delivery: FourthDelivery) -> TestResult<()> {
@@ -1990,6 +1997,16 @@ async fn run_case(
                 source.revalidate_shared_experience(&renewed).await?;
                 drop(source);
                 drop(journal_after);
+                let held = if fourth_delivery == FourthDelivery::Checkpoint {
+                    assert!(stock && normal_receipt.is_some());
+                    let held = Box::pin(pins.hold_stock_prefix(&probe, &template, prefix)).await?;
+                    assert!(std::fs::read(&journal)? == original);
+                    assert_eq!(observed.requests().len(), 4);
+                    assert_eq!(route.terminal_checkpoint()?, route_state);
+                    Some(held)
+                } else {
+                    None
+                };
                 let old = fleet
                     .control_client(&agent, plain_generation)?
                     .health()
@@ -2018,6 +2035,18 @@ async fn run_case(
                     "B04_REHOST ready=true generation_advanced=true agent_changed=true peer_changed=true home_equal=true"
                 );
                 if stock {
+                    if let Some(held) = held {
+                        let restored =
+                            Box::pin(pins.read_stock_checkpoint(
+                                &probe, &template, current, &original, &held,
+                            ))
+                            .await?;
+                        assert_eq!(restored.value, result.value);
+                        assert_ne!(restored.pid, result.pid);
+                        assert!(std::fs::read(&journal)? == original);
+                        assert_eq!(observed.requests().len(), 4);
+                        assert_eq!(route.terminal_checkpoint()?, route_state);
+                    }
                     let replayed = pins
                         .read_stock_fourth(&probe, &template, current, 3)
                         .await?;
@@ -2318,7 +2347,10 @@ async fn run_case(
                                 pins.denied_fifth_replay(&probe, &template, active).await?;
                             assert_ne!(rejected, result5.pid);
                             assert_ne!(rejected, read.pid);
-                            if fourth_delivery == FourthDelivery::RecheckDenied {
+                            if matches!(
+                                fourth_delivery,
+                                FourthDelivery::RecheckDenied | FourthDelivery::Checkpoint
+                            ) {
                                 assert!(post > active && active > template.generation);
                                 assert_eq!(fourth.request.worker_generation, template.generation);
                                 assert!(std::fs::read(&journal)? == done);
