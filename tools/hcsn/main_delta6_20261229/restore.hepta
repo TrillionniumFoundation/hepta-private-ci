@@ -1,0 +1,48 @@
+hia-asm.v1 hepta.hia.program.v9 hcsn_pft_reference
+fn restore_ref(src:readbuf,dst:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(src:readbuf,dst:mutbuf)
+  width:usize = buffer.len(src)
+  extent:usize = buffer.len(dst)
+  sexp:usize = const() {"value":1240}
+  dexp:usize = const() {"value":1232}
+  same:bool = compare.eq(width,sexp)
+  osame:bool = compare.eq(extent,dexp)
+  shaped:bool = bool.and(same,osame)
+  branch shaped valid(src,dst) reject()
+block valid(s:readbuf,yout:mutbuf)
+  begin:usize = const() {"value":0}
+  end:usize = const() {"value":1232}
+  ref:u64 = buffer.load.u64.le(s,end)
+  anchor:i64 = int.cast(ref) {"mode":"wrap"}
+  jump row(s,yout,begin,anchor)
+block row(input:readbuf,output:mutbuf,at:usize,a:i64)
+  raw:u64 = buffer.load.u64.le(input,at)
+  w:i64 = int.cast(raw) {"mode":"wrap"}
+  scale:i64 = const() {"value":155}
+  max:i64 = const() {"value":64}
+  zero:i64 = const() {"value":0}
+  min:i64 = int.sub.checked(zero,max)
+  d:i64 = int.sub.checked(w,a)
+  unit:i64 = int.div.checked(d,scale)
+  roundtrip:i64 = int.mul.checked(unit,scale)
+  exact:bool = compare.eq(roundtrip,d)
+  le:bool = compare.le(unit,max)
+  ge:bool = compare.ge(unit,min)
+  range:bool = bool.and(le,ge)
+  good:bool = bool.and(range,exact)
+  branch good store(input,output,at,a,unit) reject()
+block store(x:readbuf,y:mutbuf,idx:usize,b:i64,u:i64)
+  value:u64 = int.cast(u) {"mode":"wrap"}
+  _ = buffer.store.u64.le(y,idx,value)
+  step:usize = const() {"value":8}
+  cap:usize = const() {"value":1232}
+  next:usize = int.add.checked(idx,step)
+  done:bool = compare.eq(next,cap)
+  branch done finish() row(x,y,next,b)
+block finish()
+  ok:u32 = const() {"value":0}
+  ret(ok)
+block reject()
+  bad:u32 = const() {"value":1}
+  ret(bad)
+end
