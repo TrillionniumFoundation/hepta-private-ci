@@ -1,0 +1,94 @@
+{
+ "arms": [
+  "beta",
+  "ema",
+  "markov",
+  "cp16",
+  "ctw5",
+  "plain6",
+  "renew",
+  "no_cross",
+  "diagonal",
+  "static8",
+  "select8",
+  "select6mix",
+  "renew_plus",
+  "no_cross_plus",
+  "diagonal_plus",
+  "select_plus",
+  "select12",
+  "ctw_plus"
+ ],
+ "bounds": {
+  "first": "ae8088321e0e4da32237e522d3dd039981b85e444ed1ea19c8245b57e931096a",
+  "reserve": "94cae7928e972975b472262bee1080ea7b4dd02b91fd1d9cb2ecf3a622966cec",
+  "second": "a73aa57fc46c9c3e482440be6b8b6f32a2f625b376062bb4973117980a069f59"
+ },
+ "files": {
+  "hcsn/baseline_20261228/__init__.py": "41068d6c5061e9fc93e0169dbf997918ee9d054686c9839ff8af3fd989417973",
+  "hcsn/baseline_20261228/dense.py": "51ce440d22ff2b968c35c2a6bca41d2d521e55cecb9c1995c6bfa9af915f73f6",
+  "hcsn/baseline_20261228/engine.py": "181f64595ad8f9bee8010723452c379db36af26b40d36e584f4e2b6807de2263",
+  "hcsn/baseline_20261228/filter.cpp": "533e868a725e2f6ff97d2321cecb2b3cb35e397487a25ad101e77d4c21a972dd",
+  "hcsn/baseline_20261228/measure.py": "8b70a8fd013eed0e983eb899a04f9e1dc1c31a5e42fdb29f9193569425e00b4c",
+  "hcsn/baseline_20261228/oracle.py": "2ae87d4f4d885d90337da9a5973f4678f8ea22a6830262b1598aae8283df2d99",
+  "hcsn/brier_guard_20261228/reduced.py": "97410c49c9ce337c2984ad5e3c575b0436acf70b4243aa5850783987b7266016",
+  "hcsn/online_cell_20261228/controller.py": "4646f7d4955d41450b0c06a6a64a23b978d06e40bf33ae480472411fa911bd7e",
+  "hcsn/online_cell_20261228/replay.py": "deb77ed0318af96e2ee8eb671262a18c73aaebb761660ab17232d73f520c92e4",
+  "hcsn/renewal_evidence_20261228/program.py": "9542750188350d1fbfed44610e69036f487210b540bb6f476463ba16b7534e0a",
+  "hcsn/renewal_evidence_20261228/runtime.py": "98b91862d51003aadb4286854df2a5652449584b0dca234d864d0d38545cd66d",
+  "hcsn/standalone_20261228/hcsn.py": "796132ef38a80d634d50743b3d11c065025ecd4fb1a9247b48b599885147098c",
+  "research/hcsn_baseline_20261228/FREEZE.md": "3eaf87b2b3b829bc1b5cecf3ea25520eb8181a4c002867124382f5325ebeaf42"
+ },
+ "flags": [
+  "-std=c++17",
+  "-O3",
+  "-ffp-contract=off",
+  "-fno-fast-math",
+  "-fPIC",
+  "-shared"
+ ],
+ "panels": {
+  "first": "fb65fc1a328662a672f7bef9c340536cc50183801ddcb41f70cdcc1c2ad7612a",
+  "reserve": "d211952f8e68b2fb744a0fd5c3026d2499e647bfc9ea3ce582102a81bd413771",
+  "second": "6a4aef62981063a8306e8658d0410face5721aac23195509d5c6c2f5f8d1e011"
+ },
+ "primary": [
+  [
+   "select_plus",
+   "renew_plus"
+  ],
+  [
+   "diagonal_plus",
+   "renew_plus"
+  ],
+  [
+   "select8",
+   "renew"
+  ],
+  [
+   "diagonal",
+   "renew"
+  ],
+  [
+   "select_plus",
+   "plain6"
+  ],
+  [
+   "select_plus",
+   "inside"
+  ]
+ ],
+ "receipts": {
+  "first": "c8ddd599a2859919c070a7d7c7988085959e3d74b21454376aeca7fb8226d89d",
+  "reserve": "8a6cf4f4653d50f2b6e703f9a05fcb8eef38bcbf5042ddcb2d03399edb1ce2f6",
+  "second": "28712ebd4b3fa7b67cc9207b827d0a62670a57b7be5eb47bfda94c3945e7854e"
+ },
+ "repeats": 19,
+ "seed": 61228619,
+ "tolerance": {
+  "accuracy": 0.005,
+  "balanced": 0.01,
+  "brier": 0.001,
+  "ece": 0.005
+ }
+}
