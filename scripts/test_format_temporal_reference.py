@@ -1,4 +1,5 @@
 """Frozen whole-crate references stay byte-pinned while new code is formatted."""
+
 import importlib.util
 import json
 import os
@@ -126,7 +127,9 @@ class TemporalReferenceFormatTests(unittest.TestCase):
         self.addCleanup(config.unlink)
         self.addCleanup(authored.unlink)
         subprocess.run(["git", "add", "."], cwd=self.root, check=True)
-        self.assertEqual(FMT.rust_configuration_scope(["rustfmt.toml"]), ["authored.rs"])
+        self.assertEqual(
+            FMT.rust_configuration_scope(["rustfmt.toml"]), ["authored.rs"]
+        )
 
     def test_full_build_inventory_preserves_originals_and_keeps_new_build_file(self):
         subprocess.run(["git", "init", "-q", str(self.root)], check=True)
@@ -135,7 +138,8 @@ class TemporalReferenceFormatTests(unittest.TestCase):
         self.addCleanup(authored.unlink)
         subprocess.run(["git", "add", "."], cwd=self.root, check=True)
         originals = {
-            row["fixture_path"] for row in self.rows.values()
+            row["fixture_path"]
+            for row in self.rows.values()
             if FMT.is_bazel_source(Path(row["fixture_path"]))
         }
         self.assertTrue(originals)

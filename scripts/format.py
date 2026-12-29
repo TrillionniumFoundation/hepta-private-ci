@@ -578,7 +578,10 @@ def retained_temporal_reference_paths(paths: set[str]) -> set[str]:
     manifest = REPO_ROOT / directory / "manifest.json"
     try:
         raw = manifest.read_bytes()
-        if hashlib.sha256(raw).hexdigest() != "5f0ce80bbe23d139ebc4b7084b90e33859a8fed97e5e601de070b74549dda69f":
+        if (
+            hashlib.sha256(raw).hexdigest()
+            != "5f0ce80bbe23d139ebc4b7084b90e33859a8fed97e5e601de070b74549dda69f"
+        ):
             raise ValueError("retained Temporal reference manifest changed")
         document = json.loads(raw)
         if (
@@ -608,8 +611,11 @@ def retained_temporal_reference_paths(paths: set[str]) -> set[str]:
             source = REPO_ROOT / expected
             if (
                 source.is_symlink()
-                or any(parent.is_symlink() for parent in source.parents
-                       if parent.is_relative_to(REPO_ROOT))
+                or any(
+                    parent.is_symlink()
+                    for parent in source.parents
+                    if parent.is_relative_to(REPO_ROOT)
+                )
                 or not source.resolve().is_relative_to(REPO_ROOT.resolve())
             ):
                 raise ValueError(f"retained Temporal reference symlink: {expected}")
@@ -624,10 +630,19 @@ def retained_temporal_reference_paths(paths: set[str]) -> set[str]:
                 raise ValueError(f"retained Temporal reference mode: {expected}")
             data = source.read_bytes()
             after = source.stat()
-            fields = ("st_dev", "st_ino", "st_mode", "st_nlink", "st_size",
-                      "st_mtime_ns", "st_ctime_ns")
+            fields = (
+                "st_dev",
+                "st_ino",
+                "st_mode",
+                "st_nlink",
+                "st_size",
+                "st_mtime_ns",
+                "st_ctime_ns",
+            )
             if any(getattr(before, name) != getattr(after, name) for name in fields):
-                raise ValueError(f"retained Temporal reference changed while read: {expected}")
+                raise ValueError(
+                    f"retained Temporal reference changed while read: {expected}"
+                )
             git_blob = hashlib.sha1(
                 b"blob " + str(len(data)).encode("ascii") + b"\0" + data
             ).hexdigest()
@@ -640,7 +655,9 @@ def retained_temporal_reference_paths(paths: set[str]) -> set[str]:
                 raise ValueError(f"retained Temporal reference drift: {expected}")
             retained.add(expected)
     except (OSError, json.JSONDecodeError) as error:
-        raise ValueError(f"cannot read retained Temporal reference: {manifest}") from error
+        raise ValueError(
+            f"cannot read retained Temporal reference: {manifest}"
+        ) from error
     return paths & retained
 
 
