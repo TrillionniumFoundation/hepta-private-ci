@@ -2,8 +2,17 @@ use super::*;
 use codex_hepta_types::FixedQ32;
 use super::super::PlannerAxisValueV1;
 
+use pretty_assertions::assert_eq;
+
+fn must<T, E: std::fmt::Debug>(result: Result<T, E>, context: &str) -> T {
+    match result {
+        Ok(value) => value,
+        Err(error) => panic!("{context}: {error:?}"),
+    }
+}
+
 fn identifier(text: &str) -> StableId {
-    StableId::new(text).expect("valid original identifier")
+    must(StableId::new(text), "valid original identifier")
 }
 
 fn candidate(text: &str, operation: &str) -> PlanCandidateV1 {
@@ -44,7 +53,7 @@ fn sample() -> (Vec<u8>, Vec<u8>, ExpectedReply) {
 
 #[test]
 fn empty_input_has_exact_dynamic_extent() {
-    let request = candidate_request(&[]).expect("empty request");
+    let request = must(candidate_request(&[]), "empty request");
     assert_eq!(request.bytes.len(), 32);
     assert_eq!(word(&request.bytes, 0), 1);
     assert_eq!(word(&request.bytes, 8), 0);
@@ -67,7 +76,7 @@ fn transport_keeps_candidate_ties_and_all_nested_raw_order() {
     let second = candidate("same", "first");
     let original = vec![first, second];
     let before = original.clone();
-    let request = candidate_request(&original).expect("complete raw request");
+    let request = must(candidate_request(&original), "complete raw request");
     assert_eq!(original, before);
     assert_eq!(word(&request.bytes, 8), 2);
     assert_eq!(word(&request.bytes, 16), 3);
@@ -89,7 +98,7 @@ fn transport_keeps_candidate_ties_and_all_nested_raw_order() {
 fn complete_private_vectors_can_exceed_one_mib_in_source_and_workspace() {
     let mut row = candidate("large", "payload");
     row.final_payload_digests = vec![Digest32::from_array([7; 32]); 65_536];
-    let request = candidate_request(&[row]).expect("original private Vec domain");
+    let request = must(candidate_request(&[row]), "original private Vec domain");
     assert!(request.bytes.len() > 1_048_576);
     assert!(request.expected.workspace_bytes > 1_048_576);
     assert_eq!(word(&request.bytes, 16), 65_536);
