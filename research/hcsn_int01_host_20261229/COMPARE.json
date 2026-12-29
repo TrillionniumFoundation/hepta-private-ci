@@ -1,0 +1,173 @@
+{
+  "commit": "609a143a389f109c630f5b96b0b9ff3f30bb829e",
+  "final_paths_digest": "5c6155de47c6d442316755b6a75a1760670e3b943a08dcf3e6d7fe33e6a98b28",
+  "upstream_paths": 25,
+  "exact": 17,
+  "changed": 8,
+  "cold_paths_outside_upstream_set": [
+    "hepta-neuron/src/cell_cold.rs",
+    "hepta-neuron/src/cell_journal_history.rs",
+    "hepta-neuron/src/cell_journal_readback.rs",
+    "hepta-neuron/src/cell_next_snapshot.rs",
+    "hepta-neuron/src/cell_update.rs"
+  ],
+  "comparison": {
+    "hepta-neuron/src/cell.rs": {
+      "equal": true,
+      "main": "7d6682070bbd78ec504f64edc83e5e9ff0838b842486ec721eaf3ba07f1e8502",
+      "cold": "7d6682070bbd78ec504f64edc83e5e9ff0838b842486ec721eaf3ba07f1e8502"
+    },
+    "hepta-neuron/src/cell_binding.rs": {
+      "equal": true,
+      "main": "9c22d66f6533516040fe9e6ef455702ae78441682d94450d583dc0a3f82936e6",
+      "cold": "9c22d66f6533516040fe9e6ef455702ae78441682d94450d583dc0a3f82936e6"
+    },
+    "hepta-neuron/src/cell_inference.rs": {
+      "equal": true,
+      "main": "ceac2d4d8b37ef758efc022fdf11742bbea61e254d7191ab3678f777085efbec",
+      "cold": "ceac2d4d8b37ef758efc022fdf11742bbea61e254d7191ab3678f777085efbec"
+    },
+    "hepta-neuron/src/cell_journal.rs": {
+      "equal": false,
+      "main": "7704a9cd8a10f9323880ab08e10f72750651284e2a3e7554a2032550b7b7dfe2",
+      "cold": "4f47dff90070d7ef0e474e589562fddc877df2dbacb839437f542e2cfecbc6e3",
+      "assessment": "Function signature wrapping and trailing comma",
+      "hunks": 1,
+      "removed": 1,
+      "added": 3
+    },
+    "hepta-neuron/src/cell_journal_codec.rs": {
+      "equal": true,
+      "main": "9e835aaa67f7f3d1b88aae2027bc11175d1f7088d6c65376922170023de9797d",
+      "cold": "9e835aaa67f7f3d1b88aae2027bc11175d1f7088d6c65376922170023de9797d"
+    },
+    "hepta-neuron/src/cell_journal_export.rs": {
+      "equal": false,
+      "main": "40ef7375a8dac30b19edbac52ae3902cf7ab1e6c58ec9042af54444effe124a7",
+      "cold": "f74b97b30dd851588fc840065e38157353847fe27634ff9232575dd2c7c29d80",
+      "assessment": "Two CJ04 doc lines only",
+      "hunks": 1,
+      "removed": 0,
+      "added": 2
+    },
+    "hepta-neuron/src/cell_journal_tests.rs": {
+      "equal": false,
+      "main": "83d25c6bb3de4cb03690f05a2cacce08b89ae40ea73b308d6c43f975983524b9",
+      "cold": "d6a2e23272a886a0770126cbf1fabf89d81994b65a0c7d02694cb3bb053d97c7",
+      "assessment": "One blank line",
+      "hunks": 1,
+      "removed": 1,
+      "added": 0
+    },
+    "hepta-neuron/src/cell_journal_transition.rs": {
+      "equal": true,
+      "main": "9b9a5585ea95ec35cfcf1ff6f05a0bcabcd581a0ef2cd233e34e1147692fe25b",
+      "cold": "9b9a5585ea95ec35cfcf1ff6f05a0bcabcd581a0ef2cd233e34e1147692fe25b"
+    },
+    "hepta-neuron/src/cell_journal_transition_tests.rs": {
+      "equal": true,
+      "main": "1452b42371cfaf92da800923cb2e0ec1291dee25f6b584394f1b8b957c5b083d",
+      "cold": "1452b42371cfaf92da800923cb2e0ec1291dee25f6b584394f1b8b957c5b083d"
+    },
+    "hepta-neuron/src/cell_kernel.rs": {
+      "equal": true,
+      "main": "ab567e107871a463e4c6599ed22ae7d4e97188b42845cced5a9bdb1e053ce5ba",
+      "cold": "ab567e107871a463e4c6599ed22ae7d4e97188b42845cced5a9bdb1e053ce5ba"
+    },
+    "hepta-neuron/src/cell_kernel_compat_tests.rs": {
+      "equal": true,
+      "main": "abbdd4c44f9abccd02a72c1d1cbdfc22e75349d93f4341dc5b1749f76f716304",
+      "cold": "abbdd4c44f9abccd02a72c1d1cbdfc22e75349d93f4341dc5b1749f76f716304"
+    },
+    "hepta-neuron/src/cell_mixed.rs": {
+      "equal": true,
+      "main": "adbbed4993a38770deabbb16c11dd1017f48439642b61b04df18e9354ce37f57",
+      "cold": "adbbed4993a38770deabbb16c11dd1017f48439642b61b04df18e9354ce37f57"
+    },
+    "hepta-neuron/src/cell_mixed_journal_tests.rs": {
+      "equal": false,
+      "main": "62a898cdd3bb9e0d0365d62206d1f0fddf8604483dbc691ac6ad6e2ecad0df4c",
+      "cold": "aa287db2740251580886001e1acefa36c2baf88555ef5916dc6189cdfff2f8f3",
+      "assessment": "COLD adds next_snapshot test module",
+      "hunks": 1,
+      "removed": 3,
+      "added": 0
+    },
+    "hepta-neuron/src/cell_owner.rs": {
+      "equal": false,
+      "main": "e125752923240079e0320e4ffe166d2cb43b1742681d3e0d4941e496dceb0a32",
+      "cold": "7c156ac0320721f397ce6b527dd61645ca081074ee05ec30ca9abc6fff5b62bb",
+      "assessment": "Two snapshot lookups use equivalent Option.map before ok_or",
+      "hunks": 2,
+      "removed": 12,
+      "added": 10
+    },
+    "hepta-neuron/src/cell_population.rs": {
+      "equal": true,
+      "main": "46613d860bd370ff183beebfabfcf0cf6f522c5c1dbf55131243f98a2295b9d4",
+      "cold": "46613d860bd370ff183beebfabfcf0cf6f522c5c1dbf55131243f98a2295b9d4"
+    },
+    "hepta-neuron/src/cell_population_staged.rs": {
+      "equal": true,
+      "main": "6ec387b91063dd219df0cb5b34b2a5ca2eb255e7f771f1ac745634976b138438",
+      "cold": "6ec387b91063dd219df0cb5b34b2a5ca2eb255e7f771f1ac745634976b138438"
+    },
+    "hepta-neuron/src/cell_role.rs": {
+      "equal": true,
+      "main": "69283b881d10ad87b32393c11222d6b17d9f5e3c489dad5f213a16bf979b687c",
+      "cold": "69283b881d10ad87b32393c11222d6b17d9f5e3c489dad5f213a16bf979b687c"
+    },
+    "hepta-neuron/src/cell_role_journal_tests.rs": {
+      "equal": true,
+      "main": "91f8409e423b909e00ad6ed847da98eab37615e7df11c1cc089dda98e109381f",
+      "cold": "91f8409e423b909e00ad6ed847da98eab37615e7df11c1cc089dda98e109381f"
+    },
+    "hepta-neuron/src/cell_role_population_tests.rs": {
+      "equal": true,
+      "main": "d020d9c9fc9ebefa93e04493f5bf531e92d0a894044d082e79c72627a9873925",
+      "cold": "d020d9c9fc9ebefa93e04493f5bf531e92d0a894044d082e79c72627a9873925"
+    },
+    "hepta-neuron/src/cell_temporal_journal_tests.rs": {
+      "equal": false,
+      "main": "bd1b7705030951694b481eb1189e329ce03f2e3a497d5b37d01b72074ff84120",
+      "cold": "9ca2d8fde9020434dffa5ab3a4783cbe95c1f00c7c59f8ed5d18e9bbc9077362",
+      "assessment": "Unused Current readout fixture removed in main",
+      "hunks": 3,
+      "removed": 20,
+      "added": 1
+    },
+    "hepta-neuron/src/cell_types.rs": {
+      "equal": false,
+      "main": "d1d105550780f22bbac7bc985be4cfc4d5a0bbe7c6b95261c78c44b634d787c5",
+      "cold": "d2af735e230cedc96ddb78545a33bd9db95c928015c0d79caef3674b0a958282",
+      "assessment": "Two dormant and retired error variants removed in main",
+      "hunks": 1,
+      "removed": 2,
+      "added": 0
+    },
+    "hepta-neuron/src/lib.rs": {
+      "equal": false,
+      "main": "d10ed383b28e8d6dc777e59d63ef60ca8167d11bbe13e9c7f61e9c35fc083518",
+      "cold": "b79d5acded4c43c05b584dec0b21316a42b1ad023018c5aa16cc86433ee7a115",
+      "assessment": "Module declaration order",
+      "hunks": 2,
+      "removed": 1,
+      "added": 1
+    },
+    "hepta-neuron/src/runtime_types.rs": {
+      "equal": true,
+      "main": "aa749ffba947dc4f48f2fd5d248ceff288befccff75b6a8207d6cedc9f6bc4fb",
+      "cold": "aa749ffba947dc4f48f2fd5d248ceff288befccff75b6a8207d6cedc9f6bc4fb"
+    },
+    "hepta-neuron/src/temporal_trace.rs": {
+      "equal": true,
+      "main": "c65f89f290b1c315075da7224cf06750b900194a9ef1c9cab90df209cb339a77",
+      "cold": "c65f89f290b1c315075da7224cf06750b900194a9ef1c9cab90df209cb339a77"
+    },
+    "hepta-neuron/src/temporal_trace_tests.rs": {
+      "equal": true,
+      "main": "fc7efb2a8db9fa0fc3ed78fb9e0056e4c1161da884ea9491f0a16f4be40a7090",
+      "cold": "fc7efb2a8db9fa0fc3ed78fb9e0056e4c1161da884ea9491f0a16f4be40a7090"
+    }
+  }
+}
