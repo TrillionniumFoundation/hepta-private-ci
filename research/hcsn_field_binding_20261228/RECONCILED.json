@@ -1,0 +1,289 @@
+{
+  "controls": {
+    "0.1B": {
+      "graph": {
+        "addresses": [
+          40,
+          773
+        ],
+        "decoder": "ce1c80ffafa508a6677df5519078a163e9a48d8ab014675f081401decf4c714d",
+        "deployed": "first drive with +/- pairs, one renewal tick, signed contrast",
+        "equation": "sqrt(0.75*d)*C[:,0:805].T@Z.T=Y",
+        "fixed": [
+          "9c1bede226a9f71f70881b36e00460e04aa2f80e949249529a9e385a5dc9cc5d",
+          "18a7fd312911c7e549a63a8c9d87a2b2ad07fc51b9e9a280de186f3f9193924f"
+        ],
+        "name": "hcsn.first-edit.constrained.v1",
+        "objective": "min 0.5*||Z||_F^2",
+        "ordinal": "0.1B",
+        "parent": "bb307e26b71aea479d9a191ad026d41e551d2d4a878eb94d1ebcfff2562636ae",
+        "protected": [
+          [
+            0,
+            40
+          ],
+          [
+            773,
+            805
+          ]
+        ],
+        "tolerance": {
+          "gap": 1e-07,
+          "primal": 2e-07,
+          "stationarity": 1e-08
+        },
+        "variable": "first.rows",
+        "width": 1024
+      },
+      "layout": [
+        {
+          "byte_offset": 0,
+          "dtype": "F32LE",
+          "file": "rows0.f32le",
+          "offset_in_first_delta": 0,
+          "order": "row-major",
+          "owner": 0,
+          "shape": [
+            2,
+            1024
+          ],
+          "start_row": 0,
+          "variable": "first.rows"
+        },
+        {
+          "byte_offset": 0,
+          "dtype": "F32LE",
+          "file": "rows1.f32le",
+          "offset_in_first_delta": 8192,
+          "order": "row-major",
+          "owner": 1,
+          "shape": [
+            2,
+            1024
+          ],
+          "start_row": 2,
+          "variable": "first.rows"
+        }
+      ],
+      "measure": {
+        "indices": [
+          0,
+          805
+        ],
+        "mass": 1,
+        "stop": "exclusive"
+      },
+      "metric": {
+        "coordinates": "field-lane,column",
+        "shape": [
+          4,
+          1024
+        ],
+        "spd": "I"
+      },
+      "residual": {
+        "coordinates": "DCT-index,field-lane",
+        "shape": [
+          805,
+          4
+        ],
+        "spd": "I"
+      }
+    },
+    "0.5B": {
+      "graph": {
+        "addresses": [
+          40,
+          773
+        ],
+        "decoder": "08b2e329f0d2bb1c19e33c728ed2e15f50db17dd3764e77c206d3fbbf33a1679",
+        "deployed": "first drive with +/- pairs, one renewal tick, signed contrast",
+        "equation": "sqrt(0.75*d)*C[:,0:805].T@Z.T=Y",
+        "fixed": [
+          "596fb981e7a11db38764cf07f55f0063c923340b5f4862bfa0307e295cfa240f",
+          "4c9539fe94b86c700fb285f1bd633b1dcaf03e70e25ccda93deff034edcc1079"
+        ],
+        "name": "hcsn.first-edit.constrained.v1",
+        "objective": "min 0.5*||Z||_F^2",
+        "ordinal": "0.5B",
+        "parent": "d28185f4e1324b7e029e47f9ee3a74fb46e6d79cef5dcabaf76d126deca7d527",
+        "protected": [
+          [
+            0,
+            40
+          ],
+          [
+            773,
+            805
+          ]
+        ],
+        "tolerance": {
+          "gap": 1e-07,
+          "primal": 2e-07,
+          "stationarity": 1e-08
+        },
+        "variable": "first.rows",
+        "width": 2048
+      },
+      "layout": [
+        {
+          "byte_offset": 0,
+          "dtype": "F32LE",
+          "file": "rows0.f32le",
+          "offset_in_first_delta": 0,
+          "order": "row-major",
+          "owner": 0,
+          "shape": [
+            2,
+            2048
+          ],
+          "start_row": 0,
+          "variable": "first.rows"
+        },
+        {
+          "byte_offset": 0,
+          "dtype": "F32LE",
+          "file": "rows1.f32le",
+          "offset_in_first_delta": 16384,
+          "order": "row-major",
+          "owner": 1,
+          "shape": [
+            2,
+            2048
+          ],
+          "start_row": 2,
+          "variable": "first.rows"
+        }
+      ],
+      "measure": {
+        "indices": [
+          0,
+          805
+        ],
+        "mass": 1,
+        "stop": "exclusive"
+      },
+      "metric": {
+        "coordinates": "field-lane,column",
+        "shape": [
+          4,
+          2048
+        ],
+        "spd": "I"
+      },
+      "residual": {
+        "coordinates": "DCT-index,field-lane",
+        "shape": [
+          805,
+          4
+        ],
+        "spd": "I"
+      }
+    },
+    "1B": {
+      "graph": {
+        "addresses": [
+          40,
+          773
+        ],
+        "decoder": "6e848c031be7f9cc8614728a5f06ae920c8996a457539b934b751106a9523463",
+        "deployed": "first drive with +/- pairs, one renewal tick, signed contrast",
+        "equation": "sqrt(0.75*d)*C[:,0:805].T@Z.T=Y",
+        "fixed": [
+          "200d2e905aecf903f6dd3ba5d8b79ad839d30679e4791570079943e470223de2",
+          "8b49e9d25f8e3eca0115165fa143bf23b90da4bbf85e2c6d0026e44861a0af2d"
+        ],
+        "name": "hcsn.first-edit.constrained.v1",
+        "objective": "min 0.5*||Z||_F^2",
+        "ordinal": "1B",
+        "parent": "e80302402571870144f07a384b2a02f950200b323f6460ea71a036df788505f9",
+        "protected": [
+          [
+            0,
+            40
+          ],
+          [
+            773,
+            805
+          ]
+        ],
+        "tolerance": {
+          "gap": 1e-07,
+          "primal": 2e-07,
+          "stationarity": 1e-08
+        },
+        "variable": "first.rows",
+        "width": 2560
+      },
+      "layout": [
+        {
+          "byte_offset": 0,
+          "dtype": "F32LE",
+          "file": "rows0.f32le",
+          "offset_in_first_delta": 0,
+          "order": "row-major",
+          "owner": 0,
+          "shape": [
+            2,
+            2560
+          ],
+          "start_row": 0,
+          "variable": "first.rows"
+        },
+        {
+          "byte_offset": 0,
+          "dtype": "F32LE",
+          "file": "rows1.f32le",
+          "offset_in_first_delta": 20480,
+          "order": "row-major",
+          "owner": 1,
+          "shape": [
+            2,
+            2560
+          ],
+          "start_row": 2,
+          "variable": "first.rows"
+        }
+      ],
+      "measure": {
+        "indices": [
+          0,
+          805
+        ],
+        "mass": 1,
+        "stop": "exclusive"
+      },
+      "metric": {
+        "coordinates": "field-lane,column",
+        "shape": [
+          4,
+          2560
+        ],
+        "spd": "I"
+      },
+      "residual": {
+        "coordinates": "DCT-index,field-lane",
+        "shape": [
+          805,
+          4
+        ],
+        "spd": "I"
+      }
+    }
+  },
+  "counts": {
+    "candidate_rejections": 51,
+    "local_prepare": 3,
+    "manifests": 9,
+    "max_difference_in_peak_level_distance": 4.7497451305389404e-08,
+    "max_gap": 2.4020023817183933e-11,
+    "max_primal": 7.610134585001038e-09,
+    "max_stationarity": 1.5002885045412029e-09,
+    "mutable": 22528,
+    "published": 0,
+    "stream_rejections": 84,
+    "streams": 21
+  },
+  "cpu": "19ca2c96f96484ff79118d25c57019e8073f1d8b02272ce193383928ae54be9c",
+  "native": "708db22fb0559edb44fb56707db5a427f31af6c0e1a44a5361c92f3920a8922d"
+}
