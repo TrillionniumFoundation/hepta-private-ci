@@ -19,6 +19,47 @@ sys.path.insert(0, str(ROOT))
 from tools.hcsn.qualification_20261229.renewal_inputs import preflight, receipt_matches
 
 
+ANALYTIC_INPUTS = (
+    "theta_edit_selection_20261229/HOLDOUT_EVALUATION.started.json",
+    "theta_edit_selection_20261229/PREREGISTRATION.json",
+    "theta_edit_selection_20261229/PROTOCOL.json",
+    "theta_edit_selection_20261229/README.md",
+    "theta_edit_selection_20261229/RESULTS.local.json",
+    "theta_edit_selection_20261229/SELECTION.lock.json",
+    "theta_edit_selection_20261229/SELECTION.seal.json",
+    "theta_edit_selection_20261229/qualify.py",
+    "theta_memory_20261229/README.md",
+    "theta_memory_20261229/RESULTS.local.json",
+    "theta_memory_20261229/RESULTS.portable_v5.json",
+    "theta_memory_20261229/memory.py",
+    "theta_memory_20261229/qualify.py",
+)
+
+
+def bind_analytic_inputs(root, report):
+    """Capture this checkout's required inputs even if the directory is sparse."""
+    observed, missing = {}, []
+    for name in ANALYTIC_INPUTS:
+        try:
+            data = (root / "tools/hcsn" / name).read_bytes()
+        except OSError:
+            missing.append(name)
+        else:
+            observed[name] = hashlib.sha256(data).hexdigest()
+    report["analytic_preflight"] = {"observed_sha256": observed,
+                                    "missing": missing, "passed": not missing}
+    return not missing
+
+
+def analytic_receipt_matches(preflight, result):
+    if not preflight["passed"] or not isinstance(result, dict):
+        return False
+    return all(isinstance(result.get(key), dict) and
+               all(result[key].get(name) == value
+                   for name, value in preflight["observed_sha256"].items())
+               for key in ("old_files_before_sha256", "old_files_after_sha256"))
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", type=Path, required=True)
@@ -41,6 +82,12 @@ def main():
         report["scope"] = "Input completeness rejected before numerical execution."
         (output / "SUMMARY.json").write_text(json.dumps(report, indent=2) + "\n")
         print(json.dumps(report, indent=2))
+        raise SystemExit(1)
+    if not args.renewal_risk_only and not bind_analytic_inputs(ROOT, report):
+        report["all_sections_passed"] = False
+        report["elapsed_seconds"] = time.perf_counter() - started
+        report["scope"] = "Missing analytic history before numerical execution."
+        (output / "SUMMARY.json").write_text(json.dumps(report, indent=2) + "\n")
         raise SystemExit(1)
     paths = [
         "direct_stem_20261227/upstream/model.py",
@@ -69,6 +116,10 @@ def main():
     api = ROOT / "tools/parameter_field/observable_readout.py"
     report["source_sha256"]["tools/parameter_field/observable_readout.py"] = hashlib.sha256(api.read_bytes()).hexdigest()
     if not args.renewal_risk_only:
+        report["source_sha256"].update({
+            "tools/hcsn/" + name: digest
+            for name, digest in report["analytic_preflight"]["observed_sha256"].items()
+        })
         try:
             import numpy
             import scipy
@@ -113,6 +164,8 @@ def main():
             passed = passed and payload.get("checked") == payload.get("passed") == 42
         if name == "analytic_target":
             passed = passed and payload.get("checked") == payload.get("passed") == 41
+            analytic_bound = analytic_receipt_matches(report["analytic_preflight"], payload)
+            passed = passed and analytic_bound
         if name == "renewal_risk":
             passed = passed and payload.get("checked") == payload.get("passed") == 1550
             input_binding_passed = payload is not None and receipt_matches(report["input_preflight"], payload)
@@ -121,6 +174,8 @@ def main():
             passed = passed and payload.get("checked") == payload.get("passed") == 195
         report["sections"][name] = {"passed": bool(passed), "returncode": process.returncode,
                                     "result": payload}
+        if name == "analytic_target":
+            report["sections"][name]["required_input_binding_passed"] = analytic_bound
         if name == "renewal_risk":
             report["sections"][name]["required_input_binding_passed"] = input_binding_passed
     report["elapsed_seconds"] = time.perf_counter() - started
