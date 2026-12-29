@@ -1,0 +1,24 @@
+--- a/source/ndu_torch_bridge/session.py
++++ b/source/ndu_torch_bridge/session.py
+@@ -1,5 +1,6 @@
+ """Typed CPU-f64 graph handles; original numeric NodeOwner is unchanged."""
+ from contextlib import contextmanager
++from copy import deepcopy
+ from dataclasses import dataclass
+ import math
+ 
+@@ -243,7 +244,7 @@
+             raise
+ 
+     def report(self):
+-        return {"counts": dict(self.counts), "guard_units": self.guard_units,
++        return deepcopy({"counts": dict(self.counts), "guard_units": self.guard_units,
+                 "snapshot_words": self.snapshot_words,
+                 "first_error": self.first_error, "late_errors": list(self.late_errors),
+                 "parameter_snapshot": getattr(self, "parameter_bytes", b"").decode("ascii"),
+@@ -252,4 +253,4 @@
+                                     "forward_id": x.get("forward_id"),
+                                     "receipt_hex": x.get("receipt", b"").hex()}
+                                    for x in self._handles],
+-                "upstream_truth_or_model_training_certified": False}
++                "upstream_truth_or_model_training_certified": False})
