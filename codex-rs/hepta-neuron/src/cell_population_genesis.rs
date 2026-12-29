@@ -1,7 +1,9 @@
 //! The exact trace bootstrap feeds the ordinary population step/recovery path.
 
 use super::*;
+use crate::CellParentFenceReceiptV1;
 use crate::CellTemporalSplitChildV1;
+use crate::CellTemporalSplitFenceRequestV1;
 use crate::CellTemporalSplitGenesisV1;
 use crate::CellTemporalSplitReceiptV1;
 use crate::MAX_CELL_SPLIT_CHILDREN_V1;
@@ -25,6 +27,25 @@ fn versions(
 }
 
 impl<W: AnchorWitnessStore> CellPopulationRunV1<W, TemporalTraceConfigV2> {
+    /// Persist one parent fence through this run's original witnessed journal.
+    /// This does not create targets, adopt a version or change a route.
+    pub fn fence_split_genesis(
+        &mut self,
+        request: CellTemporalSplitFenceRequestV1,
+    ) -> Result<(CellTemporalSplitGenesisV1, CellParentFenceReceiptV1), CellExecutionError> {
+        self.partition_index(&request.scope)?;
+        self.journal.fence_split_genesis(request)
+    }
+
+    /// Read the original fence while checking this run's current witness.
+    pub fn parent_fence_receipt(
+        &self,
+        scope: &CellScopeV1,
+    ) -> Result<Option<CellParentFenceReceiptV1>, CellExecutionError> {
+        self.partition_index(scope)?;
+        self.journal.parent_fence_receipt(scope)
+    }
+
     /// Prepare only from this actual owner's current witnessed decision state.
     /// The parent remains writable; this is a frozen shadow, not a cutover fence.
     pub fn prepare_split_genesis(

@@ -46,6 +46,11 @@ pub use readback::CellOwnerJournalReadbackV1;
 #[path = "cell_journal_genesis.rs"]
 mod genesis;
 
+#[path = "cell_journal_fence.rs"]
+mod fence;
+#[path = "cell_journal_fence_codec.rs"]
+mod fence_codec;
+
 const MAGIC: &[u8; 8] = b"HPTACJ03";
 const HEADER_BYTES: usize = 40;
 const MAX_JOURNAL_BYTES: u64 = 64 * 1024 * 1024;
@@ -372,7 +377,17 @@ fn replay_journal<K: CellKernelV1>(
         if anchor.checkpoint_digest.as_array() != &bytes[end - 32..end] {
             return Err(CellExecutionError::JournalCorrupt);
         }
-        apply_frame(payload, specs, &mut owner, anchor.sequence, genesis)?;
+        apply_frame(
+            payload,
+            specs,
+            &mut owner,
+            &FrameContext {
+                header,
+                previous: head,
+                anchor,
+            },
+            genesis,
+        )?;
         if expected == Some(anchor) {
             witnessed = true;
         }
@@ -393,20 +408,29 @@ fn replay_journal<K: CellKernelV1>(
     })
 }
 
+struct FrameContext<'a> {
+    header: &'a [u8],
+    previous: Option<JournalAnchor>,
+    anchor: JournalAnchor,
+}
+
 fn apply_frame<K: CellKernelV1>(
     payload: &[u8],
     specs: &[CellJournalPartitionV1<K>],
     owner: &mut CellPartitionOwnerV1<K>,
-    sequence: u64,
+    frame: &FrameContext<'_>,
     genesis: Option<&genesis::JournalGenesis<K>>,
 ) -> Result<(), CellExecutionError> {
-    if sequence == 1
+    if frame.anchor.sequence == 1
         && let Some(genesis) = genesis
     {
         if payload != genesis.payload {
             return Err(CellExecutionError::JournalCorrupt);
         }
         return owner.install_genesis(&genesis.checkpoints);
+    }
+    if payload.first() == Some(&fence_codec::TAG) {
+        return fence_codec::apply_record(payload, specs, owner, frame);
     }
     apply_record(payload, specs, owner)
 }
