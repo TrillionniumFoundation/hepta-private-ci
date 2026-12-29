@@ -9,7 +9,13 @@ def gold(lines):
     out=[]
     for raw in lines:
         answer=raw.split('\t')[1]
-        values={s.strip() for s in answer.split('/') if s.strip()}
+        # The release stores selected(member1/member2/). Names may themselves contain parentheses.
+        check(answer.endswith('/)'),'answer set terminator')
+        opening=[i for i,c in enumerate(answer) if c=='(' and answer[:i] in answer[i+1:-2].split('/')]
+        check(len(opening)==1,'answer delimiter')
+        elements=answer[opening[0]+1:-2].split('/')
+        check(all(elements),'empty answer')
+        values=set(elements)
         out.append(values)
     return out
 
