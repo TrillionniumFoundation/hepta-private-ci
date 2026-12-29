@@ -1,0 +1,75 @@
+hia-asm.v1 hepta.hia.program.v9 hcsn_temporal_product
+fn product(src:readbuf,dst:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(src:readbuf,dst:mutbuf)
+  inlen:usize = buffer.len(src)
+  outlen:usize = buffer.len(dst)
+  wantin:usize = const() {"value":160}
+  wantout:usize = const() {"value":32}
+  in_ok:bool = compare.eq(inlen,wantin)
+  out_ok:bool = compare.eq(outlen,wantout)
+  good:bool = bool.and(in_ok,out_ok)
+  base:usize = const() {"value":0}
+  branch good read(src,dst,base,base) reject()
+block read(input:readbuf,output:mutbuf,i:usize,j:usize)
+  stride:usize = const() {"value":8}
+  q:u64 = const() {"value":16777216}
+  one:u64 = const() {"value":1}
+  limit:i64 = const() {"value":134217728}
+  z:i64 = const() {"value":0}
+  minval:i64 = int.sub.checked(z,limit)
+  op:u64 = buffer.load.u64.le(input,i)
+  p0:usize = int.add.checked(i,stride)
+  c0:u64 = buffer.load.u64.le(input,p0)
+  p1:usize = int.add.checked(p0,stride)
+  c1:u64 = buffer.load.u64.le(input,p1)
+  p2:usize = int.add.checked(p1,stride)
+  n2:u64 = buffer.load.u64.le(input,p2)
+  p3:usize = int.add.checked(p2,stride)
+  prev:u64 = buffer.load.u64.le(input,p3)
+  next:usize = int.add.checked(p3,stride)
+  old:i64 = int.cast(prev) {"mode":"wrap"}
+  low:bool = compare.ge(old,minval)
+  high:bool = compare.le(old,limit)
+  domain:bool = bool.and(low,high)
+  bit:bool = compare.le(op,one)
+  field0:bool = compare.le(c0,q)
+  field1:bool = compare.le(c1,q)
+  field2:bool = compare.le(n2,q)
+  fields:bool = bool.and(field0,field1)
+  active:bool = compare.eq(op,one)
+  valid1:bool = bool.and(domain,bit)
+  valid2:bool = bool.and(fields,field2)
+  valid:bool = bool.and(valid1,valid2)
+  branch valid calc(input,output,next,j,active,c0,c1,n2,old,minval,limit) reject()
+block calc(a:readbuf,b:mutbuf,k:usize,pos:usize,on:bool,x:u64,y:u64,n:u64,baseval:i64,lo:i64,hi:i64)
+  shift:i64 = const() {"value":25165824}
+  scale:i64 = const() {"value":268435456}
+  ax:i64 = int.cast(x) {"mode":"wrap"}
+  by:i64 = int.cast(y) {"mode":"wrap"}
+  cn:i64 = int.cast(n) {"mode":"wrap"}
+  doubled:i64 = int.add.checked(by,by)
+  total:i64 = int.add.checked(ax,doubled)
+  centered:i64 = int.sub.checked(total,shift)
+  pair:i64 = int.mul.checked(centered,cn)
+  gain:i64 = int.div.checked(pair,scale)
+  plus:i64 = int.add.checked(baseval,gain)
+  answer:i64 = select(on,plus,baseval)
+  floor_ok:bool = compare.ge(answer,lo)
+  ceil_ok:bool = compare.le(answer,hi)
+  inside:bool = bool.and(floor_ok,ceil_ok)
+  packed:u64 = int.cast(answer) {"mode":"wrap"}
+  branch inside store(a,b,k,pos,packed) reject()
+block store(origin:readbuf,sink:mutbuf,offset:usize,cursor:usize,value:u64)
+  step:usize = const() {"value":8}
+  dest:usize = int.add.checked(cursor,step)
+  _ = buffer.store.u64.le(sink,cursor,value)
+  end:usize = buffer.len(origin)
+  done:bool = compare.eq(offset,end)
+  branch done accept() read(origin,sink,offset,dest)
+block accept()
+  ok:u32 = const() {"value":0}
+  ret(ok)
+block reject()
+  bad:u32 = const() {"value":1}
+  ret(bad)
+end
