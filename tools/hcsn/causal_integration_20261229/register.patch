@@ -1,0 +1,12 @@
+diff --git a/codex-rs/hepta-neuron/src/lib.rs b/codex-rs/hepta-neuron/src/lib.rs
+--- a/codex-rs/hepta-neuron/src/lib.rs
++++ b/codex-rs/hepta-neuron/src/lib.rs
+@@ -15,6 +15,8 @@
+ use codex_hepta_types::Generation;
+ use codex_hepta_types::StableId;
+ 
++#[cfg(test)]
++mod causal_registered;
+ mod cell;
+ mod cell_batch;
+ mod cell_binding;
