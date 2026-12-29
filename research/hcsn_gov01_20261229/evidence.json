@@ -1,0 +1,836 @@
+{
+  "adopted": false,
+  "authority_delta": "none",
+  "deputy": null,
+  "entries": 22843,
+  "head": "4da9b93f48fae5ded3c5ff7b4f44aa4b63fca3a5",
+  "independent_design": {
+    "accepted_negative_controls": {
+      "binding_only": false,
+      "duplicate_cargo_row": false,
+      "existing_module_claims_root": false,
+      "omit_cargo": false,
+      "omit_delivery": false,
+      "omit_implementation": false,
+      "omit_ports": false,
+      "omit_roots": false,
+      "omit_source": false,
+      "omit_uses": false,
+      "port_reversed": false,
+      "types_ownership_lost": false
+    },
+    "adopted": false,
+    "anonymous_graph_only": true,
+    "grants_product_status": false,
+    "minimum_contracts": 206,
+    "missing_decisions": [
+      "module_identity",
+      "primary_and_deputy",
+      "charter",
+      "guide_and_source_evidence",
+      "work_package",
+      "approval_and_review_receipt"
+    ],
+    "modifies_registry": false,
+    "projected_cargo": 53,
+    "projected_nodes": 41,
+    "projected_ports": 95,
+    "projected_roots": 47,
+    "structural_delta_consistent": true
+  },
+  "inputs": 336,
+  "inputs_sha256": "ef8c40f995d5fc22b7f973032299796e81b3bb1f667b71da12585f2de572d448",
+  "matrix": {
+    "auth.authbus": {
+      "consumers_field": false,
+      "docs_current": true,
+      "exact_types_only": false,
+      "hypothetical_binding_only_strict_exit": 0,
+      "packages": 2,
+      "role": "immutable_kernel",
+      "roots": [
+        "codex-rs/hepta-authbus",
+        "codex-rs/hepta-authbus-p1-3-qualification"
+      ],
+      "state": "stateful",
+      "types_port": false,
+      "writes": 3
+    },
+    "automation.taskflow": {
+      "consumers_field": true,
+      "docs_current": true,
+      "exact_types_only": false,
+      "hypothetical_binding_only_strict_exit": 0,
+      "packages": 1,
+      "role": "execution_plant",
+      "roots": [
+        "codex-rs/hepta-automation"
+      ],
+      "state": "stateful",
+      "types_port": false,
+      "writes": 2
+    },
+    "browser.servo": {
+      "consumers_field": false,
+      "docs_current": true,
+      "exact_types_only": false,
+      "hypothetical_binding_only_strict_exit": 0,
+      "packages": 0,
+      "role": "checked_adapter",
+      "roots": [
+        "apps/hepta-browser",
+        "third_party/servo-patches"
+      ],
+      "state": "isolated_stateful",
+      "types_port": false,
+      "writes": 1
+    },
+    "channel.matrix": {
+      "consumers_field": false,
+      "docs_current": false,
+      "exact_types_only": false,
+      "hypothetical_binding_only_strict_exit": 0,
+      "packages": 4,
+      "role": "checked_adapter",
+      "roots": [
+        "codex-rs/hepta-matrix-sdk",
+        "codex-rs/hepta-matrixd"
+      ],
+      "state": "stateful",
+      "types_port": false,
+      "writes": 2
+    },
+    "cognitive.read": {
+      "consumers_field": true,
+      "docs_current": true,
+      "exact_types_only": false,
+      "hypothetical_binding_only_strict_exit": 0,
+      "packages": 1,
+      "role": "contract",
+      "roots": [
+        "codex-rs/hepta-cognitive-read"
+      ],
+      "state": "stateless",
+      "types_port": false,
+      "writes": 0
+    },
+    "cognitive.store": {
+      "consumers_field": true,
+      "docs_current": true,
+      "exact_types_only": false,
+      "hypothetical_binding_only_strict_exit": 0,
+      "packages": 2,
+      "role": "authoritative_store",
+      "roots": [
+        "codex-rs/hepta-cognitive-store"
+      ],
+      "state": "stateful",
+      "types_port": false,
+      "writes": 2
+    },
+    "cognitive.types": {
+      "consumers_field": false,
+      "docs_current": true,
+      "exact_types_only": true,
+      "hypothetical_binding_only_strict_exit": 0,
+      "packages": 1,
+      "role": "contract",
+      "roots": [
+        "codex-rs/hepta-cognitive-types"
+      ],
+      "state": "stateless",
+      "types_port": true,
+      "writes": 0
+    },
+    "compact.engine": {
+      "consumers_field": false,
+      "docs_current": true,
+      "exact_types_only": false,
+      "hypothetical_binding_only_strict_exit": 0,
+      "packages": 1,
+      "role": "execution_plant",
+      "roots": [
+        "codex-rs/hepta-compact-engine"
+      ],
+      "state": "stateful",
+      "types_port": false,
+      "writes": 1
+    },
+    "context.compiler": {
+      "consumers_field": true,
+      "docs_current": true,
+      "exact_types_only": false,
+      "hypothetical_binding_only_strict_exit": 0,
+      "packages": 1,
+      "role": "intervention_policy",
+      "roots": [
+        "codex-rs/hepta-context-compiler"
+      ],
+      "state": "stateless_runtime",
+      "types_port": true,
+      "writes": 0
+    },
+    "control.engineering": {
+      "consumers_field": true,
+      "docs_current": true,
+      "exact_types_only": false,
+      "hypothetical_binding_only_strict_exit": 0,
+      "packages": 1,
+      "role": "engineering_control",
+      "roots": [
+        "tools/hepta-engineering-control"
+      ],
+      "state": "stateful_projection",
+      "types_port": false,
+      "writes": 2
+    },
+    "control.runtime": {
+      "consumers_field": false,
+      "docs_current": true,
+      "exact_types_only": false,
+      "hypothetical_binding_only_strict_exit": 0,
+      "packages": 2,
+      "role": "preference_utility_controller",
+      "roots": [
+        "codex-rs/hepta-control-plane"
+      ],
+      "state": "stateful_projection",
+      "types_port": false,
+      "writes": 2
+    },
+    "inference.control": {
+      "consumers_field": false,
+      "docs_current": false,
+      "exact_types_only": false,
+      "hypothetical_binding_only_strict_exit": 0,
+      "packages": 2,
+      "role": "execution_plant",
+      "roots": [
+        "codex-rs/hepta-infer-core",
+        "codex-rs/hepta-inferd"
+      ],
+      "state": "stateful",
+      "types_port": false,
+      "writes": 3
+    },
+    "inference.worker": {
+      "consumers_field": false,
+      "docs_current": true,
+      "exact_types_only": false,
+      "hypothetical_binding_only_strict_exit": 0,
+      "packages": 1,
+      "role": "checked_adapter",
+      "roots": [
+        "codex-rs/hepta-infer-worker-host"
+      ],
+      "state": "ephemeral_isolated",
+      "types_port": false,
+      "writes": 0
+    },
+    "intelligence.control": {
+      "consumers_field": true,
+      "docs_current": true,
+      "exact_types_only": false,
+      "hypothetical_binding_only_strict_exit": 0,
+      "packages": 1,
+      "role": "composition_facade",
+      "roots": [
+        "codex-rs/hepta-intelligence"
+      ],
+      "state": "ephemeral",
+      "types_port": false,
+      "writes": 0
+    },
+    "intuition.policy": {
+      "consumers_field": false,
+      "docs_current": true,
+      "exact_types_only": false,
+      "hypothetical_binding_only_strict_exit": 0,
+      "packages": 2,
+      "role": "intervention_policy",
+      "roots": [
+        "codex-rs/hepta-intuition"
+      ],
+      "state": "stateless_runtime",
+      "types_port": true,
+      "writes": 0
+    },
+    "kernel.authority": {
+      "consumers_field": true,
+      "docs_current": true,
+      "exact_types_only": true,
+      "hypothetical_binding_only_strict_exit": 0,
+      "packages": 1,
+      "role": "immutable_kernel",
+      "roots": [
+        "codex-rs/hepta-contracts"
+      ],
+      "state": "stateful",
+      "types_port": true,
+      "writes": 2
+    },
+    "kernel.evidence": {
+      "consumers_field": true,
+      "docs_current": true,
+      "exact_types_only": true,
+      "hypothetical_binding_only_strict_exit": 0,
+      "packages": 1,
+      "role": "authoritative_store",
+      "roots": [
+        "codex-rs/hepta-evidence"
+      ],
+      "state": "stateful",
+      "types_port": true,
+      "writes": 1
+    },
+    "kernel.operations": {
+      "consumers_field": true,
+      "docs_current": true,
+      "exact_types_only": true,
+      "hypothetical_binding_only_strict_exit": 0,
+      "packages": 1,
+      "role": "immutable_kernel",
+      "roots": [
+        "codex-rs/hepta-operations"
+      ],
+      "state": "stateful",
+      "types_port": true,
+      "writes": 2
+    },
+    "knowledge.graph": {
+      "consumers_field": true,
+      "docs_current": true,
+      "exact_types_only": false,
+      "hypothetical_binding_only_strict_exit": 0,
+      "packages": 1,
+      "role": "projection",
+      "roots": [
+        "codex-rs/hepta-kg"
+      ],
+      "state": "stateful_rebuildable",
+      "types_port": false,
+      "writes": 2
+    },
+    "learning.artifacts": {
+      "consumers_field": true,
+      "docs_current": false,
+      "exact_types_only": false,
+      "hypothetical_binding_only_strict_exit": 0,
+      "packages": 1,
+      "role": "authoritative_store",
+      "roots": [
+        "codex-rs/hepta-learning-artifacts"
+      ],
+      "state": "stateful_create_only",
+      "types_port": true,
+      "writes": 2
+    },
+    "learning.eval": {
+      "consumers_field": true,
+      "docs_current": true,
+      "exact_types_only": false,
+      "hypothetical_binding_only_strict_exit": 0,
+      "packages": 2,
+      "role": "qualification",
+      "roots": [
+        "codex-rs/hepta-intelligence-eval"
+      ],
+      "state": "stateful_shadow",
+      "types_port": false,
+      "writes": 0
+    },
+    "learning.ledger": {
+      "consumers_field": true,
+      "docs_current": true,
+      "exact_types_only": false,
+      "hypothetical_binding_only_strict_exit": 0,
+      "packages": 1,
+      "role": "authoritative_store",
+      "roots": [
+        "codex-rs/hepta-learning-ledger"
+      ],
+      "state": "stateful_append_only",
+      "types_port": true,
+      "writes": 3
+    },
+    "learning.operator": {
+      "consumers_field": true,
+      "docs_current": true,
+      "exact_types_only": false,
+      "hypothetical_binding_only_strict_exit": 0,
+      "packages": 2,
+      "role": "slow_learner",
+      "roots": [
+        "codex-rs/hepta-bellman-operator"
+      ],
+      "state": "stateful_shadow",
+      "types_port": true,
+      "writes": 0
+    },
+    "learning.plasticity": {
+      "consumers_field": true,
+      "docs_current": false,
+      "exact_types_only": false,
+      "hypothetical_binding_only_strict_exit": 0,
+      "packages": 1,
+      "role": "slow_learner",
+      "roots": [
+        "codex-rs/hepta-plasticity"
+      ],
+      "state": "stateful_shadow",
+      "types_port": false,
+      "writes": 1
+    },
+    "memory.federation": {
+      "consumers_field": true,
+      "docs_current": true,
+      "exact_types_only": false,
+      "hypothetical_binding_only_strict_exit": 0,
+      "packages": 1,
+      "role": "checked_adapter",
+      "roots": [
+        "codex-rs/hepta-memory-federation"
+      ],
+      "state": "read_only_remote",
+      "types_port": false,
+      "writes": 0
+    },
+    "memory.retrieval": {
+      "consumers_field": true,
+      "docs_current": true,
+      "exact_types_only": false,
+      "hypothetical_binding_only_strict_exit": 0,
+      "packages": 1,
+      "role": "execution_plant",
+      "roots": [
+        "codex-rs/hepta-memory-retrieval"
+      ],
+      "state": "read_only",
+      "types_port": false,
+      "writes": 0
+    },
+    "neuron.runtime": {
+      "consumers_field": true,
+      "docs_current": true,
+      "exact_types_only": false,
+      "hypothetical_binding_only_strict_exit": 0,
+      "packages": 1,
+      "role": "functional_substrate",
+      "roots": [
+        "codex-rs/hepta-neuron"
+      ],
+      "state": "stateful_projection",
+      "types_port": true,
+      "writes": 2
+    },
+    "objective.compiler": {
+      "consumers_field": true,
+      "docs_current": true,
+      "exact_types_only": false,
+      "hypothetical_binding_only_strict_exit": 0,
+      "packages": 1,
+      "role": "objective_compiler",
+      "roots": [
+        "codex-rs/hepta-objective"
+      ],
+      "state": "stateless",
+      "types_port": true,
+      "writes": 0
+    },
+    "platform.types": {
+      "consumers_field": false,
+      "docs_current": true,
+      "exact_types_only": false,
+      "hypothetical_binding_only_strict_exit": 0,
+      "packages": 2,
+      "role": "contract",
+      "roots": [
+        "codex-rs/hepta-types"
+      ],
+      "state": "stateless",
+      "types_port": false,
+      "writes": 0
+    },
+    "platform.wire": {
+      "consumers_field": true,
+      "docs_current": true,
+      "exact_types_only": true,
+      "hypothetical_binding_only_strict_exit": 0,
+      "packages": 1,
+      "role": "contract",
+      "roots": [
+        "codex-rs/hepta-wire"
+      ],
+      "state": "stateless",
+      "types_port": true,
+      "writes": 0
+    },
+    "prompt.optimizer": {
+      "consumers_field": false,
+      "docs_current": true,
+      "exact_types_only": false,
+      "hypothetical_binding_only_strict_exit": 0,
+      "packages": 1,
+      "role": "intervention_policy",
+      "roots": [
+        "codex-rs/hepta-prompt-optimizer"
+      ],
+      "state": "stateless_runtime",
+      "types_port": true,
+      "writes": 0
+    },
+    "prompt.registry": {
+      "consumers_field": false,
+      "docs_current": true,
+      "exact_types_only": false,
+      "hypothetical_binding_only_strict_exit": 0,
+      "packages": 1,
+      "role": "authoritative_store",
+      "roots": [
+        "codex-rs/hepta-prompt-registry"
+      ],
+      "state": "stateful",
+      "types_port": true,
+      "writes": 3
+    },
+    "runtime.agentd": {
+      "consumers_field": true,
+      "docs_current": true,
+      "exact_types_only": false,
+      "hypothetical_binding_only_strict_exit": 0,
+      "packages": 2,
+      "role": "execution_plant",
+      "roots": [
+        "codex-rs/hepta-agentd"
+      ],
+      "state": "ephemeral",
+      "types_port": false,
+      "writes": 1
+    },
+    "runtime.codex": {
+      "consumers_field": true,
+      "docs_current": true,
+      "exact_types_only": false,
+      "hypothetical_binding_only_strict_exit": 0,
+      "packages": 4,
+      "role": "execution_plant",
+      "roots": [
+        "codex-rs/codex-app-server",
+        "codex-rs/hepta-codex-adapter"
+      ],
+      "state": "stateful",
+      "types_port": false,
+      "writes": 1
+    },
+    "runtime.fleet": {
+      "consumers_field": false,
+      "docs_current": true,
+      "exact_types_only": false,
+      "hypothetical_binding_only_strict_exit": 0,
+      "packages": 1,
+      "role": "execution_plant",
+      "roots": [
+        "codex-rs/hepta-fleet"
+      ],
+      "state": "stateful",
+      "types_port": false,
+      "writes": 1
+    },
+    "runtime.supervisor": {
+      "consumers_field": false,
+      "docs_current": true,
+      "exact_types_only": false,
+      "hypothetical_binding_only_strict_exit": 0,
+      "packages": 1,
+      "role": "execution_plant",
+      "roots": [
+        "codex-rs/hepta-supervisor"
+      ],
+      "state": "stateful",
+      "types_port": false,
+      "writes": 4
+    },
+    "secrets.heptabao": {
+      "consumers_field": false,
+      "docs_current": true,
+      "exact_types_only": false,
+      "hypothetical_binding_only_strict_exit": 0,
+      "packages": 1,
+      "role": "authoritative_store",
+      "roots": [
+        "external/HeptaBao",
+        "codex-rs/hepta-bao-adapter"
+      ],
+      "state": "stateful_external",
+      "types_port": false,
+      "writes": 2
+    },
+    "ui.control": {
+      "consumers_field": false,
+      "docs_current": true,
+      "exact_types_only": false,
+      "hypothetical_binding_only_strict_exit": 0,
+      "packages": 0,
+      "role": "presentation",
+      "roots": [
+        "apps/hepta-control-ui"
+      ],
+      "state": "stateless",
+      "types_port": false,
+      "writes": 0
+    },
+    "ui.native": {
+      "consumers_field": false,
+      "docs_current": true,
+      "exact_types_only": false,
+      "hypothetical_binding_only_strict_exit": 0,
+      "packages": 0,
+      "role": "presentation",
+      "roots": [
+        "apps/hepta-native"
+      ],
+      "state": "ephemeral",
+      "types_port": false,
+      "writes": 0
+    },
+    "utility.ndu": {
+      "consumers_field": true,
+      "docs_current": true,
+      "exact_types_only": false,
+      "hypothetical_binding_only_strict_exit": 0,
+      "packages": 1,
+      "role": "preference_utility_controller",
+      "roots": [
+        "codex-rs/hepta-ndu"
+      ],
+      "state": "stateful_projection",
+      "types_port": true,
+      "writes": 2
+    }
+  },
+  "module": null,
+  "owner": null,
+  "package": {
+    "hepta": 53,
+    "lock_packages": 1525,
+    "other_config_files": 4,
+    "packages": 219,
+    "product_caller_established": false,
+    "reverse_cargo": [],
+    "reverse_lock": [],
+    "runtime_executed": false,
+    "static_constants": {
+      "ACTION_ABI_VERSION_V1": 1,
+      "ACTION_FRAME_BYTES_V1": 256,
+      "MAX_PROPOSAL_ACTIONS": 64,
+      "MAX_QUEUE_CAPACITY": 1024
+    },
+    "tomls": 220,
+    "uses": [
+      "codex-hepta-types"
+    ]
+  },
+  "projections": {
+    "cargo_binding": null,
+    "contracts": 205,
+    "docs_projection_checks": 240,
+    "document_files": 95,
+    "domains": 67,
+    "extra_delivery_paths": {
+      "channel.matrix": [
+        "codex-rs/hepta-matrix-store",
+        "codex-rs/hepta-matrix-protocol"
+      ],
+      "cognitive.store": [
+        "codex-rs/hepta-memory/src/cognitive_store.rs",
+        "codex-rs/hepta-memory/src/cognitive_store_recovery.rs",
+        "codex-rs/hepta-memory/src/cognitive_store_recovery_tests.rs",
+        "codex-rs/hepta-memory/src/cognitive_store_tests.rs",
+        "codex-rs/hepta-memory/src/lib.rs"
+      ],
+      "kernel.operations": [
+        "codex-rs/state/src/lib.rs",
+        "codex-rs/state/src/sqlite.rs",
+        "codex-rs/state/src/sqlite_recovery.rs",
+        "codex-rs/state/src/sqlite_recovery_tests.rs"
+      ],
+      "learning.artifacts": [
+        "codex-rs/hepta-shadow-qualification/tests/durable_learning_roundtrip.rs"
+      ]
+    },
+    "indexed_guide_metrics_drift": {
+      "channel.matrix": {
+        "bytes": [
+          17290,
+          17958
+        ],
+        "sha256": [
+          "6a5512c7886d56a2e5b3330e59b786343f9f795b7be362a584a8042c5d3d8d60",
+          "1f6ad75a38bc6886b0a0b36ebb14abd7d96f6c40483f1f54aeae12aaf79e2f91"
+        ],
+        "words": [
+          1853,
+          1947
+        ]
+      },
+      "inference.control": {
+        "bytes": [
+          22489,
+          22490
+        ],
+        "sha256": [
+          "5bad391e7571448cd2c69b7e84fb242952a1dd96602b6d34df0188db05217a59",
+          "101ce3b5cffce8994784b04190bd2bd56f78b8795d5a7dc032f3356daded251e"
+        ]
+      },
+      "learning.artifacts": {
+        "bytes": [
+          31718,
+          32478
+        ],
+        "sha256": [
+          "ed9d414530b97eee43e6611417c52184d272b1c6b2e51113d168e8a26d156d24",
+          "e85fa34afd8434de08bb35e1ca33e5625fc52205a640f8200bdfb21aa3e987f1"
+        ],
+        "words": [
+          3278,
+          3368
+        ]
+      },
+      "learning.plasticity": {
+        "bytes": [
+          30158,
+          30891
+        ],
+        "sha256": [
+          "2cd89d33546b22bea4a182dafeda6348ad6f0c65055c6bdbfb080c7f88396975",
+          "b66f7f9d54f91a237310324fb6c0a71cf191024ca7762d043612910fed41152b"
+        ],
+        "words": [
+          3108,
+          3194
+        ]
+      }
+    },
+    "known_off_root_bindings": {
+      "codex-rs/ext/hepta-governance": "control.engineering",
+      "codex-rs/ext/hepta-memory": "runtime.codex",
+      "codex-rs/ext/hepta-prompt": "runtime.codex",
+      "codex-rs/hepta-agent-protocol": "runtime.agentd",
+      "codex-rs/hepta-matrix-protocol": "channel.matrix",
+      "codex-rs/hepta-matrix-store": "channel.matrix",
+      "codex-rs/hepta-memory": "cognitive.store",
+      "codex-rs/hepta-native-gateway": "runtime.codex",
+      "codex-rs/hepta-operator-acceptance": "learning.operator",
+      "codex-rs/hepta-paths": "platform.types",
+      "codex-rs/hepta-runtime": "control.runtime",
+      "codex-rs/hepta-shadow-qualification": "learning.eval"
+    },
+    "lexical_matches_in_sampled_docs": 0,
+    "module_ports": 94,
+    "modules": 40,
+    "outside_delivery_roots": {
+      "codex-rs/ext/hepta-governance": "control.engineering",
+      "codex-rs/ext/hepta-memory": "runtime.codex",
+      "codex-rs/ext/hepta-prompt": "runtime.codex",
+      "codex-rs/hepta-agent-protocol": "runtime.agentd",
+      "codex-rs/hepta-memory": "cognitive.store",
+      "codex-rs/hepta-native-gateway": "runtime.codex",
+      "codex-rs/hepta-operator-acceptance": "learning.operator",
+      "codex-rs/hepta-paths": "platform.types",
+      "codex-rs/hepta-runtime": "control.runtime",
+      "codex-rs/hepta-shadow-qualification": "learning.eval"
+    },
+    "primary_protocols": 58,
+    "registry_vs_map_production_flags": {
+      "cognitive.store": [
+        true,
+        false
+      ],
+      "objective.compiler": [
+        true,
+        false
+      ]
+    },
+    "roots": 46,
+    "source_root_owners": [],
+    "stateless_contract_types_only": [
+      "cognitive.types",
+      "platform.wire"
+    ],
+    "static_lexical_pattern": "compiled[-_ ]use|compiled computer|SandboxActionPort|CompiledUseProposal|ActionFrameV1|ActionVerifierV1|SharedMemoryQueueV1|VerifiedActionV1|computer[-_ ]use",
+    "types_consumers": 15,
+    "work_packages": 91
+  },
+  "registry": {
+    "aligned_in_all_cases": true,
+    "alternate_single_row_cases": 40,
+    "baseline": {
+      "ambiguousRootBindings": [],
+      "boundCrateCount": 52,
+      "canonicalModuleCount": 40,
+      "cargoHeptaCrateCount": 53,
+      "declaredRootsWithoutCargoPackage": [
+        "apps/hepta-browser",
+        "apps/hepta-control-ui",
+        "apps/hepta-native",
+        "codex-rs/codex-app-server",
+        "external/HeptaBao",
+        "third_party/servo-patches",
+        "tools/hepta-engineering-control"
+      ],
+      "modulesWithoutCargoPackage": [
+        {
+          "module": "browser.servo",
+          "paths": [
+            "apps/hepta-browser",
+            "third_party/servo-patches"
+          ]
+        },
+        {
+          "module": "ui.control",
+          "paths": [
+            "apps/hepta-control-ui"
+          ]
+        },
+        {
+          "module": "ui.native",
+          "paths": [
+            "apps/hepta-native"
+          ]
+        }
+      ],
+      "schema": "hepta.module-registry-drift.v1",
+      "status": "drift",
+      "unclaimedCargoCrates": [
+        {
+          "package": "codex-hepta-compiled-use",
+          "path": "codex-rs/hepta-compiled-use"
+        }
+      ],
+      "unknownModules": [],
+      "unregisteredBindings": []
+    },
+    "baseline_exit": 1,
+    "historical_stdout_sha256": "c2d41409634c8d4d9e1b6e304ee785ea814fb7a1c4c14477fc331df3f4145458",
+    "normalized_report_multiplicities": [
+      37,
+      1,
+      1,
+      1
+    ],
+    "original_restored_exit": 1,
+    "restored_files": 223,
+    "stdout_identical": true,
+    "synthetic_controls_exit": {
+      "extra_missing_package": 1,
+      "root_without_cargo_row": 1,
+      "same_package_twice": 1,
+      "two_modules_one_package": 1,
+      "two_new_conflicting_canonical_roots_one_cargo_row": 0,
+      "unregistered_module": 1
+    }
+  },
+  "status": "OPEN",
+  "tree": "8890f272e70429b82ab6e2a2f36e367bb250f655"
+}
