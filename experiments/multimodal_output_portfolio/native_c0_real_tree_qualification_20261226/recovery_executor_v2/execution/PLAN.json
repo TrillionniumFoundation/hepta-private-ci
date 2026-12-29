@@ -1,0 +1,56 @@
+{
+  "schema": "ndu.native-c0.real-tree.recovery.plan.v2",
+  "source_manifest_sha256": "59a99523ad80dbe2b91271d73a80015d03085206b388800ed32bd77dc1d56551",
+  "source_commit_base": "7fe55e7b930a38ed7f6db42b777b478fa428fa31",
+  "base_native_commit": "b066437990dae3b4950ac2711bcf3f7ac8f54d08",
+  "host": "rog",
+  "root": "/home/qian-qi/work/ndu-native-c0-real-tree-integration-29c21622-20261226-v2",
+  "output_name": "first_qualification_q1",
+  "test_commands": 0,
+  "resources": {
+    "host": "rog",
+    "python": "/usr/bin/python3.14",
+    "threads": 1,
+    "cpu_quota_percent": 100,
+    "nice": 15,
+    "normal_seconds": 240,
+    "normal_memory_bytes": 2147483648,
+    "outer_cpu": [
+      200,
+      210
+    ],
+    "outer_AS_bytes": 1610612736,
+    "compile_wait_seconds": 60,
+    "science_wait_seconds": 128,
+    "science_cooperative_seconds": 120,
+    "science_cpu": [
+      110,
+      115
+    ],
+    "science_AS_bytes": 1610612736,
+    "raw_frames_bytes": 805306368,
+    "individual_frame_bytes": 67108863,
+    "archive_input_bytes": 1258291200,
+    "archive_bytes": 1073741824,
+    "minimum_free_disk_bytes": 3221225472,
+    "native_existing_cpu": [
+      20,
+      25
+    ],
+    "native_existing_AS_bytes": 134217728,
+    "native_total_IO_seconds": 60,
+    "native_each_command_seconds": 5
+  },
+  "idempotency_key": "ndu-native-c0-real-n2-recovery-qualification-v2-29c216-20261226",
+  "role": "recover exact prior compiled artifact, then first real N2 science; old failed outer is unchanged",
+  "input": "paired372 train-only first two; no old47/eval",
+  "requires_root_publication_schema": "ndu.native-c0.real-tree.recovery.publication.v2",
+  "prior_commit": "67639379061c8f3ccb9f734e958a76583f17e34a",
+  "prior_failed_job": "1a2b3966cc1-d253-32811",
+  "prior_binding": "PRIOR_COMPILE_BINDING.json",
+  "new_compile_runs": 0,
+  "prior_compile_runs": 1,
+  "prior_science_spawns": 0,
+  "source_protocol_override": "Only the build admission changes: original compile_wait_seconds is an unused historical cap. All science122 files, input, matrix, tolerances, child/native limits and outer/normal ceilings remain exact.",
+  "no_automatic_retry": true
+}

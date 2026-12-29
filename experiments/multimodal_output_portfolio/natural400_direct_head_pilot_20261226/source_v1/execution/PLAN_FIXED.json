@@ -1,0 +1,526 @@
+{
+  "schema": "hepta.natural400.direct-head-real8.executor-plan.v1",
+  "source_manifest": "24acab65d2bea15575360fcce0601196378677c25b866e8a55baacdd3c500a79",
+  "python": "/usr/bin/python3.14",
+  "result_schema": "natural400.static8.single-image792.direct-head.v1.result",
+  "resources": {
+    "work_seconds": 180,
+    "child_wait_seconds": 240,
+    "outer_deadline_seconds": 300,
+    "normal_operator_seconds": 330,
+    "cpu_percent": 100,
+    "memory_bytes": 4294967296,
+    "nice": 15,
+    "child_limits": {
+      "RLIMIT_CPU": [
+        210,
+        225
+      ],
+      "RLIMIT_AS": [
+        3221225472,
+        3221225472
+      ],
+      "RLIMIT_FSIZE": [
+        1073741824,
+        1073741824
+      ],
+      "RLIMIT_CORE": [
+        0,
+        0
+      ]
+    },
+    "raw_cap": 536870912,
+    "one_frame_cap": 67108863,
+    "archive_cap": 1073741824,
+    "min_new_free_disk": 4294967296,
+    "four_thread_vars_one": true,
+    "qualified_C_scan_cost_separate": true,
+    "actual_outer_supervisor_not_in_callable_packet": false,
+    "outer_archive_cap": 2147483648,
+    "parent_io_deadline_scope": "Late Popen admission and child wait deadline accounting; synchronous parent I/O and OS scheduling are not a hard realtime bound.",
+    "restoration_scan_scope": "Original file hash/typed scan and five train snapshots are inside the fixed child work budget, separately reported as restoration setup; no original numerical replay."
+  },
+  "thread_variables": [
+    "OMP_NUM_THREADS",
+    "OPENBLAS_NUM_THREADS",
+    "MKL_NUM_THREADS",
+    "NUMEXPR_NUM_THREADS"
+  ],
+  "bank_manifest_sha256": "c7fab5b1b86aef45aa2cadd047f01e097899abeaa6365f806007fc6fb88898fc",
+  "bank_root": "/home/qian-qi/work/ndu-risk-418b8fb2-20261225/natural_local_cpu600_v1/inputs/bank_v1",
+  "binding_file": {
+    "bytes": 2637,
+    "sha256": "5516586bce8c6c27b1e13f283e8368c931e3500b63fd4b8aa063abe920ec9953"
+  },
+  "binding_canonical_sha256": "aa9e618cf3a99197f3f0fa1771f17d7bb45ee4f0dea4c827a02a74349fbb479a",
+  "C_source_manifest": "700b399fcf9d99fb59ea0511bba01151e2c8014869a3c1c7495e08627997caec",
+  "environment_lock": {
+    "bytes": 1655,
+    "sha256": "f4dad2ad7e3b1de61b7ce9aef7555621c2d16a2bc007bed6ec3e885c5a4250f1"
+  },
+  "expected_setup": {
+    "numpy_import_attempted": true,
+    "numpy_import_returned": true,
+    "source_import_attempted": true,
+    "source_import_returned": true,
+    "original_C_recovery_attempted": 1,
+    "original_C_recovery_returned": 1,
+    "pilot_attempted": 1,
+    "pilot_returned": 1
+  },
+  "expected_counts": {
+    "candidate_materialized": {
+      "restoration:c0_adapter_construct": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_direct_head_pilot:direct_preflight": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_direct_head_pilot:bank_construct": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_direct_head_pilot:bank_observations": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_direct_head_pilot:direct_observations_check": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_direct_head_pilot:tree_forward": {
+        "requested": 2,
+        "attempted": 2,
+        "returned": 2,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_direct_head_pilot:input_forward": {
+        "requested": 2,
+        "attempted": 2,
+        "returned": 2,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_direct_head_pilot:q_initial": {
+        "requested": 2,
+        "attempted": 2,
+        "returned": 2,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_direct_head_pilot:composed_forward": {
+        "requested": 2,
+        "attempted": 2,
+        "returned": 2,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_direct_head_pilot:readout_forward": {
+        "requested": 2,
+        "attempted": 2,
+        "returned": 2,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_direct_head_pilot:actor": {
+        "requested": 2,
+        "attempted": 2,
+        "returned": 2,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_direct_head_pilot:emit_all": {
+        "requested": 2,
+        "attempted": 2,
+        "returned": 2,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_direct_head_pilot:compose": {
+        "requested": 16,
+        "attempted": 16,
+        "returned": 16,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_direct_head_pilot:serialize": {
+        "requested": 64,
+        "attempted": 64,
+        "returned": 64,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_direct_head_pilot:decode": {
+        "requested": 192,
+        "attempted": 192,
+        "returned": 192,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_direct_head_pilot:memory_admit": {
+        "requested": 32,
+        "attempted": 32,
+        "returned": 32,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_direct_head_pilot:bank_targets": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_direct_head_pilot:score_tree": {
+        "requested": 2,
+        "attempted": 2,
+        "returned": 2,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_direct_head_pilot:score_leaf": {
+        "requested": 16,
+        "attempted": 16,
+        "returned": 16,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_direct_head_pilot:conditional_actual": {
+        "requested": 16,
+        "attempted": 16,
+        "returned": 16,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_direct_head_pilot:objective_actual": {
+        "requested": 2,
+        "attempted": 2,
+        "returned": 2,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_direct_head_pilot:direct_baseline_check": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_direct_head_pilot:direct_feature_binding": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_direct_head_pilot:direct_numeric_builder": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_direct_head_pilot:direct_numeric_solver": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_direct_head_pilot:bank_postcheck": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_direct_head_pilot:direct_kkt_check": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_direct_head_pilot:direct_materialize": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_direct_head_pilot:head_owner": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_direct_head_pilot:core_owner": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_direct_head_pilot:direct_owner_change": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_direct_head_pilot:direct_candidate_checks": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0,
+        "refused_before_call": 0
+      }
+    },
+    "closed_inner_infeasible": {
+      "restoration:c0_adapter_construct": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_direct_head_pilot:direct_preflight": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_direct_head_pilot:bank_construct": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_direct_head_pilot:bank_observations": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_direct_head_pilot:direct_observations_check": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_direct_head_pilot:tree_forward": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_direct_head_pilot:input_forward": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_direct_head_pilot:q_initial": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_direct_head_pilot:composed_forward": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_direct_head_pilot:readout_forward": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_direct_head_pilot:actor": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_direct_head_pilot:emit_all": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_direct_head_pilot:compose": {
+        "requested": 8,
+        "attempted": 8,
+        "returned": 8,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_direct_head_pilot:serialize": {
+        "requested": 32,
+        "attempted": 32,
+        "returned": 32,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_direct_head_pilot:decode": {
+        "requested": 128,
+        "attempted": 128,
+        "returned": 128,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_direct_head_pilot:memory_admit": {
+        "requested": 32,
+        "attempted": 32,
+        "returned": 32,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_direct_head_pilot:bank_targets": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_direct_head_pilot:score_tree": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_direct_head_pilot:score_leaf": {
+        "requested": 8,
+        "attempted": 8,
+        "returned": 8,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_direct_head_pilot:conditional_actual": {
+        "requested": 8,
+        "attempted": 8,
+        "returned": 8,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_direct_head_pilot:objective_actual": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_direct_head_pilot:direct_baseline_check": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_direct_head_pilot:direct_feature_binding": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_direct_head_pilot:direct_numeric_builder": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_direct_head_pilot:direct_numeric_solver": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_direct_head_pilot:bank_postcheck": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_direct_head_pilot:direct_farkas_check": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0,
+        "refused_before_call": 0
+      }
+    }
+  },
+  "expected_measured": {
+    "candidate_materialized": {
+      "c0_scalar_forwards_returned": 0,
+      "c0_scalar_reverses_returned": 0,
+      "qvi_step_examples_returned": 0,
+      "complete_head_examples_returned": 16,
+      "complete_tree_examples_returned": 16,
+      "conditional_exp_terms_returned": 16,
+      "actual_objective_exp_terms_returned": 16
+    },
+    "closed_inner_infeasible": {
+      "c0_scalar_forwards_returned": 0,
+      "c0_scalar_reverses_returned": 0,
+      "qvi_step_examples_returned": 0,
+      "complete_head_examples_returned": 8,
+      "complete_tree_examples_returned": 8,
+      "conditional_exp_terms_returned": 8,
+      "actual_objective_exp_terms_returned": 8
+    }
+  },
+  "zero_result_fields": [
+    "new_initializers",
+    "new_foundation_forwards",
+    "new_qvi_ticks",
+    "new_reverse_calls",
+    "new_c0_calls",
+    "old_qualification_replays",
+    "new_eval_bank_reads"
+  ],
+  "owned_work_root": "/home/qian-qi/work/ndu-natural400-direct-head-pilot-29c21622-20261226-v1",
+  "output_name": "first_pilot_v1",
+  "operator_key": "ndu-natural400-static8-direct-head-pilot-first-29c21622-20261226-v1",
+  "automatic_retry": false,
+  "first_actual_use_requires_root_publication": true,
+  "acceptance": "Complete process may return accepted=false; no other owner use before actual normal terminal + complete outer archive gate.",
+  "retained_input_scope": "Shared original C gate and five train snapshots; no new eval semantics or confirmation."
+}

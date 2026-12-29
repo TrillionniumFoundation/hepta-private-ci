@@ -1,0 +1,62 @@
+--- parent/source/verify_text_law_saved.py
++++ source/verify_ascii94_saved.py
+@@ -10,8 +10,8 @@
+ import traceback
+ sys.dont_write_bytecode = True
+ sys.path.insert(0, str(Path(__file__).resolve().parent))
+-import tl_contract as R
+-import tl_sources as sources
++import ascii94_contract as R
++import ascii94_sources as sources
+ 
+ 
+ def main():
+@@ -34,7 +34,7 @@
+         if time.monotonic() >= entry + R.READER_WORK: timeout()
+     signal.signal(signal.SIGALRM, timeout); signal.signal(signal.SIGXCPU, timeout)
+     signal.setitimer(signal.ITIMER_REAL, max(.000001, entry + R.READER_WORK - time.monotonic()))
+-    resource.setrlimit(resource.RLIMIT_CORE, (0, 0)); resource.setrlimit(resource.RLIMIT_CPU, (3600, 4200))
++    resource.setrlimit(resource.RLIMIT_CORE, (0, 0)); resource.setrlimit(resource.RLIMIT_CPU, (7200, 7800))
+     resource.setrlimit(resource.RLIMIT_AS, (R.ADDRESS_SPACE, R.ADDRESS_SPACE))
+     os.sched_setaffinity(0, {min(os.sched_getaffinity(0))})
+     for n in ('OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS', 'MKL_NUM_THREADS'): os.environ[n] = '1'
+@@ -42,12 +42,12 @@
+         p = argparse.ArgumentParser()
+         for k in ('root', 'source-sha', 'binding', 'binding-sha', 'output'): p.add_argument('--' + k, required=True)
+         args = p.parse_args(); root = Path(args.root).resolve(strict=True)
+-        if root / 'source/verify_text_law_saved.py' != Path(__file__).resolve():
++        if root / 'source/verify_ascii94_saved.py' != Path(__file__).resolve():
+             raise ValueError('Exact new saved-reader entry')
+         raw = sources.read(Path(args.binding))
+         if sources.pin(raw)['sha256'] != args.binding_sha: raise ValueError('Whole reader binding SHA')
+         binding = sources.parse(raw); rbind = sources.parse(sources.descriptor(binding['run_binding']))
+-        before = sources.configure(root, args.source_sha, rbind['projection_root'],
++        before = sources.configure(root, args.source_sha, rbind['parent_root'], rbind['projection_root'],
+                                    rbind['projection_source_manifest_sha256'])
+         import gh_io as io
+         out = Path(args.output)
+@@ -59,7 +59,7 @@
+         writer.json('DISK_BEFORE.json', {'free_bytes': free, 'required_bytes': 1 << 30})
+         if free < 1 << 30: raise ValueError('Full reader checks/metadata/archive reserve')
+         from tl_saved_io import Checks
+-        from tl_saved_readback import readback
++        from ascii94_saved_readback import readback
+         checks = Checks(out / 'CHECKS.original.jsonl', work_guard)
+         result = readback(root, args.source_sha, binding, writer, checks, before)
+     except BaseException as exc:
+@@ -80,13 +80,13 @@
+                 except BaseException as exc: secondary.append({'phase': 'checks_close', 'error': repr(exc)})
+             guard()
+             try:
+-                after = sources.configure(root, args.source_sha, rbind['projection_root'],
++                after = sources.configure(root, args.source_sha, rbind['parent_root'], rbind['projection_root'],
+                                           rbind['projection_source_manifest_sha256'])
+                 writer.json('SOURCE_AFTER.json', after)
+                 if after != before: raise ValueError('Full own/provider source changed during saved readback')
+             except BaseException as exc: secondary.append({'phase': 'source_after', 'error': repr(exc)})
+         passed = error is None and not expired and not secondary and result is not None
+-        summary = {'schema': 'ndu.text-law.saved-reader-completion.v1', 'passed': passed,
++        summary = {'schema': 'ndu.ascii94.saved-reader-completion.v1', 'passed': passed,
+             'source_manifest_sha256': None if args is None else args.source_sha,
+             'error': error, 'preservation_errors': secondary, 'work_expired': expired,
+             'checks': 0 if checks is None else checks.count,

@@ -1,0 +1,141 @@
+{
+  "credential_files_manually_read": 0,
+  "first_two_MCP_internal_errors_preserved": true,
+  "identical_request_reconciliation_authorized_by_root": true,
+  "interpretation": {
+    "colab": "Current account/request lock contention; authenticated=false was initialized before the lock check and is not evidence of an invalid credential. No lock changed or removed.",
+    "kaggle": "Current HTTP_ERROR only; no actual HTTP status or body supplied, so do not infer 403, quota exhaustion, or invalid credentials.",
+    "scope": "Normal evaluate success is distinct from ready. Both current candidates are not ready. Continue authorized bounded CPU source/research work; no automatic cloud retry."
+  },
+  "login_attempts": 0,
+  "metadata_helper": {
+    "job_id": "1a2b6753b03-d253-3b6ce",
+    "result": {
+      "bytes": 609,
+      "path": "RECOVERY_HELPER_RESULT.original.json",
+      "sha256": "d0fe0207fa106b31b686cd45a63637b3cdf8a13aa2f012d37c0f6808cc063ee5"
+    },
+    "result_is_incomplete_search_not_absence_evidence": true
+  },
+  "new_keys_or_accounts_used": false,
+  "readiness_not_allocation": true,
+  "ready_candidates": 0,
+  "rows": [
+    {
+      "candidate": {
+        "account": "qiqian",
+        "authenticated": false,
+        "blockers": [
+          "ACCOUNT_OR_REQUEST_BUSY"
+        ],
+        "completed_at": "2026-12-27T07:45:24.548448+00:00",
+        "observed_at": "2026-12-27T07:45:24.548091+00:00",
+        "provider": "colab",
+        "ready": false,
+        "resource": {
+          "accelerator": "T4"
+        }
+      },
+      "evaluation_elapsed_seconds": 0.001,
+      "exact_original_request": {
+        "bytes": 461,
+        "path": "colab/REQUEST.json",
+        "sha256": "f9515840becd12cbd09e0f595a5f7ed4c233f2868383ddccd610bdc8c8bf86a5"
+      },
+      "job_id": "1a2b6761cc5-d253-3b703",
+      "key": "ndu-cloud-current-readonly-qiqian-colab-29c21622-20261227-v1",
+      "normal_exit_code": 0,
+      "originals": {
+        "LOGS.original.json": {
+          "bytes": 1780,
+          "path": "colab/LOGS.original.json",
+          "sha256": "30b9360cff5de9557d11657d9ed98bab39e25ba60893fd6e77c1ea534df1cd47"
+        },
+        "START.original.json": {
+          "bytes": 1167,
+          "path": "colab/START.original.json",
+          "sha256": "8d4c960c24a5dfc0e8412ab42fd2029ebbe0824c4f38e26b00dd1a3286783e94"
+        },
+        "STATUS.original.json": {
+          "bytes": 730,
+          "path": "colab/STATUS.original.json",
+          "sha256": "b78cbb16ee1bcd7d75b2ec9c8405adaacbb6b53d54b53cebbb318ac6d106fc54"
+        },
+        "stderr.original.log": {
+          "bytes": 0,
+          "path": "colab/stderr.original.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout.original.log": {
+          "bytes": 469,
+          "path": "colab/stdout.original.log",
+          "sha256": "3de5e250fcfdec334f5fd5b3e8518aac6628f6284395c5007c915ae3bb730f38"
+        }
+      },
+      "provider": "colab",
+      "request_digest": "4c0d178dddc3a6d2bb8662bac8725db6e00114607109f8446f6609d1716820e3",
+      "reused": false,
+      "stderr_bytes": 0,
+      "stdout_bytes": 469
+    },
+    {
+      "candidate": {
+        "account": "qiqian",
+        "authenticated": false,
+        "blockers": [
+          "HTTP_ERROR"
+        ],
+        "completed_at": "2026-12-27T07:45:32.309889+00:00",
+        "observed_at": "2026-12-27T07:45:30.146916+00:00",
+        "provider": "kaggle",
+        "ready": false,
+        "resource": {
+          "accelerator": "T4"
+        }
+      },
+      "evaluation_elapsed_seconds": 2.164,
+      "exact_original_request": {
+        "bytes": 463,
+        "path": "kaggle/REQUEST.json",
+        "sha256": "f3ec9c7a823eef8ab156a202e3f2c63c2b67cf4a6cecd79d5e1f13f5eadd7e5b"
+      },
+      "job_id": "1a2b67632e4-d253-3b70d",
+      "key": "ndu-cloud-current-readonly-qiqian-kaggle-29c21622-20261227-v1",
+      "normal_exit_code": 0,
+      "originals": {
+        "LOGS.original.json": {
+          "bytes": 1744,
+          "path": "kaggle/LOGS.original.json",
+          "sha256": "dc1f52d95951716ba3b97ce2ef7a8f98f32c35bf4c5207d5883704fd1edf8bcc"
+        },
+        "START.original.json": {
+          "bytes": 1169,
+          "path": "kaggle/START.original.json",
+          "sha256": "4c5eb9ddac0f70bb83d0641e76623a791fd34031f9ffff648bf3cd13b4b6242c"
+        },
+        "STATUS.original.json": {
+          "bytes": 730,
+          "path": "kaggle/STATUS.original.json",
+          "sha256": "b4a9d92e7aa61d1758a605fa8b509563bc24a51e76b6435e628d2fe2a596e738"
+        },
+        "stderr.original.log": {
+          "bytes": 0,
+          "path": "kaggle/stderr.original.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout.original.log": {
+          "bytes": 457,
+          "path": "kaggle/stdout.original.log",
+          "sha256": "61dd933960314ce4e7199add9ca6b02e0b88021bc6ba8f5a5ca73db063349766"
+        }
+      },
+      "provider": "kaggle",
+      "request_digest": "61776ec20d321722d5a7beb8187e01a8b1bc7c562b67086a472f3173d70901fa",
+      "reused": false,
+      "stderr_bytes": 0,
+      "stdout_bytes": 457
+    }
+  ],
+  "schema": "repo-audit.current-two-cloud-readiness.complete.v1",
+  "training_or_allocation_requests": 0
+}

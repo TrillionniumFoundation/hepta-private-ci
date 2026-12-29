@@ -1,0 +1,10 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-I\",\n      \"-B\",\n      \"-c\",\n      \"from pathlib import Path;import hashlib,runpy,sys;p=Path(sys.argv[1]);b=p.read_bytes();assert len(b)==10417 and hashlib.sha256(b).hexdigest()==sys.argv[2];sys.argv=[str(p)];runpy.run_path(str(p),run_name=\\\"__main__\\\")\",\n      \"/home/qian-qi/work/ndu-actual-readback-466-29c21622-20261226-v1.py\",\n      \"8ba5ccc9215cbeae60e981aa6d51736d32df94dd3316f8b6b885f76ed342fe62\"\n    ],\n    \"created_unix_ms\": 1798363201402,\n    \"cwd\": \"/home/qian-qi/work\",\n    \"env_keys\": [\n      \"MKL_NUM_THREADS\",\n      \"NUMEXPR_NUM_THREADS\",\n      \"OMP_NUM_THREADS\",\n      \"OPENBLAS_NUM_THREADS\",\n      \"PYTHONDONTWRITEBYTECODE\"\n    ],\n    \"executable\": \"/usr/bin/python3.14\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a2b6ccbf7a-d253-3c5dd\",\n    \"idempotency_key\": \"ndu-actual-readback-466-29c21622-20261226-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2b6ccbf7a-d253-3c5dd\",\n    \"request_digest\": \"0473b10e1866462b4edf9946d8108661ea51e05ee0c53478968a2799b8d50a0e\",\n    \"request_fingerprint\": 320794672570451499,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2b6ccbf7a-d253-3c5dd\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2b6ccbf7a-d253-3c5dd\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+    }
+  ],
+  "structuredContent": null,
+  "isError": false
+}

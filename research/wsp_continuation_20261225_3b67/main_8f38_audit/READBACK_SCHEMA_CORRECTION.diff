@@ -1,0 +1,18 @@
+--- readonly_public_reconciliation.py
++++ readonly_public_reconciliation_v2.py
+@@ -133,7 +133,7 @@
+     assert etas == sorted(set(etas))
+     assert retained == m["retained_primary_ordinals"] == [184] and etas[184] == 1
+     assert classes == m["classifications"] and origins == m["upper_origins"]
+-    assert [F(x) for x in m["secondary_eta_grid_after_exact_risk_bound"]] == [x for x in etas if x <= other]
++    assert [(x["ordinal"], F(x["eta"])) for x in m["secondary_eta_grid_after_exact_risk_bound"]] == [(i, x) for i, x in enumerate(etas) if x <= other]
+     REPORT["checks"]["public_eta_mapping"] = {"rows": 276, "classifications": dict(classes),
+         "upper_origins": dict(origins), "numerically_unresolved_excluded_using_retained_upper": unresolved_excluded,
+         "primary_retained": retained, "secondary_remaining": 192,
+@@ -256,5 +256,5 @@
+     REPORT["failure"] = {"type": type(exc).__name__, "message": str(exc)}
+     raise
+ finally:
+-    with (HERE / "READONLY_PUBLIC_RECONCILIATION.json").open("x") as out:
++    with (HERE / "READONLY_PUBLIC_RECONCILIATION_V2.json").open("x") as out:
+         out.write(json.dumps(REPORT, sort_keys=True, ensure_ascii=False, indent=2) + "\n")

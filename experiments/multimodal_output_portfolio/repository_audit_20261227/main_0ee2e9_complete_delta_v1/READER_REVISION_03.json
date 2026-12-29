@@ -1,0 +1,8 @@
+{
+  "schema": "repo-audit.reader-revision.v1",
+  "original_script": "audit_saved_v3.py",
+  "original_result": "saved_review_actual_v3/RESULT.json",
+  "original_failure": "Two reader assumptions: pinned model omitted /upstream/ from its actual source path; reference_wall_ns was incorrectly asserted equal to sum of two subprocess stopwatches without a declared equality contract.",
+  "correction": "Use exact native_renewal.py model_path; retain both wall fields and their 5371726 ns difference, check only positive integer form, do not claim equality or performance gain. No original scientific/source/test threshold changes.",
+  "science_reexecuted": false
+}

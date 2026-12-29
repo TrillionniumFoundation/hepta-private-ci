@@ -1,0 +1,37 @@
+{
+  "schema": "hepta.natural400.direct-head-edit.execution-plan.v1",
+  "source_manifest_sha256": "5bc548a3238a68e143c56f5447f04a3f851fcab91481053e317ac910a05b09bf",
+  "source_root": "/home/qian-qi/work/ndu-direct-head-edit-29c21622-20261225-v1/source",
+  "python": "/usr/bin/python3.14",
+  "python_sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+  "required_numpy_version": "2.3.5",
+  "actual_root_publication_required": true,
+  "outputs": {
+    "qualify": "/home/qian-qi/work/ndu-direct-head-edit-29c21622-20261225-v1/first_qualification_v1"
+  },
+  "roles": {
+    "qualify": {
+      "child_seconds": 60,
+      "outer_seconds": 90,
+      "archive_bytes": 67108864,
+      "h": {
+        "timeout_seconds": 120,
+        "cpu_quota_percent": 100,
+        "memory_max_bytes": 2147483648,
+        "nice": 15,
+        "idempotency_key": "natural400-direct-head-edit-29c21622-qualification-v1"
+      }
+    }
+  },
+  "env": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1"
+  },
+  "retry": 0,
+  "source_and_prefix_retained": true,
+  "do_not_run_until_root_freeze": true,
+  "parent_IO_is_not_hard_realtime": true
+}

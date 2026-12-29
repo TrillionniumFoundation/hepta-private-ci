@@ -1,0 +1,140 @@
+{
+  "schema": "natural400.image-interval.root-static-review.v1",
+  "packet": "12fa24b752b3ebd16dc87ecd642d3d28af3dee7a",
+  "numeric_equality": [
+    {
+      "file": "image_coordinate_proposal.py",
+      "equal": true
+    },
+    {
+      "file": "image_coordinate_exact_gate.py",
+      "equal": true
+    },
+    {
+      "file": "constant_image_proposal.py",
+      "equal": true
+    }
+  ],
+  "helper_equality": [
+    {
+      "file": "n4_fraction.py",
+      "equal": true
+    },
+    {
+      "file": "n4_return_pack.py",
+      "equal": true
+    },
+    {
+      "file": "n4_retention.py",
+      "equal": true
+    },
+    {
+      "file": "n4_return_reader.py",
+      "equal": true
+    },
+    {
+      "file": "checked_io.py",
+      "equal": true
+    },
+    {
+      "file": "outer_support.py",
+      "equal": true
+    },
+    {
+      "file": "natural400_identity.py",
+      "equal": true
+    },
+    {
+      "file": "natural400_runtime.py",
+      "equal": true
+    },
+    {
+      "file": "ENVIRONMENT_LOCK.json",
+      "equal": true
+    }
+  ],
+  "reviewed_new_sources": [
+    "reference_exp64.py",
+    "qualification_support.py",
+    "qualification_exp_cases.py",
+    "qualification_gate_cases.py",
+    "qualification_failure_cases.py",
+    "qualify_image_intervals.py",
+    "run_interval_qualification.py",
+    "interval_success.py",
+    "execution/supervise.py"
+  ],
+  "proof_checks": {
+    "positive_term_lower_upper_induction": true,
+    "positive_tail_ratio_at_most_four_over_34": true,
+    "negative_outward_reciprocal": true,
+    "three_distinct_empirical_CE_constraints": true,
+    "formed_exact_argument_bit_gate": true,
+    "final_integer_product_static_bit_bounds": true,
+    "independent_fraction64_direct_reference": true,
+    "overlap_is_inconclusive": true,
+    "late_retention_failure_is_not_normal_return": true,
+    "outer_archive_or_terminal_failure_never_passes": true
+  },
+  "planned_counts": {
+    "cases": 18,
+    "direct_exp_invocations": 12,
+    "direct_exp_returns": 5,
+    "gate_invocations": 6,
+    "gate_returns": 4,
+    "expected_error_cases": 9,
+    "reference_calls": 5,
+    "reference_returns": 5,
+    "dyadic_prefixes": 138,
+    "complete_math_answers_in_prefixes": 136,
+    "partial_math_prefixes": 2,
+    "aggregate_prefixes": 6,
+    "directed_divisions_attempted": 9428,
+    "directed_divisions_returned": 9428,
+    "series_stages_returned": 4354,
+    "nested_enclosures_requested": 131,
+    "nested_enclosures_returned": 130,
+    "all_enclosure_entries_derived": 143,
+    "all_enclosure_returns_derived": 135,
+    "keep_calls_before_summary": 199,
+    "keep_calls_after_final_assertion": 201
+  },
+  "resource_contract": {
+    "work_seconds": 60,
+    "child_wait_seconds": 120,
+    "outer_deadline_seconds": 180,
+    "normal_operator_seconds": 210,
+    "cpu_percent": 100,
+    "memory_bytes": 1073741824,
+    "nice": 15,
+    "child_limits": {
+      "RLIMIT_CPU": [
+        75,
+        90
+      ],
+      "RLIMIT_AS": [
+        1073741824,
+        1073741824
+      ],
+      "RLIMIT_FSIZE": [
+        268435456,
+        268435456
+      ],
+      "RLIMIT_CORE": [
+        0,
+        0
+      ]
+    },
+    "raw_cap": 67108864,
+    "archive_cap": 134217728,
+    "outer_archive_cap": 268435456,
+    "min_new_free_disk": 536870912,
+    "four_thread_vars_one": true,
+    "parent_IO_and_scheduling_not_hard_realtime": true
+  },
+  "pure_qualification_not_executed_by_root": true,
+  "natural_owner_or_codec_qualification": false,
+  "hia_multiprecision_execution": false,
+  "source_scope": "Fixed synthetic pure integer/Fraction cases. No bank, natural evaluation, model adoption or new scientific training.",
+  "next": "Require independent peer review, original static job terminal, immutable Git publication/full readback, exact host publication receipt; then the single original normal h qualification request."
+}

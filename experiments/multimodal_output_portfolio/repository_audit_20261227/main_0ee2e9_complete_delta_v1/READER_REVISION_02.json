@@ -1,0 +1,8 @@
+{
+  "schema": "repo-audit.reader-revision.v1",
+  "original_script": "audit_saved_v2.py",
+  "original_result": "saved_review_actual_v2/RESULT.json",
+  "original_failure": "The local lerp projection stores its source identity at source_artifact.sha256; V2 wrongly expected a flat source_artifact_sha256 field.",
+  "correction": "Use the original nested source_artifact.sha256; no change to evidence, checks, candidate, scientific output or thresholds. New reader output directory.",
+  "science_reexecuted": false
+}

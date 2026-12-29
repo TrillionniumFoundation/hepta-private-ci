@@ -1,0 +1,73 @@
+{
+  "cli_provenance": "exact command contract supplied by root; not called by this author",
+  "collect_argv": [
+    "collect",
+    "--request-id",
+    "ndu-kl-portfolio-global-public-29c21622-v2",
+    "--max-bytes",
+    "33554432"
+  ],
+  "direct_normal_argv": [
+    "python3",
+    "-I",
+    "kl_portfolio_once.py",
+    "--output",
+    "first_qualification_v1",
+    "--artifact",
+    "KL_PORTFOLIO_ACTUAL_V1.zip",
+    "--expected-source-sha",
+    "89c0c229ce064242f06ff9100d3e4df8719c73ae4f058f51e3bbae6c5eed1344"
+  ],
+  "execute_argv": [
+    "execute",
+    "--request-id",
+    "ndu-kl-portfolio-global-public-29c21622-v2"
+  ],
+  "formal_plan_must_bind_source_SHA": true,
+  "inspect_argv": [
+    "inspect",
+    "--request-id",
+    "ndu-kl-portfolio-global-public-29c21622-v2"
+  ],
+  "no_argv_file_entry_supported": true,
+  "no_automatic_retry": true,
+  "plan_argv": [
+    "plan",
+    "--provider",
+    "colab",
+    "--account",
+    "qiqian",
+    "--accelerator",
+    "cpu",
+    "--timeout",
+    "600",
+    "--request-id",
+    "ndu-kl-portfolio-global-public-29c21622-v2",
+    "--source",
+    "/workspace/scratch/29c21622cfa1/runtime_hia_ndu_kl_colab_entry_v2/source/kl_portfolio_once.py",
+    "--artifact",
+    "KL_PORTFOLIO_ACTUAL_V1.zip",
+    "--colab-resource-profile",
+    "public-ml-600s-work1g-art32m-v1"
+  ],
+  "prior_failed_request_id": "ndu-kl-portfolio-global-public-29c21622-v1",
+  "raw_total_cap_semantics": "25MiB is prearchive success admission; completed bytes are preserved on excess,not truncated",
+  "request_id": "ndu-kl-portfolio-global-public-29c21622-v2",
+  "root_is_sole_actual_launcher": true,
+  "schema": "ndu.kl-portfolio.formal-once-request.v1",
+  "separate_parent_and_child_CPU_hard_sum": 525,
+  "source": {
+    "bytes": 63457,
+    "path": "/workspace/scratch/29c21622cfa1/runtime_hia_ndu_kl_colab_entry_v2/source/kl_portfolio_once.py",
+    "sha256": "89c0c229ce064242f06ff9100d3e4df8719c73ae4f058f51e3bbae6c5eed1344"
+  },
+  "source_path_to_stage": "/workspace/scratch/29c21622cfa1/runtime_hia_ndu_kl_colab_entry_v2/source/kl_portfolio_once.py",
+  "status": "ENTRY_V2_SOURCE_READY_NO_SCIENTIFIC_START",
+  "success_requires": [
+    "actual normal terminal exit0/full stdout and stderr",
+    "final stdout receipt passed",
+    "original ZIP whole SHA",
+    "all complete typed originals and fixed topcounts",
+    "source before/after identity"
+  ]
+}

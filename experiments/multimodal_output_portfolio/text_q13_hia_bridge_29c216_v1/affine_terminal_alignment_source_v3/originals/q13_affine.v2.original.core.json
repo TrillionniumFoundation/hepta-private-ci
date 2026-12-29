@@ -1,0 +1,276 @@
+{
+  "exports": [
+    "q13_affine"
+  ],
+  "functions": [
+    {
+      "blocks": [
+        {
+          "id": "entry",
+          "ops": [
+            {
+              "args": [],
+              "attrs": {
+                "value": 21203
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "alpha_small",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 32768
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "alpha_full",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "x",
+                "alpha_small"
+              ],
+              "attrs": {},
+              "op": "int.mul.wrap",
+              "out": [
+                {
+                  "name": "small_product",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "x",
+                "alpha_full"
+              ],
+              "attrs": {},
+              "op": "int.mul.wrap",
+              "out": [
+                {
+                  "name": "full_product",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "small",
+                "small_product",
+                "full_product"
+              ],
+              "attrs": {},
+              "op": "select",
+              "out": [
+                {
+                  "name": "product",
+                  "type": "u64"
+                }
+              ]
+            }
+          ],
+          "params": [
+            {
+              "name": "x",
+              "type": "u64"
+            },
+            {
+              "name": "small",
+              "type": "bool"
+            }
+          ],
+          "term": {
+            "op": "ret",
+            "values": [
+              "product"
+            ]
+          }
+        }
+      ],
+      "effects": [],
+      "entry": "entry",
+      "name": "q13_alpha_scale",
+      "params": [
+        {
+          "name": "x",
+          "type": "u64"
+        },
+        {
+          "name": "small",
+          "type": "bool"
+        }
+      ],
+      "returns": [
+        "u64"
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "id": "entry",
+          "ops": [
+            {
+              "args": [],
+              "attrs": {
+                "value": 21203
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "alpha_small",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 8192
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "scale",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "f1",
+                "alpha_small"
+              ],
+              "attrs": {},
+              "op": "compare.eq",
+              "out": [
+                {
+                  "name": "small",
+                  "type": "bool"
+                }
+              ]
+            },
+            {
+              "args": [
+                "f0",
+                "small"
+              ],
+              "attrs": {
+                "function": "q13_alpha_scale"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "scaled_total",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "f2",
+                "scale"
+              ],
+              "attrs": {},
+              "op": "int.mul.wrap",
+              "out": [
+                {
+                  "name": "scaled_base",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "scaled_total",
+                "scaled_base"
+              ],
+              "attrs": {},
+              "op": "int.add.wrap",
+              "out": [
+                {
+                  "name": "result",
+                  "type": "u64"
+                }
+              ]
+            }
+          ],
+          "params": [
+            {
+              "name": "f0",
+              "type": "u64"
+            },
+            {
+              "name": "f1",
+              "type": "u64"
+            },
+            {
+              "name": "f2",
+              "type": "u64"
+            },
+            {
+              "name": "f3",
+              "type": "u64"
+            },
+            {
+              "name": "mask",
+              "type": "u64"
+            },
+            {
+              "name": "affine",
+              "type": "bool"
+            }
+          ],
+          "term": {
+            "op": "ret",
+            "values": [
+              "result"
+            ]
+          }
+        }
+      ],
+      "effects": [],
+      "entry": "entry",
+      "name": "q13_affine",
+      "params": [
+        {
+          "name": "f0",
+          "type": "u64"
+        },
+        {
+          "name": "f1",
+          "type": "u64"
+        },
+        {
+          "name": "f2",
+          "type": "u64"
+        },
+        {
+          "name": "f3",
+          "type": "u64"
+        },
+        {
+          "name": "mask",
+          "type": "u64"
+        },
+        {
+          "name": "affine",
+          "type": "bool"
+        }
+      ],
+      "returns": [
+        "u64"
+      ]
+    }
+  ],
+  "module": "ndu_q13_split_affine_v2",
+  "schema": "hepta.hia.program.v9"
+}

@@ -1,0 +1,76 @@
+{
+  "existing_candidate_patch_sha256": "3bbfb27ed2617242f9e89b468f1a9a12e11c1aeaa1c533067aa2117dd9e0781c",
+  "existing_exact_interfaces": [
+    {
+      "NDU_requirement": "Resolve research state/model/utility/fee/horizon assets from real admitted owners. Do not manufacture a host publication from NDU value or digest alone.",
+      "api": "AgentdIntelligenceInvocationProviderV1::build(identity, record, objective)",
+      "binding": "Host supplies borrowed AgentdCanonicalObjectiveMaterialV1 constructed only on authenticated actual publication path; returned envelope/profile/context must remain exact.",
+      "patch_line": 1719,
+      "source": "retained/patch-runtimefix-3bbfb27ed261.patch"
+    },
+    {
+      "NDU_requirement": "An explicit independently verified mapping is still needed between the admitted global objective semantics and the research C0/CE/fee definition. Raw utility or a hard score is not an Objective publication.",
+      "api": "AgentdCanonicalObjectiveMaterialV1::require_record / require_inputs",
+      "binding": "Full record/admission/authentication, compiled objective semantic bytes, ObjectiveFunctionV1 digest, profile/revision, publication and DENY_ALL posture.",
+      "source": "added_sources/codex-rs/hepta-agentd/src/objective_canonical_input.rs"
+    },
+    {
+      "NDU_requirement": "Use actual admissible candidate payloads and actual observed costs. Native values or gradients cannot be relabeled as calibrated prompt gains or authority.",
+      "api": "current_prompt_registry / enumerate_prompt_candidates",
+      "binding": "Same actual Prompt owner, authenticated objective/model-tuple identity, expected snapshot, current registry and time, finite enumeration; no adoption/FinalUse right.",
+      "source": "added_sources/codex-rs/hepta-agentd/src/objective_canonical_input.rs"
+    },
+    {
+      "NDU_requirement": "Keep time units explicit. Do not quantize a fixed research model h into this runtime clock or count metadata-only enumeration as a full native utility evaluation.",
+      "api": "require_live_objective_deadline / PreparationDeadline::cap",
+      "binding": "Durable microseconds floor to runtime milliseconds; expired reject; min of budget and durable deadline.",
+      "source": "added_sources/codex-rs/hepta-agentd/src/objective_deadline.rs"
+    }
+  ],
+  "implemented_adapter": false,
+  "not_implemented_or_claimed": [
+    "Complete seven-owner canonical production provider",
+    "Research 400-state/native C0 serialized directly as runtime RunSnapshot",
+    "Hard codec derivative",
+    "Global wall/CPU/cost guarantee inferred from owner_timeout",
+    "CI or Rust type-check success for any new proposal"
+  ],
+  "schema": "ndu.objective.global-interface-review.v1",
+  "source_proved_integration_limits_not_attributed_to_35_failures": [
+    {
+      "counterexample_scope": "A provider may spend finite CPU/wall longer than the later request budget before returning; a later deadline rejection cannot refund the work.",
+      "fact": "provider.build is synchronous and is called before runner.prepare_for_run_start's owner_timeout region.",
+      "id": "I01",
+      "patch_lines": [
+        1718,
+        1719,
+        1720
+      ],
+      "required_followup": "Review the separately retained budget-v3 original when available; explicitly meter/bound provider preparation and retain its return/error. Do not claim the present timeout covers all global NDU preparation.",
+      "source": "retained/patch-runtimefix-3bbfb27ed261.patch"
+    },
+    {
+      "fact": "Timeout calls abort on the owner worker handle; SOURCE_TEST_BINDING explicitly states that already-running spawn_blocking work is not forcibly stopped.",
+      "id": "I02",
+      "patch_lines": [
+        125,
+        133,
+        136
+      ],
+      "required_followup": "Cooperative bounded work or a separately supervised worker is needed for a true process/resource bound; retain unknown/late return frontier rather than claiming no work happened.",
+      "source": "retained/patch-runtimefix-3bbfb27ed261.patch"
+    },
+    {
+      "fact": "A new clock-expiry branch appears after successful start_run and before attach_context.",
+      "id": "I03",
+      "not_proven": "The old run owner's full mutation/rollback/reconciliation implementation was not obtained; this is not classified as a demonstrated semantic regression.",
+      "patch_lines": [
+        1751,
+        1757,
+        1758
+      ],
+      "required_followup": "Inspect the real run-owner state transition and require an explicit observable partial-admission/cleanup contract if expiry crosses this boundary; do not invent an unavailable abort API.",
+      "source": "retained/patch-runtimefix-3bbfb27ed261.patch"
+    }
+  ]
+}

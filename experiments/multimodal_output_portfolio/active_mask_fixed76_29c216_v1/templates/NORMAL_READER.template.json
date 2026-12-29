@@ -1,0 +1,31 @@
+{
+  "host": "rog",
+  "executable": "/usr/bin/python3.14",
+  "args": [
+    "-I",
+    "-B",
+    "-u",
+    "/home/qian-qi/work/ndu-active-mask-fixed76-29c21622-v1/source_package/source/verify_saved.py",
+    "--root",
+    "/home/qian-qi/work/ndu-active-mask-fixed76-29c21622-v1/source_package",
+    "--source-sha",
+    "<ACTUAL_SOURCE_SHA256>",
+    "--binding",
+    "/home/qian-qi/work/ndu-active-mask-fixed76-29c21622-v1/reader_controls/READER_BINDING.json",
+    "--binding-sha",
+    "<ACTUAL_READER_BINDING_SHA256>",
+    "--output",
+    "/home/qian-qi/work/ndu-active-mask-fixed76-29c21622-v1/first_saved_readback_v1"
+  ],
+  "cwd": "/home/qian-qi/work/ndu-active-mask-fixed76-29c21622-v1",
+  "env": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "cpu_quota_percent": 100,
+  "memory_max_bytes": 3221225472,
+  "nice": 15,
+  "timeout_seconds": 3900,
+  "idempotency_key": "ndu-active-mask-saved-readback-29c21622-v1"
+}

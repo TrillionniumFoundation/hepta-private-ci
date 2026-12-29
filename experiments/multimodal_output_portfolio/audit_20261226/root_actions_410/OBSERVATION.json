@@ -1,0 +1,337 @@
+{
+  "schema": "hepta.ndu.actions-observation.v1",
+  "commit": "2b214a4c1559891a0e728abf638311585ad1e3db",
+  "read_after_source_publication": true,
+  "runs": [
+    {
+      "id": 51980429492,
+      "name": "Hepta architecture convergence",
+      "status": "pending",
+      "conclusion": null,
+      "path": ".github/workflows/hepta-architecture-convergence.yml",
+      "created_at": "2026-12-26T17:10:08Z",
+      "updated_at": "2026-12-26T17:10:09Z"
+    },
+    {
+      "id": 51980429461,
+      "name": "blocking-ci",
+      "status": "queued",
+      "conclusion": null,
+      "path": ".github/workflows/blocking-ci.yml",
+      "created_at": "2026-12-26T17:10:08Z",
+      "updated_at": "2026-12-26T17:10:09Z"
+    },
+    {
+      "id": 51980429375,
+      "name": "v8-canary",
+      "status": "pending",
+      "conclusion": null,
+      "path": ".github/workflows/v8-canary.yml",
+      "created_at": "2026-12-26T17:10:07Z",
+      "updated_at": "2026-12-26T17:10:09Z"
+    },
+    {
+      "id": 51980421668,
+      "name": "PR #8806",
+      "status": "queued",
+      "conclusion": null,
+      "path": "dynamic/github-code-scanning/codeql",
+      "created_at": "2026-12-26T17:10:04Z",
+      "updated_at": "2026-12-26T17:10:04Z"
+    }
+  ],
+  "jobs": [
+    {
+      "run_id": 51980429492,
+      "total_count": 0,
+      "jobs": []
+    },
+    {
+      "run_id": 51980429461,
+      "total_count": 3,
+      "jobs": [
+        {
+          "id": 160715392926,
+          "run_id": 51980429461,
+          "workflow_name": "blocking-ci",
+          "head_branch": "research/ndu-output-control-20261225-29c216",
+          "run_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/runs/51980429461",
+          "run_attempt": 1,
+          "node_id": "CR_kwDOTrgxoM8AAAAla2JHng",
+          "head_sha": "2b214a4c1559891a0e728abf638311585ad1e3db",
+          "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/jobs/160715392926",
+          "html_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/51980429461/job/160715392926",
+          "status": "queued",
+          "conclusion": null,
+          "created_at": "2026-12-26T17:10:09Z",
+          "started_at": "2026-12-26T17:10:09Z",
+          "completed_at": null,
+          "name": "Select blocking CI scope",
+          "steps": [],
+          "check_run_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/check-runs/160715392926",
+          "labels": [
+            "ubuntu-24.04-arm"
+          ],
+          "runner_id": 0,
+          "runner_name": "",
+          "runner_group_id": 0,
+          "runner_group_name": ""
+        },
+        {
+          "id": 160715393213,
+          "run_id": 51980429461,
+          "workflow_name": "blocking-ci",
+          "head_branch": "research/ndu-output-control-20261225-29c216",
+          "run_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/runs/51980429461",
+          "run_attempt": 1,
+          "node_id": "CR_kwDOTrgxoM8AAAAla2JIvQ",
+          "head_sha": "2b214a4c1559891a0e728abf638311585ad1e3db",
+          "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/jobs/160715393213",
+          "html_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/51980429461/job/160715393213",
+          "status": "queued",
+          "conclusion": null,
+          "created_at": "2026-12-26T17:10:09Z",
+          "started_at": "2026-12-26T17:10:09Z",
+          "completed_at": null,
+          "name": "Codespell / Check for spelling errors",
+          "steps": [],
+          "check_run_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/check-runs/160715393213",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "runner_id": 0,
+          "runner_name": "",
+          "runner_group_id": 0,
+          "runner_group_name": ""
+        },
+        {
+          "id": 160715393278,
+          "run_id": 51980429461,
+          "workflow_name": "blocking-ci",
+          "head_branch": "research/ndu-output-control-20261225-29c216",
+          "run_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/runs/51980429461",
+          "run_attempt": 1,
+          "node_id": "CR_kwDOTrgxoM8AAAAla2JI_g",
+          "head_sha": "2b214a4c1559891a0e728abf638311585ad1e3db",
+          "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/jobs/160715393278",
+          "html_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/51980429461/job/160715393278",
+          "status": "queued",
+          "conclusion": null,
+          "created_at": "2026-12-26T17:10:09Z",
+          "started_at": "2026-12-26T17:10:09Z",
+          "completed_at": null,
+          "name": "Blob size policy / Blob size policy",
+          "steps": [],
+          "check_run_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/check-runs/160715393278",
+          "labels": [
+            "ubuntu-24.04"
+          ],
+          "runner_id": 0,
+          "runner_name": "",
+          "runner_group_id": 0,
+          "runner_group_name": ""
+        }
+      ]
+    },
+    {
+      "run_id": 51980429375,
+      "total_count": 1,
+      "jobs": [
+        {
+          "id": 160715391255,
+          "run_id": 51980429375,
+          "workflow_name": "v8-canary",
+          "head_branch": "research/ndu-output-control-20261225-29c216",
+          "run_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/runs/51980429375",
+          "run_attempt": 1,
+          "node_id": "CR_kwDOTrgxoM8AAAAla2JBFw",
+          "head_sha": "2b214a4c1559891a0e728abf638311585ad1e3db",
+          "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/jobs/160715391255",
+          "html_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/51980429375/job/160715391255",
+          "status": "queued",
+          "conclusion": null,
+          "created_at": "2026-12-26T17:10:09Z",
+          "started_at": "2026-12-26T17:10:09Z",
+          "completed_at": null,
+          "name": "metadata",
+          "steps": [],
+          "check_run_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/check-runs/160715391255",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "runner_id": 0,
+          "runner_name": "",
+          "runner_group_id": 0,
+          "runner_group_name": ""
+        }
+      ]
+    },
+    {
+      "run_id": 51980421668,
+      "total_count": 5,
+      "jobs": [
+        {
+          "id": 160715370755,
+          "run_id": 51980421668,
+          "workflow_name": "PR #8806",
+          "head_branch": "refs/pull/8806/head",
+          "run_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/runs/51980421668",
+          "run_attempt": 1,
+          "node_id": "CR_kwDOTrgxoM8AAAAla2HxAw",
+          "head_sha": "2b214a4c1559891a0e728abf638311585ad1e3db",
+          "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/jobs/160715370755",
+          "html_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/51980421668/job/160715370755",
+          "status": "queued",
+          "conclusion": null,
+          "created_at": "2026-12-26T17:10:06Z",
+          "started_at": "2026-12-26T17:10:06Z",
+          "completed_at": null,
+          "name": "Analyze (c-cpp)",
+          "steps": [],
+          "check_run_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/check-runs/160715370755",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "runner_id": 0,
+          "runner_name": "",
+          "runner_group_id": 0,
+          "runner_group_name": ""
+        },
+        {
+          "id": 160715370924,
+          "run_id": 51980421668,
+          "workflow_name": "PR #8806",
+          "head_branch": "refs/pull/8806/head",
+          "run_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/runs/51980421668",
+          "run_attempt": 1,
+          "node_id": "CR_kwDOTrgxoM8AAAAla2HxrA",
+          "head_sha": "2b214a4c1559891a0e728abf638311585ad1e3db",
+          "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/jobs/160715370924",
+          "html_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/51980421668/job/160715370924",
+          "status": "queued",
+          "conclusion": null,
+          "created_at": "2026-12-26T17:10:06Z",
+          "started_at": "2026-12-26T17:10:06Z",
+          "completed_at": null,
+          "name": "Analyze (javascript-typescript)",
+          "steps": [],
+          "check_run_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/check-runs/160715370924",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "runner_id": 0,
+          "runner_name": "",
+          "runner_group_id": 0,
+          "runner_group_name": ""
+        },
+        {
+          "id": 160715371083,
+          "run_id": 51980421668,
+          "workflow_name": "PR #8806",
+          "head_branch": "refs/pull/8806/head",
+          "run_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/runs/51980421668",
+          "run_attempt": 1,
+          "node_id": "CR_kwDOTrgxoM8AAAAla2HySw",
+          "head_sha": "2b214a4c1559891a0e728abf638311585ad1e3db",
+          "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/jobs/160715371083",
+          "html_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/51980421668/job/160715371083",
+          "status": "queued",
+          "conclusion": null,
+          "created_at": "2026-12-26T17:10:06Z",
+          "started_at": "2026-12-26T17:10:06Z",
+          "completed_at": null,
+          "name": "Analyze (python)",
+          "steps": [],
+          "check_run_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/check-runs/160715371083",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "runner_id": 0,
+          "runner_name": "",
+          "runner_group_id": 0,
+          "runner_group_name": ""
+        },
+        {
+          "id": 160715371119,
+          "run_id": 51980421668,
+          "workflow_name": "PR #8806",
+          "head_branch": "refs/pull/8806/head",
+          "run_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/runs/51980421668",
+          "run_attempt": 1,
+          "node_id": "CR_kwDOTrgxoM8AAAAla2Hybw",
+          "head_sha": "2b214a4c1559891a0e728abf638311585ad1e3db",
+          "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/jobs/160715371119",
+          "html_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/51980421668/job/160715371119",
+          "status": "queued",
+          "conclusion": null,
+          "created_at": "2026-12-26T17:10:06Z",
+          "started_at": "2026-12-26T17:10:06Z",
+          "completed_at": null,
+          "name": "Analyze (rust)",
+          "steps": [],
+          "check_run_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/check-runs/160715371119",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "runner_id": 0,
+          "runner_name": "",
+          "runner_group_id": 0,
+          "runner_group_name": ""
+        },
+        {
+          "id": 160715371120,
+          "run_id": 51980421668,
+          "workflow_name": "PR #8806",
+          "head_branch": "refs/pull/8806/head",
+          "run_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/runs/51980421668",
+          "run_attempt": 1,
+          "node_id": "CR_kwDOTrgxoM8AAAAla2HycA",
+          "head_sha": "2b214a4c1559891a0e728abf638311585ad1e3db",
+          "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/jobs/160715371120",
+          "html_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/51980421668/job/160715371120",
+          "status": "queued",
+          "conclusion": null,
+          "created_at": "2026-12-26T17:10:06Z",
+          "started_at": "2026-12-26T17:10:06Z",
+          "completed_at": null,
+          "name": "Analyze (actions)",
+          "steps": [],
+          "check_run_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/check-runs/160715371120",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "runner_id": 0,
+          "runner_name": "",
+          "runner_group_id": 0,
+          "runner_group_name": ""
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "runs": 4,
+    "returned_jobs": 9,
+    "all_returned_jobs_queued": true,
+    "all_runner_ids_zero": true,
+    "all_steps_empty": true,
+    "head_in_progress_or_success": false
+  },
+  "workflow_sources": [
+    {
+      "path": ".github/workflows/blocking-ci.yml",
+      "sha": "a37c11e515baeaf8f10ca149d7244e471c8a23ea",
+      "review_scope": "Trigger, concurrency and runner routing; not full fresh review of all commands."
+    },
+    {
+      "path": ".github/workflows/hepta-architecture-convergence.yml",
+      "sha": "6164b484aea89ecaf735da406907b7fc43ab43fc",
+      "review_scope": "Trigger, concurrency and runner routing; not full fresh review of all commands."
+    },
+    {
+      "path": ".github/workflows/v8-canary.yml",
+      "sha": "f6d15a951696607b4a7b03b8dc9e58c74334e2f4",
+      "review_scope": "Trigger, concurrency and runner routing; not full fresh review of all commands."
+    }
+  ],
+  "scope": "Read-only observation. Queued API started_at fields do not demonstrate execution when runner_id=0 and steps empty. No rerun, cancellation, runner-label, permission, billing or workflow-control mutation. Cause of unassigned runners remains unestablished."
+}

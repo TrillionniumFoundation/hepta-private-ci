@@ -1,0 +1,151 @@
+{
+  "checks": {
+    "normal": true,
+    "result": true,
+    "counts": true,
+    "retention": true,
+    "scope": true,
+    "process": true,
+    "execution": true,
+    "archive": true,
+    "full_result": true
+  },
+  "normal_job": "1a2b1d37f75-d253-2e683",
+  "source_commit": "e01ef380339d01bd6e3c8c7b5e86be3950da7878",
+  "result": {
+    "metadata": {
+      "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gid": 1000,
+      "link_count": 1,
+      "metadata_platform": "linux",
+      "mode": 384,
+      "uid": 1000,
+      "xattr_names": [],
+      "xattr_sha256": {}
+    },
+    "mode": 384,
+    "path": "/home/qian-qi/work/ndu-natural400-fixed-text-29c21622-20261226-v1/first_qualification_v1/science/RESULT.json",
+    "sha256": "0d37279d633963dec5ffddda27d08c2bfba676a5ac2d95a8bdd8c106101e42a7",
+    "size": 4442,
+    "version": "66306:35921848:4442:1798279785214908222:1798279785214908222"
+  },
+  "actual_counts": {
+    "distance_returns": 524,
+    "exp_returns": 760,
+    "expected_sink_failures": 1,
+    "fsum_returns": 95,
+    "reference_returns": 2674,
+    "refusals": 20
+  },
+  "retainer": {
+    "callbacks_entered": 12076,
+    "captures_acknowledged": 12076,
+    "checks_received": 3719,
+    "false_checks": 0,
+    "final_algorithm_counts": {
+      "distance_returns": 524,
+      "exp_returns": 760,
+      "expected_sink_failures": 1,
+      "fsum_returns": 95,
+      "reference_returns": 2674,
+      "refusals": 20
+    },
+    "last_callback": {
+      "capture_acknowledged": true,
+      "name": "text_012076",
+      "sequence": 12076,
+      "tag": "complete_function_return"
+    },
+    "returned_values_observed_at_callback": {
+      "distance_returns": 524,
+      "exp_returns": 760,
+      "fsum_returns": 95,
+      "reference_returns": 2674,
+      "refusal_exceptions": 20,
+      "sink_exception_records": 1
+    },
+    "tag_counts": {
+      "call_intent": 3194,
+      "call_return": 3194,
+      "check": 3719,
+      "complete_function_return": 1,
+      "nested.cohort_request": 3,
+      "nested.exact_candidate_return": 95,
+      "nested.exact_cohort_return": 1,
+      "nested.f64_candidate_return": 95,
+      "nested.levenshtein_request": 10,
+      "nested.levenshtein_return": 10,
+      "nested.primitive_intent": 855,
+      "nested.primitive_return": 855,
+      "nested.proposal_return": 1,
+      "qualification_return": 1,
+      "refusal_exception": 20,
+      "refusal_intent": 20,
+      "sink_failure_intent": 1,
+      "sink_failure_observed": 1
+    },
+    "unobserved_function_work_is_not_inferred": true
+  },
+  "groups": [
+    {
+      "comparisons": 1530,
+      "contexts": 510,
+      "name": "G01_exhaustive_small_grid",
+      "passed": true
+    },
+    {
+      "comparisons": 376,
+      "contexts": 4,
+      "name": "G02_boundaries_all94",
+      "passed": true
+    },
+    {
+      "candidate_rows": 760,
+      "name": "G03_full8_exact_and_f64_proposal",
+      "passed": true,
+      "real_bank_rows": 0
+    },
+    {
+      "cases": 3,
+      "exp_calls": 0,
+      "name": "G04_incumbent_then_ascii_ties",
+      "passed": true
+    },
+    {
+      "actual_head_calls": 0,
+      "cases": 2,
+      "name": "G05_constant_head_descriptors",
+      "passed": true
+    },
+    {
+      "cases": 20,
+      "name": "G06_contract_refusals",
+      "passed": true
+    },
+    {
+      "cases": 1,
+      "durable_filesystem_fault_test": false,
+      "name": "G07_return_prefix_failure",
+      "passed": true
+    }
+  ],
+  "work_wall_seconds": 26.280053219990805,
+  "outer_wall_seconds": 27.417854889994487,
+  "outer_archive": {
+    "archive": "/home/qian-qi/work/ndu-natural400-fixed-text-29c21622-20261226-v1/first_qualification_v1.original.zip",
+    "archive_compression": "ZIP_STORED",
+    "archive_record": {
+      "bytes": 60608606,
+      "sha256": "795ea4c349fe8e76fcf5d21f7f419fcd87049993df5a901c550e97becea4e71d"
+    },
+    "archive_verification_does_not_read_entire_large_members_into_memory": true,
+    "errors": [],
+    "full_member_sha_and_eof_crc_checked": true,
+    "manifest_members": 61,
+    "partial_files_are_retained": true,
+    "payload_files": 60,
+    "preservation_passed": true,
+    "within_fixed_cap": true
+  },
+  "limitation": "Pure synthetic qualification; no real bank position, owner, output improvement or underlying real exponential argmin claim"
+}

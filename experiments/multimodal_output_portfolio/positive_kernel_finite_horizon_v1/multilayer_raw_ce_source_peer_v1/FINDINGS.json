@@ -1,0 +1,52 @@
+{
+  "schema": "ndu.multilayer-ce.independent-peer-findings.v1",
+  "conclusion": "NO_DETERMINATE_BLOCKER_WITHIN_REVIEWED_CONDITIONAL_SOURCE_SCOPE",
+  "required_changes_to_frozen_source": [],
+  "originals_modified": false,
+  "candidate_imports": 0,
+  "candidate_or_dependency_numerical_calls": 0,
+  "scientific_cases_executed": 0,
+  "findings": [
+    {
+      "id": "F01",
+      "classification": "FUTURE_EXECUTOR_RETENTION_REQUIREMENT_NOT_CURRENT_SOURCE_BLOCKER",
+      "source": "source/raw_ce_composition.py",
+      "locations": ["_lse_seven", "_context_box", "CompositionFailure", "compose_finite_graph exception boundary"],
+      "fact": "Failure records preserve completed nodes and current input, not all already-returned primitive calls inside the current failing node.",
+      "required_future_boundary": "If actual qualification promises every primitive return, journal original request/return/exception at the admitted backend boundary. Do not infer failure-call counts from success counts or completed_nodes alone.",
+      "current_failure_claim_rejected": false,
+      "counterexample_executed": false
+    },
+    {
+      "id": "F02",
+      "classification": "EXPLICIT_CONDITIONAL_PHYSICAL_PREMISES",
+      "fact": "Full-state graph, same true terminal/fee, common monotonic domain, frozen laws/policies and local errors are external premises. The supplied Fraction values and schema do not certify them.",
+      "source_flags_truthful": true,
+      "physical_certificate_accepted": false,
+      "production_IEEE_enclosure_accepted": false
+    },
+    {
+      "id": "F03",
+      "classification": "NEW_CONTEXT_EXTENSION_NOT_EXECUTED",
+      "fact": "The 6/7-term LSE endpoint composition is mathematically valid; all four constituent calls must independently pass the original span gate. Prior single-call qualification does not establish new composite width or actual completion.",
+      "source_change_needed": false,
+      "numerical_qualification_accepted": false
+    },
+    {
+      "id": "F04",
+      "classification": "STRUCTURE_LIMITS_ARE_NOT_RESOURCE_OR_PROVENANCE_CERTIFICATES",
+      "fact": "The 64-node/7-context/16-successor limits and exact types do not bound arbitrary Fraction bit length or authenticate node identity. Root/reachability checks occur after prior pure calculations; rejection must preserve that prefix.",
+      "current_contract_discloses_limit": true,
+      "new_resource_test_run": false
+    }
+  ],
+  "supported_source_conclusions": [
+    "normalized and signed raw reference problems remain distinct",
+    "gamma is only used for control decisions, not fixed-context mixing",
+    "raw differences are not clipped to zero and only-Stop raw returns retain local offset",
+    "child raw offsets enter policy radii before parent local-action propagation",
+    "same true current common fee cancels direct comparison while fee uncertainty remains in propagated absolute radii",
+    "all LSE/CE success returns are represented in the returned conditional graph",
+    "two frozen backend dependencies are byte-identical to their named original sources"
+  ]
+}

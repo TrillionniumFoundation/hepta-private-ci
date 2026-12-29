@@ -1,0 +1,85 @@
+{
+  "schema": "hepta-cloud-preflight-audit-summary-v1",
+  "observations": [
+    {
+      "provider": "colab",
+      "route_index": 0,
+      "observed_at_utc": "2026-12-25T13:30:54.112791+00:00",
+      "exit_code": 0
+    },
+    {
+      "provider": "kaggle",
+      "route_index": 0,
+      "observed_at_utc": "2026-12-25T13:30:49.194352+00:00",
+      "exit_code": 4,
+      "ready": false,
+      "authorization_verified": false,
+      "quota_checked": false,
+      "error": {
+        "code": "HTTP_ERROR",
+        "details": {
+          "api_error_code": 401,
+          "api_error_status": "UNAUTHENTICATED",
+          "http_status": 401,
+          "remote_effect_unknown": true,
+          "rpc_action": "refresh"
+        },
+        "message": "Kaggle HTTP request failed."
+      }
+    },
+    {
+      "provider": "colab",
+      "route_index": 1,
+      "observed_at_utc": "2026-12-25T13:30:53.993913+00:00",
+      "exit_code": 0
+    },
+    {
+      "provider": "kaggle",
+      "route_index": 1,
+      "observed_at_utc": "2026-12-25T13:30:49.105167+00:00",
+      "exit_code": 4,
+      "ready": false,
+      "authorization_verified": false,
+      "quota_checked": false,
+      "error": {
+        "code": "HTTP_ERROR",
+        "details": {
+          "api_error_code": 401,
+          "api_error_status": "UNAUTHENTICATED",
+          "http_status": 401,
+          "remote_effect_unknown": true,
+          "rpc_action": "refresh"
+        },
+        "message": "Kaggle HTTP request failed."
+      }
+    },
+    {
+      "provider": "colab",
+      "route_index": 2,
+      "observed_at_utc": "2026-12-25T13:30:54.592065+00:00",
+      "exit_code": 0
+    },
+    {
+      "provider": "kaggle",
+      "route_index": 2,
+      "observed_at_utc": "2026-12-25T13:30:49.176020+00:00",
+      "exit_code": 4,
+      "ready": false,
+      "authorization_verified": false,
+      "quota_checked": false,
+      "error": {
+        "code": "HTTP_ERROR",
+        "details": {
+          "api_error_code": 401,
+          "api_error_status": "UNAUTHENTICATED",
+          "http_status": 401,
+          "remote_effect_unknown": true,
+          "rpc_action": "refresh"
+        },
+        "message": "Kaggle HTTP request failed."
+      }
+    }
+  ],
+  "preflight_does_not_guarantee_allocation": true,
+  "actual_public_qualification_commit": "2da76ba2706f226b9183ca3a16e3c7d138e5cf9d"
+}

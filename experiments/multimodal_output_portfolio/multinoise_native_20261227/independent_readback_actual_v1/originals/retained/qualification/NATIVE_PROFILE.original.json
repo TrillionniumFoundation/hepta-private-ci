@@ -1,0 +1,142 @@
+{
+  "cfl_comparison": {
+    "implementation": "dyadic.rs",
+    "inequality": "exact <= including equality",
+    "intermediate": "u128 multiply-and-carry",
+    "limb_bits": 64,
+    "limbs": 3,
+    "numerator_bits_max": 166,
+    "scope": "Only admitted input binary rationals; no general-purpose big integer API"
+  },
+  "derivative_scope": {
+    "IEEE_program_AD": false,
+    "ell": "independent; any upstream dependence must be added once by caller",
+    "h": "fixed, not requested",
+    "hard_codec_gradient": false,
+    "implicit_real_formula_at_F64_root": true,
+    "outside_fee": "not included; caller applies fee once with fee_bar=-seed"
+  },
+  "domain": {
+    "beta": [
+      "0",
+      "1"
+    ],
+    "children": [
+      "-8",
+      "8"
+    ],
+    "ell": [
+      "-8",
+      "8"
+    ],
+    "exact_input_cfl": "16*m*exact_f64(nu)^2*exact_f64(h)<=27",
+    "h": [
+      "2^-16",
+      "1"
+    ],
+    "kappa": [
+      "0",
+      "1"
+    ],
+    "m": [
+      1,
+      8
+    ],
+    "nu": [
+      "0",
+      "1"
+    ],
+    "seed": [
+      "-65536",
+      "65536"
+    ]
+  },
+  "equation": "(1+beta*h)y+kappa*h*y^3=mean(children)+h*ell-nu*h*R(z)",
+  "floating_derivative_gate": {
+    "all_returned_numeric": "finite before numerical admission; complete originals returned even if numerical check rejects",
+    "negative_child": "reject strict <0; do not clip; exact zero allowed",
+    "negative_seed": "nonpositive bars allowed/checked",
+    "unit_sum": "abs(sum-1/D)<=64*epsilon*(1+abs(1/D))",
+    "vjp_sum": "abs(sum-seed/D)<=64*epsilon*(1+abs(seed/D))"
+  },
+  "language": "Rust 2021, std only, standalone; no Cargo/network/external crate or HIA registration",
+  "layout": {
+    "children": [
+      "m",
+      2
+    ],
+    "coefficients": [
+      "ell",
+      "beta",
+      "kappa",
+      "nu"
+    ],
+    "endianness": "IEEE754 binary64 bits in 16 lowercase hex; words do not change model h",
+    "max_actions": 8,
+    "optional_batch_implemented": false,
+    "sign_axis": [
+      "plus",
+      "minus"
+    ]
+  },
+  "max": {
+    "mode": "FIRST_MAX_LOWEST_INDEX",
+    "no_isclose": true,
+    "real_winner_certified": false,
+    "scope": "F64 branch choice; at exact real tie one Clarke selection, not all directional derivatives",
+    "shared_input_aliases": "full per-action bars returned; caller scatter-adds genuine shared slots once",
+    "ties": "numeric equality including signed zero; preserve chosen root word"
+  },
+  "numeric_profile": "ndu.native-multinoise-direct-stencil-c0.f64-shadow.v1",
+  "parent_frozen_abi": {
+    "bytes": 10014,
+    "path": "/workspace/scratch/29c21622cfa1/runtime_hia_multinoise_c0_vjp_v1/ABI_CONTRACT.json",
+    "sha256": "a330e5969622bad869b2a28c8e799c7b59abdc17a458f1467a6ed8cef93b8fa6"
+  },
+  "parent_frozen_theory": {
+    "bytes": 11723,
+    "path": "/workspace/scratch/29c21622cfa1/runtime_hia_multinoise_c0_vjp_v1/THEORY_ZH.md",
+    "sha256": "5dfc2cd4887b4bbfdf113b57f15c97ff2274526fc536127f04041df44120afe7"
+  },
+  "risk": {
+    "component": "sum_j tanh(z_j)^2",
+    "libm_semantics": "Ordinary std/libm F64; underflow/rounding possible, no complete IEEE derivative or error certificate.",
+    "radial": "tanh(hypot_fold(z))^2",
+    "radial_zero": "norm==0 => g vector 0 before any division",
+    "sech2": "4 exp(-2|x|)/(1+exp(-2|x|))^2",
+    "small_radius": "hypot fold; no threshold clipping"
+  },
+  "root": {
+    "algorithm": "std-f64-fixed64-bisection.v1",
+    "initial_bound": "abs(rhs)/(1+beta*h)",
+    "interval_or_residual_certificate": false,
+    "iterations": 64,
+    "ordinary_residual_limit": 1e-12,
+    "relation_to_old_numeric": "Independent new native implementation; original manufactured 48-step algorithm/source/thresholds unchanged."
+  },
+  "schema": "ndu.multinoise.native-reference-profile.v1",
+  "status": "SOURCE_ONLY_UNCOMPILED_UNEXECUTED",
+  "transport": {
+    "authority": "DENY_ALL",
+    "commands_max": 4096,
+    "consecutive_sequence": true,
+    "contexts_max": 1024,
+    "line_bytes_max": 32768,
+    "max_vjp_per_primal": 1,
+    "request_schema": "ndu.multinoise.request.v1",
+    "request_sha": "canonical ASCII JSON without LF; original file SHA includes LF",
+    "response_schema": "ndu.multinoise.response.v1",
+    "source_profile_pins": "compiled option_env, HELLO and each numerical request must match"
+  },
+  "worker_cap_proposal": {
+    "AS_bytes": 134217728,
+    "qualification_execution_authorized_now": false,
+    "single_future_session_CPU_soft_hard": [
+      20,
+      25
+    ],
+    "stdin_stdout_caps_each_bytes": 134217728,
+    "wall_seconds": 30
+  },
+  "z": "(child_plus-child_minus)/(2*sqrt(m*h))"
+}

@@ -1,0 +1,60 @@
+{
+  "schema": "hepta.fixed-commit-acquisition.v2.author-static-review",
+  "scope": "Source and byte/delta review only; no Python AST/compile, fetch, checkout, import, SMT or native execution for this candidate.",
+  "base_commit": "4bf0efd98e127f967fa19c9b43bbd3c56bedee36",
+  "base_source_manifest_sha256": "c111632386f3fbad68488c75ee1474c8333728fa76c26728dba3606af7fd96b2",
+  "new_source_manifest_sha256": "f6953020a77e1d780e7efb25b7a66bc52ab53175be2c1378fcc367f57948df2d",
+  "base_nine_members_verified_against_immutable_git": true,
+  "new_nine_members_byte_bound": true,
+  "acquire_code_change_count": 7,
+  "inverse_seven_literal_substitutions_reconstruct_old_code_exactly": true,
+  "unchanged_code_and_binding_files": [
+    {
+      "name": "BASE_SOURCE_IDENTITIES.json",
+      "bytes": 1968,
+      "sha256": "c12c0e4e4dfc1c13eb2d05566a82baf96c5059c9472c7a7020b076935704810b"
+    },
+    {
+      "name": "acquisition_io.py",
+      "bytes": 4654,
+      "sha256": "16eaf06eaa934f80c309413cb461ec09550832178f2519416bc5e3c1e5a6b665"
+    },
+    {
+      "name": "runtime_job_identity.py",
+      "bytes": 2016,
+      "sha256": "24ddf7de55b24e6840ee7e319bf4a9c837031d600319255746b44851978c7689"
+    },
+    {
+      "name": "tracked_bytes.py",
+      "bytes": 3996,
+      "sha256": "f75e47976ae545c8523a903ff7c0f34874e996b3fe33ece6376d1f488f84eb3d"
+    }
+  ],
+  "retained_failures": {
+    "prior_fetch_returned_sha256": "f973f3c27ffc2963236adcb4027d6921a14b20b12aa1e97fb35ae61fe8c9a98d",
+    "prior_execution_sha256": "2bc5812e7501121309f6071f49dd742b7fb119ed5f4d85b301221a8cd5959f4d",
+    "prior_receipt_sha256": "40bfe2eb007de931de82f6340effa1c1a166484c2cb030855f9939afc9ebce20",
+    "prior_pack_not_reused": true
+  },
+  "passed_static_claims": [
+    "The target full commit and tree, 4515 tracked paths and 133077868 bytes are unchanged.",
+    "Git commands, credentials/helper behavior and all environment/host/source identity gates are unchanged.",
+    "The sole operational change is a fresh task identity and bounded 270-to-1800 work/300-to-1860 outer wait; this is a new reviewed acquisition attempt after a known failure.",
+    "No bad pack, API-only source subset, HEAD rewrite, sparse checkout or old directory is used to satisfy the clean full-checkout gate.",
+    "Non-time resource caps and return-before-assert/finalization behavior are unchanged.",
+    "Original history and all seven read-only discovery terminals are separately retained, including initial metadata refusals and capped/unknown probes."
+  ],
+  "limits": [
+    "Successful Git acquisition is not established and a larger finite budget does not guarantee completion.",
+    "The declared 1860-second outer timeout must be present in the actual normal h request; source fields alone are not enforcement proof.",
+    "The 60-second difference is not a hard bound on archive/finalization I/O; preserve a hard-killed durable prefix rather than reporting complete archive.",
+    "Normal Git credential/helper internals are neither inspected nor disabled; no claim is made about socket-level count.",
+    "No existing HIA environment, loaded owner or service profile was repaired or changed.",
+    "Python syntax was not newly parsed/compiled for v2. Root may perform a separately recorded static materialization before acquisition."
+  ],
+  "source_only": true,
+  "python_execution": 0,
+  "new_git_fetch": 0,
+  "new_checkout": 0,
+  "scientific_calls": 0
+}

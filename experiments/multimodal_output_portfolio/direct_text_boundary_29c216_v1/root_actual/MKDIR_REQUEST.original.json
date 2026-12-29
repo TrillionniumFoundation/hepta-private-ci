@@ -1,0 +1,16 @@
+{
+  "host": "rog",
+  "executable": "/usr/bin/python3.14",
+  "args": [
+    "-I",
+    "-B",
+    "-c",
+    "from pathlib import Path\nimport json\nroot=Path('/home/qian-qi/work/ndu-direct-text-boundary-readonly-29c21622-v1')\nroot.mkdir(exist_ok=False)\nfor rel in ('source/deps','normal'):\n    (root/rel).mkdir(parents=True,exist_ok=False)\nprint(json.dumps({'created':str(root),'subdirectories':['source/deps','normal'],'scientific_calls':0}))"
+  ],
+  "cwd": "/home/qian-qi/work",
+  "idempotency_key": "ndu-direct-text-boundary-stage-dir-29c21622-v1",
+  "timeout_seconds": 30,
+  "cpu_quota_percent": 100,
+  "memory_max_bytes": 134217728,
+  "nice": 15
+}

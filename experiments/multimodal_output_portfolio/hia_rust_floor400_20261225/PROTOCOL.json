@@ -1,0 +1,236 @@
+{
+  "schema": "hepta.rust-floor400.integration-protocol.v1",
+  "profile": "hepta.hcsn.qvi.floor400.v1.rust-carry.ipc-hia-u8-u32.innovation.cap40",
+  "status_when_written": "source_only_not_executed",
+  "complete_git_publication_required_before_first_execution": true,
+  "native_base_commit": "a8fc65a902e21f5ea7864321f83d09b89d6122c0",
+  "selected_model_id": "d306732754ad041be15fb9f360b9ca7f81413b3691ca8dd39006e7799d5763f9",
+  "original_floor_policy_id": "cab6665c8753aa58e7739ee3c3a7782bb29d089f54e486156b927b0785136f74",
+  "original_array_sha256": "f895b11e9c9915d82e3bc5ea9a835fa9a971152d61e1b19bc0058130975f4d0f",
+  "native": {
+    "sha256": "d9b37062138dd78386e7f3983b18e1a0b6f4a8992ceea401a18d38dc6512ea68",
+    "bytes": 13720,
+    "symbol": "floor_actor",
+    "abi": "Linux x86_64 SysV u8 -> u32",
+    "reuse_existing_scalar_lowering_proof": true,
+    "new_whole_program_proof": false
+  },
+  "scope": {
+    "known_synthetic_contexts": 2,
+    "new_contexts": 0,
+    "new_training_updates": 0,
+    "confirmation_rows": 0,
+    "learned_actor_executed": false,
+    "actor_parameters_retained_for_identity": true,
+    "target_law_in_runtime": false,
+    "numpy_model_imports": 0
+  },
+  "physical_backend": {
+    "encoder_initial_ticks_and_paired_head": "unchanged Rust HCSNO002/BoundaryCursor/QVI",
+    "innovation": "original 15x2 synthetic visible law implemented in Rust scalar F64",
+    "controller": "actual retained ELF through immutable ctypes binding",
+    "online_full_tree": false,
+    "old_physical_source_modified": false,
+    "old_profiles_modified": false
+  },
+  "admission": {
+    "observations": "exact original F64 words",
+    "state": "internal owned Rust carry only",
+    "challenge": "session/model/config/request/generation/budget/full400 digest",
+    "session_identity": "internal OS-random process namespace plus checked AtomicU64 counter",
+    "nonce_is_policy_randomness": false,
+    "nonce_is_authentication_credential": false,
+    "old_numpy_exact_key_reused": false,
+    "tolerance_used_online": false,
+    "session_process_scope": "exec-created resident Rust process; no fork after namespace initialization"
+  },
+  "tariffs": {
+    "cap": 40,
+    "initialize": 1,
+    "controller_admission": 1,
+    "selected_innovation": 1,
+    "qvi_tick": 1,
+    "paired_head": 2,
+    "refinement_ticks": 16,
+    "complete_refinement": 18,
+    "complete_emit": 3,
+    "completed_path_work": [
+      4,
+      22,
+      40
+    ],
+    "pre_controller_remaining": [
+      39,
+      21,
+      3
+    ],
+    "double_charge_quote": false,
+    "hardware_cost_claim": false,
+    "unpriced_by_this_abstract_profile": [
+      "artifact decoding",
+      "process startup",
+      "hashing",
+      "namespace I/O",
+      "IPC byte transport"
+    ]
+  },
+  "actor": {
+    "nonterminal": [
+      0.875,
+      0.0625,
+      0.0625
+    ],
+    "terminal": [
+      1,
+      0,
+      0
+    ],
+    "max_refinements": 2,
+    "forced_terminal_bucket": 0,
+    "forced_leaf_draws_random_bucket": false,
+    "random_generator_certified": false
+  },
+  "new_unit_tests": {
+    "selector": "test(floor400_)",
+    "passed_required": 9,
+    "skips_allowed": 0,
+    "fixtures": "explicit untrained constructed physics; unit scalar oracle is not HIA execution",
+    "old350_1024_or_tree400_rerun": false
+  },
+  "matrix": {
+    "positive_cases": 172,
+    "positive_cases_per_context": 86,
+    "depth_histogram": [
+      28,
+      112,
+      32
+    ],
+    "positive_hia_calls": 348,
+    "positive_initializations": 172,
+    "positive_innovations": 176,
+    "positive_qvi_ticks": 2816,
+    "positive_paired_heads": 172,
+    "positive_forced_leaf_hia_calls": 32,
+    "positive_work": 3856,
+    "negative_cases": 8,
+    "negative_hia_calls": 4,
+    "negative_initializations": 5,
+    "negative_innovations": 1,
+    "negative_qvi_ticks": 16,
+    "negative_work": 28,
+    "total_hia_calls": 352,
+    "total_controller_attempts": 354,
+    "total_accepted_controller_replies": 349,
+    "total_qvi_ticks": 2832,
+    "total_work": 3884,
+    "distinct_challenged_session_identities": 176
+  },
+  "negatives": [
+    {
+      "case": "cap38",
+      "work": 0,
+      "hia_calls": 0
+    },
+    {
+      "case": "uniform_nan",
+      "work": 0,
+      "hia_calls": 0
+    },
+    {
+      "case": "cross_model",
+      "work": 0,
+      "hia_calls": 0
+    },
+    {
+      "case": "unknown_context",
+      "work": 2,
+      "hia_calls": 0
+    },
+    {
+      "case": "invalid_return",
+      "work": 2,
+      "hia_calls": 1
+    },
+    {
+      "case": "stale_reply",
+      "work": 20,
+      "hia_calls": 2
+    },
+    {
+      "case": "transport_eof",
+      "work": 2,
+      "hia_calls": 0
+    },
+    {
+      "case": "wrong_artifact",
+      "work": 2,
+      "hia_calls": 1
+    }
+  ],
+  "comparison": {
+    "retained_arrays": 520,
+    "primary_f64_coordinates": 146424,
+    "scaled_coordinate_tolerance": 1e-10,
+    "innovation_probability_absolute_tolerance": 1e-10,
+    "case_mass_absolute_tolerance": 2e-10,
+    "context_mass_tolerance": 2e-12,
+    "mean_work_tolerance": 2e-12,
+    "expected_mean_work": "209/32",
+    "innovation_cdf_margin_minimum": 1e-06,
+    "actions_signs_quotes_fees_u8_and_token_exact": true,
+    "old_numpy_model_reexecuted": false,
+    "new_ce_metric_computed": false,
+    "new_ndu_metric_computed": false
+  },
+  "resources": {
+    "route": "existing authorized Linux x86_64 CPU host",
+    "new_cloud_allocation": false,
+    "new_auth_query": false,
+    "new_dependency_installation": false,
+    "cpu_affinity": "one explicitly permitted CPU",
+    "environment": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "outer_child_wall_seconds": 570,
+    "case_wall_seconds": 10,
+    "matrix_loop_seconds": 540,
+    "per_process_cpu_soft_seconds": 540,
+    "per_process_cpu_hard_seconds": 550,
+    "address_space_bytes": 4294967296,
+    "file_limit_bytes": 67108864,
+    "case_stdout_cap_bytes": 524288,
+    "json_line_cap_bytes": 131072
+  },
+  "failure": {
+    "overwrite": false,
+    "automatic_retry": false,
+    "returned_error": "exact attempted/completed calls and last committed carry retained",
+    "unresolved_termination": "raw prefix plus conservative charged interval, no invented exact completion",
+    "native_entry_return_fsync": true,
+    "old_failures_preserved": true,
+    "silent_parameter_or_tolerance_revision": false
+  },
+  "execution_order": [
+    "full source review and matching Git publication receipt",
+    "one mechanical stdlib preparation",
+    "nine new scoped tests",
+    "one new release example build and exact binary/source receipt",
+    "one finite bridge matrix plus post-execution retained-array comparison",
+    "full original archive",
+    "scoped fix/fmt, tested/final source separation, no rerun"
+  ],
+  "exclusions": [
+    "HIA F64/full400 implementation",
+    "whole-program or OS refinement proof",
+    "learned or state-adaptive floor actor",
+    "cap39 and cap40 fee equivalence",
+    "new NDU or natural-media gain",
+    "hardware acceleration",
+    "new holdout",
+    "certified random generator"
+  ]
+}

@@ -1,0 +1,212 @@
+{
+  "schema": "hepta.hia.visible-risk-budget.source-plan.v1",
+  "source_only": true,
+  "execution_ready": false,
+  "execution_readiness_reason": "No reviewed actual executor or publication receipt yet. These are source, proof and fixed future matrix candidates, not execution authorization.",
+  "git_prefix": "experiments/multimodal_output_portfolio/hia_visible_risk_budget_gate_20261225",
+  "ABI": {
+    "order": [
+      "probability",
+      "fee",
+      "q0",
+      "q1",
+      "qp"
+    ],
+    "types": [
+      "u32",
+      "u32",
+      "u32",
+      "u32",
+      "u32"
+    ],
+    "returns": [
+      "u32"
+    ],
+    "probability": "n+512*d",
+    "fee": "Fnum+65536*Fden",
+    "codes": {
+      "accept": 1,
+      "deny": 0,
+      "invalid": 2
+    },
+    "host": "Original list of five exact u32 integers; reject bool/coercion/wrapping."
+  },
+  "semantics": {
+    "probability": "Actual visible successor P(E=1|I). Hidden-target posterior is not an observable branch.",
+    "packed_reuse": "Format only; original posterior16 event mass d/256 differs from posterior n/d.",
+    "caller_obligations": [
+      "Same owner/history/model/channel/profile and scale.",
+      "Correct conditional child bounds under one visible policy.",
+      "Certified common current cost upper factor; future cost appears only in child bounds."
+    ]
+  },
+  "general": {
+    "id": "hepta.hia.visible-risk-budget.general.v1",
+    "file": "risk_budget_general.hia",
+    "status": "BLOCKED_FOR_CURRENT_INDEPENDENT_NATIVE_REFINEMENT",
+    "missing_ops": [
+      "int.mul.wrap:u64",
+      "int.shr.checked:u32"
+    ],
+    "inventory": {
+      "functions": 1,
+      "blocks": 3,
+      "operations": 42,
+      "abi_parameters": [
+        "u32",
+        "u32",
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "returns": [
+        "u32"
+      ],
+      "opcodes": {
+        "const": 10,
+        "compare.le": 4,
+        "bit.and": 2,
+        "int.shr.checked": 2,
+        "compare.gt": 3,
+        "bool.and": 5,
+        "int.sub.wrap": 1,
+        "int.cast": 8,
+        "int.mul.wrap": 5,
+        "int.add.wrap": 1,
+        "select": 1
+      },
+      "method": "Source text inventory only; no HIA parser/import/checker called"
+    },
+    "planned_reference_cases": 504,
+    "host_only_refusals": 24
+  },
+  "minimum": {
+    "id": "hepta.hia.visible-risk-budget.half.v1",
+    "file": "risk_budget_half.hia",
+    "status": "SEPARATE_UNEXECUTED_SUBSET_CANDIDATE",
+    "probability_words": [
+      512,
+      513,
+      1024,
+      1025,
+      1026
+    ],
+    "fee_words": [
+      65537,
+      65538
+    ],
+    "inventory": {
+      "functions": 1,
+      "blocks": 3,
+      "operations": 36,
+      "abi_parameters": [
+        "u32",
+        "u32",
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "returns": [
+        "u32"
+      ],
+      "opcodes": {
+        "const": 10,
+        "compare.eq": 7,
+        "bool.or": 5,
+        "bool.and": 1,
+        "int.cast": 3,
+        "int.add.wrap": 5,
+        "select": 4,
+        "compare.le": 1
+      },
+      "method": "Source text inventory only; no HIA parser/import/checker called"
+    },
+    "planned_cases": 504,
+    "host_only_refusals": 24,
+    "general_gap_closed": false
+  },
+  "execution_counts": {
+    "Python_imports": 0,
+    "reference_calls": 0,
+    "HIA_parser_calls": 0,
+    "HIA_imports": 0,
+    "builds": 0,
+    "proofs": 0,
+    "VM_native": 0,
+    "ROG_calls": 0,
+    "Git_ref_changes": 0
+  },
+  "numeric_contract": {
+    "n": [
+      0,
+      256
+    ],
+    "d": [
+      1,
+      256
+    ],
+    "n_le_d": true,
+    "probability_high_bits": "18..31 zero",
+    "fee_components": [
+      1,
+      65535
+    ],
+    "q": [
+      0,
+      4294967295
+    ],
+    "predicate": "Fnum*(n*q1+(d-n)*q0)<=Fden*d*qp",
+    "product_bound": "strictly below2^56",
+    "zero_d": "invalid, never epsilon"
+  },
+  "fixed_matrix": {
+    "minimum": "5 probability words * 2 fee words * 4 q0 * 4 q1 * 3 qp =480 +16 bad probability +8 bad fee =504",
+    "general_reference_only": "8 (n,d) *5 fee pairs *12 budget triples =480 +16 bad probability +8 zero-component fee =504",
+    "host_refusals": "5 positions *4 invalid original values +4 container/arity cases =24; tuple is an in-process API case, not a JSON wire type",
+    "order": "Exact loops in qualification_cases.py; no random sampling or later candidate selection"
+  },
+  "retention": {
+    "reference": "Every intent and both independent returns must be persisted before numerical assertions; full-width products use decimal strings to avoid JSON/JS rounding above2^53.",
+    "authorization": "New source freeze and reviewed actual executor required; no first run permitted by this file.",
+    "failures": "Preserve first original error/unknown and all obtained prefix; never replace unknown key/job, retry, reduce matrix or claim unretained returns saved."
+  },
+  "future_minimum_execution": {
+    "workload_cap": 512,
+    "cases": 504,
+    "warmup": 0,
+    "repetitions": 1,
+    "max_candidates": 1,
+    "requested_native_wall_ms": 30000,
+    "requested_total_wall_ms": 1200000,
+    "requested_memory_bytes": 268435456,
+    "requested_model_tokens": 0,
+    "candidate_native": 504,
+    "candidate_VM": 504,
+    "same_artifact_baseline_native": 504,
+    "same_Core_baseline_VM": 504,
+    "all_planned_returns": 2016,
+    "proof": "New exact Core/object/ELF and all five independent obligations; old proof never reused",
+    "adoption": "No adoption or speedup claim; same-artifact baseline only",
+    "wrapper_requirement": "Before launch freeze a real executor with exact child limits, source/original admission, finite wall deadlines and complete-prefix archive cap. That executor is not present in this source-only packet.",
+    "cost": "Separately retain reference, VM, native, solver, I/O and control clocks; no waiting or padding",
+    "compact_workload_static_byte_plan": {
+      "method": "Static ASCII/JSON byte-count derivation from fixed syntax and digit lengths only. No reference predicate, model, workload generator, Python or HIA called.",
+      "case_empty_arguments_bytes": 92,
+      "workload_empty_cases_bytes": 89,
+      "valid_argument_digit_total": 12768,
+      "invalid_argument_digit_total": 295,
+      "case_count": 504,
+      "payload_bytes_with_one_LF": 62040,
+      "inline_cap_characters": 65536,
+      "compact_ASCII_only": true,
+      "results_all_one_digit_by_return_contract": true
+    },
+    "inline_encoding": "ASCII compact JSON separators(',',':') plus one LF; measure actual artifact once generated and reject if not exactly62040 bytes or exceeds65536."
+  },
+  "limits": [
+    "No general native refinement until a new tested safe-core extension.",
+    "Minimum subset does not close general probability/fee arithmetic.",
+    "No exp calculation, law calibration, NDU solver, full400 graph or production authority.",
+    "No old qualification/model/private data replay."
+  ]
+}

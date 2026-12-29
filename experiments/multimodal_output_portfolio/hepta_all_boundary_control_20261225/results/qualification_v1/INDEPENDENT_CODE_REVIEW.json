@@ -1,0 +1,77 @@
+{
+  "schema": "hepta.all-boundary-qvi.independent-code-review.v1",
+  "reviewer": "repo_audit",
+  "scope": "read-only code, dependency and mathematical chain review; no synthetic qualification or benchmark execution",
+  "source_manifest_sha256": "ed36700788d7ba1d9cd50acbbdae274f11f65abbe9bc934f545ca0da5a8ef154",
+  "files": [
+    {
+      "path": "all_boundary_core.py",
+      "sha256": "7db7c8dc3c38c92405b73b0ceaad15c4fcbaa352433839e7aeedc37a34aef824",
+      "bytes": 4354
+    },
+    {
+      "path": "all_boundary_adjoint.py",
+      "sha256": "0a6733d99fc1f5122ae08713d8728f437e2fa742b47816dbf822a60a8f988a03",
+      "bytes": 4808
+    },
+    {
+      "path": "all_boundary_static.py",
+      "sha256": "c64f5bede2a0391c122ff22e781a4d4d2e51f14348278005a7922ac2555e79bf",
+      "bytes": 4905
+    },
+    {
+      "path": "all_boundary_inference.py",
+      "sha256": "b6f8e5dee858b14f0a4221dc12181cbec907df381c3a415822ab41690fb5db7d",
+      "bytes": 6844
+    },
+    {
+      "path": "all_boundary_validation.py",
+      "sha256": "074be7314faec0c8995b736ae4bfe1de275cabebf630e0f7b105cc6f0d7fb6e4",
+      "bytes": 7696
+    },
+    {
+      "path": "qualification_execution.py",
+      "sha256": "f693b6ac373136ff920603311ba1843617c1f7ac01d1f6ae7fc0083111924dff",
+      "bytes": 7697
+    },
+    {
+      "path": "base_dependencies.py",
+      "sha256": "925ebf10b21af473748fe083bf5f854bfd8ab9bf89dfd7375006ae9c798c3644",
+      "bytes": 1970
+    },
+    {
+      "path": "DESIGN_ZH.md",
+      "sha256": "0a60ce068c1b8bccfad173de02a86d7b79b60432c099953f270acf840418980c",
+      "bytes": 8820
+    },
+    {
+      "path": "ALL_BOUNDARY_PROTOCOL.json",
+      "sha256": "79a699faea6276cb31eff46dd108bb93d4c7f05139962466060afe02b8a6ec6e",
+      "bytes": 7802
+    }
+  ],
+  "blocking_defect_found": false,
+  "checks": [
+    "All8 current normalized boundary readout uses 2/SPAN cotangent for each of eight coordinates, with no obsolete upper4 cumulative history.",
+    "Global root loss is log of the complete joint context/path/token exponential moment; per-leaf posterior includes both route probability and terminal moment.",
+    "Actor score pullback is (posterior action mass - policy * posterior subtree mass)/eta. Shared actor parameters and both state and encoded-input channels are retained.",
+    "Each child reverse sweep transports the full 400 ambient state cotangent through the frozen QVI pullback; all child contributions are added to parent arrays.",
+    "Shared body and held-input cotangents accumulate over all six physical segments; each A/B driver uses the stable 0.25*tanh derivative.",
+    "Root initial_pullback is called exactly once after all child and local readout contributions. Its input channel is added to held-drive and actor channels before stable encoder tanh pullback.",
+    "Static terminal-route root-CE gradients use only the actual route, including length zero. The actor is neither invoked nor differentiated; its gradient arrays remain zero.",
+    "Lazy execution prunes emitted rows, advances actual QVI steps only for continuing rows, decodes each row once, and charges actual controller calls including terminal forced Emit.",
+    "Pre-controller remaining budgets are 37,20,3. Dynamic work is 4,21,38; fixed-route work is 3,19,35. Continue retains next controller plus paired-output reserve.",
+    "Frozen runtime.actor returns forced terminal [1,0,0], so lazy recorded policy and all8 finite-tree policy agree at generation2.",
+    "The exact PNG/token validation wrapper retains pathwise fees. Gross-quality CE removes each path fee before the exponential moment, not via expected work after CE.",
+    "The 117-candidate empirical selection rule includes113 genuine static candidates and preserves cold/warm identity; common-work diagnostics are excluded from actual-fee selection.",
+    "Protocol openly records reused validation, prior negative legacy results and warm direct-model pretraining lineage. No generalization, global optimization or full-state information-class guarantee is inferred."
+  ],
+  "limits": [
+    "No execution was performed by this reviewer; finite difference, negative controls, resume and lazy spy results remain separately gated by the frozen qualification.",
+    "The inspected code set excludes full training/evaluation runners; their comprehensive implementation verification is not claimed here.",
+    "Finite parameter-domain support and floating-point rejection rules remain declared restrictions. This review is not a continuum or globally optimal NDU/Merton theorem."
+  ],
+  "source_modified": false,
+  "data_rows_read": 0,
+  "scientific_runs": 0
+}

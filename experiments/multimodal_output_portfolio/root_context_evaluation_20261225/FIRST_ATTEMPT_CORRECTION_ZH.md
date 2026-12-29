@@ -1,0 +1,9 @@
+# 首次入口失败与索引修复
+
+首次执行源码提交 7d659548b65c6bccbb2029c2b8df73d131a4954f，manifest 4c3d57f50582aadf8d7d5d892d23fba403cae2f1533baafb8fecebebe88d66bb。
+
+入口将 core.VISIBLE 错当为索引列表。原合同实际上是长度64、32个True的布尔mask；len(mask)产生64列，无法赋给32列可见位置。首次入口在该shape检查失败，exit1，外层0.57984秒；完整RESULT的models为空、actual_calls为空，无任何QVI、head、terminal、NDU或候选比较调用。失败输出、源码提交和全部原件保留在 first_execution。
+
+修复验证mask为64维bool且恰有32个可见坐标，使用其True数量构造原协议要求的64×32新输入。上下文数量、分布、随机种子、两个冻结模型、费用、评价量、统计比较与不重选规则均未改变。没有模型结果可用于调参或挑选数据。
+
+修复后的源以新manifest与新提交冻结，执行使用独立 second_execution 目录。它是入口错误修复后的首次模型评价，不能把首次失败抹成一次成功运行；不存在自动科学重试。

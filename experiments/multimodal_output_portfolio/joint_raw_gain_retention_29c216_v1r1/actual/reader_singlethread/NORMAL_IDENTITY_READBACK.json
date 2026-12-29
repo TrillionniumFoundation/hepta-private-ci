@@ -1,0 +1,75 @@
+{
+  "binding_basis": "Original canonical job fields plus the same full normal status/logs; no body-hash replacement",
+  "exact_request_fields": [
+    "host",
+    "executable",
+    "args",
+    "cwd",
+    "idempotency_key",
+    "cpu_quota_percent",
+    "memory_max_bytes",
+    "timeout_seconds",
+    "nice"
+  ],
+  "job_echo_fields_checked": [
+    "host",
+    "executable",
+    "args",
+    "cwd",
+    "idempotency_key"
+  ],
+  "job_id": "1a2bb57081a-49c7-49ea",
+  "official_request_digest_preserved_not_recomputed": "6ba091c9285d1e8b6ce8615d35f5c52e7c16a54fdfa9f0122c2fdcfab33065bb",
+  "passed": true,
+  "resource_enforcement_measurement_claimed": false,
+  "resource_job_echo_fields_checked": [],
+  "resource_request_values": {
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 3221225472,
+    "nice": 15,
+    "timeout_seconds": 600
+  },
+  "schema": "ndu.joint-raw-gain.canonical-normal-identity.v1r1",
+  "start_job": {
+    "args": [
+      "-I",
+      "-B",
+      "-u",
+      "/home/qian-qi/work/ndu-joint-raw-gain-29c21622-v1r1/source_package/source/run_once.py",
+      "--root",
+      "/home/qian-qi/work/ndu-joint-raw-gain-29c21622-v1r1/source_package",
+      "--source-sha",
+      "a293a7dc5233ed8d21eb196d7de9b07366ed5496bf2db4ea1b9c602701f055e4",
+      "--binding",
+      "/home/qian-qi/work/ndu-joint-raw-gain-29c21622-v1r1/controls/ROOT_RUN_BINDING.json",
+      "--binding-sha",
+      "0ac0038d005de0ef3b362ec11ca56d66e810b937cd68bce11cabe1e46299b89f",
+      "--output",
+      "/home/qian-qi/work/ndu-joint-raw-gain-29c21622-v1r1/first_fixed_vector_v1r1"
+    ],
+    "created_unix_ms": 1798439372826,
+    "cwd": "/home/qian-qi/work/ndu-joint-raw-gain-29c21622-v1r1",
+    "env_keys": [],
+    "executable": "/usr/bin/python3.14",
+    "execution_mode": "operator",
+    "host": "rog",
+    "id": "1a2bb57081a-49c7-49ea",
+    "idempotency_key": "ndu-joint-raw-gain-retention-v1r1-29c21622",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2bb57081a-49c7-49ea",
+    "request_digest": "6ba091c9285d1e8b6ce8615d35f5c52e7c16a54fdfa9f0122c2fdcfab33065bb",
+    "request_fingerprint": 7755358851483639435,
+    "ssh_target": "rog-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a2bb57081a-49c7-49ea"
+  },
+  "start_launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a2bb57081a-49c7-49ea"
+  },
+  "start_reused": false,
+  "status_launch_nonce": "6e906d1d841fdc91218c53936e7d3dee"
+}

@@ -1,0 +1,229 @@
+{
+  "schema": "natural400.single-range-window-protocol.v1",
+  "status": "source-only. The separate codec v2 build actually passed; this profile has not executed pure8, CSV GET, private selection, media GET or decode.",
+  "host": "desktop",
+  "owned_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-first-range-window-29c21622-20261226-v1",
+  "source_subdirectory": "frozen_source",
+  "phases": [
+    {
+      "role": "private_original_annotations",
+      "entry": "run_range_window.py --role annotations",
+      "output": "first_annotations_v1",
+      "normal_authorization": "actual source publication and root annotation authorization required",
+      "sequence": [
+        "fixed base Python3.12.3 identity",
+        "GET original train CSV once",
+        "GET original validation CSV once",
+        "retain every complete body chunk or exception partial before inspection",
+        "exact total byte count, SHA256 and Git blob for each full original",
+        "complete source/prefix/result/archive and independent normal terminal"
+      ],
+      "new_private_CSV_GETs": 2,
+      "new_media_GETs": 0,
+      "CSV_parse_calls": 0,
+      "new_encoder_calls": 0,
+      "private_data_access": "Full original annotation bytes are read and retained; not exposed to an encoder."
+    },
+    {
+      "role": "fixed_first_range_window",
+      "entry": "run_range_window.py --role window",
+      "output": "first_window_v1",
+      "independent_root_authorization_and_actual_codec_success_required": true,
+      "sequence": [
+        "same actual source publication and root input binding",
+        "eight fixed no-network Range/preservation cases",
+        "actual codec environment and full installed identity gate",
+        "two pinned complete annotation originals retained privately",
+        "unchanged private_windows returns16 original choices",
+        "only original index0 P25_05 reaches Range/decoder",
+        "unchanged video_pixels and audio_samples return preservation",
+        "unchanged pack:4 private target payloads then4 observed payloads; eight actual decodes",
+        "complete prefix/source/environment close and SHA/CRC/EOF archive"
+      ]
+    }
+  ],
+  "selection": {
+    "source_commit": "a26bac57f0822424e863d06bff1b45e304ba56e2",
+    "selected_bytes": 8351,
+    "selected_sha256": "7ac4267dbccc592657a3f93e8b77fca90a30f05eae28b03c2713921a160ad76b",
+    "episode_id": "P25_05",
+    "index": 0,
+    "source_bytes": 5614967064,
+    "ETag": "\"59e0dc51-14ead9918\"",
+    "first_HEAD_bytes": 480,
+    "first_HEAD_sha256": "7ca0296666547d196e7bb6d9627394fc17c9205a92bb7e062ed368fb86e4b53a",
+    "first_HEAD_failure_retained": true,
+    "repeated_HEADs": 0,
+    "reselection": false,
+    "first_HEAD_Accept_Ranges": "not captured, unknown; actual206 still required",
+    "remaining15_HEAD_success_does_not_prove_first_source206": true
+  },
+  "window": {
+    "selector": "unchanged fresh_private_window.private_windows",
+    "full_private_returns": 16,
+    "actual_media_windows": 1,
+    "rule": "earliest legal action by (start,narration_id); t0=(a+b-1)/2,t1=t0+1; action>=6/5s, both margins>=1/10s; no substitute0..1",
+    "image_query": "t0+1/2",
+    "video_queries": [
+      "t0+1/8",
+      "t0+3/8",
+      "t0+5/8",
+      "t0+7/8"
+    ],
+    "audio": "same t0 one-second original exact-coordinate cell-midpoint interpolation",
+    "annotation_pins": {
+      "train": {
+        "bytes": 8415872,
+        "sha256": "a3a7ef2e397bd8af12bd0496b09d61b1f2c1f3f6e1726fa86af50a27f4855e87"
+      },
+      "validation": {
+        "bytes": 1184998,
+        "sha256": "35f7932ba0a1127a96cac215a98d35398946f343e3cea9ad6688ed17eee9d75d"
+      }
+    },
+    "annotation_paths": "Actual complete private originals from the separately authorized recovery role, or other root-pinned originals with these exact unchanged byte identities."
+  },
+  "transport": {
+    "block_bytes": 1048576,
+    "max_distinct_GETs": 64,
+    "max_committed_response_bytes": 67108864,
+    "socket_timeout_seconds": 15,
+    "headers": [
+      "Range: bytes=start-end",
+      "If-Match: fixed strong ETag",
+      "Accept-Encoding: identity"
+    ],
+    "admission": "exact206, finalURL, single Content-Range/Content-Length/ETag, video/mp4, no content/transfer transformation or redirect",
+    "retry_count": 0,
+    "full_GET_fallback": false,
+    "implicit_FFmpeg_URL": false,
+    "shared_cache_two_containers": true,
+    "cache_hash_every_reuse": true,
+    "max_virtual_read_calls": 8192,
+    "max_virtual_seek_calls": 8192,
+    "attempted_counters_include_refused_invocations": true,
+    "unbounded_read_refused": true,
+    "zero_filled_sparse_holes": false,
+    "partial_response_and_exception_bytes_retained": true,
+    "ambient_proxy_handler": "disabled; no implicit proxy credentials"
+  },
+  "decoder": {
+    "actual_PyAV_wheel_layout": "av/__init__.py and av/_bundle.abi3.so, plus35 bundled native libraries; not separate av.container.core/pyio ELF",
+    "file_like_open": "buffer32768, formatmp4, io_open denies secondary files/protocols, drefs disabled",
+    "normal_container_open_calls": 2,
+    "codec_decode_calls": 8,
+    "payloads": 8,
+    "original_packed_formats": [
+      "UTF8",
+      "PNG",
+      "WAV",
+      "AVI"
+    ],
+    "original_numeric_versions": {
+      "av": "19.1.0",
+      "numpy": "2.4.6"
+    },
+    "new_encoder_calls": 0,
+    "new_model_calls": 0,
+    "new_training_calls": 0
+  },
+  "pure8": {
+    "cases": [
+      "two_views_cache_and_exact_slices",
+      "status_200_before_body",
+      "wrong_content_range_before_body",
+      "changed_etag_before_body",
+      "truncated_prefix_no_retry",
+      "exception_owned_partial_bytes",
+      "seek_eof_and_unbounded_read",
+      "retainer_failure_original_headers"
+    ],
+    "fake_GET_calls": 8,
+    "actual_network_calls": 0,
+    "codec_calls": 0,
+    "annotation_reads": 0,
+    "previously_run": false
+  },
+  "resources": {
+    "codec_build": "separate frozen source and normal operation; no installation in Range",
+    "window_cooperative_seconds": 360,
+    "window_child_wait_seconds": 420,
+    "window_normal_seconds": 480,
+    "cpu_quota_percent": 100,
+    "nice": 15,
+    "normal_memory_bytes": 2684354560,
+    "child_cpu_soft_seconds": 180,
+    "child_cpu_hard_seconds": 190,
+    "child_AS_bytes": 2147483648,
+    "child_FSIZE_bytes": 67108864,
+    "window_output_cap_bytes": 201326592,
+    "pure_case_cap_bytes": 33554432,
+    "archive_payload_cap_bytes": 251658240,
+    "archive_zip_cap_bytes": 268435456,
+    "max_archive_members": 40000,
+    "min_free_bytes": 1073741824,
+    "single_thread_env": [
+      "OMP_NUM_THREADS",
+      "OPENBLAS_NUM_THREADS",
+      "MKL_NUM_THREADS",
+      "NUMEXPR_NUM_THREADS"
+    ],
+    "annotation_role": {
+      "cooperative_seconds": 180,
+      "child_wait_seconds": 240,
+      "normal_seconds": 300,
+      "normal_memory_bytes": 1073741824,
+      "child_cpu_soft_seconds": 60,
+      "child_cpu_hard_seconds": 70,
+      "child_AS_bytes": 536870912,
+      "retention_bytes": 33554432,
+      "normal_CPU_percent": 100,
+      "nice": 15,
+      "socket_timeout_seconds": 20,
+      "GETs": 2,
+      "HEADs": 0,
+      "retries": 0
+    },
+    "retention_scope": "Window cap covers Output.put payloads and streamed Range bodies. Final PROCESS/OUTPUT_INDEX are separate original controls; all are included in the 240MiB archival payload and 256MiB ZIP caps. No claim that the inherited helper's reserve comment is a checked one-MiB total."
+  },
+  "scope": {
+    "full_source_MD5_verified": false,
+    "full_source_SHA256_known": false,
+    "Range_SHA_plus_ETag_meaning": "original returned fragments and consistency with the declared server representation; not publisher fullfile MD5 proof",
+    "original_P25_fullGET_gate_failure_unchanged": true,
+    "all16_media_acquired": false,
+    "natural_quality_claim": false,
+    "private_archive_contains_annotations_and_targets": true,
+    "public_observed_manifest_has_no_target_or_annotation_paths": true,
+    "raw_TCP_or_TLS_wire_capture": false,
+    "actual_HTTP_parsed_header_pairs_and_body_bytes_retained": true
+  },
+  "prerequisite_codec_environment": {
+    "separate_source_profile": "natural400.minimal-codec-source.v1 revision2",
+    "source_manifest_sha256": "7f39a700fc166bdb2a295eea2fbcfe12c042297cdb1ab6696c5395c46936c05a",
+    "source_commit": "8f2b580047987cd78ae07906e10191863797acf0",
+    "owned_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-minimal-codec-environment-29c21622-20261226-v2",
+    "expected_output": "first_build_v2",
+    "actual_success_required": true,
+    "not_the_failed39_encoder_environment": true,
+    "installation_attempts_by_Range": 0,
+    "actual_normal_job": "1a2b2fcf1a9-d253-30aad",
+    "actual_result_commit": "b96fab25a611dd078a72c895f9ec2030eadd80df",
+    "actual_environment_sha256": "e00a0de20a1878003cf1c2b62777ca67c0164473d5f3861c86d07cedd6263d3a"
+  },
+  "source_binding": {
+    "new_profile": true,
+    "old_source_manifest_must_not_be_forged": true,
+    "original_core_commit": "2d8e6e5cf45015a10f863017a2c2326cb463ebae",
+    "original_source_manifest": "2d7a0c1eba544116a1ce00bad1c5effdbc302061ceb8d4467a70b04b29146018",
+    "new_observed_schema": "natural400.single-ranged-observation.v1",
+    "actual_producer_fields": [
+      "source_profile",
+      "source_manifest_sha256",
+      "source_commit",
+      "publication_sha256",
+      "input_binding_sha256"
+    ],
+    "future_encoder_route": "Requires a separate explicit profile admitting this new producer and actual observed manifest; old run_fresh_phase source equality gate stays unchanged."
+  }
+}

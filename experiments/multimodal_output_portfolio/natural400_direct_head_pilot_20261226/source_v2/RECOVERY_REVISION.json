@@ -1,0 +1,66 @@
+{
+  "schema": "hepta.natural400.direct-head-pilot.recovery-only-revision.v2",
+  "prior": {
+    "commit": "f62df3da71230bd282be2f41ce93fcc949f46780",
+    "packet": "ea27660636d7db813552964a576ab35dc90e088f",
+    "science_manifest": "24acab65d2bea15575360fcce0601196378677c25b866e8a55baacdd3c500a79",
+    "executor_manifest": "ef880ee60e50c7371b6a9a829003896535706f51a4d445a98f2aaecc09e74f43",
+    "actual_job": "1a2b169a695-d253-2dbd1",
+    "actual_exit_code": 1,
+    "error": "Unique original C snapshot required: _train_observations",
+    "archive": {
+      "bytes": 1485914,
+      "sha256": "518df2ca351d40199369ed7436f81bdd83e4076e0a1ac8efb3c6374ada2b6219"
+    },
+    "recovery_attempted": 1,
+    "recovery_returned": 0,
+    "pilot_calls": 0,
+    "model_calls": 0,
+    "bank_calls": 0,
+    "originals_unchanged": true
+  },
+  "sole_python_change": {
+    "file": "natural400_frozen_c.py",
+    "before": {
+      "bytes": 11554,
+      "sha256": "614b1dcba04b54fb34a437698688056d6b8ea42362d0b43218d60521f7d30dd5"
+    },
+    "after": {
+      "bytes": 11558,
+      "sha256": "cdf7668c4cca4aed2c6d712c1fb79e869308eb4ec640d0485a9ca895ce67eaa6"
+    },
+    "upstream_packet": "3da2a274d35cb3afe21443f7f4583dd1ca5800c9",
+    "upstream_manifest": {
+      "bytes": 925,
+      "sha256": "40f8d213272dd1fe4de0b2e88c1fee6a2bcb430b153cd97036f6ddac3b1d1804"
+    },
+    "patch": {
+      "bytes": 672,
+      "sha256": "3bdd442bd1674bcd4fa317aeb40f09262ca6382179a5e28ec4934c71a7d2460f"
+    },
+    "meaning": "Select full factory snapshot name snapshot_[0-9]{6,}<escaped suffix>; keep exactly-one admission. Do not choose the first suffix match."
+  },
+  "inherited": {
+    "total": 39,
+    "unchanged": 38,
+    "one_explicit_selector_exception": true,
+    "pilot_python_unchanged": true,
+    "other_three_recovery_modules_unchanged": true
+  },
+  "science_unchanged": [
+    "two paid static8 cohorts when candidate exists",
+    "one fixed row0/index8/image792 17-word QP",
+    "same original C binding/owner/baseline",
+    "all numerical thresholds/call counts/iteration order",
+    "all resource budgets and failure/retention gates"
+  ],
+  "root_prelaunch_prerequisite": {
+    "selector_qualification_packet": "3da2a274d35cb3afe21443f7f4583dd1ca5800c9",
+    "groups": 6,
+    "lookup_attempts": 11,
+    "status": "Separate root-owned first qualification; this source revision does not execute it or assert it passed."
+  },
+  "new_scientific_calls": 0,
+  "no_retry_of_prior_job": true,
+  "new_owned_v2_attempt_requires_new_publication_and_root_authorization": true
+}

@@ -1,0 +1,107 @@
+{
+  "schema": "hepta.canonical-ndu-interface-audit.v1",
+  "kind": "read-only-source-and-proof-audit",
+  "main_commit": "55a5ac90006959b4e75610a5cd8814305b2b4076",
+  "normative_documents": [
+    {
+      "path": "docs/learning/NDU_FBSDE_SPEC.md",
+      "git_blob_sha1": "d7ecc62df03eb1cf9456787b5cc7d916c414b258",
+      "bytes": 32126,
+      "sha256": "199c18d5cbee45434128b0511e4f5a1de103a85e39d1ada44849f920621d9c17",
+      "scope": "complete"
+    },
+    {
+      "path": "docs/DEVELOPMENT.md",
+      "git_blob_sha1": "52697aa3ff59984986b95711d79cc139cc57147f",
+      "bytes": 52624,
+      "sha256": "3b137e599223536c5e3a3f51596711752e45d14460c6015a1866f8c7e5d40255",
+      "scope": "sections7and8"
+    }
+  ],
+  "implementation_commit": "2d8e6e5cf45015a10f863017a2c2326cb463ebae",
+  "implementation_prefix": "experiments/multimodal_output_portfolio/natural400_visible_video_residual_20261226/acquisition_execution_v2",
+  "implementation_source_manifest": "2d7a0c1eba544116a1ce00bad1c5effdbc302061ceb8d4467a70b04b29146018",
+  "implementation_members": [
+    {
+      "path": "natural400_input.py",
+      "bytes": 4190,
+      "sha256": "ced51b28683a7510bbb725cb944d7845c04cd1e3abe2d4807762acf5bb848cff"
+    },
+    {
+      "path": "natural400_readout.py",
+      "bytes": 3691,
+      "sha256": "5fe22d6e5ac0e063e6438e1fe96603457ca87334a9964cc129686204e5e3f86a"
+    },
+    {
+      "path": "natural400_heads.py",
+      "bytes": 4196,
+      "sha256": "5e38f2c8270d3a8a84257f40c154cfccca7f2d834f3814a295b1bcb80e52bdeb"
+    },
+    {
+      "path": "natural400_composed.py",
+      "bytes": 3816,
+      "sha256": "c34dcd70e6db689f1ed36e57e634efb1a1693dc04e7efcf9d330ac1e9eaaf4d1"
+    },
+    {
+      "path": "natural400_core.py",
+      "bytes": 17327,
+      "sha256": "b9274cfb390e58426f4cb7bda9012594b5d14a2a401f7ce8abe72c250188a327"
+    },
+    {
+      "path": "natural400_adjoint.py",
+      "bytes": 4427,
+      "sha256": "281c9bd295b0d010523c01c0b0c927263ad5ca50cbe2315fe6c98edd957af7df"
+    },
+    {
+      "path": "natural400_kernel.py",
+      "bytes": 3442,
+      "sha256": "f7171cf4b9306847ef5e479db904d18680c2fc1b74594a621b8ef496ed167422"
+    },
+    {
+      "path": "ndu_weighted_driver.py",
+      "bytes": 16665,
+      "sha256": "12ac94cab9321c63c553d930e0962def3068386294599b066e7791bf96e7f4fd"
+    },
+    {
+      "path": "qvi_batch.py",
+      "bytes": 15187,
+      "sha256": "40bb9a0d9de91a45b35a3cefd34e43e1b31c93cf9036fe9a6a2bbbad7331c7ca"
+    },
+    {
+      "path": "natural400_terminal.py",
+      "bytes": 18422,
+      "sha256": "9b7f03c8f91084f4258869e42d1773279278ade9687573f50866ca52a7c054d0"
+    },
+    {
+      "path": "fresh_generate.py",
+      "bytes": 5624,
+      "sha256": "b958a75853db59d591b75504e030f5ac502531637de72b8f85c29bcc7b2cdf35"
+    },
+    {
+      "path": "fresh_score.py",
+      "bytes": 6935,
+      "sha256": "f34d189d91382bd5a7e2e52470fef999e24564686b3b99a2ac9ae3a9de045f48"
+    },
+    {
+      "path": "fresh_model_admission.py",
+      "bytes": 7951,
+      "sha256": "2a46ef1936dc8cf34eadddc67acfc856e4c3ab9ba369f5e55a02562398816576"
+    },
+    {
+      "path": "fresh_encode.py",
+      "bytes": 1949,
+      "sha256": "5fd82531228ce4546b37fda72c538dab5c20ee09f1d7b8e053566d135a4eef08"
+    },
+    {
+      "path": "fresh_registry.py",
+      "bytes": 6058,
+      "sha256": "ed755e92bf4e493d601cee278c709ecf8cf48b1b17946b9802e5428b5f1e8e9f"
+    }
+  ],
+  "scientific_executions": 0,
+  "new_data_or_targets_read": 0,
+  "git_ref_changes": 0,
+  "not_a_full_main_increment_audit": true,
+  "unreviewed_production_integrations_are_not_claimed_absent_repository_wide": true,
+  "recovery_roles_independent_of_this_audit": true
+}

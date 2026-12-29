@@ -1,0 +1,62 @@
+{
+  "schema": "hepta.all8.validation-resource-only.v1",
+  "status": "prepared-before-first-validation-forward",
+  "science_source_commit": "47f47a91152ccacad4de113a776370326c1e2c13",
+  "source_manifest_sha256": "ed36700788d7ba1d9cd50acbbdae274f11f65abbe9bc934f545ca0da5a8ef154",
+  "protocol_sha256": "79a699faea6276cb31eff46dd108bb93d4c7f05139962466060afe02b8a6ec6e",
+  "unchanged_protocol_resource_clause": "parent selects admitted Colab/Kaggle resources or separately recorded authorized fallback; protocol does not claim provider used before receipt",
+  "training_provider": "colab",
+  "validation_provider": "local_cpu",
+  "reason": {
+    "public_profile_source_limit_bytes": 262144,
+    "full16model_input_raw_bytes": 988684,
+    "full16model_input_xz_bytes": 684348,
+    "full16model_input_base64_bytes": 912464,
+    "measurement_scope": "seed17 complete16 full-Adam checkpoints +32 original summaries +checkpoint manifest; excludes scientific source and benchmark",
+    "public_code_limit_not_bypassed": true,
+    "both_owned_colab_queues_continue": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "pillow": "13.0.0",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "logical_cpu_count": 9,
+    "available_affinity_cpu_count": 9,
+    "scientific_affinity_cpu_count": 1,
+    "thread_environment": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    }
+  },
+  "execution": {
+    "seeds": [
+      17,
+      71
+    ],
+    "entrypoint": "evaluate_all_boundary_study.py",
+    "complete_models_per_seed": 16,
+    "candidates_per_seed": 117,
+    "max_concurrent_science_jobs": 1,
+    "wall_limit_seconds_per_seed": 570,
+    "validation_only": true,
+    "confirmation_forward_examples": 0,
+    "confirmation_metrics_computed": false,
+    "optimizer_updates": 0,
+    "cross_host_optimizer_resume": false,
+    "run_once_per_seed_preserve_failure": true,
+    "complete_original_laws_outputs_stdout_stderr_retained": true
+  },
+  "unchanged": {
+    "source_data_splits": true,
+    "candidate_order_count": true,
+    "loss_price_selection_thresholds": true,
+    "all_original_cloud_training_costs_retained": true,
+    "training_seconds_not_replaced_by_validation_seconds": true,
+    "new_validation_cost_recorded_separately": true
+  },
+  "ready_seed17_manifest_sha256": "9782b629e1eab500160207ef77036bf34c8cfd0c9f5b31fd3a262d4f63353f98",
+  "seed71_requires32_verified_original_segments": true
+}

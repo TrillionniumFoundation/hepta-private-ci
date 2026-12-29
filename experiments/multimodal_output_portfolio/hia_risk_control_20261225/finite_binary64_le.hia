@@ -1,0 +1,35 @@
+hia-asm.v1 hepta.hia.program.v6 finite_binary64_order_predicate
+exports(finite_le)
+fn finite_le(left:u64,right:u64) -> (u32) effects() entry(entry)
+block entry(left:u64,right:u64)
+  magnitude_mask:u64 = const() {"value":9223372036854775807}
+  exponent_mask:u64 = const() {"value":9218868437227405312}
+  sign:u64 = const() {"value":9223372036854775808}
+  zero:u64 = const() {"value":0}
+  false_word:u32 = const() {"value":0}
+  true_word:u32 = const() {"value":1}
+  invalid:u32 = const() {"value":2}
+  left_exponent:u64 = bit.and(left,exponent_mask)
+  right_exponent:u64 = bit.and(right,exponent_mask)
+  left_finite:bool = compare.ne(left_exponent,exponent_mask)
+  right_finite:bool = compare.ne(right_exponent,exponent_mask)
+  finite:bool = bool.and(left_finite,right_finite)
+  left_magnitude:u64 = bit.and(left,magnitude_mask)
+  right_magnitude:u64 = bit.and(right,magnitude_mask)
+  left_zero:bool = compare.eq(left_magnitude,zero)
+  right_zero:bool = compare.eq(right_magnitude,zero)
+  normalized_left:u64 = select(left_zero,zero,left)
+  normalized_right:u64 = select(right_zero,zero,right)
+  left_negative:bool = compare.ge(normalized_left,sign)
+  right_negative:bool = compare.ge(normalized_right,sign)
+  left_reverse:u64 = bit.not(normalized_left)
+  right_reverse:u64 = bit.not(normalized_right)
+  left_positive:u64 = bit.xor(normalized_left,sign)
+  right_positive:u64 = bit.xor(normalized_right,sign)
+  left_key:u64 = select(left_negative,left_reverse,left_positive)
+  right_key:u64 = select(right_negative,right_reverse,right_positive)
+  le:bool = compare.le(left_key,right_key)
+  relation:u32 = select(le,true_word,false_word)
+  answer:u32 = select(finite,relation,invalid)
+  ret(answer)
+end

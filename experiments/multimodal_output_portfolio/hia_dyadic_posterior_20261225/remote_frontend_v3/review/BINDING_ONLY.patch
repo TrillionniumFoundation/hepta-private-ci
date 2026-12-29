@@ -1,0 +1,242 @@
+--- remote_frontend_v2/BINDING_REVISION_V3.json
++++ remote_frontend_v3/BINDING_REVISION_V3.json
+@@ -0,0 +1,25 @@
++{
++  "schema": "hepta-hia-remote-binding-only-revision-v3",
++  "prior_controller_manifest_sha256": "228de145195a8a0edcc19f668f4f148767fa42894b3099e928b15a38d37a8172",
++  "prior_controller_commit": "5e892feb1eac2e436e0116bce1cba1d2dca6e71e",
++  "new_science_commit": "53ff686b7077bcffc27117cebc9b6c1ba5902630",
++  "new_science_manifest_sha256": "4deb41e9de606383216cbf1cb4747663b16d2986e11df728529dd14828af77d3",
++  "actual_publication_receipt_sha256": "9e4bdc2b090be5207e925c9211d8ddf0d39332b5536d6e5d25723239f8cc981d",
++  "prior_unexecuted_missing_member_count_manifest_sha256": "0a817f36a1335640647f244b477a6378fae15cadd8e604d601ef34fea4ecdd64",
++  "actual_source_members_excluding_manifest": 44,
++  "code_literal_only_files": [
++    "remote_host_adapter.mjs",
++    "remote_io_qualification.py",
++    "remote_io_readback_body.mjs",
++    "transport_precheck.mjs"
++  ],
++  "changed_logic": false,
++  "old_pure_guards_and_collector_bytes_preserved": true,
++  "old_original_executor_bytes_preserved": 8277,
++  "new_io_and_all_prechecks_required": true,
++  "requested_context_ms": 1200000,
++  "native_ms": 30000,
++  "cases": 345,
++  "adoption": false,
++  "new_precheck_io_prepare_hia_calls": 0
++}
+--- remote_frontend_v2/PROTOCOL.json
++++ remote_frontend_v3/PROTOCOL.json
+@@ -1,16 +1,17 @@
+ {
+-  "schema": "hepta-hia-remote-file-controller-protocol-v2",
++  "schema": "hepta-hia-remote-file-controller-protocol-v3",
+   "status": "source_only_not_qualified_not_prepared_not_dispatched",
+-  "frontend_id": "hepta.hia.remote-files.v2",
++  "frontend_id": "hepta.hia.remote-files.v3",
+   "not_a_server_profile_update": true,
+   "reason": "The Codex filesystem executor is offline; the original module uses exec_command for three controller-only programs.",
+   "scientific_source": {
+-    "commit": "1cf2598d4d1d075938250a25dab40d488a8ad955",
+-    "manifest_sha256": "a9ac23e7dce5d24c13a47f3af2e981f0ab1a03f69009ddc263c32b1027c3dea6",
++    "commit": "53ff686b7077bcffc27117cebc9b6c1ba5902630",
++    "manifest_sha256": "4deb41e9de606383216cbf1cb4747663b16d2986e11df728529dd14828af77d3",
+     "executor_bytes": 8277,
+     "executor_sha256": "8cac32d6c8a597e442841719a7d9eef04ec9ac23344cb3ec935ed4bd6817ecf8",
+     "math_workload_oracle_prepare_reader_changed": false,
+-    "prefix": "read only from the verified scientific PROTOCOL"
++    "prefix": "read only from the verified scientific PROTOCOL",
++    "members_excluding_manifest": 44
+   },
+   "execution_change": {
+     "module": "Original executor bytes are passed to AsyncFunction with a documented compatibility tools object.",
+@@ -21,7 +22,7 @@
+     "success": "exit_code0 maps to success only for state=succeeded, timed_out=false, cancelled=false and complete/durable/synced/untruncated original logs. Nonzero, unknown, malformed and over-cap prefixes remain failures or unknowns."
+   },
+   "preserved": {
+-    "context_wall_ms": 600000,
++    "context_wall_ms": 1200000,
+     "native_wall_ms": 30000,
+     "memory_bytes": 268435456,
+     "candidates": 1,
+@@ -68,11 +69,11 @@
+     "Publish complete adapter source before any IO qualification.",
+     "Normal binary_read obtains the original8277 executor bytes and exact adapter source; retain all identities.",
+     "Run the56 pure transport checks first, then one authorized IO fixture and actual original-job readback. All new checks have zero mathematical/HIA calls. Preserve first failure; no automatic second fixture.",
+-    "After actual IO success and root scientific authorization, run unchanged prepare once on the same host with the original1cf2598/a9 scientific receipt. Count fresh345/14; retain all v1/v2 work.",
++    "After actual IO success and root scientific authorization, run unchanged prepare once on the same host with the actual53ff686b/4deb scientific receipt. Count fresh345/14; retain all v1/v2/v3 work.",
+     "Run unchanged make_request per stage with actual issued references, initially empty.",
+     "Run the original executor through the adapter; inspect actual claims/lowering then perform the single fixed evaluate. Extra archival collection follows terminal evaluation.",
+     "Retain originals and run the unchanged results reader once; only sanitized derivatives go to Git.",
+-    "Only IO qualification is authorized by the adapter's first gate; the controller overhead is recorded before scientific authorization. If measured overhead threatens the unchanged600s context, stop for an explicit resource-contract revision rather than extending it in place."
++    "Only IO qualification is authorized by the adapter's first gate; the controller overhead is recorded before scientific authorization. If measured overhead threatens the declared1200s context, stop for an explicit resource-contract revision rather than extending it in place."
+   ],
+   "recovery": {
+     "namespace": "adapter manifest / science manifest / stage / invocation / phase; a stage ledger also prevents crossing to an unresolved invocation",
+@@ -108,6 +109,29 @@
+     "first_unexecuted_io_probe_sha256": "04c80c1a0f30c83859d4ffec7bd35b6172e5e66aca7f10931ee8cc3ba498fcff",
+     "all_drafts_unexecuted": true,
+     "previous_complete_unexecuted_manifest_sha256": "94e0ac263c3b0c896660c36b513751ca2659548456817ff241880b641b901f1a",
+-    "revision2_reason": "Root found terminal_complete exit0 was incorrectly sufficient for successorPlan after JSON or identity validation failed. This is a source-only revision; the previous40-case plan was never run."
++    "revision2_reason": "Root found terminal_complete exit0 was incorrectly sufficient for successorPlan after JSON or identity validation failed. This is a source-only revision; the previous40-case plan was never run.",
++    "previous_executed_controller": {
++      "commit": "5e892feb1eac2e436e0116bce1cba1d2dca6e71e",
++      "manifest_sha256": "228de145195a8a0edcc19f668f4f148767fa42894b3099e928b15a38d37a8172",
++      "pure_cases_passed": 56,
++      "actual_io_passed": true,
++      "science_v3_terminal": "original evaluation worker context E_HIA_BUDGET; evaluation counters/costs unknown"
++    }
++  },
++  "binding_revision": {
++    "controller_logic_changed": false,
++    "fixed_science_345_native30_unchanged": true,
++    "literal_new_science_commit_manifest": true,
++    "pure_fixture_prefix": "v4",
++    "actual_source_members_excluding_manifest": 44,
++    "requires_new_io_gate": true,
++    "new_keys_and_empty_references": true,
++    "new_scientific_identity_precheck": {
++      "python": 66,
++      "same_executor_js": 66,
++      "namespace": 20,
++      "format_rejections": 11
++    },
++    "all_new_qualification_executions_at_authoring": 0
+   }
+ }
+--- remote_frontend_v2/RUN_REMOTE_QUALIFICATION_ZH.md
++++ remote_frontend_v3/RUN_REMOTE_QUALIFICATION_ZH.md
+@@ -1,6 +1,6 @@
+ # 远端文件与进程前端：执行合同
+ 
+-本目录是独立的 controller/environment 修订。科学 v3 保持 commit 1cf2598d4d1d075938250a25dab40d488a8ad955、source manifest a9ac23e7dce5d24c13a47f3af2e981f0ab1a03f69009ddc263c32b1027c3dea6。原 mcp_execute.mjs 的 8277 字节、SHA 8cac32d6c8a597e442841719a7d9eef04ec9ac23344cb3ec935ed4bd6817ecf8 不修改。此前 v1 的预算拒绝、v2 的工具前拒绝和 v3 的55+55身份预检均保留。
++本目录是独立的 controller/environment 修订。本绑定的科学 v4 固定 commit 53ff686b7077bcffc27117cebc9b6c1ba5902630、source manifest 4deb41e9de606383216cbf1cb4747663b16d2986e11df728529dd14828af77d3。原 mcp_execute.mjs 的 8277 字节、SHA 8cac32d6c8a597e442841719a7d9eef04ec9ac23344cb3ec935ed4bd6817ecf8 不修改。此前 v1 的预算拒绝、v2 的工具前拒绝和 v3 的55+55身份预检均保留。
+ 
+ ## 改动范围
+ 
+@@ -67,11 +67,11 @@
+ 
+ ## fresh prepare 与实际 HIA
+ 
+-只有实际 I/O 门通过且 root 继续授权后，才能在同一已观察环境运行未改 prepare_qualification.py。新 prepared 必须缺席；传真实科学 publication，完整再算345个固定域案例及14个 host type 拒绝夹具。它们是新源闭包所需的新工作量，不能称作复用 v2 或零成本。v1/v2原件不覆盖。
++只有实际 I/O 门通过且 root 继续授权后，才能在同一已观察环境运行未改 prepare_qualification.py。新 prepared 必须缺席；传真实科学 publication，完整再算345个固定域案例及14个 host type 拒绝夹具。它们是新源闭包所需的新工作量，不能称作复用旧v2/v3或零成本。v1/v2/v3原件不覆盖。
+ 
+-之后按原 make_request.py 生成各阶段新请求文件，references 初始为空。原11阶段的 keys、catalog、工具、proof claims、ELF、objective、cost、workload 保持不变。检查真实 core/encoding/lowering 原证据后，再进入唯一固定 evaluate；完整批量归档留到终态，避免无关控制面读取耗尽 context。
++之后按原 make_request.py 生成各阶段新请求文件，references 初始为空。原11阶段采用新科学PROTOCOL的全v4 keys；catalog、工具、proof claims、objective、cost、workload合同保持，实际新ELF由本次正常emit返回。检查真实 core/encoding/lowering 原证据后，再进入唯一固定 evaluate；完整批量归档留到终态，避免无关控制面读取耗尽 context。
+ 
+-HIA预算仍为 context600000ms、native30000ms、256MiB、1candidate、345 unique inputs、无warmup、1次repeat。baseline 与 candidate 各345 native和345 VM，预定总690+690。不能拿 host Fraction 解码充作 HIA 浮点执行，不能把 proof PASS 替换为实际数值评价。
++HIA本v4预算为 context1200000ms、native30000ms、256MiB、1candidate、345 unique inputs、无warmup、1次repeat。baseline 与 candidate 各345 native和345 VM，预定总690+690。不能拿 host Fraction 解码充作 HIA 浮点执行，不能把 proof PASS 替换为实际数值评价。
+ 
+ 新的 I/O job 每个30秒、每stream128KiB、4096B页、最多64页；最多8次原job的3秒wait。这些限制不会延长服务 context。先记录真实I/O资格的控制耗时；若证据表明不足以覆盖正常交互，须另作明确资源版本，不能在本pin擅增预算。HIA首次拒绝与unknown按原协议保留，不自动第二个candidate/evaluate。
+ 
+@@ -81,7 +81,7 @@
+ 
+ 本目录还记录旧未执行draft的SHA及静态修订原因；新SOURCE_MANIFEST绑定当前完整源。所有执行原件、归档与公开派生JSON都另存，不回写这些冻结源。测试、实际 I/O、科学 prepare、MCP、native/VM、终态只读校验分别计数；未返回的实际成本维持null/unknown。
+ 
+-当前冻结候选尚未运行40例、I/O probe、fresh prepare或任何新HIA调用。JS只有语法构造检查，Python未在离线本地编译；这不是已通过的执行门。
++当前新绑定候选尚未运行56例、I/O probe、fresh prepare或任何新HIA调用。JS只有语法构造检查，Python未在离线本地编译；这不是已通过的执行门。
+ 
+ I/O readback 的 readback_observation 首次为0；只有此前明确的传输unknown或非终态原job，才能明确授权同job的后续只读observation。每次READBACK原件分别create-only保存。已校验gate但发布unknown时，只恢复原存储；实际字节/身份不符的已知失败不重跑。readback还核自身使用的adapter/validator/body SHA属于同一真实adapter manifest。
+ 
+@@ -94,3 +94,7 @@
+ 未知tool传输、未确认终态或未完整发布只保留pending_io；recover_io只能观察原job。原job明确完成后，使用同一checkedExecOutput重新作逻辑准入，并记录这些真实控制面读回。只有所有既有phase均accepted、pending_io为null且known_failure为null，才进入既定successorPlan。已知失败可继续只读取回原件，但没有后继dispatch许可。实际完整log的job/page/cursor/cap、terminal或UTF8不一致也保留为已知collector失败；未完成publication不据此猜测科学效果。
+ 
+ 纯预检在旧40定义上增加16个固定案例：3类合法output；6个JSON/tool/bookkeeping/save反例；完整exit0仍受永久失败阻断；3个未逻辑准入phase拒绝；unknown不误标逻辑失败；同一原job已确认并通过同一guard后的合法延续；第一个失败不可覆盖。计划56例仍为0执行。发布后才进行一次新预检和唯一真实I/O门，不隐式重跑任何先前科学。
++
++## 第3版：仅绑定已发布v4科学闭包
++
++本修订原样保留228de控制状态机、纯guard、collector、logical失败、unknown后继、INTENT和原8277B模块；只替换代码内科学commit/manifest、纯预检fixture prefix及与实际科学manifest一致的成员数41→44。新科学源53ff686b/4deb请求context1200000ms，native30s、345矩阵/256MiB/1候选不变。旧228de的56纯预检和真实I/O是旧身份的真实记录，不移作新门。新绑定发布后按一次66+66科学身份预检、一次56接口预检、唯一实际I/O依次门控，全部PASS才fresh345/14；失败原件保留不自动重跑。旧v3预算拒绝母档802a46完整保留。
+--- remote_frontend_v2/SCIENTIFIC_SOURCE_BINDING.json
++++ remote_frontend_v3/SCIENTIFIC_SOURCE_BINDING.json
+@@ -1,11 +1,11 @@
+ {
+   "schema": "hepta-hia-remote-controller-scientific-binding-v1",
+   "repository": "TrillionniumFoundation/hepta-private-ci",
+-  "scientific_commit": "1cf2598d4d1d075938250a25dab40d488a8ad955",
+-  "scientific_tree": "ff73d089bc6148818a48c0d45e754b7cc223a9d3",
+-  "scientific_source_manifest_sha256": "a9ac23e7dce5d24c13a47f3af2e981f0ab1a03f69009ddc263c32b1027c3dea6",
+-  "scientific_source_members_excluding_manifest": 41,
+-  "scientific_source_repository_path": "experiments/multimodal_output_portfolio/hia_dyadic_posterior_20261225/qualification_v3",
++  "scientific_commit": "53ff686b7077bcffc27117cebc9b6c1ba5902630",
++  "scientific_tree": null,
++  "scientific_source_manifest_sha256": "4deb41e9de606383216cbf1cb4747663b16d2986e11df728529dd14828af77d3",
++  "scientific_source_members_excluding_manifest": 44,
++  "scientific_source_repository_path": "experiments/multimodal_output_portfolio/hia_dyadic_posterior_20261225/qualification_v4",
+   "original_executor": {
+     "path": "mcp_execute.mjs",
+     "bytes": 8277,
+@@ -23,5 +23,7 @@
+     "h_file_info"
+   ],
+   "host_git_identity_claim": "none; only explicit published scientific and adapter file closures",
+-  "new_prepare_hia_evaluation_calls": 0
++  "new_prepare_hia_evaluation_calls": 0,
++  "tree_scope": "New publication receipt binds immutable commit and file closure; no unobserved root tree asserted.",
++  "actual_scientific_publication_receipt_sha256": "9e4bdc2b090be5207e925c9211d8ddf0d39332b5536d6e5d25723239f8cc981d"
+ }
+--- remote_frontend_v2/remote_host_adapter.mjs
++++ remote_frontend_v3/remote_host_adapter.mjs
+@@ -1,6 +1,6 @@
+ // Explicit remote-file controller revision; the frozen HIA executor is not modified.
+-const SCIENCE_COMMIT="1cf2598d4d1d075938250a25dab40d488a8ad955";
+-const SCIENCE_MANIFEST="a9ac23e7dce5d24c13a47f3af2e981f0ab1a03f69009ddc263c32b1027c3dea6";
++const SCIENCE_COMMIT="53ff686b7077bcffc27117cebc9b6c1ba5902630";
++const SCIENCE_MANIFEST="4deb41e9de606383216cbf1cb4747663b16d2986e11df728529dd14828af77d3";
+ const EXECUTOR_SHA="8cac32d6c8a597e442841719a7d9eef04ec9ac23344cb3ec935ed4bd6817ecf8";
+ const STREAM_CAP=131072,PAGE_BYTES=4096;
+ // BEGIN_TRANSPORT_PURE_GUARDS
+--- remote_frontend_v2/remote_io_qualification.py
++++ remote_frontend_v3/remote_io_qualification.py
+@@ -7,8 +7,8 @@
+ import platform
+ import sys
+ 
+-COMMIT = "1cf2598d4d1d075938250a25dab40d488a8ad955"
+-MANIFEST = "a9ac23e7dce5d24c13a47f3af2e981f0ab1a03f69009ddc263c32b1027c3dea6"
++COMMIT = "53ff686b7077bcffc27117cebc9b6c1ba5902630"
++MANIFEST = "4deb41e9de606383216cbf1cb4747663b16d2986e11df728529dd14828af77d3"
+ 
+ 
+ def digest(raw):
+--- remote_frontend_v2/remote_io_readback_body.mjs
++++ remote_frontend_v3/remote_io_readback_body.mjs
+@@ -35,12 +35,12 @@
+  const pythonInfo=await observedTool("mcp__codex_apps__h_file_info",{host:remote.host,path:env.executable});
+  requireThat(pythonInfo.path===env.executable&&pythonInfo.sha256===env.executable_sha256&&
+   Number.isSafeInteger(pythonInfo.size)&&pythonInfo.size>0,"independent executable file identity differs");
+- const bindings={host:c.host,root:c.root,science_commit:"1cf2598d4d1d075938250a25dab40d488a8ad955",
+-  source_manifest_sha256:"a9ac23e7dce5d24c13a47f3af2e981f0ab1a03f69009ddc263c32b1027c3dea6",
++ const bindings={host:c.host,root:c.root,science_commit:"53ff686b7077bcffc27117cebc9b6c1ba5902630",
++  source_manifest_sha256:"4deb41e9de606383216cbf1cb4747663b16d2986e11df728529dd14828af77d3",
+   adapter_manifest_sha256:c.adapter_manifest_sha256,adapter_commit:c.adapter_commit,
+   expected_adapter_members:c.adapter_members,expected_key:request.idempotency_key,
+   expected_args:request.args,expected_executable:request.executable,expected_cwd:request.cwd,
+-  expected_source_members:41,expected_python:{executable:env.executable,
++  expected_source_members:44,expected_python:{executable:env.executable,
+    executable_sha256:pythonInfo.sha256,python_version:env.python_version,platform:env.platform}};
+  const gate=validateIoGateData({bindings,start,terminal:record.terminal,
+   actual:{stdout_hex:record.stream_prefix_hex.stdout,stderr_hex:record.stream_prefix_hex.stderr},
+--- remote_frontend_v2/transport_precheck.mjs
++++ remote_frontend_v3/transport_precheck.mjs
+@@ -36,7 +36,7 @@
+  "\nreturn {parseCanonicalCommand,extractPythonBodies,shellQuote,checkedPage,checkedTerminal,decodeUtf8,successorPlan,sameConfigExceptMode,logicalGuard,originalIdentityChecker,checkedExecOutput};")();
+ const report={schema:"hepta-hia-remote-transport-pure-precheck-v1",status:"running",
+  adapter_manifest_sha256:c.adapter_manifest_sha256,adapter_source_sha256:c.adapter_source_sha256,
+- source_manifest_sha256:"a9ac23e7dce5d24c13a47f3af2e981f0ab1a03f69009ddc263c32b1027c3dea6",
++ source_manifest_sha256:"4deb41e9de606383216cbf1cb4747663b16d2986e11df728529dd14828af77d3",
+  started_utc:new Date().toISOString(),synthetic_transport_fixtures:true,remote_calls:0,scientific_calls:0,cases:[]};
+ store(key,report);
+ function check(name,expectedAccept,operation){
+@@ -102,9 +102,9 @@
+  const io=()=>({state:"terminal_complete",job_id:"fixture-job",terminal:copy(terminal),
+   result:{exit_code:0,stderr:"",output:"fixture"}});
+  const identityChecker=g.originalIdentityChecker(executor);
+- const expected={prefix:"ndu-hia-posterior16-29c21622-20261225-v3",
++ const expected={prefix:"ndu-hia-posterior16-29c21622-20261225-v4",
+   catalog_sha256:"61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+-  tool:"mcp__codex_apps__h_hia_artifact",request_key:"ndu-hia-posterior16-29c21622-20261225-v3/source"};
++  tool:"mcp__codex_apps__h_hia_artifact",request_key:"ndu-hia-posterior16-29c21622-20261225-v4/source"};
+  const admitted={request:{tool:expected.tool,arguments:{request_key:expected.request_key,catalog_sha256:expected.catalog_sha256}},
+   expected_identity:expected};
+  const fixtureRoot="/fixture";

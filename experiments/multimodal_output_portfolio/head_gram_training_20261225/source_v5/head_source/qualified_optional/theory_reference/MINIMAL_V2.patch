@@ -1,0 +1,47 @@
+--- v1/THEORY_ZH.md
++++ v2/THEORY_ZH.md
+@@ -53,7 +53,7 @@
+ \tag{3}
+ \]
+ 
+-g=1 时是动态 stop20/query37。若实现实际多调用一个独立 controller，不能声称复用，必须改为 g=2，即 stop21/query38；或者按实际调用作更细的账本。本片不凭一个新函数名断言硬件成本相等。具体 gate、先验、通道和后验计算的调用数、时间和字节须另行保存。
++g=1 时是动态 stop20/query37。若新 gate 之后仅 query 分支还实际调用原 controller1，则应另记 query 专有费用 d_q=1：stop20/query38，且查询值在式(3)外再减 d_q P；不能把它说成复用。只有两个分支都实际付共同的两单位 gate 费用时，g=2 才表示 stop21/query38。下文各公式和拟实现 profile 固定采用已明确复用的 g=1、d_q=0；其他实现必须按实际分支改费。本片不凭一个新函数名断言硬件成本相等。具体 gate、先验、通道和后验计算的调用数、时间和字节须另行保存。
+ 
+ |入口|prefix|gate/controller|query|child|head|单路径总额|
+ |---|---:|---:|---:|---:|---:|---:|
+--- v1/INTERFACE_PLAN.json
++++ v2/INTERFACE_PLAN.json
+@@ -2,7 +2,7 @@
+   "candidate_contracts": {
+     "charged_gate_g1": {
+       "cap": 40,
+-      "if_extra_controller": "charge actual additional unit, not silent reuse",
++      "if_extra_controller": "If only query retains another controller1, charge stop20/query38 and subtract one additional P from query NDU outside H. Common g2 means stop21/query38 only if both branches actually pay two gate units.",
+       "query_path_units": 37,
+       "reuse_condition": "one actual gate invocation replaces existing controller1; must verify actual implementation",
+       "stop_path_units": 20
+--- v1/SOURCE_MANIFEST.json
++++ v2/SOURCE_MANIFEST.json
+@@ -1,13 +1,18 @@
+ {
+   "files": {
+     "INTERFACE_PLAN.json": {
+-      "bytes": 4576,
+-      "sha256": "27fe9647b82abe9e2a70355f268fca3044898628f7e69e52726872a31c910475"
++      "bytes": 4731,
++      "sha256": "71b46e454b979893e45e96757e7bd3dfce7ba4f1acbfb6a8046c82aae3b58ca9"
+     },
+     "THEORY_ZH.md": {
+-      "bytes": 16216,
+-      "sha256": "ea77b6f736bb87100ec371a08c83423e8b28afffb53e58c560d9901782678102"
++      "bytes": 16473,
++      "sha256": "a44b9b604e974fcfe51f0b62de25d83a0a4087936214372bc0db278ff98524f0"
+     }
++  },
++  "revision": {
++    "prior_manifest_sha256": "a8841a5eb14aeedf10cd15274aea037cce1defe0861f4bb48d233f774d6e07bd",
++    "reason": "Clarify query-only second-controller fee versus shared gate cost; main g1/dq0 profile and all equations unchanged",
++    "scientific_execution": false
+   },
+   "scope": "new theory/interface only; no source or experiment modification",
+   "upstream_sha256": {

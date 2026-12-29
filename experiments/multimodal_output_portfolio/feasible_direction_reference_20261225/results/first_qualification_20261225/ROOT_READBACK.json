@@ -1,0 +1,108 @@
+{
+  "schema": "hepta.exact-direction.retained-original-readback.v1",
+  "status": "passed",
+  "archive": {
+    "bytes": 21073,
+    "sha256": "03cc200cf8fb4b87e56e1a85b14d660efa5bff7cca26b24d94c4eb295badb861"
+  },
+  "verified_payload_members": 14,
+  "journal_rows": 612,
+  "phase_counts": {
+    "before_case": 12,
+    "before_solve": 12,
+    "solve_returned": 12,
+    "before_independent_oracle": 12,
+    "before_oracle_face": 228,
+    "oracle_face_returned": 182,
+    "oracle_empty_affine_face": 46,
+    "oracle_candidates_before_assertion": 12,
+    "oracle_returned_before_assertion": 12,
+    "before_strictify": 12,
+    "strictify_returned_before_assertion": 12,
+    "kkt_before_assertion": 23,
+    "case_completed": 12,
+    "before_polynomial_trial": 5,
+    "polynomial_trial_returned": 5,
+    "before_invalid_solve": 7,
+    "invalid_refused": 7,
+    "qualification_completed": 1
+  },
+  "coordinate_kkt_checks": 23,
+  "cases": [
+    {
+      "case": "interior_box",
+      "primal_dual_kkt": true,
+      "saved_oracle_winner_equal": true,
+      "status": "direction"
+    },
+    {
+      "case": "curved_boundary",
+      "primal_dual_kkt": true,
+      "saved_oracle_winner_equal": true,
+      "status": "strict_mixed_direction"
+    },
+    {
+      "case": "costly_strictifier",
+      "primal_dual_kkt": true,
+      "saved_oracle_winner_equal": true,
+      "status": "strict_mixed_direction"
+    },
+    {
+      "case": "no_strict_slack",
+      "primal_dual_kkt": true,
+      "saved_oracle_winner_equal": true,
+      "status": "no_strict_first_order_slack"
+    },
+    {
+      "case": "stationary_constraint",
+      "primal_dual_kkt": true,
+      "saved_oracle_winner_equal": true,
+      "status": "linearized_stationary"
+    },
+    {
+      "case": "root_plateau",
+      "primal_dual_kkt": true,
+      "saved_oracle_winner_equal": true,
+      "status": "linearized_stationary"
+    },
+    {
+      "case": "positive_slack_active",
+      "primal_dual_kkt": true,
+      "saved_oracle_winner_equal": true,
+      "status": "direction"
+    },
+    {
+      "case": "unequal_metric",
+      "primal_dual_kkt": true,
+      "saved_oracle_winner_equal": true,
+      "status": "direction"
+    },
+    {
+      "case": "zero_constraint_gradient",
+      "primal_dual_kkt": true,
+      "saved_oracle_winner_equal": true,
+      "status": "no_strict_first_order_slack"
+    },
+    {
+      "case": "fixed_coordinate",
+      "primal_dual_kkt": true,
+      "saved_oracle_winner_equal": true,
+      "status": "linearized_stationary"
+    },
+    {
+      "case": "zero_gradient",
+      "primal_dual_kkt": true,
+      "saved_oracle_winner_equal": true,
+      "status": "linearized_stationary"
+    },
+    {
+      "case": "dyadic_snapshot",
+      "primal_dual_kkt": true,
+      "saved_oracle_winner_equal": true,
+      "status": "strict_mixed_direction"
+    }
+  ],
+  "solve_invocations": 31,
+  "multiplier_evaluations": 64,
+  "scope": "Only retained originals and exact arithmetic identities; no solver/oracle rerun, model import, training or F64 update."
+}

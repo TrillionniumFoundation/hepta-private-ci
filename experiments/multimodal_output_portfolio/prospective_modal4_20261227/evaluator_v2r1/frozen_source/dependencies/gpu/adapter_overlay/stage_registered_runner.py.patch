@@ -1,0 +1,39 @@
+--- original/stage_registered_runner.py
++++ new/stage_registered_runner.py
+@@ -15,6 +15,7 @@
+ 
+ JOB_ID = re.compile(r"[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}\Z")
+ READONLY_ADAPTER_ABI = frozenset({
++    'a07baf2613d4a4ed7cbf24f2610e8ca46b7f728b7b49471dca3061a7b5fe7d02',  # explicit new closure, old-job readonly methods preserved
+     '88cd82b7cf72fe78644b87246a14e0b123224358f9d6f53a560eb3fef0d9a00c',  # owned-preparation extension; retained private-v1 readonly view and guards
+     'e96e43c69eb6c0f414a02f5e331b3d1699a1fa5f38cf7fda69c4ded377640dd2',  # qualified 256-KiB transport; identical readonly methods
+     'ec12ada34cd268bc501ff94ebe28d8f49cc50bd624cdb7c723b14ce77447507d',  # typed upload observation only
+@@ -30,6 +31,7 @@
+     "colab_private_protocol.py": "c0b0e80b5441697b507425872ba8c7ca3fc1e0751b1f682f13ffc44458a38aae",
+ }
+ PROFILE_SOURCE_BY_ADAPTER = {
++    'a07baf2613d4a4ed7cbf24f2610e8ca46b7f728b7b49471dca3061a7b5fe7d02': '4d41f12908fa7e05a47f640ff8290a4dbfd2014f5af908d50801a8fcf422fbb0',
+     '88cd82b7cf72fe78644b87246a14e0b123224358f9d6f53a560eb3fef0d9a00c': 'c1ce19614cdf869abb19f77b4bede6c49fb6dffc5a859eb44a6a960065fe97fa',
+     'e96e43c69eb6c0f414a02f5e331b3d1699a1fa5f38cf7fda69c4ded377640dd2': 'fc664542ce0db61828506a24d700295cc0a386518eb271bdf36201af6aba6b45',
+     'ec12ada34cd268bc501ff94ebe28d8f49cc50bd624cdb7c723b14ce77447507d': 'fc664542ce0db61828506a24d700295cc0a386518eb271bdf36201af6aba6b45',
+@@ -131,9 +133,18 @@
+     need(control["files"].get("hepta_colab.py") in READONLY_ADAPTER_ABI
+          and original["files"].get("hepta_colab.py") in READONLY_ADAPTER_ABI,
+          "STAGE_REGISTERED_READONLY_ABI_UNSUPPORTED")
++    # The new launcher adds only a separate GPU private-context branch.
++    # Keep exact per-version source admission for both old and new closures.
++    need(original['files']['hepta_colab.py'] != 'a07baf2613d4a4ed7cbf24f2610e8ca46b7f728b7b49471dca3061a7b5fe7d02',
++         'STAGE_NEW_GPU_USE_NORMAL_RUN_STATUS')
+     for name, expected in COMMON_SOURCE_PINS.items():
+-        need(control["files"].get(name) == original["files"].get(name) == expected,
+-             "STAGE_REGISTERED_COMMON_SOURCE_UNSUPPORTED")
++        if name == 'account_launcher.py':
++            for retained in (control, original):
++                pin = '6650e244e3b57a4332c2f414eddc2d4e726c796cf719776ed5abb15ebcf1e89d' if retained['files']['hepta_colab.py'] == 'a07baf2613d4a4ed7cbf24f2610e8ca46b7f728b7b49471dca3061a7b5fe7d02' else '6fea463d8a842193823f7629be35a60954f5e7aa847619301e29399e8370726b'
++                need(retained['files'].get(name) == pin, 'STAGE_EXACT_VERSIONED_LAUNCHER')
++        else:
++            need(control['files'].get(name) == original['files'].get(name) == expected,
++                 'STAGE_REGISTERED_COMMON_SOURCE_UNSUPPORTED')
+     for retained in (control, original):
+         expected_profile_source = PROFILE_SOURCE_BY_ADAPTER.get(retained["files"].get("hepta_colab.py"))
+         need(expected_profile_source is not None

@@ -1,0 +1,35 @@
+{
+  "accepted_unique_files_required": 10,
+  "actual_failure": "destination 0_3 full binary_read MCP timeout after successful source reads and create-only destination write",
+  "counts_scope": "accepted_complete_originals_only",
+  "expected_final_destination_full_read_attempts": 11,
+  "expected_final_destination_write_attempts": 11,
+  "expected_final_full_source_descriptor_returns_total": 2,
+  "expected_final_full_source_payload_returns_total": 9,
+  "expected_final_source_attempts": 11,
+  "frozen_source_unchanged": true,
+  "prior_diagnosis_private_original": {
+    "bytes": 18069,
+    "path": "root_modal4_target_transport_private_v2r1/SUPERSEDED_SOURCE_DIAGNOSIS.original.json",
+    "sha256": "9be69bf745b85156e4963701c7fbde155e89103493e14dc57ce1d438379a339a"
+  },
+  "prior_diagnosis_superseded": true,
+  "retained_destination_timeout": {
+    "bytes": 217,
+    "sha256": "3ffe4c03224e6dd9144149dc67468425f02588b7a91d9650f61427336c3c72d7"
+  },
+  "retained_rejected_duplicate_write": {
+    "bytes": 284,
+    "sha256": "998cb488e60db68644aacddd9035bd572addefd7eb8b96de4e7ced4e5f67e840"
+  },
+  "root_recovery_control_error": "Initial local assertion failed, but the outer orchestration did not stop; it performed one redundant source read and one rejected create-only destination write. No destination overwrite occurred.",
+  "schema": "ndu.modal4.operator-transport-history-correction.v1",
+  "scientific_generation_training_retries": 0,
+  "source_0_3_first_and_recovery_tool_objects_equal": true,
+  "source_1_-1_complete_original_preserved": {
+    "bytes": 40920,
+    "sha256": "645cb2d514b6eb5edd21ba1daaceef39844e8fa7d2e57623a8fc4a5c180fb0a7"
+  },
+  "successful_first_destination_write_original_preservation": "Original successful write_0_3 tool file was replaced locally by rejected second-write receipt; original byte-level write receipt is unavailable. Current exact destination bytes will be independently read, without inventing that old receipt.",
+  "uninspected_source_Promise_result_unknown_count": 0
+}

@@ -1,0 +1,72 @@
+{
+  "schema": "ndu.fixed-theta.control-grid.mathematical-contract.v1",
+  "optimization_scope": "All declared admissible controls of one fixed theta model; not global weight training optimality.",
+  "model": {
+    "driver": "ell(t,x,a)-beta(t,x,a)*y-kappa(t,x,a)*y^3-nu(t,x,a)*sum_j tanh(z_j)^2",
+    "risk_basis": "Fixed Brownian coordinates; no substitution by tanh(norm(z))^2",
+    "z_in_Hamiltonian": "sigma(t,x,a)^T p",
+    "beta_lower_bound": "beta0 >= 0",
+    "kappa_and_nu": "Nonnegative and bounded",
+    "same_model_in_comparison": "Same exogenous coefficient maps, terminal law, fixed theta, information and fee placement"
+  },
+  "assumptions": [
+    "Nonempty compact A subset of finite-dimensional Euclidean space",
+    "Augmented natural Brownian filtration from each deterministic start; progressive controls without future/hidden target information",
+    "b and sigma Borel, continuous in(x,a), bounded and uniformly Lipschitz in x for every given control",
+    "g and ell bounded; beta/kappa/nu bounded with explicit sign constraints",
+    "A_delta is a finite subset of A with Euclidean covering radius at most delta",
+    "Uniform L_H action Lipschitz bound along the particular classical function jet over the whole comparison domain",
+    "Given bounded classical grid solution with bounded derivatives and the same terminal function",
+    "To identify u_delta with V_delta, a maximizing grid feedback is admissible or admissible controls with uniformly vanishing maximization residual exist",
+    "Approximate feedback must have an adapted closed-loop state and belong to the allowed information/control class",
+    "Borel tie-breaking alone is not closed-loop SDE admissibility",
+    "If arbitrary history/state policy pasting is used, the control class must actually permit it; finite shared neural parameters do not imply this"
+  ],
+  "error_bounds": {
+    "Phi": "(1-exp(-beta0*(T-t)))/beta0 when beta0>0; T-t when beta0=0",
+    "Hamiltonian_net_gap": "0 <= sup_A H - max_grid H <= L_H*delta",
+    "exact_grid_value": "0 <= V - V_delta <= L_H*delta*Phi",
+    "true_policy_from_uniform_estimates": "0 <= V - J_hat <= (L_H*delta + 2*eta + epsilon)*Phi",
+    "uniform_estimate": "|H_hat_j-H_j| <= eta at every required(t,x) and every grid action, evaluated at the same given classical jet",
+    "optimization_residual": "max_j H_hat_j - H_hat_selected <= epsilon",
+    "approximate_PDE_output": "Its difference from V need not be nonnegative; the nonnegative regret bound refers to an admissible actual policy",
+    "PDE_residual": "If the estimated PDE is itself only approximately satisfied, its uniform residual needs its own bound",
+    "training_MSE_is_eta": false
+  },
+  "simplex": {
+    "grid": "nonnegative integer n_i with sum n_i=K, divided by K",
+    "count": "binomial(K+q-1,q-1)",
+    "cover": "sqrt(q*(q-1))/K by flooring first q-1 coordinates and putting residual into last",
+    "q4_K16": 969,
+    "q5_K16": 4845,
+    "q4_K16_radius_upper_rational": "7/32",
+    "q5_K16_radius_upper_rational": "9/32",
+    "resource_interpretation": "q4 spends all budget; q5 may use fifth coordinate as unspent slack; not automatically stochastic routing probabilities",
+    "hard_budget": "State-dependent feasible-set containment, covering, measurability and viability must be proved separately"
+  },
+  "nonconcavity": {
+    "example": "a in[0,1], sigma=1+a, r=0, p=1, Hessian=0, H=-nu*tanh(1+a)^2 is strictly convex for nu>0",
+    "KKT_counterexample": "Add ell(a)=c*a with c=2*nu*tanh(3/2)*sech(3/2)^2; a=1/2 is stationary but a strict local minimum"
+  },
+  "not_claimed": [
+    "General DPP or viscosity comparison/existence",
+    "Existence of classical grid/HJB solutions for hard codec terminals",
+    "Automatic well-posedness of Borel maximizing feedback SDEs",
+    "Global optimality of fixed-parameter shared actor training",
+    "Uniform error from training or validation MSE",
+    "A joint h/delta limit without delta-uniform regularity constants",
+    "Current floating-point experiment convergence or a new empirical gain",
+    "A hard-budget feasible net from intersecting an arbitrary feasible set with a fixed simplex grid"
+  ],
+  "execution_scope": {
+    "new_external_searches": 0,
+    "integer_Fraction_checks_executed": true,
+    "exp_log_tanh_calls": 0,
+    "new_scientific_calls": 0,
+    "normal_START": 0,
+    "targets": 0,
+    "models": 0,
+    "native": 0,
+    "Git_writes": 0
+  }
+}

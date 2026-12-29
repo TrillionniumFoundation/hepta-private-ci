@@ -1,0 +1,64 @@
+{
+  "schema": "hepta.natural400.source-provenance.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "root_packet_blob": "30816b315d40fb688b4c1d1271c356a9b4be082d",
+  "root_modules_unchanged": {
+    "natural400_common.py": {
+      "bytes": 1156,
+      "sha256": "93cfa8cc2da4a19aeeab2a8f9c4025a518aa79a8c5a5f62ce426c0ec10875e97"
+    },
+    "natural400_input.py": {
+      "bytes": 4190,
+      "sha256": "ced51b28683a7510bbb725cb944d7845c04cd1e3abe2d4807762acf5bb848cff"
+    },
+    "natural400_readout.py": {
+      "bytes": 3691,
+      "sha256": "5fe22d6e5ac0e063e6438e1fe96603457ca87334a9964cc129686204e5e3f86a"
+    },
+    "qvi_batch.py": {
+      "bytes": 15187,
+      "sha256": "40bb9a0d9de91a45b35a3cefd34e43e1b31c93cf9036fe9a6a2bbbad7331c7ca"
+    }
+  },
+  "qvi_origin": {
+    "commit": "4d54b136cc18f5cb17b0e6e71c340c6526577e04",
+    "git_blob": "740f0f1cb1ce7e3231e62ab99c062a9fcda50e8a",
+    "actual_blob_readback_equal": true,
+    "scope": "Batched F64 reference, not the native Rust implementation"
+  },
+  "reused_checked_helpers": {
+    "source_commit": "52fe29af418e7de216c2f5b2234ba998ff48aa49",
+    "scope": "Reviewed complete-create-only IO and original-prefix preservation; helpers copied without edits",
+    "files": {
+      "checked_io.py": {
+        "bytes": 1306,
+        "sha256": "cf126a27e0f37453c0aa35fcb4568e100514c3eab722c01a899f32504a9ff099"
+      },
+      "outer_support.py": {
+        "bytes": 4017,
+        "sha256": "421be68fb5b5c11f74f9359893ec7eec01b1ca1867323c3746ecb0b2ee4da245"
+      }
+    }
+  },
+  "environment_metadata": {
+    "initial_job": "1a2b09f28b7-d253-2c30d",
+    "initial_state": "failed",
+    "initial_exit_code": 1,
+    "initial_error": "No exact core extension identified; distribution files metadata was null",
+    "second_job": "1a2b0a29107-d253-2c375",
+    "second_state": "succeeded",
+    "second_exit_code": 0,
+    "second_stdout_bytes": 1583,
+    "second_stdout_sha256": "04a5c72c66cf178edaffb81f0d089a6d93df2b21f5a8b8dc64420da9d2d75115",
+    "numpy_imported": false,
+    "qvi_imported": false,
+    "scientific_calls": 0,
+    "change": "Bounded normal on-disk package-name metadata discovery under the already observed NumPy origin; no install and no numerical import."
+  },
+  "candidate_state": "source only until real immutable publication and root authorization",
+  "nonclaims": [
+    "No actual 28-case PASS is provided by this document.",
+    "No root-module mathematical formula or former evidence is revised.",
+    "No Rust/Colab/HIA or natural-media execution occurred while preparing the candidate."
+  ]
+}

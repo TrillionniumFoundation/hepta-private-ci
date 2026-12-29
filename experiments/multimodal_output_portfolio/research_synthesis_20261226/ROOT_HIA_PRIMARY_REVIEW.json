@@ -1,0 +1,56 @@
+{
+  "schema": "hepta.ndu.root-main-related-hia-primary-source-review.v1",
+  "commit": "26eb2d635916be55600fdd1c47cc4d07d24e2805",
+  "root_primary_files": [
+    {
+      "path": "research/wsp_continuation_20261226_e044/registered_p641_runtime_v1/weight_runtime/registered_p641_transaction.py",
+      "git_blob": "b76a0dd335be9af8c7ecc3ee12ddcf20fa0e3f54",
+      "bytes": 14017,
+      "sha256": "3d85fb762551113a134ab7af2e67f227d43f2570717013c15cce14f08f450ee5",
+      "lines": 230,
+      "root_read_complete": true
+    },
+    {
+      "path": "research/wsp_continuation_20261226_e044/registered_p641_runtime_v1/patch_head147_f64.hia",
+      "git_blob": "9db75e68d19fedf018cedd00ed773fae48a791f1",
+      "bytes": 13305,
+      "sha256": "76cc6ff0faef688a1c18882cf9c712fc9d5c9e85bb898dcbb1aeac6baaa71b4b",
+      "lines": 346,
+      "root_read_complete": true
+    },
+    {
+      "path": "research/wsp_continuation_20261226_e044/registered_p641_runtime_v1/DESIGN.zh.md",
+      "git_blob": "f8fe3f6699d4c293a86a5b50ae7969e5f48f9295",
+      "bytes": 7098,
+      "sha256": "4cd081e134828d9ee0ac1f7e06652de327216dc99c4410866bebd6e751563bee",
+      "lines": 59,
+      "root_read_complete": true
+    }
+  ],
+  "agent_primary_source_files_reviewed": 14,
+  "full_repository_line_audit_claimed": false,
+  "findings": [
+    {
+      "kind": "implemented_scope",
+      "finding": "The actual HIA kernel validates a fixed4324-word binary64 encoding and ordered147-coordinate patch using integer loads/stores and finite-word exponent checks. It performs no neural forward arithmetic.",
+      "evidence": "research/wsp_continuation_20261226_e044/registered_p641_runtime_v1/patch_head147_f64.hia"
+    },
+    {
+      "kind": "transaction_scope",
+      "finding": "RegisteredP641Transaction binds a registered base/model revision/radius and unique staged network, preserves actual returned forward/inverse buffers and exact gzip restoration, and reports quality_evaluated/live_model_revision_CAS/production_adopt=false. New sessions require independent external authorization; historical receipts do not attest live state.",
+      "evidence": "research/wsp_continuation_20261226_e044/registered_p641_runtime_v1/weight_runtime/registered_p641_transaction.py"
+    },
+    {
+      "kind": "integration_gap",
+      "finding": "Its fixed4,324-word layout/147mutable words is not the17/20/22-blockNDU owner. A new layout/ABI and complete numerical-evaluator integration must be implemented explicitly; source integer patching does not close HIA inference/training."
+    },
+    {
+      "kind": "qualification_gap",
+      "finding": "The reviewed frozenmain DESIGN states40fake-service cases were source-only for this adapter, not actualSDK/native neural execution. This review did not run them."
+    }
+  ],
+  "no_new_runtime_calls": true,
+  "private_target_reads": 0,
+  "source_mutations": 0,
+  "confirmed_new_correctness_blocker_in_three_primary_files": false
+}

@@ -1,0 +1,15 @@
+{
+  "schema": "hepta.prepared400.root-readback-definition-correction.v1",
+  "initial_script_sha256": "6ea8d4e5c7748c9b2ab6671566a1f1fd2215d80f05fc42a7f92f021c740ac9b7",
+  "initial_exit_code": 1,
+  "saved_case": "science/cold/case01_route00/",
+  "field": "logits",
+  "cause": "The independent reader initially normalized by max(1,abs(reference)); the frozen comparison uses a symmetric normalization. The source definition is being read before correcting the reader.",
+  "observed_max_absolute": 1.7763568394002505e-15,
+  "reader_max_scaled": 4.566562037314798e-16,
+  "frozen_saved_max_scaled": 4.566562037314796e-16,
+  "model_imports": 0,
+  "model_calls": 0,
+  "qualification_reruns": 0,
+  "originals_modified": false
+}

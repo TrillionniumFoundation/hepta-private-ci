@@ -1,0 +1,1192 @@
+--- /dev/null
++++ runtime_hia_multinoise_native_reference_v1/source/rust/c0.rs
+@@ -0,0 +1,193 @@
++//! Real implicit C0 formulas evaluated in ordinary binary64.
++//! Not AD of floating-point execution and not a hard-codec gradient.
++use crate::dyadic;
++use crate::json::{obj,s,V};
++
++pub const ROOT_STEPS:usize=64;
++pub const ROOT_RESIDUAL_LIMIT:f64=1e-12;
++pub const SEMANTICS:&str="REAL_IMPLICIT_FORMULA_AT_RETAINED_F64_ROOT_NOT_IEEE_OR_HARD_CODEC_AD";
++pub fn word(x:f64)->V{s(format!("{:016x}",x.to_bits()))}
++pub fn words(x:&[f64])->V{V::A(x.iter().copied().map(word).collect())}
++pub fn pairs(x:&[[f64;2]])->V{V::A(x.iter().map(|r|words(r)).collect())}
++
++#[derive(Clone,Copy,Debug,PartialEq,Eq)]
++pub enum Risk{Component,Radial}
++impl Risk{
++    pub fn name(self)->&'static str{match self{Self::Component=>"component",Self::Radial=>"radial"}}
++    pub fn parse(s:&str)->Result<Self,&'static str>{match s{"component"=>Ok(Self::Component),"radial"=>Ok(Self::Radial),_=>Err("RiskEnum")}}
++}
++#[derive(Clone,Debug)]
++pub struct Input{
++    pub m:usize,pub kind:Risk,pub h:f64,
++    /// ell, beta, kappa, nu. Every slot is independent; h is fixed.
++    pub coefficients:[f64;4],
++    /// [plus,minus] for noise coordinate j, never old scalar [minus,plus].
++    pub children:Vec<[f64;2]>,
++}
++impl Input{
++    pub fn admit(&self)->Result<(),&'static str>{
++        if !(1..=8).contains(&self.m)||self.children.len()!=self.m{return Err("ChildrenShape");}
++        if !self.h.is_finite()||!(1.0/65536.0..=1.0).contains(&self.h){return Err("FixedHDomain");}
++        if self.coefficients.iter().any(|x|!x.is_finite())
++            ||self.children.iter().flatten().any(|x|!x.is_finite()) {return Err("NonFiniteInput");}
++        if self.coefficients[0].abs()>8.0
++            ||self.coefficients[1..].iter().any(|x|!(0.0..=1.0).contains(x))
++            ||self.children.iter().flatten().any(|x|x.abs()>8.0){return Err("ParameterBox");}
++        if !dyadic::admissible(self.coefficients[3],self.h,self.m)?{return Err("ExactInputCFLRejected");}
++        Ok(())
++    }
++}
++#[derive(Clone,Debug)]
++pub struct Primal{
++    pub input:Input,pub mean:f64,pub scale:f64,pub z:Vec<f64>,pub norm:f64,
++    pub risk:f64,pub gradient:Vec<f64>,pub rhs:f64,pub lower:f64,pub upper:f64,
++    pub root:f64,pub residual:f64,pub denominator:f64,
++    pub numerators:Vec<[f64;2]>,pub unit_children:Vec<[f64;2]>,pub unit_coefficients:[f64;4],
++}
++fn tanh_and_sech2(x:f64)->(f64,f64){
++    let t=x.tanh();let e=(-2.0*x.abs()).exp();let d=1.0+e;
++    (t,(4.0*e)/(d*d))
++}
++fn risk(z:&[f64],kind:Risk)->(f64,Vec<f64>,f64){
++    // hypot preserves very small nonzero radii that a sum of squares can erase.
++    let norm=z.iter().fold(0.0_f64,|r,x|r.hypot(*x));
++    match kind{
++        Risk::Component=>{
++            let mut value=0.0;let mut gradient=Vec::with_capacity(z.len());
++            for x in z{let (t,q)=tanh_and_sech2(*x);value+=t*t;gradient.push((2.0*t)*q);}
++            (value,gradient,norm)
++        }
++        Risk::Radial=>{
++            if norm==0.0{return (0.0,vec![0.0;z.len()],norm);}
++            let (t,q)=tanh_and_sech2(norm);let factor=(2.0*t)*q;
++            (t*t,z.iter().map(|x|factor*(*x/norm)).collect(),norm)
++        }
++    }
++}
++fn cubic(y:f64,h:f64,beta:f64,kappa:f64)->f64{
++    (1.0+beta*h)*y+(kappa*h)*((y*y)*y)
++}
++pub fn forward(input:&Input)->Result<Primal,&'static str>{
++    input.admit()?;
++    let [ell,beta,kappa,nu]=input.coefficients;
++    let m=input.m as f64;let h=input.h;let scale=(m*h).sqrt();
++    let mut total=0.0;for pair in &input.children{total+=pair[0];total+=pair[1];}
++    let mean=total/(2.0*m);
++    let z:Vec<f64>=input.children.iter().map(|p|(p[0]-p[1])/(2.0*scale)).collect();
++    let (rv,gradient,norm)=risk(&z,input.kind);
++    let rhs=mean+h*ell-(nu*h)*rv;
++    let bound=rhs.abs()/(1.0+beta*h);let (mut lower,mut upper)=(-bound,bound);
++    for _ in 0..ROOT_STEPS{
++        let mid=0.5*lower+0.5*upper;
++        if cubic(mid,h,beta,kappa)<rhs{lower=mid;}else{upper=mid;}
++    }
++    let root=0.5*lower+0.5*upper;
++    let residual=cubic(root,h,beta,kappa)-rhs;
++    let denominator=1.0+beta*h+((3.0*kappa)*h)*(root*root);
++    let uniform=1.0/(2.0*m);
++    let numerators:Vec<[f64;2]>=gradient.iter().map(|g|{
++        let shift=((nu*h)*g)/(2.0*scale);[uniform-shift,uniform+shift]
++    }).collect();
++    let unit_children=numerators.iter().map(|p|[p[0]/denominator,p[1]/denominator]).collect();
++    let a=1.0/denominator;
++    let unit_coefficients=[a*h,-(a*h)*root,-(a*h)*((root*root)*root),-(a*h)*rv];
++    Ok(Primal{input:input.clone(),mean,scale,z,norm,risk:rv,gradient,rhs,lower,upper,root,
++        residual,denominator,numerators,unit_children,unit_coefficients})
++}
++impl Primal{
++    pub fn checks(&self)->Vec<&'static str>{
++        let mut errors=Vec::new();
++        let values=[self.mean,self.scale,self.norm,self.risk,self.rhs,self.lower,self.upper,
++            self.root,self.residual,self.denominator,self.upper-self.lower];
++        if values.iter().chain(&self.z).chain(&self.gradient).chain(self.numerators.iter().flatten())
++            .chain(self.unit_children.iter().flatten()).chain(&self.unit_coefficients).any(|x|!x.is_finite()){
++            errors.push("NonFiniteNumericalReturn");
++        }
++        if self.denominator<=0.0||self.lower>self.upper||self.root<self.lower||self.root>self.upper{
++            errors.push("RootDomain");
++        }
++        if self.residual.abs()>ROOT_RESIDUAL_LIMIT{errors.push("RootResidual");}
++        // Zero partials at the CFL boundary are allowed. Never clip a negative.
++        if self.unit_children.iter().flatten().any(|x|*x<0.0){errors.push("F64ChildNegative");}
++        let sum:f64=self.unit_children.iter().flatten().sum();let expected=1.0/self.denominator;
++        if (sum-expected).abs()>64.0*f64::EPSILON*(1.0+expected.abs()){
++            errors.push("F64ChildSumResidual");
++        }
++        errors
++    }
++    pub fn fields(&self)->Vec<(&'static str,V)>{
++        let unit_sum:f64=self.unit_children.iter().flatten().sum();
++        vec![("m",V::U(self.input.m as u64)),("risk_kind",s(self.input.kind.name())),
++            ("h_word",word(self.input.h)),("coefficient_words",words(&self.input.coefficients)),
++            ("children_words",pairs(&self.input.children)),("root_word",word(self.root)),
++            ("mean_word",word(self.mean)),("stencil_scale_word",word(self.scale)),("norm_word",word(self.norm)),
++            ("rhs_word",word(self.rhs)),("z_words",words(&self.z)),("risk_word",word(self.risk)),
++            ("risk_gradient_words",words(&self.gradient)),("denominator_word",word(self.denominator)),
++            ("child_numerator_words",pairs(&self.numerators)),("unit_children_partials_words",pairs(&self.unit_children)),
++            ("unit_coefficient_partials_words",words(&self.unit_coefficients)),
++            ("unit_children_sum_word",word(unit_sum)),("unit_children_sum_residual_word",word(unit_sum-1.0/self.denominator)),
++            ("real_theorem_contraction_bound_evaluated_F64_word",word(1.0/(1.0+self.input.coefficients[1]*self.input.h))),
++            ("root_diagnostics",obj(vec![("algorithm_id",s("std-f64-fixed64-bisection.v1")),
++                ("iterations",V::U(ROOT_STEPS as u64)),("lower_word",word(self.lower)),("upper_word",word(self.upper)),
++                ("width_word",word(self.upper-self.lower)),("residual_word",word(self.residual)),
++                ("residual_semantics",s("ORDINARY_F64_NOT_DIRECTED_REAL_ENCLOSURE")),
++                ("bracket_semantics",s("ORDINARY_F64_NOT_DIRECTED_REAL_ENCLOSURE")),
++                ("cfl_exact_input_check",s("THREE_U64_LIMBS_16_M_NU2_H_LE_27"))])),
++            ("derivative_semantics",s(SEMANTICS))]
++    }
++}
++#[derive(Clone,Debug)]
++pub struct Pullback{pub seed:f64,pub children:Vec<[f64;2]>,pub coefficients:[f64;4],pub sum_residual:f64}
++pub fn vjp(p:&Primal,seed:f64)->Result<Pullback,&'static str>{
++    if !seed.is_finite()||seed.abs()>65536.0{return Err("SeedDomain");}
++    if !p.checks().is_empty(){return Err("PrimalNotAdmitted");}
++    let a=seed/p.denominator;let h=p.input.h;let y=p.root;
++    let children:Vec<[f64;2]>=p.numerators.iter().map(|n|[a*n[0],a*n[1]]).collect();
++    let coefficients=[a*h,-(a*h)*y,-(a*h)*((y*y)*y),-(a*h)*p.risk];
++    let sum:f64=children.iter().flatten().sum();
++    Ok(Pullback{seed,children,coefficients,sum_residual:sum-a})
++}
++impl Pullback{
++    pub fn checks(&self,p:&Primal)->Vec<&'static str>{
++        let mut errors=Vec::new();
++        if self.children.iter().flatten().chain(&self.coefficients).any(|x|!x.is_finite())
++            ||!self.sum_residual.is_finite(){errors.push("NonFiniteVJPReturn");}
++        if self.children.iter().flatten().any(|x|
++            (self.seed>0.0&&*x<0.0)||(self.seed<0.0&&*x>0.0)||(self.seed==0.0&&*x!=0.0)){
++            errors.push("F64SeedChildSign");
++        }
++        if self.sum_residual.abs()>64.0*f64::EPSILON*(1.0+(self.seed/p.denominator).abs()){
++            errors.push("F64VJPSumResidual");
++        }
++        errors
++    }
++    pub fn fields(&self)->Vec<(&'static str,V)>{
++        vec![("seed_word",word(self.seed)),("children_bar_words",pairs(&self.children)),
++            ("coefficient_bar_words",words(&self.coefficients)),("sum_residual_word",word(self.sum_residual)),
++            ("h_cotangent_scope",s("FIXED_NOT_REQUESTED")),("derivative_semantics",s(SEMANTICS))]
++    }
++}
++#[derive(Clone,Debug)]
++pub struct Selection{pub root:f64,pub roots:Vec<f64>,pub winner:usize,pub active:Vec<bool>}
++pub fn select_values(roots:&[f64])->Result<Selection,&'static str>{
++    if roots.is_empty()||roots.len()>8||roots.iter().any(|x|!x.is_finite()){return Err("MaxShapeFinite");}
++    let mut winner=0;for i in 1..roots.len(){if roots[i]>roots[winner]{winner=i;}}
++    let root=roots[winner];let active=roots.iter().map(|x|*x==root).collect();
++    Ok(Selection{root,roots:roots.to_vec(),winner,active})
++}
++pub fn select(primals:&[&Primal])->Result<Selection,&'static str>{
++    if primals.is_empty()||primals.len()>8{return Err("MaxShape");}
++    let first=primals[0];
++    for p in primals{
++        if p.input.m!=first.input.m||p.input.kind!=first.input.kind||p.input.h.to_bits()!=first.input.h.to_bits()
++            ||!p.checks().is_empty(){return Err("MaxCompatiblePrimal");}
++    }
++    select_values(&primals.iter().map(|p|p.root).collect::<Vec<_>>())
++}
++impl Selection{
++    pub fn fields(&self)->Vec<(&'static str,V)>{
++        vec![("root_word",word(self.root)),("root_words",words(&self.roots)),
++            ("chosen_index",V::U(self.winner as u64)),("active_mask",V::A(self.active.iter().map(|x|V::Bool(*x)).collect())),
++            ("tie_rule",s("FIRST_MAX_LOWEST_INDEX")),("selection_semantics",s("F64_SELECTED_BRANCH_CLARKE_CHOICE_NOT_ALL_DIRECTIONAL_DERIVATIVES"))]
++    }
++}
+--- /dev/null
++++ runtime_hia_multinoise_native_reference_v1/source/rust/dyadic.rs
+@@ -0,0 +1,36 @@
++//! Exact bounded comparison 16*m*nu^2*h <= 27 from binary64 words.
++//! Three u64 limbs suffice: at most 3*53+7=166 numerator bits.
++//! No general big-integer API, division, root or transcendental approximation.
++#[derive(Clone,Copy,Debug,PartialEq,Eq)]
++struct U192([u64;3]);
++impl U192{
++    fn mul(&mut self,x:u64)->Result<(),&'static str>{
++        let mut carry=0u128;
++        for v in &mut self.0{let t=(*v as u128)*(x as u128)+carry;*v=t as u64;carry=t>>64;}
++        if carry!=0{Err("CFLIntegerRange")}else{Ok(())}
++    }
++    fn bits(&self)->u32{
++        for i in (0..3).rev(){if self.0[i]!=0{return 64*i as u32+64-self.0[i].leading_zeros();}}0
++    }
++    fn le(&self,other:&Self)->bool{
++        for i in (0..3).rev(){if self.0[i]!=other.0[i]{return self.0[i]<other.0[i];}}true
++    }
++}
++fn parts(x:f64)->Result<(u64,i32),&'static str>{
++    if !x.is_finite()||x<0.0||x>1.0{return Err("CFLWordDomain");}
++    let u=x.to_bits();let exponent=((u>>52)&0x7ff) as i32;let fraction=u&((1u64<<52)-1);
++    Ok(if exponent==0{(fraction,-1074)}else{((1u64<<52)|fraction,exponent-1023-52)})
++}
++pub fn admissible(nu:f64,h:f64,m:usize)->Result<bool,&'static str>{
++    if !(1..=8).contains(&m)||!(1.0/65536.0..=1.0).contains(&h){return Err("CFLShapeClock");}
++    let (n,en)=parts(nu)?;let (t,et)=parts(h)?;
++    let mut left=U192([1,0,0]);for factor in [n,n,t,16*m as u64]{left.mul(factor)?;}
++    let shift=-(2*en+et);if shift<0{return Err("CFLExponent");}
++    // Compare numerator with 27*2^shift by bit-length first, including zeros.
++    let right_bits=shift as u32+5;
++    if left.bits()!=right_bits{return Ok(left.bits()<right_bits);}
++    if right_bits>192{return Ok(true);}
++    let mut right=U192([0,0,0]);
++    for bit in 0..5{if (27u64>>bit)&1==1{let pos=shift as usize+bit;right.0[pos/64]|=1u64<<(pos%64);}}
++    Ok(left.le(&right))
++}
+--- /dev/null
++++ runtime_hia_multinoise_native_reference_v1/source/rust/json.rs
+@@ -0,0 +1,122 @@
++//! Small bounded canonical ASCII JSON subset. Numerical data use hex strings.
++use std::collections::BTreeMap;
++
++#[derive(Clone, Debug, PartialEq)]
++pub enum V { Null, Bool(bool), U(u64), S(String), A(Vec<V>), O(BTreeMap<String,V>) }
++pub fn s(x: impl Into<String>) -> V { V::S(x.into()) }
++pub fn obj(entries: Vec<(&str,V)>) -> V {
++    V::O(entries.into_iter().map(|(k,v)|(k.to_owned(),v)).collect())
++}
++impl V {
++    pub fn object(&self)->Result<&BTreeMap<String,V>, &'static str> {
++        if let V::O(v)=self {Ok(v)} else {Err("ObjectRequired")}
++    }
++    pub fn array(&self)->Result<&[V], &'static str> {
++        if let V::A(v)=self {Ok(v)} else {Err("ArrayRequired")}
++    }
++    pub fn string(&self)->Result<&str, &'static str> {
++        if let V::S(v)=self {Ok(v)} else {Err("StringRequired")}
++    }
++    pub fn uint(&self)->Result<u64, &'static str> {
++        if let V::U(v)=self {Ok(*v)} else {Err("UnsignedIntegerRequired")}
++    }
++    pub fn get(&self,key:&str)->Result<&V, &'static str> {
++        self.object()?.get(key).ok_or("MissingField")
++    }
++    pub fn keys(&self,expected:&[&str])->Result<(), &'static str> {
++        let o=self.object()?;
++        if o.len()!=expected.len() || expected.iter().any(|k|!o.contains_key(*k)) {
++            Err("ExactFieldSet")
++        } else {Ok(())}
++    }
++    pub fn encode(&self)->String {
++        fn quote(x:&str)->String {
++            let mut out=String::from("\"");
++            for c in x.chars() {
++                match c {
++                    '\"'=>out.push_str("\\\""),'\\'=>out.push_str("\\\\"),
++                    '\n'=>out.push_str("\\n"),'\r'=>out.push_str("\\r"),'\t'=>out.push_str("\\t"),
++                    '\u{08}'=>out.push_str("\\b"),'\u{0c}'=>out.push_str("\\f"),
++                    _=>{ assert!(c.is_ascii() && c>=' '); out.push(c); }
++                }
++            }
++            out.push('\"');out
++        }
++        match self {
++            V::Null=>"null".into(), V::Bool(x)=>x.to_string(), V::U(x)=>x.to_string(),
++            V::S(x)=>quote(x),
++            V::A(x)=>format!("[{}]",x.iter().map(V::encode).collect::<Vec<_>>().join(",")),
++            V::O(x)=>format!("{{{}}}",x.iter().map(|(k,v)|format!("{}:{}",quote(k),v.encode())).collect::<Vec<_>>().join(","))
++        }
++    }
++}
++
++struct Parser<'a>{b:&'a [u8],i:usize,nodes:usize}
++impl Parser<'_>{
++    fn take(&mut self)->Result<u8,&'static str>{
++        let c=*self.b.get(self.i).ok_or("UnexpectedEOF")?;self.i+=1;Ok(c)
++    }
++    fn string(&mut self)->Result<String,&'static str>{
++        if self.take()?!=b'"'{return Err("StringStart");}
++        let mut out=String::new();
++        loop {
++            let c=self.take()?;
++            match c {
++                b'"'=>break,
++                b'\\'=>{let e=self.take()?;out.push(match e {
++                    b'"'=>'"',b'\\'=>'\\',b'n'=>'\n',b'r'=>'\r',b't'=>'\t',b'b'=>'\u{08}',b'f'=>'\u{0c}',
++                    _=>return Err("ASCIIStringEscape")});},
++                0x20..=0x7e=>out.push(c as char),
++                _=>return Err("ASCIIString")
++            }
++            if out.len()>8192{return Err("StringCap");}
++        }
++        Ok(out)
++    }
++    fn value(&mut self,depth:usize)->Result<V,&'static str>{
++        self.nodes+=1;if depth>16||self.nodes>4096{return Err("JSONShapeCap");}
++        let c=*self.b.get(self.i).ok_or("UnexpectedEOF")?;
++        match c {
++            b'"'=>Ok(V::S(self.string()?)),
++            b'['=>{
++                self.i+=1;let mut out=Vec::new();
++                if self.b.get(self.i)==Some(&b']'){self.i+=1;return Ok(V::A(out));}
++                loop {
++                    if out.len()>=512{return Err("JSONArrayCap");}
++                    out.push(self.value(depth+1)?);
++                    match self.take()?{b']'=>break,b','=>{},_=>return Err("ArrayDelimiter")}
++                }
++                Ok(V::A(out))
++            }
++            b'{'=>{
++                self.i+=1;let mut out=BTreeMap::new();
++                if self.b.get(self.i)==Some(&b'}'){self.i+=1;return Ok(V::O(out));}
++                loop {
++                    if out.len()>=64{return Err("JSONObjectCap");}
++                    let k=self.string()?;if self.take()?!=b':'{return Err("ObjectColon");}
++                    let v=self.value(depth+1)?;if out.insert(k,v).is_some(){return Err("DuplicateKey");}
++                    match self.take()?{b'}'=>break,b','=>{},_=>return Err("ObjectDelimiter")}
++                }
++                Ok(V::O(out))
++            }
++            b'0'..=b'9'=>{
++                let start=self.i;while matches!(self.b.get(self.i),Some(b'0'..=b'9')){self.i+=1;}
++                let text=std::str::from_utf8(&self.b[start..self.i]).map_err(|_|"ASCII")?;
++                let n=text.parse::<u64>().map_err(|_|"U64Range")?;
++                if n.to_string()!=text{return Err("CanonicalInteger");}Ok(V::U(n))
++            }
++            _=>{
++                for (word,v) in [(b"true".as_slice(),V::Bool(true)),(b"false".as_slice(),V::Bool(false)),(b"null".as_slice(),V::Null)] {
++                    if self.b[self.i..].starts_with(word){self.i+=word.len();return Ok(v);}
++                }
++                Err("JSONToken")
++            }
++        }
++    }
++}
++pub fn parse(raw:&[u8])->Result<V,&'static str>{
++    if raw.is_empty()||raw.len()>32767||!raw.is_ascii(){return Err("BoundedASCIIJSON");}
++    let mut p=Parser{b:raw,i:0,nodes:0};let value=p.value(0)?;
++    if p.i!=raw.len()||value.encode().as_bytes()!=raw{return Err("CanonicalJSONRequired");}
++    Ok(value)
++}
+--- /dev/null
++++ runtime_hia_multinoise_native_reference_v1/source/rust/main.rs
+@@ -0,0 +1,17 @@
++//! Standalone std-only reference worker. No HIA or existing worker is modified.
++#![forbid(unsafe_code)]
++mod c0;
++mod dyadic;
++mod json;
++mod protocol;
++mod sha256;
++#[cfg(test)] mod tests;
++
++fn main(){
++    if std::env::args_os().len()!=1{eprintln!("NoArguments");std::process::exit(2);}
++    let source=option_env!("NDU_MULTINOISE_SOURCE_SHA256").unwrap_or("");
++    let profile=option_env!("NDU_MULTINOISE_PROFILE_SHA256").unwrap_or("");
++    if let Err(error)=protocol::run(std::io::stdin().lock(),std::io::stdout().lock(),source,profile){
++        eprintln!("ndu.multinoise.reference.v1: {error}");std::process::exit(1);
++    }
++}
+--- /dev/null
++++ runtime_hia_multinoise_native_reference_v1/source/rust/protocol.rs
+@@ -0,0 +1,196 @@
++//! New protocol; never accepts the existing scalar-worker schema.
++use std::collections::{BTreeMap,BTreeSet};
++use std::io::{BufRead,Read,Write};
++use crate::{c0,json::{self,obj,s,V},sha256};
++
++pub const REQUEST_SCHEMA:&str="ndu.multinoise.request.v1";
++pub const RESPONSE_SCHEMA:&str="ndu.multinoise.response.v1";
++pub const MAX_LINE:usize=32768;
++pub const MAX_COMMANDS:u64=4096;
++pub const MAX_CONTEXTS:usize=1024;
++pub fn digest(x:&str)->Result<String,&'static str>{
++    if x.len()!=64||!x.bytes().all(|b|b.is_ascii_digit()||(b'a'..=b'f').contains(&b))||x.bytes().all(|b|b==b'0'){
++        Err("CanonicalNonzeroSHA256")
++    }else{Ok(x.into())}
++}
++pub fn f64_word(v:&V)->Result<f64,&'static str>{
++    let s=v.string()?;
++    if s.len()!=16||!s.bytes().all(|b|b.is_ascii_digit()||(b'a'..=b'f').contains(&b)){return Err("CanonicalF64Word");}
++    let x=f64::from_bits(u64::from_str_radix(s,16).map_err(|_|"F64Word")?);
++    if !x.is_finite(){return Err("NonFiniteInputWord");}Ok(x)
++}
++fn coefficient_words(v:&V)->Result<[f64;4],&'static str>{
++    let a=v.array()?;if a.len()!=4{return Err("CoefficientShape");}
++    Ok([f64_word(&a[0])?,f64_word(&a[1])?,f64_word(&a[2])?,f64_word(&a[3])?])
++}
++fn input(v:&V)->Result<c0::Input,&'static str>{
++    let m=usize::try_from(v.get("m")?.uint()?).map_err(|_|"NoiseDimension")?;
++    if !(1..=8).contains(&m){return Err("NoiseDimension");}
++    let a=v.get("children_words")?.array()?;if a.len()!=m{return Err("ChildrenShape");}
++    let mut children=Vec::with_capacity(m);
++    for x in a{let row=x.array()?;if row.len()!=2{return Err("ChildPairShape");}
++        children.push([f64_word(&row[0])?,f64_word(&row[1])?]);}
++    Ok(c0::Input{m,kind:c0::Risk::parse(v.get("risk_kind")?.string()?)?,
++        h:f64_word(v.get("h_word")?)?,coefficients:coefficient_words(v.get("coefficient_words")?)?,children})
++}
++#[derive(Clone)]
++struct PrimalContext{request:String,conditioning:String,primal:c0::Primal,vjp_used:bool}
++#[derive(Clone)]
++struct MaxContext{request:String,handles:Vec<u64>,selection:c0::Selection,vjp_used:bool}
++pub struct Reply{pub value:V,pub quit:bool,pub numerical_rejection:bool}
++pub struct Session{
++    pub source:String,pub profile:String,pub failed:bool,
++    hello:bool,closed:bool,sequence:u64,primal:BTreeMap<u64,PrimalContext>,maxima:BTreeMap<u64,MaxContext>,
++    forward_attempts:u64,forward_returns:u64,vjp_attempts:u64,vjp_returns:u64,max_returns:u64,
++}
++impl Session{
++    pub fn new(source:&str,profile:&str)->Result<Self,&'static str>{
++        Ok(Self{source:digest(source)?,profile:digest(profile)?,failed:false,hello:false,closed:false,sequence:0,
++            primal:BTreeMap::new(),maxima:BTreeMap::new(),forward_attempts:0,forward_returns:0,
++            vjp_attempts:0,vjp_returns:0,max_returns:0})
++    }
++    pub fn counts(&self)->V{obj(vec![("commands_received",V::U(self.sequence)),
++        ("forward_attempts",V::U(self.forward_attempts)),("forward_complete_returns",V::U(self.forward_returns)),
++        ("vjp_attempts",V::U(self.vjp_attempts)),("vjp_complete_returns",V::U(self.vjp_returns)),
++        ("max_selection_returns",V::U(self.max_returns)),("primal_contexts",V::U(self.primal.len() as u64)),
++        ("max_contexts",V::U(self.maxima.len() as u64)),
++        ("counts_are_not_durable_ACKs",V::Bool(true))])}
++    fn common(&self,operation:&str,request:&str)->Vec<(&'static str,V)>{
++        vec![("schema",s(RESPONSE_SCHEMA)),("operation",s(operation)),("sequence",V::U(self.sequence)),
++            ("request_sha256",s(request)),("source_manifest_sha256",s(&self.source)),
++            ("profile_sha256",s(&self.profile)),("authority",s("DENY_ALL"))]
++    }
++    fn bound(&self,v:&V)->Result<(),&'static str>{
++        if v.get("source_manifest_sha256")?.string()?!=self.source
++            ||v.get("profile_sha256")?.string()?!=self.profile{return Err("CompiledSourceProfileMismatch");}Ok(())
++    }
++    fn context_room(&self)->Result<(),&'static str>{
++        if self.primal.len()+self.maxima.len()>=MAX_CONTEXTS{Err("ContextCap")}else{Ok(())}
++    }
++    pub fn handle(&mut self,raw:&[u8])->Result<Reply,&'static str>{
++        if self.failed{return Err("SessionAlreadyFailed");}
++        if self.closed{return Err("SessionAlreadyClosed");}
++        let result=(||{
++            let v=json::parse(raw)?;
++            if self.sequence>=MAX_COMMANDS||v.get("sequence")?.uint()?!=self.sequence+1{return Err("Sequence");}
++            self.sequence+=1;
++            if v.get("schema")?.string()?!=REQUEST_SCHEMA{return Err("NewSchemaRequired");}
++            let operation=v.get("operation")?.string()?;let request=sha256::hex(raw);
++            if !self.hello{
++                v.keys(&["schema","operation","sequence","profile_sha256","source_manifest_sha256"])?;
++                if operation!="HELLO"||self.sequence!=1{return Err("FirstHello");}self.bound(&v)?;
++                self.hello=true;let mut out=self.common(operation,&request);
++                out.extend(vec![("max_commands",V::U(MAX_COMMANDS)),("max_contexts",V::U(MAX_CONTEXTS as u64)),
++                    ("max_line_bytes",V::U(MAX_LINE as u64)),("derivative_semantics",s(c0::SEMANTICS)),
++                    ("HIA_float_kernel",V::Bool(false)),("status",s("HELLO_ACCEPTED"))]);
++                return Ok(Reply{value:obj(out),quit:false,numerical_rejection:false});
++            }
++            match operation{
++                "C0_STEP"=>{
++                    v.keys(&["schema","operation","sequence","conditioning_sha256","profile_sha256","source_manifest_sha256",
++                        "m","risk_kind","h_word","coefficient_words","children_words"])?;
++                    self.bound(&v)?;self.context_room()?;
++                    let conditioning=digest(v.get("conditioning_sha256")?.string()?)?;let input=input(&v)?;
++                    self.forward_attempts+=1;let p=c0::forward(&input)?;self.forward_returns+=1;
++                    let errors=p.checks();let rejected=!errors.is_empty();let mut out=self.common(operation,&request);
++                    out.extend(p.fields());out.extend(vec![("conditioning_sha256",s(&conditioning)),
++                        ("session_handle",if rejected{V::Null}else{V::U(self.sequence)}),
++                        ("numerical_admitted",V::Bool(!rejected)),("admission_errors",V::A(errors.iter().map(|e|s(*e)).collect())),
++                        ("status",s(if rejected{"COMPLETE_NUMERICAL_RETURN_REJECTED"}else{"COMPLETE_NUMERICAL_RETURN"}))]);
++                    if !rejected{self.primal.insert(self.sequence,PrimalContext{request:request.clone(),conditioning,primal:p,vjp_used:false});}
++                    Ok(Reply{value:obj(out),quit:false,numerical_rejection:rejected})
++                }
++                "C0_VJP"=>{
++                    v.keys(&["schema","operation","sequence","profile_sha256","source_manifest_sha256",
++                        "session_handle","original_primal_request_sha256","seed_word"])?;self.bound(&v)?;
++                    let handle=v.get("session_handle")?.uint()?;let seed=f64_word(v.get("seed_word")?)?;
++                    let ctx=self.primal.get(&handle).ok_or("UnknownPrimalHandle")?;
++                    if ctx.vjp_used||v.get("original_primal_request_sha256")?.string()?!=ctx.request{return Err("PrimalHandleBindingOrUsed");}
++                    self.vjp_attempts+=1;let pb=c0::vjp(&ctx.primal,seed)?;self.vjp_returns+=1;
++                    let errors=pb.checks(&ctx.primal);let rejected=!errors.is_empty();let mut out=self.common(operation,&request);
++                    out.extend(pb.fields());out.extend(vec![("session_handle",V::U(handle)),
++                        ("original_primal_request_sha256",s(&ctx.request)),("conditioning_sha256",s(&ctx.conditioning)),
++                        ("numerical_admitted",V::Bool(!rejected)),("admission_errors",V::A(errors.iter().map(|e|s(*e)).collect())),
++                        ("status",s("COMPLETE_VJP_RETURN"))]);
++                    if !rejected{self.primal.get_mut(&handle).ok_or("ContextLost")?.vjp_used=true;}
++                    Ok(Reply{value:obj(out),quit:false,numerical_rejection:rejected})
++                }
++                "MAX_SELECT"=>{
++                    v.keys(&["schema","operation","sequence","profile_sha256","source_manifest_sha256","primal_handles"])?;
++                    self.bound(&v)?;self.context_room()?;
++                    let a=v.get("primal_handles")?.array()?;if a.is_empty()||a.len()>8{return Err("MaxActionBound");}
++                    let handles=a.iter().map(V::uint).collect::<Result<Vec<_>,_>>()?;
++                    if handles.iter().copied().collect::<BTreeSet<_>>().len()!=handles.len(){return Err("DistinctActionContexts");}
++                    let ctx=handles.iter().map(|h|self.primal.get(h).ok_or("UnknownActionContext")).collect::<Result<Vec<_>,_>>()?;
++                    let selection=c0::select(&ctx.iter().map(|x|&x.primal).collect::<Vec<_>>())?;
++                    let mut out=self.common(operation,&request);out.extend(selection.fields());
++                    out.extend(vec![("session_handle",V::U(self.sequence)),("primal_handles",V::A(handles.iter().map(|x|V::U(*x)).collect())),
++                        ("primal_request_sha256",V::A(ctx.iter().map(|x|s(&x.request)).collect())),
++                        ("status",s("MAX_SELECTED")),("outside_fees_included",V::Bool(false))]);
++                    self.maxima.insert(self.sequence,MaxContext{request:request.clone(),handles,selection,vjp_used:false});self.max_returns+=1;
++                    Ok(Reply{value:obj(out),quit:false,numerical_rejection:false})
++                }
++                "MAX_VJP"=>{
++                    v.keys(&["schema","operation","sequence","profile_sha256","source_manifest_sha256",
++                        "session_handle","original_max_request_sha256","seed_word"])?;self.bound(&v)?;
++                    let handle=v.get("session_handle")?.uint()?;let seed=f64_word(v.get("seed_word")?)?;
++                    let max=self.maxima.get(&handle).ok_or("UnknownMaxHandle")?.clone();
++                    if max.vjp_used||v.get("original_max_request_sha256")?.string()?!=max.request{return Err("MaxBindingOrUsed");}
++                    let selected=max.handles[max.selection.winner];let ctx=self.primal.get(&selected).ok_or("SelectedPrimalMissing")?;
++                    if ctx.vjp_used{return Err("SelectedPrimalVJPAlreadyUsed");}
++                    self.vjp_attempts+=1;let pb=c0::vjp(&ctx.primal,seed)?;self.vjp_returns+=1;
++                    let errors=pb.checks(&ctx.primal);let rejected=!errors.is_empty();let mut out=self.common(operation,&request);
++                    out.extend(max.selection.fields());let m=ctx.primal.input.m;
++                    let mut child=vec![vec![[0.0;2];m];max.handles.len()];let mut coef=vec![[0.0;4];max.handles.len()];
++                    child[max.selection.winner]=pb.children.clone();coef[max.selection.winner]=pb.coefficients;
++                    out.extend(vec![("session_handle",V::U(handle)),("selected_primal_handle",V::U(selected)),
++                        ("original_max_request_sha256",s(&max.request)),("seed_word",c0::word(seed)),
++                        ("children_bar_words",V::A(child.iter().map(|x|c0::pairs(x)).collect())),
++                        ("coefficient_bar_words",V::A(coef.iter().map(|x|c0::words(x)).collect())),
++                        ("selected_vjp",obj(pb.fields())),("numerical_admitted",V::Bool(!rejected)),
++                        ("admission_errors",V::A(errors.iter().map(|e|s(*e)).collect())),("status",s("COMPLETE_MAX_BRANCH_VJP_RETURN"))]);
++                    if !rejected{self.maxima.get_mut(&handle).ok_or("ContextLost")?.vjp_used=true;
++                        self.primal.get_mut(&selected).ok_or("ContextLost")?.vjp_used=true;}
++                    Ok(Reply{value:obj(out),quit:false,numerical_rejection:rejected})
++                }
++                "QUIT"=>{
++                    v.keys(&["schema","operation","sequence"])?;let mut out=self.common(operation,&request);
++                    out.extend(vec![("status",s("QUIT_ACCEPTED")),("counts",self.counts())]);
++                    Ok(Reply{value:obj(out),quit:true,numerical_rejection:false})
++                }
++                _=>Err("UnsupportedOperation")
++            }
++        })();
++        if result.as_ref().map(|r|r.numerical_rejection).unwrap_or(true){self.failed=true;}
++        if result.as_ref().map(|r|r.quit).unwrap_or(false){self.closed=true;}
++        result
++    }
++}
++pub fn run(mut input:impl BufRead,mut output:impl Write,source:&str,profile:&str)->Result<(),&'static str>{
++    let mut session=Session::new(source,profile)?;
++    for _ in 0..MAX_COMMANDS{
++        let mut raw=Vec::new();let n=input.by_ref().take((MAX_LINE+1) as u64).read_until(b'\n',&mut raw).map_err(|_|"InputIO")?;
++        let complete=raw.last()==Some(&b'\n');
++        let bounded=n>0&&n<=MAX_LINE&&complete&&!raw.contains(&b'\r');
++        let body=if complete{&raw[..raw.len()-1]}else{&raw[..]};
++        let result=if bounded{session.handle(body)}else{Err(if n==0{"MissingQuit"}else{"BoundedLFLineRequired"})};
++        match result{
++            Ok(reply)=>{
++                let line=reply.value.encode()+"\n";if line.len()>MAX_LINE{return Err("OutputCap");}
++                output.write_all(line.as_bytes()).map_err(|_|"OutputIO")?;output.flush().map_err(|_|"OutputFlush")?;
++                if reply.numerical_rejection{return Err("NumericalReturnRejected");}
++                if reply.quit{return Ok(());}
++            }
++            Err(error)=>{
++                let line=obj(vec![("schema",s(RESPONSE_SCHEMA)),("operation",s("ERROR")),
++                    ("status",s("REJECTED_STOP")),("error_code",s(error)),("request_sha256",s(sha256::hex(body))),
++                    ("received_bytes",V::U(raw.len() as u64)),("complete_bounded_request",V::Bool(bounded)),
++                    ("source_manifest_sha256",s(source)),("profile_sha256",s(profile)),("counts",session.counts()),
++                    ("authority",s("DENY_ALL"))]).encode()+"\n";
++                output.write_all(line.as_bytes()).map_err(|_|"ErrorOutputIO")?;output.flush().map_err(|_|"ErrorOutputFlush")?;
++                return Err(error);
++            }
++        }
++    }
++    Err("CommandCapWithoutQuit")
++}
+--- /dev/null
++++ runtime_hia_multinoise_native_reference_v1/source/rust/sha256.rs
+@@ -0,0 +1,34 @@
++//! Standard SHA-256 for bounded protocol identity; no security research.
++const K:[u32;64]=[
++0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
++0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
++0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
++0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
++0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
++0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
++0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
++0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
++pub fn hex(raw:&[u8])->String{
++    let mut h:[u32;8]=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
++    let mut data=raw.to_vec();let bit_len=(raw.len() as u64).checked_mul(8).expect("bounded input");
++    data.push(0x80);while data.len()%64!=56{data.push(0);}data.extend_from_slice(&bit_len.to_be_bytes());
++    for block in data.chunks_exact(64){
++        let mut w=[0u32;64];for (i,b) in block.chunks_exact(4).enumerate(){w[i]=u32::from_be_bytes([b[0],b[1],b[2],b[3]]);}
++        for i in 16..64{
++            let s0=w[i-15].rotate_right(7)^w[i-15].rotate_right(18)^(w[i-15]>>3);
++            let s1=w[i-2].rotate_right(17)^w[i-2].rotate_right(19)^(w[i-2]>>10);
++            w[i]=w[i-16].wrapping_add(s0).wrapping_add(w[i-7]).wrapping_add(s1);
++        }
++        let [mut a,mut b,mut c,mut d,mut e,mut f,mut g,mut hh]=h;
++        for i in 0..64{
++            let s1=e.rotate_right(6)^e.rotate_right(11)^e.rotate_right(25);
++            let ch=(e&f)^(!e&g);
++            let t1=hh.wrapping_add(s1).wrapping_add(ch).wrapping_add(K[i]).wrapping_add(w[i]);
++            let s0=a.rotate_right(2)^a.rotate_right(13)^a.rotate_right(22);
++            let maj=(a&b)^(a&c)^(b&c);let t2=s0.wrapping_add(maj);
++            hh=g;g=f;f=e;e=d.wrapping_add(t1);d=c;c=b;b=a;a=t1.wrapping_add(t2);
++        }
++        for (x,y) in h.iter_mut().zip([a,b,c,d,e,f,g,hh]){*x=x.wrapping_add(y);}
++    }
++    h.iter().map(|x|format!("{x:08x}")).collect::<String>()
++}
+--- /dev/null
++++ runtime_hia_multinoise_native_reference_v1/source/rust/tests.rs
+@@ -0,0 +1,233 @@
++//! Fixed synthetic-data qualification source. Compiling it does not run it.
++//! A later separately authorized job must retain stdout/stderr before judging.
++use std::io::{Cursor,Write};
++use crate::{c0::{self,Input,Primal,Risk},dyadic,json::{self,obj,s,V},protocol,sha256};
++
++const SOURCE:&str="1111111111111111111111111111111111111111111111111111111111111111";
++const PROFILE:&str="2222222222222222222222222222222222222222222222222222222222222222";
++const CONDITION:&str="3333333333333333333333333333333333333333333333333333333333333333";
++const FD_ATOL:f64=1.0/134217728.0; // 2^-27: this new synthetic matrix only.
++const FD_RTOL:f64=1.0/1048576.0;   // 2^-20: does not change any old experiment.
++fn emit(case:&str,label:&str,value:V){
++    let line=obj(vec![("schema",s("ndu.multinoise.synthetic-original.v1")),("case",s(case)),
++        ("label",s(label)),("value",value)]).encode();
++    let mut out=std::io::stdout().lock();writeln!(out,"{line}").unwrap();out.flush().unwrap();
++}
++fn close(case:&str,a:f64,b:f64,tol:f64){
++    emit(case,"comparison",obj(vec![("actual_word",c0::word(a)),("reference_word",c0::word(b)),
++        ("absolute_error_word",c0::word((a-b).abs())),("tolerance_word",c0::word(tol))]));
++    assert!(a.is_finite()&&b.is_finite()&&(a-b).abs()<=tol);
++}
++fn p(case:&str,input:Input)->Primal{
++    emit(case,"forward_request",obj(vec![("m",V::U(input.m as u64)),("risk_kind",s(input.kind.name())),
++        ("h_word",c0::word(input.h)),("coefficient_words",c0::words(&input.coefficients)),
++        ("children_words",c0::pairs(&input.children))]));
++    let returned=c0::forward(&input);
++    match returned{Ok(value)=>{emit(case,"forward_return",obj(value.fields()));
++        let checks=value.checks();emit(case,"forward_admission",V::A(checks.iter().map(|e|s(*e)).collect()));
++        assert!(checks.is_empty());value},Err(e)=>{emit(case,"forward_error",s(e));panic!("{case}: {e}")}}
++}
++fn pb(case:&str,primal:&Primal,seed:f64)->c0::Pullback{
++    emit(case,"vjp_request",obj(vec![("seed_word",c0::word(seed))]));
++    let returned=c0::vjp(primal,seed);
++    match returned{Ok(value)=>{emit(case,"vjp_return",obj(value.fields()));
++        let checks=value.checks(primal);emit(case,"vjp_admission",V::A(checks.iter().map(|e|s(*e)).collect()));
++        assert!(checks.is_empty());value},Err(e)=>{emit(case,"vjp_error",s(e));panic!("{case}: {e}")}}
++}
++fn linear()->Input{Input{m:2,kind:Risk::Component,h:0.25,
++    coefficients:[0.5,0.5,0.0,0.0],children:vec![[1.0,1.0];2]}}
++fn nonlinear(kind:Risk)->Input{Input{m:2,kind,h:0.125,
++    coefficients:[0.03,0.2,0.1,0.4],children:vec![[0.3,1.2],[1.8,0.9]]}}
++fn signed(v:f64)->String{format!("{:016x}",v.to_bits())}
++
++#[test] fn q01_standard_digest_identity(){
++    for (raw,want) in [(b"".as_slice(),"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"),
++        (b"abc".as_slice(),"ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad")]{
++        let got=sha256::hex(raw);emit("Q01","digest_return",obj(vec![("input_ascii",s(std::str::from_utf8(raw).unwrap())),
++            ("actual",s(&got)),("reference",s(want))]));assert_eq!(got,want);
++    }
++}
++#[test] fn q02_canonical_json_and_bounds(){
++    let value=obj(vec![("zero",c0::word(-0.0)),("arr",V::A(vec![V::U(0),V::Bool(true),V::Null]))]);
++    let encoded=value.encode();let parsed=json::parse(encoded.as_bytes());
++    emit("Q02","canonical_return",obj(vec![("raw",s(encoded)),("accepted",V::Bool(parsed.is_ok()))]));assert_eq!(parsed.unwrap(),value);
++    let deep=format!("{}0{}","[".repeat(17),"]".repeat(17));
++    let huge=format!("[{}]",vec!["0";513].join(","));
++    for raw in ["{\"a\":0,\"a\":1}".to_owned(),"{\"b\":0,\"a\":1}".to_owned(),"{ \"a\":0}".to_owned(),
++        "01".to_owned(),"1.0".to_owned(),"-1".to_owned(),deep,huge]{
++        let r=json::parse(raw.as_bytes());emit("Q02","rejection_return",obj(vec![("raw",s(raw)),("error",s(r.as_ref().err().copied().unwrap_or("UNEXPECTED_SUCCESS")))]));assert!(r.is_err());
++    }
++}
++#[test] fn q03_linear_closed_form_all_partials(){
++    let primal=p("Q03",linear());let out=pb("Q03",&primal,1.0);
++    close("Q03",primal.root,1.0,8.0*f64::EPSILON);
++    for x in out.children.iter().flatten(){close("Q03",*x,2.0/9.0,8.0*f64::EPSILON);}
++    for (a,b) in out.coefficients.iter().zip([2.0/9.0,-2.0/9.0,-2.0/9.0,0.0]){close("Q03",*a,b,8.0*f64::EPSILON);}
++}
++#[test] fn q04_radial_zero_and_signed_zero(){
++    for kind in [Risk::Component,Risk::Radial]{
++        let primal=p("Q04",Input{m:2,kind,h:0.25,coefficients:[0.0,0.2,0.1,0.5],children:vec![[0.0,-0.0],[-0.0,0.0]]});
++        assert_eq!(primal.input.children[0][1].to_bits(),(-0.0_f64).to_bits());
++        assert_eq!(primal.norm,0.0);assert_eq!(primal.risk,0.0);assert!(primal.gradient.iter().all(|x|*x==0.0));
++        let out=pb("Q04",&primal,-0.0);assert!(out.children.iter().flatten().chain(&out.coefficients).all(|x|*x==0.0));
++    }
++    let tiny=f64::from_bits(((1023u64-600)<<52) as u64);
++    let primal=p("Q04",Input{m:2,kind:Risk::Radial,h:0.25,coefficients:[0.0,0.2,0.1,0.5],
++        children:vec![[tiny,-tiny],[0.0,0.0]]});
++    assert!(primal.norm>0.0);assert!(primal.gradient[0]>0.0);
++    let _=pb("Q04",&primal,1.0);
++}
++#[test] fn q05_one_noise_component_radial_agree(){
++    let a=p("Q05",Input{m:1,kind:Risk::Component,h:0.25,coefficients:[0.03,0.2,0.1,0.4],children:vec![[0.3,1.2]]});
++    let mut input=a.input.clone();input.kind=Risk::Radial;let b=p("Q05",input);
++    let ap=pb("Q05",&a,1.25);let bp=pb("Q05",&b,1.25);
++    close("Q05",a.root,b.root,64.0*f64::EPSILON);
++    for (x,y) in ap.children.iter().flatten().chain(&ap.coefficients).zip(bp.children.iter().flatten().chain(&bp.coefficients)){
++        close("Q05",*x,*y,64.0*f64::EPSILON);
++    }
++}
++#[test] fn q06_distinct_multinoise_risks(){
++    let a=p("Q06",Input{m:2,kind:Risk::Component,h:0.5,coefficients:[0.0,0.2,0.1,0.5],children:vec![[0.6,-0.6],[0.8,-0.8]]});
++    let mut input=a.input.clone();input.kind=Risk::Radial;let b=p("Q06",input);
++    close("Q06",b.norm,1.0,16.0*f64::EPSILON);
++    emit("Q06","different_risk_roots",c0::words(&[a.risk,b.risk,a.root,b.root]));assert!(a.risk>b.risk);assert!(a.root<b.root);
++}
++fn coordinate_fd(case:&str,kind:Risk){
++    let base=nonlinear(kind);let primal=p(case,base.clone());let out=pb(case,&primal,1.0);
++    for coordinate in 0..8{
++        let analytic=if coordinate<4{out.children[coordinate/2][coordinate%2]}else{out.coefficients[coordinate-4]};
++        for h in [1.0/262144.0,1.0/524288.0]{
++            let mut plus=base.clone();let mut minus=base.clone();
++            if coordinate<4{plus.children[coordinate/2][coordinate%2]+=h;minus.children[coordinate/2][coordinate%2]-=h;}
++            else{plus.coefficients[coordinate-4]+=h;minus.coefficients[coordinate-4]-=h;}
++            let pp=p(case,plus);let pm=p(case,minus);let fd=(pp.root-pm.root)/(2.0*h);
++            let bound=FD_ATOL+FD_RTOL*analytic.abs().max(fd.abs());
++            emit(case,"coordinate_fd",obj(vec![("coordinate",V::U(coordinate as u64)),("step_word",c0::word(h)),
++                ("analytic_word",c0::word(analytic)),("fd_word",c0::word(fd)),("bound_word",c0::word(bound)),
++                ("signal_word",c0::word(analytic.abs())),("h_is_fixed",V::Bool(true))]));
++            assert!(analytic.abs()>100.0*bound);assert!((analytic-fd).abs()<=bound);
++        }
++    }
++    let direction=[0.25,-0.125,0.0625,-0.5,0.75,-0.25,0.125,-0.0625];
++    let mut mean_bar=0.0;let mut risk_bar=0.0;
++    for j in 0..2{mean_bar+=direction[2*j]+direction[2*j+1];
++        risk_bar+=primal.gradient[j]*(direction[2*j]-direction[2*j+1])/(2.0*primal.scale);}
++    let h=primal.input.h;let y=primal.root;
++    let jvp=(mean_bar/4.0+h*direction[4]-h*y*direction[5]-h*((y*y)*y)*direction[6]
++        -h*primal.risk*direction[7]-(primal.input.coefficients[3]*h)*risk_bar)/primal.denominator;
++    let dot=out.children.iter().flatten().chain(&out.coefficients).zip(direction).map(|(a,b)|a*b).sum::<f64>();
++    emit(case,"implicit_JVP_dot_VJP",obj(vec![("direction_words",c0::words(&direction)),
++        ("jvp_word",c0::word(jvp)),("dot_word",c0::word(dot))]));
++    close(case,dot,jvp,128.0*f64::EPSILON*(1.0+jvp.abs()));
++}
++#[test] fn q07_component_full_coordinate_vjp(){coordinate_fd("Q07",Risk::Component);}
++#[test] fn q08_radial_full_coordinate_vjp(){coordinate_fd("Q08",Risk::Radial);}
++#[test] fn q09_exact_binary_cfl_boundary(){
++    let x=0.75_f64;
++    let vectors=[(f64::from_bits(x.to_bits()-1),1.0,3,true),(x,1.0,3,true),
++        (f64::from_bits(x.to_bits()+1),1.0,3,false),(1.0,1.0,1,true),(1.0,1.0,2,false),
++        (f64::from_bits(1),1.0,8,true),(-0.0,1.0,8,true),(1.0,1.0/65536.0,8,true)];
++    for (nu,h,m,want) in vectors{let got=dyadic::admissible(nu,h,m);
++        emit("Q09","exact_cfl_return",obj(vec![("nu_word",c0::word(nu)),("h_word",c0::word(h)),("m",V::U(m as u64)),
++            ("actual",V::Bool(got.as_ref().copied().unwrap_or(false))),("reference",V::Bool(want))]));assert_eq!(got.unwrap(),want);}
++    // The exact equality is 16*3*(3/4)^2*1=27. This is an input-law gate,
++    // not a proof that an approximate transcendental attains zero derivative.
++    let out=p("Q09",Input{m:3,kind:Risk::Radial,h:1.0,coefficients:[0.0,0.0,0.0,x],children:vec![[0.0,0.0];3]});
++    assert!(out.unit_children.iter().flatten().all(|x|*x>=0.0));
++}
++#[test] fn q10_domains_reject_before_numerics(){
++    let mut inputs=Vec::new();
++    let mut x=linear();x.m=0;inputs.push(x);
++    let mut x=linear();x.h=0.0;inputs.push(x);
++    let mut x=linear();x.children[0][0]=f64::NAN;inputs.push(x);
++    let mut x=linear();x.coefficients[1]=-0.1;inputs.push(x);
++    let mut x=linear();x.coefficients[2]=f64::INFINITY;inputs.push(x);
++    let mut x=linear();x.h=1.0;x.coefficients[3]=1.0;inputs.push(x);
++    for (i,input) in inputs.into_iter().enumerate(){let r=input.admit();
++        emit("Q10","input_admission_return",obj(vec![("index",V::U(i as u64)),("error",s(r.err().unwrap_or("UNEXPECTED_SUCCESS")))]));assert!(r.is_err());}
++    for word in ["7ff0000000000000","fff0000000000000","7ff8000000000001","3FF0000000000000"]{
++        let r=protocol::f64_word(&s(word));emit("Q10","word_admission_return",obj(vec![("word",s(word)),("rejected",V::Bool(r.is_err()))]));assert!(r.is_err());}
++}
++#[test] fn q11_seed_sign_zero_and_rejection(){
++    let primal=p("Q11",nonlinear(Risk::Radial));
++    for seed in [-65536.0,-1.0,-0.0,0.0,1.0,65536.0]{let _=pb("Q11",&primal,seed);}
++    for seed in [65537.0,f64::NAN,f64::INFINITY]{let r=c0::vjp(&primal,seed);
++        emit("Q11","invalid_seed_return",obj(vec![("seed_word",c0::word(seed)),("error",s(r.as_ref().err().copied().unwrap_or("UNEXPECTED_SUCCESS")))]));assert!(r.is_err());}
++}
++#[test] fn q12_unique_action_max(){
++    let a=p("Q12",linear());let mut input=linear();input.coefficients[0]=0.6;let b=p("Q12",input);
++    let out=c0::select(&[&a,&b]).unwrap();emit("Q12","max_return",obj(out.fields()));assert_eq!(out.winner,1);assert_eq!(out.active,vec![false,true]);
++    let near=c0::select_values(&[1.0,f64::from_bits(1.0_f64.to_bits()+1)]).unwrap();
++    emit("Q12","one_ulp_max_return",obj(near.fields()));assert_eq!(near.winner,1);assert_eq!(near.active,vec![false,true]);
++}
++#[test] fn q13_tie_branch_not_universal_direction(){
++    let a=p("Q13",Input{m:1,kind:Risk::Radial,h:0.5,coefficients:[0.0,0.0,0.0,0.0],children:vec![[1.0,1.0]]});
++    let b=p("Q13",Input{m:1,kind:Risk::Radial,h:0.5,coefficients:[1.0,1.0,0.0,0.0],children:vec![[1.0,1.0]]});
++    let out=c0::select(&[&a,&b]).unwrap();emit("Q13","tie_return",obj(out.fields()));
++    assert_eq!(out.winner,0);assert_eq!(out.active,vec![true,true]);
++    assert_ne!(a.unit_coefficients[0].to_bits(),b.unit_coefficients[0].to_bits());
++    let zero=c0::select_values(&[-0.0,0.0]).unwrap();emit("Q13","zero_tie_return",obj(zero.fields()));
++    assert_eq!(zero.winner,0);assert_eq!(zero.root.to_bits(),(-0.0_f64).to_bits());
++}
++fn request(operation:&str,sequence:u64,extra:Vec<(&str,V)>)->V{
++    let mut fields=vec![("schema",s(protocol::REQUEST_SCHEMA)),("operation",s(operation)),("sequence",V::U(sequence))];
++    if operation!="QUIT"{fields.extend(vec![("source_manifest_sha256",s(SOURCE)),("profile_sha256",s(PROFILE))]);}
++    fields.extend(extra);obj(fields)
++}
++fn step(sequence:u64,input:&Input)->V{request("C0_STEP",sequence,vec![("conditioning_sha256",s(CONDITION)),
++    ("m",V::U(input.m as u64)),("risk_kind",s(input.kind.name())),("h_word",c0::word(input.h)),
++    ("coefficient_words",c0::words(&input.coefficients)),("children_words",c0::pairs(&input.children))])}
++fn send(case:&str,session:&mut protocol::Session,v:V)->V{
++    let raw=v.encode();emit(case,"protocol_request",s(&raw));let r=session.handle(raw.as_bytes());
++    match r{Ok(out)=>{emit(case,"protocol_return",out.value.clone());assert!(!out.numerical_rejection);out.value},
++        Err(e)=>{emit(case,"protocol_error",s(e));panic!("{case}: {e}")}}
++}
++fn fresh(case:&str)->protocol::Session{let mut x=protocol::Session::new(SOURCE,PROFILE).unwrap();send(case,&mut x,request("HELLO",1,vec![]));x}
++#[test] fn q14_complete_in_memory_protocol(){
++    let primal=step(2,&linear());let sha=sha256::hex(primal.encode().as_bytes());
++    let commands=vec![request("HELLO",1,vec![]),primal,
++        request("C0_VJP",3,vec![("session_handle",V::U(2)),("original_primal_request_sha256",s(sha)),("seed_word",c0::word(1.0))]),
++        request("QUIT",4,vec![])];
++    let input=commands.iter().map(|x|x.encode()+"\n").collect::<String>();emit("Q14","stream_request",s(&input));
++    let mut output=Vec::new();let r=protocol::run(Cursor::new(input.as_bytes()),&mut output,SOURCE,PROFILE);
++    let text=String::from_utf8(output).unwrap();emit("Q14","stream_return",obj(vec![("stdout",s(&text)),("ok",V::Bool(r.is_ok()))]));assert!(r.is_ok());
++    let lines=text.lines().map(|x|json::parse(x.as_bytes()).unwrap()).collect::<Vec<_>>();assert_eq!(lines.len(),4);
++    assert_eq!(lines[3].get("counts").unwrap().get("forward_complete_returns").unwrap().uint().unwrap(),1);
++    assert_eq!(lines[3].get("counts").unwrap().get("vjp_complete_returns").unwrap().uint().unwrap(),1);
++}
++#[test] fn q15_protocol_max_complete_gradients(){
++    let mut x=fresh("Q15");let a=linear();let mut b=linear();b.coefficients[0]=0.6;
++    send("Q15",&mut x,step(2,&a));send("Q15",&mut x,step(3,&b));
++    let select=request("MAX_SELECT",4,vec![("primal_handles",V::A(vec![V::U(2),V::U(3)]))]);
++    let max_sha=sha256::hex(select.encode().as_bytes());let out=send("Q15",&mut x,select);assert_eq!(out.get("chosen_index").unwrap().uint().unwrap(),1);
++    let out=send("Q15",&mut x,request("MAX_VJP",5,vec![("session_handle",V::U(4)),
++        ("original_max_request_sha256",s(max_sha)),("seed_word",c0::word(1.0))]));
++    let child=out.get("children_bar_words").unwrap().array().unwrap();assert_eq!(child.len(),2);
++    for row in child[0].array().unwrap(){for w in row.array().unwrap(){assert_eq!(protocol::f64_word(w).unwrap(),0.0);}}
++    assert_eq!(out.get("coefficient_bar_words").unwrap().array().unwrap().len(),2);
++    send("Q15",&mut x,request("QUIT",6,vec![]));
++}
++#[test] fn q16_lifecycle_binding_and_eof_rejections(){
++    // Each rejected session is terminal. No request is silently repaired.
++    for mode in 0..5{
++        let mut x=fresh("Q16");let v=step(2,&linear());let primal_sha=sha256::hex(v.encode().as_bytes());send("Q16",&mut x,v);
++        let (handle,sha)=if mode==0{(999,primal_sha.clone())}else if mode==1{(2,CONDITION.to_owned())}else{(2,primal_sha.clone())};
++        let mut seq=3;
++        if mode==2{send("Q16",&mut x,request("C0_VJP",3,vec![("session_handle",V::U(2)),
++            ("original_primal_request_sha256",s(&primal_sha)),("seed_word",c0::word(1.0))]));seq=4;}
++        let mut v=if mode==3{request("C0_STEP",3,vec![("conditioning_sha256",s(CONDITION)),("m",V::U(1))])}
++            else{request("C0_VJP",seq,vec![("session_handle",V::U(handle)),("original_primal_request_sha256",s(sha)),("seed_word",c0::word(1.0))])};
++        if mode==4{if let V::O(ref mut fields)=v{fields.insert("source_manifest_sha256".into(),s(CONDITION));}}
++        let raw=v.encode();emit("Q16","rejected_request",s(&raw));let r=x.handle(raw.as_bytes());
++        emit("Q16","rejection_return",obj(vec![("error",s(r.as_ref().err().copied().unwrap_or("UNEXPECTED_SUCCESS"))),
++            ("failed",V::Bool(x.failed)),("counts",x.counts())]));assert!(r.is_err());assert!(x.failed);
++        assert!(x.handle(request("QUIT",seq+1,vec![]).encode().as_bytes()).is_err());
++    }
++    for input in [String::new(),request("HELLO",1,vec![]).encode()+"\n",request("HELLO",1,vec![]).encode()]{
++        let mut out=Vec::new();let r=protocol::run(Cursor::new(input.as_bytes()),&mut out,SOURCE,PROFILE);
++        emit("Q16","stream_rejection",obj(vec![("stdin",s(input)),("stdout",s(String::from_utf8(out).unwrap())),
++            ("error",s(r.as_ref().err().copied().unwrap_or("UNEXPECTED_SUCCESS")))]));assert!(r.is_err());
++    }
++    // Fixed bit word shown to keep signed-zero transport visible in this case.
++    assert_eq!(signed(-0.0),"8000000000000000");
++}
+--- /dev/null
++++ runtime_hia_multinoise_native_reference_v1/execution/COMPILE_ONLY.py
+@@ -0,0 +1,337 @@
++"""Published create-only Rust build. Never executes either produced binary."""
++import argparse
++import hashlib
++import json
++import os
++from pathlib import Path
++import platform
++import re
++import resource
++import shutil
++import signal
++import stat
++import subprocess
++import sys
++import time
++import traceback
++import zipfile
++
++ROOT = Path('/home/qian-qi/work/ndu-multinoise-native-reference-29c21622-20261226-v1')
++RUSTC = Path('/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/rustc')
++SYSROOT = RUSTC.parent.parent
++PYTHON_PIN = {'bytes': 7477160, 'sha256': '52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41'}
++RUSTC_PIN = {'bytes': 646032, 'sha256': 'ba4b837efb6612dfa8d941c5a72b8a50d1d03a0f36216743b173949aa8d9eb75'}
++
++def canonical(value):
++    return (json.dumps(value, sort_keys=True, separators=(',', ':'), allow_nan=False) + '\n').encode()
++
++def parse(raw):
++    def pairs(items):
++        d = {}
++        for k, v in items:
++            if k in d:
++                raise ValueError('Duplicate JSON key')
++            d[k] = v
++        return d
++    return json.loads(raw, object_pairs_hook=pairs,
++        parse_constant=lambda _: (_ for _ in ()).throw(ValueError('Nonfinite JSON')))
++
++def path_ok(path):
++    if not path.is_absolute() or any(p.is_symlink() for p in (path, *path.parents)):
++        raise ValueError('Absolute nonsymlink owned/input path')
++
++def token(s):
++    return s.st_dev, s.st_ino, s.st_size, s.st_mtime_ns, s.st_ctime_ns
++
++def record(path, cap=64 << 20):
++    path_ok(path)
++    digest = hashlib.sha256()
++    count = 0
++    with path.open('rb') as f:
++        before = os.fstat(f.fileno())
++        if not stat.S_ISREG(before.st_mode) or before.st_nlink != 1 or not 0 <= before.st_size <= cap:
++            raise ValueError('Bounded single-link file')
++        while True:
++            chunk = f.read(1 << 20)
++            if not chunk:
++                break
++            count += len(chunk)
++            digest.update(chunk)
++        after = os.fstat(f.fileno())
++    if token(before) != token(after) or count != before.st_size:
++        raise ValueError('File changed during full read')
++    return {'bytes': count, 'sha256': digest.hexdigest()}
++
++def read(path, cap=1 << 20):
++    identity = record(path, cap)
++    raw = path.read_bytes()
++    if len(raw) != identity['bytes'] or hashlib.sha256(raw).hexdigest() != identity['sha256']:
++        raise ValueError('Second source read differs')
++    return raw
++
++def write(path, raw):
++    path_ok(path)
++    path.parent.mkdir(parents=True, exist_ok=True)
++    with path.open('xb') as f:
++        view = memoryview(raw)
++        while view:
++            n = f.write(view)
++            if not n:
++                raise OSError('Nonprogressing original write')
++            view = view[n:]
++        f.flush()
++        os.fsync(f.fileno())
++    expected = {'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()}
++    if record(path, len(raw)) != expected:
++        raise OSError('Complete original readback mismatch')
++    return expected
++
++def save(path, value):
++    return write(path, canonical(value))
++
++def safe_relative(name):
++    if type(name) is not str or name.startswith('/') or any(x in ('', '.', '..') for x in name.split('/')):
++        raise ValueError('Canonical member name')
++    return name
++
++def manifest(folder, name, sha):
++    raw = read(folder / name)
++    if hashlib.sha256(raw).hexdigest() != sha:
++        raise ValueError('Manifest identity')
++    value = parse(raw)
++    rows = value['files']
++    if not 1 <= len(rows) <= 64 or len({r['name'] for r in rows}) != len(rows):
++        raise ValueError('Bounded unique manifest')
++    for row in rows:
++        if set(row) != {'name', 'bytes', 'sha256'} or record(folder / safe_relative(row['name']), 1 << 20) != {k: row[k] for k in ('bytes', 'sha256')}:
++            raise ValueError('Full source original differs')
++    return rows + [{'name': name, 'bytes': len(raw), 'sha256': sha}]
++
++def selected_environment():
++    python = record(Path('/usr/bin/python3.14'), 16 << 20)
++    rustc = record(RUSTC, 16 << 20)
++    if python != PYTHON_PIN or rustc != RUSTC_PIN:
++        raise ValueError('Previously observed actual tool identities differ')
++    linker_name = shutil.which('cc', path='/usr/bin:/bin')
++    if linker_name is None:
++        raise ValueError('Existing system C linker required; no installation')
++    linker = Path(linker_name).resolve(strict=True)
++    library_root = SYSROOT / 'lib/rustlib/x86_64-unknown-linux-gnu/lib'
++    path_ok(library_root)
++    libraries = sorted(p for p in library_root.iterdir() if p.is_file())
++    drivers = sorted((SYSROOT / 'lib').glob('librustc_driver-*.so'))
++    if not 1 <= len(libraries) <= 512 or len(drivers) != 1:
++        raise ValueError('Bounded actual host standard-library/compiler closure')
++    records = {str(p): record(p, 512 << 20) for p in libraries + drivers}
++    if sum(r['bytes'] for r in records.values()) > 2 << 30:
++        raise ValueError('Toolchain input byte cap')
++    return {'python': python, 'rustc': rustc, 'linker_path': str(linker),
++        'linker': record(linker, 32 << 20), 'rust_libraries': records,
++        'scope': 'Selected compiler, system linker and host Rust libraries; not all transitively loaded OS libraries.'}
++
++def limits(cpu, fsize=64 << 20):
++    resource.setrlimit(resource.RLIMIT_CPU, cpu)
++    resource.setrlimit(resource.RLIMIT_AS, (1 << 30, 1 << 30))
++    resource.setrlimit(resource.RLIMIT_FSIZE, (fsize, fsize))
++    resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
++    resource.setrlimit(resource.RLIMIT_NOFILE, (128, 128))
++
++def run_compiler(out, tag, command, env, wait, cpu):
++    save(out / (tag + '.REQUEST.json'), {'command': command, 'cwd': str(out), 'wait_seconds': wait,
++        'CPU_soft_hard': cpu, 'AS': 1 << 30, 'candidate_binary_execution': False,
++        'normal_job_id': env['HEPTA_RUNTIME_JOB_ID']})
++    child = None
++    timeout = False
++    code = None
++    failure = None
++    began = time.monotonic()
++    try:
++        with (out / (tag + '.stdout.original')).open('xb') as stdout, (out / (tag + '.stderr.original')).open('xb') as stderr:
++            try:
++                child = subprocess.Popen(command, cwd=out, env=env, stdin=subprocess.DEVNULL,
++                    stdout=stdout, stderr=stderr, start_new_session=True, preexec_fn=lambda: limits(cpu))
++                save(out / (tag + '.START.json'), {'pid': child.pid, 'actual_command': command})
++                try:
++                    code = child.wait(timeout=wait)
++                except subprocess.TimeoutExpired:
++                    timeout = True
++                    os.killpg(child.pid, signal.SIGKILL)
++                    code = child.wait()
++            except BaseException as e:
++                failure = {'type': type(e).__name__, 'message': str(e)}
++            finally:
++                if child is not None and child.poll() is None:
++                    os.killpg(child.pid, signal.SIGKILL)
++                    code = child.wait()
++                stdout.flush()
++                stderr.flush()
++                os.fsync(stdout.fileno())
++                os.fsync(stderr.fileno())
++    finally:
++        # Full child streams/return survive even when a preceding START save failed.
++        returned = {'exit_code': code, 'timed_out': timeout, 'error': failure,
++            'wall_seconds': time.monotonic() - began,
++            'stdout': record(out / (tag + '.stdout.original')) if (out / (tag + '.stdout.original')).exists() else None,
++            'stderr': record(out / (tag + '.stderr.original')) if (out / (tag + '.stderr.original')).exists() else None}
++        save(out / (tag + '.PROCESS.json'), returned)
++    if failure or timeout or code != 0:
++        raise RuntimeError('Actual compiler invocation failed: ' + tag)
++    return returned
++
++def archive(out):
++    rows = []
++    for p in sorted(out.rglob('*')):
++        if p.is_symlink():
++            raise ValueError('Archive cannot omit symbolic paths')
++        if p.is_dir():
++            continue
++        rows.append({'name': str(p.relative_to(out)), **record(p)})
++        if len(rows) > 128 or sum(r['bytes'] for r in rows) > 256 << 20:
++            raise ValueError('Compilation preservation cap')
++    save(out / 'FILE_MANIFEST.json', {'schema': 'ndu.multinoise.compile-files.v1', 'files': rows})
++    rows.append({'name': 'FILE_MANIFEST.json', **record(out / 'FILE_MANIFEST.json')})
++    zpath = Path(str(out) + '.original.zip')
++    with zipfile.ZipFile(zpath, 'x', compression=zipfile.ZIP_DEFLATED, compresslevel=1, allowZip64=True) as z:
++        for row in rows:
++            z.write(out / row['name'], row['name'])
++    with zpath.open('rb') as f:
++        os.fsync(f.fileno())
++    before = record(zpath, 384 << 20)
++    with zipfile.ZipFile(zpath) as z:
++        names = z.namelist()
++        if names != [r['name'] for r in rows] or len(set(names)) != len(names):
++            raise ValueError('Exact archive membership')
++        for row in rows:
++            sha = hashlib.sha256()
++            n = 0
++            with z.open(row['name']) as f:
++                while True:
++                    chunk = f.read(1 << 20)
++                    if not chunk:
++                        break
++                    n += len(chunk)
++                    sha.update(chunk)
++            if {'bytes': n, 'sha256': sha.hexdigest()} != {k: row[k] for k in ('bytes', 'sha256')}:
++                raise ValueError('Whole member SHA/CRC/EOF')
++    if record(zpath, 384 << 20) != before:
++        raise ValueError('Archive changed')
++    return {'archive': str(zpath), **before, 'members': len(rows), 'whole_SHA_CRC_EOF': True}
++
++def main():
++    a = argparse.ArgumentParser()
++    for name in ('source-sha', 'executor-sha', 'publication-sha', 'authorization-sha', 'commit'):
++        a.add_argument('--' + name, required=True)
++    args = a.parse_args()
++    start = time.monotonic()
++    if Path(__file__) != ROOT / 'execution/COMPILE_ONLY.py' or Path.cwd() != ROOT:
++        raise ValueError('Fixed owned preparation root')
++    if sys.executable != '/usr/bin/python3.14' or platform.system() != 'Linux' or platform.machine() != 'x86_64':
++        raise ValueError('Previously observed platform only')
++    for key, value in vars(args).items():
++        if re.fullmatch('[0-9a-f]{%d}' % (40 if key == 'commit' else 64), value) is None:
++            raise ValueError('Actual immutable identities')
++    job = os.environ.get('HEPTA_RUNTIME_JOB_ID', '')
++    if re.fullmatch('[0-9a-f]+-[0-9a-f]+-[0-9a-f]+', job) is None:
++        raise ValueError('Actual normal parent identity required')
++    os.umask(0o077)
++    limits((30, 200), 384 << 20)  # Child hard 90/10 stays below inherited hard 200.
++    out = ROOT / 'first_compile_v1'
++    path_ok(out)
++    out.mkdir(exist_ok=False)
++    failure = None
++    errors = []
++    passed = False
++    children = []
++    try:
++        source = manifest(ROOT / 'source', 'SOURCE_MANIFEST.json', args.source_sha)
++        executor = manifest(ROOT / 'execution', 'EXECUTOR_MANIFEST.json', args.executor_sha)
++        published = [{**r, 'name': prefix + '/' + r['name']} for prefix, rows in (('source', source), ('execution', executor)) for r in rows]
++        pub_raw = read(ROOT / 'ROOT_ACTUAL_PUBLICATION.json')
++        auth_raw = read(ROOT / 'ROOT_COMPILE_AUTHORIZATION.json')
++        write(out / 'PUBLICATION.original.json', pub_raw)
++        write(out / 'AUTHORIZATION.original.json', auth_raw)
++        if hashlib.sha256(pub_raw).hexdigest() != args.publication_sha or hashlib.sha256(auth_raw).hexdigest() != args.authorization_sha:
++            raise ValueError('Actual controls hash')
++        pub = parse(pub_raw)
++        if (pub.get('schema') != 'ndu.multinoise.native-compile-publication.v1' or pub.get('commit') != args.commit
++            or re.fullmatch('[0-9a-f]{40}', pub.get('tree', '')) is None or pub.get('publication_verified') is not True
++            or pub.get('authorize_once') != 'first_compile_v1' or pub.get('files') != published):
++            raise ValueError('Exact published compile-only source gate')
++        if parse(auth_raw) != {'schema': 'ndu.multinoise.native-compile-authorization.v1',
++            'source_manifest_sha256': args.source_sha, 'executor_manifest_sha256': args.executor_sha,
++            'compile_only_authorized': True, 'candidate_execution_authorized': False,
++            'model_native_test_calls': 0, 'automatic_retry': False}:
++            raise ValueError('Only compilation authorized')
++        save(out / 'SOURCE_BEFORE.json', {'files': published})
++        for row in published:
++            write(out / 'frozen_source' / row['name'], read(ROOT / row['name']))
++        before = selected_environment()
++        save(out / 'SELECTED_BUILD_INPUTS_BEFORE.json', before)
++        free = shutil.disk_usage(out).free
++        if free < 1 << 30:
++            raise ValueError('1 GiB compilation/output reserve')
++        save(out / 'ADMISSION.json', {'job_id': job, 'free_bytes': free, 'source_manifest_sha256': args.source_sha,
++            'executor_manifest_sha256': args.executor_sha, 'commit': args.commit, 'per_child_CPU': [[5, 10], [75, 90], [75, 90]],
++            'outer_CPU_soft_hard': [30, 200], 'AS': 1 << 30, 'normal_wall_seconds': 240,
++            'sequential_only': True, 'scope': 'Builds worker and test executable; runs neither.'})
++        (out / 'tmp').mkdir()
++        (out / 'artifacts').mkdir()
++        profile = read(ROOT / 'source/PROFILE.json')
++        env = {'PATH': '/usr/bin:/bin', 'LANG': 'C.UTF-8', 'LC_ALL': 'C.UTF-8', 'TZ': 'UTC',
++            'TMPDIR': str(out / 'tmp'), 'HEPTA_RUNTIME_JOB_ID': job,
++            'NDU_MULTINOISE_SOURCE_SHA256': args.source_sha,
++            'NDU_MULTINOISE_PROFILE_SHA256': hashlib.sha256(profile).hexdigest()}
++        if time.monotonic() - start >= 190:
++            raise RuntimeError('Before-version total work boundary')
++        children.append(run_compiler(out, 'VERSION', [str(RUSTC), '-vV'], env, 10, (5, 10)))
++        main_rs = out / 'frozen_source/source/rust/main.rs'
++        flags = [str(RUSTC), '--edition=2021', '--sysroot', str(SYSROOT), '-C', 'opt-level=2',
++            '-C', 'codegen-units=1', '-C', 'debuginfo=0', '-C', 'overflow-checks=yes',
++            '-C', 'target-cpu=x86-64', '-C', 'target-feature=-fma', '-C', 'panic=unwind',
++            '-C', 'linker=' + before['linker_path']]
++        for tag, extra, name in [('WORKER_BUILD', [], 'multinoise_reference'), ('TEST_BUILD', ['--test'], 'multinoise_tests')]:
++            if time.monotonic() - start >= 200:
++                raise RuntimeError('Before-next-build wall boundary')
++            command = flags + extra + [str(main_rs), '-o', str(out / 'artifacts' / name)]
++            children.append(run_compiler(out, tag, command, env, min(90, 200 - (time.monotonic() - start)), (75, 90)))
++        artifacts = {p.name: record(p, 64 << 20) for p in sorted((out / 'artifacts').iterdir())}
++        if set(artifacts) != {'multinoise_reference', 'multinoise_tests'}:
++            raise ValueError('Exactly two unexecuted artifacts')
++        save(out / 'ARTIFACTS.json', {'files': artifacts, 'candidate_executions': 0, 'test_executions': 0})
++        after = selected_environment()
++        save(out / 'SELECTED_BUILD_INPUTS_AFTER.json', after)
++        if after != before or manifest(ROOT / 'source', 'SOURCE_MANIFEST.json', args.source_sha) != source or manifest(ROOT / 'execution', 'EXECUTOR_MANIFEST.json', args.executor_sha) != executor:
++            raise ValueError('Compile inputs changed')
++        save(out / 'SOURCE_AFTER.json', {'files': published, 'unchanged': True})
++        passed = True
++    except BaseException as e:
++        failure = {'type': type(e).__name__, 'message': str(e), 'traceback': traceback.format_exc()}
++    finally:
++        def attempt(tag, f):
++            try:
++                return f()
++            except BaseException as e:
++                errors.append({'stage': tag, 'type': type(e).__name__, 'message': str(e)})
++                return None
++        if not (out / 'SOURCE_AFTER.json').exists():
++            attempt('source_after_failure', lambda: save(out / 'SOURCE_AFTER.json', {
++                'source': manifest(ROOT / 'source', 'SOURCE_MANIFEST.json', args.source_sha),
++                'executor': manifest(ROOT / 'execution', 'EXECUTOR_MANIFEST.json', args.executor_sha),
++                'source_manifest_sha256': args.source_sha, 'executor_manifest_sha256': args.executor_sha,
++                'retained_after_failure': True}))
++        attempt('error', lambda: save(out / 'ERROR.original.json', failure))
++        result = {'schema': 'ndu.multinoise.native-compile-result.v1', 'passed': passed and failure is None,
++            'error': failure, 'children': children, 'normal_job_id': job, 'wall_seconds': time.monotonic() - start,
++            'candidate_numeric_executions': 0, 'test_executions': 0, 'model_native_target_calls': 0}
++        attempt('result', lambda: save(out / 'RESULT.json', result))
++        archived = attempt('archive', lambda: archive(out))
++        receipt = {'passed': passed and failure is None and archived is not None and not errors,
++            'result': result, 'archive': archived, 'finalization_errors': list(errors)}
++        attempt('receipt', lambda: save(Path(str(out) + '.RECEIPT.json'), receipt))
++        print(json.dumps({'passed': receipt['passed'] and not errors, 'error': failure, 'finalization_errors': errors,
++            'archive': archived, 'candidate_numeric_executions': 0}, sort_keys=True, allow_nan=False))
++    if not passed or failure is not None or errors:
++        raise SystemExit(1)
++
++if __name__ == '__main__':
++    main()

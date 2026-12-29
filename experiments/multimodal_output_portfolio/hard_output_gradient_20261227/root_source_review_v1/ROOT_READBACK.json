@@ -1,0 +1,58 @@
+{
+  "source_directory": "hepta-private-ci/experiments/multimodal_output_portfolio/hard_output_gradient_20261227",
+  "files": {
+    "RUN.json": {
+      "bytes": 764,
+      "sha256": "7b0157eeb8f1ec35bcff03f7402e2e93a5f05693ab1bcc9c23e0fab09d6f6945"
+    },
+    "THEORY_ZH.md": {
+      "bytes": 7301,
+      "sha256": "08010b60f3341a429e25b3fa04f7871acae8d64ff1e3b0ff923ab57ed8e360c8"
+    },
+    "fixture.json": {
+      "bytes": 13989,
+      "sha256": "53a98f363db04bbc94899bb24bdd52e991cdfbec67f44e270f018ce72f6b7d49"
+    },
+    "finite_hard_ndu.py": {
+      "bytes": 10409,
+      "sha256": "719e209e6591ed79c664708e970cb7ebf7138f3b016c1303e110c81d60f7bc82"
+    },
+    "HARD_PAYLOADS.json": {
+      "bytes": 23868,
+      "sha256": "0ddb9d34cd3faabc485538716120b6cc4910a03727b17669dcea25d9703060a2"
+    },
+    "README_ZH.md": {
+      "bytes": 3582,
+      "sha256": "679299f94131a4048e4889019dfc749081b16618342483c1580353956dfab60c"
+    },
+    "HANDOFF.json": {
+      "bytes": 2548,
+      "sha256": "3a7f01a0f8959a327e5208663c51faa5dd617cba3a89b267f0bf100b4d4c299c"
+    },
+    "run_qualification.py": {
+      "bytes": 9668,
+      "sha256": "07f41eddb0dee535b7f4e3ba55ba18fd02465aa654f4681f49cef9f1e0b14b47"
+    },
+    "INDEPENDENT_READBACK.json": {
+      "bytes": 1439,
+      "sha256": "f62c4f7b9c769d2b831916dae8e651ee4f8c7b8e6d628a8685a4b0648531bb4a"
+    },
+    "RESULT.json": {
+      "bytes": 33761,
+      "sha256": "e74c629923c0fb6f220a9dec5f2c1e2145bedd5cbd19a7bdf7fd3be7077f000d"
+    }
+  },
+  "source_pin_match": true,
+  "checks": 26,
+  "all_checks_passed": true,
+  "objective_evaluations": 270,
+  "baseline_value": 0.8202384452579125,
+  "max_coordinate_fd_error": 7.061168273356233e-12,
+  "candidate_gains": {
+    "all": 2.294049321338587e-05,
+    "encoder": 1.6366450346083639e-06,
+    "generator": 8.503033764872825e-07,
+    "controller": 2.0451655993958262e-05
+  },
+  "review": "Read complete finite_hard_ndu.py and run_qualification.py; coherent finite-law score and analytic reverse. Saved fixed output support and conditional law, not deterministic argmax or pretrained encoder weight backward. Binary64 checks, not interval equivalence. No candidate execution repeated."
+}

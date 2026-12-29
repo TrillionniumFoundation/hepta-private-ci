@@ -1,0 +1,513 @@
+--- a/experiments/multimodal_output_portfolio/head_gram_box_qp_20261225/PROTOCOL.json
++++ b/experiments/multimodal_output_portfolio/head_gram_box_qp_20261225/PROTOCOL.json
+@@ -1,5 +1,5 @@
+ {
+-  "schema": "hepta.head-gram-box-qp.protocol.v1",
++  "schema": "hepta.head-gram-box-qp.protocol.v2",
+   "status": "source_only_no_scientific_execution",
+   "scope": "finite exact local QP qualification; no neural training or retained-input diagnosis",
+   "basis": {
+@@ -57,10 +57,11 @@
+       "divide"
+     ],
+     "reference_counters_separate": true,
+-    "fixture_construction_and_serialization_in_total_wall": true
++    "fixture_construction_and_serialization_in_total_wall": true,
++    "refusal_counter_semantics": "The attempted arithmetic counter increments before rejection; cap+1 is an observed rejected attempt, not an executed arithmetic operation."
+   },
+   "qualification": {
+-    "fixed_cases": 46,
++    "fixed_cases": 48,
+     "small_all_face_cases": 12,
+     "independent_face_attempts": 213,
+     "known_nine_dimensional_cases": 7,
+@@ -75,7 +76,18 @@
+     "independent_reference": "complete n<=3 active-face stationary enumeration using determinant/Cramer; independent known KKT witnesses in n=9",
+     "extra_forward_calls": 0,
+     "old_data_reads": 0,
+-    "training_updates": 0
++    "training_updates": 0,
++    "consumer_refusal_cases": 2,
++    "original_46_cases_retained": true,
++    "consumer_refusals": [
++      "all 42 column directions and the aggregate coherently replaced by zero while the original nonzero-gradient Problems remain",
++      "Geometry.gradient and all Problems/directions/multipliers coherently replaced by a zero-gradient KKT instance, but the separately supplied original request remains unchanged"
++    ],
++    "complete_head_fixture_visible_rows": [
++      4,
++      4
++    ],
++    "two_row_scope": "lower-level known nine-dimensional fixtures, not an additional complete 42-column head fixture"
+   },
+   "conversion": {
+     "canonical_finite_hex": true,
+@@ -125,7 +137,8 @@
+     "baseline_B19_unchanged": true,
+     "inference_work_static": 19,
+     "inference_work_query": 37,
+-    "requires_separate_source_and_authorization": true
++    "requires_separate_source_and_authorization": true,
++    "consumer_verification": "Charge canonical reconstruction and all 42 KKT checks after every returned head solve, plus every failed consumer attempt; 1344 remains the number of planned column solves."
+   },
+   "excluded_claims": [
+     "global nonlinear optimality",
+@@ -134,5 +147,19 @@
+     "learned posterior correctness",
+     "NumPy/IEEE whole-graph error bound",
+     "new model or data performance"
+-  ]
++  ],
++  "consumer_validation": {
++    "authoritative_input": "proposals(request, direction, work) re-admits the separately supplied HeadRequest; it never derives the authoritative request from the claimed direction",
++    "canonical_geometry": "all declared rows, theta, gradient and H are reconstructed from the request and checked against the complete claimed Geometry",
++    "per_column": "rebuild all 42 canonical Problems; exact type, shape and Fraction-domain admission, positive LDL, aggregate equality and full primal/dual/stationarity/complementarity checks precede conversion or any zero claim",
++    "producer_witness_or_cost_report_trusted": false,
++    "successful_check_scope": "only the QP defined by this declared request; no authentication of its gradient as an actual external model gradient",
++    "actual_cost": "re-admission, construction, LDL, KKT, conversions and proposals all use the same Work counters, including failed attempts",
++    "consumer_scope_arithmetic_cap": 16000000,
++    "shared_qualification_arithmetic_cap_unchanged": 20000000,
++    "producer_head_arithmetic_cap_unchanged": 16000000,
++    "no_counters_reset_or_refund": true,
++    "no_new_column_solve_for_consumer_validation": true,
++    "exact_zero_claim_only_after_all_42_consumer_KKT": true
++  }
+ }
+--- a/experiments/multimodal_output_portfolio/head_gram_box_qp_20261225/REPRODUCE.md
++++ b/experiments/multimodal_output_portfolio/head_gram_box_qp_20261225/REPRODUCE.md
+@@ -23,3 +23,18 @@
+ authorization. Successful exact KKT concerns each local finite QP; it does not
+ close the actual head CE-feasibility gap. Future1344-column training must retain
+ old16x3 controls and all cost, then receive a separate complete source freeze.
++
++## Consumer repair retained separately
++
++The v1 source manifest 328b01c1dae5b0c6cbfecd73a65e96ab187a192c568a2ec9097442f3449ba4e4
++and its original 46-case plan remain unchanged. This v2 plan has 48 cases, with
++the same 103 successful column solves and 213 independent face attempts. The two
++new refusal cases reuse already returned records; they do not run more solves.
++
++Consumers call proposals(request, direction, work), using a separately retained
++request. Canonical reconstruction and every column's actual KKT must pass before
++zero status or conversion. All consumer work shares the original Work total;
++none is inferred from the untrusted producer arithmetic field. All original
++runtime, arithmetic, byte and deadline limits remain in force. A source-only
++repair is not a numeric qualification or a claim that the declared gradient
++matches a true model reverse pass.
+--- a/experiments/multimodal_output_portfolio/head_gram_box_qp_20261225/SOURCE_PROVENANCE.json
++++ b/experiments/multimodal_output_portfolio/head_gram_box_qp_20261225/SOURCE_PROVENANCE.json
+@@ -1,5 +1,5 @@
+ {
+-  "schema": "hepta.head-gram-box-qp.provenance.v1",
++  "schema": "hepta.head-gram-box-qp.provenance.v2",
+   "geometry_commit": "49cac42b379dff4b82b4efd0e770ed88d3cb7f3d",
+   "training_contract_commit": "3391ae7a6b68a5fb95dc193a25498b4149265d59",
+   "exact_inherited_members": [
+@@ -17,5 +17,18 @@
+   "drafts": "Unexecuted partial source and draft_core_v2 are retained; final complete candidate has its own manifest.",
+   "scientific_execution_at_preparation": 0,
+   "old_input_reads": 0,
+-  "neural_model_calls": 0
++  "neural_model_calls": 0,
++  "prefreeze_revision": {
++    "original_source_manifest": "328b01c1dae5b0c6cbfecd73a65e96ab187a192c568a2ec9097442f3449ba4e4",
++    "original_executor_manifest": "ba4da6c39cb20ae0bf9f2147697a64090ddbd582b83fd9f37bbde6d4a0314c49",
++    "original_complete_payload_blob": "dd6c41330e5bdb9da7da0c8c4941772db91dd43f",
++    "independent_hold_review_blob": "3a51f2501f7c2ddb054bab1e5debd26d60482b59",
++    "reason": "The previous consumer compared mutually replaceable records but did not reconstruct the separate request or reverify actual KKT before claiming exact zero.",
++    "revision": "Separate request API; charged canonical reconstruction and complete KKT; two coherent-corruption refusals; original numerical algorithm, fixture values, thresholds and caps unchanged.",
++    "original_qualification_cases": 46,
++    "revised_qualification_cases": 48,
++    "successful_column_solves_unchanged": 103,
++    "independent_face_attempts_unchanged": 213,
++    "scientific_execution": 0
++  }
+ }
+--- a/experiments/multimodal_output_portfolio/head_gram_box_qp_20261225/THEORY_ZH.md
++++ b/experiments/multimodal_output_portfolio/head_gram_box_qp_20261225/THEORY_ZH.md
+@@ -73,19 +73,36 @@
+ exact_zero_direction 才表示该列 QP 的唯一最优为零。
+ 
+ 每次乘、加、减、除都经过计数/位长检查。单列至多2,000,000次这类尝试；
+-完整42列头的构造与求解累计至多16,000,000次；本次资格总体上限20,000,000。
++完整42列头的构造与求解累计至多16,000,000次；消费端重建、核验和提案另进入
++同样不超过16,000,000次的 scope，两者共享原有20,000,000次资格总计数，
++不清零、不增加任何原上限。消费费用不能用 HeadDirection 自报计数抵扣。
+ 输入和每次归约后的 Fraction 分子/分母各不超过16,384 bit。
+ 这些是声明算术接口的工作上限，不是 CPU 指令数。夹具构造、序列化、独立
+ 参考及调度时间另计在实际墙钟；独立参考另有算术计数。所有限制首先记录
+-已尝试工作，不退款，也不触发自动重试。
++已尝试工作，不退款，也不触发自动重试。算术计数器在限额检查前递增，
++因此拒绝记录可以是 cap+1；最后一次是被拒的尝试，不是已完成的算术。
+ 
+ ## 4. 输入语义、共享头与浮点转换
+ 
+ 通用列接口只接受 Fraction。头接口要求完整有限 binary64 的规范 hex words，
+ 据此生成精确 dyadic 数。保留原字，包括 -0 的身份；R 是显式 Fraction
+ 概率向量，不偷偷重归一化。全部九乘四十二参数、梯度和可见行在第一列求解前
+-验证。一次完整 HeadDirection 同时绑定每列完整 H/g/A/b 和原头输入。
++验证。HeadDirection 是可公开构造的数据记录，不是不可伪造的 owner。
++消费 API 是 proposals(request, direction, work)：request 由调用方单独传入，
++不能从待核 direction.geometry.request 自行取得其权威值。消费端先重新准入
++这个 request，重建完整规范 X/theta/g/H，再核对全部声明 Geometry。随后逐列
++重建规范 H/g/A/b，重新检查 Problem 的维数、精确 Fraction 域与正定性，
++核对 aggregate 与列方向，并依据实际 d/lambda 重算完整 KKT。只有42列全部
++成功后才允许 qp_exact_zero、binary64 转换或提案。原 witness 字典和自报
++arithmetic_attempts 均不能替代这些工作，也不能抵扣实际费用。
+ 
++在新增的内点、非零梯度夹具中，即使把 aggregate 与42个列方向同时改为零，
++实际驻点式仍会拒绝。一般边界问题的非零 g 可以有真正的零最优；完整 KKT
++而不是 g 是否为零决定它是否可接受。
++即使再把 Geometry 和各列问题同时改成自洽的零梯度问题，独立 request 重建
++也会拒绝。该合同只证明所声明 request 的局部 QP；它不认证 request.gradient
++来自实际模型的真实 CE/NDU 反向计算，不防御任意 Python 执行环境篡改。
++
+ 所解的是“保存 words 作为精确实数输入”的 QP。它不是原 NumPy 整图的
+ 区间误差证明。H 不随试探头改变，因为本片冻结输入状态、物理图、观测通道
+ 和后验，仅更换独占输出头。
+@@ -104,7 +121,7 @@
+ 
+ ## 5. 独立资格与原件合同
+ 
+-固定资格是46例，不读取任何旧 NPZ、训练 ZIP 或媒体。
++固定资格是48例：保留原46例并加入两个消费端拒绝，不读取任何旧 NPZ、训练 ZIP 或媒体。
+ 
+ - 12个至多三维问题：独立枚举所有至多 n 条等式活动面的驻点。
+   参考用行列式/Cramer，不调用 active-set 或其线性求解器。共213个面尝试，
+@@ -113,11 +130,15 @@
+   包含至少一个可逆 KKT 表示。奇异面按原件保留，不假装得到一个驻点。
+ - 7个九维已知完整 KKT 构造：秩一 Gram、trust/盒活动、二者同时活动、
+   近共线、边界零解，以及精确非零但小于 binary64 可表示尺度。
+-- 两个真实42列 API 夹具，共84列：普通方向与候选相加后全体 words 不变。
+-  加前两组共103个成功列求解。没有任何神经前向。
++- 两个42列 API 夹具均使用四条可见行，共84列：普通方向与候选相加后全体 words 不变。
++  加前两组共103个成功列求解。两行 static 的覆盖来自较低层九维已知见证；
++  不能把它写成已覆盖一个额外的完整两行42列 head。没有任何神经前向。
+ - 一例共享转换器的378个非零分量下溢；它核转换器，不伪称额外完成42列求解。
+ - 两个候选实际 words 的盒/trust 拒绝。
+-- 16种非法输入/混用见证拒绝，6种明确资源耗尽。
++- 16种原非法输入/混用见证拒绝，另加两种同步损坏记录的消费拒绝，
++  分别覆盖 aggregate/42列同时置零，以及 Geometry/Problem 一并伪造。
++  它们复用此前已返回的同一个完整解，不调用新的 solve，不改变103成功列与213面。
++- 6种明确资源耗尽。
+   限额夹具使用自己的计数器，不能并入103个成功列。
+ 
+ 完整输入、每次活动集、KKT矩阵、返回方向/乘子、参考返回、候选和失败在后续
+@@ -136,7 +157,8 @@
+ 开始：query16次、static16次，每次42列，即1344列局部QP。旧 Euclidean
+ 32次真实更新保持原件，不重跑。新流仍各自只有378参数、原盒、原16×3
+ 候选工作协议、原 B19 和19/37物理价格。所有QP失败、拒绝候选、梯度计算、
+-三次评分与新训练总工作要单独列账。
++三次评分与新训练总工作要单独列账。每次完整解之后的规范重建和42列 KKT
++复核也必须入账；1344仍只表示计划 solve 列数，不把复核冒充新求解或免费操作。
+ 
+ 菜单必须保留原静态 baseline 和原完整候选；新增方法不能降低 B19、丢弃旧
+ 负例、增大头类或隐藏静态匹配训练成本。若新方法改善恢复速度却仍未过 B19，
+--- a/experiments/multimodal_output_portfolio/head_gram_box_qp_20261225/head_qp_bridge.py
++++ b/experiments/multimodal_output_portfolio/head_gram_box_qp_20261225/head_qp_bridge.py
+@@ -4,7 +4,7 @@
+ import math
+ from qp_arithmetic import HEAD_ARITHMETIC_CAP, InternalFailure, Invalid, Limited
+ from qp_active_set import solve
+-from qp_problem import Problem
++from qp_problem import Problem, Solution, admit as admit_problem, verify as verify_problem
+ 
+ RIDGE=Q(1,64)
+ TRUST=Q(1,2)
+@@ -169,14 +169,53 @@
+     return result
+ 
+ 
+-def proposals(direction,work):
+-    if type(direction) is not HeadDirection or len(direction.columns)!=42:
+-        raise Invalid("Only a complete owned forty-two-column direction can be proposed")
+-    geometry=direction.geometry
+-    if any(direction.columns[j].problem!=column_problem(geometry,j,work)
+-           or tuple(direction.direction[i][j] for i in range(9))!=direction.columns[j].direction
+-           for j in range(42)):
+-        raise Invalid("Head direction/witness binding differs")
++def _exact_matrix(matrix,rows,columns,work):
++    if (type(matrix) is not tuple or len(matrix)!=rows
++            or any(type(row) is not tuple or len(row)!=columns for row in matrix)):
++        raise Invalid("Consumer exact matrix dimensions differ")
++    for row in matrix:
++        for value in row:work.checked(value)
++
++
++def verify_head_direction(request,direction,work):
++    """Reconstruct the declared request, then check every column's actual KKT."""
++    geometry=admit(request,work)
++    if (type(direction) is not HeadDirection or type(direction.columns) is not tuple
++            or len(direction.columns)!=42 or type(direction.geometry) is not Geometry):
++        raise Invalid("A complete forty-two-column direction is required")
++    claimed=direction.geometry
++    if type(claimed.request) is not HeadRequest or claimed.request!=request:
++        raise Invalid("Direction request differs from the separate declared request")
++    _exact_matrix(claimed.x,len(geometry.x),9,work)
++    _exact_matrix(claimed.theta,9,42,work)
++    _exact_matrix(claimed.gradient,9,42,work)
++    _exact_matrix(claimed.h,9,9,work)
++    _exact_matrix(direction.direction,9,42,work)
++    if claimed!=geometry:
++        raise Invalid("Claimed geometry differs from the re-admitted request")
++    for j,solution in enumerate(direction.columns):
++        problem=column_problem(geometry,j,work)
++        if type(solution) is not Solution:
++            raise Invalid("A complete column solution record is required")
++        n,m=admit_problem(solution.problem,work)
++        if solution.problem!=problem:
++            raise Invalid("Column problem differs from canonical request geometry")
++        if (type(solution.direction) is not tuple or len(solution.direction)!=n
++                or type(solution.multipliers) is not tuple or len(solution.multipliers)!=m):
++            raise Invalid("Consumer direction or multiplier dimensions differ")
++        for value in solution.direction+solution.multipliers:work.checked(value)
++        if tuple(direction.direction[i][j] for i in range(9))!=solution.direction:
++            raise Invalid("Aggregate direction and column witness differ")
++        try:
++            witness=verify_problem(problem,solution.direction,solution.multipliers,work)
++        except InternalFailure as exc:
++            raise Invalid("Consumer exact KKT verification rejected the column") from exc
++        work.emit("consumer_column_verified",identity=request.identity,column=j,
++                  canonical_problem=problem,recomputed_witness=witness,counts=dict(work.counts))
++    return geometry
++
++
++def _propose_verified(geometry,direction,work):
+     converted=convert_direction(direction.direction,work)
+     cast=converted["cast"]
+     underflow=converted["nonzero_coordinates_rounded_to_zero"]
+@@ -206,3 +245,22 @@
+         outputs.append(record)
+     return {"status":"proposed","proposals":tuple(outputs),
+             "qp_exact_zero":not any(v for row in direction.direction for v in row)}
++
++
++def proposals(request,direction,work):
++    """No proposal/zero claim precedes canonical reconstruction and full KKT."""
++    began=dict(work.counts)
++    complete=False
++    identity=(request.identity if type(request) is HeadRequest and type(request.identity) is str
++              else "invalid")
++    work.begin_head("consumer/"+str(identity))
++    try:
++        geometry=verify_head_direction(request,direction,work)
++        result=_propose_verified(geometry,direction,work)
++        work.emit("consumer_returned",identity=request.identity,record=result,
++                  actual_work_delta={k:work.counts[k]-began[k] for k in began},
++                  producer_reported_arithmetic_not_used=True)
++        complete=True
++        return result
++    finally:
++        work.end_head(complete)
+--- a/experiments/multimodal_output_portfolio/head_gram_box_qp_20261225/qualify_qp.py
++++ b/experiments/multimodal_output_portfolio/head_gram_box_qp_20261225/qualify_qp.py
+@@ -1,4 +1,4 @@
+-"""The fixed 46-case matrix, with all returned values retained before assertions."""
++"""The fixed 48-case matrix, with all returned values retained before assertions."""
+ from dataclasses import replace
+ from fractions import Fraction as Q
+ from head_qp_bridge import (HeadDirection, HeadRequest, admit as admit_head,
+@@ -56,7 +56,7 @@
+         request=head_request(name,collapsed)
+         result=solve_head(request,work)
+         store.save("solver_"+name+".json",result)
+-        proposal=proposals(result,work)
++        proposal=proposals(request,result,work)
+         expected=tuple(tuple(Q.from_float(float.fromhex(request.gradient_words[i][j]))/
+             (Q(9)+Q(1,64)) for j in range(42)) for i in range(9))
+         record={"request":request,"direction":result,"proposal":proposal,
+@@ -119,7 +119,7 @@
+         ("head_theta",lambda:admit_head(bad_theta(),work)),
+         ("head_gradient",lambda:admit_head(bad_gradient(),work)),
+         ("column42",lambda:column_problem(geometry,42,work)),
+-        ("mixed_witness",lambda:proposals(cross_direction(),work)))
++        ("mixed_witness",lambda:proposals(main_direction.geometry.request,cross_direction(),work)))
+     refused=[]
+     for name,operation in invalid:
+         store.event("invalid_case_attempt",name=name)
+@@ -131,6 +131,40 @@
+         record={"exception":exception,"counts":dict(work.counts)}
+         save_case(store,"reject_"+name,record,lambda:matched)
+         refused.append(name)
++    zero_matrix=tuple((Q(),)*42 for _ in range(9))
++    zero_columns=tuple(replace(column,direction=(Q(),)*9)
++                       for column in main_direction.columns)
++    coherent_zero=replace(main_direction,columns=zero_columns,direction=zero_matrix)
++    forged_geometry=replace(main_direction.geometry,gradient=zero_matrix)
++    forged_columns=tuple(replace(column,problem=replace(column.problem,g=(Q(),)*9),
++                                 direction=(Q(),)*9,
++                                 multipliers=(Q(),)*len(column.problem.b))
++                         for column in main_direction.columns)
++    coherent_geometry=replace(main_direction,geometry=forged_geometry,
++                               columns=forged_columns,direction=zero_matrix)
++    consumer_refused=[]
++    for name,claimed in (("coherent_zero_direction",coherent_zero),
++                         ("coherent_forged_geometry",coherent_geometry)):
++        request=main_direction.geometry.request
++        before=dict(work.counts)
++        store.save("consumer_input_"+name+".json",
++                   {"declared_request":request,"claimed_direction":claimed})
++        store.event("consumer_refusal_attempt",name=name,counts_before=before,
++                    new_column_solves_planned=0)
++        exception=None;matched=False
++        try:proposals(request,claimed,work)
++        except BaseException as exc:
++            exception={"type":type(exc).__name__,"message":str(exc)}
++            matched=isinstance(exc,Invalid)
++        record={"exception":exception,"counts_before":before,"counts_after":dict(work.counts),
++                "work_delta":{k:work.counts[k]-before[k] for k in before},
++                "active_head_after_failure":work.head_identity,
++                "completed_solves_unchanged":
++                    work.counts["columns_completed"]==before["columns_completed"]}
++        save_case(store,"reject_"+name,record,lambda:
++                  matched and work.head_start is None
++                  and work.counts["columns_completed"]==before["columns_completed"])
++        consumer_refused.append(name)
+     resource_specs=(
+         ("iteration",{},lambda local:solve(base,local,iteration_cap=0)),
+         ("column_work",{"column_cap":0},lambda local:solve(base,local)),
+@@ -154,15 +188,16 @@
+         save_case(store,"limit_"+name,record,lambda:
+                   matched and local.column is None and local.head_start is None)
+         resources.append(name)
+-    result={"passed":True,"fixed_cases":46,"small_face_cases":12,"known_nine_cases":7,
++    result={"passed":True,"fixed_cases":48,"small_face_cases":12,"known_nine_cases":7,
+         "head_batches":2,"head_columns":84,"successful_column_solves":103,
+-        "conversion_cases":1,"candidate_rejections":2,"invalid_cases":16,"resource_cases":6,
+-        "passed_names":passed,"refused_names":refused,"resource_names":resources,
++        "conversion_cases":1,"candidate_rejections":2,"invalid_cases":16,"consumer_refusal_cases":2,"resource_cases":6,
++        "passed_names":passed,"refused_names":refused,"consumer_refused_names":consumer_refused,
++        "resource_names":resources,
+         "work_counts":dict(work.counts),"independent_reference_counts":dict(REF_COUNTS),
+         "new_model_calls":0,"new_head_training_updates":0,"retained_input_reads":0,
+         "future_training_columns_not_executed":1344}
+     store.save("QUALIFICATION_BEFORE_FINAL_CHECK.json",result)
+-    if (len(passed)!=24 or len(refused)!=16 or len(resources)!=6
++    if (len(passed)!=24 or len(refused)!=16 or len(consumer_refused)!=2 or len(resources)!=6
+             or work.counts["columns_completed"]!=103 or REF_COUNTS["face_attempts"]!=213):
+         raise AssertionError("The fixed qualification matrix or completed-column count differs")
+     return result
+--- a/experiments/multimodal_output_portfolio/head_gram_box_qp_20261225/run_qp.py
++++ b/experiments/multimodal_output_portfolio/head_gram_box_qp_20261225/run_qp.py
+@@ -66,7 +66,7 @@
+                       published_commit=args.published_commit,
+                       elapsed_seconds=time.monotonic()-ENTERED)
+         store.save("RESULT.json",result)
+-        write_all(1,(json.dumps({"passed":True,"fixed_cases":46,
++        write_all(1,(json.dumps({"passed":True,"fixed_cases":48,
+             "work_counts":work.counts},sort_keys=True)+"\n").encode())
+         success=True
+     except BaseException as exc:
+--- a/experiments/multimodal_output_portfolio/head_gram_box_qp_20261225/execution/PLAN_FIXED.json
++++ b/experiments/multimodal_output_portfolio/head_gram_box_qp_20261225/execution/PLAN_FIXED.json
+@@ -25,7 +25,7 @@
+     ]
+   },
+   "child_wait_seconds": 120,
+-  "fixed_cases": 46,
++  "fixed_cases": 48,
+   "h_cpu_quota_percent": 100,
+   "h_memory_bytes": 1073741824,
+   "h_timeout_seconds": 180,
+@@ -35,7 +35,7 @@
+   "no_training_entry_point": true,
+   "python": "/usr/bin/python3",
+   "python_sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+-  "schema": "hepta.head-gram-box-qp.execution.v1",
+-  "source_manifest": "328b01c1dae5b0c6cbfecd73a65e96ab187a192c568a2ec9097442f3449ba4e4",
++  "schema": "hepta.head-gram-box-qp.execution.v2",
++  "source_manifest": "e084541209119e6c8d5517cd5633f6e93f4423f1a1609c3a030f72dc0c791c3c",
+   "successful_column_solves": 103
+ }
+--- a/experiments/multimodal_output_portfolio/head_gram_box_qp_20261225/execution/supervise.py
++++ b/experiments/multimodal_output_portfolio/head_gram_box_qp_20261225/execution/supervise.py
+@@ -80,7 +80,7 @@
+         if (result.get("passed") is not True or result.get("role")!="qualify"
+                 or result.get("source_manifest")!=plan["source_manifest"]
+                 or result.get("published_commit")!=args.published_commit
+-                or result.get("fixed_cases")!=46 or result.get("successful_column_solves")!=103
++                or result.get("fixed_cases")!=48 or result.get("successful_column_solves")!=103
+                 or result.get("independent_reference_counts",{}).get("face_attempts")!=213
+                 or cp.get("status")!="PASSED" or cp.get("error","missing") is not None
+                 or cp.get("finalization_errors")!=[] or fm.get("finalization_errors")!=[]
+--- a/experiments/multimodal_output_portfolio/head_gram_box_qp_20261225/SOURCE_MANIFEST.json
++++ b/experiments/multimodal_output_portfolio/head_gram_box_qp_20261225/SOURCE_MANIFEST.json
+@@ -1,28 +1,28 @@
+ {
+   "files": {
+     "PROTOCOL.json": {
+-      "bytes": 4375,
+-      "sha256": "1d95e5e8292555788332fc5798c967c2c7ce3f5b5f18d44e988913bb9a62c985"
++      "bytes": 6637,
++      "sha256": "4ad5867cfb8f478bf02b741ef599d73b947f9df232a6f313e48f3e19298a56b2"
+     },
+     "REPRODUCE.md": {
+-      "bytes": 1523,
+-      "sha256": "3642f14083a52bb0260ff709ed0004957296907306f1c3b6565f9737913492f5"
++      "bytes": 2395,
++      "sha256": "fa1eaf6332ccb1c3f3b05e4b81bd2aa188ab3548ce7b7362300adbdffb28d353"
+     },
+     "SOURCE_PROVENANCE.json": {
+-      "bytes": 982,
+-      "sha256": "93311887c2ac0581551d13dd885d4ebd6f2ab25e53c07fb2dc8d21861ad4ad30"
++      "bytes": 1957,
++      "sha256": "eb94f6c54019e170e622710b9ae1b9f589b7efc19e3d849b7ceb0b0b26b9bd46"
+     },
+     "THEORY_ZH.md": {
+-      "bytes": 8743,
+-      "sha256": "6162aa06ef0de83c00a165eb3ea66a2e8ce427ededc31cb2655b0170d94b9e28"
++      "bytes": 10856,
++      "sha256": "0435e4ae01120012c021f85fa361eb8e592e41419f32346bcc448eb61fefd1b9"
+     },
+     "checked_io.py": {
+       "bytes": 1306,
+       "sha256": "cf126a27e0f37453c0aa35fcb4568e100514c3eab722c01a899f32504a9ff099"
+     },
+     "head_qp_bridge.py": {
+-      "bytes": 9664,
+-      "sha256": "14be31ad0409b92b5e58461de1fd13fa833ecfd94104191703a0542548447686"
++      "bytes": 12633,
++      "sha256": "aee7a24e5b2c41ff1ae136e254fd7b80c22f6a61822b32ab7abef0451663a053"
+     },
+     "outer_support.py": {
+       "bytes": 4017,
+@@ -57,14 +57,14 @@
+       "sha256": "e6cde666c78c814a9887efb0e322873331bbd4aec91486940a46505d4e0247be"
+     },
+     "qualify_qp.py": {
+-      "bytes": 9105,
+-      "sha256": "0eb32fa2842863e92cea38e7b07fd955b3169c15d65b11722594b23ccde39253"
++      "bytes": 11331,
++      "sha256": "9adf9fd94fbee1935ac65a07cc982ee226a457c8a3f9bed2f3ae7ba890480265"
+     },
+     "run_qp.py": {
+       "bytes": 4962,
+-      "sha256": "6a8670df7de5991116818a98387480bb000ef6d45db12218799e64ab471a50fe"
++      "sha256": "40fafb4bf8f061ff5f9070f391c0f577d7b17167eb64af86cf4fba94a35c5fd5"
+     }
+   },
+-  "schema": "hepta.head-gram-box-qp.source.v1",
++  "schema": "hepta.head-gram-box-qp.source.v2",
+   "scientific_executions_at_creation": 0
+ }
+--- a/experiments/multimodal_output_portfolio/head_gram_box_qp_20261225/execution/EXECUTOR_MANIFEST.json
++++ b/experiments/multimodal_output_portfolio/head_gram_box_qp_20261225/execution/EXECUTOR_MANIFEST.json
+@@ -2,7 +2,7 @@
+   "files": {
+     "PLAN_FIXED.json": {
+       "bytes": 922,
+-      "sha256": "4ac4bb6ee6b13900e56267ebb38798b0a647a7fcf406e27dfe07e2f57b2e0598"
++      "sha256": "da8f17003fc1c11273e6c73ac5c7d29926ab1d7522e283592fe5c1a83f88427a"
+     },
+     "checked_io.py": {
+       "bytes": 1306,
+@@ -14,8 +14,8 @@
+     },
+     "supervise.py": {
+       "bytes": 7572,
+-      "sha256": "e8fb22dd06d2e1f7e527371e59506b4dd466bc44f28330cec60cd8827ca5c5ad"
++      "sha256": "478bbd9f6c2524a069d92e5b5b55132f55f9c72f0a21668af8732f3e9ae2174a"
+     }
+   },
+-  "schema": "hepta.head-gram-box-qp.executor.v1"
++  "schema": "hepta.head-gram-box-qp.executor.v2"
+ }

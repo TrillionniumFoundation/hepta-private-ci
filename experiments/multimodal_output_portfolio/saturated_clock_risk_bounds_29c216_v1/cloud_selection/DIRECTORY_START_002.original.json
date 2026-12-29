@@ -1,0 +1,26 @@
+{
+  "request": {
+    "host": "rog",
+    "executable": "/usr/bin/python3.14",
+    "args": [
+      "-c",
+      "from pathlib import Path; import json; p=Path('/home/qian-qi/work/ndu-saturated-clock-risk-29c21622-v1'); p.mkdir(mode=0o700,exist_ok=False); print(json.dumps({'created':str(p),'source_or_scientific_execution':0}))"
+    ],
+    "cwd": "/home/qian-qi/work",
+    "idempotency_key": "ndu-saturated-clock-root-directory-29c21622-v2",
+    "timeout_seconds": 30,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 268435456,
+    "nice": 15
+  },
+  "response": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-c\",\n      \"from pathlib import Path; import json; p=Path('/home/qian-qi/work/ndu-saturated-clock-risk-29c21622-v1'); p.mkdir(mode=0o700,exist_ok=False); print(json.dumps({'created':str(p),'source_or_scientific_execution':0}))\"\n    ],\n    \"created_unix_ms\": 1798403151317,\n    \"cwd\": \"/home/qian-qi/work\",\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3.14\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a2b92e55d5-49c7-112e\",\n    \"idempotency_key\": \"ndu-saturated-clock-root-directory-29c21622-v2\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2b92e55d5-49c7-112e\",\n    \"request_digest\": \"93c7217078b5a02072e11a85d04cc0938c7152e9022016294aac4e5982e5a0ff\",\n    \"request_fingerprint\": 10648516610886049824,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2b92e55d5-49c7-112e\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2b92e55d5-49c7-112e\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  }
+}

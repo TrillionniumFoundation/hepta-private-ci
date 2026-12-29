@@ -1,0 +1,241 @@
+{
+  "AST_compile_only": [
+    "before/verify_saved.py",
+    "executor/prepare_install.py",
+    "source/gain_admission.py",
+    "source/gain_contract.py",
+    "source/gain_io.py",
+    "source/gain_saved_causal.py",
+    "source/verify_saved.py"
+  ],
+  "Git_tree_ref_index_mutations": 0,
+  "H_calls": 0,
+  "blockers": [],
+  "decision": "SOURCE_ONLY_ADMIT_FOR_DECLARED_CAUSAL_JOIN_SCOPE",
+  "dependency_pins": [
+    {
+      "bytes": 10857,
+      "path": "dependencies/paired/source/hl_admission.py",
+      "sha256": "afe724bd1ac67105e101c87226085120e5999684db0e68ba7b749668c63ca10e"
+    },
+    {
+      "bytes": 9906,
+      "path": "dependencies/paired/source/hl_io.py",
+      "sha256": "c86ab3df2af1ad3bb5ee1757b66375fe5e354c75034115e00866b561a3aea832"
+    },
+    {
+      "bytes": 3046,
+      "path": "dependencies/paired/source/hl_contract.py",
+      "sha256": "990f531ef8c04de2936204ab51e2a97596cc9b953fa77049e6339d552f32e8ad"
+    },
+    {
+      "bytes": 15557,
+      "path": "dependencies/paired/source/hl_retention.py",
+      "sha256": "8cc33f7ca590b8521855c5e563e2852e535ddd4e2dde1a6ef637356a376ee041"
+    },
+    {
+      "bytes": 30440,
+      "path": "dependencies/paired/dependencies/base/runner/mm4_typed.py",
+      "sha256": "7aad042b2b9c32533cbfbcbcccf7e93ee34f01993a7a90d417d794ad401eccce"
+    },
+    {
+      "bytes": 7251,
+      "path": "dependencies/paired/dependencies/base/runner/CLASS_REGISTRY.json",
+      "sha256": "15ae959df045408523aae71c30371df60cde1677215aac0ee4f5c909c4666479"
+    },
+    {
+      "bytes": 32272,
+      "path": "dependencies/paired/dependencies/base/vendor/n4_return_pack.py",
+      "sha256": "8ed2470ef0c2a978b06353e04f2d66fc90353ed16f91e287deb049d299b82174"
+    }
+  ],
+  "exact_inherited_active_files": 4,
+  "handoff": {
+    "bytes": 2268,
+    "sha256": "af1cd67e2dc593623aa9b88f0038df799849617533c53c650e93044855f38360"
+  },
+  "manifest": {
+    "bytes": 3161,
+    "sha256": "4fb93f24312280706de0d0bd38b739a01cbdd7e8b4101dab5fbabf84ca7ef5e1"
+  },
+  "minimal_diff_exact": true,
+  "model_gradient_probe_FD_native_calls": 0,
+  "new_reader_or_join_function_calls": 0,
+  "normal_and_actual_archive_admission_not_executed": true,
+  "producer_semantic_reads": [
+    {
+      "bytes": 16994,
+      "path": "/workspace/scratch/29c21622cfa1/ndu_joint_raw_gain_v1/source/gain_primitive.py",
+      "scope": "full source read",
+      "sha256": "93de23f52ac48a22bddda2984b1c4cc76dd4a07626377f1e6165623409a758f4"
+    },
+    {
+      "bytes": 2269,
+      "path": "/workspace/scratch/29c21622cfa1/ndu_joint_raw_gain_v1/source/gain_probe.py",
+      "scope": "full source read",
+      "sha256": "1cc13316306d654f55746419ba4effd2b46df41ea0a561a6cb4aa45f46774dc6"
+    },
+    {
+      "bytes": 5516,
+      "path": "/workspace/scratch/29c21622cfa1/ndu_joint_raw_gain_v1/source/gain_parent.py",
+      "scope": "full source read",
+      "sha256": "884ec45721a9333bf0f814e26c6ae29acb6c2542858f0e04529a7fbdc4940df1"
+    },
+    {
+      "bytes": 10802,
+      "path": "/workspace/scratch/29c21622cfa1/ndu_joint_raw_gain_v1/source/gain_experiment.py",
+      "scope": "full source read",
+      "sha256": "bea9974c780721e103a639979e3376d0899f5dbf1e04ebdb98e7a07006886d0f"
+    },
+    {
+      "bytes": 4970,
+      "path": "/workspace/scratch/29c21622cfa1/ndu_joint_raw_gain_v1/source/gain_directions.py",
+      "scope": "full source read",
+      "sha256": "757f511ccf42f0ae92032f4144105f4043d3ee0ebb51f1b2a213b697806045c1"
+    },
+    {
+      "bytes": 16158,
+      "path": "/workspace/scratch/29c21622cfa1/ndu_joint_raw_gain_v1/source/gain_retention.py",
+      "scope": "full source read",
+      "sha256": "45c41780b03c134899e9dc471b7ec36174443e20741a45479154b17d8f390ac9"
+    },
+    {
+      "bytes": 985,
+      "path": "/workspace/scratch/29c21622cfa1/ndu_joint_raw_gain_v1/dependencies/h2/h2_calls.py",
+      "scope": "full source read",
+      "sha256": "9771e33f6019c0300137633cbaffbdd238e9f23d1aaca3b3a90fe20b47cbc8b7"
+    },
+    {
+      "bytes": 30440,
+      "path": "/workspace/scratch/29c21622cfa1/ndu_joint_raw_gain_v1/dependencies/paired/dependencies/base/runner/mm4_typed.py",
+      "scope": "module imports, scalar ABI, validation/materialize/restore/compare/close sections",
+      "sha256": "7aad042b2b9c32533cbfbcbcccf7e93ee34f01993a7a90d417d794ad401eccce"
+    },
+    {
+      "bytes": 15557,
+      "path": "/workspace/scratch/29c21622cfa1/ndu_joint_raw_gain_v1/dependencies/paired/source/hl_retention.py",
+      "scope": "module imports and complete RetainedView implementation",
+      "sha256": "8cc33f7ca590b8521855c5e563e2852e535ddd4e2dde1a6ef637356a376ee041"
+    },
+    {
+      "bytes": 10857,
+      "path": "/workspace/scratch/29c21622cfa1/ndu_joint_raw_gain_v1/dependencies/paired/source/hl_admission.py",
+      "scope": "module imports, normal contract and source/admission sections; no environment or target execution",
+      "sha256": "afe724bd1ac67105e101c87226085120e5999684db0e68ba7b749668c63ca10e"
+    }
+  ],
+  "scope": "all20 source-manifest members pinned; full7 reader Python source review and AST only, complete21 source ZIP metadata",
+  "scope_limits": [
+    "saved-word edge identity only; no new VJP/probe accuracy claim",
+    "feature-bar sum and state carry addition not recomputed",
+    "directional dot products and FD not recomputed",
+    "directional-return-to-final-FD-analytic scalar aggregation is not a new checked edge in this revision",
+    "300s/3GiB are bounds, not measured completion guarantees"
+  ],
+  "source_archive": {
+    "bytes": 54000,
+    "sha256": "38a64d9d362a1cb5e86a7904004c8493953f5f3fd72fbed273fac8e408180ee0"
+  },
+  "source_members": [
+    {
+      "bytes": 5024,
+      "name": "MINIMAL_READER.patch",
+      "sha256": "64a69392c89425988e48073e541025617c91b410a5baf7e5a12b80ca30daed0e"
+    },
+    {
+      "bytes": 5336,
+      "name": "PROTOCOL_ZH.md",
+      "sha256": "c0d663e49dbbb63d7371dd8c2c9c1b0232e4ee8210f1ab17de672ad8d62c3827"
+    },
+    {
+      "bytes": 796,
+      "name": "README_ZH.md",
+      "sha256": "d4d103391685e4f4e56f2b05859479a0b90c7545d7550238164098428e26281b"
+    },
+    {
+      "bytes": 1936,
+      "name": "RESOURCE_SCOPE_ZH.md",
+      "sha256": "8d1606649ff8e4a2d53e3e07388067cdc5c3b023fb8b89c46bda5d36fab1398f"
+    },
+    {
+      "bytes": 40497,
+      "name": "before/SOURCE_MANIFEST.original.json",
+      "sha256": "9159d14f07ed49e988f6ae9b8c3a684fe4da53c3e07be16b95aae18858f6d5ff"
+    },
+    {
+      "bytes": 17100,
+      "name": "before/verify_saved.py",
+      "sha256": "ad91c9f853f525fb0e997129bcde1f0a4ca124a933ef69e0409cef6c2f106f6c"
+    },
+    {
+      "bytes": 5052,
+      "name": "executor/prepare_install.py",
+      "sha256": "32e690b64654b97f21ad832c27dc8856fe6d8cbf161b5680a219c3de6b45b380"
+    },
+    {
+      "bytes": 755,
+      "name": "metadata/INPUT_CONTRACT.json",
+      "sha256": "8a2a2e0a07845f6b12924dcbfe932ceef0dc380b31382c7611bc1f59e1ce9eb3"
+    },
+    {
+      "bytes": 630,
+      "name": "metadata/OUTPUT_AND_LIMITS.json",
+      "sha256": "6a245c2a69306e2a94258098995d25f2cf6dce3d8444a43fef6d8cd699df31d1"
+    },
+    {
+      "bytes": 1218,
+      "name": "metadata/PARENT_IDENTITY.json",
+      "sha256": "8d26f7af1032e0f0a3b8219980ba3b760f64257d7fa0725afdf6bef160e9d22b"
+    },
+    {
+      "bytes": 1919,
+      "name": "metadata/READBACK_DEPENDENCY_CLOSURE.json",
+      "sha256": "6e6b27607b9a53bd0d495cd8cfeeb6b6ecd52c48a2654187dc492ac087bc7a36"
+    },
+    {
+      "bytes": 1647,
+      "name": "metadata/STATIC_REPORT.json",
+      "sha256": "1274231ef12447a64f9062751f9fba81f79cfe647cdbd667ef3f76e807ddba2b"
+    },
+    {
+      "bytes": 5554,
+      "name": "source/gain_admission.py",
+      "sha256": "250a0888c4ca74ea0d5667323fdc7493f1274a7b53ed03d5f1fdc13f46a50886"
+    },
+    {
+      "bytes": 4479,
+      "name": "source/gain_contract.py",
+      "sha256": "024dddeb1820b68c0f70fba4eca72bacc36d86203e6685e4529d436ecb3ec921"
+    },
+    {
+      "bytes": 8722,
+      "name": "source/gain_io.py",
+      "sha256": "58ae6f3bd504dcd4322e46d42c7367d20782ea43a719bea3abc370f53ddb050f"
+    },
+    {
+      "bytes": 20456,
+      "name": "source/gain_saved_causal.py",
+      "sha256": "49b91d32ad51cd9ad6efb0cb7d55b6114d052056a09c2e24b156327275f7a31e"
+    },
+    {
+      "bytes": 18188,
+      "name": "source/verify_saved.py",
+      "sha256": "5f0c705fbba94fc0d9eb0a9f52ccc76efbb4531cc3605c55f8ba387e8331c5dd"
+    },
+    {
+      "bytes": 1001,
+      "name": "templates/NORMAL_READBACK_REQUEST.template.json",
+      "sha256": "975bdede18a81de4751bb5031d1423ebac704e4ea144a2da2c46caa8995cd311"
+    },
+    {
+      "bytes": 956,
+      "name": "templates/NORMAL_SOURCE_INSTALL.template.json",
+      "sha256": "3e223023d17593db1740a46563b91eb57f742878b2bbe87f77087fbd493c41b8"
+    },
+    {
+      "bytes": 527,
+      "name": "templates/READBACK_INPUT.template.json",
+      "sha256": "21f960a4ea2e5d65a33893941863aa2d7a178d250e3c10eb4de5f5ba7109090a"
+    }
+  ]
+}

@@ -1,0 +1,227 @@
+--- original/PROTOCOL.json
++++ reviewed/PROTOCOL.json
+@@ -1,20 +1,37 @@
+ {
+-  "schema":"hepta.exact-feasible-direction.protocol.v1",
+-  "theory_commit":"25913389be0fa05af67526b88418c645d88a56ec",
+-  "source_status":"unexecuted_before_git_freeze",
+-  "arithmetic":"Python stdlib Fraction; no float inputs or scientific imports",
+-  "qualification_cases":12,
+-  "qualification_max_dimension":3,
+-  "admitted_source_dimension":[1,78],
+-  "input_fraction_bit_limit":2048,
+-  "retained_intermediate_fraction_bit_limit":32768,
+-  "independent_reference":"Enumerate all box faces and active/inactive affine boundary; maximize exact quadratic objective",
+-  "checks":["Exact winner, feasibility, complementarity and coordinate KKT","Interior slack, clipping, metric, dyadic inputs, plateau and fixed coordinates","Curved y-x^2 rejects every positive unmodified tangent","Strict mixing passes actual polynomial gate and Armijo","M=0 is a diagnostic, not infeasibility","Seven invalid inputs rejected before multiplier evaluation"],
+-  "polynomial_steps":"1,1/2,...,1/2048; stop at first valid candidate",
+-  "armijo":"1/10000",
+-  "valid_case_solver_calls":24,
+-  "invalid_solver_calls":7,
+-  "model_or_gradient_or_hia_calls":0,
+-  "old_study_reexecution":false,
+-  "execution":{"python":"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python","environment":"local stdlib-only; latest normal Colab/Kaggle discovery had no ready account","process_group_wall_limit_seconds":30,"automatic_retry":false,"retain_source_stdout_stderr_and_failure_prefix":true}
++  "schema": "hepta.exact-feasible-direction.protocol.v1",
++  "theory_commit": "25913389be0fa05af67526b88418c645d88a56ec",
++  "source_status": "unexecuted_before_git_freeze",
++  "arithmetic": "Python stdlib Fraction; no float inputs or scientific imports",
++  "qualification_cases": 12,
++  "qualification_max_dimension": 3,
++  "admitted_source_dimension": [
++    1,
++    78
++  ],
++  "input_fraction_bit_limit": 2048,
++  "retained_intermediate_fraction_bit_limit": 32768,
++  "independent_reference": "Enumerate all box faces and active/inactive affine boundary; maximize exact quadratic objective",
++  "checks": [
++    "Exact winner, feasibility, complementarity and coordinate KKT",
++    "Interior slack, clipping, metric, dyadic inputs, plateau and fixed coordinates",
++    "Curved y-x^2 rejects every positive unmodified tangent",
++    "Strict mixing passes actual polynomial gate and Armijo",
++    "M=0 is a diagnostic, not infeasibility",
++    "Seven invalid inputs rejected before multiplier evaluation"
++  ],
++  "polynomial_steps": "1,1/2,...,1/2048; stop at first valid candidate",
++  "armijo": "1/10000",
++  "valid_case_solver_calls": 24,
++  "invalid_solver_calls": 7,
++  "model_or_gradient_or_hia_calls": 0,
++  "old_study_reexecution": false,
++  "execution": {
++    "python": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
++    "environment": "local stdlib-only; latest normal Colab/Kaggle discovery had no ready account",
++    "process_group_wall_limit_seconds": 30,
++    "automatic_retry": false,
++    "retain_source_stdout_stderr_and_failure_prefix": true
++  },
++  "failure_prefix": "Create-only fsynced JSONL: input/call marker, each returned original before assertions, every oracle face and polynomial trial"
+ }
+
+--- original/README_ZH.md
++++ reviewed/README_ZH.md
+@@ -7,3 +7,5 @@
+ 主算法按clip断点找根；独立oracle枚举全部盒面及可能活跃的仿射边界，求小维精确二次极值。两项曲率例子保留每次试探，检查实际多项式约束。`strictify`为绑定原问题会重算一次精确solve，实际计数包含此调用。
+ 
+ 没有模型forward/VJP、F64参数更新、数据生成或旧实验重跑。完整源发布后才做唯一首资格，失败保留原源和原输出。通过本参考仍不等于实际梯度、参数差、绝对CE门、有限12试探或全局NDU最优已经闭合。
++
++首次独审发现原资格只在最后写结果，已保留未执行原稿并加create-only、每条flush/fsync的journal。输入、调用前、返回后且断言前、每个oracle面与实际多项式试探全部保存；方向算法、案例和接受条件未改。
+
+--- original/SOURCE_MANIFEST.json
++++ reviewed/SOURCE_MANIFEST.json
+@@ -3,20 +3,20 @@
+   "status": "unexecuted",
+   "files": {
+     "PROTOCOL.json": {
+-      "bytes": 1475,
+-      "sha256": "ba761a3db09b34a08a2865216b71b5b356f0d851a3cee2906335384479cb0238"
++      "bytes": 1722,
++      "sha256": "0016351e0af112a9f01cc4971f6efe51c9eb6f9b36782354c1f48eba59aca4ad"
+     },
+     "README_ZH.md": {
+-      "bytes": 1129,
+-      "sha256": "3cb3ddc6f04287044a47a2191ecca2b77c99cfb10a1a5f48b24193f175f68a87"
++      "bytes": 1400,
++      "sha256": "5f4e776a9489472707b6987b53a9d34135d54b7e9002a44008b8244208291e1c"
+     },
+     "direction.py": {
+       "bytes": 5429,
+       "sha256": "be6e3c1b0335873a2a1135430e749d7a0ca84a4e86a850711e5e16ebb1489b55"
+     },
+     "qualify.py": {
+-      "bytes": 6644,
+-      "sha256": "2d648625e239dbf0d42301d257d9580a31b1ea8a1a4bb4ad11261354aa362517"
++      "bytes": 8681,
++      "sha256": "85d6b3e76350cdda9dce5466d120576effaa2d6f9bc334a794a69dc00be2d1cb"
+     }
+   }
+ }
+
+--- original/qualify.py
++++ reviewed/qualify.py
+@@ -1,8 +1,9 @@
+ """First qualification of the exact local QP, using a distinct face oracle."""
++from dataclasses import asdict
+ from fractions import Fraction as Q
+ from itertools import product
+ from pathlib import Path
+-import argparse,json,time
++import argparse,json,os,time
+ from direction import Problem,solve,strictify,ArithmeticLimit
+ 
+ def vector(values):return tuple(Q(str(x)) for x in values)
+@@ -10,24 +11,30 @@
+ def scalar(value):return str(value)
+ def objective(p,d):return sum(g*x-w*x*x/2 for g,w,x in zip(p.gradient,p.metric,d))
+ 
+-def oracle(p):
++def oracle(p,emit):
+     """Enumerate all box faces and possible active affine boundary, n<=3."""
+     candidates=set();n=len(p.gradient)
+     for pattern in product((-1,0,1),repeat=n):
+         free=[i for i,k in enumerate(pattern) if k==0]
+         fixed={i:p.lower[i] if k==-1 else p.upper[i] for i,k in enumerate(pattern) if k}
+         for active in (False,True):
++            emit('before_oracle_face',pattern=pattern,active=active)
+             multiplier=Q(0)
+             if active:
+                 den=sum((p.constraint_gradient[i]**2/p.metric[i] for i in free),Q(0))
+                 rhs=-p.slack-sum((p.constraint_gradient[i]*v for i,v in fixed.items()),Q(0))
+                 rhs-=sum((p.constraint_gradient[i]*p.gradient[i]/p.metric[i] for i in free),Q(0))
+                 if den:multiplier=rhs/den
+-                elif rhs:continue
++                elif rhs:
++                    emit('oracle_empty_affine_face',pattern=pattern,rhs=rhs)
++                    continue
+             d=tuple(fixed[i] if i in fixed else (p.gradient[i]+multiplier*p.constraint_gradient[i])/p.metric[i] for i in range(n))
+-            if any(x<l or x>u for x,l,u in zip(d,p.lower,p.upper)):continue
+-            if p.slack+sum(a*x for a,x in zip(p.constraint_gradient,d))<0:continue
++            in_box=not any(x<l or x>u for x,l,u in zip(d,p.lower,p.upper))
++            slack=p.slack+sum(a*x for a,x in zip(p.constraint_gradient,d))
++            emit('oracle_face_returned',direction=d,multiplier=multiplier,in_box=in_box,slack=slack,objective=objective(p,d))
++            if not in_box or slack<0:continue
+             candidates.add(d)
++    emit('oracle_candidates_before_assertion',candidates=tuple(sorted(candidates)))
+     assert candidates
+     return max(candidates,key=lambda d:objective(p,d)),len(candidates)
+ 
+@@ -49,12 +56,25 @@
+ def main():
+     parser=argparse.ArgumentParser();parser.add_argument('--output',required=True);args=parser.parse_args()
+     out=Path(args.output);out.mkdir(parents=True,exist_ok=False)
++    journal=(out/'journal.jsonl').open('x',encoding='utf8')
++    def encode(value):
++        if type(value) is Q:return {'fraction':str(value)}
++        raise TypeError(type(value).__name__)
++    def emit(phase,**fields):
++        journal.write(json.dumps({'phase':phase,**fields},default=encode,sort_keys=True,allow_nan=False)+'\n')
++        journal.flush();os.fsync(journal.fileno())
+     start=time.perf_counter();rows=[];logical_solves=0
+     for name,fields in CASES:
+-        p=problem(*fields);s=solve(p);logical_solves+=1
+-        expected,count=oracle(p);assert s.direction==expected
++        emit('before_case',case=name,declared_inputs=fields)
++        p=problem(*fields);emit('before_solve',case=name,inputs=asdict(p))
++        s=solve(p);logical_solves+=1;emit('solve_returned',case=name,result=asdict(s))
++        emit('before_independent_oracle',case=name)
++        expected,count=oracle(p,emit);emit('oracle_returned_before_assertion',case=name,direction=expected,face_candidates=count)
++        assert s.direction==expected
+         assert objective(p,s.direction)>=0
++        emit('before_strictify',case=name,recomputes_exact_solver_once=True)
+         f=strictify(p,s);logical_solves+=1 # strictify explicitly recomputes exact solve for binding
++        emit('strictify_returned_before_assertion',case=name,result=asdict(f))
+         if name in ('stationary_constraint','root_plateau','fixed_coordinate','zero_gradient'):
+             assert f.status=='linearized_stationary' and f.direction is None
+         if name in ('no_strict_slack','zero_constraint_gradient'):
+@@ -62,6 +82,7 @@
+         # Check KKT independently from returned direction and multiplier.
+         for g,a,w,d,l,u in zip(p.gradient,p.constraint_gradient,p.metric,s.direction,p.lower,p.upper):
+             normal=g+s.multiplier*a-w*d
++            emit('kkt_before_assertion',case=name,normal=normal,direction_coordinate=d,lower=l,upper=u)
+             assert l==u or (normal<=0 if d==l else normal>=0 if d==u else normal==0)
+         row={'case':name,'direction':[scalar(x) for x in s.direction],'multiplier':scalar(s.multiplier),
+              'objective':scalar(objective(p,s.direction)),'face_candidates':count,'status':f.status,
+@@ -72,14 +93,17 @@
+             assert f.status=='strict_mixed_direction'
+             trials=[]
+             for k in range(12):
+-                step=Q(1,2**k);x,y=(step*z for z in f.direction);margin=y-x*x
++                step=Q(1,2**k);emit('before_polynomial_trial',case=name,trial=k,step=step,direction=f.direction)
++                x,y=(step*z for z in f.direction);margin=y-x*x
+                 gain=p.gradient[0]*x+p.gradient[1]*y
+                 accepted=margin>=0 and gain>=Q(1,10000)*step*f.gradient_gain
+                 trials.append({'step':scalar(step),'actual_polynomial_margin':scalar(margin),'actual_linear_gain':scalar(gain),'accepted':accepted})
++                emit('polynomial_trial_returned',case=name,trial=k,result=trials[-1])
+                 if accepted:break
+             assert trials[-1]['accepted'];row['fixed_polynomial_backtracking']=trials
+             row['unmodified_tangent_rejects_every_positive_step_proved_by']='C(alpha,0)=-alpha^2'
+         rows.append(row)
++        emit('case_completed',case=name,result=row)
+     p=problem([1],[1],[-1],[1],[1],0)
+     invalid=[Problem((True,),p.constraint_gradient,p.lower,p.upper,p.metric,p.slack),
+              Problem((1.0,),p.constraint_gradient,p.lower,p.upper,p.metric,p.slack),
+@@ -89,10 +113,14 @@
+              Problem(p.gradient,(),p.lower,p.upper,p.metric,p.slack),
+              Problem((Q(1<<2049),),p.constraint_gradient,p.lower,p.upper,p.metric,p.slack)]
+     errors=[]
+-    for wrong in invalid:
++    for index,wrong in enumerate(invalid):
++        emit('before_invalid_solve',index=index,inputs=asdict(wrong))
+         try:solve(wrong)
+-        except (ValueError,ArithmeticLimit) as error:errors.append(type(error).__name__)
+-        else:raise AssertionError('Invalid problem was accepted')
++        except (ValueError,ArithmeticLimit) as error:
++            errors.append(type(error).__name__);emit('invalid_refused',index=index,error_type=type(error).__name__,message=str(error))
++        else:
++            emit('invalid_accepted_before_assertion',index=index)
++            raise AssertionError('Invalid problem was accepted')
+     result={'schema':'hepta.exact-feasible-direction.first-qualification.v1','status':'passed','cases':rows,
+             'valid_case_count':len(rows),'invalid_precomputation_count':len(errors),'invalid_errors':errors,
+             'exact_solver_invocations_for_valid_cases':logical_solves,'source_model_calls':0,
+@@ -100,5 +128,7 @@
+             'exact_multiplier_evaluations':2*sum(len(row['evaluated_multipliers']) for row in rows),
+             'wall_seconds':time.perf_counter()-start,'scope':'Exact finite rational directions and fixed polynomial counterexample only; no F64 model updates or training.'}
+     (out/'RESULT.json').write_text(json.dumps(result,indent=2)+'\n')
++    emit('qualification_completed',valid_cases=len(rows),invalid_cases=len(errors),model_calls=0)
++    journal.close()
+     print(json.dumps({'status':'passed','cases':len(rows),'invalid':len(errors),'model_calls':0,'wall_seconds':result['wall_seconds']}))
+ if __name__=='__main__':main()

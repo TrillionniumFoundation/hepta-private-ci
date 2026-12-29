@@ -1,0 +1,256 @@
+{
+  "actual_counts": {
+    "actual_returned_calls": 0,
+    "captures_attempted": 2,
+    "captures_durable": 2,
+    "captures_recorded": 2,
+    "durable_return_calls": 0,
+    "events_recorded": 0,
+    "frame_sequences_attempted": 2,
+    "frames_completed": 2,
+    "frames_durable": 2,
+    "group_fsync_attempted": 2,
+    "group_fsync_returned": 2,
+    "recorded_return_calls": 0
+  },
+  "actual_final_state": {
+    "captures_attempted": 2,
+    "captures_durable": 2,
+    "captures_recorded": 2,
+    "durable_arrays": 0,
+    "durable_content": 4,
+    "events_durable": 0,
+    "events_recorded": 0,
+    "frontier": {
+      "append_bytes": 8390869,
+      "closed": true,
+      "completed_frames": 2,
+      "durable_bytes": 8390869,
+      "durable_frames": 2,
+      "groups_acknowledged": 2,
+      "last_durable_frame_sha256": "e17f1a25857a59d2dcc3ab285792f09474f1cca5058238ef8419908e187cd2ae",
+      "open_frame": null,
+      "pending_complete_frames": [],
+      "poisoned": false,
+      "schema": "hepta.pure-group-frontier.v4"
+    },
+    "groups": [
+      {
+        "bytes": 4195399,
+        "first_frame": 1,
+        "frame_count": 1,
+        "group_sequence": 1,
+        "last_frame": 1,
+        "offset": 8,
+        "oversized_singleton": false,
+        "reason": "byte_boundary_before_append",
+        "sha256": "cfb43aae33dfe6edf10ec22d1cdc18698d6f9a3af21ef72cf14c771c9b3a2694"
+      },
+      {
+        "bytes": 4195462,
+        "first_frame": 2,
+        "frame_count": 1,
+        "group_sequence": 2,
+        "last_frame": 2,
+        "offset": 4195407,
+        "oversized_singleton": false,
+        "reason": "final_complete_prefix",
+        "sha256": "e17f1a25857a59d2dcc3ab285792f09474f1cca5058238ef8419908e187cd2ae"
+      }
+    ],
+    "meter": null,
+    "pending_arrays": 0,
+    "pending_content": 0,
+    "sync_attempted": 2,
+    "sync_returned": 2,
+    "timing": {
+      "array_cache_entries": 0,
+      "array_operations": {
+        "close_atomic_publication": {
+          "attempted": 1,
+          "cpu_seconds": 0.0023165870000001476,
+          "failed": 0,
+          "returned": 1,
+          "wall_seconds": 1.003324380999402
+        },
+        "store_parent_directory_fsync": {
+          "attempted": 1,
+          "cpu_seconds": 0.00022878800000025734,
+          "failed": 0,
+          "returned": 1,
+          "wall_seconds": 0.4189374850002423
+        }
+      },
+      "capture_sequence": 2,
+      "captures_recorded": 2,
+      "captures_retained": 2,
+      "events_durable": 0,
+      "events_recorded": 0,
+      "frame_operations": {
+        "commit_metadata": {
+          "attempted": 2,
+          "cpu_seconds": 0.0,
+          "failed": 0,
+          "returned": 2,
+          "wall_seconds": 0.00014781899972149404
+        },
+        "final_full_readback": {
+          "attempted": 1,
+          "cpu_seconds": 0.09000196399999982,
+          "failed": 0,
+          "returned": 1,
+          "wall_seconds": 0.08989900699998543
+        },
+        "group_fsync": {
+          "attempted": 2,
+          "cpu_seconds": 0.0110787779999999,
+          "failed": 0,
+          "returned": 2,
+          "wall_seconds": 5.731453074999081
+        },
+        "group_readback_and_hash": {
+          "attempted": 2,
+          "cpu_seconds": 0.09561371800000007,
+          "failed": 0,
+          "returned": 2,
+          "wall_seconds": 0.0972777959996165
+        },
+        "header_fsync": {
+          "attempted": 1,
+          "cpu_seconds": 0.00045679099999951234,
+          "failed": 0,
+          "returned": 1,
+          "wall_seconds": 0.3459429550002824
+        },
+        "log_directory_fsync": {
+          "attempted": 1,
+          "cpu_seconds": 0.00018832399999979543,
+          "failed": 0,
+          "returned": 1,
+          "wall_seconds": 0.5762819769997805
+        },
+        "write_all": {
+          "attempted": 17,
+          "cpu_seconds": 0.00796760999999968,
+          "failed": 0,
+          "returned": 17,
+          "wall_seconds": 0.006726540002091497
+        }
+      },
+      "frames_acknowledged": 2,
+      "group_frontier": {
+        "append_bytes": 8390869,
+        "closed": true,
+        "completed_frames": 2,
+        "durable_bytes": 8390869,
+        "durable_frames": 2,
+        "groups_acknowledged": 2,
+        "last_durable_frame_sha256": "e17f1a25857a59d2dcc3ab285792f09474f1cca5058238ef8419908e187cd2ae",
+        "open_frame": null,
+        "pending_complete_frames": [],
+        "poisoned": false,
+        "schema": "hepta.pure-group-frontier.v4"
+      },
+      "group_fsync_attempted": 2,
+      "group_fsync_returned": 2,
+      "measurement_scope": "Timers are observed elapsed/CPU, not an explanation of scheduler or device waits.",
+      "pending_array_cache_entries": 0,
+      "pending_content_records": 0,
+      "physical_bytes_observed": 8390869,
+      "schema": "hepta.natural400.storage-timing.v4",
+      "store_failed": false,
+      "timing_layers_overlap": "Array/write timings are included in capture precommit; do not add nested layers.",
+      "writer_closed": true,
+      "writer_poisoned": false
+    }
+  },
+  "candidate_pass": true,
+  "case": "B02_byte_boundary",
+  "checks": {
+    "earlier_complete_only": true,
+    "exact_preregistered_counts": true,
+    "expected_close_status": true,
+    "two_bounded_groups": true,
+    "two_exact_payloads": true
+  },
+  "close_error": null,
+  "expected_counts": {
+    "actual_returned_calls": 0,
+    "captures_attempted": 2,
+    "captures_durable": 2,
+    "captures_recorded": 2,
+    "durable_return_calls": 0,
+    "events_recorded": 0,
+    "frame_sequences_attempted": 2,
+    "frames_completed": 2,
+    "frames_durable": 2,
+    "group_fsync_attempted": 2,
+    "group_fsync_returned": 2,
+    "recorded_return_calls": 0
+  },
+  "expected_error": null,
+  "independent_originals": {
+    "bytes": 8406273,
+    "files": [
+      {
+        "bytes": 32,
+        "name": "bytes_4bc4776ebe703dab43fd6fa65918a75a3878f4c5a6f533d696906ec5548ea122.raw",
+        "sha256": "4bc4776ebe703dab43fd6fa65918a75a3878f4c5a6f533d696906ec5548ea122"
+      },
+      {
+        "bytes": 325,
+        "name": "return_000001.json",
+        "sha256": "19a8a5d1062a7738c0122a3cca962dada7e813b169e33412442b7132237744cc"
+      },
+      {
+        "bytes": 4194304,
+        "name": "bytes_299285fc41a44cdb038b9fdaf494c76ca9d0c866672b2b266c1a0c17dda60a05.raw",
+        "sha256": "299285fc41a44cdb038b9fdaf494c76ca9d0c866672b2b266c1a0c17dda60a05"
+      },
+      {
+        "bytes": 4194304,
+        "name": "bytes_61d678b48de600e6922df82ac9fb5d208d19e98064d0d1d5c14a2ee50481c593.raw",
+        "sha256": "61d678b48de600e6922df82ac9fb5d208d19e98064d0d1d5c14a2ee50481c593"
+      },
+      {
+        "bytes": 475,
+        "name": "return_000002.json",
+        "sha256": "42819ea92d85c9468e17fe1284ba0f4f42d49471e2b0bfb2ce3b028860780a8a"
+      },
+      {
+        "bytes": 121,
+        "name": "return_000003.json",
+        "sha256": "b6cfe28b106422d39d9a2b11f3905ccd7123fe638222196e32c9f8f97704cfab"
+      },
+      {
+        "bytes": 122,
+        "name": "return_000004.json",
+        "sha256": "ab8854a40a57c17d8214ef9634d0c000950a6193deef2b8c96d9b678808de9fd"
+      },
+      {
+        "bytes": 4599,
+        "name": "return_000005.json",
+        "sha256": "3dc058e4d6f52186c085d8866388d67c24730d3196eef5df67dcbb4568406d4e"
+      },
+      {
+        "bytes": 1944,
+        "name": "return_000006.json",
+        "sha256": "807373e3489b80feba987eeff173243ae4ef4f92c2e5a7fafb2e5c107b982376"
+      },
+      {
+        "bytes": 4465,
+        "name": "return_000007.json",
+        "sha256": "d0e4c13f5b3af109b1194b78090e6b4d106c6d626ef221ca36364654371894ff"
+      },
+      {
+        "bytes": 5582,
+        "name": "return_000008.json",
+        "sha256": "6b79e449a0741d805e0d58cf5736ce93c166d2dc43bdc47db98c73c35ee7e9b6"
+      }
+    ],
+    "sequence": 8
+  },
+  "no_model_import_or_call": true,
+  "old_pure8_replayed": false,
+  "unexpected_error": null
+}

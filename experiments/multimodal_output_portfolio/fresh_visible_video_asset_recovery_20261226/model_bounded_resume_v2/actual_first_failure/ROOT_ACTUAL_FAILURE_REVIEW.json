@@ -1,0 +1,59 @@
+{
+  "schema": "hepta.model.resume.root-failure-review.v1",
+  "job": "1a2b36b34bb-d253-32031",
+  "status": "FAILED",
+  "normal_complete_durable": true,
+  "actual_counts": {
+    "HTTP_request_intents": 794,
+    "assets_completed": 7,
+    "body_bytes_durable": 808976384,
+    "body_bytes_returned": 808976384,
+    "body_read_calls_started": 3488,
+    "body_read_exception_partials": 0,
+    "body_read_normal_returns": 3483,
+    "head_open_admissions": 0,
+    "new_asset_bytes_durable": 808976384,
+    "opener_normal_returns": 396,
+    "range_open_admissions": 398,
+    "range_windows_completed": 385,
+    "redirects_authorized": 396,
+    "responses_observed": 792,
+    "responses_retained": 792,
+    "small_open_admissions": 0,
+    "transient_retry_decisions": 9
+  },
+  "complete_indices": "0 through 384",
+  "new_bytes_conservation": 808976384,
+  "old_prefix_bytes": 477237522,
+  "total_retained_bytes": 1286244664,
+  "first_fatal_projection": {
+    "private_original": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-bounded-model-resume-20261226-v2/first_resume_v2/private/001995_transport_exception.original",
+      "bytes": 298,
+      "sha256": "8dfcdcfa4c390189ae5477dcea7972d4e90edec3845130c08dd96fd3d9f8310e"
+    },
+    "public_error_message_sha256": "cd8859b6124240b7dcdab329b6ba07f05e4040490703999a68b65a0dff36da6e",
+    "exact_message_matches_temporary_name_resolution": true,
+    "stage": "open_response",
+    "window": 388,
+    "attempt": 1,
+    "body_bytes_returned": 0,
+    "request_hop_not_inferred": true,
+    "original_class": "urllib.error.URLError",
+    "inner_error_code_from_message_only": -3,
+    "inner_exception_object_not_saved": true
+  },
+  "actual_last_error_distinct_from_first_fatal": true,
+  "full_payload_rehash_not_done_by_root": true,
+  "scope": {
+    "raw_private_error_remains_only_original_host": true,
+    "no_private_URL_or_query_published": true,
+    "first_fatal_is_distinct_from_final_propagated_timeout": true,
+    "no_science_or_model_imports": 0,
+    "no_new_GETs_during_readback": 0,
+    "partial_assets_not_success": true,
+    "runner_independent_part_readback_preserved": true,
+    "full_1GiB_payload_not_rehashed_by_this_chat_reader": true,
+    "full_public_archive_not_yet_independently_read_by_this_chat_reader": true
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "schema": "hepta.head_query_feasibility_geometry.root_review.v1",
+  "base_commit": "3391ae7a6b68a5fb95dc193a25498b4149265d59",
+  "theory_sha256": "cae142f1b118a5dba8f7a5e273d7e8b63beb04d718763380810efb9af0f2f8dd",
+  "source_bindings": [
+    {
+      "path": "hq_objective.py",
+      "matched": true
+    },
+    {
+      "path": "hq_physics.py",
+      "matched": true
+    },
+    {
+      "path": "hq_reverse.py",
+      "matched": true
+    },
+    {
+      "path": "hq_contracts.py",
+      "matched": true
+    },
+    {
+      "path": "hq_training.py",
+      "matched": true
+    },
+    {
+      "path": "THEORY_ZH.md",
+      "matched": true
+    },
+    {
+      "path": "PROTOCOL.json",
+      "matched": true
+    },
+    {
+      "path": "qualified_optional/qualified_observation/observation_terminal.py",
+      "matched": true
+    },
+    {
+      "path": "qualified_optional/qualified_observation/upstream/weighted_implicit_feedback.py",
+      "matched": true
+    },
+    {
+      "path": "qualified_optional/qualified_observation/observation_contracts.py",
+      "matched": true
+    },
+    {
+      "path": "hq_dependencies.py",
+      "matched": true
+    }
+  ],
+  "reviewed_claims": [
+    "Complete target-token exponential moment including 32 missing coordinates and denominator64; current visible errors identically zero by copied targets/output.",
+    "Fixed-token Hessian I/64 + eta Cov(J)/4096, Cov spectral bound8, strong convexity1/64, smoothness3/128 and contraction1/2 at eta4.",
+    "Free terminal enumeration, constrained-pixel fixed point and finite-logit corner relaxation; shared feature/parameter box limitations retained.",
+    "Paid-query information inequality and exact CE-versus-implicit-NDU gap with future/current fees kept in their original positions.",
+    "Gram metric and strictly concave feasible-direction QP; positive direction derivative from comparison with zero; no global optimization or finite-step feasibility guarantee."
+  ],
+  "scope": {
+    "new_oracle_or_solver": 0,
+    "new_model_or_training": 0,
+    "new_data_access": 0,
+    "confirmed_query_feasibility": false,
+    "confirmed_shared_head_unrepresentability": false,
+    "confirmed_gain": false
+  },
+  "next_step": "Freeze numerical oracle and fixed-budget QP implementation separately. Existing failed training must first be recovered without replay. All extra solver work and matched static comparisons remain explicit."
+}

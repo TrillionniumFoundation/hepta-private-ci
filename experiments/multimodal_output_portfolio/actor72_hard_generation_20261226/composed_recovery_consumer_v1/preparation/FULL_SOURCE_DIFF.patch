@@ -1,0 +1,1938 @@
+--- original/source/DESIGN_ZH.md
++++ composed/source/DESIGN_ZH.md
+@@ -0,0 +1,27 @@
++# Actor72 独立组合恢复消费 v1
++
++## 输入与唯一新计算
++
++只消费冻结 G 的同一 N2 / 21 路径真实硬生成和评分返回。原 G 的 commit 为 `8bff6e715a365f39e899da537f7232f4304987a1`，source MF 为 `3f70d9e082908ad0166e1dbcf7d3eca99f77945b3f8591fe6301348f0033328b`，executor MF 为 `33c041094e064cdf2d3a68f0a3985433e9174ba3b3ae1b4039446a47fe5b3cf0`。
++
++原 outer ZIP 为 241625458 B / `bb8d663a00d3d11cf420f79c9cc9a72eb1420fbb292249d47f9669971f6d276f`；原 science ZIP 为 120485987 B / `081ff9cff570da0c97236d369fe1e9d267a98f1d69dbb7e69dd26fbb8ec64e4c`。先核这两份完整原件、原失败的正常进程控制和原失败模式，再核新独立只读验收的源、完整归档、正常进程与全部成功门。
++
++新的独立只读验收仍需完整 1342 调用 / 2514 captures / 322 events / 2836 frames 及所有旧 source、目标、返回和 ZIP 门，不减为五份选择性返回。消费只在这些验收已实际成功且根另行授权后恢复五份旧类型返回：dynamic tree、dynamic emissions、dynamic scores、generation seal、target release。Tree 仅由已经保存的字段恢复，不调用 initializer、forward 或重新 seal 成旧类型。
++
++唯一新科学计算是冻结的 35 个路由 CE / 72 参数梯度调用，原 `actor72_external_ce.py` 与所有数值函数保持原字。只改来源 admission；保存的 owner、全部非 actor 块、输入、kernel、ψ、hard G/M、路径费用及额外根费都不变。无更新、无搜索、无 FD，不宣称已验证梯度或递归 NDU。
++
++## 新证据与旧状态
++
++使用独立 `ROOT_COMPOSED_GENERATION_BINDING.json`，记录原 G failed1 与新只读验收 succeeded0 的各自完整 request/start/status/logs、source/executor/publication、result/identities、原 G 两档与新审计单档及各 receipt。缺任何实际绑定即拒绝，模板的空值不能启动。新的 `ndu.actor72.composed-hard-admission.v1` 保存原失败和只读成功两层字段，不借旧 `ndu.actor72.hard-cache-admission.v2` 伪装正常 G 成功。
++
++G source identity 与新 C source identity 分开。恢复的 initial tape 必须绑定原 G MF；新 C 内复用的数值模块逐字对照原 MF。新增准入、执行器、协议和四处字段读取修正逐文件列差异。原 source、失败输出、原 C key 均不写入。
++
++## 执行与资源
++
++新独立目录 `composed_recovery_consumer_v1`，输出 `first_composed_consumer_q1`，key `ndu-actor72-composed-cache-consumer-first-q1-29c216-20261226`。原 C 的 60 秒 work（含完整准入与返回读回）、68 秒 child wait、150 秒 normal、1 CPU、2 GiB、nice 15、384 MiB raw、3 GiB 磁盘准入均保持。没有自动重试；失败保留实际前缀、请求/返回、两流与完整归档。更大的组合只读工作未实测是否在原预算内完成；不把静态源码审查当运行保证。
++
++## Oracle 后续
++
++Oracle 使用同一组合准入，但它需要五个已有返回中的另一组：dynamic tree / emissions / scores 和 static emissions / scores。seal/target 完整性由组合验收认证。原 C 五 locator 缺 static，不能臆造 static score。将原 F64 p 词解释为精确概率并使用 `1-p` 是独立理想实数 law，不等同机器 logword 路径 CE；全部 exact gross/fees、额外根费只扣一次。原 actor menu 与实际结果不改。
++
++当前仅 source-only；原 G 失败、原 C 未执行、新只读验收尚待其独立实际终态、新 C 与 Oracle 均未执行。
+--- original/source/POST_FAILURE_ADDENDUM_ZH.md
++++ composed/source/POST_FAILURE_ADDENDUM_ZH.md
+@@ -0,0 +1,17 @@
++# 原 G 失败与独立组合消费的边界
++
++原冻结 G/C v2r1 的 64 个成员不修改。G 的唯一实际作业 `1a2b565350d-d253-387ab` 正常终态为 FAILED / exit 1，原 science 与 outer 两份失败 receipt、完整 stdout/stderr 和两个 ZIP 均保留。新的只读验收成功也不追溯改变该终态。
++
++本次缺陷是记录器返回结构的嵌套字段误读。完整 capture 的摘要在 `cap["manifest"]`，其内容 manifest SHA 位于 `cap["manifest"]["frame"]["manifest_sha256"]`，而非摘要顶层。三份原文件共四处访问需要独立修正版：G readback 一处、旧成功 G 准入两处、C readback 一处。`frame_sequence`、`capture_sequence` 和 `computation_returned` 仍在摘要顶层；只读验收报告主动扁平化后的 `capture_identities[name]["manifest_sha256"]` 不改。
++
++原 G 已保存 `study_returned=true`、`group_closed=true`；实际计数为 1342 个已返回、已记录且已持久化调用，2514 个 capture、322 个 event、2836 个 frame。它们是保存的实际执行事实，不单独构成完整验收成功。后续必须由新的独立只读作业核验所有原成员、CRC/EOF/SHA、source、调用关系、目标释放时序、返回词、封口及真实 normal，不能只挑选五份有利返回。
++
++`KERNEL_RESULT.original.json` 的 `semantic_counts.new_cache_consumer_named_calls=35` 是未来 C 的计划口径，不是本次 G 已执行次数。原 C 尚未启动，实际 C 调用为 0。新的消费 profile 才计划另外执行相同的 35 个 CE/梯度调用，完整保留 72 个 capture、2 个 event、74 个 frame，且不运行 G、codec、目标读取、C0、模型反向、FD、训练或参数更新。
++
++目标文件 I/O 同样分账：G 首次释放 8 份目标，`Bank.postcheck` 再完整读取 8 份作完整性核对，共 16 次目标 payload 文件返回，均在全 44 bundles / 176 payloads 封存之后。新消费不打开目标源文件，只读已保留评分返回。
++
++另保留先前元数据限定：`actor72_external_ce.py` 会导入 objective 模块使用 `_ce/_context`，因此旧 SOURCE_PINS 中该 helper 的 `not_imported_by_generation_or_cache=true` 文字不准确；它不调用递归/native C0 路径。这不改变冻结原文件身份，也不把 import 误记为一次 C0 调用。
++
++新组合准入证据包括两个不同作业：原 G FAILED，以及新只读验收 normal exit 0 / complete / durable。独立验收只宣称 saved returns verified，不能授权 C。C 需根另行发布新源、绑定完整准入文件并授权唯一新 key。新 admission 不含虚假的 `normal_complete_exit0=true` 原 G 字段，也不伪造旧成功 G 合同。
++
++所有普通 JSON 字段和 SHA 是可核查来源绑定，不是不可伪造的权限能力。新 profile 不开放生产权限、不自动采用参数，原 72 参数 CE 数学和保存 F64 law 的范围不变。
+--- original/source/PROTOCOL.json
++++ composed/source/PROTOCOL.json
+@@ -1,5 +1,5 @@
+ {
+-  "accounting_revision": "r1",
++  "accounting_revision": "composed-v1",
+   "actor_parameter_words": 72,
+   "actual_bundles": 44,
+   "actual_payloads": 176,
+@@ -9,7 +9,7 @@
+   "consumer_event_count": 2,
+   "consumer_frame_count": 74,
+   "consumer_named_call_total": 35,
+-  "core_members_original": 50,
++  "core_members_original": "See exact NUMERIC_INHERITANCE.json; admission and recording schema changed, not numeric math",
+   "core_packet": {
+     "bytes": 512730,
+     "sha256": "eef56d97b8609aeca53e7e8e4eb3f44cf350a1a581480f9ed1172c5bfc7ec4c8"
+@@ -24,6 +24,11 @@
+       187
+     ]
+   },
++  "documentation_precedence": [
++    "DESIGN_ZH.md",
++    "POST_FAILURE_ADDENDUM_ZH.md",
++    "PROTOCOL.json"
++  ],
+   "generation_calls": {
+     "actor": 22,
+     "bank_postcheck": 1,
+@@ -54,6 +59,7 @@
+   },
+   "generation_capture_count": 2514,
+   "generation_event_count": 322,
++  "generation_fields_scope": "Frozen original actual G evidence, never a new generation matrix",
+   "generation_frame_count": 2836,
+   "generation_named_call_total": 1342,
+   "generator_trees": {
+@@ -61,6 +67,8 @@
+     "static_N2": 1
+   },
+   "hardware_tariff_calibrated": false,
++  "inherited_legacy_documents_not_current_success_contract": true,
++  "new_generation_calls": 0,
+   "new_normative_path_budget": 55,
+   "new_owner_parameters": 829287,
+   "new_parameter_updates": 0,
+@@ -68,14 +76,17 @@
+   "new_scalar_tests_or_random_fixtures": 0,
+   "new_scientific_runs_at_freeze": 0,
+   "new_target_gate_not_old_Tree_resealing": true,
++  "new_target_payload_file_reads": 0,
+   "normative_extra_units": 3,
+   "normative_unit_price": [
+     1,
+     2000
+   ],
+   "old_Bank_reward_targets_unmodified_and_unused": true,
+-  "only_actual_successful_G_can_supply_C": true,
++  "original_C_actual_named_calls": 0,
++  "original_G_status": "FAILED",
+   "original_clock_cap": 52,
++  "original_failed_G_plus_successful_complete_readonly_audit_required": true,
+   "original_target_file_reads": 8,
+   "original_target_file_reads_scope": "first_release_admissions_only",
+   "resources": {
+@@ -98,10 +109,9 @@
+     "science_archive_cap_bytes": 1610612736
+   },
+   "role_names": [
+-    "generate",
+     "consume"
+   ],
+-  "schema": "ndu.actor72.hard-profile.protocol.v2",
++  "schema": "ndu.actor72.composed-recovery.protocol.v1",
+   "target_integrity_recheck_file_reads": 8,
+   "target_payload_physical_file_reads": 16
+ }
+--- original/source/SOURCE_MANIFEST.json
++++ composed/source/SOURCE_MANIFEST.json
+@@ -4,6 +4,10 @@
+       "bytes": 10811,
+       "sha256": "fcf8f60bbc9adfd42220ed8f61760bd7087ed949561bbdc694bb88bc5f18220f"
+     },
++    "DESIGN_ZH.md": {
++      "bytes": 3507,
++      "sha256": "8a8e83022e1556b2a274f7d9f80dfa71aaa71785dec8fd805b66729ef8183894"
++    },
+     "EXECUTION_CONTRACT_ZH.md": {
+       "bytes": 13021,
+       "sha256": "a719448f8ff84dea556399cb7a6a00dc48d54774ebeb3b0770b697ddaad04d62"
+@@ -12,9 +16,13 @@
+       "bytes": 974,
+       "sha256": "16cf8ba127a4f5a7636125fba836363461dde1f00c92d60c0ceca8a725ae5258"
+     },
++    "POST_FAILURE_ADDENDUM_ZH.md": {
++      "bytes": 2907,
++      "sha256": "e5ac90a9b08bf749b148789748075be15fc2e89f1842b862526e9d6b2426e929"
++    },
+     "PROTOCOL.json": {
+-      "bytes": 2945,
+-      "sha256": "32bfbdd83a963c3452686687f725ef531e5fd2afbcfca93eb184b7345f84f114"
++      "bytes": 3478,
++      "sha256": "b5641b8e62e154131665c190286c79623ddd8567ca53847b46877898c237d44b"
+     },
+     "SOURCE_MANIFEST_CORE_V2.json": {
+       "bytes": 7469,
+@@ -32,21 +40,41 @@
+       "bytes": 1655,
+       "sha256": "f4dad2ad7e3b1de61b7ce9aef7555621c2d16a2bc007bed6ec3e885c5a4250f1"
+     },
++    "bindings/NUMERIC_INHERITANCE.json": {
++      "bytes": 8224,
++      "sha256": "8c0e2ecfc10a942f1616ff2b4818388cbabd6a2f1ed38ffa6d9f86bf1aa85dc6"
++    },
++    "bindings/ORIGINAL_G_EXECUTOR_MANIFEST.json": {
++      "bytes": 608,
++      "sha256": "33c041094e064cdf2d3a68f0a3985433e9174ba3b3ae1b4039446a47fe5b3cf0"
++    },
++    "bindings/ORIGINAL_G_SOURCE_MANIFEST.json": {
++      "bytes": 8664,
++      "sha256": "3f70d9e082908ad0166e1dbcf7d3eca99f77945b3f8591fe6301348f0033328b"
++    },
++    "runner/a72_composed_original.py": {
++      "bytes": 12884,
++      "sha256": "fb4d413241b11b69ae149c4ae5737ed20dc43a3562065352c31814e5e483d0ee"
++    },
++    "runner/a72_composed_readonly.py": {
++      "bytes": 12762,
++      "sha256": "b3979824175a41fccd6b403c45775764d5fe7a0726fdea1e2a8d14e43d32a5c5"
++    },
+     "runner/a72_consumer.py": {
+-      "bytes": 7578,
+-      "sha256": "d54c4b2101cb737add619fea888289dad9aa7670c515f94ee861274b3e4654cb"
++      "bytes": 7587,
++      "sha256": "cc94e191f5f6843e1b96f3205d33299de22061a3a84aceb8552afbd2659a10fc"
+     },
+     "runner/a72_prior_generation.py": {
+-      "bytes": 15971,
+-      "sha256": "c71c803d6be5c86921d4071e58a502b85aad91d45d51b4940e1b5750974e869b"
++      "bytes": 8427,
++      "sha256": "d23ae7b47a543359555ab2b2584032cba00f9b6136d9a872872422171494caa8"
+     },
+     "runner/a72_success.py": {
+-      "bytes": 4391,
+-      "sha256": "1681a0eec9d179a571c12d14ee35a3ecfa3a1b02b81abce133899b552e33c512"
++      "bytes": 6120,
++      "sha256": "b74e81038bf97345e1f0b360bb4f156e719d6d44e7f9eacb51916e46cba70b7d"
+     },
+     "runner/a72g_readback.py": {
+-      "bytes": 12160,
+-      "sha256": "479cb7746681cd700feb836da9a41c1754305483ebfa9c3d00710ed62a895ab7"
++      "bytes": 12169,
++      "sha256": "a7d1a05cac64758a6b1c7328842005f56c59463f3e02938b1be86587e9a1773f"
+     },
+     "runner/actor72_io.py": {
+       "bytes": 10177,
+@@ -56,6 +84,10 @@
+       "bytes": 13129,
+       "sha256": "7067faca7ea7fa4a5856c1968687fb7e45fce1f348f5c8b7b34f5a631c4fd10e"
+     },
++    "runner/run_composed_consumer.py": {
++      "bytes": 11895,
++      "sha256": "c05924cfb047a623849a9dbd3583407b0d93282b805139547a1b5cc1252f9e1a"
++    },
+     "source/a72g_contract.py": {
+       "bytes": 4732,
+       "sha256": "9d6c3c56b8a2b4018c0781ddef389cf084fc3ba6b7673bde7023fca6f0e52202"
+@@ -85,8 +117,8 @@
+       "sha256": "9c13533427886cccef649a38a9d1a414c4b319b085b0ee5e4ea546471fffc3e1"
+     },
+     "source/actor72_hard_cache.py": {
+-      "bytes": 16871,
+-      "sha256": "ab2c6f042b18f642e94415bc99373d85f8c253d46d539b1e54ba02967aba512e"
++      "bytes": 17671,
++      "sha256": "e638699c040e585523ec90589aa1eb66c579bce628e3ddc76bb2b7cd8f42395a"
+     },
+     "source/actor72_support.py": {
+       "bytes": 5601,
+@@ -233,5 +265,5 @@
+       "sha256": "1ec7d51d4aa5938c82836491a5837c95853f129702a316bf2bebd77c78b021eb"
+     }
+   },
+-  "schema": "ndu.actor72.source-manifest.v2"
++  "schema": "ndu.actor72.composed-source.v1"
+ }
+--- original/source/bindings/NUMERIC_INHERITANCE.json
++++ composed/source/bindings/NUMERIC_INHERITANCE.json
+@@ -0,0 +1,219 @@
++{
++  "changed_numeric_file_scope": {
++    "runner/a72_consumer.py": "verify_consumer nested frame manifest hash only",
++    "source/actor72_hard_cache.py": "_admission only; all other function AST and numeric constants unchanged"
++  },
++  "old_generation_code_present_as_ancestry_not_executable_role": true,
++  "original_source_manifest_sha256": "3f70d9e082908ad0166e1dbcf7d3eca99f77945b3f8591fe6301348f0033328b",
++  "schema": "ndu.actor72.composed-numeric-ancestry.v1",
++  "unchanged_files": {
++    "DEPENDENCIES_RECOVERED_445.json": {
++      "bytes": 10811,
++      "sha256": "fcf8f60bbc9adfd42220ed8f61760bd7087ed949561bbdc694bb88bc5f18220f"
++    },
++    "EXECUTION_CONTRACT_ZH.md": {
++      "bytes": 13021,
++      "sha256": "a719448f8ff84dea556399cb7a6a00dc48d54774ebeb3b0770b697ddaad04d62"
++    },
++    "LOSS_AND_RECOVERY.json": {
++      "bytes": 974,
++      "sha256": "16cf8ba127a4f5a7636125fba836363461dde1f00c92d60c0ceca8a725ae5258"
++    },
++    "SOURCE_MANIFEST_CORE_V2.json": {
++      "bytes": 7469,
++      "sha256": "c5922f3e60c9e1fdcc848d5e3816f68569550743932bfdf1f30a3334f6d95c5e"
++    },
++    "SOURCE_PINS.json": {
++      "bytes": 12184,
++      "sha256": "a6a008e39c0ed5063575bac25b8520bb56b9413dae965b74f8e32bc444bb3e8b"
++    },
++    "THEORY_AND_INTERFACE_ZH.md": {
++      "bytes": 10964,
++      "sha256": "ea01ce49b04f308fe0e572d26ebe72e5dd158b979459047648e3a7783ef6853d"
++    },
++    "bindings/ENVIRONMENT_LOCK.json": {
++      "bytes": 1655,
++      "sha256": "f4dad2ad7e3b1de61b7ce9aef7555621c2d16a2bc007bed6ec3e885c5a4250f1"
++    },
++    "runner/actor72_io.py": {
++      "bytes": 10177,
++      "sha256": "d0bcb897b150d4ff37a7d3a394889feefa09c2e4c7ba90174cdf67dcd42f7b37"
++    },
++    "runner/run_actor72.py": {
++      "bytes": 13129,
++      "sha256": "7067faca7ea7fa4a5856c1968687fb7e45fce1f348f5c8b7b34f5a631c4fd10e"
++    },
++    "source/a72g_contract.py": {
++      "bytes": 4732,
++      "sha256": "9d6c3c56b8a2b4018c0781ddef389cf084fc3ba6b7673bde7023fca6f0e52202"
++    },
++    "source/a72g_inputs.py": {
++      "bytes": 9818,
++      "sha256": "8d40e10024d6cb461e7f79c9518e60bf510b2b33e0787de0166617d875369f58"
++    },
++    "source/a72g_meter.py": {
++      "bytes": 5545,
++      "sha256": "7fc2eee5ee529d0d2c88ba01ff296dfe0988e3eac5a215c538303a61f51b033d"
++    },
++    "source/a72g_study.py": {
++      "bytes": 5935,
++      "sha256": "569418ee27f403068c5c31888e36918a4d9d4cdaa4418ec971c3a4dd04296c48"
++    },
++    "source/a72g_target_gate.py": {
++      "bytes": 14540,
++      "sha256": "fd4781c422111b566fcd6062b4499dfd66643161e506bb3868e9c0a9a4e6a190"
++    },
++    "source/a72g_typed.py": {
++      "bytes": 5793,
++      "sha256": "f01ab1d65afe771edfd407a46fd5fd85a754af4b1c7d8e2136a816890b643a28"
++    },
++    "source/actor72_external_ce.py": {
++      "bytes": 8267,
++      "sha256": "9c13533427886cccef649a38a9d1a414c4b319b085b0ee5e4ea546471fffc3e1"
++    },
++    "source/actor72_support.py": {
++      "bytes": 5601,
++      "sha256": "14f32fcceabefb9ca23a5a4f4c197ebccbc03b745acb14487bd54fc3e32b8158"
++    },
++    "vendor/adaptive_actor_math.py": {
++      "bytes": 7829,
++      "sha256": "04c99fda8906c1c53ed6b2465c1d3bb39fba60b387978beee5c2ed4551f56b6e"
++    },
++    "vendor/adaptive_actor_parameters.py": {
++      "bytes": 4827,
++      "sha256": "2e8ffec3cf527b243de3bc7241a57787e0c81f6755b9760e5a4df23633f7fbed"
++    },
++    "vendor/initial_walsh_field.py": {
++      "bytes": 12659,
++      "sha256": "0c2db1803358eb2a5d98611db51cb46fc1a27896466dd3550bb80a98c427d069"
++    },
++    "vendor/integration_io.py": {
++      "bytes": 4005,
++      "sha256": "f9be9c15453b39aa6a55712502d9f8a929fc2b44310c7bbb8ad33654e5586030"
++    },
++    "vendor/learned_mass_readout.py": {
++      "bytes": 9223,
++      "sha256": "9522da2c72fdc7d9d205e4f544181542ce7d1c74eb1ecc5683591c7285a0947c"
++    },
++    "vendor/memory_codec.py": {
++      "bytes": 5971,
++      "sha256": "179c91f3ebc4d64deaa11659b01780238ab3d01087a3a339fae5cb3de2d93ca3"
++    },
++    "vendor/n4_fraction.py": {
++      "bytes": 1613,
++      "sha256": "8eb130654e92ad3012ccdb9572a9309fd3bbae7a99a70507e5f6a433fa137d76"
++    },
++    "vendor/n4_meter.py": {
++      "bytes": 12073,
++      "sha256": "bff0373e5ff8ead3feb953272ab59094256ddffa314a587eac8a59be130060eb"
++    },
++    "vendor/n4_retention.py": {
++      "bytes": 27898,
++      "sha256": "a48c195109cdcf7bc6a59d41111be12e1b5ae1c1b45aa4d32f49f83396287417"
++    },
++    "vendor/n4_return_pack.py": {
++      "bytes": 32272,
++      "sha256": "8ed2470ef0c2a978b06353e04f2d66fc90353ed16f91e287deb049d299b82174"
++    },
++    "vendor/n4_return_reader.py": {
++      "bytes": 11361,
++      "sha256": "c78d8eb561ba17fc47a5c0891a3e56b48d928df5dc3d5797bd1241946a4d6fa6"
++    },
++    "vendor/native_adaptive_actor_entry.py": {
++      "bytes": 3525,
++      "sha256": "4960c06c4c2583158ec025e0ea84ca73e9e94f8e49e83ea91f08f9b4e3091fde"
++    },
++    "vendor/natural400_adaptive_actor_adjoint.py": {
++      "bytes": 5809,
++      "sha256": "25506d4c4d378e77631b8bba6be4a0daf92b109762abf3b3ff883310c3310381"
++    },
++    "vendor/natural400_adaptive_actor_core.py": {
++      "bytes": 22581,
++      "sha256": "00c3dfd80215b152126b386a5ed52a8a154e5cc88cb6ff36220924e59d6679aa"
++    },
++    "vendor/natural400_adjoint.py": {
++      "bytes": 4427,
++      "sha256": "281c9bd295b0d010523c01c0b0c927263ad5ca50cbe2315fe6c98edd957af7df"
++    },
++    "vendor/natural400_bank.py": {
++      "bytes": 13941,
++      "sha256": "c06b828bf34fdc64fdf70b23efc7c7c398874ebf67531988d19f121c7a4c8ede"
++    },
++    "vendor/natural400_common.py": {
++      "bytes": 1156,
++      "sha256": "93cfa8cc2da4a19aeeab2a8f9c4025a518aa79a8c5a5f62ce426c0ec10875e97"
++    },
++    "vendor/natural400_composed.py": {
++      "bytes": 3816,
++      "sha256": "c34dcd70e6db689f1ed36e57e634efb1a1693dc04e7efcf9d330ac1e9eaaf4d1"
++    },
++    "vendor/natural400_core.py": {
++      "bytes": 17327,
++      "sha256": "b9274cfb390e58426f4cb7bda9012594b5d14a2a401f7ce8abe72c250188a327"
++    },
++    "vendor/natural400_heads.py": {
++      "bytes": 4196,
++      "sha256": "5e38f2c8270d3a8a84257f40c154cfccca7f2d834f3814a295b1bcb80e52bdeb"
++    },
++    "vendor/natural400_input.py": {
++      "bytes": 4190,
++      "sha256": "ced51b28683a7510bbb725cb944d7845c04cd1e3abe2d4807762acf5bb848cff"
++    },
++    "vendor/natural400_kernel.py": {
++      "bytes": 3442,
++      "sha256": "f7171cf4b9306847ef5e479db904d18680c2fc1b74594a621b8ef496ed167422"
++    },
++    "vendor/natural400_learned_composed.py": {
++      "bytes": 4360,
++      "sha256": "450bf638677400a9f2197a900b213948e1d516925e8851352bc5ba9205f81a32"
++    },
++    "vendor/natural400_media.py": {
++      "bytes": 4464,
++      "sha256": "6502f99ab3550cf5741b5cce79f2a2ea2744d27285554356bc39fec592a0a8fe"
++    },
++    "vendor/natural400_objective_adaptive_actor_native.py": {
++      "bytes": 24358,
++      "sha256": "23b4fde3168831fb7bc8775109df65f269cc64ddd107d07e81c177adbf3f10cb"
++    },
++    "vendor/natural400_readout.py": {
++      "bytes": 3691,
++      "sha256": "5fe22d6e5ac0e063e6438e1fe96603457ca87334a9964cc129686204e5e3f86a"
++    },
++    "vendor/natural400_runtime.py": {
++      "bytes": 7450,
++      "sha256": "860a2b52090331176e5c2ee049f3ea592a870c0458c6002eb22eff4dc0a1f328"
++    },
++    "vendor/natural400_terminal.py": {
++      "bytes": 18422,
++      "sha256": "9b7f03c8f91084f4258869e42d1773279278ade9687573f50866ca52a7c054d0"
++    },
++    "vendor/natural400_walsh_core.py": {
++      "bytes": 20455,
++      "sha256": "3745f73868183b58ec07fdd76467518a0171c197cf2896e437356d3957590f52"
++    },
++    "vendor/natural400_walsh_readout_core.py": {
++      "bytes": 21657,
++      "sha256": "7aabca45338eb21c605e66cabc6e648d279373ab9585f8e51d2038bed53c7b58"
++    },
++    "vendor/ndu_weighted_driver.py": {
++      "bytes": 16665,
++      "sha256": "12ac94cab9321c63c553d930e0962def3068386294599b066e7791bf96e7f4fd"
++    },
++    "vendor/neural_media_codecs.py": {
++      "bytes": 7793,
++      "sha256": "434853f1eee07fc0e66006516c7370045c3c4de9a62600c099bacefb773e744f"
++    },
++    "vendor/ntrain_parameters.py": {
++      "bytes": 5874,
++      "sha256": "2938f31b590788ff64c42ac52db4e346bbd50e1412fba98a9ddf14f2f84f9c06"
++    },
++    "vendor/qvi_batch.py": {
++      "bytes": 15187,
++      "sha256": "40bb9a0d9de91a45b35a3cefd34e43e1b31c93cf9036fe9a6a2bbbad7331c7ca"
++    },
++    "vendor/walsh_tree_parameters.py": {
++      "bytes": 3328,
++      "sha256": "1ec7d51d4aa5938c82836491a5837c95853f129702a316bf2bebd77c78b021eb"
++    }
++  }
++}
+--- original/source/bindings/ORIGINAL_G_EXECUTOR_MANIFEST.json
++++ composed/source/bindings/ORIGINAL_G_EXECUTOR_MANIFEST.json
+@@ -0,0 +1,21 @@
++{
++  "files": {
++    "PLAN.json": {
++      "bytes": 1168,
++      "sha256": "3cc70530a615c61407eb66ebad174361f866ea4e6d9fc3097035127466c14bd7"
++    },
++    "a72_success.py": {
++      "bytes": 4391,
++      "sha256": "1681a0eec9d179a571c12d14ee35a3ecfa3a1b02b81abce133899b552e33c512"
++    },
++    "actor72_io.py": {
++      "bytes": 10177,
++      "sha256": "d0bcb897b150d4ff37a7d3a394889feefa09c2e4c7ba90174cdf67dcd42f7b37"
++    },
++    "execute_actor72.py": {
++      "bytes": 12979,
++      "sha256": "65b1f5091aa1a3252411fa2c214f9d82464a6314c902a8389b5b48d44f03ccc6"
++    }
++  },
++  "schema": "ndu.actor72.executor-manifest.v2"
++}
+--- original/source/bindings/ORIGINAL_G_SOURCE_MANIFEST.json
++++ composed/source/bindings/ORIGINAL_G_SOURCE_MANIFEST.json
+@@ -0,0 +1,237 @@
++{
++  "files": {
++    "DEPENDENCIES_RECOVERED_445.json": {
++      "bytes": 10811,
++      "sha256": "fcf8f60bbc9adfd42220ed8f61760bd7087ed949561bbdc694bb88bc5f18220f"
++    },
++    "EXECUTION_CONTRACT_ZH.md": {
++      "bytes": 13021,
++      "sha256": "a719448f8ff84dea556399cb7a6a00dc48d54774ebeb3b0770b697ddaad04d62"
++    },
++    "LOSS_AND_RECOVERY.json": {
++      "bytes": 974,
++      "sha256": "16cf8ba127a4f5a7636125fba836363461dde1f00c92d60c0ceca8a725ae5258"
++    },
++    "PROTOCOL.json": {
++      "bytes": 2945,
++      "sha256": "32bfbdd83a963c3452686687f725ef531e5fd2afbcfca93eb184b7345f84f114"
++    },
++    "SOURCE_MANIFEST_CORE_V2.json": {
++      "bytes": 7469,
++      "sha256": "c5922f3e60c9e1fdcc848d5e3816f68569550743932bfdf1f30a3334f6d95c5e"
++    },
++    "SOURCE_PINS.json": {
++      "bytes": 12184,
++      "sha256": "a6a008e39c0ed5063575bac25b8520bb56b9413dae965b74f8e32bc444bb3e8b"
++    },
++    "THEORY_AND_INTERFACE_ZH.md": {
++      "bytes": 10964,
++      "sha256": "ea01ce49b04f308fe0e572d26ebe72e5dd158b979459047648e3a7783ef6853d"
++    },
++    "bindings/ENVIRONMENT_LOCK.json": {
++      "bytes": 1655,
++      "sha256": "f4dad2ad7e3b1de61b7ce9aef7555621c2d16a2bc007bed6ec3e885c5a4250f1"
++    },
++    "runner/a72_consumer.py": {
++      "bytes": 7578,
++      "sha256": "d54c4b2101cb737add619fea888289dad9aa7670c515f94ee861274b3e4654cb"
++    },
++    "runner/a72_prior_generation.py": {
++      "bytes": 15971,
++      "sha256": "c71c803d6be5c86921d4071e58a502b85aad91d45d51b4940e1b5750974e869b"
++    },
++    "runner/a72_success.py": {
++      "bytes": 4391,
++      "sha256": "1681a0eec9d179a571c12d14ee35a3ecfa3a1b02b81abce133899b552e33c512"
++    },
++    "runner/a72g_readback.py": {
++      "bytes": 12160,
++      "sha256": "479cb7746681cd700feb836da9a41c1754305483ebfa9c3d00710ed62a895ab7"
++    },
++    "runner/actor72_io.py": {
++      "bytes": 10177,
++      "sha256": "d0bcb897b150d4ff37a7d3a394889feefa09c2e4c7ba90174cdf67dcd42f7b37"
++    },
++    "runner/run_actor72.py": {
++      "bytes": 13129,
++      "sha256": "7067faca7ea7fa4a5856c1968687fb7e45fce1f348f5c8b7b34f5a631c4fd10e"
++    },
++    "source/a72g_contract.py": {
++      "bytes": 4732,
++      "sha256": "9d6c3c56b8a2b4018c0781ddef389cf084fc3ba6b7673bde7023fca6f0e52202"
++    },
++    "source/a72g_inputs.py": {
++      "bytes": 9818,
++      "sha256": "8d40e10024d6cb461e7f79c9518e60bf510b2b33e0787de0166617d875369f58"
++    },
++    "source/a72g_meter.py": {
++      "bytes": 5545,
++      "sha256": "7fc2eee5ee529d0d2c88ba01ff296dfe0988e3eac5a215c538303a61f51b033d"
++    },
++    "source/a72g_study.py": {
++      "bytes": 5935,
++      "sha256": "569418ee27f403068c5c31888e36918a4d9d4cdaa4418ec971c3a4dd04296c48"
++    },
++    "source/a72g_target_gate.py": {
++      "bytes": 14540,
++      "sha256": "fd4781c422111b566fcd6062b4499dfd66643161e506bb3868e9c0a9a4e6a190"
++    },
++    "source/a72g_typed.py": {
++      "bytes": 5793,
++      "sha256": "f01ab1d65afe771edfd407a46fd5fd85a754af4b1c7d8e2136a816890b643a28"
++    },
++    "source/actor72_external_ce.py": {
++      "bytes": 8267,
++      "sha256": "9c13533427886cccef649a38a9d1a414c4b319b085b0ee5e4ea546471fffc3e1"
++    },
++    "source/actor72_hard_cache.py": {
++      "bytes": 16871,
++      "sha256": "ab2c6f042b18f642e94415bc99373d85f8c253d46d539b1e54ba02967aba512e"
++    },
++    "source/actor72_support.py": {
++      "bytes": 5601,
++      "sha256": "14f32fcceabefb9ca23a5a4f4c197ebccbc03b745acb14487bd54fc3e32b8158"
++    },
++    "vendor/adaptive_actor_math.py": {
++      "bytes": 7829,
++      "sha256": "04c99fda8906c1c53ed6b2465c1d3bb39fba60b387978beee5c2ed4551f56b6e"
++    },
++    "vendor/adaptive_actor_parameters.py": {
++      "bytes": 4827,
++      "sha256": "2e8ffec3cf527b243de3bc7241a57787e0c81f6755b9760e5a4df23633f7fbed"
++    },
++    "vendor/initial_walsh_field.py": {
++      "bytes": 12659,
++      "sha256": "0c2db1803358eb2a5d98611db51cb46fc1a27896466dd3550bb80a98c427d069"
++    },
++    "vendor/integration_io.py": {
++      "bytes": 4005,
++      "sha256": "f9be9c15453b39aa6a55712502d9f8a929fc2b44310c7bbb8ad33654e5586030"
++    },
++    "vendor/learned_mass_readout.py": {
++      "bytes": 9223,
++      "sha256": "9522da2c72fdc7d9d205e4f544181542ce7d1c74eb1ecc5683591c7285a0947c"
++    },
++    "vendor/memory_codec.py": {
++      "bytes": 5971,
++      "sha256": "179c91f3ebc4d64deaa11659b01780238ab3d01087a3a339fae5cb3de2d93ca3"
++    },
++    "vendor/n4_fraction.py": {
++      "bytes": 1613,
++      "sha256": "8eb130654e92ad3012ccdb9572a9309fd3bbae7a99a70507e5f6a433fa137d76"
++    },
++    "vendor/n4_meter.py": {
++      "bytes": 12073,
++      "sha256": "bff0373e5ff8ead3feb953272ab59094256ddffa314a587eac8a59be130060eb"
++    },
++    "vendor/n4_retention.py": {
++      "bytes": 27898,
++      "sha256": "a48c195109cdcf7bc6a59d41111be12e1b5ae1c1b45aa4d32f49f83396287417"
++    },
++    "vendor/n4_return_pack.py": {
++      "bytes": 32272,
++      "sha256": "8ed2470ef0c2a978b06353e04f2d66fc90353ed16f91e287deb049d299b82174"
++    },
++    "vendor/n4_return_reader.py": {
++      "bytes": 11361,
++      "sha256": "c78d8eb561ba17fc47a5c0891a3e56b48d928df5dc3d5797bd1241946a4d6fa6"
++    },
++    "vendor/native_adaptive_actor_entry.py": {
++      "bytes": 3525,
++      "sha256": "4960c06c4c2583158ec025e0ea84ca73e9e94f8e49e83ea91f08f9b4e3091fde"
++    },
++    "vendor/natural400_adaptive_actor_adjoint.py": {
++      "bytes": 5809,
++      "sha256": "25506d4c4d378e77631b8bba6be4a0daf92b109762abf3b3ff883310c3310381"
++    },
++    "vendor/natural400_adaptive_actor_core.py": {
++      "bytes": 22581,
++      "sha256": "00c3dfd80215b152126b386a5ed52a8a154e5cc88cb6ff36220924e59d6679aa"
++    },
++    "vendor/natural400_adjoint.py": {
++      "bytes": 4427,
++      "sha256": "281c9bd295b0d010523c01c0b0c927263ad5ca50cbe2315fe6c98edd957af7df"
++    },
++    "vendor/natural400_bank.py": {
++      "bytes": 13941,
++      "sha256": "c06b828bf34fdc64fdf70b23efc7c7c398874ebf67531988d19f121c7a4c8ede"
++    },
++    "vendor/natural400_common.py": {
++      "bytes": 1156,
++      "sha256": "93cfa8cc2da4a19aeeab2a8f9c4025a518aa79a8c5a5f62ce426c0ec10875e97"
++    },
++    "vendor/natural400_composed.py": {
++      "bytes": 3816,
++      "sha256": "c34dcd70e6db689f1ed36e57e634efb1a1693dc04e7efcf9d330ac1e9eaaf4d1"
++    },
++    "vendor/natural400_core.py": {
++      "bytes": 17327,
++      "sha256": "b9274cfb390e58426f4cb7bda9012594b5d14a2a401f7ce8abe72c250188a327"
++    },
++    "vendor/natural400_heads.py": {
++      "bytes": 4196,
++      "sha256": "5e38f2c8270d3a8a84257f40c154cfccca7f2d834f3814a295b1bcb80e52bdeb"
++    },
++    "vendor/natural400_input.py": {
++      "bytes": 4190,
++      "sha256": "ced51b28683a7510bbb725cb944d7845c04cd1e3abe2d4807762acf5bb848cff"
++    },
++    "vendor/natural400_kernel.py": {
++      "bytes": 3442,
++      "sha256": "f7171cf4b9306847ef5e479db904d18680c2fc1b74594a621b8ef496ed167422"
++    },
++    "vendor/natural400_learned_composed.py": {
++      "bytes": 4360,
++      "sha256": "450bf638677400a9f2197a900b213948e1d516925e8851352bc5ba9205f81a32"
++    },
++    "vendor/natural400_media.py": {
++      "bytes": 4464,
++      "sha256": "6502f99ab3550cf5741b5cce79f2a2ea2744d27285554356bc39fec592a0a8fe"
++    },
++    "vendor/natural400_objective_adaptive_actor_native.py": {
++      "bytes": 24358,
++      "sha256": "23b4fde3168831fb7bc8775109df65f269cc64ddd107d07e81c177adbf3f10cb"
++    },
++    "vendor/natural400_readout.py": {
++      "bytes": 3691,
++      "sha256": "5fe22d6e5ac0e063e6438e1fe96603457ca87334a9964cc129686204e5e3f86a"
++    },
++    "vendor/natural400_runtime.py": {
++      "bytes": 7450,
++      "sha256": "860a2b52090331176e5c2ee049f3ea592a870c0458c6002eb22eff4dc0a1f328"
++    },
++    "vendor/natural400_terminal.py": {
++      "bytes": 18422,
++      "sha256": "9b7f03c8f91084f4258869e42d1773279278ade9687573f50866ca52a7c054d0"
++    },
++    "vendor/natural400_walsh_core.py": {
++      "bytes": 20455,
++      "sha256": "3745f73868183b58ec07fdd76467518a0171c197cf2896e437356d3957590f52"
++    },
++    "vendor/natural400_walsh_readout_core.py": {
++      "bytes": 21657,
++      "sha256": "7aabca45338eb21c605e66cabc6e648d279373ab9585f8e51d2038bed53c7b58"
++    },
++    "vendor/ndu_weighted_driver.py": {
++      "bytes": 16665,
++      "sha256": "12ac94cab9321c63c553d930e0962def3068386294599b066e7791bf96e7f4fd"
++    },
++    "vendor/neural_media_codecs.py": {
++      "bytes": 7793,
++      "sha256": "434853f1eee07fc0e66006516c7370045c3c4de9a62600c099bacefb773e744f"
++    },
++    "vendor/ntrain_parameters.py": {
++      "bytes": 5874,
++      "sha256": "2938f31b590788ff64c42ac52db4e346bbd50e1412fba98a9ddf14f2f84f9c06"
++    },
++    "vendor/qvi_batch.py": {
++      "bytes": 15187,
++      "sha256": "40bb9a0d9de91a45b35a3cefd34e43e1b31c93cf9036fe9a6a2bbbad7331c7ca"
++    },
++    "vendor/walsh_tree_parameters.py": {
++      "bytes": 3328,
++      "sha256": "1ec7d51d4aa5938c82836491a5837c95853f129702a316bf2bebd77c78b021eb"
++    }
++  },
++  "schema": "ndu.actor72.source-manifest.v2"
++}
+--- original/source/runner/a72_composed_original.py
++++ composed/source/runner/a72_composed_original.py
+@@ -0,0 +1,185 @@
++"""Readonly admission of the one immutable FAILED producer, never a replay.
++
++No successful-G claim is made here. A separate successful complete readonly
++verifier must be admitted before these returns can enter the new C profile.
++"""
++import json
++from pathlib import Path
++from actor72_io import read, write, save, identity, record, verify_archive, manifest
++
++G_PROFILE = Path("/home/qian-qi/work/ndu-learned8-native-real-tree-29c21622-20261226-v1/followup_actor72_hard_generation_v1/full_profile_v2")
++G_OUTPUT = G_PROFILE / "first_hard_generation_q1"
++G_JOB = "1a2b565350d-d253-387ab"
++G_COMMIT = "8bff6e715a365f39e899da537f7232f4304987a1"
++G_SOURCE = "3f70d9e082908ad0166e1dbcf7d3eca99f77945b3f8591fe6301348f0033328b"
++G_EXECUTOR = "33c041094e064cdf2d3a68f0a3985433e9174ba3b3ae1b4039446a47fe5b3cf0"
++G_ARCHIVE = {"bytes": 241625458, "sha256": "bb8d663a00d3d11cf420f79c9cc9a72eb1420fbb292249d47f9669971f6d276f"}
++G_SCIENCE_ARCHIVE = {"bytes": 120485987, "sha256": "081ff9cff570da0c97236d369fe1e9d267a98f1d69dbb7e69dd26fbb8ec64e4c"}
++G_PUBLICATION = {"bytes": 753, "sha256": "7380fac8e65fc683abbcbd202d60a5197e48665752feb261ba5b7f11322d3143"}
++G_REQUEST = {"bytes": 1628, "sha256": "b66ace0302ece5217b28497cdacb7a16e0afdfedb6925f74caee9eb5a471642f"}
++G_FRAMES = {"bytes": 105854172, "sha256": "6dbf9e751c48d57b572735d511b71d8d80bf0bea06012d747f5f36f3f24b0351"}
++
++
++def tool_value(raw):
++    value = json.loads(raw)
++    if type(value) is not dict or value.get("isError") is True:
++        raise ValueError("Complete actual normal tool envelope")
++    blocks = value.get("content")
++    if (type(blocks) is not list or len(blocks) != 1 or blocks[0].get("type") != "text"
++            or type(blocks[0].get("text")) is not str):
++        raise ValueError("One complete original normal JSON response")
++    return json.loads(blocks[0]["text"])
++
++
++def pinned(pin, output, label, cap, *, under=None, exact_path=None):
++    if type(pin) is not dict or set(pin) != {"path", "bytes", "sha256"}:
++        raise ValueError("Exact bounded original file pin")
++    p = Path(pin["path"])
++    if (not p.is_absolute() or ".." in p.parts
++            or under is not None and not p.is_relative_to(under)
++            or exact_path is not None and p != exact_path):
++        raise ValueError("Approved original location")
++    raw = read(p, cap, {k: pin[k] for k in ("bytes", "sha256")})
++    write(output / label, raw)
++    return raw
++
++
++def normal_originals(pins, output, prefix, job, state, exit_code, *, under):
++    if type(pins) is not dict or set(pins) != {"request", "start", "status", "logs"}:
++        raise ValueError("Four complete original normal controls")
++    raws = {n: pinned(pins[n], output, prefix + "_" + n.upper() + ".original.json",
++                       4 << 20, under=under) for n in ("request", "start", "status", "logs")}
++    request = json.loads(raws["request"])
++    start, status, logs = (tool_value(raws[n]) for n in ("start", "status", "logs"))
++    if (type(job) is not str or not job or start.get("audit_recorded") is not True
++            or start.get("reused") is not False or start.get("local_record_pending") is not False
++            or start.get("launch", {}).get("ok") is not True or start["job"]["id"] != job
++            or start["job"].get("launch_state") != "launched" or start["job"].get("launch_error") is not None):
++        raise ValueError("Original once-only actual normal launch")
++    for n in ("executable", "args", "cwd", "idempotency_key", "host"):
++        if request.get(n) != start["job"].get(n):
++            raise ValueError("Original requested and launched normal command differ")
++    if (status.get("job_id") != job or status.get("state") != state or status.get("exit_code") != exit_code
++            or any(status.get(k) is not True for k in ("audit_recorded", "output_complete", "output_durable", "terminal_publication_confirmed"))
++            or status.get("timed_out") is not False or status.get("cancelled") is not False
++            or status.get("automatic_retry") is not False or logs.get("job_id") != job
++            or logs.get("audit_recorded") is not True):
++        raise ValueError("Actual complete durable normal termination, with its original outcome")
++    streams = {}
++    for n in ("stdout", "stderr"):
++        row = logs[n]; data = bytes.fromhex(row["bytes_hex"])
++        if (row["offset"] != 0 or row["eof"] is not True or row["size"] != len(data)
++                or row["next_offset"] != len(data) or len(data) > 1 << 20
++                or status["log_bytes"][n] != {"seen": len(data), "stored": len(data)}
++                or status["log_truncated"][n] is not False or status["log_synced"][n] is not True
++                or status["log_errors"][n] is not None):
++            raise ValueError("Full original normal streams, including EOF and durability")
++        write(output / (prefix + "." + n + ".original"), data); streams[n] = data
++    return {"raws": raws, "request": request, "start": start, "status": status,
++            "logs": logs, "streams": streams, "job_id": job}
++
++
++def verify_original_failed_G(binding, output, local_source):
++    expected_keys = {"profile_root", "job_id", "source_commit", "source_manifest_sha256",
++                     "executor_manifest_sha256", "normal", "outer_receipt", "science_receipt"}
++    if (type(binding) is not dict or set(binding) != expected_keys
++            or binding["profile_root"] != str(G_PROFILE) or binding["job_id"] != G_JOB
++            or binding["source_commit"] != G_COMMIT or binding["source_manifest_sha256"] != G_SOURCE
++            or binding["executor_manifest_sha256"] != G_EXECUTOR):
++        raise ValueError("Only the one frozen failed G, never another partial producer")
++    normal = normal_originals(binding["normal"], output, "ORIGINAL_G_NORMAL", G_JOB,
++                              "failed", 1, under=Path("/home/qian-qi/work/ndu-actor72-g-failure-readonly-29c21622-20261226-v1/inputs"))
++    req = normal["request"]
++    if identity(normal["raws"]["request"]) != G_REQUEST:
++        raise ValueError("Original G exact requested bytes")
++    if (req["host"] != "rog" or req["executable"] != "/usr/bin/python3.14"
++            or req["cwd"] != str(G_PROFILE) or req["timeout_seconds"] != 300
++            or req["cpu_quota_percent"] != 100 or req["memory_max_bytes"] != 2 << 30
++            or req["nice"] != 15
++            or req["idempotency_key"] != "ndu-actor72-hard-generation-first-q1-29c216-20261226"):
++        raise ValueError("Original G normal resources and unique key")
++    pub_raw = read(G_OUTPUT / "PUBLICATION.original.json", 262144, G_PUBLICATION)
++    write(output / "ORIGINAL_G_PUBLICATION.json", pub_raw)
++    pub = json.loads(pub_raw)
++    if (pub["commit"] != G_COMMIT or pub["source_manifest_sha256"] != G_SOURCE
++            or pub["executor_manifest_sha256"] != G_EXECUTOR
++            or pub["authorize_once"] != "first_hard_generation_q1"):
++        raise ValueError("Frozen original G publication")
++    outer_raw = pinned(binding["outer_receipt"], output, "ORIGINAL_G_OUTER_RECEIPT.json", 4 << 20,
++        exact_path=G_OUTPUT.with_name(G_OUTPUT.name + ".OUTER_RECEIPT.json"))
++    science_raw = pinned(binding["science_receipt"], output, "ORIGINAL_G_SCIENCE_RECEIPT.json", 4 << 20,
++        exact_path=G_OUTPUT / "science.RECEIPT.json")
++    outer, sr = json.loads(outer_raw), json.loads(science_raw)
++    if (outer.get("passed") is not False or sr.get("passed") is not False
++            or outer.get("role") != "generate" or sr.get("role") != "generate"
++            or outer.get("finalization_errors") != [] or sr.get("finalization_errors") != []
++            or outer.get("error", {}).get("type") != "RuntimeError"
++            or outer["error"]["message"] != "Actual child did not complete successfully"
++            or sr.get("error", {}).get("type") != "KeyError"
++            or sr["error"]["message"] != "'manifest_sha256'"):
++        raise ValueError("Both immutable failed receipts and their exact known failure")
++    if json.loads(normal["streams"]["stdout"].decode("utf-8")) != outer:
++        raise ValueError("Original normal stdout and failed outer receipt differ")
++    outer_check = verify_archive(G_OUTPUT, G_OUTPUT.with_name(G_OUTPUT.name + ".original.zip"), G_ARCHIVE, 2 << 30)
++    science = G_OUTPUT / "science"
++    science_check = verify_archive(science, G_OUTPUT / "science.original.zip", G_SCIENCE_ARCHIVE, 1536 << 20)
++    for receipt, checked in ((outer, outer_check), (sr, science_check)):
++        a = receipt["archive"]
++        if (a["archive_record"] != checked["archive_record"] or a["preservation_passed"] is not True
++                or a["full_member_sha_and_eof_crc_checked"] is not True
++                or a["within_fixed_cap"] is not True or a["errors"] != []):
++            raise ValueError("Complete preserved original archive, without treating it as science PASS")
++    sf = manifest(G_OUTPUT / "source", "SOURCE_MANIFEST.json", G_SOURCE)
++    ef = manifest(G_OUTPUT / "execution", "EXECUTOR_MANIFEST.json", G_EXECUTOR)
++    for n, expected, origin in (("ORIGINAL_G_SOURCE_MANIFEST.json", G_SOURCE, G_OUTPUT / "source/SOURCE_MANIFEST.json"),
++                                ("ORIGINAL_G_EXECUTOR_MANIFEST.json", G_EXECUTOR, G_OUTPUT / "execution/EXECUTOR_MANIFEST.json")):
++        raw = read(local_source / "bindings" / n, 1 << 20)
++        if identity(raw)["sha256"] != expected or raw != read(origin, 1 << 20):
++            raise ValueError("Original manifest text is not the frozen ancestry")
++    def metadata(name):
++        raw = read(science / name, 16 << 20)
++        write(output / ("ORIGINAL_G_" + name), raw)
++        return json.loads(raw)
++    process, failure = metadata("PROCESS.json"), metadata("FAILURE.json")
++    kernel, counts, close = metadata("KERNEL_RESULT.original.json"), metadata("ACTUAL_COUNTS.json"), metadata("CLOSE_RETURN.original.json")
++    after, captures = metadata("SOURCE_AFTER.json"), metadata("CAPTURE_LOCATORS.json")
++    expected_setup = {"source": True, "environment": True, "study_returned": True,
++                      "group_closed": True, "complete_readback": False, "prior_generation_admitted": False}
++    if (process["status"] != "FAILED" or process["finalization_errors"] != []
++            or process["setup"] != expected_setup or failure != process["error"]
++            or failure != sr["error"] or failure.get("type") != "KeyError"
++            or failure.get("message") != "'manifest_sha256'"
++            or 'a72g_readback.py\", line 54' not in failure["traceback"]
++            or process["scientific_return_received"] is not True or counts["setup"] != expected_setup
++            or after != {"files": sf, "unchanged": True}):
++        raise ValueError("Only the known post-study/post-close readonly field failure is admissible")
++    from a72g_contract import GENERATION_CALLS
++    expected = dict(GENERATION_CALLS, input_gate_admission=1, bank_postcheck=1)
++    c = counts["counts"]
++    if (sum(expected.values()) != 1342 or any(c[k] != 1342 for k in
++            ("actual_returned_calls", "recorded_return_calls", "durable_return_calls"))
++            or c["pending_return_ids"] or c["logging_errors"] or c["open_call_ids"]
++            or kernel.get("status") != "PASSED" or kernel["cache_normal_admission_produced"] is not False
++            or kernel["source_old_GM_decoded"] != 0):
++        raise ValueError("All actual paid producer returns and no premature cache")
++    if (close["status"] != "ACKNOWLEDGED_COMPLETE" or close["error"] is not None
++            or close["storage_failed"] is not False
++            or any(close[k] != 2514 for k in ("captures_recorded", "captures_durable"))
++            or any(close[k] != 322 for k in ("events_recorded", "events_durable"))
++            or any(close["frontier"][k] != 2836 for k in ("completed_frames", "durable_frames"))
++            or close["pending_capture_names"] or close["pending_content_records"]
++            or close["pending_array_cache_entries"] or close["failed_frames_recorded"]
++            or close["failed_frames_durable"]
++            or {k: close["file"][k] for k in ("bytes", "sha256")} != G_FRAMES
++            or record(science / "records" / close["file"]["name"], 768 << 20) != G_FRAMES):
++        raise ValueError("Original complete durable group frontier and full frames")
++    env_raw = read(science / "ENVIRONMENT_BEFORE.json", 16 << 20)
++    write(output / "ORIGINAL_G_ENVIRONMENT_BEFORE.json", env_raw)
++    if json.loads(env_raw)["runtime_job_id"] != G_JOB:
++        raise ValueError("Original scientific process and actual normal job")
++    return {"normal": normal, "source_files": sf, "executor_files": ef,
++            "outer_archive": outer_check, "science_archive": science_check,
++            "original": kernel, "counts": counts, "close": close,
++            "capture_locators": captures, "environment_raw": env_raw,
++            "original_G_status": "FAILED", "original_G_exit_code": 1,
++            "new_generation_calls": 0, "original_C_actual_calls": 0}
+--- original/source/runner/a72_composed_readonly.py
++++ composed/source/runner/a72_composed_readonly.py
+@@ -0,0 +1,166 @@
++"""Admit one completed independent readonly audit, without running it again."""
++import json
++import re
++from pathlib import Path
++from actor72_io import read, write, identity, record, verify_archive, manifest
++from a72_composed_original import (G_JOB, G_COMMIT, G_SOURCE, G_EXECUTOR, G_FRAMES,
++                                  pinned, normal_originals)
++
++AUDIT_ROOT = Path("/home/qian-qi/work/ndu-actor72-g-failure-readonly-29c21622-20261226-v1")
++AUDIT_OUTPUT = AUDIT_ROOT / "first_readback_v1"
++AUDIT_SOURCE = "f0b2ca76b57efd6c721b2b7c5df9abb5ceb80acaace75f07387deb016679e80e"
++AUDIT_INPUT = "42516a482e63da5786f0e361d9382087eca0a0ee96f152d49cc0a407a56fd4a5"
++AUDIT_SCHEMA = "ndu.actor72.independent-g-readonly.result.v1"
++REPORT_NAMES = ("ADMISSION_RESULT.json", "CAPTURE_IDENTITIES.json", "ORIGINAL_EVENTS.json",
++    "COMPLETE_SAVED_RETURN_READBACK.json", "ACTUAL_RETURN_LEDGER.json",
++    "HARD_OUTPUT_AND_EXACT_FEE_REVIEW.json", "SAVED_PAYOFF_WORDS.json")
++
++
++def verify_readonly_audit(binding, original, output):
++    keys = {"root", "source_manifest_sha256", "job_id", "normal", "receipt", "archive", "result"}
++    if (type(binding) is not dict or set(binding) != keys or binding["root"] != str(AUDIT_ROOT)
++            or binding["source_manifest_sha256"] != AUDIT_SOURCE or binding["job_id"] == G_JOB):
++        raise ValueError("Frozen independent readonly source and distinct actual job")
++    normal = normal_originals(binding["normal"], output, "READONLY_NORMAL", binding["job_id"],
++                              "succeeded", 0, under=AUDIT_ROOT)
++    expected_request = {"host": "rog", "executable": "/usr/bin/python3.14", "cwd": str(AUDIT_ROOT),
++        "args": ["-I", "-B", str(AUDIT_ROOT / "source/run_g_readonly.py"),
++                 "--source-manifest", AUDIT_SOURCE, "--input", str(AUDIT_ROOT / "INPUT_BINDING.root.json"),
++                 "--input-sha256", AUDIT_INPUT, "--output", str(AUDIT_OUTPUT)],
++        "idempotency_key": "ndu-actor72-g-failure-readonly-first-29c21622-20261226-v1",
++        "timeout_seconds": 660, "cpu_quota_percent": 100, "memory_max_bytes": 2 << 30, "nice": 15}
++    if normal["request"] != expected_request:
++        raise ValueError("Exact frozen standalone readonly normal command and resources")
++    receipt_raw = pinned(binding["receipt"], output, "READONLY_RECEIPT.original.json", 4 << 20,
++        exact_path=AUDIT_OUTPUT.with_name(AUDIT_OUTPUT.name + ".RECEIPT.json"))
++    receipt = json.loads(receipt_raw)
++    if (receipt.get("schema") != AUDIT_SCHEMA + ":receipt" or receipt.get("passed") is not True
++            or receipt.get("error") is not None or receipt.get("finalization_errors") != []
++            or receipt.get("original_G_status") != "FAILED" or receipt.get("C_authorized") is not False
++            or receipt.get("normal_complete_exit0_still_required") is not True
++            or json.loads(normal["streams"]["stdout"].decode("utf-8")) != receipt
++            or normal["streams"]["stderr"] != b""):
++        raise ValueError("Complete failure-free independent readonly receipt and normal streams")
++    archive_pin = binding["archive"]
++    archive_path = AUDIT_OUTPUT.with_name(AUDIT_OUTPUT.name + ".original.zip")
++    if (type(archive_pin) is not dict or set(archive_pin) != {"path", "bytes", "sha256"}
++            or archive_pin["path"] != str(archive_path)):
++        raise ValueError("Only the actual single readonly output archive")
++    archive = verify_archive(AUDIT_OUTPUT, archive_path,
++        {k: archive_pin[k] for k in ("bytes", "sha256")}, 256 << 20)
++    a = receipt["archive"]
++    if (a["archive_record"] != archive["archive_record"] or a["preservation_passed"] is not True
++            or a["full_member_sha_and_eof_crc_checked"] is not True
++            or a["within_fixed_cap"] is not True or a["errors"] != []):
++        raise ValueError("Complete independent readonly archive, members, CRC/EOF and SHA")
++    source_files = manifest(AUDIT_ROOT / "source", "SOURCE_MANIFEST.json", AUDIT_SOURCE)
++    if manifest(AUDIT_OUTPUT / "source", "SOURCE_MANIFEST.json", AUDIT_SOURCE) != source_files:
++        raise ValueError("Actual readonly source copy differs from frozen source")
++    result_raw = pinned(binding["result"], output, "READONLY_RESULT.original.json", 16 << 20,
++                        exact_path=AUDIT_OUTPUT / "READBACK_RESULT.json")
++    result = json.loads(result_raw)
++    if (result.get("schema") != AUDIT_SCHEMA or result.get("passed") is not True
++            or result.get("saved_returns_verified") is not True
++            or result.get("original_G_status") != "FAILED" or result.get("original_G_normal_exit_code") != 1
++            or result.get("original_G_job_id") != G_JOB or result.get("original_source_commit") != G_COMMIT
++            or result.get("original_source_manifest_sha256") != G_SOURCE
++            or result.get("original_executor_manifest_sha256") != G_EXECUTOR
++            or result.get("source_manifest_sha256") != AUDIT_SOURCE or result.get("audit_input_sha256") != AUDIT_INPUT
++            or result.get("audit_normal_job_id") != normal["job_id"]
++            or result.get("original_scientific_study_returned") is not True
++            or result.get("original_G_relabelled_success") is not False or result.get("C_authorized") is not False
++            or result.get("C_named_calls_actual") != 0 or result.get("C_named_calls_planned_preserved") != 35
++            or result.get("original_failure") != {"type": "KeyError", "message": "'manifest_sha256'"}
++            or result.get("normal_and_archive_still_required") is not True):
++        raise ValueError("Source-bound successful audit without producer relabel or C authorization")
++    expected_claims = {"new_generation": 0, "new_target_source_reads": 0, "new_codec_calls": 0,
++        "new_score_calls": 0, "new_C_or_optimizer_calls": 0, "new_exp_log_calls": 0,
++        "quality_components_recomputed": False, "saved_scalar_and_raw_word_comparison": True,
++        "future_composed_C_requires_separate_root_admission": True}
++    if result.get("claims") != expected_claims:
++        raise ValueError("Readonly exact scope")
++    for key, expected in (("actual_returned_calls", 1342), ("recorded_return_calls", 1342),
++            ("durable_return_calls", 1342), ("capture_count", 2514), ("event_count", 322), ("frame_count", 2836),
++            ("hard_generated_bundles", 44), ("hard_generated_payloads", 176), ("hard_score_rows", 44),
++            ("target_first_release_file_returns", 8), ("target_integrity_recheck_file_returns", 8),
++            ("target_payload_physical_file_returns", 16)):
++        if result.get(key) != expected: raise ValueError("Complete readonly actual count: " + key)
++    if (result["original_archives"] != {"outer": original["outer_archive"], "science": original["science_archive"]}
++            or result["original_frame_identity"] != G_FRAMES
++            or result["capture_names"] != original["original"]["capture_names"]
++            or result["capture_identities_file"] != "CAPTURE_IDENTITIES.json"):
++        raise ValueError("Independent audit of the same complete originals, including all eight locators")
++    for n in ("request", "start", "status", "logs"):
++        pin = result["original_normal_identities"][n]
++        if {k: pin[k] for k in ("bytes", "sha256")} != identity(original["normal"]["raws"][n]):
++            raise ValueError("Original normal words differ between the two evidence layers")
++    from a72g_contract import GENERATION_CALLS
++    expected_ops = dict(GENERATION_CALLS, input_gate_admission=1, bank_postcheck=1)
++    if result["actual_operations"] != expected_ops:
++        raise ValueError("Every original actual return role")
++    if type(result["reports"]) is not dict or set(result["reports"]) != set(REPORT_NAMES):
++        raise ValueError("All seven full readonly reports")
++    reports = {}
++    for name in REPORT_NAMES:
++        raw = read(AUDIT_OUTPUT / name, 16 << 20, result["reports"][name])
++        write(output / ("READONLY_" + name), raw); reports[name] = json.loads(raw)
++    def metadata(name):
++        raw = read(AUDIT_OUTPUT / name, 16 << 20)
++        write(output / ("READONLY_" + name), raw)
++        return json.loads(raw)
++    process, after, checks, environment = (metadata(n) for n in
++        ("PROCESS.json", "SOURCE_AFTER.json", "CHECKS.json", "AUDIT_ENVIRONMENT.json"))
++    if (process.get("status") != "PASSED" or process.get("error") is not None
++            or process.get("finalization_errors") != [] or process.get("source_manifest_sha256") != AUDIT_SOURCE
++            or process.get("result_returned") is not True or process.get("original_G_status") != "FAILED"
++            or process.get("original_G_exit_code") != 1 or process.get("new_scientific_or_target_source_calls") != 0
++            or process.get("C_authorized") is not False or after != {"files": source_files, "unchanged": True}
++            or environment.get("runtime_job_id") != normal["job_id"]
++            or (AUDIT_OUTPUT / "FAILURE.json").exists()):
++        raise ValueError("Actual independent process completed and preserved its unchanged source")
++    if (type(checks.get("checks")) is not list or not checks["checks"]
++            or any(x.get("passed") is not True for x in checks["checks"])
++            or checks["failed"] != 0 or checks["passed"] != len(checks["checks"])
++            or result["checks_passed"] != len(checks["checks"])):
++        raise ValueError("Every executed independent readonly check passed")
++    manifests = reports["CAPTURE_IDENTITIES.json"]
++    if (type(manifests) is not dict or set(manifests) != set(original["capture_locators"]["names"])
++            or len(manifests) != 2514):
++        raise ValueError("All and only original 2514 capture identities")
++    for name, row in manifests.items():
++        if (type(row) is not dict or set(row) != {"manifest_sha256", "frame_sha256", "frame_sequence", "capture_sequence", "status"}
++                or row["status"] != "complete" or type(row["frame_sequence"]) is not int
++                or not 1 <= row["frame_sequence"] <= 2836 or type(row["capture_sequence"]) is not int
++                or not 1 <= row["capture_sequence"] <= 2514
++                or any(type(row[k]) is not str or re.fullmatch("[0-9a-f]{64}", row[k]) is None
++                       for k in ("manifest_sha256", "frame_sha256"))):
++            raise ValueError("Complete explicit nested capture/frame identities: " + name)
++    if (len({x["frame_sequence"] for x in manifests.values()}) != 2514
++            or {x["capture_sequence"] for x in manifests.values()} != set(range(1, 2515))):
++        raise ValueError("Distinct complete original capture/frame sequence")
++    rb = reports["COMPLETE_SAVED_RETURN_READBACK.json"]
++    if (rb.get("passed") is not True or rb["captures_read"] != 2514
++            or rb["actual_returns_read"] != expected_ops or rb["target_read_count"] != 8
++            or rb["target_first_release_file_returns"] != 8 or rb["target_integrity_recheck_file_returns"] != 8
++            or rb["target_payload_physical_file_returns"] != 16 or rb["target_decode_return_count"] != 8
++            or rb["input_read_count"] != 10 or rb["postcheck_original_count"] != 19
++            or rb["hard_bundle_rows"] != 44 or rb["hard_payloads"] != 176
++            or rb["all_source_files_bound"] is not True or rb["new_model_codec_scoring_calls_in_readback"] != 0
++            or rb["capture_identities"] != {n: {k: v[k] for k in
++                    ("manifest_sha256", "frame_sequence", "capture_sequence")} for n, v in manifests.items()}):
++        raise ValueError("Complete original source/readback/target-release matrix")
++    ledger = reports["ACTUAL_RETURN_LEDGER.json"]
++    if (ledger["actual_operations"] != expected_ops or len(ledger["returned_ids"]) != 1342
++            or len(set(ledger["returned_ids"])) != 1342 or ledger["original_C_named_calls"] != 0
++            or ledger["original_planned_C_named_calls"] != 35):
++        raise ValueError("Original actual versus planned calls")
++    hard = reports["HARD_OUTPUT_AND_EXACT_FEE_REVIEW.json"]
++    if (hard.get("passed") is not True or hard["owner_identity"] != original["original"]["owner_identity"]
++            or hard["nonactor_identity"] != original["original"]["nonactor_identity"]
++            or hard["bundle_rows"] != 44 or hard["new_codec_or_score_or_target_calls"] != 0
++            or hard["exact_fee_arithmetic_and_original_primitive_operand_words_checked"] is not True):
++        raise ValueError("Independent exact hard-score, fee, payload and primitive-word correspondence")
++    return {"normal": normal, "result_identity": identity(result_raw), "archive": archive,
++            "source_manifest_sha256": AUDIT_SOURCE, "capture_identities": manifests,
++            "original_G_status": "FAILED", "C_authorized_by_auditor": False,
++            "all_reports_verified": True}
+--- original/source/runner/a72_consumer.py
++++ composed/source/runner/a72_consumer.py
+@@ -114,7 +114,7 @@
+     counts, finals, manifests = {}, {}, {}
+     for name, cap in read_captures(records, tuple(recorder.names)):
+         value = decode_capture(cap)
+-        manifests[name] = {"manifest_sha256": cap["manifest"]["manifest_sha256"],
++        manifests[name] = {"manifest_sha256": cap["manifest"]["frame"]["manifest_sha256"],
+                            "frame_sequence": cap["manifest"]["frame_sequence"]}
+         if "id" in value:
+             key = value["operation"], value["phase"]
+--- original/source/runner/a72_prior_generation.py
++++ composed/source/runner/a72_prior_generation.py
+@@ -1,169 +1,50 @@
+-"""Post-normal admission for the separately executed hard-cache consumer.
++"""New composed admission: FAILED original G plus successful full readonly audit.
+ 
+-Read only existing original artifacts. No target path, model, codec, native
+-worker, scientific constructor, or forward replay is used to establish this
+-ordinary provenance chain. It is not an unforgeable authorization mechanism.
++The original successful-G contract remains unchanged in its old profile. No
++forward, target read, scoring, initializer or original return is reconstructed.
+ """
+ import json
+ from pathlib import Path
+-from actor72_io import read, record, save, write, identity, verify_archive, manifest
+-
+-
+-def _tool(raw):
+-    value = json.loads(raw)
+-    if type(value) is not dict or value.get("isError") is True:
+-        raise ValueError("Original successful normal tool envelope")
+-    blocks = value.get("content")
+-    if (type(blocks) is not list or len(blocks) != 1 or blocks[0].get("type") != "text"
+-            or type(blocks[0].get("text")) is not str):
+-        raise ValueError("One complete original normal JSON response")
+-    return json.loads(blocks[0]["text"])
+-
+-
+-def _bound_original(pin, expected_path, output, name, cap):
+-    if type(pin) is not dict or set(pin) != {"path", "bytes", "sha256"} or pin["path"] != str(expected_path):
+-        raise ValueError("Exact previously completed producer original location")
+-    raw = read(expected_path, cap, {k: pin[k] for k in ("bytes", "sha256")})
+-    write(output / name, raw)
+-    return raw
++from actor72_io import read, record, save, write, identity
++from a72_composed_original import (G_PROFILE, G_OUTPUT, G_JOB, G_SOURCE, G_EXECUTOR,
++                                  verify_original_failed_G)
++from a72_composed_readonly import verify_readonly_audit
+ 
+ 
+ def admit_generation(source, profile_root, binding_raw, expected_binding_sha, output,
+                      source_sha, executor_sha, published_commit):
+-    """All assertions precede restoration of the new actor24 Tree dataclasses."""
+     source, profile_root, output = Path(source), Path(profile_root), Path(output)
+     if identity(binding_raw)["sha256"] != expected_binding_sha or len(binding_raw) > 65536:
+-        raise ValueError("Actual root-supplied successful generation binding")
++        raise ValueError("Root-bound complete composed evidence bytes")
+     binding = json.loads(binding_raw)
+-    required = {"schema", "source_commit", "source_manifest_sha256", "executor_manifest_sha256",
+-                "execution_authorized", "generation_root", "generation_job_id", "normal",
+-                "outer_receipt", "outer_archive"}
+-    if (type(binding) is not dict or set(binding) != required
+-            or binding["schema"] != "ndu.actor72.successful-generation-input.v2"
+-            or binding["source_commit"] != published_commit
+-            or binding["source_manifest_sha256"] != source_sha
+-            or binding["executor_manifest_sha256"] != executor_sha
++    keys = {"schema", "consumer_commit", "consumer_source_manifest_sha256",
++            "consumer_executor_manifest_sha256", "execution_authorized", "original_G", "readonly_audit"}
++    if (type(binding) is not dict or set(binding) != keys
++            or binding["schema"] != "ndu.actor72.composed-generation-input.v1"
++            or binding["consumer_commit"] != published_commit
++            or binding["consumer_source_manifest_sha256"] != source_sha
++            or binding["consumer_executor_manifest_sha256"] != executor_sha
+             or binding["execution_authorized"] is not True):
+-        raise ValueError("Published new source and separately authorized consumer input")
+-    generation = profile_root / "first_hard_generation_q1"
+-    if binding["generation_root"] != str(generation):
+-        raise ValueError("Only the single frozen G output, never an old failed prefix")
++        raise ValueError("Independent new consumer publication and explicit root authorization")
+     output.mkdir(parents=False, exist_ok=False)
+-    write(output / "ROOT_GENERATION_BINDING.original.json", binding_raw)
+-    normal = binding["normal"]
+-    if type(normal) is not dict or set(normal) != {"request", "start", "status", "logs"}:
+-        raise ValueError("Four complete original normal controls")
+-    raws = {}
+-    for name in ("request", "start", "status", "logs"):
+-        p = profile_root / "controls_generation" / ("NORMAL_" + name.upper() + ".original.json")
+-        raws[name] = _bound_original(normal[name], p, output,
+-            "NORMAL_" + name.upper() + ".original.json", 4 << 20)
+-    request, start, status, logs = json.loads(raws["request"]), _tool(raws["start"]), _tool(raws["status"]), _tool(raws["logs"])
+-    job = binding["generation_job_id"]
+-    if (type(job) is not str or not job or start.get("audit_recorded") is not True
+-            or start.get("reused") is not False or start.get("local_record_pending") is not False
+-            or start.get("launch", {}).get("ok") is not True or start["job"]["id"] != job
+-            or start["job"].get("launch_state") != "launched" or start["job"].get("launch_error") is not None):
+-        raise ValueError("Original once-only successful normal launch")
+-    for name in ("executable", "args", "cwd", "idempotency_key", "host"):
+-        if request.get(name) != start["job"].get(name):
+-            raise ValueError("Original requested normal command differs from launched command")
+-    if (request["host"] != "rog" or request["cwd"] != str(profile_root)
+-            or request["executable"] != "/usr/bin/python3.14"
+-            or request["idempotency_key"] != "ndu-actor72-hard-generation-first-q1-29c216-20261226"
+-            or request.get("timeout_seconds") != 300 or request.get("cpu_quota_percent") != 100
+-            or request.get("memory_max_bytes") != 2 << 30 or request.get("nice") != 15
+-            or request["args"][:3] != ["-I", "-B", str(profile_root / "execution" / "execute_actor72.py")]):
+-        raise ValueError("Frozen generation executable/profile/key")
+-    argv = request["args"][3:]
+-    if len(argv) % 2 or len(argv) != len(set(argv[::2])) * 2:
+-        raise ValueError("Explicit unique outer arguments")
+-    actual_args = dict(zip(argv[::2], argv[1::2]))
+-    expected_args = {"--role": "generate", "--source": str(profile_root / "source"),
+-        "--executor": str(profile_root / "execution"), "--output": str(generation),
+-        "--source-manifest": source_sha, "--executor-manifest": executor_sha,
+-        "--published-commit": published_commit,
+-        "--publication": str(profile_root / "ROOT_GENERATION_PUBLICATION.json")}
+-    if set(actual_args) != set(expected_args) | {"--publication-sha256"}:
+-        raise ValueError("No hidden producer input or additional output role")
+-    if any(actual_args[k] != v for k, v in expected_args.items()):
+-        raise ValueError("Frozen generation arguments changed")
+-    publication_raw = read(generation / "PUBLICATION.original.json", 262144)
+-    if identity(publication_raw)["sha256"] != actual_args["--publication-sha256"]:
+-        raise ValueError("Actual launched G publication bytes differ")
+-    p = json.loads(publication_raw)
+-    if (p.get("schema") != "ndu.actor72.hard-profile.publication.v2"
+-            or p.get("commit") != published_commit or p.get("source_manifest_sha256") != source_sha
+-            or p.get("executor_manifest_sha256") != executor_sha
+-            or p.get("authorize_once") != "first_hard_generation_q1"
+-            or p.get("generation_input_binding_sha256") is not None or p.get("automatic_retry") is not False):
+-        raise ValueError("Source-bound original G publication role")
+-    if (status.get("job_id") != job or status.get("state") != "succeeded" or status.get("exit_code") != 0
+-            or any(status.get(k) is not True for k in ("audit_recorded", "output_complete", "output_durable", "terminal_publication_confirmed"))
+-            or status.get("timed_out") is not False or status.get("cancelled") is not False
+-            or status.get("automatic_retry") is not False):
+-        raise ValueError("Successful complete durable original normal termination")
+-    if logs.get("job_id") != job or logs.get("audit_recorded") is not True:
+-        raise ValueError("Original normal logs belong to the completed producer")
+-    streams = {}
+-    for name in ("stdout", "stderr"):
+-        row = logs[name]; data = bytes.fromhex(row["bytes_hex"])
+-        if (row["offset"] != 0 or row["eof"] is not True or row["size"] != len(data)
+-                or row["next_offset"] != len(data) or len(data) > 1 << 20
+-                or status["log_bytes"][name] != {"seen": len(data), "stored": len(data)}
+-                or status["log_truncated"][name] is not False or status["log_synced"][name] is not True
+-                or status["log_errors"][name] is not None):
+-            raise ValueError("Full original normal byte streams with EOF and durability")
+-        write(output / ("normal." + name + ".original"), data); streams[name] = data
+-    receipt_raw = _bound_original(binding["outer_receipt"], generation.with_name(generation.name + ".OUTER_RECEIPT.json"),
+-        output, "GENERATION_OUTER_RECEIPT.original.json", 4 << 20)
+-    receipt = json.loads(receipt_raw)
+-    if (receipt.get("passed") is not True or receipt.get("error") is not None
+-            or receipt.get("finalization_errors") != [] or receipt.get("role") != "generate"):
+-        raise ValueError("Original completed G outer result")
+-    printed = json.loads(streams["stdout"].decode("utf-8"))
+-    if printed != receipt:
+-        raise ValueError("Original full normal stdout binds the outer receipt")
+-    archive_pin = binding["outer_archive"]
+-    archive = generation.with_name(generation.name + ".original.zip")
+-    if type(archive_pin) is not dict or set(archive_pin) != {"path", "bytes", "sha256"} or archive_pin["path"] != str(archive):
+-        raise ValueError("Exactly the original completed G archive")
+-    outer_check = verify_archive(generation, archive,
+-        {k: archive_pin[k] for k in ("bytes", "sha256")}, 2 << 30)
+-    if receipt["archive"]["archive_record"] != outer_check["archive_record"]:
+-        raise ValueError("Outer receipt and complete archive differ")
+-    local_sf = manifest(source, "SOURCE_MANIFEST.json", source_sha)
+-    generation_sf = manifest(generation / "source", "SOURCE_MANIFEST.json", source_sha)
+-    generation_ef = manifest(generation / "execution", "EXECUTOR_MANIFEST.json", executor_sha)
+-    if local_sf != generation_sf: raise ValueError("Consumer and producer source words differ")
+-    science = generation / "science"
+-    sr_raw = read(generation / "science.RECEIPT.json", 4 << 20)
+-    write(output / "GENERATION_SCIENCE_RECEIPT.original.json", sr_raw)
+-    sr = json.loads(sr_raw)
+-    if sr.get("passed") is not True or sr.get("error") is not None or sr.get("finalization_errors") != []:
+-        raise ValueError("Original scientific process closed without failure")
+-    science_check = verify_archive(science, generation / "science.original.zip",
+-        sr["archive"]["archive_record"], 1536 << 20)
+-    def metadata(name):
+-        raw = read(science / name, 16 << 20)
+-        write(output / ("GENERATION_" + name), raw)
+-        return json.loads(raw)
+-    result, process, original = metadata("RESULT.json"), metadata("PROCESS.json"), metadata("KERNEL_RESULT.original.json")
+-    source_after, readback = metadata("SOURCE_AFTER.json"), metadata("GENERATION_COMPLETE_READBACK.json")
+-    if (result.get("passed") is not True or result.get("role") != "generate"
+-            or result.get("source_manifest_sha256") != source_sha or result.get("published_commit") != published_commit
+-            or process.get("status") != "PASSED" or process.get("error") is not None
+-            or process.get("finalization_errors") != [] or source_after != {"files": generation_sf, "unchanged": True}
+-            or readback.get("passed") is not True or readback.get("actual_normal_archive_still_required") is not True
+-            or readback.get("captures_read") != 2514 or readback.get("hard_payloads") != 176
+-            or readback.get("hard_bundle_rows") != 44 or readback.get("target_read_count") != 8
+-            or readback.get("target_first_release_file_returns") != 8
+-            or readback.get("target_integrity_recheck_file_returns") != 8
+-            or readback.get("target_payload_physical_file_returns") != 16):
+-        raise ValueError("Complete new G source/typed-return/target-release success")
+-    env_raw = read(science / "ENVIRONMENT_BEFORE.json", 16 << 20)
+-    env = json.loads(env_raw)
+-    if env["runtime_job_id"] != job: raise ValueError("Actual scientific process inherited original normal job")
++    write(output / "ROOT_COMPOSED_GENERATION_BINDING.original.json", binding_raw)
++    original_evidence = verify_original_failed_G(binding["original_G"], output, source)
++    audited = verify_readonly_audit(binding["readonly_audit"], original_evidence, output)
++    inherit = json.loads(read(source / "bindings/NUMERIC_INHERITANCE.json", 1 << 20))
++    original_files = original_evidence["source_files"]
++    if inherit["original_source_manifest_sha256"] != G_SOURCE:
++        raise ValueError("Frozen shared numerical ancestry")
++    for name, pin in inherit["unchanged_files"].items():
++        if original_files.get(name) != pin or record(source / name, 1 << 20) != pin:
++            raise ValueError("Copied numerical dependency changed: " + name)
++    # Names below deliberately refer to original G, never the new C manifest.
++    source_sha, executor_sha = G_SOURCE, G_EXECUTOR
++    generation, science, job = G_OUTPUT, G_OUTPUT / "science", G_JOB
++    original, env_raw = original_evidence["original"], original_evidence["environment_raw"]
++    raws = original_evidence["normal"]["raws"]
++    generation_sf, generation_ef = original_files, original_evidence["executor_files"]
++    outer_check, science_check = original_evidence["outer_archive"], original_evidence["science_archive"]
++    readback = {"capture_identities": audited["capture_identities"]}
+     loc = original["capture_names"]
+     names = (loc["dynamic_tree"], loc["dynamic_emissions"], loc["dynamic_scores"],
+              loc["generation_seal"], loc["target_release"])
+@@ -177,9 +58,9 @@
+     roles = ("tree", "emissions", "scores", "generation_seal", "target_release")
+     for role, name in zip(roles, names):
+         m = caps[name]["manifest"]
+-        if readback["capture_identities"][name]["manifest_sha256"] != m["manifest_sha256"]:
++        if readback["capture_identities"][name]["manifest_sha256"] != m["frame"]["manifest_sha256"]:
+             raise ValueError("Actual complete readback capture identity differs")
+-        capture_rows[role] = {"name": name, "manifest_sha256": m["manifest_sha256"]}
++        capture_rows[role] = {"name": name, "manifest_sha256": m["frame"]["manifest_sha256"]}
+     for role, operation in (("tree", "tree_forward"), ("emissions", "emit_all"),
+                             ("scores", "score_tree"), ("target_release", "target_release")):
+         called = caps[capture_rows[role]["name"]]["manifest"]["computation_returned"]
+@@ -199,7 +80,7 @@
+     projection = retained_hard_projection_digest(tree, emitted, scored)
+     if projection != original["dynamic_hard_projection_sha256"]:
+         raise ValueError("Full hard-quality/emission/source projection differs")
+-    admission = {"schema": "ndu.actor72.hard-cache-admission.v2", "profile": CACHE_PROFILE,
++    admission = {"schema": "ndu.actor72.composed-hard-admission.v1", "profile": CACHE_PROFILE,
+         "core_profile": core.PROFILE, "source_manifest_sha256": source_sha,
+         "source_pins_sha256": record(source / "SOURCE_PINS.json", 1 << 20)["sha256"],
+         "psi_source_sha256": PSI_SHA, "environment_identity_sha256": identity(env_raw)["sha256"],
+@@ -212,14 +93,25 @@
+         "normal_status_sha256": identity(raws["status"])["sha256"],
+         "archive_sha256": outer_check["archive_record"]["sha256"],
+         "archive_manifest_sha256": outer_check["manifest"]["sha256"],
+-        "normal_complete_exit0": True, "complete_archive_verified": True,
++        "original_G_status": "FAILED", "original_G_exit_code": 1,
++        "readonly_job_id": audited["normal"]["job_id"],
++        "readonly_normal_status_sha256": identity(audited["normal"]["raws"]["status"])["sha256"],
++        "readonly_source_manifest_sha256": audited["source_manifest_sha256"],
++        "readonly_result_sha256": audited["result_identity"]["sha256"],
++        "readonly_archive_sha256": audited["archive"]["archive_record"]["sha256"],
++        "readonly_complete_exit0": True, "complete_archive_verified": True,
+         "all_source_words_verified": True, "all_generation_before_targets_verified": True,
+         "all_target_sources_verified": True, "all_actual_return_captures_verified": True,
+         "hardware_cost_calibrated": False}
+     save(output / "ACTUAL_HARD_ADMISSION.json", admission)
+     admission_raw = read(output / "ACTUAL_HARD_ADMISSION.json", 262144)
+-    summary = {"schema": "ndu.actor72.generation-consumption-readback.v2", "passed": True,
++    summary = {"schema": "ndu.actor72.composed-generation-consumption-readback.v1", "passed": True,
+         "normal_job_id": job, "generation_root": str(generation),
++        "original_G_status": "FAILED", "original_G_exit_code": 1,
++        "readonly_job_id": audited["normal"]["job_id"],
++        "readonly_result": audited["result_identity"], "readonly_archive": audited["archive"],
++        "readonly_source_manifest_sha256": audited["source_manifest_sha256"],
++        "original_C_actual_calls": 0,
+         "outer_archive": outer_check, "science_archive": science_check,
+         "capture_rows": capture_rows, "source_members": len(generation_sf),
+         "executor_members": len(generation_ef), "hard_projection_sha256": projection,
+--- original/source/runner/a72_success.py
++++ composed/source/runner/a72_success.py
+@@ -6,6 +6,8 @@
+ 
+ def validate(science, role, source_sha, commit, source_files):
+     science = Path(science)
++    if role != "consume":
++        raise ValueError("This profile has no generation entry")
+     def take(name): return json.loads(read(science / name, 16 << 20))
+     result, process, after, close = take("RESULT.json"), take("PROCESS.json"), take("SOURCE_AFTER.json"), take("CLOSE_RETURN.original.json")
+     if (result.get("passed") is not True or result.get("role") != role
+@@ -15,6 +17,24 @@
+             or after != {"files": source_files, "unchanged": True}
+             or close.get("status") != "ACKNOWLEDGED_COMPLETE"):
+         raise ValueError("Actual child return, finalized process and unchanged frozen source")
++    composed = take("prior_generation/GENERATION_ADMISSION_READBACK.json")
++    admission = take("prior_generation/ACTUAL_HARD_ADMISSION.json")
++    if (result.get("schema") != "ndu.actor72.composed-consumer-result.v1"
++            or result.get("evidence_is_composed") is not True or result.get("original_G_status") != "FAILED"
++            or composed.get("schema") != "ndu.actor72.composed-generation-consumption-readback.v1"
++            or composed.get("passed") is not True or composed.get("original_G_status") != "FAILED"
++            or composed.get("original_G_exit_code") != 1 or composed.get("original_C_actual_calls") != 0
++            or admission.get("schema") != "ndu.actor72.composed-hard-admission.v1"
++            or admission.get("original_G_status") != "FAILED" or admission.get("original_G_exit_code") != 1
++            or admission.get("readonly_complete_exit0") is not True
++            or admission.get("readonly_job_id") == admission.get("normal_job_id")
++            or admission.get("readonly_job_id") != composed.get("readonly_job_id")
++            or admission.get("readonly_source_manifest_sha256") != composed.get("readonly_source_manifest_sha256")
++            or admission.get("readonly_result_sha256") != composed["readonly_result"]["sha256"]
++            or admission.get("readonly_archive_sha256") != composed["readonly_archive"]["archive_record"]["sha256"]
++            or admission.get("archive_sha256") != composed["outer_archive"]["archive_record"]["sha256"]
++            or "normal_complete_exit0" in admission):
++        raise ValueError("Separate original failure and complete readonly success remain explicit")
+     if (science / "FAILURE.json").exists() or (science / "records" / "STORAGE_FAILURE.json").exists():
+         raise ValueError("A retained failure cannot become successful admission")
+     frame = record(science / "records" / close["file"]["name"], 768 << 20)
+--- original/source/runner/a72g_readback.py
++++ composed/source/runner/a72g_readback.py
+@@ -51,7 +51,7 @@
+     summaries, selected, bank_rows, actual_returns = {}, {}, [], Counter()
+     for name, cap in read_captures(Path(records), names):
+         m = cap["manifest"]
+-        summaries[name] = {"manifest_sha256": m["manifest_sha256"],
++        summaries[name] = {"manifest_sha256": m["frame"]["manifest_sha256"],
+             "frame_sequence": m["frame_sequence"], "capture_sequence": m["capture_sequence"]}
+         called = m["computation_returned"]
+         if called is not None and called.get("role") == "actual_return_before_any_assert":
+--- original/source/runner/run_composed_consumer.py
++++ composed/source/runner/run_composed_consumer.py
+@@ -0,0 +1,190 @@
++"""Independent composed consumer; no generation branch or replay entry."""
++import time
++ENTERED = time.monotonic()
++import argparse
++import importlib
++import json
++import os
++from pathlib import Path
++import resource
++import shutil
++import sys
++import traceback
++sys.dont_write_bytecode = True
++SOURCE = Path(__file__).resolve().parents[1]
++sys.path[:0] = [str(SOURCE / p) for p in ("runner", "source", "vendor")]
++from actor72_io import manifest, save, write, read, record, preserve, write_all, error_row
++
++
++def imported_sources(files):
++    result = {}
++    for name, module in sorted(sys.modules.copy().items()):
++        p = getattr(module, "__file__", None)
++        if p is None: continue
++        p = Path(p).resolve()
++        if p.is_relative_to(SOURCE):
++            rel = p.relative_to(SOURCE).as_posix()
++            if rel not in files or record(p, 1 << 20) != files[rel]:
++                raise ValueError("Actual imported source differs from complete frozen closure")
++            result[name] = {"relative": rel, **files[rel]}
++    if any(n == "torch" or n.startswith("transformers") or n == "native_weighted_adapter" for n in sys.modules):
++        raise ValueError("No foundation/native-C0 dependency in the hard producer or CE-only consumer")
++    return result
++
++
++def main():
++    parser = argparse.ArgumentParser()
++    parser.add_argument("--role", choices=("consume",), required=True)
++    for name in ("source-manifest", "executor-manifest", "published-commit"):
++        parser.add_argument("--" + name, required=True)
++    for name in ("profile-root", "output"):
++        parser.add_argument("--" + name, required=True, type=Path)
++    parser.add_argument("--generation-binding", type=Path)
++    parser.add_argument("--generation-binding-sha256")
++    args = parser.parse_args(); out = args.output
++    if out.parent != SOURCE.parent or not out.is_absolute() or out.name != "science":
++        raise ValueError("Owned new science sibling of copied source")
++    os.umask(0o077); out.mkdir(parents=False, exist_ok=False)
++    error = None; errors = []; passed = False; sf = None; store = None; meter = None
++    consumer = None; kernel = None; runtime = None; before = None; lock = None
++    close = None; readback = None; work_start = None; work_seconds = None; finish_attempted = False
++    setup = {"source": False, "environment": False, "study_returned": False,
++             "group_closed": False, "complete_readback": False, "prior_generation_admitted": False}
++    try:
++        sf = manifest(SOURCE, "SOURCE_MANIFEST.json", args.source_manifest); setup["source"] = True
++        protocol = json.loads(read(SOURCE / "PROTOCOL.json", 1 << 20))
++        from a72g_contract import RESOURCES
++        if (protocol["resources"] != RESOURCES or protocol["role_names"] != ["consume"]
++                or protocol["schema"] != "ndu.actor72.composed-recovery.protocol.v1"):
++            raise ValueError("Frozen two-stage resource and role contract")
++        if args.generation_binding is None or args.generation_binding_sha256 is None:
++            raise ValueError("Composed C requires the two actual evidence layers and their identity")
++        seconds = RESOURCES["consumer_work_seconds"]
++        raw_cap = RESOURCES["consumer_raw_cap_bytes"]
++        resource.setrlimit(resource.RLIMIT_AS, (RESOURCES["address_space_bytes"],) * 2)
++        resource.setrlimit(resource.RLIMIT_CPU, (seconds + 6, seconds + 7))
++        resource.setrlimit(resource.RLIMIT_FSIZE, (RESOURCES["science_archive_cap_bytes"],) * 2)
++        resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
++        allowed = sorted(os.sched_getaffinity(0))
++        if not allowed: raise ValueError("An allowed CPU is required")
++        os.sched_setaffinity(0, {allowed[0]})
++        limits = {"affinity_before": allowed, "affinity_after": sorted(os.sched_getaffinity(0)),
++            "limits": {n: list(resource.getrlimit(getattr(resource, n))) for n in
++                       ("RLIMIT_AS", "RLIMIT_CPU", "RLIMIT_FSIZE", "RLIMIT_CORE")}}
++        save(out / "LIMITS_RETURN_BEFORE_ASSERT.json", limits)
++        if limits["affinity_after"] != [allowed[0]]: raise ValueError("Single CPU affinity")
++        disk = shutil.disk_usage(out)
++        save(out / "DISK_RETURN_BEFORE_ASSERT.json", {"free": disk.free, "minimum": RESOURCES["minimum_free_disk_bytes"]})
++        if disk.free < RESOURCES["minimum_free_disk_bytes"]: raise ValueError("Original fixed 3GiB reserve")
++        runtime = importlib.import_module("natural400_runtime")
++        lock = json.loads(read(SOURCE / "bindings" / "ENVIRONMENT_LOCK.json", 65536))
++        save(out / "ENVIRONMENT_PREFLIGHT.json", runtime.preflight(lock))
++        import numpy as np
++        before = runtime.before(lock, np); save(out / "ENVIRONMENT_BEFORE.json", before)
++        setup["environment"] = True
++        from n4_retention import Store
++        from n4_return_pack import PURE_PROFILE
++        work_start = time.monotonic()
++        if args.role == "consume":
++            from a72_prior_generation import admit_generation
++            raw = read(args.generation_binding, 65536)
++            admitted = admit_generation(SOURCE, args.profile_root, raw, args.generation_binding_sha256,
++                out / "prior_generation", args.source_manifest, args.executor_manifest, args.published_commit)
++            setup["prior_generation_admitted"] = True
++        remaining = seconds - (time.monotonic() - work_start)
++        if remaining <= 0: raise TimeoutError("Fixed role work budget, including completed-source admission")
++        store = Store(out / "records", pure_profile=PURE_PROFILE, seconds=remaining, raw_cap=raw_cap)
++        from a72_consumer import run_consumer, compute_once, verify_consumer
++        tree, emitted, scored, admission_raw, admission_sha, prior_report = admitted
++        consumer = run_consumer(tree, emitted, scored, admission_raw, admission_sha, store)
++        kernel = compute_once(consumer, tree, emitted, scored, admission_raw, admission_sha)
++        setup["study_returned"] = True
++        save(out / "KERNEL_RESULT.original.json", kernel)
++        save(out / "CAPTURE_LOCATORS.json", {"names": consumer["recorder"].names})
++        finish_attempted = True; consumer["recorder"].finish()
++        close = store.close(); setup["group_closed"] = True
++        save(out / "CLOSE_RETURN.original.json", close)
++        readback = verify_consumer(store.root, consumer, close)
++        save(out / "CONSUMER_COMPLETE_READBACK.json", readback)
++        setup["complete_readback"] = True
++        work_seconds = time.monotonic() - work_start
++        if work_seconds >= seconds: raise TimeoutError("All returns and complete readback exceed the frozen role budget")
++        save(out / "IMPORTED_SOURCES.json", imported_sources(sf))
++        result = {"schema": "ndu.actor72.composed-consumer-result.v1", "passed": True, "role": args.role,
++            "source_manifest_sha256": args.source_manifest, "published_commit": args.published_commit,
++            "kernel_file": record(out / "KERNEL_RESULT.original.json", 16 << 20),
++            "readback_capture_count": readback["captures_read"], "work_wall_seconds": work_seconds,
++            "setup": setup, "actual_normal_archive_separately_required": True,
++            "automatic_adoption": False, "new_compile_runs": 0, "original_G_status": "FAILED",
++            "evidence_is_composed": True}
++        save(out / "RESULT.json", result); passed = True
++    except BaseException as caught:
++        error = {"type": type(caught).__name__, "message": str(caught),
++                 "traceback": traceback.format_exc(), "setup": dict(setup)}
++        try: save(out / "FAILURE.json", error)
++        except BaseException as e: error_row(errors, "failure_retention", e)
++        try: write_all(2, (error["traceback"] + "\n").encode())
++        except BaseException as e: error_row(errors, "stderr", e)
++    finally:
++        if not finish_attempted:
++            finish_attempted = True
++            try:
++                if meter is not None: meter.finish()
++                elif consumer is not None: consumer["recorder"].finish()
++            except BaseException as e: error_row(errors, "final_actual_ledger", e)
++        if store is not None and not store.close_attempted:
++            try: close = store.close()
++            except BaseException as e: error_row(errors, "group_close", e)
++        counts = None
++        if meter is not None:
++            try:
++                counts = meter.record()
++                save(out / "ACTUAL_COUNTS.json", {"counts": counts, "setup": setup, "planned_is_not_actual": True})
++                if not (out / "FINAL_CALL_INDEX.original.json").exists():
++                    save(out / "FINAL_CALL_INDEX.original.json", meter.final_index())
++            except BaseException as e: error_row(errors, "actual_counts", e)
++        elif consumer is not None:
++            try:
++                r = consumer["recorder"]
++                counts = {"trace": r.counts, "capture_names": r.names,
++                          "pending": list(r.pending), "failed": r.failed}
++                save(out / "ACTUAL_COUNTS.json", {"counts": counts, "setup": setup, "planned_is_not_actual": True})
++            except BaseException as e: error_row(errors, "consumer_actual_counts", e)
++        if store is not None:
++            for name, get in (("RETENTION_TIMING.json", store.timing_report),
++                              ("CLOSE_PREFIX.original.json", lambda: store.close_report)):
++                try: save(out / name, get())
++                except BaseException as e: error_row(errors, name, e)
++        if before is not None:
++            try: save(out / "ENVIRONMENT_AFTER.json", runtime.after(lock, before))
++            except BaseException as e: error_row(errors, "environment_after", e)
++        try:
++            after = manifest(SOURCE, "SOURCE_MANIFEST.json", args.source_manifest)
++            save(out / "SOURCE_AFTER.json", {"files": after, "unchanged": sf == after})
++            if sf != after: raise ValueError("Frozen scientific source changed")
++            save(out / "IMPORTED_SOURCES_AFTER.json", imported_sources(after))
++        except BaseException as e: error_row(errors, "source_after", e)
++        usage = resource.getrusage(resource.RUSAGE_SELF)
++        process = {"status": "PASSED" if passed and error is None and not errors else "FAILED",
++            "role": args.role, "error": error, "finalization_errors": list(errors), "setup": setup,
++            "scientific_return_received": kernel is not None, "actual_counts": counts,
++            "work_wall_seconds": work_seconds, "wall_before_archive": time.monotonic() - ENTERED,
++            "user_cpu_seconds": usage.ru_utime, "system_cpu_seconds": usage.ru_stime,
++            "max_rss_kib": usage.ru_maxrss, "normal_complete_exit0_separately_required": True}
++        try: save(out / "PROCESS.json", process)
++        except BaseException as e: error_row(errors, "process_retention", e)
++        try: archive = preserve(out, out.parent / "science.original.zip", 1536 << 20)
++        except BaseException as e:
++            error_row(errors, "science_archive", e); archive = {"preservation_passed": False, "within_fixed_cap": False}
++        passed = passed and error is None and not errors and archive["preservation_passed"] and archive["within_fixed_cap"]
++        receipt = {"passed": passed, "role": args.role, "error": error, "finalization_errors": list(errors),
++            "archive": archive, "total_wall_seconds": time.monotonic() - ENTERED,
++            "normal_actual_complete_exit0_separately_required": True}
++        try: save(out.parent / "science.RECEIPT.json", receipt)
++        except BaseException as e: error_row(errors, "science_receipt", e); passed = False
++        try: write_all(1, (json.dumps(receipt, sort_keys=True) + "\n").encode())
++        except BaseException as e: error_row(errors, "stdout", e); passed = False
++    return 0 if passed and not errors else 1
++
++
++if __name__ == "__main__": sys.exit(main())
+--- original/source/source/actor72_hard_cache.py
++++ composed/source/source/actor72_hard_cache.py
+@@ -1,6 +1,6 @@
+ """v2 actual-hard cache admission; no old Tree factory or model replay.
+ 
+-Externally verified normal/archive evidence is mandatory.  These ordinary
++Original failed G plus successful complete independent readback evidence is mandatory.  These ordinary
+ provenance fields are not unforgeable capabilities.  Only the actor's 72 words
+ may vary after preparation; all targets, physical states and hard moments stay
+ fixed.  Preparing this cache never calls a codec, target source, C0, or head.
+@@ -74,29 +74,39 @@
+         "target_law_scope", "fee_scope", "uniform_context_prior", "nonactor_identity",
+         "initial_mode", "tree_identity", "hard_projection_sha256", "captures", "normal_job_id",
+         "normal_status_sha256", "archive_sha256", "archive_manifest_sha256",
+-        "normal_complete_exit0", "complete_archive_verified", "all_source_words_verified",
++        "original_G_status", "original_G_exit_code", "readonly_job_id",
++        "readonly_normal_status_sha256", "readonly_source_manifest_sha256",
++        "readonly_result_sha256", "readonly_archive_sha256", "readonly_complete_exit0",
++        "complete_archive_verified", "all_source_words_verified",
+         "all_generation_before_targets_verified", "all_target_sources_verified",
+         "all_actual_return_captures_verified", "hardware_cost_calibrated"}
+     if type(a) is not dict or set(a) != required:
+-        raise ValueError("Exact complete v2 actual hard admission fields")
+-    if (a["schema"] != "ndu.actor72.hard-cache-admission.v2" or a["profile"] != PROFILE
++        raise ValueError("Exact complete composed-recovery admission fields")
++    if (a["schema"] != "ndu.actor72.composed-hard-admission.v1" or a["profile"] != PROFILE
+             or a["core_profile"] != core.PROFILE or a["split"] != "train"
+             or a["context_ids"] != ["original-bank-train-8", "original-bank-train-9"]
+             or a["target_law_scope"] != TARGET_SCOPE or a["fee_scope"] != FEE_SCOPE
+             or a["uniform_context_prior"] is not True or a["hardware_cost_calibrated"] is not False
+             or a["psi_source_sha256"] != PSI_SHA):
+         raise ValueError("Actual source, law, context and normative fee scopes")
+-    for k in ("normal_complete_exit0", "complete_archive_verified", "all_source_words_verified",
++    if (a["original_G_status"] != "FAILED" or a["original_G_exit_code"] != 1
++            or a["readonly_job_id"] == a["normal_job_id"]):
++        raise ValueError("Original producer failure and distinct successful readback")
++    for k in ("readonly_complete_exit0", "complete_archive_verified", "all_source_words_verified",
+               "all_generation_before_targets_verified", "all_target_sources_verified",
+               "all_actual_return_captures_verified"):
+         if a[k] is not True:
+-            raise ValueError("Uncompleted actual producer evidence: " + k)
++            raise ValueError("Uncompleted composed evidence: " + k)
+     for k in ("source_manifest_sha256", "source_pins_sha256", "psi_source_sha256",
+               "environment_identity_sha256", "normal_status_sha256", "archive_sha256",
+-              "archive_manifest_sha256", "hard_projection_sha256"):
++              "archive_manifest_sha256", "hard_projection_sha256", "readonly_normal_status_sha256",
++              "readonly_source_manifest_sha256", "readonly_result_sha256", "readonly_archive_sha256"):
+         sha(a[k], k)
+     if type(a["normal_job_id"]) is not str or not a["normal_job_id"] or len(a["normal_job_id"]) > 128:
+-        raise ValueError("Actual completed producer normal job")
++        raise ValueError("Actual original producer normal job")
++    if (type(a["readonly_job_id"]) is not str or not a["readonly_job_id"]
++            or len(a["readonly_job_id"]) > 128):
++        raise ValueError("Actual successful independent readback normal job")
+     if (a["tree_identity"] != tree.identity or a["nonactor_identity"] != nonactor_identity(tree.owner)
+             or a["initial_mode"] != tree.owner.initial_weights.mode
+             or a["hard_projection_sha256"] != retained_hard_projection_digest(tree, emitted, scored)):
+--- original/execution/EXECUTOR_MANIFEST.json
++++ composed/execution/EXECUTOR_MANIFEST.json
+@@ -1,21 +1,21 @@
+ {
+   "files": {
+     "PLAN.json": {
+-      "bytes": 1168,
+-      "sha256": "3cc70530a615c61407eb66ebad174361f866ea4e6d9fc3097035127466c14bd7"
++      "bytes": 1330,
++      "sha256": "fc020b38efe0544899ed9dd6683ff7da281ab156610063e3591679f618aeee05"
+     },
+     "a72_success.py": {
+-      "bytes": 4391,
+-      "sha256": "1681a0eec9d179a571c12d14ee35a3ecfa3a1b02b81abce133899b552e33c512"
++      "bytes": 6120,
++      "sha256": "b74e81038bf97345e1f0b360bb4f156e719d6d44e7f9eacb51916e46cba70b7d"
+     },
+     "actor72_io.py": {
+       "bytes": 10177,
+       "sha256": "d0bcb897b150d4ff37a7d3a394889feefa09c2e4c7ba90174cdf67dcd42f7b37"
+     },
+-    "execute_actor72.py": {
+-      "bytes": 12979,
+-      "sha256": "65b1f5091aa1a3252411fa2c214f9d82464a6314c902a8389b5b48d44f03ccc6"
++    "execute_composed_consumer.py": {
++      "bytes": 12795,
++      "sha256": "931b57c33fd1cb26af22ec98247e0e47af5d0a50f476103d5ed5aea1b38fc80e"
+     }
+   },
+-  "schema": "ndu.actor72.executor-manifest.v2"
++  "schema": "ndu.actor72.composed-executor.v1"
+ }
+--- original/execution/PLAN.json
++++ composed/execution/PLAN.json
+@@ -1,7 +1,13 @@
+ {
+-  "C_requires_successful_G_and_independent_root_publication": true,
+   "automatic_retry": false,
+-  "profile_root": "/home/qian-qi/work/ndu-learned8-native-real-tree-29c21622-20261226-v1/followup_actor72_hard_generation_v1/full_profile_v2",
++  "captures": 72,
++  "events": 2,
++  "frames": 74,
++  "new_C_calls": 35,
++  "new_generation_codec_target_C0_FD_updates": 0,
++  "original_failed_G_plus_full_successful_readonly_required": true,
++  "parameter_bar_words": 72,
++  "profile_root": "/home/qian-qi/work/ndu-learned8-native-real-tree-29c21622-20261226-v1/followup_actor72_hard_generation_v1/composed_recovery_consumer_v1",
+   "python": "/usr/bin/python3.14",
+   "resources": {
+     "address_space_bytes": 2147483648,
+@@ -23,10 +29,9 @@
+     "science_archive_cap_bytes": 1610612736
+   },
+   "role_names": [
+-    "generate",
+     "consume"
+   ],
+-  "schema": "ndu.actor72.hard-profile.execution.v2",
+-  "science_entry": "runner/run_actor72.py",
+-  "source_manifest_sha256": "3f70d9e082908ad0166e1dbcf7d3eca99f77945b3f8591fe6301348f0033328b"
++  "schema": "ndu.actor72.composed-recovery.execution.v1",
++  "science_entry": "runner/run_composed_consumer.py",
++  "source_manifest_sha256": "8b6d01faf34bcc445998721fae66f702ef3f8ab842711d1160fc6d8cc0dfe2f6"
+ }
+--- original/execution/a72_success.py
++++ composed/execution/a72_success.py
+@@ -6,6 +6,8 @@
+ 
+ def validate(science, role, source_sha, commit, source_files):
+     science = Path(science)
++    if role != "consume":
++        raise ValueError("This profile has no generation entry")
+     def take(name): return json.loads(read(science / name, 16 << 20))
+     result, process, after, close = take("RESULT.json"), take("PROCESS.json"), take("SOURCE_AFTER.json"), take("CLOSE_RETURN.original.json")
+     if (result.get("passed") is not True or result.get("role") != role
+@@ -15,6 +17,24 @@
+             or after != {"files": source_files, "unchanged": True}
+             or close.get("status") != "ACKNOWLEDGED_COMPLETE"):
+         raise ValueError("Actual child return, finalized process and unchanged frozen source")
++    composed = take("prior_generation/GENERATION_ADMISSION_READBACK.json")
++    admission = take("prior_generation/ACTUAL_HARD_ADMISSION.json")
++    if (result.get("schema") != "ndu.actor72.composed-consumer-result.v1"
++            or result.get("evidence_is_composed") is not True or result.get("original_G_status") != "FAILED"
++            or composed.get("schema") != "ndu.actor72.composed-generation-consumption-readback.v1"
++            or composed.get("passed") is not True or composed.get("original_G_status") != "FAILED"
++            or composed.get("original_G_exit_code") != 1 or composed.get("original_C_actual_calls") != 0
++            or admission.get("schema") != "ndu.actor72.composed-hard-admission.v1"
++            or admission.get("original_G_status") != "FAILED" or admission.get("original_G_exit_code") != 1
++            or admission.get("readonly_complete_exit0") is not True
++            or admission.get("readonly_job_id") == admission.get("normal_job_id")
++            or admission.get("readonly_job_id") != composed.get("readonly_job_id")
++            or admission.get("readonly_source_manifest_sha256") != composed.get("readonly_source_manifest_sha256")
++            or admission.get("readonly_result_sha256") != composed["readonly_result"]["sha256"]
++            or admission.get("readonly_archive_sha256") != composed["readonly_archive"]["archive_record"]["sha256"]
++            or admission.get("archive_sha256") != composed["outer_archive"]["archive_record"]["sha256"]
++            or "normal_complete_exit0" in admission):
++        raise ValueError("Separate original failure and complete readonly success remain explicit")
+     if (science / "FAILURE.json").exists() or (science / "records" / "STORAGE_FAILURE.json").exists():
+         raise ValueError("A retained failure cannot become successful admission")
+     frame = record(science / "records" / close["file"]["name"], 768 << 20)
+--- original/execution/execute_composed_consumer.py
++++ composed/execution/execute_composed_consumer.py
+@@ -0,0 +1,193 @@
++"""One bounded normal child, complete successful or failed original preservation."""
++import time
++ENTERED = time.monotonic()
++import argparse
++import json
++import os
++from pathlib import Path
++import re
++import shutil
++import signal
++import subprocess
++import sys
++import traceback
++sys.dont_write_bytecode = True
++sys.path.insert(0, str(Path(__file__).resolve().parent))
++from actor72_io import read, record, save, write, manifest, copy_members, preserve, write_all, error_row, identity
++from a72_success import validate
++
++
++def _hex(value, length):
++    if type(value) is not str or re.fullmatch("[0-9a-f]{%d}" % length, value) is None:
++        raise ValueError("Complete lowercase published identity")
++
++
++def publication(raw, role, commit, source_sha, executor_sha, generation_sha):
++    p = json.loads(raw)
++    keys = {"schema", "commit", "tree", "source_manifest_sha256", "executor_manifest_sha256",
++        "authorize_once", "source_full_readback_passed", "original_failed_G_preserved",
++        "independent_full_readback_success_verified", "numerical_math_unchanged",
++        "generation_input_binding_sha256", "automatic_retry", "automatic_adoption", "new_compile_runs"}
++    if type(p) is not dict or set(p) != keys:
++        raise ValueError("Exact new composed-consumer publication")
++    _hex(p["tree"], 40)
++    if (role != "consume" or p["schema"] != "ndu.actor72.composed-recovery.publication.v1"
++            or p["commit"] != commit or p["source_manifest_sha256"] != source_sha
++            or p["executor_manifest_sha256"] != executor_sha
++            or p["authorize_once"] != "first_composed_consumer_q1"
++            or p["generation_input_binding_sha256"] != generation_sha
++            or any(p[k] is not True for k in ("source_full_readback_passed", "original_failed_G_preserved",
++                "independent_full_readback_success_verified", "numerical_math_unchanged"))
++            or p["automatic_retry"] is not False or p["automatic_adoption"] is not False
++            or p["new_compile_runs"] != 0):
++        raise ValueError("Once-only independent source and complete composed-evidence authorization")
++    return p
++
++
++def main():
++    parser = argparse.ArgumentParser()
++    parser.add_argument("--role", choices=("consume",), required=True)
++    for name in ("source", "executor", "output", "publication"):
++        parser.add_argument("--" + name, type=Path, required=True)
++    for name in ("source-manifest", "executor-manifest", "published-commit", "publication-sha256"):
++        parser.add_argument("--" + name, required=True)
++    parser.add_argument("--generation-binding", type=Path)
++    parser.add_argument("--generation-binding-sha256")
++    args = parser.parse_args()
++    source, executor, out = args.source, args.executor, args.output
++    profile_root = source.parent
++    errors = []; error = None; sf = ef = None; created = False; child = None
++    process = receipt = checked = None; passed = False
++    try:
++        if (not all(p.is_absolute() for p in (source, executor, out, args.publication))
++                or source.name != "source" or executor != profile_root / "execution"
++                or out != profile_root / "first_composed_consumer_q1"
++                or any(p.is_symlink() for p in (source, executor, out, profile_root))):
++            raise ValueError("Exact separate-role source/execution/new-output layout")
++        os.umask(0o077); out.mkdir(parents=False, exist_ok=False); created = True
++        _hex(args.published_commit, 40); _hex(args.source_manifest, 64)
++        _hex(args.executor_manifest, 64); _hex(args.publication_sha256, 64)
++        if args.role == "consume":
++            if args.generation_binding != profile_root / "ROOT_COMPOSED_GENERATION_BINDING.json":
++                raise ValueError("Frozen external post-normal input binding location")
++            _hex(args.generation_binding_sha256, 64)
++        elif args.generation_binding is not None or args.generation_binding_sha256 is not None:
++            raise ValueError("Generation cannot consume a prior cache or target binding")
++        sf = manifest(source, "SOURCE_MANIFEST.json", args.source_manifest)
++        ef = manifest(executor, "EXECUTOR_MANIFEST.json", args.executor_manifest)
++        plan = json.loads(read(executor / "PLAN.json", 1 << 20))
++        protocol = json.loads(read(source / "PROTOCOL.json", 1 << 20))
++        if (plan["schema"] != "ndu.actor72.composed-recovery.execution.v1"
++                or protocol["schema"] != "ndu.actor72.composed-recovery.protocol.v1"
++                or plan["source_manifest_sha256"] != args.source_manifest
++                or plan["resources"] != protocol["resources"] or plan["profile_root"] != str(profile_root)
++                or plan["science_entry"] != "runner/run_composed_consumer.py"
++                or plan["role_names"] != ["consume"]):
++            raise ValueError("Independent composed consumer execution contract")
++        policy = protocol["resources"]
++        pub_raw = read(args.publication, 262144)
++        write(out / "PUBLICATION.original.json", pub_raw)
++        if identity(pub_raw)["sha256"] != args.publication_sha256:
++            raise ValueError("Actual publication original words")
++        pub = publication(pub_raw, args.role, args.published_commit, args.source_manifest,
++                          args.executor_manifest, args.generation_binding_sha256)
++        generation_copy = None
++        if args.role == "consume":
++            raw = read(args.generation_binding, 65536)
++            write(out / "GENERATION_BINDING.original.json", raw)
++            if identity(raw)["sha256"] != args.generation_binding_sha256:
++                raise ValueError("Actual approved completed-generation binding")
++            generation_copy = out / "GENERATION_BINDING.original.json"
++        disk = shutil.disk_usage(out)
++        save(out / "OUTER_ADMISSION.json", {"role": args.role, "free_bytes": disk.free,
++            "minimum_free_bytes": policy["minimum_free_disk_bytes"], "publication": pub,
++            "scientific_child_started": False, "original_normal_job_id": os.environ.get("HEPTA_RUNTIME_JOB_ID")})
++        if disk.free < policy["minimum_free_disk_bytes"]:
++            raise ValueError("Original three-GiB disk admission; no automatic retry")
++        lock = json.loads(read(source / "bindings" / "ENVIRONMENT_LOCK.json", 65536))
++        python = lock["python"]["path"]
++        if python != "/usr/bin/python3.14" or record(Path(python), 64 << 20) != {k: lock["python"][k] for k in ("bytes", "sha256")}:
++            raise ValueError("Already-installed frozen ROG interpreter")
++        frozen = copy_members(source, out / "source", sf, "SOURCE_MANIFEST.json")
++        copy_members(executor, out / "execution", ef, "EXECUTOR_MANIFEST.json")
++        command = [python, "-I", "-B", str(frozen / "runner/run_composed_consumer.py"),
++            "--role", args.role, "--source-manifest", args.source_manifest,
++            "--executor-manifest", args.executor_manifest, "--published-commit", args.published_commit,
++            "--profile-root", str(profile_root), "--output", str(out / "science")]
++        if generation_copy is not None:
++            command += ["--generation-binding", str(generation_copy),
++                        "--generation-binding-sha256", args.generation_binding_sha256]
++        env = os.environ.copy()
++        for name in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMEXPR_NUM_THREADS"):
++            env[name] = "1"
++        env["PYTHONDONTWRITEBYTECODE"] = "1"
++        timeout = policy["consumer_child_wait_seconds"]
++        request = {"command": command, "cwd": str(out), "timeout_seconds": timeout,
++            "environment": {k: env[k] for k in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS",
++                                               "NUMEXPR_NUM_THREADS", "PYTHONDONTWRITEBYTECODE")},
++            "role": args.role, "automatic_retry": False, "one_child_only": True,
++            "source_manifest_sha256": args.source_manifest, "publication": pub}
++        save(out / "CHILD_REQUEST.original.json", request)
++        start = time.monotonic(); timed_out = False
++        with (out / "stdout.original").open("xb") as stdout, (out / "stderr.original").open("xb") as stderr:
++            child = subprocess.Popen(command, cwd=out, env=env, stdout=stdout, stderr=stderr, start_new_session=True)
++            save(out / "CHILD_START.original.json", {"pid": child.pid, "command": command})
++            try: exit_code = child.wait(timeout=timeout)
++            except subprocess.TimeoutExpired:
++                timed_out = True; os.killpg(child.pid, signal.SIGKILL); exit_code = child.wait()
++            finally:
++                stdout.flush(); stderr.flush(); os.fsync(stdout.fileno()); os.fsync(stderr.fileno())
++        process = {"exit_code": exit_code, "timed_out": timed_out, "wall_seconds": time.monotonic() - start,
++            "stdout": record(out / "stdout.original"), "stderr": record(out / "stderr.original"),
++            "actual_normal_complete_durable_exit0_separately_required": True}
++        save(out / "CHILD_PROCESS.original.json", process)
++        if exit_code != 0 or timed_out: raise RuntimeError("Actual child did not complete successfully")
++        receipt = json.loads(read(out / "science.RECEIPT.json", 16 << 20))
++        if (receipt.get("passed") is not True or receipt.get("role") != args.role or receipt.get("error") is not None
++                or receipt.get("finalization_errors") != []
++                or receipt["archive"].get("preservation_passed") is not True
++                or receipt["archive"].get("full_member_sha_and_eof_crc_checked") is not True
++                or receipt["archive"]["archive_record"] != record(out / "science.original.zip", policy["science_archive_cap_bytes"])):
++            raise ValueError("Original completed scientific archive and failure-free finalization")
++        checked = validate(out / "science", args.role, args.source_manifest, args.published_commit, sf)
++        save(out / "SUCCESS_RETURN_BEFORE_ASSERT.json", checked)
++        if checked.get("passed") is not True: raise ValueError("Independent actual saved-result gate")
++        passed = True
++    except BaseException as caught:
++        error = {"type": type(caught).__name__, "message": str(caught), "traceback": traceback.format_exc()}
++        if child is not None and child.poll() is None:
++            try: os.killpg(child.pid, signal.SIGKILL); child.wait()
++            except BaseException as e: error_row(errors, "stop_started_child", e)
++        if created:
++            try: save(out / "FAILURE.json", error)
++            except BaseException as e: error_row(errors, "failure_retention", e)
++        try: write_all(2, (error["traceback"] + "\n").encode())
++        except BaseException as e: error_row(errors, "stderr", e)
++    finally:
++        if created:
++            try:
++                sa = manifest(source, "SOURCE_MANIFEST.json", args.source_manifest)
++                ea = manifest(executor, "EXECUTOR_MANIFEST.json", args.executor_manifest)
++                if sf is not None and sf != sa: raise ValueError("Published source changed")
++                if ef is not None and ef != ea: raise ValueError("Published executor changed")
++                save(out / "SOURCE_AFTER.json", {"science": sa, "executor": ea, "unchanged": sf == sa and ef == ea})
++            except BaseException as e: error_row(errors, "source_after", e)
++            try: save(out / "OUTER_RESULT.json", {"passed_before_archive": passed, "role": args.role,
++                "error": error, "finalization_errors": list(errors), "child": process,
++                "science_receipt": receipt, "success_validation": checked})
++            except BaseException as e: error_row(errors, "outer_result", e)
++            try: archive = preserve(out, out.with_name(out.name + ".original.zip"), 2 << 30)
++            except BaseException as e:
++                error_row(errors, "outer_archive", e); archive = {"preservation_passed": False, "within_fixed_cap": False}
++            passed = passed and error is None and not errors and archive["preservation_passed"] and archive["within_fixed_cap"]
++            final = {"passed": passed, "role": args.role, "archive": archive, "error": error,
++                "finalization_errors": list(errors), "total_wall_seconds": time.monotonic() - ENTERED,
++                "normal_actual_complete_durable_exit0_separately_required": True}
++            try: save(out.with_name(out.name + ".OUTER_RECEIPT.json"), final)
++            except BaseException as e: error_row(errors, "outer_receipt", e); passed = False
++            try: write_all(1, (json.dumps(final, sort_keys=True) + "\n").encode())
++            except BaseException as e: error_row(errors, "stdout", e); passed = False
++    return 0 if passed and not errors else 1
++
++
++if __name__ == "__main__": sys.exit(main())

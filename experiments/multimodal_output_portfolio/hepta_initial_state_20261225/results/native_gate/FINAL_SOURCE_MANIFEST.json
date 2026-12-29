@@ -1,0 +1,141 @@
+{
+  "schema": "hepta-hcsn-native-final-source-v1",
+  "tested_commit": "bc902fb7edb8f3683705db73e3eb57fa94ec2fae",
+  "files": [
+    {
+      "path": "codex-rs/hepta-neuron/examples/hcsn_qvi_initial_state_probe.rs",
+      "bytes": 4897,
+      "sha256": "2c9854da79bd2dc9f1eb317b6621ee371ff7f8bb88454c2b3cae105a3942e38d",
+      "git_blob": "6e3b7a1e3bb42ae362dd90b503cea80610233882",
+      "changed_after_tests": true,
+      "lines": 124
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/hcsn_qvi.rs",
+      "bytes": 18739,
+      "sha256": "540d06d0bb38d1e5bf8ffcbdc10fadfcfbf7c782286b5c060a03290372f15d00",
+      "git_blob": "bf8a50aa595d30513303ee744c6fcbcf6ecc2890",
+      "changed_after_tests": false,
+      "lines": 552
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/hcsn_qvi_initial_state.rs",
+      "bytes": 14325,
+      "sha256": "07f4146785c4e8454941d26cdb27e852c447433c38daa1bc410a853686be8696",
+      "git_blob": "82eeeef9dcb37ea12a63dea18b5f8c391f5eef1d",
+      "changed_after_tests": true,
+      "lines": 371
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/hcsn_qvi_initial_state_tests.rs",
+      "bytes": 14216,
+      "sha256": "562f2a85983012aabc14ed8a2fdff9aa6f33703091664f2acf70affaaae6011f",
+      "git_blob": "12286c16ea0b90839695a53c6f6c1c1c441a9909",
+      "changed_after_tests": true,
+      "lines": 388
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/lib.rs",
+      "bytes": 17868,
+      "sha256": "75314dce22e1590e8a8b149a0218fc727e27082e85eebd3fda63b81de246e8d2",
+      "git_blob": "93c54bbd78bbd388baed067008e6a0e979d2f499",
+      "changed_after_tests": false,
+      "lines": 469
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/hepta_initial_state_20261225/NATIVE_INITIAL_STATE_ZH.md",
+      "bytes": 5520,
+      "sha256": "4ede29af5363e657327be60977291330c495827f72b916a2cb8f0fb5b8b9a272",
+      "git_blob": "aba9246dde3cfc883cc8a0d6cb5b4623a9fab853",
+      "changed_after_tests": false,
+      "lines": 99
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/hepta_initial_state_20261225/make_native_probe_inputs.py",
+      "bytes": 1783,
+      "sha256": "7451bdc8597d0ca545739a694f0710ac1f2067c2cc691a4fdbbdaa622cc7fcc8",
+      "git_blob": "09fc924ce880f9236bcf23ba11366de89c4037b5",
+      "changed_after_tests": false,
+      "lines": 40
+    }
+  ],
+  "locks_and_build_files": [
+    {
+      "path": "codex-rs/Cargo.lock",
+      "bytes": 419825,
+      "sha256": "7fb40fdd6a468b3fde0dd359b1740ffa945fcc8f2f5149e045102ed8cae2119a",
+      "matches_base": true,
+      "matches_before_change": true,
+      "unchanged_after_fix_fmt": true
+    },
+    {
+      "path": "MODULE.bazel.lock",
+      "bytes": 1750757,
+      "sha256": "0e69d65397445cb33f2b811d46d221099452059e76433598586d646f7d8e6f29",
+      "matches_base": true,
+      "matches_before_change": true,
+      "unchanged_after_fix_fmt": true
+    },
+    {
+      "path": "codex-rs/hepta-neuron/Cargo.toml",
+      "bytes": 495,
+      "sha256": "1ebe7dcf2b82b8143aa298059afff3ea17ee76f7c6140aae41d099bed5031c48",
+      "matches_base": true,
+      "matches_before_change": true,
+      "unchanged_after_fix_fmt": true
+    },
+    {
+      "path": "codex-rs/hepta-neuron/BUILD.bazel",
+      "bytes": 662,
+      "sha256": "72535de3943fd1cf8b9595c7a005afb03158251a67bf7a8a3301ad87c7206b25",
+      "matches_base": true,
+      "matches_before_change": true,
+      "unchanged_after_fix_fmt": true
+    }
+  ],
+  "dependency_changes": false,
+  "bazel_lock_update_required": false,
+  "formatting_gates": [
+    {
+      "step": "scoped_fix",
+      "command": [
+        "just",
+        "fix",
+        "-p",
+        "codex-hepta-neuron"
+      ],
+      "started_at_utc": "2026-12-25T09:14:46.517954+00:00",
+      "finished_at_utc": "2026-12-25T09:14:59.243011+00:00",
+      "elapsed_seconds": 12.725054777925834,
+      "exit_code": 0
+    },
+    {
+      "step": "repository_fmt",
+      "command": [
+        "just",
+        "fmt"
+      ],
+      "started_at_utc": "2026-12-25T09:14:59.243490+00:00",
+      "finished_at_utc": "2026-12-25T09:14:59.485021+00:00",
+      "elapsed_seconds": 0.24155108397826552,
+      "exit_code": 0
+    },
+    {
+      "step": "committed_source_fmt",
+      "command": [
+        "just",
+        "fmt",
+        "--base",
+        "fa830a2aaed5dad8676ca69c9ca782984bcb1a30"
+      ],
+      "started_at_utc": "2026-12-25T09:22:52.804992+00:00",
+      "finished_at_utc": "2026-12-25T09:22:57.388801+00:00",
+      "elapsed_seconds": 4.5838061911053956,
+      "exit_code": 0
+    }
+  ],
+  "tests_rerun_after_fix_or_fmt": false,
+  "unrelated_formatter_paths_restored": [],
+  "git_diff_check_exit": 0,
+  "post_test_diff_numstat": "28\t11\tcodex-rs/hepta-neuron/examples/hcsn_qvi_initial_state_probe.rs\n70\t22\tcodex-rs/hepta-neuron/src/hcsn_qvi_initial_state.rs\n211\t60\tcodex-rs/hepta-neuron/src/hcsn_qvi_initial_state_tests.rs\n"
+}

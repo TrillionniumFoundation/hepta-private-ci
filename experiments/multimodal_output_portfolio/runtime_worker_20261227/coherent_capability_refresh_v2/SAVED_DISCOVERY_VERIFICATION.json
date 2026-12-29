@@ -1,0 +1,163 @@
+{
+  "all_four_documents_complete_next_cursor_null": true,
+  "artifacts": {
+    "backend": {
+      "bytes": 1843,
+      "path": "/workspace/scratch/29c21622cfa1/repo_audit_runtime_capability_refresh_v2/HIA_BACKEND.original.json",
+      "sha256": "8014880ee9d746896b56ca255831d2722a47cc2a93364eb5a5ef70e4bad6c8ee"
+    },
+    "language": {
+      "bytes": 56879,
+      "path": "/workspace/scratch/29c21622cfa1/repo_audit_runtime_capability_refresh_v2/HIA_LANGUAGE.original.md",
+      "sha256": "3f273509a0c488fd98889cb446a795f03cd30a9b05b7832f5eb45151429fea65"
+    },
+    "manifest": {
+      "bytes": 7048,
+      "path": "/workspace/scratch/29c21622cfa1/repo_audit_runtime_capability_refresh_v2/HIA_MANIFEST.original.json",
+      "sha256": "d05cf5c78bed8da1cb9486f307097e4a2303780dd76da1c7ee44bafbee08969c"
+    },
+    "registry": {
+      "bytes": 16056,
+      "path": "/workspace/scratch/29c21622cfa1/repo_audit_runtime_capability_refresh_v2/HIA_REGISTRY.original.json",
+      "sha256": "7786dd8b4f789cd85ecb2002e8f43ce77f5396aebf1075e402699f7599ecb835"
+    }
+  },
+  "backend_profile": "hepta.hia.program.direct-linux-x86_64.v1",
+  "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+  "composite_schemas": [
+    "hepta.hia.composite.v1",
+    "hepta.hia.composite.v2",
+    "hepta.hia.composite.v3",
+    "hepta.hia.composite.v4"
+  ],
+  "documentation_discrepancies": [
+    "Registry includes composite.v4; language prose and version table enumerate only v1/v2/v3.",
+    "Language target table broadly says v1-v8 on listed targets, while a later sentence explicitly rejects AArch64/RV64 v8 emission. Installed backend is explicitly direct Linux x86-64; cross-target v8 not inferred."
+  ],
+  "external_abi": "integer/bool scalar inputs, at most one scalar/unit result",
+  "installation": {
+    "backend_sha256": "929d12c5e99c8df5cc8c138aad7e9d527560b31dd8953126beec0a2920f0febe",
+    "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+    "worker_sha256": "7f767953145e722f4cf62cbb4e3617fa2f9b388f3940ad926b5bb9a7309ae642"
+  },
+  "instruction_catalog_sha256_separate_domain": "ca5e51df74cd7cc7ad8eeb1354c98a403f1278a115c9016ccb88ca0a627f7f10",
+  "language_document_excerpts": {
+    "AArch64 and RV64 v8 emission": [
+      {
+        "line": 622,
+        "text": "Primitive v8 additionally emits on Linux x86-64. AArch64 and RV64 v8 emission"
+      }
+    ],
+    "These targets admit primitive v1": [
+      {
+        "line": 616,
+        "text": "These targets admit primitive v1–v8 through the same standalone verification"
+      }
+    ],
+    "all three versions": [
+      {
+        "line": 109,
+        "text": "`composite_versions` list describes all three versions. Primitive input retains"
+      }
+    ],
+    "floats and 32-bit word models": [
+      {
+        "line": 407,
+        "text": "atomics, MMIO, floats and 32-bit word models remain excluded from standalone"
+      }
+    ],
+    "full_seven_deliverables_complete": [
+      {
+        "line": 827,
+        "text": "Its `full_seven_deliverables_complete` and historical"
+      }
+    ]
+  },
+  "new_native_or_compiler_calls": 0,
+  "new_service_calls_in_this_verifier": 0,
+  "opcodes": [
+    "bit.and",
+    "bit.not",
+    "bit.or",
+    "bit.xor",
+    "bool.and",
+    "bool.not",
+    "bool.or",
+    "borrow.mut",
+    "borrow.read",
+    "buffer.copy",
+    "buffer.copy_range",
+    "buffer.fill",
+    "buffer.fill_range",
+    "buffer.len",
+    "buffer.load",
+    "buffer.move_within",
+    "buffer.new",
+    "buffer.store",
+    "buffer.swap",
+    "buffer.try_new",
+    "call",
+    "chain.empty",
+    "chain.head_mut",
+    "chain.head_read",
+    "chain.is_empty",
+    "chain.pop",
+    "chain.try_push",
+    "compare.eq",
+    "compare.ge",
+    "compare.gt",
+    "compare.le",
+    "compare.lt",
+    "compare.ne",
+    "const",
+    "int.add.checked",
+    "int.add.wrap",
+    "int.cast",
+    "int.div.checked",
+    "int.mul.checked",
+    "int.mul.wrap",
+    "int.neg.checked",
+    "int.rem.checked",
+    "int.shl.checked",
+    "int.shr.checked",
+    "int.sub.checked",
+    "int.sub.wrap",
+    "loan.end",
+    "owner.drop",
+    "owner.move",
+    "select"
+  ],
+  "passed_metadata_identity_checks": true,
+  "primitive_schemas": [
+    "hepta.hia.program.v1",
+    "hepta.hia.program.v2",
+    "hepta.hia.program.v3",
+    "hepta.hia.program.v4",
+    "hepta.hia.program.v5",
+    "hepta.hia.program.v6",
+    "hepta.hia.program.v7",
+    "hepta.hia.program.v8"
+  ],
+  "profiles_are_from_one_manifest_and_installation": true,
+  "schema": "repo-audit.saved-hia-discovery-completeness.v1",
+  "scope": "Saved discovery bytes and manifest/profile coherence only; no native execution admission or source implementation proof.",
+  "target": "x86_64-unknown-linux-gnu",
+  "types": [
+    "bool",
+    "buffer",
+    "chain",
+    "i16",
+    "i32",
+    "i64",
+    "i8",
+    "isize",
+    "mutbuf",
+    "readbuf",
+    "u16",
+    "u32",
+    "u64",
+    "u8",
+    "unit",
+    "usize"
+  ]
+}

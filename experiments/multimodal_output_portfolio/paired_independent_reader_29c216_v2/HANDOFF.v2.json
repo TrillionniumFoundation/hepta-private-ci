@@ -1,0 +1,102 @@
+{
+  "schema": "paired.saved-reader.recovery-v2.handoff",
+  "state": "FROZEN_SOURCE_ONLY_READY_FOR_ROOT_REVIEW_AND_SOLE_RUN",
+  "canonical_root": "/workspace/scratch/29c21622cfa1/runtime_hia_paired_v2_actual_reader_recovery_v2",
+  "not_old_lost_reader_bytes": true,
+  "reader_run": false,
+  "candidate_imports": 0,
+  "new_scientific_calls": 0,
+  "H_calls": 0,
+  "Git_ref_writes": 0,
+  "source_manifest": {
+    "path": "SOURCE_MANIFEST.json",
+    "bytes": 3323,
+    "sha256": "5549e845f2f5412df7a31febaf9aa2dc4fc85bc5a72a1229c461062e63184414",
+    "git_blob": "079eb59676e9c1b7da9ccaeb62e24ae3faa45307"
+  },
+  "source_packet": {
+    "path": "SOURCE_PACKET.json",
+    "bytes": 213681,
+    "sha256": "eb55569c7ea9e74052046fd93c9dd07c5d4a3757fdef082d21a7c076c124e8a8",
+    "git_blob": "6f4fdda5a4f930b44714c71dde617a6799a9ddbf"
+  },
+  "source_zip": {
+    "path": "SOURCE.original.zip",
+    "bytes": 55302,
+    "sha256": "a7ebecccd36376dc65c703d889750addb6c33edcd136b435d83b77694f3c5521",
+    "git_blob": "3cbd08572b503140dd2bf95441e8585e86e5acf6",
+    "members": 23
+  },
+  "immutable_blob_index": {
+    "path": "BLOB_INDEX_FINAL.json",
+    "git_blob": "867e7f4197a79d358cb78100e72996ea2bfda2a1",
+    "current_files": 33,
+    "root_must_use_final_not_partial_stage_indexes": true
+  },
+  "source_payloads": 22,
+  "Python_AST_compile_only": 14,
+  "installer_AST_compile_only": 1,
+  "inert_original_functions_AST_equal": 13,
+  "exact_registry_types": 27,
+  "original_science_source": "aed075ee31475f603c4fad3d3669e054fc97183d0a8dca43ef5ba4021ab2dbbe",
+  "original_science_job": "1a2b9edeecc-49c7-1bbb",
+  "actual_source_and_archives_unchanged": true,
+  "complete_readback_scope": {
+    "original_archives": 3,
+    "source_members_in_each_original": 187,
+    "Recorder_requests_and_returns_each": 4732,
+    "full_hard_payloads": 640,
+    "terminal_provider_returns": 40,
+    "lower_inner_requests_and_returns_each": 200,
+    "native_wire_requests_and_returns_each": 42,
+    "native_VJP": 8,
+    "nonstderr_native_callbacks": 167,
+    "original_checkpoint_arrays": 58,
+    "same_before_static_payloads": 128,
+    "candidate_functions_executed_by_reader": 0,
+    "native_LINEARIZE": 32
+  },
+  "required_next_steps_by_root": [
+    "Review all14 new reader modules and supplied original source ABI bindings; this revision is not automatically approved by the lost11-module reader review.",
+    "Persist final immutable blobs through root-owned tree/commit/ref. All33 indexed files already have exact create_blob results.",
+    "Create-only transfer PREPARE_SOURCE.py to the declared sibling control path and SOURCE_PACKET.json to the declared sibling packet path under /home/qian-qi/work.",
+    "Execute only NORMAL_PREPARE_REQUEST.json for source materialization and14 AST checks; retain complete actual normal/status/streams and static archive.",
+    "After review fill only saved_data_readback=true in ROOT_BINDING.template.json, save its actual SHA, and substitute that SHA in NORMAL_AUDIT_REQUEST.template.json.",
+    "Root alone executes the one read-only audit. Three original science archives remain at their exact already-known ROG paths; no scientific replay or large archive download is required."
+  ],
+  "resource_caps": {
+    "cpu_count": 1,
+    "CPU_soft_hard_seconds": [
+      1300,
+      1400
+    ],
+    "AS_bytes": 2147483648,
+    "work_wall_seconds": 1500,
+    "finalization_seconds": 90,
+    "normal_seconds": 1620,
+    "raw_output_and_ZIP_each_bytes": 100663296,
+    "success_or_runtime_guaranteed": false
+  },
+  "preservation": {
+    "all_original_ZIP_members_SHA_CRC_EOF": true,
+    "all_CAS_and_graph_nodes_pools_aliases": true,
+    "all_full_native_original_words": true,
+    "streaming_archive_checks": true,
+    "full_original_science_archives_copied_into_compact_audit": false,
+    "those_three_archives_remain_required_original_evidence": true,
+    "all_negative_metric_results_retained": true,
+    "new_holdout_or_generalization_claim": false,
+    "same_normal_retry_or_scientific_restart": false
+  },
+  "prefreeze_revisions": [
+    "saved_tools dictionary comparison was made order-insensitive exactly like original dict equality, while raw CAS preserves all actual insertion order. Earlier source blob c70693e5 remains immutable; final8fc0ce89 applies.",
+    "audit_once directory creation and final receipt now fsync every new parent entry; earlier441f56e4 remains immutable, finalba1dd15c applies.",
+    "Stage02 alternate JSON key-order blob d1529b56 is not the local index; exact stage02 blob635d3201 and final index867e7f41 identify their actual bytes."
+  ],
+  "delivery_metadata_revision": "v2: corrected the LINEARIZE field spelling only; frozen source and original HANDOFF.json unchanged",
+  "supersedes_delivery_metadata": {
+    "path": "HANDOFF.json",
+    "bytes": 4578,
+    "sha256": "06e5c50435d31ef147add98d8e1324d37e6ccd291a8293987196a84286b6433f"
+  }
+}

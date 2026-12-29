@@ -1,0 +1,24 @@
+{
+  "fault_fixture_executions": 0,
+  "files": [
+    {
+      "bytes": 5749,
+      "path": "/home/qian-qi/work/ndu-bsde-gradient-readback-29c21622-20261225-v1/revision_v2_pending/readback.py",
+      "sha256": "b47a93512163090c3e69ea78a09e413ff334982d6a5b81dafbfea1187c540f05"
+    },
+    {
+      "bytes": 552,
+      "path": "/home/qian-qi/work/ndu-bsde-gradient-readback-29c21622-20261225-v1/revision_v2_pending/STATUS_ONLY.patch",
+      "sha256": "1878fdcb0b6ec24e6e149ac54bf3ea93f610c2f8c3f89b4ba1adc4022d8c3d3e"
+    }
+  ],
+  "finding": "After saved RESULT status=0, a completion print exception entered except but failed to reset status; failed reader could exit0.",
+  "fix": "Set status=1 immediately at except entry; no changed numerical computation, tolerance, dimensions or resources.",
+  "initial_manifest_sha256": "d650212b33afa5f1793c4ce3250cf331f0ddf4a4be24691e0f28ccf9435f4a77",
+  "initial_readback_sha256": "f9148d9b1fd77cca9c6ebfe42c81706a057a9c10bae4cc6ff083d0b3cbfc4bd1",
+  "new_source_manifest_sha256": "0f0b24f0dbf33cc87056bf06eac03fa6b793e37481b65c18bf1b6340827f0380",
+  "original_candidate_preserved": true,
+  "reader_executions": 0,
+  "scientific_calls": 0,
+  "status": "complete_candidate_v2_ready_for_review"
+}

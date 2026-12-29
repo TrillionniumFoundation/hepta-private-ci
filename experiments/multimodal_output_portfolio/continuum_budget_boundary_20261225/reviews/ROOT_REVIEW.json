@@ -1,0 +1,56 @@
+{
+  "schema": "hepta.continuum-budget.boundary-root-review.v1",
+  "result": "reviewed under the explicit compact periodic spatial and inward budget-control assumptions",
+  "source_sha256": "2a0caee6c7b35f671eb72e30f5a6f69472543eb17d4c6b3e0774919decfe521b",
+  "source_bytes": 17128,
+  "initial_source_full_read_bytes": 16480,
+  "final_clarification_diff_full_read_bytes": 1090,
+  "proof_sections_rechecked_after_revision": [
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "assumptions": [
+    "compact fixed action set; bounded uniformly spatially Lipschitz physical coefficients on periodic space",
+    "strictly positive bounded budget consumption rate; no budget diffusion",
+    "nonnegative bounded r,k,alpha and bounded running fee",
+    "common bounded uniformly continuous stop/terminal reward; physical stop resources reserved before continuation balance B",
+    "uniform G bounds g and every retained discrete g_h",
+    "strong relative upper-budget test contract or continuous boundary trace when appropriate"
+  ],
+  "mathematical_points_reviewed": [
+    "bounded truncated BSDE representation and driver estimates",
+    "uniform zero-budget and terminal continuity estimates",
+    "proper operator with tanh-squared structural bound",
+    "inward-budget strict barrier for continuous closed-domain comparison",
+    "explicit upper-semicontinuous boundary-jump counterexample",
+    "strong closed relative jet comparison with CIL8.3 local time-jet condition and endpoint trace limitation",
+    "discrete expected duration, positive interpolation, zero-budget consistency and budget interpolation error"
+  ],
+  "clarifications_requested_and_applied": [
+    "B=0 stop is a mathematical contract after reserving hard stopping resources, not a free physical decoder",
+    "discrete stability M uses a common bound on g and g_h"
+  ],
+  "primary_verification": [
+    {
+      "url": "https://www.math.stonybrook.edu/~blaine/UsersGuide.pdf",
+      "scope": "Read Theorem8.3, locally compact sets, condition8.5 and comparison structure."
+    },
+    {
+      "url": "https://soner.princeton.edu/sites/g/files/toruqf4216/files/soner/files/2-soner-siam-86-i.pdf",
+      "scope": "Read bounded uniformly continuous constrained-solution definitions; deterministic first-order theorem not substituted for this diffusion proof."
+    },
+    {
+      "url": "https://idengyf.github.io/teaching/KPQ.pdf",
+      "scope": "Read scalar Lipschitz BSDE comparison and linearization, including Theorem2.2."
+    }
+  ],
+  "not_established": [
+    "continuous scaling of actual400-coordinate QVI and reset/first-passage dynamics",
+    "comparison for unbounded stochastic-target auxiliary budget control Gamma",
+    "actual implementation boundary consistency or independent real-model benefit"
+  ],
+  "new_numerical_or_model_executions": 0
+}

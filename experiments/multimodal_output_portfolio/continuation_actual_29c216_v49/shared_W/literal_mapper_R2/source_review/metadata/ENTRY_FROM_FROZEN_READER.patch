@@ -1,0 +1,135 @@
+--- inherited/ENTRY.py
++++ ENTRY.py
+@@ -1,4 +1,4 @@
+-"""Root-run independent saved TRIAL admission; no producer/NumPy imports."""
++"""Bounded saved-byte J-priority extraction; no interval/model/native calls."""
+ from pathlib import Path
+ import argparse
+ import os
+@@ -8,7 +8,9 @@
+ import traceback
+ 
+ PACKAGE=Path(__file__).resolve().parent
++DEPENDENCY=PACKAGE/'dependencies/trial_reader'
+ sys.dont_write_bytecode=True
++sys.path.insert(0,str(DEPENDENCY/'source'))
+ sys.path.insert(0,str(PACKAGE/'source'))
+ from reader_io import Deadline,Writer,Archive,directory,read_file,require,pin,json_bytes,seal_output,MiB,canonical
+ from inert_json import parse_json
+@@ -21,6 +23,8 @@
+ import trial_native
+ import trial_objective
+ import trial_counts
++import extract_contract as C
++from trial_literal import map_trial
+ 
+ 
+ def main():
+@@ -34,26 +38,34 @@
+     p=argparse.ArgumentParser()
+     for name in ('input','input-sha','source-sha','output'): p.add_argument('--'+name,required=True)
+     args=p.parse_args()
++    require(PACKAGE==C.REMOTE/'source_package' and Path(args.output)==C.OUTPUT,
++            'Fixed independent source/output namespace; no overwrite or dynamic arm')
+     output=directory(Path(args.output),exclusive=True)
++    space=os.statvfs(output.parent)
++    require(space.f_bavail*space.f_frsize>=512*MiB,'At least512MiB for complete saved outputs and ZIP')
+     writer=Writer(output/'reader',deadline.check)
+     error=None; closing_errors=[]; archive=None; result=None; report=None; saved={}
+     try:
+         writer.json('REQUEST.json',vars(args))
+         source_before=admission.source(PACKAGE,args.source_sha,deadline.check)
+         writer.json('SOURCE_BEFORE.json',source_before)
++        inherited_before=admission.source(DEPENDENCY,C.READER_SOURCE,deadline.check)
++        writer.json('INHERITED_READER_BEFORE.json',inherited_before)
+         raw_input=read_file(Path(args.input),2*MiB,deadline.check)
+         writer.write('INPUT.original.json',raw_input)
+-        require(pin(raw_input)['sha256']==args.input_sha,'Root-bound complete actual input')
+-        data,arm,raw_normal,original=admission.inputs(PACKAGE,raw_input,deadline.check,writer.write)
+-        writer.json('NORMAL_ADMISSION.json',normal.verify(raw_normal,arm,data['binding']['sha256'],
+-                                                         original['receipt'],writer.write))
++        require(pin(raw_input)==C.INPUT_PIN and args.input_sha==C.INPUT_PIN['sha256'],
++                'Only the already preserved J-priority input')
++        data,arm,raw_normal,original=admission.inputs(DEPENDENCY,raw_input,deadline.check,writer.write)
++        require(arm['name']=='jpriority' and arm['source']==C.TRIAL_SOURCE,'Only this observed trial')
++        normal_report=normal.verify(raw_normal,arm,data['binding']['sha256'],original['receipt'],writer.write)
++        writer.json('NORMAL_ADMISSION.json',normal_report)
+         archive=Archive(Path(arm['root'])/'trial_once_v1/ORIGINALS.zip',data['archive'],
+                         original['archive_report'],deadline.check)
+         writer.json('FULL_ARCHIVE_READBACK.json',{'archive':data['archive'],'members':archive.hashes,
+             'member_count':len(archive.infos),'expanded_bytes':archive.expanded_bytes,
+             'all_member_SHA_CRC_EOF_checked':True,'original_archive_modified':False})
+         admission.stage_identity(arm,data,original,archive)
+-        writer.json('SOURCE_RELATION.json',admission.source_relation(PACKAGE,arm,archive,
++        writer.json('SOURCE_RELATION.json',admission.source_relation(DEPENDENCY,arm,archive,
+                                                                     deadline.check,writer.write))
+         public={'BINDING.original.json','REQUEST.json','SOURCE_BEFORE.json','DISK_BEFORE.json',
+                 'ADMISSION.json','RESULT.json','RETENTION_CLOSE.json','SOURCE_AFTER.json','PROCESS.json'}
+@@ -76,20 +88,53 @@
+         rows,nodes,hard,saved['generation']=trial_generation.verify(ret,original['binding'],point,
+             baseline,tickets,original['result'],arm)
+         scalars,saved['native']=trial_native.verify(ret,original['binding'],rows,nodes)
+-        producer_mf=parse_json(read_file(PACKAGE/('references/'+arm['name']+'.SOURCE_MANIFEST.original.json'),
++        producer_mf=parse_json(read_file(DEPENDENCY/('references/'+arm['name']+'.SOURCE_MANIFEST.original.json'),
+                                         2*MiB,deadline.check))
+         provider_sha=producer_mf['files']['dependencies/same_point/dependencies/hard_gc/source/gh_terminal.py']['sha256']
+         saved['objective']=trial_objective.verify(ret,original['binding'],point,baseline,rows,nodes,
+             hard,scalars,original['result'],arm,provider_sha)
+         saved['decision']=trial_objective.decision(ret,point,baseline,project,original['result'],arm)
+         saved['counts']=trial_counts.verify(ret,original['result'])
+-        writer.json('SAVED_CAUSAL_JOINS.json',saved)
++        verified_pin=writer.json('SAVED_CAUSAL_JOINS.json',saved)
++        baseline_raw=read_file(PACKAGE/'originals/BASELINE_STRICT_INPUT.original.json',
++                               C.LITERAL_CAP,deadline.check,C.BASELINE_LITERAL_PIN)
++        baseline_map_raw=read_file(PACKAGE/'originals/BASELINE_LITERAL_SOURCE_MAP.original.json',
++                                   C.MAPPING_CAP,deadline.check,C.BASELINE_MAPPING_PIN)
++        writer.write('baseline/STRICT_INPUT.original.json',baseline_raw)
++        writer.write('baseline/LITERAL_SOURCE_MAP.original.json',baseline_map_raw)
++        literal_raw,mapping_raw=map_trial(ret,data,arm,original,point,baseline,rows,nodes,hard,
++            verified_pin,normal_report,baseline_raw,baseline_map_raw,provider_sha)
++        literal_pin=writer.write('generated/TRIAL_LITERAL5.original.json',literal_raw)
++        mapping_pin=writer.write('generated/TRIAL_LITERAL_SOURCE_MAP.json',mapping_raw)
++        draft={'schema':'ndu.shared-W.corner-origin-review.v1',
++            'independent_saved_origin_review_completed':False,
++            'new_model_native_codec_target_calls':0,
++            'same_original_target_law_and_terminal_definitions':True,
++            'same_ordered_two_observations':True,'same_fee_values_and_positions':True,
++            'baseline_input':C.BASELINE_LITERAL_PIN,'trial_input':literal_pin,
++            'actual_baseline_literal_mapping':C.BASELINE_MAPPING_PIN,
++            'actual_trial_literal_mapping':mapping_pin,
++            'actual_trial_saved_reader_result':verified_pin,
++            'baseline_producer_manifest_sha256':C.POINT_SOURCE,
++            'trial_producer_manifest_sha256':C.TRIAL_SOURCE,
++            'root_review_originals':None,
++            'definition_note':'same verified scoring semantics; fresh-F and cached-W opaque ids are separately retained',
++            'note':'Root must bind this actual extractor normal/complete ZIP before setting independent review true.'}
++        writer.json('generated/ORIGIN_REVIEW.draft.json',draft)
+         archive.stable()
+         source_after=admission.source(PACKAGE,args.source_sha,deadline.check)
+         writer.json('SOURCE_AFTER.json',source_after)
+-        require(source_after==source_before,'Exact independent reader source unchanged')
+-        result={'schema':'ndu.shared-W.independent-saved-trial-reader.v1','passed_before_archive':True,
+-            'arm':arm['name'],'producer_source':arm['source'],'reader_source':args.source_sha,
++        require(source_after==source_before,'Exact independent extractor source unchanged')
++        inherited_after=admission.source(DEPENDENCY,C.READER_SOURCE,deadline.check)
++        writer.json('INHERITED_READER_AFTER.json',inherited_after)
++        require(inherited_before==inherited_after,'All original saved-reader files unchanged')
++        result={'schema':C.PROFILE+'.result','passed_before_archive':True,
++            'reused_reader_source':C.READER_SOURCE,
++            'baseline_literal':C.BASELINE_LITERAL_PIN,
++            'literal_input':{'path':str(writer.root/'generated/TRIAL_LITERAL5.original.json'),**literal_pin},
++            'source_mapping':{'path':str(writer.root/'generated/TRIAL_LITERAL_SOURCE_MAP.json'),**mapping_pin},
++            'new_interval_evaluations':0,'old_producer_receipt_synthesized':False,
++            'arm':arm['name'],'producer_source':arm['source'],'extractor_source':args.source_sha,
+             'input':pin(raw_input),'original_archive':data['archive'],'original_binding':data['binding'],
+             'original_result':data['result'],'producer_completed_successfully':True,
+             'all_saved_graphs_checked':True,'full_originals_and_declared_saved_causal_joins_checked':True,
+@@ -125,7 +170,7 @@
+             closing_errors.append({'stage':'complete_reader_archive','error':repr(exc),
+                                    'traceback':traceback.format_exc()})
+         passed=result is not None and error is None and not closing_errors and report is not None
+-        receipt={'schema':'ndu.shared-W.saved-trial-reader-receipt.v1','passed':passed,
++        receipt={'schema':C.PROFILE+'.receipt','passed':passed,
+             'error':error,'closing_errors':closing_errors,'archive':None if report is None else
+                 {k:report[k] for k in ('path','bytes','sha256','member_count','passed')},
+             'new_scientific_calls':0,'automatic_retry':False,

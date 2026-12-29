@@ -1,0 +1,8 @@
+{
+  "scope": "Root read-only review code only",
+  "first_attempt_source_sha256": "e51b322fa3a985af21a61b3963689761fd32b1412f246d5d4e64db959662af95",
+  "reason": "Two original fields are verified-object cardinalities, 622 arrays and 686 byte objects; the first reviewer incorrectly required boolean True. The original scientific files were not changed.",
+  "original_science_replayed": false,
+  "second_attempt_source_sha256": "f696259138a72386d911174e4cc0fbc775100dc8c6ada0cf597cc6604b1e359d",
+  "second_reason": "Saved copy fees depend on context input byte counts. The reviewer incorrectly copied row 0 fee to all rows. Corrected to nonnegative saved copy tariff equal across all arms of the same row; total fee and exact net remain independently recomputed. No source tariff recalibration or model replay."
+}

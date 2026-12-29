@@ -1,0 +1,7 @@
+{
+  "checks": 350,
+  "error": "AttributeError(\"'NoneType' object has no attribute 'read_text'\")",
+  "new_candidate_imports": 0,
+  "passed": false,
+  "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/29c21622cfa1/runtime_hia_main_0b508_remaining_v1/audit_metadata_joins_v1.py\", line 188, in <module>\n    try:result=run()\n               ^^^^^\n  File \"/workspace/scratch/29c21622cfa1/runtime_hia_main_0b508_remaining_v1/audit_metadata_joins_v1.py\", line 114, in run\n    ex=j(pre+'execution.json')\n       ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/29c21622cfa1/runtime_hia_main_0b508_remaining_v1/audit_metadata_joins_v1.py\", line 32, in j\n    def j(path): return json.loads(locate(path).read_text())\n                                   ^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'read_text'\n"
+}

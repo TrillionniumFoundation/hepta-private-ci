@@ -1,0 +1,60 @@
+--- prepare_saved_inputs.py
++++ complete_saved_inputs_v2.py
+@@ -1,4 +1,7 @@
+-"""Source preparation only: copy/hash existing bytes; never import the candidate."""
++"""Explicit completion of byte-copy preparation after retained newline failure.
++Existing identical copies are only reread; new files are create-only.
++Never import a candidate or execute arithmetic qualification.
++"""
+ from pathlib import Path
+ import ast
+ import hashlib
+@@ -18,6 +21,10 @@
+ def write(rel, raw):
+     p = ROOT / rel
+     p.parent.mkdir(parents=True, exist_ok=True)
++    if p.exists():
++        if p.read_bytes() != raw:
++            raise ValueError('existing preparation copy differs; never overwrite')
++        return {'path': rel, **pin(raw)}
+     with p.open('xb') as f:
+         f.write(raw); f.flush(); os.fsync(f.fileno())
+     if p.read_bytes() != raw:
+@@ -97,7 +104,15 @@
+         ('read_documents/BACKEND_PROFILE.original.txt', BRIDGE / 'source_notes/BACKEND_PROFILE.returned.txt'),
+     ]:
+         documents.append({**write(rel, src.read_bytes()), 'source_path': str(src)})
+-    guide = (BRIDGE / 'source_notes/SCALAR_CALL_VALIDATION_GUIDE.returned.txt').read_bytes() + (HIA / 'SCALAR_CALL_VALIDATION_GUIDE_PAGE2.content.original.txt').read_bytes()
++    pages = []
++    for name in ['SCALAR_CALL_VALIDATION_GUIDE_LOGS.original.json', 'SCALAR_CALL_VALIDATION_GUIDE_PAGE2_LOGS_000.original.json']:
++        top = json.loads((HIA / name).read_bytes())
++        normal = json.loads(next(t['text'] for t in top['content'] if t['type'] == 'text'))
++        result = json.loads(normal['stdout']['text'])['response']['result']
++        pages.append(result)
++    if pages[0]['next_cursor'] is None or pages[1]['next_cursor'] is not None or pages[0]['artifact'] != pages[1]['artifact']:
++        raise ValueError('exact two-page artifact chain')
++    guide = b''.join(p['content'].encode() for p in pages)
+     hmanifest = json.loads((HIA / 'MANIFEST.content.original.json').read_bytes())
+     if pin(guide)['sha256'] != hmanifest['resources']['scalar_call_validation_guide']['sha256']:
+         raise ValueError('full validation guide concatenation identity')
+@@ -105,7 +120,10 @@
+                       'sources': [str(BRIDGE / 'source_notes/SCALAR_CALL_VALIDATION_GUIDE.returned.txt'),
+                                   str(HIA / 'SCALAR_CALL_VALIDATION_GUIDE_PAGE2.content.original.txt')]})
+     for name, output in [('LANGUAGE_CATALOG_V9_START.original.json', 'CORE_V9_OPCODE_CATALOG.original.json'),
+-                         ('WORKLOAD_SCHEMA_LOGS.original.json', 'WORKLOAD_SCHEMA.original.json')]:
++                         ('WORKLOAD_SCHEMA_LOGS.original.json', 'WORKLOAD_SCHEMA.original.json'),
++                         ('SCALAR_VALIDATION_PROFILE_LOGS_000.original.json', 'SCALAR_VALIDATION_PROFILE.artifact.json'),
++                         ('TARGET_PROFILE_LOGS_000.original.json', 'TARGET_PROFILE.artifact.json'),
++                         ('COMPILER_PROFILE_LOGS_000.original.json', 'COMPILER_PROFILE.artifact.json')]:
+         data, origin = decode_log(name)
+         documents.append({**write('read_documents/' + output, data), 'origin': origin})
+     put('contracts/INPUT_LOCK.json', {'schema': 'ndu.text-q13-hia.saved-input-lock.v1',
+@@ -114,7 +132,7 @@
+         'copying_saved_bytes_is_not_quantization_or_new_reference_execution': True})
+     put('contracts/DOCUMENT_PINS.json', {'schema': 'ndu.text-q13-hia.document-pins.v1', 'members': documents,
+         'read_as_text_only': True, 'HIA_calls_by_this_preparation': 0})
+-    put('preparation/INPUT_PREPARATION_REPORT.json', {'status': 'SOURCE_ONLY_BYTE_COPY_COMPLETE',
++    put('preparation/INPUT_PREPARATION_REPORT.json', {'status': 'SOURCE_ONLY_BYTE_COPY_COMPLETED_AFTER_EXPLICIT_PREPARATION_FAILURE',
+         'input_members': len(inputs), 'input_bytes': sum(x['bytes'] for x in inputs),
+         'document_members': len(documents), 'document_bytes': sum(x['bytes'] for x in documents),
+         'candidate_imports': 0, 'quantizer_calls': 0, 'Core_execution_calls': 0,

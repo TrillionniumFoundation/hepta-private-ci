@@ -1,0 +1,27 @@
+{
+  "schema": "hepta.cloud-normal-release.root-source-review.v1",
+  "source_manifest_sha256": "343f6b706cfb50376dd05d4244163a02184f49acaa83422058c25edff6011bb9",
+  "files": 30,
+  "all_file_bytes_sha256_match": true,
+  "reviewed_new_executable_modules": [
+    "release_common.py",
+    "release_routes.py",
+    "build_candidate.py",
+    "release_qualification.py",
+    "publish_candidate.py",
+    "normal_operator.mjs",
+    "observe_readiness_once.py"
+  ],
+  "retained_parent_bytes_match_v3_source": true,
+  "normal_colab_validator_reviewed": true,
+  "qualified_offline26_job": "1a2b26b6f4b-d253-2f7c3",
+  "qualified_cases": 26,
+  "qualification_raw_records": 64,
+  "scope": "Normal same-operator release update, full new source and original validator retained; no credential reader or provider bypass.",
+  "activation_contract": "Three separate version-CAS normal h_binary_write operations, one each map/Kaggle/compute; preserve original bytes and stop on unknown result.",
+  "observations": "One qiqian evaluate per provider after actual source publication, candidate build, canonical publication and 3 known activations.",
+  "new_cloud_calls_at_review": 0,
+  "builds_at_review": 0,
+  "production_writes_at_review": 0,
+  "maximum_observation_cli_calls": 2
+}

@@ -1,0 +1,20 @@
+--- audit_metadata_joins_v1.py
++++ audit_metadata_joins_v2.py
+@@ -12,7 +12,7 @@
+ OLD = ROOT.parent / "runtime_hia_latest_hia_main_f62e010_v1"
+ BASE = ROOT / "canonical"
+ R = "research/hcsn_foundation_20261227/"
+-OUT = ROOT / "metadata_readback_v1"
++OUT = ROOT / "metadata_readback_v2"
+ CHECKS = []
+ 
+ def sha(data): return hashlib.sha256(data).hexdigest()
+@@ -110,7 +110,7 @@
+     session_index=j(R+'direct_stem/local_session_v1/ARTIFACT_INDEX.json')
+     session_summary=[]
+     for saved in session_index['runs']:
+-        version=saved['version'];pre=R+'direct_stem/local_session_v1/'+(''if version=='v1'else version+'/')
++        version=saved['version'];pre=R+'direct_stem/local_session_v1/'+{'v1': '', 'v1.1': 'v1_1/', 'v1.2': 'v1_2/'}[version]
+         ex=j(pre+'execution.json')
+         for item in saved['reports']:
+             p=locate(pre+Path(item['path']).name)

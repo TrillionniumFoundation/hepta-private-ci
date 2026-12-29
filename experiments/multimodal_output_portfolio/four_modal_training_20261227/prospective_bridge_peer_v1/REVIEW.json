@@ -1,0 +1,87 @@
+{
+  "blockers": [
+    {
+      "candidate": "source/export_checkpoint_once.py:129-138",
+      "dependency": "runner/mm4_archive.py:105-149",
+      "executed_fault_test": false,
+      "finding": "preserve catches archive failures and returns preservation_passed=false/errors. Exporter checks only a raised exception; after successful checkpoint work this failed return can still produce passed=true,error=null and exit0.",
+      "id": "PBR-01",
+      "minimal_fix": "Keep V1. New revision retains full preserve return and explicitly requires preservation, full verification and no errors before successful receipt/exit. Do not change inherited archive helper.",
+      "severity": "definite success-contract blocker",
+      "source_only_witness": {
+        "current_exit": 0,
+        "current_final_passed": true,
+        "preserve_raises": false,
+        "preserve_return": {
+          "errors": [
+            "archive_create_write_close"
+          ],
+          "full_member_sha_and_eof_crc_checked": false,
+          "preservation_passed": false
+        },
+        "work_passed": true
+      }
+    }
+  ],
+  "candidate_handoff": {
+    "bytes": 4535,
+    "path": "/workspace/scratch/29c21622cfa1/ndu_modal4_prospective_bridge_v1/HANDOFF.json",
+    "sha256": "b6edb13b8181c94669e03c44070fd6cf3ac0909b246293dcab8497e0a92764cc"
+  },
+  "candidate_mutated": false,
+  "full_candidate_members": 16,
+  "identity_checks": {
+    "bytes": 37306,
+    "path": "/workspace/scratch/29c21622cfa1/repo_audit_modal4_prospective_bridge_peer_v1/IDENTITY_CHECKS.json",
+    "sha256": "0692074092700399bb1d3360c9ce0d600c8fb0cf998d014836370156746aa8a9"
+  },
+  "limitations": [
+    "Inherited82 files identity-only except explicitly read dependencies.",
+    "No candidate import, scientific or remoteSTART/Git operation, B new-result read, target/media/embedding/weight read.",
+    "Parent subsequently reports original B failed. No failed B is admitted as success; future recovered B needs explicit revised provenance.",
+    "N7 complete producer and scientific executor/target gate are not implemented by this bridge."
+  ],
+  "outcome": "HOLD_ONE_DEFINITE_ARCHIVE_SUCCESS_BLOCKER",
+  "read_list": {
+    "bytes": 37835,
+    "path": "/workspace/scratch/29c21622cfa1/repo_audit_modal4_prospective_bridge_peer_v1/READ_LIST.json",
+    "sha256": "77d322fa9e5f9c51f5c259eeeaf0d149d6e56005f01d94cbb61d741a456388fc"
+  },
+  "runtime_modules": 7,
+  "schema": "repo-audit.prospective-bridge-source-peer.v1",
+  "scoped_findings": [
+    {
+      "area": "B admission/58 arrays",
+      "conclusion": "Exact original A and successful B normal, six complete typed phases, source-after and two whole archives required. Checkpoint23base+2kernel+3x11 generator/critic arrays; loading checks exact F64 words and seals, no owner initialization. No B actual results read in this source review."
+    },
+    {
+      "area": "Frozen four arms",
+      "conclusion": "Original mask0, development-selected shared static, independently trained Direct static and development-selected mode are fixed before prospective data. No test reranking, repeated arms retained. Full50-menu recomputation is not claimed; selected rows are explicitly validated."
+    },
+    {
+      "area": "Actual forward",
+      "conclusion": "Static runs selected blocks only. Policy common root output/critic followed by actual signed paid physical states feeding readout/head/selected repair; other modal output carry retained. Not a relabelled old21-node Tree."
+    },
+    {
+      "area": "Costs/capacity",
+      "conclusion": "Common root modal/critic, continuation, dynamic entry and selected terminal charges match inherited fee positions. Actual all-branch work is separate from normative one-path fees. Direct has same visible information and generator/critic capacity; fees are not hardware-calibrated."
+    },
+    {
+      "area": "Counts",
+      "conclusion": "119 input calls; conditional28/84 bundles and112/336 payloads; static/policy generation maxima700/2744;896 q steps;28 native LINEARIZE;161 planned native callbacks;24 aggregate CE calls. These are source plans, not actual calls."
+    },
+    {
+      "area": "Typed/targets",
+      "conclusion": "All seven rows/four arms fully retained and byte/typed read back first. verify_all_predictions returns target_release_authorized=false. Future producer/encoder success, source/normal/two-archive independent admission and operator target-release/scoring gates remain missing; a supplied JSON success flag cannot replace them."
+    },
+    {
+      "area": "Sampling/exposure",
+      "conclusion": "P17 four videos each1/8 and P37 three each1/6 give equal participant mass. Two participant clusters, not seven independent participants; no IID claim. Prior whole annotation access, unknown full exposure and pretraining overlap remain explicit."
+    }
+  ],
+  "source_manifest": {
+    "bytes": 2574,
+    "path": "/workspace/scratch/29c21622cfa1/ndu_modal4_prospective_bridge_v1/SOURCE_MANIFEST.json",
+    "sha256": "061bcb73971d2b07e86efe70c6157a0de73d76f7ed585127995ff348f3ca1307"
+  }
+}

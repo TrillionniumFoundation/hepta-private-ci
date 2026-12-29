@@ -1,0 +1,207 @@
+{
+  "actual_counts": {
+    "arithmetic": {
+      "analytic_dot_attempted": 17,
+      "analytic_dot_completed": 17,
+      "central_difference_attempted": 8,
+      "central_difference_completed": 8,
+      "critic_dot_attempted": 3582,
+      "critic_dot_completed": 3582,
+      "critic_fsum_attempted": 18,
+      "critic_fsum_completed": 18
+    },
+    "calls": {
+      "dynamic:actor": {
+        "attempted": 388,
+        "failed": 0,
+        "refused_before_call": 0,
+        "requested": 388,
+        "returned": 388
+      },
+      "dynamic:composed_forward": {
+        "attempted": 388,
+        "failed": 0,
+        "refused_before_call": 0,
+        "requested": 388,
+        "returned": 388
+      },
+      "dynamic:core_owner": {
+        "attempted": 18,
+        "failed": 0,
+        "refused_before_call": 0,
+        "requested": 18,
+        "returned": 18
+      },
+      "dynamic:critic_build": {
+        "attempted": 1,
+        "failed": 0,
+        "refused_before_call": 0,
+        "requested": 1,
+        "returned": 1
+      },
+      "dynamic:critic_evaluate": {
+        "attempted": 18,
+        "failed": 0,
+        "refused_before_call": 0,
+        "requested": 18,
+        "returned": 18
+      },
+      "dynamic:head_owner": {
+        "attempted": 10,
+        "failed": 0,
+        "refused_before_call": 0,
+        "requested": 10,
+        "returned": 10
+      },
+      "dynamic:input_forward": {
+        "attempted": 19,
+        "failed": 0,
+        "refused_before_call": 0,
+        "requested": 19,
+        "returned": 19
+      },
+      "dynamic:input_owner": {
+        "attempted": 8,
+        "failed": 0,
+        "refused_before_call": 0,
+        "requested": 8,
+        "returned": 8
+      },
+      "dynamic:kernel_forward": {
+        "attempted": 185,
+        "failed": 0,
+        "refused_before_call": 0,
+        "requested": 185,
+        "returned": 185
+      },
+      "dynamic:q_initial": {
+        "attempted": 19,
+        "failed": 0,
+        "refused_before_call": 0,
+        "requested": 19,
+        "returned": 19
+      },
+      "dynamic:q_rollout": {
+        "attempted": 370,
+        "failed": 1,
+        "refused_before_call": 0,
+        "requested": 370,
+        "returned": 369
+      },
+      "dynamic:q_step": {
+        "attempted": 5905,
+        "failed": 0,
+        "refused_before_call": 1,
+        "requested": 5906,
+        "returned": 5905
+      },
+      "dynamic:readout_forward": {
+        "attempted": 388,
+        "failed": 0,
+        "refused_before_call": 0,
+        "requested": 388,
+        "returned": 388
+      },
+      "dynamic:tree_forward": {
+        "attempted": 19,
+        "failed": 1,
+        "refused_before_call": 0,
+        "requested": 19,
+        "returned": 18
+      },
+      "reverse:head_pullback": {
+        "attempted": 21,
+        "failed": 0,
+        "refused_before_call": 0,
+        "requested": 21,
+        "returned": 21
+      },
+      "reverse:input_pullback": {
+        "attempted": 1,
+        "failed": 0,
+        "refused_before_call": 0,
+        "requested": 1,
+        "returned": 1
+      },
+      "reverse:kernel_pullback": {
+        "attempted": 10,
+        "failed": 0,
+        "refused_before_call": 0,
+        "requested": 10,
+        "returned": 10
+      },
+      "reverse:q_initial_pullback": {
+        "attempted": 1,
+        "failed": 0,
+        "refused_before_call": 0,
+        "requested": 1,
+        "returned": 1
+      },
+      "reverse:q_pullback": {
+        "attempted": 20,
+        "failed": 0,
+        "refused_before_call": 0,
+        "requested": 20,
+        "returned": 20
+      },
+      "reverse:readout_pullback": {
+        "attempted": 21,
+        "failed": 0,
+        "refused_before_call": 0,
+        "requested": 21,
+        "returned": 21
+      },
+      "reverse:tree_pullback": {
+        "attempted": 1,
+        "failed": 0,
+        "refused_before_call": 0,
+        "requested": 1,
+        "returned": 1
+      },
+      "setup:core_owner": {
+        "attempted": 1,
+        "failed": 0,
+        "refused_before_call": 0,
+        "requested": 1,
+        "returned": 1
+      },
+      "setup:fixture_build": {
+        "attempted": 1,
+        "failed": 0,
+        "refused_before_call": 0,
+        "requested": 1,
+        "returned": 1
+      },
+      "setup:head_owner": {
+        "attempted": 1,
+        "failed": 0,
+        "refused_before_call": 0,
+        "requested": 1,
+        "returned": 1
+      },
+      "setup:input_owner": {
+        "attempted": 1,
+        "failed": 0,
+        "refused_before_call": 0,
+        "requested": 1,
+        "returned": 1
+      }
+    },
+    "last_call_id": 7816,
+    "logging_errors": [],
+    "open_call_ids": []
+  },
+  "message": "Cooperative boundary reached before next operation",
+  "setup_actual": {
+    "fixture_build_attempted": 1,
+    "fixture_build_returned": 1,
+    "numerical_module_import_attempted": true,
+    "numerical_module_import_returned": true,
+    "numpy_import_attempted": true,
+    "numpy_import_returned": true,
+    "storage_gate_attempted": 1,
+    "storage_gate_returned": 1
+  },
+  "traceback": "Traceback (most recent call last):\n  File \"/home/qian-qi/work/ndu-natural400-fullchain-29c21622-20261225-v1/first_qualification_v1/source/run_first_qualification.py\", line 109, in main\n    result=modules[\"qualify_fullchain\"].run(meter,fixture,fixture_capture)\n  File \"/home/qian-qi/work/ndu-natural400-fullchain-29c21622-20261225-v1/first_qualification_v1/source/qualify_fullchain.py\", line 81, in run\n    returned=tree(candidate,meter.case)\n  File \"/home/qian-qi/work/ndu-natural400-fullchain-29c21622-20261225-v1/first_qualification_v1/source/qualify_fullchain.py\", line 28, in tree\n    value=core.forward(owner,fixture[\"embedding\"],fixture[\"packets\"],fixture[\"kernel\"],static=static)\n  File \"/home/qian-qi/work/ndu-natural400-fullchain-29c21622-20261225-v1/first_qualification_v1/source/n4_meter.py\", line 96, in wrapped\n    return self.meter.call(label,original,*args,**kwargs)\n           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/work/ndu-natural400-fullchain-29c21622-20261225-v1/first_qualification_v1/source/n4_meter.py\", line 56, in call\n    try:value=function(*args,**kwargs)\n              ~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/work/ndu-natural400-fullchain-29c21622-20261225-v1/first_qualification_v1/source/natural400_core.py\", line 306, in forward\n    visit((),initial,np.zeros(n,dtype=\"<f8\"))\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/work/ndu-natural400-fullchain-29c21622-20261225-v1/first_qualification_v1/source/natural400_core.py\", line 303, in visit\n    visit(path+((action,sign),),trace.state(TICKS),\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n          reach+logs[:,action]+np.log(mass))\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/work/ndu-natural400-fullchain-29c21622-20261225-v1/first_qualification_v1/source/natural400_core.py\", line 298, in visit\n    trace=q.rollout(owner.body,driven,TICKS,state=state)\n  File \"/home/qian-qi/work/ndu-natural400-fullchain-29c21622-20261225-v1/first_qualification_v1/source/n4_meter.py\", line 96, in wrapped\n    return self.meter.call(label,original,*args,**kwargs)\n           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/work/ndu-natural400-fullchain-29c21622-20261225-v1/first_qualification_v1/source/n4_meter.py\", line 56, in call\n    try:value=function(*args,**kwargs)\n              ~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/work/ndu-natural400-fullchain-29c21622-20261225-v1/first_qualification_v1/source/qvi_batch.py\", line 242, in rollout\n    tick = step(p, current, input_tick)\n  File \"/home/qian-qi/work/ndu-natural400-fullchain-29c21622-20261225-v1/first_qualification_v1/source/n4_meter.py\", line 96, in wrapped\n    return self.meter.call(label,original,*args,**kwargs)\n           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/work/ndu-natural400-fullchain-29c21622-20261225-v1/first_qualification_v1/source/n4_meter.py\", line 34, in call\n    try:self.store.gate()\n        ~~~~~~~~~~~~~~~^^\n  File \"/home/qian-qi/work/ndu-natural400-fullchain-29c21622-20261225-v1/first_qualification_v1/source/n4_retention.py\", line 50, in gate\n    raise RuntimeError(\"Cooperative boundary reached before next operation\")\nRuntimeError: Cooperative boundary reached before next operation\n",
+  "type": "RuntimeError"
+}

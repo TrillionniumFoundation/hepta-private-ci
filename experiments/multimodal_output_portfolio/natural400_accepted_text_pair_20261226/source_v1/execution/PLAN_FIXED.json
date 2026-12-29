@@ -1,0 +1,503 @@
+{
+  "schema": "hepta.natural400.accepted-text.paired-evaluation-plan.v1",
+  "source_manifest": "fce8b3bfe11986e0b01cfcceae9e52422cda33ad7e64510939c38eae16a2234f",
+  "python": "/usr/bin/python3.14",
+  "result_schema": "natural400.accepted-text.same-owner.static8-dynamic8.v1.result",
+  "resources": {
+    "work_seconds": 300,
+    "child_wait_seconds": 420,
+    "outer_deadline_seconds": 480,
+    "normal_operator_seconds": 510,
+    "cpu_percent": 100,
+    "memory_bytes": 4294967296,
+    "nice": 15,
+    "child_limits": {
+      "RLIMIT_CPU": [
+        360,
+        390
+      ],
+      "RLIMIT_AS": [
+        3221225472,
+        3221225472
+      ],
+      "RLIMIT_FSIZE": [
+        2147483648,
+        2147483648
+      ],
+      "RLIMIT_CORE": [
+        0,
+        0
+      ]
+    },
+    "raw_cap": 1073741824,
+    "one_frame_cap": 67108863,
+    "archive_cap": 2147483648,
+    "outer_archive_cap": 4294967296,
+    "min_new_free_disk": 8589934592,
+    "four_thread_vars_one": true,
+    "original_five_C_scan_and_selected_archive_hash_scope_separate": true,
+    "parent_io_deadline_scope": "Admission/wait deadline accounting with late launch check; synchronous parent I/O and scheduling are not hard-real-time bounded.",
+    "resource_claim": "Engineering admission/termination limits, not a proof of universal completion. Raw cap permits one completed bounded frame beyond cap; no subsequent science, exact failure prefix retained.",
+    "archive_policy": "Complete prefix, never truncate to fit a cap; oversize is retained and process remains failed."
+  },
+  "thread_variables": [
+    "OMP_NUM_THREADS",
+    "OPENBLAS_NUM_THREADS",
+    "MKL_NUM_THREADS",
+    "NUMEXPR_NUM_THREADS"
+  ],
+  "bank_root": "/home/qian-qi/work/ndu-risk-418b8fb2-20261225/natural_local_cpu600_v1/inputs/bank_v1",
+  "bank_manifest_sha256": "c7fab5b1b86aef45aa2cadd047f01e097899abeaa6365f806007fc6fb88898fc",
+  "binding_file": {
+    "bytes": 2637,
+    "sha256": "5516586bce8c6c27b1e13f283e8368c931e3500b63fd4b8aa063abe920ec9953"
+  },
+  "binding_canonical_sha256": "aa9e618cf3a99197f3f0fa1771f17d7bb45ee4f0dea4c827a02a74349fbb479a",
+  "C_source_manifest": "700b399fcf9d99fb59ea0511bba01151e2c8014869a3c1c7495e08627997caec",
+  "environment_lock": {
+    "bytes": 1655,
+    "sha256": "f4dad2ad7e3b1de61b7ce9aef7555621c2d16a2bc007bed6ec3e885c5a4250f1"
+  },
+  "expected_setup": {
+    "numpy_import_attempted": true,
+    "numpy_import_returned": true,
+    "source_import_attempted": true,
+    "source_import_returned": true,
+    "original_C_recovery_attempted": 1,
+    "original_C_recovery_returned": 1,
+    "selected_input_attempted": 1,
+    "selected_input_returned": 1,
+    "selected_owner_attempted": 1,
+    "selected_owner_returned": 1,
+    "paired_evaluation_attempted": 1,
+    "paired_evaluation_returned": 1
+  },
+  "expected_calls": {
+    "accepted_text_static_dynamic:tree_forward": {
+      "requested": 2,
+      "attempted": 2,
+      "returned": 2,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "accepted_text_static_dynamic:input_forward": {
+      "requested": 2,
+      "attempted": 2,
+      "returned": 2,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "accepted_text_static_dynamic:q_initial": {
+      "requested": 2,
+      "attempted": 2,
+      "returned": 2,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "accepted_text_static_dynamic:composed_forward": {
+      "requested": 22,
+      "attempted": 22,
+      "returned": 22,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "accepted_text_static_dynamic:readout_forward": {
+      "requested": 22,
+      "attempted": 22,
+      "returned": 22,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "accepted_text_static_dynamic:actor": {
+      "requested": 22,
+      "attempted": 22,
+      "returned": 22,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "accepted_text_static_dynamic:kernel_forward": {
+      "requested": 10,
+      "attempted": 10,
+      "returned": 10,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "accepted_text_static_dynamic:q_rollout": {
+      "requested": 20,
+      "attempted": 20,
+      "returned": 20,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "accepted_text_static_dynamic:q_step": {
+      "requested": 320,
+      "attempted": 320,
+      "returned": 320,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "accepted_text_static_dynamic:emit_all": {
+      "requested": 2,
+      "attempted": 2,
+      "returned": 2,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "accepted_text_static_dynamic:compose": {
+      "requested": 176,
+      "attempted": 176,
+      "returned": 176,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "accepted_text_static_dynamic:serialize": {
+      "requested": 704,
+      "attempted": 704,
+      "returned": 704,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "accepted_text_static_dynamic:decode": {
+      "requested": 1472,
+      "attempted": 1472,
+      "returned": 1472,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "accepted_text_static_dynamic:score_tree": {
+      "requested": 2,
+      "attempted": 2,
+      "returned": 2,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "accepted_text_static_dynamic:score_leaf": {
+      "requested": 176,
+      "attempted": 176,
+      "returned": 176,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "accepted_text_static_dynamic:conditional_actual": {
+      "requested": 176,
+      "attempted": 176,
+      "returned": 176,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "accepted_text_static_dynamic:objective_actual": {
+      "requested": 2,
+      "attempted": 2,
+      "returned": 2,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "accepted_text_static_dynamic:c0_forward": {
+      "requested": 10,
+      "attempted": 10,
+      "returned": 10,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "accepted_text_static_dynamic:memory_admit": {
+      "requested": 32,
+      "attempted": 32,
+      "returned": 32,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "accepted_text_static_dynamic:bank_construct": {
+      "requested": 1,
+      "attempted": 1,
+      "returned": 1,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "accepted_text_static_dynamic:bank_observations": {
+      "requested": 1,
+      "attempted": 1,
+      "returned": 1,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "accepted_text_static_dynamic:bank_targets": {
+      "requested": 1,
+      "attempted": 1,
+      "returned": 1,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "accepted_text_static_dynamic:bank_postcheck": {
+      "requested": 1,
+      "attempted": 1,
+      "returned": 1,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "accepted_text_static_dynamic:pair_preflight": {
+      "requested": 1,
+      "attempted": 1,
+      "returned": 1,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "accepted_text_static_dynamic:pair_observations": {
+      "requested": 1,
+      "attempted": 1,
+      "returned": 1,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "accepted_text_static_dynamic:pair_comparison": {
+      "requested": 1,
+      "attempted": 1,
+      "returned": 1,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "restoration:c0_adapter_construct": {
+      "requested": 1,
+      "attempted": 1,
+      "returned": 1,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "restoration:input_owner": {
+      "requested": 2,
+      "attempted": 2,
+      "returned": 2,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "restoration:head_owner": {
+      "requested": 2,
+      "attempted": 2,
+      "returned": 2,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "restoration:core_owner": {
+      "requested": 2,
+      "attempted": 2,
+      "returned": 2,
+      "failed": 0,
+      "refused_before_call": 0
+    }
+  },
+  "expected_measured": {
+    "c0_scalar_forwards_returned": 80,
+    "c0_scalar_reverses_returned": 0,
+    "qvi_step_examples_returned": 2560,
+    "complete_head_examples_returned": 176,
+    "complete_tree_examples_returned": 16,
+    "conditional_exp_terms_returned": 176,
+    "actual_objective_exp_terms_returned": 176
+  },
+  "selected_binding_file": {
+    "bytes": 16066,
+    "sha256": "28b7ef8619e2237eb6fd2df53f9714cc8b5c790b9c1dbc56847340c958c41860"
+  },
+  "selected_binding_canonical_sha256": "2a79cef030093c61ad739001162cc4900cbd67504affd5cf09015b8cdd8a6ca2",
+  "selected_source_commit": "184531b5a00f9a0ccb4a7728b02d5ebf8ecac618",
+  "selected_source_manifest": "9f8411508c6b860741c5d8f47742760fa4ba5e983beee168159118c365a3eac0",
+  "selected_owner": "d891bc232a5294c4893e0bc287456efb90b9fe3f1de5fb9c35e45ffdff82f9d3",
+  "selected_parameters": {
+    "actor_b": {
+      "c_order_sha256": "40c75020235bdd79487f0560e82867645680ca4d056a06ea6780d0a510411c28",
+      "dtype": "<f8",
+      "raw_bytes": 24,
+      "shape": [
+        3
+      ],
+      "words": 3
+    },
+    "actor_w": {
+      "c_order_sha256": "800163d1f9674323f55ec640365fab51e241615fd5d98831be361aa8db11b34f",
+      "dtype": "<f8",
+      "raw_bytes": 360,
+      "shape": [
+        15,
+        3
+      ],
+      "words": 45
+    },
+    "adapter": {
+      "c_order_sha256": "17a23b92b8ba1c5d8b99368d27c386d0d4a27e797c4517137850d6d1c6125ca4",
+      "dtype": "<f8",
+      "raw_bytes": 384,
+      "shape": [
+        8,
+        6
+      ],
+      "words": 48
+    },
+    "body": {
+      "c_order_sha256": "4f92e96ee8fd295592bcc134a2b6e5f63b2b5ece1f32397b105cf00aef9dbdb6",
+      "dtype": "<f8",
+      "raw_bytes": 608,
+      "shape": [
+        76
+      ],
+      "words": 76
+    },
+    "driver_raw": {
+      "c_order_sha256": "bfa0343aac910bcf36407cf018a9573b8669ec7697a37a8915d2a4aab5437822",
+      "dtype": "<f8",
+      "raw_bytes": 80,
+      "shape": [
+        2,
+        5
+      ],
+      "words": 10
+    },
+    "fusion_b": {
+      "c_order_sha256": "b9354a6e02e8985ccf2387b486d0bce7908787d3583541400f680a4d101f1465",
+      "dtype": "<f8",
+      "raw_bytes": 40,
+      "shape": [
+        5
+      ],
+      "words": 5
+    },
+    "fusion_w": {
+      "c_order_sha256": "ccce43f40797b8719ef45648b7929180f85eeb513b41bd2010093a2a287ea826",
+      "dtype": "<f8",
+      "raw_bytes": 800,
+      "shape": [
+        5,
+        20
+      ],
+      "words": 100
+    },
+    "head_b0": {
+      "c_order_sha256": "f4800472d56dce27360efff782ce5b8a8a32a0c6c95a4d16ebb088c9d27c9a9d",
+      "dtype": "<f8",
+      "raw_bytes": 131584,
+      "shape": [
+        16448
+      ],
+      "words": 16448
+    },
+    "head_b1": {
+      "c_order_sha256": "fb8a8d6d4e96cf3dc015534f4100d1293547e2687200053de81953dcff4f0350",
+      "dtype": "<f8",
+      "raw_bytes": 24576,
+      "shape": [
+        3072
+      ],
+      "words": 3072
+    },
+    "head_b2": {
+      "c_order_sha256": "0e49b103bc81fbf29b6198524e17c0bc515ef76455673c53b69638c22f48a444",
+      "dtype": "<f8",
+      "raw_bytes": 128000,
+      "shape": [
+        16000
+      ],
+      "words": 16000
+    },
+    "head_b3": {
+      "c_order_sha256": "d854ee7ab5dfe1eb085d720dbc525a26628b34077b41324470026721fdf01138",
+      "dtype": "<f8",
+      "raw_bytes": 98304,
+      "shape": [
+        12288
+      ],
+      "words": 12288
+    },
+    "head_w0": {
+      "c_order_sha256": "95390f2d76a8744116a8f4113b22edc98d4d9799e45671818b8144cf93b220a6",
+      "dtype": "<f8",
+      "raw_bytes": 2105344,
+      "shape": [
+        16448,
+        16
+      ],
+      "words": 263168
+    },
+    "head_w1": {
+      "c_order_sha256": "8e791d28a5ebbe3730bb295eec94bf38aad20f7daa7bd51251d9b50fe6429f52",
+      "dtype": "<f8",
+      "raw_bytes": 393216,
+      "shape": [
+        3072,
+        16
+      ],
+      "words": 49152
+    },
+    "head_w2": {
+      "c_order_sha256": "15c2a127403a3863b8513e8b3964b83ab04203d1a40eddfa21e749976ec4057e",
+      "dtype": "<f8",
+      "raw_bytes": 2048000,
+      "shape": [
+        16000,
+        16
+      ],
+      "words": 256000
+    },
+    "head_w3": {
+      "c_order_sha256": "c2082062943d6dae6c6ccc120c770b12f6c030b89432d9061e44eef9afe3e5c4",
+      "dtype": "<f8",
+      "raw_bytes": 1572864,
+      "shape": [
+        12288,
+        16
+      ],
+      "words": 196608
+    },
+    "stem_b": {
+      "c_order_sha256": "dc4b1e2ec8200bfc64cf8a77992534a3a5cfc502623a5c123eef20cd1de13a46",
+      "dtype": "<f8",
+      "raw_bytes": 128,
+      "shape": [
+        4,
+        4
+      ],
+      "words": 16
+    },
+    "stem_w": {
+      "c_order_sha256": "d0216a977eac5c0cb2799e121993ed3eea5525e98fa90befb1607ba6a4abfbfe",
+      "dtype": "<f8",
+      "raw_bytes": 98304,
+      "shape": [
+        4,
+        4,
+        768
+      ],
+      "words": 12288
+    }
+  },
+  "original_C_owner": "d42403d389888aef91de0b668c1c473d72422103c9963d544191d2fa3b0010f9",
+  "historical_B_word": {
+    "bytes": 8,
+    "hex": "8536fcfa887fe73f",
+    "sha256": "f20f54c73d1d0533179b845a168ebbf7430d73f748742e1fb8569f0eb07d56f8"
+  },
+  "accepted_static_CE_word": {
+    "bytes": 8,
+    "hex": "ba05758141dae73f",
+    "sha256": "4193a60ad179fcff8e698d736111508ee8972fba1dc52535d8398bea2b7cf355"
+  },
+  "accepted_static_NDU_word": {
+    "bytes": 8,
+    "hex": "ba05758141dae73f",
+    "sha256": "4193a60ad179fcff8e698d736111508ee8972fba1dc52535d8398bea2b7cf355"
+  },
+  "zero_result_fields": [
+    "new_parameter_updates",
+    "new_VJP_calls",
+    "new_training_steps",
+    "new_eval_bank_reads",
+    "new_foundation_forwards",
+    "new_initializers",
+    "old_qualification_replays",
+    "new_QP_solves"
+  ],
+  "owned_work_root": "/home/qian-qi/work/ndu-natural400-accepted-text-pair-29c21622-20261226-v1",
+  "output_name": "first_evaluation_v1",
+  "operator_key": "ndu-natural400-accepted-text-pair-first-29c21622-20261226-v1",
+  "automatic_retry": false,
+  "source_preparation_only": true,
+  "acceptance_scope": "Complete evaluation even if dynamic is inferior or below B. No selection/adoption/weight change.",
+  "original_input_scope": "Frozen actual C plus accepted text result; no prior qualification replay/new eval semantics."
+}

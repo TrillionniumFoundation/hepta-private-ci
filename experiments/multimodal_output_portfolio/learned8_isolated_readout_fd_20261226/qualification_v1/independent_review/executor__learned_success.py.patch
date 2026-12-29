@@ -1,0 +1,59 @@
+--- learned22/executor/learned_success.py
++++ isolated/executor/learned_success.py
+@@ -14,7 +14,7 @@
+         or p.get("complete_qualification_verified") is not True or p.get("error") is not None
+         or p.get("finalization_errors")!=[] or read("SOURCE_AFTER.json")!={"files":source_files,"unchanged":True}):
+         raise ValueError("Complete science/source/finalization success")
+-    if (r.get("schema")!="ndu.learned8-native-real-tree.complete.v1" or r.get("passed") is not True
++    if (r.get("schema")!="ndu.isolated-readout-native.complete.v1" or r.get("passed") is not True
+         or r["source_manifest_sha256"]!=source_sha or r["published_commit"]!=commit
+         or r["input_binding"]!=input_pin or r["recording_profile"]!="pure_research_group_commit_v4"
+         or r["old_per_native_or_tick_durable_semantics_inherited"] is not False
+@@ -31,20 +31,30 @@
+                                            "hard_codec_gradient_claimed","training_or_adoption"))
+         or m["passed"] is not True or m["expected_totals"]!=protocol["expected_calls"]
+         or m["native_commands"]!=protocol["native_commands"] or m["readout_work"]!=protocol["readout_work"]
+-        or m["native_callback_count"]!=487 or m["c0_callback_count"]!=120):
++        or m["native_callback_count"]!=807 or m["c0_callback_count"]!=200):
+         raise ValueError("Fixed22-block matrix, native and work counts")
+-    for name in ("zero_endpoint","exact_reference","single_chain","root_cost","static_root","static_cost"):
++    for name in ("exact_reference","single_chain","root_cost"):
+         if k[name]["passed"] is not True:raise ValueError("Original check failed: "+name)
+     if k["exact_reference"]["comparisons"]!=280:raise ValueError("Exactly280 saved-word comparisons")
+     fds=k["full_NDU_fd"]
+-    if len(fds)!=2:raise ValueError("Exactly two joint-direction finite differences")
+-    for row,h in zip(fds,(2.**-13,2.**-14)):
++    fixed=[(block,h) for block in ("readout_mix","readout_potentials") for h in (2.**-4,2.**-5)]
++    if len(fds)!=4:raise ValueError("Exactly four single-block differences")
++    if len(k["frozen_graph_checks"])!=8 or any(x["passed"] is not True for x in k["frozen_graph_checks"]):
++        raise ValueError("Every perturbation must preserve all non-readout physical words")
++    if (s["fresh_physical_trees"]!=9 or s["fresh_native_objectives"]!=9
++        or s["cached_native_handles_used"] is not False or s["fixed_other_blocks"]!=20):
++        raise ValueError("Fresh physical/native base and eight perturbations")
++    for row,(block,h) in zip(fds,fixed):
+         derivative=(row["plus"]-row["minus"])/(2*h)
+-        bound=1e-8+2e-5*max(abs(derivative),abs(row["analytic"]));error=abs(derivative-row["analytic"])
+-        if (row["h"]!=h or row["passed"] is not True or row["central"]!=derivative
+-            or row["bound"]!=bound or row["absolute_error"]!=error or error>bound
++        bound=2e-13+1e-4*max(abs(derivative),abs(row["analytic"]))
++        error=abs(derivative-row["analytic"])
++        resolved=abs(row["analytic"])>=100*bound and abs(derivative)>=100*bound
++        if (row["block"]!=block or row["h"]!=h or row["passed"] is not True
++            or row["central"]!=derivative or row["bound"]!=bound or row["absolute_error"]!=error
++            or error>bound or row["signal_resolved"] is not True or not resolved
++            or row["minimum_signal_ratio"]!=100
+             or not all(math.isfinite(v) for v in (derivative,bound,error,row["analytic"]))):
+-            raise ValueError("Saved finite-difference scalar gate")
++            raise ValueError("Resolved isolated finite-difference scalar gate")
+     wanted=protocol["recording_counts"];total=wanted["actual_named_calls"]
+     if r["actual_counts"]!=final or p["actual_counts"]!=final or index["counts"]!=final:
+         raise ValueError("Identical original final counters")
+@@ -89,6 +99,6 @@
+     return {"passed":True,"source_manifest_sha256":source_sha,"published_commit":commit,
+         "RESULT":record(root/"RESULT.json"),"PROCESS":record(root/"PROCESS.json"),
+         "GROUP_CLOSE":record(root/"records/GROUP_CLOSE.json"),"journal":fp,
+-        "actual_counts":wanted,"FDs":2,"maximum_FD_absolute_error":max(x["absolute_error"] for x in fds),
+-        "scope":"RetainedN2 continuous leaf extension, full native recursive NDU; no hard gain or tariff calibration.",
++        "actual_counts":wanted,"FDs":4,"maximum_FD_absolute_error":max(x["absolute_error"] for x in fds),
++        "scope":"Two isolated readout directions on retainedN2 continuous leaf extension, fresh full native recursive NDU; no hard gain or tariff calibration.",
+         "normal_complete_success_and_two_archives_separately_required":True}

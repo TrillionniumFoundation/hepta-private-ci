@@ -1,0 +1,130 @@
+{
+  "schema": "hepta.natural400.core-static-review-and-identity-revision.v2",
+  "reviewed_original_blob": "8c55deb539ea03f050dcafb741b091111d8314a1",
+  "original_members": {
+    "natural400_kernel.py": {
+      "bytes": 3013,
+      "sha256": "986f96ca29033d52cee467e93726d110c1c71a6588b8d1e43ec283717a30aee4"
+    },
+    "natural400_core.py": {
+      "bytes": 10622,
+      "sha256": "b26c12d15f8efc2154c2c24efa647955e2a9d963aebb7e38b9598d0eb6a672c1"
+    },
+    "natural400_adjoint.py": {
+      "bytes": 4427,
+      "sha256": "281c9bd295b0d010523c01c0b0c927263ad5ca50cbe2315fe6c98edd957af7df"
+    }
+  },
+  "full_read": [
+    "all three original Python files",
+    "all packet dependencies/contract",
+    "natural400_input/readout/head/media interfaces",
+    "qvi_batch initial_state/step/rollout/pullback/initial_pullback"
+  ],
+  "parameter_count": {
+    "input": 12409,
+    "head": 812736,
+    "body": 76,
+    "adapter": 48,
+    "driver": 10,
+    "actor": 48,
+    "total": 825327,
+    "frozen_kernel_excluded": 32,
+    "static_full_body_blocks": 825269,
+    "static_numeric_active": 825201,
+    "inactive_body_prefix": 68
+  },
+  "fee_check": {
+    "profile": "cap52 v1",
+    "static": 15,
+    "dynamic": "16+18*depth",
+    "max_depth": 2,
+    "unit_price": "1/2000",
+    "scope": "Abstract declared units, not measured hardware latency; full offline tree must not be charged as one sampled path."
+  },
+  "mathematical_checks": [
+    "Actor floor3/16 plus softmax13/16 sums to one; forced Emit at depth2/static.",
+    "Kernel floor1/16 plus sigmoid14/16 has full binary support; internal computation innovation is not a hidden-target posterior.",
+    "Twenty sixteen-tick segments start from retained parent carry and use shared input plus action/sign driver offset.",
+    "Per-node head/actor/kernel bars enter readout and shared input; all four state cotangents traverse reverse-depth edges.",
+    "Exactly one initial_pullback at root; held input bars summed across all actual ticks; exactly one final input pullback.",
+    "Objective/C0/CE actor-score cotangents are external and not supplied/proved by this physical VJP."
+  ],
+  "findings": [
+    {
+      "id": "CORE-ID-1",
+      "severity": "pre-execution-blocker",
+      "original": "Tree.validate hashes head_tape.identity string but not current features/raws/outputs, while emit reads outputs.",
+      "repair": "Readonly exact HeadTape/owner/shape/finite checks, current _tape_seal, feature bytes equal to retained readout; no head call."
+    },
+    {
+      "id": "CORE-ID-2",
+      "severity": "pre-execution-blocker",
+      "original": "Input tape validates its own owner, not core input owner; packet/kernel/input metadata not tied to factory tree.",
+      "repair": "Explicit input-owner identity equality; top tree seal binds owner/input/kernel/ordered packets/node identities/original offsets/forward ledger."
+    },
+    {
+      "id": "CORE-ID-3",
+      "severity": "pre-execution-blocker",
+      "original": "Mutable segment_identities not included in node seal; trace body/initial/held inputs/terminal not related to graph.",
+      "repair": "Seal segment identities plus actual driven-input snapshots; exact C-order word comparisons against owner, parent, original driven input broadcast and child; preserve signed zero."
+    },
+    {
+      "id": "CORE-ID-4",
+      "severity": "pre-execution-blocker",
+      "original": "Kernel bytes hash does not cover dtype/shape metadata and check omitted layout revalidation.",
+      "repair": "Exact ndarray/F64/15x2+2/finite admission before unchanged bytes identity; no numerical kernel re-evaluation."
+    },
+    {
+      "id": "CORE-COUNT-1",
+      "severity": "metadata-correction",
+      "original": "static_effective_words excludes only driver and actor, although static uses just 8 body words.",
+      "repair": "Separate 825327 stored, 825269 full-body-block structural, 825201 static numeric-active counts."
+    },
+    {
+      "id": "CORE-LEDGER-1",
+      "severity": "scope-clarification",
+      "original": "codec_calls remains zero after emit because ledger is only maintained by forward.",
+      "repair": "Explicit sealed forward-only ledger; emission actual costs remain caller's duty; no falsely cumulative count."
+    }
+  ],
+  "changed_files": [
+    "natural400_kernel.py",
+    "natural400_core.py"
+  ],
+  "unchanged_file": "natural400_adjoint.py",
+  "unchanged_science": [
+    "kernel/evaluate probability formula",
+    "actor probabilities and logits formula",
+    "initial-state call",
+    "original per-edge x+offset once in place",
+    "twenty qvi rollout calls",
+    "head/readout forward formula and current intersection",
+    "all adjoint formulas",
+    "15/16+18d tariff and cap52",
+    "28/25 source versions and tolerances"
+  ],
+  "retention": "Offsets and each actually computed driven input are copied to immutable arrays and sealed; no offset or physics recomputation in validators.",
+  "numeric_scope": "External cotangent semantics required; hard argmax/round/codec derivatives not claimed.",
+  "peer_math_scope": "Another agent independently read the original adjoint and confirmed the stated chain; not an independent review of this new validation patch.",
+  "content_identity_limit": "Not authentication against someone rebuilding all objects and digests. Same-byte input/head owner identity remains allowed; SignalStep retains exact kernel-instance relationship.",
+  "future_qualification_examples": [
+    "changed head output with old seal",
+    "changed head feature/readout binding",
+    "different input tape owner",
+    "different signal owner/action",
+    "changed segment digest plus replaced trace",
+    "trace body/initial/input/terminal mismatch",
+    "changed packet/offset",
+    "kernel dtype/shape metadata"
+  ],
+  "execution": {
+    "python_import": 0,
+    "ast_compile": 0,
+    "qualification": 0,
+    "model": 0,
+    "codec": 0,
+    "parameter_updates": 0,
+    "git_ref_changes": 0
+  }
+}

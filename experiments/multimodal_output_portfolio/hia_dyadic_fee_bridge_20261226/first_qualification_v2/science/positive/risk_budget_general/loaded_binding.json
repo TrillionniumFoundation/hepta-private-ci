@@ -1,0 +1,65 @@
+{
+  "entry_file_offset": 5568,
+  "exact_live_executable_bytes_observed": true,
+  "exact_sealed_file_bytes_observed": true,
+  "executable_ranges": [
+    {
+      "bytes": 1617,
+      "file_offset": 4096,
+      "permissions": "r-xp",
+      "start_offset": 0
+    }
+  ],
+  "image_binding": {
+    "dynamic_binding": "NOW",
+    "entry_offset": 1440,
+    "entry_symbol": "risk_budget_general",
+    "external_semantics": "libc abort is nonreturning",
+    "final_image_sha256": "8bafa1abd6c089d014e6ae5c1b161be884cf28a16ac5fce8da56f146b5c54d83",
+    "linked_text_file_offset": 4128,
+    "linked_text_sha256": "6a4f8f250a4604a899fbbbbbbfd69135712612b7d47d55699ab8afea2281c3f2",
+    "linked_text_vaddr": 4128,
+    "object_sha256": "992a6869631ce20da7e8c4e476c720c518b2431b4587b179468eb49511a996dd",
+    "relocations": [
+      {
+        "addend": -4,
+        "displacement": -1454,
+        "linked_target": 4112,
+        "offset": 1434,
+        "symbol": "abort",
+        "type": 4
+      },
+      {
+        "addend": -4,
+        "displacement": -1568,
+        "linked_target": 4128,
+        "offset": 1564,
+        "symbol": "__hia_native_fn_0",
+        "type": 4
+      }
+    ]
+  },
+  "loaded_executable_bytes": 1617,
+  "loaded_executable_sha256": "33ef1f6796e2f66319a9a18ca42e0c590985706545e29855d5228cd07a1321d4",
+  "loaded_mapping": {
+    "basis": "actual entry address in kernel executable mapping of the sealed descriptor",
+    "device_major": 0,
+    "device_minor": 1,
+    "file_bytes": 13728,
+    "inode": 48615272,
+    "schema": "hepta.native.loaded-symbol-identity.v1",
+    "seals": 15,
+    "serialized_evidence_is_authority": false,
+    "symbols": {
+      "risk_budget_general": {
+        "file_offset": 5568,
+        "permissions": "r-xp"
+      }
+    }
+  },
+  "native_function_invoked": false,
+  "schema": "hepta.hia.safe-core-loaded-binding.v1",
+  "semantic_validation_performed": false,
+  "serialized_evidence_is_authority": false,
+  "whole_language_soundness_proved": false
+}

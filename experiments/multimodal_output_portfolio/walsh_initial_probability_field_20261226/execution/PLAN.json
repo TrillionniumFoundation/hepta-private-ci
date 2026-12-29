@@ -1,0 +1,29 @@
+{
+  "schema": "hepta.walsh.execution-plan.v1",
+  "host": "rog",
+  "root": "/home/qian-qi/work/ndu-walsh-initial-qualification-29c21622-20261226-v1",
+  "source_manifest_sha256": "4ef3235b9b95ae93c5abbfec2f2749bb9bd7782cae548cb288a453731b765277",
+  "python": "/usr/bin/python3.14",
+  "normal": {
+    "seconds": 180,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 1073741824,
+    "nice": 15
+  },
+  "child": {
+    "wait_seconds": 120,
+    "cooperative_seconds": 115,
+    "cpu_seconds": [
+      115,
+      120
+    ],
+    "AS_bytes": 1073741824
+  },
+  "original_output_cap_bytes": 134217728,
+  "archive_cap_bytes": 134217728,
+  "role": "walsh_initial_first_qualification",
+  "output": "first_qualification_q1",
+  "automatic_retry": false,
+  "source_import_in_static_preparation": false,
+  "scientific_run_authorized": false
+}

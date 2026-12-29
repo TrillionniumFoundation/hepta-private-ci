@@ -1,0 +1,104 @@
+{
+  "actual_records": 325,
+  "bank_reads": 0,
+  "calls": {
+    "decode_probability_word": {
+      "attempted": 7,
+      "expected_errors": 7,
+      "returned": 0
+    },
+    "grid_reference": {
+      "attempted": 2,
+      "expected_errors": 0,
+      "returned": 2
+    },
+    "interpret_abi_return": {
+      "attempted": 16,
+      "expected_errors": 4,
+      "returned": 12
+    },
+    "prepare_upper_gate": {
+      "attempted": 19,
+      "expected_errors": 7,
+      "returned": 12
+    },
+    "reference_request": {
+      "attempted": 12,
+      "expected_errors": 0,
+      "returned": 12
+    },
+    "upper_endpoint": {
+      "attempted": 4,
+      "expected_errors": 2,
+      "returned": 2
+    }
+  },
+  "commit": "cd7b966b7981af353d70faffefa6a3c214478974",
+  "complete_answer_identity": {
+    "bytes": 708402,
+    "sha256": "4dfc16c6d54e4829ed3e838faeb359f77961bb2a2095db8839ff4679efb3e764"
+  },
+  "complete_answer_record": "records/000323.json",
+  "counts": {
+    "endpoint_returned": 13,
+    "expected_exceptions": 20,
+    "gate_computations_returned": 13,
+    "groups_completed": 32,
+    "groups_started": 32,
+    "producer_final_records": 19,
+    "producer_retention_errors": 2,
+    "quantizations_returned": 52,
+    "reference_f64_decodes": 12,
+    "reference_grid_completions": 14,
+    "reference_grid_points": 3598,
+    "word_decodes_returned": 14,
+    "wrapper_attempts": 60,
+    "wrapper_returned": 40
+  },
+  "executor_manifest": "e3ba0442282cfb28680fbe53cb1fccd0e5d6532875d34951ebff192db2ae3041",
+  "exp_calls": 0,
+  "groups": [
+    "P01_plus_zero",
+    "P02_minus_zero",
+    "P03_one",
+    "P04_exact_half",
+    "P05_tenth_up",
+    "P06_tenth_down",
+    "P07_equal_children",
+    "P08_next_above_half",
+    "P09_next_below_half",
+    "P10_min_subnormal_false_negative",
+    "P11_all_rounding_layers",
+    "P12_profile_maxima",
+    "P13_rational_third_up",
+    "P14_rational_third_down",
+    "R15_short_word",
+    "R16_uppercase_word",
+    "R17_nan",
+    "R18_infinity",
+    "R19_negative_subnormal",
+    "R20_above_one",
+    "R21_bool_word",
+    "R22_bool_child",
+    "R23_parent_over_range",
+    "R24_negative_cost",
+    "R25_upper_not_below55",
+    "R26_probability_artifact_word_mismatch",
+    "R27_probability_over_one",
+    "R28_bool_quantized_child",
+    "R29_invalid_return_words",
+    "R30_inconsistent_return",
+    "F31_retainer_after_decode",
+    "F32_retainer_after_full_answer"
+  ],
+  "model_calls": 0,
+  "native_calls": 0,
+  "original_science_is_unchanged": true,
+  "passed": true,
+  "profile": "risk.visible-f64-conservative-endpoint.v1",
+  "runtime_job_id": "1a2b23fca69-d253-2f345",
+  "schema": "risk.visible-f64-endpoint.actual-result.v1",
+  "smt_calls": 0,
+  "source_manifest": "5560aa6acc709481645ee7dd4ef59403336152104d723e8e7e6d384fd3cc50fd",
+  "work_wall_seconds": 0.5918828451540321
+}

@@ -1,0 +1,11 @@
+{
+  "earlier_exploratory_metadata_note": "An exploratory print treated old_f32_pairs (integer 29) as a list; no actual source or artifact was changed.",
+  "first_review_error": "Exact whole-ledger comparison incorrectly treated pre-final-asset-hash and finally-posthash timing dictionaries as simultaneous.",
+  "first_review_report": "CONTROL_REVIEW.json",
+  "new_targets": 0,
+  "required_delta": "Exactly one final_actual_asset_hash timing row is new; all completed operations, return identities, counters, errors and prior timings must stay equal.",
+  "schema": "natural400.public-control-review.correction.v1",
+  "scientific_replay": false,
+  "scientific_source_or_result_changed": false,
+  "source": "erp_encode.py:finish_suffix obtains self.calls.finish() before self.calls.measure(final_actual_asset_hash); finally serializes the later self.calls.report()."
+}

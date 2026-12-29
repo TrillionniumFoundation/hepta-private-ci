@@ -1,0 +1,219 @@
+{
+  "schema": "hepta.natural-memory.environment-resource-receipt.v2",
+  "scope": "environment metadata only; no scientific qualification or natural-media execution",
+  "provider": "colab",
+  "resource_contract": {
+    "limits": {
+      "max_artifact_bytes": 100663296,
+      "max_output_bytes": 8388608,
+      "max_wall_seconds": 600,
+      "max_work_file_bytes": 4194304
+    },
+    "name": "private-ml-cpu600-as16g-art96m-v1",
+    "schema": "hepta-colab-resource-private-v1",
+    "sha256": "5262a4deef15c0351b85daf87ff8afea07fc8582ce7f865f4adcae45cf7bf625"
+  },
+  "source_sha256": "de3866ed81dc4becc5a27af2fafc3c1df585a79345c0b7aba2342fc7733f86fe",
+  "private_input_files": 2,
+  "private_input_total_bytes": 3889272,
+  "original_private_declaration_verified": true,
+  "private_input_before_and_after_verification": "all_private_bytes_verified_before_and_after_child",
+  "environment_sha256": "97147757f041d53e37100ea333d5bbb9e4db842ecb36feb26dbf6d2776de5b2d",
+  "environment_bytes": 1857,
+  "process_resource_original_sha256": "a55a4ec0646ef2a52bfa210870955e72b8facd71d337723f08d244ff51461bf4",
+  "process_resource_profile": {
+    "address_space_bytes": 17179869184,
+    "affinity_count": 1,
+    "aggregate_memory_or_CPU_quota_claimed": false,
+    "cgroup_enforced": false,
+    "core_bytes": 0,
+    "cpu_hard_seconds": 560,
+    "cpu_soft_seconds": 550,
+    "file_bytes": 4194304,
+    "name": "private-cpu-process-600-as16g-v1",
+    "nice": 15,
+    "nofile": 64,
+    "scope": "scientific-child-process",
+    "wall_seconds": 600
+  },
+  "actual_rlimits": {
+    "AS": [
+      17179869184,
+      17179869184
+    ],
+    "CORE": [
+      0,
+      0
+    ],
+    "CPU": [
+      550,
+      560
+    ],
+    "FSIZE": [
+      4194304,
+      4194304
+    ],
+    "NOFILE": [
+      64,
+      64
+    ]
+  },
+  "actual_affinity_count": 1,
+  "actual_nice": 15,
+  "source_imports_before_limits": false,
+  "actual_environment": {
+    "schema": "hepta.natural-memory.environment-discovery.v1",
+    "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+    "implementation": "CPython",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "cpu_count": 2,
+    "affinity_cpu_count": 1,
+    "packages": {
+      "numpy": {
+        "distribution_version": "2.4.6",
+        "distribution_metadata_sha256": "b082c52ccbe3b880bae177c35171b52ed6c947f3ad71e3762f2723f60a411de0",
+        "imported_version": "2.4.6",
+        "import_succeeded": true,
+        "import_seconds": 0.10125916899994536
+      },
+      "scipy": {
+        "distribution_version": "1.16.3",
+        "distribution_metadata_sha256": "a54602d0aa61fb25ac030b1d7b0faf0c8cfec508290d4d824198d6b43647ec1b",
+        "imported_version": "1.16.3",
+        "import_succeeded": true,
+        "import_seconds": 0.018295478999903025
+      },
+      "mpmath": {
+        "distribution_version": "1.3.0",
+        "distribution_metadata_sha256": "44b66ea444b9c0d19ae94815d356bf047ae6b680c19268b5c265687cd6a81406",
+        "imported_version": "1.3.0",
+        "import_succeeded": true,
+        "import_seconds": 0.4588946510000369
+      },
+      "torch": {
+        "distribution_version": "2.14.1+cpu",
+        "distribution_metadata_sha256": "a3fd232f82dcc389c6dab2665dfc17649c03ffb72cb641e96a76a0690177b918",
+        "imported_version": "2.14.1+cpu",
+        "import_succeeded": true,
+        "cuda_build_version": null,
+        "git_version": "5c4886908584029761b579af026dcfb627c84070",
+        "cpu_thread_count": 1,
+        "import_seconds": 4.078493571999957
+      }
+    },
+    "model_loads": 0,
+    "scientific_forward_passes": 0,
+    "tensor_calculations": 0,
+    "media_decodes": 0,
+    "gpu_initialization_requested": false,
+    "installed_packages_changed": false,
+    "private_inputs_read_by_probe": false,
+    "elapsed_seconds": 4.663948673999926,
+    "all_four_packages_imported": true
+  },
+  "provider_terminal_state": "succeeded",
+  "compute_succeeded": true,
+  "science_model_forwards": 0,
+  "media_decodes": 0,
+  "models_loaded": 0,
+  "package_installation": false,
+  "owned_runtime": true,
+  "owned_kernel": true,
+  "owned_resource_release_observed": true,
+  "release_updated_at_utc": "2026-12-25T12:57:03.250195+00:00",
+  "events": [
+    {
+      "at": "2026-12-25T12:48:04.534668+00:00",
+      "event": "planned"
+    },
+    {
+      "at": "2026-12-25T12:50:40.307391+00:00",
+      "event": "execution_claimed"
+    },
+    {
+      "at": "2026-12-25T12:50:45.360190+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "allocate"
+    },
+    {
+      "at": "2026-12-25T12:51:02.185984+00:00",
+      "event": "effect_response_received",
+      "stage": "allocate"
+    },
+    {
+      "at": "2026-12-25T12:51:02.195815+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "bind"
+    },
+    {
+      "at": "2026-12-25T12:51:17.437373+00:00",
+      "event": "effect_response_received",
+      "stage": "bind"
+    },
+    {
+      "at": "2026-12-25T12:51:17.444531+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "submit_local"
+    },
+    {
+      "at": "2026-12-25T12:51:19.309692+00:00",
+      "event": "effect_response_received",
+      "stage": "submit_local"
+    },
+    {
+      "at": "2026-12-25T12:51:19.314485+00:00",
+      "event": "adapter_job_bound"
+    },
+    {
+      "at": "2026-12-25T12:51:19.318602+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "run"
+    },
+    {
+      "at": "2026-12-25T12:54:34.198168+00:00",
+      "event": "effect_response_received",
+      "stage": "run"
+    },
+    {
+      "at": "2026-12-25T12:54:47.473433+00:00",
+      "event": "observed_original_binding"
+    },
+    {
+      "at": "2026-12-25T12:56:43.056725+00:00",
+      "event": "observed_original_binding"
+    },
+    {
+      "at": "2026-12-25T12:56:47.665570+00:00",
+      "event": "artifacts_verified_and_retained"
+    },
+    {
+      "at": "2026-12-25T12:56:47.675930+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "release"
+    },
+    {
+      "at": "2026-12-25T12:57:03.352421+00:00",
+      "event": "effect_response_received",
+      "stage": "release"
+    },
+    {
+      "at": "2026-12-25T12:57:03.361307+00:00",
+      "event": "complete_and_resources_reconciled"
+    }
+  ],
+  "logs": {
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "complete": true
+    },
+    "stdout": {
+      "bytes": 1639,
+      "sha256": "d73c7a8fb5a1a2ea6ac02d94308d7f793a95c23cfde703aeff501f947a8371ec",
+      "complete": true
+    }
+  },
+  "all_expected_artifacts_retained": true,
+  "next_task_requires_new_allocation": true
+}

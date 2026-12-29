@@ -1,0 +1,669 @@
+--- v1/PROTOCOL.json
++++ v2/PROTOCOL.json
+@@ -1,5 +1,5 @@
+ {
+-  "schema": "hepta.head-only-query-static.protocol.v1",
++  "schema": "hepta.head-only-query-static.protocol.v2-retention",
+   "status": "source-only; no new qualification, physical forward, reverse or training executed",
+   "scientific_goal": "Qualify two separate 378-word heads on real frozen full400 features, then run a fixed matched exploratory restoration/NDU study.",
+   "theory_commit": "cb5ff0b1f0117fd63820997cd6770bc10015fd6e",
+@@ -179,7 +179,9 @@
+     "complete_archive_cap": 33554432,
+     "attempts": 1,
+     "automatic_retry": false,
+-    "os_failures": "may leave computation completed but retention failed; preserve explicit prefix and status"
++    "os_failures": "may leave computation completed but retention failed; preserve explicit prefix and status",
++    "new_metadata_and_copies": "Serialize complete bytes; loop short writes, reject zero/invalid progress; fsync and exact readback. Registered inherited operator returns retain their unchanged15f4 contract.",
++    "independent_finalization": "Always attempt feasible later metadata/archive stages after earlier finalization errors; final success requires none. Authority requires process exit0 and complete verified originals."
+   },
+   "execution": {
+     "python": "/usr/bin/python3.14",
+@@ -197,7 +199,8 @@
+     "outer_admission_wait_seconds": 120,
+     "h_outer_seconds": 150,
+     "parent_filesystem_not_hard_realtime": true,
+-    "source_manifest_and_executor_manifest": "separate exact frozen identities"
++    "source_manifest_and_executor_manifest": "separate exact frozen identities",
++    "requested_and_actual_limits": "setrlimit followed by getrlimit per kind; both written before equality admission"
+   },
+   "remaining_scope": [
+     "No learned event/state feedback into physics",
+@@ -205,5 +208,11 @@
+     "No production owner or HIA",
+     "No lazy single-event deployment implementation",
+     "No guarantee of feasibility or gain"
+-  ]
++  ],
++  "maintenance_revision": {
++    "prior_source_manifest": "5c520b9d04a213c01363027354901433fded7615bedf4a91050f034be9e9653d",
++    "prior_executor_manifest": "1974197bfcc92542b963a39c60603b5b2ec99d29fefccad55666c4154190f628",
++    "prior_source_executed": false,
++    "unchanged_scientific_matrix": true
++  }
+ }
+--- v1/REPRODUCE.md
++++ v2/REPRODUCE.md
+@@ -22,7 +22,7 @@
+ 
+ The supervisor checks its own manifest and all science bytes, copies them to a fresh run directory, then invokes one child. The actual source identity is fixed in execution/PLAN_FIXED.json; it is not selected from an arbitrary command-line source file.
+ 
+-No retry, no old37/29 qualification replay, no old144/517 data path. The fixed first matrix is in PROTOCOL.json. A failed scientific or retention condition leaves all existing files and a complete prefix archive. Do not reuse an output directory.
++No retry, no old37/29 qualification replay, no old144/517 data path. The fixed first matrix is in PROTOCOL.json. A failed scientific or retention condition preserves existing files and independently attempts a complete prefix archive; only the actual archive checks establish completeness. Do not reuse an output directory.
+ 
+ ## Training is a separate authorization after successful qualification
+ 
+@@ -39,6 +39,10 @@
+ 
+ data/RESULT.json carries full gradient/omission/refusal evidence for qualification or all iteration/trial records and all5 fixed candidate values for training. Every registered numerical operator return has a typed NPZ original before caller validation. ANCHOR.npz preserves the new full model, prior/channel, visible input, offline target support and original hard reference.
+ 
+-EXECUTION.json records real child status; FILE_MANIFEST.json binds the entire retained prefix. The sibling .original.zip is complete, with CRC and per-member SHA verification, and a sibling .RECEIPT.json records the32MiB transport gate. Do not push an oversized archive as a Git blob; use the existing Library/project artifact rules. Source files and small public records may use the explicitly authorized project-Git storage exception.
++EXECUTION.json records real child status; FILE_MANIFEST.json binds the entire retained prefix. The sibling .original.zip is accepted as complete only after CRC, membership and per-member SHA verification; a sibling .RECEIPT.json records the32MiB gate and finalization errors. Do not push an oversized archive as a Git blob; use the existing Library/project artifact rules. Source files and small public records may use the explicitly authorized project-Git storage exception.
+ 
+ The code does not claim every possible OS write failure preserves returned bytes. Such a failure explicitly records computation-completed/retention-failed when possible. The120-second deadline covers admission and child-wait accounting; it is not a hard real-time bound on parent filesystem calls or scheduler delays.
++
++## 执行前 v2 保全修订
++
++v1 source5c520b9d/executor1974197b保留未执行。当前v2仅补完整bytes写/读回、独立最终保全及实际RLIMIT读回。使用本目录新清单，不将旧清单重标。资格、训练次数和科学菜单完全不变。最终receipt只有结合权威exit0与完整原件校验才表示成功；stderr保留任何finalization错误，不能把部分receipt文本当通过。
+--- v1/SOURCE_MANIFEST.json
++++ v2/SOURCE_MANIFEST.json
+@@ -1,24 +1,28 @@
+ {
+   "files": {
+     "PROTOCOL.json": {
+-      "bytes": 7308,
+-      "sha256": "fa0870e32973f3ee514dfe20624f1a4384c63df0d079b4db40c245bd7f424976"
++      "bytes": 8171,
++      "sha256": "566c709be51d23ad4e936280a295282632b9fb80cbbe600814bcb70f612d560e"
+     },
+     "REPRODUCE.md": {
+-      "bytes": 4397,
+-      "sha256": "72f0a11bd67272581b4d98168292ee52f9ed5d809e37f96fad136616af89d4ff"
++      "bytes": 4933,
++      "sha256": "b72f307e1f5478fc8497d6a3aafe30c603fb5c50bdbf04e697308f566a78bbbc"
+     },
+     "SOURCE_PROVENANCE.json": {
+-      "bytes": 2274,
+-      "sha256": "04727151b2c6780a8a0a35cf28791a4b193adb4cff5a90e39fe6585d49e933ae"
++      "bytes": 2972,
++      "sha256": "f930a7fc6345ec029ba1c4e4fe802b7bee9e889607de2e77c99c5fbaad6af0ef"
+     },
+     "THEORY_ZH.md": {
+-      "bytes": 11621,
+-      "sha256": "ada8ca98a293512f82ea1386bf54d7b7d7deb8677b2c34a4060c504b418423ea"
++      "bytes": 13195,
++      "sha256": "f12ebfc6e07b4adf2a89f92da0f185937317c26f6ab4e6809ea2d7f1864a52f5"
++    },
++    "checked_io.py": {
++      "bytes": 1306,
++      "sha256": "cf126a27e0f37453c0aa35fcb4568e100514c3eab722c01a899f32504a9ff099"
+     },
+     "hq_anchor_io.py": {
+-      "bytes": 3409,
+-      "sha256": "900408a285c4c21251332e9530851c83d932a99153a947e398b938c2f5114d31"
++      "bytes": 3431,
++      "sha256": "5d40b3a14e1397d4a65ee302b4c06fb09a00fcd5c9cab214e0ded5203d4cbbf4"
+     },
+     "hq_contracts.py": {
+       "bytes": 3818,
+@@ -57,8 +61,8 @@
+       "sha256": "7ba34a7994d6ba1c9b01de2db065f5aa4822d585e8bfe874cb0566a9c14eb5f1"
+     },
+     "hq_reference.py": {
+-      "bytes": 6060,
+-      "sha256": "62a19f706aa3e9f7ccb651c34398cd5d05403b156385e5d6ea88b8ca0d2d81e4"
++      "bytes": 5865,
++      "sha256": "d20a24f0aa2e267b612b256759b7a5e76453c6599a5dd573392de564947eb40c"
+     },
+     "hq_reverse.py": {
+       "bytes": 3849,
+@@ -265,9 +269,9 @@
+       "sha256": "a44b9b604e974fcfe51f0b62de25d83a0a4087936214372bc0db278ff98524f0"
+     },
+     "run_head_only.py": {
+-      "bytes": 4999,
+-      "sha256": "ca5ffcef0b8d3dcee4438ff3a6fcd88dafb1d0a03a686fb9452f9a8403e975c6"
++      "bytes": 7426,
++      "sha256": "7b4bd798b098b28c8735acbd491d16ea57f13ce71aadbb272ae6d0141f5aba48"
+     }
+   },
+-  "schema": "hepta.head-only-query.source.v1"
++  "schema": "hepta.head-only-query.source.v2-retention"
+ }
+--- v1/SOURCE_PROVENANCE.json
++++ v2/SOURCE_PROVENANCE.json
+@@ -39,5 +39,20 @@
+     "new_training": 0,
+     "new_confirmation_reads": 0,
+     "allowed_prepublication_work": "source write, immutable reads, stdlib AST/compile-without-execution, hashes and archive metadata"
++  },
++  "retention_revision": {
++    "source_only": true,
++    "parent_source_manifest": "5c520b9d04a213c01363027354901433fded7615bedf4a91050f034be9e9653d",
++    "parent_executor_manifest": "1974197bfcc92542b963a39c60603b5b2ec99d29fefccad55666c4154190f628",
++    "parent_archive_sha256": "65ee701edb8077c438d72cf5abd790140d118bca2bf812eb5c12a63297ad9148",
++    "parent_archive_bytes": 198827,
++    "author_review_sha256": "fa4ab4746c683e7eee299c649c4106068124852aa0b3b426645d1b2c98955147",
++    "changes": [
++      "independent finalization",
++      "complete metadata/copy writes and readback",
++      "actual RLIMIT admission",
++      "narrow aggregate-cost wording"
++    ],
++    "new_scientific_execution": 0
+   }
+ }
+--- v1/THEORY_ZH.md
++++ v2/THEORY_ZH.md
+@@ -82,7 +82,7 @@
+ 
+ 训练重新从同一密封锚建立两个cache，64个批量 q.step。每臂初始1次评价+16×3试探=49次；另实际 bare1次，共99次decoder评价、148个 head与terminal、98个implicit、48个terminal_reverse、32个head_reverse。Query 进入 NDU 的迭代数k决定额外2k个implicit_reverse。抽象实际forward总工作728单位；所有拒绝包含在内。两臂计算图不同，匹配参数和优化预算不等于硬件时间相同。
+ 
+-哈希、Bayes、缓存校验、存储、scorer、反向、原件读取另以实际计数、时间、字节记账。以上价格是声明的抽象合同，不是瓦特、GPU时间或商业成本结论。完整科学片不实现新的 lazy single-event部署器；37是同一物理合同的单路径计费，当前训练/资格执行明确是反事实枚举，不将55算作已执行37。
++Ledger 中列明的 scorer、反向等算子有各自实际调用计数；哈希、Bayes、缓存校验、存储和原件读取的额外开销包含在总墙钟和原件字节中，没有声称逐项独立计时或独立 counter。以上价格是声明的抽象合同，不是瓦特、GPU时间或商业成本结论。完整科学片不实现新的 lazy single-event部署器；37是同一物理合同的单路径计费，当前训练/资格执行明确是反事实枚举，不将55算作已执行37。
+ 
+ ## 7. 首次资格、资源与限制
+ 
+@@ -93,3 +93,13 @@
+ 仍用64MiB科学前缀、单文件4MiB、完整archive32MiB，CPU85/90秒、AS2GiB、单CPU、child90秒、outer入场/等待deadline120秒；外部h上限150秒。父I/O和调度不是硬实时中断。首次失败保留原始source、日志、operator返回与完整prefix，不自动重试，不调阈值。若科学通过但完整archive超过cap，整体保全仍失败，不能缩包冒充成功。
+ 
+ 本片没有读取517确认集，没有新自然四模态数据，没有大模型权重训练、全局NDU解、真实传感器校准、生产权限或HIA调用。它闭合的预期范围是：真实 full400 物理图上的独占 decoder 参数、完整双目标 head VJP、固定基线与匹配学习对照，以及可审的有限训练/失败合同。是否产生任何净收益必须等固定首资格和后续获授权的训练实际完成。
++
++## 8. 首执行前保全修订 v2
++
++v1 的5c520b9d科学清单、1974197b执行器和完整源ZIP65ee701e保留，均未执行。v2仅修改自写I/O/最终保全、资源读回和上述记账措辞，数学、参数、阈值、次数、候选顺序与继承48源不变。
++
++新增两个原字相同的 checked_io.py，分别随科学源和执行器清单绑定：对完整bytes循环os.write直至写全，零进展或非法返回报错，再fsync和逐字读回。自写JSON先一次完整编码，再走同路径；源码副本、旧原件窄复制和新锚快照同样使用它。继承15f4算子返回保全不改，也不把新增接口资格宣称为已经执行。
++
++outer的EXECUTION、完整prefix归档、最终receipt分别尝试。某个元数据写失败不跳过后续可行保全；ZIP内部manifest写失败也仍尝试保留已有前缀。各错误尽力写stderr并写入后续回执，任何finalization错误使最终进程失败。Child close、PROCESS和FILE_MANIFEST同样独立尝试。外层原始stdout/stderr与进程终态是必要证据：一次失败的receipt写可能留下完整或部分候选文本，不能仅凭其中的passed字段忽略权威非零exit。不可用文件系统或硬杀仍可能阻断持久化，不宣称无条件成功。
++
++Child实际setrlimit后逐项getrlimit，ADMISSION分别保存requested_limits和actual_limits，再检查一致；affinity仍读回。此修订不改变任何请求资源上限。
+--- v1/checked_io.py
++++ v2/checked_io.py
+@@ -0,0 +1,42 @@
++"""Complete create-only metadata/original writes; no numerical imports."""
++import json
++import os
++from pathlib import Path
++
++
++def write_all(fd, raw):
++    if type(raw) is not bytes:
++        raise TypeError("The complete immutable byte payload is required")
++    position = 0
++    while position < len(raw):
++        count = os.write(fd, memoryview(raw)[position:])
++        if type(count) is not int or not 0 < count <= len(raw)-position:
++            raise OSError("Invalid or zero-progress write return")
++        position += count
++
++
++def write_bytes(path, raw):
++    path = Path(path)
++    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
++    try:
++        write_all(fd, raw)
++        os.fsync(fd)
++    finally:
++        os.close(fd)
++    if path.read_bytes() != raw:
++        raise OSError("The complete written bytes differ on readback")
++
++
++def write_json(path, value):
++    raw = (json.dumps(value, sort_keys=True, indent=2, allow_nan=False)+"\n").encode("utf-8")
++    write_bytes(path, raw)
++
++
++def report_error(errors, stage, error):
++    record = {"stage": stage, "type": type(error).__name__, "message": str(error)}
++    errors.append(record)
++    try:
++        write_all(2, (json.dumps({"finalization_error": record}, sort_keys=True)+"\n").encode())
++    except BaseException:
++        pass
++    return record
+--- v1/execution/EXECUTOR_MANIFEST.json
++++ v2/execution/EXECUTOR_MANIFEST.json
+@@ -1,17 +1,21 @@
+ {
+   "files": {
+     "PLAN_FIXED.json": {
+-      "bytes": 1551,
+-      "sha256": "11faeef2866c81a9ae5ea0a56b22574632dc6b12732f2c0f25ffa666e3b9044f"
++      "bytes": 1767,
++      "sha256": "18d4a78bd4091fa361a9e698eb98cc97b3ea9c6d988f8fbe5360e86f2546342e"
++    },
++    "checked_io.py": {
++      "bytes": 1306,
++      "sha256": "cf126a27e0f37453c0aa35fcb4568e100514c3eab722c01a899f32504a9ff099"
+     },
+     "execute_once.py": {
+-      "bytes": 7341,
+-      "sha256": "e429aa900755e437052c6dd3ecbd1bcc05563b4897388e8774352769286fd42e"
++      "bytes": 8672,
++      "sha256": "06cff18cec226517a83e6d0c9126bd59f91cd9d699ecac0f3a4ddd51d86e5f2f"
+     },
+     "outer_support.py": {
+-      "bytes": 2689,
+-      "sha256": "dea3217183bf13e2dfe4d9803542c06990796289bb704140d8abcb2bf7fee0c7"
++      "bytes": 4017,
++      "sha256": "421be68fb5b5c11f74f9359893ec7eec01b1ca1867323c3746ecb0b2ee4da245"
+     }
+   },
+-  "schema": "hepta.head-only-query.executor.v1"
++  "schema": "hepta.head-only-query.executor.v2-retention"
+ }
+--- v1/execution/PLAN_FIXED.json
++++ v2/execution/PLAN_FIXED.json
+@@ -38,11 +38,13 @@
+   "python_sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+   "python_version": "3.14.4",
+   "qualification_root_and_manifest": "required fresh root-approved first successful qualification for training",
++  "requested_limits_read_back": true,
++  "retention": "Complete byte writes/readback and independent finalization; any finalization error is a failing process.",
+   "roles": [
+     "qualify",
+     "train"
+   ],
+-  "schema": "hepta.head-only-query.execution-plan.v1",
+-  "source_commit": "must_be_the_root_published_immutable_commit_passed_at_execution",
+-  "source_manifest": "5c520b9d04a213c01363027354901433fded7615bedf4a91050f034be9e9653d"
++  "schema": "hepta.head-only-query.execution-plan.v2-retention",
++  "source_commit_rule": "Root-published immutable commit supplied as the execution argument after source review and publication.",
++  "source_manifest": "c6e6e1b91379bf9f6921a5fa72f174bfe275810243911415d358613973a3cedb"
+ }
+--- v1/execution/checked_io.py
++++ v2/execution/checked_io.py
+@@ -0,0 +1,42 @@
++"""Complete create-only metadata/original writes; no numerical imports."""
++import json
++import os
++from pathlib import Path
++
++
++def write_all(fd, raw):
++    if type(raw) is not bytes:
++        raise TypeError("The complete immutable byte payload is required")
++    position = 0
++    while position < len(raw):
++        count = os.write(fd, memoryview(raw)[position:])
++        if type(count) is not int or not 0 < count <= len(raw)-position:
++            raise OSError("Invalid or zero-progress write return")
++        position += count
++
++
++def write_bytes(path, raw):
++    path = Path(path)
++    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
++    try:
++        write_all(fd, raw)
++        os.fsync(fd)
++    finally:
++        os.close(fd)
++    if path.read_bytes() != raw:
++        raise OSError("The complete written bytes differ on readback")
++
++
++def write_json(path, value):
++    raw = (json.dumps(value, sort_keys=True, indent=2, allow_nan=False)+"\n").encode("utf-8")
++    write_bytes(path, raw)
++
++
++def report_error(errors, stage, error):
++    record = {"stage": stage, "type": type(error).__name__, "message": str(error)}
++    errors.append(record)
++    try:
++        write_all(2, (json.dumps({"finalization_error": record}, sort_keys=True)+"\n").encode())
++    except BaseException:
++        pass
++    return record
+--- v1/execution/execute_once.py
++++ v2/execution/execute_once.py
+@@ -12,6 +12,7 @@
+ sys.dont_write_bytecode = True
+ sys.path.insert(0, str(Path(__file__).resolve().parent))
+ from outer_support import checked_manifest, copy_members, preserve, record, write
++from checked_io import report_error, write_all
+ 
+ 
+ def hexadecimal(value, length):
+@@ -97,31 +98,53 @@
+     except BaseException as exc:
+         error = {"type": type(exc).__name__, "message": str(exc), "traceback": traceback.format_exc()}
+     finally:
++        finalization_errors = []
+         if process is not None and process.poll() is None:
+             try:
+                 os.killpg(process.pid, signal.SIGKILL)
+                 process.wait(timeout=3)
+             except BaseException as stop_error:
+-                if error is None:
+-                    error = {"type": type(stop_error).__name__, "message": str(stop_error)}
++                report_error(finalization_errors, "child_stop", stop_error)
+         terminal = process is None or process.poll() is not None
+         execution = {"role": args.role, "source_commit": args.commit, "science_passed": science_passed,
+             "error": error, "child_started": process is not None, "child_terminal": terminal,
+             "child_returncode": None if process is None else process.poll(),
+             "wall_before_archive_seconds": time.monotonic()-ENTERED,
+-            "automatic_retry": False, "parent_io_and_scheduler_not_hard_realtime": True}
+-        write(root/"EXECUTION.json", execution)
++            "automatic_retry": False, "parent_io_and_scheduler_not_hard_realtime": True,
++            "finalization_errors_at_execution_record": list(finalization_errors)}
++        try:
++            write(root/"EXECUTION.json", execution)
++        except BaseException as execution_error:
++            report_error(finalization_errors, "execution_record", execution_error)
+         try:
+             cap = 32 << 20 if plan is None else plan["archive_limit_bytes"]
+             archive_record = preserve(root, root.parent/(root.name+".original.zip"), cap)
++            for archive_error in archive_record["errors"]:
++                finalization_errors.append({"stage": "preserve/"+archive_error["stage"],
++                    "type": archive_error["type"], "message": archive_error["message"]})
+         except BaseException as archive_error:
+-            archive_record = {"preservation_failed": True, "type": type(archive_error).__name__,
+-                              "message": str(archive_error), "traceback": traceback.format_exc()}
+-        passed = science_passed and error is None and terminal and archive_record.get("within_fixed_cap", False)
++            report_error(finalization_errors, "preserve_unexpected", archive_error)
++            archive_record = {"preservation_passed": False, "within_fixed_cap": False}
++        passed = (science_passed and error is None and terminal and not finalization_errors
++            and archive_record.get("preservation_passed", False)
++            and archive_record.get("within_fixed_cap", False))
+         receipt = {"passed": passed, "execution": execution, "archive": archive_record,
+-                   "total_wall_seconds": time.monotonic()-ENTERED}
+-        write(root.parent/(root.name+".RECEIPT.json"), receipt)
+-        print(json.dumps(receipt, sort_keys=True))
++            "finalization_errors": list(finalization_errors),
++            "claim_requires_authoritative_exit_code_zero": True,
++            "total_wall_seconds": time.monotonic()-ENTERED}
++        try:
++            write(root.parent/(root.name+".RECEIPT.json"), receipt)
++        except BaseException as receipt_error:
++            report_error(finalization_errors, "receipt_record", receipt_error)
++        passed = passed and not finalization_errors
++        completion = {**receipt, "passed": passed,
++            "finalization_errors": list(finalization_errors),
++            "receipt_write_verified": not any(x["stage"] == "receipt_record" for x in finalization_errors)}
++        try:
++            write_all(1, (json.dumps(completion, sort_keys=True, allow_nan=False)+"\n").encode())
++        except BaseException as output_error:
++            report_error(finalization_errors, "completion_stdout", output_error)
++            passed = False
+     return 0 if passed else 1
+ 
+ 
+--- v1/execution/outer_support.py
++++ v2/execution/outer_support.py
+@@ -1,21 +1,14 @@
+-"""Bounded source snapshots and complete output-prefix archiving; standard library."""
++"""Source snapshots and independently attempted complete-prefix preservation."""
+ import hashlib
+ import json
+-import os
+ from pathlib import Path
+-import shutil
+ import zipfile
++from checked_io import report_error, write_bytes, write_json as write
+ 
+ 
+ def record(path):
+     data = Path(path).read_bytes()
+     return {"bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
+-
+-
+-def write(path, value):
+-    with Path(path).open("x", encoding="utf-8") as stream:
+-        json.dump(value, stream, sort_keys=True, indent=2, allow_nan=False)
+-        stream.write("\n"); stream.flush(); os.fsync(stream.fileno())
+ 
+ 
+ def checked_manifest(root, filename, expected):
+@@ -34,32 +27,63 @@
+ def copy_members(root, target, files, manifest_name):
+     target.mkdir(parents=True, exist_ok=False)
+     for name in [*files, manifest_name]:
+-        source = root/name
+-        destination = target/name
++        source, destination = root/name, target/name
+         destination.parent.mkdir(parents=True, exist_ok=True)
+-        raw = source.read_bytes()
+-        with destination.open("xb") as stream:
+-            stream.write(raw); stream.flush(); os.fsync(stream.fileno())
+-        if destination.read_bytes() != raw:
+-            raise OSError("The frozen input/source snapshot differs")
++        write_bytes(destination, source.read_bytes())
+     return target
+ 
+ 
+ def preserve(root, archive, cap):
+-    root = Path(root)
+-    files = {str(path.relative_to(root)): record(path)
+-             for path in sorted(root.rglob("*")) if path.is_file()}
+-    write(root/"FILE_MANIFEST.json", {"files": files})
+-    with zipfile.ZipFile(archive, "x", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as output:
+-        for path in sorted(root.rglob("*")):
+-            if path.is_file():
+-                output.write(path, str(path.relative_to(root)))
+-    with zipfile.ZipFile(archive) as check:
+-        if check.testzip() is not None:
+-            raise OSError("The complete output-prefix archive CRC differs")
+-        for name, expected in files.items():
+-            raw = check.read(name)
+-            if {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()} != expected:
+-                raise OSError("The archived original differs: "+name)
+-    return {"archive": str(archive), **record(archive), "payload_files": len(files),
+-            "manifest_members": len(files)+1, "within_fixed_cap": archive.stat().st_size <= cap}
++    root, archive, errors = Path(root), Path(archive), []
++    paths, files, archive_info, member_count = [], {}, None, None
++    try:
++        paths = [p for p in sorted(root.rglob("*")) if p.is_file()]
++    except BaseException as error:
++        report_error(errors, "prefix_inventory", error)
++    for path in paths:
++        name = str(path.relative_to(root))
++        try:
++            files[name] = record(path)
++        except BaseException as error:
++            report_error(errors, "prefix_hash:"+name, error)
++    try:
++        write(root/"FILE_MANIFEST.json", {"files": files, "inventory_errors": list(errors)})
++    except BaseException as error:
++        report_error(errors, "prefix_manifest_write", error)
++    # A failed manifest write never suppresses an independent ZIP attempt.
++    manifest_path = root/"FILE_MANIFEST.json"
++    try:
++        if manifest_path.exists() and manifest_path not in paths:
++            paths.append(manifest_path)
++    except BaseException as error:
++        report_error(errors, "prefix_manifest_stat", error)
++    try:
++        with zipfile.ZipFile(archive, "x", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as output:
++            for path in paths:
++                try:
++                    output.write(path, str(path.relative_to(root)))
++                except BaseException as error:
++                    report_error(errors, "archive_member:"+str(path.relative_to(root)), error)
++    except BaseException as error:
++        report_error(errors, "archive_open_or_close", error)
++    try:
++        archive_info = record(archive)
++        with zipfile.ZipFile(archive) as check:
++            member_count = len(check.namelist())
++            if check.testzip() is not None:
++                raise OSError("The output-prefix archive CRC differs")
++            if set(check.namelist()) != set(files) | {"FILE_MANIFEST.json"}:
++                raise OSError("The output-prefix archive membership is incomplete")
++            for name, expected in files.items():
++                raw = check.read(name)
++                if {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()} != expected:
++                    raise OSError("The archived original differs: "+name)
++            if check.read("FILE_MANIFEST.json") != manifest_path.read_bytes():
++                raise OSError("The archived prefix manifest differs")
++    except BaseException as error:
++        report_error(errors, "archive_verification", error)
++    return {"archive": str(archive), "archive_record": archive_info,
++        "payload_files": len(files), "manifest_members": member_count,
++        "within_fixed_cap": archive_info is not None and archive_info["bytes"] <= cap,
++        "preservation_passed": not errors, "errors": errors,
++        "partial_files_are_retained": True}
+--- v1/hq_anchor_io.py
++++ v2/hq_anchor_io.py
+@@ -2,6 +2,7 @@
+ import hashlib
+ import io
+ import numpy as np
++from checked_io import write_bytes
+ from hq_contracts import anchor
+ from hq_dependencies import FrozenChannel, FrozenPrior, ScoreSupport, SHAPES
+ 
+@@ -33,7 +34,7 @@
+     np.savez_compressed(raw, **arrays)
+     data = raw.getvalue()
+     path = store.root / "ANCHOR.npz"
+-    store.write_return_bytes(path, data)
++    write_bytes(path, data)
+     store.bytes_written += len(data)
+     store.event("derived_anchor_saved", path=path.name, bytes=len(data),
+         sha256=hashlib.sha256(data).hexdigest(), model_words=847,
+--- v1/hq_reference.py
++++ v2/hq_reference.py
+@@ -2,20 +2,13 @@
+ import hashlib
+ import io
+ import json
+-import os
+ from pathlib import Path
+ import zipfile
++from checked_io import write_bytes as write
+ 
+ OLD_SHA = "82b7d14f56a9a3473bc66c3a13d10df6b6539f05c67478b14b68849b5376d29d"
+ OLD_BYTES = 21326230
+ OLD_MANIFEST = "a6f58cfcfa6cae7a6663eb0673320ed436f2b0d6927337d4ccb8229fec7859ba"
+-
+-
+-def write(path, raw):
+-    with path.open("xb") as stream:
+-        stream.write(raw); stream.flush(); os.fsync(stream.fileno())
+-    if path.read_bytes() != raw:
+-        raise OSError("The narrow original copy readback differs")
+ 
+ 
+ def capture(path, output):
+--- v1/run_head_only.py
++++ v2/run_head_only.py
+@@ -13,12 +13,7 @@
+ sys.path.insert(0, str(Path(__file__).resolve().parent))
+ from hq_identity import environment, hex_id, qualified, sources
+ from hq_reference import capture
+-
+-
+-def write(path, value):
+-    with path.open("x", encoding="utf-8") as stream:
+-        json.dump(value, stream, sort_keys=True, indent=2, allow_nan=False)
+-        stream.write("\n"); stream.flush(); os.fsync(stream.fileno())
++from checked_io import report_error, write_all, write_json as write
+ 
+ 
+ def main():
+@@ -33,6 +28,7 @@
+     args = parser.parse_args()
+     args.output.mkdir(parents=True, exist_ok=False)
+     status, failure, ledgers, store = "FAILED", None, [], None
++    finalization_errors = []
+     try:
+         hex_id(args.source_commit, 40)
+         identity = sources(Path(__file__).resolve().parent, args.source_manifest)
+@@ -46,11 +42,16 @@
+                   "NOFILE": [64, 64], "CORE": [0, 0]}
+         for name, values in limits.items():
+             resource.setrlimit(getattr(resource, "RLIMIT_"+name), tuple(values))
++        actual_limits = {name: list(resource.getrlimit(getattr(resource, "RLIMIT_"+name)))
++                         for name in limits}
+         affinity = sorted(os.sched_getaffinity(0))
+         os.sched_setaffinity(0, {affinity[0]})
+         write(args.output/"ADMISSION.json", {"role": args.role, "source_commit": args.source_commit,
+-            "source": identity, "environment": runtime, "limits": limits,
++            "source": identity, "environment": runtime, "requested_limits": limits,
++            "actual_limits": actual_limits,
+             "cpu_affinity": sorted(os.sched_getaffinity(0)), "confirmation517_access": False})
++        if actual_limits != limits:
++            raise ValueError("Actual child limits differ from the fixed requested limits")
+         if args.role == "qualify":
+             reference = capture(args.old_archive, args.output/"legacy_reference")
+             admitted_qualification = None
+@@ -76,20 +77,64 @@
+         failure = {"type": type(error).__name__, "message": str(error), "traceback": traceback.format_exc(),
+             "ledgers": [{"entered": x.entered, "completed": x.completed,
+                          "return_retention_failures": x.return_retention_failures} for x in ledgers]}
+-        write(args.output/"FAILURE.json", failure)
+-        traceback.print_exc()
++        try:
++            write(args.output/"FAILURE.json", failure)
++        except BaseException as failure_error:
++            report_error(finalization_errors, "failure_record", failure_error)
++        try:
++            traceback.print_exc()
++        except BaseException as traceback_error:
++            report_error(finalization_errors, "traceback_stderr", traceback_error)
+     finally:
+         if store is not None:
+-            store.close()
+-        write(args.output/"PROCESS.json", {"status": status, "role": args.role,
+-            "failure_type": None if failure is None else failure["type"],
+-            "wall_seconds": time.monotonic()-ENTERED, "usage": list(resource.getrusage(resource.RUSAGE_SELF))})
+-        files = {str(path.relative_to(args.output)): {"bytes": path.stat().st_size,
+-            "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
+-            for path in sorted(args.output.rglob("*")) if path.is_file()}
+-        write(args.output/"FILE_MANIFEST.json", {"files": files})
+-    print(json.dumps({"status": status, "role": args.role, "wall_seconds": time.monotonic()-ENTERED}))
+-    return 0 if status == "PASSED" else 1
++            try:
++                store.close()
++            except BaseException as close_error:
++                report_error(finalization_errors, "scientific_store_close", close_error)
++        if finalization_errors:
++            status = "FAILED"
++        try:
++            write(args.output/"PROCESS.json", {"status": status, "role": args.role,
++                "failure_type": None if failure is None else failure["type"],
++                "wall_seconds": time.monotonic()-ENTERED,
++                "usage": list(resource.getrusage(resource.RUSAGE_SELF)),
++                "finalization_errors_before_manifest": list(finalization_errors),
++                "claim_requires_authoritative_exit_code_zero": True})
++        except BaseException as process_error:
++            report_error(finalization_errors, "process_record", process_error)
++        # Every later metadata attempt is independent of earlier failures.
++        files = {}
++        try:
++            paths = [path for path in sorted(args.output.rglob("*")) if path.is_file()]
++        except BaseException as inventory_error:
++            report_error(finalization_errors, "science_inventory", inventory_error)
++            paths = []
++        for path in paths:
++            try:
++                raw = path.read_bytes()
++                files[str(path.relative_to(args.output))] = {"bytes": len(raw),
++                    "sha256": hashlib.sha256(raw).hexdigest()}
++            except BaseException as hash_error:
++                report_error(finalization_errors, "science_hash:"+str(path.relative_to(args.output)), hash_error)
++        try:
++            write(args.output/"FILE_MANIFEST.json", {"files": files,
++                "finalization_errors_before_manifest": list(finalization_errors)})
++        except BaseException as manifest_error:
++            report_error(finalization_errors, "science_manifest", manifest_error)
++        if finalization_errors:
++            status = "FAILED"
++            try:
++                write(args.output/"FINALIZATION_ERRORS.json", {"errors": list(finalization_errors)})
++            except BaseException as final_error:
++                report_error(finalization_errors, "finalization_error_record", final_error)
++    completion = {"status": status, "role": args.role, "wall_seconds": time.monotonic()-ENTERED,
++                  "finalization_errors": list(finalization_errors)}
++    try:
++        write_all(1, (json.dumps(completion, sort_keys=True, allow_nan=False)+"\n").encode())
++    except BaseException as stdout_error:
++        report_error(finalization_errors, "child_completion_stdout", stdout_error)
++        status = "FAILED"
++    return 0 if status == "PASSED" and not finalization_errors else 1
+ 
+ 
+ if __name__ == "__main__":

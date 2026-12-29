@@ -1,0 +1,491 @@
+{
+  "items": [
+    [
+      "expected_pointwise_direct_root",
+      "337/3200"
+    ],
+    [
+      "expected_regret",
+      "89/2000"
+    ],
+    [
+      "expected_selected_root",
+      "3/10"
+    ],
+    [
+      "expected_true_root",
+      "689/2000"
+    ],
+    [
+      "expected_uniform_direct_root",
+      "1821/8000"
+    ],
+    [
+      "policy_enumeration",
+      "All 3^3=27 deterministic Markov policies, once"
+    ],
+    [
+      "reference_operator",
+      "lambda*(max_kernel E[v]+payoff)-fee"
+    ],
+    [
+      "tie_break",
+      "smallest action index"
+    ],
+    [
+      "world",
+      {
+        "items": [
+          [
+            "layers",
+            {
+              "items": [
+                {
+                  "items": [
+                    {
+                      "items": [
+                        [
+                          "actions",
+                          {
+                            "items": [
+                              {
+                                "items": [
+                                  [
+                                    "kind",
+                                    "stop"
+                                  ],
+                                  [
+                                    "name",
+                                    "root_Stop"
+                                  ],
+                                  [
+                                    "value",
+                                    "3/10"
+                                  ]
+                                ],
+                                "type": "dict"
+                              },
+                              {
+                                "items": [
+                                  [
+                                    "fee",
+                                    "1/100"
+                                  ],
+                                  [
+                                    "kernels",
+                                    {
+                                      "items": [
+                                        {
+                                          "items": [
+                                            "1/2",
+                                            "1/2"
+                                          ],
+                                          "type": "list"
+                                        }
+                                      ],
+                                      "type": "list"
+                                    }
+                                  ],
+                                  [
+                                    "kind",
+                                    "continue"
+                                  ],
+                                  [
+                                    "lambda",
+                                    "4/5"
+                                  ],
+                                  [
+                                    "name",
+                                    "root_C1"
+                                  ],
+                                  [
+                                    "payoff",
+                                    "0"
+                                  ]
+                                ],
+                                "type": "dict"
+                              },
+                              {
+                                "items": [
+                                  [
+                                    "fee",
+                                    "1/50"
+                                  ],
+                                  [
+                                    "kernels",
+                                    {
+                                      "items": [
+                                        {
+                                          "items": [
+                                            "0",
+                                            "1"
+                                          ],
+                                          "type": "list"
+                                        },
+                                        {
+                                          "items": [
+                                            "1/4",
+                                            "3/4"
+                                          ],
+                                          "type": "list"
+                                        }
+                                      ],
+                                      "type": "list"
+                                    }
+                                  ],
+                                  [
+                                    "kind",
+                                    "continue"
+                                  ],
+                                  [
+                                    "lambda",
+                                    "9/10"
+                                  ],
+                                  [
+                                    "name",
+                                    "root_C2"
+                                  ],
+                                  [
+                                    "payoff",
+                                    "0"
+                                  ]
+                                ],
+                                "type": "dict"
+                              }
+                            ],
+                            "type": "list"
+                          }
+                        ],
+                        [
+                          "biases",
+                          {
+                            "items": [
+                              "-3/200",
+                              "3/100",
+                              "-1/50"
+                            ],
+                            "type": "list"
+                          }
+                        ],
+                        [
+                          "critic",
+                          "7/10"
+                        ],
+                        [
+                          "name",
+                          "root"
+                        ]
+                      ],
+                      "type": "dict"
+                    }
+                  ],
+                  "type": "list"
+                },
+                {
+                  "items": [
+                    {
+                      "items": [
+                        [
+                          "actions",
+                          {
+                            "items": [
+                              {
+                                "items": [
+                                  [
+                                    "kind",
+                                    "stop"
+                                  ],
+                                  [
+                                    "name",
+                                    "s0_Stop"
+                                  ],
+                                  [
+                                    "value",
+                                    "21/100"
+                                  ]
+                                ],
+                                "type": "dict"
+                              },
+                              {
+                                "items": [
+                                  [
+                                    "fee",
+                                    "1/100"
+                                  ],
+                                  [
+                                    "kernels",
+                                    {
+                                      "items": [
+                                        {
+                                          "items": [
+                                            "1/4",
+                                            "3/4"
+                                          ],
+                                          "type": "list"
+                                        }
+                                      ],
+                                      "type": "list"
+                                    }
+                                  ],
+                                  [
+                                    "kind",
+                                    "continue"
+                                  ],
+                                  [
+                                    "lambda",
+                                    "1/2"
+                                  ],
+                                  [
+                                    "name",
+                                    "s0_C1"
+                                  ],
+                                  [
+                                    "payoff",
+                                    "0"
+                                  ]
+                                ],
+                                "type": "dict"
+                              },
+                              {
+                                "items": [
+                                  [
+                                    "fee",
+                                    "2/25"
+                                  ],
+                                  [
+                                    "kernels",
+                                    {
+                                      "items": [
+                                        {
+                                          "items": [
+                                            "3/4",
+                                            "1/4"
+                                          ],
+                                          "type": "list"
+                                        },
+                                        {
+                                          "items": [
+                                            "1/2",
+                                            "1/2"
+                                          ],
+                                          "type": "list"
+                                        }
+                                      ],
+                                      "type": "list"
+                                    }
+                                  ],
+                                  [
+                                    "kind",
+                                    "continue"
+                                  ],
+                                  [
+                                    "lambda",
+                                    "3/5"
+                                  ],
+                                  [
+                                    "name",
+                                    "s0_C2"
+                                  ],
+                                  [
+                                    "payoff",
+                                    "0"
+                                  ]
+                                ],
+                                "type": "dict"
+                              }
+                            ],
+                            "type": "list"
+                          }
+                        ],
+                        [
+                          "biases",
+                          {
+                            "items": [
+                              "1/200",
+                              "1/100",
+                              "-1/50"
+                            ],
+                            "type": "list"
+                          }
+                        ],
+                        [
+                          "critic",
+                          "1/4"
+                        ],
+                        [
+                          "name",
+                          "s0"
+                        ]
+                      ],
+                      "type": "dict"
+                    },
+                    {
+                      "items": [
+                        [
+                          "actions",
+                          {
+                            "items": [
+                              {
+                                "items": [
+                                  [
+                                    "kind",
+                                    "stop"
+                                  ],
+                                  [
+                                    "name",
+                                    "s1_Stop"
+                                  ],
+                                  [
+                                    "value",
+                                    "8/25"
+                                  ]
+                                ],
+                                "type": "dict"
+                              },
+                              {
+                                "items": [
+                                  [
+                                    "fee",
+                                    "1/50"
+                                  ],
+                                  [
+                                    "kernels",
+                                    {
+                                      "items": [
+                                        {
+                                          "items": [
+                                            "3/4",
+                                            "1/4"
+                                          ],
+                                          "type": "list"
+                                        }
+                                      ],
+                                      "type": "list"
+                                    }
+                                  ],
+                                  [
+                                    "kind",
+                                    "continue"
+                                  ],
+                                  [
+                                    "lambda",
+                                    "3/4"
+                                  ],
+                                  [
+                                    "name",
+                                    "s1_C1"
+                                  ],
+                                  [
+                                    "payoff",
+                                    "1/15"
+                                  ]
+                                ],
+                                "type": "dict"
+                              },
+                              {
+                                "items": [
+                                  [
+                                    "fee",
+                                    "1/25"
+                                  ],
+                                  [
+                                    "kernels",
+                                    {
+                                      "items": [
+                                        {
+                                          "items": [
+                                            "1/2",
+                                            "1/2"
+                                          ],
+                                          "type": "list"
+                                        },
+                                        {
+                                          "items": [
+                                            "1",
+                                            "0"
+                                          ],
+                                          "type": "list"
+                                        }
+                                      ],
+                                      "type": "list"
+                                    }
+                                  ],
+                                  [
+                                    "kind",
+                                    "continue"
+                                  ],
+                                  [
+                                    "lambda",
+                                    "1/2"
+                                  ],
+                                  [
+                                    "name",
+                                    "s1_C2"
+                                  ],
+                                  [
+                                    "payoff",
+                                    "0"
+                                  ]
+                                ],
+                                "type": "dict"
+                              }
+                            ],
+                            "type": "list"
+                          }
+                        ],
+                        [
+                          "biases",
+                          {
+                            "items": [
+                              "0",
+                              "-1/100",
+                              "3/200"
+                            ],
+                            "type": "list"
+                          }
+                        ],
+                        [
+                          "critic",
+                          "7/20"
+                        ],
+                        [
+                          "name",
+                          "s1"
+                        ]
+                      ],
+                      "type": "dict"
+                    }
+                  ],
+                  "type": "list"
+                }
+              ],
+              "type": "list"
+            }
+          ],
+          [
+            "terminal",
+            {
+              "items": [
+                "3/5",
+                "1/5"
+              ],
+              "type": "list"
+            }
+          ],
+          [
+            "terminal_critic",
+            {
+              "items": [
+                "31/50",
+                "17/100"
+              ],
+              "type": "list"
+            }
+          ]
+        ],
+        "type": "dict"
+      }
+    ]
+  ],
+  "type": "dict"
+}

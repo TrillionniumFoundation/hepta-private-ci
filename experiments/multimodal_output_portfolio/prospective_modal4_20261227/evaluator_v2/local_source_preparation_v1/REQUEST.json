@@ -1,0 +1,29 @@
+{
+  "candidate_imports_or_calls": 0,
+  "cwd": "/workspace/scratch/29c21622cfa1/ndu_modal4_prospective_evaluator_v2",
+  "new_data_or_target_reads": 0,
+  "preserve_failures": true,
+  "python": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+  "remote_STARTs": 0,
+  "schema": "ndu.modal4.n7.local-source-preparation.v1",
+  "steps": [
+    [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-I",
+      "-B",
+      "/workspace/scratch/29c21622cfa1/ndu_modal4_prospective_evaluator_v2/inherit_final_gpu.py",
+      "--source",
+      "/workspace/scratch/29c21622cfa1/runtime_hia_colab_encoder_execution_v1/source_v3",
+      "--metadata",
+      "/workspace/scratch/29c21622cfa1/runtime_hia_colab_encoder_execution_v1/final_metadata_v3",
+      "--source-manifest",
+      "b4d497def333ea55d98e9f3b941cef4100ac3ec92059ffa4e679b494728cdefa"
+    ],
+    [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-I",
+      "-B",
+      "/workspace/scratch/29c21622cfa1/ndu_modal4_prospective_evaluator_v2/freeze_source_only.py"
+    ]
+  ]
+}

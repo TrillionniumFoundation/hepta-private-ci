@@ -1,0 +1,24 @@
+{
+  "findings": [
+    "Popen is now reached through a fresh clock check after intent/fsync/output-file creation; nonpositive remaining rejects before launch.",
+    "Explicit scheduling and Popen non-atomic caveat correctly prevents a universal hard-real-time claim. Parent I/O is deadline-accounted, not asynchronously interrupted.",
+    "Three fake-clock cases cover passed initial admission followed by expired time, positive late time and exact boundary; outcomes saved before assertions.",
+    "Narrow supervisor checks source/interpreter before module import, snapshots originals, uses one5-second accounted group, no retries, and retains first failure.",
+    "Original10+4 run stays bound to91d25/5401. This source does not authorize a replay of those cases."
+  ],
+  "manifest_sha256": "9782d2eeddab68a56cf1dc306c998fd5432689feeffcf03531b686f0a484abc6",
+  "members_verified": 8,
+  "model_or_fixture_imports": 0,
+  "old_review_sha256": "fddf2f931ec41bbc7bf092a8480d8a1080be3a4caa1d8bc848cdb9933bf50bd5",
+  "qualification_execution": 0,
+  "reviewed": [
+    "V1_TO_V2.patch",
+    "launch_before_deadline wiring",
+    "qualify_launch_gate.py",
+    "execute_launch_gate_qualification.py",
+    "LAUNCH_GATE_PLAN.json"
+  ],
+  "schema": "hepta.retention.executor-v2.narrow-read-review.v1",
+  "source_edits": 0,
+  "status": "PASS within declared observed-time admission and wait scope"
+}

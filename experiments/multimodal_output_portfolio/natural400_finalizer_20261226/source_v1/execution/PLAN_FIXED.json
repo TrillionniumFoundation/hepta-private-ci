@@ -1,0 +1,76 @@
+{
+  "schema": "hepta.natural400.finalizer-executor.v1",
+  "case_names": [
+    "original_integer_key_failure",
+    "fixed_empty_index",
+    "fixed_nested_sparse_large_ids",
+    "fixed_index_sync_failure"
+  ],
+  "expected_actual": {
+    "fixture_call_attempted": 6,
+    "fixture_call_returned": 6,
+    "old_finish_attempted": 1,
+    "old_finish_returned": 0,
+    "fixed_finish_attempted": 3,
+    "fixed_finish_returned": 2,
+    "store_close_attempted": 4,
+    "store_close_returned": 3,
+    "injected_sync_attempted": 2,
+    "injected_sync_returned": 1,
+    "model_calls": 0,
+    "numerical_kernel_calls": 0,
+    "old_result_reads": 0
+  },
+  "resources": {
+    "work_seconds": 60,
+    "child_wait_seconds": 150,
+    "outer_deadline_seconds": 240,
+    "operator_timeout_seconds": 300,
+    "operator_cpu_quota_percent": 100,
+    "operator_memory_max_bytes": 1073741824,
+    "operator_nice": 15,
+    "child_limits": {
+      "RLIMIT_CPU": [
+        120,
+        135
+      ],
+      "RLIMIT_AS": [
+        1073741824,
+        1073741824
+      ],
+      "RLIMIT_FSIZE": [
+        67108864,
+        67108864
+      ],
+      "RLIMIT_CORE": [
+        0,
+        0
+      ]
+    },
+    "fixture_store_cap_bytes": 4194304,
+    "aggregate_fixture_raw_cap_bytes": 16777216,
+    "science_zip_cap_bytes": 33554432,
+    "outer_zip_cap_bytes": 67108864,
+    "minimum_free_disk_bytes": 536870912,
+    "archive_compression": "ZIP_STORED"
+  },
+  "scope": "Four real finalizer I/O groups on literal fixtures. No model, old arrays, old storage qualification or fullchain numerical matrix replay.",
+  "canonical_ids": "Nonnegative integer IDs map injectively to canonical decimal strings. Numeric ID order, completion frame order and JSON object order are distinct.",
+  "failure": "The first unexpected failure retains the complete prefix and stops. Injected sync/close failures retain exact errors. Structural completion is not fsync acknowledgement.",
+  "prior_status": "Original fullchain v2 remains FAILED, independently of this finalizer result and readback.",
+  "old_meter_sha256": "664923016113d1c26f015944f2b34285da4dad76adaf8dacaa420a50d8e142a9",
+  "fixed_meter_sha256": "e9545be1f537edcd8b33e13733161bfb7e317a2aaf7caf9e46938f1314896507",
+  "serializer_numpy_import_allowed": true,
+  "scientific_module_import_allowed": false,
+  "operator_key": "natural400-finalizer-only-first-29c21622-v1",
+  "output_name": "first_finalizer_qualification_v1",
+  "automatic_retry": false,
+  "source_manifest": "3700fbc53cae70cdf294121a512a83a7decb84d42b64568c1a98c8eae01bee88",
+  "python": "/usr/bin/python3.14",
+  "thread_variables": [
+    "OMP_NUM_THREADS",
+    "OPENBLAS_NUM_THREADS",
+    "MKL_NUM_THREADS",
+    "NUMEXPR_NUM_THREADS"
+  ]
+}

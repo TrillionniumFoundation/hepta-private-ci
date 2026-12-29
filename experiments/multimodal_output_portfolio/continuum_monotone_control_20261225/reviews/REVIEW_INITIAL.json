@@ -1,0 +1,66 @@
+{
+  "schema": "hepta.continuum-monotone.independent-math-review.v1",
+  "reviewer": "/root/repo_audit",
+  "source": {
+    "path": "/workspace/scratch/29c21622cfa1/continuum_monotone_artifacts/THEORY_DRAFT_ZH.md",
+    "bytes": 11857,
+    "sha256": "6aa60d9ce685b3b44dc870fc1af941751159d52feea02a6d302bcf62a7dc37b6",
+    "retained_original": "6aa60d9ce685b3b44dc870fc1af941751159d52feea02a6d302bcf62a7dc37b6.original.md"
+  },
+  "status": "formula_review_complete_two_hypothesis_gaps_before_unqualified_convergence_statement",
+  "coverage": {
+    "entire_document_read": true,
+    "equations_reviewed": "(1)-(11)",
+    "new_science_calls": 0,
+    "model_imports": 0,
+    "numerical_experiments": 0,
+    "source_edits_by_reviewer": 0,
+    "external_papers_independently_retrieved_by_this_reviewer": false
+  },
+  "formula_checks": [
+    {
+      "scope": "(1)-(4)",
+      "finding": "Unique real inverse follows from D=1+hr+3hk y^2 >=1. The signs and sqrt(hpq) factors of the two derivatives are correct. Under the stated conservative step bound, 2 alpha sqrt(hpq) <= alpha sqrt(h) <= epsilon/2, so both numerators remain positive. Their sum is 1, hence the fixed-parent inverse is sup-nonexpansive with factor at most 1/(1+hr). No missing derivative is permitted if coefficients read future values."
+    },
+    {
+      "scope": "(5)-(6)",
+      "finding": "The odd inverse with slope at least one gives |I_h| <= ||v||_infinity+h alpha_max; subtracting h ell adds at most hL. Terminal/obstacle bound and backward induction give the declared finite-horizon bound, including empty-action forced Emit. No positive lower bound on r is needed."
+    },
+    {
+      "scope": "(7)-(8)",
+      "finding": "The probability-weighted two innovations have zero mean and unit second moment. sqrt(pq)*(xi_plus-xi_minus)=1 yields z = sigma^T grad phi+O(sqrt(h)). Substitution produces the displayed drift, diffusion, negative linear/cubic/risk terms and negative running fee. The external placement of h ell changes higher-order terms, not this generator. Action-uniform expansion and interpolation error o(h) are required as stated."
+    },
+    {
+      "scope": "(9)",
+      "finding": "The min(V-g, -V_t-sup(...)) sign is consistent with the discrete max obstacle. Rank-one Brownian diffusion can be degenerate; comparison is explicitly a separate assumption, not proved by one-step consistency. Full obstacle consistency needs the additional regularity noted below."
+    },
+    {
+      "scope": "(10)",
+      "finding": "Mean-value inverse sensitivity bounds the true root error by true residual/(1+hr). Uniform local backup error accumulates by at most the number of remaining steps; o(h) local error is sufficient for disappearance over fixed T. A displayed F64 residual is not a certified real residual, correctly distinguished."
+    },
+    {
+      "scope": "(11)",
+      "finding": "For uniform absolute Bellman residual and a uniform actual-action greedy gap, compare the approximate value separately with optimal and chosen-policy recursions. The two error bounds sum to 2e_T+(N-n)(2delta_h+epsilon_h). Emit has successor Lipschitz constant zero. This requires the stated all-admissible-state bounds; average training residual cannot replace them."
+    }
+  ],
+  "required_hypothesis_clarifications": [
+    {
+      "id": "CM01",
+      "location": "Sections 1, 3 and 5: obstacle regularity/full-scheme consistency",
+      "finding": "Only |g|<=G is explicit. The expansion (8) establishes continuation consistency, not continuity/consistency of max(g, continuation) at a discontinuity of g. The stated boundary consistency and assumed comparison principle do not themselves supply the missing interior obstacle regularity for the claimed continuous viscosity limit.",
+      "minimal_resolution": "Assume bounded continuous or bounded uniformly continuous g on the relevant compact time/state domain, a discrete obstacle converging locally uniformly to g, and compatible terminal/spatial data. Retain comparison and boundary consistency as separate conditions."
+    },
+    {
+      "id": "CM02",
+      "location": "Section 5: resource-state extension",
+      "finding": "The statement that B_max is an inward state-constraint boundary requires c>=0, which is not stated. If c<0 then B'=B-hc moves outward even though B>=hc holds. The resource-generator consistency also needs the corresponding continuity/uniform bounds.",
+      "minimal_resolution": "State 0<=c<=c_max with appropriate continuity and uniform regularity. Continue to treat resource-boundary comparison/consistency as unproved assumptions; c>=c_min>0 gives only the proposed barrier starting point."
+    }
+  ],
+  "scope_limits_confirmed": [
+    "This is a separately specified time-scaled tanh NDU profile, not a proof about the existing h=1 fixed-fee Hepta implementation.",
+    "No learned target-law, encoder sufficiency, uniform neural approximation, global generator-quality improvement, hardware backend residual guarantee or complete Hepta400 continuum limit is established.",
+    "Finite-action entropic randomization cannot exceed its best unconstrained action; continuous actuator/resource fractions require their own physical transition in the action definition.",
+    "HIA may implement bounded components but existing qualified integer kernels do not certify the new floating numerical operator."
+  ]
+}

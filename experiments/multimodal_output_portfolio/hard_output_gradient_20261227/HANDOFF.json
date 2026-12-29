@@ -1,0 +1,79 @@
+{
+  "schema": "hepta.hard-terminal-law-gradient.handoff.v1",
+  "status": "executed_passed",
+  "new_profile": "explicit finite-support randomized hard-terminal CE before original two-atom cubic/tanh C0",
+  "scope": "synthetic 54-parameter shared encoder/generator/controller qualification; not old argmax objective or pretrained model",
+  "checks": 26,
+  "all_checks_passed": true,
+  "max_coordinate_FD_error": 7.061168273356233e-12,
+  "baseline_NDU": 0.8202384452579125,
+  "candidate_updates": [
+    {
+      "scope": "all",
+      "step_size": 0.0625,
+      "value": 0.8202613857511258,
+      "gain": 2.294049321338587e-05
+    },
+    {
+      "scope": "encoder",
+      "step_size": 0.0625,
+      "value": 0.8202400819029471,
+      "gain": 1.6366450346083639e-06
+    },
+    {
+      "scope": "generator",
+      "step_size": 0.0625,
+      "value": 0.8202392955612889,
+      "gain": 8.503033764872825e-07
+    },
+    {
+      "scope": "controller",
+      "step_size": 0.0625,
+      "value": 0.8202588969139064,
+      "gain": 2.0451655993958262e-05
+    }
+  ],
+  "negative_controls_preserved": true,
+  "source_files": {
+    "HARD_PAYLOADS.json": {
+      "bytes": 23868,
+      "sha256": "0ddb9d34cd3faabc485538716120b6cc4910a03727b17669dcea25d9703060a2"
+    },
+    "README_ZH.md": {
+      "bytes": 3582,
+      "sha256": "679299f94131a4048e4889019dfc749081b16618342483c1580353956dfab60c"
+    },
+    "RESULT.json": {
+      "bytes": 33761,
+      "sha256": "e74c629923c0fb6f220a9dec5f2c1e2145bedd5cbd19a7bdf7fd3be7077f000d"
+    },
+    "RUN.json": {
+      "bytes": 764,
+      "sha256": "7b0157eeb8f1ec35bcff03f7402e2e93a5f05693ab1bcc9c23e0fab09d6f6945"
+    },
+    "THEORY_ZH.md": {
+      "bytes": 7301,
+      "sha256": "08010b60f3341a429e25b3fa04f7871acae8d64ff1e3b0ff923ab57ed8e360c8"
+    },
+    "finite_hard_ndu.py": {
+      "bytes": 10409,
+      "sha256": "719e209e6591ed79c664708e970cb7ebf7138f3b016c1303e110c81d60f7bc82"
+    },
+    "fixture.json": {
+      "bytes": 13989,
+      "sha256": "53a98f363db04bbc94899bb24bdd52e991cdfbec67f44e270f018ce72f6b7d49"
+    },
+    "run_qualification.py": {
+      "bytes": 9668,
+      "sha256": "07f41eddb0dee535b7f4e3ba55ba18fd02465aa654f4681f49cef9f1e0b14b47"
+    }
+  },
+  "git_push_performed": false,
+  "remaining": [
+    "real MM4/foundation encoder and full live graph linkage",
+    "declared terminal-law fit with decoder filtration",
+    "scalable finite-support sampling bias/variance qualification",
+    "new sampler and enumerator cost calibration",
+    "natural heldout tests against same-owner Direct/Stop"
+  ]
+}

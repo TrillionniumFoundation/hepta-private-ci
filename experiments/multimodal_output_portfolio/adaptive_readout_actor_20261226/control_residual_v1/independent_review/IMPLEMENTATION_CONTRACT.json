@@ -1,0 +1,94 @@
+{
+  "schema": "ndu.adaptive-actor.implementation-contract.v1",
+  "status": "SOURCE_AND_MATH_ONLY_NOT_EXECUTED",
+  "full_parameter_blocks": 23,
+  "full_parameter_words": 829287,
+  "actor_only_words": 72,
+  "actor_blocks": {"actor_w": [15, 3], "actor_b": [3], "actor_mass": [8, 3]},
+  "feature_contract": {
+    "f": ["boundary8", "encoded5", "clock2"],
+    "u": "actual mixed learned readout output[:,8:]",
+    "kernel_input_width": 15,
+    "head_input_width": 16
+  },
+  "forward": {
+    "logits": "f W + b + u R",
+    "policy_floor": "1/16",
+    "softmax_scale": "13/16",
+    "forced_emit": ["static", "depth2"],
+    "R_zero_skip_new_matmul_add": true
+  },
+  "pullback": {
+    "R": "sum_nodes u.T @ rawbar, including R==0",
+    "u": "rawbar @ R.T exactly once before learned readout; zero contribution may be skipped",
+    "one_readout_per_node": true,
+    "one_aggregated_root_initial_pullback": true,
+    "one_input_pullback": true,
+    "direct_encoded_embedding_added_once": true,
+    "meaning": "Derivative of real arithmetic, not IEEE rounding/admission or hard codec"
+  },
+  "owner_contract": {
+    "R_in_owner_tree_and_parameter_seals": true,
+    "R_box": [-16, 16],
+    "canonical_parameter_order": "NAMES",
+    "shapes_dict_insertion_order_not_parameter_order": true,
+    "extend_readout_owner_preserves_initial_mode": true,
+    "generic_make_owner_mode": "trainable_mixture",
+    "actor_only_updates_must_preserve_nonactor_mode": true
+  },
+  "fixed_Q_gain": {
+    "contexts": 2,
+    "context_prior": ["1/2", "1/2"],
+    "Q_plus": ["1/2", "3/4", "1/4"],
+    "Q_minus": ["1/2", "1/4", "3/4"],
+    "u_plus_minus": ["1", "-1"],
+    "new_policy_plus": ["1/8", "3/4", "1/8"],
+    "new_policy_minus": ["1/8", "1/8", "3/4"],
+    "extra_root_fee": "1/20",
+    "exact_real_strict_gain_proved": true,
+    "old_bound_uses_closed_floor_relaxation": true,
+    "finite_logits_attain_old_vertex_claimed": false,
+    "moments_are_recursive_action_context_moments_not_hard_external_moments": true
+  },
+  "C0_example": {
+    "box_constant_example": ["3/32", "1/32", "3/16"],
+    "actual_psi_map_attainment_for_these_constants_claimed": false,
+    "map_preserving_alternative": "Use common actual psi coefficients and G_child=F_star(q+cR)+cE",
+    "box_gross_upper": "1873/2000",
+    "one_decision_with_forced_child_emit": true,
+    "original_QVI_or_frozen_owner_reachability_claimed": false,
+    "nominal_fees_must_not_replace_saved_F64_words": true
+  },
+  "actor_only_cache": {
+    "implemented_in_candidate": false,
+    "freeze": ["all nonactor words", "initial mode", "embedding/missing/packets", "kernel and conditional paths", "psi mapping", "cost and target law", "hard G/M provenance"],
+    "reusable_when_authenticated": ["conditional states", "f/u features", "head outputs", "kernel event words", "hard payloads", "conditional hard G/M with unchanged costs"],
+    "recompute_each_candidate": ["actor logits/pi/logs", "physical log reaches", "recursive child values", "native primal B/Z and issued handle", "cubic root/denominator and step", "action/context posteriors", "physical CE posterior", "complete fees and budget"],
+    "old_full_native_handle_or_cubic_factor_reuse": false,
+    "fixed_C_does_not_make_old_joint_primal_valid": true,
+    "N2_NDU_forward_scalar_count_per_candidate": 20,
+    "N2_NDU_reverse_scalar_count_when_gradient_requested": 20,
+    "NDU_credit_and_external_CE_posterior_are_distinct": true,
+    "actual_native_external_CE_cotangents_currently_rejected": true,
+    "raw_saved_log_mass_no_silent_renormalization": true
+  },
+  "cost": {
+    "extra_residual_multiplications_per_active_row": 24,
+    "extra_residual_additions_per_active_row": 24,
+    "N2_full_tree_active_rows": 10,
+    "R_zero_forward_residual_work": 0,
+    "scope": "Logical forward arithmetic, not complete BLAS/guards/IO/reverse or measured tariff",
+    "work_guard_retained": true,
+    "declared_root_extra_deducted_once": true
+  },
+  "adoption": {
+    "current_candidate_hard_entry_enabled": false,
+    "true_hard_cache_requires_payload_target_law_fee_evidence": true,
+    "CE_gate": "candidate lower bound >= common baseline upper bound",
+    "NDU_gate": "candidate lower bound >= incumbent upper bound + preregistered delta",
+    "overlap_or_invalid": "keep incumbent / unproven",
+    "ordinary_F64_gate": "Numerical gate only unless separately enclosed",
+    "natural_quality_or_global_optimum_claimed": false
+  },
+  "current_22block_study": "Not modified or superseded; separate 23block bounded integration qualification required."
+}

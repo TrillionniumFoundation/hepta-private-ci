@@ -1,0 +1,195 @@
+--- v1/source/export_checkpoint_once.py
++++ v2/source/export_checkpoint_once.py
+@@ -67,17 +67,17 @@
+         raise ValueError('Exact absolute owned paths')
+     files = source_manifest(ROOT, 'SOURCE_MANIFEST.json', args.source_manifest)
+     original_files = source_manifest(args.original_source, 'SOURCE_MANIFEST.json',
+-        'd0001b60af78ef8d1a6e1d873a191f8616f9c83ae0136856d89c3652263c2850')
++        '128951c08f6d2bb6d4127ec041bd16feb087842b118dd6054710c7884a126ec0')
+     original_executor = source_manifest(args.original_execution, 'EXECUTOR_MANIFEST.json',
+-        'a3d11635ba4ee2fc25188077261f2dbe46e30762166a4d5b5be749fc277475dd')
++        'fa9ac57a842b0edb9f2dc4c826aca580a6772da2d23effe48da2432312f1739b')
+     publication_raw = raw(args.publication, 131072, args.publication_sha256)
+     binding_raw = raw(args.binding, 1 << 20, args.binding_sha256)
+     publication, binding = json.loads(publication_raw), json.loads(binding_raw)
+-    if (publication['schema'] != 'ndu.modal4.prospective-checkpoint.publication.v1'
++    if (publication['schema'] != 'ndu.modal4.prospective-checkpoint.publication.v2'
+             or publication['commit'] != args.published_commit
+             or publication['source_manifest_sha256'] != args.source_manifest
+             or publication['binding_sha256'] != args.binding_sha256
+-            or publication['authorize_once'] != 'first_checkpoint_export_v1'
++            or publication['authorize_once'] != 'first_checkpoint_export_v2'
+             or publication['source_full_readback_passed'] is not True
+             or publication['original_B_normal_and_archives_verified'] is not True
+             or publication['reserved_media_embedding_target_access_authorized'] is not False):
+@@ -105,7 +105,7 @@
+         live, admission = admit_B(binding, source=args.original_source, execution=args.original_execution,
+             output=args.output/'admission')
+         exported = export(live, admission, binding, output=args.output)
+-        save(args.output/'EXPORT_RESULT.json', {'schema': 'ndu.modal4.prospective-checkpoint-export.v1',
++        save(args.output/'EXPORT_RESULT.json', {'schema': 'ndu.modal4.prospective-checkpoint-export.v2',
+             'passed': True, 'model_freeze': exported, 'new_model_native_solver_targets': 0,
+             'actual_B_job': binding['stage_B']['job_id'], 'same_B_selected_menu': True,
+             'reserved_public_or_private_data_accesses': 0, 'automatic_scientific_followup': False})
+@@ -113,9 +113,9 @@
+         save(args.output/'IMPORTED_PRIOR_SOURCE.json', imported_source_files(args.original_source, original_files))
+         if (source_manifest(ROOT, 'SOURCE_MANIFEST.json', args.source_manifest) != files
+                 or source_manifest(args.original_source, 'SOURCE_MANIFEST.json',
+-                    'd0001b60af78ef8d1a6e1d873a191f8616f9c83ae0136856d89c3652263c2850') != original_files
++                    '128951c08f6d2bb6d4127ec041bd16feb087842b118dd6054710c7884a126ec0') != original_files
+                 or source_manifest(args.original_execution, 'EXECUTOR_MANIFEST.json',
+-                    'a3d11635ba4ee2fc25188077261f2dbe46e30762166a4d5b5be749fc277475dd') != original_executor):
++                    'fa9ac57a842b0edb9f2dc4c826aca580a6772da2d23effe48da2432312f1739b') != original_executor):
+             raise ValueError('Source-after unchanged')
+         passed = True
+     except BaseException as exc:
+@@ -128,6 +128,15 @@
+         # failure and is never converted into a successful export marker.
+         try:
+             archive = preserve(args.output, Path(str(args.output)+'.original.zip'), 256 << 20)
++            # preserve() retains failures as a returned dict; no exception is required.
++            # The full original return goes outside the already sealed archive.
++            save(Path(str(args.output)+'.ARCHIVE_RETURN.original.json'), archive)
++            if (type(archive) is not dict or archive.get('preservation_passed') is not True
++                    or archive.get('errors') != []
++                    or archive.get('full_member_sha_and_eof_crc_checked') is not True
++                    or type(archive.get('archive_record')) is not dict
++                    or type(archive.get('verification')) is not dict):
++                raise RuntimeError('Complete original archive preservation/readback did not pass')
+         except BaseException as exc:
+             error = error or {'type': type(exc).__name__, 'message': str(exc)}
+             passed = False
+--- v1/source/pe_checkpoint.py
++++ v2/source/pe_checkpoint.py
+@@ -18,7 +18,9 @@
+ import mm4_restore as original_owner
+ import modal_proposals as proposals
+ from pe_contract import (SOURCE_SHA, EXECUTOR_SHA, BASE_OWNER, KERNEL_ID,
+-    TRAINING_LABEL, freeze_metadata, digest, sha, DEVELOPMENT, ORDINALS)
++    TRAINING_LABEL, freeze_metadata, digest, sha, DEVELOPMENT, ORDINALS,
++    ORIGINAL_A_SOURCE_SHA, ORIGINAL_A_EXECUTOR_SHA)
++import mm4_recovery as recovery
+ 
+ PHASES = {'targets': ('training', 22, None), 'baseline_score': ('full', 463, 'score_saved'),
+     'training': ('training', 59, None), 'shared': ('full', 1491, None),
+@@ -41,28 +43,30 @@
+ def admit_B(binding, *, source, execution, output):
+     """Full normal + both archives + all six typed phase readbacks."""
+     if (type(binding) is not dict or set(binding) != {'schema', 'stage_A', 'stage_B'}
+-            or binding['schema'] != 'ndu.modal4.prospective-checkpoint-input.v1'):
++            or binding['schema'] != 'ndu.modal4.prospective-checkpoint-input.v2'):
+         raise ValueError('Independent checkpoint admission with complete actual A/B pins')
+     output = Path(output)
+     output.mkdir(parents=False, exist_ok=False)
+     source_files = manifest(Path(source), 'SOURCE_MANIFEST.json', SOURCE_SHA)
+     executor_files = manifest(Path(execution), 'EXECUTOR_MANIFEST.json', EXECUTOR_SHA)
++    compatibility = recovery.source_compatibility(SOURCE_SHA, source_files)
++    old_source_files, old_executor_files = recovery._parents()
+     a_binding = {'schema': 'ndu.modal4.stage-a-readonly-input.v2',
+-        'source_manifest_sha256': SOURCE_SHA, 'executor_manifest_sha256': EXECUTOR_SHA,
++        'source_manifest_sha256': ORIGINAL_A_SOURCE_SHA, 'executor_manifest_sha256': ORIGINAL_A_EXECUTOR_SHA,
+         'stage_A': binding['stage_A']}
+-    prior = admit_stage_a(a_binding, source_sha=SOURCE_SHA, executor_sha=EXECUTOR_SHA,
+-        source_files=source_files, output=output,
++    prior = admit_stage_a(a_binding, source_sha=ORIGINAL_A_SOURCE_SHA, executor_sha=ORIGINAL_A_EXECUTOR_SHA,
++        source_files=old_source_files, output=output,
+         publication={'stage_A_job_id': binding['stage_A']['job_id'],
+                      'stage_A_result_sha256': binding['stage_A']['result']['sha256']})
+     b = binding['stage_B']
+     required = {'root', 'job_id', 'normal_originals', 'result', 'science_receipt', 'outer_receipt',
+-                'science_archive', 'control_archive', 'training_capture_manifest_sha256'}
++                'science_archive', 'control_archive', 'training_capture_manifest_sha256', 'recovery_source_bridge'}
+     if type(b) is not dict or set(b) != required:
+         raise ValueError('Actual B normal, both receipts/archives and unique training capture')
+     sha(b['training_capture_manifest_sha256'])
+     root = Path(b['root']); science = root / 'science'; control = root / 'control'
+-    if not root.is_absolute() or root.name != 'first_training_q1' or root.is_symlink():
+-        raise ValueError('Frozen original B output, not a later replacement')
++    if not root.is_absolute() or root.name != 'first_training_recovery_q1' or root.is_symlink():
++        raise ValueError('Exact independent B recovery output; the original FAILED attempt remains separate')
+     if set(b['normal_originals']) != {'request', 'start', 'status', 'logs'}:
+         raise ValueError('The four unmodified normal tool originals are required')
+     normals = {k: pinned(v, 16 << 20) for k, v in b['normal_originals'].items()}
+@@ -71,7 +75,7 @@
+     request = json.loads(normals['request'])
+     normal = admit_normal(normals, expected_job=b['job_id'], expected_request=request)
+     if (request['host'] != 'rog' or request['executable'] != '/usr/bin/python3.14'
+-            or request['idempotency_key'] != 'ndu-modal4-stage-b-first-29c21622-20261226-v2r1'
++            or request['idempotency_key'] != 'ndu-modal4-stage-b-recovery-first-29c21622-20261226-v2r2'
+             or request['args'][request['args'].index('--stage') + 1] != 'B'
+             or request['args'][request['args'].index('--output') + 1] != str(root)
+             or SOURCE_SHA not in request['args'] or EXECUTOR_SHA not in request['args']):
+@@ -85,6 +89,18 @@
+         write(output / ('PRIOR_B_' + name + '.original.json'), raw)
+         products[name] = json.loads(raw)
+     result = products['result']; study = result['study']
++    if (b['recovery_source_bridge']['path'] != str(science/'RECOVERY_SOURCE_BRIDGE.json')
++            or study.get('recovery_profile') != 'ndu.modal4.stage-b-recovery.v2r2'
++            or study.get('original_A_source_manifest_sha256') != ORIGINAL_A_SOURCE_SHA
++            or study.get('original_A_executor_manifest_sha256') != ORIGINAL_A_EXECUTOR_SHA
++            or study.get('original_failed_B_remains_FAILED') is not True
++            or study.get('cumulative_named_attempts_including_failed_B') != 3895
++            or study['actual_prior_failed_B']['normal']['job_id'] != recovery.FAILED_JOB):
++        raise ValueError('Explicit successful recovery with the original FAILED attempt preserved')
++    bridge_raw = pinned(b['recovery_source_bridge'], 1 << 20)
++    write(output/'PRIOR_B_RECOVERY_SOURCE_BRIDGE.original.json', bridge_raw)
++    prior = dict(prior, consumer_source_bridge=b['recovery_source_bridge'])
++    recovery.require_consumer_bridge(prior, {'source_manifest_sha256': SOURCE_SHA})
+     if (result['schema'] != 'ndu.modal4.actual-stage-result.v2' or result['stage'] != 'B'
+             or result['passed'] is not True or result['source_manifest_sha256'] != SOURCE_SHA
+             or result['executor_manifest_sha256'] != EXECUTOR_SHA
+@@ -135,7 +151,7 @@
+                     or not all(candidates[0][k] for k in ('recorded', 'data_durable', 'ack_returned'))):
+                 raise ValueError('Root-pinned unique full candidate return and actual ACK')
+             training_entry = candidates[0]; training_journal = typed[name]['journal']
+-    live_A, A_restore = restore_A(prior, source_sha=SOURCE_SHA, output=output)
++    live_A, A_restore = restore_A(prior, source_sha=ORIGINAL_A_SOURCE_SHA, output=output)
+     proposals_return, B_restore = _restore_entry(science/'phases'/'training', training_entry, training_journal)
+     if (set(proposals_return) != {'shared', 'direct', 'source_target_reads_new',
+             'independent_Direct_training', 'one_simultaneous_step_each', 'post_supervision_development'}
+@@ -161,6 +177,11 @@
+         'stage_B': proof, 'stage_A': prior, 'training_entry': training_entry,
+         'training_journal': training_journal, 'A_restore': A_restore, 'B_restore': B_restore,
+         'source_files': source_files, 'executor_files': executor_files,
++        'original_A_source_manifest_sha256': ORIGINAL_A_SOURCE_SHA,
++        'original_A_executor_manifest_sha256': ORIGINAL_A_EXECUTOR_SHA,
++        'consumer_source_compatibility': compatibility,
++        'original_failed_B_preserved': study['actual_prior_failed_B'],
++        'recovery_source_bridge': b['recovery_source_bridge'],
+         'new_model_native_LP_targets_source_reads': 0,
+         'already_retained_development_supervision_is_read': True,
+         'integrity_hash_seal_checks_are_not_zero': True, 'new_owner_identity_replacements': 0}
+--- v1/source/pe_contract.py
++++ v2/source/pe_contract.py
+@@ -7,16 +7,18 @@
+ import json
+ from fractions import Fraction
+ 
+-PROFILE = 'ndu.modal4.prospective-seven-fixed-forward.v1'
++PROFILE = 'ndu.modal4.prospective-seven-fixed-forward.v2'
+ DEVELOPMENT = ('P18_08', 'P31_06')
+ ORDINALS = (2, 3)
+ EPISODES = ('P17_01', 'P17_02', 'P17_03', 'P17_04', 'P37_101', 'P37_102', 'P37_103')
+ PARTICIPANTS = ('P17',) * 4 + ('P37',) * 3
+ CONTEXT_WEIGHTS = (Fraction(1, 8),) * 4 + (Fraction(1, 6),) * 3
+ ARM_NAMES = ('original_static', 'shared_static', 'independent_direct', 'development_selected')
+-SOURCE_SHA = 'd0001b60af78ef8d1a6e1d873a191f8616f9c83ae0136856d89c3652263c2850'
+-EXECUTOR_SHA = 'a3d11635ba4ee2fc25188077261f2dbe46e30762166a4d5b5be749fc277475dd'
+-DEVELOPMENT_SOURCE_COMMIT = '50ec1553d53cd2250db6d2b6e07a259aa9dcd371'
++SOURCE_SHA = '128951c08f6d2bb6d4127ec041bd16feb087842b118dd6054710c7884a126ec0'
++ORIGINAL_A_SOURCE_SHA = 'd0001b60af78ef8d1a6e1d873a191f8616f9c83ae0136856d89c3652263c2850'
++EXECUTOR_SHA = 'fa9ac57a842b0edb9f2dc4c826aca580a6772da2d23effe48da2432312f1739b'
++ORIGINAL_A_EXECUTOR_SHA = 'a3d11635ba4ee2fc25188077261f2dbe46e30762166a4d5b5be749fc277475dd'
++ORIGINAL_A_SOURCE_COMMIT = '50ec1553d53cd2250db6d2b6e07a259aa9dcd371'
+ BASE_OWNER = 'f7b9ffd39ea958fa0addad90127884c603a9997ada709ba9e435130cb544ff66'
+ KERNEL_ID = '6758321b9a15ac2ecfaf9e1c0bb8227bced3e3d62ca103a204b45e7434810666'
+ TRAINING_LABEL = 'mm4.training.complete_fixed_two_candidates'
+@@ -141,7 +143,7 @@
+         sha(pin['sha256'])
+         if type(pin['bytes']) is not int or pin['bytes'] <= 0:
+             raise ValueError('Actual immutable checkpoint/results, no placeholder success')
+-    value = {'schema': 'ndu.modal4.prospective-freeze.v1', 'profile': PROFILE,
++    value = {'schema': 'ndu.modal4.prospective-freeze.v2', 'profile': PROFILE,
+         'development_episodes': DEVELOPMENT, 'development_ordinals': ORDINALS,
+         'prior_P25_P30_design_and_negative_results_preserved': True,
+         'reserved_episodes': EPISODES, 'reserved_participants': PARTICIPANTS,

@@ -1,0 +1,275 @@
+{
+  "schema": "hepta.natural400.joint-v2.actual-root-review.v1",
+  "source_commit": "dbb8b5f09485f418a54ef21cbf6ee6f6b41898de",
+  "job": "1a2b1a81fc4-d253-2e1af",
+  "actual_gate": {
+    "normal": true,
+    "science": true,
+    "execution": true,
+    "inner_archive": true,
+    "outer_archive": true,
+    "matrix": true,
+    "pure": true,
+    "logging": true,
+    "unchanged_pre_eval_choice": true,
+    "source": true
+  },
+  "result_identity": {
+    "bytes": 351866,
+    "sha256": "12fafcb6435ef7b5ba473f7c26328df7bb904a3ebc7a434ec473e35706074c1b"
+  },
+  "choice_identity": {
+    "bytes": 17498,
+    "sha256": "4aa2a2824b63614d84da14c6aeaeac59155bf0f1df29d4d90823c30f75d65aa3"
+  },
+  "training_checkpoint": {
+    "bytes": 6607588,
+    "frozen_kernel_words": 32,
+    "kernel_source_id": "6758321b9a15ac2ecfaf9e1c0bb8227bced3e3d62ca103a204b45e7434810666",
+    "optimizer_state_words": 0,
+    "parameter_identity": "d798ce4cb649196965a3168b3e6946b9c26c64f6fc5fd27e417923dec7c92fb1",
+    "parameter_words": 825327,
+    "scope": "Exact weights; this explicit one-round proposal has no Adam state",
+    "sha256": "f272ba72eadde53d911fea0f71b4dd4e82b1e5dc349aa04af73b7c5cb2eb0263"
+  },
+  "deployment_checkpoint": {
+    "bytes": 6607588,
+    "frozen_kernel_words": 32,
+    "kernel_source_id": "6758321b9a15ac2ecfaf9e1c0bb8227bced3e3d62ca103a204b45e7434810666",
+    "optimizer_state_words": 0,
+    "parameter_identity": "18a48805d61f556f31667bdecbdbeb7e69c49a3ff7628d5458f2bd684fe56bb0",
+    "parameter_words": 825327,
+    "scope": "Exact weights; this explicit one-round proposal has no Adam state",
+    "sha256": "a2ed4f7497770cc1937eb22ad7adc02a7bb3e17d0be444bb94ae31d8781d99dd"
+  },
+  "derived": {
+    "status": "DISTINCT_V2_COMPLETE_SUCCESS",
+    "training_prefix_rows": [
+      {
+        "name": "historical_static_B",
+        "ce": 0.7343182470373938,
+        "ndu": 0.7343182470373938,
+        "accepted": true,
+        "feasible": true
+      },
+      {
+        "name": "incumbent_static",
+        "ce": 0.7343182470373939,
+        "ndu": 0.7343182470373939,
+        "accepted": true,
+        "feasible": true
+      },
+      {
+        "name": "incumbent_dynamic",
+        "ce": 0.7236399510817827,
+        "ndu": 0.6404037983565142,
+        "accepted": false,
+        "feasible": false
+      },
+      {
+        "name": "trial0_static",
+        "ce": 0.7343178363935601,
+        "ndu": 0.7343178363935601,
+        "accepted": false,
+        "feasible": false
+      },
+      {
+        "name": "trial0_dynamic",
+        "ce": 0.7236408207487108,
+        "ndu": 0.6404126185966961,
+        "accepted": true,
+        "feasible": false
+      },
+      {
+        "name": "trial1_static",
+        "ce": 0.7343177521650587,
+        "ndu": 0.7343177521650588,
+        "accepted": false,
+        "feasible": false
+      },
+      {
+        "name": "trial1_dynamic",
+        "ce": 0.7236404599149717,
+        "ndu": 0.6404082972394781,
+        "accepted": true,
+        "feasible": false
+      },
+      {
+        "name": "trial2_static",
+        "ce": 0.7343178934464354,
+        "ndu": 0.7343178934464355,
+        "accepted": false,
+        "feasible": false
+      },
+      {
+        "name": "trial2_dynamic",
+        "ce": 0.7236400961669701,
+        "ndu": 0.6404059557291926,
+        "accepted": true,
+        "feasible": false
+      }
+    ],
+    "training_index": 4,
+    "deployment_index": 1,
+    "training_changed_words": 285271,
+    "dynamic_CE_gain": 8.696669281382796e-7,
+    "dynamic_NDU_gain": 0.000008820240181894867,
+    "dynamic_CE_minus_original_B": -0.010677426288682956,
+    "static_candidate_gains": [
+      {
+        "name": "trial0_static",
+        "gain": -4.1064383371480773e-7
+      },
+      {
+        "name": "trial1_static",
+        "gain": -4.948723351105855e-7
+      },
+      {
+        "name": "trial2_static",
+        "gain": -3.535909584018171e-7
+      }
+    ],
+    "inherited_numbers_reason": "CHOICE_BEFORE_EVAL.json is exactly byte-identical to the preserved v1 prefix; v1 remains failed",
+    "full_matrix": {
+      "actual_objective_exp_terms_returned": 896,
+      "c0_scalar_forwards_returned": 480,
+      "c0_scalar_reverses_returned": 0,
+      "complete_head_examples_returned": 896,
+      "complete_tree_examples_returned": 96,
+      "conditional_exp_terms_returned": 1232,
+      "qvi_step_examples_returned": 12800
+    },
+    "work_wall_seconds": 650.7506512599066,
+    "total_wall_seconds": 791.6405461400282,
+    "actual_last_call_id": 30498,
+    "initial_VJPs": 4,
+    "training_trees": 33,
+    "eval_trees": 9,
+    "eval_was_exposed": true,
+    "new_training_owner_eval_run": false
+  },
+  "original_v1_failure_permanent": true,
+  "original_v1_job": "1a2b17e8166-d253-2de63",
+  "inner_archive": {
+    "archive": "/home/qian-qi/work/ndu-natural400-joint-one-update-29c21622-20261226-v2/first_training_v2/science.original.zip",
+    "archive_compression": "ZIP_STORED",
+    "archive_record": {
+      "bytes": 3327184642,
+      "sha256": "113a80a68c83322548f2b2fb1e666b9e102c168170254b7f14ff65f258e6bb99"
+    },
+    "archive_verification_does_not_read_entire_large_members_into_memory": true,
+    "errors": [],
+    "full_member_sha_and_eof_crc_checked": true,
+    "manifest_members": 29,
+    "partial_files_are_retained": true,
+    "payload_files": 28,
+    "preservation_passed": true,
+    "within_fixed_cap": true
+  },
+  "outer_archive": {
+    "archive": "/home/qian-qi/work/ndu-natural400-joint-one-update-29c21622-20261226-v2/first_training_v2.original.zip",
+    "archive_compression": "ZIP_STORED",
+    "archive_record": {
+      "bytes": 6655436812,
+      "sha256": "778e99390d9946732081a8d43a72689bed1033616f2c2969b2cf56ae47843542"
+    },
+    "archive_verification_does_not_read_entire_large_members_into_memory": true,
+    "errors": [],
+    "full_member_sha_and_eof_crc_checked": true,
+    "manifest_members": 104,
+    "partial_files_are_retained": true,
+    "payload_files": 103,
+    "preservation_passed": true,
+    "within_fixed_cap": true
+  },
+  "scope": "One complete fixed biased Gaussian antithetic proposal and17-block pullback update; phaseI CE restoration accepted, deployment remains original static owner. This is not a global optimum or dynamic/static advantage result.",
+  "no_unseen_generalization_claim": true,
+  "no_matched_static_training_control": true,
+  "no_new_foundation_encoder_or_HIA_training": true,
+  "root_transfer": {
+    "source": {
+      "metadata": {
+        "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gid": 1000,
+        "link_count": 1,
+        "metadata_platform": "linux",
+        "mode": 384,
+        "uid": 1000,
+        "xattr_names": [],
+        "xattr_sha256": {}
+      },
+      "mode": 384,
+      "path": "/home/qian-qi/work/ndu-natural400-joint-one-update-29c21622-20261226-v2/first_training_v2/science/RESULT.json",
+      "sha256": "12fafcb6435ef7b5ba473f7c26328df7bb904a3ebc7a434ec473e35706074c1b",
+      "size": 351866,
+      "version": "66306:35787315:351866:1798277567306156564:1798277567306156564"
+    },
+    "chunk_records": [
+      {
+        "chunk_sha256": "4a6dad61b4061abaa7f01b3fab72863665b979e6a01c76438c28c333fb021cc8",
+        "eof": false,
+        "next_offset": 65535,
+        "offset": 0,
+        "path": "/home/qian-qi/work/ndu-natural400-joint-one-update-29c21622-20261226-v2/first_training_v2/science/RESULT.json",
+        "size": 351866,
+        "version": "66306:35787315:351866:1798277567306156564:1798277567306156564"
+      },
+      {
+        "chunk_sha256": "6774d0b7b29403e30418ad06e33b8aaddf3e241bdb6497f6ede5cd151a95ec35",
+        "eof": false,
+        "next_offset": 131070,
+        "offset": 65535,
+        "path": "/home/qian-qi/work/ndu-natural400-joint-one-update-29c21622-20261226-v2/first_training_v2/science/RESULT.json",
+        "size": 351866,
+        "version": "66306:35787315:351866:1798277567306156564:1798277567306156564"
+      },
+      {
+        "chunk_sha256": "0e3fe2275d8ce004f3c4c4410e25d0a154289c38c7889944a01c09f15d38e0dc",
+        "eof": false,
+        "next_offset": 196605,
+        "offset": 131070,
+        "path": "/home/qian-qi/work/ndu-natural400-joint-one-update-29c21622-20261226-v2/first_training_v2/science/RESULT.json",
+        "size": 351866,
+        "version": "66306:35787315:351866:1798277567306156564:1798277567306156564"
+      },
+      {
+        "chunk_sha256": "abb0bdc65ed408f93ae9ad976b02021fa03c81c4904ad7e39d25174e3d69631b",
+        "eof": false,
+        "next_offset": 262140,
+        "offset": 196605,
+        "path": "/home/qian-qi/work/ndu-natural400-joint-one-update-29c21622-20261226-v2/first_training_v2/science/RESULT.json",
+        "size": 351866,
+        "version": "66306:35787315:351866:1798277567306156564:1798277567306156564"
+      },
+      {
+        "chunk_sha256": "473b326c5ce984b7237e16de5c55877c92cba76c3a88f05851e1edacebdc1d21",
+        "eof": false,
+        "next_offset": 327675,
+        "offset": 262140,
+        "path": "/home/qian-qi/work/ndu-natural400-joint-one-update-29c21622-20261226-v2/first_training_v2/science/RESULT.json",
+        "size": 351866,
+        "version": "66306:35787315:351866:1798277567306156564:1798277567306156564"
+      },
+      {
+        "chunk_sha256": "08beedddbc1bf2665d6d82a042a2897fd754ef78063ec39397d577291a11f153",
+        "eof": true,
+        "next_offset": 351866,
+        "offset": 327675,
+        "path": "/home/qian-qi/work/ndu-natural400-joint-one-update-29c21622-20261226-v2/first_training_v2/science/RESULT.json",
+        "size": 351866,
+        "version": "66306:35787315:351866:1798277567306156564:1798277567306156564"
+      }
+    ],
+    "complete_bytes": 351866,
+    "utf8_roundtrip": true,
+    "full_sha256_source": "Normal file_info full-file SHA, pinned version for every binary_read; no separate root aggregate hash execution"
+  },
+  "actual_ledger_summary": {
+    "actual_call_returns": 28569,
+    "serial_last": 30498,
+    "standalone_snapshot_serials": 1929,
+    "explanation": "Meter.snapshot and call share serial. Serial is not the indexed-call count; index bound28609 is unchanged.",
+    "zero_logging_errors": true,
+    "zero_open_calls": true
+  }
+}

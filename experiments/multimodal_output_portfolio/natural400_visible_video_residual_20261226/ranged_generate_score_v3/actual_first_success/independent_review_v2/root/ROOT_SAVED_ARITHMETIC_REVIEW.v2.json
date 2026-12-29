@@ -1,0 +1,122 @@
+{
+  "schema": "hepta.root.generation-v3-saved-arithmetic-review.v2",
+  "status": "PASSED",
+  "check_count": 641,
+  "recovery_note": "Newly written v2 root review after local workspace loss; no identity claim for the lost unpublished v1 review.",
+  "source_RESULT": {
+    "path": "RESULT.original.json",
+    "bytes": 106034,
+    "sha256": "14a2fdf22e3fbefb903633cefedb5df2ce763190a457d40d76d145aa53b5a736"
+  },
+  "review_source": {
+    "path": "review_saved_generation.py",
+    "bytes": 10681,
+    "sha256": "343c7cf35ea2041793c4e17a19df13ab4f2005a842762a3970e5a6e716bc85f4"
+  },
+  "original_controls": [
+    {
+      "path": "originals/OUTER_RESULT.json",
+      "bytes": 469,
+      "sha256": "38597c89b3ad52ee9fef3dcc6667c839d2dc89fcf91ad64545e53c27273d398e"
+    },
+    {
+      "path": "originals/PROCESS.json",
+      "bytes": 504,
+      "sha256": "b86745497ede202d011bdfef7da7ab4e5303de1cddd52a3ba04dcf4cee3ade97"
+    },
+    {
+      "path": "originals/READBACK.json",
+      "bytes": 404,
+      "sha256": "604746e4f9ea6eace151838a27ebc593c4fed4caddb00d975616e2f7ad47b0a0"
+    },
+    {
+      "path": "originals/science/ACTUAL_RESOURCE_USAGE.json",
+      "bytes": 768,
+      "sha256": "b7a8d0ca79f237462500bd84a6bfde8574fcdedd5e307e18f112777e7cf7691a"
+    },
+    {
+      "path": "originals/science/ACTUAL_STORAGE_ACCOUNTING.json",
+      "bytes": 26017,
+      "sha256": "3fb5343de8feaa1ce0054bfb091107e695d39c23d85724974afeb88b5d2d3b6d"
+    },
+    {
+      "path": "originals/science/CHILD_RECEIPT.json",
+      "bytes": 568,
+      "sha256": "0505a8f22efb1430cb9ddae030706db72e8c2b806ac20e285e0cd6876c95b95c"
+    },
+    {
+      "path": "originals/science/GENERATION_ACTUAL_COUNTS.json",
+      "bytes": 3197,
+      "sha256": "23bc125267d1841107ff0b2cb26147de35e7aa7c4e5996f2271ba570a1595478"
+    },
+    {
+      "path": "originals/science/GENERATION_CLOSED.json",
+      "bytes": 41173,
+      "sha256": "778489a076cb649534e3efd82508c2c647c61565ec8484f350a8d9c979c37b62"
+    },
+    {
+      "path": "originals/science/SCORING_GROUP_CLOSE_RETURN.original.json",
+      "bytes": 5449,
+      "sha256": "339a91abad8ecba77f9ba61b8d8932aeef8e9af777db2c346e9945a95e8f3dd7"
+    },
+    {
+      "path": "originals/science/SCORING_SAVED_READBACK.json",
+      "bytes": 829,
+      "sha256": "dbb872d46cf21255088d35759345e5d53d992d88e070a9155c6c14ea3bc549ec"
+    },
+    {
+      "path": "originals/science/SOURCE_AFTER.json",
+      "bytes": 6353,
+      "sha256": "581926aa85a7397c5b42acaace27cb80be908542df688f9ba9ba597e1aff9036"
+    },
+    {
+      "path": "originals/science/TARGET_RELEASE_RECEIPT.json",
+      "bytes": 8466,
+      "sha256": "ed7178477f4d63e1b178397426f5ceda7eba1be4181eada755f7e44714b0c3c6"
+    }
+  ],
+  "saved_summary_CE": {
+    "fixed_no_repair": 0.7200228504772992,
+    "fixed_repair": 0.7235995631317638,
+    "paid_router": 0.7230995631317637
+  },
+  "exact_empirical_CE_difference_bounds": {
+    "repair_minus_no": {
+      "lower": {
+        "numerator_decimal": "6740207",
+        "denominator_decimal": "10653696000"
+      },
+      "upper": {
+        "numerator_decimal": "2063191",
+        "denominator_decimal": "235008000"
+      }
+    },
+    "router_minus_no": {
+      "lower": {
+        "numerator_decimal": "1413359",
+        "denominator_decimal": "10653696000"
+      },
+      "upper": {
+        "numerator_decimal": "1945687",
+        "denominator_decimal": "235008000"
+      }
+    },
+    "router_minus_repair": {
+      "lower": {
+        "numerator_decimal": "-1",
+        "denominator_decimal": "2000"
+      },
+      "upper": {
+        "numerator_decimal": "-1",
+        "denominator_decimal": "2000"
+      }
+    }
+  },
+  "proof": "For CE_eta(X)=-(1/eta) log E exp(-eta X), eta>0, a<=Y-X<=b implies CE_eta(X)+a<=CE_eta(Y)<=CE_eta(X)+b by monotonicity and translation equivariance under the identical probability law. Every saved routed hard output equals its fixed-repair counterpart and costs exactly 1/2000 more. Hence the real CE difference router minus fixed repair is exactly -1/2000, independently of floating exp/log.",
+  "same_law": "Uniform empirical distribution over the same 16 development rows; no population or unseen-context conclusion.",
+  "scientific_conclusion": "The repair operator improves all 16 saved net row values. This fixed router makes the same choice for every row, gives no selective allocation benefit, and is strictly cost-dominated by fixed repair.",
+  "new_model_codec_score_target_native_or_parameter_calls": 0,
+  "root_full_archive_download_or_member_recheck": false,
+  "archive_scope": "Independent full-archive/member/live/typed review is supplied separately. This script verifies original RESULT/direct controls and exact saved arithmetic.",
+  "new_Hepta_control_quality_or_training_adoption": false
+}

@@ -1,0 +1,372 @@
+{
+  "actual_attempt_history": {
+    "accepted_unique_source_returns": 10,
+    "destination_complete_full_returns": 10,
+    "destination_create_only_rejections": 1,
+    "destination_create_only_successes": 10,
+    "destination_full_read_MCP_timeouts": 1,
+    "destination_full_read_attempts": 11,
+    "destination_overwrites": 0,
+    "destination_write_attempts": 11,
+    "history_correction": {
+      "accepted_unique_files_required": 10,
+      "actual_failure": "destination 0_3 full binary_read MCP timeout after successful source reads and create-only destination write",
+      "counts_scope": "accepted_complete_originals_only",
+      "expected_final_destination_full_read_attempts": 11,
+      "expected_final_destination_write_attempts": 11,
+      "expected_final_full_source_descriptor_returns_total": 2,
+      "expected_final_full_source_payload_returns_total": 9,
+      "expected_final_source_attempts": 11,
+      "frozen_source_unchanged": true,
+      "prior_diagnosis_private_original": {
+        "bytes": 18069,
+        "path": "root_modal4_target_transport_private_v2r1/SUPERSEDED_SOURCE_DIAGNOSIS.original.json",
+        "sha256": "9be69bf745b85156e4963701c7fbde155e89103493e14dc57ce1d438379a339a"
+      },
+      "prior_diagnosis_superseded": true,
+      "retained_destination_timeout": {
+        "bytes": 217,
+        "sha256": "3ffe4c03224e6dd9144149dc67468425f02588b7a91d9650f61427336c3c72d7"
+      },
+      "retained_rejected_duplicate_write": {
+        "bytes": 284,
+        "sha256": "998cb488e60db68644aacddd9035bd572addefd7eb8b96de4e7ced4e5f67e840"
+      },
+      "root_recovery_control_error": "Initial local assertion failed, but the outer orchestration did not stop; it performed one redundant source read and one rejected create-only destination write. No destination overwrite occurred.",
+      "schema": "ndu.modal4.operator-transport-history-correction.v1",
+      "scientific_generation_training_retries": 0,
+      "source_0_3_first_and_recovery_tool_objects_equal": true,
+      "source_1_-1_complete_original_preserved": {
+        "bytes": 40920,
+        "sha256": "645cb2d514b6eb5edd21ba1daaceef39844e8fa7d2e57623a8fc4a5c180fb0a7"
+      },
+      "successful_first_destination_write_original_preservation": "Original successful write_0_3 tool file was replaced locally by rejected second-write receipt; original byte-level write receipt is unavailable. Current exact destination bytes will be independently read, without inventing that old receipt.",
+      "uninspected_source_Promise_result_unknown_count": 0
+    },
+    "original_successful_write_0_3_tool_receipt_available": false,
+    "scientific_generation_training_retries": 0,
+    "source_and_current_destination_0_3_complete_bytes_equal": true,
+    "source_complete_descriptor_returns": 2,
+    "source_complete_payload_returns": 9,
+    "source_read_attempts": 11,
+    "unresolved_source_returns": 0
+  },
+  "before_first_private_access_gate": {
+    "A_34_and_99_members_and192_payloads_independently_verified": true,
+    "R_27_members_locally_full_SHA_CRC_EOF_verified": true,
+    "first_profile_private_read_started": false,
+    "independent_R_job_id": "1a2b6e2a115-d253-3c8c3",
+    "independent_R_result": {
+      "bytes": 72768,
+      "sha256": "1d62a39b4348073174eb416f38dbb901098a03864a3f096cb4d6f98992c9c6b7"
+    },
+    "passed": true,
+    "permitted_source_descriptors": 2,
+    "permitted_source_payloads": 8,
+    "recorded_at_utc": "2026-12-27T09:50:36.240011+00:00",
+    "reserved_P17_P37_access": false,
+    "root_actual_review": {
+      "bytes": 4367,
+      "sha256": "674eaa57bf1f8a1d99fc5da481ff1f00c22e317f912d0d446267af4cd4a5ed4f"
+    },
+    "schema": "ndu.modal4.operator-before-private-access.v1",
+    "scientific_calls": 0,
+    "stage_A_generation_identity": "d39c5d6a96cf959ba362033c00d761ac02ab47eaeb4957ba2a1c54a943abd259",
+    "stage_A_job_id": "1a2b6dd61a0-d253-3c80c",
+    "stage_A_result": {
+      "bytes": 8831,
+      "sha256": "c18f860c876fbe68aa79c53811051a370187bb0c1970c8fe3ae272d1f0cad040"
+    }
+  },
+  "complete_unique_payload_bytes": 155221,
+  "counts_scope": "accepted_complete_originals_only",
+  "files": [
+    {
+      "destination_file": {
+        "bytes": 29230,
+        "path": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/private_after_A_R/02/TARGET_RETURN.json",
+        "sha256": "3208d0f287d1adcf8f3be27f2303a700093ba3f559de9e38ae498cb19449ac3a"
+      },
+      "destination_host": "rog",
+      "destination_return_original": {
+        "bytes": 39477,
+        "path": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/normal_target_release/destination_0_-1.tool.json",
+        "sha256": "6eb91236465b94f1cf546a1daf5fd9d6a1a42dce2f18d0f4ea52741a753e15d1"
+      },
+      "full_destination_readback_equal": true,
+      "local_row": 0,
+      "mode": -1,
+      "source_file": {
+        "bytes": 29230,
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v3/first_window_02_v3/science/window/private/TARGET_RETURN.json",
+        "sha256": "3208d0f287d1adcf8f3be27f2303a700093ba3f559de9e38ae498cb19449ac3a"
+      },
+      "source_host": "desktop",
+      "source_return_original": {
+        "bytes": 39500,
+        "path": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/normal_target_release/source_0_-1.tool.json",
+        "sha256": "7c5e8bdbd3c531c441034c7e3f9429218635a76663bbec4cf111f96d9109104c"
+      }
+    },
+    {
+      "destination_file": {
+        "bytes": 19,
+        "path": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/private_after_A_R/02/targets/0.raw",
+        "sha256": "bb8317f477f2b83676b0c635cc71b1692243bafec977160745adc6d5564f3e6a"
+      },
+      "destination_host": "rog",
+      "destination_return_original": {
+        "bytes": 515,
+        "path": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/normal_target_release/destination_0_0.tool.json",
+        "sha256": "2406ecf3c0e8fcbfb38bdb0c758fd8848082d924489e85cbb81efdcac77309a7"
+      },
+      "full_destination_readback_equal": true,
+      "local_row": 0,
+      "mode": 0,
+      "source_file": {
+        "bytes": 19,
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v3/first_window_02_v3/science/window/private/targets/0.raw",
+        "sha256": "bb8317f477f2b83676b0c635cc71b1692243bafec977160745adc6d5564f3e6a"
+      },
+      "source_host": "desktop",
+      "source_return_original": {
+        "bytes": 538,
+        "path": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/normal_target_release/source_0_0.tool.json",
+        "sha256": "5cfff4b5319278a631f8d5d37fb3ca3c2e4be403c648aef2f7a4b0436d869ab8"
+      }
+    },
+    {
+      "destination_file": {
+        "bytes": 3172,
+        "path": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/private_after_A_R/02/targets/1.raw",
+        "sha256": "319f4ab54d9b32e9e68cdbfc61765f83b1704186f710752aa44df55c8530981e"
+      },
+      "destination_host": "rog",
+      "destination_return_original": {
+        "bytes": 4725,
+        "path": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/normal_target_release/destination_0_1.tool.json",
+        "sha256": "0204c1a7851e738a3e3895f4c0b6b934512e752eee412963494f71b0b53a718f"
+      },
+      "full_destination_readback_equal": true,
+      "local_row": 0,
+      "mode": 1,
+      "source_file": {
+        "bytes": 3172,
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v3/first_window_02_v3/science/window/private/targets/1.raw",
+        "sha256": "319f4ab54d9b32e9e68cdbfc61765f83b1704186f710752aa44df55c8530981e"
+      },
+      "source_host": "desktop",
+      "source_return_original": {
+        "bytes": 4748,
+        "path": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/normal_target_release/source_0_1.tool.json",
+        "sha256": "e193334888a19355c5db6e0d03e3bd60a979faa259dc6ba1be7e9362b05d4288"
+      }
+    },
+    {
+      "destination_file": {
+        "bytes": 32044,
+        "path": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/private_after_A_R/02/targets/2.raw",
+        "sha256": "9454b7ab568ea2546ce991b759f4951bea5213b28bab017fd989cc127d2ababc"
+      },
+      "destination_host": "rog",
+      "destination_return_original": {
+        "bytes": 43224,
+        "path": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/normal_target_release/destination_0_2.tool.json",
+        "sha256": "ad1a11ef222fe5390a01579c727f7a1ae2a28caebe5ee3611acda562fc7328e9"
+      },
+      "full_destination_readback_equal": true,
+      "local_row": 0,
+      "mode": 2,
+      "source_file": {
+        "bytes": 32044,
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v3/first_window_02_v3/science/window/private/targets/2.raw",
+        "sha256": "9454b7ab568ea2546ce991b759f4951bea5213b28bab017fd989cc127d2ababc"
+      },
+      "source_host": "desktop",
+      "source_return_original": {
+        "bytes": 43247,
+        "path": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/normal_target_release/source_0_2.tool.json",
+        "sha256": "e80565cd67b7abe30a9a94e491cbeeab1a06ab1fcdbfb30561a2a07763364d0f"
+      }
+    },
+    {
+      "destination_file": {
+        "bytes": 12616,
+        "path": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/private_after_A_R/02/targets/3.raw",
+        "sha256": "2f83f4e80007f73788ac3f338bf879bb3f08485f0415517bb76b0f5d130d8256"
+      },
+      "destination_host": "rog",
+      "destination_return_original": {
+        "bytes": 17320,
+        "path": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/normal_target_release/destination_0_3.tool.json",
+        "sha256": "deb553ed0930a87942e8a42e013ea7f16ee258ba36eb2b5610796355201b98de"
+      },
+      "full_destination_readback_equal": true,
+      "local_row": 0,
+      "mode": 3,
+      "source_file": {
+        "bytes": 12616,
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v3/first_window_02_v3/science/window/private/targets/3.raw",
+        "sha256": "2f83f4e80007f73788ac3f338bf879bb3f08485f0415517bb76b0f5d130d8256"
+      },
+      "source_host": "desktop",
+      "source_return_original": {
+        "bytes": 17343,
+        "path": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/normal_target_release/source_0_3.tool.json",
+        "sha256": "0f632a5f527bae5caf9503718cf657d72b8578dc5964a91ce55df4a9d9b2e411"
+      }
+    },
+    {
+      "destination_file": {
+        "bytes": 30297,
+        "path": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/private_after_A_R/03/TARGET_RETURN.json",
+        "sha256": "c3827bdda2197a5937dedacfea2d35e0c56b36239def51f62e5b607a6401a99d"
+      },
+      "destination_host": "rog",
+      "destination_return_original": {
+        "bytes": 40897,
+        "path": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/normal_target_release/destination_1_-1.tool.json",
+        "sha256": "f15d8a3dcb5fb09a16281528fae8d4ec7fdedac12c321f1d99d9d94c1f2c0c6e"
+      },
+      "full_destination_readback_equal": true,
+      "local_row": 1,
+      "mode": -1,
+      "source_file": {
+        "bytes": 30297,
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v3/first_window_03_v3/science/window/private/TARGET_RETURN.json",
+        "sha256": "c3827bdda2197a5937dedacfea2d35e0c56b36239def51f62e5b607a6401a99d"
+      },
+      "source_host": "desktop",
+      "source_return_original": {
+        "bytes": 40920,
+        "path": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/normal_target_release/source_1_-1.tool.json",
+        "sha256": "645cb2d514b6eb5edd21ba1daaceef39844e8fa7d2e57623a8fc4a5c180fb0a7"
+      }
+    },
+    {
+      "destination_file": {
+        "bytes": 11,
+        "path": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/private_after_A_R/03/targets/0.raw",
+        "sha256": "d0cbf5d3a667f2287c80d1335f737f22748200a00b3f24c70ea148009d80c70e"
+      },
+      "destination_host": "rog",
+      "destination_return_original": {
+        "bytes": 503,
+        "path": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/normal_target_release/destination_1_0.tool.json",
+        "sha256": "6027e0fe9e0c2b3bb8e327dbf5cea63a466ece7f76c9a39c8a83da5e61c33291"
+      },
+      "full_destination_readback_equal": true,
+      "local_row": 1,
+      "mode": 0,
+      "source_file": {
+        "bytes": 11,
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v3/first_window_03_v3/science/window/private/targets/0.raw",
+        "sha256": "d0cbf5d3a667f2287c80d1335f737f22748200a00b3f24c70ea148009d80c70e"
+      },
+      "source_host": "desktop",
+      "source_return_original": {
+        "bytes": 526,
+        "path": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/normal_target_release/source_1_0.tool.json",
+        "sha256": "5b869eae0b191413717e84b055fef46a435c043e66af3a363a14fea7a187a315"
+      }
+    },
+    {
+      "destination_file": {
+        "bytes": 3172,
+        "path": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/private_after_A_R/03/targets/1.raw",
+        "sha256": "3a53c2900578bbba28d5979de165fbbfb5cb8c124e945e499c4c39e9ad3845a5"
+      },
+      "destination_host": "rog",
+      "destination_return_original": {
+        "bytes": 4725,
+        "path": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/normal_target_release/destination_1_1.tool.json",
+        "sha256": "1bd3ee0c5fc13f3c4ebc5265909db1cad4e34c5f48b2b44c2b21b39f5454a731"
+      },
+      "full_destination_readback_equal": true,
+      "local_row": 1,
+      "mode": 1,
+      "source_file": {
+        "bytes": 3172,
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v3/first_window_03_v3/science/window/private/targets/1.raw",
+        "sha256": "3a53c2900578bbba28d5979de165fbbfb5cb8c124e945e499c4c39e9ad3845a5"
+      },
+      "source_host": "desktop",
+      "source_return_original": {
+        "bytes": 4748,
+        "path": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/normal_target_release/source_1_1.tool.json",
+        "sha256": "b63007f48ddbff32736465ba33755c672f1a82177bb268a9e8c741078ea15341"
+      }
+    },
+    {
+      "destination_file": {
+        "bytes": 32044,
+        "path": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/private_after_A_R/03/targets/2.raw",
+        "sha256": "5a8a54d930cbcc55eda781021ff8ed8743bc99a21a1e69152cae77537b01128e"
+      },
+      "destination_host": "rog",
+      "destination_return_original": {
+        "bytes": 43224,
+        "path": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/normal_target_release/destination_1_2.tool.json",
+        "sha256": "caae346ab5a8a3c8d6e52d7f3d95680c73dfac0618987cebb579ab70ef6768d7"
+      },
+      "full_destination_readback_equal": true,
+      "local_row": 1,
+      "mode": 2,
+      "source_file": {
+        "bytes": 32044,
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v3/first_window_03_v3/science/window/private/targets/2.raw",
+        "sha256": "5a8a54d930cbcc55eda781021ff8ed8743bc99a21a1e69152cae77537b01128e"
+      },
+      "source_host": "desktop",
+      "source_return_original": {
+        "bytes": 43247,
+        "path": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/normal_target_release/source_1_2.tool.json",
+        "sha256": "820c7f15e6ee758e6f79b9eb2ecaddace43bc3cb6101a586c633891b9b007620"
+      }
+    },
+    {
+      "destination_file": {
+        "bytes": 12616,
+        "path": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/private_after_A_R/03/targets/3.raw",
+        "sha256": "a2205e0322b9dda38feaba401d4a10f1948bd2e1f041746cbcf87dc323c9a8bb"
+      },
+      "destination_host": "rog",
+      "destination_return_original": {
+        "bytes": 17320,
+        "path": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/normal_target_release/destination_1_3.tool.json",
+        "sha256": "cfe486c47550c186687f7b25ac36766d00e934b8c50d9842ced1480f55cf0ddc"
+      },
+      "full_destination_readback_equal": true,
+      "local_row": 1,
+      "mode": 3,
+      "source_file": {
+        "bytes": 12616,
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v3/first_window_03_v3/science/window/private/targets/3.raw",
+        "sha256": "a2205e0322b9dda38feaba401d4a10f1948bd2e1f041746cbcf87dc323c9a8bb"
+      },
+      "source_host": "desktop",
+      "source_return_original": {
+        "bytes": 17343,
+        "path": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/normal_target_release/source_1_3.tool.json",
+        "sha256": "fba38dff1c1d75dcac9f73f6521467dba54dfaa958fd8924302ee8007bc1d166"
+      }
+    }
+  ],
+  "independent_readback_job_id": "1a2b6e2a115-d253-3c8c3",
+  "independent_readback_normal_archive_verified_before_source_access": true,
+  "independent_readback_result_sha256": "1d62a39b4348073174eb416f38dbb901098a03864a3f096cb4d6f98992c9c6b7",
+  "installer_local_validation_reads": 10,
+  "passed": true,
+  "schema": "ndu.modal4.after-stage-a-target-release.v2",
+  "scientific_target_calls_before_stage_B": 0,
+  "source_descriptor_full_returns": 2,
+  "source_manifest_sha256": "d0001b60af78ef8d1a6e1d873a191f8616f9c83ae0136856d89c3652263c2850",
+  "source_target_full_returns": 8,
+  "stage_A_generation_identity": "d39c5d6a96cf959ba362033c00d761ac02ab47eaeb4957ba2a1c54a943abd259",
+  "stage_A_job_id": "1a2b6dd61a0-d253-3c80c",
+  "stage_A_normal_and_two_archives_verified_before_source_access": true,
+  "stage_A_result_sha256": "c18f860c876fbe68aa79c53811051a370187bb0c1970c8fe3ae272d1f0cad040",
+  "stage_A_typed_192_payload_readback_verified_before_source_access": true,
+  "target_values_used_for_selection": false,
+  "this_template_is_not_evidence_of_actual_target_transfer": false
+}

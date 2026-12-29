@@ -1,0 +1,90 @@
+{
+  "schema": "hepta-ndu-colab-public-qualification-v1",
+  "source_commit": "2bd5076324c46525ebe703931542862866448ade",
+  "driver_sha256": "86745681d55323080f265ffd60d4c7d811bd7df77300d2fb93ece17dc824f184",
+  "provider": "colab",
+  "job_id": "59b44f6c-3855-440f-9fea-887f8b740416",
+  "state": "succeeded",
+  "cloud_execution_stopped": true,
+  "submit_attempts": 1,
+  "resource_contract_sha256": "ae67f2071ef73784efbfd9ffdff3e5a8c36cdbcda4095247412ae3c14525d1cc",
+  "source_manifest_files_verified": 10,
+  "archive_payload_files_verified": 22,
+  "fetched": [
+    {
+      "name": "qualification_bundle.original.zip",
+      "bytes": 46003,
+      "sha256": "4389223ac5c971d2860cfac8e65f7215688ac225567f37b23db672b2e7f7d355"
+    },
+    {
+      "name": "cloud.stdout",
+      "bytes": 668,
+      "sha256": "455e2c9fb80da98421f5fb64b6e2bc267b60245f7a5f6ced0310541318e06389"
+    },
+    {
+      "name": "cloud.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "execution": {
+    "source_commit": "2bd5076324c46525ebe703931542862866448ade",
+    "started_at_utc": "2026-12-25T13:52:52.308522+00:00",
+    "commands": [
+      {
+        "name": "observable_feedback",
+        "command": [
+          "python",
+          "sources/observable_feedback_20261225/verify_observable_feedback.py",
+          "--output",
+          "results/observable_feedback.json"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_seconds": 1.569822203000058
+      },
+      {
+        "name": "policy_moment_calibration",
+        "command": [
+          "python",
+          "sources/policy_moment_calibration_20261225/verify_policy_moment_calibration.py"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_seconds": 7.9427867479998895
+      }
+    ],
+    "training_performed": false,
+    "observable_configurations": 135,
+    "observable_policy_evaluations": 2790,
+    "calibration_admission_rejections": 22,
+    "passed": true,
+    "child_wall_seconds_total": 9.51438109899982,
+    "completed_at_utc": "2026-12-25T13:53:01.822936+00:00"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "implementation": "CPython",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "logical_cpus": 2,
+    "dependencies": "Python standard library only"
+  },
+  "observed_at_utc": "2026-12-25T13:53:49.059319+00:00",
+  "runtime_release_confirmed": false,
+  "owned_runtime": true,
+  "owned_kernel": true,
+  "other_runtime_or_kernel_modified": false,
+  "release": {
+    "operation": "release",
+    "observed_at_utc": "2026-12-25T13:54:14.189256+00:00",
+    "exit_code": 3,
+    "controller_wall_seconds": 0.898601345019415,
+    "response": {
+      "error_code": "AUTH_KEYRING_LOCKED",
+      "status": "authorization_required"
+    },
+    "automatic_retry_performed": false
+  },
+  "release_outcome": "blocked_by_locked_authorization_keyring"
+}

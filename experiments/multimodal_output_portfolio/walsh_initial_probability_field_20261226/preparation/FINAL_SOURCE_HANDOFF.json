@@ -1,0 +1,128 @@
+{
+  "schema": "hepta.walsh.prepublication-final-handoff.v1",
+  "status": "SOURCE_ONLY_STATIC_PASSED",
+  "root": "/home/qian-qi/work/ndu-walsh-initial-qualification-29c21622-20261226-v1",
+  "complete_packet": {
+    "path": "/home/qian-qi/work/ndu-walsh-initial-qualification-29c21622-20261226-v1/SOURCE_PACKET.original.json",
+    "bytes": 141490,
+    "sha256": "db2020d8d7664b29d6b550dd1f1d578137d403cba139cd610a5fe4969602625d"
+  },
+  "source_manifest_sha256": "4ef3235b9b95ae93c5abbfec2f2749bb9bd7782cae548cb288a453731b765277",
+  "executor_manifest_sha256": "e4ac2f863a91c9f869abf626f2c776b0914dbd93985b8f5ce9607ebd77c37d04",
+  "member_count": 23,
+  "science_members_including_manifest": 19,
+  "executor_members_including_manifest": 4,
+  "Python_AST_compile_only": 14,
+  "normal": {
+    "job_id": "1a2b3c41ae4-d253-3302d",
+    "exit_code": 0,
+    "state": "succeeded",
+    "complete": true,
+    "durable": true,
+    "stdout_bytes": 355,
+    "stderr_bytes": 0,
+    "timed_out": false,
+    "truncated": false
+  },
+  "static_files": {
+    "STATIC_REPORT.json": {
+      "path": "/home/qian-qi/work/ndu-walsh-initial-qualification-29c21622-20261226-v1/preparation/STATIC_REPORT.json",
+      "bytes": 7970,
+      "sha256": "648a84dc1a48241c81c6f73011e0f21857ec503dca3d1d158a8975769309a289"
+    },
+    "STATIC_HANDOFF.json": {
+      "path": "/home/qian-qi/work/ndu-walsh-initial-qualification-29c21622-20261226-v1/preparation/STATIC_HANDOFF.json",
+      "bytes": 998,
+      "sha256": "7daf771ce92a0feff94f458800033177e9a23417a0f923ca8095ec759bd93318"
+    },
+    "STATIC_ARCHIVE_RECEIPT.json": {
+      "path": "/home/qian-qi/work/ndu-walsh-initial-qualification-29c21622-20261226-v1/preparation/STATIC_ARCHIVE_RECEIPT.json",
+      "bytes": 4611,
+      "sha256": "d5b15a45c7df7b226f7337c1daa16c35e5c132b32b289c21f2baeb1d5c14440e"
+    }
+  },
+  "normal_controls": {
+    "path": "/home/qian-qi/work/ndu-walsh-initial-qualification-29c21622-20261226-v1/preparation/NORMAL_STATIC_CONTROLS.original.json",
+    "bytes": 15432,
+    "sha256": "84e0180739d9337c9945c19a1f7b393fb84ae47591c3634001d1160cc836e247",
+    "complete_readback_equal": true
+  },
+  "static_archive": {
+    "bytes": 101861,
+    "path": "/home/qian-qi/work/ndu-walsh-initial-qualification-29c21622-20261226-v1.static.original.zip",
+    "sha256": "6b7a237323430ae98aeb67a52eb0d73809f10245187ab1e79c7839c38f6f3e45"
+  },
+  "static_archive_scope": "23 source/executor plus six initial static metadata members, all29 SHA/CRC; later normal controls separately linked.",
+  "pending_science_request": {
+    "path": "/home/qian-qi/work/ndu-walsh-initial-qualification-29c21622-20261226-v1/preparation/PENDING_SCIENCE_REQUEST.json",
+    "bytes": 1245,
+    "sha256": "35b3aa1a557b6a7ed15b119308380d9d55f6341889f08d8ae421a46f1df2c729"
+  },
+  "scientific_matrix": {
+    "central_FD_rows": 22,
+    "one_sided_FD_rows": 4,
+    "central_steps": [
+      0.0001,
+      0.00005
+    ],
+    "central_tolerance": "5e-9 + 2e-5*abs(analytic)",
+    "one_sided_steps": [
+      0.000002,
+      0.000001
+    ],
+    "one_sided_tolerance": "1e-5 + 2e-5*abs(analytic)",
+    "initial_forward": 54,
+    "initial_pullback": 6,
+    "physical_rollout16": 10,
+    "physical_pullback": 2,
+    "input_forward": 5,
+    "input_pullback": 1,
+    "physical_steps": 160,
+    "physical_step_examples": 320,
+    "rank_cases": 5,
+    "dyadic_projection_forward_reference": 1,
+    "dyadic_projection_transpose_reference": 1,
+    "softmax_minor_eigenvalues": 1,
+    "check_groups": 19,
+    "old19_tests_replayed": 0,
+    "old25_tests_replayed": 0,
+    "old10_tests_replayed": 0,
+    "real_natural_inputs": 0,
+    "new_bank_or_eval_or_target_reads": 0,
+    "training_updates": 0,
+    "native_C0": 0,
+    "expanded_21_node_tree": 0
+  },
+  "source_delta": {
+    "original_3_numerical_files_changed": [],
+    "original_3_dependencies_changed": [],
+    "added_science_modules": [
+      "walsh_retention.py",
+      "walsh_reader.py",
+      "walsh_environment.py",
+      "walsh_success.py",
+      "run_walsh.py"
+    ],
+    "unchanged_reused_helper": "walsh_io.py is exact existing integration_io.py text",
+    "executor_added": [
+      "supervise.py",
+      "walsh_io.py",
+      "PLAN.json",
+      "EXECUTOR_MANIFEST.json"
+    ],
+    "retained_original_source_notes": "SOURCE_REVIEW.json and COUNTS_AND_REVIEW_ZH.md",
+    "arithmetic_tolerances_matrix_unchanged": true
+  },
+  "candidate_imports": 0,
+  "numerical_qualification_executions": 0,
+  "scientific_authorization_pending": true,
+  "publication_required_fields": {
+    "schema": "hepta.walsh.publication.v1",
+    "commit": "ACTUAL_PUBLISHED_COMMIT",
+    "source_manifest_sha256": "4ef3235b9b95ae93c5abbfec2f2749bb9bd7782cae548cb288a453731b765277",
+    "executor_manifest_sha256": "e4ac2f863a91c9f869abf626f2c776b0914dbd93985b8f5ce9607ebd77c37d04",
+    "source_full_readback_passed": true,
+    "authorize_once": "walsh_initial_first_qualification"
+  },
+  "no_Git_refs_modified": true
+}

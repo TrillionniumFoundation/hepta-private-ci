@@ -1,0 +1,151 @@
+{
+  "schema": "hepta.natural400.composition-executor-plan.v1",
+  "source_manifest": "1f4bc5ac42416f9a9788832cb580d9a721ae8efb5f5be95f837d3c8684fe3bb0",
+  "python": "/usr/bin/python3.14",
+  "resources": {
+    "work_seconds": 105,
+    "child_wait_seconds": 120,
+    "outer_deadline_seconds": 150,
+    "operator_timeout_seconds": 180,
+    "operator_cpu_quota_percent": 100,
+    "operator_memory_max_bytes": 1073741824,
+    "operator_nice": 15,
+    "child_limits": {
+      "RLIMIT_CPU": [
+        100,
+        105
+      ],
+      "RLIMIT_AS": [
+        1073741824,
+        1073741824
+      ],
+      "RLIMIT_FSIZE": [
+        100663296,
+        100663296
+      ],
+      "RLIMIT_CORE": [
+        0,
+        0
+      ]
+    },
+    "recorder_raw_cap_bytes": 100663296,
+    "recorder_file_cap": 4096,
+    "one_array_cap_bytes": 16777216,
+    "science_zip_cap_bytes": 100663296,
+    "outer_zip_cap_bytes": 201326592,
+    "one_source_member_cap_bytes": 262144,
+    "complete_science_source_cap_bytes": 1048576
+  },
+  "thread_variables": [
+    "OMP_NUM_THREADS",
+    "OPENBLAS_NUM_THREADS",
+    "MKL_NUM_THREADS",
+    "NUMEXPR_NUM_THREADS"
+  ],
+  "case_names": [
+    "interior",
+    "upper",
+    "lower",
+    "boundary",
+    "feature_not_state",
+    "target_keyword",
+    "changed_head_output",
+    "changed_readout_output",
+    "different_head_owner",
+    "reassociated_readout"
+  ],
+  "expected_actual_counts": {
+    "calls": {
+      "setup:head_owner": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0
+      },
+      "setup:state_admission": {
+        "requested": 4,
+        "attempted": 4,
+        "returned": 4,
+        "failed": 0
+      },
+      "positive:composed_forward": {
+        "requested": 4,
+        "attempted": 4,
+        "returned": 4,
+        "failed": 0
+      },
+      "positive:readout_forward": {
+        "requested": 4,
+        "attempted": 4,
+        "returned": 4,
+        "failed": 0
+      },
+      "positive:legacy_head_forward": {
+        "requested": 3,
+        "attempted": 3,
+        "returned": 3,
+        "failed": 0
+      },
+      "positive:composed_pullback": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0
+      },
+      "positive:head_pullback": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0
+      },
+      "positive:readout_pullback": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0
+      },
+      "positive:linear_oracle": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0
+      },
+      "legacy_refusal:legacy_head_forward": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 0,
+        "failed": 1
+      },
+      "rejection_setup:head_owner": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0
+      },
+      "rejection:composed_forward": {
+        "requested": 2,
+        "attempted": 2,
+        "returned": 0,
+        "failed": 2
+      },
+      "rejection:composition_validate": {
+        "requested": 4,
+        "attempted": 4,
+        "returned": 0,
+        "failed": 4
+      }
+    },
+    "arithmetic": {
+      "objective_dot_attempted": 0,
+      "objective_dot_completed": 0,
+      "analytic_dot_attempted": 0,
+      "analytic_dot_completed": 0
+    },
+    "logging_errors": []
+  },
+  "operator_key": "natural400-composition-10-first-29c21622-20261225-v1",
+  "output_name": "first_qualification_v1",
+  "input_paths_accepted": [],
+  "automatic_retry": false,
+  "prerequisite": "Actual root publication and separate first-run authorization"
+}

@@ -1,0 +1,1462 @@
+--- a/PLAN_FIXED.json
++++ b/PLAN_FIXED.json
+@@ -1,10 +1,10 @@
+ {
+   "schema": "hepta.model-bounded-resume.plan.v1",
+   "host": "desktop",
+-  "workspace": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-bounded-model-resume-20261226-v2",
+-  "source_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-bounded-model-resume-20261226-v2/source",
+-  "output": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-bounded-model-resume-20261226-v2/first_resume_v2",
+-  "authorization": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-bounded-model-resume-20261226-v2/ROOT_ACTUAL_PUBLICATION.json",
++  "workspace": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-bounded-model-resume-20261226-v3",
++  "source_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-bounded-model-resume-20261226-v3/source",
++  "output": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-bounded-model-resume-20261226-v3/first_resume_v3",
++  "authorization": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-bounded-model-resume-20261226-v3/ROOT_ACTUAL_PUBLICATION.json",
+   "role": "complete_fixed_model_assets",
+   "base_python": "/usr/bin/python3.12",
+   "base_python_bytes": 8014048,
+@@ -24,7 +24,7 @@
+     "model_strong_etag": "\"47a68c5b4bb3b43eb611ba512b8a0830e80ce08dfddedd5ba391a4835cbb9abd\"",
+     "model_cdn_path": "/xet-bridge-us/6aa80a7682023d2e774f1c9a/47a68c5b4bb3b43eb611ba512b8a0830e80ce08dfddedd5ba391a4835cbb9abd",
+     "repo_object_id": "6aa80a7682023d2e774f1c9a",
+-    "old_asset_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v3/model_v3/assets",
++    "old_asset_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-bounded-model-resume-20261226-v2/first_resume_v2/assets",
+     "small_reused": [
+       {
+         "name": ".gitattributes",
+@@ -70,19 +70,28 @@
+       }
+     ],
+     "remaining_members": 8,
+-    "remaining_bytes": 1048542347,
+-    "whole_new_models": 1
++    "remaining_bytes": 239565963,
++    "whole_new_models": 1,
++    "remaining_bytes_scope": "New network bytes only. Prior failed bounded run returned 808976384 additional exact model bytes, all verified and reused."
+   },
+   "prefix": {
+-    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v3/model_v3/assets/model.safetensors.partial",
++    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-bounded-model-resume-20261226-v2/first_resume_v2/assets/model.safetensors.partial",
+     "bytes": 477237522,
+     "sha256": "ddce8f7d35f4cb48cf49792907ea7aa5226478c63eb532ff3c00d0dcadcb1f01",
+-    "prior_job_id": "1a2b2eaf928-d253-30841",
++    "prior_job_id": "1a2b36b34bb-d253-32031",
+     "prior_status": "FAILED",
+-    "prior_http_error": 403,
+-    "prior_body_saved": false,
+-    "prior_source_commit": "f372c65a2dfbc5ae2beceac8374c222c47859753",
+-    "prior_source_manifest_sha256": "e1e982d2cb204867d4704936a4dc1bd535b49d6835b0c7dffd79fafea607c01a"
++    "prior_http_error": null,
++    "prior_body_saved": null,
++    "prior_source_commit": "e1e1f1bce8e78765fa6fb791469ed533177d71e7",
++    "prior_source_manifest_sha256": "5e16b784f5dc8a01bc69e20fe4e99e5a21a22c032eb0ec4b34bd9d9e86696f28",
++    "original_403_prefix_identity_unchanged": true,
++    "earlier_403_origin": {
++      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v3/model_v3/assets/model.safetensors.partial",
++      "job_id": "1a2b2eaf928-d253-30841",
++      "status": "FAILED",
++      "http_error": 403,
++      "body_saved": false
++    }
+   },
+   "head": {
+     "root": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-model-origin-admission-20261226-v2/first_head_v2",
+@@ -164,11 +173,11 @@
+       1,
+       2
+     ],
+-    "max_range_open_invocations": 518,
++    "max_range_open_invocations": 133,
+     "max_small_GET_open_invocations": 5,
+     "max_HEAD_open_invocations": 2,
+-    "max_HTTP_request_intents": 2625,
+-    "max_new_asset_bytes": 1049590927,
++    "max_HTTP_request_intents": 700,
++    "max_new_asset_bytes": 240614539,
+     "error_body_prefix_bytes": 65536,
+     "max_URL_chars": 8192,
+     "automatic_HTTP_error_retry": false,
+@@ -191,7 +200,8 @@
+       "checked_at_admission": true
+     },
+     "max_body_read_calls_per_attempt": 17,
+-    "max_body_read_calls_total": 8891
++    "max_body_read_calls_total": 2346,
++    "dns_transient": "Only exact socket.gaierror with integer errno socket.EAI_AGAIN, directly or URLError.reason, under unchanged per-window/global retry gates"
+   },
+   "resources": {
+     "work_seconds": 14400,
+@@ -208,14 +218,19 @@
+     "cpu_count": 1,
+     "nice": 15,
+     "budget_basis": {
+-      "old_v3_actual_new_model_bytes": 452984832,
+-      "old_v3_wall_seconds": 3617.4605,
+-      "remaining_all_asset_bytes": 1048542347,
+-      "serial_extrapolation_seconds": 8373.48241022294,
+-      "serial_extrapolation_is_not_completion_proof": true,
+-      "parallel_speedup_assumed": false,
+-      "normal_outer_margin_seconds": 600,
+-      "one_fixed_role_no_restart": true
++      "old_bounded_v2_new_returned_bytes": 808976384,
++      "old_bounded_v2_wall_seconds": 2726.631471748002,
++      "remaining_locked_network_bytes": 239565963,
++      "observed_average_bytes_per_second": 296694.43501338945,
++      "observed_rate_extrapolation_seconds": 807.4501397007622,
++      "extrapolation_is_not_completion_proof": true,
++      "work_seconds_unchanged": 14400,
++      "outer_seconds_unchanged": 15000,
++      "max_concurrent_connections_unchanged": 4,
++      "full_old_data_hash_and_final_assembly_included": true,
++      "no_network_bytes_replayed": true,
++      "successful_path_new_owned_asset_and_part_bytes": 1765376590,
++      "input_prefix_plus_old_part_bytes_rehashed": 1286213906
+     },
+     "returned_metadata_reserve_scope": "No deadline/quota assertion before saving an already returned object; 256 MiB reserves for up to four bounded parser header returns beyond the 64 MiB admission quota. OS I/O failure/hard kill can still leave an explicit partial prefix."
+   },
+@@ -231,6 +246,455 @@
+     "encoders_run": 0,
+     "science_calls": 0,
+     "installations": 0,
+-    "not_a_performance_claim": true
++    "not_a_performance_claim": true,
++    "imported_prior_bytes_are_separate_from_new_network_counts": true,
++    "success_network_window_completions": 117,
++    "complete_model_windows_original_plus_new": 483,
++    "pre_GET_pure_cases_are_not_external_qualification_replays": true,
++    "old_seed_files_reused_read_only_not_copied_to_return_directory": true
++  },
++  "prior": {
++    "root": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-bounded-model-resume-20261226-v2/first_resume_v2",
++    "job_id": "1a2b36b34bb-d253-32031",
++    "source_commit": "e1e1f1bce8e78765fa6fb791469ed533177d71e7",
++    "source_manifest_sha256": "5e16b784f5dc8a01bc69e20fe4e99e5a21a22c032eb0ec4b34bd9d9e86696f28",
++    "receipt": {
++      "bytes": 3046,
++      "sha256": "3089f6e197987673ba3b93d194d2ba3021f34ed26b8fc0059e840c9184e9ae49"
++    },
++    "manifest": {
++      "bytes": 687768,
++      "sha256": "09260c3c7f4c33f1db96bb84c497a509f658e2c06cda5c9897b8a8efd8690957"
++    },
++    "public_archive": {
++      "bytes": 5146614,
++      "sha256": "f6a920f4a3d525a5c6e725afd9bd7fe815e9e84159af314667440ce2cd92b4d7"
++    },
++    "public_handoff": {
++      "bytes": 32464,
++      "sha256": "a51de6381889b6321ebe38ae4d8816f448deadcf0691d564f56c58cd6bde7955"
++    },
++    "expected_status": "FAILED",
++    "complete_indices": [
++      0,
++      1,
++      2,
++      3,
++      4,
++      5,
++      6,
++      7,
++      8,
++      9,
++      10,
++      11,
++      12,
++      13,
++      14,
++      15,
++      16,
++      17,
++      18,
++      19,
++      20,
++      21,
++      22,
++      23,
++      24,
++      25,
++      26,
++      27,
++      28,
++      29,
++      30,
++      31,
++      32,
++      33,
++      34,
++      35,
++      36,
++      37,
++      38,
++      39,
++      40,
++      41,
++      42,
++      43,
++      44,
++      45,
++      46,
++      47,
++      48,
++      49,
++      50,
++      51,
++      52,
++      53,
++      54,
++      55,
++      56,
++      57,
++      58,
++      59,
++      60,
++      61,
++      62,
++      63,
++      64,
++      65,
++      66,
++      67,
++      68,
++      69,
++      70,
++      71,
++      72,
++      73,
++      74,
++      75,
++      76,
++      77,
++      78,
++      79,
++      80,
++      81,
++      82,
++      83,
++      84,
++      85,
++      86,
++      87,
++      88,
++      89,
++      90,
++      91,
++      92,
++      93,
++      94,
++      95,
++      96,
++      97,
++      98,
++      99,
++      100,
++      101,
++      102,
++      103,
++      104,
++      105,
++      106,
++      107,
++      108,
++      109,
++      110,
++      111,
++      112,
++      113,
++      114,
++      115,
++      116,
++      117,
++      118,
++      119,
++      120,
++      121,
++      122,
++      123,
++      124,
++      125,
++      126,
++      127,
++      128,
++      129,
++      130,
++      131,
++      132,
++      133,
++      134,
++      135,
++      136,
++      137,
++      138,
++      139,
++      140,
++      141,
++      142,
++      143,
++      144,
++      145,
++      146,
++      147,
++      148,
++      149,
++      150,
++      151,
++      152,
++      153,
++      154,
++      155,
++      156,
++      157,
++      158,
++      159,
++      160,
++      161,
++      162,
++      163,
++      164,
++      165,
++      166,
++      167,
++      168,
++      169,
++      170,
++      171,
++      172,
++      173,
++      174,
++      175,
++      176,
++      177,
++      178,
++      179,
++      180,
++      181,
++      182,
++      183,
++      184,
++      185,
++      186,
++      187,
++      188,
++      189,
++      190,
++      191,
++      192,
++      193,
++      194,
++      195,
++      196,
++      197,
++      198,
++      199,
++      200,
++      201,
++      202,
++      203,
++      204,
++      205,
++      206,
++      207,
++      208,
++      209,
++      210,
++      211,
++      212,
++      213,
++      214,
++      215,
++      216,
++      217,
++      218,
++      219,
++      220,
++      221,
++      222,
++      223,
++      224,
++      225,
++      226,
++      227,
++      228,
++      229,
++      230,
++      231,
++      232,
++      233,
++      234,
++      235,
++      236,
++      237,
++      238,
++      239,
++      240,
++      241,
++      242,
++      243,
++      244,
++      245,
++      246,
++      247,
++      248,
++      249,
++      250,
++      251,
++      252,
++      253,
++      254,
++      255,
++      256,
++      257,
++      258,
++      259,
++      260,
++      261,
++      262,
++      263,
++      264,
++      265,
++      266,
++      267,
++      268,
++      269,
++      270,
++      271,
++      272,
++      273,
++      274,
++      275,
++      276,
++      277,
++      278,
++      279,
++      280,
++      281,
++      282,
++      283,
++      284,
++      285,
++      286,
++      287,
++      288,
++      289,
++      290,
++      291,
++      292,
++      293,
++      294,
++      295,
++      296,
++      297,
++      298,
++      299,
++      300,
++      301,
++      302,
++      303,
++      304,
++      305,
++      306,
++      307,
++      308,
++      309,
++      310,
++      311,
++      312,
++      313,
++      314,
++      315,
++      316,
++      317,
++      318,
++      319,
++      320,
++      321,
++      322,
++      323,
++      324,
++      325,
++      326,
++      327,
++      328,
++      329,
++      330,
++      331,
++      332,
++      333,
++      334,
++      335,
++      336,
++      337,
++      338,
++      339,
++      340,
++      341,
++      342,
++      343,
++      344,
++      345,
++      346,
++      347,
++      348,
++      349,
++      350,
++      351,
++      352,
++      353,
++      354,
++      355,
++      356,
++      357,
++      358,
++      359,
++      360,
++      361,
++      362,
++      363,
++      364,
++      365,
++      366,
++      367,
++      368,
++      369,
++      370,
++      371,
++      372,
++      373,
++      374,
++      375,
++      376,
++      377,
++      378,
++      379,
++      380,
++      381,
++      382,
++      383,
++      384
++    ],
++    "strict_partials": {
++      "385": {
++        "bytes": 1310720,
++        "sha256": "ba6c85cda630cdd82467c28b5324ca68770d9d49a0bd2460be61758f17cf39fa"
++      },
++      "387": {
++        "bytes": 262144,
++        "sha256": "5d469cf9b41423b259adfec4f2628c81df3e78ce12706e9d41e6e35b8ac4ac15"
++      }
++    },
++    "failed_indices": [
++      385,
++      386,
++      387,
++      388
++    ],
++    "complete_window_bytes": 807403520,
++    "partial_bytes": 1572864,
++    "returned_body_bytes": 808976384,
++    "raw_part_files": 398,
++    "first_fatal_message_sha256": "cd8859b6124240b7dcdab329b6ba07f05e4040490703999a68b65a0dff36da6e",
++    "record_final_error": "builtins.TimeoutError",
++    "classification_evidence": "Original safe projection verifies the exact prior text for Errno -3; old nested exception object was not saved. New retry decisions use actual socket.gaierror type and EAI_AGAIN, never a message match.",
++    "prior_status_never_relabelled": true,
++    "full_part_hash_before_any_new_network": true,
++    "root_does_not_authorize_GET_by_prior_receipt": true
++  },
++  "pre_GET_pure_cases": {
++    "classification": 12,
++    "ledger": 6,
++    "total": 18,
++    "network_calls": 0,
++    "model_imports": 0,
++    "case_returns_before_assert": true
+   }
+ }
+--- /dev/null
++++ b/PRIOR_ACTUAL_FAILURE.original.json
+@@ -0,0 +1,86 @@
++{
++  "schema": "hepta.model-bounded-resume.actual-failure-handoff.v1",
++  "status": "FAILED",
++  "root": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-bounded-model-resume-20261226-v2/first_resume_v2",
++  "source_commit": "e1e1f1bce8e78765fa6fb791469ed533177d71e7",
++  "source_manifest_sha256": "5e16b784f5dc8a01bc69e20fe4e99e5a21a22c032eb0ec4b34bd9d9e86696f28",
++  "normal_request_original": "{\n  \"host\": \"desktop\",\n  \"executable\": \"/usr/bin/python3.12\",\n  \"args\": [\n    \"-I\",\n    \"-S\",\n    \"-B\",\n    \"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-bounded-model-resume-20261226-v2/source/run_model_resume.py\",\n    \"--source\",\n    \"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-bounded-model-resume-20261226-v2/source\",\n    \"--source-manifest\",\n    \"5e16b784f5dc8a01bc69e20fe4e99e5a21a22c032eb0ec4b34bd9d9e86696f28\",\n    \"--commit\",\n    \"e1e1f1bce8e78765fa6fb791469ed533177d71e7\",\n    \"--authorization\",\n    \"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-bounded-model-resume-20261226-v2/ROOT_ACTUAL_PUBLICATION.json\"\n  ],\n  \"cwd\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-bounded-model-resume-20261226-v2\",\n  \"idempotency_key\": \"ndu-embeddinggemma2-bounded-model-resume-first-29c21622-20261226-v2\",\n  \"timeout_seconds\": 15000,\n  \"memory_max_bytes\": 1073741824,\n  \"cpu_quota_percent\": 100,\n  \"nice\": 15\n}\n",
++  "normal_start_original": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-I\",\n      \"-S\",\n      \"-B\",\n      \"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-bounded-model-resume-20261226-v2/source/run_model_resume.py\",\n      \"--source\",\n      \"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-bounded-model-resume-20261226-v2/source\",\n      \"--source-manifest\",\n      \"5e16b784f5dc8a01bc69e20fe4e99e5a21a22c032eb0ec4b34bd9d9e86696f28\",\n      \"--commit\",\n      \"e1e1f1bce8e78765fa6fb791469ed533177d71e7\",\n      \"--authorization\",\n      \"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-bounded-model-resume-20261226-v2/ROOT_ACTUAL_PUBLICATION.json\"\n    ],\n    \"created_unix_ms\": 1798306477243,\n    \"cwd\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-bounded-model-resume-20261226-v2\",\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3.12\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"desktop\",\n    \"id\": \"1a2b36b34bb-d253-32031\",\n    \"idempotency_key\": \"ndu-embeddinggemma2-bounded-model-resume-first-29c21622-20261226-v2\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2b36b34bb-d253-32031\",\n    \"request_digest\": \"7bc2b54738b3002d9fc72fa030f7c098d8937e38c85300a59cd0dcb31474aa64\",\n    \"request_fingerprint\": 8917889529645563949,\n    \"ssh_target\": \"desktop-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2b36b34bb-d253-32031\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2b36b34bb-d253-32031\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}",
++  "normal_status_original": "{\n  \"at_unix_ms\": 1798309275103,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 1,\n  \"job_id\": \"1a2b36b34bb-d253-32031\",\n  \"launch_nonce\": \"50d7a85dc00d69df253678211c973bb1\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 240,\n      \"stored\": 240\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"failed\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}",
++  "normal_logs_original": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2b36b34bb-d253-32031\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b0a2020224745545f6f70656e5f61646d697373696f6e73223a203339382c0a20202266696e616c697a6174696f6e5f6572726f725f636f756e74223a20302c0a2020226d6f64656c5f696d706f727473223a20302c0a2020227075626c69635f61726368697665223a207b0a20202020226279746573223a20353134363631342c0a2020202022736861323536223a202266366139323066346133643532356135633665373235616664396264376665383135653965383431353961663331343636373434306365326364393262346437220a20207d2c0a202022737461747573223a20224641494c4544220a7d0a\",\n    \"eof\": true,\n    \"next_offset\": 240,\n    \"offset\": 0,\n    \"size\": 240,\n    \"text\": \"{\\n  \\\"GET_open_admissions\\\": 398,\\n  \\\"finalization_error_count\\\": 0,\\n  \\\"model_imports\\\": 0,\\n  \\\"public_archive\\\": {\\n    \\\"bytes\\\": 5146614,\\n    \\\"sha256\\\": \\\"f6a920f4a3d525a5c6e725afd9bd7fe815e9e84159af314667440ce2cd92b4d7\\\"\\n  },\\n  \\\"status\\\": \\\"FAILED\\\"\\n}\\n\"\n  }\n}",
++  "original_public_files": {
++    "FAILURE.json": {
++      "bytes": 1937,
++      "sha256": "d684e1e2e01a987b9156c0b5736a96c121eed3d847fc08771461c4e5f807c088",
++      "text": "{\n  \"error\": {\n    \"errno\": null,\n    \"http_status\": null,\n    \"locations\": [\n      {\n        \"file\": \"run_model_resume.py\",\n        \"function\": \"main\",\n        \"line\": 435\n      },\n      {\n        \"file\": \"resume_assets.py\",\n        \"function\": \"run\",\n        \"line\": 343\n      },\n      {\n        \"file\": \"resume_assets.py\",\n        \"function\": \"parallel_windows\",\n        \"line\": 229\n      },\n      {\n        \"file\": \"resume_assets.py\",\n        \"function\": \"parallel_windows\",\n        \"line\": 212\n      },\n      {\n        \"file\": \"_base.py\",\n        \"function\": \"result\",\n        \"line\": 449\n      },\n      {\n        \"file\": \"_base.py\",\n        \"function\": \"__get_result\",\n        \"line\": 401\n      },\n      {\n        \"file\": \"thread.py\",\n        \"function\": \"run\",\n        \"line\": 58\n      },\n      {\n        \"file\": \"resume_assets.py\",\n        \"function\": \"_guarded_window\",\n        \"line\": 186\n      },\n      {\n        \"file\": \"resume_assets.py\",\n        \"function\": \"_window\",\n        \"line\": 181\n      },\n      {\n        \"file\": \"resume_http.py\",\n        \"function\": \"read_response\",\n        \"line\": 286\n      },\n      {\n        \"file\": \"client.py\",\n        \"function\": \"read\",\n        \"line\": 493\n      },\n      {\n        \"file\": \"socket.py\",\n        \"function\": \"readinto\",\n        \"line\": 707\n      },\n      {\n        \"file\": \"ssl.py\",\n        \"function\": \"recv_into\",\n        \"line\": 1265\n      },\n      {\n        \"file\": \"ssl.py\",\n        \"function\": \"read\",\n        \"line\": 1117\n      }\n    ],\n    \"message\": \"[private external message]\",\n    \"message_chars\": 28,\n    \"message_is_public_literal\": false,\n    \"message_sha256\": \"693919be92a592d0ab39d3a80a50801930732ee20d6dee5aaf1c0eb0cda7c5ff\",\n    \"type\": \"builtins.TimeoutError\"\n  },\n  \"private_exception_original\": {\n    \"bytes\": 1387,\n    \"path\": \"private/001998_exception.original\",\n    \"sha256\": \"cb685e0ce4da61b3b04fd6bd6a63db4b7328e76b650e18f31ec2f65c825a0aae\"\n  }\n}\n"
++    },
++    "PROCESS.json": {
++      "bytes": 3830,
++      "sha256": "35588d9cb915e8891292065a9c57b9f9a164d3930c382b49a9b2cafea07468a1",
++      "text": "{\n  \"counts\": {\n    \"HTTP_request_intents\": 794,\n    \"assets_completed\": 7,\n    \"body_bytes_durable\": 808976384,\n    \"body_bytes_returned\": 808976384,\n    \"body_read_calls_started\": 3488,\n    \"body_read_exception_partials\": 0,\n    \"body_read_normal_returns\": 3483,\n    \"head_open_admissions\": 0,\n    \"new_asset_bytes_durable\": 808976384,\n    \"opener_normal_returns\": 396,\n    \"range_open_admissions\": 398,\n    \"range_windows_completed\": 385,\n    \"redirects_authorized\": 396,\n    \"responses_observed\": 792,\n    \"responses_retained\": 792,\n    \"small_open_admissions\": 0,\n    \"transient_retry_decisions\": 9\n  },\n  \"error\": {\n    \"errno\": null,\n    \"http_status\": null,\n    \"locations\": [\n      {\n        \"file\": \"run_model_resume.py\",\n        \"function\": \"main\",\n        \"line\": 435\n      },\n      {\n        \"file\": \"resume_assets.py\",\n        \"function\": \"run\",\n        \"line\": 343\n      },\n      {\n        \"file\": \"resume_assets.py\",\n        \"function\": \"parallel_windows\",\n        \"line\": 229\n      },\n      {\n        \"file\": \"resume_assets.py\",\n        \"function\": \"parallel_windows\",\n        \"line\": 212\n      },\n      {\n        \"file\": \"_base.py\",\n        \"function\": \"result\",\n        \"line\": 449\n      },\n      {\n        \"file\": \"_base.py\",\n        \"function\": \"__get_result\",\n        \"line\": 401\n      },\n      {\n        \"file\": \"thread.py\",\n        \"function\": \"run\",\n        \"line\": 58\n      },\n      {\n        \"file\": \"resume_assets.py\",\n        \"function\": \"_guarded_window\",\n        \"line\": 186\n      },\n      {\n        \"file\": \"resume_assets.py\",\n        \"function\": \"_window\",\n        \"line\": 181\n      },\n      {\n        \"file\": \"resume_http.py\",\n        \"function\": \"read_response\",\n        \"line\": 286\n      },\n      {\n        \"file\": \"client.py\",\n        \"function\": \"read\",\n        \"line\": 493\n      },\n      {\n        \"file\": \"socket.py\",\n        \"function\": \"readinto\",\n        \"line\": 707\n      },\n      {\n        \"file\": \"ssl.py\",\n        \"function\": \"recv_into\",\n        \"line\": 1265\n      },\n      {\n        \"file\": \"ssl.py\",\n        \"function\": \"read\",\n        \"line\": 1117\n      }\n    ],\n    \"message\": \"[private external message]\",\n    \"message_chars\": 28,\n    \"message_is_public_literal\": false,\n    \"message_sha256\": \"693919be92a592d0ab39d3a80a50801930732ee20d6dee5aaf1c0eb0cda7c5ff\",\n    \"type\": \"builtins.TimeoutError\"\n  },\n  \"finalization_errors\": [],\n  \"first_fatal\": {\n    \"error\": {\n      \"errno\": null,\n      \"http_status\": null,\n      \"locations\": [\n        {\n          \"file\": \"resume_http.py\",\n          \"function\": \"open_response\",\n          \"line\": 249\n        },\n        {\n          \"file\": \"request.py\",\n          \"function\": \"open\",\n          \"line\": 515\n        },\n        {\n          \"file\": \"request.py\",\n          \"function\": \"_open\",\n          \"line\": 532\n        },\n        {\n          \"file\": \"request.py\",\n          \"function\": \"_call_chain\",\n          \"line\": 492\n        },\n        {\n          \"file\": \"request.py\",\n          \"function\": \"https_open\",\n          \"line\": 1405\n        },\n        {\n          \"file\": \"request.py\",\n          \"function\": \"do_open\",\n          \"line\": 1360\n        }\n      ],\n      \"message\": \"[private external message]\",\n      \"message_chars\": 63,\n      \"message_is_public_literal\": false,\n      \"message_sha256\": \"cd8859b6124240b7dcdab329b6ba07f05e4040490703999a68b65a0dff36da6e\",\n      \"type\": \"urllib.error.URLError\"\n    },\n    \"phase\": \"nonretryable attempt failure\"\n  },\n  \"job_after\": \"1a2b36b34bb-d253-32031\",\n  \"job_before\": \"1a2b36b34bb-d253-32031\",\n  \"max_rss_kib\": 82000,\n  \"model_imports\": 0,\n  \"payload_bytes_retained\": 1286244664,\n  \"schema\": \"hepta.model-bounded-resume.process.v1\",\n  \"science_calls\": 0,\n  \"status\": \"FAILED\",\n  \"system_cpu_seconds\": 9.132298,\n  \"user_cpu_seconds\": 55.529094,\n  \"wall_seconds\": 2726.631471748002\n}\n"
++    },
++    "RECEIPT.json": {
++      "bytes": 3046,
++      "sha256": "3089f6e197987673ba3b93d194d2ba3021f34ed26b8fc0059e840c9184e9ae49",
++      "text": "{\n  \"GET_authorized_for_this_fixed_role\": true,\n  \"actual_source_commit\": \"e1e1f1bce8e78765fa6fb791469ed533177d71e7\",\n  \"counts\": {\n    \"HTTP_request_intents\": 794,\n    \"assets_completed\": 7,\n    \"body_bytes_durable\": 808976384,\n    \"body_bytes_returned\": 808976384,\n    \"body_read_calls_started\": 3488,\n    \"body_read_exception_partials\": 0,\n    \"body_read_normal_returns\": 3483,\n    \"head_open_admissions\": 0,\n    \"new_asset_bytes_durable\": 808976384,\n    \"opener_normal_returns\": 396,\n    \"range_open_admissions\": 398,\n    \"range_windows_completed\": 385,\n    \"redirects_authorized\": 396,\n    \"responses_observed\": 792,\n    \"responses_retained\": 792,\n    \"small_open_admissions\": 0,\n    \"transient_retry_decisions\": 9\n  },\n  \"error\": {\n    \"errno\": null,\n    \"http_status\": null,\n    \"locations\": [\n      {\n        \"file\": \"run_model_resume.py\",\n        \"function\": \"main\",\n        \"line\": 435\n      },\n      {\n        \"file\": \"resume_assets.py\",\n        \"function\": \"run\",\n        \"line\": 343\n      },\n      {\n        \"file\": \"resume_assets.py\",\n        \"function\": \"parallel_windows\",\n        \"line\": 229\n      },\n      {\n        \"file\": \"resume_assets.py\",\n        \"function\": \"parallel_windows\",\n        \"line\": 212\n      },\n      {\n        \"file\": \"_base.py\",\n        \"function\": \"result\",\n        \"line\": 449\n      },\n      {\n        \"file\": \"_base.py\",\n        \"function\": \"__get_result\",\n        \"line\": 401\n      },\n      {\n        \"file\": \"thread.py\",\n        \"function\": \"run\",\n        \"line\": 58\n      },\n      {\n        \"file\": \"resume_assets.py\",\n        \"function\": \"_guarded_window\",\n        \"line\": 186\n      },\n      {\n        \"file\": \"resume_assets.py\",\n        \"function\": \"_window\",\n        \"line\": 181\n      },\n      {\n        \"file\": \"resume_http.py\",\n        \"function\": \"read_response\",\n        \"line\": 286\n      },\n      {\n        \"file\": \"client.py\",\n        \"function\": \"read\",\n        \"line\": 493\n      },\n      {\n        \"file\": \"socket.py\",\n        \"function\": \"readinto\",\n        \"line\": 707\n      },\n      {\n        \"file\": \"ssl.py\",\n        \"function\": \"recv_into\",\n        \"line\": 1265\n      },\n      {\n        \"file\": \"ssl.py\",\n        \"function\": \"read\",\n        \"line\": 1117\n      }\n    ],\n    \"message\": \"[private external message]\",\n    \"message_chars\": 28,\n    \"message_is_public_literal\": false,\n    \"message_sha256\": \"693919be92a592d0ab39d3a80a50801930732ee20d6dee5aaf1c0eb0cda7c5ff\",\n    \"type\": \"builtins.TimeoutError\"\n  },\n  \"finalization_errors\": [],\n  \"job_after\": \"1a2b36b34bb-d253-32031\",\n  \"job_before\": \"1a2b36b34bb-d253-32031\",\n  \"large_assets_in_archive\": false,\n  \"large_assets_retained_on_host\": true,\n  \"model_imports\": 0,\n  \"private_payloads_in_archive\": false,\n  \"public_archive\": {\n    \"bytes\": 5146614,\n    \"sha256\": \"f6a920f4a3d525a5c6e725afd9bd7fe815e9e84159af314667440ce2cd92b4d7\"\n  },\n  \"schema\": \"hepta.model-bounded-resume.receipt.v1\",\n  \"science_calls\": 0,\n  \"source_manifest_sha256\": \"5e16b784f5dc8a01bc69e20fe4e99e5a21a22c032eb0ec4b34bd9d9e86696f28\",\n  \"status\": \"FAILED\"\n}\n"
++    },
++    "JOURNAL_CLOSE.json": {
++      "bytes": 152,
++      "sha256": "11b0fe265f8801db8d63cf92a8d2d9ab0b02ae1d17f1e1214b030cfe52ea8c18",
++      "text": "{\n  \"bytes\": 2098999,\n  \"events\": 3191,\n  \"last_tag\": \"ROLE_FINISHED\",\n  \"sha256\": \"1abe948e65b8ab9c2b8e4c504a2fbb014ed9c5839b24882f1be231377835f4b4\"\n}\n"
++    },
++    "attempts/model.safetensors/window_000385_attempt_1.json": {
++      "bytes": 2647,
++      "sha256": "4c971d8c1df4802a0cc11aeeebe354ddd42d107f2be6e60533183b9f50607186",
++      "text": "{\n  \"actual_file\": {\n    \"bytes\": 1310720,\n    \"sha256\": \"ba6c85cda630cdd82467c28b5324ca68770d9d49a0bd2460be61758f17cf39fa\"\n  },\n  \"asset\": \"model.safetensors\",\n  \"attempt\": 1,\n  \"body_read_calls_started\": 6,\n  \"bytes_durable\": 1310720,\n  \"bytes_returned\": 1310720,\n  \"complete\": false,\n  \"end\": 1286738193,\n  \"error\": {\n    \"errno\": null,\n    \"http_status\": null,\n    \"locations\": [\n      {\n        \"file\": \"resume_http.py\",\n        \"function\": \"read_response\",\n        \"line\": 286\n      },\n      {\n        \"file\": \"client.py\",\n        \"function\": \"read\",\n        \"line\": 493\n      },\n      {\n        \"file\": \"socket.py\",\n        \"function\": \"readinto\",\n        \"line\": 707\n      },\n      {\n        \"file\": \"ssl.py\",\n        \"function\": \"recv_into\",\n        \"line\": 1265\n      },\n      {\n        \"file\": \"ssl.py\",\n        \"function\": \"read\",\n        \"line\": 1117\n      }\n    ],\n    \"message\": \"[private external message]\",\n    \"message_chars\": 28,\n    \"message_is_public_literal\": false,\n    \"message_sha256\": \"693919be92a592d0ab39d3a80a50801930732ee20d6dee5aaf1c0eb0cda7c5ff\",\n    \"type\": \"builtins.TimeoutError\"\n  },\n  \"kind\": \"range\",\n  \"method\": \"GET\",\n  \"normal_function_return\": false,\n  \"path\": \"returns/model.safetensors/window_000385_attempt_1.raw\",\n  \"private_error\": {\n    \"bytes\": 263,\n    \"path\": \"private/001997_transport_exception.original\",\n    \"sha256\": \"1c3b59361ed5cfc6bd30874f5a972b958333689439e396189e339956ca9cbf37\"\n  },\n  \"seal_errors\": [],\n  \"segments\": [\n    {\n      \"bytes\": 262144,\n      \"exception_partial\": false,\n      \"offset\": 0,\n      \"read_requested\": 262144,\n      \"sha256\": \"467a4221b531a906732b9ff1cf98a3dda025182ebbee211d6512f22786411de5\"\n    },\n    {\n      \"bytes\": 262144,\n      \"exception_partial\": false,\n      \"offset\": 262144,\n      \"read_requested\": 262144,\n      \"sha256\": \"e334e1fa8c3ddf2c8dd74729fcd14738d10bb9752c5690aa779d1fdb8dcf2b4a\"\n    },\n    {\n      \"bytes\": 262144,\n      \"exception_partial\": false,\n      \"offset\": 524288,\n      \"read_requested\": 262144,\n      \"sha256\": \"2f00f023b8ad35d4b6ccb5b6586cafcaba85b6812f78077cf6ceb4b2d6a7a322\"\n    },\n    {\n      \"bytes\": 262144,\n      \"exception_partial\": false,\n      \"offset\": 786432,\n      \"read_requested\": 262144,\n      \"sha256\": \"f832c8ef1283829349eafd466f23e55520be2fdd55fd62fa839b4a155fd1106f\"\n    },\n    {\n      \"bytes\": 262144,\n      \"exception_partial\": false,\n      \"offset\": 1048576,\n      \"read_requested\": 262144,\n      \"sha256\": \"708a95d41b14f4045e0c72c6e9e6685425a1d44ad3dbb9c18db6d28fd1fb84d8\"\n    }\n  ],\n  \"sha256\": \"ba6c85cda630cdd82467c28b5324ca68770d9d49a0bd2460be61758f17cf39fa\",\n  \"start\": 1284641042,\n  \"window\": 385\n}\n"
++    },
++    "attempts/model.safetensors/window_000386_attempt_1.json": {
++      "bytes": 1586,
++      "sha256": "b4485a42f799fb32808bb7e14773e7380c358449baef38c1934f6d32da3b5eca",
++      "text": "{\n  \"actual_file\": {\n    \"bytes\": 0,\n    \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"\n  },\n  \"asset\": \"model.safetensors\",\n  \"attempt\": 1,\n  \"body_read_calls_started\": 1,\n  \"bytes_durable\": 0,\n  \"bytes_returned\": 0,\n  \"complete\": false,\n  \"end\": 1288835345,\n  \"error\": {\n    \"errno\": null,\n    \"http_status\": null,\n    \"locations\": [\n      {\n        \"file\": \"resume_http.py\",\n        \"function\": \"read_response\",\n        \"line\": 286\n      },\n      {\n        \"file\": \"client.py\",\n        \"function\": \"read\",\n        \"line\": 493\n      },\n      {\n        \"file\": \"socket.py\",\n        \"function\": \"readinto\",\n        \"line\": 707\n      },\n      {\n        \"file\": \"ssl.py\",\n        \"function\": \"recv_into\",\n        \"line\": 1265\n      },\n      {\n        \"file\": \"ssl.py\",\n        \"function\": \"read\",\n        \"line\": 1117\n      }\n    ],\n    \"message\": \"[private external message]\",\n    \"message_chars\": 28,\n    \"message_is_public_literal\": false,\n    \"message_sha256\": \"693919be92a592d0ab39d3a80a50801930732ee20d6dee5aaf1c0eb0cda7c5ff\",\n    \"type\": \"builtins.TimeoutError\"\n  },\n  \"kind\": \"range\",\n  \"method\": \"GET\",\n  \"normal_function_return\": false,\n  \"path\": \"returns/model.safetensors/window_000386_attempt_1.raw\",\n  \"private_error\": {\n    \"bytes\": 263,\n    \"path\": \"private/001994_transport_exception.original\",\n    \"sha256\": \"db836a53e722cdaeb6f0d4ed0f70ee81eca4ba41279368772b58a5dd61886b06\"\n  },\n  \"seal_errors\": [],\n  \"segments\": [],\n  \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\n  \"start\": 1286738194,\n  \"window\": 386\n}\n"
++    },
++    "attempts/model.safetensors/window_000387_attempt_1.json": {
++      "bytes": 1807,
++      "sha256": "995f05b683cb373deec81e8998647dc1cd3f293052ba5cc8b39d88bde675c1ca",
++      "text": "{\n  \"actual_file\": {\n    \"bytes\": 262144,\n    \"sha256\": \"5d469cf9b41423b259adfec4f2628c81df3e78ce12706e9d41e6e35b8ac4ac15\"\n  },\n  \"asset\": \"model.safetensors\",\n  \"attempt\": 1,\n  \"body_read_calls_started\": 2,\n  \"bytes_durable\": 262144,\n  \"bytes_returned\": 262144,\n  \"complete\": false,\n  \"end\": 1290932497,\n  \"error\": {\n    \"errno\": null,\n    \"http_status\": null,\n    \"locations\": [\n      {\n        \"file\": \"resume_http.py\",\n        \"function\": \"read_response\",\n        \"line\": 286\n      },\n      {\n        \"file\": \"client.py\",\n        \"function\": \"read\",\n        \"line\": 493\n      },\n      {\n        \"file\": \"socket.py\",\n        \"function\": \"readinto\",\n        \"line\": 707\n      },\n      {\n        \"file\": \"ssl.py\",\n        \"function\": \"recv_into\",\n        \"line\": 1265\n      },\n      {\n        \"file\": \"ssl.py\",\n        \"function\": \"read\",\n        \"line\": 1117\n      }\n    ],\n    \"message\": \"[private external message]\",\n    \"message_chars\": 28,\n    \"message_is_public_literal\": false,\n    \"message_sha256\": \"693919be92a592d0ab39d3a80a50801930732ee20d6dee5aaf1c0eb0cda7c5ff\",\n    \"type\": \"builtins.TimeoutError\"\n  },\n  \"kind\": \"range\",\n  \"method\": \"GET\",\n  \"normal_function_return\": false,\n  \"path\": \"returns/model.safetensors/window_000387_attempt_1.raw\",\n  \"private_error\": {\n    \"bytes\": 263,\n    \"path\": \"private/001996_transport_exception.original\",\n    \"sha256\": \"30f316e6a0e469acbf110a71ffa16a849877761ee4c72975c9b0b6c2b7823acc\"\n  },\n  \"seal_errors\": [],\n  \"segments\": [\n    {\n      \"bytes\": 262144,\n      \"exception_partial\": false,\n      \"offset\": 0,\n      \"read_requested\": 262144,\n      \"sha256\": \"5d469cf9b41423b259adfec4f2628c81df3e78ce12706e9d41e6e35b8ac4ac15\"\n    }\n  ],\n  \"sha256\": \"5d469cf9b41423b259adfec4f2628c81df3e78ce12706e9d41e6e35b8ac4ac15\",\n  \"start\": 1288835346,\n  \"window\": 387\n}\n"
++    },
++    "attempts/model.safetensors/window_000388_attempt_1.json": {
++      "bytes": 1699,
++      "sha256": "ade514c176a42d7e556dde0429e93423904eb384d8422df2274d5ce8d0e7e705",
++      "text": "{\n  \"actual_file\": {\n    \"bytes\": 0,\n    \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"\n  },\n  \"asset\": \"model.safetensors\",\n  \"attempt\": 1,\n  \"body_read_calls_started\": 0,\n  \"bytes_durable\": 0,\n  \"bytes_returned\": 0,\n  \"complete\": false,\n  \"end\": 1293029649,\n  \"error\": {\n    \"errno\": null,\n    \"http_status\": null,\n    \"locations\": [\n      {\n        \"file\": \"resume_http.py\",\n        \"function\": \"open_response\",\n        \"line\": 249\n      },\n      {\n        \"file\": \"request.py\",\n        \"function\": \"open\",\n        \"line\": 515\n      },\n      {\n        \"file\": \"request.py\",\n        \"function\": \"_open\",\n        \"line\": 532\n      },\n      {\n        \"file\": \"request.py\",\n        \"function\": \"_call_chain\",\n        \"line\": 492\n      },\n      {\n        \"file\": \"request.py\",\n        \"function\": \"https_open\",\n        \"line\": 1405\n      },\n      {\n        \"file\": \"request.py\",\n        \"function\": \"do_open\",\n        \"line\": 1360\n      }\n    ],\n    \"message\": \"[private external message]\",\n    \"message_chars\": 63,\n    \"message_is_public_literal\": false,\n    \"message_sha256\": \"cd8859b6124240b7dcdab329b6ba07f05e4040490703999a68b65a0dff36da6e\",\n    \"type\": \"urllib.error.URLError\"\n  },\n  \"kind\": \"range\",\n  \"method\": \"GET\",\n  \"normal_function_return\": false,\n  \"path\": \"returns/model.safetensors/window_000388_attempt_1.raw\",\n  \"private_error\": {\n    \"bytes\": 298,\n    \"path\": \"private/001995_transport_exception.original\",\n    \"sha256\": \"8dfcdcfa4c390189ae5477dcea7972d4e90edec3845130c08dd96fd3d9f8310e\"\n  },\n  \"seal_errors\": [],\n  \"segments\": [],\n  \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\n  \"start\": 1290932498,\n  \"window\": 388\n}\n"
++    },
++    "RANGE_SET_model_safetensors.json": {
++      "bytes": 4925,
++      "sha256": "1dcf6f4e4798b80f874c20c0221d717e918f7b23e11b15a5dbce343b867f4000",
++      "text": "{\n  \"asset\": \"model.safetensors\",\n  \"completed_indices\": [\n    0,\n    1,\n    2,\n    3,\n    4,\n    5,\n    6,\n    7,\n    8,\n    9,\n    10,\n    11,\n    12,\n    13,\n    14,\n    15,\n    16,\n    17,\n    18,\n    19,\n    20,\n    21,\n    22,\n    23,\n    24,\n    25,\n    26,\n    27,\n    28,\n    29,\n    30,\n    31,\n    32,\n    33,\n    34,\n    35,\n    36,\n    37,\n    38,\n    39,\n    40,\n    41,\n    42,\n    43,\n    44,\n    45,\n    46,\n    47,\n    48,\n    49,\n    50,\n    51,\n    52,\n    53,\n    54,\n    55,\n    56,\n    57,\n    58,\n    59,\n    60,\n    61,\n    62,\n    63,\n    64,\n    65,\n    66,\n    67,\n    68,\n    69,\n    70,\n    71,\n    72,\n    73,\n    74,\n    75,\n    76,\n    77,\n    78,\n    79,\n    80,\n    81,\n    82,\n    83,\n    84,\n    85,\n    86,\n    87,\n    88,\n    89,\n    90,\n    91,\n    92,\n    93,\n    94,\n    95,\n    96,\n    97,\n    98,\n    99,\n    100,\n    101,\n    102,\n    103,\n    104,\n    105,\n    106,\n    107,\n    108,\n    109,\n    110,\n    111,\n    112,\n    113,\n    114,\n    115,\n    116,\n    117,\n    118,\n    119,\n    120,\n    121,\n    122,\n    123,\n    124,\n    125,\n    126,\n    127,\n    128,\n    129,\n    130,\n    131,\n    132,\n    133,\n    134,\n    135,\n    136,\n    137,\n    138,\n    139,\n    140,\n    141,\n    142,\n    143,\n    144,\n    145,\n    146,\n    147,\n    148,\n    149,\n    150,\n    151,\n    152,\n    153,\n    154,\n    155,\n    156,\n    157,\n    158,\n    159,\n    160,\n    161,\n    162,\n    163,\n    164,\n    165,\n    166,\n    167,\n    168,\n    169,\n    170,\n    171,\n    172,\n    173,\n    174,\n    175,\n    176,\n    177,\n    178,\n    179,\n    180,\n    181,\n    182,\n    183,\n    184,\n    185,\n    186,\n    187,\n    188,\n    189,\n    190,\n    191,\n    192,\n    193,\n    194,\n    195,\n    196,\n    197,\n    198,\n    199,\n    200,\n    201,\n    202,\n    203,\n    204,\n    205,\n    206,\n    207,\n    208,\n    209,\n    210,\n    211,\n    212,\n    213,\n    214,\n    215,\n    216,\n    217,\n    218,\n    219,\n    220,\n    221,\n    222,\n    223,\n    224,\n    225,\n    226,\n    227,\n    228,\n    229,\n    230,\n    231,\n    232,\n    233,\n    234,\n    235,\n    236,\n    237,\n    238,\n    239,\n    240,\n    241,\n    242,\n    243,\n    244,\n    245,\n    246,\n    247,\n    248,\n    249,\n    250,\n    251,\n    252,\n    253,\n    254,\n    255,\n    256,\n    257,\n    258,\n    259,\n    260,\n    261,\n    262,\n    263,\n    264,\n    265,\n    266,\n    267,\n    268,\n    269,\n    270,\n    271,\n    272,\n    273,\n    274,\n    275,\n    276,\n    277,\n    278,\n    279,\n    280,\n    281,\n    282,\n    283,\n    284,\n    285,\n    286,\n    287,\n    288,\n    289,\n    290,\n    291,\n    292,\n    293,\n    294,\n    295,\n    296,\n    297,\n    298,\n    299,\n    300,\n    301,\n    302,\n    303,\n    304,\n    305,\n    306,\n    307,\n    308,\n    309,\n    310,\n    311,\n    312,\n    313,\n    314,\n    315,\n    316,\n    317,\n    318,\n    319,\n    320,\n    321,\n    322,\n    323,\n    324,\n    325,\n    326,\n    327,\n    328,\n    329,\n    330,\n    331,\n    332,\n    333,\n    334,\n    335,\n    336,\n    337,\n    338,\n    339,\n    340,\n    341,\n    342,\n    343,\n    344,\n    345,\n    346,\n    347,\n    348,\n    349,\n    350,\n    351,\n    352,\n    353,\n    354,\n    355,\n    356,\n    357,\n    358,\n    359,\n    360,\n    361,\n    362,\n    363,\n    364,\n    365,\n    366,\n    367,\n    368,\n    369,\n    370,\n    371,\n    372,\n    373,\n    374,\n    375,\n    376,\n    377,\n    378,\n    379,\n    380,\n    381,\n    382,\n    383,\n    384\n  ],\n  \"error\": {\n    \"errno\": null,\n    \"http_status\": null,\n    \"locations\": [\n      {\n        \"file\": \"resume_assets.py\",\n        \"function\": \"parallel_windows\",\n        \"line\": 212\n      },\n      {\n        \"file\": \"_base.py\",\n        \"function\": \"result\",\n        \"line\": 449\n      },\n      {\n        \"file\": \"_base.py\",\n        \"function\": \"__get_result\",\n        \"line\": 401\n      },\n      {\n        \"file\": \"thread.py\",\n        \"function\": \"run\",\n        \"line\": 58\n      },\n      {\n        \"file\": \"resume_assets.py\",\n        \"function\": \"_guarded_window\",\n        \"line\": 186\n      },\n      {\n        \"file\": \"resume_assets.py\",\n        \"function\": \"_window\",\n        \"line\": 181\n      },\n      {\n        \"file\": \"resume_http.py\",\n        \"function\": \"read_response\",\n        \"line\": 286\n      },\n      {\n        \"file\": \"client.py\",\n        \"function\": \"read\",\n        \"line\": 493\n      },\n      {\n        \"file\": \"socket.py\",\n        \"function\": \"readinto\",\n        \"line\": 707\n      },\n      {\n        \"file\": \"ssl.py\",\n        \"function\": \"recv_into\",\n        \"line\": 1265\n      },\n      {\n        \"file\": \"ssl.py\",\n        \"function\": \"read\",\n        \"line\": 1117\n      }\n    ],\n    \"message\": \"[private external message]\",\n    \"message_chars\": 28,\n    \"message_is_public_literal\": false,\n    \"message_sha256\": \"693919be92a592d0ab39d3a80a50801930732ee20d6dee5aaf1c0eb0cda7c5ff\",\n    \"type\": \"builtins.TimeoutError\"\n  },\n  \"global_stop\": true,\n  \"planned_windows\": 483,\n  \"submitted_windows\": 389\n}\n"
++    }
++  },
++  "first_fatal_safe_projection": {
++    "private_original": {
++      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-bounded-model-resume-20261226-v2/first_resume_v2/private/001995_transport_exception.original",
++      "bytes": 298,
++      "sha256": "8dfcdcfa4c390189ae5477dcea7972d4e90edec3845130c08dd96fd3d9f8310e"
++    },
++    "public_error_message_sha256": "cd8859b6124240b7dcdab329b6ba07f05e4040490703999a68b65a0dff36da6e",
++    "exact_message_matches_temporary_name_resolution": true,
++    "stage": "open_response",
++    "window": 388,
++    "attempt": 1,
++    "body_bytes_returned": 0,
++    "request_hop_not_inferred": true,
++    "original_class": "urllib.error.URLError",
++    "inner_error_code_from_message_only": -3,
++    "inner_exception_object_not_saved": true
++  },
++  "scope": {
++    "raw_private_error_remains_only_original_host": true,
++    "no_private_URL_or_query_published": true,
++    "first_fatal_is_distinct_from_final_propagated_timeout": true,
++    "no_science_or_model_imports": 0,
++    "no_new_GETs_during_readback": 0,
++    "partial_assets_not_success": true,
++    "runner_independent_part_readback_preserved": true,
++    "full_1GiB_payload_not_rehashed_by_this_chat_reader": true,
++    "full_public_archive_not_yet_independently_read_by_this_chat_reader": true
++  }
++}
+--- a/README_ZH.md
++++ b/README_ZH.md
+@@ -1,58 +1,102 @@
+-# 固定模型资产：官方入口、四连接、有界续接
++# 固定模型恢复 v3：精确临时 DNS 分类与已返回字节续接
+ 
+-本候选只恢复固定 `google/embeddinggemma-2@f9972ac22e696a105c482202646979e33e4b5a1e` 的十五份原始资产。它不导入模型、运行编码器、安装依赖或执行科学计算。原 V3 的 HTTP 403 和 477,237,522 字节失败前缀保持原件；旧 403 正文未保存，不能断言是签名过期。新 HEAD v2 的实际成功只证明固定 endpoint/长度/强 ETag，不能替代整个权重 SHA。
++## 状态和范围
+ 
+-## 真实前置身份
++这是从实际 failed v2 独立建立的 source-only 候选。旧运行
++`1a2b36b34bb-d253-32031`、源码与全部原字保持原样。没有新的 GET、
++DNS、模型导入或科学执行。本候选需要根实际发布和单独授权。
++wire schema 继续使用已有 v1 格式，自有 workspace/output/key 为 v3。
+ 
+-新程序先核当前 source/正常 root authorization/解释器与实际资源，随后只读已成功 HEAD v2 的完整 public archive、所有 public controls、8 条 journal、normal start/status/streams、两份 private HEAD API 原件。私有 URL query 不输出到公开记录。HEAD commit 为 `b066437990dae3b4950ac2711bcf3f7ac8f54d08`，job 为 `1a2b34e49c1-d253-31a5b`。新消费者在任何新网络请求之前从旧前缀读完整 477,237,522 字节，复制进独立输出的 model.safetensors.partial，实际 SHA 必须为 `ddce8f7d35f4cb48cf49792907ea7aa5226478c63eb532ff3c00d0dcadcb1f01`。逐块写全/读回、源前后 stat 与整段 SHA 都属于这次真实准入；不能拿旧 runner 的报告替代。
++本次只关闭两个具体问题：旧分类器未把真实临时名称解析故障归入既有
++有界重试；新运行需要复用旧并行作业已经完整保存的窗口及失败前缀。
++不是以新的默认重试掩盖原失败，也不修改固定模型、资产或数值环境。
+ 
+-## HTTP 与失败规则
++## 已观察事实与证据边界
+ 
+-每个新 GET 都使用固定官方 revision URL，正常 redirect 在同次 opener 内进行。不是重放旧 403 query，也不把新 HEAD query 缓存数小时。每跳只允许已声明 HTTPS authority、同一固定 asset/cache path，CDN 路径绑定该仓 object ID；model 另精确匹配成功 HEAD 的 CDN path。GET 保留 Range/If-Range，HEAD 在 redirect dispatch 前显式保留 HEAD。所有返回的 API headers 先私有持久化，redirect/error 的可用 body 前缀另存；它们不是完整 wire 抓包。
++原 normal 状态 failed / exit 1，非 timeout，无自动重试；stdout 240 B、
++stderr 0，完整 durable。原 PROCESS wall 为 2726.631471748002 秒，7 个完整
++小资产、385 个完整模型窗口，398 次 Range opener 准入。新返回和持久化
++模型字节均为 808976384。原首个 fatal 在 window 388 / attempt 1 的
++open_response，URLError message 的安全投影确认 Errno -3 临时名称解析。
++旧日志没有保存 URLError.reason 的实际对象类型，不能把历史文本补称为
++已保存的 socket.gaierror 对象。原私有消息不进入本包；只绑定其 SHA 和
++白名单投影。最终主线程传播另外在途的 read_response TimeoutError。
+ 
+-模型用已准入强 ETag；另两份 tokenizer 大资产各一次正常官方 HEAD，并把新强 ETag/CDN path 保留为当次范围身份。模型 483 个窗口，tokenizer.json 16 个、tokenizer.model 3 个；每窗最多 2 MiB，最多 4 个 outstanding worker/HTTP 连接。每次只请求该窗口尚未实际保全的后缀。新请求的 206、单一 Content-Range/Content-Length、总长度、强 ETag、identity encoding 全部严格匹配。五个小资产各一次全 GET，最终核原 Git blob SHA。
++旧 0..384 的窗口全部完成。window 385 的前缀 1310720 B、387 的前缀
++262144 B 已完整 fsync/readback；386 和388各0B。4个失败 attempt 的
++seal_errors 都为空。公共原档 5146614 B /
++f6a920f4a3d525a5c6e725afd9bd7fe815e9e84159af314667440ce2cd92b4d7。
++完整 inventory 687768 B /
++09260c3c7f4c33f1db96bb84c497a509f658e2c06cda5c9897b8a8efd8690957。
++公共 handoff 32464 B /
++a51de6381889b6321ebe38ae4d8816f448deadcf0691d564f56c58cd6bde7955
++原文包含本包；其正常状态和全部安全小控制均未改写。
+ 
+-只有显式 TimeoutError/reset/abort/broken-pipe/IncompleteRead/RemoteDisconnected 及受限对应 errno 可进入窄重试；每窗最多三 attempt，全局最多十六次重试决策。所有 HTTP 状态错误、身份错误、协议错误、本地保存错误和期限都不重试、不换入口。HTTP 错误一旦被识别，全局禁止后续请求。已在途的返回仍保全，排空至已有 worker 退出。原失败 attempt 不覆盖；成功后续请求从实际保全的正前缀继续，只有零进度才可同 offset 再试。未向 Python 返回的内部接收字节不冒称已取得。
++## 最小分类修复
+ 
+-## 原件与计数
++`resume_http.transient` 仍只接受 NetworkFault 封装。HTTPError 在解包前后
++均直接拒绝。仅增加精确类型 `socket.gaierror` 且整数 errno 等于
++`socket.EAI_AGAIN` 的肯定分支，支持直接底层异常及单层
++`URLError.reason`。不按 message 匹配，不批准一般负 errno、EAI_NONAME、
++EAI_FAIL、HTTP 403/503、身份错误或本地写入/保全错误。原每窗口最多3次、
++全局最多16次 retry、1/2秒退避、4连接和全局 stop 规则不变。
+ 
+-每个 body 返回先完整 write-all、fsync、逐字读回；之后才解释长度、异常和下一次 deadline。每次 attempt 有独立 raw 文件、分块 SHA/offset、完整实际返回/耐久字节数、fault 与 seal 状态。正常 read 返回与 IncompleteRead.partial 分开计数。每 attempt 最多十七次 body read（正常整 2 MiB 为八次数据 read 加一次 EOF read）。每个逻辑 window 的全部 attempt 被记录，最后按精确连续 coverage 拼接；不使用稀疏洞或计划计数冒充完成。
++公共 error_projection 新增 inner_exception 的实际类型/整数 errno；
++外部消息仍只在 private 原件保存。首个 fatal 与最终传播异常继续分开。
+ 
+-线程共享 RLock 的顺序 journal、单调计数和 global stop；metadata 返回不会因为期限或已知 stop 在保存前被丢弃。cap 是后续操作的准入门，已完成返回先保存。普通文件系统失败、硬杀或未返回的 library 内部字节仍只能保留实际前缀，不声称绝对保全。
++## 旧字节准入与无重复下载
+ 
+-新完整模型只创建一份，不归档第二份大模型。原始 Range parts 全留在 owned 输出，完整模型在 assets 中。CONTROL_MANIFEST 逐文件完整 SHA 覆盖这些大原件与所有私有 HTTP 原件；公开 ZIP 只放 source/controls/window/attempt 描述，排除 private query 与 assets/returns 大字节。PROCESS、manifest、ZIP、receipt 分别独立封口；实际成功需无 finalization 错误、最终 receipt/normal exit 0 与完整十五资产身份共同通过，孤立 RESULT 不是终态证明。
++任何新 HEAD/GET 之前依次完成：18个纯分类/账目检查；原已成功 HEAD
++来源门；实际完整重读并复制 477237522 B 原前缀；failed-v2 的 normal
++状态、源、控制清单、完整公共 ZIP 的 SHA/CRC/闭包；全部398个原 raw part
++的实际整文件 SHA 和记录几何验证。原失败仍是 FAILED。
+ 
+-## 固定总规模与资源
++完成窗必须覆盖每一个原区间且 attempt 之间连续；每个 read segment 的
++长度账目闭合。两条 strict partial 必须精确匹配固定长度/SHA。旧0字节
++失败也验身份和账目，但不产生可跳过的请求字节。原 raw part 只读复用，
++不复制成新的返回原件、不计入新 network counters。最终 assembly 再次
++检查其 stat、字节数和完整 SHA，按明确 imported_prior 标记定位到固定
++旧根；不能通过任意路径字段指定文件。
+ 
+-| 项目 | 冻结值 |
+-|---|---:|
+-| 原模型前缀 | 477,237,522 B |
+-| 模型尚缺 | 1,011,677,766 B |
+-| 另七缺失 tokenizer/config | 36,864,581 B |
+-| 七份现存小资产 | 30,758 B |
+-| 新资产有效字节总量 | 1,048,542,347 B |
+-| 十五份完整资产 | 1,525,810,627 B |
+-| 无重试 Range 窗口 | 502 |
+-| Range opener 准入上限 | 518 |
+-| 小全 GET / tokenizer HEAD | 5 / 2 |
+-| 全部 opener 准入上限 | 525 |
+-| 每 opener 最大正常 redirect | 4 |
+-| HTTP request-intent 上限 | 2,625 |
+-| body read 上限 | 8,891 |
+-| work / normal outer | 14,400 / 15,000 s |
+-| CPU / memory / 单文件上限 | 1 CPU，600 CPU s / 1 GiB / 2 GiB |
+-| owned 目录准入上限 / 初始空闲 | 4 GiB / 8 GiB |
+-| control 操作准入 / 已返回 metadata 预留 | 64 MiB / 256 MiB |
+-| public archive 上限 | 128 MiB |
++待补模型区间为98个，合 202701382 B；其他未完成7个小/词表资产合
++36864581 B，新网络锁定字节合 239565963。旧385完整窗不调度；
++385/387的新请求只从各自已保存前缀末尾开始。原错误输出不覆盖、不回写。
++完整模型最后必须达到原1488915288 B /
++197a32965d4b1105faf060417baa899e193fb73cd401f42ec9295234d5553d79，
++并核全部15固定资产。HEAD/seed通过不等于完整模型通过。
+ 
+-有效 asset 字节不包括 TLS/HTTP protocol bytes、redirect/error body；这些 API 可见 metadata/body 原件单列。有效字节之外预留最多四个 read-buffer 的已返回异常余量，越界即保全后失败。私有 header 最坏余量基于实际固定 Python HTTP parser 的 100 行、每行 65,536 字节准入，允许 JSON 编码扩张；并不把 64 MiB control 门说成从不跨界的返回峰值。
++## 固定请求和资源预算
+ 
+-预算由 V3 新取得 452,984,832 B / 3,617.4605 s 估算，剩余全部有效字节按该串行观测速率约 8,373.5 s。14,400 s 不假定四连接一定提速，额外 600 s 留给封口/normal 终止。网络可能更慢或拒绝，所以仍非普遍完成保证，不能到期换 key 重试。
++成功路径实际新增 Range 窗口117（模型98+其余LFS19）、small GET5、HEAD2。
++新 Range opener 最多133=117+16，全HTTP hop最多700=(133+5+2)×5；
++body read最多2346=(133+5)×17。2MiB窗口、256KiB read、30秒socket、
++最多4在途连接不变。新完整字节239565963之外只保留原1MiB准入余量；
++不作无界网络重试。HTTP/身份/保存失败先停新请求，已有worker保存其实际前缀。
+ 
+-## 保存与执行状态
++14400秒work /15000秒normal、1CPU、1GiB内存、600秒CPU、2GiB单文件、
++4GiB输出、64MiB控制准入、256MiB返回metadata reserve、128MiB公共ZIP、
++8GiB free-space均维持旧门。原实际平均约296694 B/s；按剩余字节机械外推
++约807.45秒，只是预算依据，不保证网络完成或并行加速。任务成功即结束，
++不空转至上限。成功路径新目录的asset+new-part约1765376590 B，完整大字节
++留host；公共档排除 private、assets、returns，仅保全原身份和全部控制。
+ 
+-这次交付只写源码和字节清单。没有新增 AST/资格矩阵/网络作业；遵从根要求，实际 normal 启动才编译入口。旧源不改。根独立读审、发布并绑定真实 commit/source manifest 后才有一次新实际角色授权。成功只证明固定资产准备完成；新的 desktop encoder profile 仍需按其独立合同准入。
++## 固定纯检查与归档
+ 
+-## 继承说明
++`qualify_resume.run(retain)` 在同一个已授权角色的首个网络前执行：
++12个分类case、6个几何/剩余字节case，全部真实返回先 create-only 保全，
++再断言；3个预期几何拒绝也保全。它不发 DNS/HTTP，不读模型输入。
++本source准备仅做AST/compile和保存metadata，不把未运行case写成通过。
+ 
+-`origin_io.py` 与已执行 HEAD v2 原字相同；`MODEL_API.original.json` 与 V3 原十五资产官方响应相同。run_model_resume.py 沿用 HEAD v2 的 source/auth/limits/独立封口流程并加入线程计数和大资产 manifest；resume_admission、resume_http、resume_assets 为本候选的必要新增逻辑。V4 已成功环境不被修改。
++最后的失败/成功处理沿原 runner：独立尝试日志封口、source/job复验、
++PROCESS、完整清单、公共ZIP、RECEIPT，任何finalization错误均使整体失败。
++整个新作业仍只运行一次，unknown状态只读原job；模型导入/encoder/science
++均为0。新模型source pin需要后续encoder显式新版本绑定，不能让旧5e16门
++冒充已准入本次源。
++
++## 与旧版的字节关系
++
++resume_admission.py 与 MODEL_API.original.json 逐字继承。修改
++origin_io.py 的结构化inner元数据、resume_http.py 的严格DNS分类和前置门、
++resume_assets.py 的seed调度/组装与分账、run_model_resume.py 的18纯门和
++独立prior计数。新增 resume_seed.py、qualify_resume.py 及安全原失败handoff。
++仅计划/说明/新清单与自有路径相应变化。旧source、公开/私有原档完整保留。
+--- a/SOURCE_MANIFEST.json
++++ b/SOURCE_MANIFEST.json
+@@ -7,44 +7,59 @@
+       "sha256": "b3b4a48986789f62fd96c7318e324c26409473c512776d7c19dc0624a2c5378b"
+     },
+     {
+-      "path": "origin_io.py",
+-      "bytes": 3771,
+-      "sha256": "cee4f626b1a6a8c715a31708b17fa7ac1a31135f6424682e5062b10e136393bc"
++      "path": "PLAN_FIXED.json",
++      "bytes": 17279,
++      "sha256": "5073a2ae0a1c7e32f6daa8a16aad7e0daccab110c3a5d05f2a10febaa4bfc2fc"
+     },
+     {
+-      "path": "PLAN_FIXED.json",
+-      "bytes": 9657,
+-      "sha256": "f4bc3a9a1d788571afa5bf0325304f122010fb1be793d3138a4f3f701e9775f8"
++      "path": "PRIOR_ACTUAL_FAILURE.original.json",
++      "bytes": 32464,
++      "sha256": "a51de6381889b6321ebe38ae4d8816f448deadcf0691d564f56c58cd6bde7955"
+     },
+     {
+       "path": "README_ZH.md",
+-      "bytes": 6701,
+-      "sha256": "45be811475bf93b637f7e55773b64e0d5cdf0ba5ac9c933e5417428a520815e4"
++      "bytes": 6280,
++      "sha256": "add01a1dc653dac769f28283c040ca8f46da43434832d298930cf97d58299d36"
+     },
+     {
++      "path": "SOURCE_ONLY_NOTICE.json",
++      "bytes": 480,
++      "sha256": "5277dd72333f12245a71666567b925430bd22a5833523fe81916c56ccf35f89c"
++    },
++    {
++      "path": "origin_io.py",
++      "bytes": 4227,
++      "sha256": "107d5102679f739b316ff9521154f279ae72443998ce9fa25f2fabe70fd4e782"
++    },
++    {
++      "path": "qualify_resume.py",
++      "bytes": 5492,
++      "sha256": "dd739d64684ec9da788b99b505d5d4d00b800b0cfde24c6c73b491a392b2fb0e"
++    },
++    {
+       "path": "resume_admission.py",
+       "bytes": 11450,
+       "sha256": "90e0f78afca0b1230a04bc8e219ee87346f96c365d8f7231f63dfc6ae1ebe8c4"
+     },
+     {
+       "path": "resume_assets.py",
+-      "bytes": 18955,
+-      "sha256": "e1fac77f6443e5c45d6c25079f1bfbbb8a881665bc08f0edfdada35f0a38bc1a"
++      "bytes": 19906,
++      "sha256": "a189d054f3a0edac29c49d2af4ebca6ff7fc6236fef281807eae8a9ddd2c6b01"
+     },
+     {
+       "path": "resume_http.py",
+-      "bytes": 15473,
+-      "sha256": "eba2137ceeb11a7455461a85a550cbe57fa28830ba07b10dcbc945c0dabee97b"
++      "bytes": 15658,
++      "sha256": "a4938de8302acb58f361bd315e68d4820b478fe47d9da3503dad2f809a7f5599"
+     },
+     {
+-      "path": "run_model_resume.py",
+-      "bytes": 22733,
+-      "sha256": "34be39fee39ebf03c347f141316583163b7cd7259671bbb69b6736f641a6f0ec"
++      "path": "resume_seed.py",
++      "bytes": 17147,
++      "sha256": "a761e685e9cd50d959ecabacb912dc6aaae0809a6a180ebd4f3fde42097f1cf2"
+     },
+     {
+-      "path": "SOURCE_ONLY_NOTICE.json",
+-      "bytes": 351,
+-      "sha256": "83206c39162498cd9cd5153ad263d5b8e6c8b31740ee4ec0b75444cd32fa79a4"
++      "path": "run_model_resume.py",
++      "bytes": 23354,
++      "sha256": "839cf248fa993f78e67c0891798efd599fb13eb78f99e6a9b474b8917385e4eb"
+     }
+   ]
+ }
+--- a/SOURCE_ONLY_NOTICE.json
++++ b/SOURCE_ONLY_NOTICE.json
+@@ -7,5 +7,7 @@
+   "AST_or_compile_jobs": 0,
+   "old_sources_changed": false,
+   "root_publication_required": true,
+-  "work_scope": "source-only candidate; ordinary source persistence is not a download result"
++  "work_scope": "source-only v3: EAI_AGAIN type-only bounded recovery; 18 pure cases run only in the future root-authorized role before any network",
++  "original_v2_operation_status": "FAILED",
++  "actual_new_pure_cases": 0
+ }
+--- a/origin_io.py
++++ b/origin_io.py
+@@ -6,6 +6,7 @@
+ import stat
+ import traceback
+ from urllib.parse import urlsplit
++from urllib.error import URLError
+ 
+ class ContractError(ValueError):
+     pass
+@@ -95,6 +96,8 @@
+     message = str(error)
+     code = getattr(error, "code", None)
+     number = getattr(error, "errno", None)
++    inner = error.reason if isinstance(error, URLError) else None
++    inner_number = getattr(inner, "errno", None) if isinstance(inner, BaseException) else None
+     return {
+         "type": type(error).__module__ + "." + type(error).__qualname__,
+         "message": message if type(error) is ContractError else "[private external message]",
+@@ -103,6 +106,9 @@
+         "message_sha256": digest(message.encode("utf8", "replace")),
+         "http_status": code if type(code) is int else None,
+         "errno": number if type(number) is int else None,
++        "inner_exception": ({"type": type(inner).__module__ + "." + type(inner).__qualname__,
++                             "errno": inner_number if type(inner_number) is int else None}
++                            if isinstance(inner, BaseException) else None),
+         "locations": [{"file": Path(f.filename).name, "line": f.lineno,
+                        "function": f.name}
+                       for f in traceback.extract_tb(error.__traceback__, limit=16)]
+--- /dev/null
++++ b/qualify_resume.py
+@@ -0,0 +1,85 @@
++"""Eighteen fixed pure pre-GET checks; no DNS, HTTP, model or file-source access."""
++from copy import deepcopy
++import errno
++from http.client import IncompleteRead
++import socket
++from urllib.error import HTTPError, URLError
++from origin_io import ContractError, error_projection, require
++from resume_http import NetworkFault, original_error, transient
++from resume_seed import MODEL, pending_geometry, shape_window
++
++def _attempt(attempt, start, count, complete):
++    return {"asset":MODEL,"window":0,"attempt":attempt,"start":start,"end":107,
++        "method":"GET","kind":"range","bytes_durable":count,"bytes_returned":count,
++        "path":"returns/%s/window_000000_attempt_%d.raw"%(MODEL,attempt),
++        "actual_file":{"bytes":count,"sha256":str(attempt)*64},"sha256":str(attempt)*64,
++        "seal_errors":[],"segments":[{"offset":0,"bytes":count,"read_requested":count,
++                                      "exception_partial":False,"sha256":str(attempt)*64}],
++        "complete":complete,"normal_function_return":complete,
++        "error":None if complete else {"type":"synthetic.TimeoutError"},
++        "private_error":None if complete else {"synthetic":True}}
++
++def _window(records):
++    return {"asset":MODEL,"index":0,"start":100,"end":107,"bytes":8,"attempts":records}
++
++def run(retain):
++    require(callable(retain), "complete pure-return retainer")
++    cases = (
++        ("gaierror_again",NetworkFault(socket.gaierror(socket.EAI_AGAIN,"fixture"),"open"),True),
++        ("url_gaierror_again",NetworkFault(URLError(socket.gaierror(socket.EAI_AGAIN,"fixture")),"open"),True),
++        ("gaierror_noname",NetworkFault(socket.gaierror(socket.EAI_NONAME,"fixture"),"open"),False),
++        ("gaierror_fail",NetworkFault(socket.gaierror(socket.EAI_FAIL,"fixture"),"open"),False),
++        ("generic_negative_errno",NetworkFault(OSError(socket.EAI_AGAIN,"fixture"),"open"),False),
++        ("message_match_is_not_type",NetworkFault(URLError("[Errno -3] Temporary failure in name resolution"),"open"),False),
++        ("HTTP403",NetworkFault(HTTPError("https://huggingface.co/fixture",403,"fixture",{},None),"open"),False),
++        ("HTTP503",NetworkFault(HTTPError("https://huggingface.co/fixture",503,"fixture",{},None),"open"),False),
++        ("existing_timeout",NetworkFault(TimeoutError("fixture"),"read"),True),
++        ("existing_connection_reset",NetworkFault(ConnectionResetError(errno.ECONNRESET,"fixture"),"read"),True),
++        ("local_contract",NetworkFault(ContractError("fixture local identity"),"read"),False),
++        ("unwrapped_error_is_not_transport_call",socket.gaierror(socket.EAI_AGAIN,"fixture"),False))
++    results=[]
++    for number,(name,error,expected) in enumerate(cases,1):
++        value=transient(error)
++        projection=error_projection(original_error(error))
++        row={"index":number,"name":name,"returned":True,"value":value,
++             "expected":expected,"projection":projection,"synthetic":True,
++             "DNS_calls":0,"HTTP_calls":0}
++        retain("pure/%02d_%s.json"%(number,name),row)
++        require(type(value) is bool and value is expected, "fixed pure classification")
++        if name=="url_gaierror_again":
++            require(projection["inner_exception"]=={"type":"socket.gaierror","errno":socket.EAI_AGAIN},
++                    "structured original inner type and errno")
++        results.append(row)
++    full=_window([_attempt(1,100,8,True)])
++    split=_window([_attempt(1,100,2,False),_attempt(2,102,6,True)])
++    overlap=deepcopy(split);overlap["attempts"][1]["start"]=101
++    missing=deepcopy(split);missing["attempts"][1]["bytes_durable"]=5
++    wrong_path=deepcopy(full);wrong_path["attempts"][0]["path"]="returns/other/raw"
++    ledger=(("one_complete_window",lambda:shape_window(full,0,100,107),False),
++            ("partial_then_remaining",lambda:shape_window(split,0,100,107),False),
++            ("overlap_rejected",lambda:shape_window(overlap,0,100,107),True),
++            ("missing_byte_rejected",lambda:shape_window(missing,0,100,107),True),
++            ("different_part_path_rejected",lambda:shape_window(wrong_path,0,100,107),True),
++            ("fixed_actual_extent_accounting",lambda:pending_geometry(
++                1488915288,477237522,2097152,list(range(385)),{385:1310720,387:262144}),False))
++    for number,(name,call,rejection) in enumerate(ledger,13):
++        try:
++            value=call();error=None
++        except ContractError as exc:
++            value=None;error=error_projection(exc)
++        row={"index":number,"name":name,"returned":error is None,"value":value,
++             "error":error,"expected_rejection":rejection,"synthetic":True,
++             "prior_payload_reads":0,"HTTP_calls":0}
++        retain("pure/%02d_%s.json"%(number,name),row)
++        require((error is not None) is rejection,"fixed pure ledger outcome")
++        if number==18:
++            require(len(value)==98 and sum(b-a+1 for _,a,b in value)==202701382
++                    and 202701382+36864581==239565963
++                    and value[0]==(385,1285951762,1286738193),
++                    "fixed exact remaining byte arithmetic")
++        results.append(row)
++    return {"schema":"hepta.model-bounded-resume.pure.v1","passed":True,"cases":18,
++        "classification":12,"ledger":6,"expected_ledger_rejections":3,
++        "DNS_calls":0,"HTTP_calls":0,"model_imports":0,"prior_payload_reads":0,
++        "all_return_records_retained_before_assert":True,
++        "not_a_network_or_complete_prior_admission_result":True,"results":results}
+--- a/resume_assets.py
++++ b/resume_assets.py
+@@ -8,6 +8,7 @@
+ from origin_io import (canonical, digest, encoded, error_projection, identity_key,
+                        parse, require, stable, sync_directory, write_all)
+ from resume_admission import admit_head, copy_verified_prefix, stream_identity
++from resume_seed import MODEL, admit_prior, original_part_path
+ from resume_http import (Context, NetworkFault, head_asset, open_response,
+                          original_error, read_response, retry_decision, transient, validate_response)
+ 
+@@ -154,8 +155,9 @@
+     return record, error
+ 
+ def _window(g, row, index, start, end, endpoint):
+-    progress = 0
+-    records = []
++    records = list(g.prior_partials.get(index, ())) if row["rfilename"] == MODEL else []
++    progress = sum(record["bytes_durable"] for record in records)
++    require(0 <= progress < end-start+1, "strict admitted prior prefix only")
+     for attempt in range(1, g.plan["network"]["max_attempts_per_window"] + 1):
+         g.gate()
+         ctx = Context(g, row, "GET", "range", index, attempt,
+@@ -190,9 +192,11 @@
+ 
+ def parallel_windows(g, row, start, endpoint):
+     width = g.plan["network"]["window_bytes"]
+-    ranges = [(i, a, min(a + width, row["size"]) - 1)
+-              for i, a in enumerate(range(start, row["size"], width))]
+-    results = {}
++    all_ranges = [(i, a, min(a + width, row["size"]) - 1)
++                  for i, a in enumerate(range(start, row["size"], width))]
++    seed = dict(g.prior_windows) if row["rfilename"] == MODEL else {}
++    ranges = [item for item in all_ranges if item[0] not in seed]
++    results = dict(seed)
+     next_index = 0
+     first_error = None
+     # Only four tasks can be outstanding; no unbounded queue of preauthorized requests.
+@@ -221,15 +225,17 @@
+                 active[pool.submit(_guarded_window, g, row, i, a, b, endpoint)] = i
+         # In-flight workers have sealed their actual prefixes before this function exits.
+     g.put("RANGE_SET_%s.json" % row["rfilename"].replace(".", "_"), {
+-        "asset": row["rfilename"], "planned_windows": len(ranges),
++        "asset": row["rfilename"], "planned_windows": len(all_ranges),
++        "prior_complete_indices": sorted(seed), "new_planned_windows": len(ranges),
+         "submitted_windows": next_index, "completed_indices": sorted(results),
++        "new_completed_indices": sorted(set(results)-set(seed)),
+         "global_stop": g.stop_event.is_set(),
+         "error": error_projection(first_error) if first_error is not None else None})
+     if first_error is not None:
+         raise first_error
+-    require(not g.stop_event.is_set() and len(results) == len(ranges),
++    require(not g.stop_event.is_set() and len(results) == len(all_ranges),
+             "complete exact range set")
+-    return [results[i] for i in range(len(ranges))]
++    return [results[i] for i in range(len(all_ranges))]
+ 
+ def assemble(g, row, windows, initial_bytes):
+     target = g.root / "assets" / (row["rfilename"] + ".partial")
+@@ -244,7 +250,7 @@
+         for window in windows:
+             require(window["start"] == count, "contiguous logical window sequence")
+             for record in window["attempts"]:
+-                part = canonical(g.root / record["path"])
++                part = original_part_path(g, record)
+                 with part.open("rb") as source:
+                     before = os.fstat(source.fileno())
+                     require(stat.S_ISREG(before.st_mode) and before.st_nlink == 1
+@@ -315,6 +321,7 @@
+             and ".." not in Path(n).parts for n in names), "unique relative asset names")
+     g.head_gate = admit_head(g)
+     copy_verified_prefix(g)  # Full original prefix hash before ANY new HTTP operation.
++    admit_prior(g)  # Every other previously returned part is also actually hashed before HTTP.
+     existing = {r["name"]: r for r in p["small_reused"]}
+     answers = {}
+     for row in rows:
+@@ -354,7 +361,7 @@
+     require(actual_names == set(names) and len(answers) == 15, "complete fifteen assets")
+     require(identity_key(canonical(g.plan["prefix"]["path"]).stat()) == g.prefix_stat,
+             "original prefix metadata remains unchanged")
+-    require(g.counts["range_windows_completed"] == 502
++    require(g.counts["range_windows_completed"] == 117
+             and g.counts["assets_completed"] == 15
+             and g.counts["small_open_admissions"] == 5
+             and g.counts["head_open_admissions"] == 2,
+@@ -363,6 +370,10 @@
+               "model_root": str(g.root / "assets"), "revision": p["revision"],
+               "assets": answers, "members": 15,
+               "reused_prefix_bytes": g.plan["prefix"]["bytes"],
++              "old_bounded_run_body_bytes_reused": g.counts["prior_body_bytes_verified"],
++              "old_bounded_run_status": "FAILED",
++              "complete_model_windows_original_plus_new": 483,
++              "new_range_windows_completed": g.counts["range_windows_completed"],
+               "new_asset_bytes_expected": p["remaining_bytes"],
+               "new_asset_bytes_durable": g.counts["new_asset_bytes_durable"],
+               "models_created": 1, "model_imports": 0, "science_calls": 0,
+--- a/resume_http.py
++++ b/resume_http.py
+@@ -2,6 +2,7 @@
+ import errno
+ from http.client import IncompleteRead, RemoteDisconnected
+ import re
++import socket
+ import time
+ from urllib.error import HTTPError, URLError
+ from urllib.parse import quote, urlsplit
+@@ -28,6 +29,8 @@
+     if isinstance(x, (TimeoutError, ConnectionResetError, ConnectionAbortedError,
+                       BrokenPipeError, IncompleteRead, RemoteDisconnected)):
+         return True
++    if type(x) is socket.gaierror:
++        return type(x.errno) is int and x.errno == socket.EAI_AGAIN
+     return isinstance(x, OSError) and x.errno in (
+         errno.ETIMEDOUT, errno.ECONNRESET, errno.ECONNABORTED, errno.EPIPE)
+ 
+@@ -238,7 +241,8 @@
+ def open_response(ctx):
+     g = ctx.g
+     approved(ctx, ctx.origin, initial=True)
+-    require(g.prefix_verified, "actual whole old prefix verified before any new network")
++    require(g.prefix_verified and g.prior_verified and g.pure_verified,
++            "pure gate and all original asset bytes verified before any new network")
+     g.gate()
+     g.event("OPENER_CALL_INTENT", {**ctx.public(), "origin": safe_location(ctx.origin)})
+     client = build_opener(ProxyHandler({}), APIRecords(ctx), NormalRedirects(ctx))
+--- /dev/null
++++ b/resume_seed.py
+@@ -0,0 +1,285 @@
++"""Verify immutable failed-run parts before any new request; no network in this module."""
++from copy import deepcopy
++import io
++from pathlib import Path
++import re
++import zipfile
++from origin_io import canonical, digest, identity_key, parse, require, stable
++from resume_admission import stream_identity
++
++MODEL = "model.safetensors"
++SHA = re.compile(r"[0-9a-f]{64}\Z")
++
++def ident(raw):
++    return {"bytes": len(raw), "sha256": digest(raw)}
++
++def bound(record):
++    require(type(record) is dict and type(record.get("bytes")) is int
++            and record["bytes"] >= 0 and type(record.get("sha256")) is str
++            and SHA.fullmatch(record["sha256"]) is not None, "exact retained identity")
++    return {k: record[k] for k in ("bytes", "sha256")}
++
++def shape_attempt(record, index, start, end, attempt):
++    require(type(record) is dict and record.get("asset") == MODEL
++            and type(record.get("window")) is int and record["window"] == index
++            and type(record.get("attempt")) is int and record["attempt"] == attempt
++            and record.get("method") == "GET" and record.get("kind") == "range",
++            "exact original attempt context")
++    for key, expected in (("start", start), ("end", end)):
++        require(type(record.get(key)) is int and record[key] == expected,
++                "contiguous original attempt extent")
++    size = record.get("bytes_durable")
++    require(type(size) is int and 0 <= size <= end-start+1
++            and type(record.get("bytes_returned")) is int
++            and record["bytes_returned"] == size
++            and record.get("seal_errors") == [], "complete actual prior preservation")
++    name = "returns/%s/window_%06d_attempt_%d.raw" % (MODEL, index, attempt)
++    require(record.get("path") == name and bound(record["actual_file"]) ==
++            {"bytes": size, "sha256": record.get("sha256")}, "original raw-part identity")
++    segments = record.get("segments")
++    require(type(segments) is list and len(segments) <= 17, "bounded original read segments")
++    offset = 0
++    for segment in segments:
++        require(type(segment) is dict and type(segment.get("offset")) is int
++                and segment["offset"] == offset and type(segment.get("bytes")) is int
++                and 0 < segment["bytes"] <= 262144
++                and type(segment.get("exception_partial")) is bool
++                and SHA.fullmatch(segment.get("sha256", "")) is not None,
++                "contiguous preserved segment metadata")
++        offset += segment["bytes"]
++    require(offset == size, "all returned original bytes have recorded segments")
++    if record.get("complete") is True:
++        require(record.get("normal_function_return") is True and record.get("error") is None
++                and record.get("private_error") is None and size == end-start+1,
++                "complete original logical suffix")
++    else:
++        require(record.get("complete") is False and record.get("normal_function_return") is False
++                and type(record.get("error")) is dict, "failed original attempt retained")
++    return size
++
++def shape_window(value, index, start, end):
++    require(type(value) is dict and set(value) == {"asset", "index", "start", "end", "bytes", "attempts"}
++            and value["asset"] == MODEL and type(value["index"]) is int and value["index"] == index
++            and type(value["start"]) is int and value["start"] == start
++            and type(value["end"]) is int and value["end"] == end
++            and type(value["bytes"]) is int and value["bytes"] == end-start+1,
++            "fixed complete original window")
++    records = value["attempts"]
++    require(type(records) is list and 1 <= len(records) <= 3, "original bounded attempts")
++    progress = 0
++    for number, record in enumerate(records, 1):
++        require(number == len(records) or record.get("complete") is False,
++                "no request after a completed original attempt")
++        progress += shape_attempt(record, index, start+progress, end, number)
++    require(progress == end-start+1 and records[-1]["complete"] is True,
++            "original complete window covers its full interval")
++    return progress
++
++def pending_geometry(size, base, width, complete, partial):
++    require(all(type(v) is int for v in (size, base, width))
++            and 0 <= base < size and width > 0, "positive exact asset geometry")
++    total = (size-base+width-1)//width
++    require(type(complete) in (list,tuple) and len(set(complete)) == len(complete)
++            and all(type(i) is int and 0 <= i < total for i in complete),
++            "unique complete original indices")
++    require(type(partial) is dict and all(type(i) is int and 0 <= i < total
++            and i not in complete and type(n) is int and 0 < n <
++            min(width,size-(base+i*width)) for i,n in partial.items()),
++            "strict original prefixes only")
++    return tuple((i,base+i*width+partial.get(i,0),min(base+(i+1)*width,size)-1)
++                 for i in range(total) if i not in complete)
++
++def normal_failure(handoff, p):
++    status = parse(handoff["normal_status_original"])
++    logs = parse(handoff["normal_logs_original"])
++    start = parse(handoff["normal_start_original"])
++    require(status.get("job_id") == p["job_id"] == logs.get("job_id")
++            and status.get("state") == "failed" and type(status.get("exit_code")) is int
++            and status["exit_code"] == 1 and status.get("timed_out") is False
++            and status.get("automatic_retry") is False and status.get("cancelled") is False
++            and status.get("output_complete") is True and status.get("output_durable") is True
++            and status.get("terminal_publication_confirmed") is True,
++            "actual original failed normal terminal")
++    require(start["job"]["id"] == p["job_id"] and start["reused"] is False,
++            "original launch is unique")
++    for name in ("stdout", "stderr"):
++        row = logs[name]
++        raw = bytes.fromhex(row["bytes_hex"])
++        require(row["offset"] == 0 and row["eof"] is True
++                and row["next_offset"] == row["size"] == len(raw)
++                and raw.decode("utf8") == row["text"]
++                and status["log_bytes"][name] == {"seen": len(raw), "stored": len(raw)}
++                and status["log_synced"][name] is True
++                and status["log_truncated"][name] is False
++                and status["log_errors"][name] is None, "complete original failed-job streams")
++    return {"job_id": p["job_id"], "state": "failed", "exit_code": 1,
++            "complete": True, "durable": True, "relabelled": False}
++
++def admit_prior(g):
++    p, model = g.plan["prior"], g.plan["model"]
++    root = canonical(p["root"])
++    handoff_raw = g.original_source["PRIOR_ACTUAL_FAILURE.original.json"]
++    require(ident(handoff_raw) == p["public_handoff"], "fixed safe prior handoff")
++    handoff = parse(handoff_raw)
++    normal = normal_failure(handoff, p)
++    require(handoff["source_commit"] == p["source_commit"]
++            and handoff["source_manifest_sha256"] == p["source_manifest_sha256"],
++            "original failed source identity")
++    manifest_raw = stable(root/"CONTROL_MANIFEST.json", p["manifest"]["bytes"])
++    g.put_raw("inputs/prior/CONTROL_MANIFEST.original.json", manifest_raw)
++    require(ident(manifest_raw) == p["manifest"], "complete actual failed-run inventory")
++    manifest = parse(manifest_raw)
++    require(manifest["finalization_errors"] == []
++            and manifest["public_archive_excludes_private_and_asset_payloads"] is True,
++            "original inventory finalized")
++    members = manifest["members"]
++    archive_raw = stable(root/"PUBLIC_CONTROL_ARCHIVE.original.zip", p["public_archive"]["bytes"])
++    g.put_raw("inputs/prior/PUBLIC_CONTROL_ARCHIVE.original.zip", archive_raw)
++    require(ident(archive_raw) == p["public_archive"], "whole original public archive SHA")
++    controls = {}
++    with zipfile.ZipFile(io.BytesIO(archive_raw)) as archive:
++        expected = sorted(n for n, v in members.items()
++                          if not v["private"] and not v["asset_payload"])
++        expected.append("CONTROL_MANIFEST.json")
++        names = archive.namelist()
++        require(sorted(names) == sorted(expected) and len(names) == len(set(names))
++                and archive.testzip() is None, "full original public closure and CRC")
++        for name in names:
++            require(not name.startswith("/") and ".." not in Path(name).parts
++                    and not name.startswith(("private/", "returns/", "assets/")),
++                    "only public prior archive controls")
++            raw = archive.read(name)
++            wanted = p["manifest"] if name == "CONTROL_MANIFEST.json" else bound(members[name])
++            require(ident(raw) == wanted, "every original public member SHA")
++            controls[name] = raw
++    require(digest(controls["source/SOURCE_MANIFEST.json"]) == p["source_manifest_sha256"],
++            "original frozen prior source manifest")
++    prior_source = parse(controls["source/SOURCE_MANIFEST.json"])
++    for item in prior_source["members"]:
++        require(ident(controls["source/"+item["path"]]) == bound(item),
++                "all original prior source members")
++    receipt_raw = stable(root/"RECEIPT.json", p["receipt"]["bytes"])
++    g.put_raw("inputs/prior/RECEIPT.original.json", receipt_raw)
++    require(ident(receipt_raw) == p["receipt"], "actual original failed receipt")
++    receipt, process = parse(receipt_raw), parse(controls["PROCESS.json"])
++    require(receipt["status"] == process["status"] == "FAILED"
++            and receipt["finalization_errors"] == process["finalization_errors"] == []
++            and receipt["actual_source_commit"] == p["source_commit"]
++            and receipt["source_manifest_sha256"] == p["source_manifest_sha256"]
++            and receipt["public_archive"] == p["public_archive"]
++            and receipt["job_before"] == receipt["job_after"] == p["job_id"]
++            and process["job_before"] == process["job_after"] == p["job_id"],
++            "failed operation remains failed and fully preserved")
++    require(process["first_fatal"]["error"]["type"] == "urllib.error.URLError"
++            and process["first_fatal"]["error"]["message_sha256"] == p["first_fatal_message_sha256"]
++            and process["error"]["type"] == receipt["error"]["type"] == p["record_final_error"],
++            "first fatal and final propagated timeout are distinct original evidence")
++    require(receipt["counts"] == process["counts"]
++            and process["counts"]["body_bytes_returned"] == p["returned_body_bytes"]
++            and process["counts"]["body_bytes_durable"] == p["returned_body_bytes"]
++            and process["counts"]["range_windows_completed"] == len(p["complete_indices"]),
++            "actual paid byte and window counts")
++    close = parse(controls["JOURNAL_CLOSE.json"])
++    journal = controls["JOURNAL.jsonl"]
++    events = [parse(line) for line in journal.splitlines()]
++    require(ident(journal) == {k:close[k] for k in ("bytes","sha256")}
++            and close["events"] == len(events) == 3191
++            and [e["sequence"] for e in events] == list(range(1,3192))
++            and events[-1]["tag"] == close["last_tag"] == "ROLE_FINISHED",
++            "complete original journal")
++    base, width, extent = g.plan["prefix"]["bytes"], g.plan["network"]["window_bytes"], model["model_bytes"]
++    prior_raw_names = {n for n in members if n.startswith("returns/"+MODEL+"/")}
++    require(len(prior_raw_names) == p["raw_part_files"]
++            and sum(members[n]["bytes"] for n in prior_raw_names) == p["returned_body_bytes"],
++            "complete original returned-part inventory")
++    verified, completed, partials, used_names = {}, {}, {}, set()
++    def actual_part(record):
++        name = record["path"]
++        require(name in prior_raw_names and name not in used_names
++                and bound(members[name]) == record["actual_file"], "one original retained part")
++        path = canonical(root/name)
++        before_stat = identity_key(path.stat())
++        actual = stream_identity(path, width, exact=record["bytes_durable"])
++        g.put("seed_checks/%s.json" % name.replace("/", "_"),
++              {"original_path":str(path),"actual":actual,"original_manifest":p["manifest"]})
++        after_stat = identity_key(path.stat())
++        require(actual == record["actual_file"] and before_stat == after_stat,
++                "actual whole stable old part hash before any new request")
++        verified[name] = {"path":str(path),"identity":actual,"stat":after_stat}
++        used_names.add(name)
++        g.increment("prior_part_files_verified")
++        g.increment("prior_body_bytes_verified", actual["bytes"])
++        return {**deepcopy(record), "imported_prior": True}
++    for index in p["complete_indices"]:
++        g.gate()
++        name = "windows/%s/window_%06d.json" % (MODEL,index)
++        raw = controls[name]
++        value = parse(raw)
++        start, end = base+index*width, min(base+(index+1)*width,extent)-1
++        shape_window(value,index,start,end)
++        g.put_raw("inputs/prior/"+name,raw)
++        out = deepcopy(value)
++        out["attempts"] = [actual_part(record) for record in value["attempts"]]
++        completed[index] = out
++        g.increment("prior_complete_windows_verified")
++    for index in p["failed_indices"]:
++        name = "attempts/%s/window_%06d_attempt_1.json" % (MODEL,index)
++        raw = controls[name]; record = parse(raw)
++        start, end = base+index*width, min(base+(index+1)*width,extent)-1
++        size = shape_attempt(record,index,start,end,1)
++        require(record["complete"] is False, "known unfinished original window")
++        g.put_raw("inputs/prior/"+name,raw)
++        imported = actual_part(record)
++        expected = p["strict_partials"].get(str(index))
++        if expected is None:
++            require(size == 0, "zero-byte failed attempt is not a seed")
++        else:
++            require(record["actual_file"] == expected and 0 < size < end-start+1,
++                    "exact positive unfinished prefix")
++            partials[index] = [imported]
++            g.increment("prior_strict_partial_windows_verified")
++    require(used_names == prior_raw_names and g.counts["prior_body_bytes_verified"] == p["returned_body_bytes"]
++            and set(completed) == set(range(385)) and set(partials) == {385,387},
++            "all prior returned parts accounted for")
++    require(bound(members["assets/"+MODEL+".partial"]) ==
++            {k:g.plan["prefix"][k] for k in ("bytes","sha256")},
++            "verified original prefix also belongs to this failed inventory")
++    for row in model["small_reused"]:
++        require(bound(members["assets/"+row["name"]]) == bound(row),
++                "seven unchanged complete small assets in failed inventory")
++    pending = pending_geometry(extent,base,width,sorted(completed),
++                               {i:sum(r["bytes_durable"] for r in rows) for i,rows in partials.items()})
++    remaining_model_bytes = sum(end-start+1 for _,start,end in pending)
++    api = parse(g.original_source["MODEL_API.original.json"])
++    reused = {row["name"] for row in model["small_reused"]}
++    other_bytes = sum(row["size"] for row in api["siblings"]
++                      if row["rfilename"] != MODEL and row["rfilename"] not in reused)
++    require(len(pending) == 98 and remaining_model_bytes == 202701382
++            and other_bytes == 36864581
++            and remaining_model_bytes+other_bytes == model["remaining_bytes"],
++            "exact remaining request bytes exclude all imported words")
++    answer = {"schema":"hepta.model-bounded-resume.prior-admission.v1",
++        "prior_operation":normal, "prior_source_commit":p["source_commit"],
++        "prior_manifest":p["manifest"], "prior_public_archive":p["public_archive"],
++        "complete_windows":len(completed),"strict_partial_windows":len(partials),
++        "old_body_bytes_verified":g.counts["prior_body_bytes_verified"],
++        "all_old_part_files_verified":len(verified),"old_status":"FAILED",
++        "new_network_calls_so_far":g.counts["range_open_admissions"]+g.counts["small_open_admissions"]+g.counts["head_open_admissions"],
++        "remaining_locked_network_bytes":model["remaining_bytes"],"no_old_body_byte_requested_again":True}
++    g.put("PRIOR_RESUME_ADMISSION.json",answer)
++    require(answer["new_network_calls_so_far"] == 0, "all prior bytes verified before any network")
++    g.prior_windows, g.prior_partials, g.prior_parts = completed, partials, verified
++    g.prior_verified = True
++    return answer
++
++def original_part_path(g, record):
++    if record.get("imported_prior") is True:
++        known = g.prior_parts.get(record["path"])
++        require(known is not None and known["identity"] ==
++                {"bytes":record["bytes_durable"],"sha256":record["sha256"]},
++                "only admitted original parts may be reused")
++        path = canonical(known["path"])
++        require(identity_key(path.stat()) == known["stat"], "original part unchanged before assembly")
++        return path
++    require("imported_prior" not in record, "explicit original-part marker")
++    return canonical(g.root/record["path"])
+--- a/run_model_resume.py
++++ b/run_model_resume.py
+@@ -36,6 +36,9 @@
+         self.first_fatal = None
+         self.payload_bytes = 0
+         self.prefix_verified = False
++        self.prior_verified = False
++        self.pure_verified = False
++        self.prior_windows, self.prior_partials, self.prior_parts = {}, {}, {}
+         self.prefix_stat = None
+         self.answer = None
+         self.counts = {name: 0 for name in (
+@@ -44,7 +47,9 @@
+             "responses_retained", "redirects_authorized", "transient_retry_decisions",
+             "body_read_calls_started", "body_read_normal_returns",
+             "body_read_exception_partials", "body_bytes_returned", "body_bytes_durable",
+-            "new_asset_bytes_durable", "range_windows_completed", "assets_completed")}
++            "new_asset_bytes_durable", "range_windows_completed", "assets_completed",
++            "prior_part_files_verified", "prior_body_bytes_verified",
++            "prior_complete_windows_verified", "prior_strict_partial_windows_verified")}
+         self.plan = None
+         self.source = None
+         self.original_source = {}
+@@ -431,6 +436,12 @@
+     passed, error = False, None
+     try:
+         g.setup()
++        from qualify_resume import run as pure_run
++        pure = pure_run(g.put)
++        g.put("PURE_RESULT.json", pure)
++        require(pure["passed"] is True and pure["cases"] == g.plan["pre_GET_pure_cases"]["total"],
++                "fixed pure classification and ledger gate")
++        g.pure_verified = True
+         from resume_assets import run
+         answer = run(g)
+         g.answer = answer

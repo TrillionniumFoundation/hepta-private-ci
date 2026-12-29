@@ -1,0 +1,62 @@
+{
+  "schema": "hepta.hcsn.qvi.control-qualification-summary.v1",
+  "status": "pass",
+  "native_requests": 40,
+  "trained_policy_requests": 24,
+  "explicit_untrained_fixture_requests": 16,
+  "floating_numbers_compared": 59765,
+  "maximum_absolute_error": 7.549516567451064e-15,
+  "maximum_scaled_error": 4.562167897205071e-15,
+  "frozen_tolerance": 2e-11,
+  "exact_serialized_u8_pixels": 2560,
+  "exact_native_static_prefixes": 40,
+  "original_f64_policy_words": 62320,
+  "actual_reference_step_rows": 816,
+  "actual_reference_controller_calls": 87,
+  "actual_reference_head_rows": 40,
+  "actual_reference_nonempty_head_matmuls": 40,
+  "actual_reference_total_head_matmul_invocations": 87,
+  "exit_counts": {
+    "32": 15,
+    "16": 5,
+    "0": 16,
+    "64": 4
+  },
+  "hia_joined_decisions": 87,
+  "hia_native_measurements_sha256": "f87238946d8a0c23d2c2d63eab4f16ee6c248c4147e02119f7d03dc56446f91a",
+  "hia_distinct_observation_indices": [
+    434,
+    435,
+    436,
+    437,
+    438,
+    439,
+    440
+  ],
+  "first_version_passed": true,
+  "tolerance_relaxed": false,
+  "scientific_selection_or_retraining": false,
+  "qualification_inputs": "four predefined synthetic observed-only contexts, no targets",
+  "source_files_sha256": [
+    {
+      "path": "experiments/multimodal_output_portfolio/hepta_initial_state_20261225/export_qvi_moment_policy.py",
+      "sha256": "fb0103378868a8ca26b48629e7e92af82ab3e9912d9adc0069f89e5773e226f4",
+      "bytes": 6239
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/hepta_initial_state_20261225/verify_native_moment_control.py",
+      "sha256": "4974ac3fb33ddcf7be39ad61d6397d727bb821d0fe9d88890000c38320812273",
+      "bytes": 14595
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/hepta_initial_state_20261225/generate_moment_control_qualification.py",
+      "sha256": "04a574ef8f9834844b2c49f8e13727db0cfe0c688bcbf969505a96c5f63cafcc",
+      "bytes": 5238
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/hepta_initial_state_20261225/NATIVE_MOMENT_CONTROL_ZH.md",
+      "sha256": "7e78ab8ec3ed609922edbbf36e384cd1aab835cf973093e2a4ab77543a01246d",
+      "bytes": 5942
+    }
+  ]
+}

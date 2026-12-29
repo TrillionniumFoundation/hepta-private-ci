@@ -1,0 +1,50 @@
+{
+  "schema": "natural400.generation-v2-failure-ready.v1",
+  "status": "COMPLETE_READONLY_HANDOFF",
+  "job": "1a2b4f9d842-d253-37154",
+  "source_commit": "8fc6244e763113d21e8841114b7e8a694e8d6f90",
+  "archive": {
+    "path": "/workspace/scratch/29c21622cfa1/repo_audit_generation_v2_first_failure/first_generate_score_v2.original.zip",
+    "bytes": 2267547,
+    "sha256": "8c86f27822b9db372bd67942bfbf9d19c84553df0de05856697f136510f33dd1"
+  },
+  "archive_readback": {
+    "path": "/workspace/scratch/29c21622cfa1/repo_audit_generation_v2_first_failure/FULL_ARCHIVE_READBACK.json",
+    "bytes": 40247,
+    "sha256": "ce7a817fb26a766baebd0507c7f4e0989fb524450cd3e1840fcdf21d8df16489"
+  },
+  "original_files": 178,
+  "original_control_files": 23,
+  "historical_gate_originals": 4,
+  "source_files": 53,
+  "normal": "failed1, no timeout/retry, stdout517/stderr0 complete durable",
+  "actual_generation_and_scoring_ledgers": null,
+  "actual_private_open_attempts": 0,
+  "review": {
+    "path": "/workspace/scratch/29c21622cfa1/repo_audit_generation_v2_first_failure/FAILURE_REVIEW.json",
+    "bytes": 6015,
+    "sha256": "30ff6837a6292c4f8f4598c136c65ac7e0addf86ec60b7dbf0842d7955b860be"
+  },
+  "packet": {
+    "path": "/workspace/scratch/29c21622cfa1/repo_audit_generation_v2_first_failure/CONTROL_HANDOFF_PACKET.json",
+    "bytes": 361751,
+    "sha256": "03e22997fa0c184339a6a3d63bf92fdaed8dec80b371c5b7f6c81b8bb407c521"
+  },
+  "publication_index": {
+    "path": "/workspace/scratch/29c21622cfa1/repo_audit_generation_v2_first_failure/PUBLICATION_INDEX.json",
+    "bytes": 8936,
+    "sha256": "57e536c3a63749f81d5340dea4d1725771567d729badab1a1fdf9f7608c3aaf0"
+  },
+  "source_only_fix": {
+    "path": "/workspace/scratch/29c21622cfa1/repo_audit_generation_v2_first_failure/source_only_fix/MINIMAL_ADMISSION_FIX.patch",
+    "bytes": 885,
+    "sha256": "821f6b51b522d423e32018ad15387c5ad70bc90707e3993eb9ad084ce9913891"
+  },
+  "fixed_module": {
+    "path": "/workspace/scratch/29c21622cfa1/repo_audit_generation_v2_first_failure/source_only_fix/range_recovered_prior.after.py",
+    "bytes": 7080,
+    "sha256": "ac73dfac54a40f542827c35156acb169944064a715b4c32b0891cf4a2bf35e83"
+  },
+  "scope": "Exact historical row replaces the erroneous empty-list requirement; all original source/control/archive pins remain. Group-storage revision remains a separate source-only diff.",
+  "all_new_model_or_generation_or_target_calls": 0
+}

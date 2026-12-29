@@ -1,0 +1,268 @@
+{
+  "schema": "hepta.hia.floor-actor-cap40.public-qualification.v2",
+  "status": "passed_for_v2_contract",
+  "source_manifest": {
+    "path": "v2/SOURCE_MANIFEST.json",
+    "sha256": "6aa040c418648fe38aee009e3a42cd600964e3c5d8050f0ee58f10144164244a"
+  },
+  "original_evaluation_job": {
+    "host": "x230",
+    "id": "1a2adea1f08-d253-27b0a"
+  },
+  "evaluation_outcome": "unchanged",
+  "planned_workload_complete": true,
+  "termination_confirmed": true,
+  "adopted": false,
+  "native_artifact": {
+    "id": "a-867d8c1e7b8b44feab18a6402746f4f4",
+    "sha256": "d9b37062138dd78386e7f3983b18e1a0b6f4a8992ceea401a18d38dc6512ea68",
+    "uri": "hia://artifacts/c9c769c99901408da3d1791c3211a69a"
+  },
+  "object_artifact": {
+    "id": "a-93666e32056b4053a320862d2a9a76be",
+    "sha256": "563641ca034337b2e7a011bf8b7333f73bca8e342c476248bfba2e6a459936a1",
+    "uri": "hia://artifacts/b2405986e5ef424193799700027fcdd6"
+  },
+  "core_sha256": "0e91cc915a68fcc5a27675658d8af84ad2e7c5a13c9cba9cf01438072deb2839",
+  "readback": {
+    "schema": "hepta.hia.floor-actor-cap40.retained-readback.v2",
+    "all_passed": true,
+    "readback_only": true,
+    "artifact_bytes_verified": 23,
+    "unique_u8_inputs": 256,
+    "native_calls": 512,
+    "vm_calls": 512,
+    "baseline_candidate_same_artifact": true,
+    "returned_value_counts_per_run": {
+      "4294967295": 160,
+      "1024": 16,
+      "1312": 30,
+      "49": 1,
+      "50": 1,
+      "1600": 44,
+      "337": 1,
+      "338": 1,
+      "341": 1,
+      "342": 1
+    },
+    "consumer_accepts": 96,
+    "consumer_rejects": 160,
+    "offline_native_table_path_compositions": 256,
+    "offline_path_cost_counts": {
+      "4": 224,
+      "22": 28,
+      "40": 4
+    },
+    "maximum_decisions": 3,
+    "all_five_independent_lowering_obligations_passed": true,
+    "native_artifact_sha256": "d9b37062138dd78386e7f3983b18e1a0b6f4a8992ceea401a18d38dc6512ea68",
+    "core_sha256": "0e91cc915a68fcc5a27675658d8af84ad2e7c5a13c9cba9cf01438072deb2839",
+    "extra_native_or_model_executions": 0,
+    "performance_gain_claimed": false,
+    "arbitrary_model_optimality_claimed": false
+  },
+  "independent_lowering": {
+    "method": "independent_safe_core_machine_validation",
+    "deadline_met": true,
+    "obligations": [
+      {
+        "elapsed_seconds": 0.006294401944614947,
+        "expected": "sat",
+        "name": "caller_contract_nonvacuous",
+        "query_file": "00-caller_contract_nonvacuous.smt2",
+        "query_sha256": "088dbc8f1c236bb887dccc6f0ce750250570e9b8aee9c29ead77080eeb59fb6f",
+        "result": "sat"
+      },
+      {
+        "elapsed_seconds": 0.00021558301523327827,
+        "expected": "unsat",
+        "name": "machine_memory_access_bounds",
+        "query_file": "01-machine_memory_access_bounds.smt2",
+        "query_sha256": "6bd7adeec0b1bcdc7f8ac2641aa29cf8a0eb17f54f6e6b110cf88f2e2a200e83",
+        "result": "unsat"
+      },
+      {
+        "elapsed_seconds": 0.0003594399895519018,
+        "expected": "unsat",
+        "name": "sysv_stack_alignment_and_preservation",
+        "query_file": "02-sysv_stack_alignment_and_preservation.smt2",
+        "query_sha256": "173b3436092b5263672cd4f2ad2845ebd2706ac43a9e86e48b40ff3cf0688cc5",
+        "result": "unsat"
+      },
+      {
+        "elapsed_seconds": 0.004702884936705232,
+        "expected": "unsat",
+        "name": "all_inputs_reach_a_terminal_model_outcome",
+        "query_file": "03-all_inputs_reach_a_terminal_model_outcome.smt2",
+        "query_sha256": "78344e082f0d855e23df7707cbdee97445e87821802a4e6a86af31691eb358af",
+        "result": "unsat"
+      },
+      {
+        "elapsed_seconds": 0.009906601044349372,
+        "expected": "unsat",
+        "name": "core_to_final_image_return_abort_and_caller_bytes",
+        "query_file": "04-core_to_final_image_return_abort_and_caller_bytes.smt2",
+        "query_sha256": "75783f6d50fa691c2b0f93779765e2a6565b5716f57715f910ae08ee81912726",
+        "result": "unsat"
+      }
+    ],
+    "model_counts": {
+      "core_terminal_paths": 1,
+      "decoded_instructions": 239,
+      "machine_terminal_paths": 64,
+      "maximum_observed_stack_bytes": 488,
+      "symbolic_machine_steps": 1443
+    },
+    "solver": {
+      "binding_sha256": "47a3218e5e032a0d5b3ea0fdd581a721d1cb64f2ab7b7320549a8e2f41c86f61",
+      "library_sha256": "56d9977b9276bcb8cda9973a14058fcaa9f3bfee14ed57408b9faacd76d4d8f3",
+      "name": "Z3",
+      "version": "4.15.4"
+    },
+    "assumptions": [
+      "The caller obeys SysV AMD64, provides a live nonwrapping stack with 16 KiB available below RSP, and uses a conforming return address.",
+      "For ABI-admitted nonempty borrowed ranges the caller supplies a live initialized allocation disjoint from the active stack; mutable ranges are exclusive for the synchronous call.",
+      "The loader maps the inspected file bytes with the checked permissions and resolves the immediately bound abort slot to a nonreturning libc abort; hostile interposition is outside the contract.",
+      "The independent Python Core/x86/ELF models, canonical Core verifier and the identified Z3 implementation are trusted; their refinement to the complete hardware ISA is not kernel-proved.",
+      "Native traps are observed as nonreturning abort, with preceding caller-memory effects retained; distinct HIA trap codes are not promised by the existing native ABI.",
+      "No concurrency, signals, hardware faults, stack exhaustion, timing, side-channel or arbitrary native-caller safety claim is made."
+    ],
+    "unproved_obligations": [
+      {
+        "property": "complete_x86_hardware_refinement",
+        "reason": "The independent instruction semantics and ELF/loader model are trusted Python implementations.",
+        "status": "unproved"
+      },
+      {
+        "property": "whole_HIA_language_refinement",
+        "reason": "Only the declared finite Safe Core profile is admitted.",
+        "status": "unproved"
+      },
+      {
+        "property": "foreign_pointer_provenance_and_liveness",
+        "reason": "The synchronous caller supplies the live private allocation and stack.",
+        "status": "assumed"
+      },
+      {
+        "property": "concurrency_signals_faults_and_side_channels",
+        "reason": "These observations lie outside the sequential return/abort/byte model.",
+        "status": "unproved"
+      },
+      {
+        "property": "execution_authorization",
+        "reason": "A mathematical validation receipt does not authorize loading, execution or adoption.",
+        "status": "not_granted"
+      }
+    ]
+  },
+  "native_structure": {
+    "core_schema": "hepta.hia.program.v6",
+    "functions": 1,
+    "blocks": 1,
+    "operations": 47,
+    "input": "u8",
+    "output": "u32",
+    "ELF_bytes": 13720,
+    "object_bytes": 2288
+  },
+  "context_cost_summary": {
+    "schema": "hepta.hia.floor-actor-cap40.context-cost-summary.v2",
+    "original_ledger_artifact": {
+      "id": "a-6a9c43a052804df296f528f5d5fad2f4",
+      "sha256": "04243aa8f87afb13f0505e938d4226018cde672749c7ad10b901b950eaf3af2c",
+      "uri": "hia://artifacts/72953998631540c58062bca74ec731a4"
+    },
+    "context": {
+      "id": "ctx-a6603af6a03245b6ba34d7216259917a",
+      "sha256": "4541ffd4a2d5b7fd7b258fa493030eeb28ffab13078378932aae70bd62a5d4e2"
+    },
+    "context_tool_wall_ns_before_evaluation": "1837983729",
+    "evaluation_wall_ns_through_report": "4756332729",
+    "native_child_wall_ns": "226828190",
+    "external_costs": {
+      "discovery_wall_ns": null,
+      "model_tokens": null,
+      "model_wall_ns": null
+    },
+    "external_costs_complete": false,
+    "full_search_cost_complete": false,
+    "net_optimization_benefit_proved": false,
+    "only_this_context_entries": [
+      {
+        "context_id": "ctx-a6603af6a03245b6ba34d7216259917a",
+        "details": {
+          "error": null,
+          "replayed": false
+        },
+        "request_id": "r-92d67908293e8651649eb2fd3c109f3c04dac47ea62fb4551fab006d88c68cd4",
+        "sequence": 4422,
+        "status": "completed",
+        "tool": "hia_candidate",
+        "wall_ns": "63323432"
+      },
+      {
+        "context_id": "ctx-a6603af6a03245b6ba34d7216259917a",
+        "details": {
+          "error": null,
+          "replayed": false
+        },
+        "request_id": "r-d76e8406fdbcd893cefd29d4213a146af446d50d54a9ce792b6404e69a0a2004",
+        "sequence": 4423,
+        "status": "completed",
+        "tool": "hia_verify",
+        "wall_ns": "100493027"
+      },
+      {
+        "context_id": "ctx-a6603af6a03245b6ba34d7216259917a",
+        "details": {
+          "error": null,
+          "replayed": false
+        },
+        "request_id": "r-3bd66a5bcb18834f5d3871156aab3463c171aa787697054e1fa3599ec2c58415",
+        "sequence": 4424,
+        "status": "completed",
+        "tool": "hia_emit",
+        "wall_ns": "280277742"
+      },
+      {
+        "context_id": "ctx-a6603af6a03245b6ba34d7216259917a",
+        "details": {
+          "error": null,
+          "replayed": false
+        },
+        "request_id": "r-762f0a6ca69d39ac63f118a06545952a80614bd98e71df3a5d09764c240197a6",
+        "sequence": 4425,
+        "status": "completed",
+        "tool": "hia_verify",
+        "wall_ns": "1393889528"
+      }
+    ],
+    "original_prefix_entries": 3503,
+    "unrelated_or_unattributed_prefix_entries_not_published": 3499,
+    "old_v1_failed_evaluation_cost": "Unknown; never inferred as zero or included as successful v2 work",
+    "method": "Context subset of exact verified original ledger; raw original remains in the complete archive."
+  },
+  "prior_v1": {
+    "source_sha256": "0f5d00af388bd12cd7ce042b4651a62142b8194a8febcd5ec2fdc2bb7449681f",
+    "core_sha256": "5ce801cfad26789115c18cd938485fb682ea097a547c4f79a4350f693713595a",
+    "native_sha256": "bc62faca3e9bed1bac7d7ababdf22d0491def0509bd1c2db86ebbc437d89bf93",
+    "evaluation_job": "1a2ade05f9d-d253-279d2",
+    "authoritative_process_state": "timed_out",
+    "exit_code": 124,
+    "successful_domain_report": false,
+    "service_status": "unknown",
+    "exact_timeout_stage_known": false,
+    "core_encoding_lowering_proved": true,
+    "actual_full_domain_pass_claimed": false,
+    "relaunches": 0
+  },
+  "extra_native_or_model_executions_during_readback": 0,
+  "policy_optimality_claimed": false,
+  "whole_HIA_or_hardware_ISA_proved": false,
+  "floating_400_state_HIA_model_run_claimed": false,
+  "speedup_claimed": false,
+  "new_media_quality_claimed": false,
+  "colab_kaggle_or_natural_memory_resources_modified": false,
+  "whole_two_version_native_call_count_complete": false,
+  "v1_native_calls_completed_before_timeout": null
+}

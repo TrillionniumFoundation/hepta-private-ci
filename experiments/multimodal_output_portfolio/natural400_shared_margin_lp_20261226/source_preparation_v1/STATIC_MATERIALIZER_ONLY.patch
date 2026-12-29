@@ -1,0 +1,19 @@
+--- source_only_materializer_v1.py
++++ source_only_materializer_metadata_v2.py
+@@ -41,9 +41,14 @@
+         files=packet[domain]
+         if type(files) is not dict or not files:raise ValueError("Complete flat source map")
+         for name,text in files.items():
+-            if (type(name) is not str or re.fullmatch(r"[A-Za-z0-9_]+[.][A-Za-z0-9_]+",name) is None
+-                    or type(text) is not str):
++            if (type(name) is not str or type(text) is not str or "/" in name
++                    or name in (".","..") or chr(0) in name):
+                 raise ValueError("Fixed regular flat file name/text")
++            if domain!="metadata_files" and re.fullmatch(r"[A-Za-z0-9_]+[.][A-Za-z0-9_]+",name) is None:
++                raise ValueError("Scientific member single-dot rule")
++            if domain=="metadata_files" and name not in {"CHILD_OUTER_DELTA.patch","CHANGESET.json",
++                    "OPERATOR_REQUEST.template.json","CAPACITY_SCOPE_ZH.md"}:
++                raise ValueError("Exact external metadata allow-list")
+             path=ROOT/prefix/name;data=text.encode()
+             write(path,data);mapping[str(path.relative_to(ROOT))]=info(path)
+     for group,manifest in (("science_files","SOURCE_MANIFEST.json"),("executor_files","EXECUTOR_MANIFEST.json")):

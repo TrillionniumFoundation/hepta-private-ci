@@ -1,0 +1,92 @@
+{
+  "Core_calls": 0,
+  "call_domain_ast": {
+    "bytes": 5775,
+    "path": "source/call_domain.py",
+    "sha256": "e94d61d4537328c43436c576ef58c547fc3f507fdaee08966f3de7d7c8ff950f"
+  },
+  "compiler_or_checker_admission": false,
+  "cores": {
+    "affine": {
+      "bytes": 5820,
+      "path": "core/q13_affine.core.json",
+      "sha256": "b118ba793a7ff6e5a5c02fa9669d6720cdd91bc1c6b1d17bf6811c14197e3e8f"
+    },
+    "sum": {
+      "bytes": 9682,
+      "path": "core/q13_sum.core.json",
+      "sha256": "9692e5a4033f32731b1a2d9b5bc191c0f9ddc4aac54169aa712fa9b74a9ec1d4"
+    }
+  },
+  "counts": {
+    "affine": {
+      "blocks": 2,
+      "expanded_calls_structural": 1,
+      "expanded_operations_structural": 10,
+      "functions": 2,
+      "max_abi_words": 6,
+      "official_admission_or_proof_executed": false,
+      "operation_names": [
+        "call",
+        "compare.eq",
+        "const",
+        "int.add.wrap",
+        "int.mul.wrap",
+        "select"
+      ],
+      "source_call_sites": 1,
+      "source_operations": 11
+    },
+    "old": {
+      "blocks": 2,
+      "expanded_calls_structural": 4,
+      "expanded_operations_structural": 33,
+      "functions": 2,
+      "max_abi_words": 6,
+      "official_admission_or_proof_executed": false,
+      "operation_names": [
+        "bit.and",
+        "call",
+        "compare.ne",
+        "const",
+        "int.add.wrap",
+        "int.mul.wrap",
+        "int.sub.wrap",
+        "select"
+      ],
+      "source_call_sites": 4,
+      "source_operations": 28
+    },
+    "sum": {
+      "blocks": 2,
+      "expanded_calls_structural": 4,
+      "expanded_operations_structural": 28,
+      "functions": 2,
+      "max_abi_words": 6,
+      "official_admission_or_proof_executed": false,
+      "operation_names": [
+        "bit.and",
+        "call",
+        "compare.ne",
+        "const",
+        "int.add.wrap",
+        "int.sub.wrap",
+        "select"
+      ],
+      "source_call_sites": 4,
+      "source_operations": 23
+    }
+  },
+  "known_allowed_operations_source": {
+    "bytes": 57903,
+    "path": "provenance/hia_safe_core.deployed_identity.original.py",
+    "sha256": "fbe0eaafdbfb7a7e17d0460105d8db07f55dbeb7d594a320dcb6b824f9e51b78"
+  },
+  "native_calls": 0,
+  "passed": true,
+  "schema": "ndu.q13.split.source-static.v2",
+  "scope": "JSON source structure, original identities, one AST/compile-only; no source import or candidate execution",
+  "signed_helper_object_exact": true,
+  "source_function_calls": 0,
+  "sum_prefix_exact_except_unused_scale": true
+}

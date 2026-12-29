@@ -1,0 +1,67 @@
+--- 544f/MAKE_FORWARD_INTENT.py
++++ placement_v2/MAKE_FORWARD_INTENT.py
+@@ -11,9 +11,9 @@
+ import sys
+ import traceback
+ 
+-ROOT = Path('/home/qian-qi/HeptaRuntimeTasks/ndu-live-encoder-forward-29c21622-v1')
++ROOT = Path('/data/HeptaRuntimeTasks/ndu-live-encoder-forward-29c21622-placement-v2')
+ SOURCE = ROOT / 'source'
+-SOURCE_SHA = '544fbf26137484340e58b8fb0bebd924fb29e141feb4e231a7e039891037a45f'
++SOURCE_SHA = 'ee4d9633a5504408e843b47915bc0b73a009027d7decd21b66a068ca851923c5'
+ PACKETS = {
+     '02': 'd5b3e58e7e560371c82bfde44b0154e457820b210aa151cd6ec75db01fecce90',
+     '03': '3236ca1723131ea42faabc1e558de9cce550f4a635e846a9afa50292c360b406',
+@@ -37,7 +37,7 @@
+     if hashlib.sha256(mf_raw).hexdigest() != SOURCE_SHA:
+         raise ValueError('Externally pinned complete fresh-forward source')
+     manifest = json.loads(mf_raw)
+-    for name in ('desktop_io', 'desktop_contract'):
++    for name in ('desktop_io', 'desktop_placement', 'desktop_contract'):
+         p = SOURCE / 'controls' / (name + '.py')
+         with p.open('rb') as handle:
+             raw = handle.read((1 << 20) + 1)
+@@ -57,27 +57,40 @@
+         parser = argparse.ArgumentParser()
+         parser.add_argument('--unit', choices=('02', '03'), required=True)
+         parser.add_argument('--authorize-forward', action='store_true', required=True)
++        parser.add_argument('--placement', required=True)
++        parser.add_argument('--placement-sha256', required=True)
+         args = parser.parse_args()
+         io.need(args.authorize_forward and Path.cwd() == ROOT and dc.SOURCE == SOURCE,
+                 'Explicit root fresh-F intent and actual distinct cwd')
+         before = io.source(SOURCE, SOURCE_SHA, budget.work_check)
++        placement_raw=io.read(args.placement,65536,check=budget.work_check)
++        io.need(io.pin(placement_raw)['sha256']==args.placement_sha256,'Exact root placement selection')
++        placement=io.parse(placement_raw);dc.placement_shape(placement)
++        observation_raw=io.external(placement['observation'],1 << 20,budget.work_check)
++        observation=io.parse(observation_raw)
++        io.need(observation['schema']=='ndu.encoder.cpu-placement-observation.v2'
++                and observation['source_manifest_sha256']==SOURCE_SHA and observation['passed'] is True
++                and placement['cpu_id'] in observation['allowed_affinity'],
++                'Genuine finite source-bound CPU sampling-window original')
+         prep, prep_raw = dc.fixed_preparation_origin(budget.work_check)
+         observed = io.parse(io.read(SOURCE / 'OBSERVED_INPUT_PINS.json', 65536,
+                                    check=budget.work_check))['units'][args.unit]
+         intent = {'schema': 'ndu.desktop-projection.unit-intent.v1',
+             'execution_authorized': True, 'stage': 'forward', 'unit_id': args.unit,
+-            'column': None, 'preparation': prep, 'forward_actual': None,
++            'column': None, 'preparation': prep, 'forward_actual': None, 'placement':placement,
+             'input': {'model_root': str(dc.MODEL), 'packet_identity': PACKETS[args.unit],
+                       'observed': observed}}
+-        output = ROOT / ('metadata_forward_' + args.unit + '_v1')
++        output = ROOT / ('metadata_forward_' + args.unit + '_v2')
+         io.mkdir(output)
+         claimed = True
++        io.write(output/'PLACEMENT_SELECTION.original.json',placement_raw,65536,budget.work_check)
++        io.write(output/'PLACEMENT_OBSERVATION.original.json',observation_raw,1 << 20,budget.work_check)
+         source = io.write(output / 'FORWARD_INTENT.json', io.canonical(intent), 1 << 20, budget.work_check)
+         request = {'host': 'desktop', 'executable': '/usr/bin/python3', 'cwd': str(ROOT),
+             'args': ['-I', '-B', '-u', str(SOURCE / 'CONTROL.py'), '--action', 'unit',
+                 '--source-sha256', SOURCE_SHA, '--input', source['path'],
+                 '--input-sha256', source['sha256'], '--output', str(ROOT / ('control_forward' + args.unit + '_first'))],
+-            'idempotency_key': 'ndu-live-encoder-forward-29c21622-v1-control-' + args.unit + '-first',
++            'idempotency_key': 'ndu-live-encoder-forward-29c21622-placement-v2-control-' + args.unit + '-first',
+             'timeout_seconds': 120, 'memory_max_bytes': 1 << 30, 'cpu_quota_percent': 100, 'nice': 15}
+         control = io.write(output / 'CONTROL.NORMAL_REQUEST.json', io.canonical(request), 1 << 20, budget.work_check)
+         io.write(output / 'PREPARATION_BINDING.original.json', prep_raw, 1 << 20, budget.work_check)

@@ -1,0 +1,136 @@
+{
+  "schema": "all-nine.pure-qualification.execution.v1",
+  "original_packet_blob": "ac41adb67359ad7953a2bb9f98f547cc211cd8a1",
+  "source_manifest": "98cea9eb9a3a2eb1294ac04cf3354843f9995d1c4eb85ad03f35f0295e368618",
+  "original_eight_files": "Byte-identical; original SOURCE_MANIFEST and source-only status are historical source metadata, not an execution result.",
+  "role": "eight_pure_selector_fixtures",
+  "case_names": [
+    "P01_nonfinal_static_wins",
+    "P02_both_modes_same_candidate_eligible",
+    "P03_high_NDU_below_B_not_deployable",
+    "P04_exact_tie_uses_original_earlier_order",
+    "P05_B_fallback_when_no_trial_passes",
+    "R01_pair_owner_mismatch",
+    "R02_eval_contract_refused",
+    "R03_checkpoint_may_not_follow_new_deployment"
+  ],
+  "qualification_counts": {
+    "requested": 8,
+    "returned": 5,
+    "expected_refusals": 3
+  },
+  "original_records": {
+    "attempted": 27,
+    "completed": 27,
+    "qualifier_callbacks": 25,
+    "wrapper_callbacks": 2,
+    "cap": 64,
+    "per_record_bytes": 262144,
+    "total_bytes": 4194304
+  },
+  "environment": {
+    "python": {
+      "bytes": 7477160,
+      "path": "/usr/bin/python3.14",
+      "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+    },
+    "version": "3.14.4",
+    "implementation": "CPython",
+    "system": "Linux",
+    "machine": "x86_64",
+    "byteorder": "little"
+  },
+  "thread_variables": [
+    "OMP_NUM_THREADS",
+    "OPENBLAS_NUM_THREADS",
+    "MKL_NUM_THREADS",
+    "NUMEXPR_NUM_THREADS"
+  ],
+  "resources": {
+    "work_seconds": 12,
+    "child_wait_seconds": 25,
+    "outer_deadline_seconds": 40,
+    "normal_h_timeout_seconds": 60,
+    "child_limits": {
+      "RLIMIT_CPU": [
+        15,
+        18
+      ],
+      "RLIMIT_AS": [
+        268435456,
+        268435456
+      ],
+      "RLIMIT_FSIZE": [
+        8388608,
+        8388608
+      ],
+      "RLIMIT_CORE": [
+        0,
+        0
+      ]
+    },
+    "outer_limits": {
+      "RLIMIT_CPU": [
+        30,
+        35
+      ],
+      "RLIMIT_AS": [
+        536870912,
+        536870912
+      ],
+      "RLIMIT_FSIZE": [
+        33554432,
+        33554432
+      ],
+      "RLIMIT_CORE": [
+        0,
+        0
+      ]
+    },
+    "child_archive_bytes": 8388608,
+    "outer_archive_bytes": 16777216,
+    "archive_cap_timing": "post-archive transport gate, with actual RLIMIT_FSIZE",
+    "normal_h_cpu_quota_percent": 100,
+    "normal_h_memory_max_bytes": 536870912,
+    "nice": 15,
+    "child_affinity_count": 1
+  },
+  "normal_h_contract": {
+    "host": "rog",
+    "executable": "/usr/bin/python3.14",
+    "flags": [
+      "-I",
+      "-S",
+      "-B"
+    ],
+    "required_runtime_job_variable": "HEPTA_RUNTIME_JOB_ID",
+    "idempotency_key": "ndu-natural400-all-nine-first-qualification-29c21622-20261226-v1",
+    "output_name": "first_qualification_q1",
+    "automatic_retry": false,
+    "unknown_result": "Read/reconcile the same original durable job/key only.",
+    "authority": "Actual normal h terminal exit0, complete durable stdout/stderr and complete original archive are required; a RESULT flag alone is insufficient."
+  },
+  "source_imports": [
+    "hard_acceptance",
+    "all_nine_selector",
+    "qualify_all_nine_selector"
+  ],
+  "never_import": [
+    "reference_ntrain_menu",
+    "numpy",
+    "model/bank modules"
+  ],
+  "prohibited_inputs": [
+    "joint RESULT",
+    "joint eval",
+    "bank",
+    "real owners or payloads"
+  ],
+  "model_calls": 0,
+  "bank_reads": 0,
+  "new_metric_evaluations": 0,
+  "return_retention": "Complete typed request/return/expected exception is write-all, fsynced and read back before qualifier assertions. Failed writes preserve any actual tail and cannot claim a completed record.",
+  "finalization": "Each finalization step and archive attempt is independent; late failure forces nonzero exit. Inner PROCESS may precede a later I/O error; external receipt and actual terminal remain required.",
+  "qualification_boundary": "Synthetic scalar-schema cases only. No recovered real nine-report menu or hard-output provenance is admitted by these fixtures.",
+  "publication": "Root supplies an actual commit and full source/executor publication receipt before the sole child may launch."
+}

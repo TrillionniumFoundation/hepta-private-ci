@@ -1,0 +1,134 @@
+{
+  "all_812_member_hashes_and_journal_structural_counts_verified_by_saved_reader": true,
+  "automatic_adoption": false,
+  "coefficient_definition": {
+    "a_is_original_typed_capture": false,
+    "a_minus_unrounded": {
+      "fraction": [
+        "3",
+        "72057594037927936"
+      ]
+    },
+    "a_semantics": "exact real value of RN-even-binary64(1 + rho_word)",
+    "a_source_expression": "model.F: (1.0 + P.RHO)",
+    "coefficients": {
+      "a": {
+        "f64_le": "cdccccccccccf03f"
+      },
+      "eta": {
+        "f64_le": "0000000000001040"
+      },
+      "kappa": {
+        "f64_le": "000000000000a03f"
+      },
+      "low": {
+        "f64_le": "666666666666d6bf"
+      },
+      "price": {
+        "f64_le": "fca9f1d24d62403f"
+      },
+      "rho": {
+        "f64_le": "9a9999999999a93f"
+      },
+      "span": {
+        "f64_le": "9a9999999999f53f"
+      }
+    },
+    "derivation": "integer ties-to-even from pinned original source expression and rho word",
+    "unrounded_one_plus_rho": {
+      "fraction": [
+        "75660473739824333",
+        "72057594037927936"
+      ]
+    }
+  },
+  "comparison": {
+    "H_after": [
+      "b2d0ecd269221931da8cb42780345788e98bb7eea69f35de",
+      "b2d0ecd269221931da8cb42780345788e98bb7eea69fb493"
+    ],
+    "H_delta": [
+      "-60d50b0b26de26181259e50840978bf5487d3cde1c8983b",
+      "-60d50b0b26de26181259e50840978bf5487d3cde1c7cdaa"
+    ],
+    "H_initial": [
+      "b8de3d831b8ffb935bb25278043dd0483e138bbc8867823d",
+      "b8de3d831b8ffb935bb25278043dd0483e138bbc8867ce19"
+    ],
+    "J_after": [
+      "ab121cf57e11831a5170cc93a299207f50f2d2791685c661",
+      "ab121cf57e11831a5170cc93a299207f50f2d27916861318"
+    ],
+    "J_delta": [
+      "18be940b63eac04b151a955e36a4786df57c4572eb0ab6a",
+      "18be940b63eac04b151a955e36a4786df57c4572eb12dc7"
+    ],
+    "J_initial": [
+      "a98633b4c7d2d715a01f233dbf2ed8f8719b0e21e7d4e551",
+      "a98633b4c7d2d715a01f233dbf2ed8f8719b0e21e7d51af7"
+    ],
+    "acceptance_rule": "J_after.lo > J_initial.hi AND H_after.lo >= H_initial.hi",
+    "automatic_adoption": false,
+    "both_sufficient_value_gates": false,
+    "initial_H_floor": "certified_not_satisfied",
+    "negative_and_inconclusive_results_are_complete_results": true,
+    "no_gradient_or_Armijo_certification": true,
+    "strict_J_improvement": "certified"
+  },
+  "context_scope": "Original 48 even-parity TRAINING contexts, two saved owners; not fresh validation",
+  "counts": {
+    "contexts": 4,
+    "cubic_endpoint_steps": 737280,
+    "cubic_intervals": 1920,
+    "decisions": 480,
+    "exp_intervals": 8400,
+    "exp_points": 16800,
+    "ln2_series": 1,
+    "log_intervals": 1160,
+    "log_points": 2320,
+    "nodes": 2016,
+    "rows": 96,
+    "terminal_tables": 48
+  },
+  "decimal_display_not_outward_interval_encoding": {
+    "H_after": [
+      "0.6985004438112202450986289532971371048816981709562310151056503330290410",
+      "0.6985004438112202450986289532971371048816981709562310202731625651693764"
+    ],
+    "H_delta": [
+      "-0.02364067376986825870339820084550176090528371230006920925616716209916438",
+      "-0.02364067376986825870339820084550176090528371230006920099487043853960661"
+    ],
+    "H_initial": [
+      "0.7221411175810885038020271541426388657869818832563002212680330037089830",
+      "0.7221411175810885038020271541426388657869818832563002243618174951282053"
+    ],
+    "J_after": [
+      "0.6682451342913449541083990188828083814255414623173416523214175781197802",
+      "0.6682451342913449541083990188828083814255414623173416554500907823928033"
+    ],
+    "J_delta": [
+      "0.006041124628832051067931955639954060324267442276462902435491430546157025",
+      "0.006041124628832051067931955639954060324267442276462907752117065568490009"
+    ],
+    "J_initial": [
+      "0.6622040096625129030404670632428543211012740200408787476979737168243132",
+      "0.6622040096625129030404670632428543211012740200408787498859261475736232"
+    ]
+  },
+  "independent_saved_readback_passed": true,
+  "integer_sign_checks": {
+    "H_strictly_decreased": true,
+    "J_strictly_increased": true,
+    "both_value_gates": false
+  },
+  "matrix_original_sha256": "7b3f8eff4a865fbbd78c1c007ac5cca05714e5523412379575413fad7fe5063e",
+  "new_model_training_or_gradient_calls": 0,
+  "numerical_job": "1a2bb1048d1-49c7-40cb",
+  "reader_original_sha256": "c70963a4180ca7b2853b8ab8372b7c7f91713551c099aab6a41d147c403cddde",
+  "root_local_archive_transport_status_at_review": "pending; original archive already independently read in the actual ROG saved-reader job",
+  "saved_reader_job": "1a2bb1d6d21-49c7-4230",
+  "schema": "ndu.strict-word-values.root-saved-review.v1",
+  "source_manifest_sha256": "ddd9f6a2c5014f9c4c8de708ad7a85e64fa4042093d4f0416254fb27c9b12f4b",
+  "value_scope": "two saved raw-aware owners on fixed original 48 training contexts; not generalization"
+}

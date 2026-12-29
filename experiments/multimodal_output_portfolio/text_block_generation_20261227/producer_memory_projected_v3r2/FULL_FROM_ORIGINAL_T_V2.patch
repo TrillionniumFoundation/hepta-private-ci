@@ -1,0 +1,804 @@
+--- original_v2/source/PROTOCOL.json
++++ integrated_v3r2/source/PROTOCOL.json
+@@ -21,6 +21,30 @@
+   "candidate12_have_new_T_and_actual_codec": true,
+   "candidate12_reuse_this_run_fixed_state_and_head": true,
+   "candidate_gain_not_required_for_complete_experiment": true,
++  "candidate_postprocessing": {
++    "actual_owner_from": "proposal_check.projected_x",
++    "all_original_Fraction_margins_checked_after_projection": true,
++    "gamma_word_unchanged": true,
++    "hard_generation_and_scoring_still_required": true,
++    "internal_work_is_not_free": true,
++    "new_F64_array_words_upper": 12786,
++    "new_captures": 0,
++    "new_frames": 0,
++    "new_named_calls": 0,
++    "new_parameter_change_records_upper": 12784,
++    "non_success_or_nonpositive_margin_fallback": "original zero T",
++    "original_solver_return_unchanged": true,
++    "parameter_scans_upper": 12784,
++    "parameters_projected": 6392,
++    "prior_two_changed_words_not_assumed_for_future_solver_return": true,
++    "same_rule_for": [
++      "shared_T",
++      "strong_direct_T"
++    ],
++    "schema": "ndu.T.closed-box-postprocessing.v1",
++    "solver_gamma_not_a_certified_post_projection_margin": true,
++    "unchanged_words_including_signed_zero_preserved": true
++  },
+   "environment_discovery_sha256": "5eb73a19054aed08ccc23776c65108ea8f8065cf5a699e33314ed573dcc0806b",
+   "fee_scope": {
+     "Direct_same_capacity_and_upper_budget_can_use_less": true,
+@@ -47,6 +71,13 @@
+   ],
+   "full_actual_hard_outputs_required": 96,
+   "initial_bundle_seal_before_scientific_text_targets": 12,
++  "memory_readback_revision": {
++    "cache_bytes": 134217728,
++    "cache_entries": 32768,
++    "direct_projection_applied": true,
++    "revision": 3,
++    "scientific_counts_changed": false
++  },
+   "named_calls": {
+     "T_action_CE": 12,
+     "T_context_CE": 12,
+@@ -141,8 +172,9 @@
+   "old_owner_parameter_words": 829287,
+   "operator_target_staging_IO_is_separate": true,
+   "original_parameters_updated": false,
++  "producer_revision": "v3r2_memory_and_box_projection",
+   "profile": "ndu.text-block.development-N2.depth1.v2",
+-  "profile_root": "/home/qian-qi/work/ndu-text-block-development-n2-29c21622-20261226-v2",
++  "profile_root": "/home/qian-qi/work/ndu-text-block-development-n2-29c21622-20261226-v3",
+   "resources": {
+     "address_space_bytes": 2147483648,
+     "archive_bytes": 1073741824,
+--- original_v2/source/SOURCE_MANIFEST.json
++++ integrated_v3r2/source/SOURCE_MANIFEST.json
+@@ -1,16 +1,16 @@
+ {
+   "files": {
+     "PROTOCOL.json": {
+-      "bytes": 7132,
+-      "sha256": "ea8dc1cfaf1b1d77396bfaed35511c5d7999789822c35c7749b93ea3a250f674"
++      "bytes": 8337,
++      "sha256": "42da1f23907584e8977c52b180f65927ab179b1a1190cc943527a0d2f2aa75e9"
+     },
+     "SOURCE_PINS.json": {
+-      "bytes": 14077,
+-      "sha256": "aaf35e3ae8c6685510e9756a787506b0637a2b78e0a056d7482cfa5b54fa92a7"
++      "bytes": 15777,
++      "sha256": "6a67d11687aced27cbddc9ed1c1b4e94e4847fc627fb1d11b0632e5dd63aeba2"
+     },
+     "THEORY_AND_CONTRACT_ZH.md": {
+-      "bytes": 8341,
+-      "sha256": "7fb6acb34f5781fd9d44159fa6e7c28133ccd5fe347cd4cb86968930241600bc"
++      "bytes": 9846,
++      "sha256": "36e52f1792d654edf8fca9e78bd74385b317a1b56b2d56f1367d4c7ae26f7bdf"
+     },
+     "bindings/EMBEDDING_MANIFEST.original.json": {
+       "bytes": 107592,
+@@ -56,6 +56,10 @@
+       "bytes": 2833,
+       "sha256": "145983ad5e4403071187a3aaea43873e6857adc66f63bbf9f292cf35b3034143"
+     },
++    "research/tb2_box_projection.py": {
++      "bytes": 2319,
++      "sha256": "d136e3d2d5da1afaec48e78620a3dc5d9eed61487a6a1f27cdf083d96054a4a8"
++    },
+     "research/tb2_ce.py": {
+       "bytes": 1927,
+       "sha256": "e0075fda550a754e3cd8c3bc4a0c6c6952b133b625452951e7fdbcc0fb42e8ed"
+@@ -97,28 +101,28 @@
+       "sha256": "de262c99ca48a79e1e3542e9ecb34cee0d9a5bfeee0214221d8fd852382bcc3c"
+     },
+     "research/tb2_training.py": {
+-      "bytes": 7777,
+-      "sha256": "b9f5550beef63c37f57f0692d3f7e68185d69005fa825a23c46a61f80adf83f8"
++      "bytes": 7934,
++      "sha256": "c56e1f939f67b225c0ac1b448c0a3c280c218e08eba69982037826dfc1247e34"
+     },
+     "research/text_block_generation.py": {
+       "bytes": 14273,
+       "sha256": "d9c2948348db269e184abe26b21fad0c785bd9c082ab29ced33b04d1c9bfe3a1"
+     },
+     "runner/run_text_block.py": {
+-      "bytes": 10345,
+-      "sha256": "9170e9c1268ac654a530516eecbb4b600a98fdd65a4c0a8839b5060472dbfde7"
++      "bytes": 11298,
++      "sha256": "b82893094f946f2581fff332a3648a431499fe241e27699a14daff4f75b6c23a"
+     },
+     "runner/tb2_artifacts.py": {
+-      "bytes": 8911,
+-      "sha256": "392040e8167a301d33fb947886cd927c761185163231e19e35a0309bd7b27f41"
++      "bytes": 9803,
++      "sha256": "7fbd4219de96e31205ac30c6b0f966f5629ca9601376ca9ec1f7df74a485704c"
+     },
+     "runner/tb2_environment.py": {
+       "bytes": 5614,
+       "sha256": "de73e4baf2914bc4a0bbd69b34f55428476de844a8036a44138c4ef12199c23f"
+     },
+     "vendor/a72g_typed.py": {
+-      "bytes": 5793,
+-      "sha256": "f01ab1d65afe771edfd407a46fd5fd85a754af4b1c7d8e2136a816890b643a28"
++      "bytes": 14490,
++      "sha256": "342a470c84460ba407b3379701eefed79cc16bb4a571c6476ce1b144647c580f"
+     },
+     "vendor/actor72_io.py": {
+       "bytes": 10177,
+--- original_v2/source/SOURCE_PINS.json
++++ integrated_v3r2/source/SOURCE_PINS.json
+@@ -20,6 +20,18 @@
+       "sha256": "23b4fde3168831fb7bc8775109df65f269cc64ddd107d07e81c177adbf3f10cb"
+     }
+   },
++  "deterministic_candidate_overlay": {
++    "tb2_box_projection.py": {
++      "bytes": 2319,
++      "origin": "/workspace/scratch/29c21622cfa1/ndu_text_block_box_projection_v1/proposed/tb2_box_projection.py",
++      "sha256": "d136e3d2d5da1afaec48e78620a3dc5d9eed61487a6a1f27cdf083d96054a4a8"
++    },
++    "tb2_training.py": {
++      "bytes": 7934,
++      "origin": "/workspace/scratch/29c21622cfa1/ndu_text_block_box_projection_v1/proposed/tb2_training.py",
++      "sha256": "c56e1f939f67b225c0ac1b448c0a3c280c218e08eba69982037826dfc1247e34"
++    }
++  },
+   "literal_inherited": {
+     "source/bindings/EMBEDDING_MANIFEST.original.json": {
+       "arithmetic_modified": false,
+@@ -81,12 +93,6 @@
+       "origin": "/workspace/scratch/29c21622cfa1/ndu_text_block_owner_source_v1/source/text_block_generation.py",
+       "sha256": "97d4994fad35b861b7b785a046c42d3fc50c2e9c86a401c6cad65b0a0050f12e"
+     },
+-    "source/vendor/a72g_typed.py": {
+-      "arithmetic_modified": false,
+-      "bytes": 5793,
+-      "origin": "/workspace/scratch/29c21622cfa1/ndu_missing_text_hard_head_profile_v2/source/legacy/source/a72g_typed.py",
+-      "sha256": "f01ab1d65afe771edfd407a46fd5fd85a754af4b1c7d8e2136a816890b643a28"
+-    },
+     "source/vendor/actor72_io.py": {
+       "arithmetic_modified": false,
+       "bytes": 10177,
+@@ -266,6 +272,44 @@
+       "bytes": 6878,
+       "origin": "/workspace/scratch/29c21622cfa1/ndu_text_block_owner_source_v1/vendor/video_residual.py",
+       "sha256": "7992733fc8922298b63bdefd63e512fe0d614eb60ee8814ccc57ca08adaddbac"
++    }
++  },
++  "memory_only_predecessor": {
++    "four_memory_Python_files_byte_identical": true,
++    "packet": {
++      "bytes": 876953,
++      "sha256": "9bfe9c903eb51135d162f44b6d3e52809aae3bf2ff6122d5a275272fed649b71"
++    },
++    "source_manifest_sha256": "4c223b1cac4e6403b86dac67389a23f0206ed1243b23e40353ed7c85fe4a0e8d"
++  },
++  "memory_pure5_actual": {
++    "complete_handoff": {
++      "bytes": 8246,
++      "sha256": "e0d55915b7d662b82e07a691fef6a940c1105e28b4939aa2c39f993444a8289f"
++    },
++    "fixed_cases": 5,
++    "normal_job": "1a2b64c1f21-d253-3b20b",
++    "original_observations": 59,
++    "result": {
++      "bytes": 7365,
++      "sha256": "0590f7a6092b0053b71fd504087158a01c498faae39b70c69addc33e6e0f45c2"
++    },
++    "scope": "synthetic immutable readback/fault boundaries; not a complete T memory or scientific pass",
++    "source_manifest_sha256": "adb68ab61f7361e5ce37a0c5fa316195c4b3d17c973e89e76ef21a19a626bf9d"
++  },
++  "modified_inherited": {
++    "source/vendor/a72g_typed.py": {
++      "current": {
++        "bytes": 14490,
++        "sha256": "342a470c84460ba407b3379701eefed79cc16bb4a571c6476ce1b144647c580f"
++      },
++      "numeric_formulas_changed": false,
++      "parent": {
++        "arithmetic_modified": false,
++        "bytes": 5793,
++        "origin": "/workspace/scratch/29c21622cfa1/ndu_missing_text_hard_head_profile_v2/source/legacy/source/a72g_typed.py",
++        "sha256": "f01ab1d65afe771edfd407a46fd5fd85a754af4b1c7d8e2136a816890b643a28"
++      }
+     }
+   },
+   "range_target_source": {
+--- original_v2/source/THEORY_AND_CONTRACT_ZH.md
++++ integrated_v3r2/source/THEORY_AND_CONTRACT_ZH.md
+@@ -1,4 +1,4 @@
+-# 实际状态驱动的共享 T：development N2 v2
++# 实际状态驱动的共享 T：development N2，独立 v3r2 候选
+ 
+ ## 1. 新合同与固定来源
+ 
+@@ -22,7 +22,7 @@
+ 
+ 令x̃=(实际16特征,1)，原logit差Δl。每个正确标签t及竞争c要求 Δl+(W_t−W_c)·x̃≥γ。共享四slot共6392参数，加γ一次highs-ds最大化γ，盒[-4,4]、γ∈[0,4]，上界3720行/130200稀疏项。shared_T使用10个实际状态，strong_direct_T只用2根；同容量、同solver配置及资源上限，Direct允许不花剩余预算，不宣称实际算术量相同。
+ 
+-完整CSR和OptimizeResult先保留。status0不构成证明：只有返回F64词的精确Fraction margin全部>0才支持提案，否则恢复零T。精确word margin仍不证明普通F64或硬argmax行为，所以12候选都实际执行T/codec并逐完整文本核对拟定标签；所有窗口最终同时生效。LP只是监督提案，不是硬codec或全局NDU梯度，不是全网最优。
++完整CSR和OptimizeResult先保留。status0不构成证明。新 v3r2 对 shared_T 与 strong_direct_T 使用同一独立后处理：仅将6392个参数夹到原闭盒[-4,4]，保留原 gamma 及所有未越界词（含正负零），原 solver 返回不改。只有 projected_x 在完整原约束上的精确 Fraction margin 全部>0 才支持提案；owner 从 projected_x 构造，否则恢复零T。原 gamma 不是投影后 margin 下界。精确word margin仍不证明普通F64或硬argmax行为，所以12候选都实际执行T/codec并逐完整文本核对拟定标签；所有窗口最终同时生效。LP只是监督提案，不是硬codec或全局NDU梯度，不是全网最优。
+ 
+ ## 4. 目标门与跨主机准备
+ 
+@@ -57,3 +57,11 @@
+ 固定六mode：base_static、zero_T_static、zero_T_dynamic、shared_T_static、shared_T_dynamic、strong_direct_T。新mode必须完整构造实现、hard CE≥本cohort fresh base_static、net NDU>base_static+2^-24才能进菜单。用保存F64精确有理比较取最高NDU、原序tie，base_static永在。只选全局mode，不偷用每行oracle；0自动部署。实验可完整成功而所有提案拒绝。
+ 
+ 本新包目前科学0，仅source/AST。旧实际RESULT001e5a0c7106a1a6c1b0863c3274b4ebf940a826ee1c3cc8a095462d1de76fd1仅认证owner来源，不认证新cohort/T质量。
++
++## v3r2 的读回和来源边界
++
++原 T V2 的 MemoryError、原 Direct 零参数回退与所有旧输出保持原件。本版本逐字继承 memory-only V3 的四份 Python：a72g_typed、tb2_artifacts、run_text_block、tb2_success；投影两模块另来自已独立复核的确定性 overlay。纯 M01–M05 仅检查小型合成内存语义，不能代替完整 T producer 的2GiB/180s实际门。
++
++计数仍为1208 named /647 snapshots /3063 captures /2 events /3065 frames；新增内部投影扫描、复制、exact margin 和保全字节均落同一原 work/raw/AS 预算，不能称其零成本。完整旧 actor72_io 归档已经是1MiB流式 SHA/CRC/EOF，本次不改该算法。新保全仅共享逐字复核的 immutable NPY backing，并释放大图引用。
++
++完整 raw solver x 与 proposal_check.projected_x 都在原 exact_T_margin_check 返回图中保留。所有新 recovery 或独立读回器在 supported 时必须从 projected_x 核 owner，不能从 raw x 重建。旧 T2 reader 的 raw-x eligibility/margin/owner 规则仅适用于旧版本；新适配必须独立版本保留完整原返回。无新数据选择、无探索偏置、无全局NDU梯度主张。
+--- original_v2/source/research/tb2_box_projection.py
++++ integrated_v3r2/source/research/tb2_box_projection.py
+@@ -0,0 +1,53 @@
++"""New, explicit proposal postprocessing; the original solver return is intact.
++
++This module does not run a solver or generate text. The caller must evaluate
++every original exact margin after projection, retain this returned array, and
++construct the new owner from it rather than from the raw OptimizeResult.x.
++"""
++from fractions import Fraction as F
++import struct
++import numpy as np
++
++PARAMETERS = 6392
++VARIABLES = 6393
++BOX = 4.0
++
++
++def project_parameters(x):
++    """Return a new F64 proposal with only out-of-box parameter words changed.
++
++    The final gamma word is not a model parameter and is never projected.
++    In-box words, including signed zeros, are copied bit-for-bit. This is an
++    independent candidate rule, not a relaxation of the original box gate.
++    """
++    if (type(x) is not np.ndarray or x.dtype.str != '<f8'
++            or x.shape != (VARIABLES,) or not np.isfinite(x).all()):
++        raise ValueError('Complete finite original little-endian F64 LP vector')
++    projected = x.copy(order='C')
++    changes = []
++    for index in range(PARAMETERS):
++        old = float(x[index])
++        if old > BOX:
++            new = BOX
++        elif old < -BOX:
++            new = -BOX
++        else:
++            continue
++        projected[index] = new
++        changes.append({'index': index, 'slot': index // (94 * 17),
++                        'class_index': (index // 17) % 94, 'component': index % 17,
++                        'old_F64_le_hex': struct.pack('<d', old).hex(),
++                        'new_F64_le_hex': struct.pack('<d', new).hex(),
++                        'delta_exact': F.from_float(new) - F.from_float(old)})
++    projected.flags.writeable = False
++    return projected, {
++        'schema': 'ndu.T.closed-box-postprocessing.v1',
++        'rule': 'parameter_j=min(4,max(-4,raw_parameter_j)); gamma unchanged',
++        'parameter_count': PARAMETERS, 'parameter_layout': (4, 94, 17),
++        'changed_words': tuple(changes), 'changed_word_count': len(changes),
++        'all_unchanged_words_including_signed_zero_preserved': True,
++        'raw_solver_return_mutated': False, 'gamma_projected': False,
++        'requires_complete_post_projection_exact_margin_check': True,
++        'automatic_adoption': False, 'hard_payload_generated': False,
++        'solver_mathematical_optimality_claimed': False,
++    }
+--- original_v2/source/research/tb2_training.py
++++ integrated_v3r2/source/research/tb2_training.py
+@@ -11,6 +11,7 @@
+ import text_block as block
+ from tb2_alignment import propose
+ from tb2_contract import BETA,LP_METHOD,LP_OPTIONS
++from tb2_box_projection import project_parameters
+ 
+ VARIABLES=6393
+ 
+@@ -93,9 +94,11 @@
+     x=returned.get('x')
+     if (returned.get('status')!=0 or returned.get('success') is not True
+         or type(x) is not np.ndarray or x.dtype.str!='<f8' or x.shape!=(VARIABLES,)
+-        or not np.isfinite(x).all() or np.any(np.abs(x[:6392])>4)
++        or not np.isfinite(x).all()
+         or not 0<float(x[-1])<=4):return report
+-    values=[];v=x[:6392].reshape(4,94,17)
++    projected,projection=project_parameters(x)
++    report.update(projected_x=projected,parameter_projection=projection)
++    values=[];v=projected[:6392].reshape(4,94,17)
+     for sample_id,slot,offset,t,c in m['constraint_labels']:
+         s=samples[sample_id];f=tuple(F.from_float(float(z)) for z in s['feature_words'])+(F(1),)
+         difference=sum(((F.from_float(float(v[slot,t,j]))-F.from_float(float(v[slot,c,j])))*f[j]
+@@ -105,7 +108,7 @@
+     minimum=min(values)
+     report.update(exact_margin_values=tuple(values),minimum_exact_margin=minimum,
+         saved_solver_gamma=float(x[-1]),supported=minimum>0,
+-        reason='positive exact margins of returned F64 words' if minimum>0 else 'nonpositive exact returned-word margin')
++        reason='positive exact margins of projected F64 words' if minimum>0 else 'nonpositive exact projected-word margin')
+     # This proves only the real affine stored-word expression, not the later
+     # scalar-F64 implementation or hard payload; those are separately executed.
+     return report
+@@ -117,7 +120,7 @@
+     returned=meter.call('bounded_T_LP',lambda data:_solve(data,meter),m)
+     check=meter.call('exact_T_margin_check',inspect_return,samples,m,returned)
+     if check['supported']:
+-        vectors=returned['x'][:6392].reshape(4,94,17)
++        vectors=check['projected_x'][:6392].reshape(4,94,17)
+         w=owned(vectors[:,:,:16]);b=owned(vectors[:,:,16])
+     else:w=zero.weight;b=zero.bias
+     owner=meter.call('new_T_candidate_owner',block.make_owner,old_owner,w,b,
+--- original_v2/source/runner/run_text_block.py
++++ integrated_v3r2/source/runner/run_text_block.py
+@@ -2,6 +2,7 @@
+ import time
+ ENTERED=time.monotonic()
+ import argparse
++import gc
+ import json
+ import os
+ from pathlib import Path
+@@ -26,7 +27,7 @@
+         raise ValueError("Separate create-only copied-source science directory")
+     os.umask(0o077); out.mkdir(parents=False,exist_ok=False)
+     errors=[]; failure=None; passed=False; sf=None; store=meter=envstate=None
+-    result=candidates=readback=owners=None; result_name=None; close=None
++    result=candidates=readback=owners=saved_summary=None; result_name=None; close=None
+     work_start=work_seconds=None; finish_attempted=False
+     setup={"source":False,"environment":False,"native_copy_admitted":False,"cohort_binding_received":False,
+            "study_returned":False,"owner_words_saved":False,"group_closed":False,"complete_readback":False}
+@@ -146,6 +147,21 @@
+             "new_compile_runs":0,"new_encoder_calls":0,"all_inputs_development":True,"automatic_retry":False,"automatic_adoption":False}
+         try: save(out/"PROCESS.json",process)
+         except BaseException as e: error_row(errors,"process_retention",e)
++        # Numerical originals already live in the closed journal/checkpoints.
++        # These Python graphs are not archive inputs. Release on both paths
++        # before the unchanged streaming SHA/CRC/EOF checks, within2GiB.
++        result=candidates=readback=owners=saved_summary=None
++        try:
++            collected=gc.collect()
++            save(out/"READBACK_MEMORY_RELEASE.json",{
++                "schema":"ndu.T.readback-memory-release.v3",
++                "scientific_return_received":process["scientific_return_received"],
++                "large_actual_and_decoded_graph_locals_released":True,
++                "gc_unreachable_objects_collected":collected,
++                "archive_member_read_bytes":1<<20,
++                "archive_memory_or_success_guaranteed":False,
++                "original_journal_and_checkpoints_unchanged":True})
++        except BaseException as e:error_row(errors,"readback_memory_release",e)
+         try: archive=preserve(out,out.parent/"science.original.zip",1024<<20)
+         except BaseException as e:
+             error_row(errors,"science_archive",e); archive={"preservation_passed":False,"within_fixed_cap":False}
+--- original_v2/source/runner/tb2_artifacts.py
++++ integrated_v3r2/source/runner/tb2_artifacts.py
+@@ -4,10 +4,8 @@
+ import io,hashlib,math,struct
+ import numpy as np
+ from actor72_io import save,write
+-from actor72_support import digest
+ from n4_return_reader import read_captures,read_events
+-from a72g_typed import decode_capture
+-from tb2_recording import inert
++from a72g_typed import decode_capture,ImmutableNPYCache,assert_original_words
+ from tb2_counts import EXPECTED,NAMED_CALLS,CAPTURES,EVENTS,FRAMES,assert_actual
+ 
+ def save_T_owners(result,out):
+@@ -37,24 +35,44 @@
+         or close['failed_frames_recorded'] or close['failed_frames_durable']):
+         raise ValueError('Exact complete successful storage frontier')
+     roles=Counter();pins={};native=[];requests={};initial_frame=final_frame=None;result_found=False
+-    for name,cap in read_captures(store.root,names):
+-        m=cap['manifest'];pin={'manifest_sha256':m['frame']['manifest_sha256'],
+-            'frame_sha256':m['frame']['sha256'],'frame_sequence':m['frame_sequence'],
+-            'capture_sequence':m['capture_sequence']};pins[name]=pin
+-        # Full typed expansion, including original request/return arrays and
+-        # every dataclass field. No owner constructors or candidate functions.
+-        value=decode_capture(cap,actual_actor24_classes=False)
+-        call=m['computation_returned']
+-        if call is not None:
+-            if call['phase']!='T_v2':raise ValueError('Unexpected scientific phase')
+-            if call['role']=='actual_return_before_any_assert':roles[call['operation']]+=1
+-            elif call['role']=='before_actual_call':requests.setdefault(call['operation'],[]).append(m['frame_sequence'])
+-        if name.endswith('_INITIAL_GENERATION_certificate'):initial_frame=m['frame_sequence']
+-        if name.endswith('_FINAL_GENERATION_certificate'):final_frame=m['frame_sequence']
+-        if name.endswith('_native_original'):native.append(value)
+-        if name==result_name:
+-            if digest(value)!=digest(inert(result)):raise ValueError('Complete typed result differs from actual return')
+-            result_found=True
++    cache=ImmutableNPYCache();iterator=read_captures(store.root,names)
++    value=cap=None;comparison=None;read_failure=None
++    try:
++        for name,cap in iterator:
++            m=cap['manifest'];pin={'manifest_sha256':m['frame']['manifest_sha256'],
++                'frame_sha256':m['frame']['sha256'],'frame_sequence':m['frame_sequence'],
++                'capture_sequence':m['capture_sequence']};pins[name]=pin
++            # The original framing reader still rereads/hashes every referenced
++            # content. Share only completely checked immutable NPY buffers.
++            value=decode_capture(cap,actual_actor24_classes=False,array_cache=cache)
++            call=m['computation_returned']
++            if call is not None:
++                if call['phase']!='T_v2':raise ValueError('Unexpected scientific phase')
++                if call['role']=='actual_return_before_any_assert':roles[call['operation']]+=1
++                elif call['role']=='before_actual_call':requests.setdefault(call['operation'],[]).append(m['frame_sequence'])
++            if name.endswith('_INITIAL_GENERATION_certificate'):initial_frame=m['frame_sequence']
++            if name.endswith('_FINAL_GENERATION_certificate'):final_frame=m['frame_sequence']
++            if name.endswith('_native_original'):native.append(value)
++            if name==result_name:
++                comparison=assert_original_words(value,result)
++                result_found=True
++            # Do not keep the previous decoded graph while the next expands.
++            value=cap=None
++    except BaseException as e:
++        read_failure=e
++        try:e.add_note('T v3 readback cache before release: '+str(cache.report()))
++        except BaseException:pass  # Optional diagnostics never replace first failure.
++        raise
++    finally:
++        try:iterator.close()
++        except BaseException as e:
++            if read_failure is None:raise
++            try:read_failure.add_note('Additional reader close failure: '+repr(e))
++            except BaseException:pass
++        finally:
++            value=cap=None
++            cache_report=cache.close()
++            read_failure=None
+     save(out/'ALL_CAPTURE_IDENTITIES.json',pins)
+     if dict(roles)!=EXPECTED or not result_found:raise ValueError('Every complete actual return graph')
+     events=list(read_events(store.root));save(out/'COMPLETE_ORIGINAL_EVENTS.json',events)
+@@ -76,6 +94,7 @@
+         'initial_seal_frame':initial_frame,'final_seal_frame':final_frame,
+         'target_payload_request_frames':requests['target_payload_read'],
+         'all_capture_typed_words_expanded':CAPTURES,'source_scientific_replay_calls':0,
++        'immutable_readback_cache':cache_report,'complete_original_word_equality':comparison,
+         'new_target_replay_reads':0,'archive_and_normal_success_still_required':True}
+     save(out/'COMPLETE_RETURN_READBACK.json',answer);return answer
+ 
+--- original_v2/source/vendor/a72g_typed.py
++++ integrated_v3r2/source/vendor/a72g_typed.py
+@@ -1,11 +1,182 @@
+ """Interpret retained typed words without forward, constructors or resealing."""
+-from dataclasses import fields
++from dataclasses import fields, is_dataclass
++from fractions import Fraction
++import ast
++import hashlib
+ import io
++import math
++import re
+ import struct
+ import numpy as np
+ import n4_fraction
++from n4_return_reader import check_npy
+ 
+ INERT = "__retained_class__"
++
++
++class ImmutableNPYCache:
++    """One explicitly scoped readback; no object-id or writable-array cache.
++
++    Every appearance is independently checked against its complete NPY bytes
++    and declaration. A hit shares only an identical immutable bytes-backed
++    ndarray. The cache is never used to restore a live numerical owner.
++    """
++    CAP_BYTES = 128 << 20
++    CAP_ENTRIES = 32768
++
++    def __init__(self):
++        self.entries = {}
++        self.bytes = self.hits = self.misses = self.appearances = 0
++        self.closed = False
++
++    def array(self, raw, row):
++        if self.closed:
++            raise ValueError("Closed readback cache")
++        if (type(raw) is not bytes or len(raw) > 16 << 20
++                or type(row) is not dict or set(row) != {"content", "bytes", "dtype", "shape"}
++                or type(row["content"]) is not str
++                or re.fullmatch(r"npy:[0-9a-f]{64}", row["content"]) is None):
++            raise ValueError("Bounded complete immutable NPY content")
++        check_npy(raw, row)
++        key = row["content"]
++        if hashlib.sha256(raw).hexdigest() != key[4:]:
++            raise ValueError("Original NPY content identity differs")
++        self.appearances += 1
++        if key in self.entries:
++            previous, result = self.entries[key]
++            if (raw != previous or result.dtype.str != row["dtype"]
++                    or list(result.shape) != row["shape"] or result.flags.writeable):
++                raise ValueError("Cached complete NPY bytes/declaration differ")
++            self.hits += 1
++            return result
++        if (self.bytes + len(raw) > self.CAP_BYTES
++                or len(self.entries) >= self.CAP_ENTRIES):
++            raise ValueError("Fixed128MiB/32768 immutable NPY cache bound")
++        # check_npy above has checked magic/version, exact header fields,
++        # dimensions, dtype and the complete, no-trailing-bytes body length.
++        version = tuple(raw[6:8])
++        width = 2 if version == (1, 0) else 4
++        offset = 8 + width + int.from_bytes(raw[8:8 + width], "little")
++        header = ast.literal_eval(raw[8 + width:offset].decode(
++            "utf8" if version == (3, 0) else "latin1"))
++        result = np.ndarray(shape=header["shape"], dtype=np.dtype(header["descr"]),
++                            buffer=raw, offset=offset,
++                            order="F" if header["fortran_order"] else "C")
++        result.setflags(write=False)
++        self.entries[key] = (raw, result)
++        self.bytes += len(raw); self.misses += 1
++        return result
++
++    def report(self):
++        return {"schema": "ndu.T.immutable-readback-cache.v3",
++                "unique_NPY_bytes": self.bytes, "unique_contents": self.misses,
++                "array_appearances": self.appearances, "cache_hits": self.hits,
++                "cap_bytes": self.CAP_BYTES, "cap_entries": self.CAP_ENTRIES,
++                "closed": self.closed, "held_entries": len(self.entries),
++                "held_NPY_bytes": 0 if self.closed else self.bytes,
++                "every_appearance_hash_and_declaration_checked": True,
++                "backing_storage_is_original_immutable_bytes": True}
++
++    def close(self):
++        self.entries.clear()
++        self.closed = True
++        return self.report()
++
++
++def assert_original_words(decoded, original):
++    """Compare the full saved graph to the actual return without inert copies.
++
++    This is ordered, typed, signed-zero-preserving equality, not a model call
++    or a new owner seal. Pair memoization only avoids rechecking an already
++    completely matched pair; alias topology is not part of the old digest.
++    """
++    memo, active = set(), set()
++    visits = matches = arrays = array_bytes = max_depth = 0
++
++    def walk(saved, actual, depth=0):
++        nonlocal visits, matches, arrays, array_bytes, max_depth
++        visits += 1
++        max_depth = max(max_depth, depth)
++        if visits > 2_000_000 or depth > 48:
++            raise ValueError("Original bounded identity traversal2M/depth48")
++        t = type(actual)
++        dataclass_value = not isinstance(actual, type) and is_dataclass(actual)
++        compound = dataclass_value or t in (tuple, list, dict, np.ndarray)
++        pair = (id(saved), id(actual))
++        if compound:
++            if pair in active:
++                raise ValueError("No cyclic original equality graph")
++            if pair in memo:
++                matches += 1
++                return
++            active.add(pair)
++        if dataclass_value:
++            members = fields(actual)
++            keys = (INERT,) + tuple(f.name for f in members)
++            if (type(saved) is not dict or tuple(saved) != keys
++                    or saved[INERT] != t.__module__ + "." + t.__qualname__):
++                raise ValueError("Original dataclass and all ordered fields differ")
++            for f in members:
++                walk(saved[f.name], getattr(actual, f.name), depth + 1)
++        elif type(saved) is not t:
++            raise TypeError("Original saved/actual value type differs")
++        elif actual is None or t is bool:
++            if saved is not actual:
++                raise ValueError("Original scalar differs")
++        elif t is int:
++            if actual.bit_length() > 4096 or saved != actual:
++                raise ValueError("Original bounded integer differs")
++        elif t is float:
++            if math.isnan(actual) or struct.pack("<d", saved) != struct.pack("<d", actual):
++                raise ValueError("Original exact F64 word differs or is NaN")
++        elif t is Fraction:
++            if (actual.numerator.bit_length() > 4096 or actual.denominator.bit_length() > 4096
++                    or saved != actual):
++                raise ValueError("Original bounded Fraction differs")
++        elif t in (str, bytes):
++            size = len(actual.encode("utf8")) if t is str else len(actual)
++            if size > (1 << 20 if t is str else 16 << 20) or saved != actual:
++                raise ValueError("Original complete string/payload words differ")
++        elif t is np.ndarray:
++            if (actual.dtype.hasobject or actual.nbytes > 16 << 20
++                    or saved.dtype != actual.dtype or saved.shape != actual.shape):
++                raise ValueError("Original array type/shape differs")
++            # At most two16MiB fallback C-order copies; usual contiguous
++            # arrays use zero-copy views and1MiB comparisons instead.
++            def octets(a):
++                if a.flags.c_contiguous and a.size:
++                    return memoryview(a).cast("B")
++                return memoryview(a.tobytes(order="C"))
++            a, b = octets(saved), octets(actual)
++            for start in range(0, len(a), 1 << 20):
++                if a[start:start + (1 << 20)] != b[start:start + (1 << 20)]:
++                    raise ValueError("Original array raw words differ")
++            arrays += 1; array_bytes += actual.nbytes
++        elif t in (tuple, list):
++            if len(saved) != len(actual):
++                raise ValueError("Original sequence length differs")
++            for a, b in zip(saved, actual):
++                walk(a, b, depth + 1)
++        elif t is dict:
++            if len(saved) != len(actual):
++                raise ValueError("Original ordered mapping length differs")
++            for (ak, av), (bk, bv) in zip(saved.items(), actual.items()):
++                walk(ak, bk, depth + 1); walk(av, bv, depth + 1)
++        else:
++            raise TypeError("Unsupported original identity value: " + t.__name__)
++        if compound:
++            active.remove(pair); memo.add(pair)
++
++    try:
++        walk(decoded, original)
++        return {"passed": True, "visits": visits, "max_depth": max_depth,
++                "memoized_pair_hits": matches, "unique_compound_pairs": len(memo),
++                "arrays_compared": arrays, "array_word_bytes_compared": array_bytes,
++                "complete_ordered_typed_words": True,
++                "original_model_seal_recomputed": False}
++    finally:
++        memo.clear(); active.clear()
++        walk = None  # Break the recursive closure cycle on either exit path.
+ 
+ def _classes():
+     import natural400_adaptive_actor_core as core
+@@ -25,7 +196,7 @@
+               media.ObservedPacket, memory.Memory, q.State, q.Step, q.Rollout)
+     return {c.__module__ + "." + c.__qualname__: c for c in values}
+ 
+-def decode_capture(capture, *, actual_actor24_classes=False):
++def decode_capture(capture, *, actual_actor24_classes=False, array_cache=None):
+     """Actual classes require a separately authenticated original actor24 capture.
+ 
+     Only its saved fields and seals are restored. No initializer/forward runs;
+@@ -34,6 +205,9 @@
+     """
+     if type(actual_actor24_classes) is not bool:
+         raise TypeError("Explicit restoration role")
++    if array_cache is not None and (type(array_cache) is not ImmutableNPYCache
++                                   or actual_actor24_classes is not False):
++        raise TypeError("Scoped cache is only for inert saved-word verification")
+     allowed = _classes() if actual_actor24_classes else {}
+     seen, active = {}, set()
+     count = 0
+@@ -79,7 +253,8 @@
+             raw = capture["array_bytes"][row["content"]]
+             if len(raw) > 16 << 20:
+                 raise ValueError("Bounded retained numerical array")
+-            result = np.load(io.BytesIO(raw), allow_pickle=False, max_header_size=65536)
++            result = (np.load(io.BytesIO(raw), allow_pickle=False, max_header_size=65536)
++                      if array_cache is None else array_cache.array(raw, row))
+             if (type(result) is not np.ndarray or result.dtype.hasobject
+                     or result.dtype.str != row["dtype"] or list(result.shape) != row["shape"]):
+                 raise ValueError("Array declaration differs")
+@@ -116,4 +291,8 @@
+             raise ValueError("No opaque module/Path/loader or unsupported descriptor")
+         active.remove(token); seen[token] = result
+         return result
+-    return walk(capture["value"])
++    try:
++        return walk(capture["value"])
++    finally:
++        seen.clear(); active.clear()
++        walk = None  # Release the last graph without waiting for cyclic GC.
+--- original_v2/execution/EXECUTOR_MANIFEST.json
++++ integrated_v3r2/execution/EXECUTOR_MANIFEST.json
+@@ -1,16 +1,16 @@
+ {
+   "files": {
+     "PLAN.json": {
+-      "bytes": 1048,
+-      "sha256": "65981ae4342f7b23b12d9ddd6c293e0d1085815b91da8b81f8504254febd4c61"
++      "bytes": 1142,
++      "sha256": "d1200868917209b58c3a0af652c1db51c659db66df596f63a5ebe73927a507d5"
+     },
+     "ROOT_COHORT_INPUT_BINDING.template.json": {
+       "bytes": 6607,
+-      "sha256": "93d5e7168037c2702e627391351b0bf00086093905eb7d07b846add8ac5d21ce"
++      "sha256": "46deb90203bb10eadac17c878d75193f291514847f17760e776821367d6c0a77"
+     },
+     "ROOT_PUBLICATION.template.json": {
+       "bytes": 983,
+-      "sha256": "81427a5858abe6654ec30ce2ecbfee1ec3fc20a58ca1054848aa403398870951"
++      "sha256": "d222788b7d3be21de42d5b6afeb505356d5784e7ccaa9e182c0060d243bfd275"
+     },
+     "actor72_io.py": {
+       "bytes": 10177,
+@@ -21,8 +21,8 @@
+       "sha256": "d7c6af0ac2c67fc8c1c9f296b959bdaec7d1ebbe4681254c1f9a07dd2433320a"
+     },
+     "tb2_success.py": {
+-      "bytes": 8943,
+-      "sha256": "d2c71a2ae0b6cb3142bf9a6661211653e120a04a5940ba9b1fa7dcbeeee4fff6"
++      "bytes": 10677,
++      "sha256": "acb3377e776637dbee61106da236653bdf95588443264f95f7cac6062650f33f"
+     }
+   },
+   "schema": "ndu.text-block.executor-manifest.v2"
+--- original_v2/execution/PLAN.json
++++ integrated_v3r2/execution/PLAN.json
+@@ -2,6 +2,7 @@
+   "automatic_adoption": false,
+   "automatic_retry": false,
+   "create_only": true,
++  "direct_projection_applied": true,
+   "expected_counts": {
+     "captures": 3063,
+     "events": 2,
+@@ -10,7 +11,8 @@
+     "snapshots": 647
+   },
+   "one_normal_one_child_only": true,
+-  "profile_root": "/home/qian-qi/work/ndu-text-block-development-n2-29c21622-20261226-v2",
++  "producer_revision": "v3r2_memory_and_box_projection",
++  "profile_root": "/home/qian-qi/work/ndu-text-block-development-n2-29c21622-20261226-v3",
+   "resources": {
+     "address_space_bytes": 2147483648,
+     "archive_bytes": 1073741824,
+@@ -29,6 +31,6 @@
+   },
+   "schema": "ndu.text-block.execution.v2",
+   "science_entry": "runner/run_text_block.py",
+-  "source_manifest_sha256": "d91aa2491f27987668e898cab9d7c4e6820d7925529e31c6bbd2abdd1d7fe4cd",
++  "source_manifest_sha256": "e9fd22fe2af606191f0cb5327479a088d47d8b3ce6125bdc0704e6782dc77059",
+   "source_preparation_is_not_scientific_execution": true
+ }
+--- original_v2/execution/ROOT_COHORT_INPUT_BINDING.template.json
++++ integrated_v3r2/execution/ROOT_COHORT_INPUT_BINDING.template.json
+@@ -137,7 +137,7 @@
+   },
+   "profile": "ndu.text-block.development-N2.depth1.v2",
+   "schema": "ndu.text-block.input-binding.v2",
+-  "source_manifest_sha256": "d91aa2491f27987668e898cab9d7c4e6820d7925529e31c6bbd2abdd1d7fe4cd",
++  "source_manifest_sha256": "e9fd22fe2af606191f0cb5327479a088d47d8b3ce6125bdc0704e6782dc77059",
+   "target_rows": [
+     {
+       "descriptor": {
+--- original_v2/execution/ROOT_PUBLICATION.template.json
++++ integrated_v3r2/execution/ROOT_PUBLICATION.template.json
+@@ -15,7 +15,7 @@
+   "original_owner_success_verified": true,
+   "schema": "ndu.text-block.publication.v2",
+   "source_full_readback_passed": true,
+-  "source_manifest_sha256": "d91aa2491f27987668e898cab9d7c4e6820d7925529e31c6bbd2abdd1d7fe4cd",
++  "source_manifest_sha256": "e9fd22fe2af606191f0cb5327479a088d47d8b3ce6125bdc0704e6782dc77059",
+   "strict_actual_hard_acceptance_independent": true,
+   "target_preparation_io_disclosed": true,
+   "tree": "PENDING_ROOT_TREE"
+--- original_v2/execution/tb2_success.py
++++ integrated_v3r2/execution/tb2_success.py
+@@ -46,6 +46,29 @@
+         or readback['native_commands']!=['HELLO']+['LINEARIZE']*8+['QUIT']
+         or readback['native_terminal']['exit_code']!=0 or readback['native_terminal']['failed']):
+         raise ValueError('Complete frame graph and one fresh8-primal native session')
++    cache=readback['immutable_readback_cache'];equality=readback['complete_original_word_equality']
++    if (cache['schema']!='ndu.T.immutable-readback-cache.v3' or cache['closed'] is not True
++        or cache['held_entries']!=0 or cache['held_NPY_bytes']!=0
++        or cache['cap_bytes']!=128<<20 or cache['cap_entries']!=32768
++        or not 0<=cache['unique_NPY_bytes']<=cache['cap_bytes']
++        or not 0<=cache['unique_contents']<=cache['cap_entries']
++        or cache['array_appearances']!=cache['cache_hits']+cache['unique_contents']
++        or cache['every_appearance_hash_and_declaration_checked'] is not True
++        or cache['backing_storage_is_original_immutable_bytes'] is not True
++        or equality['passed'] is not True or equality['complete_ordered_typed_words'] is not True
++        or not 0<equality['visits']<=2_000_000 or not 0<=equality['max_depth']<=48
++        or equality['original_model_seal_recomputed'] is not False):
++        raise ValueError('Complete bounded original words and released immutable cache')
++    released=json.loads(read(out/'READBACK_MEMORY_RELEASE.json',65536))
++    if (released['schema']!='ndu.T.readback-memory-release.v3'
++        or released['scientific_return_received'] is not True
++        or released['large_actual_and_decoded_graph_locals_released'] is not True
++        or type(released['gc_unreachable_objects_collected']) is not int
++        or released['gc_unreachable_objects_collected']<0
++        or released['archive_member_read_bytes']!=1<<20
++        or released['archive_memory_or_success_guaranteed'] is not False
++        or released['original_journal_and_checkpoints_unchanged'] is not True):
++        raise ValueError('Separate archive preparation memory-release original')
+     if not 0<=result['work_seconds']<protocol['resources']['science_seconds']:
+         raise ValueError('Original bounded work interval')
+     if result['planned_semantic_counts']!=protocol['semantic_counts']:

@@ -1,0 +1,81 @@
+{
+  "Fraction_interface_calls": 0,
+  "Git_writes": 0,
+  "author_handoff": {
+    "bytes": 2099,
+    "path": "/workspace/scratch/29c21622cfa1/ndu_positive_kernel_finite_horizon_v1/HANDOFF.json",
+    "sha256": "804dbabefff79249aee1bc14188f4d281acbc67cc19d401c5b5f305093d25a6b"
+  },
+  "candidate_imports": 0,
+  "external_premises": [
+    "Complete finite reachable state/next-state kernel closure",
+    "Fixed same-table error certificates and actual chosen action",
+    "Fixed kernels/constants/temperature/fees for each comparison",
+    "Actual information/admissibility and policy concatenation",
+    "True-root and physical-model error certificates",
+    "Normalized probability CE or explicit raw-log mass offset bound when using the conditional extension"
+  ],
+  "findings": [
+    {
+      "claim": "Pointwise continuation error is sensitivity times maximum over all fixed positive normalized kernels; Stop transport is zero.",
+      "id": "FH01",
+      "result": "valid"
+    },
+    {
+      "claim": "Integral/payoff/game/true-root residual errors are attenuated by inverse-root Lipschitz constant; post-root fee error has coefficient one.",
+      "id": "FH02",
+      "result": "valid"
+    },
+    {
+      "claim": "Same approximate action table yields two epsilon contributions. E*=d+best, Epi=d+xi+selected; direct regret is E*+Epi-2d.",
+      "id": "FH03",
+      "result": "valid"
+    },
+    {
+      "claim": "Initial uniform direct formula removes exactly 2r0. All future residuals remain through ancestor-weighted continuation envelopes.",
+      "id": "FH04",
+      "result": "valid"
+    },
+    {
+      "claim": "N=0 direct regret is exactly zero. Symmetric fields may equal 2e as a loose upper bound, not observed regret.",
+      "id": "FH05",
+      "result": "valid_with_field_scope"
+    },
+    {
+      "claim": "backward, uniform_bounds, same_table_defects, action_error and project_exact implement their stated exact Fraction contracts without model/integral/root calls.",
+      "id": "FH06",
+      "result": "source_matches_definition"
+    },
+    {
+      "claim": "Current B2 uses five-action CE and separate external/context CE; current propagator supports a deterministic chosen index. The random-CE paragraph is conditional and not an implemented B2 port.",
+      "id": "FH07",
+      "result": "important_interface_limit"
+    }
+  ],
+  "model_native_target_remote_calls": 0,
+  "new_numeric_qualification_runs": 0,
+  "not_claimed": [
+    "Numerical qualification of source-only propagator",
+    "Uniform critic accuracy from MSE or finite visited states",
+    "General continuous-state measurable selection beyond stated prerequisites",
+    "Current B2/N7 changed to new positive outer-max controller",
+    "Deployment target access or sampling permission",
+    "Shared-network global optimum or natural-task quality gain",
+    "IEEE error certificate"
+  ],
+  "notation_clarification": {
+    "blocking": false,
+    "location": "FINITE_POLICY_BOUND_ZH.md section5 (H)",
+    "text": "Strict action-gap comparison is against competitors b != a. Including b=a makes the sufficient condition impossible, not a contradiction of the implication."
+  },
+  "old_experiment_reruns": 0,
+  "schema": "repo-audit.positive-kernel-finite-horizon.review.v1",
+  "source": {
+    "bytes": 9020,
+    "path": "/workspace/scratch/29c21622cfa1/ndu_positive_kernel_finite_horizon_v1/error_bounds.py",
+    "sha256": "1d965d15db96c24dd83726987305b9b2e0b78d440317fdc3bbb625aceeb92261"
+  },
+  "source_changes_by_peer": 0,
+  "source_changes_required": [],
+  "status": "ACCEPTED_WITHIN_DECLARED_CONDITIONAL_FINITE_MODEL"
+}

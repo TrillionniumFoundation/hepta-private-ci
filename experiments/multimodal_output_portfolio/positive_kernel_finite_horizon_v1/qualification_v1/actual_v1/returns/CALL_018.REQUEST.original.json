@@ -1,0 +1,132 @@
+{
+  "items": [
+    [
+      "ordinal",
+      18
+    ],
+    [
+      "label",
+      "Q08:Stop_nonzero_sensitivity"
+    ],
+    [
+      "role",
+      "backward"
+    ],
+    [
+      "module",
+      "error_bounds"
+    ],
+    [
+      "args",
+      {
+        "items": [
+          {
+            "items": [
+              {
+                "items": [
+                  {
+                    "class": "error_bounds.State",
+                    "fields": [
+                      [
+                        "residual",
+                        {
+                          "denominator": "1",
+                          "numerator": "0",
+                          "type": "Fraction"
+                        }
+                      ],
+                      [
+                        "choice_defect",
+                        {
+                          "denominator": "1",
+                          "numerator": "0",
+                          "type": "Fraction"
+                        }
+                      ],
+                      [
+                        "chosen",
+                        0
+                      ],
+                      [
+                        "actions",
+                        {
+                          "items": [
+                            {
+                              "class": "error_bounds.Action",
+                              "fields": [
+                                [
+                                  "name",
+                                  "bad_Stop"
+                                ],
+                                [
+                                  "epsilon",
+                                  {
+                                    "denominator": "1",
+                                    "numerator": "0",
+                                    "type": "Fraction"
+                                  }
+                                ],
+                                [
+                                  "sensitivity",
+                                  {
+                                    "denominator": "2",
+                                    "numerator": "1",
+                                    "type": "Fraction"
+                                  }
+                                ],
+                                [
+                                  "kernels",
+                                  {
+                                    "items": [],
+                                    "type": "tuple"
+                                  }
+                                ],
+                                [
+                                  "stop",
+                                  true
+                                ]
+                              ],
+                              "type": "dataclass"
+                            }
+                          ],
+                          "type": "tuple"
+                        }
+                      ]
+                    ],
+                    "type": "dataclass"
+                  }
+                ],
+                "type": "tuple"
+              }
+            ],
+            "type": "tuple"
+          },
+          {
+            "items": [
+              {
+                "denominator": "1",
+                "numerator": "0",
+                "type": "Fraction"
+              },
+              {
+                "denominator": "1",
+                "numerator": "0",
+                "type": "Fraction"
+              }
+            ],
+            "type": "tuple"
+          }
+        ],
+        "type": "tuple"
+      }
+    ],
+    [
+      "kwargs",
+      {
+        "items": [],
+        "type": "dict"
+      }
+    ]
+  ],
+  "type": "dict"
+}

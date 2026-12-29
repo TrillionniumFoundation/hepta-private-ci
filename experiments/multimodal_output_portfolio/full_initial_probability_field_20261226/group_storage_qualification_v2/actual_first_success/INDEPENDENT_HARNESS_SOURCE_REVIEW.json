@@ -1,0 +1,271 @@
+{
+  "actual_execution_by_this_review": {
+    "candidate_imports": 0,
+    "git_refs_changed": 0,
+    "models": 0,
+    "new_model_forwards": 0,
+    "operation": "Local file reads, SHA/member comparison, AST source-segment comparison only, review artifact creation.",
+    "qualification_cases": 0,
+    "remote_jobs": 0,
+    "scientific_replays": 0
+  },
+  "candidate": {
+    "bytes": 362940,
+    "executor_manifest_sha256": "b70f99efd544e64af9aa29a9dd64cf895a763490f61e470500b9b000b5468491",
+    "git_prefix": "experiments/multimodal_output_portfolio/full_initial_probability_field_20261226/group_storage_qualification_v2",
+    "owned_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-group-storage-29c21622-20261226-v2",
+    "path": "/workspace/scratch/29c21622cfa1/runtime_hia_dense_group_v4/pure_profile_v2/SOURCE_PACKET.json",
+    "science_manifest_sha256": "cc09f8d002d8a9b708e64074d50ab840c2fca9e381253d80a2512eeb574df162",
+    "sha256": "12463e2a1eeb24cd0b1b12cdfa19e085110bf878d71573cc7eb914dfb50b979a"
+  },
+  "findings": [
+    {
+      "detail": "Originals.observe catches the callback result or exception, serializes the full literal value/error immediately, and only then returns to the fixture. save has no pre-retention deadline check. The runner checks work time after the complete case report has been written, synced, read back and indexed. This retains a returned prefix before cooperative refusal.",
+      "id": "H01",
+      "result": "consistent",
+      "subject": "Return-before-assert boundary"
+    },
+    {
+      "detail": "The independent channel uses its own two files, positions, hashes and one-shot close. BYTES.raw stores freshly obtained immutable array/byte contents and RETURNS.jsonl stores tagged complete metadata. Deduplication is by actual content SHA and length, not object identity. Each successful partial os.write advances the physical prefix; failed saves keep pending/error state. It does not depend on ACKs from the recorder under fault injection.",
+      "id": "H02",
+      "result": "consistent",
+      "subject": "Independent append evidence"
+    },
+    {
+      "detail": "Case close attempts fsync and close of both files, complete bounded readback and segment checks, then directory fsync. Errors remain sticky, acknowledge only after all succeed. The qualifier attempts tested-store closure and independent final-count retention in finally, requires the independent evidence close to succeed for candidate_pass, writes one full canonical case report, then calls the outer retain callback. No second canonical copy of that report is written.",
+      "id": "H03",
+      "result": "consistent",
+      "subject": "Case durability and failure admission"
+    },
+    {
+      "detail": "The consumer requires the two closed independent files, exact whole-file hashes, contiguous unique blob regions, contiguous ordered return records, exact JSON record hashes/newline/sequence/label, duplicate-key rejection, valid blob references and zero unindexed tails. It checks recorded equals durable counts, the single-report index and original report equality. A partial tail, evidence error, missing ACK, or late write cannot produce a successful case through this gate.",
+      "id": "H04",
+      "result": "consistent",
+      "subject": "Consumer verification"
+    },
+    {
+      "detail": "Five expected failed tested-recorder closes are required to retain their OSError and STORAGE_FAILURE marker; they are not mistaken for independent-evidence failure. The other five require matching whole frame identity and acknowledged GROUP_CLOSE, closed handles, no pending frame and no leftover staging name. A published data ACK is not rolled back by a later close-metadata failure.",
+      "id": "H05",
+      "result": "consistent",
+      "subject": "Expected faults remain evidence"
+    },
+    {
+      "detail": "The ordered ten cases, all expected case checks/counts/errors, total literal counts, frame and byte limits, and resource map equal V1. The old six completed reports remain a failed producer prefix; new V2 executes ten and explicitly records sixteen cumulative case executions, not ten lifetime executions. No Dense or encoder model is called by this harness.",
+      "id": "H06",
+      "result": "consistent",
+      "subject": "Counts, resources and preserved history"
+    },
+    {
+      "detail": "Child RESULT alone does not establish success. PROCESS, error/finalization fields, source-after identity, environment-after identity, whole archive preservation and actual child/normal exit and streams remain separate requirements. The executor changes are profile/schema substitutions; its timeout and archive logic are otherwise original.",
+      "id": "H07",
+      "result": "consistent",
+      "subject": "Outer success is conjunctive"
+    }
+  ],
+  "frozen_resources": {
+    "child_address_space_bytes": 536870912,
+    "child_cpu_seconds": 60,
+    "child_timeout_seconds": 240,
+    "minimum_free_disk_bytes": 536870912,
+    "nice": 15,
+    "normal_cpu_quota_percent": 100,
+    "normal_memory_max_bytes": 1073741824,
+    "normal_timeout_seconds": 300,
+    "outer_zip_cap_bytes": 268435456,
+    "per_case_raw_cap_bytes": 33554432,
+    "science_zip_cap_bytes": 134217728,
+    "work_seconds": 180
+  },
+  "identity_checks": {
+    "all_local_member_bytes_equal_packet": true,
+    "all_manifest_member_sets_bytes_and_sha256_equal_actual_utf8": true,
+    "executor_files": {
+      "EXECUTION_PLAN.json": {
+        "bytes": 831,
+        "sha256": "7c1a672c06e0ba0b70401e8990549e9625ac19297bab52601f625a21202d7e56"
+      },
+      "EXECUTOR_MANIFEST.json": {
+        "bytes": 912,
+        "sha256": "b70f99efd544e64af9aa29a9dd64cf895a763490f61e470500b9b000b5468491"
+      },
+      "checked_io.py": {
+        "bytes": 1306,
+        "sha256": "cf126a27e0f37453c0aa35fcb4568e100514c3eab722c01a899f32504a9ff099"
+      },
+      "execute_group_storage.py": {
+        "bytes": 9872,
+        "sha256": "946b2419867d117e95d864075b7e4f67c90f852bbaa202cb19f41a4e55e3d05c"
+      },
+      "group_storage_success.py": {
+        "bytes": 15953,
+        "sha256": "e0fa8a1635001f9e25de69d36e18ffa0fcf3357abce5c87be9f95e77cb9f4446"
+      },
+      "natural400_identity.py": {
+        "bytes": 2837,
+        "sha256": "67cf67bf0fef38f951a7c7c4ee0d20649b8fb4c2f03926dbbcb260dfdfc8b00a"
+      },
+      "outer_support.py": {
+        "bytes": 4986,
+        "sha256": "605b7d68c39c11e649be7ccf805d03ff5065a862b9657f8c4103df5abd9d9e3f"
+      }
+    },
+    "executor_members_including_manifest": 7,
+    "five_shared_module_bytes_equal_v1": true,
+    "fixture_function_text_unchanged": [
+      "LiteralState",
+      "_arrays",
+      "_get",
+      "_literal",
+      "_state",
+      "boundary_case",
+      "close_metadata_failure",
+      "failed_group",
+      "group_success",
+      "observed_counts"
+    ],
+    "packet_actual_matches_expected": true,
+    "packet_expected_bytes": 362940,
+    "packet_expected_sha256": "12463e2a1eeb24cd0b1b12cdfa19e085110bf878d71573cc7eb914dfb50b979a",
+    "qualifier_change": "Originals implementation moved to new independent module; only run/finalization changes among shared functions.",
+    "science_files": {
+      "CODEC_INSTALL_PLAN.json": {
+        "bytes": 2651,
+        "sha256": "f2fa1b393393a0aa8d7ba8f90563b7a12a895c1e7c91dcc1486eaa8586edb17b"
+      },
+      "ENVIRONMENT_INPUT.json": {
+        "bytes": 2330,
+        "sha256": "9e36e6406d7c1594916b258da333f7b04372dec2c2cb2046ab0dce84b374d06e"
+      },
+      "GROUP_CONTRACT.md": {
+        "bytes": 7331,
+        "sha256": "2b4d8b6d00ad509be32af5612fc6b109618440eb6c59a925224faf709e11391a"
+      },
+      "NATIVE_EXTENSION.json": {
+        "bytes": 2552,
+        "sha256": "38d903a857382e46a8f542111f4f471fca8a1869b62c3706d88c872860f3a672"
+      },
+      "PROTOCOL.json": {
+        "bytes": 11258,
+        "sha256": "003de30e4cb7cac1b790c37a52e580224bfa3de2d864b575de646fdbfe79aafb"
+      },
+      "SCOPE.md": {
+        "bytes": 1819,
+        "sha256": "b6744da0c67db7b1b90c1b609746d64d88238028389216218a9e09058dfae523"
+      },
+      "SOURCE_MANIFEST.json": {
+        "bytes": 2970,
+        "sha256": "cc09f8d002d8a9b708e64074d50ab840c2fca9e381253d80a2512eeb574df162"
+      },
+      "case_originals.py": {
+        "bytes": 10186,
+        "sha256": "914efdadab1af84e78a38f6e71a3a8a7eaad340fb84a8bf8440a98d8839abde7"
+      },
+      "checked_io.py": {
+        "bytes": 1306,
+        "sha256": "cf126a27e0f37453c0aa35fcb4568e100514c3eab722c01a899f32504a9ff099"
+      },
+      "codec_probe.py": {
+        "bytes": 7917,
+        "sha256": "974005af72026e5fea5de4f528d1e381d9d0dbd249a3c89382d9222748f22eb8"
+      },
+      "fresh_io.py": {
+        "bytes": 5790,
+        "sha256": "cea1eaa283138a7c9ab484730b1b1c0b71fdd79a48beb88e1dac6072dd272ca4"
+      },
+      "group_storage_success.py": {
+        "bytes": 15953,
+        "sha256": "e0fa8a1635001f9e25de69d36e18ffa0fcf3357abce5c87be9f95e77cb9f4446"
+      },
+      "ift_runtime.py": {
+        "bytes": 9426,
+        "sha256": "6c8a3389a73032ba8fc426335757d89ef502715d78bd8ccf8f55d76d897a93c2"
+      },
+      "n4_fraction.py": {
+        "bytes": 1613,
+        "sha256": "8eb130654e92ad3012ccdb9572a9309fd3bbae7a99a70507e5f6a433fa137d76"
+      },
+      "n4_meter.py": {
+        "bytes": 12073,
+        "sha256": "bff0373e5ff8ead3feb953272ab59094256ddffa314a587eac8a59be130060eb"
+      },
+      "n4_retention.py": {
+        "bytes": 27898,
+        "sha256": "a48c195109cdcf7bc6a59d41111be12e1b5ae1c1b45aa4d32f49f83396287417"
+      },
+      "n4_return_pack.py": {
+        "bytes": 32272,
+        "sha256": "8ed2470ef0c2a978b06353e04f2d66fc90353ed16f91e287deb049d299b82174"
+      },
+      "n4_return_reader.py": {
+        "bytes": 11361,
+        "sha256": "c78d8eb561ba17fc47a5c0891a3e56b48d928df5dc3d5797bd1241946a4d6fa6"
+      },
+      "natural400_identity.py": {
+        "bytes": 2837,
+        "sha256": "67cf67bf0fef38f951a7c7c4ee0d20649b8fb4c2f03926dbbcb260dfdfc8b00a"
+      },
+      "outer_support.py": {
+        "bytes": 4986,
+        "sha256": "605b7d68c39c11e649be7ccf805d03ff5065a862b9657f8c4103df5abd9d9e3f"
+      },
+      "qualify_group_commit.py": {
+        "bytes": 22140,
+        "sha256": "e7ea9ccdf073401d5ae2a034cf0eca1492cd0285885c88768ea8108d4dcd536c"
+      },
+      "run_group_storage.py": {
+        "bytes": 11681,
+        "sha256": "87c803102cf2a632b61e49d5d2868a94736a7d967cf81df2cc4d296fdb0abd68"
+      }
+    },
+    "science_members_including_manifest": 22
+  },
+  "nonblocking_consumer_requirements": [
+    {
+      "detail": "The inherited future admit_published_qualification loads NORMAL_LOGS but does not itself prove job/offset/eof/hex/log_bytes consistency. Root already requires Encoder and Dense consumers to perform that explicit normal-stream check. This review does not call the helper a complete standalone outer-status proof.",
+      "id": "C01"
+    },
+    {
+      "detail": "The V2 result schema is hepta.initial-law.group-commit-pure-qualification.v4r2 and evidence paths/index differ from V1. The already frozen Encoder recovery V1 must remain unchanged; a separately identified consumer revision must bind a real V2 qualification only after root accepts actual success.",
+      "id": "C02"
+    },
+    {
+      "detail": "Independent literal evidence preserves exact bytes and tagged value structure within this fixed numeric fixture domain; this is not an arbitrary Python object graph/alias reconstruction or malicious mutation guarantee.",
+      "id": "C03"
+    }
+  ],
+  "phase": "After V1 actual partial failure and V2 static preparation; before V2 pure qualification",
+  "required_next_step": "Root publication and explicit single-run authorization, then actual ten-case result, complete normal/child status/streams, independent evidence and both archives. This source review does not supply success pins or execution authority.",
+  "reviewed_scope": {
+    "byte_identity_not_repeated_functional_review": [
+      "n4_fraction.py",
+      "n4_return_pack.py",
+      "n4_retention.py",
+      "n4_return_reader.py",
+      "n4_meter.py"
+    ],
+    "delta_only": [
+      "executor/execute_group_storage.py",
+      "science/PROTOCOL.json",
+      "science/SCOPE.md",
+      "executor/EXECUTION_PLAN.json"
+    ],
+    "excluded": [
+      "No new review or execution of the four previously reviewed group-storage cores",
+      "No actual V2 qualification result exists in this review",
+      "No model, encoder, Dense, media, private target, or network action",
+      "No remote AST or filesystem operation",
+      "No arbitrary external-action durability guarantee from the pure-fixture buffering profile"
+    ],
+    "full_text": [
+      "science/case_originals.py",
+      "science/qualify_group_commit.py:run and finally",
+      "science/run_group_storage.py",
+      "science/group_storage_success.py",
+      "metadata/CHANGES.json",
+      "metadata/CONSUMER_SUCCESS_CONTRACT.json"
+    ]
+  },
+  "reviewer": "/root/repo_audit",
+  "schema": "repo-audit.independent-group-storage-harness-v2-source-review.v1",
+  "verdict": "NO_DEFINITE_BLOCKER_IN_THE_REVIEWED_SOURCE_SCOPE"
+}

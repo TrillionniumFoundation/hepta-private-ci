@@ -1,0 +1,146 @@
+--- r2/DESIGN_ZH.md
++++ r3/DESIGN_ZH.md
+@@ -28,7 +28,7 @@
+ $
+ -\tfrac14\log\left(\tfrac12\sum_{i,e,y,k}
+   P(e\mid i)\,\beta_{i,e,y}\,\pi_{i,e,k}
+-  \exp[-4(\tfrac12 1_{k=y_{token}}+\tfrac12(1-MSE_{i,e,y})-.0005,work)]\right).
++  \exp[-4(\tfrac12 1_{k=y_{token}}+\tfrac12(1-MSE_{i,e,y})-.0005\cdot work)]\right).
+ $
+ 本次只对已保存差分做标量求和，不重新解码。static路径work19，query路径37。query NDU从原已返回的隐式Step.value减当前19price，再作原等权root pooling；Step内18price已包含，不再扣第二次，也不调用隐式求解器。沿用原3e−14联合律门，并分别报告浮点差与原值；不从失败后结果调整容差。
+ 
+@@ -36,7 +36,7 @@
+ 
+ 原共享前向准备和全部候选原费用保持。按实际保存算子计算
+ $
+-2(encoder+controller+channel+qvi\_step+2,head)
++2(encoder+controller+channel+qvi\_step+2\cdot head)
+ =2(2+1+1+64+2\cdot148)=728.
+ $
+ 这包括实际缓存准备及所有已执行候选head，不能将其称免费训练。99次decoder evaluation、128个tick examples及80次reverse注册调用分别保留。推理完整费用仍是static19/query37，训练缓存不减推理收费。
+@@ -47,6 +47,6 @@
+ 
+ ## 实际执行与失败保全
+ 
+-先以同源、同环境执行一次 `logger` 角色。只有其完整FILE_MANIFEST、RESULT和身份匹配，才能运行一次 `finalize` 角色。实际监督器在发布前已列入执行清单，Popen紧前重新核期限，独立进程组、零自动重试。90秒child等待、120秒外层deadline accounting、150秒h envelope；父文件I/O和调度并非硬实时。
++先以同源、同环境执行一次 `logger` 角色。`finalize` 必须核验其完整FILE_MANIFEST、RESULT、PROCESS及ADMISSION原字身份：RESULT确为同源logger成功；PROCESS为PASSED、error为null且finalization_errors为空；manifest的finalization_errors也为空，且不存在FAILURE.json。ADMISSION必须绑定同一源、角色、CPython版本与二进制、实际可执行文件、请求/实测limits、四个线程变量及单CPU affinity（不要求两次任务落在同一个CPU编号）。这些控制记录先保存后作语义断言。仅内层材料不能证明外层进程退出值；主审仍须直接核对权威h终态exit0、完整原档和成功保全回执，才授权一次 `finalize`。实际监督器在发布前已列入执行清单，Popen紧前重新核期限，独立进程组、零自动重试。90秒child等待、120秒外层deadline accounting、150秒h envelope；父文件I/O和调度并非硬实时。
+ 
+ 每份新文件采用完整write循环、fsync、读回一致。异常后PROCESS、manifest、EXECUTION、完整ZIP与receipt分别尽力执行，不因前一保全失败跳过后续；成功需要原件与最终化全部无错。整个failed ZIP由父监督器按原字加入新输入快照，所以新档包含原失败证据，而非只保留推导摘要。任何权限/磁盘/强杀失败只能保全实际可得前缀，不能声称未完成文件存在。
+--- r2/PROTOCOL.json
++++ r3/PROTOCOL.json
+@@ -73,7 +73,7 @@
+       "32 completed iteration chains and96 retained trial-head/evaluation bindings",
+       "32 actual gradient returns vs retained copies",
+       "five-item preselection menu exact values/head identities",
+-      "fixed CE/index rule applied to saved values only",
++      "CE eligibility + NDU/index selection applied to saved values only",
+       "all five complete joint laws, including offline target correlation and event branch law",
+       "NDU rows from already returned implicit values only",
+       "all costs retained"
+@@ -99,7 +99,22 @@
+     "new_numerical_threshold_adaptation": false,
+     "original_selection_sealed": false,
+     "new_result_status": "RECOVERED_AFTER_ORIGINAL_FAILURE",
+-    "original_job_relabelled_success": false
++    "original_job_relabelled_success": false,
++    "logger_admission": {
++      "required_manifest_members": [
++        "data/RESULT.json",
++        "PROCESS.json",
++        "ADMISSION.json"
++      ],
++      "result": "passed true, role logger, exact source commit and source manifest",
++      "process": "status PASSED, role logger, error null, finalization_errors empty, no FAILURE.json",
++      "manifest": "exact supplied SHA256, every listed member checked, finalization_errors empty",
++      "admission": "same source/CPython version and binary/executable/one CPU/four thread variables/requested and actual limits/zero model imports",
++      "cpu_identity": "one nonnegative integer CPU ID; equality to the later finalizer CPU ID is not required",
++      "controls_saved_before_assert": true,
++      "inner_records_do_not_prove_outer_exit": true,
++      "additional_orchestrator_gate": "Root must directly verify authoritative outer exit0, complete original archive, and successful preservation receipt before authorizing finalize"
++    }
+   },
+   "selection": {
+     "hard_original_CE": 0.5069809708285984,
+--- r2/REPRODUCE.md
++++ r3/REPRODUCE.md
+@@ -7,7 +7,11 @@
+ 1. Run execution/execute_once.py under /usr/bin/python3 -I -S with role logger,
+    --commit ACTUAL_COMMIT --executor-manifest EXACT_EXECUTOR --output FRESH_LOGGER.
+    No archive or model is read in this role.
+-2. Root reviews the first logger result and original archive. Then run the same
++2. Root directly verifies the first logger's authoritative outer exit0, complete
++   original archive and successful preservation receipt. Inner RESULT alone never
++   proves process success. The finalizer also requires manifest-bound PROCESS and
++   ADMISSION with the exact successful source, role, environment and finalization
++   controls described by PROTOCOL. Then run the same
+    executor with role finalize, a fresh output, and --logger-root FRESH_LOGGER/science
+    --logger-manifest SHA_OF_ITS_FILE_MANIFEST.
+ 3. This second role reads only the immutable failed archive named in PLAN_FIXED.
+--- r2/run_recovery.py
++++ r3/run_recovery.py
+@@ -39,6 +39,41 @@
+     actual={name:list(resource.getrlimit(kind)) for name,kind in kinds.items()}
+     affinity=sorted(os.sched_getaffinity(0));os.sched_setaffinity(0,{affinity[0]})
+     return requested,actual,sorted(os.sched_getaffinity(0))
++
++
++def admit_logger(root, expected_manifest, admission, log):
++    files=checked_manifest(root,"FILE_MANIFEST.json",expected_manifest)
++    raw=(root/"FILE_MANIFEST.json").read_bytes()
++    if hashlib.sha256(raw).hexdigest()!=expected_manifest:
++        raise ValueError("The logger manifest changed during admission")
++    manifest=json.loads(raw);records={}
++    for name in ("data/RESULT.json","PROCESS.json","ADMISSION.json"):
++        raw=(root/name).read_bytes()
++        if name not in files or {"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest()}!=files[name]:
++            raise ValueError("A required logger control is not bound by its manifest: "+name)
++        records[name]=json.loads(raw)
++    log.event("logger_qualification_records_before_assert",manifest=expected_manifest,records=records,
++              manifest_finalization_errors=manifest.get("finalization_errors"))
++    prior=records["data/RESULT.json"];process=records["PROCESS.json"];observed=records["ADMISSION.json"]
++    if (manifest.get("finalization_errors")!=[] or process.get("status")!="PASSED"
++            or process.get("role")!="logger" or process.get("error","missing") is not None
++            or process.get("finalization_errors")!=[] or (root/"FAILURE.json").exists()):
++        raise ValueError("The logger process or finalization did not complete successfully")
++    if (prior.get("passed") is not True or prior.get("role")!="logger"
++            or prior.get("source_manifest")!=admission["source_manifest"]
++            or prior.get("source_commit")!=admission["source_commit"]):
++        raise ValueError("Same-source successful logger-only qualification required")
++    fields=("source_commit","source_manifest","python","implementation","executable","python_sha256",
++            "requested_limits","actual_limits","four_thread_variables","numpy_or_model_imports")
++    if observed.get("role")!="logger" or any(observed.get(k)!=admission[k] for k in fields):
++        raise ValueError("The logger source, role, environment or actual limits differ")
++    affinity=observed.get("affinity")
++    if (not isinstance(affinity,list) or len(affinity)!=1 or type(affinity[0]) is not int or affinity[0]<0):
++        raise ValueError("The logger did not bind exactly one actual CPU")
++    # Root separately authorizes actual outer exit0 and the verified complete archive.
++    # These inner records alone cannot establish the outer process exit status.
++    log.event("logger_qualification_admitted",manifest=expected_manifest,
++              outer_exit_and_archive_require_independent_root_authorization=True)
+ 
+ 
+ def finalize(archive,log):
+@@ -112,13 +147,7 @@
+         else:
+             if any(x is None for x in (args.original_archive,args.logger_root,args.logger_manifest)):
+                 raise ValueError("Exact failed archive and logger qualification are required")
+-            checked_manifest(args.logger_root,"FILE_MANIFEST.json",args.logger_manifest)
+-            prior=json.loads((args.logger_root/"data/RESULT.json").read_bytes())
+-            if (prior.get("passed") is not True or prior.get("role")!="logger"
+-                    or prior.get("source_manifest")!=args.source_manifest
+-                    or prior.get("source_commit")!=args.source_commit):
+-                raise ValueError("Same-source successful logger-only qualification required")
+-            log.event("logger_qualification_admitted",manifest=args.logger_manifest)
++            admit_logger(args.logger_root,args.logger_manifest,admission,log)
+             result=finalize(args.original_archive,log)
+         result.update(source_manifest=args.source_manifest,source_commit=args.source_commit,
+                       recovery_wall_seconds=time.monotonic()-ENTERED)
+--- r2/execution/PLAN_FIXED.json
++++ r3/execution/PLAN_FIXED.json
+@@ -39,5 +39,5 @@
+     "finalize"
+   ],
+   "schema": "hepta.head-only.failed-run-recovery.execution.v1",
+-  "source_manifest": "88b8ba2c50557ffd3cf013b5e87a51b01bebe14491ad273f3c6ece660f992b1c"
++  "source_manifest": "61bf61bad372a410534507ba4d9dab47a022e6b433700b27fe29303dc8004913"
+ }

@@ -1,0 +1,42 @@
+--- v1/PREPARE_SOURCE_ONLY_V1.py
++++ v2/PREPARE_SOURCE_ONLY_V2.py
+@@ -11,13 +11,13 @@
+ import zipfile
+ sys.dont_write_bytecode=True
+ PARENT=Path('/home/qian-qi/work/ndu-learned8-native-real-tree-29c21622-20261226-v1/followup_actor72_hard_generation_v1')
+-PACKET_ZIP=PARENT/'MISSING_TEXT_COMPLETE_SOURCE_V1.original.zip'
+-ROOT=Path('/home/qian-qi/work/ndu-missing-text-hard-head-29c21622-20261226-v1')
++PACKET_ZIP=PARENT/'MISSING_TEXT_COMPLETE_SOURCE_V2.original.zip'
++ROOT=Path('/home/qian-qi/work/ndu-missing-text-hard-head-29c21622-20261226-v2')
+ PREP=ROOT.with_name(ROOT.name+'-preparation-v1')
+-ZIP_PIN={'bytes':261179,'sha256':'4e4cd58ef99ca6087fd7787e0ed3b15133f615cd52a651723d2231b86f182666'}
+-PACKET_PIN={'bytes':1043710,'sha256':'26dca85ee979a8faaf8ad0ce0f3450f1fd7fca28c8f6cca044b461b851de8d52'}
+-SOURCE_SHA='d2c04d2b15692a6ec70efd69808042fb2b9f830abec403902ffc21df3b132ac5'
+-EXECUTOR_SHA='80c705874c5624875507eac03589371894be37e80702eb7fea23592c0978bb06'
++ZIP_PIN={'bytes':262681,'sha256':'2c14b3d610c2b5643afcd588ef5b3bd328affe68296aba574294815e0aa64dfe'}
++PACKET_PIN={'bytes':1045843,'sha256':'ce6aa70891c1d6be7d391d8a7444286a590038ee45022beabc899f23803d02ce'}
++SOURCE_SHA='9a8a5a8c2d237d222bc414ee18f494d16e32af3012bc84a0d6a3b6bdb894e504'
++EXECUTOR_SHA='3e718686b66bcd124b900b9e4266eadb92f7b0d16334c5ed6efca62db01a4be0'
+ START=time.monotonic()
+ 
+ def identity(b):return {'bytes':len(b),'sha256':hashlib.sha256(b).hexdigest()}
+@@ -70,7 +70,7 @@
+     ROOT.mkdir(parents=False,exist_ok=False)
+     put(ROOT/'SOURCE_PACKET.original.json',raw)
+     for field,folder,mfname,mfsha,wanted_count in (
+-        ('source_files','source','SOURCE_MANIFEST.json',SOURCE_SHA,91),
++        ('source_files','source','SOURCE_MANIFEST.json',SOURCE_SHA,92),
+         ('executor_files','execution','EXECUTOR_MANIFEST.json',EXECUTOR_SHA,5)):
+         supplied=packet[field]
+         if len(supplied)!=wanted_count:raise ValueError('Exact frozen file membership')
+@@ -91,8 +91,8 @@
+         put(ROOT/name,packet['extra_files'][name].encode())
+     after={name:identity((ROOT/name).read_bytes()) for name in rows}
+     dump(PREP/'SOURCE_AFTER.json',after)
+-    if after!=rows or len(parsed)!=71:raise ValueError('All96 originals and71 AST/compile checks')
+-    report={'passed':True,'schema':'ndu.missing-text.static-preparation.v1','root':str(ROOT),
++    if after!=rows or len(parsed)!=71:raise ValueError('All97 originals and71 AST/compile checks')
++    report={'passed':True,'schema':'ndu.missing-text.static-preparation.v2','root':str(ROOT),
+         'packet':PACKET_PIN,'packet_zip':ZIP_PIN,'source_manifest_sha256':SOURCE_SHA,
+         'executor_manifest_sha256':EXECUTOR_SHA,'files':rows,'AST_compile_only_paths':parsed,
+         'files_count':len(rows),'AST_compile_count':len(parsed),'candidate_imports':0,

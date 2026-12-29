@@ -1,0 +1,264 @@
+{
+  "Git_writes": 0,
+  "H_calls": 0,
+  "archive_containers": 92,
+  "body_bytes": 3694248,
+  "body_count": 118,
+  "budget_saved_output_checks": {
+    "actual_child_cpu_seconds": 5.420619,
+    "actual_wall_seconds": 5.61575341400021,
+    "all_input_words_and_outcome_aggregates_read": true,
+    "comparisons": [
+      {
+        "available": true,
+        "candidate": "budget_constant_horizon",
+        "interpretation": "descriptive paired finite-population comparison; no tuned winner or significance claim",
+        "losses": 12,
+        "mean_cost_difference": -0.0008856166893842065,
+        "median_cost_difference": 0.03061184560198711,
+        "reference": "zero",
+        "ties": 0,
+        "wins": 4
+      },
+      {
+        "available": true,
+        "candidate": "budget_constant_horizon",
+        "interpretation": "descriptive paired finite-population comparison; no tuned winner or significance claim",
+        "losses": 3,
+        "mean_cost_difference": -0.029083643037934113,
+        "median_cost_difference": -0.03086912351811845,
+        "reference": "parent_compact",
+        "ties": 0,
+        "wins": 13
+      },
+      {
+        "available": true,
+        "candidate": "budget_constant_horizon",
+        "interpretation": "descriptive paired finite-population comparison; no tuned winner or significance claim",
+        "losses": 3,
+        "mean_cost_difference": -0.08684528115183998,
+        "median_cost_difference": -0.08524838079133014,
+        "reference": "observed_pd",
+        "ties": 0,
+        "wins": 13
+      },
+      {
+        "available": true,
+        "candidate": "budget_constant_horizon",
+        "interpretation": "descriptive paired finite-population comparison; no tuned winner or significance claim",
+        "losses": 1,
+        "mean_cost_difference": -0.04438087990201496,
+        "median_cost_difference": -0.028038879550870976,
+        "reference": "paced_pd",
+        "ties": 0,
+        "wins": 15
+      },
+      {
+        "available": true,
+        "candidate": "paced_pd",
+        "interpretation": "descriptive paired finite-population comparison; no tuned winner or significance claim",
+        "losses": 12,
+        "mean_cost_difference": 0.04349526321263075,
+        "median_cost_difference": 0.0706844998706706,
+        "reference": "zero",
+        "ties": 0,
+        "wins": 4
+      },
+      {
+        "available": true,
+        "candidate": "paced_pd",
+        "interpretation": "descriptive paired finite-population comparison; no tuned winner or significance claim",
+        "losses": 10,
+        "mean_cost_difference": 0.01529723686408085,
+        "median_cost_difference": 0.013949520843140419,
+        "reference": "parent_compact",
+        "ties": 0,
+        "wins": 6
+      },
+      {
+        "available": true,
+        "candidate": "parent_compact",
+        "interpretation": "descriptive paired finite-population comparison; no tuned winner or significance claim",
+        "losses": 12,
+        "mean_cost_difference": 0.02819802634854991,
+        "median_cost_difference": 0.05893862915186752,
+        "reference": "zero",
+        "ties": 0,
+        "wins": 4
+      }
+    ],
+    "complete_saved_trajectories": 80,
+    "mean_costs": {
+      "budget_constant_horizon": 0.168090669640927,
+      "observed_pd": 0.254935950792767,
+      "paced_pd": 0.21247154954294195,
+      "parent_compact": 0.1971743126788611,
+      "zero": 0.1689762863303112
+    },
+    "new_control_or_plant_calls": 0,
+    "physical_equation_recomputed": false,
+    "saved_steps": 5120,
+    "source_pins": [
+      {
+        "body_available_in_two_reviews": true,
+        "sha256": "9cbe03abfb79acf7a00991c7f9b1f867bd08253b2aa647bd81bb50b2fd44b57f",
+        "source": "artifacts.py"
+      },
+      {
+        "body_available_in_two_reviews": true,
+        "sha256": "99e9fcfe085e88dfb8f3fb374700bf8c815d05f3874ffce51bf810cf023b64d5",
+        "source": "budget_controller.py"
+      },
+      {
+        "body_available_in_two_reviews": true,
+        "sha256": "3832c3b2762b436220c30c4eb8d5ebc7d41c11250874d2082f5fcaa235f44623",
+        "source": "budget_task.py"
+      },
+      {
+        "body_available_in_two_reviews": true,
+        "sha256": "cc86e1a096c8e0efb6d6005b01ff40e62190184a649b282b4a8ff48629dfe9d3",
+        "source": "cell_task.py"
+      },
+      {
+        "body_available_in_two_reviews": false,
+        "sha256": "4fd485899506d38ce8f35cd2080a186d55eeb1c179dcf06212a255327f87a5fa",
+        "source": "compact.py"
+      },
+      {
+        "body_available_in_two_reviews": true,
+        "sha256": "acf21ea1c4a4a24e0b2e9a7f745bd991567d0a57711fcfe2484edc764748fccd",
+        "source": "hcsn_adapter.py"
+      },
+      {
+        "body_available_in_two_reviews": false,
+        "sha256": "cd2572443d641e6f25f21bed336b62f7092391b8de53906c6587036fdcb0159a",
+        "source": "model.py"
+      },
+      {
+        "body_available_in_two_reviews": true,
+        "sha256": "12aeb4971c218335f5e5bee937245fa1b2cb66c2185e489c7bff894ea699b28a",
+        "source": "plant_task.py"
+      },
+      {
+        "body_available_in_two_reviews": false,
+        "sha256": "d27c7b6571ca36094a1cfaab5feb14cf2f239966c021a359c893332893785d3c",
+        "source": "program.py"
+      }
+    ]
+  },
+  "checks": 15697,
+  "expanded_member_bytes": 7440699,
+  "failed_checks": 0,
+  "finite_saved_output_checks": {
+    "0.1B": {
+      "edit_saved_state_change": 0.10634011288444006,
+      "field_pairs": 23716,
+      "field_saved_max": 0.0006438806360454796,
+      "full_56_trajectory_arrays_not_in_pinned_delta": true,
+      "manifest_counts": {
+        "buffer_scalars": 0,
+        "chunks": 10,
+        "materialized_scalars": 99550567,
+        "nonzero_buffer_scalars": 0,
+        "nonzero_parameter_scalars": 97599838,
+        "parameter_scalars": 99550567,
+        "physical_bytes": 398203548
+      },
+      "trajectory_claim_only": 0.0002671999467471764
+    },
+    "0.5B": {
+      "edit_saved_state_change": 0.10634020839554881,
+      "field_pairs": 23716,
+      "field_saved_max": 0.0002712235038417332,
+      "full_56_trajectory_arrays_not_in_pinned_delta": true,
+      "manifest_counts": {
+        "buffer_scalars": 0,
+        "chunks": 38,
+        "materialized_scalars": 498550119,
+        "nonzero_buffer_scalars": 0,
+        "nonzero_parameter_scalars": 492072815,
+        "parameter_scalars": 498550119,
+        "physical_bytes": 1994205340
+      },
+      "trajectory_claim_only": 0.0001771099910348184
+    },
+    "1B": {
+      "edit_saved_state_change": 0.10634017844305388,
+      "field_pairs": 23716,
+      "field_saved_max": 0.00018853204939178747,
+      "full_56_trajectory_arrays_not_in_pinned_delta": true,
+      "manifest_counts": {
+        "buffer_scalars": 0,
+        "chunks": 66,
+        "materialized_scalars": 998191653,
+        "nonzero_buffer_scalars": 0,
+        "nonzero_parameter_scalars": 987235272,
+        "parameter_scalars": 998191653,
+        "physical_bytes": 3992775060
+      },
+      "trajectory_claim_only": 0.00011610379557280837
+    },
+    "sparse": {
+      "exact_untouched_rows": 1846,
+      "new_rule_evaluations": 0,
+      "saved_max_error": 1.8041124150158794e-16,
+      "saved_pairs": 27636,
+      "saved_state_change": 0.1315242087632763
+    }
+  },
+  "fixed_main": "0b508458f7fa0d5b6ac3345eae5100e21929410f",
+  "inventory_checks": {
+    "budget_controller_checkpoint": {
+      "buffer_scalars": 1,
+      "chunks": 3,
+      "materialized_scalars": 325,
+      "nonzero_buffer_scalars": 1,
+      "nonzero_parameter_scalars": 324,
+      "parameter_scalars": 324,
+      "physical_bytes": 1684
+    },
+    "compact_checkpoint": {
+      "buffer_scalars": 0,
+      "chunks": 5,
+      "materialized_scalars": 1438,
+      "nonzero_buffer_scalars": 0,
+      "nonzero_parameter_scalars": 163,
+      "parameter_scalars": 1438,
+      "physical_bytes": 6392
+    },
+    "sparse_qualification/sparse_program": {
+      "buffer_scalars": 9,
+      "chunks": 12,
+      "materialized_scalars": 69,
+      "nonzero_buffer_scalars": 8,
+      "nonzero_parameter_scalars": 23,
+      "parameter_scalars": 60,
+      "physical_bytes": 1812
+    }
+  },
+  "json_documents_parsed": 74,
+  "native_model_or_CI_calls": 0,
+  "new_candidate_imports": 0,
+  "npy_arrays_fully_decoded": 919,
+  "output_pins": {
+    "ARCHIVE_INDEX.json": {
+      "bytes": 224228,
+      "sha256": "0bb0f0894fd90c751f078ab47e36fedd75f7f2f1091419f7855a86b5f91d501a"
+    },
+    "CHECKS.json": {
+      "bytes": 2677819,
+      "sha256": "37e81613881e34d39f31208aa68523b8ec0eee6e274274673eb15806604932d0"
+    },
+    "JSON_INDEX.json": {
+      "bytes": 91190,
+      "sha256": "e7a7a0bcb3922ac7baaa01cf9b6e2deb100b3dade4d976c6b0820d2b52641361"
+    },
+    "NPY_INDEX.json": {
+      "bytes": 529549,
+      "sha256": "fb47c046d85070b87775083002bd318e92bb371c94e04db962f31f2089128220"
+    }
+  },
+  "passed": true,
+  "schema": "runtime-hia.saved-main-evidence-review.v1",
+  "scope": "Original byte/CRC/type and saved scalar/aggregate readback only; no numerical candidate, reference trajectory or generator rerun."
+}

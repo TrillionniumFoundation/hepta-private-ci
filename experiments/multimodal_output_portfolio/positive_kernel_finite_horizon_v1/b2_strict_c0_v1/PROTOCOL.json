@@ -1,0 +1,138 @@
+{
+  "common_box": {
+    "lower": "-7/20",
+    "strict_gate": "min(normalized weights)*dx^2-2*A*27/20>0",
+    "upper": "1"
+  },
+  "context_matrix": {
+    "arms": [
+      "baseline",
+      "shared"
+    ],
+    "child_references": [
+      "retained_child_words",
+      "canonical_saved_hard_children"
+    ],
+    "mathematical_log_two_is_not_a_reconstructed_machine_log_word": true,
+    "probabilities": [
+      "1/2",
+      "1/2"
+    ],
+    "row_semantics": [
+      "raw_row_interval",
+      "normalized_row_interval"
+    ]
+  },
+  "fixed_matrix": {
+    "C0_requests": 35,
+    "C0_returns": 34,
+    "LSE_breakdown": {
+      "equal_context_endpoints": 16,
+      "mathematical_log_two": 1,
+      "row_action_endpoints": 16,
+      "row_mass": 4
+    },
+    "bisections_per_target": 192,
+    "child_references_per_record": 2,
+    "equal_context_references": 8,
+    "expected_C0_rejections": 1,
+    "inverse_targets": 68,
+    "models_native_targets_score_Qhat_calls": 0,
+    "polynomial_evaluations": 13328,
+    "row_references": 8,
+    "saved_record_count": 16,
+    "strict_exp_point_calls": 34,
+    "strict_logsumexp_calls": 37,
+    "synthetic_groups": 4,
+    "total_bisection_midpoints": 13056
+  },
+  "intended_outputs": [
+    "COMPLETE_STUDY_RETURN.json",
+    "RESULT.json",
+    "FAILED.original.json",
+    "ACTUAL_COUNTERS.json",
+    "CHECKS_PREFIX.json",
+    "COMPLETED_PREFIX.json",
+    "INPUT_SOURCE_BEFORE.json",
+    "INPUT_SOURCE_AFTER.json",
+    "RETAINED_INDEX.json",
+    "ACTUAL.original.zip",
+    "ARCHIVE_READBACK.json"
+  ],
+  "original_result": {
+    "bytes": 1311551,
+    "sha256": "1087489704c9458949bfd828160d1c575c705ce95582bd3bec87ab4aa653604a"
+  },
+  "resources": {
+    "AS_bytes": 536870912,
+    "CPU_soft_hard_seconds": [
+      40,
+      45
+    ],
+    "child_wall_seconds": 55,
+    "outer_archive_and_full_readback_outside_child_wall": true,
+    "resource_completeness_not_yet_measured": true,
+    "retained_child_total_cap_bytes": 33554432,
+    "retained_single_file_cap_bytes": 8388608
+  },
+  "retention": {
+    "all_exp_and_LSE_requests_returns": "one complete file per API request and return, before subsequent checks",
+    "bisection": "initial request/initial polynomial values/final complete return; no claim of all internal midpoint locals retained",
+    "complete_study_return_before_final_count_assert": true,
+    "core": "domain,score,lower inverse,upper inverse,complete forward retained before checks",
+    "create_only": true,
+    "full_original_input": "INPUT_RESULT.original.json",
+    "full_prefix_on_failure": true,
+    "no_automatic_retry": true,
+    "stdout_stderr_source_before_after_and_zip": "unchanged reviewed run_once.py"
+  },
+  "schema": "ndu.b2.strict-c0.protocol.v1",
+  "source_preparation": {
+    "AST_compile_only": true,
+    "candidate_functions_or_intervals_executed": 0,
+    "candidate_imports": 0,
+    "original_B2_science_replayed": false
+  },
+  "source_semantics": {
+    "Qhat_inference": false,
+    "Stop_precritic": "saved external[0]+critic",
+    "canonical_children": "saved external net fractions + current + dynamic + critic; terminal remains subtracted",
+    "coefficient_projection": "public JSON -> reencoded F64 -> exact Fraction, never original typed recovery",
+    "context_machine_log_word": null,
+    "global_gap_includes_unknown_context_mass_shift": true,
+    "historical_actions_routing": "exact preserved <f8 array bytes",
+    "historical_scalar_net": "public JSON F64 projection",
+    "new_target_release": false,
+    "uniform_operator_error": false,
+    "whole_IEEE_graph_bound": false
+  },
+  "status": "SOURCE_ONLY_AWAITING_ROOT_REVIEW_AND_ONE_RUN",
+  "strict_bounds": {
+    "adaptive_retry_or_bit_increase": false,
+    "bisection_steps": 192,
+    "exp_argument_domain": "[-64,64]",
+    "exp_source_sha256": "c5bdcc79d8f3de0c5a61bb7ed599642437dbdcdab62ed31d51e94d9759e96a37",
+    "outward_bits": 192,
+    "rational_input_and_explicit_polynomial_bit_budget": 32768,
+    "root_width_gate": "1/2^160",
+    "series_terms": 64
+  },
+  "synthetic_cases": [
+    {
+      "id": "S01",
+      "meaning": "constant children F(1/4)=561/2048 with rho3/32,kappa1/32,A3/16; independent exact root1/4; Z0 and zero risk"
+    },
+    {
+      "id": "S02",
+      "meaning": "raw weights1,2; children1/8,3/8; rho1/8,kappa0,A0; independent mean7/24 and root7/27"
+    },
+    {
+      "id": "S03",
+      "meaning": "square interval[-1/8,1/4] must be[0,1/16]"
+    },
+    {
+      "id": "S04",
+      "meaning": "weights1/10000,9999/10000, increments-1,1, children0,1, A1/4; exact whole-box rejection before exp"
+    }
+  ]
+}

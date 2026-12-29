@@ -1,0 +1,25 @@
+# HIA 数值边界接 GC 的限定独立源审
+
+结论：**ADMIT_NARROW_SOURCE_ONLY_WITH_OUTER_PREMISES**。在下述限定源码范围未发现确定的接线执行阻断。不是8点新HIA资格、完整新GC normal或完整端到端训练通过；0候选/算子/reader/native/H调用。
+
+## 范围与原字
+
+固定源MF a54030d29784b945aef3f61ab0322601537130c868b76132019fc1ec6299e986。36个payload逐字SHA核对；20个Python文件仅AST/compile。语义全文读`gc_hia_port`、`hia_law_client`、`modal_hia_adapter`、原GC objective/reverse与新imports，以及旧`mm4_live_reverse._native_reverse`、接口/根入口说明。原始文件随本报告保存。没有把对origin/boundary_replay仅身份核对计为完整语义peer。
+
+两份新GC文件确实只有已声明imports差分：native/client名称及reverse对新objective的引用。原terminal前收费、current/dynamic外扣、critic后扣、raw J与normalized H结构没有移动。`coefficient_bars_diagnostic`未重复加入state，原native.full_state已包含偏好链；raw/output两种bar、同parent/readout/initial/input路径均沿原GC原字。
+
+## 成功路径的闭合
+
+两个真实role registration，16次invoke各request/return，48个完整borrowed buffer，8primal/8pullback，1client terminal，8组host scalar request/return与8组host reverse request/return，合计131。`HIARecorder`先计观察到的callback，再调用实际capture；只有capture返回后计durable，成功要求两计数完全相同。底层capture的真实完整ACK/硬截止仍为caller前提。
+
+client不使用旧Rust HELLO/QUIT。每次public invoke校验真实service、lease/build/Core/image/current installation和三buffer身份，readonly输入逐字相等；linearize保存原实际176B tape，VJP绑定其handle/token/两实际seed，用同tape传入新的实际invoke。旧GC反向helper只是`adapter.pullback`的保全包装，没有暗中再次要求Rust类，因此新adapter不会在该helper处遇到旧type门。
+
+只有J列经过8次C0 VJP；四H沿原event/CE路径，不能把五列记成40次native VJP。新reverse保留每行center_reverse+真实packet context、一次消费、同图五列和16个active context；没有重复重新LINEARIZE以伪造VJP。8contexts/16numeric的完成检查与这些调用点相符。
+
+## 生命周期与尚需外层承担的条件
+
+成功reverse的原finally释放其actual GC active contexts；随后client.close保全新issuer terminal，不等于root公共lease release。异常路径分别尝试graph finish和client.abort，即使graph清理失败也继续尝试terminal，并保留primary和次要失败注释。若client构造尚未完成或objective.evaluate尚未返回GraphTape，wrapper尚无可finish的tape：此时上游caller仍须释放其已经生成、作为参数传入的live rows，并在root finally释放其拥有的HIA leases。这是未来完整outer必须明写的ownership前提，本窄审不把库包装器冒称覆盖所有生成阶段清理。
+
+当前库没有完整新normal/全图saved-reader/同host环境与资源封口，原58b6的Rust71callback完成门也不能套到131callback新图。ROOT_ENTRY已把这些范围分开；实际接入时必须有新caller身份、完整normal、保全与lease释放原件。source_bytes的Core结构核对不构成独立all-input lowering refinement。
+
+R3/C3旧实际只说明其各自有限资格；本包里的8点新HIA forward+mixed-seed reverse尚需根真实执行，不能用旧PASS替代。费用仍为原规范tariff，不是HIA部署硬件计费，也没有速度或全400state原生实现结论。

@@ -1,0 +1,143 @@
+--- v1/source/NATIVE_CALLBACK_REVISION_ZH.md
++++ v2/source/NATIVE_CALLBACK_REVISION_ZH.md
+@@ -0,0 +1,9 @@
++# 独立 v2：补齐已存在的 80 条原生标量返回记录
++
++原完整 v1 包 `26dca85ee979a8faaf8ad0ce0f3450f1fd7fca28c8f6cca044b461b851de8d52` 保留。它只有本机 71 AST/compile，科学、LP、codec、模型与资格实际运行均为 0。远端仅已成功镜像其完整源 ZIP 和静态准备程序；静态请求文件写入遇到 MCP timeout，写入状态 UNKNOWN，未调用任何 v1 process_start。旧准备程序不会启动。
++
++独立 peer 在只读源码时发现：`NativeClient` 本身的启动两条、HELLO/40 LINEARIZE/QUIT 各两条及终止一条，共 87 条；`NativeWeightedAdapter.forward` 每个 40 标量还通过同一个 `client.retain` 发出 `native_c0_scalar` 请求与完整返回各一条，另有 80 条。实际成功所需原生回调应为 167。原 v1 读回器的 87 会在科学返回和记录 close 后造成错误拒绝，不能用它首次跑科学。
++
++本 v2 仅把 `runner/mth_artifacts.py` 的两个 87 改为 167，以及外层成功门、协议的捕获数量和身份/目录/key。1063 个包装算子、两次 LP、46 bundle/184 payload、40 LINEARIZE、40 cubic、0 VJP/FD/encoder/QVI/compile、全部数学、费用、求解器配置、阈值和资源不变。两个纯 DP 的回调为 10；训练 DP 回调数为 `n0+n1+6`；其他 major 为 19、reference 为 1。因此完整 capture 数为 `2*1063+19+10+1+167+(n0+n1+6)=2329+n0+n1<=2455`，另两个最终事件，frame 数最多 2457。
++
++所有 167 条均由原适配器/worker 实际回调保留，不合并、不滤掉 80 条、不补造返回。原 NativeClient 和 NativeWeightedAdapter 字节完全不变。这里只修既定完整保全的准入计数；不增加科学调用或资格矩阵。数学 schema 仍为 v1，来源修订显式为 2，以新的 create-only 根目录及正常 key 区分。实际首跑仍须根完整源码审阅、发布和单次授权。
+--- v1/source/PROTOCOL.json
++++ v2/source/PROTOCOL.json
+@@ -1,10 +1,10 @@
+ {
+-  "capture_formula": "2249 + original_observed_text_byte_length_row8 + original_observed_text_byte_length_row9",
+-  "capture_max": 2375,
++  "capture_formula": "2329 + original_observed_text_byte_length_row8 + original_observed_text_byte_length_row9",
++  "capture_max": 2455,
+   "environment_discovery_sha256": "5eb73a19054aed08ccc23776c65108ea8f8065cf5a699e33314ed573dcc0806b",
+   "events": 2,
+   "fees": "original exact15/16/34/52 tariff + original once extra-root F64; same root setup/copy; not hardware calibrated",
+-  "frames_max": 2377,
++  "frames_max": 2457,
+   "hard_reference_binding_sha256": "b2c84882dde19822e83157ace82377f4bd8cb74a313d9a68cd5381edb8b071dc",
+   "matrix": {
+     "DP": 2,
+@@ -73,7 +73,7 @@
+   "outcomes": "LP/margin/code refusal keeps original owner without retry; actual fixed matrix still completes",
+   "preparation_scope": "AST/compile only; no candidate import/LP/head/codec/score/native/model in preparation",
+   "profile": "ndu.missing-text.shared-hard-head.n2.v1",
+-  "profile_root": "/home/qian-qi/work/ndu-missing-text-hard-head-29c21622-20261226-v1",
++  "profile_root": "/home/qian-qi/work/ndu-missing-text-hard-head-29c21622-20261226-v2",
+   "resources": {
+     "address_space_bytes": 2147483648,
+     "archive_bytes": 805306368,
+@@ -91,6 +91,7 @@
+   "retention": "all1063 request/actual return graphs; all DP rows/solver fields/native word requests and returns; return before assert",
+   "schema": "ndu.missing-text.protocol.v1",
+   "scientific_success_not_gain": "all results preserved regardless of improvement; no automatic deployment",
++  "source_revision": 2,
+   "strong_controls": [
+     "original static",
+     "same proposed owner static",
+--- v1/source/SOURCE_MANIFEST.json
++++ v2/source/SOURCE_MANIFEST.json
+@@ -4,9 +4,13 @@
+       "bytes": 22723,
+       "sha256": "5505939814d07f3804cb05c0013e11610826c68181c75e9ed7cd573bfba8e8df"
+     },
++    "NATIVE_CALLBACK_REVISION_ZH.md": {
++      "bytes": 1890,
++      "sha256": "5b99658bda29e24aa73a311ebccd6a299b51fddd5386cfe279a957f5b8bcffc1"
++    },
+     "PROTOCOL.json": {
+-      "bytes": 3518,
+-      "sha256": "05378368bd1632d8757fa9d01089de03e09031d5f8f8535efc29477501de4026"
++      "bytes": 3542,
++      "sha256": "ff5cac795b66ad7bc79b884f424e478656b2c90e1ebacbdcb6e3944bb2f2f052"
+     },
+     "SAVED_TEXT_BOTTLENECK_BOUNDS.json": {
+       "bytes": 2511,
+@@ -349,8 +353,8 @@
+       "sha256": "f2e11272bad8d9d7abaa914731da15424b012e9481644dca999f6f3d42691c89"
+     },
+     "runner/mth_artifacts.py": {
+-      "bytes": 10937,
+-      "sha256": "07fa5c70b0bd95df7e291438774b292225e44e49f6dd4440a53f7305c67c0b48"
++      "bytes": 10939,
++      "sha256": "cd270d5a5a5b90ce2fd7a3145f6a1b7877cf65d0d458f8d17530433b01577f71"
+     },
+     "runner/mth_environment.py": {
+       "bytes": 5621,
+--- v1/source/runner/mth_artifacts.py
++++ v2/source/runner/mth_artifacts.py
+@@ -71,7 +71,7 @@
+     callbacks=meter.callbacks
+     if (set(callbacks)!={"pure_DP_stage","reference_original","alignment_stage","native_original"}
+             or len(callbacks["pure_DP_stage"])!=10 or len(callbacks["reference_original"])!=1
+-            or len(callbacks["native_original"])!=87 or len(meter.major)!=19):
++            or len(callbacks["native_original"])!=167 or len(meter.major)!=19):
+         raise ValueError("Fixed callback/major inventory")
+     # Alignment callback lengths depend only on the two original input lengths.
+     # These are bound by the admitted original observed packets, never by a new
+@@ -79,7 +79,7 @@
+     expected_alignment=len(callbacks["alignment_stage"])
+     if not 6<=expected_alignment<=132:
+         raise ValueError("Two finite input-byte DP row sequences")
+-    expected_captures=2*sum(EXPECTED.values())+19+10+1+87+expected_alignment
++    expected_captures=2*sum(EXPECTED.values())+19+10+1+167+expected_alignment
+     if (len(names)!=expected_captures or len(set(names))!=len(names)
+             or close["status"]!="ACKNOWLEDGED_COMPLETE" or close["error"] is not None
+             or close["storage_failed"] is not False
+--- v1/execution/EXECUTOR_MANIFEST.json
++++ v2/execution/EXECUTOR_MANIFEST.json
+@@ -2,7 +2,7 @@
+   "files": {
+     "PLAN.json": {
+       "bytes": 803,
+-      "sha256": "c3bc3ade32cd647e2afcf17eda4548f3759bd9fa54200794f88e54394d1f746b"
++      "sha256": "6e74a7f8177046542999c35dea0bc0cb2cdfdaa4ebca0d4a8406c214acab9c0b"
+     },
+     "actor72_io.py": {
+       "bytes": 10177,
+@@ -14,7 +14,7 @@
+     },
+     "mth_success.py": {
+       "bytes": 6143,
+-      "sha256": "77732c5c3e3943a5e8fdd98e4253141f6ef957fb09a413723e3712b71a9e9fbb"
++      "sha256": "9eb9f538b8b84953e5828cde708c0f1238606b17c4517be3726e1d883c81115d"
+     }
+   },
+   "schema": "ndu.missing-text.executor-manifest.v1"
+--- v1/execution/PLAN.json
++++ v2/execution/PLAN.json
+@@ -2,7 +2,7 @@
+   "automatic_retry": false,
+   "new_compile_runs": 0,
+   "one_normal_once_only": true,
+-  "profile_root": "/home/qian-qi/work/ndu-missing-text-hard-head-29c21622-20261226-v1",
++  "profile_root": "/home/qian-qi/work/ndu-missing-text-hard-head-29c21622-20261226-v2",
+   "resources": {
+     "address_space_bytes": 2147483648,
+     "archive_bytes": 805306368,
+@@ -20,5 +20,5 @@
+   "schema": "ndu.missing-text.execution.v1",
+   "science_entry": "runner/run_missing_text.py",
+   "science_requires_root_publication": true,
+-  "source_manifest_sha256": "d2c04d2b15692a6ec70efd69808042fb2b9f830abec403902ffc21df3b132ac5"
++  "source_manifest_sha256": "9a8a5a8c2d237d222bc414ee18f494d16e32af3012bc84a0d6a3b6bdb894e504"
+ }
+--- v1/execution/mth_success.py
++++ v2/execution/mth_success.py
+@@ -33,7 +33,7 @@
+             or readback["actual_return_roles"]!=expected or readback["actual_return_count"]!=total
+             or readback["passed"] is not True or result["complete_return_readback"]!=readback):
+         raise ValueError("Actual/recorded/durable operation ledgers and original-readback agreement")
+-    if (not 2249<=readback["capture_count"]<=2375 or readback["events"]!=2
++    if (not 2329<=readback["capture_count"]<=2455 or readback["events"]!=2
+             or readback["frames"]!=readback["capture_count"]+2
+             or close["status"]!="ACKNOWLEDGED_COMPLETE" or close["error"] is not None
+             or close["storage_failed"] is not False

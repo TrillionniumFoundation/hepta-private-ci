@@ -1,0 +1,7 @@
+# Isolated numerical closure, not the complete repository workspace.
+set working-directory := "codex-rs"
+set positional-arguments
+fmt:
+    python3 ../scripts/format_sensitivity_projection.py
+test *args:
+    RUST_MIN_STACK=8388608 NEXTEST_PROFILE=local python3 ../scripts/run-nextest.py "$@"

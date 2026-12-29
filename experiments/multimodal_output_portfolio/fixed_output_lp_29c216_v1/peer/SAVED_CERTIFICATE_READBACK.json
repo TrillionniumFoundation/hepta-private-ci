@@ -1,0 +1,665 @@
+{
+  "bases_reenumerated_by_peer": 0,
+  "candidate_calls": 0,
+  "candidate_imports": 0,
+  "certificates": [
+    {
+      "label": "C01",
+      "objective": "1/6",
+      "status": "OPTIMAL",
+      "verified": "Saved primal feasibility, dual stationarity/signs, equality; no LP solve"
+    },
+    {
+      "label": "C02",
+      "objective": "5/8",
+      "status": "OPTIMAL",
+      "verified": "Saved primal feasibility, dual stationarity/signs, equality; no LP solve"
+    },
+    {
+      "label": "C03",
+      "objective": "7/24",
+      "status": "OPTIMAL",
+      "verified": "Saved primal feasibility, dual stationarity/signs, equality; no LP solve"
+    },
+    {
+      "label": "C04",
+      "separators": [
+        {
+          "constraint": 0,
+          "lower": "1/2",
+          "upper": "1/4"
+        }
+      ],
+      "status": "INFEASIBLE"
+    },
+    {
+      "label": "C05",
+      "objective": "1/2",
+      "status": "OPTIMAL",
+      "verified": "Saved primal feasibility, dual stationarity/signs, equality; no LP solve"
+    },
+    {
+      "label": "C06",
+      "objective": "5/8",
+      "status": "OPTIMAL",
+      "verified": "Saved primal feasibility, dual stationarity/signs, equality; no LP solve"
+    },
+    {
+      "label": "C07.relaxed",
+      "objective": "1/4",
+      "status": "OPTIMAL",
+      "verified": "Saved primal feasibility, dual stationarity/signs, equality; no LP solve"
+    },
+    {
+      "label": "C07.conservative",
+      "objective": "3/8",
+      "status": "OPTIMAL",
+      "verified": "Saved primal feasibility, dual stationarity/signs, equality; no LP solve"
+    },
+    {
+      "label": "C08.relaxed",
+      "objective": "1/2",
+      "status": "OPTIMAL",
+      "verified": "Saved primal feasibility, dual stationarity/signs, equality; no LP solve"
+    },
+    {
+      "label": "C08.conservative",
+      "separators": [
+        {
+          "constraint": 0,
+          "lower": "5/8",
+          "upper": "1/2"
+        }
+      ],
+      "status": "INFEASIBLE"
+    },
+    {
+      "label": "C09.relaxed",
+      "separators": [
+        {
+          "constraint": 0,
+          "lower": "3/4",
+          "upper": "1/2"
+        }
+      ],
+      "status": "INFEASIBLE"
+    },
+    {
+      "label": "C10",
+      "objective": "5/8",
+      "status": "OPTIMAL",
+      "verified": "Saved primal feasibility, dual stationarity/signs, equality; no LP solve"
+    }
+  ],
+  "check_count": 130,
+  "checks": [
+    {
+      "check": "exact_policy_lp.py:complete_identity",
+      "passed": true
+    },
+    {
+      "check": "qualify_exact_lp.py:complete_identity",
+      "passed": true
+    },
+    {
+      "check": "THEOREM_ZH.md:complete_identity",
+      "passed": true
+    },
+    {
+      "check": "EXACT_QUALIFICATION.original.json:complete_identity",
+      "passed": true
+    },
+    {
+      "check": "original:14_distinct_checks",
+      "passed": true
+    },
+    {
+      "check": "original:pass_and_scope",
+      "passed": true
+    },
+    {
+      "check": "original:solver_source_binding",
+      "passed": true
+    },
+    {
+      "check": "C01:saved_enumeration_count",
+      "passed": true
+    },
+    {
+      "check": "C01:status",
+      "passed": true
+    },
+    {
+      "check": "C01:shape",
+      "passed": true
+    },
+    {
+      "check": "C01:nonnegative_mass",
+      "passed": true
+    },
+    {
+      "check": "C01:primal_inequalities",
+      "passed": true
+    },
+    {
+      "check": "C01:policy_reconstruction",
+      "passed": true
+    },
+    {
+      "check": "C01:dual_shape",
+      "passed": true
+    },
+    {
+      "check": "C01:dual_nonnegative",
+      "passed": true
+    },
+    {
+      "check": "C01:dual_stationarity",
+      "passed": true
+    },
+    {
+      "check": "C01:active_equalities",
+      "passed": true
+    },
+    {
+      "check": "C01:exact_global_certificate",
+      "passed": true
+    },
+    {
+      "check": "C01:known_objective",
+      "passed": true
+    },
+    {
+      "check": "C02:saved_enumeration_count",
+      "passed": true
+    },
+    {
+      "check": "C02:status",
+      "passed": true
+    },
+    {
+      "check": "C02:shape",
+      "passed": true
+    },
+    {
+      "check": "C02:nonnegative_mass",
+      "passed": true
+    },
+    {
+      "check": "C02:primal_inequalities",
+      "passed": true
+    },
+    {
+      "check": "C02:policy_reconstruction",
+      "passed": true
+    },
+    {
+      "check": "C02:dual_shape",
+      "passed": true
+    },
+    {
+      "check": "C02:dual_nonnegative",
+      "passed": true
+    },
+    {
+      "check": "C02:dual_stationarity",
+      "passed": true
+    },
+    {
+      "check": "C02:active_equalities",
+      "passed": true
+    },
+    {
+      "check": "C02:exact_global_certificate",
+      "passed": true
+    },
+    {
+      "check": "C02:known_objective",
+      "passed": true
+    },
+    {
+      "check": "C03:saved_enumeration_count",
+      "passed": true
+    },
+    {
+      "check": "C03:status",
+      "passed": true
+    },
+    {
+      "check": "C03:shape",
+      "passed": true
+    },
+    {
+      "check": "C03:nonnegative_mass",
+      "passed": true
+    },
+    {
+      "check": "C03:primal_inequalities",
+      "passed": true
+    },
+    {
+      "check": "C03:policy_reconstruction",
+      "passed": true
+    },
+    {
+      "check": "C03:dual_shape",
+      "passed": true
+    },
+    {
+      "check": "C03:dual_nonnegative",
+      "passed": true
+    },
+    {
+      "check": "C03:dual_stationarity",
+      "passed": true
+    },
+    {
+      "check": "C03:active_equalities",
+      "passed": true
+    },
+    {
+      "check": "C03:exact_global_certificate",
+      "passed": true
+    },
+    {
+      "check": "C03:known_objective",
+      "passed": true
+    },
+    {
+      "check": "C04:saved_enumeration_count",
+      "passed": true
+    },
+    {
+      "check": "C04:analytic_infeasibility_separator",
+      "passed": true
+    },
+    {
+      "check": "C05:saved_enumeration_count",
+      "passed": true
+    },
+    {
+      "check": "C05:status",
+      "passed": true
+    },
+    {
+      "check": "C05:shape",
+      "passed": true
+    },
+    {
+      "check": "C05:nonnegative_mass",
+      "passed": true
+    },
+    {
+      "check": "C05:primal_inequalities",
+      "passed": true
+    },
+    {
+      "check": "C05:policy_reconstruction",
+      "passed": true
+    },
+    {
+      "check": "C05:dual_shape",
+      "passed": true
+    },
+    {
+      "check": "C05:dual_nonnegative",
+      "passed": true
+    },
+    {
+      "check": "C05:dual_stationarity",
+      "passed": true
+    },
+    {
+      "check": "C05:active_equalities",
+      "passed": true
+    },
+    {
+      "check": "C05:exact_global_certificate",
+      "passed": true
+    },
+    {
+      "check": "C05:known_objective",
+      "passed": true
+    },
+    {
+      "check": "C06:saved_enumeration_count",
+      "passed": true
+    },
+    {
+      "check": "C06:status",
+      "passed": true
+    },
+    {
+      "check": "C06:shape",
+      "passed": true
+    },
+    {
+      "check": "C06:nonnegative_mass",
+      "passed": true
+    },
+    {
+      "check": "C06:primal_inequalities",
+      "passed": true
+    },
+    {
+      "check": "C06:policy_reconstruction",
+      "passed": true
+    },
+    {
+      "check": "C06:dual_shape",
+      "passed": true
+    },
+    {
+      "check": "C06:dual_nonnegative",
+      "passed": true
+    },
+    {
+      "check": "C06:dual_stationarity",
+      "passed": true
+    },
+    {
+      "check": "C06:active_equalities",
+      "passed": true
+    },
+    {
+      "check": "C06:exact_global_certificate",
+      "passed": true
+    },
+    {
+      "check": "C06:known_objective",
+      "passed": true
+    },
+    {
+      "check": "C07.relaxed:saved_enumeration_count",
+      "passed": true
+    },
+    {
+      "check": "C07.relaxed:status",
+      "passed": true
+    },
+    {
+      "check": "C07.relaxed:shape",
+      "passed": true
+    },
+    {
+      "check": "C07.relaxed:nonnegative_mass",
+      "passed": true
+    },
+    {
+      "check": "C07.relaxed:primal_inequalities",
+      "passed": true
+    },
+    {
+      "check": "C07.relaxed:policy_reconstruction",
+      "passed": true
+    },
+    {
+      "check": "C07.relaxed:dual_shape",
+      "passed": true
+    },
+    {
+      "check": "C07.relaxed:dual_nonnegative",
+      "passed": true
+    },
+    {
+      "check": "C07.relaxed:dual_stationarity",
+      "passed": true
+    },
+    {
+      "check": "C07.relaxed:active_equalities",
+      "passed": true
+    },
+    {
+      "check": "C07.relaxed:exact_global_certificate",
+      "passed": true
+    },
+    {
+      "check": "C07.relaxed:known_objective",
+      "passed": true
+    },
+    {
+      "check": "C07.conservative:saved_enumeration_count",
+      "passed": true
+    },
+    {
+      "check": "C07.conservative:status",
+      "passed": true
+    },
+    {
+      "check": "C07.conservative:shape",
+      "passed": true
+    },
+    {
+      "check": "C07.conservative:nonnegative_mass",
+      "passed": true
+    },
+    {
+      "check": "C07.conservative:primal_inequalities",
+      "passed": true
+    },
+    {
+      "check": "C07.conservative:policy_reconstruction",
+      "passed": true
+    },
+    {
+      "check": "C07.conservative:dual_shape",
+      "passed": true
+    },
+    {
+      "check": "C07.conservative:dual_nonnegative",
+      "passed": true
+    },
+    {
+      "check": "C07.conservative:dual_stationarity",
+      "passed": true
+    },
+    {
+      "check": "C07.conservative:active_equalities",
+      "passed": true
+    },
+    {
+      "check": "C07.conservative:exact_global_certificate",
+      "passed": true
+    },
+    {
+      "check": "C07.conservative:known_objective",
+      "passed": true
+    },
+    {
+      "check": "C07:ordered_bracket_ratio_and_witness",
+      "passed": true
+    },
+    {
+      "check": "C08.relaxed:saved_enumeration_count",
+      "passed": true
+    },
+    {
+      "check": "C08.relaxed:status",
+      "passed": true
+    },
+    {
+      "check": "C08.relaxed:shape",
+      "passed": true
+    },
+    {
+      "check": "C08.relaxed:nonnegative_mass",
+      "passed": true
+    },
+    {
+      "check": "C08.relaxed:primal_inequalities",
+      "passed": true
+    },
+    {
+      "check": "C08.relaxed:policy_reconstruction",
+      "passed": true
+    },
+    {
+      "check": "C08.relaxed:dual_shape",
+      "passed": true
+    },
+    {
+      "check": "C08.relaxed:dual_nonnegative",
+      "passed": true
+    },
+    {
+      "check": "C08.relaxed:dual_stationarity",
+      "passed": true
+    },
+    {
+      "check": "C08.relaxed:active_equalities",
+      "passed": true
+    },
+    {
+      "check": "C08.relaxed:exact_global_certificate",
+      "passed": true
+    },
+    {
+      "check": "C08.relaxed:known_objective",
+      "passed": true
+    },
+    {
+      "check": "C08.conservative:saved_enumeration_count",
+      "passed": true
+    },
+    {
+      "check": "C08.conservative:analytic_infeasibility_separator",
+      "passed": true
+    },
+    {
+      "check": "C08:unresolved_not_real_infeasible",
+      "passed": true
+    },
+    {
+      "check": "C09.relaxed:saved_enumeration_count",
+      "passed": true
+    },
+    {
+      "check": "C09.relaxed:analytic_infeasibility_separator",
+      "passed": true
+    },
+    {
+      "check": "C09:real_infeasible_within_intervals",
+      "passed": true
+    },
+    {
+      "check": "C10:saved_enumeration_count",
+      "passed": true
+    },
+    {
+      "check": "C10:status",
+      "passed": true
+    },
+    {
+      "check": "C10:shape",
+      "passed": true
+    },
+    {
+      "check": "C10:nonnegative_mass",
+      "passed": true
+    },
+    {
+      "check": "C10:primal_inequalities",
+      "passed": true
+    },
+    {
+      "check": "C10:policy_reconstruction",
+      "passed": true
+    },
+    {
+      "check": "C10:dual_shape",
+      "passed": true
+    },
+    {
+      "check": "C10:dual_nonnegative",
+      "passed": true
+    },
+    {
+      "check": "C10:dual_stationarity",
+      "passed": true
+    },
+    {
+      "check": "C10:active_equalities",
+      "passed": true
+    },
+    {
+      "check": "C10:exact_global_certificate",
+      "passed": true
+    },
+    {
+      "check": "C10:known_objective",
+      "passed": true
+    },
+    {
+      "check": "float_input:saved_refusal",
+      "passed": true
+    },
+    {
+      "check": "zero_exponential_cost:saved_refusal",
+      "passed": true
+    },
+    {
+      "check": "reversed_interval:saved_refusal",
+      "passed": true
+    },
+    {
+      "check": "unnormalized_context:saved_refusal",
+      "passed": true
+    },
+    {
+      "check": "all_saved_LP_records",
+      "passed": true
+    },
+    {
+      "check": "source_unchanged",
+      "passed": true
+    }
+  ],
+  "exp_log_model_target_native_H_Git_calls": 0,
+  "limitations": [
+    "Saved counters are not a per-basis trace; independent optimality uses saved dual witnesses.",
+    "No original launcher/status/full-stream evidence was supplied among these four files.",
+    "Refusal records are read, not rerun; no interval coefficient generation was performed."
+  ],
+  "original_top_level_checks": 14,
+  "passed": true,
+  "read_list": [
+    {
+      "bytes": 6133,
+      "candidate_imported": false,
+      "full_text_read": true,
+      "path": "/workspace/scratch/29c21622cfa1/root_ndu_fixed_output_lp_v1/exact_policy_lp.py",
+      "sha256": "133a7676e898fa7f7ee961d5340fbb7b1cf5f00ea5d226b01e190a4c17f10495"
+    },
+    {
+      "bytes": 4821,
+      "candidate_imported": false,
+      "full_text_read": true,
+      "path": "/workspace/scratch/29c21622cfa1/root_ndu_fixed_output_lp_v1/qualify_exact_lp.py",
+      "sha256": "d5771296ffbee5092b57507b6c02fe16681bde4e6cfe79a98fd58577dac01fc4"
+    },
+    {
+      "bytes": 7855,
+      "candidate_imported": false,
+      "full_text_read": true,
+      "path": "/workspace/scratch/29c21622cfa1/root_ndu_fixed_output_lp_v1/THEOREM_ZH.md",
+      "sha256": "fed23677498f8bbe386f7f9400102685640a1c48c9e7d2f78bef31f2add85a97"
+    },
+    {
+      "bytes": 23734,
+      "candidate_imported": false,
+      "full_text_read": true,
+      "path": "/workspace/scratch/29c21622cfa1/root_ndu_fixed_output_lp_v1/EXACT_QUALIFICATION.original.json",
+      "sha256": "fad1a1b016d0caca9d969b51a3026dec88ea823492e231c7315e4fa026aa1dd6"
+    }
+  ],
+  "reported_feasible_bases": 188,
+  "reported_nonsingular_bases": 1020,
+  "reported_total_bases": 3161,
+  "saved_expected_refusals": 4,
+  "saved_infeasible_returns": 3,
+  "saved_optimal_returns": 9,
+  "saved_solver_returns": 12,
+  "schema": "runtime-hia.fixed-output-lp.saved-certificate-peer.v1",
+  "scope": "Four complete original files; AST/compile only; saved exact linear certificates and metadata",
+  "wall_seconds": 0.023453247998986626
+}

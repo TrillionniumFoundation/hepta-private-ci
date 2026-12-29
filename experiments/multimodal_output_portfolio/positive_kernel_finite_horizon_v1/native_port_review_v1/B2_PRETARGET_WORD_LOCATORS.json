@@ -1,0 +1,186 @@
+{
+  "B2_summary_original": {
+    "bytes": 1311551,
+    "fixed_git": {
+      "blob": "5406719b808a85a3736bffcc10096a9e5b4fb1d8",
+      "commit": "73d8db04659bb8df13aada7ab6f213bc08a90d66",
+      "mode": "100644",
+      "repository_relative_path": "experiments/multimodal_output_portfolio/four_modal_training_20261227/recovery_actual_v2r2/RESULT.original.json"
+    },
+    "id": "B2_RESULT",
+    "line_count": 35385,
+    "path": "/workspace/scratch/29c21622cfa1/hepta-private-ci/experiments/multimodal_output_portfolio/four_modal_training_20261227/recovery_actual_v2r2/RESULT.original.json",
+    "semantic_read_scope": "selected_keys_counts_fee_and_routing_log_metadata_only",
+    "sha256": "1087489704c9458949bfd828160d1c575c705ce95582bd3bec87ab4aa653604a"
+  },
+  "handoff_label": "mm4.stage_a.complete_generation_return",
+  "handoff_receipt": {
+    "capture": "logical_002214_complete",
+    "durable": true,
+    "phase_id": "baseline_generation",
+    "physical_frame": 4279,
+    "sequence": 2214,
+    "sha256": "42eae269d3b2e9d876942f0d07779bb07db43053fc2e0afba07c82cc8b5b4c2a"
+  },
+  "local_full_typed_critic_five_values_confirmed": false,
+  "local_journal_expansion_performed": false,
+  "metadata_only_no_new_target_or_remote_read": true,
+  "phase_original_reference": {
+    "actual_source_process_normal_and_archives_still_required": true,
+    "counts": {
+      "frames": 4283,
+      "logical_returns": 2216,
+      "named_calls": 1028,
+      "native_callbacks": 0,
+      "physical_captures": 4283,
+      "work": {
+        "actor": 16,
+        "actuator": 24,
+        "compose": 48,
+        "critic": 2,
+        "decode": 192,
+        "head4": 18,
+        "initial": 2,
+        "input": 2,
+        "kernel": 16,
+        "q_step": 256,
+        "readout": 18,
+        "routing_policy": 2,
+        "scalar_add": 1828182,
+        "scalar_multiply": 1738630,
+        "serialize": 192,
+        "sigmoid": 10,
+        "tanh": 89552,
+        "visible_check": 192
+      }
+    },
+    "group_close": {
+      "bytes": 564064,
+      "name": "records/GROUP_CLOSE.json",
+      "sha256": "05b353a11fb00294b90a32f80af70024eb41a785ab92215e804e87152bc87b2c"
+    },
+    "journal": {
+      "bytes": 370686412,
+      "name": "records/RETURNS.frames",
+      "sha256": "c4d0da475ff4db8a4e1fd5267ab95a54802da54048705f57c23c5f25b84403fc"
+    },
+    "kind": "full",
+    "logical_index": {
+      "bytes": 1892873,
+      "name": "LOGICAL_INDEX.json",
+      "sha256": "6cadfae62620e05eb9ee931aae0867ca0105baf680935d577c64172e729d77b3"
+    },
+    "payload_seal": {
+      "bytes": 47897,
+      "name": "PAYLOAD_READBACK.json",
+      "sha256": "b0ebb34ebedff456c5f3210540f67c2cc70c9ac775d49af4dea391c2fb6417a1"
+    },
+    "phase_id": "baseline_generation",
+    "phase_root": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/first_generation_q1/science/phases/baseline_generation",
+    "readback": {
+      "bytes": 2118299,
+      "name": "COMPLETE_TYPED_READBACK.json",
+      "sha256": "9cabe208907a37735c215a3b03b899ae6d13b15c091dfb9777d4f60e4a31473f"
+    },
+    "saved_generation": null,
+    "schema": "ndu.modal4.phase-reference.v1",
+    "source_manifest_sha256": "d0001b60af78ef8d1a6e1d873a191f8616f9c83ae0136856d89c3652263c2850",
+    "split_role": "generation_only",
+    "storage_success_only": true
+  },
+  "schema": "ndu.b2.saved-pretarget-word-locators.v1",
+  "scope": "Original pointers and available projections only. No reconstruction of critic values from policy/logs or use of true action values as critic.",
+  "source_field_locations": {
+    "critic_values": "live_handoff.rows[i].critic_return.values, F64 shape (1,5)",
+    "individual_return_labels": [
+      "modal.visible_critic:return",
+      "modal.visible_policy:return"
+    ],
+    "log_policy": "live_handoff.rows[i].policy_return.log_policy, F64 shape (5,)",
+    "policy": "live_handoff.rows[i].policy_return.policy, F64 shape (5,)"
+  },
+  "stage_A_original": {
+    "bytes": 8831,
+    "fixed_git": {
+      "blob": "6cffd4e4d596fe7b7105f71619396dcde5782809",
+      "commit": "73d8db04659bb8df13aada7ab6f213bc08a90d66",
+      "mode": "100644",
+      "repository_relative_path": "experiments/multimodal_output_portfolio/four_modal_training_20261227/generation_A_actual_v2r1/RESULT.original.json"
+    },
+    "id": "B2_STAGE_A_RESULT",
+    "line_count": 232,
+    "path": "/workspace/scratch/29c21622cfa1/hepta-private-ci/experiments/multimodal_output_portfolio/four_modal_training_20261227/generation_A_actual_v2r1/RESULT.original.json",
+    "semantic_read_scope": "metadata_phase_refs_and_capture_locations_only",
+    "sha256": "c18f860c876fbe68aa79c53811051a370187bb0c1970c8fe3ae272d1f0cad040"
+  },
+  "summary_log_word_projections": [
+    {
+      "JSON_pointer": "/study/baseline/local_objectives/0/routing_log_words",
+      "not_pre_target_critic_values": true,
+      "row_index": 0,
+      "saved_projection": {
+        "bytes": 40,
+        "data_hex": "338dedf741c0f9bf338dedf741c0f9bf338dedf741c0f9bf338dedf741c0f9bf338dedf741c0f9bf",
+        "dtype": "<f8",
+        "schema": "ndu.modal4.public-array-words.v1",
+        "sha256": "b0ca7b75bd6e093bf1f8c9ec96a6589e6359d579cf2bc210217b3cb7cce06afa",
+        "shape": [
+          5
+        ],
+        "typed_original_retained_separately": true
+      },
+      "stage": "baseline"
+    },
+    {
+      "JSON_pointer": "/study/baseline/local_objectives/1/routing_log_words",
+      "not_pre_target_critic_values": true,
+      "row_index": 1,
+      "saved_projection": {
+        "bytes": 40,
+        "data_hex": "338dedf741c0f9bf338dedf741c0f9bf338dedf741c0f9bf338dedf741c0f9bf338dedf741c0f9bf",
+        "dtype": "<f8",
+        "schema": "ndu.modal4.public-array-words.v1",
+        "sha256": "b0ca7b75bd6e093bf1f8c9ec96a6589e6359d579cf2bc210217b3cb7cce06afa",
+        "shape": [
+          5
+        ],
+        "typed_original_retained_separately": true
+      },
+      "stage": "baseline"
+    },
+    {
+      "JSON_pointer": "/study/shared/local_objectives/0/routing_log_words",
+      "not_pre_target_critic_values": true,
+      "row_index": 0,
+      "saved_projection": {
+        "bytes": 40,
+        "data_hex": "5cb1862315c9f5bf0d80b94c30bffcbffde813b4ed59fabf60aee316035afabf98697aab045afabf",
+        "dtype": "<f8",
+        "schema": "ndu.modal4.public-array-words.v1",
+        "sha256": "7d292704a2e72af9f68cb47f5da2cbb7d0c244dca619042c7514b7a94a14731f",
+        "shape": [
+          5
+        ],
+        "typed_original_retained_separately": true
+      },
+      "stage": "shared"
+    },
+    {
+      "JSON_pointer": "/study/shared/local_objectives/1/routing_log_words",
+      "not_pre_target_critic_values": true,
+      "row_index": 1,
+      "saved_projection": {
+        "bytes": 40,
+        "data_hex": "be37f0c825d0f5bf988ebe158eb9fcbf3e82e1c46a58fabff6ea89fd7f58fabfb4fd0f8f8158fabf",
+        "dtype": "<f8",
+        "schema": "ndu.modal4.public-array-words.v1",
+        "sha256": "050231050261eaca34e86422fd32427d73be0867d1ba701af98d6b81d8cff79d",
+        "shape": [
+          5
+        ],
+        "typed_original_retained_separately": true
+      },
+      "stage": "shared"
+    }
+  ]
+}

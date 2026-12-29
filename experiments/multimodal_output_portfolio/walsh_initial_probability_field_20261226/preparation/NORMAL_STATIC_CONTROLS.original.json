@@ -1,0 +1,100 @@
+{
+  "schema": "hepta.walsh.actual-static-controls.v1",
+  "request": {
+    "host": "rog",
+    "executable": "/usr/bin/python3.14",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "/home/qian-qi/work/ndu-native-c0-real-tree-integration-29c21622-20261226-v1/WALSH_STATIC_PREPARE_V1.py",
+      "/home/qian-qi/work/ndu-native-c0-real-tree-integration-29c21622-20261226-v1/WALSH_OPERATOR_QUALIFICATION_SOURCE_PACKET_V1.json",
+      "db2020d8d7664b29d6b550dd1f1d578137d403cba139cd610a5fe4969602625d"
+    ],
+    "cwd": "/home/qian-qi/work/ndu-native-c0-real-tree-integration-29c21622-20261226-v1",
+    "env": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "timeout_seconds": 60,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 1073741824,
+    "nice": 15,
+    "idempotency_key": "ndu-walsh-initial-source-static-q1-29c216-20261226"
+  },
+  "start": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-I\",\n      \"-S\",\n      \"-B\",\n      \"/home/qian-qi/work/ndu-native-c0-real-tree-integration-29c21622-20261226-v1/WALSH_STATIC_PREPARE_V1.py\",\n      \"/home/qian-qi/work/ndu-native-c0-real-tree-integration-29c21622-20261226-v1/WALSH_OPERATOR_QUALIFICATION_SOURCE_PACKET_V1.json\",\n      \"db2020d8d7664b29d6b550dd1f1d578137d403cba139cd610a5fe4969602625d\"\n    ],\n    \"created_unix_ms\": 1798312303332,\n    \"cwd\": \"/home/qian-qi/work/ndu-native-c0-real-tree-integration-29c21622-20261226-v1\",\n    \"env_keys\": [\n      \"MKL_NUM_THREADS\",\n      \"NUMEXPR_NUM_THREADS\",\n      \"OMP_NUM_THREADS\",\n      \"OPENBLAS_NUM_THREADS\",\n      \"PYTHONDONTWRITEBYTECODE\"\n    ],\n    \"executable\": \"/usr/bin/python3.14\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a2b3c41ae4-d253-3302d\",\n    \"idempotency_key\": \"ndu-walsh-initial-source-static-q1-29c216-20261226\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2b3c41ae4-d253-3302d\",\n    \"request_digest\": \"f17552e3dcfb9f408eea710a14591e51bcc450fb23f96fe23a6d83f11a5c2f7d\",\n    \"request_fingerprint\": 17398903874034310976,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2b3c41ae4-d253-3302d\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2b3c41ae4-d253-3302d\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "terminal": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"at_unix_ms\": 1798312304010,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2b3c41ae4-d253-3302d\",\n  \"launch_nonce\": \"f0160251bb22b69327a9ab16bad11fe4\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 355,\n      \"stored\": 355\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "logs": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2b3c41ae4-d253-3302d\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b224153545f636f6d70696c655f6f6e6c79223a2031342c20226578656375746f725f6d616e69666573745f736861323536223a202265346163326638363361393163396638363961626636323666326337373662303931346462643933393835623866356365393630376562643737633337643034222c202266696c6573223a2032332c2022726f6f74223a20222f686f6d652f7169616e2d71692f776f726b2f6e64752d77616c73682d696e697469616c2d7175616c696669636174696f6e2d32396332313632322d32303236313232362d7631222c2022736369656e63655f657865637574696f6e223a20302c2022736f757263655f6d616e69666573745f736861323536223a202234656633323335623962393561653933633561626266656332663237343962623962643737383263616535343863623238386134353337333162373635323737222c2022737461747573223a2022504153534544227d0a\",\n    \"eof\": true,\n    \"next_offset\": 355,\n    \"offset\": 0,\n    \"size\": 355,\n    \"text\": \"{\\\"AST_compile_only\\\": 14, \\\"executor_manifest_sha256\\\": \\\"e4ac2f863a91c9f869abf626f2c776b0914dbd93985b8f5ce9607ebd77c37d04\\\", \\\"files\\\": 23, \\\"root\\\": \\\"/home/qian-qi/work/ndu-walsh-initial-qualification-29c21622-20261226-v1\\\", \\\"science_execution\\\": 0, \\\"source_manifest_sha256\\\": \\\"4ef3235b9b95ae93c5abbfec2f2749bb9bd7782cae548cb288a453731b765277\\\", \\\"status\\\": \\\"PASSED\\\"}\\n\"\n  }\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "source_packet_write": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"mode\":384,\"sha256\":\"db2020d8d7664b29d6b550dd1f1d578137d403cba139cd610a5fe4969602625d\",\"size\":141490,\"version\":\"66306:32964542:141490:1798312161430755706:1798312161431336107\",\"written\":141490}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "request_write": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"mode\":384,\"sha256\":\"3b4928d6f64af7bf4d5ec98aea8bcada5a0cdde4b121d5396a7a56a886954f87\",\"size\":857,\"version\":\"66306:32964546:857:1798312272991246587:1798312272992333917\",\"written\":857}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "request_script_readback": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"atomic_snapshot\":false,\"encoding\":\"utf-8\",\"files\":[{\"eof\":true,\"path\":\"/home/qian-qi/work/ndu-native-c0-real-tree-integration-29c21622-20261226-v1/WALSH_STATIC_REQUEST.original.json\",\"sha256\":\"3b4928d6f64af7bf4d5ec98aea8bcada5a0cdde4b121d5396a7a56a886954f87\",\"size\":857,\"text\":\"{\\n  \\\"host\\\": \\\"rog\\\",\\n  \\\"executable\\\": \\\"/usr/bin/python3.14\\\",\\n  \\\"args\\\": [\\n    \\\"-I\\\",\\n    \\\"-S\\\",\\n    \\\"-B\\\",\\n    \\\"/home/qian-qi/work/ndu-native-c0-real-tree-integration-29c21622-20261226-v1/WALSH_STATIC_PREPARE_V1.py\\\",\\n    \\\"/home/qian-qi/work/ndu-native-c0-real-tree-integration-29c21622-20261226-v1/WALSH_OPERATOR_QUALIFICATION_SOURCE_PACKET_V1.json\\\",\\n    \\\"db2020d8d7664b29d6b550dd1f1d578137d403cba139cd610a5fe4969602625d\\\"\\n  ],\\n  \\\"cwd\\\": \\\"/home/qian-qi/work/ndu-native-c0-real-tree-integration-29c21622-20261226-v1\\\",\\n  \\\"env\\\": {\\n    \\\"OPENBLAS_NUM_THREADS\\\": \\\"1\\\",\\n    \\\"OMP_NUM_THREADS\\\": \\\"1\\\",\\n    \\\"MKL_NUM_THREADS\\\": \\\"1\\\",\\n    \\\"NUMEXPR_NUM_THREADS\\\": \\\"1\\\",\\n    \\\"PYTHONDONTWRITEBYTECODE\\\": \\\"1\\\"\\n  },\\n  \\\"timeout_seconds\\\": 60,\\n  \\\"cpu_quota_percent\\\": 100,\\n  \\\"memory_max_bytes\\\": 1073741824,\\n  \\\"nice\\\": 15,\\n  \\\"idempotency_key\\\": \\\"ndu-walsh-initial-source-static-q1-29c216-20261226\\\"\\n}\\n\",\"version\":\"66306:32964546:857:1798312272991246587:1798312272992333917\"},{\"eof\":true,\"path\":\"/home/qian-qi/work/ndu-native-c0-real-tree-integration-29c21622-20261226-v1/WALSH_STATIC_PREPARE_V1.py\",\"sha256\":\"cb34108e622530c5709bfed7d6fec4c4fe3ca47eb2f22bf1adf3321f5ec30cc8\",\"size\":5889,\"text\":\"import ast,hashlib,json,os,pathlib,resource,sys,time,traceback,zipfile\\nresource.setrlimit(resource.RLIMIT_CPU,(25,30))\\nresource.setrlimit(resource.RLIMIT_AS,(512<<20,512<<20))\\nresource.setrlimit(resource.RLIMIT_FSIZE,(8<<20,8<<20))\\npacket_path=pathlib.Path(sys.argv[1]);expected=sys.argv[2]\\nraw=packet_path.read_bytes()\\nif hashlib.sha256(raw).hexdigest()!=expected:raise ValueError(\\\"Immutable source packet SHA\\\")\\npacket=json.loads(raw);root=pathlib.Path(packet[\\\"root\\\"])\\nroot.mkdir(parents=False,exist_ok=False)\\nprep=root/\\\"preparation\\\";prep.mkdir()\\ndef write(path,raw):\\n    path.parent.mkdir(parents=True,exist_ok=True)\\n    fd=os.open(path,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)\\n    try:\\n        at=0\\n        while at<len(raw):\\n            n=os.write(fd,memoryview(raw)[at:])\\n            if not 0<n<=len(raw)-at:raise OSError(\\\"Metadata write progress\\\")\\n            at+=n\\n        os.fsync(fd)\\n    finally:os.close(fd)\\n    if path.read_bytes()!=raw:raise ValueError(\\\"Actual metadata readback\\\")\\ndef save(path,value):\\n    write(path,(json.dumps(value,sort_keys=True,indent=2,allow_nan=False)+\\\"\\\\n\\\").encode())\\ndef identity(raw):\\n    return {\\\"bytes\\\":len(raw),\\\"sha256\\\":hashlib.sha256(raw).hexdigest()}\\nstarted=time.monotonic()\\nwrite(root/\\\"SOURCE_PACKET.original.json\\\",raw)\\nwrite(prep/\\\"STATIC_SCRIPT.original.py\\\",pathlib.Path(__file__).read_bytes())\\ntry:\\n    rows={};ast_rows=[]\\n    for key,directory,manifest_name,pin in (\\n      (\\\"science_files\\\",\\\"source\\\",\\\"SOURCE_MANIFEST.json\\\",\\\"source_manifest_sha256\\\"),\\n      (\\\"executor_files\\\",\\\"execution\\\",\\\"EXECUTOR_MANIFEST.json\\\",\\\"executor_manifest_sha256\\\")):\\n        target=root/directory;target.mkdir()\\n        files=packet[key]\\n        mraw=files[manifest_name].encode()\\n        if identity(mraw)[\\\"sha256\\\"]!=packet[pin]:raise ValueError(\\\"Manifest identity\\\")\\n        manifest=json.loads(mraw)\\n        if set(files)!=set(manifest[\\\"files\\\"])|{manifest_name}:raise ValueError(\\\"Closed source map\\\")\\n        for name,text in sorted(files.items()):\\n            relative=pathlib.Path(name)\\n            if relative.is_absolute() or \\\"..\\\" in relative.parts or relative.as_posix()!=name:\\n                raise ValueError(\\\"Source path\\\")\\n            data=text.encode();got=identity(data)\\n            if name!=manifest_name and got!=manifest[\\\"files\\\"][name]:\\n                raise ValueError(\\\"Frozen member identity \\\"+name)\\n            path=target/name;write(path,data)\\n            rows[directory+\\\"/\\\"+name]=got\\n            if name.endswith(\\\".py\\\"):\\n                parsed=ast.parse(data,filename=str(path))\\n                compile(parsed,str(path),\\\"exec\\\",dont_inherit=True)\\n                ast_rows.append({\\\"path\\\":directory+\\\"/\\\"+name,**got,\\n                     \\\"AST\\\":True,\\\"compile_only\\\":True,\\\"imported\\\":False})\\n    save(prep/\\\"PENDING_SCIENCE_REQUEST.json\\\",packet[\\\"pending_science_request\\\"])\\n    report={\\\"schema\\\":\\\"hepta.walsh.static-preparation.v1\\\",\\\"status\\\":\\\"PASSED\\\",\\n      \\\"root\\\":str(root),\\\"packet\\\":identity(raw),\\\"source_manifest_sha256\\\":packet[\\\"source_manifest_sha256\\\"],\\n      \\\"executor_manifest_sha256\\\":packet[\\\"executor_manifest_sha256\\\"],\\\"members\\\":rows,\\n      \\\"member_count\\\":len(rows),\\\"python_count\\\":len(ast_rows),\\\"AST_compile_only\\\":ast_rows,\\n      \\\"runtime_job_id\\\":os.environ.get(\\\"HEPTA_RUNTIME_JOB_ID\\\"),\\\"python\\\":sys.version,\\n      \\\"argv\\\":sys.argv,\\\"actual_limits\\\":{k:list(resource.getrlimit(v)) for k,v in\\n           ((\\\"CPU\\\",resource.RLIMIT_CPU),(\\\"AS\\\",resource.RLIMIT_AS),(\\\"FSIZE\\\",resource.RLIMIT_FSIZE))},\\n      \\\"wall_seconds\\\":time.monotonic()-started,\\\"candidate_imports\\\":0,\\\"model_calls\\\":0,\\n      \\\"rank_calls\\\":0,\\\"numerical_qualification_calls\\\":0,\\\"new_target_or_bank_reads\\\":0}\\n    save(prep/\\\"STATIC_REPORT.json\\\",report)\\n    handoff={\\\"schema\\\":\\\"hepta.walsh.static-handoff.v1\\\",\\\"status\\\":\\\"SOURCE_ONLY_STATIC_PASSED\\\",\\n       \\\"root\\\":str(root),\\\"source_packet\\\":str(root/\\\"SOURCE_PACKET.original.json\\\"),\\n       \\\"packet\\\":identity(raw),\\\"source_manifest_sha256\\\":packet[\\\"source_manifest_sha256\\\"],\\n       \\\"executor_manifest_sha256\\\":packet[\\\"executor_manifest_sha256\\\"],\\n       \\\"report\\\":identity((prep/\\\"STATIC_REPORT.json\\\").read_bytes()),\\\"source_files\\\":len(rows),\\n       \\\"AST_compile_only\\\":len(ast_rows),\\\"scientific_execution\\\":0,\\n       \\\"pending_science_request\\\":str(prep/\\\"PENDING_SCIENCE_REQUEST.json\\\"),\\n       \\\"runtime_job_id\\\":os.environ.get(\\\"HEPTA_RUNTIME_JOB_ID\\\")}\\n    save(prep/\\\"STATIC_HANDOFF.json\\\",handoff)\\n    files={}\\n    for p in sorted(root.rglob(\\\"*\\\")):\\n        if p.is_file():files[p.relative_to(root).as_posix()]=identity(p.read_bytes())\\n    save(prep/\\\"STATIC_FILE_MANIFEST.json\\\",{\\\"files\\\":files})\\n    archive=pathlib.Path(str(root)+\\\".static.original.zip\\\")\\n    members={}\\n    with archive.open(\\\"xb\\\") as file:\\n        with zipfile.ZipFile(file,\\\"w\\\",compression=zipfile.ZIP_DEFLATED,compresslevel=6) as z:\\n            for p in sorted(root.rglob(\\\"*\\\")):\\n                if p.is_file():\\n                    name=p.relative_to(root).as_posix();members[name]=identity(p.read_bytes());z.write(p,name)\\n        file.flush();os.fsync(file.fileno())\\n    with zipfile.ZipFile(archive) as z:\\n        if z.namelist()!=list(members):raise ValueError(\\\"Static ZIP member order\\\")\\n        for name,wanted in members.items():\\n            if identity(z.read(name))!=wanted:raise ValueError(\\\"Static ZIP full SHA/CRC\\\")\\n    save(prep/\\\"STATIC_ARCHIVE_RECEIPT.json\\\",{\\\"archive\\\":{\\\"path\\\":str(archive),**identity(archive.read_bytes())},\\n       \\\"members\\\":members,\\\"all_members_SHA_CRC\\\":True,\\\"science_execution\\\":0})\\n    print(json.dumps({\\\"status\\\":\\\"PASSED\\\",\\\"root\\\":str(root),\\\"files\\\":len(rows),\\n       \\\"AST_compile_only\\\":len(ast_rows),\\\"science_execution\\\":0,\\n       \\\"source_manifest_sha256\\\":packet[\\\"source_manifest_sha256\\\"],\\n       \\\"executor_manifest_sha256\\\":packet[\\\"executor_manifest_sha256\\\"]},sort_keys=True),flush=True)\\nexcept BaseException as error:\\n    save(prep/\\\"STATIC_FAILURE.json\\\",{\\\"type\\\":type(error).__name__,\\\"message\\\":str(error),\\n       \\\"traceback\\\":traceback.format_exc(),\\\"scientific_execution\\\":0})\\n    raise\\n\",\"version\":\"66306:32964544:5889:1798312237985699309:1798312237988779642\"}],\"snapshot_scope\":\"independent_file\",\"truncated\":false}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "start_write": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"mode\":384,\"sha256\":\"3ef710d48eb35c70af4bd110b5fd4b7dc9184b392dfd405ca660f38d25ed936a\",\"size\":1795,\"version\":\"66306:32964548:1795:1798312318087088535:1798312318088205344\",\"written\":1795}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "actual_all23_SHA_and14_AST_verified": true,
+  "numerical_execution": 0
+}

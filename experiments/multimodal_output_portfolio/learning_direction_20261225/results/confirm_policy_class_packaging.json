@@ -1,0 +1,46 @@
+{
+  "schema": "hepta-confirmation-packaging-privacy-v1",
+  "scientific_outputs_original_bytes_preserved": true,
+  "scientific_output_count": 5,
+  "scientific_scripts_executed_during_packaging": false,
+  "original_files_modified": false,
+  "public_stdout_transform": {
+    "file": "execution/stdout.txt",
+    "only_changed_field": "output_dir",
+    "replacement": "results",
+    "original_bytes": 1258,
+    "original_sha256": "dcef8e2e94982bd8763e66e628d7ae7c4e4c2ad0982c4c7d9f0c508582be294a",
+    "public_bytes": 1199,
+    "public_sha256": "1e912993e4a4ff898877e8bb09633f36a8b81ae615ea957eb4d33ddfdca11b4c",
+    "raw_original_retained_locally": true,
+    "all_other_bytes_unchanged": true
+  },
+  "privacy_scan": {
+    "findings": [],
+    "categories": [
+      "absolute_home_path",
+      "absolute_workspace_path",
+      "email",
+      "url_or_endpoint",
+      "secret_material",
+      "known_operator_identifier"
+    ],
+    "includes_decompressed_candidate_laws": true,
+    "includes_npz_member_bytes": true,
+    "scanned_members": [
+      "README_ZH.md",
+      "execution/LOCAL_EXECUTION_RECEIPT.json",
+      "execution/stderr.txt",
+      "execution/stdout.txt",
+      "provenance/CLOUD_ATTEMPT_PUBLIC_RECEIPT.json",
+      "provenance/PUBLICATION_RECEIPT.json",
+      "results/candidate_laws.jsonl.gz:decompressed",
+      "results/confirmation_data.npz!x.npy",
+      "results/confirmation_data.npz!y.npy",
+      "results/confirmation_results.json",
+      "results/frozen_inputs.json",
+      "results/validation_selection.json"
+    ],
+    "limitation": "Targeted pattern and known-identifier check; not a proof against every possible sensitive encoding."
+  }
+}

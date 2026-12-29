@@ -1,0 +1,909 @@
+{
+  "schema": "ndu.public-input.actual-operator-request-binding.v1",
+  "constructed_after_execution_from_saved_plan_and_full_tool_originals": true,
+  "lossless_payload_references": true,
+  "operations": [
+    {
+      "tool": "h_file_info",
+      "arguments": {
+        "host": "desktop",
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v2r4b/first_recovery_v2r4b/observed/02/0.raw"
+      },
+      "return": "SOURCE_INFO_0.tool.json"
+    },
+    {
+      "tool": "h_binary_read",
+      "arguments": {
+        "host": "desktop",
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v2r4b/first_recovery_v2r4b/observed/02/0.raw",
+        "offset": 0,
+        "limit": 65536,
+        "expected_version": "2050:59658026:19:1798331171069819317:1798331171069819317"
+      },
+      "return": "SOURCE_READ_0.tool.json"
+    },
+    {
+      "tool": "h_binary_write",
+      "arguments_without_payload": {
+        "host": "rog",
+        "path": "/home/qian-qi/work/ndu-four-modal-development-inputs-29c21622-20261226-v1/public/observed/02/0.raw",
+        "expected_version": "absent"
+      },
+      "data_base64_exact_source": {
+        "tool_original": "SOURCE_READ_0.tool.json",
+        "field": "content[type=text].text(JSON).data_base64"
+      },
+      "return": "DEST_WRITE_0.tool.json"
+    },
+    {
+      "tool": "h_file_info",
+      "arguments": {
+        "host": "rog",
+        "path": "/home/qian-qi/work/ndu-four-modal-development-inputs-29c21622-20261226-v1/public/observed/02/0.raw"
+      },
+      "return": "DEST_INFO_0.tool.json"
+    },
+    {
+      "tool": "h_binary_read",
+      "arguments": {
+        "host": "rog",
+        "path": "/home/qian-qi/work/ndu-four-modal-development-inputs-29c21622-20261226-v1/public/observed/02/0.raw",
+        "offset": 0,
+        "limit": 65536,
+        "expected_version": "66306:32306512:19:1798360323212854653:1798360323213369830"
+      },
+      "return": "DEST_READ_0.tool.json"
+    },
+    {
+      "tool": "h_binary_read",
+      "arguments": {
+        "host": "rog",
+        "path": "/home/qian-qi/work/ndu-four-modal-development-inputs-29c21622-20261226-v1/public/observed/02/0.raw",
+        "offset": 0,
+        "limit": 65536,
+        "expected_version": "66306:32306512:19:1798360323212854653:1798360323213369830"
+      },
+      "return": "DEST_READ_0.retry1.tool.json",
+      "same_exact_request_retry": true,
+      "original_error_retained": "DEST_READ_0.tool.json"
+    },
+    {
+      "tool": "h_file_info",
+      "arguments": {
+        "host": "desktop",
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v2r4b/first_recovery_v2r4b/embeddings/02_0.f32"
+      },
+      "return": "SOURCE_INFO_1.tool.json"
+    },
+    {
+      "tool": "h_binary_read",
+      "arguments": {
+        "host": "desktop",
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v2r4b/first_recovery_v2r4b/embeddings/02_0.f32",
+        "offset": 0,
+        "limit": 65536,
+        "expected_version": "2050:59662913:6144:1798331172166783686:1798331172166783686"
+      },
+      "return": "SOURCE_READ_1.tool.json"
+    },
+    {
+      "tool": "h_binary_write",
+      "arguments_without_payload": {
+        "host": "rog",
+        "path": "/home/qian-qi/work/ndu-four-modal-development-inputs-29c21622-20261226-v1/public/embeddings/02_0.f32",
+        "expected_version": "absent"
+      },
+      "data_base64_exact_source": {
+        "tool_original": "SOURCE_READ_1.tool.json",
+        "field": "content[type=text].text(JSON).data_base64"
+      },
+      "return": "DEST_WRITE_1.tool.json"
+    },
+    {
+      "tool": "h_file_info",
+      "arguments": {
+        "host": "rog",
+        "path": "/home/qian-qi/work/ndu-four-modal-development-inputs-29c21622-20261226-v1/public/embeddings/02_0.f32"
+      },
+      "return": "DEST_INFO_1.tool.json"
+    },
+    {
+      "tool": "h_binary_read",
+      "arguments": {
+        "host": "rog",
+        "path": "/home/qian-qi/work/ndu-four-modal-development-inputs-29c21622-20261226-v1/public/embeddings/02_0.f32",
+        "offset": 0,
+        "limit": 65536,
+        "expected_version": "66306:32306514:6144:1798360325883311194:1798360325883374184"
+      },
+      "return": "DEST_READ_1.tool.json"
+    },
+    {
+      "tool": "h_file_info",
+      "arguments": {
+        "host": "desktop",
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v2r4b/first_recovery_v2r4b/observed/02/1.raw"
+      },
+      "return": "SOURCE_INFO_2.tool.json"
+    },
+    {
+      "tool": "h_binary_read",
+      "arguments": {
+        "host": "desktop",
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v2r4b/first_recovery_v2r4b/observed/02/1.raw",
+        "offset": 0,
+        "limit": 65536,
+        "expected_version": "2050:59658027:3172:1798331171074819155:1798331171074819155"
+      },
+      "return": "SOURCE_READ_2.tool.json"
+    },
+    {
+      "tool": "h_binary_write",
+      "arguments_without_payload": {
+        "host": "rog",
+        "path": "/home/qian-qi/work/ndu-four-modal-development-inputs-29c21622-20261226-v1/public/observed/02/1.raw",
+        "expected_version": "absent"
+      },
+      "data_base64_exact_source": {
+        "tool_original": "SOURCE_READ_2.tool.json",
+        "field": "content[type=text].text(JSON).data_base64"
+      },
+      "return": "DEST_WRITE_2.tool.json"
+    },
+    {
+      "tool": "h_file_info",
+      "arguments": {
+        "host": "rog",
+        "path": "/home/qian-qi/work/ndu-four-modal-development-inputs-29c21622-20261226-v1/public/observed/02/1.raw"
+      },
+      "return": "DEST_INFO_2.tool.json"
+    },
+    {
+      "tool": "h_binary_read",
+      "arguments": {
+        "host": "rog",
+        "path": "/home/qian-qi/work/ndu-four-modal-development-inputs-29c21622-20261226-v1/public/observed/02/1.raw",
+        "offset": 0,
+        "limit": 65536,
+        "expected_version": "66306:32306516:3172:1798360329138633705:1798360329139379494"
+      },
+      "return": "DEST_READ_2.tool.json"
+    },
+    {
+      "tool": "h_file_info",
+      "arguments": {
+        "host": "desktop",
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v2r4b/first_recovery_v2r4b/embeddings/02_1.f32"
+      },
+      "return": "SOURCE_INFO_3.tool.json"
+    },
+    {
+      "tool": "h_binary_read",
+      "arguments": {
+        "host": "desktop",
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v2r4b/first_recovery_v2r4b/embeddings/02_1.f32",
+        "offset": 0,
+        "limit": 65536,
+        "expected_version": "2050:59662916:6144:1798331172219781965:1798331172219781965"
+      },
+      "return": "SOURCE_READ_3.tool.json"
+    },
+    {
+      "tool": "h_binary_write",
+      "arguments_without_payload": {
+        "host": "rog",
+        "path": "/home/qian-qi/work/ndu-four-modal-development-inputs-29c21622-20261226-v1/public/embeddings/02_1.f32",
+        "expected_version": "absent"
+      },
+      "data_base64_exact_source": {
+        "tool_original": "SOURCE_READ_3.tool.json",
+        "field": "content[type=text].text(JSON).data_base64"
+      },
+      "return": "DEST_WRITE_3.tool.json"
+    },
+    {
+      "tool": "h_file_info",
+      "arguments": {
+        "host": "rog",
+        "path": "/home/qian-qi/work/ndu-four-modal-development-inputs-29c21622-20261226-v1/public/embeddings/02_1.f32"
+      },
+      "return": "DEST_INFO_3.tool.json"
+    },
+    {
+      "tool": "h_binary_read",
+      "arguments": {
+        "host": "rog",
+        "path": "/home/qian-qi/work/ndu-four-modal-development-inputs-29c21622-20261226-v1/public/embeddings/02_1.f32",
+        "offset": 0,
+        "limit": 65536,
+        "expected_version": "66306:32306518:6144:1798360333549157352:1798360333550386685"
+      },
+      "return": "DEST_READ_3.tool.json"
+    },
+    {
+      "tool": "h_file_info",
+      "arguments": {
+        "host": "desktop",
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v2r4b/first_recovery_v2r4b/observed/02/2.raw"
+      },
+      "return": "SOURCE_INFO_4.tool.json"
+    },
+    {
+      "tool": "h_binary_read",
+      "arguments": {
+        "host": "desktop",
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v2r4b/first_recovery_v2r4b/observed/02/2.raw",
+        "offset": 0,
+        "limit": 65536,
+        "expected_version": "2050:59658043:32044:1798331171080818960:1798331171080818960"
+      },
+      "return": "SOURCE_READ_4.tool.json"
+    },
+    {
+      "tool": "h_binary_write",
+      "arguments_without_payload": {
+        "host": "rog",
+        "path": "/home/qian-qi/work/ndu-four-modal-development-inputs-29c21622-20261226-v1/public/observed/02/2.raw",
+        "expected_version": "absent"
+      },
+      "data_base64_exact_source": {
+        "tool_original": "SOURCE_READ_4.tool.json",
+        "field": "content[type=text].text(JSON).data_base64"
+      },
+      "return": "DEST_WRITE_4.tool.json"
+    },
+    {
+      "tool": "h_file_info",
+      "arguments": {
+        "host": "rog",
+        "path": "/home/qian-qi/work/ndu-four-modal-development-inputs-29c21622-20261226-v1/public/observed/02/2.raw"
+      },
+      "return": "DEST_INFO_4.tool.json"
+    },
+    {
+      "tool": "h_binary_read",
+      "arguments": {
+        "host": "rog",
+        "path": "/home/qian-qi/work/ndu-four-modal-development-inputs-29c21622-20261226-v1/public/observed/02/2.raw",
+        "offset": 0,
+        "limit": 65536,
+        "expected_version": "66306:32306520:32044:1798360338107310484:1798360338108394116"
+      },
+      "return": "DEST_READ_4.tool.json"
+    },
+    {
+      "tool": "h_file_info",
+      "arguments": {
+        "host": "rog",
+        "path": "/home/qian-qi/work/ndu-four-modal-development-inputs-29c21622-20261226-v1/public/observed/02/2.raw"
+      },
+      "return": "DEST_INFO_4.retry1.tool.json",
+      "same_exact_request_retry": true,
+      "original_error_retained": "DEST_INFO_4.tool.json"
+    },
+    {
+      "tool": "h_file_info",
+      "arguments": {
+        "host": "desktop",
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v2r4b/first_recovery_v2r4b/embeddings/02_2.f32"
+      },
+      "return": "SOURCE_INFO_5.tool.json"
+    },
+    {
+      "tool": "h_binary_read",
+      "arguments": {
+        "host": "desktop",
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v2r4b/first_recovery_v2r4b/embeddings/02_2.f32",
+        "offset": 0,
+        "limit": 65536,
+        "expected_version": "2050:59662917:6144:1798331172225781770:1798331172225781770"
+      },
+      "return": "SOURCE_READ_5.tool.json"
+    },
+    {
+      "tool": "h_binary_write",
+      "arguments_without_payload": {
+        "host": "rog",
+        "path": "/home/qian-qi/work/ndu-four-modal-development-inputs-29c21622-20261226-v1/public/embeddings/02_2.f32",
+        "expected_version": "absent"
+      },
+      "data_base64_exact_source": {
+        "tool_original": "SOURCE_READ_5.tool.json",
+        "field": "content[type=text].text(JSON).data_base64"
+      },
+      "return": "DEST_WRITE_5.tool.json"
+    },
+    {
+      "tool": "h_file_info",
+      "arguments": {
+        "host": "rog",
+        "path": "/home/qian-qi/work/ndu-four-modal-development-inputs-29c21622-20261226-v1/public/embeddings/02_2.f32"
+      },
+      "return": "DEST_INFO_5.tool.json"
+    },
+    {
+      "tool": "h_binary_read",
+      "arguments": {
+        "host": "rog",
+        "path": "/home/qian-qi/work/ndu-four-modal-development-inputs-29c21622-20261226-v1/public/embeddings/02_2.f32",
+        "offset": 0,
+        "limit": 65536,
+        "expected_version": "66306:32306522:6144:1798360341980752035:1798360341988400440"
+      },
+      "return": "DEST_READ_5.tool.json"
+    },
+    {
+      "tool": "h_binary_read",
+      "arguments": {
+        "host": "rog",
+        "path": "/home/qian-qi/work/ndu-four-modal-development-inputs-29c21622-20261226-v1/public/embeddings/02_2.f32",
+        "offset": 0,
+        "limit": 65536,
+        "expected_version": "66306:32306522:6144:1798360341980752035:1798360341988400440"
+      },
+      "return": "DEST_READ_5.retry1.tool.json",
+      "same_exact_request_retry": true,
+      "original_error_retained": "DEST_READ_5.tool.json"
+    },
+    {
+      "tool": "h_file_info",
+      "arguments": {
+        "host": "desktop",
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v2r4b/first_recovery_v2r4b/observed/02/3.raw"
+      },
+      "return": "SOURCE_INFO_6.tool.json"
+    },
+    {
+      "tool": "h_binary_read",
+      "arguments": {
+        "host": "desktop",
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v2r4b/first_recovery_v2r4b/observed/02/3.raw",
+        "offset": 0,
+        "limit": 65536,
+        "expected_version": "2050:59658480:12616:1798331171087818733:1798331171087818733"
+      },
+      "return": "SOURCE_READ_6.tool.json"
+    },
+    {
+      "tool": "h_binary_write",
+      "arguments_without_payload": {
+        "host": "rog",
+        "path": "/home/qian-qi/work/ndu-four-modal-development-inputs-29c21622-20261226-v1/public/observed/02/3.raw",
+        "expected_version": "absent"
+      },
+      "data_base64_exact_source": {
+        "tool_original": "SOURCE_READ_6.tool.json",
+        "field": "content[type=text].text(JSON).data_base64"
+      },
+      "return": "DEST_WRITE_6.tool.json"
+    },
+    {
+      "tool": "h_file_info",
+      "arguments": {
+        "host": "rog",
+        "path": "/home/qian-qi/work/ndu-four-modal-development-inputs-29c21622-20261226-v1/public/observed/02/3.raw"
+      },
+      "return": "DEST_INFO_6.tool.json"
+    },
+    {
+      "tool": "h_binary_read",
+      "arguments": {
+        "host": "rog",
+        "path": "/home/qian-qi/work/ndu-four-modal-development-inputs-29c21622-20261226-v1/public/observed/02/3.raw",
+        "offset": 0,
+        "limit": 65536,
+        "expected_version": "66306:32306524:12616:1798360346991352809:1798360346991408595"
+      },
+      "return": "DEST_READ_6.tool.json"
+    },
+    {
+      "tool": "h_file_info",
+      "arguments": {
+        "host": "desktop",
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v2r4b/first_recovery_v2r4b/embeddings/02_3.f32"
+      },
+      "return": "SOURCE_INFO_7.tool.json"
+    },
+    {
+      "tool": "h_binary_read",
+      "arguments": {
+        "host": "desktop",
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v2r4b/first_recovery_v2r4b/embeddings/02_3.f32",
+        "offset": 0,
+        "limit": 65536,
+        "expected_version": "2050:59662919:6144:1798331172230781608:1798331172230781608"
+      },
+      "return": "SOURCE_READ_7.tool.json"
+    },
+    {
+      "tool": "h_binary_write",
+      "arguments_without_payload": {
+        "host": "rog",
+        "path": "/home/qian-qi/work/ndu-four-modal-development-inputs-29c21622-20261226-v1/public/embeddings/02_3.f32",
+        "expected_version": "absent"
+      },
+      "data_base64_exact_source": {
+        "tool_original": "SOURCE_READ_7.tool.json",
+        "field": "content[type=text].text(JSON).data_base64"
+      },
+      "return": "DEST_WRITE_7.tool.json"
+    },
+    {
+      "tool": "h_file_info",
+      "arguments": {
+        "host": "rog",
+        "path": "/home/qian-qi/work/ndu-four-modal-development-inputs-29c21622-20261226-v1/public/embeddings/02_3.f32"
+      },
+      "return": "DEST_INFO_7.tool.json"
+    },
+    {
+      "tool": "h_binary_read",
+      "arguments": {
+        "host": "rog",
+        "path": "/home/qian-qi/work/ndu-four-modal-development-inputs-29c21622-20261226-v1/public/embeddings/02_3.f32",
+        "offset": 0,
+        "limit": 65536,
+        "expected_version": "66306:32306526:6144:1798360349973655324:1798360349974413456"
+      },
+      "return": "DEST_READ_7.tool.json"
+    },
+    {
+      "tool": "h_file_info",
+      "arguments": {
+        "host": "rog",
+        "path": "/home/qian-qi/work/ndu-four-modal-development-inputs-29c21622-20261226-v1/public/embeddings/02_3.f32"
+      },
+      "return": "DEST_INFO_7.retry1.tool.json",
+      "same_exact_request_retry": true,
+      "original_error_retained": "DEST_INFO_7.tool.json"
+    },
+    {
+      "tool": "h_file_info",
+      "arguments": {
+        "host": "desktop",
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v2r4b/first_recovery_v2r4b/observed/03/0.raw"
+      },
+      "return": "SOURCE_INFO_8.tool.json"
+    },
+    {
+      "tool": "h_binary_read",
+      "arguments": {
+        "host": "desktop",
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v2r4b/first_recovery_v2r4b/observed/03/0.raw",
+        "offset": 0,
+        "limit": 65536,
+        "expected_version": "2050:59658982:11:1798331171094818505:1798331171094818505"
+      },
+      "return": "SOURCE_READ_8.tool.json"
+    },
+    {
+      "tool": "h_binary_write",
+      "arguments_without_payload": {
+        "host": "rog",
+        "path": "/home/qian-qi/work/ndu-four-modal-development-inputs-29c21622-20261226-v1/public/observed/03/0.raw",
+        "expected_version": "absent"
+      },
+      "data_base64_exact_source": {
+        "tool_original": "SOURCE_READ_8.tool.json",
+        "field": "content[type=text].text(JSON).data_base64"
+      },
+      "return": "DEST_WRITE_8.tool.json"
+    },
+    {
+      "tool": "h_file_info",
+      "arguments": {
+        "host": "rog",
+        "path": "/home/qian-qi/work/ndu-four-modal-development-inputs-29c21622-20261226-v1/public/observed/03/0.raw"
+      },
+      "return": "DEST_INFO_8.tool.json"
+    },
+    {
+      "tool": "h_binary_read",
+      "arguments": {
+        "host": "rog",
+        "path": "/home/qian-qi/work/ndu-four-modal-development-inputs-29c21622-20261226-v1/public/observed/03/0.raw",
+        "offset": 0,
+        "limit": 65536,
+        "expected_version": "66306:32306528:11:1798360353484692415:1798360353485419177"
+      },
+      "return": "DEST_READ_8.tool.json"
+    },
+    {
+      "tool": "h_file_info",
+      "arguments": {
+        "host": "desktop",
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v2r4b/first_recovery_v2r4b/embeddings/03_0.f32"
+      },
+      "return": "SOURCE_INFO_9.tool.json"
+    },
+    {
+      "tool": "h_binary_read",
+      "arguments": {
+        "host": "desktop",
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v2r4b/first_recovery_v2r4b/embeddings/03_0.f32",
+        "offset": 0,
+        "limit": 65536,
+        "expected_version": "2050:59662920:6144:1798331172236781413:1798331172236781413"
+      },
+      "return": "SOURCE_READ_9.tool.json"
+    },
+    {
+      "tool": "h_binary_write",
+      "arguments_without_payload": {
+        "host": "rog",
+        "path": "/home/qian-qi/work/ndu-four-modal-development-inputs-29c21622-20261226-v1/public/embeddings/03_0.f32",
+        "expected_version": "absent"
+      },
+      "data_base64_exact_source": {
+        "tool_original": "SOURCE_READ_9.tool.json",
+        "field": "content[type=text].text(JSON).data_base64"
+      },
+      "return": "DEST_WRITE_9.tool.json"
+    },
+    {
+      "tool": "h_file_info",
+      "arguments": {
+        "host": "rog",
+        "path": "/home/qian-qi/work/ndu-four-modal-development-inputs-29c21622-20261226-v1/public/embeddings/03_0.f32"
+      },
+      "return": "DEST_INFO_9.tool.json"
+    },
+    {
+      "tool": "h_binary_read",
+      "arguments": {
+        "host": "rog",
+        "path": "/home/qian-qi/work/ndu-four-modal-development-inputs-29c21622-20261226-v1/public/embeddings/03_0.f32",
+        "offset": 0,
+        "limit": 65536,
+        "expected_version": "66306:32306530:6144:1798360357330586225:1798360357331425444"
+      },
+      "return": "DEST_READ_9.tool.json"
+    },
+    {
+      "tool": "h_file_info",
+      "arguments": {
+        "host": "desktop",
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v2r4b/first_recovery_v2r4b/observed/03/1.raw"
+      },
+      "return": "SOURCE_INFO_10.tool.json"
+    },
+    {
+      "tool": "h_binary_read",
+      "arguments": {
+        "host": "desktop",
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v2r4b/first_recovery_v2r4b/observed/03/1.raw",
+        "offset": 0,
+        "limit": 65536,
+        "expected_version": "2050:59658983:3172:1798331171136817141:1798331171136817141"
+      },
+      "return": "SOURCE_READ_10.tool.json"
+    },
+    {
+      "tool": "h_binary_write",
+      "arguments_without_payload": {
+        "host": "rog",
+        "path": "/home/qian-qi/work/ndu-four-modal-development-inputs-29c21622-20261226-v1/public/observed/03/1.raw",
+        "expected_version": "absent"
+      },
+      "data_base64_exact_source": {
+        "tool_original": "SOURCE_READ_10.tool.json",
+        "field": "content[type=text].text(JSON).data_base64"
+      },
+      "return": "DEST_WRITE_10.tool.json"
+    },
+    {
+      "tool": "h_file_info",
+      "arguments": {
+        "host": "rog",
+        "path": "/home/qian-qi/work/ndu-four-modal-development-inputs-29c21622-20261226-v1/public/observed/03/1.raw"
+      },
+      "return": "DEST_INFO_10.tool.json"
+    },
+    {
+      "tool": "h_binary_read",
+      "arguments": {
+        "host": "rog",
+        "path": "/home/qian-qi/work/ndu-four-modal-development-inputs-29c21622-20261226-v1/public/observed/03/1.raw",
+        "offset": 0,
+        "limit": 65536,
+        "expected_version": "66306:32306532:3172:1798360363497337799:1798360363499435492"
+      },
+      "return": "DEST_READ_10.tool.json"
+    },
+    {
+      "tool": "h_binary_read",
+      "arguments": {
+        "host": "rog",
+        "path": "/home/qian-qi/work/ndu-four-modal-development-inputs-29c21622-20261226-v1/public/observed/03/1.raw",
+        "offset": 0,
+        "limit": 65536,
+        "expected_version": "66306:32306532:3172:1798360363497337799:1798360363499435492"
+      },
+      "return": "DEST_READ_10.retry1.tool.json",
+      "same_exact_request_retry": true,
+      "original_error_retained": "DEST_READ_10.tool.json"
+    },
+    {
+      "tool": "h_file_info",
+      "arguments": {
+        "host": "desktop",
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v2r4b/first_recovery_v2r4b/embeddings/03_1.f32"
+      },
+      "return": "SOURCE_INFO_11.tool.json"
+    },
+    {
+      "tool": "h_binary_read",
+      "arguments": {
+        "host": "desktop",
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v2r4b/first_recovery_v2r4b/embeddings/03_1.f32",
+        "offset": 0,
+        "limit": 65536,
+        "expected_version": "2050:59662921:6144:1798331172243781186:1798331172243781186"
+      },
+      "return": "SOURCE_READ_11.tool.json"
+    },
+    {
+      "tool": "h_binary_write",
+      "arguments_without_payload": {
+        "host": "rog",
+        "path": "/home/qian-qi/work/ndu-four-modal-development-inputs-29c21622-20261226-v1/public/embeddings/03_1.f32",
+        "expected_version": "absent"
+      },
+      "data_base64_exact_source": {
+        "tool_original": "SOURCE_READ_11.tool.json",
+        "field": "content[type=text].text(JSON).data_base64"
+      },
+      "return": "DEST_WRITE_11.tool.json"
+    },
+    {
+      "tool": "h_file_info",
+      "arguments": {
+        "host": "rog",
+        "path": "/home/qian-qi/work/ndu-four-modal-development-inputs-29c21622-20261226-v1/public/embeddings/03_1.f32"
+      },
+      "return": "DEST_INFO_11.tool.json"
+    },
+    {
+      "tool": "h_binary_read",
+      "arguments": {
+        "host": "rog",
+        "path": "/home/qian-qi/work/ndu-four-modal-development-inputs-29c21622-20261226-v1/public/embeddings/03_1.f32",
+        "offset": 0,
+        "limit": 65536,
+        "expected_version": "66306:32306534:6144:1798360365914216663:1798360365914439426"
+      },
+      "return": "DEST_READ_11.tool.json"
+    },
+    {
+      "tool": "h_file_info",
+      "arguments": {
+        "host": "desktop",
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v2r4b/first_recovery_v2r4b/observed/03/2.raw"
+      },
+      "return": "SOURCE_INFO_12.tool.json"
+    },
+    {
+      "tool": "h_binary_read",
+      "arguments": {
+        "host": "desktop",
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v2r4b/first_recovery_v2r4b/observed/03/2.raw",
+        "offset": 0,
+        "limit": 65536,
+        "expected_version": "2050:59658984:32044:1798331171142816946:1798331171142816946"
+      },
+      "return": "SOURCE_READ_12.tool.json"
+    },
+    {
+      "tool": "h_binary_write",
+      "arguments_without_payload": {
+        "host": "rog",
+        "path": "/home/qian-qi/work/ndu-four-modal-development-inputs-29c21622-20261226-v1/public/observed/03/2.raw",
+        "expected_version": "absent"
+      },
+      "data_base64_exact_source": {
+        "tool_original": "SOURCE_READ_12.tool.json",
+        "field": "content[type=text].text(JSON).data_base64"
+      },
+      "return": "DEST_WRITE_12.tool.json"
+    },
+    {
+      "tool": "h_file_info",
+      "arguments": {
+        "host": "rog",
+        "path": "/home/qian-qi/work/ndu-four-modal-development-inputs-29c21622-20261226-v1/public/observed/03/2.raw"
+      },
+      "return": "DEST_INFO_12.tool.json"
+    },
+    {
+      "tool": "h_binary_read",
+      "arguments": {
+        "host": "rog",
+        "path": "/home/qian-qi/work/ndu-four-modal-development-inputs-29c21622-20261226-v1/public/observed/03/2.raw",
+        "offset": 0,
+        "limit": 65536,
+        "expected_version": "66306:32306536:32044:1798360367900100188:1798360367900442661"
+      },
+      "return": "DEST_READ_12.tool.json"
+    },
+    {
+      "tool": "h_binary_read",
+      "arguments": {
+        "host": "rog",
+        "path": "/home/qian-qi/work/ndu-four-modal-development-inputs-29c21622-20261226-v1/public/observed/03/2.raw",
+        "offset": 0,
+        "limit": 65536,
+        "expected_version": "66306:32306536:32044:1798360367900100188:1798360367900442661"
+      },
+      "return": "DEST_READ_12.retry1.tool.json",
+      "same_exact_request_retry": true,
+      "original_error_retained": "DEST_READ_12.tool.json"
+    },
+    {
+      "tool": "h_file_info",
+      "arguments": {
+        "host": "desktop",
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v2r4b/first_recovery_v2r4b/embeddings/03_2.f32"
+      },
+      "return": "SOURCE_INFO_13.tool.json"
+    },
+    {
+      "tool": "h_binary_read",
+      "arguments": {
+        "host": "desktop",
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v2r4b/first_recovery_v2r4b/embeddings/03_2.f32",
+        "offset": 0,
+        "limit": 65536,
+        "expected_version": "2050:59662915:6144:1798331172285779821:1798331172285779821"
+      },
+      "return": "SOURCE_READ_13.tool.json"
+    },
+    {
+      "tool": "h_binary_write",
+      "arguments_without_payload": {
+        "host": "rog",
+        "path": "/home/qian-qi/work/ndu-four-modal-development-inputs-29c21622-20261226-v1/public/embeddings/03_2.f32",
+        "expected_version": "absent"
+      },
+      "data_base64_exact_source": {
+        "tool_original": "SOURCE_READ_13.tool.json",
+        "field": "content[type=text].text(JSON).data_base64"
+      },
+      "return": "DEST_WRITE_13.tool.json"
+    },
+    {
+      "tool": "h_file_info",
+      "arguments": {
+        "host": "rog",
+        "path": "/home/qian-qi/work/ndu-four-modal-development-inputs-29c21622-20261226-v1/public/embeddings/03_2.f32"
+      },
+      "return": "DEST_INFO_13.tool.json"
+    },
+    {
+      "tool": "h_binary_read",
+      "arguments": {
+        "host": "rog",
+        "path": "/home/qian-qi/work/ndu-four-modal-development-inputs-29c21622-20261226-v1/public/embeddings/03_2.f32",
+        "offset": 0,
+        "limit": 65536,
+        "expected_version": "66306:32306541:6144:1798360372907968221:1798360372909450819"
+      },
+      "return": "DEST_READ_13.tool.json"
+    },
+    {
+      "tool": "h_file_info",
+      "arguments": {
+        "host": "desktop",
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v2r4b/first_recovery_v2r4b/observed/03/3.raw"
+      },
+      "return": "SOURCE_INFO_14.tool.json"
+    },
+    {
+      "tool": "h_binary_read",
+      "arguments": {
+        "host": "desktop",
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v2r4b/first_recovery_v2r4b/observed/03/3.raw",
+        "offset": 0,
+        "limit": 65536,
+        "expected_version": "2050:59658985:12616:1798331171148816752:1798331171148816752"
+      },
+      "return": "SOURCE_READ_14.tool.json"
+    },
+    {
+      "tool": "h_binary_write",
+      "arguments_without_payload": {
+        "host": "rog",
+        "path": "/home/qian-qi/work/ndu-four-modal-development-inputs-29c21622-20261226-v1/public/observed/03/3.raw",
+        "expected_version": "absent"
+      },
+      "data_base64_exact_source": {
+        "tool_original": "SOURCE_READ_14.tool.json",
+        "field": "content[type=text].text(JSON).data_base64"
+      },
+      "return": "DEST_WRITE_14.tool.json"
+    },
+    {
+      "tool": "h_file_info",
+      "arguments": {
+        "host": "rog",
+        "path": "/home/qian-qi/work/ndu-four-modal-development-inputs-29c21622-20261226-v1/public/observed/03/3.raw"
+      },
+      "return": "DEST_INFO_14.tool.json"
+    },
+    {
+      "tool": "h_binary_read",
+      "arguments": {
+        "host": "rog",
+        "path": "/home/qian-qi/work/ndu-four-modal-development-inputs-29c21622-20261226-v1/public/observed/03/3.raw",
+        "offset": 0,
+        "limit": 65536,
+        "expected_version": "66306:32306544:12616:1798360375641710034:1798360375644455273"
+      },
+      "return": "DEST_READ_14.tool.json"
+    },
+    {
+      "tool": "h_binary_read",
+      "arguments": {
+        "host": "rog",
+        "path": "/home/qian-qi/work/ndu-four-modal-development-inputs-29c21622-20261226-v1/public/observed/03/3.raw",
+        "offset": 0,
+        "limit": 65536,
+        "expected_version": "66306:32306544:12616:1798360375641710034:1798360375644455273"
+      },
+      "return": "DEST_READ_14.retry1.tool.json",
+      "same_exact_request_retry": true,
+      "original_error_retained": "DEST_READ_14.tool.json"
+    },
+    {
+      "tool": "h_file_info",
+      "arguments": {
+        "host": "desktop",
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v2r4b/first_recovery_v2r4b/embeddings/03_3.f32"
+      },
+      "return": "SOURCE_INFO_15.tool.json"
+    },
+    {
+      "tool": "h_binary_read",
+      "arguments": {
+        "host": "desktop",
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v2r4b/first_recovery_v2r4b/embeddings/03_3.f32",
+        "offset": 0,
+        "limit": 65536,
+        "expected_version": "2050:59662922:6144:1798331172294779529:1798331172294779529"
+      },
+      "return": "SOURCE_READ_15.tool.json"
+    },
+    {
+      "tool": "h_binary_write",
+      "arguments_without_payload": {
+        "host": "rog",
+        "path": "/home/qian-qi/work/ndu-four-modal-development-inputs-29c21622-20261226-v1/public/embeddings/03_3.f32",
+        "expected_version": "absent"
+      },
+      "data_base64_exact_source": {
+        "tool_original": "SOURCE_READ_15.tool.json",
+        "field": "content[type=text].text(JSON).data_base64"
+      },
+      "return": "DEST_WRITE_15.tool.json"
+    },
+    {
+      "tool": "h_file_info",
+      "arguments": {
+        "host": "rog",
+        "path": "/home/qian-qi/work/ndu-four-modal-development-inputs-29c21622-20261226-v1/public/embeddings/03_3.f32"
+      },
+      "return": "DEST_INFO_15.tool.json"
+    },
+    {
+      "tool": "h_binary_read",
+      "arguments": {
+        "host": "rog",
+        "path": "/home/qian-qi/work/ndu-four-modal-development-inputs-29c21622-20261226-v1/public/embeddings/03_3.f32",
+        "offset": 0,
+        "limit": 65536,
+        "expected_version": "66306:32306548:6144:1798360379729671783:1798360379732461930"
+      },
+      "return": "DEST_READ_15.tool.json"
+    }
+  ],
+  "private_target_reads": 0
+}

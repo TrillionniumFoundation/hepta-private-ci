@@ -1,0 +1,216 @@
+--- FULL94_V1/metadata/AST_DRAFT_ONLY.json
++++ CACHE_V1/metadata/AST_DRAFT_ONLY.json
+@@ -1,5 +1,7 @@
+ {
+-  "count": 27,
++  "candidate_imports": 0,
++  "compile_only": true,
++  "count": 31,
+   "files": [
+     {
+       "bytes": 5916,
+@@ -37,10 +39,10 @@
+       "warnings": []
+     },
+     {
+-      "bytes": 4482,
++      "bytes": 4496,
+       "lines": 78,
+       "path": "source/ascii94_contract.py",
+-      "sha256": "b88195a2a789f24a0857bd343c5a47c8bef00644fc3a75b2a79109cc80179ddd",
++      "sha256": "82ea744e5b18792e9c7150d671f94581255cddd50ef86b0b6bf636adc0703251",
+       "warnings": []
+     },
+     {
+@@ -65,10 +67,10 @@
+       "warnings": []
+     },
+     {
+-      "bytes": 10548,
+-      "lines": 195,
++      "bytes": 10873,
++      "lines": 200,
+       "path": "source/ascii94_lanes.py",
+-      "sha256": "68d96dfff701c4ef808488998c0706dff6b0c7116bdc17ffde3dd59c165a789b",
++      "sha256": "adfffb7f4202d75622a334e7830a3d06dc3fd5e5917234554996c7f3f4518121",
+       "warnings": []
+     },
+     {
+@@ -177,10 +179,38 @@
+       "warnings": []
+     },
+     {
+-      "bytes": 11117,
+-      "lines": 183,
++      "bytes": 5627,
++      "lines": 150,
++      "path": "source/rb_cache.py",
++      "sha256": "10cdb73bbc5a785075ce188bcac9d8e93f27598532bffcbb643a2773f2208cae",
++      "warnings": []
++    },
++    {
++      "bytes": 4301,
++      "lines": 86,
++      "path": "source/rb_dense.py",
++      "sha256": "5c9ae19b6f34765fe7f2b2f354f6f1fbd51c8ffdc06a7969b192a6c944bff7fa",
++      "warnings": []
++    },
++    {
++      "bytes": 3878,
++      "lines": 91,
++      "path": "source/rb_graph.py",
++      "sha256": "417708fb38b20f726746652ca0679f94699cb86913a7ff6289c9ad8fef610cdc",
++      "warnings": []
++    },
++    {
++      "bytes": 14652,
++      "lines": 317,
++      "path": "source/rb_store.py",
++      "sha256": "ed232f77b0a3df45162bb34a523e74ae7ee53fc3ff733a968be851971c57f51c",
++      "warnings": []
++    },
++    {
++      "bytes": 11216,
++      "lines": 184,
+       "path": "source/run_ascii94_once.py",
+-      "sha256": "fabfc17dab9572728e6be6c0e546c6a218bf6983f038857386ee95498a1ddcbf",
++      "sha256": "e409448f6a5f161f6eefbcff60d488caf7078fc4acc2f0b9257b4eec203c15f4",
+       "warnings": []
+     },
+     {
+@@ -191,6 +221,5 @@
+       "warnings": []
+     }
+   ],
+-  "status": "SOURCE_ONLY AST/compile; zero candidate imports or functions",
+-  "total_lines": 3293
++  "function_calls": 0
+ }
+--- FULL94_V1/metadata/INSTALL_INPUT.template.json
++++ CACHE_V1/metadata/INSTALL_INPUT.template.json
+@@ -2,7 +2,7 @@
+   "manifest_sha256": null,
+   "parent_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-text-output-law-29c21622-v1r1/source",
+   "schema": "ndu.ascii94.small-source-install.v1",
+-  "target": "/home/qian-qi/HeptaRuntimeTasks/ndu-full94-text-law-29c21622-v1/source",
++  "target": "/home/qian-qi/HeptaRuntimeTasks/ndu-full94-readback-cache-29c21622-v1/source",
+   "zip_base64": null,
+   "zip_pin": null
+ }
+--- FULL94_V1/metadata/METADATA_SPEC.template.json
++++ CACHE_V1/metadata/METADATA_SPEC.template.json
+@@ -1,14 +1,14 @@
+ {
+   "current_environment": null,
+   "execution": {
+-    "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-full94-text-law-29c21622-v1",
++    "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-full94-readback-cache-29c21622-v1",
+     "host": "desktop",
+     "python": null
+   },
+   "parent_point_binding": null,
+   "parent_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-text-output-law-29c21622-v1r1/source",
+   "schema": "ndu.ascii94.metadata-input.v1",
+-  "science_output": "/home/qian-qi/HeptaRuntimeTasks/ndu-full94-text-law-29c21622-v1/first_full94_once_v1",
++  "science_output": "/home/qian-qi/HeptaRuntimeTasks/ndu-full94-readback-cache-29c21622-v1/first_cached_full94_once_v1",
+   "source_manifest_sha256": null,
+-  "source_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-full94-text-law-29c21622-v1/source"
++  "source_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-full94-readback-cache-29c21622-v1/source"
+ }
+--- FULL94_V1/metadata/SAVED_INPUT.template.json
++++ CACHE_V1/metadata/SAVED_INPUT.template.json
+@@ -10,7 +10,7 @@
+     "start_representation": null,
+     "status": null
+   },
+-  "output_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-full94-text-law-29c21622-v1/first_full94_once_v1",
++  "output_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-full94-readback-cache-29c21622-v1/first_cached_full94_once_v1",
+   "receipt": null,
+   "run_binding": null,
+   "schema": "ndu.ascii94.saved-input.v1",
+--- FULL94_V1/source/ascii94_contract.py
++++ CACHE_V1/source/ascii94_contract.py
+@@ -1,5 +1,5 @@
+ """New finite family; not a successful normal or an update to old experiments."""
+-PROFILE = 'ndu.actual-N2.text-slot0-full94-output-law.v1'
++PROFILE = 'ndu.actual-N2.text-slot0-full94-output-law.cached-readback.v1'
+ PARENT_RETENTION_SOURCE = '0610c433831d16eb128b581d38ae58d8b969263bfae036583caecc84393f4c0f'
+ SAME_POINT_SOURCE = '58b6b8de988f271dcb033c8bfeff6691a044492d196bde5658170118dcf19353'
+ PROPOSAL_PARENT_SOURCE = '1fed054ec2138384bcffedb064cfeab340390cc0dd730e8bac0e47fc694b9362'
+@@ -42,7 +42,7 @@
+         'count_or_RESOURCE_success_prediction': False}
+ 
+ # New, unexecuted outer profile. Not a budget extension of an old normal.
+-KEY = 'ndu-full94-text-law-two-endpoints-29c21622-v1'
++KEY = 'ndu-full94-text-law-readback-cache-29c21622-v1'
+ PROVIDER_SOURCE = '08d556f631d689cfe848875113219d45bd98290c4d4d29dea8ea05c7f3c4607a'
+ SEMANTICS = 'full94-fixed-slot0-output-law; exact-hard-table-cache; restricted94-bias-probability-VJP'
+ MATH_WALL, CLOSE_WALL, TOTAL_WALL, NORMAL_WALL = 14400, 3600, 18000, 18300
+@@ -75,4 +75,4 @@
+ # Separate saved-byte evaluation, never part of the producer's science count.
+ READER_WORK, READER_CLOSE, READER_TOTAL, READER_NORMAL = 14400, 3600, 18000, 18300
+ 
+-READER_KEY = 'ndu-full94-text-law-saved-readback-29c21622-v1'
++READER_KEY = 'ndu-full94-cache-saved-readback-29c21622-v1'
+--- FULL94_V1/source/ascii94_lanes.py
++++ CACHE_V1/source/ascii94_lanes.py
+@@ -7,7 +7,7 @@
+ import hashlib
+ import gc_contract as C
+ import gh_io as io
+-from gh_retention import Store
++from rb_store import Store
+ from tl_readback_pages import publish
+ 
+ PROFILE = 'ndu.ascii94.separate-complete-node-lanes.v1'
+@@ -53,6 +53,7 @@
+         self.identity, self.deadline, self.main = run_identity, deadline, main_store
+         self.bytes, self.raw_bytes, self.files = main_store.disk_bytes, main_store.raw_bytes, main_store.files
+         self.finished = {}; self.active = None; self.started = set()
++        self.readback_diagnostics = {}
+         self._wrap(main_store, MAIN_DISK, GLOBAL_RAW)
+ 
+     def _wrap(self, store, disk_cap, raw_cap):
+@@ -128,6 +129,7 @@
+                   'stencil_catalog': 0, 'pre_target_page_receipt': pages,
+                   'full_typed_readback_passed': True,
+                   'distinct_logical_calls_not_merged': True}
++        self.readback_diagnostics[key] = store.cache_diagnostics()
+         self.finished[key] = result; self.active = None
+         # Remove bound-method closure cycles before the caller drops its lane
+         # and recorder. Do not rely on a later generational GC for cache release.
+@@ -149,6 +151,8 @@
+                 'reserved_disk_bytes': self.bytes, 'reserved_raw_bytes': self.raw_bytes,
+                 'reserved_files': self.files,
+                 'hard_caps': (GLOBAL_DISK, GLOBAL_RAW, GLOBAL_FILES),
++                'readback_cache_diagnostics': tuple((k,self.readback_diagnostics[k])
++                    for k in sorted(self.readback_diagnostics)),
+                 'failed_reservations_not_refunded': True, 'model_replays': 0}
+ 
+     def close_failed_active(self, deadline, primary):
+@@ -191,5 +195,6 @@
+                 'primary_error': repr(primary), 'close_original': close_ref,
+                 'existing_complete_or_incomplete_index': index_ref,
+                 'captures_retained': len(store.entries), 'store_closed': store.closed,
++                'readback_cache_diagnostics': store.cache_diagnostics(),
+                 'previously_completed': len(self.finished),
+                 'new_completed_lane_claimed': False, 'errors': errors}
+--- FULL94_V1/source/run_ascii94_once.py
++++ CACHE_V1/source/run_ascii94_once.py
+@@ -68,7 +68,7 @@
+         if free < R.FREE_DISK: raise ValueError('Complete original evidence/archive disk gate')
+         from ascii94_admission import admit
+         writer.json('ADMISSION.json',admit(binding,args.source_sha,output,emit))
+-        from gh_retention import Store
++        from rb_store import Store
+         from ascii94_lanes import Bank
+         from ascii94_load import run as execute
+         identity = sources.pin(raw)['sha256']
+@@ -144,6 +144,7 @@
+                     'math_user_cpu_seconds':usage.ru_utime,'math_system_cpu_seconds':usage.ru_stime,
+                     'max_rss_kib':usage.ru_maxrss,'native_complete':native_ok,'all72_lanes_complete':lanes_ok,
+                     'scope':R.SEMANTICS,'deployment_sampling_implemented':False,
++                    'readback_cache_diagnostics':None if store is None else store.cache_diagnostics(),
+                     'foundation_or_projection_computation_here':False})
+             except BaseException as exc:
+                 secondary.append({'phase':'process_record','error':repr(exc)}); passed = False

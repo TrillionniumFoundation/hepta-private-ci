@@ -1,0 +1,119 @@
+{
+  "schema": "hepta.natural400.fullchain-readback-handoff.v1",
+  "status": "source_only_AST_complete_audit_not_run",
+  "publication_prefix": "experiments/multimodal_output_portfolio/natural400_fullchain_20261225/readback_v1",
+  "science_manifest": "6625f8c3cffb207b0367d1b73e23c191665bbfc9f2f8497e3ccfd292311c9109",
+  "executor_manifest": "5c6aa8168d90d53dc101e92fe64323b13a2d7d822a3393c1bb478dcecb0ee6a2",
+  "source_member_count": 18,
+  "executor_member_count": 6,
+  "root": "/home/qian-qi/work/ndu-natural400-fullchain-readback-29c21622-20261226-v1",
+  "static": {
+    "source_only": true,
+    "passed": true,
+    "job_id": "1a2b14a50b0-d253-2d7ec",
+    "source_root": "/home/qian-qi/work/ndu-natural400-fullchain-readback-29c21622-20261226-v1/frozen_source",
+    "AST_count": 16,
+    "file_count": 24,
+    "original_report": {
+      "bytes": 4860,
+      "sha256": "4a550b4c8b3c044307ad7fdbd79a874feed6f3b83877018b2db05eb61589fb38"
+    },
+    "stdout": {
+      "bytes": 259,
+      "sha256": "d95c55bd8c0ed6c67357b4b1b26f655ffdd39b0941cc5bdc01ee56dfed75e816"
+    },
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "terminal": {
+      "state": "succeeded",
+      "exit_code": 0,
+      "output_complete": true,
+      "output_durable": true
+    },
+    "old_original_reads": 0,
+    "new_audit_executions": 0,
+    "task_module_imports": 0,
+    "bank_reads": 0
+  },
+  "original_pins": {
+    "schema": "hepta.natural400.completed-fullchain-readback-pins.v1",
+    "original_root": "/home/qian-qi/work/ndu-natural400-fullchain-29c21622-20261226-v2/first_qualification_v2",
+    "original_job_id": "1a2b12d55f3-d253-2d44b",
+    "original_source_commit": "9bdd21c5b0e3319468e1641b85715dec9fff21e2",
+    "source_manifest_sha256": "d06bed2ed7976776cbe74986e4e739073f826bc5f2897c0a07b3a2da1095f22d",
+    "executor_manifest_sha256": "52076576707bd16e5c9484352416817c9e4b55f647cd95fe9f12f4d0624af19b",
+    "science_manifest_sha256": "9cfa1861ac83b29712d72aeb980b65e670d3e8cdddcdfbcf7b24a48d55847007",
+    "outer_manifest_sha256": "bb9d860bd07dc50fb40dd9a2c8c19d11e6341655c99001aca589eddd7db05c18",
+    "fixed_files": {
+      "science/records/RETURNS.frames": {
+        "bytes": 1199156118,
+        "sha256": "f5da631b9e5d764a6840fb762d6510d5c68b5da20a4c7f28d6950a079ab09113"
+      },
+      "science/KERNEL_RESULT.original.json": {
+        "bytes": 2381249,
+        "sha256": "8b1cdf7f183b4720656e7105da682b76a4343aba1aa38bd5dea4cb3f78b83e0f"
+      },
+      "science/RESULT.json": {
+        "bytes": 2411047,
+        "sha256": "e041441275d2857f74ce9be2dba52b3c98ba7fb8353d252f8c23f519a83c3013"
+      }
+    },
+    "finalizer": {
+      "root": "/home/qian-qi/work/ndu-natural400-finalizer-29c21622-20261226-v1/first_finalizer_qualification_v1",
+      "source_commit": "2b19580b690a29638448ddb9e43c3cbc1845f522",
+      "source_manifest": "3700fbc53cae70cdf294121a512a83a7decb84d42b64568c1a98c8eae01bee88",
+      "executor_manifest": "13ca985ddd0a6ec169c618c1655f402f92e3453074fa7a6b52d40551bbf3ca14",
+      "normal_job_id": "1a2b143481d-d253-2d70c",
+      "result": {
+        "bytes": 43841,
+        "sha256": "6500e85fc5025ad34b6e08e2d87594720024269fdcba3c9a24c4ce8053cd64e7"
+      },
+      "outer_archive": {
+        "bytes": 712559,
+        "sha256": "d84837af243fb1fcced8b4e515aa0bc8cfeb2b813712daddca57aea24c3c3c5f"
+      },
+      "reported_normal_terminal": "succeeded exit0 complete durable; root actually read. This audit does not invent a new process observation."
+    },
+    "provenance": "All fixed identities supplied from root actual terminal/readback. This source-only packet has not yet run its independent verification.",
+    "original_overall_status_required": "FAILED",
+    "numerical_scope_required": "Complete retained numerical subgate, not a fresh execution or repaired original finalization."
+  },
+  "readback_scope": {
+    "all_original_files_and_two_zip_member_SHA_CRC": true,
+    "one_whole_frame_structure_scan": true,
+    "all_actual_call_stack_and_return_metadata": true,
+    "typed_returns": 45,
+    "scalar_FDs": 19,
+    "saved_component_fsums": 39,
+    "static_saved_checks": 3,
+    "identity_saved_refusals": 9,
+    "append_original_index": false,
+    "model_or_backward_replays": 0
+  },
+  "operator": {
+    "host": "rog",
+    "executable": "/usr/bin/python3.14",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "/home/qian-qi/work/ndu-natural400-fullchain-readback-29c21622-20261226-v1/frozen_source/execution/supervise.py",
+      "--commit",
+      "<actual-new-readback-commit>",
+      "--executor-manifest",
+      "5c6aa8168d90d53dc101e92fe64323b13a2d7d822a3393c1bb478dcecb0ee6a2",
+      "--publication",
+      "<actual-new-publication-receipt>",
+      "--output",
+      "/home/qian-qi/work/ndu-natural400-fullchain-readback-29c21622-20261226-v1/first_fullchain_readback_v1"
+    ],
+    "idempotency_key": "natural400-fullchain-original-readback-29c21622-v1",
+    "timeout_seconds": 1380,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 4294967296,
+    "nice": 15
+  },
+  "gate": "Root complete source review/publication then one independent read-only audit. Overall original status must remain FAILED. Only separately scoped numerical readback plus already actual finalizer4 can support a later task admission."
+}

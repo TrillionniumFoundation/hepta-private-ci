@@ -1,0 +1,1471 @@
+{
+  "schema": "hepta.constant-v2.selected-owner-success-handoff.v1",
+  "source_commit": "e53ea83617528d1641c59ed4a9a05eb4bdb0c3a8",
+  "result_commit": "ed0a92e44fa092dc0dc7e45b7cf2f189f0018a9f",
+  "result_git_prefix": "experiments/multimodal_output_portfolio/natural400_constant_code_pilot_20261226/first_pilot_v2",
+  "source_manifest": "61209de159f8171246d72a4a5dc815f81f598d6241fc46c250d0bff194065888",
+  "executor_manifest": "fab6fcdc48f8766c709a45e02c7e325e35fe794c824be4da28dbd38b3c614828",
+  "normal_job": "1a2b19a399b-d253-2e101",
+  "operator_status": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"at_unix_ms\": 1798276033011,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2b19a399b-d253-2e101\",\n  \"launch_nonce\": \"f4b58df77e2bccc716216c43c31f33db\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 588,\n      \"stored\": 588\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "operator_logs": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2b19a399b-d253-2e101\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b2261726368697665223a207b2261726368697665223a20222f686f6d652f7169616e2d71692f776f726b2f6e64752d6e61747572616c3430302d636f6e7374616e742d636f64652d70696c6f742d32396332313632322d32303236313232362d76322f66697273745f70696c6f745f76322e6f726967696e616c2e7a6970222c2022617263686976655f636f6d7072657373696f6e223a20225a49505f53544f524544222c2022617263686976655f7265636f7264223a207b226279746573223a203137343333343233302c2022736861323536223a202239623935393862373931313230656138376462316136363266363364393132313461346463626366366466343065643436343135626664666532346263636637227d2c2022617263686976655f766572696669636174696f6e5f646f65735f6e6f745f726561645f656e746972655f6c617267655f6d656d626572735f696e746f5f6d656d6f7279223a20747275652c20226572726f7273223a205b5d2c202266756c6c5f6d656d6265725f7368615f616e645f656f665f6372635f636865636b6564223a20747275652c20226d616e69666573745f6d656d62657273223a2039392c20227061727469616c5f66696c65735f6172655f72657461696e6564223a20747275652c20227061796c6f61645f66696c6573223a2039382c2022707265736572766174696f6e5f706173736564223a20747275652c202277697468696e5f66697865645f636170223a20747275657d2c20226572726f7273223a205b5d2c2022706173736564223a20747275657d0a\",\n    \"eof\": true,\n    \"next_offset\": 588,\n    \"offset\": 0,\n    \"size\": 588,\n    \"text\": \"{\\\"archive\\\": {\\\"archive\\\": \\\"/home/qian-qi/work/ndu-natural400-constant-code-pilot-29c21622-20261226-v2/first_pilot_v2.original.zip\\\", \\\"archive_compression\\\": \\\"ZIP_STORED\\\", \\\"archive_record\\\": {\\\"bytes\\\": 174334230, \\\"sha256\\\": \\\"9b9598b791120ea87db1a662f63d91214a4dcbcf6df40ed46415bfdfe24bccf7\\\"}, \\\"archive_verification_does_not_read_entire_large_members_into_memory\\\": true, \\\"errors\\\": [], \\\"full_member_sha_and_eof_crc_checked\\\": true, \\\"manifest_members\\\": 99, \\\"partial_files_are_retained\\\": true, \\\"payload_files\\\": 98, \\\"preservation_passed\\\": true, \\\"within_fixed_cap\\\": true}, \\\"errors\\\": [], \\\"passed\\\": true}\\n\"\n  }\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "root": "/home/qian-qi/work/ndu-natural400-constant-code-pilot-29c21622-20261226-v2/first_pilot_v2",
+  "full_result": {
+    "bytes": 873245,
+    "sha256": "5f782a725b2c9064dbd979ec89bff4b37b98addd19448120a0a6e557874f2440",
+    "blob": "6d0b292901e39ba1fd2811c0b0804249650b1e41"
+  },
+  "selected_owner": "24e507fcde6bf039b8ee4da26736fa273aafe01b3e2409616cced6b2c227533d",
+  "selected_owner_capture": "snapshot_008844_selected_complete_owner_after_cohort_gate",
+  "original_owner": "d42403d389888aef91de0b668c1c473d72422103c9963d544191d2fa3b0010f9",
+  "accepted": true,
+  "selected_parameter_words": 825327,
+  "allowed_edit_words": 17,
+  "original_C_binding": {
+    "schema": "natural400.successful47.frozen-C-input.v1",
+    "root": "/home/qian-qi/work/ndu-natural400-objective-bank-qualification-29c21622-20261226-v2/first_qualification_v2",
+    "source_commit": "2f9a47404ce8076a1ac7924a3a02bbf9fb8a98e7",
+    "source_manifest": "700b399fcf9d99fb59ea0511bba01151e2c8014869a3c1c7495e08627997caec",
+    "executor_manifest": "5284b2fd715114c20720469e7ef63d9fd0435313fcb7ca2957800b3ff7d51ed5",
+    "files": {
+      "FILE_MANIFEST.json": {
+        "bytes": 18732,
+        "sha256": "014b8714db7490e4ce49e2270b9a3efca9aa6477ae48ce91f7778471cb91dc88"
+      },
+      "science/FILE_MANIFEST.json": {
+        "bytes": 8328,
+        "sha256": "7a7423325c26b7c6e7642574615dedd16ec8258c2bd1cf35b03c8393c95d4e7f"
+      },
+      "EXECUTION.json": {
+        "bytes": 30020,
+        "sha256": "a7c258ca9d7a24bf556fb48b2a401dea663d5d6d9fc24f27163813f4428c8281"
+      },
+      "science/RESULT.json": {
+        "bytes": 207038,
+        "sha256": "ff4b28a65c3a264a59f3ccdf724525df42397f025f4d46bd311576399b74debd"
+      },
+      "science/PROCESS.json": {
+        "bytes": 13998,
+        "sha256": "8ae69c92d812b669b02932c21e0767b9d0a70de4c74b9ea5973989f103180d5b"
+      },
+      "science/ADMISSION.json": {
+        "bytes": 9008,
+        "sha256": "77d5cda336e1d375f3f692b4a464c834024183eaff39b6c16e6ec931d3ecaf29"
+      },
+      "science.RECEIPT.json": {
+        "bytes": 15937,
+        "sha256": "a59ae435faf95b2d930239295463e1c020ca99184ac39c66dec84738609b92d8"
+      },
+      "PUBLICATION.original.json": {
+        "bytes": 11059,
+        "sha256": "c04e8b6370e576dbd4feb22e2cb3da109599f568211f5e3d59f06ff6ccee5ccc"
+      },
+      "source/SOURCE_MANIFEST.json": {
+        "bytes": 7291,
+        "sha256": "700b399fcf9d99fb59ea0511bba01151e2c8014869a3c1c7495e08627997caec"
+      },
+      "executor/EXECUTOR_MANIFEST.json": {
+        "bytes": 780,
+        "sha256": "5284b2fd715114c20720469e7ef63d9fd0435313fcb7ca2957800b3ff7d51ed5"
+      },
+      "science/records/RETURNS.frames": {
+        "bytes": 247936649,
+        "sha256": "e6552a12e9e4000eb441a947a18a32e351df06c181b98b89db97c411aa257db8"
+      }
+    },
+    "outer_receipt": {
+      "path": "/home/qian-qi/work/ndu-natural400-objective-bank-qualification-29c21622-20261226-v2/first_qualification_v2.RECEIPT.json",
+      "bytes": 33106,
+      "sha256": "1d7300277fdff148b7c3e6a7552704b6dc87775b9017c33028d583428d5e6f02"
+    },
+    "normal_terminal": {
+      "path": "/home/qian-qi/work/ndu-natural400-objective-bank-qualification-29c21622-20261226-v2/NORMAL_TERMINAL.root.json",
+      "bytes": 3802,
+      "sha256": "44e6e79ee7d15aeca78c5f5c13eea36f8d778354838a580b4603a83436ebbba6"
+    },
+    "normal_job_id": "1a2b14fd2b7-d253-2d8ac",
+    "baseline_frozen_before_training": true
+  },
+  "read_file_identities": {
+    "/home/qian-qi/work/ndu-natural400-constant-code-pilot-29c21622-20261226-v2/first_pilot_v2/science/PROCESS.json": {
+      "bytes": 10436,
+      "sha256": "cb7a581dfb94515042c598d74eef1b679297fd222dffd5c76885af63ddb941bb"
+    },
+    "/home/qian-qi/work/ndu-natural400-constant-code-pilot-29c21622-20261226-v2/first_pilot_v2/science.RECEIPT.json": {
+      "bytes": 11884,
+      "sha256": "d96b2b1274d51dbf38d587c63fbe6d052391ffc4137f5a3576670bbc947441de"
+    },
+    "/home/qian-qi/work/ndu-natural400-constant-code-pilot-29c21622-20261226-v2/first_pilot_v2/science/FILE_MANIFEST.json": {
+      "bytes": 2788,
+      "sha256": "0a55a8681c6c3706ee2a24d4665181833cfbe8f34cdc8cd110adde42f1e9af1b"
+    },
+    "/home/qian-qi/work/ndu-natural400-constant-code-pilot-29c21622-20261226-v2/first_pilot_v2/FILE_MANIFEST.json": {
+      "bytes": 14495,
+      "sha256": "019af6170e8bc065c57f36fd8306dc5aeb1aefea550e9292fd74332f6d7d0d8a"
+    },
+    "/home/qian-qi/work/ndu-natural400-constant-code-pilot-29c21622-20261226-v2/first_pilot_v2/EXECUTION.json": {
+      "bytes": 22131,
+      "sha256": "e6b5538b533a9e5d49dcef863616382d2bb910eb4d9f94b14d51ddf95b52574d"
+    },
+    "/home/qian-qi/work/ndu-natural400-constant-code-pilot-29c21622-20261226-v2/first_pilot_v2.RECEIPT.json": {
+      "bytes": 24320,
+      "sha256": "491a8c48f991f439eebaa2a3a00dd63b294745304f5486df737af34bfca1b3c4"
+    },
+    "/home/qian-qi/work/ndu-natural400-constant-code-pilot-29c21622-20261226-v2/first_pilot_v2/science/ACTUAL_COUNTS.json": {
+      "bytes": 10203,
+      "sha256": "2bd528e32cc5d6cd2a29c1119a4f0a914543d00adbe523763ecba73e6d324117"
+    }
+  },
+  "outer_manifest": {
+    "files": {
+      "CHILD_READBACK_BEFORE_ASSERT.json": {
+        "bytes": 973535,
+        "sha256": "517decab9eb31f86c6c9dc91ef6d33f5201ede20b962ab127d598a2ce6d69363"
+      },
+      "CHILD_STARTED.json": {
+        "bytes": 230,
+        "sha256": "f7158edbc8eb837806f84686a00801f356d37e6d3d68106c4131f6958b7a9cbe"
+      },
+      "EXECUTION.json": {
+        "bytes": 22131,
+        "sha256": "e6b5538b533a9e5d49dcef863616382d2bb910eb4d9f94b14d51ddf95b52574d"
+      },
+      "OUTER_ADMISSION.json": {
+        "bytes": 2729,
+        "sha256": "401c2d505d159849f5ed5751bb01b4eeabfa95807321b9d9401a997d61fbe6ba"
+      },
+      "PUBLICATION.original.json": {
+        "bytes": 20389,
+        "sha256": "88c38ff5b39a4f83ceb97fae09959a029a3a33ef4dc473777c93957567048e5c"
+      },
+      "executor/EXECUTOR_MANIFEST.json": {
+        "bytes": 1320,
+        "sha256": "fab6fcdc48f8766c709a45e02c7e325e35fe794c824be4da28dbd38b3c614828"
+      },
+      "executor/OPERATOR_REQUEST_TEMPLATE.json": {
+        "bytes": 1159,
+        "sha256": "46a2bc7535927edcb19bdceace27cdd35adcf063220f2a2b957123ff1656bd56"
+      },
+      "executor/PLAN_FIXED.json": {
+        "bytes": 13971,
+        "sha256": "9474f61078a8977b6b9b1bf815a31ff92dfae1f0929e289b7ae1567f4dc5c4b1"
+      },
+      "executor/README.md": {
+        "bytes": 1754,
+        "sha256": "02cc65da4cb887ea0b48febd9ae334527e5f584f58ac9d0713f2ac8f48bae65e"
+      },
+      "executor/checked_io.py": {
+        "bytes": 1306,
+        "sha256": "cf126a27e0f37453c0aa35fcb4568e100514c3eab722c01a899f32504a9ff099"
+      },
+      "executor/n4_fraction.py": {
+        "bytes": 1613,
+        "sha256": "8eb130654e92ad3012ccdb9572a9309fd3bbae7a99a70507e5f6a433fa137d76"
+      },
+      "executor/natural400_identity.py": {
+        "bytes": 2837,
+        "sha256": "67cf67bf0fef38f951a7c7c4ee0d20649b8fb4c2f03926dbbcb260dfdfc8b00a"
+      },
+      "executor/nhp_success.py": {
+        "bytes": 15780,
+        "sha256": "154ba58bceac5346d9845917605630a591ea3a98d00eb791b59e85ab600c76d5"
+      },
+      "executor/outer_support.py": {
+        "bytes": 4986,
+        "sha256": "605b7d68c39c11e649be7ccf805d03ff5065a862b9657f8c4103df5abd9d9e3f"
+      },
+      "executor/supervise.py": {
+        "bytes": 8211,
+        "sha256": "f3f3106a951f20e683588cca7f08815bcbe9769a54994a7d0ef1550dc4598148"
+      },
+      "science.RECEIPT.json": {
+        "bytes": 11884,
+        "sha256": "d96b2b1274d51dbf38d587c63fbe6d052391ffc4137f5a3576670bbc947441de"
+      },
+      "science.original.zip": {
+        "bytes": 86400654,
+        "sha256": "dc00afa5144ca955ecb639f6cc5997f769461d4507acab378dd0f41e679e8dca"
+      },
+      "science/ACTUAL_COUNTS.json": {
+        "bytes": 10203,
+        "sha256": "2bd528e32cc5d6cd2a29c1119a4f0a914543d00adbe523763ecba73e6d324117"
+      },
+      "science/ADMISSION.json": {
+        "bytes": 10017,
+        "sha256": "f7784088c080657110a24008aac67a34a4333a7497c00ee0ee40cacfbbde7b33"
+      },
+      "science/C_RECOVERY_INTENT.json": {
+        "bytes": 334,
+        "sha256": "c2b5e8c9f01fe33f6803cb41fd8504d399ccc736b06eda98de5cd9ee90dcc135"
+      },
+      "science/C_RECOVERY_RETURNED.json": {
+        "bytes": 5635,
+        "sha256": "61c3c0461250fbad9570276ef5738e24bab790ee817183b1521efd9a1e46be18"
+      },
+      "science/DISK_RETURN_BEFORE_ASSERT.json": {
+        "bytes": 77,
+        "sha256": "a997fe2c367b15b960374141bb064756cebe2905df465a11329a702a550239d6"
+      },
+      "science/ENVIRONMENT_AFTER.json": {
+        "bytes": 28830,
+        "sha256": "38cdbdd15cc18d7ef3fa87b1037c1a8aec711ca7bd5cd490eec1d53a5a07a423"
+      },
+      "science/ENVIRONMENT_BEFORE.json": {
+        "bytes": 28787,
+        "sha256": "f2e7522a6597cccb56c4e5b1f3979b84cf18a7dee071bc6bc1429ef07c45ea8b"
+      },
+      "science/FILE_MANIFEST.json": {
+        "bytes": 2788,
+        "sha256": "0a55a8681c6c3706ee2a24d4665181833cfbe8f34cdc8cd110adde42f1e9af1b"
+      },
+      "science/IMPORTED_MODULES_BEFORE_ASSERT.json": {
+        "bytes": 10431,
+        "sha256": "fc9236b0712410d41987d0f1eca992a407338f755821016d26c8921882c4bfc3"
+      },
+      "science/NUMPY_IMPORT_INTENT.json": {
+        "bytes": 337,
+        "sha256": "2fdd0e0a8033097fbf3ac0d557c3968fef2c596a93faad9a75acfbc9c7c31cb4"
+      },
+      "science/NUMPY_IMPORT_RETURNED.json": {
+        "bytes": 459,
+        "sha256": "382274e218a10672bd8b5a687d0ad53ed1e147a2fe2257f12b7f4d6be27c9644"
+      },
+      "science/PILOT_INTENT.json": {
+        "bytes": 334,
+        "sha256": "ec3bf6939c970fdc3079d8e13dc863e3b256cd9e48f0e92ffcd5ca988e6e951b"
+      },
+      "science/PREFLIGHT_RETURN_BEFORE_ASSERT.json": {
+        "bytes": 1416,
+        "sha256": "4c8f5c37bc9cbf5104e485444595e0e4a3867a1408abed93b1bf629aaa23f45c"
+      },
+      "science/PROCESS.json": {
+        "bytes": 10436,
+        "sha256": "cb7a581dfb94515042c598d74eef1b679297fd222dffd5c76885af63ddb941bb"
+      },
+      "science/PURE_QUALIFICATION_INTENT.json": {
+        "bytes": 334,
+        "sha256": "5c08bc5c12c4f2d6fb9b175ee608db7eca027ffa63b9cfb1e160bac7a9675e5b"
+      },
+      "science/PURE_QUALIFICATION_RETURNED.json": {
+        "bytes": 3631,
+        "sha256": "d05be4441e3ddfcf3ca74b59720c89894f1d3760e0296c884f07f0883c3146b0"
+      },
+      "science/RESULT.json": {
+        "bytes": 873245,
+        "sha256": "5f782a725b2c9064dbd979ec89bff4b37b98addd19448120a0a6e557874f2440"
+      },
+      "science/SOURCE_AFTER.json": {
+        "bytes": 8163,
+        "sha256": "ea5216b82c94cac816d084211467691b487977cac80cf644e08583b159c0ad55"
+      },
+      "science/SOURCE_IMPORT_INTENT.json": {
+        "bytes": 335,
+        "sha256": "c3aad0d3dbdf2b5a4225bab78689760255a48d74afe2910b474ac4f274749132"
+      },
+      "science/records/RETURNS.frames": {
+        "bytes": 85402406,
+        "sha256": "d9a8509cd83faedd52047ac3acb8a0a56e115e618cedca8d03c854b087a1da80"
+      },
+      "source/CAPTURE_BOUND.json": {
+        "bytes": 1827,
+        "sha256": "034d96233f09de5499000b784e6fc335a5f7f36fe0c568235fcac28718aeda3f"
+      },
+      "source/CONSTANT_CODE_THEORY_ZH.md": {
+        "bytes": 9276,
+        "sha256": "cf01717424efe5e68594aa644ca50355b2203dcc9b66df44eeb6e046d4bceb94"
+      },
+      "source/DEPENDENCIES.json": {
+        "bytes": 6041,
+        "sha256": "1d95b77c101d24690dcd22df80d2f334d8ff8f160693619aa1f7afa4a205767d"
+      },
+      "source/DESIGN_ZH.md": {
+        "bytes": 4726,
+        "sha256": "39b106c18e2aef99d2386edacc0428198e57dcdbf1bffb2ee5adba26cd7ad5bd"
+      },
+      "source/ENVIRONMENT_LOCK.json": {
+        "bytes": 1655,
+        "sha256": "f4dad2ad7e3b1de61b7ce9aef7555621c2d16a2bc007bed6ec3e885c5a4250f1"
+      },
+      "source/FROZEN_C_BINDING_original.json": {
+        "bytes": 2637,
+        "sha256": "5516586bce8c6c27b1e13f283e8368c931e3500b63fd4b8aa063abe920ec9953"
+      },
+      "source/INPUT_BINDING_REQUIREMENTS.json": {
+        "bytes": 1592,
+        "sha256": "fa3a8b4f996bb4608a7b6903f33a1801008fb3e8dc00512e2ee497ea92f253c5"
+      },
+      "source/NEW_ALGORITHM.json": {
+        "bytes": 2545,
+        "sha256": "48b5eb939cda742efc6521d026ce6c962f4d09bc99c9afdf7fa5e3f46132758e"
+      },
+      "source/PRIOR_SOURCE_ONLY_V1.json": {
+        "bytes": 980,
+        "sha256": "22132761442800815f120bb815b2e5c49f66d9bc91f17a0811f97922260b0f80"
+      },
+      "source/PROTOCOL.json": {
+        "bytes": 12146,
+        "sha256": "94cc093454ab22d222b52a6d71a7c723b3e68fad0fc473d598c0bb3cd3898a1d"
+      },
+      "source/README_ZH.md": {
+        "bytes": 1689,
+        "sha256": "e1c6f5aecf2d951f09deafb9c120ae689445e11d4b368d4559606b1c6de06087"
+      },
+      "source/SOURCE_MANIFEST.json": {
+        "bytes": 8204,
+        "sha256": "61209de159f8171246d72a4a5dc815f81f598d6241fc46c250d0bff194065888"
+      },
+      "source/SOURCE_PROVENANCE.json": {
+        "bytes": 3305,
+        "sha256": "3ef9a0d05d5f3e1672fdc39ee945d3f927e55e4d82f30b57f552f08d5cbbbd23"
+      },
+      "source/checked_io.py": {
+        "bytes": 1306,
+        "sha256": "cf126a27e0f37453c0aa35fcb4568e100514c3eab722c01a899f32504a9ff099"
+      },
+      "source/constant_image_proposal.py": {
+        "bytes": 8174,
+        "sha256": "24d5470e9961d336b15e628be65fe29df9d82ddd93318af2baf9b22305185844"
+      },
+      "source/hcsn_weighted_adapter.py": {
+        "bytes": 6659,
+        "sha256": "c6d7769ad498bf93a2496cc4969e39bb9127c8235acea6cb76a060f412afc98d"
+      },
+      "source/memory_codec.py": {
+        "bytes": 5971,
+        "sha256": "179c91f3ebc4d64deaa11659b01780238ab3d01087a3a339fae5cb3de2d93ca3"
+      },
+      "source/n4_fraction.py": {
+        "bytes": 1613,
+        "sha256": "8eb130654e92ad3012ccdb9572a9309fd3bbae7a99a70507e5f6a433fa137d76"
+      },
+      "source/n4_meter.py": {
+        "bytes": 7526,
+        "sha256": "e9545be1f537edcd8b33e13733161bfb7e317a2aaf7caf9e46938f1314896507"
+      },
+      "source/n4_retention.py": {
+        "bytes": 12140,
+        "sha256": "60b5286077a48423911509bfcd794163d6af18446bebdc8bf879cf1a939f123c"
+      },
+      "source/n4_return_pack.py": {
+        "bytes": 17404,
+        "sha256": "546e9e7c333390ac4178df550b032c7be82546d32452e1465b17107370a05467"
+      },
+      "source/n4_return_reader.py": {
+        "bytes": 9391,
+        "sha256": "579744e745e5f47e319bd9bf42c03d38393c9267074f25cbb9b175ff14c49426"
+      },
+      "source/natural400_adjoint.py": {
+        "bytes": 4427,
+        "sha256": "281c9bd295b0d010523c01c0b0c927263ad5ca50cbe2315fe6c98edd957af7df"
+      },
+      "source/natural400_bank.py": {
+        "bytes": 13941,
+        "sha256": "c06b828bf34fdc64fdf70b23efc7c7c398874ebf67531988d19f121c7a4c8ede"
+      },
+      "source/natural400_common.py": {
+        "bytes": 1156,
+        "sha256": "93cfa8cc2da4a19aeeab2a8f9c4025a518aa79a8c5a5f62ce426c0ec10875e97"
+      },
+      "source/natural400_composed.py": {
+        "bytes": 3816,
+        "sha256": "c34dcd70e6db689f1ed36e57e634efb1a1693dc04e7efcf9d330ac1e9eaaf4d1"
+      },
+      "source/natural400_core.py": {
+        "bytes": 17327,
+        "sha256": "b9274cfb390e58426f4cb7bda9012594b5d14a2a401f7ce8abe72c250188a327"
+      },
+      "source/natural400_frozen_c.py": {
+        "bytes": 11558,
+        "sha256": "cdf7668c4cca4aed2c6d712c1fb79e869308eb4ec640d0485a9ca895ce67eaa6"
+      },
+      "source/natural400_heads.py": {
+        "bytes": 4196,
+        "sha256": "5e38f2c8270d3a8a84257f40c154cfccca7f2d834f3814a295b1bcb80e52bdeb"
+      },
+      "source/natural400_identity.py": {
+        "bytes": 2837,
+        "sha256": "67cf67bf0fef38f951a7c7c4ee0d20649b8fb4c2f03926dbbcb260dfdfc8b00a"
+      },
+      "source/natural400_input.py": {
+        "bytes": 4190,
+        "sha256": "ced51b28683a7510bbb725cb944d7845c04cd1e3abe2d4807762acf5bb848cff"
+      },
+      "source/natural400_kernel.py": {
+        "bytes": 3442,
+        "sha256": "f7171cf4b9306847ef5e479db904d18680c2fc1b74594a621b8ef496ed167422"
+      },
+      "source/natural400_media.py": {
+        "bytes": 4464,
+        "sha256": "6502f99ab3550cf5741b5cce79f2a2ea2744d27285554356bc39fec592a0a8fe"
+      },
+      "source/natural400_objective.py": {
+        "bytes": 29272,
+        "sha256": "def932b3c7f7a930bb93b3ac66ff910eb513c7a193e943a7ea869399e8f5cf38"
+      },
+      "source/natural400_readout.py": {
+        "bytes": 3691,
+        "sha256": "5fe22d6e5ac0e063e6438e1fe96603457ca87334a9964cc129686204e5e3f86a"
+      },
+      "source/natural400_retained_words.py": {
+        "bytes": 5147,
+        "sha256": "d7398010ce824b9c6f6a468aea8f1ef72b28d46d1b4f9c5c5a84073ea2b5f8fe"
+      },
+      "source/natural400_runtime.py": {
+        "bytes": 7450,
+        "sha256": "860a2b52090331176e5c2ee049f3ea592a870c0458c6002eb22eff4dc0a1f328"
+      },
+      "source/natural400_terminal.py": {
+        "bytes": 18422,
+        "sha256": "9b7f03c8f91084f4258869e42d1773279278ade9687573f50866ca52a7c054d0"
+      },
+      "source/ndu_weighted_driver.py": {
+        "bytes": 16665,
+        "sha256": "12ac94cab9321c63c553d930e0962def3068386294599b066e7791bf96e7f4fd"
+      },
+      "source/neural_media_codecs.py": {
+        "bytes": 7793,
+        "sha256": "434853f1eee07fc0e66006516c7370045c3c4de9a62600c099bacefb773e744f"
+      },
+      "source/nhp_contract.py": {
+        "bytes": 5661,
+        "sha256": "cc30c67424ddafd95f1ffa4b9d3143890acd9771d3134a45382fe3e4ec3160e5"
+      },
+      "source/nhp_counts.py": {
+        "bytes": 4331,
+        "sha256": "3b31fd77b7a4c715db78c7edefdb2977cd8a600d05a089a635416378c3368632"
+      },
+      "source/nhp_enum_work.py": {
+        "bytes": 3860,
+        "sha256": "61c48465ac6f37b7424757f2068c06192ef9598d0e857e4bbd8573396f80b7cb"
+      },
+      "source/nhp_evaluate.py": {
+        "bytes": 10327,
+        "sha256": "e18013f95d325858c17728235a05baccdef9ee4f03aca0f482c89606a92d93cb"
+      },
+      "source/nhp_owner.py": {
+        "bytes": 4224,
+        "sha256": "a818479aebe7ff4d6a5befdd2cf50b2a94d62f61a35d08ad43e940de592203f9"
+      },
+      "source/nhp_proposal.py": {
+        "bytes": 8159,
+        "sha256": "07ff7d86be29356678d56ae92022d7c32e8cbfe5315bcdc07b975a7019c8a6b4"
+      },
+      "source/nhp_qualification.py": {
+        "bytes": 5069,
+        "sha256": "ec6d8f1238200cbf95649758d822261a2dcb967478718f0746e43add73329a27"
+      },
+      "source/nhp_recovery_adapter.py": {
+        "bytes": 4377,
+        "sha256": "242de7c2b41d1219b7cfa9b1b47725cf84eca44b98d858227d28364277fedb8a"
+      },
+      "source/nhp_result.py": {
+        "bytes": 2694,
+        "sha256": "7d39f8962bf03573b1711cd57cc8346da6ab3a017fc278aa903ab5b917a88d76"
+      },
+      "source/nhp_study.py": {
+        "bytes": 7651,
+        "sha256": "5fe465be8383cccdc693e298275107308cd8e1c6e4567ede148b5d3dfec6f8d8"
+      },
+      "source/nhp_success.py": {
+        "bytes": 15780,
+        "sha256": "154ba58bceac5346d9845917605630a591ea3a98d00eb791b59e85ab600c76d5"
+      },
+      "source/nobj_matrix.py": {
+        "bytes": 2997,
+        "sha256": "2bc1544d9102a12998dedc3d031fc42d04759d17c4f32dc21f38432ef28a8537"
+      },
+      "source/nobj_support.py": {
+        "bytes": 8601,
+        "sha256": "4d4a8189259b0a33fe5e97e4fdeceb6e74fc00d12cf2e7dab5cb1d7ed5a0b819"
+      },
+      "source/ntrain_baseline_gate.py": {
+        "bytes": 8148,
+        "sha256": "d4bfa81b7acf9bcb3149290ac7abdd1159ae62692d4b42ab9ca90ce946b8b1ff"
+      },
+      "source/ntrain_parameters.py": {
+        "bytes": 5874,
+        "sha256": "2938f31b590788ff64c42ac52db4e346bbd50e1412fba98a9ddf14f2f84f9c06"
+      },
+      "source/outer_support.py": {
+        "bytes": 4986,
+        "sha256": "605b7d68c39c11e649be7ccf805d03ff5065a862b9657f8c4103df5abd9d9e3f"
+      },
+      "source/qualify_constant_image_proposal.py": {
+        "bytes": 6537,
+        "sha256": "285c99703a8bf1633d877d7586cdd2c6b01e605593ee679645463189ba117b68"
+      },
+      "source/qvi_batch.py": {
+        "bytes": 15187,
+        "sha256": "40bb9a0d9de91a45b35a3cefd34e43e1b31c93cf9036fe9a6a2bbbad7331c7ca"
+      },
+      "source/run_pilot.py": {
+        "bytes": 12669,
+        "sha256": "82065eea6913ffc70c2e3ebb6b8c5b02d2300a8352828bd07a5860b17f2a5202"
+      },
+      "stderr.raw": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout.raw": {
+        "bytes": 595,
+        "sha256": "af3f88b036b525d1056e0c466c2afae462a10714ec75e0d723e19bd5c16dad86"
+      }
+    },
+    "inventory_errors": []
+  },
+  "science_manifest": {
+    "files": {
+      "ACTUAL_COUNTS.json": {
+        "bytes": 10203,
+        "sha256": "2bd528e32cc5d6cd2a29c1119a4f0a914543d00adbe523763ecba73e6d324117"
+      },
+      "ADMISSION.json": {
+        "bytes": 10017,
+        "sha256": "f7784088c080657110a24008aac67a34a4333a7497c00ee0ee40cacfbbde7b33"
+      },
+      "C_RECOVERY_INTENT.json": {
+        "bytes": 334,
+        "sha256": "c2b5e8c9f01fe33f6803cb41fd8504d399ccc736b06eda98de5cd9ee90dcc135"
+      },
+      "C_RECOVERY_RETURNED.json": {
+        "bytes": 5635,
+        "sha256": "61c3c0461250fbad9570276ef5738e24bab790ee817183b1521efd9a1e46be18"
+      },
+      "DISK_RETURN_BEFORE_ASSERT.json": {
+        "bytes": 77,
+        "sha256": "a997fe2c367b15b960374141bb064756cebe2905df465a11329a702a550239d6"
+      },
+      "ENVIRONMENT_AFTER.json": {
+        "bytes": 28830,
+        "sha256": "38cdbdd15cc18d7ef3fa87b1037c1a8aec711ca7bd5cd490eec1d53a5a07a423"
+      },
+      "ENVIRONMENT_BEFORE.json": {
+        "bytes": 28787,
+        "sha256": "f2e7522a6597cccb56c4e5b1f3979b84cf18a7dee071bc6bc1429ef07c45ea8b"
+      },
+      "IMPORTED_MODULES_BEFORE_ASSERT.json": {
+        "bytes": 10431,
+        "sha256": "fc9236b0712410d41987d0f1eca992a407338f755821016d26c8921882c4bfc3"
+      },
+      "NUMPY_IMPORT_INTENT.json": {
+        "bytes": 337,
+        "sha256": "2fdd0e0a8033097fbf3ac0d557c3968fef2c596a93faad9a75acfbc9c7c31cb4"
+      },
+      "NUMPY_IMPORT_RETURNED.json": {
+        "bytes": 459,
+        "sha256": "382274e218a10672bd8b5a687d0ad53ed1e147a2fe2257f12b7f4d6be27c9644"
+      },
+      "PILOT_INTENT.json": {
+        "bytes": 334,
+        "sha256": "ec3bf6939c970fdc3079d8e13dc863e3b256cd9e48f0e92ffcd5ca988e6e951b"
+      },
+      "PREFLIGHT_RETURN_BEFORE_ASSERT.json": {
+        "bytes": 1416,
+        "sha256": "4c8f5c37bc9cbf5104e485444595e0e4a3867a1408abed93b1bf629aaa23f45c"
+      },
+      "PROCESS.json": {
+        "bytes": 10436,
+        "sha256": "cb7a581dfb94515042c598d74eef1b679297fd222dffd5c76885af63ddb941bb"
+      },
+      "PURE_QUALIFICATION_INTENT.json": {
+        "bytes": 334,
+        "sha256": "5c08bc5c12c4f2d6fb9b175ee608db7eca027ffa63b9cfb1e160bac7a9675e5b"
+      },
+      "PURE_QUALIFICATION_RETURNED.json": {
+        "bytes": 3631,
+        "sha256": "d05be4441e3ddfcf3ca74b59720c89894f1d3760e0296c884f07f0883c3146b0"
+      },
+      "RESULT.json": {
+        "bytes": 873245,
+        "sha256": "5f782a725b2c9064dbd979ec89bff4b37b98addd19448120a0a6e557874f2440"
+      },
+      "SOURCE_AFTER.json": {
+        "bytes": 8163,
+        "sha256": "ea5216b82c94cac816d084211467691b487977cac80cf644e08583b159c0ad55"
+      },
+      "SOURCE_IMPORT_INTENT.json": {
+        "bytes": 335,
+        "sha256": "c3aad0d3dbdf2b5a4225bab78689760255a48d74afe2910b474ac4f274749132"
+      },
+      "records/RETURNS.frames": {
+        "bytes": 85402406,
+        "sha256": "d9a8509cd83faedd52047ac3acb8a0a56e115e618cedca8d03c854b087a1da80"
+      }
+    },
+    "inventory_errors": []
+  },
+  "outer_receipt": {
+    "archive": {
+      "archive": "/home/qian-qi/work/ndu-natural400-constant-code-pilot-29c21622-20261226-v2/first_pilot_v2.original.zip",
+      "archive_compression": "ZIP_STORED",
+      "archive_record": {
+        "bytes": 174334230,
+        "sha256": "9b9598b791120ea87db1a662f63d91214a4dcbcf6df40ed46415bfdfe24bccf7"
+      },
+      "archive_verification_does_not_read_entire_large_members_into_memory": true,
+      "errors": [],
+      "full_member_sha_and_eof_crc_checked": true,
+      "manifest_members": 99,
+      "partial_files_are_retained": true,
+      "payload_files": 98,
+      "preservation_passed": true,
+      "within_fixed_cap": true
+    },
+    "execution": {
+      "accepted": true,
+      "actual_counts_if_returned": {
+        "arithmetic": {
+          "constant_atanh_attempted": 1,
+          "constant_atanh_returned": 1,
+          "constant_exp_attempted": 2056,
+          "constant_exp_returned": 2056,
+          "constant_fsum_attempted": 257,
+          "constant_fsum_returned": 257,
+          "qualification_constant_exp_attempted": 4136,
+          "qualification_constant_exp_returned": 4136,
+          "qualification_constant_fsum_attempted": 517,
+          "qualification_constant_fsum_returned": 517
+        },
+        "calls": {
+          "constant_code_qualification:pure_qualification": {
+            "attempted": 1,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 1,
+            "returned": 1
+          },
+          "constant_code_qualification:qualification_score": {
+            "attempted": 520,
+            "failed": 3,
+            "refused_before_call": 0,
+            "requested": 520,
+            "returned": 517
+          },
+          "constant_code_qualification:qualification_select": {
+            "attempted": 3,
+            "failed": 1,
+            "refused_before_call": 0,
+            "requested": 3,
+            "returned": 2
+          },
+          "natural_constant_code_pilot:actor": {
+            "attempted": 2,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 2,
+            "returned": 2
+          },
+          "natural_constant_code_pilot:bank_construct": {
+            "attempted": 1,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 1,
+            "returned": 1
+          },
+          "natural_constant_code_pilot:bank_observations": {
+            "attempted": 1,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 1,
+            "returned": 1
+          },
+          "natural_constant_code_pilot:bank_postcheck": {
+            "attempted": 1,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 1,
+            "returned": 1
+          },
+          "natural_constant_code_pilot:bank_targets": {
+            "attempted": 1,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 1,
+            "returned": 1
+          },
+          "natural_constant_code_pilot:compose": {
+            "attempted": 16,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 16,
+            "returned": 16
+          },
+          "natural_constant_code_pilot:composed_forward": {
+            "attempted": 2,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 2,
+            "returned": 2
+          },
+          "natural_constant_code_pilot:conditional_actual": {
+            "attempted": 16,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 16,
+            "returned": 16
+          },
+          "natural_constant_code_pilot:constant_bias": {
+            "attempted": 1,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 1,
+            "returned": 1
+          },
+          "natural_constant_code_pilot:constant_candidate_checks": {
+            "attempted": 1,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 1,
+            "returned": 1
+          },
+          "natural_constant_code_pilot:constant_enumeration_score": {
+            "attempted": 257,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 257,
+            "returned": 257
+          },
+          "natural_constant_code_pilot:constant_enumeration_select": {
+            "attempted": 1,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 1,
+            "returned": 1
+          },
+          "natural_constant_code_pilot:constant_input_binding": {
+            "attempted": 1,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 1,
+            "returned": 1
+          },
+          "natural_constant_code_pilot:constant_materialize": {
+            "attempted": 1,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 1,
+            "returned": 1
+          },
+          "natural_constant_code_pilot:constant_owner_change": {
+            "attempted": 1,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 1,
+            "returned": 1
+          },
+          "natural_constant_code_pilot:core_owner": {
+            "attempted": 1,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 1,
+            "returned": 1
+          },
+          "natural_constant_code_pilot:decode": {
+            "attempted": 192,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 192,
+            "returned": 192
+          },
+          "natural_constant_code_pilot:direct_baseline_check": {
+            "attempted": 1,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 1,
+            "returned": 1
+          },
+          "natural_constant_code_pilot:direct_observations_check": {
+            "attempted": 1,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 1,
+            "returned": 1
+          },
+          "natural_constant_code_pilot:direct_preflight": {
+            "attempted": 1,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 1,
+            "returned": 1
+          },
+          "natural_constant_code_pilot:emit_all": {
+            "attempted": 2,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 2,
+            "returned": 2
+          },
+          "natural_constant_code_pilot:head_owner": {
+            "attempted": 1,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 1,
+            "returned": 1
+          },
+          "natural_constant_code_pilot:input_forward": {
+            "attempted": 2,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 2,
+            "returned": 2
+          },
+          "natural_constant_code_pilot:memory_admit": {
+            "attempted": 32,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 32,
+            "returned": 32
+          },
+          "natural_constant_code_pilot:objective_actual": {
+            "attempted": 2,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 2,
+            "returned": 2
+          },
+          "natural_constant_code_pilot:q_initial": {
+            "attempted": 2,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 2,
+            "returned": 2
+          },
+          "natural_constant_code_pilot:readout_forward": {
+            "attempted": 2,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 2,
+            "returned": 2
+          },
+          "natural_constant_code_pilot:score_leaf": {
+            "attempted": 16,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 16,
+            "returned": 16
+          },
+          "natural_constant_code_pilot:score_tree": {
+            "attempted": 2,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 2,
+            "returned": 2
+          },
+          "natural_constant_code_pilot:serialize": {
+            "attempted": 64,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 64,
+            "returned": 64
+          },
+          "natural_constant_code_pilot:tree_forward": {
+            "attempted": 2,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 2,
+            "returned": 2
+          },
+          "restoration:c0_adapter_construct": {
+            "attempted": 1,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 1,
+            "returned": 1
+          }
+        },
+        "last_call_id": 8844,
+        "logging_errors": [],
+        "measured_after_complete_retention": {
+          "actual_objective_exp_terms_returned": 16,
+          "c0_scalar_forwards_returned": 0,
+          "c0_scalar_reverses_returned": 0,
+          "complete_head_examples_returned": 16,
+          "complete_tree_examples_returned": 16,
+          "conditional_exp_terms_returned": 16,
+          "qvi_step_examples_returned": 0
+        },
+        "measured_prefix_may_lag_returned_counts_if_retention_failed": true,
+        "open_call_ids": [],
+        "retained_by_role": {
+          "constant_code_qualification:pure_qualification": 1,
+          "constant_code_qualification:qualification_score": 517,
+          "constant_code_qualification:qualification_select": 2,
+          "natural_constant_code_pilot:actor": 2,
+          "natural_constant_code_pilot:bank_construct": 1,
+          "natural_constant_code_pilot:bank_observations": 1,
+          "natural_constant_code_pilot:bank_postcheck": 1,
+          "natural_constant_code_pilot:bank_targets": 1,
+          "natural_constant_code_pilot:compose": 16,
+          "natural_constant_code_pilot:composed_forward": 2,
+          "natural_constant_code_pilot:conditional_actual": 16,
+          "natural_constant_code_pilot:constant_bias": 1,
+          "natural_constant_code_pilot:constant_candidate_checks": 1,
+          "natural_constant_code_pilot:constant_enumeration_score": 257,
+          "natural_constant_code_pilot:constant_enumeration_select": 1,
+          "natural_constant_code_pilot:constant_input_binding": 1,
+          "natural_constant_code_pilot:constant_materialize": 1,
+          "natural_constant_code_pilot:constant_owner_change": 1,
+          "natural_constant_code_pilot:core_owner": 1,
+          "natural_constant_code_pilot:decode": 192,
+          "natural_constant_code_pilot:direct_baseline_check": 1,
+          "natural_constant_code_pilot:direct_observations_check": 1,
+          "natural_constant_code_pilot:direct_preflight": 1,
+          "natural_constant_code_pilot:emit_all": 2,
+          "natural_constant_code_pilot:head_owner": 1,
+          "natural_constant_code_pilot:input_forward": 2,
+          "natural_constant_code_pilot:memory_admit": 32,
+          "natural_constant_code_pilot:objective_actual": 2,
+          "natural_constant_code_pilot:q_initial": 2,
+          "natural_constant_code_pilot:readout_forward": 2,
+          "natural_constant_code_pilot:score_leaf": 16,
+          "natural_constant_code_pilot:score_tree": 2,
+          "natural_constant_code_pilot:serialize": 64,
+          "natural_constant_code_pilot:tree_forward": 2,
+          "restoration:c0_adapter_construct": 1
+        },
+        "retained_count_semantics": "Capture returned successfully; a failure may leave an unacknowledged complete frame."
+      },
+      "automatic_retry": false,
+      "child_returncode": 0,
+      "child_started": true,
+      "child_terminal": true,
+      "child_wait_seconds": 26.408673639874905,
+      "error": null,
+      "launched_monotonic": 1802727.244171827,
+      "parent_IO_and_scheduling_not_hard_realtime": true,
+      "pid": 766086,
+      "retained_count_prefix": {
+        "file": {
+          "bytes": 10203,
+          "sha256": "2bd528e32cc5d6cd2a29c1119a4f0a914543d00adbe523763ecba73e6d324117"
+        },
+        "prefix_is_not_success": true,
+        "raw_value": {
+          "counts": {
+            "arithmetic": {
+              "constant_atanh_attempted": 1,
+              "constant_atanh_returned": 1,
+              "constant_exp_attempted": 2056,
+              "constant_exp_returned": 2056,
+              "constant_fsum_attempted": 257,
+              "constant_fsum_returned": 257,
+              "qualification_constant_exp_attempted": 4136,
+              "qualification_constant_exp_returned": 4136,
+              "qualification_constant_fsum_attempted": 517,
+              "qualification_constant_fsum_returned": 517
+            },
+            "calls": {
+              "constant_code_qualification:pure_qualification": {
+                "attempted": 1,
+                "failed": 0,
+                "refused_before_call": 0,
+                "requested": 1,
+                "returned": 1
+              },
+              "constant_code_qualification:qualification_score": {
+                "attempted": 520,
+                "failed": 3,
+                "refused_before_call": 0,
+                "requested": 520,
+                "returned": 517
+              },
+              "constant_code_qualification:qualification_select": {
+                "attempted": 3,
+                "failed": 1,
+                "refused_before_call": 0,
+                "requested": 3,
+                "returned": 2
+              },
+              "natural_constant_code_pilot:actor": {
+                "attempted": 2,
+                "failed": 0,
+                "refused_before_call": 0,
+                "requested": 2,
+                "returned": 2
+              },
+              "natural_constant_code_pilot:bank_construct": {
+                "attempted": 1,
+                "failed": 0,
+                "refused_before_call": 0,
+                "requested": 1,
+                "returned": 1
+              },
+              "natural_constant_code_pilot:bank_observations": {
+                "attempted": 1,
+                "failed": 0,
+                "refused_before_call": 0,
+                "requested": 1,
+                "returned": 1
+              },
+              "natural_constant_code_pilot:bank_postcheck": {
+                "attempted": 1,
+                "failed": 0,
+                "refused_before_call": 0,
+                "requested": 1,
+                "returned": 1
+              },
+              "natural_constant_code_pilot:bank_targets": {
+                "attempted": 1,
+                "failed": 0,
+                "refused_before_call": 0,
+                "requested": 1,
+                "returned": 1
+              },
+              "natural_constant_code_pilot:compose": {
+                "attempted": 16,
+                "failed": 0,
+                "refused_before_call": 0,
+                "requested": 16,
+                "returned": 16
+              },
+              "natural_constant_code_pilot:composed_forward": {
+                "attempted": 2,
+                "failed": 0,
+                "refused_before_call": 0,
+                "requested": 2,
+                "returned": 2
+              },
+              "natural_constant_code_pilot:conditional_actual": {
+                "attempted": 16,
+                "failed": 0,
+                "refused_before_call": 0,
+                "requested": 16,
+                "returned": 16
+              },
+              "natural_constant_code_pilot:constant_bias": {
+                "attempted": 1,
+                "failed": 0,
+                "refused_before_call": 0,
+                "requested": 1,
+                "returned": 1
+              },
+              "natural_constant_code_pilot:constant_candidate_checks": {
+                "attempted": 1,
+                "failed": 0,
+                "refused_before_call": 0,
+                "requested": 1,
+                "returned": 1
+              },
+              "natural_constant_code_pilot:constant_enumeration_score": {
+                "attempted": 257,
+                "failed": 0,
+                "refused_before_call": 0,
+                "requested": 257,
+                "returned": 257
+              },
+              "natural_constant_code_pilot:constant_enumeration_select": {
+                "attempted": 1,
+                "failed": 0,
+                "refused_before_call": 0,
+                "requested": 1,
+                "returned": 1
+              },
+              "natural_constant_code_pilot:constant_input_binding": {
+                "attempted": 1,
+                "failed": 0,
+                "refused_before_call": 0,
+                "requested": 1,
+                "returned": 1
+              },
+              "natural_constant_code_pilot:constant_materialize": {
+                "attempted": 1,
+                "failed": 0,
+                "refused_before_call": 0,
+                "requested": 1,
+                "returned": 1
+              },
+              "natural_constant_code_pilot:constant_owner_change": {
+                "attempted": 1,
+                "failed": 0,
+                "refused_before_call": 0,
+                "requested": 1,
+                "returned": 1
+              },
+              "natural_constant_code_pilot:core_owner": {
+                "attempted": 1,
+                "failed": 0,
+                "refused_before_call": 0,
+                "requested": 1,
+                "returned": 1
+              },
+              "natural_constant_code_pilot:decode": {
+                "attempted": 192,
+                "failed": 0,
+                "refused_before_call": 0,
+                "requested": 192,
+                "returned": 192
+              },
+              "natural_constant_code_pilot:direct_baseline_check": {
+                "attempted": 1,
+                "failed": 0,
+                "refused_before_call": 0,
+                "requested": 1,
+                "returned": 1
+              },
+              "natural_constant_code_pilot:direct_observations_check": {
+                "attempted": 1,
+                "failed": 0,
+                "refused_before_call": 0,
+                "requested": 1,
+                "returned": 1
+              },
+              "natural_constant_code_pilot:direct_preflight": {
+                "attempted": 1,
+                "failed": 0,
+                "refused_before_call": 0,
+                "requested": 1,
+                "returned": 1
+              },
+              "natural_constant_code_pilot:emit_all": {
+                "attempted": 2,
+                "failed": 0,
+                "refused_before_call": 0,
+                "requested": 2,
+                "returned": 2
+              },
+              "natural_constant_code_pilot:head_owner": {
+                "attempted": 1,
+                "failed": 0,
+                "refused_before_call": 0,
+                "requested": 1,
+                "returned": 1
+              },
+              "natural_constant_code_pilot:input_forward": {
+                "attempted": 2,
+                "failed": 0,
+                "refused_before_call": 0,
+                "requested": 2,
+                "returned": 2
+              },
+              "natural_constant_code_pilot:memory_admit": {
+                "attempted": 32,
+                "failed": 0,
+                "refused_before_call": 0,
+                "requested": 32,
+                "returned": 32
+              },
+              "natural_constant_code_pilot:objective_actual": {
+                "attempted": 2,
+                "failed": 0,
+                "refused_before_call": 0,
+                "requested": 2,
+                "returned": 2
+              },
+              "natural_constant_code_pilot:q_initial": {
+                "attempted": 2,
+                "failed": 0,
+                "refused_before_call": 0,
+                "requested": 2,
+                "returned": 2
+              },
+              "natural_constant_code_pilot:readout_forward": {
+                "attempted": 2,
+                "failed": 0,
+                "refused_before_call": 0,
+                "requested": 2,
+                "returned": 2
+              },
+              "natural_constant_code_pilot:score_leaf": {
+                "attempted": 16,
+                "failed": 0,
+                "refused_before_call": 0,
+                "requested": 16,
+                "returned": 16
+              },
+              "natural_constant_code_pilot:score_tree": {
+                "attempted": 2,
+                "failed": 0,
+                "refused_before_call": 0,
+                "requested": 2,
+                "returned": 2
+              },
+              "natural_constant_code_pilot:serialize": {
+                "attempted": 64,
+                "failed": 0,
+                "refused_before_call": 0,
+                "requested": 64,
+                "returned": 64
+              },
+              "natural_constant_code_pilot:tree_forward": {
+                "attempted": 2,
+                "failed": 0,
+                "refused_before_call": 0,
+                "requested": 2,
+                "returned": 2
+              },
+              "restoration:c0_adapter_construct": {
+                "attempted": 1,
+                "failed": 0,
+                "refused_before_call": 0,
+                "requested": 1,
+                "returned": 1
+              }
+            },
+            "last_call_id": 8844,
+            "logging_errors": [],
+            "measured_after_complete_retention": {
+              "actual_objective_exp_terms_returned": 16,
+              "c0_scalar_forwards_returned": 0,
+              "c0_scalar_reverses_returned": 0,
+              "complete_head_examples_returned": 16,
+              "complete_tree_examples_returned": 16,
+              "conditional_exp_terms_returned": 16,
+              "qvi_step_examples_returned": 0
+            },
+            "measured_prefix_may_lag_returned_counts_if_retention_failed": true,
+            "open_call_ids": [],
+            "retained_by_role": {
+              "constant_code_qualification:pure_qualification": 1,
+              "constant_code_qualification:qualification_score": 517,
+              "constant_code_qualification:qualification_select": 2,
+              "natural_constant_code_pilot:actor": 2,
+              "natural_constant_code_pilot:bank_construct": 1,
+              "natural_constant_code_pilot:bank_observations": 1,
+              "natural_constant_code_pilot:bank_postcheck": 1,
+              "natural_constant_code_pilot:bank_targets": 1,
+              "natural_constant_code_pilot:compose": 16,
+              "natural_constant_code_pilot:composed_forward": 2,
+              "natural_constant_code_pilot:conditional_actual": 16,
+              "natural_constant_code_pilot:constant_bias": 1,
+              "natural_constant_code_pilot:constant_candidate_checks": 1,
+              "natural_constant_code_pilot:constant_enumeration_score": 257,
+              "natural_constant_code_pilot:constant_enumeration_select": 1,
+              "natural_constant_code_pilot:constant_input_binding": 1,
+              "natural_constant_code_pilot:constant_materialize": 1,
+              "natural_constant_code_pilot:constant_owner_change": 1,
+              "natural_constant_code_pilot:core_owner": 1,
+              "natural_constant_code_pilot:decode": 192,
+              "natural_constant_code_pilot:direct_baseline_check": 1,
+              "natural_constant_code_pilot:direct_observations_check": 1,
+              "natural_constant_code_pilot:direct_preflight": 1,
+              "natural_constant_code_pilot:emit_all": 2,
+              "natural_constant_code_pilot:head_owner": 1,
+              "natural_constant_code_pilot:input_forward": 2,
+              "natural_constant_code_pilot:memory_admit": 32,
+              "natural_constant_code_pilot:objective_actual": 2,
+              "natural_constant_code_pilot:q_initial": 2,
+              "natural_constant_code_pilot:readout_forward": 2,
+              "natural_constant_code_pilot:score_leaf": 16,
+              "natural_constant_code_pilot:score_tree": 2,
+              "natural_constant_code_pilot:serialize": 64,
+              "natural_constant_code_pilot:tree_forward": 2,
+              "restoration:c0_adapter_construct": 1
+            },
+            "retained_count_semantics": "Capture returned successfully; a failure may leave an unacknowledged complete frame."
+          },
+          "null_means_not_observed": true,
+          "planned_counts_are_not_actual": true,
+          "setup": {
+            "numpy_import_attempted": true,
+            "numpy_import_returned": true,
+            "original_C_recovery_attempted": 1,
+            "original_C_recovery_returned": 1,
+            "pilot_attempted": 1,
+            "pilot_returned": 1,
+            "pure_qualification_attempted": 1,
+            "pure_qualification_returned": 1,
+            "source_import_attempted": true,
+            "source_import_returned": true
+          }
+        }
+      },
+      "science_file_manifest": {
+        "bytes": 2788,
+        "sha256": "0a55a8681c6c3706ee2a24d4665181833cfbe8f34cdc8cd110adde42f1e9af1b"
+      },
+      "science_passed": true,
+      "selected_owner_identity": "24e507fcde6bf039b8ee4da26736fa273aafe01b3e2409616cced6b2c227533d",
+      "timed_out": false,
+      "wall_before_archive_seconds": 26.72155305999331
+    },
+    "finalization_errors": [],
+    "normal_operator_terminal_and_complete_logs_still_required": true,
+    "passed": true,
+    "rejected_candidate_is_not_process_failure": true,
+    "total_wall_seconds": 27.079168861033395
+  },
+  "root_review": {
+    "schema": "hepta.natural400.constant-code.actual-root-review.v2",
+    "source_commit": "e53ea83617528d1641c59ed4a9a05eb4bdb0c3a8",
+    "normal_job": "1a2b19a399b-d253-2e101",
+    "actual_gate": {
+      "normal": true,
+      "science": true,
+      "execution": true,
+      "archive": true,
+      "accepted": true,
+      "counts": true,
+      "restored_original_C": true,
+      "source_match": true
+    },
+    "result": {
+      "bytes": 873245,
+      "sha256": "5f782a725b2c9064dbd979ec89bff4b37b98addd19448120a0a6e557874f2440",
+      "git_blob": "6d0b292901e39ba1fd2811c0b0804249650b1e41"
+    },
+    "derived": {
+      "passed": true,
+      "accepted": true,
+      "code": 115,
+      "bias": -0.0983551471230271,
+      "ce_before": 0.7343182470373938,
+      "ce_after": 0.7343185613062662,
+      "ndu_after": 0.7343185613062663,
+      "ce_gain": {
+        "fraction_denominator_decimal": "9007199254740992",
+        "fraction_numerator_decimal": "2830682353"
+      },
+      "acceptance": {
+        "all_eight_exact_prediction_matches": true,
+        "all_eight_selected_integers_equal_chosen": true,
+        "fixed_historical_ce_floor": true,
+        "strict_complete_eight_ce_improvement": true
+      },
+      "invariants": {
+        "actual_bounded_bias": true,
+        "actual_constant_row_zero_weights": true,
+        "actual_scope": true,
+        "all_eight_coordinates_are_missing": true,
+        "all_other_hard_coordinates_unchanged": true,
+        "all_real_readout_words_unchanged": true,
+        "all_state_words_unchanged": true,
+        "full_same_input_tape": true,
+        "no_implicit_or_physical_steps": true,
+        "only_selected_parameter_words": true,
+        "paid_static_fifteen": true,
+        "same_frozen_kernel": true,
+        "same_targets_and_fees": true,
+        "static_ce_ndu_consistent": true,
+        "static_eight_complete": true
+      },
+      "rows": [
+        {
+          "row": 0,
+          "bank_index": 8,
+          "target": 89,
+          "old": 137,
+          "candidate": 115,
+          "regressed": false,
+          "prediction_exact": true
+        },
+        {
+          "row": 1,
+          "bank_index": 9,
+          "target": 31,
+          "old": 137,
+          "candidate": 115,
+          "regressed": false,
+          "prediction_exact": true
+        },
+        {
+          "row": 2,
+          "bank_index": 10,
+          "target": 121,
+          "old": 137,
+          "candidate": 115,
+          "regressed": false,
+          "prediction_exact": true
+        },
+        {
+          "row": 3,
+          "bank_index": 11,
+          "target": 151,
+          "old": 137,
+          "candidate": 115,
+          "regressed": true,
+          "prediction_exact": true
+        },
+        {
+          "row": 4,
+          "bank_index": 12,
+          "target": 10,
+          "old": 137,
+          "candidate": 115,
+          "regressed": false,
+          "prediction_exact": true
+        },
+        {
+          "row": 5,
+          "bank_index": 13,
+          "target": 113,
+          "old": 137,
+          "candidate": 115,
+          "regressed": false,
+          "prediction_exact": true
+        },
+        {
+          "row": 6,
+          "bank_index": 14,
+          "target": 255,
+          "old": 137,
+          "candidate": 115,
+          "regressed": true,
+          "prediction_exact": true
+        },
+        {
+          "row": 7,
+          "bank_index": 15,
+          "target": 163,
+          "old": 137,
+          "candidate": 115,
+          "regressed": true,
+          "prediction_exact": true
+        }
+      ],
+      "selected_owner": "24e507fcde6bf039b8ee4da26736fa273aafe01b3e2409616cced6b2c227533d",
+      "candidate_owner": "24e507fcde6bf039b8ee4da26736fa273aafe01b3e2409616cced6b2c227533d",
+      "allowed_edit_words": 17,
+      "word_counts": [],
+      "pure": {
+        "passed": true,
+        "exp": 4136,
+        "fsum": 517,
+        "refusals": 4
+      },
+      "work_seconds": 25.897765188943595,
+      "counts_passed": true
+    },
+    "selected_parameter_words": 825327,
+    "allowed_edit_words": 17,
+    "complete_major_readbacks": 28,
+    "selected_owner_capture": "snapshot_008844_selected_complete_owner_after_cohort_gate",
+    "source_scope": "Fixed original training eight only. Full 4-head actual payload and fees, exact predicted image-quality changes and same other coordinates verified.",
+    "arithmetic": "Reported F64 CE gain; original true-real exponential/log CE enclosure has not been certified by this source. New coordinate exact gate is separate draft.",
+    "generalization": "No evaluation bank read or foundation forward; three row regressions retained. No dynamic-query or foundation-scale benefit claimed.",
+    "outer_archive": {
+      "archive": "/home/qian-qi/work/ndu-natural400-constant-code-pilot-29c21622-20261226-v2/first_pilot_v2.original.zip",
+      "archive_compression": "ZIP_STORED",
+      "archive_record": {
+        "bytes": 174334230,
+        "sha256": "9b9598b791120ea87db1a662f63d91214a4dcbcf6df40ed46415bfdfe24bccf7"
+      },
+      "archive_verification_does_not_read_entire_large_members_into_memory": true,
+      "errors": [],
+      "full_member_sha_and_eof_crc_checked": true,
+      "manifest_members": 99,
+      "partial_files_are_retained": true,
+      "payload_files": 98,
+      "preservation_passed": true,
+      "within_fixed_cap": true
+    },
+    "full_result_read_from_git": true
+  },
+  "scope": "Success binding for a separately frozen coordinate source; no new model or bank execution. Historical C law/B_word and selected current owner remain distinct."
+}

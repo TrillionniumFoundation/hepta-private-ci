@@ -1,0 +1,990 @@
+--- v1/frozen_source/ift_parameters.py
++++ v2/frozen_source/ift_parameters.py
+@@ -100,7 +100,13 @@
+         "l2_norm":float(np.sqrt(np.sum(de*de))),"no_feature_renormalization":True}
+     return result,owned(de),notes
+ 
+-def shifted(words,name,direction,sign):
+-    if name not in NAMES or sign not in (-1,1):raise ValueError("Fixed signed trial")
+-    result={k:owned(v+sign*H*direction) if k==name else v for k,v in words.items()}
++def shifted(words,name,direction,sign,step=H):
++    if name not in NAMES or sign not in (-1,1) or step not in (H,H/2):raise ValueError("Fixed signed trial")
++    result={k:owned(v+sign*step*direction) if k==name else v for k,v in words.items()}
+     return admit_words(result)
++
++
++def joint_shifted(words,directions,sign,step):
++    if sign not in (-1,1) or step not in (H,H/2) or tuple(directions)!=NAMES:
++        raise ValueError("Frozen joint direction and two step sizes")
++    return admit_words({k:owned(words[k]+sign*step*directions[k]) for k in NAMES})
+--- v1/frozen_source/qualify_initial_fulltree.py
++++ v2/frozen_source/qualify_initial_fulltree.py
+@@ -1,4 +1,4 @@
+-"""One fixed 47-dynamic/one-static linear fulltree qualification; no target or tariff."""
++"""Fixed 9-dynamic/one-static joint-chain qualification; no target or tariff."""
+ import math
+ import numpy as np
+ import initial_field as initial
+@@ -9,12 +9,16 @@
+ from ift_patch import capture_for,chain_parts
+ from qualify_input_owner_types import run as type_cases
+ 
+-FD_NAMES=p.NAMES+("embedding_tangent",)
+-EXPECTED_CALLS={"fixture_load":1,"input_owner":46,"head_owner":46,"initial_owner":45,"core_owner":45,"original_core_owner":1,"directions":1,"tree_forward":48,"input_forward":48,"initial_forward":48,"q_rollout":940,"q_step":15040,"composed_forward":988,"readout_forward":988,"actor":988,"kernel_forward":470,"critic_build":2,"critic_evaluate":48,"tree_pullback":2,"head_pullback":22,"readout_pullback":22,"kernel_pullback":10,"q_pullback":20,"initial_pullback":2,"input_pullback":2,"type_guard_cases":1}
+-EXPECTED_ARITHMETIC={"critic_dot_attempted":9362,"critic_dot_completed":9362,
+-    "critic_fsum_attempted":48,"critic_fsum_completed":48,
++ANALYTIC_NAMES=p.NAMES+("embedding_tangent",)
++FD_CASES=(("joint_h","joint",p.H),("joint_half","joint",p.H/2),
++          ("embedding_h","embedding_only",p.H),("embedding_half","embedding_only",p.H/2))
++FD_NAMES=tuple(row[0] for row in FD_CASES)
++EXPECTED_CALLS={"fixture_load":1,"input_owner":6,"head_owner":6,"initial_owner":5,"core_owner":5,"original_core_owner":1,"directions":1,"tree_forward":10,"input_forward":10,"initial_forward":10,"q_rollout":180,"q_step":2880,"composed_forward":190,"readout_forward":190,"actor":190,"kernel_forward":90,"critic_build":2,"critic_evaluate":10,"tree_pullback":2,"head_pullback":22,"readout_pullback":22,"kernel_pullback":10,"q_pullback":20,"initial_pullback":2,"input_pullback":2,"type_guard_cases":1}
++EXPECTED_ARITHMETIC={"critic_dot_attempted":1800,"critic_dot_completed":1800,
++    "critic_fsum_attempted":10,"critic_fsum_completed":10,
+     "analytic_dot_attempted":23,"analytic_dot_completed":23,
+-    "central_difference_attempted":23,"central_difference_completed":23}
++    "analytic_joint_fsum_attempted":1,"analytic_joint_fsum_completed":1,
++    "central_difference_attempted":4,"central_difference_completed":4}
+ 
+ def run(meter,fixture,fixture_capture,source_manifest,patch):
+     store=meter.store;major=[];fd=[];gradient_captures=[];bar_captures=[]
+@@ -71,42 +75,48 @@
+     base_value=meter.call("critic_evaluate",lambda t,b:critic.evaluate(t,b,meter),base,bars)
+     meter.phase="dynamic_reverse"
+     flat,external,reverse_details=reverse(base,bars,"dynamic_vjp")
+-    analytic={};analytic_failure=None
++    analytic={};joint_analytic=None;analytic_failure=None
+     try:
+-        for name in FD_NAMES:
++        for name in ANALYTIC_NAMES:
+             value,direction=(external["embedding"],de) if name=="embedding_tangent" else (flat[name],directions[name])
+             meter.arithmetic("analytic_dot_attempted")
+             actual=float(np.sum(value*direction))
+             meter.arithmetic("analytic_dot_completed")
+             analytic[name]=actual
+             if not math.isfinite(actual):raise FloatingPointError("Nonfinite returned analytic dot")
++        meter.arithmetic("analytic_joint_fsum_attempted")
++        joint_analytic=math.fsum(analytic[k] for k in ANALYTIC_NAMES)
++        meter.arithmetic("analytic_joint_fsum_completed")
++        if not math.isfinite(joint_analytic):raise FloatingPointError("Nonfinite returned joint analytic sum")
+     except BaseException as error:analytic_failure=error
+     finally:
+-        meter.snapshot("analytic_direction_prefix",{"values":analytic,
++        meter.snapshot("analytic_direction_prefix",{"values":analytic,"joint":joint_analytic,
+             "error":None if analytic_failure is None else {
+                 "type":type(analytic_failure).__name__,"message":str(analytic_failure)},
+             "gradient_capture":gradient_captures[0],"direction_capture":direction_capture})
+     if analytic_failure is not None:raise analytic_failure
+     meter.phase="dynamic"
+-    for name in FD_NAMES:
++    for label,kind,h in FD_CASES:
+         values=[]
+         for sign in (1,-1):
+-            case=name+("_plus" if sign==1 else "_minus");meter.case=case
+-            if name=="embedding_tangent":
+-                candidate=owner;embedding=fixture["embedding"]+sign*p.H*de
+-            else:
+-                candidate=p.owner(p.shifted(fixture["words"],name,directions[name],sign))
+-                embedding=fixture["embedding"]
++            case=label+("_plus" if sign==1 else "_minus");meter.case=case
++            candidate=(p.owner(p.joint_shifted(fixture["words"],directions,sign,h))
++                       if kind=="joint" else owner)
++            embedding=fixture["embedding"]+sign*h*de
+             returned=tree(candidate,embedding,case)
+             values.append(meter.call("critic_evaluate",lambda t,b:critic.evaluate(t,b,meter),returned,bars))
+             del returned,candidate
+         meter.arithmetic("central_difference_attempted")
+-        estimate=(values[0]["value"]-values[1]["value"])/(2*p.H)
++        estimate=(values[0]["value"]-values[1]["value"])/(2*h)
+         meter.arithmetic("central_difference_completed")
+-        ad=analytic[name];error=abs(estimate-ad);tol=p.ATOL+p.RTOL*max(abs(estimate),abs(ad))
+-        row={"case":name,"h":p.H,"analytic":ad,"central_difference":estimate,
++        ad=joint_analytic if kind=="joint" else analytic["embedding_tangent"]
++        error=abs(estimate-ad);tol=p.ATOL+p.RTOL*max(abs(estimate),abs(ad))
++        row={"case":label,"direction":kind,"h":h,"analytic":ad,"central_difference":estimate,
+              "absolute_error":error,"tolerance":tol,"scaled_error":error/tol,
+-             "plus":values[0],"minus":values[1],"direction_note":notes[name]}
++             "plus":values[0],"minus":values[1],
++             "direction_note":notes if kind=="joint" else notes["embedding_tangent"],
++             "joint_analytic_block_contributions":analytic if kind=="joint" else None,
++             "both_step_sizes_have_the_same_preregistered_gate":True}
+         fd.append(retained_assert("direction_before_assert",row,
+             math.isfinite(estimate) and math.isfinite(ad) and error<=tol))
+     meter.phase="static"
+@@ -157,18 +167,18 @@
+     requested=[fixture_capture,direction_capture,*bar_captures,*gradient_captures,*major]
+     readbacks=[]
+     store.event("complete_typed_readback_intent",{"names":requested,"one_snapshot_scan":True,
+-        "new_model_calls":0,"scope":"Projected original fixture/directions, both critic bars and VJPs, all 48 complete trees"})
++        "new_model_calls":0,"scope":"Projected original fixture/directions, both critic bars and VJPs, all 10 complete trees"})
+     for name,value in read_captures(store.root,requested):
+         readbacks.append({"capture":name,"arrays":len(value["array_bytes"]),
+             "npy_bytes":sum(map(len,value["array_bytes"].values())),
+             "immutable_bytes":sum(map(len,value["byte_values"].values())),
+             "byte_objects":len(value["byte_values"]),"manifest":value["manifest"]})
+     retained_assert("complete_typed_readback_return_before_assert",
+-        {"rows":readbacks,"count":len(readbacks)},len(readbacks)==54)
+-    return {"schema":"hepta.initial-law.fulltree-linear-qualification.v1","passed":True,
++        {"rows":readbacks,"count":len(readbacks)},len(readbacks)==16)
++    return {"schema":"hepta.initial-law.fulltree-linear-qualification.v2","passed":True,
+         "source_manifest_sha256":source_manifest,"parameter_words":p.WORDS,"parameter_blocks":22,
+-        "fixed_real_train_rows":2,"FD_names":list(FD_NAMES),"finite_difference_comparisons":23,
+-        "dynamic_complete_trees":47,"static_complete_trees":1,"complete_tree_VJPs":2,
++        "fixed_real_train_rows":2,"fixed_direction_families":2,"FD_names":list(FD_NAMES),"finite_difference_comparisons":4,
++        "dynamic_complete_trees":9,"static_complete_trees":1,"complete_tree_VJPs":2,
+         "complete_edge_reverse_sweeps":20,"unique_root_reverses":2,
+         "negative_exact_input_type_guards":2,"uncalibrated_tariff_rejections":4,
+         "h":p.H,"atol":p.ATOL,"rtol":p.RTOL,"fd_rows":fd,
+@@ -178,9 +188,9 @@
+         "dynamic_reverse":reverse_details,"static_reverse":static_reverse,"static_zero_checks":zero,
+         "type_refusals":refusals,"tariff_refusals":tariff,"actual_counts":actual,
+         "actual_call_totals":totals,"readbacks":readbacks,
+-        "forward_batched_ticks":15040,"forward_row_ticks":30080,
++        "forward_batched_ticks":2880,"forward_row_ticks":5760,
+         "reverse_batched_ticks_from_complete_trace_sweeps":320,
+-        "initial_dense_MACs_from_actual_complete_returns":48*2*initial.DENSE_MACS_PER_EXAMPLE,
++        "initial_dense_MACs_from_actual_complete_returns":10*2*initial.DENSE_MACS_PER_EXAMPLE,
+         "no_new_tariff_or_NDU_quality_admission":True,"old_objective_type_compatibility_claimed":False,
+         "new_C0_or_hard_score_calls":0,"new_bank_or_private_target_reads":0,
+         "new_foundation_or_codec_calls":0,"training_updates":0,
+--- v1/frozen_source/PROTOCOL.json
++++ v2/frozen_source/PROTOCOL.json
+@@ -1,19 +1,19 @@
+ {
+-  "schema": "hepta.initial-law.fulltree-linear-protocol.v1",
+-  "role": "one fixed finite direction qualification of expanded initial-law tree",
++  "schema": "hepta.initial-law.fulltree-linear-protocol.v2",
++  "role": "two-direction joint-chain qualification after prior local checks",
+   "resources": {
+-    "work_seconds": 1200,
+-    "child_timeout_seconds": 1560,
+-    "normal_timeout_seconds": 1800,
++    "work_seconds": 600,
++    "child_timeout_seconds": 780,
++    "normal_timeout_seconds": 900,
+     "normal_cpu_quota_percent": 100,
+     "normal_memory_max_bytes": 4294967296,
+     "nice": 15,
+     "child_address_space_bytes": 3221225472,
+-    "child_cpu_seconds": 900,
+-    "recorder_raw_cap_bytes": 3221225472,
+-    "science_zip_cap_bytes": 4294967296,
+-    "outer_zip_cap_bytes": 8589934592,
+-    "minimum_free_disk_bytes": 17179869184,
++    "child_cpu_seconds": 450,
++    "recorder_raw_cap_bytes": 1073741824,
++    "science_zip_cap_bytes": 1610612736,
++    "outer_zip_cap_bytes": 3221225472,
++    "minimum_free_disk_bytes": 6442450944,
+     "per_frame_cap_bytes": 67108863,
+     "capture_cap": 32768,
+     "frame_cap": 200000
+@@ -21,16 +21,16 @@
+   "parameter_words": 2056135,
+   "parameter_blocks": 22,
+   "real_train_rows": 2,
+-  "dynamic_trees": 47,
++  "dynamic_trees": 9,
+   "static_trees": 1,
+-  "central_FD": 23,
++  "central_FD": 4,
+   "tree_VJP": 2,
+   "h": 0.0001220703125,
+   "atol": 1e-8,
+   "rtol": 0.00002,
+   "identity_refusals": 2,
+   "uncalibrated_tariff_refusals": 4,
+-  "typed_readbacks": 54,
++  "typed_readbacks": 16,
+   "expected_actual_call_totals": {
+     "fixture_load": {
+       "requested": 1,
+@@ -40,30 +40,30 @@
+       "refused_before_call": 0
+     },
+     "input_owner": {
+-      "requested": 46,
+-      "attempted": 46,
+-      "returned": 46,
++      "requested": 6,
++      "attempted": 6,
++      "returned": 6,
+       "failed": 0,
+       "refused_before_call": 0
+     },
+     "head_owner": {
+-      "requested": 46,
+-      "attempted": 46,
+-      "returned": 46,
++      "requested": 6,
++      "attempted": 6,
++      "returned": 6,
+       "failed": 0,
+       "refused_before_call": 0
+     },
+     "initial_owner": {
+-      "requested": 45,
+-      "attempted": 45,
+-      "returned": 45,
++      "requested": 5,
++      "attempted": 5,
++      "returned": 5,
+       "failed": 0,
+       "refused_before_call": 0
+     },
+     "core_owner": {
+-      "requested": 45,
+-      "attempted": 45,
+-      "returned": 45,
++      "requested": 5,
++      "attempted": 5,
++      "returned": 5,
+       "failed": 0,
+       "refused_before_call": 0
+     },
+@@ -82,65 +82,65 @@
+       "refused_before_call": 0
+     },
+     "tree_forward": {
+-      "requested": 48,
+-      "attempted": 48,
+-      "returned": 48,
++      "requested": 10,
++      "attempted": 10,
++      "returned": 10,
+       "failed": 0,
+       "refused_before_call": 0
+     },
+     "input_forward": {
+-      "requested": 48,
+-      "attempted": 48,
+-      "returned": 48,
++      "requested": 10,
++      "attempted": 10,
++      "returned": 10,
+       "failed": 0,
+       "refused_before_call": 0
+     },
+     "initial_forward": {
+-      "requested": 48,
+-      "attempted": 48,
+-      "returned": 48,
++      "requested": 10,
++      "attempted": 10,
++      "returned": 10,
+       "failed": 0,
+       "refused_before_call": 0
+     },
+     "q_rollout": {
+-      "requested": 940,
+-      "attempted": 940,
+-      "returned": 940,
++      "requested": 180,
++      "attempted": 180,
++      "returned": 180,
+       "failed": 0,
+       "refused_before_call": 0
+     },
+     "q_step": {
+-      "requested": 15040,
+-      "attempted": 15040,
+-      "returned": 15040,
++      "requested": 2880,
++      "attempted": 2880,
++      "returned": 2880,
+       "failed": 0,
+       "refused_before_call": 0
+     },
+     "composed_forward": {
+-      "requested": 988,
+-      "attempted": 988,
+-      "returned": 988,
++      "requested": 190,
++      "attempted": 190,
++      "returned": 190,
+       "failed": 0,
+       "refused_before_call": 0
+     },
+     "readout_forward": {
+-      "requested": 988,
+-      "attempted": 988,
+-      "returned": 988,
++      "requested": 190,
++      "attempted": 190,
++      "returned": 190,
+       "failed": 0,
+       "refused_before_call": 0
+     },
+     "actor": {
+-      "requested": 988,
+-      "attempted": 988,
+-      "returned": 988,
++      "requested": 190,
++      "attempted": 190,
++      "returned": 190,
+       "failed": 0,
+       "refused_before_call": 0
+     },
+     "kernel_forward": {
+-      "requested": 470,
+-      "attempted": 470,
+-      "returned": 470,
++      "requested": 90,
++      "attempted": 90,
++      "returned": 90,
+       "failed": 0,
+       "refused_before_call": 0
+     },
+@@ -152,9 +152,9 @@
+       "refused_before_call": 0
+     },
+     "critic_evaluate": {
+-      "requested": 48,
+-      "attempted": 48,
+-      "returned": 48,
++      "requested": 10,
++      "attempted": 10,
++      "returned": 10,
+       "failed": 0,
+       "refused_before_call": 0
+     },
+@@ -230,28 +230,37 @@
+   "scope": "No NDU, CE, private targets, codec, foundation calls, training, line search or cost calibration.",
+   "failure_policy": "First known failure retains original prefix and stops this source attempt; no automatic retry.",
+   "FD_names": [
+-    "stem_w",
+-    "stem_b",
+-    "fusion_w",
+-    "fusion_b",
+-    "head_w0",
+-    "head_b0",
+-    "head_w1",
+-    "head_b1",
+-    "head_w2",
+-    "head_b2",
+-    "head_w3",
+-    "head_b3",
+-    "body",
+-    "adapter",
+-    "driver_raw",
+-    "actor_w",
+-    "actor_b",
+-    "initial_boundary_w",
+-    "initial_boundary_b",
+-    "initial_mass_w",
+-    "initial_mass_b",
+-    "initial_mix",
+-    "embedding_tangent"
+-  ]
++    "joint_h",
++    "joint_half",
++    "embedding_h",
++    "embedding_half"
++  ],
++  "direction_families": 2,
++  "FD_cases": [
++    {
++      "name": "joint_h",
++      "direction": "joint",
++      "h": 0.0001220703125
++    },
++    {
++      "name": "joint_half",
++      "direction": "joint",
++      "h": 0.00006103515625
++    },
++    {
++      "name": "embedding_h",
++      "direction": "embedding_only",
++      "h": 0.0001220703125
++    },
++    {
++      "name": "embedding_half",
++      "direction": "embedding_only",
++      "h": 0.00006103515625
++    }
++  ],
++  "unexecuted_predecessor": {
++    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-fulltree-29c21622-20261226-v1.SOURCE_PACKET.json",
++    "bytes": 312880,
++    "sha256": "347a8f4b996c07c46f8be769a9cbda9f4193a0bef11b1c54d4448140c92fa3b9"
++  }
+ }
+--- v1/frozen_source/run_initial_fulltree.py
++++ v2/frozen_source/run_initial_fulltree.py
+@@ -41,7 +41,7 @@
+         hex_id(args.published_commit,40);hex_id(args.input_binding_sha256,64)
+         source_files=sources(source,"SOURCE_MANIFEST.json",args.source_manifest)
+         protocol=json.loads((source/"PROTOCOL.json").read_bytes())
+-        if protocol.get("schema")!="hepta.initial-law.fulltree-linear-protocol.v1":
++        if protocol.get("schema")!="hepta.initial-law.fulltree-linear-protocol.v2":
+             raise ValueError("Frozen new numerical profile")
+         policy=protocol["resources"]
+         resource.setrlimit(resource.RLIMIT_AS,(policy["child_address_space_bytes"],)*2)
+@@ -62,7 +62,7 @@
+         from checked_io import write_bytes
+         write_bytes(out/"INPUT_BINDING.original.json",raw)
+         binding=json.loads(raw)
+-        if (binding.get("schema")!="hepta.initial-law.fulltree-input.v1"
++        if (binding.get("schema")!="hepta.initial-law.fulltree-input.v2"
+             or binding.get("source_manifest_sha256")!=args.source_manifest
+             or binding.get("source_commit")!=args.published_commit
+             or binding.get("execution_authorized") is not True):
+@@ -109,9 +109,9 @@
+             "no_old_scientific_qualification_replay":True}
+         write_json(out/"RESULT.json",result)
+         if (not result["passed"] or result["actual_call_totals"]!=protocol["expected_actual_call_totals"]
+-            or result["dynamic_complete_trees"]!=47 or result["static_complete_trees"]!=1
+-            or result["finite_difference_comparisons"]!=23 or result["complete_tree_VJPs"]!=2
+-            or len(result["readbacks"])!=54):
++            or result["dynamic_complete_trees"]!=9 or result["static_complete_trees"]!=1
++            or result["finite_difference_comparisons"]!=4 or result["complete_tree_VJPs"]!=2
++            or len(result["readbacks"])!=16):
+             raise ValueError("Exact frozen returned matrix/counts")
+         passed_kernel=True
+     except BaseException as caught:
+@@ -152,7 +152,7 @@
+             "outer_normal_exit0_and_complete_archive_separately_required":True,"automatic_retry":False}
+         try:write_json(out/"PROCESS.json",process)
+         except BaseException as e:report_error(errors,"process",e)
+-        try:archive=preserve(out,out.parent/(out.name+".original.zip"),4<<30)
++        try:archive=preserve(out,out.parent/(out.name+".original.zip"),1536<<20)
+         except BaseException as e:
+             report_error(errors,"archive",e);archive={"preservation_passed":False,"within_fixed_cap":False}
+         passed=passed_kernel and error is None and not errors and archive["preservation_passed"] and archive["within_fixed_cap"]
+@@ -160,7 +160,7 @@
+                  "total_wall_seconds":time.monotonic()-ENTERED,"actual_process_exit_is_authoritative":True}
+         try:write_json(out.parent/(out.name+".RECEIPT.json"),receipt)
+         except BaseException as e:report_error(errors,"receipt",e);passed=False
+-        try:write_all(1,(json.dumps({"passed":passed,"schema":"hepta.initial-law.fulltree-first.v1",
++        try:write_all(1,(json.dumps({"passed":passed,"schema":"hepta.initial-law.fulltree-first.v2",
+             "archive":archive,"error":error,"finalization_errors":errors},sort_keys=True)+"\n").encode())
+         except BaseException as e:report_error(errors,"stdout",e);passed=False
+     return 0 if passed and not errors else 1
+--- v1/frozen_source/ift_success.py
++++ v2/frozen_source/ift_success.py
+@@ -13,15 +13,15 @@
+         or process.get("error") is not None or process.get("finalization_errors")!=[]
+         or source_after!={"files":source_files,"unchanged":True}):
+         raise ValueError("Complete original science/source/finalization gate")
+-    if (result.get("schema")!="hepta.initial-law.fulltree-linear-qualification.v1"
++    if (result.get("schema")!="hepta.initial-law.fulltree-linear-qualification.v2"
+         or result.get("passed") is not True or result.get("source_manifest_sha256")!=source_sha
+         or result.get("published_commit")!=commit or result.get("input_binding")!=input_pin
+         or result.get("parameter_words")!=2056135 or result.get("parameter_blocks")!=22
+-        or result.get("dynamic_complete_trees")!=47 or result.get("static_complete_trees")!=1
+-        or result.get("complete_tree_VJPs")!=2 or result.get("finite_difference_comparisons")!=23
++        or result.get("dynamic_complete_trees")!=9 or result.get("static_complete_trees")!=1
++        or result.get("complete_tree_VJPs")!=2 or result.get("finite_difference_comparisons")!=4
+         or result.get("FD_names")!=protocol["FD_names"]
+         or result.get("actual_call_totals")!=protocol["expected_actual_call_totals"]
+-        or len(result.get("readbacks",[]))!=54
++        or len(result.get("readbacks",[]))!=16
+         or result.get("negative_exact_input_type_guards")!=2
+         or result.get("uncalibrated_tariff_rejections")!=4
+         or result.get("new_C0_or_hard_score_calls")!=0
+@@ -33,11 +33,11 @@
+     rows=result.get("fd_rows")
+     if type(rows) is not list or [r.get("case") for r in rows]!=protocol["FD_names"]:
+         raise ValueError("Complete ordered finite-direction originals")
+-    for row in rows:
++    for row,case in zip(rows,protocol["FD_cases"]):
+         ad=row["analytic"];h=row["h"];plus=row["plus"]["value"];minus=row["minus"]["value"]
+         observed=(plus-minus)/(2*h);absolute=abs(observed-ad)
+         tolerance=protocol["atol"]+protocol["rtol"]*max(abs(observed),abs(ad))
+-        if (h!=protocol["h"] or not all(math.isfinite(v) for v in (ad,plus,minus,observed))
++        if (h!=case["h"] or row.get("direction")!=case["direction"] or not all(math.isfinite(v) for v in (ad,plus,minus,observed))
+             or row.get("passed") is not True or row["central_difference"]!=observed
+             or row["absolute_error"]!=absolute or row["tolerance"]!=tolerance
+             or absolute>tolerance):
+--- v1/frozen_source/COUNT_CONTRACT.json
++++ v2/frozen_source/COUNT_CONTRACT.json
+@@ -1,5 +1,5 @@
+ {
+-  "schema": "hepta.initial-law.fulltree-call-capture-count-design.v1",
++  "schema": "hepta.initial-law.fulltree-call-capture-count-design.v2",
+   "source_only": true,
+   "phase_calls": {
+     "setup": {
+@@ -12,21 +12,21 @@
+       "directions": 1
+     },
+     "dynamic": {
+-      "input_owner": 44,
+-      "head_owner": 44,
+-      "initial_owner": 44,
+-      "core_owner": 44,
+-      "tree_forward": 47,
+-      "input_forward": 47,
+-      "initial_forward": 47,
+-      "q_rollout": 940,
+-      "q_step": 15040,
+-      "composed_forward": 987,
+-      "readout_forward": 987,
+-      "actor": 987,
+-      "kernel_forward": 470,
++      "input_owner": 4,
++      "head_owner": 4,
++      "initial_owner": 4,
++      "core_owner": 4,
++      "tree_forward": 9,
++      "input_forward": 9,
++      "initial_forward": 9,
++      "q_rollout": 180,
++      "q_step": 2880,
++      "composed_forward": 189,
++      "readout_forward": 189,
++      "actor": 189,
++      "kernel_forward": 90,
+       "critic_build": 1,
+-      "critic_evaluate": 47
++      "critic_evaluate": 9
+     },
+     "dynamic_reverse": {
+       "tree_pullback": 1,
+@@ -61,29 +61,74 @@
+       "uncalibrated_tariff": 4
+     }
+   },
+-  "successful_calls": 19874,
++  "successful_calls": 3868,
+   "expected_failed_tariff_calls": 4,
+-  "qstep_request_capture_elided": 15040,
+-  "complete_request_and_return_captures": 24708,
++  "qstep_request_capture_elided": 2880,
++  "complete_request_and_return_captures": 4856,
+   "failed_tariff_request_captures": 4,
+   "snapshot_groups": {
+     "input_projection": 28,
+-    "critic_scalar_prefix": 48,
++    "critic_scalar_prefix": 10,
+     "root_input_merge": 2,
+     "analytic_prefix": 1,
+     "two_type_guard_module": 6
+   },
+-  "additional_snapshots": 85,
+-  "success_captures_exact": 24797,
+-  "success_call_serial_exact": 19963,
+-  "success_events_exact": 19965,
+-  "success_frames_exact": 44762,
++  "additional_snapshots": 47,
++  "success_captures_exact": 4907,
++  "success_call_serial_exact": 3919,
++  "success_events_exact": 3903,
++  "success_frames_exact": 8810,
+   "capture_cap": 32768,
+-  "capture_reserve": 7971,
++  "capture_reserve": 27861,
+   "frame_cap": 200000,
+   "phase_key_count": 44,
+-  "actual_count_record_json_bytes_static_upper": 7342,
+-  "call_metadata_budget_per_frame": 9390,
+-  "scope": "Literal source topology; no model, numerical fixture, LP or stored input computation. Failed prefix counts may differ; no planned count is asserted as actual.",
+-  "raw_bytes_bound_status": "Separate content-array and metadata accounting required; this document only proves capture/frame count headroom."
++  "actual_count_record_json_bytes_static_upper": 7185,
++  "call_metadata_budget_per_frame": 9233,
++  "arithmetic_counts": {
++    "critic_dot_attempted": 1800,
++    "critic_dot_completed": 1800,
++    "critic_fsum_attempted": 10,
++    "critic_fsum_completed": 10,
++    "analytic_dot_attempted": 23,
++    "analytic_dot_completed": 23,
++    "analytic_joint_fsum_attempted": 1,
++    "analytic_joint_fsum_completed": 1,
++    "central_difference_attempted": 4,
++    "central_difference_completed": 4
++  },
++  "storage": {
++    "content_array_allocation_bytes": {
++      "base_and_direction_parameters": 32898160,
++      "four_joint_owner_words": 65796320,
++      "two_complete_parameter_gradients": 32898160,
++      "complete_raw_output_heads": 290867200,
++      "forward_steps": 23961600,
++      "head_reverse": 143072512,
++      "initial_reverse": 19796064,
++      "input_reverse": 298512,
++      "physical_reverse": 181120,
++      "critic_bars": 18874368,
++      "initial_forward": 2048000,
++      "input_forward": 1024000,
++      "readout_forward": 1556480,
++      "actor_forward": 389120,
++      "kernel_forward": 368640,
++      "embedding_trials_and_root_merges": 2097152,
++      "npz_headers_and_bound_original_bytes": 8388608
++    },
++    "content_array_allocation_sum": 644516016,
++    "allocation_scope": "Conservative per-shape allocation. Actual content-address reuse can lower bytes. Non-array typed nodes and frame metadata are separate.",
++    "metadata_planning_reserve_bytes": 201326592,
++    "planned_array_plus_metadata_budget": 845842608,
++    "hard_recorder_admission_bytes": 1073741824,
++    "maximum_one_frame_bytes": 67108863,
++    "post_cap_event_reserve_bytes": 1048576,
++    "maximum_failed_prefix_frames_file_bytes": 1141899263,
++    "hard_science_zip_bytes": 1610612736,
++    "hard_outer_zip_bytes": 3221225472,
++    "minimum_free_bytes": 6442450944,
++    "reservation_is_not_a_proof_of_success": "The metadata reserve is a planning allocation, not a theorem for every Python/NumPy serialization. Actual raw/frame/archive gates remain authoritative; cap failure retains the paid prefix and is not retried.",
++    "machine_enforced_boundary": "Before each new call raw bytes must be below 1 GiB. A returned capture is retained before next-call rejection and may add at most one MAX_PACK frame, followed by at most 1 MiB administrative tail. ZIP gates and normal terminal are independent."
++  },
++  "scope": "Literal fixed source topology only. No model, numerical fixture, LP or stored-input arithmetic; no old local checks replayed. Failed-prefix observed counts remain separate and may be incomplete."
+ }
+--- v1/frozen_source/SCOPE_ZH.md
++++ v2/frozen_source/SCOPE_ZH.md
+@@ -1,35 +1,41 @@
+-# Dense 初值扩展：固定真实 N2 的线性全图资格候选
++# Dense 初值扩展 v2：真实 N2 的两方向全图链式资格
+ 
+-本包尚未执行数值。它独立于旧415的19项局部算子资格，保留该旧源、旧结果及新两处类型检查的审查链。新 Owner 含22块、2,056,135个 F64 参数；旧17块和两个真实训练输入取自已经保留的 C0 compact，五个新块取自原19项实际 NPZ。没有重抽样、重建原 head、重新编码或读取 compact 中42个 G/M数组的值。完整文件哈希会读取这些未解码成员的原字节，报告不会称为未读过它们的字节。
++本候选尚未执行数值。原 47 dynamic + 1 static 大矩阵源码包保留原字且没有运行；本修订按根已明确授权的缩减矩阵准备。局部 dense 算子已有独立资格，不在这里重演。新 Owner 仍为 22 块、2,056,135 个 F64 参数，物理核、初值算子和伴随运算原字不变。
+ 
+-## 固定矩阵与可证范围
++## 固定输入与矩阵
+ 
+-动态基准一树；22个参数块和一个 embedding 切向方向各做正负两树，共47棵动态树。额外一棵静态树。动态和静态各一次完整 VJP，总计2次。动态21节点含20条16 tick边，故47棵产生940条 rollout、15,040次 batched step、30,080 row step。动态反向20条边，静态无边；各自在根恰做一次 initial.pullback 和一次 input.pullback。
++原 17 块和两个真实 train 输入来自已执行的 C0 compact：NPZ SHA baa9d39123bdfe3616d48a790cefd90408bba1343005a648997f5ec976c68fff，binding SHA 2c7f22109ae534fe1407e57e786e470995fbb4ca643889460927d65ea4fec2e1，owner d891bc232a5294c4893e0bc287456efb90b9fe3f1de5fb9c35e45ffdff82f9d3。只解码 17 参数、kernel weight/bias、embedding/missing 共 21 成员；42 个 G/M 成员不解码。完整文件 SHA 读取包含这些未解码成员的原字节，不称为未读过其字节。
+ 
+-critic 是固定连续线性函数。动态每树199个块，静态9个块；每个 head 模态、四种完整 state 分量、所有有效 actor logits 和两类内部 innovation 概率均有非恒定系数。强制 emit 节点的 actor seed 为零，静态 actor/kernel seed 为零。不对硬采样、argmax、量化、codec或私人质量作有限差分。h=2^-13、atol=1e-8、rtol=2e-5在源码预先固定。
++五个新块取原 NUMERICAL_WORDS.original.npz（47,998,836 B，SHA 657e71d3be95ae95dbec20fd907cc2c9df7c37758dba10dc20ce2a7c004610eb）的 input_boundary_w、input_boundary_b、input_mass_w、input_mass_b、input_mix；原结果 SHA 4463ee5e5ba2ae41f3eaf7e631db29e6cd10afe42b0bf0f02a3e328cab30fa76。没有重抽样、重建 head、重新编码或重放旧树。
+ 
+-新的初值有直接 embedding/missing 路径。每次完整反向先保存两份实际局部返回，然后检查最终上游词恰等于原 input.pullback 返回加 initial.pullback 的直接项，结合顺序与原 adjoint 完全相同。两条路径还须实际非零，防止只检查守恒零方向。missing 是离散观测比率，不做整个树的连续 FD。静态 body前68、driver和actor的零梯度仅对本包明确给定的静态 seed 验证。
++两条固定方向分别为：所有 22 参数块与 embedding 切向同时变化的 joint，以及仅 embedding 切向。每条方向采用 ±2^-13 与 ±2^-14 四次前向，加一个共同动态基准，共 9 dynamic；另一个 static，共 10 棵树。动态、静态各一次 VJP。4 个 central FD 都使用原先固定 atol=1e-8、rtol=2e-5；第二步长不用于选择更有利阈值，也不以趋势替代四项独立门。
+ 
+-两项类型拒绝只替换类型、复制原 identity，不重新 seal，不额外 forward。另四次原 work()调用必须拒绝：本新初值工作尚未换算为旧 tariff。所有拒绝原错误先保存再检查。
++Joint 的解析投影来自同一完整梯度的 22 个参数块内积加 embedding 内积，共 23 项经一次 math.fsum 合成；它不是 23 个新 FD。方向在既定盒面保持零分量，没有事后重新归一。半步使用完全相同方向。所有候选由真实 Owner 构造器建立，不手改 Tree 或重造 seal。
+ 
+-## 原始数据与新初态
++## 线性 critic、根反向与拒绝
+ 
+-原17块 owner=d891bc232a5294c4893e0bc287456efb90b9fe3f1de5fb9c35e45ffdff82f9d3。compact NPZ SHA baa9d39123bdfe3616d48a790cefd90408bba1343005a648997f5ec976c68fff；binding SHA 2c7f22109ae534fe1407e57e786e470995fbb4ca643889460927d65ea4fec2e1。只投影17参数、kernel weight/bias、embedding/missing共21成员；原packet直接由完整保留的 Memory 原字及 identity 恢复，无额外 codec。
++动态每树 199 个连续线性输出块，静态 9 个。四个 head、四种完整 state、有效 actor logits 与两类内部 innovation probability 有预先固定的非恒定 cotangent。forcedEmit 与 static 的 actor seed 为零；static 无 kernel/edge seed。不会对硬 argmax、采样、量化、codec、私人评分做 FD。
+ 
+-五新增块来自原 NUMERICAL_WORDS.original.npz SHA 657e71d3be95ae95dbec20fd907cc2c9df7c37758dba10dc20ce2a7c004610eb 的 input_boundary_w、input_boundary_b、input_mass_w、input_mass_b、input_mix。原19 RESULT SHA 4463ee5e5ba2ae41f3eaf7e631db29e6cd10afe42b0bf0f02a3e328cab30fa76。新组合是明确的新 profile，不能假称原整树曾以这些五块运行。
++动态 20 条边各 16 ticks；完整 carry 汇总后恰一次 initial.pullback，再恰一次 input.pullback。初值还含直接 embedding/missing 条：两个实际局部返回先完整保存，再以与 adjoint 同一加法顺序逐字检查最终和，并分别要求直接条与 encoded 条实际非零。missing 是离散观测量，不做整树 FD。静态 body[:68]、driver、actor 的零梯度仅针对本包明确的静态 seed。
+ 
+-## 与真实 NDU 仍相差的接口
++2 项类型拒绝只换成错误类型并复制原 identity，不 reseal、不新增 forward。4 次原 work() 调用必须继续拒绝未标定新 tariff；它们是实际尝试，计入失败调用。旧415原件和两处 exact inp.Weights 类型修订的审查链都保留。
+ 
+-本包不导入旧objective，不收私人G/M，不调用C0；不把新 Tree 强制转换成旧类型。下一独立NDU profile须绑定新 Tree/Owner、实测 C0 的局部state cotangent、真实 actor/kernel probability bars及叶G/M身份；全部边汇总后仍保持唯一根反向。新增初值需要独立的工作量/费用合同：当前48次实际初值返回对应的源码 MAC计数是118,118,400，不等于校准后的货币费用。原 work()拒绝保持有效。任何线性FD通过均不意味着NDU/CE/自然质量通过。
++## 精确调用与保全计数
+ 
+-## 环境与成本
++成功路径有 3,868 次成功函数返回和 4 次预期 tariff 拒绝。9 个动态树对应 180 个 rollout、2,880 batched step、5,760 row step；20 个动态 edge pullback 对应 320 reverse batched tick。初值、input 根反向各 2 次。新的 10 次初值前向对应 24,608,000 源码 dense MAC；这不是标定后的货币费用。
+ 
+-桌面实际最小环境是Python3.12.3、NumPy2.4.6、av19.1.0与系统pip24.0；绑定已完成的独立安装及完整文件/实际native地图，不沿用ROG3.14/NumPy2.3.5的环境宣称。av只用于原环境完整身份，不调用解码。科学代码是原函数原字和两处类型门，环境变化明确属于新资格。
++计数合同逐 phase 给出 44 个入口键。2,880 个 q_step 请求已由完整 rollout/前步原字及 tick 哈希绑定，不重复 capture；完整返回仍逐次保全。成功路径 4,907 captures、3,903 events、8,810 frames、最终 serial 3,919；32,768 capture 上限还余 27,861。一次扫描读回 16 个完整 typed 返回：输入、方向、两份 critic、两份 VJP、10 棵树。计划值只能在实际计数逐项相等后采用，失败前缀允许部分未知。
+ 
+-计费表只统计被包装的函数入口和明确标记的critic/FD标量操作，不宣称逐条观察所有NumPy内部运算。48树、2VJP、全部参数与方向、54个完整 typed readback 都在固定表内。CPU、wall、原始文件实际字节及全部失败另存；计划值不代替实际值。
++## 存储、时间与环境
+ 
+-COUNT_CONTRACT给出成功路径24,797次 capture、19,965次 event、44,762帧、19,963最终serial，capture上限32,768保留7,971余量。此为源码逐调用计数；失败前缀可能更短，也可能有额外失败记录。
++COUNT_CONTRACT 按固定数组形状给出 644,516,016 B 的保守内容配置，加 192 MiB 元数据计划余量，共 845,842,608 B，低于 1 GiB raw 门 227,899,216 B。该元数据余量是工程计划，不是每种 Python/NumPy 序列化的成功定理。内容地址复用严格按重新取得的原字节 SHA，不按对象 id 跨调用缓存。
+ 
+-主要原字预算：988个节点完整raw+output head张量的保守数组量约1.513GB；15,040个Step的九个数组连同固定NPY头约125.2MB；22个head反向权重返回约143.1MB。参数/方向/两份完整梯度及初值局部反向约140MB，其他小型数组、typed图/索引与计费元数据另计。计费记录的纯JSON静态上界7,342B，单调用meta预留9,390B；完整24,797 capture的图节点开销仍以真实写入门为准。这里不把这些预算估计冒称每一种NumPy序列化的字节级数学上界。3GiB raw、4GiB science ZIP、8GiB outer ZIP均为真实硬门；若不足，保留首失败，不扩大界或删返回。最低16GiB可用空间；单CPU，normal4GiB、child AS3GiB；1200s协作调用门、1560s子进程和1800s正常外层上限。已返回值先保全，再拒绝后续计算。
++硬界独立有效：每新调用前 raw < 1 GiB；已返回 capture 先保全，最多跨入一个 67,108,863 B frame，再有至多 1 MiB 管理尾，故失败 frames 文件硬上界 1,141,899,263 B。science ZIP 1.5 GiB、outer ZIP 3 GiB，最低 6 GiB 可用空间。超过任何真实门保留首失败，不扩界、不删矩阵、不自动重试。
+ 
+-原aggregate五模块保持原字；Meter只修正已确认的finalizer整数key出口为规范十进制字符串。不会重演原存储/42树/19局部资格；新这次完整封口和外层终态仍是独立必要门。
++固定一核、nice15、normal memory 4 GiB、child AS 3 GiB、CPU 450/451 秒；协作 work 600 秒，child 780 秒，normal 900 秒。环境为已实际安装并完整锁定的桌面 Python3.12.3、NumPy2.4.6、av19.1.0 与系统pip24.0；三项新增系统 ELF 原字独立绑定。av 仅为原环境身份检查载入，不发生 codec。没有宣称沿用 ROG3.14/NumPy2.3.5 的机器结果。
++
++## 尚未覆盖的真实 NDU 接口
++
++本 profile 不导入旧 objective，不读取私人 G/M 值，不调用 C0，不通过类型转换伪装成旧 Tree。后续真实 NDU profile 要显式绑定新 Tree/Owner、真实 C0 局部 state bar、actor/kernel probability bar 与叶 G/M；全部边仍保持唯一根反向，并另订新增初值的工作费用。当前 work() 拒绝未绕开，线性 FD 通过也不能写成 NDU、CE 或自然质量通过。
++
++旧 aggregate 共享五模块保持原字；Meter 继承已审的 finalizer 规范十进制 call-id 出口。不会重跑旧存储、42 树或初值局部资格。本候选的完整封口、sourceafter、真实 outer exit0 和全 ZIP SHA/CRC/EOF 仍为独立必要门。
+--- v1/frozen_source/SOURCE_MANIFEST.json
++++ v2/frozen_source/SOURCE_MANIFEST.json
+@@ -1,161 +1 @@
+-{
+-  "schema": "hepta.initial-law.fulltree-source.v1",
+-  "files": {
+-    "initial_field.py": {
+-      "bytes": 10387,
+-      "sha256": "f6f1c3cd47ef3e2ebb41c26ea74afd169ebd858a4f57e2bb525b54bbe53b7968"
+-    },
+-    "initial_field_core.py": {
+-      "bytes": 19243,
+-      "sha256": "56d2981a7b0e4e01995645bb8ae673bce4c2c16b77a133727c4e5137304effad"
+-    },
+-    "initial_field_adjoint.py": {
+-      "bytes": 4758,
+-      "sha256": "ea9c35df90785184f93650e187160e932b1c92ccb120c4548b16b35079c318bd"
+-    },
+-    "qvi_batch.py": {
+-      "bytes": 15187,
+-      "sha256": "40bb9a0d9de91a45b35a3cefd34e43e1b31c93cf9036fe9a6a2bbbad7331c7ca"
+-    },
+-    "natural400_common.py": {
+-      "bytes": 1156,
+-      "sha256": "93cfa8cc2da4a19aeeab2a8f9c4025a518aa79a8c5a5f62ce426c0ec10875e97"
+-    },
+-    "natural400_input.py": {
+-      "bytes": 4190,
+-      "sha256": "ced51b28683a7510bbb725cb944d7845c04cd1e3abe2d4807762acf5bb848cff"
+-    },
+-    "natural400_readout.py": {
+-      "bytes": 3691,
+-      "sha256": "5fe22d6e5ac0e063e6438e1fe96603457ca87334a9964cc129686204e5e3f86a"
+-    },
+-    "natural400_heads.py": {
+-      "bytes": 4196,
+-      "sha256": "5e38f2c8270d3a8a84257f40c154cfccca7f2d834f3814a295b1bcb80e52bdeb"
+-    },
+-    "natural400_composed.py": {
+-      "bytes": 3816,
+-      "sha256": "c34dcd70e6db689f1ed36e57e634efb1a1693dc04e7efcf9d330ac1e9eaaf4d1"
+-    },
+-    "natural400_media.py": {
+-      "bytes": 4464,
+-      "sha256": "6502f99ab3550cf5741b5cce79f2a2ea2744d27285554356bc39fec592a0a8fe"
+-    },
+-    "natural400_kernel.py": {
+-      "bytes": 3442,
+-      "sha256": "f7171cf4b9306847ef5e479db904d18680c2fc1b74594a621b8ef496ed167422"
+-    },
+-    "memory_codec.py": {
+-      "bytes": 5971,
+-      "sha256": "179c91f3ebc4d64deaa11659b01780238ab3d01087a3a339fae5cb3de2d93ca3"
+-    },
+-    "neural_media_codecs.py": {
+-      "bytes": 7793,
+-      "sha256": "434853f1eee07fc0e66006516c7370045c3c4de9a62600c099bacefb773e744f"
+-    },
+-    "qualify_input_owner_types.py": {
+-      "bytes": 3565,
+-      "sha256": "ddb17eaeefa45824ba402b438e3f3a2565bad82d24fbe371b54d95c1ced5e881"
+-    },
+-    "natural400_core.py": {
+-      "bytes": 17327,
+-      "sha256": "b9274cfb390e58426f4cb7bda9012594b5d14a2a401f7ce8abe72c250188a327"
+-    },
+-    "ift_parameters.py": {
+-      "bytes": 5161,
+-      "sha256": "2a6a5a8eb9cafe3e0437ad289e551c7128936aeff47ea3f6f32c1904f5117135"
+-    },
+-    "ift_inputs.py": {
+-      "bytes": 7195,
+-      "sha256": "f3048fa88dd304983440ee06f4ec4c2d6c8f550874f4cc2bdbf6789d1ec85326"
+-    },
+-    "n4_retention.py": {
+-      "bytes": 12140,
+-      "sha256": "60b5286077a48423911509bfcd794163d6af18446bebdc8bf879cf1a939f123c"
+-    },
+-    "n4_return_pack.py": {
+-      "bytes": 17404,
+-      "sha256": "546e9e7c333390ac4178df550b032c7be82546d32452e1465b17107370a05467"
+-    },
+-    "n4_return_reader.py": {
+-      "bytes": 9391,
+-      "sha256": "579744e745e5f47e319bd9bf42c03d38393c9267074f25cbb9b175ff14c49426"
+-    },
+-    "n4_fraction.py": {
+-      "bytes": 1613,
+-      "sha256": "8eb130654e92ad3012ccdb9572a9309fd3bbae7a99a70507e5f6a433fa137d76"
+-    },
+-    "checked_io.py": {
+-      "bytes": 1306,
+-      "sha256": "cf126a27e0f37453c0aa35fcb4568e100514c3eab722c01a899f32504a9ff099"
+-    },
+-    "outer_support.py": {
+-      "bytes": 4986,
+-      "sha256": "605b7d68c39c11e649be7ccf805d03ff5065a862b9657f8c4103df5abd9d9e3f"
+-    },
+-    "natural400_identity.py": {
+-      "bytes": 2837,
+-      "sha256": "67cf67bf0fef38f951a7c7c4ee0d20649b8fb4c2f03926dbbcb260dfdfc8b00a"
+-    },
+-    "n4_meter.py": {
+-      "bytes": 7510,
+-      "sha256": "dee5fa8900dbd652c85f226526d4d577bd03b17dffb251a70ac17612d5cca020"
+-    },
+-    "ift_patch.py": {
+-      "bytes": 4176,
+-      "sha256": "1146bcd5d3554e7aa23ef7bd484644bb90c2f29ccb69023fb3b132cd50693dfb"
+-    },
+-    "ift_critic.py": {
+-      "bytes": 4083,
+-      "sha256": "2a1ab54e8be50f065b2ad11d185036b1044ecb8b1fc8e82d39098cccee638c05"
+-    },
+-    "qualify_initial_fulltree.py": {
+-      "bytes": 12473,
+-      "sha256": "6414d52c3b7075d668bbf99febd222d7d315703faec56256bc5ea7755eafe1f1"
+-    },
+-    "fresh_io.py": {
+-      "bytes": 5790,
+-      "sha256": "cea1eaa283138a7c9ab484730b1b1c0b71fdd79a48beb88e1dac6072dd272ca4"
+-    },
+-    "codec_probe.py": {
+-      "bytes": 7917,
+-      "sha256": "974005af72026e5fea5de4f528d1e381d9d0dbd249a3c89382d9222748f22eb8"
+-    },
+-    "CODEC_INSTALL_PLAN.json": {
+-      "bytes": 2651,
+-      "sha256": "f2fa1b393393a0aa8d7ba8f90563b7a12a895c1e7c91dcc1486eaa8586edb17b"
+-    },
+-    "NATIVE_EXTENSION.json": {
+-      "bytes": 2552,
+-      "sha256": "38d903a857382e46a8f542111f4f471fca8a1869b62c3706d88c872860f3a672"
+-    },
+-    "ift_runtime.py": {
+-      "bytes": 9426,
+-      "sha256": "6c8a3389a73032ba8fc426335757d89ef502715d78bd8ccf8f55d76d897a93c2"
+-    },
+-    "ENVIRONMENT_INPUT.json": {
+-      "bytes": 2330,
+-      "sha256": "9e36e6406d7c1594916b258da333f7b04372dec2c2cb2046ab0dce84b374d06e"
+-    },
+-    "PROTOCOL.json": {
+-      "bytes": 6123,
+-      "sha256": "4438b67af309f60f2bac87b9120507f5a2bfb306ebe50b0d53112fd3a0904a1e"
+-    },
+-    "run_initial_fulltree.py": {
+-      "bytes": 10992,
+-      "sha256": "0a21a8d3f5cbdd8245cfc67efb56f065a6dcd9f4c14c8efb02cb657b30562bdd"
+-    },
+-    "ift_success.py": {
+-      "bytes": 3729,
+-      "sha256": "0abb6fbdeb227fac2fff48f135835d8c49614eadaf565aa7725cb705feccf733"
+-    },
+-    "COUNT_CONTRACT.json": {
+-      "bytes": 2524,
+-      "sha256": "0d3ab2990ba098b39c358a40b4784ac800da82c849e46536051c6c191369bb73"
+-    },
+-    "SCOPE_ZH.md": {
+-      "bytes": 5457,
+-      "sha256": "f96054f50a5f4f47b0bba18ba9f5f7c0df523777b766683aa1601a4cd3770fc2"
+-    }
+-  }
+-}
++{"schema":"hepta.initial-law.fulltree-source.v2","files":{"initial_field.py":{"bytes":10387,"sha256":"f6f1c3cd47ef3e2ebb41c26ea74afd169ebd858a4f57e2bb525b54bbe53b7968"},"initial_field_core.py":{"bytes":19243,"sha256":"56d2981a7b0e4e01995645bb8ae673bce4c2c16b77a133727c4e5137304effad"},"initial_field_adjoint.py":{"bytes":4758,"sha256":"ea9c35df90785184f93650e187160e932b1c92ccb120c4548b16b35079c318bd"},"qvi_batch.py":{"bytes":15187,"sha256":"40bb9a0d9de91a45b35a3cefd34e43e1b31c93cf9036fe9a6a2bbbad7331c7ca"},"natural400_common.py":{"bytes":1156,"sha256":"93cfa8cc2da4a19aeeab2a8f9c4025a518aa79a8c5a5f62ce426c0ec10875e97"},"natural400_input.py":{"bytes":4190,"sha256":"ced51b28683a7510bbb725cb944d7845c04cd1e3abe2d4807762acf5bb848cff"},"natural400_readout.py":{"bytes":3691,"sha256":"5fe22d6e5ac0e063e6438e1fe96603457ca87334a9964cc129686204e5e3f86a"},"natural400_heads.py":{"bytes":4196,"sha256":"5e38f2c8270d3a8a84257f40c154cfccca7f2d834f3814a295b1bcb80e52bdeb"},"natural400_composed.py":{"bytes":3816,"sha256":"c34dcd70e6db689f1ed36e57e634efb1a1693dc04e7efcf9d330ac1e9eaaf4d1"},"natural400_media.py":{"bytes":4464,"sha256":"6502f99ab3550cf5741b5cce79f2a2ea2744d27285554356bc39fec592a0a8fe"},"natural400_kernel.py":{"bytes":3442,"sha256":"f7171cf4b9306847ef5e479db904d18680c2fc1b74594a621b8ef496ed167422"},"memory_codec.py":{"bytes":5971,"sha256":"179c91f3ebc4d64deaa11659b01780238ab3d01087a3a339fae5cb3de2d93ca3"},"neural_media_codecs.py":{"bytes":7793,"sha256":"434853f1eee07fc0e66006516c7370045c3c4de9a62600c099bacefb773e744f"},"qualify_input_owner_types.py":{"bytes":3565,"sha256":"ddb17eaeefa45824ba402b438e3f3a2565bad82d24fbe371b54d95c1ced5e881"},"natural400_core.py":{"bytes":17327,"sha256":"b9274cfb390e58426f4cb7bda9012594b5d14a2a401f7ce8abe72c250188a327"},"ift_parameters.py":{"bytes":5474,"sha256":"431c0985644952719ecb4cc48cf6fa6f42fad3d25019db4833fc2f35f83de835"},"ift_inputs.py":{"bytes":7195,"sha256":"f3048fa88dd304983440ee06f4ec4c2d6c8f550874f4cc2bdbf6789d1ec85326"},"n4_retention.py":{"bytes":12140,"sha256":"60b5286077a48423911509bfcd794163d6af18446bebdc8bf879cf1a939f123c"},"n4_return_pack.py":{"bytes":17404,"sha256":"546e9e7c333390ac4178df550b032c7be82546d32452e1465b17107370a05467"},"n4_return_reader.py":{"bytes":9391,"sha256":"579744e745e5f47e319bd9bf42c03d38393c9267074f25cbb9b175ff14c49426"},"n4_fraction.py":{"bytes":1613,"sha256":"8eb130654e92ad3012ccdb9572a9309fd3bbae7a99a70507e5f6a433fa137d76"},"checked_io.py":{"bytes":1306,"sha256":"cf126a27e0f37453c0aa35fcb4568e100514c3eab722c01a899f32504a9ff099"},"outer_support.py":{"bytes":4986,"sha256":"605b7d68c39c11e649be7ccf805d03ff5065a862b9657f8c4103df5abd9d9e3f"},"natural400_identity.py":{"bytes":2837,"sha256":"67cf67bf0fef38f951a7c7c4ee0d20649b8fb4c2f03926dbbcb260dfdfc8b00a"},"n4_meter.py":{"bytes":7510,"sha256":"dee5fa8900dbd652c85f226526d4d577bd03b17dffb251a70ac17612d5cca020"},"ift_patch.py":{"bytes":4176,"sha256":"1146bcd5d3554e7aa23ef7bd484644bb90c2f29ccb69023fb3b132cd50693dfb"},"ift_critic.py":{"bytes":4083,"sha256":"2a1ab54e8be50f065b2ad11d185036b1044ecb8b1fc8e82d39098cccee638c05"},"qualify_initial_fulltree.py":{"bytes":13317,"sha256":"4f2b360b04367a769b3551275d8ea0a3f0935525f37e32221af7a8e53b2b1f37"},"fresh_io.py":{"bytes":5790,"sha256":"cea1eaa283138a7c9ab484730b1b1c0b71fdd79a48beb88e1dac6072dd272ca4"},"codec_probe.py":{"bytes":7917,"sha256":"974005af72026e5fea5de4f528d1e381d9d0dbd249a3c89382d9222748f22eb8"},"CODEC_INSTALL_PLAN.json":{"bytes":2651,"sha256":"f2fa1b393393a0aa8d7ba8f90563b7a12a895c1e7c91dcc1486eaa8586edb17b"},"NATIVE_EXTENSION.json":{"bytes":2552,"sha256":"38d903a857382e46a8f542111f4f471fca8a1869b62c3706d88c872860f3a672"},"ift_runtime.py":{"bytes":9426,"sha256":"6c8a3389a73032ba8fc426335757d89ef502715d78bd8ccf8f55d76d897a93c2"},"ENVIRONMENT_INPUT.json":{"bytes":2330,"sha256":"9e36e6406d7c1594916b258da333f7b04372dec2c2cb2046ab0dce84b374d06e"},"PROTOCOL.json":{"bytes":6477,"sha256":"14b94b49075d6abcf4f89b7a2743a4e34a18edcbce04504e6e86dfe31de25565"},"run_initial_fulltree.py":{"bytes":10993,"sha256":"667570e9a2017d8ccb55fbc0ee2ad9f36e06291aba4a852634612f38cb763a49"},"ift_success.py":{"bytes":3797,"sha256":"a5fc5af8172fef3597c0e5a35daf1f7ee03049e316575729470462adaf131c81"},"COUNT_CONTRACT.json":{"bytes":4672,"sha256":"32919057e0fa2b7c801027568861e923e92f56c1d034899e441354a5b45f86f6"},"SCOPE_ZH.md":{"bytes":5907,"sha256":"6abbed5f936e6c7e8b742b11d6f3aad8c13bf8c395f74df6f85174fe84d5c761"}}}
+--- v1/executor/ift_success.py
++++ v2/executor/ift_success.py
+@@ -13,15 +13,15 @@
+         or process.get("error") is not None or process.get("finalization_errors")!=[]
+         or source_after!={"files":source_files,"unchanged":True}):
+         raise ValueError("Complete original science/source/finalization gate")
+-    if (result.get("schema")!="hepta.initial-law.fulltree-linear-qualification.v1"
++    if (result.get("schema")!="hepta.initial-law.fulltree-linear-qualification.v2"
+         or result.get("passed") is not True or result.get("source_manifest_sha256")!=source_sha
+         or result.get("published_commit")!=commit or result.get("input_binding")!=input_pin
+         or result.get("parameter_words")!=2056135 or result.get("parameter_blocks")!=22
+-        or result.get("dynamic_complete_trees")!=47 or result.get("static_complete_trees")!=1
+-        or result.get("complete_tree_VJPs")!=2 or result.get("finite_difference_comparisons")!=23
++        or result.get("dynamic_complete_trees")!=9 or result.get("static_complete_trees")!=1
++        or result.get("complete_tree_VJPs")!=2 or result.get("finite_difference_comparisons")!=4
+         or result.get("FD_names")!=protocol["FD_names"]
+         or result.get("actual_call_totals")!=protocol["expected_actual_call_totals"]
+-        or len(result.get("readbacks",[]))!=54
++        or len(result.get("readbacks",[]))!=16
+         or result.get("negative_exact_input_type_guards")!=2
+         or result.get("uncalibrated_tariff_rejections")!=4
+         or result.get("new_C0_or_hard_score_calls")!=0
+@@ -33,11 +33,11 @@
+     rows=result.get("fd_rows")
+     if type(rows) is not list or [r.get("case") for r in rows]!=protocol["FD_names"]:
+         raise ValueError("Complete ordered finite-direction originals")
+-    for row in rows:
++    for row,case in zip(rows,protocol["FD_cases"]):
+         ad=row["analytic"];h=row["h"];plus=row["plus"]["value"];minus=row["minus"]["value"]
+         observed=(plus-minus)/(2*h);absolute=abs(observed-ad)
+         tolerance=protocol["atol"]+protocol["rtol"]*max(abs(observed),abs(ad))
+-        if (h!=protocol["h"] or not all(math.isfinite(v) for v in (ad,plus,minus,observed))
++        if (h!=case["h"] or row.get("direction")!=case["direction"] or not all(math.isfinite(v) for v in (ad,plus,minus,observed))
+             or row.get("passed") is not True or row["central_difference"]!=observed
+             or row["absolute_error"]!=absolute or row["tolerance"]!=tolerance
+             or absolute>tolerance):
+--- v1/executor/execute_initial_fulltree.py
++++ v2/executor/execute_initial_fulltree.py
+@@ -37,10 +37,10 @@
+         ef=sources(executor,"EXECUTOR_MANIFEST.json",args.executor_manifest)
+         plan=json.loads((executor/"EXECUTION_PLAN.json").read_bytes())
+         protocol=json.loads((source/"PROTOCOL.json").read_bytes());policy=protocol["resources"]
+-        if (plan.get("schema")!="hepta.initial-law.fulltree-execution.v1"
++        if (plan.get("schema")!="hepta.initial-law.fulltree-execution.v2"
+             or plan.get("source_manifest_sha256")!=args.source_manifest
+             or plan.get("resources")!=policy
+-            or protocol.get("schema")!="hepta.initial-law.fulltree-linear-protocol.v1"
++            or protocol.get("schema")!="hepta.initial-law.fulltree-linear-protocol.v2"
+             or plan.get("science_entry")!="run_initial_fulltree.py"):
+             raise ValueError("Same new profile, complete plan and resource identity")
+         raw=args.publication.read_bytes()
+@@ -54,7 +54,7 @@
+         if len(raw)>65536 or hashlib.sha256(raw).hexdigest()!=args.input_binding_sha256:
+             raise ValueError("Actual root input binding")
+         binding=json.loads(raw)
+-        if (binding.get("schema")!="hepta.initial-law.fulltree-input.v1"
++        if (binding.get("schema")!="hepta.initial-law.fulltree-input.v2"
+             or binding.get("source_manifest_sha256")!=args.source_manifest
+             or binding.get("source_commit")!=args.published_commit
+             or binding.get("execution_authorized") is not True):
+@@ -131,7 +131,7 @@
+                 "error":error,"finalization_errors":list(errors),"child":process,
+                 "child_complete_archive":science_receipt,"validation":validation})
+             except BaseException as e:report_error(errors,"outer_result",e)
+-            try:archive=preserve(out,out.parent/(out.name+".original.zip"),8<<30)
++            try:archive=preserve(out,out.parent/(out.name+".original.zip"),3<<30)
+             except BaseException as e:
+                 report_error(errors,"outer_archive",e)
+                 archive={"preservation_passed":False,"within_fixed_cap":False}
+--- v1/executor/EXECUTION_PLAN.json
++++ v2/executor/EXECUTION_PLAN.json
+@@ -1,25 +1 @@
+-{
+-  "schema": "hepta.initial-law.fulltree-execution.v1",
+-  "source_manifest_sha256": "0cd9f0399fc7f4ce8ea81cf618e69981b17b05564399fa871d66bb8daf2fa50b",
+-  "science_entry": "run_initial_fulltree.py",
+-  "python": "/home/qian-qi/HeptaRuntimeTasks/ndu-minimal-codec-environment-29c21622-20261226-v2/first_build_v2/venv/bin/python3.12",
+-  "resources": {
+-    "work_seconds": 1200,
+-    "child_timeout_seconds": 1560,
+-    "normal_timeout_seconds": 1800,
+-    "normal_cpu_quota_percent": 100,
+-    "normal_memory_max_bytes": 4294967296,
+-    "nice": 15,
+-    "child_address_space_bytes": 3221225472,
+-    "child_cpu_seconds": 900,
+-    "recorder_raw_cap_bytes": 3221225472,
+-    "science_zip_cap_bytes": 4294967296,
+-    "outer_zip_cap_bytes": 8589934592,
+-    "minimum_free_disk_bytes": 17179869184,
+-    "per_frame_cap_bytes": 67108863,
+-    "capture_cap": 32768,
+-    "frame_cap": 200000
+-  },
+-  "new_numeraire_or_NDU_tariff_admission": false,
+-  "automatic_retry": false
+-}
++{"schema":"hepta.initial-law.fulltree-execution.v2","source_manifest_sha256":"c46c2ad748cf47a83fdfe8f13b5e2c0dae5593bad0cdee338784be0cf847f58b","science_entry":"run_initial_fulltree.py","python":"/home/qian-qi/HeptaRuntimeTasks/ndu-minimal-codec-environment-29c21622-20261226-v2/first_build_v2/venv/bin/python3.12","resources":{"work_seconds":600,"child_timeout_seconds":780,"normal_timeout_seconds":900,"normal_cpu_quota_percent":100,"normal_memory_max_bytes":4294967296,"nice":15,"child_address_space_bytes":3221225472,"child_cpu_seconds":450,"recorder_raw_cap_bytes":1073741824,"science_zip_cap_bytes":1610612736,"outer_zip_cap_bytes":3221225472,"minimum_free_disk_bytes":6442450944,"per_frame_cap_bytes":67108863,"capture_cap":32768,"frame_cap":200000},"new_numeraire_or_NDU_tariff_admission":false,"automatic_retry":false}
+--- v1/executor/EXECUTOR_MANIFEST.json
++++ v2/executor/EXECUTOR_MANIFEST.json
+@@ -1,29 +1 @@
+-{
+-  "schema": "hepta.initial-law.fulltree-executor.v1",
+-  "files": {
+-    "checked_io.py": {
+-      "bytes": 1306,
+-      "sha256": "cf126a27e0f37453c0aa35fcb4568e100514c3eab722c01a899f32504a9ff099"
+-    },
+-    "outer_support.py": {
+-      "bytes": 4986,
+-      "sha256": "605b7d68c39c11e649be7ccf805d03ff5065a862b9657f8c4103df5abd9d9e3f"
+-    },
+-    "natural400_identity.py": {
+-      "bytes": 2837,
+-      "sha256": "67cf67bf0fef38f951a7c7c4ee0d20649b8fb4c2f03926dbbcb260dfdfc8b00a"
+-    },
+-    "ift_success.py": {
+-      "bytes": 3729,
+-      "sha256": "0abb6fbdeb227fac2fff48f135835d8c49614eadaf565aa7725cb705feccf733"
+-    },
+-    "execute_initial_fulltree.py": {
+-      "bytes": 9832,
+-      "sha256": "7a3cdc0e97d2996219d3177609b016796e1e57605732aaef8520f7f9cf116e22"
+-    },
+-    "EXECUTION_PLAN.json": {
+-      "bytes": 954,
+-      "sha256": "fa3c43a92d4b3ba17e3d6f8d7524110c3d171b3f8e93f4c8bbed963e42cfeb16"
+-    }
+-  }
+-}
++{"schema":"hepta.initial-law.fulltree-executor.v2","files":{"checked_io.py":{"bytes":1306,"sha256":"cf126a27e0f37453c0aa35fcb4568e100514c3eab722c01a899f32504a9ff099"},"outer_support.py":{"bytes":4986,"sha256":"605b7d68c39c11e649be7ccf805d03ff5065a862b9657f8c4103df5abd9d9e3f"},"natural400_identity.py":{"bytes":2837,"sha256":"67cf67bf0fef38f951a7c7c4ee0d20649b8fb4c2f03926dbbcb260dfdfc8b00a"},"ift_success.py":{"bytes":3797,"sha256":"a5fc5af8172fef3597c0e5a35daf1f7ee03049e316575729470462adaf131c81"},"execute_initial_fulltree.py":{"bytes":9832,"sha256":"8d688f01766f18fd70858cd2f71db9d09a407ed0416d543278a32e6ca4e8d4b3"},"EXECUTION_PLAN.json":{"bytes":828,"sha256":"4599a995aee67645af3837c05ce85f929120b92bcb3032f2e3d5481e75f61498"}}}

@@ -1,0 +1,639 @@
+--- v2/frozen_source/n4_retention.py
++++ v3/frozen_source/n4_retention.py
+@@ -58,6 +58,8 @@
+         self.cap = raw_cap
+         self.sequence = self.capture_sequence = self.captures_retained = 0
+         self.records = {}
++        self.array_cache = {}
++        self.storage_timing = {}
+         self.names = set()
+         self.last_return_sha256 = None
+         self.failed = False
+@@ -65,6 +67,39 @@
+         self.writer = FrameLog(self.root / FILE)
+         self.bytes = self.writer.written
+         self.tail_event_bytes = 0
++
++    def _measure(self, label, function, *args):
++        row = self.storage_timing.setdefault(label, {"attempted": 0, "returned": 0,
++            "failed": 0, "wall_seconds": 0.0, "cpu_seconds": 0.0})
++        row["attempted"] += 1
++        wall, cpu = time.monotonic(), time.process_time()
++        try:
++            value = function(*args)
++        except BaseException:
++            row["failed"] += 1
++            raise
++        else:
++            row["returned"] += 1
++            return value
++        finally:
++            row["wall_seconds"] += time.monotonic() - wall
++            row["cpu_seconds"] += time.process_time() - cpu
++
++    def timing_report(self):
++        return {"schema": "hepta.natural400.storage-timing.v3",
++            "capture_sequence": self.capture_sequence,
++            "captures_retained": self.captures_retained,
++            "array_cache_entries": len(self.array_cache),
++            "physical_bytes_observed": self.bytes,
++            "store_failed": self.failed, "writer_poisoned": self.writer.poisoned,
++            "writer_closed": self.writer.closed,
++            "array_operations": {k: dict(v) for k, v in self.storage_timing.items()},
++            "frame_operations": {k: dict(v) for k, v in self.writer.timing.items()},
++            "frame_fsync_attempted": self.writer.sync_attempts,
++            "frame_fsync_returned": self.writer.sync_returned,
++            "frames_acknowledged": self.writer.frames_acknowledged,
++            "measurement_scope": "Timers are observed elapsed/CPU, not an explanation of scheduler or device waits.",
++            "timing_layers_overlap": "Array/write timings are included in capture precommit; do not add nested layers."}
+ 
+     def _refresh(self):
+         self.bytes = max(self.writer.written, (self.root / FILE).stat().st_size)
+@@ -131,6 +166,7 @@
+                  "computation_returned": completed_call,
+                  "role": "actual_capture_begin_not_a_success_ack"}
+         pending, seen, nodes = {}, {}, []
++        pending_arrays = {}
+         array_count = reused = 0
+         array_keys = set()
+ 
+@@ -148,6 +184,43 @@
+                 self.writer.append(kind, raw)
+                 pending[key] = len(raw)
+             return key
++
++        def array_content(x):
++            nonlocal reused
++            # Only exact unstructured metadata-free C-order F64 words use this
++            # cache. No object id, writeable flag, or claimed owner seal is trusted.
++            eligible = (x.dtype == np.dtype("<f8") and x.dtype.metadata is None
++                        and x.dtype.fields is None and x.flags.c_contiguous)
++            if eligible:
++                def read_words():
++                    raw_words = x.tobytes(order="C")
++                    return raw_words, hashlib.sha256(raw_words).hexdigest()
++                raw_words, word_sha = self._measure("fresh_F64_words_and_hash", read_words)
++                word_key = (x.dtype.str, tuple(x.shape), word_sha)
++                prior = pending_arrays.get(word_key, self.array_cache.get(word_key))
++                if prior is not None:
++                    key, length = prior
++                    if pending.get(key, self.records.get(key)) != length:
++                        raise OSError("Array cache must reference committed or current-frame content")
++                    reused += 1
++                    row = self.storage_timing.setdefault("npy_cache_hit", {"attempted": 0,
++                        "returned": 0, "failed": 0, "wall_seconds": 0.0, "cpu_seconds": 0.0})
++                    row["attempted"] += 1; row["returned"] += 1
++                    return key, length
++                # Serialize the very words just hashed, rather than read the
++                # mutable caller array a second time.
++                saved = np.frombuffer(raw_words, dtype="<f8").reshape(x.shape)
++            else:
++                word_key, saved = None, x
++            def serialize():
++                stream = io.BytesIO()
++                np.save(stream, saved, allow_pickle=False)
++                return stream.getvalue()
++            raw = self._measure("numpy_save", serialize)
++            key = intern("npy", raw)
++            if word_key is not None:
++                pending_arrays[word_key] = (key, len(raw))
++            return key, len(raw)
+ 
+         def walk(x, depth=0):
+             nonlocal array_count
+@@ -185,13 +258,10 @@
+                 if type(x) is np.ndarray:
+                     if x.dtype.hasobject:
+                         raise TypeError("Object array cannot be retained")
+-                    stream = io.BytesIO()
+-                    np.save(stream, x, allow_pickle=False)
+-                    raw = stream.getvalue()
+-                    key = intern("npy", raw)
++                    key, raw_length = array_content(x)
+                     array_count += 1
+                     array_keys.add(key)
+-                    row = {"kind": "array", "content": key, "bytes": len(raw),
++                    row = {"kind": "array", "content": key, "bytes": raw_length,
+                            "dtype": x.dtype.str, "shape": list(x.shape)}
+                 elif type(x) is dict:
+                     row = {"kind": "dict", "items": [[walk(k, depth + 1), walk(v, depth + 1)]
+@@ -237,6 +307,7 @@
+             self._failure("capture", name, completed_call, error)
+             raise
+         self.records.update(pending)
++        self.array_cache.update(pending_arrays)
+         self.last_return_sha256 = receipt["manifest_sha256"]
+         self.captures_retained += 1
+         self._refresh()
+--- v2/frozen_source/n4_return_pack.py
++++ v3/frozen_source/n4_return_pack.py
+@@ -6,6 +6,7 @@
+ from pathlib import Path
+ import re
+ import struct
++import time
+ from fractions import Fraction
+ import n4_fraction
+ 
+@@ -111,9 +112,10 @@
+         self.poisoned = False
+         self.closed = False
+         self.sync_attempts = self.sync_returned = self.frames_acknowledged = 0
++        self.timing = {}
+         try:
+             self._write_all(MAGIC)
+-            self._sync(self.fd)
++            self._timed("header_fsync", self._sync, self.fd)
+             if _read_exact(self.fd, len(MAGIC), 0) != MAGIC:
+                 raise OSError("Aggregate header readback differs")
+         except BaseException:
+@@ -122,7 +124,27 @@
+             finally: self.closed = True
+             raise
+ 
++    def _timed(self, label, function, *args):
++        row = self.timing.setdefault(label, {"attempted": 0, "returned": 0,
++            "failed": 0, "wall_seconds": 0.0, "cpu_seconds": 0.0})
++        row["attempted"] += 1
++        wall, cpu = time.monotonic(), time.process_time()
++        try:
++            value = function(*args)
++        except BaseException:
++            row["failed"] += 1
++            raise
++        else:
++            row["returned"] += 1
++            return value
++        finally:
++            row["wall_seconds"] += time.monotonic() - wall
++            row["cpu_seconds"] += time.process_time() - cpu
++
+     def _write_all(self, raw):
++        return self._timed("write_all", self._write_raw, raw)
++
++    def _write_raw(self, raw):
+         at = 0
+         while at < len(raw):
+             stop = min(len(raw), at + 65536)
+@@ -176,9 +198,7 @@
+         self.new_records += 1
+         return key
+ 
+-    def finish(self, metadata):
+-        if self.closed or self.poisoned or not self.open_frame:
+-            raise RuntimeError("Only a complete active frame may be finalized")
++    def _commit_metadata(self, metadata):
+         manifest = dict(metadata)
+         manifest.update(frame_sequence=self.sequence, begin_sha256=self.begin_sha,
+                         frame_prefix_bytes=self.written - self.start,
+@@ -187,21 +207,31 @@
+         raw = compact(manifest)
+         if len(raw) > MAX_CAPTURE_META:
+             raise ValueError("Commit metadata exceeds its bound")
++        return manifest, raw
++
++    def _verify_current_frame(self):
++        length = self.written - self.start
++        actual = hashlib.sha256()
++        at = 0
++        while at < length:
++            piece = _read_exact(self.fd, min(1 << 20, length - at), self.start + at)
++            actual.update(piece)
++            at += len(piece)
++        if actual.digest() != self.digest.digest() or os.fstat(self.fd).st_size != self.written:
++            raise OSError("Current aggregate frame readback or extent differs")
++        return length
++
++    def finish(self, metadata):
++        if self.closed or self.poisoned or not self.open_frame:
++            raise RuntimeError("Only a complete active frame may be finalized")
++        manifest, raw = self._timed("commit_metadata", self._commit_metadata, metadata)
+         try:
+             self._push(RECORD.pack(COMMIT, len(raw), hashlib.sha256(raw).digest()))
+             self._push(raw)
+             self.sync_attempts += 1
+-            self._sync(self.fd)
++            self._timed("frame_fsync", self._sync, self.fd)
+             self.sync_returned += 1
+-            length = self.written - self.start
+-            actual = hashlib.sha256()
+-            at = 0
+-            while at < length:
+-                piece = _read_exact(self.fd, min(1 << 20, length - at), self.start + at)
+-                actual.update(piece)
+-                at += len(piece)
+-            if actual.digest() != self.digest.digest() or os.fstat(self.fd).st_size != self.written:
+-                raise OSError("Current aggregate frame readback or extent differs")
++            length = self._timed("frame_readback_and_hash", self._verify_current_frame)
+         except BaseException:
+             self.poisoned = True
+             raise
+--- v2/frozen_source/n4_meter.py
++++ v3/frozen_source/n4_meter.py
+@@ -49,10 +49,17 @@
+                    "inputs":words(args[2]),"parent_rollout_call":meta["parent"]}
+             request=None
+         else:
++            # The complete request and intent/counter snapshot share one durable
++            # capture. No function may start until capture acknowledgement.
+             self.store.capture(request,{"args":args,"kwargs":kwargs},
+-                               completed_call={**meta,"role":"before_actual_call"})
+-        self.store.event("call_intent",{**meta,"request":request,"counts":self.record(),
+-            **({"tick_request_words":bound} if label=="q_step" else {})})
++                completed_call={**meta,"role":"before_actual_call",
++                    "call_intent":True,"request":request,"counts":self.record(),
++                    "counter_snapshot_precedes_attempt":True})
++        if label=="q_step":
++            # Tick inputs remain bound to already retained rollout/Step words;
++            # the independent before-call durable intent is unchanged.
++            self.store.event("call_intent",{**meta,"request":request,"counts":self.record(),
++                "tick_request_words":bound})
+         counter["attempted"]+=1;self.stack.append(call_id)
+         start=time.monotonic()
+         try:value=function(*args,**kwargs)
+--- v2/frozen_source/PROTOCOL.json
++++ v3/frozen_source/PROTOCOL.json
+@@ -1,6 +1,6 @@
+ {
+-  "schema": "hepta.initial-law.fulltree-linear-protocol.v2",
+-  "role": "two-direction joint-chain qualification after prior local checks",
++  "schema": "hepta.initial-law.fulltree-linear-protocol.v3",
++  "role": "same frozen two-direction numerical matrix with qualified recording implementation",
+   "resources": {
+     "work_seconds": 600,
+     "child_timeout_seconds": 780,
+@@ -262,5 +262,97 @@
+     "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-fulltree-29c21622-20261226-v1.SOURCE_PACKET.json",
+     "bytes": 312880,
+     "sha256": "347a8f4b996c07c46f8be769a9cbda9f4193a0bef11b1c54d4448140c92fa3b9"
++  },
++  "storage_qualification": {
++    "binding": {
++      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-storage-qualification-29c21622-20261226-v1/SUCCESS_BINDING_FOR_DENSE.json",
++      "bytes": 6312,
++      "sha256": "3d0c15fcce4a890822e8c3787e5651702ae138f50a73d102ae9333890e71524f"
++    },
++    "source_manifest_sha256": "529d0a036c1588e4d4c8614f560ff5d5f5a847b7dcce3ae335643543288beaad",
++    "executor_manifest_sha256": "bfe927c69e21f7320a53d0cdea9f44055ac9df8ab483d946c6c1ac55fefe9e47",
++    "source_commit": "4f08e17958c65d87d189eea1e2e16782f14b390e",
++    "normal_job_id": "1a2b43477a4-d253-34623",
++    "cases": [
++      "same_words_new_object",
++      "mutated_same_object",
++      "shape_and_dtype_separation",
++      "unacknowledged_cache_not_published",
++      "request_and_intent_one_commit",
++      "tick_intent_stays_durable",
++      "request_sync_failure_no_attempt",
++      "return_sync_failure_returned_not_acknowledged"
++    ],
++    "shared_members": [
++      "n4_meter.py",
++      "n4_retention.py",
++      "n4_return_pack.py",
++      "n4_return_reader.py",
++      "n4_fraction.py",
++      "ift_runtime.py",
++      "ENVIRONMENT_INPUT.json",
++      "CODEC_INSTALL_PLAN.json",
++      "NATIVE_EXTENSION.json"
++    ],
++    "originals": {
++      "RESULT": {
++        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-storage-qualification-29c21622-20261226-v1/first_qualification_v1/science/RESULT.json",
++        "bytes": 24939,
++        "sha256": "1e9b4e4fe425cef928dbf0d112b0fc098ba0a23fa60faa648e152a3d22c08cec"
++      },
++      "PROCESS": {
++        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-storage-qualification-29c21622-20261226-v1/first_qualification_v1/science/PROCESS.json",
++        "bytes": 497,
++        "sha256": "15aaef33c0b30cce9c923af68485d1756aed1237476388203d53273b497896e0"
++      },
++      "SOURCE_AFTER": {
++        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-storage-qualification-29c21622-20261226-v1/first_qualification_v1/science/SOURCE_AFTER.json",
++        "bytes": 2672,
++        "sha256": "b6bdb2e34d1c5152190341a2457fd019b707d7a93266d2bf872a4c8a59ea8345"
++      },
++      "READBACK": {
++        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-storage-qualification-29c21622-20261226-v1/first_qualification_v1/READBACK_RETURN_BEFORE_ASSERT.json",
++        "bytes": 855,
++        "sha256": "9e92fd99e53c8b0c27f38007df689df9e013f2d76282e92d770fd03774310f99"
++      },
++      "SCIENCE_RECEIPT": {
++        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-storage-qualification-29c21622-20261226-v1/first_qualification_v1/science.RECEIPT.json",
++        "bytes": 1343,
++        "sha256": "e3ea73af432009652b3451a0705502d71c9a53e87e0e33d8f14ce1a1716aafe9"
++      },
++      "OUTER_RECEIPT": {
++        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-storage-qualification-29c21622-20261226-v1/first_qualification_v1.OUTER_RECEIPT.json",
++        "bytes": 832,
++        "sha256": "779a64a53a339ebbae2768b075b76937b38a8e05da574cdf4cf397d4fcd201cf"
++      }
++    },
++    "archives": {
++      "SCIENCE": {
++        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-storage-qualification-29c21622-20261226-v1/first_qualification_v1/science.original.zip",
++        "bytes": 1242395,
++        "sha256": "39995244a91c09135482fbf2c4c72708a2387d1856f68a7b3f0aea97fa7c7d9f"
++      },
++      "OUTER": {
++        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-storage-qualification-29c21622-20261226-v1/first_qualification_v1.original.zip",
++        "bytes": 2674426,
++        "sha256": "76f9900e6424f4a17166c093e4d3da7ef3f5db31bbf79c998f38aad9abc2ddf5"
++      }
++    }
++  },
++  "recording_success_counts": {
++    "captures": 4907,
++    "events": 2911,
++    "frames": 7818,
++    "call_serial": 3919
++  },
++  "previous_failed_source": {
++    "source_commit": "ba50691881dc12785c7ab76cb916ca414fd5f864",
++    "source_manifest_sha256": "c46c2ad748cf47a83fdfe8f13b5e2c0dae5593bad0cdee338784be0cf847f58b",
++    "job_id": "1a2b4073028-d253-33d18",
++    "status": "FAILED",
++    "complete_dynamic_trees": 4,
++    "complete_VJP": 1,
++    "complete_FD": 1,
++    "source_and_originals_unchanged": true
+   }
+ }
+--- v2/frozen_source/run_initial_fulltree.py
++++ v3/frozen_source/run_initial_fulltree.py
+@@ -23,6 +23,86 @@
+     "n4_retention","n4_return_reader","n4_meter","ift_parameters","ift_inputs",
+     "ift_patch","ift_critic","qualify_input_owner_types","qualify_initial_fulltree")
+ 
++def admit_storage_prior(binding,protocol,source_files,out,runtime):
++    """Read the exact successful pure-eight originals; no fixture is replayed."""
++    from checked_io import write_bytes
++    expected=protocol["storage_qualification"]
++    if binding.get("storage_qualification")!=expected["binding"]:
++        raise ValueError("Explicit root binding to the actual storage qualification")
++    retained=out/"storage_prior";retained.mkdir()
++    raw=runtime.checked(expected["binding"],65536)
++    write_bytes(retained/"BINDING.original.json",raw)
++    prior=json.loads(raw)
++    status=runtime.terminal(prior["normal_status_original"])
++    if (prior.get("schema")!="hepta.initial-law.storage-pure-prior.v1"
++        or prior.get("source_manifest_sha256")!=expected["source_manifest_sha256"]
++        or prior.get("executor_manifest_sha256")!=expected["executor_manifest_sha256"]
++        or prior.get("source_commit")!=expected["source_commit"]
++        or prior.get("normal_job_id")!=expected["normal_job_id"]
++        or status.get("job_id")!=expected["normal_job_id"]
++        or status.get("terminal_publication_confirmed") is not True
++        or status.get("log_synced")!={"stdout":True,"stderr":True}
++        or status.get("log_errors")!={"stdout":None,"stderr":None}):
++        raise ValueError("Actual separate successful pure-eight normal/source identity")
++    originals={}
++    for name,desc in expected["originals"].items():
++        raw=runtime.checked(desc,1<<20)
++        write_bytes(retained/(name+".original.json"),raw)
++        originals[name]=json.loads(raw)
++    result=originals["RESULT"];process=originals["PROCESS"]
++    readback=originals["READBACK"];after=originals["SOURCE_AFTER"]
++    if (result.get("passed") is not True
++        or result.get("source_manifest_sha256")!=expected["source_manifest_sha256"]
++        or result.get("published_commit")!=expected["source_commit"]
++        or result.get("new_model_calls")!=0 or result.get("old_qualification_replays")!=0
++        or [r.get("case") for r in result.get("cases",[])]!=expected["cases"]
++        or any(r.get("candidate_pass") is not True or r.get("unexpected_error") is not None
++               for r in result["cases"])
++        or process.get("status")!="PASSED" or process.get("science_returned_passed") is not True
++        or process.get("error") is not None or process.get("finalization_errors")!=[]
++        or process.get("setup",{}).get("pure_case_reports_retained")!=8
++        or readback.get("passed") is not True or readback.get("case_reports_verified")!=8
++        or readback.get("expected_sync_failures")!=3 or readback.get("new_model_calls")!=0
++        or readback.get("source_manifest_sha256")!=expected["source_manifest_sha256"]
++        or readback.get("published_commit")!=expected["source_commit"]
++        or after.get("unchanged") is not True):
++        raise ValueError("Exact retained eight-case success")
++    for name in ("RESULT","PROCESS"):
++        if readback[name]!={k:expected["originals"][name][k] for k in ("bytes","sha256")}:
++            raise ValueError("Actual saved validator names these exact originals")
++    for name in expected["shared_members"]:
++        if source_files[name]!=after["files"][name]:
++            raise ValueError("Current recording/environment module was not qualified: "+name)
++    archives={}
++    for role,desc in expected["archives"].items():
++        path=Path(desc["path"])
++        if not path.is_absolute() or path.resolve()!=path or any(p.is_symlink() for p in (path,*path.parents)):
++            raise ValueError("Original pure archive path")
++        raw=runtime.checked(desc,64<<20)
++        actual={"bytes":len(raw),"sha256":desc["sha256"]}
++        write_json(retained/(role+"_ARCHIVE_SHA_RETURN.json"),actual)
++        receipt=originals[role+"_RECEIPT"]
++        archive=receipt.get("archive",{})
++        if (actual!={k:desc[k] for k in ("bytes","sha256")}
++            or receipt.get("passed") is not True or receipt.get("finalization_errors")!=[]
++            or archive.get("archive_record")!=actual
++            or archive.get("preservation_passed") is not True
++            or archive.get("within_fixed_cap") is not True
++            or archive.get("full_member_sha_and_eof_crc_checked") is not True):
++            raise ValueError("Original whole archive/complete successful receipt")
++        archives[role]=actual
++    answer={"passed":True,"binding":expected["binding"],
++        "source_manifest_sha256":expected["source_manifest_sha256"],
++        "executor_manifest_sha256":expected["executor_manifest_sha256"],
++        "source_commit":expected["source_commit"],"normal_job_id":status["job_id"],
++        "case_reports_verified":8,"expected_sync_failures":3,"whole_archives":archives,
++        "shared_current_members":expected["shared_members"],
++        "original_member_SHA_CRC_EOF_inherited_from_bound_receipts":True,
++        "new_ZIP_member_traversal":False,"new_pure_case_calls":0,"new_model_calls":0}
++    write_json(out/"STORAGE_QUALIFICATION_RETURN_BEFORE_ASSERT.json",answer)
++    return answer
++
++
+ def main():
+     parser=argparse.ArgumentParser()
+     parser.add_argument("--source-manifest",required=True)
+@@ -35,13 +115,14 @@
+     os.umask(0o077);out.mkdir(parents=False,exist_ok=False)
+     errors=[];error=None;passed_kernel=False;store=meter=patch=None;environment=None;env_output=None
+     setup={"environment_returned":False,"numerical_imports_returned":False,
+-           "fixture_load_attempted":0,"fixture_load_returned":0}
+-    policy=None;result=None;runtime=None
++           "fixture_load_attempted":0,"fixture_load_returned":0,
++           "storage_prior_attempted":0,"storage_prior_returned":0}
++    policy=None;result=None;runtime=None;prior_report=None
+     try:
+         hex_id(args.published_commit,40);hex_id(args.input_binding_sha256,64)
+         source_files=sources(source,"SOURCE_MANIFEST.json",args.source_manifest)
+         protocol=json.loads((source/"PROTOCOL.json").read_bytes())
+-        if protocol.get("schema")!="hepta.initial-law.fulltree-linear-protocol.v2":
++        if protocol.get("schema")!="hepta.initial-law.fulltree-linear-protocol.v3":
+             raise ValueError("Frozen new numerical profile")
+         policy=protocol["resources"]
+         resource.setrlimit(resource.RLIMIT_AS,(policy["child_address_space_bytes"],)*2)
+@@ -62,11 +143,14 @@
+         from checked_io import write_bytes
+         write_bytes(out/"INPUT_BINDING.original.json",raw)
+         binding=json.loads(raw)
+-        if (binding.get("schema")!="hepta.initial-law.fulltree-input.v2"
++        if (binding.get("schema")!="hepta.initial-law.fulltree-input.v3"
+             or binding.get("source_manifest_sha256")!=args.source_manifest
+             or binding.get("source_commit")!=args.published_commit
+             or binding.get("execution_authorized") is not True):
+             raise ValueError("Actual root authorization and new source identity")
++        setup["storage_prior_attempted"]+=1
++        prior_report=admit_storage_prior(binding,protocol,source_files,out,runtime)
++        setup["storage_prior_returned"]+=1
+         env_binding=json.loads((source/"ENVIRONMENT_INPUT.json").read_bytes())
+         if env_binding.get("schema")!="hepta.initial-law.fulltree-environment-input.v1":
+             raise ValueError("Independent actual desktop environment profile")
+@@ -106,7 +190,7 @@
+             "input_binding":record(out/"INPUT_BINDING.original.json"),
+             "setup_actual":dict(setup),"work_wall_seconds":time.monotonic()-ENTERED,
+             "environment_input":record(source/"ENVIRONMENT_INPUT.json"),
+-            "no_old_scientific_qualification_replay":True}
++            "no_old_scientific_qualification_replay":True,"storage_qualification":prior_report}
+         write_json(out/"RESULT.json",result)
+         if (not result["passed"] or result["actual_call_totals"]!=protocol["expected_actual_call_totals"]
+             or result["dynamic_complete_trees"]!=9 or result["static_complete_trees"]!=1
+@@ -141,6 +225,17 @@
+         if store is not None:
+             try:store.close()
+             except BaseException as e:report_error(errors,"store_close",e)
++            try:
++                write_json(out/"STORAGE_TIMING.original.json",store.timing_report())
++                actual_storage={"captures":store.captures_retained,"events":store.sequence,
++                    "frames":store.writer.frames_acknowledged,"call_serial":meter.serial}
++                expected_storage=protocol["recording_success_counts"]
++                write_json(out/"STORAGE_COUNTS_RETURN_BEFORE_ASSERT.json",
++                    {"actual":actual_storage,"expected_on_success":expected_storage,
++                     "numerical_kernel_returned_passed":passed_kernel})
++                if passed_kernel and error is None and actual_storage!=expected_storage:
++                    raise ValueError("Exact complete fixed storage counts")
++            except BaseException as e:report_error(errors,"storage_timing_retention",e)
+         try:write_json(out/"ACTUAL_COUNTS.json",{"setup":dict(setup),"counts":counts,
+             "null_means_not_observed":True,"planned_counts_are_not_actual_counts":True})
+         except BaseException as e:report_error(errors,"counts",e)
+@@ -160,7 +255,7 @@
+                  "total_wall_seconds":time.monotonic()-ENTERED,"actual_process_exit_is_authoritative":True}
+         try:write_json(out.parent/(out.name+".RECEIPT.json"),receipt)
+         except BaseException as e:report_error(errors,"receipt",e);passed=False
+-        try:write_all(1,(json.dumps({"passed":passed,"schema":"hepta.initial-law.fulltree-first.v2",
++        try:write_all(1,(json.dumps({"passed":passed,"schema":"hepta.initial-law.fulltree-first.v3",
+             "archive":archive,"error":error,"finalization_errors":errors},sort_keys=True)+"\n").encode())
+         except BaseException as e:report_error(errors,"stdout",e);passed=False
+     return 0 if passed and not errors else 1
+--- v2/frozen_source/COUNT_CONTRACT.json
++++ v3/frozen_source/COUNT_CONTRACT.json
+@@ -1,5 +1,5 @@
+ {
+-  "schema": "hepta.initial-law.fulltree-call-capture-count-design.v2",
++  "schema": "hepta.initial-law.fulltree-call-capture-count-design.v3",
+   "source_only": true,
+   "phase_calls": {
+     "setup": {
+@@ -76,8 +76,8 @@
+   "additional_snapshots": 47,
+   "success_captures_exact": 4907,
+   "success_call_serial_exact": 3919,
+-  "success_events_exact": 3903,
+-  "success_frames_exact": 8810,
++  "success_events_exact": 2911,
++  "success_frames_exact": 7818,
+   "capture_cap": 32768,
+   "capture_reserve": 27861,
+   "frame_cap": 200000,
+@@ -128,7 +128,17 @@
+     "hard_outer_zip_bytes": 3221225472,
+     "minimum_free_bytes": 6442450944,
+     "reservation_is_not_a_proof_of_success": "The metadata reserve is a planning allocation, not a theorem for every Python/NumPy serialization. Actual raw/frame/archive gates remain authoritative; cap failure retains the paid prefix and is not retried.",
+-    "machine_enforced_boundary": "Before each new call raw bytes must be below 1 GiB. A returned capture is retained before next-call rejection and may add at most one MAX_PACK frame, followed by at most 1 MiB administrative tail. ZIP gates and normal terminal are independent."
++    "machine_enforced_boundary": "Before each new call raw bytes must be below 1 GiB. A returned capture is retained before next-call rejection and may add at most one MAX_PACK frame, followed by at most 1 MiB administrative tail. ZIP gates and normal terminal are independent.",
++    "current_words_read_and_hashed_per_independent_array_snapshot": true,
++    "same_frame_object_aliases_use_original_seen_reference": true,
++    "exact_content_hit_skips_duplicate_numpy_save_only": true,
++    "prior_qualification_original_copies_outside_frame_count": true
+   },
+-  "scope": "Literal fixed source topology only. No model, numerical fixture, LP or stored-input arithmetic; no old local checks replayed. Failed-prefix observed counts remain separate and may be incomplete."
++  "scope": "Literal fixed source topology only. No model, numerical fixture, LP or stored-input arithmetic; no old local checks replayed. Failed-prefix observed counts remain separate and may be incomplete.",
++  "recording_change": {
++    "non_tick_call_intents_fused_into_complete_request_capture": 992,
++    "q_step_independent_durable_intent_events": 2880,
++    "captures_unchanged": 4907,
++    "source_only_gate_until_actual_new_run": true
++  }
+ }
+--- v2/frozen_source/SCOPE_ZH.md
++++ v3/frozen_source/SCOPE_ZH.md
+@@ -1,6 +1,6 @@
+-# Dense 初值扩展 v2：真实 N2 的两方向全图链式资格
++# Dense 初值扩展 v3：真实 N2 的两方向全图链式资格
+ 
+-本候选尚未执行数值。原 47 dynamic + 1 static 大矩阵源码包保留原字且没有运行；本修订按根已明确授权的缩减矩阵准备。局部 dense 算子已有独立资格，不在这里重演。新 Owner 仍为 22 块、2,056,135 个 F64 参数，物理核、初值算子和伴随运算原字不变。
++本 v3 候选尚未执行数值。原 v2 已实际 FAILED：job 1a2b4073028-d253-33d18，在协作 600 秒界限仅完成 4 dynamic、1 VJP、1 FD；原全部结果/失败/两层 ZIP 原字保留，不改记通过。原 47 dynamic + 1 static 大矩阵源码包保留原字且没有运行；本修订按根已明确授权的缩减矩阵准备。局部 dense 算子已有独立资格，不在这里重演。新 Owner 仍为 22 块、2,056,135 个 F64 参数，物理核、初值算子和伴随运算原字不变。
+ 
+ ## 固定输入与矩阵
+ 
+@@ -24,11 +24,11 @@
+ 
+ 成功路径有 3,868 次成功函数返回和 4 次预期 tariff 拒绝。9 个动态树对应 180 个 rollout、2,880 batched step、5,760 row step；20 个动态 edge pullback 对应 320 reverse batched tick。初值、input 根反向各 2 次。新的 10 次初值前向对应 24,608,000 源码 dense MAC；这不是标定后的货币费用。
+ 
+-计数合同逐 phase 给出 44 个入口键。2,880 个 q_step 请求已由完整 rollout/前步原字及 tick 哈希绑定，不重复 capture；完整返回仍逐次保全。成功路径 4,907 captures、3,903 events、8,810 frames、最终 serial 3,919；32,768 capture 上限还余 27,861。一次扫描读回 16 个完整 typed 返回：输入、方向、两份 critic、两份 VJP、10 棵树。计划值只能在实际计数逐项相等后采用，失败前缀允许部分未知。
++计数合同逐 phase 给出 44 个入口键。2,880 个 q_step 请求已由完整 rollout/前步原字及 tick 哈希绑定，不重复 capture；完整返回仍逐次保全。成功路径 4,907 captures、2,911 events、7,818 frames、最终 serial 3,919；32,768 capture 上限还余 27,861。一次扫描读回 16 个完整 typed 返回：输入、方向、两份 critic、两份 VJP、10 棵树。计划值只能在实际计数逐项相等后采用，失败前缀允许部分未知。
+ 
+ ## 存储、时间与环境
+ 
+-COUNT_CONTRACT 按固定数组形状给出 644,516,016 B 的保守内容配置，加 192 MiB 元数据计划余量，共 845,842,608 B，低于 1 GiB raw 门 227,899,216 B。该元数据余量是工程计划，不是每种 Python/NumPy 序列化的成功定理。内容地址复用严格按重新取得的原字节 SHA，不按对象 id 跨调用缓存。
++COUNT_CONTRACT 按固定数组形状给出 644,516,016 B 的保守内容配置，加 192 MiB 元数据计划余量，共 845,842,608 B，低于 1 GiB raw 门 227,899,216 B。该元数据余量是工程计划，不是每种 Python/NumPy 序列化的成功定理。每次独立 array snapshot 都重新取得当前 F64 字节并计算 SHA；只有已 ACK 的相同 dtype/shape/字节键才跳过重复 np.save。同一帧同对象别名仍使用原 seen 引用，不声称别名再次读字，不按对象 id 跨调用缓存。
+ 
+ 硬界独立有效：每新调用前 raw < 1 GiB；已返回 capture 先保全，最多跨入一个 67,108,863 B frame，再有至多 1 MiB 管理尾，故失败 frames 文件硬上界 1,141,899,263 B。science ZIP 1.5 GiB、outer ZIP 3 GiB，最低 6 GiB 可用空间。超过任何真实门保留首失败，不扩界、不删矩阵、不自动重试。
+ 
+@@ -38,4 +38,12 @@
+ 
+ 本 profile 不导入旧 objective，不读取私人 G/M 值，不调用 C0，不通过类型转换伪装成旧 Tree。后续真实 NDU profile 要显式绑定新 Tree/Owner、真实 C0 局部 state bar、actor/kernel probability bar 与叶 G/M；全部边仍保持唯一根反向，并另订新增初值的工作费用。当前 work() 拒绝未绕开，线性 FD 通过也不能写成 NDU、CE 或自然质量通过。
+ 
+-旧 aggregate 共享五模块保持原字；Meter 继承已审的 finalizer 规范十进制 call-id 出口。不会重跑旧存储、42 树或初值局部资格。本候选的完整封口、sourceafter、真实 outer exit0 和全 ZIP SHA/CRC/EOF 仍为独立必要门。
++n4_retention、n4_return_pack、n4_meter 采用已实际纯8资格的原字修订；reader/fraction 及全部数学源原字不变。Meter 继承 finalizer 规范十进制 call-id 出口。不会重跑旧存储、42 树或初值局部资格。本候选的完整封口、sourceafter、真实 outer exit0 和全 ZIP SHA/CRC/EOF 仍为独立必要门。
++
++## 已通过的独立记录资格与新封口
++
++纯8 source commit 4f08e17958c65d87d189eea1e2e16782f14b390e、normal 1a2b43477a4-d253-34623 已实际 exit0，8组/3预期 fsync 失败全部保全。新协议逐字固定该 RESULT、PROCESS、SOURCE_AFTER、READBACK、两收据、完整两ZIP SHA和原正常状态；运行前只读复核，0夹具/模型重演。原 member SHA/CRC/EOF 验证继承精确成功收据，本次只重新核整ZIP SHA，不冒称又遍历全部ZIP成员。当前九个 recording/environment 依赖必须与该纯8 sourceafter逐字相同。
++
++992 个非 tick 的完整 request 与 call_intent/计数合并为一次 before-attempt durable capture。2,880 个 q_step 仍保留独立 durable intent；每个完整真实返回仍保全。requested/attempted/returned/retained ACK 分开；进程在后来记录未知时不能仅凭较早 pre-attempt 快照推断未调用或自动重试。成功封口独立检查 4,907 captures / 2,911 events / 7,818 acknowledged frames / serial 3,919；失败保存真实前缀，不要求凑计划数。
++
++单独 STORAGE_TIMING.original.json 记录当前字节/哈希、np.save、底层写入、fsync、commit/readback 的实际 elapsed/CPU。层级有包含关系，不可求和解释总 wall；npy_cache_hit 行的零 timing 只是计数占位。原 41.446s precommit 不能解释全部 605s wall，更不能把 wall−CPU 全叫 fsync。纯8通过不保证本次在600s内成功；所有旧时间、内存、raw和ZIP界保持不变。
+--- v2/frozen_source/SOURCE_MANIFEST.json
++++ v3/frozen_source/SOURCE_MANIFEST.json
+@@ -1 +1 @@
+-{"schema":"hepta.initial-law.fulltree-source.v2","files":{"initial_field.py":{"bytes":10387,"sha256":"f6f1c3cd47ef3e2ebb41c26ea74afd169ebd858a4f57e2bb525b54bbe53b7968"},"initial_field_core.py":{"bytes":19243,"sha256":"56d2981a7b0e4e01995645bb8ae673bce4c2c16b77a133727c4e5137304effad"},"initial_field_adjoint.py":{"bytes":4758,"sha256":"ea9c35df90785184f93650e187160e932b1c92ccb120c4548b16b35079c318bd"},"qvi_batch.py":{"bytes":15187,"sha256":"40bb9a0d9de91a45b35a3cefd34e43e1b31c93cf9036fe9a6a2bbbad7331c7ca"},"natural400_common.py":{"bytes":1156,"sha256":"93cfa8cc2da4a19aeeab2a8f9c4025a518aa79a8c5a5f62ce426c0ec10875e97"},"natural400_input.py":{"bytes":4190,"sha256":"ced51b28683a7510bbb725cb944d7845c04cd1e3abe2d4807762acf5bb848cff"},"natural400_readout.py":{"bytes":3691,"sha256":"5fe22d6e5ac0e063e6438e1fe96603457ca87334a9964cc129686204e5e3f86a"},"natural400_heads.py":{"bytes":4196,"sha256":"5e38f2c8270d3a8a84257f40c154cfccca7f2d834f3814a295b1bcb80e52bdeb"},"natural400_composed.py":{"bytes":3816,"sha256":"c34dcd70e6db689f1ed36e57e634efb1a1693dc04e7efcf9d330ac1e9eaaf4d1"},"natural400_media.py":{"bytes":4464,"sha256":"6502f99ab3550cf5741b5cce79f2a2ea2744d27285554356bc39fec592a0a8fe"},"natural400_kernel.py":{"bytes":3442,"sha256":"f7171cf4b9306847ef5e479db904d18680c2fc1b74594a621b8ef496ed167422"},"memory_codec.py":{"bytes":5971,"sha256":"179c91f3ebc4d64deaa11659b01780238ab3d01087a3a339fae5cb3de2d93ca3"},"neural_media_codecs.py":{"bytes":7793,"sha256":"434853f1eee07fc0e66006516c7370045c3c4de9a62600c099bacefb773e744f"},"qualify_input_owner_types.py":{"bytes":3565,"sha256":"ddb17eaeefa45824ba402b438e3f3a2565bad82d24fbe371b54d95c1ced5e881"},"natural400_core.py":{"bytes":17327,"sha256":"b9274cfb390e58426f4cb7bda9012594b5d14a2a401f7ce8abe72c250188a327"},"ift_parameters.py":{"bytes":5474,"sha256":"431c0985644952719ecb4cc48cf6fa6f42fad3d25019db4833fc2f35f83de835"},"ift_inputs.py":{"bytes":7195,"sha256":"f3048fa88dd304983440ee06f4ec4c2d6c8f550874f4cc2bdbf6789d1ec85326"},"n4_retention.py":{"bytes":12140,"sha256":"60b5286077a48423911509bfcd794163d6af18446bebdc8bf879cf1a939f123c"},"n4_return_pack.py":{"bytes":17404,"sha256":"546e9e7c333390ac4178df550b032c7be82546d32452e1465b17107370a05467"},"n4_return_reader.py":{"bytes":9391,"sha256":"579744e745e5f47e319bd9bf42c03d38393c9267074f25cbb9b175ff14c49426"},"n4_fraction.py":{"bytes":1613,"sha256":"8eb130654e92ad3012ccdb9572a9309fd3bbae7a99a70507e5f6a433fa137d76"},"checked_io.py":{"bytes":1306,"sha256":"cf126a27e0f37453c0aa35fcb4568e100514c3eab722c01a899f32504a9ff099"},"outer_support.py":{"bytes":4986,"sha256":"605b7d68c39c11e649be7ccf805d03ff5065a862b9657f8c4103df5abd9d9e3f"},"natural400_identity.py":{"bytes":2837,"sha256":"67cf67bf0fef38f951a7c7c4ee0d20649b8fb4c2f03926dbbcb260dfdfc8b00a"},"n4_meter.py":{"bytes":7510,"sha256":"dee5fa8900dbd652c85f226526d4d577bd03b17dffb251a70ac17612d5cca020"},"ift_patch.py":{"bytes":4176,"sha256":"1146bcd5d3554e7aa23ef7bd484644bb90c2f29ccb69023fb3b132cd50693dfb"},"ift_critic.py":{"bytes":4083,"sha256":"2a1ab54e8be50f065b2ad11d185036b1044ecb8b1fc8e82d39098cccee638c05"},"qualify_initial_fulltree.py":{"bytes":13317,"sha256":"4f2b360b04367a769b3551275d8ea0a3f0935525f37e32221af7a8e53b2b1f37"},"fresh_io.py":{"bytes":5790,"sha256":"cea1eaa283138a7c9ab484730b1b1c0b71fdd79a48beb88e1dac6072dd272ca4"},"codec_probe.py":{"bytes":7917,"sha256":"974005af72026e5fea5de4f528d1e381d9d0dbd249a3c89382d9222748f22eb8"},"CODEC_INSTALL_PLAN.json":{"bytes":2651,"sha256":"f2fa1b393393a0aa8d7ba8f90563b7a12a895c1e7c91dcc1486eaa8586edb17b"},"NATIVE_EXTENSION.json":{"bytes":2552,"sha256":"38d903a857382e46a8f542111f4f471fca8a1869b62c3706d88c872860f3a672"},"ift_runtime.py":{"bytes":9426,"sha256":"6c8a3389a73032ba8fc426335757d89ef502715d78bd8ccf8f55d76d897a93c2"},"ENVIRONMENT_INPUT.json":{"bytes":2330,"sha256":"9e36e6406d7c1594916b258da333f7b04372dec2c2cb2046ab0dce84b374d06e"},"PROTOCOL.json":{"bytes":6477,"sha256":"14b94b49075d6abcf4f89b7a2743a4e34a18edcbce04504e6e86dfe31de25565"},"run_initial_fulltree.py":{"bytes":10993,"sha256":"667570e9a2017d8ccb55fbc0ee2ad9f36e06291aba4a852634612f38cb763a49"},"ift_success.py":{"bytes":3797,"sha256":"a5fc5af8172fef3597c0e5a35daf1f7ee03049e316575729470462adaf131c81"},"COUNT_CONTRACT.json":{"bytes":4672,"sha256":"32919057e0fa2b7c801027568861e923e92f56c1d034899e441354a5b45f86f6"},"SCOPE_ZH.md":{"bytes":5907,"sha256":"6abbed5f936e6c7e8b742b11d6f3aad8c13bf8c395f74df6f85174fe84d5c761"}}}
++{"schema":"hepta.initial-law.fulltree-source.v3","files":{"initial_field.py":{"bytes":10387,"sha256":"f6f1c3cd47ef3e2ebb41c26ea74afd169ebd858a4f57e2bb525b54bbe53b7968"},"initial_field_core.py":{"bytes":19243,"sha256":"56d2981a7b0e4e01995645bb8ae673bce4c2c16b77a133727c4e5137304effad"},"initial_field_adjoint.py":{"bytes":4758,"sha256":"ea9c35df90785184f93650e187160e932b1c92ccb120c4548b16b35079c318bd"},"qvi_batch.py":{"bytes":15187,"sha256":"40bb9a0d9de91a45b35a3cefd34e43e1b31c93cf9036fe9a6a2bbbad7331c7ca"},"natural400_common.py":{"bytes":1156,"sha256":"93cfa8cc2da4a19aeeab2a8f9c4025a518aa79a8c5a5f62ce426c0ec10875e97"},"natural400_input.py":{"bytes":4190,"sha256":"ced51b28683a7510bbb725cb944d7845c04cd1e3abe2d4807762acf5bb848cff"},"natural400_readout.py":{"bytes":3691,"sha256":"5fe22d6e5ac0e063e6438e1fe96603457ca87334a9964cc129686204e5e3f86a"},"natural400_heads.py":{"bytes":4196,"sha256":"5e38f2c8270d3a8a84257f40c154cfccca7f2d834f3814a295b1bcb80e52bdeb"},"natural400_composed.py":{"bytes":3816,"sha256":"c34dcd70e6db689f1ed36e57e634efb1a1693dc04e7efcf9d330ac1e9eaaf4d1"},"natural400_media.py":{"bytes":4464,"sha256":"6502f99ab3550cf5741b5cce79f2a2ea2744d27285554356bc39fec592a0a8fe"},"natural400_kernel.py":{"bytes":3442,"sha256":"f7171cf4b9306847ef5e479db904d18680c2fc1b74594a621b8ef496ed167422"},"memory_codec.py":{"bytes":5971,"sha256":"179c91f3ebc4d64deaa11659b01780238ab3d01087a3a339fae5cb3de2d93ca3"},"neural_media_codecs.py":{"bytes":7793,"sha256":"434853f1eee07fc0e66006516c7370045c3c4de9a62600c099bacefb773e744f"},"qualify_input_owner_types.py":{"bytes":3565,"sha256":"ddb17eaeefa45824ba402b438e3f3a2565bad82d24fbe371b54d95c1ced5e881"},"natural400_core.py":{"bytes":17327,"sha256":"b9274cfb390e58426f4cb7bda9012594b5d14a2a401f7ce8abe72c250188a327"},"ift_parameters.py":{"bytes":5474,"sha256":"431c0985644952719ecb4cc48cf6fa6f42fad3d25019db4833fc2f35f83de835"},"ift_inputs.py":{"bytes":7195,"sha256":"f3048fa88dd304983440ee06f4ec4c2d6c8f550874f4cc2bdbf6789d1ec85326"},"n4_retention.py":{"bytes":15868,"sha256":"795d9f91caf585087e017a5b475d19a2a9ed2d08f9d92cc2214c7207d6c7721a"},"n4_return_pack.py":{"bytes":18478,"sha256":"29f66db30b95654bc1647c9ea8db5d62e1cd24dd5aab1fbd6b38ef8de3307625"},"n4_return_reader.py":{"bytes":9391,"sha256":"579744e745e5f47e319bd9bf42c03d38393c9267074f25cbb9b175ff14c49426"},"n4_fraction.py":{"bytes":1613,"sha256":"8eb130654e92ad3012ccdb9572a9309fd3bbae7a99a70507e5f6a433fa137d76"},"checked_io.py":{"bytes":1306,"sha256":"cf126a27e0f37453c0aa35fcb4568e100514c3eab722c01a899f32504a9ff099"},"outer_support.py":{"bytes":4986,"sha256":"605b7d68c39c11e649be7ccf805d03ff5065a862b9657f8c4103df5abd9d9e3f"},"natural400_identity.py":{"bytes":2837,"sha256":"67cf67bf0fef38f951a7c7c4ee0d20649b8fb4c2f03926dbbcb260dfdfc8b00a"},"n4_meter.py":{"bytes":7948,"sha256":"259c154fc78a597fdddd5f6fcedd07f01fbd6ba88d86443955c746e92f083b26"},"ift_patch.py":{"bytes":4176,"sha256":"1146bcd5d3554e7aa23ef7bd484644bb90c2f29ccb69023fb3b132cd50693dfb"},"ift_critic.py":{"bytes":4083,"sha256":"2a1ab54e8be50f065b2ad11d185036b1044ecb8b1fc8e82d39098cccee638c05"},"qualify_initial_fulltree.py":{"bytes":13317,"sha256":"4f2b360b04367a769b3551275d8ea0a3f0935525f37e32221af7a8e53b2b1f37"},"fresh_io.py":{"bytes":5790,"sha256":"cea1eaa283138a7c9ab484730b1b1c0b71fdd79a48beb88e1dac6072dd272ca4"},"codec_probe.py":{"bytes":7917,"sha256":"974005af72026e5fea5de4f528d1e381d9d0dbd249a3c89382d9222748f22eb8"},"CODEC_INSTALL_PLAN.json":{"bytes":2651,"sha256":"f2fa1b393393a0aa8d7ba8f90563b7a12a895c1e7c91dcc1486eaa8586edb17b"},"NATIVE_EXTENSION.json":{"bytes":2552,"sha256":"38d903a857382e46a8f542111f4f471fca8a1869b62c3706d88c872860f3a672"},"ift_runtime.py":{"bytes":9426,"sha256":"6c8a3389a73032ba8fc426335757d89ef502715d78bd8ccf8f55d76d897a93c2"},"ENVIRONMENT_INPUT.json":{"bytes":2330,"sha256":"9e36e6406d7c1594916b258da333f7b04372dec2c2cb2046ab0dce84b374d06e"},"PROTOCOL.json":{"bytes":10634,"sha256":"ec21650c512af625fdf21c3a90c62f399aadbce8df1f782218cb57103f77cea2"},"run_initial_fulltree.py":{"bytes":17144,"sha256":"984b0634c4e58450bd62878f14347bf586ea0481baa8e41a5884bd0a0320b9a5"},"ift_success.py":{"bytes":3797,"sha256":"a5fc5af8172fef3597c0e5a35daf1f7ee03049e316575729470462adaf131c81"},"COUNT_CONTRACT.json":{"bytes":5180,"sha256":"407cccde37f6d060ca7176a7a79357067e7809829a4f0d75561359246510348e"},"SCOPE_ZH.md":{"bytes":7844,"sha256":"5c70cb555194dad0efd953a104ce4907052643ec104035ca92035e3d4dabbb43"}}}
+--- v2/executor/execute_initial_fulltree.py
++++ v3/executor/execute_initial_fulltree.py
+@@ -37,10 +37,10 @@
+         ef=sources(executor,"EXECUTOR_MANIFEST.json",args.executor_manifest)
+         plan=json.loads((executor/"EXECUTION_PLAN.json").read_bytes())
+         protocol=json.loads((source/"PROTOCOL.json").read_bytes());policy=protocol["resources"]
+-        if (plan.get("schema")!="hepta.initial-law.fulltree-execution.v2"
++        if (plan.get("schema")!="hepta.initial-law.fulltree-execution.v3"
+             or plan.get("source_manifest_sha256")!=args.source_manifest
+             or plan.get("resources")!=policy
+-            or protocol.get("schema")!="hepta.initial-law.fulltree-linear-protocol.v2"
++            or protocol.get("schema")!="hepta.initial-law.fulltree-linear-protocol.v3"
+             or plan.get("science_entry")!="run_initial_fulltree.py"):
+             raise ValueError("Same new profile, complete plan and resource identity")
+         raw=args.publication.read_bytes()
+@@ -54,7 +54,7 @@
+         if len(raw)>65536 or hashlib.sha256(raw).hexdigest()!=args.input_binding_sha256:
+             raise ValueError("Actual root input binding")
+         binding=json.loads(raw)
+-        if (binding.get("schema")!="hepta.initial-law.fulltree-input.v2"
++        if (binding.get("schema")!="hepta.initial-law.fulltree-input.v3"
+             or binding.get("source_manifest_sha256")!=args.source_manifest
+             or binding.get("source_commit")!=args.published_commit
+             or binding.get("execution_authorized") is not True):
+--- v2/executor/EXECUTION_PLAN.json
++++ v3/executor/EXECUTION_PLAN.json
+@@ -1 +1 @@
+-{"schema":"hepta.initial-law.fulltree-execution.v2","source_manifest_sha256":"c46c2ad748cf47a83fdfe8f13b5e2c0dae5593bad0cdee338784be0cf847f58b","science_entry":"run_initial_fulltree.py","python":"/home/qian-qi/HeptaRuntimeTasks/ndu-minimal-codec-environment-29c21622-20261226-v2/first_build_v2/venv/bin/python3.12","resources":{"work_seconds":600,"child_timeout_seconds":780,"normal_timeout_seconds":900,"normal_cpu_quota_percent":100,"normal_memory_max_bytes":4294967296,"nice":15,"child_address_space_bytes":3221225472,"child_cpu_seconds":450,"recorder_raw_cap_bytes":1073741824,"science_zip_cap_bytes":1610612736,"outer_zip_cap_bytes":3221225472,"minimum_free_disk_bytes":6442450944,"per_frame_cap_bytes":67108863,"capture_cap":32768,"frame_cap":200000},"new_numeraire_or_NDU_tariff_admission":false,"automatic_retry":false}
++{"schema":"hepta.initial-law.fulltree-execution.v3","source_manifest_sha256":"5f595b0145ad3b5d029159ac69e46af2d5a4af7108398af3a625e2b2a2603edb","science_entry":"run_initial_fulltree.py","python":"/home/qian-qi/HeptaRuntimeTasks/ndu-minimal-codec-environment-29c21622-20261226-v2/first_build_v2/venv/bin/python3.12","resources":{"work_seconds":600,"child_timeout_seconds":780,"normal_timeout_seconds":900,"normal_cpu_quota_percent":100,"normal_memory_max_bytes":4294967296,"nice":15,"child_address_space_bytes":3221225472,"child_cpu_seconds":450,"recorder_raw_cap_bytes":1073741824,"science_zip_cap_bytes":1610612736,"outer_zip_cap_bytes":3221225472,"minimum_free_disk_bytes":6442450944,"per_frame_cap_bytes":67108863,"capture_cap":32768,"frame_cap":200000},"new_numeraire_or_NDU_tariff_admission":false,"automatic_retry":false}
+--- v2/executor/EXECUTOR_MANIFEST.json
++++ v3/executor/EXECUTOR_MANIFEST.json
+@@ -1 +1 @@
+-{"schema":"hepta.initial-law.fulltree-executor.v2","files":{"checked_io.py":{"bytes":1306,"sha256":"cf126a27e0f37453c0aa35fcb4568e100514c3eab722c01a899f32504a9ff099"},"outer_support.py":{"bytes":4986,"sha256":"605b7d68c39c11e649be7ccf805d03ff5065a862b9657f8c4103df5abd9d9e3f"},"natural400_identity.py":{"bytes":2837,"sha256":"67cf67bf0fef38f951a7c7c4ee0d20649b8fb4c2f03926dbbcb260dfdfc8b00a"},"ift_success.py":{"bytes":3797,"sha256":"a5fc5af8172fef3597c0e5a35daf1f7ee03049e316575729470462adaf131c81"},"execute_initial_fulltree.py":{"bytes":9832,"sha256":"8d688f01766f18fd70858cd2f71db9d09a407ed0416d543278a32e6ca4e8d4b3"},"EXECUTION_PLAN.json":{"bytes":828,"sha256":"4599a995aee67645af3837c05ce85f929120b92bcb3032f2e3d5481e75f61498"}}}
++{"schema":"hepta.initial-law.fulltree-executor.v3","files":{"checked_io.py":{"bytes":1306,"sha256":"cf126a27e0f37453c0aa35fcb4568e100514c3eab722c01a899f32504a9ff099"},"outer_support.py":{"bytes":4986,"sha256":"605b7d68c39c11e649be7ccf805d03ff5065a862b9657f8c4103df5abd9d9e3f"},"natural400_identity.py":{"bytes":2837,"sha256":"67cf67bf0fef38f951a7c7c4ee0d20649b8fb4c2f03926dbbcb260dfdfc8b00a"},"ift_success.py":{"bytes":3797,"sha256":"a5fc5af8172fef3597c0e5a35daf1f7ee03049e316575729470462adaf131c81"},"execute_initial_fulltree.py":{"bytes":9832,"sha256":"6ff1b3c35691bc5e7f0c9d80160583a2bd58fd64e7032f4667ed5e1c732f19f4"},"EXECUTION_PLAN.json":{"bytes":828,"sha256":"e6c9343e8b4f143ae7536c75c010401f1df929cb530f8b964a392e531769b581"}}}

@@ -1,0 +1,48 @@
+{
+  "schema": "hepta-hcsno002-native-execution-v1",
+  "source_commit": "686f95ea5ba6ffb2562bab54e5bec1d13af1c0c2",
+  "tests": {
+    "passed": 343,
+    "failed": 0,
+    "skipped": 0,
+    "new_tests": 4
+  },
+  "native_probe_cases": 32,
+  "all_native_probe_exit_codes_zero": true,
+  "binary_sha256": "8fa3d20af853912e0c135f9c2a26abb29c84369b1fa989448acb1627c900c91d",
+  "compiled_binary_included": false,
+  "fixture_scope": "two unchanged all-eight-boundary mappings of retained trained direct-model checkpoints (seeds 17 and 71), with retained QVI body and four synthetic observed-only inputs per model at each of four exits",
+  "dataset_or_confirmation_read": false,
+  "changed_rust_source_set": 5,
+  "unchanged_crate_and_dependency_lock_files": 151,
+  "old_control_worktree_modified": false,
+  "scoped_fix_changed_bytes": false,
+  "post_test_changes": "rustfmt only; exact tested/final source and unified diff retained",
+  "test_or_probe_rerun_after_fix_fmt": false,
+  "toolchain": {
+    "rustc": "1.96.0 (ac68faa20 2026-05-25)",
+    "cargo": "1.96.0 (30a34c682 2026-05-25)",
+    "nextest": "0.9.154",
+    "just": "1.58.0"
+  },
+  "build_log_privacy_redactions": [
+    {
+      "path": "logs/scoped_fix.stderr",
+      "original_bytes": 1471,
+      "original_sha256": "a3bd1fa4ba3483f40ffa2a37df2c34c51493d0c44512e253747d7bce76dea963"
+    },
+    {
+      "path": "logs/probe_build.stderr",
+      "original_bytes": 558,
+      "original_sha256": "4142a4f450d5d2ff2cf6a95a3f571620ea1a26b25c02fa4cfb688f37d2b1287c"
+    },
+    {
+      "path": "logs/native_tests.stderr",
+      "original_bytes": 48676,
+      "original_sha256": "49f42593514f3d14f9ba39fe21b0f933be9b1d24a1da37c3101d92d2a53685f2"
+    }
+  ],
+  "original_inputs_outputs_unchanged": true,
+  "production_adoption": false,
+  "scope_description_erratum": "SCOPE_ERRATUM_V1.json"
+}

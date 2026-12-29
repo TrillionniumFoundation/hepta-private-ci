@@ -1,0 +1,102 @@
+{
+  "schema": "hepta.finite-joint-law.terminal-solver.interface-plan.v1",
+  "status": "proof_and_interface_only",
+  "scientific_executions": 0,
+  "new_benchmark_or_media_reads": 0,
+  "changes_to_prior_frozen_sources": false,
+  "provenance": {
+    "conditional_target_source_freeze": "d062b73b645cf53987694813db3e3afd94c9e99c",
+    "conditional_target_source_manifest_sha256": "c9097bfa22146be0329c913b43b1b7ecc5ebadda1261c8e062c1bd404e97cbc4",
+    "conditional_target_first_qualification_sha256": "e45effd5cca4fd5f60bf3e6cc5738ff15441fd53e68a657f885a9186ad3babf5"
+  },
+  "information_contract": {
+    "visible_input_bound_before_forward": true,
+    "complete_finite_joint_target_law_given_before_forward": true,
+    "realized_hidden_target_argument": false,
+    "posterior_is_declared_not_claimed_learned_or_calibrated": true,
+    "law_and_support_held_fixed_as_continuous_output_varies": true,
+    "law_dependence_on_original_visible_input_requires_total_input_pullback": true,
+    "not_equal_information_or_capacity_to_existing_readout_head": true
+  },
+  "problem": {
+    "candidate_set": "finite frozen discrete candidates; ten tokens in the current specialization",
+    "continuous_space": "positive-diagonal weighted Euclidean coordinates; output box contains all target support",
+    "reward": "a[c,r] - (J-I[r])^T W (J-I[r])",
+    "objective": "minimize log(sum_r beta[r] exp(-eta reward))/eta",
+    "eta": "positive and externally fixed",
+    "preferences_trainable_to_inflate_utility": false,
+    "ordinary_simplex_vertex_scope": "no entropy reward, positive probability floor, or additional average mixture budget",
+    "current_specialization": {
+      "eta": 4,
+      "missing_dimensions": 32,
+      "full_image_mse_denominator": 64,
+      "image_reward_weight": 0.5,
+      "W_diagonal": "1/128",
+      "target_coordinate_range": [0, 1],
+      "plain_fixed_point_contraction_upper_bound": "1/2",
+      "uniform_damped_alpha": "4/5",
+      "damped_contraction_upper_bound": "1/5",
+      "real_value_residual_bound": "squared Euclidean norm(J-T(J))/128"
+    }
+  },
+  "proposed_inputs": [
+    "immutable complete joint target law and content identity",
+    "visible-input digest and declared law-provider identity",
+    "finite candidate identities and target-dependent a table",
+    "strictly positive diagonal W, fixed eta, support ranges",
+    "fixed maximum iteration count, stopping tolerances, candidate tie order",
+    "solver and output fee contract with explicit settlement time"
+  ],
+  "proposed_outputs": [
+    "each candidate output, value and fixed-point residual",
+    "per-candidate real-arithmetic interval or explicitly unverified numeric diagnostic",
+    "all support scans, candidate evaluations, accepted iterations and stopping status",
+    "selected candidate identity and global finite-class residual gap",
+    "law/input/fee/protocol identities required for future pullbacks"
+  ],
+  "solver": {
+    "lambda": "joint exponentially tilted target law, common across modalities",
+    "T": "sum_r lambda[r] I[r]",
+    "diameter_bound": "L = eta * weighted_support_diameter_squared / 2",
+    "damped_iteration": "J_next = (1-alpha) J + alpha T(J)",
+    "uniform_alpha": "2/(2+L)",
+    "uniform_contraction": "L/(2+L)",
+    "residual_value_gap": "norm_W(J-T(J))^2",
+    "stopping_requires_floating_point_error_bound_for_rigorous_real_certificate": true,
+    "record_maximum_iteration_exhaustion_without_claiming_exact_optimum": true
+  },
+  "derivative_contract": {
+    "fixed_law_partial_and_frozen_law_map_total_are_distinct": true,
+    "exact_output_pullback": "solve (I-DT)^T v = output_cotangent, then apply (D_external T)^T v",
+    "exact_value_envelope_requires_stationary_continuous_solution_and_locally_unique_discrete_candidate": true,
+    "finite_iteration_output": "differentiate actual iterations or separately bound approximate implicit error",
+    "ties_and_candidate_switches_claimed_smooth": false,
+    "complete_IEEE_gradient_or_residual_proof_claimed": false
+  },
+  "cost_contract": {
+    "old_cap38_reused_implicitly": false,
+    "include_all_candidate_scans_not_only_selected_candidate": true,
+    "fixed_K_support_scans": "at least |C| * (K+1), including each candidate's final residual",
+    "include_target_law_acquisition_and_candidate_reward_table_construction": true,
+    "include_final_codec_and_output": true,
+    "fee_enters_actual_emit_node_before_parent_nonlinear_recursion": true,
+    "future_fees_moved_to_one_root_subtraction": false,
+    "abstract_units_claimed_as_measured_MAC_FLOPs_or_latency": false
+  },
+  "future_qualification_plan": [
+    "joint terminal gradient, Hessian, fixed-point Jacobian and implicit pullback",
+    "current 32-dimensional plain and damped contraction bounds",
+    "analytic one-dimensional undamped two-cycle and damped convergence",
+    "joint correlation retained in all modal blocks and common lambda",
+    "finite iteration value intervals and finite-candidate selection bounds",
+    "complete work ledger including final residual, rejected and unselected candidates",
+    "law/input/tree binding and malformed-input rejection before scientific work",
+    "continuous versus byte-codec scope stated without unsupported optimum claim"
+  ],
+  "remaining_boundaries": [
+    "true conditional joint law estimation and calibration are not supplied by this proof",
+    "global terminal free-class optimum is not global shared-neural-parameter or controlled-QVI optimum",
+    "no new external information means history-independent free gross terminal problem",
+    "new benchmark, solver implementation and qualification require their own frozen source and protocol"
+  ]
+}

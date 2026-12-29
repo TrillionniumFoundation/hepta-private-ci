@@ -1,0 +1,90 @@
+{
+  "candidate_calls": 0,
+  "combined_environment": null,
+  "elapsed_seconds": 420.2139374919934,
+  "environment_mutated": false,
+  "error": {
+    "message": "Current environment observation work deadline",
+    "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 176, in main\n  File \"/data/HeptaRuntimeTasks/ndu-shared-W-iterative-J-29c21622-data-v1/source_package/dependencies/accepted_parent/source/sw_environment.py\", line 34, in cached_environment\n    current = env.inventory(dc.SHARED, contract['limits'], check)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-desktop-projection-29c21622-v5/source/controls/desktop_environment.py\", line 40, in inventory\n    got = whole(p, cap=2 << 30, check=check); total += got['bytes']\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-desktop-projection-29c21622-v5/source/controls/desktop_io.py\", line 74, in whole\n    chunk = os.read(fd, 1 << 20)\n            ^^^^^^^^^^^^^^^^^^^^\n  File \"<string>\", line 54, in expired\nTimeoutError: Current environment observation work deadline\n",
+    "type": "TimeoutError"
+  },
+  "metadata_records": [
+    {
+      "bytes": 1607,
+      "label": "sw.ndu_environment.original",
+      "path": "/data/HeptaRuntimeTasks/ndu-shared-W-iterative-J-29c21622-data-v1/preflight_current_environment_v1/records/0001.json",
+      "sequence": 1,
+      "sha256": "b02074a9e00a89e30bece0ca07d35304cc7ef269c9f99c2c1c280bd8c4191ad2"
+    }
+  ],
+  "model_forward_calls": 0,
+  "native_calls": 0,
+  "numeric_environment": {
+    "actual_probe_normal": null,
+    "current_resources": {
+      "bytes": 1275,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-desktop-replay-metadata-29c21622-v5/current_environment_once_v5/generated/CURRENT_RESOURCES.json",
+      "sha256": "3311dd5669008c94523dacb2995c9b11e7407d97e5b433bcef4ed4abf5dcffe3"
+    },
+    "desktop_source_manifest_sha256": "08d556f631d689cfe848875113219d45bd98290c4d4d29dea8ea05c7f3c4607a",
+    "implementation": "cpython",
+    "modules": {
+      "numpy": {
+        "bytes": 26277,
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-desktop-projection-29c21622-v4/shared_environment_v1/venv/lib/python3.12/site-packages/numpy/__init__.py",
+        "sha256": "92a46f791e453926d3292af2582b89995a289475f0eaaea71a949823200b838a"
+      },
+      "numpy_core": {
+        "bytes": 10456833,
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-desktop-projection-29c21622-v4/shared_environment_v1/venv/lib/python3.12/site-packages/numpy/_core/_multiarray_umath.cpython-312-x86_64-linux-gnu.so",
+        "sha256": "2bd8ea4ada756eb29d34bcb5049df8d48710721b57c2c23cbdd87d77cdf5fa77"
+      }
+    },
+    "new_Torch_model_media_target_imports_or_calls": 0,
+    "no_historical_ROG_environment_claim": true,
+    "normal_originals_are_supplied_by_root_after_this_process_exits": true,
+    "numpy_version": "2.4.6",
+    "preparation_inventory": {
+      "bytes": 7175582,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-desktop-projection-29c21622-v4/preparation_once_v1/SHARED_INVENTORY.json",
+      "sha256": "3d5387fde34199e7900500f8181fe21233d0a8b38bbadc099392835444d89bf3"
+    },
+    "preparation_job": "1a2bcb607c7-49c7-8869",
+    "preparation_report": {
+      "bytes": 595135,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-desktop-projection-29c21622-v4/preparation_once_v1/REPORT.json",
+      "sha256": "998603454138cf1e732853b4b348c8f6cdb85d00c6fbccd0d20311e67ee66f28"
+    },
+    "provider_attestation_claimed": false,
+    "python_executable": {
+      "bytes": 8014048,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-desktop-projection-29c21622-v4/shared_environment_v1/venv/bin/python",
+      "sha256": "665275d9e92ca17f6d04903b20c235ff1071d121c0a920ce1e08b6f234c7091a"
+    },
+    "python_version": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+    "schema": "ndu.encoder-GC.current-environment.v1"
+  },
+  "passed": false,
+  "projection_calls": 0,
+  "resources": {
+    "candidate_address_space_cap_bytes": 17179869184,
+    "free_disk_bytes": 75769556992,
+    "memory_available_bytes": 39729655808,
+    "observer_affinity": [
+      23
+    ],
+    "required_free_disk_bytes": 68719476736,
+    "resource_values_are_observations_not_reservations": true
+  },
+  "retained_complete_byte_originals": [
+    {
+      "bytes": 2042,
+      "path": "/data/HeptaRuntimeTasks/ndu-shared-W-iterative-J-29c21622-data-v1/preflight_current_environment_v1/blobs/2dacf5c4e3e40b25d5cee48f6d579df9de6bc16adccc19981f7524eb217f57e6.bin",
+      "sha256": "2dacf5c4e3e40b25d5cee48f6d579df9de6bc16adccc19981f7524eb217f57e6"
+    }
+  ],
+  "schema": "root.iterative-J.current-environment-observation.v1",
+  "scientific_or_performance_outcome_claimed": false,
+  "source_manifest_sha256": "20e1432b7cacb63d38556d765a499e060029b5055ff590e0df0f79a86cf69775",
+  "target_reads": 0
+}

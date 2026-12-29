@@ -1,0 +1,101 @@
+{
+  "schema": "hepta.full885.v3.training-operator-template.review-only.v1",
+  "status": "FULLY_BOUND_TEMPLATE_AWAITING_SEPARATE_ROOT_TRAIN_AUTHORIZATION",
+  "is_executable_request_now": false,
+  "unbound_values": {
+    "root_training_authorization": null
+  },
+  "normal_tool": "mcp__codex_apps__h_process_start",
+  "request": {
+    "host": "rog",
+    "executable": "/usr/bin/python3.14",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "/home/qian-qi/work/ndu-full885-bridge-29c21622-20261225-v3/source/execution/execute_stage.py",
+      "--role",
+      "train",
+      "--source",
+      "/home/qian-qi/work/ndu-full885-bridge-29c21622-20261225-v3/source",
+      "--source-manifest",
+      "8ce46c060c7be0b053b8b3d2fd88993b930eb6e9a715219b33dc0de08f05ba84",
+      "--executor-manifest",
+      "841dfb2abe63e1ebcfdc3f337582e0e75c84085b984c85729dba60a8be72a558",
+      "--environment-lock",
+      "/home/qian-qi/work/ndu-full885-bridge-29c21622-20261225-v3/source/ENVIRONMENT_LOCK.observed.json",
+      "--environment-sha256",
+      "b2203081279e78393cbad8d3da11ecc168ffdf92992bb8850cca144a3e387354",
+      "--closure-parent",
+      "/home/qian-qi/work/ndu-full885-bridge-29c21622-20261225-v3/closure",
+      "--commit",
+      "d8fcb268b3808063ef5a65f6ea039cef2dcfe999",
+      "--qualification-root",
+      "/home/qian-qi/work/ndu-full885-bridge-29c21622-20261225-v3/first_qualification_v3",
+      "--qualification-manifest",
+      "b2b6e7b69d08201345372ea436f6ff5cec7bc09613733ecd8d423289a27cbcfa",
+      "--qualification-receipt",
+      "/home/qian-qi/work/ndu-full885-bridge-29c21622-20261225-v3/first_qualification_v3.RECEIPT.json",
+      "--qualification-receipt-sha256",
+      "bd0d844462e9050df6c7df773b00aeb957fc674079a668d837becdfbae893fb2",
+      "--qualification-archive",
+      "/home/qian-qi/work/ndu-full885-bridge-29c21622-20261225-v3/first_qualification_v3.original.zip",
+      "--output",
+      "/home/qian-qi/work/ndu-full885-bridge-29c21622-20261225-v3/first_training_v3"
+    ],
+    "cwd": "/home/qian-qi/work",
+    "env": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "idempotency_key": "full885-train-v3-first-29c21622-20261225-v1",
+    "timeout_seconds": 720,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 4294967296,
+    "nice": 15
+  },
+  "binding_rules": [
+    "All source/qualification tokens are now bound to the actual published d8fcb268 and the original passed qualification plus the unique readback. This artifact itself does not authorize execution.",
+    "The qualification root denotes the complete outer output directory, not its science subdirectory. Use its outer FILE_MANIFEST.json hash.",
+    "The receipt and original ZIP are siblings of that root, not members inside science.",
+    "Root must directly observe original normal h exit 0 and durable complete original streams/archive; retained inner JSON alone does not establish this authority.",
+    "Keep the stable key and create-only output. A pre-existing output is a stop/reconcile condition, never permission to rename and retry.",
+    "Do not set or remove HEPTA_RUNTIME_JOB_ID. The owner is inherited and checked across the new job.",
+    "Use exactly the same actual source commit for qualification and training. Current source requires equality.",
+    "No new cloud discovery, credentials, GPU, natural media, HIA, old qualification, or old 16/32 model run is requested by this template."
+  ],
+  "scientific_scope": {
+    "maximum_iterations": 16,
+    "proposals_per_entered_iteration": 3,
+    "first_no_accept_stops": true,
+    "full_coordinates": 885,
+    "structural_masked_encoder_words": 160,
+    "exposed_development_contexts": 2,
+    "heldout_claim": false,
+    "confirmation517_reads": 0
+  },
+  "resource_scope": {
+    "child_cpu_seconds": [
+      550,
+      560
+    ],
+    "child_address_space_bytes": 3221225472,
+    "child_file_size_bytes": 67108864,
+    "child_nofile": 64,
+    "child_affinity_count": 1,
+    "child_wait_seconds": 600,
+    "parent_entry_wait_accounting_seconds": 660,
+    "parent_io_hard_realtime": false,
+    "cooperative_seconds_from_store_construction": 570,
+    "free_bytes_before_copy_and_child": 8589934592,
+    "science_raw_cap_bytes": 2147483648,
+    "qualification_copy_cap_bytes": 1090519040,
+    "full_archive_cap_bytes": 4294967296,
+    "remaining_entry_time_can_shorten_child_wait": true
+  },
+  "executed_by_review": false,
+  "actual_qualification_readback_job": "1a2b0d5e6b9-d253-2c99b"
+}

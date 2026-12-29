@@ -1,0 +1,41 @@
+--- published_source_v2/natural400_core.py
++++ source_v3/natural400_core.py
+@@ -9,11 +9,12 @@
+ import natural400_input as inp
+ import natural400_readout as readout
+ import natural400_heads as heads
++import natural400_composed as composed
+ import natural400_media as media
+ from natural400_common import checked,owned,seal,finite_all
+ from natural400_kernel import FrozenInnovationKernel,SignalStep
+ 
+-PROFILE="hepta.natural400.internal-innovation.cap52.v1"
++PROFILE="hepta.natural400.internal-innovation.cap52.composed.v3"
+ ETA,PRICE,CAP,TICKS,OFFSET=4.,1/2000,52,16,.25
+ INIT_UNITS,EMIT_UNITS,REFINE_UNITS=7,9,18
+ FLOOR,INTERIOR=1/16,13/16
+@@ -64,6 +65,8 @@
+ 
+ def actor(owner,boundary_features,encoded,depth,static):
+     n=len(encoded)
++    # Static stores this common dynamic-reference clock, not its true balance.
++    # The current C0 contract consumes only the first eight boundary features.
+     clock=np.broadcast_to([depth/2,remaining(depth)/CAP],(n,2))
+     features=owned(np.concatenate((boundary_features,encoded,clock),axis=1))
+     if static or depth==2:
+@@ -271,10 +274,11 @@
+     def visit(path,state,reach):
+         depth=len(path)
+         state_words=readout.state_words(*state.arrays())
+-        # The composition currently requires the actual admitted readout/head
+-        # domain intersection; neither module's tolerance is silently changed.
+-        features,rtape=readout.forward(state_words)
+-        htape=heads.forward(owner.head_owner,features)
++        # The new provenance entry performs one actual readout and the same
++        # complete head arithmetic; the old feature-box entry stays unchanged.
++        combined=composed.forward(owner.head_owner,state_words)
++        rtape,htape=combined.readout_tape,combined.head_tape
++        features=rtape.output
+         state=q.State(*(getattr(state_words,k) for k in ("boundary","active","age","escape")))
+         af,logits,soft,policy,logs=actor(owner,features[:,:8],x,depth,static)
+         node=Node(path,state,rtape,htape,af,logits,soft,policy,logs,

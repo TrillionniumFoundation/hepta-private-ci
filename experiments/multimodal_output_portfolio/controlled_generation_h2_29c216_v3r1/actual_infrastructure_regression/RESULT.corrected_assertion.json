@@ -1,0 +1,220 @@
+{
+  "cases": [
+    {
+      "name": "old_v3",
+      "result": {
+        "automatic_retry": false,
+        "error": null,
+        "exit_code": 0,
+        "label": "case",
+        "passed": false,
+        "pid": 7,
+        "request": {
+          "address_space": 268435456,
+          "argv": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+            "-I",
+            "-B",
+            "-c",
+            "import os,time; p=os.fork(); os._exit(0) if p else None; print('owned descendant pipe',flush=True); time.sleep(2)"
+          ],
+          "automatic_retry": false,
+          "cpu_soft_hard": [
+            2,
+            3
+          ],
+          "cwd": "/workspace/scratch/29c21622cfa1/root_h2_v3r1_supervisor_regression/old_v3",
+          "new_session": true,
+          "stdout_stderr_cap_each": 16384,
+          "thread_environment": {
+            "MKL_NUM_THREADS": "1",
+            "OMP_NUM_THREADS": "1",
+            "OPENBLAS_NUM_THREADS": "1"
+          },
+          "wall_limit": 0.2
+        },
+        "streams": {
+          "stderr": {
+            "bytes": 0,
+            "complete": true,
+            "seen": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stored": 0,
+            "truncated": false
+          },
+          "stdout": {
+            "bytes": 22,
+            "complete": true,
+            "seen": 22,
+            "sha256": "195436fbccf4941c23de22818a50a50937cdfcf4e5c1ee2bbf232db6845bc7c9",
+            "stored": 22,
+            "truncated": false
+          }
+        },
+        "termination_reason": "wall_limit",
+        "wall_seconds": 2.032174486000258
+      },
+      "stderr_bytes": 0,
+      "stdout_sha256": "2b8c4b4e2f6be83a62793029260ba3819fc76be200946f8d576c2387545842c9"
+    },
+    {
+      "name": "fixed_v3r1",
+      "result": {
+        "automatic_retry": false,
+        "error": null,
+        "exit_code": 0,
+        "group_cleanup_events": [
+          {
+            "observed_leader_returncode": null,
+            "owned_pgid": 10,
+            "result": "SIGKILL_sent_to_original_owned_group",
+            "seconds": 0.23101483199980066,
+            "trigger": "wall_limit"
+          }
+        ],
+        "label": "case",
+        "non_eof_cannot_pass": true,
+        "owned_pgid": 10,
+        "passed": false,
+        "pid": 10,
+        "preservation_errors": [],
+        "request": {
+          "address_space": 268435456,
+          "argv": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+            "-I",
+            "-B",
+            "-c",
+            "import os,time; p=os.fork(); os._exit(0) if p else None; print('owned descendant pipe',flush=True); time.sleep(2)"
+          ],
+          "automatic_retry": false,
+          "cleanup_within_existing_outer_wall": true,
+          "cpu_soft_hard": [
+            2,
+            3
+          ],
+          "cwd": "/workspace/scratch/29c21622cfa1/root_h2_v3r1_supervisor_regression/fixed_v3r1",
+          "new_session": true,
+          "post_stop_leader_join_seconds": 5.0,
+          "post_stop_pipe_drain_seconds": 5.0,
+          "stdout_stderr_cap_each": 16384,
+          "thread_environment": {
+            "MKL_NUM_THREADS": "1",
+            "OMP_NUM_THREADS": "1",
+            "OPENBLAS_NUM_THREADS": "1"
+          },
+          "wall_limit": 0.2
+        },
+        "streams": {
+          "stderr": {
+            "bytes": 0,
+            "complete": true,
+            "durable": true,
+            "eof": true,
+            "incomplete": false,
+            "seen": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stored": 0,
+            "truncated": false
+          },
+          "stdout": {
+            "bytes": 22,
+            "complete": true,
+            "durable": true,
+            "eof": true,
+            "incomplete": false,
+            "seen": 22,
+            "sha256": "195436fbccf4941c23de22818a50a50937cdfcf4e5c1ee2bbf232db6845bc7c9",
+            "stored": 22,
+            "truncated": false
+          }
+        },
+        "termination_reason": "wall_limit",
+        "wall_seconds": 0.2377411170000414
+      },
+      "stderr_bytes": 0,
+      "stdout_sha256": "bbe25046be9f3df1a77333a5cc358733d0c303858d47f2144f60d61b226364d6"
+    },
+    {
+      "name": "fixed_normal",
+      "result": {
+        "automatic_retry": false,
+        "error": null,
+        "exit_code": 0,
+        "group_cleanup_events": [],
+        "label": "case",
+        "non_eof_cannot_pass": true,
+        "owned_pgid": 13,
+        "passed": true,
+        "pid": 13,
+        "preservation_errors": [],
+        "request": {
+          "address_space": 268435456,
+          "argv": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+            "-I",
+            "-B",
+            "-c",
+            "print('normal complete',flush=True)"
+          ],
+          "automatic_retry": false,
+          "cleanup_within_existing_outer_wall": true,
+          "cpu_soft_hard": [
+            2,
+            3
+          ],
+          "cwd": "/workspace/scratch/29c21622cfa1/root_h2_v3r1_supervisor_regression/fixed_normal",
+          "new_session": true,
+          "post_stop_leader_join_seconds": 5.0,
+          "post_stop_pipe_drain_seconds": 5.0,
+          "stdout_stderr_cap_each": 16384,
+          "thread_environment": {
+            "MKL_NUM_THREADS": "1",
+            "OMP_NUM_THREADS": "1",
+            "OPENBLAS_NUM_THREADS": "1"
+          },
+          "wall_limit": 1.0
+        },
+        "streams": {
+          "stderr": {
+            "bytes": 0,
+            "complete": true,
+            "durable": true,
+            "eof": true,
+            "incomplete": false,
+            "seen": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stored": 0,
+            "truncated": false
+          },
+          "stdout": {
+            "bytes": 16,
+            "complete": true,
+            "durable": true,
+            "eof": true,
+            "incomplete": false,
+            "seen": 16,
+            "sha256": "33e7f1626e332e10d2cf7c3b4b537d983b8185aea2815e3a0674788a920a9e44",
+            "stored": 16,
+            "truncated": false
+          }
+        },
+        "termination_reason": null,
+        "wall_seconds": 0.026917441000023246
+      },
+      "stderr_bytes": 0,
+      "stdout_sha256": "c26025340539acb0a0d3409bb5502fa4026c5d9ed201e97b7f028e3623ab291d"
+    }
+  ],
+  "original_assertion_issue": "Harness incorrectly required old supervisor passed=true; actual old supervisor marked wall_limit but did not terminate the owned descendant until its 2s natural exit. Raw returns preserved. Saved-output re-evaluation corrects only this assertion.",
+  "original_harness_exit": 1,
+  "passed": true,
+  "reexecuted_fixtures": 0,
+  "scope": "owned-process I/O only; no candidate/model/native/H/scientific call",
+  "source_files": {
+    "ndu_controlled_generation_h2_recovered_v3/h2_io.py": "58ae6f3bd504dcd4322e46d42c7367d20782ea43a719bea3abc370f53ddb050f",
+    "ndu_controlled_generation_h2_recovered_v3/h2_supervisor.py": "0831665fa95ad63b7d600ea2fbf3c52509318037243f96546a4dfd01dd18b2ac",
+    "ndu_controlled_generation_h2_recovered_v3r1/h2_io.py": "58ae6f3bd504dcd4322e46d42c7367d20782ea43a719bea3abc370f53ddb050f",
+    "ndu_controlled_generation_h2_recovered_v3r1/h2_supervisor.py": "3715213cd800a5872694180108fcddf6c82a28827e6bdc1cae71d2cf625957b7"
+  }
+}

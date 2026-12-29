@@ -1,0 +1,1673 @@
+{
+  "schema": "hepta.finite-terminal.synthetic-qualification.v1",
+  "status": "passed",
+  "published_source_ref": "e7252e59502348348d2de78700d420af784d311b",
+  "started_utc": "2026-12-25T14:05:08.618940+00:00",
+  "benchmark_rows_read": 0,
+  "private_media_read": 0,
+  "confirmation_rows_read": 0,
+  "realized_unknown_target_rows_consumed": 0,
+  "model_parameter_optimizer_updates": 0,
+  "actual_QVI_state_evolution_executed": false,
+  "actual_codecs_executed": 0,
+  "declared_law_fitted_to_observations": false,
+  "environment": {
+    "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "thread_limits": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    },
+    "numpy": "2.3.5"
+  },
+  "source_sha256": {
+    "IMPLEMENTATION_ZH.md": "de3ab938e10482fe5047c50794b62532e6d66b275e7b22c2ce999e8357e8ff09",
+    "PROTOCOL.json": "daa3649e40288d3422d6374e401dd388b024815b316a0af9186cd9a352064534",
+    "RECOVERY_PROVENANCE.json": "a7ee683fd256fd81b98a8cd7c935069890caa109b0513a8e828c98915aba642f",
+    "REFERENCE_CLOSURE.json": "a5952ca5d33660e6a3d9c6a05612b199750934cb3b67a3720f48d577274bd6a0",
+    "finite_qualification_admission.py": "f4ac96f3a604d612c0e4c90c57785151cda3877c2de77a27378179022dbc7f4a",
+    "finite_qualification_bridge.py": "94dd3c81837372a250435b4b8affc902d346746c1eaf61b43cd3ee20317188e8",
+    "finite_qualification_contracts.py": "41b8e3abcd62a83112b85ee397c82a3ff5969b0a8799a890fb02b880e0e07212",
+    "finite_qualification_gradients.py": "a494de11737ca00f6583badb54f56832f248239c93ff3bdf99f503cb5d320452",
+    "finite_qualification_support.py": "5fc75756397c3bad1b1b43d598b1d24f2fd44d84db9494dc3d2acf4248626c2e",
+    "finite_solver.py": "dabbc89b6f7b79167358f5d102f0447d00b6860f02700f5d46bef6c60d2db60f",
+    "joint_law_adapter.py": "2e74a613b9dd58e47ba73b30c333434d5b434f93621a19bed40dde26b51cb742",
+    "solver_adjoint.py": "b8980f137a0272112c419646e996b1b7fb98b2893d79b35be28f444c053958ff",
+    "solver_kernel.py": "4f5481decec6f57aa84fc001778e3e245417fd4c9cb0cfaa5dcb565a7359d6bb",
+    "solver_problem.py": "1922c7843bc70eb3b2fc21ad3ec4c5daac62c58078017c30d43285c547d5ed4b",
+    "solver_reference.py": "27156fb63e0ba40381382e5e24f50c2ceac5cf2bffe237e17d56c5897f4b7528",
+    "verify_finite_solver.py": "ba5b4e95e95f1b88361603542c3dc6cafed4fe41d65495641713c9db0404ee02",
+    "../hepta_conditional_target_law_20261225/PLAN_ZH.md": "f5594b9553de5ae4b19bf5d5c8b3673d93c90c6e8a7f3cd62ff558caa4a00c9c",
+    "../hepta_conditional_target_law_20261225/PROTOCOL.json": "ad6091ef44678c4ed6e4571cc48e0055840b3858538cc296edd02cf44aee2225",
+    "../hepta_conditional_target_law_20261225/THEORY_ZH.md": "e7a7c680503a4e29e44fb3131ea26a16d916f4b951073867539bfb2c7faecf30",
+    "../hepta_conditional_target_law_20261225/conditional_adjoint.py": "42799bbe0b5de82f4daf702fca156bd2a0db5f4f7e8780cf438a4541e581b647",
+    "../hepta_conditional_target_law_20261225/conditional_core.py": "f467d29d203efaaf3c88b275a2e467c48b904604b91f8ebd1c215bcf23ba2a9e",
+    "../hepta_conditional_target_law_20261225/conditional_dependencies.py": "26e7cc67407c5cd296cc8856101cf4ca2d4c597be6117a90387e5d5b4463a51d",
+    "../hepta_conditional_target_law_20261225/conditional_objective.py": "6e75c6238aa9fefb78cf4551dbc6fcd2e4d3167fe71d9adef02abf0f9256d06b",
+    "../hepta_conditional_target_law_20261225/conditional_qualification_support.py": "74c90ff92186d5c0d94b8e27cbb623f3458adea6fea894741992f41f9d820b01",
+    "../hepta_conditional_target_law_20261225/conditional_terminal.py": "d65f8be7248ce1ca3acda34d6c9349670e267ddf6767e94a56a1bfaec53ac185",
+    "../hepta_conditional_target_law_20261225/qualification_full.py": "d87fd77463fd996872cfc086639d4e5078da8d5eaf5410ea58e0caf2b962d097",
+    "../hepta_conditional_target_law_20261225/qualification_laws.py": "c90c97a3a1094dd19234d2623d47e6911ada5646315a61eabe535a8e78a1ef2f",
+    "../hepta_conditional_target_law_20261225/qualification_terminal.py": "b7280c6440d34bbdcb5ea20f7c6ae01cf9e032514143b92f37c72984f1b22805",
+    "../hepta_conditional_target_law_20261225/target_law.py": "47dabce34edb47b05869d7f8e59d8eebe9dfc3a7730c642dd1631d282f420c9d",
+    "../hepta_conditional_target_law_20261225/verify_conditional_target.py": "a5e823b99ca9954ecab09ef77a8a5319b7b9a36f2a8410ca273e9e6ddb5d5051",
+    "../hepta_conditional_target_law_20261225/../hepta_innovation_ndu_20261225/PROTOCOL.json": "dd491c562c76fdfb746712b40ec89e425f0a4b0e77f7e28e68cff99e58f41803",
+    "../hepta_conditional_target_law_20261225/../hepta_innovation_ndu_20261225/THEORY_ZH.md": "20ffcc18cba74a76f8f6fdc8cf37689e923afbe6ac80c9b46ef6734273815281",
+    "../hepta_conditional_target_law_20261225/../hepta_innovation_ndu_20261225/innovation_adjoint.py": "de4d8490d33200f05d8a0c094fe533cf1e1209a392c8de55f132818d1ab61b82",
+    "../hepta_conditional_target_law_20261225/../hepta_innovation_ndu_20261225/innovation_core.py": "e20be55e40eb9a17f6353d05ccf357797323bd561f6f86a323372194aefafc7d",
+    "../hepta_conditional_target_law_20261225/../hepta_innovation_ndu_20261225/innovation_dependencies.py": "7810fb54c58d222850147527b90afbe01893e68a1870d5ddf49c5f3d0919fb49",
+    "../hepta_conditional_target_law_20261225/../hepta_innovation_ndu_20261225/innovation_driver.py": "243c92f4ca7cd2827d9528cbf2a92cf6a6e875fdfaa44d1157a6fce62c433d94",
+    "../hepta_conditional_target_law_20261225/../hepta_innovation_ndu_20261225/innovation_objective.py": "f4c506331643cc0ca13c2402488b32c3a61c46898dcf9d73f9e9d303e13afb96",
+    "../hepta_conditional_target_law_20261225/../hepta_innovation_ndu_20261225/qualification_gradients.py": "51ecfae4dfd71e4a4dcdd3f0f13e58150452baafb83d2313d3ad35140ae20d39",
+    "../hepta_conditional_target_law_20261225/../hepta_innovation_ndu_20261225/qualification_math.py": "64b36e023eeefca32362ee8bdd983706d31749906cb82fe27fe5245f9f79d3fe",
+    "../hepta_conditional_target_law_20261225/../hepta_innovation_ndu_20261225/verify_innovation_ndu.py": "0dc8a0996495851d62b0e8c295b828edebc3fe8071feb23a82a68c701e3e1d64",
+    "../hepta_conditional_target_law_20261225/../hepta_innovation_ndu_20261225/../hepta_all_boundary_control_20261225/base_dependencies.py": "925ebf10b21af473748fe083bf5f854bfd8ab9bf89dfd7375006ae9c798c3644",
+    "../hepta_conditional_target_law_20261225/../hepta_innovation_ndu_20261225/../hepta_all_boundary_control_20261225/all_boundary_core.py": "7db7c8dc3c38c92405b73b0ceaad15c4fcbaa352433839e7aeedc37a34aef824",
+    "../hepta_conditional_target_law_20261225/../hepta_innovation_ndu_20261225/../hepta_all_boundary_control_20261225/all_boundary_adjoint.py": "0a6733d99fc1f5122ae08713d8728f437e2fa742b47816dbf822a60a8f988a03",
+    "../hepta_conditional_target_law_20261225/../hepta_innovation_ndu_20261225/../hepta_all_boundary_control_20261225/all_boundary_static.py": "c64f5bede2a0391c122ff22e781a4d4d2e51f14348278005a7922ac2555e79bf",
+    "../hepta_conditional_target_law_20261225/../hepta_innovation_ndu_20261225/../hepta_all_boundary_control_20261225/all_boundary_inference.py": "b6f8e5dee858b14f0a4221dc12181cbec907df381c3a415822ab41690fb5db7d",
+    "../hepta_conditional_target_law_20261225/../hepta_innovation_ndu_20261225/../hepta_all_boundary_control_20261225/all_boundary_study.py": "37f36895c8fe727402398a165672efedd456956824a5d799494805144665d2cc",
+    "../hepta_conditional_target_law_20261225/../hepta_innovation_ndu_20261225/../hepta_all_boundary_control_20261225/train_all_boundary_study.py": "c9e6d8ca215f107b5ebddbc7ec51a4667cd03dfb8fe33b616325a3d5f618178a",
+    "../hepta_conditional_target_law_20261225/../hepta_innovation_ndu_20261225/../hepta_all_boundary_control_20261225/all_boundary_validation.py": "074be7314faec0c8995b736ae4bfe1de275cabebf630e0f7b105cc6f0d7fb6e4",
+    "../hepta_conditional_target_law_20261225/../hepta_innovation_ndu_20261225/../hepta_all_boundary_control_20261225/evaluate_all_boundary_study.py": "8df3e41368ac74040dd9461d129b0b75c527cc93097eae064ee0103aecc6ec55",
+    "../hepta_conditional_target_law_20261225/../hepta_innovation_ndu_20261225/../hepta_all_boundary_control_20261225/qualification_checks.py": "e970d2f1f07fc52cdb148208222d45bf8fa8d1cea4ebca489e0c6f5de77d9033",
+    "../hepta_conditional_target_law_20261225/../hepta_innovation_ndu_20261225/../hepta_all_boundary_control_20261225/qualification_execution.py": "f693b6ac373136ff920603311ba1843617c1f7ac01d1f6ae7fc0083111924dff",
+    "../hepta_conditional_target_law_20261225/../hepta_innovation_ndu_20261225/../hepta_all_boundary_control_20261225/qualification_training.py": "190e7db8d37551718ac231055574f68b8d4d7a2d6a28201418afdb18e378b713",
+    "../hepta_conditional_target_law_20261225/../hepta_innovation_ndu_20261225/../hepta_all_boundary_control_20261225/verify_all_boundary.py": "b093ed648b7969cdb0ac325781bb8500491f4dc83e9502d2343b067acbe6859a",
+    "../hepta_conditional_target_law_20261225/../hepta_innovation_ndu_20261225/../hepta_all_boundary_control_20261225/ALL_BOUNDARY_PROTOCOL.json": "79a699faea6276cb31eff46dd108bb93d4c7f05139962466060afe02b8a6ec6e",
+    "../hepta_conditional_target_law_20261225/../hepta_innovation_ndu_20261225/../hepta_all_boundary_control_20261225/DESIGN_ZH.md": "0a60ce068c1b8bccfad173de02a86d7b79b60432c099953f270acf840418980c",
+    "../hepta_conditional_target_law_20261225/../hepta_innovation_ndu_20261225/../hepta_all_boundary_control_20261225/../hepta_controlled_training_20261225/physics.py": "f5383bedf26d75b5e4b2848be289c97413d1f5ce157c1af829c83f3bbaba0739",
+    "../hepta_conditional_target_law_20261225/../hepta_innovation_ndu_20261225/../hepta_all_boundary_control_20261225/../hepta_controlled_training_20261225/controlled_qvi.py": "d422a03643e7a9c51b66a6fd6e859ca985e8009a2572917872dd18c89beaa980",
+    "../hepta_conditional_target_law_20261225/../hepta_innovation_ndu_20261225/../hepta_all_boundary_control_20261225/../hepta_controlled_training_20261225/controlled_objective.py": "acaafa3ed111df820f25f35366ea4d32c63bd618fee12825ed5a7695ef0fbf97",
+    "../hepta_conditional_target_law_20261225/../hepta_innovation_ndu_20261225/../hepta_all_boundary_control_20261225/../hepta_controlled_training_20261225/controlled_inference.py": "0e1e987b10d03d1823f03e690054135bb985045e87845dcf9c72f6e0cda74e32",
+    "../hepta_conditional_target_law_20261225/../hepta_innovation_ndu_20261225/../hepta_all_boundary_control_20261225/../hepta_controlled_training_20261225/controlled_validation.py": "d91e2fc4c80fa8b667af89616e69e10b74f8968cd66d36dc8323e2fe0ee01261",
+    "../hepta_conditional_target_law_20261225/../hepta_innovation_ndu_20261225/../hepta_all_boundary_control_20261225/../hepta_controlled_training_20261225/training_checkpoint.py": "5e2765a2f96cc5e2792094cb99d74133a5ef36108bcb2cded92e370dbc48dc64",
+    "../hepta_conditional_target_law_20261225/../hepta_innovation_ndu_20261225/../hepta_all_boundary_control_20261225/../hepta_controlled_training_20261225/study_data.py": "7187d99713b9916a592d39a39a12855d8ce76ad960c7130de2ac3e7dfbbebb36",
+    "../hepta_conditional_target_law_20261225/../hepta_innovation_ndu_20261225/../hepta_all_boundary_control_20261225/../hepta_controlled_training_20261225/static_training.py": "8756db0dce370bf2137ba0784547a7d45703fed5cdf0286ae57b059fffaef959",
+    "../hepta_conditional_target_law_20261225/../hepta_innovation_ndu_20261225/../hepta_all_boundary_control_20261225/../hepta_controlled_training_20261225/qualification_support.py": "254c859c60345994c166fd051061ca05c2b003a2e411057c9e671222930cf60c",
+    "../hepta_conditional_target_law_20261225/../hepta_innovation_ndu_20261225/../hepta_all_boundary_control_20261225/../hepta_initial_state_20261225/qvi_batch.py": "40bb9a0d9de91a45b35a3cefd34e43e1b31c93cf9036fe9a6a2bbbad7331c7ca",
+    "../hepta_conditional_target_law_20261225/../hepta_innovation_ndu_20261225/../hepta_all_boundary_control_20261225/SOURCE_MANIFEST.json": "ed36700788d7ba1d9cd50acbbdae274f11f65abbe9bc934f545ca0da5a8ef154",
+    "../hepta_conditional_target_law_20261225/../hepta_innovation_ndu_20261225/../hepta_all_boundary_control_20261225/results/qualification_v1/qualification.json": "e3d61dd693b48f9d0e265c6c19815e465f89d0339ad7933f3f2fd66d1bab491a",
+    "../hepta_conditional_target_law_20261225/../hepta_innovation_ndu_20261225/../hepta_recursive_control_20261225/recursive_kernel.py": "b11a6627a62e6fcd2f10f70f4cb2eec4337b28185d8ddfb2fc9f2b094380839d",
+    "../hepta_conditional_target_law_20261225/../hepta_innovation_ndu_20261225/SOURCE_MANIFEST.json": "85564470abd8597232e4ef5f7cae4dd1a06f1ffd57855138290eb20834b876f4",
+    "../hepta_conditional_target_law_20261225/../hepta_innovation_ndu_20261225/results/qualification_v1/qualification.json": "18b33bb5c07ca886bced27096776a7c853020d92042dce4d4badb6d4d4c81c9d",
+    "../hepta_conditional_target_law_20261225/../recursive_training_20261224/risk_kernel.py": "ca8bf68bbe87941f6e93cfeb463a2f6a8dbfbaf389bd0baf36e35c65c8113d39",
+    "../hepta_conditional_target_law_20261225/SOURCE_MANIFEST.json": "c9097bfa22146be0329c913b43b1b7ecc5ebadda1261c8e062c1bd404e97cbc4",
+    "../hepta_conditional_target_law_20261225/results/qualification_v1/qualification.json": "e45effd5cca4fd5f60bf3e6cc5738ff15441fd53e68a657f885a9186ad3babf5"
+  },
+  "source_manifest_sha256": "bc5099cf2709c4048eeec106fce7b06d8891ff8c81623075f7a3cbdd2a11b204",
+  "measured_kernel_work": {
+    "moment_evaluation_attempts": 1913,
+    "moment_evaluations_completed": 1912,
+    "moment_support_visits_attempted": 24000,
+    "moment_support_visits_completed": 23998,
+    "reverse_kernel_calls_completed": 31,
+    "reverse_support_visits_completed": 1014
+  },
+  "gradients": {
+    "comparisons": [
+      {
+        "name": "local_point_0",
+        "step": 2e-05,
+        "analytic": -0.010605306104150771,
+        "central": -0.010605306122180023,
+        "scaled_error": 1.802925170268921e-11,
+        "tolerance": 2e-07
+      },
+      {
+        "name": "local_point_0",
+        "step": 1e-05,
+        "analytic": -0.010605306104150771,
+        "central": -0.010605306099975563,
+        "scaled_error": 4.175208789813922e-12,
+        "tolerance": 2e-07
+      },
+      {
+        "name": "local_point_1",
+        "step": 2e-05,
+        "analytic": 0.0135873434437931,
+        "central": 0.013587343450360832,
+        "scaled_error": 6.567732468987231e-12,
+        "tolerance": 2e-07
+      },
+      {
+        "name": "local_point_1",
+        "step": 1e-05,
+        "analytic": 0.0135873434437931,
+        "central": 0.013587343472565292,
+        "scaled_error": 2.877219296149036e-11,
+        "tolerance": 2e-07
+      },
+      {
+        "name": "local_point_2",
+        "step": 2e-05,
+        "analytic": 0.01136146160789196,
+        "central": 0.011361461615955191,
+        "scaled_error": 8.063230638732932e-12,
+        "tolerance": 2e-07
+      },
+      {
+        "name": "local_point_2",
+        "step": 1e-05,
+        "analytic": 0.01136146160789196,
+        "central": 0.01136146154934181,
+        "scaled_error": 5.855015083877646e-11,
+        "tolerance": 2e-07
+      },
+      {
+        "name": "local_law_logits_0",
+        "step": 2e-05,
+        "analytic": 0.062347998791712905,
+        "central": 0.062347998830425404,
+        "scaled_error": 3.871249848463876e-11,
+        "tolerance": 2e-07
+      },
+      {
+        "name": "local_law_logits_0",
+        "step": 1e-05,
+        "analytic": 0.062347998791712905,
+        "central": 0.06234799876381202,
+        "scaled_error": 2.7900882992870635e-11,
+        "tolerance": 2e-07
+      },
+      {
+        "name": "local_law_logits_1",
+        "step": 2e-05,
+        "analytic": 0.4034930024496907,
+        "central": 0.403493002454347,
+        "scaled_error": 4.6562753652779065e-12,
+        "tolerance": 2e-07
+      },
+      {
+        "name": "local_law_logits_1",
+        "step": 1e-05,
+        "analytic": 0.4034930024496907,
+        "central": 0.40349300243214253,
+        "scaled_error": 1.7548185127225224e-11,
+        "tolerance": 2e-07
+      },
+      {
+        "name": "local_law_logits_2",
+        "step": 2e-05,
+        "analytic": -0.6726577631750521,
+        "central": -0.6726577631122055,
+        "scaled_error": 6.284661679956116e-11,
+        "tolerance": 2e-07
+      },
+      {
+        "name": "local_law_logits_2",
+        "step": 1e-05,
+        "analytic": -0.6726577631750521,
+        "central": -0.6726577631788189,
+        "scaled_error": 3.766764677948231e-12,
+        "tolerance": 2e-07
+      },
+      {
+        "name": "local_support_0",
+        "step": 2e-05,
+        "analytic": 0.5713518222155846,
+        "central": 0.5713518222316694,
+        "scaled_error": 1.6084800158466805e-11,
+        "tolerance": 2e-07
+      },
+      {
+        "name": "local_support_0",
+        "step": 1e-05,
+        "analytic": 0.5713518222155846,
+        "central": 0.5713518222094649,
+        "scaled_error": 6.119660334036325e-12,
+        "tolerance": 2e-07
+      },
+      {
+        "name": "local_support_1",
+        "step": 2e-05,
+        "analytic": -1.2863927457778295,
+        "central": -1.2863927457917868,
+        "scaled_error": 1.0849936632522584e-11,
+        "tolerance": 2e-07
+      },
+      {
+        "name": "local_support_1",
+        "step": 1e-05,
+        "analytic": -1.2863927457778295,
+        "central": -1.2863927457473778,
+        "scaled_error": 2.3672118261375744e-11,
+        "tolerance": 2e-07
+      },
+      {
+        "name": "local_support_2",
+        "step": 2e-05,
+        "analytic": 0.14471234928279852,
+        "central": 0.1447123492814839,
+        "scaled_error": 1.3146150834586479e-12,
+        "tolerance": 2e-07
+      },
+      {
+        "name": "local_support_2",
+        "step": 1e-05,
+        "analytic": 0.14471234928279852,
+        "central": 0.14471234930368837,
+        "scaled_error": 2.0889845409044483e-11,
+        "tolerance": 2e-07
+      },
+      {
+        "name": "local_coefficients_0",
+        "step": 2e-05,
+        "analytic": 0.6838865447690399,
+        "central": 0.6838865446390229,
+        "scaled_error": 1.30016997168525e-10,
+        "tolerance": 2e-07
+      },
+      {
+        "name": "local_coefficients_0",
+        "step": 1e-05,
+        "analytic": 0.6838865447690399,
+        "central": 0.6838865447278407,
+        "scaled_error": 4.119915519851247e-11,
+        "tolerance": 2e-07
+      },
+      {
+        "name": "local_coefficients_1",
+        "step": 2e-05,
+        "analytic": -1.563045538318698,
+        "central": -1.5630455382886763,
+        "scaled_error": 1.9207222129808784e-11,
+        "tolerance": 2e-07
+      },
+      {
+        "name": "local_coefficients_1",
+        "step": 1e-05,
+        "analytic": -1.563045538318698,
+        "central": -1.5630455383330852,
+        "scaled_error": 9.204567479752195e-12,
+        "tolerance": 2e-07
+      },
+      {
+        "name": "local_coefficients_2",
+        "step": 2e-05,
+        "analytic": 1.2358116955081444,
+        "central": 1.2358116953548048,
+        "scaled_error": 1.2408003891408192e-10,
+        "tolerance": 2e-07
+      },
+      {
+        "name": "local_coefficients_2",
+        "step": 1e-05,
+        "analytic": 1.2358116955081444,
+        "central": 1.2358116954658271,
+        "scaled_error": 3.424248286403564e-11,
+        "tolerance": 2e-07
+      },
+      {
+        "name": "finite_initial_0",
+        "step": 2e-05,
+        "analytic": -5.499613260656693e-07,
+        "central": -5.499684041510022e-07,
+        "scaled_error": 7.0780853329046174e-12,
+        "tolerance": 2e-07
+      },
+      {
+        "name": "finite_initial_0",
+        "step": 1e-05,
+        "analytic": -5.499613260656693e-07,
+        "central": -5.499767308236869e-07,
+        "scaled_error": 1.540475801759329e-11,
+        "tolerance": 2e-07
+      },
+      {
+        "name": "finite_initial_1",
+        "step": 2e-05,
+        "analytic": 4.2524697167910967e-07,
+        "central": 4.252515006797352e-07,
+        "scaled_error": 4.529000625551487e-12,
+        "tolerance": 2e-07
+      },
+      {
+        "name": "finite_initial_1",
+        "step": 1e-05,
+        "analytic": 4.2524697167910967e-07,
+        "central": 4.2518766285581927e-07,
+        "scaled_error": 5.930882329039501e-11,
+        "tolerance": 2e-07
+      },
+      {
+        "name": "finite_initial_2",
+        "step": 2e-05,
+        "analytic": 2.3507009998885854e-07,
+        "central": 2.3503698987070718e-07,
+        "scaled_error": 3.311011815136819e-11,
+        "tolerance": 2e-07
+      },
+      {
+        "name": "finite_initial_2",
+        "step": 1e-05,
+        "analytic": 2.3507009998885854e-07,
+        "central": 2.3518409442147e-07,
+        "scaled_error": 1.1399443261146505e-10,
+        "tolerance": 2e-07
+      },
+      {
+        "name": "finite_law_logits_0",
+        "step": 2e-05,
+        "analytic": 0.05799063639819587,
+        "central": 0.057990636395666144,
+        "scaled_error": 2.529726428335266e-12,
+        "tolerance": 2e-07
+      },
+      {
+        "name": "finite_law_logits_0",
+        "step": 1e-05,
+        "analytic": 0.05799063639819587,
+        "central": 0.057990636392890586,
+        "scaled_error": 5.3052839898981574e-12,
+        "tolerance": 2e-07
+      },
+      {
+        "name": "finite_law_logits_1",
+        "step": 2e-05,
+        "analytic": -0.02157827712140995,
+        "central": -0.021578277092926253,
+        "scaled_error": 2.8483698039094563e-11,
+        "tolerance": 2e-07
+      },
+      {
+        "name": "finite_law_logits_1",
+        "step": 1e-05,
+        "analytic": -0.02157827712140995,
+        "central": -0.02157827715398852,
+        "scaled_error": 3.257856831528905e-11,
+        "tolerance": 2e-07
+      },
+      {
+        "name": "finite_law_logits_2",
+        "step": 2e-05,
+        "analytic": -0.04904339048110223,
+        "central": -0.049043390498715304,
+        "scaled_error": 1.7613077663014565e-11,
+        "tolerance": 2e-07
+      },
+      {
+        "name": "finite_law_logits_2",
+        "step": 1e-05,
+        "analytic": -0.04904339048110223,
+        "central": -0.049043390520919765,
+        "scaled_error": 3.9817538155517695e-11,
+        "tolerance": 2e-07
+      },
+      {
+        "name": "finite_support_0",
+        "step": 2e-05,
+        "analytic": 0.6910626679690078,
+        "central": 0.6910626679818009,
+        "scaled_error": 1.2793099912755679e-11,
+        "tolerance": 2e-07
+      },
+      {
+        "name": "finite_support_0",
+        "step": 1e-05,
+        "analytic": 0.6910626679690078,
+        "central": 0.6910626679290653,
+        "scaled_error": 3.994249375693926e-11,
+        "tolerance": 2e-07
+      },
+      {
+        "name": "finite_support_1",
+        "step": 2e-05,
+        "analytic": -0.3470593246554597,
+        "central": -0.34705932467904427,
+        "scaled_error": 2.3584578734414663e-11,
+        "tolerance": 2e-07
+      },
+      {
+        "name": "finite_support_1",
+        "step": 1e-05,
+        "analytic": -0.3470593246554597,
+        "central": -0.3470593246901465,
+        "scaled_error": 3.468680898066623e-11,
+        "tolerance": 2e-07
+      },
+      {
+        "name": "finite_support_2",
+        "step": 2e-05,
+        "analytic": -0.2711708173726163,
+        "central": -0.27117081734806536,
+        "scaled_error": 2.45509168550484e-11,
+        "tolerance": 2e-07
+      },
+      {
+        "name": "finite_support_2",
+        "step": 1e-05,
+        "analytic": -0.2711708173726163,
+        "central": -0.2711708173896987,
+        "scaled_error": 1.708244656839497e-11,
+        "tolerance": 2e-07
+      },
+      {
+        "name": "finite_coefficients_0",
+        "step": 2e-05,
+        "analytic": 0.23254004055528002,
+        "central": 0.23254004051509455,
+        "scaled_error": 4.018546606587847e-11,
+        "tolerance": 2e-07
+      },
+      {
+        "name": "finite_coefficients_0",
+        "step": 1e-05,
+        "analytic": 0.23254004055528002,
+        "central": 0.23254004053452346,
+        "scaled_error": 2.0756563134938233e-11,
+        "tolerance": 2e-07
+      },
+      {
+        "name": "finite_coefficients_1",
+        "step": 2e-05,
+        "analytic": 0.17178094464628874,
+        "central": 0.17178094465775115,
+        "scaled_error": 1.1462414351015582e-11,
+        "tolerance": 2e-07
+      },
+      {
+        "name": "finite_coefficients_1",
+        "step": 1e-05,
+        "analytic": 0.17178094464628874,
+        "central": 0.17178094465220003,
+        "scaled_error": 5.911299227889799e-12,
+        "tolerance": 2e-07
+      },
+      {
+        "name": "finite_coefficients_2",
+        "step": 2e-05,
+        "analytic": -0.6596656338672006,
+        "central": -0.6596656338092588,
+        "scaled_error": 5.794176249906968e-11,
+        "tolerance": 2e-07
+      },
+      {
+        "name": "finite_coefficients_2",
+        "step": 1e-05,
+        "analytic": -0.6596656338672006,
+        "central": -0.6596656338064832,
+        "scaled_error": 6.071732006063257e-11,
+        "tolerance": 2e-07
+      },
+      {
+        "name": "selected_root_initial_0",
+        "step": 2e-05,
+        "analytic": -4.795980301022146e-16,
+        "central": -2.775557561562891e-12,
+        "scaled_error": 2.7750779635327887e-12,
+        "tolerance": 2e-07
+      },
+      {
+        "name": "selected_root_initial_0",
+        "step": 1e-05,
+        "analytic": -4.795980301022146e-16,
+        "central": -5.551115123125782e-12,
+        "scaled_error": 5.55063552509568e-12,
+        "tolerance": 2e-07
+      },
+      {
+        "name": "selected_root_initial_1",
+        "step": 2e-05,
+        "analytic": 1.71085170761859e-16,
+        "central": 0.0,
+        "scaled_error": 1.71085170761859e-16,
+        "tolerance": 2e-07
+      },
+      {
+        "name": "selected_root_initial_1",
+        "step": 1e-05,
+        "analytic": 1.71085170761859e-16,
+        "central": 0.0,
+        "scaled_error": 1.71085170761859e-16,
+        "tolerance": 2e-07
+      },
+      {
+        "name": "selected_root_law_logits_0",
+        "step": 2e-05,
+        "analytic": 0.0008851792216403173,
+        "central": 0.0008851792243635969,
+        "scaled_error": 2.7232796096302025e-12,
+        "tolerance": 2e-07
+      },
+      {
+        "name": "selected_root_law_logits_0",
+        "step": 1e-05,
+        "analytic": 0.0008851792216403173,
+        "central": 0.0008851792188124817,
+        "scaled_error": 2.82783551349558e-12,
+        "tolerance": 2e-07
+      },
+      {
+        "name": "selected_root_law_logits_1",
+        "step": 2e-05,
+        "analytic": -0.0019387908612962038,
+        "central": -0.0019387908611889768,
+        "scaled_error": 1.072269443375129e-13,
+        "tolerance": 2e-07
+      },
+      {
+        "name": "selected_root_law_logits_1",
+        "step": 1e-05,
+        "analytic": -0.0019387908612962038,
+        "central": -0.0019387908556378617,
+        "scaled_error": 5.658342067463296e-12,
+        "tolerance": 2e-07
+      },
+      {
+        "name": "selected_root_support_0",
+        "step": 2e-05,
+        "analytic": 0.0001753692658632152,
+        "central": 0.00017536926633088254,
+        "scaled_error": 4.676673273900506e-13,
+        "tolerance": 2e-07
+      },
+      {
+        "name": "selected_root_support_0",
+        "step": 1e-05,
+        "analytic": 0.0001753692658632152,
+        "central": 0.00017536926355532498,
+        "scaled_error": 2.3078902341728408e-12,
+        "tolerance": 2e-07
+      },
+      {
+        "name": "selected_root_support_1",
+        "step": 2e-05,
+        "analytic": 0.0012032981087571116,
+        "central": 0.0012032981083764938,
+        "scaled_error": 3.806178462684162e-13,
+        "tolerance": 2e-07
+      },
+      {
+        "name": "selected_root_support_1",
+        "step": 1e-05,
+        "analytic": 0.0012032981087571116,
+        "central": 0.0012032981056009362,
+        "scaled_error": 3.1561754078313076e-12,
+        "tolerance": 2e-07
+      },
+      {
+        "name": "selected_root_coefficients_0",
+        "step": 2e-05,
+        "analytic": 0.04053059738550929,
+        "central": 0.04053059738384768,
+        "scaled_error": 1.6616152898052405e-12,
+        "tolerance": 2e-07
+      },
+      {
+        "name": "selected_root_coefficients_0",
+        "step": 1e-05,
+        "analytic": 0.04053059738550929,
+        "central": 0.04053059738384768,
+        "scaled_error": 1.6616152898052405e-12,
+        "tolerance": 2e-07
+      },
+      {
+        "name": "selected_root_coefficients_1",
+        "step": 2e-05,
+        "analytic": 0.02609402234588031,
+        "central": 0.026094022345657383,
+        "scaled_error": 2.2292584445082753e-13,
+        "tolerance": 2e-07
+      },
+      {
+        "name": "selected_root_coefficients_1",
+        "step": 1e-05,
+        "analytic": 0.02609402234588031,
+        "central": 0.026094022342881825,
+        "scaled_error": 2.998483406013719e-12,
+        "tolerance": 2e-07
+      },
+      {
+        "name": "conditional_IFT_law_logits_0",
+        "step": 2e-05,
+        "analytic": 0.08950718422834728,
+        "central": 0.08950718422273683,
+        "scaled_error": 5.6104426660041895e-12,
+        "tolerance": 2e-07
+      },
+      {
+        "name": "conditional_IFT_law_logits_0",
+        "step": 1e-05,
+        "analytic": 0.08950718422834728,
+        "central": 0.08950718422967573,
+        "scaled_error": 1.3284512379030389e-12,
+        "tolerance": 2e-07
+      },
+      {
+        "name": "conditional_IFT_law_logits_1",
+        "step": 2e-05,
+        "analytic": -0.09638042673151581,
+        "central": -0.09638042672566181,
+        "scaled_error": 5.853997842031333e-12,
+        "tolerance": 2e-07
+      },
+      {
+        "name": "conditional_IFT_law_logits_1",
+        "step": 1e-05,
+        "analytic": -0.09638042673151581,
+        "central": -0.09638042672843737,
+        "scaled_error": 3.078440280468442e-12,
+        "tolerance": 2e-07
+      },
+      {
+        "name": "conditional_IFT_support_0",
+        "step": 2e-05,
+        "analytic": 0.13496979668262188,
+        "central": 0.13496979668140008,
+        "scaled_error": 1.2218004385999848e-12,
+        "tolerance": 2e-07
+      },
+      {
+        "name": "conditional_IFT_support_0",
+        "step": 1e-05,
+        "analytic": 0.13496979668262188,
+        "central": 0.13496979668278786,
+        "scaled_error": 1.659783421814609e-13,
+        "tolerance": 2e-07
+      },
+      {
+        "name": "conditional_IFT_support_1",
+        "step": 2e-05,
+        "analytic": 0.1376304939098183,
+        "central": 0.13763049390956572,
+        "scaled_error": 2.525757381022231e-13,
+        "tolerance": 2e-07
+      },
+      {
+        "name": "conditional_IFT_support_1",
+        "step": 1e-05,
+        "analytic": 0.1376304939098183,
+        "central": 0.1376304939085249,
+        "scaled_error": 1.2934098236883074e-12,
+        "tolerance": 2e-07
+      },
+      {
+        "name": "conditional_IFT_coefficients_0",
+        "step": 2e-05,
+        "analytic": 0.2746343072140973,
+        "central": 0.2746343070913343,
+        "scaled_error": 1.2276302197022915e-10,
+        "tolerance": 2e-07
+      },
+      {
+        "name": "conditional_IFT_coefficients_0",
+        "step": 1e-05,
+        "analytic": 0.2746343072140973,
+        "central": 0.27463430718258075,
+        "scaled_error": 3.1516567133849094e-11,
+        "tolerance": 2e-07
+      },
+      {
+        "name": "conditional_IFT_coefficients_1",
+        "step": 2e-05,
+        "analytic": 0.007213887334106134,
+        "central": 0.0072138873350585655,
+        "scaled_error": 9.524317098885682e-13,
+        "tolerance": 2e-07
+      },
+      {
+        "name": "conditional_IFT_coefficients_1",
+        "step": 1e-05,
+        "analytic": 0.007213887334106134,
+        "central": 0.00721388733540551,
+        "scaled_error": 1.2993764050839296e-12,
+        "tolerance": 2e-07
+      }
+    ],
+    "local_comparisons": 24,
+    "finite_loop_comparisons": 24,
+    "selected_root_comparisons": 16,
+    "conditional_IFT_comparisons": 12,
+    "negative_omitted_finite_loop_initial_norm": 5.1185532514822745,
+    "negative_IFT_at_nonstationary_point_law_norm": 0.10488604912532225,
+    "stationary_linearization_is_not_an_IEEE_certificate": true
+  },
+  "wall_seconds": 1.1438327549999485,
+  "joint_law_bridge": {
+    "comparisons": [
+      {
+        "name": "bridge_snapshot_observed_0",
+        "step": 2e-05,
+        "analytic": -0.0003043712794713424,
+        "central": -0.0003043712809569499,
+        "scaled_error": 1.4856074812170939e-12,
+        "tolerance": 2e-07
+      },
+      {
+        "name": "bridge_snapshot_observed_0",
+        "step": 1e-05,
+        "analytic": -0.0003043712794713424,
+        "central": -0.0003043712781813923,
+        "scaled_error": 1.2899500803457975e-12,
+        "tolerance": 2e-07
+      },
+      {
+        "name": "bridge_snapshot_observed_1",
+        "step": 2e-05,
+        "analytic": -0.0006631477593071883,
+        "central": -0.000663147758928062,
+        "scaled_error": 3.791263093397279e-13,
+        "tolerance": 2e-07
+      },
+      {
+        "name": "bridge_snapshot_observed_1",
+        "step": 1e-05,
+        "analytic": -0.0006631477593071883,
+        "central": -0.000663147758928062,
+        "scaled_error": 3.791263093397279e-13,
+        "tolerance": 2e-07
+      },
+      {
+        "name": "bridge_snapshot_law_logits_0",
+        "step": 2e-05,
+        "analytic": -0.06555519015777203,
+        "central": -0.06555519015682965,
+        "scaled_error": 9.423850588774485e-13,
+        "tolerance": 2e-07
+      },
+      {
+        "name": "bridge_snapshot_law_logits_0",
+        "step": 1e-05,
+        "analytic": -0.06555519015777203,
+        "central": -0.0655551901596052,
+        "scaled_error": 1.833172502685443e-12,
+        "tolerance": 2e-07
+      },
+      {
+        "name": "bridge_snapshot_law_logits_1",
+        "step": 2e-05,
+        "analytic": 0.024201821899856084,
+        "central": 0.024201821899327843,
+        "scaled_error": 5.282406456696975e-13,
+        "tolerance": 2e-07
+      },
+      {
+        "name": "bridge_snapshot_law_logits_1",
+        "step": 1e-05,
+        "analytic": 0.024201821899856084,
+        "central": 0.024201821896552286,
+        "scaled_error": 3.303798207232589e-12,
+        "tolerance": 2e-07
+      },
+      {
+        "name": "bridge_snapshot_support_images_0",
+        "step": 2e-05,
+        "analytic": -0.0003824079369605709,
+        "central": -0.0003824079386482992,
+        "scaled_error": 1.687728299129554e-12,
+        "tolerance": 2e-07
+      },
+      {
+        "name": "bridge_snapshot_support_images_0",
+        "step": 1e-05,
+        "analytic": -0.0003824079369605709,
+        "central": -0.0003824079330971841,
+        "scaled_error": 3.863386823996229e-12,
+        "tolerance": 2e-07
+      },
+      {
+        "name": "bridge_snapshot_support_images_1",
+        "step": 2e-05,
+        "analytic": 0.000328506518718917,
+        "central": 0.0003285065164337908,
+        "scaled_error": 2.2851261898340636e-12,
+        "tolerance": 2e-07
+      },
+      {
+        "name": "bridge_snapshot_support_images_1",
+        "step": 1e-05,
+        "analytic": 0.000328506518718917,
+        "central": 0.00032850652198490593,
+        "scaled_error": 3.265988933291719e-12,
+        "tolerance": 2e-07
+      },
+      {
+        "name": "bridge_map_total_input_0",
+        "step": 2e-05,
+        "analytic": 0.0025414116387263534,
+        "central": 0.002541411639467306,
+        "scaled_error": 7.409524382939736e-13,
+        "tolerance": 2e-07
+      },
+      {
+        "name": "bridge_map_total_input_0",
+        "step": 1e-05,
+        "analytic": 0.0025414116387263534,
+        "central": 0.0025414116366917483,
+        "scaled_error": 2.0346051232689177e-12,
+        "tolerance": 2e-07
+      },
+      {
+        "name": "bridge_map_total_input_1",
+        "step": 2e-05,
+        "analytic": -0.0035217120906042816,
+        "central": -0.0035217120886166238,
+        "scaled_error": 1.9876578681576884e-12,
+        "tolerance": 2e-07
+      },
+      {
+        "name": "bridge_map_total_input_1",
+        "step": 1e-05,
+        "analytic": -0.0035217120906042816,
+        "central": -0.003521712094167739,
+        "scaled_error": 3.5634572549680943e-12,
+        "tolerance": 2e-07
+      }
+    ],
+    "fixed_snapshot_comparisons": 12,
+    "frozen_map_total_input_comparisons": 4,
+    "pinned_stochastic_token_terminal_parity": {
+      "value": 5.551115123125783e-17,
+      "output": 1.474514954580286e-17,
+      "copy_input": 4.336808689942018e-18,
+      "law_logits": 3.8163916471489756e-17,
+      "support_images": 1.734723475976807e-18
+    },
+    "snapshot_selected_tokens": [
+      0,
+      9
+    ],
+    "mapped_selected_tokens": [
+      9,
+      9
+    ],
+    "negative_omitted_frozen_law_input_norm": 0.05107868057320028,
+    "general_score_fixture_is_not_a_completion_posterior": true,
+    "completion_law_copies_only_actually_visible_pixels": true,
+    "declared_law_was_not_fit_to_any_realized_target": true
+  },
+  "contracts": {
+    "contraction_examples": [
+      {
+        "mode": "plain",
+        "alpha": 1.0,
+        "q_real_bound": 0.5,
+        "weighted_error_sequence": [
+          0.15,
+          0.0728281531128977,
+          0.036158725890324844,
+          0.018047911503463188,
+          0.00902003866379572,
+          0.004509530142082663,
+          0.0022547039362417476,
+          0.0011273443267060257,
+          0.0005636712081897588,
+          0.0002818354846998994,
+          0.00014091772742561015,
+          7.04588618472557e-05,
+          3.5229430690453256e-05
+        ],
+        "computed_value_gap": 1.861669152170009e-09,
+        "computed_residual_bound": 2.7925037671601505e-09
+      },
+      {
+        "mode": "damped",
+        "alpha": 0.8,
+        "q_real_bound": 0.20000000000000007,
+        "weighted_error_sequence": [
+          0.15,
+          0.028262522490318187,
+          0.005640479727151704,
+          0.0011280002426072855,
+          0.00022559928305629362,
+          4.511985048755163e-05,
+          9.023970048482877e-06,
+          1.804794009296895e-06,
+          3.6095880190378793e-07,
+          7.21917603474509e-08,
+          1.4438352097245755e-08,
+          2.887670380591345e-09,
+          5.775340483626934e-10
+        ],
+        "computed_value_gap": 0.0,
+        "computed_residual_bound": 7.504775242462695e-19
+      }
+    ],
+    "unsafe_plain_T_two_cycle": [
+      0.1,
+      0.9608342772032357,
+      0.0244427733716472,
+      0.9782139342475616,
+      0.021337693818330557,
+      0.9787370823591056,
+      0.021250471985354097,
+      0.9787515987624456,
+      0.02124805671909681,
+      0.9787520005992639,
+      0.021247989864557656,
+      0.9787520117219964,
+      0.021247988014045347,
+      0.9787520120298699,
+      0.021247987962823785,
+      0.9787520120383917,
+      0.021247987961406006,
+      0.9787520120386276,
+      0.021247987961366756,
+      0.9787520120386342,
+      0.021247987961365667,
+      0.9787520120386344,
+      0.02124798796136563,
+      0.9787520120386344,
+      0.02124798796136563,
+      0.9787520120386344,
+      0.02124798796136563,
+      0.9787520120386344,
+      0.02124798796136563,
+      0.9787520120386344,
+      0.02124798796136563,
+      0.9787520120386344,
+      0.02124798796136563,
+      0.9787520120386344,
+      0.02124798796136563,
+      0.9787520120386344,
+      0.02124798796136563,
+      0.9787520120386344,
+      0.02124798796136563,
+      0.9787520120386344,
+      0.02124798796136563,
+      0.9787520120386344
+    ],
+    "wide_profile_damped_final": [
+      [
+        [
+          0.4999999999999454
+        ]
+      ]
+    ],
+    "endpoints": [
+      {
+        "endpoint": 0.0,
+        "exact_output_words": true
+      },
+      {
+        "endpoint": 1.0,
+        "exact_output_words": true
+      }
+    ],
+    "all_candidate_kernel_calls": 7,
+    "all_candidate_support_visits": 126,
+    "all_candidate_update_coordinates": 144,
+    "all_candidate_residual_coordinates": 24,
+    "common_units_per_context": 158,
+    "actual_units": [
+      159,
+      161
+    ],
+    "negative_selected_only_fee_undercharge": 0.000102,
+    "complete_joint_atom_settlement_error": 0.0,
+    "negative_moving_Emit_fee_outside_nonlinear_parent": 0.0010185866323990656,
+    "work_ledger": [
+      {
+        "kind": "external_input_tariff",
+        "units": 10,
+        "actual_posterior_estimator_executed": false
+      },
+      {
+        "kind": "candidate_setup",
+        "candidate": "candidate_0",
+        "units": 2
+      },
+      {
+        "kind": "candidate_setup",
+        "candidate": "candidate_1",
+        "units": 2
+      },
+      {
+        "kind": "candidate_setup",
+        "candidate": "candidate_2",
+        "units": 2
+      },
+      {
+        "kind": "support_scan",
+        "step": 0,
+        "candidate": "candidate_0",
+        "contexts": 2,
+        "support_visits": 6,
+        "distance_coordinates": 24,
+        "weighted_mean_coordinates": 24,
+        "exponentials": 6,
+        "units": 6,
+        "status": "completed"
+      },
+      {
+        "kind": "support_scan",
+        "step": 0,
+        "candidate": "candidate_1",
+        "contexts": 2,
+        "support_visits": 6,
+        "distance_coordinates": 24,
+        "weighted_mean_coordinates": 24,
+        "exponentials": 6,
+        "units": 6,
+        "status": "completed"
+      },
+      {
+        "kind": "support_scan",
+        "step": 0,
+        "candidate": "candidate_2",
+        "contexts": 2,
+        "support_visits": 6,
+        "distance_coordinates": 24,
+        "weighted_mean_coordinates": 24,
+        "exponentials": 6,
+        "units": 6,
+        "status": "completed"
+      },
+      {
+        "kind": "coordinate_update",
+        "step": 0,
+        "candidate": "candidate_0",
+        "coordinates": 8,
+        "units": 8
+      },
+      {
+        "kind": "coordinate_update",
+        "step": 0,
+        "candidate": "candidate_1",
+        "coordinates": 8,
+        "units": 8
+      },
+      {
+        "kind": "coordinate_update",
+        "step": 0,
+        "candidate": "candidate_2",
+        "coordinates": 8,
+        "units": 8
+      },
+      {
+        "kind": "support_scan",
+        "step": 1,
+        "candidate": "candidate_0",
+        "contexts": 2,
+        "support_visits": 6,
+        "distance_coordinates": 24,
+        "weighted_mean_coordinates": 24,
+        "exponentials": 6,
+        "units": 6,
+        "status": "completed"
+      },
+      {
+        "kind": "support_scan",
+        "step": 1,
+        "candidate": "candidate_1",
+        "contexts": 2,
+        "support_visits": 6,
+        "distance_coordinates": 24,
+        "weighted_mean_coordinates": 24,
+        "exponentials": 6,
+        "units": 6,
+        "status": "completed"
+      },
+      {
+        "kind": "support_scan",
+        "step": 1,
+        "candidate": "candidate_2",
+        "contexts": 2,
+        "support_visits": 6,
+        "distance_coordinates": 24,
+        "weighted_mean_coordinates": 24,
+        "exponentials": 6,
+        "units": 6,
+        "status": "completed"
+      },
+      {
+        "kind": "coordinate_update",
+        "step": 1,
+        "candidate": "candidate_0",
+        "coordinates": 8,
+        "units": 8
+      },
+      {
+        "kind": "coordinate_update",
+        "step": 1,
+        "candidate": "candidate_1",
+        "coordinates": 8,
+        "units": 8
+      },
+      {
+        "kind": "coordinate_update",
+        "step": 1,
+        "candidate": "candidate_2",
+        "coordinates": 8,
+        "units": 8
+      },
+      {
+        "kind": "support_scan",
+        "step": 2,
+        "candidate": "candidate_0",
+        "contexts": 2,
+        "support_visits": 6,
+        "distance_coordinates": 24,
+        "weighted_mean_coordinates": 24,
+        "exponentials": 6,
+        "units": 6,
+        "status": "completed"
+      },
+      {
+        "kind": "support_scan",
+        "step": 2,
+        "candidate": "candidate_1",
+        "contexts": 2,
+        "support_visits": 6,
+        "distance_coordinates": 24,
+        "weighted_mean_coordinates": 24,
+        "exponentials": 6,
+        "units": 6,
+        "status": "completed"
+      },
+      {
+        "kind": "support_scan",
+        "step": 2,
+        "candidate": "candidate_2",
+        "contexts": 2,
+        "support_visits": 6,
+        "distance_coordinates": 24,
+        "weighted_mean_coordinates": 24,
+        "exponentials": 6,
+        "units": 6,
+        "status": "completed"
+      },
+      {
+        "kind": "coordinate_update",
+        "step": 2,
+        "candidate": "candidate_0",
+        "coordinates": 8,
+        "units": 8
+      },
+      {
+        "kind": "coordinate_update",
+        "step": 2,
+        "candidate": "candidate_1",
+        "coordinates": 8,
+        "units": 8
+      },
+      {
+        "kind": "coordinate_update",
+        "step": 2,
+        "candidate": "candidate_2",
+        "coordinates": 8,
+        "units": 8
+      },
+      {
+        "kind": "support_scan",
+        "step": 3,
+        "candidate": "candidate_0",
+        "contexts": 2,
+        "support_visits": 6,
+        "distance_coordinates": 24,
+        "weighted_mean_coordinates": 24,
+        "exponentials": 6,
+        "units": 6,
+        "status": "completed"
+      },
+      {
+        "kind": "support_scan",
+        "step": 3,
+        "candidate": "candidate_1",
+        "contexts": 2,
+        "support_visits": 6,
+        "distance_coordinates": 24,
+        "weighted_mean_coordinates": 24,
+        "exponentials": 6,
+        "units": 6,
+        "status": "completed"
+      },
+      {
+        "kind": "support_scan",
+        "step": 3,
+        "candidate": "candidate_2",
+        "contexts": 2,
+        "support_visits": 6,
+        "distance_coordinates": 24,
+        "weighted_mean_coordinates": 24,
+        "exponentials": 6,
+        "units": 6,
+        "status": "completed"
+      },
+      {
+        "kind": "coordinate_update",
+        "step": 3,
+        "candidate": "candidate_0",
+        "coordinates": 8,
+        "units": 8
+      },
+      {
+        "kind": "coordinate_update",
+        "step": 3,
+        "candidate": "candidate_1",
+        "coordinates": 8,
+        "units": 8
+      },
+      {
+        "kind": "coordinate_update",
+        "step": 3,
+        "candidate": "candidate_2",
+        "coordinates": 8,
+        "units": 8
+      },
+      {
+        "kind": "support_scan",
+        "step": 4,
+        "candidate": "candidate_0",
+        "contexts": 2,
+        "support_visits": 6,
+        "distance_coordinates": 24,
+        "weighted_mean_coordinates": 24,
+        "exponentials": 6,
+        "units": 6,
+        "status": "completed"
+      },
+      {
+        "kind": "support_scan",
+        "step": 4,
+        "candidate": "candidate_1",
+        "contexts": 2,
+        "support_visits": 6,
+        "distance_coordinates": 24,
+        "weighted_mean_coordinates": 24,
+        "exponentials": 6,
+        "units": 6,
+        "status": "completed"
+      },
+      {
+        "kind": "support_scan",
+        "step": 4,
+        "candidate": "candidate_2",
+        "contexts": 2,
+        "support_visits": 6,
+        "distance_coordinates": 24,
+        "weighted_mean_coordinates": 24,
+        "exponentials": 6,
+        "units": 6,
+        "status": "completed"
+      },
+      {
+        "kind": "coordinate_update",
+        "step": 4,
+        "candidate": "candidate_0",
+        "coordinates": 8,
+        "units": 8
+      },
+      {
+        "kind": "coordinate_update",
+        "step": 4,
+        "candidate": "candidate_1",
+        "coordinates": 8,
+        "units": 8
+      },
+      {
+        "kind": "coordinate_update",
+        "step": 4,
+        "candidate": "candidate_2",
+        "coordinates": 8,
+        "units": 8
+      },
+      {
+        "kind": "support_scan",
+        "step": 5,
+        "candidate": "candidate_0",
+        "contexts": 2,
+        "support_visits": 6,
+        "distance_coordinates": 24,
+        "weighted_mean_coordinates": 24,
+        "exponentials": 6,
+        "units": 6,
+        "status": "completed"
+      },
+      {
+        "kind": "support_scan",
+        "step": 5,
+        "candidate": "candidate_1",
+        "contexts": 2,
+        "support_visits": 6,
+        "distance_coordinates": 24,
+        "weighted_mean_coordinates": 24,
+        "exponentials": 6,
+        "units": 6,
+        "status": "completed"
+      },
+      {
+        "kind": "support_scan",
+        "step": 5,
+        "candidate": "candidate_2",
+        "contexts": 2,
+        "support_visits": 6,
+        "distance_coordinates": 24,
+        "weighted_mean_coordinates": 24,
+        "exponentials": 6,
+        "units": 6,
+        "status": "completed"
+      },
+      {
+        "kind": "coordinate_update",
+        "step": 5,
+        "candidate": "candidate_0",
+        "coordinates": 8,
+        "units": 8
+      },
+      {
+        "kind": "coordinate_update",
+        "step": 5,
+        "candidate": "candidate_1",
+        "coordinates": 8,
+        "units": 8
+      },
+      {
+        "kind": "coordinate_update",
+        "step": 5,
+        "candidate": "candidate_2",
+        "coordinates": 8,
+        "units": 8
+      },
+      {
+        "kind": "support_scan",
+        "step": 6,
+        "candidate": "candidate_0",
+        "contexts": 2,
+        "support_visits": 6,
+        "distance_coordinates": 24,
+        "weighted_mean_coordinates": 24,
+        "exponentials": 6,
+        "units": 6,
+        "status": "completed"
+      },
+      {
+        "kind": "support_scan",
+        "step": 6,
+        "candidate": "candidate_1",
+        "contexts": 2,
+        "support_visits": 6,
+        "distance_coordinates": 24,
+        "weighted_mean_coordinates": 24,
+        "exponentials": 6,
+        "units": 6,
+        "status": "completed"
+      },
+      {
+        "kind": "support_scan",
+        "step": 6,
+        "candidate": "candidate_2",
+        "contexts": 2,
+        "support_visits": 6,
+        "distance_coordinates": 24,
+        "weighted_mean_coordinates": 24,
+        "exponentials": 6,
+        "units": 6,
+        "status": "completed"
+      },
+      {
+        "kind": "final_residual",
+        "candidate": "candidate_0",
+        "coordinates": 8,
+        "units": 8,
+        "status": "completed"
+      },
+      {
+        "kind": "final_residual",
+        "candidate": "candidate_1",
+        "coordinates": 8,
+        "units": 8,
+        "status": "completed"
+      },
+      {
+        "kind": "final_residual",
+        "candidate": "candidate_2",
+        "coordinates": 8,
+        "units": 8,
+        "status": "completed"
+      },
+      {
+        "kind": "candidate_comparison",
+        "candidate": "candidate_0",
+        "units": 2
+      },
+      {
+        "kind": "candidate_comparison",
+        "candidate": "candidate_1",
+        "units": 2
+      },
+      {
+        "kind": "candidate_comparison",
+        "candidate": "candidate_2",
+        "units": 2
+      },
+      {
+        "kind": "selected_render_tariff",
+        "context": 0,
+        "candidate": "candidate_0",
+        "units": 1,
+        "actual_codec_executed": false
+      },
+      {
+        "kind": "selected_render_tariff",
+        "context": 1,
+        "candidate": "candidate_2",
+        "units": 3,
+        "actual_codec_executed": false
+      }
+    ],
+    "actual_codec_calls": 0,
+    "actual_posterior_estimator_calls": 0,
+    "residual_numbers_are_diagnostics_not_certified_IEEE_intervals": true
+  },
+  "admission": {
+    "rejections": [
+      {
+        "name": "unnormalized_probability",
+        "exception": "ValueError",
+        "message": "Strictly positive normalized joint probabilities are required"
+      },
+      {
+        "name": "zero_probability",
+        "exception": "ValueError",
+        "message": "Strictly positive normalized joint probabilities are required"
+      },
+      {
+        "name": "nonfinite_probability",
+        "exception": "ValueError",
+        "message": "Nonfinite problem data"
+      },
+      {
+        "name": "support_outside_box",
+        "exception": "ValueError",
+        "message": "Support or coefficient outside the declared box"
+      },
+      {
+        "name": "nonfinite_coefficients",
+        "exception": "ValueError",
+        "message": "Nonfinite problem data"
+      },
+      {
+        "name": "zero_weight",
+        "exception": "ValueError",
+        "message": "Weights must belong to (0, 1]"
+      },
+      {
+        "name": "duplicate_candidate_identity",
+        "exception": "ValueError",
+        "message": "Duplicate candidate identity"
+      },
+      {
+        "name": "invalid_input_identity",
+        "exception": "ValueError",
+        "message": "Input and law source must have SHA256 identities"
+      },
+      {
+        "name": "invalid_initial_shape",
+        "exception": "ValueError",
+        "message": "Initial output has the wrong shape or leaves the unit box"
+      },
+      {
+        "name": "initial_outside_box",
+        "exception": "ValueError",
+        "message": "Initial output has the wrong shape or leaves the unit box"
+      },
+      {
+        "name": "negative_iteration_count",
+        "exception": "ValueError",
+        "message": "Invalid steps"
+      },
+      {
+        "name": "incomplete_whole_candidate_budget",
+        "exception": "ValueError",
+        "message": "The complete fixed candidate workload exceeds the budget"
+      },
+      {
+        "name": "negative_tariff",
+        "exception": "ValueError",
+        "message": "Invalid external_units"
+      },
+      {
+        "name": "unknown_iteration_mode",
+        "exception": "ValueError",
+        "message": "Invalid iteration mode"
+      },
+      {
+        "name": "realized_target_argument",
+        "exception": "TypeError",
+        "message": "solve() got an unexpected keyword argument 'realized_target'"
+      },
+      {
+        "name": "different_execution_same_problem",
+        "exception": "ValueError",
+        "message": "Cotangent must belong to this exact finite execution"
+      },
+      {
+        "name": "nonfinite_cotangent",
+        "exception": "ValueError",
+        "message": "Nonfinite finite execution cotangent"
+      },
+      {
+        "name": "negative_Emit_fee",
+        "exception": "ValueError",
+        "message": "Additional Emit fees must be finite nonnegative declared constants"
+      },
+      {
+        "name": "tied_branch_gradient",
+        "exception": "ValueError",
+        "message": "A tied candidate has no declared unique-branch gradient"
+      },
+      {
+        "name": "plain_iteration_without_contraction",
+        "exception": "ValueError",
+        "message": "Plain iteration is admitted only for a contraction bound below one"
+      },
+      {
+        "name": "unobserved_pixel_injection",
+        "exception": "ValueError",
+        "message": "only finite masked input pixels may bind a target law"
+      },
+      {
+        "name": "other_bridge_cotangents",
+        "exception": "ValueError",
+        "message": "Finite cotangents belong to another exact bridge problem"
+      },
+      {
+        "name": "total_input_without_law_map",
+        "exception": "ValueError",
+        "message": "A declared frozen input-to-law map is required for a total derivative"
+      },
+      {
+        "name": "missing_complete_joint_law",
+        "exception": "ValueError",
+        "message": "A complete admitted joint law is required"
+      }
+    ],
+    "pre_kernel_rejections": 24,
+    "moment_kernel_calls_during_rejections": 0,
+    "numeric_rejections": [
+      {
+        "name": "nonzero_credit_product_underflow",
+        "exception": "FloatingPointError",
+        "message": "A nonzero credit product vanished or became nonfinite"
+      },
+      {
+        "name": "nonzero_residual_square_underflow",
+        "exception": "FloatingPointError",
+        "message": "A nonzero credit product vanished or became nonfinite",
+        "original_partial_ledger": [
+          {
+            "kind": "external_input_tariff",
+            "units": 0,
+            "actual_posterior_estimator_executed": false
+          },
+          {
+            "kind": "candidate_setup",
+            "candidate": "single",
+            "units": 1
+          },
+          {
+            "kind": "support_scan",
+            "step": 0,
+            "candidate": "single",
+            "contexts": 1,
+            "support_visits": 1,
+            "distance_coordinates": 1,
+            "weighted_mean_coordinates": 1,
+            "exponentials": 1,
+            "units": 1,
+            "status": "completed"
+          },
+          {
+            "kind": "final_residual",
+            "candidate": "single",
+            "coordinates": 1,
+            "units": 1,
+            "status": "failed_attempt"
+          }
+        ]
+      },
+      {
+        "name": "positive_normalized_context_underflow",
+        "exception": "FloatingPointError",
+        "message": "A positive normalized context weight vanished or became nonfinite"
+      },
+      {
+        "name": "positive_posterior_underflow",
+        "exception": "FloatingPointError",
+        "message": "A positive support likelihood underflowed or became nonfinite",
+        "original_partial_ledger": [
+          {
+            "kind": "external_input_tariff",
+            "units": 0,
+            "actual_posterior_estimator_executed": false
+          },
+          {
+            "kind": "candidate_setup",
+            "candidate": "single",
+            "units": 1
+          },
+          {
+            "kind": "support_scan",
+            "step": 0,
+            "candidate": "single",
+            "contexts": 1,
+            "support_visits": 2,
+            "distance_coordinates": 2,
+            "weighted_mean_coordinates": 2,
+            "exponentials": 2,
+            "units": 2,
+            "status": "failed_attempt"
+          }
+        ]
+      }
+    ],
+    "object_identity_guards_are_not_a_security_proof_against_arbitrary_object_mutation": true
+  },
+  "fixed_central_comparisons": 92,
+  "maximum_scaled_direction_error": 1.30016997168525e-10,
+  "pre_kernel_rejections": 24,
+  "numeric_rejections": 4,
+  "pinned_terminal_parity_calls": 1,
+  "pinned_nonlinear_parent_calls": 2,
+  "exact_real_proof_is_not_a_complete_IEEE_certificate": true,
+  "finite_free_terminal_class_is_not_the_frozen_Hepta_head_class": true,
+  "no_benchmark_training_or_generalization_claim": true,
+  "no_continuation_advantage_claim": true,
+  "artifacts": {
+    "finite_trace_and_gradient.npz": "d200780b6cfd2dc629c559cc16d41ecd4fd2b49a9d6b92b9a0632c3fd5887c56",
+    "joint_law_bridge.npz": "cd0c005e0aa3b10a2a4a2302ab90b4a6436b206c54af00aab9b0d19053df7eb4"
+  }
+}

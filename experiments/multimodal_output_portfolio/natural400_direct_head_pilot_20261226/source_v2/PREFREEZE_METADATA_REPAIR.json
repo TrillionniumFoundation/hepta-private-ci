@@ -1,0 +1,13 @@
+{
+  "schema": "natural400.pilot-v2.prefreeze-metadata-repair.r2",
+  "status": "SOURCE_ONLY_NOT_EXECUTED",
+  "original_unexecuted_packet": "58b6b23fedf95e531155756b88fbf78943347a49",
+  "original_unexecuted_science": "153e54bd5f3c8ee786c077ebfcbb908fd4d9021e1ce92581ea209d1c0bd8400d",
+  "original_unexecuted_executor": "556025880487253131fb3c0bb31762e33ebb99a38df48331f1ea4dce59f62f79",
+  "observed_by": "Independent static source review after AST-only materialization; no candidate import or scientific execution",
+  "finding": "Unchanged run_pilot.py admits only the original PROTOCOL schema v1. Metadata version had been advanced to v2, which would reject before scientific calls.",
+  "repair": "Keep the existing parser schema v1; the independent RECOVERY_REVISION.json remains the v2 revision identifier. No Python or scientific fields change relative to the unexecuted v2.",
+  "original_static_candidate_preserved": true,
+  "new_owned_root": "/home/qian-qi/work/ndu-natural400-direct-head-pilot-29c21622-20261226-v2r2",
+  "new_scientific_calls": 0
+}

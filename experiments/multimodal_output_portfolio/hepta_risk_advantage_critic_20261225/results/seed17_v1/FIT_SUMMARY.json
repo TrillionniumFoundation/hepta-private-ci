@@ -1,0 +1,247 @@
+{
+  "confirmation_forward_examples": 0,
+  "cost": {
+    "backpropagation_calls": 0,
+    "counterfactual_actor_examples": 3584,
+    "counterfactual_contexts": 512,
+    "counterfactual_head_examples": 3584,
+    "counterfactual_initialization_examples": 512,
+    "counterfactual_paths": 7,
+    "counterfactual_physical_pngs": 3584,
+    "counterfactual_qvi_tick_examples": 49152,
+    "counterfactual_seconds": 2.3828169459998207,
+    "linear_solves": 2
+  },
+  "fit_statistics": {
+    "mean_loss": {
+      "coefficient_words": 96,
+      "constant_coordinates": [
+        13,
+        14
+      ],
+      "fit_rows": 384,
+      "kind": "mean_loss",
+      "linear_fit_seconds": 0.0004164419997323421,
+      "linear_solves": 1,
+      "linear_system_dimension": 15,
+      "maximum_intercept_gradient": 4.9674529536044197e-17,
+      "maximum_normal_equation_residual": 4.625929269271485e-18,
+      "mean_squared_error": 0.006577381720189301,
+      "normalization_words": 30,
+      "objective": 0.006597280565423309,
+      "population_calibration_proven": false,
+      "ridge": 0.01,
+      "right_hand_sides": 6
+    },
+    "paired_risk_moment_diagnostics": {
+      "covariances_with_emit": [
+        0.0023249171929975183,
+        0.0023242820321091612,
+        0.0023095344736463095,
+        0.002309231828810459,
+        0.0023092641106257175,
+        0.0023088273525991103
+      ],
+      "paired_difference_variances": [
+        2.0511179240235885e-05,
+        2.143333046056314e-05,
+        0.00011218249205061777,
+        0.00011346864491951026,
+        0.00011330152343442546,
+        0.0001146809930376681
+      ],
+      "population_variance_reduction_claim": false,
+      "route_variances": [
+        0.0022967561882760237,
+        0.002373589376959243,
+        0.002373241206402856,
+        0.0024344952510672057,
+        0.002435176114264401,
+        0.002435073556409827,
+        0.002435579509959859
+      ]
+    },
+    "risk": {
+      "coefficient_words": 96,
+      "constant_coordinates": [
+        13,
+        14
+      ],
+      "fit_rows": 384,
+      "kind": "risk",
+      "linear_fit_seconds": 0.0010594670002319617,
+      "linear_solves": 1,
+      "linear_system_dimension": 15,
+      "maximum_intercept_gradient": 3.745015004127013e-18,
+      "maximum_normal_equation_residual": 8.673617379884035e-19,
+      "mean_squared_error": 0.0004487248017320455,
+      "normalization_words": 30,
+      "objective": 0.0004501563374717156,
+      "population_calibration_proven": false,
+      "ridge": 0.01,
+      "right_hand_sides": 6
+    }
+  },
+  "generator_parameter_words_before": {
+    "actor_b": "6d938c86da6aa593b45ab12992fa447d85ba4d5280945299ffafc257086f8818",
+    "actor_w": "d303d8d4574efda8fcb681b6523458ba7595bc7b3281e3a8a3570cd19e98108e",
+    "adapter": "22823c9dc9d8e75332f6cfea0d2eb85118307677f4048f6c8a1667a25eb81601",
+    "body": "8ea7097017b8694052261400df9f2113c954f7b91a15e8d54db07a1121756980",
+    "driver_raw": "caeb1df3d6f2bfc0e165049fd907e4726a3a2e41e5defc09bbe176f22eaa8f6d",
+    "encoder_b": "99458bed6e993ece4dbbdcf589053584ec7bc3c42469ef2f724d5f67be07a9a7",
+    "encoder_w": "af12df1b42bd82fee81ecbe89a677083fe003a8a77577e3042256d37686877e0",
+    "head_b": "3e38f8bbf6a98504898503c06e125ce75efe1441b7bf2d692b2a0c994ab1f810",
+    "head_w": "333d8479fe2b0c8998f91a79768e8b9709c652f30b1c0d4e79974250054d5d02"
+  },
+  "models": {
+    "mean_loss": {
+      "file": "mean_loss.npz",
+      "metadata": {
+        "binding": {
+          "counterfactual_law_sha256": "605b659dc0c1ab5cf4bd17b693401da257f58b207db1d42e271d098f168e0431",
+          "fit_index_words_sha256": "b8a17c0f51c6ff43e68739e11cb0838078d69834da547cd0b9db0f3408579132",
+          "fit_rows": 384,
+          "run_identity": {
+            "generator_sha256": "890b2ea09ac03cae54b40483a964ed30d855dcb6704c1954f4eef95a07904147",
+            "inputs_sha256": "da44c1aef01f0c1461c572e634a1a13dc798b0384eefb03e1511e4ff6773a40f",
+            "profile": "hepta.risk-advantage-critic.v1",
+            "protocol_sha256": "d84a766d2eef8be87f327879fe305706e560231ff6964d441c4305c4fa643d85",
+            "runtime_profile": "local_cpu_fallback_v1",
+            "seed": 17,
+            "source_identity": {
+              "all8_source_manifest_sha256": "ed36700788d7ba1d9cd50acbbdae274f11f65abbe9bc934f545ca0da5a8ef154",
+              "critic_source_manifest_sha256": "d744ea7a477ce4c643b85f954e3f60a34e684a65e2c8e319188e91674be69f4e",
+              "original_scientific_closure": {
+                "../hepta_controlled_training_20261225/controlled_inference.py": "0e1e987b10d03d1823f03e690054135bb985045e87845dcf9c72f6e0cda74e32",
+                "../hepta_controlled_training_20261225/controlled_objective.py": "acaafa3ed111df820f25f35366ea4d32c63bd618fee12825ed5a7695ef0fbf97",
+                "../hepta_controlled_training_20261225/controlled_qvi.py": "d422a03643e7a9c51b66a6fd6e859ca985e8009a2572917872dd18c89beaa980",
+                "../hepta_controlled_training_20261225/controlled_validation.py": "d91e2fc4c80fa8b667af89616e69e10b74f8968cd66d36dc8323e2fe0ee01261",
+                "../hepta_controlled_training_20261225/physics.py": "f5383bedf26d75b5e4b2848be289c97413d1f5ce157c1af829c83f3bbaba0739",
+                "../hepta_controlled_training_20261225/qualification_support.py": "254c859c60345994c166fd051061ca05c2b003a2e411057c9e671222930cf60c",
+                "../hepta_controlled_training_20261225/static_training.py": "8756db0dce370bf2137ba0784547a7d45703fed5cdf0286ae57b059fffaef959",
+                "../hepta_controlled_training_20261225/study_data.py": "7187d99713b9916a592d39a39a12855d8ce76ad960c7130de2ac3e7dfbbebb36",
+                "../hepta_controlled_training_20261225/training_checkpoint.py": "5e2765a2f96cc5e2792094cb99d74133a5ef36108bcb2cded92e370dbc48dc64",
+                "../hepta_initial_state_20261225/qvi_batch.py": "40bb9a0d9de91a45b35a3cefd34e43e1b31c93cf9036fe9a6a2bbbad7331c7ca",
+                "ALL_BOUNDARY_PROTOCOL.json": "79a699faea6276cb31eff46dd108bb93d4c7f05139962466060afe02b8a6ec6e",
+                "DESIGN_ZH.md": "0a60ce068c1b8bccfad173de02a86d7b79b60432c099953f270acf840418980c",
+                "all_boundary_adjoint.py": "0a6733d99fc1f5122ae08713d8728f437e2fa742b47816dbf822a60a8f988a03",
+                "all_boundary_core.py": "7db7c8dc3c38c92405b73b0ceaad15c4fcbaa352433839e7aeedc37a34aef824",
+                "all_boundary_inference.py": "b6f8e5dee858b14f0a4221dc12181cbec907df381c3a415822ab41690fb5db7d",
+                "all_boundary_static.py": "c64f5bede2a0391c122ff22e781a4d4d2e51f14348278005a7922ac2555e79bf",
+                "all_boundary_study.py": "37f36895c8fe727402398a165672efedd456956824a5d799494805144665d2cc",
+                "all_boundary_validation.py": "074be7314faec0c8995b736ae4bfe1de275cabebf630e0f7b105cc6f0d7fb6e4",
+                "base_dependencies.py": "925ebf10b21af473748fe083bf5f854bfd8ab9bf89dfd7375006ae9c798c3644",
+                "evaluate_all_boundary_study.py": "8df3e41368ac74040dd9461d129b0b75c527cc93097eae064ee0103aecc6ec55",
+                "qualification_checks.py": "e970d2f1f07fc52cdb148208222d45bf8fa8d1cea4ebca489e0c6f5de77d9033",
+                "qualification_execution.py": "f693b6ac373136ff920603311ba1843617c1f7ac01d1f6ae7fc0083111924dff",
+                "qualification_training.py": "190e7db8d37551718ac231055574f68b8d4d7a2d6a28201418afdb18e378b713",
+                "train_all_boundary_study.py": "c9e6d8ca215f107b5ebddbc7ec51a4667cd03dfb8fe33b616325a3d5f618178a",
+                "verify_all_boundary.py": "b093ed648b7969cdb0ac325781bb8500491f4dc83e9502d2343b067acbe6859a"
+              }
+            }
+          }
+        },
+        "fit_rows": 384,
+        "kind": "mean_loss",
+        "schema": "hepta.risk-advantage.linear-model.v1"
+      },
+      "sha256": "103455753ec1668dd7e80b4d01a5da371b56916c0cef133390a36dbeb6a28d39"
+    },
+    "risk": {
+      "file": "risk.npz",
+      "metadata": {
+        "binding": {
+          "counterfactual_law_sha256": "605b659dc0c1ab5cf4bd17b693401da257f58b207db1d42e271d098f168e0431",
+          "fit_index_words_sha256": "b8a17c0f51c6ff43e68739e11cb0838078d69834da547cd0b9db0f3408579132",
+          "fit_rows": 384,
+          "run_identity": {
+            "generator_sha256": "890b2ea09ac03cae54b40483a964ed30d855dcb6704c1954f4eef95a07904147",
+            "inputs_sha256": "da44c1aef01f0c1461c572e634a1a13dc798b0384eefb03e1511e4ff6773a40f",
+            "profile": "hepta.risk-advantage-critic.v1",
+            "protocol_sha256": "d84a766d2eef8be87f327879fe305706e560231ff6964d441c4305c4fa643d85",
+            "runtime_profile": "local_cpu_fallback_v1",
+            "seed": 17,
+            "source_identity": {
+              "all8_source_manifest_sha256": "ed36700788d7ba1d9cd50acbbdae274f11f65abbe9bc934f545ca0da5a8ef154",
+              "critic_source_manifest_sha256": "d744ea7a477ce4c643b85f954e3f60a34e684a65e2c8e319188e91674be69f4e",
+              "original_scientific_closure": {
+                "../hepta_controlled_training_20261225/controlled_inference.py": "0e1e987b10d03d1823f03e690054135bb985045e87845dcf9c72f6e0cda74e32",
+                "../hepta_controlled_training_20261225/controlled_objective.py": "acaafa3ed111df820f25f35366ea4d32c63bd618fee12825ed5a7695ef0fbf97",
+                "../hepta_controlled_training_20261225/controlled_qvi.py": "d422a03643e7a9c51b66a6fd6e859ca985e8009a2572917872dd18c89beaa980",
+                "../hepta_controlled_training_20261225/controlled_validation.py": "d91e2fc4c80fa8b667af89616e69e10b74f8968cd66d36dc8323e2fe0ee01261",
+                "../hepta_controlled_training_20261225/physics.py": "f5383bedf26d75b5e4b2848be289c97413d1f5ce157c1af829c83f3bbaba0739",
+                "../hepta_controlled_training_20261225/qualification_support.py": "254c859c60345994c166fd051061ca05c2b003a2e411057c9e671222930cf60c",
+                "../hepta_controlled_training_20261225/static_training.py": "8756db0dce370bf2137ba0784547a7d45703fed5cdf0286ae57b059fffaef959",
+                "../hepta_controlled_training_20261225/study_data.py": "7187d99713b9916a592d39a39a12855d8ce76ad960c7130de2ac3e7dfbbebb36",
+                "../hepta_controlled_training_20261225/training_checkpoint.py": "5e2765a2f96cc5e2792094cb99d74133a5ef36108bcb2cded92e370dbc48dc64",
+                "../hepta_initial_state_20261225/qvi_batch.py": "40bb9a0d9de91a45b35a3cefd34e43e1b31c93cf9036fe9a6a2bbbad7331c7ca",
+                "ALL_BOUNDARY_PROTOCOL.json": "79a699faea6276cb31eff46dd108bb93d4c7f05139962466060afe02b8a6ec6e",
+                "DESIGN_ZH.md": "0a60ce068c1b8bccfad173de02a86d7b79b60432c099953f270acf840418980c",
+                "all_boundary_adjoint.py": "0a6733d99fc1f5122ae08713d8728f437e2fa742b47816dbf822a60a8f988a03",
+                "all_boundary_core.py": "7db7c8dc3c38c92405b73b0ceaad15c4fcbaa352433839e7aeedc37a34aef824",
+                "all_boundary_inference.py": "b6f8e5dee858b14f0a4221dc12181cbec907df381c3a415822ab41690fb5db7d",
+                "all_boundary_static.py": "c64f5bede2a0391c122ff22e781a4d4d2e51f14348278005a7922ac2555e79bf",
+                "all_boundary_study.py": "37f36895c8fe727402398a165672efedd456956824a5d799494805144665d2cc",
+                "all_boundary_validation.py": "074be7314faec0c8995b736ae4bfe1de275cabebf630e0f7b105cc6f0d7fb6e4",
+                "base_dependencies.py": "925ebf10b21af473748fe083bf5f854bfd8ab9bf89dfd7375006ae9c798c3644",
+                "evaluate_all_boundary_study.py": "8df3e41368ac74040dd9461d129b0b75c527cc93097eae064ee0103aecc6ec55",
+                "qualification_checks.py": "e970d2f1f07fc52cdb148208222d45bf8fa8d1cea4ebca489e0c6f5de77d9033",
+                "qualification_execution.py": "f693b6ac373136ff920603311ba1843617c1f7ac01d1f6ae7fc0083111924dff",
+                "qualification_training.py": "190e7db8d37551718ac231055574f68b8d4d7a2d6a28201418afdb18e378b713",
+                "train_all_boundary_study.py": "c9e6d8ca215f107b5ebddbc7ec51a4667cd03dfb8fe33b616325a3d5f618178a",
+                "verify_all_boundary.py": "b093ed648b7969cdb0ac325781bb8500491f4dc83e9502d2343b067acbe6859a"
+              }
+            }
+          }
+        },
+        "fit_rows": 384,
+        "kind": "risk",
+        "schema": "hepta.risk-advantage.linear-model.v1"
+      },
+      "sha256": "c3557b1da117e149259ddca33a18677957859fb9eec4edafc79e186da9a01349"
+    }
+  },
+  "new_generator_updates": 0,
+  "run_identity": {
+    "generator_sha256": "890b2ea09ac03cae54b40483a964ed30d855dcb6704c1954f4eef95a07904147",
+    "inputs_sha256": "da44c1aef01f0c1461c572e634a1a13dc798b0384eefb03e1511e4ff6773a40f",
+    "profile": "hepta.risk-advantage-critic.v1",
+    "protocol_sha256": "d84a766d2eef8be87f327879fe305706e560231ff6964d441c4305c4fa643d85",
+    "runtime_profile": "local_cpu_fallback_v1",
+    "seed": 17,
+    "source_identity": {
+      "all8_source_manifest_sha256": "ed36700788d7ba1d9cd50acbbdae274f11f65abbe9bc934f545ca0da5a8ef154",
+      "critic_source_manifest_sha256": "d744ea7a477ce4c643b85f954e3f60a34e684a65e2c8e319188e91674be69f4e",
+      "original_scientific_closure": {
+        "../hepta_controlled_training_20261225/controlled_inference.py": "0e1e987b10d03d1823f03e690054135bb985045e87845dcf9c72f6e0cda74e32",
+        "../hepta_controlled_training_20261225/controlled_objective.py": "acaafa3ed111df820f25f35366ea4d32c63bd618fee12825ed5a7695ef0fbf97",
+        "../hepta_controlled_training_20261225/controlled_qvi.py": "d422a03643e7a9c51b66a6fd6e859ca985e8009a2572917872dd18c89beaa980",
+        "../hepta_controlled_training_20261225/controlled_validation.py": "d91e2fc4c80fa8b667af89616e69e10b74f8968cd66d36dc8323e2fe0ee01261",
+        "../hepta_controlled_training_20261225/physics.py": "f5383bedf26d75b5e4b2848be289c97413d1f5ce157c1af829c83f3bbaba0739",
+        "../hepta_controlled_training_20261225/qualification_support.py": "254c859c60345994c166fd051061ca05c2b003a2e411057c9e671222930cf60c",
+        "../hepta_controlled_training_20261225/static_training.py": "8756db0dce370bf2137ba0784547a7d45703fed5cdf0286ae57b059fffaef959",
+        "../hepta_controlled_training_20261225/study_data.py": "7187d99713b9916a592d39a39a12855d8ce76ad960c7130de2ac3e7dfbbebb36",
+        "../hepta_controlled_training_20261225/training_checkpoint.py": "5e2765a2f96cc5e2792094cb99d74133a5ef36108bcb2cded92e370dbc48dc64",
+        "../hepta_initial_state_20261225/qvi_batch.py": "40bb9a0d9de91a45b35a3cefd34e43e1b31c93cf9036fe9a6a2bbbad7331c7ca",
+        "ALL_BOUNDARY_PROTOCOL.json": "79a699faea6276cb31eff46dd108bb93d4c7f05139962466060afe02b8a6ec6e",
+        "DESIGN_ZH.md": "0a60ce068c1b8bccfad173de02a86d7b79b60432c099953f270acf840418980c",
+        "all_boundary_adjoint.py": "0a6733d99fc1f5122ae08713d8728f437e2fa742b47816dbf822a60a8f988a03",
+        "all_boundary_core.py": "7db7c8dc3c38c92405b73b0ceaad15c4fcbaa352433839e7aeedc37a34aef824",
+        "all_boundary_inference.py": "b6f8e5dee858b14f0a4221dc12181cbec907df381c3a415822ab41690fb5db7d",
+        "all_boundary_static.py": "c64f5bede2a0391c122ff22e781a4d4d2e51f14348278005a7922ac2555e79bf",
+        "all_boundary_study.py": "37f36895c8fe727402398a165672efedd456956824a5d799494805144665d2cc",
+        "all_boundary_validation.py": "074be7314faec0c8995b736ae4bfe1de275cabebf630e0f7b105cc6f0d7fb6e4",
+        "base_dependencies.py": "925ebf10b21af473748fe083bf5f854bfd8ab9bf89dfd7375006ae9c798c3644",
+        "evaluate_all_boundary_study.py": "8df3e41368ac74040dd9461d129b0b75c527cc93097eae064ee0103aecc6ec55",
+        "qualification_checks.py": "e970d2f1f07fc52cdb148208222d45bf8fa8d1cea4ebca489e0c6f5de77d9033",
+        "qualification_execution.py": "f693b6ac373136ff920603311ba1843617c1f7ac01d1f6ae7fc0083111924dff",
+        "qualification_training.py": "190e7db8d37551718ac231055574f68b8d4d7a2d6a28201418afdb18e378b713",
+        "train_all_boundary_study.py": "c9e6d8ca215f107b5ebddbc7ec51a4667cd03dfb8fe33b616325a3d5f618178a",
+        "verify_all_boundary.py": "b093ed648b7969cdb0ac325781bb8500491f4dc83e9502d2343b067acbe6859a"
+      }
+    }
+  },
+  "schema": "hepta.risk-advantage.fit.v1",
+  "selection_file": "SELECTION.json",
+  "selection_sha256": "b462229e7892c586ab20580b0215f3a5042a7ef100026a7c427455c6a1b620a6"
+}

@@ -1,0 +1,124 @@
+--- V1/EXECUTION_CONTRACT.template.json
++++ V1R1/EXECUTION_CONTRACT.template.json
+@@ -7,7 +7,7 @@
+   "actual_python_path": null,
+   "argv_template": ["ACTUAL_PYTHON", "-I", "-B", "-S", "SOURCE/source/run_qualification.py", "--source-sha", "SOURCE_MANIFEST_SHA256", "--output", "NEW_ABSOLUTE_DIRECTORY"],
+   "root_sole_launcher": true,
+-  "request_namespace": "ndu-recursive-lr-exact-nine-29c21622-v1",
++  "request_namespace": "ndu-recursive-lr-exact-nine-29c21622-v1r1",
+   "normal_actual": null,
+   "work_seconds": 40,
+   "close_seconds": 10,
+--- V1/PROTOCOL_ZH.md
++++ V1R1/PROTOCOL_ZH.md
+@@ -40,6 +40,8 @@
+ 
+ 单进程work40s、close10s、绝对total50s；root normal建议60s。work handler先锁定并武装 `min(entry+50,expiry+10)` hard exit，再raise；finally不延长。关闭截止不可捕获，不允许ZIP unwind继续重I/O。
+ 
++V1R1 仅修 LR-B01：同一已固定 closing deadline 保持武装至最终 stdout 完整 print+flush，并在其前后各检查一次，随后直接 `os._exit(0/1)`。正常退出不撤销 timer，也不把解释器清理置于截止保护之外。若 stdout 阻塞或截止到达，仍由原 handler 非零硬退出；不补做新档或新 receipt。新 request namespace 为 `ndu-recursive-lr-exact-nine-29c21622-v1r1`，原 V1 不执行、不覆盖。
++
+ CPU soft25/hard30s、AS256MiB、RLIMIT_FSIZE10MiB、输出分区free≥64MiB。SIGXCPU默认终止；CPU/wall/storage截止只保证已有durable前缀，不保证完整receipt/ZIP。
+ 
+ 每frame≤65536B、最多84：84×65536=5,505,024B，小于6MiB journal门。单control≤512KiB，归档前≤16文件，raw总≤8MiB。ZIP_STORED≤10MiB，不以压缩率作预算。超门失败，不裁剪返回。
+--- V1/README_ZH.md
++++ V1R1/README_ZH.md
+@@ -1,4 +1,6 @@
+ # 递归 NDU：离散 law 与连续路径的局部梯度接口
++
++本目录为 V1R1 独立最小修版。原 V1 与其 LR-B01 HOLD 原件保留：唯一运行源码修订使原绝对 closing timer 持续覆盖最终 stdout 的序列化、print、flush，随后直接 `os._exit(0/1)`；不再撤销 timer 后进入普通解释器收尾。三份数学/资格模块、九组42请求及全部数值/资源门保持原字。它仍未执行候选，必须由 root 绑定本版 MF 与新 namespace 后启动。
+ 
+ 本独立新包已准备四个可运行标准库源和固定九组纯代数资格；作者只做源码与AST/compile检查，尚未执行任何候选函数。实际启动由root另行准入。
+ 
+--- V1/STATIC_SOURCE_ONLY.json
++++ V1R1/STATIC_SOURCE_ONLY.json
+@@ -7,9 +7,6 @@
+       "lines": 178,
+       "path": "source/exact_lr_algebra.py",
+       "sha256": "a0a0295d7ca725a1569d86fe9f836d06a59624148f88b0dfd8acd68de61f8a1c",
+-      "top_level_imports": [
+-        "from fractions import Fraction as F"
+-      ],
+       "warnings": []
+     },
+     {
+@@ -19,9 +16,6 @@
+       "lines": 46,
+       "path": "source/law_contract.py",
+       "sha256": "3abaafc61fa2f371a3af6419311579f4fa4811cbee3dbe92978bcf20181e0ce6",
+-      "top_level_imports": [
+-        "from exact_lr_algebra import simplex"
+-      ],
+       "warnings": []
+     },
+     {
+@@ -31,32 +25,23 @@
+       "lines": 194,
+       "path": "source/qualification.py",
+       "sha256": "ea518bb130066e70287b2aff7d74688f8ac30cb00840b5d766d96c678bd3229f",
+-      "top_level_imports": [
+-        "from fractions import Fraction as F",
+-        "import itertools",
+-        "import exact_lr_algebra as A",
+-        "from law_contract import validate_law_contract"
+-      ],
+       "warnings": []
+     },
+     {
+       "AST": true,
+-      "bytes": 9705,
++      "bytes": 9778,
+       "compile_only": true,
+-      "lines": 192,
++      "lines": 194,
+       "path": "source/run_qualification.py",
+-      "sha256": "a1172d8ab7d0a933ff9ac92f2ecf09e27701bf3a399635ee004cc8a7f268e08e",
+-      "top_level_imports": [
+-        "import argparse, hashlib, json, math, os, resource, signal, struct, sys, time, traceback, zipfile",
+-        "from fractions import Fraction",
+-        "from pathlib import Path"
+-      ],
++      "sha256": "8732e5aded493a5ce83bd199b72abd526c9d99e66958d85bb4f1cda2c97c59fb",
+       "warnings": []
+     }
+   ],
+   "actuals": null,
++  "all_original_math_and_matrix_bytes_unchanged": true,
+   "candidate_function_calls": 0,
+   "candidate_imports": 0,
++  "deadline_fixture_executions": 0,
+   "fixed_assertion_count": 32,
+   "fixed_expected_rejections": 8,
+   "fixed_frame_count": 84,
+@@ -64,9 +49,11 @@
+   "fixed_success_returns": 34,
+   "group_count": 9,
+   "interval_FD_model_target_native_sampling_calls": 0,
++  "minimal_runtime_change": "Final guarded print/flush and os._exit under the same absolute closing timer; no disarm",
+   "named_counts_basis": "manual source-loop expansion, not actual execution",
+-  "schema": "ndu.recursive-lr.static-source-only.v1",
+-  "source_bytes_current": 177015,
++  "original_V1_manifest_sha256": "23d591608b152944cfc2ce35b641307ad279ddcb48d7dd387209fe22ccdaa62e",
++  "schema": "ndu.recursive-lr.static-source-only.v1r1",
++  "source_and_provenance_AST_compile_only": 14,
+   "static_group_assertion_keys": [
+     {
+       "check_keys": [
+--- V1/source/run_qualification.py
++++ V1R1/source/run_qualification.py
+@@ -182,11 +182,13 @@
+             "actual_scope":"one new exact algebra qualification; no model/native/targets/sampling",
+             "no_automatic_retry":True}
+         write(out/"RECEIPT.original.json",receipt);d.check()
+-        signal.setitimer(signal.ITIMER_REAL,0)
++    # The original absolute closing deadline also covers stdout and shutdown.
++    d.check()
+     print(json.dumps({"passed":passed,"requests":None if counts is None else counts["requests"],
+                       "returns":None if counts is None else counts["returns"],
+-                      "expected_rejections":None if counts is None else counts["failures"]}))
+-    return 0 if passed else 1
++                      "expected_rejections":None if counts is None else counts["failures"]}),flush=True)
++    d.check()
++    os._exit(0 if passed else 1)
+ 
+ if __name__=="__main__":raise SystemExit(main())
+ 

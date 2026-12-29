@@ -1,0 +1,1234 @@
+--- a/codex-rs/hepta-ndu/src/covariance.rs
++++ b/codex-rs/hepta-ndu/src/covariance.rs
+@@ -28,6 +28,14 @@
+     moments: &ConditionalMomentsV1,
+     profile: &AdmittedCovarianceProfileV1,
+ ) -> Result<ZEstimateV1, CovarianceError> {
++    solve_backward_regression_with_factor(moments, profile).map(|(estimate, _)| estimate)
++}
++
++/// Internal reuse only: the public primal arithmetic and admission are unchanged.
++pub(crate) fn solve_backward_regression_with_factor(
++    moments: &ConditionalMomentsV1,
++    profile: &AdmittedCovarianceProfileV1,
++) -> Result<(ZEstimateV1, BackwardRegressionFactorV1), CovarianceError> {
+     let spec = &profile.specification;
+     let d = spec.driver_dimension;
+     let u = spec.utility_dimension;
+@@ -200,15 +208,103 @@
+     {
+         bytes.extend_from_slice(&value.to_bits().to_be_bytes());
+     }
+-    Ok(ZEstimateV1 {
+-        z,
+-        covariance_profile_digest: profile.digest,
+-        condition_estimate,
+-        increment_eigenvalue_lower_estimate: eigenvalue_floor,
+-        maximum_relative_residual,
+-        evidence_digest: Digest32::of_bytes(&bytes),
+-        authority: AuthorityPosture::DENY_ALL,
+-    })
++    Ok((
++        ZEstimateV1 {
++            z,
++            covariance_profile_digest: profile.digest,
++            condition_estimate,
++            increment_eigenvalue_lower_estimate: eigenvalue_floor,
++            maximum_relative_residual,
++            evidence_digest: Digest32::of_bytes(&bytes),
++            authority: AuthorityPosture::DENY_ALL,
++        },
++        BackwardRegressionFactorV1 {
++            factor,
++            covariance: moments.covariance.clone(),
++            covariance_time,
++            scale,
++            matrix_norm,
++            maximum_relative_residual: spec.maximum_relative_residual,
++        },
++    ))
++}
++
++/// Immutable factor captured from the same admitted primal solve.
++/// This is private to the crate and is not a ConditionalMoments provenance claim.
++#[derive(Clone, Debug)]
++pub(crate) struct BackwardRegressionFactorV1 {
++    factor: Vec<Vec<f64>>,
++    covariance: Vec<Vec<f64>>,
++    covariance_time: f64,
++    scale: f64,
++    matrix_norm: f64,
++    maximum_relative_residual: f64,
++}
++
++impl BackwardRegressionFactorV1 {
++    /// Solve rows X C = rhs in original increment units using the primal factor.
++    /// Derivative right sides are not masqueraded as new ConditionalMomentsV1.
++    pub(crate) fn solve_increment_rows(
++        &self,
++        rows: &[Vec<f64>],
++        maximum_absolute_solution: f64,
++    ) -> Result<(Vec<Vec<f64>>, f64), CovarianceError> {
++        let d = self.factor.len();
++        if !(1..=8).contains(&rows.len()) || rows.iter().any(|row| row.len() != d) {
++            return Err(CovarianceError::Dimension);
++        }
++        if !maximum_absolute_solution.is_finite() || maximum_absolute_solution <= 0.0 {
++            return Err(CovarianceError::InvalidProfile);
++        }
++        let mut solutions = Vec::with_capacity(rows.len());
++        let mut maximum_relative_residual: f64 = 0.0;
++        for row in rows {
++            if row.iter().any(|value| !value.is_finite()) {
++                return Err(CovarianceError::NonFinite);
++            }
++            // Same unit conversion and operation order as the admitted primal.
++            let rhs: Vec<f64> = row
++                .iter()
++                .map(|value| value / self.covariance_time / self.scale)
++                .collect();
++            if rhs.iter().any(|value| !value.is_finite()) {
++                return Err(CovarianceError::Arithmetic);
++            }
++            let solution = factor_solve(&self.factor, rhs.clone())?;
++            if solution
++                .iter()
++                .any(|value| value.abs() > maximum_absolute_solution)
++            {
++                return Err(CovarianceError::CoefficientBound);
++            }
++            let mut residual: f64 = 0.0;
++            for (j, expected) in rhs.iter().enumerate() {
++                let prediction: f64 = solution
++                    .iter()
++                    .enumerate()
++                    .map(|(i, value)| value * (self.covariance[i][j] / self.scale))
++                    .sum();
++                residual = residual.max((prediction - expected).abs());
++            }
++            let z_norm = solution.iter().map(|v| v.abs()).fold(0.0, f64::max);
++            let b_norm = rhs.iter().map(|v| v.abs()).fold(0.0, f64::max);
++            let denominator = z_norm * self.matrix_norm + b_norm;
++            let relative = if denominator == 0.0 {
++                0.0
++            } else {
++                residual / denominator
++            };
++            if !relative.is_finite() {
++                return Err(CovarianceError::Arithmetic);
++            }
++            maximum_relative_residual = maximum_relative_residual.max(relative);
++            solutions.push(solution);
++        }
++        if maximum_relative_residual > self.maximum_relative_residual {
++            return Err(CovarianceError::Residual);
++        }
++        Ok((solutions, maximum_relative_residual))
++    }
+ }
+ 
+ fn validate_value(value: f64, bound: f64) -> Result<(), CovarianceError> {
+--- a/codex-rs/hepta-ndu/src/lib.rs
++++ b/codex-rs/hepta-ndu/src/lib.rs
+@@ -18,6 +18,7 @@
+ mod evaluator;
+ mod feedback_generation;
+ mod feedback_generation_protocol;
++mod finite_law_sensitivity;
+ mod fixed;
+ mod generation_rollout;
+ mod group;
+@@ -74,6 +75,15 @@
+ pub use feedback_generation::FeedbackPhaseV1;
+ pub use feedback_generation::FeedbackSnapshotV1;
+ pub use feedback_generation_protocol::run_feedback_generation_protocol;
++pub use finite_law_sensitivity::FiniteLawAtomDirectionV1;
++pub use finite_law_sensitivity::FiniteLawCotangentV1;
++pub use finite_law_sensitivity::FiniteLawJvpV1;
++pub use finite_law_sensitivity::FiniteLawLinearizationV1;
++pub use finite_law_sensitivity::FiniteLawMomentDirectionV1;
++pub use finite_law_sensitivity::FiniteLawSensitivityBoundsV1;
++pub use finite_law_sensitivity::FiniteLawSensitivityErrorV1;
++pub use finite_law_sensitivity::FiniteLawVjpV1;
++pub use finite_law_sensitivity::linearize_finite_conditional_law_v1;
+ pub use fixed::mul_q32_ties_even;
+ pub use generation_rollout::GENERATION_ROLLOUT_MAX_BYTES;
+ pub use generation_rollout::GenerationRolloutError;
+--- a/codex-rs/hepta-ndu/src/finite_law_sensitivity.rs
++++ b/codex-rs/hepta-ndu/src/finite_law_sensitivity.rs
+@@ -0,0 +1,593 @@
++//! Local analytic JVP/VJP of an explicitly weighted finite population law.
++//! This is an f64 numerical shadow, not AD of rounding or production authority.
++
++use crate::AdmittedCovarianceProfileV1;
++use crate::ConditionalMomentsV1;
++use crate::CovarianceConventionV1;
++use crate::CovarianceError;
++use crate::FiniteConditionalLawAtomV1;
++use crate::FiniteConditionalLawErrorV1;
++use crate::FiniteConditionalLawReceiptV1;
++use crate::ZEstimateV1;
++use crate::conditional_moments::duration_seconds;
++use crate::covariance::BackwardRegressionFactorV1;
++use crate::covariance::solve_backward_regression_with_factor;
++use crate::estimate_finite_conditional_law_moments_v1;
++use codex_hepta_types::AuthorityPosture;
++use codex_hepta_types::Digest32;
++use std::error::Error;
++use std::fmt;
++
++const MAX_SENSITIVITY_BOUND: f64 = 1e12;
++
++#[derive(Clone, Copy, Debug, PartialEq)]
++pub struct FiniteLawSensitivityBoundsV1 {
++    /// Independent units: raw-weight/increment/utility/time directions and seeds.
++    pub maximum_absolute_direction: f64,
++    /// All returned tangent/cotangent components and intermediate linear solves.
++    pub maximum_absolute_output: f64,
++}
++
++#[derive(Clone, Debug, PartialEq)]
++pub struct FiniteLawAtomDirectionV1 {
++    pub raw_weight: f64,
++    pub increment: Vec<f64>,
++    pub utility: Vec<f64>,
++}
++
++#[derive(Clone, Debug, PartialEq)]
++pub struct FiniteLawMomentDirectionV1 {
++    pub mean_increment: Vec<f64>,
++    pub mean_utility: Vec<f64>,
++    /// Same storage convention as the primal: C or C/h.
++    pub covariance: Vec<Vec<f64>>,
++    /// Always the increment cross moment B.
++    pub cross_moment: Vec<Vec<f64>>,
++}
++
++#[derive(Clone, Debug, PartialEq)]
++pub struct FiniteLawCotangentV1 {
++    pub mean_increment: Vec<f64>,
++    pub mean_utility: Vec<f64>,
++    /// Cotangent of the stored covariance C or C/h.
++    pub covariance: Vec<Vec<f64>>,
++    /// Cotangent of the increment cross moment B.
++    pub cross_moment: Vec<Vec<f64>>,
++    /// Cotangent of original-increment Z.
++    pub z: Vec<Vec<f64>>,
++}
++
++#[derive(Clone, Debug, PartialEq)]
++pub struct FiniteLawJvpV1 {
++    pub moments: FiniteLawMomentDirectionV1,
++    pub z: Vec<Vec<f64>>,
++    pub duration_seconds_direction: f64,
++    pub maximum_relative_linear_residual: f64,
++    pub primal_law_digest: Digest32,
++    pub primal_estimate_digest: Digest32,
++    pub direction_digest: Digest32,
++    pub authority: AuthorityPosture,
++}
++
++#[derive(Clone, Debug, PartialEq)]
++pub struct FiniteLawVjpV1 {
++    pub atoms: Vec<FiniteLawAtomDirectionV1>,
++    /// Explicit storage-time cotangent only. Physical x/y/p(h) chain is upstream.
++    pub duration_seconds: f64,
++    pub maximum_relative_linear_residual: f64,
++    pub primal_law_digest: Digest32,
++    pub primal_estimate_digest: Digest32,
++    pub seed_digest: Digest32,
++    pub authority: AuthorityPosture,
++}
++
++#[derive(Clone, Copy, Debug, Eq, PartialEq)]
++pub enum FiniteLawSensitivityErrorV1 {
++    Law(FiniteConditionalLawErrorV1),
++    Covariance(CovarianceError),
++    InvalidBounds,
++    Dimension,
++    NonFinite,
++    DirectionBound,
++    OutputBound,
++    SupportChange,
++    ScaledDirectionUnderflow,
++    Arithmetic,
++}
++impl From<FiniteConditionalLawErrorV1> for FiniteLawSensitivityErrorV1 {
++    fn from(error: FiniteConditionalLawErrorV1) -> Self {
++        Self::Law(error)
++    }
++}
++impl From<CovarianceError> for FiniteLawSensitivityErrorV1 {
++    fn from(error: CovarianceError) -> Self {
++        Self::Covariance(error)
++    }
++}
++impl fmt::Display for FiniteLawSensitivityErrorV1 {
++    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
++        write!(f, "{self:?}")
++    }
++}
++impl Error for FiniteLawSensitivityErrorV1 {}
++
++/// Immutable, crate-constructed snapshot. No caller-supplied moment/factor pair.
++/// Matching numeric digests do not authenticate a learned conditional law.
++#[derive(Clone, Debug)]
++pub struct FiniteLawLinearizationV1 {
++    atoms: Vec<FiniteConditionalLawAtomV1>,
++    moments: ConditionalMomentsV1,
++    law_receipt: FiniteConditionalLawReceiptV1,
++    estimate: ZEstimateV1,
++    factor: BackwardRegressionFactorV1,
++    convention: CovarianceConventionV1,
++    duration_seconds: f64,
++    bounds: FiniteLawSensitivityBoundsV1,
++}
++
++/// Build the existing weighted primal and its original full-rank solve exactly
++/// once. The same factor is retained for subsequent JVPs/VJPs. Nothing is
++/// registered with RunStart, artifact selection, scheduling or a consumer.
++pub fn linearize_finite_conditional_law_v1(
++    atoms: &[FiniteConditionalLawAtomV1],
++    source_digest: Digest32,
++    profile: &AdmittedCovarianceProfileV1,
++    bounds: FiniteLawSensitivityBoundsV1,
++) -> Result<FiniteLawLinearizationV1, FiniteLawSensitivityErrorV1> {
++    for value in [
++        bounds.maximum_absolute_direction,
++        bounds.maximum_absolute_output,
++    ] {
++        if !value.is_finite() || value <= 0.0 || value > MAX_SENSITIVITY_BOUND {
++            return Err(FiniteLawSensitivityErrorV1::InvalidBounds);
++        }
++    }
++    let (moments, law_receipt) =
++        estimate_finite_conditional_law_moments_v1(atoms, source_digest, profile)?;
++    let (estimate, factor) = solve_backward_regression_with_factor(&moments, profile)?;
++    let duration_seconds = duration_seconds(moments.duration_micros)?;
++    Ok(FiniteLawLinearizationV1 {
++        atoms: atoms.to_vec(),
++        moments,
++        law_receipt,
++        estimate,
++        factor,
++        convention: profile.specification.convention,
++        duration_seconds,
++        bounds,
++    })
++}
++
++impl FiniteLawLinearizationV1 {
++    #[must_use]
++    pub fn moments(&self) -> &ConditionalMomentsV1 {
++        &self.moments
++    }
++
++    #[must_use]
++    pub fn law_receipt(&self) -> &FiniteConditionalLawReceiptV1 {
++        &self.law_receipt
++    }
++
++    #[must_use]
++    pub fn estimate(&self) -> &ZEstimateV1 {
++        &self.estimate
++    }
++
++    #[must_use]
++    pub fn zero_cotangent(&self) -> FiniteLawCotangentV1 {
++        let (d, u) = self.dimensions();
++        FiniteLawCotangentV1 {
++            mean_increment: vec![0.0; d],
++            mean_utility: vec![0.0; u],
++            covariance: vec![vec![0.0; d]; d],
++            cross_moment: vec![vec![0.0; d]; u],
++            z: vec![vec![0.0; d]; u],
++        }
++    }
++
++    /// Real analytic tangent evaluated with ordinary f64 arithmetic.
++    ///
++    /// The input is a fixed-support tangent. A zero primal mass requires a zero
++    /// raw-weight direction; one-sided support changes are not this V1 contract.
++    /// The separate real-time direction is not a derivative of integer micros.
++    pub fn jvp(
++        &self,
++        directions: &[FiniteLawAtomDirectionV1],
++        duration_seconds_direction: f64,
++    ) -> Result<FiniteLawJvpV1, FiniteLawSensitivityErrorV1> {
++        let (d, u) = self.dimensions();
++        if directions.len() != self.atoms.len() {
++            return Err(FiniteLawSensitivityErrorV1::Dimension);
++        }
++        self.input(duration_seconds_direction)?;
++        let mut scaled_directions = Vec::with_capacity(directions.len());
++        let mut scaled_total_direction = Sum::default();
++        for (atom, direction) in self.atoms.iter().zip(directions) {
++            if direction.increment.len() != d || direction.utility.len() != u {
++                return Err(FiniteLawSensitivityErrorV1::Dimension);
++            }
++            self.input(direction.raw_weight)?;
++            for value in direction.increment.iter().chain(&direction.utility) {
++                self.input(*value)?;
++            }
++            if atom.weight == 0.0 && direction.raw_weight != 0.0 {
++                return Err(FiniteLawSensitivityErrorV1::SupportChange);
++            }
++            let scaled = finite(direction.raw_weight / self.law_receipt.maximum_weight)?;
++            if direction.raw_weight != 0.0 && scaled == 0.0 {
++                return Err(FiniteLawSensitivityErrorV1::ScaledDirectionUnderflow);
++            }
++            scaled_total_direction.add(scaled)?;
++            scaled_directions.push(scaled);
++        }
++        let total_direction = scaled_total_direction.finish()?;
++        // The maximum weight is a fixed numeric scale at this primal point.
++        // Differentiate raw p_i = w_i / W. If the scale itself were varied,
++        // its derivative cancels from this quotient; do not add a max-branch term.
++        let p = &self.law_receipt.normalized_weights;
++        let mut dp = Vec::with_capacity(p.len());
++        for (probability, scaled) in p.iter().zip(&scaled_directions) {
++            dp.push(finite(
++                finite(*scaled - product(*probability, total_direction)?)?
++                    / self.law_receipt.scaled_total_weight,
++            )?);
++        }
++        let (a, b) = self.centered()?;
++        let mut dmu = vec![0.0; d];
++        let mut dnu = vec![0.0; u];
++        for (j, value) in dmu.iter_mut().enumerate() {
++            let mut sum = Sum::default();
++            for i in 0..p.len() {
++                sum.add(product(dp[i], a[i][j])?)?;
++                sum.add(product(p[i], directions[i].increment[j])?)?;
++            }
++            *value = self.output(sum.finish()?)?;
++        }
++        for (j, value) in dnu.iter_mut().enumerate() {
++            let mut sum = Sum::default();
++            for i in 0..p.len() {
++                sum.add(product(dp[i], b[i][j])?)?;
++                sum.add(product(p[i], directions[i].utility[j])?)?;
++            }
++            *value = self.output(sum.finish()?)?;
++        }
++        let mut dc = vec![vec![0.0; d]; d];
++        for j in 0..d {
++            for k in 0..=j {
++                let mut sum = Sum::default();
++                for i in 0..p.len() {
++                    sum.add(product(dp[i], product(a[i][j], a[i][k])?)?)?;
++                    let changing_x = finite(
++                        product(directions[i].increment[j], a[i][k])?
++                            + product(a[i][j], directions[i].increment[k])?,
++                    )?;
++                    sum.add(product(p[i], changing_x)?)?;
++                }
++                let value = self.output(sum.finish()?)?;
++                dc[j][k] = value;
++                dc[k][j] = value;
++            }
++        }
++        let mut db = vec![vec![0.0; d]; u];
++        for (j, row) in db.iter_mut().enumerate() {
++            for (k, value) in row.iter_mut().enumerate() {
++                let mut sum = Sum::default();
++                for i in 0..p.len() {
++                    sum.add(product(dp[i], product(b[i][j], a[i][k])?)?)?;
++                    let changing_xy = finite(
++                        product(directions[i].utility[j], a[i][k])?
++                            + product(b[i][j], directions[i].increment[k])?,
++                    )?;
++                    sum.add(product(p[i], changing_xy)?)?;
++                }
++                *value = self.output(sum.finish()?)?;
++            }
++        }
++        let mut rhs = db.clone();
++        for j in 0..u {
++            for k in 0..d {
++                let mut sum = Sum::default();
++                for l in 0..d {
++                    sum.add(product(self.estimate.z[j][l], dc[l][k])?)?;
++                }
++                rhs[j][k] = finite(db[j][k] - sum.finish()?)?;
++            }
++        }
++        let (z, maximum_relative_linear_residual) = self
++            .factor
++            .solve_increment_rows(&rhs, self.bounds.maximum_absolute_output)?;
++        let mut stored_covariance_direction = dc;
++        if self.convention == CovarianceConventionV1::RatePerSecond {
++            for j in 0..d {
++                for k in 0..d {
++                    stored_covariance_direction[j][k] = self.output(finite(
++                        stored_covariance_direction[j][k] / self.duration_seconds
++                            - product(self.moments.covariance[j][k], duration_seconds_direction)?
++                                / self.duration_seconds,
++                    )?)?;
++                }
++            }
++        }
++        let mut words = Vec::new();
++        words.push(duration_seconds_direction);
++        for direction in directions {
++            words.push(direction.raw_weight);
++            words.extend_from_slice(&direction.increment);
++            words.extend_from_slice(&direction.utility);
++        }
++        Ok(FiniteLawJvpV1 {
++            moments: FiniteLawMomentDirectionV1 {
++                mean_increment: dmu,
++                mean_utility: dnu,
++                covariance: stored_covariance_direction,
++                cross_moment: db,
++            },
++            z,
++            duration_seconds_direction,
++            maximum_relative_linear_residual,
++            primal_law_digest: self.law_receipt.law_digest,
++            primal_estimate_digest: self.estimate.evidence_digest,
++            direction_digest: self.evidence(b"hepta.ndu.finite-law.jvp.v1\0", &words),
++            authority: AuthorityPosture::DENY_ALL,
++        })
++    }
++
++    /// Cotangents of mean_x, mean_y, stored covariance, increment B, and Z.
++    /// Seeds are held fixed by this local VJP; other C0/state paths are added
++    /// once by the existing outer reverse graph. This is not a Hessian API.
++    pub fn vjp(
++        &self,
++        seed: &FiniteLawCotangentV1,
++    ) -> Result<FiniteLawVjpV1, FiniteLawSensitivityErrorV1> {
++        let (d, u) = self.dimensions();
++        if seed.mean_increment.len() != d
++            || seed.mean_utility.len() != u
++            || seed.covariance.len() != d
++            || seed.cross_moment.len() != u
++            || seed.z.len() != u
++            || seed
++                .covariance
++                .iter()
++                .chain(&seed.cross_moment)
++                .chain(&seed.z)
++                .any(|row| row.len() != d)
++        {
++            return Err(FiniteLawSensitivityErrorV1::Dimension);
++        }
++        let words: Vec<f64> = seed
++            .mean_increment
++            .iter()
++            .chain(&seed.mean_utility)
++            .chain(seed.covariance.iter().flatten())
++            .chain(seed.cross_moment.iter().flatten())
++            .chain(seed.z.iter().flatten())
++            .copied()
++            .collect();
++        for value in &words {
++            self.input(*value)?;
++        }
++        let (k, maximum_relative_linear_residual) = self
++            .factor
++            .solve_increment_rows(&seed.z, self.bounds.maximum_absolute_output)?;
++        let time = match self.convention {
++            CovarianceConventionV1::Increment => 1.0,
++            CovarianceConventionV1::RatePerSecond => self.duration_seconds,
++        };
++        let mut unsym_a = vec![vec![0.0; d]; d];
++        for i in 0..d {
++            for j in 0..d {
++                let mut sum = Sum::default();
++                for l in 0..u {
++                    sum.add(product(self.estimate.z[l][i], k[l][j])?)?;
++                }
++                unsym_a[i][j] = finite(seed.covariance[i][j] / time - sum.finish()?)?;
++            }
++        }
++        let mut a_bar = vec![vec![0.0; d]; d];
++        for i in 0..d {
++            for j in 0..=i {
++                let value = finite(finite(unsym_a[i][j] + unsym_a[j][i])? / 2.0)?;
++                a_bar[i][j] = value;
++                a_bar[j][i] = value;
++            }
++        }
++        let mut b_bar = seed.cross_moment.clone();
++        for i in 0..u {
++            for j in 0..d {
++                b_bar[i][j] = finite(b_bar[i][j] + k[i][j])?;
++            }
++        }
++        let (a, b) = self.centered()?;
++        let p = &self.law_receipt.normalized_weights;
++        let mut bar_p = Vec::with_capacity(p.len());
++        let mut result_atoms = Vec::with_capacity(p.len());
++        for i in 0..p.len() {
++            let mut aa = vec![0.0; d];
++            let mut da = vec![0.0; u];
++            let mut dtb = vec![0.0; d];
++            for j in 0..d {
++                let mut s = Sum::default();
++                for l in 0..d {
++                    s.add(product(a_bar[j][l], a[i][l])?)?;
++                }
++                aa[j] = s.finish()?;
++                let mut s = Sum::default();
++                for l in 0..u {
++                    s.add(product(b_bar[l][j], b[i][l])?)?;
++                }
++                dtb[j] = s.finish()?;
++            }
++            for j in 0..u {
++                let mut s = Sum::default();
++                for l in 0..d {
++                    s.add(product(b_bar[j][l], a[i][l])?)?;
++                }
++                da[j] = s.finish()?;
++            }
++            let mut bp = Sum::default();
++            for j in 0..d {
++                bp.add(product(a[i][j], aa[j])?)?;
++                bp.add(product(seed.mean_increment[j], a[i][j])?)?;
++            }
++            for j in 0..u {
++                bp.add(product(b[i][j], da[j])?)?;
++                bp.add(product(seed.mean_utility[j], b[i][j])?)?;
++            }
++            bar_p.push(bp.finish()?);
++            let mut increment = Vec::with_capacity(d);
++            for j in 0..d {
++                increment.push(self.output(product(
++                    p[i],
++                    finite(finite(product(2.0, aa[j])? + dtb[j])? + seed.mean_increment[j])?,
++                )?)?);
++            }
++            let mut utility = Vec::with_capacity(u);
++            for j in 0..u {
++                utility.push(self.output(product(p[i], finite(da[j] + seed.mean_utility[j])?)?)?);
++            }
++            result_atoms.push(FiniteLawAtomDirectionV1 {
++                raw_weight: 0.0,
++                increment,
++                utility,
++            });
++        }
++        let mut mean_bp = Sum::default();
++        for (pi, value) in p.iter().zip(&bar_p) {
++            mean_bp.add(product(*pi, *value)?)?;
++        }
++        let mean_bp = mean_bp.finish()?;
++        for (atom, value) in result_atoms.iter_mut().zip(&bar_p) {
++            let numerator = finite(*value - mean_bp)?;
++            atom.raw_weight = self.output(finite(
++                numerator / self.law_receipt.scaled_total_weight / self.law_receipt.maximum_weight,
++            )?)?;
++            if numerator != 0.0 && atom.raw_weight == 0.0 {
++                return Err(FiniteLawSensitivityErrorV1::ScaledDirectionUnderflow);
++            }
++        }
++        let mut duration_bar = Sum::default();
++        if self.convention == CovarianceConventionV1::RatePerSecond {
++            for i in 0..d {
++                for j in 0..d {
++                    duration_bar.add(finite(
++                        -product(seed.covariance[i][j], self.moments.covariance[i][j])?
++                            / self.duration_seconds,
++                    )?)?;
++                }
++            }
++        }
++        Ok(FiniteLawVjpV1 {
++            atoms: result_atoms,
++            duration_seconds: self.output(duration_bar.finish()?)?,
++            maximum_relative_linear_residual,
++            primal_law_digest: self.law_receipt.law_digest,
++            primal_estimate_digest: self.estimate.evidence_digest,
++            seed_digest: self.evidence(b"hepta.ndu.finite-law.vjp.v1\0", &words),
++            authority: AuthorityPosture::DENY_ALL,
++        })
++    }
++
++    fn dimensions(&self) -> (usize, usize) {
++        (
++            self.moments.mean_increment.len(),
++            self.moments.mean_utility.len(),
++        )
++    }
++
++    fn centered(&self) -> Result<(Vec<Vec<f64>>, Vec<Vec<f64>>), FiniteLawSensitivityErrorV1> {
++        let mut a = Vec::with_capacity(self.atoms.len());
++        let mut b = Vec::with_capacity(self.atoms.len());
++        for atom in &self.atoms {
++            a.push(
++                atom.sample
++                    .increment
++                    .iter()
++                    .zip(&self.moments.mean_increment)
++                    .map(|(v, mean)| finite(*v - mean))
++                    .collect::<Result<Vec<_>, _>>()?,
++            );
++            b.push(
++                atom.sample
++                    .utility
++                    .iter()
++                    .zip(&self.moments.mean_utility)
++                    .map(|(v, mean)| finite(*v - mean))
++                    .collect::<Result<Vec<_>, _>>()?,
++            );
++        }
++        Ok((a, b))
++    }
++
++    fn input(&self, value: f64) -> Result<(), FiniteLawSensitivityErrorV1> {
++        if !value.is_finite() {
++            return Err(FiniteLawSensitivityErrorV1::NonFinite);
++        }
++        if value.abs() > self.bounds.maximum_absolute_direction {
++            return Err(FiniteLawSensitivityErrorV1::DirectionBound);
++        }
++        Ok(())
++    }
++
++    fn output(&self, value: f64) -> Result<f64, FiniteLawSensitivityErrorV1> {
++        let value = finite(value)?;
++        if value.abs() > self.bounds.maximum_absolute_output {
++            return Err(FiniteLawSensitivityErrorV1::OutputBound);
++        }
++        Ok(value)
++    }
++
++    fn evidence(&self, label: &[u8], words: &[f64]) -> Digest32 {
++        let mut bytes = label.to_vec();
++        bytes.extend_from_slice(self.law_receipt.law_digest.as_array());
++        bytes.extend_from_slice(self.estimate.evidence_digest.as_array());
++        for value in [
++            self.bounds.maximum_absolute_direction,
++            self.bounds.maximum_absolute_output,
++        ]
++        .iter()
++        .chain(words)
++        {
++            bytes.extend_from_slice(&value.to_bits().to_be_bytes());
++        }
++        Digest32::of_bytes(&bytes)
++    }
++}
++
++#[derive(Clone, Copy, Default)]
++struct Sum {
++    sum: f64,
++    correction: f64,
++}
++impl Sum {
++    fn add(&mut self, value: f64) -> Result<(), FiniteLawSensitivityErrorV1> {
++        let next = finite(self.sum + value)?;
++        let correction = if self.sum.abs() >= value.abs() {
++            (self.sum - next) + value
++        } else {
++            (value - next) + self.sum
++        };
++        self.correction = finite(self.correction + correction)?;
++        self.sum = next;
++        Ok(())
++    }
++
++    fn finish(self) -> Result<f64, FiniteLawSensitivityErrorV1> {
++        finite(self.sum + self.correction)
++    }
++}
++
++fn finite(value: f64) -> Result<f64, FiniteLawSensitivityErrorV1> {
++    if value.is_finite() {
++        Ok(value)
++    } else {
++        Err(FiniteLawSensitivityErrorV1::Arithmetic)
++    }
++}
++fn product(left: f64, right: f64) -> Result<f64, FiniteLawSensitivityErrorV1> {
++    finite(left * right)
++}
++
++#[cfg(test)]
++#[path = "finite_law_sensitivity_tests.rs"]
++mod tests;
+--- a/codex-rs/hepta-ndu/src/finite_law_sensitivity_tests.rs
++++ b/codex-rs/hepta-ndu/src/finite_law_sensitivity_tests.rs
+@@ -0,0 +1,479 @@
++use super::*;
++use crate::ConditionalMomentSampleV1;
++use crate::NduCovarianceProfileV1;
++use crate::admit_covariance_profile;
++use crate::solve_backward_regression;
++
++// Fixed before execution. Expected fractions come from the independent exact
++// polynomial verification, not from this Rust implementation.
++const TOL: f64 = 2e-12;
++fn checked<T: std::fmt::Debug, E: std::fmt::Debug>(result: Result<T, E>) -> T {
++    eprintln!("COMPLETE_RETURN {result:?}");
++    match result {
++        Ok(value) => value,
++        Err(error) => panic!("sensitivity fixture: {error:?}"),
++    }
++}
++fn rejected<T: std::fmt::Debug>(
++    result: Result<T, FiniteLawSensitivityErrorV1>,
++    expected: FiniteLawSensitivityErrorV1,
++) {
++    eprintln!("COMPLETE_RETURN {result:?}");
++    assert_eq!(result.err(), Some(expected));
++}
++fn close(actual: f64, expected: f64) {
++    eprintln!("EXACT_EXPECTATION actual={actual:?} expected={expected:?}");
++    assert!(
++        (actual - expected).abs() <= TOL,
++        "{actual:?} != {expected:?}"
++    );
++}
++fn matrix_close(actual: &[Vec<f64>], expected: &[Vec<f64>]) {
++    assert_eq!(actual.len(), expected.len());
++    for (a, b) in actual.iter().zip(expected) {
++        assert_eq!(a.len(), b.len());
++        for (x, y) in a.iter().zip(b) {
++            close(*x, *y);
++        }
++    }
++}
++fn profile(d: usize, u: usize, convention: CovarianceConventionV1) -> AdmittedCovarianceProfileV1 {
++    checked(admit_covariance_profile(NduCovarianceProfileV1 {
++        units_digest: Digest32::of_bytes(b"finite-law-sensitivity-fixed-units"),
++        driver_dimension: d,
++        utility_dimension: u,
++        convention,
++        minimum_increment_eigenvalue: 1e-12,
++        maximum_condition: 1e6,
++        maximum_absolute_sample: 1e6,
++        maximum_absolute_z: 1e6,
++        maximum_relative_residual: 1e-10,
++    }))
++}
++fn bounds() -> FiniteLawSensitivityBoundsV1 {
++    FiniteLawSensitivityBoundsV1 {
++        maximum_absolute_direction: 1e12,
++        maximum_absolute_output: 1e12,
++    }
++}
++fn atom(weight: f64, x: Vec<f64>, y: Vec<f64>) -> FiniteConditionalLawAtomV1 {
++    FiniteConditionalLawAtomV1 {
++        weight,
++        sample: ConditionalMomentSampleV1 {
++            conditioning_digest: Digest32::of_bytes(b"fixed-pre-boundary-finite-law"),
++            duration_micros: 500_000,
++            increment: x,
++            utility: y,
++        },
++    }
++}
++fn scalar() -> (
++    Vec<FiniteConditionalLawAtomV1>,
++    Vec<FiniteLawAtomDirectionV1>,
++) {
++    (
++        vec![
++            atom(1.0, vec![-1.0], vec![7.0 / 8.0]),
++            atom(2.0, vec![0.0], vec![-3.0 / 8.0]),
++            atom(1.0, vec![2.0], vec![27.0 / 8.0]),
++        ],
++        vec![
++            FiniteLawAtomDirectionV1 {
++                raw_weight: 1.0,
++                increment: vec![1.0],
++                utility: vec![-9.0 / 8.0],
++            },
++            FiniteLawAtomDirectionV1 {
++                raw_weight: -1.0,
++                increment: vec![0.5],
++                utility: vec![-15.0 / 8.0],
++            },
++            FiniteLawAtomDirectionV1 {
++                raw_weight: 2.0,
++                increment: vec![-1.0],
++                utility: vec![-5.0 / 4.0],
++            },
++        ],
++    )
++}
++fn linearize(
++    atoms: &[FiniteConditionalLawAtomV1],
++    p: &AdmittedCovarianceProfileV1,
++) -> FiniteLawLinearizationV1 {
++    checked(linearize_finite_conditional_law_v1(
++        atoms,
++        Digest32::of_bytes(b"frozen-exact-polynomial-example"),
++        p,
++        bounds(),
++    ))
++}
++fn zeros(atoms: &[FiniteConditionalLawAtomV1]) -> Vec<FiniteLawAtomDirectionV1> {
++    atoms
++        .iter()
++        .map(|a| FiniteLawAtomDirectionV1 {
++            raw_weight: 0.0,
++            increment: vec![0.0; a.sample.increment.len()],
++            utility: vec![0.0; a.sample.utility.len()],
++        })
++        .collect()
++}
++fn inner(a: &[Vec<f64>], b: &[Vec<f64>]) -> f64 {
++    a.iter()
++        .zip(b)
++        .flat_map(|(a, b)| a.iter().zip(b).map(|(x, y)| x * y))
++        .sum()
++}
++fn pair_atoms(bars: &FiniteLawVjpV1, dirs: &[FiniteLawAtomDirectionV1], dh: f64) -> f64 {
++    let mut out = bars.duration_seconds * dh;
++    for (a, b) in bars.atoms.iter().zip(dirs) {
++        out += a.raw_weight * b.raw_weight;
++        out += a
++            .increment
++            .iter()
++            .zip(&b.increment)
++            .map(|(x, y)| x * y)
++            .sum::<f64>();
++        out += a
++            .utility
++            .iter()
++            .zip(&b.utility)
++            .map(|(x, y)| x * y)
++            .sum::<f64>();
++    }
++    out
++}
++#[test]
++fn nonuniform_scalar_jvp_matches_independent_fraction_oracle() {
++    let (atoms, dirs) = scalar();
++    let tape = linearize(&atoms, &profile(1, 1, CovarianceConventionV1::Increment));
++    let result = checked(tape.jvp(&dirs, 0.25));
++    close(tape.moments().mean_increment[0], 1.0 / 4.0);
++    close(tape.moments().mean_utility[0], 7.0 / 8.0);
++    close(tape.moments().covariance[0][0], 19.0 / 16.0);
++    close(tape.moments().cross_moment[0][0], 5.0 / 4.0);
++    close(tape.estimate().z[0][0], 20.0 / 19.0);
++    close(result.moments.mean_increment[0], 7.0 / 8.0);
++    close(result.moments.mean_utility[0], 1.0 / 32.0);
++    close(result.moments.covariance[0][0], -5.0 / 16.0);
++    close(result.moments.cross_moment[0][0], 75.0 / 128.0);
++    close(result.z[0][0], 2225.0 / 2888.0);
++}
++#[test]
++fn four_direction_channels_and_common_fee_are_distinct() {
++    let (atoms, full) = scalar();
++    let p = profile(1, 1, CovarianceConventionV1::Increment);
++    let tape = linearize(&atoms, &p);
++    let continuation = [-1.0, -2.0, -1.0];
++    let negative_fee = [-1.0 / 8.0, 1.0 / 8.0, -1.0 / 4.0];
++    let expected = [125.0 / 1444.0, 235.0 / 361.0, 2.0 / 19.0, -11.0 / 152.0];
++    let mut sum = 0.0;
++    for channel in 0..4 {
++        let mut dirs = zeros(&atoms);
++        for i in 0..dirs.len() {
++            match channel {
++                0 => dirs[i].raw_weight = full[i].raw_weight,
++                1 => dirs[i].increment = full[i].increment.clone(),
++                2 => dirs[i].utility[0] = continuation[i],
++                3 => dirs[i].utility[0] = negative_fee[i],
++                _ => unreachable!(),
++            }
++        }
++        let result = checked(tape.jvp(&dirs, 0.0));
++        close(result.z[0][0], expected[channel]);
++        assert!(result.z[0][0].abs() > 1e-3);
++        sum += result.z[0][0];
++    }
++    close(sum, 2225.0 / 2888.0);
++    let mut shifted = atoms.clone();
++    let mut shifted_direction = full.clone();
++    for i in 0..shifted.len() {
++        shifted[i].sample.utility[0] -= 2.0 / 7.0;
++        shifted_direction[i].utility[0] -= 3.0 / 11.0;
++    }
++    let changed = linearize(&shifted, &p);
++    let result = checked(changed.jvp(&shifted_direction, 0.0));
++    close(result.z[0][0], 2225.0 / 2888.0);
++    close(changed.moments().mean_utility[0], 7.0 / 8.0 - 2.0 / 7.0);
++    close(result.moments.mean_utility[0], 1.0 / 32.0 - 3.0 / 11.0);
++}
++#[test]
++fn reverse_includes_moment_seeds_and_explicit_rate_clock() {
++    let (atoms, dirs) = scalar();
++    let tape = linearize(
++        &atoms,
++        &profile(1, 1, CovarianceConventionV1::RatePerSecond),
++    );
++    let mut seed = tape.zero_cotangent();
++    seed.mean_increment[0] = 1.0 / 3.0;
++    seed.mean_utility[0] = -2.0 / 5.0;
++    seed.covariance[0][0] = 3.0 / 7.0;
++    seed.cross_moment[0][0] = 2.0 / 11.0;
++    seed.z[0][0] = 5.0 / 13.0;
++    let bars = checked(tape.vjp(&seed));
++    let expected = (1.0 / 3.0) * (7.0 / 8.0)
++        + (-2.0 / 5.0) * (1.0 / 32.0)
++        + (3.0 / 7.0) * (-29.0 / 16.0)
++        + (2.0 / 11.0) * (75.0 / 128.0)
++        + (5.0 / 13.0) * (2225.0 / 2888.0);
++    close(pair_atoms(&bars, &dirs, 0.25), expected);
++    close(bars.duration_seconds, -57.0 / 28.0);
++    let mut only_z = tape.zero_cotangent();
++    only_z.z[0][0] = 1.0;
++    let z_bars = checked(tape.vjp(&only_z));
++    assert_eq!(z_bars.duration_seconds, 0.0);
++    close(pair_atoms(&z_bars, &dirs, 0.25), 2225.0 / 2888.0);
++}
++
++#[test]
++fn matrix_jvp_and_vjp_match_raw_polynomial_reference() {
++    let atoms = vec![
++        atom(1.0, vec![-1.0, 0.0], vec![7.0 / 8.0, -1.0 / 4.0]),
++        atom(2.0, vec![0.0, 1.0], vec![5.0 / 8.0, -1.0 / 8.0]),
++        atom(1.0, vec![2.0, -1.0], vec![19.0 / 8.0, -19.0 / 8.0]),
++        atom(3.0, vec![1.0, 2.0], vec![11.0 / 4.0, 3.0 / 2.0]),
++    ];
++    let dirs = vec![
++        FiniteLawAtomDirectionV1 {
++            raw_weight: 1.0,
++            increment: vec![1.0, 0.0],
++            utility: vec![-17.0 / 16.0, 17.0 / 8.0],
++        },
++        FiniteLawAtomDirectionV1 {
++            raw_weight: -1.0,
++            increment: vec![0.5, -1.0],
++            utility: vec![-23.0 / 8.0, 23.0 / 16.0],
++        },
++        FiniteLawAtomDirectionV1 {
++            raw_weight: 2.0,
++            increment: vec![-1.0, 1.0 / 3.0],
++            utility: vec![-11.0 / 12.0, 35.0 / 48.0],
++        },
++        FiniteLawAtomDirectionV1 {
++            raw_weight: -1.0,
++            increment: vec![0.25, 1.0],
++            utility: vec![33.0 / 16.0, 35.0 / 8.0],
++        },
++    ];
++    let tape = linearize(&atoms, &profile(2, 2, CovarianceConventionV1::Increment));
++    let result = checked(tape.jvp(&dirs, 0.0));
++    matrix_close(
++        &result.z,
++        &[
++            vec![35731.0 / 30720.0, 30809.0 / 30720.0],
++            vec![-4313.0 / 7680.0, 7493.0 / 7680.0],
++        ],
++    );
++    let mut seed = tape.zero_cotangent();
++    seed.z = vec![vec![2.0, -1.0], vec![3.0, 0.5]];
++    seed.mean_increment = vec![1.0 / 3.0, -2.0 / 5.0];
++    seed.mean_utility = vec![2.0 / 7.0, 3.0 / 11.0];
++    let bars = checked(tape.vjp(&seed));
++    let forward_pair = inner(&seed.z, &result.z)
++        + seed
++            .mean_increment
++            .iter()
++            .zip(&result.moments.mean_increment)
++            .map(|(a, b)| a * b)
++            .sum::<f64>()
++        + seed
++            .mean_utility
++            .iter()
++            .zip(&result.moments.mean_utility)
++            .map(|(a, b)| a * b)
++            .sum::<f64>();
++    close(forward_pair, 22628467.0 / 23181312.0);
++    close(pair_atoms(&bars, &dirs, 0.0), 22628467.0 / 23181312.0);
++    close(
++        bars.atoms
++            .iter()
++            .zip(&atoms)
++            .map(|(bar, a)| bar.raw_weight * a.weight)
++            .sum(),
++        0.0,
++    );
++}
++#[test]
++fn rate_and_increment_directions_use_both_time_sides() {
++    let (atoms, dirs) = scalar();
++    let increment = linearize(&atoms, &profile(1, 1, CovarianceConventionV1::Increment));
++    let rate = linearize(
++        &atoms,
++        &profile(1, 1, CovarianceConventionV1::RatePerSecond),
++    );
++    let a = checked(increment.jvp(&dirs, 0.25));
++    let b = checked(rate.jvp(&dirs, 0.25));
++    close(a.moments.covariance[0][0], -5.0 / 16.0);
++    close(b.moments.covariance[0][0], -29.0 / 16.0);
++    close(b.moments.cross_moment[0][0], 75.0 / 128.0);
++    matrix_close(&a.z, &b.z);
++    let time_only = checked(rate.jvp(&zeros(&atoms), 0.25));
++    close(time_only.moments.covariance[0][0], -19.0 / 16.0);
++    assert_eq!(time_only.z, vec![vec![0.0]]);
++    assert_eq!(time_only.moments.cross_moment, vec![vec![0.0]]);
++}
++#[test]
++fn standardized_two_point_retains_probability_increment_chain() {
++    let atoms = vec![
++        atom(4.0 / 5.0, vec![-0.5], vec![-0.25]),
++        atom(1.0 / 5.0, vec![2.0], vec![0.75]),
++    ];
++    let dirs = vec![
++        FiniteLawAtomDirectionV1 {
++            raw_weight: -3.0 / 50.0,
++            increment: vec![-3.0 / 32.0],
++            utility: vec![1.0 / 7.0],
++        },
++        FiniteLawAtomDirectionV1 {
++            raw_weight: 3.0 / 50.0,
++            increment: vec![-3.0 / 8.0],
++            utility: vec![-2.0 / 7.0],
++        },
++    ];
++    let tape = linearize(&atoms, &profile(1, 1, CovarianceConventionV1::Increment));
++    let full = checked(tape.jvp(&dirs, 0.0));
++    close(tape.moments().covariance[0][0], 1.0);
++    close(full.moments.covariance[0][0], 0.0);
++    close(full.z[0][0], -177.0 / 1400.0);
++    let mut missing_dx = dirs.clone();
++    for d in &mut missing_dx {
++        d.increment[0] = 0.0;
++    }
++    let omitted = checked(tape.jvp(&missing_dx, 0.0));
++    close(omitted.z[0][0], -6.0 / 35.0);
++    assert!((full.z[0][0] - omitted.z[0][0]).abs() > 0.01);
++}
++#[test]
++fn two_atoms_cannot_admit_a_two_dimensional_factor() {
++    let atoms = vec![
++        atom(1.0, vec![0.0, 0.0], vec![0.0]),
++        atom(3.0, vec![1.0, 2.0], vec![1.0]),
++    ];
++    rejected(
++        linearize_finite_conditional_law_v1(
++            &atoms,
++            Digest32::of_bytes(b"rank-refusal"),
++            &profile(2, 1, CovarianceConventionV1::Increment),
++            bounds(),
++        ),
++        FiniteLawSensitivityErrorV1::Covariance(CovarianceError::NotPositiveDefinite),
++    );
++}
++
++#[test]
++fn finite_bounded_shape_and_fixed_support_admission() {
++    let (mut atoms, dirs) = scalar();
++    let p = profile(1, 1, CovarianceConventionV1::Increment);
++    rejected(
++        linearize_finite_conditional_law_v1(
++            &atoms,
++            Digest32::of_bytes(b"invalid-bound"),
++            &p,
++            FiniteLawSensitivityBoundsV1 {
++                maximum_absolute_direction: f64::INFINITY,
++                maximum_absolute_output: 1.0,
++            },
++        ),
++        FiniteLawSensitivityErrorV1::InvalidBounds,
++    );
++    let tape = linearize(&atoms, &p);
++    rejected(
++        tape.jvp(&dirs[..2], 0.0),
++        FiniteLawSensitivityErrorV1::Dimension,
++    );
++    let mut invalid = dirs.clone();
++    invalid[0].raw_weight = f64::NAN;
++    rejected(
++        tape.jvp(&invalid, 0.0),
++        FiniteLawSensitivityErrorV1::NonFinite,
++    );
++    invalid[0].raw_weight = 1e13;
++    rejected(
++        tape.jvp(&invalid, 0.0),
++        FiniteLawSensitivityErrorV1::DirectionBound,
++    );
++    let mut seed = tape.zero_cotangent();
++    seed.z[0][0] = f64::INFINITY;
++    rejected(tape.vjp(&seed), FiniteLawSensitivityErrorV1::NonFinite);
++    seed.z[0][0] = 1e13;
++    rejected(tape.vjp(&seed), FiniteLawSensitivityErrorV1::DirectionBound);
++    seed.z[0] = vec![];
++    rejected(tape.vjp(&seed), FiniteLawSensitivityErrorV1::Dimension);
++    atoms.push(atom(0.0, vec![0.5], vec![0.25]));
++    let with_zero = linearize(&atoms, &p);
++    let mut change_support = zeros(&atoms);
++    change_support[3].raw_weight = 0.1;
++    rejected(
++        with_zero.jvp(&change_support, 0.0),
++        FiniteLawSensitivityErrorV1::SupportChange,
++    );
++    change_support[3].raw_weight = 0.0;
++    change_support[3].increment[0] = 1.0;
++    let zero_effect = checked(with_zero.jvp(&change_support, 0.0));
++    assert_eq!(zero_effect.z, vec![vec![0.0]]);
++}
++#[test]
++fn scaling_loss_and_output_bounds_are_explicit_refusals() {
++    let (mut atoms, dirs) = scalar();
++    for a in &mut atoms {
++        a.weight *= 5e307;
++    }
++    let p = profile(1, 1, CovarianceConventionV1::Increment);
++    let tape = linearize(&atoms, &p);
++    let mut tiny = zeros(&atoms);
++    tiny[0].raw_weight = 1e-200;
++    rejected(
++        tape.jvp(&tiny, 0.0),
++        FiniteLawSensitivityErrorV1::ScaledDirectionUnderflow,
++    );
++    let (atoms, _) = scalar();
++    let strict = checked(linearize_finite_conditional_law_v1(
++        &atoms,
++        Digest32::of_bytes(b"strict-output"),
++        &p,
++        FiniteLawSensitivityBoundsV1 {
++            maximum_absolute_direction: 1e12,
++            maximum_absolute_output: 0.01,
++        },
++    ));
++    rejected(
++        strict.jvp(&dirs, 0.0),
++        FiniteLawSensitivityErrorV1::OutputBound,
++    );
++    let mut seed = strict.zero_cotangent();
++    seed.z[0][0] = 1.0;
++    rejected(
++        strict.vjp(&seed),
++        FiniteLawSensitivityErrorV1::Covariance(CovarianceError::CoefficientBound),
++    );
++}
++#[test]
++fn immutable_primal_identity_and_deny_all_are_preserved() {
++    let (mut atoms, dirs) = scalar();
++    let p = profile(1, 1, CovarianceConventionV1::Increment);
++    let source = Digest32::of_bytes(b"frozen-exact-polynomial-example");
++    let (moments, receipt) = checked(estimate_finite_conditional_law_moments_v1(
++        &atoms, source, &p,
++    ));
++    let primal = checked(solve_backward_regression(&moments, &p));
++    let tape = linearize(&atoms, &p);
++    assert_eq!(tape.moments(), &moments);
++    assert_eq!(tape.law_receipt(), &receipt);
++    assert_eq!(tape.estimate(), &primal);
++    let first = checked(tape.jvp(&dirs, 0.0));
++    atoms[0].weight = 99.0;
++    atoms[0].sample.increment[0] = 77.0;
++    let second = checked(tape.jvp(&dirs, 0.0));
++    assert_eq!(first, second);
++    let zero = zeros(&atoms);
++    let mut negative_zero = zero.clone();
++    negative_zero[0].increment[0] = -0.0;
++    let a = checked(tape.jvp(&zero, 0.0));
++    let b = checked(tape.jvp(&negative_zero, 0.0));
++    assert_eq!(a.z, b.z);
++    assert_ne!(a.direction_digest, b.direction_digest);
++    assert_eq!(a.authority, AuthorityPosture::DENY_ALL);
++    let bar = checked(tape.vjp(&tape.zero_cotangent()));
++    assert_eq!(bar.authority, AuthorityPosture::DENY_ALL);
++    assert_eq!(bar.primal_law_digest, receipt.law_digest);
++    assert_eq!(bar.primal_estimate_digest, primal.evidence_digest);
++}

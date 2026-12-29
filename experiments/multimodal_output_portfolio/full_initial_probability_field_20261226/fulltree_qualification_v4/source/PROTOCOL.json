@@ -1,0 +1,318 @@
+{
+  "FD_cases": [
+    {
+      "direction": "joint",
+      "h": 0.0001220703125,
+      "name": "joint_h"
+    },
+    {
+      "direction": "joint",
+      "h": 6.103515625e-05,
+      "name": "joint_half"
+    },
+    {
+      "direction": "embedding_only",
+      "h": 0.0001220703125,
+      "name": "embedding_h"
+    },
+    {
+      "direction": "embedding_only",
+      "h": 6.103515625e-05,
+      "name": "embedding_half"
+    }
+  ],
+  "FD_names": [
+    "joint_h",
+    "joint_half",
+    "embedding_h",
+    "embedding_half"
+  ],
+  "atol": 1e-08,
+  "central_FD": 4,
+  "controls": "Current source, new profile and root published identity; preserved original source/results; no implicit old tariff",
+  "counts_are_planned_until_observed": true,
+  "direction_families": 2,
+  "dynamic_trees": 9,
+  "expected_actual_call_totals": {
+    "actor": {
+      "attempted": 190,
+      "failed": 0,
+      "refused_before_call": 0,
+      "requested": 190,
+      "returned": 190
+    },
+    "composed_forward": {
+      "attempted": 190,
+      "failed": 0,
+      "refused_before_call": 0,
+      "requested": 190,
+      "returned": 190
+    },
+    "core_owner": {
+      "attempted": 5,
+      "failed": 0,
+      "refused_before_call": 0,
+      "requested": 5,
+      "returned": 5
+    },
+    "critic_build": {
+      "attempted": 2,
+      "failed": 0,
+      "refused_before_call": 0,
+      "requested": 2,
+      "returned": 2
+    },
+    "critic_evaluate": {
+      "attempted": 10,
+      "failed": 0,
+      "refused_before_call": 0,
+      "requested": 10,
+      "returned": 10
+    },
+    "directions": {
+      "attempted": 1,
+      "failed": 0,
+      "refused_before_call": 0,
+      "requested": 1,
+      "returned": 1
+    },
+    "fixture_load": {
+      "attempted": 1,
+      "failed": 0,
+      "refused_before_call": 0,
+      "requested": 1,
+      "returned": 1
+    },
+    "head_owner": {
+      "attempted": 6,
+      "failed": 0,
+      "refused_before_call": 0,
+      "requested": 6,
+      "returned": 6
+    },
+    "head_pullback": {
+      "attempted": 22,
+      "failed": 0,
+      "refused_before_call": 0,
+      "requested": 22,
+      "returned": 22
+    },
+    "initial_forward": {
+      "attempted": 10,
+      "failed": 0,
+      "refused_before_call": 0,
+      "requested": 10,
+      "returned": 10
+    },
+    "initial_owner": {
+      "attempted": 5,
+      "failed": 0,
+      "refused_before_call": 0,
+      "requested": 5,
+      "returned": 5
+    },
+    "initial_pullback": {
+      "attempted": 2,
+      "failed": 0,
+      "refused_before_call": 0,
+      "requested": 2,
+      "returned": 2
+    },
+    "input_forward": {
+      "attempted": 10,
+      "failed": 0,
+      "refused_before_call": 0,
+      "requested": 10,
+      "returned": 10
+    },
+    "input_owner": {
+      "attempted": 6,
+      "failed": 0,
+      "refused_before_call": 0,
+      "requested": 6,
+      "returned": 6
+    },
+    "input_pullback": {
+      "attempted": 2,
+      "failed": 0,
+      "refused_before_call": 0,
+      "requested": 2,
+      "returned": 2
+    },
+    "kernel_forward": {
+      "attempted": 90,
+      "failed": 0,
+      "refused_before_call": 0,
+      "requested": 90,
+      "returned": 90
+    },
+    "kernel_pullback": {
+      "attempted": 10,
+      "failed": 0,
+      "refused_before_call": 0,
+      "requested": 10,
+      "returned": 10
+    },
+    "original_core_owner": {
+      "attempted": 1,
+      "failed": 0,
+      "refused_before_call": 0,
+      "requested": 1,
+      "returned": 1
+    },
+    "q_pullback": {
+      "attempted": 20,
+      "failed": 0,
+      "refused_before_call": 0,
+      "requested": 20,
+      "returned": 20
+    },
+    "q_rollout": {
+      "attempted": 180,
+      "failed": 0,
+      "refused_before_call": 0,
+      "requested": 180,
+      "returned": 180
+    },
+    "q_step": {
+      "attempted": 2880,
+      "failed": 0,
+      "refused_before_call": 0,
+      "requested": 2880,
+      "returned": 2880
+    },
+    "readout_forward": {
+      "attempted": 190,
+      "failed": 0,
+      "refused_before_call": 0,
+      "requested": 190,
+      "returned": 190
+    },
+    "readout_pullback": {
+      "attempted": 22,
+      "failed": 0,
+      "refused_before_call": 0,
+      "requested": 22,
+      "returned": 22
+    },
+    "tree_forward": {
+      "attempted": 10,
+      "failed": 0,
+      "refused_before_call": 0,
+      "requested": 10,
+      "returned": 10
+    },
+    "tree_pullback": {
+      "attempted": 2,
+      "failed": 0,
+      "refused_before_call": 0,
+      "requested": 2,
+      "returned": 2
+    },
+    "type_guard_cases": {
+      "attempted": 1,
+      "failed": 0,
+      "refused_before_call": 0,
+      "requested": 1,
+      "returned": 1
+    },
+    "uncalibrated_tariff": {
+      "attempted": 4,
+      "failed": 4,
+      "refused_before_call": 0,
+      "requested": 4,
+      "returned": 0
+    }
+  },
+  "failure_policy": "First known failure retains original prefix and stops this source attempt; no automatic retry.",
+  "h": 0.0001220703125,
+  "identity_refusals": 2,
+  "input_projection": "Opaque complete SHA reads; decode only original 17 blocks, kernel/embedding/missing and five retained augmentation blocks. Do not decode compact G/M arrays.",
+  "old_local_19_initial_checks_replayed": false,
+  "old_per_tick_durable_semantics_inherited": false,
+  "old_storage_matrix_replayed": false,
+  "parameter_blocks": 22,
+  "parameter_words": 2056135,
+  "previous_failed_fulltree_prefixes_remain_paid": true,
+  "previous_failed_source": {
+    "complete_FD": 0,
+    "complete_VJP": 0,
+    "complete_dynamic_trees": 0,
+    "job_id": "1a2b448cfac-d253-34a4f",
+    "source_and_originals_unchanged": true,
+    "source_commit": "5058b70ea5d2484e5147e258ba6fbef5b9a1136e",
+    "source_manifest_sha256": "5f595b0145ad3b5d029159ac69e46af2d5a4af7108398af3a625e2b2a2603edb",
+    "status": "FAILED"
+  },
+  "real_train_rows": 2,
+  "recording_group_contract": {
+    "final_returned_recorded_durable_calls": 3868,
+    "max_complete_frames": 32,
+    "max_regular_group_bytes": 8388608,
+    "maximum_singleton_frame_bytes": 67108863,
+    "pure_profile": "pure_research_group_commit_v4",
+    "readback_checkpoints": 1
+  },
+  "recording_success_counts": {
+    "call_serial": 3919,
+    "captures": 4907,
+    "events": 2911,
+    "frames": 7818
+  },
+  "resources": {
+    "capture_cap": 32768,
+    "child_address_space_bytes": 3221225472,
+    "child_cpu_seconds": 450,
+    "child_timeout_seconds": 780,
+    "frame_cap": 200000,
+    "minimum_free_disk_bytes": 6442450944,
+    "nice": 15,
+    "normal_cpu_quota_percent": 100,
+    "normal_memory_max_bytes": 4294967296,
+    "normal_timeout_seconds": 900,
+    "outer_zip_cap_bytes": 3221225472,
+    "per_frame_cap_bytes": 67108863,
+    "recorder_raw_cap_bytes": 1073741824,
+    "science_zip_cap_bytes": 1610612736,
+    "work_seconds": 600
+  },
+  "role": "same fixed continuous matrix with explicit pure group-commit semantics",
+  "rtol": 2e-05,
+  "same_fixed_fulltree_matrix_is_a_new_paid_execution": true,
+  "schema": "hepta.initial-law.fulltree-linear-protocol.v4",
+  "scope": "No NDU, CE, private targets, codec, foundation calls, training, line search or cost calibration.",
+  "static_trees": 1,
+  "storage_qualification": {
+    "actual_cases": 10,
+    "actual_checks": 79,
+    "actual_success_pending": false,
+    "binding": {
+      "bytes": 5547,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-group-storage-29c21622-20261226-v2/ACTUAL_SUCCESS_BINDING.json",
+      "sha256": "e1c0706e3a03c2839e4d8f3263ff831e689835f81d79df74f1f55f5efb106c32"
+    },
+    "candidate_source_packet": {
+      "bytes": 362940,
+      "sha256": "12463e2a1eeb24cd0b1b12cdfa19e085110bf878d71573cc7eb914dfb50b979a"
+    },
+    "executor_manifest_sha256": "b70f99efd544e64af9aa29a9dd64cf895a763490f61e470500b9b000b5468491",
+    "failed_predecessor": {
+      "job_id": "1a2b486b419-d253-358da",
+      "source_commit": "cb2ca56c8670b49c91f2b64f9900b9de55522f97",
+      "source_manifest_sha256": "4721f03bbe4e4f62d18531eaf680651a6992127b30ee281dce098f891c14cf69",
+      "status": "FAILED"
+    },
+    "normal_job_id": "1a2b4a130bf-d253-35e89",
+    "root_actual_review_accepted": true,
+    "source_commit": "0ce0523d416052508f9d851ff70ba8428f61874d",
+    "source_manifest_sha256": "cc09f8d002d8a9b708e64074d50ab840c2fca9e381253d80a2512eeb574df162"
+  },
+  "tree_VJP": 2,
+  "typed_readbacks": 16,
+  "uncalibrated_tariff_refusals": 4,
+  "unexecuted_predecessor": {
+    "bytes": 312880,
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-fulltree-29c21622-20261226-v1.SOURCE_PACKET.json",
+    "sha256": "347a8f4b996c07c46f8be769a9cbda9f4193a0bef11b1c54d4448140c92fa3b9"
+  }
+}

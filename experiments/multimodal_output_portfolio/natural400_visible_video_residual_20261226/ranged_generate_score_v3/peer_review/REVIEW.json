@@ -1,0 +1,36 @@
+{
+  "candidate_imports": 0,
+  "findings": [
+    "capture_names_after_close requires completed close, no close_error and recorded/durable equality; the final inventory comes from the same Store.",
+    "GROUP_CLOSE.json is stable single-link input. Its returned JSON is matched byte-identity-derived checkpoint metadata before admit_group_checkpoint; the qualified reader subsequently binds the exact whole journal.",
+    "read_closed requests/returns use the original call_%06d naming, before_actual_call and actual_return_before_any_assert roles, true merged call_intent, parent-independent real call IDs and original frame_sequence.",
+    "durability_checkpoint has name/bytes/sha256/schema in the qualified reader, matching the helper expected descriptor. No unacknowledged complete tail is promoted merely because framing is complete.",
+    "Both generation and scoring explicitly flush before recording meter_record. Therefore the first final_actual_counts event written by finish has the same unchanged return ledger/frontier; subsequent complete_return_index legitimately contains the first final event in its frontier.",
+    "The final event compares actual/recorded/durable IDs and all actual request/return names, then validates each indexed call against its typed returned manifest.",
+    "The runner marks finish attempted before invoking it, then close once, then exhaustive typed readback. Generation proof is obtained before release_targets, and the scoring Store is independent.",
+    "Only two final events are expected per phase. A second reader scan for events is explicit; this is not an assertion of a single total file scan.",
+    "No definite interface or ordering blocker was found in this limited static reading."
+  ],
+  "limits": [
+    "No qualification, model, codec, target read or native call was executed.",
+    "The full generation algorithm, private-target gate, all upstream admission and resource completion are outside this narrow review.",
+    "Root publication and actual normal/process/archive success remain separately required.",
+    "This review does not change or approve the separate V2 phase_finalization failure repair."
+  ],
+  "schema": "ndu.generation-group-v3.source-narrow-review.v1",
+  "scientific_calls": 0,
+  "scope": "Only the two already-read helper/runner files and relevant qualified group-v4 metadata ABI. No full-package or new target-release approval.",
+  "source_mutations": 0,
+  "sources": [
+    {
+      "bytes": 12465,
+      "name": "range_group_storage.py",
+      "sha256": "b7813bcccacee12b63b52b5595ea71a1f4aee2c12de4cc9c9ebf3fac2cbd9d3c"
+    },
+    {
+      "bytes": 19496,
+      "name": "run_range_generate_score.py",
+      "sha256": "08be35bb0b156949d5fcc83d2004e31bf7fd428f5a4064cc171e397c869930df"
+    }
+  ]
+}

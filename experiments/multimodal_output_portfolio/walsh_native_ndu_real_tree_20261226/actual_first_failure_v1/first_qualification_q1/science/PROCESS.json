@@ -1,0 +1,57 @@
+{
+  "actual_counts": {
+    "arithmetic": {},
+    "calls": {
+      "retained_input:restore_compact_input": {
+        "attempted": 1,
+        "failed": 1,
+        "refused_before_call": 0,
+        "requested": 1,
+        "returned": 0
+      }
+    },
+    "last_call_id": 7,
+    "logging_errors": [],
+    "measured_after_complete_retention": {
+      "actual_objective_exp_terms_returned": 0,
+      "c0_scalar_forwards_returned": 0,
+      "c0_scalar_reverses_returned": 0,
+      "complete_head_examples_returned": 0,
+      "complete_tree_examples_returned": 0,
+      "conditional_exp_terms_returned": 0,
+      "qvi_step_examples_returned": 0
+    },
+    "measured_prefix_may_lag_returned_counts_if_retention_failed": true,
+    "open_call_ids": [],
+    "retained_by_role": {},
+    "retained_count_semantics": "Capture returned successfully; a failure may leave an unacknowledged complete frame."
+  },
+  "automatic_retry": false,
+  "error": {
+    "message": "This first integrated matrix uses the saved strict-interior mixture",
+    "traceback": "Traceback (most recent call last):\n  File \"/home/qian-qi/work/ndu-walsh-native-ndu-real-tree-29c21622-20261226-v1/first_qualification_q1/source/research/run_walsh_tree.py\", line 55, in main\n    result=run(meter,bindings,build,str(output),args.source_manifest)\n  File \"/home/qian-qi/work/ndu-walsh-native-ndu-real-tree-29c21622-20261226-v1/first_qualification_q1/source/research/walsh_tree_study.py\", line 136, in run\n    fixture=meter.call(\"restore_compact_input\",lambda binding,out:load(\n        binding,out,lambda row:meter.snapshot(\"original_input_read\",row)),input_binding,output)\n  File \"/home/qian-qi/work/ndu-walsh-native-ndu-real-tree-29c21622-20261226-v1/first_qualification_q1/source/research/walsh_tree_study.py\", line 38, in call\n    value=super().call(label,function,*args,**kwargs)\n  File \"/home/qian-qi/work/ndu-walsh-native-ndu-real-tree-29c21622-20261226-v1/first_qualification_q1/source/vendor_c0/legacy/nobj_support.py\", line 25, in call\n    value=super().call(label,function,*args,**kwargs)\n  File \"/home/qian-qi/work/ndu-walsh-native-ndu-real-tree-29c21622-20261226-v1/first_qualification_q1/source/vendor_c0/legacy/n4_meter.py\", line 58, in call\n    try:value=function(*args,**kwargs)\n              ~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/work/ndu-walsh-native-ndu-real-tree-29c21622-20261226-v1/first_qualification_q1/source/research/walsh_tree_study.py\", line 136, in <lambda>\n    fixture=meter.call(\"restore_compact_input\",lambda binding,out:load(\n                                                                  ~~~~^\n        binding,out,lambda row:meter.snapshot(\"original_input_read\",row)),input_binding,output)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/work/ndu-walsh-native-ndu-real-tree-29c21622-20261226-v1/first_qualification_q1/source/research/walsh_tree_inputs.py\", line 132, in load\n    raise ValueError(\"This first integrated matrix uses the saved strict-interior mixture\")\nValueError: This first integrated matrix uses the saved strict-interior mixture\n",
+    "type": "ValueError"
+  },
+  "finalization_errors": [],
+  "status": "FAILED",
+  "study_returned_passed": false,
+  "usage": [
+    0.394293,
+    0.11508499999999999,
+    73376,
+    0,
+    0,
+    0,
+    23772,
+    0,
+    0,
+    131648,
+    54632,
+    0,
+    0,
+    0,
+    819,
+    19
+  ],
+  "wall_seconds": 0.6492196819745004
+}

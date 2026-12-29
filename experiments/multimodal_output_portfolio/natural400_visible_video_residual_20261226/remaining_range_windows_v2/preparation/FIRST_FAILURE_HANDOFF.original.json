@@ -1,0 +1,1158 @@
+{
+  "schema": "natural400.remaining-range-first-failures-handoff.v1",
+  "immutable_original_source": {
+    "commit": "c95b28222350f70afa16d48624bf00e84fbcea27",
+    "manifest_sha256": "1e300219cab8346011b8b9b7e7f4060bcbebac26a01633e5f389b5adae644ccc"
+  },
+  "first_known_failure_stop_applied": true,
+  "started_indices": [
+    1,
+    2
+  ],
+  "never_started_indices": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "chronology": "Both terminal failures were observed in the same returned batch. Processing index1 first does not establish that it failed first in real time.",
+  "windows": [
+    {
+      "index": 1,
+      "episode_id": "P30_113",
+      "job_id": "1a2b3709dcb-d253-32130",
+      "status": {
+        "at_unix_ms": 1798307355838,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 1,
+        "job_id": "1a2b3709dcb-d253-32130",
+        "launch_nonce": "ed27c29c298c2d04b8ec5a15d7639be7",
+        "log_bytes": {
+          "stderr": {
+            "seen": 1282,
+            "stored": 1282
+          },
+          "stdout": {
+            "seen": 0,
+            "stored": 0
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "failed",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      },
+      "originals": {
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v1/WINDOW_01_FIRST_FAILURE_ORIGINALS.json",
+        "bytes": 155745,
+        "sha256": "85f3007bd0dcf664a3cb87731c8d0537a833faca7c00c218cf70d7a59dcd45d6"
+      },
+      "files": {
+        "PROCESS.json": {
+          "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v1/first_window_01_v1/PROCESS.json",
+          "bytes": 1523,
+          "sha256": "54c3705361defa4d493e924bb818c4a1254440c6e498d9a725c51b5c8334db75"
+        },
+        "OUTER_RESULT.json": {
+          "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v1/first_window_01_v1/OUTER_RESULT.json",
+          "bytes": 153,
+          "sha256": "142dd450a82a7df3b2463e89237fb77abe65d5915c220f34a5b16b877b23755e"
+        },
+        "OUTER_FAILURE.json": {
+          "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v1/first_window_01_v1/OUTER_FAILURE.json",
+          "bytes": 2035,
+          "sha256": "7d5ae3fef07f4744ff65a3d871631252d2c443b34506ea01421d1654c9504532"
+        },
+        "ARCHIVE_RECEIPT.json": {
+          "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v1/first_window_01_v1/ARCHIVE_RECEIPT.json",
+          "bytes": 295,
+          "sha256": "0132c053961d2669ef281a0dc8db27a22c7c1874b2bd6be79a04ca906c5bb1c5"
+        },
+        "stderr.original": {
+          "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v1/first_window_01_v1/stderr.original",
+          "bytes": 6575,
+          "sha256": "a4ccc33090e4b3fa3fcea19dc957e5a76bb0d61bdf0021bc819543c2fb4e0f85"
+        },
+        "science/FAILURE.json": {
+          "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v1/first_window_01_v1/science/FAILURE.json",
+          "bytes": 5928,
+          "sha256": "8e2d23ff4bf68a9c4697fcdb8de8f2b1eb5bbbebb1eb98d85a32f81d413dd6d4"
+        },
+        "science/CHILD_RESULT.json": {
+          "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v1/first_window_01_v1/science/CHILD_RESULT.json",
+          "bytes": 205,
+          "sha256": "fbad9d27d9691db63626f06af43674dff60a1854913d903eeb05bdc33601c38f"
+        },
+        "science/SOURCE_AFTER.json": {
+          "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v1/first_window_01_v1/science/SOURCE_AFTER.json",
+          "bytes": 2546,
+          "sha256": "1f5220a9b7f2ddf5d508c9682f8acfd0436e936628ab8d0cca0a8446fa16dbe8"
+        },
+        "science/window/ACTUAL_PREFIX.json": {
+          "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v1/first_window_01_v1/science/window/ACTUAL_PREFIX.json",
+          "bytes": 12001,
+          "sha256": "2aabde75c8fecc71859be5ab3e63370c1c821a61637d9291960a0da8f563a317"
+        },
+        "science/window/PROCESS.json": {
+          "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v1/first_window_01_v1/science/window/PROCESS.json",
+          "bytes": 20806,
+          "sha256": "bc44ec6f400775914cb874e8a480043604bcc6284447adf5cb22d2b4d73d9806"
+        },
+        "science/window/OUTPUT_INDEX.json": {
+          "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v1/first_window_01_v1/science/window/OUTPUT_INDEX.json",
+          "bytes": 20733,
+          "sha256": "d8b1931a97b8b82b71432d6c0a17bc8db670032a00d9d330a0a86c60bce060be"
+        },
+        "FILE_MANIFEST.json": {
+          "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v1/first_window_01_v1/FILE_MANIFEST.json",
+          "bytes": 26273,
+          "sha256": "6a39ae1fd042fd3e3e78117a4a67c5225a5987de966a7467cb94cbaf303a945e"
+        }
+      },
+      "archive_receipt": {
+        "all_member_SHA_CRC_EOF": true,
+        "bytes": 11101085,
+        "members": 188,
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v1/first_window_01_v1.original.zip",
+        "private_originals_included": true,
+        "sha256": "cdc6960c67df6bac025550c5a9c1f187095ca33a97278e4b1054ab453ec814d9"
+      },
+      "archive_full_sha_verified_by_normal_file_info": true,
+      "archive_member_SHA_CRC_EOF_scope": "Executed frozen outer verified all members; this follow-up independently confirmed the whole-file SHA with h_file_info, not another ZIP decompression.",
+      "failure": {
+        "error": {
+          "class": "URLError",
+          "message": "<urlopen error [Errno 104] Connection reset by peer>",
+          "module": "urllib.error",
+          "reason": {
+            "class": "ConnectionResetError",
+            "repr": "ConnectionResetError(104, 'Connection reset by peer')"
+          },
+          "repr": "URLError(ConnectionResetError(104, 'Connection reset by peer'))"
+        },
+        "origin": "video_demux_range_transport",
+        "per_block_attempt_cap_exhausted": true,
+        "global_reconnect_cap_exhausted": false,
+        "not_child_wall_timeout": true,
+        "not_codec_assertion": true,
+        "local_retention_errors": false
+      },
+      "actual_counts": {
+        "index": 1,
+        "checks": 187,
+        "all_checks_passed": true,
+        "GET_attempts": 9,
+        "returned_headers": 6,
+        "complete_HTTP_EOFs": 6,
+        "reconnects": 2,
+        "block_attempt_cap": 3,
+        "global_reconnect_cap": 4,
+        "terminal_bound": "per_block_attempts",
+        "network_bytes": 5464661,
+        "complete_blocks": 6,
+        "complete_bytes": 5464661,
+        "partial_bytes": 0,
+        "container_opens_attempted": 1,
+        "container_opens_returned": 1,
+        "complete_extract": false,
+        "codec_decode_attempted": 0,
+        "codec_decode_returned": 0,
+        "partial_packet_frame_counts": null,
+        "partial_packet_frame_counts_reason": "No complete extractor return; unavailable in retained interface.",
+        "http_wall_seconds": 492.83294785999897,
+        "output_wall_seconds": 521.2151382320008,
+        "preservation_files": 150,
+        "preservation_bytes": 11702703
+      },
+      "recoverable": {
+        "same_source": {
+          "HEAD_result_sha256": "eefa02865ecf5836e93c95e5a11bf3474803116e7884656e670bc21eb55a64ba",
+          "bytes": 1110663765,
+          "episode_id": "P30_113",
+          "etag": "\"5ea7ffcf-42336255\"",
+          "full_media_MD5_verified": false,
+          "publisher_md5": "79b86734ab885d0831dda2bbc469eceb",
+          "selection_index": 1,
+          "selection_sha256": "7ac4267dbccc592657a3f93e8b77fca90a30f05eae28b03c2713921a160ad76b",
+          "url": "https://data.bris.ac.uk/datasets/2g1n6qdydwa9u22shpxqzp0t8m/P30/videos/P30_113.MP4"
+        },
+        "complete_blocks": [
+          {
+            "bytes": 1048576,
+            "end_inclusive": 1048575,
+            "etag": "\"5ea7ffcf-42336255\"",
+            "name": "ranges/block_00000000.bin",
+            "sha256": "d786148e394abe8a500c4062a0e8847760bbf38eb7620b13caef0363ce480b8d",
+            "source_total_bytes": 1110663765,
+            "start": 0,
+            "url": "https://data.bris.ac.uk/datasets/2g1n6qdydwa9u22shpxqzp0t8m/P30/videos/P30_113.MP4"
+          },
+          {
+            "bytes": 1048576,
+            "end_inclusive": 9437183,
+            "etag": "\"5ea7ffcf-42336255\"",
+            "name": "ranges/block_00000008.bin",
+            "sha256": "c340cc0b7238544123a07ac07462ee81c8b314287a6824929d9d26c14c324c27",
+            "source_total_bytes": 1110663765,
+            "start": 8388608,
+            "url": "https://data.bris.ac.uk/datasets/2g1n6qdydwa9u22shpxqzp0t8m/P30/videos/P30_113.MP4"
+          },
+          {
+            "bytes": 1048576,
+            "end_inclusive": 10485759,
+            "etag": "\"5ea7ffcf-42336255\"",
+            "name": "ranges/block_00000009.bin",
+            "sha256": "4e061ba19e85eefe4afe868242ff39e2fca0ff8b8a2a4ee3eb028ba66e2ce5a2",
+            "source_total_bytes": 1110663765,
+            "start": 9437184,
+            "url": "https://data.bris.ac.uk/datasets/2g1n6qdydwa9u22shpxqzp0t8m/P30/videos/P30_113.MP4"
+          },
+          {
+            "bytes": 1048576,
+            "end_inclusive": 11534335,
+            "etag": "\"5ea7ffcf-42336255\"",
+            "name": "ranges/block_00000010.bin",
+            "sha256": "11458a4852b961652062f10b3fab0a779d59f1e826994a937c8d972f5e9e49b4",
+            "source_total_bytes": 1110663765,
+            "start": 10485760,
+            "url": "https://data.bris.ac.uk/datasets/2g1n6qdydwa9u22shpxqzp0t8m/P30/videos/P30_113.MP4"
+          },
+          {
+            "bytes": 1048576,
+            "end_inclusive": 1110441983,
+            "etag": "\"5ea7ffcf-42336255\"",
+            "name": "ranges/block_00001058.bin",
+            "sha256": "e6ab1d3d22eb549175626cd25807496d765d9f0ddd6ee4d9011c756e60b146f6",
+            "source_total_bytes": 1110663765,
+            "start": 1109393408,
+            "url": "https://data.bris.ac.uk/datasets/2g1n6qdydwa9u22shpxqzp0t8m/P30/videos/P30_113.MP4"
+          },
+          {
+            "bytes": 221781,
+            "end_inclusive": 1110663764,
+            "etag": "\"5ea7ffcf-42336255\"",
+            "name": "ranges/block_00001059.bin",
+            "sha256": "5c3ba83c2775580382aab8efad6c8109cb8d6ebf4ad3b2606f725fef605f5fe0",
+            "source_total_bytes": 1110663765,
+            "start": 1110441984,
+            "url": "https://data.bris.ac.uk/datasets/2g1n6qdydwa9u22shpxqzp0t8m/P30/videos/P30_113.MP4"
+          }
+        ],
+        "partial": null,
+        "first_missing_absolute_byte": 11534336,
+        "complete_decoder_window_available": false
+      },
+      "http_attempts": [
+        {
+          "request": {
+            "already_retained_leading_bytes": 0,
+            "block": 0,
+            "block_attempt": 1,
+            "call": 1,
+            "end_inclusive": 1048575,
+            "expected_bytes": 1048576,
+            "headers": {
+              "Accept-Encoding": "identity",
+              "If-Match": "\"5ea7ffcf-42336255\"",
+              "Range": "bytes=0-1048575",
+              "User-Agent": "hepta-frozen-range-window/2"
+            },
+            "is_reconnect": false,
+            "method": "GET",
+            "redirects_allowed": false,
+            "socket_timeout_seconds": 30,
+            "source_total_bytes": 1110663765,
+            "start": 0,
+            "url": "https://data.bris.ac.uk/datasets/2g1n6qdydwa9u22shpxqzp0t8m/P30/videos/P30_113.MP4"
+          },
+          "headers_returned": true,
+          "status": 206,
+          "wall_seconds": 22.544600335000723,
+          "retained_bytes": 1048576,
+          "complete_HTTP_EOF": true,
+          "error_origin": null,
+          "error": null,
+          "remote_effect_unknown": false
+        },
+        {
+          "request": {
+            "already_retained_leading_bytes": 0,
+            "block": 1058,
+            "block_attempt": 1,
+            "call": 2,
+            "end_inclusive": 1110441983,
+            "expected_bytes": 1048576,
+            "headers": {
+              "Accept-Encoding": "identity",
+              "If-Match": "\"5ea7ffcf-42336255\"",
+              "Range": "bytes=1109393408-1110441983",
+              "User-Agent": "hepta-frozen-range-window/2"
+            },
+            "is_reconnect": false,
+            "method": "GET",
+            "redirects_allowed": false,
+            "socket_timeout_seconds": 30,
+            "source_total_bytes": 1110663765,
+            "start": 1109393408,
+            "url": "https://data.bris.ac.uk/datasets/2g1n6qdydwa9u22shpxqzp0t8m/P30/videos/P30_113.MP4"
+          },
+          "headers_returned": true,
+          "status": 206,
+          "wall_seconds": 153.19937185300296,
+          "retained_bytes": 1048576,
+          "complete_HTTP_EOF": true,
+          "error_origin": null,
+          "error": null,
+          "remote_effect_unknown": false
+        },
+        {
+          "request": {
+            "already_retained_leading_bytes": 0,
+            "block": 1059,
+            "block_attempt": 1,
+            "call": 3,
+            "end_inclusive": 1110663764,
+            "expected_bytes": 221781,
+            "headers": {
+              "Accept-Encoding": "identity",
+              "If-Match": "\"5ea7ffcf-42336255\"",
+              "Range": "bytes=1110441984-1110663764",
+              "User-Agent": "hepta-frozen-range-window/2"
+            },
+            "is_reconnect": false,
+            "method": "GET",
+            "redirects_allowed": false,
+            "socket_timeout_seconds": 30,
+            "source_total_bytes": 1110663765,
+            "start": 1110441984,
+            "url": "https://data.bris.ac.uk/datasets/2g1n6qdydwa9u22shpxqzp0t8m/P30/videos/P30_113.MP4"
+          },
+          "headers_returned": true,
+          "status": 206,
+          "wall_seconds": 19.21831998199923,
+          "retained_bytes": 221781,
+          "complete_HTTP_EOF": true,
+          "error_origin": null,
+          "error": null,
+          "remote_effect_unknown": false
+        },
+        {
+          "request": {
+            "already_retained_leading_bytes": 0,
+            "block": 8,
+            "block_attempt": 1,
+            "call": 4,
+            "end_inclusive": 9437183,
+            "expected_bytes": 1048576,
+            "headers": {
+              "Accept-Encoding": "identity",
+              "If-Match": "\"5ea7ffcf-42336255\"",
+              "Range": "bytes=8388608-9437183",
+              "User-Agent": "hepta-frozen-range-window/2"
+            },
+            "is_reconnect": false,
+            "method": "GET",
+            "redirects_allowed": false,
+            "socket_timeout_seconds": 30,
+            "source_total_bytes": 1110663765,
+            "start": 8388608,
+            "url": "https://data.bris.ac.uk/datasets/2g1n6qdydwa9u22shpxqzp0t8m/P30/videos/P30_113.MP4"
+          },
+          "headers_returned": true,
+          "status": 206,
+          "wall_seconds": 37.54832375600017,
+          "retained_bytes": 1048576,
+          "complete_HTTP_EOF": true,
+          "error_origin": null,
+          "error": null,
+          "remote_effect_unknown": false
+        },
+        {
+          "request": {
+            "already_retained_leading_bytes": 0,
+            "block": 9,
+            "block_attempt": 1,
+            "call": 5,
+            "end_inclusive": 10485759,
+            "expected_bytes": 1048576,
+            "headers": {
+              "Accept-Encoding": "identity",
+              "If-Match": "\"5ea7ffcf-42336255\"",
+              "Range": "bytes=9437184-10485759",
+              "User-Agent": "hepta-frozen-range-window/2"
+            },
+            "is_reconnect": false,
+            "method": "GET",
+            "redirects_allowed": false,
+            "socket_timeout_seconds": 30,
+            "source_total_bytes": 1110663765,
+            "start": 9437184,
+            "url": "https://data.bris.ac.uk/datasets/2g1n6qdydwa9u22shpxqzp0t8m/P30/videos/P30_113.MP4"
+          },
+          "headers_returned": true,
+          "status": 206,
+          "wall_seconds": 89.44311150999783,
+          "retained_bytes": 1048576,
+          "complete_HTTP_EOF": true,
+          "error_origin": null,
+          "error": null,
+          "remote_effect_unknown": false
+        },
+        {
+          "request": {
+            "already_retained_leading_bytes": 0,
+            "block": 10,
+            "block_attempt": 1,
+            "call": 6,
+            "end_inclusive": 11534335,
+            "expected_bytes": 1048576,
+            "headers": {
+              "Accept-Encoding": "identity",
+              "If-Match": "\"5ea7ffcf-42336255\"",
+              "Range": "bytes=10485760-11534335",
+              "User-Agent": "hepta-frozen-range-window/2"
+            },
+            "is_reconnect": false,
+            "method": "GET",
+            "redirects_allowed": false,
+            "socket_timeout_seconds": 30,
+            "source_total_bytes": 1110663765,
+            "start": 10485760,
+            "url": "https://data.bris.ac.uk/datasets/2g1n6qdydwa9u22shpxqzp0t8m/P30/videos/P30_113.MP4"
+          },
+          "headers_returned": true,
+          "status": 206,
+          "wall_seconds": 117.67801907299872,
+          "retained_bytes": 1048576,
+          "complete_HTTP_EOF": true,
+          "error_origin": null,
+          "error": null,
+          "remote_effect_unknown": false
+        },
+        {
+          "request": {
+            "already_retained_leading_bytes": 0,
+            "block": 11,
+            "block_attempt": 1,
+            "call": 7,
+            "end_inclusive": 12582911,
+            "expected_bytes": 1048576,
+            "headers": {
+              "Accept-Encoding": "identity",
+              "If-Match": "\"5ea7ffcf-42336255\"",
+              "Range": "bytes=11534336-12582911",
+              "User-Agent": "hepta-frozen-range-window/2"
+            },
+            "is_reconnect": false,
+            "method": "GET",
+            "redirects_allowed": false,
+            "socket_timeout_seconds": 30,
+            "source_total_bytes": 1110663765,
+            "start": 11534336,
+            "url": "https://data.bris.ac.uk/datasets/2g1n6qdydwa9u22shpxqzp0t8m/P30/videos/P30_113.MP4"
+          },
+          "headers_returned": false,
+          "status": null,
+          "wall_seconds": 30.506119321998995,
+          "retained_bytes": 0,
+          "complete_HTTP_EOF": false,
+          "error_origin": "open",
+          "error": {
+            "class": "URLError",
+            "message": "<urlopen error _ssl.c:984: The handshake operation timed out>",
+            "module": "urllib.error",
+            "reason": {
+              "class": "TimeoutError",
+              "repr": "TimeoutError('_ssl.c:984: The handshake operation timed out')"
+            },
+            "repr": "URLError(TimeoutError('_ssl.c:984: The handshake operation timed out'))"
+          },
+          "remote_effect_unknown": true
+        },
+        {
+          "request": {
+            "already_retained_leading_bytes": 0,
+            "block": 11,
+            "block_attempt": 2,
+            "call": 8,
+            "end_inclusive": 12582911,
+            "expected_bytes": 1048576,
+            "headers": {
+              "Accept-Encoding": "identity",
+              "If-Match": "\"5ea7ffcf-42336255\"",
+              "Range": "bytes=11534336-12582911",
+              "User-Agent": "hepta-frozen-range-window/2"
+            },
+            "is_reconnect": true,
+            "method": "GET",
+            "redirects_allowed": false,
+            "socket_timeout_seconds": 30,
+            "source_total_bytes": 1110663765,
+            "start": 11534336,
+            "url": "https://data.bris.ac.uk/datasets/2g1n6qdydwa9u22shpxqzp0t8m/P30/videos/P30_113.MP4"
+          },
+          "headers_returned": false,
+          "status": null,
+          "wall_seconds": 11.852136282999709,
+          "retained_bytes": 0,
+          "complete_HTTP_EOF": false,
+          "error_origin": "open",
+          "error": {
+            "class": "URLError",
+            "message": "<urlopen error [Errno 104] Connection reset by peer>",
+            "module": "urllib.error",
+            "reason": {
+              "class": "ConnectionResetError",
+              "repr": "ConnectionResetError(104, 'Connection reset by peer')"
+            },
+            "repr": "URLError(ConnectionResetError(104, 'Connection reset by peer'))"
+          },
+          "remote_effect_unknown": true
+        },
+        {
+          "request": {
+            "already_retained_leading_bytes": 0,
+            "block": 11,
+            "block_attempt": 3,
+            "call": 9,
+            "end_inclusive": 12582911,
+            "expected_bytes": 1048576,
+            "headers": {
+              "Accept-Encoding": "identity",
+              "If-Match": "\"5ea7ffcf-42336255\"",
+              "Range": "bytes=11534336-12582911",
+              "User-Agent": "hepta-frozen-range-window/2"
+            },
+            "is_reconnect": true,
+            "method": "GET",
+            "redirects_allowed": false,
+            "socket_timeout_seconds": 30,
+            "source_total_bytes": 1110663765,
+            "start": 11534336,
+            "url": "https://data.bris.ac.uk/datasets/2g1n6qdydwa9u22shpxqzp0t8m/P30/videos/P30_113.MP4"
+          },
+          "headers_returned": false,
+          "status": null,
+          "wall_seconds": 10.842945746000623,
+          "retained_bytes": 0,
+          "complete_HTTP_EOF": false,
+          "error_origin": "open",
+          "error": {
+            "class": "URLError",
+            "message": "<urlopen error [Errno 104] Connection reset by peer>",
+            "module": "urllib.error",
+            "reason": {
+              "class": "ConnectionResetError",
+              "repr": "ConnectionResetError(104, 'Connection reset by peer')"
+            },
+            "repr": "URLError(ConnectionResetError(104, 'Connection reset by peer'))"
+          },
+          "remote_effect_unknown": true
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "episode_id": "P18_08",
+      "job_id": "1a2b370ae2d-d253-32135",
+      "status": {
+        "at_unix_ms": 1798307329676,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 1,
+        "job_id": "1a2b370ae2d-d253-32135",
+        "launch_nonce": "ab998624c00ef8292fa09fd16c168cba",
+        "log_bytes": {
+          "stderr": {
+            "seen": 1282,
+            "stored": 1282
+          },
+          "stdout": {
+            "seen": 0,
+            "stored": 0
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "failed",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      },
+      "originals": {
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v1/WINDOW_02_FIRST_FAILURE_ORIGINALS.json",
+        "bytes": 152691,
+        "sha256": "64c5e92ba6918647a10f5d157c612d202d647c3d3561ca4441771f6f9618ec22"
+      },
+      "files": {
+        "PROCESS.json": {
+          "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v1/first_window_02_v1/PROCESS.json",
+          "bytes": 1528,
+          "sha256": "95bb206bd5a9b3975b12a7e54ac8ac89a74a7a2a5d39047c7feeb0daac8f47f3"
+        },
+        "OUTER_RESULT.json": {
+          "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v1/first_window_02_v1/OUTER_RESULT.json",
+          "bytes": 153,
+          "sha256": "142dd450a82a7df3b2463e89237fb77abe65d5915c220f34a5b16b877b23755e"
+        },
+        "OUTER_FAILURE.json": {
+          "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v1/first_window_02_v1/OUTER_FAILURE.json",
+          "bytes": 2040,
+          "sha256": "41cf2e95a203a706852e894cb94146ae423fb608e44868d0b64c4d04e4f7a871"
+        },
+        "ARCHIVE_RECEIPT.json": {
+          "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v1/first_window_02_v1/ARCHIVE_RECEIPT.json",
+          "bytes": 294,
+          "sha256": "e1d9a84f4770a722ecd5a0ea90ac2b9dd84608cf628f8420ba952062156d21bc"
+        },
+        "stderr.original": {
+          "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v1/first_window_02_v1/stderr.original",
+          "bytes": 6585,
+          "sha256": "521a8c029765855e0a566fc3e49fb0e5085f6ab921568f1c5b9ee849f207396e"
+        },
+        "science/FAILURE.json": {
+          "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v1/first_window_02_v1/science/FAILURE.json",
+          "bytes": 5947,
+          "sha256": "5ad6cdf7d096ff0c314835c2d531048add442ba3d02fd39346562c81560fa580"
+        },
+        "science/CHILD_RESULT.json": {
+          "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v1/first_window_02_v1/science/CHILD_RESULT.json",
+          "bytes": 214,
+          "sha256": "2a2d52cc26e4ab3779f1569fef2a53041558f52966451f581c1695cf4be5a39c"
+        },
+        "science/SOURCE_AFTER.json": {
+          "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v1/first_window_02_v1/science/SOURCE_AFTER.json",
+          "bytes": 2546,
+          "sha256": "1f5220a9b7f2ddf5d508c9682f8acfd0436e936628ab8d0cca0a8446fa16dbe8"
+        },
+        "science/window/ACTUAL_PREFIX.json": {
+          "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v1/first_window_02_v1/science/window/ACTUAL_PREFIX.json",
+          "bytes": 12033,
+          "sha256": "ea814ad374217504147c1a076aec84b91b2c99915c17d499f3eafdaf49afa65c"
+        },
+        "science/window/PROCESS.json": {
+          "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v1/first_window_02_v1/science/window/PROCESS.json",
+          "bytes": 19161,
+          "sha256": "f9a78d9c1302982c270e32388cd294c361dda67c196d89e5c9c58e86d02eb2af"
+        },
+        "science/window/OUTPUT_INDEX.json": {
+          "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v1/first_window_02_v1/science/window/OUTPUT_INDEX.json",
+          "bytes": 19080,
+          "sha256": "48ff13443a87fdcef8a60edc8866a8d82b77426d765da8bedaae7bb059a2c665"
+        },
+        "FILE_MANIFEST.json": {
+          "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v1/first_window_02_v1/FILE_MANIFEST.json",
+          "bytes": 24524,
+          "sha256": "33f1e0079f125f3676ace1d84499ec3d7e177a842046a68e877987829efa405f"
+        }
+      },
+      "archive_receipt": {
+        "all_member_SHA_CRC_EOF": true,
+        "bytes": 9045850,
+        "members": 176,
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v1/first_window_02_v1.original.zip",
+        "private_originals_included": true,
+        "sha256": "168f03ce66fea009c66ed47e918887635136031579426b4ec48f5bd58f7ade4e"
+      },
+      "archive_full_sha_verified_by_normal_file_info": true,
+      "archive_member_SHA_CRC_EOF_scope": "Executed frozen outer verified all members; this follow-up independently confirmed the whole-file SHA with h_file_info, not another ZIP decompression.",
+      "failure": {
+        "error": {
+          "class": "URLError",
+          "message": "<urlopen error _ssl.c:984: The handshake operation timed out>",
+          "module": "urllib.error",
+          "reason": {
+            "class": "TimeoutError",
+            "repr": "TimeoutError('_ssl.c:984: The handshake operation timed out')"
+          },
+          "repr": "URLError(TimeoutError('_ssl.c:984: The handshake operation timed out'))"
+        },
+        "origin": "video_demux_range_transport",
+        "per_block_attempt_cap_exhausted": true,
+        "global_reconnect_cap_exhausted": false,
+        "not_child_wall_timeout": true,
+        "not_codec_assertion": true,
+        "local_retention_errors": false
+      },
+      "actual_counts": {
+        "index": 2,
+        "checks": 174,
+        "all_checks_passed": true,
+        "GET_attempts": 9,
+        "returned_headers": 7,
+        "complete_HTTP_EOFs": 5,
+        "reconnects": 3,
+        "block_attempt_cap": 3,
+        "global_reconnect_cap": 4,
+        "terminal_bound": "per_block_attempts",
+        "network_bytes": 4454563,
+        "complete_blocks": 5,
+        "complete_bytes": 4323491,
+        "partial_bytes": 131072,
+        "container_opens_attempted": 1,
+        "container_opens_returned": 1,
+        "complete_extract": false,
+        "codec_decode_attempted": 0,
+        "codec_decode_returned": 0,
+        "partial_packet_frame_counts": null,
+        "partial_packet_frame_counts_reason": "No complete extractor return; unavailable in retained interface.",
+        "http_wall_seconds": 474.19638819300235,
+        "output_wall_seconds": 490.8582455279975,
+        "preservation_files": 138,
+        "preservation_bytes": 9550123
+      },
+      "recoverable": {
+        "same_source": {
+          "HEAD_result_sha256": "eefa02865ecf5836e93c95e5a11bf3474803116e7884656e670bc21eb55a64ba",
+          "bytes": 250738851,
+          "episode_id": "P18_08",
+          "etag": "\"59775bd7-ef1f8a3\"",
+          "full_media_MD5_verified": false,
+          "publisher_md5": "c9cbd6f504639d757e70c8fe3949487e",
+          "selection_index": 2,
+          "selection_sha256": "7ac4267dbccc592657a3f93e8b77fca90a30f05eae28b03c2713921a160ad76b",
+          "url": "https://data.bris.ac.uk/datasets/3h91syskeag572hl6tvuovwv4d/videos/test/P18/P18_08.MP4"
+        },
+        "complete_blocks": [
+          {
+            "bytes": 1048576,
+            "end_inclusive": 1048575,
+            "etag": "\"59775bd7-ef1f8a3\"",
+            "name": "ranges/block_00000000.bin",
+            "sha256": "6a77edc62c6b96b0173ce3675377e25858931370002c7cf0aa73480d9363f3ab",
+            "source_total_bytes": 250738851,
+            "start": 0,
+            "url": "https://data.bris.ac.uk/datasets/3h91syskeag572hl6tvuovwv4d/videos/test/P18/P18_08.MP4"
+          },
+          {
+            "bytes": 1048576,
+            "end_inclusive": 11534335,
+            "etag": "\"59775bd7-ef1f8a3\"",
+            "name": "ranges/block_00000010.bin",
+            "sha256": "9cd4a1f8453b7fd2b12b07cd2f48b9b01ef8ffe17205c024db7ef52f79e63423",
+            "source_total_bytes": 250738851,
+            "start": 10485760,
+            "url": "https://data.bris.ac.uk/datasets/3h91syskeag572hl6tvuovwv4d/videos/test/P18/P18_08.MP4"
+          },
+          {
+            "bytes": 1048576,
+            "end_inclusive": 12582911,
+            "etag": "\"59775bd7-ef1f8a3\"",
+            "name": "ranges/block_00000011.bin",
+            "sha256": "77b6fa24800c6fb964c7b1afd9fb9d113516c27427f721a28f69b76ada329938",
+            "source_total_bytes": 250738851,
+            "start": 11534336,
+            "url": "https://data.bris.ac.uk/datasets/3h91syskeag572hl6tvuovwv4d/videos/test/P18/P18_08.MP4"
+          },
+          {
+            "bytes": 1048576,
+            "end_inclusive": 13631487,
+            "etag": "\"59775bd7-ef1f8a3\"",
+            "name": "ranges/block_00000012.bin",
+            "sha256": "2fa069c663ab77ddeba981e9fc3c66e2292f37f0ff254c396813caaa9c264dd3",
+            "source_total_bytes": 250738851,
+            "start": 12582912,
+            "url": "https://data.bris.ac.uk/datasets/3h91syskeag572hl6tvuovwv4d/videos/test/P18/P18_08.MP4"
+          },
+          {
+            "bytes": 129187,
+            "end_inclusive": 250738850,
+            "etag": "\"59775bd7-ef1f8a3\"",
+            "name": "ranges/block_00000239.bin",
+            "sha256": "be271558239735d8032fe19e3b08bea610ab98d707287b4a92ae926078e48b37",
+            "source_total_bytes": 250738851,
+            "start": 250609664,
+            "url": "https://data.bris.ac.uk/datasets/3h91syskeag572hl6tvuovwv4d/videos/test/P18/P18_08.MP4"
+          }
+        ],
+        "partial": {
+          "bytes": 131072,
+          "end_inclusive": 13762559,
+          "imported": false,
+          "name": "ranges/block_00000013_attempt_01.partial",
+          "request_call": 7,
+          "sha256": "5eb5280bdd2df1843b1777ddd68c0a75344c8d3920eb17e695a65ba3efaa6ad6",
+          "start": 13631488
+        },
+        "first_missing_absolute_byte": 13762560,
+        "complete_decoder_window_available": false
+      },
+      "http_attempts": [
+        {
+          "request": {
+            "already_retained_leading_bytes": 0,
+            "block": 0,
+            "block_attempt": 1,
+            "call": 1,
+            "end_inclusive": 1048575,
+            "expected_bytes": 1048576,
+            "headers": {
+              "Accept-Encoding": "identity",
+              "If-Match": "\"59775bd7-ef1f8a3\"",
+              "Range": "bytes=0-1048575",
+              "User-Agent": "hepta-frozen-range-window/2"
+            },
+            "is_reconnect": false,
+            "method": "GET",
+            "redirects_allowed": false,
+            "socket_timeout_seconds": 30,
+            "source_total_bytes": 250738851,
+            "start": 0,
+            "url": "https://data.bris.ac.uk/datasets/3h91syskeag572hl6tvuovwv4d/videos/test/P18/P18_08.MP4"
+          },
+          "headers_returned": true,
+          "status": 206,
+          "wall_seconds": 21.302007109999977,
+          "retained_bytes": 1048576,
+          "complete_HTTP_EOF": true,
+          "error_origin": null,
+          "error": null,
+          "remote_effect_unknown": false
+        },
+        {
+          "request": {
+            "already_retained_leading_bytes": 0,
+            "block": 239,
+            "block_attempt": 1,
+            "call": 2,
+            "end_inclusive": 250738850,
+            "expected_bytes": 129187,
+            "headers": {
+              "Accept-Encoding": "identity",
+              "If-Match": "\"59775bd7-ef1f8a3\"",
+              "Range": "bytes=250609664-250738850",
+              "User-Agent": "hepta-frozen-range-window/2"
+            },
+            "is_reconnect": false,
+            "method": "GET",
+            "redirects_allowed": false,
+            "socket_timeout_seconds": 30,
+            "source_total_bytes": 250738851,
+            "start": 250609664,
+            "url": "https://data.bris.ac.uk/datasets/3h91syskeag572hl6tvuovwv4d/videos/test/P18/P18_08.MP4"
+          },
+          "headers_returned": true,
+          "status": 206,
+          "wall_seconds": 10.400849718000245,
+          "retained_bytes": 129187,
+          "complete_HTTP_EOF": true,
+          "error_origin": null,
+          "error": null,
+          "remote_effect_unknown": false
+        },
+        {
+          "request": {
+            "already_retained_leading_bytes": 0,
+            "block": 10,
+            "block_attempt": 1,
+            "call": 3,
+            "end_inclusive": 11534335,
+            "expected_bytes": 1048576,
+            "headers": {
+              "Accept-Encoding": "identity",
+              "If-Match": "\"59775bd7-ef1f8a3\"",
+              "Range": "bytes=10485760-11534335",
+              "User-Agent": "hepta-frozen-range-window/2"
+            },
+            "is_reconnect": false,
+            "method": "GET",
+            "redirects_allowed": false,
+            "socket_timeout_seconds": 30,
+            "source_total_bytes": 250738851,
+            "start": 10485760,
+            "url": "https://data.bris.ac.uk/datasets/3h91syskeag572hl6tvuovwv4d/videos/test/P18/P18_08.MP4"
+          },
+          "headers_returned": true,
+          "status": 206,
+          "wall_seconds": 83.31503584299935,
+          "retained_bytes": 1048576,
+          "complete_HTTP_EOF": true,
+          "error_origin": null,
+          "error": null,
+          "remote_effect_unknown": false
+        },
+        {
+          "request": {
+            "already_retained_leading_bytes": 0,
+            "block": 11,
+            "block_attempt": 1,
+            "call": 4,
+            "end_inclusive": 12582911,
+            "expected_bytes": 1048576,
+            "headers": {
+              "Accept-Encoding": "identity",
+              "If-Match": "\"59775bd7-ef1f8a3\"",
+              "Range": "bytes=11534336-12582911",
+              "User-Agent": "hepta-frozen-range-window/2"
+            },
+            "is_reconnect": false,
+            "method": "GET",
+            "redirects_allowed": false,
+            "socket_timeout_seconds": 30,
+            "source_total_bytes": 250738851,
+            "start": 11534336,
+            "url": "https://data.bris.ac.uk/datasets/3h91syskeag572hl6tvuovwv4d/videos/test/P18/P18_08.MP4"
+          },
+          "headers_returned": true,
+          "status": 206,
+          "wall_seconds": 88.06908511200163,
+          "retained_bytes": 1048576,
+          "complete_HTTP_EOF": true,
+          "error_origin": null,
+          "error": null,
+          "remote_effect_unknown": false
+        },
+        {
+          "request": {
+            "already_retained_leading_bytes": 0,
+            "block": 12,
+            "block_attempt": 1,
+            "call": 5,
+            "end_inclusive": 13631487,
+            "expected_bytes": 1048576,
+            "headers": {
+              "Accept-Encoding": "identity",
+              "If-Match": "\"59775bd7-ef1f8a3\"",
+              "Range": "bytes=12582912-13631487",
+              "User-Agent": "hepta-frozen-range-window/2"
+            },
+            "is_reconnect": false,
+            "method": "GET",
+            "redirects_allowed": false,
+            "socket_timeout_seconds": 30,
+            "source_total_bytes": 250738851,
+            "start": 12582912,
+            "url": "https://data.bris.ac.uk/datasets/3h91syskeag572hl6tvuovwv4d/videos/test/P18/P18_08.MP4"
+          },
+          "headers_returned": true,
+          "status": 206,
+          "wall_seconds": 152.99840053400112,
+          "retained_bytes": 983040,
+          "complete_HTTP_EOF": false,
+          "error_origin": "body",
+          "error": {
+            "class": "TimeoutError",
+            "message": "The read operation timed out",
+            "module": "builtins",
+            "repr": "TimeoutError('The read operation timed out')"
+          },
+          "remote_effect_unknown": false
+        },
+        {
+          "request": {
+            "already_retained_leading_bytes": 983040,
+            "block": 12,
+            "block_attempt": 2,
+            "call": 6,
+            "end_inclusive": 13631487,
+            "expected_bytes": 65536,
+            "headers": {
+              "Accept-Encoding": "identity",
+              "If-Match": "\"59775bd7-ef1f8a3\"",
+              "Range": "bytes=13565952-13631487",
+              "User-Agent": "hepta-frozen-range-window/2"
+            },
+            "is_reconnect": true,
+            "method": "GET",
+            "redirects_allowed": false,
+            "socket_timeout_seconds": 30,
+            "source_total_bytes": 250738851,
+            "start": 13565952,
+            "url": "https://data.bris.ac.uk/datasets/3h91syskeag572hl6tvuovwv4d/videos/test/P18/P18_08.MP4"
+          },
+          "headers_returned": true,
+          "status": 206,
+          "wall_seconds": 9.330271314000129,
+          "retained_bytes": 65536,
+          "complete_HTTP_EOF": true,
+          "error_origin": null,
+          "error": null,
+          "remote_effect_unknown": false
+        },
+        {
+          "request": {
+            "already_retained_leading_bytes": 0,
+            "block": 13,
+            "block_attempt": 1,
+            "call": 7,
+            "end_inclusive": 14680063,
+            "expected_bytes": 1048576,
+            "headers": {
+              "Accept-Encoding": "identity",
+              "If-Match": "\"59775bd7-ef1f8a3\"",
+              "Range": "bytes=13631488-14680063",
+              "User-Agent": "hepta-frozen-range-window/2"
+            },
+            "is_reconnect": false,
+            "method": "GET",
+            "redirects_allowed": false,
+            "socket_timeout_seconds": 30,
+            "source_total_bytes": 250738851,
+            "start": 13631488,
+            "url": "https://data.bris.ac.uk/datasets/3h91syskeag572hl6tvuovwv4d/videos/test/P18/P18_08.MP4"
+          },
+          "headers_returned": true,
+          "status": 206,
+          "wall_seconds": 67.3948129599994,
+          "retained_bytes": 131072,
+          "complete_HTTP_EOF": false,
+          "error_origin": "body",
+          "error": {
+            "class": "TimeoutError",
+            "message": "The read operation timed out",
+            "module": "builtins",
+            "repr": "TimeoutError('The read operation timed out')"
+          },
+          "remote_effect_unknown": false
+        },
+        {
+          "request": {
+            "already_retained_leading_bytes": 131072,
+            "block": 13,
+            "block_attempt": 2,
+            "call": 8,
+            "end_inclusive": 14680063,
+            "expected_bytes": 917504,
+            "headers": {
+              "Accept-Encoding": "identity",
+              "If-Match": "\"59775bd7-ef1f8a3\"",
+              "Range": "bytes=13762560-14680063",
+              "User-Agent": "hepta-frozen-range-window/2"
+            },
+            "is_reconnect": true,
+            "method": "GET",
+            "redirects_allowed": false,
+            "socket_timeout_seconds": 30,
+            "source_total_bytes": 250738851,
+            "start": 13762560,
+            "url": "https://data.bris.ac.uk/datasets/3h91syskeag572hl6tvuovwv4d/videos/test/P18/P18_08.MP4"
+          },
+          "headers_returned": false,
+          "status": null,
+          "wall_seconds": 10.848655932000838,
+          "retained_bytes": 0,
+          "complete_HTTP_EOF": false,
+          "error_origin": "open",
+          "error": {
+            "class": "URLError",
+            "message": "<urlopen error [Errno 104] Connection reset by peer>",
+            "module": "urllib.error",
+            "reason": {
+              "class": "ConnectionResetError",
+              "repr": "ConnectionResetError(104, 'Connection reset by peer')"
+            },
+            "repr": "URLError(ConnectionResetError(104, 'Connection reset by peer'))"
+          },
+          "remote_effect_unknown": true
+        },
+        {
+          "request": {
+            "already_retained_leading_bytes": 131072,
+            "block": 13,
+            "block_attempt": 3,
+            "call": 9,
+            "end_inclusive": 14680063,
+            "expected_bytes": 917504,
+            "headers": {
+              "Accept-Encoding": "identity",
+              "If-Match": "\"59775bd7-ef1f8a3\"",
+              "Range": "bytes=13762560-14680063",
+              "User-Agent": "hepta-frozen-range-window/2"
+            },
+            "is_reconnect": true,
+            "method": "GET",
+            "redirects_allowed": false,
+            "socket_timeout_seconds": 30,
+            "source_total_bytes": 250738851,
+            "start": 13762560,
+            "url": "https://data.bris.ac.uk/datasets/3h91syskeag572hl6tvuovwv4d/videos/test/P18/P18_08.MP4"
+          },
+          "headers_returned": false,
+          "status": null,
+          "wall_seconds": 30.53726966999966,
+          "retained_bytes": 0,
+          "complete_HTTP_EOF": false,
+          "error_origin": "open",
+          "error": {
+            "class": "URLError",
+            "message": "<urlopen error _ssl.c:984: The handshake operation timed out>",
+            "module": "urllib.error",
+            "reason": {
+              "class": "TimeoutError",
+              "repr": "TimeoutError('_ssl.c:984: The handshake operation timed out')"
+            },
+            "repr": "URLError(TimeoutError('_ssl.c:984: The handshake operation timed out'))"
+          },
+          "remote_effect_unknown": true
+        }
+      ]
+    }
+  ],
+  "aggregate_actual": {
+    "GET_attempts": 18,
+    "reconnects": 5,
+    "received_HTTP_206_headers": 13,
+    "complete_HTTP_EOF_responses": 11,
+    "new_network_bytes_retained": 9919224,
+    "complete_cached_bytes": 9788152,
+    "strict_partial_bytes": 131072,
+    "container_opens_attempted": 2,
+    "container_opens_returned": 2,
+    "complete_window_extractions": 0,
+    "codec_decode_attempted": 0,
+    "codec_decode_returned": 0,
+    "unretained_partial_frame_packet_count": null,
+    "new_model_encoder_training_calls": 0,
+    "new_HEADs": 0,
+    "new_selectors": 0
+  },
+  "diagnosis_limits": [
+    "The exact causes of server/TLS instability and any concurrency contribution are not established by these logs.",
+    "Timeout/reset opens had no HTTP header return; remote effect remains unknown in each original terminal.",
+    "The original two jobs remain FAILED. Prefix preservation and read-only metadata checks are not scientific success."
+  ],
+  "next_source_only_design": {
+    "reuse": "Reverify both original archives, controls, source identities and exact source URL/size/ETag; import the 11 complete blocks and one contiguous partial prefix using the existing seed API.",
+    "scope": "New isolated recovery revision; same fixed rows, PTS extraction and codec source, no new HEAD/selector/model. Any new decode is paid and counted because no complete original extract returned.",
+    "execution": "Not started; root must review/publish new source and authorize a new identity.",
+    "resource_choice": "Keep 960/1080/1140 second work/child/normal limits and byte limits; prepare explicit finite transport timing/backoff revision and serialized recovery scheduling. Exact new transport constants remain source-only until reviewed."
+  }
+}

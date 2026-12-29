@@ -1,0 +1,61 @@
+{
+  "schema": "hepta.hia.remote-adapter-v3.root-source-review.v1",
+  "scientific_commit": "53ff686b7077bcffc27117cebc9b6c1ba5902630",
+  "scientific_manifest_sha256": "4deb41e9de606383216cbf1cb4747663b16d2986e11df728529dd14828af77d3",
+  "adapter_manifest_sha256": "5a45d7211a96117337ee31ac72ec0baceceb0f5461c9db462c7bfd609ead7971",
+  "actual_source_members": 44,
+  "source_count_excludes_manifest": true,
+  "root_reverse_checks": [
+    {
+      "path": "remote_host_adapter.mjs",
+      "exact_prior_bytes_after_only_binding_reverse": true
+    },
+    {
+      "path": "remote_io_qualification.py",
+      "exact_prior_bytes_after_only_binding_reverse": true
+    },
+    {
+      "path": "remote_io_readback_body.mjs",
+      "exact_prior_bytes_after_only_binding_reverse": true
+    },
+    {
+      "path": "transport_precheck.mjs",
+      "exact_prior_bytes_after_only_binding_reverse": true
+    }
+  ],
+  "unchanged_payloads": [
+    {
+      "path": "SOURCE_REVISION_ZH.md",
+      "sha256": "2577f9d17e9a949131298f4027db8d4e51812a836eb0720ae8e6cbf6b4af9d6d"
+    },
+    {
+      "path": "io_gate_data_validator.mjs",
+      "sha256": "ac4a947aeac17688ff20f5abefcbb47a5789c252959ae9ad35eeefd8880d0293"
+    },
+    {
+      "path": "remote_io_readback.mjs",
+      "sha256": "809cd1102f1b319b4847effae6823f36d0295d6c7a692616e69c0c329c7e139f"
+    }
+  ],
+  "complete_reviewed_diff_bytes": 19061,
+  "source_count_finding": {
+    "previous_candidate_manifest": "0a817f36a1335640647f244b477a6378fae15cadd8e604d601ef34fea4ecdd64",
+    "old_literal": 41,
+    "correct_literal": 44,
+    "timing": "Detected before any candidate execution; corrected source reviewed before publication."
+  },
+  "review_scope": "Binding-only source, full new protocol and execution contract; original control-state logic remains byte-identical under literal reverse. Independent peer read all old/initial/corrected members.",
+  "execution_pending": {
+    "scientific_identity_python": 66,
+    "scientific_identity_js": 66,
+    "namespace": 20,
+    "format_rejections": 11,
+    "transport_precheck": 56,
+    "unique_actual_io": 1,
+    "scientific_prepare": true,
+    "hia_qualification": true
+  },
+  "execution_order": "Actual source publication readback, fixed pure checks and one actual IO gate; inspect actual IO before fresh345/14 and normal HIA stage admission.",
+  "source_review_outcome": "ready_for_immutable_adapter_publication",
+  "new_scientific_or_io_executions_during_review": 0
+}

@@ -1,0 +1,121 @@
+{
+  "schema": "hepta.head-gram-training.execution.v1",
+  "source_manifest": "9413296fc902cc37c774ee00783114554f4a348ecb22989f0190e1815244070d",
+  "python": "/usr/bin/python3.14",
+  "python_sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+  "roles": {
+    "assembly": {
+      "fixed_matrix": [
+        {
+          "mode": "static",
+          "rows": 2,
+          "objective": "external_ce",
+          "columns": 42
+        },
+        {
+          "mode": "query",
+          "rows": 4,
+          "objective": "ndu",
+          "columns": 42
+        }
+      ],
+      "producer_qps": 84,
+      "consumer_columns": 84,
+      "new_updates": 0,
+      "candidate_model_forwards": 0,
+      "old_actual_initial_scores_must_match_words": true,
+      "child_limits": {
+        "CPU": [
+          120,
+          125
+        ],
+        "AS": [
+          2147483648,
+          2147483648
+        ],
+        "FSIZE": [
+          67108864,
+          67108864
+        ],
+        "NOFILE": [
+          64,
+          64
+        ],
+        "CORE": [
+          0,
+          0
+        ]
+      },
+      "cooperative_seconds": 160,
+      "child_wait_seconds": 170,
+      "outer_deadline_seconds": 180,
+      "operator_timeout_seconds": 300,
+      "archive_cap_bytes": 536870912
+    },
+    "train": {
+      "schedule": [
+        "query16",
+        "static16"
+      ],
+      "gradient_calls": 32,
+      "qp_columns_per_step": 42,
+      "total_qps": 1344,
+      "total_consumer_columns": 1344,
+      "initial_heads": "separate restored anchor copies, no optimizer state inherited",
+      "alpha_exact": [
+        "1/2",
+        "1/4",
+        "1/8"
+      ],
+      "candidate_evaluations": 96,
+      "all_alpha_forward_attempts_charged": true,
+      "complete_gradients": true,
+      "gradient_normalization": "none",
+      "gain_threshold": 1e-12,
+      "selection_union": "old retained five plus new Gram query/static final = seven",
+      "gate": "unchanged original F64 external CE >= 0.5069809708285984; while infeasible maximize CE, after feasible maximize NDU among feasible candidates",
+      "child_limits": {
+        "CPU": [
+          540,
+          550
+        ],
+        "AS": [
+          2147483648,
+          2147483648
+        ],
+        "FSIZE": [
+          67108864,
+          67108864
+        ],
+        "NOFILE": [
+          64,
+          64
+        ],
+        "CORE": [
+          0,
+          0
+        ]
+      },
+      "cooperative_seconds": 560,
+      "child_wait_seconds": 570,
+      "outer_deadline_seconds": 600,
+      "operator_timeout_seconds": 900,
+      "archive_cap_bytes": 536870912
+    }
+  },
+  "inputs": {
+    "head_archive": {
+      "bytes": 5186264,
+      "sha256": "44b59690996c1c63005b026c9598d6103d87d6661c7cf9ea2c057fdc6c2fa8c8"
+    },
+    "gram_archive": {
+      "bytes": 512138,
+      "sha256": "abf6b8af99e4217aec1f612be55d887d52992a1403d946140a5a95b1f076a547"
+    }
+  },
+  "source_root": "parent of execution directory",
+  "source_only_at_freeze": true,
+  "no_automatic_retry": true,
+  "actual_publication_receipt_required": true,
+  "conditional_progression": "Assembly complete durable PASS and actual exit0 required before independent first training; failures stop this version."
+}

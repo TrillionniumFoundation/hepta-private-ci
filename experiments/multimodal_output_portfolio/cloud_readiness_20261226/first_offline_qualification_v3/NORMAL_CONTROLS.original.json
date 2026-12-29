@@ -1,0 +1,61 @@
+{
+  "schema": "cloud-readiness-offline26.normal-controls.v1",
+  "source_manifest_sha256": "03c0e44789470d493c7fe302f9bb62d76337087ca7139f9ef7a747dfb2062786",
+  "source_commit": "0353f9214a0a47deb42d509587ecbeafa4a1dd6e",
+  "job_id": "1a2b26b6f4b-d253-2f7c3",
+  "request": {
+    "host": "rog",
+    "executable": "/usr/bin/python3.14",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "/home/qian-qi/work/ndu-cloud-readiness-offline26-29c21622-20261226-v3/source/executor/execute_offline_once.py",
+      "--source",
+      "/home/qian-qi/work/ndu-cloud-readiness-offline26-29c21622-20261226-v3/source",
+      "--publication",
+      "/home/qian-qi/work/ndu-cloud-readiness-offline26-29c21622-20261226-v3/ROOT_ACTUAL_PUBLICATION.json",
+      "--output",
+      "/home/qian-qi/work/ndu-cloud-readiness-offline26-29c21622-20261226-v3/first_offline_qualification_v3"
+    ],
+    "cwd": "/home/qian-qi/work/ndu-cloud-readiness-offline26-29c21622-20261226-v3",
+    "env": {
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "idempotency_key": "ndu-cloud-readiness-offline26-29c21622-20261226-v3",
+    "timeout_seconds": 90,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 268435456,
+    "nice": 15
+  },
+  "start": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-I\",\n      \"-S\",\n      \"-B\",\n      \"/home/qian-qi/work/ndu-cloud-readiness-offline26-29c21622-20261226-v3/source/executor/execute_offline_once.py\",\n      \"--source\",\n      \"/home/qian-qi/work/ndu-cloud-readiness-offline26-29c21622-20261226-v3/source\",\n      \"--publication\",\n      \"/home/qian-qi/work/ndu-cloud-readiness-offline26-29c21622-20261226-v3/ROOT_ACTUAL_PUBLICATION.json\",\n      \"--output\",\n      \"/home/qian-qi/work/ndu-cloud-readiness-offline26-29c21622-20261226-v3/first_offline_qualification_v3\"\n    ],\n    \"created_unix_ms\": 1798289715019,\n    \"cwd\": \"/home/qian-qi/work/ndu-cloud-readiness-offline26-29c21622-20261226-v3\",\n    \"env_keys\": [\n      \"PYTHONDONTWRITEBYTECODE\"\n    ],\n    \"executable\": \"/usr/bin/python3.14\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a2b26b6f4b-d253-2f7c3\",\n    \"idempotency_key\": \"ndu-cloud-readiness-offline26-29c21622-20261226-v3\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2b26b6f4b-d253-2f7c3\",\n    \"request_digest\": \"772958eb116bb468d757c83d719769d472e4697833c1cc2b44192d01394340bc\",\n    \"request_fingerprint\": 8586491931191391336,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2b26b6f4b-d253-2f7c3\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2b26b6f4b-d253-2f7c3\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "status": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"at_unix_ms\": 1798289716053,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2b26b6f4b-d253-2f7c3\",\n  \"launch_nonce\": \"13e26931489c715386d67b63379e3381\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 512,\n      \"stored\": 512\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "logs": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2b26b6f4b-d253-2f7c3\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b2261726368697665223a207b22616c6c5f6d656d626572735f7368615f6372635f7665726966696564223a20747275652c20226279746573223a203336303934332c202266696c655f6d616e69666573745f736861323536223a202238336631643738383339373834393862306364373036636264666561653438346236393331353761633834366563376331313363633330383138336262376434222c20226d656d62657273223a2039302c202270617468223a20222f686f6d652f7169616e2d71692f776f726b2f6e64752d636c6f75642d72656164696e6573732d6f66666c696e6532362d32396332313632322d32303236313232362d76332f66697273745f6f66666c696e655f7175616c696669636174696f6e5f76332e6f726967696e616c2e7a6970222c2022736861323536223a202235653630653966653266343865623330666661636463376361383836306431633766333665356532636538646336323563313163383930323835363233633434227d2c2022706173736564223a20747275652c202272657472795f617474656d707473223a20302c2022736368656d61223a2022636c6f75642d72656164696e6573732d6f66666c696e6532362e636f6d706c6574652d726563656970742e7633222c202277616c6c5f7365636f6e6473223a20302e34333234393633323630343432303138357d0a\",\n    \"eof\": true,\n    \"next_offset\": 512,\n    \"offset\": 0,\n    \"size\": 512,\n    \"text\": \"{\\\"archive\\\": {\\\"all_members_sha_crc_verified\\\": true, \\\"bytes\\\": 360943, \\\"file_manifest_sha256\\\": \\\"83f1d7883978498b0cd706cbdfeae484b693157ac846ec7c113cc308183bb7d4\\\", \\\"members\\\": 90, \\\"path\\\": \\\"/home/qian-qi/work/ndu-cloud-readiness-offline26-29c21622-20261226-v3/first_offline_qualification_v3.original.zip\\\", \\\"sha256\\\": \\\"5e60e9fe2f48eb30ffacdc7ca8860d1c7f36e5e2ce8dc625c11c890285623c44\\\"}, \\\"passed\\\": true, \\\"retry_attempts\\\": 0, \\\"schema\\\": \\\"cloud-readiness-offline26.complete-receipt.v3\\\", \\\"wall_seconds\\\": 0.43249632604420185}\\n\"\n  }\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  }
+}

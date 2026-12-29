@@ -1,0 +1,175 @@
+{
+  "C_authorized": false,
+  "C_named_calls_actual": 0,
+  "C_named_calls_planned_preserved": 35,
+  "actual_operations": {
+    "actor": 22,
+    "bank_postcheck": 1,
+    "compose": 44,
+    "composed_forward": 22,
+    "conditional_actual": 44,
+    "decode": 360,
+    "emit_all": 2,
+    "exact_reward": 44,
+    "initial_forward": 2,
+    "initial_project": 2,
+    "input_forward": 2,
+    "input_gate_admission": 1,
+    "kernel_forward": 10,
+    "legacy_readout_forward": 22,
+    "load_fixed_input": 1,
+    "q_rollout": 20,
+    "q_step": 320,
+    "readout_forward": 22,
+    "score_leaf": 44,
+    "score_tree": 2,
+    "serialize": 176,
+    "target_release": 1,
+    "terminal_exp": 44,
+    "terminal_fsum": 88,
+    "terminal_log": 44,
+    "tree_forward": 2
+  },
+  "actual_returned_calls": 1342,
+  "audit_input_sha256": "42516a482e63da5786f0e361d9382087eca0a0ee96f152d49cc0a407a56fd4a5",
+  "audit_normal_job_id": "1a2b574323e-d253-38b30",
+  "capture_count": 2514,
+  "capture_identities_file": "CAPTURE_IDENTITIES.json",
+  "capture_names": {
+    "dynamic_emissions": "call_000527_return",
+    "dynamic_scores": "call_000967_return",
+    "dynamic_tree": "call_000081_return",
+    "generation_seal": "snapshot_000925_bank_original",
+    "static_emissions": "call_000906_return",
+    "static_scores": "call_001430_return",
+    "static_tree": "call_000519_return",
+    "target_release": "call_000926_return"
+  },
+  "checks_passed": 19343,
+  "claims": {
+    "future_composed_C_requires_separate_root_admission": true,
+    "new_C_or_optimizer_calls": 0,
+    "new_codec_calls": 0,
+    "new_exp_log_calls": 0,
+    "new_generation": 0,
+    "new_score_calls": 0,
+    "new_target_source_reads": 0,
+    "quality_components_recomputed": false,
+    "saved_scalar_and_raw_word_comparison": true
+  },
+  "durable_return_calls": 1342,
+  "event_count": 322,
+  "frame_count": 2836,
+  "hard_generated_bundles": 44,
+  "hard_generated_payloads": 176,
+  "hard_score_rows": 44,
+  "normal_and_archive_still_required": true,
+  "original_G_job_id": "1a2b565350d-d253-387ab",
+  "original_G_normal_exit_code": 1,
+  "original_G_relabelled_success": false,
+  "original_G_status": "FAILED",
+  "original_archives": {
+    "outer": {
+      "archive_record": {
+        "bytes": 241625458,
+        "sha256": "bb8d663a00d3d11cf420f79c9cc9a72eb1420fbb292249d47f9669971f6d276f"
+      },
+      "full_member_sha_and_eof_crc_checked": true,
+      "manifest": {
+        "bytes": 15174,
+        "sha256": "73ab9995d5970c427e6575b46dc0711030ea618ee8e8ab987215b5167b7800cf"
+      },
+      "members": 100
+    },
+    "science": {
+      "archive_record": {
+        "bytes": 120485987,
+        "sha256": "081ff9cff570da0c97236d369fe1e9d267a98f1d69dbb7e69dd26fbb8ec64e4c"
+      },
+      "full_member_sha_and_eof_crc_checked": true,
+      "manifest": {
+        "bytes": 3276,
+        "sha256": "2d4e1b17d98a28031c5eb094d07af88e0f47d8d110fba1f819af90af0f49a1b7"
+      },
+      "members": 23
+    }
+  },
+  "original_executor_manifest_sha256": "33c041094e064cdf2d3a68f0a3985433e9174ba3b3ae1b4039446a47fe5b3cf0",
+  "original_failure": {
+    "message": "'manifest_sha256'",
+    "type": "KeyError"
+  },
+  "original_frame_identity": {
+    "bytes": 105854172,
+    "sha256": "6dbf9e751c48d57b572735d511b71d8d80bf0bea06012d747f5f36f3f24b0351"
+  },
+  "original_normal_identities": {
+    "logs": {
+      "bytes": 6913,
+      "path": "/home/qian-qi/work/ndu-actor72-g-failure-readonly-29c21622-20261226-v1/inputs/NORMAL_LOGS.original.json",
+      "sha256": "0aa9a643a37a4b22e22de9cc45988bd30a703f2aa8f45a5f085054b5930b847b"
+    },
+    "request": {
+      "bytes": 1628,
+      "path": "/home/qian-qi/work/ndu-actor72-g-failure-readonly-29c21622-20261226-v1/inputs/NORMAL_REQUEST.original.json",
+      "sha256": "b66ace0302ece5217b28497cdacb7a16e0afdfedb6925f74caee9eb5a471642f"
+    },
+    "start": {
+      "bytes": 2650,
+      "path": "/home/qian-qi/work/ndu-actor72-g-failure-readonly-29c21622-20261226-v1/inputs/NORMAL_START.original.json",
+      "sha256": "f4713f4d6998f21f6a5f891e0742a4a0679e1b735c1c198bb7e384c0edc7a0e3"
+    },
+    "status": {
+      "bytes": 956,
+      "path": "/home/qian-qi/work/ndu-actor72-g-failure-readonly-29c21622-20261226-v1/inputs/NORMAL_STATUS.original.json",
+      "sha256": "5847a0790d4ca7dec9ddc5b7aba146854fa2474c1906d2692ffb0f7cf85649ba"
+    }
+  },
+  "original_outer_receipt": {
+    "bytes": 1730,
+    "path": "/home/qian-qi/work/ndu-learned8-native-real-tree-29c21622-20261226-v1/followup_actor72_hard_generation_v1/full_profile_v2/first_hard_generation_q1.OUTER_RECEIPT.json",
+    "sha256": "bf3b68c1fe70d595fc7a764dcafc2499a65a0c39074bbe5711405608a5bb71c9"
+  },
+  "original_scientific_study_returned": true,
+  "original_source_commit": "8bff6e715a365f39e899da537f7232f4304987a1",
+  "original_source_manifest_sha256": "3f70d9e082908ad0166e1dbcf7d3eca99f77945b3f8591fe6301348f0033328b",
+  "passed": true,
+  "recorded_return_calls": 1342,
+  "reports": {
+    "ACTUAL_RETURN_LEDGER.json": {
+      "bytes": 340341,
+      "sha256": "9db60181206378cbabdc0ef1f0d4161ae0a91670f180b4bb28a9f6d0c4829553"
+    },
+    "ADMISSION_RESULT.json": {
+      "bytes": 13099,
+      "sha256": "bf4bdfbea6538c5fb4e1fe2272dc58b058944fff7b9baf0a80f0b8896b5ef681"
+    },
+    "CAPTURE_IDENTITIES.json": {
+      "bytes": 737786,
+      "sha256": "5a2a413a83d407819cde5984bf6fac0603019c8fc639250264731fcabfc4eaeb"
+    },
+    "COMPLETE_SAVED_RETURN_READBACK.json": {
+      "bytes": 478193,
+      "sha256": "92bad0f2b3cdaf52472cc6de4cc657d0dc03bd1f34809ad6f402e2ae369bdbc4"
+    },
+    "HARD_OUTPUT_AND_EXACT_FEE_REVIEW.json": {
+      "bytes": 154871,
+      "sha256": "32020f091e5384b7a62533f391acdab805e43e9b2d1cd53ecf1bda9ac8079cbf"
+    },
+    "ORIGINAL_EVENTS.json": {
+      "bytes": 2622313,
+      "sha256": "01a0fb25186779a0c81cb965ed6c65c0d2828e51c494a923df09fa39d4e97d71"
+    },
+    "SAVED_PAYOFF_WORDS.json": {
+      "bytes": 22651,
+      "sha256": "5b4bdbf75125c53177e116f3e1a9ce8be07bd42d63b43354ced9ad970a77506b"
+    }
+  },
+  "saved_returns_verified": true,
+  "schema": "ndu.actor72.independent-g-readonly.result.v1",
+  "source_manifest_sha256": "f0b2ca76b57efd6c721b2b7c5df9abb5ceb80acaace75f07387deb016679e80e",
+  "target_first_release_file_returns": 8,
+  "target_integrity_recheck_file_returns": 8,
+  "target_payload_physical_file_returns": 16,
+  "work_wall_seconds": 31.653074574889615
+}

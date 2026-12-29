@@ -1,0 +1,106 @@
+{
+  "status": "DISTINCT_V2_COMPLETE_SUCCESS",
+  "training_prefix_rows": [
+    {
+      "name": "historical_static_B",
+      "ce": 0.7343182470373938,
+      "ndu": 0.7343182470373938,
+      "accepted": true,
+      "feasible": true
+    },
+    {
+      "name": "incumbent_static",
+      "ce": 0.7343182470373939,
+      "ndu": 0.7343182470373939,
+      "accepted": true,
+      "feasible": true
+    },
+    {
+      "name": "incumbent_dynamic",
+      "ce": 0.7236399510817827,
+      "ndu": 0.6404037983565142,
+      "accepted": false,
+      "feasible": false
+    },
+    {
+      "name": "trial0_static",
+      "ce": 0.7343178363935601,
+      "ndu": 0.7343178363935601,
+      "accepted": false,
+      "feasible": false
+    },
+    {
+      "name": "trial0_dynamic",
+      "ce": 0.7236408207487108,
+      "ndu": 0.6404126185966961,
+      "accepted": true,
+      "feasible": false
+    },
+    {
+      "name": "trial1_static",
+      "ce": 0.7343177521650587,
+      "ndu": 0.7343177521650588,
+      "accepted": false,
+      "feasible": false
+    },
+    {
+      "name": "trial1_dynamic",
+      "ce": 0.7236404599149717,
+      "ndu": 0.6404082972394781,
+      "accepted": true,
+      "feasible": false
+    },
+    {
+      "name": "trial2_static",
+      "ce": 0.7343178934464354,
+      "ndu": 0.7343178934464355,
+      "accepted": false,
+      "feasible": false
+    },
+    {
+      "name": "trial2_dynamic",
+      "ce": 0.7236400961669701,
+      "ndu": 0.6404059557291926,
+      "accepted": true,
+      "feasible": false
+    }
+  ],
+  "training_index": 4,
+  "deployment_index": 1,
+  "training_changed_words": 285271,
+  "dynamic_CE_gain": 8.696669281382796e-7,
+  "dynamic_NDU_gain": 0.000008820240181894867,
+  "dynamic_CE_minus_original_B": -0.010677426288682956,
+  "static_candidate_gains": [
+    {
+      "name": "trial0_static",
+      "gain": -4.1064383371480773e-7
+    },
+    {
+      "name": "trial1_static",
+      "gain": -4.948723351105855e-7
+    },
+    {
+      "name": "trial2_static",
+      "gain": -3.535909584018171e-7
+    }
+  ],
+  "inherited_numbers_reason": "CHOICE_BEFORE_EVAL.json is exactly byte-identical to the preserved v1 prefix; v1 remains failed",
+  "full_matrix": {
+    "actual_objective_exp_terms_returned": 896,
+    "c0_scalar_forwards_returned": 480,
+    "c0_scalar_reverses_returned": 0,
+    "complete_head_examples_returned": 896,
+    "complete_tree_examples_returned": 96,
+    "conditional_exp_terms_returned": 1232,
+    "qvi_step_examples_returned": 12800
+  },
+  "work_wall_seconds": 650.7506512599066,
+  "total_wall_seconds": 791.6405461400282,
+  "actual_last_call_id": 30498,
+  "initial_VJPs": 4,
+  "training_trees": 33,
+  "eval_trees": 9,
+  "eval_was_exposed": true,
+  "new_training_owner_eval_run": false
+}

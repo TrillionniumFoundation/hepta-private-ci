@@ -1,0 +1,68 @@
+{
+  "AST_compile_only_Python_files": [
+    "before/verify_saved.py",
+    "executor/prepare_install.py",
+    "source/gain_admission.py",
+    "source/gain_contract.py",
+    "source/gain_io.py",
+    "source/gain_saved_causal.py",
+    "source/verify_saved.py"
+  ],
+  "H_calls": 0,
+  "actual_readback_template": {
+    "bytes": 1027,
+    "sha256": "a303c5bcbab795cae20088da7993f5111be6700b4df1c9aa4197e00d13c96d9a"
+  },
+  "archive_members": 21,
+  "budgets": {
+    "AS_bytes": 3221225472,
+    "CPU_soft_hard": [
+      240,
+      270
+    ],
+    "normal_timeout_seconds": 330,
+    "output_bytes": 16777216,
+    "output_files": 32,
+    "process_wall_seconds": 300,
+    "single_output_file_bytes": 8388608
+  },
+  "candidate_imports": 0,
+  "complete_typed_graph_traversals": 1,
+  "entry": "source/verify_saved.py",
+  "exact_inherited_active_files": 4,
+  "new_join_module": "source/gain_saved_causal.py",
+  "new_scientific_calls": 0,
+  "new_semantic_scope": [
+    "two actual readout PB request/return pairs",
+    "two center full-word forward/probe/three-seed/reverse/directional causal joins"
+  ],
+  "old_producer_reader_and_actuals_changed": false,
+  "payload_members": 20,
+  "producer_source_manifest": {
+    "bytes": 40497,
+    "sha256": "9159d14f07ed49e988f6ae9b8c3a684fe4da53c3e07be16b95aae18858f6d5ff"
+  },
+  "reader_or_join_function_executions": 0,
+  "root": "/workspace/scratch/29c21622cfa1/runtime_hia_joint_raw_gain_causal_reader_v1",
+  "root_only_actual_execution": true,
+  "schema": "ndu.joint-raw-gain.causal-reader.source-handoff.v1",
+  "source_archive": {
+    "bytes": 54000,
+    "sha256": "38a64d9d362a1cb5e86a7904004c8493953f5f3fd72fbed273fac8e408180ee0"
+  },
+  "source_install_request": {
+    "bytes": 1006,
+    "sha256": "3a9b0e6a8a2f96d9aa0820b8b1a722e6e5e58bcd81ae7f262fb3eb2707a79df9"
+  },
+  "source_inventory_and_full_archive_readback_inherited": true,
+  "source_manifest": {
+    "bytes": 3161,
+    "sha256": "4fb93f24312280706de0d0bd38b739a01cbdd7e8b4101dab5fbabf84ca7ef5e1"
+  },
+  "source_packet": {
+    "bytes": 197869,
+    "sha256": "44477736f4dd36830115177750881c19e4b764ab4d761b24e6e39de772b4eb5f"
+  },
+  "status": "FROZEN_SOURCE_ONLY_NOT_EXECUTED",
+  "unknown_actual_inputs": "null template fields stay unknown until root supplies full originals"
+}

@@ -1,0 +1,36 @@
+--- source_pre_compile/compile/run_worker_contracts.py
++++ source_first_compile/compile/run_worker_contracts.py
+@@ -357,17 +357,31 @@
+     # Preserve all authored/pinned source and every control/stream plus the
+     # actual worker-test executable. Cargo intermediates and vendored cache
+     # expansion remain on disk, with original archive/file hashes in controls.
++    # One rejection test intentionally leaves a CAS symlink. Never follow it
++    # as an input original: preserve the actual link text and lstat as data.
++    links = []
++    for path in run.rglob('*'):
++        if path.is_symlink():
++            rel = path.relative_to(run)
++            target = os.readlink(path)
++            if rel.parts[0] != 'worker_test_runs' or not path.resolve().is_relative_to(run / 'worker_test_runs'):
++                raise ValueError('Unexpected link outside explicit rejection fixtures')
++            st = path.lstat()
++            links.append({'path': rel.as_posix(), 'link_target': target,
++                          'mode': stat.S_IMODE(st.st_mode), 'nlink': st.st_nlink,
++                          'target_followed_for_archive': False})
++    save(run, 'REJECTED_SYMLINKS.original.json', {'links': links})
+     selected = []
+     for path in source.rglob('*'):
+         if path.is_file():
+             selected.append((path, 'source/' + path.relative_to(source).as_posix()))
+     excluded = {'build', 'target', 'vendor', 'registry_archives', 'cargo_home'}
+     for path in run.rglob('*'):
+-        if path.is_file() and not (set(path.relative_to(run).parts[:1]) & excluded):
++        if not path.is_symlink() and path.is_file() and not (set(path.relative_to(run).parts[:1]) & excluded):
+             selected.append((path, 'run_v1/' + path.relative_to(run).as_posix()))
+     members = [{'name': name, **identity(path)} for path, name in sorted(selected, key=lambda x: x[1])]
+     save(ROOT, 'EVIDENCE_FILE_MANIFEST.json', {'members': members,
+-        'scope': 'all input source, all command originals and control results, one compiled test binary',
++        'scope': 'all source, regular artifact originals, command streams, one test binary; rejected symlink originals retained as link text/lstat',
+         'excluded_reconstructible_or_temporary_directories': sorted(excluded)})
+     archive = ROOT / 'COMPILATION_EVIDENCE.zip'
+     with zipfile.ZipFile(archive, 'x', compression=zipfile.ZIP_DEFLATED, compresslevel=6) as z:

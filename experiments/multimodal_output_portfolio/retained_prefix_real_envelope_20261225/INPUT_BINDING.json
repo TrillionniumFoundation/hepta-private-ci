@@ -1,0 +1,61 @@
+{
+  "profile": "retained_actual_prefix_real_dynamics",
+  "source_commit": "3f7b3450a43544e44a2bde86a1a76c3eb901e816",
+  "source_manifest_sha256": "7c274ba20cd2455569b4d0bed76605b77d7bc35d9a792555872e27520f90abd6",
+  "archive": {
+    "bytes": 5214938,
+    "sha256": "2096a33ece884f222952b8052d838665e11b7407fc864491097551798598fa98",
+    "original_path": "/tmp/hepta_theory_29c21622cfa1/external_feasibility_continuation_7c274ba2_20261225/segment01_attempt1/external_feasibility.original.zip"
+  },
+  "phase_manifest": {
+    "member": "results/FILE_MANIFEST.json",
+    "sha256": "ddd7d70a89e72e3d4107a5641150aedea48be3a02188679c04972881788d9fed"
+  },
+  "decoded_originals": {
+    "results/emit3/originals.npz": {
+      "bytes": 36320,
+      "sha256": "e4ffaf828d58b7cc772a6c1a2e89e3e9aac3361ddc89b284330a68c3e930f78b",
+      "used_arrays": [
+        "observed[16,64]",
+        "initial_state[16,400]:first8coordinatesonly",
+        "encoded[16,5]",
+        "target_probability[16,3]",
+        "target_labels[16,3]",
+        "target_images[16,3,64]"
+      ],
+      "unused_numeric_arrays": [
+        "readout",
+        "outputs",
+        "image",
+        "token_probabilities",
+        "terminal_ce"
+      ]
+    },
+    "results/models/anchor/model.npz": {
+      "bytes": 8678,
+      "sha256": "d6ee3a87d6aa11bea80da06cae42859982646fcb5edb2a500e46cba920121bda",
+      "used_arrays": [
+        "head_w[8,42]",
+        "head_b[42]",
+        "actor_w[15,3]",
+        "actor_b[3]"
+      ],
+      "unused_numeric_arrays": [
+        "encoder_w",
+        "encoder_b",
+        "body",
+        "adapter",
+        "driver_raw"
+      ]
+    }
+  },
+  "rules": [
+    "Exact file bytes, C-order little-endian f8/i8; no pickle or NumPy",
+    "Opaque whole archive SHA, then only original phase manifest and two NPZ members are extracted",
+    "All sixteen contexts admitted before any interval operation",
+    "Joint label/image atoms retained; raw probability words normalized with Fraction",
+    "No selection, evaluation, old517, external media, new contexts or RNG",
+    "Saved prefix words are given initial conditions, not a regenerated exact-real encoder output",
+    "Current machine scalar scores are neither used as exact-real scores nor silently compared"
+  ]
+}

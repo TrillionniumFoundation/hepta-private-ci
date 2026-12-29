@@ -1,0 +1,111 @@
+{
+  "completed_claims": [
+    {
+      "claim": "core_admission",
+      "evidence_sha256": "fe12fae1e035844a11381dbe7ef72cf2c88bb85ad77c5e96b7cd4b269755b842",
+      "status": "proved"
+    },
+    {
+      "claim": "behavior_equivalence",
+      "evidence_sha256": "51de2bc4c7a144faebbb0c273efb3814bbebfc0e19bab676e54d37b32dcc79ca",
+      "status": "proved"
+    },
+    {
+      "claim": "encoding_check",
+      "evidence_sha256": "e1fed9ccade083e15e68b5ca1e0954cb7ec038dc8210dd01709e0ef35c9bb49a",
+      "status": "proved"
+    },
+    {
+      "claim": "lowering_refinement",
+      "evidence_sha256": "995852c1c2d77582481e0f816bcca5120a2a36e05dbd20e55ed1bd998d6b874d",
+      "status": "proved"
+    }
+  ],
+  "core": {
+    "blocks": 3,
+    "functions": 1,
+    "operations": 56,
+    "params": [
+      "u8",
+      "u8"
+    ],
+    "returns": [
+      "u32"
+    ]
+  },
+  "cost_scope": {
+    "actual_context_created_ns": null,
+    "compile_wall_ns": null,
+    "external_costs_complete": false,
+    "full_context_cost_ledger": null,
+    "independent_validation_elapsed_seconds": 1.6443245889386162,
+    "max_candidates": 1,
+    "max_native_wall_ms": 30000,
+    "max_total_wall_ms": 180000,
+    "solver_obligation_seconds_sum": 0.3284408430336043,
+    "unknown_costs_are_not_zero": true
+  },
+  "evaluation": {
+    "actual_native_calls_from_full_execution_ledger": null,
+    "actual_vm_calls_from_full_execution_ledger": null,
+    "automatic_retry": false,
+    "error": {
+      "code": "E_HIA_BUDGET",
+      "details_artifact": null,
+      "message": "context total wall budget has expired",
+      "phase": "context",
+      "retry_action": "correct_input"
+    },
+    "full_evaluation_cost_ledger_issued": false,
+    "measurement_report_issued": false,
+    "native_returns_retained": 0,
+    "submitted": 1,
+    "successful_345_matrix_claimed": false,
+    "vm_returns_retained": 0
+  },
+  "hia_floating_support_claimed": false,
+  "mathematics": "binary symmetric likelihood; n=p*l, d=n+(16-p)*(16-l), packed=n+512*d",
+  "native_artifact_bytes": 13720,
+  "native_artifact_sha256": "a10834dea5fee7ebc34e2fa7ef99e2e9939c6a18fe1969a948cc8ca57676a117",
+  "next_action": "separate reviewed resource-only v2 source; no change to this attempt or automatic resubmission",
+  "no_adoption": true,
+  "no_model_execution": true,
+  "prepared": {
+    "defined": 287,
+    "host_rejections": 14,
+    "impossible": 2,
+    "invalid_byte_domain": 56,
+    "unique_cases": 345
+  },
+  "private_originals": "complete raw calls, host identifiers, diagnostic paths and source-route guard refusals preserved in the Library archive",
+  "reader_scope": "SHA, original request/response links, receipt claims, query identities, terminal error and original timestamps only; no oracle, ELF, VM, solver, model or numerical replay",
+  "readonly_recovery": {
+    "guard_rejections_do_not_override_actual_service_identity": true,
+    "metadata_source_identity_guards_rejected": 2,
+    "retained_artifacts": 26,
+    "retained_bytes": 189874,
+    "sqlite_context_queries_executed": 0
+  },
+  "resource_reservation_held": false,
+  "schema": "hepta-hia-posterior-first-qualification-refusal-v1",
+  "source_commit": "e74d2fe73e964be910208f6a4ae668811f572fe9",
+  "source_manifest_sha256": "e16ac49c846a204cdef3b5d6fed5c29cc33af382eeeffb68c187f64dfd06c970",
+  "source_profile": "hepta.hia.binary-symmetric-posterior16.v1",
+  "status": "refused_before_completed_evaluation",
+  "target_observation": {
+    "cpu_count": 4,
+    "machine": "x86_64",
+    "observation_only": true,
+    "system": "Linux"
+  },
+  "termination": {
+    "durable_process_terminal": true,
+    "exit_code": 0,
+    "meaning": "worker returned the terminal application rejection; process exit zero is not evaluation success",
+    "stderr_bytes": 0,
+    "stdout_complete": true,
+    "worker_complete": true,
+    "worker_report_bytes": 814,
+    "worker_report_sha256": "cc3488601d682fa41cb177691a581b0bf4bf0d7e691ceadb65739e11bee59f27"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "caveats": [
+    "Not global numerical coverage",
+    "Not current B2 CE-to-outer-max equivalence",
+    "Post-archive success requires final outer exit and archive verification, not pre-archive STATUS alone",
+    "No per-call power-loss fsync claim",
+    "Q07 direct bound is conservative; one-action true regret remains zero"
+  ],
+  "independence_limit": "Reference Bellman and enumeration avoid candidate propagation, but share true_action; this review also derives its fixed formula by hand.",
+  "manual_Q04_expected": {
+    "pointwise_direct": "337/3200",
+    "regret": "89/2000",
+    "selected_root": "3/10",
+    "true_children": [
+      "11/50",
+      "81/200"
+    ],
+    "true_root": "689/2000",
+    "uniform_direct": "1821/8000",
+    "uniform_symmetric": "8461/8000"
+  },
+  "manual_scope_not_actual_return": true,
+  "operations": {
+    "candidate_calls": 0,
+    "candidate_imports": 0,
+    "compilations": 0,
+    "git_mutations": 0,
+    "independent_numeric_enumeration_runs": 0,
+    "models_native_targets": 0,
+    "qualification_runs": 0,
+    "remote_calls": 0
+  },
+  "planned_counts": {
+    "candidate_attempts": 22,
+    "cases": 9,
+    "expected_exceptions": 6,
+    "normal_returns": 16,
+    "outer_policies_enumerated_once": 27,
+    "success_archive_members": 89,
+    "success_return_files": 78
+  },
+  "protocol": {
+    "bytes": 8522,
+    "path": "/workspace/scratch/29c21622cfa1/ndu_finite_horizon_qualification_v1/PROTOCOL.json",
+    "sha256": "8e35c980c08ebdfdab0e30c1e7633a5db09b6b4eae6e6b13d25492cbf6ed6fb3"
+  },
+  "requested_source_changes": [],
+  "schema": "hepta.fixed-nine.peer.review.v1",
+  "scope": [
+    "All three sources and fixed protocol/metadata read",
+    "Independent manual rational derivation of Q04 true/approximate values and error envelopes",
+    "Q01-Q09 source-level return/exception, type, fee and residual semantics",
+    "Once-only execution/retention and planned member count"
+  ],
+  "source_manifest": {
+    "bytes": 531,
+    "path": "/workspace/scratch/29c21622cfa1/ndu_finite_horizon_qualification_v1/SOURCE_MANIFEST.json",
+    "sha256": "f9535119aa6c2a5f74fe0ea17d96e516332373f5fcb1bc2151bf6fdc71f7a699"
+  },
+  "status": "NO_DETERMINISTIC_BLOCKER_WITHIN_FROZEN_NINE_CASE_SCOPE"
+}

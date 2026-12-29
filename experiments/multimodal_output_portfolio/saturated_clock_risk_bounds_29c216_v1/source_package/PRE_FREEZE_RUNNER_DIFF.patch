@@ -1,0 +1,74 @@
+--- pre_freeze_v1/run_once.py
++++ source/run_once.py
+@@ -25,7 +25,7 @@
+           "absolute_wall_seconds": 140, "journal_bytes": 20 * MIB,
+           "single_record_bytes": 2 * MIB, "record_count": 5000,
+           "named_request_count": 1300, "raw_total_bytes": 24 * MIB,
+-          "zip_bytes": 25 * MIB, "receipt_bytes": MIB,
++          "zip_bytes": 25 * MIB, "receipt_bytes": MIB, "artifact_total_bytes": 25 * MIB,
+           "export_total_bytes": 64 * MIB, "minimum_free_disk_bytes": 128 * MIB}
+ STATE = {"finalizing": False}
+ 
+@@ -193,8 +193,8 @@
+             self.last_return = call["return"]
+             if role == "risk":
+                 call["risk_branch"] = value["branch"]
+-            # Original finite/nonfinite float words are preserved by project
+-            # BEFORE this exact-math-domain rejection.  No decimal substitution.
++            # Finite float hex values and nonfinite NaN/Inf semantics are saved
++            # BEFORE exact-domain rejection.  This is not a NaN-payload claim.
+             if self.has_float(value):
+                 raise TypeError("Unexpected floating return retained; exact mathematical domain rejects")
+             if expected is not None:
+@@ -357,7 +357,12 @@
+ 
+ 
+ def run(output, expected_manifest):
+-    started = time.monotonic()
++    now = time.monotonic()
++    entry_started = globals().get("ENTRY_START_MONOTONIC")
++    if entry_started is not None and (type(entry_started) is not float
++            or not math.isfinite(entry_started) or not 0 <= now - entry_started <= 10):
++        raise ValueError("Single-file preparation clock must be genuine and bounded")
++    started = now if entry_started is None else entry_started
+     package = Path(__file__).resolve().parent.parent
+     before, source_bytes, manifest_bytes = source_read(package, expected_manifest)
+     root = output.resolve()
+@@ -378,9 +383,25 @@
+     store.create("SOURCE_MANIFEST.original.json", manifest_bytes, MIB)
+     for name, data in source_bytes:
+         store.create("source_originals/" + name, data, MIB)
++    if entry_started is not None:
++        preparation_path = root.parent / "RISK_SOURCE_PREPARATION.json"
++        if preparation_path.is_symlink() or not stat.S_ISREG(preparation_path.lstat().st_mode):
++            raise ValueError("Actual single-file preparation original is required")
++        preparation_bytes = preparation_path.read_bytes()
++        if len(preparation_bytes) > 65536:
++            raise ValueError("Bounded preparation original")
++        preparation = json.loads(preparation_bytes)
++        if (preparation.get("schema") != "ndu.saturated-clock-risk.entry-preparation.v1"
++                or preparation.get("passed") is not True
++                or preparation.get("manifest_sha256") != expected_manifest
++                or preparation.get("source_directory") != str(package)
++                or preparation.get("output") != str(root)
++                or preparation.get("mathematical_calls") != 0):
++            raise ValueError("Same preparation/source/output binding required")
++        store.create("ENTRY_SOURCE_PREPARATION.original.json", preparation_bytes, 65536)
+     signal.signal(signal.SIGALRM, interrupt)
+     signal.signal(signal.SIGXCPU, interrupt)
+-    signal.alarm(LIMITS["math_wall_seconds"])
++    signal.alarm(max(1, math.ceil(LIMITS["math_wall_seconds"] - (time.monotonic() - started))))
+     try:
+         if sys.version_info < (3, 10):
+             raise ValueError("Python >=3.10 standard-library profile")
+@@ -469,7 +490,9 @@
+                 raise BudgetExceeded("Final full receipt cap")
+             actual_raw = inventory(root)["bytes"]
+             actual_zip = artifact.stat().st_size if artifact.exists() else 0
+-            if actual_raw + actual_zip + len(data) + 2 * MIB > LIMITS["export_total_bytes"]:
++            if actual_zip + len(data) > LIMITS["artifact_total_bytes"]:
++                raise BudgetExceeded("Complete ZIP plus receipt exceeds 25 MiB artifact cap")
++            if actual_raw + actual_zip + len(data) + 3 * MIB > LIMITS["export_total_bytes"]:
+                 raise BudgetExceeded("Whole output cap including reserved normal streams")
+             with receipt_path.open("xb") as f:
+                 f.write(data); f.flush(); os.fsync(f.fileno())

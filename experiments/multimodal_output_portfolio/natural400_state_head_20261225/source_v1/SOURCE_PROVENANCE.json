@@ -1,0 +1,31 @@
+{
+  "schema": "hepta.natural400.composition-source-provenance.v1",
+  "readout": {
+    "packet": "30816b315d40fb688b4c1d1271c356a9b4be082d",
+    "commit": "7ac7f695e072f3b4f7a583205084f8b453cefdfd",
+    "prefix": "experiments/multimodal_output_portfolio/natural400_interface_20261225/source_v1"
+  },
+  "head": {
+    "packet": "d9fbbcfee8d74ec8e5dda8492a8126e021d85092",
+    "commit": "3b45bf90097e085fb57a4da39b944f645a5caf13",
+    "prefix": "experiments/multimodal_output_portfolio/natural400_head_codec_20261225/source_v2"
+  },
+  "composed_module": {
+    "packet": "8a113b7b4b0ef6fb9e871a5c3a5f74a4b0026733",
+    "sha256": "c34dcd70e6db689f1ed36e57e634efb1a1693dc04e7efcf9d330ac1e9eaaf4d1",
+    "unchanged_from_source_design": true
+  },
+  "reused_helpers": [
+    "natural400_records.py (Meter/capture_error only; its old Store not used)",
+    "natural400_runtime.py",
+    "natural400_identity.py",
+    "checked_io.py",
+    "outer_support.py",
+    "ENVIRONMENT_LOCK.json"
+  ],
+  "recorder_revision": "New composition_records.py copies the already-qualified head400 content-addressed recorder, changing only its allowlisted dataclass modules to heads/readout/composed and its deadline error label. Old recorders remain byte-for-byte preserved.",
+  "outer_revision": "Same complete publication/snapshot/child/limits/environment/first-failure/original-ZIP protocol; only qualification names and result/count schema are changed.",
+  "core_integration": "Separate subsequent version; not imported by these ten cases.",
+  "source_only_at_handoff": true,
+  "numeric_calls_at_handoff": 0
+}

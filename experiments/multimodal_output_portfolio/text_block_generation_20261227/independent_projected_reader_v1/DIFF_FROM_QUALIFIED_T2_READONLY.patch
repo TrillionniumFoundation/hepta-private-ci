@@ -1,0 +1,824 @@
+--- qualified_T2/run_t_readonly.py
++++ new_T3r2/run_t_readonly.py
+@@ -1,53 +1,77 @@
+-"""One independent readonly recovery. The original scientific job stays FAILED."""
++"""Independent T V3r2 saved-return audit; no scientific or target replay."""
+ import time
+ ENTERED=time.monotonic()
+-import argparse,json,os,resource,sys,traceback
++import argparse,gc,json,os,resource,sys,traceback
+ from pathlib import Path
+ sys.dont_write_bytecode=True
+ SOURCE=Path(__file__).resolve().parent
+ sys.path[:0]=[str(SOURCE),str(SOURCE/'vendor')]
+ from actor72_io import read,write,save,record,manifest,preserve,error_row,write_all
+-from tba_contract import ROOT,SCIENCE,LIMITS,COMPLETE,JOB
++from tba_contract import ROOT,SCIENCE,LIMITS,COMPLETE,OLD_FAILED_SCIENCE
++
+ 
+ def main():
+     ap=argparse.ArgumentParser();ap.add_argument('--source-manifest',required=True);ap.add_argument('--binding-sha256',required=True);args=ap.parse_args()
+-    out=ROOT/'first_readback_v2';out.mkdir(exist_ok=False);os.umask(0o077)
+-    resource.setrlimit(resource.RLIMIT_CPU,(190,200));resource.setrlimit(resource.RLIMIT_AS,(2<<30,2<<30));resource.setrlimit(resource.RLIMIT_FSIZE,(64<<20,64<<20));resource.setrlimit(resource.RLIMIT_NOFILE,(256,256))
++    os.umask(0o077);out=ROOT/'first_readback_v1';out.mkdir(exist_ok=False)
++    resource.setrlimit(resource.RLIMIT_CPU,(190,200));resource.setrlimit(resource.RLIMIT_AS,(2<<30,2<<30))
++    resource.setrlimit(resource.RLIMIT_FSIZE,(64<<20,64<<20));resource.setrlimit(resource.RLIMIT_NOFILE,(256,256))
+     checks=[];errors=[];failure=None;passed=False;sf=None;stages={};started=time.monotonic()
++    original_job=None;original_status='not_admitted';binding=admitted=frames=owners=content=outcome=None
++    cap=value=summary_result=environment_state=None
+     def gate():
+-        if time.monotonic()-started>180:raise TimeoutError('Independent readonly work boundary')
++        if time.monotonic()-started>LIMITS['work_seconds']:raise TimeoutError('Independent readonly work boundary')
+     def check(label,value):
+         gate();ok=bool(value);checks.append({'check':label,'passed':ok})
+         if not ok:raise ValueError('Read-only check failed: '+label)
+     try:
+         sf=manifest(SOURCE,'SOURCE_MANIFEST.json',args.source_manifest)
+         raw=read(ROOT/'INPUT_BINDING.json',1<<20)
+-        if record(ROOT/'INPUT_BINDING.json',1<<20)['sha256']!=args.binding_sha256:raise ValueError('Exact readonly input binding')
++        if record(ROOT/'INPUT_BINDING.json',1<<20)['sha256']!=args.binding_sha256:raise ValueError('Exact root-bound readonly input')
+         write(out/'INPUT_BINDING.original.json',raw);binding=json.loads(raw)
+-        if binding['source_manifest_sha256']!=args.source_manifest or binding['original_job']!=JOB:raise ValueError('Bound original job/source')
+-        from tba_admission import admit
+-        admitted=admit(binding,out,check,gate);stages['admission_seconds']=time.monotonic()-started
++        from tba_admission import validate_binding,admit
++        validate_binding(binding,args.source_manifest);original_job=binding['original_job']
++        admitted=admit(binding,out,check,gate);original_status=admitted['original_status'];stages['admission_seconds']=time.monotonic()-started
++        from tba_environment import before as environment_before
++        environment_state=environment_before(SOURCE,out,check)
+         from n4_return_reader import read_capture
+         from tba_typed import decode_capture,count_capture_nodes
+         from tba_content import early_summary
+-        cap=read_capture(SCIENCE/'records',COMPLETE);count_capture_nodes(cap);v=decode_capture(cap,actual_actor24_classes=False)
+-        early_summary(v,{'name':COMPLETE,'frame':cap['manifest']['frame'],'frame_sequence':cap['manifest']['frame_sequence']},out);del v,cap
++        cap=read_capture(SCIENCE/'records',COMPLETE);count_capture_nodes(cap);value=decode_capture(cap,actual_actor24_classes=False)
++        early_summary(value,{'name':COMPLETE,'frame':cap['manifest']['frame'],'frame_sequence':cap['manifest']['frame_sequence']},out,admitted)
++        value=cap=None
+         write_all(1,b'{"saved_six_mode_summary_available":true,"full_audit_still_pending":true}\n')
++        protocol=json.loads(read(SOURCE/'ORIGINAL_PROTOCOL.json',1<<20))
+         from tba_frames import audit as audit_frames
+-        protocol=json.loads(read(SOURCE/'ORIGINAL_PROTOCOL.json',1<<20));t=time.monotonic();frames=audit_frames(admitted,out,check,gate,protocol);stages['all3063_graph_seconds']=time.monotonic()-t
++        t=time.monotonic();frames=audit_frames(admitted,out,check,gate,protocol);stages['all3063_graph_seconds']=time.monotonic()-t
+         from tba_owners import audit as audit_owners
+-        t=time.monotonic();owners=audit_owners(frames,admitted,out,check,gate);stages['original_and_T_LP_seconds']=time.monotonic()-t
++        t=time.monotonic();owners=audit_owners(frames,admitted,out,check,gate);stages['original_and_projected_T_LP_seconds']=time.monotonic()-t
+         from tba_content import audit as audit_content
+         t=time.monotonic();content=audit_content(frames,admitted,out,check,gate);stages['physical_codec_target_order_seconds']=time.monotonic()-t
+         from tba_objectives import audit as audit_objectives
+-        t=time.monotonic();outcome=audit_objectives(frames,out,check);stages['saved_objective_fee_seconds']=time.monotonic()-t
++        t=time.monotonic();outcome=audit_objectives(frames,out,check,admitted);stages['saved_objective_fee_seconds']=time.monotonic()-t
++        from tba_saved_summary import audit as audit_summary
++        t=time.monotonic();summary_result=audit_summary(frames,admitted,out,check,protocol);stages['entire_JSON_and_projected_word_binding_seconds']=time.monotonic()-t
+         from tba_typed import ARRAY_CACHE,ARRAY_BYTES
+-        result={'schema':'ndu.T.complete-independent-readonly.v1','passed':True,'original_job':JOB,'original_status':'FAILED','original_error':'post-return MemoryError in original decoder','independent_audit_new_job':os.environ.get('HEPTA_RUNTIME_JOB_ID'),'original_archives':admitted['archives'],'complete_result_capture':{'name':COMPLETE,**frames['pins'][COMPLETE]},'frame_identity':frames['frame_identity'],'captures':3063,'events':2,'frames':3065,'groups':len(frames['close']['groups']),'named_calls_actual_recorded_durable':1208,'snapshots':647,'old_parameter_words_unchanged':829287,'T_parameter_words_each':6392,'T_owners':3,'LP_returns':2,'hard_bundles':24,'hard_payloads':96,'actual_codec_decodes':208,'actual_hard_score_rows':24,'all_six_modes':True,'native_primal_calls':8,'physical_q_steps':128,'original_target_payload_reads':8,'original_target_descriptors':2,'new_scientific_calls':0,'new_target_source_reads':0,'new_codec_or_score_or_LP_or_native_calls':0,'original_failure_relabelled':False,'outcome':outcome,'array_sharing':{'unique_immutable_NPY_contents':len(ARRAY_CACHE),'unique_NPY_bytes':ARRAY_BYTES,'cap_bytes':128<<20,'all_graph_descriptors_and_types_preserved':True},'checks':len(checks),'stages':stages,'complete_normal_and_audit_archive_still_required':True}
+-        save(out/'READBACK_RESULT.json',result);passed=True
++        result={'schema':'ndu.T.complete-independent-readonly.v3r2','passed':True,'original_job':original_job,'original_status':original_status,
++            'independent_audit_new_job':os.environ.get('HEPTA_RUNTIME_JOB_ID'),'original_archives':admitted['archives'],
++            'complete_result_capture':{'name':COMPLETE,**frames['pins'][COMPLETE]},'frame_identity':frames['frame_identity'],
++            'captures':3063,'events':2,'frames':3065,'groups':len(frames['close']['groups']),
++            'named_calls_actual_recorded_durable':1208,'snapshots':647,'old_parameter_words_unchanged':829287,
++            'T_parameter_words_each':6392,'T_owners':3,'LP_returns':2,'hard_bundles':24,'hard_payloads':96,
++            'actual_codec_decodes':208,'actual_hard_score_rows':24,'all_six_modes':True,'native_primal_calls':8,
++            'physical_q_steps':128,'original_target_payload_reads':8,'original_target_descriptors':2,
++            'new_scientific_calls':0,'new_target_source_reads':0,'new_codec_or_score_or_LP_or_native_calls':0,
++            'raw_LP_returns_and_gamma_preserved':True,'supported_owner_source':'proposal_check.projected_x',
++            'all_original_postprojection_Fraction_margins_verified':True,'old_T2_failure':OLD_FAILED_SCIENCE,
++            'original_failure_relabelled':False,'launch_history':admitted['launch_history'],
++            'outcome':outcome,'complete_saved_result_binding':summary_result,
++            'array_sharing':{'unique_immutable_NPY_contents':len(ARRAY_CACHE),'unique_NPY_bytes':ARRAY_BYTES,'cap_bytes':128<<20,'all_graph_descriptors_and_types_preserved':True},
++            'checks':len(checks),'stages':stages,'complete_normal_and_audit_archive_still_required':True}
++        save(out/'READBACK_RESULT.json',result);gate();passed=True
+     except BaseException as e:
+         failure={'type':type(e).__name__,'message':str(e),'traceback':traceback.format_exc()}
+         try:save(out/'FAILURE.json',failure)
+-        except BaseException as e2:error_row(errors,'failure_retention',e2)
++        except BaseException as other:error_row(errors,'failure_retention',other)
+     finally:
+         try:save(out/'CHECKS.json',{'passed':passed,'checks':checks})
+         except BaseException as e:error_row(errors,'checks',e)
+@@ -55,16 +79,38 @@
+             after=manifest(SOURCE,'SOURCE_MANIFEST.json',args.source_manifest);save(out/'SOURCE_AFTER.json',{'files':after,'unchanged':sf==after})
+             if sf!=after:raise ValueError('Audit source changed')
+         except BaseException as e:error_row(errors,'source_after',e)
+-        u=resource.getrusage(resource.RUSAGE_SELF)
+-        try:save(out/'PROCESS.json',{'status':'PASSED' if passed and not errors else 'FAILED','error':failure,'finalization_errors':errors,'stages':stages,'wall_seconds':time.monotonic()-ENTERED,'user_cpu_seconds':u.ru_utime,'system_cpu_seconds':u.ru_stime,'max_rss_kib':u.ru_maxrss,'new_scientific_calls':0,'new_target_source_reads':0,'original_science_status':'FAILED','independent_job':os.environ.get('HEPTA_RUNTIME_JOB_ID')})
++        if environment_state is not None:
++            try:
++                from tba_environment import after as environment_after
++                environment_after(environment_state,out)
++            except BaseException as e:error_row(errors,'readonly_environment_after',e)
++        usage=resource.getrusage(resource.RUSAGE_SELF)
++        try:save(out/'PROCESS.json',{'status':'PASSED' if passed and not errors else 'FAILED','error':failure,'finalization_errors':errors,
++            'stages':stages,'wall_seconds':time.monotonic()-ENTERED,'user_cpu_seconds':usage.ru_utime,'system_cpu_seconds':usage.ru_stime,
++            'max_rss_kib':usage.ru_maxrss,'new_scientific_calls':0,'new_target_source_reads':0,'original_job':original_job,
++            'original_science_status':original_status,'old_T2_failure':OLD_FAILED_SCIENCE,'independent_job':os.environ.get('HEPTA_RUNTIME_JOB_ID')})
+         except BaseException as e:error_row(errors,'process',e)
++        # Drop only local references before the unchanged streaming archiver.
++        binding=admitted=frames=owners=content=outcome=cap=value=summary_result=None
++        try:
++            typed=sys.modules.get('tba_typed');word_module=sys.modules.get('tba_words')
++            if typed is not None:typed.ARRAY_CACHE.clear();typed.ARRAY_BYTES=0
++            if word_module is not None:word_module._ARRAY_DIGESTS.clear()
++            collected=gc.collect()
++            save(out/'READONLY_MEMORY_RELEASE.json',{'local_decoded_graph_references_released':True,'original_files_changed':False,
++                'gc_collected':collected,'complete_process_memory_bound_proved':False,'archive_member_stream_chunk_bytes':1<<20})
++        except BaseException as e:error_row(errors,'readonly_memory_release',e)
+         try:archive=preserve(out,out.with_name(out.name+'.original.zip'),64<<20)
+         except BaseException as e:error_row(errors,'archive',e);archive={'preservation_passed':False}
+         passed=bool(passed and not errors and archive['preservation_passed'] and archive.get('within_fixed_cap'))
+-        receipt={'passed':passed,'error':failure,'finalization_errors':errors,'archive':archive,'original_job':JOB,'original_science_status':'FAILED','new_scientific_calls':0,'new_target_source_reads':0,'automatic_retry':False}
++        receipt={'passed':passed,'error':failure,'finalization_errors':errors,'archive':archive,'original_job':original_job,
++            'original_science_status':original_status,'old_T2_failure':OLD_FAILED_SCIENCE,'new_scientific_calls':0,
++            'new_target_source_reads':0,'automatic_retry':False}
+         try:save(out.with_name(out.name+'.RECEIPT.json'),receipt)
+         except BaseException as e:error_row(errors,'receipt',e);passed=False
+-        write_all(1,(json.dumps({'passed':passed,'checks':len(checks),'archive':archive.get('archive_record'),'error':failure,'original_status':'FAILED'},sort_keys=True)+'\n').encode())
++        write_all(1,(json.dumps({'passed':passed,'checks':len(checks),'archive':archive.get('archive_record'),
++            'error':failure,'original_status':original_status},sort_keys=True)+'\n').encode())
+     return 0 if passed else 1
+ 
++
+ if __name__=='__main__':sys.exit(main())
+--- qualified_T2/tba_admission.py
++++ new_T3r2/tba_admission.py
+@@ -1,84 +1,199 @@
+-"""Exact FAILED scientific source plus independently completed readonly audit.
++"""Admit one root-bound T V3r2 result without reopening any private input.
+ 
+-Only already-saved output/source/archives are opened. Private source inputs are
+-never reopened; scientific target words can only come from original captures.
++Actual normal/commit/archive identities must be supplied after execution.
++Original failure controls are retained before the complete-success gate;
++an independent read never changes the original scientific outcome.
+ """
+ import json
++import re
+ from pathlib import Path
+ from actor72_io import read,write,save,record,identity,manifest,verify_archive
+ from tba_contract import *
+ 
++
+ def tool(raw):
+-    x=json.loads(raw)
+-    if x.get('isError') is not False or len(x['content'])!=1 or x['content'][0]['type']!='text':raise ValueError('Exact original normal tool object')
+-    return json.loads(x['content'][0]['text'])
++    value=json.loads(raw)
++    if value.get('isError') is not False or len(value['content'])!=1 or value['content'][0]['type']!='text':
++        raise ValueError('Exact successful original normal tool object')
++    return json.loads(value['content'][0]['text'])
++
++
++def descriptor(value,cap):
++    if (type(value) is not dict or set(value)!={'bytes','sha256'}
++        or type(value['bytes']) is not int or not 0<=value['bytes']<=cap
++        or type(value['sha256']) is not str or re.fullmatch('[0-9a-f]{64}',value['sha256']) is None):
++        raise ValueError('Root-supplied complete original byte identity, no pending pin')
++    return value
++
++
++def validate_binding(binding,source_sha):
++    required={'schema','source_manifest_sha256','execution_authorized','original_job','published_commit',
++              'original_output','inputs','archives','receipts'}
++    if type(binding) is not dict or set(binding)!=required or binding['schema']!=INPUT_SCHEMA:
++        raise ValueError('Exact independent readonly binding')
++    if (binding['source_manifest_sha256']!=source_sha or binding['execution_authorized'] is not True
++        or binding['original_output']!=str(OUTPUT)
++        or type(binding['original_job']) is not str
++        or re.fullmatch('[A-Za-z0-9_-]{8,160}',binding['original_job']) is None
++        or type(binding['published_commit']) is not str
++        or re.fullmatch('[0-9a-f]{40}',binding['published_commit']) is None):
++        raise ValueError('Actual normal job and publication, not placeholders')
++    if set(binding['inputs'])!=set(NORMAL_INPUTS+LAUNCH_HISTORY_INPUTS) or set(binding['archives'])!= {'outer','science'} or set(binding['receipts'])!= {'outer','science'}:
++        raise ValueError('All exact normal and archive input roles')
++    for value in binding['inputs'].values():descriptor(value,1<<20)
++    for kind,cap in (('outer',2<<30),('science',1<<30)):
++        descriptor(binding['archives'][kind],cap);descriptor(binding['receipts'][kind],1<<20)
++
+ 
+ def admit(binding,out,check,gate):
++    source=Path(__file__).resolve().parent
+     def inp(name):
+-        raw=read(ROOT/'inputs'/name,1<<20,binding['inputs'][name]);write(out/'normal_and_authority'/name,raw);return raw
+-    oldroot=Path('/home/qian-qi/work/ndu-text-block-readonly-29c21622-20261227-v1');oldout=oldroot/'first_readback_v1'
+-    oldstart=tool(inp('V1_ACTUAL_START.tool.json'));oldstatus=tool(inp('V1_ACTUAL_STATUS.tool.json'));oldlogs=tool(inp('V1_ACTUAL_LOGS.tool.json'))
+-    check('previous readonly audit remains failed',oldstart['job']['id']==oldstatus['job_id']==oldlogs['job_id']=='1a2b626814d-d253-3ac21' and oldstart['reused'] is False and oldstatus['state']=='failed' and oldstatus['exit_code']==1 and oldstatus['output_complete'] is True and oldstatus['output_durable'] is True and oldstatus['timed_out'] is False)
+-    for stream,size in (('stdout',1606),('stderr',0)):
+-        v=oldlogs[stream];data=bytes.fromhex(v['bytes_hex']);check('previous full readonly stream '+stream,v['offset']==0 and v['size']==v['next_offset']==len(data)==size and v['eof'] is True and v['text'].encode()==data and oldstatus['log_bytes'][stream]=={'seen':size,'stored':size})
+-    prior=verify_archive(oldout,oldout.with_name(oldout.name+'.original.zip'),{'bytes':34537,'sha256':'66fadecf757d06fecf456e8547a9ccc4dbea0f77a36bd999dc4ed5d7625bab2a'},64<<20)
+-    prior_checks=json.loads(read(oldout/'CHECKS.json',1<<20));prior_result=json.loads(oldlogs['stdout']['text'])
+-    check('previous exact admission assertion',len(prior_checks['checks'])==84 and all(r['passed'] is True for r in prior_checks['checks'][:-1]) and prior_checks['checks'][-1]=={'check':'science complete archive/live/member/CRC','passed':False} and prior_result['passed'] is False and prior_result['error']['message']=='Read-only check failed: science complete archive/live/member/CRC')
+-    check('previous audit source kept',manifest(oldroot/'source','SOURCE_MANIFEST.json','567c0a0b59eb9615b7f3f2290dea9aa1c484feb6a9ea6a4ec46e7f1380eb729e')==json.loads(read(oldout/'SOURCE_AFTER.json',65536))['files'])
+-    save(out/'PREVIOUS_READONLY_FAILURE.json',{'job':oldstatus['job_id'],'archive':prior,'original_scientific_calls':0,'relabelled':False,'specific_fix':'Require exact original archive_verify MemoryError and new independent full archive verification, not false original success flags.'})
+-    request=json.loads(inp('NORMAL_REQUEST.json'));start=tool(inp('NORMAL_START.tool.json'))
+-    status=tool(inp('NORMAL_STATUS.tool.json'));logs=tool(inp('NORMAL_LOGS.tool.json'))
+-    check('actual original failed normal',start['job']['id']==status['job_id']==logs['job_id']==JOB and start['reused'] is False and start['launch']['ok'] is True and status['state']=='failed' and status['exit_code']==1 and all(status[k] is True for k in ('output_complete','output_durable','terminal_publication_confirmed')) and all(status[k] is False for k in ('automatic_retry','cancelled','timed_out')))
+-    check('original fixed resources',request['host']=='rog' and request['executable']=='/usr/bin/python3.14' and request['cwd']==str(ORIGINAL) and request['timeout_seconds']==300 and request['memory_max_bytes']==2<<30 and request['cpu_quota_percent']==100 and request['nice']==15 and request['idempotency_key']=='ndu-text-block-development-n2-first-q1-29c21622-20261226-v2')
+-    for k in ('args','cwd','executable','host','idempotency_key'):check('START exact request '+k,start['job'][k]==request[k])
+-    argv=request['args'];check('original isolated entry',argv[:4]==['-I','-S','-B',str(ORIGINAL/'execution/execute_text_block.py')])
+-    opts=dict(zip(argv[4::2],argv[5::2]))
+-    check('original source and output',opts['--source']==str(ORIGINAL/'source') and opts['--executor']==str(ORIGINAL/'execution') and opts['--output']==str(OUTPUT) and opts['--source-manifest']==SOURCE_SHA and opts['--executor-manifest']==EXECUTOR_SHA and opts['--published-commit']==COMMIT)
++        value=read(ROOT/'inputs'/name,1<<20,binding['inputs'][name])
++        write(out/'normal_and_authority'/name,value)
++        return value
++    # Preserve every actual/historical controller original before interpretation.
++    originals={name:inp(name) for name in NORMAL_INPUTS+LAUNCH_HISTORY_INPUTS}
++    request=json.loads(originals['NORMAL_REQUEST.json'])
++    start=tool(originals['NORMAL_START.tool.json'])
++    status=tool(originals['NORMAL_STATUS.tool.json'])
++    logs=tool(originals['NORMAL_LOGS.tool.json'])
++    job=binding['original_job'];commit=binding['published_commit']
++    original_passed=status['state']=='succeeded' and status['exit_code']==0
++    check('one actual completed original normal',start['job']['id']==status['job_id']==logs['job_id']==job
++        and start['reused'] is False and start['launch']['ok'] is True
++        and status['state'] in ('succeeded','failed')
++        and ((status['state']=='succeeded' and status['exit_code']==0) or (status['state']=='failed' and type(status['exit_code']) is int and status['exit_code']!=0))
++        and all(status[k] is True for k in ('output_complete','output_durable','terminal_publication_confirmed'))
++        and all(status[k] is False for k in ('automatic_retry','cancelled','timed_out')))
++    for k in ('args','cwd','executable','host','idempotency_key'):
++        check('START exact request '+k,start['job'][k]==request[k])
+     streams={}
+-    for n,size in (('stdout',171),('stderr',423)):
+-        v=logs[n];raw=bytes.fromhex(v['bytes_hex']);streams[n]=raw
+-        check('complete original normal '+n,v['offset']==0 and v['next_offset']==v['size']==len(raw)==size and v['eof'] is True and raw==v['text'].encode() and status['log_bytes'][n]=={'seen':size,'stored':size} and status['log_synced'][n] is True and status['log_errors'][n] is None and status['log_truncated'][n] is False)
+-        write(out/'normal_and_authority'/('NORMAL_'+n+'.original'),raw)
+-    pub=inp('ROOT_ACTUAL_PUBLICATION.json')
+-    check('actual original publication bytes',pub==read(OUTPUT/'PUBLICATION.original.json',65536) and identity(pub)['sha256']==opts['--publication-sha256'])
+-    p=json.loads(pub);check('published scientific authority',p['commit']==COMMIT and p['source_manifest_sha256']==SOURCE_SHA and p['executor_manifest_sha256']==EXECUTOR_SHA and p['authorize_once']=='first_t_block_q1' and p['automatic_retry'] is False and p['automatic_adoption'] is False)
+-    sf=manifest(OUTPUT/'source','SOURCE_MANIFEST.json',SOURCE_SHA);ef=manifest(OUTPUT/'execution','EXECUTOR_MANIFEST.json',EXECUTOR_SHA)
+-    check('whole source membership',len(sf)==60 and len(ef)==6 and sf==manifest(ORIGINAL/'source','SOURCE_MANIFEST.json',SOURCE_SHA) and ef==manifest(ORIGINAL/'execution','EXECUTOR_MANIFEST.json',EXECUTOR_SHA))
+-    for group,files in (('source',sf),('execution',ef)):
+-        for n,pin in files.items():check('frozen source '+group+'/'+n,record(OUTPUT/group/n,2<<20)==pin)
+-    def keep(n,cap=16<<20):
+-        raw=read(OUTPUT/n,cap);write(out/'originals'/n,raw);return json.loads(raw)
+-    raw=read(OUTPUT.with_name(OUTPUT.name+'.OUTER_RECEIPT.json'),1<<20);write(out/'originals/OUTER_RECEIPT.original.json',raw);outer=json.loads(raw)
+-    science=keep('science.RECEIPT.json');summary=json.loads(streams['stdout'])
+-    check('failed normal complete archive identity',summary['passed'] is False and summary['archive']==OUTER)
++    for name in ('stdout','stderr'):
++        item=logs[name];value=bytes.fromhex(item['bytes_hex'])
++        write(out/'normal_and_authority'/('NORMAL_'+name+'.original'),value)
++        check('complete original normal '+name,item['offset']==0 and item['next_offset']==item['size']==len(value)
++            and item['eof'] is True and value==item['text'].encode()
++            and status['log_bytes'][name]=={'seen':len(value),'stored':len(value)}
++            and status['log_synced'][name] is True and status['log_errors'][name] is None
++            and status['log_truncated'][name] is False)
++        streams[name]=value
++    pubraw=originals['ROOT_ACTUAL_PUBLICATION.json'];publication=json.loads(pubraw)
++    check('actual original publication bytes',pubraw==read(OUTPUT/'PUBLICATION.original.json',65536))
++    expected=json.loads(read(source/'SCIENTIFIC_REQUEST.template.json',65536))
++    replacements={'PENDING_ACTUAL_PUBLISHED_COMMIT':commit,
++                  'PENDING_ACTUAL_PUBLICATION_SHA256':identity(pubraw)['sha256'],
++                  'PENDING_ACTUAL_COHORT_BINDING_SHA256':publication['cohort_binding_sha256']}
++    expected['args']=[replacements.get(v,v) for v in expected['args']]
++    from tba_launch_history import audit as audit_launch_history
++    launch_history=audit_launch_history(originals,request,start,expected,tool,out,check)
++    expected['idempotency_key']=SCIENTIFIC_KEY+'-launch-recovery-1'
++    check('exact recovered scientific request and original budgets',request==expected
++        and request['host']=='rog')
++    opts=dict(zip(request['args'][3::2],request['args'][4::2]))
++    check('source output and commit request',request['args'][:3]==['-I','-B',str(ORIGINAL/'execution/execute_text_block.py')]
++        and opts['--source']==str(ORIGINAL/'source') and opts['--executor']==str(ORIGINAL/'execution')
++        and opts['--output']==str(OUTPUT) and opts['--source-manifest']==SOURCE_SHA
++        and opts['--executor-manifest']==EXECUTOR_SHA and opts['--published-commit']==commit)
++    check('actual published authority',publication['commit']==commit and publication['source_manifest_sha256']==SOURCE_SHA
++        and publication['executor_manifest_sha256']==EXECUTOR_SHA and publication['authorize_once']=='first_t_block_q1'
++        and publication['automatic_retry'] is False and publication['automatic_adoption'] is False)
++    sf=manifest(OUTPUT/'source','SOURCE_MANIFEST.json',SOURCE_SHA)
++    ef=manifest(OUTPUT/'execution','EXECUTOR_MANIFEST.json',EXECUTOR_SHA)
++    check('all69 copied and original source identities',len(sf)==61 and len(ef)==6
++        and sf==manifest(ORIGINAL/'source','SOURCE_MANIFEST.json',SOURCE_SHA)
++        and ef==manifest(ORIGINAL/'execution','EXECUTOR_MANIFEST.json',EXECUTOR_SHA)
++        and sf==json.loads(read(source/'ORIGINAL_SOURCE_MANIFEST.json',1<<20))['files']
++        and ef==json.loads(read(source/'ORIGINAL_EXECUTOR_MANIFEST.json',1<<20))['files'])
++    save(out/'ORIGINAL_SOURCE_IDENTITIES.json',{'source':sf,'execution':ef})
++    rows={}
++    def keep(name,cap=16<<20):
++        value=read(OUTPUT/name,cap);write(out/'originals'/name,value)
++        answer=json.loads(value)
++        key=name.removeprefix('science/') if name.startswith('science/') else 'outer/'+name
++        rows[key]=answer
++        return answer
++    outerraw=read(OUTPUT.with_name(OUTPUT.name+'.OUTER_RECEIPT.json'),1<<20,binding['receipts']['outer'])
++    write(out/'originals/OUTER_RECEIPT.original.json',outerraw);outer=json.loads(outerraw)
++    scienceraw=read(OUTPUT/'science.RECEIPT.json',1<<20,binding['receipts']['science'])
++    write(out/'originals/science.RECEIPT.json',scienceraw);science=json.loads(scienceraw)
++    summary=json.loads(streams['stdout'])
++    check('actual stdout original outcome and outer identity',summary['passed'] is original_passed
++        and summary['archive']==binding['archives']['outer'])
+     archives={}
+-    for label,base,path,receipt,pin,cap in (
+-      ('outer',OUTPUT,OUTPUT.with_name(OUTPUT.name+'.original.zip'),outer,OUTER,2<<30),
+-      ('science',SCIENCE,OUTPUT/'science.original.zip',science,science['archive']['archive_record'],1<<30)):
+-        gate();v=verify_archive(base,path,pin,cap)
+-        if label=='outer':
+-            check('outer complete archive/live/member/CRC',v==receipt['archive']['verification'] and receipt['archive']['archive_record']==pin and receipt['archive']['errors']==[] and all(receipt['archive'][k] is True for k in ('preservation_passed','within_fixed_cap','full_member_sha_and_eof_crc_checked')))
+-        else:
+-            check('exact original science archive_verify MemoryError',record(OUTPUT/'science.RECEIPT.json',65536)=={'bytes':4554,'sha256':'455f3af9a43f7622c0a32e26ec18abef25ad16ebc5ef5e08ae8dad3272d5db5e'} and pin=={'bytes':85769439,'sha256':'bca4a8e7f4fe1a666ae916da5593e1ccfa2824bd7ae34ed214c2879c515bbe42'} and receipt['archive']['verification'] is None and receipt['archive']['errors']==[{'message':'','stage':'archive_verify','type':'MemoryError'}] and receipt['archive']['preservation_passed'] is False and receipt['archive']['full_member_sha_and_eof_crc_checked'] is False and receipt['archive']['within_fixed_cap'] is True and receipt['archive']['partial_originals_preserved'] is True)
+-            check('independent science complete full archive verification',v['archive_record']==pin and v['full_member_sha_and_eof_crc_checked'] is True and v['members']==27)
+-        save(out/(label.upper()+'_INDEPENDENT_FULL_ARCHIVE_REVIEW.json'),{'original_receipt_flags_preserved':receipt['archive'],'independent_readonly_verification':v,'original_science_status':'FAILED'})
+-        check(label+' original failed receipt preserved',receipt['passed'] is False and receipt['error'] is not None and receipt['finalization_errors']==[] and receipt['automatic_retry'] is False)
+-        archives[label]={'path':str(path),**v}
+-    names=('PROCESS.json','FAILURE.json','ACTUAL_COUNTS.json','CAPTURE_LOCATORS.json','FINAL_RETURN_INDEX.original.json','CLOSE_RETURN.original.json','CLOSE_PREFIX.original.json','RETENTION_TIMING.json','SOURCE_AFTER.json','IMPORTED_SOURCES.json','ENVIRONMENT_BEFORE_RETURN.json','ENVIRONMENT_AFTER_RETURN_BEFORE_ASSERT.json','DISCOVERY_FILES_RETURN_BEFORE_ASSERT.json','ENVIRONMENT_PREFLIGHT_RETURN.json','NATIVE_BINDING.original.json','T_OWNER_IDENTITIES.json','FILE_MANIFEST.json')
+-    rows={n:keep('science/'+n) for n in names}
+-    for n in ('SOURCE_AFTER.json','CHILD_REQUEST.original.json','CHILD_START.original.json','CHILD_PROCESS.original.json','OUTER_ADMISSION.json','OUTER_RESULT.json','FAILURE.json','NATIVE_ORIGIN_RETURN_BEFORE_ASSERT.json','NATIVE_BINDING.json','COHORT_BINDING.original.json','OPERATOR_PREPARATION.original.json','FILE_MANIFEST.json'):rows['outer/'+n]=keep(n)
++    for kind,base,path,receipt,cap in (
++      ('outer',OUTPUT,OUTPUT.with_name(OUTPUT.name+'.original.zip'),outer,2<<30),
++      ('science',SCIENCE,OUTPUT/'science.original.zip',science,1<<30)):
++        gate();wanted=binding['archives'][kind]
++        checked=verify_archive(base,path,wanted,cap)
++        save(out/(kind.upper()+'_INDEPENDENT_FULL_ARCHIVE_REVIEW.json'),{
++            'original_receipt':receipt,'independent_readonly_verification':checked,
++            'original_normal_status':status['state'],'original_failure_relabelled':False})
++        check(kind+' full original archive and member identity',receipt['archive']['archive_record']==wanted
++            and checked['archive_record']==wanted and checked['full_member_sha_and_eof_crc_checked'] is True)
++        archives[kind]={'path':str(path),**checked}
++    # Retain available original failure/control data before demanding success.
++    # A failed original is still failed even when its saved archive is readable.
++    science_names=('PROCESS.json','FAILURE.json','RESULT.json','RESULT_RETURN_BEFORE_TIME_ASSERT.json',
++        'COMPLETE_RETURN_READBACK.json','ALL_CAPTURE_IDENTITIES.json','COMPLETE_ORIGINAL_EVENTS.json',
++        'ACTUAL_COUNTS.json','CAPTURE_LOCATORS.json','FINAL_RETURN_INDEX.original.json',
++        'CLOSE_RETURN.original.json','CLOSE_PREFIX.original.json','RETENTION_TIMING.json','SOURCE_AFTER.json',
++        'IMPORTED_SOURCES.json','ENVIRONMENT_BEFORE_RETURN.json','ENVIRONMENT_AFTER_RETURN_BEFORE_ASSERT.json',
++        'DISCOVERY_FILES_RETURN_BEFORE_ASSERT.json','ENVIRONMENT_PREFLIGHT_RETURN.json','NATIVE_BINDING.original.json',
++        'T_OWNER_IDENTITIES.json','READBACK_MEMORY_RELEASE.json','LIMITS_RETURN_BEFORE_ASSERT.json',
++        'DISK_RETURN_BEFORE_ASSERT.json','FILE_MANIFEST.json')
++    outer_names=('SOURCE_AFTER.json','CHILD_REQUEST.original.json','CHILD_START.original.json','CHILD_PROCESS.original.json',
++        'OUTER_ADMISSION.json','OUTER_RESULT.json','FAILURE.json','NATIVE_ORIGIN_RETURN_BEFORE_ASSERT.json',
++        'NATIVE_BINDING.json','COHORT_BINDING.original.json','OPERATOR_PREPARATION.original.json','FILE_MANIFEST.json')
++    missing=[]
++    for name in science_names:
++        relative='science/'+name
++        if (OUTPUT/relative).exists():keep(relative)
++        else:missing.append(relative)
++    for name in outer_names:
++        if (OUTPUT/name).exists():keep(name)
++        else:missing.append(name)
++    for name in ('stdout','stderr'):
++        if (OUTPUT/(name+'.original')).exists():
++            value=read(OUTPUT/(name+'.original'),65536)
++            write(out/'originals'/(name+'.original'),value)
++    save(out/'ORIGINAL_TERMINAL_SCOPE.json',{'job':job,'normal_status':status['state'],'exit_code':status['exit_code'],
++        'controls_not_present':missing,'original_scientific_failure_relabelled':False,'old_T2_failure':OLD_FAILED_SCIENCE})
++    check('complete-success path requires original science success',original_passed)
++    for kind,receipt in (('outer',outer),('science',science)):
++        check(kind+' original successful closed receipt',receipt['passed'] is True and receipt['error'] is None
++            and receipt['finalization_errors']==[] and receipt['automatic_retry'] is False
++            and receipt['archive']['verification']=={k:archives[kind][k] for k in ('archive_record','manifest','members','full_member_sha_and_eof_crc_checked')}
++            and receipt['archive']['errors']==[] and all(receipt['archive'][k] is True for k in
++                ('preservation_passed','within_fixed_cap','full_member_sha_and_eof_crc_checked')))
++    check('all success originals present and no failure file',set(missing)=={'science/FAILURE.json','FAILURE.json'})
+     child=rows['outer/CHILD_PROCESS.original.json']
+-    check('single child failed without timeout',child['exit_code']==1 and child['timed_out'] is False and rows['outer/CHILD_REQUEST.original.json']['timeout_seconds']==240 and rows['outer/CHILD_REQUEST.original.json']['command']==rows['outer/CHILD_START.original.json']['command'])
+-    for n in ('stdout','stderr'):
+-        raw=read(OUTPUT/(n+'.original'),65536);write(out/'originals'/(n+'.original'),raw);check('original child '+n,identity(raw)==child[n])
+-    f=rows['FAILURE.json'];proc=rows['PROCESS.json']
+-    check('exact historical post-return MemoryError',f['type']=='MemoryError' and f['message']=='Unable to allocate 2.01 MiB for an array with shape (263168,) and data type float64' and 'readback=readback_all' in f['traceback'] and 'tb2_artifacts.py' in f['traceback'] and 'decode_capture' in f['traceback'] and proc['error']==f)
+-    expected_setup=dict(source=True,environment=True,native_copy_admitted=True,cohort_binding_received=True,study_returned=True,owner_words_saved=True,group_closed=True,complete_readback=False)
+-    check('returned science is not original success',proc['status']=='FAILED' and proc['setup']==expected_setup and f['setup']==expected_setup and proc['finalization_errors']==[] and proc['scientific_return_received'] is True and proc['complete_result_capture']==COMPLETE and proc['new_encoder_calls']==proc['new_compile_runs']==0 and not (SCIENCE/'RESULT.json').exists())
+-    check('all frozen post-source identities',rows['SOURCE_AFTER.json']=={'files':sf,'unchanged':True} and rows['outer/SOURCE_AFTER.json']=={'science':sf,'executor':ef,'unchanged':True})
+-    for n,pin in rows['IMPORTED_SOURCES.json'].items():check('actual import source '+n,pin['relative'] in sf and {k:pin[k] for k in ('bytes','sha256')}==sf[pin['relative']])
+-    check('dependency before after',rows['ENVIRONMENT_BEFORE_RETURN.json']['discovery_files_unchanged'] is True and rows['ENVIRONMENT_AFTER_RETURN_BEFORE_ASSERT.json']['discovery_files_after']==rows['DISCOVERY_FILES_RETURN_BEFORE_ASSERT.json'])
+-    check('native copied binding',rows['NATIVE_BINDING.original.json']==rows['outer/NATIVE_BINDING.json'])
+-    check('cohort binding exact source authority',record(OUTPUT/'COHORT_BINDING.original.json',65536)['sha256']==opts['--cohort-binding-sha256']==p['cohort_binding_sha256'])
+-    save(out/'ADMISSION_RESULT.json',{'passed':True,'original_science_status':'FAILED','original_job':JOB,'source':sf,'executor':ef,'archives':archives,'exact_failure':f,'science_return_received':True,'no_scientific_replay':True})
+-    return {'rows':rows,'archives':archives,'source_files':sf,'executor_files':ef}
++    check('single original child success without timeout',child['exit_code']==0 and child['timed_out'] is False
++        and rows['outer/CHILD_REQUEST.original.json']['timeout_seconds']==240
++        and rows['outer/CHILD_REQUEST.original.json']['command']==rows['outer/CHILD_START.original.json']['command'])
++    for name in ('stdout','stderr'):
++        check('child complete original '+name,record(OUTPUT/(name+'.original'),65536)==child[name])
++    proc=rows['PROCESS.json'];setup={k:True for k in ('source','environment','native_copy_admitted','cohort_binding_received',
++        'study_returned','owner_words_saved','group_closed','complete_readback')}
++    check('actual successful science setup and fixed180s',proc['status']=='PASSED' and proc['error'] is None
++        and proc['finalization_errors']==[] and proc['setup']==setup and proc['scientific_return_received'] is True
++        and proc['complete_result_capture']==COMPLETE and proc['new_encoder_calls']==proc['new_compile_runs']==0
++        and proc['automatic_retry'] is False and 0<=proc['work_wall_seconds']<180
++        and rows['ACTUAL_COUNTS.json']['setup']==setup)
++    check('all frozen post-source identities',rows['SOURCE_AFTER.json']=={'files':sf,'unchanged':True}
++        and rows['outer/SOURCE_AFTER.json']=={'science':sf,'executor':ef,'unchanged':True})
++    for name,entry in rows['IMPORTED_SOURCES.json'].items():
++        check('actual imported source '+name,entry['relative'] in sf and {k:entry[k] for k in ('bytes','sha256')}==sf[entry['relative']])
++    check('before after dependency originals',rows['ENVIRONMENT_BEFORE_RETURN.json']['discovery_files_unchanged'] is True
++        and rows['ENVIRONMENT_AFTER_RETURN_BEFORE_ASSERT.json']['discovery_files_after']==rows['DISCOVERY_FILES_RETURN_BEFORE_ASSERT.json'])
++    check('native copied binding exactly preserved',rows['NATIVE_BINDING.original.json']==rows['outer/NATIVE_BINDING.json'])
++    check('actual cohort source authority',record(OUTPUT/'COHORT_BINDING.original.json',65536)['sha256']
++        ==opts['--cohort-binding-sha256']==publication['cohort_binding_sha256'])
++    check('exact original result before later time gate',read(SCIENCE/'RESULT.json',16<<20)
++        ==read(SCIENCE/'RESULT_RETURN_BEFORE_TIME_ASSERT.json',16<<20))
++    save(out/'ADMISSION_RESULT.json',{'passed':True,'original_science_status':'PASSED','original_job':job,
++        'source':sf,'executor':ef,'archives':archives,'old_T2_failure_preserved':OLD_FAILED_SCIENCE,
++        'launch_history':launch_history,
++        'new_target_source_reads':0,'new_scientific_calls':0})
++    return {'rows':rows,'archives':archives,'source_files':sf,'executor_files':ef,
++            'original_job':job,'original_status':'PASSED','published_commit':commit,
++            'original_normal_state':status['state'],'launch_history':launch_history}
+--- qualified_T2/tba_content.py
++++ new_T3r2/tba_content.py
+@@ -11,9 +11,9 @@
+ 
+ def state_id(s):return seal('natural400.core.state.v1',((k,s[k]) for k in ('boundary','active','age','escape')))
+ 
+-def early_summary(final,pin,out):
++def early_summary(final,pin,out,actual):
+     # Exact saved words only. This explicitly precedes complete audit acceptance.
+-    summary={'schema':'ndu.T.saved-summary.before-full-audit.v1','original_job':JOB,'original_status':'FAILED','full_independent_audit_passed':False,'source_capture':pin,
++    summary={'schema':'ndu.T.saved-summary.before-full-audit.v3r2','original_job':actual['original_job'],'original_status':actual['original_status'],'full_independent_audit_passed':False,'source_capture':pin,
+       'objectives':{m:{'recursive_ndu':v['recursive_ndu'],'recursive_ndu_word':v['recursive_ndu'].hex(),'external_ce':v['external_ce'],'external_ce_word':v['external_ce'].hex()} for m,v in final['actual_objectives'].items()},
+       'finite_menu':final['finite_menu'],'proposals':{k:{'solver_status':p['complete_solver_return'].get('status'),'solver_message':p['complete_solver_return'].get('message'),'supported':p['proposal_check']['supported'],'minimum_exact_margin':p['proposal_check'].get('minimum_exact_margin'),'fallback_to_zero':p['fallback_to_zero']} for k,p in final['new_T_proposals'].items()},
+       'actual_text_and_quality':[{'family':k[0],'row':k[1],'path':k[2],'payload_hex':v['actual_payloads'][0].hex(),'qualities':v['quality']['per_modality'],'joint':v['quality']['joint']} for k,v in final['hard_scores']['rows'].items()],
+--- qualified_T2/tba_contract.py
++++ new_T3r2/tba_contract.py
+@@ -1,13 +1,12 @@
++"""Frozen paths; actual job/commit/archive pins come only from actual binding."""
+ from pathlib import Path
+-ROOT=Path('/home/qian-qi/work/ndu-text-block-readonly-29c21622-20261227-v2')
+-ORIGINAL=Path('/home/qian-qi/work/ndu-text-block-development-n2-29c21622-20261226-v2')
++ROOT=Path('/home/qian-qi/work/ndu-text-block-v3r2-readonly-29c21622-20261226-v1')
++ORIGINAL=Path('/home/qian-qi/work/ndu-text-block-development-n2-29c21622-20261226-v3')
+ OUTPUT=ORIGINAL/'first_t_block_q1'
+ SCIENCE=OUTPUT/'science'
+-JOB='1a2b61ca61a-d253-3a9f9'
+-COMMIT='442b33150fe1f0d24a305e9d4104c2e155b98241'
+-SOURCE_SHA='d91aa2491f27987668e898cab9d7c4e6820d7925529e31c6bbd2abdd1d7fe4cd'
+-EXECUTOR_SHA='44f2865d0238a25b0ddde0e6f98dcc37018af21bbae540b814150ef3ff30e309'
+-OUTER={'bytes':173003631,'sha256':'4622dd961ca82dfb63037bf7ad65d912ff2ceb05d73b043f0abafd7338b07471'}
++SOURCE_SHA='e9fd22fe2af606191f0cb5327479a088d47d8b3ce6125bdc0704e6782dc77059'
++EXECUTOR_SHA='35302653c6662235db3ebdc2fc12f44552eb5039187a964bf18ac6d38b3d1a22'
++SCIENTIFIC_KEY='ndu-text-block-first-real-29c21622-20261226-v3'
+ BASE='f7b9ffd39ea958fa0addad90127884c603a9997ada709ba9e435130cb544ff66'
+ OWNER_NPZ={'bytes':6640040,'sha256':'820e2228152e19ac8a56165f60d712255cc2f1a2472b0babcfe3553201aed5bd'}
+ COMPLETE='snapshot_001855_complete_T_study_return'
+@@ -15,3 +14,10 @@
+ MODES=('base_static','zero_T_static','zero_T_dynamic','shared_T_static','shared_T_dynamic','strong_direct_T')
+ NAMES=('stem_w','stem_b','fusion_w','fusion_b','head_w0','head_b0','head_w1','head_b1','head_w2','head_b2','head_w3','head_b3','body','adapter','driver_raw','actor_w','actor_b','initial_gain','initial_bias','initial_mix','readout_potentials','readout_mix','actor_mass')
+ LIMITS={'work_seconds':180,'normal_seconds':240,'address_space_bytes':2<<30,'cpu_soft':190,'cpu_hard':200,'source_file_cap':2<<20,'original_file_cap':2<<30,'archive_cap':64<<20,'unique_npy_cache_cap':128<<20,'graph_visits':4_000_000,'graph_depth':256}
++INPUT_SCHEMA='ndu.T.v3r2-independent-readonly-input.v1'
++NORMAL_INPUTS=('NORMAL_REQUEST.json','NORMAL_START.tool.json','NORMAL_STATUS.tool.json','NORMAL_LOGS.tool.json','ROOT_ACTUAL_PUBLICATION.json')
++LAUNCH_HISTORY_INPUTS=('INITIAL_NORMAL_REQUEST.json','INITIAL_NORMAL_START.tool.json',
++ 'SAME_KEY_RECONCILIATION.tool.json','RETIRE_UNKNOWN_REQUEST.json','RETIRE_UNKNOWN.tool.json',
++ 'LAUNCH_RECOVERY_DECISION.json','HISTORICAL_STATUS_ERROR.tool.json','HISTORICAL_LOGS_ERROR.tool.json',
++ 'HISTORICAL_ADMISSION_ERROR.tool.json','HISTORICAL_HOST_HEALTH.tool.json')
++OLD_FAILED_SCIENCE={'job':'1a2b61ca61a-d253-3a9f9','status':'FAILED','source_manifest_sha256':'d91aa2491f27987668e898cab9d7c4e6820d7925529e31c6bbd2abdd1d7fe4cd','executor_manifest_sha256':'44f2865d0238a25b0ddde0e6f98dcc37018af21bbae540b814150ef3ff30e309','outer_archive':{'bytes':173003631,'sha256':'4622dd961ca82dfb63037bf7ad65d912ff2ceb05d73b043f0abafd7338b07471'},'relabelled':False,'scope':'Historical T2 failure, not this run.'}
+--- qualified_T2/tba_environment.py
++++ new_T3r2/tba_environment.py
+@@ -0,0 +1,33 @@
++"""Selected existing Python/NumPy identities for the readonly process only."""
++import json
++import platform
++import sys
++from pathlib import Path
++from actor72_io import read,record,save
++
++
++def before(source,out,check):
++    lock=json.loads(read(source/'READONLY_ENVIRONMENT_LOCK.original.json',65536))
++    wanted={'python':lock['python'],**lock['dependency_files']}
++    files={name:record(Path(pin['path']),16<<20) for name,pin in wanted.items()}
++    save(out/'READONLY_DEPENDENCY_FILES_BEFORE_RETURN.json',files)
++    check('readonly selected executable and NumPy files',all(files[name]=={k:pin[k] for k in ('bytes','sha256')}
++          for name,pin in wanted.items()))
++    import numpy as np
++    observed={'python_executable':sys.executable,'version':platform.python_version(),
++              'implementation':platform.python_implementation(),'system':platform.system(),
++              'machine':platform.machine(),'byteorder':sys.byteorder,'numpy_version':np.__version__,
++              'numpy_origin':np.__spec__.origin,
++              'numpy_loader':type(np.__spec__.loader).__module__+'.'+type(np.__spec__.loader).__qualname__}
++    save(out/'READONLY_ENVIRONMENT_BEFORE_RETURN.json',observed)
++    check('readonly exact original selected environment',observed=={
++        'python_executable':lock['python']['path'],**{k:lock[k] for k in
++        ('version','implementation','system','machine','byteorder','numpy_version','numpy_origin','numpy_loader')}})
++    return {'wanted':wanted,'files':files}
++
++
++def after(state,out):
++    files={name:record(Path(pin['path']),16<<20) for name,pin in state['wanted'].items()}
++    save(out/'READONLY_DEPENDENCY_FILES_AFTER_RETURN.json',files)
++    if files!=state['files']:
++        raise ValueError('Readonly selected dependency bytes changed')
+--- qualified_T2/tba_launch_history.py
++++ new_T3r2/tba_launch_history.py
+@@ -0,0 +1,75 @@
++"""Bind one explicit launch recovery without erasing the historical unknown.
++
++Only original controller returns are interpreted. No process API, launch,
++retirement, service mutation, or scientific callback is invoked here.
++"""
++import json
++from actor72_io import save
++from tba_contract import SCIENTIFIC_KEY
++
++
++def audit(raws, request, start, expected, tool, out, check):
++    original=json.loads(raws['INITIAL_NORMAL_REQUEST.json'])
++    first=tool(raws['INITIAL_NORMAL_START.tool.json'])
++    reused=tool(raws['SAME_KEY_RECONCILIATION.tool.json'])
++    retire_request=json.loads(raws['RETIRE_UNKNOWN_REQUEST.json'])
++    retired=tool(raws['RETIRE_UNKNOWN.tool.json'])
++    decision=json.loads(raws['LAUNCH_RECOVERY_DECISION.json'])
++    old=first['job'];new=start['job'];digest=old['request_digest']
++    check('historical initial request is frozen scientific request',original==expected
++          and original['idempotency_key']==SCIENTIFIC_KEY)
++    check('initial START explicitly unknown',first['reused'] is False
++          and old['launch_state']=='launch_unknown'
++          and first['launch']['outcome']=='unknown'
++          and first['launch']['status_authoritative'] is False
++          and first['launch']['automatic_retry'] is False)
++    for k in ('args','cwd','executable','host','idempotency_key'):
++        check('historical initial START exact '+k,old[k]==original[k])
++    check('same key queried without relaunch',reused['reused'] is True
++          and reused['retried_launch'] is False and reused['launch'] is None
++          and reused['job']['id']==old['id']
++          and reused['job']['request_digest']==digest
++          and reused['status']['job_id']==old['id']
++          and reused['status']['outcome']=='unknown'
++          and reused['status']['status_authoritative'] is False)
++    check('retire exact original request identity',retire_request=={
++          'host':original['host'],'job_id':old['id'],
++          'expected_request_digest':digest,'acknowledge_historical_unknown':True})
++    check('future launch fenced while old execution remains unknown',
++          retired['schema']=='hepta.process-retire-unobserved-result.v1'
++          and retired['job_id']==old['id'] and retired['request_digest']==digest
++          and retired['state']=='retired_unobserved'
++          and retired['future_original_launch_fenced'] is True
++          and retired['retirement_publication_confirmed'] is True
++          and retired['historical_execution_outcome']=='unknown'
++          and retired['current_process_quiescence_verified'] is False
++          and retired['business_effects_reverted'] is False
++          and retired['original_request_must_not_be_replayed'] is True)
++    check('recovery changed only idempotency key',set(original)==set(request)
++          and [k for k in original if original[k]!=request[k]]==['idempotency_key']
++          and request['idempotency_key']==SCIENTIFIC_KEY+'-launch-recovery-1'
++          and new['id']!=old['id'] and new['request_digest']==digest
++          and new['launch_state']=='launched' and start['reused'] is False
++          and start['launch']['ok'] is True)
++    check('root recovery decision preserves unknown history',decision=={
++          'changed_request_fields':['idempotency_key'],
++          'current_process_quiescence_verified':False,
++          'exclusive_output_directory_create_precedes_all_science':True,
++          'fence_sha256':retired['fence_sha256'],
++          'future_original_launch_fenced':True,'historical_execution_outcome':'unknown',
++          'new_request_is_one_explicit_launch_recovery':True,
++          'old_request_replayed_after_fence':False,'original_job_id':old['id'],
++          'original_output_not_deleted_or_replaced':True,'original_request_digest':digest,
++          'same_fixed_output_directory':True,'scientific_success_claimed':False,
++          'source_and_scientific_budget_unchanged':True})
++    result={'schema':'ndu.T.original-launch-recovery-review.v1','passed':True,
++            'original_job':old['id'],'original_launch_state':'launch_unknown',
++            'original_historical_execution':'unknown','future_original_launch_fenced':True,
++            'current_original_process_quiescence_proved':False,
++            'recovery_job':new['id'],'same_scientific_request_digest':digest,
++            'only_request_change':'idempotency_key','automatic_retry':False,
++            'unchanged_exclusive_output_directory':request['args'][request['args'].index('--output')+1],
++            'missing_remote_directory_not_proof_of_no_execution':True,
++            'evidence_is_controller_originals_not_new_process_observations':True}
++    save(out/'LAUNCH_HISTORY_REVIEW.json',result)
++    return result
+--- qualified_T2/tba_objectives.py
++++ new_T3r2/tba_objectives.py
+@@ -8,7 +8,7 @@
+ from tba_words import same,human,words
+ from tba_content import state_id
+ 
+-def audit(frames,out,check):
++def audit(frames,out,check,actual):
+     final=frames['final'];sel=frames['selected'];objectives=final['actual_objectives'];initial=final['initial_generation'];scores=final['hard_scores']['rows'];native=0;moment=0;row_index=0;reports=[]
+     extra=struct.unpack('>d',bytes.fromhex('3f589374bc6a7efa'))[0]
+     check('fixed complete six mode menu',tuple(objectives)==MODES)
+@@ -62,5 +62,5 @@
+     check('full finite menu no outcome conditioning',same(sel['finite_full_objective_menu'][0]['value'],menu) and menu['fixed_order']==MODES and menu['eligible']==tuple(eligible) and menu['gates']==gates and menu['selected_global_mode']==chosen and menu['automatic_adoption'] is False)
+     save(out/'ALL6_MODES_EXACT_FEES_AND_SAVED_OBJECTIVES.json',reports)
+     save(out/'ALL6_MODE_COMPLETE_OBJECTIVE_WORDS.json',words(objectives))
+-    summary={'schema':'ndu.T.independently-readback-outcome.v1','original_job':JOB,'original_normal_status':'FAILED','original_failure_is_post_return_readback_MemoryError':True,'actual_scientific_returns_complete':True,'new_scientific_calls':0,'selected_global_mode':chosen,'automatic_adoption':False,'fixed_objectives':{m:{'NDU':objectives[m]['recursive_ndu'],'CE':objectives[m]['external_ce'],'NDU_hex':objectives[m]['recursive_ndu'].hex(),'CE_hex':objectives[m]['external_ce'].hex()} for m in MODES},'finite_menu':menu,'development_rows':[0,1],'not_unseen_or_global_optimum':True,'fees_normative_not_hardware_calibrated':True,'no_whole_IEEE_error_enclosure':True}
++    summary={'schema':'ndu.T.independently-readback-outcome.v3r2','original_job':actual['original_job'],'original_normal_status':actual['original_normal_state'],'old_T2_failure_preserved':OLD_FAILED_SCIENCE,'original_scientific_failure_relabelled':False,'actual_scientific_returns_complete':True,'new_scientific_calls':0,'selected_global_mode':chosen,'automatic_adoption':False,'fixed_objectives':{m:{'NDU':objectives[m]['recursive_ndu'],'CE':objectives[m]['external_ce'],'NDU_hex':objectives[m]['recursive_ndu'].hex(),'CE_hex':objectives[m]['external_ce'].hex()} for m in MODES},'finite_menu':menu,'development_rows':[0,1],'not_unseen_or_global_optimum':True,'fees_normative_not_hardware_calibrated':True,'no_whole_IEEE_error_enclosure':True}
+     save(out/'SIX_MODE_OUTCOME.json',summary);return summary
+--- qualified_T2/tba_owners.py
++++ new_T3r2/tba_owners.py
+@@ -6,6 +6,7 @@
+ from actor72_support import digest
+ from tba_contract import *
+ from tba_words import arrays,owner_identity,seal,same,human
++from tba_projected_words import checked_projected_words
+ 
+ def profiles():
+     answer={}
+@@ -65,18 +66,18 @@
+             ok=ok and np.array_equal(m['row'][at:at+35],np.full(35,ri,dtype='<i4')) and np.array_equal(m['col'][at:at+35],np.array(cols,dtype='<i4')) and same(m['data'][at:at+35],np.array(values,dtype='<f8'))
+             lo,hi=map(int,c['indptr'][ri:ri+2]);order=sorted(range(35),key=lambda j:cols[j]);ok=ok and hi-lo==35 and np.array_equal(c['indices'][lo:hi],np.array([cols[j] for j in order],dtype='<i4')) and same(c['data'][lo:hi],np.array([values[j] for j in order],dtype='<f8'))
+         check('every original sparse operand '+kind,bool(ok))
+-        x=raw.get('x');eligible=(raw.get('status')==0 and raw.get('success') is True and type(x) is np.ndarray and x.dtype.str=='<f8' and x.shape==(6393,) and np.isfinite(x).all() and np.max(np.abs(x[:6392]))<=4 and 0<float(x[-1])<=4);margins=[]
++        x=raw.get('x');projected=checked_projected_words(raw,audit,check,kind);eligible=projected is not None;margins=[]
+         if eligible:
+-            v=x[:6392].reshape(4,94,17)
++            v=projected[:6392].reshape(4,94,17)
+             for sid,slot,off,t,other in labels:
+                 s=samples[sid];f=tuple(F.from_float(float(z)) for z in s['feature_words'])+(F(1),)
+                 gap=F.from_float(float(s['original_text'][off,33+t]))-F.from_float(float(s['original_text'][off,33+other]))
+-                margins.append(gap+sum(((F.from_float(float(v[slot,t,j]))-F.from_float(float(v[slot,other,j])))*f[j] for j in range(17)),F()))
++                margins.append(gap+F.from_float(m['beta'])*sum(((F.from_float(float(v[slot,t,j]))-F.from_float(float(v[slot,other,j])))*f[j] for j in range(17)),F()))
+             check('all exact returned-word margins '+kind,tuple(margins)==audit['exact_margin_values'] and min(margins)==audit['minimum_exact_margin'])
+         else:check('ineligible LP empty margin vector '+kind,audit['exact_margin_values']==())
+         supported=bool(eligible and min(margins)>0);check('ordinary failure fallback '+kind,audit['supported']==supported and p['fallback_to_zero']==(not supported))
+-        w=x[:6392].reshape(4,94,17)[:,:,:16] if supported else owners['zero']['weight'];b=x[:6392].reshape(4,94,17)[:,:,16] if supported else owners['zero']['bias']
+-        check('owner exactly solver or zero '+kind,same(p['owner']['weight'],w) and same(p['owner']['bias'],b))
++        w=projected[:6392].reshape(4,94,17)[:,:,:16] if supported else owners['zero']['weight'];b=projected[:6392].reshape(4,94,17)[:,:,16] if supported else owners['zero']['bias']
++        check('owner exactly checked projected words or zero '+kind,same(p['owner']['weight'],w) and same(p['owner']['bias'],b))
+         realization=final['candidate_generation']['realization'][kind];equal=[]
+         for s,r in zip(samples,realization['rows']):
+             actual=(final['candidate_generation']['shared'][s['ordinal']][s['path']] if kind=='shared_T' else final['candidate_generation']['strong'][s['ordinal']])['emitted']['payloads'][0];eq=actual==s['alignment']['proposed_bytes'];equal.append(eq)
+--- qualified_T2/tba_projected_words.py
++++ new_T3r2/tba_projected_words.py
+@@ -0,0 +1,57 @@
++"""Independent saved-word postprojection audit; no solver/candidate execution."""
++from fractions import Fraction as F
++import hashlib
++import struct
++import numpy as np
++from tba_words import same
++
++
++def checked_projected_words(raw, audit, check, label):
++    """Verify the new rule independently, including signed zeros and gamma.
++
++    Caller separately binds the unmodified raw solver return and every
++    original constraint. This function is for the new reader profile only.
++    """
++    x = raw.get('x')
++    eligible = (raw.get('status') == 0 and raw.get('success') is True
++                and type(x) is np.ndarray and x.dtype.str == '<f8'
++                and x.shape == (6393,) and bool(np.isfinite(x).all())
++                and 0 < float(x[-1]) <= 4)
++    if not eligible:
++        check(label + ': no fabricated projection for ineligible return',
++              'projected_x' not in audit and 'parameter_projection' not in audit)
++        return None
++    result = x.copy(order='C')
++    changes = []
++    for index in range(6392):
++        old = float(x[index])
++        new = 4.0 if old > 4.0 else (-4.0 if old < -4.0 else old)
++        before, after = struct.pack('<d', old), struct.pack('<d', new)
++        if before != after:
++            result[index] = new
++            changes.append({'index': index, 'slot': index // (94 * 17),
++                'class_index': (index // 17) % 94, 'component': index % 17,
++                'old_F64_le_hex': before.hex(), 'new_F64_le_hex': after.hex(),
++                'delta_exact': F.from_float(new) - F.from_float(old)})
++    projection = {'schema': 'ndu.T.closed-box-postprocessing.v1',
++        'rule': 'parameter_j=min(4,max(-4,raw_parameter_j)); gamma unchanged',
++        'parameter_count': 6392, 'parameter_layout': (4, 94, 17),
++        'changed_words': tuple(changes), 'changed_word_count': len(changes),
++        'all_unchanged_words_including_signed_zero_preserved': True,
++        'raw_solver_return_mutated': False, 'gamma_projected': False,
++        'requires_complete_post_projection_exact_margin_check': True,
++        'automatic_adoption': False, 'hard_payload_generated': False,
++        'solver_mathematical_optimality_claimed': False}
++    y = audit.get('projected_x')
++    check(label + ': all projected words independently matched',
++          type(y) is np.ndarray and y.dtype.str == '<f8'
++          and y.shape == (6393,) and same(result, y))
++    check(label + ': complete projection record',
++          same(projection, audit.get('parameter_projection')))
++    check(label + ': original gamma word and adopted parameter box',
++          y[-1:].tobytes() == x[-1:].tobytes()
++          and bool(np.isfinite(y).all()) and bool(np.all(np.abs(y[:6392]) <= 4)))
++    check(label + ': raw gamma is a saved proposal word only',
++          type(audit.get('saved_solver_gamma')) is float
++          and struct.pack('<d', audit['saved_solver_gamma']) == x[-1:].tobytes())
++    return y
+--- qualified_T2/tba_saved_summary.py
++++ new_T3r2/tba_saved_summary.py
+@@ -0,0 +1,135 @@
++"""Bind the saved JSON result to the independently decoded original graph.
++
++No producer helper, model, solver, codec, transcendental or native call runs.
++Projection below is a transport conversion of already-returned values only.
++"""
++from fractions import Fraction
++import hashlib
++import math
++import struct
++import numpy as np
++from actor72_io import save
++from tba_contract import SOURCE_SHA,EXECUTOR_SHA,COMPLETE,MODES
++from tba_words import equal_json,words
++
++
++def json_projection(value):
++    visits=0
++    def convert(x,depth=0):
++        nonlocal visits
++        visits+=1
++        if visits>4_000_000 or depth>256:
++            raise ValueError('Fixed complete saved JSON projection bound')
++        if type(x) is np.ndarray:return convert(x.tolist(),depth+1)
++        if isinstance(x,np.generic):return convert(x.item(),depth+1)
++        if type(x) is bytes:
++            return {'bytes_hex':x.hex(),'bytes':len(x),'sha256':hashlib.sha256(x).hexdigest()}
++        if type(x) is Fraction:
++            return {'numerator':str(x.numerator),'denominator':str(x.denominator)}
++        if type(x) is float and not math.isfinite(x):
++            return {'F64_word':struct.pack('>d',x).hex()}
++        if x is None or type(x) in (str,bool,int,float):return x
++        if type(x) in (tuple,list):return [convert(v,depth+1) for v in x]
++        if type(x) is dict:
++            if all(type(k) is str for k in x):return {k:convert(v,depth+1) for k,v in x.items()}
++            return [{'key':convert(k,depth+1),'value':convert(v,depth+1)} for k,v in x.items()]
++        raise TypeError('Only already-saved plain summary values')
++    return convert(value)
++
++
++def audit(frames,admitted,out,check,protocol):
++    final=frames['final'];rows=admitted['rows'];result=rows['RESULT.json']
++    rb=rows['COMPLETE_RETURN_READBACK.json'];counts=rows['ACTUAL_COUNTS.json']['counts']
++    original_pins={n:{k:p[k] for k in ('manifest_sha256','frame_sha256','frame_sequence','capture_sequence')}
++                   for n,p in frames['pins'].items()}
++    check('all3063 producer identities equal independent typed read',rows['ALL_CAPTURE_IDENTITIES.json']==original_pins
++          and rb['complete_result']==dict(name=COMPLETE,**original_pins[COMPLETE]))
++    check('two exact final event originals',equal_json(rows['COMPLETE_ORIGINAL_EVENTS.json'],json_projection(frames['events'])))
++    check('producer complete readback counts',rb['schema']=='ndu.text-block.complete-readback.v2'
++          and rb['passed'] is True and rb['all_capture_typed_words_expanded']==3063
++          and rb['counts']['named_calls']==1208 and rb['counts']['captures']==3063
++          and rb['counts']['events']==2 and rb['counts']['frames']==3065
++          and rb['counts']['actual_record']==counts
++          and rb['native_callback_count']==39
++          and rb['native_commands']==['HELLO']+['LINEARIZE']*8+['QUIT']
++          and rb['native_terminal']['exit_code']==0 and rb['native_terminal']['failed'] is False
++          and rb['source_scientific_replay_calls']==0 and rb['new_target_replay_reads']==0)
++    initial=[p['frame_sequence'] for n,p in frames['pins'].items() if n.endswith('_INITIAL_GENERATION_certificate')]
++    final_frames=[p['frame_sequence'] for n,p in frames['pins'].items() if n.endswith('_FINAL_GENERATION_certificate')]
++    payload_frames=[r['frame'] for r in frames['requests'].values() if r['operation']=='target_payload_read']
++    check('readback actual target/seal frame identities',initial==[rb['initial_seal_frame']]
++          and final_frames==[rb['final_seal_frame']] and payload_frames==rb['target_payload_request_frames'])
++    from tba_typed import ARRAY_CACHE,ARRAY_BYTES
++    cache=rb['immutable_readback_cache'];equality=rb['complete_original_word_equality']
++    check('released producer immutable cache complete identity set',cache['schema']=='ndu.T.immutable-readback-cache.v3'
++          and cache['closed'] is True and cache['held_entries']==cache['held_NPY_bytes']==0
++          and cache['cap_bytes']==128<<20 and cache['cap_entries']==32768
++          and cache['unique_contents']==len(ARRAY_CACHE) and cache['unique_NPY_bytes']==ARRAY_BYTES
++          and 0<=cache['unique_NPY_bytes']<=128<<20 and 0<=cache['unique_contents']<=32768
++          and cache['array_appearances']==cache['cache_hits']+cache['unique_contents']
++          and cache['every_appearance_hash_and_declaration_checked'] is True
++          and cache['backing_storage_is_original_immutable_bytes'] is True)
++    check('producer live versus retained equality bounded receipt',equality['passed'] is True
++          and equality['complete_ordered_typed_words'] is True and 0<equality['visits']<=2_000_000
++          and 0<=equality['max_depth']<=48 and equality['original_model_seal_recomputed'] is False)
++    release=rows['READBACK_MEMORY_RELEASE.json']
++    check('large producer graphs released before streaming archive',release['schema']=='ndu.T.readback-memory-release.v3'
++          and release['scientific_return_received'] is True
++          and release['large_actual_and_decoded_graph_locals_released'] is True
++          and type(release['gc_unreachable_objects_collected']) is int and release['gc_unreachable_objects_collected']>=0
++          and release['archive_member_read_bytes']==1<<20 and release['archive_memory_or_success_guaranteed'] is False
++          and release['original_journal_and_checkpoints_unchanged'] is True)
++    owners=rows['T_OWNER_IDENTITIES.json'];proposals={};lp_originals={}
++    for rank,(name,p) in enumerate(final['new_T_proposals'].items()):
++        c=p['proposal_check'];raw=p['complete_solver_return']
++        proposals[name]={'solver_status':raw.get('status'),'solver_message':raw.get('message'),
++            'fallback_to_zero':p['fallback_to_zero'],'supported':c['supported'],'reason':c['reason'],
++            'minimum_exact_margin':c.get('minimum_exact_margin'),'constraints':c['constraint_count'],
++            'same_parameter_capacity':6392,'proposed_texts':[{'row':s['ordinal'],'path':s['path'],
++                'old':s['alignment']['incumbent'],'new':s['alignment']['proposed_bytes'],
++                'distance_before':s['original_distance'],'distance_after':s['alignment']['minimum_distance']}
++                for s in p['samples']],'T_checkpoint':owners[name]}
++        entry=frames['selected']['bounded_T_LP'][rank]
++        margin_entry=frames['selected']['exact_T_margin_check'][rank]
++        lp_originals[name]={'raw_solver_capture':{'name':entry['name'],**frames['pins'][entry['name']]},
++            'postprojection_check_capture':{'name':margin_entry['name'],**frames['pins'][margin_entry['name']]},
++            'complete_raw_solver_return':words(raw),'complete_postprojection_check':words(c),
++            'supported_owner_uses_projected_x_only':True,'raw_return_and_gamma_unmodified':True,
++            'no_solver_replay':True,'no_optimality_or_gain_inferred_from_gamma':True}
++    hard={key:{'qualities':r['quality']['per_modality'],'joint':r['quality']['joint'],
++               'payloads':r['actual_payloads'],'target_identity':r['target_identity'],
++               'emission_identity':r['emission_identity']} for key,r in final['hard_scores']['rows'].items()}
++    expected={'schema':'ndu.text-block.actual-result.v2','passed':True,'published_commit':admitted['published_commit'],
++        'source_manifest_sha256':SOURCE_SHA,'executor_manifest_sha256':EXECUTOR_SHA,
++        'work_seconds':rows['PROCESS.json']['work_wall_seconds'],
++        'input_provenance':final['input_provenance'],'development_exposure':final['development_exposure'],
++        'base_owner_identity':final['base_owner_identity'],'base_original_words_unchanged':True,
++        'T_owners':owners,'proposals':proposals,'hard_scores':hard,
++        'actual_objectives':final['actual_objectives'],'finite_menu':final['finite_menu'],
++        'full_reachable_realization':final['candidate_generation']['realization'],
++        'initial_generation_seal':final['initial_generation']['seal'],
++        'final_generation_seal':final['candidate_generation']['seal'],'target_gate':final['target_gate'],
++        'planned_semantic_counts':final['planned_semantic_counts'],'fee_contract':final['fee_contract'],
++        'complete_return_readback':rb,
++        'candidate_generation_uses_own_new_T_plus_this_run_actual_shared_intermediates':True,
++        'candidate_does_not_rerun_encoder_QVI_head':True,
++        'offline_enumeration_work_separate_from_normative_single_path_fee':True,
++        'ordinary_F64_objectives_not_strict_real_gain_certificate':True,
++        'all_16_contexts_development_no_new_holdout':True,'automatic_adoption':False}
++    check('entire actual JSON result equals independent retained-word projection',equal_json(result,json_projection(expected)))
++    check('same fixed semantic matrix and six modes',result['planned_semantic_counts']==protocol['semantic_counts']
++          and set(result['actual_objectives'])==set(MODES) and len(result['hard_scores'])==24
++          and sum(len(v['value']['payloads']) for v in result['hard_scores'])==96)
++    checked=rows['outer/OUTER_RESULT.json']['success_validation']
++    check('root outer actual saved gate totals',checked['passed'] is True and checked['named_returns']==1208
++          and checked['captures']==3063 and checked['frames']==3065 and checked['hard_payloads']==96
++          and checked['target_payload_reads']==8 and checked['LP_calls']==2
++          and checked['native_LINEARIZE']==8 and checked['native_VJP']==0 and checked['new_compile']==0
++          and checked['selected_global_mode']==result['finite_menu']['selected_global_mode'])
++    save(out/'RAW_LP_AND_PROJECTED_WORDS.json',lp_originals)
++    answer={'passed':True,'all_summary_fields_bound_to_original_typed_graph':True,
++            'all3063_capture_identities_matched':True,'raw_solver_and_projected_arrays_preserved':True,
++            'gamma_is_not_a_postprojection_margin_bound':True,'new_scientific_calls':0,
++            'new_private_target_source_reads':0,'producer_live_memory_equality_is_a_source_bound_original_receipt':True}
++    save(out/'SAVED_RESULT_COMPLETE_WORD_BINDING.json',answer)
++    return answer

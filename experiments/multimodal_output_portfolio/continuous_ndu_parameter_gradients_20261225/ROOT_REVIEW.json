@@ -1,0 +1,45 @@
+{
+  "schema": "hepta.continuous-ndu-parameter-gradients.root-review.v1",
+  "source_manifest_sha256": "dcc9855263e02d81d1c33913e758582428608d6f8828dc72293430b5fc2b49ca",
+  "status": "complete_theory_review_with_declared_assumptions",
+  "full_main_and_interface_read": true,
+  "checks": [
+    "Common parameter-independent A>0 cancels the quadratic Z driver under U=exp(-2AY); the smooth extension is inactive on the uniform positive barrier interval.",
+    "Bounded transformed driver and terminal value give all finite H^p moments needed for difference quotients and the original Z derivative.",
+    "Forward tangent includes encoder, closed-loop policy-state and policy-parameter paths, and all diffusion derivatives under the same Brownian source.",
+    "Linear transformed tangent, integrating factor and original-variable tangent have consistent signs and terminal values.",
+    "The D process has drift -(rho+3*kappa*Y^2)D. Its terminal expectation is generally below one; it is not the external CE probability weight.",
+    "The physical adjoint retains the Ito cross term q^T Sigma_theta and both initial and held-input encoder channels.",
+    "Root input aggregation, finite output probability changes, fixed external CE gradient and any moving baseline derivative are explicit.",
+    "Primal-ascent/dual-descent and constrained stationary normal-cone signs match maximization under M<=B; no feasibility or global convergence is inferred from the update.",
+    "Value and tangent approximation bounds are separated; the old manufactured value study does not qualify parameter derivatives.",
+    "A=0 and global scalar A(theta)>0 are separate cases; terminal, driver and Y/Z beta-derivative terms are all retained."
+  ],
+  "primary_sources_opened_by_root": [
+    {
+      "url": "https://www.i2m.univ-amu.fr/perso/etienne.pardoux/_media/geilo.pdf",
+      "scope": "Lipschitz BSDE, comparison and linear representation background"
+    },
+    {
+      "url": "https://arxiv.org/abs/math/0701849",
+      "doi": "10.1016/j.spa.2007.06.006",
+      "scope": "Published quadratic BSDE differentiability background; not a new project theorem"
+    }
+  ],
+  "qualification": {
+    "new_models": 0,
+    "new_training": 0,
+    "new_data_reads": 0,
+    "new_numerical_experiments": 0,
+    "claim": "Mathematical and interface review only. A separately frozen gradient qualification is being implemented."
+  },
+  "limits": [
+    "Fixed finite-dimensional smooth Brownian profile, bounded rewards and terminal utility, uniformly bounded closed-loop derivatives and fixed horizon.",
+    "No direct extension to first passage, reset, age queues, hard gates, changing output support, codecs or state-dependent A.",
+    "No learned population law, general HJB comparison, shared neural global optimum or end-to-end multimodal gain claim."
+  ],
+  "reviewed_parent_commits": [
+    "7375be7da782e54683699cd15f6cafb0871fef7d",
+    "0262bd427adc24710f3d208e6f982a5a85cc568c"
+  ]
+}

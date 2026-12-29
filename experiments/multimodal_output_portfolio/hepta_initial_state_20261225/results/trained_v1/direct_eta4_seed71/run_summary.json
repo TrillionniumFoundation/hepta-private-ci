@@ -1,0 +1,57 @@
+{
+  "profile": "full-law-qvi-inpainting-token-study-v1",
+  "arm": "direct",
+  "eta": 4.0,
+  "seed": 71,
+  "updates": 240,
+  "model_fit_rows": 512,
+  "training_forward_examples": 122880,
+  "training_qvi_tick_examples": 0,
+  "parameter_count": 751,
+  "optimizer_seconds": 1.0013381620001383,
+  "exports": {
+    "critic_fit": {
+      "rows": 512,
+      "wall_seconds": 0.030385357000341173,
+      "maximum_mass_error": 0.0,
+      "expected_first_passage_events": 0.0,
+      "qvi_tick_examples": 0,
+      "artifact_bytes": 253874,
+      "artifact_sha256": "34b8e8b5e67b59275e9f485df11219c4f36695069d30125a0c84918126db9ab2"
+    },
+    "validation": {
+      "rows": 256,
+      "wall_seconds": 0.014876483000080043,
+      "maximum_mass_error": 0.0,
+      "expected_first_passage_events": 0.0,
+      "qvi_tick_examples": 0,
+      "artifact_bytes": 127858,
+      "artifact_sha256": "282444386d311f538f9ed7eabaeb7c7d81f75cfb8e5c45630e7a56fcd14c03db"
+    }
+  },
+  "wall_seconds_before_manifest": 4.677247340000122,
+  "checkpoint_sha256": "b2f5db2f804fa6c26d901cefc586b88acfe9eecfae93c7e9946a14c1e38c03f6",
+  "inputs_sha256": "da44c1aef01f0c1461c572e634a1a13dc798b0384eefb03e1511e4ff6773a40f",
+  "teacher_sha256": "5b796d072b9b80a4e317132f229344f880b45e9982a4f96290caa2df3f2098de",
+  "source_sha256": {
+    "qvi_batch.py": "40bb9a0d9de91a45b35a3cefd34e43e1b31c93cf9036fe9a6a2bbbad7331c7ca",
+    "joint_model.py": "2af94dc4a8845e6a8f2286f9dcb8f8060022b152f9c80f30350eb37361290a7f",
+    "verify_joint_model.py": "fb3345ead1beaaf4e9b3e8591728fa61f0a848786b3acea6ea9ca4a3592aef2e",
+    "train_qvi_study.py": "6c540f5389a846497da026f9639238354eb66573094314be04f1fae8cf4bfb16",
+    "TRAINING_PROTOCOL.json": "500056b24eca1ab225f2806ce83d75c2a65adec69931bbda8c671bc92af488f2"
+  },
+  "environment": {
+    "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+    "numpy": "2.4.6",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "cpu_count": 2,
+    "affinity_count": 2,
+    "thread_variables": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    }
+  },
+  "confirmation_forward_examples": 0,
+  "confirmation_metrics_computed": false
+}

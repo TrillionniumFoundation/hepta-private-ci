@@ -1,0 +1,40 @@
+{
+  "schema": "hepta.robust-ndu-ce-margin.independent-math-review.v2",
+  "reviewer": "ndu_theory",
+  "status": "no_remaining_blocker_in_stated_finite_scope",
+  "source_v1": {
+    "bytes": 12264,
+    "sha256": "73cdb2bd806ebb06e58216b64aff86038fd53ffddd375d31f4ad1f285bb61023"
+  },
+  "source_v2": {
+    "bytes": 13454,
+    "sha256": "ce06356f3df3917589bbc5e4379da4ee821bf4c5a288dacb42e22d29b908c872"
+  },
+  "initial_review_sha256": "e8127ae249924feb85458c6376d38d50a288d5708e33b04c561a49f26203e632",
+  "scope": "Full v1 sections1-8 plus complete v2 text and the two substantive assumption repairs; pure algebra and source reading.",
+  "repairs": [
+    {
+      "id": "JM1",
+      "resolved": true,
+      "detail": "Equation(10) now concerns the complete augmented history/state kernel including hidden target; policy still reads only the visible projection. The Y/E counterexample and missing target-conditional requirement are explicit."
+    },
+    {
+      "id": "DEPTH1",
+      "resolved": true,
+      "detail": "Equation(19a) retains real root-leaf products and fee-error sums, with empty product1 for direct stop. The a^T expression is limited to equal-depth leaves. Equation(19b) takes the maximum over actual d<=T."
+    }
+  ],
+  "mathematical_checks": [
+    "TV and reward-error CE interval directions unchanged and correct",
+    "Average posterior TV is not promoted to a branchwise bound",
+    "Probability endpoints use phi and one-sided limits, with common child/parameter domain required",
+    "Node nonexpansivity and coefficient-error propagation require the declared rho/kappa/A/range conditions",
+    "Selection regret compares the conservative feasible class; no unqualified full feasible optimum"
+  ],
+  "limits": [
+    "The same common complete tree/law and explicit possible-branch continuations are required",
+    "No real calibration error, population validity or IEEE graph bound has been measured",
+    "No model, original array, numeric interval, qualification or optimization was run"
+  ],
+  "scientific_executions": 0
+}

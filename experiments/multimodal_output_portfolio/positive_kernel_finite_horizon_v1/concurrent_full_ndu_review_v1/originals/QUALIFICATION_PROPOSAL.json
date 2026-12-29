@@ -1,0 +1,55 @@
+{
+  "schema": "ndu.full-pullback.qualification-proposal.v1",
+  "status": "SOURCE_ONLY_NOT_AUTHORIZED_OR_EXECUTED",
+  "case_source": "source/qualification_design.py",
+  "semantic_groups": ["P01", "P02", "P03", "P04", "P05", "P06", "P07", "P08", "P09", "P10"],
+  "case_factories_called_in_this_delivery": 0,
+  "pure_scope": "Fraction real-expression reference only",
+  "proposed_limits_pending_root_review": {
+    "wall_seconds": 120,
+    "cpu_soft_seconds": 100,
+    "cpu_hard_seconds": 110,
+    "address_space_bytes": 536870912,
+    "raw_return_cap_bytes": 134217728,
+    "automatic_retries": 0,
+    "models": 0,
+    "native": 0,
+    "targets": 0,
+    "network": 0
+  },
+  "frozen_mathematics": {
+    "eta": "4",
+    "risk_sign": "negative",
+    "strict_C0_bisections_per_target": 192,
+    "rational_bit_limit": 32768,
+    "strict_exp_absolute_argument": "64",
+    "FD_steps": ["1/4096", "1/8192"],
+    "FD_distance_limit": "1/262144",
+    "FD_distance_definition": "max(0, analytic.lo - fd.hi, fd.lo - analytic.hi)",
+    "no_adaptive_step_or_tolerance": true
+  },
+  "retention_requirements": [
+    "create-only whole protocol and source manifests before a future run",
+    "each exact input and complete returned API object before assertions",
+    "explicit expected rejection and all partial successful prefixes",
+    "typed Fraction/Interval/tuple layout, not silent JSON type coercion",
+    "full stdout/stderr and source before/after",
+    "complete archive with all member bytes/SHA/CRC/EOF",
+    "failure does not enlarge a bit/domain/time/width gate"
+  ],
+  "harness_implemented": true,
+  "execution_protocol": "PROTOCOL.json",
+  "entry": "source/run_once.py",
+  "named_requests": 89,
+  "named_returns": 80,
+  "expected_rejections": 9,
+  "actual_runs": 0,
+  "vector_qualification_separate": true,
+  "vector_proposal": {
+    "conditional_objective": "one preregistered fixed continuous terminal, fixed real fee/support and same actual owners",
+    "baseline_fresh_native_LINEARIZE": 8,
+    "baseline_native_VJP": 8,
+    "additional_FD_primal_and_source_budget": "must be frozen in the separate actual profile",
+    "no_claim_of_hard_quality_gradient_or_foundation_training": true
+  }
+}

@@ -1,0 +1,20 @@
+--- parent/source/tl_saved_core.py
++++ source/ascii94_saved_core.py
+@@ -1,4 +1,7 @@
+-"""Saved GC graph/native joins adapted only to the new fixed two-graph count."""
++"""Original B R1 saved GC/native joins; only the new endpoint label differs.
++
++The original two N2 /16 LIN/8 VJP/94 CE mathematics and joins are unchanged.
++"""
+ from gc_saved_relations import COLUMNS, KEYS
+ import gh_io as io
+ 
+@@ -45,7 +48,7 @@
+         self.gate("complete_actual_return_inventory",
+             self.counts["active.forward.return"]==32 and self.counts["gc.complete_physics"]==32
+             and self.counts["gc.actual_child_output"]==32 and self.counts["gc.stop_current_output"]==4,{})
+-        fixed={"tl.generated_endpoint":2,"gc.complete_five_column_VJP":1,"gc.visible_critic:return":4,
++        fixed={"ascii94.generated_endpoint":2,"gc.complete_five_column_VJP":1,"gc.visible_critic:return":4,
+             "gc.visible_policy:return":4,"gc.active_batch.begin":16,"gc.active_batch.complete":16,
+             "gc.complete_scalar_graph_index":2}
+         self.gate("fixed_named_return_counts",all(self.counts[k]==v for k,v in fixed.items()),

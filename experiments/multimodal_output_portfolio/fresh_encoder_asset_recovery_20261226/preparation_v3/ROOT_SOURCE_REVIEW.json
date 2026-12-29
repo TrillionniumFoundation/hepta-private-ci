@@ -1,0 +1,62 @@
+{
+  "schema": "hepta.encoder-recovery.root-source-review.v3",
+  "status": "PASSED_FOR_FIXED_ROLE_EXECUTION_AFTER_PUBLICATION",
+  "source_manifest_sha256": "e1e982d2cb204867d4704936a4dc1bd535b49d6835b0c7dffd79fafea607c01a",
+  "source_members": 20,
+  "complete_packet": {
+    "bytes": 364464,
+    "sha256": "27a158266aeccd910721de925741a1237b4b28b3b9810ecb2f395ce6721d094c",
+    "chunks": 6,
+    "each_chunk_and_complete_hash_verified": true
+  },
+  "reviewed_python": [
+    "prior_inputs.py",
+    "range_assets.py",
+    "range_transport.py",
+    "recovery_common.py",
+    "restore_environment.py",
+    "restore_model.py",
+    "restore_once.py"
+  ],
+  "reviewed_contracts": [
+    "PLAN_FIXED.json",
+    "PRIOR_FAILURE_BINDING.json",
+    "README_ZH.md"
+  ],
+  "unchanged_originals": 5,
+  "all_source_member_bytes_verified": true,
+  "actual_static": {
+    "job": "1a2b2deb3d8-d253-306d9",
+    "exit_code": 0,
+    "output_complete": true,
+    "output_durable": true,
+    "stdout_bytes": 362,
+    "stderr_bytes": 0,
+    "ast_compile_without_import": 7
+  },
+  "retained_failure_scope": {
+    "model_job": "1a2b2c7c737-d253-30360",
+    "environment_job": "1a2b2ceeeaf-d253-30486",
+    "both_failed_no_RESULT": true,
+    "resolver_success_only": "1a2b2c7d728-d253-30364"
+  },
+  "verified_design": [
+    "old V1/V2 bytes never mutated; fresh v3 outputs only",
+    "original resolver rows preserved exactly; no new resolver",
+    "2 MiB exact ETag-bound Range with finite per-window and per-role retries",
+    "network-only retry classification; HTTP/identity/local-preservation/deadline failures terminal",
+    "actual returned prefixes fsynced before retry and exact offset continuation",
+    "final whole-file SHA or Git blob identity and complete readback required",
+    "installation only after all 39 exact wheels, offline no-deps hash-pinned isolated venv",
+    "root publication and source identity bound before each separately recorded role"
+  ],
+  "scope": {
+    "new_model_or_environment_execution_in_this_review": 0,
+    "scientific_or_encoder_calls": 0,
+    "root_downloaded_control_archive": false,
+    "archive_integrity_static_program_checked": true,
+    "completion_time_guarantee": false,
+    "whole_multimodal_model_qualified": false
+  },
+  "remaining_execution": "Run two normal h roles using their fixed independent keys after Git publication; inspect actual terminals and original results."
+}

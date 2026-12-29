@@ -1,0 +1,24 @@
+"""New digital-endpoint profile; the old portable profile is unchanged."""
+SCHEMA='ndu.digital-endpoint.n2.normalized-utility-four-gross.v1'
+KEY='ndu-digital-endpoint-n2-four-gross-29c21622-v1'
+Q=192
+EXP_TERMS=128
+EXP_SQUARINGS=6
+LOG_TERMS=128
+ROOT_STEPS=194
+INTEGER_BITS=4096
+ENDPOINT_BITS=384
+MAX_OPS=2000000
+EXPECTED={'exp_intervals':110,'exp_points':220,'log_intervals':30,'log_points':60,
+          'ln2_series':1,'cubic_intervals':8,'cubic_endpoint_steps':3104,
+          'endpoint_rows':2,'endpoint_contexts':5,'endpoint_C0':8}
+MATH_SECONDS=180
+CLOSE_SECONDS=60
+TOTAL_SECONDS=240
+CPU_LIMIT=(200,230)
+AS_LIMIT=512*1024**2
+RECORD_CAP=2*1024**2
+EVIDENCE_CAP=24*1024**2
+ZIP_CAP=25*1024**2
+FREE_DISK=64*1024**2
+MAX_RECORDS=32

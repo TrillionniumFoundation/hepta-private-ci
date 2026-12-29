@@ -1,0 +1,16 @@
+{
+  "host": "rog",
+  "executable": "/usr/bin/python3.14",
+  "args": [
+    "-I",
+    "-B",
+    "-c",
+    "from pathlib import Path;import os,stat,json;p=Path('/home/qian-qi/work/ndu-joint-raw-gain-29c21622-v1r1/controls');assert p.parent.is_dir() and not p.parent.is_symlink();existed=p.exists();p.mkdir(mode=448,exist_ok=True);s=p.lstat();assert stat.S_ISDIR(s.st_mode) and not p.is_symlink() and s.st_uid==os.getuid() and stat.S_IMODE(s.st_mode)==448 and not list(p.iterdir());f=os.open(p,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW);os.fsync(f);os.close(f);f=os.open(p.parent,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW);os.fsync(f);os.close(f);print(json.dumps({'passed':True,'created':not existed,'controls':str(p),'scientific_calls':0}),flush=True)"
+  ],
+  "cwd": "/home/qian-qi/work",
+  "idempotency_key": "ndu-joint-raw-gain-controls-prepare-29c21622-v1r1",
+  "timeout_seconds": 30,
+  "memory_max_bytes": 134217728,
+  "cpu_quota_percent": 100,
+  "nice": 15
+}

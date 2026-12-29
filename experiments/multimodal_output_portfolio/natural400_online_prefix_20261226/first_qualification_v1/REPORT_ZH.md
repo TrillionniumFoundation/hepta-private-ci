@@ -1,0 +1,7 @@
+# 在线访问前缀实际一致性验证
+
+源 e49795a62bc02b807b84d6be6fccb81fa5d5858c，normal 作业 1a2b19661ce-d253-2e0ca 完整 exit 0。22个同N=1比较全部通过；原保存比较记录覆盖2407628数值字，exact均为true、scaled误差0；88对硬载荷字节数及SHA均一致。root核保存比较元数据，没有重跑数组或模型。
+
+在线实际576 ticks，另两棵新N=1参考树320 ticks，合计896全部计入。44次完整生成、176次序列化及解码；actor80次，其中46非强制、34强制。六类控制24样例、15预期拒绝。没有新target、score、bank、C0、逆向或foundation前向。
+
+范围仅为已暴露index8的显式F64 uniform/CDF语义，不含N=8相同字、连续随机数精确分布或泛化。完整RESULT4012972B已入仓，SHA256 7e1b3cd1fb22b105a4aad7e44782565971d56a62ca45f99b4a6284bfa072685d。外ZIP211240955B，SHA256 96adf359dbfc5978ee512f3215855b4202f0c8e8fc2c6d1f6b9ef9ec6597affd，85成员，留ROG。

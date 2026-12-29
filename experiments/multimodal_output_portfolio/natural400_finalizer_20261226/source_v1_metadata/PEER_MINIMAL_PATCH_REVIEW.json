@@ -1,0 +1,47 @@
+{
+  "schema": "hepta.n4.meter-finish.canonical-key.peer-review.v1",
+  "status": "STATIC_NARROW_REVIEW_NO_BLOCKER",
+  "source_packet_blob": "8535edb7d3262671d92de08672090632155d3c97",
+  "packet_sha256": "26175befc80c9a0f12ce2542a284ccbfb3c0c73c59675b9be50d3072ba8c58ef",
+  "files": {
+    "n4_meter.original.py": {
+      "bytes": 7472,
+      "sha256": "664923016113d1c26f015944f2b34285da4dad76adaf8dacaa420a50d8e142a9"
+    },
+    "n4_meter.py": {
+      "bytes": 7526,
+      "sha256": "e9545be1f537edcd8b33e13733161bfb7e317a2aaf7caf9e46938f1314896507"
+    },
+    "MINIMAL_FINALIZER.patch": {
+      "bytes": 545,
+      "sha256": "06be6c68cd40ed7870b1d2ec7db2ca6a97bdf5223c68d4717b3ae05d2ecb957f"
+    }
+  },
+  "exact_one_replacement": true,
+  "reviewed": [
+    "Full old and new Meter source",
+    "Exact 545-byte one-line finish patch",
+    "Writer-compatible string key mapping; unchanged values/call/capture counters"
+  ],
+  "conclusions": [
+    "Meter.call obtains call_id by incrementing its own integer serial; completed uses these actual IDs only after capture acknowledgement.",
+    "Canonical decimal str(call_id) is injective for those positive integer IDs. The patch changes metadata representation without replacing raw returned values or inferring planned calls.",
+    "Snapshots may consume serial IDs, so completed IDs need not be contiguous. Readers must match actual frame/request metadata rather than synthesize missing IDs.",
+    "JSON canonicalization may sort string keys lexicographically despite numeric input sorting. Dictionary iteration is not an execution-order witness; use actual frames and canonical int conversion where order is needed.",
+    "The five shared storage modules and all numerical calls remain outside this delta. No format weakening is needed."
+  ],
+  "prior_review_gap": "My earlier storage/Meter interface review did not catch the non-string completed-index key at finish. Preserve that review and this concrete discovered limitation; do not retrospectively call the original overall FAILED run a success.",
+  "execution": {
+    "imports": 0,
+    "AST": 0,
+    "fixtures": 0,
+    "models": 0,
+    "codecs": 0,
+    "numerical_replays": 0,
+    "git_ref_mutations": 0
+  },
+  "scope_limits": [
+    "No review of the not-yet-delivered finalizer qualifier or read-only recovery script.",
+    "This source change alone does not repair the original archive or certify recovery. Root must inspect actual new controlled recovery/qualification and original failed job separately."
+  ]
+}

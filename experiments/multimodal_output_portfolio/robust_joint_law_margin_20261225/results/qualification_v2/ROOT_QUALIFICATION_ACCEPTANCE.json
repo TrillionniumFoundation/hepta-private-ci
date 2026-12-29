@@ -1,0 +1,88 @@
+{
+  "schema": "hepta.robust-margin.root-qualification-acceptance.v1",
+  "source_commit": "7dc00f24e0f87bbbf2efd8425c68f37e62729be2",
+  "source_manifest": "db64134ed89dece1eda53f333fba23ebc555ad60533b94302b8c62569a647f22",
+  "executor_manifest": "c61af82b824ccc298cb032ab1cb44a61e54e120990f28852d46c7f1e8d1eaabc",
+  "actual_h_status": {
+    "at_unix_ms": 1798250258085,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a2b0114ee4-d253-2b295",
+    "launch_nonce": "b02f8ef90a5bf5e7df847c99e134124b",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 950,
+        "stored": 950
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "root_received_complete_original_archive": {
+    "bytes": 96804,
+    "sha256": "e32bdbb2414c2fd2b54a5fda829bb7dde6d052cfd61de248aec76b5d4f2b0e76",
+    "git_blob": "f3b489d2f4db6383c967e6467c05c24ac840e81d",
+    "chunks": 2,
+    "pinned_version": "66306:46434561:96804:1798250257933263657:1798250257933263657"
+  },
+  "root_saved_endpoint_comparisons": {
+    "passed": true,
+    "interval_cases": 33,
+    "new_exp_or_log_or_model_calls": 0
+  },
+  "root_complete_journal_check": {
+    "passed": true,
+    "bytes": 145668,
+    "events": 194,
+    "terminal": {
+      "index": 193,
+      "kind": "qualification_complete",
+      "value": {
+        "cases": 47,
+        "engine_counts": {
+          "exp_evaluations": 15,
+          "exp_requests": 15,
+          "exp_squarings": 44,
+          "exp_taylor_terms": 448,
+          "log_point_evaluations": 10,
+          "log_requests": 12,
+          "log_series_evaluations": 11,
+          "log_series_terms": 384
+        },
+        "passed": true
+      }
+    },
+    "exact_last_and_close": true,
+    "science_manifest": "372b323a3bf6ac5a935ee27414514e03d2266caf3116bb0c5db3d74d20feeda3"
+  },
+  "all_47_matching_cases_passed": true,
+  "actual_resources_match_requested": true,
+  "full_archive_verified_in_preserved_readback": true,
+  "readback_source_read_in_full": true,
+  "h_reconciliation_reused": false,
+  "earlier_internal_error_effects": "UNKNOWN; no retroactive success/failure inference",
+  "root_new_exp_log_solver_or_model_calls": 0,
+  "diagnostic_eligibility": "Accepted for the separately frozen one-attempt diagnostic. Synthetic arithmetic qualification, not a distribution-shift guarantee or model-quality result."
+}

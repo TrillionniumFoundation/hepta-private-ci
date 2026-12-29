@@ -1,0 +1,645 @@
+{
+  "schema": "hepta.initial-law.storage-pure-actual-handoff.v1",
+  "host": "desktop",
+  "job_id": "1a2b43477a4-d253-34623",
+  "source_commit": "4f08e17958c65d87d189eea1e2e16782f14b390e",
+  "source_manifest_sha256": "529d0a036c1588e4d4c8614f560ff5d5f5a847b7dcce3ae335643543288beaad",
+  "executor_manifest_sha256": "bfe927c69e21f7320a53d0cdea9f44055ac9df8ab483d946c6c1ac55fefe9e47",
+  "status": "PASSED",
+  "normal_controls": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-storage-qualification-29c21622-20261226-v1/NORMAL_TERMINAL_AND_LOGS.original.json",
+    "bytes": 9460,
+    "sha256": "67a0fa6b07cc4480927012cde301bc6adca7271651f9377d080b62154dbbcd5d"
+  },
+  "prior_binding": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-storage-qualification-29c21622-20261226-v1/SUCCESS_BINDING_FOR_DENSE.json",
+    "bytes": 6312,
+    "sha256": "3d0c15fcce4a890822e8c3787e5651702ae138f50a73d102ae9333890e71524f"
+  },
+  "request": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-storage-qualification-29c21622-20261226-v1/NORMAL_REQUEST.original.json",
+    "bytes": 1876,
+    "sha256": "f151bc96d7304a977c8ff877e5f59fe9a3e0d6bbad9214794f3a755ebdc4dbb6"
+  },
+  "start": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-storage-qualification-29c21622-20261226-v1/NORMAL_START.original.json",
+    "bytes": 2906,
+    "sha256": "4c3df5d417ea8a63a5477f993206bd2c930c097c77f7ec7a1f3d36cacef62b2a"
+  },
+  "actual_bindings": {
+    "publication": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-storage-qualification-29c21622-20261226-v1/ROOT_ACTUAL_PUBLICATION.json",
+      "bytes": 4683,
+      "sha256": "30259bd040e6ca590bf5019ec7f10f0d01c42f5437069fa7a163ac39148599fb"
+    },
+    "input": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-storage-qualification-29c21622-20261226-v1/ROOT_INPUT_BINDING.json",
+      "bytes": 345,
+      "sha256": "0ddd17c8f20f3645794f4109caca62f7f24488b9692638bd7dc7f97907f84a31"
+    }
+  },
+  "readback": {
+    "passed": true,
+    "checks": [
+      "actual normal exit0 complete durable",
+      "normal stdout full original",
+      "normal stderr full original",
+      "readback first_qualification_v1/OUTER_RESULT.json",
+      "outer member OUTER_RESULT.json",
+      "readback first_qualification_v1/CHILD_PROCESS.original.json",
+      "outer member CHILD_PROCESS.original.json",
+      "readback first_qualification_v1/READBACK_RETURN_BEFORE_ASSERT.json",
+      "outer member READBACK_RETURN_BEFORE_ASSERT.json",
+      "readback first_qualification_v1/SOURCE_AFTER.json",
+      "outer member SOURCE_AFTER.json",
+      "readback first_qualification_v1/science/RESULT.json",
+      "outer member science/RESULT.json",
+      "science member science/RESULT.json",
+      "readback first_qualification_v1/science/PROCESS.json",
+      "outer member science/PROCESS.json",
+      "science member science/PROCESS.json",
+      "readback first_qualification_v1/science/SOURCE_AFTER.json",
+      "outer member science/SOURCE_AFTER.json",
+      "science member science/SOURCE_AFTER.json",
+      "readback first_qualification_v1/science/ACTUAL_COUNTS.json",
+      "outer member science/ACTUAL_COUNTS.json",
+      "science member science/ACTUAL_COUNTS.json",
+      "readback first_qualification_v1/science/ENVIRONMENT_AFTER.json",
+      "outer member science/ENVIRONMENT_AFTER.json",
+      "science member science/ENVIRONMENT_AFTER.json",
+      "readback first_qualification_v1/science.RECEIPT.json",
+      "outer member science.RECEIPT.json",
+      "readback first_qualification_v1/stdout.original",
+      "outer member stdout.original",
+      "readback first_qualification_v1/stderr.original",
+      "outer member stderr.original",
+      "readback first_qualification_v1.OUTER_RECEIPT.json",
+      "readback first_qualification_v1/science/CASE_same_words_new_object_RETURN_BEFORE_ASSERT.json",
+      "outer member science/CASE_same_words_new_object_RETURN_BEFORE_ASSERT.json",
+      "science member science/CASE_same_words_new_object_RETURN_BEFORE_ASSERT.json",
+      "readback first_qualification_v1/science/cases/same_words_new_object/RETURN_BEFORE_ASSERT.json",
+      "outer member science/cases/same_words_new_object/RETURN_BEFORE_ASSERT.json",
+      "science member science/cases/same_words_new_object/RETURN_BEFORE_ASSERT.json",
+      "readback first_qualification_v1/science/CASE_mutated_same_object_RETURN_BEFORE_ASSERT.json",
+      "outer member science/CASE_mutated_same_object_RETURN_BEFORE_ASSERT.json",
+      "science member science/CASE_mutated_same_object_RETURN_BEFORE_ASSERT.json",
+      "readback first_qualification_v1/science/cases/mutated_same_object/RETURN_BEFORE_ASSERT.json",
+      "outer member science/cases/mutated_same_object/RETURN_BEFORE_ASSERT.json",
+      "science member science/cases/mutated_same_object/RETURN_BEFORE_ASSERT.json",
+      "readback first_qualification_v1/science/CASE_shape_and_dtype_separation_RETURN_BEFORE_ASSERT.json",
+      "outer member science/CASE_shape_and_dtype_separation_RETURN_BEFORE_ASSERT.json",
+      "science member science/CASE_shape_and_dtype_separation_RETURN_BEFORE_ASSERT.json",
+      "readback first_qualification_v1/science/cases/shape_and_dtype_separation/RETURN_BEFORE_ASSERT.json",
+      "outer member science/cases/shape_and_dtype_separation/RETURN_BEFORE_ASSERT.json",
+      "science member science/cases/shape_and_dtype_separation/RETURN_BEFORE_ASSERT.json",
+      "readback first_qualification_v1/science/CASE_unacknowledged_cache_not_published_RETURN_BEFORE_ASSERT.json",
+      "outer member science/CASE_unacknowledged_cache_not_published_RETURN_BEFORE_ASSERT.json",
+      "science member science/CASE_unacknowledged_cache_not_published_RETURN_BEFORE_ASSERT.json",
+      "readback first_qualification_v1/science/cases/unacknowledged_cache_not_published/RETURN_BEFORE_ASSERT.json",
+      "outer member science/cases/unacknowledged_cache_not_published/RETURN_BEFORE_ASSERT.json",
+      "science member science/cases/unacknowledged_cache_not_published/RETURN_BEFORE_ASSERT.json",
+      "readback first_qualification_v1/science/CASE_request_and_intent_one_commit_RETURN_BEFORE_ASSERT.json",
+      "outer member science/CASE_request_and_intent_one_commit_RETURN_BEFORE_ASSERT.json",
+      "science member science/CASE_request_and_intent_one_commit_RETURN_BEFORE_ASSERT.json",
+      "readback first_qualification_v1/science/cases/request_and_intent_one_commit/RETURN_BEFORE_ASSERT.json",
+      "outer member science/cases/request_and_intent_one_commit/RETURN_BEFORE_ASSERT.json",
+      "science member science/cases/request_and_intent_one_commit/RETURN_BEFORE_ASSERT.json",
+      "readback first_qualification_v1/science/CASE_tick_intent_stays_durable_RETURN_BEFORE_ASSERT.json",
+      "outer member science/CASE_tick_intent_stays_durable_RETURN_BEFORE_ASSERT.json",
+      "science member science/CASE_tick_intent_stays_durable_RETURN_BEFORE_ASSERT.json",
+      "readback first_qualification_v1/science/cases/tick_intent_stays_durable/RETURN_BEFORE_ASSERT.json",
+      "outer member science/cases/tick_intent_stays_durable/RETURN_BEFORE_ASSERT.json",
+      "science member science/cases/tick_intent_stays_durable/RETURN_BEFORE_ASSERT.json",
+      "readback first_qualification_v1/science/CASE_request_sync_failure_no_attempt_RETURN_BEFORE_ASSERT.json",
+      "outer member science/CASE_request_sync_failure_no_attempt_RETURN_BEFORE_ASSERT.json",
+      "science member science/CASE_request_sync_failure_no_attempt_RETURN_BEFORE_ASSERT.json",
+      "readback first_qualification_v1/science/cases/request_sync_failure_no_attempt/RETURN_BEFORE_ASSERT.json",
+      "outer member science/cases/request_sync_failure_no_attempt/RETURN_BEFORE_ASSERT.json",
+      "science member science/cases/request_sync_failure_no_attempt/RETURN_BEFORE_ASSERT.json",
+      "readback first_qualification_v1/science/CASE_return_sync_failure_returned_not_acknowledged_RETURN_BEFORE_ASSERT.json",
+      "outer member science/CASE_return_sync_failure_returned_not_acknowledged_RETURN_BEFORE_ASSERT.json",
+      "science member science/CASE_return_sync_failure_returned_not_acknowledged_RETURN_BEFORE_ASSERT.json",
+      "readback first_qualification_v1/science/cases/return_sync_failure_returned_not_acknowledged/RETURN_BEFORE_ASSERT.json",
+      "outer member science/cases/return_sync_failure_returned_not_acknowledged/RETURN_BEFORE_ASSERT.json",
+      "science member science/cases/return_sync_failure_returned_not_acknowledged/RETURN_BEFORE_ASSERT.json",
+      "readback first_qualification_v1/FILE_MANIFEST.json",
+      "readback first_qualification_v1/science/FILE_MANIFEST.json",
+      "outer member science/FILE_MANIFEST.json",
+      "readback first_qualification_v1/science/KERNEL_RESULT.original.json",
+      "outer member science/KERNEL_RESULT.original.json",
+      "science member science/KERNEL_RESULT.original.json",
+      "complete original manifests",
+      "outer full ZIP whole SHA and member CRC/EOF receipt",
+      "science full ZIP whole SHA and member CRC/EOF receipt",
+      "normal original stdout agrees with outer receipt",
+      "all19 science original payloads unchanged",
+      "all19+6 outer source payloads unchanged",
+      "actual science finalization",
+      "exact new source and zero model/replay",
+      "fixed8 order",
+      "both original returns same_words_new_object",
+      "actual expected fault same_words_new_object",
+      "both original returns mutated_same_object",
+      "actual expected fault mutated_same_object",
+      "both original returns shape_and_dtype_separation",
+      "actual expected fault shape_and_dtype_separation",
+      "both original returns unacknowledged_cache_not_published",
+      "actual expected fault unacknowledged_cache_not_published",
+      "both original returns request_and_intent_one_commit",
+      "actual expected fault request_and_intent_one_commit",
+      "both original returns tick_intent_stays_durable",
+      "actual expected fault tick_intent_stays_durable",
+      "both original returns request_sync_failure_no_attempt",
+      "actual expected fault request_sync_failure_no_attempt",
+      "both original returns return_sync_failure_returned_not_acknowledged",
+      "actual expected fault return_sync_failure_returned_not_acknowledged",
+      "fresh bytes before exact content hit",
+      "mutated alias reads new original",
+      "shape/dtype separation",
+      "unacknowledged cache not published",
+      "non-tick request intent durable before attempt",
+      "tick durable intent separate",
+      "failed request never calls literal",
+      "returned value distinct from acknowledgement",
+      "actual final environment",
+      "outer saved-outcome validator"
+    ],
+    "case_summary": [
+      {
+        "case": "same_words_new_object",
+        "passed": true,
+        "observed": {
+          "cache_hits": 1,
+          "fresh_word_reads": 2,
+          "numpy_saves": 1,
+          "original_bytes_equal": true
+        },
+        "expected_error": null
+      },
+      {
+        "case": "mutated_same_object",
+        "passed": true,
+        "observed": {
+          "cache_entries": 2,
+          "first_original": true,
+          "numpy_saves": 2,
+          "second_actual": true
+        },
+        "expected_error": null
+      },
+      {
+        "case": "shape_and_dtype_separation",
+        "passed": true,
+        "observed": {
+          "cache_entries": 2,
+          "dtype": [
+            "<f8",
+            "<f8",
+            "<f4"
+          ],
+          "numpy_saves": 3,
+          "shapes": [
+            [
+              4
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              4
+            ]
+          ]
+        },
+        "expected_error": null
+      },
+      {
+        "case": "unacknowledged_cache_not_published",
+        "passed": true,
+        "observed": {
+          "acknowledged": 0,
+          "cache_entries": 0,
+          "content_entries": 0,
+          "failed": true,
+          "fsync_attempted": 1,
+          "fsync_returned": 0
+        },
+        "expected_error": {
+          "message": "fixed injected fsync failure",
+          "type": "OSError"
+        }
+      },
+      {
+        "case": "request_and_intent_one_commit",
+        "passed": true,
+        "observed": {
+          "actual": {
+            "arithmetic": {},
+            "calls": {
+              "setup:literal": {
+                "attempted": 1,
+                "failed": 0,
+                "refused_before_call": 0,
+                "requested": 1,
+                "returned": 1
+              }
+            },
+            "last_call_id": 1,
+            "logging_errors": [],
+            "open_call_ids": [],
+            "retained_by_role": {
+              "setup:literal": 1
+            },
+            "retained_count_semantics": "Capture returned successfully; a failure may leave an unacknowledged complete frame."
+          },
+          "inside": {
+            "call_intent": true,
+            "events": 0,
+            "frames": 1,
+            "pre_attempt": 0,
+            "request_acknowledged": 1
+          },
+          "return_equal": true
+        },
+        "expected_error": null
+      },
+      {
+        "case": "tick_intent_stays_durable",
+        "passed": true,
+        "observed": {
+          "actual": {
+            "arithmetic": {},
+            "calls": {
+              "setup:q_step": {
+                "attempted": 1,
+                "failed": 0,
+                "refused_before_call": 0,
+                "requested": 1,
+                "returned": 1
+              }
+            },
+            "last_call_id": 1,
+            "logging_errors": [],
+            "open_call_ids": [],
+            "retained_by_role": {
+              "setup:q_step": 1
+            },
+            "retained_count_semantics": "Capture returned successfully; a failure may leave an unacknowledged complete frame."
+          },
+          "inside": {
+            "bound_present": true,
+            "captures": 0,
+            "events": 1,
+            "frames": 1,
+            "tag": "call_intent"
+          },
+          "return_equal": true
+        },
+        "expected_error": null
+      },
+      {
+        "case": "request_sync_failure_no_attempt",
+        "passed": true,
+        "observed": {
+          "acknowledged": 0,
+          "actual": {
+            "arithmetic": {},
+            "calls": {
+              "setup:literal": {
+                "attempted": 0,
+                "failed": 0,
+                "refused_before_call": 0,
+                "requested": 1,
+                "returned": 0
+              }
+            },
+            "last_call_id": 1,
+            "logging_errors": [],
+            "open_call_ids": [],
+            "retained_by_role": {},
+            "retained_count_semantics": "Capture returned successfully; a failure may leave an unacknowledged complete frame."
+          },
+          "literal_calls": 0
+        },
+        "expected_error": {
+          "message": "fixed injected fsync failure",
+          "type": "OSError"
+        }
+      },
+      {
+        "case": "return_sync_failure_returned_not_acknowledged",
+        "passed": true,
+        "observed": {
+          "acknowledged": 1,
+          "actual": {
+            "arithmetic": {},
+            "calls": {
+              "setup:literal": {
+                "attempted": 1,
+                "failed": 0,
+                "refused_before_call": 0,
+                "requested": 1,
+                "returned": 1
+              }
+            },
+            "last_call_id": 1,
+            "logging_errors": [
+              {
+                "message": "fixed injected fsync failure",
+                "stage": "returned_value",
+                "type": "OSError"
+              }
+            ],
+            "open_call_ids": [],
+            "retained_by_role": {},
+            "retained_count_semantics": "Capture returned successfully; a failure may leave an unacknowledged complete frame."
+          },
+          "completed_ids": [],
+          "literal_calls": 1
+        },
+        "expected_error": {
+          "message": "fixed injected fsync failure",
+          "type": "OSError"
+        }
+      }
+    ],
+    "process": {
+      "actual_counts": null,
+      "automatic_retry": false,
+      "error": null,
+      "finalization_errors": [],
+      "max_rss_kib": 56728,
+      "outer_normal_exit0_and_complete_archive_separately_required": true,
+      "science_returned_passed": true,
+      "self_system_cpu": 0.7597649999999999,
+      "self_user_cpu": 3.754726,
+      "setup": {
+        "environment_returned": true,
+        "numerical_imports_returned": true,
+        "pure_case_reports_retained": 8
+      },
+      "status": "PASSED",
+      "wall_before_archive": 6.4495791950000125
+    },
+    "outer": {
+      "archive": {
+        "archive": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-storage-qualification-29c21622-20261226-v1/first_qualification_v1.original.zip",
+        "archive_compression": "ZIP_STORED",
+        "archive_record": {
+          "bytes": 2674426,
+          "sha256": "76f9900e6424f4a17166c093e4d3da7ef3f5db31bbf79c998f38aad9abc2ddf5"
+        },
+        "archive_verification_does_not_read_entire_large_members_into_memory": true,
+        "errors": [],
+        "full_member_sha_and_eof_crc_checked": true,
+        "manifest_members": 90,
+        "partial_files_are_retained": true,
+        "payload_files": 89,
+        "preservation_passed": true,
+        "within_fixed_cap": true
+      },
+      "error": null,
+      "finalization_errors": [],
+      "normal_actual_exit0_complete_durable_logs_separately_required": true,
+      "passed": true,
+      "total_wall_seconds": 7.894076401999996
+    },
+    "inner": {
+      "actual_process_exit_is_authoritative": true,
+      "archive": {
+        "archive": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-storage-qualification-29c21622-20261226-v1/first_qualification_v1/science.original.zip",
+        "archive_compression": "ZIP_STORED",
+        "archive_record": {
+          "bytes": 1242395,
+          "sha256": "39995244a91c09135482fbf2c4c72708a2387d1856f68a7b3f0aea97fa7c7d9f"
+        },
+        "archive_verification_does_not_read_entire_large_members_into_memory": true,
+        "errors": [],
+        "full_member_sha_and_eof_crc_checked": true,
+        "manifest_members": 50,
+        "partial_files_are_retained": true,
+        "payload_files": 49,
+        "preservation_passed": true,
+        "within_fixed_cap": true
+      },
+      "finalization_errors": [],
+      "passed": true,
+      "process": {
+        "actual_counts": null,
+        "automatic_retry": false,
+        "error": null,
+        "finalization_errors": [],
+        "max_rss_kib": 56728,
+        "outer_normal_exit0_and_complete_archive_separately_required": true,
+        "science_returned_passed": true,
+        "self_system_cpu": 0.7597649999999999,
+        "self_user_cpu": 3.754726,
+        "setup": {
+          "environment_returned": true,
+          "numerical_imports_returned": true,
+          "pure_case_reports_retained": 8
+        },
+        "status": "PASSED",
+        "wall_before_archive": 6.4495791950000125
+      },
+      "total_wall_seconds": 6.501248959999998
+    }
+  },
+  "original_files": [
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-storage-qualification-29c21622-20261226-v1/first_qualification_v1/OUTER_RESULT.json",
+      "bytes": 2870,
+      "sha256": "29c08dc38f2fb84425c08a1a274c2b6a84a90dc3ad2c005c9bd6e88606803dda"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-storage-qualification-29c21622-20261226-v1/first_qualification_v1/CHILD_PROCESS.original.json",
+      "bytes": 376,
+      "sha256": "77b3a4aec0b9c3be6589375471c2c511ba372e572d7f923879085039cd793583"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-storage-qualification-29c21622-20261226-v1/first_qualification_v1/READBACK_RETURN_BEFORE_ASSERT.json",
+      "bytes": 855,
+      "sha256": "9e92fd99e53c8b0c27f38007df689df9e013f2d76282e92d770fd03774310f99"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-storage-qualification-29c21622-20261226-v1/first_qualification_v1/SOURCE_AFTER.json",
+      "bytes": 3538,
+      "sha256": "7fbfe21ca24dcbb5705a0a77ae6d4cc46c8a3362b8e0f99a2ccbbcbbda6a629f"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-storage-qualification-29c21622-20261226-v1/first_qualification_v1/science/RESULT.json",
+      "bytes": 24939,
+      "sha256": "1e9b4e4fe425cef928dbf0d112b0fc098ba0a23fa60faa648e152a3d22c08cec"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-storage-qualification-29c21622-20261226-v1/first_qualification_v1/science/PROCESS.json",
+      "bytes": 497,
+      "sha256": "15aaef33c0b30cce9c923af68485d1756aed1237476388203d53273b497896e0"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-storage-qualification-29c21622-20261226-v1/first_qualification_v1/science/SOURCE_AFTER.json",
+      "bytes": 2672,
+      "sha256": "b6bdb2e34d1c5152190341a2457fd019b707d7a93266d2bf872a4c8a59ea8345"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-storage-qualification-29c21622-20261226-v1/first_qualification_v1/science/ACTUAL_COUNTS.json",
+      "bytes": 232,
+      "sha256": "000e68ebf3b7e0aff6bcfbbe65887f6002ca7e61f7ec7f79344deba5857c0898"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-storage-qualification-29c21622-20261226-v1/first_qualification_v1/science/ENVIRONMENT_AFTER.json",
+      "bytes": 167,
+      "sha256": "6983b5991dc1c4ebf12a48b63c4d093692e4cdba78fcc652c25b80c121b6f1cc"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-storage-qualification-29c21622-20261226-v1/first_qualification_v1/science.RECEIPT.json",
+      "bytes": 1343,
+      "sha256": "e3ea73af432009652b3451a0705502d71c9a53e87e0e33d8f14ce1a1716aafe9"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-storage-qualification-29c21622-20261226-v1/first_qualification_v1/stdout.original",
+      "bytes": 701,
+      "sha256": "5a4277e3f5a4a3c4cbc9511a1f5b9a59e98ce8485243a10f7423abc24bd831a3"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-storage-qualification-29c21622-20261226-v1/first_qualification_v1/stderr.original",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-storage-qualification-29c21622-20261226-v1/first_qualification_v1.OUTER_RECEIPT.json",
+      "bytes": 832,
+      "sha256": "779a64a53a339ebbae2768b075b76937b38a8e05da574cdf4cf397d4fcd201cf"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-storage-qualification-29c21622-20261226-v1/first_qualification_v1/science/CASE_same_words_new_object_RETURN_BEFORE_ASSERT.json",
+      "bytes": 2403,
+      "sha256": "efeaa7ea56282a400b9926251e3470adc2d58fa3828f8b5ef0d2f9e5de18d2b4"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-storage-qualification-29c21622-20261226-v1/first_qualification_v1/science/cases/same_words_new_object/RETURN_BEFORE_ASSERT.json",
+      "bytes": 1720,
+      "sha256": "d73422fbd5ade105959d8538b21d1acec3b5bfc28372108955f1a0e0774ebe31"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-storage-qualification-29c21622-20261226-v1/first_qualification_v1/science/CASE_mutated_same_object_RETURN_BEFORE_ASSERT.json",
+      "bytes": 2261,
+      "sha256": "8775e86b12e1fcbf76787bb4a9444d247f7992764c101e0a18eee4cbba814f1e"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-storage-qualification-29c21622-20261226-v1/first_qualification_v1/science/cases/mutated_same_object/RETURN_BEFORE_ASSERT.json",
+      "bytes": 1643,
+      "sha256": "52cc8d145c53c9485d347959e123fa5df182ccf11a8807f685e5b1d3575d295a"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-storage-qualification-29c21622-20261226-v1/first_qualification_v1/science/CASE_shape_and_dtype_separation_RETURN_BEFORE_ASSERT.json",
+      "bytes": 2385,
+      "sha256": "0ad1c3880ca02f11d7cc8c78a7ab6017164db1845c85486ac1f4cca7003c09b1"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-storage-qualification-29c21622-20261226-v1/first_qualification_v1/science/cases/shape_and_dtype_separation/RETURN_BEFORE_ASSERT.json",
+      "bytes": 1658,
+      "sha256": "e4f040257533c53bfd278d57e9ee9310213e2c1f864ce12fe25bca086052714a"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-storage-qualification-29c21622-20261226-v1/first_qualification_v1/science/CASE_unacknowledged_cache_not_published_RETURN_BEFORE_ASSERT.json",
+      "bytes": 2279,
+      "sha256": "993c07da90ecff15dea9edbdad732b4f57024b260ca04ccaf6156f5116d5b81b"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-storage-qualification-29c21622-20261226-v1/first_qualification_v1/science/cases/unacknowledged_cache_not_published/RETURN_BEFORE_ASSERT.json",
+      "bytes": 1684,
+      "sha256": "2a2b8c91550ab00d0befefc9b08b9407e9993eb2afcb141c31c900aa382cb416"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-storage-qualification-29c21622-20261226-v1/first_qualification_v1/science/CASE_request_and_intent_one_commit_RETURN_BEFORE_ASSERT.json",
+      "bytes": 3005,
+      "sha256": "99a819e3c2391cf02f9676e86956db09fccefd1ae2e7eaea26d20106ec09e968"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-storage-qualification-29c21622-20261226-v1/first_qualification_v1/science/cases/request_and_intent_one_commit/RETURN_BEFORE_ASSERT.json",
+      "bytes": 2119,
+      "sha256": "de7b9bca10335a8b08af43d2be152ee3817f3a04030fdcc1502bb665b0106d2b"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-storage-qualification-29c21622-20261226-v1/first_qualification_v1/science/CASE_tick_intent_stays_durable_RETURN_BEFORE_ASSERT.json",
+      "bytes": 2820,
+      "sha256": "a7a6bfcf428fbf52a7fc90505aca258261b2691254d814e7a7ea2532ed86d72a"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-storage-qualification-29c21622-20261226-v1/first_qualification_v1/science/cases/tick_intent_stays_durable/RETURN_BEFORE_ASSERT.json",
+      "bytes": 1999,
+      "sha256": "6694ea790cdd433d1eedd9f3ad7d1c7dd255ffb56405b6a0f3caa034771017a7"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-storage-qualification-29c21622-20261226-v1/first_qualification_v1/science/CASE_request_sync_failure_no_attempt_RETURN_BEFORE_ASSERT.json",
+      "bytes": 2653,
+      "sha256": "d6d8a76d8f0564e3f14e21d68f4ef174ea82d54da04d74fe18e433a4c8f2e2e2"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-storage-qualification-29c21622-20261226-v1/first_qualification_v1/science/cases/request_sync_failure_no_attempt/RETURN_BEFORE_ASSERT.json",
+      "bytes": 1929,
+      "sha256": "d2aa53f67dae4fbde7e58c0712dc0818fb7b338525c81cc7bac24f8a6480ae73"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-storage-qualification-29c21622-20261226-v1/first_qualification_v1/science/CASE_return_sync_failure_returned_not_acknowledged_RETURN_BEFORE_ASSERT.json",
+      "bytes": 3185,
+      "sha256": "da064adeaa4bed38cdbb7f18dd305ea5c4e412f808d7b8e6e3e8aef3e5b3b3a2"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-storage-qualification-29c21622-20261226-v1/first_qualification_v1/science/cases/return_sync_failure_returned_not_acknowledged/RETURN_BEFORE_ASSERT.json",
+      "bytes": 2264,
+      "sha256": "921f9250db6227371120e1c45222ac09ebe5c131ab195630f45b8a69613838d9"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-storage-qualification-29c21622-20261226-v1/first_qualification_v1/FILE_MANIFEST.json",
+      "bytes": 14522,
+      "sha256": "2ab5d8e6ff31cf3ab739416a372bd36f1de60d18597761fc70f57cab5e37d9c4"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-storage-qualification-29c21622-20261226-v1/first_qualification_v1/science/FILE_MANIFEST.json",
+      "bytes": 8306,
+      "sha256": "b87c6e1dc4c549221b9c37523a62d1ff96bf20a79564737d48a43ce37a5c7789"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-storage-qualification-29c21622-20261226-v1/first_qualification_v1/science/KERNEL_RESULT.original.json",
+      "bytes": 24295,
+      "sha256": "27374311fd5915e7a2dfb94f83a46c281886d39d2ee4a91dcd2dbb40965cec74"
+    }
+  ],
+  "outer_archive": {
+    "metadata": {
+      "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gid": 1000,
+      "link_count": 1,
+      "metadata_platform": "linux",
+      "mode": 384,
+      "uid": 1000,
+      "xattr_names": [],
+      "xattr_sha256": {}
+    },
+    "mode": 384,
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-storage-qualification-29c21622-20261226-v1/first_qualification_v1.original.zip",
+    "sha256": "76f9900e6424f4a17166c093e4d3da7ef3f5db31bbf79c998f38aad9abc2ddf5",
+    "size": 2674426,
+    "version": "2050:60426125:2674426:1798319676088356067:1798319676088356067"
+  },
+  "science_archive": {
+    "metadata": {
+      "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gid": 1000,
+      "link_count": 1,
+      "metadata_platform": "linux",
+      "mode": 384,
+      "uid": 1000,
+      "xattr_names": [],
+      "xattr_sha256": {}
+    },
+    "mode": 384,
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-storage-qualification-29c21622-20261226-v1/first_qualification_v1/science.original.zip",
+    "sha256": "39995244a91c09135482fbf2c4c72708a2387d1856f68a7b3f0aea97fa7c7d9f",
+    "size": 1242395,
+    "version": "2050:4094802:1242395:1798319675868356363:1798319675868356363"
+  },
+  "scope": "Eight cases and three expected injected fsync failures passed. No Dense tree, actual qvi step, model, C0, bank or old qualification replay. Does not prove future Dense completion within600s. Overall actual_counts remains null; per-case actual counters are retained."
+}

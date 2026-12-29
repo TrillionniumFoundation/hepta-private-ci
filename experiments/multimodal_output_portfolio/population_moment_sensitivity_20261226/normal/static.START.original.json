@@ -1,0 +1,36 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "-c",
+      "import ast, hashlib, json, os, sys, zipfile\nfrom pathlib import Path\nraw_input=sys.stdin.read()\np=json.loads(raw_input)\npacket_text=p[\"packet_text\"]\npacket=json.loads(packet_text)\nroot=Path(packet[\"root\"])\nroot.mkdir(exist_ok=False)\nprep=root/\"preparation\"\nprep.mkdir()\nsource=root/\"frozen_source\"\nsource.mkdir()\ndef write(path,data):\n    with path.open(\"xb\",buffering=0) as f:\n        off=0\n        while off<len(data):\n            n=f.write(data[off:])\n            if n is None or n<=0: raise OSError(\"no progress write\")\n            off+=n\n        os.fsync(f.fileno())\n    if path.read_bytes()!=data: raise OSError(\"readback mismatch\")\n    return {\"path\":str(path),\"bytes\":len(data),\"sha256\":hashlib.sha256(data).hexdigest()}\nrequest=dict(p[\"request_without_stdin\"])\nrequest[\"stdin\"]=raw_input\nwrite(prep/\"REQUEST.original.json\",(json.dumps(request,sort_keys=True,indent=2)+\"\\n\").encode())\nwrite(root/\"SOURCE_PACKET.original.json\",packet_text.encode())\nmanifest_text=packet[\"source_files\"][\"SOURCE_MANIFEST.json\"]\nif hashlib.sha256(manifest_text.encode()).hexdigest()!=packet[\"source_manifest_sha256\"]: raise ValueError(\"manifest SHA\")\nmanifest=json.loads(manifest_text)\nrows=[]\npython=[]\nfor name,text in packet[\"source_files\"].items():\n    if Path(name).name!=name: raise ValueError(\"source path\")\n    data=text.encode()\n    if name!=\"SOURCE_MANIFEST.json\" and manifest[\"files\"].get(name)!={\"bytes\":len(data),\"sha256\":hashlib.sha256(data).hexdigest()}: raise ValueError(name)\n    rows.append(write(source/name,data))\n    if name.endswith(\".py\"):\n        ast.parse(text,filename=name)\n        compile(text,name,\"exec\",dont_inherit=True)\n        python.append(name)\nreport={\"schema\":\"ndu.population-sensitivity.static.v1\",\"status\":\"PASSED\",\"source_manifest_sha256\":packet[\"source_manifest_sha256\"],\"source_members\":rows,\"python_ast_compile\":python,\"candidate_module_imports\":0,\"exact_verification_runs\":0,\"Rust_tests\":0,\"models_bank_codec_LP\":0,\"executable\":sys.executable,\"python_version\":sys.version}\nwrite(prep/\"STATIC_REPORT.json\",(json.dumps(report,sort_keys=True,indent=2)+\"\\n\").encode())\narchive=root/\"SOURCE_STATIC.original.zip\"\nwith zipfile.ZipFile(archive,\"x\",compression=zipfile.ZIP_DEFLATED) as z:\n    for path in sorted(root.rglob(\"*\")):\n        if path.is_file() and path!=archive: z.write(path,path.relative_to(root).as_posix())\nwith zipfile.ZipFile(archive) as z:\n    if z.testzip() is not None: raise OSError(\"CRC\")\n    for row in rows:\n        data=z.read(\"frozen_source/\"+Path(row[\"path\"]).name)\n        if hashlib.sha256(data).hexdigest()!=row[\"sha256\"]: raise OSError(\"ZIP source mismatch\")\ndata=archive.read_bytes()\nprint(json.dumps({\"status\":\"PASSED\",\"root\":str(root),\"source_manifest_sha256\":packet[\"source_manifest_sha256\"],\"source_files\":len(rows),\"python_AST_compile\":len(python),\"candidate_imports\":0,\"exact_verification_runs\":0,\"static_report\":str(prep/\"STATIC_REPORT.json\"),\"archive\":{\"path\":str(archive),\"bytes\":len(data),\"sha256\":hashlib.sha256(data).hexdigest()}},sort_keys=True))\n"
+    ],
+    "created_unix_ms": 1798302118234,
+    "cwd": "/home/qian-qi/HeptaRuntimeTasks",
+    "env_keys": [],
+    "executable": "/usr/bin/python3.12",
+    "execution_mode": "operator",
+    "host": "desktop",
+    "id": "1a2b328b15a-d253-31322",
+    "idempotency_key": "ndu-population-sensitivity-v1-static-29c216-20261226",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2b328b15a-d253-31322",
+    "request_digest": "fda830f32885d484b6fcf955239422af424e959402909100bc9af104fcb74eda",
+    "request_fingerprint": 18277912908598203524,
+    "ssh_target": "desktop-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a2b328b15a-d253-31322"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a2b328b15a-d253-31322"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

@@ -1,0 +1,52 @@
+{
+  "request": {
+    "host": "ai395",
+    "executable": "/usr/bin/python3",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "-c",
+      "import json,os,pwd,stat,sys,shutil\nfrom pathlib import Path\nhome=Path(pwd.getpwuid(os.getuid()).pw_dir)\ncache=home/\".cache/huggingface/hub\"\nmodel=cache/\"models--google--embeddinggemma-2\"\nrevision=\"f9972ac22e696a105c482202646979e33e4b5a1e\"\ndef info(p):\n try:\n  s=p.lstat();return {\"path\":str(p),\"mode\":stat.S_IFMT(s.st_mode),\"size\":s.st_size,\"symlink\":stat.S_ISLNK(s.st_mode),\"directory\":stat.S_ISDIR(s.st_mode)}\n except OSError as e:return {\"path\":str(p),\"errno\":e.errno,\"type\":type(e).__name__}\nrows={\"schema\":\"hepta.model-cache-metadata-only.v1\",\"uid\":os.getuid(),\"home\":str(home),\"python\":sys.executable,\"version\":sys.version.split()[0],\"cache\":info(cache),\"model\":info(model),\"observations\":[],\"network_calls\":0,\"model_imports\":0,\"weight_bytes_read\":0}\nif model.is_dir() and not model.is_symlink():\n for name in (\"refs\",\"snapshots\",\"snapshots/\"+revision):\n  p=model/name;entry=info(p)\n  if p.is_dir() and not p.is_symlink():\n   children=list(p.iterdir())\n   if len(children)>256:raise ValueError(\"bounded exact model directory\")\n   entry[\"children\"]=[info(x) for x in sorted(children)]\n  rows[\"observations\"].append(entry)\nrows[\"disk_free_bytes\"]=shutil.disk_usage(home).free\nprint(json.dumps(rows,sort_keys=True))\n"
+    ],
+    "cwd": "/",
+    "env": {
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 268435456,
+    "nice": 15,
+    "timeout_seconds": 30,
+    "idempotency_key": "ndu-model-recovery-v3-ai395-fixed-cache-metadata-29c21622-20261226-v1"
+  },
+  "start": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-I\",\n      \"-S\",\n      \"-B\",\n      \"-c\",\n      \"import json,os,pwd,stat,sys,shutil\\nfrom pathlib import Path\\nhome=Path(pwd.getpwuid(os.getuid()).pw_dir)\\ncache=home/\\\".cache/huggingface/hub\\\"\\nmodel=cache/\\\"models--google--embeddinggemma-2\\\"\\nrevision=\\\"f9972ac22e696a105c482202646979e33e4b5a1e\\\"\\ndef info(p):\\n try:\\n  s=p.lstat();return {\\\"path\\\":str(p),\\\"mode\\\":stat.S_IFMT(s.st_mode),\\\"size\\\":s.st_size,\\\"symlink\\\":stat.S_ISLNK(s.st_mode),\\\"directory\\\":stat.S_ISDIR(s.st_mode)}\\n except OSError as e:return {\\\"path\\\":str(p),\\\"errno\\\":e.errno,\\\"type\\\":type(e).__name__}\\nrows={\\\"schema\\\":\\\"hepta.model-cache-metadata-only.v1\\\",\\\"uid\\\":os.getuid(),\\\"home\\\":str(home),\\\"python\\\":sys.executable,\\\"version\\\":sys.version.split()[0],\\\"cache\\\":info(cache),\\\"model\\\":info(model),\\\"observations\\\":[],\\\"network_calls\\\":0,\\\"model_imports\\\":0,\\\"weight_bytes_read\\\":0}\\nif model.is_dir() and not model.is_symlink():\\n for name in (\\\"refs\\\",\\\"snapshots\\\",\\\"snapshots/\\\"+revision):\\n  p=model/name;entry=info(p)\\n  if p.is_dir() and not p.is_symlink():\\n   children=list(p.iterdir())\\n   if len(children)>256:raise ValueError(\\\"bounded exact model directory\\\")\\n   entry[\\\"children\\\"]=[info(x) for x in sorted(children)]\\n  rows[\\\"observations\\\"].append(entry)\\nrows[\\\"disk_free_bytes\\\"]=shutil.disk_usage(home).free\\nprint(json.dumps(rows,sort_keys=True))\\n\"\n    ],\n    \"created_unix_ms\": 1798296305627,\n    \"cwd\": \"/\",\n    \"env_keys\": [\n      \"PYTHONDONTWRITEBYTECODE\"\n    ],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"ai395\",\n    \"id\": \"1a2b2cfffdb-d253-304b8\",\n    \"idempotency_key\": \"ndu-model-recovery-v3-ai395-fixed-cache-metadata-29c21622-20261226-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qq/.local/state/hepta-runtime-mac-worker/jobs/1a2b2cfffdb-d253-304b8\",\n    \"request_digest\": \"ae3ee1bc4d34af239903407db26400c0201cf3a71f11b3e4826ca37b1ac85cc1\",\n    \"request_fingerprint\": 12555721010020921123,\n    \"ssh_target\": \"ai395-lan\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2b2cfffdb-d253-304b8\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2b2cfffdb-d253-304b8\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "status": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"at_unix_ms\": 1798296306494,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2b2cfffdb-d253-304b8\",\n  \"launch_nonce\": \"f33961c87e87a8fa55993175f25ee370\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 498,\n      \"stored\": 498\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "streams": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2b2cfffdb-d253-304b8\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b226361636865223a207b226469726563746f7279223a20747275652c20226d6f6465223a2031363338342c202270617468223a20222f686f6d652f71712f2e63616368652f68756767696e67666163652f687562222c202273697a65223a20343039362c202273796d6c696e6b223a2066616c73657d2c20226469736b5f667265655f6279746573223a203136373237383438393630302c2022686f6d65223a20222f686f6d652f7171222c20226d6f64656c223a207b226572726e6f223a20322c202270617468223a20222f686f6d652f71712f2e63616368652f68756767696e67666163652f6875622f6d6f64656c732d2d676f6f676c652d2d656d62656464696e6767656d6d612d32222c202274797065223a202246696c654e6f74466f756e644572726f72227d2c20226d6f64656c5f696d706f727473223a20302c20226e6574776f726b5f63616c6c73223a20302c20226f62736572766174696f6e73223a205b5d2c2022707974686f6e223a20222f7573722f62696e2f707974686f6e33222c2022736368656d61223a202268657074612e6d6f64656c2d63616368652d6d657461646174612d6f6e6c792e7631222c2022756964223a20313030302c202276657273696f6e223a2022332e31342e34222c20227765696768745f62797465735f72656164223a20307d0a\",\n    \"eof\": true,\n    \"next_offset\": 498,\n    \"offset\": 0,\n    \"size\": 498,\n    \"text\": \"{\\\"cache\\\": {\\\"directory\\\": true, \\\"mode\\\": 16384, \\\"path\\\": \\\"/home/qq/.cache/huggingface/hub\\\", \\\"size\\\": 4096, \\\"symlink\\\": false}, \\\"disk_free_bytes\\\": 167278489600, \\\"home\\\": \\\"/home/qq\\\", \\\"model\\\": {\\\"errno\\\": 2, \\\"path\\\": \\\"/home/qq/.cache/huggingface/hub/models--google--embeddinggemma-2\\\", \\\"type\\\": \\\"FileNotFoundError\\\"}, \\\"model_imports\\\": 0, \\\"network_calls\\\": 0, \\\"observations\\\": [], \\\"python\\\": \\\"/usr/bin/python3\\\", \\\"schema\\\": \\\"hepta.model-cache-metadata-only.v1\\\", \\\"uid\\\": 1000, \\\"version\\\": \\\"3.14.4\\\", \\\"weight_bytes_read\\\": 0}\\n\"\n  }\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  }
+}

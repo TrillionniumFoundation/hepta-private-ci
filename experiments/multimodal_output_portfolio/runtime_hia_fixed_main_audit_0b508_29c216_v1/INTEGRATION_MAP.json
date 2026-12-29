@@ -1,0 +1,71 @@
+{
+  "schema": "runtime-hia.fixed-main-ndu-integration-map.v1",
+  "fixed_main": "0b508458f7fa0d5b6ac3345eae5100e21929410f",
+  "status": "REVIEW_AND_NEW_INTERFACE_DESIGN_ONLY",
+  "implemented_or_executed_by_this_review": false,
+  "frozen_cpu28_n7_changed": false,
+  "ports": [
+    {
+      "id": "P01_observation_to_event_input",
+      "existing_research_input": "DirectStemConsumer accepts finite F32 [B,T,32] in [-1,1]. Existing NDU observed/encoder/Memory/S400 inputs have independent identities and meanings.",
+      "source": ["tools/hcsn/direct_stem_20261227/consumer.py", "tools/hcsn/direct_stem_20261227/upstream/model.py"],
+      "minimal_new_interface": "A versioned additive observation-to-event projection accepts an admitted public input/Memory identity and returns exact [B,T,32] bytes plus projection, preprocessing, temporal order and missingness identities. It does not replace the old S400 or include target-derived values.",
+      "required_output": ["source_input_identity", "model_and_projection_identity", "sequence_scope", "dtype_and_layout", "input_words", "actual_cost"],
+      "acceptance": ["All supplied input words and provenance are retained before the call.", "Static/Direct/dynamic arms consume the same allowed information and output menu.", "Encoder/projection costs use the same declared price rules; no silent zero cost."],
+      "current_gap": "No such 768/S400-to-32 semantic adapter appears in the reviewed event sources."
+    },
+    {
+      "id": "P02_state_owner_and_fork",
+      "source": ["tools/hcsn/direct_stem_20261227/session_state_v1.py", "tools/hcsn/direct_stem_20261227/session_replay_v1_2.py", "codex-rs/hepta-neuron/src/cell_types.rs"],
+      "reusable": "Exact local F32 boundary/ready snapshot and strict binding; CellStateOwnerV1 admit_inference, pending_inference, commit and reconcile are real production contracts.",
+      "minimal_new_interface": "StateReference(schema, model, projection, generation, episode/action scope, cursor, boundary bytes, ready bytes, source frontier) with explicit immutable forks; separate wrapper converts successful research returns into an authorized owner proposal.",
+      "acceptance": ["State shape covers both L*B*D arrays and exact original F32 words.", "A child starts from the correct parent and cannot alias a sibling's mutable state.", "Generation/episode/projection/owner mismatches reject before compute.", "Uncertain dispatch/commit is resolved under the original operation without resubmitting numerical work."],
+      "current_gap": "Research generation/session fields and atomic local snapshots are not production writer epoch, authorization or durable state-policy CAS."
+    },
+    {
+      "id": "P03_full_reverse",
+      "source": ["tools/hcsn/direct_stem_20261227/consumer.py", "tools/hcsn/direct_stem_20261227/upstream/model.py", "tools/hcsn/direct_stem_20261227/head_patch.py"],
+      "existing_boundary": "Consumer disables parameter gradients and uses inference_mode; head_patch performs a finite CPU head update only.",
+      "minimal_new_interface": "An independent training profile returns actual event tapes and one pullback over all declared parameter/input/state paths; no modification of the frozen inference consumer.",
+      "required_cotangent_paths": ["terminal/readout", "policy logits and normalized law", "continuation state", "utility coefficients according to declared fixed-or-trainable objective", "encoder/projection if admitted trainable"],
+      "acceptance": ["One aggregate root/state bar enters each shared pullback once.", "The existing full_state bar already containing psi contributions is not augmented a second time by diagnostic coefficient bars.", "Finite qualification covers isolated new parameter blocks and state paths rather than only a weak joint directional signal.", "Hard codecs, argmax and discrete missingness remain outside differentiable claims."],
+      "current_gap": "The event model has no reviewed end-to-end NDU reverse port. Independent prior NDU qualifications do not transfer automatically."
+    },
+    {
+      "id": "P04_hia_phase",
+      "source": ["tools/hcsn/foundation_20261227/hia_phase_operator.py", "tools/hcsn/foundation_20261227/hia_phase/build_source.py", "research/hcsn_foundation_20261227/hia_phase/NATIVE_BUILD.json"],
+      "reusable_abi": {"logical": "phase_step(readbuf,mutbuf,i64,i64)->u32", "state_words": 8, "state_bytes": 64, "word_interpretation": "signed Q24 i64 little-endian", "table_bytes": 30960, "iterations": 32, "h_q24": 1677722},
+      "minimal_new_interface": "If used, declare it as a separate three-state phase controller with exact fixed profile; its host target preprocessing and quantization remain explicit.",
+      "not_substitutable_for": ["HCSN event two-state recurrence", "dense rate network", "F64 NDU two-atom C0", "full native VJP", "hard multimodal codecs"],
+      "acceptance": ["Pin Core/table/ELF/installed backend/ABI and both input/output word bytes.", "Enforce declared domains and exclusive live buffers.", "Return/trap and original buffers must be retained on failure.", "Do not treat matching VM/native workload outputs as universal Core-to-machine refinement."],
+      "current_gap": "This current backend record lists integer/buffer/control-flow operations, not a full floating-point event/NDU kernel."
+    },
+    {
+      "id": "P05_shared_features_and_neuron",
+      "source": ["codex-rs/hepta-neuron/src/shared_encoder.rs", "codex-rs/hepta-neuron/src/runtime_types.rs", "codex-rs/hepta-infer-core/src/stem_feature_binding.rs"],
+      "exact_limits": {"shared_encoder_input_output_width_max": 4096, "stem_feature_and_neuron_input_width_max": 512, "cell_representation_width_max": 256, "q24_absolute_max": 134217728},
+      "reusable": "SharedEncoderDriver/Owner gives one actual forward and Arc sharing; SharedStemQ24Buffer enforces immutable feature identity and fresh per-head claims; NeuronModelPort requires actual execution receipts.",
+      "minimal_new_interface": "A separately frozen projection/quantization profile reduces or rejects incompatible wide latent values, then supplies a real model port with the original authorization and final-use path.",
+      "acceptance": ["No silent truncation or Q24/F32/F64 bit reinterpretation.", "Projection, tokenizer, preprocess, weights, generation, scope and exact feature bytes are all bound.", "Latencies, resident memory and measured queue costs come from actual invocation.", "Borrowed feature buffers remain authority-free; an authenticated owner supplies current access and final-use admission."],
+      "current_gap": "4096-wide sharing alone does not bypass the downstream 512/256 limits or admit research role probes."
+    },
+    {
+      "id": "P06_parameter_artifacts",
+      "source": ["tools/hcsn/foundation_20261227/artifacts.py", "codex-rs/hepta-learning-artifacts/src/pft_parameter_shards.rs"],
+      "existing_formats": {"research_chunks": "64 MiB maximum physical chunk; complete contiguous F32 tensor layout", "production_pft_v1": "2..16 logical owners, one <=64 MiB raw F32/F64 stream per owner"},
+      "minimum_64MiB_F32_chunks_for_current_presets": {"0.1B": 7, "0.5B": 31, "1B": 60},
+      "minimal_new_interface": "A new versioned logical-owner/tensor-shard manifest and real artifact owner if larger models are required; do not reinterpret chunk index as a legitimate semantic owner.",
+      "acceptance": ["Complete source/shape/dtype/offset/content identity and all shards retained and read back.", "Changed owner layout is explicit and separately admitted.", "The old 16-owner gate and original failed candidates remain intact.", "Declared storage/durability limits are real rather than self-reported success labels."],
+      "current_gap": "0.5B and 1B F32 payloads cannot fit production PFT shard V1 as currently declared."
+    },
+    {
+      "id": "P07_actual_quality_and_adoption",
+      "source": ["research/hcsn_foundation_20261227/direct_stem/INDEPENDENT_FUNCTIONAL_REVIEW.json", "research/hcsn_foundation_20261227/direct_stem/DESIGN_AND_PROVENANCE.md", "codex-rs/hepta-types/src/cell_role.rs"],
+      "reusable": "Finite model/state/edit qualifiers and explicit typed role metadata; neither is a quality/adoption oracle.",
+      "minimal_new_interface": "A new frozen task profile evaluates generated hard outputs under the same visible information, costs and target release rules, then emits a candidate evidence package for the existing owner.",
+      "acceptance": ["Separate numerical correctness from semantic quality, calibration and NDU benefit.", "Preserve strong static and Direct controls with common allowed information.", "Report all failed/capped candidates and full measured execution/storage/encoding cost.", "Any accepted update binds actual parent, candidate, calibration, resource evidence and successor cold use."],
+      "current_gap": "Seven four-coordinate probe heads and finite anchor edits do not implement the eleven production roles or establish multimodal objective improvement."
+    }
+  ],
+  "explicit_nonclaims": ["All main bodies reviewed", "Current main CI passed", "Event stem fully native in HIA", "Q24 phase equals F64 NDU C0", "Hard codec gradient", "Production integration or adoption completed", "CPU28/N7 frozen pipeline replaced"]
+}

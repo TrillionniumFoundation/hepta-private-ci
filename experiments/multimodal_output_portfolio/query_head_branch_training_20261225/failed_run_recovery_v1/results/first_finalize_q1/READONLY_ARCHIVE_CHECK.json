@@ -1,0 +1,216 @@
+{
+  "actual_admission": {
+    "actual_limits": {
+      "address_space": [
+        2147483648,
+        2147483648
+      ],
+      "core": [
+        0,
+        0
+      ],
+      "cpu": [
+        85,
+        90
+      ],
+      "file_size": [
+        4194304,
+        4194304
+      ],
+      "open_files": [
+        64,
+        64
+      ]
+    },
+    "affinity": [
+      0
+    ],
+    "executable": "/usr/bin/python3.14",
+    "four_thread_variables": {
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    },
+    "implementation": "CPython",
+    "numpy_or_model_imports": 0,
+    "python": "3.14.4",
+    "python_sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+    "requested_limits": {
+      "address_space": [
+        2147483648,
+        2147483648
+      ],
+      "core": [
+        0,
+        0
+      ],
+      "cpu": [
+        85,
+        90
+      ],
+      "file_size": [
+        4194304,
+        4194304
+      ],
+      "open_files": [
+        64,
+        64
+      ]
+    },
+    "role": "finalize",
+    "source_commit": "20f4db4dc6886d9387c70ee2f66569eec7a740dd",
+    "source_manifest": "61bf61bad372a410534507ba4d9dab47a022e6b433700b27fe29303dc8004913"
+  },
+  "actual_outer_exit_code": 0,
+  "all_CRC_SHA_and_outer_disk_bytes_checked": true,
+  "archive": {
+    "bytes": 5039517,
+    "sha256": "580f9b6292b3d40e5f32d7aeac3a21bc166479c57237e87f432ff9ffd385f30a"
+  },
+  "archive_payloads": 53,
+  "counts_scope": "This independent stdlib-only readback; the separately authorized finalizer was already executed once.",
+  "embedded_original_failed_archive": {
+    "bytes": 5186264,
+    "sha256": "44b59690996c1c63005b026c9598d6103d87d6661c7cf9ea2c057fdc6c2fa8c8"
+  },
+  "embedded_original_failed_payloads": 1456,
+  "executor_manifest": "d7bdaf6eb629878855eae0eb50319f901d0168a3b385937152d2fdaa648699e1",
+  "new_optimizer_updates": 0,
+  "new_physical_or_gradient_calls": 0,
+  "new_readonly_scalar_atom_evaluations": 420,
+  "original_failed_training_exit_code": 1,
+  "original_job_id": "1a2afc55a2e-d253-2aadd",
+  "original_scientific_wall_seconds": null,
+  "original_training_reexecutions": 0,
+  "passed": true,
+  "process": {
+    "error": null,
+    "finalization_errors": [],
+    "role": "finalize",
+    "status": "PASSED",
+    "wall_seconds": 0.6140700990799814
+  },
+  "readonly_wall_seconds": 0.21336197899654508,
+  "receipt": {
+    "archive": {
+      "archive": "/home/qian-qi/work/ndu-head-only-recovery-29c21622-20261225-v3/first_finalize_q1.original.zip",
+      "archive_record": {
+        "bytes": 5039517,
+        "sha256": "580f9b6292b3d40e5f32d7aeac3a21bc166479c57237e87f432ff9ffd385f30a"
+      },
+      "errors": [],
+      "manifest_members": 54,
+      "partial_files_are_retained": true,
+      "payload_files": 53,
+      "preservation_passed": true,
+      "within_fixed_cap": true
+    },
+    "claim_requires_authoritative_exit_code_zero": true,
+    "execution": {
+      "automatic_retry": false,
+      "child_returncode": 0,
+      "child_started": true,
+      "child_terminal": true,
+      "error": null,
+      "finalization_errors_at_execution_record": [],
+      "parent_io_and_scheduler_not_hard_realtime": true,
+      "role": "finalize",
+      "science_passed": true,
+      "source_commit": "20f4db4dc6886d9387c70ee2f66569eec7a740dd",
+      "wall_before_archive_seconds": 0.7593542030081153
+    },
+    "finalization_errors": [],
+    "passed": true,
+    "total_wall_seconds": 0.9035375250969082
+  },
+  "retained_atom_readback": [
+    {
+      "actual_path_work": [
+        19
+      ],
+      "atoms": 60,
+      "difference": -1.1102230246251565e-16,
+      "masses": [
+        1.0,
+        1.0
+      ],
+      "name": "bare",
+      "readonly_ce": 0.5069809708285983,
+      "saved_ce": 0.5069809708285984
+    },
+    {
+      "actual_path_work": [
+        37
+      ],
+      "atoms": 120,
+      "difference": -5.551115123125783e-17,
+      "masses": [
+        1.0,
+        1.0
+      ],
+      "name": "query_initial",
+      "readonly_ce": 0.49804822257952436,
+      "saved_ce": 0.4980482225795244
+    },
+    {
+      "actual_path_work": [
+        37
+      ],
+      "atoms": 120,
+      "difference": 5.551115123125783e-17,
+      "masses": [
+        1.0,
+        1.0
+      ],
+      "name": "query_trained",
+      "readonly_ce": 0.49934219187700785,
+      "saved_ce": 0.4993421918770078
+    },
+    {
+      "actual_path_work": [
+        19
+      ],
+      "atoms": 60,
+      "difference": -1.1102230246251565e-16,
+      "masses": [
+        1.0,
+        1.0
+      ],
+      "name": "static_initial",
+      "readonly_ce": 0.5069809708285983,
+      "saved_ce": 0.5069809708285984
+    },
+    {
+      "actual_path_work": [
+        19
+      ],
+      "atoms": 60,
+      "difference": 0.0,
+      "masses": [
+        0.9999999999999998,
+        1.0
+      ],
+      "name": "static_trained",
+      "readonly_ce": 0.5083465875960572,
+      "saved_ce": 0.5083465875960572
+    }
+  ],
+  "schema": "hepta.head-recovery.finalizer.readonly-archive-check.v1",
+  "science_manifest": {
+    "bytes": 2347,
+    "sha256": "7d75af97607073b4ee9c8d638a7618ca131af25366ab74d144c2789ad851c779"
+  },
+  "selected": {
+    "external_ce": 0.5083465875960572,
+    "feasible": true,
+    "head_seal": "476539bc31f57fa62af5b074d6ecb7abb2ad15bdeff8d1919b5e4c492480d3dc",
+    "index": 4,
+    "name": "static_trained19",
+    "ndu": 0.5083465875960572,
+    "path_units": 19
+  },
+  "source_and_executor_full_closure_checked": true,
+  "source_commit": "20f4db4dc6886d9387c70ee2f66569eec7a740dd",
+  "source_manifest": "61bf61bad372a410534507ba4d9dab47a022e6b433700b27fe29303dc8004913"
+}

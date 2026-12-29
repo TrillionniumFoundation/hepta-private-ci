@@ -1,0 +1,31 @@
+{
+  "schema": "ndu.n7.selector.concurrent-actual-reconciliation.v1",
+  "our_candidate_request_executed": false,
+  "preexisting_actual_binding_semantically_equal_to_candidate": true,
+  "serialized_actual_binding_sha256": "4fd6b8a54b0660a26b44f615765f9e4a00d242c637e9d7cc74e161ea0ab61026",
+  "actual_publication_sha256": "044d453da8ede4cc762cf66399c3a6293d0ef014c23dccf618c3c9dd1924073e",
+  "actual_source_commit": "9cb1434f19b842695268dce42aa753eb6f28af55",
+  "actual_plan_identity": "fd694da956c63607a8a129b0a88496b89c0d7338768ceb0b04fbeab894bceac8",
+  "actual_normals": [
+    {
+      "phase": "select",
+      "job_id": "1a2b872008b-49c7-205",
+      "normal_key": "ndu-prospective-seven-select-first-29c21622-20261226-v2",
+      "status": "succeeded",
+      "stdout_bytes": 201,
+      "stderr_bytes": 0
+    },
+    {
+      "phase": "head",
+      "job_id": "1a2b873909e-49c7-231",
+      "normal_key": "ndu-prospective-seven-head-first-29c21622-20261226-v2",
+      "status": "succeeded",
+      "stdout_bytes": 197,
+      "stderr_bytes": 0
+    }
+  ],
+  "old_controls_unmodified": true,
+  "next_action": "repair mapped system-library admission preserving original seven selected windows and all seven pre-codec failures",
+  "correction": "Our earlier pending-selection summary was based on this thread state and is superseded by recovered concurrent actual select and HEAD records. Our proposed 89d publication/request was never executed.",
+  "initial_root_reader_error": "KeyError job: START/STATUS/LOGS are raw H tool wrappers. Corrected read-only decoder unwraps content text; no candidate re-execution."
+}

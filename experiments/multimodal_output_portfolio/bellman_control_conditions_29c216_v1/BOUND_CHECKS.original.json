@@ -1,0 +1,119 @@
+{
+  "schema": "ndu.bellman.bound-arithmetic.v1",
+  "passed": true,
+  "checks": [
+    {
+      "name": "standardized_uniform_all_positive_probabilities",
+      "passed": true,
+      "facts": {
+        "margin": "13/40",
+        "beta": "20/21"
+      }
+    },
+    {
+      "name": "declared_binary64_bound_words_inside_rational_envelope",
+      "passed": true,
+      "facts": {
+        "width": "12159718993900339/9007199254740992",
+        "rho_min": "3602879701896397/72057594037927936",
+        "kappa_min": "5764607523034235/288230376151711744",
+        "margin": "5854679515581645/18014398509481984"
+      }
+    },
+    {
+      "name": "strict_margin_zero_is_rejected",
+      "passed": true,
+      "facts": {
+        "margin": "0"
+      }
+    },
+    {
+      "name": "balanced_fixed_increment_is_admitted",
+      "passed": true,
+      "facts": {
+        "margin": "53/160"
+      }
+    },
+    {
+      "name": "arbitrary_saved_increment_cannot_borrow_standardized_bound",
+      "passed": true,
+      "facts": {
+        "margin": "-671/4000",
+        "standardized_margin": "13/40"
+      }
+    },
+    {
+      "name": "probability_interval_and_span_lower_bound",
+      "passed": true,
+      "facts": {
+        "margin": "4267/13300"
+      }
+    },
+    {
+      "name": "exact_saved_word_span",
+      "passed": true,
+      "facts": {
+        "span_squared": "4"
+      }
+    },
+    {
+      "name": "uniform_fee_invariant_example",
+      "passed": true,
+      "facts": {
+        "fee_max": "1/64",
+        "margin": "3017043/1638400000"
+      }
+    },
+    {
+      "name": "allowed_finite_fee_does_not_imply_infinite_domain_invariance",
+      "passed": true,
+      "facts": {
+        "fee_max": "1/10",
+        "margin": "-279/3200"
+      }
+    },
+    {
+      "name": "default_query_fee_requires_its_own_domain_argument",
+      "passed": true,
+      "facts": {
+        "fee_max": "1/50",
+        "margin": "-139063/50000000"
+      }
+    },
+    {
+      "name": "exact_residual_and_policy_loss_constants",
+      "passed": true,
+      "facts": {
+        "value_residual": "21",
+        "policy_residual": "840",
+        "policy_greedy": "21"
+      }
+    },
+    {
+      "name": "invalid_general_domains_rejected",
+      "passed": true,
+      "facts": {
+        "rejected": "3"
+      }
+    }
+  ],
+  "source": {
+    "bounds.py": {
+      "bytes": 2582,
+      "sha256": "8feb1f58468c07191255b56aa38a29b6ac02ce33ac1ca02f1aa2b838de9494f6"
+    },
+    "verify_bounds.py": {
+      "bytes": 3648,
+      "sha256": "a12c2843c8264ff80c985cec0bbe1e7c20d0bd7c443fee64a090cc1a638ee3df"
+    },
+    "THEOREM_ZH.md": {
+      "bytes": 10574,
+      "sha256": "384504dd665c51765a5d06586f2073fae91c9a8f80dd2a239c032e6f00cd9444"
+    }
+  },
+  "native_calls": 0,
+  "neural_calls": 0,
+  "scientific_samples": 0,
+  "infinite_control_conditions_checked_on_actual_model": false,
+  "float_solver_error_bound_claimed": false
+}

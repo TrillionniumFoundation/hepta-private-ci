@@ -1,0 +1,42 @@
+{
+  "correct_expression": "cap[\"manifest\"][\"frame\"][\"manifest_sha256\"]",
+  "flat_summary_hash_field_unchanged": true,
+  "new_science": 0,
+  "note": "Field-only patches cannot admit failed G under the old successful-G contract.",
+  "original_G_status": "FAILED_RETAINED",
+  "original_members_modified": 0,
+  "proposal_AST_compile_only": 3,
+  "proposals": [
+    {
+      "original_bytes": 12160,
+      "original_sha256": "479cb7746681cd700feb836da9a41c1754305483ebfa9c3d00710ed62a895ab7",
+      "path": "runner/a72g_readback.py",
+      "proposal_bytes": 12169,
+      "proposal_sha256": "a7d1a05cac64758a6b1c7328842005f56c59463f3e02938b1be86587e9a1773f",
+      "replacements": 1
+    },
+    {
+      "original_bytes": 15971,
+      "original_sha256": "c71c803d6be5c86921d4071e58a502b85aad91d45d51b4940e1b5750974e869b",
+      "path": "runner/a72_prior_generation.py",
+      "proposal_bytes": 15989,
+      "proposal_sha256": "804fa6b80569b5b9d8d258e2c2f775d26a306e3564458f451f4b6ec830209865",
+      "replacements": 2
+    },
+    {
+      "original_bytes": 7578,
+      "original_sha256": "d54c4b2101cb737add619fea888289dad9aa7670c515f94ee861274b3e4654cb",
+      "path": "runner/a72_consumer.py",
+      "proposal_bytes": 7587,
+      "proposal_sha256": "cc94e191f5f6843e1b96f3205d33299de22061a3a84aceb8552afbd2659a10fc",
+      "replacements": 1
+    }
+  ],
+  "reader_sha256": "c78d8eb561ba17fc47a5c0891a3e56b48d928df5dc3d5797bd1241946a4d6fa6",
+  "schema": "ndu.actor72.postfailure-source-review.v1",
+  "unchanged_top_level_fields": [
+    "frame_sequence",
+    "capture_sequence",
+    "computation_returned"
+  ]
+}

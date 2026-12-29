@@ -1,0 +1,44 @@
+{
+  "schema": "hepta.all-boundary-qvi.independent-runner-review.v1",
+  "status": "no_blocking_defect_found_by_read_only_review",
+  "files": [
+    {
+      "path": "all_boundary_study.py",
+      "sha256": "37f36895c8fe727402398a165672efedd456956824a5d799494805144665d2cc"
+    },
+    {
+      "path": "train_all_boundary_study.py",
+      "sha256": "c9e6d8ca215f107b5ebddbc7ec51a4667cd03dfb8fe33b616325a3d5f618178a"
+    },
+    {
+      "path": "evaluate_all_boundary_study.py",
+      "sha256": "8df3e41368ac74040dd9461d129b0b75c527cc93097eae064ee0103aecc6ec55"
+    },
+    {
+      "path": "../hepta_controlled_training_20261225/training_checkpoint.py",
+      "sha256": "5e2765a2f96cc5e2792094cb99d74133a5ef36108bcb2cded92e370dbc48dc64"
+    },
+    {
+      "path": "../hepta_controlled_training_20261225/study_data.py",
+      "sha256": "7187d99713b9916a592d39a39a12855d8ce76ad960c7130de2ac3e7dfbbebb36"
+    }
+  ],
+  "source_manifest_sha256": "ed36700788d7ba1d9cd50acbbdae274f11f65abbe9bc934f545ca0da5a8ef154",
+  "checks": [
+    "Warm initialization validates fixed mapped NPZ byte identity, mapped profile, original direct checkpoint digest, exact model-fit normalizer and exact teacher body. It copies only six mapped parameter arrays; actor and driver retain the same seeded initialization as cold.",
+    "All8 checkpoint identity has a separate training/readout profile plus panel, arm, seed, dataset, teacher and all source identities. Loader delegates full arrays/m/v/step/history validation and rechecks the all8 identity.",
+    "Segment1 must start at0 and finish120; segment2 must restore exact supplied checkpoint SHA at120 and finish240. Warm mapping cannot be injected again in segment2. Complete optimizer state and numerical history are retained.",
+    "Optimizer masks body68:76 gradients before computing the global clipping norm; those parameter entries and their m/v remain frozen. Adam bias correction uses the restored global step.",
+    "Validation admits exactly the ordered16models per seed, every model at240 with two linked summaries, final checkpoint hash and preserved prior-checkpoint provenance. It rejects inconsistent normalizer or source identity.",
+    "Candidate enumeration is cold58+warm58+warm no-update d0, totaling117 with113 static candidates. All physical laws retain each actual tariff; selection ties use mean work then fixed index.",
+    "The no-update warm baseline is not refitted. Shared direct pretraining is counted once per seed and separately remains part of each warm deployed-model lineage.",
+    "New-training context/tick totals include all16models per seed, and evaluation search ticks include full trees, seven static routes, greedy and sampled parity execution.",
+    "Admitted training split is model_fit only and selection split is validation only. The NPZ loader materializes archive arrays but returns only admitted split rows; no confirmation examples are forwarded or scored by these entry points."
+  ],
+  "limitations": [
+    "This review did not execute training, validation, resume or artifact materialization; synthetic qualification provides the separate execution evidence.",
+    "The reviewed code records source and artifact identities; this is not an adversarial provenance-authentication guarantee."
+  ],
+  "scientific_runs": 0,
+  "source_mutations": false
+}

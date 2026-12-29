@@ -1,0 +1,128 @@
+{
+  "auto_retry": false,
+  "create_only": true,
+  "failure_does_not_authorize_rerun": true,
+  "fixed_matrix": {
+    "arms": [
+      "baseline",
+      "shared"
+    ],
+    "context_log_calls": 0,
+    "fee_rows": 2,
+    "native_word_groups_per_row": 4,
+    "native_words_per_group": 6,
+    "new_model_native_target_calls": 0,
+    "no_Qhat_action_value_score_consumption": true,
+    "routing_log_words_per_row": 5,
+    "rows_per_arm": 2,
+    "static_fees_per_row": 16,
+    "strict_logsumexp_calls": 4
+  },
+  "format": {
+    "coefficient_source": "public JSON floats reencoded to exact binary64 projections, never claimed original typed words",
+    "exact_output_Fraction": {
+      "denominator": "positive reduced decimal string",
+      "numerator": "decimal string",
+      "type": "Fraction"
+    },
+    "interval_output": "type=strict.Interval with exact lo/hi",
+    "native_primal": "original list of unique name/value pairs",
+    "native_word_endianness": "16 lowercase hex digits, big endian",
+    "native_word_order": [
+      "w_minus",
+      "w_plus",
+      "x_minus",
+      "x_plus",
+      "v_minus",
+      "v_plus"
+    ],
+    "raw_input_JSON": "preserved unchanged; duplicate object keys rejected on interpretation",
+    "routing_bytes": 40,
+    "routing_dtype": "<f8",
+    "routing_shape": [
+      5
+    ],
+    "tuple_output": "type=tuple/items; distinct from original JSON lists"
+  },
+  "limitations": [
+    "no context log word in this input; do not guess -ln2",
+    "no full IEEE graph enclosure",
+    "no original typed coefficient recovery",
+    "no global future-control-domain claim",
+    "no actual critic epsilon or regret certificate",
+    "no hardware tariff calibration"
+  ],
+  "mandatory": [
+    "published input and all frozen source identities",
+    "unique JSON/native fields",
+    "16 exact six-word decodings and positive normalized laws",
+    "normalized support and signed increments",
+    "two square gates and uniform margin >=17/120",
+    "16 original whole-box Fraction certificates",
+    "coefficient projection bounds and original current fee projection",
+    "both fee rows and all16 static fees per row",
+    "same fees in baseline/shared",
+    "one-layer total e+r+13P+B<=7/20",
+    "fixed saved-child postfee and normalized row domains",
+    "four full strictly retained logsumexp returns",
+    "source/input unchanged after run"
+  ],
+  "nonblocking_boolean_diagnostics": [
+    "source-uniform multi-step c<=1/60 (preserve false)",
+    "fixed projected-coefficient polynomial gate F(-7/20+c)<=-7/20",
+    "raw row reference domain remains in nominal box"
+  ],
+  "outer_entry": "source/run_once.py",
+  "output": {
+    "archive": "ACTUAL.original.zip",
+    "archive_full_readback": "ARCHIVE_READBACK.json",
+    "check_prefix": "CHECKS_PREFIX.json",
+    "complete_input": "INPUT_RESULT.original.json",
+    "complete_return": "COMPLETE_AUDIT_RETURN.json",
+    "completed_prefix": "COMPLETED_PREFIX.json",
+    "counts": "ACTUAL_COUNTERS.json",
+    "failure": "FAILED.original.json",
+    "retained_file_prefix_index": "RETAINED_INDEX.json",
+    "root": "actual_v1",
+    "source_after_failure": "SOURCE_AFTER_FAILED.original.json",
+    "success": "RESULT.json"
+  },
+  "required_source_functions_are_not_called": [
+    "modal_finite_objective.evaluate_row",
+    "ModalNativeAdapter.forward",
+    "NativeClient.linearize",
+    "ndu_weighted_driver._solve_cubic",
+    "mm4_fees.per_row"
+  ],
+  "resources": {
+    "child_AS_bytes": 536870912,
+    "child_cpu_hard_seconds": 45,
+    "child_cpu_soft_seconds": 40,
+    "child_retained_output_cap_bytes": 33554432,
+    "child_wall_seconds": 55,
+    "outer_archive_and_postreadback_outside_child_wall": true,
+    "single_retained_file_cap_bytes": 8388608,
+    "source_only_no_actual_elapsed_claim": true
+  },
+  "retention_order": "retain complete original request/input; retain complete computed return and checks; then assert. First failure and completed prefix remain.",
+  "schema": "ndu.b2.saved-word-domain.protocol.v1",
+  "scope": "one bounded local audit of already-published B2 words; no model/native/targets or objective replay",
+  "source_entry": "source/experiment.py",
+  "source_preparation_only": {
+    "AST": true,
+    "audit_function_calls": 0,
+    "candidate_imports": 0,
+    "compile_builtin_without_exec": true,
+    "interval_function_calls": 0
+  },
+  "status": "SOURCE_ONLY_AWAITING_ROOT_SINGLE_ACTUAL_RUN",
+  "strict_dependency": {
+    "bytes": 10406,
+    "max_term_span": 64,
+    "outward_bits": 192,
+    "path": "dependencies/action_ce_intervals.py",
+    "series_terms": 64,
+    "sha256": "c5bdcc79d8f3de0c5a61bb7ed599642437dbdcdab62ed31d51e94d9759e96a37"
+  },
+  "unique_dependency_API_used": "action_ce_intervals.logsumexp_enclosure"
+}

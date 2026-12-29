@@ -1,0 +1,16 @@
+{
+  "host": "rog",
+  "executable": "/usr/bin/python3.14",
+  "args": [
+    "-I",
+    "-S",
+    "-B",
+    "-c",
+    "import ast,hashlib,json,os,pathlib\nos.umask(0o077)\np=pathlib.Path(\"/home/qian-qi/work/ndu-head-action-oracle-29c21622-20261225-v1/MODAL_RESOURCE_ALLOCATION_PACKET_V1.json\")\nraw=p.read_bytes()\nassert len(raw)==67587 and hashlib.sha256(raw).hexdigest()==\"677cdd9926a45be9dd34ab0f73499e49c1efa3c4a07bbb3cdff603d10983934d\"\nv=json.loads(raw);m=json.loads(v[\"files\"][\"MANIFEST.json\"]);r=pathlib.Path(\"/home/qian-qi/work/ndu-modal-resource-allocation-29c21622-20261226-v1\");r.mkdir(mode=0o700,exist_ok=False);rows=[]\nfor n,t in v[\"files\"].items():\n assert not n.startswith(\"/\") and all(x not in (\"\",\".\",\"..\") for x in n.split(\"/\"))\n b=t.encode();h=hashlib.sha256(b).hexdigest();d=m[\"files\"].get(n)\n if d:assert len(b)==d[\"bytes\"] and h==d[\"sha256\"]\n f=r/\"source\"/n;f.parent.mkdir(mode=0o700,parents=True,exist_ok=True)\n with f.open(\"xb\") as s:s.write(b);s.flush();os.fsync(s.fileno())\n assert f.read_bytes()==b\n active=n in m[\"active_python_files\"]\n if active:compile(ast.parse(b,filename=n),n,\"exec\",dont_inherit=True)\n rows.append({\"path\":n,\"bytes\":len(b),\"sha256\":h,\"AST_compile_only\":active})\no={\"schema\":\"ndu.modal-allocation.static-preparation.v1\",\"passed\":True,\"members\":rows,\"active_Python\":4,\"candidate_imports\":0,\"model_calls\":0,\"solver_calls\":0,\"bank_reads\":0,\"source_packet_sha256\":hashlib.sha256(raw).hexdigest(),\"normal_job\":os.environ.get(\"HEPTA_RUNTIME_JOB_ID\")}\nwith (r/\"STATIC_RESULT.json\").open(\"x\") as s:json.dump(o,s,sort_keys=True,indent=2);s.write(chr(10));s.flush();os.fsync(s.fileno())\nprint(json.dumps({k:v for k,v in o.items() if k!=\"members\"},sort_keys=True))\n"
+  ],
+  "idempotency_key": "ndu-modal-allocation-source-static-29c21622-20261226-v1",
+  "timeout_seconds": 60,
+  "cpu_quota_percent": 100,
+  "memory_max_bytes": 268435456,
+  "nice": 15
+}

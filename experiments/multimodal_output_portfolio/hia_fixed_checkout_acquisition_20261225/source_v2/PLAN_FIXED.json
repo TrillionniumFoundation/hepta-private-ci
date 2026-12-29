@@ -1,0 +1,131 @@
+{
+  "schema": "hepta.fixed-commit-acquisition.plan.v2",
+  "status": "SOURCE_ONLY_NOT_EXECUTED",
+  "target": {
+    "repository": "TrillionniumFoundation/Hepta",
+    "url": "https://github.com/TrillionniumFoundation/Hepta.git",
+    "commit": "efc25976cddc127aca6ec763aea404a723adc7e1",
+    "tree": "afcb128d7e718332bf4995105c331b1ed75b969c",
+    "tracked_files": 4515,
+    "tracked_bytes": 133077868,
+    "reviewed_base_sources": 8,
+    "symlinks_or_submodules": 0
+  },
+  "paths": {
+    "source": "PUBLISHED_SOURCE_DIRECTORY",
+    "repository": "/home/qian-qi/work/ndu-hia-efc259-clean-29c21622-20261225-v2/Hepta",
+    "evidence": "/home/qian-qi/work/ndu-hia-efc259-clean-29c21622-20261225-v2/first_acquisition_v2",
+    "archive": "/home/qian-qi/work/ndu-hia-efc259-clean-29c21622-20261225-v2/first_acquisition_v2.original.zip",
+    "receipt": "/home/qian-qi/work/ndu-hia-efc259-clean-29c21622-20261225-v2/first_acquisition_v2.receipt.json"
+  },
+  "invocation": {
+    "host": "rog",
+    "executable": "/usr/bin/python3.14",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "PUBLISHED_SOURCE_DIRECTORY/acquire_once.py",
+      "--commit",
+      "ACTUAL_ACQUISITION_SOURCE_COMMIT",
+      "--source-manifest",
+      "ACTUAL_SOURCE_MANIFEST_SHA256",
+      "--output",
+      "/home/qian-qi/work/ndu-hia-efc259-clean-29c21622-20261225-v2/first_acquisition_v2"
+    ],
+    "idempotency_key": "hia-efc259-isolated-acquisition-29c21622-20261225-v2",
+    "env": {}
+  },
+  "resources": {
+    "normal_host_timeout_seconds": 1860,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 1073741824,
+    "nice": 15,
+    "minimum_free_before_bytes": 1073741824,
+    "repository_plus_evidence_gate_bytes": 536870912,
+    "original_zip_admission_bytes": 538968064,
+    "max_directory_entries": 32768,
+    "individual_tracked_file_bytes": 16777216,
+    "cooperative_work_deadline_seconds_from_entry": 1800,
+    "child_poll_seconds": 0.5,
+    "own_group_kill_wait_seconds": 5,
+    "parent_io_hard_preemption": false,
+    "disk_quota_installed": false
+  },
+  "stages": [
+    "01_git_version",
+    "02_init",
+    "03_fetch",
+    "04_checkout",
+    "05_commit",
+    "06_head",
+    "07_tree",
+    "08_ls_tree",
+    "tracked byte verification and eight HIA base identities",
+    "09_status"
+  ],
+  "git_transport": {
+    "fetch_invocations_maximum": 1,
+    "depth": 1,
+    "tags": false,
+    "submodules": false,
+    "terminal_prompt": false,
+    "normal_system_credential_helpers_disabled": false,
+    "credential_or_remote_configuration_values_read": false,
+    "alternate_endpoints_or_fallbacks": false,
+    "retries_by_wrapper": 0,
+    "internal_git_transport_behavior": "Git's normal internal HTTPS/helper behavior belongs to this one process and elapsed budget; it is not separately counted as application attempts."
+  },
+  "identity": {
+    "base_python": "/usr/bin/python3.14",
+    "implementation": "CPython",
+    "version": "3.14.4",
+    "base_python_sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+    "git_binary": "Normal PATH resolution, real path and SHA captured before use and checked after use",
+    "runtime_job": "Preserve HEPTA_RUNTIME_JOB_ID, parent before/after equality, same job passed to each subprocess; no other HEPTA_* allowed.",
+    "git_environment": "Reject repository relocation and raw trace names without reading their values; keep ordinary system configuration/helpers; set noninteractive/no-lazy-fetch/no-replace/no-optional-locks controls."
+  },
+  "output_exists": "Refuse; never reuse, remove or rename a prior attempt.",
+  "pass_requires": [
+    "all nine selected Git invocations exit 0 and preserve streams/return records",
+    "raw commit object hash, exact HEAD and exact tree",
+    "all 4515 paths with expected modes and per-file Git SHA1; 133077868 bytes; independent SHA256 manifest",
+    "no unexpected checkout files; eight pinned base identities; empty final porcelain",
+    "unchanged parent job and base interpreter; unchanged Git executable",
+    "no finalization errors, exact complete original ZIP and receipt",
+    "root separately observes actual h exit 0 and complete durable logs"
+  ],
+  "no_hepta_or_z3_imports": true,
+  "no_solver_or_native_calls": true,
+  "no_existing_repository_or_ref_mutations": true,
+  "no_shared_runtime_or_auth_guard_changes": true,
+  "success_scope": "An isolated shallow Git checkout and its actual byte identities. No HIA environment capture, patch application, compiler/SMT/native qualification or authority follows automatically.",
+  "execution_performed": false,
+  "previous_attempt": {
+    "source_commit": "4bf0efd98e127f967fa19c9b43bbd3c56bedee36",
+    "source_manifest_sha256": "c111632386f3fbad68488c75ee1474c8333728fa76c26728dba3606af7fd96b2",
+    "job_id": "1a2b0772ae5-d253-2bdcc",
+    "stage": "03_fetch",
+    "child_returncode": -9,
+    "recorded_fetch_wall_seconds": 269.9614200599026,
+    "recorded_work_wall_seconds": 270.01276976405643,
+    "work_completed": false,
+    "partial_pack_bytes_reported_by_parent": 20832255,
+    "pack_trailer_match_reported_by_parent": false,
+    "prior_directory_read_or_reused_by_candidate": false
+  },
+  "resource_revision": {
+    "type": "prospective_new_bounded_acquisition_after_known_failure",
+    "new_task_directory": true,
+    "new_evidence_directory": true,
+    "new_key": true,
+    "wrapper_retry_count": 0,
+    "normal_https_url_and_fixed_sha_unchanged": true,
+    "full_tracked_tree_verification_unchanged": true,
+    "work_budget_is_maximum_not_deliberate_wait": true,
+    "ordinary_hard_host_timeout_required": true,
+    "maximum_inferred_transfer_time_claimed": false,
+    "pack_or_auth_policy_recovery_attempted": false,
+    "scientific_run": false
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "account": "qiqian",
+  "activation": {
+    "decisions": [
+      {
+        "bytes": 838,
+        "path": "/home/qian-qi/.hepta-ndu-work/readiness-release-29c21622-v2/operator_activate_v1/step_0_colab_map.DECISION.json",
+        "sha256": "a8c64f08203f0cfc07ef9ecaf3221e686a8b650c58a41e61ddf840b85ff1f39b"
+      },
+      {
+        "bytes": 837,
+        "path": "/home/qian-qi/.hepta-ndu-work/readiness-release-29c21622-v2/operator_activate_v1/step_1_kaggle_wrapper.DECISION.json",
+        "sha256": "b29d21b7f728db5a8a0b515d7476ca4bb167384c69e9fac85f3c1bce663e0061"
+      },
+      {
+        "bytes": 830,
+        "path": "/home/qian-qi/.hepta-ndu-work/readiness-release-29c21622-v2/operator_activate_v1/step_2_compute_wrapper.DECISION.json",
+        "sha256": "53f3dd745464ee684117fd7c95768abf76aad7b214d1b8f10e5bac026932cd18"
+      }
+    ],
+    "index_sha256": "12623874df85d6f5b9b6eadfc9c1f68d0d1033632393a9bb1e55a2bf9730e363"
+  },
+  "canonical_checks": {
+    "new_envelope_and_control_verified": true,
+    "normal_colab_validator_unchanged": true,
+    "scientific_job_registry_unchanged": true,
+    "sunfo_shadow_activated": false
+  },
+  "command": [
+    "/home/qian-qi/.local/bin/hepta-compute",
+    "evaluate",
+    "--provider",
+    "kaggle",
+    "--account",
+    "qiqian",
+    "--accelerator",
+    "T4",
+    "--timeout",
+    "20",
+    "--json"
+  ],
+  "local_child_timeout_seconds": 210,
+  "no_allocation_plan_execute_or_authorize_subcommand": true,
+  "normal_cli_invocations_planned": 1,
+  "provider": "kaggle",
+  "provider_requests_inside_normal_cli": "not instrumented; retain actual normal response",
+  "qualification": {
+    "archive": {
+      "all_members_sha_crc_verified": true,
+      "bytes": 360943,
+      "file_manifest_sha256": "83f1d7883978498b0cd706cbdfeae484b693157ac846ec7c113cc308183bb7d4",
+      "members": 90,
+      "path": "/home/qian-qi/work/ndu-cloud-readiness-offline26-29c21622-20261226-v3/first_offline_qualification_v3.original.zip",
+      "sha256": "5e60e9fe2f48eb30ffacdc7ca8860d1c7f36e5e2ce8dc625c11c890285623c44"
+    },
+    "controls_sha256": "1384d5449b7ada4032119d30aa55606957df90457c869639ed3d53e985af2084",
+    "job_id": "1a2b26b6f4b-d253-2f7c3",
+    "new_qualifications_executed": 0,
+    "passed": true,
+    "read_scope": "all fixed original outputs/source and full archive; original normal tool transcript",
+    "receipt_sha256": "1dd381baad143dc06d1a1780cfeeda0ad6f16999f973efc040942f530dbcc611",
+    "schema": "cloud-readiness-release.qualification-admission.v1",
+    "source_commit": "0353f9214a0a47deb42d509587ecbeafa4a1dd6e",
+    "source_manifest_sha256": "03c0e44789470d493c7fe302f9bb62d76337087ca7139f9ef7a747dfb2062786",
+    "validation": {
+      "assertions": 26,
+      "case_bytes": 7312,
+      "case_sha256": "29a186d8954bf721f04cb3eb262b687db05ce7492be2a9609eb4bbd56ee03f1d",
+      "guard_sha256": "f48ca79e9d0dae8cb7636b38f26167bef91a276f292b6c91c4b7345e15cebcea",
+      "passed": true,
+      "raw_bytes": 20528,
+      "raw_records": 64,
+      "raw_sha256": "f7eb0cc54ba477064e2601a56a6724de3037f284eb6cb579273c7bc960b36959",
+      "result_sha256": "f2e8f216bad74a643072e1692ebe48c9530b4cd7d0ac35830903efb8db629096",
+      "scope": "No provider/credential/model call; synthetic actual source branches only"
+    }
+  },
+  "requested_compute_timeout_seconds": 20,
+  "requested_timeout_is_not_network_timeout": true,
+  "schema": "cloud-readiness-release.observation-intent.v1",
+  "source_admission": {
+    "members": 32,
+    "payload_bytes": 676652,
+    "python": "/usr/bin/python3.14",
+    "python_sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+    "source_manifest_sha256": "703fa21e2f6fdf0a95e973780b5fc97ce498d25b15b3548c5c2c99f9418aba8d"
+  },
+  "source_publication": {
+    "bytes": 12454,
+    "commit": "06b73b07b259e05abd5a31918d618bf9b7368909",
+    "members": 32,
+    "path": "/home/qian-qi/.hepta-ndu-work/readiness-release-29c21622-v2/ROOT_ACTUAL_SOURCE_PUBLICATION.json",
+    "sha256": "b3cdbb1c3447054902fa7847e276b9bdc9062d55fc9d237275b1891f089b3021",
+    "tree": "539cb2e92b8b34d198ce11cebbd8f6013eae7b5d"
+  }
+}

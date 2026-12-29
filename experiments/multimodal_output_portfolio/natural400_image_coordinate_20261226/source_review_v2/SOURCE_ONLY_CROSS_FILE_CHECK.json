@@ -1,0 +1,132 @@
+{
+  "schema": "natural400.image-interval.source-only-cross-file.v1",
+  "source_packet": {
+    "blob": "12fa24b752b3ebd16dc87ecd642d3d28af3dee7a",
+    "bytes": 195586,
+    "sha256": "fc4e0fef152459c757ca2b99dab26367dd0cbb9dce253dabeb79d2b44ec0ec50"
+  },
+  "science_manifest": "c774e903ccf817e5e8907e32de2cacc93e462f9b4b86444033af31dc807d08bd",
+  "executor_manifest": "d3d2b23a77e3e842f0fe411d6be34b5a2c8b6f24818bfbfad08ecaf582050ae4",
+  "unchanged_numeric": [
+    {
+      "path": "image_coordinate_proposal.py",
+      "bytes": 6708,
+      "sha256": "fd10f0503dfd086ff046cc0ecf881cd5f55282d194b27623b12ec1d79a080d23",
+      "old_equal": true
+    },
+    {
+      "path": "image_coordinate_exact_gate.py",
+      "bytes": 9022,
+      "sha256": "fb3a6d96f17f70dcc4cebff8d25b621261ec249096cc4ed7822ebce8fd7cfa8e",
+      "old_equal": true
+    },
+    {
+      "path": "constant_image_proposal.py",
+      "bytes": 8174,
+      "sha256": "24d5470e9961d336b15e628be65fe29df9d82ddd93318af2baf9b22305185844",
+      "old_equal": true
+    }
+  ],
+  "unchanged_shared": [
+    {
+      "path": "n4_fraction.py",
+      "bytes": 1613,
+      "sha256": "8eb130654e92ad3012ccdb9572a9309fd3bbae7a99a70507e5f6a433fa137d76",
+      "parent_equal": true
+    },
+    {
+      "path": "n4_return_pack.py",
+      "bytes": 17404,
+      "sha256": "546e9e7c333390ac4178df550b032c7be82546d32452e1465b17107370a05467",
+      "parent_equal": true
+    },
+    {
+      "path": "n4_retention.py",
+      "bytes": 12140,
+      "sha256": "60b5286077a48423911509bfcd794163d6af18446bebdc8bf879cf1a939f123c",
+      "parent_equal": true
+    },
+    {
+      "path": "n4_return_reader.py",
+      "bytes": 9391,
+      "sha256": "579744e745e5f47e319bd9bf42c03d38393c9267074f25cbb9b175ff14c49426",
+      "parent_equal": true
+    },
+    {
+      "path": "checked_io.py",
+      "bytes": 1306,
+      "sha256": "cf126a27e0f37453c0aa35fcb4568e100514c3eab722c01a899f32504a9ff099",
+      "parent_equal": true
+    },
+    {
+      "path": "outer_support.py",
+      "bytes": 4986,
+      "sha256": "605b7d68c39c11e649be7ccf805d03ff5065a862b9657f8c4103df5abd9d9e3f",
+      "parent_equal": true
+    },
+    {
+      "path": "natural400_identity.py",
+      "bytes": 2837,
+      "sha256": "67cf67bf0fef38f951a7c7c4ee0d20649b8fb4c2f03926dbbcb260dfdfc8b00a",
+      "parent_equal": true
+    },
+    {
+      "path": "natural400_runtime.py",
+      "bytes": 7450,
+      "sha256": "860a2b52090331176e5c2ee049f3ea592a870c0458c6002eb22eff4dc0a1f328",
+      "parent_equal": true
+    },
+    {
+      "path": "ENVIRONMENT_LOCK.json",
+      "bytes": 1655,
+      "sha256": "f4dad2ad7e3b1de61b7ce9aef7555621c2d16a2bc007bed6ec3e885c5a4250f1",
+      "parent_equal": true
+    }
+  ],
+  "static_checks": {
+    "science_member_map": true,
+    "executor_member_map": true,
+    "source_in_plan": true,
+    "resources_match": true,
+    "child_protocol_schema": true,
+    "outer_plan_schema": true,
+    "fixed18_names": true,
+    "shared_success_gate": true,
+    "all_frozen_imports_present": true,
+    "no_model_imports_in_admitted_list": true,
+    "source_bounded_flat": true
+  },
+  "planned_counts": {
+    "cases": 18,
+    "direct_exp_invocations": 12,
+    "direct_exp_returns": 5,
+    "gate_invocations": 6,
+    "gate_returns": 4,
+    "expected_error_cases": 9,
+    "reference_calls": 5,
+    "reference_returns": 5,
+    "dyadic_prefixes": 138,
+    "complete_math_answers_in_prefixes": 136,
+    "partial_math_prefixes": 2,
+    "aggregate_prefixes": 6,
+    "directed_divisions_attempted": 9428,
+    "directed_divisions_returned": 9428,
+    "series_stages_returned": 4354,
+    "nested_enclosures_requested": 131,
+    "nested_enclosures_returned": 130,
+    "all_enclosure_entries_derived": 143,
+    "all_enclosure_returns_derived": 135,
+    "keep_calls_before_summary": 199,
+    "keep_calls_after_final_assertion": 201
+  },
+  "actual_preparation": {
+    "AST": 0,
+    "imports": 0,
+    "qualifications": 0,
+    "new_h_jobs": 0,
+    "bank_reads": 0,
+    "models": 0,
+    "branch_mutations": 0
+  },
+  "limits": "This is static source/metadata consistency, not a runtime PASS. The first attempt still requires actual Git publication, static materialization and normal process admission."
+}

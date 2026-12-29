@@ -1,0 +1,49 @@
+--- composed_v1/source/run_once.py
++++ split_v2/source/run_once.py
+@@ -101,7 +101,7 @@
+         raise ValueError('explicit published source manifest binding')
+     mf = parse(mfraw)
+     members = mf['members']
+-    if mf['schema'] != 'ndu.q13-composed.source-manifest.v1' or mf['member_count'] != len(members) or not 0 < len(members) <= 128:
++    if mf['schema'] != 'ndu.q13-split-metadata.source-manifest.v2' or mf['member_count'] != len(members) or not 0 < len(members) <= 128:
+         raise ValueError('bounded source manifest schema')
+     seen = set()
+     for row in members:
+@@ -224,7 +224,7 @@
+         resource.setrlimit(resource.RLIMIT_AS, (512 << 20, 512 << 20))
+         resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
+         resource.setrlimit(resource.RLIMIT_FSIZE, (32 << 20, 32 << 20))
+-        save(out, 'REQUEST.json', {'schema': 'ndu.q13-composed.once-request.v1', 'argv': list(sys.argv),
++        save(out, 'REQUEST.json', {'schema': 'ndu.q13-split-metadata.once-request.v2', 'argv': list(sys.argv),
+              'source_manifest_sha256': expected_sha, 'source_root': str(root), 'binding_path': str(binding_path),
+              'work_seconds': 55, 'total_wall_seconds': 70, 'cpu_soft_hard_seconds': [55, 60],
+              'AS_bytes': 512 << 20, 'raw_bytes': RAW_CAP, 'archive_bytes': ARCHIVE_CAP,
+@@ -240,7 +240,7 @@
+         save(out, 'BINDING.original.json', binding_raw, raw=True)
+         binding = parse(binding_raw)
+         if (set(binding) != {'schema', 'authorized_saved_metadata_extraction', 'new_hia_or_model_execution_authorized', 'source_manifest_sha256', 'fixed_input', 'note'}
+-                or binding['schema'] != 'ndu.q13-composed.extraction-binding.v1'
++                or binding['schema'] != 'ndu.q13-split-metadata.binding.v2'
+                 or binding['authorized_saved_metadata_extraction'] is not True
+                 or binding['new_hia_or_model_execution_authorized'] is not False
+                 or binding['source_manifest_sha256'] != expected_sha):
+@@ -249,8 +249,8 @@
+         if source_inventory(copied_root, expected_sha) != before:
+             raise ValueError('complete execution source-copy identity')
+         sys.path.insert(0, str(copied_root / 'source'))
+-        from compose_saved import run
+-        result = run(copied_root, binding, out / 'extract', started + 55)
++        from split_saved import run
++        result = run(copied_root, binding, out / 'role_map', started + 55)
+         save(out, 'EXTRACTION_RESULT.json', result)
+         if result['passed'] is not True:
+             raise ValueError('metadata extraction failed; see complete original return')
+@@ -287,7 +287,7 @@
+         partial = Path(str(out) + '.original.zip.partial')
+         preservation = {'passed': False, 'error': late_errors[-1], 'partial_path': str(partial) if partial.exists() else None}
+     signal.setitimer(signal.ITIMER_REAL, 0)
+-    receipt = {'schema': 'ndu.q13-composed.once-receipt.v1', 'passed': passed and primary is None and not late_errors,
++    receipt = {'schema': 'ndu.q13-split-metadata.once-receipt.v2', 'passed': passed and primary is None and not late_errors,
+                'error': primary, 'late_errors': late_errors, 'process': process, 'preservation': preservation,
+                'source_manifest_sha256': expected_sha, 'total_wall_seconds': time.monotonic()-started,
+                'extraction_passed': result is not None and result.get('passed') is True,

@@ -1,0 +1,17 @@
+[package]
+name = "codex-hepta-bounded-numeric-worker-proposal"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+codex-hepta-types = { path = "../hepta-types" }
+libc = "=0.2.186"
+
+[lib]
+path = "src/lib.rs"
+doctest = false
+
+[[test]]
+name = "worker_integration"
+path = "tests/worker_integration.rs"

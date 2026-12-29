@@ -1,0 +1,92 @@
+{
+  "CLI_checks": 4,
+  "CLI_records": [
+    {
+      "exit_code": 0,
+      "last_stderr_line": null,
+      "name": "freeze creates bound output packet",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_seconds": 0.09335977099908632,
+      "whole_child_CPU_seconds": 0.091361
+    },
+    {
+      "exit_code": 0,
+      "last_stderr_line": null,
+      "name": "score consumes unmodified freeze CLI output",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_seconds": 0.08568824599933578,
+      "whole_child_CPU_seconds": 0.08505199999999999
+    },
+    {
+      "exit_code": 1,
+      "last_stderr_line": "ValueError: freeze cannot open quality inputs",
+      "name": "freeze refuses quality path before opening it",
+      "stderr_sha256": "e1e5a4c5ab23a3f922ac4abdcd043a71afa791cce8698f288ba387a1328bb2f4",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_seconds": 0.07721120000132942,
+      "whole_child_CPU_seconds": 0.07614200000000002
+    },
+    {
+      "exit_code": 1,
+      "last_stderr_line": "ValueError: frozen cohort came from a different evaluator source",
+      "name": "score refuses altered freeze implementation identity",
+      "stderr_sha256": "078a4e36bfd4efb97c0696c2704d32c4183a35b1315e1ce927c2031aa521cdd2",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_seconds": 0.06542263099981938,
+      "whole_child_CPU_seconds": 0.06352200000000002
+    }
+  ],
+  "CPU_scope": "harness CPU excludes four CLI children, separately recorded",
+  "actual_Laya_records": 0,
+  "functional_check_names": [
+    "fixed earliest three and budget",
+    "overlapping support stays one dependence component",
+    "freeze is deterministic",
+    "freeze refuses quality field",
+    "incomplete ancestry ledger",
+    "missing actual parent parameter used by task",
+    "ACT cannot borrow PRICE label semantics",
+    "complete input mismatch",
+    "future-known input",
+    "changed target horizon",
+    "duplicate source row key",
+    "duplicate JSON key",
+    "nonfinite JSON",
+    "exposed_row_identity",
+    "exposed_raw_input",
+    "exposed_complete_model_input",
+    "exposed_source_event",
+    "support overlap exclusion",
+    "different row ids do not bypass input deduplication",
+    "fit completion is strict",
+    "immature labels excluded",
+    "exact raw Brier gain",
+    "retain adverse fixed calibration outcome",
+    "no independence or promotion claim",
+    "missing paired output",
+    "failed output is not silently dropped",
+    "other model output",
+    "other complete input",
+    "duplicate output",
+    "NaN probability",
+    "invalid probability mass",
+    "post-freeze target change",
+    "post-freeze cohort change"
+  ],
+  "functional_checks": 33,
+  "harness_CPU_seconds": 0.067019157,
+  "new_GPU_calls": 0,
+  "new_model_calls": 0,
+  "new_worlds": 0,
+  "schema": "hepta.wsp.paired-price-final-qualification.v1",
+  "source_pins": {
+    "paired_price_replay.py": "b32b353d7732b1ebdb7f0bc654cafcd93085b62b8005eddd6e0c79614474c3c9",
+    "qualify_pairing_cli.py": "e98edb9af165b9c97deaa432f859688141d1bb3c728088b725539c3a11edeec3",
+    "qualify_pairing_contract.py": "aea170489d92484e6281735a1f7fd3b363accc7ea93d17b804a07bf70c598554"
+  },
+  "status": "passed",
+  "synthetic_records": 4,
+  "wall_seconds": 0.3841667189990403
+}

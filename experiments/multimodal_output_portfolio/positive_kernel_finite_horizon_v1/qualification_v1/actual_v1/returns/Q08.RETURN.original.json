@@ -1,0 +1,297 @@
+{
+  "items": [
+    [
+      "requested_refusals",
+      {
+        "items": [
+          {
+            "items": [
+              [
+                "expected_error",
+                "TypeError"
+              ],
+              [
+                "name",
+                "float_error"
+              ]
+            ],
+            "type": "dict"
+          },
+          {
+            "items": [
+              [
+                "expected_error",
+                "ValueError"
+              ],
+              [
+                "name",
+                "unnormalized_kernel"
+              ]
+            ],
+            "type": "dict"
+          },
+          {
+            "items": [
+              [
+                "expected_error",
+                "ValueError"
+              ],
+              [
+                "name",
+                "Stop_nonzero_sensitivity"
+              ]
+            ],
+            "type": "dict"
+          },
+          {
+            "items": [
+              [
+                "expected_error",
+                "ValueError"
+              ],
+              [
+                "name",
+                "kernel_dimension"
+              ]
+            ],
+            "type": "dict"
+          },
+          {
+            "items": [
+              [
+                "expected_error",
+                "ValueError"
+              ],
+              [
+                "name",
+                "uniform_length"
+              ]
+            ],
+            "type": "dict"
+          },
+          {
+            "items": [
+              [
+                "expected_error",
+                "ValueError"
+              ],
+              [
+                "name",
+                "lambda_above_one"
+              ]
+            ],
+            "type": "dict"
+          }
+        ],
+        "type": "tuple"
+      }
+    ],
+    [
+      "actual_calls",
+      {
+        "items": [
+          {
+            "items": [
+              [
+                "ordinal",
+                16
+              ],
+              [
+                "label",
+                "Q08:float_error"
+              ],
+              [
+                "role",
+                "action_error"
+              ],
+              [
+                "status",
+                "raised"
+              ],
+              [
+                "error_type",
+                "TypeError"
+              ],
+              [
+                "message",
+                "action error operand must be an explicit exact Fraction"
+              ],
+              [
+                "traceback",
+                "Traceback (most recent call last):\n  File \"/workspace/scratch/29c21622cfa1/ndu_finite_horizon_qualification_v1/source/experiment.py\", line 68, in call\n    value = fn(*args, **kwargs)\n            ^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/29c21622cfa1/ndu_finite_horizon_qualification_v1/source/error_bounds.py\", line 27, in action_error\n    _fraction(value, \"action error operand\")\n  File \"/workspace/scratch/29c21622cfa1/ndu_finite_horizon_qualification_v1/source/error_bounds.py\", line 13, in _fraction\n    raise TypeError(name + \" must be an explicit exact Fraction\")\nTypeError: action error operand must be an explicit exact Fraction\n"
+              ]
+            ],
+            "type": "dict"
+          },
+          {
+            "items": [
+              [
+                "ordinal",
+                17
+              ],
+              [
+                "label",
+                "Q08:unnormalized_kernel"
+              ],
+              [
+                "role",
+                "backward"
+              ],
+              [
+                "status",
+                "raised"
+              ],
+              [
+                "error_type",
+                "ValueError"
+              ],
+              [
+                "message",
+                "Exact positive normalized kernel required"
+              ],
+              [
+                "traceback",
+                "Traceback (most recent call last):\n  File \"/workspace/scratch/29c21622cfa1/ndu_finite_horizon_qualification_v1/source/experiment.py\", line 68, in call\n    value = fn(*args, **kwargs)\n            ^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/29c21622cfa1/ndu_finite_horizon_qualification_v1/source/error_bounds.py\", line 121, in backward\n    _validate_action(action, len(optimal[t + 1]))\n  File \"/workspace/scratch/29c21622cfa1/ndu_finite_horizon_qualification_v1/source/error_bounds.py\", line 75, in _validate_action\n    raise ValueError(\"Exact positive normalized kernel required\")\nValueError: Exact positive normalized kernel required\n"
+              ]
+            ],
+            "type": "dict"
+          },
+          {
+            "items": [
+              [
+                "ordinal",
+                18
+              ],
+              [
+                "label",
+                "Q08:Stop_nonzero_sensitivity"
+              ],
+              [
+                "role",
+                "backward"
+              ],
+              [
+                "status",
+                "raised"
+              ],
+              [
+                "error_type",
+                "ValueError"
+              ],
+              [
+                "message",
+                "Stop has no continuation dependence"
+              ],
+              [
+                "traceback",
+                "Traceback (most recent call last):\n  File \"/workspace/scratch/29c21622cfa1/ndu_finite_horizon_qualification_v1/source/experiment.py\", line 68, in call\n    value = fn(*args, **kwargs)\n            ^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/29c21622cfa1/ndu_finite_horizon_qualification_v1/source/error_bounds.py\", line 121, in backward\n    _validate_action(action, len(optimal[t + 1]))\n  File \"/workspace/scratch/29c21622cfa1/ndu_finite_horizon_qualification_v1/source/error_bounds.py\", line 65, in _validate_action\n    raise ValueError(\"Stop has no continuation dependence\")\nValueError: Stop has no continuation dependence\n"
+              ]
+            ],
+            "type": "dict"
+          },
+          {
+            "items": [
+              [
+                "ordinal",
+                19
+              ],
+              [
+                "label",
+                "Q08:kernel_dimension"
+              ],
+              [
+                "role",
+                "backward"
+              ],
+              [
+                "status",
+                "raised"
+              ],
+              [
+                "error_type",
+                "ValueError"
+              ],
+              [
+                "message",
+                "Kernel must cover the entire next state layer"
+              ],
+              [
+                "traceback",
+                "Traceback (most recent call last):\n  File \"/workspace/scratch/29c21622cfa1/ndu_finite_horizon_qualification_v1/source/experiment.py\", line 68, in call\n    value = fn(*args, **kwargs)\n            ^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/29c21622cfa1/ndu_finite_horizon_qualification_v1/source/error_bounds.py\", line 121, in backward\n    _validate_action(action, len(optimal[t + 1]))\n  File \"/workspace/scratch/29c21622cfa1/ndu_finite_horizon_qualification_v1/source/error_bounds.py\", line 71, in _validate_action\n    raise ValueError(\"Kernel must cover the entire next state layer\")\nValueError: Kernel must cover the entire next state layer\n"
+              ]
+            ],
+            "type": "dict"
+          },
+          {
+            "items": [
+              [
+                "ordinal",
+                20
+              ],
+              [
+                "label",
+                "Q08:uniform_length"
+              ],
+              [
+                "role",
+                "uniform_bounds"
+              ],
+              [
+                "status",
+                "raised"
+              ],
+              [
+                "error_type",
+                "ValueError"
+              ],
+              [
+                "message",
+                "One bound for every time layer"
+              ],
+              [
+                "traceback",
+                "Traceback (most recent call last):\n  File \"/workspace/scratch/29c21622cfa1/ndu_finite_horizon_qualification_v1/source/experiment.py\", line 68, in call\n    value = fn(*args, **kwargs)\n            ^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/29c21622cfa1/ndu_finite_horizon_qualification_v1/source/error_bounds.py\", line 167, in uniform_bounds\n    raise ValueError(\"One bound for every time layer\")\nValueError: One bound for every time layer\n"
+              ]
+            ],
+            "type": "dict"
+          },
+          {
+            "items": [
+              [
+                "ordinal",
+                21
+              ],
+              [
+                "label",
+                "Q08:lambda_above_one"
+              ],
+              [
+                "role",
+                "uniform_bounds"
+              ],
+              [
+                "status",
+                "raised"
+              ],
+              [
+                "error_type",
+                "ValueError"
+              ],
+              [
+                "message",
+                "Contractive or nonexpansive layer sensitivity"
+              ],
+              [
+                "traceback",
+                "Traceback (most recent call last):\n  File \"/workspace/scratch/29c21622cfa1/ndu_finite_horizon_qualification_v1/source/experiment.py\", line 68, in call\n    value = fn(*args, **kwargs)\n            ^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/29c21622cfa1/ndu_finite_horizon_qualification_v1/source/error_bounds.py\", line 173, in uniform_bounds\n    raise ValueError(\"Contractive or nonexpansive layer sensitivity\")\nValueError: Contractive or nonexpansive layer sensitivity\n"
+              ]
+            ],
+            "type": "dict"
+          }
+        ],
+        "type": "tuple"
+      }
+    ]
+  ],
+  "type": "dict"
+}

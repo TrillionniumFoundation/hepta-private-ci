@@ -1,0 +1,88 @@
+{
+  "schema": "hepta.walsh.global-rank.independent-review.v1",
+  "status": "NO_BLOCKING_FINDING_WITHIN_STATED_DOMAIN",
+  "source": {
+    "host": "desktop",
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-native-c0-integration-20261226-v1/WALSH_GLOBAL_RANK_AND_CONDITIONING_ROOT_V1_ZH.md",
+    "bytes": 4247,
+    "sha256": "cac3cd77db2c6575677d5f5b7f4bfccadf39c796aa368ab79bc88624f965ec31",
+    "version": "2050:18551684:4247:1798312585982704121:1798312586390147614",
+    "full_text_read": true
+  },
+  "timing": "Independent source/theorem review before this profile numerical qualification; no numerical execution in this review.",
+  "fixed_domain": {
+    "embedding": "Four nonzero fixed-radius Euclidean spheres S^767(r_m), r_m>0.",
+    "missing": "Held fixed. No missing-coordinate directions added to this rank claim.",
+    "parameters": "A single fixed smooth map; model/initial-field parameters fixed while differentiating input.",
+    "output": "392 independent interior state coordinates: one boundary and48 free probabilities per cell."
+  },
+  "checks": [
+    {
+      "topic": "Global obstruction",
+      "finding": "Correct. Compact boundaryless domain gives an attained maximum of the first real coordinate. Its full tangent differential vanishes there, so rank<=391. This is not an obstruction to full rank on a neighborhood or to almost-everywhere full rank."
+    },
+    {
+      "topic": "Walsh geometry",
+      "finding": "Correct. Natural row order0:391 and first3072 columns give Ae Ae^T=3/4 I. Orthogonal tangent projection is Pe=I-E D^-1 E^T, with D>0; G=3/4 I-C D^-1 C^T and K=D-4/3 C^T C are PSD and their strict-PD conditions agree."
+    },
+    {
+      "topic": "Anchor constants",
+      "details": {
+        "local_anchor_index": 767,
+        "low9_bit_columns": [
+          255,
+          511,
+          255,
+          511
+        ],
+        "column_norm_squared": "392/4096",
+        "cross_type_inner_product": "120/4096",
+        "nonzero_normalized_Gram_eigenvalues": [
+          "1/4",
+          "17/128"
+        ],
+        "normalized_K_eigenvalues": [
+          "2/3",
+          "79/96",
+          "1",
+          "1"
+        ],
+        "det_K_coefficient": "79/144"
+      },
+      "finding": "Correct for every positive choice of four radii; determinant includes product_m r_m^2."
+    },
+    {
+      "topic": "Almost-everywhere rank",
+      "finding": "Correct. Stereographic projection with pole -r_m u includes the +r_m u anchor; excluded polar sets have zero product-sphere volume. detK becomes a rational function with positive denominator and a numerator polynomial nonzero at that anchor. The polynomial zero set has Lebesgue measure zero, and chart volume has a smooth density. Since K is PSD, nonzero determinant implies PD."
+    },
+    {
+      "topic": "Strict spectral margin",
+      "finding": "Correct. K-delta D>0, 0<delta<1 implies (CD^-1/2)^T(CD^-1/2)<(3/4)(1-delta)I, hence G>(3/4)delta I. Thus the smallest of392 row singular values in an orthonormal Euclidean tangent basis is strictly larger than sqrt(3delta/4). The normal null directions are excluded."
+    },
+    {
+      "topic": "Reference-logit softmax",
+      "finding": "Correct. For the48 free probabilities, (sum p_i v_i)^2<=(1-p_ref)sum p_i v_i^2 gives the principal Jacobian bound >=p_ref p_min I. Finite logits imply positivity in the stated real-arithmetic argument."
+    },
+    {
+      "topic": "Lambda1 full-map bound",
+      "finding": "Correct. At all lambda=1, the latent-to-independent-state Jacobian is block diagonal with positive sigmoid boundary derivatives and the48-dimensional softmax principal blocks. Multiplication by the diagonal gains gives sigma_min(dF|T)>beta*g_min*sqrt(3delta/4). This does not establish the same result at intermediate lambda."
+    },
+    {
+      "topic": "Uniform boxes",
+      "finding": "Correct for unit embeddings and missing in[0,1]^4: each embedding block contributes at most sqrt3/4 to one projection coordinate and missing contributes at most1/16. Thus |u|<=sqrt3+1/16 and |latent|<=L=4sqrt3+17/4. The stated reference/free probability and softmax spectrum lower bounds follow."
+    }
+  ],
+  "explicit_interpretation": [
+    "The spectral inequality concerns the independent392-coordinate Euclidean chart. It is also a lower bound after adding the remaining probability coordinates to the output norm; it is not a coordinate-free conditioning claim under arbitrary rescaling.",
+    "The almost-everywhere theorem is relative to product Riemannian volume. A discrete or lower-dimensional encoder image can concentrate on the singular set.",
+    "Rank392 does not imply that parameters of the frozen encoder can realize all these input tangent directions.",
+    "An exact K margin can be reused only with its bound projection, embedding words/radii and declared margin; the downstream beta and gain bounds must still refer to the current owner.",
+    "All inequalities here are real-arithmetic statements. They do not certify arbitrary F64/BLAS conditioning, hardcodec gradients or task-quality improvement.",
+    "No revision of the4247-byte theorem or frozen23 source/executor files is requested."
+  ],
+  "additional_explicit_bound": "Under the unit/box conditions at lambda1, a usable uniform beta lower bound is min(SPAN*exp(-L)/(1+exp(-L))^2, exp(-L)/(1+48exp(L))^2). This is an algebraic restatement, not a new numerical evaluation.",
+  "new_model_or_solver_calls": 0,
+  "new_numeric_qualification_calls": 0,
+  "new_bank_target_eval_reads": 0,
+  "Git_ref_changes": 0
+}

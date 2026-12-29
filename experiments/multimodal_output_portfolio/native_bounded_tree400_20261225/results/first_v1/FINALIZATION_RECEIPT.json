@@ -1,0 +1,56 @@
+{
+  "bazel_lock_update_required": false,
+  "binary_unchanged": true,
+  "cargo_lock_unchanged": true,
+  "diff_sha256": "3ad9450b47daae80781003c9fcd31223174d7803e7c499feca78591d389f7389",
+  "final_manifest_sha256": "9c255c3f575ada26e209af86db24ca86820950dfb1272b2109b62c17145b502c",
+  "new_dependencies": false,
+  "retested_after_fix_fmt": false,
+  "steps": [
+    {
+      "command": [
+        "just",
+        "fix",
+        "--locked",
+        "--offline",
+        "-p",
+        "codex-hepta-neuron",
+        "--lib",
+        "--example",
+        "hcsn_qvi_tree400_probe"
+      ],
+      "exit_code": 0,
+      "finished_utc": "2026-12-25T16:58:42.227556+00:00",
+      "label": "scoped_fix",
+      "started_utc": "2026-12-25T16:58:29.713040+00:00",
+      "stderr": {
+        "bytes": 2215,
+        "sha256": "77846cdbe74b06131dff36705a07e4ca0d8b00893255239e03cbf2357501ae2b"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "wall_seconds": 12.514544327976182
+    },
+    {
+      "command": [
+        "just",
+        "fmt"
+      ],
+      "exit_code": 0,
+      "finished_utc": "2026-12-25T16:58:42.508743+00:00",
+      "label": "scoped_fmt",
+      "started_utc": "2026-12-25T16:58:42.233190+00:00",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "wall_seconds": 0.2755816010758281
+    }
+  ]
+}

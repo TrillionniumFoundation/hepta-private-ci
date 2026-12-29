@@ -1,0 +1,30 @@
+--- read_saved_originals.py
++++ read_saved_originals_v2.py
+@@ -31,7 +31,7 @@
+     typed_counts['visited']+=1
+     if type(v) is dict:
+         keys=set(v)
+-        if keys=={'fraction'}:
++        if keys=={'fraction'} and type(v['fraction']) is list:
+             n,d=v['fraction']
+             if type(n) is not str or type(d) is not str or max(len(n),len(d))>10000: raise ValueError('Fraction layout')
+             n,d=int(n),int(d)
+@@ -40,7 +40,7 @@
+             if (q.numerator,q.denominator)!=(n,d): raise ValueError('Noncanonical Fraction')
+             typed_counts['fractions']+=1
+             return q
+-        if keys=={'interval'}:
++        if keys=={'interval'} and type(v['interval']) is list:
+             a=v['interval']
+             if type(a) is not list or len(a)!=2: raise ValueError('Interval layout')
+             lo,hi=(decode(x,depth+1) for x in a)
+@@ -48,8 +48,7 @@
+             typed_counts['intervals']+=1
+             return I(lo,hi)
+         for tag,typ in [('tuple',tuple),('list',list)]:
+-            if keys=={tag}:
+-                if type(v[tag]) is not list: raise ValueError('Sequence layout')
++            if keys=={tag} and type(v[tag]) is list:
+                 typed_counts[tag]+=1
+                 return typ(decode(x,depth+1) for x in v[tag])
+         if keys=={'rejected_float_hex'}:

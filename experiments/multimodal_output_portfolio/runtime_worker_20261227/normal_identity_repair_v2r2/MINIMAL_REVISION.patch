@@ -1,0 +1,217 @@
+--- worker_v1/python/worker_driver.py
++++ worker_v2/python/worker_driver.py
+@@ -70,6 +70,10 @@
+     def save(name,value):return put(out/name,canonical(value))
+     try:
+         put(out/'INVOCATION.original.bin',request_raw);put(out/'PROFILE.original.json',raw_profile)
++        save('RUNTIME_PARENT.original.json',{'schema':'ndu.normal-parent-observation.v1',
++            'environment_key':'HEPTA_RUNTIME_JOB_ID','job_id':os.environ.get('HEPTA_RUNTIME_JOB_ID'),
++            'pid':os.getpid(),'ppid':os.getppid(),'source':'actual registered worker environment',
++            'provenance_only':True,'authority':'DENY_ALL'})
+         gate()
+         cpu=resources['cpu_millis']//1000
+         if args.mode=='retained-ndu-vjp':
+--- worker_v1/rust/tests/worker_integration.rs
++++ worker_v2/rust/tests/worker_integration.rs
+@@ -162,3 +162,26 @@
+     assert!(String::from_utf8_lossy(&result.stdout).contains("packing_domain_cases=7 passed=7 returned=2 rejected=5 candidate_imports=0"));
+     assert!(base.join("packing_domains/RESULT.json").is_file());
+ }
++
++// One independent normal-host propagation test. It uses the real adapter and
++// unchanged inspect entry, never the numerical model or native backend. The
++// parent ID is inherited from the normal host, never supplied as a fixture ID.
++#[test]fn normal_runtime_identity_crosses_registered_worker_env_clear(){
++    let parent=std::env::var("HEPTA_RUNTIME_JOB_ID").expect("actual normal host environment");
++    assert!(!parent.is_empty());
++    let f=Fixture::new();let p=f.prepared();let a=f.adapter();
++    let r=wait(a.execute_with_artifacts(p.intent().clone())).unwrap();
++    assert!(r.complete);r.receipt.validate_against(p.intent()).unwrap();
++    let observation=fs::read_to_string(r.output.join("science/RUNTIME_PARENT.original.json")).unwrap();
++    assert!(observation.contains(&format!("\"job_id\":{}",json_string(&parent))));
++    assert!(observation.contains("\"source\":\"actual registered worker environment\""));
++    assert!(r.artifacts.contains_key("RUNTIME_PARENT.original.json"));
++    let body=fs::read_to_string(r.output.join("science/BODY_RETURN.original.json")).unwrap();
++    assert!(body.contains("\"model_calls\":0"));
++    assert!(body.contains("\"native_calls\":0"));
++    assert!(body.contains("\"scientific_entry_imported\":false"));
++    let out=PathBuf::from(std::env::var("WORKER_TEST_ROOT").unwrap());
++    fs::write(out.join("NORMAL_PARENT_ID_RUST.original.txt"),parent.as_bytes()).unwrap();
++    fs::write(out.join("NORMAL_PARENT_ID_CHILD.original.json"),observation.as_bytes()).unwrap();
++    fs::write(out.join("NORMAL_PARENT_ID_RETURN_ROOT.original.txt"),r.output.as_os_str().as_encoded_bytes()).unwrap();
++}
+--- host_v1/HOST_PLAN.json
++++ host_v2/HOST_PLAN.json
+@@ -1 +1 @@
+-{"automatic_retry":false,"dispatcher":{"artifact":{"bytes":8240080,"sha256":"1408d357dc5c25dab743f84931e108c5a855abc73c0d9c988a43e6c5d240932c"},"path":"/home/qian-qi/work/ndu-numeric-dispatch-profile-29c21622-20261226-v1/dispatcher_build_v3/run/retained_binary/registered-numeric-dispatch"},"dispatcher_build":{"archive":{"bytes":3060622,"sha256":"305dc9a2bf8024520b605a0f1e9d45820007849def70fadfc5519072e6b1496f"},"job":"1a2b5c30a1d-d253-3980a","result":{"artifact":{"bytes":2415,"sha256":"3fa89ff6f8510d1a55d41b315c3d7ab91788777e93cd2b3c0a8f587e3c4dcd77"},"path":"/home/qian-qi/work/ndu-numeric-dispatch-profile-29c21622-20261226-v1/dispatcher_build_v3/run/RESULT.json"}},"entry":{"artifact":{"bytes":12515,"sha256":"44c156039bc49f726b1da298db9ac7aeeb2362cb1638620e426bdeca3bad7da0"},"path":"/home/qian-qi/work/ndu-bounded-numeric-worker-interface-29c21622-20261226-v1/source/python/worker_driver.py"},"execution_output":"first_numeric_dispatch_v1","host_profile_template":{"bytes":5526,"sha256":"e9dfc08abf752918f36fe4466ee1b71f1a0cd7ef131b9f7123aabd9d06de0059"},"input_recovery":{"archive":{"bytes":20691496,"path":"/home/qian-qi/work/ndu-numeric-dispatch-profile-29c21622-20261226-v1/input_recovery_v3/PREPARATION_EVIDENCE.zip","sha256":"feadfa8e332b5ac0360d4784fbbdf7215bdcaa84dda4af1e59ab2a65d5881d59"},"job":"1a2b5cd329c-d253-39981","normal_success_originals":{"logs":{"bytes":1876,"sha256":"ad78b2fef02d6bf0e470adcd12967fdb91eb2462ca2bff10101094687fb0fdb1"},"status":{"bytes":730,"sha256":"bce945c6adb4abf6d6a797e571d91858d2238d512e7b935241e6c1b24e578407"}},"result":{"artifact":{"bytes":577,"sha256":"3d5c338ab247b7d3ab11dcfef692e74513f4165fb5957ef5b2b98e229dcb19c3"},"path":"/home/qian-qi/work/ndu-numeric-dispatch-profile-29c21622-20261226-v1/input_recovery_v3/prepared_inputs_v2/RESULT.json"}},"metadata":{"artifact":{"bytes":16825,"sha256":"772a9fe095b677c6d329b1c7c4e4e6adac50726c51e6cd845001fa9a309e9e7a"},"path":"/home/qian-qi/work/ndu-numeric-dispatch-profile-29c21622-20261226-v1/input_recovery_v3/prepared_inputs_v2/INPUT_METADATA.json"},"outer":{"cpu_quota_percent":100,"dispatcher_timeout_seconds":780,"minimum_free_bytes":13958643712,"nice":15,"normal_memory_bytes":4294967296,"normal_wall_seconds":900,"outer_archive_cap_bytes":12884901888},"output_parent":"/home/qian-qi/work/ndu-numeric-dispatch-profile-29c21622-20261226-v1","python":{"artifact":{"bytes":7477160,"sha256":"52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"},"path":"/usr/bin/python3.14"},"resources":{"cpu_millis":450000,"memory_bytes":3221225472,"retained_bytes":6442450944,"wall_millis":600000},"schema":"ndu.fixed-numeric-dispatch.host-plan.v1","scientific_contract":{"bytes":2270,"sha256":"3d57874f706cec6fab975d55ceee9949b6ebe40ae16a9509974f57fe07c98d3e"},"source_cas":"/home/qian-qi/work/ndu-numeric-dispatch-profile-29c21622-20261226-v1/input_recovery_v3/prepared_inputs_v2/cas","stable_ids":{"cell_id":"ndu-research-N2-cell-v1","generation":1,"host_scope":"rog-research-numeric-owned-v1","idempotency_key":"ndu-numeric-worker-N2-first-29c21622-20261226-v1","operation_id":"ndu-numeric-worker-N2-29c21622-v1","organ_id":"ndu-research-worker-organ-v1","payload_kind":"ndu-research-TIAV-F64-retained-v1","tool_id":"ndu-retained-numeric-worker-v1"},"validation_output":"artifact_validation_v1","worker_manifest":{"bytes":42162,"sha256":"8d6fdd1a00a2b7620ff267869f8056c4f63d26edfa965c0899e35cbb975f99c5"},"worker_source_root":"/home/qian-qi/work/ndu-bounded-numeric-worker-interface-29c21622-20261226-v1/source"}
++{"automatic_retry":false,"dispatcher":{"artifact":{"bytes":8240080,"sha256":"1408d357dc5c25dab743f84931e108c5a855abc73c0d9c988a43e6c5d240932c"},"path":"/home/qian-qi/work/ndu-numeric-dispatch-profile-29c21622-20261226-v1/dispatcher_build_v3/run/retained_binary/registered-numeric-dispatch"},"dispatcher_build":{"archive":{"bytes":3060622,"sha256":"305dc9a2bf8024520b605a0f1e9d45820007849def70fadfc5519072e6b1496f"},"job":"1a2b5c30a1d-d253-3980a","result":{"artifact":{"bytes":2415,"sha256":"3fa89ff6f8510d1a55d41b315c3d7ab91788777e93cd2b3c0a8f587e3c4dcd77"},"path":"/home/qian-qi/work/ndu-numeric-dispatch-profile-29c21622-20261226-v1/dispatcher_build_v3/run/RESULT.json"}},"entry":{"artifact":{"bytes":12866,"sha256":"bfa151c50d2c6f17d96fc55ecda88673b7e8e3aae292368946c8159794a9c74a"},"path":"/home/qian-qi/work/ndu-numeric-dispatch-profile-29c21622-20261226-v2/source/worker_v5/python/worker_driver.py"},"execution_output":"first_numeric_dispatch_v2","host_profile_template":{"bytes":5530,"sha256":"3f5242cdf331cbf52f457709cdf8f41c8b45fa1729fa93bd82a28a16de13828d"},"input_recovery":{"archive":{"bytes":20691496,"path":"/home/qian-qi/work/ndu-numeric-dispatch-profile-29c21622-20261226-v1/input_recovery_v3/PREPARATION_EVIDENCE.zip","sha256":"feadfa8e332b5ac0360d4784fbbdf7215bdcaa84dda4af1e59ab2a65d5881d59"},"job":"1a2b5cd329c-d253-39981","normal_success_originals":{"logs":{"bytes":1876,"sha256":"ad78b2fef02d6bf0e470adcd12967fdb91eb2462ca2bff10101094687fb0fdb1"},"status":{"bytes":730,"sha256":"bce945c6adb4abf6d6a797e571d91858d2238d512e7b935241e6c1b24e578407"}},"result":{"artifact":{"bytes":577,"sha256":"3d5c338ab247b7d3ab11dcfef692e74513f4165fb5957ef5b2b98e229dcb19c3"},"path":"/home/qian-qi/work/ndu-numeric-dispatch-profile-29c21622-20261226-v1/input_recovery_v3/prepared_inputs_v2/RESULT.json"}},"metadata":{"artifact":{"bytes":16825,"sha256":"772a9fe095b677c6d329b1c7c4e4e6adac50726c51e6cd845001fa9a309e9e7a"},"path":"/home/qian-qi/work/ndu-numeric-dispatch-profile-29c21622-20261226-v1/input_recovery_v3/prepared_inputs_v2/INPUT_METADATA.json"},"outer":{"cpu_quota_percent":100,"dispatcher_timeout_seconds":780,"minimum_free_bytes":13958643712,"nice":15,"normal_memory_bytes":4294967296,"normal_wall_seconds":900,"outer_archive_cap_bytes":12884901888},"output_parent":"/home/qian-qi/work/ndu-numeric-dispatch-profile-29c21622-20261226-v2","prior_failure":{"controls":{"outer":{"artifact":{"bytes":1030,"sha256":"bdade46df39cc1407e75933a661bdb7ba4a65e1402caa9478d5072db1deafc6b"},"path":"/home/qian-qi/work/ndu-numeric-dispatch-profile-29c21622-20261226-v1/first_numeric_dispatch_v1/OUTER_RESULT.json"},"runtime_receipt":{"artifact":{"bytes":504,"sha256":"2ccd47d2d4b79a940f994c7d88fd4386fd2abfb088b688f9ac67c4ce704cbea9"},"path":"/home/qian-qi/work/ndu-numeric-dispatch-profile-29c21622-20261226-v1/first_numeric_dispatch_v1/dispatch/RUNTIME_RECEIPT_FIELDS.json"},"science_process":{"artifact":{"bytes":1535,"sha256":"089a6e9f8261b56ee8499596589a95529b08eddcdd30a20c8693891feeb59803"},"path":"/home/qian-qi/work/ndu-numeric-dispatch-profile-29c21622-20261226-v1/first_numeric_dispatch_v1/runs/e6b42a37c4e98108bd80a8f8fcd2bb98b53f9fa97dcd740f50c573e993e9dc4e/science/PROCESS.json"},"science_result":{"artifact":{"bytes":1508,"sha256":"a845e9e8e60e0b18ff31361d45288a641a2fa70988fefa2c59e1bde650c61544"},"path":"/home/qian-qi/work/ndu-numeric-dispatch-profile-29c21622-20261226-v1/first_numeric_dispatch_v1/runs/e6b42a37c4e98108bd80a8f8fcd2bb98b53f9fa97dcd740f50c573e993e9dc4e/science/RESULT.json"}},"normal_job_id":"1a2b5e7d892-d253-39ed2","preserved_failed_generation":1,"scope":"Original Failed/ReconcileSameOperation preserved; next generation requires separate root publication and one-shot authorization","source_commit":"99d375bc909b2f416d0463ec96a757052e8dcf0a","whole_archive":{"bytes":15521165,"path":"/home/qian-qi/work/ndu-numeric-dispatch-profile-29c21622-20261226-v1/first_numeric_dispatch_v1/COMPLETE_DISPATCH_EVIDENCE.zip","sha256":"bb745c30784916811bbc3ff5133607033242d97ba1b2f8ba951ce5161a291b74"}},"python":{"artifact":{"bytes":7477160,"sha256":"52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"},"path":"/usr/bin/python3.14"},"resources":{"cpu_millis":450000,"memory_bytes":3221225472,"retained_bytes":6442450944,"wall_millis":600000},"runtime_identity_result":"/home/qian-qi/work/ndu-numeric-dispatch-profile-29c21622-20261226-v2/runtime_identity_qualification_v1/RESULT.json","schema":"ndu.fixed-numeric-dispatch.host-plan.v1","scientific_contract":{"bytes":2563,"sha256":"b4a5f7d3623f50bf67411d7df8c66eaf079344b3975a30d3ccb7c771e9a75245"},"source_cas":"/home/qian-qi/work/ndu-numeric-dispatch-profile-29c21622-20261226-v1/input_recovery_v3/prepared_inputs_v2/cas","stable_ids":{"cell_id":"ndu-research-N2-cell-v1","generation":2,"host_scope":"rog-research-numeric-owned-v1","idempotency_key":"ndu-numeric-worker-N2-first-29c21622-20261226-v2","operation_id":"ndu-numeric-worker-N2-29c21622-v1","organ_id":"ndu-research-worker-organ-v1","payload_kind":"ndu-research-TIAV-F64-retained-v1","tool_id":"ndu-retained-numeric-worker-v1"},"validation_output":"artifact_validation_v2","worker_manifest":{"bytes":34500,"sha256":"b05b2fa288605d4cecb64fe4111d9785408d603c0a45ef1f036b2e3a0d4adef7"},"worker_source_root":"/home/qian-qi/work/ndu-numeric-dispatch-profile-29c21622-20261226-v2/source/worker_v5"}
+--- host_v1/HOST_PROFILE.template.json
++++ host_v2/HOST_PROFILE.template.json
+@@ -1 +1 @@
+-{"accepted_evidence":{"group_storage_qualification":{"artifact":{"bytes":25737,"sha256":"a4520b5a1de09974c903b7bbaa44429f1375a1a9fcc43deb60ce7f9a054bd31c"},"path":"/home/qian-qi/work/ndu-bounded-numeric-worker-interface-29c21622-20261226-v1/source/vendor_science/bindings/PURE8_RESULT.json"},"native_build":{"artifact":{"bytes":452,"sha256":"a3e06e713ad59e9dc5ad3a3c3113b09ba0bf87c72ff3b084ac0d0f6cef0b1c2c"},"path":"/home/qian-qi/work/ndu-isolated-readout-native-29c21622-20261226-v1/first_qualification_v1/science/BUILD_BINDING.json"},"numerical_qualification":{"artifact":{"bytes":693813,"sha256":"09736bd04544df4b206bdfe5630cf19c94d33550591ad2c3d35fa9b55d91c4f9"},"path":"/home/qian-qi/work/ndu-isolated-readout-native-29c21622-20261226-v1/first_qualification_v1/science/RESULT.json"}},"accepted_evidence_scope":{"group_storage_qualification":"Original accepted pure8 RESULT includes actual full pure10 revalidation; transitive inherited gate, not a fresh pure10 scan","native_build":"Original successful isolated run BUILD_BINDING, same actual existing ELF SHA; not a new native compilation"},"authority":"DENY_ALL","environment_lock":{"bytes":1655,"sha256":"f4dad2ad7e3b1de61b7ce9aef7555621c2d16a2bc007bed6ec3e885c5a4250f1"},"execution_authorized":false,"expected":{"encoder_environment":"d42873ef856eb4d4d3f338895f590e834944a0db43547caa62407efc1078f623","encoder_model":"6268b634de628665cee9129e87f9443c01883f2f0bf67533d2f3fc3da51452af","encoder_return_and_conversion":"c75f962368cc2db66779971bab8481b6279c3ae26841cdde3c38812d2fe2f1ac","environment_manifest":"f4dad2ad7e3b1de61b7ce9aef7555621c2d16a2bc007bed6ec3e885c5a4250f1","numerical_profile":"3d57874f706cec6fab975d55ceee9949b6ebe40ae16a9509974f57fe07c98d3e","owner_identity":"4723a5044662dd1ebf0ab97dde227eb19bb40c8ecea1d780ea60a76444eecef0","prior_qualification":"09736bd04544df4b206bdfe5630cf19c94d33550591ad2c3d35fa9b55d91c4f9","source_manifest":"6262ff524b5c577965022d7f040ec6099f4015262bab3a17720dd4020da3a375","visible_input_manifest":"5c2a80f671e15de0db38d47a42d83bb8568c62240bdde306dfade90f466a3aec"},"initial_mode":"trainable_mixture","input_bindings":{"embedding":{"artifact":{"bytes":49152,"sha256":"9fa8d5846a9d7edbb6b1dc7273f01a6b25902856d95aacb97e531d7335a1d2ab"},"shape":[2,4,768]},"kernel_bias":{"artifact":{"bytes":16,"sha256":"8bc1642ec7911da2e7609720c74403684d994e11f81e3abd3612fbbf8fae98ea"},"shape":[2]},"kernel_weight":{"artifact":{"bytes":240,"sha256":"d4fa826a3c48778227fc77f233413e573d32a2f2562efbc51a7015b0b6ba6fa8"},"shape":[15,2]},"missing":{"artifact":{"bytes":64,"sha256":"651c4a3bd7efae151345da58c518504a1f032a55b31db04bcf32e33a62e9036b"},"shape":[2,4]},"packet_identities":["dd76b04d519882f831d68e89b0afa3cf33592c7f5c8b9a5e34c64604e9551579","518ee0f620783d8934585e706c38e53bad2a876ac9c096d4c8e43ce9ed249fcd"],"qualification_initial_fee":{"artifact":{"bytes":16,"sha256":"f0cf2613681a29f9345a6473e78a59648d9044c71db6099c2cda17e4fde4ce54"},"shape":[2]},"retained_leaf_diagnostic":{"bytes":829,"sha256":"91ce7bd6447bea86264eb82231433fdfa856817af9d179a93c481729326fcc3c"},"visible_packets":[[{"bytes":10,"sha256":"edb52498a23d5d44be57772a9e8d7285b08aae757e323915292d6cc48ca2ba20"},{"bytes":3172,"sha256":"37931052beb11299d7de4014f32627f223ff600225c9d691e0ecee68b1f400bd"},{"bytes":32044,"sha256":"7197a7817d9746ed1e20dba739299086562343eaea1e61018e4bd2552dbfe849"},{"bytes":12616,"sha256":"13f8e5b9e18c0823b137f52e925005d2858f01f8271fc200e373627f8dbd06d3"}],[{"bytes":14,"sha256":"363bdb31c4cfb21a03baa6c518a27e557a14b1e7996a1303490a0fdbe2b861d1"},{"bytes":3172,"sha256":"b163ff0a8ba328229337bc2f8b180e676eb2c16027168dda03937a3658a8471f"},{"bytes":32044,"sha256":"737d2121f306459cb25f4209f0246d5ff21923b4c334a8768e172afb4d02ff79"},{"bytes":12616,"sha256":"071c53e61f11fd346b67f62b0672e4b4321bf48f80a50e4f5bc1a82c8b749d14"}]]},"input_semantics":"research-TIAV-frozen-encoder-F64LE","native_binding":{"base_native_commit":"b066437990dae3b4950ac2711bcf3f7ac8f54d08","binary_path":"ACTUAL_NEW_OUTPUT_COPY","binary_sha256":"45713b4fdfe2fdb8d786a70ab63fb60b18548be93d9fa88633789fcb79bb9972","build_source_manifest_sha256":"59a99523ad80dbe2b91271d73a80015d03085206b388800ed32bd77dc1d56551","profile":"ndu.native-c0.numeric.v1"},"native_executable":{"artifact":{"bytes":593656,"sha256":"45713b4fdfe2fdb8d786a70ab63fb60b18548be93d9fa88633789fcb79bb9972"},"path":"/home/qian-qi/work/ndu-walsh-native-ndu-real-tree-29c21622-20261226-v2/first_qualification_q1/ndu-finite-law-numeric"},"operation":"retained-ndu-vjp","retained_leaf_origin":"8249335e124deb54bf3567c8ee1d47ded8e83297c4ff1d9bb4fa03d1fe6faa29","schema":"ndu.registered-worker-profile.v1","scientific_entry_admitted":false,"scientific_source_manifest":{"bytes":21841,"sha256":"6262ff524b5c577965022d7f040ec6099f4015262bab3a17720dd4020da3a375"},"scientific_source_root":"/home/qian-qi/work/ndu-bounded-numeric-worker-interface-29c21622-20261226-v1/source/vendor_science","target_access":"forbidden","work_seconds":600,"worker_files":{"artifact_wire.py":{"bytes":11682,"sha256":"ae0246fa08380c99cb40b8ec27aaa02c8280016e3dd81d160284cacb7d929a08"},"worker_driver.py":{"bytes":12515,"sha256":"44c156039bc49f726b1da298db9ac7aeeb2362cb1638620e426bdeca3bad7da0"},"worker_ndu.py":{"bytes":14580,"sha256":"ed1ed6b5687e021893bb393ecb91a4d28aad058ebbd1cc81968804383987d4c2"},"worker_readback.py":{"bytes":3676,"sha256":"428797fac7ebf7715470375e216f63e1d7de30073c23743df31e462b5afdbe74"},"worker_sources.py":{"bytes":5473,"sha256":"426b267dbb3260698d786d50b30f4286fec50b253181c92b471b30201814b6a5"}}}
++{"accepted_evidence":{"group_storage_qualification":{"artifact":{"bytes":25737,"sha256":"a4520b5a1de09974c903b7bbaa44429f1375a1a9fcc43deb60ce7f9a054bd31c"},"path":"/home/qian-qi/work/ndu-numeric-dispatch-profile-29c21622-20261226-v2/source/worker_v5/vendor_science/bindings/PURE8_RESULT.json"},"native_build":{"artifact":{"bytes":452,"sha256":"a3e06e713ad59e9dc5ad3a3c3113b09ba0bf87c72ff3b084ac0d0f6cef0b1c2c"},"path":"/home/qian-qi/work/ndu-isolated-readout-native-29c21622-20261226-v1/first_qualification_v1/science/BUILD_BINDING.json"},"numerical_qualification":{"artifact":{"bytes":693813,"sha256":"09736bd04544df4b206bdfe5630cf19c94d33550591ad2c3d35fa9b55d91c4f9"},"path":"/home/qian-qi/work/ndu-isolated-readout-native-29c21622-20261226-v1/first_qualification_v1/science/RESULT.json"}},"accepted_evidence_scope":{"group_storage_qualification":"Original accepted pure8 RESULT includes actual full pure10 revalidation; transitive inherited gate, not a fresh pure10 scan","native_build":"Original successful isolated run BUILD_BINDING, same actual existing ELF SHA; not a new native compilation"},"authority":"DENY_ALL","environment_lock":{"bytes":1655,"sha256":"f4dad2ad7e3b1de61b7ce9aef7555621c2d16a2bc007bed6ec3e885c5a4250f1"},"execution_authorized":false,"expected":{"encoder_environment":"d42873ef856eb4d4d3f338895f590e834944a0db43547caa62407efc1078f623","encoder_model":"6268b634de628665cee9129e87f9443c01883f2f0bf67533d2f3fc3da51452af","encoder_return_and_conversion":"c75f962368cc2db66779971bab8481b6279c3ae26841cdde3c38812d2fe2f1ac","environment_manifest":"f4dad2ad7e3b1de61b7ce9aef7555621c2d16a2bc007bed6ec3e885c5a4250f1","numerical_profile":"b4a5f7d3623f50bf67411d7df8c66eaf079344b3975a30d3ccb7c771e9a75245","owner_identity":"4723a5044662dd1ebf0ab97dde227eb19bb40c8ecea1d780ea60a76444eecef0","prior_qualification":"09736bd04544df4b206bdfe5630cf19c94d33550591ad2c3d35fa9b55d91c4f9","source_manifest":"6262ff524b5c577965022d7f040ec6099f4015262bab3a17720dd4020da3a375","visible_input_manifest":"5c2a80f671e15de0db38d47a42d83bb8568c62240bdde306dfade90f466a3aec"},"initial_mode":"trainable_mixture","input_bindings":{"embedding":{"artifact":{"bytes":49152,"sha256":"9fa8d5846a9d7edbb6b1dc7273f01a6b25902856d95aacb97e531d7335a1d2ab"},"shape":[2,4,768]},"kernel_bias":{"artifact":{"bytes":16,"sha256":"8bc1642ec7911da2e7609720c74403684d994e11f81e3abd3612fbbf8fae98ea"},"shape":[2]},"kernel_weight":{"artifact":{"bytes":240,"sha256":"d4fa826a3c48778227fc77f233413e573d32a2f2562efbc51a7015b0b6ba6fa8"},"shape":[15,2]},"missing":{"artifact":{"bytes":64,"sha256":"651c4a3bd7efae151345da58c518504a1f032a55b31db04bcf32e33a62e9036b"},"shape":[2,4]},"packet_identities":["dd76b04d519882f831d68e89b0afa3cf33592c7f5c8b9a5e34c64604e9551579","518ee0f620783d8934585e706c38e53bad2a876ac9c096d4c8e43ce9ed249fcd"],"qualification_initial_fee":{"artifact":{"bytes":16,"sha256":"f0cf2613681a29f9345a6473e78a59648d9044c71db6099c2cda17e4fde4ce54"},"shape":[2]},"retained_leaf_diagnostic":{"bytes":829,"sha256":"91ce7bd6447bea86264eb82231433fdfa856817af9d179a93c481729326fcc3c"},"visible_packets":[[{"bytes":10,"sha256":"edb52498a23d5d44be57772a9e8d7285b08aae757e323915292d6cc48ca2ba20"},{"bytes":3172,"sha256":"37931052beb11299d7de4014f32627f223ff600225c9d691e0ecee68b1f400bd"},{"bytes":32044,"sha256":"7197a7817d9746ed1e20dba739299086562343eaea1e61018e4bd2552dbfe849"},{"bytes":12616,"sha256":"13f8e5b9e18c0823b137f52e925005d2858f01f8271fc200e373627f8dbd06d3"}],[{"bytes":14,"sha256":"363bdb31c4cfb21a03baa6c518a27e557a14b1e7996a1303490a0fdbe2b861d1"},{"bytes":3172,"sha256":"b163ff0a8ba328229337bc2f8b180e676eb2c16027168dda03937a3658a8471f"},{"bytes":32044,"sha256":"737d2121f306459cb25f4209f0246d5ff21923b4c334a8768e172afb4d02ff79"},{"bytes":12616,"sha256":"071c53e61f11fd346b67f62b0672e4b4321bf48f80a50e4f5bc1a82c8b749d14"}]]},"input_semantics":"research-TIAV-frozen-encoder-F64LE","native_binding":{"base_native_commit":"b066437990dae3b4950ac2711bcf3f7ac8f54d08","binary_path":"ACTUAL_NEW_OUTPUT_COPY","binary_sha256":"45713b4fdfe2fdb8d786a70ab63fb60b18548be93d9fa88633789fcb79bb9972","build_source_manifest_sha256":"59a99523ad80dbe2b91271d73a80015d03085206b388800ed32bd77dc1d56551","profile":"ndu.native-c0.numeric.v1"},"native_executable":{"artifact":{"bytes":593656,"sha256":"45713b4fdfe2fdb8d786a70ab63fb60b18548be93d9fa88633789fcb79bb9972"},"path":"/home/qian-qi/work/ndu-walsh-native-ndu-real-tree-29c21622-20261226-v2/first_qualification_q1/ndu-finite-law-numeric"},"operation":"retained-ndu-vjp","retained_leaf_origin":"8249335e124deb54bf3567c8ee1d47ded8e83297c4ff1d9bb4fa03d1fe6faa29","schema":"ndu.registered-worker-profile.v1","scientific_entry_admitted":false,"scientific_source_manifest":{"bytes":21841,"sha256":"6262ff524b5c577965022d7f040ec6099f4015262bab3a17720dd4020da3a375"},"scientific_source_root":"/home/qian-qi/work/ndu-numeric-dispatch-profile-29c21622-20261226-v2/source/worker_v5/vendor_science","target_access":"forbidden","work_seconds":600,"worker_files":{"artifact_wire.py":{"bytes":11682,"sha256":"ae0246fa08380c99cb40b8ec27aaa02c8280016e3dd81d160284cacb7d929a08"},"worker_driver.py":{"bytes":12866,"sha256":"bfa151c50d2c6f17d96fc55ecda88673b7e8e3aae292368946c8159794a9c74a"},"worker_ndu.py":{"bytes":14580,"sha256":"ed1ed6b5687e021893bb393ecb91a4d28aad058ebbd1cc81968804383987d4c2"},"worker_readback.py":{"bytes":3676,"sha256":"428797fac7ebf7715470375e216f63e1d7de30073c23743df31e462b5afdbe74"},"worker_sources.py":{"bytes":5473,"sha256":"426b267dbb3260698d786d50b30f4286fec50b253181c92b471b30201814b6a5"}}}
+--- host_v1/PROTOCOL.md
++++ host_v2/PROTOCOL.md
+@@ -1,3 +1,33 @@
++# V2 normal-parent provenance repair
++
++This version preserves the complete V1 FAILED operation. It is an explicitly
++authorized next generation of the same operation, not an automatic fresh retry.
++The normal job ID is read from the live parent environment without a default,
++validated by the unchanged bind_job syntax, and forwarded in the fixed env
++allowlist. The original Rust adapter already propagates it after env_clear.
++V5 adds only a child provenance observation to worker_driver; worker_ndu,
++bind_job, all 136 scientific files, the Rust library and all real main types
++remain byte-identical. The old scientific parameters, inputs and numerical
++matrix are unchanged. The actual host and worker manifests supersede the
++historical V1 path/version references in the retained predecessor protocol below.
++
++Before scientific dispatch, root must accept the separate actual normal-parent
++qualification: four pure admission cases (one actual ID accepted, three invalid
++values rejected), one real Rust adapter / inspect child test, and one retained
++N2 artifact-only dispatcher validation. Old 17 interface tests are compiled but
++filtered, not executed. All these operations have zero model/native/FD/VJP calls.
++Production success requires the parent, child observation and unchanged original
++environment-before/environment-after job IDs to match, as well as the previous
++full numerical/receipt/retention/archive gates. ID provenance grants no authority.
++
++Resource limits remain numerical worker 600 seconds / Python 425 CPU seconds plus
++native 25 CPU seconds / 3 GiB family memory / 6 GiB retained, dispatcher 780 seconds,
++normal 900 seconds / one CPU quota / 4 GiB / nice 15. Rust supervisor soft60/hard450
++CPU seconds and outer Python overhead are separate from the 450 CPU numeric-family
++budget. No limit is increased by this repair.
++
++## Preserved V1 protocol
++
+ # Fixed real numeric dispatch, first N2 call
+ 
+ This host profile connects the already compiled Rust dispatcher to the published V4 numeric worker. It is a new isolated research invocation, not a production registration or a claim that current main CI passed. Main types remain pinned to `26eb2d635916be55600fdd1c47cc4d07d24e2805`. The worker is the unchanged stage451 source at `44133e5c7e31363d328297cdafa218616e08c344`.
+--- host_v1/SCIENTIFIC_CONTRACT.json
++++ host_v2/SCIENTIFIC_CONTRACT.json
+@@ -1 +1 @@
+-{"actual_entry":"V4 worker_ndu.run, unchanged","anchor_semantics":"One fresh local anchor; independent saved G/M; cross-request calls are not an FD oracle","authority":"DENY_ALL","automatic_retry":false,"calibrated_tariff":false,"coefficient_strength":"2^-6","contexts":2,"dynamic_trees":1,"edges":20,"fixed_initial_fee_original_f64":[0.0005,0.001],"head_pullbacks":21,"input_bridge_pullbacks":1,"main_Q24_cast":false,"main_types_commit":"26eb2d635916be55600fdd1c47cc4d07d24e2805","native_HELLO":1,"native_LINEARIZE":20,"native_QUIT":1,"native_VJP":20,"native_primal_handles_reused_from_prior":0,"new_FD":0,"new_encoder_calls":0,"new_hard_scores":0,"new_targets":0,"new_training_updates":0,"nodes":21,"ordered_modalities":["Text","Image","Audio","Video"],"outer":{"cpu_quota_percent":100,"dispatcher_timeout_seconds":780,"minimum_free_bytes":13958643712,"nice":15,"normal_memory_bytes":4294967296,"normal_wall_seconds":900,"outer_archive_cap_bytes":12884901888},"parameter_blocks":22,"parameter_words":829263,"product_MP1_dispatch":false,"q_step_calls":320,"resources":{"cpu_millis":450000,"memory_bytes":3221225472,"retained_bytes":6442450944,"wall_millis":600000},"root_initial_pullbacks":1,"schema":"ndu.registered-numeric-one-N2.protocol.v1","scope":"Research numeric dispatch integration, no latest-main CI or hard-quality/production adoption claim","static_trees":0,"storage_bound_scope":"6GiB inner retained cap plus its outer archive and fixed host controls; 13GiB free admission. The 12GiB outer archive cap is an independent failure boundary.","success_requires":["normal exit0 complete/durable full streams","native RuntimeReceiptV1 Completed/DENY_ALL/exit0/one dispatch","all declared input/source/hash bindings","full numeric return plus 22 arrays and direct/encoded chain check","320 q_step and20 q_pullback exactly","fresh native20 primal20reverse closed","actual/recorded/durable equality and complete typed readback","matching GROUP_CLOSE no pending/errors","complete inner and outer archives SHA/CRC/EOF"],"ticks_per_edge":16,"variant":"learned22","whole_graph_VJP":1,"worker_source_commit":"44133e5c7e31363d328297cdafa218616e08c344","worker_source_manifest":{"bytes":42162,"sha256":"8d6fdd1a00a2b7620ff267869f8056c4f63d26edfa965c0899e35cbb975f99c5"}}
++{"actual_entry":"V5 provenance envelope; V4 worker_ndu.run remains byte-identical","anchor_semantics":"One fresh local anchor; independent saved G/M; cross-request calls are not an FD oracle","authority":"DENY_ALL","automatic_retry":false,"calibrated_tariff":false,"coefficient_strength":"2^-6","contexts":2,"dynamic_trees":1,"edges":20,"execution_worker_source_manifest":{"bytes":34500,"sha256":"b05b2fa288605d4cecb64fe4111d9785408d603c0a45ef1f036b2e3a0d4adef7"},"fixed_initial_fee_original_f64":[0.0005,0.001],"head_pullbacks":21,"input_bridge_pullbacks":1,"main_Q24_cast":false,"main_types_commit":"26eb2d635916be55600fdd1c47cc4d07d24e2805","native_HELLO":1,"native_LINEARIZE":20,"native_QUIT":1,"native_VJP":20,"native_primal_handles_reused_from_prior":0,"new_FD":0,"new_encoder_calls":0,"new_hard_scores":0,"new_targets":0,"new_training_updates":0,"nodes":21,"normal_parent_identity":"Actual inherited HEPTA_RUNTIME_JOB_ID across host and registered worker; not authority","ordered_modalities":["Text","Image","Audio","Video"],"original_worker_source_manifest":{"bytes":42162,"sha256":"8d6fdd1a00a2b7620ff267869f8056c4f63d26edfa965c0899e35cbb975f99c5"},"outer":{"cpu_quota_percent":100,"dispatcher_timeout_seconds":780,"minimum_free_bytes":13958643712,"nice":15,"normal_memory_bytes":4294967296,"normal_wall_seconds":900,"outer_archive_cap_bytes":12884901888},"parameter_blocks":22,"parameter_words":829263,"product_MP1_dispatch":false,"q_step_calls":320,"resources":{"cpu_millis":450000,"memory_bytes":3221225472,"retained_bytes":6442450944,"wall_millis":600000},"root_initial_pullbacks":1,"schema":"ndu.registered-numeric-one-N2.protocol.v1","scope":"Research numeric dispatch integration, no latest-main CI or hard-quality/production adoption claim","static_trees":0,"storage_bound_scope":"6GiB inner retained cap plus its outer archive and fixed host controls; 13GiB free admission. The 12GiB outer archive cap is an independent failure boundary.","success_requires":["normal exit0 complete/durable full streams","native RuntimeReceiptV1 Completed/DENY_ALL/exit0/one dispatch","all declared input/source/hash bindings","full numeric return plus 22 arrays and direct/encoded chain check","320 q_step and20 q_pullback exactly","fresh native20 primal20reverse closed","actual/recorded/durable equality and complete typed readback","matching GROUP_CLOSE no pending/errors","complete inner and outer archives SHA/CRC/EOF"],"ticks_per_edge":16,"variant":"learned22","whole_graph_VJP":1,"worker_source_origin_commit":"44133e5c7e31363d328297cdafa218616e08c344"}
+--- host_v1/prepare_dispatch.py
++++ host_v2/prepare_dispatch.py
+@@ -10,6 +10,22 @@
+ 
+ def prepare(source,output,plan,*,execute):
+     source=Path(source);output=Path(output)
++    prior={}
++    for name,row in plan['prior_failure']['controls'].items():
++        raw=checked(Path(row['path']),row['artifact'],65536)
++        write(output/'prior_failed_operation'/(name+'.original.json'),raw);prior[name]=parse(raw)
++    if (prior['outer']['passed'] is not False or prior['outer']['finalization_errors']
++        or prior['science_process']['body_returned'] is not False
++        or prior['science_process']['cpu_children_seconds']!=0
++        or prior['science_result']['passed'] is not False or prior['science_result']['body'] is not None
++        or len(prior['science_result']['errors'])!=1
++        or prior['science_result']['errors'][0]['message']!='Original normal runtime job identity required'
++        or prior['runtime_receipt']['status']!='Failed'
++        or prior['runtime_receipt']['recovery']!='ReconcileSameOperation'
++        or prior['runtime_receipt']['retryable'] is not False
++        or prior['runtime_receipt']['operation_id']!=plan['stable_ids']['operation_id']
++        or prior['runtime_receipt']['generation']+1!=plan['stable_ids']['generation']):
++        raise ValueError('Exact retained pre-model failed operation and explicit next generation')
+     meta_raw=checked(Path(plan['metadata']['path']),plan['metadata']['artifact'],1<<20)
+     write(output/'INPUT_METADATA.original.json',meta_raw);meta=parse(meta_raw)
+     recovery=plan['input_recovery'];actual=checked(Path(recovery['result']['path']),recovery['result']['artifact'],65536)
+@@ -25,7 +41,7 @@
+         raise ValueError('Real compiled dispatcher artifact')
+     worker=Path(plan['worker_source_root']);mf_raw=checked(worker/'SOURCE_MANIFEST.json',plan['worker_manifest'],1<<20)
+     write(output/'WORKER_SOURCE_MANIFEST.original.json',mf_raw);mf=parse(mf_raw)
+-    if len(mf['members'])!=225:raise ValueError('Complete published V4 worker closure')
++    if len(mf['members'])!=225:raise ValueError('Complete published V5 worker closure')
+     before={r['path']:descriptor(checked(worker/r['path'],r,1<<20)) for r in mf['members']}
+     write(output/'WORKER_SOURCE_BEFORE.json',canonical(before))
+     profile=parse(checked(source/'HOST_PROFILE.template.json',plan['host_profile_template'],65536))
+--- host_v1/run_dispatch.py
++++ host_v2/run_dispatch.py
+@@ -3,10 +3,26 @@
+ Validation-only starts the real artifact-admission binary with zero Python
+ worker children. Scientific mode requires separately pinned root approval.
+ """
+-import argparse,hashlib,json,os,resource,shutil,signal,stat,subprocess,time,traceback,zipfile
++import argparse,hashlib,json,os,re,resource,shutil,signal,stat,subprocess,time,traceback,zipfile
+ from pathlib import Path
+ from host_wire import canonical,checked,descriptor,parse,stable,token,write
+ from prepare_dispatch import prepare
++
++
++def dispatch_environment(normal_job_id):
++    """Forward the observed normal parent ID; this is provenance, not authority.
++
++    The accepted syntax is exactly the existing natural400_runtime.bind_job
++    predicate. Missing or malformed provenance is rejected before dispatch.
++    Production callers pass os.environ's value without a substitute or default.
++    """
++    if (type(normal_job_id) is not str
++        or re.fullmatch('[0-9a-f]{1,32}-[0-9a-f]{1,8}-[0-9a-f]{1,16}',normal_job_id) is None):
++        raise ValueError('Original normal runtime job identity required')
++    env={k:'1' for k in ('OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','MKL_NUM_THREADS','NUMEXPR_NUM_THREADS')}
++    env.update(PATH='/usr/bin:/bin',PYTHONNOUSERSITE='1',PYTHONDONTWRITEBYTECODE='1')
++    env['HEPTA_RUNTIME_JOB_ID']=normal_job_id
++    return env
+ 
+ 
+ def file_ref(path,cap):
+@@ -58,18 +74,38 @@
+                 controls[label]=parse(raw)
+             pub,auth=controls['PUBLICATION'],controls['AUTHORIZATION']
+             if (pub['publication_verified'] is not True or pub['source_manifest_sha256']!=args.source_manifest_sha256
+-                or pub['worker_source_commit']!='44133e5c7e31363d328297cdafa218616e08c344'
++                or pub['worker_source_commit']!=pub['published_commit']
++                or pub['worker_source_manifest']!=plan['worker_manifest']
+                 or auth['execution_authorized'] is not True or auth['new_scientific_dispatches']!=1
+                 or auth['source_manifest_sha256']!=args.source_manifest_sha256
+                 or auth['input_metadata']!=plan['metadata']['artifact']
+                 or auth['idempotency_key']!=plan['stable_ids']['idempotency_key']
++                or auth['operation_id']!=plan['stable_ids']['operation_id']
++                or auth['generation']!=plan['stable_ids']['generation']
++                or auth['reconciles_failed_normal_job']!=plan['prior_failure']['normal_job_id']
++                or auth['automatic_retry'] is not False
+                 or auth['published_commit']!=pub['published_commit']):
+                 raise ValueError('Fixed complete root publication/input authorization conjunction')
++            qualification=auth['runtime_identity_qualification']
++            qraw=checked(Path(plan['runtime_identity_result']),qualification['result'],1<<20)
++            write(out/'RUNTIME_IDENTITY_QUALIFICATION.original.json',qraw);q=parse(qraw)
++            if (q['passed'] is not True or q['error'] is not None or q['finalization_errors']
++                or q['scientific_calls']!=0 or q['result']['pure_cases']!=4
++                or q['result']['pure_rejected']!=3 or q['result']['rust_tests_passed']!=1
++                or q['result']['old17_tests_replayed']!=0
++                or q['result']['normal_parent_job_id']!=qualification['normal_job_id']
++                or q['source_bindings']['worker_manifest']!=plan['worker_manifest']
++                or q['source_bindings']['host_manifest']['sha256']!=args.source_manifest_sha256):
++                raise ValueError('Accepted actual normal-parent qualification for these sources')
+             if shutil.disk_usage(out).free<plan['outer']['minimum_free_bytes']:
+                 raise ValueError('Fixed thirteen-GiB complete-prefix disk admission')
++        normal_job_id=os.environ.get('HEPTA_RUNTIME_JOB_ID')
++        save('RUNTIME_PARENT.original.json',{'schema':'ndu.normal-parent-observation.v1',
++            'environment_key':'HEPTA_RUNTIME_JOB_ID','job_id':normal_job_id,'pid':os.getpid(),
++            'ppid':os.getppid(),'source':'actual normal parent environment',
++            'provenance_only':True,'authority':'DENY_ALL'})
++        env=dispatch_environment(normal_job_id)
+         setup=prepare(source,out,plan,execute=execute)
+-        env={k:'1' for k in ('OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','MKL_NUM_THREADS','NUMEXPR_NUM_THREADS')}
+-        env.update(PATH='/usr/bin:/bin',PYTHONNOUSERSITE='1',PYTHONDONTWRITEBYTECODE='1')
+         timeout=plan['outer']['dispatcher_timeout_seconds'] if execute else 60
+         save('DISPATCH_REQUEST.json',{'argv':setup['argv'],'env':env,'timeout_seconds':timeout,
+             'execute':execute,'attempt_limit':1,'new_scientific_dispatches':1 if execute else 0})
+@@ -108,6 +144,17 @@
+             if worker.parent!=out/'runs' or worker.name!=expected_name:
+                 raise ValueError('One exact owned worker operation')
+             science=worker/'science';result=parse(stable(science/'RESULT.json',16<<20))
++            job_originals={name:parse(stable(science/name,8<<20)) for name in
++                ('RUNTIME_PARENT.original.json','ENVIRONMENT_BEFORE.json','ENVIRONMENT_AFTER.json')}
++            observed_ids=[job_originals['RUNTIME_PARENT.original.json']['job_id'],
++                job_originals['ENVIRONMENT_BEFORE.json']['runtime_job_id'],
++                job_originals['ENVIRONMENT_AFTER.json']['runtime_job_id']]
++            save('RUNTIME_PARENT_CHAIN.json',{'normal_job_id':normal_job_id,
++                'child_observed_job_ids':observed_ids,'all_equal':all(x==normal_job_id for x in observed_ids),
++                'originals':{name:file_ref(science/name,8<<20) for name in job_originals},
++                'provenance_only':True,'authority':'DENY_ALL'})
++            if any(value!=normal_job_id for value in observed_ids):
++                raise ValueError('Actual normal parent/child provenance differs')
+             final=parse(stable(science/'FINAL_STATUS.json',65536));numeric=parse(stable(science/'NUMERICAL_RESULT.json',2<<20))
+             close=parse(stable(science/'records/GROUP_CLOSE.json',2<<20))
+             if (result['passed'] is not True or result['errors'] or final['status']!='COMPLETE'

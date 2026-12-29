@@ -1,0 +1,102 @@
+{
+  "schema": "active-mask.qualification-plan.v1",
+  "status": "PREREGISTERED_DESIGN_NOT_EXECUTED",
+  "rows": [
+    "P18_08",
+    "P31_06"
+  ],
+  "rows_already_exposed": true,
+  "group_A": {
+    "masks": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "rows": 2,
+    "forward": 32,
+    "reverse": 32,
+    "candidate": 64,
+    "candidate_vjp": 64,
+    "readout_vjp": 30
+  },
+  "group_B": {
+    "masks": [
+      5,
+      10
+    ],
+    "directions": [
+      "generator",
+      "active_gain",
+      "duration",
+      "physical_boundary",
+      "raw_output_product_state"
+    ],
+    "signs": [
+      -1,
+      1
+    ],
+    "rows": 2,
+    "forward": 40,
+    "candidate": 80,
+    "comparisons": 20
+  },
+  "group_C": {
+    "masks": [
+      5,
+      10
+    ],
+    "inactive_only_owner_plus_endpoint": true,
+    "rows": 2,
+    "forward": 4,
+    "candidate": 8,
+    "word_invariance_comparisons": 4
+  },
+  "total_local": {
+    "forward": 76,
+    "reverse": 32,
+    "candidate": 152,
+    "exp": 152,
+    "expm1": 152,
+    "candidate_vjp": 64,
+    "readout_vjp": 30,
+    "centered_fd_comparisons": 20
+  },
+  "physical_endpoint_additional_compositions": 8,
+  "if_fresh_original_parent": {
+    "input_named_calls": 65,
+    "checkpoint_named_calls": 61,
+    "warmup_named_calls": 88,
+    "warmup_candidate": 10,
+    "warmup_ticks": 32,
+    "warmup_readout_head_pairs": 4
+  },
+  "FD": {
+    "epsilon": "1/32768",
+    "direction_scale": "1/64",
+    "atol": "1/262144",
+    "rtol": "1/256",
+    "per_row_probe_seed": "1",
+    "uniform_derivative_proved": false,
+    "all_400_coordinates_independently_tested": false,
+    "ineligible_direction": "HOLD; no retuning/replacement"
+  },
+  "hard_codec_calls": 0,
+  "new_target_reads": 0,
+  "encoder_calls": 0,
+  "native_calls": 0,
+  "candidate_executions_so_far": 0,
+  "no_current_NORMAL_REQUEST": true
+}

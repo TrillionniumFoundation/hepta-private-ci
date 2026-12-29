@@ -1,0 +1,53 @@
+{
+  "schema": "cloud-readiness-offline26.revision.v3",
+  "reason": "First actual K03_os failure: OSError errno constructor subtype fell through name-only diagnostic classification",
+  "prior": {
+    "commit": "02e1adbbdb0b0412923f41d4354aebc4dc89f829",
+    "packet_blob": "0b0a2aa11d0ceb5d4becd5bb7447b66659eb3ddc",
+    "manifest_sha256": "bc0ae266899e4fc0620577a4d0a5bc9e9b651a2a409eb36218e94393f96f9f27",
+    "retained_all_files": true,
+    "retained_under": "prior_v2",
+    "executed": true,
+    "normal_job_id": "1a2b22e97e2-d253-2f2dc",
+    "result": "FAILED",
+    "actual_cases": 11,
+    "passed_cases": 10,
+    "failed_case": "K03_os",
+    "raw_records": 31,
+    "original_zip_sha256": "b3a14a3c4aa26e2b26ee39f6b4bfd65a82847075f60618cb6e897d046e2d1dac",
+    "original_zip_bytes": 259082
+  },
+  "prior54_all_bytes_retained": true,
+  "semantic_changes": [
+    {
+      "path": "candidate_v3/kaggle_ordinary_transport.py",
+      "change": "one fallback expression, no exception string returned"
+    },
+    {
+      "path": "candidate_v3/kaggle_sunfo_transport.py",
+      "change": "one fallback expression, no exception string returned"
+    }
+  ],
+  "nonsemantic_changes": [
+    "active overlay SHA literals",
+    "active source directory",
+    "v3 source/publication/result identities and fixed paths/key"
+  ],
+  "unchanged": {
+    "cases": 26,
+    "success_raw_records": 64,
+    "assertions": "byte-identical after replacing only two EXPECTED hashes",
+    "colab_overlay": true,
+    "compute_overlay": true,
+    "child_audit_and_entry_logic": true,
+    "resource_limits": true,
+    "provider_entry_error_codes": true,
+    "remote_effect_unknown": true,
+    "no_retry": true
+  },
+  "scope": {
+    "actual_v3_qualifications": 0,
+    "cloud_calls": 0,
+    "production_edits": 0
+  }
+}

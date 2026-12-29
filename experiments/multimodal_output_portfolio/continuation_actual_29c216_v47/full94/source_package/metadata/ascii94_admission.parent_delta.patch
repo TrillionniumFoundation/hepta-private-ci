@@ -1,0 +1,45 @@
+--- parent/source/tl_admission.py
++++ source/ascii94_admission.py
+@@ -1,10 +1,10 @@
+-"""New host/worker/F evidence binding; never import an old ROG PASS as current."""
++"""New full94 host/worker/F admission, preserving all original source/evidence gates."""
+ from hashlib import sha256
+ import importlib
+ from pathlib import Path
+ import sys
+-import tl_contract as R
+-from tl_sources import descriptor, parse, pin
++import ascii94_contract as R
++from ascii94_sources import descriptor, parse, pin
+ 
+ 
+ def canonical(value):
+@@ -20,9 +20,9 @@
+     fields = {'schema', 'profile', 'source_manifest_sha256', 'normal_key', 'output_root', 'resources',
+         'projection_root', 'projection_source_manifest_sha256', 'observed', 'checkpoint',
+         'forwards', 'target_exports', 'native_binding', 'native_binary', 'native_compatibility',
+-        'current_environment', 'root_review', 'terminal_semantics', 'parent_point_binding', 'execution'}
++        'current_environment', 'root_review', 'terminal_semantics', 'parent_point_binding', 'execution', 'parent_root'}
+     if (type(binding) is not dict or set(binding) != fields
+-            or binding['schema'] != 'ndu.text-law.actual-binding.v1'
++            or binding['schema'] != 'ndu.ascii94.actual-binding.v1'
+             or binding['profile'] != R.PROFILE or binding['terminal_semantics'] != R.SEMANTICS
+             or binding['source_manifest_sha256'] != source_sha
+             or binding['normal_key'] != R.KEY or binding['output_root'] != str(output)
+@@ -37,14 +37,14 @@
+         raise ValueError('This explicitly declared desktop interpreter invocation and working directory')
+     raw = descriptor(binding['root_review']); emit('ROOT_REVIEW.original.json', raw)
+     review = parse(raw)
+-    if (review.get('schema') != 'ndu.text-law.root-review.v1'
++    if (review.get('schema') != 'ndu.ascii94.root-review.v1'
+             or review.get('source_manifest_sha256') != source_sha
+             or review.get('input_identity') != input_identity(binding)
+             or any(review.get(k) is not True for k in ('source_review_passed',
+                 'both_actual_F_normals_archives_and_originals_admitted',
+                 'actual_provider_source_and_environment_admitted',
+                 'new_current_environment_resources_admitted', 'actual_native_worker_compatibility_admitted',
+-                'old_exposed_three_exports_after_new144_authorized', 'same_key_attempts_reconciled'))
++                'old_exposed_three_exports_after_new_full94_authorized', 'same_key_attempts_reconciled'))
+             or review.get('global_first_run_assertion') is not None
+             or review.get('new_targets_authorized') is not False):
+         raise ValueError('Real root review of these inputs; templates/null/old profile PASS cannot execute')

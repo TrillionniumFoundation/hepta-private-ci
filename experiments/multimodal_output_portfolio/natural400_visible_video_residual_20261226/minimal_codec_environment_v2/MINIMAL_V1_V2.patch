@@ -1,0 +1,42 @@
+--- v1/build_codec_environment.py
++++ v2/build_codec_environment.py
+@@ -156,7 +156,7 @@
+     # No ambient authentication/index configuration is propagated to the installer.
+     env={"PATH":"/usr/bin:/bin","LANG":"C.UTF-8","LC_ALL":"C.UTF-8",
+          "PYTHONDONTWRITEBYTECODE":"1","OMP_NUM_THREADS":"1","OPENBLAS_NUM_THREADS":"1",
+-         "MKL_NUM_THREADS":"1","NUMEXPR_NUM_THREADS":"1"}
++         "MKL_NUM_THREADS":"1","NUMEXPR_NUM_THREADS":"1","PIP_CONFIG_FILE":"/dev/null"}
+     try:
+         (root/"source").mkdir(mode=0o700)
+         for name,raw in files.items():io.write(root/"source"/name,raw)
+--- v1/RUN_FIRST_BUILD.md
++++ v2/RUN_FIRST_BUILD.md
+@@ -14,15 +14,15 @@
+ 
+ 1. Check every frozen source, actual root Git publication, base interpreter, venv module, and all three complete local wheel bytes.
+ 2. Preserve local wheel copies and full METADATA/WHEEL returns. Create a new venv using --without-pip --copies.
+-3. Invoke that owned venv with the pinned local pip wheel's normal __main__. Use --isolated --no-index --no-deps --no-compile --only-binary=:all: --require-hashes. An audit hook rejects network connection attempts. No package downloads or package resolver changes are authorized.
+-4. Run the metadata probe in the same venv. Require exactly av19.1.0,NumPy2.4.6,pip24.0; retain the actual Python, module origins, every installed file, loaded native libraries, PyAV linked-library versions and av.open documentation. There are0media opens,0decode/model/encoder calls.
+-5. Preserve all three subprocess requests/terminal states/stdout/stderr, originals and any failure prefix. Seal the complete environment ZIP, including the explicitly recorded standard lib64->lib symlink, and verify every member SHA/CRC/EOF.
+-6. A complete internal result is insufficient by itself: the normal operator job must independently be exit0,complete,durable and untruncated. Root supplies that actual binding to a later separately authorized Range profile.
+-
+-## Exact CLI template
+-
+-/usr/bin/python3.12 -I -S -B /home/qian-qi/HeptaRuntimeTasks/ndu-minimal-codec-environment-29c21622-20261226-v1/frozen_source/build_codec_environment.py --source /home/qian-qi/HeptaRuntimeTasks/ndu-minimal-codec-environment-29c21622-20261226-v1/frozen_source --source-manifest-sha256 SOURCE_MF --publication /home/qian-qi/HeptaRuntimeTasks/ndu-minimal-codec-environment-29c21622-20261226-v1/ROOT_ACTUAL_PUBLICATION.json --publication-sha256 ACTUAL_PUB_SHA --published-commit ACTUAL_COMMIT --output /home/qian-qi/HeptaRuntimeTasks/ndu-minimal-codec-environment-29c21622-20261226-v1/first_build_v1
+-
+-Normal budget420s,one CPU,2GiB,nice15. Subprocess limits60/180/60s for venv/pip/probe. Complete output tree cap512MiB,ZIP256MiB,14000files,at least1GiB free at entry. No retries,overwrite,production installation,global package mutation,network,annotations,media or model execution.
+-
+-The exact normal request is outside frozen_source in NORMAL_START_template.json. Replace only the actual publication SHA and commit after root verification. Any prior output at first_build_v1 causes create-only refusal.
++3. Invoke that owned venv with the pinned local pip wheel's normal __main__. Use --isolated --no-index --no-deps --no-compile --only-binary=:all: --require-hashes. PIP_CONFIG_FILE=/dev/null is explicitly propagated to the installer. The actual pinned pip configuration.py reads that variable even with --isolated and returns before loading global/site/user configuration. An audit hook rejects network connection attempts. No package downloads or package resolver changes are authorized.
++4. Run the metadata probe in the same venv. Require exactly av19.1.0,NumPy2.4.6,pip24.0; retain the actual Python, module origins, every installed file, loaded native libraries, PyAV linked-library versions and av.open documentation. There are0media opens,0decode/model/encoder calls.
++5. Preserve all three subprocess requests/terminal states/stdout/stderr, originals and any failure prefix. Seal the complete environment ZIP, including the explicitly recorded standard lib64->lib symlink, and verify every member SHA/CRC/EOF.
++6. A complete internal result is insufficient by itself: the normal operator job must independently be exit0,complete,durable and untruncated. Root supplies that actual binding to a later separately authorized Range profile.
++
++## Exact CLI template
++
++/usr/bin/python3.12 -I -S -B /home/qian-qi/HeptaRuntimeTasks/ndu-minimal-codec-environment-29c21622-20261226-v2/frozen_source/build_codec_environment.py --source /home/qian-qi/HeptaRuntimeTasks/ndu-minimal-codec-environment-29c21622-20261226-v2/frozen_source --source-manifest-sha256 SOURCE_MF --publication /home/qian-qi/HeptaRuntimeTasks/ndu-minimal-codec-environment-29c21622-20261226-v2/ROOT_ACTUAL_PUBLICATION.json --publication-sha256 ACTUAL_PUB_SHA --published-commit ACTUAL_COMMIT --output /home/qian-qi/HeptaRuntimeTasks/ndu-minimal-codec-environment-29c21622-20261226-v2/first_build_v2
++
++Normal budget420s,one CPU,2GiB,nice15. Subprocess limits60/180/60s for venv/pip/probe. Complete output tree cap512MiB,ZIP256MiB,14000files,at least1GiB free at entry. No retries,overwrite,production installation,global package mutation,network,annotations,media or model execution.
++
++The exact normal request is outside frozen_source in NORMAL_START_template.json. Replace only the actual publication SHA and commit after root verification. Any prior output at first_build_v2 causes create-only refusal.
+

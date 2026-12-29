@@ -1,0 +1,129 @@
+{
+  "assumptions": [
+    "The caller obeys SysV AMD64, provides a live nonwrapping stack with 16 KiB available below RSP, and uses a conforming return address.",
+    "For ABI-admitted nonempty borrowed ranges the caller supplies a live initialized allocation disjoint from the active stack; mutable ranges are exclusive for the synchronous call.",
+    "The loader maps the inspected file bytes with the checked permissions and resolves the immediately bound abort slot to a nonreturning libc abort; hostile interposition is outside the contract.",
+    "The independent Python Core/x86/ELF models, canonical Core verifier and the identified Z3 implementation are trusted; their refinement to the complete hardware ISA is not kernel-proved.",
+    "Native traps are observed as nonreturning abort, with preceding caller-memory effects retained; distinct HIA trap codes are not promised by the existing native ABI.",
+    "No concurrency, signals, hardware faults, stack exhaustion, timing, side-channel or arbitrary native-caller safety claim is made."
+  ],
+  "canonical_core_sha256": "94538f8f884fbeb075c14bedfacc64027f97d81bc2f239be5014e785c3b26cbe",
+  "claims": {
+    "acyclic_model_termination_checked": true,
+    "all_input_refinement_in_independent_model": true,
+    "core_abort_and_foreign_memory_effects_preserved": true,
+    "exact_final_image_and_relocations_bound": true,
+    "foreign_memory_access_bounds_checked": true,
+    "foreign_pointer_provenance_or_liveness_proved": false,
+    "machine_checked_isa_refinement_proved": false,
+    "python_checker_soundness_proved": false,
+    "serialized_receipt_authorizes_execution": false,
+    "sysv_saved_registers_and_stack_checked": true,
+    "timing_or_side_channels_proved": false,
+    "whole_language_soundness_proved": false
+  },
+  "deadline_met": true,
+  "derivation": "selected unchanged fields from exact retained lowering evidence; private control metadata omitted",
+  "elapsed_seconds": 1.6443245889386162,
+  "limits": {
+    "abi_argument_words": 6,
+    "blocks": 16,
+    "borrowed_ranges": 1,
+    "core_paths": 1024,
+    "foreign_extent": 1048576,
+    "functions": 1,
+    "machine_paths": 4096,
+    "machine_steps_across_paths": 65536,
+    "machine_text_bytes": 65536,
+    "operations": 64,
+    "stack_bytes": 16384
+  },
+  "method": "independent_safe_core_machine_validation",
+  "model_counts": {
+    "core_terminal_paths": 2,
+    "decoded_instructions": 355,
+    "machine_terminal_paths": 33,
+    "maximum_observed_stack_bytes": 616,
+    "symbolic_machine_steps": 4536
+  },
+  "native_artifact_sha256": "a10834dea5fee7ebc34e2fa7ef99e2e9939c6a18fe1969a948cc8ca57676a117",
+  "native_finite_matrix_completed": false,
+  "object_sha256": "769304807109dcdb60df6218397e151f3e82fe90e7add9cee8f76a84b4cde7ab",
+  "obligations": [
+    {
+      "elapsed_seconds": 0.005882635014131665,
+      "expected": "sat",
+      "name": "caller_contract_nonvacuous",
+      "query_file": "00-caller_contract_nonvacuous.smt2",
+      "query_sha256": "088dbc8f1c236bb887dccc6f0ce750250570e9b8aee9c29ead77080eeb59fb6f",
+      "result": "sat"
+    },
+    {
+      "elapsed_seconds": 0.00016058003529906273,
+      "expected": "unsat",
+      "name": "machine_memory_access_bounds",
+      "query_file": "01-machine_memory_access_bounds.smt2",
+      "query_sha256": "6bd7adeec0b1bcdc7f8ac2641aa29cf8a0eb17f54f6e6b110cf88f2e2a200e83",
+      "result": "unsat"
+    },
+    {
+      "elapsed_seconds": 0.0002836940111592412,
+      "expected": "unsat",
+      "name": "sysv_stack_alignment_and_preservation",
+      "query_file": "02-sysv_stack_alignment_and_preservation.smt2",
+      "query_sha256": "1b97c1d185e9232235fec5466ea9ac5ea177f16895348721c99ecd26c87e3b57",
+      "result": "unsat"
+    },
+    {
+      "elapsed_seconds": 0.003881916985847056,
+      "expected": "unsat",
+      "name": "all_inputs_reach_a_terminal_model_outcome",
+      "query_file": "03-all_inputs_reach_a_terminal_model_outcome.smt2",
+      "query_sha256": "4765ed9c51483d21ffbb003f700ff3b082343b0eac254d90d862e6081a2bef23",
+      "result": "unsat"
+    },
+    {
+      "elapsed_seconds": 0.3182320169871673,
+      "expected": "unsat",
+      "name": "core_to_final_image_return_abort_and_caller_bytes",
+      "query_file": "04-core_to_final_image_return_abort_and_caller_bytes.smt2",
+      "query_sha256": "39ceec43bc9920be7c1142d068c2289e0df0885e98aaff9b09103ed8e0fb09de",
+      "result": "unsat"
+    }
+  ],
+  "schema": "hepta-hia-posterior-first-lowering-public-v1",
+  "solver": {
+    "binding_sha256": "47a3218e5e032a0d5b3ea0fdd581a721d1cb64f2ab7b7320549a8e2f41c86f61",
+    "library_sha256": "56d9977b9276bcb8cda9973a14058fcaa9f3bfee14ed57408b9faacd76d4d8f3",
+    "name": "Z3",
+    "version": "4.15.4"
+  },
+  "source_manifest_sha256": "e16ac49c846a204cdef3b5d6fed5c29cc33af382eeeffb68c187f64dfd06c970",
+  "unproved_obligations": [
+    {
+      "property": "complete_x86_hardware_refinement",
+      "reason": "The independent instruction semantics and ELF/loader model are trusted Python implementations.",
+      "status": "unproved"
+    },
+    {
+      "property": "whole_HIA_language_refinement",
+      "reason": "Only the declared finite Safe Core profile is admitted.",
+      "status": "unproved"
+    },
+    {
+      "property": "foreign_pointer_provenance_and_liveness",
+      "reason": "The synchronous caller supplies the live private allocation and stack.",
+      "status": "assumed"
+    },
+    {
+      "property": "concurrency_signals_faults_and_side_channels",
+      "reason": "These observations lie outside the sequential return/abort/byte model.",
+      "status": "unproved"
+    },
+    {
+      "property": "execution_authorization",
+      "reason": "A mathematical validation receipt does not authorize loading, execution or adoption.",
+      "status": "not_granted"
+    }
+  ]
+}

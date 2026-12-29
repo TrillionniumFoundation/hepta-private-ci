@@ -1,0 +1,70 @@
+{
+  "base_identity": "f7b9ffd39ea958fa0addad90127884c603a9997ada709ba9e435130cb544ff66",
+  "candidate_cache_reuses_are_not_new_holdout": true,
+  "cohort_identity": "a07b3ea3581e26e0503e442ccf60e1eee4585a9727e1949e12402107c006894a",
+  "do_not_use_pending_null_fields_as_admission": true,
+  "embedding_conversion": "Retain exact raw/unit F32 pair and promote saved unit half to F64 through inherited loader; no renormalization or encoder rerun.",
+  "embedding_indices": [
+    [
+      8,
+      9,
+      10,
+      11
+    ],
+    [
+      12,
+      13,
+      14,
+      15
+    ]
+  ],
+  "full_phase_additional_fields": [
+    "kernel_identity",
+    "critic_identity"
+  ],
+  "independent_Direct_payloads": 128,
+  "initial_full_payloads": 192,
+  "kernel_identity": "6758321b9a15ac2ecfaf9e1c0bb8227bced3e3d62ca103a204b45e7434810666",
+  "no_other_authors_modules_modified": true,
+  "not_yet_bound_actual_fields": [
+    "observation_identities",
+    "actuator_identity",
+    "actuator_source_manifest_sha256",
+    "critic_identity",
+    "operator_staging_receipt"
+  ],
+  "observation_identities_type": "tuple of two actual ObservedPacket.identity strings in local row order; a JSON list does not relax the runtime tuple ABI.",
+  "original_ordinal_indexing": "Enumerate local row0/1 separately from original ordinal2/3; manifests indexed by original ordinal and EPISODES by local row.",
+  "payload_receipt_exact_field_spelling": "Defined by the final retention module, which is not yet frozen; no invented active ABI.",
+  "payload_receipt_semantics": [
+    "schema",
+    "kind",
+    "bundles",
+    "payloads",
+    "verified",
+    "sealed_file_identity"
+  ],
+  "phase_admission_required_fields": [
+    "cohort_identity",
+    "observation_identities",
+    "base_identity",
+    "actuator_identity",
+    "actuator_source_manifest_sha256"
+  ],
+  "row_map": [
+    {
+      "episode_id": "P18_08",
+      "group_id": "participant:P18",
+      "local_row": 0,
+      "original_ordinal": 2
+    },
+    {
+      "episode_id": "P31_06",
+      "group_id": "participant:P31",
+      "local_row": 1,
+      "original_ordinal": 3
+    }
+  ],
+  "schema": "ndu.modal4.input-retention-interface.v1",
+  "target_first_load_requires_full_cohort_ACK_and_payload_readback": true
+}

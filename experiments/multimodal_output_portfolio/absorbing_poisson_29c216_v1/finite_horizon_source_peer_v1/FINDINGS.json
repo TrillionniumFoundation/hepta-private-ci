@@ -1,0 +1,36 @@
+{
+  "accepted_source_connections": [
+    "original tight contract retained before separate I/J operational contract",
+    "exact input versus Q24 representative bound and same feasible witness",
+    "outward J, Euler, and D rounding with all original returns preserved",
+    "held-policy loss uses K_J-rho, I optimal speed, J common policy domain",
+    "remaining-time cells reversed to calendar policy",
+    "final policy interval from U-W bound, common fee subtracted once"
+  ],
+  "decision": "NO_NEW_DEFINITE_BLOCKER_IN_REVIEWED_CONDITIONAL_SCOPE",
+  "does_not_claim": [
+    "finite-horizon actual execution",
+    "hardware completion under caps",
+    "gain over immediate Stop",
+    "original B2 or Brownian equivalence",
+    "multi-jump or new-information optimum",
+    "complete IEEE guarantee"
+  ],
+  "immediate_stop": {
+    "arbitrary_finite_horizon": "formal scalar VI; fixed T=1/4 policy box not silently extrapolated",
+    "formal_VI": "S>=0 and all a_m(S)<=0 imply H(S)=-rho*S-kappa*S^3<=0 and V=S",
+    "old_local_numeric_conclusions": "quoted existing root report, not independently recomputed here",
+    "scope": "same payoff law, same fees, same information, Stop at time zero allowed",
+    "stochastic_verification": "bounded predictable rates, nonexplosion, common box, jump comparison, true martingales and bounded stopping times required"
+  },
+  "known_document_erratum": {
+    "file": "THEORY_ZH.md",
+    "issue": "two plus signs missing from displayed D recurrence",
+    "required_companion": "independent erratum or this pinned review; frozen subject unchanged",
+    "section": 5,
+    "source_formula_correct": true
+  },
+  "mathematical_model": "fixed one-live-state absorbing independent Poisson clocks, T=1/4, N=4",
+  "schema": "ndu.absorbing-poisson.finite-horizon.peer.findings.v1",
+  "subject_manifest_sha256": "a8b55dea667f81cf863181d62eaea558acc22ed40fccd1699ee2bf088675d614"
+}

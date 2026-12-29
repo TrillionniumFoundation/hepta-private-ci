@@ -1,0 +1,508 @@
+{
+  "boundary_call_index": {
+    "items": [
+      {
+        "kind": "return",
+        "label": "R01_original_fees_zero",
+        "sequence": 1
+      },
+      {
+        "kind": "return",
+        "label": "R01_nominal",
+        "sequence": 2
+      },
+      {
+        "kind": "return",
+        "label": "R01_word_box",
+        "sequence": 3
+      },
+      {
+        "kind": "return",
+        "label": "R01_exact_boundary_word",
+        "sequence": 4
+      },
+      {
+        "kind": "return",
+        "label": "R01_word_child_in_nominal_box",
+        "sequence": 5
+      },
+      {
+        "kind": "return",
+        "label": "R01_word_child_in_word_box",
+        "sequence": 6
+      },
+      {
+        "kind": "return",
+        "label": "R02_original_fees_at_cap",
+        "sequence": 7
+      },
+      {
+        "kind": "return",
+        "label": "R02_original_fees_after_cap",
+        "sequence": 8
+      },
+      {
+        "kind": "return",
+        "label": "R02_cap_0",
+        "sequence": 9
+      },
+      {
+        "kind": "return",
+        "label": "R02_over_0",
+        "sequence": 10
+      },
+      {
+        "kind": "return",
+        "label": "R02_cap_1",
+        "sequence": 11
+      },
+      {
+        "kind": "return",
+        "label": "R02_over_1",
+        "sequence": 12
+      },
+      {
+        "kind": "return",
+        "label": "R03_zero_mass",
+        "sequence": 13
+      },
+      {
+        "kind": "return",
+        "label": "R03_weak_scale",
+        "sequence": 14
+      },
+      {
+        "kind": "return",
+        "label": "R03_rho_zero",
+        "sequence": 15
+      },
+      {
+        "kind": "return",
+        "label": "R03_kappa_negative",
+        "sequence": 16
+      },
+      {
+        "kind": "return",
+        "label": "R03_amplitude_high",
+        "sequence": 17
+      },
+      {
+        "kind": "return",
+        "label": "R04_current_0",
+        "sequence": 18
+      },
+      {
+        "kind": "return",
+        "label": "R04_current_1",
+        "sequence": 19
+      },
+      {
+        "kind": "return",
+        "label": "R04_current_2",
+        "sequence": 20
+      },
+      {
+        "kind": "return",
+        "label": "R04_current_3",
+        "sequence": 21
+      },
+      {
+        "kind": "return",
+        "label": "R04_cost_moved_across_C0",
+        "sequence": 22
+      },
+      {
+        "kind": "return",
+        "label": "R05_negative_Stop_gross",
+        "sequence": 23
+      },
+      {
+        "kind": "return",
+        "label": "R05_excess_terminal_gross",
+        "sequence": 24
+      },
+      {
+        "kind": "exception",
+        "label": "R05_missing_terminal_modality",
+        "message": "terminal modalities: complete fixed tuple required",
+        "sequence": 25,
+        "type": "TypeError"
+      },
+      {
+        "kind": "exception",
+        "label": "R05_missing_action_modality",
+        "message": "continuation modalities: complete fixed tuple required",
+        "sequence": 26,
+        "type": "TypeError"
+      },
+      {
+        "kind": "exception",
+        "label": "R06_original-f64-minus-point35",
+        "message": "Explicit supported real box interpretation required",
+        "sequence": 27,
+        "type": "ValueError"
+      },
+      {
+        "kind": "exception",
+        "label": "R06_raw-CE-with-unknown-mass",
+        "message": "Explicit supported real box interpretation required",
+        "sequence": 28,
+        "type": "ValueError"
+      },
+      {
+        "kind": "exception",
+        "label": "R06_IEEE-with-unknown-roundoff",
+        "message": "Explicit supported real box interpretation required",
+        "sequence": 29,
+        "type": "ValueError"
+      },
+      {
+        "kind": "exception",
+        "label": "R06_nonfinite_word",
+        "message": "Canonical finite binary64 word required",
+        "sequence": 30,
+        "type": "ValueError"
+      },
+      {
+        "kind": "return",
+        "label": "R07_build_original_B2_contracts",
+        "sequence": 31
+      },
+      {
+        "kind": "return",
+        "label": "R07_saved_0_0",
+        "sequence": 32
+      },
+      {
+        "kind": "return",
+        "label": "R07_saved_0_1",
+        "sequence": 33
+      },
+      {
+        "kind": "return",
+        "label": "R07_saved_1_0",
+        "sequence": 34
+      },
+      {
+        "kind": "return",
+        "label": "R07_saved_1_1",
+        "sequence": 35
+      },
+      {
+        "kind": "return",
+        "label": "R07_saved_2_0",
+        "sequence": 36
+      },
+      {
+        "kind": "return",
+        "label": "R07_saved_2_1",
+        "sequence": 37
+      },
+      {
+        "kind": "return",
+        "label": "R07_saved_3_0",
+        "sequence": 38
+      },
+      {
+        "kind": "return",
+        "label": "R07_saved_3_1",
+        "sequence": 39
+      }
+    ],
+    "type": "tuple"
+  },
+  "bounded_qualification_runs": 1,
+  "candidate_profile": "ndu.b2.recursive-domain.normalized-exact-real.v1",
+  "checks": {
+    "items": [
+      {
+        "group": "R01",
+        "name": "full_interval_node_nominal",
+        "passed": true
+      },
+      {
+        "group": "R01",
+        "name": "full_interval_node_word_box",
+        "passed": true
+      },
+      {
+        "group": "R01",
+        "name": "nominal_margin_seven_sixtieths",
+        "passed": true
+      },
+      {
+        "group": "R01",
+        "name": "uniform_sensitivity_twenty_twentyfirsts",
+        "passed": true
+      },
+      {
+        "group": "R01",
+        "name": "nominal_fee_limit_two_onehundredfifths",
+        "passed": true
+      },
+      {
+        "group": "R01",
+        "name": "exact_word_boundary_independent_integer_ratio",
+        "passed": true
+      },
+      {
+        "group": "R01",
+        "name": "word_and_nominal_differ",
+        "passed": true
+      },
+      {
+        "group": "R01",
+        "name": "literal_word_is_below_nominal_lower",
+        "passed": true
+      },
+      {
+        "group": "R01",
+        "name": "literal_word_is_on_word_real_boundary",
+        "passed": true
+      },
+      {
+        "group": "R01",
+        "name": "raw_allowance_unknown_not_zero",
+        "passed": true
+      },
+      {
+        "group": "R01",
+        "name": "IEEE_allowance_unknown_not_zero",
+        "passed": true
+      },
+      {
+        "group": "R01",
+        "name": "no_production_or_graph_claim",
+        "passed": true
+      },
+      {
+        "group": "R02",
+        "name": "saved_oracle_cap",
+        "passed": true
+      },
+      {
+        "group": "R02",
+        "name": "saved_oracle_straddles_nominal_limit",
+        "passed": true
+      },
+      {
+        "group": "R02",
+        "name": "cap_admitted_0",
+        "passed": true
+      },
+      {
+        "group": "R02",
+        "name": "next_visible_rejected_0",
+        "passed": true
+      },
+      {
+        "group": "R02",
+        "name": "all_four_cap_costs_equal_saved_oracle_0",
+        "passed": true
+      },
+      {
+        "group": "R02",
+        "name": "all_four_next_costs_fail_not_only_integer_cap_0",
+        "passed": true
+      },
+      {
+        "group": "R02",
+        "name": "cap_admitted_1",
+        "passed": true
+      },
+      {
+        "group": "R02",
+        "name": "next_visible_rejected_1",
+        "passed": true
+      },
+      {
+        "group": "R02",
+        "name": "all_four_cap_costs_equal_saved_oracle_1",
+        "passed": true
+      },
+      {
+        "group": "R02",
+        "name": "all_four_next_costs_fail_not_only_integer_cap_1",
+        "passed": true
+      },
+      {
+        "group": "R03",
+        "name": "zero_mass",
+        "passed": true
+      },
+      {
+        "group": "R03",
+        "name": "weak_scale",
+        "passed": true
+      },
+      {
+        "group": "R03",
+        "name": "rho_zero",
+        "passed": true
+      },
+      {
+        "group": "R03",
+        "name": "kappa_negative",
+        "passed": true
+      },
+      {
+        "group": "R03",
+        "name": "amplitude_high",
+        "passed": true
+      },
+      {
+        "group": "R04",
+        "name": "current_0",
+        "passed": true
+      },
+      {
+        "group": "R04",
+        "name": "current_1",
+        "passed": true
+      },
+      {
+        "group": "R04",
+        "name": "current_2",
+        "passed": true
+      },
+      {
+        "group": "R04",
+        "name": "current_3",
+        "passed": true
+      },
+      {
+        "group": "R04",
+        "name": "unchanged_path_total_cannot_move_fee_across_C0",
+        "passed": true
+      },
+      {
+        "group": "R05",
+        "name": "Stop_requires_full_gross_bound",
+        "passed": true
+      },
+      {
+        "group": "R05",
+        "name": "terminal_requires_full_gross_bound",
+        "passed": true
+      },
+      {
+        "group": "R05",
+        "name": "no_omitted_terminal_modality",
+        "passed": true
+      },
+      {
+        "group": "R05",
+        "name": "no_omitted_current_modality",
+        "passed": true
+      },
+      {
+        "group": "R06",
+        "name": "original-f64-minus-point35",
+        "passed": true
+      },
+      {
+        "group": "R06",
+        "name": "raw-CE-with-unknown-mass",
+        "passed": true
+      },
+      {
+        "group": "R06",
+        "name": "IEEE-with-unknown-roundoff",
+        "passed": true
+      },
+      {
+        "group": "R06",
+        "name": "nonfinite_word",
+        "passed": true
+      },
+      {
+        "group": "R07",
+        "name": "exact_two_physical_rows",
+        "passed": true
+      },
+      {
+        "group": "R07",
+        "name": "both_saved_arms",
+        "passed": true
+      },
+      {
+        "group": "R07",
+        "name": "saved_0_0",
+        "passed": true
+      },
+      {
+        "group": "R07",
+        "name": "saved_0_1",
+        "passed": true
+      },
+      {
+        "group": "R07",
+        "name": "saved_1_0",
+        "passed": true
+      },
+      {
+        "group": "R07",
+        "name": "saved_1_1",
+        "passed": true
+      },
+      {
+        "group": "R07",
+        "name": "saved_2_0",
+        "passed": true
+      },
+      {
+        "group": "R07",
+        "name": "saved_2_1",
+        "passed": true
+      },
+      {
+        "group": "R07",
+        "name": "saved_3_0",
+        "passed": true
+      },
+      {
+        "group": "R07",
+        "name": "saved_3_1",
+        "passed": true
+      }
+    ],
+    "type": "tuple"
+  },
+  "counts": {
+    "entered": 39,
+    "exceptions": 6,
+    "requested": 39,
+    "requests_retained": 39,
+    "retained_exceptions": 6,
+    "retained_returns": 33,
+    "returned": 33
+  },
+  "expected_counts": {
+    "entered": 39,
+    "exceptions": 6,
+    "requested": 39,
+    "requests_retained": 39,
+    "retained_exceptions": 6,
+    "retained_returns": 33,
+    "returned": 33
+  },
+  "fixed_qualification_groups": 7,
+  "groups": {
+    "items": [
+      "R01",
+      "R02",
+      "R03",
+      "R04",
+      "R05",
+      "R06",
+      "R07"
+    ],
+    "type": "tuple"
+  },
+  "new_model_native_target_calls": 0,
+  "new_model_or_B2_science_runs": 0,
+  "passed": true,
+  "raw_IEEE_or_production_admitted": false,
+  "schema": "ndu.b2.recursive-domain.qualification.v1",
+  "scope": "Exact admission predicates and saved public B2 words; no C0/CE or physical operator evaluation"
+}

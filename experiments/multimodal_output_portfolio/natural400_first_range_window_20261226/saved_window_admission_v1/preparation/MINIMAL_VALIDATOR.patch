@@ -1,0 +1,70 @@
+--- predecessor/source/range_validate.py
++++ source/window_validation.py
+@@ -1,9 +1,19 @@
+-"""Read only the new returned products and complete bounded continuation evidence."""
++"""New saved-data admission; the original V2 child and outer remain FAILED."""
+ from hashlib import sha256
+ from pathlib import Path
+ from fresh_io import parse,stable,checked,relative
+-from range_resumable import BLOCK,MAX_DISTINCT_BLOCKS,MAX_NEW_GETS,MAX_ATTEMPTS_PER_BLOCK,MAX_RECONNECTS,SOCKET_SECONDS
+-from range_prior import OLD_MF,OLD_COMMIT,OLD_JOB,ARCHIVE_SHA,HANDOFF_SHA,OLD_INPUT_SHA
++BLOCK=1048576
++MAX_DISTINCT_BLOCKS=64
++MAX_NEW_GETS=65
++MAX_ATTEMPTS_PER_BLOCK=3
++MAX_RECONNECTS=4
++SOCKET_SECONDS=30
++OLD_MF="deeebcadb62d9009af82e11f3e16ec932bede45458d5b6de14f79c0888d49ff1"
++OLD_COMMIT="6a1745fecd9b44b43baa4b29d175f61155b7fa1e"
++OLD_JOB="1a2b3159d52-d253-30f29"
++ARCHIVE_SHA="5f24311f8c6349172d72aed4cd225a6d0aca3d02b74759d8e43be25bbf1dd537"
++HANDOFF_SHA="d6d786bbef955c8431d180b584077e5abc930480e4d1d2feec76ef3c81c959e4"
++OLD_INPUT_SHA="540048617e8dc256175511aa0bbeac78b85c6de9831c860eb63368d60461cf21"
+ 
+ def desc(raw):return {"bytes":len(raw),"sha256":sha256(raw).hexdigest()}
+ def need(value,message):
+@@ -11,10 +21,13 @@
+ 
+ def validate(root,io,role):
+     need(role=="window","Only the independently published continuation role")
+-    need(not (root/"FAILURE.json").exists(),"No successful reinterpretation of a failed child")
++    failure=parse(stable(root/"FAILURE.json",1024*1024))
++    expected={"class":"ValueError","message":"Unbound actual system native file"}
++    need(failure.get("class")==expected["class"] and failure.get("message")==expected["message"]
++         and failure.get("returned_complete_result") is True,"Only the pinned post-return native-binding failure")
+     child=parse(stable(root/"CHILD_RESULT.json",1024*1024))
+-    need(child.get("passed") is True and child.get("error") is None
+-         and child.get("complete_window_returned") is True,"Complete actual child")
++    need(child.get("passed") is False and child.get("error")==expected
++         and child.get("complete_window_returned") is True,"Original failed child with complete saved return")
+     pure=parse(stable(root/"PURE_RESULT.json",8*1024*1024))
+     need(pure.get("schema")=="natural400.range-resume-pure-ten.v2"
+          and pure.get("passed") is True and len(pure["cases"])==10 and pure["subruns"]==15
+@@ -37,7 +50,7 @@
+          and result.get("whole_source_MD5_unverified") is True and result.get("reselection") is False,
+          "One unchanged original window, two containers, eight actual decodes")
+     need(prefix["error"] is None and prefix["extract_returned"] is True
+-         and process["status"]=="PASSED" and process["error"] is None and process["pending"] is None
++         and process["status"]=="FAILED" and process["error"]==expected and process["pending"] is None
+          and process["finalization_errors"]==[] and index["finalization_errors"]==[],
+          "No incomplete preservation or close")
+     need(prefix["container_opens_attempted"]==prefix["container_opens_returned"]==2
+@@ -100,7 +113,7 @@
+         need(begin<=request["start"]<=end and request["end_inclusive"]==end
+              and request["already_retained_leading_bytes"]==request["start"]-begin
+              and request["expected_bytes"]==end-request["start"]+1
+-             and request["headers"]=={"Range":f"bytes {request['start']}-{end}",
++             and request["headers"]=={"Range":f"bytes={request['start']}-{end}",
+                  "If-Match":source["etag"],"Accept-Encoding":"identity",
+                  "User-Agent":"hepta-frozen-range-window/2"},"Actual absolute offset and byte identity")
+         header=terminal["original_headers_return"]
+@@ -194,7 +207,8 @@
+         else:
+             need(len(value["targets"])==4,"Four retained private targets")
+             for item in value["targets"]:checked(window,item,1024*1024)
+-    return {"complete":True,"episode_id":"P25_05","actual_new_GETs":len(attempts),
++    return {"complete":True,"original_child_status":"FAILED","original_outer_validation":None,
++        "new_saved_data_validation_only":True,"episode_id":"P25_05","actual_new_GETs":len(attempts),
+         "actual_reconnects":cache["retries"],"old_GETs":4,"old_status":"FAILED",
+         "imported_complete_bytes":3145728,"imported_partial_bytes":720896,
+         "new_response_bytes":normal,"exception_partial_bytes":exception,

@@ -1,0 +1,332 @@
+--- source_v2r3/PLAN_FIXED.json
++++ source_v2r4b/PLAN_FIXED.json
+@@ -2,12 +2,12 @@
+   "schema": "natural400.encoder-prefix-recovery.plan.v1",
+   "host": "desktop",
+   "role": "recover_encoder_saved_prefix",
+-  "workspace": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v2r3",
+-  "source_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v2r3/source",
+-  "output": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v2r3/first_recovery_v2r3",
+-  "publication": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v2r3/ROOT_ACTUAL_PUBLICATION.json",
+-  "input_binding": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v2r3/INPUT_BINDING.root.json",
+-  "normal_h_idempotency_key": "ndu-natural400-encoder-prefix-recovery-first-29c21622-20261226-v2r3",
++  "workspace": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v2r4b",
++  "source_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v2r4b/source",
++  "output": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v2r4b/first_recovery_v2r4b",
++  "publication": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v2r4b/ROOT_ACTUAL_PUBLICATION.json",
++  "input_binding": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v2r4b/INPUT_BINDING.root.json",
++  "normal_h_idempotency_key": "ndu-natural400-encoder-prefix-recovery-first-29c21622-20261226-v2r4b",
+   "python": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v4/environment_v4/venv/bin/python",
+   "python_sha256": "665275d9e92ca17f6d04903b20c235ff1071d121c0a920ce1e08b6f234c7091a",
+   "work_seconds": 1200,
+@@ -89,6 +89,75 @@
+   "durability_scope": "Only pure numerical/control records use the qualified grouped writer. Explicit flush after every new F32 pair limits the normal logical recovery boundary to a complete pair, while automatic byte/frame boundaries may acknowledge earlier stages. Append/recorded is not durable. A crash can leave complete but unacknowledged frames whose actual numerical counts are unknown beyond surviving evidence.",
+   "scientific_scope": "Only one pooling from the complete saved thirtieth forward plus the unexecuted 34-forward suffix. The failed first producer is never relabelled successful. No new cohort, hidden target, decoder output, quality score or training is executed.",
+   "source_revision": 2,
+-  "revision_scope": "Only the separately qualified pure10 harness V2 admission and owned producer identity; original model/processor/pooling, shared recorder, prior data and all resource bounds unchanged.",
+-  "candidate_revision": "v2r3"
++  "revision_scope": "Only the legacy prefix consumer uses explicit stream_identity before/after scan and after typed expansion, with the exact seven-field old scan ABI. Old vendor/new recorder/numerical stages and all caps unchanged.",
++  "candidate_revision": "v2r4b",
++  "previous_recovery_failure": {
++    "source_commit": "70d061b24a41567eb1bb2c2b94b40e8885810463",
++    "source_manifest_sha256": "04aba3bedd41cc7fab5dba4161156b0eacbf4ca0aed99fa87a5a5fd34270c88d",
++    "normal_job": "1a2b4bfaa40-d253-3650c",
++    "status": "FAILED",
++    "automatic_retry": false,
++    "error": {
++      "type": "KeyError",
++      "message": "'sha256'",
++      "phase": "legacy_full_prefix_expansion"
++    },
++    "archive": {
++      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v2r3/first_recovery_v2r3.original.zip",
++      "bytes": 2401452,
++      "sha256": "680253f92bdc72b86c9b4c25ff31104eac95b321e905be4bc46239a1e3e252c4",
++      "members": 158
++    },
++    "controls": {
++      "FAILURE.json": {
++        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v2r3/first_recovery_v2r3/FAILURE.json",
++        "bytes": 946,
++        "sha256": "61a4c57dde8f60dee2ab03c6866005399afb0cf6ca75c71f4d6139a246f3cdc2"
++      },
++      "ACTUAL_RESOURCE_USAGE.json": {
++        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v2r3/first_recovery_v2r3/ACTUAL_RESOURCE_USAGE.json",
++        "bytes": 3989,
++        "sha256": "0695f7dc77bafd8db5477388c9486fab713ce47277837410b3e759641d29f67f"
++      },
++      "RECEIPT.json": {
++        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v2r3/first_recovery_v2r3/RECEIPT.json",
++        "bytes": 2310,
++        "sha256": "e77bb3b0e357fa13c6fcbea9c5d19980378923c09422b436f59c27a953326dd1"
++      },
++      "PROCESS.json": {
++        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v2r3/first_recovery_v2r3/PROCESS.json",
++        "bytes": 23371,
++        "sha256": "3d870908fba61351bda7da7b4c067483e93f13ddd561ad109f1c80e02ed124a7"
++      },
++      "FULL_PREFIX_MANIFEST.json": {
++        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v2r3/first_recovery_v2r3/FULL_PREFIX_MANIFEST.json",
++        "bytes": 22572,
++        "sha256": "6e964046c65839a81f018b4ff81c6dff557263a644df1a16a2ac7d4abe4a659e"
++      },
++      "SOURCE_AFTER.json": {
++        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v2r3/first_recovery_v2r3/SOURCE_AFTER.json",
++        "bytes": 6499,
++        "sha256": "d0cb23534991ef46b221238e395b30af28dc0b06dcf28adb7878195d386af559"
++      }
++    },
++    "reported_new_foundation_forwards": null,
++    "source_order": "Failed before erp_encode.run/model session; this source-order conclusion does not replace the original null counter."
++  },
++  "pre_model_readonly_integration_required": "A separate actual read-only admission must expand the fixed old prefix with this exact erp_prior source before root authorizes any new model stage.",
++  "prior_readonly_failure_preserved": {
++    "normal_job": "1a2b4d0922e-d253-3687e",
++    "source_manifest_sha256": "a43b3a0f26036ec6cecb89175e694f3b88d0ee08bc3803844bf53b2a08007e61",
++    "status": "FAILED",
++    "model_calls": 0,
++    "pooling_calls": 0,
++    "target_reads": 0,
++    "reason": "The temporary whole-file variable before was overwritten by the unchanged original loop's towers_before. V2r4b uses unique frame_identity_* / frame_stat_* locals throughout the function.",
++    "original_archive": {
++      "all_member_SHA_CRC_EOF": true,
++      "bytes": 2071781,
++      "members": 102,
++      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v2r4/READONLY_PREPARATION.original.zip",
++      "sha256": "cd2a7df20c145f68294b20da0f080f151ed10fc8152c563a80c9eec2dfb8ddda"
++    }
++  }
+ }
+--- source_v2r3/PROTOCOL.json
++++ source_v2r4b/PROTOCOL.json
+@@ -56,5 +56,99 @@
+   "source_revision": 2,
+   "shared_storage_harness_revision": 2,
+   "revision_does_not_rerun_pure_qualification": true,
+-  "candidate_revision": "v2r3"
++  "candidate_revision": "v2r4b",
++  "prior_legacy_scan_ABI": {
++    "fields": [
++      "path",
++      "records",
++      "captures",
++      "events",
++      "bytes",
++      "frame_count",
++      "last_frame_sha256"
++    ],
++    "whole_file_sha_from_scanner": false,
++    "independent_full_file_hashes": [
++      "before_scan",
++      "after_scan",
++      "after_complete_typed_expansion"
++    ],
++    "stable_file_token": [
++      "st_dev",
++      "st_ino",
++      "st_size",
++      "st_mtime_ns",
++      "st_ctime_ns"
++    ],
++    "vendor_or_record_reader_modified": false,
++    "actual_readonly_integration_before_new_model_required": true
++  },
++  "previous_recovery_failure_preserved": {
++    "source_commit": "70d061b24a41567eb1bb2c2b94b40e8885810463",
++    "source_manifest_sha256": "04aba3bedd41cc7fab5dba4161156b0eacbf4ca0aed99fa87a5a5fd34270c88d",
++    "normal_job": "1a2b4bfaa40-d253-3650c",
++    "status": "FAILED",
++    "automatic_retry": false,
++    "error": {
++      "type": "KeyError",
++      "message": "'sha256'",
++      "phase": "legacy_full_prefix_expansion"
++    },
++    "archive": {
++      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v2r3/first_recovery_v2r3.original.zip",
++      "bytes": 2401452,
++      "sha256": "680253f92bdc72b86c9b4c25ff31104eac95b321e905be4bc46239a1e3e252c4",
++      "members": 158
++    },
++    "controls": {
++      "FAILURE.json": {
++        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v2r3/first_recovery_v2r3/FAILURE.json",
++        "bytes": 946,
++        "sha256": "61a4c57dde8f60dee2ab03c6866005399afb0cf6ca75c71f4d6139a246f3cdc2"
++      },
++      "ACTUAL_RESOURCE_USAGE.json": {
++        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v2r3/first_recovery_v2r3/ACTUAL_RESOURCE_USAGE.json",
++        "bytes": 3989,
++        "sha256": "0695f7dc77bafd8db5477388c9486fab713ce47277837410b3e759641d29f67f"
++      },
++      "RECEIPT.json": {
++        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v2r3/first_recovery_v2r3/RECEIPT.json",
++        "bytes": 2310,
++        "sha256": "e77bb3b0e357fa13c6fcbea9c5d19980378923c09422b436f59c27a953326dd1"
++      },
++      "PROCESS.json": {
++        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v2r3/first_recovery_v2r3/PROCESS.json",
++        "bytes": 23371,
++        "sha256": "3d870908fba61351bda7da7b4c067483e93f13ddd561ad109f1c80e02ed124a7"
++      },
++      "FULL_PREFIX_MANIFEST.json": {
++        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v2r3/first_recovery_v2r3/FULL_PREFIX_MANIFEST.json",
++        "bytes": 22572,
++        "sha256": "6e964046c65839a81f018b4ff81c6dff557263a644df1a16a2ac7d4abe4a659e"
++      },
++      "SOURCE_AFTER.json": {
++        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v2r3/first_recovery_v2r3/SOURCE_AFTER.json",
++        "bytes": 6499,
++        "sha256": "d0cb23534991ef46b221238e395b30af28dc0b06dcf28adb7878195d386af559"
++      }
++    },
++    "reported_new_foundation_forwards": null,
++    "source_order": "Failed before erp_encode.run/model session; this source-order conclusion does not replace the original null counter."
++  },
++  "prior_readonly_failure_preserved": {
++    "normal_job": "1a2b4d0922e-d253-3687e",
++    "source_manifest_sha256": "a43b3a0f26036ec6cecb89175e694f3b88d0ee08bc3803844bf53b2a08007e61",
++    "status": "FAILED",
++    "model_calls": 0,
++    "pooling_calls": 0,
++    "target_reads": 0,
++    "reason": "The temporary whole-file variable before was overwritten by the unchanged original loop's towers_before. V2r4b uses unique frame_identity_* / frame_stat_* locals throughout the function.",
++    "original_archive": {
++      "all_member_SHA_CRC_EOF": true,
++      "bytes": 2071781,
++      "members": 102,
++      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v2r4/READONLY_PREPARATION.original.zip",
++      "sha256": "cd2a7df20c145f68294b20da0f080f151ed10fc8152c563a80c9eec2dfb8ddda"
++    }
++  }
+ }
+--- source_v2r3/README_ZH.md
++++ source_v2r4b/README_ZH.md
+@@ -80,3 +80,15 @@
+ ### r3 的 manifest ABI 修复
+ 
+ V2r2 包 `c8b89ca104dd8d5b65d5424c993db049a7ab6c804c6c1ef1ee4560ad304bba47` 保留未执行。包装器把根 SOURCE_MANIFEST.members 误写为 dict，而已冻 `erp_support.source_originals` 只接受 list[{path,bytes,sha256}]。在任何远端物化或启动之前发现，r3 修回原列表形状并采用独立 `-v2r3` 路径/key/output。全 31 个 Python 与 V2r2 原字相同；原 52 路径和全部科学字段/资源保持，静态准备对 manifest 的实际消费 ABI 和三模板同时核验。
++
++
++## V2r4：旧前缀索引 ABI 修复
++
++V2r3 实际 job `1a2b4bfaa40-d253-3650c` 保持 FAILED。旧 scanner 只有 path/records/captures/events/bytes/frame_count/last_frame_sha256 七项，没有整文件 SHA；不是改成 frames_sha256。消费者先用 stream_identity 核 82,089,801 B 原文件固定 SHA，扫描后再核同字节与文件 token，完整 212 capture 展开后再核。旧 vendor 与 RecordReader 全部原字，未补造任何返回字段。
++
++新 normal key/output 使用独立 V2r4。模型/processor/pooling、103 新阶段、1200 s 工作及 1470 s normal 保持。实际旧前缀只读 integration 是独立 metadata/readback 作业，必须先于任何新模型授权；它可以导入原 NumPy reader，但禁止 Torch/transformers、pooling、模型、网络和 target。原 stdout 新 forward 数为 null，原字保留；仅按源码和 phase 表说明失败发生在模型会话创建之前。
++
++
++### V2r4b：只读接入发现的局部变量覆盖
++
++V2r4 首个只读 job `1a2b4d0922e-d253-3687e` 在真实旧前缀展开后保持 FAILED，0 新模型、0 pooling、0 target。新增加的整文件身份变量 `before` 被原循环的 `towers_before` 重新绑定；该失败不证明原文件变化。完整原源、102 成员归档与正常两流保留。本修订在整函数统一使用 `frame_path`、`frame_identity_*`、`frame_stat_*` 独立名称，并在相同保存前缀上另作实际只读准入；所有科学公式/调用/预算及 vendor 原字保持。
+--- source_v2r3/ROOT_PUBLICATION_TEMPLATE.json
++++ source_v2r4b/ROOT_PUBLICATION_TEMPLATE.json
+@@ -6,8 +6,8 @@
+   "execution_authorized": false,
+   "host": "desktop",
+   "role": "recover_encoder_saved_prefix",
+-  "output": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v2r3/first_recovery_v2r3",
+-  "normal_h_idempotency_key": "ndu-natural400-encoder-prefix-recovery-first-29c21622-20261226-v2r3",
++  "output": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v2r4b/first_recovery_v2r4b",
++  "normal_h_idempotency_key": "ndu-natural400-encoder-prefix-recovery-first-29c21622-20261226-v2r4b",
+   "input_binding_sha256": null,
+   "original_failed_normal_job_id": "1a2b43f0eed-d253-34812",
+   "same_original_cohort_accepted_by_root": false,
+--- source_v2r3/SOURCE_MANIFEST.json
++++ source_v2r4b/SOURCE_MANIFEST.json
+@@ -13,8 +13,8 @@
+     },
+     {
+       "path": "PLAN_FIXED.json",
+-      "bytes": 4817,
+-      "sha256": "34e11f705b8cff7fca715a552b741c4c82542c92ab51e460709d10655c0da609"
++      "bytes": 8593,
++      "sha256": "a8955a1099b79dd77689df8ce945b04124bfe538db9cc996de51a422a07fb2a4"
+     },
+     {
+       "path": "PRIOR_FIXED.json",
+@@ -23,18 +23,18 @@
+     },
+     {
+       "path": "PROTOCOL.json",
+-      "bytes": 3454,
+-      "sha256": "f7e25d08846338aac9b2852945af48d3f304e1fb2c53b4c3b16573c47e1ede81"
++      "bytes": 7596,
++      "sha256": "7d707cb5a23de5cbacf57b7f8ffed95f79f441a2267878d2b71e2cb1c17ed0f0"
+     },
+     {
+       "path": "README_ZH.md",
+-      "bytes": 9637,
+-      "sha256": "71c9875241423734f92681f7792b4a305186cf3ba2d719f94efdebe9e546dfb6"
++      "bytes": 11140,
++      "sha256": "1f49768baf00d0a07c2ae547da1c20a783e3deffc22eef1ac39df958c3dc13bc"
+     },
+     {
+       "path": "ROOT_PUBLICATION_TEMPLATE.json",
+-      "bytes": 900,
+-      "sha256": "647fceb311f2ed7689c88f59bf19222a3592f3ffb726eff3cf8c357ce9234075"
++      "bytes": 903,
++      "sha256": "1c27abb54bee978ecb397226742c08e4afe5c3d567472a6257fc0854368de6e0"
+     },
+     {
+       "path": "SHARED_STORAGE_CONTRACT.json",
+@@ -53,8 +53,8 @@
+     },
+     {
+       "path": "erp_prior.py",
+-      "bytes": 21520,
+-      "sha256": "6b080a079cbc2af2232390ec3638a2e034d480a63ecbe6d4f9ef80974b6db26e"
++      "bytes": 23262,
++      "sha256": "a600092a7cf254e6843772036fa2a8e3c5905ebc4668d3d4387ec65bbb071535"
+     },
+     {
+       "path": "erp_storage_gate.py",
+--- source_v2r3/erp_prior.py
++++ source_v2r4b/erp_prior.py
+@@ -225,8 +225,21 @@
+ def expand_prefix(fixed, admitted, vendor_root, output):
+     """Expand the existing 212 captures once; keep only bytes needed by this recovery."""
+     pack, reader = legacy_modules(vendor_root, fixed["reader_sources"])
+-    index = pack.scan_log(admitted["root"]/"returns"/pack.FILE)
+-    need({"bytes": index["bytes"], "sha256": index["sha256"]} == fixed["frames"]
++    frame_path = admitted["root"]/"returns"/pack.FILE
++    frame_stat_token = lambda v: (v.st_dev, v.st_ino, v.st_size, v.st_mtime_ns, v.st_ctime_ns)
++    frame_stat_before = frame_stat_token(frame_path.stat())
++    frame_identity_before = stream_identity(frame_path, 96*1024**2, output.check)
++    need(frame_identity_before == fixed["frames"], "Fixed original complete bytes before legacy scan")
++    index = pack.scan_log(frame_path)
++    frame_identity_after_scan = stream_identity(frame_path, 96*1024**2, output.check)
++    need(frame_identity_before == frame_identity_after_scan == fixed["frames"]
++         and frame_stat_token(frame_path.stat()) == frame_stat_before,
++         "Original complete bytes and file identity unchanged across legacy scan")
++    # The frozen legacy scanner has no whole-file SHA field. Keep its ABI exact;
++    # whole-file identity is established by the independent streaming reads above.
++    need(set(index) == {"path", "records", "captures", "events", "bytes", "frame_count",
++                        "last_frame_sha256"} and index["path"] == frame_path
++         and index["bytes"] == frame_identity_before["bytes"]
+          and index["frame_count"] == 303 and len(index["captures"]) == 212
+          and len(index["events"]) == 91 and len(index["records"]) == 1000,
+          "Exactly the retained old complete prefix")
+@@ -239,6 +252,8 @@
+     pending_request = pending_return = None
+     rr = pack.RecordReader(index["path"])
+     try:
++        need(frame_stat_token(os.fstat(rr.fd)) == frame_stat_before,
++             "Legacy RecordReader opened the same immutable file snapshot")
+         for locator in index["events"]:
+             output.check()
+             events.append(pack.parse_json(rr.raw(locator, locator["sha256"])))
+@@ -322,7 +337,14 @@
+         mask_raw = exact_tensor_words(pending_request["input_tensors"]["attention_mask"], p["mask"])
+     finally:
+         rr.close()
++    frame_identity_after_expansion = stream_identity(frame_path, 96*1024**2, output.check)
++    need(frame_identity_after_expansion == frame_identity_before
++         and frame_stat_token(frame_path.stat()) == frame_stat_before,
++         "All original bytes and file identity unchanged after complete typed expansion")
+     output.json("PRIOR_PREFIX_ACCEPTANCE.json", {"original_status": "FAILED", "frame_count": 303,
++        "original_frames_before_scan": frame_identity_before, "original_frames_after_scan": frame_identity_after_scan,
++        "original_frames_after_expansion": frame_identity_after_expansion, "legacy_scan_fields": sorted(index),
++        "legacy_reader_or_index_rewritten": False,
+         "captures_expanded": 212, "complete_stage_counts": fixed["expected_counts"], "old_f32_pairs": 29,
+         "pending_pooling_model_call_id": 89, "hidden": fixed["pending"]["hidden"],
+         "attention_mask": fixed["pending"]["mask"], "normal": admitted["normal"],

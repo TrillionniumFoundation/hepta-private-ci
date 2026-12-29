@@ -1,0 +1,25 @@
+{
+  "args": [
+    "-I",
+    "-B",
+    "-c",
+    "from pathlib import Path;import hashlib,runpy,sys;p=Path(sys.argv[1]);b=p.read_bytes();assert len(b)==10417 and hashlib.sha256(b).hexdigest()==sys.argv[2];sys.argv=[str(p)];runpy.run_path(str(p),run_name=\"__main__\")",
+    "/home/qian-qi/work/ndu-actual-readback-466-29c21622-20261226-v1.py",
+    "8ba5ccc9215cbeae60e981aa6d51736d32df94dd3316f8b6b885f76ed342fe62"
+  ],
+  "cpu_quota_percent": 100,
+  "cwd": "/home/qian-qi/work",
+  "env": {
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "executable": "/usr/bin/python3.14",
+  "host": "rog",
+  "idempotency_key": "ndu-actual-readback-466-29c21622-20261226-v1",
+  "memory_max_bytes": 2147483648,
+  "nice": 15,
+  "timeout_seconds": 120
+}

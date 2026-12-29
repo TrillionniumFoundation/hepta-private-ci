@@ -1,0 +1,561 @@
+{
+  "critic_fee_exact": "1/2000",
+  "decimal_precision": 80,
+  "endpoints": [
+    {
+      "actual_saved_external_CE": 0.8021760374608686,
+      "actual_to_routed_stop_upper_gap": 0.013169961986867188,
+      "best_constant_CE": 0.8164151459538317,
+      "best_constant_mask": 9,
+      "best_constant_minus_routed_stop_upper": 0.0010691465060958362,
+      "constant_static_CE_decimal": [
+        "0.80327158713507058514678306001358875954878573793297266448555930538923371896173572",
+        "0.81549997378694186145097144304255732871526787377126948501477763679832220414819408",
+        "0.8032562033304316573691881385913209336138828443362976360713029785612020888133854",
+        "0.8154819870515338693998748464046939161774140422528237233259964152253404178272192",
+        "0.80272060935944439966773930977086541624450065162449647727271350522315228537025748",
+        "0.81494901021561428985282241394849446799902467273024923959631977927249396342029988",
+        "0.80270522557852468735765228640359625126530773596715028172742714447375735700130715",
+        "0.81493102350218483965048289134749365897943253844322963170516679257303252509974355",
+        "0.80334619061078096745527263332358923479871782444529784226493675923169486092197262",
+        "0.81641514595383165257723716611829682834850952428420654771505330909721497376898512",
+        "0.80333078720478476439200468383922872449942791805265107825346858050961997170754635",
+        "0.81639696192056047012295302050961024110230675970382450309832754970677427287206138",
+        "0.80279521294211973732101053315006098112710608508457989719557130766663738544754272",
+        "0.81586418345917251500173440324097940508786085688981773526368532391609778919614208",
+        "0.80277980955983067932163449562673339829707499023663608884916121949522207964602402",
+        "0.81584599944773581642550548613615332702810406749021330469178146216386259874063038"
+      ],
+      "critic_fee_exceeds_perfect_context_static_edge": true,
+      "every_paid_fee_minus_gross_gain_positive_exact": true,
+      "input": {
+        "bytes": 16537,
+        "git_blob_sha1": "05fca10debb8621094f2b84beebf035c489cb574",
+        "sha256": "3e17ac9daac8081495fd39703e7562435e43fa45f44274fe6b80b4871ea340ab"
+      },
+      "max_CE_recompute_discrepancy_from_saved_F64": 1.1102230246251565e-16,
+      "perfect_context_extra_constant_fee_ceiling": 0.0003938252639467225,
+      "perfect_context_static_CE": 0.8168089712177784,
+      "perfect_context_static_CE_after_critic_fee": 0.8163089712177783,
+      "perfect_context_static_masks": [
+        0,
+        11
+      ],
+      "routed_five_action_external_CE_upper": 0.8153459994477358,
+      "routed_five_action_external_CE_upper_decimal": "0.81534599944773581642550548613615332702810406749021330469178146216386259874063038",
+      "rows": [
+        {
+          "all_eight_paid_leaves_net_dominated_by_stop": true,
+          "index": 0,
+          "max_paid_gross_gain": 3.167789532070998e-05,
+          "min_exact_dominance_margin": "1401210669524247003937/140566351569487921152000",
+          "paid_leaves": [
+            {
+              "gross_gain": 0.0,
+              "gross_gain_exact": "0",
+              "key": [
+                "paid",
+                0,
+                -1
+              ],
+              "routed_stop_net_advantage": 0.01,
+              "routed_stop_net_advantage_exact": "180143985094819859/18014398509481984000"
+            },
+            {
+              "gross_gain": 0.0,
+              "gross_gain_exact": "0",
+              "key": [
+                "paid",
+                0,
+                1
+              ],
+              "routed_stop_net_advantage": 0.01,
+              "routed_stop_net_advantage_exact": "180143985094819859/18014398509481984000"
+            },
+            {
+              "gross_gain": 3.167789532070998e-05,
+              "gross_gain_exact": "50623/1598054400",
+              "key": [
+                "paid",
+                1,
+                -1
+              ],
+              "routed_stop_net_advantage": 0.009968322104679291,
+              "routed_stop_net_advantage_exact": "1401210669524247003937/140566351569487921152000"
+            },
+            {
+              "gross_gain": 3.167789532070998e-05,
+              "gross_gain_exact": "50623/1598054400",
+              "key": [
+                "paid",
+                1,
+                1
+              ],
+              "routed_stop_net_advantage": 0.009968322104679291,
+              "routed_stop_net_advantage_exact": "1401210669524247003937/140566351569487921152000"
+            },
+            {
+              "gross_gain": -2.2952943366455143e-05,
+              "gross_gain_exact": "-6309064489/274869518400000",
+              "key": [
+                "paid",
+                2,
+                -1
+              ],
+              "routed_stop_net_advantage": 0.010022952943366456,
+              "routed_stop_net_advantage_exact": "775464756681199692080087059/77368891290109230868070400000"
+            },
+            {
+              "gross_gain": -2.2953548713679415e-05,
+              "gross_gain_exact": "-49099073/2139062400000",
+              "key": [
+                "paid",
+                2,
+                1
+              ],
+              "routed_stop_net_advantage": 0.01002295354871368,
+              "routed_stop_net_advantage_exact": "3017372776327794861600019/301046269611319964467200000"
+            },
+            {
+              "gross_gain": 1.8203228876313598e-05,
+              "gross_gain_exact": "116359/6392217600",
+              "key": [
+                "paid",
+                3,
+                -1
+              ],
+              "routed_stop_net_advantage": 0.009981796771123687,
+              "routed_stop_net_advantage_exact": "1403104754224951608097/140566351569487921152000"
+            },
+            {
+              "gross_gain": 1.8280823231048954e-05,
+              "gross_gain_exact": "23371/1278443520",
+              "key": [
+                "paid",
+                3,
+                1
+              ],
+              "routed_stop_net_advantage": 0.009981719176768952,
+              "routed_stop_net_advantage_exact": "1403093847069604070177/140566351569487921152000"
+            }
+          ],
+          "row_identity": "dd2ffb5cbbaf1861eb2b76c7a217dabf5c0fb430546ebdd3918fc02e9be863f3",
+          "saved_recursive_action_values_also_below_stop": true,
+          "saved_stop_probability": 0.25625238913204806
+        },
+        {
+          "all_eight_paid_leaves_net_dominated_by_stop": true,
+          "index": 1,
+          "max_paid_gross_gain": 0.00021676984212802767,
+          "min_exact_dominance_margin": "50933072957653652851/5206161169240293376000",
+          "paid_leaves": [
+            {
+              "gross_gain": -0.1045248290102583,
+              "gross_gain_exact": "-76558333/732441600",
+              "key": [
+                "paid",
+                0,
+                -1
+              ],
+              "routed_stop_net_advantage": 0.11452482901025829,
+              "routed_stop_net_advantage_exact": "59027237053002007726969/515409955754789044224000"
+            },
+            {
+              "gross_gain": -0.1045248290102583,
+              "gross_gain_exact": "-76558333/732441600",
+              "key": [
+                "paid",
+                0,
+                1
+              ],
+              "routed_stop_net_advantage": 0.11452482901025829,
+              "routed_stop_net_advantage_exact": "59027237053002007726969/515409955754789044224000"
+            },
+            {
+              "gross_gain": 2.755788538863258e-05,
+              "gross_gain_exact": "44039/1598054400",
+              "key": [
+                "paid",
+                1,
+                -1
+              ],
+              "routed_stop_net_advantage": 0.009972442114611369,
+              "routed_stop_net_advantage_exact": "1401789804288829178657/140566351569487921152000"
+            },
+            {
+              "gross_gain": 2.755788538863258e-05,
+              "gross_gain_exact": "44039/1598054400",
+              "key": [
+                "paid",
+                1,
+                1
+              ],
+              "routed_stop_net_advantage": 0.009972442114611369,
+              "routed_stop_net_advantage_exact": "1401789804288829178657/140566351569487921152000"
+            },
+            {
+              "gross_gain": -2.295297191272701e-05,
+              "gross_gain_exact": "-12618144671/549739036800000",
+              "key": [
+                "paid",
+                2,
+                -1
+              ],
+              "routed_stop_net_advantage": 0.010022952971912727,
+              "routed_stop_net_advantage_exact": "775464758889793096840249363/77368891290109230868070400000"
+            },
+            {
+              "gross_gain": -2.2954102152637963e-05,
+              "gross_gain_exact": "-175260639/7635264400000",
+              "key": [
+                "paid",
+                2,
+                1
+              ],
+              "routed_stop_net_advantage": 0.01002295410215264,
+              "routed_stop_net_advantage_exact": "86162760703911322119409211/8596543476678803429785600000"
+            },
+            {
+              "gross_gain": 0.000216492942918589,
+              "gross_gain_exact": "46129/213073920",
+              "key": [
+                "paid",
+                3,
+                -1
+              ],
+              "routed_stop_net_advantage": 0.009783507057081413,
+              "routed_stop_net_advantage_exact": "458410630856090632459/46855450523162640384000"
+            },
+            {
+              "gross_gain": 0.00021676984212802767,
+              "gross_gain_exact": "1283/5918720",
+              "key": [
+                "paid",
+                3,
+                1
+              ],
+              "routed_stop_net_advantage": 0.009783230157871973,
+              "routed_stop_net_advantage_exact": "50933072957653652851/5206161169240293376000"
+            }
+          ],
+          "row_identity": "40482db0bdd797cc2c1c273bf1a979c30a88d70b1cc84c2325962712a9176d9a",
+          "saved_recursive_action_values_also_below_stop": true,
+          "saved_stop_probability": 0.255810770771189
+        }
+      ],
+      "table": "HARD_BEFORE.json"
+    },
+    {
+      "actual_saved_external_CE": 0.8044550327155113,
+      "actual_to_routed_stop_upper_gap": 0.012176515084281468,
+      "best_constant_CE": 0.8176315270711256,
+      "best_constant_mask": 11,
+      "best_constant_minus_routed_stop_upper": 0.000999979271332813,
+      "constant_static_CE_decimal": [
+        "0.80327158713507058514678306001358875954878573793297266448555930538923371896173572",
+        "0.81549997378694186145097144304255732871526787377126948501477763679832220414819408",
+        "0.80357139290348945064615813563631901246505238736531068781221969011775547887865172",
+        "0.81579565334534310243051624183506054875158440147031433524699271961688631518618148",
+        "0.8027716071240733300193998044833561880995877405864297199049901015023566697170050",
+        "0.81499999443250459202433697746575355705762415320450675358058205361667860358461498",
+        "0.80307141289423017381380702952534392304865505866923136244160851191281832541851062",
+        "0.81529567399251625710841103229036406462883898831297198208239240435949624248795905",
+        "0.8037288096518156796326539347864342233625792824833197504396689907201486085011561",
+        "0.81733594371793186093065434691253917080259022704006045225297061319030418988194025",
+        "0.80402856586479923197976830840019587335607995506894017914079404932351766647226988",
+        "0.8176315270711256115526641658528098624611376389849501104762691952110458824708000",
+        "0.80322882964870370109562525285405446754498390353501920947905566398965716118869262",
+        "0.81683596444498385319219709667854655856682104769113622148907048974375856653636142",
+        "0.80352858586342375110236407739707998766608277048998903469773562630496022239816588",
+        "0.8171315477997927986069046967194307063611771418005641648599500264470578805928558"
+      ],
+      "critic_fee_exceeds_perfect_context_static_edge": true,
+      "every_paid_fee_minus_gross_gain_positive_exact": true,
+      "exact_after_static_router_proof": {
+        "does_not_require_Decimal_or_best_constant_selection": true,
+        "oracle_edge_over_fixed_mask11_strictly_less_than_critic_fee": true,
+        "oracle_masks": [
+          10,
+          11
+        ],
+        "oracle_row_gains_over_fixed_mask11_exact": [
+          "1/2000",
+          "0"
+        ],
+        "positive_probability_both_contexts": true,
+        "proof": "The gain vector is exactly (P,0), strictly between 0 and (P,P) in a positive-probability coordinate. Cash translation and strict monotonicity give 0 < CE(v+(P,0))-CE(v) < P. Thus oracle minus P is strictly below the feasible fixed mask11.",
+        "strict_CE_monotonicity_and_cash_translation": true,
+        "valid_for_every_positive_entropic_eta": true
+      },
+      "input": {
+        "bytes": 16614,
+        "git_blob_sha1": "4a538db91794f2f6882520ec9c4f5fae382c6476",
+        "sha256": "f044e9ab6d787b087284db51d34b3e52ec7e25aec39efe76f224ed645908da87"
+      },
+      "max_CE_recompute_discrepancy_from_saved_F64": 1.1102230246251565e-16,
+      "perfect_context_extra_constant_fee_ceiling": 0.000368183597490836,
+      "perfect_context_static_CE": 0.8179997106686164,
+      "perfect_context_static_CE_after_critic_fee": 0.8174997106686165,
+      "perfect_context_static_masks": [
+        10,
+        11
+      ],
+      "routed_five_action_external_CE_upper": 0.8166315477997927,
+      "routed_five_action_external_CE_upper_decimal": "0.8166315477997927986069046967194307063611771418005641648599500264470578805928558",
+      "rows": [
+        {
+          "all_eight_paid_leaves_net_dominated_by_stop": true,
+          "index": 0,
+          "max_paid_gross_gain": 3.116602288382673e-05,
+          "min_exact_dominance_margin": "1401282621565168665377/140566351569487921152000",
+          "paid_leaves": [
+            {
+              "gross_gain": 0.0,
+              "gross_gain_exact": "0",
+              "key": [
+                "paid",
+                0,
+                -1
+              ],
+              "routed_stop_net_advantage": 0.01,
+              "routed_stop_net_advantage_exact": "180143985094819859/18014398509481984000"
+            },
+            {
+              "gross_gain": 0.0,
+              "gross_gain_exact": "0",
+              "key": [
+                "paid",
+                0,
+                1
+              ],
+              "routed_stop_net_advantage": 0.01,
+              "routed_stop_net_advantage_exact": "180143985094819859/18014398509481984000"
+            },
+            {
+              "gross_gain": 3.116602288382673e-05,
+              "gross_gain_exact": "9961/319610880",
+              "key": [
+                "paid",
+                1,
+                -1
+              ],
+              "routed_stop_net_advantage": 0.009968833977116174,
+              "routed_stop_net_advantage_exact": "1401282621565168665377/140566351569487921152000"
+            },
+            {
+              "gross_gain": 3.116602288382673e-05,
+              "gross_gain_exact": "9961/319610880",
+              "key": [
+                "paid",
+                1,
+                1
+              ],
+              "routed_stop_net_advantage": 0.009968833977116174,
+              "routed_stop_net_advantage_exact": "1401282621565168665377/140566351569487921152000"
+            },
+            {
+              "gross_gain": -5.630808714292127e-06,
+              "gross_gain_exact": "-3095475359/549739036800000",
+              "key": [
+                "paid",
+                2,
+                -1
+              ],
+              "routed_stop_net_advantage": 0.010005630808714293,
+              "routed_stop_net_advantage_exact": "774124562328383857542955027/77368891290109230868070400000"
+            },
+            {
+              "gross_gain": -5.623318918726639e-06,
+              "gross_gain_exact": "-171742107/30541057600000",
+              "key": [
+                "paid",
+                2,
+                1
+              ],
+              "routed_stop_net_advantage": 0.010005623318918728,
+              "routed_stop_net_advantage_exact": "86013775872356107355524667/8596543476678803429785600000"
+            },
+            {
+              "gross_gain": 1.551527282175125e-05,
+              "gross_gain_exact": "33059/2130739200",
+              "key": [
+                "paid",
+                3,
+                -1
+              ],
+              "routed_stop_net_advantage": 0.00998448472717825,
+              "routed_stop_net_advantage_exact": "467827530133573517579/46855450523162640384000"
+            },
+            {
+              "gross_gain": 1.5483984775486994e-05,
+              "gross_gain_exact": "98977/6392217600",
+              "key": [
+                "paid",
+                3,
+                1
+              ],
+              "routed_stop_net_advantage": 0.009984516015224515,
+              "routed_stop_net_advantage_exact": "1403486988447231656737/140566351569487921152000"
+            }
+          ],
+          "row_identity": "f98091991e30e93d82e806e1e583935c36e389ad9cc1fb09a753c8b77fb7a86b",
+          "saved_recursive_action_values_also_below_stop": true,
+          "saved_stop_probability": 0.32154206454906425
+        },
+        {
+          "all_eight_paid_leaves_net_dominated_by_stop": true,
+          "index": 1,
+          "max_paid_gross_gain": 0.0002626482865664648,
+          "min_exact_dominance_margin": "152082667145139339353/15618483507720880128000",
+          "paid_leaves": [
+            {
+              "gross_gain": -0.10659064792105381,
+              "gross_gain_exact": "-1873714193/17578598400",
+              "key": [
+                "paid",
+                0,
+                -1
+              ],
+              "routed_stop_net_advantage": 0.11659064792105382,
+              "routed_stop_net_advantage_exact": "180275942059237610938987/1546229867264367132672000"
+            },
+            {
+              "gross_gain": -0.10659064792105381,
+              "gross_gain_exact": "-1873714193/17578598400",
+              "key": [
+                "paid",
+                0,
+                1
+              ],
+              "routed_stop_net_advantage": 0.11659064792105382,
+              "routed_stop_net_advantage_exact": "180275942059237610938987/1546229867264367132672000"
+            },
+            {
+              "gross_gain": 2.8494023732859155e-05,
+              "gross_gain_exact": "9107/319610880",
+              "key": [
+                "paid",
+                1,
+                -1
+              ],
+              "routed_stop_net_advantage": 0.009971505976267142,
+              "routed_stop_net_advantage_exact": "1401658214737216946977/140566351569487921152000"
+            },
+            {
+              "gross_gain": 2.8542207324106114e-05,
+              "gross_gain_exact": "1267/44390400",
+              "key": [
+                "paid",
+                1,
+                1
+              ],
+              "routed_stop_net_advantage": 0.009971457792675895,
+              "routed_stop_net_advantage_exact": "155739049082843316313/15618483507720880128000"
+            },
+            {
+              "gross_gain": -5.598095363418078e-06,
+              "gross_gain_exact": "-3077491553/549739036800000",
+              "key": [
+                "paid",
+                2,
+                -1
+              ],
+              "routed_stop_net_advantage": 0.01000559809536342,
+              "routed_stop_net_advantage_exact": "774122031332696348065136659/77368891290109230868070400000"
+            },
+            {
+              "gross_gain": -5.590066908633984e-06,
+              "gross_gain_exact": "-90384647/16168795200000",
+              "key": [
+                "paid",
+                2,
+                1
+              ],
+              "routed_stop_net_advantage": 0.010005590066908635,
+              "routed_stop_net_advantage_exact": "45536553540002995880321507/4551111252359366521651200000"
+            },
+            {
+              "gross_gain": 0.0002626482865664648,
+              "gross_gain_exact": "37309/142049280",
+              "key": [
+                "paid",
+                3,
+                -1
+              ],
+              "routed_stop_net_advantage": 0.009737351713433536,
+              "routed_stop_net_advantage_exact": "152082667145139339353/15618483507720880128000"
+            },
+            {
+              "gross_gain": 0.00026256537324386456,
+              "gross_gain_exact": "67135/255688704",
+              "key": [
+                "paid",
+                3,
+                1
+              ],
+              "routed_stop_net_advantage": 0.009737434626756136,
+              "routed_stop_net_advantage_exact": "1368755659129508479777/140566351569487921152000"
+            }
+          ],
+          "row_identity": "2e6c16bf3af54f4bfec1383ed2c5a03fc3434ba78cb29c1c01ff5448f055d1a3",
+          "saved_recursive_action_values_also_below_stop": true,
+          "saved_stop_probability": 0.32054716596939514
+        }
+      ],
+      "table": "HARD_AFTER.json"
+    }
+  ],
+  "eta": "4",
+  "outward_interval_claim": false,
+  "paid_extra_over_routed_stop_exact": "180143985094819859/18014398509481984000",
+  "passed": true,
+  "refine_fee_original_F64_exact": "1297036692682703/144115188075855872",
+  "schema": "ndu.saved-development-routing-ceiling.v1",
+  "scope": {
+    "already_exposed_two_development_contexts": true,
+    "deployable_target_reading_policy_claim": false,
+    "frozen_output_tables_and_prices_only": true,
+    "new_model_native_codec_target_optimizer_calls": 0,
+    "perfect_context_router_uses_targets_for_upper_bound_only": true,
+    "source_imports_or_execution": 0,
+    "upper_bound_for_all_recursive_NDU_drivers": false,
+    "upper_bound_for_future_outputs_or_new_windows": false
+  },
+  "script": {
+    "bytes": 10328,
+    "git_blob_sha1": "ca090636c18b9f020fc6e8ee46e7b7fc2ede6802",
+    "sha256": "368dfa4e51ef1c313367f366fb75e7958911e9e3968420d25a654ea6e6b1567e"
+  },
+  "source_admission": [
+    {
+      "bytes": 4476,
+      "commit": "2e1ba008e14a7d4577db1a41678d50069ea1bd9a",
+      "expected_git_blob_sha1": "23812903cb1b137af6a0f2697077a4049786330f",
+      "file": "source_evidence/mm4_fees.py",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "sha256": "5fefc6924a1c6cbe59dfb6685f58735b2e77ca1da92cbf57291989632a6a35a5",
+      "upstream_path": "experiments/multimodal_output_portfolio/prospective_modal4_20261227/evaluator_recovered_windows_v1/consumer_source/frozen_source/vendor_b2/research/mm4_fees.py",
+      "verified": true
+    },
+    {
+      "bytes": 11530,
+      "commit": "2e1ba008e14a7d4577db1a41678d50069ea1bd9a",
+      "expected_git_blob_sha1": "9a61fca262ee353b6c4c8a43f307bef312c6041b",
+      "file": "source_evidence/modal_finite_objective.py",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "sha256": "a096270455fcc76bf3c129ea142dd29d24467883d26085dca9746b952381e8f9",
+      "upstream_path": "experiments/multimodal_output_portfolio/prospective_modal4_20261227/evaluator_recovered_windows_v1/consumer_source/frozen_source/vendor_b2/core/modal_finite_objective.py",
+      "verified": true
+    },
+    {
+      "bytes": 24358,
+      "commit": "2e1ba008e14a7d4577db1a41678d50069ea1bd9a",
+      "expected_git_blob_sha1": "104900926393e3542c6cdf98fadd0c103a496a26",
+      "file": "source_evidence/natural400_objective_adaptive_actor_native.py",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "sha256": "23b4fde3168831fb7bc8775109df65f269cc64ddd107d07e81c177adbf3f10cb",
+      "upstream_path": "experiments/multimodal_output_portfolio/prospective_modal4_20261227/evaluator_recovered_windows_v1/consumer_source/frozen_source/vendor_b2/vendor/natural400_objective_adaptive_actor_native.py",
+      "verified": true
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "read_only_source_review": true,
+  "scientific_execution_during_review": false,
+  "initial_manifest_sha256": "efa722e046d2cdb813b904e1894499dd7a9b0511276f786399c8bafd7db534df",
+  "reviewed_manifest_sha256": "b56e64c5ced46f47d1f6bfade008cedb052308fc9f311c454950fe49ebae965f",
+  "reviewed_source_files": 9,
+  "source_bytes_all_verified": true,
+  "initial_review": [
+    "Original six parameter arrays and original checkpoint/summary identities match retained direct240",
+    "Fit512 checkerboard mean and frozen objective match original dependency",
+    "Adam array insertion order, global clip, bias correction, projection and all hyperparameters match original fit",
+    "Full six parameters plus twelve moments, scalar step, mean and every-update history are retained for later restart-exact resume",
+    "Physical evaluation uses two fixed candidates and real PNG/token payloads; no new selection or confirmation; pretraining cost counted once"
+  ],
+  "finding": {
+    "id": "D1",
+    "original_issue": "np.array_equal and Python numeric dict equality cannot substantiate bitwise equality because they collapse signed zero",
+    "resolution": "dtype, shape and C-order bytes for arrays; finite canonical JSON bytes for histories; signed-zero negative controls",
+    "status": "resolved_in_source_pending_first_qualification"
+  },
+  "arithmetic_ast_unchanged": [
+    "restart_core.py:initialize",
+    "restart_core.py:validate",
+    "restart_core.py:batch_admission",
+    "restart_core.py:advance",
+    "restart_core.py:exact_law",
+    "evaluate_restart.py:physical"
+  ],
+  "negative_controls_source_present": [
+    "positive-zero versus negative-zero moment bytes",
+    "positive-zero versus negative-zero history JSON"
+  ],
+  "limitations": [
+    "Source review is not executed qualification",
+    "Numerical/bitwise behavior remains to be tested by the original prospective first qualification",
+    "Resource costs must keep original pretraining and added restart separate"
+  ],
+  "ready_for_source_publication_and_first_qualification": true
+}

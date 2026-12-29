@@ -1,0 +1,23 @@
+{
+  "additional_dependencies": [],
+  "changed_files": [
+    "checkpoint_admission.py",
+    "compare_validation_replay.py",
+    "INPUT_PINS.json",
+    "PROTOCOL.json",
+    "PROTOCOL_ZH.md",
+    "SOURCE_MANIFEST.json"
+  ],
+  "checkpoint_or_binary_changes": 0,
+  "finding": "The old admitted_original helper decompresses all original training archive members, including full inputs/digits_inputs.npz; that is unnecessary for this scope and violates the new no-full-dataset-open restriction.",
+  "implicit_input_read_review": "run_identity only uses frozen dataset/teacher digest constants and source hashes; load_checkpoint delegates only to Adam checkpoint restoration. base_dependencies imports define data access functions but this entry never calls load_split, teacher_body or initialization.",
+  "old_archive_preserved": "0be04f96_original/",
+  "original_manifest_sha256": "0be04f96f8f973ac572d539d5b852f654a19412f2c39230472cabcf7334c0280",
+  "png_decodes": 0,
+  "revised_manifest_sha256": "ccfacf059e0fcda70e5d2706fc21899e95a3485dc5cb8f6e439c3af6f384c6d6",
+  "revision": "Keep whole outer ZIP SHA, explicit frozen manifest SHA and frozen public receipt binding. Open only MANIFEST/run_summary/checkpoint, retain each opened-member identity, and use unchanged original Adam restoration and all F64 envelope checks. Scoped callback restored in finally.",
+  "schema": "hepta.native-validation-replay.prefreeze-admission-revision.v1",
+  "scientific_executions": 0,
+  "scientific_source_changes": 0,
+  "scope_unchanged": "both original models, all256 saved validation observations, sampled and greedy;1024 comparisons; no labels/reward/new selection/517 arrays"
+}

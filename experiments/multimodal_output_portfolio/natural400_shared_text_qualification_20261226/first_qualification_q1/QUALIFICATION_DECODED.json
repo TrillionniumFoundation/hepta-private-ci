@@ -1,0 +1,475 @@
+{
+  "actual_counts": {
+    "bank_reads": 0,
+    "candidate_stage_returns": 76,
+    "exception_types": {
+      "CandidateFailure": 2,
+      "RetainerFault": 1,
+      "ValueError": 2
+    },
+    "groups": 8,
+    "new_models": 0,
+    "normal_reference_calls": 3,
+    "old_qualification_replays": 0,
+    "public_refusals": {
+      "exact": 2,
+      "rounded": 1,
+      "work": 2
+    },
+    "public_requests": {
+      "exact": 6,
+      "reference": 3,
+      "rounded": 5,
+      "work": 2
+    },
+    "public_returns": {
+      "exact": 4,
+      "reference": 3,
+      "rounded": 4
+    }
+  },
+  "actual_f64_words_only_not_BLAS": true,
+  "actual_features_or_targets_read": false,
+  "candidate_adopted": false,
+  "exact_reference_method": "Closed orthogonal-column formula plus independent direct affine audit",
+  "groups": [
+    {
+      "checks": {
+        "all1598_converted_words": true,
+        "all1598_exact_parameters_match_closed_form": true,
+        "all752_exact_logits": true,
+        "all8_positive_margins": true,
+        "exact_alpha": true,
+        "exact_status": true,
+        "explicit_named_work_bounds": true,
+        "independent_converted_logits": true,
+        "not_model_source_authentication": true,
+        "original_box": true,
+        "real16plus1_ASCII94_layout": true,
+        "unadopted_only": true
+      },
+      "comparison": {
+        "alpha": {
+          "numerator_hex": "0x1",
+          "denominator_hex": "0x1"
+        },
+        "margins": [
+          {
+            "numerator_hex": "0x1",
+            "denominator_hex": "0x1"
+          },
+          {
+            "numerator_hex": "0x1",
+            "denominator_hex": "0x1"
+          },
+          {
+            "numerator_hex": "0x1",
+            "denominator_hex": "0x1"
+          },
+          {
+            "numerator_hex": "0x1",
+            "denominator_hex": "0x1"
+          },
+          {
+            "numerator_hex": "0x1",
+            "denominator_hex": "0x1"
+          },
+          {
+            "numerator_hex": "0x1",
+            "denominator_hex": "0x1"
+          },
+          {
+            "numerator_hex": "0x1",
+            "denominator_hex": "0x1"
+          },
+          {
+            "numerator_hex": "0x1",
+            "denominator_hex": "0x1"
+          }
+        ]
+      },
+      "evidence": [
+        "0018_RETURN_BEFORE_ASSERT.json",
+        "0025_RETURN_BEFORE_ASSERT.json",
+        "0027_RETURN_BEFORE_ASSERT.json"
+      ],
+      "name": "P01_full_rank_distinct_labels_and_layout",
+      "passed": true
+    },
+    {
+      "checks": {
+        "all1598_converted_words": true,
+        "all1598_exact_parameters_match_closed_form": true,
+        "all752_exact_logits": true,
+        "all8_positive_margins": true,
+        "common_scale_hits_original_box": true,
+        "exact_alpha": true,
+        "exact_status": true,
+        "explicit_named_work_bounds": true,
+        "independent_converted_logits": true,
+        "not_model_source_authentication": true,
+        "original_box": true,
+        "real16plus1_ASCII94_layout": true,
+        "unadopted_only": true
+      },
+      "comparison": {
+        "alpha": {
+          "numerator_hex": "0x1",
+          "denominator_hex": "0x2"
+        },
+        "margins": [
+          {
+            "numerator_hex": "0x1",
+            "denominator_hex": "0x2"
+          },
+          {
+            "numerator_hex": "0x1",
+            "denominator_hex": "0x2"
+          },
+          {
+            "numerator_hex": "0x1",
+            "denominator_hex": "0x2"
+          },
+          {
+            "numerator_hex": "0x1",
+            "denominator_hex": "0x2"
+          },
+          {
+            "numerator_hex": "0x1",
+            "denominator_hex": "0x2"
+          },
+          {
+            "numerator_hex": "0x1",
+            "denominator_hex": "0x2"
+          },
+          {
+            "numerator_hex": "0x1",
+            "denominator_hex": "0x2"
+          },
+          {
+            "numerator_hex": "0x1",
+            "denominator_hex": "0x2"
+          }
+        ]
+      },
+      "evidence": [
+        "0045_RETURN_BEFORE_ASSERT.json",
+        "0052_RETURN_BEFORE_ASSERT.json",
+        "0054_RETURN_BEFORE_ASSERT.json"
+      ],
+      "name": "P02_original_box_requires_common_scaling",
+      "passed": true
+    },
+    {
+      "checks": {
+        "all1598_converted_words": true,
+        "all1598_exact_parameters_match_closed_form": true,
+        "all752_exact_logits": true,
+        "all8_positive_margins": true,
+        "exact_alpha": true,
+        "exact_status": true,
+        "explicit_named_work_bounds": true,
+        "independent_converted_logits": true,
+        "non_dyadic_margin_exact_formula": true,
+        "not_model_source_authentication": true,
+        "original_box": true,
+        "real16plus1_ASCII94_layout": true,
+        "unadopted_only": true
+      },
+      "comparison": {
+        "alpha": {
+          "numerator_hex": "0x1",
+          "denominator_hex": "0x1"
+        },
+        "margins": [
+          {
+            "numerator_hex": "0x3fffffffffffff",
+            "denominator_hex": "0x40000000000000"
+          },
+          {
+            "numerator_hex": "0x3fffffffffffff",
+            "denominator_hex": "0x40000000000000"
+          },
+          {
+            "numerator_hex": "0x3fffffffffffff",
+            "denominator_hex": "0x40000000000000"
+          },
+          {
+            "numerator_hex": "0x3fffffffffffff",
+            "denominator_hex": "0x40000000000000"
+          },
+          {
+            "numerator_hex": "0x3fffffffffffff",
+            "denominator_hex": "0x40000000000000"
+          },
+          {
+            "numerator_hex": "0x3fffffffffffff",
+            "denominator_hex": "0x40000000000000"
+          },
+          {
+            "numerator_hex": "0x3fffffffffffff",
+            "denominator_hex": "0x40000000000000"
+          },
+          {
+            "numerator_hex": "0x3fffffffffffff",
+            "denominator_hex": "0x40000000000000"
+          }
+        ]
+      },
+      "evidence": [
+        "0072_RETURN_BEFORE_ASSERT.json",
+        "0079_RETURN_BEFORE_ASSERT.json",
+        "0081_RETURN_BEFORE_ASSERT.json"
+      ],
+      "name": "P03_non_dyadic_parameter_conversion",
+      "passed": true
+    },
+    {
+      "checks": {
+        "construction_nonadoption": true,
+        "exact_rank_one_fixture": true,
+        "known_feasible_constant_label": true,
+        "no_owner_or_model": true,
+        "not_false_classification_infeasibility": true
+      },
+      "comparison": {
+        "rank_witness": "All eight augmented rows equal (0,...,0,1)"
+      },
+      "evidence": [
+        "0088_RETURN_BEFORE_ASSERT.json"
+      ],
+      "name": "P04_rank_deficient_but_labels_feasible",
+      "passed": true
+    },
+    {
+      "checks": {
+        "all1598_converted_values_zero": true,
+        "all8_margins_zero": true,
+        "all_conversions_paid": true,
+        "collapse_reported": true,
+        "genuine_positive_exact_input_margin": true,
+        "negative_and_positive_zero_counts": true,
+        "no_adoption": true,
+        "signed_zero_words_preserved": true
+      },
+      "comparison": {
+        "not_claimed_exact_plan_output": true
+      },
+      "evidence": [
+        "0096_RETURN_BEFORE_ASSERT.json"
+      ],
+      "name": "P05_positive_real_margin_rounds_to_zero",
+      "passed": true
+    },
+    {
+      "checks": {
+        "all_paid_quota_returns_preserved": true,
+        "bit_expected_type": true,
+        "oversized_result_really_computed": true,
+        "quota_attempt_before_refusal": true,
+        "quota_expected_type": true
+      },
+      "comparison": {
+        "limits_unchanged": true,
+        "post_result_bits": 65537
+      },
+      "evidence": [
+        "0100_EXCEPTION_BEFORE_ASSERT.json",
+        "0103_EXCEPTION_BEFORE_ASSERT.json"
+      ],
+      "name": "R06_arithmetic_and_result_bit_limits",
+      "passed": true
+    },
+    {
+      "checks": {
+        "both_received_returns_preserved": true,
+        "failing_callback_not_marked_returned": true,
+        "gram_computation_paid": true,
+        "no_later_stage": true,
+        "original_callback_exception_propagates": true
+      },
+      "comparison": {
+        "fault_kind": "Injected callback exception after complete original gram save; not an OS failure"
+      },
+      "evidence": [
+        "0108_EXCEPTION_BEFORE_ASSERT.json"
+      ],
+      "name": "R07_retainer_exception_keeps_original_prefix",
+      "passed": true
+    },
+    {
+      "checks": {
+        "actual_complete_witness_check_paid": true,
+        "boolean_label_rejected": true,
+        "forged_complete_witness_rejected": true,
+        "invalid_input_original_saved": true,
+        "invalid_label_no_named_arithmetic": true
+      },
+      "comparison": {
+        "no_status_string_or_public_dict_trusted": true
+      },
+      "evidence": [
+        "0113_EXCEPTION_BEFORE_ASSERT.json",
+        "0116_EXCEPTION_BEFORE_ASSERT.json"
+      ],
+      "name": "R08_forged_witness_and_boolean_label",
+      "passed": true
+    }
+  ],
+  "named_arithmetic": {
+    "attempted": 405223,
+    "calls": [
+      {
+        "attempted": 32807,
+        "by_operation": {
+          "add": 15608,
+          "div": 129,
+          "mul": 17070,
+          "sub": 0
+        },
+        "call_id": 1,
+        "completed": 32807,
+        "scope": "Named rational arithmetic, not bigint internals, comparisons, conversion or storage"
+      },
+      {
+        "attempted": 51880,
+        "by_operation": {
+          "add": 25568,
+          "div": 0,
+          "mul": 25568,
+          "sub": 744
+        },
+        "call_id": 2,
+        "completed": 51880,
+        "scope": "Named rational arithmetic, not bigint internals, comparisons, conversion or storage"
+      },
+      {
+        "attempted": 34599,
+        "by_operation": {
+          "add": 15608,
+          "div": 129,
+          "mul": 17966,
+          "sub": 896
+        },
+        "call_id": 4,
+        "completed": 34599,
+        "scope": "Named rational arithmetic, not bigint internals, comparisons, conversion or storage"
+      },
+      {
+        "attempted": 51880,
+        "by_operation": {
+          "add": 25568,
+          "div": 0,
+          "mul": 25568,
+          "sub": 744
+        },
+        "call_id": 5,
+        "completed": 51880,
+        "scope": "Named rational arithmetic, not bigint internals, comparisons, conversion or storage"
+      },
+      {
+        "attempted": 34599,
+        "by_operation": {
+          "add": 15608,
+          "div": 129,
+          "mul": 17966,
+          "sub": 896
+        },
+        "call_id": 7,
+        "completed": 34599,
+        "scope": "Named rational arithmetic, not bigint internals, comparisons, conversion or storage"
+      },
+      {
+        "attempted": 51880,
+        "by_operation": {
+          "add": 25568,
+          "div": 0,
+          "mul": 25568,
+          "sub": 744
+        },
+        "call_id": 8,
+        "completed": 51880,
+        "scope": "Named rational arithmetic, not bigint internals, comparisons, conversion or storage"
+      },
+      {
+        "attempted": 2416,
+        "by_operation": {
+          "add": 1088,
+          "div": 16,
+          "mul": 1200,
+          "sub": 112
+        },
+        "call_id": 10,
+        "completed": 2416,
+        "scope": "Named rational arithmetic, not bigint internals, comparisons, conversion or storage"
+      },
+      {
+        "attempted": 51880,
+        "by_operation": {
+          "add": 25568,
+          "div": 0,
+          "mul": 25568,
+          "sub": 744
+        },
+        "call_id": 11,
+        "completed": 51880,
+        "scope": "Named rational arithmetic, not bigint internals, comparisons, conversion or storage"
+      },
+      {
+        "attempted": 65537,
+        "by_operation": {
+          "add": 65536,
+          "div": 0,
+          "mul": 0,
+          "sub": 0
+        },
+        "call_id": 12,
+        "completed": 65536,
+        "scope": "Named rational arithmetic, not bigint internals, comparisons, conversion or storage"
+      },
+      {
+        "attempted": 1,
+        "by_operation": {
+          "add": 0,
+          "div": 0,
+          "mul": 1,
+          "sub": 0
+        },
+        "call_id": 13,
+        "completed": 1,
+        "scope": "Named rational arithmetic, not bigint internals, comparisons, conversion or storage"
+      },
+      {
+        "attempted": 2176,
+        "by_operation": {
+          "add": 1088,
+          "div": 0,
+          "mul": 1088,
+          "sub": 0
+        },
+        "call_id": 14,
+        "completed": 2176,
+        "scope": "Named rational arithmetic, not bigint internals, comparisons, conversion or storage"
+      },
+      {
+        "attempted": 25568,
+        "by_operation": {
+          "add": 12784,
+          "div": 0,
+          "mul": 12784,
+          "sub": 0
+        },
+        "call_id": 15,
+        "completed": 25568,
+        "scope": "Named rational arithmetic, not bigint internals, comparisons, conversion or storage"
+      }
+    ],
+    "completed": 405222,
+    "declared_attempt_upper_bound": 407015,
+    "declared_completion_upper_bound": 407014,
+    "not_all_integer_or_hardware_operations": true,
+    "reference_and_fixture_arithmetic_not_in_Work": true
+  },
+  "owner_constructed": false,
+  "passed": true
+}

@@ -1,0 +1,184 @@
+{
+  "schema": "hepta.fresh.encoder-recovery-plan.v4",
+  "host": "desktop",
+  "base_python": "/usr/bin/python3.12",
+  "base_python_sha256": "665275d9e92ca17f6d04903b20c235ff1071d121c0a920ce1e08b6f234c7091a",
+  "python": "3.12.3",
+  "workspace": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v4",
+  "original_model_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v6/model",
+  "original_wheel_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v6/wheelhouse",
+  "model": {
+    "id": "google/embeddinggemma-2",
+    "revision": "f9972ac22e696a105c482202646979e33e4b5a1e",
+    "api_sha256": "b3b4a48986789f62fd96c7318e324c26409473c512776d7c19dc0624a2c5378b",
+    "members": 15,
+    "expected_total_bytes": 1525810627,
+    "whole_model_instances_to_create": 1,
+    "model_imports": 0,
+    "automatic_retries": "Only the explicit finite classified network policy; no role retry",
+    "range_requests": "Two MiB logical windows; at most three actual attempts per window; persisted prefix advances only by actual returned/written bytes.",
+    "credential_reads": 0,
+    "forward_calls": 0,
+    "old_exact_prefix_bytes": 24252690,
+    "max_new_returned_asset_bytes": 1501527179,
+    "new_bytes_scope": "Exact fifteen assets minus seven existing small assets and the retained 24252690-byte model prefix; excluding network protocol overhead."
+  },
+  "roles": {
+    "environment": {
+      "work_seconds": 3600,
+      "operator_seconds": 3780,
+      "cpu_seconds": 900,
+      "memory_bytes": 2147483648,
+      "file_size_bytes": 2147483648,
+      "output_cap_bytes": 8589934592,
+      "free_bytes": 17179869184
+    }
+  },
+  "source_only": true,
+  "roles_separately_authorized": true,
+  "implicit_chaining": false,
+  "critical_scope": {
+    "model_state_and_tokens_not_read_during_source_preparation": true,
+    "existing_originals_never_modified": true,
+    "old_v2_lock_not_weakened": true,
+    "new_profile_requires_separate_root_review": true,
+    "asset_preparation_is_not_encoder_qualification": true,
+    "all_arms_share_one_encoder_environment": true,
+    "private_targets_stay_on_rog": true,
+    "transport_public_observed_and_return_arrays_only": true
+  },
+  "network": {
+    "initial_hosts": [
+      "huggingface.co",
+      "pypi.org",
+      "files.pythonhosted.org",
+      "download.pytorch.org",
+      "download-r2.pytorch.org"
+    ],
+    "normal_redirect_hosts": [
+      "huggingface.co",
+      "us.aws.cdn.hf.co",
+      "pypi.org",
+      "files.pythonhosted.org",
+      "download.pytorch.org",
+      "download-r2.pytorch.org"
+    ],
+    "max_redirects": 4,
+    "no_explicit_authorization_header": true,
+    "no_cookie_handler": true,
+    "no_proxy_handler": true,
+    "new_host_provenance": "No new hosts: the exact fixed model URLs and root-reviewed resolver wheel URLs; a same-call normal HEAD redirect endpoint may be retained only in memory under its strong ETag."
+  },
+  "wheel_gate": {
+    "fixed_old_direct_wheels": 24,
+    "missing_reused_packages": 14,
+    "bootstrap_pip": "24.0",
+    "total_distributions": 39,
+    "per_wheel_max_bytes": 536870912,
+    "total_download_max_bytes": 2147483648,
+    "no_sdist": true,
+    "no_resolver_version_substitution": true,
+    "metadata_then_root_freeze_before_install": true,
+    "reuse_completed_metadata": 17,
+    "new_metadata_requests": 0,
+    "resolver_reruns": 0,
+    "prior_completed_wheels": 33,
+    "prior_partial_wheels": 1,
+    "total_fixed_wheel_bytes": 289775794,
+    "prior_completed_wheel_bytes": 79038008,
+    "prior_partial_bytes": 148963328,
+    "remaining_whole_or_partial_members": 6,
+    "max_unreused_bytes_after_old_v3_prefix": 61774458
+  },
+  "control_archive_max_bytes": 268435456,
+  "large_asset_storage": "one original desktop directory; no second weights archive/ROG copy",
+  "range": {
+    "threshold_bytes": 1048576,
+    "span_bytes": 2097152,
+    "max_get_requests": {
+      "environment": 47
+    },
+    "max_head_requests": {
+      "environment": 9
+    },
+    "socket_seconds": 30,
+    "max_attempts_per_window": 3,
+    "max_attempts_per_head": 3,
+    "max_transient_retries": {
+      "environment": 16
+    },
+    "retry_backoff_seconds": [
+      1,
+      2
+    ],
+    "require_status": 206,
+    "require_strong_etag": true,
+    "require_if_range": true,
+    "qualified_errors": [
+      "socket TimeoutError",
+      "ConnectionResetError",
+      "ConnectionAbortedError",
+      "BrokenPipeError",
+      "http.client.IncompleteRead",
+      "http.client.RemoteDisconnected",
+      "URLError wrapping only those or errno ETIMEDOUT/ECONNRESET/ECONNABORTED/EPIPE"
+    ],
+    "http_errors_terminal": true,
+    "protocol_or_identity_errors_terminal": true,
+    "local_retention_errors_terminal": true,
+    "work_deadline_or_SIGTERM_terminal": true,
+    "positive_prefix_retained_before_retry": true,
+    "subsequent_request_starts_at_actual_retained_offset": true,
+    "same_offset_retry_only_if_zero_actual_progress": true,
+    "fresh_head_resolved_https_endpoint_reused_in_memory_only": true,
+    "expired_signed_endpoint_not_refreshed_after_http_error": true,
+    "old_prefix_final_sha_required": true,
+    "max_success_path_windows": {
+      "environment": 31
+    },
+    "window_upper_bound_scope": "At most 31 non-retry Range windows: 23 remaining torch, one torchvision and seven transformers. Three smaller wheels use at most three ordinary full GET calls. The 16 global transient retry decisions bound additional Range/HEAD opens; HEAD cap nine is separate. Old complete-wheel reuse may reduce these bounds. Redirect HTTP exchanges are separately journaled.",
+    "request_counter_semantics": "Count standard-library opener invocations; each normal redirect is independently journaled. Local attempts denied before opener dispatch are not counted."
+  },
+  "prior_failed_source_commit": "f372c65a2dfbc5ae2beceac8374c222c47859753",
+  "prior_failed_source_manifest": "e1e982d2cb204867d4704936a4dc1bd535b49d6835b0c7dffd79fafea607c01a",
+  "old_outputs_unchanged": true,
+  "compatibility_profile_changed": false,
+  "resolver_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v2/resolve_v2",
+  "resolver_source_manifest": "63de0f4eff3b2ae184ba6686589851ece1df76c6af74d3aa845b4e28755320e2",
+  "resolver_source_commit": "50431a12b13397c2ac3463328905f5511f5b0372",
+  "allowed_roles": [
+    "environment"
+  ],
+  "model_role_scope": "No V4 model entry. V3 model continues under its original authority and budget. restore_model.py is retained historical source and unreachable from this entry.",
+  "pip_child_environment": {
+    "PIP_CONFIG_FILE": "/dev/null",
+    "PIP_NO_INDEX": "1",
+    "PIP_DISABLE_PIP_VERSION_CHECK": "1",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "preserve_runtime_job_identity": true,
+    "install_require_virtualenv": true
+  },
+  "resource_basis": {
+    "original_environment_job": "1a2b2eb2b6c-d253-30846",
+    "original_status": "FAILED",
+    "wall_seconds": 1203.41829469,
+    "retained_whole_wheel_bytes": 79038008,
+    "retained_torch_prefix_bytes": 148963328,
+    "locked_total_bytes": 289775794,
+    "remaining_locked_download_bytes": 61774458,
+    "torch_first_head_elapsed": 91.48616870100159,
+    "torch_prefix_final_elapsed": 1203.3802473260002,
+    "observed_torch_bytes_per_second_lower_display": 133972,
+    "observed_authorized_transient_retries": 5,
+    "planning_rate_bytes_per_second": 65536,
+    "planning_remaining_download_seconds_ceil": 943,
+    "network_safety_allowance_seconds": 1900,
+    "install_and_complete_inventory_allowance_seconds": 1200,
+    "other_copy_source_hash_control_allowance_seconds": 500,
+    "work_seconds": 3600,
+    "outer_extra_finalize_seconds": 180,
+    "not_a_universal_completion_guarantee": true,
+    "original_1200s_budget_not_reused": true,
+    "original_package_versions_hashes_and_ten_transformer_sources_unchanged": true
+  }
+}

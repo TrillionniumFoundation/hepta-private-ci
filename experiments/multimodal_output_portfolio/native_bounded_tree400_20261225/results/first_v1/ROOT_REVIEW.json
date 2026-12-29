@@ -1,0 +1,44 @@
+{
+  "schema": "hepta.tree400.root-results-review.v1",
+  "status": "passed",
+  "archive_checks": [
+    {
+      "archive": "tree400_native_qualification.original.private.zip",
+      "payloads_verified": 1229,
+      "sha256": "ddcbf3f9e70b6164dddf4fd274976bf7428db08f2d28e19f84da3824b9fffbf0"
+    },
+    {
+      "archive": "tree400_numpy_first_v1.original.zip",
+      "payloads_verified": 354,
+      "sha256": "1e28a72a509854ee05fa331523e078e7f3764cd7d6d3e902b6e5196475f00b99"
+    }
+  ],
+  "publication_files_verified": 20,
+  "final_source_pairs": 10,
+  "changed_files": 7,
+  "excluded_unchanged_files": 3,
+  "all_final_patch_hunks_scanned": true,
+  "patch_review_method": "Inspected first 180 diff lines directly; computed token differences across all seven file diffs preserving strings/comments and inspected every non-whitespace edit; read final finish failure/charge block and the independent full-diff review. This is not a compiler AST equivalence proof.",
+  "non_whitespace_changes": [
+    "trailing commas",
+    "single-expression closure braces with no added statements",
+    "equivalent split and reordered use declarations"
+  ],
+  "arithmetic_threshold_route_guard_changes_observed": false,
+  "peer_review_sha256": "692d2bed4030b16ded3274e84c63f851892fa94a450ffc40e2906be536c30da4",
+  "complete_case_grid": 16,
+  "actual_predicates": 34,
+  "tick_calls": 384,
+  "per_case_initialize_and_head": 1,
+  "case_charge_invariant_recomputed": true,
+  "numerical_error_recomputed_from_arrays_by_root": false,
+  "retained_peer_numerical_comparison_coordinates": 15248,
+  "retained_peer_maximum_scaled_error": 3.798476924587045e-15,
+  "actual_hia_calls": 0,
+  "root_model_test_or_compiler_reruns": 0,
+  "final_source_after_format_retested": false,
+  "tests_bind_original_source_manifest": "c41897d6959a5c3a9867c5102f6af5db6ffaa54cae794c918eee97dfb1f91784",
+  "tested_binary_sha256": "caff67120b4ee0772c3907e0b60c7a7b0823baffa77727b804909abcad84bd57",
+  "preflight_vs_compiled_probe_identity_difference": "29-byte published recursion-limit revision; both original maps retained",
+  "scope": "First fixed16-case execution only; no model utility superiority, full HIA F64 execution, or general-state equivalence claim."
+}

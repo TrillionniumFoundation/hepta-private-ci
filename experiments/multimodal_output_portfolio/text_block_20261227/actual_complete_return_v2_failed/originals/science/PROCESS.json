@@ -1,0 +1,42 @@
+{
+  "all_inputs_development": true,
+  "automatic_adoption": false,
+  "automatic_retry": false,
+  "complete_result_capture": "snapshot_001855_complete_T_study_return",
+  "error": {
+    "message": "Unable to allocate 2.01 MiB for an array with shape (263168,) and data type float64",
+    "setup": {
+      "cohort_binding_received": true,
+      "complete_readback": false,
+      "environment": true,
+      "group_closed": true,
+      "native_copy_admitted": true,
+      "owner_words_saved": true,
+      "source": true,
+      "study_returned": true
+    },
+    "traceback": "Traceback (most recent call last):\n  File \"/home/qian-qi/work/ndu-text-block-development-n2-29c21622-20261226-v2/first_t_block_q1/source/runner/run_text_block.py\", line 93, in main\n    readback=readback_all(store,meter,result,result_name,close,out)\n  File \"/home/qian-qi/work/ndu-text-block-development-n2-29c21622-20261226-v2/first_t_block_q1/source/runner/tb2_artifacts.py\", line 46, in readback\n    value=decode_capture(cap,actual_actor24_classes=False)\n  File \"/home/qian-qi/work/ndu-text-block-development-n2-29c21622-20261226-v2/first_t_block_q1/source/vendor/a72g_typed.py\", line 119, in decode_capture\n    return walk(capture[\"value\"])\n  File \"/home/qian-qi/work/ndu-text-block-development-n2-29c21622-20261226-v2/first_t_block_q1/source/vendor/a72g_typed.py\", line 97, in walk\n    result[key] = walk(item, depth + 1)\n                  ~~~~^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/work/ndu-text-block-development-n2-29c21622-20261226-v2/first_t_block_q1/source/vendor/a72g_typed.py\", line 88, in walk\n    result = tuple(walk(v, depth + 1) for v in value[\"tuple\"])\n             ^^^^^\n  File \"/home/qian-qi/work/ndu-text-block-development-n2-29c21622-20261226-v2/first_t_block_q1/source/vendor/a72g_typed.py\", line 88, in <genexpr>\n    result = tuple(walk(v, depth + 1) for v in value[\"tuple\"])\n                   ~~~~^^^^^^^^^^^^^^\n  File \"/home/qian-qi/work/ndu-text-block-development-n2-29c21622-20261226-v2/first_t_block_q1/source/vendor/a72g_typed.py\", line 114, in walk\n    result[name] = walk(item, depth + 1)\n                   ~~~~^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/work/ndu-text-block-development-n2-29c21622-20261226-v2/first_t_block_q1/source/vendor/a72g_typed.py\", line 114, in walk\n    result[name] = walk(item, depth + 1)\n                   ~~~~^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/work/ndu-text-block-development-n2-29c21622-20261226-v2/first_t_block_q1/source/vendor/a72g_typed.py\", line 88, in walk\n    result = tuple(walk(v, depth + 1) for v in value[\"tuple\"])\n             ^^^^^\n  File \"/home/qian-qi/work/ndu-text-block-development-n2-29c21622-20261226-v2/first_t_block_q1/source/vendor/a72g_typed.py\", line 88, in <genexpr>\n    result = tuple(walk(v, depth + 1) for v in value[\"tuple\"])\n                   ~~~~^^^^^^^^^^^^^^\n  File \"/home/qian-qi/work/ndu-text-block-development-n2-29c21622-20261226-v2/first_t_block_q1/source/vendor/a72g_typed.py\", line 82, in walk\n    result = np.load(io.BytesIO(raw), allow_pickle=False, max_header_size=65536)\n  File \"/usr/lib/python3/dist-packages/numpy/lib/_npyio_impl.py\", line 483, in load\n    return format.read_array(fid, allow_pickle=allow_pickle,\n           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                             pickle_kwargs=pickle_kwargs,\n                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                             max_header_size=max_header_size)\n                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3/dist-packages/numpy/lib/_format_impl.py\", line 860, in read_array\n    array = numpy.ndarray(count, dtype=dtype)\nnumpy._core._exceptions._ArrayMemoryError: Unable to allocate 2.01 MiB for an array with shape (263168,) and data type float64\n",
+    "type": "MemoryError"
+  },
+  "finalization_errors": [],
+  "max_rss_kib": 642640,
+  "new_compile_runs": 0,
+  "new_encoder_calls": 0,
+  "normal_complete_durable_exit0_separately_required": true,
+  "scientific_return_received": true,
+  "setup": {
+    "cohort_binding_received": true,
+    "complete_readback": false,
+    "environment": true,
+    "group_closed": true,
+    "native_copy_admitted": true,
+    "owner_words_saved": true,
+    "source": true,
+    "study_returned": true
+  },
+  "status": "FAILED",
+  "system_cpu_seconds": 0.938622,
+  "user_cpu_seconds": 24.988562,
+  "wall_before_archive": 26.800561283016577,
+  "work_wall_seconds": 25.799419237067923
+}

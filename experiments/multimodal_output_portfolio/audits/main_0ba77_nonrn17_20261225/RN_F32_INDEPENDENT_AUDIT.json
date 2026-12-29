@@ -1,0 +1,181 @@
+{
+  "schema": "hepta-rn-f32-independent-static-audit-v1",
+  "source_commit": "0ba77fe1205dcee1074c200341fbf7996fa9bb68",
+  "source_directory": "research/wsp_continuation_20261225_3b67/rn_f32_primitives",
+  "status": "completed_read_only_no_scientific_replay",
+  "reviewer_scope": {
+    "full_source_proof_protocol_recovery_result_documents": 29,
+    "bytes": 203613,
+    "all_code_and_prose_read": true,
+    "protocol_203_support_rows": "all metadata fields structurally checked; external support file contents not reread",
+    "protocol_121_dependencies": "all listed paths structurally checked; private dependency inventory/bytes not retrieved",
+    "package310": "declared full package SHA and qualification code checked; not a fresh full-package source audit",
+    "private_archive_bytes_retrieved_by_this_auditor": 0,
+    "private_measurement_rows_independently_recompared_by_this_auditor": 0,
+    "published_record_reader": "entire11657B source and all4 subsequent ROOT_RECORD_AUDIT documents read; prior reported PASS is evidence, not a new execution by this auditor"
+  },
+  "source_integrity": {
+    "all29_git_blob_and_size_checked": true,
+    "all29_sha256_bound_by_normal_file_copy": true,
+    "all24_prior_publication_manifest_entries_match": true,
+    "publication_manifest_excludes": "itself and four subsequently added ROOT_RECORD_AUDIT files",
+    "originals_modified": 0
+  },
+  "conclusion": {
+    "numeric_scope": "Integer HIA Core v8 implements finite binary32 RN-even add/mul and strict64-term left-fold dot over raw words; actual retained native/VM fixed-workload records support these limited primitives. It is more than patching F32 storage words.",
+    "mathematical_or_implementation_blocker_in_read_scope": false,
+    "current_mcp_deployment_proved": false,
+    "independent_machine_lowering_refinement_proved": false,
+    "full400_f64_model_proved": false,
+    "torch_blas_equivalence_proved": false,
+    "performance_or_quality_improvement_proved": false
+  },
+  "arithmetic": {
+    "scalar_abi": "two raw u32 inputs to u64(status<<32|word)",
+    "finite_success_status": 0,
+    "nonfinite_status": 1,
+    "rounding_overflow_status": 2,
+    "dot_extent_status": 3,
+    "signed_zero": true,
+    "gradual_underflow": true,
+    "rounding": "nearest ties to even",
+    "dot_input_bytes": 512,
+    "dot_output_bytes": 4,
+    "dot_terms": 64,
+    "dot_order": "RN32 product then RN32 accumulated add, start +0, no FMA/reassociation",
+    "numeric_failure": "stop at first failed scalar; no output write, original sentinel retained",
+    "generic_helper_inputs": "out of admitted floating-point contract"
+  },
+  "observed_evidence": {
+    "q1": {
+      "failure": "client UTF8 source71662 exceeds65536 before context/compile/evaluate",
+      "oracle_cases": 481,
+      "completed_service_pairs": 3,
+      "contexts": 0,
+      "native_calls": 0,
+      "Core_cases": 0,
+      "service_cost_ns": "90470526",
+      "coordinator_wall_seconds": 0.952162812
+    },
+    "q2": {
+      "transport_change": "one normal allowed path artifact, actual125523B workload with exact SHA; no case/source-arithmetic/tolerance changes",
+      "cases": {
+        "add": 234,
+        "mul": 234,
+        "dot": 13,
+        "total": 481
+      },
+      "oracle_cases": 481,
+      "oracle_q1_plus_q2": 962,
+      "baseline_vm": 481,
+      "candidate_vm": 481,
+      "baseline_native": 481,
+      "candidate_native": 481,
+      "vm_total": 962,
+      "native_top_level_total": 962,
+      "oracle_dot_mul_steps": 514,
+      "oracle_dot_add_steps": 513,
+      "journal_pairs": 45,
+      "sqlite": {
+        "contexts": 1,
+        "requests": 10,
+        "costs": 45,
+        "execution_budgets": 1,
+        "leases": 0,
+        "slots": 0
+      },
+      "service_cost_ns": "11938490846",
+      "coordinator_wall_seconds": 12.793561486992985,
+      "coordinator_cpu_seconds": 2.3205835539999997,
+      "native_child_wall_ns": "195364544",
+      "evaluation_through_report_wall_ns": "10206941954",
+      "timing_fields_overlap": true,
+      "full_search_cost_complete": false,
+      "forward_backward_optimizer_owned_adoption": 0
+    },
+    "published_record_audit": {
+      "passed": true,
+      "new_scientific_calls": 0,
+      "outer_wall_seconds": 0.1183277319651097,
+      "payload_members": 166,
+      "nested_q1_payload_members": 112,
+      "observation_rows": 1924,
+      "private_archive": {
+        "bytes": 1420883,
+        "sha256": "38626fd610606221a94a9efe5474ee63dcd88ddd81b59a9c3c13867f87225cfa"
+      },
+      "measurement": {
+        "bytes": 1903521,
+        "sha256": "9a8303afa6e93e3c4785c5511512c45337acd59a5c4ff8e0d71b19c03c8c18de"
+      },
+      "native_elf": {
+        "bytes": 30456,
+        "sha256": "adbe1f4cbb6ef8336a38163d6b7cfbd3d6ba738952de88d9e7fe6074c88d640d"
+      }
+    }
+  },
+  "backend_boundary": {
+    "execution": "HIAAgentService created in a fresh task directory, official Session/ToolClient calling service.call, original direct integer emitter; no Torch/NumPy imports in numeric qualification",
+    "source_package_sha256": "b704385a7c3808646848a6006db5e82633e319ff12dba7618204a0e1eb236d54",
+    "source_package_files": 310,
+    "support_metadata": {
+      "support": 203,
+      "active": 121,
+      "supportBytes": 26123887,
+      "supportPrefixes": {
+        "docs": 42,
+        "examples": 155,
+        "tools": 6
+      }
+    },
+    "linker": "retained GNU ld2.46 direct x86-64 emission",
+    "proof": "Core admission and encoding rederivation; no independent lowering_refinement",
+    "current_mcp": "This local service evidence does not establish the current loaded catalog/backend or existing artifact store has the same deployment/admission. Its artifacts are bound to its own service state.",
+    "existing61325_machine_proof_scope": "single function,6ABI words,16blocks,64ops,unsigned acyclic restricted fragment; do not apply that proof to this6-function looping buffer program"
+  },
+  "remaining_gaps": [
+    {
+      "id": "current-admission",
+      "detail": "Freeze and admit an explicit finite-RN32 profile against the actual current tool catalog/target/source. Do not reuse local artifact authority or bypass a refusal."
+    },
+    {
+      "id": "compiler-proof",
+      "detail": "Broader independent lowering proof or expressly limited retained qualification, covering calls, loops,shifts,multiply,buffer ABI and rejection atomicity."
+    },
+    {
+      "id": "full400-f64",
+      "detail": "Current Rust400 physics is F64 and includes nonlinear operations. This finiteF32 primitive is not its implementation or an equivalence proof. A changed precision model needs its own scientific contract/error bounds."
+    },
+    {
+      "id": "nonlinear-core",
+      "detail": "No F32/F64 division,exp/log,softmax or posterior normalization in this primitive; integer exact dyadic posterior remains a separate contract."
+    },
+    {
+      "id": "actual-torch",
+      "detail": "Torch reduction/FMA/bias/base256 semantics and actual logits/probability/PRICE bytes remain unproved; exact cached subexpressions may narrow a future B-only experiment but were not executed here."
+    },
+    {
+      "id": "failure-prefix",
+      "detail": "QUALIFY accumulates all oracle rows before writing ORACLE; an earlier oracle exception would lose per-row output evidence. Actual q1/q2 completed all481 and retained them. Existing complete success is not invalidated; prospective preservation fixes must keep original evidence and new qualification identity."
+    }
+  ],
+  "read_scope_corrections": [
+    {
+      "detail": "29 files, not earlier oral30."
+    },
+    {
+      "detail": "PUBLICATION_MANIFEST/PUBLIC_RESULT describe the verifier as AST-only at publication preparation. Four later ROOT_RECORD_AUDIT files record its subsequent actual read-only execution. Both historical states are retained."
+    },
+    {
+      "detail": "PROTOCOL.public and its public diff replace task paths and are documentary derivatives, not exact executed authority; original private protocol51877B/bc8f50… is separately pinned."
+    }
+  ],
+  "this_audit": {
+    "repo_science_imports": 0,
+    "new_oracle_Core_native_model_or_optimizer_calls": 0,
+    "new_HIA_requests": 0,
+    "new_builds_or_tests": 0,
+    "private_bank_or_credentials_access": 0,
+    "normal_file_copy_for_identity_only": true
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "checks": {
+    "all_payload_bytes_sha": 240,
+    "all_zip_members_sha_crc_eof": 241,
+    "changed_Python_AST_compile_only": 4,
+    "contract_KEY_only_AST": true,
+    "eight_science_modules_same": true,
+    "inherited_dependency_bytes_same": 193
+  },
+  "decision": "CONDITIONAL_RETENTION_SOURCE_ACCEPTED_SHIPPED_READER_HAS_KNOWN_START_ABI_BLOCKER",
+  "known_inherited_blocker": {
+    "actual": "canonical START job.id, no top-level job_id",
+    "actual_job_id": "1a2baed00f5-49c7-3c80",
+    "applies_to": "R1 shipped saved reader and previous causal reader; not a numerical or producer-retention defect",
+    "file": "source/verify_saved.py",
+    "frozen_check": "start.get('job_id') == n['job_id']",
+    "id": "START-ABI-01",
+    "resolution": "Separate newly pinned causal consumer must bind canonical job and complete original normal/request; leave producer package unchanged.",
+    "witness": {
+      "bytes": 1865,
+      "path": "/workspace/scratch/29c21622cfa1/root_joint_gain_v1_actual/SCIENCE_START.TOOL.original.json",
+      "sha256": "87bf94b650e5d5346acf3ae22d26d135961cf454cdbaff8283efc01092623e39"
+    }
+  },
+  "producer_source_manifest_sha256": "a293a7dc5233ed8d21eb196d7de9b07366ed5496bf2db4ea1b9c602701f055e4",
+  "retention_revision_new_definite_blockers": [],
+  "reviewed_retention_properties": [
+    "Exact homogeneous builtin i64/f64 tuple domain; no numeric conversion",
+    "All words including signed zero compared before logical ACK; original typed codec owns other values",
+    "Per-graph instance ids preserve shared tuple aliases; equal content in different instances stays distinct",
+    "Global mapping-key descendant prepass prevents tuple-to-unhashable-marker conversion and preserves key alias identity",
+    "Existing fixed-stencil cross-boundary alias rejection remains",
+    "Full raw CAS pin, compressed EOF, directory/file synchronization and original comparison before ACK",
+    "Candidate graph reuse follows actual function return and whole projected-word/alias comparison; it does not skip a candidate call",
+    "Inert dense expansion precedes semantic joins and preserves complete expected-instance closure",
+    "Original 16MiB skeleton,32MiB stencil,232MiB raw,240MiB evidence and runtime caps are unchanged"
+  ],
+  "schema": "ndu.joint-raw-gain.retention-revision-peer.v1",
+  "scope_limits": [
+    "No execution of dense pack/unpack/expand, codec, candidate, full reader, model, native or finite differences",
+    "No measured R1 whole-matrix capacity, time or memory claim",
+    "INDEX.failed false is not sufficient for success; original PROCESS/RECEIPT/normal failure is authoritative",
+    "Shipped verify_saved does not add the separate two-readout/center-causal joins; new independent consumer is required",
+    "No independent re-evaluation of feature-bar sums, physical carry cotangent additions, probe derivatives, directional products or FD"
+  ]
+}

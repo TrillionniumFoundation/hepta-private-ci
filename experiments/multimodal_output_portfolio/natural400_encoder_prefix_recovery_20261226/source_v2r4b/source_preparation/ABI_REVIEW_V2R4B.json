@@ -1,0 +1,177 @@
+{
+  "schema": "natural400.encoder-prefix-recovery.v2r4b-abi-audit.v1",
+  "scope": "Post-failure source correction and actual saved-prefix integration; no scientific recovery, model, pooling, target or qualification execution.",
+  "source": {
+    "source_manifest_sha256": "b4891e5ab4fb5e17437c80b4da0097908f69a894b4511614999b72b08fcbd3f1",
+    "packet": {
+      "bytes": 514245,
+      "sha256": "aafaced7b81adf330d3a9a41c0f1cb2ef4ddf9f2cf68098394d5da4a36b38c22"
+    },
+    "sole_changed_python": {
+      "path": "erp_prior.py",
+      "before": {
+        "bytes": 21520,
+        "sha256": "6b080a079cbc2af2232390ec3638a2e034d480a63ecbe6d4f9ef80974b6db26e"
+      },
+      "after": {
+        "bytes": 23262,
+        "sha256": "a600092a7cf254e6843772036fa2a8e3c5905ebc4668d3d4387ec65bbb071535"
+      }
+    },
+    "unchanged_python": 30,
+    "unchanged_vendor_files": 30,
+    "unchanged_shared_recorder_and_fraction_files": 5
+  },
+  "defects_preserved": [
+    {
+      "producer": "v2r3",
+      "job": "1a2b4bfaa40-d253-3650c",
+      "defect": "Legacy scan_log has exactly seven fields and no whole-file SHA field. index['sha256'] raised KeyError before the numerical recovery phase.",
+      "original_counts": "The original null new_foundation_forwards is preserved. Source order and saved phase usage independently locate the failure before erp_encode.run."
+    },
+    {
+      "producer": "v2r4 read-only admission",
+      "job": "1a2b4d0922e-d253-3687e",
+      "defect": "The newly introduced whole-file local before was overwritten by the original per-pair before/after hook dictionaries. The last whole-file comparison failed; this did not show original file mutation.",
+      "original_status": "FAILED",
+      "model_calls": 0,
+      "pooling_calls": 0,
+      "target_reads": 0
+    }
+  ],
+  "repair": {
+    "legacy_index_fields": [
+      "path",
+      "records",
+      "captures",
+      "events",
+      "bytes",
+      "frame_count",
+      "last_frame_sha256"
+    ],
+    "vendor_reader_or_index_modified": false,
+    "whole_file_gate": "Independent stream_identity hashes all 82089801 bytes before scan, after scan and after all typed expansion; each must equal the frozen original SHA. The immutable stat token is checked across these reads, and the RecordReader fd is checked with fstat against the same token.",
+    "file_stat_token": [
+      "st_dev",
+      "st_ino",
+      "st_size",
+      "st_mtime_ns",
+      "st_ctime_ns"
+    ],
+    "unique_identity_locals": [
+      "frame_path",
+      "frame_stat_token",
+      "frame_stat_before",
+      "frame_identity_before",
+      "frame_identity_after_scan",
+      "frame_identity_after_expansion"
+    ],
+    "whole_function_scope_review": "All six identity locals have exactly one AST assignment in expand_prefix. Original before/after variables remain confined to per-pair hook evidence; they no longer supply the whole-file comparison. Other reused locals raw/data/n/row/value/p are consumed within their original typed branches or fixed final pending-return block.",
+    "output_extension": "PRIOR_PREFIX_ACCEPTANCE adds explicit original frame identities and actual legacy index fields. Its previous fields and expand_prefix return ABI are preserved."
+  },
+  "walked_interfaces": [
+    {
+      "edge": "legacy_modules -> scan_log -> RecordReader",
+      "checked": "Frozen original source identities, exact seven keys, real Path/size/counts, event and capture inventory, exact same fd stat token.",
+      "actual": true
+    },
+    {
+      "edge": "old _expand_capture -> erp_words.decode_capture",
+      "checked": "All 212 actual captures decoded as exact scalar/container/bytes graphs without class reconstruction, pickle or tensor/model imports. Tuple/list distinctions and complete tensor field sets preserved.",
+      "actual": true
+    },
+    {
+      "edge": "old requests/intents/returns -> recovered prefix",
+      "checked": "Actual logical IDs 1..89, 30 processors/30 forwards/29 poolings, 89 intents, 29 F32 pairs in order, 118 named returns, exact visible-input SHA.",
+      "actual": true
+    },
+    {
+      "edge": "model-return 89 + its request -> pending pooling words",
+      "checked": "Complete saved EmbeddingGemma2ModelOutput fields, exact CPU F32 hidden [1,68,768] and CPU I64 mask [1,68], 208896/544 bytes and hashes. No pooling/reconstruction was executed.",
+      "actual": true
+    },
+    {
+      "edge": "64 original observed payloads -> fresh_observed.observations",
+      "checked": "16 rows x4 modes, 765543 original bytes copied and consumed by the unchanged actual observations function, no new selector or target.",
+      "actual": true
+    },
+    {
+      "edge": "old vs grouped _expand_capture",
+      "checked": "Typed value-expansion AST and final return statement are identical. The new manifest adds only durability_checkpoint, not_a_producer_success_claim and consumer_requires_matching_actual_successful_process_and_archive. No new ACK is assigned to old data.",
+      "actual": true
+    },
+    {
+      "edge": "erp_calls -> new recorder -> erp_success",
+      "checked": "Source traversal: request wrapper logical_id/local_id/role/request, return id/local_id/role/value, actual frame receipt versus capture frame identity, appended/recorded/durable separation, one checkpoint and final GROUP_CLOSE, complete close/meta/normal gates.",
+      "actual": false
+    },
+    {
+      "edge": "erp_encode + original Encoder.one/pool -> complete success",
+      "checked": "Source traversal: only pending pool90 is new for old forward89, followed by exact indices30..63. Expected103 new stages,250 captures/105 events,139new+118old=257 names,35new+29old=64 pairs. Old30th hook delta stays None. These are unchanged success requirements, not results.",
+      "actual": false
+    },
+    {
+      "edge": "recovered source/returns -> published generation440",
+      "checked": "All52 source member names and exact vendor30/shared5 match its contract; unchanged old PRIOR_FIXED; added prefix metadata is tolerated by existing field checks. Current generation accepts root-reviewed actual source commit/MF/full source map dynamically and requires a genuine independent recovery success. No generation source change is needed for this prior-only repair.",
+      "actual": false
+    }
+  ],
+  "actual_readonly": {
+    "normal_job": "1a2b4d3e203-d253-36958",
+    "exit_code": 0,
+    "output_complete": true,
+    "output_durable": true,
+    "stdout_bytes": 257,
+    "stderr_bytes": 0,
+    "automatic_retry": false,
+    "source_files": 52,
+    "AST_compile_only_python": 31,
+    "legacy_frames": 303,
+    "captures": 212,
+    "events": 91,
+    "content_records": 1000,
+    "typed_captures_decoded": 212,
+    "old_pairs_byte_exact": 29,
+    "old_named_returns": 118,
+    "pending_hidden": {
+      "bytes": 208896,
+      "sha256": "a780b8963e7dba51949e0101a526e306a5e3fa347c61930a26dd85cd66c1e60e"
+    },
+    "pending_mask": {
+      "bytes": 544,
+      "sha256": "6b1c01b016ed6bf07e954f235be9bbbe3baca538b9d60562ded6df5cf4277648"
+    },
+    "model_imports": 0,
+    "model_calls": 0,
+    "pooling_calls": 0,
+    "target_reads": 0,
+    "network_calls": 0,
+    "process_usage": {
+      "cpu": 10.558540417,
+      "rss_kib": 105252,
+      "system": 0.832803,
+      "user": 9.725737,
+      "wall": 31.079253346999394
+    },
+    "archive": {
+      "all_member_SHA_CRC_EOF": true,
+      "bytes": 3520025,
+      "members": 200,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v2r4b/READONLY_PREPARATION.original.zip",
+      "sha256": "a0bd466f5e638bd195425653697aa23169f02461e7fe4709b403308f8de8ce95"
+    },
+    "full_archive_verification_scope": "The authorized actual read-only script read every one of the 200 ZIP members through CRC/EOF and matched full bytes/SHA, then hashed the whole archive. This report has not run a duplicate archive-check job."
+  },
+  "remaining_authority": {
+    "scientific_recovery_launched": false,
+    "needed_before_science": "Root reviews and publishes the exact V2r4b source, then creates its explicit publication and original unchanged 2072-byte actual input binding. The existing original 1200s work/CPU and1470s normal cap apply to only103 new stages.",
+    "future_model_counts": {
+      "processor": 34,
+      "model_forward": 34,
+      "pooling": 35
+    },
+    "whole_cohort_hook_gap": "The old thirtieth forward's tower-hook delta is unknown and remains None.",
+    "generation_boundary": "Stage440 generation still requires the future real V2r4b normal/PROCESS/RESULT/source/257returns/GROUP_CLOSE/full archive evidence and root success authority. The successful read-only admission is never accepted as a successful encoder.",
+    "original_failures_relabelled": false
+  }
+}

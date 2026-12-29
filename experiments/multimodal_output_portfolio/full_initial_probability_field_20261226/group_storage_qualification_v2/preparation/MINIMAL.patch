@@ -1,0 +1,1513 @@
+--- v1/science/PROTOCOL.json
++++ v2/science/PROTOCOL.json
+@@ -1,5 +1,4 @@
+ {
+-  "schema": "hepta.initial-law.group-storage-protocol.v1",
+   "cases": [
+     "G01_pending_reuse_and_tick",
+     "F01_partial_tail",
+@@ -12,185 +11,340 @@
+     "F04_close_metadata_write",
+     "F05_close_directory_sync"
+   ],
+-  "resources": {
+-    "work_seconds": 180,
+-    "child_timeout_seconds": 240,
+-    "normal_timeout_seconds": 300,
+-    "normal_cpu_quota_percent": 100,
+-    "normal_memory_max_bytes": 1073741824,
+-    "nice": 15,
+-    "child_address_space_bytes": 536870912,
+-    "child_cpu_seconds": 60,
+-    "per_case_raw_cap_bytes": 33554432,
+-    "science_zip_cap_bytes": 134217728,
+-    "outer_zip_cap_bytes": 268435456,
+-    "minimum_free_disk_bytes": 536870912
+-  },
+-  "expected_reports": 10,
++  "counts_are_planned_until_observed": true,
++  "expected_acknowledged_groups": 13,
+   "expected_case_counts": {
++    "B01_frame_count": {
++      "actual_returned_calls": 0,
++      "captures_attempted": 0,
++      "captures_durable": 0,
++      "captures_recorded": 0,
++      "durable_return_calls": 0,
++      "events_recorded": 33,
++      "frame_sequences_attempted": 33,
++      "frames_completed": 33,
++      "frames_durable": 33,
++      "group_fsync_attempted": 2,
++      "group_fsync_returned": 2,
++      "recorded_return_calls": 0
++    },
++    "B02_byte_boundary": {
++      "actual_returned_calls": 0,
++      "captures_attempted": 2,
++      "captures_durable": 2,
++      "captures_recorded": 2,
++      "durable_return_calls": 0,
++      "events_recorded": 0,
++      "frame_sequences_attempted": 2,
++      "frames_completed": 2,
++      "frames_durable": 2,
++      "group_fsync_attempted": 2,
++      "group_fsync_returned": 2,
++      "recorded_return_calls": 0
++    },
++    "B03_oversized_singleton": {
++      "actual_returned_calls": 0,
++      "captures_attempted": 1,
++      "captures_durable": 1,
++      "captures_recorded": 1,
++      "durable_return_calls": 0,
++      "events_recorded": 0,
++      "frame_sequences_attempted": 1,
++      "frames_completed": 1,
++      "frames_durable": 1,
++      "group_fsync_attempted": 1,
++      "group_fsync_returned": 1,
++      "recorded_return_calls": 0
++    },
++    "B04_deadline_finalize": {
++      "actual_returned_calls": 1,
++      "captures_attempted": 2,
++      "captures_durable": 2,
++      "captures_recorded": 2,
++      "durable_return_calls": 1,
++      "events_recorded": 3,
++      "frame_sequences_attempted": 5,
++      "frames_completed": 5,
++      "frames_durable": 5,
++      "group_fsync_attempted": 2,
++      "group_fsync_returned": 2,
++      "recorded_return_calls": 1
++    },
++    "F01_partial_tail": {
++      "actual_returned_calls": 3,
++      "captures_attempted": 6,
++      "captures_durable": 2,
++      "captures_recorded": 5,
++      "durable_return_calls": 1,
++      "events_recorded": 0,
++      "frame_sequences_attempted": 6,
++      "frames_completed": 5,
++      "frames_durable": 2,
++      "group_fsync_attempted": 1,
++      "group_fsync_returned": 1,
++      "recorded_return_calls": 2
++    },
++    "F02_sync_failure": {
++      "actual_returned_calls": 1,
++      "captures_attempted": 2,
++      "captures_durable": 0,
++      "captures_recorded": 2,
++      "durable_return_calls": 0,
++      "events_recorded": 0,
++      "frame_sequences_attempted": 2,
++      "frames_completed": 2,
++      "frames_durable": 0,
++      "group_fsync_attempted": 1,
++      "group_fsync_returned": 0,
++      "recorded_return_calls": 1
++    },
++    "F03_readback_failure": {
++      "actual_returned_calls": 1,
++      "captures_attempted": 2,
++      "captures_durable": 0,
++      "captures_recorded": 2,
++      "durable_return_calls": 0,
++      "events_recorded": 0,
++      "frame_sequences_attempted": 2,
++      "frames_completed": 2,
++      "frames_durable": 0,
++      "group_fsync_attempted": 1,
++      "group_fsync_returned": 1,
++      "recorded_return_calls": 1
++    },
++    "F04_close_metadata_write": {
++      "actual_returned_calls": 1,
++      "captures_attempted": 2,
++      "captures_durable": 2,
++      "captures_recorded": 2,
++      "durable_return_calls": 1,
++      "events_recorded": 0,
++      "frame_sequences_attempted": 2,
++      "frames_completed": 2,
++      "frames_durable": 2,
++      "group_fsync_attempted": 1,
++      "group_fsync_returned": 1,
++      "recorded_return_calls": 1
++    },
++    "F05_close_directory_sync": {
++      "actual_returned_calls": 1,
++      "captures_attempted": 2,
++      "captures_durable": 2,
++      "captures_recorded": 2,
++      "durable_return_calls": 1,
++      "events_recorded": 0,
++      "frame_sequences_attempted": 2,
++      "frames_completed": 2,
++      "frames_durable": 2,
++      "group_fsync_attempted": 1,
++      "group_fsync_returned": 1,
++      "recorded_return_calls": 1
++    },
+     "G01_pending_reuse_and_tick": {
++      "actual_returned_calls": 4,
+       "captures_attempted": 7,
++      "captures_durable": 7,
+       "captures_recorded": 7,
+-      "captures_durable": 7,
++      "durable_return_calls": 4,
+       "events_recorded": 3,
+       "frame_sequences_attempted": 10,
+       "frames_completed": 10,
+       "frames_durable": 10,
+       "group_fsync_attempted": 3,
+       "group_fsync_returned": 3,
+-      "actual_returned_calls": 4,
+-      "recorded_return_calls": 4,
+-      "durable_return_calls": 4
++      "recorded_return_calls": 4
++    }
++  },
++  "expected_case_errors": {
++    "B01_frame_count": null,
++    "B02_byte_boundary": null,
++    "B03_oversized_singleton": null,
++    "B04_deadline_finalize": {
++      "message": "Cooperative or failed-storage boundary before next operation",
++      "type": "RuntimeError"
+     },
+     "F01_partial_tail": {
+-      "captures_attempted": 6,
+-      "captures_recorded": 5,
+-      "captures_durable": 2,
+-      "events_recorded": 0,
+-      "frame_sequences_attempted": 6,
+-      "frames_completed": 5,
+-      "frames_durable": 2,
+-      "group_fsync_attempted": 1,
+-      "group_fsync_returned": 1,
+-      "actual_returned_calls": 3,
+-      "recorded_return_calls": 2,
+-      "durable_return_calls": 1
++      "message": "fixed partial tail write",
++      "type": "OSError"
+     },
+     "F02_sync_failure": {
+-      "captures_attempted": 2,
+-      "captures_recorded": 2,
+-      "captures_durable": 0,
+-      "events_recorded": 0,
+-      "frame_sequences_attempted": 2,
+-      "frames_completed": 2,
+-      "frames_durable": 0,
+-      "group_fsync_attempted": 1,
+-      "group_fsync_returned": 0,
+-      "actual_returned_calls": 1,
+-      "recorded_return_calls": 1,
+-      "durable_return_calls": 0
++      "message": "fixed group fsync failure",
++      "type": "OSError"
+     },
+     "F03_readback_failure": {
+-      "captures_attempted": 2,
+-      "captures_recorded": 2,
+-      "captures_durable": 0,
+-      "events_recorded": 0,
+-      "frame_sequences_attempted": 2,
+-      "frames_completed": 2,
+-      "frames_durable": 0,
+-      "group_fsync_attempted": 1,
+-      "group_fsync_returned": 1,
+-      "actual_returned_calls": 1,
+-      "recorded_return_calls": 1,
+-      "durable_return_calls": 0
+-    },
+-    "B01_frame_count": {
+-      "captures_attempted": 0,
+-      "captures_recorded": 0,
+-      "captures_durable": 0,
+-      "events_recorded": 33,
+-      "frame_sequences_attempted": 33,
+-      "frames_completed": 33,
+-      "frames_durable": 33,
+-      "group_fsync_attempted": 2,
+-      "group_fsync_returned": 2,
+-      "actual_returned_calls": 0,
+-      "recorded_return_calls": 0,
+-      "durable_return_calls": 0
+-    },
+-    "B02_byte_boundary": {
+-      "captures_attempted": 2,
+-      "captures_recorded": 2,
+-      "captures_durable": 2,
+-      "events_recorded": 0,
+-      "frame_sequences_attempted": 2,
+-      "frames_completed": 2,
+-      "frames_durable": 2,
+-      "group_fsync_attempted": 2,
+-      "group_fsync_returned": 2,
+-      "actual_returned_calls": 0,
+-      "recorded_return_calls": 0,
+-      "durable_return_calls": 0
+-    },
+-    "B03_oversized_singleton": {
+-      "captures_attempted": 1,
+-      "captures_recorded": 1,
+-      "captures_durable": 1,
+-      "events_recorded": 0,
+-      "frame_sequences_attempted": 1,
+-      "frames_completed": 1,
+-      "frames_durable": 1,
+-      "group_fsync_attempted": 1,
+-      "group_fsync_returned": 1,
+-      "actual_returned_calls": 0,
+-      "recorded_return_calls": 0,
+-      "durable_return_calls": 0
+-    },
+-    "B04_deadline_finalize": {
+-      "captures_attempted": 2,
+-      "captures_recorded": 2,
+-      "captures_durable": 2,
+-      "events_recorded": 3,
+-      "frame_sequences_attempted": 5,
+-      "frames_completed": 5,
+-      "frames_durable": 5,
+-      "group_fsync_attempted": 2,
+-      "group_fsync_returned": 2,
+-      "actual_returned_calls": 1,
+-      "recorded_return_calls": 1,
+-      "durable_return_calls": 1
++      "message": "Group readback digest differs",
++      "type": "OSError"
+     },
+     "F04_close_metadata_write": {
+-      "captures_attempted": 2,
+-      "captures_recorded": 2,
+-      "captures_durable": 2,
+-      "events_recorded": 0,
+-      "frame_sequences_attempted": 2,
+-      "frames_completed": 2,
+-      "frames_durable": 2,
+-      "group_fsync_attempted": 1,
+-      "group_fsync_returned": 1,
+-      "actual_returned_calls": 1,
+-      "recorded_return_calls": 1,
+-      "durable_return_calls": 1
++      "message": "fixed checkpoint partial write",
++      "type": "OSError"
+     },
+     "F05_close_directory_sync": {
+-      "captures_attempted": 2,
+-      "captures_recorded": 2,
+-      "captures_durable": 2,
+-      "events_recorded": 0,
+-      "frame_sequences_attempted": 2,
+-      "frames_completed": 2,
+-      "frames_durable": 2,
+-      "group_fsync_attempted": 1,
+-      "group_fsync_returned": 1,
+-      "actual_returned_calls": 1,
+-      "recorded_return_calls": 1,
+-      "durable_return_calls": 1
+-    }
++      "message": "fixed checkpoint directory fsync failure",
++      "type": "OSError"
++    },
++    "G01_pending_reuse_and_tick": null
+   },
+   "expected_count_totals": {
++    "actual_returned_calls": 12,
+     "captures_attempted": 26,
++    "captures_durable": 18,
+     "captures_recorded": 25,
+-    "captures_durable": 18,
++    "durable_return_calls": 8,
+     "events_recorded": 39,
+     "frame_sequences_attempted": 65,
+     "frames_completed": 64,
+     "frames_durable": 57,
+     "group_fsync_attempted": 15,
+     "group_fsync_returned": 14,
+-    "actual_returned_calls": 12,
+-    "recorded_return_calls": 11,
+-    "durable_return_calls": 8
+-  },
++    "recorded_return_calls": 11
++  },
++  "expected_failed_closes": [
++    "F01_partial_tail",
++    "F02_sync_failure",
++    "F03_readback_failure",
++    "F04_close_metadata_write",
++    "F05_close_directory_sync"
++  ],
+   "expected_literal_call_totals": {
++    "attempted": 12,
++    "failed": 0,
++    "refused_before_call": 1,
+     "requested": 13,
+-    "attempted": 12,
+-    "returned": 12,
+-    "failed": 0,
+-    "refused_before_call": 1
++    "returned": 12
++  },
++  "expected_reports": 10,
++  "independent_evidence": {
++    "append_before_inspection": true,
++    "case_fsync_full_readback_before_assertion": true,
++    "files": [
++      "BYTES.raw",
++      "RETURNS.jsonl"
++    ],
++    "per_case_bytes": 33554432,
++    "per_return_metadata_bytes": 1048576,
++    "schema": "hepta.independent-case-originals.v2",
++    "tested_writer_semantics_changed": false
++  },
++  "new_case_executions": 10,
++  "new_model_calls": 0,
++  "old_per_tick_durable_semantics_inherited": false,
++  "old_pure8_replayed": false,
++  "old_v3_failure": {
++    "complete_dynamic_trees": 0,
++    "job_id": "1a2b448cfac-d253-34a4f",
++    "source_and_results_unchanged": true,
++    "source_commit": "5058b70ea5d2484e5147e258ba6fbef5b9a1136e",
++    "status": "FAILED"
++  },
++  "original_partial_cases_reexecuted": 6,
++  "partial_predecessor": {
++    "checks_true": 49,
++    "failure_sha256": "a338c531cdb6630711b4ea812dfe0438374c633fa7101d1e50772ec2f11db3fd",
++    "job_id": "1a2b486b419-d253-358da",
++    "originals_unchanged": true,
++    "outer_zip_sha256": "971482efb34634e1b6a6930e734801c817db5b5b5f51703acbce424f329d7065",
++    "process_sha256": "07b42f972ece690675f5d9c8f4ffd59b8a1ed5eae8b9dfa3e75b6739eb1f4534",
++    "six_complete_returned_cases": [
++      "G01_pending_reuse_and_tick",
++      "F01_partial_tail",
++      "F02_sync_failure",
++      "F03_readback_failure",
++      "B01_frame_count",
++      "B02_byte_boundary"
++    ],
++    "source_commit": "cb2ca56c8670b49c91f2b64f9900b9de55522f97",
++    "source_manifest_sha256": "4721f03bbe4e4f62d18531eaf680651a6992127b30ee281dce098f891c14cf69",
++    "status": "FAILED"
+   },
+   "required_checks": {
++    "B01_frame_count": [
++      "count_flush",
++      "all_events_original",
++      "groups_exact",
++      "exact_preregistered_counts",
++      "expected_close_status"
++    ],
++    "B02_byte_boundary": [
++      "earlier_complete_only",
++      "two_exact_payloads",
++      "two_bounded_groups",
++      "exact_preregistered_counts",
++      "expected_close_status"
++    ],
++    "B03_oversized_singleton": [
++      "singleton_auto_flush",
++      "oversize_rule",
++      "exact_large_original",
++      "exact_preregistered_counts",
++      "expected_close_status"
++    ],
++    "B04_deadline_finalize": [
++      "deadline_refused",
++      "actual_call_counts",
++      "before_flush_unacknowledged",
++      "paid_return_finalized",
++      "expected_groups",
++      "exact_preregistered_counts",
++      "expected_close_status"
++    ],
++    "F01_partial_tail": [
++      "expected_partial",
++      "three_actual_two_recorded_one_durable",
++      "prior_ack_preserved",
++      "close_failure_preserved",
++      "no_commit_retry",
++      "normal_reader_rejects",
++      "partial_tail_never_complete",
++      "exact_preregistered_counts",
++      "expected_close_status"
++    ],
++    "F02_sync_failure": [
++      "expected_group_fault",
++      "returned_recorded_not_durable",
++      "pending_cache_not_published",
++      "structural_complete_is_not_ack",
++      "sync_accounting",
++      "close_failure_preserved",
++      "no_commit_retry",
++      "normal_reader_rejects",
++      "exact_preregistered_counts",
++      "expected_close_status"
++    ],
++    "F03_readback_failure": [
++      "expected_group_fault",
++      "returned_recorded_not_durable",
++      "pending_cache_not_published",
++      "structural_complete_is_not_ack",
++      "sync_accounting",
++      "close_failure_preserved",
++      "no_commit_retry",
++      "normal_reader_rejects",
++      "exact_preregistered_counts",
++      "expected_close_status"
++    ],
++    "F04_close_metadata_write": [
++      "actual_close_failed",
++      "data_ACK_not_rolled_back",
++      "failed_finalization_remains_failed",
++      "normal_reader_rejects",
++      "no_silent_repeat",
++      "partial_staging_original_preserved",
++      "no_false_atomic_name",
++      "exact_preregistered_counts",
++      "expected_close_status"
++    ],
++    "F05_close_directory_sync": [
++      "actual_close_failed",
++      "data_ACK_not_rolled_back",
++      "failed_finalization_remains_failed",
++      "normal_reader_rejects",
++      "no_silent_repeat",
++      "one_directory_failure",
++      "atomic_name_not_success",
++      "exact_preregistered_counts",
++      "expected_close_status"
++    ],
+     "G01_pending_reuse_and_tick": [
+       "pending_not_durable",
+       "no_checkpoint_reader_rejects",
+@@ -202,142 +356,22 @@
+       "expected_groups",
+       "exact_preregistered_counts",
+       "expected_close_status"
+-    ],
+-    "F01_partial_tail": [
+-      "expected_partial",
+-      "three_actual_two_recorded_one_durable",
+-      "prior_ack_preserved",
+-      "close_failure_preserved",
+-      "no_commit_retry",
+-      "normal_reader_rejects",
+-      "partial_tail_never_complete",
+-      "exact_preregistered_counts",
+-      "expected_close_status"
+-    ],
+-    "F02_sync_failure": [
+-      "expected_group_fault",
+-      "returned_recorded_not_durable",
+-      "pending_cache_not_published",
+-      "structural_complete_is_not_ack",
+-      "sync_accounting",
+-      "close_failure_preserved",
+-      "no_commit_retry",
+-      "normal_reader_rejects",
+-      "exact_preregistered_counts",
+-      "expected_close_status"
+-    ],
+-    "F03_readback_failure": [
+-      "expected_group_fault",
+-      "returned_recorded_not_durable",
+-      "pending_cache_not_published",
+-      "structural_complete_is_not_ack",
+-      "sync_accounting",
+-      "close_failure_preserved",
+-      "no_commit_retry",
+-      "normal_reader_rejects",
+-      "exact_preregistered_counts",
+-      "expected_close_status"
+-    ],
+-    "B01_frame_count": [
+-      "count_flush",
+-      "all_events_original",
+-      "groups_exact",
+-      "exact_preregistered_counts",
+-      "expected_close_status"
+-    ],
+-    "B02_byte_boundary": [
+-      "earlier_complete_only",
+-      "two_exact_payloads",
+-      "two_bounded_groups",
+-      "exact_preregistered_counts",
+-      "expected_close_status"
+-    ],
+-    "B03_oversized_singleton": [
+-      "singleton_auto_flush",
+-      "oversize_rule",
+-      "exact_large_original",
+-      "exact_preregistered_counts",
+-      "expected_close_status"
+-    ],
+-    "B04_deadline_finalize": [
+-      "deadline_refused",
+-      "actual_call_counts",
+-      "before_flush_unacknowledged",
+-      "paid_return_finalized",
+-      "expected_groups",
+-      "exact_preregistered_counts",
+-      "expected_close_status"
+-    ],
+-    "F04_close_metadata_write": [
+-      "actual_close_failed",
+-      "data_ACK_not_rolled_back",
+-      "failed_finalization_remains_failed",
+-      "normal_reader_rejects",
+-      "no_silent_repeat",
+-      "partial_staging_original_preserved",
+-      "no_false_atomic_name",
+-      "exact_preregistered_counts",
+-      "expected_close_status"
+-    ],
+-    "F05_close_directory_sync": [
+-      "actual_close_failed",
+-      "data_ACK_not_rolled_back",
+-      "failed_finalization_remains_failed",
+-      "normal_reader_rejects",
+-      "no_silent_repeat",
+-      "one_directory_failure",
+-      "atomic_name_not_success",
+-      "exact_preregistered_counts",
+-      "expected_close_status"
+     ]
+   },
+-  "expected_case_errors": {
+-    "G01_pending_reuse_and_tick": null,
+-    "F01_partial_tail": {
+-      "type": "OSError",
+-      "message": "fixed partial tail write"
+-    },
+-    "F02_sync_failure": {
+-      "type": "OSError",
+-      "message": "fixed group fsync failure"
+-    },
+-    "F03_readback_failure": {
+-      "type": "OSError",
+-      "message": "Group readback digest differs"
+-    },
+-    "B01_frame_count": null,
+-    "B02_byte_boundary": null,
+-    "B03_oversized_singleton": null,
+-    "B04_deadline_finalize": {
+-      "type": "RuntimeError",
+-      "message": "Cooperative or failed-storage boundary before next operation"
+-    },
+-    "F04_close_metadata_write": {
+-      "type": "OSError",
+-      "message": "fixed checkpoint partial write"
+-    },
+-    "F05_close_directory_sync": {
+-      "type": "OSError",
+-      "message": "fixed checkpoint directory fsync failure"
+-    }
+-  },
+-  "expected_failed_closes": [
+-    "F01_partial_tail",
+-    "F02_sync_failure",
+-    "F03_readback_failure",
+-    "F04_close_metadata_write",
+-    "F05_close_directory_sync"
+-  ],
+-  "expected_acknowledged_groups": 13,
+-  "new_model_calls": 0,
+-  "old_qualification_replays": 0,
+-  "old_per_tick_durable_semantics_inherited": false,
+-  "counts_are_planned_until_observed": true,
+-  "old_v3_failure": {
+-    "source_commit": "5058b70ea5d2484e5147e258ba6fbef5b9a1136e",
+-    "job_id": "1a2b448cfac-d253-34a4f",
+-    "status": "FAILED",
+-    "complete_dynamic_trees": 0,
+-    "source_and_results_unchanged": true
+-  }
++  "resources": {
++    "child_address_space_bytes": 536870912,
++    "child_cpu_seconds": 60,
++    "child_timeout_seconds": 240,
++    "minimum_free_disk_bytes": 536870912,
++    "nice": 15,
++    "normal_cpu_quota_percent": 100,
++    "normal_memory_max_bytes": 1073741824,
++    "normal_timeout_seconds": 300,
++    "outer_zip_cap_bytes": 268435456,
++    "per_case_raw_cap_bytes": 33554432,
++    "science_zip_cap_bytes": 134217728,
++    "work_seconds": 180
++  },
++  "schema": "hepta.initial-law.group-storage-protocol.v2",
++  "two_producer_case_executions_if_complete": 16
+ }
+--- v1/science/SCOPE.md
++++ v2/science/SCOPE.md
+@@ -1,7 +1,9 @@
+ # Ten pure group-commit cases
+ 
+-This source closure executes only the fixed recorder/reader/counter cases in PROTOCOL.json. It imports the already-bound NumPy environment for literal four-word arrays. PyAV is loaded only by the unchanged environment identity check, with zero codec/model/bank/target/encoder calls. No prior scientific or storage qualification is replayed.
++This source closure executes only the fixed recorder/reader/counter cases in PROTOCOL.json. It imports the already-bound NumPy environment for literal four-word arrays. PyAV is loaded only by the unchanged environment identity check, with zero codec/model/bank/target/encoder calls. This new run executes all ten fixed cases. Six were already executed in the failed v1 prefix; they incur new costs here. A complete v2 gives sixteen case executions across the two producers. The older, separate pure8 qualification is not replayed.
+ 
+ All callback values, error originals, partial tails and complete data files are preserved. The five expected recorder failures remain failures; the qualification succeeds only if every fixed positive and negative condition is observed, both archives are complete and the actual normal job succeeds. Until publication and explicit root authorization, execution is prohibited.
+ 
+ The new pure budget is 180 seconds of work, 240 seconds for the child and 300 seconds for normal supervision, one CPU and 1 GiB normal memory. It includes two genuine 4-MiB payloads and one 9-MiB singleton, plus independent originals. Per-case recorder and independent-original caps are each 32 MiB; science/outer ZIP caps are 128/256 MiB with 512 MiB initial disk reserve. These are new finite fixture resources, not an increase to Dense's unchanged 600-second matrix.
++
++Independent originals are appended to two per-case files before inspection, then fsynced and completely read back before the case assertion. The four tested core modules, their ACK rules, all ten materials/checks and all budgets are unchanged. The original v1 failure remains FAILED. A single canonical full case report replaces the duplicate copy; its index and separate timing are retained even on failure.
+--- v1/science/SOURCE_MANIFEST.json
++++ v2/science/SOURCE_MANIFEST.json
+@@ -17,12 +17,16 @@
+       "sha256": "38d903a857382e46a8f542111f4f471fca8a1869b62c3706d88c872860f3a672"
+     },
+     "PROTOCOL.json": {
+-      "bytes": 9980,
+-      "sha256": "37f076ecd9645d2464f659e1c4979f34005ee6eba864b5d1bdbb66c2af2d572d"
++      "bytes": 11258,
++      "sha256": "003de30e4cb7cac1b790c37a52e580224bfa3de2d864b575de646fdbfe79aafb"
+     },
+     "SCOPE.md": {
+-      "bytes": 1219,
+-      "sha256": "daac7871e120d898dfcb59a1779bc645550602bad587df9658e8ae9de1d2b99d"
++      "bytes": 1819,
++      "sha256": "b6744da0c67db7b1b90c1b609746d64d88238028389216218a9e09058dfae523"
++    },
++    "case_originals.py": {
++      "bytes": 10186,
++      "sha256": "914efdadab1af84e78a38f6e71a3a8a7eaad340fb84a8bf8440a98d8839abde7"
+     },
+     "checked_io.py": {
+       "bytes": 1306,
+@@ -37,8 +41,8 @@
+       "sha256": "cea1eaa283138a7c9ab484730b1b1c0b71fdd79a48beb88e1dac6072dd272ca4"
+     },
+     "group_storage_success.py": {
+-      "bytes": 11521,
+-      "sha256": "2f89b6c0b337c98cde28b518df62f3bed000f278e6261799695096ec24f4b492"
++      "bytes": 15953,
++      "sha256": "e0fa8a1635001f9e25de69d36e18ffa0fcf3357abce5c87be9f95e77cb9f4446"
+     },
+     "ift_runtime.py": {
+       "bytes": 9426,
+@@ -73,12 +77,12 @@
+       "sha256": "605b7d68c39c11e649be7ccf805d03ff5065a862b9657f8c4103df5abd9d9e3f"
+     },
+     "qualify_group_commit.py": {
+-      "bytes": 23136,
+-      "sha256": "ebd5b50020472acd59d8ff56520a38e1182850c3218f869360554fecb899c1b6"
++      "bytes": 22140,
++      "sha256": "e7ea9ccdf073401d5ae2a034cf0eca1492cd0285885c88768ea8108d4dcd536c"
+     },
+     "run_group_storage.py": {
+-      "bytes": 10261,
+-      "sha256": "2fcd7a4a8eee8c4ae775164043ad53e4bcce9357914f09b74ac545f623ba7758"
++      "bytes": 11681,
++      "sha256": "87c803102cf2a632b61e49d5d2868a94736a7d967cf81df2cc4d296fdb0abd68"
+     }
+   },
+   "schema": "hepta.fixed-source-manifest.v1"
+--- v1/science/case_originals.py
++++ v2/science/case_originals.py
+@@ -0,0 +1,238 @@
++"""Independent per-case original returns; never uses the writer under test.
++
++Every completed value is serialized and appended before inspection. Only the
++case close fsyncs both files and reads their complete bytes back. The caller
++must close successfully before accepting that case. No external action may
++inherit this pure-fixture buffering contract.
++"""
++import hashlib
++import json
++import os
++from pathlib import Path
++import stat
++import struct
++import time
++import traceback
++import numpy as np
++
++CAP = 32 << 20
++META_CAP = 1 << 20
++BYTE_FILE = "BYTES.raw"
++RETURN_FILE = "RETURNS.jsonl"
++
++
++def encode(value):
++    return (json.dumps(value, ensure_ascii=False, sort_keys=True,
++                       separators=(",", ":"), allow_nan=False) + "\n").encode()
++
++
++def error_value(error):
++    return None if error is None else {"type": type(error).__name__, "message": str(error)}
++
++
++class Originals:
++    """A two-file append channel, isolated from all injected writer failures."""
++    def __init__(self, root):
++        self.root = Path(root)
++        self.root.mkdir(exist_ok=False)
++        self.sequence = 0
++        self.records = []
++        self.blobs = {}
++        self.positions = {BYTE_FILE: 0, RETURN_FILE: 0}
++        self.hashes = {name: hashlib.sha256() for name in self.positions}
++        self.fds = {}
++        self.timing = {}
++        self.error = None
++        self.errors = []
++        self.pending = None
++        self.close_attempted = False
++        self.acknowledged_complete = False
++        self.actual_files = []
++        try:
++            for name in self.positions:
++                self.fds[name] = os.open(self.root / name,
++                    os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
++        except BaseException:
++            for fd in self.fds.values():
++                os.close(fd)
++            raise
++
++    @property
++    def bytes(self):
++        return sum(self.positions.values())
++
++    def _observe(self, label, function, *args):
++        row = self.timing.setdefault(label, {"attempted": 0, "returned": 0,
++            "failed": 0, "wall_seconds": 0.0, "cpu_seconds": 0.0})
++        row["attempted"] += 1
++        wall, cpu = time.monotonic(), time.process_time()
++        try:
++            value = function(*args)
++            row["returned"] += 1
++            return value
++        except BaseException:
++            row["failed"] += 1
++            raise
++        finally:
++            row["wall_seconds"] += time.monotonic() - wall
++            row["cpu_seconds"] += time.process_time() - cpu
++
++    def _fail(self, stage, error):
++        if self.error is None:
++            self.error = error
++        self.errors.append({"stage": stage, **error_value(error)})
++
++    def _append(self, name, raw):
++        if self.error is not None or self.close_attempted:
++            raise RuntimeError("Independent original channel is failed or closed")
++        if type(raw) is not bytes or self.bytes + len(raw) > CAP:
++            raise RuntimeError("Independent evidence byte bound")
++        start = self.positions[name]
++        view = memoryview(raw)
++        try:
++            while view:
++                count = self._observe("append_" + name, os.write, self.fds[name], view)
++                if type(count) is not int or not 0 < count <= len(view):
++                    raise OSError("Non-progressing independent evidence write")
++                self.hashes[name].update(view[:count])
++                self.positions[name] += count
++                view = view[count:]
++        except BaseException as error:
++            self._fail("append_" + name, error)
++            raise
++        return {"name": name, "offset": start, "bytes": len(raw),
++                "sha256": hashlib.sha256(raw).hexdigest()}
++
++    def blob(self, raw):
++        if type(raw) is not bytes:
++            raise TypeError("Immutable literal evidence")
++        digest = hashlib.sha256(raw).hexdigest()
++        if digest not in self.blobs:
++            self.blobs[digest] = self._append(BYTE_FILE, raw)
++        elif self.blobs[digest]["bytes"] != len(raw):
++            raise OSError("Literal content identity differs")
++        return dict(self.blobs[digest])
++
++    def plain(self, value, depth=0):
++        if depth > 256:
++            raise ValueError("Literal evidence depth")
++        if value is None or type(value) in (bool, int, str):
++            return value
++        if type(value) is float:
++            return {"float_hex": value.hex(), "F64_le": struct.pack("<d", value).hex()}
++        if type(value) is bytes:
++            return {"original_bytes": self.blob(value)}
++        if type(value) is np.ndarray:
++            return {"dtype": value.dtype.str, "shape": list(value.shape),
++                    "original": self.blob(value.tobytes(order="C"))}
++        if isinstance(value, Path):
++            return {"original_path": str(value)}
++        if type(value) in (tuple, list):
++            return {"kind": type(value).__name__,
++                    "items": [self.plain(x, depth + 1) for x in value]}
++        if type(value) is dict:
++            return {"kind": "dict", "items": [[self.plain(k, depth + 1),
++                    self.plain(v, depth + 1)] for k, v in value.items()]}
++        raise TypeError("Unsupported literal evidence type: " + str(type(value)))
++
++    def save(self, label, value):
++        # No deadline check before preserving a completed return.
++        self.sequence += 1
++        self.pending = {"sequence": self.sequence, "label": label}
++        try:
++            raw = self._observe("metadata_JSON_encode", encode,
++                {"sequence": self.sequence, "label": label, "value": self.plain(value)})
++            if len(raw) > META_CAP:
++                raise RuntimeError("Literal metadata bound")
++            item = self._append(RETURN_FILE, raw)
++            self.records.append({**self.pending, **item})
++            self.pending = None
++        except BaseException as error:
++            self._fail("save_return", error)
++            raise
++
++    def observe(self, label, function, *args, **kwargs):
++        value = error = None
++        try:
++            value = function(*args, **kwargs)
++        except BaseException as caught:
++            error = caught
++        self.save(label, {"returned": error is None, "value": value,
++            "error": None if error is None else {"type": type(error).__name__,
++            "message": str(error), "traceback": traceback.format_exception(error)}})
++        return value, error
++
++    def _read(self, name):
++        path = self.root / name
++        with path.open("rb") as handle:
++            before = os.fstat(handle.fileno())
++            if (not stat.S_ISREG(before.st_mode) or before.st_nlink != 1
++                or before.st_size > CAP):
++                raise ValueError("Bounded single-link independent evidence")
++            raw = handle.read(CAP + 1)
++            after = os.fstat(handle.fileno())
++        identity = lambda s: (s.st_dev, s.st_ino, s.st_size, s.st_mtime_ns, s.st_ctime_ns)
++        if identity(before) != identity(after) or len(raw) != before.st_size:
++            raise OSError("Independent original changed during readback")
++        self.actual_files.append({"name": name, "bytes": len(raw),
++                                  "sha256": hashlib.sha256(raw).hexdigest()})
++        if len(raw) != self.positions[name] or hashlib.sha256(raw).digest() != self.hashes[name].digest():
++            raise OSError("Complete independent original readback differs")
++        items = list(self.blobs.values()) if name == BYTE_FILE else self.records
++        cursor = 0
++        for item in items:
++            part = raw[cursor:cursor + item["bytes"]]
++            if (item["offset"] != cursor or len(part) != item["bytes"]
++                or hashlib.sha256(part).hexdigest() != item["sha256"]):
++                raise OSError("Independent original index differs")
++            cursor += item["bytes"]
++        if cursor != len(raw):
++            raise OSError("Independent original has an incomplete tail")
++
++    def close(self):
++        if self.close_attempted:
++            raise RuntimeError("Independent originals close is one-shot")
++        self.close_attempted = True
++        for name, fd in self.fds.items():
++            try:
++                self._observe("fsync_" + name, os.fsync, fd)
++            except BaseException as error:
++                self._fail("fsync_" + name, error)
++            finally:
++                try:
++                    self._observe("close_" + name, os.close, fd)
++                except BaseException as error:
++                    self._fail("close_" + name, error)
++        for name in self.positions:
++            try:
++                self._observe("complete_readback_" + name, self._read, name)
++            except BaseException as error:
++                self._fail("readback_" + name, error)
++        directory = None
++        try:
++            directory = os.open(self.root, os.O_RDONLY | os.O_DIRECTORY)
++            self._observe("directory_fsync", os.fsync, directory)
++        except BaseException as error:
++            self._fail("directory_fsync", error)
++        finally:
++            if directory is not None:
++                try:
++                    os.close(directory)
++                except BaseException as error:
++                    self._fail("directory_close", error)
++        if self.error is not None:
++            raise self.error
++        self.acknowledged_complete = True
++
++    def summary(self):
++        return {"schema": "hepta.independent-case-originals.v2",
++            "files": list(self.actual_files), "sequence": self.sequence,
++            "records": list(self.records), "blobs": list(self.blobs.values()),
++            "bytes": self.bytes, "pending_return": self.pending,
++            "recorded_returns": len(self.records),
++            "durably_retained_returns": len(self.records) if self.acknowledged_complete else 0,
++            "acknowledged_complete": self.acknowledged_complete,
++            "close_attempted": self.close_attempted, "errors": list(self.errors),
++            "timing": self.timing,
++            "timing_scope": "Independent channel only. JSON encode excludes plain traversal; append, fsync, close and readback are measured separately. No unmeasured wall residual is attributed.",
++            "not_the_tested_writer_ACK": True}
+--- v1/science/group_storage_success.py
++++ v2/science/group_storage_success.py
+@@ -2,6 +2,82 @@
+ import json
+ from pathlib import Path
+ from outer_support import record
++
++def validate_independent_originals(case, evidence):
++    """Validate every original byte and typed metadata record without NumPy."""
++    import hashlib
++    expected_files={"BYTES.raw","RETURNS.jsonl"}
++    files=evidence.get("files")
++    if (evidence.get("schema")!="hepta.independent-case-originals.v2"
++        or evidence.get("acknowledged_complete") is not True
++        or evidence.get("close_attempted") is not True or evidence.get("errors")!=[]
++        or evidence.get("pending_return") is not None
++        or type(files) is not list or {x.get("name") for x in files}!=expected_files
++        or len(files)!=2):
++        raise ValueError("Independent case originals must be closed and acknowledged")
++    content={}
++    for item in files:
++        if (set(item)!={"name","bytes","sha256"} or type(item["bytes"]) is not int
++            or not 0<=item["bytes"]<=32<<20):
++            raise ValueError("Bounded exact independent file descriptor")
++        path=case/"original_returns"/item["name"]
++        if record(path)!={k:item[k] for k in ("bytes","sha256")}:
++            raise ValueError("Independent original bytes differ")
++        content[item["name"]]=path.read_bytes()
++    if sum(len(x) for x in content.values())!=evidence.get("bytes") or evidence["bytes"]>32<<20:
++        raise ValueError("Independent evidence aggregate bound")
++    blobs=evidence.get("blobs");records=evidence.get("records")
++    if type(blobs) is not list or type(records) is not list:
++        raise ValueError("Complete original byte and return indices")
++    descriptors={};cursor=0
++    for blob in blobs:
++        if (type(blob) is not dict or set(blob)!={"name","offset","bytes","sha256"}
++            or blob["name"]!="BYTES.raw" or type(blob["offset"]) is not int
++            or type(blob["bytes"]) is not int or blob["offset"]!=cursor or blob["bytes"]<0
++            or blob["sha256"] in descriptors):
++            raise ValueError("Contiguous unique original byte index")
++        raw=content["BYTES.raw"][cursor:cursor+blob["bytes"]]
++        if len(raw)!=blob["bytes"] or hashlib.sha256(raw).hexdigest()!=blob["sha256"]:
++            raise ValueError("Original byte segment differs")
++        descriptors[blob["sha256"]]=blob;cursor+=blob["bytes"]
++    if cursor!=len(content["BYTES.raw"]):raise ValueError("Unindexed original byte tail")
++    def references(value,depth=0):
++        if depth>256:raise ValueError("Original evidence depth")
++        if type(value) is dict:
++            if value.get("name")=="BYTES.raw":
++                if descriptors.get(value.get("sha256"))!=value:raise ValueError("Original byte reference differs")
++            for child in value.values():references(child,depth+1)
++        elif type(value) is list:
++            for child in value:references(child,depth+1)
++    def pairs(items):
++        value={}
++        for key,item in items:
++            if key in value:raise ValueError("Duplicate original JSON key")
++            value[key]=item
++        return value
++    cursor=0
++    for sequence,item in enumerate(records,1):
++        if (type(item) is not dict or set(item)!={"sequence","label","name","offset","bytes","sha256"}
++            or item["name"]!="RETURNS.jsonl" or type(item["sequence"]) is not int
++            or item["sequence"]!=sequence or type(item["label"]) is not str
++            or type(item["offset"]) is not int or item["offset"]!=cursor
++            or type(item["bytes"]) is not int or not 0<item["bytes"]<=1<<20):
++            raise ValueError("Ordered complete return descriptor")
++        raw=content["RETURNS.jsonl"][cursor:cursor+item["bytes"]]
++        if (len(raw)!=item["bytes"] or not raw.endswith(b"\n")
++            or hashlib.sha256(raw).hexdigest()!=item["sha256"]):
++            raise ValueError("Complete returned metadata differs")
++        value=json.loads(raw,object_pairs_hook=pairs,
++            parse_constant=lambda _:(_ for _ in ()).throw(ValueError("Nonfinite original JSON")))
++        if set(value)!={"sequence","label","value"} or value["sequence"]!=sequence or value["label"]!=item["label"]:
++            raise ValueError("Original sequence or label differs")
++        references(value["value"]);cursor+=item["bytes"]
++    if (cursor!=len(content["RETURNS.jsonl"]) or len(records)!=evidence.get("sequence")
++        or len(records)!=evidence.get("recorded_returns")
++        or len(records)!=evidence.get("durably_retained_returns")):
++        raise ValueError("Partial return tail cannot satisfy the case gate")
++
++
+ 
+ def validate(root,protocol,source_files,source_sha,commit,input_pin):
+     root=Path(root)
+@@ -11,10 +87,12 @@
+     if (process.get("status")!="PASSED" or process.get("science_returned_passed") is not True
+         or process.get("error") is not None or process.get("finalization_errors")!=[]
+         or after!={"files":source_files,"unchanged":True}
+-        or result.get("schema")!="hepta.initial-law.group-commit-pure-qualification.v4"
++        or result.get("schema")!="hepta.initial-law.group-commit-pure-qualification.v4r2"
+         or result.get("source_manifest_sha256")!=source_sha or result.get("published_commit")!=commit
+         or result.get("input_binding")!=input_pin or result.get("passed") is not True
+-        or result.get("new_model_calls")!=0 or result.get("old_qualification_replays")!=0
++        or result.get("new_model_calls")!=0 or result.get("old_pure8_replayed") is not False
++        or result.get("original_partial_cases_reexecuted")!=6
++        or result.get("new_case_executions")!=10 or result.get("two_producer_case_executions")!=16
+         or result.get("old_per_tick_durable_semantics_inherited") is not False):
+         raise ValueError("Complete fixed pure source/process gate")
+     rows=result.get("cases")
+@@ -25,6 +103,13 @@
+         or result.get("group_frame_limit")!=32 or result.get("group_byte_limit")!=8<<20
+         or result.get("original_maximum_frame_bytes")!=(64<<20)-1):
+         raise ValueError("Exact returned counters and group bounds")
++    index=json.loads((root/"CASE_REPORT_INDEX.json").read_bytes())
++    expected_index=[{"case":row["case"],"name":"cases/"+row["case"]+"/RETURN_BEFORE_ASSERT.json",
++        **record(root/"cases"/row["case"]/"RETURN_BEFORE_ASSERT.json")} for row in rows]
++    if index!={"schema":"hepta.single-case-report-index.v2","reports":expected_index}:
++        raise ValueError("Complete single-original case report index")
++    timing=json.loads((root/"HARNESS_TIMING.json").read_bytes())
++    if set(timing.get("case_reports",{}))!=set(protocol["cases"]):raise ValueError("Actual case report timing coverage")
+     for row in rows:
+         name=row["case"];case=root/"cases"/name
+         if (row.get("candidate_pass") is not True or row.get("unexpected_error") is not None
+@@ -33,19 +118,10 @@
+             or row.get("expected_counts")!=protocol["expected_case_counts"][name]
+             or set(row.get("checks",{}))!=set(protocol["required_checks"][name])
+             or any(value is not True for value in row["checks"].values())
+-            or json.loads((root/("CASE_"+name+"_RETURN_BEFORE_ASSERT.json")).read_bytes())!=row
++            or row.get("independent_evidence_error") is not None
+             or json.loads((case/"RETURN_BEFORE_ASSERT.json").read_bytes())!=row):
+             raise ValueError("Retained actual case/check/count differs: "+name)
+-        evidence=row["independent_originals"];files=evidence["files"]
+-        if len({x["name"] for x in files})!=len(files):raise ValueError("Duplicate independent original")
+-        for original in files:
+-            if (type(original) is not dict or set(original)!={"name","bytes","sha256"}
+-                or type(original["name"]) is not str or Path(original["name"]).name!=original["name"]
+-                or record(case/"original_returns"/original["name"])!={k:original[k] for k in ("bytes","sha256")}):
+-                raise ValueError("Independent complete literal originals differ")
+-        if (sum(x["bytes"] for x in files)!=evidence["bytes"]
+-            or sum(x["name"].startswith("return_") for x in files)!=evidence["sequence"]):
+-            raise ValueError("Independent raw-prefix accounting differs")
++        validate_independent_originals(case,row["independent_originals"])
+         if row.get("expected_error")!=protocol["expected_case_errors"][name]:
+             raise ValueError("Fixed injected error differs")
+         failed=name in protocol["expected_failed_closes"]
+--- v1/science/qualify_group_commit.py
++++ v2/science/qualify_group_commit.py
+@@ -22,44 +22,7 @@
+     def __init__(self,a):self.a=a
+     def arrays(self):return (self.a,)
+ 
+-class Originals:
+-    """Independent evidence channel, outside the deliberately faulty log."""
+-    def __init__(self,root):
+-        self.root=Path(root);self.root.mkdir(exist_ok=False)
+-        self.sequence=0;self.files={};self.bytes=0
+-    def blob(self,raw):
+-        if type(raw) is not bytes:raise TypeError("Immutable literal evidence")
+-        digest=hashlib.sha256(raw).hexdigest();name="bytes_"+digest+".raw"
+-        if name not in self.files:
+-            if self.bytes+len(raw)>32<<20:raise RuntimeError("Independent evidence byte bound")
+-            write_complete(self.root/name,raw)
+-            self.files[name]={"name":name,"bytes":len(raw),"sha256":digest};self.bytes+=len(raw)
+-        elif self.files[name]["bytes"]!=len(raw):raise OSError("Literal content identity differs")
+-        return dict(self.files[name])
+-    def plain(self,x,depth=0):
+-        if depth>256:raise ValueError("Literal evidence depth")
+-        if x is None or type(x) in (bool,int,str):return x
+-        if type(x) is float:return {"float_hex":x.hex(),"F64_le":struct.pack("<d",x).hex()}
+-        if type(x) is bytes:return {"original_bytes":self.blob(x)}
+-        if type(x) is np.ndarray:
+-            return {"dtype":x.dtype.str,"shape":list(x.shape),"original":self.blob(x.tobytes(order="C"))}
+-        if isinstance(x,Path):return {"original_path":str(x)}
+-        if type(x) in (tuple,list):return {"kind":type(x).__name__,"items":[self.plain(v,depth+1) for v in x]}
+-        if type(x) is dict:return {"kind":"dict","items":[[self.plain(k,depth+1),self.plain(v,depth+1)] for k,v in x.items()]}
+-        raise TypeError("Unsupported literal evidence type: "+str(type(x)))
+-    def save(self,label,value):
+-        # Complete returns are saved before inspection, without a deadline gate.
+-        self.sequence+=1;raw=encoded({"sequence":self.sequence,"label":label,"value":self.plain(value)})
+-        if len(raw)>1<<20 or self.bytes+len(raw)>32<<20:raise RuntimeError("Literal metadata bound")
+-        name="return_%06d.json"%self.sequence;write_complete(self.root/name,raw);self.bytes+=len(raw)
+-        self.files[name]={"name":name,"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest()}
+-    def observe(self,label,function,*args,**kwargs):
+-        value=error=None
+-        try:value=function(*args,**kwargs)
+-        except BaseException as caught:error=caught
+-        self.save(label,{"returned":error is None,"value":value,"error":None if error is None else
+-            {"type":type(error).__name__,"message":str(error),"traceback":traceback.format_exception(error)}})
+-        return value,error
++from case_originals import Originals
+ 
+ def _arrays(row):
+     return [np.load(io.BytesIO(raw),allow_pickle=False) for raw in row["array_bytes"].values()]
+@@ -334,25 +297,44 @@
+             else:checks,_,expected_error=boundary_case(label,store,keep,a,context)
+         except BaseException as error:
+             unexpected={"type":type(error).__name__,"message":str(error),"traceback":traceback.format_exception(error)}
+-            keep.save("unexpected_case_error",unexpected)
++            try:keep.save("unexpected_case_error",unexpected)
++            except BaseException as retention_error:
++                unexpected["original_retention_error"]={"type":type(retention_error).__name__,"message":str(retention_error)}
+         finally:
+             if not store.close_attempted:
+-                _,closed=keep.observe("finally_close",store.close)
++                try:_,closed=keep.observe("finally_close",store.close)
++                except BaseException as retention_error:
++                    closed=store.close_error
++                    if unexpected is None:unexpected={"type":type(retention_error).__name__,"message":str(retention_error)}
+             else:closed=store.close_error
+             close_error=None if closed is None else {"type":type(closed).__name__,"message":str(closed)}
+             meter=context["meter"];counts=observed_counts(store,meter)
+             expected=dict(zip(FIELDS,EXPECTED_ROWS[label]));final=_state(store,meter)
+-            keep.save("final_actual_counts_before_assert",{"actual":counts,"expected":expected,"state":final})
++            evidence_error=None
++            try:keep.save("final_actual_counts_before_assert",{"actual":counts,"expected":expected,"state":final})
++            except BaseException as retention_error:
++                evidence_error={"type":type(retention_error).__name__,"message":str(retention_error)}
++            # Independent data close is not the writer-under-test ACK. It is one-shot,
++            # and all bytes are synced/read back before the case can be accepted.
++            try:keep.close()
++            except BaseException as retention_error:
++                if evidence_error is None:evidence_error={"type":type(retention_error).__name__,"message":str(retention_error)}
+             checks["exact_preregistered_counts"]=counts==expected
+             checks["expected_close_status"]=(close_error is not None and close_error["type"]=="OSError"
+                 if label in FAULT_CASES else close_error is None)
+-            good=unexpected is None and bool(checks) and all(type(x) is bool and x for x in checks.values())
++            good=(unexpected is None and evidence_error is None and keep.acknowledged_complete
++                and bool(checks) and all(type(x) is bool and x for x in checks.values()))
+             report={"case":label,"checks":checks,"candidate_pass":good,
+                 "actual_counts":counts,"expected_counts":expected,"actual_final_state":final,
+                 "expected_error":expected_error,"unexpected_error":unexpected,"close_error":close_error,
+-                "independent_originals":{"files":list(keep.files.values()),"sequence":keep.sequence,"bytes":keep.bytes},
++                "independent_originals":keep.summary(),"independent_evidence_error":evidence_error,
+                 "no_model_import_or_call":True,"old_pure8_replayed":False}
+-            write_complete(case/"RETURN_BEFORE_ASSERT.json",encoded(report));retain_case(label,report)
++            original=encoded(report);started=time.monotonic();cpu=time.process_time()
++            write_complete(case/"RETURN_BEFORE_ASSERT.json",original)
++            report_io={"wall_seconds":time.monotonic()-started,"cpu_seconds":time.process_time()-cpu,
++                "bytes":len(original),"sha256":hashlib.sha256(original).hexdigest(),
++                "scope":"One canonical full report: write + fsync + complete readback"}
++            retain_case(label,report,report_io)
+         reports.append(report)
+         if not good:raise AssertionError("Fixed group storage case failed: "+label)
+     totals={key:sum(r["actual_counts"][key] for r in reports) for key in FIELDS}
+@@ -362,8 +344,10 @@
+         if meter is not None:
+             for actual in meter["calls"].values():
+                 for key,count in actual.items():calls[key]+=count
+-    return {"schema":"hepta.initial-law.group-commit-pure-qualification.v4","passed":len(reports)==10,
++    return {"schema":"hepta.initial-law.group-commit-pure-qualification.v4r2","passed":len(reports)==10,
+         "cases":reports,"actual_count_totals":totals,"actual_literal_call_totals":calls,
+-        "new_model_calls":0,"old_qualification_replays":0,"group_frame_limit":GROUP_FRAMES,
++        "new_model_calls":0,"old_pure8_replayed":False,
++        "original_partial_cases_reexecuted":6,"new_case_executions":len(reports),
++        "two_producer_case_executions":6+len(reports),"group_frame_limit":GROUP_FRAMES,
+         "group_byte_limit":GROUP_BYTES,"original_maximum_frame_bytes":MAX_PACK,
+         "actual_group_sync_is_not_total_process_fsync":True,"old_per_tick_durable_semantics_inherited":False}
+--- v1/science/run_group_storage.py
++++ v2/science/run_group_storage.py
+@@ -1,4 +1,4 @@
+-"""Ten new group-commit literal cases; complete originals, zero model calls."""
++"""Ten group-commit literal cases under the revised independent harness; complete originals, zero model calls."""
+ import time
+ ENTERED=time.monotonic()
+ import argparse
+@@ -17,7 +17,7 @@
+ from natural400_identity import sources,hex_id
+ 
+ MODULES=("n4_fraction","n4_return_pack","n4_retention","n4_return_reader",
+-    "n4_meter","qualify_group_commit")
++    "n4_meter","case_originals","qualify_group_commit")
+ 
+ def main():
+     parser=argparse.ArgumentParser()
+@@ -32,12 +32,12 @@
+     errors=[];error=None;passed_kernel=False;store=meter=patch=None;environment=None;env_output=None
+     setup={"environment_returned":False,"numerical_imports_returned":False,
+            "pure_case_reports_retained":0}
+-    policy=None;result=None;runtime=None
++    policy=None;result=None;runtime=None;reports=[];report_index=[];harness_timing={"case_reports":{}}
+     try:
+         hex_id(args.published_commit,40);hex_id(args.input_binding_sha256,64)
+         source_files=sources(source,"SOURCE_MANIFEST.json",args.source_manifest)
+         protocol=json.loads((source/"PROTOCOL.json").read_bytes())
+-        if protocol.get("schema")!="hepta.initial-law.group-storage-protocol.v1":
++        if protocol.get("schema")!="hepta.initial-law.group-storage-protocol.v2":
+             raise ValueError("Frozen new numerical profile")
+         policy=protocol["resources"]
+         resource.setrlimit(resource.RLIMIT_AS,(policy["child_address_space_bytes"],)*2)
+@@ -58,7 +58,7 @@
+         from checked_io import write_bytes
+         write_bytes(out/"INPUT_BINDING.original.json",raw)
+         binding=json.loads(raw)
+-        if (binding.get("schema")!="hepta.initial-law.group-storage-input.v1"
++        if (binding.get("schema")!="hepta.initial-law.group-storage-input.v2"
+             or binding.get("source_manifest_sha256")!=args.source_manifest
+             or binding.get("source_commit")!=args.published_commit
+             or binding.get("execution_authorized") is not True):
+@@ -85,11 +85,19 @@
+             raise ValueError("Frozen actual numerical module origin")
+         remaining=ENTERED+policy["work_seconds"]-time.monotonic()
+         if remaining<=0:raise TimeoutError("Work budget exhausted before first model")
+-        reports=[]
+-        def retain_case(name,value):
+-            write_json(out/("CASE_"+name+"_RETURN_BEFORE_ASSERT.json"),value)
+-            reports.append(name)
+-            setup["pure_case_reports_retained"]+=1
++        def retain_case(name,value,report_io):
++            # The qualifier has already written/fsynced/read back this exact full
++            # report. Verify that single original; do not write a second copy.
++            path=out/"cases"/name/"RETURN_BEFORE_ASSERT.json"
++            started=time.monotonic();cpu=time.process_time()
++            actual=path.read_bytes();expected=modules["n4_retention"].encoded(value)
++            if actual!=expected or record(path)!={k:report_io[k] for k in ("bytes","sha256")}:
++                raise ValueError("Single full case report differs")
++            harness_timing["case_reports"][name]={"write_sync_readback":report_io,
++                "caller_verify":{"wall_seconds":time.monotonic()-started,"cpu_seconds":time.process_time()-cpu}}
++            report_index.append({"case":name,"name":"cases/"+name+"/RETURN_BEFORE_ASSERT.json",
++                "bytes":report_io["bytes"],"sha256":report_io["sha256"]})
++            reports.append(name);setup["pure_case_reports_retained"]+=1
+             if time.monotonic()>=ENTERED+policy["work_seconds"]:
+                 raise TimeoutError("Pure work boundary after completed case retention")
+         result=modules["qualify_group_commit"].run(out/"cases",retain_case,deadline=ENTERED+policy["work_seconds"])
+@@ -98,11 +106,13 @@
+             "input_binding":record(out/"INPUT_BINDING.original.json"),
+             "setup_actual":dict(setup),"work_wall_seconds":time.monotonic()-ENTERED,
+             "environment_input":record(source/"ENVIRONMENT_INPUT.json"),
+-            "no_old_scientific_qualification_replay":True}
++            "no_dense_or_encoder_model_execution":True}
+         write_json(out/"RESULT.json",result)
+         if (result.get("passed") is not True or [r["case"] for r in result["cases"]]!=protocol["cases"]
+             or reports!=protocol["cases"] or setup["pure_case_reports_retained"]!=10
+-            or result.get("new_model_calls")!=0 or result.get("old_qualification_replays")!=0):
++            or result.get("new_model_calls")!=0 or result.get("old_pure8_replayed") is not False
++            or result.get("original_partial_cases_reexecuted")!=6
++            or result.get("new_case_executions")!=10 or result.get("two_producer_case_executions")!=16):
+             raise ValueError("Complete fixed ten pure reports")
+         passed_kernel=True
+     except BaseException as caught:
+@@ -135,6 +145,10 @@
+         try:write_json(out/"ACTUAL_COUNTS.json",{"setup":dict(setup),"counts":counts,
+             "null_means_not_observed":True,"planned_counts_are_not_actual_counts":True})
+         except BaseException as e:report_error(errors,"counts",e)
++        try:write_json(out/"CASE_REPORT_INDEX.json",{"schema":"hepta.single-case-report-index.v2","reports":report_index})
++        except BaseException as e:report_error(errors,"case_report_index",e)
++        try:write_json(out/"HARNESS_TIMING.json",harness_timing)
++        except BaseException as e:report_error(errors,"harness_timing",e)
+         usage=resource.getrusage(resource.RUSAGE_SELF)
+         process={"status":"PASSED" if passed_kernel and error is None and not errors else "FAILED",
+             "science_returned_passed":passed_kernel,"error":error,"finalization_errors":list(errors),
+@@ -151,7 +165,7 @@
+                  "total_wall_seconds":time.monotonic()-ENTERED,"actual_process_exit_is_authoritative":True}
+         try:write_json(out.parent/(out.name+".RECEIPT.json"),receipt)
+         except BaseException as e:report_error(errors,"receipt",e);passed=False
+-        try:write_all(1,(json.dumps({"passed":passed,"schema":"hepta.initial-law.group-storage-first.v1",
++        try:write_all(1,(json.dumps({"passed":passed,"schema":"hepta.initial-law.group-storage-first.v2",
+             "archive":archive,"error":error,"finalization_errors":errors},sort_keys=True)+"\n").encode())
+         except BaseException as e:report_error(errors,"stdout",e);passed=False
+     return 0 if passed and not errors else 1
+--- v1/executor/EXECUTION_PLAN.json
++++ v2/executor/EXECUTION_PLAN.json
+@@ -16,7 +16,7 @@
+     "science_zip_cap_bytes": 134217728,
+     "work_seconds": 180
+   },
+-  "schema": "hepta.initial-law.group-storage-execution.v1",
++  "schema": "hepta.initial-law.group-storage-execution.v2",
+   "science_entry": "run_group_storage.py",
+-  "source_manifest_sha256": "4721f03bbe4e4f62d18531eaf680651a6992127b30ee281dce098f891c14cf69"
++  "source_manifest_sha256": "cc09f8d002d8a9b708e64074d50ab840c2fca9e381253d80a2512eeb574df162"
+ }
+--- v1/executor/EXECUTOR_MANIFEST.json
++++ v2/executor/EXECUTOR_MANIFEST.json
+@@ -2,19 +2,19 @@
+   "files": {
+     "EXECUTION_PLAN.json": {
+       "bytes": 831,
+-      "sha256": "ca73f778e1b8d20767f4a3134f09913260ccb4c25ca184f478bf0d70f6915cd9"
++      "sha256": "7c1a672c06e0ba0b70401e8990549e9625ac19297bab52601f625a21202d7e56"
+     },
+     "checked_io.py": {
+       "bytes": 1306,
+       "sha256": "cf126a27e0f37453c0aa35fcb4568e100514c3eab722c01a899f32504a9ff099"
+     },
+     "execute_group_storage.py": {
+-      "bytes": 9850,
+-      "sha256": "c209a913881df890db752bd9b44638fed44071ac6dd9c8affaead54911d5eb2d"
++      "bytes": 9872,
++      "sha256": "946b2419867d117e95d864075b7e4f67c90f852bbaa202cb19f41a4e55e3d05c"
+     },
+     "group_storage_success.py": {
+-      "bytes": 11521,
+-      "sha256": "2f89b6c0b337c98cde28b518df62f3bed000f278e6261799695096ec24f4b492"
++      "bytes": 15953,
++      "sha256": "e0fa8a1635001f9e25de69d36e18ffa0fcf3357abce5c87be9f95e77cb9f4446"
+     },
+     "natural400_identity.py": {
+       "bytes": 2837,
+--- v1/executor/execute_group_storage.py
++++ v2/executor/execute_group_storage.py
+@@ -1,4 +1,4 @@
+-"""Stdlib supervisor for exactly ten new group storage cases; zero model calls."""
++"""Stdlib supervisor for exactly ten group storage cases under the revised harness; zero model calls."""
+ import time
+ ENTERED=time.monotonic()
+ import argparse
+@@ -37,10 +37,10 @@
+         ef=sources(executor,"EXECUTOR_MANIFEST.json",args.executor_manifest)
+         plan=json.loads((executor/"EXECUTION_PLAN.json").read_bytes())
+         protocol=json.loads((source/"PROTOCOL.json").read_bytes());policy=protocol["resources"]
+-        if (plan.get("schema")!="hepta.initial-law.group-storage-execution.v1"
++        if (plan.get("schema")!="hepta.initial-law.group-storage-execution.v2"
+             or plan.get("source_manifest_sha256")!=args.source_manifest
+             or plan.get("resources")!=policy
+-            or protocol.get("schema")!="hepta.initial-law.group-storage-protocol.v1"
++            or protocol.get("schema")!="hepta.initial-law.group-storage-protocol.v2"
+             or plan.get("science_entry")!="run_group_storage.py"):
+             raise ValueError("Same new profile, complete plan and resource identity")
+         raw=args.publication.read_bytes()
+@@ -54,7 +54,7 @@
+         if len(raw)>65536 or hashlib.sha256(raw).hexdigest()!=args.input_binding_sha256:
+             raise ValueError("Actual root input binding")
+         binding=json.loads(raw)
+-        if (binding.get("schema")!="hepta.initial-law.group-storage-input.v1"
++        if (binding.get("schema")!="hepta.initial-law.group-storage-input.v2"
+             or binding.get("source_manifest_sha256")!=args.source_manifest
+             or binding.get("source_commit")!=args.published_commit
+             or binding.get("execution_authorized") is not True):
+--- v1/executor/group_storage_success.py
++++ v2/executor/group_storage_success.py
+@@ -2,6 +2,82 @@
+ import json
+ from pathlib import Path
+ from outer_support import record
++
++def validate_independent_originals(case, evidence):
++    """Validate every original byte and typed metadata record without NumPy."""
++    import hashlib
++    expected_files={"BYTES.raw","RETURNS.jsonl"}
++    files=evidence.get("files")
++    if (evidence.get("schema")!="hepta.independent-case-originals.v2"
++        or evidence.get("acknowledged_complete") is not True
++        or evidence.get("close_attempted") is not True or evidence.get("errors")!=[]
++        or evidence.get("pending_return") is not None
++        or type(files) is not list or {x.get("name") for x in files}!=expected_files
++        or len(files)!=2):
++        raise ValueError("Independent case originals must be closed and acknowledged")
++    content={}
++    for item in files:
++        if (set(item)!={"name","bytes","sha256"} or type(item["bytes"]) is not int
++            or not 0<=item["bytes"]<=32<<20):
++            raise ValueError("Bounded exact independent file descriptor")
++        path=case/"original_returns"/item["name"]
++        if record(path)!={k:item[k] for k in ("bytes","sha256")}:
++            raise ValueError("Independent original bytes differ")
++        content[item["name"]]=path.read_bytes()
++    if sum(len(x) for x in content.values())!=evidence.get("bytes") or evidence["bytes"]>32<<20:
++        raise ValueError("Independent evidence aggregate bound")
++    blobs=evidence.get("blobs");records=evidence.get("records")
++    if type(blobs) is not list or type(records) is not list:
++        raise ValueError("Complete original byte and return indices")
++    descriptors={};cursor=0
++    for blob in blobs:
++        if (type(blob) is not dict or set(blob)!={"name","offset","bytes","sha256"}
++            or blob["name"]!="BYTES.raw" or type(blob["offset"]) is not int
++            or type(blob["bytes"]) is not int or blob["offset"]!=cursor or blob["bytes"]<0
++            or blob["sha256"] in descriptors):
++            raise ValueError("Contiguous unique original byte index")
++        raw=content["BYTES.raw"][cursor:cursor+blob["bytes"]]
++        if len(raw)!=blob["bytes"] or hashlib.sha256(raw).hexdigest()!=blob["sha256"]:
++            raise ValueError("Original byte segment differs")
++        descriptors[blob["sha256"]]=blob;cursor+=blob["bytes"]
++    if cursor!=len(content["BYTES.raw"]):raise ValueError("Unindexed original byte tail")
++    def references(value,depth=0):
++        if depth>256:raise ValueError("Original evidence depth")
++        if type(value) is dict:
++            if value.get("name")=="BYTES.raw":
++                if descriptors.get(value.get("sha256"))!=value:raise ValueError("Original byte reference differs")
++            for child in value.values():references(child,depth+1)
++        elif type(value) is list:
++            for child in value:references(child,depth+1)
++    def pairs(items):
++        value={}
++        for key,item in items:
++            if key in value:raise ValueError("Duplicate original JSON key")
++            value[key]=item
++        return value
++    cursor=0
++    for sequence,item in enumerate(records,1):
++        if (type(item) is not dict or set(item)!={"sequence","label","name","offset","bytes","sha256"}
++            or item["name"]!="RETURNS.jsonl" or type(item["sequence"]) is not int
++            or item["sequence"]!=sequence or type(item["label"]) is not str
++            or type(item["offset"]) is not int or item["offset"]!=cursor
++            or type(item["bytes"]) is not int or not 0<item["bytes"]<=1<<20):
++            raise ValueError("Ordered complete return descriptor")
++        raw=content["RETURNS.jsonl"][cursor:cursor+item["bytes"]]
++        if (len(raw)!=item["bytes"] or not raw.endswith(b"\n")
++            or hashlib.sha256(raw).hexdigest()!=item["sha256"]):
++            raise ValueError("Complete returned metadata differs")
++        value=json.loads(raw,object_pairs_hook=pairs,
++            parse_constant=lambda _:(_ for _ in ()).throw(ValueError("Nonfinite original JSON")))
++        if set(value)!={"sequence","label","value"} or value["sequence"]!=sequence or value["label"]!=item["label"]:
++            raise ValueError("Original sequence or label differs")
++        references(value["value"]);cursor+=item["bytes"]
++    if (cursor!=len(content["RETURNS.jsonl"]) or len(records)!=evidence.get("sequence")
++        or len(records)!=evidence.get("recorded_returns")
++        or len(records)!=evidence.get("durably_retained_returns")):
++        raise ValueError("Partial return tail cannot satisfy the case gate")
++
++
+ 
+ def validate(root,protocol,source_files,source_sha,commit,input_pin):
+     root=Path(root)
+@@ -11,10 +87,12 @@
+     if (process.get("status")!="PASSED" or process.get("science_returned_passed") is not True
+         or process.get("error") is not None or process.get("finalization_errors")!=[]
+         or after!={"files":source_files,"unchanged":True}
+-        or result.get("schema")!="hepta.initial-law.group-commit-pure-qualification.v4"
++        or result.get("schema")!="hepta.initial-law.group-commit-pure-qualification.v4r2"
+         or result.get("source_manifest_sha256")!=source_sha or result.get("published_commit")!=commit
+         or result.get("input_binding")!=input_pin or result.get("passed") is not True
+-        or result.get("new_model_calls")!=0 or result.get("old_qualification_replays")!=0
++        or result.get("new_model_calls")!=0 or result.get("old_pure8_replayed") is not False
++        or result.get("original_partial_cases_reexecuted")!=6
++        or result.get("new_case_executions")!=10 or result.get("two_producer_case_executions")!=16
+         or result.get("old_per_tick_durable_semantics_inherited") is not False):
+         raise ValueError("Complete fixed pure source/process gate")
+     rows=result.get("cases")
+@@ -25,6 +103,13 @@
+         or result.get("group_frame_limit")!=32 or result.get("group_byte_limit")!=8<<20
+         or result.get("original_maximum_frame_bytes")!=(64<<20)-1):
+         raise ValueError("Exact returned counters and group bounds")
++    index=json.loads((root/"CASE_REPORT_INDEX.json").read_bytes())
++    expected_index=[{"case":row["case"],"name":"cases/"+row["case"]+"/RETURN_BEFORE_ASSERT.json",
++        **record(root/"cases"/row["case"]/"RETURN_BEFORE_ASSERT.json")} for row in rows]
++    if index!={"schema":"hepta.single-case-report-index.v2","reports":expected_index}:
++        raise ValueError("Complete single-original case report index")
++    timing=json.loads((root/"HARNESS_TIMING.json").read_bytes())
++    if set(timing.get("case_reports",{}))!=set(protocol["cases"]):raise ValueError("Actual case report timing coverage")
+     for row in rows:
+         name=row["case"];case=root/"cases"/name
+         if (row.get("candidate_pass") is not True or row.get("unexpected_error") is not None
+@@ -33,19 +118,10 @@
+             or row.get("expected_counts")!=protocol["expected_case_counts"][name]
+             or set(row.get("checks",{}))!=set(protocol["required_checks"][name])
+             or any(value is not True for value in row["checks"].values())
+-            or json.loads((root/("CASE_"+name+"_RETURN_BEFORE_ASSERT.json")).read_bytes())!=row
++            or row.get("independent_evidence_error") is not None
+             or json.loads((case/"RETURN_BEFORE_ASSERT.json").read_bytes())!=row):
+             raise ValueError("Retained actual case/check/count differs: "+name)
+-        evidence=row["independent_originals"];files=evidence["files"]
+-        if len({x["name"] for x in files})!=len(files):raise ValueError("Duplicate independent original")
+-        for original in files:
+-            if (type(original) is not dict or set(original)!={"name","bytes","sha256"}
+-                or type(original["name"]) is not str or Path(original["name"]).name!=original["name"]
+-                or record(case/"original_returns"/original["name"])!={k:original[k] for k in ("bytes","sha256")}):
+-                raise ValueError("Independent complete literal originals differ")
+-        if (sum(x["bytes"] for x in files)!=evidence["bytes"]
+-            or sum(x["name"].startswith("return_") for x in files)!=evidence["sequence"]):
+-            raise ValueError("Independent raw-prefix accounting differs")
++        validate_independent_originals(case,row["independent_originals"])
+         if row.get("expected_error")!=protocol["expected_case_errors"][name]:
+             raise ValueError("Fixed injected error differs")
+         failed=name in protocol["expected_failed_closes"]

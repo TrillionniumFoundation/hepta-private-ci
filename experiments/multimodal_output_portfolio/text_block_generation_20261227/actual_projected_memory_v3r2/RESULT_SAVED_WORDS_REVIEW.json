@@ -1,0 +1,112 @@
+{
+  "passed": true,
+  "complete_RESULT_sha256": "616e634dd93cbe88a8cc756d26765d6b6baf74d8224ab5874cb7d5e0dbb2e422",
+  "full_payload_hashes_checked": 96,
+  "objectives": {
+    "base_static": {
+      "recursive_ndu": 0.7061913627944769,
+      "external_ce": 0.7061913627944769,
+      "recursive_ndu_word": "3a70fda01e99e63f",
+      "external_ce_word": "3a70fda01e99e63f"
+    },
+    "shared_T_dynamic": {
+      "recursive_ndu": 0.8772577978871381,
+      "external_ce": 0.9503842590026772,
+      "recursive_ndu_word": "72c202f27e12ec3f",
+      "external_ce_word": "1497e13f8c69ee3f"
+    },
+    "shared_T_static": {
+      "recursive_ndu": 0.9569392552150624,
+      "external_ce": 0.9569392552150623,
+      "recursive_ndu_word": "8608ad123f9fee3f",
+      "external_ce_word": "8508ad123f9fee3f"
+    },
+    "strong_direct_T": {
+      "recursive_ndu": 0.9569392552150624,
+      "external_ce": 0.9569392552150623,
+      "recursive_ndu_word": "8608ad123f9fee3f",
+      "external_ce_word": "8508ad123f9fee3f"
+    },
+    "zero_T_dynamic": {
+      "recursive_ndu": 0.6515740961859326,
+      "external_ce": 0.6991491894120657,
+      "recursive_ndu_word": "444241ebb1d9e43f",
+      "external_ce_word": "6797f11e6e5fe63f"
+    },
+    "zero_T_static": {
+      "recursive_ndu": 0.705691362794477,
+      "external_ce": 0.7056913627944769,
+      "recursive_ndu_word": "d0b3880d0695e63f",
+      "external_ce_word": "cfb3880d0695e63f"
+    }
+  },
+  "shared_and_Direct_roots": [
+    {
+      "ordinal": 0,
+      "all_four_payloads_identical": true,
+      "actual_text": "open tap",
+      "text_quality": {
+        "denominator": "1",
+        "numerator": "1"
+      },
+      "joint_quality": {
+        "denominator": "52774947532800000",
+        "numerator": "50882671918531207"
+      }
+    },
+    {
+      "ordinal": 1,
+      "all_four_payloads_identical": true,
+      "actual_text": "turn on tap",
+      "text_quality": {
+        "denominator": "1",
+        "numerator": "1"
+      },
+      "joint_quality": {
+        "denominator": "17591649177600000",
+        "numerator": "17111787382994777"
+      }
+    }
+  ],
+  "static_Direct_ties_shared_T_words": true,
+  "static_minus_dynamic_saved_real_gap": {
+    "numerator": "179426690765189",
+    "denominator": "2251799813685248"
+  },
+  "selected_global_mode": "shared_T_static",
+  "fixed_tie_order": [
+    "base_static",
+    "zero_T_static",
+    "zero_T_dynamic",
+    "shared_T_static",
+    "shared_T_dynamic",
+    "strong_direct_T"
+  ],
+  "proposals": {
+    "shared_T": {
+      "constraints": 3720,
+      "minimum_exact_margin": {
+        "denominator": "20282409603651670423947251286016",
+        "numerator": "1260181288071923464509637076471"
+      },
+      "same_parameter_capacity": 6392,
+      "fallback_to_zero": false,
+      "supported": true
+    },
+    "strong_direct_T": {
+      "constraints": 744,
+      "minimum_exact_margin": {
+        "denominator": "9007199254740992",
+        "numerator": "876962392142609"
+      },
+      "same_parameter_capacity": 6392,
+      "fallback_to_zero": false,
+      "supported": true
+    }
+  },
+  "static_selection_is_not_strict_advantage_over_Direct": true,
+  "data_scope": "two already exposed development inputs",
+  "new_model_native_codec_score_target_source_calls": 0,
+  "independent_typed_graph_and_full_archive_consumer_still_required": true,
+  "IEEE_global_optimality_or_unseen_quality_claimed": false
+}

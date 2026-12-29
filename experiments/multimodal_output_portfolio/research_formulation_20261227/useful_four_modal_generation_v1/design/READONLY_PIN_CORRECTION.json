@@ -1,0 +1,18 @@
+{
+  "corrected_source_sha256": "5235aa67338f26b92a773d4838803f40738d4a9cdccc23c3390fdc4613010336",
+  "exit_code": 1,
+  "failed_local_tool_chunk": "72aabd",
+  "failed_source_sha256": "f82650304eb6a7d45166dc28c0f5a1bc84b0daf89f3e26760956aeabfbdf63c6",
+  "failed_stage": "complete input SHA before any comparison",
+  "inspection_failure_also_preserved": {
+    "error": "KeyError: fee during bounded JSON schema inspection; actual key is fees; no data mutation or scientific call",
+    "exit_code": 1,
+    "local_tool_chunk": "f4c12b"
+  },
+  "new_science_runs": 0,
+  "schema": "ndu.readonly.algebra.source-pin-correction.v1",
+  "sole_change": "Correct copied digest one nibble b->d; original byte file untouched; exact expected digest confirmed in original readonly FILE_MANIFEST, READBACK_RESULT and FINAL_HANDOFF. No mathematical predicate, data value or tolerance change.",
+  "source_original_kept": true,
+  "stderr": "Traceback (most recent call last):\n  File \"/workspace/scratch/29c21622cfa1/ndu_four_modal_useful_generation_design_v1/verify_saved_monotonic_premises.py\", line 56, in <module>\n    old, old_pin = read(OLD, 'old')\n                   ^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/29c21622cfa1/ndu_four_modal_useful_generation_design_v1/verify_saved_monotonic_premises.py\", line 24, in read\n    raise ValueError('Complete immutable saved input: ' + name)\nValueError: Complete immutable saved input: old\n",
+  "stdout": ""
+}

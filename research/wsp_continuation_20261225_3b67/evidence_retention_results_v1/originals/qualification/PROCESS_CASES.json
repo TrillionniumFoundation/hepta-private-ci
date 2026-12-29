@@ -1,0 +1,136 @@
+{
+  "Popen_attempts": 4,
+  "cases": [
+    {
+      "error": null,
+      "name": "exited_zero",
+      "returned_to_caller": true,
+      "terminal": {
+        "automatic_restarts": 0,
+        "child_launched": true,
+        "cleanup": {},
+        "confirmation_scope": "owned Popen child reaped; no claim about a hostile detached descendant",
+        "error": null,
+        "exit_code": 0,
+        "output_complete": true,
+        "schema": "hepta.wsp-record-replay-child-retention.v1",
+        "state": "exited_zero",
+        "stderr": {
+          "bytes": 15,
+          "sha256": "4ce63c3ec0c58f5f447602446652ca01ad1046c84b96e86377e291976ac157e1"
+        },
+        "stdout": {
+          "bytes": 16,
+          "sha256": "531e5d30bf34bff1a0df29205b85b693ed129c19f8e0a466ba67bba01b5b51fc"
+        },
+        "termination_confirmed": true,
+        "timed_out": false,
+        "wall_seconds": 0.016702433000318706
+      }
+    },
+    {
+      "error": null,
+      "name": "exited_seven",
+      "returned_to_caller": true,
+      "terminal": {
+        "automatic_restarts": 0,
+        "child_launched": true,
+        "cleanup": {},
+        "confirmation_scope": "owned Popen child reaped; no claim about a hostile detached descendant",
+        "error": null,
+        "exit_code": 7,
+        "output_complete": true,
+        "schema": "hepta.wsp-record-replay-child-retention.v1",
+        "state": "exited_nonzero",
+        "stderr": {
+          "bytes": 15,
+          "sha256": "4ce63c3ec0c58f5f447602446652ca01ad1046c84b96e86377e291976ac157e1"
+        },
+        "stdout": {
+          "bytes": 16,
+          "sha256": "531e5d30bf34bff1a0df29205b85b693ed129c19f8e0a466ba67bba01b5b51fc"
+        },
+        "termination_confirmed": true,
+        "timed_out": false,
+        "wall_seconds": 0.014173613999446388
+      }
+    },
+    {
+      "error": {
+        "message": "Child timed out; exception bytes, surviving capture and terminal retained",
+        "type": "RetainedChildTimeout"
+      },
+      "name": "timeout",
+      "returned_to_caller": false,
+      "terminal": {
+        "automatic_restarts": 0,
+        "child_launched": true,
+        "cleanup": {
+          "owned_child_kill_sent": true
+        },
+        "confirmation_scope": "owned Popen child reaped; no claim about a hostile detached descendant",
+        "error": {
+          "message": "Command '['/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12', '-I', '-S', '-B', '-c', \"import os,time;os.write(1,b'retention-out\\\\x00\\\\xff\\\\n');os.write(2,b'retention-err\\\\xfe\\\\n');time.sleep(20)\"]' timed out after 1.9994299719983246 seconds",
+          "type": "TimeoutExpired"
+        },
+        "exit_code": -9,
+        "output_complete": true,
+        "schema": "hepta.wsp-record-replay-child-retention.v1",
+        "state": "timeout",
+        "stderr": {
+          "bytes": 15,
+          "sha256": "4ce63c3ec0c58f5f447602446652ca01ad1046c84b96e86377e291976ac157e1"
+        },
+        "stdout": {
+          "bytes": 16,
+          "sha256": "531e5d30bf34bff1a0df29205b85b693ed129c19f8e0a466ba67bba01b5b51fc"
+        },
+        "termination_confirmed": true,
+        "timed_out": true,
+        "wall_seconds": 2.0049076979994425
+      }
+    },
+    {
+      "error": {
+        "message": "[Errno 2] No such file or directory: '/tmp/hepta_retention_qualification_first_29c21622cfa1/qualification/process_cases/launch_failure/absent_executable'",
+        "type": "FileNotFoundError"
+      },
+      "name": "launch_failure",
+      "returned_to_caller": false,
+      "terminal": {
+        "automatic_restarts": 0,
+        "child_launched": false,
+        "cleanup": {
+          "outer_error": {
+            "message": "[Errno 2] No such file or directory: '/tmp/hepta_retention_qualification_first_29c21622cfa1/qualification/process_cases/launch_failure/absent_executable'",
+            "type": "FileNotFoundError"
+          }
+        },
+        "confirmation_scope": "owned Popen child reaped; no claim about a hostile detached descendant",
+        "error": {
+          "message": "[Errno 2] No such file or directory: '/tmp/hepta_retention_qualification_first_29c21622cfa1/qualification/process_cases/launch_failure/absent_executable'",
+          "type": "FileNotFoundError"
+        },
+        "exit_code": null,
+        "output_complete": false,
+        "schema": "hepta.wsp-record-replay-child-retention.v1",
+        "state": "launch_failed",
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "termination_confirmed": false,
+        "timed_out": false,
+        "wall_seconds": 0.0008850519989209715
+      }
+    }
+  ],
+  "model_calls": 0,
+  "returned_Popen_handles": 3,
+  "scope": "One fixed timeout and three other process outcomes; no scheduling or hostile-process proof",
+  "upstream_script_runs": 0
+}

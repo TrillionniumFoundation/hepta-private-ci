@@ -1,0 +1,166 @@
+{
+  "schema": "hepta.natural400.constant-code.actual-root-review.v2",
+  "source_commit": "e53ea83617528d1641c59ed4a9a05eb4bdb0c3a8",
+  "normal_job": "1a2b19a399b-d253-2e101",
+  "actual_gate": {
+    "normal": true,
+    "science": true,
+    "execution": true,
+    "archive": true,
+    "accepted": true,
+    "counts": true,
+    "restored_original_C": true,
+    "source_match": true
+  },
+  "result": {
+    "bytes": 873245,
+    "sha256": "5f782a725b2c9064dbd979ec89bff4b37b98addd19448120a0a6e557874f2440",
+    "git_blob": "6d0b292901e39ba1fd2811c0b0804249650b1e41"
+  },
+  "derived": {
+    "passed": true,
+    "accepted": true,
+    "code": 115,
+    "bias": -0.0983551471230271,
+    "ce_before": 0.7343182470373938,
+    "ce_after": 0.7343185613062662,
+    "ndu_after": 0.7343185613062663,
+    "ce_gain": {
+      "fraction_denominator_decimal": "9007199254740992",
+      "fraction_numerator_decimal": "2830682353"
+    },
+    "acceptance": {
+      "all_eight_exact_prediction_matches": true,
+      "all_eight_selected_integers_equal_chosen": true,
+      "fixed_historical_ce_floor": true,
+      "strict_complete_eight_ce_improvement": true
+    },
+    "invariants": {
+      "actual_bounded_bias": true,
+      "actual_constant_row_zero_weights": true,
+      "actual_scope": true,
+      "all_eight_coordinates_are_missing": true,
+      "all_other_hard_coordinates_unchanged": true,
+      "all_real_readout_words_unchanged": true,
+      "all_state_words_unchanged": true,
+      "full_same_input_tape": true,
+      "no_implicit_or_physical_steps": true,
+      "only_selected_parameter_words": true,
+      "paid_static_fifteen": true,
+      "same_frozen_kernel": true,
+      "same_targets_and_fees": true,
+      "static_ce_ndu_consistent": true,
+      "static_eight_complete": true
+    },
+    "rows": [
+      {
+        "row": 0,
+        "bank_index": 8,
+        "target": 89,
+        "old": 137,
+        "candidate": 115,
+        "regressed": false,
+        "prediction_exact": true
+      },
+      {
+        "row": 1,
+        "bank_index": 9,
+        "target": 31,
+        "old": 137,
+        "candidate": 115,
+        "regressed": false,
+        "prediction_exact": true
+      },
+      {
+        "row": 2,
+        "bank_index": 10,
+        "target": 121,
+        "old": 137,
+        "candidate": 115,
+        "regressed": false,
+        "prediction_exact": true
+      },
+      {
+        "row": 3,
+        "bank_index": 11,
+        "target": 151,
+        "old": 137,
+        "candidate": 115,
+        "regressed": true,
+        "prediction_exact": true
+      },
+      {
+        "row": 4,
+        "bank_index": 12,
+        "target": 10,
+        "old": 137,
+        "candidate": 115,
+        "regressed": false,
+        "prediction_exact": true
+      },
+      {
+        "row": 5,
+        "bank_index": 13,
+        "target": 113,
+        "old": 137,
+        "candidate": 115,
+        "regressed": false,
+        "prediction_exact": true
+      },
+      {
+        "row": 6,
+        "bank_index": 14,
+        "target": 255,
+        "old": 137,
+        "candidate": 115,
+        "regressed": true,
+        "prediction_exact": true
+      },
+      {
+        "row": 7,
+        "bank_index": 15,
+        "target": 163,
+        "old": 137,
+        "candidate": 115,
+        "regressed": true,
+        "prediction_exact": true
+      }
+    ],
+    "selected_owner": "24e507fcde6bf039b8ee4da26736fa273aafe01b3e2409616cced6b2c227533d",
+    "candidate_owner": "24e507fcde6bf039b8ee4da26736fa273aafe01b3e2409616cced6b2c227533d",
+    "allowed_edit_words": 17,
+    "word_counts": [],
+    "pure": {
+      "passed": true,
+      "exp": 4136,
+      "fsum": 517,
+      "refusals": 4
+    },
+    "work_seconds": 25.897765188943595,
+    "counts_passed": true
+  },
+  "selected_parameter_words": 825327,
+  "allowed_edit_words": 17,
+  "complete_major_readbacks": 28,
+  "selected_owner_capture": "snapshot_008844_selected_complete_owner_after_cohort_gate",
+  "source_scope": "Fixed original training eight only. Full 4-head actual payload and fees, exact predicted image-quality changes and same other coordinates verified.",
+  "arithmetic": "Reported F64 CE gain; original true-real exponential/log CE enclosure has not been certified by this source. New coordinate exact gate is separate draft.",
+  "generalization": "No evaluation bank read or foundation forward; three row regressions retained. No dynamic-query or foundation-scale benefit claimed.",
+  "outer_archive": {
+    "archive": "/home/qian-qi/work/ndu-natural400-constant-code-pilot-29c21622-20261226-v2/first_pilot_v2.original.zip",
+    "archive_compression": "ZIP_STORED",
+    "archive_record": {
+      "bytes": 174334230,
+      "sha256": "9b9598b791120ea87db1a662f63d91214a4dcbcf6df40ed46415bfdfe24bccf7"
+    },
+    "archive_verification_does_not_read_entire_large_members_into_memory": true,
+    "errors": [],
+    "full_member_sha_and_eof_crc_checked": true,
+    "manifest_members": 99,
+    "partial_files_are_retained": true,
+    "payload_files": 98,
+    "preservation_passed": true,
+    "within_fixed_cap": true
+  },
+  "full_result_read_from_git": true
+}

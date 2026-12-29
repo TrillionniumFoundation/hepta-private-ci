@@ -1,0 +1,197 @@
+{
+  "archive_scope": "Static ZIP has119 members through STATIC_FILE_MANIFEST; later normal controls and this handoff are separate complete original files.",
+  "baseline": {
+    "actual_results_and_finite_step_publication": "b1c7ac3ed4ec7843dd86db83e36c772ca2eec9e4",
+    "frames_sha256": "0886cfd39a02580fd5c5ab157be68d173bb1c21ef1ac2ce6c6b9f9d0d44b9876",
+    "job": "1a2b4115c7d-d253-33f68",
+    "result_sha256": "c753e2d2f30ea75426e1e36b0afa591253b7a07e468ebde01f4f5d9543579c58",
+    "reuse": "exact original baseline returned value/head anchors/coefficient/20-block complete gradient; none of four FD candidate objective values used to select",
+    "source_commit": "96918b6537ec8251308bec2578cca77eeae5a943"
+  },
+  "execution_files": 6,
+  "executor_manifest_sha256": "5552c24b1b7b7871e26e8dfb8417a27ab566460a8c20782e06cbff6dee1a957c",
+  "files": {
+    "/home/qian-qi/work/ndu-walsh-native-ndu-endpoint-29c21622-20261226-v1/MINIMAL_ENDPOINT.patch": {
+      "bytes": 114124,
+      "sha256": "cf84d31536e3f30ebd391d4e7ac86750e36c2fc44eba47c7ccd52b01fefe1350"
+    },
+    "/home/qian-qi/work/ndu-walsh-native-ndu-endpoint-29c21622-20261226-v1/PENDING_SCIENCE_REQUEST.json": {
+      "bytes": 1232,
+      "sha256": "2f19a77c7fb75a8e2032cbc2bbdde11a927ab39625141098a5e5e4450c1c90ac"
+    },
+    "/home/qian-qi/work/ndu-walsh-native-ndu-endpoint-29c21622-20261226-v1/SOURCE_PACKET.json": {
+      "bytes": 937114,
+      "sha256": "6191719577dc3e2da7a025ba6caa3ddabfa4df60169f6bf0c6ad864b4fc8061e"
+    },
+    "/home/qian-qi/work/ndu-walsh-native-ndu-endpoint-29c21622-20261226-v1/preparation/STATIC_HANDOFF.json": {
+      "bytes": 892,
+      "sha256": "25e3f5117cc507073156fee96da807bf0d2e072c7ad9765e4e8b67869ee02c94"
+    },
+    "/home/qian-qi/work/ndu-walsh-native-ndu-endpoint-29c21622-20261226-v1/preparation/STATIC_NORMAL_CONTROLS.json": {
+      "bytes": 7711,
+      "sha256": "d2ac1f082b179c0379e886c27bc3d205a19575b7fbc2feeb4ec300d6488650a0"
+    },
+    "/home/qian-qi/work/ndu-walsh-native-ndu-endpoint-29c21622-20261226-v1/preparation/STATIC_PROCESS.json": {
+      "bytes": 170,
+      "sha256": "ae01451a4d08ea428b3e7fc2a96acbb0c473326d8f3cd6e33f878954dee9998a"
+    },
+    "/home/qian-qi/work/ndu-walsh-native-ndu-endpoint-29c21622-20261226-v1/preparation/STATIC_REPORT.json": {
+      "bytes": 22554,
+      "sha256": "7914cca774724cf3213872a7ff44a1ea5b3f5cb0b25b58764d32ec60293efacb"
+    },
+    "/home/qian-qi/work/ndu-walsh-native-ndu-endpoint-29c21622-20261226-v1/preparation/static.original.zip": {
+      "bytes": 757505,
+      "sha256": "fc2349e5acf9bc7f0f737b037c2d02153865a667a3a528b2bcb46e3de064e036"
+    }
+  },
+  "first_steps_after_root_review": "Root publishes and provides actual commit; create/read publication and exact request; only then one normal h_process_start with frozen key. No execution is authorized by this handoff.",
+  "inherited_source_payloads_byte_identical": 89,
+  "new_python": 8,
+  "new_source_payloads": 14,
+  "normal_static": {
+    "actual_exit_code": 0,
+    "automatic_retry": false,
+    "job": "1a2b42690db-d253-343b0",
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "stderr_bytes": 0,
+    "stdout_bytes": 844,
+    "timed_out": false
+  },
+  "old_failed_and_successful_runs_unchanged": true,
+  "pending_request": {
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "/home/qian-qi/work/ndu-walsh-native-ndu-endpoint-29c21622-20261226-v1/execution/supervise.py",
+      "--source",
+      "/home/qian-qi/work/ndu-walsh-native-ndu-endpoint-29c21622-20261226-v1/source",
+      "--output",
+      "/home/qian-qi/work/ndu-walsh-native-ndu-endpoint-29c21622-20261226-v1/first_endpoint_q1",
+      "--commit",
+      "PENDING_ROOT_PUBLICATION",
+      "--source-manifest",
+      "66e333231e6a0f445bb499dc941565ce4887421a7a7ac8c4c3a1efd5d7f09adf",
+      "--executor-manifest",
+      "5552c24b1b7b7871e26e8dfb8417a27ab566460a8c20782e06cbff6dee1a957c",
+      "--publication",
+      "/home/qian-qi/work/ndu-walsh-native-ndu-endpoint-29c21622-20261226-v1/ROOT_ACTUAL_PUBLICATION.json"
+    ],
+    "cpu_quota_percent": 100,
+    "cwd": "/home/qian-qi/work/ndu-walsh-native-ndu-endpoint-29c21622-20261226-v1/execution",
+    "env": {
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "executable": "/usr/bin/python3.14",
+    "host": "rog",
+    "idempotency_key": "ndu-walsh-native-ndu-endpoint-first-q1-29c216-20261226",
+    "memory_max_bytes": 2147483648,
+    "nice": 15,
+    "timeout_seconds": 240
+  },
+  "preregistration": {
+    "minimum_improvement_rational": [
+      1,
+      16777216
+    ],
+    "sha256": "fbe3be6b2d1d2bf21316c1f2fdda783295619c884acf278ed2438b4c1121b7c2",
+    "steps_rational": [
+      [
+        1,
+        128
+      ],
+      [
+        1,
+        256
+      ],
+      [
+        1,
+        512
+      ]
+    ],
+    "timing": "Before reading prior qualification numeric returns; after its normal job completed."
+  },
+  "publication_template_not_actual_authorization": {
+    "authorize_once": "first_endpoint_q1",
+    "commit": "PENDING_ROOT_PUBLICATION",
+    "executor_manifest_sha256": "5552c24b1b7b7871e26e8dfb8417a27ab566460a8c20782e06cbff6dee1a957c",
+    "native_single_link_binary_verified": true,
+    "new_compile_runs": 0,
+    "original_C0_compact_success_verified": true,
+    "original_Walsh_full_tree_success_verified": true,
+    "original_Walsh_operator_success_verified": true,
+    "schema": "ndu.walsh-endpoint.publication.v1",
+    "source_full_readback_passed": true,
+    "source_manifest_sha256": "66e333231e6a0f445bb499dc941565ce4887421a7a7ac8c4c3a1efd5d7f09adf",
+    "tree": "PENDING_ROOT_PUBLICATION"
+  },
+  "python_AST_compile_only": 79,
+  "resources": {
+    "archive_bytes": 1073741824,
+    "archive_input_bytes": 1258291200,
+    "cpu_quota_percent": 100,
+    "host": "rog",
+    "individual_frame_bytes": 67108863,
+    "minimum_free_disk_bytes": 3221225472,
+    "native_AS_bytes": 134217728,
+    "native_cpu": [
+      20,
+      25
+    ],
+    "native_each_command_seconds": 5,
+    "native_total_IO_seconds": 60,
+    "nice": 15,
+    "normal_memory_bytes": 2147483648,
+    "normal_seconds": 240,
+    "outer_AS_bytes": 1610612736,
+    "outer_cpu": [
+      200,
+      210
+    ],
+    "python": "/usr/bin/python3.14",
+    "raw_frames_bytes": 805306368,
+    "science_AS_bytes": 1610612736,
+    "science_cooperative_seconds": 120,
+    "science_cpu": [
+      110,
+      115
+    ],
+    "science_wait_seconds": 128,
+    "threads": 1
+  },
+  "review_boundary": "Original normal static and full source bytes verified. Candidate modules not imported or executed. Optional peer not yet performed; no peer approval implied.",
+  "root": "/home/qian-qi/work/ndu-walsh-native-ndu-endpoint-29c21622-20261226-v1",
+  "schema": "ndu.walsh-endpoint.final-source-handoff.v1",
+  "scope": {
+    "N": 2,
+    "actual_named_calls_planned": 1335,
+    "actual_named_roles_planned": 26,
+    "automatic_adoption": false,
+    "eval": 0,
+    "expected_refusals": 8,
+    "native_forward_scalar": 60,
+    "native_total_commands": 62,
+    "new_FD": 0,
+    "new_VJP": 0,
+    "new_compile": 0,
+    "new_hard_codec": 0,
+    "new_targets": 0,
+    "new_trees": 3,
+    "parameter_blocks": 20,
+    "parameter_words": 826119,
+    "predicate_requests": 20,
+    "predicate_returns": 12,
+    "pure_groups": 16,
+    "scientific_executions_so_far": 0
+  },
+  "source_files": 104,
+  "source_manifest_sha256": "66e333231e6a0f445bb499dc941565ce4887421a7a7ac8c4c3a1efd5d7f09adf",
+  "source_read_rejection": "One read_multiple_files metadata request used unsupported131072 cap and returned INVALID_ARGUMENT; corrected to65536, no process retried.",
+  "status": "SOURCE_FROZEN_STATIC_PASSED_SCIENCE_NOT_STARTED"
+}

@@ -1,0 +1,97 @@
+{
+  "additional_missing_factory_labels_beyond_reported_three": [],
+  "candidate_imports": 0,
+  "candidate_root": "/workspace/scratch/29c21622cfa1/runtime_hia_numeric_dispatch_profile_v2/worker_v5",
+  "conditional_domain_limits": [
+    {
+      "additional_label": "q_initial",
+      "condition": "trainable_mixture with any initial mix exactly zero",
+      "reason": "initial_walsh_field.forward invokes q.initial_state for the exact legacy-cell return."
+    },
+    {
+      "additional_labels": [
+        "q_initial",
+        "q_initial_pullback"
+      ],
+      "condition": "legacy_exact",
+      "reason": "The two original initial operators are separately wrapped by Patch."
+    }
+  ],
+  "current_registration_mode": "trainable_mixture",
+  "current_registration_pin": {
+    "bytes": 5530,
+    "path": "runtime_hia_numeric_dispatch_profile_v2/r2/host_profile_v2r2/HOST_PROFILE.template.json",
+    "sha256": "3f5242cdf331cbf52f457709cdf8f41c8b45fa1729fa93bd82a28a16de13828d"
+  },
+  "factory_labels_in_order": [
+    "input_owner",
+    "head_owner",
+    "walsh_initial_owner",
+    "readout_owner",
+    "learned_core_owner"
+  ],
+  "files": {
+    "python/worker_ndu.py": {
+      "bytes": 14580,
+      "sha256": "ed1ed6b5687e021893bb393ecb91a4d28aad058ebbd1cc81968804383987d4c2"
+    },
+    "python/worker_sources.py": {
+      "bytes": 5473,
+      "sha256": "426b267dbb3260698d786d50b30f4286fec50b253181c92b471b30201814b6a5"
+    },
+    "vendor_science/candidate/learned_mass_readout.py": {
+      "bytes": 9223,
+      "sha256": "9522da2c72fdc7d9d205e4f544181542ce7d1c74eb1ecc5683591c7285a0947c"
+    },
+    "vendor_science/candidate/natural400_walsh_readout_core.py": {
+      "bytes": 21657,
+      "sha256": "7aabca45338eb21c605e66cabc6e648d279373ab9585f8e51d2038bed53c7b58"
+    },
+    "vendor_science/candidate/walsh_readout_parameters.py": {
+      "bytes": 4375,
+      "sha256": "1cafd6aef1e1c7f22431b65130e720915166098447e54f6b8e64d20f1e5ec774"
+    },
+    "vendor_science/prior427/research/initial_walsh_field.py": {
+      "bytes": 12659,
+      "sha256": "0c2db1803358eb2a5d98611db51cb46fc1a27896466dd3550bb80a98c427d069"
+    },
+    "vendor_science/prior427/vendor_c0/legacy/natural400_heads.py": {
+      "bytes": 4196,
+      "sha256": "5e38f2c8270d3a8a84257f40c154cfccca7f2d834f3814a295b1bcb80e52bdeb"
+    },
+    "vendor_science/prior427/vendor_c0/legacy/natural400_input.py": {
+      "bytes": 4190,
+      "sha256": "ced51b28683a7510bbb725cb944d7845c04cd1e3abe2d4807762acf5bb848cff"
+    },
+    "vendor_science/prior427/vendor_c0/legacy/nobj_support.py": {
+      "bytes": 8601,
+      "sha256": "4d4a8189259b0a33fe5e97e4fdeceb6e74fc00d12cf2e7dab5cb1d7ed5a0b819"
+    },
+    "vendor_science/research/learned_contract.py": {
+      "bytes": 2441,
+      "sha256": "e3c45c00c0fe6edf8b2d98b6b3c52c27c2a11c10b0e98eec7779b03d5a6320d7"
+    },
+    "vendor_science/research/learned_meter.py": {
+      "bytes": 5392,
+      "sha256": "d423304b4308720c91a17413aa769a4a3cc6e0f78be4662c6d7452bd9f472818"
+    }
+  },
+  "limitation": "The current nonzero mix condition must be established from already bound original words by the responsible runner. This review did not decode the input arrays. Three factory labels alone do not establish completeness for all legal mixture endpoints or a future legacy registration.",
+  "nesting_findings": [
+    "The factory is inside Patch and after learned_meter.bind.",
+    "Each of the five constructors directly validates or seals its input; the selected core constructor does not call old core.make_owner.",
+    "FrozenInnovationKernel construction is wrapped only by worker_kernel; its evaluate and pullback are later separately metered."
+  ],
+  "normal_factory_expected_each": 1,
+  "outcome": "No further constructor label found in the inspected normal factory path; conditional old-initial labels explicitly excluded from this conclusion.",
+  "reported_three_missing": [
+    "input_owner",
+    "head_owner",
+    "walsh_initial_owner"
+  ],
+  "schema": "ndu.numeric-constructor.narrow-source-review.v1",
+  "scientific_calls": 0,
+  "scope": "Static source reading only; constructor path and conditional initialization labels, not a complete runtime approval.",
+  "source_mutations": 0,
+  "stored_input_arrays_read_by_this_review": false
+}

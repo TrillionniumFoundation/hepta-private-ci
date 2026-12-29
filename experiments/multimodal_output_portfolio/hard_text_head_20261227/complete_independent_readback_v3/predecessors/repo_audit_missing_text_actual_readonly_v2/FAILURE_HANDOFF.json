@@ -1,0 +1,71 @@
+{
+  "audit_job": "1a2b5e22d16-d253-39da7",
+  "audit_status": "failed1",
+  "checks_passed": 8711,
+  "exact_error": {
+    "message": "Read-only check failed: original reference domain",
+    "traceback": "Traceback (most recent call last):\n  File \"/home/qian-qi/work/ndu-missing-text-readonly-29c21622-20261227-v2/source/run_missing_text_readonly.py\", line 69, in main\n    returns=audit_content(admitted,retained,out,check,gate,constants['subowner_profiles'])\n  File \"/home/qian-qi/work/ndu-missing-text-readonly-29c21622-20261227-v2/source/mta_content.py\", line 194, in audit_content\n    ref,owners,owner_report=audit_owners(admitted,ret,out,check,gate,profiles)\n                            ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/work/ndu-missing-text-readonly-29c21622-20261227-v2/source/mta_content.py\", line 28, in audit_owners\n    check('original reference domain',ref['original_G_status']=='FAILED' and ref['already_exposed_training_rows']==(8,9) and ref['new_bank_target_reads']==0 and dynamic['static'] is False and static['static'] is True and tuple(dynamic['nodes'])==PATHS and tuple(static['nodes'])==((),))\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/work/ndu-missing-text-readonly-29c21622-20261227-v2/source/run_missing_text_readonly.py\", line 29, in check\n    if not condition:raise ValueError('Read-only check failed: '+name)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: Read-only check failed: original reference domain\n",
+    "type": "ValueError"
+  },
+  "new_scientific_calls": 0,
+  "normal_stream_bytes": [
+    2677,
+    0
+  ],
+  "original_archive": {
+    "archive": "/home/qian-qi/work/ndu-missing-text-readonly-29c21622-20261227-v2/first_readback_v2.original.zip",
+    "archive_compression": "ZIP_STORED",
+    "archive_record": {
+      "bytes": 7833272,
+      "sha256": "d4ba82fc5fd00d5f5b3fed75b06211e7ea5232f116bb4dae94ad00975663f29c"
+    },
+    "errors": [],
+    "full_member_sha_and_eof_crc_checked": true,
+    "partial_originals_preserved": true,
+    "preservation_passed": true,
+    "verification": {
+      "archive_record": {
+        "bytes": 7833272,
+        "sha256": "d4ba82fc5fd00d5f5b3fed75b06211e7ea5232f116bb4dae94ad00975663f29c"
+      },
+      "full_member_sha_and_eof_crc_checked": true,
+      "manifest": {
+        "bytes": 9988,
+        "sha256": "2bd3fce001aff88745d512fe7f3549dd03c8b4c4ddc9de9d51659e010ec5bdaa"
+      },
+      "members": 64
+    },
+    "within_fixed_cap": true
+  },
+  "original_payload_audit_not_completed": true,
+  "original_scientific_job": "1a2b5c3c86d-d253-39824",
+  "original_scientific_status": "succeeded0 unchanged",
+  "schema": "ndu.missing-text.audit-failure-handoff.v2",
+  "source_artifacts": {
+    "ACTUAL_LOGS_01.tool.json": {
+      "bytes": 8862,
+      "sha256": "71fb75b0aa607fc8c8367d14ab01877211093541e880adb7a575f7084840e700"
+    },
+    "ACTUAL_START.tool.json": {
+      "bytes": 2969,
+      "sha256": "a89e20989e413fde31cd88419c2c2f905973f39bbe6f85bfc4ef2635e6f86d55"
+    },
+    "ACTUAL_STATUS_01.tool.json": {
+      "bytes": 952,
+      "sha256": "357a45c081e35f5a97ad6bbc90313dd108311019c96dfdef921149407ca7f933"
+    },
+    "OPERATOR_REQUEST.original.json": {
+      "bytes": 2019,
+      "sha256": "03e51dc68090dbe1cb4d0ce2d250216f93698a4476843821f709db5201fa80be"
+    },
+    "SOURCE_PACKET.json": {
+      "bytes": 206143,
+      "sha256": "2ae93497834ca5e030e76f753aa92be0e1a02a1503c518f329daa59f1a907889"
+    },
+    "STATIC_SOURCE_REVIEW.json": {
+      "bytes": 1301,
+      "sha256": "83e1491da948220a1242e11d30afea854c9b5066552ef88ac5f4cbc7dc290733"
+    }
+  },
+  "source_correction_required": "Separate original Tree.nodes DFS insertion from head PATHS; preserve original types and original failed record"
+}

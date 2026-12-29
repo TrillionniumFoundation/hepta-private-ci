@@ -1,0 +1,1017 @@
+--- /dev/null
++++ b/science/EXECUTION_COMMANDS.md
+@@ -1,1 +1,21 @@
++# Operator execution interface, not an execution receipt
+ 
++Use an actual published full COMMIT, the actual new EXECUTOR_MANIFEST_SHA, and the actual publication JSON. The parent owns source publication and launch authorization. Each OUTPUT below is new and is not changed after any result. One CPU, nice15; the caller process timeout and MemoryMax are those declared for the role in PROTOCOL.json. Four thread variables are set to1 by the outer supervisor. Its internal child selects one inherited affinity CPU.
++
++## First pure I/O gate
++
++/usr/bin/python3 -I -S -B SOURCE/execution/execute_once.py --role io --commit COMMIT --executor-manifest EXECUTOR_MANIFEST_SHA --publication ACTUAL_PUBLICATION.json --output IO_OUTPUT
++
++The role accepts no --head-archive, --gram-archive, or prior qualification flags. It has10 fixed cases, a18s child wait,20s launch/wait accounting,10/12s CPU and512MiB AS; caller60s/one CPU. The operator must retain the actual host terminal and full stdout/stderr. These are limits, not a measured result.
++
++## Assembly after actual I/O PASS
++
++/usr/bin/python3 -I -S -B SOURCE/execution/execute_once.py --role assembly --commit COMMIT --executor-manifest EXECUTOR_MANIFEST_SHA --publication ACTUAL_PUBLICATION.json --head-archive ORIGINAL_HEAD_ZIP --gram-archive ORIGINAL_GRAM_ZIP --io-qualification-root IO_OUTPUT/science --io-qualification-manifest IO_FILE_MANIFEST_SHA --output ASSEMBLY_OUTPUT
++
++Use the frozen two original ZIP identities from PROTOCOL.json. IO_FILE_MANIFEST_SHA is computed from the complete actual first I/O outcome, not prefilled. All returned artifacts and actual host exit0 must be read before this separate launch.
++
++## Training after actual assembly PASS
++
++/usr/bin/python3 -I -S -B SOURCE/execution/execute_once.py --role train --commit COMMIT --executor-manifest EXECUTOR_MANIFEST_SHA --publication ACTUAL_PUBLICATION.json --head-archive ORIGINAL_HEAD_ZIP --gram-archive ORIGINAL_GRAM_ZIP --io-qualification-root IO_OUTPUT/science --io-qualification-manifest IO_FILE_MANIFEST_SHA --qualification-root ASSEMBLY_OUTPUT/science --qualification-manifest ASSEMBLY_FILE_MANIFEST_SHA --output TRAIN_OUTPUT
++
++No phase starts merely because an inner JSON says passed. Actual durable terminal/exit, complete manifest and independent parent authorization are required. Assembly/train keep the exact v1 limits and scientific matrix; a failure retains its prefix and stops this version.
+--- /dev/null
++++ b/science/LOG_REVISION_ZH.md
+@@ -1,1 +1,13 @@
++# GT-LOG-1：保留原稿的最小运行边界修订
+ 
++原候选 cbada849 已在 6b38fe7b 发表，原 science9413296f、executor88e4ca99 与107文件/75 Python AST静态收据完整保留，原版没有运行 QP、装配或训练。独审发现：solve_and_consume finally 结束请求日志后，实际头转换还调用同一个 Work 的378次float_parses tick；若此时期限到达，work_refused 找不到当前请求日志，从而被 RuntimeError 遮盖。这是保全接线缺陷，不是一次被删除的数值失败。
++
++修补不改 Work、Gram、神经元、梯度、菜单、步数、alpha、费用或任何旧数值预算。QPLog 增加一个固定 role_events 的原Store。活动请求内写请求日志，其他时候写角色日志；两者都计原256MiB聚合cap和各自原64MiBcap。实际工作计数仍是同一个 Work，不在边界创建新 Work 或退款。
++
++work_refused 在quota/物理写入前将完整序列化字节保留为不可变快照。正常写入成功时原Limited原样传播；quota或I/O本身失败时原字前缀及该尝试快照仍可恢复，错误明确是实际I/O/保全失败，不伪称未来尚未抛出的Limited已经发生。返回的metadata副本不能再修改内部快照。
++
++请求关闭和角色关闭分别尝试；任何错误都记录原type/message，并使最终close失败。运行器仍独立写FAILURE、QP_FINAL_COUNTERS、PROCESS、FILE_MANIFEST和外层archive。科学RESULT在finalization之前，不能单独作为总体成功。正常外层及下一角色准入需实际最终role-close成功、计数一致、无close_errors。
++
++新增纯资格固定10项：请求外deadline、请求关闭后deadline、请求内deadline、请求外算术cap、双通道共同聚合cap、request close失败、role close失败、两者同时失败、角色日志17字节部分写入、不可变拒绝快照。每项原RETURN_BEFORE_ASSERT先落盘，再断言；0 QP、0模型、0旧输入、0exp/log。声明注入的计数/配额只服务这些故障夹具，不假称进行了真实F64解析或优化。原32训练与新2/4行装配必须在该新源资格完整成功后才允许首次运行。
++
++当前修订仍source-only。纯I/O资格、装配、训练均需实际发表与父任务授权后顺序开始；它们是三次明确角色尝试，不是失败后的隐式重试。独立v2目录不覆盖v1任何文件。
+--- a/science/PROTOCOL.json
++++ b/science/PROTOCOL.json
+@@ -1,6 +1,6 @@
+ {
+-  "schema": "hepta.head-gram-training.v1",
+-  "scientific_status": "source-only; no new assembly qualification or training has run",
++  "schema": "hepta.head-gram-training.v2",
++  "scientific_status": "source-only revision; v1 static preparation retained, no QP/model/training has run",
+   "upstream": {
+     "head_commit": "3391ae7a6b68a5fb95dc193a25498b4149265d59",
+     "head_source": "c6e6e1b91379bf9f6921a5fa72f174bfe275810243911415d358613973a3cedb",
+@@ -45,6 +45,53 @@
+     "host_scope": "existing authorized ROG CPU; explicit independent local profile, not Colab or Kaggle"
+   },
+   "roles": {
++    "io": {
++      "fixed_cases": 10,
++      "case_names": [
++        "outside_deadline",
++        "after_end_deadline",
++        "inside_deadline",
++        "outside_arithmetic_cap",
++        "channels_and_aggregate_cap",
++        "request_close_failure",
++        "role_close_failure",
++        "both_close_failures",
++        "outside_partial_write",
++        "immutable_refusal_snapshot"
++      ],
++      "new_QP_solves": 0,
++      "new_model_calls": 0,
++      "old_input_reads": 0,
++      "transcendental_calls": 0,
++      "new_parameter_updates": 0,
++      "child_limits": {
++        "CPU": [
++          10,
++          12
++        ],
++        "AS": [
++          536870912,
++          536870912
++        ],
++        "FSIZE": [
++          4194304,
++          4194304
++        ],
++        "NOFILE": [
++          64,
++          64
++        ],
++        "CORE": [
++          0,
++          0
++        ]
++      },
++      "cooperative_seconds": 15,
++      "child_wait_seconds": 18,
++      "outer_deadline_seconds": 20,
++      "operator_timeout_seconds": 60,
++      "archive_cap_bytes": 16777216
++    },
+     "assembly": {
+       "fixed_matrix": [
+         {
+@@ -203,7 +250,8 @@
+     "artifact_cap_does_not_allow_truncation": true,
+     "child_deadline_has_no_hard_realtime_claim_for_parent_IO": true,
+     "no_training_after_failed_assembly": true,
+-    "no_execution_claim_from_plan": true
++    "no_execution_claim_from_plan": true,
++    "no_assembly_or_training_after_failed_pure_IO_gate": true
+   },
+   "scope": {
+     "confirmation517_reads": 0,
+@@ -214,5 +262,20 @@
+     "full_neuron_or_all_modal_training_claim": false,
+     "HIA_dispatches": 0,
+     "already_executed_at_source_freeze": false
++  },
++  "logging": {
++    "revision": "GT-LOG-1",
++    "original_packet": "cbada8492f288db1aedaee27ffe6d46257e997fd",
++    "original_source_manifest": "9413296fc902cc37c774ee00783114554f4a348ecb22989f0190e1815244070d",
++    "original_executor_manifest": "88e4ca9949af7a1dc263b092a02b34729e4f5945876d3ac773f8370d2581bafc",
++    "original_published_commit": "6b38fe7be9bba092396e97a25fc0b05dc3f0f4e6",
++    "original_scientific_execution": 0,
++    "actual_finding": "Static only: outside-request Work refusal attempted a closed request-only channel",
++    "fixed_role_channel": true,
++    "both_channels_share_original_aggregate_cap": true,
++    "independent_final_close": true,
++    "immutable_refusal_snapshot_before_logging": true,
++    "partial_I_O_failure": "Record actual I/O exception and raw prefix plus attempted Work refusal; never pretend a failed write was complete or that an unraised Limited was raised.",
++    "pure_IO_gate_required_before_both_scientific_roles": true
+   }
+ }
+--- a/science/REPRODUCE.md
++++ b/science/REPRODUCE.md
+@@ -1,14 +1,15 @@
+-# First-attempt contract
++# Unique first attempts for the isolated logging revision
+ 
+-This directory is an unexecuted source candidate. The old original ZIPs are immutable inputs; no old qualification, training, fixture derivation, or model reconstruction may be rerun.
++This v2 candidate retains all v1 source and metadata originals. V1 had only static materialization/AST/compile, not a QP, model, assembly or training failure. GT-LOG-1 is a source-review finding. No role below has yet run under v2.
+ 
+-1. Publish the complete SOURCE_MANIFEST and the independent execution manifest and create an actual Git publication receipt matching PUBLICATION_CONTRACT.json. A branch name alone is insufficient.
+-2. Use the already authorized ROG CPython 3.14.4 binary and NumPy 2.3.5, all four thread variables one, one inherited CPU. This is an explicit local profile, not a claim that Colab/Kaggle executed it.
+-3. Run the new executor with role assembly in a create-only output directory. The exact original first_training_q1.original.zip and original Gram first_qualification_v3.original.zip are required. The gate actually builds static two-row and query four-row requests, 84 QPs and 84 consumer checks; no candidate head forward or parameter update occurs.
+-4. Only a complete successful same-source/same-environment assembly result, FILE_MANIFEST and actual exit zero permit role train. Supply that entire science output and exact manifest. Training has 16 query then 16 static iterations. It does not reuse the assembly Work and must report both roles' costs; within training one Work spans both arms and all consumers.
+-5. All normal source/retained-input/limit checks precede scientific imports or calls. Every request is create-only. Unknown operator jobs are observed by the same durable identity; do not create another job, retry failed science, increase caps, reduce iterations or suppress rejected candidates.
+-6. Preserve complete prefix and raw stdout/stderr even on resource/retention failures. The 512 MiB archive bound belongs to this proposed explicit ROG profile; it does not modify any earlier cloud profile. The entire archive is attempted, checked by member SHA/CRC, and an over-cap archive is a failure, never truncated.
+-7. Model costs and exact-QP costs are separate. The old physics raw-prefix cap is still 64 MiB; each old QP store remains 64 MiB, with a new aggregate 256 MiB cap. No final result is successful unless complete accounting and finalization pass.
+-8. The same two development contexts, original CE threshold, original objective definitions and old five-menu entries remain. No confirmation data, new natural-media data, HIA call or external training service is used.
++1. Publish the complete science and executor manifests. Supply an actual full Git publication receipt matching PUBLICATION_CONTRACT.json. Do not substitute a branch name or earlier v1 receipt.
++2. In an independent v2 source/output directory, run role io first. It loads no NumPy/model/old data and solves no QP. Ten fixed cases retain each RETURN_BEFORE_ASSERT and all raw streams, including 17-byte partial writing and independent request/role close failures. This deliberately tests refusal/counter/I/O machinery only.
++3. Only complete I/O PASS, exact FILE_MANIFEST and actual host exit0 allow role assembly. Supply that entire science directory and manifest. Assembly restores the original old qualified anchor and builds the actual static2/query4 HeadRequests, 84 producer QPs and 84 consumer checks. It performs no candidate head forwards or parameter updates.
++4. Only complete same-source/env assembly PASS and actual exit0 allow role train. Supply both the original v2 I/O gate and v2 assembly originals. The same 16 query +16 static, 42 QPs each, three original alphas and old CE/NDU acceptance rules remain.
++5. All roles are explicit separate first jobs with create-only output directories; unknown jobs are observed under their original durable keys. There is no automatic retry or renamed output after a failure. Parent launches are authorized separately.
++6. A fixed role_events store receives Work refusals outside an active QP request. It shares the original aggregate 256 MiB quota and old per-store 64 MiB cap. A saved immutable attempted-refusal byte snapshot does not assert that an I/O-failed event was written completely.
++7. Request and role channels close independently. Original exception type/message, raw failed prefixes and terminal Work counts remain. Any close failure prevents an overall success. RESULT is the scientific result before finalization; PROCESS, QP_FINAL_COUNTERS, actual outer exit and complete archive must also agree.
++8. Assembly/train CPU, wall, bit, Work, raw-prefix and archive caps are byte-for-byte unchanged from the v1 protocol. The new pure I/O role has smaller independent limits. Full old input ZIPs are admitted only in the scientific roles. No old graph, 49-case qualification or anchor derivation is rerun.
++9. Use the locked authorized ROG CPU environment; this is not a Colab/Kaggle execution claim. Both independent heads use the same two exposed original development contexts. Inference fees remain19/37, no confirmation517 is accessed, and no HIA is called.
+ 
+-The executor CLI, publication receipt fields, limits and expected role matrix are frozen in execution/PLAN_FIXED.json and PROTOCOL.json. No command in this document is an assertion that it was run.
++The exact CLI and caller limits are in EXECUTION_COMMANDS.md and execution/PLAN_FIXED.json. Source preparation may hash/materialize/AST-compile text but may not import or run these qualification functions before actual publication and authorization.
+--- a/science/SOURCE_MANIFEST.json
++++ b/science/SOURCE_MANIFEST.json
+@@ -1,21 +1,29 @@
+ {
+-  "schema": "hepta.head-gram-training.source.v1",
++  "schema": "hepta.head-gram-training.source.v2",
+   "files": {
++    "EXECUTION_COMMANDS.md": {
++      "bytes": 2418,
++      "sha256": "3d533ae7e718fc3bbb16dc17c32c3da11e856add803064b8ed64f1690bc43f8e"
++    },
++    "LOG_REVISION_ZH.md": {
++      "bytes": 2389,
++      "sha256": "45fcd602a7613532e8b635ca37aba43ec7e8c169fe693a4cced5f10228a507aa"
++    },
+     "PROTOCOL.json": {
+-      "bytes": 6879,
+-      "sha256": "db86e70f4c64a9975cf4b073b56039d1d4436e9aa32875f43fac5d46ac2ab9f0"
++      "bytes": 8984,
++      "sha256": "3188fc48719fad5c00a22f899f27b5b08166b151cdbefc9bd1a32a9b7ae9c297"
+     },
+     "PUBLICATION_CONTRACT.json": {
+       "bytes": 724,
+       "sha256": "5025fc57293d5a014f9532b8d13861066ef22446e4e6264dd2d4cc854b3ada75"
+     },
+     "REPRODUCE.md": {
+-      "bytes": 2602,
+-      "sha256": "5db77c0cfd3172c82ce95ad9af19dccb32417e8620d1752b059d9ac7bd57df23"
++      "bytes": 3061,
++      "sha256": "7331a9e6e8a562d58761825ce5c0a01505242d9382f3e86009cd97662bcec919"
+     },
+     "SOURCE_PROVENANCE.json": {
+-      "bytes": 1910,
+-      "sha256": "412d0b01699bef63ce3bd512c482aeae4eaac7402738f26b6fe9e9a347750713"
++      "bytes": 2432,
++      "sha256": "e470a7932228a0c3b3dc142908b822f687a2f4eb5e929b034a1326decac2a904"
+     },
+     "THEORY_ZH.md": {
+       "bytes": 5063,
+@@ -102,16 +110,20 @@
+       "sha256": "5126ab8d3bc98c2889ab0b47b692751dba3b85e50d8f87556e6700e07d9a8d87"
+     },
+     "gt_identity.py": {
+-      "bytes": 3027,
+-      "sha256": "40a08634bfecbf629059c430d5e32e8ad7f9bce9f34af2bb8e9fb59f0be36fa5"
++      "bytes": 4854,
++      "sha256": "2b7fca22d40414f3df2549a97d03dc53b77ed79d027ca7b1dacf3562fbbb8d64"
+     },
++    "gt_log_faults.py": {
++      "bytes": 10303,
++      "sha256": "b1294d503180378a18e0f94ac9b9d6f5ad48cb9c9e0a4134faaf14aec4a7f258"
++    },
+     "gt_pins.py": {
+       "bytes": 1535,
+       "sha256": "6b9fb4d411387f9e0cd3c75a91e31662f26b728b078f85d782e96c4802112561"
+     },
+     "gt_qp_log.py": {
+-      "bytes": 2377,
+-      "sha256": "b740b7f15dc05cf82b8f54e4596987ff65b588ce3f27dd25c20e27425c7f1daa"
++      "bytes": 5675,
++      "sha256": "7d558d5b37ccd81a98e1dd3f867037e201708fec3155619c1b3e6e00aba053aa"
+     },
+     "gt_retained.py": {
+       "bytes": 7991,
+@@ -401,9 +413,13 @@
+       "bytes": 7426,
+       "sha256": "7b4bd798b098b28c8735acbd491d16ea57f13ce71aadbb272ae6d0141f5aba48"
+     },
++    "run_gram_log_faults.py": {
++      "bytes": 4965,
++      "sha256": "b163ea5228c6435e211fae5c851eafcec473d22e8fa7901f65bc835b05cb2055"
++    },
+     "run_gram_training.py": {
+-      "bytes": 6692,
+-      "sha256": "7c71ac5b7710a61cd2ca5102b81ac3b41fcdc069ee60b7c7d68f81e5bc5293f9"
++      "bytes": 7246,
++      "sha256": "7ba1544346072b795912656a0404225cf945f231bd593df4630f330c5fc03fa4"
+     }
+   }
+ }
+--- a/science/SOURCE_PROVENANCE.json
++++ b/science/SOURCE_PROVENANCE.json
+@@ -1,5 +1,5 @@
+ {
+-  "schema": "hepta.head-gram-training.source-provenance.v1",
++  "schema": "hepta.head-gram-training.source-provenance.v2",
+   "new_source": "Explicit real 2-row/4-row assembly and fixed two-arm Gram head training, unexecuted candidate",
+   "head_source": {
+     "repository": "TrillionniumFoundation/hepta-private-ci",
+@@ -31,5 +31,12 @@
+     "No new assembly, optimizer step, model/codec or qualification has executed",
+     "Old 49 whole-head fixtures do not cover actual static 2-row wiring",
+     "Same-context exploratory comparison, no generalization or all-modal closure"
+-  ]
++  ],
++  "logging_revision": {
++    "original_packet": "cbada8492f288db1aedaee27ffe6d46257e997fd",
++    "original_published_commit": "6b38fe7be9bba092396e97a25fc0b05dc3f0f4e6",
++    "original_static_only_receipt": "382464cf1f5125b888a825a1670298a2c83133324230bfbcb62a874efcc77b7b",
++    "finding": "GT-LOG-1 is a static audit finding, not a discarded real training failure",
++    "new_scope": "Role journal, independent close, pure ten-case I/O gate and exact gate consumption. All original numerical source and caps unchanged."
++  }
+ }
+--- a/science/gt_identity.py
++++ b/science/gt_identity.py
+@@ -45,20 +45,46 @@
+     return files
+ 
+ 
+-def qualified(root,expected,source_sha,commit,runtime):
++def qualified(root,expected,source_sha,commit,runtime,io_manifest):
+     root=Path(root).resolve()
+     files=manifest(root,"FILE_MANIFEST.json",expected,exact=True)
+     result=json.loads((root/"data/RESULT.json").read_bytes())
+     process=json.loads((root/"PROCESS.json").read_bytes())
+     admission=json.loads((root/"ADMISSION.json").read_bytes())
++    final_qp=json.loads((root/"QP_FINAL_COUNTERS.json").read_bytes())
+     if (result.get("passed") is not True or result.get("role")!="assembly"
+             or result.get("source_manifest")!=source_sha or result.get("source_commit")!=commit
+             or result.get("new_parameter_updates")!=0
+             or [r.get("visible_rows") for r in result.get("assembly_cases",[])]!=[2,4]
+             or result["qp"]["work_counts"]["columns_completed"]!=84
+             or result["qp"]["completed_head_consumers"]!=2
++            or final_qp.get("work_counts")!=result["qp"]["work_counts"]
++            or final_qp.get("role_log",{}).get("close_succeeded") is not True
++            or final_qp.get("close_errors")!=[]
+             or process.get("status")!="PASSED" or process.get("finalization_errors")!=[]
+-            or admission.get("environment")!=runtime or (root/"FAILURE.json").exists()):
++            or admission.get("environment")!=runtime
++            or admission.get("io_qualification_manifest")!=io_manifest or (root/"FAILURE.json").exists()):
+         raise ValueError("A successful same-source/env actual two/four-row assembly gate is required")
+     return {"manifest_sha256":expected,"result":result,"files":files}
+ 
++
++
++def log_qualified(root,expected,source_sha,commit,runtime):
++    root=Path(root).resolve()
++    files=manifest(root,"FILE_MANIFEST.json",expected,exact=True)
++    result=json.loads((root/"data/RESULT.json").read_bytes())
++    process=json.loads((root/"PROCESS.json").read_bytes())
++    fm=json.loads((root/"FILE_MANIFEST.json").read_bytes())
++    names=("outside_deadline","after_end_deadline","inside_deadline","outside_arithmetic_cap",
++        "channels_and_aggregate_cap","request_close_failure","role_close_failure",
++        "both_close_failures","outside_partial_write","immutable_refusal_snapshot")
++    if (result.get("passed") is not True or result.get("role")!="io"
++            or result.get("source_manifest")!=source_sha or result.get("source_commit")!=commit
++            or result.get("fixed_cases")!=10 or result.get("passed_names")!=list(names)
++            or any(result.get(k)!=0 for k in ("new_QP_solves","new_model_calls","old_input_reads",
++                                             "transcendental_calls","new_parameter_updates"))
++            or result.get("environment",{}).get("python_sha256")!=runtime["executable_sha256"]
++            or process.get("status")!="PASSED" or process.get("finalization_errors")!=[]
++            or fm.get("finalization_errors")!=[] or (root/"FAILURE.json").exists()):
++        raise ValueError("Complete successful same-source ten-case I/O gate is required")
++    return {"manifest_sha256":expected,"result":result,"files":files}
+--- /dev/null
++++ b/science/gt_log_faults.py
+@@ -1,1 +1,188 @@
++"""Ten fixed I/O/counter cases. No QP solve, model, old input or transcendental call."""
++import hashlib
++import json
++from pathlib import Path
++import time
++import traceback
++import qp_store
++from qp_arithmetic import Limited
++from gt_qp_log import QPLog, LogFinalizationError, TOTAL_LOG_CAP
++from checked_io import write_json
+ 
++NAMES=("outside_deadline","after_end_deadline","inside_deadline","outside_arithmetic_cap",
++       "channels_and_aggregate_cap","request_close_failure","role_close_failure",
++       "both_close_failures","outside_partial_write","immutable_refusal_snapshot")
++
++
++def attempt(function):
++    try:
++        value=function()
++        return {"error":None,"returned":value}
++    except BaseException as error:
++        return {"error":{"type":type(error).__name__,"message":str(error),
++                        "traceback":traceback.format_exc()},"returned":None}
++
++
++def raw_records(root):
++    result={}
++    for path in sorted(Path(root).rglob("journal.jsonl")):
++        raw=path.read_bytes()
++        result[str(path.relative_to(root))]={"bytes":len(raw),
++            "sha256":hashlib.sha256(raw).hexdigest(),"raw_hex":raw.hex()}
++    return result
++
++
++def fail_after_close(original,message,trace,name):
++    def close():
++        trace.append(name)
++        original()
++        raise OSError(message)
++    return close
++
++
++def make_case(name,root):
++    # Declared fault inputs tighten the Work guard; they do not run a solver.
++    q=QPLog(root/"logs",time.monotonic()+60)
++    initial_work=q.work
++    trace=[];extra={};operation=None
++    if name in ("outside_deadline","after_end_deadline","inside_deadline","immutable_refusal_snapshot"):
++        if name in ("after_end_deadline","inside_deadline"):
++            q.begin("request")
++            if name=="after_end_deadline":q.end()
++        q.work.deadline=time.monotonic()-1
++        operation=attempt(lambda:q.work.tick("float_parses"))
++        if name=="immutable_refusal_snapshot":
++            first=q.result()
++            first["last_work_refusal_attempt"]["fields"]["counts"]["float_parses"]=999
++            extra={"caller_mutated_copy":first["last_work_refusal_attempt"],
++                   "fresh_copy":q.result()["last_work_refusal_attempt"]}
++    elif name=="outside_arithmetic_cap":
++        q.work.total_cap=0
++        operation=attempt(lambda:q.work.tick("arithmetic_attempts"))
++    elif name=="channels_and_aggregate_cap":
++        q.emit("outside_before",value=1)
++        q.begin("request");q.emit("inside",value=2);q.end()
++        q.emit("outside_after",value=3)
++        existing=raw_records(q.root)
++        extra={"actual_prior_bytes":sum(v["bytes"] for v in existing.values()),
++               "charged_prior_bytes":q.used,"prior_streams":existing,
++               "fixture_injected_used":TOTAL_LOG_CAP-1}
++        q.used=TOTAL_LOG_CAP-1
++        q.work.deadline=time.monotonic()-1
++        operation=attempt(lambda:q.work.tick("float_parses"))
++        extra["after_refusal_bytes"]=sum(v["bytes"] for v in raw_records(q.root).values())
++    elif name in ("request_close_failure","role_close_failure","both_close_failures"):
++        if name in ("request_close_failure","both_close_failures"):
++            q.begin("request")
++            q.current.close=fail_after_close(q.current.close,"injected_request_close_after_actual_close",
++                                             trace,"request_actual_close")
++        if name in ("role_close_failure","both_close_failures"):
++            q.role_events.close=fail_after_close(q.role_events.close,"injected_role_close_after_actual_close",
++                                                 trace,"role_actual_close")
++        else:
++            original=q.role_events.close
++            def role_close():
++                trace.append("role_actual_close")
++                original()
++            q.role_events.close=role_close
++        operation=attempt(q.close)
++    elif name=="outside_partial_write":
++        q.work.deadline=time.monotonic()-1
++        original=qp_store.write_all
++        def partial(fd,raw):
++            original(fd,raw[:17])
++            raise OSError("injected_partial_role_event_after_17_bytes")
++        qp_store.write_all=partial
++        try:operation=attempt(lambda:q.work.tick("float_parses"))
++        finally:qp_store.write_all=original
++    else:
++        raise ValueError("Unknown fixed fixture")
++    if not q.role_close_attempted:
++        finalization=attempt(q.close)
++    else:
++        finalization={"error":None,"returned":None,"not_retried":True}
++    result={"case":name,"operation":operation,"finalization":finalization,
++        "counts_and_state":q.result(),"streams":raw_records(q.root),"trace":trace,"extra":extra,
++        "same_Work_instance":q.work is initial_work,"new_QP_solves":0,"new_model_calls":0,
++        "old_input_reads":0,"transcendental_calls":0,"fixture_counter_ticks_are_not_model_parses":True}
++    write_json(root/"RETURN_BEFORE_ASSERT.json",result)
++    return result
++
++
++def check(record):
++    name=record["case"];r=record["counts_and_state"];e=record["operation"]["error"]
++    streams=record["streams"];counts=r["work_counts"]
++    if (not record["same_Work_instance"] or counts["columns_started"]!=0
++            or counts["columns_completed"]!=0 or counts["columns_failed"]!=0
++            or r["completed_head_solves"]!=0 or r["completed_head_consumers"]!=0):
++        raise AssertionError("The fault gate ran a QP or replaced Work")
++    if name in ("outside_deadline","after_end_deadline","inside_deadline","immutable_refusal_snapshot"):
++        if (e is None or e["type"]!="Limited" or e["message"]!="Cooperative deadline reached"
++                or counts["float_parses"]!=1 or record["finalization"]["error"] is not None):
++            raise AssertionError("The actual deadline refusal was masked or uncharged")
++        key="request/journal.jsonl" if name=="inside_deadline" else "role_events/journal.jsonl"
++        rows=[json.loads(x) for x in bytes.fromhex(streams[key]["raw_hex"]).splitlines()]
++        if rows[-1]["event"]!="work_refused" or rows[-1]["fields"]["reason"]!="cooperative_deadline":
++            raise AssertionError("No exact durable deadline event")
++        if rows[-1]!=r["last_work_refusal_attempt"]:
++            raise AssertionError("Refusal byte snapshot differs from written event")
++        if name=="immutable_refusal_snapshot" and record["extra"]["fresh_copy"]["fields"]["counts"]["float_parses"]!=1:
++            raise AssertionError("A returned metadata copy mutated the retained refusal")
++    elif name=="outside_arithmetic_cap":
++        if (e is None or e["type"]!="Limited" or e["message"]!="Exact arithmetic work cap exhausted"
++                or counts["arithmetic_attempts"]!=1
++                or r["last_work_refusal_attempt"]["fields"]["reason"]!="arithmetic_cap"):
++            raise AssertionError("The tighter counter cap was masked or refunded")
++    elif name=="channels_and_aggregate_cap":
++        x=record["extra"]
++        if (x["actual_prior_bytes"]!=x["charged_prior_bytes"]
++                or x["after_refusal_bytes"]!=x["actual_prior_bytes"]
++                or e is None or e["type"]!="RuntimeError"
++                or e["message"]!="Aggregate QP original-prefix cap; no reset or refund"
++                or r["actual_qp_log_bytes_attempted"]!=TOTAL_LOG_CAP-1
++                or r["last_work_refusal_attempt"]["fields"]["reason"]!="cooperative_deadline"):
++            raise AssertionError("The role channel bypassed the common cap or lost attempted refusal")
++    elif name in ("request_close_failure","role_close_failure","both_close_failures"):
++        expected=(["request_close"] if name=="request_close_failure" else
++                  ["role_close"] if name=="role_close_failure" else ["request_close","role_close"])
++        if (e is None or e["type"]!="LogFinalizationError"
++                or [x["stage"] for x in r["close_errors"]]!=expected
++                or not r["role_log"]["close_attempted"]
++                or "role_actual_close" not in record["trace"]):
++            raise AssertionError("Independent final close or original failure metadata was lost")
++        if name=="request_close_failure" and not r["role_log"]["close_succeeded"]:
++            raise AssertionError("A request-close failure suppressed the independent role close")
++        if name!="request_close_failure" and r["role_log"]["close_succeeded"]:
++            raise AssertionError("The injected role-close failure became success")
++    elif name=="outside_partial_write":
++        raw=bytes.fromhex(streams["role_events/journal.jsonl"]["raw_hex"])
++        if (e is None or e["type"]!="OSError" or len(raw)!=17 or counts["float_parses"]!=1
++                or r["last_work_refusal_attempt"]["fields"]["reason"]!="cooperative_deadline"
++                or r["role_log"]["records"]!=0):
++            raise AssertionError("A partial refusal write was discarded or falsely completed")
++        intended=qp_store.encoded(r["last_work_refusal_attempt"])
++        if raw!=intended[:17]:
++            raise AssertionError("Original attempted bytes differ from the saved prefix")
++    if name not in ("request_close_failure","role_close_failure","both_close_failures"):
++        if not r["role_log"]["close_succeeded"] or r["close_errors"]:
++            raise AssertionError("Unexpected finalization failure")
++    return True
++
++
++def run(root,deadline):
++    root=Path(root);root.mkdir(parents=True,exist_ok=False)
++    results=[]
++    for name in NAMES:
++        if time.monotonic()>deadline:
++            raise TimeoutError("Pure I/O cooperative budget exhausted before the next fixed case")
++        path=root/name;path.mkdir()
++        record=make_case(name,path)
++        if time.monotonic()>deadline:
++            raise TimeoutError("Pure I/O cooperative budget exhausted; the complete current case is retained")
++        check(record)
++        write_json(path/"CASE_RESULT.json",{"passed":True,"case":name})
++        results.append(record)
++    return {"passed":True,"role":"io","fixed_cases":len(results),"passed_names":list(NAMES),
++        "new_QP_solves":0,"new_model_calls":0,"old_input_reads":0,"transcendental_calls":0,
++        "new_parameter_updates":0,"counter_fixture_scope":"Only explicit tick/refusal/I/O; no real numeric parse or optimizer",
++        "cases":results,"source_defect_addressed":"GT-LOG-1; request-external Work refusal has a live durable role channel"}
+--- a/science/gt_qp_log.py
++++ b/science/gt_qp_log.py
+@@ -1,18 +1,27 @@
+-"""One charged Work across a role; complete per-request logs plus an aggregate cap."""
++"""One charged Work and durable request/role channels under one original-prefix cap."""
++import json
+ from pathlib import Path
+-import time
+ from qp_arithmetic import Work
+ from qp_store import Store, encoded
+ 
+ TOTAL_LOG_CAP=256<<20
+ 
+ 
++class LogFinalizationError(RuntimeError):
++    def __init__(self,errors):
++        self.errors=[dict(x) for x in errors]
++        super().__init__(json.dumps(self.errors,sort_keys=True))
++
++
+ class QPLog:
+     def __init__(self,root,deadline):
+         self.root=Path(root);self.root.mkdir(parents=True,exist_ok=False)
++        self.role_events=Store(self.root/"role_events")
+         self.current=None;self.used=0;self.requests=0;self.consumers=0
+         self.work=Work(deadline=deadline,emit=self.emit)
+-        self.finished=[]
++        self.finished=[];self.close_errors=[]
++        self.role_close_attempted=False;self.role_close_succeeded=False
++        self.last_work_refusal_bytes=None
+ 
+     def _charge(self,raw):
+         if self.used+len(raw)>TOTAL_LOG_CAP:
+@@ -20,35 +29,86 @@
+         self.used+=len(raw)
+ 
+     def begin(self,name):
+-        if self.current is not None or self.work.head_start is not None or self.work.column is not None:
+-            raise ValueError("An earlier charged request remains active")
++        if (self.current is not None or self.work.head_start is not None or self.work.column is not None
++                or self.role_close_attempted):
++            raise ValueError("An earlier request is active or the role has ended")
+         if not name or any(c not in "abcdefghijklmnopqrstuvwxyz0123456789_-" for c in name):
+             raise ValueError("Fixed QP request directory")
+         self.current=Store(self.root/name)
+         self.emit("request_opened",name=name,global_before=dict(self.work.counts))
+ 
+     def emit(self,event_name,**fields):
+-        if self.current is None:
+-            raise RuntimeError("No durable QP request is open")
+-        raw=encoded({"sequence":self.current.sequence,"event":event_name,"fields":fields})
++        if self.role_close_attempted:
++            raise RuntimeError("The role journal has already entered finalization")
++        destination=self.current if self.current is not None else self.role_events
++        raw=encoded({"sequence":destination.sequence,"event":event_name,"fields":fields})
++        if event_name=="work_refused":
++            # Immutable snapshot before either quota admission or physical write.
++            # If logging itself fails, the final counter receipt retains this
++            # attempted rejection without claiming the journal write completed.
++            self.last_work_refusal_bytes=raw
+         self._charge(raw)
+-        self.current.event(event_name,**fields)
++        destination.event(event_name,**fields)
+ 
+     def save(self,name,value):
++        if self.current is None or self.role_close_attempted:
++            raise RuntimeError("A request is required for its complete saved artifact")
+         self._charge(encoded(value))
+         self.current.save(name,value)
+ 
+     def end(self):
+-        if self.current is not None:
+-            current=self.current
+-            self.current=None
+-            current.close()
+-            self.finished.append({"directory":current.root.name,"records":current.sequence,"bytes":current.bytes})
++        if self.current is None:
++            return
++        current=self.current;self.current=None;closed=False
++        try:
++            current.close();closed=True
++        except BaseException as error:
++            item={"stage":"request_close","directory":current.root.name,
++                  "type":type(error).__name__,"message":str(error)}
++            self.close_errors.append(item)
++            try:
++                self.emit("request_close_failed",record=item,counts=dict(self.work.counts))
++            except BaseException as retained:
++                self.close_errors.append({"stage":"request_close_failure_retention",
++                    "directory":current.root.name,"type":type(retained).__name__,"message":str(retained)})
++            raise
++        finally:
++            self.finished.append({"directory":current.root.name,"records":current.sequence,
++                                  "bytes":current.bytes,"close_succeeded":closed})
+ 
++    def close(self):
++        if self.role_close_attempted:
++            raise LogFinalizationError(self.close_errors or
++                [{"stage":"duplicate_finalization","type":"RuntimeError","message":"No repeated close attempt"}])
++        before=len(self.close_errors)
++        try:
++            self.end()
++        except BaseException as error:
++            # end normally records its exact failure. Preserve an unexpected
++            # failure too; independent role close never turns it into success.
++            if len(self.close_errors)==before:
++                self.close_errors.append({"stage":"request_close_unrecorded","directory":None,
++                    "type":type(error).__name__,"message":str(error)})
++        self.role_close_attempted=True
++        try:
++            self.role_events.close()
++            self.role_close_succeeded=True
++        except BaseException as error:
++            self.close_errors.append({"stage":"role_close","directory":"role_events",
++                "type":type(error).__name__,"message":str(error)})
++        if self.close_errors:
++            raise LogFinalizationError(self.close_errors)
++
+     def result(self):
+         return {"work_counts":dict(self.work.counts),"completed_head_solves":self.requests,
+             "completed_head_consumers":self.consumers,"actual_qp_log_bytes_attempted":self.used,
+             "log_cap":TOTAL_LOG_CAP,"request_logs":list(self.finished),
++            "role_log":{"directory":"role_events","records":self.role_events.sequence,
++                "bytes":self.role_events.bytes,"close_attempted":self.role_close_attempted,
++                "close_succeeded":self.role_close_succeeded},
++            "close_errors":[dict(x) for x in self.close_errors],
++            "last_work_refusal_attempt":None if self.last_work_refusal_bytes is None
++                else json.loads(self.last_work_refusal_bytes),
+             "active_head":self.work.head_identity,"active_column":self.work.column,
+             "all_producer_and_consumer_calls_share_one_Work":True,
+             "wrapper_counts_exclude_python_model_arrays_serialization_and_unwrapped_bookkeeping":True}
+--- /dev/null
++++ b/science/run_gram_log_faults.py
+@@ -1,1 +1,93 @@
++"""Single first pure I/O/counter qualification; no optimizer/model/old data imports."""
++import time
++ENTERED=time.monotonic()
++import argparse
++import json
++import os
++from pathlib import Path
++import platform
++import resource
++import sys
++import traceback
++sys.dont_write_bytecode=True
++sys.path.insert(0,str(Path(__file__).resolve().parent))
++from checked_io import report_error,write_all,write_json
++from gt_identity import hex_id,install
++from gt_retained import identity
+ 
++
++def main():
++    p=argparse.ArgumentParser()
++    p.add_argument("--role",choices=("io",),required=True)
++    p.add_argument("--output",type=Path,required=True)
++    p.add_argument("--source-manifest",required=True)
++    p.add_argument("--source-commit",required=True)
++    a=p.parse_args()
++    os.umask(0o077)
++    out=a.output.resolve();out.mkdir(parents=True,exist_ok=False)
++    errors=[];failure=None;status="FAILED"
++    try:
++        hex_id(a.source_commit,40)
++        root=Path(__file__).resolve().parent
++        source=install(root,a.source_manifest)
++        protocol=json.loads((root/"PROTOCOL.json").read_bytes())
++        limits=protocol["roles"]["io"]["child_limits"]
++        for name,pair in limits.items():
++            resource.setrlimit(getattr(resource,"RLIMIT_"+name),tuple(pair))
++        affinity=sorted(os.sched_getaffinity(0));os.sched_setaffinity(0,{affinity[0]})
++        actual={k:list(resource.getrlimit(getattr(resource,"RLIMIT_"+k))) for k in limits}
++        executable=Path(sys.executable).resolve()
++        env={"implementation":platform.python_implementation(),"python":platform.python_version(),
++            "python_executable":str(executable),"python_sha256":identity(executable.read_bytes())["sha256"],
++            "threads":{k:os.environ.get(k) for k in protocol["environment"]["threads"]},
++            "dont_write_bytecode":sys.dont_write_bytecode}
++        write_json(out/"ADMISSION.json",{"role":"io","source_commit":a.source_commit,
++            "source_manifest":a.source_manifest,"source_files":source,"environment":env,
++            "requested_limits":limits,"actual_limits":actual,"affinity":sorted(os.sched_getaffinity(0)),
++            "qualified_old_data_reads":0,"QP_solves":0,"model_calls":0})
++        expected=protocol["environment"]
++        if (actual!=limits or env["implementation"]!="CPython"
++                or env["python"]!=expected["python"]
++                or env["python_sha256"]!=expected["executable_sha256"]
++                or env["python_executable"]!=expected["executable"]
++                or env["threads"]!=expected["threads"] or not env["dont_write_bytecode"]):
++            raise ValueError("Actual pure I/O qualification environment or limits differ")
++        from gt_log_faults import run
++        result=run(out/"data",ENTERED+protocol["roles"]["io"]["cooperative_seconds"])
++        result.update(source_manifest=a.source_manifest,source_commit=a.source_commit,environment=env,
++                      wall_seconds=time.monotonic()-ENTERED)
++        write_json(out/"data/RESULT.json",result)
++        status="PASSED"
++    except BaseException as error:
++        failure={"type":type(error).__name__,"message":str(error),"traceback":traceback.format_exc()}
++        try:write_json(out/"FAILURE.json",failure)
++        except BaseException as e:report_error(errors,"failure_record",e)
++        try:traceback.print_exc()
++        except BaseException as e:report_error(errors,"failure_stderr",e)
++    finally:
++        if errors:status="FAILED"
++        try:write_json(out/"PROCESS.json",{"status":status,"role":"io",
++            "failure_type":None if failure is None else failure["type"],"finalization_errors":list(errors),
++            "usage":list(resource.getrusage(resource.RUSAGE_SELF)),"wall_seconds":time.monotonic()-ENTERED,
++            "actual_authoritative_exit_zero_required":True})
++        except BaseException as e:report_error(errors,"process_record",e)
++        members={}
++        try:paths=[p for p in sorted(out.rglob("*")) if p.is_file()]
++        except BaseException as e:report_error(errors,"inventory",e);paths=[]
++        for path in paths:
++            try:members[str(path.relative_to(out))]=identity(path.read_bytes())
++            except BaseException as e:report_error(errors,"hash:"+str(path.relative_to(out)),e)
++        try:write_json(out/"FILE_MANIFEST.json",{"files":members,"finalization_errors":list(errors)})
++        except BaseException as e:report_error(errors,"manifest",e)
++        if errors:
++            status="FAILED"
++            try:write_json(out/"FINALIZATION_ERRORS.json",{"errors":list(errors)})
++            except BaseException as e:report_error(errors,"final_errors",e)
++    try:write_all(1,(json.dumps({"status":status,"role":"io","errors":errors,
++        "wall_seconds":time.monotonic()-ENTERED},sort_keys=True)+"\n").encode())
++    except BaseException as e:report_error(errors,"completion_stdout",e);status="FAILED"
++    return 0 if status=="PASSED" and not errors else 1
++
++
++if __name__=="__main__":
++    sys.exit(main())
+--- a/science/run_gram_training.py
++++ b/science/run_gram_training.py
+@@ -11,7 +11,7 @@
+ sys.dont_write_bytecode=True
+ sys.path.insert(0,str(Path(__file__).resolve().parent))
+ from checked_io import report_error, write_all, write_json
+-from gt_identity import hex_id, install, qualified
++from gt_identity import hex_id, install, qualified, log_qualified
+ from gt_retained import capture, identity
+ 
+ 
+@@ -21,6 +21,8 @@
+     parser.add_argument("--output",type=Path,required=True)
+     parser.add_argument("--source-manifest",required=True)
+     parser.add_argument("--source-commit",required=True)
++    parser.add_argument("--io-qualification-root",type=Path,required=True)
++    parser.add_argument("--io-qualification-manifest",required=True)
+     parser.add_argument("--head-archive",type=Path,required=True)
+     parser.add_argument("--gram-archive",type=Path,required=True)
+     parser.add_argument("--qualification-root",type=Path)
+@@ -50,13 +52,17 @@
+         write_json(out/"ADMISSION.json",{"role":args.role,"source_commit":args.source_commit,
+             "source_manifest":args.source_manifest,"source_files":source_files,"environment":runtime,
+             "requested_limits":limits,"actual_limits":actual,"affinity":sorted(os.sched_getaffinity(0)),
+-            "no_cloud_claim":True,"confirmation517_access":False})
++            "no_cloud_claim":True,"confirmation517_access":False,
++            "io_qualification_manifest":args.io_qualification_manifest})
+         if actual!=limits:
+             raise ValueError("Actual child resources differ")
++        io_gate=log_qualified(args.io_qualification_root,args.io_qualification_manifest,
++                              args.source_manifest,args.source_commit,runtime)
++        write_json(out/"IO_ADMISSION.json",io_gate)
+         new_gate=None
+         if args.role=="train":
+             new_gate=qualified(args.qualification_root,args.qualification_manifest,
+-                               args.source_manifest,args.source_commit,runtime)
++                               args.source_manifest,args.source_commit,runtime,args.io_qualification_manifest)
+             write_json(out/"NEW_ASSEMBLY_ADMISSION.json",new_gate)
+         admitted=capture(args.head_archive,args.gram_archive,out/"retained",root,runtime)
+         from hq_dependencies import Store
+@@ -72,7 +78,8 @@
+         result.update(source_commit=args.source_commit,source_manifest=args.source_manifest,
+             environment=runtime,scientific_wall_seconds=time.monotonic()-started,
+             entry_to_result_seconds=time.monotonic()-ENTERED,
+-            new_assembly_manifest=None if new_gate is None else args.qualification_manifest)
++            new_assembly_manifest=None if new_gate is None else args.qualification_manifest,
++            io_qualification_manifest=args.io_qualification_manifest)
+         store.finish("RESULT.json",result)
+         status="PASSED"
+     except BaseException as exc:
+@@ -86,7 +93,7 @@
+         except BaseException as e:report_error(errors,"failure_stderr",e)
+     finally:
+         if qp is not None:
+-            try:qp.end()
++            try:qp.close()
+             except BaseException as e:report_error(errors,"qp_close",e)
+             try:write_json(out/"QP_FINAL_COUNTERS.json",qp.result())
+             except BaseException as e:report_error(errors,"qp_final_counts",e)
+--- a/execution/EXECUTOR_MANIFEST.json
++++ b/execution/EXECUTOR_MANIFEST.json
+@@ -1,17 +1,17 @@
+ {
+-  "schema": "hepta.head-gram-training.executor.v1",
++  "schema": "hepta.head-gram-training.executor.v2",
+   "files": {
+     "PLAN_FIXED.json": {
+-      "bytes": 3225,
+-      "sha256": "8aadddcce627374de13bf51545ad5e5f89aa2db467d2411d0975cec0d596f600"
++      "bytes": 4425,
++      "sha256": "45dcb72d36d705cf34ad12dc43b3a611a4f573fff91350f247939aeed89d8f2a"
+     },
+     "checked_io.py": {
+       "bytes": 1306,
+       "sha256": "cf126a27e0f37453c0aa35fcb4568e100514c3eab722c01a899f32504a9ff099"
+     },
+     "execute_once.py": {
+-      "bytes": 11495,
+-      "sha256": "a7f6dac4dd771d08454279127a492566d6892bd730a26e0448746d7fb02f5eb8"
++      "bytes": 14065,
++      "sha256": "1934ca8f24f843c871234e0a4c1cb2853b079222639374bcc6547535f4e87d20"
+     },
+     "outer_support.py": {
+       "bytes": 4017,
+--- a/execution/PLAN_FIXED.json
++++ b/execution/PLAN_FIXED.json
+@@ -1,9 +1,56 @@
+ {
+-  "schema": "hepta.head-gram-training.execution.v1",
+-  "source_manifest": "9413296fc902cc37c774ee00783114554f4a348ecb22989f0190e1815244070d",
++  "schema": "hepta.head-gram-training.execution.v2",
++  "source_manifest": "18689d17cc20512fdfb1d679490215876824a11cb16dbbb870430e9b6d4f752e",
+   "python": "/usr/bin/python3.14",
+   "python_sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+   "roles": {
++    "io": {
++      "fixed_cases": 10,
++      "case_names": [
++        "outside_deadline",
++        "after_end_deadline",
++        "inside_deadline",
++        "outside_arithmetic_cap",
++        "channels_and_aggregate_cap",
++        "request_close_failure",
++        "role_close_failure",
++        "both_close_failures",
++        "outside_partial_write",
++        "immutable_refusal_snapshot"
++      ],
++      "new_QP_solves": 0,
++      "new_model_calls": 0,
++      "old_input_reads": 0,
++      "transcendental_calls": 0,
++      "new_parameter_updates": 0,
++      "child_limits": {
++        "CPU": [
++          10,
++          12
++        ],
++        "AS": [
++          536870912,
++          536870912
++        ],
++        "FSIZE": [
++          4194304,
++          4194304
++        ],
++        "NOFILE": [
++          64,
++          64
++        ],
++        "CORE": [
++          0,
++          0
++        ]
++      },
++      "cooperative_seconds": 15,
++      "child_wait_seconds": 18,
++      "outer_deadline_seconds": 20,
++      "operator_timeout_seconds": 60,
++      "archive_cap_bytes": 16777216
++    },
+     "assembly": {
+       "fixed_matrix": [
+         {
+@@ -117,5 +164,5 @@
+   "source_only_at_freeze": true,
+   "no_automatic_retry": true,
+   "actual_publication_receipt_required": true,
+-  "conditional_progression": "Assembly complete durable PASS and actual exit0 required before independent first training; failures stop this version."
++  "conditional_progression": "Each role is a separate create-only first attempt. Complete durable pure I/O PASS and actual host exit0 precede assembly; same-source/env assembly PASS and actual exit0 precede training. Parent separately authorizes launches. Every first failure stops this version."
+ }
+--- a/execution/execute_once.py
++++ b/execution/execute_once.py
+@@ -35,12 +35,14 @@
+ 
+ def main():
+     parser=argparse.ArgumentParser()
+-    parser.add_argument("--role",choices=("assembly","train"),required=True)
++    parser.add_argument("--role",choices=("io","assembly","train"),required=True)
+     parser.add_argument("--commit",required=True)
+     parser.add_argument("--executor-manifest",required=True)
+     parser.add_argument("--publication",type=Path,required=True)
+-    parser.add_argument("--head-archive",type=Path,required=True)
+-    parser.add_argument("--gram-archive",type=Path,required=True)
++    parser.add_argument("--head-archive",type=Path)
++    parser.add_argument("--gram-archive",type=Path)
++    parser.add_argument("--io-qualification-root",type=Path)
++    parser.add_argument("--io-qualification-manifest")
+     parser.add_argument("--qualification-root",type=Path)
+     parser.add_argument("--qualification-manifest")
+     parser.add_argument("--output",type=Path,required=True)
+@@ -57,26 +59,44 @@
+         plan=json.loads((here/"PLAN_FIXED.json").read_bytes())
+         sf=checked_manifest(source,"SOURCE_MANIFEST.json",plan["source_manifest"])
+         policy=plan["roles"][args.role]
+-        if args.role=="assembly":
+-            if args.qualification_root is not None or args.qualification_manifest is not None:
+-                raise ValueError("Assembly consumes no new successful gate")
+-        elif args.qualification_root is None or args.qualification_manifest is None:
+-            raise ValueError("Training consumes this exact new successful assembly result")
++        if args.role=="io":
++            if any(x is not None for x in (args.head_archive,args.gram_archive,
++                    args.io_qualification_root,args.io_qualification_manifest,
++                    args.qualification_root,args.qualification_manifest)):
++                raise ValueError("Pure I/O qualification reads no old data or prior qualification")
++        else:
++            if any(x is None for x in (args.head_archive,args.gram_archive,
++                    args.io_qualification_root,args.io_qualification_manifest)):
++                raise ValueError("Science requires retained data and this version's successful I/O originals")
++            if args.role=="assembly":
++                if args.qualification_root is not None or args.qualification_manifest is not None:
++                    raise ValueError("Assembly consumes no earlier assembly gate")
++            elif args.qualification_root is None or args.qualification_manifest is None:
++                raise ValueError("Training consumes this exact new successful assembly result")
+         proof=publication(args.publication,args.commit,plan["source_manifest"],
+                           args.executor_manifest,sf,ef,source,here)
+         write_bytes(root/"PUBLICATION.original.json",args.publication.read_bytes())
+         snapshot=copy_members(source,root/"source",sf,"SOURCE_MANIFEST.json")
+         copy_members(here,root/"executor",ef,"EXECUTOR_MANIFEST.json")
+-        inputs=root/"inputs";inputs.mkdir()
+-        for key,path in (("head_archive",args.head_archive),("gram_archive",args.gram_archive)):
+-            if record(path)!=plan["inputs"][key]:
+-                raise ValueError("The entire retained original archive differs: "+key)
+-            write_bytes(inputs/(key+".original.zip"),path.read_bytes())
+-        command=[plan["python"],"-I","-B",str(snapshot/"run_gram_training.py"),
++        entry="run_gram_log_faults.py" if args.role=="io" else "run_gram_training.py"
++        flags=["-I","-S","-B"] if args.role=="io" else ["-I","-B"]
++        command=[plan["python"],*flags,str(snapshot/entry),
+             "--role",args.role,"--output",str(root/"science"),
+-            "--source-manifest",plan["source_manifest"],"--source-commit",args.commit,
+-            "--head-archive",str(inputs/"head_archive.original.zip"),
+-            "--gram-archive",str(inputs/"gram_archive.original.zip")]
++            "--source-manifest",plan["source_manifest"],"--source-commit",args.commit]
++        if args.role!="io":
++            inputs=root/"inputs";inputs.mkdir()
++            for key,path in (("head_archive",args.head_archive),("gram_archive",args.gram_archive)):
++                if record(path)!=plan["inputs"][key]:
++                    raise ValueError("The entire retained original archive differs: "+key)
++                write_bytes(inputs/(key+".original.zip"),path.read_bytes())
++            exact_hex(args.io_qualification_manifest,64)
++            io_root=args.io_qualification_root.resolve()
++            io_files=checked_manifest(io_root,"FILE_MANIFEST.json",args.io_qualification_manifest)
++            io_copy=copy_members(io_root,root/"io_qualification_input",io_files,"FILE_MANIFEST.json")
++            command+=["--head-archive",str(inputs/"head_archive.original.zip"),
++                "--gram-archive",str(inputs/"gram_archive.original.zip"),
++                "--io-qualification-root",str(io_copy),
++                "--io-qualification-manifest",args.io_qualification_manifest]
+         if args.role=="train":
+             exact_hex(args.qualification_manifest,64)
+             original=args.qualification_root.resolve()
+@@ -91,7 +111,8 @@
+         write_json(root/"OUTER_ADMISSION.json",{"source_commit":args.commit,
+             "source_manifest":plan["source_manifest"],"executor_manifest":args.executor_manifest,
+             "role":args.role,"publication":proof,"command":command,
+-            "source_snapshot_checked":True,"original_inputs":plan["inputs"],
++            "source_snapshot_checked":True,"original_inputs":{} if args.role=="io" else plan["inputs"],
++            "io_qualification_manifest":args.io_qualification_manifest,
+             "new_assembly_manifest":args.qualification_manifest,
+             "entry_monotonic":ENTERED,"deadline_monotonic":deadline,"policy":policy,
+             "automatic_retry":False,"deployment":"explicit local ROG CPU, not cloud"})
+@@ -133,15 +154,29 @@
+                 or admission.get("requested_limits")!=policy["child_limits"]
+                 or len(admission.get("affinity",[]))!=1 or (root/"science/FAILURE.json").exists()):
+             raise ValueError("The complete successful source/resources/result binding differs")
+-        wanted=84 if args.role=="assembly" else 1344
+-        heads=2 if args.role=="assembly" else 32
+-        if (result["qp"]["work_counts"]["columns_completed"]!=wanted
+-                or result["qp"]["work_counts"]["columns_failed"]!=0
+-                or result["qp"]["completed_head_consumers"]!=heads
+-                or result["qp"]["completed_head_solves"]!=heads
+-                or (args.role=="train" and result["candidate_forward_evaluations"]!=96)):
+-            raise ValueError("Actual fixed role counts differ")
+-        execution["scientific_counts_when_not_returned"]={"physics":result["counts"],"qp":result["qp"]}
++        if args.role=="io":
++            if (result.get("fixed_cases")!=10 or result.get("passed_names")!=policy["case_names"]
++                    or any(result.get(k)!=0 for k in ("new_QP_solves","new_model_calls",
++                            "old_input_reads","transcendental_calls","new_parameter_updates"))):
++                raise ValueError("Actual ten-case pure I/O outcome differs")
++            execution["scientific_counts_when_not_returned"]={"io_cases":10,
++                "new_QP_solves":0,"new_model_calls":0,"old_input_reads":0}
++        else:
++            wanted=84 if args.role=="assembly" else 1344
++            heads=2 if args.role=="assembly" else 32
++            final_qp=json.loads((root/"science/QP_FINAL_COUNTERS.json").read_bytes())
++            write_json(root/"QP_FINAL_READBACK.json",final_qp)
++            if (result["qp"]["work_counts"]["columns_completed"]!=wanted
++                    or result["qp"]["work_counts"]["columns_failed"]!=0
++                    or result["qp"]["completed_head_consumers"]!=heads
++                    or result["qp"]["completed_head_solves"]!=heads
++                    or result.get("io_qualification_manifest")!=args.io_qualification_manifest
++                    or final_qp.get("work_counts")!=result["qp"]["work_counts"]
++                    or final_qp.get("role_log",{}).get("close_succeeded") is not True
++                    or final_qp.get("close_errors")!=[]
++                    or (args.role=="train" and result["candidate_forward_evaluations"]!=96)):
++                raise ValueError("Actual fixed role counts or final close differ")
++            execution["scientific_counts_when_not_returned"]={"physics":result["counts"],"qp":final_qp}
+         execution["science_manifest"]=manifest_identity
+         passed=True
+     except BaseException as exc:

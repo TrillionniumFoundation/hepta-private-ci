@@ -1,0 +1,929 @@
+{
+  "actual_scientific_or_interval_experiments": 0,
+  "archive_sha256": "4b6f8b5262c3fa99b1ece6cfe0d12c2dbe3dd8d3896b74668df49cb863ae8171",
+  "batch_breakdown": {
+    "FD": 8,
+    "centers": 32,
+    "trials": 64,
+    "validation": 4
+  },
+  "candidate_import_or_calls": 0,
+  "counts": {
+    "actor.hard_context": 108,
+    "actor.hard_path_metrics": 5184,
+    "actor.hard_policy_gradient": 1536,
+    "actor.ndu_context": 108,
+    "actor.row_forward": 5184,
+    "actor.row_reverse": 1536,
+    "baseline.context": 2,
+    "baseline.fixed_schedule": 48,
+    "baseline.preentry_stop": 48,
+    "batch.commit": 108,
+    "control.candidate_gate": 64,
+    "control.strict_common_direction": 32,
+    "public.training_row": 48,
+    "public.validation_row": 48,
+    "qualification.initial_FD": 8
+  },
+  "encoded_stream_upper_bound": 222953472,
+  "execution_authorized_by_template": false,
+  "manifest_sha256": "a1fb3de2e0410573a317336da462d3d49030d185feba956a9eea6ecd4bbe7207",
+  "members": [
+    {
+      "archive_full_bytes_CRC_EOF_equal": true,
+      "bytes": 5140,
+      "name": "PREPARE_SOURCE.py",
+      "sha256": "d3ce2e5c04e3bc8407604120ad30f46ed50e13fe56d70a12400b695d6364e090"
+    },
+    {
+      "archive_full_bytes_CRC_EOF_equal": true,
+      "bytes": 6871,
+      "name": "PROTOCOL_ZH.md",
+      "sha256": "56d40cef123473a9052fb435f5355169396a537ab115cc77c03b3cf293d54939"
+    },
+    {
+      "archive_full_bytes_CRC_EOF_equal": true,
+      "bytes": 2748,
+      "name": "README_ZH.md",
+      "sha256": "26103199d58b5b3063d90c3db1dca3cbd1b7a5c8ee196eb7a1ca1614809e23cf"
+    },
+    {
+      "archive_full_bytes_CRC_EOF_equal": true,
+      "bytes": 3435,
+      "name": "RESOURCE_BOUNDS_ZH.md",
+      "sha256": "f95861658181743a5bd370e8988cdb916bbc0e5739acc65a02eae9cc9258bc91"
+    },
+    {
+      "archive_full_bytes_CRC_EOF_equal": true,
+      "bytes": 3796,
+      "name": "SOURCE_REVIEW_MAP_ZH.md",
+      "sha256": "774da721fb066f46f2a0302f66dfc5261af7c3f3ee57359761c6532747d671d0"
+    },
+    {
+      "archive_full_bytes_CRC_EOF_equal": true,
+      "bytes": 2652,
+      "name": "metadata/ACTIVE_SOURCE_PINS.json",
+      "sha256": "5bd7865be88f9ad7052ac351eaa98d60ce3140625706ea50a05d8aeb1a16c0ca"
+    },
+    {
+      "archive_full_bytes_CRC_EOF_equal": true,
+      "bytes": 530,
+      "name": "metadata/BASELINE_SOURCE.json",
+      "sha256": "5f8204674fd2224340b335c135a89815ec0e434f3a8f6dff0b5ad1fba8dbe342"
+    },
+    {
+      "archive_full_bytes_CRC_EOF_equal": true,
+      "bytes": 1280,
+      "name": "metadata/INHERITANCE.json",
+      "sha256": "5148d29a2ed24a2c103810d4ff05338764b55e20d279fd577d208b6b0969243f"
+    },
+    {
+      "archive_full_bytes_CRC_EOF_equal": true,
+      "bytes": 11293,
+      "name": "metadata/PREREGISTRATION.json",
+      "sha256": "890266361cba2854500c3eefafb5b3c05596f39e9be2b61cc662cef7ea6065ce"
+    },
+    {
+      "archive_full_bytes_CRC_EOF_equal": true,
+      "bytes": 760,
+      "name": "metadata/ROOT_EXECUTION_REMAINDERS.json",
+      "sha256": "b84b6b2e3d39767a7aed2ee28874bac0b92b9b65f34580d0a11b00e5091739bd"
+    },
+    {
+      "archive_full_bytes_CRC_EOF_equal": true,
+      "bytes": 1217,
+      "name": "metadata/STATIC_AUTHOR_REVIEW.json",
+      "sha256": "001af502160f81717e625d1c158c35ddffc9ce95b682ac79a567078b55790f4a"
+    },
+    {
+      "archive_full_bytes_CRC_EOF_equal": true,
+      "bytes": 2720,
+      "name": "metadata/STATIC_BUDGET.json",
+      "sha256": "8d086c9b2643a8514d719ad640c5b794e5155f010b02458da3f1491f0e27a498"
+    },
+    {
+      "archive_full_bytes_CRC_EOF_equal": true,
+      "bytes": 361,
+      "name": "metadata/static_source_check/NORMAL_LOCAL.json",
+      "sha256": "b6248acecfc5948ef348be45e52e539f94a4ab2f2ff22f34d8c0aff2b073dbb3"
+    },
+    {
+      "archive_full_bytes_CRC_EOF_equal": true,
+      "bytes": 170,
+      "name": "metadata/static_source_check/PROCESS.json",
+      "sha256": "26e56bbe9a1e4af8c937262e379a0ebe4f2c62778d1d412dbdbf7c0f3876e722"
+    },
+    {
+      "archive_full_bytes_CRC_EOF_equal": true,
+      "bytes": 258,
+      "name": "metadata/static_source_check/REQUEST.json",
+      "sha256": "4a3910a5e4146ef04ae6787204b69f0212a6533c360da1f42ecee261828669b6"
+    },
+    {
+      "archive_full_bytes_CRC_EOF_equal": true,
+      "bytes": 4993,
+      "name": "metadata/static_source_check/RESULT.json",
+      "sha256": "8b7e820077f3710023bddfd4ddfb161ca0dd5efea60cf60a0f24520603eff4c8"
+    },
+    {
+      "archive_full_bytes_CRC_EOF_equal": true,
+      "bytes": 0,
+      "name": "metadata/static_source_check/stderr.original.bin",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "archive_full_bytes_CRC_EOF_equal": true,
+      "bytes": 116,
+      "name": "metadata/static_source_check/stdout.original.bin",
+      "sha256": "c5e716ebbfb710477d1171aab689de152a78af4ae78814e67de34fe23ef87cc1"
+    },
+    {
+      "archive_full_bytes_CRC_EOF_equal": true,
+      "bytes": 2298,
+      "name": "provenance/original_design_PROPOSED_PROTOCOL.json",
+      "sha256": "5e67996bc6bd10ab6e682e57b1c7d83acede700ace18ae1a53ea38c6b0faeb74"
+    },
+    {
+      "archive_full_bytes_CRC_EOF_equal": true,
+      "bytes": 12759,
+      "name": "provenance/original_design_THEORY_AND_CONTRACT_ZH.md",
+      "sha256": "6037ae4a6a6018ed488f76fe6aba0b9c824f69b0fb502ca54cde34f5a62e1826"
+    },
+    {
+      "archive_full_bytes_CRC_EOF_equal": true,
+      "bytes": 103869,
+      "name": "provenance/original_portable_RESULT.json",
+      "sha256": "8d140cf39ccc7da2a2705e94f5c562b2538fdaaa1164be3a9db409ced8418713"
+    },
+    {
+      "archive_full_bytes_CRC_EOF_equal": true,
+      "bytes": 1012,
+      "name": "provenance/smooth_reference_DOMAIN_CLARIFICATION_ZH.md",
+      "sha256": "8a8d043893890a67bf6e6b33fd8a81e9f98c77a06124fc8e08a64acf131c4cd9"
+    },
+    {
+      "archive_full_bytes_CRC_EOF_equal": true,
+      "bytes": 7729,
+      "name": "provenance/smooth_reference_PROOF_ZH.md",
+      "sha256": "af065aee0c66d0d7ea1d1cdf243f651a9cc204e39da67da3d97d90781115e2a8"
+    },
+    {
+      "archive_full_bytes_CRC_EOF_equal": true,
+      "bytes": 785,
+      "name": "provenance/smooth_reference_RATIONAL_CHECK.json",
+      "sha256": "267f3d68c57f1a56d18dbc100f23a49faa0de4048d69586b8ae25f161101ac90"
+    },
+    {
+      "archive_full_bytes_CRC_EOF_equal": true,
+      "bytes": 1631,
+      "name": "provenance/smooth_reference_check_rational_bounds.py",
+      "sha256": "11d46eeef43b5d0dedafd9e68d809317b65e8241aecd3e4534ab638bce25d698"
+    },
+    {
+      "archive_full_bytes_CRC_EOF_equal": true,
+      "bytes": 450,
+      "name": "provenance/smooth_reference_peer_HANDOFF.json",
+      "sha256": "5827456e72304416daea87d92b594adfadca436eb9c28a29375feab3a07ad816"
+    },
+    {
+      "archive_full_bytes_CRC_EOF_equal": true,
+      "bytes": 849,
+      "name": "provenance/smooth_reference_peer_INPUTS.json",
+      "sha256": "a8b21a9c9927fb203ac774f96664080d7cd11dd67eca96a11860fbce9b99baf0"
+    },
+    {
+      "archive_full_bytes_CRC_EOF_equal": true,
+      "bytes": 2892,
+      "name": "provenance/smooth_reference_peer_REVIEW_ZH.md",
+      "sha256": "f03ec1f0e3033b4ea097763c063215e592c4624bdd32b995a13806d4bcb778ac"
+    },
+    {
+      "archive_full_bytes_CRC_EOF_equal": true,
+      "bytes": 3548,
+      "name": "source/action_portfolio_solver.py",
+      "sha256": "a16b6bfa2ed67e5ad7f1ac817e13dc142d06a470c6c113122659dab95226bbbf"
+    },
+    {
+      "archive_full_bytes_CRC_EOF_equal": true,
+      "bytes": 8981,
+      "name": "source/admission.py",
+      "sha256": "e9bb2f1739a1d95efdeb923fcc7a6ee24437372f12f86fc86964b8c341b8e9c9"
+    },
+    {
+      "archive_full_bytes_CRC_EOF_equal": true,
+      "bytes": 4988,
+      "name": "source/artifact_io.py",
+      "sha256": "7ca22d520d1d1259060e40a029888b169b3189f3e60dde7c44a87f06232cc937"
+    },
+    {
+      "archive_full_bytes_CRC_EOF_equal": true,
+      "bytes": 2262,
+      "name": "source/cohort.py",
+      "sha256": "3401d900202de11dde5deacafad00f507f38eeebb5f693d98b85834996435814"
+    },
+    {
+      "archive_full_bytes_CRC_EOF_equal": true,
+      "bytes": 3915,
+      "name": "source/contract.py",
+      "sha256": "a1e72720198133fb42d848ce27d6f37134f5519f511a750c49d07c017b048293"
+    },
+    {
+      "archive_full_bytes_CRC_EOF_equal": true,
+      "bytes": 7295,
+      "name": "source/control.py",
+      "sha256": "72e85b7bc66dd247f4676c145ff035bc399f56e823c6708999c22f250e4978cf"
+    },
+    {
+      "archive_full_bytes_CRC_EOF_equal": true,
+      "bytes": 6807,
+      "name": "source/entry.py",
+      "sha256": "272c9997e0ec612b8eda36cbcf12c929870b785cc7d5368d372fd852dd7695f8"
+    },
+    {
+      "archive_full_bytes_CRC_EOF_equal": true,
+      "bytes": 18076,
+      "name": "source/experiment.py",
+      "sha256": "185ab2f7cd9185ba44d4986305097bf71fa9dbc04327c1086dacdf31c6fdf14c"
+    },
+    {
+      "archive_full_bytes_CRC_EOF_equal": true,
+      "bytes": 3906,
+      "name": "source/hard_gradient.py",
+      "sha256": "6196931f92e63c637d0338c0203dcd484220fb606d98bd0cd9d03bde633b9d26"
+    },
+    {
+      "archive_full_bytes_CRC_EOF_equal": true,
+      "bytes": 13530,
+      "name": "source/model.py",
+      "sha256": "c697121791b6094275f9d13f70520231335bd01c03d0304448128867e91edac6"
+    },
+    {
+      "archive_full_bytes_CRC_EOF_equal": true,
+      "bytes": 3225,
+      "name": "source/protocol.py",
+      "sha256": "65139ae1e02a301fe5f8da76ec60bb6213f90f7ca969fb047db78406a02983c5"
+    },
+    {
+      "archive_full_bytes_CRC_EOF_equal": true,
+      "bytes": 12960,
+      "name": "source/records.py",
+      "sha256": "3929394b81dcab8797a2bfae32acb670976e230d120fa59c0b126587fa955b0a"
+    },
+    {
+      "archive_full_bytes_CRC_EOF_equal": true,
+      "bytes": 6003,
+      "name": "source/retention.py",
+      "sha256": "973ff57154226c89d10bd59acfe755fd2f4580fd708c4fe36524421c13a22cfd"
+    },
+    {
+      "archive_full_bytes_CRC_EOF_equal": true,
+      "bytes": 11902,
+      "name": "source/runtime.py",
+      "sha256": "6a61947f56793d964ccbe659c9a8a77124b89ec1be8cde5a38492c6314061e49"
+    },
+    {
+      "archive_full_bytes_CRC_EOF_equal": true,
+      "bytes": 36125,
+      "name": "source/saved_reader.py",
+      "sha256": "7969feedc2b2fcb1edce4b0e313a6c4c698d12729d42710bc356b99aaf5ddfce"
+    },
+    {
+      "archive_full_bytes_CRC_EOF_equal": true,
+      "bytes": 822,
+      "name": "templates/AUTHORIZATION.template.json",
+      "sha256": "a6737986f2204b4dea68dd2d28cdaa2241f9c081009781d4b1392286b4752a2d"
+    },
+    {
+      "archive_full_bytes_CRC_EOF_equal": true,
+      "bytes": 680,
+      "name": "templates/NORMAL_REQUEST.template.json",
+      "sha256": "56858ac9842837bae65ee440ff714258d19796213f58e5584ed198bc7edce9e1"
+    },
+    {
+      "archive_full_bytes_CRC_EOF_equal": true,
+      "bytes": 846,
+      "name": "templates/SOURCE_PREPARATION_PLAN.json",
+      "sha256": "53781996e64cc84bf06960d0c5d64f5b126c68519f75edc61eb553ef388df211"
+    }
+  ],
+  "metadata_wall_seconds": 0.26408975399863266,
+  "originals": [
+    {
+      "bytes": 7837,
+      "name": "inputs/SOURCE_MANIFEST.original.json",
+      "sha256": "a1fb3de2e0410573a317336da462d3d49030d185feba956a9eea6ecd4bbe7207"
+    },
+    {
+      "bytes": 342828,
+      "name": "inputs/SOURCE_ORIGINALS.original.zip",
+      "sha256": "4b6f8b5262c3fa99b1ece6cfe0d12c2dbe3dd8d3896b74668df49cb863ae8171"
+    },
+    {
+      "bytes": 3091,
+      "name": "inputs/AUTHOR_HANDOFF.original.json",
+      "sha256": "196b4424cd4728e4c1af5e739a67d425b658d22e68431a72b8eae60ab470ddd5"
+    }
+  ],
+  "passed": true,
+  "python": [
+    {
+      "AST_compile_only": true,
+      "bytes": 5140,
+      "lines": 98,
+      "name": "PREPARE_SOURCE.py",
+      "sha256": "d3ce2e5c04e3bc8407604120ad30f46ed50e13fe56d70a12400b695d6364e090",
+      "top_level_functions": [
+        {
+          "first": 16,
+          "last": 19,
+          "name": "sync"
+        },
+        {
+          "first": 21,
+          "last": 26,
+          "name": "write"
+        },
+        {
+          "first": 28,
+          "last": 96,
+          "name": "main"
+        }
+      ]
+    },
+    {
+      "AST_compile_only": true,
+      "bytes": 1631,
+      "lines": 39,
+      "name": "provenance/smooth_reference_check_rational_bounds.py",
+      "sha256": "11d46eeef43b5d0dedafd9e68d809317b65e8241aecd3e4534ab638bce25d698",
+      "top_level_functions": []
+    },
+    {
+      "AST_compile_only": true,
+      "bytes": 3548,
+      "lines": 85,
+      "name": "source/action_portfolio_solver.py",
+      "sha256": "a16b6bfa2ed67e5ad7f1ac817e13dc142d06a470c6c113122659dab95226bbbf",
+      "top_level_functions": [
+        {
+          "first": 12,
+          "last": 19,
+          "name": "Solution"
+        },
+        {
+          "first": 22,
+          "last": 33,
+          "name": "_problem"
+        },
+        {
+          "first": 36,
+          "last": 38,
+          "name": "_lse"
+        },
+        {
+          "first": 41,
+          "last": 55,
+          "name": "normalized_log_ce"
+        },
+        {
+          "first": 58,
+          "last": 85,
+          "name": "solve_bounded_logit_ce"
+        }
+      ]
+    },
+    {
+      "AST_compile_only": true,
+      "bytes": 8981,
+      "lines": 153,
+      "name": "source/admission.py",
+      "sha256": "e9bb2f1739a1d95efdeb923fcc7a6ee24437372f12f86fc86964b8c341b8e9c9",
+      "top_level_functions": [
+        {
+          "first": 9,
+          "last": 10,
+          "name": "word_bytes"
+        },
+        {
+          "first": 12,
+          "last": 13,
+          "name": "word_equal"
+        },
+        {
+          "first": 15,
+          "last": 20,
+          "name": "owner_pin"
+        },
+        {
+          "first": 22,
+          "last": 25,
+          "name": "value_pin"
+        },
+        {
+          "first": 27,
+          "last": 29,
+          "name": "paths"
+        },
+        {
+          "first": 31,
+          "last": 33,
+          "name": "path_tags"
+        },
+        {
+          "first": 35,
+          "last": 79,
+          "name": "admit_graph"
+        },
+        {
+          "first": 81,
+          "last": 108,
+          "name": "admit_metrics"
+        },
+        {
+          "first": 110,
+          "last": 132,
+          "name": "commit_batch"
+        },
+        {
+          "first": 134,
+          "last": 153,
+          "name": "admit_trial"
+        }
+      ]
+    },
+    {
+      "AST_compile_only": true,
+      "bytes": 4988,
+      "lines": 99,
+      "name": "source/artifact_io.py",
+      "sha256": "7ca22d520d1d1259060e40a029888b169b3189f3e60dde7c44a87f06232cc937",
+      "top_level_functions": [
+        {
+          "first": 11,
+          "last": 26,
+          "name": "pin"
+        },
+        {
+          "first": 28,
+          "last": 58,
+          "name": "inventory"
+        },
+        {
+          "first": 60,
+          "last": 99,
+          "name": "archive"
+        }
+      ]
+    },
+    {
+      "AST_compile_only": true,
+      "bytes": 2262,
+      "lines": 49,
+      "name": "source/cohort.py",
+      "sha256": "3401d900202de11dde5deacafad00f507f38eeebb5f693d98b85834996435814",
+      "top_level_functions": [
+        {
+          "first": 6,
+          "last": 8,
+          "name": "training_spec"
+        },
+        {
+          "first": 10,
+          "last": 12,
+          "name": "validation_spec"
+        },
+        {
+          "first": 14,
+          "last": 15,
+          "name": "training_ids"
+        },
+        {
+          "first": 17,
+          "last": 18,
+          "name": "validation_ids"
+        },
+        {
+          "first": 20,
+          "last": 41,
+          "name": "make_validation"
+        },
+        {
+          "first": 43,
+          "last": 49,
+          "name": "preregistration"
+        }
+      ]
+    },
+    {
+      "AST_compile_only": true,
+      "bytes": 3915,
+      "lines": 84,
+      "name": "source/contract.py",
+      "sha256": "a1e72720198133fb42d848ce27d6f37134f5519f511a750c49d07c017b048293",
+      "top_level_functions": [
+        {
+          "first": 62,
+          "last": 84,
+          "name": "declaration"
+        }
+      ]
+    },
+    {
+      "AST_compile_only": true,
+      "bytes": 7295,
+      "lines": 133,
+      "name": "source/control.py",
+      "sha256": "72e85b7bc66dd247f4676c145ff035bc399f56e823c6708999c22f250e4978cf",
+      "top_level_functions": [
+        {
+          "first": 10,
+          "last": 11,
+          "name": "words"
+        },
+        {
+          "first": 13,
+          "last": 84,
+          "name": "direction"
+        },
+        {
+          "first": 86,
+          "last": 114,
+          "name": "gate"
+        },
+        {
+          "first": 116,
+          "last": 121,
+          "name": "fixed_direction"
+        },
+        {
+          "first": 123,
+          "last": 133,
+          "name": "fd_report"
+        }
+      ]
+    },
+    {
+      "AST_compile_only": true,
+      "bytes": 6807,
+      "lines": 124,
+      "name": "source/entry.py",
+      "sha256": "272c9997e0ec612b8eda36cbcf12c929870b785cc7d5368d372fd852dd7695f8",
+      "top_level_functions": [
+        {
+          "first": 16,
+          "last": 17,
+          "name": "hard_exit"
+        },
+        {
+          "first": 19,
+          "last": 22,
+          "name": "sync_dir"
+        },
+        {
+          "first": 24,
+          "last": 29,
+          "name": "write"
+        },
+        {
+          "first": 31,
+          "last": 41,
+          "name": "read"
+        },
+        {
+          "first": 43,
+          "last": 121,
+          "name": "main"
+        }
+      ]
+    },
+    {
+      "AST_compile_only": true,
+      "bytes": 18076,
+      "lines": 281,
+      "name": "source/experiment.py",
+      "sha256": "185ab2f7cd9185ba44d4986305097bf71fa9dbc04327c1086dacdf31c6fdf14c",
+      "top_level_functions": [
+        {
+          "first": 13,
+          "last": 281,
+          "name": "Experiment"
+        }
+      ]
+    },
+    {
+      "AST_compile_only": true,
+      "bytes": 3906,
+      "lines": 81,
+      "name": "source/hard_gradient.py",
+      "sha256": "6196931f92e63c637d0338c0203dcd484220fb606d98bd0cd9d03bde633b9d26",
+      "top_level_functions": [
+        {
+          "first": 10,
+          "last": 14,
+          "name": "finite"
+        },
+        {
+          "first": 16,
+          "last": 26,
+          "name": "positive_softmax"
+        },
+        {
+          "first": 28,
+          "last": 81,
+          "name": "row_gradient"
+        }
+      ]
+    },
+    {
+      "AST_compile_only": true,
+      "bytes": 13530,
+      "lines": 305,
+      "name": "source/model.py",
+      "sha256": "c697121791b6094275f9d13f70520231335bd01c03d0304448128867e91edac6",
+      "top_level_functions": [
+        {
+          "first": 15,
+          "last": 17,
+          "name": "_finite"
+        },
+        {
+          "first": 19,
+          "last": 22,
+          "name": "_round_even"
+        },
+        {
+          "first": 24,
+          "last": 32,
+          "name": "quantize"
+        },
+        {
+          "first": 34,
+          "last": 37,
+          "name": "hard_quality"
+        },
+        {
+          "first": 39,
+          "last": 44,
+          "name": "refine"
+        },
+        {
+          "first": 46,
+          "last": 64,
+          "name": "make_row"
+        },
+        {
+          "first": 66,
+          "last": 73,
+          "name": "features"
+        },
+        {
+          "first": 75,
+          "last": 79,
+          "name": "sigmoid"
+        },
+        {
+          "first": 81,
+          "last": 85,
+          "name": "softmax"
+        },
+        {
+          "first": 87,
+          "last": 88,
+          "name": "F"
+        },
+        {
+          "first": 90,
+          "last": 102,
+          "name": "inverse"
+        },
+        {
+          "first": 104,
+          "last": 150,
+          "name": "forward"
+        },
+        {
+          "first": 152,
+          "last": 186,
+          "name": "reverse"
+        },
+        {
+          "first": 188,
+          "last": 199,
+          "name": "aggregate"
+        },
+        {
+          "first": 201,
+          "last": 218,
+          "name": "update"
+        },
+        {
+          "first": 220,
+          "last": 221,
+          "name": "fd_direction"
+        },
+        {
+          "first": 223,
+          "last": 258,
+          "name": "metrics"
+        },
+        {
+          "first": 260,
+          "last": 266,
+          "name": "stop"
+        },
+        {
+          "first": 268,
+          "last": 289,
+          "name": "schedule"
+        },
+        {
+          "first": 291,
+          "last": 304,
+          "name": "metric_summary"
+        }
+      ]
+    },
+    {
+      "AST_compile_only": true,
+      "bytes": 3225,
+      "lines": 72,
+      "name": "source/protocol.py",
+      "sha256": "65139ae1e02a301fe5f8da76ec60bb6213f90f7ca969fb047db78406a02983c5",
+      "top_level_functions": [
+        {
+          "first": 58,
+          "last": 72,
+          "name": "declaration"
+        }
+      ]
+    },
+    {
+      "AST_compile_only": true,
+      "bytes": 12960,
+      "lines": 307,
+      "name": "source/records.py",
+      "sha256": "3929394b81dcab8797a2bfae32acb670976e230d120fa59c0b126587fa955b0a",
+      "top_level_functions": [
+        {
+          "first": 16,
+          "last": 21,
+          "name": "Vector"
+        },
+        {
+          "first": 23,
+          "last": 24,
+          "name": "sha"
+        },
+        {
+          "first": 26,
+          "last": 27,
+          "name": "json_bytes"
+        },
+        {
+          "first": 29,
+          "last": 34,
+          "name": "sync_dir"
+        },
+        {
+          "first": 36,
+          "last": 41,
+          "name": "make_dir"
+        },
+        {
+          "first": 43,
+          "last": 58,
+          "name": "write_new"
+        },
+        {
+          "first": 60,
+          "last": 93,
+          "name": "encode"
+        },
+        {
+          "first": 95,
+          "last": 148,
+          "name": "validate_encoded"
+        },
+        {
+          "first": 150,
+          "last": 250,
+          "name": "Store"
+        },
+        {
+          "first": 252,
+          "last": 306,
+          "name": "readback"
+        }
+      ]
+    },
+    {
+      "AST_compile_only": true,
+      "bytes": 6003,
+      "lines": 132,
+      "name": "source/retention.py",
+      "sha256": "973ff57154226c89d10bd59acfe755fd2f4580fd708c4fe36524421c13a22cfd",
+      "top_level_functions": [
+        {
+          "first": 10,
+          "last": 132,
+          "name": "Store"
+        }
+      ]
+    },
+    {
+      "AST_compile_only": true,
+      "bytes": 11902,
+      "lines": 216,
+      "name": "source/runtime.py",
+      "sha256": "6a61947f56793d964ccbe659c9a8a77124b89ec1be8cde5a38492c6314061e49",
+      "top_level_functions": [
+        {
+          "first": 21,
+          "last": 24,
+          "name": "write_json"
+        },
+        {
+          "first": 26,
+          "last": 64,
+          "name": "Budget"
+        },
+        {
+          "first": 66,
+          "last": 74,
+          "name": "project"
+        },
+        {
+          "first": 76,
+          "last": 90,
+          "name": "limits"
+        },
+        {
+          "first": 92,
+          "last": 100,
+          "name": "copy_members"
+        },
+        {
+          "first": 102,
+          "last": 216,
+          "name": "run"
+        }
+      ]
+    },
+    {
+      "AST_compile_only": true,
+      "bytes": 36125,
+      "lines": 510,
+      "name": "source/saved_reader.py",
+      "sha256": "7969feedc2b2fcb1edce4b0e313a6c4c698d12729d42710bc356b99aaf5ddfce",
+      "top_level_functions": [
+        {
+          "first": 21,
+          "last": 22,
+          "name": "train_ids"
+        },
+        {
+          "first": 24,
+          "last": 25,
+          "name": "validation_ids"
+        },
+        {
+          "first": 27,
+          "last": 29,
+          "name": "receipt"
+        },
+        {
+          "first": 31,
+          "last": 51,
+          "name": "decode"
+        },
+        {
+          "first": 53,
+          "last": 55,
+          "name": "require"
+        },
+        {
+          "first": 57,
+          "last": 60,
+          "name": "finite_vector"
+        },
+        {
+          "first": 62,
+          "last": 421,
+          "name": "Semantic"
+        },
+        {
+          "first": 423,
+          "last": 428,
+          "name": "open_regular"
+        },
+        {
+          "first": 430,
+          "last": 510,
+          "name": "readback"
+        }
+      ]
+    }
+  ],
+  "static_calls": 14062,
+  "static_frames": 28252
+}

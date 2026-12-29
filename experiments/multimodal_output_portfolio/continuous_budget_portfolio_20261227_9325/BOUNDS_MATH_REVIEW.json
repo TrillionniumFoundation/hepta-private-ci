@@ -1,0 +1,84 @@
+{
+  "schema": "ndu.diagonal-qp.bounds.independent-math-review.v1",
+  "passed": true,
+  "reviewer": "ndu_math",
+  "reviewed_files": {
+    "bounds.py": {
+      "bytes": 5144,
+      "sha256": "582f93a07e9ed278b71a3d0e14b207edacfece01a672406eae27f5a5a6c09d75"
+    },
+    "qualify_bounds.py": {
+      "bytes": 8186,
+      "sha256": "ccbbfcefdb328b682b66a3facd2df91e50f37e11f2f496d31faaaf360b11f4b7"
+    },
+    "PERTURBATION_AND_DUAL_ZH.md": {
+      "bytes": 5961,
+      "sha256": "45eeed9370c09f4273125d7aed807f58bf894f1cbe49cee1a2fdd087c71fba25"
+    },
+    "BOUNDS_RESULT.json": {
+      "bytes": 56442,
+      "sha256": "5caa3b7934f01ab7dbb75b55459b4fd98ccb2da6c8b35c926add7a6840e772aa"
+    },
+    "allocator.py": {
+      "bytes": 5015,
+      "sha256": "3318aa29ba3f8de31e3a3a92451477e05de673eae1c615d86bb85364b560d4ab"
+    },
+    "qualify.py": {
+      "bytes": 7455,
+      "sha256": "e2848c43e5403fc1139937f35e91f8b4e2dfcb6348ecc88d80af7cefa8274446"
+    }
+  },
+  "prior_four_section_text_review_sha256": "86361b3a83f82b913b8573b6a0fbb191112961a67e58a0d1156482fd055e72b4",
+  "current_full_document_reviewed": true,
+  "scope": "Read-only formula/source/retained-result consistency; no repeat of oracle enumeration or scientific execution",
+  "checks": {
+    "assess": "Exact feasible box/budget admission, nonnegative Fraction price, separable Lagrange dual upper, zero-rate feasibility and idle comparison are correct.",
+    "error_bounds": "For fixed domain/D/K, declared componentwise marginal errors imply the uniform E bound, D-distance squared bound, quadratic continuous regret bound and wrong-activation E bound.",
+    "robust_assess": "Nonnegative rates give |delta^T r| <= sum epsilon_i*r_i. The true continuous optimum lies between max(0,J_A(r)-radius) and U_A(mu)+E. Activation classification uses strict lower>K and upper<=K with idle tie; conservative chosen-plan guaranteed value and regret bound follow.",
+    "qualification": "Saved source identities equal actual read files. The fixture generation and assertions cover four exact-optimizer activation cases, all three robust classifications, feasible primal/dual pairs and seven invalid inputs.",
+    "new_section_5": "Formula, implemented conservative rule, declared-error precondition and retained result counts agree."
+  },
+  "saved_qualification_summary": {
+    "N7_or_existing_candidates_changed": false,
+    "activation_cases": {
+      "both_active": 23,
+      "both_idle": 64,
+      "missed_activation": 26,
+      "unnecessary_activation": 18
+    },
+    "actual_critic_error_calibrated": false,
+    "arithmetic": "exact Fraction; no tolerance",
+    "fixtures": 32,
+    "independent_faces_examined": 2904,
+    "invalid_inputs_rejected": 7,
+    "new_model_native_codec_target_calls": 0,
+    "passed": true,
+    "primal_dual_checks": 1179,
+    "robust_classifications": {
+      "active": 138,
+      "idle": 117,
+      "undetermined": 924
+    },
+    "robust_plan_checks": 1179,
+    "schema": "ndu.exact-local-value-bounds-qualification.v1",
+    "seed": 9325471302,
+    "sensitivity_checks": 96,
+    "source_sha256": {
+      "allocator.py": "3318aa29ba3f8de31e3a3a92451477e05de673eae1c615d86bb85364b560d4ab",
+      "bounds.py": "582f93a07e9ed278b71a3d0e14b207edacfece01a672406eae27f5a5a6c09d75",
+      "qualify.py": "e2848c43e5403fc1139937f35e91f8b4e2dfcb6348ecc88d80af7cefa8274446",
+      "qualify_bounds.py": "ccbbfcefdb328b682b66a3facd2df91e50f37e11f2f496d31faaaf360b11f4b7"
+    },
+    "wall_seconds": 0.28498314000171376,
+    "whole_NDU_or_generation_error_bound_claim": false
+  },
+  "independent_oracle_enumeration_repeated": false,
+  "new_model_native_codec_target_calls": 0,
+  "N7_or_existing_candidates_changed": false,
+  "limitations": [
+    "The declared componentwise marginal error bounds are assumptions; no critic calibration is supplied.",
+    "Curvature, feasible domain, activation fee and resource coefficients are fixed.",
+    "Local bounds do not establish the complete learned generation/NDU optimality gap.",
+    "This review checks source logic and saved summary/pins; it does not independently rerun all 2904 active faces."
+  ]
+}

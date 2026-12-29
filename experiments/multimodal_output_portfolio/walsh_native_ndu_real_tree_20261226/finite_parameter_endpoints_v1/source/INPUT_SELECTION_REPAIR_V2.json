@@ -1,0 +1,227 @@
+{
+  "correction": "Change selected three member names from fwd_001_input_* to fwd_002_input_* within the identical whole-file-pinned successful original NPZ. Keep strict-interior guard.",
+  "original_executor_manifest_sha256": "f78a6fb3e4b3a62a69f6c84ce23d1f80266be9629edded957d2386c775e27d27",
+  "original_failed_source_commit": "a194696fee4a692ea9e92a408e82d79f5b8307a2",
+  "original_failure": {
+    "archive": {
+      "bytes": 24713367,
+      "path": "/home/qian-qi/work/ndu-walsh-native-ndu-real-tree-29c21622-20261226-v1/first_qualification_q1.original.zip",
+      "sha256": "1c04d943bf2b8366d4882538d311d214f444d1ad6bd42e96db56f3041f2d4dea"
+    },
+    "child_exit_code": 1,
+    "failure_path": "/home/qian-qi/work/ndu-walsh-native-ndu-real-tree-29c21622-20261226-v1/first_qualification_q1/science/FAILURE.json",
+    "failure_sha256": "9cd10f13dd63981e4616821812a353ceffad9272e67b15b78f60c10e43220d0b",
+    "native_returns": 0,
+    "normal_exit_code": 1,
+    "normal_job": "1a2b401952a-d253-33be2",
+    "timed_out": false,
+    "trees_returned": 0
+  },
+  "original_qualifier": {
+    "bytes": 16095,
+    "causal_order": "First actual initial() is initial(cold, legacy_exact), cold mix=zeros(8); second actual initial(base) uses the original np.linspace(.15,.7,8) base. No later FD result selected.",
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-native-c0-integration-20261226-v1/qualify_walsh_initial_root_v1.py",
+    "sha256": "a884ac2643d66d32048d3604bc73c2019f8f181ded46bed7cc65e8690f040a31"
+  },
+  "original_source_manifest_sha256": "66877c170cba0f564ae0ef384ad55760e2d4ca2db21d494bbc14726b7bf42580",
+  "readback": {
+    "all_six_original_member_records": [
+      {
+        "data_bytes": 3136,
+        "data_sha256": "c5e40c1fbfe5a3e389c6f61c2a337d2a2cc843420895a47bfaa9dcfb4244e84f",
+        "dtype": "<f8",
+        "maximum": 1,
+        "minimum": 1,
+        "name": "fwd_001_input_gain.npy",
+        "npy": {
+          "bytes": 3264,
+          "path": "/home/qian-qi/work/ndu-walsh-native-ndu-real-tree-29c21622-20261226-v1/mix_readback_v1/fwd_001_input_gain.npy",
+          "sha256": "eb7f94eca83f63445f6931eef6babd60f1d2348863d1480385b7e6608a66297b"
+        },
+        "shape": [
+          8,
+          49
+        ]
+      },
+      {
+        "data_bytes": 3136,
+        "data_sha256": "bfd3db4a28f1786c40feb1e4d2b632746fe0e1bff5cde406862b276162dd13bf",
+        "dtype": "<f8",
+        "maximum": 0.05963094382752341,
+        "minimum": -0.04976415142069367,
+        "name": "fwd_001_input_bias.npy",
+        "npy": {
+          "bytes": 3264,
+          "path": "/home/qian-qi/work/ndu-walsh-native-ndu-real-tree-29c21622-20261226-v1/mix_readback_v1/fwd_001_input_bias.npy",
+          "sha256": "461d20a1fb6b57e3dc1fcbccf4cdce3714241193cd6f8483f058add9df1743b1"
+        },
+        "shape": [
+          8,
+          49
+        ]
+      },
+      {
+        "all_zero": true,
+        "data_bytes": 64,
+        "data_sha256": "f5a5fd42d16a20302798ef6ed309979b43003d2320d9f0e8ea9831a92759fb4b",
+        "dtype": "<f8",
+        "f64_big_endian_words": [
+          "0000000000000000",
+          "0000000000000000",
+          "0000000000000000",
+          "0000000000000000",
+          "0000000000000000",
+          "0000000000000000",
+          "0000000000000000",
+          "0000000000000000"
+        ],
+        "float_hex": [
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        "maximum": 0,
+        "minimum": 0,
+        "name": "fwd_001_input_mix.npy",
+        "npy": {
+          "bytes": 192,
+          "path": "/home/qian-qi/work/ndu-walsh-native-ndu-real-tree-29c21622-20261226-v1/mix_readback_v1/fwd_001_input_mix.npy",
+          "sha256": "73379d1814b5c32537aba531a73cd69415e1d09e0c0a35eda7c8cb0527b62333"
+        },
+        "shape": [
+          8
+        ],
+        "strict_interior": false,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "data_bytes": 3136,
+        "data_sha256": "c5e40c1fbfe5a3e389c6f61c2a337d2a2cc843420895a47bfaa9dcfb4244e84f",
+        "dtype": "<f8",
+        "maximum": 1,
+        "minimum": 1,
+        "name": "fwd_002_input_gain.npy",
+        "npy": {
+          "bytes": 3264,
+          "path": "/home/qian-qi/work/ndu-walsh-native-ndu-real-tree-29c21622-20261226-v1/mix_readback_v1/fwd_002_input_gain.npy",
+          "sha256": "eb7f94eca83f63445f6931eef6babd60f1d2348863d1480385b7e6608a66297b"
+        },
+        "shape": [
+          8,
+          49
+        ]
+      },
+      {
+        "data_bytes": 3136,
+        "data_sha256": "bfd3db4a28f1786c40feb1e4d2b632746fe0e1bff5cde406862b276162dd13bf",
+        "dtype": "<f8",
+        "maximum": 0.05963094382752341,
+        "minimum": -0.04976415142069367,
+        "name": "fwd_002_input_bias.npy",
+        "npy": {
+          "bytes": 3264,
+          "path": "/home/qian-qi/work/ndu-walsh-native-ndu-real-tree-29c21622-20261226-v1/mix_readback_v1/fwd_002_input_bias.npy",
+          "sha256": "461d20a1fb6b57e3dc1fcbccf4cdce3714241193cd6f8483f058add9df1743b1"
+        },
+        "shape": [
+          8,
+          49
+        ]
+      },
+      {
+        "all_zero": false,
+        "data_bytes": 64,
+        "data_sha256": "d5afd26688f980cff80a3e6f5f5ec44f5f0dd70b92d1264c9272d83b634884db",
+        "dtype": "<f8",
+        "f64_big_endian_words": [
+          "3fc3333333333333",
+          "3fcd41d41d41d41c",
+          "3fd3a83a83a83a83",
+          "3fd8af8af8af8af8",
+          "3fddb6db6db6db6c",
+          "3fe15f15f15f15f1",
+          "3fe3e2be2be2be2b",
+          "3fe6666666666666"
+        ],
+        "float_hex": [
+          "0x1.3333333333333p-3",
+          "0x1.d41d41d41d41cp-3",
+          "0x1.3a83a83a83a83p-2",
+          "0x1.8af8af8af8af8p-2",
+          "0x1.db6db6db6db6cp-2",
+          "0x1.15f15f15f15f1p-1",
+          "0x1.3e2be2be2be2bp-1",
+          "0x1.6666666666666p-1"
+        ],
+        "maximum": 0.7,
+        "minimum": 0.15,
+        "name": "fwd_002_input_mix.npy",
+        "npy": {
+          "bytes": 192,
+          "path": "/home/qian-qi/work/ndu-walsh-native-ndu-real-tree-29c21622-20261226-v1/mix_readback_v1/fwd_002_input_mix.npy",
+          "sha256": "d9872f7dde49c6b6678eacc11af6271f56d7adb0238b9a59905f4c1d9fe454d9"
+        },
+        "shape": [
+          8
+        ],
+        "strict_interior": true,
+        "values": [
+          0.15,
+          0.22857142857142854,
+          0.3071428571428571,
+          0.3857142857142857,
+          0.4642857142857142,
+          0.5428571428571428,
+          0.6214285714285713,
+          0.7
+        ]
+      }
+    ],
+    "bytes": 5651,
+    "gain_bias_equal": {
+      "bias": {
+        "data_words_equal": true,
+        "npy_words_equal": true
+      },
+      "gain": {
+        "data_words_equal": true,
+        "npy_words_equal": true
+      }
+    },
+    "model_initializer_native_or_target_calls": 0,
+    "normal_exit_code": 0,
+    "normal_job": "1a2b404f9f7-d253-33ca1",
+    "path": "/home/qian-qi/work/ndu-walsh-native-ndu-real-tree-29c21622-20261226-v1/mix_readback_v1/RESULT.json",
+    "sha256": "54d5df23fc6186d003854bb15a17bd19ccfc561060ed4c1a2186f9df647cc4fc"
+  },
+  "schema": "ndu.walsh-native-tree.input-selection-repair.v2",
+  "scientific_execution_authorized": false,
+  "source_only": true,
+  "unchanged": [
+    "21 nodes",
+    "same real N2/old17 owner/kernel/data",
+    "same successful NPZ whole bytes",
+    "5 trees/1 whole-NDU VJP",
+    "h and h/2",
+    "all tolerances",
+    "20 blocks/826119 words",
+    "2267 named calls/native122",
+    "all cost positions and numerical fees",
+    "all CPU/wall/memory/raw/archive limits",
+    "no old qualifications, random initialization, target/eval, compile or automatic retry"
+  ]
+}

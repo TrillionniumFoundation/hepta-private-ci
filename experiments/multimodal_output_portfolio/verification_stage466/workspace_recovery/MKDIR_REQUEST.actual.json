@@ -1,0 +1,18 @@
+{
+  "host": "rog",
+  "executable": "/usr/bin/python3",
+  "args": [
+    "-I",
+    "-c",
+    "from pathlib import Path\nimport json,shutil\nr=Path('/home/qian-qi/work/ndu-offline-recovery-29c21622-20261226-v1')\nassert r.parent==Path('/home/qian-qi/work') and r.parent.is_dir()\nassert not r.exists() and not r.is_symlink()\nr.mkdir(mode=0o700)\nfor n in ('root_receipts','retention','runner','audit','numeric'):(r/n).mkdir(mode=0o700)\nprint(json.dumps({'created':str(r),'children':['root_receipts','retention','runner','audit','numeric'],'disk_free_bytes':shutil.disk_usage(r).free,'scientific_calls':0,'target_reads':0}),flush=True)\n"
+  ],
+  "cwd": "/home/qian-qi/work",
+  "env": {
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "idempotency_key": "ndu-offline-recovery-directory-29c21622-20261226-v1",
+  "memory_max_bytes": 134217728,
+  "cpu_quota_percent": 100,
+  "nice": 15,
+  "timeout_seconds": 30
+}

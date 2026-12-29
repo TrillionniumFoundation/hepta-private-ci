@@ -1,0 +1,17 @@
+{
+  "host": "rog",
+  "executable": "/usr/bin/python3",
+  "args": [
+    "-I",
+    "-B",
+    "-c",
+    "from pathlib import Path\nimport os,sys,hashlib,json,shutil\np=Path(\"/home/qian-qi/work/ndu-portable-controlled-raw-state-29c21622-v1r2.ENTRY.py\");b=p.read_bytes()\nassert len(b)==136928 and hashlib.sha256(b).hexdigest()=='5b5a37a1ca6226700c6b5c0ab7170e4cf80ea7a7fdda5ff7e5d4591f0ed66286'\nmem={x.split(':',1)[0]:x.split(':',1)[1].strip() for x in Path('/proc/meminfo').read_text().splitlines()}\navail=int(mem['MemAvailable'].split()[0])*1024\nfree=shutil.disk_usage(p.parent).free\nassert avail>=1073741824 and free>=134217728 and sys.version_info>=(3,11)\nr=Path(\"/home/qian-qi/work/ndu-portable-controlled-raw-state-29c21622-v1r2-local-first\");r.mkdir()\nwith (r/'ROOT_HOST_ADMISSION.json').open('x') as f:\n json.dump({'source_sha256':hashlib.sha256(b).hexdigest(),'source_bytes':len(b),'memory_available_bytes':avail,'free_disk_bytes':free,'python':sys.version,'colab_plan_created':False,'portable_scientific_caps_unchanged':True,'scope':'First actual portable qualification on existing ROG after unavailable Colab and Kaggle observations'},f);f.flush();os.fsync(f.fileno())\nfd=os.open(r,os.O_RDONLY|os.O_DIRECTORY);os.fsync(fd);os.close(fd)\nos.execv(sys.executable,[sys.executable,'-I','-B',str(p),'--work-root',str(r)])"
+  ],
+  "cwd": "/home/qian-qi/work",
+  "idempotency_key": "ndu-portable-controlled-raw-state-local-qualification-29c21622-v1r2",
+  "timeout_seconds": 600,
+  "memory_max_bytes": 805306368,
+  "cpu_quota_percent": 100,
+  "nice": 15
+}
+

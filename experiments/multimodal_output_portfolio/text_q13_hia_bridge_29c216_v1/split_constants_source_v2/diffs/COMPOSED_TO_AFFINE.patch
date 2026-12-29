@@ -1,0 +1,692 @@
+--- v1/text_q13_composed.core.json
++++ v2/q13_affine.core.json
+@@ -1,6 +1,6 @@
+ {
+   "exports": [
+-    "q13_compose"
++    "q13_affine"
+   ],
+   "functions": [
+     {
+@@ -11,40 +11,192 @@
+             {
+               "args": [],
+               "attrs": {
+-                "value": 0
+-              },
+-              "op": "const",
+-              "out": [
+-                {
+-                  "name": "zero",
+-                  "type": "u64"
+-                }
+-              ]
+-            },
+-            {
+-              "args": [
+-                "zero",
+-                "x"
+-              ],
+-              "attrs": {},
+-              "op": "int.sub.wrap",
+-              "out": [
+-                {
+-                  "name": "negated",
+-                  "type": "u64"
+-                }
+-              ]
+-            },
+-            {
+-              "args": [
+-                "negative",
+-                "negated",
+-                "x"
++                "value": 21203
++              },
++              "op": "const",
++              "out": [
++                {
++                  "name": "alpha_small",
++                  "type": "u64"
++                }
++              ]
++            },
++            {
++              "args": [],
++              "attrs": {
++                "value": 32768
++              },
++              "op": "const",
++              "out": [
++                {
++                  "name": "alpha_full",
++                  "type": "u64"
++                }
++              ]
++            },
++            {
++              "args": [
++                "x",
++                "alpha_small"
++              ],
++              "attrs": {},
++              "op": "int.mul.wrap",
++              "out": [
++                {
++                  "name": "small_product",
++                  "type": "u64"
++                }
++              ]
++            },
++            {
++              "args": [
++                "x",
++                "alpha_full"
++              ],
++              "attrs": {},
++              "op": "int.mul.wrap",
++              "out": [
++                {
++                  "name": "full_product",
++                  "type": "u64"
++                }
++              ]
++            },
++            {
++              "args": [
++                "small",
++                "small_product",
++                "full_product"
+               ],
+               "attrs": {},
+               "op": "select",
+               "out": [
+                 {
++                  "name": "product",
++                  "type": "u64"
++                }
++              ]
++            }
++          ],
++          "params": [
++            {
++              "name": "x",
++              "type": "u64"
++            },
++            {
++              "name": "small",
++              "type": "bool"
++            }
++          ],
++          "term": {
++            "op": "ret",
++            "values": [
++              "product"
++            ]
++          }
++        }
++      ],
++      "effects": [],
++      "entry": "entry",
++      "name": "q13_alpha_scale",
++      "params": [
++        {
++          "name": "x",
++          "type": "u64"
++        },
++        {
++          "name": "small",
++          "type": "bool"
++        }
++      ],
++      "returns": [
++        "u64"
++      ]
++    },
++    {
++      "blocks": [
++        {
++          "id": "entry",
++          "ops": [
++            {
++              "args": [],
++              "attrs": {
++                "value": 21203
++              },
++              "op": "const",
++              "out": [
++                {
++                  "name": "alpha_small",
++                  "type": "u64"
++                }
++              ]
++            },
++            {
++              "args": [],
++              "attrs": {
++                "value": 8192
++              },
++              "op": "const",
++              "out": [
++                {
++                  "name": "scale",
++                  "type": "u64"
++                }
++              ]
++            },
++            {
++              "args": [
++                "f1",
++                "alpha_small"
++              ],
++              "attrs": {},
++              "op": "compare.eq",
++              "out": [
++                {
++                  "name": "small",
++                  "type": "bool"
++                }
++              ]
++            },
++            {
++              "args": [
++                "f0",
++                "small"
++              ],
++              "attrs": {
++                "function": "q13_alpha_scale"
++              },
++              "op": "call",
++              "out": [
++                {
++                  "name": "scaled_total",
++                  "type": "u64"
++                }
++              ]
++            },
++            {
++              "args": [
++                "f2",
++                "scale"
++              ],
++              "attrs": {},
++              "op": "int.mul.wrap",
++              "out": [
++                {
++                  "name": "scaled_base",
++                  "type": "u64"
++                }
++              ]
++            },
++            {
++              "args": [
++                "scaled_total",
++                "scaled_base"
++              ],
++              "attrs": {},
++              "op": "int.add.wrap",
++              "out": [
++                {
+                   "name": "result",
+                   "type": "u64"
+                 }
+@@ -53,11 +205,27 @@
+           ],
+           "params": [
+             {
+-              "name": "x",
+-              "type": "u64"
+-            },
+-            {
+-              "name": "negative",
++              "name": "f0",
++              "type": "u64"
++            },
++            {
++              "name": "f1",
++              "type": "u64"
++            },
++            {
++              "name": "f2",
++              "type": "u64"
++            },
++            {
++              "name": "f3",
++              "type": "u64"
++            },
++            {
++              "name": "mask",
++              "type": "u64"
++            },
++            {
++              "name": "affine",
+               "type": "bool"
+             }
+           ],
+@@ -71,417 +239,7 @@
+       ],
+       "effects": [],
+       "entry": "entry",
+-      "name": "q13_signed",
+-      "params": [
+-        {
+-          "name": "x",
+-          "type": "u64"
+-        },
+-        {
+-          "name": "negative",
+-          "type": "bool"
+-        }
+-      ],
+-      "returns": [
+-        "u64"
+-      ]
+-    },
+-    {
+-      "blocks": [
+-        {
+-          "id": "entry",
+-          "ops": [
+-            {
+-              "args": [],
+-              "attrs": {
+-                "value": 0
+-              },
+-              "op": "const",
+-              "out": [
+-                {
+-                  "name": "zero",
+-                  "type": "u64"
+-                }
+-              ]
+-            },
+-            {
+-              "args": [],
+-              "attrs": {
+-                "value": 1
+-              },
+-              "op": "const",
+-              "out": [
+-                {
+-                  "name": "bit1",
+-                  "type": "u64"
+-                }
+-              ]
+-            },
+-            {
+-              "args": [],
+-              "attrs": {
+-                "value": 2
+-              },
+-              "op": "const",
+-              "out": [
+-                {
+-                  "name": "bit2",
+-                  "type": "u64"
+-                }
+-              ]
+-            },
+-            {
+-              "args": [],
+-              "attrs": {
+-                "value": 4
+-              },
+-              "op": "const",
+-              "out": [
+-                {
+-                  "name": "bit4",
+-                  "type": "u64"
+-                }
+-              ]
+-            },
+-            {
+-              "args": [],
+-              "attrs": {
+-                "value": 8
+-              },
+-              "op": "const",
+-              "out": [
+-                {
+-                  "name": "bit8",
+-                  "type": "u64"
+-                }
+-              ]
+-            },
+-            {
+-              "args": [],
+-              "attrs": {
+-                "value": 8192
+-              },
+-              "op": "const",
+-              "out": [
+-                {
+-                  "name": "scale",
+-                  "type": "u64"
+-                }
+-              ]
+-            },
+-            {
+-              "args": [
+-                "mask",
+-                "bit1"
+-              ],
+-              "attrs": {},
+-              "op": "bit.and",
+-              "out": [
+-                {
+-                  "name": "flag0",
+-                  "type": "u64"
+-                }
+-              ]
+-            },
+-            {
+-              "args": [
+-                "flag0",
+-                "zero"
+-              ],
+-              "attrs": {},
+-              "op": "compare.ne",
+-              "out": [
+-                {
+-                  "name": "negative0",
+-                  "type": "bool"
+-                }
+-              ]
+-            },
+-            {
+-              "args": [
+-                "f0",
+-                "negative0"
+-              ],
+-              "attrs": {
+-                "function": "q13_signed"
+-              },
+-              "op": "call",
+-              "out": [
+-                {
+-                  "name": "signed0",
+-                  "type": "u64"
+-                }
+-              ]
+-            },
+-            {
+-              "args": [
+-                "mask",
+-                "bit2"
+-              ],
+-              "attrs": {},
+-              "op": "bit.and",
+-              "out": [
+-                {
+-                  "name": "flag1",
+-                  "type": "u64"
+-                }
+-              ]
+-            },
+-            {
+-              "args": [
+-                "flag1",
+-                "zero"
+-              ],
+-              "attrs": {},
+-              "op": "compare.ne",
+-              "out": [
+-                {
+-                  "name": "negative1",
+-                  "type": "bool"
+-                }
+-              ]
+-            },
+-            {
+-              "args": [
+-                "f1",
+-                "negative1"
+-              ],
+-              "attrs": {
+-                "function": "q13_signed"
+-              },
+-              "op": "call",
+-              "out": [
+-                {
+-                  "name": "signed1",
+-                  "type": "u64"
+-                }
+-              ]
+-            },
+-            {
+-              "args": [
+-                "mask",
+-                "bit4"
+-              ],
+-              "attrs": {},
+-              "op": "bit.and",
+-              "out": [
+-                {
+-                  "name": "flag2",
+-                  "type": "u64"
+-                }
+-              ]
+-            },
+-            {
+-              "args": [
+-                "flag2",
+-                "zero"
+-              ],
+-              "attrs": {},
+-              "op": "compare.ne",
+-              "out": [
+-                {
+-                  "name": "negative2",
+-                  "type": "bool"
+-                }
+-              ]
+-            },
+-            {
+-              "args": [
+-                "f2",
+-                "negative2"
+-              ],
+-              "attrs": {
+-                "function": "q13_signed"
+-              },
+-              "op": "call",
+-              "out": [
+-                {
+-                  "name": "signed2",
+-                  "type": "u64"
+-                }
+-              ]
+-            },
+-            {
+-              "args": [
+-                "mask",
+-                "bit8"
+-              ],
+-              "attrs": {},
+-              "op": "bit.and",
+-              "out": [
+-                {
+-                  "name": "flag3",
+-                  "type": "u64"
+-                }
+-              ]
+-            },
+-            {
+-              "args": [
+-                "flag3",
+-                "zero"
+-              ],
+-              "attrs": {},
+-              "op": "compare.ne",
+-              "out": [
+-                {
+-                  "name": "negative3",
+-                  "type": "bool"
+-                }
+-              ]
+-            },
+-            {
+-              "args": [
+-                "f3",
+-                "negative3"
+-              ],
+-              "attrs": {
+-                "function": "q13_signed"
+-              },
+-              "op": "call",
+-              "out": [
+-                {
+-                  "name": "signed3",
+-                  "type": "u64"
+-                }
+-              ]
+-            },
+-            {
+-              "args": [
+-                "signed0",
+-                "signed1"
+-              ],
+-              "attrs": {},
+-              "op": "int.add.wrap",
+-              "out": [
+-                {
+-                  "name": "sum01",
+-                  "type": "u64"
+-                }
+-              ]
+-            },
+-            {
+-              "args": [
+-                "signed2",
+-                "signed3"
+-              ],
+-              "attrs": {},
+-              "op": "int.add.wrap",
+-              "out": [
+-                {
+-                  "name": "sum23",
+-                  "type": "u64"
+-                }
+-              ]
+-            },
+-            {
+-              "args": [
+-                "sum01",
+-                "sum23"
+-              ],
+-              "attrs": {},
+-              "op": "int.add.wrap",
+-              "out": [
+-                {
+-                  "name": "total",
+-                  "type": "u64"
+-                }
+-              ]
+-            },
+-            {
+-              "args": [
+-                "f0",
+-                "f1"
+-              ],
+-              "attrs": {},
+-              "op": "int.mul.wrap",
+-              "out": [
+-                {
+-                  "name": "scaled_total",
+-                  "type": "u64"
+-                }
+-              ]
+-            },
+-            {
+-              "args": [
+-                "f2",
+-                "scale"
+-              ],
+-              "attrs": {},
+-              "op": "int.mul.wrap",
+-              "out": [
+-                {
+-                  "name": "scaled_base",
+-                  "type": "u64"
+-                }
+-              ]
+-            },
+-            {
+-              "args": [
+-                "scaled_total",
+-                "scaled_base"
+-              ],
+-              "attrs": {},
+-              "op": "int.add.wrap",
+-              "out": [
+-                {
+-                  "name": "affine_result",
+-                  "type": "u64"
+-                }
+-              ]
+-            },
+-            {
+-              "args": [
+-                "affine",
+-                "affine_result",
+-                "total"
+-              ],
+-              "attrs": {},
+-              "op": "select",
+-              "out": [
+-                {
+-                  "name": "result",
+-                  "type": "u64"
+-                }
+-              ]
+-            }
+-          ],
+-          "params": [
+-            {
+-              "name": "f0",
+-              "type": "u64"
+-            },
+-            {
+-              "name": "f1",
+-              "type": "u64"
+-            },
+-            {
+-              "name": "f2",
+-              "type": "u64"
+-            },
+-            {
+-              "name": "f3",
+-              "type": "u64"
+-            },
+-            {
+-              "name": "mask",
+-              "type": "u64"
+-            },
+-            {
+-              "name": "affine",
+-              "type": "bool"
+-            }
+-          ],
+-          "term": {
+-            "op": "ret",
+-            "values": [
+-              "result"
+-            ]
+-          }
+-        }
+-      ],
+-      "effects": [],
+-      "entry": "entry",
+-      "name": "q13_compose",
++      "name": "q13_affine",
+       "params": [
+         {
+           "name": "f0",
+@@ -513,6 +271,6 @@
+       ]
+     }
+   ],
+-  "module": "ndu_q13_composed_v1",
++  "module": "ndu_q13_split_affine_v2",
+   "schema": "hepta.hia.program.v9"
+ }

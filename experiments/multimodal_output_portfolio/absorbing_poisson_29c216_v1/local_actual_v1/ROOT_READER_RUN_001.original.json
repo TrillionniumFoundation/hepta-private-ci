@@ -1,0 +1,7 @@
+{
+  "chunk_id": "252044",
+  "wall_time_seconds": 0.12263369,
+  "exit_code": 1,
+  "original_token_count": 269,
+  "output": "Traceback (most recent call last):\n  File \"/workspace/scratch/29c21622cfa1/root_jump_adapter_actual_v1/read_saved_archive.py\", line 146, in <module>\n    main()\n  File \"/workspace/scratch/29c21622cfa1/root_jump_adapter_actual_v1/read_saved_archive.py\", line 99, in main\n    rec = unpack(raw_record)\n          ^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/29c21622cfa1/root_jump_adapter_actual_v1/read_saved_archive.py\", line 33, in unpack\n    return {k: unpack(v) for k, v in value.items()}\n               ^^^^^^^^^\n  File \"/workspace/scratch/29c21622cfa1/root_jump_adapter_actual_v1/read_saved_archive.py\", line 33, in unpack\n    return {k: unpack(v) for k, v in value.items()}\n               ^^^^^^^^^\n  File \"/workspace/scratch/29c21622cfa1/root_jump_adapter_actual_v1/read_saved_archive.py\", line 32, in unpack\n    require(not any(k.startswith('$') for k in value), 'known saved type tags')\n  File \"/workspace/scratch/29c21622cfa1/root_jump_adapter_actual_v1/read_saved_archive.py\", line 18, in require\n    raise AssertionError(label)\nAssertionError: known saved type tags\n"
+}

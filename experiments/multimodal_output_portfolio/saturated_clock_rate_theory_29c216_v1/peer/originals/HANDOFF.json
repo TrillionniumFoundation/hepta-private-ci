@@ -1,0 +1,75 @@
+{
+  "schema": "ndu.independent-clock-saturation.handoff.v1",
+  "status": "FROZEN_THEORY_AND_SOURCE_ONLY_NOT_NUMERICALLY_QUALIFIED",
+  "root": "/workspace/scratch/29c21622cfa1/ndu_saturated_clock_rate_theory_v1",
+  "manifest": {
+    "name": "SOURCE_MANIFEST.json",
+    "bytes": 1323,
+    "sha256": "bbd0d348d2390f9461b43ef68ab02c205ea37c869424c9c9a01538ebc47645dc"
+  },
+  "theory": {
+    "name": "THEORY_ZH.md",
+    "bytes": 17136,
+    "sha256": "dfd15ca2d30ecb754df887b01517d7207dbd5fd02906426ee099fca344500f91"
+  },
+  "interface": {
+    "name": "INTERFACE_DESIGN_ZH.md",
+    "bytes": 7541,
+    "sha256": "9fdcc52060c58b8178c41acdb8e3df7afd47ad58bf14fcb57bb7b994c1e4498d"
+  },
+  "composition_source": {
+    "name": "source/certificate_port.py",
+    "bytes": 13549,
+    "sha256": "6f2058f0965fad60f285b3aeede810b33ec6936fada8514ec4ef5ee48951084b"
+  },
+  "original_QP": {
+    "name": "source/vendor/allocator.py",
+    "bytes": 5015,
+    "sha256": "3318aa29ba3f8de31e3a3a92451477e05de673eae1c615d86bb85364b560d4ab"
+  },
+  "source_pins": {
+    "name": "SOURCE_PINS.json",
+    "bytes": 3265,
+    "sha256": "eade91f4bf3a2fe00aad8fd50e9c74873192e096d942b5f8ba8417dd78616bda"
+  },
+  "static": {
+    "name": "STATIC_REVIEW.json",
+    "bytes": 1080,
+    "sha256": "457c748bf79156e7c05e6894bb84ddd44640db0059f809353f196323080dd5f6"
+  },
+  "proof_results": [
+    "Elementary proof: phi(s)=tanh(sqrt(s))^2 is concave and 0<=-phi_second<=4/3, upper equality at zero",
+    "Uniform strict-concavity gate D-(4A/3)vvT positive definite and rank-one chi criterion",
+    "Exact energy-anchor supremum with the original diagonal QP as inner problem",
+    "Finite tangents give a LOWER bound; certified upper adds M*delta^2/2 or uses complete cell upper envelope",
+    "Conditional global interval combines strict primitive intervals and original QP KKT/dual witnesses",
+    "Stable-face Jacobian requires energy feedback; weak faces need effective non-diagonal curvature",
+    "Startup max(0,J-K) uses one same-location avoidable fee",
+    "Rational analytic counterexample: positive D and local KKT/zero-energy tangent may falsely select idle"
+  ],
+  "scope": {
+    "new_model_version": "independent-clock-radial-saturation.v1",
+    "independent_clock_noise": "sqrt(rate)",
+    "not_Merton_linear_amplitude": true,
+    "old_C0_MM4_B2_N7_unchanged": true,
+    "proof_dimension": "finite symmetric positive definite D; source port diagonal n<=4",
+    "candidate_imports": 0,
+    "candidate_function_calls": 0,
+    "solver_calls": 0,
+    "transcendental_calls": 0,
+    "model_codec_target_remote_git_calls": 0,
+    "AST_compile_only_python_files": 2,
+    "numeric_qualification_runs": 0,
+    "scientific_archive_created": false,
+    "risk_interval_truth_is_external_premise": true,
+    "stable_face_VJP_source_implemented_here": false,
+    "whole_generation_or_global_shared_NN_optimality": false
+  },
+  "remaining_implementation": [
+    "Separately admitted strict g/gprime primitive and retained return provenance",
+    "Root-frozen concrete grid and runtime/capture budget",
+    "Exact or interval fixed-point and stable-face admission before saturated rate VJP",
+    "Visible a/v producer, actual modal dynamics/output/fee integration"
+  ],
+  "no_auto_run": true
+}

@@ -1,0 +1,187 @@
+{
+  "schema": "hepta.walsh.root-source-and-actual-review.v1",
+  "status": "QUALIFIED_FOR_FROZEN_LOCAL_AND_16_TICK_OPERATOR_PROFILE",
+  "source_commit": "210fa06a542cf999cd12ea9327898397c383599a",
+  "source_manifest_sha256": "4ef3235b9b95ae93c5abbfec2f2749bb9bd7782cae548cb288a453731b765277",
+  "executor_manifest_sha256": "e4ac2f863a91c9f869abf626f2c776b0914dbd93985b8f5ce9607ebd77c37d04",
+  "normal": {
+    "at_unix_ms": 1798312775478,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a2b3cb262e-d253-33155",
+    "launch_nonce": "7a13693dce23320bd770f52092ab2b0e",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 251,
+        "stored": 251
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "source_and_controls": {
+    "bound_small_originals": 17,
+    "source_after_payload_members": 18,
+    "frozen_science": 19,
+    "frozen_executor_found": 0,
+    "loaded_before": 205,
+    "loaded_after": 228,
+    "all_loaded_previous_unchanged": true,
+    "role_count": 15,
+    "call_sum": 368,
+    "complete_frames": 738,
+    "normal_complete": true,
+    "archive_whole_SHA_independent": true,
+    "exact_request_equals_published_template_after_only_commit_substitution": true
+  },
+  "independent_saved_result_arithmetic": {
+    "central_count": 22,
+    "central_max_abs_error": 6.227602877828531e-10,
+    "one_sided_count": 4,
+    "one_sided_max_abs_error": 0.0000010443830513739982,
+    "all_saved_scalar_differences_and_fixed_tolerances_recomputed": true,
+    "exact_integer_matrix_formula_recomputed": true,
+    "exact_leading_minor_determinants_recomputed": 20,
+    "exact_cases": [
+      {
+        "label": "anchor_rank",
+        "expected": true,
+        "independently_recomputed_leading_minors": 4,
+        "determinant": "48859547959296",
+        "integer_operations": 38679,
+        "peak_bits": 69
+      },
+      {
+        "label": "anchor_margin_half",
+        "expected": true,
+        "independently_recomputed_leading_minors": 4,
+        "determinant": "19172734009344",
+        "integer_operations": 38679,
+        "peak_bits": 67
+      },
+      {
+        "label": "anchor_strict_margin_two_thirds",
+        "expected": false,
+        "independently_recomputed_leading_minors": 4,
+        "determinant": "0",
+        "integer_operations": 38679,
+        "peak_bits": 64
+      },
+      {
+        "label": "actual_word_counterexample",
+        "expected": false,
+        "independently_recomputed_leading_minors": 4,
+        "determinant": "0",
+        "integer_operations": 38679,
+        "peak_bits": 750
+      },
+      {
+        "label": "synthetic_input_margin_quarter",
+        "expected": true,
+        "independently_recomputed_leading_minors": 4,
+        "determinant": "12725005229432021104195308321694414988092122317871878632586771254923757639336633902194918065115366401236312021342309571653979847096706460928219992937762441797611831251536615963623424",
+        "integer_operations": 38679,
+        "peak_bits": 910
+      }
+    ],
+    "scope": "Independent arithmetic on already retained outputs; no new operator, model, target or scientific qualification calls."
+  },
+  "actual_function_matrix": {
+    "initial_forward": 54,
+    "initial_pullback": 6,
+    "input_forward": 5,
+    "input_pullback": 1,
+    "physical_pullback": 2,
+    "physical_rollout16": 10
+  },
+  "recorded_calls": {
+    "roles": 15,
+    "total": 368,
+    "frames": 738,
+    "array_occurrences": 6689,
+    "science_function_replays_during_readback": 0
+  },
+  "wall_seconds": {
+    "numerical_qualifier": 7.7649098669644445,
+    "science_with_retention_finalization": 8.431693364167586,
+    "child_process": 8.556940009817481,
+    "outer_with_archive": 9.780491319019347
+  },
+  "original_words": {
+    "numerical_npz": {
+      "bytes": 5515964,
+      "arrays": 1178,
+      "sha256": "7feb6da80fb6c8a013c3eba32c601518152fc941793e97860819b360b59c53e2"
+    },
+    "typed_stream": {
+      "bytes": 24437466,
+      "sha256": "5512fdf8d573f2f6a33f3f9301e4db0cc25deafe8dad7b0f106bbcf18efa5a51"
+    },
+    "archive": {
+      "metadata": {
+        "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gid": 1000,
+        "link_count": 1,
+        "metadata_platform": "linux",
+        "mode": 384,
+        "uid": 1000,
+        "xattr_names": [],
+        "xattr_sha256": {}
+      },
+      "mode": 384,
+      "path": "/home/qian-qi/work/ndu-walsh-initial-qualification-29c21622-20261226-v1/first_qualification_q1.original.zip",
+      "sha256": "953976dd75dda61dc921d7da21f06cb22453323d3625e53792a37f567f06d29b",
+      "size": 24202636,
+      "version": "66306:33089299:24202636:1798312775216119626:1798312775216119626"
+    }
+  },
+  "qualifications": {
+    "legacy_exact_primal_and_old_pullback_words": true,
+    "dyadic_projection_forward_and_transpose_reference": true,
+    "lambda_boundary_term_omission_detected": 1.0961181147677335,
+    "fixed_missing_rank_gate_cases": [
+      true,
+      true,
+      false,
+      false,
+      true
+    ],
+    "mathematical_global_rank_note_independently_reviewed": true
+  },
+  "scope": {
+    "input_rows": "Two predeclared legal synthetic probes",
+    "extra_parameters": 792,
+    "native_C0_executed": false,
+    "expanded_21_node_tree_executed": false,
+    "new_encoder_calls": 0,
+    "new_target_or_bank_reads": 0,
+    "training_updates": 0,
+    "hardware_fee_calibrated": false,
+    "natural_quality_advantage": false,
+    "all_original_blockers_closed": false,
+    "archive_member_verification": "Frozen executor checked every member SHA/CRC; root separately hashed the whole ZIP and fully read/verified retained text controls and results. Root did not expand every binary array/frame.",
+    "executor_after_hash": "Executor manifest admitted by the pinned outer and reviewed before execution; the numerical SOURCE_AFTER covers18 scientific payloads, not an independent post-run hash of all4 executor files."
+  }
+}

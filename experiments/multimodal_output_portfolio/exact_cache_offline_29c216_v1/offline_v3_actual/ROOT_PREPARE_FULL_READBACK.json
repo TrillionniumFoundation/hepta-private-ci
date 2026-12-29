@@ -1,0 +1,15 @@
+{
+  "commands": 0,
+  "copy_records": 44,
+  "error": {
+    "message": "one complete declared wheel METADATA",
+    "phase": "READ_ONLY_MISSING_SMALL_ASSET_COPY",
+    "traceback": "Traceback (most recent call last):\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-desktop-projection-29c21622-v3/source/controls/desktop_prepare.py\", line 854, in main\n    details=prepare(c,base)\n            ^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-desktop-projection-29c21622-v3/source/controls/desktop_prepare.py\", line 806, in prepare\n    wheels=[validate_wheel(ROOT/'wheelhouse'/row['filename'],row) for row in c['wheels']]\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-desktop-projection-29c21622-v3/source/controls/desktop_prepare.py\", line 465, in validate_wheel\n    need(len(names) == 1, \"one complete declared wheel METADATA\")\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-desktop-projection-29c21622-v3/source/controls/desktop_prepare.py\", line 65, in need\n    raise ValueError(reason)\nValueError: one complete declared wheel METADATA\n",
+    "type": "ValueError"
+  },
+  "failed_preparation_retained": true,
+  "members": 19,
+  "payload_member_SHA_CRC_EOF": 18,
+  "source_before_after_equal": true,
+  "whole_archive_sha256": "e4081fca963397f0d043dd4c10a6a3792223a0c265c2e12f5089adace3b228f1"
+}

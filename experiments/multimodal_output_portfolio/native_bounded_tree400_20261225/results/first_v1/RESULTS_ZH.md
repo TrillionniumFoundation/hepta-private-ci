@@ -1,0 +1,12 @@
+# Tree400 首次原生与独立 NumPy 资格
+已发布编译修订之后，首次9个新测试与16个原生请求通过。随后唯一16个 NumPy 对照通过；共15,248个连续坐标，最大 scaled error 3.798476924587045e-15，固定容差1e-10。所有离散路径、费用、像素与token精确一致。两套保留训练权重使用同一已知synthetic observed-only输入；不触碰数据集或确认集。
+
+原先321bc版本的默认宏递归上限导致第一次编译失败，尚未运行测试或模型。新c418版本仅加29字节recursion_limit属性，完整源先发布，严格metadata rebind保留模型/树/请求原字，不重新prepare。9项新测试执行时356项旧测试被过滤。测试外层120秒包括正常等待共享Cargo缓存；未信号、终止或改动锁的其他使用者。
+
+实际对照有34次root15 Rust谓词、384个QVI tick、16次单初始化和16次head。每次finish消费同一个完整400状态owner；实际费用为3+16*路线深度+已调用谓词，最多39。路径失败计费及回滚不退款由新增单元测试覆盖。这里HIA调用为0，旧actor为0，所有费用均为抽象单位而非硬件时间。
+
+scoped fix和fmt在所有首次测试与probe结束后各执行一次。7个Rust文件发生格式变化，另外3个不变；独立完整diff审查通过。测试/二进制/对照结果始终绑定c418原字节及caff6712… binary，最终格式化源没有重编或复测。
+
+完整原生资格档和完整NumPy原档已保存用户Library，定位与SHA见ORIGINAL_ARCHIVE_LOCATORS.json。原生原档含原始日志、168个受测native文件、675项Cargo预检源、依赖闭包、原二进制及最终源，故按私有原件保留。整棵工作树的256MB git-archive物化流仍在原授权host，未混称为相同Git tree。原始preflight probe hash与后来29字节编译revision均保留；公开TESTED_SOURCE_MANIFEST的files映射标识实际受测native字节，required_local_cargo_files映射是较早preflight身份。
+
+本目录两份stderr标注为redacted派生文本，其原字节SHA与完整私有母档可核对，不能代称未经改写的原始日志。无新收益、全模态完成、完整HIA浮点后端或一般最优性结论。

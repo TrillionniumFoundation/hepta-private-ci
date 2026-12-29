@@ -1,0 +1,102 @@
+{
+  "canonical_Stop_precritic": "actual_external_net_fractions[0]+critic",
+  "canonical_hard_children_source": "actual_external_net_fractions[1+2*m:3+2*m] + current[m] + dynamic_root + critic; no new target/score call",
+  "context_log_word_available": false,
+  "fixed_rows": {
+    "arms": [
+      "baseline",
+      "shared"
+    ],
+    "modalities": 4,
+    "reference_choices": [
+      "retained_child_words",
+      "canonical_saved_hard_children"
+    ],
+    "rows_per_arm": 2
+  },
+  "result": {
+    "bytes": 1311551,
+    "path": "/workspace/scratch/29c21622cfa1/hepta-private-ci/experiments/multimodal_output_portfolio/four_modal_training_20261227/recovery_actual_v2r2/RESULT.original.json",
+    "sha256": "1087489704c9458949bfd828160d1c575c705ce95582bd3bec87ab4aa653604a"
+  },
+  "schema": "ndu.b2.strict-c0.input.v1",
+  "sources": [
+    {
+      "bytes": 11530,
+      "frozen_copy": "reference_sources/core/modal_finite_objective.py",
+      "imported_or_executed": false,
+      "original_path": "/workspace/scratch/29c21622cfa1/hepta-private-ci/experiments/multimodal_output_portfolio/four_modal_training_20261227/recovery_source_v2r2/source/core/modal_finite_objective.py",
+      "sha256": "a096270455fcc76bf3c129ea142dd29d24467883d26085dca9746b952381e8f9"
+    },
+    {
+      "bytes": 11067,
+      "frozen_copy": "reference_sources/core/modal_native_adapter.py",
+      "imported_or_executed": false,
+      "original_path": "/workspace/scratch/29c21622cfa1/hepta-private-ci/experiments/multimodal_output_portfolio/four_modal_training_20261227/recovery_source_v2r2/source/core/modal_native_adapter.py",
+      "sha256": "84c3c523b6a80924732713cb773997f8fb3f162f0aac529e7099298422b5fedc"
+    },
+    {
+      "bytes": 6937,
+      "frozen_copy": "reference_sources/core/modal_error_contract.py",
+      "imported_or_executed": false,
+      "original_path": "/workspace/scratch/29c21622cfa1/hepta-private-ci/experiments/multimodal_output_portfolio/four_modal_training_20261227/recovery_source_v2r2/source/core/modal_error_contract.py",
+      "sha256": "db0275b9058d1fac3fbf32fed10cd360d1de643304048f2d915afe8ad50c1e3e"
+    },
+    {
+      "bytes": 13439,
+      "frozen_copy": "reference_sources/vendor/native_c0_client.py",
+      "imported_or_executed": false,
+      "original_path": "/workspace/scratch/29c21622cfa1/hepta-private-ci/experiments/multimodal_output_portfolio/four_modal_training_20261227/recovery_source_v2r2/source/vendor/native_c0_client.py",
+      "sha256": "1190eef338fe41929130711a5b1f99ce44930c4f865f40f8678dbce5b476f18c"
+    },
+    {
+      "bytes": 16665,
+      "frozen_copy": "reference_sources/vendor/ndu_weighted_driver.py",
+      "imported_or_executed": false,
+      "original_path": "/workspace/scratch/29c21622cfa1/hepta-private-ci/experiments/multimodal_output_portfolio/four_modal_training_20261227/recovery_source_v2r2/source/vendor/ndu_weighted_driver.py",
+      "sha256": "12ac94cab9321c63c553d930e0962def3068386294599b066e7791bf96e7f4fd"
+    },
+    {
+      "bytes": 24358,
+      "frozen_copy": "reference_sources/vendor/natural400_objective_adaptive_actor_native.py",
+      "imported_or_executed": false,
+      "original_path": "/workspace/scratch/29c21622cfa1/hepta-private-ci/experiments/multimodal_output_portfolio/four_modal_training_20261227/recovery_source_v2r2/source/vendor/natural400_objective_adaptive_actor_native.py",
+      "sha256": "23b4fde3168831fb7bc8775109df65f269cc64ddd107d07e81c177adbf3f10cb"
+    },
+    {
+      "bytes": 4476,
+      "frozen_copy": "reference_sources/research/mm4_fees.py",
+      "imported_or_executed": false,
+      "original_path": "/workspace/scratch/29c21622cfa1/hepta-private-ci/experiments/multimodal_output_portfolio/four_modal_training_20261227/recovery_source_v2r2/source/research/mm4_fees.py",
+      "sha256": "5fefc6924a1c6cbe59dfb6685f58735b2e77ca1da92cbf57291989632a6a35a5"
+    },
+    {
+      "bytes": 2145,
+      "frozen_copy": "reference_sources/runner/mm4_public.py",
+      "imported_or_executed": false,
+      "original_path": "/workspace/scratch/29c21622cfa1/hepta-private-ci/experiments/multimodal_output_portfolio/four_modal_training_20261227/recovery_source_v2r2/source/runner/mm4_public.py",
+      "sha256": "0307e5fd6e6e3792e2d4f3fdcc653ea19c5bb9791db1c12c41e043f5aac2ba9c"
+    },
+    {
+      "bytes": 4038,
+      "frozen_copy": "source/audit_io.py",
+      "original_path": "/workspace/scratch/29c21622cfa1/ndu_b2_saved_word_domain_v1/source/audit_io.py",
+      "role": "unchanged_IO_or_strict_dependency",
+      "sha256": "561a122a2a36fe2704b2d0e8c508ef50b5dff211409667380ba3f9fdca8cc875"
+    },
+    {
+      "bytes": 3744,
+      "frozen_copy": "source/run_once.py",
+      "original_path": "/workspace/scratch/29c21622cfa1/ndu_b2_saved_word_domain_v1/source/run_once.py",
+      "role": "unchanged_bounded_runner",
+      "sha256": "f29cba2168f04eac8e7f179490033cc14938002b6f20da7ef13a5c4b15797826"
+    },
+    {
+      "bytes": 10406,
+      "frozen_copy": "dependencies/action_ce_intervals.py",
+      "original_path": "/workspace/scratch/29c21622cfa1/ndu_b2_saved_word_domain_v1/dependencies/action_ce_intervals.py",
+      "role": "unchanged_IO_or_strict_dependency",
+      "sha256": "c5bdcc79d8f3de0c5a61bb7ed599642437dbdcdab62ed31d51e94d9759e96a37"
+    }
+  ]
+}

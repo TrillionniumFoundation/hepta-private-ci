@@ -1,0 +1,32 @@
+{
+  "schema": "hepta.calibration-independent-review.v1",
+  "reviewer": "code_audit",
+  "reviewed_sources": {
+    "policy_moment_calibration.py": "22123a0b1931f7c3a3e05ab33396dd0ab74215b72e515bd07afd229f7b728938",
+    "verify_policy_moment_calibration.py": "e3c76b284932da57883207970ed3e7cb3bb1d5f72296ee115e5057cf42c933aa"
+  },
+  "published_scope_suitable": true,
+  "reviewed_theoretical_components": [
+    "two-family finite-inspection union allocation",
+    "empirical Bernstein log(2/delta)",
+    "paired difference range twice the moment width",
+    "simultaneous selected-policy class regret",
+    "fixed visible critic residual MSE to average gate regret"
+  ],
+  "earlier_issue": "stable expm1 range was smaller than accepted binary64 endpoint range",
+  "resolution": "max(ideal_width, 1.0 - floor) flows to individual, paired and critic radii",
+  "independent_endpoint_execution": {
+    "eta": 6e-17,
+    "floor": 0.9999999999999999,
+    "width": 1.1102230246251565e-16,
+    "accepted_endpoint_width": 1.1102230246251565e-16,
+    "selected_id": "baseline",
+    "critic_residual_upper": 2.3673784577031296e-32
+  },
+  "limitations": [
+    "Numerical evaluation of real confidence formulas is not outward-rounded machine coverage",
+    "Independence, frozen candidates, full execution cost and population bounds remain assumptions",
+    "No pointwise critic or arbitrary multistep NDU guarantee inferred"
+  ],
+  "files_changed_by_reviewer": []
+}

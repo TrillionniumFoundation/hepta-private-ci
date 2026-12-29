@@ -1,0 +1,90 @@
+{
+  "schema": "hepta.all8.validation-resource-only.v1",
+  "status": "completed",
+  "science_source_commit": "47f47a91152ccacad4de113a776370326c1e2c13",
+  "source_manifest_sha256": "ed36700788d7ba1d9cd50acbbdae274f11f65abbe9bc934f545ca0da5a8ef154",
+  "protocol_sha256": "79a699faea6276cb31eff46dd108bb93d4c7f05139962466060afe02b8a6ec6e",
+  "unchanged_protocol_resource_clause": "parent selects admitted Colab/Kaggle resources or separately recorded authorized fallback; protocol does not claim provider used before receipt",
+  "training_provider": "colab",
+  "validation_provider": "local_cpu",
+  "reason": {
+    "public_profile_source_limit_bytes": 262144,
+    "full16model_input_raw_bytes": 988684,
+    "full16model_input_xz_bytes": 684348,
+    "full16model_input_base64_bytes": 912464,
+    "measurement_scope": "seed17 complete16 full-Adam checkpoints +32 original summaries +checkpoint manifest; excludes scientific source and benchmark",
+    "public_code_limit_not_bypassed": true,
+    "both_owned_colab_queues_continue": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "pillow": "13.0.0",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "logical_cpu_count": 9,
+    "available_affinity_cpu_count": 9,
+    "scientific_affinity_cpu_count": 1,
+    "thread_environment": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    }
+  },
+  "execution": {
+    "seeds": [
+      17,
+      71
+    ],
+    "entrypoint": "evaluate_all_boundary_study.py",
+    "complete_models_per_seed": 16,
+    "candidates_per_seed": 117,
+    "max_concurrent_science_jobs": 1,
+    "wall_limit_seconds_per_seed": 570,
+    "validation_only": true,
+    "confirmation_forward_examples": 0,
+    "confirmation_metrics_computed": false,
+    "optimizer_updates": 0,
+    "cross_host_optimizer_resume": false,
+    "run_once_per_seed_preserve_failure": true,
+    "complete_original_laws_outputs_stdout_stderr_retained": true
+  },
+  "unchanged": {
+    "source_data_splits": true,
+    "candidate_order_count": true,
+    "loss_price_selection_thresholds": true,
+    "all_original_cloud_training_costs_retained": true,
+    "training_seconds_not_replaced_by_validation_seconds": true,
+    "new_validation_cost_recorded_separately": true
+  },
+  "ready_seed17_manifest_sha256": "9782b629e1eab500160207ef77036bf34c8cfd0c9f5b31fd3a262d4f63353f98",
+  "seed71_requires32_verified_original_segments": true,
+  "seed": 17,
+  "resource_publication_commit": "00f2a4722820232e0d7475e3d222d17f5f50a232",
+  "started_utc": "2026-12-25T12:14:45.394334+00:00",
+  "actual_affinity_count": 1,
+  "entrypoint_sha256": "8df3e41368ac74040dd9461d129b0b75c527cc93097eae064ee0103aecc6ec55",
+  "inputs": {
+    "checkpoints": "9782b629e1eab500160207ef77036bf34c8cfd0c9f5b31fd3a262d4f63353f98",
+    "inputs": "da44c1aef01f0c1461c572e634a1a13dc798b0384eefb03e1511e4ff6773a40f",
+    "teacher": "5b796d072b9b80a4e317132f229344f880b45e9982a4f96290caa2df3f2098de",
+    "warm-checkpoint": "bf5636ef2b85ee3509c8dfa8956a94005d4a425cd0a5335a843160466efc01cc",
+    "direct-pretraining-summary": "329832e42e14811cf104972b036458a6be4587303e769ff722d6114bd839c81c"
+  },
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_seconds": 12.75816003699947,
+  "process_stopped": true,
+  "logs": {
+    "stdout.original.txt": {
+      "sha256": "2a5c97f74fbf9103220ee60c59daa0715003e9518029d21733ce513b25d2a226",
+      "bytes": 6970
+    },
+    "stderr.original.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  },
+  "selection_sha256": "a8bf1034b9598538ed672131e01ad89cc8d802812d5285b6b890af21cf357f25",
+  "selected_candidate_id": "warm__static_B__static_Emit"
+}

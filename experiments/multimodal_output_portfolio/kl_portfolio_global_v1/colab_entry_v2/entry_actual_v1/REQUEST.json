@@ -1,0 +1,86 @@
+{
+  "cases": [
+    [
+      "E01_empty",
+      [],
+      [],
+      0,
+      false
+    ],
+    [
+      "E02_repeated_absolute",
+      [
+        "/workspace/scratch/29c21622cfa1/runtime_hia_ndu_kl_colab_entry_v2/source/kl_portfolio_once.py"
+      ],
+      [],
+      0,
+      false
+    ],
+    [
+      "E03_absolute_equivalent",
+      [
+        "/workspace/scratch/29c21622cfa1/runtime_hia_ndu_kl_colab_entry_v2/source/../source/kl_portfolio_once.py"
+      ],
+      [],
+      0,
+      false
+    ],
+    [
+      "E04_child_unchanged",
+      [
+        "--child",
+        "--output",
+        "child",
+        "--expected-source-sha",
+        "89c0c229ce064242f06ff9100d3e4df8719c73ae4f058f51e3bbae6c5eed1344"
+      ],
+      null,
+      0,
+      true
+    ],
+    [
+      "E05_other_absolute",
+      [
+        "/workspace/scratch/29c21622cfa1/runtime_hia_ndu_kl_colab_entry_v2/source/other.py"
+      ],
+      null,
+      2,
+      null
+    ],
+    [
+      "E06_relative_self",
+      [
+        "source/kl_portfolio_once.py"
+      ],
+      null,
+      2,
+      null
+    ],
+    [
+      "E07_not_single",
+      [
+        "/workspace/scratch/29c21622cfa1/runtime_hia_ndu_kl_colab_entry_v2/source/kl_portfolio_once.py",
+        "--child"
+      ],
+      null,
+      2,
+      null
+    ],
+    [
+      "E08_unknown_flag",
+      [
+        "--unrecognized"
+      ],
+      null,
+      2,
+      null
+    ]
+  ],
+  "scientific_calls": 0,
+  "scientific_imports": 0,
+  "scope": "pure entry clone only",
+  "source": {
+    "bytes": 63457,
+    "sha256": "89c0c229ce064242f06ff9100d3e4df8719c73ae4f058f51e3bbae6c5eed1344"
+  }
+}

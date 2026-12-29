@@ -1,0 +1,60 @@
+{
+  "actual_required_after_run": [
+    "process exit0 without timeout",
+    "complete stdout/stderr",
+    "RESULT passed and no finalization_errors",
+    "full output FILE_MANIFEST and unchanged source/input identities",
+    "complete retained requests/returns/exceptions; no marker-only success"
+  ],
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-I",
+    "-B",
+    "/workspace/scratch/29c21622cfa1/runtime_hia_kl_jacobian_tightening_saved_v2/source/analyze_saved.py",
+    "--output",
+    "/workspace/scratch/29c21622cfa1/runtime_hia_kl_jacobian_tightening_saved_v2/first_readback_v2"
+  ],
+  "auto_retry": false,
+  "caller": "root only",
+  "cwd": "/workspace/scratch/29c21622cfa1",
+  "new_scientific_calls": 0,
+  "resource_caps": {
+    "AS_bytes": 268435456,
+    "CPU_soft_hard_seconds": [
+      20,
+      25
+    ],
+    "output_files": 112,
+    "output_single_file_bytes": 2097152,
+    "output_total_bytes": 16777216,
+    "processes": 1,
+    "work_alarm_seconds": 30
+  },
+  "schema": "ndu.kl-jacobian.tightening.root-request.v2",
+  "single_execution": true,
+  "source": {
+    "bytes": 36049,
+    "path": "source/analyze_saved.py",
+    "sha256": "7bc83a1e42f3fa801a7b96c2294371458a7f85c6dce9a75aa1358a517ca4499c"
+  },
+  "source_manifest": {
+    "bytes": 1503,
+    "path": "SOURCE_MANIFEST.json",
+    "sha256": "9a9658d19aef58283bb47928c47e010123af872470271438ae9d176daebb0b93"
+  },
+  "status": "SOURCE_ONLY_NOT_EXECUTED",
+  "success_expected": {
+    "analysis_import_returns": 1,
+    "case_durable_returns": 5,
+    "case_requests": 5,
+    "case_returns": 5,
+    "interval_intersection_attempts": 882,
+    "interval_intersection_returns": 882,
+    "linear_range_durable_returns": 32,
+    "linear_range_requests": 32,
+    "linear_range_returns": 32,
+    "ordinary_saved_arithmetic_checks": 1173,
+    "output_files_including_manifest": 90
+  },
+  "timeout_seconds": 45
+}

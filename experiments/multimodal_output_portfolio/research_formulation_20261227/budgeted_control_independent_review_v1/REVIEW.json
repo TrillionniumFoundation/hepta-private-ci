@@ -1,0 +1,45 @@
+{
+  "checks": [
+    {
+      "assessment": "For a fixed root, finite action/innovation branching and strictly decreasing nonnegative rank give a finite decision tree. Induction over rank is valid when each continuation aggregator is monotone on the common attainable comparison domain; choosing smallest-index maximizing legal action attains the node maximum. No positive rho lower bound or infinite-horizon contraction is needed.",
+      "claim": "finite ranked budget DP"
+    },
+    {
+      "assessment": "At p=q=1/2, A=d=1, y_minus=0, y_plus=log(3)/2, tanh(z)=1/2 and the derivative of tanh^2 is3/4. The plus derivative is(1/2-3/4)/Fprime=-1/(4Fprime). An invertible cubic alone therefore does not justify replacing every child by its own maximum.",
+      "claim": "nonmonotone counterexample"
+    },
+    {
+      "assessment": "The maximal absolute derivative of tanh^2 is4/(3sqrt3), and its absolute derivative is at most2abs(z). These imply both displayed sufficient conditions, including negative d through abs(d)/d^2. Their failure is not itself a proof of nonmonotonicity.",
+      "claim": "sufficient monotonicity bounds"
+    },
+    {
+      "assessment": "For normalized unrestricted finite probability simplex and eta>0, minimizing the weighted positive exponential selects a maximal action value. A floor changes the feasible class; neither routing mixture is by itself four-modality continuous allocation.",
+      "claim": "action CE maximum"
+    },
+    {
+      "assessment": "On the same full comparison box, nonnegative child derivatives sum to1/Fprime<=1. The max including a terminal action remains nonexpansive. If e_h is the sup over rank<=h and epsilon_h includes a genuine uniform residual, e_h<=epsilon_h+e_(h-1). Optional beta weights and the local2delta action-choice bound are correct; downstream policy loss must still be propagated.",
+      "claim": "finite critic error"
+    },
+    {
+      "assessment": "The conditional-state Bellman interpretation is appropriately distinct from a fully revealed finite hard-payoff oracle. No heldout inference guarantee follows from the training table.",
+      "claim": "information and target separation"
+    }
+  ],
+  "determined_blockers": [],
+  "explicit_conditions_to_keep": [
+    "Stop must itself be resource-feasible at the initial and every admitted state, or a separate infeasibility return must be defined. Reserving future emit does not admit an underfunded initial state.",
+    "For a measurable global Markov policy rather than a fixed finite rooted tree, require measurable state/transition/terminal/coefficient maps and a measurable finite legal-action correspondence; deterministic tie-breaking then gives a measurable selector.",
+    "True and approximate child values, and all segments used for Lipschitz comparison, must lie in the common monotonicity domain; pointwise training residuals do not establish this.",
+    "An identical one-atom successor means the complete decision state including remaining budget, information, fees, and transition semantics. Equality of only a physical projection is insufficient."
+  ],
+  "interpretation": "These are clarifying conditions, not observed failures in the stated finite conditional derivation. No executable integration or original N2 parameter-domain qualification is inferred.",
+  "new_experiments": 0,
+  "new_native_model_target_calls": 0,
+  "schema": "ndu.budgeted-bellman.independent-math-review.v1",
+  "scope": "Sections1-5 mathematical claims and stated integration boundaries; sections6-7 main source/version assertions not independently re-audited here",
+  "source": {
+    "bytes": 10451,
+    "path": "/workspace/scratch/29c21622cfa1/root_budgeted_bellman_v1/BUDGETED_CONTROL_AND_MAIN_INTEGRATION_ZH.md",
+    "sha256": "71fbbc8b523393a20d9c05290051c2ba6765378308d5f8c9cfa8d53bd61bddb4"
+  }
+}

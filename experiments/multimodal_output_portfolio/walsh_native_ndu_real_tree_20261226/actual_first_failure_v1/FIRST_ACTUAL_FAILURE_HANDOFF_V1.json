@@ -1,0 +1,151 @@
+{
+  "actual_counts": {
+    "arithmetic": {},
+    "calls": {
+      "retained_input:restore_compact_input": {
+        "attempted": 1,
+        "failed": 1,
+        "refused_before_call": 0,
+        "requested": 1,
+        "returned": 0
+      }
+    },
+    "last_call_id": 7,
+    "logging_errors": [],
+    "measured_after_complete_retention": {
+      "actual_objective_exp_terms_returned": 0,
+      "c0_scalar_forwards_returned": 0,
+      "c0_scalar_reverses_returned": 0,
+      "complete_head_examples_returned": 0,
+      "complete_tree_examples_returned": 0,
+      "conditional_exp_terms_returned": 0,
+      "qvi_step_examples_returned": 0
+    },
+    "measured_prefix_may_lag_returned_counts_if_retention_failed": true,
+    "open_call_ids": [],
+    "retained_by_role": {},
+    "retained_count_semantics": "Capture returned successfully; a failure may leave an unacknowledged complete frame."
+  },
+  "actual_result_exists": false,
+  "archive": {
+    "all_member_sha_and_CRC_readback": true,
+    "bytes": 24713367,
+    "members": 150,
+    "path": "/home/qian-qi/work/ndu-walsh-native-ndu-real-tree-29c21622-20261226-v1/first_qualification_q1.original.zip",
+    "sha256": "1c04d943bf2b8366d4882538d311d214f444d1ad6bd42e96db56f3041f2d4dea"
+  },
+  "cause_scope": "Selected fwd_001 mixture failed all-elements strict-interior gate; no guessed replacement or original-byte mutation.",
+  "child_return": {
+    "actual_exit_code": 1,
+    "argv": [
+      "/usr/bin/python3.14",
+      "-I",
+      "-B",
+      "/home/qian-qi/work/ndu-walsh-native-ndu-real-tree-29c21622-20261226-v1/first_qualification_q1/source/research/run_walsh_tree.py",
+      "--source-manifest",
+      "66877c170cba0f564ae0ef384ad55760e2d4ca2db21d494bbc14726b7bf42580",
+      "--build-binding",
+      "/home/qian-qi/work/ndu-walsh-native-ndu-real-tree-29c21622-20261226-v1/first_qualification_q1/BUILD_BINDING.json",
+      "--output",
+      "/home/qian-qi/work/ndu-walsh-native-ndu-real-tree-29c21622-20261226-v1/first_qualification_q1/science"
+    ],
+    "error": null,
+    "pid": 2232393,
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 270,
+      "sha256": "f89609f4e02cb2023da96d3bfedc8e6661c6d65c395e2921f77226f7392645ed"
+    },
+    "timed_out": false,
+    "wall_seconds": 0.7230158860329539
+  },
+  "commit": "a194696fee4a692ea9e92a408e82d79f5b8307a2",
+  "controls_path": "/home/qian-qi/work/ndu-walsh-native-ndu-real-tree-29c21622-20261226-v1/FIRST_ACTUAL_CONTROLS_V1.json",
+  "exact_executor_after_members": 5,
+  "exact_source_after_members": 88,
+  "executor_after_matches_frozen": true,
+  "executor_manifest_sha256": "f78a6fb3e4b3a62a69f6c84ce23d1f80266be9629edded957d2386c775e27d27",
+  "failure": {
+    "message": "This first integrated matrix uses the saved strict-interior mixture",
+    "traceback": "Traceback (most recent call last):\n  File \"/home/qian-qi/work/ndu-walsh-native-ndu-real-tree-29c21622-20261226-v1/first_qualification_q1/source/research/run_walsh_tree.py\", line 55, in main\n    result=run(meter,bindings,build,str(output),args.source_manifest)\n  File \"/home/qian-qi/work/ndu-walsh-native-ndu-real-tree-29c21622-20261226-v1/first_qualification_q1/source/research/walsh_tree_study.py\", line 136, in run\n    fixture=meter.call(\"restore_compact_input\",lambda binding,out:load(\n        binding,out,lambda row:meter.snapshot(\"original_input_read\",row)),input_binding,output)\n  File \"/home/qian-qi/work/ndu-walsh-native-ndu-real-tree-29c21622-20261226-v1/first_qualification_q1/source/research/walsh_tree_study.py\", line 38, in call\n    value=super().call(label,function,*args,**kwargs)\n  File \"/home/qian-qi/work/ndu-walsh-native-ndu-real-tree-29c21622-20261226-v1/first_qualification_q1/source/vendor_c0/legacy/nobj_support.py\", line 25, in call\n    value=super().call(label,function,*args,**kwargs)\n  File \"/home/qian-qi/work/ndu-walsh-native-ndu-real-tree-29c21622-20261226-v1/first_qualification_q1/source/vendor_c0/legacy/n4_meter.py\", line 58, in call\n    try:value=function(*args,**kwargs)\n              ~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/work/ndu-walsh-native-ndu-real-tree-29c21622-20261226-v1/first_qualification_q1/source/research/walsh_tree_study.py\", line 136, in <lambda>\n    fixture=meter.call(\"restore_compact_input\",lambda binding,out:load(\n                                                                  ~~~~^\n        binding,out,lambda row:meter.snapshot(\"original_input_read\",row)),input_binding,output)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/work/ndu-walsh-native-ndu-real-tree-29c21622-20261226-v1/first_qualification_q1/source/research/walsh_tree_inputs.py\", line 132, in load\n    raise ValueError(\"This first integrated matrix uses the saved strict-interior mixture\")\nValueError: This first integrated matrix uses the saved strict-interior mixture\n",
+    "type": "ValueError"
+  },
+  "finalization_errors": [],
+  "input_reads_scope": "Original compact binding, complete compact NPZ and Walsh NPZ read and retained; raw input shape/value admission failed before restored fixture return.",
+  "new_compile_runs": 0,
+  "new_tree_or_native_calls_returned": 0,
+  "no_retry": true,
+  "normal_job": {
+    "actual_exit_code": 1,
+    "job_id": "1a2b401952a-d253-33be2",
+    "output_complete": true,
+    "output_durable": true,
+    "state": "failed",
+    "stderr_bytes": 0,
+    "stdout_bytes": 413,
+    "timed_out": false
+  },
+  "originals": {
+    "/home/qian-qi/work/ndu-walsh-native-ndu-real-tree-29c21622-20261226-v1/first_qualification_q1.RECEIPT.json": {
+      "bytes": 4099,
+      "sha256": "c122fbb24926cea09ba7ce1196fd4776d8e14c1c63a985a8ea3b46346d9b8b2b"
+    },
+    "/home/qian-qi/work/ndu-walsh-native-ndu-real-tree-29c21622-20261226-v1/first_qualification_q1/EXECUTION.json": {
+      "bytes": 3585,
+      "sha256": "527f9c0e66bc35865f747dd146286fb5db6957a21bf64d1231410068403d1e6d"
+    },
+    "/home/qian-qi/work/ndu-walsh-native-ndu-real-tree-29c21622-20261226-v1/first_qualification_q1/EXECUTOR_AFTER.json": {
+      "bytes": 727,
+      "sha256": "2f4a9d7a3c67e13088db62a763ca48952f9688ae1d46148d1992b88d1acc091e"
+    },
+    "/home/qian-qi/work/ndu-walsh-native-ndu-real-tree-29c21622-20261226-v1/first_qualification_q1/FILE_MANIFEST.json": {
+      "bytes": 23727,
+      "sha256": "ca9c5b64cc750cd373c8d7467d1b798fd7a9609623e1cea39265a8987f975050"
+    },
+    "/home/qian-qi/work/ndu-walsh-native-ndu-real-tree-29c21622-20261226-v1/first_qualification_q1/OUTER_FAILURE.json": {
+      "bytes": 672,
+      "sha256": "8a610abd2b6060222d30b81254e0f46d0f6686e51fb4bac0a2a5bb14345d8e89"
+    },
+    "/home/qian-qi/work/ndu-walsh-native-ndu-real-tree-29c21622-20261226-v1/first_qualification_q1/SCIENCE.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/home/qian-qi/work/ndu-walsh-native-ndu-real-tree-29c21622-20261226-v1/first_qualification_q1/SCIENCE.stdout": {
+      "bytes": 270,
+      "sha256": "f89609f4e02cb2023da96d3bfedc8e6661c6d65c395e2921f77226f7392645ed"
+    },
+    "/home/qian-qi/work/ndu-walsh-native-ndu-real-tree-29c21622-20261226-v1/first_qualification_q1/SCIENCE_RETURN.json": {
+      "bytes": 920,
+      "sha256": "dcf454f2f6183d1281e3181cf55d9b294d1f87b4c30d452c102e47cb1ec59ec8"
+    },
+    "/home/qian-qi/work/ndu-walsh-native-ndu-real-tree-29c21622-20261226-v1/first_qualification_q1/SOURCE_AFTER.json": {
+      "bytes": 13852,
+      "sha256": "33e2d2cd8320cc868029cb98250015afd80a805c4b7fcaab2f9137dcd5cd3696"
+    },
+    "/home/qian-qi/work/ndu-walsh-native-ndu-real-tree-29c21622-20261226-v1/first_qualification_q1/science/ACTUAL_COUNTS.json": {
+      "bytes": 820,
+      "sha256": "837573b1a46aab667547ef5553baf4969f15d545f63e5147ad257374b5f8cf16"
+    },
+    "/home/qian-qi/work/ndu-walsh-native-ndu-real-tree-29c21622-20261226-v1/first_qualification_q1/science/FAILURE.json": {
+      "bytes": 2228,
+      "sha256": "9cd10f13dd63981e4616821812a353ceffad9272e67b15b78f60c10e43220d0b"
+    },
+    "/home/qian-qi/work/ndu-walsh-native-ndu-real-tree-29c21622-20261226-v1/first_qualification_q1/science/FILE_MANIFEST.json": {
+      "bytes": 2213,
+      "sha256": "8152149d632f071e00f19e3dbdcd9abbbab438fb0d1624036eb8345a44a09275"
+    },
+    "/home/qian-qi/work/ndu-walsh-native-ndu-real-tree-29c21622-20261226-v1/first_qualification_q1/science/PROCESS.json": {
+      "bytes": 3468,
+      "sha256": "ebc567ae44476bac0e11851008331aea23eb394e1dbb27160fc57cb560f42efa"
+    }
+  },
+  "owner_adopted": false,
+  "root": "/home/qian-qi/work/ndu-walsh-native-ndu-real-tree-29c21622-20261226-v1",
+  "schema": "ndu.walsh-native-tree.first-actual-failure.v1",
+  "source_after_matches_frozen": true,
+  "source_manifest_sha256": "66877c170cba0f564ae0ef384ad55760e2d4ca2db21d494bbc14726b7bf42580",
+  "status": "FAILED"
+}

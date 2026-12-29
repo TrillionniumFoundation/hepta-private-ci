@@ -1,0 +1,104 @@
+d an explicit
+contract are different. Mutation, owner moves/drops, initialized byte ranges,
+loan endings and control-flow joins retain their Core rules. Unsupported types,
+operations or capacity must be rejected, not interpreted under a different
+schema or a producer-selected ABI.
+
+## Agent import and editing
+
+Discover current catalog/profile identities and references with `hia_describe`.
+Retain authored text with `hia_artifact` using the schema's UTF-8 source form.
+For `hia_candidate`, use the returned complete artifact reference with explicit
+`hia-asm.v2` import format for v2 authoring, or `hia-asm.v1` for canonical v1
+source. The declared import format must match the source header. The paired
+Runtime catalog must advertise that same input format. Artifact retention and verified Core admission are
+separate operations. Core JSON import likewise uses an artifact reference and
+its explicit format; an inline object is not a replacement for that contract.
+
+For local hosted use, the installed `hia` entry provides `import-assembly`,
+`render-assembly`, `verify`, `edit-query`, `edit-apply` and object `build` commands.
+Consult the actual command help for argument/field names. Edits bind the exact
+source snapshot and revision; stale or invalid candidates publish no changed
+program. Every accepted edit undergoes complete Core verification.
+
+A request key identifies an actual operation, not a retry counter. After a known
+rejection, changed arguments require their proper new identity. After acceptance
+or an unknown outcome, observe the original operation rather than inventing a
+new key to replay it. Profile, worker, source and catalog identities are distinct;
+copy their actual returned values and administrator pins.
+
+## Native and host boundaries
+
+The selfhosted compiler admits a documented bounded assembly profile. The native
+stdio application implements `capabilities`, `verify`, `compile`, `render-assembly`,
+`assemble` and `check-assembly`
+with explicit flat/ELF/executable build profiles. That is not native Agent editing
+or persistence. Hosted authoring, artifact capture, JSON transport, hashing,
+authorization, SQLite and durable recovery remain host-owned until independently
+replaced and qualified. See the repository reference
+[HIA-native Agent stdio entry](HIA_AGENT_STDIO_NATIVE.md) for the command-specific
+input/output and profile contracts.
+
+The installed package carries this actual discovery document as a source-bound
+resource. Missing resources or an altered administrator source identity must not
+fall back to cwd, HOME or a different checkout. A passing representation test or
+finite native witness is not general native-only delivery or production approval.
+
+## Twelve-tool v2 qualification
+
+`tools/hia_agent_native_qualification.py --source-format hia-asm.v2` authors a
+baseline and an explicit wrapping-arithmetic simplification in v2 syntax. The
+same public tools import, inspect, verify, emit, evaluate, adopt and roll back
+those candidates, then check the keyed `hia_slot_status` snapshot against the
+restored baseline. The client preserves each declared v2 import; it does not
+silently substitute a Core-JSON input.
+
+The default command uses the local service for domain testing. Supplying an
+explicit `--mcp-command-json` selects the actual Runtime transport. The paired
+Runtime integration observer's `--assembly-v2` scene additionally checks import
+and slot-snapshot replay after restarting its real Rust controller, without a
+replacement worker job. Every result belongs to that exact source pair.
+
+This scripted integration checks language and tool interoperability. It does
+not claim a model-training result or an automatically profitable optimization
+policy. For an explicitly installed checked execution owner, the separate
+[bounded checked release profile](HIA_CHECKED_RELEASE.md) binds the stronger
+proof-and-load acceptance requirements.
+
+
+## Explicit instruction locations in x86 objects
+
+The hosted opt-in API
+`hepta.hia_program_native.emit_assembly_machine_with_map(source, ...)`
+returns the ordinary `HIAProgramMachine` together with a separate
+`hepta.hia.assembly-object-source-map.v1` document. The existing
+`emit_program_machine` API and emitted object bytes retain their behavior.
+
+This path accepts primitive v1/v2 assembly. It retains the original and canonical
+parser positions described above, then observes each real lowering invocation
+against the exact instruction object in that emitter's admitted Core. Temporary
+observers belong to one emitter instance; they do not replace global classes or
+native lowering decisions. Reordered functions and blocks retain their original
+structural paths. Positions come from actual byte cursors, not generated symbol
+names, repeated instruction text, or estimates of instruction sizes.
+
+Every nonempty instruction range names both a zero-based `.text` section offset
+and an offset into the actual ELF64 ET_REL file, with exclusive ends. The observer
+checks the final rel32 branch patches against the recorded slots and reads the
+produced ELF section table; the section bytes must exactly equal final emission.
+Source, canonical source, parser maps, normalization provenance, Core, machine
+plan, emitter implementation, text and object identities remain bound in the
+result. An object can still contain unresolved PLT32 relocation operands.
+
+An operation that emits no bytes, such as `loan.end`, has `status: no_code` and
+an empty location list. Prologues, terminators, padding, wrappers, trap stubs and
+individual non-instruction tokens receive no inferred source location.
+`locate_assembly_object_instruction(source, object_bytes, core_path, ...)`
+re-emits and compares the exact supplied object before returning a nonempty
+instruction range; changed source/plan/object bindings and unmapped paths refuse.
+
+This API does not recover composite or module origins from already lowered Core.
+It does not map shared-library offsets, virtual addresses or loaded addresses.
+Those domains require their own actual transformation and loader observations.
+The mapping grants no admission or execution authority and is not a backend
+refinement proof.

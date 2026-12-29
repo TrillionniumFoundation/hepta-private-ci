@@ -1,0 +1,194 @@
+{
+  "candidate": "head-only-query v2",
+  "findings": [
+    {
+      "conclusion": "checked_io accepts one complete immutable bytes payload; loops positive short os.write returns, rejects bool/non-int/zero/negative/oversized progress, fsyncs and compares complete readback. An exception preserves whatever actual prefix exists and cannot be returned as a verified full write.",
+      "id": "R1"
+    },
+    {
+      "conclusion": "Child failure metadata, traceback output, store.close, PROCESS, file inventory/hash, FILE_MANIFEST and finalization-error record are separately attempted. A process-record failure does not bypass manifest construction; a close/inventory/hash/manifest failure forces a nonzero final child exit.",
+      "id": "R2"
+    },
+    {
+      "conclusion": "Outer EXECUTION failure does not suppress preserve(); prefix-manifest failure does not suppress ZIP creation; one ZIP-member failure does not suppress attempts for later members. CRC, member set, all successfully inventoried length/SHA pairs and manifest bytes are checked. Any accumulated error prevents preservation_passed.",
+      "id": "R3"
+    },
+    {
+      "conclusion": "science_passed can become true only after the actual child returns exit0 and exact result source/commit/role plus PROCESS status are read. Final outer success additionally requires no error, terminal child, no finalization errors, verified complete prefix archive and fixed archive cap. A later receipt/stdout failure produces actual nonzero outer exit; an earlier candidate passed text is not authoritative.",
+      "id": "R4"
+    },
+    {
+      "conclusion": "setrlimit is followed by getrlimit for CPU/AS/FSIZE/NOFILE/CORE. Requested and actual values are written to ADMISSION before equality admission; CPU affinity is also read back. Values remain the prior fixed limits.",
+      "id": "R5"
+    },
+    {
+      "conclusion": "Changed anchor and narrow-original copies call the same checked writer. The inherited registered operator-return implementation is not silently changed or claimed to have acquired new fault qualification. hq_anchor_io retains its prior bytes_written/event accounting.",
+      "id": "R6"
+    }
+  ],
+  "identity": {
+    "added_science_members": [
+      "checked_io.py"
+    ],
+    "changed_science_members": [
+      "PROTOCOL.json",
+      "REPRODUCE.md",
+      "SOURCE_PROVENANCE.json",
+      "THEORY_ZH.md",
+      "hq_anchor_io.py",
+      "hq_reference.py",
+      "run_head_only.py"
+    ],
+    "current_executor_members_verified": 4,
+    "current_science_members_verified": 68,
+    "diff_sha256": "e2b66fed6b03d2c6eceae8776f19a8dbdcc1bf2298d998e3fb16d8456d56ff30",
+    "executor_manifest_sha256": "888b43a047fcb9c45f8cf23141d603f48d3b3d779c595629792087f2fe94d213",
+    "prior_executor_manifest_sha256": "1974197bfcc92542b963a39c60603b5b2ec99d29fefccad55666c4154190f628",
+    "prior_executor_members_verified": 3,
+    "prior_science_members_verified": 67,
+    "prior_source_manifest_sha256": "5c520b9d04a213c01363027354901433fded7615bedf4a91050f034be9e9653d",
+    "reviewed_code_members": [
+      {
+        "bytes": 1306,
+        "path": "checked_io.py",
+        "sha256": "cf126a27e0f37453c0aa35fcb4568e100514c3eab722c01a899f32504a9ff099"
+      },
+      {
+        "bytes": 7426,
+        "path": "run_head_only.py",
+        "sha256": "7b4bd798b098b28c8735acbd491d16ea57f13ce71aadbb272ae6d0141f5aba48"
+      },
+      {
+        "bytes": 3431,
+        "path": "hq_anchor_io.py",
+        "sha256": "5d40b3a14e1397d4a65ee302b4c06fb09a00fcd5c9cab214e0ded5203d4cbbf4"
+      },
+      {
+        "bytes": 5865,
+        "path": "hq_reference.py",
+        "sha256": "d20a24f0aa2e267b612b256759b7a5e76453c6599a5dd573392de564947eb40c"
+      },
+      {
+        "bytes": 3480,
+        "path": "hq_identity.py",
+        "sha256": "3108280dc99cbddc036bc141b6b79af84f2befd7854493fd0e18c0da518082b5"
+      },
+      {
+        "bytes": 8672,
+        "path": "execution/execute_once.py",
+        "sha256": "06cff18cec226517a83e6d0c9126bd59f91cd9d699ecac0f3a4ddd51d86e5f2f"
+      },
+      {
+        "bytes": 4017,
+        "path": "execution/outer_support.py",
+        "sha256": "421be68fb5b5c11f74f9359893ec7eec01b1ca1867323c3746ecb0b2ee4da245"
+      },
+      {
+        "bytes": 1306,
+        "path": "execution/checked_io.py",
+        "sha256": "cf126a27e0f37453c0aa35fcb4568e100514c3eab722c01a899f32504a9ff099"
+      }
+    ],
+    "source_manifest_sha256": "c6e6e1b91379bf9f6921a5fa72f174bfe275810243911415d358613973a3cedb",
+    "unchanged_inherited_members": [
+      "qualified_optional/PROTOCOL.json",
+      "qualified_optional/REPRODUCE.md",
+      "qualified_optional/SOURCE_MANIFEST.json",
+      "qualified_optional/SOURCE_PROVENANCE.json",
+      "qualified_optional/THEORY_ZH.md",
+      "qualified_optional/optional_adjoint.py",
+      "qualified_optional/optional_dependencies.py",
+      "qualified_optional/optional_fixture.py",
+      "qualified_optional/optional_graph.py",
+      "qualified_optional/optional_identity.py",
+      "qualified_optional/optional_objective.py",
+      "qualified_optional/optional_parent.py",
+      "qualified_optional/optional_qualification_cancellation.py",
+      "qualified_optional/optional_qualification_contracts.py",
+      "qualified_optional/optional_qualification_math.py",
+      "qualified_optional/optional_qualification_semantics.py",
+      "qualified_optional/optional_reverse_common.py",
+      "qualified_optional/optional_static.py",
+      "qualified_optional/qualified_observation/PROTOCOL.json",
+      "qualified_optional/qualified_observation/REPRODUCE.md",
+      "qualified_optional/qualified_observation/SOURCE_MANIFEST.json",
+      "qualified_optional/qualified_observation/SOURCE_PROVENANCE.json",
+      "qualified_optional/qualified_observation/THEORY_ZH.md",
+      "qualified_optional/qualified_observation/observation_adjoint.py",
+      "qualified_optional/qualified_observation/observation_bayes.py",
+      "qualified_optional/qualified_observation/observation_contracts.py",
+      "qualified_optional/qualified_observation/observation_dependencies.py",
+      "qualified_optional/qualified_observation/observation_graph.py",
+      "qualified_optional/qualified_observation/observation_identity.py",
+      "qualified_optional/qualified_observation/observation_ledger.py",
+      "qualified_optional/qualified_observation/observation_objective.py",
+      "qualified_optional/qualified_observation/observation_qualification_contracts.py",
+      "qualified_optional/qualified_observation/observation_qualification_math.py",
+      "qualified_optional/qualified_observation/observation_qualification_semantics.py",
+      "qualified_optional/qualified_observation/observation_retention_qualification.py",
+      "qualified_optional/qualified_observation/observation_store.py",
+      "qualified_optional/qualified_observation/observation_terminal.py",
+      "qualified_optional/qualified_observation/qualification_fixture.py",
+      "qualified_optional/qualified_observation/run_observation_qualification.py",
+      "qualified_optional/qualified_observation/upstream/joint_numerics.py",
+      "qualified_optional/qualified_observation/upstream/joint_types.py",
+      "qualified_optional/qualified_observation/upstream/qvi_batch.py",
+      "qualified_optional/qualified_observation/upstream/weighted_implicit_feedback.py",
+      "qualified_optional/run_optional_qualification.py",
+      "qualified_optional/theory_reference/INTERFACE_PLAN.json",
+      "qualified_optional/theory_reference/MINIMAL_V2.patch",
+      "qualified_optional/theory_reference/SOURCE_MANIFEST.json",
+      "qualified_optional/theory_reference/THEORY_ZH.md"
+    ],
+    "unchanged_top_level_science_python": [
+      "hq_contracts.py",
+      "hq_dependencies.py",
+      "hq_identity.py",
+      "hq_objective.py",
+      "hq_physics.py",
+      "hq_qualification.py",
+      "hq_qualification_contracts.py",
+      "hq_qualification_math.py",
+      "hq_qualification_semantics.py",
+      "hq_reverse.py",
+      "hq_study.py",
+      "hq_training.py"
+    ]
+  },
+  "limits": [
+    "Only source reasoning and byte/AST checks; no short-write/failure fixture was executed by this reviewer.",
+    "Preserve attempts are best effort. Unavailable filesystem, hard kill, allocation failure or subsequent OS failure may still prevent complete evidence.",
+    "Receipt/PROCESS fields written before a later failure can remain in complete or partial files. Their own documented authority requires actual exit0 plus complete originals.",
+    "Training admission still requires root to supply the already approved successful first-qualification science manifest after reviewing the authoritative outer execution. This review does not equate isolated inner PROCESS text with full first-run success.",
+    "Individual child filesystem calls and parent archival are not hard-real-time deadlines. The outer normal h limit remains the separate runtime contract."
+  ],
+  "reviewer": "ndu_theory",
+  "schema": "hepta.independent_retention_revision_review.v1",
+  "scope": {
+    "candidate_mutations": 0,
+    "fault_fixtures_executed": 0,
+    "full_code_read": [
+      "checked_io.py",
+      "run_head_only.py",
+      "hq_anchor_io.py",
+      "hq_reference.py",
+      "hq_identity.py",
+      "execution/execute_once.py",
+      "execution/outer_support.py",
+      "execution/checked_io.py"
+    ],
+    "new_scientific_calls": 0,
+    "not_claimed": [
+      "Fresh independent audit of all unchanged scientific math",
+      "Fault-injection or OS durability experiment",
+      "Numeric qualification pass",
+      "Training or generation benefit",
+      "Unconditional persistence through OS/disk/process kill"
+    ],
+    "numerical_arrays_decoded": 0,
+    "protocol_read": "PROTOCOL.json execution/retention and unchanged scientific matrix; REPRODUCE; SOURCE_PROVENANCE; THEORY §8 and changed cost wording",
+    "scientific_modules_imported": 0
+  },
+  "status": "no_blocking_finding_in_requested_static_retention_revision_scope",
+  "timing": "Review after v2 source-only handoff. No retrospective claim of an earlier peer approval; original v1 is retained and was reported unexecuted."
+}

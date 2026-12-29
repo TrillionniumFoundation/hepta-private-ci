@@ -1,0 +1,112 @@
+{
+  "schema": "hepta.robust-margin.independent-static-review.v1",
+  "status": "HOLD_PENDING_QUALIFICATION_ADMISSION_AND_OUTPUT_CONTRACT_REPAIR",
+  "reviewer": "repo_audit",
+  "candidate_root": "/home/qian-qi/work/ndu-frozen-gate-bound-29c21622-20261225/robust_margin_candidate_v1",
+  "evidence": {
+    "payload_path": "/home/qian-qi/work/ndu-frozen-gate-bound-29c21622-20261225/ROBUST_SOURCE_PAYLOAD_V1.json",
+    "bytes": 59704,
+    "sha256": "eef262c9771928d5418927c63017da840ff2d46737465a09f2046b7999cc6b55",
+    "read_full_payload": true,
+    "members": [
+      "recorder.py",
+      "qualify.py",
+      "diagnose.py",
+      "PROTOCOL.json",
+      "run_phase.py",
+      "dyadic_intervals.py",
+      "checked_io.py",
+      "outer_support.py",
+      "THEORY_ZH.md"
+    ]
+  },
+  "identity_scope": "All nine complete source texts were read from the exact payload above. This receipt binds those texts through the payload SHA; it does not claim that a not-yet-frozen source manifest or not-yet-provided outer executor was verified.",
+  "prior_math_component": {
+    "file": "dyadic_intervals.py",
+    "source_version": "ROBUST_DYADIC_INTERVALS_SOURCE_v2.py",
+    "bytes": 8065,
+    "previously_reviewed_sha256": "a8086fb4e9dacf7c78d01cefaabfdb869a8a17266e1f2e79637414d642ba51c3",
+    "prior_addendum_sha256": "2f51a66b5978356368cb1f2a845b6c3b21e06fbb859df38526996573c5537878"
+  },
+  "activity": {
+    "candidate_imports": 0,
+    "numerical_or_qualification_calls": 0,
+    "model_calls": 0,
+    "retained_input_reads": 0,
+    "new_data_reads": 0,
+    "git_mutations": 0
+  },
+  "findings": [
+    {
+      "id": "QUALIFICATION_RESULT_ALONE_IS_NOT_COMPLETE_SUCCESS",
+      "severity": "blocking_admission_contract",
+      "file": "run_phase.py",
+      "lines": [
+        75,
+        82
+      ],
+      "evidence": "Diagnostic admission reads only a supplied RESULT and checks passed, role, matching source/commit and case count. A valid RESULT can remain after journal close, PROCESS or manifest finalization fails.",
+      "requested_repair": "Bind and copy the complete prior qualification root; check all member bytes plus FILE_MANIFEST, ADMISSION, PROCESS, RESULT and JOURNAL_CLOSE, no FAILURE or finalization errors, every fixed case passed. Preserve root's separate authoritative actual exit0 and complete archive gate.",
+      "owner_response": "Root accepted a separate v2 repair; v1 remains retained and unexecuted."
+    },
+    {
+      "id": "UNNORMALIZED_REAL_TRANSFORM_IS_NOT_OLD_IEEE_CE",
+      "severity": "scope_documentation_mismatch",
+      "file": "THEORY_ZH.md",
+      "lines": [
+        213
+      ],
+      "evidence": "Section 8.1 promises a difference to the old floating CE. diagnose.py computes the rigorous log transform of original unnormalized F64 coefficients, not the previously saved NumPy CE, and does not load that scalar.",
+      "requested_repair": "Describe the unnormalized real log transform versus normalized real CE and explicitly state that no old NumPy pipeline or old IEEE CE difference is reproduced. Do not introduce an extra original-data read merely to satisfy the old wording.",
+      "owner_response": "Root accepted a wording repair in v2."
+    },
+    {
+      "id": "UNCERTIFIED_ZERO_RADIUS_MUST_NOT_BE_LABELLED_SUFFICIENT",
+      "severity": "derived_output_contract",
+      "file": "diagnose.py",
+      "lines": [
+        125,
+        127,
+        129,
+        131
+      ],
+      "evidence": "When moment.hi exceeds the directed threshold lower endpoint, the code sets epsilon_sufficient=0 with reason=no_nonnegative_margin_proved. In particular a nominally failing law does not have a certified sufficient radius even at zero.",
+      "requested_repair": "Use a null radius and an explicit certification flag for this unproved branch; retain the exact rational radius in the two certified branches. This needs no new exp/log operation, grid point or numerical run.",
+      "owner_response": "Reported before execution; revised bytes not yet inspected."
+    }
+  ],
+  "numerical_review": [
+    "The independent exp reference uses the whole absolute argument through degree128 with tail t128*y/129/(1-y/130); for the fixed |x|<=16 domain the ratio denominator is positive. Negative arguments reverse reciprocals.",
+    "The independent atanh reference sums powers through511 and bounds the remaining positive tail from power513. The exact power-of-two log reduction and sign-aware ln2 addition are consistent.",
+    "The ten fixed log points are exact dyadics, so the qualification's exact-endpoint guard is appropriate. The matrix is exactly 15 exp, 10 log, 10 arithmetic and 12 type/domain refusals.",
+    "Qualification callback closures capture loop values at their call sites. Returned bounds and their independent reference records precede semantic pass/fail assertions.",
+    "The dyadic lower/upper operations, clipped minimum/maximum bounds and sign reversal in -log(M)/eta use the correct directions. All diagnostic thresholds use the unchanged exact F64 baseline word.",
+    "For a saved net-reward support [-cost,1-cost], a=exp(eta*cost), b=exp(-eta*(1-cost)), span=a-b. TV displacement epsilon*span is clipped to [b,a].",
+    "The lower CE bound is -log(min(a,M+epsilon*span))/eta-d and the upper bound is -log(max(b,M-epsilon*span))/eta+d. The latter and comparison to an uncertain baseline require the stated two-sided score-error assumption.",
+    "A sufficient fixed-B decision uses high.hi <= exp(-eta*(B+d)).lo. Failure of that conservative inequality is correctly not labelled actual robust infeasibility.",
+    "The certified-radius computation uses the threshold lower endpoint, moment upper endpoint and span upper endpoint, hence is conservative when its margin is nonnegative. The reported zero in the unproved branch is the separate contract issue above.",
+    "The independent candidate-lower versus bare-upper comparison is sufficient under both candidates' assumed error sets, but is not a paired-comparison optimum or a calibrated statistical claim."
+  ],
+  "input_and_scope_review": [
+    "The source declares exactly five fixed existing COMPLETE_ATOMS files and their SHA/length, totaling420 complete joint rows. The reader copies each admitted raw file before JSON decoding.",
+    "Integer context/event/target/token/work fields, finite F64 mass/reward fields, nonnegative mass, full Cartesian atom coverage, positive conditional mass and the declared reward support are checked.",
+    "Each context is explicitly normalized with its exact saved total and then weighted by1/2. Original totals/factors, absolute coefficient change and a conservative normalization-moment bound are retained.",
+    "The cost word is the original F64 work*0.0005 product. Net rewards already include it, so the diagnostic does not charge the same cost a second time.",
+    "The code performs only exact saved-law arithmetic and interval sensitivity, not a forward/reverse/decoder/optimizer, new NDU solve, 517 read or selection replay.",
+    "The100 rows are five epsilon values times four score errors times five fixed laws. Their epsilon/delta axes are assumed sensitivity radii, not empirical calibration or independent generalization estimates.",
+    "The actual retained atom values were not opened in this review. Source-only assessment does not predict that all first runtime data/support checks will succeed."
+  ],
+  "preservation_and_resource_review": [
+    "Recorder writes complete invocation/return events with fsync; last_event is set before attempted serialization/write, so the wrapper can retain the latest attempted record on failure.",
+    "A partial journal suffix is detected at close; failure of close or another finalization step prevents a successful PROCESS/exit. The source does not claim survival of arbitrary storage failure or hard kill.",
+    "run_phase observes actual RLIMIT values, affinity and nice after setting them, checks the pinned isolated Python executable, and cancels its phase alarm during independently attempted finalization.",
+    "The phase alarm starts after source/environment admission, not at process entry. A general parent hard deadline or complete outer preservation guarantee cannot be certified until the actual outer supervisor is supplied.",
+    "The intended budgets and arithmetic caps were read; no numerical workload, timing, memory or file-size measurement was executed.",
+    "The source's8MiB journal cap and4MiB RLIMIT_FSIZE are distinct bounds. A filesystem cap failure would be retained as failure, not authorize omitted cases or a retry."
+  ],
+  "limitations": [
+    "Static review of all nine texts is not a qualification PASS or approval to run an unpublished source.",
+    "The generic recursive-NDU stability proof was read for interpretation; this diagnostic implements external CE sensitivity only. Separate theoretical peer coverage should remain separately attributed.",
+    "The forthcoming outer executor and complete revised qualification gate must be reviewed under their new exact identities."
+  ]
+}

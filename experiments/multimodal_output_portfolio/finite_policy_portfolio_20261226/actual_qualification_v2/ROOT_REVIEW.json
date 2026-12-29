@@ -1,0 +1,90 @@
+{
+  "schema": "hepta.finite-menu-root-actual-review.v2",
+  "source_commit": "ac0d2935f5408e08ad02a8b82b1cd2aec4050385",
+  "actual_job": "1a2b0fb78ec-d253-2ce0d",
+  "actual_h_exit": 0,
+  "complete_durable_logs": true,
+  "observed_cases": {
+    "analytic_feasible_witnesses": 7,
+    "analytic_infeasible_witnesses": 1,
+    "cases_passed": 18,
+    "catalog_calls": 2,
+    "certificate_refusal_verify_entries": 3,
+    "input_refusal_solve_entries": 5,
+    "new_exponential_calls": 0,
+    "new_model_calls": 0,
+    "normal_solve_entries": 8,
+    "normal_solve_returns": 8
+  },
+  "root_exact_primal_dual_readbacks": [
+    {
+      "name": "single_slack",
+      "exact_primal_dual_pass": true,
+      "loss": "3/1",
+      "moment": "2/1",
+      "price": "0/1",
+      "support": 1
+    },
+    {
+      "name": "single_boundary",
+      "exact_primal_dual_pass": true,
+      "loss": "3/1",
+      "moment": "2/1",
+      "price": "0/1",
+      "support": 1
+    },
+    {
+      "name": "infeasible",
+      "valid_infeasible": true
+    },
+    {
+      "name": "unique_active_pair",
+      "exact_primal_dual_pass": true,
+      "loss": "12/4",
+      "moment": "12/4",
+      "price": "1/1",
+      "support": 2
+    },
+    {
+      "name": "same_external_moment",
+      "exact_primal_dual_pass": true,
+      "loss": "1/1",
+      "moment": "2/1",
+      "price": "0/1",
+      "support": 1
+    },
+    {
+      "name": "tie_selects_first_vertex",
+      "exact_primal_dual_pass": true,
+      "loss": "2/1",
+      "moment": "1/1",
+      "price": "0/1",
+      "support": 1
+    },
+    {
+      "name": "boundary_dual_interval",
+      "exact_primal_dual_pass": true,
+      "loss": "2/1",
+      "moment": "2/1",
+      "price": "1/1",
+      "support": 1
+    },
+    {
+      "name": "four_route_lower_envelope",
+      "exact_primal_dual_pass": true,
+      "loss": "10/4",
+      "moment": "12/4",
+      "price": "1/2",
+      "support": 2
+    }
+  ],
+  "full_archive": {
+    "bytes": 58540,
+    "sha256": "f05ad3b679923acc1e7127c36d19a560f30abffd498be407174243c43ba413d2",
+    "git_blob": "1782b9089bf3571b1db08354e74710dc3dfd35b7",
+    "full_pinned_chunk_sha_matches": true
+  },
+  "limits": "Same fixed18 matrix and predeclared bounds, no changed threshold or retry.",
+  "scope": "Exact solution for the declared finite positive rational menu; no claim of all-policy/neural optimality or a measured neural performance benefit.",
+  "new_model_or_exp_calls": 0
+}

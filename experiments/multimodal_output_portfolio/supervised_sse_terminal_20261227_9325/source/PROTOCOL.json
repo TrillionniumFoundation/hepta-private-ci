@@ -1,0 +1,24 @@
+{
+  "schema": "ndu.mm4.supervised-SSE-terminal.synthetic-only-protocol.v3",
+  "output_coordinate_count": 388,
+  "output_fd_checks": 776,
+  "joint_fd_checks": 8,
+  "fd_steps": [
+    0.0001220703125,
+    0.00006103515625
+  ],
+  "absolute_tolerance": 1e-8,
+  "relative_tolerance": 0.00001,
+  "all_plus_minus_scalars_retained": true,
+  "expected_actual_target_reads": 0,
+  "model_forwards": 0,
+  "native_calls": 0,
+  "optimizer_steps": 0,
+  "formula": "numeric q=1-sum_missing(d*d)/full_length; d=(codec_scale*o+offset-target)/D; text fixed-label softmax probability; joint mean/normalized soft-min half",
+  "cpu_soft_hard_seconds": [
+    30,
+    35
+  ],
+  "memory_bytes": 1073741824,
+  "automatic_retry": false
+}

@@ -1,0 +1,102 @@
+{
+  "absolute_source_hard_task_upper_worker_normal_seconds": 5898240,
+  "absolute_source_hard_total_normal_seconds_including_plan_join_metadata_install_mkdir": 5899980,
+  "actual_plan_required_before_any_worker_authorization": true,
+  "actual_plan_task_counts": null,
+  "actual_plan_total_normal_timeout_seconds": null,
+  "archive_and_output_caps": {
+    "actual_graph_totals": null,
+    "actual_partition_count": null,
+    "actual_peak_memory": null,
+    "actual_runtime": null,
+    "all_stage_output_bytes": 4294967296,
+    "closed_result_scope": "all immutable original data/normal/semantic joins only; no new numerical or derivative qualification",
+    "completed_stage_archives_input_bytes": 2147483648,
+    "graph_task_targets": {
+      "files": 1024,
+      "node_bytes": 536870912,
+      "nodes": 8000000,
+      "visits": 128000000,
+      "word_bytes": 536870912
+    },
+    "limits_not_measured_success": true,
+    "max_tasks": 8192,
+    "metadata_helpers": {
+      "address_space_bytes": 1073741824,
+      "cpu_soft_hard": [
+        120,
+        150
+      ],
+      "normal_timeout_seconds": 240,
+      "output_bytes": 134217728,
+      "work_including_finalization_seconds": 180
+    },
+    "new_scientific_calls": 0,
+    "old_graph_limits_unchanged": {
+      "depth": 128,
+      "nodes": 1000000,
+      "parts": 512,
+      "visits": 16000000
+    },
+    "only_one_stage_at_once": true,
+    "original_stage_outcomes": {
+      "math": "passed",
+      "old_inert_reader": "failed_wall_limit",
+      "old_outer": "failed"
+    },
+    "per_stage_output_bytes": 134217728,
+    "per_stage_zip_bytes": 167772160,
+    "preplanning_probe_graph_reads": 1,
+    "schema": "ndu.H2.saved-reader.static-resource.v1",
+    "source_only": true
+  },
+  "automatic_retry": false,
+  "max_tasks": 8192,
+  "maximum_any_worker_normal_timeout_seconds": 720,
+  "new_scientific_calls": 0,
+  "parallel_new_reader_stages": 1,
+  "plan_must_publish_actual_cas_graph_comparison_counts_and_declared_upper_sum": true,
+  "schema": "ndu.H2.sharded-saved-reader.finite-resources.v1",
+  "source_author_candidate_or_reader_calls": 0,
+  "stage_limits": {
+    "graph_join": {
+      "AS": 2147483648,
+      "closing": 60,
+      "cpu_soft_hard": [
+        540,
+        570
+      ],
+      "normal": 720,
+      "work": 600
+    },
+    "metadata": {
+      "AS": 1073741824,
+      "cpu_soft_hard": [
+        120,
+        150
+      ],
+      "normal": 240,
+      "wall_including_finalization": 180
+    },
+    "plan_cas_comparison": {
+      "AS": 2147483648,
+      "closing": 60,
+      "cpu_soft_hard": [
+        240,
+        270
+      ],
+      "normal": 420,
+      "work": 300
+    },
+    "source_install": {
+      "AS": 268435456,
+      "cpu_soft_hard": [
+        40,
+        45
+      ],
+      "normal": 90,
+      "wall_including_finalization": 60
+    }
+  },
+  "this_worst_cap_is_not_a_predicted_duration_or_permission_to_submit_all_tasks": true
+}

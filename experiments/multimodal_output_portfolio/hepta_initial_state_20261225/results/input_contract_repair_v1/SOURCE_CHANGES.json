@@ -1,0 +1,117 @@
+{
+  "schema": "hepta.qvi.input-contract-repair.v1",
+  "base_commit": "887c7e8139cacac1f154e58485311b3a47608164",
+  "files": [
+    {
+      "path": "experiments/multimodal_output_portfolio/hepta_initial_state_20261225/infer_qvi_policy.py",
+      "before": {
+        "bytes": 8132,
+        "sha256": "a16e08f292e37e8df534a6cfe8a79846ff3cd24c70b7209c06417efc51de95b8",
+        "git_blob": "9b7266760f1dcdb3cb796370144b74bc1e32a489"
+      },
+      "after": {
+        "bytes": 10899,
+        "sha256": "dfd51b3342077eae932d0b9bcc57b0815cb3dce376b0dcb10af0235c9567dea2"
+      }
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/hepta_initial_state_20261225/export_qvi_moment_policy.py",
+      "before": {
+        "bytes": 6239,
+        "sha256": "fb0103378868a8ca26b48629e7e92af82ab3e9912d9adc0069f89e5773e226f4",
+        "git_blob": "83a125df5446b499644b0e9c876677c64ed03a04"
+      },
+      "after": {
+        "bytes": 6547,
+        "sha256": "6b0f4ac625802883b7ffc7eb0128dffee65ebaba0cdac71b99f63665f9bb0620"
+      }
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/hepta_initial_state_20261225/confirm_qvi_study.py",
+      "before": {
+        "bytes": 9140,
+        "sha256": "55aa731042b95bdcf131352a8afa1151082d57c5d1ab9ec9072ac600f09fab7b",
+        "git_blob": "d3a771049c6bf9a1cb10dadacb166aaf868be7be"
+      },
+      "after": {
+        "bytes": 9202,
+        "sha256": "6c480617b480a7c59e31435ea932b62621cd34dbb7d01c47d07d67043d38bea7"
+      }
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/hepta_initial_state_20261225/categorical_sampling.py",
+      "before": null,
+      "after": {
+        "bytes": 1570,
+        "sha256": "72072cb00ea37312d59657afec1ea2c313173c2d42cd8e59f92fe2404eba093d"
+      }
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/hepta_initial_state_20261225/verify_policy_input_contract.py",
+      "before": null,
+      "after": {
+        "bytes": 7289,
+        "sha256": "1f33d232be30a547d1ab3a964ba2d7e0417ebe5182204380df157cb7215209dc"
+      }
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/hepta_initial_state_20261225/verify_categorical_sampling.py",
+      "before": null,
+      "after": {
+        "bytes": 7498,
+        "sha256": "b2e2a8c96050234c44b4d74fd57ac3504050571398281a908e91b00b98cb7ef4"
+      }
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/hepta_initial_state_20261225/INPUT_CONTRACT_REPAIR_ZH.md",
+      "before": null,
+      "after": {
+        "bytes": 4083,
+        "sha256": "28787d57118cb4576bb4c31b7e81613bf1f4fea13660b391645a2f61bcedb2ca"
+      }
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/hcsn_qvi_output_model.rs",
+      "before": {
+        "bytes": 9728,
+        "sha256": "63b7dc125f9966c48bceae8319933639cb46d4dbe2dcc674533ed1e5b521eb2d",
+        "git_blob": "e57a4cabd5cde4ac1841f78c24214a22e90c0049"
+      },
+      "after": {
+        "bytes": 10388,
+        "sha256": "bdd6b1b80a7121bda1d231c1a50577503b60f791a0cd6a4d9f6318add9309d0b"
+      }
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/hcsn_qvi_output_model_tests.rs",
+      "before": {
+        "bytes": 9131,
+        "sha256": "74cb6c747b4ddd44a8784f56d83945cb75660485b1f0a91e5f9f795b3cf875f3",
+        "git_blob": "d51970946531e4dc53882665f591c5fcf993da9d"
+      },
+      "after": {
+        "bytes": 10844,
+        "sha256": "d17f5ed198a9c3a467e255c56f94d45e16e5a9d8023f4c144e0cb41de8f18b07"
+      }
+    }
+  ],
+  "local_tests": [
+    {
+      "name": "policy_input_contract_result.json",
+      "sha256": "9028df7af16333c266eddbaf1b7a2a7eea987818fcb294344e23332e5d9f06ae",
+      "bytes": 1361,
+      "passed": true
+    },
+    {
+      "name": "categorical_sampling_result.json",
+      "sha256": "78d1270cf7353bca3b09bd85f50549d5463ea7bde941c010ec19691e48de1b70",
+      "bytes": 871,
+      "passed": true
+    }
+  ],
+  "rust_crate_gate": "passed 352/352 tests, scoped fix, fmt and diff-check; no tests repeated after formatting",
+  "historical_experiment_outputs_modified": false,
+  "old_source_manifests_modified": false,
+  "final_parent_checked": "93e79359785803ff055f9bd7e1b972f1cf2ba1dd",
+  "unchanged_rust_tree_from_test_base_to_final_parent": true
+}

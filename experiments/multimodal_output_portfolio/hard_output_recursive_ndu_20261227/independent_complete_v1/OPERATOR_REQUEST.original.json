@@ -1,0 +1,23 @@
+{
+  "args": [
+    "-I",
+    "-B",
+    "-c",
+    "import hashlib,json,os,sys\nfrom pathlib import Path\nsys.dont_write_bytecode=True\np=Path('/home/qian-qi/work/ndu-hard-native-credit-readonly-29c21622-20261226-v1.SOURCE_PACKET.json')\nraw=p.read_bytes()\nassert len(raw)==131614 and hashlib.sha256(raw).hexdigest()=='d8db6978a66fd55b63f0cf9f82997afc0e2de548039c40eb327d4d0d98aa80ef'\nx=json.loads(raw);root=Path(x['root'])\nassert str(root)=='/home/qian-qi/work/ndu-hard-native-credit-readonly-29c21622-20261226-v1' and not root.exists() and x['new_scientific_calls']==0\nroot.mkdir(mode=0o700)\ndef write(p,b):\n p.parent.mkdir(parents=True,exist_ok=True)\n with p.open('xb') as f:f.write(b);f.flush();os.fsync(f.fileno())\n assert p.read_bytes()==b\nfor name,text in x['source_files'].items():\n rel=Path(name);assert not rel.is_absolute() and '..' not in rel.parts\n write(root/'source'/rel,text.encode())\nfor name,text in x['input_files'].items():\n assert Path(name).name==name\n write(root/'inputs'/name,text.encode())\nwrite(root/'INPUT_BINDING.json',x['input_binding'].encode())\nassert hashlib.sha256((root/'source/SOURCE_MANIFEST.json').read_bytes()).hexdigest()==x['source_manifest_sha256']\nassert hashlib.sha256((root/'INPUT_BINDING.json').read_bytes()).hexdigest()==x['input_binding_sha256']\nfd=os.open(root,os.O_RDONLY|os.O_DIRECTORY);os.fsync(fd);os.close(fd)\nos.execv('/usr/bin/python3.14',['/usr/bin/python3.14','-I','-B',str(root/'source/run_hard_ndu_readonly.py'),'--source-manifest',x['source_manifest_sha256'],'--input-sha256',x['input_binding_sha256']])\n"
+  ],
+  "cpu_quota_percent": 100,
+  "cwd": "/home/qian-qi/work",
+  "env": {
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "executable": "/usr/bin/python3.14",
+  "host": "rog",
+  "idempotency_key": "ndu-hard-native-credit-readonly-first-29c21622-20261226-v1",
+  "memory_max_bytes": 1073741824,
+  "nice": 15,
+  "timeout_seconds": 180
+}

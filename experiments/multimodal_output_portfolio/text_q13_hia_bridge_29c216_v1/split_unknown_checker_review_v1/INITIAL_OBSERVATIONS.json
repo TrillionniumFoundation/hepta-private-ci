@@ -1,0 +1,253 @@
+{
+  "do_not_infer": [
+    "native evaluations exist",
+    "constant multiplication is uniquely causal",
+    "an undocumented service option is authorized",
+    "a local proof replaces the official proof"
+  ],
+  "exact_checker_identity": "fbe0eaafdbfb7a7e17d0460105d8db07f55dbeb7d594a320dcb6b824f9e51b78",
+  "observations": [
+    {
+      "batch": 0,
+      "binding": {
+        "artifact_layout": "hia.scalar-calls.elf.v1",
+        "build_receipt": {
+          "id": "a-0a9ccf9293bd430e91845c3ad1a87f66",
+          "sha256": "4e0e6cd4d0141698f6d4f62ea3958b1b3a159870074fa820dbec420e5af82721",
+          "uri": "hia://artifacts/7818ed8ba558440d819179d7a9f516bf"
+        },
+        "candidate_core_sha256": "86d53ef65c96cf99cfa3c651c455f581c28eec760fe8d9a8bf764a939385337b",
+        "entry_symbols": [
+          "q13_sum"
+        ],
+        "final_image_sha256": "a45b58099f38ae9b0b399097b9b499d449e6fda6a4e50a905e0596c2f5004abf",
+        "foreign_buffer_exports": [],
+        "function_symbols": [
+          "q13_signed",
+          "q13_sum"
+        ],
+        "input_sha256": "86d53ef65c96cf99cfa3c651c455f581c28eec760fe8d9a8bf764a939385337b",
+        "native_artifact": {
+          "id": "a-681acfc41c0243f28b7b2f07792b208e",
+          "sha256": "a45b58099f38ae9b0b399097b9b499d449e6fda6a4e50a905e0596c2f5004abf",
+          "uri": "hia://artifacts/bb11d1a8c9cf463481000740919c1cf7"
+        },
+        "object_artifact": {
+          "id": "a-2a83c0eb60e544e5a289c6c4ec9d49b4",
+          "sha256": "d2d83d82635ea5c6ff3aae6fb83e36d06097f6120c8126a8cb573a0adc8f64ff",
+          "uri": "hia://artifacts/e553a3e16d85412bb944d58aa0bd1304"
+        },
+        "object_sha256": "d2d83d82635ea5c6ff3aae6fb83e36d06097f6120c8126a8cb573a0adc8f64ff",
+        "output_kind": "shared"
+      },
+      "elapsed_seconds": 60.22841609700117,
+      "model_counts": {
+        "core_terminal_paths": 1,
+        "decoded_instructions": 177,
+        "machine_terminal_paths": 16,
+        "maximum_observed_stack_bytes": 536,
+        "symbolic_machine_steps": 1193
+      },
+      "obligations": [
+        {
+          "elapsed_seconds": 0.005820029997266829,
+          "expected": "sat",
+          "name": "caller_contract_nonvacuous",
+          "query_file": "00-caller_contract_nonvacuous.smt2",
+          "query_sha256": "088dbc8f1c236bb887dccc6f0ce750250570e9b8aee9c29ead77080eeb59fb6f",
+          "reason_unknown": null,
+          "result": "sat",
+          "solver_timeout_ms": 59663
+        },
+        {
+          "elapsed_seconds": 0.00017030804883688688,
+          "expected": "unsat",
+          "name": "machine_memory_access_bounds",
+          "query_file": "01-machine_memory_access_bounds.smt2",
+          "query_sha256": "6bd7adeec0b1bcdc7f8ac2641aa29cf8a0eb17f54f6e6b110cf88f2e2a200e83",
+          "reason_unknown": null,
+          "result": "unsat",
+          "solver_timeout_ms": 59656
+        },
+        {
+          "elapsed_seconds": 0.0006802610587328672,
+          "expected": "unsat",
+          "name": "sysv_stack_alignment_and_preservation",
+          "query_file": "02-sysv_stack_alignment_and_preservation.smt2",
+          "query_sha256": "03dfdfac898a86cea3e01ba0421ea33e136cae032453440859c508e6176cc364",
+          "reason_unknown": null,
+          "result": "unsat",
+          "solver_timeout_ms": 59655
+        },
+        {
+          "elapsed_seconds": 0.0033242800273001194,
+          "expected": "unsat",
+          "name": "all_inputs_reach_a_terminal_model_outcome",
+          "query_file": "03-all_inputs_reach_a_terminal_model_outcome.smt2",
+          "query_sha256": "ecdcda848492fce669ab7fc06659ee8c4f6796ef5c7ffed94bc1154bb6adbbc2",
+          "reason_unknown": null,
+          "result": "unsat",
+          "solver_timeout_ms": 59645
+        },
+        {
+          "elapsed_seconds": 59.85633953590877,
+          "expected": "unsat",
+          "name": "core_to_final_image_return_abort_and_caller_bytes",
+          "query_file": "04-core_to_final_image_return_abort_and_caller_bytes.smt2",
+          "query_sha256": "f28cb88e1dd33db410c7edfbe92a171de2014c3bd7f2b57752c3f601b816c1dd",
+          "reason_unknown": "timeout",
+          "result": "unknown",
+          "solver_timeout_ms": 59637
+        }
+      ],
+      "outcome": "unknown",
+      "scalar_call_profile": {
+        "call_graph": {
+          "q13_signed": [],
+          "q13_sum": [
+            "q13_signed",
+            "q13_signed",
+            "q13_signed",
+            "q13_signed"
+          ]
+        },
+        "entry": "q13_sum",
+        "expanded_calls": 4,
+        "expanded_operations": 28,
+        "functions": [
+          "q13_signed",
+          "q13_sum"
+        ],
+        "source_call_sites": 4,
+        "source_operation_count": 23,
+        "source_semantics": "independent hygienic call-by-value expansion"
+      }
+    },
+    {
+      "batch": 20,
+      "binding": {
+        "artifact_layout": "hia.scalar-calls.elf.v1",
+        "build_receipt": {
+          "id": "a-528f490d040a4afe8c5f0775353a1114",
+          "sha256": "8bf3781e0552b61a616a352f90c4c16cadac866136ebed32873c0a78ecb21ae1",
+          "uri": "hia://artifacts/f2d693f2161d49728ee082c04aab1941"
+        },
+        "candidate_core_sha256": "33513de8bfa487cdabd46f087fce8965e7c0e0cfbc15cd60d7420976d66d3c62",
+        "entry_symbols": [
+          "q13_affine"
+        ],
+        "final_image_sha256": "fec90fb57448a52a15a08b48fca1f33236de218930a40149ab84e18d21d3b55a",
+        "foreign_buffer_exports": [],
+        "function_symbols": [
+          "q13_alpha_scale",
+          "q13_affine"
+        ],
+        "input_sha256": "33513de8bfa487cdabd46f087fce8965e7c0e0cfbc15cd60d7420976d66d3c62",
+        "native_artifact": {
+          "id": "a-05c414d7933f4eddb858256ebe317ed3",
+          "sha256": "fec90fb57448a52a15a08b48fca1f33236de218930a40149ab84e18d21d3b55a",
+          "uri": "hia://artifacts/16f90c79083a44f7af3bdca9d0ac90f5"
+        },
+        "object_artifact": {
+          "id": "a-e3b5aca06196420e8e876ac5f2df90c7",
+          "sha256": "3477f2618581f166fecadb2029efeed717f611f539bfe215362d35563b1582be",
+          "uri": "hia://artifacts/a19c7df878794b2d8f7fd6421721ae33"
+        },
+        "object_sha256": "3477f2618581f166fecadb2029efeed717f611f539bfe215362d35563b1582be",
+        "output_kind": "shared"
+      },
+      "elapsed_seconds": 60.04859485803172,
+      "model_counts": {
+        "core_terminal_paths": 1,
+        "decoded_instructions": 112,
+        "machine_terminal_paths": 2,
+        "maximum_observed_stack_bytes": 440,
+        "symbolic_machine_steps": 131
+      },
+      "obligations": [
+        {
+          "elapsed_seconds": 0.0061814290238544345,
+          "expected": "sat",
+          "name": "caller_contract_nonvacuous",
+          "query_file": "00-caller_contract_nonvacuous.smt2",
+          "query_sha256": "088dbc8f1c236bb887dccc6f0ce750250570e9b8aee9c29ead77080eeb59fb6f",
+          "reason_unknown": null,
+          "result": "sat",
+          "solver_timeout_ms": 59956
+        },
+        {
+          "elapsed_seconds": 0.00023004901595413685,
+          "expected": "unsat",
+          "name": "machine_memory_access_bounds",
+          "query_file": "01-machine_memory_access_bounds.smt2",
+          "query_sha256": "6bd7adeec0b1bcdc7f8ac2641aa29cf8a0eb17f54f6e6b110cf88f2e2a200e83",
+          "reason_unknown": null,
+          "result": "unsat",
+          "solver_timeout_ms": 59948
+        },
+        {
+          "elapsed_seconds": 0.00027453701477497816,
+          "expected": "unsat",
+          "name": "sysv_stack_alignment_and_preservation",
+          "query_file": "02-sysv_stack_alignment_and_preservation.smt2",
+          "query_sha256": "36ee0e90b6a1423b39691913e62e928f9f0508540f16250f0a9bb4325a9b6c9e",
+          "reason_unknown": null,
+          "result": "unsat",
+          "solver_timeout_ms": 59946
+        },
+        {
+          "elapsed_seconds": 0.00020691705867648125,
+          "expected": "unsat",
+          "name": "all_inputs_reach_a_terminal_model_outcome",
+          "query_file": "03-all_inputs_reach_a_terminal_model_outcome.smt2",
+          "query_sha256": "fc7ba7f9625ba3da6c48d2aa3f44c4eb9a7650b5ca7a2833be4bad1e4d3b64ff",
+          "reason_unknown": null,
+          "result": "unsat",
+          "solver_timeout_ms": 59944
+        },
+        {
+          "elapsed_seconds": 59.98857783898711,
+          "expected": "unsat",
+          "name": "core_to_final_image_return_abort_and_caller_bytes",
+          "query_file": "04-core_to_final_image_return_abort_and_caller_bytes.smt2",
+          "query_sha256": "cbe8f81dbe9fb4c0b3e70d8814c29ee0050b64153abd740354677ec5338899d2",
+          "reason_unknown": "timeout",
+          "result": "unknown",
+          "solver_timeout_ms": 59942
+        }
+      ],
+      "outcome": "unknown",
+      "scalar_call_profile": {
+        "call_graph": {
+          "q13_affine": [
+            "q13_alpha_scale"
+          ],
+          "q13_alpha_scale": []
+        },
+        "entry": "q13_affine",
+        "expanded_calls": 1,
+        "expanded_operations": 10,
+        "functions": [
+          "q13_alpha_scale",
+          "q13_affine"
+        ],
+        "source_call_sites": 1,
+        "source_operation_count": 11,
+        "source_semantics": "independent hygienic call-by-value expansion"
+      }
+    }
+  ],
+  "remaining_needed": [
+    "Exact fifth SMT texts bound to evidence query SHA.",
+    "Exact deployed hia_safe_core_partitions.py (402e96f8...) and hia_safe_core_x64.py (dc28de7f...).",
+    "Formal service verify caller and complete consumption/replay boundary."
+  ],
+  "schema": "ndu.q13.split-unknown.static-initial.v1",
+  "solver_H_model_Git_calls": 0,
+  "source_facts": [
+    "Default fifth obligation compares merged Core/machine outcome expressions.",
+    "Source already contains optional terminal-partition strategy with shared total deadline.",
+    "Formal scalar-call profile document does not expose that selector on the wire."
+  ],
+  "source_only": true
+}

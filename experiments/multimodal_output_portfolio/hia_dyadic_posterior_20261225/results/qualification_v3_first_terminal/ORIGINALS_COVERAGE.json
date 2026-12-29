@@ -1,0 +1,20 @@
+{
+  "all_effectful_stage_requests_and_returned_responses_retained": true,
+  "archive_sha256": "802a46ba71a5a9462a60bfbd876c2df5f2d93d83cef9bcb8cb2938589862dac5",
+  "fully_retained": [
+    "actual preparation outputs and source/publication bytes",
+    "all11 effectful stage requests, INTENT, starts, responses and durable adapter journals",
+    "26 original service artifacts with full-byte digest verification",
+    "original worker complete814B stdout/empty stderr and same-job terminal",
+    "all stage state/journal snapshots written before runtime replacement",
+    "56 pure precheck and actual IO gate records"
+  ],
+  "limitations": [
+    "Functions runtime replacement lost volatile stores after terminal. Two planned diagnostic dumps were not written; final timing/terminal derivatives reconstruct already durable records.",
+    "Not every transient hand-operated discovery/read response was persisted. The known first accepted context-manifest read is not independently retained here; its exact completed manifest is retained and hash-verified.",
+    "Complete archive means a verified inventory of retained257 payload, not all tool/network observations ever made.",
+    "No completed evaluation measurement/cost ledger; actual native/VM counters and costs remain null. No fabricated missing data or numerical replay."
+  ],
+  "schema": "hepta-hia-v3-originals-coverage-v1",
+  "scientific_retries": 0
+}

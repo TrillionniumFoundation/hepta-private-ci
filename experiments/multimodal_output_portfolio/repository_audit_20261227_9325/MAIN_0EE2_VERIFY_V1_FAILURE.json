@@ -1,0 +1,9 @@
+{
+  "schema": "ndu.inventory-extension-failure.v1",
+  "exit_code": 1,
+  "source_sha256": "3b41ceb5b7ddaf89818d67899da3c28909ac420293ad720294ae4cdca9ef04b6",
+  "error": "AssertionError in verify_inventory.py: summary[head] == EXPECTED_HEAD",
+  "cause": "The earlier verifier intentionally pins C185 and cannot admit the newer 0B508 base.",
+  "output_inventory_created": false,
+  "resolution": "A separate 0EE2 updater explicitly reconstructs and binds the full 0B508 base root; original C185 verifier remains unchanged."
+}

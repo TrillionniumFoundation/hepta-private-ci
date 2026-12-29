@@ -1,0 +1,24 @@
+[package]
+name = "codex-hepta-ndu-finite-law-sensitivity-check"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+name = "codex_hepta_ndu"
+path = "src/lib.rs"
+doctest = false
+
+[lints]
+workspace = true
+
+[dependencies]
+codex-hepta-types.workspace = true
+
+[dev-dependencies]
+pretty_assertions.workspace = true
+
+[[bin]]
+name = "ndu-finite-law-numeric"
+path = "src/bin/ndu-finite-law-numeric.rs"

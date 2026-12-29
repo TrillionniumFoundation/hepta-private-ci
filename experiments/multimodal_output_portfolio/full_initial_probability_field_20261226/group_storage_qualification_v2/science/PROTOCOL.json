@@ -1,0 +1,377 @@
+{
+  "cases": [
+    "G01_pending_reuse_and_tick",
+    "F01_partial_tail",
+    "F02_sync_failure",
+    "F03_readback_failure",
+    "B01_frame_count",
+    "B02_byte_boundary",
+    "B03_oversized_singleton",
+    "B04_deadline_finalize",
+    "F04_close_metadata_write",
+    "F05_close_directory_sync"
+  ],
+  "counts_are_planned_until_observed": true,
+  "expected_acknowledged_groups": 13,
+  "expected_case_counts": {
+    "B01_frame_count": {
+      "actual_returned_calls": 0,
+      "captures_attempted": 0,
+      "captures_durable": 0,
+      "captures_recorded": 0,
+      "durable_return_calls": 0,
+      "events_recorded": 33,
+      "frame_sequences_attempted": 33,
+      "frames_completed": 33,
+      "frames_durable": 33,
+      "group_fsync_attempted": 2,
+      "group_fsync_returned": 2,
+      "recorded_return_calls": 0
+    },
+    "B02_byte_boundary": {
+      "actual_returned_calls": 0,
+      "captures_attempted": 2,
+      "captures_durable": 2,
+      "captures_recorded": 2,
+      "durable_return_calls": 0,
+      "events_recorded": 0,
+      "frame_sequences_attempted": 2,
+      "frames_completed": 2,
+      "frames_durable": 2,
+      "group_fsync_attempted": 2,
+      "group_fsync_returned": 2,
+      "recorded_return_calls": 0
+    },
+    "B03_oversized_singleton": {
+      "actual_returned_calls": 0,
+      "captures_attempted": 1,
+      "captures_durable": 1,
+      "captures_recorded": 1,
+      "durable_return_calls": 0,
+      "events_recorded": 0,
+      "frame_sequences_attempted": 1,
+      "frames_completed": 1,
+      "frames_durable": 1,
+      "group_fsync_attempted": 1,
+      "group_fsync_returned": 1,
+      "recorded_return_calls": 0
+    },
+    "B04_deadline_finalize": {
+      "actual_returned_calls": 1,
+      "captures_attempted": 2,
+      "captures_durable": 2,
+      "captures_recorded": 2,
+      "durable_return_calls": 1,
+      "events_recorded": 3,
+      "frame_sequences_attempted": 5,
+      "frames_completed": 5,
+      "frames_durable": 5,
+      "group_fsync_attempted": 2,
+      "group_fsync_returned": 2,
+      "recorded_return_calls": 1
+    },
+    "F01_partial_tail": {
+      "actual_returned_calls": 3,
+      "captures_attempted": 6,
+      "captures_durable": 2,
+      "captures_recorded": 5,
+      "durable_return_calls": 1,
+      "events_recorded": 0,
+      "frame_sequences_attempted": 6,
+      "frames_completed": 5,
+      "frames_durable": 2,
+      "group_fsync_attempted": 1,
+      "group_fsync_returned": 1,
+      "recorded_return_calls": 2
+    },
+    "F02_sync_failure": {
+      "actual_returned_calls": 1,
+      "captures_attempted": 2,
+      "captures_durable": 0,
+      "captures_recorded": 2,
+      "durable_return_calls": 0,
+      "events_recorded": 0,
+      "frame_sequences_attempted": 2,
+      "frames_completed": 2,
+      "frames_durable": 0,
+      "group_fsync_attempted": 1,
+      "group_fsync_returned": 0,
+      "recorded_return_calls": 1
+    },
+    "F03_readback_failure": {
+      "actual_returned_calls": 1,
+      "captures_attempted": 2,
+      "captures_durable": 0,
+      "captures_recorded": 2,
+      "durable_return_calls": 0,
+      "events_recorded": 0,
+      "frame_sequences_attempted": 2,
+      "frames_completed": 2,
+      "frames_durable": 0,
+      "group_fsync_attempted": 1,
+      "group_fsync_returned": 1,
+      "recorded_return_calls": 1
+    },
+    "F04_close_metadata_write": {
+      "actual_returned_calls": 1,
+      "captures_attempted": 2,
+      "captures_durable": 2,
+      "captures_recorded": 2,
+      "durable_return_calls": 1,
+      "events_recorded": 0,
+      "frame_sequences_attempted": 2,
+      "frames_completed": 2,
+      "frames_durable": 2,
+      "group_fsync_attempted": 1,
+      "group_fsync_returned": 1,
+      "recorded_return_calls": 1
+    },
+    "F05_close_directory_sync": {
+      "actual_returned_calls": 1,
+      "captures_attempted": 2,
+      "captures_durable": 2,
+      "captures_recorded": 2,
+      "durable_return_calls": 1,
+      "events_recorded": 0,
+      "frame_sequences_attempted": 2,
+      "frames_completed": 2,
+      "frames_durable": 2,
+      "group_fsync_attempted": 1,
+      "group_fsync_returned": 1,
+      "recorded_return_calls": 1
+    },
+    "G01_pending_reuse_and_tick": {
+      "actual_returned_calls": 4,
+      "captures_attempted": 7,
+      "captures_durable": 7,
+      "captures_recorded": 7,
+      "durable_return_calls": 4,
+      "events_recorded": 3,
+      "frame_sequences_attempted": 10,
+      "frames_completed": 10,
+      "frames_durable": 10,
+      "group_fsync_attempted": 3,
+      "group_fsync_returned": 3,
+      "recorded_return_calls": 4
+    }
+  },
+  "expected_case_errors": {
+    "B01_frame_count": null,
+    "B02_byte_boundary": null,
+    "B03_oversized_singleton": null,
+    "B04_deadline_finalize": {
+      "message": "Cooperative or failed-storage boundary before next operation",
+      "type": "RuntimeError"
+    },
+    "F01_partial_tail": {
+      "message": "fixed partial tail write",
+      "type": "OSError"
+    },
+    "F02_sync_failure": {
+      "message": "fixed group fsync failure",
+      "type": "OSError"
+    },
+    "F03_readback_failure": {
+      "message": "Group readback digest differs",
+      "type": "OSError"
+    },
+    "F04_close_metadata_write": {
+      "message": "fixed checkpoint partial write",
+      "type": "OSError"
+    },
+    "F05_close_directory_sync": {
+      "message": "fixed checkpoint directory fsync failure",
+      "type": "OSError"
+    },
+    "G01_pending_reuse_and_tick": null
+  },
+  "expected_count_totals": {
+    "actual_returned_calls": 12,
+    "captures_attempted": 26,
+    "captures_durable": 18,
+    "captures_recorded": 25,
+    "durable_return_calls": 8,
+    "events_recorded": 39,
+    "frame_sequences_attempted": 65,
+    "frames_completed": 64,
+    "frames_durable": 57,
+    "group_fsync_attempted": 15,
+    "group_fsync_returned": 14,
+    "recorded_return_calls": 11
+  },
+  "expected_failed_closes": [
+    "F01_partial_tail",
+    "F02_sync_failure",
+    "F03_readback_failure",
+    "F04_close_metadata_write",
+    "F05_close_directory_sync"
+  ],
+  "expected_literal_call_totals": {
+    "attempted": 12,
+    "failed": 0,
+    "refused_before_call": 1,
+    "requested": 13,
+    "returned": 12
+  },
+  "expected_reports": 10,
+  "independent_evidence": {
+    "append_before_inspection": true,
+    "case_fsync_full_readback_before_assertion": true,
+    "files": [
+      "BYTES.raw",
+      "RETURNS.jsonl"
+    ],
+    "per_case_bytes": 33554432,
+    "per_return_metadata_bytes": 1048576,
+    "schema": "hepta.independent-case-originals.v2",
+    "tested_writer_semantics_changed": false
+  },
+  "new_case_executions": 10,
+  "new_model_calls": 0,
+  "old_per_tick_durable_semantics_inherited": false,
+  "old_pure8_replayed": false,
+  "old_v3_failure": {
+    "complete_dynamic_trees": 0,
+    "job_id": "1a2b448cfac-d253-34a4f",
+    "source_and_results_unchanged": true,
+    "source_commit": "5058b70ea5d2484e5147e258ba6fbef5b9a1136e",
+    "status": "FAILED"
+  },
+  "original_partial_cases_reexecuted": 6,
+  "partial_predecessor": {
+    "checks_true": 49,
+    "failure_sha256": "a338c531cdb6630711b4ea812dfe0438374c633fa7101d1e50772ec2f11db3fd",
+    "job_id": "1a2b486b419-d253-358da",
+    "originals_unchanged": true,
+    "outer_zip_sha256": "971482efb34634e1b6a6930e734801c817db5b5b5f51703acbce424f329d7065",
+    "process_sha256": "07b42f972ece690675f5d9c8f4ffd59b8a1ed5eae8b9dfa3e75b6739eb1f4534",
+    "six_complete_returned_cases": [
+      "G01_pending_reuse_and_tick",
+      "F01_partial_tail",
+      "F02_sync_failure",
+      "F03_readback_failure",
+      "B01_frame_count",
+      "B02_byte_boundary"
+    ],
+    "source_commit": "cb2ca56c8670b49c91f2b64f9900b9de55522f97",
+    "source_manifest_sha256": "4721f03bbe4e4f62d18531eaf680651a6992127b30ee281dce098f891c14cf69",
+    "status": "FAILED"
+  },
+  "required_checks": {
+    "B01_frame_count": [
+      "count_flush",
+      "all_events_original",
+      "groups_exact",
+      "exact_preregistered_counts",
+      "expected_close_status"
+    ],
+    "B02_byte_boundary": [
+      "earlier_complete_only",
+      "two_exact_payloads",
+      "two_bounded_groups",
+      "exact_preregistered_counts",
+      "expected_close_status"
+    ],
+    "B03_oversized_singleton": [
+      "singleton_auto_flush",
+      "oversize_rule",
+      "exact_large_original",
+      "exact_preregistered_counts",
+      "expected_close_status"
+    ],
+    "B04_deadline_finalize": [
+      "deadline_refused",
+      "actual_call_counts",
+      "before_flush_unacknowledged",
+      "paid_return_finalized",
+      "expected_groups",
+      "exact_preregistered_counts",
+      "expected_close_status"
+    ],
+    "F01_partial_tail": [
+      "expected_partial",
+      "three_actual_two_recorded_one_durable",
+      "prior_ack_preserved",
+      "close_failure_preserved",
+      "no_commit_retry",
+      "normal_reader_rejects",
+      "partial_tail_never_complete",
+      "exact_preregistered_counts",
+      "expected_close_status"
+    ],
+    "F02_sync_failure": [
+      "expected_group_fault",
+      "returned_recorded_not_durable",
+      "pending_cache_not_published",
+      "structural_complete_is_not_ack",
+      "sync_accounting",
+      "close_failure_preserved",
+      "no_commit_retry",
+      "normal_reader_rejects",
+      "exact_preregistered_counts",
+      "expected_close_status"
+    ],
+    "F03_readback_failure": [
+      "expected_group_fault",
+      "returned_recorded_not_durable",
+      "pending_cache_not_published",
+      "structural_complete_is_not_ack",
+      "sync_accounting",
+      "close_failure_preserved",
+      "no_commit_retry",
+      "normal_reader_rejects",
+      "exact_preregistered_counts",
+      "expected_close_status"
+    ],
+    "F04_close_metadata_write": [
+      "actual_close_failed",
+      "data_ACK_not_rolled_back",
+      "failed_finalization_remains_failed",
+      "normal_reader_rejects",
+      "no_silent_repeat",
+      "partial_staging_original_preserved",
+      "no_false_atomic_name",
+      "exact_preregistered_counts",
+      "expected_close_status"
+    ],
+    "F05_close_directory_sync": [
+      "actual_close_failed",
+      "data_ACK_not_rolled_back",
+      "failed_finalization_remains_failed",
+      "normal_reader_rejects",
+      "no_silent_repeat",
+      "one_directory_failure",
+      "atomic_name_not_success",
+      "exact_preregistered_counts",
+      "expected_close_status"
+    ],
+    "G01_pending_reuse_and_tick": [
+      "pending_not_durable",
+      "no_checkpoint_reader_rejects",
+      "checkpoint_promotes",
+      "tick_is_grouped_pure_intent",
+      "stale_checkpoint_rejects_tail",
+      "current_words_not_object_id",
+      "all_returns_converge",
+      "expected_groups",
+      "exact_preregistered_counts",
+      "expected_close_status"
+    ]
+  },
+  "resources": {
+    "child_address_space_bytes": 536870912,
+    "child_cpu_seconds": 60,
+    "child_timeout_seconds": 240,
+    "minimum_free_disk_bytes": 536870912,
+    "nice": 15,
+    "normal_cpu_quota_percent": 100,
+    "normal_memory_max_bytes": 1073741824,
+    "normal_timeout_seconds": 300,
+    "outer_zip_cap_bytes": 268435456,
+    "per_case_raw_cap_bytes": 33554432,
+    "science_zip_cap_bytes": 134217728,
+    "work_seconds": 180
+  },
+  "schema": "hepta.initial-law.group-storage-protocol.v2",
+  "two_producer_case_executions_if_complete": 16
+}

@@ -1,0 +1,30 @@
+{
+  "args": [
+    "/home/qian-qi/work/ndu-bsde-gradient-readback-29c21622-20261225-v1/candidate_v2/source/readback.py",
+    "--expected-manifest",
+    "0f0b24f0dbf33cc87056bf06eac03fa6b793e37481b65c18bf1b6340827f0380",
+    "--reader-commit",
+    "19508fdb9f4d4688fa5b235e942fb2d213d25bb1",
+    "--archive",
+    "/home/qian-qi/work/ndu-bsde-gradient-manufactured-29c21622-20261225-v2/first_qualification_q1.original.zip",
+    "--original-root",
+    "/home/qian-qi/work/ndu-bsde-gradient-manufactured-29c21622-20261225-v2/first_qualification_q1",
+    "--output",
+    "/home/qian-qi/work/ndu-bsde-gradient-readback-29c21622-20261225-v1/first_readback_q1"
+  ],
+  "cpu_quota_percent": 100,
+  "cwd": "/home/qian-qi/work/ndu-bsde-gradient-readback-29c21622-20261225-v1/candidate_v2/source",
+  "env": {
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "executable": "/usr/bin/python3",
+  "host": "rog",
+  "idempotency_key": "ndu-fourier-reader-29c21622-first-q1-19508fdb",
+  "memory_max_bytes": 1073741824,
+  "nice": 15,
+  "timeout_seconds": 90
+}

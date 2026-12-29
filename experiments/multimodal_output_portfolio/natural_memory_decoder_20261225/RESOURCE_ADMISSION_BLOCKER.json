@@ -1,0 +1,103 @@
+{
+  "actual_execution_status": {
+    "automatic_retry": false,
+    "environment_only_entry_runs": 0,
+    "environment_only_plan_allocations": 0,
+    "environment_only_plan_kernels": 0,
+    "environment_only_plan_result": "NO_READY_ACCOUNT / ACCOUNT_OR_REQUEST_BUSY",
+    "model_loads": 0,
+    "private_media_decodes": 0,
+    "scientific_runs": 0,
+    "synthetic_qualifications": 0
+  },
+  "interpretation": "This is a static admission failure discovered before scientific execution, not a failed scientific result. The retained original three-phase source remains replayable in an independently admitted environment with sufficient inputs; it is not claimed executable under this eight-MiB private profile.",
+  "limit_sources": {
+    "independently_read_retained_admitted_intent_sha256": "af4d12d29e542788a7464c135f327d4debf81ad38ba734c67c8987ba413df492",
+    "input_transport_code_caps": "Actual runtime implementation inspected and reported by runtime_hia; the three constants are separate from resource_contract.limits",
+    "private_protocol_schema": "hepta-colab-private-inputs-cpu600-v1",
+    "private_protocol_sha256": "1c300b275fdf0d75d5e25fb012caa829a3979dddd90ba6cee50cc8f4fc5f94c9",
+    "resource_contract_sha256": "5262a4deef15c0351b85daf87ff8afea07fc8582ce7f865f4adcae45cf7bf625",
+    "sanitized_resource_contract_extract_sha256": "860cd9e565eb47b933e7168578a1ea062dc8c1d90c3d2d820e83fc5e2c13f68a",
+    "scope": "Resource constants and hashes only; no private paths, media, contexts or model words"
+  },
+  "limits": {
+    "address_space_bytes": 17179869184,
+    "affinity_count": 1,
+    "cpu_hard_seconds": 560,
+    "cpu_soft_seconds": 550,
+    "max_artifact_bytes": 100663296,
+    "max_code_bytes": 262144,
+    "max_output_bytes": 8388608,
+    "max_private_original_bytes": 8388608,
+    "max_private_transport_bytes": 9437184,
+    "max_work_file_bytes": 4194304,
+    "nofile": 64,
+    "wall_seconds": 600
+  },
+  "prepare_alone": {
+    "individually_each_file_below_four_mib": true,
+    "input_byte_cap_fits": true,
+    "input_roles": [
+      {
+        "bytes": 2803293,
+        "role": "complete_sixteen_context_bank_container",
+        "sha256": "173987dba2cc71f5bde849dc07b06d7b3b6d14143f4cb4737c02d4672d6d63e5"
+      },
+      {
+        "bytes": 3308588,
+        "role": "original_head8",
+        "sha256": "90fab334794c9dbfae2b1eaf8d64fd97497cd14ca6c615a53686ac18d24b6654"
+      },
+      {
+        "bytes": 5415,
+        "role": "original_head8_layout",
+        "sha256": "4fc62b34f96f6ebe23bb8e516ec91fd0d2e81177e056a0c987ed1a3e63a3e3d0"
+      }
+    ],
+    "original_input_bytes_before_small_descriptors": 6117296,
+    "ready_to_execute": false,
+    "remaining_admissions": [
+      "Actual exact Python/four-package environment lock",
+      "Owner-published source and wrapper byte identities",
+      "Code and complete private transport measured size admission",
+      "One unified synthetic qualification",
+      "Prospective measured time admission within native CPU/wall limits"
+    ]
+  },
+  "profile": "private-ml-cpu600-as16g-art96m-v1",
+  "prospective_execution_revision": {
+    "all_eight_candidates_preserved": true,
+    "all_eight_development_train_and_eight_development_eval_preserved": true,
+    "complete_prior_originals_must_remain_retained": true,
+    "details_not_yet_qualified": true,
+    "next_plan": "One exact candidate and complete bank per bounded train task; require all eight candidate originals before one fixed selection seal; every eval task requires that seal; each selected checkpoint retains all 22 blocks",
+    "prepare_runs_once": true,
+    "private_input_cap_bypassed": false,
+    "private_weights_embedded_in_code": false,
+    "scientific_cohort_changed": false
+  },
+  "schema": "natural-memory-resource-admission-blocker-v1",
+  "source_manifest_sha256": "23328a5c4d5feb460cc2e21a4bd338cd9dcb16f82033e935092ced817d84e526",
+  "status": "blocked_for_the_original_three_phase_private_profile",
+  "train_and_eval_original_entry": {
+    "complete_checkpoint_bytes_each": 3309076,
+    "complete_checkpoint_count": 7,
+    "complete_checkpoint_total_bytes": 23163532,
+    "eval_admissible": false,
+    "eval_also_requires_the_full_train_predecessor": true,
+    "extra_bank_layout_score_metadata_not_counted_in_lower_bound": true,
+    "implementation": "memory_phases.admitted_preparation -> memory_restore.admit_stage re-reads every file in the prepare FILE_MANIFEST before restoring any candidate",
+    "lower_bound_exceeds_input_cap_by_bytes": 21377332,
+    "required_prepare_original_bytes_lower_bound": 29765940,
+    "train_admissible": false,
+    "two_gradient_total_bytes": 6602408
+  },
+  "wrapper_capacity": {
+    "actual_wrapper_size_verified": false,
+    "combined_uncompressed_source_bytes": 264570,
+    "exceeds_raw_code_cap_before_wrapper": true,
+    "listed_study_and_manifest_bytes": 155279,
+    "prospective_remedy": "Compress only public frozen source dependencies into the code envelope and verify every extracted source hash; private model/data bytes stay in genuine declared private inputs",
+    "twelve_upstream_source_bytes": 109291
+  }
+}

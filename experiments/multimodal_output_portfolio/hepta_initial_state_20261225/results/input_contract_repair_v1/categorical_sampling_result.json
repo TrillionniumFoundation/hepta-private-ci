@@ -1,0 +1,41 @@
+{
+  "passed": true,
+  "synthetic_only": true,
+  "fixed_boundary_tokens": [
+    1,
+    3,
+    4,
+    4
+  ],
+  "original_boundary_tokens": [
+    0,
+    1,
+    3,
+    4
+  ],
+  "rounding_gap_last_positive_token": 3,
+  "random_scalar_comparisons": 3841,
+  "exact_dyadic_comparisons": 2048,
+  "invalid_inputs_rejected": [
+    "zero_mass",
+    "too_much_mass",
+    "too_little_mass",
+    "negative_probability",
+    "nan_probability",
+    "infinite_probability",
+    "probability_over_one",
+    "unnormalized_beyond_roundoff",
+    "wrong_probability_width",
+    "empty_batch",
+    "uniform_one",
+    "negative_uniform",
+    "nan_uniform",
+    "infinite_uniform",
+    "wrong_uniform_shape",
+    "boolean_uniform",
+    "complex_probability"
+  ],
+  "actual_serialized_token_and_png_cases": 4,
+  "native_rust_executed_by_this_script": false,
+  "historical_results_changed": false
+}

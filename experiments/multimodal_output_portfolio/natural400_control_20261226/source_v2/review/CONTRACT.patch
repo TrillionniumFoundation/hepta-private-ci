@@ -1,0 +1,22 @@
+--- v1/PACKET_CONTRACT.json
++++ v2/PACKET_CONTRACT.json
+@@ -1,6 +1,6 @@
+ {
+   "trainable_words": 825327,
+-  "static_effective_words": 825269,
++  "static_effective_words": 825201,
+   "internal_nodes": 21,
+   "physical_edges": 20,
+   "ticks_per_edge": 16,
+@@ -16,5 +16,10 @@
+     "qualification"
+   ],
+   "domain": "Actual readout/head accepted-domain intersection, no clipping or tolerance changes",
+-  "qualification_scope": "not yet frozen or run"
++  "qualification_scope": "not yet frozen or run",
++  "all_owner_stored_words": 825327,
++  "static_full_body_block_words": 825269,
++  "static_effective_scope": "Numeric outputs: initial_state reads only body[68:76]; driver10, actor48 and body-prefix68 inactive. Not an identifiability/rank claim.",
++  "ledger_scope": "Sealed forward-only snapshot; emit/emit_all actual codec counts must be recorded separately by caller. No completed-run claim.",
++  "identity_scope": "Factory-produced retained contents; not adversarial authentication. Validators do not replay forward/pullback."
+ }

@@ -1,0 +1,20 @@
+--- candidate_v1/qualification_cases.py
++++ candidate_v2/qualification_cases.py
+@@ -36,7 +36,7 @@
+     for index,x in enumerate(log_points):
+         value = engine.log(Interval(x,x));reference = logarithm(x)
+         record = {"input":x,"returned":value,"independent_exact_reference":reference}
+-        case(store,"log_"+str(index),record,contains(value,reference));rows.append(record)
++        case(store,"log_"+str(index),record,lambda:contains(value,reference));rows.append(record)
+     known = (
+         (make("single",(Q(1),),(2,),(Q(1,4),)),(Q(1,4),)*32),
+         (make("mirror",(Q(1,2),Q(1,2)),(2,2),(Q(),Q(1))), (Q(1,2),)*32),
+@@ -99,7 +99,7 @@
+             matched=isinstance(exc,ResourceLimit)
+         else:matched=False
+         record={"name":name,"exception":observed,"separate_attempted_work":dict(local.counts)}
+-        case(store,"reject_"+name,record,matched);refusals.append(record)
++        case(store,"reject_"+name,record,lambda:matched);refusals.append(record)
+     result={"passed":True,"fixed_cases":45,"arithmetic_cases":23,
+         "known_optimizer_cases":4,"joint_semantic_cases":2,"refusals":refusals,
+         "primary_work_counts":dict(engine.work.counts),"reference_work_counts":dict(REFERENCE_COUNTS),"new_model_calls":0,

@@ -1,0 +1,222 @@
+{
+  "schema": "risk.visible-f64-endpoint.independent-source-review.v1",
+  "verdict": "NO_DETERMINED_BLOCKER_IN_DECLARED_PURE_SOURCE_SCOPE",
+  "review_timing": "Independent source-only review completed after root publication 3faad96b; it is not a prepublication peer endorsement and is not execution authorization.",
+  "source": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "packet_blob": "6c88ebf8f6762b9620020d8b5e4619d8b078bbf0",
+    "packet_identity": {
+      "bytes": 73161,
+      "sha256": "836364e83fbc567cb0c31bef9097e06dafe0db3f1632e2ee81fe4125b6804695"
+    },
+    "commit": "3faad96b66aab8e4218662f07e3ac7f6f78f2690",
+    "git_prefix": "experiments/multimodal_output_portfolio/visible_f64_risk_endpoint_20261226/source_v1",
+    "source_manifest_sha256": "5560aa6acc709481645ee7dd4ef59403336152104d723e8e7e6d384fd3cc50fd",
+    "members": [
+      {
+        "name": "probability_words.py",
+        "bytes": 4040,
+        "sha256": "7f996b1f5ee97855fee8347860f94d2aba3707d13c5d99ebabc74069706497f8"
+      },
+      {
+        "name": "risk_exact_records.py",
+        "bytes": 4858,
+        "sha256": "4fc043561a404ac273193f180e22a8b6ddad9f9122b1158d6ed7bbbaa450bf99"
+      },
+      {
+        "name": "risk_upper_gate.py",
+        "bytes": 11206,
+        "sha256": "6b902021e6c939b1f83367b1e902ab61e7f08f38b7ff225ec4ee886830619c7c"
+      },
+      {
+        "name": "qualification_reference.py",
+        "bytes": 2900,
+        "sha256": "8fd2fc75533aac2aaf9df29f64138f610dad5a3f5d18b4e39bcbac7a14841d96"
+      },
+      {
+        "name": "qualification_cases.py",
+        "bytes": 13624,
+        "sha256": "7f2f63a7cdb89fae64f961b7ce0d8aa563c22979cab8c2b70c5881f0a67c6867"
+      },
+      {
+        "name": "THEORY_ZH.md",
+        "bytes": 11126,
+        "sha256": "366b43719adab9934cc914e1d8935e228f55b2c22963369a096bcc6f54874345"
+      },
+      {
+        "name": "INTERFACE_ZH.md",
+        "bytes": 4142,
+        "sha256": "e2a4e837fca7ca6fa050c449bbf7d0e017a58bd51fcde063e21382bc4a99a110"
+      },
+      {
+        "name": "PROTOCOL.json",
+        "bytes": 6241,
+        "sha256": "d1f2bfb0336882f7bc774740644a50412aefd23cf9811dcb30c2dd1db346c195"
+      },
+      {
+        "name": "SOURCE_PINS.json",
+        "bytes": 2552,
+        "sha256": "e7afd5a24006b13321d85824a55f148539b2df3b961db4ecf6d5a0c79717ec58"
+      },
+      {
+        "name": "AUTHOR_STATIC_REVIEW.json",
+        "bytes": 3360,
+        "sha256": "fb9e9283e5c312942323dda3e7529addaed72b4b0d8443a2cfea1e858bd0792c"
+      },
+      {
+        "name": "SOURCE_MANIFEST.json",
+        "bytes": 2252,
+        "sha256": "5560aa6acc709481645ee7dd4ef59403336152104d723e8e7e6d384fd3cc50fd"
+      }
+    ]
+  },
+  "reviewed_complete": [
+    "all five Python modules",
+    "THEORY_ZH.md",
+    "INTERFACE_ZH.md",
+    "PROTOCOL.json",
+    "SOURCE_PINS.json",
+    "AUTHOR_STATIC_REVIEW.json",
+    "SOURCE_MANIFEST.json"
+  ],
+  "facts": [
+    {
+      "topic": "exact_binary64",
+      "finding": "The direct bit formula covers finite [0,1] values, preserves the negative-zero word while giving exact rational zero, accepts the minimum subnormal 2^-1074, and rejects negative nonzero, NaN, infinity, uppercase/noncanonical and out-of-range words. Rational denominator bits are bounded by 1075; bool does not satisfy integer admission."
+    },
+    {
+      "topic": "endpoint_direction",
+      "finding": "Risk endpoint is ceil(256p)/256 when q1>=q0 and floor otherwise. This preserves or raises the quantized affine mixture. Equal children make every endpoint equivalent. The stored original p remains distinct from p_safe; no probability is substituted into sampling, Bayes, or C0."
+    },
+    {
+      "topic": "rounding_and_gate",
+      "finding": "Child ceilings and parent floor have the correct directions. Fee numerator ceil(1024 EU) yields F>=EU. Under separately authenticated EL<=exp(4c)<=EU, a true integer upper-gate implies the original-p moment inequality. The format-checking module does not itself authenticate exp evidence, visible-history provenance or promise ownership."
+    },
+    {
+      "topic": "exact_loss",
+      "finding": "With C=(1-p)e0+p e1, D=(p_safe-p)(q1-q0)/S, A=(1-p)m0+p m1 and eP=B-floor(SB)/S, original margin minus integer margin equals F(C+D)+(F-E)A+eP. Its lower/upper endpoints use EU/EL respectively; D>=0 and D<=|q1-q0|/(256S). Coarse upper bound follows from each child ceil slack<1/S, parent floor slack<1/S and F-E<=(EU-EL)+1/1024."
+    },
+    {
+      "topic": "integer_width",
+      "finding": "Prepared args are five u32 words. q0,q1,qp<=2^28, n<=d=256, fn<=56320, fd=1024. Weighted sum<=2^36, left product<2^52 and right<=2^46, so this restricted producer is inside the separately stated u64 gate domain. No new native proof/execution is implied."
+    },
+    {
+      "topic": "reference_independence",
+      "finding": "Reference decode uses struct.unpack/as_integer_ratio; producer uses bit decomposition. Reference searches all 257 grid points and chooses the minimal feasible affine upper value, rather than using the producer sign-rounding formula. Reference loss is direct margin subtraction at evidence endpoints, rather than reusing the four-term identity."
+    },
+    {
+      "topic": "retention",
+      "finding": "Wrapper request precedes operation. Returned values, producer partial/final records, reference-final rows and group-result records precede correctness assertions. Completed-value callbacks do not check deadline before preserving. Two injected OSErrors occur after callback saving and represent a returned computation whose API call failed; they are not physical filesystem fault tests."
+    },
+    {
+      "topic": "failure_scope",
+      "finding": "Any late final-retainer error is re-raised when no earlier error exists; an earlier error remains the main failure. A future outer must latch its own I/O failures and retain raw prefixes. A passed RESULT alone cannot prove child/outer successful completion."
+    },
+    {
+      "topic": "codec",
+      "finding": "4096-bit exact record admission is a new isolated contract; the older 512-bit HIA50/28 codec is unchanged. Recursive node/depth/decimal limits are explicit. This finite bit cap does not count all Fraction gcd or Python instructions; CPU/wall and actual retention bytes remain separate costs."
+    }
+  ],
+  "static_count_derivation": {
+    "groups": 32,
+    "wrapper_attempts": 60,
+    "normal_returns": 40,
+    "expected_exceptions": 20,
+    "wrapper_breakdown": {
+      "prepare_upper_gate": [
+        19,
+        12,
+        7
+      ],
+      "reference_request": [
+        12,
+        12,
+        0
+      ],
+      "interpret_abi_return": [
+        16,
+        12,
+        4
+      ],
+      "upper_endpoint": [
+        4,
+        2,
+        2
+      ],
+      "grid_reference": [
+        2,
+        2,
+        0
+      ],
+      "decode_probability_word": [
+        7,
+        0,
+        7
+      ]
+    },
+    "column_order": [
+      "attempted",
+      "returned",
+      "expected_errors"
+    ],
+    "producer_records": "12*9 + 5*1 + 3 + 9 = 125",
+    "other_records": "14 reference finals + 120 wrapper request/result records + 64 group intent/result records + summary + final = 200",
+    "total_records": 325,
+    "grid_completions": 14,
+    "points_per_grid": 257,
+    "total_grid_points": 3598,
+    "producer_word_decodes": 14,
+    "producer_quantizations": 52,
+    "producer_endpoints": 13,
+    "producer_gate_computations": 13,
+    "producer_final_records": 19,
+    "retention_injections": 2,
+    "counts_are_not_executed_results": true
+  },
+  "required_executor_contract": {
+    "source_unchanged": true,
+    "actual_complete_readback_before_pass": true,
+    "actual_outer_and_child_exit0": true,
+    "no_unexpected_io_or_finalization_errors": true,
+    "retain_original_request_and_complete_return": true,
+    "retainer_does_not_reject_for_expired_deadline_before_preservation": true,
+    "fresh_create_only_output": true,
+    "no_automatic_retry": true,
+    "expected_records": 325,
+    "limits_from_original_protocol": {
+      "frozen_before_execution": true,
+      "qualification_entry": "qualification_cases.run(check=deadline_check, retain=durable_exact_record)",
+      "not_yet_provided_or_authorized": "No CLI supervisor is launched by this packet; root may request a separately frozen normal executor.",
+      "cooperative_seconds": 30,
+      "child_wait_seconds": 35,
+      "outer_deadline_seconds": 45,
+      "normal_h_seconds": 60,
+      "child_cpu_soft_seconds": 25,
+      "child_cpu_hard_seconds": 30,
+      "child_as_bytes": 268435456,
+      "normal_request_memory_bytes": 536870912,
+      "nice": 15,
+      "cpus": 1,
+      "record_max_bytes": 4194304,
+      "record_total_max_bytes": 33554432,
+      "record_max_count": 1024,
+      "record_nodes": 40000,
+      "record_depth": 32,
+      "archive_max_bytes": 67108864,
+      "zero_auto_retry": true,
+      "counts_as_plans_only": true
+    }
+  },
+  "limitations": [
+    "This review executed no source, exp, grid, qualification, SMT, native code, model or bank operation.",
+    "The synthetic hashes and target_free flag are explicitly synthetic/self-reported; no real producer authentication is established.",
+    "A conservative gate rejection can be a false negative (P10 deliberately demonstrates this); it is not proof of original feasibility failure.",
+    "The interface does not alter original event support, complete child risk promises, work accounting, or same-owner constraints.",
+    "A finite qualification will not prove general machine safety outside the admitted bit/range/format contract.",
+    "The high-level passive ABI check is not a new actual backend result or independent machine proof."
+  ],
+  "open_blockers": [],
+  "new_execution": 0,
+  "rog_calls_for_this_review": 0,
+  "git_ref_mutations": 0
+}

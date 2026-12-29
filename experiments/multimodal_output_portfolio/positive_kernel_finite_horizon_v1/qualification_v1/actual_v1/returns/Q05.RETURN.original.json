@@ -1,0 +1,1318 @@
+{
+  "items": [
+    [
+      "reference_case",
+      "Q04"
+    ],
+    [
+      "shift",
+      {
+        "denominator": "1",
+        "numerator": "100",
+        "type": "Fraction"
+      }
+    ],
+    [
+      "old_root_critic",
+      {
+        "denominator": "10",
+        "numerator": "7",
+        "type": "Fraction"
+      }
+    ],
+    [
+      "new_root_critic",
+      {
+        "denominator": "10",
+        "numerator": "1007",
+        "type": "Fraction"
+      }
+    ],
+    [
+      "same_root_action_table",
+      {
+        "items": [
+          {
+            "denominator": "200",
+            "numerator": "57",
+            "type": "Fraction"
+          },
+          {
+            "denominator": "50",
+            "numerator": "13",
+            "type": "Fraction"
+          },
+          {
+            "denominator": "40",
+            "numerator": "11",
+            "type": "Fraction"
+          }
+        ],
+        "type": "tuple"
+      }
+    ],
+    [
+      "chosen_unchanged",
+      true
+    ],
+    [
+      "actions_unchanged",
+      true
+    ],
+    [
+      "future_stages_unchanged",
+      true
+    ],
+    [
+      "defects",
+      {
+        "items": [
+          [
+            "ordinal",
+            10
+          ],
+          [
+            "label",
+            "Q05:shifted_same_table"
+          ],
+          [
+            "role",
+            "same_table_defects"
+          ],
+          [
+            "status",
+            "returned"
+          ],
+          [
+            "value",
+            {
+              "items": [
+                [
+                  "residual",
+                  {
+                    "denominator": "200",
+                    "numerator": "20083",
+                    "type": "Fraction"
+                  }
+                ],
+                [
+                  "choice_defect",
+                  {
+                    "denominator": "1",
+                    "numerator": "0",
+                    "type": "Fraction"
+                  }
+                ],
+                [
+                  "finite_row_only",
+                  true
+                ]
+              ],
+              "type": "dict"
+            }
+          ]
+        ],
+        "type": "dict"
+      }
+    ],
+    [
+      "stages",
+      {
+        "items": [
+          {
+            "items": [
+              {
+                "class": "error_bounds.State",
+                "fields": [
+                  [
+                    "residual",
+                    {
+                      "denominator": "200",
+                      "numerator": "20083",
+                      "type": "Fraction"
+                    }
+                  ],
+                  [
+                    "choice_defect",
+                    {
+                      "denominator": "1",
+                      "numerator": "0",
+                      "type": "Fraction"
+                    }
+                  ],
+                  [
+                    "chosen",
+                    0
+                  ],
+                  [
+                    "actions",
+                    {
+                      "items": [
+                        {
+                          "class": "error_bounds.Action",
+                          "fields": [
+                            [
+                              "name",
+                              "root_Stop"
+                            ],
+                            [
+                              "epsilon",
+                              {
+                                "denominator": "200",
+                                "numerator": "3",
+                                "type": "Fraction"
+                              }
+                            ],
+                            [
+                              "sensitivity",
+                              {
+                                "denominator": "1",
+                                "numerator": "0",
+                                "type": "Fraction"
+                              }
+                            ],
+                            [
+                              "kernels",
+                              {
+                                "items": [],
+                                "type": "tuple"
+                              }
+                            ],
+                            [
+                              "stop",
+                              true
+                            ]
+                          ],
+                          "type": "dataclass"
+                        },
+                        {
+                          "class": "error_bounds.Action",
+                          "fields": [
+                            [
+                              "name",
+                              "root_C1"
+                            ],
+                            [
+                              "epsilon",
+                              {
+                                "denominator": "100",
+                                "numerator": "3",
+                                "type": "Fraction"
+                              }
+                            ],
+                            [
+                              "sensitivity",
+                              {
+                                "denominator": "5",
+                                "numerator": "4",
+                                "type": "Fraction"
+                              }
+                            ],
+                            [
+                              "kernels",
+                              {
+                                "items": [
+                                  {
+                                    "items": [
+                                      {
+                                        "denominator": "2",
+                                        "numerator": "1",
+                                        "type": "Fraction"
+                                      },
+                                      {
+                                        "denominator": "2",
+                                        "numerator": "1",
+                                        "type": "Fraction"
+                                      }
+                                    ],
+                                    "type": "tuple"
+                                  }
+                                ],
+                                "type": "tuple"
+                              }
+                            ],
+                            [
+                              "stop",
+                              false
+                            ]
+                          ],
+                          "type": "dataclass"
+                        },
+                        {
+                          "class": "error_bounds.Action",
+                          "fields": [
+                            [
+                              "name",
+                              "root_C2"
+                            ],
+                            [
+                              "epsilon",
+                              {
+                                "denominator": "50",
+                                "numerator": "1",
+                                "type": "Fraction"
+                              }
+                            ],
+                            [
+                              "sensitivity",
+                              {
+                                "denominator": "10",
+                                "numerator": "9",
+                                "type": "Fraction"
+                              }
+                            ],
+                            [
+                              "kernels",
+                              {
+                                "items": [
+                                  {
+                                    "items": [
+                                      {
+                                        "denominator": "1",
+                                        "numerator": "0",
+                                        "type": "Fraction"
+                                      },
+                                      {
+                                        "denominator": "1",
+                                        "numerator": "1",
+                                        "type": "Fraction"
+                                      }
+                                    ],
+                                    "type": "tuple"
+                                  },
+                                  {
+                                    "items": [
+                                      {
+                                        "denominator": "4",
+                                        "numerator": "1",
+                                        "type": "Fraction"
+                                      },
+                                      {
+                                        "denominator": "4",
+                                        "numerator": "3",
+                                        "type": "Fraction"
+                                      }
+                                    ],
+                                    "type": "tuple"
+                                  }
+                                ],
+                                "type": "tuple"
+                              }
+                            ],
+                            [
+                              "stop",
+                              false
+                            ]
+                          ],
+                          "type": "dataclass"
+                        }
+                      ],
+                      "type": "tuple"
+                    }
+                  ]
+                ],
+                "type": "dataclass"
+              }
+            ],
+            "type": "tuple"
+          },
+          {
+            "items": [
+              {
+                "class": "error_bounds.State",
+                "fields": [
+                  [
+                    "residual",
+                    {
+                      "denominator": "200",
+                      "numerator": "7",
+                      "type": "Fraction"
+                    }
+                  ],
+                  [
+                    "choice_defect",
+                    {
+                      "denominator": "1",
+                      "numerator": "0",
+                      "type": "Fraction"
+                    }
+                  ],
+                  [
+                    "chosen",
+                    0
+                  ],
+                  [
+                    "actions",
+                    {
+                      "items": [
+                        {
+                          "class": "error_bounds.Action",
+                          "fields": [
+                            [
+                              "name",
+                              "s0_Stop"
+                            ],
+                            [
+                              "epsilon",
+                              {
+                                "denominator": "200",
+                                "numerator": "1",
+                                "type": "Fraction"
+                              }
+                            ],
+                            [
+                              "sensitivity",
+                              {
+                                "denominator": "1",
+                                "numerator": "0",
+                                "type": "Fraction"
+                              }
+                            ],
+                            [
+                              "kernels",
+                              {
+                                "items": [],
+                                "type": "tuple"
+                              }
+                            ],
+                            [
+                              "stop",
+                              true
+                            ]
+                          ],
+                          "type": "dataclass"
+                        },
+                        {
+                          "class": "error_bounds.Action",
+                          "fields": [
+                            [
+                              "name",
+                              "s0_C1"
+                            ],
+                            [
+                              "epsilon",
+                              {
+                                "denominator": "100",
+                                "numerator": "1",
+                                "type": "Fraction"
+                              }
+                            ],
+                            [
+                              "sensitivity",
+                              {
+                                "denominator": "2",
+                                "numerator": "1",
+                                "type": "Fraction"
+                              }
+                            ],
+                            [
+                              "kernels",
+                              {
+                                "items": [
+                                  {
+                                    "items": [
+                                      {
+                                        "denominator": "4",
+                                        "numerator": "1",
+                                        "type": "Fraction"
+                                      },
+                                      {
+                                        "denominator": "4",
+                                        "numerator": "3",
+                                        "type": "Fraction"
+                                      }
+                                    ],
+                                    "type": "tuple"
+                                  }
+                                ],
+                                "type": "tuple"
+                              }
+                            ],
+                            [
+                              "stop",
+                              false
+                            ]
+                          ],
+                          "type": "dataclass"
+                        },
+                        {
+                          "class": "error_bounds.Action",
+                          "fields": [
+                            [
+                              "name",
+                              "s0_C2"
+                            ],
+                            [
+                              "epsilon",
+                              {
+                                "denominator": "50",
+                                "numerator": "1",
+                                "type": "Fraction"
+                              }
+                            ],
+                            [
+                              "sensitivity",
+                              {
+                                "denominator": "5",
+                                "numerator": "3",
+                                "type": "Fraction"
+                              }
+                            ],
+                            [
+                              "kernels",
+                              {
+                                "items": [
+                                  {
+                                    "items": [
+                                      {
+                                        "denominator": "4",
+                                        "numerator": "3",
+                                        "type": "Fraction"
+                                      },
+                                      {
+                                        "denominator": "4",
+                                        "numerator": "1",
+                                        "type": "Fraction"
+                                      }
+                                    ],
+                                    "type": "tuple"
+                                  },
+                                  {
+                                    "items": [
+                                      {
+                                        "denominator": "2",
+                                        "numerator": "1",
+                                        "type": "Fraction"
+                                      },
+                                      {
+                                        "denominator": "2",
+                                        "numerator": "1",
+                                        "type": "Fraction"
+                                      }
+                                    ],
+                                    "type": "tuple"
+                                  }
+                                ],
+                                "type": "tuple"
+                              }
+                            ],
+                            [
+                              "stop",
+                              false
+                            ]
+                          ],
+                          "type": "dataclass"
+                        }
+                      ],
+                      "type": "tuple"
+                    }
+                  ]
+                ],
+                "type": "dataclass"
+              },
+              {
+                "class": "error_bounds.State",
+                "fields": [
+                  [
+                    "residual",
+                    {
+                      "denominator": "1600",
+                      "numerator": "81",
+                      "type": "Fraction"
+                    }
+                  ],
+                  [
+                    "choice_defect",
+                    {
+                      "denominator": "1",
+                      "numerator": "0",
+                      "type": "Fraction"
+                    }
+                  ],
+                  [
+                    "chosen",
+                    1
+                  ],
+                  [
+                    "actions",
+                    {
+                      "items": [
+                        {
+                          "class": "error_bounds.Action",
+                          "fields": [
+                            [
+                              "name",
+                              "s1_Stop"
+                            ],
+                            [
+                              "epsilon",
+                              {
+                                "denominator": "1",
+                                "numerator": "0",
+                                "type": "Fraction"
+                              }
+                            ],
+                            [
+                              "sensitivity",
+                              {
+                                "denominator": "1",
+                                "numerator": "0",
+                                "type": "Fraction"
+                              }
+                            ],
+                            [
+                              "kernels",
+                              {
+                                "items": [],
+                                "type": "tuple"
+                              }
+                            ],
+                            [
+                              "stop",
+                              true
+                            ]
+                          ],
+                          "type": "dataclass"
+                        },
+                        {
+                          "class": "error_bounds.Action",
+                          "fields": [
+                            [
+                              "name",
+                              "s1_C1"
+                            ],
+                            [
+                              "epsilon",
+                              {
+                                "denominator": "100",
+                                "numerator": "1",
+                                "type": "Fraction"
+                              }
+                            ],
+                            [
+                              "sensitivity",
+                              {
+                                "denominator": "4",
+                                "numerator": "3",
+                                "type": "Fraction"
+                              }
+                            ],
+                            [
+                              "kernels",
+                              {
+                                "items": [
+                                  {
+                                    "items": [
+                                      {
+                                        "denominator": "4",
+                                        "numerator": "3",
+                                        "type": "Fraction"
+                                      },
+                                      {
+                                        "denominator": "4",
+                                        "numerator": "1",
+                                        "type": "Fraction"
+                                      }
+                                    ],
+                                    "type": "tuple"
+                                  }
+                                ],
+                                "type": "tuple"
+                              }
+                            ],
+                            [
+                              "stop",
+                              false
+                            ]
+                          ],
+                          "type": "dataclass"
+                        },
+                        {
+                          "class": "error_bounds.Action",
+                          "fields": [
+                            [
+                              "name",
+                              "s1_C2"
+                            ],
+                            [
+                              "epsilon",
+                              {
+                                "denominator": "200",
+                                "numerator": "3",
+                                "type": "Fraction"
+                              }
+                            ],
+                            [
+                              "sensitivity",
+                              {
+                                "denominator": "2",
+                                "numerator": "1",
+                                "type": "Fraction"
+                              }
+                            ],
+                            [
+                              "kernels",
+                              {
+                                "items": [
+                                  {
+                                    "items": [
+                                      {
+                                        "denominator": "2",
+                                        "numerator": "1",
+                                        "type": "Fraction"
+                                      },
+                                      {
+                                        "denominator": "2",
+                                        "numerator": "1",
+                                        "type": "Fraction"
+                                      }
+                                    ],
+                                    "type": "tuple"
+                                  },
+                                  {
+                                    "items": [
+                                      {
+                                        "denominator": "1",
+                                        "numerator": "1",
+                                        "type": "Fraction"
+                                      },
+                                      {
+                                        "denominator": "1",
+                                        "numerator": "0",
+                                        "type": "Fraction"
+                                      }
+                                    ],
+                                    "type": "tuple"
+                                  }
+                                ],
+                                "type": "tuple"
+                              }
+                            ],
+                            [
+                              "stop",
+                              false
+                            ]
+                          ],
+                          "type": "dataclass"
+                        }
+                      ],
+                      "type": "tuple"
+                    }
+                  ]
+                ],
+                "type": "dataclass"
+              }
+            ],
+            "type": "tuple"
+          }
+        ],
+        "type": "tuple"
+      }
+    ],
+    [
+      "pointwise",
+      {
+        "items": [
+          [
+            "ordinal",
+            11
+          ],
+          [
+            "label",
+            "Q05:shifted_pointwise"
+          ],
+          [
+            "role",
+            "backward"
+          ],
+          [
+            "status",
+            "returned"
+          ],
+          [
+            "value",
+            {
+              "items": [
+                [
+                  "schema",
+                  "ndu.positive-kernel.finite-bound.source-only.v1"
+                ],
+                [
+                  "horizon",
+                  2
+                ],
+                [
+                  "optimal_value_error",
+                  {
+                    "items": [
+                      {
+                        "items": [
+                          {
+                            "denominator": "3200",
+                            "numerator": "321617",
+                            "type": "Fraction"
+                          }
+                        ],
+                        "type": "tuple"
+                      },
+                      {
+                        "items": [
+                          {
+                            "denominator": "100",
+                            "numerator": "7",
+                            "type": "Fraction"
+                          },
+                          {
+                            "denominator": "64",
+                            "numerator": "5",
+                            "type": "Fraction"
+                          }
+                        ],
+                        "type": "tuple"
+                      },
+                      {
+                        "items": [
+                          {
+                            "denominator": "50",
+                            "numerator": "1",
+                            "type": "Fraction"
+                          },
+                          {
+                            "denominator": "100",
+                            "numerator": "3",
+                            "type": "Fraction"
+                          }
+                        ],
+                        "type": "tuple"
+                      }
+                    ],
+                    "type": "tuple"
+                  }
+                ],
+                [
+                  "policy_value_error",
+                  {
+                    "items": [
+                      {
+                        "items": [
+                          {
+                            "denominator": "100",
+                            "numerator": "10043",
+                            "type": "Fraction"
+                          }
+                        ],
+                        "type": "tuple"
+                      },
+                      {
+                        "items": [
+                          {
+                            "denominator": "25",
+                            "numerator": "1",
+                            "type": "Fraction"
+                          },
+                          {
+                            "denominator": "400",
+                            "numerator": "31",
+                            "type": "Fraction"
+                          }
+                        ],
+                        "type": "tuple"
+                      },
+                      {
+                        "items": [
+                          {
+                            "denominator": "50",
+                            "numerator": "1",
+                            "type": "Fraction"
+                          },
+                          {
+                            "denominator": "100",
+                            "numerator": "3",
+                            "type": "Fraction"
+                          }
+                        ],
+                        "type": "tuple"
+                      }
+                    ],
+                    "type": "tuple"
+                  }
+                ],
+                [
+                  "policy_regret_symmetric",
+                  {
+                    "items": [
+                      {
+                        "items": [
+                          {
+                            "denominator": "3200",
+                            "numerator": "642993",
+                            "type": "Fraction"
+                          }
+                        ],
+                        "type": "tuple"
+                      },
+                      {
+                        "items": [
+                          {
+                            "denominator": "100",
+                            "numerator": "11",
+                            "type": "Fraction"
+                          },
+                          {
+                            "denominator": "1600",
+                            "numerator": "249",
+                            "type": "Fraction"
+                          }
+                        ],
+                        "type": "tuple"
+                      },
+                      {
+                        "items": [
+                          {
+                            "denominator": "25",
+                            "numerator": "1",
+                            "type": "Fraction"
+                          },
+                          {
+                            "denominator": "50",
+                            "numerator": "3",
+                            "type": "Fraction"
+                          }
+                        ],
+                        "type": "tuple"
+                      }
+                    ],
+                    "type": "tuple"
+                  }
+                ],
+                [
+                  "policy_regret_direct",
+                  {
+                    "items": [
+                      {
+                        "items": [
+                          {
+                            "denominator": "3200",
+                            "numerator": "337",
+                            "type": "Fraction"
+                          }
+                        ],
+                        "type": "tuple"
+                      },
+                      {
+                        "items": [
+                          {
+                            "denominator": "25",
+                            "numerator": "1",
+                            "type": "Fraction"
+                          },
+                          {
+                            "denominator": "1600",
+                            "numerator": "87",
+                            "type": "Fraction"
+                          }
+                        ],
+                        "type": "tuple"
+                      },
+                      {
+                        "items": [
+                          {
+                            "denominator": "1",
+                            "numerator": "0",
+                            "type": "Fraction"
+                          },
+                          {
+                            "denominator": "1",
+                            "numerator": "0",
+                            "type": "Fraction"
+                          }
+                        ],
+                        "type": "tuple"
+                      }
+                    ],
+                    "type": "tuple"
+                  }
+                ],
+                [
+                  "complete_state_coverage_authenticated",
+                  false
+                ],
+                [
+                  "true_error_certificates_authenticated",
+                  false
+                ],
+                [
+                  "model_integral_root_target_execution_performed",
+                  false
+                ]
+              ],
+              "type": "dict"
+            }
+          ]
+        ],
+        "type": "dict"
+      }
+    ],
+    [
+      "uniform",
+      {
+        "items": [
+          [
+            "ordinal",
+            12
+          ],
+          [
+            "label",
+            "Q05:shifted_uniform"
+          ],
+          [
+            "role",
+            "uniform_bounds"
+          ],
+          [
+            "status",
+            "returned"
+          ],
+          [
+            "value",
+            {
+              "items": [
+                [
+                  "horizon",
+                  2
+                ],
+                [
+                  "terminal_sensitivity_product",
+                  {
+                    "denominator": "40",
+                    "numerator": "27",
+                    "type": "Fraction"
+                  }
+                ],
+                [
+                  "symmetric_policy_loss_bound",
+                  {
+                    "denominator": "8000",
+                    "numerator": "1608461",
+                    "type": "Fraction"
+                  }
+                ],
+                [
+                  "direct_action_table_loss_bound",
+                  {
+                    "denominator": "8000",
+                    "numerator": "1821",
+                    "type": "Fraction"
+                  }
+                ],
+                [
+                  "initial_residual_removed",
+                  {
+                    "denominator": "100",
+                    "numerator": "20083",
+                    "type": "Fraction"
+                  }
+                ],
+                [
+                  "premises_authenticated_here",
+                  false
+                ]
+              ],
+              "type": "dict"
+            }
+          ]
+        ],
+        "type": "dict"
+      }
+    ],
+    [
+      "old_pointwise",
+      {
+        "items": [
+          [
+            "schema",
+            "ndu.positive-kernel.finite-bound.source-only.v1"
+          ],
+          [
+            "horizon",
+            2
+          ],
+          [
+            "optimal_value_error",
+            {
+              "items": [
+                {
+                  "items": [
+                    {
+                      "denominator": "3200",
+                      "numerator": "1617",
+                      "type": "Fraction"
+                    }
+                  ],
+                  "type": "tuple"
+                },
+                {
+                  "items": [
+                    {
+                      "denominator": "100",
+                      "numerator": "7",
+                      "type": "Fraction"
+                    },
+                    {
+                      "denominator": "64",
+                      "numerator": "5",
+                      "type": "Fraction"
+                    }
+                  ],
+                  "type": "tuple"
+                },
+                {
+                  "items": [
+                    {
+                      "denominator": "50",
+                      "numerator": "1",
+                      "type": "Fraction"
+                    },
+                    {
+                      "denominator": "100",
+                      "numerator": "3",
+                      "type": "Fraction"
+                    }
+                  ],
+                  "type": "tuple"
+                }
+              ],
+              "type": "tuple"
+            }
+          ],
+          [
+            "policy_value_error",
+            {
+              "items": [
+                {
+                  "items": [
+                    {
+                      "denominator": "100",
+                      "numerator": "43",
+                      "type": "Fraction"
+                    }
+                  ],
+                  "type": "tuple"
+                },
+                {
+                  "items": [
+                    {
+                      "denominator": "25",
+                      "numerator": "1",
+                      "type": "Fraction"
+                    },
+                    {
+                      "denominator": "400",
+                      "numerator": "31",
+                      "type": "Fraction"
+                    }
+                  ],
+                  "type": "tuple"
+                },
+                {
+                  "items": [
+                    {
+                      "denominator": "50",
+                      "numerator": "1",
+                      "type": "Fraction"
+                    },
+                    {
+                      "denominator": "100",
+                      "numerator": "3",
+                      "type": "Fraction"
+                    }
+                  ],
+                  "type": "tuple"
+                }
+              ],
+              "type": "tuple"
+            }
+          ],
+          [
+            "policy_regret_symmetric",
+            {
+              "items": [
+                {
+                  "items": [
+                    {
+                      "denominator": "3200",
+                      "numerator": "2993",
+                      "type": "Fraction"
+                    }
+                  ],
+                  "type": "tuple"
+                },
+                {
+                  "items": [
+                    {
+                      "denominator": "100",
+                      "numerator": "11",
+                      "type": "Fraction"
+                    },
+                    {
+                      "denominator": "1600",
+                      "numerator": "249",
+                      "type": "Fraction"
+                    }
+                  ],
+                  "type": "tuple"
+                },
+                {
+                  "items": [
+                    {
+                      "denominator": "25",
+                      "numerator": "1",
+                      "type": "Fraction"
+                    },
+                    {
+                      "denominator": "50",
+                      "numerator": "3",
+                      "type": "Fraction"
+                    }
+                  ],
+                  "type": "tuple"
+                }
+              ],
+              "type": "tuple"
+            }
+          ],
+          [
+            "policy_regret_direct",
+            {
+              "items": [
+                {
+                  "items": [
+                    {
+                      "denominator": "3200",
+                      "numerator": "337",
+                      "type": "Fraction"
+                    }
+                  ],
+                  "type": "tuple"
+                },
+                {
+                  "items": [
+                    {
+                      "denominator": "25",
+                      "numerator": "1",
+                      "type": "Fraction"
+                    },
+                    {
+                      "denominator": "1600",
+                      "numerator": "87",
+                      "type": "Fraction"
+                    }
+                  ],
+                  "type": "tuple"
+                },
+                {
+                  "items": [
+                    {
+                      "denominator": "1",
+                      "numerator": "0",
+                      "type": "Fraction"
+                    },
+                    {
+                      "denominator": "1",
+                      "numerator": "0",
+                      "type": "Fraction"
+                    }
+                  ],
+                  "type": "tuple"
+                }
+              ],
+              "type": "tuple"
+            }
+          ],
+          [
+            "complete_state_coverage_authenticated",
+            false
+          ],
+          [
+            "true_error_certificates_authenticated",
+            false
+          ],
+          [
+            "model_integral_root_target_execution_performed",
+            false
+          ]
+        ],
+        "type": "dict"
+      }
+    ],
+    [
+      "old_uniform",
+      {
+        "items": [
+          [
+            "horizon",
+            2
+          ],
+          [
+            "terminal_sensitivity_product",
+            {
+              "denominator": "40",
+              "numerator": "27",
+              "type": "Fraction"
+            }
+          ],
+          [
+            "symmetric_policy_loss_bound",
+            {
+              "denominator": "8000",
+              "numerator": "8461",
+              "type": "Fraction"
+            }
+          ],
+          [
+            "direct_action_table_loss_bound",
+            {
+              "denominator": "8000",
+              "numerator": "1821",
+              "type": "Fraction"
+            }
+          ],
+          [
+            "initial_residual_removed",
+            {
+              "denominator": "100",
+              "numerator": "83",
+              "type": "Fraction"
+            }
+          ],
+          [
+            "premises_authenticated_here",
+            false
+          ]
+        ],
+        "type": "dict"
+      }
+    ],
+    [
+      "old_residual",
+      {
+        "denominator": "200",
+        "numerator": "83",
+        "type": "Fraction"
+      }
+    ],
+    [
+      "new_residual",
+      {
+        "denominator": "200",
+        "numerator": "20083",
+        "type": "Fraction"
+      }
+    ],
+    [
+      "independent_policy_enumeration_repeated",
+      false
+    ]
+  ],
+  "type": "dict"
+}

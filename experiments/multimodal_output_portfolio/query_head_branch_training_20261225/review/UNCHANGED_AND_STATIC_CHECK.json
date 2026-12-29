@@ -1,0 +1,561 @@
+{
+  "AST_compile_without_import": true,
+  "actual_io_fault_injection": 0,
+  "added_payloads": [
+    "checked_io.py",
+    "execution/checked_io.py"
+  ],
+  "all12_scientific_core_and_qualification_members_unchanged": true,
+  "all48_inherited_members_unchanged": true,
+  "changed_payloads": [
+    "PROTOCOL.json",
+    "REPRODUCE.md",
+    "SOURCE_PROVENANCE.json",
+    "THEORY_ZH.md",
+    "execution/PLAN_FIXED.json",
+    "execution/execute_once.py",
+    "execution/outer_support.py",
+    "hq_anchor_io.py",
+    "hq_reference.py",
+    "run_head_only.py"
+  ],
+  "codespell_run": false,
+  "diff": {
+    "bytes": 34889,
+    "sha256": "e2b66fed6b03d2c6eceae8776f19a8dbdcc1bf2298d998e3fb16d8456d56ff30"
+  },
+  "executor_manifest": {
+    "bytes": 622,
+    "sha256": "888b43a047fcb9c45f8cf23141d603f48d3b3d779c595629792087f2fe94d213"
+  },
+  "identical_byte_writer_copies": true,
+  "json_parse": true,
+  "model_calls": 0,
+  "parent_executor_manifest": "1974197bfcc92542b963a39c60603b5b2ec99d29fefccad55666c4154190f628",
+  "parent_science_manifest": "5c520b9d04a213c01363027354901433fded7615bedf4a91050f034be9e9653d",
+  "python": [
+    {
+      "lines": 67,
+      "path": "hq_anchor_io.py"
+    },
+    {
+      "lines": 96,
+      "path": "hq_contracts.py"
+    },
+    {
+      "lines": 27,
+      "path": "hq_dependencies.py"
+    },
+    {
+      "lines": 74,
+      "path": "hq_identity.py"
+    },
+    {
+      "lines": 103,
+      "path": "hq_objective.py"
+    },
+    {
+      "lines": 136,
+      "path": "hq_physics.py"
+    },
+    {
+      "lines": 62,
+      "path": "hq_qualification.py"
+    },
+    {
+      "lines": 77,
+      "path": "hq_qualification_contracts.py"
+    },
+    {
+      "lines": 112,
+      "path": "hq_qualification_math.py"
+    },
+    {
+      "lines": 90,
+      "path": "hq_qualification_semantics.py"
+    },
+    {
+      "lines": 106,
+      "path": "hq_reference.py"
+    },
+    {
+      "lines": 76,
+      "path": "hq_reverse.py"
+    },
+    {
+      "lines": 57,
+      "path": "hq_study.py"
+    },
+    {
+      "lines": 91,
+      "path": "hq_training.py"
+    },
+    {
+      "lines": 103,
+      "path": "qualified_optional/optional_adjoint.py"
+    },
+    {
+      "lines": 31,
+      "path": "qualified_optional/optional_dependencies.py"
+    },
+    {
+      "lines": 35,
+      "path": "qualified_optional/optional_fixture.py"
+    },
+    {
+      "lines": 104,
+      "path": "qualified_optional/optional_graph.py"
+    },
+    {
+      "lines": 49,
+      "path": "qualified_optional/optional_identity.py"
+    },
+    {
+      "lines": 127,
+      "path": "qualified_optional/optional_objective.py"
+    },
+    {
+      "lines": 105,
+      "path": "qualified_optional/optional_parent.py"
+    },
+    {
+      "lines": 53,
+      "path": "qualified_optional/optional_qualification_cancellation.py"
+    },
+    {
+      "lines": 59,
+      "path": "qualified_optional/optional_qualification_contracts.py"
+    },
+    {
+      "lines": 82,
+      "path": "qualified_optional/optional_qualification_math.py"
+    },
+    {
+      "lines": 83,
+      "path": "qualified_optional/optional_qualification_semantics.py"
+    },
+    {
+      "lines": 60,
+      "path": "qualified_optional/optional_reverse_common.py"
+    },
+    {
+      "lines": 61,
+      "path": "qualified_optional/optional_static.py"
+    },
+    {
+      "lines": 126,
+      "path": "qualified_optional/qualified_observation/observation_adjoint.py"
+    },
+    {
+      "lines": 108,
+      "path": "qualified_optional/qualified_observation/observation_bayes.py"
+    },
+    {
+      "lines": 99,
+      "path": "qualified_optional/qualified_observation/observation_contracts.py"
+    },
+    {
+      "lines": 38,
+      "path": "qualified_optional/qualified_observation/observation_dependencies.py"
+    },
+    {
+      "lines": 134,
+      "path": "qualified_optional/qualified_observation/observation_graph.py"
+    },
+    {
+      "lines": 48,
+      "path": "qualified_optional/qualified_observation/observation_identity.py"
+    },
+    {
+      "lines": 43,
+      "path": "qualified_optional/qualified_observation/observation_ledger.py"
+    },
+    {
+      "lines": 104,
+      "path": "qualified_optional/qualified_observation/observation_objective.py"
+    },
+    {
+      "lines": 71,
+      "path": "qualified_optional/qualified_observation/observation_qualification_contracts.py"
+    },
+    {
+      "lines": 82,
+      "path": "qualified_optional/qualified_observation/observation_qualification_math.py"
+    },
+    {
+      "lines": 95,
+      "path": "qualified_optional/qualified_observation/observation_qualification_semantics.py"
+    },
+    {
+      "lines": 75,
+      "path": "qualified_optional/qualified_observation/observation_retention_qualification.py"
+    },
+    {
+      "lines": 164,
+      "path": "qualified_optional/qualified_observation/observation_store.py"
+    },
+    {
+      "lines": 89,
+      "path": "qualified_optional/qualified_observation/observation_terminal.py"
+    },
+    {
+      "lines": 50,
+      "path": "qualified_optional/qualified_observation/qualification_fixture.py"
+    },
+    {
+      "lines": 98,
+      "path": "qualified_optional/qualified_observation/run_observation_qualification.py"
+    },
+    {
+      "lines": 79,
+      "path": "qualified_optional/qualified_observation/upstream/joint_numerics.py"
+    },
+    {
+      "lines": 115,
+      "path": "qualified_optional/qualified_observation/upstream/joint_types.py"
+    },
+    {
+      "lines": 326,
+      "path": "qualified_optional/qualified_observation/upstream/qvi_batch.py"
+    },
+    {
+      "lines": 399,
+      "path": "qualified_optional/qualified_observation/upstream/weighted_implicit_feedback.py"
+    },
+    {
+      "lines": 102,
+      "path": "qualified_optional/run_optional_qualification.py"
+    },
+    {
+      "lines": 141,
+      "path": "run_head_only.py"
+    },
+    {
+      "lines": 152,
+      "path": "execution/execute_once.py"
+    },
+    {
+      "lines": 89,
+      "path": "execution/outer_support.py"
+    },
+    {
+      "lines": 42,
+      "path": "checked_io.py"
+    },
+    {
+      "lines": 42,
+      "path": "execution/checked_io.py"
+    }
+  ],
+  "qualification_runs": 0,
+  "scientific_imports": 0,
+  "scientific_parameters_gates_counts_order_unchanged": true,
+  "source_manifest": {
+    "bytes": 11280,
+    "sha256": "c6e6e1b91379bf9f6921a5fa72f174bfe275810243911415d358613973a3cedb"
+  },
+  "source_only": true,
+  "training_updates": 0,
+  "unchanged_payloads": [
+    {
+      "bytes": 3818,
+      "path": "hq_contracts.py",
+      "sha256": "02d85a64078c498f35012c47ab19d0c7ada1fc7013b7a61bde3cd998a9165f27"
+    },
+    {
+      "bytes": 1384,
+      "path": "hq_dependencies.py",
+      "sha256": "156b59401b3b50eea9065cf803797cbfa789f694035bab80ec0fa1755685e36e"
+    },
+    {
+      "bytes": 3480,
+      "path": "hq_identity.py",
+      "sha256": "3108280dc99cbddc036bc141b6b79af84f2befd7854493fd0e18c0da518082b5"
+    },
+    {
+      "bytes": 5113,
+      "path": "hq_objective.py",
+      "sha256": "49cf5b6420a157cf8eb66f4e8f03ef21777e5d9aeaab7e01e518e92d4eb283ba"
+    },
+    {
+      "bytes": 6769,
+      "path": "hq_physics.py",
+      "sha256": "197fed38fb9b3133280cf76d53383e3bac5c27904a4ae5f26e8b009ede1e11d7"
+    },
+    {
+      "bytes": 3969,
+      "path": "hq_qualification.py",
+      "sha256": "7a9dadb48a521c974c0721a9a00b5fbf1834277cf18a8696046bff4ce010e3b9"
+    },
+    {
+      "bytes": 4514,
+      "path": "hq_qualification_contracts.py",
+      "sha256": "37c9a2bf1d7c5dc9f4535484ce5fab0e929ddf537d9a3a9a5d238cca3af71344"
+    },
+    {
+      "bytes": 6655,
+      "path": "hq_qualification_math.py",
+      "sha256": "d701ac0a3441d708f58c5bd29049082477685d28fd17d6d43bc6122874fd6b92"
+    },
+    {
+      "bytes": 5830,
+      "path": "hq_qualification_semantics.py",
+      "sha256": "7ba34a7994d6ba1c9b01de2db065f5aa4822d585e8bfe874cb0566a9c14eb5f1"
+    },
+    {
+      "bytes": 3849,
+      "path": "hq_reverse.py",
+      "sha256": "e383ee59e1b31b74d49df78c333ffe0250d3f2980e27886d68c43e5be4ce2a09"
+    },
+    {
+      "bytes": 3868,
+      "path": "hq_study.py",
+      "sha256": "2888c30b0aa3c58c48ca4c6aeb46791771d34580ea984f33cd887c20e4f5a18c"
+    },
+    {
+      "bytes": 5227,
+      "path": "hq_training.py",
+      "sha256": "c1eaa3d9db592ca9237ee77e279bce2f6793e61956299d71ba186a4959b5c5dd"
+    },
+    {
+      "bytes": 5923,
+      "path": "qualified_optional/PROTOCOL.json",
+      "sha256": "a24d06da4708b7c3049c551a8b383d5617ed2870499a59ab97043acd7a099f98"
+    },
+    {
+      "bytes": 3837,
+      "path": "qualified_optional/REPRODUCE.md",
+      "sha256": "a8192635046b55491afcd28dc90088470983f3a5704e97d71e2b696800c51236"
+    },
+    {
+      "bytes": 7738,
+      "path": "qualified_optional/SOURCE_MANIFEST.json",
+      "sha256": "a6f58cfcfa6cae7a6663eb0673320ed436f2b0d6927337d4ccb8229fec7859ba"
+    },
+    {
+      "bytes": 1896,
+      "path": "qualified_optional/SOURCE_PROVENANCE.json",
+      "sha256": "6d286f69ecb920a8d15eff7b1535dfe06474b2c0c04adcddf975f86acad133f2"
+    },
+    {
+      "bytes": 9149,
+      "path": "qualified_optional/THEORY_ZH.md",
+      "sha256": "8ff0ab154c4147ed51a931d25baf9793d6fe28dd984ef7afcc60c2191133bd97"
+    },
+    {
+      "bytes": 5860,
+      "path": "qualified_optional/optional_adjoint.py",
+      "sha256": "3a6b915fa81c28630b2dd5fc7b321151560fe9a8b591a91b876cfdaa1bf702be"
+    },
+    {
+      "bytes": 1478,
+      "path": "qualified_optional/optional_dependencies.py",
+      "sha256": "2d3e703af8b04cc32d5de1ce9dae01fdadcbc884f0f450d4cbf54be8dc6e86ca"
+    },
+    {
+      "bytes": 1608,
+      "path": "qualified_optional/optional_fixture.py",
+      "sha256": "69bcbde89a70570ddfce02a12500ab083f1b0769d9989da21840078580622e85"
+    },
+    {
+      "bytes": 5409,
+      "path": "qualified_optional/optional_graph.py",
+      "sha256": "9049f5fb182fc1c2a522cb936481955a5d1d7e8c7c8ade1d9ee25239bafa6677"
+    },
+    {
+      "bytes": 2136,
+      "path": "qualified_optional/optional_identity.py",
+      "sha256": "65bd2a31ddab90b0ebf5f659de3e72edd627a92b905b946a34564240d7e8d5a1"
+    },
+    {
+      "bytes": 5818,
+      "path": "qualified_optional/optional_objective.py",
+      "sha256": "cc455f8ea4fc21a2789a8334164b10e0214b2417344c952cdbb2477fa3302075"
+    },
+    {
+      "bytes": 4806,
+      "path": "qualified_optional/optional_parent.py",
+      "sha256": "444e4d306141fb757007791218c604c36cbb3f7f3bf65e4768184d04b3e0aa9e"
+    },
+    {
+      "bytes": 3253,
+      "path": "qualified_optional/optional_qualification_cancellation.py",
+      "sha256": "93e4154834c114a019172c6cb3d4c1e7ae00c4af1626f8683b6ba6d81f91f519"
+    },
+    {
+      "bytes": 3483,
+      "path": "qualified_optional/optional_qualification_contracts.py",
+      "sha256": "95bfe66cda61e0f5258976e75b79a95ea1c02b4f3b47c8b8f0e8a51503a82ed0"
+    },
+    {
+      "bytes": 5092,
+      "path": "qualified_optional/optional_qualification_math.py",
+      "sha256": "eff2a1700d432ff5e333f662d088f27727eff7251b9bce5c8e5ad2124e6eac12"
+    },
+    {
+      "bytes": 5770,
+      "path": "qualified_optional/optional_qualification_semantics.py",
+      "sha256": "c8f4fc5e8257aae9b1afc7c085b5e1064be1818370edfdfd4cbeb7ecedb10a97"
+    },
+    {
+      "bytes": 3133,
+      "path": "qualified_optional/optional_reverse_common.py",
+      "sha256": "c47f5a05d221cc623e39cbd9481528f634e0300484ff05799b0eb1e248b245f1"
+    },
+    {
+      "bytes": 2728,
+      "path": "qualified_optional/optional_static.py",
+      "sha256": "1a79f055e104c9975046ebca87ed3df8425519cc30c416c86b60e26c6e2a7dfc"
+    },
+    {
+      "bytes": 5913,
+      "path": "qualified_optional/qualified_observation/PROTOCOL.json",
+      "sha256": "179e25ef856f0c75f699acde5783ea5af8bf5b20afdb7322c2e8f5d35c5027d8"
+    },
+    {
+      "bytes": 5810,
+      "path": "qualified_optional/qualified_observation/REPRODUCE.md",
+      "sha256": "5ed4727725507dec2479c1cfcea18f8caf1a0e802e529a54baa380cae493884b"
+    },
+    {
+      "bytes": 3567,
+      "path": "qualified_optional/qualified_observation/SOURCE_MANIFEST.json",
+      "sha256": "15f4a0e36d1e4a6bbcb37347dc45bc3ff505316bb2a82e765140e5a936e9c24d"
+    },
+    {
+      "bytes": 2218,
+      "path": "qualified_optional/qualified_observation/SOURCE_PROVENANCE.json",
+      "sha256": "2215a10f0e6c21fd62a097b7ae8b3c4dbdad5d5430ef1e92c2ad4bcd983acb64"
+    },
+    {
+      "bytes": 10231,
+      "path": "qualified_optional/qualified_observation/THEORY_ZH.md",
+      "sha256": "53c158aca45c6ac3418e79d9db7da8f3fb3cd58ec3d5a26856155b5dd799ddaa"
+    },
+    {
+      "bytes": 7311,
+      "path": "qualified_optional/qualified_observation/observation_adjoint.py",
+      "sha256": "1631b5c9b6d4e4d7901414b2186d226644495cdfe3c56cb1c5c9e276b5857494"
+    },
+    {
+      "bytes": 5359,
+      "path": "qualified_optional/qualified_observation/observation_bayes.py",
+      "sha256": "39cd6684514301d31384e56888f8bb058badfb4c5cf4f0f1b5909929c5280f7b"
+    },
+    {
+      "bytes": 4188,
+      "path": "qualified_optional/qualified_observation/observation_contracts.py",
+      "sha256": "5f91847f7433aedab644d3bb636aa3e5c341dc63ec22134e88657c34db003581"
+    },
+    {
+      "bytes": 1544,
+      "path": "qualified_optional/qualified_observation/observation_dependencies.py",
+      "sha256": "7ac92db6b128696bb3000e95f5e39bdb67167430a69c382a7b124b0b4ad587cd"
+    },
+    {
+      "bytes": 7490,
+      "path": "qualified_optional/qualified_observation/observation_graph.py",
+      "sha256": "6838ca42c5269cc7026eae8fbe4ab2fa92f3a126218c2f8d584cafdda4761326"
+    },
+    {
+      "bytes": 2183,
+      "path": "qualified_optional/qualified_observation/observation_identity.py",
+      "sha256": "98e44265fa0aef71ea0535289bf19c357043b0be66bb3b02114f809a8c55e096"
+    },
+    {
+      "bytes": 2075,
+      "path": "qualified_optional/qualified_observation/observation_ledger.py",
+      "sha256": "88b6a3ec18dba385e3e8022bdde936131e4281974d54dc5bd585882cf68f2ef6"
+    },
+    {
+      "bytes": 5147,
+      "path": "qualified_optional/qualified_observation/observation_objective.py",
+      "sha256": "37dbacac032ef1645b145b89d03f6a759c5195300d435eddc5f4cb39fe862118"
+    },
+    {
+      "bytes": 4644,
+      "path": "qualified_optional/qualified_observation/observation_qualification_contracts.py",
+      "sha256": "88a0ac215ef4d7b5c96ae64143083d2a75a22f01ba19774f9183d6ead67a8976"
+    },
+    {
+      "bytes": 4825,
+      "path": "qualified_optional/qualified_observation/observation_qualification_math.py",
+      "sha256": "a151efe40dd53b7f5cb038b3cdf0e816e9e29bb91ebff7a04537c9182ac2eee9"
+    },
+    {
+      "bytes": 6024,
+      "path": "qualified_optional/qualified_observation/observation_qualification_semantics.py",
+      "sha256": "9f75b692a656db23ebb65f10035bb568d53549f539fb2be99a18fc718c8e229f"
+    },
+    {
+      "bytes": 3829,
+      "path": "qualified_optional/qualified_observation/observation_retention_qualification.py",
+      "sha256": "3b5bcc1c99b66f023e4d65233f323eadcd7244c6e126fb0f4422ef0d11611b16"
+    },
+    {
+      "bytes": 7283,
+      "path": "qualified_optional/qualified_observation/observation_store.py",
+      "sha256": "8684f5de9f19b18cc0e35e6c9d877ba792456567efe6cb74a1b5c71758599659"
+    },
+    {
+      "bytes": 4150,
+      "path": "qualified_optional/qualified_observation/observation_terminal.py",
+      "sha256": "c263865ef76061040b46b5c23853119b545d0eb7c221391e8c80a1a5e0180702"
+    },
+    {
+      "bytes": 2587,
+      "path": "qualified_optional/qualified_observation/qualification_fixture.py",
+      "sha256": "b1bb5b8d764797322f4fc2f1c9eaa8550372fabce64b04f77762914b49ea0ab0"
+    },
+    {
+      "bytes": 5429,
+      "path": "qualified_optional/qualified_observation/run_observation_qualification.py",
+      "sha256": "565237fa752283c319369b67953959a0af3f94bac94b5fe19f902d612c278be3"
+    },
+    {
+      "bytes": 2555,
+      "path": "qualified_optional/qualified_observation/upstream/joint_numerics.py",
+      "sha256": "f8b8dcf71d8284e4d591fbbb58b1d2ab39143da2fb783e0e327592a99c4dc209"
+    },
+    {
+      "bytes": 5180,
+      "path": "qualified_optional/qualified_observation/upstream/joint_types.py",
+      "sha256": "bc00613ed1fee93d9131ef974be986bd3473ea346f734a803b932b70b80928cb"
+    },
+    {
+      "bytes": 15187,
+      "path": "qualified_optional/qualified_observation/upstream/qvi_batch.py",
+      "sha256": "40bb9a0d9de91a45b35a3cefd34e43e1b31c93cf9036fe9a6a2bbbad7331c7ca"
+    },
+    {
+      "bytes": 16665,
+      "path": "qualified_optional/qualified_observation/upstream/weighted_implicit_feedback.py",
+      "sha256": "12ac94cab9321c63c553d930e0962def3068386294599b066e7791bf96e7f4fd"
+    },
+    {
+      "bytes": 5643,
+      "path": "qualified_optional/run_optional_qualification.py",
+      "sha256": "75d611350406f2c8b27d9c3a904b3f13e7bb51be1aeb462247d97aa8b16e0e60"
+    },
+    {
+      "bytes": 4731,
+      "path": "qualified_optional/theory_reference/INTERFACE_PLAN.json",
+      "sha256": "71b46e454b979893e45e96757e7bd3dfce7ba4f1acbfb6a8046c82aae3b58ca9"
+    },
+    {
+      "bytes": 2733,
+      "path": "qualified_optional/theory_reference/MINIMAL_V2.patch",
+      "sha256": "12b781258557d40367ee8c3ed7b90437b41a6ee86e9348df79645f3e8c0d70fb"
+    },
+    {
+      "bytes": 976,
+      "path": "qualified_optional/theory_reference/SOURCE_MANIFEST.json",
+      "sha256": "e9dcf5b9e146080eefc8b559b237c918051bd7473b5f06be3c90e27a0f1fd450"
+    },
+    {
+      "bytes": 16473,
+      "path": "qualified_optional/theory_reference/THEORY_ZH.md",
+      "sha256": "a44b9b604e974fcfe51f0b62de25d83a0a4087936214372bc0db278ff98524f0"
+    }
+  ]
+}

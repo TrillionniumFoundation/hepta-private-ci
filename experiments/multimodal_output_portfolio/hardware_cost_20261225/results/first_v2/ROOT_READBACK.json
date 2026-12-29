@@ -1,0 +1,152 @@
+{
+  "archive_sha256": "dd0ad410733be780c62b23d898e37d3c1c6a08152dc9a2603703d74f6fdf8ce4",
+  "distributions_recomputed": 316,
+  "first_qualification_rows": 5632,
+  "first_result_linkages_checked": 123904,
+  "manifest_sha256": "74895061324986379d43e5321970644b6f0f87fd8bcdd4306f99379a15e4f917",
+  "members_verified": 10905,
+  "new_codec_calls": 0,
+  "new_model_calls": 0,
+  "new_tests_or_compiler_calls": 0,
+  "panels": [
+    {
+      "cases": 256,
+      "measured": 5120,
+      "panel": "cold_a",
+      "qualification_rows": 256,
+      "sweeps": 22,
+      "warmup": 512
+    },
+    {
+      "cases": 256,
+      "measured": 5120,
+      "panel": "cold_aa",
+      "qualification_rows": 256,
+      "sweeps": 22,
+      "warmup": 512
+    },
+    {
+      "cases": 256,
+      "measured": 5120,
+      "panel": "cold_emit",
+      "qualification_rows": 256,
+      "sweeps": 22,
+      "warmup": 512
+    },
+    {
+      "cases": 256,
+      "measured": 5120,
+      "panel": "cold_greedy",
+      "qualification_rows": 256,
+      "sweeps": 22,
+      "warmup": 512
+    },
+    {
+      "cases": 256,
+      "measured": 5120,
+      "panel": "cold_sampled",
+      "qualification_rows": 256,
+      "sweeps": 22,
+      "warmup": 512
+    },
+    {
+      "cases": 256,
+      "measured": 5120,
+      "panel": "direct240",
+      "qualification_rows": 256,
+      "sweeps": 22,
+      "warmup": 512
+    },
+    {
+      "cases": 256,
+      "measured": 5120,
+      "panel": "direct480",
+      "qualification_rows": 256,
+      "sweeps": 22,
+      "warmup": 512
+    },
+    {
+      "cases": 2560,
+      "measured": 51200,
+      "panel": "native",
+      "qualification_rows": 2560,
+      "sweeps": 22,
+      "warmup": 5120
+    },
+    {
+      "cases": 256,
+      "measured": 5120,
+      "panel": "warm_a",
+      "qualification_rows": 256,
+      "sweeps": 22,
+      "warmup": 512
+    },
+    {
+      "cases": 256,
+      "measured": 5120,
+      "panel": "warm_aa",
+      "qualification_rows": 256,
+      "sweeps": 22,
+      "warmup": 512
+    },
+    {
+      "cases": 256,
+      "measured": 5120,
+      "panel": "warm_emit",
+      "qualification_rows": 256,
+      "sweeps": 22,
+      "warmup": 512
+    },
+    {
+      "cases": 256,
+      "measured": 5120,
+      "panel": "warm_greedy",
+      "qualification_rows": 256,
+      "sweeps": 22,
+      "warmup": 512
+    },
+    {
+      "cases": 256,
+      "measured": 5120,
+      "panel": "warm_sampled",
+      "qualification_rows": 256,
+      "sweeps": 22,
+      "warmup": 512
+    }
+  ],
+  "payload_bytes_verified": 124598838,
+  "physical_counts_including_warmups": {
+    "native": {
+      "controller": 25344,
+      "initialization": 56320,
+      "paired_head": 56320,
+      "route_depth": 36608,
+      "ticks": 585728,
+      "work": 780032
+    },
+    "python": {
+      "controller_evaluations": 25344,
+      "decoder_examples": 67584,
+      "initialization_calls": 56320,
+      "qvi_step_calls": 585728,
+      "qvi_tick_examples": 585728
+    }
+  },
+  "readback_wall_seconds": 6.509913169000356,
+  "schema": "hepta.cost.root-retained-readback.v1",
+  "scientific_module_imports": 0,
+  "scope": [
+    "Read retained archive bytes and all first qualification/timing rows.",
+    "Recompute counts, exact row membership, first-result hash linkage and descriptive statistics.",
+    "No independent reexecution of models, codecs, quality or hardware timing.",
+    "Complete original archive is owner Library material; tested binary retains build paths."
+  ],
+  "statistic_fields_per_distribution": 8,
+  "status": "passed",
+  "summary_sha256": "2892bba655a385024942ba8d7a08c217b582df1cab2b3123620b9befceaef2b6",
+  "timing_totals": {
+    "all_rows": 123904,
+    "measured_rows": 112640,
+    "warmup_rows": 11264
+  }
+}

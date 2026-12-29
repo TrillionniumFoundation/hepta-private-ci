@@ -1,0 +1,49 @@
+{
+  "schema": "hepta.hia.full400.local-child-request.v1",
+  "execution_identity": "hia_floor_full400_v2_418b8fb2f8fc",
+  "created_utc": "2026-12-25T16:29:52.397078+00:00",
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-B",
+    "-E",
+    "-s",
+    "/workspace/scratch/418b8fb2f8fc/recovery/runtime_hia/full400_integration_v2/verify_full400.py",
+    "--source-manifest-sha256",
+    "8a86fc814bb83cfd71b7989d3a517eb42281aef827a2d23b7b59c748d5c9d56b",
+    "--output",
+    "/workspace/scratch/418b8fb2f8fc/recovery/runtime_hia/full400_integration_v2/runs/first_qualification/result"
+  ],
+  "cwd": "/workspace/scratch/418b8fb2f8fc/recovery/runtime_hia/full400_integration_v2",
+  "admission": {
+    "source_manifest_sha256": "8a86fc814bb83cfd71b7989d3a517eb42281aef827a2d23b7b59c748d5c9d56b",
+    "input_manifest_sha256": "87ab05646f845d86e59c2d9ba81501fd25d0257084a749afdeaead48079d74d4",
+    "input_files": 138,
+    "environment": {
+      "python": "3.12.16",
+      "numpy": "2.3.5",
+      "machine": "x86_64",
+      "system": "Linux",
+      "byteorder": "little",
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+      "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python"
+    }
+  },
+  "limits": {
+    "wall_seconds": 600,
+    "cpu_seconds_soft": 300,
+    "cpu_seconds_hard": 310,
+    "address_space_bytes": 4294967296,
+    "file_bytes": 67108864,
+    "core_bytes": 0
+  },
+  "thread_environment": {
+    "OPENBLAS_NUM_THREADS": null,
+    "OMP_NUM_THREADS": null,
+    "MKL_NUM_THREADS": null,
+    "VECLIB_MAXIMUM_THREADS": null,
+    "NUMEXPR_NUM_THREADS": null
+  },
+  "resource_route": "workspace CPU; original replay Python/NumPy versions",
+  "colab_or_kaggle_attestation_claim": false,
+  "retry_policy": "observe this original run directory"
+}

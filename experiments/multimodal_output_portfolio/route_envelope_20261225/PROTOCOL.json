@@ -1,0 +1,89 @@
+{
+  "schema": "hepta.route-envelope.prospective-protocol.v1",
+  "purpose": "Explain fixed-generator control gaps using complete retained actual output laws; no alteration to existing study",
+  "frozen_all8_source_manifest_sha256": "ed36700788d7ba1d9cd50acbbdae274f11f65abbe9bc934f545ca0da5a8ef154",
+  "known_before_freeze": {
+    "old_sixteen_model_study": "Both seeds selected static baselines",
+    "new_all8_training": "seed17 complete, seed71 in progress",
+    "new_all8_validation_read": false,
+    "native_fixed_synthetic_dynamic_paths": "Both actual seed17 joint models emitted at initial step on the four fixed observations"
+  },
+  "qualification": {
+    "fixtures": [
+      "general",
+      "same_outputs",
+      "emit_dominates",
+      "adaptation_needed",
+      "zero_price",
+      "deterministic_emit"
+    ],
+    "eta": [
+      0.25,
+      1,
+      4,
+      12
+    ],
+    "cases": 24,
+    "contexts_per_fixture": 3,
+    "paths": 7,
+    "tokens": 10,
+    "high_precision_decimal_digits": 80,
+    "deterministic_context_maps_each": 343,
+    "invalid_inputs": 8,
+    "absolute_tolerance": 2e-12,
+    "first_attempt_retained": true
+  },
+  "retained_law_analysis": {
+    "seeds": [
+      17,
+      71
+    ],
+    "panels": [
+      "cold",
+      "warm"
+    ],
+    "modes": [
+      "sampled",
+      "greedy"
+    ],
+    "candidate_union": 117,
+    "static_candidates": 113,
+    "validation_contexts": 256,
+    "eta": 4,
+    "price": 0.0005,
+    "dynamic_work": [
+      4,
+      21,
+      21,
+      38,
+      38,
+      38,
+      38
+    ],
+    "static_work": [
+      3,
+      19,
+      19,
+      35,
+      35,
+      35,
+      35
+    ],
+    "confirmation_forward_examples": 0,
+    "optimizer_updates": 0,
+    "new_model_forwards": 0,
+    "new_codec_executions": 0,
+    "source_manifest_and_all_original_file_hashes_required": true,
+    "original_selection_unchanged": true,
+    "no_price_retuning_from_break_even_thresholds": true,
+    "privileged_routes_used_for_selection": false
+  },
+  "execution_order": [
+    "publish complete source and independent read-only review",
+    "execute one synthetic qualification retaining first attempt",
+    "admit complete original all8 validation per seed",
+    "read only every retained candidate law and calculate four paired diagnostics",
+    "retain all results without changing original choices"
+  ],
+  "resource_scope": "Small arithmetic and local original-file analysis; actual model training remains on owned Colab, no added long-running experiment"
+}

@@ -1,0 +1,14 @@
+--- published Encoder.one
++++ CPU28 Encoder.one
+@@ -3,8 +3,8 @@
+         import neural_media_codecs as codec
+         if type(mode) is not int or not 0<=mode<4 or type(observed_raw) is not bytes:
+             raise ValueError("Only an actual observed modality payload")
+-        if self.forward_index>=64 or mode!=self.forward_index%4:
+-            raise ValueError("One fixed order of sixteen times four forwards")
++        if self.forward_index>=28 or mode!=self.forward_index%4:
++            raise ValueError("One fixed order of seven times four forwards")
+         s=self.session;np,torch=s["np"],s["torch"]
+         args=processor_arguments(mode,observed_raw,codec,np,s["Image"],s["VideoMetadata"])
+         request={"mode":mode,"actual_observed_bytes":observed_raw,
+

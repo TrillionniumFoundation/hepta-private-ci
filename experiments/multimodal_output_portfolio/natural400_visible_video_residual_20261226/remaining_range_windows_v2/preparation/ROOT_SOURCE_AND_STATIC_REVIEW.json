@@ -1,0 +1,94 @@
+{
+  "schema": "ndu.remaining-range-recovery.root-source-review.v1",
+  "observed_at_utc": "2026-12-26 18:12:34 UTC",
+  "source_manifest_sha256": "5602a183c2480a4b0d1fcf18150d2e8b5327d78a696ce69ab5918a37299c76b1",
+  "source_packet": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v2/SOURCE_PACKET.original.json",
+    "bytes": 454402,
+    "sha256": "f1dce8957757ae41b6fa514087b46770643e4b212ba5f59fe926f60978ea897d"
+  },
+  "verification": {
+    "source_files": 24,
+    "metadata_files": 7,
+    "static_originals": 3,
+    "prior_original_controls_crosschecked": 24,
+    "prior_packets": 2,
+    "static_job": "1a2b384bfa5-d253-3250f",
+    "exit_code": 0,
+    "python_ast_compile_only": 15,
+    "new_GETs": 0,
+    "new_imports": 0,
+    "independent_peer_review_sha256": "a98ff8f35ff9b30fb9898770a1168584d0ea1fccbaaf4dacbdf23d5baef4764b"
+  },
+  "source_changes": {
+    "unchanged": 14,
+    "new": 2,
+    "modified_including_manifest": 8,
+    "new_files": [
+      "range_prior_failures.py",
+      "PRIOR_FAILURE_PINS.json"
+    ],
+    "full_new_source_and_modified_diffs_read": true
+  },
+  "semantics": {
+    "selected_indices": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "window_and_codec_source_unchanged": true,
+    "old_failures_remain_FAILED": true,
+    "old_complete_bytes": 9788152,
+    "old_partial_bytes": 131072,
+    "new_complete_decode_required": true,
+    "new_profile": "natural400.remaining-range-window-source.v2",
+    "first_known_failure_stops_new_starts": true,
+    "serial_max_active": 1,
+    "HTTP_identity_and_local_errors_remain_fatal": true,
+    "bounded_backoff": [
+      2,
+      5,
+      10
+    ],
+    "socket_seconds": 60,
+    "attempts_per_block": 4,
+    "global_reconnects": 6,
+    "max_GETs": 65,
+    "max_blocks": 64,
+    "normal_seconds": 1140,
+    "child_seconds": 1080,
+    "cooperative_seconds": 960,
+    "source_integrity_not_whole_publisher_media_authentication": true
+  },
+  "static_archive": {
+    "all_SHA_CRC_EOF": true,
+    "bytes": 216350,
+    "members": 34,
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v2/STATIC_SOURCE.original.zip",
+    "sha256": "ad185216de9481736d5e9e9d24ce5f558d553d7ac712bc164c84c91c01567b86"
+  },
+  "independent_archive_file_info": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"metadata\":{\"acl_sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"gid\":1000,\"link_count\":1,\"metadata_platform\":\"linux\",\"mode\":384,\"uid\":1000,\"xattr_names\":[],\"xattr_sha256\":{}},\"mode\":384,\"path\":\"/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v2/STATIC_SOURCE.original.zip\",\"sha256\":\"ad185216de9481736d5e9e9d24ce5f558d553d7ac712bc164c84c91c01567b86\",\"size\":216350,\"version\":\"2050:18628927:216350:1798308153948361613:1798308153948361613\"}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "stage_scope": "SOURCE_AND_STATIC_REVIEW; actual new windows are still unexecuted at this record. Publication plus explicit same-source input binding permits the finite serial actual work; source review is not runtime success.",
+  "no_model_forward_or_new_score": true
+}

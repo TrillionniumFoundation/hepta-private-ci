@@ -1,0 +1,219 @@
+{
+  "case_groups": 10,
+  "cases": [
+    {
+      "case": "01_exact_words",
+      "detail": {
+        "expected_sha": "7032649572d34433ca67c50816ab5cee1210971a3046a54b4d35a5333d64eae3",
+        "value": {
+          "dict_items": [
+            [
+              "array",
+              {
+                "array": {
+                  "bytes": 168,
+                  "content": "npy:7032649572d34433ca67c50816ab5cee1210971a3046a54b4d35a5333d64eae3",
+                  "dtype": "<f8",
+                  "shape": [
+                    5
+                  ]
+                },
+                "object_id": 1
+              }
+            ],
+            [
+              "scalar",
+              {
+                "numpy_scalar_dtype": "<f8",
+                "raw_hex": "0000000000000080"
+              }
+            ],
+            [
+              "python",
+              {
+                "ieee754_le_hex": "0000000000000080",
+                "python_float_hex": "-0x0.0p+0"
+              }
+            ]
+          ],
+          "object_id": 0
+        }
+      },
+      "passed": true
+    },
+    {
+      "case": "02_alias_cycle",
+      "detail": {
+        "manifest": {
+          "array_objects": 2,
+          "capture_before_manifest_process_cpu_seconds": 0.0002470120000000048,
+          "capture_before_manifest_wall_seconds": 0.0020041109528392553,
+          "capture_sequence": 2,
+          "graph": "graph:408295d5d0d0e64d6533b0306ca627b016c70d25d0ad588219e48a04d788a081",
+          "name": "cycle",
+          "new_content_records": 4,
+          "pack": {
+            "bytes": 806,
+            "path": "PAYLOAD.pack",
+            "records": 4,
+            "sha256": "9644bca4cbaf41ab504b6ed0055a0dc0b7e9ae858ac4aa45f7b80af630280e45"
+          },
+          "previous_return_sha256": "2a7b45c1051aa0e1efe794eb17987468dd231f017e54e551f4dc6daa4f747618",
+          "returned_intent_sha256": "ba19909023b63bcede5a71ff322224902b74ba002dcb0a93e926922e009d542a",
+          "reused_content_records": 2,
+          "schema": "hepta.full-graph.return.v3",
+          "unique_array_contents": 1
+        },
+        "value": {
+          "list": [
+            {
+              "array": {
+                "bytes": 152,
+                "content": "npy:f9903acaeea88e7642e9820968f19d2c30dabf7aeb913e939bc23dc2f27be854",
+                "dtype": "<i8",
+                "shape": [
+                  3
+                ]
+              },
+              "object_id": 1
+            },
+            {
+              "object_ref": 1
+            },
+            {
+              "array": {
+                "bytes": 152,
+                "content": "npy:f9903acaeea88e7642e9820968f19d2c30dabf7aeb913e939bc23dc2f27be854",
+                "dtype": "<i8",
+                "shape": [
+                  3
+                ]
+              },
+              "object_id": 2
+            },
+            {
+              "object_ref": 0
+            }
+          ],
+          "object_id": 0
+        }
+      },
+      "passed": true
+    },
+    {
+      "case": "03_mutation",
+      "detail": {
+        "after_sha": "b01957b8ca6ee5f5740a02930f8c7eece6fcff001d8676d2daf4572e83133e63",
+        "before_sha": "5f5ab71d6d9ecc73984796f39d608b252d4b8f8c1df3befd385237c673955277"
+      },
+      "passed": true
+    },
+    {
+      "case": "04_content_reuse",
+      "detail": {
+        "array_objects": 1,
+        "capture_before_manifest_process_cpu_seconds": 0.0001637270000000024,
+        "capture_before_manifest_wall_seconds": 0.0017852329183369875,
+        "capture_sequence": 5,
+        "graph": "graph:0948016b45716edc671945dc6da4c0d4842e29eac1e171045145e2f04d788501",
+        "name": "equal_again",
+        "new_content_records": 0,
+        "pack": {
+          "bytes": 8,
+          "path": "PAYLOAD.pack",
+          "records": 0,
+          "sha256": "7112141b75b133d6f6d7efd3c2e3171f3700e8d1efc9ccc1d5cee20c59f3560d"
+        },
+        "previous_return_sha256": "e680417cf52365b4d2b97d7353f0e03b0c316f40d6effa5c8100eeeea268e62d",
+        "returned_intent_sha256": "cc8d9f04fd2af38b2e684d41a469d6421d6ad1fab351ba33705679ebd47aa98a",
+        "reused_content_records": 3,
+        "schema": "hepta.full-graph.return.v3",
+        "unique_array_contents": 1
+      },
+      "passed": true
+    },
+    {
+      "case": "05_noncontiguous",
+      "detail": {
+        "c_contiguous": false,
+        "shape": [
+          4,
+          3
+        ]
+      },
+      "passed": true
+    },
+    {
+      "case": "06_short_writes",
+      "detail": {
+        "receipt": {
+          "bytes": 69,
+          "records": 1,
+          "sha256": "3e3e5072ba74851b3b7297ab219b504f37bb1b4833132dac8876ab50118c1d74"
+        },
+        "write_calls": 23
+      },
+      "passed": true
+    },
+    {
+      "case": "07_zero_write",
+      "detail": {
+        "error": "Pack finalization failed: [\"OSError('Non-progressing or invalid pack write')\"]",
+        "prefix_bytes": 0,
+        "rejected": true,
+        "type": "OSError"
+      },
+      "passed": true
+    },
+    {
+      "case": "08_partial_error",
+      "detail": {
+        "error": "Pack finalization failed: [\"OSError('Fixed pure injected write error')\"]",
+        "prefix_hex": "484647504b3033",
+        "rejected": true,
+        "type": "OSError",
+        "write_calls": 2
+      },
+      "passed": true
+    },
+    {
+      "case": "09_corruption_bounds",
+      "detail": {
+        "corruption": {
+          "error": "Pack identity or magic differs",
+          "rejected": true,
+          "type": "ValueError"
+        },
+        "truncation": {
+          "error": "Unknown or truncated content record",
+          "rejected": true,
+          "type": "ValueError"
+        }
+      },
+      "passed": true
+    },
+    {
+      "case": "10_reference_header_bounds",
+      "detail": {
+        "dangling": {
+          "error": "Object reference outside graph",
+          "rejected": true,
+          "type": "ValueError"
+        },
+        "header": {
+          "error": "Invalid NPY header length",
+          "rejected": true,
+          "type": "ValueError"
+        }
+      },
+      "passed": true
+    }
+  ],
+  "model_calls": 0,
+  "old_array_reads": 0,
+  "optimizer_calls": 0,
+  "passed": true,
+  "physics_calls": 0,
+  "schema": "hepta.full885.retention-qualification.v3",
+  "storage_format": 3
+}

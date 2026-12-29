@@ -1,0 +1,120 @@
+{
+  "schema": "hepta.hardware-cost.independent-source-review.v2",
+  "reviewer": "repo_audit",
+  "source_manifest_sha256": "e27baf82367230b80bdb3d4a24027bb45919c7d360539eb1c3d0bae513742d4d",
+  "verified_manifest_members": {
+    "codex-rs/hepta-neuron/examples/cost_api_support/cost_admission_tests.rs": {
+      "bytes": 1111,
+      "sha256": "8ab30afd240e4c4efe477c9cbbd925fad6140bb13ce023c08c359755c28452ec"
+    },
+    "codex-rs/hepta-neuron/examples/cost_api_support/mod.rs": {
+      "bytes": 7278,
+      "sha256": "357e2d888f99ade94a415106e03da4a14165a8127199e43a05730023113158e6"
+    },
+    "codex-rs/hepta-neuron/examples/cost_api_support/record.rs": {
+      "bytes": 2728,
+      "sha256": "81a8903a7591c94caae77695a4153fbe9b97a3b1464918066e1236921656e156"
+    },
+    "codex-rs/hepta-neuron/examples/hcsn_qvi_cost_api.rs": {
+      "bytes": 6186,
+      "sha256": "938cc18d7f97b6e5170054a86e4a6ba8041c4c248d67544a36d049c7176220a2"
+    },
+    "experiments/multimodal_output_portfolio/hardware_cost_20261225/ENVIRONMENT_LOCK.json": {
+      "bytes": 2309,
+      "sha256": "9100ec608c20af2620fe61a157daa0de258df1df2cecd11b7cf49811b66a578b"
+    },
+    "experiments/multimodal_output_portfolio/hardware_cost_20261225/INPUT_MANIFEST.json": {
+      "bytes": 166465,
+      "sha256": "1e3379f3d5cc435445c3961c97034d0e40c8dd507040f09e6b8bcbbb9dbb941e"
+    },
+    "experiments/multimodal_output_portfolio/hardware_cost_20261225/PROTOCOL_V2_ZH.md": {
+      "bytes": 7524,
+      "sha256": "4ca338ac6d309870d786de5b708189f2e5f2ab2fb9a3fc0e4cc5931f42f05ee4"
+    },
+    "experiments/multimodal_output_portfolio/hardware_cost_20261225/PYTHON_INSTALLATION_LOCK_V3.json": {
+      "bytes": 88664,
+      "sha256": "3200f8881cd9ec993e1ee0f3d753c7887cd731014bd84da05a07139da0f11a25"
+    },
+    "experiments/multimodal_output_portfolio/hardware_cost_20261225/SOURCE_PROVENANCE.json": {
+      "bytes": 40618,
+      "sha256": "e8dba5b4d5b35943287c3564de273028bdb70e28ec3e514ddd5d29a8d54386b7"
+    },
+    "experiments/multimodal_output_portfolio/hardware_cost_20261225/cost_codec.py": {
+      "bytes": 2457,
+      "sha256": "df3a538a03f274d7d5ba762c1a7ba389de102fb16a6b8af1abe14d6371262e09"
+    },
+    "experiments/multimodal_output_portfolio/hardware_cost_20261225/cost_compare.py": {
+      "bytes": 7912,
+      "sha256": "8bfa5db104f314e856f8f3c6980d6fd20247282b5851513bdc2c1653e9ce60fb"
+    },
+    "experiments/multimodal_output_portfolio/hardware_cost_20261225/cost_environment.py": {
+      "bytes": 4509,
+      "sha256": "23b14990012650d8efdfd7b2d6648cec4086a30e17cf6cb45d8ec5d74db8cdaf"
+    },
+    "experiments/multimodal_output_portfolio/hardware_cost_20261225/cost_failure.py": {
+      "bytes": 2038,
+      "sha256": "d7046d28888963e1a1dcd0abf00f11cb0d6c982e21fd29adfda8a1b71d7c9fee"
+    },
+    "experiments/multimodal_output_portfolio/hardware_cost_20261225/cost_inputs.py": {
+      "bytes": 6992,
+      "sha256": "089fc37a491e661093302023e6f7f41f940fd25bba550dc103a421e0594840a2"
+    },
+    "experiments/multimodal_output_portfolio/hardware_cost_20261225/cost_models.py": {
+      "bytes": 7999,
+      "sha256": "0cd135392c1b5473c875017c2b2632eb6c556ef8c6ea5d23cb928b1031876c4c"
+    },
+    "experiments/multimodal_output_portfolio/hardware_cost_20261225/cost_python_panel.py": {
+      "bytes": 9795,
+      "sha256": "fa2deacf4a2caf0a5e8bbf290544cc16a20f99a924f46c16bf94780a79dc25ab"
+    },
+    "experiments/multimodal_output_portfolio/hardware_cost_20261225/run_cost_harness.py": {
+      "bytes": 8002,
+      "sha256": "6955b113d1c6631d06e285e82dc823052e2e2db79ca457fa9a957adf5408b41e"
+    },
+    "experiments/multimodal_output_portfolio/hardware_cost_20261225/summarize_cost.py": {
+      "bytes": 4899,
+      "sha256": "9e3d268c336a3fae41ae2bed465313e759eac5ec9e8a866e7d8fd3e60e90a45a"
+    }
+  },
+  "full_read_scope": [
+    "cost_models.py",
+    "cost_compare.py",
+    "cost_python_panel.py",
+    "run_cost_harness.py",
+    "hcsn_qvi_cost_api.rs",
+    "cost_api_support/mod.rs",
+    "cost_api_support/record.rs",
+    "PROTOCOL_V2_ZH.md"
+  ],
+  "narrow_revision_read_scope": [
+    "cost_failure.py",
+    "cost_environment.py",
+    "Rust/Python first-mismatch preservation branches",
+    "cycle budget wording"
+  ],
+  "blocking_findings_after_revision": [],
+  "initial_findings_retained": [
+    "Rust and Python measurement mismatch branches originally returned before preserving the current unexpected record/payload.",
+    "The original 565s internal clock begins after loading; it did not guarantee5s before the outer570s child deadline."
+  ],
+  "revision_assessment": [
+    "Rust now saves/fsyncs the complete unexpected record plus expected/actual digests and case/sweep before failure.",
+    "Python saves full ndarray words in NPZ, recursive result structure with exact F64 scalar words, decoded pixels, actual PNG/token bytes and hashes before failure.",
+    "The protocol now accurately distinguishes a post-load565s loop budget from the outer570s wait. No new success-path timing scope or repetition count.",
+    "CPU admission compares the retained CPU0 fields/topology/microcode/flags and nice15; it does not claim exclusive CPU ownership."
+  ],
+  "technical_assessment": [
+    "Frozen envelopes and complete120+120 lineage are admitted, including original normalizer words; NumPy inputs are batch1 observed-only requests.",
+    "Hepta comparison covers initial/full400 state, all visited controller states, law/output, sampled action/token, integer ledger and reported CDF margins. Direct compares preserved output-law arrays.",
+    "Two full warmup sweeps and20 measured sweeps are enforced as complete permutations, with no best-run selection, sample removal or retry.",
+    "Model call/drop/codec and verification windows are explicitly separated; no separate encoder/carry16/actor/head timing is claimed without observers.",
+    "The new native release harness first qualifies its own2560 rows; old binary/suite success is not reused as its qualification."
+  ],
+  "limits": [
+    "0 scientific imports, compilation, tests, model forward, codec or hardware timing performed by reviewer.",
+    "cost_codec.py was authored by this reviewer and is not claimed as an independent review of that helper.",
+    "The full1357-file extraction/provenance builder and all summarizer statistics were outside this targeted line-review scope.",
+    "Failures before an operation returns or native hard kills can only retain available prefixes, not nonexistent complete outputs.",
+    "Only frozen same-host concrete implementations are compared; no abstract tariff fairness, population speedup or HIA execution inference."
+  ]
+}

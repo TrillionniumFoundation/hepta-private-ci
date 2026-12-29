@@ -1,0 +1,91 @@
+{
+  "schema": "natural400.encoder-prefix-recovery.plan.v1",
+  "host": "desktop",
+  "role": "recover_encoder_saved_prefix",
+  "workspace": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v1",
+  "source_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v1/source",
+  "output": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v1/first_recovery_v1",
+  "publication": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v1/ROOT_ACTUAL_PUBLICATION.json",
+  "input_binding": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v1/INPUT_BINDING.root.json",
+  "normal_h_idempotency_key": "ndu-natural400-encoder-prefix-recovery-first-29c21622-20261226-v1",
+  "python": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v4/environment_v4/venv/bin/python",
+  "python_sha256": "665275d9e92ca17f6d04903b20c235ff1071d121c0a920ce1e08b6f234c7091a",
+  "work_seconds": 1200,
+  "cpu_seconds": 1200,
+  "cpu_hard_seconds": 1230,
+  "normal_h_timeout_seconds": 1470,
+  "memory_bytes": 8589934592,
+  "output_bytes": 201326592,
+  "return_raw_bytes": 2147483648,
+  "archive_bytes": 3221225472,
+  "free_bytes": 8589934592,
+  "cpu_quota_percent": 100,
+  "nice": 15,
+  "original_input_binding_sha256": "458e51568187e21431a80aa85bac5b2d2e7e0b10502fabb5754b9bf84b00c374",
+  "old_failed_normal_job": "1a2b43f0eed-d253-34812",
+  "old_status": "FAILED",
+  "old_counts": {
+    "processor": 30,
+    "model_forward": 30,
+    "pooling": 29
+  },
+  "old_pairs_reused_byte_exact": 29,
+  "pending_old_model_forward_call": 89,
+  "new_pending_pooling_call": 90,
+  "new_counts": {
+    "processor": 34,
+    "model_forward": 34,
+    "pooling": 35
+  },
+  "combined_counts": {
+    "processor": 64,
+    "model_forward": 64,
+    "pooling": 64
+  },
+  "new_logical_stage_ids": {
+    "first": 90,
+    "last": 192,
+    "count": 103
+  },
+  "new_f32_indices": {
+    "first": 29,
+    "last": 63,
+    "count": 35
+  },
+  "old_named_returns": 118,
+  "new_named_returns": 139,
+  "cross_producer_named_returns": 257,
+  "success_new_complete_captures": 250,
+  "success_new_complete_events": 105,
+  "success_new_complete_frames": 355,
+  "new_expected_hook_counts": {
+    "language": 34,
+    "vision": 17,
+    "audio": 9
+  },
+  "old_last_saved_hook_counts": {
+    "language": 29,
+    "vision": 14,
+    "audio": 7
+  },
+  "old_thirtieth_hook_delta": null,
+  "whole_dataset_hook_counts_fully_observed": false,
+  "rows": 16,
+  "modalities_per_row": 4,
+  "raw_and_unit_words_per_pair": 1536,
+  "accepted_return_tensor_bytes": {
+    "processor": 16777216,
+    "model_forward": 4194304,
+    "pooling": 65536
+  },
+  "new_private_target_reads": 0,
+  "new_network_GETs": 0,
+  "new_window_selectors": 0,
+  "new_model_training": 0,
+  "automatic_retry": false,
+  "source_prepared_without_execution": true,
+  "resources_scope": "The independent recovery keeps the original 1200-second cooperative/CPU budget and 1470-second normal envelope. The earlier 2400-second design suggestion is not adopted. Stage, invocation, tensor conversion, group sync/readback and actual process CPU/RSS are recorded; no old unmeasured wall time is assigned to model computation.",
+  "bytes_scope": "The original Output 192 MiB, Store 2 GiB, complete archive 3 GiB and free-space 8 GiB gates are unchanged. There are 34 accepted processor returns (at most 16 MiB each), 34 accepted model returns (4 MiB each), and 35 accepted pooling returns (64 KiB each). This 682.1875 MiB tensor-value subtotal is not a universal full-log/memory completion bound. Requests, metadata and the crossing frame are charged separately by actual writer bytes; any bound or I/O failure preserves its actual prefix and fails the new producer.",
+  "durability_scope": "Only pure numerical/control records use the qualified grouped writer. Explicit flush after every new F32 pair limits the normal logical recovery boundary to a complete pair, while automatic byte/frame boundaries may acknowledge earlier stages. Append/recorded is not durable. A crash can leave complete but unacknowledged frames whose actual numerical counts are unknown beyond surviving evidence.",
+  "scientific_scope": "Only one pooling from the complete saved thirtieth forward plus the unexecuted 34-forward suffix. The failed first producer is never relabelled successful. No new cohort, hidden target, decoder output, quality score or training is executed."
+}

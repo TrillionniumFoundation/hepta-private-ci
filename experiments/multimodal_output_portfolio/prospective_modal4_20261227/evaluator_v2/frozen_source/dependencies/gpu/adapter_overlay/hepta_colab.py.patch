@@ -1,0 +1,68 @@
+--- original/hepta_colab.py
++++ new/hepta_colab.py
+@@ -26,6 +26,7 @@
+ import colab_private_protocol as private
+ import colab_private_cpu600 as private600
+ import colab_private_owned_encoder as private_owned
++import colab_private_owned_gpu as private_gpu
+ import stage_phase_receipts as phase_receipts
+ import resource_profiles as resources
+ import stage_upload_diagnostics as upload_diagnostics
+@@ -87,6 +88,8 @@
+         return private600
+     if schema == private_owned.SCHEMA:
+         return private_owned
++    if schema == private_gpu.SCHEMA:
++        return private_gpu
+     raise ValueError("PRIVATE_PROTOCOL_SCHEMA_UNSUPPORTED")
+ 
+ 
+@@ -243,12 +246,12 @@
+             declaration, bundle = private_snapshot
+             protocol = private_protocol_module(declaration)
+             resources.require_private_profile(profile, declaration)
+-            task_wall = private_owned.TASK_WALL_SECONDS if protocol is private_owned else protocol.PROCESS_PROFILE['wall_seconds']
++            task_wall = protocol.TASK_WALL_SECONDS if protocol in (private_owned, private_gpu) else protocol.PROCESS_PROFILE['wall_seconds']
+             protocol.require(wall_seconds == task_wall
+                 and {protocol.ATTESTATION, protocol.RESOURCE_ATTESTATION} <= set(names)
+                 and profile.max_artifact_bytes >= protocol.MAX_BUNDLE,
+                 'PRIVATE_SUBMISSION_PROFILE')
+-            if protocol is private_owned:
++            if protocol in (private_owned, private_gpu):
+                 protocol.require(sha256(code.encode()) == protocol.SCIENCE_SOURCE_SHA256
+                     and declaration.get('preparation') == protocol.PREPARATION_CONTRACT
+                     and {row['name'] for row in declaration['files']} == protocol.OWNED_INPUT_NAMES
+@@ -551,6 +554,8 @@
+             if job.get('private_input'):
+                 payload['private_inputs'] = job['private_input']['contract']
+                 payload['phase_capture'] = job['private_input'].get('phase_capture')
++                if protocol is private_gpu:
++                    payload.update(private_gpu.payload_fields(self.profile, payload['private_inputs']))
+             wrapper = (private_source + "\n" if private_source else "")
+             wrapper += "_HEPTA_PAYLOAD = " + repr(payload) + "\n" + source
+             event_path = self.ledger.root / f"{job_id}.iopub.jsonl"
+@@ -670,9 +675,10 @@
+                     expected = private.attestation(payload, Path(job['remote_dir']) / 'inputs', after=True)
+                     private.require(checked[private.ATTESTATION] == expected, 'PRIVATE_FINAL_ATTESTATION')
+                     private.verify_resource_receipt(checked[private.RESOURCE_ATTESTATION], payload)
+-                    if private is private_owned:
++                    if private in (private_owned, private_gpu):
+                         complete = []
+-                        for name, cap in zip(private.PREPARATION_ARTIFACTS, (1 << 20, 4 << 20)):
++                        for name, cap in zip(private.PREPARATION_ARTIFACTS,
++                                (4 << 20, 1 << 20) if private is private_gpu else (1 << 20, 4 << 20)):
+                             item = entries[name]
+                             body = provider.read_bytes(item['remote_path'])
+                             private.require(len(body) == item['size'] <= cap
+@@ -707,6 +713,11 @@
+                             and receipt.get('scientific_child_started') is True
+                             and receipt.get('parent_wall_seconds') == 1560,
+                             'OWNED_PREPARATION_TO_SCIENCE_BINDING')
++            if job.get('private_input') and job['private_input']['contract'].get('schema') == private_gpu.SCHEMA:
++                if receipt.get('resource_contract') != private_gpu.GPU_RESOURCE_CONTRACT:
++                    raise IntegrityError('GPU_RECEIPT_EXPLICIT_RESOURCE_CONTRACT')
++                if manifest is not None and manifest.get('resource_contract') != private_gpu.GPU_RESOURCE_CONTRACT:
++                    raise IntegrityError('GPU_MANIFEST_EXPLICIT_RESOURCE_CONTRACT')
+             self.ledger.reconcile(job_id, receipt, manifest)
+             observed = True
+             phases.validated_status(raw, receipt, manifest_raw)

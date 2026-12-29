@@ -1,0 +1,22 @@
+{
+  "schema": "hepta.hcsn.readout.protocol.v1",
+  "profiles": ["upper_mean_last8", "all_boundary_last8"],
+  "physical_kernel_changed": false,
+  "stored_head_width": 8,
+  "encoder_width": 5,
+  "synthetic_seed": 2026122511,
+  "synthetic_rows": 3,
+  "depth_sets": [[0], [0, 16, 32, 64]],
+  "eta": 4.0,
+  "direction_steps": [0.00002, 0.00001],
+  "direction_groups": ["encoder_w", "encoder_b", "head_w", "head_b", "body", "adapter", "centered_observation"],
+  "directional_scaled_tolerance": 0.00000002,
+  "direct_mapping_logit_tolerance": 0.000000000002,
+  "weight_box": [-16.0, 16.0],
+  "map_clipping_allowed": false,
+  "native_envelope_alias_allowed": false,
+  "benchmark_access_in_qualification": false,
+  "training_updates_in_qualification": 0,
+  "confirmation_read": false,
+  "scientific_claim": "Explicit real-function transfer and finite synthetic gradient checks, not a trained-quality or speed improvement."
+}

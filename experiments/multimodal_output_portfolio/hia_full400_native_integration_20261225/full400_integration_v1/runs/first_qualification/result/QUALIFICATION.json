@@ -1,0 +1,47 @@
+{
+  "schema": "hepta.hia.full400.qualification.v1",
+  "passed": false,
+  "execution_identity": "hia_floor_full400_v1_418b8fb2f8fc",
+  "scope": {
+    "contexts": "two previously known public synthetic contexts",
+    "new_contexts": false,
+    "private_media_read": false,
+    "training": false,
+    "native_full400_float": false,
+    "random_generator_certified": false,
+    "hardware_acceleration_claim": false,
+    "statistical_confidence": false,
+    "old_results_reexecution_claim": false
+  },
+  "source_before": {
+    "source_manifest_sha256": "9d41e644e3d59f91777abde050b90276221fc4979f2673f5caa42974a2c12427",
+    "input_manifest_sha256": "87ab05646f845d86e59c2d9ba81501fd25d0257084a749afdeaead48079d74d4",
+    "input_files": 138,
+    "environment": {
+      "python": "3.12.16",
+      "numpy": "2.3.5",
+      "machine": "x86_64",
+      "system": "Linux",
+      "byteorder": "little",
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+      "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python"
+    }
+  },
+  "profile": "hepta.qvi.hia-exact-floor.lazy-full400.v1.h1.eta4.cap40",
+  "selected_model_id": "d306732754ad041be15fb9f360b9ca7f81413b3691ca8dd39006e7799d5763f9",
+  "selected_policy_id": "cab6665c8753aa58e7739ee3c3a7782bb29d089f54e486156b927b0785136f74",
+  "upstream_identity": {
+    "source_manifest_sha256": "c641608a286a3f621cd0bb6bdf6c73da16a19b3137b62b185b6d54c9dd8b0571",
+    "export_source_manifest_sha256": "4f1b57f4d26c80088e1f3fbe60470d4e098aabcbdb205c2f1f61527480520061",
+    "execution_file_count": 10,
+    "admitted_input_count": 17,
+    "original_reference_count": 81
+  },
+  "actual_paths": [],
+  "exception": "AttributeError",
+  "reason": "module 'fcntl' has no attribute 'F_SEAL_WRITE'",
+  "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/418b8fb2f8fc/recovery/runtime_hia/full400_integration_v1/verify_full400.py\", line 266, in main\n    qualify(result, arrays, counts, options.source_manifest_sha256)\n  File \"/workspace/scratch/418b8fb2f8fc/recovery/runtime_hia/full400_integration_v1/verify_full400.py\", line 68, in qualify\n    with FrozenNativeActor(HERE / \"inputs/native.so\") as native:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/418b8fb2f8fc/recovery/runtime_hia/full400_integration_v1/native_binding.py\", line 38, in __init__\n    seals = (fcntl.F_SEAL_WRITE | fcntl.F_SEAL_GROW |\n             ^^^^^^^^^^^^^^^^^^\nAttributeError: module 'fcntl' has no attribute 'F_SEAL_WRITE'\n",
+  "wall_seconds": 0.3547707170000649,
+  "all_runtime_function_counts": {},
+  "retained_array_count": 0
+}

@@ -1,0 +1,34 @@
+{
+  "schema": "hepta.accepted-text-pair.review-source-provenance.v1",
+  "repo": "TrillionniumFoundation/hepta-private-ci",
+  "fixed_result_commit": "e685de02db9d23c5176fb324938e65aca83c4a48",
+  "fixed_source_commit": "191ae69db872a8301874ce10c363387e852f869c",
+  "original_result": {
+    "path": "experiments/multimodal_output_portfolio/natural400_accepted_text_pair_20261226/first_evaluation_v1/science/RESULT.json",
+    "blob": "3d922f26b2beae09fcbdf35e3f5cea0a6d8f5012",
+    "bytes": 770766,
+    "sha256": "892873d55169a682e50f41df6edcd3d104ee5465570a9cf46b1bf230ab74e609"
+  },
+  "root_sources": [
+    {
+      "path": "experiments/multimodal_output_portfolio/natural400_accepted_text_pair_20261226/first_evaluation_v1/ROOT_READBACK.json",
+      "bytes": 7503,
+      "sha256": "82aec3e8531115e1988ee3f3e5fcd2fcb1bfb0fc93077345ad183f184d5a8a70"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/natural400_accepted_text_pair_20261226/first_evaluation_v1/ROOT_EXACT_TERMINAL_ANALYSIS.json",
+      "bytes": 67366,
+      "sha256": "989fcb2996cae19dbec8c567de26a1b3ebc6843195de8c094a151d20bcbf605f"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/natural400_accepted_text_pair_20261226/first_evaluation_v1/TERMINAL_DOMINANCE_ZH.md",
+      "bytes": 3283,
+      "sha256": "e1a1b94a35c0972455765b4cc3db3febfc94b50386b6acc279a8395dccc90647"
+    }
+  ],
+  "method": "Direct original JSON readback, exact BigInt rational recomputation, and mathematical proof. Input/result bytes are not reconstructed from chat.",
+  "original_runtime_evidence_scope": "Published root controls are read as evidence; no new host/runtime/archive/media action is claimed.",
+  "reader_interface": "Function('original','rootAnalysis','hash',READ_RETAINED_js)(originalJSON,rootAnalysisJSON,sha256BytesFunction). JavaScript source is a function body.",
+  "first_reader_outcome": "PASS",
+  "no_unrecorded_first_failure": true
+}

@@ -1,0 +1,43 @@
+{
+  "schema": "ndu.bounds.root-local-execution.v1",
+  "command": "python3 -B experiments/multimodal_output_portfolio/continuous_budget_portfolio_20261227_9325/qualify_bounds.py",
+  "exit_code": 0,
+  "result": {
+    "bytes": 56442,
+    "sha256": "5caa3b7934f01ab7dbb75b55459b4fd98ccb2da6c8b35c926add7a6840e772aa"
+  },
+  "actual_summary": {
+    "N7_or_existing_candidates_changed": false,
+    "activation_cases": {
+      "both_active": 23,
+      "both_idle": 64,
+      "missed_activation": 26,
+      "unnecessary_activation": 18
+    },
+    "actual_critic_error_calibrated": false,
+    "arithmetic": "exact Fraction; no tolerance",
+    "fixtures": 32,
+    "independent_faces_examined": 2904,
+    "invalid_inputs_rejected": 7,
+    "new_model_native_codec_target_calls": 0,
+    "passed": true,
+    "primal_dual_checks": 1179,
+    "robust_classifications": {
+      "active": 138,
+      "idle": 117,
+      "undetermined": 924
+    },
+    "robust_plan_checks": 1179,
+    "schema": "ndu.exact-local-value-bounds-qualification.v1",
+    "seed": 9325471302,
+    "sensitivity_checks": 96,
+    "source_sha256": {
+      "allocator.py": "3318aa29ba3f8de31e3a3a92451477e05de673eae1c615d86bb85364b560d4ab",
+      "bounds.py": "582f93a07e9ed278b71a3d0e14b207edacfece01a672406eae27f5a5a6c09d75",
+      "qualify.py": "e2848c43e5403fc1139937f35e91f8b4e2dfcb6348ecc88d80af7cefa8274446",
+      "qualify_bounds.py": "ccbbfcefdb328b682b66a3facd2df91e50f37e11f2f496d31faaaf360b11f4b7"
+    },
+    "wall_seconds": 0.28498314000171376,
+    "whole_NDU_or_generation_error_bound_claim": false
+  }
+}

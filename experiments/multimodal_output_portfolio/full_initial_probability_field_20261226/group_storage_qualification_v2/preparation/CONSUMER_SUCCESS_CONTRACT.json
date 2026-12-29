@@ -1,0 +1,54 @@
+{
+  "actual_pins_must_not_be_invented": true,
+  "actual_success_binding_available": false,
+  "archives": [
+    "science",
+    "outer"
+  ],
+  "descriptor_fields": [
+    "path",
+    "bytes",
+    "sha256"
+  ],
+  "entry": "group_storage_success.admit_published_qualification",
+  "expected_schema": "hepta.group-storage-actual-success-input.v1",
+  "independent_evidence_schema": "hepta.independent-case-originals.v2",
+  "normal_stream_consistency_required_in_consumer": true,
+  "original_partial_cases_reexecuted": 6,
+  "original_roles": [
+    "NORMAL_STATUS",
+    "NORMAL_LOGS",
+    "SOURCE_MANIFEST",
+    "PROTOCOL",
+    "SOURCE_AFTER",
+    "RESULT",
+    "PROCESS",
+    "CHILD_PROCESS",
+    "SCIENCE_RECEIPT",
+    "OUTER_RESULT",
+    "OUTER_RECEIPT",
+    "SCIENCE_MANIFEST",
+    "OUTER_MANIFEST",
+    "INPUT_BINDING",
+    "READBACK"
+  ],
+  "per_Store_successful_checkpoint_calls": 1,
+  "recorders_required_identical": [
+    "n4_meter.py",
+    "n4_retention.py",
+    "n4_return_pack.py",
+    "n4_return_reader.py",
+    "n4_fraction.py"
+  ],
+  "required_top_level": [
+    "schema",
+    "normal_job_id",
+    "source_manifest_sha256",
+    "published_commit",
+    "science_root",
+    "originals",
+    "archives"
+  ],
+  "schema": "hepta.group-storage-consumer-contract.v2",
+  "single_case_report_index": "CASE_REPORT_INDEX.json"
+}

@@ -1,0 +1,219 @@
+{
+  "schema": "natural400.encoder-prefix-recovery.shared-storage-contract.v1",
+  "pure_profile": "pure_research_group_commit_v4",
+  "qualification_source_manifest_sha256": "4721f03bbe4e4f62d18531eaf680651a6992127b30ee281dce098f891c14cf69",
+  "qualification_executor_manifest_sha256": "e7cab2eeb0a9fbfd63c8ad16ee6a8e370ab837a762b2bc75156e9b421d9cd8dc",
+  "qualification_source_packet": {
+    "bytes": 314569,
+    "sha256": "1ae0d2b5a644b70e1196da049038529ed1cdcff6df551f99bd24e11825c38dec"
+  },
+  "shared_modules": {
+    "n4_meter.py": {
+      "bytes": 12073,
+      "sha256": "bff0373e5ff8ead3feb953272ab59094256ddffa314a587eac8a59be130060eb"
+    },
+    "n4_retention.py": {
+      "bytes": 27898,
+      "sha256": "a48c195109cdcf7bc6a59d41111be12e1b5ae1c1b45aa4d32f49f83396287417"
+    },
+    "n4_return_pack.py": {
+      "bytes": 32272,
+      "sha256": "8ed2470ef0c2a978b06353e04f2d66fc90353ed16f91e287deb049d299b82174"
+    },
+    "n4_return_reader.py": {
+      "bytes": 11361,
+      "sha256": "c78d8eb561ba17fc47a5c0891a3e56b48d928df5dc3d5797bd1241946a4d6fa6"
+    },
+    "n4_fraction.py": {
+      "bytes": 1613,
+      "sha256": "8eb130654e92ad3012ccdb9572a9309fd3bbae7a99a70507e5f6a433fa137d76"
+    }
+  },
+  "case_names": [
+    "G01_pending_reuse_and_tick",
+    "F01_partial_tail",
+    "F02_sync_failure",
+    "F03_readback_failure",
+    "B01_frame_count",
+    "B02_byte_boundary",
+    "B03_oversized_singleton",
+    "B04_deadline_finalize",
+    "F04_close_metadata_write",
+    "F05_close_directory_sync"
+  ],
+  "expected_case_counts": {
+    "G01_pending_reuse_and_tick": {
+      "captures_attempted": 7,
+      "captures_recorded": 7,
+      "captures_durable": 7,
+      "events_recorded": 3,
+      "frame_sequences_attempted": 10,
+      "frames_completed": 10,
+      "frames_durable": 10,
+      "group_fsync_attempted": 3,
+      "group_fsync_returned": 3,
+      "actual_returned_calls": 4,
+      "recorded_return_calls": 4,
+      "durable_return_calls": 4
+    },
+    "F01_partial_tail": {
+      "captures_attempted": 6,
+      "captures_recorded": 5,
+      "captures_durable": 2,
+      "events_recorded": 0,
+      "frame_sequences_attempted": 6,
+      "frames_completed": 5,
+      "frames_durable": 2,
+      "group_fsync_attempted": 1,
+      "group_fsync_returned": 1,
+      "actual_returned_calls": 3,
+      "recorded_return_calls": 2,
+      "durable_return_calls": 1
+    },
+    "F02_sync_failure": {
+      "captures_attempted": 2,
+      "captures_recorded": 2,
+      "captures_durable": 0,
+      "events_recorded": 0,
+      "frame_sequences_attempted": 2,
+      "frames_completed": 2,
+      "frames_durable": 0,
+      "group_fsync_attempted": 1,
+      "group_fsync_returned": 0,
+      "actual_returned_calls": 1,
+      "recorded_return_calls": 1,
+      "durable_return_calls": 0
+    },
+    "F03_readback_failure": {
+      "captures_attempted": 2,
+      "captures_recorded": 2,
+      "captures_durable": 0,
+      "events_recorded": 0,
+      "frame_sequences_attempted": 2,
+      "frames_completed": 2,
+      "frames_durable": 0,
+      "group_fsync_attempted": 1,
+      "group_fsync_returned": 1,
+      "actual_returned_calls": 1,
+      "recorded_return_calls": 1,
+      "durable_return_calls": 0
+    },
+    "B01_frame_count": {
+      "captures_attempted": 0,
+      "captures_recorded": 0,
+      "captures_durable": 0,
+      "events_recorded": 33,
+      "frame_sequences_attempted": 33,
+      "frames_completed": 33,
+      "frames_durable": 33,
+      "group_fsync_attempted": 2,
+      "group_fsync_returned": 2,
+      "actual_returned_calls": 0,
+      "recorded_return_calls": 0,
+      "durable_return_calls": 0
+    },
+    "B02_byte_boundary": {
+      "captures_attempted": 2,
+      "captures_recorded": 2,
+      "captures_durable": 2,
+      "events_recorded": 0,
+      "frame_sequences_attempted": 2,
+      "frames_completed": 2,
+      "frames_durable": 2,
+      "group_fsync_attempted": 2,
+      "group_fsync_returned": 2,
+      "actual_returned_calls": 0,
+      "recorded_return_calls": 0,
+      "durable_return_calls": 0
+    },
+    "B03_oversized_singleton": {
+      "captures_attempted": 1,
+      "captures_recorded": 1,
+      "captures_durable": 1,
+      "events_recorded": 0,
+      "frame_sequences_attempted": 1,
+      "frames_completed": 1,
+      "frames_durable": 1,
+      "group_fsync_attempted": 1,
+      "group_fsync_returned": 1,
+      "actual_returned_calls": 0,
+      "recorded_return_calls": 0,
+      "durable_return_calls": 0
+    },
+    "B04_deadline_finalize": {
+      "captures_attempted": 2,
+      "captures_recorded": 2,
+      "captures_durable": 2,
+      "events_recorded": 3,
+      "frame_sequences_attempted": 5,
+      "frames_completed": 5,
+      "frames_durable": 5,
+      "group_fsync_attempted": 2,
+      "group_fsync_returned": 2,
+      "actual_returned_calls": 1,
+      "recorded_return_calls": 1,
+      "durable_return_calls": 1
+    },
+    "F04_close_metadata_write": {
+      "captures_attempted": 2,
+      "captures_recorded": 2,
+      "captures_durable": 2,
+      "events_recorded": 0,
+      "frame_sequences_attempted": 2,
+      "frames_completed": 2,
+      "frames_durable": 2,
+      "group_fsync_attempted": 1,
+      "group_fsync_returned": 1,
+      "actual_returned_calls": 1,
+      "recorded_return_calls": 1,
+      "durable_return_calls": 1
+    },
+    "F05_close_directory_sync": {
+      "captures_attempted": 2,
+      "captures_recorded": 2,
+      "captures_durable": 2,
+      "events_recorded": 0,
+      "frame_sequences_attempted": 2,
+      "frames_completed": 2,
+      "frames_durable": 2,
+      "group_fsync_attempted": 1,
+      "group_fsync_returned": 1,
+      "actual_returned_calls": 1,
+      "recorded_return_calls": 1,
+      "durable_return_calls": 1
+    }
+  },
+  "expected_failed_closes": [
+    "F01_partial_tail",
+    "F02_sync_failure",
+    "F03_readback_failure",
+    "F04_close_metadata_write",
+    "F05_close_directory_sync"
+  ],
+  "count_fields": [
+    "captures_attempted",
+    "captures_recorded",
+    "captures_durable",
+    "events_recorded",
+    "frame_sequences_attempted",
+    "frames_completed",
+    "frames_durable",
+    "group_fsync_attempted",
+    "group_fsync_returned",
+    "actual_returned_calls",
+    "recorded_return_calls",
+    "durable_return_calls"
+  ],
+  "actual_success_pin_in_source": null,
+  "actual_qualification_must_pass_before_recovery": true,
+  "new_storage_qualification_replays": 0,
+  "normal_full_stream_join_required": true,
+  "storage_semantics": {
+    "capture_return": "complete frame appended, possibly still pending",
+    "flush_return": "prior complete group fsync and contiguous readback acknowledged",
+    "pair_boundary": "explicit flush after each newly completed F32 pair",
+    "old_format_reader": "exact legacy source under temporary separate module aliases; never use HN4GC04 to acknowledge an old-format file",
+    "checkpoint_calls_per_store": 0,
+    "close_required": true
+  }
+}

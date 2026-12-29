@@ -1,0 +1,175 @@
+{
+  "schema": "natural400.minimal-codec-ready-handoff.v1",
+  "host": "desktop",
+  "owned_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-minimal-codec-environment-29c21622-20261226-v1",
+  "git_prefix": "experiments/multimodal_output_portfolio/natural400_visible_video_residual_20261226/minimal_codec_environment_v1",
+  "source": {
+    "directory": "/home/qian-qi/HeptaRuntimeTasks/ndu-minimal-codec-environment-29c21622-20261226-v1/frozen_source",
+    "members": 6,
+    "bytes": 36318,
+    "manifest_sha256": "bb86a166619671dead48a4d591941b30269b057605eca4ea7330895410082b8d",
+    "identities": {
+      "CODEC_INSTALL_PLAN.json": {
+        "bytes": 2651,
+        "sha256": "f2fa1b393393a0aa8d7ba8f90563b7a12a895c1e7c91dcc1486eaa8586edb17b"
+      },
+      "RUN_FIRST_BUILD.md": {
+        "bytes": 3584,
+        "sha256": "5b747a4ec879f6aefb638e61e163818d7c92f8ed79b0a1223e3a5648c7dded53"
+      },
+      "SOURCE_MANIFEST.json": {
+        "bytes": 914,
+        "sha256": "bb86a166619671dead48a4d591941b30269b057605eca4ea7330895410082b8d"
+      },
+      "build_codec_environment.py": {
+        "bytes": 15462,
+        "sha256": "3b27ae5cacb30277af0d123fdd8e6927c2b13d4423c0d959a07297dea8d61d64"
+      },
+      "codec_probe.py": {
+        "bytes": 7917,
+        "sha256": "974005af72026e5fea5de4f528d1e381d9d0dbd249a3c89382d9222748f22eb8"
+      },
+      "fresh_io.py": {
+        "bytes": 5790,
+        "sha256": "cea1eaa283138a7c9ab484730b1b1c0b71fdd79a48beb88e1dac6072dd272ca4"
+      }
+    }
+  },
+  "execution_packet": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-minimal-codec-environment-29c21622-20261226-v1.EXECUTION_PACKET.json",
+    "bytes": 42166,
+    "sha256": "319854b61fbe1deda68ce46ec3935c7d2f63ecd095d89035d471a32fe758ede6"
+  },
+  "publication_group": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-minimal-codec-environment-29c21622-20261226-v1/PUBLICATION_GROUP_1.json",
+    "bytes": 50112,
+    "sha256": "912e7d6ffeace252aee2cb3aeee10e663efb69fe11674e7f04ae7551a0bab273",
+    "entries": 11
+  },
+  "static": {
+    "job_id": "1a2b2f2701f-d253-30935",
+    "state": "succeeded",
+    "exit_code": 0,
+    "complete": true,
+    "durable": true,
+    "stdout_bytes": 463,
+    "stderr_bytes": 0,
+    "AST_compile_only": 3,
+    "candidate_imports": 0,
+    "installations": 0,
+    "result": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-minimal-codec-environment-29c21622-20261226-v1/STATIC_RESULT.json",
+      "bytes": 1496,
+      "sha256": "97eac9747d10f8a1b75e9a61367296804d87cf0d6fc22c539616627215cc852c"
+    },
+    "archive": {
+      "all_member_SHA_CRC_EOF": true,
+      "bytes": 30148,
+      "members": 11,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-minimal-codec-environment-29c21622-20261226-v1.static.original.zip",
+      "sha256": "7d8bd7135a0a060d4022a0a017b53ba9f4d10704319791c203858c3b2dd40e73"
+    },
+    "controls": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-minimal-codec-environment-29c21622-20261226-v1/STATIC_CONTROL_ORIGINALS.json",
+      "bytes": 10493,
+      "sha256": "864d8b16390aaec7ba4dd88492f6bfc57b1565f7ca816725bc37fc5dfe4c28d6"
+    }
+  },
+  "input_metadata_originals": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-minimal-codec-environment-29c21622-20261226-v1/INPUT_METADATA_ORIGINALS.json",
+    "bytes": 67774,
+    "sha256": "c98d476aebfcb1ade997b2479f7f5a8410e63255935e249dd2ef7732ab79bad0",
+    "jobs": [
+      "1a2b2e2782d-d253-30758",
+      "1a2b2e3f08c-d253-30781"
+    ],
+    "both_actual_exit0_complete_durable": true,
+    "old_transport_timeouts_retained": true
+  },
+  "normal_install_request_template": {
+    "host": "desktop",
+    "executable": "/usr/bin/python3.12",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "/home/qian-qi/HeptaRuntimeTasks/ndu-minimal-codec-environment-29c21622-20261226-v1/frozen_source/build_codec_environment.py",
+      "--source",
+      "/home/qian-qi/HeptaRuntimeTasks/ndu-minimal-codec-environment-29c21622-20261226-v1/frozen_source",
+      "--source-manifest-sha256",
+      "bb86a166619671dead48a4d591941b30269b057605eca4ea7330895410082b8d",
+      "--publication",
+      "/home/qian-qi/HeptaRuntimeTasks/ndu-minimal-codec-environment-29c21622-20261226-v1/ROOT_ACTUAL_PUBLICATION.json",
+      "--publication-sha256",
+      "ACTUAL_ROOT_PUBLICATION_SHA256",
+      "--published-commit",
+      "ACTUAL_PUBLISHED_COMMIT",
+      "--output",
+      "/home/qian-qi/HeptaRuntimeTasks/ndu-minimal-codec-environment-29c21622-20261226-v1/first_build_v1"
+    ],
+    "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-minimal-codec-environment-29c21622-20261226-v1",
+    "idempotency_key": "ndu-minimal-offline-codec-build-29c21622-20261226-v1",
+    "timeout_seconds": 420,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 2147483648,
+    "nice": 15,
+    "env": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "PYTHONDONTWRITEBYTECODE": "1"
+    }
+  },
+  "actual_publication_required": {
+    "schema": "natural400.minimal-codec-publication.v1",
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "commit": "ACTUAL_COMMIT_REQUIRED",
+    "tree": "ACTUAL_TREE_REQUIRED",
+    "source_manifest_sha256": "bb86a166619671dead48a4d591941b30269b057605eca4ea7330895410082b8d",
+    "all_source_paths_verified": false,
+    "source_files": {
+      "build_codec_environment.py": {
+        "bytes": 15462,
+        "sha256": "3b27ae5cacb30277af0d123fdd8e6927c2b13d4423c0d959a07297dea8d61d64"
+      },
+      "codec_probe.py": {
+        "bytes": 7917,
+        "sha256": "974005af72026e5fea5de4f528d1e381d9d0dbd249a3c89382d9222748f22eb8"
+      },
+      "fresh_io.py": {
+        "bytes": 5790,
+        "sha256": "cea1eaa283138a7c9ab484730b1b1c0b71fdd79a48beb88e1dac6072dd272ca4"
+      },
+      "CODEC_INSTALL_PLAN.json": {
+        "bytes": 2651,
+        "sha256": "f2fa1b393393a0aa8d7ba8f90563b7a12a895c1e7c91dcc1486eaa8586edb17b"
+      },
+      "RUN_FIRST_BUILD.md": {
+        "bytes": 3584,
+        "sha256": "5b747a4ec879f6aefb638e61e163818d7c92f8ed79b0a1223e3a5648c7dded53"
+      },
+      "SOURCE_MANIFEST.json": {
+        "bytes": 914,
+        "sha256": "bb86a166619671dead48a4d591941b30269b057605eca4ea7330895410082b8d"
+      }
+    },
+    "verification_method": "ACTUAL_ROOT_GIT_VERIFICATION_REQUIRED"
+  },
+  "scope": {
+    "new_package_downloads": 0,
+    "source_only_codec_installs": 0,
+    "actual_media_GETs": 0,
+    "actual_decodes": 0,
+    "actual_model_calls": 0,
+    "old_failed39_environment_unchanged": true,
+    "OS_pip_not_PyPI_pip": true,
+    "packages": "av19.1.0/NumPy2.4.6/system-distribution pip24.0",
+    "separate_Range_source_and_actual_annotation_paths_still_required": true
+  },
+  "write_provenance": {
+    "initial_full_control_packet_write": "MCP timeout, then normal file_info reported absent; no success claimed",
+    "smaller_execution_packet": "create-only actual written; identical six source bytes, full metadata originals separately retained"
+  },
+  "next": "Root full review, actual Git source publication and exact root receipt, then sole normal codec-build start; no media operation authorized by this handoff"
+}

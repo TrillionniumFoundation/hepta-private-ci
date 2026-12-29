@@ -1,0 +1,89 @@
+{
+  "schema": "ndu.text-q13.handoff.v1",
+  "root": "/workspace/scratch/29c21622cfa1/ndu_text_q13_hia_bridge_v1",
+  "status": "FROZEN_CONDITIONAL_PROOF_AND_SSA_PROPOSAL_ZERO_EXECUTION",
+  "source_manifest": {
+    "name": "SOURCE_MANIFEST.json",
+    "bytes": 2823,
+    "sha256": "d6b5b8ed2c17cb38dc0153fbaaa52309be2d877370e8e81488b88822631fe124"
+  },
+  "theory": {
+    "name": "THEORY_ZH.md",
+    "bytes": 12102,
+    "sha256": "798b5c1593f22d5ef756b42a350ec740105fa3f46a1eeac4156dccc07796b06c"
+  },
+  "scope": {
+    "name": "SCOPE.json",
+    "bytes": 2288,
+    "sha256": "b78c0bf52bfff3d62bcc8bd6b26b22bd0dc6b66ee3b8fd2a76d9473a5d6a87e9"
+  },
+  "protocol_proposal": {
+    "name": "PROTOCOL_PROPOSAL_ZH.md",
+    "bytes": 3462,
+    "sha256": "d98e33a5bd1590b5dac5ceec1b9485e5310c53bba8a2321c8aa35938efe4f127"
+  },
+  "operation_plan": {
+    "name": "source_design/OPERATION_PLAN.json",
+    "bytes": 13950,
+    "sha256": "d36e09f210edaaf79fa04c0e627ad9ed79f6eae1a5a28c914122f5d717224735"
+  },
+  "source_pins": {
+    "name": "SOURCE_PINS.json",
+    "bytes": 6093,
+    "sha256": "f15e4a2c577ce8654d41c0c12375100a20eec587715962574cdbb1be0fa45043"
+  },
+  "static_structure": {
+    "name": "STATIC_STRUCTURE.json",
+    "bytes": 1596,
+    "sha256": "4167b710daa23355f350b548ed78b7e828238f89365af8df6c21e0d0f7e0c981"
+  },
+  "source_members": 15,
+  "conclusions": {
+    "quantization_bound": "abs(Lq-Lreal)<=delta*(norm1(W)+norm1(f)+2)+16delta^2<=68delta+16delta^2",
+    "delta": "2^-14",
+    "saved_F64_bridge": "add actual epsilon once per class; compare each actual margin against both error sums",
+    "integer_ring_result": "signed_decode_u64(return)*2^-26 exactly equals quantized affine under stated actual-word/packing conditions",
+    "business_range": "abs(Q26_integer)<=44*2^26+2^18<2^32",
+    "all_six_u64_projected_ABI_range": "abs(integer)<2^36 after explicit20-bit base mask",
+    "operation_design": {
+      "helper": 37,
+      "main": 26,
+      "total": 63,
+      "calls": 4,
+      "expanded_conservative": 174
+    }
+  },
+  "corrections_and_required_conditions": [
+    "zero-weight feature masking is class-specific; signmask alone cannot encode zero coefficients",
+    "feature lanes use offset-binary t+32768, base uses signed20 two-complement",
+    "unsigned alpha can equal32768; never decode it as signed16",
+    "mask20 before base sign extension; helper top lane needs no extra mask",
+    "keep65536-raw in u64, do not truncate it to16 bits",
+    "all add/sub/mul wrap; logical shifts have fixed safe amounts",
+    "decode result as signed i64 before argmax, not unsigned and not i32",
+    "exact beta1 and actual feature/head/amplitude bounds remain pending root checks"
+  ],
+  "read_scope": {
+    "constructV2_source_and_protocol": "complete",
+    "HIA_assembly": "two saved pages joined, full artifact SHA matched",
+    "HIA_core_language": "full saved content, artifact SHA matched",
+    "HIA_manifest_and_backend": "complete saved metadata",
+    "scalar_call_guide": "saved first page read; following cursor not then locally available; limits also present in complete manifest",
+    "actual_numeric_arrays_or_margins": "not evaluated"
+  },
+  "activities": {
+    "metadata_read_write_hash_and_structural_count_only": true,
+    "candidate_quantizer_reference_or_numeric_calls": 0,
+    "models_codecs_targets_H_Git_calls": 0,
+    "actual_HIA_asm_verify_emit_execute": 0
+  },
+  "actual_gates_pending": [
+    "source-word identity and scalar numerical premises",
+    "94-class saved residual/margin gates for all8 row-slots",
+    "actual opcode/Core/profile admission",
+    "native object and ELF independent lowering refinement",
+    "root-authorized workload execution and real resource accounting"
+  ],
+  "original_frozen_packages_changed": false,
+  "actual_8_of_8_claim": false
+}

@@ -1,0 +1,2911 @@
+{
+  "added_members": [
+    "source/REVISION.json"
+  ],
+  "candidate_imports": 0,
+  "changed_members": [
+    "execution/EXECUTOR_MANIFEST.json",
+    "execution/PLAN.json",
+    "execution/verify_stage_a.py",
+    "source/SOURCE_MANIFEST.json",
+    "source/THEORY_AND_EXECUTION_ZH.md",
+    "source/research/mm4_stage_b.py",
+    "source/research/mm4_targets.py",
+    "source/runner/mm4_resume.py"
+  ],
+  "changed_python": [
+    "execution/verify_stage_a.py",
+    "source/research/mm4_stage_b.py",
+    "source/research/mm4_targets.py",
+    "source/runner/mm4_resume.py"
+  ],
+  "checks": [
+    {
+      "name": "original_packet_fixed",
+      "passed": true
+    },
+    {
+      "name": "revision_packet_fixed",
+      "passed": true
+    },
+    {
+      "name": "source:manifest_identity_count",
+      "passed": true
+    },
+    {
+      "name": "source:packet_members",
+      "passed": true
+    },
+    {
+      "name": "source:disk_members",
+      "passed": true
+    },
+    {
+      "name": "source/INHERITANCE_PINS.json:safe_relative_path",
+      "passed": true
+    },
+    {
+      "name": "source/INHERITANCE_PINS.json:exact_packet_bytes",
+      "passed": true
+    },
+    {
+      "name": "source/INHERITANCE_PINS.json:manifest",
+      "passed": true
+    },
+    {
+      "name": "source/PROTOCOL.json:safe_relative_path",
+      "passed": true
+    },
+    {
+      "name": "source/PROTOCOL.json:exact_packet_bytes",
+      "passed": true
+    },
+    {
+      "name": "source/PROTOCOL.json:manifest",
+      "passed": true
+    },
+    {
+      "name": "source/REVISION.json:safe_relative_path",
+      "passed": true
+    },
+    {
+      "name": "source/REVISION.json:exact_packet_bytes",
+      "passed": true
+    },
+    {
+      "name": "source/REVISION.json:manifest",
+      "passed": true
+    },
+    {
+      "name": "source/SOURCE_MANIFEST.json:safe_relative_path",
+      "passed": true
+    },
+    {
+      "name": "source/SOURCE_MANIFEST.json:exact_packet_bytes",
+      "passed": true
+    },
+    {
+      "name": "source/THEORY_AND_EXECUTION_ZH.md:safe_relative_path",
+      "passed": true
+    },
+    {
+      "name": "source/THEORY_AND_EXECUTION_ZH.md:exact_packet_bytes",
+      "passed": true
+    },
+    {
+      "name": "source/THEORY_AND_EXECUTION_ZH.md:manifest",
+      "passed": true
+    },
+    {
+      "name": "source/bindings/EMBEDDING_MANIFEST.original.json:safe_relative_path",
+      "passed": true
+    },
+    {
+      "name": "source/bindings/EMBEDDING_MANIFEST.original.json:exact_packet_bytes",
+      "passed": true
+    },
+    {
+      "name": "source/bindings/EMBEDDING_MANIFEST.original.json:manifest",
+      "passed": true
+    },
+    {
+      "name": "source/bindings/ENVIRONMENT_LOCK.json:safe_relative_path",
+      "passed": true
+    },
+    {
+      "name": "source/bindings/ENVIRONMENT_LOCK.json:exact_packet_bytes",
+      "passed": true
+    },
+    {
+      "name": "source/bindings/ENVIRONMENT_LOCK.json:manifest",
+      "passed": true
+    },
+    {
+      "name": "source/bindings/EXPOSURE_BINDING.original.json:safe_relative_path",
+      "passed": true
+    },
+    {
+      "name": "source/bindings/EXPOSURE_BINDING.original.json:exact_packet_bytes",
+      "passed": true
+    },
+    {
+      "name": "source/bindings/EXPOSURE_BINDING.original.json:manifest",
+      "passed": true
+    },
+    {
+      "name": "source/bindings/NATIVE_ORIGIN.json:safe_relative_path",
+      "passed": true
+    },
+    {
+      "name": "source/bindings/NATIVE_ORIGIN.json:exact_packet_bytes",
+      "passed": true
+    },
+    {
+      "name": "source/bindings/NATIVE_ORIGIN.json:manifest",
+      "passed": true
+    },
+    {
+      "name": "source/bindings/OBSERVED_MANIFEST.original.json:safe_relative_path",
+      "passed": true
+    },
+    {
+      "name": "source/bindings/OBSERVED_MANIFEST.original.json:exact_packet_bytes",
+      "passed": true
+    },
+    {
+      "name": "source/bindings/OBSERVED_MANIFEST.original.json:manifest",
+      "passed": true
+    },
+    {
+      "name": "source/bindings/ORIGINAL_T_FEE_CONTRACT.txt:safe_relative_path",
+      "passed": true
+    },
+    {
+      "name": "source/bindings/ORIGINAL_T_FEE_CONTRACT.txt:exact_packet_bytes",
+      "passed": true
+    },
+    {
+      "name": "source/bindings/ORIGINAL_T_FEE_CONTRACT.txt:manifest",
+      "passed": true
+    },
+    {
+      "name": "source/bindings/PRIVATE_DESCRIPTOR_ADMISSION.original.json:safe_relative_path",
+      "passed": true
+    },
+    {
+      "name": "source/bindings/PRIVATE_DESCRIPTOR_ADMISSION.original.json:exact_packet_bytes",
+      "passed": true
+    },
+    {
+      "name": "source/bindings/PRIVATE_DESCRIPTOR_ADMISSION.original.json:manifest",
+      "passed": true
+    },
+    {
+      "name": "source/bindings/PRIVATE_SOURCE_BINDING.metadata.json:safe_relative_path",
+      "passed": true
+    },
+    {
+      "name": "source/bindings/PRIVATE_SOURCE_BINDING.metadata.json:exact_packet_bytes",
+      "passed": true
+    },
+    {
+      "name": "source/bindings/PRIVATE_SOURCE_BINDING.metadata.json:manifest",
+      "passed": true
+    },
+    {
+      "name": "source/bindings/ROOT_PUBLIC_INPUT_REVIEW.original.json:safe_relative_path",
+      "passed": true
+    },
+    {
+      "name": "source/bindings/ROOT_PUBLIC_INPUT_REVIEW.original.json:exact_packet_bytes",
+      "passed": true
+    },
+    {
+      "name": "source/bindings/ROOT_PUBLIC_INPUT_REVIEW.original.json:manifest",
+      "passed": true
+    },
+    {
+      "name": "source/core/modal_actuators.py:safe_relative_path",
+      "passed": true
+    },
+    {
+      "name": "source/core/modal_actuators.py:exact_packet_bytes",
+      "passed": true
+    },
+    {
+      "name": "source/core/modal_actuators.py:manifest",
+      "passed": true
+    },
+    {
+      "name": "source/core/modal_error_contract.py:safe_relative_path",
+      "passed": true
+    },
+    {
+      "name": "source/core/modal_error_contract.py:exact_packet_bytes",
+      "passed": true
+    },
+    {
+      "name": "source/core/modal_error_contract.py:manifest",
+      "passed": true
+    },
+    {
+      "name": "source/core/modal_execution.py:safe_relative_path",
+      "passed": true
+    },
+    {
+      "name": "source/core/modal_execution.py:exact_packet_bytes",
+      "passed": true
+    },
+    {
+      "name": "source/core/modal_execution.py:manifest",
+      "passed": true
+    },
+    {
+      "name": "source/core/modal_finite_objective.py:safe_relative_path",
+      "passed": true
+    },
+    {
+      "name": "source/core/modal_finite_objective.py:exact_packet_bytes",
+      "passed": true
+    },
+    {
+      "name": "source/core/modal_finite_objective.py:manifest",
+      "passed": true
+    },
+    {
+      "name": "source/core/modal_finite_table.py:safe_relative_path",
+      "passed": true
+    },
+    {
+      "name": "source/core/modal_finite_table.py:exact_packet_bytes",
+      "passed": true
+    },
+    {
+      "name": "source/core/modal_finite_table.py:manifest",
+      "passed": true
+    },
+    {
+      "name": "source/core/modal_native_adapter.py:safe_relative_path",
+      "passed": true
+    },
+    {
+      "name": "source/core/modal_native_adapter.py:exact_packet_bytes",
+      "passed": true
+    },
+    {
+      "name": "source/core/modal_native_adapter.py:manifest",
+      "passed": true
+    },
+    {
+      "name": "source/core/modal_path_budget.py:safe_relative_path",
+      "passed": true
+    },
+    {
+      "name": "source/core/modal_path_budget.py:exact_packet_bytes",
+      "passed": true
+    },
+    {
+      "name": "source/core/modal_path_budget.py:manifest",
+      "passed": true
+    },
+    {
+      "name": "source/core/modal_proposals.py:safe_relative_path",
+      "passed": true
+    },
+    {
+      "name": "source/core/modal_proposals.py:exact_packet_bytes",
+      "passed": true
+    },
+    {
+      "name": "source/core/modal_proposals.py:manifest",
+      "passed": true
+    },
+    {
+      "name": "source/core/modal_recording.py:safe_relative_path",
+      "passed": true
+    },
+    {
+      "name": "source/core/modal_recording.py:exact_packet_bytes",
+      "passed": true
+    },
+    {
+      "name": "source/core/modal_recording.py:manifest",
+      "passed": true
+    },
+    {
+      "name": "source/core/modal_study.py:safe_relative_path",
+      "passed": true
+    },
+    {
+      "name": "source/core/modal_study.py:exact_packet_bytes",
+      "passed": true
+    },
+    {
+      "name": "source/core/modal_study.py:manifest",
+      "passed": true
+    },
+    {
+      "name": "source/core/visible_modal_critic.py:safe_relative_path",
+      "passed": true
+    },
+    {
+      "name": "source/core/visible_modal_critic.py:exact_packet_bytes",
+      "passed": true
+    },
+    {
+      "name": "source/core/visible_modal_critic.py:manifest",
+      "passed": true
+    },
+    {
+      "name": "source/research/mm4_contract.py:safe_relative_path",
+      "passed": true
+    },
+    {
+      "name": "source/research/mm4_contract.py:exact_packet_bytes",
+      "passed": true
+    },
+    {
+      "name": "source/research/mm4_contract.py:manifest",
+      "passed": true
+    },
+    {
+      "name": "source/research/mm4_direct.py:safe_relative_path",
+      "passed": true
+    },
+    {
+      "name": "source/research/mm4_direct.py:exact_packet_bytes",
+      "passed": true
+    },
+    {
+      "name": "source/research/mm4_direct.py:manifest",
+      "passed": true
+    },
+    {
+      "name": "source/research/mm4_direction_math.py:safe_relative_path",
+      "passed": true
+    },
+    {
+      "name": "source/research/mm4_direction_math.py:exact_packet_bytes",
+      "passed": true
+    },
+    {
+      "name": "source/research/mm4_direction_math.py:manifest",
+      "passed": true
+    },
+    {
+      "name": "source/research/mm4_fees.py:safe_relative_path",
+      "passed": true
+    },
+    {
+      "name": "source/research/mm4_fees.py:exact_packet_bytes",
+      "passed": true
+    },
+    {
+      "name": "source/research/mm4_fees.py:manifest",
+      "passed": true
+    },
+    {
+      "name": "source/research/mm4_inputs.py:safe_relative_path",
+      "passed": true
+    },
+    {
+      "name": "source/research/mm4_inputs.py:exact_packet_bytes",
+      "passed": true
+    },
+    {
+      "name": "source/research/mm4_inputs.py:manifest",
+      "passed": true
+    },
+    {
+      "name": "source/research/mm4_phase_control.py:safe_relative_path",
+      "passed": true
+    },
+    {
+      "name": "source/research/mm4_phase_control.py:exact_packet_bytes",
+      "passed": true
+    },
+    {
+      "name": "source/research/mm4_phase_control.py:manifest",
+      "passed": true
+    },
+    {
+      "name": "source/research/mm4_restore.py:safe_relative_path",
+      "passed": true
+    },
+    {
+      "name": "source/research/mm4_restore.py:exact_packet_bytes",
+      "passed": true
+    },
+    {
+      "name": "source/research/mm4_restore.py:manifest",
+      "passed": true
+    },
+    {
+      "name": "source/research/mm4_result.py:safe_relative_path",
+      "passed": true
+    },
+    {
+      "name": "source/research/mm4_result.py:exact_packet_bytes",
+      "passed": true
+    },
+    {
+      "name": "source/research/mm4_result.py:manifest",
+      "passed": true
+    },
+    {
+      "name": "source/research/mm4_stage_a.py:safe_relative_path",
+      "passed": true
+    },
+    {
+      "name": "source/research/mm4_stage_a.py:exact_packet_bytes",
+      "passed": true
+    },
+    {
+      "name": "source/research/mm4_stage_a.py:manifest",
+      "passed": true
+    },
+    {
+      "name": "source/research/mm4_stage_b.py:safe_relative_path",
+      "passed": true
+    },
+    {
+      "name": "source/research/mm4_stage_b.py:exact_packet_bytes",
+      "passed": true
+    },
+    {
+      "name": "source/research/mm4_stage_b.py:manifest",
+      "passed": true
+    },
+    {
+      "name": "source/research/mm4_target_cache.py:safe_relative_path",
+      "passed": true
+    },
+    {
+      "name": "source/research/mm4_target_cache.py:exact_packet_bytes",
+      "passed": true
+    },
+    {
+      "name": "source/research/mm4_target_cache.py:manifest",
+      "passed": true
+    },
+    {
+      "name": "source/research/mm4_targets.py:safe_relative_path",
+      "passed": true
+    },
+    {
+      "name": "source/research/mm4_targets.py:exact_packet_bytes",
+      "passed": true
+    },
+    {
+      "name": "source/research/mm4_targets.py:manifest",
+      "passed": true
+    },
+    {
+      "name": "source/research/mm4_training.py:safe_relative_path",
+      "passed": true
+    },
+    {
+      "name": "source/research/mm4_training.py:exact_packet_bytes",
+      "passed": true
+    },
+    {
+      "name": "source/research/mm4_training.py:manifest",
+      "passed": true
+    },
+    {
+      "name": "source/runner/CLASS_REGISTRY.json:safe_relative_path",
+      "passed": true
+    },
+    {
+      "name": "source/runner/CLASS_REGISTRY.json:exact_packet_bytes",
+      "passed": true
+    },
+    {
+      "name": "source/runner/CLASS_REGISTRY.json:manifest",
+      "passed": true
+    },
+    {
+      "name": "source/runner/mm4_archive.py:safe_relative_path",
+      "passed": true
+    },
+    {
+      "name": "source/runner/mm4_archive.py:exact_packet_bytes",
+      "passed": true
+    },
+    {
+      "name": "source/runner/mm4_archive.py:manifest",
+      "passed": true
+    },
+    {
+      "name": "source/runner/mm4_artifacts.py:safe_relative_path",
+      "passed": true
+    },
+    {
+      "name": "source/runner/mm4_artifacts.py:exact_packet_bytes",
+      "passed": true
+    },
+    {
+      "name": "source/runner/mm4_artifacts.py:manifest",
+      "passed": true
+    },
+    {
+      "name": "source/runner/mm4_environment.py:safe_relative_path",
+      "passed": true
+    },
+    {
+      "name": "source/runner/mm4_environment.py:exact_packet_bytes",
+      "passed": true
+    },
+    {
+      "name": "source/runner/mm4_environment.py:manifest",
+      "passed": true
+    },
+    {
+      "name": "source/runner/mm4_public.py:safe_relative_path",
+      "passed": true
+    },
+    {
+      "name": "source/runner/mm4_public.py:exact_packet_bytes",
+      "passed": true
+    },
+    {
+      "name": "source/runner/mm4_public.py:manifest",
+      "passed": true
+    },
+    {
+      "name": "source/runner/mm4_readback.py:safe_relative_path",
+      "passed": true
+    },
+    {
+      "name": "source/runner/mm4_readback.py:exact_packet_bytes",
+      "passed": true
+    },
+    {
+      "name": "source/runner/mm4_readback.py:manifest",
+      "passed": true
+    },
+    {
+      "name": "source/runner/mm4_recording.py:safe_relative_path",
+      "passed": true
+    },
+    {
+      "name": "source/runner/mm4_recording.py:exact_packet_bytes",
+      "passed": true
+    },
+    {
+      "name": "source/runner/mm4_recording.py:manifest",
+      "passed": true
+    },
+    {
+      "name": "source/runner/mm4_resume.py:safe_relative_path",
+      "passed": true
+    },
+    {
+      "name": "source/runner/mm4_resume.py:exact_packet_bytes",
+      "passed": true
+    },
+    {
+      "name": "source/runner/mm4_resume.py:manifest",
+      "passed": true
+    },
+    {
+      "name": "source/runner/mm4_typed.py:safe_relative_path",
+      "passed": true
+    },
+    {
+      "name": "source/runner/mm4_typed.py:exact_packet_bytes",
+      "passed": true
+    },
+    {
+      "name": "source/runner/mm4_typed.py:manifest",
+      "passed": true
+    },
+    {
+      "name": "source/runner/run_modal4.py:safe_relative_path",
+      "passed": true
+    },
+    {
+      "name": "source/runner/run_modal4.py:exact_packet_bytes",
+      "passed": true
+    },
+    {
+      "name": "source/runner/run_modal4.py:manifest",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/a72g_typed.py:safe_relative_path",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/a72g_typed.py:exact_packet_bytes",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/a72g_typed.py:manifest",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/actor72_io.py:safe_relative_path",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/actor72_io.py:exact_packet_bytes",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/actor72_io.py:manifest",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/actor72_support.py:safe_relative_path",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/actor72_support.py:exact_packet_bytes",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/actor72_support.py:manifest",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/hcsn_weighted_adapter.py:safe_relative_path",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/hcsn_weighted_adapter.py:exact_packet_bytes",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/hcsn_weighted_adapter.py:manifest",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/initial_walsh_field.py:safe_relative_path",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/initial_walsh_field.py:exact_packet_bytes",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/initial_walsh_field.py:manifest",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/learned_mass_readout.py:safe_relative_path",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/learned_mass_readout.py:exact_packet_bytes",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/learned_mass_readout.py:manifest",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/memory_codec.py:safe_relative_path",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/memory_codec.py:exact_packet_bytes",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/memory_codec.py:manifest",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/n4_fraction.py:safe_relative_path",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/n4_fraction.py:exact_packet_bytes",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/n4_fraction.py:manifest",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/n4_retention.py:safe_relative_path",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/n4_retention.py:exact_packet_bytes",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/n4_retention.py:manifest",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/n4_return_pack.py:safe_relative_path",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/n4_return_pack.py:exact_packet_bytes",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/n4_return_pack.py:manifest",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/n4_return_reader.py:safe_relative_path",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/n4_return_reader.py:exact_packet_bytes",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/n4_return_reader.py:manifest",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/native_c0_client.py:safe_relative_path",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/native_c0_client.py:exact_packet_bytes",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/native_c0_client.py:manifest",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/native_weighted_adapter.py:safe_relative_path",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/native_weighted_adapter.py:exact_packet_bytes",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/native_weighted_adapter.py:manifest",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/natural400_adaptive_actor_core.py:safe_relative_path",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/natural400_adaptive_actor_core.py:exact_packet_bytes",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/natural400_adaptive_actor_core.py:manifest",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/natural400_common.py:safe_relative_path",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/natural400_common.py:exact_packet_bytes",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/natural400_common.py:manifest",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/natural400_heads.py:safe_relative_path",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/natural400_heads.py:exact_packet_bytes",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/natural400_heads.py:manifest",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/natural400_input.py:safe_relative_path",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/natural400_input.py:exact_packet_bytes",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/natural400_input.py:manifest",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/natural400_kernel.py:safe_relative_path",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/natural400_kernel.py:exact_packet_bytes",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/natural400_kernel.py:manifest",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/natural400_learned_composed.py:safe_relative_path",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/natural400_learned_composed.py:exact_packet_bytes",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/natural400_learned_composed.py:manifest",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/natural400_media.py:safe_relative_path",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/natural400_media.py:exact_packet_bytes",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/natural400_media.py:manifest",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/natural400_objective_adaptive_actor_native.py:safe_relative_path",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/natural400_objective_adaptive_actor_native.py:exact_packet_bytes",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/natural400_objective_adaptive_actor_native.py:manifest",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/natural400_readout.py:safe_relative_path",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/natural400_readout.py:exact_packet_bytes",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/natural400_readout.py:manifest",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/natural400_runtime.py:safe_relative_path",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/natural400_runtime.py:exact_packet_bytes",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/natural400_runtime.py:manifest",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/natural400_terminal.py:safe_relative_path",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/natural400_terminal.py:exact_packet_bytes",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/natural400_terminal.py:manifest",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/ndu_weighted_driver.py:safe_relative_path",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/ndu_weighted_driver.py:exact_packet_bytes",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/ndu_weighted_driver.py:manifest",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/neural_media_codecs.py:safe_relative_path",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/neural_media_codecs.py:exact_packet_bytes",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/neural_media_codecs.py:manifest",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/qvi_batch.py:safe_relative_path",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/qvi_batch.py:exact_packet_bytes",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/qvi_batch.py:manifest",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/tb2_alignment.py:safe_relative_path",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/tb2_alignment.py:exact_packet_bytes",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/tb2_alignment.py:manifest",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/text_block.py:safe_relative_path",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/text_block.py:exact_packet_bytes",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/text_block.py:manifest",
+      "passed": true
+    },
+    {
+      "name": "source/INHERITANCE_PINS.json:old_original_preserved",
+      "passed": true
+    },
+    {
+      "name": "source/PROTOCOL.json:old_original_preserved",
+      "passed": true
+    },
+    {
+      "name": "source/SOURCE_MANIFEST.json:old_original_preserved",
+      "passed": true
+    },
+    {
+      "name": "source/THEORY_AND_EXECUTION_ZH.md:old_original_preserved",
+      "passed": true
+    },
+    {
+      "name": "source/bindings/EMBEDDING_MANIFEST.original.json:old_original_preserved",
+      "passed": true
+    },
+    {
+      "name": "source/bindings/ENVIRONMENT_LOCK.json:old_original_preserved",
+      "passed": true
+    },
+    {
+      "name": "source/bindings/EXPOSURE_BINDING.original.json:old_original_preserved",
+      "passed": true
+    },
+    {
+      "name": "source/bindings/NATIVE_ORIGIN.json:old_original_preserved",
+      "passed": true
+    },
+    {
+      "name": "source/bindings/OBSERVED_MANIFEST.original.json:old_original_preserved",
+      "passed": true
+    },
+    {
+      "name": "source/bindings/ORIGINAL_T_FEE_CONTRACT.txt:old_original_preserved",
+      "passed": true
+    },
+    {
+      "name": "source/bindings/PRIVATE_DESCRIPTOR_ADMISSION.original.json:old_original_preserved",
+      "passed": true
+    },
+    {
+      "name": "source/bindings/PRIVATE_SOURCE_BINDING.metadata.json:old_original_preserved",
+      "passed": true
+    },
+    {
+      "name": "source/bindings/ROOT_PUBLIC_INPUT_REVIEW.original.json:old_original_preserved",
+      "passed": true
+    },
+    {
+      "name": "source/core/modal_actuators.py:old_original_preserved",
+      "passed": true
+    },
+    {
+      "name": "source/core/modal_error_contract.py:old_original_preserved",
+      "passed": true
+    },
+    {
+      "name": "source/core/modal_execution.py:old_original_preserved",
+      "passed": true
+    },
+    {
+      "name": "source/core/modal_finite_objective.py:old_original_preserved",
+      "passed": true
+    },
+    {
+      "name": "source/core/modal_finite_table.py:old_original_preserved",
+      "passed": true
+    },
+    {
+      "name": "source/core/modal_native_adapter.py:old_original_preserved",
+      "passed": true
+    },
+    {
+      "name": "source/core/modal_path_budget.py:old_original_preserved",
+      "passed": true
+    },
+    {
+      "name": "source/core/modal_proposals.py:old_original_preserved",
+      "passed": true
+    },
+    {
+      "name": "source/core/modal_recording.py:old_original_preserved",
+      "passed": true
+    },
+    {
+      "name": "source/core/modal_study.py:old_original_preserved",
+      "passed": true
+    },
+    {
+      "name": "source/core/visible_modal_critic.py:old_original_preserved",
+      "passed": true
+    },
+    {
+      "name": "source/research/mm4_contract.py:old_original_preserved",
+      "passed": true
+    },
+    {
+      "name": "source/research/mm4_direct.py:old_original_preserved",
+      "passed": true
+    },
+    {
+      "name": "source/research/mm4_direction_math.py:old_original_preserved",
+      "passed": true
+    },
+    {
+      "name": "source/research/mm4_fees.py:old_original_preserved",
+      "passed": true
+    },
+    {
+      "name": "source/research/mm4_inputs.py:old_original_preserved",
+      "passed": true
+    },
+    {
+      "name": "source/research/mm4_phase_control.py:old_original_preserved",
+      "passed": true
+    },
+    {
+      "name": "source/research/mm4_restore.py:old_original_preserved",
+      "passed": true
+    },
+    {
+      "name": "source/research/mm4_result.py:old_original_preserved",
+      "passed": true
+    },
+    {
+      "name": "source/research/mm4_stage_a.py:old_original_preserved",
+      "passed": true
+    },
+    {
+      "name": "source/research/mm4_stage_b.py:old_original_preserved",
+      "passed": true
+    },
+    {
+      "name": "source/research/mm4_target_cache.py:old_original_preserved",
+      "passed": true
+    },
+    {
+      "name": "source/research/mm4_targets.py:old_original_preserved",
+      "passed": true
+    },
+    {
+      "name": "source/research/mm4_training.py:old_original_preserved",
+      "passed": true
+    },
+    {
+      "name": "source/runner/CLASS_REGISTRY.json:old_original_preserved",
+      "passed": true
+    },
+    {
+      "name": "source/runner/mm4_archive.py:old_original_preserved",
+      "passed": true
+    },
+    {
+      "name": "source/runner/mm4_artifacts.py:old_original_preserved",
+      "passed": true
+    },
+    {
+      "name": "source/runner/mm4_environment.py:old_original_preserved",
+      "passed": true
+    },
+    {
+      "name": "source/runner/mm4_public.py:old_original_preserved",
+      "passed": true
+    },
+    {
+      "name": "source/runner/mm4_readback.py:old_original_preserved",
+      "passed": true
+    },
+    {
+      "name": "source/runner/mm4_recording.py:old_original_preserved",
+      "passed": true
+    },
+    {
+      "name": "source/runner/mm4_resume.py:old_original_preserved",
+      "passed": true
+    },
+    {
+      "name": "source/runner/mm4_typed.py:old_original_preserved",
+      "passed": true
+    },
+    {
+      "name": "source/runner/run_modal4.py:old_original_preserved",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/a72g_typed.py:old_original_preserved",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/actor72_io.py:old_original_preserved",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/actor72_support.py:old_original_preserved",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/hcsn_weighted_adapter.py:old_original_preserved",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/initial_walsh_field.py:old_original_preserved",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/learned_mass_readout.py:old_original_preserved",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/memory_codec.py:old_original_preserved",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/n4_fraction.py:old_original_preserved",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/n4_retention.py:old_original_preserved",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/n4_return_pack.py:old_original_preserved",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/n4_return_reader.py:old_original_preserved",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/native_c0_client.py:old_original_preserved",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/native_weighted_adapter.py:old_original_preserved",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/natural400_adaptive_actor_core.py:old_original_preserved",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/natural400_common.py:old_original_preserved",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/natural400_heads.py:old_original_preserved",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/natural400_input.py:old_original_preserved",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/natural400_kernel.py:old_original_preserved",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/natural400_learned_composed.py:old_original_preserved",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/natural400_media.py:old_original_preserved",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/natural400_objective_adaptive_actor_native.py:old_original_preserved",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/natural400_readout.py:old_original_preserved",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/natural400_runtime.py:old_original_preserved",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/natural400_terminal.py:old_original_preserved",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/ndu_weighted_driver.py:old_original_preserved",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/neural_media_codecs.py:old_original_preserved",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/qvi_batch.py:old_original_preserved",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/tb2_alignment.py:old_original_preserved",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/text_block.py:old_original_preserved",
+      "passed": true
+    },
+    {
+      "name": "execution:manifest_identity_count",
+      "passed": true
+    },
+    {
+      "name": "execution:packet_members",
+      "passed": true
+    },
+    {
+      "name": "execution:disk_members",
+      "passed": true
+    },
+    {
+      "name": "execution/EXECUTOR_MANIFEST.json:safe_relative_path",
+      "passed": true
+    },
+    {
+      "name": "execution/EXECUTOR_MANIFEST.json:exact_packet_bytes",
+      "passed": true
+    },
+    {
+      "name": "execution/PLAN.json:safe_relative_path",
+      "passed": true
+    },
+    {
+      "name": "execution/PLAN.json:exact_packet_bytes",
+      "passed": true
+    },
+    {
+      "name": "execution/PLAN.json:manifest",
+      "passed": true
+    },
+    {
+      "name": "execution/actor72_io.py:safe_relative_path",
+      "passed": true
+    },
+    {
+      "name": "execution/actor72_io.py:exact_packet_bytes",
+      "passed": true
+    },
+    {
+      "name": "execution/actor72_io.py:manifest",
+      "passed": true
+    },
+    {
+      "name": "execution/execute_modal4.py:safe_relative_path",
+      "passed": true
+    },
+    {
+      "name": "execution/execute_modal4.py:exact_packet_bytes",
+      "passed": true
+    },
+    {
+      "name": "execution/execute_modal4.py:manifest",
+      "passed": true
+    },
+    {
+      "name": "execution/mm4_archive.py:safe_relative_path",
+      "passed": true
+    },
+    {
+      "name": "execution/mm4_archive.py:exact_packet_bytes",
+      "passed": true
+    },
+    {
+      "name": "execution/mm4_archive.py:manifest",
+      "passed": true
+    },
+    {
+      "name": "execution/mm4_success.py:safe_relative_path",
+      "passed": true
+    },
+    {
+      "name": "execution/mm4_success.py:exact_packet_bytes",
+      "passed": true
+    },
+    {
+      "name": "execution/mm4_success.py:manifest",
+      "passed": true
+    },
+    {
+      "name": "execution/verify_stage_a.py:safe_relative_path",
+      "passed": true
+    },
+    {
+      "name": "execution/verify_stage_a.py:exact_packet_bytes",
+      "passed": true
+    },
+    {
+      "name": "execution/verify_stage_a.py:manifest",
+      "passed": true
+    },
+    {
+      "name": "execution/EXECUTOR_MANIFEST.json:old_original_preserved",
+      "passed": true
+    },
+    {
+      "name": "execution/PLAN.json:old_original_preserved",
+      "passed": true
+    },
+    {
+      "name": "execution/actor72_io.py:old_original_preserved",
+      "passed": true
+    },
+    {
+      "name": "execution/execute_modal4.py:old_original_preserved",
+      "passed": true
+    },
+    {
+      "name": "execution/mm4_archive.py:old_original_preserved",
+      "passed": true
+    },
+    {
+      "name": "execution/mm4_success.py:old_original_preserved",
+      "passed": true
+    },
+    {
+      "name": "execution/verify_stage_a.py:old_original_preserved",
+      "passed": true
+    },
+    {
+      "name": "exact_revision_member_sets",
+      "passed": true
+    },
+    {
+      "name": "only_four_python_changes",
+      "passed": true
+    },
+    {
+      "name": "source/core/modal_actuators.py:original_inheritance",
+      "passed": true
+    },
+    {
+      "name": "source/core/modal_error_contract.py:original_inheritance",
+      "passed": true
+    },
+    {
+      "name": "source/core/modal_execution.py:original_inheritance",
+      "passed": true
+    },
+    {
+      "name": "source/core/modal_finite_objective.py:original_inheritance",
+      "passed": true
+    },
+    {
+      "name": "source/core/modal_finite_table.py:original_inheritance",
+      "passed": true
+    },
+    {
+      "name": "source/core/modal_native_adapter.py:original_inheritance",
+      "passed": true
+    },
+    {
+      "name": "source/core/modal_path_budget.py:original_inheritance",
+      "passed": true
+    },
+    {
+      "name": "source/core/modal_proposals.py:original_inheritance",
+      "passed": true
+    },
+    {
+      "name": "source/core/modal_recording.py:original_inheritance",
+      "passed": true
+    },
+    {
+      "name": "source/core/modal_study.py:original_inheritance",
+      "passed": true
+    },
+    {
+      "name": "source/core/visible_modal_critic.py:original_inheritance",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/hcsn_weighted_adapter.py:original_inheritance",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/initial_walsh_field.py:original_inheritance",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/learned_mass_readout.py:original_inheritance",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/memory_codec.py:original_inheritance",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/native_c0_client.py:original_inheritance",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/native_weighted_adapter.py:original_inheritance",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/natural400_adaptive_actor_core.py:original_inheritance",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/natural400_common.py:original_inheritance",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/natural400_heads.py:original_inheritance",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/natural400_input.py:original_inheritance",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/natural400_kernel.py:original_inheritance",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/natural400_learned_composed.py:original_inheritance",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/natural400_media.py:original_inheritance",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/natural400_objective_adaptive_actor_native.py:original_inheritance",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/natural400_readout.py:original_inheritance",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/natural400_terminal.py:original_inheritance",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/ndu_weighted_driver.py:original_inheritance",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/neural_media_codecs.py:original_inheritance",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/qvi_batch.py:original_inheritance",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/text_block.py:original_inheritance",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/actor72_io.py:original_inheritance",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/a72g_typed.py:original_inheritance",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/n4_fraction.py:original_inheritance",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/n4_return_pack.py:original_inheritance",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/n4_retention.py:original_inheritance",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/n4_return_reader.py:original_inheritance",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/natural400_runtime.py:original_inheritance",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/tb2_alignment.py:original_inheritance",
+      "passed": true
+    },
+    {
+      "name": "source/bindings/ENVIRONMENT_LOCK.json:original_inheritance",
+      "passed": true
+    },
+    {
+      "name": "source/bindings/NATIVE_ORIGIN.json:original_inheritance",
+      "passed": true
+    },
+    {
+      "name": "source/bindings/ORIGINAL_T_FEE_CONTRACT.txt:original_inheritance",
+      "passed": true
+    },
+    {
+      "name": "source/bindings/OBSERVED_MANIFEST.original.json:original_inheritance",
+      "passed": true
+    },
+    {
+      "name": "source/bindings/EMBEDDING_MANIFEST.original.json:original_inheritance",
+      "passed": true
+    },
+    {
+      "name": "source/bindings/PRIVATE_DESCRIPTOR_ADMISSION.original.json:original_inheritance",
+      "passed": true
+    },
+    {
+      "name": "source/bindings/PRIVATE_SOURCE_BINDING.metadata.json:original_inheritance",
+      "passed": true
+    },
+    {
+      "name": "source/bindings/EXPOSURE_BINDING.original.json:original_inheritance",
+      "passed": true
+    },
+    {
+      "name": "source/bindings/ROOT_PUBLIC_INPUT_REVIEW.original.json:original_inheritance",
+      "passed": true
+    },
+    {
+      "name": "execution/actor72_io.py:original_inheritance",
+      "passed": true
+    },
+    {
+      "name": "execution/mm4_archive.py:original_inheritance",
+      "passed": true
+    },
+    {
+      "name": "source/vendor/actor72_support.py:original_inheritance",
+      "passed": true
+    },
+    {
+      "name": "source/runner/mm4_artifacts.py:original_inheritance",
+      "passed": true
+    },
+    {
+      "name": "source/runner/mm4_typed.py:original_inheritance",
+      "passed": true
+    },
+    {
+      "name": "source/runner/mm4_readback.py:original_inheritance",
+      "passed": true
+    },
+    {
+      "name": "source/runner/mm4_recording.py:original_inheritance",
+      "passed": true
+    },
+    {
+      "name": "source/runner/CLASS_REGISTRY.json:original_inheritance",
+      "passed": true
+    },
+    {
+      "name": "eleven_core_unchanged",
+      "passed": true
+    },
+    {
+      "name": "retention_four_and_registry_unchanged",
+      "passed": true
+    },
+    {
+      "name": "science_and_cost_contract_unchanged",
+      "passed": true
+    },
+    {
+      "name": "handoff:source_packet",
+      "passed": true
+    },
+    {
+      "name": "handoff:documentation",
+      "passed": true
+    },
+    {
+      "name": "handoff:static_report",
+      "passed": true
+    },
+    {
+      "name": "handoff:source_manifest",
+      "passed": true
+    },
+    {
+      "name": "handoff:executor_manifest",
+      "passed": true
+    },
+    {
+      "name": "template:OPERATOR_AFTER_A_R_TARGET_RELEASE.template.json:identity",
+      "passed": true
+    },
+    {
+      "name": "template:PENDING_NORMAL_REQUEST_A.json:identity",
+      "passed": true
+    },
+    {
+      "name": "template:PENDING_NORMAL_REQUEST_B.json:identity",
+      "passed": true
+    },
+    {
+      "name": "template:PENDING_NORMAL_REQUEST_R.json:identity",
+      "passed": true
+    },
+    {
+      "name": "template:ROOT_PUBLICATION_A.template.json:identity",
+      "passed": true
+    },
+    {
+      "name": "template:ROOT_PUBLICATION_B.template.json:identity",
+      "passed": true
+    },
+    {
+      "name": "template:ROOT_PUBLICATION_R.template.json:identity",
+      "passed": true
+    },
+    {
+      "name": "template:ROOT_PUBLIC_INPUT_BINDING.proposed.json:identity",
+      "passed": true
+    },
+    {
+      "name": "template:ROOT_STAGE_A_READBACK_BINDING.template.json:identity",
+      "passed": true
+    },
+    {
+      "name": "template:ROOT_STAGE_B_INPUT_BINDING.template.json:identity",
+      "passed": true
+    },
+    {
+      "name": "template:OPERATOR_AFTER_A_R_TARGET_RELEASE.template.json:only_revision_pins_root_and_keys",
+      "passed": true
+    },
+    {
+      "name": "template:PENDING_NORMAL_REQUEST_A.json:only_revision_pins_root_and_keys",
+      "passed": true
+    },
+    {
+      "name": "template:PENDING_NORMAL_REQUEST_B.json:only_revision_pins_root_and_keys",
+      "passed": true
+    },
+    {
+      "name": "template:PENDING_NORMAL_REQUEST_R.json:only_revision_pins_root_and_keys",
+      "passed": true
+    },
+    {
+      "name": "template:ROOT_PUBLICATION_A.template.json:only_revision_pins_root_and_keys",
+      "passed": true
+    },
+    {
+      "name": "template:ROOT_PUBLICATION_B.template.json:only_revision_pins_root_and_keys",
+      "passed": true
+    },
+    {
+      "name": "template:ROOT_PUBLICATION_R.template.json:only_revision_pins_root_and_keys",
+      "passed": true
+    },
+    {
+      "name": "template:ROOT_PUBLIC_INPUT_BINDING.proposed.json:only_revision_pins_root_and_keys",
+      "passed": true
+    },
+    {
+      "name": "template:ROOT_STAGE_A_READBACK_BINDING.template.json:only_revision_pins_root_and_keys",
+      "passed": true
+    },
+    {
+      "name": "template:ROOT_STAGE_B_INPUT_BINDING.template.json:only_revision_pins_root_and_keys",
+      "passed": true
+    },
+    {
+      "name": "plan:only_root_and_source_pin",
+      "passed": true
+    },
+    {
+      "name": "A:normal_resource_contract",
+      "passed": true
+    },
+    {
+      "name": "A:normal_source_and_output",
+      "passed": true
+    },
+    {
+      "name": "A:normal_manifest_pins",
+      "passed": true
+    },
+    {
+      "name": "A:new_owned_key",
+      "passed": true
+    },
+    {
+      "name": "A:normal_stage",
+      "passed": true
+    },
+    {
+      "name": "R:normal_resource_contract",
+      "passed": true
+    },
+    {
+      "name": "R:normal_source_and_output",
+      "passed": true
+    },
+    {
+      "name": "R:normal_manifest_pins",
+      "passed": true
+    },
+    {
+      "name": "R:new_owned_key",
+      "passed": true
+    },
+    {
+      "name": "B:normal_resource_contract",
+      "passed": true
+    },
+    {
+      "name": "B:normal_source_and_output",
+      "passed": true
+    },
+    {
+      "name": "B:normal_manifest_pins",
+      "passed": true
+    },
+    {
+      "name": "B:new_owned_key",
+      "passed": true
+    },
+    {
+      "name": "B:normal_stage",
+      "passed": true
+    },
+    {
+      "name": "three_unique_outputs_and_keys",
+      "passed": true
+    },
+    {
+      "name": "inputs:declared_role_arithmetic",
+      "passed": true
+    },
+    {
+      "name": "baseline_generation:declared_role_arithmetic",
+      "passed": true
+    },
+    {
+      "name": "targets:declared_role_arithmetic",
+      "passed": true
+    },
+    {
+      "name": "baseline_score:declared_role_arithmetic",
+      "passed": true
+    },
+    {
+      "name": "training:declared_role_arithmetic",
+      "passed": true
+    },
+    {
+      "name": "shared:declared_role_arithmetic",
+      "passed": true
+    },
+    {
+      "name": "direct:declared_role_arithmetic",
+      "passed": true
+    },
+    {
+      "name": "summary:declared_role_arithmetic",
+      "passed": true
+    },
+    {
+      "name": "unchanged_successful_call_arithmetic",
+      "passed": true
+    },
+    {
+      "name": "operator_release_exact_producer_consumer_keys",
+      "passed": true
+    },
+    {
+      "name": "no_old_operator_preparation_lookup",
+      "passed": true
+    },
+    {
+      "name": "author_delta_claim_independently_matched",
+      "passed": true
+    }
+  ],
+  "declared_successful_counts_are_not_execution_evidence": true,
+  "deleted_members": [],
+  "executor_manifest": {
+    "bytes": 879,
+    "sha256": "a3d11635ba4ee2fc25188077261f2dbe46e30762166a4d5b5be749fc277475dd"
+  },
+  "exploratory_metadata_correction": "A preceding print-only inspector treated the manifest files map as a list and raised KeyError(slice). The saved verifier uses the actual dict ABI; no candidate ran or changed.",
+  "files": {
+    "execution/EXECUTOR_MANIFEST.json": {
+      "bytes": 879,
+      "sha256": "a3d11635ba4ee2fc25188077261f2dbe46e30762166a4d5b5be749fc277475dd"
+    },
+    "execution/PLAN.json": {
+      "bytes": 1875,
+      "sha256": "2c118042e46426d8a106ab5a50426c04758d2b51ec18b87c9185c3e5c79d5736"
+    },
+    "execution/actor72_io.py": {
+      "bytes": 10177,
+      "sha256": "d0bcb897b150d4ff37a7d3a394889feefa09c2e4c7ba90174cdf67dcd42f7b37"
+    },
+    "execution/execute_modal4.py": {
+      "bytes": 13211,
+      "sha256": "8b1e0c03ce98e15fd96211eb8f49ebbe439fffdf8dd5408f4ac6d6292550253a"
+    },
+    "execution/mm4_archive.py": {
+      "bytes": 6564,
+      "sha256": "be234460f80ea2d9232f8d18a79692d5b749f0f3268bb907ea8eb2027a524a70"
+    },
+    "execution/mm4_success.py": {
+      "bytes": 9674,
+      "sha256": "3ddc3e4817bc5037edf48fcf67b24834a593b63ca38b8ca1ccd13c9cd15e4808"
+    },
+    "execution/verify_stage_a.py": {
+      "bytes": 9824,
+      "sha256": "d4a0c5a8515cd85a679fcfd1c69f5a49c6939ab996cdd61fd0e805ff82c78eab"
+    },
+    "source/INHERITANCE_PINS.json": {
+      "bytes": 16425,
+      "sha256": "6969bcf7649f875e473ea989f1e1de56ea8adae6fd49c22ad0f757cd21a907ea"
+    },
+    "source/PROTOCOL.json": {
+      "bytes": 7606,
+      "sha256": "4cb1b2c8ab43c14624fa1e5c3e174f1963868e3713118adc4fb075f0a9421683"
+    },
+    "source/REVISION.json": {
+      "bytes": 1905,
+      "sha256": "de07e19f9fa2f02822ed0aeac6183105841f233f4cf0ea717664101b81df8a7f"
+    },
+    "source/SOURCE_MANIFEST.json": {
+      "bytes": 11327,
+      "sha256": "d0001b60af78ef8d1a6e1d873a191f8616f9c83ae0136856d89c3652263c2850"
+    },
+    "source/THEORY_AND_EXECUTION_ZH.md": {
+      "bytes": 10139,
+      "sha256": "9977d840dadaa59b87405e1e399f77105b4f02cb2b277ad68036f8c68e50a9ac"
+    },
+    "source/bindings/EMBEDDING_MANIFEST.original.json": {
+      "bytes": 107592,
+      "sha256": "d3347e2e5885884b2f3297074e7a6ebce87c06aea7c211997d6f4ebc8f8a8a5c"
+    },
+    "source/bindings/ENVIRONMENT_LOCK.json": {
+      "bytes": 1655,
+      "sha256": "f4dad2ad7e3b1de61b7ce9aef7555621c2d16a2bc007bed6ec3e885c5a4250f1"
+    },
+    "source/bindings/EXPOSURE_BINDING.original.json": {
+      "bytes": 7915,
+      "sha256": "5b537ba36046bd7c9785a5f38f48153339c9b9271e3b06276bf720928c1c49fd"
+    },
+    "source/bindings/NATIVE_ORIGIN.json": {
+      "bytes": 832,
+      "sha256": "d9836b3cd5a7246d9dd6ff57fda7e0b82c341756145a8136efef531294a89ba2"
+    },
+    "source/bindings/OBSERVED_MANIFEST.original.json": {
+      "bytes": 10782,
+      "sha256": "3032ea5e97263948215fd9639447903c9538ca925a52c92e1e348e926698a3e8"
+    },
+    "source/bindings/ORIGINAL_T_FEE_CONTRACT.txt": {
+      "bytes": 3747,
+      "sha256": "97874c58a535bdd13387c059d999890aa46bd91b86d94f5bd779d422084d3be4"
+    },
+    "source/bindings/PRIVATE_DESCRIPTOR_ADMISSION.original.json": {
+      "bytes": 38663,
+      "sha256": "62fcc374a40d8be76146c2f297901d982f7f66e6b09ca3ab9607a4b71014f00c"
+    },
+    "source/bindings/PRIVATE_SOURCE_BINDING.metadata.json": {
+      "bytes": 4852,
+      "sha256": "6003b21679e0bb213e837256d8640f1d98a43f8dfd27234ca04978fc404d32c0"
+    },
+    "source/bindings/ROOT_PUBLIC_INPUT_REVIEW.original.json": {
+      "bytes": 18238,
+      "sha256": "c12206ba14ec460a0a4a0a4aa1728640e99d1ac77a35aa461d75b191b27c4e02"
+    },
+    "source/core/modal_actuators.py": {
+      "bytes": 18626,
+      "sha256": "00571bc0fbbbf0fb4aa2494b74677fef55d2bf57db74a56de0ab21fba0713eab"
+    },
+    "source/core/modal_error_contract.py": {
+      "bytes": 6937,
+      "sha256": "db0275b9058d1fac3fbf32fed10cd360d1de643304048f2d915afe8ad50c1e3e"
+    },
+    "source/core/modal_execution.py": {
+      "bytes": 18609,
+      "sha256": "c0cda20fe93d70e1de67cff2f9c37b9dfa440b99ca9ec9b8e3ddd3d94de5cd0a"
+    },
+    "source/core/modal_finite_objective.py": {
+      "bytes": 11530,
+      "sha256": "a096270455fcc76bf3c129ea142dd29d24467883d26085dca9746b952381e8f9"
+    },
+    "source/core/modal_finite_table.py": {
+      "bytes": 13236,
+      "sha256": "c8a2380613cd235237ef9007a0138e87eecf2d37b729c63989ca6afd693cf156"
+    },
+    "source/core/modal_native_adapter.py": {
+      "bytes": 11067,
+      "sha256": "84c3c523b6a80924732713cb773997f8fb3f162f0aac529e7099298422b5fedc"
+    },
+    "source/core/modal_path_budget.py": {
+      "bytes": 2678,
+      "sha256": "219ba3435bf34bbc84da4d5eab03ecd208ae0405b6183e0d93316753ec7b7b86"
+    },
+    "source/core/modal_proposals.py": {
+      "bytes": 4743,
+      "sha256": "7819f1adcce07022e53b7bfbab66f0e6be3172d7428273fc12389591c69da9db"
+    },
+    "source/core/modal_recording.py": {
+      "bytes": 6755,
+      "sha256": "df6a1168034caa92f344be2316dc3d3545eb3cee86f815cb14cd572310bc495f"
+    },
+    "source/core/modal_study.py": {
+      "bytes": 6349,
+      "sha256": "276b40bba6609548a15b194e5a088437ce393e562c3b84656cb5b81c0a7ffefb"
+    },
+    "source/core/visible_modal_critic.py": {
+      "bytes": 8699,
+      "sha256": "526400b754e3cf589b0d24295d024d8425c1b8dc324c505af74f29edfc7efea8"
+    },
+    "source/research/mm4_contract.py": {
+      "bytes": 5448,
+      "sha256": "7f625336918126cd4e4b2bb1ac2f07e6d0475ef788b4978f67a9ca925857ca53"
+    },
+    "source/research/mm4_direct.py": {
+      "bytes": 11327,
+      "sha256": "1a2ba62793fc72ec8af2669eabe3b291550f4332e7687c9248751af67b561331"
+    },
+    "source/research/mm4_direction_math.py": {
+      "bytes": 8372,
+      "sha256": "4e5060ac7f03fb808463fb57686cc0b24365d347771df13eac061aa67da28bbb"
+    },
+    "source/research/mm4_fees.py": {
+      "bytes": 4476,
+      "sha256": "5fefc6924a1c6cbe59dfb6685f58735b2e77ca1da92cbf57291989632a6a35a5"
+    },
+    "source/research/mm4_inputs.py": {
+      "bytes": 11089,
+      "sha256": "99aa493f38066e87aeed4b476cd5a1143f0f1062660b5305e01a58b4b0c6c6df"
+    },
+    "source/research/mm4_phase_control.py": {
+      "bytes": 4982,
+      "sha256": "033a185d739154c1e65bf165f0ddf2d6aa08a5fd2b2a2999a72240ce7c9fe44e"
+    },
+    "source/research/mm4_restore.py": {
+      "bytes": 4251,
+      "sha256": "04b10dadb8834bb15453f9b018689de1c1e302dc42329dbcb9113c114ed64b27"
+    },
+    "source/research/mm4_result.py": {
+      "bytes": 7362,
+      "sha256": "dbc1c7993c0a18174d408b668fcf41363a485a87230f2967bfdb3a5178db7305"
+    },
+    "source/research/mm4_stage_a.py": {
+      "bytes": 6809,
+      "sha256": "18af5fd10020319d71b368bbece938a715a78ee4fc63273afdf7f4c2dffa057f"
+    },
+    "source/research/mm4_stage_b.py": {
+      "bytes": 12769,
+      "sha256": "37851041c25f2c95d952a3243b274528f1f530590dd0808f569e84bd77439ed6"
+    },
+    "source/research/mm4_target_cache.py": {
+      "bytes": 7903,
+      "sha256": "8d4d39c38e54949a3b1994f9dc9983dfb50ac9023210c9927ec81074be36916f"
+    },
+    "source/research/mm4_targets.py": {
+      "bytes": 8784,
+      "sha256": "23c055147dd6b6db9cddb6c1686a0836bca5c592f436ce094606e12bb19a3f5d"
+    },
+    "source/research/mm4_training.py": {
+      "bytes": 8434,
+      "sha256": "3ffb4d4b16a26cd8e47ac397715c0fda3f12f9fd6e371c7630ce99d54fc843b4"
+    },
+    "source/runner/CLASS_REGISTRY.json": {
+      "bytes": 7251,
+      "sha256": "15ae959df045408523aae71c30371df60cde1677215aac0ee4f5c909c4666479"
+    },
+    "source/runner/mm4_archive.py": {
+      "bytes": 6564,
+      "sha256": "be234460f80ea2d9232f8d18a79692d5b749f0f3268bb907ea8eb2027a524a70"
+    },
+    "source/runner/mm4_artifacts.py": {
+      "bytes": 17716,
+      "sha256": "33eeb06f4351557c65f374d083493f5737f381ada96188d71d7de57e0f0a43eb"
+    },
+    "source/runner/mm4_environment.py": {
+      "bytes": 1825,
+      "sha256": "ff73c8f2e34039858d0372c00d459646460e5773387ba02ed5d3f63953d42f6d"
+    },
+    "source/runner/mm4_public.py": {
+      "bytes": 2145,
+      "sha256": "0307e5fd6e6e3792e2d4f3fdcc653ea19c5bb9791db1c12c41e043f5aac2ba9c"
+    },
+    "source/runner/mm4_readback.py": {
+      "bytes": 18333,
+      "sha256": "23f83831e68732c6470e8c23fb233e19be64b359a6de359246ffc89dfbacaa7a"
+    },
+    "source/runner/mm4_recording.py": {
+      "bytes": 19473,
+      "sha256": "a1d9f370ed1c0065b1b78773f1c7a8adc5b78a6a0388058148de692720bb1a93"
+    },
+    "source/runner/mm4_resume.py": {
+      "bytes": 18343,
+      "sha256": "3b2406da800499fae482a12e507816c7790b13dee06dbcc9779a0d6bd812d706"
+    },
+    "source/runner/mm4_typed.py": {
+      "bytes": 30440,
+      "sha256": "7aad042b2b9c32533cbfbcbcccf7e93ee34f01993a7a90d417d794ad401eccce"
+    },
+    "source/runner/run_modal4.py": {
+      "bytes": 14903,
+      "sha256": "b0135903a6e8748287aa57b6e231670c0ccbc0f405a3cc3d3a323288b7fbe0a6"
+    },
+    "source/vendor/a72g_typed.py": {
+      "bytes": 14490,
+      "sha256": "342a470c84460ba407b3379701eefed79cc16bb4a571c6476ce1b144647c580f"
+    },
+    "source/vendor/actor72_io.py": {
+      "bytes": 10177,
+      "sha256": "d0bcb897b150d4ff37a7d3a394889feefa09c2e4c7ba90174cdf67dcd42f7b37"
+    },
+    "source/vendor/actor72_support.py": {
+      "bytes": 5601,
+      "sha256": "14f32fcceabefb9ca23a5a4f4c197ebccbc03b745acb14487bd54fc3e32b8158"
+    },
+    "source/vendor/hcsn_weighted_adapter.py": {
+      "bytes": 6659,
+      "sha256": "c6d7769ad498bf93a2496cc4969e39bb9127c8235acea6cb76a060f412afc98d"
+    },
+    "source/vendor/initial_walsh_field.py": {
+      "bytes": 12659,
+      "sha256": "0c2db1803358eb2a5d98611db51cb46fc1a27896466dd3550bb80a98c427d069"
+    },
+    "source/vendor/learned_mass_readout.py": {
+      "bytes": 9223,
+      "sha256": "9522da2c72fdc7d9d205e4f544181542ce7d1c74eb1ecc5683591c7285a0947c"
+    },
+    "source/vendor/memory_codec.py": {
+      "bytes": 5971,
+      "sha256": "179c91f3ebc4d64deaa11659b01780238ab3d01087a3a339fae5cb3de2d93ca3"
+    },
+    "source/vendor/n4_fraction.py": {
+      "bytes": 1613,
+      "sha256": "8eb130654e92ad3012ccdb9572a9309fd3bbae7a99a70507e5f6a433fa137d76"
+    },
+    "source/vendor/n4_retention.py": {
+      "bytes": 27898,
+      "sha256": "a48c195109cdcf7bc6a59d41111be12e1b5ae1c1b45aa4d32f49f83396287417"
+    },
+    "source/vendor/n4_return_pack.py": {
+      "bytes": 32272,
+      "sha256": "8ed2470ef0c2a978b06353e04f2d66fc90353ed16f91e287deb049d299b82174"
+    },
+    "source/vendor/n4_return_reader.py": {
+      "bytes": 11361,
+      "sha256": "c78d8eb561ba17fc47a5c0891a3e56b48d928df5dc3d5797bd1241946a4d6fa6"
+    },
+    "source/vendor/native_c0_client.py": {
+      "bytes": 13439,
+      "sha256": "1190eef338fe41929130711a5b1f99ce44930c4f865f40f8678dbce5b476f18c"
+    },
+    "source/vendor/native_weighted_adapter.py": {
+      "bytes": 11039,
+      "sha256": "8915865b13d071c65e08ba0b0fd895ef4b2593bb0fed2538508496cf50edb8f6"
+    },
+    "source/vendor/natural400_adaptive_actor_core.py": {
+      "bytes": 22581,
+      "sha256": "00c3dfd80215b152126b386a5ed52a8a154e5cc88cb6ff36220924e59d6679aa"
+    },
+    "source/vendor/natural400_common.py": {
+      "bytes": 1156,
+      "sha256": "93cfa8cc2da4a19aeeab2a8f9c4025a518aa79a8c5a5f62ce426c0ec10875e97"
+    },
+    "source/vendor/natural400_heads.py": {
+      "bytes": 4196,
+      "sha256": "5e38f2c8270d3a8a84257f40c154cfccca7f2d834f3814a295b1bcb80e52bdeb"
+    },
+    "source/vendor/natural400_input.py": {
+      "bytes": 4190,
+      "sha256": "ced51b28683a7510bbb725cb944d7845c04cd1e3abe2d4807762acf5bb848cff"
+    },
+    "source/vendor/natural400_kernel.py": {
+      "bytes": 3442,
+      "sha256": "f7171cf4b9306847ef5e479db904d18680c2fc1b74594a621b8ef496ed167422"
+    },
+    "source/vendor/natural400_learned_composed.py": {
+      "bytes": 4360,
+      "sha256": "450bf638677400a9f2197a900b213948e1d516925e8851352bc5ba9205f81a32"
+    },
+    "source/vendor/natural400_media.py": {
+      "bytes": 4464,
+      "sha256": "6502f99ab3550cf5741b5cce79f2a2ea2744d27285554356bc39fec592a0a8fe"
+    },
+    "source/vendor/natural400_objective_adaptive_actor_native.py": {
+      "bytes": 24358,
+      "sha256": "23b4fde3168831fb7bc8775109df65f269cc64ddd107d07e81c177adbf3f10cb"
+    },
+    "source/vendor/natural400_readout.py": {
+      "bytes": 3691,
+      "sha256": "5fe22d6e5ac0e063e6438e1fe96603457ca87334a9964cc129686204e5e3f86a"
+    },
+    "source/vendor/natural400_runtime.py": {
+      "bytes": 7450,
+      "sha256": "860a2b52090331176e5c2ee049f3ea592a870c0458c6002eb22eff4dc0a1f328"
+    },
+    "source/vendor/natural400_terminal.py": {
+      "bytes": 18422,
+      "sha256": "9b7f03c8f91084f4258869e42d1773279278ade9687573f50866ca52a7c054d0"
+    },
+    "source/vendor/ndu_weighted_driver.py": {
+      "bytes": 16665,
+      "sha256": "12ac94cab9321c63c553d930e0962def3068386294599b066e7791bf96e7f4fd"
+    },
+    "source/vendor/neural_media_codecs.py": {
+      "bytes": 7793,
+      "sha256": "434853f1eee07fc0e66006516c7370045c3c4de9a62600c099bacefb773e744f"
+    },
+    "source/vendor/qvi_batch.py": {
+      "bytes": 15187,
+      "sha256": "40bb9a0d9de91a45b35a3cefd34e43e1b31c93cf9036fe9a6a2bbbad7331c7ca"
+    },
+    "source/vendor/tb2_alignment.py": {
+      "bytes": 2833,
+      "sha256": "145983ad5e4403071187a3aaea43873e6857adc66f63bbf9f292cf35b3034143"
+    },
+    "source/vendor/text_block.py": {
+      "bytes": 14062,
+      "sha256": "ae5e55ef4de77990d876cbff7a4fc4a4194707f6e5d3c8cea3a212757ef84ff2"
+    }
+  },
+  "git_mutations": 0,
+  "inherited_exact_members": 56,
+  "normal_starts": 0,
+  "operator_release_keys": [
+    "independent_readback_admission",
+    "installer_local_validation_reads",
+    "new_private_body_reads_by_this_admission",
+    "operator_ledger",
+    "scientific_target_release_has_not_occurred",
+    "source_descriptor_full_returns",
+    "source_target_full_returns",
+    "stage_A_job_id"
+  ],
+  "packet_original": {
+    "bytes": 997598,
+    "sha256": "a89e91d61ad8b4a2057d23fed335fd3e36ed6fd5871f696bba25f0a73914004c"
+  },
+  "packet_revision": {
+    "bytes": 1003583,
+    "sha256": "f9a2f30bba27b1fa80353e356982b99f25bb0064bda292e2f4425729781bcd09"
+  },
+  "passed": true,
+  "permitted_template_substitutions": {
+    "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1",
+    "b8c9f7f0ff04891a44f274d8d361c01984fae47c31579ad01f9e6934b5e6358d": "d0001b60af78ef8d1a6e1d873a191f8616f9c83ae0136856d89c3652263c2850",
+    "b9ab04d660a3a272626adaba7bc8b04e310411c5268c9c3fdca9ddfd1b04f170": "a3d11635ba4ee2fc25188077261f2dbe46e30762166a4d5b5be749fc277475dd",
+    "f901d3b5bfd7dd988e20b2ae0dedd678b570dd07e3614a6ff50851cb3f0c4475": "170f1026b7e7536d9c94f4845b9f505fbb830b0cc36dae12658a37cf2b9aae2d",
+    "ndu-modal4-stage-a-first-29c21622-20261226-v2": "ndu-modal4-stage-a-first-29c21622-20261226-v2r1",
+    "ndu-modal4-stage-a-readback-first-29c21622-20261226-v2": "ndu-modal4-stage-a-readback-first-29c21622-20261226-v2r1",
+    "ndu-modal4-stage-b-first-29c21622-20261226-v2": "ndu-modal4-stage-b-first-29c21622-20261226-v2r1"
+  },
+  "requests": {
+    "A": {
+      "executor_manifest_sha256": "a3d11635ba4ee2fc25188077261f2dbe46e30762166a4d5b5be749fc277475dd",
+      "key": "ndu-modal4-stage-a-first-29c21622-20261226-v2r1",
+      "normal_seconds": 900,
+      "output": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/first_generation_q1",
+      "source_manifest_sha256": "d0001b60af78ef8d1a6e1d873a191f8616f9c83ae0136856d89c3652263c2850"
+    },
+    "B": {
+      "executor_manifest_sha256": "a3d11635ba4ee2fc25188077261f2dbe46e30762166a4d5b5be749fc277475dd",
+      "key": "ndu-modal4-stage-b-first-29c21622-20261226-v2r1",
+      "normal_seconds": 1470,
+      "output": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/first_training_q1",
+      "source_manifest_sha256": "d0001b60af78ef8d1a6e1d873a191f8616f9c83ae0136856d89c3652263c2850"
+    },
+    "R": {
+      "executor_manifest_sha256": "a3d11635ba4ee2fc25188077261f2dbe46e30762166a4d5b5be749fc277475dd",
+      "key": "ndu-modal4-stage-a-readback-first-29c21622-20261226-v2r1",
+      "normal_seconds": 600,
+      "output": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/first_generation_readback_q1",
+      "source_manifest_sha256": "d0001b60af78ef8d1a6e1d873a191f8616f9c83ae0136856d89c3652263c2850"
+    }
+  },
+  "schema": "repo-audit.modal4.wrapper-revision-identities.v1",
+  "scientific_calls": 0,
+  "source_manifest": {
+    "bytes": 11327,
+    "sha256": "d0001b60af78ef8d1a6e1d873a191f8616f9c83ae0136856d89c3652263c2850"
+  },
+  "target_or_payload_reads": 0,
+  "template_exact_changes": {
+    "OPERATOR_AFTER_A_R_TARGET_RELEASE.template.json": [
+      {
+        "new": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/private_after_A_R/02/TARGET_RETURN.json",
+        "old": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2/private_after_A_R/02/TARGET_RETURN.json",
+        "path": "/files/0/destination_file/path"
+      },
+      {
+        "new": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/normal_target_release/destination_0_-1.tool.json",
+        "old": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2/normal_target_release/destination_0_-1.tool.json",
+        "path": "/files/0/destination_return_original/path"
+      },
+      {
+        "new": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/normal_target_release/source_0_-1.tool.json",
+        "old": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2/normal_target_release/source_0_-1.tool.json",
+        "path": "/files/0/source_return_original/path"
+      },
+      {
+        "new": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/private_after_A_R/02/targets/0.raw",
+        "old": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2/private_after_A_R/02/targets/0.raw",
+        "path": "/files/1/destination_file/path"
+      },
+      {
+        "new": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/normal_target_release/destination_0_0.tool.json",
+        "old": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2/normal_target_release/destination_0_0.tool.json",
+        "path": "/files/1/destination_return_original/path"
+      },
+      {
+        "new": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/normal_target_release/source_0_0.tool.json",
+        "old": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2/normal_target_release/source_0_0.tool.json",
+        "path": "/files/1/source_return_original/path"
+      },
+      {
+        "new": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/private_after_A_R/02/targets/1.raw",
+        "old": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2/private_after_A_R/02/targets/1.raw",
+        "path": "/files/2/destination_file/path"
+      },
+      {
+        "new": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/normal_target_release/destination_0_1.tool.json",
+        "old": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2/normal_target_release/destination_0_1.tool.json",
+        "path": "/files/2/destination_return_original/path"
+      },
+      {
+        "new": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/normal_target_release/source_0_1.tool.json",
+        "old": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2/normal_target_release/source_0_1.tool.json",
+        "path": "/files/2/source_return_original/path"
+      },
+      {
+        "new": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/private_after_A_R/02/targets/2.raw",
+        "old": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2/private_after_A_R/02/targets/2.raw",
+        "path": "/files/3/destination_file/path"
+      },
+      {
+        "new": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/normal_target_release/destination_0_2.tool.json",
+        "old": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2/normal_target_release/destination_0_2.tool.json",
+        "path": "/files/3/destination_return_original/path"
+      },
+      {
+        "new": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/normal_target_release/source_0_2.tool.json",
+        "old": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2/normal_target_release/source_0_2.tool.json",
+        "path": "/files/3/source_return_original/path"
+      },
+      {
+        "new": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/private_after_A_R/02/targets/3.raw",
+        "old": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2/private_after_A_R/02/targets/3.raw",
+        "path": "/files/4/destination_file/path"
+      },
+      {
+        "new": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/normal_target_release/destination_0_3.tool.json",
+        "old": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2/normal_target_release/destination_0_3.tool.json",
+        "path": "/files/4/destination_return_original/path"
+      },
+      {
+        "new": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/normal_target_release/source_0_3.tool.json",
+        "old": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2/normal_target_release/source_0_3.tool.json",
+        "path": "/files/4/source_return_original/path"
+      },
+      {
+        "new": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/private_after_A_R/03/TARGET_RETURN.json",
+        "old": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2/private_after_A_R/03/TARGET_RETURN.json",
+        "path": "/files/5/destination_file/path"
+      },
+      {
+        "new": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/normal_target_release/destination_1_-1.tool.json",
+        "old": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2/normal_target_release/destination_1_-1.tool.json",
+        "path": "/files/5/destination_return_original/path"
+      },
+      {
+        "new": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/normal_target_release/source_1_-1.tool.json",
+        "old": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2/normal_target_release/source_1_-1.tool.json",
+        "path": "/files/5/source_return_original/path"
+      },
+      {
+        "new": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/private_after_A_R/03/targets/0.raw",
+        "old": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2/private_after_A_R/03/targets/0.raw",
+        "path": "/files/6/destination_file/path"
+      },
+      {
+        "new": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/normal_target_release/destination_1_0.tool.json",
+        "old": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2/normal_target_release/destination_1_0.tool.json",
+        "path": "/files/6/destination_return_original/path"
+      },
+      {
+        "new": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/normal_target_release/source_1_0.tool.json",
+        "old": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2/normal_target_release/source_1_0.tool.json",
+        "path": "/files/6/source_return_original/path"
+      },
+      {
+        "new": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/private_after_A_R/03/targets/1.raw",
+        "old": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2/private_after_A_R/03/targets/1.raw",
+        "path": "/files/7/destination_file/path"
+      },
+      {
+        "new": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/normal_target_release/destination_1_1.tool.json",
+        "old": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2/normal_target_release/destination_1_1.tool.json",
+        "path": "/files/7/destination_return_original/path"
+      },
+      {
+        "new": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/normal_target_release/source_1_1.tool.json",
+        "old": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2/normal_target_release/source_1_1.tool.json",
+        "path": "/files/7/source_return_original/path"
+      },
+      {
+        "new": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/private_after_A_R/03/targets/2.raw",
+        "old": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2/private_after_A_R/03/targets/2.raw",
+        "path": "/files/8/destination_file/path"
+      },
+      {
+        "new": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/normal_target_release/destination_1_2.tool.json",
+        "old": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2/normal_target_release/destination_1_2.tool.json",
+        "path": "/files/8/destination_return_original/path"
+      },
+      {
+        "new": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/normal_target_release/source_1_2.tool.json",
+        "old": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2/normal_target_release/source_1_2.tool.json",
+        "path": "/files/8/source_return_original/path"
+      },
+      {
+        "new": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/private_after_A_R/03/targets/3.raw",
+        "old": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2/private_after_A_R/03/targets/3.raw",
+        "path": "/files/9/destination_file/path"
+      },
+      {
+        "new": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/normal_target_release/destination_1_3.tool.json",
+        "old": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2/normal_target_release/destination_1_3.tool.json",
+        "path": "/files/9/destination_return_original/path"
+      },
+      {
+        "new": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/normal_target_release/source_1_3.tool.json",
+        "old": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2/normal_target_release/source_1_3.tool.json",
+        "path": "/files/9/source_return_original/path"
+      },
+      {
+        "new": "d0001b60af78ef8d1a6e1d873a191f8616f9c83ae0136856d89c3652263c2850",
+        "old": "b8c9f7f0ff04891a44f274d8d361c01984fae47c31579ad01f9e6934b5e6358d",
+        "path": "/source_manifest_sha256"
+      }
+    ],
+    "PENDING_NORMAL_REQUEST_A.json": [
+      {
+        "new": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/execution/execute_modal4.py",
+        "old": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2/execution/execute_modal4.py",
+        "path": "/args/2"
+      },
+      {
+        "new": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/source",
+        "old": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2/source",
+        "path": "/args/6"
+      },
+      {
+        "new": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/first_generation_q1",
+        "old": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2/first_generation_q1",
+        "path": "/args/8"
+      },
+      {
+        "new": "d0001b60af78ef8d1a6e1d873a191f8616f9c83ae0136856d89c3652263c2850",
+        "old": "b8c9f7f0ff04891a44f274d8d361c01984fae47c31579ad01f9e6934b5e6358d",
+        "path": "/args/10"
+      },
+      {
+        "new": "a3d11635ba4ee2fc25188077261f2dbe46e30762166a4d5b5be749fc277475dd",
+        "old": "b9ab04d660a3a272626adaba7bc8b04e310411c5268c9c3fdca9ddfd1b04f170",
+        "path": "/args/12"
+      },
+      {
+        "new": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/ROOT_PUBLICATION_A.json",
+        "old": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2/ROOT_PUBLICATION_A.json",
+        "path": "/args/16"
+      },
+      {
+        "new": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/ROOT_PUBLIC_INPUT_BINDING.json",
+        "old": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2/ROOT_PUBLIC_INPUT_BINDING.json",
+        "path": "/args/20"
+      },
+      {
+        "new": "170f1026b7e7536d9c94f4845b9f505fbb830b0cc36dae12658a37cf2b9aae2d",
+        "old": "f901d3b5bfd7dd988e20b2ae0dedd678b570dd07e3614a6ff50851cb3f0c4475",
+        "path": "/args/22"
+      },
+      {
+        "new": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1",
+        "old": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2",
+        "path": "/cwd"
+      },
+      {
+        "new": "ndu-modal4-stage-a-first-29c21622-20261226-v2r1",
+        "old": "ndu-modal4-stage-a-first-29c21622-20261226-v2",
+        "path": "/idempotency_key"
+      }
+    ],
+    "PENDING_NORMAL_REQUEST_B.json": [
+      {
+        "new": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/execution/execute_modal4.py",
+        "old": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2/execution/execute_modal4.py",
+        "path": "/args/2"
+      },
+      {
+        "new": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/source",
+        "old": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2/source",
+        "path": "/args/6"
+      },
+      {
+        "new": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/first_training_q1",
+        "old": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2/first_training_q1",
+        "path": "/args/8"
+      },
+      {
+        "new": "d0001b60af78ef8d1a6e1d873a191f8616f9c83ae0136856d89c3652263c2850",
+        "old": "b8c9f7f0ff04891a44f274d8d361c01984fae47c31579ad01f9e6934b5e6358d",
+        "path": "/args/10"
+      },
+      {
+        "new": "a3d11635ba4ee2fc25188077261f2dbe46e30762166a4d5b5be749fc277475dd",
+        "old": "b9ab04d660a3a272626adaba7bc8b04e310411c5268c9c3fdca9ddfd1b04f170",
+        "path": "/args/12"
+      },
+      {
+        "new": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/ROOT_PUBLICATION_B.json",
+        "old": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2/ROOT_PUBLICATION_B.json",
+        "path": "/args/16"
+      },
+      {
+        "new": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/ROOT_STAGE_B_INPUT_BINDING.json",
+        "old": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2/ROOT_STAGE_B_INPUT_BINDING.json",
+        "path": "/args/20"
+      },
+      {
+        "new": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1",
+        "old": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2",
+        "path": "/cwd"
+      },
+      {
+        "new": "ndu-modal4-stage-b-first-29c21622-20261226-v2r1",
+        "old": "ndu-modal4-stage-b-first-29c21622-20261226-v2",
+        "path": "/idempotency_key"
+      }
+    ],
+    "PENDING_NORMAL_REQUEST_R.json": [
+      {
+        "new": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/execution/verify_stage_a.py",
+        "old": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2/execution/verify_stage_a.py",
+        "path": "/args/2"
+      },
+      {
+        "new": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/source",
+        "old": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2/source",
+        "path": "/args/4"
+      },
+      {
+        "new": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/first_generation_readback_q1",
+        "old": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2/first_generation_readback_q1",
+        "path": "/args/6"
+      },
+      {
+        "new": "d0001b60af78ef8d1a6e1d873a191f8616f9c83ae0136856d89c3652263c2850",
+        "old": "b8c9f7f0ff04891a44f274d8d361c01984fae47c31579ad01f9e6934b5e6358d",
+        "path": "/args/8"
+      },
+      {
+        "new": "a3d11635ba4ee2fc25188077261f2dbe46e30762166a4d5b5be749fc277475dd",
+        "old": "b9ab04d660a3a272626adaba7bc8b04e310411c5268c9c3fdca9ddfd1b04f170",
+        "path": "/args/10"
+      },
+      {
+        "new": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/ROOT_PUBLICATION_R.json",
+        "old": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2/ROOT_PUBLICATION_R.json",
+        "path": "/args/14"
+      },
+      {
+        "new": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/ROOT_STAGE_A_READBACK_BINDING.json",
+        "old": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2/ROOT_STAGE_A_READBACK_BINDING.json",
+        "path": "/args/18"
+      },
+      {
+        "new": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1",
+        "old": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2",
+        "path": "/cwd"
+      },
+      {
+        "new": "ndu-modal4-stage-a-readback-first-29c21622-20261226-v2r1",
+        "old": "ndu-modal4-stage-a-readback-first-29c21622-20261226-v2",
+        "path": "/idempotency_key"
+      }
+    ],
+    "ROOT_PUBLICATION_A.template.json": [
+      {
+        "new": "a3d11635ba4ee2fc25188077261f2dbe46e30762166a4d5b5be749fc277475dd",
+        "old": "b9ab04d660a3a272626adaba7bc8b04e310411c5268c9c3fdca9ddfd1b04f170",
+        "path": "/executor_manifest_sha256"
+      },
+      {
+        "new": "d0001b60af78ef8d1a6e1d873a191f8616f9c83ae0136856d89c3652263c2850",
+        "old": "b8c9f7f0ff04891a44f274d8d361c01984fae47c31579ad01f9e6934b5e6358d",
+        "path": "/source_manifest_sha256"
+      }
+    ],
+    "ROOT_PUBLICATION_B.template.json": [
+      {
+        "new": "a3d11635ba4ee2fc25188077261f2dbe46e30762166a4d5b5be749fc277475dd",
+        "old": "b9ab04d660a3a272626adaba7bc8b04e310411c5268c9c3fdca9ddfd1b04f170",
+        "path": "/executor_manifest_sha256"
+      },
+      {
+        "new": "d0001b60af78ef8d1a6e1d873a191f8616f9c83ae0136856d89c3652263c2850",
+        "old": "b8c9f7f0ff04891a44f274d8d361c01984fae47c31579ad01f9e6934b5e6358d",
+        "path": "/source_manifest_sha256"
+      }
+    ],
+    "ROOT_PUBLICATION_R.template.json": [
+      {
+        "new": "a3d11635ba4ee2fc25188077261f2dbe46e30762166a4d5b5be749fc277475dd",
+        "old": "b9ab04d660a3a272626adaba7bc8b04e310411c5268c9c3fdca9ddfd1b04f170",
+        "path": "/executor_manifest_sha256"
+      },
+      {
+        "new": "d0001b60af78ef8d1a6e1d873a191f8616f9c83ae0136856d89c3652263c2850",
+        "old": "b8c9f7f0ff04891a44f274d8d361c01984fae47c31579ad01f9e6934b5e6358d",
+        "path": "/source_manifest_sha256"
+      }
+    ],
+    "ROOT_PUBLIC_INPUT_BINDING.proposed.json": [
+      {
+        "new": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/source/bindings/ROOT_PUBLIC_INPUT_REVIEW.original.json",
+        "old": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2/source/bindings/ROOT_PUBLIC_INPUT_REVIEW.original.json",
+        "path": "/public_preparation/record/path"
+      },
+      {
+        "new": "d0001b60af78ef8d1a6e1d873a191f8616f9c83ae0136856d89c3652263c2850",
+        "old": "b8c9f7f0ff04891a44f274d8d361c01984fae47c31579ad01f9e6934b5e6358d",
+        "path": "/source_manifest_sha256"
+      }
+    ],
+    "ROOT_STAGE_A_READBACK_BINDING.template.json": [
+      {
+        "new": "a3d11635ba4ee2fc25188077261f2dbe46e30762166a4d5b5be749fc277475dd",
+        "old": "b9ab04d660a3a272626adaba7bc8b04e310411c5268c9c3fdca9ddfd1b04f170",
+        "path": "/executor_manifest_sha256"
+      },
+      {
+        "new": "d0001b60af78ef8d1a6e1d873a191f8616f9c83ae0136856d89c3652263c2850",
+        "old": "b8c9f7f0ff04891a44f274d8d361c01984fae47c31579ad01f9e6934b5e6358d",
+        "path": "/source_manifest_sha256"
+      },
+      {
+        "new": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/first_generation_q1/control.original.zip",
+        "old": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2/first_generation_q1/control.original.zip",
+        "path": "/stage_A/control_archive/path"
+      },
+      {
+        "new": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/normal_A/LOGS.original.json",
+        "old": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2/normal_A/LOGS.original.json",
+        "path": "/stage_A/normal_originals/logs/path"
+      },
+      {
+        "new": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/normal_A/REQUEST.original.json",
+        "old": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2/normal_A/REQUEST.original.json",
+        "path": "/stage_A/normal_originals/request/path"
+      },
+      {
+        "new": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/normal_A/START.original.json",
+        "old": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2/normal_A/START.original.json",
+        "path": "/stage_A/normal_originals/start/path"
+      },
+      {
+        "new": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/normal_A/STATUS.original.json",
+        "old": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2/normal_A/STATUS.original.json",
+        "path": "/stage_A/normal_originals/status/path"
+      },
+      {
+        "new": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/first_generation_q1/OUTER_RECEIPT.json",
+        "old": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2/first_generation_q1/OUTER_RECEIPT.json",
+        "path": "/stage_A/outer_receipt/path"
+      },
+      {
+        "new": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/first_generation_q1/science/RESULT.json",
+        "old": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2/first_generation_q1/science/RESULT.json",
+        "path": "/stage_A/result/path"
+      },
+      {
+        "new": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/first_generation_q1",
+        "old": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2/first_generation_q1",
+        "path": "/stage_A/root"
+      },
+      {
+        "new": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/first_generation_q1/science.original.zip",
+        "old": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2/first_generation_q1/science.original.zip",
+        "path": "/stage_A/science_archive/path"
+      },
+      {
+        "new": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/first_generation_q1/control/science.RECEIPT.json",
+        "old": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2/first_generation_q1/control/science.RECEIPT.json",
+        "path": "/stage_A/science_receipt/path"
+      }
+    ],
+    "ROOT_STAGE_B_INPUT_BINDING.template.json": [
+      {
+        "new": "a3d11635ba4ee2fc25188077261f2dbe46e30762166a4d5b5be749fc277475dd",
+        "old": "b9ab04d660a3a272626adaba7bc8b04e310411c5268c9c3fdca9ddfd1b04f170",
+        "path": "/executor_manifest_sha256"
+      },
+      {
+        "new": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/first_generation_readback_q1.original.zip",
+        "old": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2/first_generation_readback_q1.original.zip",
+        "path": "/independent_A_readback/archive/path"
+      },
+      {
+        "new": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/normal_R/LOGS.original.json",
+        "old": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2/normal_R/LOGS.original.json",
+        "path": "/independent_A_readback/normal_originals/logs/path"
+      },
+      {
+        "new": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/normal_R/REQUEST.original.json",
+        "old": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2/normal_R/REQUEST.original.json",
+        "path": "/independent_A_readback/normal_originals/request/path"
+      },
+      {
+        "new": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/normal_R/START.original.json",
+        "old": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2/normal_R/START.original.json",
+        "path": "/independent_A_readback/normal_originals/start/path"
+      },
+      {
+        "new": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/normal_R/STATUS.original.json",
+        "old": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2/normal_R/STATUS.original.json",
+        "path": "/independent_A_readback/normal_originals/status/path"
+      },
+      {
+        "new": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/first_generation_readback_q1.RECEIPT.json",
+        "old": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2/first_generation_readback_q1.RECEIPT.json",
+        "path": "/independent_A_readback/receipt/path"
+      },
+      {
+        "new": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/first_generation_readback_q1/RESULT.json",
+        "old": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2/first_generation_readback_q1/RESULT.json",
+        "path": "/independent_A_readback/result/path"
+      },
+      {
+        "new": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/first_generation_readback_q1",
+        "old": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2/first_generation_readback_q1",
+        "path": "/independent_A_readback/root"
+      },
+      {
+        "new": "d0001b60af78ef8d1a6e1d873a191f8616f9c83ae0136856d89c3652263c2850",
+        "old": "b8c9f7f0ff04891a44f274d8d361c01984fae47c31579ad01f9e6934b5e6358d",
+        "path": "/source_manifest_sha256"
+      },
+      {
+        "new": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/first_generation_q1/control.original.zip",
+        "old": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2/first_generation_q1/control.original.zip",
+        "path": "/stage_A/control_archive/path"
+      },
+      {
+        "new": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/normal_A/LOGS.original.json",
+        "old": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2/normal_A/LOGS.original.json",
+        "path": "/stage_A/normal_originals/logs/path"
+      },
+      {
+        "new": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/normal_A/REQUEST.original.json",
+        "old": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2/normal_A/REQUEST.original.json",
+        "path": "/stage_A/normal_originals/request/path"
+      },
+      {
+        "new": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/normal_A/START.original.json",
+        "old": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2/normal_A/START.original.json",
+        "path": "/stage_A/normal_originals/start/path"
+      },
+      {
+        "new": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/normal_A/STATUS.original.json",
+        "old": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2/normal_A/STATUS.original.json",
+        "path": "/stage_A/normal_originals/status/path"
+      },
+      {
+        "new": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/first_generation_q1/OUTER_RECEIPT.json",
+        "old": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2/first_generation_q1/OUTER_RECEIPT.json",
+        "path": "/stage_A/outer_receipt/path"
+      },
+      {
+        "new": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/first_generation_q1/science/RESULT.json",
+        "old": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2/first_generation_q1/science/RESULT.json",
+        "path": "/stage_A/result/path"
+      },
+      {
+        "new": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/first_generation_q1",
+        "old": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2/first_generation_q1",
+        "path": "/stage_A/root"
+      },
+      {
+        "new": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/first_generation_q1/science.original.zip",
+        "old": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2/first_generation_q1/science.original.zip",
+        "path": "/stage_A/science_archive/path"
+      },
+      {
+        "new": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/first_generation_q1/control/science.RECEIPT.json",
+        "old": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2/first_generation_q1/control/science.RECEIPT.json",
+        "path": "/stage_A/science_receipt/path"
+      },
+      {
+        "new": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/OPERATOR_TARGET_RELEASE.json",
+        "old": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2/OPERATOR_TARGET_RELEASE.json",
+        "path": "/target_release/operator_ledger/path"
+      },
+      {
+        "new": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/private_after_A_R/02/TARGET_RETURN.json",
+        "old": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2/private_after_A_R/02/TARGET_RETURN.json",
+        "path": "/target_release/rows/0/descriptor/path"
+      },
+      {
+        "new": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/private_after_A_R/02",
+        "old": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2/private_after_A_R/02",
+        "path": "/target_release/rows/0/files_root"
+      },
+      {
+        "new": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/private_after_A_R/03/TARGET_RETURN.json",
+        "old": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2/private_after_A_R/03/TARGET_RETURN.json",
+        "path": "/target_release/rows/1/descriptor/path"
+      },
+      {
+        "new": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/private_after_A_R/03",
+        "old": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2/private_after_A_R/03",
+        "path": "/target_release/rows/1/files_root"
+      }
+    ]
+  },
+  "templates": {
+    "OPERATOR_AFTER_A_R_TARGET_RELEASE.template.json": {
+      "bytes": 13799,
+      "sha256": "c3462e7034c889ecd8e957fa4e4ae1a76f58255be104575a4013f544072cd5d5"
+    },
+    "PENDING_NORMAL_REQUEST_A.json": {
+      "bytes": 1590,
+      "sha256": "56b53afc5927a670518215bdff67c88a7cecb91468770f13164cfe650d3df199"
+    },
+    "PENDING_NORMAL_REQUEST_B.json": {
+      "bytes": 1561,
+      "sha256": "ed4fb52f4b0f78eca7b42e756dcc20238e5ffc2c9d19b3fa87547ecc02407d3b"
+    },
+    "PENDING_NORMAL_REQUEST_R.json": {
+      "bytes": 1559,
+      "sha256": "a97962d26933af688ba3d36c2824e5ef91a99d2af31bdd6205ef8eae0d099a56"
+    },
+    "ROOT_PUBLICATION_A.template.json": {
+      "bytes": 877,
+      "sha256": "c7d23f2bb805e62de1185fa4deb39098fdce2045ee9aef4fd5ae4490bebd05c3"
+    },
+    "ROOT_PUBLICATION_B.template.json": {
+      "bytes": 1192,
+      "sha256": "5de6886f3baa8e9caef60f9cf4719ff6badba37850ce8a770ea37a410db2799c"
+    },
+    "ROOT_PUBLICATION_R.template.json": {
+      "bytes": 610,
+      "sha256": "bcdb66ce0292d9497cfc5b5caf3b4b9c8affe3a839c778e7dcb990403fe67fd1"
+    },
+    "ROOT_PUBLIC_INPUT_BINDING.proposed.json": {
+      "bytes": 6220,
+      "sha256": "170f1026b7e7536d9c94f4845b9f505fbb830b0cc36dae12658a37cf2b9aae2d"
+    },
+    "ROOT_STAGE_A_READBACK_BINDING.template.json": {
+      "bytes": 2683,
+      "sha256": "528cba398b7b438b92338186937642807f8d98eb30f41c0cd2aa0fe74004d1e6"
+    },
+    "ROOT_STAGE_B_INPUT_BINDING.template.json": {
+      "bytes": 5807,
+      "sha256": "2d67abde8da717399259390407b2b534e90c9dfb80f26a5783f6bf1ea280bfd9"
+    }
+  },
+  "unchanged_members": [
+    "execution/actor72_io.py",
+    "execution/execute_modal4.py",
+    "execution/mm4_archive.py",
+    "execution/mm4_success.py",
+    "source/INHERITANCE_PINS.json",
+    "source/PROTOCOL.json",
+    "source/bindings/EMBEDDING_MANIFEST.original.json",
+    "source/bindings/ENVIRONMENT_LOCK.json",
+    "source/bindings/EXPOSURE_BINDING.original.json",
+    "source/bindings/NATIVE_ORIGIN.json",
+    "source/bindings/OBSERVED_MANIFEST.original.json",
+    "source/bindings/ORIGINAL_T_FEE_CONTRACT.txt",
+    "source/bindings/PRIVATE_DESCRIPTOR_ADMISSION.original.json",
+    "source/bindings/PRIVATE_SOURCE_BINDING.metadata.json",
+    "source/bindings/ROOT_PUBLIC_INPUT_REVIEW.original.json",
+    "source/core/modal_actuators.py",
+    "source/core/modal_error_contract.py",
+    "source/core/modal_execution.py",
+    "source/core/modal_finite_objective.py",
+    "source/core/modal_finite_table.py",
+    "source/core/modal_native_adapter.py",
+    "source/core/modal_path_budget.py",
+    "source/core/modal_proposals.py",
+    "source/core/modal_recording.py",
+    "source/core/modal_study.py",
+    "source/core/visible_modal_critic.py",
+    "source/research/mm4_contract.py",
+    "source/research/mm4_direct.py",
+    "source/research/mm4_direction_math.py",
+    "source/research/mm4_fees.py",
+    "source/research/mm4_inputs.py",
+    "source/research/mm4_phase_control.py",
+    "source/research/mm4_restore.py",
+    "source/research/mm4_result.py",
+    "source/research/mm4_stage_a.py",
+    "source/research/mm4_target_cache.py",
+    "source/research/mm4_training.py",
+    "source/runner/CLASS_REGISTRY.json",
+    "source/runner/mm4_archive.py",
+    "source/runner/mm4_artifacts.py",
+    "source/runner/mm4_environment.py",
+    "source/runner/mm4_public.py",
+    "source/runner/mm4_readback.py",
+    "source/runner/mm4_recording.py",
+    "source/runner/mm4_typed.py",
+    "source/runner/run_modal4.py",
+    "source/vendor/a72g_typed.py",
+    "source/vendor/actor72_io.py",
+    "source/vendor/actor72_support.py",
+    "source/vendor/hcsn_weighted_adapter.py",
+    "source/vendor/initial_walsh_field.py",
+    "source/vendor/learned_mass_readout.py",
+    "source/vendor/memory_codec.py",
+    "source/vendor/n4_fraction.py",
+    "source/vendor/n4_retention.py",
+    "source/vendor/n4_return_pack.py",
+    "source/vendor/n4_return_reader.py",
+    "source/vendor/native_c0_client.py",
+    "source/vendor/native_weighted_adapter.py",
+    "source/vendor/natural400_adaptive_actor_core.py",
+    "source/vendor/natural400_common.py",
+    "source/vendor/natural400_heads.py",
+    "source/vendor/natural400_input.py",
+    "source/vendor/natural400_kernel.py",
+    "source/vendor/natural400_learned_composed.py",
+    "source/vendor/natural400_media.py",
+    "source/vendor/natural400_objective_adaptive_actor_native.py",
+    "source/vendor/natural400_readout.py",
+    "source/vendor/natural400_runtime.py",
+    "source/vendor/natural400_terminal.py",
+    "source/vendor/ndu_weighted_driver.py",
+    "source/vendor/neural_media_codecs.py",
+    "source/vendor/qvi_batch.py",
+    "source/vendor/tb2_alignment.py",
+    "source/vendor/text_block.py"
+  ]
+}

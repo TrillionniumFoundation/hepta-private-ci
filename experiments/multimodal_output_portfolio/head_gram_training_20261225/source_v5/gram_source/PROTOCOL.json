@@ -1,0 +1,189 @@
+{
+  "schema": "hepta.head-gram-box-qp.protocol.v3",
+  "status": "source_only_no_scientific_execution",
+  "scope": "finite exact local QP qualification; no neural training or retained-input diagnosis",
+  "basis": {
+    "geometry_commit": "49cac42b379dff4b82b4efd0e770ed88d3cb7f3d",
+    "head_training_commit": "3391ae7a6b68a5fb95dc193a25498b4149265d59"
+  },
+  "problem": {
+    "dimensions_max": 9,
+    "constraints_max": 26,
+    "origin_feasible": true,
+    "H_exact_symmetric_positive_definite": true,
+    "ridge": "1/64",
+    "trust": "1/2",
+    "head_rows": 9,
+    "head_columns": 42,
+    "visible_rows": [
+      2,
+      4
+    ],
+    "original_weight_box": [
+      "-1",
+      "1"
+    ],
+    "original_bias_box": [
+      "-2",
+      "2"
+    ],
+    "proposal_steps": [
+      "1/2",
+      "1/4",
+      "1/8"
+    ],
+    "input_semantics": "Fraction or exact dyadic canonical retained binary64 words; not a NumPy whole-graph enclosure",
+    "rational_output": "numerator_hex/denominator_hex"
+  },
+  "algorithm": {
+    "type": "feasible exact active set",
+    "initial_active": "independent zero-slack rows in original index order",
+    "negative_multiplier_removal": "lowest original index",
+    "blocking_tie": "lowest original index",
+    "iteration_cap_per_column": 128,
+    "cycle_detection": true,
+    "success": "full exact primal-dual stationarity/complementarity/KKT",
+    "failure_is_not_zero_or_stationarity": true
+  },
+  "arithmetic_limits": {
+    "integer_bits": 16384,
+    "per_column_arithmetic_attempts": 2000000,
+    "complete_head_arithmetic_attempts": 16000000,
+    "qualification_arithmetic_attempts": 20000000,
+    "operations_counted": [
+      "add",
+      "subtract",
+      "multiply",
+      "divide"
+    ],
+    "reference_counters_separate": true,
+    "fixture_construction_and_serialization_in_total_wall": true,
+    "refusal_counter_semantics": "The attempted arithmetic counter increments before rejection; cap+1 is an observed rejected attempt, not an executed arithmetic operation.",
+    "reference_count_scope": "REF_COUNTS covers only calls through qp_face_reference add/sub/mul/div wrappers (including wrapped dot/total). Direct Fraction subtraction/multiplication in known_check and fixture construction are not included; all computation remains inside the unchanged actual CPU/wall limits."
+  },
+  "qualification": {
+    "fixed_cases": 49,
+    "small_all_face_cases": 12,
+    "independent_face_attempts": 213,
+    "known_nine_dimensional_cases": 7,
+    "head_batches": 2,
+    "head_columns": 84,
+    "successful_column_solves": 103,
+    "conversion_cases": 1,
+    "conversion_coordinates": 378,
+    "candidate_rejection_cases": 2,
+    "invalid_cases": 16,
+    "resource_cases": 7,
+    "independent_reference": "complete n<=3 active-face stationary enumeration using determinant/Cramer; independent known KKT witnesses in n=9",
+    "extra_forward_calls": 0,
+    "old_data_reads": 0,
+    "training_updates": 0,
+    "consumer_refusal_cases": 2,
+    "original_46_cases_retained": true,
+    "consumer_refusals": [
+      "all 42 column directions and the aggregate coherently replaced by zero while the original nonzero-gradient Problems remain",
+      "Geometry.gradient and all Problems/directions/multipliers coherently replaced by a zero-gradient KKT instance, but the separately supplied original request remains unchanged"
+    ],
+    "complete_head_fixture_visible_rows": [
+      4,
+      4
+    ],
+    "two_row_scope": "lower-level known nine-dimensional fixtures, not an additional complete 42-column head fixture",
+    "v2_48_cases_retained": true,
+    "additional_resource_case": {
+      "name": "head_weight_sum_bits",
+      "p": "2^16382 - 1",
+      "q": "2^16382 + 1",
+      "weights": [
+        "1/(2p)",
+        "1/(2q)",
+        "(p-1)/(2p)",
+        "(q-1)/(2q)"
+      ],
+      "every_input_integer_bits_at_most": 16384,
+      "first_two_sum": "2^16382/(p*q)",
+      "first_two_sum_denominator_bits": 32764,
+      "expected_boundary": "Second counted addition executes and its resulting Fraction is rejected by the bit check; no column or binary64-word parsing has started.",
+      "expected_arithmetic_attempts": 2,
+      "expected_columns_started": 0,
+      "expected_float_parses": 0,
+      "local_limits_equal_original_limits": true
+    },
+    "existing_head_zero_cap_strengthening": "First counted weight-sum addition attempt is refused before performing arithmetic; zero columns and zero binary64-word parses."
+  },
+  "conversion": {
+    "canonical_finite_hex": true,
+    "preserve_signed_zero_words": true,
+    "nonzero_underflow": "direction_not_representable",
+    "rounded_candidate_identity": "candidate_collapsed",
+    "post_projection_box_and_exact_saved_X_trust": true,
+    "all_candidate_return_records_before_assert": true
+  },
+  "runtime": {
+    "host": "rog",
+    "python_version": "3.14.4",
+    "python_sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+    "h_timeout_seconds": 180,
+    "h_memory_bytes": 1073741824,
+    "nice": 15,
+    "cpu_quota_percent": 100,
+    "child_cpu_seconds": [
+      100,
+      105
+    ],
+    "child_address_space_bytes": 805306368,
+    "child_cooperative_seconds": 110,
+    "parent_wait_after_Popen_seconds": 120,
+    "raw_prefix_cap_bytes": 67108864,
+    "archive_postpreservation_cap_bytes": 33554432,
+    "one_cpu_affinity": true,
+    "threads": 1,
+    "automatic_retry": false,
+    "parent_io_hard_realtime": false
+  },
+  "preservation": {
+    "full_exact_inputs": true,
+    "all_active_sets_and_linear_returns": true,
+    "all_proposals_and_failures": true,
+    "returns_before_assert": true,
+    "write_all_fsync_readback": true,
+    "authoritative_outer_exit_required": true,
+    "first_failed_originals_never_overwritten": true
+  },
+  "future_training_not_executed": {
+    "query_updates": 16,
+    "matched_static_updates": 16,
+    "columns_per_update": 42,
+    "total_columns": 1344,
+    "original_steps_per_update": 3,
+    "baseline_B19_unchanged": true,
+    "inference_work_static": 19,
+    "inference_work_query": 37,
+    "requires_separate_source_and_authorization": true,
+    "consumer_verification": "Charge canonical reconstruction and all 42 KKT checks after every returned head solve, plus every failed consumer attempt; 1344 remains the number of planned column solves."
+  },
+  "excluded_claims": [
+    "global nonlinear optimality",
+    "KKT for the original NDU problem",
+    "reachability or feasibility of the neural class",
+    "learned posterior correctness",
+    "NumPy/IEEE whole-graph error bound",
+    "new model or data performance"
+  ],
+  "consumer_validation": {
+    "authoritative_input": "proposals(request, direction, work) re-admits the separately supplied HeadRequest; it never derives the authoritative request from the claimed direction",
+    "canonical_geometry": "all declared rows, theta, gradient and H are reconstructed from the request and checked against the complete claimed Geometry",
+    "per_column": "rebuild all 42 canonical Problems; exact type, shape and Fraction-domain admission, positive LDL, aggregate equality and full primal/dual/stationarity/complementarity checks precede conversion or any zero claim",
+    "producer_witness_or_cost_report_trusted": false,
+    "successful_check_scope": "only the QP defined by this declared request; no authentication of its gradient as an actual external model gradient",
+    "actual_cost": "re-admission, construction, LDL, KKT, conversions and proposals all use the same Work counters, including failed attempts",
+    "consumer_scope_arithmetic_cap": 16000000,
+    "shared_qualification_arithmetic_cap_unchanged": 20000000,
+    "producer_head_arithmetic_cap_unchanged": 16000000,
+    "no_counters_reset_or_refund": true,
+    "no_new_column_solve_for_consumer_validation": true,
+    "exact_zero_claim_only_after_all_42_consumer_KKT": true,
+    "active_head_scope_required_for_admit": true,
+    "normalized_weight_sum": "work.total(request.weights), inside an active head scope, before parsing any binary64 words"
+  }
+}

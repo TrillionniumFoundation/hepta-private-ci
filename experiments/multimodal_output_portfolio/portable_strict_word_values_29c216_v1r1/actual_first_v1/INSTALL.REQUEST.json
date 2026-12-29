@@ -1,0 +1,16 @@
+{
+  "host": "rog",
+  "executable": "/usr/bin/python3.14",
+  "args": [
+    "-I",
+    "-B",
+    "-c",
+    "from pathlib import Path; import sys,runpy; root=Path(\"/home/qian-qi/work/ndu-portable-strict-values-29c21622-v1r1\"); root.mkdir(mode=0o700,exist_ok=False); sys.argv=['prepare_install','--archive',\"/home/qian-qi/work/ndu-portable-strict-values-29c21622-v1r1.SOURCE_ORIGINALS.zip\",'--sha256','283eef8d57ac9eaf2694b1d8af36554c74553670a22e5091e070b0fb26010657','--manifest-sha256','ddd9f6a2c5014f9c4c8de708ad7a85e64fa4042093d4f0416254fb27c9b12f4b','--destination',str(root/'source_package'),'--report',str(root/'SOURCE_INSTALL_RESULT.json')]; runpy.run_path(\"/home/qian-qi/work/ndu-portable-strict-values-29c21622-v1r1.PREPARE_SOURCE.py\",run_name='__main__')"
+  ],
+  "cwd": "/home/qian-qi/work",
+  "idempotency_key": "ndu-strict-values-source-install-29c21622-v1r1",
+  "timeout_seconds": 120,
+  "memory_max_bytes": 402653184,
+  "cpu_quota_percent": 100,
+  "nice": 15
+}

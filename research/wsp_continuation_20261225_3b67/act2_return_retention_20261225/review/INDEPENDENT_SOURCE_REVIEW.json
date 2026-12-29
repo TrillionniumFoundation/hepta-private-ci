@@ -1,0 +1,223 @@
+{
+  "schema": "hepta.act2-return-prefix.independent-source-review.v1",
+  "reviewer": "runtime_hia",
+  "verdict": "No blocking defect found within the frozen pure-return qualification scope; execution has not been performed",
+  "source_manifest_sha256": "eaa316049b594d469ac1e2bd5d636fd6286b79f6bd78bdc4536f0993c55b8f5c",
+  "executor_manifest_sha256": "f9dc8f0ae76c2a0b02829806e161873c82ca4ecd93885e390f65c6f75a2973aa",
+  "handoff_sha256": "3cda8dfa4a6d61c79bdd85d0f426c83ec2be9fb5fe6acaf9082a3af74235f512",
+  "coverage": {
+    "full_text_files_read": 20,
+    "total_bytes": 106974,
+    "original_and_modified_capture_fully_read": true,
+    "minimal_patch_independently_reconstructed_byte_equal": true,
+    "both_duplicate_execution_helpers_compared_byte_equal": true,
+    "source_archive_zip_not_independently_unpacked_in_this_review": true,
+    "group_and_physical_file_bytes_all_equal": true,
+    "review_metadata_mapping": "review/STATIC_PREPARATION.json is physically retained at candidate root; its publication group carries identical original text",
+    "original_git_blob_digests": {
+      "COMMON.py": "e60696973f98c1fa3ae90bc8319ee275f8b544ac",
+      "original/CAPTURE.py": "503b39e6023bf028ec816755e6483327f2262e05"
+    },
+    "original_commit_membership_not_freshly_fetched_by_this_reviewer": true
+  },
+  "findings": [
+    {
+      "id": "R1",
+      "subject": "Observed return precedes semantic acceptance",
+      "status": "pass_by_static_review",
+      "evidence": "CAPTURE increments each base/A/B/head returned counter immediately on the observed return branch, then calls keep_return. ReturnPrefix attempts the observation event before description, writes metadata before capture, writes and fsyncs/readbacks raw bytes, and writes a complete marker before later dtype/device/shape/finite/order/semantic checks. A/B/base accept only after their local original checks; head accept follows original baseline/restored byte identity checks. A later head failure cannot erase earlier prefix files.",
+      "limits": "The observation event is attempted, not guaranteed when storage itself fails. The prefix is caller-owned evidence, not physical-operator authentication."
+    },
+    {
+      "id": "R2",
+      "subject": "Original bytes and partial-write semantics",
+      "status": "pass_by_static_review",
+      "evidence": "NaN payloads stay in the returned binary representation. The production writer loops on actual os.write progress, uses create-only files, fsyncs completed bytes and verifies exact readback. On conversion or write failure, partial files remain; complete/accepted counters do not advance. A retained failure event is attempted, and a secondary failure remains in the in-memory summary if that event cannot be written.",
+      "limits": "This does not guarantee persistence across power loss, hard kill, failed storage, arbitrary non-CPU Tensor conversion, or reconstruction of storage holes/aliases. The 65536-byte cap is applied after conversion and is not a peak-memory bound. Partial writes that fail are not represented as complete durable records."
+    },
+    {
+      "id": "R3",
+      "subject": "Fixture uses real retained CAPTURE branches",
+      "status": "pass_by_static_review",
+      "evidence": "callback_module parses the hash-bound patched CAPTURE text and selects exactly its nested raw_words, words, keep_return, delegated_linear and base_hook definitions. The sole for-index capture loop supplies the actual head_returns-to-before-buffers statement block. Only these definitions/block are compiled in the future fixture namespace. The complete CAPTURE module, its imports, environment loaders, capture/main, old model source and private inputs are never invoked by this qualification.",
+      "limits": "The fixture namespace intentionally replaces Torch/Tensor/linear with explicit fakes. Passing it will test this finite retention wiring, not real-model numerical parity or the old 72-row run."
+    },
+    {
+      "id": "R4",
+      "subject": "Fixed cases and accounting",
+      "status": "pass_by_static_review",
+      "evidence": "The 16 listed cases cover successful return chains, per-stage shapes, A/B/head nonfinite bytes, head order and byte mismatch, pre-return A exception, capture failure, actual short writes, two-byte partial write, head dtype and unavailable non-CPU conversion. CASE.before_assert and AGGREGATE.before_assert preserve actual virtual return bytes, counters and errors before their assertions. Source-derived expected sums are 56 virtual intents, 46 observed returns, 43 complete return records and 33 accepted returns; head intents/returns 16/7, base returns 16, A intents/returns 15/14 and B intents/returns 9/9.",
+      "limits": "Those numbers remain predictions in this review, not observed qualification counts. Base contributes its 16 observed fake hook returns to the declared virtual-intent aggregate; the fixture does not cover a separate base-before-return exception. All actual model/HIA/native/old72 replay counts remain zero."
+    },
+    {
+      "id": "R5",
+      "subject": "Executor admission and resource scope",
+      "status": "pass_with_explicit_operational_boundary",
+      "evidence": "The executor hashes its four fixed members and the thirteen-member science manifest, copies only those files into create-only task snapshots and invokes one child with -I -S -B. The child checks actual CPython version and executable hash, exact RLIMIT readback, single allowed CPU and nice15 before importing the pure qualifier. Source and executor hashes are fixed by the supplied approved manifests.",
+      "limits": "The --commit argument receives hexadecimal grammar validation, not an online proof of Git publication. Root must supply the actual published commit after its independent Git readback. The executor is content-bound; the informational PLAN_FIXED source_root string is not itself the admission authority. Actual h timeout/cgroup quota and terminal identity remain operator receipts to check, not facts proved by a passed child RESULT."
+    },
+    {
+      "id": "R6",
+      "subject": "Unknown/failure finalization and no replay",
+      "status": "pass_by_static_review",
+      "evidence": "Only one Popen is present, no retry loop or reduced case path. A missing/failed child result, nonzero return, pending child, or PROCESS mismatch prevents success. Finally stops only that owned child when necessary and independently attempts execution record, prefix manifest, full archive, receipt and completion stdout. Failure in one preservation step does not suppress later independent attempts. Partial artifacts are retained, and over-cap archives are not truncated.",
+      "limits": "A RESULT.passed or an early PROCESS.PASSED alone is insufficient. Success still requires authoritative h exit0, complete durable logs, successful finalization and full verified archive. Parent filesystem I/O is explicitly not a hard-real-time guarantee."
+    },
+    {
+      "id": "R7",
+      "subject": "Legacy code and adoption boundary",
+      "status": "pass_by_static_review",
+      "evidence": "The exact old CAPTURE and COMMON blob digests match the declared originals, and the 7378-byte minimal patch exactly reproduces the new CAPTURE. The successful old 72-row results and old input/cost protocol remain untouched. New actual-model output schema/root are separate; the pure protocol deliberately fails the old COMMON model-protocol schema check.",
+      "limits": "There is no authorization or qualification here for new actual-model capture, production adoption, HIA arithmetic, speedup or broader NDU improvement. A future real capture requires its own input/source/resource/consumer binding."
+    }
+  ],
+  "source_changes_requested": [],
+  "qualification_performed_by_reviewer": false,
+  "review_operations": {
+    "full_source_text_reads": true,
+    "readonly_file_hash_and_text_diff_check": {
+      "exit_code": 0,
+      "job_id": "1a2afdd66be-d253-2ae6c",
+      "local_candidate_module_imports": 0,
+      "compile_calls": 0,
+      "fixture_calls": 0,
+      "model_calls": 0,
+      "HIA_calls": 0
+    },
+    "earlier_metadata_only_errors_retained": [
+      {
+        "type": "FileNotFoundError",
+        "scope": "An initial read requested HANDOFF.json; bounded filename discovery found FINAL_HANDOFF.json."
+      },
+      {
+        "type": "FileNotFoundError",
+        "scope": "The first byte checker assumed the publication review metadata was inside the source directory. Its original failed job/log is retained; a bounded filename lookup established the real root location before the successful metadata-only check."
+      }
+    ],
+    "no_source_edits": true,
+    "no_qualification_retries": true
+  },
+  "members": [
+    {
+      "bytes": 18954,
+      "group_content_identical": true,
+      "path": "CAPTURE.py",
+      "sha256": "71142b9a0f89e5110514aa945e14966f55677706336e370ccb53a4c775d69795"
+    },
+    {
+      "bytes": 17232,
+      "group_content_identical": true,
+      "path": "original/CAPTURE.py",
+      "sha256": "fae8d99fb9950289c6d8d990c6180da28607fd93493b94a2d96875a7bcbbb7dc"
+    },
+    {
+      "bytes": 5170,
+      "group_content_identical": true,
+      "path": "COMMON.py",
+      "sha256": "fcd55ccb4c0fbb9f69eaf12b0cd64e65c87885c15003f3cfaab273cc760f89ed"
+    },
+    {
+      "bytes": 5449,
+      "group_content_identical": true,
+      "path": "RETURN_PREFIX.py",
+      "sha256": "498fe64cbf9300410d1362e990f808c49a0accc63f873ac825c63938f560c4fc"
+    },
+    {
+      "bytes": 11470,
+      "group_content_identical": true,
+      "path": "QUALIFY_PREFIX.py",
+      "sha256": "e994113cb7bb454d312ea951078deb75a2428131b29b6c896699bcac7b4ae760"
+    },
+    {
+      "bytes": 4844,
+      "group_content_identical": true,
+      "path": "run_qualification.py",
+      "sha256": "d83115f39dbb81889c2807fd00d2007ca9cd3458d88a775ce8b396d572259aae"
+    },
+    {
+      "bytes": 1306,
+      "group_content_identical": true,
+      "path": "checked_io.py",
+      "sha256": "cf126a27e0f37453c0aa35fcb4568e100514c3eab722c01a899f32504a9ff099"
+    },
+    {
+      "bytes": 4017,
+      "group_content_identical": true,
+      "path": "outer_support.py",
+      "sha256": "421be68fb5b5c11f74f9359893ec7eec01b1ca1867323c3746ecb0b2ee4da245"
+    },
+    {
+      "bytes": 6891,
+      "group_content_identical": true,
+      "path": "DESIGN_ZH.md",
+      "sha256": "39cea6befbd4c57daf5a92369a0761fb0160e45bf212a6a845cf3e418d6335ac"
+    },
+    {
+      "bytes": 3720,
+      "group_content_identical": true,
+      "path": "PROTOCOL.json",
+      "sha256": "51bd1660f43d8291854b62ceea2652d965bb80ee1b7450c83690c77efd476249"
+    },
+    {
+      "bytes": 1721,
+      "group_content_identical": true,
+      "path": "REPRODUCE.md",
+      "sha256": "f26fb4444d0c2bd80aab00eb2b177cf7fc1d026c93a1e1b5b00d77223ae578c0"
+    },
+    {
+      "bytes": 7378,
+      "group_content_identical": true,
+      "path": "MINIMAL.patch",
+      "sha256": "d2c3908567de6b58b155905cda4bb2c96652c15edd6ddff77f40d5e086471caa"
+    },
+    {
+      "bytes": 1315,
+      "group_content_identical": true,
+      "path": "SOURCE_PROVENANCE.json",
+      "sha256": "1589d19e1d599da0ff2a0242ff227be19d8b04f763e6e6fa33ee8bf755229ff4"
+    },
+    {
+      "bytes": 1841,
+      "group_content_identical": true,
+      "path": "SOURCE_MANIFEST.json",
+      "sha256": "eaa316049b594d469ac1e2bd5d636fd6286b79f6bd78bdc4536f0993c55b8f5c"
+    },
+    {
+      "bytes": 7657,
+      "group_content_identical": true,
+      "path": "execution/execute_once.py",
+      "sha256": "0efb5ff42f3845777ccee11319aea9afbe3dc455ea9b55877ca30a3402295df0"
+    },
+    {
+      "bytes": 1306,
+      "group_content_identical": true,
+      "path": "execution/checked_io.py",
+      "sha256": "cf126a27e0f37453c0aa35fcb4568e100514c3eab722c01a899f32504a9ff099"
+    },
+    {
+      "bytes": 4017,
+      "group_content_identical": true,
+      "path": "execution/outer_support.py",
+      "sha256": "421be68fb5b5c11f74f9359893ec7eec01b1ca1867323c3746ecb0b2ee4da245"
+    },
+    {
+      "bytes": 1078,
+      "group_content_identical": true,
+      "path": "execution/PLAN_FIXED.json",
+      "sha256": "1727d8bb050657a1ea192cf527669a59b78322acfd58b39ab3e91cf1986ff143"
+    },
+    {
+      "bytes": 563,
+      "group_content_identical": true,
+      "path": "execution/EXECUTOR_MANIFEST.json",
+      "sha256": "f9dc8f0ae76c2a0b02829806e161873c82ca4ecd93885e390f65c6f75a2973aa"
+    },
+    {
+      "bytes": 1045,
+      "group_content_identical": true,
+      "path": "review/STATIC_PREPARATION.json",
+      "sha256": "6577f3a8cabb7788e2af3bcb41b0c65486ad9830bbab7cdd57aa4f9ed89d4e1c"
+    }
+  ],
+  "next_gate": "Root full publication/readback and explicit authorization, then exactly one fixed pure qualification. This review is not that gate's execution result."
+}

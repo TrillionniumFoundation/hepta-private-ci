@@ -1,0 +1,35 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-I",
+      "-B",
+      "-c",
+      "import sys,json,base64,os,hashlib\nfrom pathlib import Path\np=Path(\"/home/qian-qi/work/ndu-main-real-types-compile-29c21622-20261226-v1\")\nassert not any(q.is_symlink() for q in (p,*p.parents))\npayload=json.loads(sys.stdin.buffer.read(1048577))\nassert set(payload)=={\"files\"} and set(payload[\"files\"])=={\"SOURCE_PACKET.zip\",\"run_compile.py\",\"NORMAL_REQUEST.json\"}\np.mkdir(mode=0o700,exist_ok=False)\nrows=[]\nfor name,item in payload[\"files\"].items():\n data=base64.b64decode(item[\"base64\"],validate=True)\n assert len(data)==item[\"bytes\"] and hashlib.sha256(data).hexdigest()==item[\"sha256\"]\n path=p/name\n with path.open(\"xb\") as f:f.write(data);f.flush();os.fsync(f.fileno())\n actual=path.read_bytes();assert actual==data\n rows.append({\"path\":str(path),\"bytes\":len(actual),\"sha256\":hashlib.sha256(actual).hexdigest()})\nfd=os.open(p,os.O_RDONLY|os.O_DIRECTORY);os.fsync(fd);os.close(fd)\nprint(json.dumps({\"schema\":\"hepta.real-types.source-materialized.v1\",\"files\":rows,\"compile_calls\":0},sort_keys=True),flush=True)\n"
+    ],
+    "created_unix_ms": 1798340847990,
+    "cwd": "/home/qian-qi/work",
+    "env_keys": [],
+    "executable": "/usr/bin/python3.14",
+    "execution_mode": "operator",
+    "host": "rog",
+    "id": "1a2b577a976-d253-38c32",
+    "idempotency_key": "ndu-main-real-types-source-prepare-29c21622-20261226-v1",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2b577a976-d253-38c32",
+    "request_digest": "eb7fdb6abd48c176f6ba11924fd14ce34b44f95d6e85e4fbf0278313bc31dd70",
+    "request_fingerprint": 16969523172443996534,
+    "ssh_target": "rog-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a2b577a976-d253-38c32"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a2b577a976-d253-38c32"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

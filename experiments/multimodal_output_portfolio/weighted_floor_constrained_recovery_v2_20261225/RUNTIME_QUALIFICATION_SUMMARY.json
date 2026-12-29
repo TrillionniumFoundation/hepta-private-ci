@@ -1,0 +1,409 @@
+{
+  "passed": true,
+  "profile": "hepta.qvi.observable-floor.lookup.v1.h1.eta4.cap40",
+  "execution_identity": "lookup_runtime_recovery_v2_418b8fb2f8fc",
+  "original_first_runtime_passed_tool_receipt": true,
+  "original_first_qualification_sha256_receipt": "1a8a7c9bdfae5ac9ca94f9b2a97609d0d9d4698f9642454f5d54512c4bfb113f",
+  "original_first_raw_results_lost": true,
+  "new_runtime_source_claims_original_byte_identity": false,
+  "source_before": {
+    "source_manifest_sha256": "c641608a286a3f621cd0bb6bdf6c73da16a19b3137b62b185b6d54c9dd8b0571",
+    "export_source_manifest_sha256": "4f1b57f4d26c80088e1f3fbe60470d4e098aabcbdb205c2f1f61527480520061",
+    "execution_file_count": 10,
+    "admitted_input_count": 17,
+    "original_reference_count": 81
+  },
+  "interface_qualification_passed": true,
+  "mathematical_qualification_passed": true,
+  "selected_candidate_id": "selected:v:000:000",
+  "selected_model": "selected",
+  "selected_policy_id": "cab6665c8753aa58e7739ee3c3a7782bb29d089f54e486156b927b0785136f74",
+  "actual_selected_metrics": {
+    "moment": 0.12832875312368433,
+    "external_net_ce": 0.5132899809861702,
+    "gross_terminal_ce": 0.5165810725529202,
+    "mean_work": 6.53125,
+    "maximum_work": 40
+  },
+  "actual_original_anchor_metrics": {
+    "moment": 0.1331258070959116,
+    "external_net_ce": 0.5041151699611329,
+    "gross_terminal_ce": 0.5164775787411857,
+    "mean_work": 24.47227445563321,
+    "maximum_work": 40
+  },
+  "external_moment_difference_from_original_anchor": -0.0047970539722272665,
+  "actual_vs_mathematical_errors": {
+    "actual_vs_selected_moment": 5.551115123125783e-17,
+    "actual_vs_selected_external_ce": 1.1102230246251565e-16,
+    "actual_vs_selected_work": 0.0,
+    "actual_anchor_vs_math_baseline_moment": 2.7755575615628914e-17
+  },
+  "rejections": {
+    "preflight_rejections": [
+      {
+        "case": "cross_model",
+        "reason": "the policy belongs to a different physical model"
+      },
+      {
+        "case": "old_cap38",
+        "reason": "the independent lookup profile requires cap40"
+      },
+      {
+        "case": "batch_two",
+        "reason": "exactly one masked public input is required"
+      },
+      {
+        "case": "missing_context_word",
+        "reason": "one complete visible-decision word per original context is required"
+      },
+      {
+        "case": "invalid_action",
+        "reason": "each observable decision requires an integer floor vertex"
+      },
+      {
+        "case": "boolean_action",
+        "reason": "each observable decision requires an integer floor vertex"
+      }
+    ],
+    "paid_failures": [
+      {
+        "case": "unknown_public_input",
+        "units": 2,
+        "remaining": 38,
+        "ledger": [
+          {
+            "kind": "encoder_and_initial_state",
+            "units": 1,
+            "status": "completed"
+          },
+          {
+            "kind": "observable_policy_lookup",
+            "units": 1,
+            "status": "failed_attempt"
+          }
+        ],
+        "reason": "unknown exact public observation key"
+      },
+      {
+        "case": "unknown_after_paid_refinement",
+        "units": 20,
+        "remaining": 20,
+        "ledger": [
+          {
+            "kind": "encoder_and_initial_state",
+            "units": 1,
+            "status": "completed"
+          },
+          {
+            "kind": "observable_policy_lookup",
+            "units": 1,
+            "status": "completed"
+          },
+          {
+            "kind": "selected_innovation_kernel",
+            "units": 1,
+            "status": "completed"
+          },
+          {
+            "kind": "qvi_tick",
+            "units": 1,
+            "status": "completed"
+          },
+          {
+            "kind": "qvi_tick",
+            "units": 1,
+            "status": "completed"
+          },
+          {
+            "kind": "qvi_tick",
+            "units": 1,
+            "status": "completed"
+          },
+          {
+            "kind": "qvi_tick",
+            "units": 1,
+            "status": "completed"
+          },
+          {
+            "kind": "qvi_tick",
+            "units": 1,
+            "status": "completed"
+          },
+          {
+            "kind": "qvi_tick",
+            "units": 1,
+            "status": "completed"
+          },
+          {
+            "kind": "qvi_tick",
+            "units": 1,
+            "status": "completed"
+          },
+          {
+            "kind": "qvi_tick",
+            "units": 1,
+            "status": "completed"
+          },
+          {
+            "kind": "qvi_tick",
+            "units": 1,
+            "status": "completed"
+          },
+          {
+            "kind": "qvi_tick",
+            "units": 1,
+            "status": "completed"
+          },
+          {
+            "kind": "qvi_tick",
+            "units": 1,
+            "status": "completed"
+          },
+          {
+            "kind": "qvi_tick",
+            "units": 1,
+            "status": "completed"
+          },
+          {
+            "kind": "qvi_tick",
+            "units": 1,
+            "status": "completed"
+          },
+          {
+            "kind": "qvi_tick",
+            "units": 1,
+            "status": "completed"
+          },
+          {
+            "kind": "qvi_tick",
+            "units": 1,
+            "status": "completed"
+          },
+          {
+            "kind": "qvi_tick",
+            "units": 1,
+            "status": "completed"
+          },
+          {
+            "kind": "observable_policy_lookup",
+            "units": 1,
+            "status": "failed_attempt"
+          }
+        ],
+        "reason": "unknown exact public observation key"
+      },
+      {
+        "case": "forced_emit_at_nonterminal",
+        "units": 2,
+        "remaining": 38,
+        "ledger": [
+          {
+            "kind": "encoder_and_initial_state",
+            "units": 1,
+            "status": "completed"
+          },
+          {
+            "kind": "observable_policy_lookup",
+            "units": 1,
+            "status": "failed_attempt"
+          }
+        ],
+        "reason": "the table violates the forced-Emit or floor contract"
+      }
+    ]
+  },
+  "source_after": {
+    "source_manifest_sha256": "c641608a286a3f621cd0bb6bdf6c73da16a19b3137b62b185b6d54c9dd8b0571",
+    "export_source_manifest_sha256": "4f1b57f4d26c80088e1f3fbe60470d4e098aabcbdb205c2f1f61527480520061",
+    "execution_file_count": 10,
+    "admitted_input_count": 17,
+    "original_reference_count": 81
+  },
+  "wall_seconds": 3.45098173200131,
+  "observed_function_calls": {
+    "observable_policy.lookup.calls": 520,
+    "observable_policy.lookup.completed": 518,
+    "original_target_map.bind.calls": 5,
+    "original_target_map.bind.completed": 5,
+    "original_prepare.calls": 92,
+    "original_prepare.completed": 92,
+    "qvi.initial_state.calls": 92,
+    "qvi.initial_state.completed": 92,
+    "original_joint_terminal.terminal.calls": 105,
+    "original_joint_terminal.terminal.completed": 105,
+    "visible_kernel.evaluate.calls": 159,
+    "visible_kernel.evaluate.completed": 159,
+    "qvi.step.calls": 2704,
+    "qvi.step_examples": 2704,
+    "qvi.step.completed": 2704,
+    "observable_policy.lookup.failed": 2,
+    "full_tree.forward.calls": 1,
+    "actor.calls": 21,
+    "actor.completed": 21,
+    "qvi.rollout.calls": 20,
+    "qvi.rollout.completed": 20,
+    "full_tree.forward.completed": 1,
+    "weighted_adapter.forward.calls": 10,
+    "weighted_implicit.solve.calls": 10,
+    "weighted_implicit.solve.completed": 10,
+    "weighted_adapter.forward.completed": 10
+  },
+  "runtime": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+  },
+  "scope": {
+    "two_previously_known_public_synthetic_contexts": true,
+    "private_media_read": false,
+    "new_contexts_read": false,
+    "hidden_innovation_or_target_used_in_lookup_key": false,
+    "lookup_unit_implies_hardware_equivalence": false,
+    "exact_real_global_neural_optimum": false,
+    "rigorous_outward_rounding": false,
+    "statistical_confidence": false
+  },
+  "retained_array_count": 325,
+  "retained_arrays_sha256": "751c3eccb07293050dae3168cfea68eb59c4fd04be715934a7c1569e885f6524",
+  "complete_runtime_qualification": {
+    "relative_path": "results/recovery_v2/RUNTIME_QUALIFICATION.json",
+    "bytes": 1199023,
+    "sha256": "a81022061e01377e46e27eef26e45bacaa3076810bed97cc1ced6304b0d7feed",
+    "stored_in_complete_archive": true
+  },
+  "actual_model_execution_summaries": {
+    "anchor": {
+      "model": "anchor",
+      "policy_id": "b4925634208389a9a2b30e7593d8f076c645e4c0421eec348dfc4d7fe62c9ca2",
+      "executions": 42,
+      "maximum_exact_state_error": 0.0,
+      "metrics": {
+        "moment": 0.1331258070959116,
+        "external_net_ce": 0.5041151699611329,
+        "gross_terminal_ce": 0.5164775787411857,
+        "mean_work": 24.47227445563321,
+        "maximum_work": 40
+      },
+      "original_policy_metrics": {
+        "moment": 0.1331258070959116,
+        "external_net_ce": 0.5041151699611329,
+        "gross_terminal_ce": 0.5164775787411857,
+        "mean_work": 24.47227445563321,
+        "maximum_work": 40
+      }
+    },
+    "selected": {
+      "model": "selected",
+      "policy_id": "cab6665c8753aa58e7739ee3c3a7782bb29d089f54e486156b927b0785136f74",
+      "executions": 42,
+      "maximum_exact_state_error": 0.0,
+      "metrics": {
+        "moment": 0.12832875312368433,
+        "external_net_ce": 0.5132899809861702,
+        "gross_terminal_ce": 0.5165810725529202,
+        "mean_work": 6.53125,
+        "maximum_work": 40
+      },
+      "original_policy_metrics": {
+        "moment": 0.13310382891396516,
+        "external_net_ce": 0.5041564466993762,
+        "gross_terminal_ce": 0.5164934373590893,
+        "mean_work": 24.421281981850147,
+        "maximum_work": 40
+      }
+    }
+  },
+  "visible_state_alias_summary": {
+    "independent_interface_probe_not_a_scientific_candidate": true,
+    "only_parameter_override": {
+      "driver_raw": [
+        [
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0
+        ],
+        [
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0,
+          1000.0
+        ]
+      ]
+    },
+    "raw_path_nodes": 21,
+    "unique_public_nodes": 3,
+    "private_history_conflict_rejected": true,
+    "strict_tree_solver_rejected_alias_DAG": true,
+    "strict_tree_reason": "this profile requires two 21-node contexts",
+    "actual_routes": [
+      {
+        "private_path_for_audit_only": [
+          [
+            1,
+            -1
+          ]
+        ],
+        "public_key": "1c976ae4aef344c508d68a4b6851b8580777df254dddc27ca771aa7f493d8c2a",
+        "probability": [
+          0.0625,
+          0.875,
+          0.0625
+        ],
+        "action": 0,
+        "work_units": 22
+      },
+      {
+        "private_path_for_audit_only": [
+          [
+            1,
+            1
+          ]
+        ],
+        "public_key": "1c976ae4aef344c508d68a4b6851b8580777df254dddc27ca771aa7f493d8c2a",
+        "probability": [
+          0.0625,
+          0.875,
+          0.0625
+        ],
+        "action": 0,
+        "work_units": 22
+      },
+      {
+        "private_path_for_audit_only": [
+          [
+            2,
+            -1
+          ]
+        ],
+        "public_key": "1c976ae4aef344c508d68a4b6851b8580777df254dddc27ca771aa7f493d8c2a",
+        "probability": [
+          0.0625,
+          0.875,
+          0.0625
+        ],
+        "action": 0,
+        "work_units": 22
+      },
+      {
+        "private_path_for_audit_only": [
+          [
+            2,
+            1
+          ]
+        ],
+        "public_key": "1c976ae4aef344c508d68a4b6851b8580777df254dddc27ca771aa7f493d8c2a",
+        "probability": [
+          0.0625,
+          0.875,
+          0.0625
+        ],
+        "action": 0,
+        "work_units": 22
+      }
+    ]
+  }
+}

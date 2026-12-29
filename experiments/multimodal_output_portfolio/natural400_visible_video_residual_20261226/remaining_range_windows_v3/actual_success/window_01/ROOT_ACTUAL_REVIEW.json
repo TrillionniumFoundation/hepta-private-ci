@@ -1,0 +1,84 @@
+{
+  "schema": "hepta.remaining-range-window.root-review.v3",
+  "status": "PASSED_FOR_FIXED_WINDOW_01",
+  "source_commit": "2b317f35dcaf48b5c85749ab0bda37f0338d1ac7",
+  "source_manifest_sha256": "c36ab08aa3a11c1f9751ec9f7b220ea3060e5c8ff040fd5bc2cf88257c4b9d22",
+  "job_id": "1a2b3bcdfdf-d253-32f03",
+  "selection_index": 1,
+  "episode_id": "P30_113",
+  "independently_checked": {
+    "normal_terminal": {
+      "at_unix_ms": 1798312050587,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a2b3bcdfdf-d253-32f03",
+      "launch_nonce": "cf47d69d637d2acd16a829ecd53ab8f8",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 7726,
+          "stored": 7726
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "normal_logs_original_bytes": {
+      "stdout": 7726,
+      "stderr": 0
+    },
+    "normal_return_keys": [
+      "archive",
+      "validation"
+    ],
+    "source_after_members": 25,
+    "manifest_bound_originals": 9,
+    "embedded_original_SHA256_and_sizes": true,
+    "outer_validation_equals_independent_readback": true,
+    "window_finalization_complete": true,
+    "archive_full_file_SHA256": "dac386f4408bac368e0182e011b9754a577c6c193e6ce78887169792473c6038",
+    "archive_bytes": 11521423,
+    "byte_conservation": true
+  },
+  "actual": {
+    "new_GETs": 2,
+    "new_response_bytes": 1638400,
+    "imported_complete_bytes": 6513237,
+    "imported_partial_bytes": 458752,
+    "complete_fragment_bytes": 8610389,
+    "container_opens": 2,
+    "codec_returns": 8,
+    "pure_DNS_calls": 3,
+    "encoder_calls": 0,
+    "model_calls": 0
+  },
+  "scope": {
+    "original_failures_remain_FAILED": true,
+    "all_15_remaining_windows_complete": false,
+    "full_source_MD5_verified": false,
+    "new_codec_or_target_recomputation_by_root": false,
+    "archive_all_members_SHA_CRC_EOF": "Frozen executor receipt inspected; root independently hashed whole ZIP and read bound small originals, without re-expanding every binary member.",
+    "quality_improvement": false
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "archive": "/workspace/scratch/29c21622cfa1/ndu_costly_information_requalification_v3/ACTUAL_V3.original.zip",
+  "argv": [
+    "python3",
+    "-B",
+    "/workspace/scratch/29c21622cfa1/ndu_costly_information_requalification_v3/source/execute_once.py",
+    "/workspace/scratch/29c21622cfa1/ndu_costly_information_requalification_v3"
+  ],
+  "automatic_retry_or_gate_change": false,
+  "cases": [
+    {
+      "bypass_masks": 16,
+      "id": "S01",
+      "kind": "saved_optional_query_oracle",
+      "owners": 2,
+      "semantics": 2
+    },
+    {
+      "accuracy": "4/5",
+      "budget": 42,
+      "id": "E01",
+      "independent_trees": 20,
+      "query_depth": 1
+    },
+    {
+      "accuracy": "4/5",
+      "budget": 42,
+      "id": "E02",
+      "independent_trees": 404,
+      "query_depth": 2
+    },
+    {
+      "accuracy": "4/5",
+      "budget": 41,
+      "id": "E03",
+      "independent_trees": 404,
+      "query_depth": 2
+    },
+    {
+      "accuracy": "1/2",
+      "budget": 42,
+      "id": "E04",
+      "independent_trees": 404,
+      "query_depth": 2
+    },
+    {
+      "accuracy": "4/5",
+      "budget": 42,
+      "id": "C01",
+      "query_depth": 2
+    },
+    {
+      "accuracy": "1/2",
+      "budget": 42,
+      "id": "C02",
+      "query_depth": 2
+    },
+    {
+      "expected": "ValueError",
+      "id": "R01",
+      "reason": "prior3/2"
+    },
+    {
+      "expected": "ValueError",
+      "id": "R02",
+      "reason": "depth3 outside fixed horizon"
+    },
+    {
+      "expected": "ValueError",
+      "id": "R03",
+      "reason": "whole-box monotonicity not established for weights1/10000,9999/10000"
+    }
+  ],
+  "fees": {
+    "P": "1/2000",
+    "query_and_current_critic_outside_C0": true,
+    "root_entry_outside_C0": true,
+    "saved_emit_word": "1297036692682703/288230376151711744",
+    "saved_query_word": "1297036692682703/144115188075855872"
+  },
+  "inherited_commit": "8b798d801ff6940c835df17d926acf1050a1a1dc",
+  "input_manifest": {
+    "bytes": 233,
+    "path": "/workspace/scratch/29c21622cfa1/ndu_costly_information_requalification_v3/INPUT_MANIFEST.json",
+    "sha256": "5e638ff75394b34e064fcfa8742dc81cd2990f0fc738a9ca6003be133aab4960"
+  },
+  "limits": {
+    "address_space_bytes": 536870912,
+    "cpu_seconds": 60,
+    "exp_dyadic_bits": 200,
+    "exp_taylor_terms": 96,
+    "fraction_bit_cap": 32768,
+    "log_atanh_terms": 64,
+    "log_output_bits": 192,
+    "maximum_files": 200,
+    "raw_output_bytes": 33554432,
+    "root_and_CE_width": "1/1461501637330902918203684832716283019655932542976",
+    "root_bisections": 192,
+    "wall_seconds": 60
+  },
+  "maximum_scientific_qualifier_runs": 1,
+  "model_encoder_target_native_cloud_LP_calls": 0,
+  "new_authored_implementation": true,
+  "old_execution_recovered": false,
+  "output": "/workspace/scratch/29c21622cfa1/ndu_costly_information_requalification_v3/actual_v1",
+  "post_run_remote_preservation_required": true,
+  "previous_historical_attempts": 11,
+  "primary_originals_persistent_workspace": true,
+  "schema": "ndu.costly-information.fixed-qualification-protocol.v3",
+  "source_manifest": {
+    "bytes": 1168,
+    "path": "/workspace/scratch/29c21622cfa1/ndu_costly_information_requalification_v3/SOURCE_MANIFEST.json",
+    "sha256": "06b065172e110c6103c0d1c0b6cd1cd0da243036fc352fa564e5e3a0ea370d1f"
+  },
+  "status_at_freeze": "NOT_EXECUTED",
+  "total_historical_attempts_if_all_ten_attempted": 21
+}

@@ -1,0 +1,117 @@
+{
+  "schema": "ndu.hia-numeric-capability-review.v1",
+  "scope": "Pinned Hepta main source plus complete currently returned HIA manifest/backend profile; no all-branches or whole-language impossibility claim",
+  "Hepta_commit": "e8e4620c38ddad64a57a8fc54aed027fb85b82b7",
+  "runtime_commit_observed": "ffc085a6bd719bad530e5b6ff3f2c7d221597a01",
+  "source_files": {
+    "docs/HIA_AGENT_BINARY64_NATIVE.md": {
+      "bytes": 1644,
+      "sha256": "8da3eea0b8cee2a16c4d5692b584d044f68bbdc083113b7bf29a775b30415ebf",
+      "git_blob": "2452cef10932d4b7e1c4c66fbece1bbd48bf0739"
+    },
+    "docs/HIA_AGENT_BINARY64_FORMAT_NATIVE.md": {
+      "bytes": 2286,
+      "sha256": "63f02c713b2187b5f434872a9d69e07c536c318463d98323c0b8330df3cb5793",
+      "git_blob": "c5c9107c5ba27493d12f3c2af1b0aefcd428865a"
+    },
+    "docs/HIA_OPCODE_REFERENCE.md": {
+      "bytes": 7323,
+      "sha256": "5b2252897f0a03f9d75ddb712b5c1fd1130abc170134425bac12fe8c6046dc9b",
+      "git_blob": "e14eba1c545bf2e318718e6580d017e105ed4dc1"
+    },
+    "docs/HIA_LANGUAGE_REGISTRY.md": {
+      "bytes": 9354,
+      "sha256": "3d7c0121e43fa328eb15f87898083d49169607e1d59bd1199259dbf578fd5d65",
+      "git_blob": "725dec33538c54670c680c7c6628167eeff98655"
+    },
+    "docs/HIA_AGENT_MACHINE_PLANS.md": {
+      "bytes": 17281,
+      "sha256": "d1d8225f87d9b1f226681337942435a57d8c0e8d1e75c9721a65cffecbb4ff84",
+      "git_blob": "ab4f72febe0304396e156af2df48dce2ca1095c8"
+    },
+    "hepta/hia_agent_binary64_native.py": {
+      "bytes": 1656,
+      "sha256": "a753fcd6ecc58cf9517715a41c350d3ef0d1361b56aaf7d74007f914d58adcb1",
+      "git_blob": "1a7a62784c08955a57076131f2c7541b51196915"
+    },
+    "hepta/hia_agent_binary64_format_native.py": {
+      "bytes": 1530,
+      "sha256": "6188d2a863ed4b8032e3e5692b7d2c711cf22c2d8cf8ad24a718290bfd173795",
+      "git_blob": "2f82adbd26fac989ac383ed7080be0038e3bfa5f"
+    },
+    "hepta/hia_opcodes.py": {
+      "bytes": 25433,
+      "sha256": "89b65445d62f2b2c1476a8b70bb7dddf432aedba9bc021793c66cdcb5e705a75",
+      "git_blob": "16dd0f0eb9c7d69cc0bbccc64ec28d4d85f58cf5"
+    },
+    "docs/hia-opcode-catalog.v9.json": {
+      "bytes": 25575,
+      "sha256": "42ae385c2ace6422a1d8615f32a4fa1858583288b124bb6b76cbf8326d9a258a",
+      "git_blob": "a61f1a76cf756d2d8eb03b7976fb352ea855d244"
+    }
+  },
+  "source_core_schema": "hepta.hia.program.v9",
+  "source_primitive_count": 54,
+  "source_types": [
+    "bool",
+    "buffer",
+    "chain",
+    "i16",
+    "i32",
+    "i64",
+    "i8",
+    "isize",
+    "mutbuf",
+    "readbuf",
+    "u16",
+    "u32",
+    "u64",
+    "u8",
+    "unit",
+    "usize"
+  ],
+  "live_catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+  "live_backend_profile": "hepta.hia.program.direct-linux-x86_64.v1",
+  "live_core_versions": [
+    "hepta.hia.program.v1",
+    "hepta.hia.program.v2",
+    "hepta.hia.program.v3",
+    "hepta.hia.program.v4",
+    "hepta.hia.program.v5",
+    "hepta.hia.program.v6",
+    "hepta.hia.program.v7",
+    "hepta.hia.program.v8"
+  ],
+  "live_primitive_count": 50,
+  "live_external_abi": "integer/bool scalar inputs, at most one scalar/unit result",
+  "live_self_hosted": false,
+  "live_runtime_imports": [
+    "abort",
+    "calloc",
+    "free",
+    "malloc",
+    "memcpy",
+    "memmove",
+    "memset"
+  ],
+  "source_v9_additions": [
+    "buffer.load.u64.le",
+    "buffer.load.u64.be",
+    "buffer.store.u64.le",
+    "buffer.store.u64.be"
+  ],
+  "typed_F32_F64_arithmetic_in_selected_catalog": false,
+  "decimal_binary64_tools_scope": "Native integer parse/format of IEEE754 words, not typed floating arithmetic",
+  "new_compilation": 0,
+  "new_execution": 0,
+  "adoption": 0,
+  "required_numeric_work": [
+    "defined F64 semantics and transcendental numerical contracts",
+    "checker/interpreter/direct-backend agreement",
+    "typed ABI and original weight/state buffer layout",
+    "same-graph forward and VJP checks",
+    "actual latency/memory/resource measurements",
+    "separate runtime producer installation and capability discovery"
+  ],
+  "whole_native_neural_training_completed": false
+}

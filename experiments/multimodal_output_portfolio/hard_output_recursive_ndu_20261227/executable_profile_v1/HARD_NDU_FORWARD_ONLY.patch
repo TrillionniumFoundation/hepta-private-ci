@@ -1,0 +1,69 @@
+--- original_proposal/hard_ndu_actor.py
++++ source/research/hard_ndu_actor.py
+@@ -17,10 +17,10 @@
+ from actor72_external_ce import _raw_bar, _merge_bars
+ from actor72_support import Trace, array, digest, same_words
+ 
+-PROFILE = 'ndu.actor72.actual-hard-native-recursion.source-proposal.v1'
++PROFILE = 'ndu.actor72.actual-hard-native-recursion.fixed-fd.v1'
+ 
+ 
+-def evaluate_hard_ndu(cache, owner, adapter, *, retain):
++def evaluate_hard_ndu(cache, owner, adapter, *, retain, backward=True):
+     """One fresh recursive primal and its 72-word actor derivative.
+ 
+     Physics, input, state, hard outputs, target law, preference map and all
+@@ -28,6 +28,8 @@
+     All native linearizations and pullbacks are fresh; no saved C0 handle is
+     consumed.  F64 arithmetic is not presented as an outward real enclosure.
+     """
++    if type(backward) is not bool:
++        raise TypeError('Explicit primal-only or full-adjoint mode')
+     if type(cache) is not HardCache:
+         raise TypeError('Externally admitted exact HardCache is required')
+     bind_actor_owner(cache, owner)
+@@ -39,7 +41,7 @@
+         raise ValueError('One admitted dynamic N2 tree')
+     if (core.CAP, core.ETA, core.EMIT_UNITS, core.REFINE_UNITS) != (52, 4.0, 9, 18):
+         raise ValueError('Original reference clock and tariff contract')
+-    binding = {'profile': PROFILE, 'source_cache_identity': cache.identity,
++    binding = {'profile': PROFILE, 'backward_requested': backward, 'source_cache_identity': cache.identity,
+                'source_tree_identity': tree.identity,
+                'source_physical_owner_identity': tree.owner.identity,
+                'routing_owner_identity': owner.identity,
+@@ -122,6 +124,26 @@
+     root, context_tilt = trace.call('hard_ndu_context_ce', objective._context, context_values)
+     if type(root) is not float or not np.isfinite(root):
+         raise FloatingPointError('Finite recursive global utility')
++    if not backward:
++        # Each fixed finite-difference endpoint gets all fresh actor values,
++        # native linearizations and cubic solves. No old handle or baseline
++        # recursive primal is reused. An absent reverse is not a zero gradient.
++        bind_actor_owner(cache, owner)
++        result = {'schema': PROFILE + ':primal-return', 'binding': binding,
++                  'evaluation_identity': binding_id, 'recursive_ndu': root,
++                  'context_values': context_values, 'context_posterior': context_tilt,
++                  'row_fixed_fees': fixed, 'values': values, 'action_values': actions,
++                  'action_posteriors': posteriors, 'actors': actors,
++                  'backward_performed': False, 'parameter_bars': None,
++                  'trace_counts': trace.counts, 'expected_native_forward_batches': 10,
++                  'expected_native_reverse_batches': 0,
++                  'expected_native_linearize_scalars': 20, 'expected_native_VJP_scalars': 0,
++                  'expected_actor_batches': 5, 'actor_parameter_words': 72,
++                  'new_generation_scoring_target_or_codec_calls': 0,
++                  'parameter_updates': 0, 'real_outward_error_bound_claimed': False}
++        result['identity'] = digest(result)
++        retain({'operation': 'evaluate_hard_ndu', 'phase': 'returned', 'value': result})
++        return result
+     credit = {p: np.zeros(2, dtype='<f8') for p in PATHS}
+     credit[()] = context_tilt.copy()
+     raw_bars, action_credit, pulled_rows = {}, {}, {}
+@@ -156,7 +178,7 @@
+               'row_fixed_fees': fixed, 'values': values, 'action_values': actions,
+               'action_posteriors': posteriors, 'actors': actors, 'value_credit': credit,
+               'action_credit': action_credit, 'raw_logit_bars': raw_bars,
+-              'parameter_bars': bars['blocks'], 'per_node_parameter_bars': bars['per_active_node'],
++              'backward_performed': True, 'parameter_bars': bars['blocks'], 'per_node_parameter_bars': bars['per_active_node'],
+               'native_reverse_rows': pulled_rows, 'trace_counts': trace.counts,
+               'expected_native_forward_batches': 10, 'expected_native_reverse_batches': 10,
+               'expected_native_linearize_scalars': 20, 'expected_native_VJP_scalars': 20,

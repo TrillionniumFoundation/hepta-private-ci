@@ -1,0 +1,35 @@
+{
+  "source_commit": "2bd5076324c46525ebe703931542862866448ade",
+  "started_at_utc": "2026-12-25T13:52:52.308522+00:00",
+  "commands": [
+    {
+      "name": "observable_feedback",
+      "command": [
+        "python",
+        "sources/observable_feedback_20261225/verify_observable_feedback.py",
+        "--output",
+        "results/observable_feedback.json"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 1.569822203000058
+    },
+    {
+      "name": "policy_moment_calibration",
+      "command": [
+        "python",
+        "sources/policy_moment_calibration_20261225/verify_policy_moment_calibration.py"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 7.9427867479998895
+    }
+  ],
+  "training_performed": false,
+  "observable_configurations": 135,
+  "observable_policy_evaluations": 2790,
+  "calibration_admission_rejections": 22,
+  "passed": true,
+  "child_wall_seconds_total": 9.51438109899982,
+  "completed_at_utc": "2026-12-25T13:53:01.822936+00:00"
+}

@@ -1,0 +1,149 @@
+{
+  "baseline_ce": 0.5150788601410756,
+  "baseline_id": "17cfc7dcace8a1865f97107bd5f4c5f5dd61838908b7f816cc16b7e5c4a72cdc",
+  "block_omission_witnesses": [
+    "encoder_w",
+    "body",
+    "driver_raw",
+    "actor_w"
+  ],
+  "data_arrays_read": 0,
+  "expected_operator_calls": {
+    "actor": 903,
+    "encoder_prepare": 44,
+    "initial_reverse": 3,
+    "initial_state": 44,
+    "qvi_reverse_segment": 60,
+    "qvi_step": 13760
+  },
+  "fd_comparisons": 36,
+  "full_graphs": 43,
+  "native_hia_calls": 0,
+  "natural_codec_calls": 0,
+  "new_contexts_claimed": false,
+  "observed_operator_counts": {
+    "actor": {
+      "attempted": 903,
+      "attempted_examples": 1806,
+      "completed": 903,
+      "completed_examples": 1806
+    },
+    "encoder_prepare": {
+      "attempted": 44,
+      "attempted_examples": 88,
+      "completed": 44,
+      "completed_examples": 88
+    },
+    "implicit_backup": {
+      "attempted": 430,
+      "attempted_examples": 860,
+      "completed": 430,
+      "completed_examples": 860
+    },
+    "implicit_reverse": {
+      "attempted": 10,
+      "attempted_examples": 20,
+      "completed": 10,
+      "completed_examples": 20
+    },
+    "initial_reverse": {
+      "attempted": 3,
+      "attempted_examples": 6,
+      "completed": 3,
+      "completed_examples": 6
+    },
+    "initial_state": {
+      "attempted": 44,
+      "attempted_examples": 88,
+      "completed": 44,
+      "completed_examples": 88
+    },
+    "innovation_kernel": {
+      "attempted": 430,
+      "attempted_examples": 860,
+      "completed": 430,
+      "completed_examples": 860
+    },
+    "innovation_kernel_reverse": {
+      "attempted": 30,
+      "attempted_examples": 60,
+      "completed": 30,
+      "completed_examples": 60
+    },
+    "qvi_reverse_segment": {
+      "attempted": 60,
+      "attempted_examples": 120,
+      "completed": 60,
+      "completed_examples": 120
+    },
+    "qvi_step": {
+      "attempted": 13760,
+      "attempted_examples": 27520,
+      "completed": 13760,
+      "completed_examples": 27520
+    },
+    "terminal_reverse": {
+      "attempted": 63,
+      "attempted_examples": 126,
+      "completed": 63,
+      "completed_examples": 126
+    },
+    "terminal_score": {
+      "attempted": 904,
+      "attempted_examples": 1808,
+      "completed": 904,
+      "completed_examples": 1808
+    }
+  },
+  "parameter_refusals": 6,
+  "passed": true,
+  "pure_control_cases": [
+    {
+      "accepted": 0,
+      "case": "all_rejected",
+      "final_id": "f2306f2173cd4370d379973cdf286ba5418ff7c1003e7dbe02b95dc8dd85e0a6",
+      "gradient_requests": 1,
+      "initial_id": "f2306f2173cd4370d379973cdf286ba5418ff7c1003e7dbe02b95dc8dd85e0a6",
+      "iterations": 1,
+      "mock_assessments": 5,
+      "ndu": 0,
+      "real_graphs": 0,
+      "real_operator_calls": 0,
+      "restoration": 1,
+      "trial_count": 3
+    },
+    {
+      "accepted": 16,
+      "case": "restoration_then_ndu",
+      "final_id": "5743a7565720c3b357bc5b70b3e15abc52cb7d111ce062631424388898867f47",
+      "gradient_requests": 16,
+      "initial_id": "f2306f2173cd4370d379973cdf286ba5418ff7c1003e7dbe02b95dc8dd85e0a6",
+      "iterations": 16,
+      "mock_assessments": 80,
+      "ndu": 15,
+      "real_graphs": 0,
+      "real_operator_calls": 0,
+      "restoration": 1,
+      "trial_count": 48
+    },
+    {
+      "accepted": 0,
+      "case": "ndu_reject_broken_ce",
+      "final_id": "f2306f2173cd4370d379973cdf286ba5418ff7c1003e7dbe02b95dc8dd85e0a6",
+      "gradient_requests": 1,
+      "initial_id": "f2306f2173cd4370d379973cdf286ba5418ff7c1003e7dbe02b95dc8dd85e0a6",
+      "iterations": 1,
+      "mock_assessments": 5,
+      "ndu": 1,
+      "real_graphs": 0,
+      "real_operator_calls": 0,
+      "restoration": 0,
+      "trial_count": 3
+    }
+  ],
+  "pure_mock_assessments": 90,
+  "qualification_training_steps": 1,
+  "schema": "hepta.full-graph885.bridge-qualification.v1",
+  "scientific_fit_iterations": 0,
+  "selected_id": "e93e297e5bc2c5f1fb0ee4fa9fd18d9a22b475c46acb623fb2769da4520f055c"
+}

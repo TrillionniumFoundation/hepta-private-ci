@@ -1,0 +1,14 @@
+--- v1/text_block_generation.py
++++ v2/text_block_generation.py
+@@ -136,9 +136,9 @@
+     delivered=[]
+ 
+     def call(label,fn,*args,**kwargs):
+-        budget.begin(label,spec[label])
+-        meter.snapshot('T_'+mode+'_budget_before',budget.record())
+         try:
++            budget.begin(label,spec[label])
++            meter.snapshot('T_'+mode+'_budget_before',budget.record())
+             value=meter.call('T_'+mode+'_'+label,fn,*args,**kwargs)
+             # Meter has retained the COMPLETE actual function return first.
+             actual=None

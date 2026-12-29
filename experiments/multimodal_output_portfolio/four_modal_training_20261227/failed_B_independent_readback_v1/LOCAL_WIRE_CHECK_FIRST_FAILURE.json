@@ -1,0 +1,9 @@
+{
+  "correction": "Use original native_c0_client._command request framing/hash contract; retain both complete wire hash and protocol request-body hash separately.",
+  "exception": "ValueError: HELLO_request",
+  "incorrect_assumption": "request_sha256 was incorrectly compared with SHA256 of wire including LF. Native source hashes request body before LF.",
+  "original_science_or_audit_changed": false,
+  "schema": "repo-audit.modal4-B-local-wire-check-failure.v1",
+  "scope": "Additional local metadata verification after original independent audit604PASS; no new normal/science",
+  "status": "FAILED_LOCAL_READONLY_POSTPROCESS"
+}

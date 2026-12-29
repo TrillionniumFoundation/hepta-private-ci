@@ -1,0 +1,490 @@
+{
+  "Core_or_quantizer_execution": 0,
+  "HIA_scalar_call_proof_obtained": false,
+  "blocks": 2,
+  "constant_shifts": [
+    {
+      "function": "sum4",
+      "op_index": 12,
+      "shift": 16
+    },
+    {
+      "function": "sum4",
+      "op_index": 14,
+      "shift": 32
+    },
+    {
+      "function": "sum4",
+      "op_index": 16,
+      "shift": 48
+    },
+    {
+      "function": "text_q13",
+      "op_index": 8,
+      "shift": 4
+    },
+    {
+      "function": "text_q13",
+      "op_index": 9,
+      "shift": 8
+    },
+    {
+      "function": "text_q13",
+      "op_index": 10,
+      "shift": 12
+    },
+    {
+      "function": "text_q13",
+      "op_index": 19,
+      "shift": 16
+    }
+  ],
+  "core": {
+    "bytes": 22308,
+    "path": "core/text_q13.core.json",
+    "sha256": "50a12b39046c9e5ff4fd4b7b84991bf19e7c6d5317e75c6194f55729537be2ad"
+  },
+  "effects_each": [
+    "trap"
+  ],
+  "expanded_calls_replaced": 170,
+  "expanded_including_call_sites": 174,
+  "export": "text_q13",
+  "export_schema_witness": {
+    "examples": [
+      {
+        "exports": [
+          "entry"
+        ],
+        "line": 36
+      },
+      {
+        "exports": [
+          "fn0"
+        ],
+        "line": 54
+      },
+      {
+        "exports": [
+          "f0"
+        ],
+        "line": 109
+      },
+      {
+        "exports": [
+          "entry"
+        ],
+        "line": 290
+      },
+      {
+        "exports": [
+          "entry"
+        ],
+        "line": 306
+      }
+    ],
+    "file": {
+      "bytes": 21980,
+      "path": "read_documents/EXPORT_TEST_SOURCE.upstream.original.py.txt",
+      "sha256": "b25cc0ef64e30f78da87bfb2c977e2678956c574a7f4e66a94b74136d4b7ed41"
+    },
+    "upstream_git_blob": "4866c6ae5c44f92da3b24ecc9a486ca6bea429c4"
+  },
+  "function_ops": {
+    "sum4": 37,
+    "text_q13": 26
+  },
+  "functions": 2,
+  "max_arguments": 6,
+  "native_execution_admission_obtained": false,
+  "official_Core_admission_called": false,
+  "opcode_catalog": {
+    "bytes": 14998,
+    "sha256": "695cf9e33444915c8e83d2d5f8af4c7da367c1c1c6d82a0d9be379a0748407d1"
+  },
+  "schema": "ndu.text-q13-hia.static-core-structure.v1",
+  "signature_checks": [
+    {
+      "function": "sum4",
+      "index": 0,
+      "opcode": "const",
+      "static_signature_passed": true
+    },
+    {
+      "function": "sum4",
+      "index": 1,
+      "opcode": "const",
+      "static_signature_passed": true
+    },
+    {
+      "function": "sum4",
+      "index": 2,
+      "opcode": "const",
+      "static_signature_passed": true
+    },
+    {
+      "function": "sum4",
+      "index": 3,
+      "opcode": "const",
+      "static_signature_passed": true
+    },
+    {
+      "function": "sum4",
+      "index": 4,
+      "opcode": "const",
+      "static_signature_passed": true
+    },
+    {
+      "function": "sum4",
+      "index": 5,
+      "opcode": "const",
+      "static_signature_passed": true
+    },
+    {
+      "function": "sum4",
+      "index": 6,
+      "opcode": "const",
+      "static_signature_passed": true
+    },
+    {
+      "function": "sum4",
+      "index": 7,
+      "opcode": "const",
+      "static_signature_passed": true
+    },
+    {
+      "function": "sum4",
+      "index": 8,
+      "opcode": "const",
+      "static_signature_passed": true
+    },
+    {
+      "function": "sum4",
+      "index": 9,
+      "opcode": "const",
+      "static_signature_passed": true
+    },
+    {
+      "function": "sum4",
+      "index": 10,
+      "opcode": "const",
+      "static_signature_passed": true
+    },
+    {
+      "function": "sum4",
+      "index": 11,
+      "opcode": "bit.and",
+      "static_signature_passed": true
+    },
+    {
+      "function": "sum4",
+      "index": 12,
+      "opcode": "int.shr.checked",
+      "static_signature_passed": true
+    },
+    {
+      "function": "sum4",
+      "index": 13,
+      "opcode": "bit.and",
+      "static_signature_passed": true
+    },
+    {
+      "function": "sum4",
+      "index": 14,
+      "opcode": "int.shr.checked",
+      "static_signature_passed": true
+    },
+    {
+      "function": "sum4",
+      "index": 15,
+      "opcode": "bit.and",
+      "static_signature_passed": true
+    },
+    {
+      "function": "sum4",
+      "index": 16,
+      "opcode": "int.shr.checked",
+      "static_signature_passed": true
+    },
+    {
+      "function": "sum4",
+      "index": 17,
+      "opcode": "int.sub.wrap",
+      "static_signature_passed": true
+    },
+    {
+      "function": "sum4",
+      "index": 18,
+      "opcode": "int.sub.wrap",
+      "static_signature_passed": true
+    },
+    {
+      "function": "sum4",
+      "index": 19,
+      "opcode": "int.sub.wrap",
+      "static_signature_passed": true
+    },
+    {
+      "function": "sum4",
+      "index": 20,
+      "opcode": "int.sub.wrap",
+      "static_signature_passed": true
+    },
+    {
+      "function": "sum4",
+      "index": 21,
+      "opcode": "bit.and",
+      "static_signature_passed": true
+    },
+    {
+      "function": "sum4",
+      "index": 22,
+      "opcode": "bit.and",
+      "static_signature_passed": true
+    },
+    {
+      "function": "sum4",
+      "index": 23,
+      "opcode": "bit.and",
+      "static_signature_passed": true
+    },
+    {
+      "function": "sum4",
+      "index": 24,
+      "opcode": "bit.and",
+      "static_signature_passed": true
+    },
+    {
+      "function": "sum4",
+      "index": 25,
+      "opcode": "compare.ne",
+      "static_signature_passed": true
+    },
+    {
+      "function": "sum4",
+      "index": 26,
+      "opcode": "compare.ne",
+      "static_signature_passed": true
+    },
+    {
+      "function": "sum4",
+      "index": 27,
+      "opcode": "compare.ne",
+      "static_signature_passed": true
+    },
+    {
+      "function": "sum4",
+      "index": 28,
+      "opcode": "compare.ne",
+      "static_signature_passed": true
+    },
+    {
+      "function": "sum4",
+      "index": 29,
+      "opcode": "select",
+      "static_signature_passed": true
+    },
+    {
+      "function": "sum4",
+      "index": 30,
+      "opcode": "select",
+      "static_signature_passed": true
+    },
+    {
+      "function": "sum4",
+      "index": 31,
+      "opcode": "select",
+      "static_signature_passed": true
+    },
+    {
+      "function": "sum4",
+      "index": 32,
+      "opcode": "select",
+      "static_signature_passed": true
+    },
+    {
+      "function": "sum4",
+      "index": 33,
+      "opcode": "int.add.wrap",
+      "static_signature_passed": true
+    },
+    {
+      "function": "sum4",
+      "index": 34,
+      "opcode": "int.add.wrap",
+      "static_signature_passed": true
+    },
+    {
+      "function": "sum4",
+      "index": 35,
+      "opcode": "int.add.wrap",
+      "static_signature_passed": true
+    },
+    {
+      "function": "sum4",
+      "index": 36,
+      "opcode": "int.sub.wrap",
+      "static_signature_passed": true
+    },
+    {
+      "function": "text_q13",
+      "index": 0,
+      "opcode": "const",
+      "static_signature_passed": true
+    },
+    {
+      "function": "text_q13",
+      "index": 1,
+      "opcode": "const",
+      "static_signature_passed": true
+    },
+    {
+      "function": "text_q13",
+      "index": 2,
+      "opcode": "const",
+      "static_signature_passed": true
+    },
+    {
+      "function": "text_q13",
+      "index": 3,
+      "opcode": "const",
+      "static_signature_passed": true
+    },
+    {
+      "function": "text_q13",
+      "index": 4,
+      "opcode": "const",
+      "static_signature_passed": true
+    },
+    {
+      "function": "text_q13",
+      "index": 5,
+      "opcode": "const",
+      "static_signature_passed": true
+    },
+    {
+      "function": "text_q13",
+      "index": 6,
+      "opcode": "const",
+      "static_signature_passed": true
+    },
+    {
+      "function": "text_q13",
+      "index": 7,
+      "opcode": "const",
+      "static_signature_passed": true
+    },
+    {
+      "function": "text_q13",
+      "index": 8,
+      "opcode": "int.shr.checked",
+      "static_signature_passed": true
+    },
+    {
+      "function": "text_q13",
+      "index": 9,
+      "opcode": "int.shr.checked",
+      "static_signature_passed": true
+    },
+    {
+      "function": "text_q13",
+      "index": 10,
+      "opcode": "int.shr.checked",
+      "static_signature_passed": true
+    },
+    {
+      "function": "text_q13",
+      "index": 11,
+      "opcode": "call",
+      "static_signature_passed": true
+    },
+    {
+      "function": "text_q13",
+      "index": 12,
+      "opcode": "call",
+      "static_signature_passed": true
+    },
+    {
+      "function": "text_q13",
+      "index": 13,
+      "opcode": "call",
+      "static_signature_passed": true
+    },
+    {
+      "function": "text_q13",
+      "index": 14,
+      "opcode": "call",
+      "static_signature_passed": true
+    },
+    {
+      "function": "text_q13",
+      "index": 15,
+      "opcode": "int.add.wrap",
+      "static_signature_passed": true
+    },
+    {
+      "function": "text_q13",
+      "index": 16,
+      "opcode": "int.add.wrap",
+      "static_signature_passed": true
+    },
+    {
+      "function": "text_q13",
+      "index": 17,
+      "opcode": "int.add.wrap",
+      "static_signature_passed": true
+    },
+    {
+      "function": "text_q13",
+      "index": 18,
+      "opcode": "bit.and",
+      "static_signature_passed": true
+    },
+    {
+      "function": "text_q13",
+      "index": 19,
+      "opcode": "int.shr.checked",
+      "static_signature_passed": true
+    },
+    {
+      "function": "text_q13",
+      "index": 20,
+      "opcode": "bit.and",
+      "static_signature_passed": true
+    },
+    {
+      "function": "text_q13",
+      "index": 21,
+      "opcode": "bit.xor",
+      "static_signature_passed": true
+    },
+    {
+      "function": "text_q13",
+      "index": 22,
+      "opcode": "int.sub.wrap",
+      "static_signature_passed": true
+    },
+    {
+      "function": "text_q13",
+      "index": 23,
+      "opcode": "int.mul.wrap",
+      "static_signature_passed": true
+    },
+    {
+      "function": "text_q13",
+      "index": 24,
+      "opcode": "int.mul.wrap",
+      "static_signature_passed": true
+    },
+    {
+      "function": "text_q13",
+      "index": 25,
+      "opcode": "int.add.wrap",
+      "static_signature_passed": true
+    }
+  ],
+  "source_calls": 4,
+  "source_ops": 63,
+  "unsigned_u64_and_bool_only": true,
+  "witness_is_not_asserted_identical_to_installed_checker_source": true
+}

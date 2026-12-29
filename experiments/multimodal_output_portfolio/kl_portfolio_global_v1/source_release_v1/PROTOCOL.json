@@ -1,0 +1,65 @@
+{
+  "artifact": "KL_PORTFOLIO_ACTUAL_V1.zip",
+  "counting": "top calls fixed; backend/component calls and interval cells actual and bounded; series arithmetic is not a wire call",
+  "domain": {
+    "Q_abs_max": "1",
+    "Q_spread_max": "1/2",
+    "actions_max": 5,
+    "eta": [
+      "1",
+      "4"
+    ],
+    "exp_absolute_argument_max": "64",
+    "input_fraction_bits": 128,
+    "prior_min": "1/8",
+    "tau": [
+      "1/8",
+      "1"
+    ]
+  },
+  "eta_zero": "rejected; the risk-neutral limit is outside this interface",
+  "fixed_matrix": {
+    "expected_top_exceptions": 7,
+    "grid_portfolios_per_selected_case": 15,
+    "semantic_groups": 8,
+    "top_requests": 54,
+    "top_returns": 47
+  },
+  "inputs": "public exact rational toy data only",
+  "legacy_objective_modified": false,
+  "limits": {
+    "absolute_wrapper_wall_seconds": 600,
+    "address_space_bytes": 536870912,
+    "child_cpu_hard": 450,
+    "child_cpu_soft": 430,
+    "child_wall_seconds": 480,
+    "control_cap_bytes": 8388608,
+    "export_total_cap_bytes": 33554432,
+    "global_point_evaluations": 1536,
+    "journal_cap_bytes": 16777216,
+    "max_points_per_solve": 257,
+    "minimum_free_disk_bytes": 100663296,
+    "parent_cpu_hard": 75,
+    "parent_cpu_soft": 60,
+    "raw_total_cap_bytes": 26214400,
+    "record_cap": 20000,
+    "single_cpu": true,
+    "single_record_bytes": 1048576,
+    "stream_cap_bytes_each": 1048576,
+    "strict_calls": 10000,
+    "wrapper_wall_seconds": 570,
+    "zip_cap_bytes": 29360128
+  },
+  "no_claims": [
+    "B2 physical inputs",
+    "legacy fee/model update",
+    "hard codec derivatives",
+    "Merton optimizer",
+    "IEEE whole-graph enclosure",
+    "unbounded-domain optimum"
+  ],
+  "normal_profile": "public-ml-600s-work1g-art32m-v1",
+  "retention": "each request and complete typed return/exception before assertions; no retry",
+  "schema": "ndu.kl-portfolio.interval-global.v1",
+  "scientific_objective": "CE_eta(pi,Q)-tau*KL(pi||pi0)"
+}

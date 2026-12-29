@@ -1,0 +1,49 @@
+{
+  "schema": "hepta.hia.posterior16.v4.root_review.v1",
+  "science_commit": "53ff686b7077bcffc27117cebc9b6c1ba5902630",
+  "adapter_commit": "b01fc9d8127f53fe8bc40e14367e3d1f80b1f442",
+  "science_manifest_sha256": "4deb41e9de606383216cbf1cb4747663b16d2986e11df728529dd14828af77d3",
+  "root_direct_checks": {
+    "timeline_rows": 22,
+    "operator_round_trips": 216,
+    "operator_process_starts": 66,
+    "operator_round_trip_seconds": 297.067,
+    "controller_invocation_seconds": 332.853,
+    "artifacts": 29,
+    "artifact_total_bytes": 2115659,
+    "all_artifact_manifest_hashes_match": true,
+    "reader_result_matches_original": true,
+    "actual_reader_terminal_matches": true,
+    "original_evaluation_complete": true,
+    "same_baseline_candidate_elf": true,
+    "actual_reader_status": "succeeded"
+  },
+  "reader": {
+    "source_reviewed_before_execution": true,
+    "source_file": "qualification_v4/verify_retained_results.py",
+    "source_sha256": "7dd5ede3c18b60278b4652a91e43bb491212ed05e7fe4a7e8d79ec91826ac556",
+    "job_id": "1a2afaaeed2-d253-2a881",
+    "exit_code": 0,
+    "result_sha256": "7e8c6cf65efa779ac8d7ee5861e4874948bf8ad35c8ab34e3c96e6d70b4d8a04",
+    "checks_1380_saved_returns": true,
+    "new_native_vm_solver_model_calls": 0
+  },
+  "archive": {
+    "bytes": 1685930,
+    "sha256": "1228b9f1ac6ef543fd96bc75a6f64e7f2d5462a2b70dd3ed589452add44f911f",
+    "root_regular_file_sha_verified": true,
+    "author_member_SHA_CRC_reconciliation": true,
+    "payload_files": 914,
+    "total_members": 915
+  },
+  "outcome": {
+    "correctness": "passed for the frozen integer posterior primitive",
+    "evaluation": "unchanged",
+    "adopted": false,
+    "speedup_claim": false,
+    "full400_native_claim": false,
+    "full_multimodal_model_claim": false
+  },
+  "cost_scope": "Root recomputed all 22 controller durations and 216 IO round trips from the retained public timeline. Native/VM/lowering durations are separately reported server/child observations checked by the published reader; clocks are not added to assert a single compute duration. Unattributed history and v3 null measurements remain unassigned.",
+  "history": "Original v1/v2/v3 failures and v4 file-assembly path collision retained; no new evaluation during readback or packaging."
+}

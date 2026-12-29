@@ -1,0 +1,120 @@
+{
+  "actual_result": null,
+  "bound_input": {
+    "bytes": 28626,
+    "path": "/workspace/library-files/hepta_private_ci_29c21622_work/runtime_hia/two_actual_archives_reader_v1/BOUND_INPUT.json",
+    "sha256": "ffefc20e272389cbf205f5656b989d948cf4d398e83ee9b389064321ca92a6de"
+  },
+  "entry": "Submit exactly NORMAL_REQUEST.json once with h_process_start; root alone executes. No installer and no scientific rerun.",
+  "fixed_actuals": [
+    {
+      "archive": {
+        "bytes": 20852753,
+        "sha256": "a4731622a746e505e2f877d27d50fb6ae1f1638a208be918f08c6f67e08d9dd5"
+      },
+      "job_id": "1a2becfefbf-49c7-d9e2",
+      "members": 24,
+      "name": "strict_r4",
+      "output_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-samepoint58-Q192-readback-29c21622-v4/first_saved_v4",
+      "source_files": 111,
+      "source_manifest": {
+        "bytes": 19871,
+        "sha256": "e882570eda2fc29c124bf0b97661d36b25bc2e55f1c8505ef07a4c343b9bcd50"
+      }
+    },
+    {
+      "archive": {
+        "bytes": 24831873,
+        "sha256": "ee9afa955121c39e9f2f88aba7a30eed82aba02bda8555a13cd0658f59cde766"
+      },
+      "job_id": "1a2bed6f58b-49c7-dad8",
+      "members": 991,
+      "name": "gc_r2",
+      "output_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-sampler-retained-gc-three-routes-29c21622-v2/first_three_routes_v2",
+      "source_files": 79,
+      "source_manifest": {
+        "bytes": 13649,
+        "sha256": "c04012bfc3c0acff379dd121ca83c32acc82233936e914ec78625418efe44f72"
+      }
+    }
+  ],
+  "host": "desktop",
+  "key": "ndu-strict-r4-gc-r2-archive-readback-29c21622-v1-first",
+  "normal_request": {
+    "bytes": 90604,
+    "path": "/workspace/library-files/hepta_private_ci_29c21622_work/runtime_hia/two_actual_archives_reader_v1_delivery/NORMAL_REQUEST.json",
+    "sha256": "8d34afc86af4fac37e317c0cd48cca427db201d50c29d79a6c443c873e0f19a1"
+  },
+  "output_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-strict-r4-gc-r2-archive-readback-29c21622-v1",
+  "prior_multi_read_error_retained": "inputs/PRIOR_MULTI_READ_ERROR.original.json; not evidence that a standalone file is absent.",
+  "reader": {
+    "bytes": 38347,
+    "path": "/workspace/library-files/hepta_private_ci_29c21622_work/runtime_hia/two_actual_archives_reader_v1/source/VERIFY_ARCHIVES.py",
+    "sha256": "387f87ed3260af7962fabdc77498582e0b855374ef55c52797b3eb72bef8a1e2"
+  },
+  "resources": {
+    "AS_bytes": 536870912,
+    "CPU_soft_hard_seconds": [
+      120,
+      150
+    ],
+    "absolute_seconds": 210,
+    "closing_seconds": 30,
+    "evidence_zip_cap_bytes": 16777216,
+    "member_index_batch_cap_bytes": 65536,
+    "normal_memory_bytes": 805306368,
+    "normal_seconds": 240,
+    "output_cap_bytes": 12582912,
+    "read_cap_bytes": 402653184,
+    "work_seconds": 180
+  },
+  "schema": "ndu.two-actual-archives-reader.handoff.v1",
+  "scope": "Whole 24+991 archive member bytes SHA/CRC/EOF and standalone equality; full current 111+79 source payloads and source snapshots; actual complete normal/receipt/result/process; saved check/index/ACK and exact payload metadata joins. No numerical evaluation or typed model-object reconstruction.",
+  "source_archive": {
+    "bytes": 147518,
+    "path": "/workspace/library-files/hepta_private_ci_29c21622_work/runtime_hia/two_actual_archives_reader_v1_delivery/SOURCE_ORIGINALS.zip",
+    "sha256": "a874743ddc6e75c8614f9d95a8424544e53d15ad83457de56b4f5004444cc18b"
+  },
+  "source_manifest": {
+    "bytes": 4986,
+    "sha256": "e8bc9d798aea37a8488e7bb2697a4368991b72548f9ae176d57810f62814fb59"
+  },
+  "source_root": "/workspace/library-files/hepta_private_ci_29c21622_work/runtime_hia/two_actual_archives_reader_v1",
+  "standalone_layout": "Both producer Files roots are the --output root. No run/ subdirectory. RECEIPT is written after archive and is not an archive member.",
+  "static_checks": {
+    "AST_compile_only": 2,
+    "H_calls": 0,
+    "ZIP_members": 29,
+    "actual_archive_readback_by_author": false,
+    "actual_result": null,
+    "all_source_and_ZIP_bytes_CRC_EOF_checked": true,
+    "bootstrap_embedded_source_and_binding_exact": true,
+    "complete_original_normals_embedded": 8,
+    "new_reader_lines": 599,
+    "normal_bytes_below_1MiB": true,
+    "normal_stdin_exact_bootstrap": true,
+    "payload_files": 28,
+    "reader_functions_executed": 0,
+    "schema": "ndu.two-actual-archives-reader.package-check.v1",
+    "scientific_calls": 0,
+    "stdlib_imports": [
+      "base64",
+      "hashlib",
+      "io",
+      "json",
+      "math",
+      "os",
+      "pathlib",
+      "resource",
+      "signal",
+      "stat",
+      "struct",
+      "sys",
+      "time",
+      "traceback",
+      "zipfile",
+      "zlib"
+    ]
+  },
+  "status": "SOURCE_ONLY_READY_FOR_ROOT_REVIEW"
+}

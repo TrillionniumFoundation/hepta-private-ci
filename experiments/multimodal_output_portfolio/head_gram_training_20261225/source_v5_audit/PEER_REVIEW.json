@@ -1,0 +1,81 @@
+{
+  "schema": "hepta.gram-v5-zlib-identity.independent-static-review.v1",
+  "reviewed_by": "repo_audit",
+  "candidate_packet": "4a2f900c10b26bbf7fd7859ec5e33cf0953e56aa",
+  "narrow_packet": "fd4a4ac72986d288ab7d1ea9d241eb984b3e6a40",
+  "source_manifest_sha256": "a2c03c179a305aa602fb6d48f5c5e99d8920f1eba8b682c7e571af494674a079",
+  "executor_manifest_sha256": "8e8b394311cef1e00c212bb48fbaebcb28cf52d620bdb245b8adf29513b9b616",
+  "full_packet_members": 131,
+  "manifest_member_hashes_verified": 129,
+  "exact_changes": {
+    "changedScience": [
+      "PROTOCOL.json",
+      "REPRODUCE.md",
+      "SOURCE_PROVENANCE.json",
+      "EXECUTION_COMMANDS.md",
+      "gt_frame_format.py",
+      "PRIOR_V4_CODEC_FAILURE.json",
+      "MODULE_IDENTITY_REVISION_ZH.md",
+      "SOURCE_MANIFEST.json"
+    ],
+    "changedExecutor": [
+      "PLAN_FIXED.json",
+      "EXECUTOR_MANIFEST.json"
+    ]
+  },
+  "conclusion": "No blocking defect found in this narrow module-identity repair; actual v5 codec qualification remains required.",
+  "reviewed_member": {
+    "path": "gt_frame_format.py",
+    "bytes": 6477,
+    "sha256": "0815d9b3942bd9f507b9941e694ab1409df02e99f6cd35fa04e7cd531f34da08"
+  },
+  "original_failure": {
+    "commit": "0539a701bff67e7f99b3541cf2aa4fae9e227ce2",
+    "job": "1a2b09aa98b-d253-2c27a",
+    "actual_exit": 1,
+    "cause": "The original environment_identity unconditionally accessed zlib.__file__; this actual CPython build exposes zlib as a built-in.",
+    "completed_cases": 0,
+    "qp_solves": 0,
+    "model_calls": 0,
+    "original_archive_sha256": "4615690f8d678ee70025c964cedb8d43b2571264fde597a72ba67903570e6e84",
+    "review_history": "The prior v4 static review did not detect this environment ABI. Its reviewed wire/storage logic and source identity remain preserved; it was not a successful codec execution."
+  },
+  "findings": [
+    {
+      "id": "MODULE_IDENTITY",
+      "status": "closed_in_declared_normal_runtime_scope",
+      "detail": "The common gate requires exact ModuleSpec/name/nonpackage and identical module/spec loader. Built-in additionally requires BuiltinImporter, membership in sys.builtin_module_names, no location and no __file__; it binds the observed executable path/length/SHA. Extension requires ExtensionFileLoader, normal location, absent built-in membership and equal resolved origin/__file__, then hashes that file. Unknown/Python/frozen loaders fail closed."
+    },
+    {
+      "id": "RUNTIME_OBSERVATIONS",
+      "status": "accurate",
+      "detail": "Compile-time/runtime zlib versions remain recorded. Linux maps reads are bounded to1MiB, named libz paths to16 and each file to64MiB with streaming count/hash. A missing named mapping is explicit none_observed, not a claim of static linking; built-in extension path/SHA are null. No arbitrary fallback path or credentials are used."
+    },
+    {
+      "id": "UNCHANGED_ALGORITHM",
+      "status": "verified_by_exact_bytes",
+      "detail": "Only gt_frame_format.py changes among Python members. Its pre-identity wire constants/metadata/digest region remains byte-identical. Every other science/executor Python, 22-case harness, encoder/decoder/store/gates/optimizer and inherited vendors retain their prior bytes. The actual executor plan changes only schema and source-manifest identity; scientific/resource fields remain identical."
+    },
+    {
+      "id": "SUCCESS_SCOPE",
+      "status": "explicit",
+      "detail": "New source identity requires a separately published v5 codec gate and complete actual exit0/archive admission before any new full training. The original v4 failed-first-run and v3 partial24-update storage failure are not relabelled. No environment helper, compression, QP, model or scientific qualification was run by this reviewer."
+    }
+  ],
+  "limitations": [
+    "This review checks normal Python runtime identity bookkeeping, not arbitrary hostile in-process object/file mutation or a cryptographic attestation of loaded machine bytes.",
+    "Named-library mappings are observations, not a complete dynamic-link dependency closure. Strict file/loader/read bounds may reject unusual valid installations, as declared.",
+    "The old math identity template is provenance only; its prior execution is not a substitute for this zlib gate.",
+    "All131 source strings and129 manifest members were checked, but this incremental review does not re-audit unchanged numerical training or reexecute the22 cases."
+  ],
+  "execution": {
+    "ROG": 0,
+    "imports": 0,
+    "AST": 0,
+    "environment_helper": 0,
+    "codec": 0,
+    "QP": 0,
+    "model": 0,
+    "git_ref_mutation": 0
+  }
+}

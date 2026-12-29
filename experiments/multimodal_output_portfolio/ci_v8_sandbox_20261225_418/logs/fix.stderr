@@ -1,0 +1,45 @@
+cargo clippy --fix --tests --allow-dirty {args}
+warning: patch `imbl v6.1.0 (/home/qian-qi/work/ndu-risk-418b8fb2-20261225/v8_alignment_v1/repo/codex-rs/third_party/imbl-6.1.0)` was not used in the crate graph
+help: Check that the patched package version and available features are compatible
+      with the dependency requirements. If the patch has a different version from
+      what is locked in the Cargo.lock file, run `cargo update` to use the new
+      version. This may also occur with an optional dependency that is not enabled.
+    Checking zerofrom v0.1.6
+    Checking stable_deref_trait v1.2.1
+    Checking writeable v0.6.2
+    Checking yoke v0.8.2
+    Checking litemap v0.8.1
+    Checking zerovec v0.11.6
+    Checking libm v0.2.16
+    Checking tinystr v0.8.3
+    Checking potential_utf v0.1.4
+    Checking icu_locale_core v2.2.0
+    Checking core_maths v0.1.1
+    Checking serde_core v1.0.229
+    Checking zerotrie v0.2.4
+    Checking calendrical_calculations v0.2.4
+    Checking utf8_iter v1.0.4
+    Checking icu_collections v2.2.0
+    Checking icu_locale_data v2.2.0
+    Checking icu_provider v2.2.0
+    Checking resb v0.1.2
+    Checking serde v1.0.229
+    Checking zoneinfo64 v0.3.0
+    Checking icu_locale v2.2.0
+    Checking icu_calendar_data v2.2.0
+    Checking num-traits v0.2.19
+    Checking icu_calendar v2.2.1
+   Compiling diplomat_core v0.15.0
+    Checking timezone_provider v0.2.3
+    Checking ixdtf v0.6.4
+    Checking temporal_rs v0.2.3
+    Checking diplomat-runtime v0.15.1
+    Checking diff v0.1.13
+    Checking bitflags v2.13.2
+    Checking yansi v1.0.1
+    Checking pretty_assertions v1.4.1
+   Compiling diplomat v0.15.0
+    Checking temporal_capi v0.2.3
+    Checking v8 v150.4.0
+    Checking codex-v8-poc v0.0.0 (/home/qian-qi/work/ndu-risk-418b8fb2-20261225/v8_alignment_v1/repo/codex-rs/v8-poc)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 4.96s

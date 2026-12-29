@@ -1,0 +1,25 @@
+--- worker_v5/python/worker_ndu.py
++++ worker_v6/python/worker_ndu.py
+@@ -12,7 +12,10 @@
+ from worker_sources import scientific_paths
+ 
+ EXTRA_OPERATIONS=('worker_owner','worker_kernel','visible_admit','input_missing',
+- 'worker_extension','worker_attach_leaf_bars','worker_flatten_gradient','worker_merge_check')
++ 'worker_extension','worker_attach_leaf_bars','worker_flatten_gradient','worker_merge_check',
++ # Original constructors now run inside the metered caller. The old nine-tree
++ # qualifier restored these three owners before installing its Patch.
++ 'input_owner','head_owner','walsh_initial_owner')
+ 
+ def run(profile,request,inputs,output,gate):
+     source=scientific_paths(profile)
+@@ -167,7 +170,9 @@
+         # totals are not transplanted as its actual counters.
+         calls=counts['calls']
+         for name,wanted in (('tree_forward',1),('tree_pullback',1),('q_step',320),('q_pullback',20),
+-                            ('walsh_initial_pullback',1),('input_pullback',1),('memory_admit',8),('decode',8)):
++                            ('walsh_initial_pullback',1),('input_pullback',1),('memory_admit',8),('decode',8),
++                            ('worker_owner',1),('input_owner',1),('head_owner',1),
++                            ('walsh_initial_owner',1),('readout_owner',1),('learned_core_owner',1)):
+             c=calls.get('worker:'+name,{})
+             if c!={'requested':wanted,'attempted':wanted,'returned':wanted,'failed':0,'refused_before_call':0}:
+                 raise ValueError('Fixed actual essential call count: '+name)

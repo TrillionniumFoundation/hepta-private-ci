@@ -1,0 +1,47 @@
+{
+  "schema": "hepta.ndu.root-main-integration.v1",
+  "base_main": "855ebf3181ba939eaaaecc7ef2339570c647a05d",
+  "integrated_main": "e97eadd75d6da5222614c97b18b021cb025544c8",
+  "parent_branch": "4bf0efd98e127f967fa19c9b43bbd3c56bedee36",
+  "complete_delta": {
+    "total": 339,
+    "added": 332,
+    "modified": 7,
+    "removed": 0
+  },
+  "independent_review_blob": "3efaa5e3bc4b04d1c6f169ba61048744dfd44d27",
+  "coverage_blob": "e940c598d6dc971d43b307530fede47ce75dfe79",
+  "correction": {
+    "path": "research/wsp_continuation_20261225_3b67/Hepta_WSP_Research_20261225_ZH.md",
+    "changes": [
+      {
+        "base_line": 367,
+        "before": "原预算是保存 F64 的精确值 `75660473739824333/72057594037927936`，不能用显示数字 1.05 对应的有理数 21/20 替换。原策略恰触 primary 风险边界；secondary 保留约 1.4815×10⁻¹⁷ 正余量。",
+        "after": "原预算由已保存风险记录中相同的 Q64 上下端点恢复为精确有理数 `75660473739824333/72057594037927936`；该值并非单个 F64 字的精确值，也不能用显示数字 1.05 对应的有理数 21/20 替换。原策略恰触 primary 风险边界；secondary 保留约 1.4815×10⁻¹⁷ 正余量。"
+      },
+      {
+        "base_line": 1113,
+        "before": "这里的 q 来自已冻结原始二点分布，约0.35696608839929944。原预算均值 M 和风险 C 使用其实际 F64 字对应的精确有理数，不能把近似十进制替换成更有利的阈值。",
+        "after": "这里的 q 来自已冻结原始二点分布，约0.35696608839929944。原预算均值 M 使用其实际保存 F64 字对应的精确有理数；风险 C 由保存风险记录中相同的 Q64 上下端点恢复为精确有理数 75660473739824333/72057594037927936，并非单个 F64 字的精确值。不能把近似十进制替换成更有利的阈值。"
+      }
+    ],
+    "base_to_ours_exact_reconstruction": true,
+    "head_context_unique_and_unchanged": true
+  },
+  "corrected_report": {
+    "blob": "36f0cb5803dbf76b91cc538af3dc7a15fb592c3a",
+    "bytes": 158860,
+    "sha256": "92216ca86e71e6cfa6f9391f1a03ea4abac06155c99c425788b215af036417f2"
+  },
+  "manifest_rebound_to_corrected_report": true,
+  "other_delta_objects_preserved": 337,
+  "scientific_runs": 0,
+  "scope": "Integrate all 339 reviewed additions/modifications; retain existing root Q64 wording corrections and rebind the report manifest. Do not reinterpret failed quality gates as successes or source/compile-only work as numerical execution.",
+  "retained_findings": [
+    "Both selected LSQ159 methods use zero159 fallback, which is not original E6 decoder.",
+    "All ten selection candidates ineligible and all 30 joint/six primary test gates false.",
+    "Optimizer-only CPU ratio does not imply whole-fit speedup.",
+    "RN64 finite arithmetic qualification is separate from LDL compile-only and full network deployment.",
+    "Natural multimodal joint training and fresh sample admission remain open."
+  ]
+}

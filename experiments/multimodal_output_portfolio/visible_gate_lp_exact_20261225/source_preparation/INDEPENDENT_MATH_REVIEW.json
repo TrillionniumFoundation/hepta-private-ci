@@ -1,0 +1,70 @@
+{
+  "schema": "hepta-visible-gate-lp-independent-mathematical-source-review-v1",
+  "reviewer": "repo_audit",
+  "status": "no_blocking_issue_found_in_reviewed_mathematics_and_qualification_source",
+  "timing": "Source-only, before any LP solver or qualification execution observed by this reviewer.",
+  "source_manifest_sha256": "f856cc7473bf81447795c483da638eac1c77b46717236548ba3c6eafdf10e880",
+  "executor_manifest_reported_by_author_not_reviewed_here": "5b2b1b2ab07b4e4eb6827c7b0219a1023934a9637c54398bc9dc7c0530b41a21",
+  "source_directory": "/home/qian-qi/work/ndu-visible-gate-lp-29c21622-20261225/source/experiments/multimodal_output_portfolio/visible_gate_lp_exact_20261225",
+  "identity_verification": {
+    "scientific_manifest_members": 13,
+    "all_scientific_members_sha256_and_bytes_checked": true,
+    "source_imported": false,
+    "solver_calls": 0,
+    "qualification_runs": 0,
+    "old_data_reads": 0
+  },
+  "fully_read_members": {
+    "lp_arithmetic.py": "e4be857bdd4b4eb6504eb69fa23881a70104ae08e8d729911d51c7f0e0588709",
+    "lp_contracts.py": "8094a069d6ee5f0605589436f8a536ad724f99ddde8d9f3977ab17d01fe7c148",
+    "lp_solver.py": "876ea52d8668765268663f7b3926c5e5da54766dd6f8d02dda8db08288307107",
+    "lp_fixtures.py": "2e087b7253737e6af5c8f5055c6af8cd317052f3e48d89ba2229583e1857da85",
+    "lp_vertex_oracle.py": "ace3b47b727fe80832c4a31686a9199bd43e7a9f8b763fdddb6dc15c5116741b",
+    "lp_qualification_math.py": "26a17feaa3c2b517fd83bde2161a58131db4420073383d7c2d103242f123ea26",
+    "lp_qualification_contracts.py": "ca0d22acc74df3699c6945d4790cd2be44afbef154d6198a9a443f58aeb76936",
+    "THEORY_ZH.md": "de547d94d6035555111a7bdb22d64e958cab9167384c5ad8f1a942b315450df8",
+    "PROTOCOL.json": "fb0bf5b2aa55a3e5041d1ba33f3533a47464d7e57b16ae23cc9c2549662a8748"
+  },
+  "conclusions": [
+    {
+      "id": "information_and_legality",
+      "statement": "Normalized exact Fraction feature tuples define shared visible classes in first-occurrence order. Per-row availability and declared whole-path work cap are intersected across every row of a class. Missing actions have no fabricated moments; empty intersections forbid a shared action. Context IDs affect ownership only."
+    },
+    {
+      "id": "constants_and_feasibility",
+      "statement": "Weighted forced A/E terms remain in constants. E_min=E0+sum(min(0,b)) is the exact closed-box external minimum. Empty free sets, b=0 and equality to the external budget are handled without undefined ratios."
+    },
+    {
+      "id": "knapsack_signs_and_dual",
+      "statement": "q=q_E+sign(b)*t, capacity=abs(b), benefit=-a*sign(b) has the correct signs. Positive-benefit moves use exact cross-product ratios and ordinal ties. The marginal ratio or zero supplies a nonnegative multiplier including zero slack/exact cumulative boundaries. D=A0-lambda*(B-E0)+sum(min(0,a+lambda*b)) and complementarity use the correct minimization convention."
+    },
+    {
+      "id": "row_mapping_and_work",
+      "statement": "Grouped policy rows are sorted back to input positions. Independent checks reconstruct row IDs/indices, group ordinals, identical-feature probabilities, complete support, forced constants, both moments and maximum possible work. Any positive probability retains work support, including the planned 2^-128 case."
+    },
+    {
+      "id": "oracle_and_large_case",
+      "statement": "The small oracle groups raw rows independently and enumerates every box corner and edge/budget-plane intersection without production admission/reduction/sort/solver. These include all vertices for one affine inequality on a box. The 128-group construction uses a full primal/dual witness, not exponential enumeration; declared B=1151/384 and A=643/192 are consistent with its lambda=2 construction."
+    },
+    {
+      "id": "resources",
+      "statement": "Input/result bit bounds, exact positive moments/weights, exact unit prior mass and operation quotas are explicit. Resource refusal is distinct from mathematical infeasibility, and an already computed over-bit-cap result is emitted before refusal. Counts concern this arithmetic API, not CPU instructions or every bigint temporary."
+    },
+    {
+      "id": "planned_qualification_only",
+      "statement": "The fixed source describes 14 small cases, one 128-group case, 24 input refusals and four resource refusals, totaling 43 Arithmetic instances. Reviewed qualification modules save returned solutions, oracle vertices and comparisons before assertions. No planned case is claimed to have passed."
+    }
+  ],
+  "limits": [
+    "Nine named members were fully read. lp_evidence.py, run_qualification.py, PROVENANCE.json and REPRODUCE.md were SHA/size checked but not fully reviewed; the actual executor was not read in this narrow review.",
+    "This is an exact supplied-table LP. It does not evaluate exp/log, enclose an original F64/libm/full400 model, infer causal visibility, or prove declared physical-work provenance.",
+    "At most one fractional class describes this selected table optimum, not all optima or shared sigmoid realizability.",
+    "No interval solver, population guarantee, neural/global NDU optimum, native/HIA integration or multimodal net benefit is established.",
+    "Actual serialization, storage, entry/runtime behavior and qualification outcomes remain first-execution gates. This record is not a numerical PASS."
+  ],
+  "review_reads": {
+    "core_job": "1a2aef3d20d-d253-297d6",
+    "math_job": "1a2aef58474-d253-297f0",
+    "method": "Standard-library file reads and SHA/length checks only; no source import/execution."
+  }
+}

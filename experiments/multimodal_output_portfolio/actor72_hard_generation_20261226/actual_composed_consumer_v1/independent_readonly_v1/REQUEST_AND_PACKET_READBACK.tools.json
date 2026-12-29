@@ -1,0 +1,32 @@
+{
+  "write": {
+    "content": [
+      {
+        "type": "text",
+        "text": "File created successfully with 3149 bytes"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "packet_info": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"metadata\":{\"acl_sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"gid\":1000,\"link_count\":1,\"metadata_platform\":\"linux\",\"mode\":432,\"uid\":1000,\"xattr_names\":[],\"xattr_sha256\":{}},\"mode\":432,\"path\":\"/home/qian-qi/work/ndu-actor72-c-success-readonly-29c21622-20261226-v1/SOURCE_AND_INPUT_PACKET.json\",\"sha256\":\"8f88946d08b8356264627f53cbe33aa611fa9f9f9bab667149f97667cacd412b\",\"size\":152443,\"version\":\"66306:31983277:152443:1798342286992239930:1798342286994719933\"}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "request_read": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"atomic_snapshot\":false,\"encoding\":\"utf-8\",\"files\":[{\"eof\":true,\"path\":\"/home/qian-qi/work/ndu-actor72-c-success-readonly-29c21622-20261226-v1/OPERATOR_REQUEST.original.json\",\"sha256\":\"e29e0a1edcd4c5dbef0a5f7f203a508a3b51d78c3ac3d53c8d5b97fd80f66f00\",\"size\":3149,\"text\":\"{\\n  \\\"host\\\": \\\"rog\\\",\\n  \\\"executable\\\": \\\"/usr/bin/python3.14\\\",\\n  \\\"args\\\": [\\n    \\\"-I\\\",\\n    \\\"-B\\\",\\n    \\\"-c\\\",\\n    \\\"import ast,hashlib,json,os,pathlib,sys\\\\nroot=pathlib.Path(\\\\\\\"/home/qian-qi/work/ndu-actor72-c-success-readonly-29c21622-20261226-v1\\\\\\\")\\\\npacket_path=root/'SOURCE_AND_INPUT_PACKET.json'\\\\nraw=packet_path.read_bytes()\\\\nif len(raw)!=152443 or hashlib.sha256(raw).hexdigest()!='8f88946d08b8356264627f53cbe33aa611fa9f9f9bab667149f97667cacd412b':raise ValueError('Fixed audit packet')\\\\np=json.loads(raw)\\\\nif p['workspace']!=str(root) or p['new_scientific_calls']!=0:raise ValueError('Fixed readonly packet')\\\\nos.umask(0o077)\\\\ndef keep(path,b):\\\\n path.parent.mkdir(parents=True,exist_ok=True)\\\\n fd=os.open(path,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)\\\\n try:\\\\n  v=memoryview(b)\\\\n  while v:\\\\n   n=os.write(fd,v)\\\\n   if n<=0:raise OSError('nonprogressing source write')\\\\n   v=v[n:]\\\\n  os.fsync(fd)\\\\n finally:os.close(fd)\\\\n if path.read_bytes()!=b:raise ValueError('Full source create readback')\\\\ndef pin(b):return {'bytes':len(b),'sha256':hashlib.sha256(b).hexdigest()}\\\\nmf=json.loads(p['source']['SOURCE_MANIFEST.json'])\\\\nif pin(p['source']['SOURCE_MANIFEST.json'].encode())['sha256']!=p['source_manifest_sha256']:raise ValueError('Source manifest')\\\\nif set(p['source'])!=set(mf['files'])|{'SOURCE_MANIFEST.json'}:raise ValueError('Source membership')\\\\npython_count=0\\\\nfor name,text in p['source'].items():\\\\n path=pathlib.PurePosixPath(name)\\\\n if path.is_absolute() or '..' in path.parts or path.as_posix()!=name:raise ValueError('Relative source name')\\\\n b=text.encode()\\\\n if name!='SOURCE_MANIFEST.json' and pin(b)!=mf['files'][name]:raise ValueError('Source bytes')\\\\n if name.endswith('.py'):\\\\n  compile(ast.parse(text,filename=name),name,'exec');python_count+=1\\\\n keep(root/'source'/name,b)\\\\nif python_count!=13:raise ValueError('Exact source AST count')\\\\nfor name,text in p['input_files'].items():\\\\n if pathlib.PurePosixPath(name).name!=name:raise ValueError('Input basename')\\\\n keep(root/'inputs'/name,text.encode())\\\\nb=p['input_binding'].encode()\\\\nif pin(b)['sha256']!=p['input_sha256']:raise ValueError('Input words')\\\\nkeep(root/'INPUT_BINDING.json',b)\\\\nkeep(root/'PREPARATION.original.json',(json.dumps({'passed':True,'source_members':16,'python_AST_compile_only':13,'candidate_imports_before_exec':0,'source_manifest_sha256':p['source_manifest_sha256'],'input_sha256':p['input_sha256'],'normal_job_id':os.environ.get('HEPTA_RUNTIME_JOB_ID')},sort_keys=True,indent=2)+'\\\\\\\\n').encode())\\\\nos.execv(sys.executable,[sys.executable,'-I','-B',str(root/'source/run_c_readonly.py'),'--source-manifest',p['source_manifest_sha256'],'--input-sha256',p['input_sha256'],'--output',str(root/'first_readback_v1')])\\\\n\\\"\\n  ],\\n  \\\"cwd\\\": \\\"/home/qian-qi/work/ndu-actor72-c-success-readonly-29c21622-20261226-v1\\\",\\n  \\\"env\\\": {\\n    \\\"OMP_NUM_THREADS\\\": \\\"1\\\",\\n    \\\"OPENBLAS_NUM_THREADS\\\": \\\"1\\\",\\n    \\\"MKL_NUM_THREADS\\\": \\\"1\\\",\\n    \\\"NUMEXPR_NUM_THREADS\\\": \\\"1\\\",\\n    \\\"PYTHONDONTWRITEBYTECODE\\\": \\\"1\\\"\\n  },\\n  \\\"timeout_seconds\\\": 240,\\n  \\\"cpu_quota_percent\\\": 100,\\n  \\\"memory_max_bytes\\\": 2147483648,\\n  \\\"nice\\\": 15,\\n  \\\"idempotency_key\\\": \\\"ndu-actor72-c-success-readonly-first-29c21622-20261226-v1\\\"\\n}\\n\",\"version\":\"66306:31983278:3149:1798342310151775189:1798342310152775192\"}],\"snapshot_scope\":\"independent_file\",\"truncated\":false}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  }
+}

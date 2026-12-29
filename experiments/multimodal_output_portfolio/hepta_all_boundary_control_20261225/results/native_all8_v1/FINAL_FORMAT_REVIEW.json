@@ -1,0 +1,60 @@
+{
+  "blocking_findings": [],
+  "diff_sha256": "393875ae0add40ecdf49a0930524e7e9bf1e22568672b8025757eeaefc376557",
+  "files": [
+    {
+      "final_sha256": "dbb20cbda47994d6fdab836ea34c59d9cb846d904d3218e4db7de78c09e7e7f3",
+      "path": "codex-rs/hepta-neuron/src/hcsn_qvi_all_boundary_control.rs",
+      "tested_sha256": "691420a7e000b4802d1759b02d39962896f42961472441e579d910988f946173"
+    },
+    {
+      "final_sha256": "79ab0e5af557dbde80892dbf966a76b5d2bb1a39fcb7bd92bc7df4df1a7e35f1",
+      "path": "codex-rs/hepta-neuron/src/hcsn_qvi_all_boundary_control_tests.rs",
+      "tested_sha256": "0ee21d7fbb2a95ebe5e828ab209e2c6a212e9725e9a317a87b74e497e998214b"
+    },
+    {
+      "final_sha256": "ebcce74f90917630a6130991eb88c943501bea33246c523428fed336cbf6e6af",
+      "path": "codex-rs/hepta-neuron/src/hcsn_qvi_all_boundary_execution.rs",
+      "tested_sha256": "7cddd05d1dc4bff356f00caa3c8355c0f159eea59701537e7cad6805461bf531"
+    },
+    {
+      "final_sha256": "ca4386479f1c92c2fea9f696ec4b59a3a713a7a1051102b6536a155a00b63197",
+      "path": "codex-rs/hepta-neuron/src/hcsn_qvi_boundary_execution.rs",
+      "tested_sha256": "30dc0ae9884ef0e36a19c683d9e4cb1cff1db337001771646568d526314066c5"
+    },
+    {
+      "final_sha256": "882a7becf4374679a8f6f4525919eed94128d8e9f8bbb2b0d4516d15f000543a",
+      "path": "codex-rs/hepta-neuron/src/hcsn_qvi_boundary_output_tests.rs",
+      "tested_sha256": "9a5bbfed4c6a84ca0521f590406ba4057ef16d4fb27467d5aab1c7db1001a20b"
+    },
+    {
+      "final_sha256": "8884f64dd42306da84116c1fa26bbaddf7a5d4b7214ba42fab4da4f45bf626f8",
+      "path": "codex-rs/hepta-neuron/src/lib.rs",
+      "tested_sha256": "f13093300bae95a46b21e0ce28cfb73ac15460f7fbc968f104531e72e8d39a06"
+    },
+    {
+      "final_sha256": "cb2f802ce54181a725713df48461e76b2f47a0fe929525ddd128b2b91bcfca19",
+      "path": "codex-rs/hepta-neuron/examples/hcsn_qvi_all_boundary_control_probe.rs",
+      "tested_sha256": "265e6a6737411bbba2f20f397b3aaae10136ee1404fbfd909ebee33e8c4b48cf"
+    }
+  ],
+  "final_manifest_sha256": "d93965ef9c960d402aceba51864fa7ce224a10094d9e2d2f8bf6784df2955631",
+  "limits": [
+    "350 tests and 72 native/NumPy cases refer to the pre-fix/fmt executable; this is a source equivalence review, not post-format execution evidence.",
+    "The trained-model sampled/greedy paths in the frozen 72 matrix all Emit0; deeper A/B carry was covered by static routes and separate native fixture tests.",
+    "No universal branch equality at floating point CDF/argmax/quantizer thresholds is inferred.",
+    "Existing unrelated initial-state needless_range_loop warning is retained, not fixed by this review."
+  ],
+  "observed_changes": [
+    "Whitespace, line wrapping and trailing commas in arrays, multi-element tuple types, function argument lists, struct literals and enums.",
+    "Equivalent decomposition of grouped use declarations and ordering of ordinary module/reexport declarations.",
+    "Two from_fn closures wrap the identical single arithmetic expression in a block; no semicolon or evaluation-order change.",
+    "One probe match arm wraps the identical expression in a block and omits the optional separating comma."
+  ],
+  "probe_rerun": 0,
+  "review_method": "Read diff and inspect every non-whitespace lexical edit with exact paired source files; no compilation, tests, probe or numerical rerun. The lexical audit is a review aid, not a formal Rust parser proof.",
+  "schema": "native-all8-final-format-independent-review-v1",
+  "science_executions": 0,
+  "status": "passed-read-only-equivalence-review",
+  "tests_rerun": 0
+}

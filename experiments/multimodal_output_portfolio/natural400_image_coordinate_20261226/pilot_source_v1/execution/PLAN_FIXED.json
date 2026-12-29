@@ -1,0 +1,825 @@
+{
+  "schema": "hepta.natural400.image-coordinate-real8.executor-plan.v1",
+  "source_manifest": "8d7a8caadecf1516c4ef4f95eaabbb484515f7c238061355d7625d832b28a498",
+  "python": "/usr/bin/python3.14",
+  "result_schema": "natural400.static8.four-coordinates.two-rounds.strict-CE.v1.result",
+  "resources": {
+    "work_seconds": 180,
+    "child_wait_seconds": 240,
+    "outer_deadline_seconds": 300,
+    "normal_operator_seconds": 330,
+    "cpu_percent": 100,
+    "memory_bytes": 4294967296,
+    "nice": 15,
+    "child_limits": {
+      "RLIMIT_CPU": [
+        210,
+        225
+      ],
+      "RLIMIT_AS": [
+        3221225472,
+        3221225472
+      ],
+      "RLIMIT_FSIZE": [
+        2147483648,
+        2147483648
+      ],
+      "RLIMIT_CORE": [
+        0,
+        0
+      ]
+    },
+    "raw_cap": 1073741824,
+    "one_frame_cap": 67108863,
+    "archive_cap": 2147483648,
+    "min_new_free_disk": 8589934592,
+    "four_thread_vars_one": true,
+    "qualified_C_scan_cost_separate": true,
+    "actual_outer_supervisor_not_in_callable_packet": false,
+    "outer_archive_cap": 4294967296,
+    "parent_io_deadline_scope": "Late Popen admission and child wait deadline accounting; synchronous parent I/O and OS scheduling are not a hard realtime bound.",
+    "restoration_scan_scope": "Original file hash/typed scan and five train snapshots are inside the fixed child work budget, separately reported as restoration setup; no original numerical replay.",
+    "raw_cap_scope": "Independent new two-round profile, not a modification of the prior constant pilot or pure18."
+  },
+  "thread_variables": [
+    "OMP_NUM_THREADS",
+    "OPENBLAS_NUM_THREADS",
+    "MKL_NUM_THREADS",
+    "NUMEXPR_NUM_THREADS"
+  ],
+  "bank_manifest_sha256": "c7fab5b1b86aef45aa2cadd047f01e097899abeaa6365f806007fc6fb88898fc",
+  "bank_root": "/home/qian-qi/work/ndu-risk-418b8fb2-20261225/natural_local_cpu600_v1/inputs/bank_v1",
+  "binding_file": {
+    "bytes": 2637,
+    "sha256": "5516586bce8c6c27b1e13f283e8368c931e3500b63fd4b8aa063abe920ec9953"
+  },
+  "binding_canonical_sha256": "aa9e618cf3a99197f3f0fa1771f17d7bb45ee4f0dea4c827a02a74349fbb479a",
+  "selected_binding_file": {
+    "bytes": 11381,
+    "sha256": "f95e81042223160395dde7fedcf433a9a95ff4ef6dc8e506fbddde7f5ddd2d3e"
+  },
+  "selected_binding_canonical_sha256": "13c22bc142c7cd3fe7299e38a9decf7d7767e847f950c900c1f39f0595e16bfb",
+  "pure18_binding_file": {
+    "bytes": 9497,
+    "sha256": "e76f10755052b2da053da5fed63e2e87a749fc7f4fe472699f7663b0eba04ae2"
+  },
+  "pure18_source_commit": "47c6778583eb3f51172bb53310767fd907d0eda4",
+  "pure18_result": {
+    "bytes": 326887,
+    "sha256": "bdb0369349392abd1c113c289b2387fb2ff239a89d1b0d833fa895cd22d50c7d"
+  },
+  "C_source_manifest": "700b399fcf9d99fb59ea0511bba01151e2c8014869a3c1c7495e08627997caec",
+  "starting_selected_owner": "24e507fcde6bf039b8ee4da26736fa273aafe01b3e2409616cced6b2c227533d",
+  "original_C_owner": "d42403d389888aef91de0b668c1c473d72422103c9963d544191d2fa3b0010f9",
+  "environment_lock": {
+    "bytes": 1655,
+    "sha256": "f4dad2ad7e3b1de61b7ce9aef7555621c2d16a2bc007bed6ec3e885c5a4250f1"
+  },
+  "expected_setup": {
+    "numpy_import_attempted": true,
+    "numpy_import_returned": true,
+    "source_import_attempted": true,
+    "source_import_returned": true,
+    "original_C_recovery_attempted": 1,
+    "original_C_recovery_returned": 1,
+    "pilot_attempted": 1,
+    "pilot_returned": 1,
+    "prior_pure18_admission_attempted": 1,
+    "prior_pure18_admission_returned": 1,
+    "selected_recovery_attempted": 1,
+    "selected_recovery_returned": 1
+  },
+  "expected_counts": {
+    "0": {
+      "natural_image_coordinate:coordinate_preflight": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_image_coordinate:bank_construct": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_image_coordinate:bank_observations": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_image_coordinate:coordinate_observations_check": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_image_coordinate:coordinate_selected_reference": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_image_coordinate:bank_targets": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_image_coordinate:coordinate_initial_check": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_image_coordinate:bank_postcheck": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_image_coordinate:coordinate_input_binding": {
+        "requested": 2,
+        "attempted": 2,
+        "returned": 2,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_image_coordinate:coordinate_score": {
+        "requested": 2050,
+        "attempted": 2050,
+        "returned": 2050,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_image_coordinate:coordinate_select": {
+        "requested": 2,
+        "attempted": 2,
+        "returned": 2,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_image_coordinate:coordinate_interval_gate": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_image_coordinate:tree_forward": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_image_coordinate:input_forward": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_image_coordinate:q_initial": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_image_coordinate:composed_forward": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_image_coordinate:readout_forward": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_image_coordinate:actor": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_image_coordinate:emit_all": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_image_coordinate:score_tree": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_image_coordinate:objective_actual": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_image_coordinate:compose": {
+        "requested": 8,
+        "attempted": 8,
+        "returned": 8,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_image_coordinate:score_leaf": {
+        "requested": 8,
+        "attempted": 8,
+        "returned": 8,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_image_coordinate:conditional_actual": {
+        "requested": 8,
+        "attempted": 8,
+        "returned": 8,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_image_coordinate:serialize": {
+        "requested": 32,
+        "attempted": 32,
+        "returned": 32,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_image_coordinate:decode": {
+        "requested": 128,
+        "attempted": 128,
+        "returned": 128,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_image_coordinate:memory_admit": {
+        "requested": 32,
+        "attempted": 32,
+        "returned": 32,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "restoration:c0_adapter_construct": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0,
+        "refused_before_call": 0
+      }
+    },
+    "1": {
+      "natural_image_coordinate:coordinate_preflight": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_image_coordinate:bank_construct": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_image_coordinate:bank_observations": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_image_coordinate:coordinate_observations_check": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_image_coordinate:coordinate_selected_reference": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_image_coordinate:bank_targets": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_image_coordinate:coordinate_initial_check": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_image_coordinate:bank_postcheck": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_image_coordinate:coordinate_input_binding": {
+        "requested": 2,
+        "attempted": 2,
+        "returned": 2,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_image_coordinate:coordinate_score": {
+        "requested": 2050,
+        "attempted": 2050,
+        "returned": 2050,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_image_coordinate:coordinate_select": {
+        "requested": 2,
+        "attempted": 2,
+        "returned": 2,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_image_coordinate:coordinate_interval_gate": {
+        "requested": 2,
+        "attempted": 2,
+        "returned": 2,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_image_coordinate:tree_forward": {
+        "requested": 2,
+        "attempted": 2,
+        "returned": 2,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_image_coordinate:input_forward": {
+        "requested": 2,
+        "attempted": 2,
+        "returned": 2,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_image_coordinate:q_initial": {
+        "requested": 2,
+        "attempted": 2,
+        "returned": 2,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_image_coordinate:composed_forward": {
+        "requested": 2,
+        "attempted": 2,
+        "returned": 2,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_image_coordinate:readout_forward": {
+        "requested": 2,
+        "attempted": 2,
+        "returned": 2,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_image_coordinate:actor": {
+        "requested": 2,
+        "attempted": 2,
+        "returned": 2,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_image_coordinate:emit_all": {
+        "requested": 2,
+        "attempted": 2,
+        "returned": 2,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_image_coordinate:score_tree": {
+        "requested": 2,
+        "attempted": 2,
+        "returned": 2,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_image_coordinate:objective_actual": {
+        "requested": 2,
+        "attempted": 2,
+        "returned": 2,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_image_coordinate:compose": {
+        "requested": 16,
+        "attempted": 16,
+        "returned": 16,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_image_coordinate:score_leaf": {
+        "requested": 16,
+        "attempted": 16,
+        "returned": 16,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_image_coordinate:conditional_actual": {
+        "requested": 16,
+        "attempted": 16,
+        "returned": 16,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_image_coordinate:serialize": {
+        "requested": 64,
+        "attempted": 64,
+        "returned": 64,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_image_coordinate:decode": {
+        "requested": 192,
+        "attempted": 192,
+        "returned": 192,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_image_coordinate:memory_admit": {
+        "requested": 32,
+        "attempted": 32,
+        "returned": 32,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_image_coordinate:coordinate_bias": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_image_coordinate:coordinate_materialize": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_image_coordinate:head_owner": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_image_coordinate:core_owner": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_image_coordinate:coordinate_owner_change": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_image_coordinate:coordinate_hard_check": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "restoration:c0_adapter_construct": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0,
+        "refused_before_call": 0
+      }
+    },
+    "2": {
+      "natural_image_coordinate:coordinate_preflight": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_image_coordinate:bank_construct": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_image_coordinate:bank_observations": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_image_coordinate:coordinate_observations_check": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_image_coordinate:coordinate_selected_reference": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_image_coordinate:bank_targets": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_image_coordinate:coordinate_initial_check": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_image_coordinate:bank_postcheck": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_image_coordinate:coordinate_input_binding": {
+        "requested": 2,
+        "attempted": 2,
+        "returned": 2,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_image_coordinate:coordinate_score": {
+        "requested": 2050,
+        "attempted": 2050,
+        "returned": 2050,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_image_coordinate:coordinate_select": {
+        "requested": 2,
+        "attempted": 2,
+        "returned": 2,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_image_coordinate:coordinate_interval_gate": {
+        "requested": 3,
+        "attempted": 3,
+        "returned": 3,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_image_coordinate:tree_forward": {
+        "requested": 3,
+        "attempted": 3,
+        "returned": 3,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_image_coordinate:input_forward": {
+        "requested": 3,
+        "attempted": 3,
+        "returned": 3,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_image_coordinate:q_initial": {
+        "requested": 3,
+        "attempted": 3,
+        "returned": 3,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_image_coordinate:composed_forward": {
+        "requested": 3,
+        "attempted": 3,
+        "returned": 3,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_image_coordinate:readout_forward": {
+        "requested": 3,
+        "attempted": 3,
+        "returned": 3,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_image_coordinate:actor": {
+        "requested": 3,
+        "attempted": 3,
+        "returned": 3,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_image_coordinate:emit_all": {
+        "requested": 3,
+        "attempted": 3,
+        "returned": 3,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_image_coordinate:score_tree": {
+        "requested": 3,
+        "attempted": 3,
+        "returned": 3,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_image_coordinate:objective_actual": {
+        "requested": 3,
+        "attempted": 3,
+        "returned": 3,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_image_coordinate:compose": {
+        "requested": 24,
+        "attempted": 24,
+        "returned": 24,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_image_coordinate:score_leaf": {
+        "requested": 24,
+        "attempted": 24,
+        "returned": 24,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_image_coordinate:conditional_actual": {
+        "requested": 24,
+        "attempted": 24,
+        "returned": 24,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_image_coordinate:serialize": {
+        "requested": 96,
+        "attempted": 96,
+        "returned": 96,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_image_coordinate:decode": {
+        "requested": 256,
+        "attempted": 256,
+        "returned": 256,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_image_coordinate:memory_admit": {
+        "requested": 32,
+        "attempted": 32,
+        "returned": 32,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_image_coordinate:coordinate_bias": {
+        "requested": 2,
+        "attempted": 2,
+        "returned": 2,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_image_coordinate:coordinate_materialize": {
+        "requested": 2,
+        "attempted": 2,
+        "returned": 2,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_image_coordinate:head_owner": {
+        "requested": 2,
+        "attempted": 2,
+        "returned": 2,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_image_coordinate:core_owner": {
+        "requested": 2,
+        "attempted": 2,
+        "returned": 2,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_image_coordinate:coordinate_owner_change": {
+        "requested": 2,
+        "attempted": 2,
+        "returned": 2,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "natural_image_coordinate:coordinate_hard_check": {
+        "requested": 2,
+        "attempted": 2,
+        "returned": 2,
+        "failed": 0,
+        "refused_before_call": 0
+      },
+      "restoration:c0_adapter_construct": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0,
+        "refused_before_call": 0
+      }
+    }
+  },
+  "expected_measured": {
+    "0": {
+      "c0_scalar_forwards_returned": 0,
+      "c0_scalar_reverses_returned": 0,
+      "qvi_step_examples_returned": 0,
+      "complete_head_examples_returned": 8,
+      "complete_tree_examples_returned": 8,
+      "conditional_exp_terms_returned": 8,
+      "actual_objective_exp_terms_returned": 8
+    },
+    "1": {
+      "c0_scalar_forwards_returned": 0,
+      "c0_scalar_reverses_returned": 0,
+      "qvi_step_examples_returned": 0,
+      "complete_head_examples_returned": 16,
+      "complete_tree_examples_returned": 16,
+      "conditional_exp_terms_returned": 16,
+      "actual_objective_exp_terms_returned": 16
+    },
+    "2": {
+      "c0_scalar_forwards_returned": 0,
+      "c0_scalar_reverses_returned": 0,
+      "qvi_step_examples_returned": 0,
+      "complete_head_examples_returned": 24,
+      "complete_tree_examples_returned": 24,
+      "conditional_exp_terms_returned": 24,
+      "actual_objective_exp_terms_returned": 24
+    }
+  },
+  "zero_result_fields": [
+    "new_initializers",
+    "new_foundation_forwards",
+    "new_qvi_ticks",
+    "new_reverse_calls",
+    "new_c0_calls",
+    "old_qualification_replays",
+    "new_eval_bank_reads",
+    "new_QP_solves"
+  ],
+  "owned_work_root": "/home/qian-qi/work/ndu-natural400-image-coordinate-pilot-29c21622-20261226-v1",
+  "output_name": "first_pilot_v1",
+  "operator_key": "ndu-natural400-static8-image-coordinate-pilot-first-29c21622-20261226-v1",
+  "automatic_retry": false,
+  "first_actual_use_requires_root_publication": true,
+  "acceptance": "Per-round original hard gate AND qualified directed-real three-moment gate; initial inconclusive status does not suppress either fixed search round.",
+  "retained_input_scope": "Original C five train captures, plus separately restored accepted115 owner and two reference captures. Full original science/source hashing can read opaque eval bytes in old47; no eval semantic expansion. Prior selected RESULT is decoded only after the new initial complete8 emissions.",
+  "fatal_no_new_owner": true,
+  "ordinary_rejection_keeps_current": true,
+  "pure18_no_replay": true,
+  "capacity": {
+    "bytes": 5711,
+    "sha256": "278571cad2da27419e2e73fd52a463f46aa5f50c0bfe78b6668552b88f54aa56"
+  }
+}

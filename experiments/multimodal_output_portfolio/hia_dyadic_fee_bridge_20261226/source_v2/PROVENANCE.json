@@ -1,0 +1,199 @@
+{
+  "old_source_commit": "6b223bc3257f31cdfbd5a94c29ea2d3e53337ea8",
+  "old_source_manifest_sha256": "55535f4f1e96978857ab48f4ba37fe5c5da54e9214b84b013ddbc5c1e6c1f188",
+  "old_result_commit": "8349f7d63cb65f3b2fe828917b3babbc9d126909",
+  "original_hia": {
+    "bytes": 2343,
+    "sha256": "91713e5682eff82718ce9b49af450eb49eceeef0148831fab64fa23a86d59611"
+  },
+  "original_reference": {
+    "bytes": 5280,
+    "sha256": "2ba3ff74812c9091c7f194947e58811729301ca9e8d25945e4122dd671071c0a"
+  },
+  "gate_proof": {
+    "bytes": 19178,
+    "sha256": "6a6ad9d37f30563f573c2ec932100982db69c49b55e57686fd3409d6266d7d1c",
+    "git_blob": "069083efba67fe4d7e8c58103b2485f5840131da"
+  },
+  "subject": {
+    "core_sha256": "911630a82ab1d384dd03cbc0d28bc64deb799be4e5518d2f71e5cce2a797d481",
+    "entry_symbol": "risk_budget_general",
+    "final_image_sha256": "8bafa1abd6c089d014e6ae5c1b161be884cf28a16ac5fce8da56f146b5c54d83",
+    "foreign_buffer_exports": [],
+    "input_sha256": "911630a82ab1d384dd03cbc0d28bc64deb799be4e5518d2f71e5cce2a797d481",
+    "object_sha256": "992a6869631ce20da7e8c4e476c720c518b2431b4587b179468eb49511a996dd"
+  },
+  "image_binding": {
+    "dynamic_binding": "NOW",
+    "entry_offset": 1440,
+    "entry_symbol": "risk_budget_general",
+    "external_semantics": "libc abort is nonreturning",
+    "final_image_sha256": "8bafa1abd6c089d014e6ae5c1b161be884cf28a16ac5fce8da56f146b5c54d83",
+    "linked_text_file_offset": 4128,
+    "linked_text_sha256": "6a4f8f250a4604a899fbbbbbbfd69135712612b7d47d55699ab8afea2281c3f2",
+    "linked_text_vaddr": 4128,
+    "object_sha256": "992a6869631ce20da7e8c4e476c720c518b2431b4587b179468eb49511a996dd",
+    "relocations": [
+      {
+        "addend": -4,
+        "displacement": -1454,
+        "linked_target": 4112,
+        "offset": 1434,
+        "symbol": "abort",
+        "type": 4
+      },
+      {
+        "addend": -4,
+        "displacement": -1568,
+        "linked_target": 4128,
+        "offset": 1564,
+        "symbol": "__hia_native_fn_0",
+        "type": 4
+      }
+    ]
+  },
+  "old_result": {
+    "agent_service_profile_issued": false,
+    "canonical_emit_api_calls_including_compile": 14,
+    "commit": "6b223bc3257f31cdfbd5a94c29ea2d3e53337ea8",
+    "counter_scope": "named wrapper invocations, not every internal function/arithmetic step",
+    "counts": {
+      "assemble": 7,
+      "assemble_for_refusal": 8,
+      "compile_with_reemit": 7,
+      "decoder_refusal": 7,
+      "emit": 7,
+      "fraction_reference": 504,
+      "host_refusal": 24,
+      "independent_proof": 10,
+      "integer_reference": 504,
+      "live_binding": 7,
+      "native_call": 1152,
+      "profile_refusal": 8,
+      "sealed_load": 7
+    },
+    "environment_sha256": "226da12021e4c1fd37bb9191d5530935bb6df0c5bb2390a771f3273fd2b3495f",
+    "finite_native_not_an_all_input_proof": true,
+    "general_gate_clean": 504,
+    "general_gate_dirty_high_words": 504,
+    "host_refusals": 24,
+    "independent_isa_model_is_trusted_python": true,
+    "mul_native": 64,
+    "native_return_count": 1152,
+    "new_vm_calls": 0,
+    "old_posterior_calls": 0,
+    "passed": true,
+    "positive_artifacts": 7,
+    "positive_obligations": 35,
+    "production_runtime_changed": false,
+    "runtime_job_after": {
+      "admitted_hepta_names": [
+        "HEPTA_RUNTIME_JOB_ID"
+      ],
+      "environment_key": "HEPTA_RUNTIME_JOB_ID",
+      "job_id": "1a2b0a29707-d253-2c376",
+      "schema": "hia.isolated-shr.runtime-job.v1"
+    },
+    "runtime_job_before": {
+      "admitted_hepta_names": [
+        "HEPTA_RUNTIME_JOB_ID"
+      ],
+      "environment_key": "HEPTA_RUNTIME_JOB_ID",
+      "job_id": "1a2b0a29707-d253-2c376",
+      "schema": "hia.isolated-shr.runtime-job.v1"
+    },
+    "schema": "hia.isolated-shr.qualification.v1",
+    "scientific_elapsed_seconds": 68.1301998088602,
+    "semantic_refutations": 3,
+    "shift_native": 80,
+    "source_manifest_sha256": "55535f4f1e96978857ab48f4ba37fe5c5da54e9214b84b013ddbc5c1e6c1f188",
+    "structural_refusals": 15
+  },
+  "old_root_readback": {
+    "schema": "hepta.hia-r2.root-actual-readback.v1",
+    "job": "1a2b0a29707-d253-2c376",
+    "actual_exit": 0,
+    "output_complete": true,
+    "source_commit": "6b223bc3257f31cdfbd5a94c29ea2d3e53337ea8",
+    "source_manifest": "55535f4f1e96978857ab48f4ba37fe5c5da54e9214b84b013ddbc5c1e6c1f188",
+    "environment": "226da12021e4c1fd37bb9191d5530935bb6df0c5bb2390a771f3273fd2b3495f",
+    "positive_artifacts": 7,
+    "positive_obligations": 35,
+    "all_expected_solver_results": true,
+    "semantic_refutations": 3,
+    "native_readback": {
+      "records": 1152,
+      "all_actual_match_independent_BigInt": true,
+      "lossless_integer_lexing": true,
+      "counts": {
+        "multiply_u64": 64,
+        "shr_0": 16,
+        "shr_1": 16,
+        "shr_9": 16,
+        "shr_16": 16,
+        "shr_31": 16,
+        "risk_budget_general": 1008
+      }
+    },
+    "structural_refusals": 15,
+    "host_refusals": 24,
+    "full_archive": {
+      "bytes": 54829771,
+      "complete": true,
+      "members": 12487,
+      "path": "/home/qian-qi/work/ndu-head-action-oracle-29c21622-20261225-v1/hia_shr_first_qualification_r2_v1.original.zip",
+      "sha256": "e8c26d0214c251172251159cfdde1bf00c859b226f06e70fd4368072a7797d10"
+    },
+    "whole_archive_host_sha256_confirmed": true,
+    "total_wall_seconds": 89.97959517710842,
+    "production_runtime_modified": false,
+    "assumptions": [
+      "The caller obeys SysV AMD64, provides a live nonwrapping stack with 16 KiB available below RSP, and uses a conforming return address.",
+      "For ABI-admitted nonempty borrowed ranges the caller supplies a live initialized allocation disjoint from the active stack; mutable ranges are exclusive for the synchronous call.",
+      "The loader maps the inspected file bytes with the checked permissions and resolves the immediately bound abort slot to a nonreturning libc abort; hostile interposition is outside the contract.",
+      "The independent Python Core/x86/ELF models, canonical Core verifier and the identified Z3 implementation are trusted; their refinement to the complete hardware ISA is not kernel-proved.",
+      "Native traps are observed as nonreturning abort, with preceding caller-memory effects retained; distinct HIA trap codes are not promised by the existing native ABI.",
+      "No concurrency, signals, hardware faults, stack exhaustion, timing, side-channel or arbitrary native-caller safety claim is made."
+    ],
+    "out_of_scope_obligations": [
+      {
+        "property": "complete_x86_hardware_refinement",
+        "reason": "The independent instruction semantics and ELF/loader model are trusted Python implementations.",
+        "status": "unproved"
+      },
+      {
+        "property": "whole_HIA_language_refinement",
+        "reason": "Only the declared finite Safe Core profile is admitted.",
+        "status": "unproved"
+      },
+      {
+        "property": "foreign_pointer_provenance_and_liveness",
+        "reason": "The synchronous caller supplies the live private allocation and stack.",
+        "status": "assumed"
+      },
+      {
+        "property": "concurrency_signals_faults_and_side_channels",
+        "reason": "These observations lie outside the sequential return/abort/byte model.",
+        "status": "unproved"
+      },
+      {
+        "property": "execution_authorization",
+        "reason": "A mathematical validation receipt does not authorize loading, execution or adoption.",
+        "status": "not_granted"
+      }
+    ],
+    "scope": "Successful isolated u64 multiply, five constant u32 logical shifts, and conservative visible risk-budget gate. Conditional on the audited ISA/model/solver and declared profile; not full floating-point Hepta/NDU/encoder training or service deployment.",
+    "gate_assumption": "The supplied fee multiplier must already upper-bound exp(eta*cost); this integer program does not implement exp or calibrate probabilities."
+  },
+  "exact_exp": {
+    "bytes": 9022,
+    "sha256": "fb3a6d96f17f70dcc4cebff8d25b621261ec249096cc4ed7822ebce8fd7cfa8e",
+    "source_commit": "47c6778583eb3f51172bb53310767fd907d0eda4",
+    "result_commit": "b1f958f019e708e1a496b050b2cc567783bfac0c",
+    "result_sha256": "bdb0369349392abd1c113c289b2387fb2ff239a89d1b0d833fa895cd22d50c7d"
+  },
+  "source_only": true,
+  "new_smt": 0,
+  "new_native": 0,
+  "new_exp_execution": 0
+}

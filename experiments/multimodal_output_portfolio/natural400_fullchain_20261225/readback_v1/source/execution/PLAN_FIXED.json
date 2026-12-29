@@ -1,0 +1,65 @@
+{
+  "schema": "hepta.natural400.readback-executor.v1",
+  "scope": "Immutable originals, ZIPs, typed frames and saved scalar arithmetic only. No model, adjoint, exp/log, codec, QP, training or bank execution.",
+  "resources": {
+    "work_seconds": 900,
+    "child_wait_seconds": 1140,
+    "outer_deadline_seconds": 1260,
+    "operator_timeout_seconds": 1380,
+    "operator_cpu_quota_percent": 100,
+    "operator_memory_max_bytes": 4294967296,
+    "operator_nice": 15,
+    "child_limits": {
+      "RLIMIT_CPU": [
+        1020,
+        1080
+      ],
+      "RLIMIT_AS": [
+        3221225472,
+        3221225472
+      ],
+      "RLIMIT_FSIZE": [
+        1073741824,
+        1073741824
+      ],
+      "RLIMIT_CORE": [
+        0,
+        0
+      ]
+    },
+    "science_zip_cap_bytes": 268435456,
+    "outer_zip_cap_bytes": 536870912,
+    "minimum_free_disk_bytes": 2147483648,
+    "streamed_archive_file_JSON_read_cap_bytes": 34359738368,
+    "archive_compression": "ZIP_STORED"
+  },
+  "require": {
+    "original_status": "FAILED",
+    "original_numerical_result_complete": true,
+    "dynamic_trees": 39,
+    "static_trees": 3,
+    "analytic_directions": 17,
+    "fd_scalar_checks": 19,
+    "critic_scalar_sums": 39,
+    "static_saved_checks": 3,
+    "identity_saved_refusals": 9,
+    "typed_expansions": 45,
+    "structural_frame_scans": 1,
+    "physics_replays": 0,
+    "finalizer_groups_actual_retained": 4
+  },
+  "count_scope": "Actual AuditIO wrapper counts exclude reader internal reads; original scientific counters remain a separate historical record.",
+  "input_admission": "Only fixed PINS originals; exact source/executor and original manifests; no reconstructed originals.",
+  "output_rule": "New create-only output, never alter original frames. Derived index is explicitly marked as an audit derivative.",
+  "operator_key": "natural400-fullchain-original-readback-29c21622-v1",
+  "output_name": "first_fullchain_readback_v1",
+  "automatic_retry": false,
+  "source_manifest": "6625f8c3cffb207b0367d1b73e23c191665bbfc9f2f8497e3ccfd292311c9109",
+  "python": "/usr/bin/python3.14",
+  "thread_variables": [
+    "OMP_NUM_THREADS",
+    "OPENBLAS_NUM_THREADS",
+    "MKL_NUM_THREADS",
+    "NUMEXPR_NUM_THREADS"
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "schema": "ndu.objective.full-context-review.v1",
+  "passed_as_source_audit": true,
+  "complete_owner_budget_context_for_declared_scope": true,
+  "candidate_is_not_main": true,
+  "base": "9f1ae4287ce04762858634d5551618aa94c6cfb4",
+  "main_evidence_commit": "60366fd8c451991e185c54c8b2bdc4eb9c125439",
+  "candidate_patch_sha256": "3bbfb27ed2617242f9e89b468f1a9a12e11c1aeaa1c533067aa2117dd9e0781c",
+  "findings": {
+    "provider_budget": "inherited gap before runner budget start; no hard CPU cancellation claimed",
+    "new_run_failure": "new Admitted/revision=1 remains at local lock release on second-clock or context error",
+    "policy_finalizer": "preserves real policy receipt; no coordinator rollback",
+    "expiry": "50ms monitor sleep plus other work, not guaranteed latency; Cancelled remains retained",
+    "minimal_patch": "one state branch using existing cancel_run/remove_closed_run only for fresh insertion"
+  },
+  "patch_status": "source-only uncompiled/unexecuted",
+  "proposal_identity": {
+    "bytes": 43374,
+    "sha256": "329db890b5fca8d420245a13372d6c3bdd9aae4b62c3e6c8883680f405f837bc",
+    "git_blob_sha1": "a0bd9900644812950f48e681e39b8b1d32869ef8"
+  },
+  "patch_identity": {
+    "bytes": 6225,
+    "sha256": "2f363f7686881d4fb9614007c4a4163552b464ae2e79952d230e589a339b35a7",
+    "git_blob_sha1": "5bd0b1dfc0d7b8fb5e8102342eb4a7a16e0087d0"
+  },
+  "actual_validation": {
+    "source_members_exact": 33,
+    "proposal_edit_scope_checks": 10,
+    "patch_reverse_exact": true,
+    "new_Rust_compile": 0,
+    "new_Rust_tests": 0,
+    "candidate_execution": 0
+  },
+  "remaining": [
+    "post-attach policy-binding transaction",
+    "prior idempotent-state semantics",
+    "compatibility runner alignment",
+    "whole preparation-window implementation",
+    "durable cleanup-receipt ABI if required",
+    "real Rust compilation and behavioral validation"
+  ],
+  "old_35_failures": "unchanged; no new attribution or claimed fixed count",
+  "scope_file": "READ_SCOPE.json",
+  "source_facts": [
+    "BUDGET_CONTEXT_FACTS.complete.json",
+    "OWNER_CONTEXT_FACTS.json"
+  ],
+  "report_build_error": "REPORT_METADATA_BUILD_FAILURE.json preserves one local source-excerpt bound typo, corrected without source execution or modification."
+}

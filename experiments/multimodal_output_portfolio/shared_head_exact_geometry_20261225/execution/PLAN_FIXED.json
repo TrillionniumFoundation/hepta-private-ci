@@ -1,0 +1,145 @@
+{
+  "schema": "hepta.shared-head-exact-geometry.execution.v1",
+  "source_manifest": "5ed6d3e98f0d866d91f5e65c22b69c24d29052cc2a7a458deb3d19f986fc7e98",
+  "python": "/usr/bin/python3.14",
+  "roles": {
+    "qualify": {
+      "child_limits": {
+        "CPU": [
+          100,
+          105
+        ],
+        "AS": [
+          805306368,
+          805306368
+        ],
+        "FSIZE": [
+          33554432,
+          33554432
+        ],
+        "NOFILE": [
+          64,
+          64
+        ],
+        "CORE": [
+          0,
+          0
+        ]
+      },
+      "cooperative_seconds": 110,
+      "child_wait_seconds": 120,
+      "outer_deadline_seconds": 150,
+      "operator_timeout_seconds": 180,
+      "operator_cpu_quota_percent": 100,
+      "operator_memory_max_bytes": 1073741824,
+      "operator_nice": 15,
+      "archive_cap_bytes": 67108864
+    },
+    "diagnose": {
+      "child_limits": {
+        "CPU": [
+          100,
+          105
+        ],
+        "AS": [
+          805306368,
+          805306368
+        ],
+        "FSIZE": [
+          33554432,
+          33554432
+        ],
+        "NOFILE": [
+          64,
+          64
+        ],
+        "CORE": [
+          0,
+          0
+        ]
+      },
+      "cooperative_seconds": 110,
+      "child_wait_seconds": 120,
+      "outer_deadline_seconds": 150,
+      "operator_timeout_seconds": 180,
+      "operator_cpu_quota_percent": 100,
+      "operator_memory_max_bytes": 1073741824,
+      "operator_nice": 15,
+      "archive_cap_bytes": 134217728
+    }
+  },
+  "thread_variables": [
+    "OPENBLAS_NUM_THREADS",
+    "OMP_NUM_THREADS",
+    "MKL_NUM_THREADS",
+    "NUMEXPR_NUM_THREADS"
+  ],
+  "case_names": [
+    "rank_zero_center",
+    "rank_zero_separation",
+    "near_rank_exact",
+    "duplicate_rows_feasible",
+    "duplicate_rows_span_separation",
+    "interval_interior",
+    "interval_outside",
+    "interval_straddles",
+    "skew_boundary",
+    "rank_three_face",
+    "rank_four_nine_generators",
+    "gauge_width_exclusion",
+    "fixed_gauge_witness",
+    "reject_forged_witness",
+    "reject_bool",
+    "reject_zero_width",
+    "reject_zero_work_cap",
+    "reject_bit_cap",
+    "log_one",
+    "log_two"
+  ],
+  "inputs": {
+    "assembly_members": {
+      "science/ADMISSION.json": {
+        "bytes": 19569,
+        "sha256": "b6a98b2b704f64d295778ce11655419086b186f400c55500f27fbf89e187ad9f"
+      },
+      "science/PROCESS.json": {
+        "bytes": 353,
+        "sha256": "4c01e0fe9bd8612426d04a67db0dc5238c2056322559f5d0fb555b162a7331f1"
+      },
+      "science/qp/assembly_static/ACTUAL_REQUEST.json": {
+        "bytes": 39820,
+        "sha256": "07c532111da2d15620b3851db7f6401fdffc6fb9f3a0ed54f87049775a524017"
+      },
+      "science/qp/assembly_query/ACTUAL_REQUEST.json": {
+        "bytes": 40920,
+        "sha256": "5385dd2c885f71502050c661cea7156f1bafbb71ac071d28dd917bbe61ebf7f0"
+      },
+      "science/data/000078_assembly_static_terminal_complete_return.npz": {
+        "bytes": 7175,
+        "sha256": "ac8d20617e1fb0c63b45d1ba06699611608e6430d40642f46d9fcf649df4db8d"
+      },
+      "science/data/000306_assembly_query_terminal_complete_return.npz": {
+        "bytes": 7165,
+        "sha256": "7984b441d3527af5cd7a1c546cc4ca378636e23f14323443e764ec82596bfbbe"
+      },
+      "science/data/000308_assembly_query_terminal_complete_return.npz": {
+        "bytes": 7171,
+        "sha256": "b1598765201ac743bb5d7211f7b45151d98132628ef84955fe929fae20d9115b"
+      },
+      "science/FILE_MANIFEST.json": {
+        "bytes": 128900,
+        "sha256": "cf5234029b3c7bf0bfd9d22d7a0ef7bacf31cc275cf79e94cce4c86ff9f8ab4b"
+      },
+      "EXECUTION.json": {
+        "bytes": 2832,
+        "sha256": "3eeb33b88b789fcf0232d4da4ca3154daf69ee3d1383a37d6b4e1881d03e89af"
+      }
+    },
+    "oracle_archive": {
+      "bytes": 5482909,
+      "sha256": "2fd95896e412566f8dae1568b89745faff6d1823a2e27ace9e920a0df415fdf1"
+    }
+  },
+  "qualification_input_raw_cap": 134217728,
+  "automatic_retry": false
+}

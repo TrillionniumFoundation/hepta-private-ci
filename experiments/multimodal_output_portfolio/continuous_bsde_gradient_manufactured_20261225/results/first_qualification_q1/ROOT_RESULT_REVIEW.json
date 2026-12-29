@@ -1,0 +1,153 @@
+{
+  "schema": "hepta.ndu.manufactured-gradient.root-result-review.v1",
+  "source_commit": "1449b6fe1fe9b5497fbf9b1e7d96af7dad158486",
+  "source_manifest_sha256": "cc23dda8858cf16e2ab7d1179b49d824d366c19bcd09fea3a6716c9c68167047",
+  "original_result": {
+    "bytes": 326615,
+    "sha256": "09b5568a25609d8510a57d9333d54de7ed651a749da151bc0550fc908b3a32c0",
+    "full_version_bound_chunks_read": 5
+  },
+  "source_review": "All scientific source, discrete tangents, transposed adjoint, independent finite/continuous Fourier formulas and exact real arithmetic scope reviewed before execution; raw writer prefreeze repair retained.",
+  "actual_receipt": {
+    "archive_bytes": 17271878,
+    "archive_entries": 723,
+    "archive_path": "/home/qian-qi/work/ndu-bsde-gradient-manufactured-29c21622-20261225-v2/first_qualification_q1.original.zip",
+    "archive_sha256": "54c76c5e3281db5b28e55901f91ad87737c58bb1df18cabfa810e272f118d8fc",
+    "execution": {
+      "automatic_retries": 0,
+      "child_launch_attempts": 1,
+      "child_launches": 1,
+      "child_max_rss_kib": 43876,
+      "child_source_matches": true,
+      "child_system_seconds": 0.085439,
+      "child_user_seconds": 1.24104,
+      "exit_code": 0,
+      "limits_readback_matches": true,
+      "parent_seconds_before_archive": 3.4117722790688276,
+      "pid": 2642894,
+      "published_commit": "1449b6fe1fe9b5497fbf9b1e7d96af7dad158486",
+      "scientific_result_passed": true,
+      "source_manifest_sha256": "cc23dda8858cf16e2ab7d1179b49d824d366c19bcd09fea3a6716c9c68167047",
+      "status": "child_finished",
+      "termination_confirmed": true,
+      "timed_out": false,
+      "wait_seconds_after_popen": 120,
+      "wait_wall_seconds": 3.3697459890972823
+    },
+    "library_uploaded": false,
+    "payload_count": 722,
+    "post_archive_seconds": 3.972930147079751,
+    "published_commit": "1449b6fe1fe9b5497fbf9b1e7d96af7dad158486",
+    "scientific_result_passed": true,
+    "scope": "one manufactured-gradient qualification; no model/data/old study calls",
+    "source_manifest_sha256": "cc23dda8858cf16e2ab7d1179b49d824d366c19bcd09fea3a6716c9c68167047",
+    "status": "passed",
+    "transport_gate_limit": 33554432,
+    "transport_gate_passed": true
+  },
+  "root_derived_aggregates": {
+    "finite_gradient_scaled_error_max": 8.881784197001252e-15,
+    "tangent_adjoint_scaled_error_max": 6.38378239159465e-16,
+    "finite_difference_scaled_error_max": 8.881875825095253e-10,
+    "grid_table": [
+      {
+        "kind": "ndu",
+        "M": 16,
+        "moment_error": 0.00032869777650690324,
+        "utility_error": 0.0005896617807933935,
+        "max_utility_gradient_error": 0.001153398221164545,
+        "min_terminal": 0.804942824665044,
+        "min_solution": 0.8570416296258961
+      },
+      {
+        "kind": "external",
+        "M": 16,
+        "moment_error": 0.0007479585458458615,
+        "utility_error": 0.0005989627635576145,
+        "max_utility_gradient_error": 0.0013026810146425233,
+        "min_terminal": 0.6479329509797397,
+        "min_solution": 0.7383479962795572
+      },
+      {
+        "kind": "ndu",
+        "M": 32,
+        "moment_error": 0.00008748633465782696,
+        "utility_error": 0.00015696159973110912,
+        "max_utility_gradient_error": 0.00027192160713701563,
+        "min_terminal": 0.804942824665044,
+        "min_solution": 0.8577784686950428
+      },
+      {
+        "kind": "external",
+        "M": 32,
+        "moment_error": 0.00019948521823542897,
+        "utility_error": 0.00015978219699533391,
+        "max_utility_gradient_error": 0.00030526792670376723,
+        "min_terminal": 0.6479329509797397,
+        "min_solution": 0.7395187296602915
+      },
+      {
+        "kind": "ndu",
+        "M": 64,
+        "moment_error": 0.00002218435834944188,
+        "utility_error": 0.00003980272325948553,
+        "max_utility_gradient_error": 0.0000669793103503652,
+        "min_terminal": 0.8038991739589447,
+        "min_solution": 0.8576688728157197
+      },
+      {
+        "kind": "external",
+        "M": 64,
+        "moment_error": 0.00005055867499237365,
+        "utility_error": 0.000040498529517624116,
+        "max_utility_gradient_error": 0.00007508975830131104,
+        "min_terminal": 0.6462538818918737,
+        "min_solution": 0.7392543598041482
+      },
+      {
+        "kind": "ndu",
+        "M": 128,
+        "moment_error": 0.0000055653207280403905,
+        "utility_error": 0.00000998525936887762,
+        "max_utility_gradient_error": 0.00001668269505117337,
+        "min_terminal": 0.8038670089079427,
+        "min_solution": 0.8575705907080123
+      },
+      {
+        "kind": "external",
+        "M": 128,
+        "moment_error": 0.000012681276911230555,
+        "utility_error": 0.000010158115466646356,
+        "max_utility_gradient_error": 0.000018696615973770592,
+        "min_terminal": 0.6462021680106025,
+        "min_solution": 0.739082818849328
+      }
+    ]
+  },
+  "summary_fields_exactly_match_original": {
+    "environment": true,
+    "credit_witness": true,
+    "external_moment_gate": true,
+    "finite_differences": true,
+    "grid_results": true,
+    "matrix_counts": true,
+    "refusals": true,
+    "work": true,
+    "pure_raw_write_qualification": true
+  },
+  "actual_external_moment_gate": {
+    "actual_continuous_reference": 1.2483823937685574,
+    "feasible": false,
+    "optimization_performed": false,
+    "threshold": 1
+  },
+  "independent_raw_tape_reader_executed": false,
+  "remaining_scope": [
+    "rho=kappa=0 and constant drift/diffusion/policy in this numerical profile",
+    "finite six-parameter qualification, not full400 training or natural multimodal generation",
+    "actual external moment threshold1 remains violated at the prescribed point; no optimization performed",
+    "F64 numerical tolerances are not interval enclosures",
+    "raw tape equation residual reader is being prepared, not yet executed"
+  ],
+  "scientific_reruns": 0
+}

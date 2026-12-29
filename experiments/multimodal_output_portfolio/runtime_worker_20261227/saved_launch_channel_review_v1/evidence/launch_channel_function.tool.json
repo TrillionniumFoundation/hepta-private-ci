@@ -1,0 +1,131 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "Action completed."
+    }
+  ],
+  "structuredContent": {
+    "results": [
+      {
+        "url": "https://github.com/TrillionniumFoundation/hepta-runtime/blob/22478bbaadce72f3bcc2335bd575e14779ab392c/src/mcp/server.rs",
+        "path": "src/mcp/server.rs",
+        "display_url": "https://github.com/TrillionniumFoundation/hepta-runtime/blob/22478bbaadce72f3bcc2335bd575e14779ab392c/src/mcp/server.rs",
+        "display_title": "src/mcp/server.rs",
+        "text_matches": [
+          {
+            "property": "content",
+            "fragment": "\t\t),\n\t\tdescription = \"Fence future execution of one original operator launch_unknown identity using its exact request digest and the original remote launch lock. Requires explicit acknowledgement that historical execution and business effects remain unknown. Refuses any original workload artifact; never launches, signals, replays, or rewrites the original job history. Same-identity management reconciliation revalidates and syncs the existing immutable fence.\"\n\t)]\n\tasync fn process_retire_unobserved(\n\t\t&self,\n\t\tParameters(params): Parameters<runtime::jobs::ProcessRetireUnobservedParams>,\n\t) -> Result<String, String> {",
+            "matches": [
+              {
+                "text": "process_retire_unobserved",
+                "indices": [
+                  478,
+                  503
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "url": "https://github.com/TrillionniumFoundation/hepta-runtime/blob/22478bbaadce72f3bcc2335bd575e14779ab392c/hia/authoring/public_contract_observation_v1/README.md",
+        "path": "hia/authoring/public_contract_observation_v1/README.md",
+        "display_url": "https://github.com/TrillionniumFoundation/hepta-runtime/blob/22478bbaadce72f3bcc2335bd575e14779ab392c/hia/authoring/public_contract_observation_v1/README.md",
+        "display_title": "hia/authoring/public_contract_observation_v1/README.md",
+        "text_matches": [
+          {
+            "property": "content",
+            "fragment": "\nThe Runtime candidate at `d9f443d67f24b74e30ed2d16e43dfd6e0893cd81` declares 136 names in the union of `source_registration.registered_tools` and `unregistered_tools`. The current session exposes 114 H-connector names. Their intersection is 113 and their union is 137. The candidate has 39 source-registered routes; 36 are exposed in this session. This adds zero production qualification or registration claims.\n\nThe one exposed name missing from the candidate declaration is `process_retire_unobserved`. Twenty-three candidate declarations are not exposed; all remain in the union. Three are source-registered: `rea_static_profiles`, `weight_bellman_plan` and `weight_profiles`. Configuration or feature selection may explain exposure differences; missing exposure is not evidence that a contract may be deleted.\n\nThe older `migration.json` handler list contains only 125 names. It omits 11 names present in the 136-name registration declaration. The machine-readable observation therefore derives the declaration set from both registration lists and records the omitted handler names.\n",
+            "matches": [
+              {
+                "text": "process_retire_unobserved",
+                "indices": [
+                  478,
+                  503
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "url": "https://github.com/TrillionniumFoundation/hepta-runtime/blob/22478bbaadce72f3bcc2335bd575e14779ab392c/qualification/ridge-qr-20261204/DEPLOYMENT_AUDIT.md",
+        "path": "qualification/ridge-qr-20261204/DEPLOYMENT_AUDIT.md",
+        "display_url": "https://github.com/TrillionniumFoundation/hepta-runtime/blob/22478bbaadce72f3bcc2335bd575e14779ab392c/qualification/ridge-qr-20261204/DEPLOYMENT_AUDIT.md",
+        "display_title": "qualification/ridge-qr-20261204/DEPLOYMENT_AUDIT.md",
+        "text_matches": [
+          {
+            "property": "content",
+            "fragment": "Its source manifest has no entries for ridge, Bellman, guard, continuation\ncertificate, semantic replay, semantic certificate, or cohort modules.\n\nThis successor includes a local `process_retire_unobserved` management change.\nIt is not equivalent to an unmodified checkout of the base commit, and\nreplacing it blindly with current main could drop deployed local behavior.\nThe audit did not alter that release, launch configuration, policy, credentials,",
+            "matches": [
+              {
+                "text": "process_retire_unobserved",
+                "indices": [
+                  180,
+                  205
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "url": "https://github.com/TrillionniumFoundation/hepta-runtime/blob/22478bbaadce72f3bcc2335bd575e14779ab392c/docs/PROCESS_RETIREMENT_COMPATIBILITY.md",
+        "path": "docs/PROCESS_RETIREMENT_COMPATIBILITY.md",
+        "display_url": "https://github.com/TrillionniumFoundation/hepta-runtime/blob/22478bbaadce72f3bcc2335bd575e14779ab392c/docs/PROCESS_RETIREMENT_COMPATIBILITY.md",
+        "display_title": "docs/PROCESS_RETIREMENT_COMPATIBILITY.md",
+        "text_matches": [
+          {
+            "property": "content",
+            "fragment": "# Unobserved-launch retirement compatibility\n\nThis change restores the deployed `process_retire_unobserved` API while retaining\ncurrent launch, Worker, cancellation, and observation code. Existing v1 fences\nkeep their original bytes. New publications use a separately qualified v2\nprofile. Both versions keep historical execution and business effects unknown.\n",
+            "matches": [
+              {
+                "text": "process_retire_unobserved",
+                "indices": [
+                  81,
+                  106
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "url": "https://github.com/TrillionniumFoundation/hepta-runtime/blob/22478bbaadce72f3bcc2335bd575e14779ab392c/src/mcp/runtime/jobs.rs",
+        "path": "src/mcp/runtime/jobs.rs",
+        "display_url": "https://github.com/TrillionniumFoundation/hepta-runtime/blob/22478bbaadce72f3bcc2335bd575e14779ab392c/src/mcp/runtime/jobs.rs",
+        "display_title": "src/mcp/runtime/jobs.rs",
+        "text_matches": [
+          {
+            "property": "content",
+            "fragment": "\t\t\"original_request_must_not_be_replayed\":true,\n\t\t\"reconcile_via\":\"process_status or same-identity process_retire_unobserved\"})\n}",
+            "matches": [
+              {
+                "text": "process_retire_unobserved",
+                "indices": [
+                  99,
+                  124
+                ]
+              }
+            ]
+          },
+          {
+            "property": "content",
+            "fragment": "\tlet intent = prepare_audit(\n\t\t\"process_retire_unobserved_intent\",\n\t\t&params.host,",
+            "matches": [
+              {
+                "text": "process_retire_unobserved",
+                "indices": [
+                  32,
+                  57
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "isError": false
+}

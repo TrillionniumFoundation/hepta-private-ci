@@ -1,0 +1,86 @@
+{
+  "Git_writes": 0,
+  "boundaries": [
+    "Strict rotation change requires nonzero risk input z, for the illustrative scalar row sp!=0. A nonzero state gradient alone with zero diffusion would not yield strict change; the preceding r>0 example already supplies the required nonzero premise.",
+    "The temporal theorem assumes a given smooth finite-action HJB solution with uniform derivatives. It proves neither its existence nor general DPP/viscosity comparison nor hard-codec regularity.",
+    "The continuous-state stencil on R^d is not automatically a state-constrained or hard-budget scheme. Truncating, clipping or replacing out-of-domain points needs its own consistency, feasible coverage and monotonicity proof.",
+    "Actual spatial interpolation, root error, arithmetic rounding and action optimization residual remain separate. Negative interpolation weights can invalidate monotonicity.",
+    "Identifying a classical HJB function with an achievable control value still requires the inherited admissible-feedback/information conditions; the temporal local-error calculation alone does not establish them.",
+    "The radial model and higher-rank innovation are not claimed as implemented by the present four-action two-branch scientific run."
+  ],
+  "conclusion": "No blocking mathematical error found within the declared fixed-coefficient independent-child and smooth finite-action consistency scope.",
+  "coordinate_and_radial_risk": [
+    "For r>0, tanh(r)/r is strictly decreasing because r-sinh(r)cosh(r) has negative derivative and vanishes at zero. The 3/5,4/5 rotation therefore gives strict inequality of component risks at equal norm.",
+    "The radial alternative is a distinct model. Its derivative at zero is zero; the stated radial gradient is continuous at zero and globally bounded.",
+    "Both risks attain coordinate derivative magnitude C*=4/(3*sqrt(3)) on a coordinate axis. Radial Euclidean Lipschitz constant is C*, whereas the component-sum norm bound is C*sqrt(m).",
+    "The nonnegative bounded Lipschitz risk with R(0)=0 satisfies the inherited BSDE barrier/comparison hypotheses; this does not replace the already frozen component-risk implementation."
+  ],
+  "covariance_and_z": [
+    "At each fixed action, the two signed points on coordinate j contribute (2/(2m))*(m*h)=h to that diagonal and zero to off-diagonals, with zero mean.",
+    "E[v*DeltaW_j]/h = sqrt(m*h)/(2*m*h)*(v_jplus-v_jminus) = (v_jplus-v_jminus)/(2*sqrt(m*h)); the stated denominator is exact.",
+    "Full rank concerns the innovation covariance hI; a degenerate sigma can still produce degenerate state covariance.",
+    "The two-atom covariance outer-product formula has rank at most one; mixing different actions does not repair a given action conditional generator."
+  ],
+  "finite_checks_source_count": {
+    "gradient_attainment": 1,
+    "gradient_identity_and_sign": 130,
+    "moment_cases": 312,
+    "rerun": false,
+    "rotation": 5,
+    "saved_all_true": true,
+    "step_boundary_cases": 36,
+    "total": 484
+  },
+  "new_external_searches": 0,
+  "new_numeric_candidate_imports": 0,
+  "new_scientific_calls": 0,
+  "new_targets": 0,
+  "normal_START": 0,
+  "schema": "ndu.multinoise.independent-static-review.v1",
+  "scope": "Full theory and 2080-byte finite-check source read; all five handoff identities and saved check-table structure verified. No source import or check rerun.",
+  "sharp_monotonicity": [
+    "Differentiating the right side gives 1/(2m) minus/plus nu*sqrt(h)/(2*sqrt(m))*partial_j R. Multiplication by 2m yields nu*sqrt(m*h)*C*<=1.",
+    "Squaring under nonnegative nu and positive h,m gives nu^2*m*h<=27/16, including the scalar m=1 case.",
+    "Necessity is valid because an axis z with tanh(z_j)=1/sqrt(3) is realizable by independent child differences; one numerator is negative whenever the condition fails.",
+    "F_h_prime is positive everywhere, so inverse differentiation preserves the sign; beta/kappa do not remove that negative derivative.",
+    "The iff statement is on all independent real child vectors. Duplicate physical sample points can restrict child values, and the source explicitly excludes inferring necessity for every such restricted stencil.",
+    "At equality the map is nondecreasing, not necessarily strictly increasing. nu=0 needs no risk step-size bound."
+  ],
+  "source_modified": false,
+  "source_pins": [
+    {
+      "bytes": 35493,
+      "path": "/workspace/scratch/29c21622cfa1/root_ndu_multinoise_v1/EXACT_CHECKS_RESULT.json",
+      "sha256": "e1c922aead2d42b1327aaba911c46364dd6033570df11ac1394618eb091cf900"
+    },
+    {
+      "bytes": 9378,
+      "path": "/workspace/scratch/29c21622cfa1/root_ndu_multinoise_v1/MULTINOISE_AND_CUBATURE_ZH.md",
+      "sha256": "4908e4787a503e2711cadc89253f3b46a7a1a45d56df5c14261e1846d27dcec4"
+    },
+    {
+      "bytes": 2080,
+      "path": "/workspace/scratch/29c21622cfa1/root_ndu_multinoise_v1/exact_checks.py",
+      "sha256": "84ed839ae88b5c79814da6a723c82309212c0b9485b33933a8b3be77cd139c04"
+    },
+    {
+      "bytes": 0,
+      "path": "/workspace/scratch/29c21622cfa1/root_ndu_multinoise_v1/exact_stderr.original.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 174,
+      "path": "/workspace/scratch/29c21622cfa1/root_ndu_multinoise_v1/exact_stdout.original.txt",
+      "sha256": "c818c2b56fdc7e6e6b8aae84975a8023b3c7cd86274cbafb12946f8e0f27d24c"
+    }
+  ],
+  "stability_and_root_expansion": [
+    "Risk derivatives cancel in each signed pair; the row sum after the implicit inverse is 1/F_h_prime <=1/(1+beta*h). The Jacobian is nonnegative under the step bound, proving the sup-norm estimate.",
+    "Finite action max is nonexpansive under a uniform per-action bound; different action-dependent sample locations are controlled by the spatial sup norm.",
+    "Constant barriers use z=0 and R=0. For next-step bound K, F_h(plus/minus(K+L*h)) brackets the constant right sides for every ell in[-L,L], so the signed bound M+L*(T-t) follows without an extra nu*m*T term.",
+    "Symmetric Taylor cancellation yields the h generator plus O(h^2); centered differences yield each z_j=sigma_j dot Du+O(h). Risk Lipschitz then makes h times the risk error O(h^2). Constants may depend on fixed m.",
+    "For the implicit expansion, the right side minus F_h(u) is h*D_a+O(h^2). First F_h_prime>=1 gives y-u=O(h); bounded u,y then give the intervening mean-value derivative 1+O(h), establishing y-u=h*D_a+O(h^2).",
+    "Uniform finite-action remainders and max_a D_a=0 imply absolute local error <=C*h^2. No comparison of a max-root with a root of averaged actions is used.",
+    "The stated discounted geometric sum bound C*h*(1+beta0*h)/beta0 is valid; the zero-discount bound is C*(T-t)*h."
+  ]
+}

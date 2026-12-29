@@ -1,0 +1,158 @@
+{
+  "schema": "hepta-owning-format-gate-v1",
+  "started_utc": "2026-12-25T14:50:01.382520+00:00",
+  "finished_utc": "2026-12-25T14:50:16.503702+00:00",
+  "source_ref": "c74858bd4bd4e1b933d964fba7a1389d5d1a12cd",
+  "fixture_head": "3f353ccab754573145bac7942feaa9a9d9707ee0",
+  "scope": [
+    "scripts/format.py",
+    "scripts/test_hepta_format_scope.py"
+  ],
+  "hashes_before_fmt": {
+    "scripts/format.py": {
+      "bytes": 18048,
+      "sha256": "24266a45da2f5b7cfa08805e12bffc60a09620356e350b9fb6385d65cd1cb147"
+    },
+    "scripts/test_hepta_format_scope.py": {
+      "bytes": 26133,
+      "sha256": "26744509c28439500b3dbcc4d02b85a7a67c971f850b53a87c6a6cf0aeffd6e8"
+    }
+  },
+  "hashes_after_fmt": {
+    "scripts/format.py": {
+      "bytes": 18047,
+      "sha256": "feb7c23e4e531ec83aa51c10fe0c1e38c6696f776c848daa3355fae524b15ac5"
+    },
+    "scripts/test_hepta_format_scope.py": {
+      "bytes": 26216,
+      "sha256": "dcfdeb0ff549f6a7dea1e217d1904a7189b297782de26b0935ecac756df7667d"
+    }
+  },
+  "original_test_command": [
+    "/usr/bin/python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "scripts",
+    "-p",
+    "test_*format*.py",
+    "-v"
+  ],
+  "original_test_count": 39,
+  "original_test_seconds": 0.5,
+  "test_count_method": "Parsed from preserved TEST.stderr; original wrapper count=null remains unchanged",
+  "original_test_stderr": {
+    "bytes": 6929,
+    "sha256": "5db39a6ac5593aec17c6e766901a783c828e985adb269b897d2164c209340b42"
+  },
+  "original_test_receipt": {
+    "bytes": 2493,
+    "sha256": "9b2211cb4d2bbb19fb547a148e09adc3155019113536649b0ed66a56bfd9a1b9"
+  },
+  "local_missing_rustfmt_failure_preserved": true,
+  "uv_source": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/uv",
+  "uv_binary": {
+    "bytes": 39869752,
+    "sha256": "47c768c92ed361f861eb2dad29f78737499b32cb5c4580cbac094fcba02d68b4"
+  },
+  "uv_compressed": {
+    "bytes": 17480589,
+    "sha256": "81b364267c937e5efc48212e817f20359b574ec3d032669ff8493e9ab6f534d9"
+  },
+  "uv_transport_upload_id": "ndu418-ci-uv01315-gzip-v1",
+  "system_environment_modified": false,
+  "tool_versions": [
+    {
+      "command": [
+        "/home/qian-qi/work/ndu-risk-418b8fb2-20261225/ci_format_scope_v1/tools/uv",
+        "--version"
+      ],
+      "cwd": "/home/qian-qi/work/ndu-risk-418b8fb2-20261225/ci_format_scope_v1/repo",
+      "exit_code": 0,
+      "wall_seconds": 0.005713847000151873,
+      "stdout": "uv 0.13.15 (x86_64-unknown-linux-gnu)\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "just",
+        "--version"
+      ],
+      "cwd": "/home/qian-qi/work/ndu-risk-418b8fb2-20261225/ci_format_scope_v1/repo",
+      "exit_code": 0,
+      "wall_seconds": 0.0070759158115834,
+      "stdout": "just 1.58.0\n",
+      "stderr": ""
+    }
+  ],
+  "environment_overrides": {
+    "PATH": "/home/qian-qi/work/ndu-risk-418b8fb2-20261225/ci_format_scope_v1/tools:/home/qian-qi/.local/bin:/home/qian-qi/.local/bin:/home/qian-qi/.cargo/bin:/home/qian-qi/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "UV_PROJECT_ENVIRONMENT": "/home/qian-qi/work/ndu-risk-418b8fb2-20261225/ci_format_scope_v1/uv-env",
+    "UV_CACHE_DIR": "/home/qian-qi/work/ndu-risk-418b8fb2-20261225/ci_format_scope_v1/uv-cache",
+    "UV_PYTHON_DOWNLOADS": "never",
+    "RUFF_CACHE_DIR": "/home/qian-qi/work/ndu-risk-418b8fb2-20261225/ci_format_scope_v1/ruff-cache"
+  },
+  "formatter": {
+    "command": [
+      "just",
+      "fmt"
+    ],
+    "cwd": "/home/qian-qi/work/ndu-risk-418b8fb2-20261225/ci_format_scope_v1/repo",
+    "exit_code": 0,
+    "wall_seconds": 14.894059689017013,
+    "stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "scope_ok": true,
+  "changed_after": {
+    "command": [
+      "git",
+      "diff",
+      "--name-only"
+    ],
+    "cwd": "/home/qian-qi/work/ndu-risk-418b8fb2-20261225/ci_format_scope_v1/repo",
+    "exit_code": 0,
+    "wall_seconds": 0.002958854893222451,
+    "stdout": "scripts/format.py\nscripts/test_hepta_format_scope.py\n",
+    "stderr": ""
+  },
+  "status_after": {
+    "command": [
+      "git",
+      "status",
+      "--porcelain=v1"
+    ],
+    "cwd": "/home/qian-qi/work/ndu-risk-418b8fb2-20261225/ci_format_scope_v1/repo",
+    "exit_code": 0,
+    "wall_seconds": 0.0023600240238010883,
+    "stdout": " M scripts/format.py\n M scripts/test_hepta_format_scope.py\n",
+    "stderr": ""
+  },
+  "diff_check": {
+    "command": [
+      "git",
+      "diff",
+      "--check"
+    ],
+    "cwd": "/home/qian-qi/work/ndu-risk-418b8fb2-20261225/ci_format_scope_v1/repo",
+    "exit_code": 0,
+    "wall_seconds": 0.0013221430126577616,
+    "stdout": "",
+    "stderr": ""
+  },
+  "tests_rerun_after_formatting": false,
+  "final_diff": {
+    "bytes": 4350,
+    "sha256": "9e7a1accce299fe4dcf69292daffd76590a7d4fa46eaf71f4aeaa516b2d0e614"
+  },
+  "passed": true
+}

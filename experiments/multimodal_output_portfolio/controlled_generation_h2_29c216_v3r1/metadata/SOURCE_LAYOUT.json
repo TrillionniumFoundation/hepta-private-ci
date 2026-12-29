@@ -1,0 +1,445 @@
+{
+  "logical_entry_chain": [
+    "run_h2 -> h2_admission -> run_h2_math -> h2_experiment",
+    "h2_experiment -> h2_engine/h2_raw/h2_critic -> h2_objective/h2_native -> h2_reverse",
+    "run_h2 -> finish_h2 -> h2_readback (inert) -> complete archives"
+  ],
+  "modules": [
+    {
+      "AST_compile_only": true,
+      "bytes": 6650,
+      "imported_modules": [
+        "argparse",
+        "h2_io",
+        "h2_qualification_contract",
+        "hashlib",
+        "importlib.metadata",
+        "json",
+        "os",
+        "pathlib",
+        "platform",
+        "resource",
+        "shutil",
+        "signal",
+        "stat",
+        "sys",
+        "time",
+        "traceback"
+      ],
+      "lines": 110,
+      "name": "executor/preflight_inputs.py",
+      "sha256": "3dd80c1b9c1fdc1c5cf65f458bb72f3ea78a8552ab1d478d411452a150b315c9"
+    },
+    {
+      "AST_compile_only": true,
+      "bytes": 6558,
+      "imported_modules": [
+        "argparse",
+        "ast",
+        "hashlib",
+        "json",
+        "os",
+        "pathlib",
+        "resource",
+        "signal",
+        "stat",
+        "sys",
+        "time",
+        "traceback",
+        "zipfile"
+      ],
+      "lines": 123,
+      "name": "executor/prepare_install.py",
+      "sha256": "f5b9b4671feabfff5edf1f923997ab565640dd1603b672f3f950f2d6daa0030d"
+    },
+    {
+      "AST_compile_only": true,
+      "bytes": 5216,
+      "imported_modules": [
+        "argparse",
+        "h2_admission",
+        "h2_io",
+        "h2_qualification_contract",
+        "h2_readback",
+        "hashlib",
+        "hl_io",
+        "json",
+        "os",
+        "pathlib",
+        "resource",
+        "signal",
+        "sys",
+        "time",
+        "traceback"
+      ],
+      "lines": 73,
+      "name": "source/finish_h2.py",
+      "sha256": "3fd9e85290975d9357bf00244dc1b2efa6aa53c0021689e8fbf9df4aa3c8cad1"
+    },
+    {
+      "AST_compile_only": true,
+      "bytes": 3899,
+      "imported_modules": [
+        "h2_io",
+        "h2_qualification_contract",
+        "hl_admission",
+        "json",
+        "pathlib",
+        "sys"
+      ],
+      "lines": 65,
+      "name": "source/h2_admission.py",
+      "sha256": "46916574cfd1c64737bf06e22dd7c0aa0cecb7f14f883d65b7067b98f3cbd0b0"
+    },
+    {
+      "AST_compile_only": true,
+      "bytes": 2184,
+      "imported_modules": [
+        "h2_contract",
+        "modal_path_budget",
+        "modal_recording"
+      ],
+      "lines": 50,
+      "name": "source/h2_budget.py",
+      "sha256": "7ac8428066066189777c97bee022843069faf1cfdbdc10ce4b7341ff6ca54bbd"
+    },
+    {
+      "AST_compile_only": true,
+      "bytes": 985,
+      "imported_modules": [
+        "re"
+      ],
+      "lines": 23,
+      "name": "source/h2_calls.py",
+      "sha256": "9771e33f6019c0300137633cbaffbdd238e9f23d1aaca3b3a90fe20b47cbc8b7"
+    },
+    {
+      "AST_compile_only": true,
+      "bytes": 4599,
+      "imported_modules": [
+        "fractions",
+        "hashlib",
+        "json",
+        "modal_finite_objective"
+      ],
+      "lines": 93,
+      "name": "source/h2_contract.py",
+      "sha256": "0c2f05b46be03dbe750895ea94cb04dbaa7427f7c49ece5dab1968880ebee30a"
+    },
+    {
+      "AST_compile_only": true,
+      "bytes": 3937,
+      "imported_modules": [
+        "h2_contract",
+        "h2_engine",
+        "natural400_common",
+        "natural400_media",
+        "numpy",
+        "qvi_batch",
+        "visible_modal_critic"
+      ],
+      "lines": 74,
+      "name": "source/h2_critic.py",
+      "sha256": "b8f366400e62c3f8047952273b26e2645dc3c142f9355aed8ba9311225b93352"
+    },
+    {
+      "AST_compile_only": true,
+      "bytes": 3568,
+      "imported_modules": [
+        "h2_calls",
+        "h2_qualification_contract",
+        "math",
+        "modal_proposals",
+        "natural400_common",
+        "numpy"
+      ],
+      "lines": 61,
+      "name": "source/h2_directions.py",
+      "sha256": "169248db0bc49cca41d9df46b434d7d5501fcde69cb02b854be37d575028683a"
+    },
+    {
+      "AST_compile_only": true,
+      "bytes": 17622,
+      "imported_modules": [
+        "h2_budget",
+        "h2_contract",
+        "h2_critic",
+        "h2_raw",
+        "modal_actuators",
+        "modal_execution",
+        "modal_recording",
+        "natural400_adaptive_actor_core",
+        "natural400_common",
+        "natural400_kernel",
+        "natural400_learned_composed",
+        "natural400_media",
+        "numpy",
+        "qvi_batch"
+      ],
+      "lines": 242,
+      "name": "source/h2_engine.py",
+      "sha256": "4a46ced01cf7d266073c5fb4d7fb095da7c31f470567954228f210bf7c2a86ba"
+    },
+    {
+      "AST_compile_only": true,
+      "bytes": 10118,
+      "imported_modules": [
+        "gc",
+        "h2_budget",
+        "h2_calls",
+        "h2_contract",
+        "h2_directions",
+        "h2_engine",
+        "h2_io",
+        "h2_native",
+        "h2_objective",
+        "h2_probe_terminal",
+        "h2_qualification_contract",
+        "h2_retention",
+        "h2_reverse",
+        "hl_contract",
+        "hl_io",
+        "json",
+        "mm4_fees",
+        "mm4_inputs",
+        "mm4_restore",
+        "modal_actuators",
+        "modal_proposals",
+        "modal_recording",
+        "native_c0_client",
+        "natural400_common",
+        "ndu_weighted_driver",
+        "numpy",
+        "os",
+        "pathlib",
+        "qvi_batch",
+        "saved_checkpoint"
+      ],
+      "lines": 144,
+      "name": "source/h2_experiment.py",
+      "sha256": "91585ed9d4cddd2c1bbd1638bfd28af4ab7b234bbd8f54ada2737502766af30d"
+    },
+    {
+      "AST_compile_only": true,
+      "bytes": 8722,
+      "imported_modules": [
+        "hashlib",
+        "json",
+        "os",
+        "pathlib",
+        "stat",
+        "zipfile"
+      ],
+      "lines": 173,
+      "name": "source/h2_io.py",
+      "sha256": "58ae6f3bd504dcd4322e46d42c7367d20782ea43a719bea3abc370f53ddb050f"
+    },
+    {
+      "AST_compile_only": true,
+      "bytes": 11831,
+      "imported_modules": [
+        "dataclasses",
+        "fractions",
+        "h2_contract",
+        "hashlib",
+        "hcsn_weighted_adapter",
+        "json",
+        "math",
+        "modal_error_contract",
+        "native_c0_client",
+        "sys",
+        "weakref"
+      ],
+      "lines": 207,
+      "name": "source/h2_native.py",
+      "sha256": "977933dd76c90aeeff2bde5d301ede172ce2b9f870d8452027b6690c521578be"
+    },
+    {
+      "AST_compile_only": true,
+      "bytes": 12769,
+      "imported_modules": [
+        "dataclasses",
+        "fractions",
+        "h2_calls",
+        "h2_contract",
+        "h2_critic",
+        "h2_engine",
+        "h2_native",
+        "math",
+        "native_c0_client",
+        "natural400_common",
+        "natural400_objective_adaptive_actor_native",
+        "numpy",
+        "qvi_batch"
+      ],
+      "lines": 211,
+      "name": "source/h2_objective.py",
+      "sha256": "f0890fdea5587c328a6007006097ab7c290f2874455ffce67514444e2d9f85a4"
+    },
+    {
+      "AST_compile_only": true,
+      "bytes": 2419,
+      "imported_modules": [
+        "fractions",
+        "h2_contract",
+        "hashlib",
+        "json",
+        "modal_actuators",
+        "natural400_common",
+        "numpy"
+      ],
+      "lines": 38,
+      "name": "source/h2_probe_terminal.py",
+      "sha256": "f454eb1a03354c3b80ff675194c9a73963b86ae55091449f3920a59c8b860aa9"
+    },
+    {
+      "AST_compile_only": true,
+      "bytes": 2993,
+      "imported_modules": [],
+      "lines": 77,
+      "name": "source/h2_qualification_contract.py",
+      "sha256": "64b9a9c01e8f8d6fdc69ce2699ef8ac3cadfb5cdbaabe2dd8d6704ed5ae2a843"
+    },
+    {
+      "AST_compile_only": true,
+      "bytes": 9670,
+      "imported_modules": [
+        "h2_calls",
+        "h2_contract",
+        "modal_actuators",
+        "modal_execution",
+        "natural400_common",
+        "numpy",
+        "text_block"
+      ],
+      "lines": 164,
+      "name": "source/h2_raw.py",
+      "sha256": "5635e563e2b163eaf882d9ae8aa08f28d35ecd0b4f4aa7b6c02adafcb380a201"
+    },
+    {
+      "AST_compile_only": true,
+      "bytes": 14736,
+      "imported_modules": [
+        "h2_io",
+        "h2_qualification_contract",
+        "h2_retention",
+        "hl_io",
+        "hl_retention",
+        "io",
+        "json",
+        "numpy",
+        "pathlib",
+        "re"
+      ],
+      "lines": 198,
+      "name": "source/h2_readback.py",
+      "sha256": "bbe901beb5eef26da860b6cfb57774c5a8ae8479029345c946a9775fcba3f308"
+    },
+    {
+      "AST_compile_only": true,
+      "bytes": 10291,
+      "imported_modules": [
+        "h2_io",
+        "h2_qualification_contract",
+        "hl_retention",
+        "mm4_typed",
+        "pathlib",
+        "re",
+        "time",
+        "zlib"
+      ],
+      "lines": 155,
+      "name": "source/h2_retention.py",
+      "sha256": "5b7c089747373bd84a63da6cdf7f3f9b9826258af73a429b5caf96e5bd0bf59a"
+    },
+    {
+      "AST_compile_only": true,
+      "bytes": 9186,
+      "imported_modules": [
+        "h2_calls",
+        "h2_contract",
+        "h2_engine",
+        "h2_native",
+        "h2_objective",
+        "h2_raw",
+        "initial_walsh_field",
+        "learned_mass_readout",
+        "math",
+        "natural400_adaptive_actor_core",
+        "natural400_common",
+        "natural400_input",
+        "numpy",
+        "qvi_batch"
+      ],
+      "lines": 155,
+      "name": "source/h2_reverse.py",
+      "sha256": "b6ebcd22b54ceef6909073d2b4f81fb41fd6f3b4d038cb2edce69af6e3ff4b7d"
+    },
+    {
+      "AST_compile_only": true,
+      "bytes": 8154,
+      "imported_modules": [
+        "h2_io",
+        "os",
+        "pathlib",
+        "resource",
+        "selectors",
+        "signal",
+        "subprocess",
+        "time"
+      ],
+      "lines": 139,
+      "name": "source/h2_supervisor.py",
+      "sha256": "3715213cd800a5872694180108fcddf6c82a28827e6bdc1cae71d2cf625957b7"
+    },
+    {
+      "AST_compile_only": true,
+      "bytes": 7332,
+      "imported_modules": [
+        "argparse",
+        "h2_admission",
+        "h2_io",
+        "h2_qualification_contract",
+        "h2_supervisor",
+        "json",
+        "os",
+        "pathlib",
+        "resource",
+        "shutil",
+        "signal",
+        "sys",
+        "time",
+        "traceback"
+      ],
+      "lines": 92,
+      "name": "source/run_h2.py",
+      "sha256": "d1cc830a16e7bcf0ba765666802ff6ca9e4c438308130c2d3b816d6d019b1b87"
+    },
+    {
+      "AST_compile_only": true,
+      "bytes": 4257,
+      "imported_modules": [
+        "argparse",
+        "h2_admission",
+        "h2_experiment",
+        "h2_io",
+        "h2_qualification_contract",
+        "h2_retention",
+        "json",
+        "os",
+        "pathlib",
+        "resource",
+        "signal",
+        "sys",
+        "time",
+        "traceback"
+      ],
+      "lines": 65,
+      "name": "source/run_h2_math.py",
+      "sha256": "6896285e96f36aef87af44a7f310370463b561755a0a2df1cacc1a596ac689dc"
+    }
+  ],
+  "schema": "ndu.H2.source-layout.v3r1",
+  "source_imports_or_numerical_calls": 0,
+  "total_current_module_lines": 2732
+}

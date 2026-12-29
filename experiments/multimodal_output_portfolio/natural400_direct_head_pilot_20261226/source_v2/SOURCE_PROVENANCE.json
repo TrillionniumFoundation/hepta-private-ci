@@ -1,0 +1,99 @@
+{
+  "schema": "hepta.natural400.direct-head-pilot.provenance.v2",
+  "preparation": {
+    "new_model_calls": 0,
+    "new_bank_reads": 0,
+    "new_QP_calls": 0,
+    "new_codec_calls": 0,
+    "new_qualification_runs": 0
+  },
+  "original_draft": {
+    "blob": "c07cf3324247cb1b3c0289f0200d2e0123e53d6f",
+    "status": "Incomplete source-only predecessor; never executed"
+  },
+  "prefreeze_correction": {
+    "file": "nhp_contract.py",
+    "before": "\"qualification_outer_archive\", \"root_authorization_sha256\",",
+    "after": "\"qualification_outer_archive\", \"root_binding_sha256\",",
+    "reason": "Prefreeze static review found stale field name after binding schema rename. No source execution occurred."
+  },
+  "actual_C_binding": {
+    "raw_sha256": "5516586bce8c6c27b1e13f283e8368c931e3500b63fd4b8aa063abe920ec9953",
+    "canonical_sha256": "aa9e618cf3a99197f3f0fa1771f17d7bb45ee4f0dea4c827a02a74349fbb479a",
+    "metadata_read_only": true
+  },
+  "sources": {
+    "natural47_packet": "987f1dccd86d9f7c2b358da915047f4ee52c4960",
+    "natural47_source": "700b399fcf9d99fb59ea0511bba01151e2c8014869a3c1c7495e08627997caec",
+    "natural47_environment": "f4dad2ad7e3b1de61b7ce9aef7555621c2d16a2bc007bed6ec3e885c5a4250f1",
+    "direct37_commit": "d18b298bc82db76ccda8ea39f41f9d538eaee702",
+    "direct37_packet": "cadf5970e912d23ed1fbd6fdee7bc4f6925b1d81",
+    "direct37_source": "5bc548a3238a68e143c56f5447f04a3f851fcab91481053e317ac910a05b09bf",
+    "direct37_first_archive": "493b9179f3688f2abf293844be3c28e162d6c98fe4fb6104f62da62a266361c1",
+    "acceptance_contract_commit": "c338bf453676e17124ac8d812f2a5746747712a3",
+    "original_numerical_files_changed": 0,
+    "recovery_packet": "7c9ee5b7de22dffef5413a74e57018759772e15b",
+    "recovery_manifest": "11672238f759cd5c443443d92ead6bcf1b66005a7a368e18ce63f5811fd1319a",
+    "recovery_commit": "d65466c308c0ac6b51b25a77b68bda334c6ff2b7",
+    "recovery_selector_revision_packet": "3da2a274d35cb3afe21443f7f4583dd1ca5800c9",
+    "recovery_selector_sha256": "cdf7668c4cca4aed2c6d712c1fb79e869308eb4ec640d0485a9ca895ce67eaa6",
+    "inherited_unchanged_files": 38,
+    "inherited_selector_exceptions": 1
+  },
+  "complete_dependencies_unchanged": false,
+  "scope": "Recovery-selector-only v2; no pilot numerical code changed. Original v1 exit1 and paid restoration prefix remain failures. This revision is unexecuted and requires new root publication/authorization.",
+  "inherited_files_unchanged": 38,
+  "inherited_selector_exception": {
+    "file": "natural400_frozen_c.py",
+    "before": {
+      "bytes": 11554,
+      "sha256": "614b1dcba04b54fb34a437698688056d6b8ea42362d0b43218d60521f7d30dd5"
+    },
+    "after": {
+      "bytes": 11558,
+      "sha256": "cdf7668c4cca4aed2c6d712c1fb79e869308eb4ec640d0485a9ca895ce67eaa6"
+    },
+    "upstream_packet": "3da2a274d35cb3afe21443f7f4583dd1ca5800c9",
+    "upstream_manifest": {
+      "bytes": 925,
+      "sha256": "40f8d213272dd1fe4de0b2e88c1fee6a2bcb430b153cd97036f6ddac3b1d1804"
+    },
+    "patch": {
+      "bytes": 672,
+      "sha256": "3bdd442bd1674bcd4fa317aeb40f09262ca6382179a5e28ec4934c71a7d2460f"
+    },
+    "meaning": "Select full factory snapshot name snapshot_[0-9]{6,}<escaped suffix>; keep exactly-one admission. Do not choose the first suffix match."
+  },
+  "prior_first_failure": {
+    "commit": "f62df3da71230bd282be2f41ce93fcc949f46780",
+    "packet": "ea27660636d7db813552964a576ab35dc90e088f",
+    "science_manifest": "24acab65d2bea15575360fcce0601196378677c25b866e8a55baacdd3c500a79",
+    "executor_manifest": "ef880ee60e50c7371b6a9a829003896535706f51a4d445a98f2aaecc09e74f43",
+    "actual_job": "1a2b169a695-d253-2dbd1",
+    "actual_exit_code": 1,
+    "error": "Unique original C snapshot required: _train_observations",
+    "archive": {
+      "bytes": 1485914,
+      "sha256": "518df2ca351d40199369ed7436f81bdd83e4076e0a1ac8efb3c6374ada2b6219"
+    },
+    "recovery_attempted": 1,
+    "recovery_returned": 0,
+    "pilot_calls": 0,
+    "model_calls": 0,
+    "bank_calls": 0,
+    "originals_unchanged": true
+  },
+  "prefreeze_metadata_repair": {
+    "schema": "natural400.pilot-v2.prefreeze-metadata-repair.r2",
+    "status": "SOURCE_ONLY_NOT_EXECUTED",
+    "original_unexecuted_packet": "58b6b23fedf95e531155756b88fbf78943347a49",
+    "original_unexecuted_science": "153e54bd5f3c8ee786c077ebfcbb908fd4d9021e1ce92581ea209d1c0bd8400d",
+    "original_unexecuted_executor": "556025880487253131fb3c0bb31762e33ebb99a38df48331f1ea4dce59f62f79",
+    "observed_by": "Independent static source review after AST-only materialization; no candidate import or scientific execution",
+    "finding": "Unchanged run_pilot.py admits only the original PROTOCOL schema v1. Metadata version had been advanced to v2, which would reject before scientific calls.",
+    "repair": "Keep the existing parser schema v1; the independent RECOVERY_REVISION.json remains the v2 revision identifier. No Python or scientific fields change relative to the unexecuted v2.",
+    "original_static_candidate_preserved": true,
+    "new_owned_root": "/home/qian-qi/work/ndu-natural400-direct-head-pilot-29c21622-20261226-v2r2",
+    "new_scientific_calls": 0
+  }
+}

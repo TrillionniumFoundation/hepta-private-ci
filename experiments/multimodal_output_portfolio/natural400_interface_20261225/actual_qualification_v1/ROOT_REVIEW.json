@@ -1,0 +1,235 @@
+{
+  "schema": "hepta.natural400.actual-interface-root-review.v1",
+  "source_commit": "7ac7f695e072f3b4f7a583205084f8b453cefdfd",
+  "source_manifest": "fa1dc5145277d750d45b72c94be2019b6f47005dda25f789d06f25213c4a7d01",
+  "actual_job": "1a2b0b62090-d253-2c629",
+  "actual_exit": 0,
+  "actual_cases": 28,
+  "actual_directional_checks": 15,
+  "actual_refusals": 13,
+  "actual_rollouts": 11,
+  "actual_batched_ticks": 176,
+  "max_absolute_fd_error": 5.076111753155033e-10,
+  "max_chain_absolute_fd_error": 1.992087050872726e-12,
+  "all_retained_fd_scalars_independently_recomputed": true,
+  "derivative_readback": [
+    {
+      "name": "input_stem_w",
+      "error": 1.4031310835438404e-14,
+      "recomputed_fd": -0.0003206165464746391,
+      "ratio": 8.549249278312009e-7
+    },
+    {
+      "name": "input_stem_b",
+      "error": 1.7298957405431636e-12,
+      "recomputed_fd": 0.0053024745055267886,
+      "ratio": 0.00001490653460329488
+    },
+    {
+      "name": "input_fusion_w",
+      "error": 1.42502745714701e-11,
+      "recomputed_fd": 0.046596923405815005,
+      "ratio": 0.00001512866821933307
+    },
+    {
+      "name": "input_fusion_b",
+      "error": 5.076111753155033e-10,
+      "recomputed_fd": 0.308081908279604,
+      "ratio": 0.0000822490173371651
+    },
+    {
+      "name": "input_embedding",
+      "error": 3.000220948415344e-12,
+      "recomputed_fd": -0.0016439662593370485,
+      "ratio": 0.0000699689403028343
+    },
+    {
+      "name": "input_missing",
+      "error": 3.02100358617885e-13,
+      "recomputed_fd": 0.007963483221828938,
+      "ratio": 0.0000017847282891039894
+    },
+    {
+      "name": "readout_boundary",
+      "error": 3.623767952376511e-13,
+      "recomputed_fd": 3.2028518875466716,
+      "ratio": 5.656212741509661e-9
+    },
+    {
+      "name": "readout_active_zero_sum",
+      "error": 1.250499703786545e-12,
+      "recomputed_fd": -0.2959388413526085,
+      "ratio": 2.1092035343199572e-7
+    },
+    {
+      "name": "readout_age_zero_sum",
+      "error": 6.184497358674435e-13,
+      "recomputed_fd": -0.15061881295946478,
+      "ratio": 2.04623674496041e-7
+    },
+    {
+      "name": "readout_escape_compensated",
+      "error": 7.583933481214444e-13,
+      "recomputed_fd": -0.07008166854382125,
+      "ratio": 5.372452676225621e-7
+    },
+    {
+      "name": "chain_body",
+      "error": 1.992087050872726e-12,
+      "recomputed_fd": 0.04298880252554227,
+      "ratio": 0.0000022903447957798593
+    },
+    {
+      "name": "chain_adapter",
+      "error": 1.1996237336830973e-12,
+      "recomputed_fd": -0.005731857769205817,
+      "ratio": 0.000009624928696062414
+    },
+    {
+      "name": "chain_stem_w",
+      "error": 8.282239894315214e-13,
+      "recomputed_fd": -0.000012112168406019919,
+      "ratio": 0.00008086353347250258
+    },
+    {
+      "name": "chain_fusion_w",
+      "error": 1.6576552955803459e-12,
+      "recomputed_fd": 0.00016416708422184456,
+      "ratio": 0.00012479203884254925
+    },
+    {
+      "name": "chain_embedding",
+      "error": 3.242477545007316e-13,
+      "recomputed_fd": -0.000002990695975313429,
+      "ratio": 0.00003223198332446347
+    }
+  ],
+  "actual_counts": {
+    "arithmetic": {
+      "analytic_dot_attempted": 27,
+      "analytic_dot_completed": 27,
+      "objective_dot_attempted": 30,
+      "objective_dot_completed": 30
+    },
+    "calls": {
+      "positive:input_forward": {
+        "attempted": 24,
+        "failed": 0,
+        "requested": 24,
+        "returned": 24
+      },
+      "positive:input_pullback": {
+        "attempted": 2,
+        "failed": 0,
+        "requested": 2,
+        "returned": 2
+      },
+      "positive:input_weights": {
+        "attempted": 13,
+        "failed": 0,
+        "requested": 13,
+        "returned": 13
+      },
+      "positive:qvi_initial_pullback": {
+        "attempted": 1,
+        "failed": 0,
+        "requested": 1,
+        "returned": 1
+      },
+      "positive:qvi_initial_state": {
+        "attempted": 11,
+        "failed": 0,
+        "requested": 11,
+        "returned": 11
+      },
+      "positive:qvi_pullback": {
+        "attempted": 1,
+        "failed": 0,
+        "requested": 1,
+        "returned": 1
+      },
+      "positive:qvi_rollout": {
+        "attempted": 11,
+        "failed": 0,
+        "requested": 11,
+        "returned": 11
+      },
+      "positive:qvi_step": {
+        "attempted": 176,
+        "failed": 0,
+        "requested": 176,
+        "returned": 176
+      },
+      "positive:readout_forward": {
+        "attempted": 20,
+        "failed": 0,
+        "requested": 20,
+        "returned": 20
+      },
+      "positive:readout_pullback": {
+        "attempted": 2,
+        "failed": 0,
+        "requested": 2,
+        "returned": 2
+      },
+      "positive:readout_state_words": {
+        "attempted": 20,
+        "failed": 0,
+        "requested": 20,
+        "returned": 20
+      },
+      "rejection:input_forward": {
+        "attempted": 7,
+        "failed": 7,
+        "requested": 7,
+        "returned": 0
+      },
+      "rejection:input_pullback": {
+        "attempted": 2,
+        "failed": 2,
+        "requested": 2,
+        "returned": 0
+      },
+      "rejection:readout_pullback": {
+        "attempted": 1,
+        "failed": 1,
+        "requested": 1,
+        "returned": 0
+      },
+      "rejection:readout_state_words": {
+        "attempted": 3,
+        "failed": 3,
+        "requested": 3,
+        "returned": 0
+      },
+      "rejection_setup:input_weights": {
+        "attempted": 1,
+        "failed": 0,
+        "requested": 1,
+        "returned": 1
+      },
+      "rejection_setup:readout_state_words": {
+        "attempted": 1,
+        "failed": 0,
+        "requested": 1,
+        "returned": 1
+      }
+    },
+    "logging_errors": []
+  },
+  "archive": {
+    "bytes": 31292431,
+    "sha256": "755e6364e6fec65e63666551421ea8157c459cd1e21cb0a4902eb12662fcfbbb",
+    "host_full_hash_verified": true
+  },
+  "source_manifest_members": 18,
+  "science_original_files": 2000,
+  "science_manifest_sha256": "650e7a79f14e8a2944ec4e52b33c14c6ada13d4b68f648870c227ff4600920e3",
+  "science_manifest_complete_read": true,
+  "outer_wall_seconds": 6.6520020379684865,
+  "scope": "Synthetic input adapter, original NumPy full400 reference, affine 16-feature readout; no natural-data or training performance claim",
+  "training_updates": 0,
+  "natural_bank_reads": 0,
+  "foundation_encoder_calls": 0,
+  "codec_calls": 0
+}

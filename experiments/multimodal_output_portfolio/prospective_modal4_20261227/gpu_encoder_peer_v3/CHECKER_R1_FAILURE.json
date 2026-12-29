@@ -1,0 +1,7 @@
+{
+  "scope": "independent peer checker only",
+  "error": "KeyError: LOCAL_OBSERVER_BUDGETS",
+  "cause": "ast.literal_eval rejects the source constant [180]*9; it was omitted by the helper",
+  "candidate_changed": false,
+  "correction": "R2 statically interprets only literal dict/list/tuple and bounded list times integer; no calls or candidate imports."
+}

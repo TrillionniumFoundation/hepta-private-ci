@@ -1,0 +1,13 @@
+{
+  "schema": "ndu.control-stability.manual-math-peer.v1",
+  "peer": "/root/ndu_theory",
+  "method": "manual symbolic review only, no tools or numerical functions",
+  "scope": [
+    "interior KKT of negative CE minus positive KL penalty",
+    "exact weighted Cauchy tangent-space curvature threshold",
+    "global bounded-positive-s threshold",
+    "three equally spaced Q counterexample to uniform-prior softmax(eta Q) KKT"
+  ],
+  "peer_text": "你给的 J 内点 KKT 与切空间阈值手核成立：加权 Cauchy 在 Σv=0 上的最优比正是 Varπ(s)，所以 τ>Varπ(s)/(ηS²) 给负定；等号时存在零曲率方向，不能称严格负定。全域界用 (M−S)(S−m)/S²≤(M−m)²/(4mM) 成立。三等距不同 Q 的 uniform-prior softmax(ηQ) 不能满足同一正 τ 的相邻比 KKT。这里只是该固定 s、共同 η、内点模型；0 工具数值。",
+  "does_not_cover": ["full source", "full theorem document", "actual qualification", "physical model or IEEE graph"]
+}

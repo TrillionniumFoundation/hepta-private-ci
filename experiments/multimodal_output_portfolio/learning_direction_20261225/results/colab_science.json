@@ -1,0 +1,55 @@
+{
+  "scope": "Finite-law verification and six bounded shared-parameter learning runs on synthetic two-channel data; no natural-media or production claim.",
+  "provider": "Colab",
+  "requested_wall_seconds": 600,
+  "passed": true,
+  "runs": [
+    {
+      "name": "restricted_actor",
+      "source": "recursive_training_20261224/verify_restricted_actor.py",
+      "command": [
+        "python",
+        "-B",
+        "verify_restricted_actor.py",
+        "--output",
+        "../../results/restricted_actor.json"
+      ],
+      "exit_code": 0,
+      "result_present": true,
+      "elapsed_seconds": 3.316431462999958
+    },
+    {
+      "name": "direction_bounds",
+      "source": "learning_direction_20261225/verify_direction_bounds.py",
+      "command": [
+        "python",
+        "-B",
+        "verify_direction_bounds.py",
+        "--output",
+        "../../results/direction_bounds.json"
+      ],
+      "exit_code": 0,
+      "result_present": true,
+      "elapsed_seconds": 0.47611168199989606
+    },
+    {
+      "name": "shared_learning",
+      "source": "learning_direction_20261225/shared_learning_study.py",
+      "command": [
+        "python",
+        "-B",
+        "shared_learning_study.py",
+        "--output-dir",
+        "../../results/shared_learning"
+      ],
+      "exit_code": 0,
+      "result_present": true,
+      "completed_training_runs": 6,
+      "weights_files": 6,
+      "complete_training_artifacts": true,
+      "elapsed_seconds": 73.28101447199992
+    }
+  ],
+  "elapsed_seconds": 77.20537914599993,
+  "payload_sha256": "1670dacc83d7aafc116f48e2113ccd6c51979b380cc70abd910a65b39814c189"
+}

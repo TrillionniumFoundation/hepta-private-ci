@@ -1,0 +1,27 @@
+{
+  "schema": "hepta.feedback-law-transfer.qualification.v1",
+  "status": "source-only; freeze before first scientific execution",
+  "reference": "existing recursive_training_20261224 risk_kernel.py",
+  "scope": "same paired positive finite support; actual and reference feedback may differ",
+  "qualification": [
+    "constant reward translation at an identical law",
+    "law-only feedback counterexample with zero terminal payoff error",
+    "complete 73-leaf two-refinement path product identity",
+    "three-context 219-atom pooled mixture with changed feedback law and payoff",
+    "24 fixed finite comparisons against 80-decimal direct moments",
+    "pointwise, tilted, TV-reward and intersection bounds",
+    "fixed-reference-payoff plus fixed-actual-law decomposition",
+    "invalid shape, risk, nonfinite and support-underflow rejections"
+  ],
+  "etas": [0.25, 1.0, 4.0, 12.0],
+  "comparisons_each_eta": 6,
+  "decimal_precision": 80,
+  "scaled_tolerance": 2e-12,
+  "private_inputs": false,
+  "benchmark_inputs": false,
+  "training_updates": 0,
+  "originals_required": ["source closure", "qualification JSON", "all fixed input arrays", "stdout", "stderr", "execution receipt", "SHA manifest"],
+  "floating_point_outward_rounding_claimed": false,
+  "population_guarantee_claimed": false,
+  "candidate_selection_changed": false
+}

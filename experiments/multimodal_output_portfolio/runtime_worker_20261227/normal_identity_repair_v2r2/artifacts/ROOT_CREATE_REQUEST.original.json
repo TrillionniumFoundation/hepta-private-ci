@@ -1,0 +1,21 @@
+{
+  "host": "rog",
+  "executable": "/usr/bin/python3.14",
+  "args": [
+    "-I",
+    "-B",
+    "-c",
+    "import os,json; from pathlib import Path; p=Path('/home/qian-qi/work/ndu-numeric-dispatch-profile-29c21622-20261226-v2'); assert p.is_absolute() and not any(x.is_symlink() for x in (p,*p.parents)); p.mkdir(mode=0o700,exist_ok=False); print(json.dumps({'created':str(p),'scientific_calls':0,'candidate_imports':0}),flush=True)"
+  ],
+  "cwd": "/",
+  "env": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONNOUSERSITE": "1"
+  },
+  "idempotency_key": "ndu-numeric-parent-owned-root-29c21622-20261226-v2",
+  "timeout_seconds": 30,
+  "cpu_quota_percent": 100,
+  "memory_max_bytes": 268435456,
+  "nice": 15
+}
+

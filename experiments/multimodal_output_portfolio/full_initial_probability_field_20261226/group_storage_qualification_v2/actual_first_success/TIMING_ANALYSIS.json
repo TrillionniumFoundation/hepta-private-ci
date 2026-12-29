@@ -1,0 +1,311 @@
+{
+  "case_reports": {
+    "case_reports": {
+      "B01_frame_count": {
+        "caller_verify": {
+          "cpu_seconds": 0.001974464999999981,
+          "wall_seconds": 0.0021430020005936967
+        },
+        "write_sync_readback": {
+          "bytes": 12474,
+          "cpu_seconds": 0.001053646999999991,
+          "scope": "One canonical full report: write + fsync + complete readback",
+          "sha256": "90c4b2282285130fe4f22a35908167c6b7429713c0def11916867f0300107361",
+          "wall_seconds": 0.07054932800019742
+        }
+      },
+      "B02_byte_boundary": {
+        "caller_verify": {
+          "cpu_seconds": 0.001000096999999478,
+          "wall_seconds": 0.0012978250006199232
+        },
+        "write_sync_readback": {
+          "bytes": 7928,
+          "cpu_seconds": 0.0010718409999999068,
+          "scope": "One canonical full report: write + fsync + complete readback",
+          "sha256": "cdf9227012a4867dd1743e22ccd203e4292ba2bf2788263e6ba6266af38daa68",
+          "wall_seconds": 0.036389844000041194
+        }
+      },
+      "B03_oversized_singleton": {
+        "caller_verify": {
+          "cpu_seconds": 0.0008184399999997538,
+          "wall_seconds": 0.0009439719997317297
+        },
+        "write_sync_readback": {
+          "bytes": 7401,
+          "cpu_seconds": 0.0009388860000001387,
+          "scope": "One canonical full report: write + fsync + complete readback",
+          "sha256": "f33e400c7ca9498ba88f32350cf03b2cee2b0e835bdb6d6ea1b4ca01b278e255",
+          "wall_seconds": 0.041582644999834883
+        }
+      },
+      "B04_deadline_finalize": {
+        "caller_verify": {
+          "cpu_seconds": 0.0019549000000003147,
+          "wall_seconds": 0.002116360999934841
+        },
+        "write_sync_readback": {
+          "bytes": 9087,
+          "cpu_seconds": 0.0005748979999999904,
+          "scope": "One canonical full report: write + fsync + complete readback",
+          "sha256": "21bd9975ece828ceafed3a4990bf768946b5fa17b17b0cf673d311be05a651ea",
+          "wall_seconds": 0.4211405440000817
+        }
+      },
+      "F01_partial_tail": {
+        "caller_verify": {
+          "cpu_seconds": 0.0010002079999997804,
+          "wall_seconds": 0.001208354000482359
+        },
+        "write_sync_readback": {
+          "bytes": 11231,
+          "cpu_seconds": 0.0009931419999995583,
+          "scope": "One canonical full report: write + fsync + complete readback",
+          "sha256": "097ce31f1908bc769411c4047eb10d3fa9d5f115a13e24760df2f2fe39538bb4",
+          "wall_seconds": 0.005616980000013427
+        }
+      },
+      "F02_sync_failure": {
+        "caller_verify": {
+          "cpu_seconds": 0.000998827000000091,
+          "wall_seconds": 0.0017610690001674811
+        },
+        "write_sync_readback": {
+          "bytes": 9653,
+          "cpu_seconds": 0.0008209250000001944,
+          "scope": "One canonical full report: write + fsync + complete readback",
+          "sha256": "51a782a1d46ee2032e3db68345603289a2328be53f4ca8a76d280a50dbff39c0",
+          "wall_seconds": 0.052476724999905855
+        }
+      },
+      "F03_readback_failure": {
+        "caller_verify": {
+          "cpu_seconds": 0.0016007509999997893,
+          "wall_seconds": 0.0014932859994587488
+        },
+        "write_sync_readback": {
+          "bytes": 9821,
+          "cpu_seconds": 0.0007873419999997466,
+          "scope": "One canonical full report: write + fsync + complete readback",
+          "sha256": "9d22ab310164ce69b257c97d07c632061eb16975661cd6015d05b233d6281e3d",
+          "wall_seconds": 0.06320202200004132
+        }
+      },
+      "F04_close_metadata_write": {
+        "caller_verify": {
+          "cpu_seconds": 0.001983830000000353,
+          "wall_seconds": 0.0018653060005817679
+        },
+        "write_sync_readback": {
+          "bytes": 9775,
+          "cpu_seconds": 0.0007092649999993483,
+          "scope": "One canonical full report: write + fsync + complete readback",
+          "sha256": "68c6ca632cb24dbf1efb09ce2c5703bad1cc82c8b85dc7019b728aebfa8f10a5",
+          "wall_seconds": 0.7641621719994873
+        }
+      },
+      "F05_close_directory_sync": {
+        "caller_verify": {
+          "cpu_seconds": 0.0019993859999996033,
+          "wall_seconds": 0.001932324999870616
+        },
+        "write_sync_readback": {
+          "bytes": 9743,
+          "cpu_seconds": 0.0013914789999995847,
+          "scope": "One canonical full report: write + fsync + complete readback",
+          "sha256": "e5dec9cb80347fe5f216620c0d74352d441165c98680fd9138f1550951ee2752",
+          "wall_seconds": 0.48232097900017834
+        }
+      },
+      "G01_pending_reuse_and_tick": {
+        "caller_verify": {
+          "cpu_seconds": 0.0018461260000002255,
+          "wall_seconds": 0.0022596159997192444
+        },
+        "write_sync_readback": {
+          "bytes": 12359,
+          "cpu_seconds": 0.0009603629999999086,
+          "scope": "One canonical full report: write + fsync + complete readback",
+          "sha256": "7dd30111f9445f6146d052e995efd75cb7a6da6e5c30d8e76ba6f57788d3ba1e",
+          "wall_seconds": 0.008052784000028623
+        }
+      }
+    }
+  },
+  "independent_evidence_operations": {
+    "append_BYTES.raw": {
+      "attempted": 20,
+      "cpu_seconds": 0.009561567000000437,
+      "failed": 0,
+      "returned": 20,
+      "wall_seconds": 0.405392730002859
+    },
+    "append_RETURNS.jsonl": {
+      "attempted": 140,
+      "cpu_seconds": 0.003998731000001143,
+      "failed": 0,
+      "returned": 140,
+      "wall_seconds": 0.002822874012963439
+    },
+    "close_BYTES.raw": {
+      "attempted": 10,
+      "cpu_seconds": 0.0,
+      "failed": 0,
+      "returned": 10,
+      "wall_seconds": 0.00017338299949187785
+    },
+    "close_RETURNS.jsonl": {
+      "attempted": 10,
+      "cpu_seconds": 0.0,
+      "failed": 0,
+      "returned": 10,
+      "wall_seconds": 0.00016081699959613616
+    },
+    "complete_readback_BYTES.raw": {
+      "attempted": 10,
+      "cpu_seconds": 0.2487468160000006,
+      "failed": 0,
+      "returned": 10,
+      "wall_seconds": 0.4696811810008512
+    },
+    "complete_readback_RETURNS.jsonl": {
+      "attempted": 10,
+      "cpu_seconds": 0.007249724999998541,
+      "failed": 0,
+      "returned": 10,
+      "wall_seconds": 0.009302175999437168
+    },
+    "directory_fsync": {
+      "attempted": 10,
+      "cpu_seconds": 0.004474951000001504,
+      "failed": 0,
+      "returned": 10,
+      "wall_seconds": 0.7915826909966199
+    },
+    "fsync_BYTES.raw": {
+      "attempted": 10,
+      "cpu_seconds": 0.014160706999999384,
+      "failed": 0,
+      "returned": 10,
+      "wall_seconds": 1.8108853679977983
+    },
+    "fsync_RETURNS.jsonl": {
+      "attempted": 10,
+      "cpu_seconds": 0.0024600160000005644,
+      "failed": 0,
+      "returned": 10,
+      "wall_seconds": 1.310853018000671
+    },
+    "metadata_JSON_encode": {
+      "attempted": 140,
+      "cpu_seconds": 0.014460332999999714,
+      "failed": 0,
+      "returned": 140,
+      "wall_seconds": 0.01873362300466397
+    }
+  },
+  "scope": "Observed elapsed/CPU only; nested layers are not additive. V1 independent evidence did not measure separate fsync latency, so no unique device/scheduling attribution is made.",
+  "tested_array_operations": {
+    "checkpoint_atomic_publication": {
+      "attempted": 1,
+      "cpu_seconds": 0.001220273999999577,
+      "failed": 0,
+      "returned": 1,
+      "wall_seconds": 0.05067075299939461
+    },
+    "checkpoint_full_readback": {
+      "attempted": 1,
+      "cpu_seconds": 0.0005401770000004191,
+      "failed": 0,
+      "returned": 1,
+      "wall_seconds": 0.00030063800022617215
+    },
+    "close_atomic_publication": {
+      "attempted": 10,
+      "cpu_seconds": 0.012221049999999067,
+      "failed": 2,
+      "returned": 8,
+      "wall_seconds": 1.0512735239990434
+    },
+    "fresh_F64_words_and_hash": {
+      "attempted": 15,
+      "cpu_seconds": 0.0009999940000007257,
+      "failed": 0,
+      "returned": 15,
+      "wall_seconds": 0.00022847999935038388
+    },
+    "npy_cache_hit": {
+      "attempted": 9,
+      "cpu_seconds": 0.0,
+      "failed": 0,
+      "returned": 9,
+      "wall_seconds": 0.0
+    },
+    "numpy_save": {
+      "attempted": 6,
+      "cpu_seconds": 0.001000318,
+      "failed": 0,
+      "returned": 6,
+      "wall_seconds": 0.0009769090002009762
+    },
+    "store_parent_directory_fsync": {
+      "attempted": 10,
+      "cpu_seconds": 0.0065636410000005085,
+      "failed": 0,
+      "returned": 10,
+      "wall_seconds": 1.0070635090005453
+    }
+  },
+  "tested_frame_operations": {
+    "commit_metadata": {
+      "attempted": 64,
+      "cpu_seconds": 0.0019979919999988383,
+      "failed": 0,
+      "returned": 64,
+      "wall_seconds": 0.003856553999867174
+    },
+    "final_full_readback": {
+      "attempted": 7,
+      "cpu_seconds": 0.17898986999999966,
+      "failed": 0,
+      "returned": 7,
+      "wall_seconds": 0.1796893769997041
+    },
+    "group_fsync": {
+      "attempted": 15,
+      "cpu_seconds": 0.018157990999999818,
+      "failed": 1,
+      "returned": 14,
+      "wall_seconds": 1.775885925001603
+    },
+    "group_readback_and_hash": {
+      "attempted": 14,
+      "cpu_seconds": 0.19516135500000065,
+      "failed": 1,
+      "returned": 13,
+      "wall_seconds": 0.19912832699992578
+    },
+    "header_fsync": {
+      "attempted": 10,
+      "cpu_seconds": 0.003567146999998272,
+      "failed": 0,
+      "returned": 10,
+      "wall_seconds": 0.9712789769992014
+    },
+    "log_directory_fsync": {
+      "attempted": 10,
+      "cpu_seconds": 0.001716808000002068,
+      "failed": 0,
+      "returned": 10,
+      "wall_seconds": 0.8553704230025687
+    },
+    "write_all": {
+      "attempted": 391,
+      "cpu_seconds": 0.018602010999998697,
+      "failed": 1,
+      "returned": 390,
+      "wall_seconds": 0.017699624009765103
+    }
+  }
+}

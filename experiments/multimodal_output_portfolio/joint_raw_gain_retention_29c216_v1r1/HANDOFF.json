@@ -1,0 +1,116 @@
+{
+  "actual_capacity_or_full_matrix_completion_claimed": false,
+  "archive_members": 241,
+  "automatic_retry": false,
+  "candidate_calls": 0,
+  "candidate_imports": 0,
+  "changed_existing_files": [
+    "INTERFACE_ZH.md",
+    "PROTOCOL_ZH.md",
+    "README_ZH.md",
+    "RESOURCE_BOUNDS_ZH.md",
+    "source/gain_contract.py",
+    "source/gain_retention.py",
+    "source/verify_saved.py",
+    "templates/NORMAL_REQUEST.template.json",
+    "templates/PREFLIGHT_REQUEST.template.json",
+    "templates/READBACK_INPUT.template.json",
+    "templates/READBACK_REQUEST.template.json",
+    "templates/ROOT_RUN_BINDING.template.json",
+    "templates/SOURCE_INSTALL_REQUEST.template.json"
+  ],
+  "entry": "source/run_once.py",
+  "inherited_exact_count": 193,
+  "new_files": [
+    "RETENTION_REVISION_ZH.md",
+    "author/seal_retention_revision.py",
+    "metadata/COMPLETE_SOURCE_DELTA.json",
+    "metadata/FAILURE_HISTORY.json",
+    "metadata/FINAL_AST_AND_SOURCE_REVIEW.json",
+    "metadata/MINIMAL_RUNTIME_AND_METADATA.patch",
+    "metadata/RETENTION_REVISION_AUTHORING_AST.json",
+    "provenance/v1/HANDOFF.json",
+    "provenance/v1/PROCESS.original.json",
+    "provenance/v1/RECEIPT.original.json",
+    "provenance/v1/SOURCE_MANIFEST.json",
+    "source/gain_dense.py"
+  ],
+  "new_targets": 0,
+  "normal_key": "ndu-joint-raw-gain-retention-v1r1-29c21622",
+  "old_failure_preserved": true,
+  "original_manifest_sha256": "9159d14f07ed49e988f6ae9b8c3a684fe4da53c3e07be16b95aae18858f6d5ff",
+  "payload_members": 240,
+  "pending": [
+    "Independent source review of lossless tuple/alias representation",
+    "Complete original V1 INDEX/archive inventory attribution when transport resumes",
+    "Root-only decision on any bounded saved-prefix format qualification and future new normal"
+  ],
+  "python_files": 116,
+  "readback": "source/verify_saved.py",
+  "readonly_preflight": "executor/preflight.py",
+  "resource_contract": {
+    "address_space_bytes": 3221225472,
+    "all_caps_are_limits_not_measured_consumption": true,
+    "archive_bytes": 301989888,
+    "cloud_public600_or_private96_artifact_admitted": false,
+    "complete_evidence_bytes": 268435456,
+    "control_metadata_subcap": 16777216,
+    "control_partition": {
+      "archive_report": 7340032,
+      "inside_run": 8388608,
+      "receipt": 1048576
+    },
+    "cpu_soft_hard": [
+      500,
+      540
+    ],
+    "free_disk_before_entry": 1073741824,
+    "max_log_bytes_per_stream": 1048576,
+    "no_automatic_retry": true,
+    "pre_input_virtual_memory_bytes": 1073741824,
+    "selected_original_NPY_member_bytes": 14680064,
+    "typed_evidence_subcap": 251658240,
+    "unique_raw_blob_bytes": 243269632,
+    "unique_skeleton_node_bytes": 16777216,
+    "unique_stencil_node_bytes": 33554432,
+    "wall_seconds": {
+      "absolute_total": 540,
+      "close": 60,
+      "math": 480
+    }
+  },
+  "root": "/dev/shm/ndu_joint_raw_gain_29c21622_v1r1",
+  "runtime_changed": [
+    "source/gain_contract.py (KEY only)",
+    "source/gain_retention.py",
+    "source/verify_saved.py"
+  ],
+  "runtime_new": "source/gain_dense.py",
+  "schema": "ndu.joint-raw-gain.retention-handoff.v1r1",
+  "science_launch": "root-only",
+  "scientific_modules_exact": [
+    "gain_admission.py",
+    "gain_directions.py",
+    "gain_experiment.py",
+    "gain_io.py",
+    "gain_parent.py",
+    "gain_primitive.py",
+    "gain_probe.py",
+    "run_once.py"
+  ],
+  "source_installer": "executor/prepare_install.py",
+  "source_manifest": {
+    "bytes": 43555,
+    "sha256": "a293a7dc5233ed8d21eb196d7de9b07366ed5496bf2db4ea1b9c602701f055e4"
+  },
+  "source_originals_zip": {
+    "bytes": 982486,
+    "sha256": "f745c0695abf26dd0c4f80867213754f7905eaf3c737a01504a2cb6d8506452a"
+  },
+  "source_packet": {
+    "bytes": 4402131,
+    "sha256": "f978c48fc4fed1eab43037797e488aa11429c5f96f96c4fd85353a883ffad9a0"
+  },
+  "status": "SOURCE_ONLY_NOT_EXECUTED",
+  "tuple_codec_calls": 0
+}

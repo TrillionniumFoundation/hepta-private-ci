@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/29c21622cfa1/repo_audit_direct_text_pipeline_v2_delta_peer_v1/check_metadata.py", line 160, in <module>
+    main()
+  File "/workspace/scratch/29c21622cfa1/repo_audit_direct_text_pipeline_v2_delta_peer_v1/check_metadata.py", line 107, in main
+    ck('ZIP149_unique_exact_namespace', len(z.namelist()) == 149 and len(set(z.namelist())) == 149 and set(z.namelist()) == set(bodies))
+  File "/workspace/scratch/29c21622cfa1/repo_audit_direct_text_pipeline_v2_delta_peer_v1/check_metadata.py", line 27, in ck
+    raise AssertionError(name)
+AssertionError: ZIP149_unique_exact_namespace

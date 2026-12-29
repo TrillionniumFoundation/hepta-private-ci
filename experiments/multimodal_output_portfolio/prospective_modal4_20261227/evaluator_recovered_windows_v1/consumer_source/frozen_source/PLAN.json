@@ -1,0 +1,65 @@
+{
+  "CPU_source_port_must_be_frozen_before_final_manifest_and_G": true,
+  "address_space_bytes_each_process": 2147483648,
+  "automatic_stage_chain_or_retry": false,
+  "bounds_are_not_measured_costs": true,
+  "control_archive_bytes": 67108864,
+  "root": "/home/qian-qi/work/ndu-modal4-prospective-evaluator-29c21622-cpu-recovered-windows-v1",
+  "schema": "ndu.modal4.n7.execution-plan.v2",
+  "stages": {
+    "G": {
+      "child_wait_seconds": 2160,
+      "cpu_seconds": [
+        2040,
+        2100
+      ],
+      "minimum_free_bytes": 21474836480,
+      "normal_key": "ndu-prospective-n7-generation-first-29c21622-cpu-recovered-windows-v1",
+      "normal_seconds": 2400,
+      "output": "first_generation_q1",
+      "science_archive_bytes": 8589934592,
+      "work_seconds": 1800
+    },
+    "R": {
+      "child_wait_seconds": 2160,
+      "cpu_seconds": [
+        2040,
+        2100
+      ],
+      "minimum_free_bytes": 1073741824,
+      "normal_key": "ndu-prospective-n7-readback-first-29c21622-cpu-recovered-windows-v1",
+      "normal_seconds": 2400,
+      "output": "first_generation_readback_q1",
+      "science_archive_bytes": 268435456,
+      "work_seconds": 1800
+    },
+    "S": {
+      "child_wait_seconds": 1560,
+      "cpu_seconds": [
+        1440,
+        1500
+      ],
+      "minimum_free_bytes": 10737418240,
+      "normal_key": "ndu-prospective-n7-scoring-first-29c21622-cpu-recovered-windows-v1",
+      "normal_seconds": 1800,
+      "output": "first_scoring_q1",
+      "science_archive_bytes": 4294967296,
+      "work_seconds": 1200
+    },
+    "T": {
+      "child_wait_seconds": 360,
+      "cpu_seconds": [
+        240,
+        300
+      ],
+      "minimum_free_bytes": 134217728,
+      "normal_key": "ndu-prospective-n7-target-install-first-29c21622-cpu-recovered-windows-v1",
+      "normal_seconds": 480,
+      "output": "first_target_install_q1",
+      "science_archive_bytes": 16777216,
+      "work_seconds": 180
+    }
+  },
+  "stream_bytes_each": 2097152,
+  "test_DP_LP_updates_FD_VJP_reselection": 0
+}

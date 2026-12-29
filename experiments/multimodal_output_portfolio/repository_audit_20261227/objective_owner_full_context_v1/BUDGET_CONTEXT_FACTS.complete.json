@@ -1,0 +1,96 @@
+{
+  "Rust_execution": 0,
+  "candidate_patch_sha256": "3bbfb27ed2617242f9e89b468f1a9a12e11c1aeaa1c533067aa2117dd9e0781c",
+  "not_claimed": [
+    "Hard CPU cancellation",
+    "All preparation charged to request budget",
+    "Cause of any specific one of the 35 test failures"
+  ],
+  "observations": [
+    {
+      "end": 705,
+      "fact": "Current trust and exact record checks precede synchronous provider.build. Provider inputs validation and cloning then precede await prepare_for_run_start.",
+      "id": "P01",
+      "path": "state.rs",
+      "source_excerpt": "        // checks at the host-owned provider boundary before any owner work.\n        self.require_current_run_start(record)?;\n        objective.require_record(record)?;\n        let invocation = provider.build(&self.identity, record, objective)?;\n        objective.require_inputs(\n            &invocation.inputs.objective_envelope,\n            &invocation.inputs.objective_profile,\n            &invocation.inputs.objective_context,\n        )?;\n        invocation.validate(&self.identity, record)?;\n        let crate::AgentdIntelligenceInvocationV1 {\n            request,\n            inputs,\n            intuition_product,\n        } = invocation;\n        let episode_id = request.run_id.clone();\n        let run_snapshot_digest = request.snapshot.digest();\n        let intuition_request = inputs.intuition_request.clone();\n\n        // Carry the current, authenticated durable generation and fence into both\n        // the prepared run snapshot and its context attachment.\n        let outcome = runner\n            .prepare_for_run_start(record, request, inputs)\n            .await\n            .map_err(|error| {\n                AgentdError::Protocol(format!(\n                    \"canonical intelligence preparation failed: {error}\"\n",
+      "source_sha256": "9980595aac1ced8a7227235c4dc201e1eb25e944e1c1b777c36b17d2fdd3568a",
+      "start": 679
+    },
+    {
+      "end": 138,
+      "fact": "Provider trait has synchronous build(&identity,&record,&borrowed material) -> Result. It receives no deadline/token parameter.",
+      "id": "P02",
+      "path": "intelligence_ingress.rs",
+      "source_excerpt": "pub trait AgentdIntelligenceInvocationProviderV1: Send + Sync {\n    fn build(\n        &self,\n        identity: &AgentdIdentity,\n        record: &RunStartRecordV1,\n        objective: &AgentdCanonicalObjectiveMaterialV1<'_>,\n    ) -> Result<AgentdIntelligenceInvocationV1, AgentdError>;\n}\n",
+      "source_sha256": "eb499c35359e52bf54ca6641f0319c46c32c2c065a958cd03eef81460bb86293",
+      "start": 131
+    },
+    {
+      "end": 145,
+      "fact": "Candidate list collection and identity comparison precede started_ms; total_micros and budget deadline start inside runner, after provider.",
+      "id": "P03",
+      "path": "intelligence_product_runner.rs",
+      "source_excerpt": "        deadline: PreparationDeadline,\n    ) -> Result<AgentdIntelligenceProductOutcomeV1, AgentdIntelligenceProductError> {\n        let candidate_ids = request\n            .legal_candidates\n            .candidates\n            .iter()\n            .map(|candidate| candidate.candidate_id.clone())\n            .collect::<Vec<_>>();\n        let intuition_ids = inputs\n            .intuition_request\n            .candidates\n            .iter()\n            .map(|candidate| candidate.candidate_id.clone())\n            .collect::<Vec<_>>();\n        if candidate_ids != intuition_ids {\n            return Err(AgentdIntelligenceProductError::CandidateSetMismatch);\n        }\n\n        let snapshot = request.snapshot.clone();\n        let timeout_micros = request.budget.total_micros;\n        let started_ms = wall_clock_ms()?;\n        let deadline_ms = deadline.cap(started_ms, timeout_micros)?;\n",
+      "source_sha256": "b5e42ca63c56c539ea51225825e854d3c298d5f46a171f7c32dc01403a23fc5f",
+      "start": 124
+    },
+    {
+      "end": 189,
+      "fact": "Signed-evaluation trust/current-owner lookup is synchronous before timeout; owner_timeout uses the remaining wall-ms deadline and original total duration, then spawn_owner_work.",
+      "id": "P04",
+      "path": "intelligence_product_runner.rs",
+      "source_excerpt": "        let authority_file = self.authority_file.clone();\n        let authority_verifier = self.authority_verifier.clone();\n        let evaluation_session = match inputs.signed_evaluation.take() {\n            None => None,\n            Some(signed) => {\n                let trust = self\n                    .evaluation_trust\n                    .as_ref()\n                    .ok_or(AgentdIntelligenceProductError::InvalidAuthorityVerifier)?;\n                let mut oracle = FileBackedFreshnessOracleV1::new(\n                    authority_file.clone(),\n                    authority_verifier.clone(),\n                );\n                let owner_id = StableId::new(\"learning.eval\")\n                    .map_err(|_| AgentdIntelligenceProductError::InvalidAuthorityVerifier)?;\n                let current_owner = oracle\n                    .current(&owner_id)\n                    .map_err(AgentdIntelligenceProductError::Canonical)?;\n                Some(AgentdEvaluationSessionV1 {\n                    run_id: request.run_id.clone(),\n                    current_owner,\n                    trust: std::sync::Arc::clone(trust),\n                    signed,\n                })\n            }\n        };\n        let remaining_ms = deadline_ms\n            .checked_sub(wall_clock_ms()?)\n            .filter(|remaining| *remaining > 0)\n            .ok_or(AgentdIntelligenceProductError::TimedOut)?;\n        let owner_timeout =\n            Duration::from_micros(timeout_micros).min(Duration::from_millis(remaining_ms));\n        let mut worker = self.spawn_owner_work(move || {\n            let mut ports = AgentdOwnerPortsV1::new(inputs, evaluation_session);\n            let mut oracle = FileBackedFreshnessOracleV1::new(authority_file, authority_verifier);\n            prepare_intelligence_run(request, &mut ports, &mut oracle)\n        })?;\n        let outcome = timeout(owner_timeout, &mut worker)\n            .await\n            .map_err(|_| {\n                worker.abort();\n                AgentdIntelligenceProductError::TimedOut\n            })?\n            .map_err(|_| AgentdIntelligenceProductError::WorkerCrashed)?\n",
+      "source_sha256": "b5e42ca63c56c539ea51225825e854d3c298d5f46a171f7c32dc01403a23fc5f",
+      "start": 146
+    },
+    {
+      "end": 61,
+      "fact": "Worker owns semaphore permit through work completion. Abort of a started blocking task cannot forcibly end work.",
+      "id": "P05",
+      "path": "intelligence_product_runner.rs",
+      "source_excerpt": "    // The permit belongs to the worker, not the request future. Aborting a\n    // running spawn_blocking task cannot stop its computation; releasing its\n    // permit on request timeout would allow unbounded abandoned work.\n    pub(super) fn spawn_owner_work<F, T>(\n        &self,\n        work: F,\n    ) -> Result<tokio::task::JoinHandle<T>, AgentdIntelligenceProductError>\n    where\n        F: FnOnce() -> T + Send + 'static,\n        T: Send + 'static,\n    {\n        let permit = std::sync::Arc::clone(&self.worker_slots)\n            .try_acquire_owned()\n            .map_err(|_| AgentdIntelligenceProductError::Busy)?;\n        Ok(tokio::task::spawn_blocking(move || {\n            let _permit = permit;\n            work()\n        }))\n    }\n",
+      "source_sha256": "b5e42ca63c56c539ea51225825e854d3c298d5f46a171f7c32dc01403a23fc5f",
+      "start": 43
+    },
+    {
+      "end": 629,
+      "fact": "MAX_CANONICAL_OWNER_WORKERS is 4. This is not an admission bound on the earlier provider.build.",
+      "id": "P06",
+      "path": "intelligence_product.rs",
+      "source_excerpt": "const MAX_CANONICAL_OWNER_WORKERS: usize = 4;\n\npub struct AgentdIntelligenceProductRunnerV1 {\n    worker_slots: std::sync::Arc<tokio::sync::Semaphore>,\n    authority_file: PathBuf,\n    authority_verifier: IntelligenceAuthorityVerifierV1,\n    evaluation_trust: Option<std::sync::Arc<codex_hepta_learning_ledger::ActivatedLearningTrustV1>>,\n}\n\n",
+      "source_sha256": "9783473a7723b014b40687f714300e41daea671f4d94ad5e139522d8073b0bae",
+      "start": 621
+    },
+    {
+      "end": 328,
+      "fact": "Per-stage budget comparison measures Instant elapsed after stage return; it rejects late output but does not preempt a stage.",
+      "id": "P07",
+      "path": "intelligence_product.rs",
+      "source_excerpt": "    fn within_budget(\n        input: &CanonicalPortInputV1,\n        started: Instant,\n    ) -> Result<(), CanonicalPortFailureV1> {\n        let elapsed = u64::try_from(started.elapsed().as_micros()).unwrap_or(u64::MAX);\n        if elapsed > input.budget_micros {\n            return Err(CanonicalPortFailureV1 {\n                class: CanonicalPortFailureClassV1::TimedOut,\n                evidence_digest: Digest32::of_bytes(\n                    format!(\n                        \"hepta.agentd.intelligence.stage-timeout.v1:{:?}:{elapsed}:{}\",\n                        input.stage, input.budget_micros\n                    )\n                    .as_bytes(),\n                ),\n            });\n        }\n        Ok(())\n    }\n\n    fn take<T>(\n        slot: &mut Option<T>,\n",
+      "source_sha256": "9783473a7723b014b40687f714300e41daea671f4d94ad5e139522d8073b0bae",
+      "start": 307
+    },
+    {
+      "end": 812,
+      "fact": "Policy authentication precedes admission closure. Closure rechecks trust/time; start_run commits before second clock check and attach_context. finish_canonical_admission receives result and authenticated intuition after runs guard leaves scope.",
+      "id": "P08",
+      "path": "state.rs",
+      "source_excerpt": "        let policy_now = self.require_current_run_start(record)?;\n        let authenticated_intuition =\n            crate::intuition_policy_serving::authenticate_canonical_intuition(\n                self,\n                intuition_product,\n                intuition_request,\n                episode_id,\n                run_snapshot_digest,\n                &outcome,\n                policy_now,\n            )?;\n\n        // All fallible operations after policy commit stay inside this result.\n        // The final conversion retains the receipt on every failure, including\n        // either freshness check, run-lock acquisition and context attachment.\n        let admission = (|| match outcome {\n            crate::AgentdIntelligenceProductOutcomeV1::Ready(prepared) => {\n                let first_now = self.require_current_run_start(record)?;\n                let second_now = self.require_current_run_start(record)?;\n                let now_ms = first_now.max(second_now);\n                let snapshot = prepared.run_snapshot();\n                let attachment = prepared.context_attachment();\n                let mut runs = self.runs.lock().map_err(poisoned_state)?;\n                // Lock acquisition may outlive either earlier freshness check.\n                // Read only the clock under this lock, avoiding lock inversion.\n                let now_ms = now_ms.max(crate::authbus_ingress::now_ms()?);\n                let objective_deadline_ms =\n                    crate::objective_deadline::require_live_objective_deadline(record, now_ms)?;\n                if snapshot.deadline_ms <= now_ms {\n                    return Err(AgentdError::Invalid(\n                        \"canonical preparation deadline has expired\".to_string(),\n                    ));\n                }\n                if snapshot.deadline_ms > objective_deadline_ms\n                    || attachment.deadline_ms != snapshot.deadline_ms\n                {\n                    return Err(AgentdError::Invalid(\n                        \"canonical runtime deadline exceeds the durable objective bound\"\n                            .to_string(),\n                    ));\n                }\n                let admitted = runs\n                    .start_run(\n                        now_ms,\n                        crate::RunSnapshot {\n                            run_id: snapshot.run_id,\n                            request_digest: snapshot.request_digest,\n                            objective_digest: snapshot.objective_digest,\n                            body_digest: snapshot.body_digest,\n                            artifact_set_digest: snapshot.artifact_set_digest,\n                            authority_epoch: snapshot.authority_epoch,\n                            generation: snapshot.generation,\n                            fence_digest: snapshot.fence_digest,\n                            deadline_ms: snapshot.deadline_ms,\n                        },\n                    )\n                    .map_err(run_error)?;\n                let context_now_ms = now_ms.max(crate::authbus_ingress::now_ms()?);\n                if attachment.deadline_ms <= context_now_ms {\n                    return Err(AgentdError::Invalid(\n                        \"canonical preparation deadline has expired\".to_string(),\n                    ));\n                }\n                let run_receipt = runs\n                    .attach_context(\n                        context_now_ms,\n                        admitted.revision,\n                        crate::ContextAttachment {\n                            run_id: attachment.run_id,\n                            request_digest: attachment.request_digest,\n                            objective_digest: attachment.objective_digest,\n                            body_digest: attachment.body_digest,\n                            artifact_set_digest: attachment.artifact_set_digest,\n                            authority_epoch: attachment.authority_epoch,\n                            generation: attachment.generation,\n                            fence_digest: attachment.fence_digest,\n                            deadline_ms: attachment.deadline_ms,\n                            context_digest: attachment.context_digest,\n                            compilation_receipt_digest: attachment.compilation_receipt_digest,\n                        },\n                    )\n                    .map_err(run_error)?;\n                Ok(crate::AgentdIntelligenceAdmittedOutcomeV1::Ready {\n                    prepared,\n                    run_receipt,\n                })\n            }\n            crate::AgentdIntelligenceProductOutcomeV1::Abstained => {\n                Ok(crate::AgentdIntelligenceAdmittedOutcomeV1::Abstained)\n            }\n            crate::AgentdIntelligenceProductOutcomeV1::SlowPath => {\n                Ok(crate::AgentdIntelligenceAdmittedOutcomeV1::SlowPath)\n            }\n        })();\n        crate::intuition_policy_service::finish_canonical_admission(\n            admission,\n            authenticated_intuition,\n        )\n        .map(Some)\n    }\n\n    /// Revalidate a durable run-start record against the current owner trust,\n    /// current Fleet generation and exact Agentd fence, then project it into\n    /// the sole daemon-owned run coordinator.\n",
+      "source_sha256": "9980595aac1ced8a7227235c4dc201e1eb25e944e1c1b777c36b17d2fdd3568a",
+      "start": 709
+    },
+    {
+      "end": 49,
+      "fact": "Objective microsecond deadline is conservatively floored to ms. Preparation budget uses ceil(microseconds/1000).max(1) for runtime deadline; owner waiting still uses exact Duration::from_micros(total).",
+      "id": "P09",
+      "path": "objective_deadline.rs",
+      "source_excerpt": "pub(crate) fn require_live_objective_deadline(\n    record: &RunStartRecordV1,\n    now_ms: u64,\n) -> Result<u64, AgentdError> {\n    // Runtime admission uses milliseconds. Rounding down cannot extend the\n    // durable microsecond deadline, including an unexpected fractional value.\n    let deadline_ms = record.admission.deadline_unix_micros / 1_000;\n    if deadline_ms <= now_ms {\n        return Err(AgentdError::Invalid(\n            \"durable objective deadline has expired\".to_string(),\n        ));\n    }\n    Ok(deadline_ms)\n}\n\npub(crate) enum PreparationDeadline {\n    BudgetOnly,\n    DurableObjective { deadline_ms: u64 },\n}\n\nimpl PreparationDeadline {\n    pub(crate) fn cap(\n        self,\n        started_ms: u64,\n        budget_micros: u64,\n    ) -> Result<u64, AgentdIntelligenceProductError> {\n        let budget_deadline_ms = started_ms\n            .checked_add(budget_micros.div_ceil(1_000).max(1))\n            .ok_or(AgentdIntelligenceProductError::Clock)?;\n        let deadline_ms = match self {\n            Self::BudgetOnly => budget_deadline_ms,\n            Self::DurableObjective { deadline_ms } => deadline_ms.min(budget_deadline_ms),\n        };\n        if deadline_ms <= started_ms {\n            return Err(AgentdIntelligenceProductError::TimedOut);\n        }\n        Ok(deadline_ms)\n    }\n}\n\n#[cfg(test)]\n#[path = \"objective_deadline_tests.rs\"]\nmod tests;\n",
+      "source_sha256": "25e716c61705b084c006d989bd1b6b57d0acd7caddcacd9113f3c0a62fbc7a4f",
+      "start": 7
+    }
+  ],
+  "schema": "ndu.objective.preparation-context-facts.complete.v1",
+  "scope": "Restored caller/budget code; owner/runtime cleanup resolved in OWNER_CONTEXT_FACTS.json.",
+  "provider_deadline_information": "RunStartRecord contains durable deadline. This caller/trait does not enforce an independent window/cancellation parameter.",
+  "qualification": "Source analysis only, no observed request timing or Rust execution."
+}

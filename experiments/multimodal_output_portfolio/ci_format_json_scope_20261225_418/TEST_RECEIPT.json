@@ -1,0 +1,82 @@
+{
+  "base_source_ref": "c74858bd4bd4e1b933d964fba7a1389d5d1a12cd",
+  "changed_paths_before_tests": [
+    "scripts/format.py",
+    "scripts/test_hepta_format_scope.py"
+  ],
+  "formatter_executed": false,
+  "isolated_git_head": "3f353ccab754573145bac7942feaa9a9d9707ee0",
+  "original_git_blobs_verified": {
+    "justfile": "a215a76cf407ace9715bca39c20497014e7dd4dc",
+    "scripts/format.py": "4daa7e471c5ccb8b80ec8c7ebc47ddd187e1afbb",
+    "scripts/just-shell.py": "bb2db6ebc4312a301ee39d2793fde16289d046d8",
+    "scripts/test_hepta_format_scope.py": "0abcbddba494508a02e5f7dba2a8b4d20244bde7"
+  },
+  "pre_format_files": {
+    "scripts/format.py": {
+      "bytes": 18048,
+      "sha256": "24266a45da2f5b7cfa08805e12bffc60a09620356e350b9fb6385d65cd1cb147"
+    },
+    "scripts/test_hepta_format_scope.py": {
+      "bytes": 26133,
+      "sha256": "26744509c28439500b3dbcc4d02b85a7a67c971f850b53a87c6a6cf0aeffd6e8"
+    }
+  },
+  "schema": "hepta.format-scope-independent-test-gate.v1",
+  "setup": [
+    {
+      "argv": [
+        "git",
+        "init",
+        "--initial-branch=gate"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "Initialized empty Git repository in /home/qian-qi/work/ndu-risk-418b8fb2-20261225/ci_format_scope_v1/repo/.git/\n"
+    },
+    {
+      "argv": [
+        "git",
+        "add",
+        "--all"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "user.name=Hepta isolated gate",
+        "-c",
+        "user.email=hepta-gate@example.invalid",
+        "-c",
+        "commit.gpgsign=false",
+        "commit",
+        "-m",
+        "Original formatter fixture baseline"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "[gate (root-commit) 3f353cc] Original formatter fixture baseline\n 7 files changed, 1582 insertions(+)\n create mode 100644 justfile\n create mode 100644 scripts/format.py\n create mode 100644 scripts/just-shell.py\n create mode 100644 scripts/pyproject.toml\n create mode 100644 scripts/test_format_rustfmt.py\n create mode 100644 scripts/test_hepta_format_scope.py\n create mode 100644 scripts/uv.lock\n"
+    }
+  ],
+  "test_argv": [
+    "/usr/bin/python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "scripts",
+    "-p",
+    "test_*format*.py",
+    "-v"
+  ],
+  "test_elapsed_seconds": 0.5734822580125183,
+  "test_exit_code": 0,
+  "tests_after_format": 0,
+  "unittest_count": null,
+  "unittest_report": null
+}

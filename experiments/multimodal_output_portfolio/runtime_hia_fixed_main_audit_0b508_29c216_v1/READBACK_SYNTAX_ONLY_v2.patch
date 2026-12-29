@@ -1,0 +1,11 @@
+--- check_saved_evidence.py
++++ check_saved_evidence_v2.py
+@@ -181,7 +181,7 @@
+           and items[2]["identity_rejections"] == execution["identity_rejections"])
+     replay = execution["replay"]
+     check("session:10_saved_exact_outputs", replay["passed"] is True and len(replay["outputs"]) == 10
+-          and all(v["dtype_match"] is True and v["exact_bytes"] is True and v["max_abs"] == 0 for v in replay["outputs"].values())
++          and all(v["dtype_match"] is True and v["exact_bytes"] is True and v["max_abs"] == 0 for v in replay["outputs"].values()))
+     check("session:all_phases_exit0", len(execution["phases"]) == 4 and all(x["exit_code"] == 0 for x in execution["phases"]))
+     check("session:actual_controlled_scope", all(x["device"] == "cpu" and x["gradients"] is False and x["optimizer_steps"] == 0
+           and x["input_sha256"] == execution["input_sha256"] and x["passed"] is True for x in items)

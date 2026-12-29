@@ -1,0 +1,442 @@
+--- v4/EXECUTION_COMMANDS.md
++++ v5/EXECUTION_COMMANDS.md
+@@ -1,4 +1,4 @@
+-# v4 explicit commands after actual publication
++# v5 explicit commands after actual publication
+ 
+ These are templates, not execution evidence. SOURCE and immutable receipt fields must be replaced by the real published candidate. All output directories are create-only. No automatic retry.
+ 
+--- v4/MODULE_IDENTITY_REVISION_ZH.md
++++ v5/MODULE_IDENTITY_REVISION_ZH.md
+@@ -0,0 +1,31 @@
++# Gram v5：zlib 模块身份的窄修复
++
++## 原失败保留
++
++v4 已按实际提交 0539a701bff67e7f99b3541cf2aa4fae9e227ce2 首次启动。原 job 1a2b09aa98b-d253-2c27a 真实 exit 1、未超时；完整 stdout 476 B、stderr 0。child 在 environment_identity 访问 zlib.__file__ 时抛出 AttributeError，进入任何 codec case 前终止。完整 science FILE_MANIFEST 只有 FAILURE.json 与 PROCESS.json；0 case、0 QP、0模型。完整 ZIP 317456 B / SHA256 4615690f8d678ee70025c964cedb8d43b2571264fde597a72ba67903570e6e84 保持原字，不重称 PASS。
++
++PRIOR_V4_CODEC_FAILURE.json 保存本次独立只读取得的真实终态、原日志与四个控制文件的精确文本/长度/SHA。已审的 v4 静态范围遗漏了 CPython 可把 zlib 编成内建模块这一环境 ABI，不是算法或压缩失败。
++
++## 唯一 Python 修订
++
++仅 gt_frame_format.py 的环境身份区域改变；其全部 wire 常数、元数据/路径验证、帧格式与 digest 均不动。其余 Python 包括 codec、decoder、Store、22-case harness、consumer gates、训练循环与三个实际 executor helper 均逐字保留。
++
++新 _zlib_module_identity 借用已审 free-NDU v2 的 math_module_identity 分支规则。模板来自不可变 packet 489c688b9cf3d3aa238faf8628611bf34ee23b94 / assembly_coefficients.py；模板通过不等于本次 zlib 修复已经执行或通过。
++
++* 共同要求真实 ModuleSpec、模块名 zlib、非 package、模块 __loader__ 与 spec.loader 是同一对象。
++* built-in：origin 为 built-in；loader 必须 BuiltinImporter；zlib 必须列于 sys.builtin_module_names；has_location=False 且没有 __file__。绑定实际 Python executable 的完整 SHA/长度/路径。
++* extension：loader 必须 ExtensionFileLoader，zlib 不在 builtin 列表，has_location=True，__file__ 与 spec.origin 解析到同一真实文件；完整记录扩展文件身份。共同外层同时记录 executable。
++* 不接受冻结模块、Python shim、未知 loader，或身份不一致。不是忽略缺失文件的宽泛 try/except。
++* 按 /proc/self/maps 的实际条目记录 libz.so 或 libz-ng.so 命名映射（若有）；0 个映射合法并明确记 none_observed，不据此声称静态链接，也不虚构一个扩展路径。
++* 保留编译时 ZLIB_VERSION 与运行时 ZLIB_RUNTIME_VERSION。内建模块的旧 extension path/SHA 字段显式为 null。
++* 身份读取仅使用普通运行时元数据：maps 最多1 MiB，命名 libz 文件最多16个，每个 executable/extension/library 最多64 MiB，流式 SHA。超界或真实 I/O 失败继续失败，不提高 CPU/AS 或任何科学预算。
++
++同源 codec gate 与训练各次环境身份仍须精确相等；当前 helper 原字会进入新的 source manifest。模块身份记录不是对任意进程篡改的安全保证。
++
++## 完全不变的合同
++
++22 个纯 codec/I/O 用例、顺序、阈值与所有调用不变；不增环境测试，不运行 helper 来替代未授权资格。所有帧算法、level1/wbits15/raw fallback、每记录64 MiB、逻辑总1 GiB、物理总256 MiB、每请求64 MiB均不变。新逻辑1 GiB 仍是 v4 相对 v3 的明确存储变化，本修订没有再改变它。
++
++86 个 vendor 与既有95个数学/报告依赖原字，原6项/84列证据继续按 INHERITED_V3.json 的真实 outer/science 双层 manifest 继承，不重放。原32 updates/96候选/1344列与消费者、20M Work、CPU/AS、19/37费、B19、原anchor、两个已曝光context及0读517均不变。
++
++本版仅 source-only 写入、AST/compile-without-import、SHA、ZIP 与发布载荷准备。只有 root 完整发布并明确授权后，才可执行 v5 唯一首次22例；实际 PASS/完整原件准入后另授权新完整训练。v4 原 exit1 和 v3 原24完成迭代的失败前缀始终单独保留。
+--- v4/PRIOR_V4_CODEC_FAILURE.json
++++ v5/PRIOR_V4_CODEC_FAILURE.json
+@@ -0,0 +1,101 @@
++{
++  "schema": "hepta.gram-codec-v4-first-failure.original-readback.v1",
++  "prior_commit": "0539a701bff67e7f99b3541cf2aa4fae9e227ce2",
++  "prior_source_manifest": "718c4dcb70de213e19a9f75be8e56329988c6b7ec938fec616d244adb64dc417",
++  "prior_executor_manifest": "7e8cf98dc6fd1ba9019057ea42d81ac77b0f42135123c61eff085de1c49b3bc7",
++  "actual_job": "1a2b09aa98b-d253-2c27a",
++  "actual_status": {
++    "at_unix_ms": 1798259256608,
++    "audit_recorded": true,
++    "automatic_retry": false,
++    "cancelled": false,
++    "exit_code": 1,
++    "job_id": "1a2b09aa98b-d253-2c27a",
++    "launch_nonce": "cd1a7d94827dc1aed44cc664ef4e2120",
++    "log_bytes": {
++      "stderr": {
++        "seen": 0,
++        "stored": 0
++      },
++      "stdout": {
++        "seen": 476,
++        "stored": 476
++      }
++    },
++    "log_errors": {
++      "stderr": null,
++      "stdout": null
++    },
++    "log_synced": {
++      "stderr": true,
++      "stdout": true
++    },
++    "log_truncated": {
++      "stderr": false,
++      "stdout": false
++    },
++    "output_complete": true,
++    "output_durable": true,
++    "state": "failed",
++    "terminal_publication_confirmed": true,
++    "terminal_publication_protocol": 1,
++    "timed_out": false
++  },
++  "actual_streams": {
++    "audit_recorded": true,
++    "job_id": "1a2b09aa98b-d253-2c27a",
++    "stderr": {
++      "bytes_hex": "",
++      "eof": true,
++      "next_offset": 0,
++      "offset": 0,
++      "size": 0,
++      "text": ""
++    },
++    "stdout": {
++      "bytes_hex": "7b2261726368697665223a207b2261726368697665223a20222f686f6d652f7169616e2d71692f776f726b2f6e64752d686561642d6772616d2d747261696e696e672d32396332313632322d32303236313232352d76342f66697273745f636f6465635f71312e6f726967696e616c2e7a6970222c2022617263686976655f7265636f7264223a207b226279746573223a203331373435362c2022736861323536223a202234363135363930663864363738656537303032356339363463656462386434336232353731323634666465353937613732626136373930333537306536653834227d2c20226572726f7273223a205b5d2c20226d616e69666573745f6d656d62657273223a203134302c20227061727469616c5f66696c65735f6172655f72657461696e6564223a20747275652c20227061796c6f61645f66696c6573223a203133392c2022707265736572766174696f6e5f706173736564223a20747275652c202277697468696e5f66697865645f636170223a20747275657d2c20226572726f7273223a205b5d2c2022706173736564223a2066616c73652c2022726f6c65223a2022636f646563222c2022746f74616c5f77616c6c5f7365636f6e6473223a20302e333036303130323931393131363631367d0a",
++      "eof": true,
++      "next_offset": 476,
++      "offset": 0,
++      "size": 476,
++      "text": "{\"archive\": {\"archive\": \"/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v4/first_codec_q1.original.zip\", \"archive_record\": {\"bytes\": 317456, \"sha256\": \"4615690f8d678ee70025c964cedb8d43b2571264fde597a72ba67903570e6e84\"}, \"errors\": [], \"manifest_members\": 140, \"partial_files_are_retained\": true, \"payload_files\": 139, \"preservation_passed\": true, \"within_fixed_cap\": true}, \"errors\": [], \"passed\": false, \"role\": \"codec\", \"total_wall_seconds\": 0.3060102919116616}\n"
++    }
++  },
++  "archive": {
++    "path": "/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v4/first_codec_q1.original.zip",
++    "bytes": 317456,
++    "sha256": "4615690f8d678ee70025c964cedb8d43b2571264fde597a72ba67903570e6e84"
++  },
++  "controls": [
++    {
++      "path": "/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v4/first_codec_q1/science/FAILURE.json",
++      "bytes": 694,
++      "sha256": "d86628955392dfe2918fc8c6713bc08035eb13988e98ff9b507f1cf0da450dd0",
++      "text": "{\n  \"message\": \"module 'zlib' has no attribute '__file__'\",\n  \"traceback\": \"Traceback (most recent call last):\\n  File \\\"/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v4/first_codec_q1/source/run_gram_codec.py\\\", line 41, in main\\n    env=environment();codec_env=environment_identity()\\n                                ~~~~~~~~~~~~~~~~~~~~^^\\n  File \\\"/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v4/first_codec_q1/source/gt_frame_format.py\\\", line 71, in environment_identity\\n    path=Path(zlib.__file__).resolve()\\n              ^^^^^^^^^^^^^\\nAttributeError: module 'zlib' has no attribute '__file__'. Did you mean: '__name__'?\\n\",\n  \"type\": \"AttributeError\"\n}\n"
++    },
++    {
++      "path": "/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v4/first_codec_q1/science/PROCESS.json",
++      "bytes": 367,
++      "sha256": "09ee250cee82cf566db2c925558d280ec1161563752b766b739418b0d0e7ebff",
++      "text": "{\n  \"actual_authoritative_exit_zero_required\": true,\n  \"failure_type\": \"AttributeError\",\n  \"finalization_errors\": [],\n  \"role\": \"codec\",\n  \"status\": \"FAILED\",\n  \"usage\": [\n    0.046959,\n    0.013987999999999999,\n    30184,\n    0,\n    0,\n    0,\n    5337,\n    1,\n    0,\n    3856,\n    16,\n    0,\n    0,\n    0,\n    57,\n    3\n  ],\n  \"wall_seconds\": 0.059647165006026626\n}\n"
++    },
++    {
++      "path": "/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v4/first_codec_q1/EXECUTION.json",
++      "bytes": 911,
++      "sha256": "3ac0345d242f8a7d7a6437f1ec2a4cc6151b413a977d458e7c1d8f1755d2742d",
++      "text": "{\n  \"automatic_retry\": false,\n  \"child_returncode\": 1,\n  \"child_started\": true,\n  \"child_started_monotonic\": 1785977.633378974,\n  \"child_terminal\": true,\n  \"child_wait_wall_seconds\": 0.11422476707957685,\n  \"error\": {\n    \"message\": \"Unique child failed/timed out; this version is not retried\",\n    \"traceback\": \"Traceback (most recent call last):\\n  File \\\"/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v4/source/execution/execute_once.py\\\", line 139, in main\\n    raise RuntimeError(\\\"Unique child failed/timed out; this version is not retried\\\")\\nRuntimeError: Unique child failed/timed out; this version is not retried\\n\",\n    \"type\": \"RuntimeError\"\n  },\n  \"parent_IO_and_scheduler_not_hard_realtime\": true,\n  \"pid\": 30211,\n  \"role\": \"codec\",\n  \"science_passed\": false,\n  \"scientific_counts_when_not_returned\": null,\n  \"timed_out\": false,\n  \"wall_before_archive_seconds\": 0.27709802705794573\n}\n"
++    },
++    {
++      "path": "/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v4/first_codec_q1/science/FILE_MANIFEST.json",
++      "bytes": 313,
++      "sha256": "03b9a71e6c44deaf0d7f451d2ba8d7d1183e9da314578bf3434d068882f8ced3",
++      "text": "{\n  \"files\": {\n    \"FAILURE.json\": {\n      \"bytes\": 694,\n      \"sha256\": \"d86628955392dfe2918fc8c6713bc08035eb13988e98ff9b507f1cf0da450dd0\"\n    },\n    \"PROCESS.json\": {\n      \"bytes\": 367,\n      \"sha256\": \"09ee250cee82cf566db2c925558d280ec1161563752b766b739418b0d0e7ebff\"\n    }\n  },\n  \"finalization_errors\": []\n}\n"
++    }
++  ],
++  "failure_scope": "environment_identity before run/cases, no ADMISSION/result/case files; only FAILURE and PROCESS in the complete science file manifest.",
++  "completed_codec_cases": 0,
++  "new_QP_solves": 0,
++  "new_models": 0,
++  "original_failure_preserved": true,
++  "v5_not_executed": true
++}
+--- v4/PROTOCOL.json
++++ v5/PROTOCOL.json
+@@ -1,6 +1,6 @@
+ {
+-  "schema": "hepta.head-gram-training.v4",
+-  "scientific_status": "Source-only lossless QP frame storage revision. v3 six serialization cases and 84 numerical assembly columns passed; v3 training stopped at the fixed raw256MiB gate. No v4 codec, QP, or training run has occurred.",
++  "schema": "hepta.head-gram-training.v5",
++  "scientific_status": "Source-only zlib built-in/extension identity repair. v4 first codec exited1 before its first case; v5 has no codec/QP/model/training execution. All22 cases and numerical/storage/resource contracts unchanged.",
+   "upstream": {
+     "head_commit": "3391ae7a6b68a5fb95dc193a25498b4149265d59",
+     "head_source": "c6e6e1b91379bf9f6921a5fa72f174bfe275810243911415d358613973a3cedb",
+@@ -42,7 +42,23 @@
+     },
+     "affinity": "one inherited CPU, selected before scientific imports",
+     "bytecode": false,
+-    "host_scope": "existing authorized ROG CPU; explicit independent local profile, not Colab or Kaggle"
++    "host_scope": "existing authorized ROG CPU; explicit independent local profile, not Colab or Kaggle",
++    "codec_module_identity": {
++      "revision": "GT-ZLIB-ID-1",
++      "module": "zlib",
++      "allowed": [
++        "BuiltinImporter with ModuleSpec built-in and no file/location",
++        "ExtensionFileLoader with matching origin/file"
++      ],
++      "executable_sha256_bound": true,
++      "compile_and_runtime_versions_recorded": true,
++      "mapped_named_libz": "Record libz.so/libz-ng.so files if observed; empty list is explicit and does not prove static linking.",
++      "maps_read_cap_bytes": 1048576,
++      "mapped_file_cap": 16,
++      "runtime_file_read_cap_bytes": 67108864,
++      "existing_environment_and_codec_equality_gate_unchanged": true,
++      "new_cases": 0
++    }
+   },
+   "roles": {
+     "io": {
+@@ -418,7 +434,7 @@
+     "train"
+   ],
+   "inherited_roles": {
+-    "io": "Historical v2 only, not a v4 entry point",
++    "io": "Historical v2 only, not a v5 entry point",
+     "serialization": "Pinned successful v3 six-case result, not replayed",
+     "assembly": "Pinned successful v3 static2/query4 84-column result, not replayed"
+   },
+@@ -487,5 +503,6 @@
+     "all_old_outer_bytes_checked": "All named original bytes are hashed/copied; numerical arrays are not recomputed by inheritance.",
+     "authority": "Pinned original inner/outer records checked in source; independent root actual h exit0/archive authorization remains required."
+   },
+-  "restart_scope": "If separately authorized after the new codec gate, v4 is a new full32-step run from the same original anchor, not checkpoint-resumption of v3 static08. Old query16/static8, every rejected proposal and all v3 costs remain distinct; no completed32 claim from the failed run."
++  "restart_scope": "If separately authorized after the new codec gate, v5 is a new full32-step run from the same original anchor, not checkpoint-resumption of v3 static08. Old query16/static8, every rejected proposal and all v3 costs remain distinct; no completed32 claim from the failed run.",
++  "prior_codec_failure": "PRIOR_V4_CODEC_FAILURE.json"
+ }
+--- v4/REPRODUCE.md
++++ v5/REPRODUCE.md
+@@ -1,4 +1,6 @@
+-# v4 source-only sequence
++# v5 source-only sequence
++
++Preserve the v4 first codec exit1 (0 cases) and its complete originals as bound in PRIOR_V4_CODEC_FAILURE.json. MODULE_IDENTITY_REVISION_ZH.md records the only Python repair. The original22 cases and every numerical/resource gate remain unchanged. No environment helper or codec was run during source preparation.
+ 
+ 1. Preserve the complete v3 source and failed training ZIP; never relabel its query16/static8 prefix as a completed32 study.
+ 2. Review and publish all current source/executor members and exact two manifests. Provide the actual full Git readback receipt.
+@@ -11,4 +13,4 @@
+ 9. Independent gt_frame_decode APIs provide lossless bounded readback of stored prefixes. A decoder-complete prefix is not an actual successful execution.
+ 10. ROG is an explicit local profile. No held-out517 input, new context or cloud-execution claim is introduced.
+ 
+-Current commands are in EXECUTION_COMMANDS.md. FRAME_STORAGE_REVISION_ZH.md is the current storage contract; original LOG_REVISION_ZH.md, SERIALIZATION_REVISION_ZH.md and old unlaunched entry points remain historical bytes, not active v4 qualification routes.
++Current commands are in EXECUTION_COMMANDS.md. FRAME_STORAGE_REVISION_ZH.md is the current storage contract; original LOG_REVISION_ZH.md, SERIALIZATION_REVISION_ZH.md and old unlaunched entry points remain historical bytes, not active v5 qualification routes.
+--- v4/SOURCE_MANIFEST.json
++++ v5/SOURCE_MANIFEST.json
+@@ -1,9 +1,9 @@
+ {
+-  "schema": "hepta.head-gram-training.source.v4",
++  "schema": "hepta.head-gram-training.source.v5",
+   "files": {
+     "EXECUTION_COMMANDS.md": {
+       "bytes": 2139,
+-      "sha256": "7e1ff791a7a6e5b306611a74101ac395427ea2291833d763f2b333aaa2b11c94"
++      "sha256": "4d58462a4d9ed4c890dbbb29e171d67a01b6e03fabc94e9fcf32f6f367687deb"
+     },
+     "FRAME_STORAGE_REVISION_ZH.md": {
+       "bytes": 8113,
+@@ -21,6 +21,10 @@
+       "bytes": 2389,
+       "sha256": "45fcd602a7613532e8b635ca37aba43ec7e8c169fe693a4cced5f10228a507aa"
+     },
++    "MODULE_IDENTITY_REVISION_ZH.md": {
++      "bytes": 3831,
++      "sha256": "1c945883b258720714d92fb3705a64ba6a347371aea45ac6eea3e3229138600f"
++    },
+     "PRIOR_V2_FAILURE.json": {
+       "bytes": 1187,
+       "sha256": "07ff55ce1c33a0ff0ac2cf87e53ab36f08e3931c8fa642b38cc1071673d840b5"
+@@ -29,25 +33,29 @@
+       "bytes": 6158,
+       "sha256": "a6d5413511f40542bd9341c5c5081036e1620207a703f9a07202aaf1a40f19ac"
+     },
++    "PRIOR_V4_CODEC_FAILURE.json": {
++      "bytes": 7048,
++      "sha256": "902c20eda25df19bf766a753799b4c4af46684a5d2c2ee96d4f3642e1545029f"
++    },
+     "PROTOCOL.json": {
+-      "bytes": 18095,
+-      "sha256": "e9042204cf5b0774ad359ecb1b5a6e6944136415b06c0cd015003d8167b5799d"
++      "bytes": 18829,
++      "sha256": "3f9d234414b2e3f93773e2b0c758477ead85ab2c3d7f3d54a344a207173a3b79"
+     },
+     "PUBLICATION_CONTRACT.json": {
+       "bytes": 724,
+       "sha256": "5025fc57293d5a014f9532b8d13861066ef22446e4e6264dd2d4cc854b3ada75"
+     },
+     "REPRODUCE.md": {
+-      "bytes": 2167,
+-      "sha256": "bf16926d6fbaeb1cef9d8b4eba86af8dbad7d0c934a200d44b41614a405f1dc4"
++      "bytes": 2482,
++      "sha256": "c3cd6ed6aa2c4136389ba08e4468b63ae74398ab62ede1744c884e504724cfb6"
+     },
+     "SERIALIZATION_REVISION_ZH.md": {
+       "bytes": 3445,
+       "sha256": "14661a47d47f2b5a1e1eb8b44608e2ba11e77306e65c9b17d6370a45438b4960"
+     },
+     "SOURCE_PROVENANCE.json": {
+-      "bytes": 3864,
+-      "sha256": "f93549224db2259a20ac919180238d14edff12f1760c6f1d2ee6ba2f48169fc9"
++      "bytes": 4545,
++      "sha256": "174b1a60e9201a9c169c542246d29caa81da315177ae83c1f4a04f9206d349ef"
+     },
+     "THEORY_ZH.md": {
+       "bytes": 5063,
+@@ -154,8 +162,8 @@
+       "sha256": "21077a825901ececeb966587aa18d2b12a5257589ef36d5eec03e7d3a05b5886"
+     },
+     "gt_frame_format.py": {
+-      "bytes": 2801,
+-      "sha256": "60f4af02edd9484af70933b8bee4e2ba82e89d547b9fca268cd45ae834554fd8"
++      "bytes": 6477,
++      "sha256": "0815d9b3942bd9f507b9941e694ab1409df02e99f6cd35fa04e7cd531f34da08"
+     },
+     "gt_frame_store.py": {
+       "bytes": 11719,
+--- v4/SOURCE_PROVENANCE.json
++++ v5/SOURCE_PROVENANCE.json
+@@ -1,6 +1,6 @@
+ {
+-  "schema": "hepta.head-gram-training.provenance.v4",
+-  "new_source": "GT-FRAME-1 lossless per-record storage, bounded independent decoder, new pure codec gate and explicit v3 evidence inheritance. Source only; no v4 qualification/QP/model run.",
++  "schema": "hepta.head-gram-training.provenance.v5",
++  "new_source": "GT-ZLIB-ID-1 only: support actual built-in and extension zlib identity; all codec/math/storage/resource algorithms unchanged. No v5 qualification/model/QP.",
+   "head_source": {
+     "repository": "TrillionniumFoundation/hepta-private-ci",
+     "commit": "3391ae7a6b68a5fb95dc193a25498b4149265d59",
+@@ -28,7 +28,7 @@
+     "robust_CE": "No use of its mutable LAST alias as a training source; original CE gate and original head bytes remain authoritative"
+   },
+   "non_claims": [
+-    "No v4 qualification, QP, model or training executed at source preparation",
++    "No v5 qualification/QP/model/training executed at preparation; actual v4 exit1 before0cases preserved.",
+     "v3 incomplete24-step prefix remains a failed first run, not a completed32 result",
+     "New logical1GiB storage contract does not imply old raw256MiB gate passed",
+     "New logger must pass new codec/IO cases; inherited old6/84 are not current-source reexecution",
+@@ -63,5 +63,17 @@
+     },
+     "manifest_layers": "Actual read-only controls corrected early handoff terminology; old361c55/cf5234 are inner science, outer7271b6/8c1e97 separately pinned.",
+     "static_preparation_only": true
++  },
++  "zlib_identity_revision": {
++    "base_packet": "a73910d5af98efff15513d3eb71207151967fb0c",
++    "base_commit": "0539a701bff67e7f99b3541cf2aa4fae9e227ce2",
++    "base_source": "718c4dcb70de213e19a9f75be8e56329988c6b7ec938fec616d244adb64dc417",
++    "base_executor": "7e8cf98dc6fd1ba9019057ea42d81ac77b0f42135123c61eff085de1c49b3bc7",
++    "prior_failure": "PRIOR_V4_CODEC_FAILURE.json",
++    "only_python_member": "gt_frame_format.py",
++    "template_packet": "489c688b9cf3d3aa238faf8628611bf34ee23b94",
++    "template_member": "assembly_coefficients.py:math_module_identity",
++    "independent_zlib_revision_still_requires_new_gate": true,
++    "case_count_unchanged": 22
+   }
+ }
+--- v4/execution/EXECUTOR_MANIFEST.json
++++ v5/execution/EXECUTOR_MANIFEST.json
+@@ -1,9 +1,9 @@
+ {
+-  "schema": "hepta.head-gram-training.executor.v4",
++  "schema": "hepta.head-gram-training.executor.v5",
+   "files": {
+     "PLAN_FIXED.json": {
+       "bytes": 5038,
+-      "sha256": "e6f6ffb4cd6be488138af0ecba24a8a93d8acbcbd85e58c9b4fec4e75c84e561"
++      "sha256": "04c05b59812b44256b1c10e0673d46048abfbfe4349b516527cbac23c662b9fa"
+     },
+     "checked_io.py": {
+       "bytes": 1306,
+--- v4/execution/PLAN_FIXED.json
++++ v5/execution/PLAN_FIXED.json
+@@ -1,6 +1,6 @@
+ {
+-  "schema": "hepta.head-gram-training.executor.v4",
+-  "source_manifest": "718c4dcb70de213e19a9f75be8e56329988c6b7ec938fec616d244adb64dc417",
++  "schema": "hepta.head-gram-training.executor.v5",
++  "source_manifest": "a2c03c179a305aa602fb6d48f5c5e99d8920f1eba8b682c7e571af494674a079",
+   "python": "/usr/bin/python3.14",
+   "python_sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+   "roles": {
+--- v4/gt_frame_format.py
++++ v5/gt_frame_format.py
+@@ -64,13 +64,87 @@
+     return hashlib.sha256(raw).digest()
+ 
+ 
++def _runtime_file_record(path):
++    from pathlib import Path
++    p=Path(path).resolve(strict=True)
++    size=p.stat().st_size
++    if not p.is_file() or size>64<<20:
++        raise ValueError("Bounded normal runtime file required")
++    value=hashlib.sha256()
++    total=0
++    with p.open("rb") as f:
++        for block in iter(lambda:f.read(65536),b""):
++            total+=len(block)
++            if total>64<<20:
++                raise ValueError("Runtime file exceeds the identity read bound")
++            value.update(block)
++    if total!=size:
++        raise ValueError("Runtime file changed during identity read")
++    return {"path":str(p),"bytes":size,"sha256":value.hexdigest()}
++
++
++def _zlib_module_identity(executable):
++    """Normal ModuleSpec/loader binding, including the CPython built-in case."""
++    import importlib.machinery
++    from pathlib import Path
++    import sys
++    import zlib
++    spec=getattr(zlib,"__spec__",None)
++    if (zlib.__name__!="zlib" or type(spec) is not importlib.machinery.ModuleSpec
++            or spec.name!="zlib" or spec.submodule_search_locations is not None
++            or getattr(zlib,"__loader__",None) is not spec.loader):
++        raise ValueError("The actual zlib module/spec/loader identity differs")
++    builtin="zlib" in sys.builtin_module_names
++    if spec.origin=="built-in":
++        if (spec.loader is not importlib.machinery.BuiltinImporter or not builtin
++                or spec.has_location is not False or hasattr(zlib,"__file__")):
++            raise ValueError("The actual built-in zlib identity is inconsistent")
++        module={"kind":"built-in","module":"zlib","origin":"built-in",
++            "loader_module":spec.loader.__module__,"loader_name":spec.loader.__qualname__,
++            "in_builtin_module_names":True,"has_location":False,
++            "executable":dict(executable)}
++        return module,None
++    filename=getattr(zlib,"__file__",None)
++    if (type(spec.loader) is not importlib.machinery.ExtensionFileLoader or builtin
++            or spec.has_location is not True or type(filename) is not str
++            or type(spec.origin) is not str
++            or Path(filename).resolve(strict=True)!=Path(spec.origin).resolve(strict=True)):
++        raise ValueError("The actual zlib extension identity is inconsistent")
++    extension=_runtime_file_record(filename)
++    module={"kind":"extension","module":"zlib","origin":str(Path(spec.origin).resolve()),
++        "loader_module":type(spec.loader).__module__,"loader_name":type(spec.loader).__qualname__,
++        "in_builtin_module_names":False,"has_location":True,"file":dict(extension)}
++    return module,extension
++
++
+ def environment_identity():
+     import sys
+     import zlib
+     from pathlib import Path
+-    path=Path(zlib.__file__).resolve()
++    if sys.platform!="linux":
++        raise ValueError("The declared codec profile requires Linux module mapping")
++    executable=_runtime_file_record(sys.executable)
++    module,extension=_zlib_module_identity(executable)
++    with Path("/proc/self/maps").open("rb") as f:
++        maps=f.read((1<<20)+1)
++    if len(maps)>1<<20:
++        raise ValueError("Bounded process mapping identity")
++    paths=set()
++    for line in maps.decode("utf-8").splitlines():
++        parts=line.split(maxsplit=5)
++        if (len(parts)==6 and parts[5].startswith("/")
++                and Path(parts[5]).name.startswith(("libz.so","libz-ng.so"))):
++            paths.add(parts[5])
++    if len(paths)>16:
++        raise ValueError("Bounded mapped zlib file count")
++    mapped=[_runtime_file_record(path) for path in sorted(paths)]
+     return {"wire_schema":WIRE_SCHEMA,"python":sys.version,
++        "executable":executable,"zlib_module":module,
+         "zlib_version":zlib.ZLIB_VERSION,"zlib_runtime_version":zlib.ZLIB_RUNTIME_VERSION,
+-        "zlib_extension_path":str(path),"zlib_extension_sha256":hashlib.sha256(path.read_bytes()).hexdigest(),
++        "zlib_extension_path":None if extension is None else extension["path"],
++        "zlib_extension_sha256":None if extension is None else extension["sha256"],
++        "mapped_named_libz":mapped,
++        "mapped_named_libz_observation":"present" if mapped else "none_observed",
++        "empty_mapping_does_not_prove_static_linking":True,
+         "zlib_level":1,"zlib_wbits":15,"cross_record_dictionary":False,
+         "raw_fallback_if_compressed_not_smaller":True}

@@ -1,0 +1,43 @@
+{
+  "schema": "hepta.continuous_bsde_gradient_retained_reader_root_review.v1",
+  "reader_source_commit": "19508fdb9f4d4688fa5b235e942fb2d213d25bb1",
+  "reader_source_manifest_sha256": "0f0b24f0dbf33cc87056bf06eac03fa6b793e37481b65c18bf1b6340827f0380",
+  "original_science_commit": "1449b6fe1fe9b5497fbf9b1e7d96af7dad158486",
+  "original_archive_sha256": "54c76c5e3281db5b28e55901f91ad87737c58bb1df18cabfa810e272f118d8fc",
+  "readback_archive_sha256": "d35312d3ac046fde63c64b21e18d1802ca4348106cfc3d3287bef3e51c583892",
+  "checks": {
+    "actual_process_terminal_equal": true,
+    "actual_result_and_admission_equal": true,
+    "original_work_ledger_equal": true,
+    "original_external_gate_equal": true,
+    "original_credit_gap_equal": true,
+    "root_recomputed_maxima": {
+      "FD_error": 8.881875825095253e-10,
+      "tangent_adjoint_error": 6.38378239159465e-16,
+      "tangent_finite_error": 8.881784197001252e-15,
+      "continuous_gradient_absolute_error": 0.0016743479848882747,
+      "finite_value_error": 7.399636459126668e-14,
+      "continuous_value_absolute_error": 0.0007479585458458615
+    },
+    "original_count_checks": {
+      "finite_differences": 24,
+      "gradient_comparisons": 48,
+      "omission_pairs": 12,
+      "omission_witnesses": 144,
+      "refusals": 18
+    }
+  },
+  "source_review": "All reader Python modules and frozen protocol reviewed before publication. Failure handler exit-status reset was fixed before first execution. Readback checks saved adjacent rows and reductions without importing/replaying the scientific solver.",
+  "scope": {
+    "new_forward": 0,
+    "new_reverse": 0,
+    "new_reference_solve": 0,
+    "new_finite_differences": 0,
+    "new_training": 0,
+    "full_raw_checks": "Performed by the published reader against 723 original archive entries and saved tapes; root directly verified actual reader result/admission/terminal, archive file SHA and scalar maxima against the original result.",
+    "same_environment": true,
+    "rigorous_real_or_full_IEEE_error_bound": false,
+    "external_constraint_feasible": false
+  },
+  "conclusion": "The independently implemented retained-value checks passed; original infeasibility and model restrictions are unchanged."
+}

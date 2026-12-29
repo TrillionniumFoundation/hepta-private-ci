@@ -1,0 +1,27 @@
+{
+  "host": "desktop",
+  "executable": "/usr/bin/python3.12",
+  "args": [
+    "-I",
+    "-S",
+    "-B",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-group-storage-29c21622-20261226-v1.PREPARE_SOURCE.py",
+    "--packet",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-group-storage-29c21622-20261226-v1.SOURCE_PACKET.json",
+    "--packet-sha256",
+    "1ae0d2b5a644b70e1196da049038529ed1cdcff6df551f99bd24e11825c38dec",
+    "--output",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-group-storage-29c21622-20261226-v1",
+    "--request",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-group-storage-29c21622-20261226-v1.STATIC_REQUEST.json"
+  ],
+  "cwd": "/home/qian-qi/HeptaRuntimeTasks",
+  "idempotency_key": "ndu-initial-field-group-storage-source-29c21622-20261226-v1",
+  "timeout_seconds": 120,
+  "cpu_quota_percent": 100,
+  "memory_max_bytes": 536870912,
+  "nice": 15,
+  "env": {
+    "PYTHONDONTWRITEBYTECODE": "1"
+  }
+}

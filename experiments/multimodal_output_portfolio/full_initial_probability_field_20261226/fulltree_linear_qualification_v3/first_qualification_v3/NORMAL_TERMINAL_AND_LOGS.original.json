@@ -1,0 +1,139 @@
+{
+  "schema": "hepta.initial-law.fulltree-v3.normal-originals.v1",
+  "source_commit": "5058b70ea5d2484e5147e258ba6fbef5b9a1136e",
+  "original_unique_key": "ndu-initial-field-fulltree-first-29c21622-20261226-v3",
+  "request_original_text": "{\n  \"args\": [\n    \"-I\",\n    \"-S\",\n    \"-B\",\n    \"/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-fulltree-29c21622-20261226-v3/executor/execute_initial_fulltree.py\",\n    \"--source\",\n    \"/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-fulltree-29c21622-20261226-v3/frozen_source\",\n    \"--source-manifest\",\n    \"5f595b0145ad3b5d029159ac69e46af2d5a4af7108398af3a625e2b2a2603edb\",\n    \"--executor\",\n    \"/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-fulltree-29c21622-20261226-v3/executor\",\n    \"--executor-manifest\",\n    \"c9818a885a4fb3e9f651bde9e9fe181eb0504d584ea27c0fc975376b137e5e55\",\n    \"--published-commit\",\n    \"5058b70ea5d2484e5147e258ba6fbef5b9a1136e\",\n    \"--publication\",\n    \"/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-fulltree-29c21622-20261226-v3/ROOT_ACTUAL_PUBLICATION.json\",\n    \"--publication-sha256\",\n    \"b96eb9c623d7b473e72a213a79370654d4052902a6b4e0c8ef311884582bf21a\",\n    \"--input-binding\",\n    \"/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-fulltree-29c21622-20261226-v3/ROOT_INPUT_BINDING.json\",\n    \"--input-binding-sha256\",\n    \"48920b983b31e5df33ac45429195c96d477786def3703105f83d0382892d34f4\",\n    \"--output\",\n    \"/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-fulltree-29c21622-20261226-v3/first_qualification_v3\"\n  ],\n  \"cpu_quota_percent\": 100,\n  \"cwd\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-fulltree-29c21622-20261226-v3\",\n  \"env\": {\n    \"MKL_NUM_THREADS\": \"1\",\n    \"NUMEXPR_NUM_THREADS\": \"1\",\n    \"OMP_NUM_THREADS\": \"1\",\n    \"OPENBLAS_NUM_THREADS\": \"1\",\n    \"PYTHONDONTWRITEBYTECODE\": \"1\"\n  },\n  \"executable\": \"/usr/bin/python3.12\",\n  \"host\": \"desktop\",\n  \"idempotency_key\": \"ndu-initial-field-fulltree-first-29c21622-20261226-v3\",\n  \"memory_max_bytes\": 4294967296,\n  \"nice\": 15,\n  \"timeout_seconds\": 900\n}\n",
+  "request": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-fulltree-29c21622-20261226-v3/NORMAL_REQUEST.original.json",
+    "bytes": 1777,
+    "sha256": "c89c2707ab597e3f96f51b45906255191a890d294042933bcf96df0e41dde17e"
+  },
+  "start_original": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-I\",\n      \"-S\",\n      \"-B\",\n      \"/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-fulltree-29c21622-20261226-v3/executor/execute_initial_fulltree.py\",\n      \"--source\",\n      \"/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-fulltree-29c21622-20261226-v3/frozen_source\",\n      \"--source-manifest\",\n      \"5f595b0145ad3b5d029159ac69e46af2d5a4af7108398af3a625e2b2a2603edb\",\n      \"--executor\",\n      \"/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-fulltree-29c21622-20261226-v3/executor\",\n      \"--executor-manifest\",\n      \"c9818a885a4fb3e9f651bde9e9fe181eb0504d584ea27c0fc975376b137e5e55\",\n      \"--published-commit\",\n      \"5058b70ea5d2484e5147e258ba6fbef5b9a1136e\",\n      \"--publication\",\n      \"/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-fulltree-29c21622-20261226-v3/ROOT_ACTUAL_PUBLICATION.json\",\n      \"--publication-sha256\",\n      \"b96eb9c623d7b473e72a213a79370654d4052902a6b4e0c8ef311884582bf21a\",\n      \"--input-binding\",\n      \"/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-fulltree-29c21622-20261226-v3/ROOT_INPUT_BINDING.json\",\n      \"--input-binding-sha256\",\n      \"48920b983b31e5df33ac45429195c96d477786def3703105f83d0382892d34f4\",\n      \"--output\",\n      \"/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-fulltree-29c21622-20261226-v3/first_qualification_v3\"\n    ],\n    \"created_unix_ms\": 1798321000364,\n    \"cwd\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-fulltree-29c21622-20261226-v3\",\n    \"env_keys\": [\n      \"MKL_NUM_THREADS\",\n      \"NUMEXPR_NUM_THREADS\",\n      \"OMP_NUM_THREADS\",\n      \"OPENBLAS_NUM_THREADS\",\n      \"PYTHONDONTWRITEBYTECODE\"\n    ],\n    \"executable\": \"/usr/bin/python3.12\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"desktop\",\n    \"id\": \"1a2b448cfac-d253-34a4f\",\n    \"idempotency_key\": \"ndu-initial-field-fulltree-first-29c21622-20261226-v3\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2b448cfac-d253-34a4f\",\n    \"request_digest\": \"d76283752b650402a3ccdf7da0a070186788aa3f86166a81a7a1421fea46d4c2\",\n    \"request_fingerprint\": 15520111805134603266,\n    \"ssh_target\": \"desktop-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2b448cfac-d253-34a4f\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2b448cfac-d253-34a4f\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "start": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-fulltree-29c21622-20261226-v3/NORMAL_START.original.json",
+    "bytes": 2808,
+    "sha256": "af2338e488b98421eb7d5ba571a98ba519d5dc60fe02d849ff009e9f13ff3b97"
+  },
+  "terminal_original": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"at_unix_ms\": 1798321656789,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 1,\n  \"job_id\": \"1a2b448cfac-d253-34a4f\",\n  \"launch_nonce\": \"25eea03bab7dd327f36b7e60f64b5c37\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 427,\n      \"stored\": 427\n    },\n    \"stdout\": {\n      \"seen\": 1269,\n      \"stored\": 1269\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"failed\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "logs_original": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2b448cfac-d253-34a4f\",\n  \"stderr\": {\n    \"bytes_hex\": \"54726163656261636b20286d6f737420726563656e742063616c6c206c617374293a0a202046696c6520222f686f6d652f7169616e2d71692f486570746152756e74696d655461736b732f6e64752d696e697469616c2d6669656c642d66756c6c747265652d32396332313632322d32303236313232362d76332f6578656375746f722f657865637574655f696e697469616c5f66756c6c747265652e7079222c206c696e652039382c20696e206d61696e0a20202020696620657869745f636f6465213d30206f722074696d65645f6f75743a72616973652052756e74696d654572726f7228224f726967696e616c206368696c6420646964206e6f742065786974207375636365737366756c6c7922290a2020202020202020202020202020202020202020202020202020202020202020205e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e0a52756e74696d654572726f723a204f726967696e616c206368696c6420646964206e6f742065786974207375636365737366756c6c790a0a\",\n    \"eof\": true,\n    \"next_offset\": 427,\n    \"offset\": 0,\n    \"size\": 427,\n    \"text\": \"Traceback (most recent call last):\\n  File \\\"/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-fulltree-29c21622-20261226-v3/executor/execute_initial_fulltree.py\\\", line 98, in main\\n    if exit_code!=0 or timed_out:raise RuntimeError(\\\"Original child did not exit successfully\\\")\\n                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\nRuntimeError: Original child did not exit successfully\\n\\n\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b2261726368697665223a207b2261726368697665223a20222f686f6d652f7169616e2d71692f486570746152756e74696d655461736b732f6e64752d696e697469616c2d6669656c642d66756c6c747265652d32396332313632322d32303236313232362d76332f66697273745f7175616c696669636174696f6e5f76332e6f726967696e616c2e7a6970222c2022617263686976655f636f6d7072657373696f6e223a20225a49505f53544f524544222c2022617263686976655f7265636f7264223a207b226279746573223a203132393239353634352c2022736861323536223a202238633263356138363538646135316165303765333563353732613664656235353462366535666464616161623038363061353461376632333631363734326231227d2c2022617263686976655f766572696669636174696f6e5f646f65735f6e6f745f726561645f656e746972655f6c617267655f6d656d626572735f696e746f5f6d656d6f7279223a20747275652c20226572726f7273223a205b5d2c202266756c6c5f6d656d6265725f7368615f616e645f656f665f6372635f636865636b6564223a20747275652c20226d616e69666573745f6d656d62657273223a2039352c20227061727469616c5f66696c65735f6172655f72657461696e6564223a20747275652c20227061796c6f61645f66696c6573223a2039342c2022707265736572766174696f6e5f706173736564223a20747275652c202277697468696e5f66697865645f636170223a20747275657d2c20226572726f72223a207b226d657373616765223a20224f726967696e616c206368696c6420646964206e6f742065786974207375636365737366756c6c79222c202274726163656261636b223a202254726163656261636b20286d6f737420726563656e742063616c6c206c617374293a5c6e202046696c65205c222f686f6d652f7169616e2d71692f486570746152756e74696d655461736b732f6e64752d696e697469616c2d6669656c642d66756c6c747265652d32396332313632322d32303236313232362d76332f6578656375746f722f657865637574655f696e697469616c5f66756c6c747265652e70795c222c206c696e652039382c20696e206d61696e5c6e20202020696620657869745f636f6465213d30206f722074696d65645f6f75743a72616973652052756e74696d654572726f72285c224f726967696e616c206368696c6420646964206e6f742065786974207375636365737366756c6c795c22295c6e2020202020202020202020202020202020202020202020202020202020202020205e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5c6e52756e74696d654572726f723a204f726967696e616c206368696c6420646964206e6f742065786974207375636365737366756c6c795c6e222c202274797065223a202252756e74696d654572726f72227d2c202266696e616c697a6174696f6e5f6572726f7273223a205b5d2c20226e6f726d616c5f61637475616c5f65786974305f636f6d706c6574655f64757261626c655f6c6f67735f73657061726174656c795f7265717569726564223a20747275652c2022706173736564223a2066616c73652c2022746f74616c5f77616c6c5f7365636f6e6473223a203635302e333237393435343230303030317d0a\",\n    \"eof\": true,\n    \"next_offset\": 1269,\n    \"offset\": 0,\n    \"size\": 1269,\n    \"text\": \"{\\\"archive\\\": {\\\"archive\\\": \\\"/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-fulltree-29c21622-20261226-v3/first_qualification_v3.original.zip\\\", \\\"archive_compression\\\": \\\"ZIP_STORED\\\", \\\"archive_record\\\": {\\\"bytes\\\": 129295645, \\\"sha256\\\": \\\"8c2c5a8658da51ae07e35c572a6deb554b6e5fddaaab0860a54a7f23616742b1\\\"}, \\\"archive_verification_does_not_read_entire_large_members_into_memory\\\": true, \\\"errors\\\": [], \\\"full_member_sha_and_eof_crc_checked\\\": true, \\\"manifest_members\\\": 95, \\\"partial_files_are_retained\\\": true, \\\"payload_files\\\": 94, \\\"preservation_passed\\\": true, \\\"within_fixed_cap\\\": true}, \\\"error\\\": {\\\"message\\\": \\\"Original child did not exit successfully\\\", \\\"traceback\\\": \\\"Traceback (most recent call last):\\\\n  File \\\\\\\"/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-fulltree-29c21622-20261226-v3/executor/execute_initial_fulltree.py\\\\\\\", line 98, in main\\\\n    if exit_code!=0 or timed_out:raise RuntimeError(\\\\\\\"Original child did not exit successfully\\\\\\\")\\\\n                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\\\nRuntimeError: Original child did not exit successfully\\\\n\\\", \\\"type\\\": \\\"RuntimeError\\\"}, \\\"finalization_errors\\\": [], \\\"normal_actual_exit0_complete_durable_logs_separately_required\\\": true, \\\"passed\\\": false, \\\"total_wall_seconds\\\": 650.3279454200001}\\n\"\n  }\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "earlier_observations": [
+    {
+      "number": 1,
+      "original": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"audit_recorded\": true,\n  \"backend\": \"systemd\",\n  \"job_id\": \"1a2b448cfac-d253-34a4f\",\n  \"state\": \"running\",\n  \"systemd\": {\n    \"ActiveState\": \"active\",\n    \"Description\": \"Hepta Runtime job 1a2b448cfac-d253-34a4f 25eea03bab7dd327f36b7e60f64b5c37\",\n    \"ExecMainCode\": \"0\",\n    \"ExecMainPID\": \"133850\",\n    \"ExecMainStatus\": \"0\",\n    \"InvocationID\": \"431dfc1d224a4ba0a4dfda52e975a44b\",\n    \"LoadState\": \"loaded\",\n    \"Result\": \"success\",\n    \"SubState\": \"running\"\n  }\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "number": 2,
+      "original": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"audit_recorded\": true,\n  \"backend\": \"systemd\",\n  \"job_id\": \"1a2b448cfac-d253-34a4f\",\n  \"state\": \"running\",\n  \"systemd\": {\n    \"ActiveState\": \"active\",\n    \"Description\": \"Hepta Runtime job 1a2b448cfac-d253-34a4f 25eea03bab7dd327f36b7e60f64b5c37\",\n    \"ExecMainCode\": \"0\",\n    \"ExecMainPID\": \"133850\",\n    \"ExecMainStatus\": \"0\",\n    \"InvocationID\": \"431dfc1d224a4ba0a4dfda52e975a44b\",\n    \"LoadState\": \"loaded\",\n    \"Result\": \"success\",\n    \"SubState\": \"running\"\n  }\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "number": 3,
+      "original": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"audit_recorded\": true,\n  \"backend\": \"systemd\",\n  \"job_id\": \"1a2b448cfac-d253-34a4f\",\n  \"state\": \"running\",\n  \"systemd\": {\n    \"ActiveState\": \"active\",\n    \"Description\": \"Hepta Runtime job 1a2b448cfac-d253-34a4f 25eea03bab7dd327f36b7e60f64b5c37\",\n    \"ExecMainCode\": \"0\",\n    \"ExecMainPID\": \"133850\",\n    \"ExecMainStatus\": \"0\",\n    \"InvocationID\": \"431dfc1d224a4ba0a4dfda52e975a44b\",\n    \"LoadState\": \"loaded\",\n    \"Result\": \"success\",\n    \"SubState\": \"running\"\n  }\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "number": 4,
+      "original": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"audit_recorded\": true,\n  \"backend\": \"systemd\",\n  \"job_id\": \"1a2b448cfac-d253-34a4f\",\n  \"state\": \"running\",\n  \"systemd\": {\n    \"ActiveState\": \"active\",\n    \"Description\": \"Hepta Runtime job 1a2b448cfac-d253-34a4f 25eea03bab7dd327f36b7e60f64b5c37\",\n    \"ExecMainCode\": \"0\",\n    \"ExecMainPID\": \"133850\",\n    \"ExecMainStatus\": \"0\",\n    \"InvocationID\": \"431dfc1d224a4ba0a4dfda52e975a44b\",\n    \"LoadState\": \"loaded\",\n    \"Result\": \"success\",\n    \"SubState\": \"running\"\n  }\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "number": 5,
+      "original": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"audit_recorded\": true,\n  \"backend\": \"systemd\",\n  \"job_id\": \"1a2b448cfac-d253-34a4f\",\n  \"state\": \"running\",\n  \"systemd\": {\n    \"ActiveState\": \"active\",\n    \"Description\": \"Hepta Runtime job 1a2b448cfac-d253-34a4f 25eea03bab7dd327f36b7e60f64b5c37\",\n    \"ExecMainCode\": \"0\",\n    \"ExecMainPID\": \"133850\",\n    \"ExecMainStatus\": \"0\",\n    \"InvocationID\": \"431dfc1d224a4ba0a4dfda52e975a44b\",\n    \"LoadState\": \"loaded\",\n    \"Result\": \"success\",\n    \"SubState\": \"running\"\n  }\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "number": 6,
+      "original": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"audit_recorded\": true,\n  \"backend\": \"systemd\",\n  \"job_id\": \"1a2b448cfac-d253-34a4f\",\n  \"state\": \"running\",\n  \"systemd\": {\n    \"ActiveState\": \"active\",\n    \"Description\": \"Hepta Runtime job 1a2b448cfac-d253-34a4f 25eea03bab7dd327f36b7e60f64b5c37\",\n    \"ExecMainCode\": \"0\",\n    \"ExecMainPID\": \"133850\",\n    \"ExecMainStatus\": \"0\",\n    \"InvocationID\": \"431dfc1d224a4ba0a4dfda52e975a44b\",\n    \"LoadState\": \"loaded\",\n    \"Result\": \"success\",\n    \"SubState\": \"running\"\n  }\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    }
+  ],
+  "midrun_control_batch_original": {
+    "content": [
+      {
+        "type": "text",
+        "text": "multi-file read could not complete; verify configured read roots, regular single-link files, strict UTF-8 and byte budgets"
+      }
+    ],
+    "structuredContent": {
+      "error_code": "INVALID_ARGUMENT"
+    },
+    "isError": true
+  },
+  "scope": "Only the original scientific job; early unavailable control batch did not launch, cancel, retry or change it."
+}

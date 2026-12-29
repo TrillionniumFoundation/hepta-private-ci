@@ -1,0 +1,185 @@
+{
+  "schema": "hepta.natural400.joint-first.actual-failure.root-review.v1",
+  "published_source": "69dc71ead822d48c82151f353f67f1a420b070d4",
+  "source_manifest": "53bc2826bb9ed8f0eb13dd98e74acb7ce85742f6aebacc190cdf593186944141",
+  "executor_manifest": "194b123bad6d22fc4ddd85dd02d7d15e71e11f41ff12471d882b2a73cfa31ab2",
+  "normal_status": {
+    "at_unix_ms": 1798274723985,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 1,
+    "job_id": "1a2b17e8166-d253-2de63",
+    "launch_nonce": "9f43ae37de9675535edccf199fefbf17",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 629,
+        "stored": 629
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "failed",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "outer_log_return": {
+    "archive": {
+      "archive": "/home/qian-qi/work/ndu-natural400-joint-one-update-29c21622-20261226-v1/first_training_v1.original.zip",
+      "archive_compression": "ZIP_STORED",
+      "archive_record": {
+        "bytes": 6523148808,
+        "sha256": "67ee65cb49272f072d96f12bb73f1be4ab2e0abcfad898717a51abc1dd30ea3a"
+      },
+      "archive_verification_does_not_read_entire_large_members_into_memory": true,
+      "errors": [],
+      "full_member_sha_and_eof_crc_checked": true,
+      "manifest_members": 98,
+      "partial_files_are_retained": true,
+      "payload_files": 97,
+      "preservation_passed": true,
+      "within_fixed_cap": true
+    },
+    "errors": [],
+    "passed": false,
+    "total_wall_seconds": 535.05594935501
+  },
+  "scientific_status": "FAILED",
+  "failure_type": "RuntimeError",
+  "failure_message": "Event retained but raw cap crossed before the next operation",
+  "failure_location": "ntrain_study.run: eval_dynamic_score -> score_tree -> score_leaf -> decode call_intent",
+  "training_returned": 0,
+  "eval_completion": false,
+  "RESULT_json_not_written": true,
+  "choice_saved_before_eval": {
+    "path": "/home/qian-qi/work/ndu-natural400-joint-one-update-29c21622-20261226-v1/first_training_v1/science/CHOICE_BEFORE_EVAL.json",
+    "bytes": 17498,
+    "sha256": "4aa2a2824b63614d84da14c6aeaeac59155bf0f1df29d4d90823c30f75d65aa3"
+  },
+  "returned_choice": {
+    "status": "FAILED_ORIGINAL_RUN_RETAINED",
+    "training_prefix_rows": [
+      {
+        "name": "historical_static_B",
+        "ce": 0.7343182470373938,
+        "ndu": 0.7343182470373938,
+        "accepted": true,
+        "feasible": true
+      },
+      {
+        "name": "incumbent_static",
+        "ce": 0.7343182470373939,
+        "ndu": 0.7343182470373939,
+        "accepted": true,
+        "feasible": true
+      },
+      {
+        "name": "incumbent_dynamic",
+        "ce": 0.7236399510817827,
+        "ndu": 0.6404037983565142,
+        "accepted": false,
+        "feasible": false
+      },
+      {
+        "name": "trial0_static",
+        "ce": 0.7343178363935601,
+        "ndu": 0.7343178363935601,
+        "accepted": false,
+        "feasible": false
+      },
+      {
+        "name": "trial0_dynamic",
+        "ce": 0.7236408207487108,
+        "ndu": 0.6404126185966961,
+        "accepted": true,
+        "feasible": false
+      },
+      {
+        "name": "trial1_static",
+        "ce": 0.7343177521650587,
+        "ndu": 0.7343177521650588,
+        "accepted": false,
+        "feasible": false
+      },
+      {
+        "name": "trial1_dynamic",
+        "ce": 0.7236404599149717,
+        "ndu": 0.6404082972394781,
+        "accepted": true,
+        "feasible": false
+      },
+      {
+        "name": "trial2_static",
+        "ce": 0.7343178934464354,
+        "ndu": 0.7343178934464355,
+        "accepted": false,
+        "feasible": false
+      },
+      {
+        "name": "trial2_dynamic",
+        "ce": 0.7236400961669701,
+        "ndu": 0.6404059557291926,
+        "accepted": true,
+        "feasible": false
+      }
+    ],
+    "training_index": 4,
+    "deployment_index": 1,
+    "training_changed_words": 285271,
+    "dynamic_CE_gain": 8.696669281382796e-7,
+    "dynamic_NDU_gain": 0.000008820240181894867,
+    "dynamic_CE_minus_original_B": -0.010677426288682956,
+    "static_candidate_gains": [
+      {
+        "name": "trial0_static",
+        "gain": -4.1064383371480773e-7
+      },
+      {
+        "name": "trial1_static",
+        "gain": -4.948723351105855e-7
+      },
+      {
+        "name": "trial2_static",
+        "gain": -3.535909584018171e-7
+      }
+    ]
+  },
+  "original_tail_failure": "Post-cap event reserve exhausted during recorder_finish",
+  "original_PROCESS_identity": {
+    "metadata": {
+      "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gid": 1000,
+      "link_count": 1,
+      "metadata_platform": "linux",
+      "mode": 384,
+      "uid": 1000,
+      "xattr_names": [],
+      "xattr_sha256": {}
+    },
+    "mode": 384,
+    "path": "/home/qian-qi/work/ndu-natural400-joint-one-update-29c21622-20261226-v1/first_training_v1/science/PROCESS.json",
+    "sha256": "d557a9b51e980cc15da7445a4133172d9243f310c31d9963d834825c05db5ba4",
+    "size": 76106,
+    "version": "66306:35689707:76106:1798274626882183479:1798274626882183479"
+  },
+  "original_PROCESS_full_text_not_read_by_root_yet": true,
+  "complete_original_retention": "Normal outer reported full SHA and EOF/CRC for all98 members/97 payload files; complete6.52GB archive remains at its exact original ROG path. This is preservation, not scientific success.",
+  "scope": "Numerical values are from the saved pre-eval choice of a failed first run. The original failure remains unchanged. Resource-only new source preparation is separate, all original science/targets/proposals/gates remain fixed."
+}

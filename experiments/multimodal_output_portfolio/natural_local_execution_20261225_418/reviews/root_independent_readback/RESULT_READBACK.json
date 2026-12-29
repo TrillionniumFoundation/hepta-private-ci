@@ -1,0 +1,250 @@
+{
+  "candidate_parameter_identity_maps_match": true,
+  "core_commit": "a20f39b0358bfd516f9cd217b08cdde7f583448b",
+  "declaration_bound_archive_bytes": 81636496,
+  "file_limit_conflict": false,
+  "full_candidate_rows": [
+    {
+      "eval_expected_fee": 0.2012786865234375,
+      "eval_pooled_ce": 0.23580952111818765,
+      "name": "legacy_anchor",
+      "selected": false,
+      "train_expected_fee": 0.2012786865234375,
+      "train_pooled_ce": 0.2754760300710006
+    },
+    {
+      "eval_expected_fee": 0.2035696457605809,
+      "eval_pooled_ce": 0.5551398880502403,
+      "name": "memory_anchor",
+      "selected": true,
+      "train_expected_fee": 0.20356954832095653,
+      "train_pooled_ce": 0.6307441016333563
+    },
+    {
+      "eval_expected_fee": 0.19856846029870212,
+      "eval_pooled_ce": 0.558855736425878,
+      "name": "pooled_step_1_8",
+      "selected": false,
+      "train_expected_fee": 0.19856837124098092,
+      "train_pooled_ce": 0.641975204837809
+    },
+    {
+      "eval_expected_fee": 0.19856846029870212,
+      "eval_pooled_ce": 0.5583725405941321,
+      "name": "pooled_step_1_32",
+      "selected": false,
+      "train_expected_fee": 0.19856837124098092,
+      "train_pooled_ce": 0.6392278146236259
+    },
+    {
+      "eval_expected_fee": 0.19856846029870212,
+      "eval_pooled_ce": 0.5583725851308445,
+      "name": "pooled_step_1_128",
+      "selected": false,
+      "train_expected_fee": 0.19856837124098092,
+      "train_pooled_ce": 0.6392277592188221
+    },
+    {
+      "eval_expected_fee": 0.19856846029870212,
+      "eval_pooled_ce": 0.558855741902823,
+      "name": "conditional_step_1_8",
+      "selected": false,
+      "train_expected_fee": 0.19856837124098092,
+      "train_pooled_ce": 0.6419751949818214
+    },
+    {
+      "eval_expected_fee": 0.19856846029870212,
+      "eval_pooled_ce": 0.5583725415563755,
+      "name": "conditional_step_1_32",
+      "selected": false,
+      "train_expected_fee": 0.19856837124098092,
+      "train_pooled_ce": 0.6392278056911171
+    },
+    {
+      "eval_expected_fee": 0.19856846029870212,
+      "eval_pooled_ce": 0.5583725845889324,
+      "name": "conditional_step_1_128",
+      "selected": false,
+      "train_expected_fee": 0.19856837124098092,
+      "train_pooled_ce": 0.6392277596373759
+    },
+    {
+      "eval_expected_fee": 0.007734797894954681,
+      "eval_pooled_ce": 0.7302111243804502,
+      "name": "input_copy_only",
+      "selected": false,
+      "train_expected_fee": 0.007734678685665131,
+      "train_pooled_ce": 0.7363926190494483
+    }
+  ],
+  "journal_and_limit_metadata": [
+    {
+      "archive_bytes": 29960192,
+      "execution": {
+        "automatic_retry": false,
+        "colab_identity_claimed": false,
+        "exit_code": 0,
+        "profile": "local-natural-phase-cpu600-as16g-v1",
+        "request_id": "ndu418-natural-local-prepare-v1",
+        "role": "prepare",
+        "schema": "hepta.local-natural-execution.v1",
+        "source_input_after_error": null,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 2935,
+          "sha256": "a7aba6d5d7832215663e15b40ca818467dbea93952387fe99c4d3e4c6e76711a"
+        },
+        "success": true,
+        "wall_seconds": 13.20674773491919,
+        "wall_timeout": false
+      },
+      "index_sha256": "8ea92c6e1c320a628c47ae2b291439062186167d8f9713c54bd7d873b8d36780",
+      "maximum_part_bytes": 4194304,
+      "members": 34,
+      "nonempty_parts": 8,
+      "phase": "prepare",
+      "raw_bytes": 29931636,
+      "resources_sha256": "bbf989f43da8af5973d3609cf40addf0a9521daeedd6e7391181a568ed240674",
+      "source_file_manifest": {
+        "bytes": 5116,
+        "sha256": "364f447e3163b0b9aa36856f77067af8e7b01e7fbdf7c2d217d8184ce622514b"
+      }
+    },
+    {
+      "archive_bytes": 71469568,
+      "execution": {
+        "automatic_retry": false,
+        "colab_identity_claimed": false,
+        "exit_code": 0,
+        "profile": "local-natural-phase-cpu600-as16g-v1",
+        "request_id": "ndu418-natural-local-train-v1",
+        "role": "train",
+        "schema": "hepta.local-natural-execution.v1",
+        "source_input_after_error": null,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 2995,
+          "sha256": "673b483b98a70d7d3975e43bddc059dba161454da001a118ef0b5583478cc1e0"
+        },
+        "success": true,
+        "wall_seconds": 54.59301360999234,
+        "wall_timeout": false
+      },
+      "index_sha256": "b40c39f2f3927cf555e445f4ab87b6ba2c7842d9b777a9bf51c42bffff540603",
+      "maximum_part_bytes": 4194304,
+      "members": 5178,
+      "nonempty_parts": 18,
+      "phase": "train",
+      "raw_bytes": 67146391,
+      "resources_sha256": "1c38aa3625335c2732349c3af063d28b3f20badd4a88ea68faddd82e2d23d3a8",
+      "source_file_manifest": {
+        "bytes": 884942,
+        "sha256": "61db9bf962faafb793d244f785e2cd31b359fd57a2d53bc4e425d61cc1db4db4"
+      }
+    },
+    {
+      "archive_bytes": 71467008,
+      "execution": {
+        "automatic_retry": false,
+        "colab_identity_claimed": false,
+        "exit_code": 0,
+        "profile": "local-natural-phase-cpu600-as16g-v1",
+        "request_id": "ndu418-natural-local-eval-v1",
+        "role": "eval",
+        "schema": "hepta.local-natural-execution.v1",
+        "source_input_after_error": null,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 2996,
+          "sha256": "1b79ffd9f3897dc84801dbc99bcc4f41d4561f1a66478803a0f62a33aa8a9180"
+        },
+        "success": true,
+        "wall_seconds": 54.34528502309695,
+        "wall_timeout": false
+      },
+      "index_sha256": "cdcbbb6f66161e9f038bf104a6d570bd431a6808085cc7e9677ba8ec30d6f5af",
+      "maximum_part_bytes": 4194304,
+      "members": 5178,
+      "nonempty_parts": 18,
+      "phase": "eval",
+      "raw_bytes": 67147583,
+      "resources_sha256": "4ad552f0346fbdf2310240fdfaadb034b195128d9ccdb0b14d14b058a782ae11",
+      "source_file_manifest": {
+        "bytes": 879909,
+        "sha256": "3c990203bb787c470d6f6a2c8f8224ca1581d10fdccecfea022aaa746c1f72aa"
+      }
+    }
+  ],
+  "journal_part_contents_independently_rehashed": false,
+  "model_or_scientific_module_imports": 0,
+  "new_scientific_calls": 0,
+  "private_archives_read": 0,
+  "result_commit": "54959a5d61c4f460e338b8e4d9b8fe9af2f740ed",
+  "schema": "hepta.natural-local.saved-metadata-readback.v1",
+  "scientific_payloads_decoded": 0,
+  "scope": "Public saved summaries and six small live retained index/resource JSON files. No new score/model/gradient computation; numeric quality not recalculated from media.",
+  "selected": "memory_anchor",
+  "source_or_originals_modified": false,
+  "status": "passed",
+  "stored_selection_reconstructed_exactly": true,
+  "train_modal_deltas_against_memory_anchor": {
+    "conditional_step_1_128": [
+      0.006159214862828111,
+      -4.1658322569304573e-08,
+      7.339810981221717e-09,
+      2.442117564838142e-07
+    ],
+    "conditional_step_1_32": [
+      0.006159214862828111,
+      3.455349165681909e-07,
+      -1.855065112632559e-08,
+      1.8168791249273397e-07
+    ],
+    "conditional_step_1_8": [
+      0.011390799684256714,
+      2.378200730013269e-06,
+      -1.3670836418455679e-07,
+      7.075492226560343e-07
+    ],
+    "legacy_anchor": [
+      -0.5578354127426393,
+      -0.04478108838966355,
+      -7.47734292542157e-05,
+      -0.032644755522226676
+    ],
+    "memory_anchor": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "pooled_step_1_128": [
+      0.006159214862828111,
+      -4.1658322569304573e-08,
+      7.299385540449066e-09,
+      2.397452656399679e-07
+    ],
+    "pooled_step_1_32": [
+      0.006159214862828111,
+      3.6302811212696184e-07,
+      -1.8762450260112473e-08,
+      2.3315247099642278e-07
+    ],
+    "pooled_step_1_8": [
+      0.011390799684256714,
+      2.3792237023867457e-06,
+      -1.380705112463687e-07,
+      8.089634359054187e-07
+    ]
+  },
+  "training_to_evaluation_seal_matches": true
+}

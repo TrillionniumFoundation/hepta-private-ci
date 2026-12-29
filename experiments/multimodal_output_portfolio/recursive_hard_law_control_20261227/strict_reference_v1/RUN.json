@@ -1,0 +1,76 @@
+{
+  "protocol": {
+    "acceptance": "TV envelope lower endpoint exceeds both baseline upper endpoints; preserve failure if either comparison fails.",
+    "c0_bisections_per_target": 192,
+    "common_box_width": "27/20",
+    "common_child_box": [
+      "-7/20",
+      "1"
+    ],
+    "contexts": 2,
+    "eta": 4,
+    "exp_argument_bound": 64,
+    "fee_semantics": "Original rational fees first converted by original float(Fraction), then interpreted as exact binary64 words. Locations unchanged.",
+    "frozen_before_first_run": true,
+    "graphs": [
+      "normalized_saved_baseline",
+      "normalized_saved_target",
+      "projected_shared_head",
+      "TV_lower_envelope",
+      "baseline_exact_shared_head"
+    ],
+    "input_files": {
+      "/workspace/scratch/93254713cb3c/hepta-private-ci/experiments/multimodal_output_portfolio/hard_output_gradient_20261227/RESULT.json": {
+        "bytes": 33761,
+        "sha256": "e74c629923c0fb6f220a9dec5f2c1e2145bedd5cbd19a7bdf7fd3be7077f000d"
+      },
+      "/workspace/scratch/93254713cb3c/hepta-private-ci/experiments/multimodal_output_portfolio/hard_output_gradient_20261227/fixture.json": {
+        "bytes": 13989,
+        "sha256": "53a98f363db04bbc94899bb24bdd52e991cdfbec67f44e270f018ce72f6b7d49"
+      },
+      "/workspace/scratch/93254713cb3c/hepta-private-ci/experiments/multimodal_output_portfolio/recursive_hard_law_control_20261227/PROTOCOL.json": {
+        "bytes": 659,
+        "sha256": "783c1bc4f6b00cfb9d4072bab6f030b376721a4c9212a60011da708ab5a9b0b2"
+      },
+      "/workspace/scratch/93254713cb3c/hepta-private-ci/experiments/multimodal_output_portfolio/recursive_hard_law_control_20261227/RESULT.json": {
+        "bytes": 133795,
+        "sha256": "f556d50ce5695c0ccf5ecd48705fdbf8125dd5f87c7b67e75801f0b57af9f5e8"
+      }
+    },
+    "limits": {
+      "address_space_bytes": 1073741824,
+      "cpu_seconds_hard": 130,
+      "cpu_seconds_soft": 120,
+      "max_exp_point_calls": 4096,
+      "max_log_point_calls": 2048,
+      "max_strict_c0_calls": 80,
+      "retained_jsonl_bytes": 67108864
+    },
+    "normalization_audit": "Retain raw sums, normalized laws and TV drift to exact product of saved marginal words.",
+    "policy": "Fixed normalized exponentials of 4*sigmoid(old actor affine expression) at saved root features.",
+    "primary_baseline_law": "Exact normalization of each saved 16-entry q array by its Fraction sum.",
+    "projected_law": "Exact real product of four sigmoids of saved projected head parameter words and fixed saved feature words.",
+    "purpose": "Outward rational interval verification of saved shared-head candidate and per-leaf TV envelope; no optimizer, encoder, native invocation, or study rerun.",
+    "required_gap_width": "1/1000000000000000000000000000000",
+    "risk_semantics": "Saved positive risk words are exact rational constants; no scorer/utility coefficient or fee changes.",
+    "round_bits": 192,
+    "schema": "hepta.strict-normalized-hard-law-projection.v1",
+    "scope_value": "Exact real expressions of retained finite binary64 words, not an IEEE execution error bound.",
+    "secondary_baseline": "The same exact-real head map with saved baseline parameter words and features.",
+    "series_terms": 64,
+    "support_per_node": 16,
+    "target_law": "Exact normalization of each saved product_q array by its Fraction sum; this rounded-array law need not be exactly product.",
+    "terminal_nodes": 18,
+    "why_worth_running": "Prior numerical TV propagation margin +1.5268e-5 is much larger than fixed 192-bit arithmetic resolution; no adaptive precision needed."
+  },
+  "schema": "hepta.strict-normalized-hard-law-projection.v1",
+  "source_sha256": {
+    "PROTOCOL.json": "dc64da30f9c55a885a4aedfd1ee69fe82b80e8b2aef46db5f8494831a866a3ca",
+    "source/dependencies/__init__.py": "e773e1843407800ff8afdb6ca5575b5acb658f0aa92c6535a07ef0b25a4a74a3",
+    "source/dependencies/action_ce_intervals.py": "c5bdcc79d8f3de0c5a61bb7ed599642437dbdcdab62ed31d51e94d9759e96a37",
+    "source/dependencies/strict_c0.py": "f0eb790dc175807b984e93cc6b7b3773c34d4740219f1926b8d8cf4287ff96f5",
+    "source/rational_intervals.py": "55847cf81ee43ab381a5b506dd43b3254dc553113ccca60fae33811a64698b98",
+    "source/run_once.py": "bbce550de6b343398cee0a7bd5cf1e9333149a53fc074baf46b1ad4928c3fbf3"
+  },
+  "status": "started"
+}

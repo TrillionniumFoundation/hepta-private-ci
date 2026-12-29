@@ -1,0 +1,56 @@
+--- b60f/source/iw_contract.py
++++ data-v1/source/iw_contract.py
+@@ -1,7 +1,7 @@
+ """A new bounded two-proposal profile; no execution facts on import."""
+ PROFILE = 'ndu.shared-W.iterative-J.two-proposals.v1'
+-KEY = 'ndu-shared-W-iterative-J-29c21622-v1'
+-ROOT = '/home/qian-qi/HeptaRuntimeTasks/' + KEY
++KEY = 'ndu-shared-W-iterative-J-29c21622-data-v1'
++ROOT = '/data/HeptaRuntimeTasks/' + KEY
+ PARENT_SOURCE = 'd7ab7363c420fdd1b3528bdd850ef9759552f770cb5dee63ff3c037b9956974e'
+ FORWARD_SOURCE = '08d556f631d689cfe848875113219d45bd98290c4d4d29dea8ea05c7f3c4607a'
+ REPLAY_SOURCE = '3e7cd4b459033deaa4e36bbb0fe4515db5c2812b175ae1559b289a74458a0553'
+--- b60f/templates/BINDING.template.json
++++ data-v1/templates/BINDING.template.json
+@@ -34,7 +34,7 @@
+       "sha256": "db0dd625833a5d9cd8f781a2875e8a817a606679c6eb80d409ed299fb6a77be3"
+     }
+   },
+-  "key": "ndu-shared-W-iterative-J-29c21622-v1",
++  "key": "ndu-shared-W-iterative-J-29c21622-data-v1",
+   "numeric_inputs": {
+     "checkpoint": {
+       "bytes": 7039982,
+@@ -127,7 +127,7 @@
+       }
+     }
+   },
+-  "output_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-shared-W-iterative-J-29c21622-v1/first_iterative_v1",
++  "output_root": "/data/HeptaRuntimeTasks/ndu-shared-W-iterative-J-29c21622-data-v1/first_iterative_v1",
+   "preparation": {
+     "archive": {
+       "bytes": 8183397,
+@@ -215,7 +215,7 @@
+   },
+   "root_review": {
+     "bytes": null,
+-    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-shared-W-iterative-J-29c21622-v1/metadata_actual_v1/ROOT_REVIEW.json",
++    "path": "/data/HeptaRuntimeTasks/ndu-shared-W-iterative-J-29c21622-data-v1/metadata_actual_v1/ROOT_REVIEW.json",
+     "sha256": null
+   },
+   "schema": "ndu.iterative-shared-W.binding.v1",
+--- b60f/templates/NORMAL_REQUEST.template.json
++++ data-v1/templates/NORMAL_REQUEST.template.json
+@@ -1,10 +1,10 @@
+ {
+   "args": [],
+   "cpu_quota_percent": 100,
+-  "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-shared-W-iterative-J-29c21622-v1",
++  "cwd": "/data/HeptaRuntimeTasks/ndu-shared-W-iterative-J-29c21622-data-v1",
+   "executable": "/home/qian-qi/HeptaRuntimeTasks/ndu-desktop-projection-29c21622-v4/shared_environment_v1/venv/bin/python",
+   "host": "desktop",
+-  "idempotency_key": "ndu-shared-W-iterative-J-29c21622-v1",
++  "idempotency_key": "ndu-shared-W-iterative-J-29c21622-data-v1",
+   "memory_max_bytes": 17179869184,
+   "nice": 15,
+   "timeout_seconds": 20100

@@ -1,0 +1,38 @@
+@@ old 4 new 4 @@
+ """
+ import numpy as np
+ import qvi_batch as q
++import initial_field_core as core
++import initial_field as initial
+-import natural400_core as core
+ import natural400_heads as heads
+ import natural400_input as inp
+ import natural400_readout as readout
+@@ old 61 new 62 @@
+         result["driver_raw"][action-1]+=held_bar.sum(axis=0)*slope
+         for dest,bar in zip(carry[parent].arrays(),previous.arrays()):dest+=bar
+         edges+=1
++    initial_bars=initial.pullback(tree.initial_tape,carry[()])
++    result["body"]+=initial_bars["body"];result["adapter"]+=initial_bars["adapter"]
++    result["initial_weights"]=initial_bars["initial_weights"]
++    upstream=inp.pullback(tree.input_tape,xbar+initial_bars["encoded"])
+-    initial_body,initial_input,adapter=q.initial_pullback(
+-        owner.body,tree.input_tape.output,owner.adapter,tree.nodes[()].state,carry[()])
+-    result["body"]+=initial_body;result["adapter"]+=adapter
+-    upstream=inp.pullback(tree.input_tape,xbar+initial_input)
+     result["input_weights"]={k:upstream[k] for k in inp.SHAPES}
++    upstream["embedding"]+=initial_bars["embedding"]
++    upstream["missing"]+=initial_bars["missing"]
+     finite_all(tuple(result[k] for k in core.SHAPES)+
+                result["head_weights"]+result["head_biases"]+
+                tuple(result["input_weights"].values())+
++               tuple(result["initial_weights"].values())+
+                (upstream["embedding"],upstream["missing"]))
+     return result,{"embedding":upstream["embedding"],"missing":upstream["missing"]},{
+         "complete_edge_reverse_sweeps":edges,"initial_reverse_sweeps":1,
+         "full_state_carry":True,"foundation_encoder_updated":False,
++        "initial_profile":initial.PROFILE,"initial_parameters":initial.PARAMETERS,
++        "quality_tariff_admitted":False,
+         "hard_codec_derivative_claimed":False,
+         "scope":"Explicit retained-tree VJP; objective semantics belong to supplied cotangents"}
+ 

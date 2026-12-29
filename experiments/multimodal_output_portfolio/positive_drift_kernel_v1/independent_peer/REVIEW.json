@@ -1,0 +1,69 @@
+{
+  "Git_writes": 0,
+  "actual_audit": {
+    "bytes": 2620,
+    "path": "/workspace/scratch/29c21622cfa1/repo_audit_isaacs_positive_kernel_peer_v1/actual_readonly_v1/RESULT.json",
+    "sha256": "ec2696ecd14e9241bff67c66d0a3c2fd4f9b6dbeb62f4a141319682308b08ba9"
+  },
+  "actual_saved_readback_status": "PASS",
+  "candidate_imports": 0,
+  "candidate_reruns": 0,
+  "full_archive_member_SHA_CRC_EOF_verified": true,
+  "full_consistency_originals": 75,
+  "full_operator_originals": 79,
+  "independent_readonly_checks": 1838,
+  "initial_findings": [
+    {
+      "id": "RETENTION-01",
+      "old_experiment_sha256": "c575d8efecb5beef553afc5ae317c85a17860e74475fa74f702a5607d96af23b",
+      "resolution": "Each complete operator, per-row residual and group diagnostic saved before assertion; lower saved before upper evaluation.",
+      "status": "Resolved before actual execution"
+    },
+    {
+      "id": "COUNT-01",
+      "resolution": "1567 operator q callbacks distinguished from1698 formula helpers including2 auxiliary bump calls.",
+      "status": "Resolved before actual execution"
+    }
+  ],
+  "limits": [
+    "binary64 observations, not directed intervals or full IEEE proof",
+    "soft q vector Jacobian only; no covariance/control full VJP",
+    "scalar sign symmetry only",
+    "comparison-property reference, not natural-task quality gain or neural global optimum"
+  ],
+  "member_count": 171,
+  "model_target_native_remote_calls": 0,
+  "new_expectations_exp_tanh_root_calls": 0,
+  "original_archive": {
+    "bytes": 245693,
+    "path": "/workspace/scratch/29c21622cfa1/root_isaacs_positive_kernel_v1/ACTUAL.original.zip",
+    "sha256": "9a4912876f994afc1c07a8d6fefff010fd68b2c1527064e1877c9292451a1cce"
+  },
+  "original_predicates": 555,
+  "proof_not_repeated": "Hard/soft analytical constants assigned to independent theory peer",
+  "protocol": {
+    "bytes": 1843,
+    "path": "/workspace/scratch/29c21622cfa1/root_isaacs_positive_kernel_v1/PROTOCOL.json",
+    "sha256": "4b5a45d62a77100167d0a097c18932a0b4abe06d753802881fcb94ffb048e029"
+  },
+  "readonly_controls": {
+    "bytes": 193,
+    "path": "/workspace/scratch/29c21622cfa1/repo_audit_isaacs_positive_kernel_peer_v1/controls/STATUS.json",
+    "sha256": "366d30cd6f45839a78e2deea09d9ee36fcc356454750097b6ff96e91d07b6330"
+  },
+  "schema": "repo-audit.isaacs-positive-kernel.final-review.v1",
+  "source_changes_by_peer": 0,
+  "source_manifest": {
+    "bytes": 530,
+    "path": "/workspace/scratch/29c21622cfa1/root_isaacs_positive_kernel_v1/SOURCE_MANIFEST.json",
+    "sha256": "b4b865e5172e79af6e57a5aae77fef7b0b23a4541ba74596d003eb7c68b4829c"
+  },
+  "source_scope": [
+    "All three current Python files and protocol fully read",
+    "Complete pre_freeze original experiment and protocol plus exact core/runner identity",
+    "Expectation reuse and q-Jacobian sign/outer root chain",
+    "64 fixed root loop and count closure",
+    "Runner failure/no-retry and archive success conjunction"
+  ],
+  "source_status": "NO_REMAINING_DEFINITE_BLOCKER_AFTER_PREFREEZE_FIX"
+}

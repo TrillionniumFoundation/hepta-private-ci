@@ -1,0 +1,131 @@
+{
+  "base": "66c444b053b10aacdb79e3ad444b78071cf644cf",
+  "conclusion": "No blocking contradiction found within each published qualification/proof scope; preserve the stated failure-prefix and inherited-private-input boundaries.",
+  "evidence": {
+    "IMMUTABLE_INVENTORY.json": {
+      "bytes": 30324,
+      "sha256": "7aac8a290407293bbf305e91fa02b539de64a096cea6103e3bec5a3f9a560a18"
+    },
+    "MERGE_PLAN.json": {
+      "bytes": 30541,
+      "sha256": "448bbeba766c5575e24189adad8955d8fb054bd253117106591f79399a50adbd"
+    },
+    "MODIFIED_TEXT_DELTA.patch": {
+      "bytes": 15951,
+      "sha256": "374b60fe29dc228d4de4eb2f2ca99016ce9163a55cbdf5d64984bf2f21186c7b"
+    },
+    "PUBLIC_NUMERIC_METADATA_READBACK.json": {
+      "bytes": 24085,
+      "sha256": "010a083d4f0f8b1e34d1868dfb63a3c230243de0d6a162bb7b44980b98f4d2e9"
+    },
+    "READONLY_INTEGRITY.json": {
+      "bytes": 10840,
+      "sha256": "9c5e2018b240cbf5f70fa66082db9453f361c1faddc2d123c4add0b0124bb111"
+    },
+    "REPORT_ZH.md": {
+      "bytes": 13425,
+      "sha256": "5b9c427bb4f974780d567686ec5e02ccf9c52af68181c785f62f3e46c013eb76"
+    }
+  },
+  "findings": [
+    {
+      "finding": "Actual linear/head returns are checked and buffered before persistent capture files; failed checks/cleanup/termination may lose paid returned prefixes. Completed 72 capture and 888 observations remain valid.",
+      "id": "ACT2_RETURN_PREFIX",
+      "lines": [
+        116,
+        118,
+        179,
+        182,
+        208,
+        214
+      ],
+      "path": "act2_b_cache/source/q1/CAPTURE.py",
+      "severity": "scope limitation / future maintenance"
+    },
+    {
+      "finding": "Inherited rational budget is not one exactly representable binary64 value. Preserve branch-local corrected wording when integrating this upstream delta; do not modify the rational.",
+      "id": "EXACT_F64_WORDING",
+      "path": "Hepta_WSP_Research_20261225_ZH.md",
+      "section": "5.1",
+      "severity": "merge/editorial guard"
+    },
+    {
+      "finding": "Do not convert public redacted protocols/Q64 projections or synthetic paired fixtures into claims of private matrix/full capture rerun, recovered D/A weights, independent world sampling or population superiority.",
+      "id": "PRIVATE_AND_POPULATION_BOUNDARY",
+      "severity": "explicit inherited/open dependency"
+    }
+  ],
+  "head": "e0631b0eb29d2a8204b97813246a7e563b748226",
+  "mathematical_scope": {
+    "ACT2": "Frozen captured base/A and two-word B suffix RN-F32, not arbitrary BLAS/full model",
+    "dual": "Conditional exact rational necessary bounds; prices alter objective; context bounds do not construct feasible signals",
+    "full400": "Reusable identities, accounting and evaluation methods; no direct replacement for full400 gradient/learning/information profile",
+    "paired": "Independent-pair confidence theorem conditional on sampling contract; synthetic arithmetic qualification only"
+  },
+  "own_operations": {
+    "AST_parse_files": 22,
+    "JSON_JSONL_files": 57,
+    "base_files_read": 2,
+    "immutable_files_read": 111,
+    "new_LP_DP_calls": 0,
+    "new_model_calls": 0,
+    "new_native_HIA_calls": 0,
+    "new_training_calls": 0,
+    "original_scientific_module_imports": 0,
+    "public_Q64_consistency_records": 100,
+    "remote_ref_mutations": 0,
+    "saved_integer_moment_coordinates": 15150,
+    "saved_synthetic_PMFS": 128,
+    "saved_synthetic_atoms": 256
+  },
+  "own_process": {
+    "job_id": "1a2afc05df7-d253-2aa56",
+    "status": {
+      "at_unix_ms": 1798244950375,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a2afc05df7-d253-2aa56",
+      "launch_nonce": "c6ac19a7cddcd4efb40ffc5fd80ddc28",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 885,
+          "stored": 885
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    }
+  },
+  "schema": "hepta.main-e063.independent-static-review.v1",
+  "scope": "All 111 immutable changed public paths; code/proof/behavioral contracts and retained public results; no old scientific-source execution or private replay",
+  "source_code_review": {
+    "HIA_source_read": true,
+    "all_new_python_read": true,
+    "full_private_closure_reread": false,
+    "same_blob_duplicates_identity_only": true
+  },
+  "storage": "Create-only ROG original preservation and authorized project-Git exception; no repeated Library/auth attempts",
+  "upstream_success_evidence": "Read existing published results/root-readback source and records; not independently reexecute their private original validators"
+}

@@ -1,0 +1,62 @@
+{
+  "schema": "hepta.walsh.source-review.v1",
+  "status": "STATIC_SOURCE_REVIEW_NO_NUMERICAL_EXECUTION",
+  "reviewed_originals": {
+    "operator": {
+      "bytes": 12659,
+      "sha256": "0c2db1803358eb2a5d98611db51cb46fc1a27896466dd3550bb80a98c427d069"
+    },
+    "exact_rank": {
+      "bytes": 6465,
+      "sha256": "6ee208de667fd94202b347afcf538fcde967ebc8fe9556b190bd1057db6dfb34"
+    },
+    "qualifier": {
+      "bytes": 16095,
+      "sha256": "a884ac2643d66d32048d3604bc73c2019f8f181ded46bed7cc65e8690f040a31"
+    },
+    "integer_congruence": {
+      "bytes": 2811,
+      "sha256": "48157d6ae764c3ca4a2425fc4d2413c2775d489710e8cf97c8c1655878378017"
+    }
+  },
+  "mathematics": [
+    "Natural rows 0:392 give period512 and Ae Ae^T=3/4 I; fixed-missing tangent gate uses D-(4/3)C^T C.",
+    "With e_m=w_m/2^d_m, C=(1/64)S L^-1 and D=L^-1 T L^-1, K-delta D=(3072q)^-1 L^-1 Q L^-1, Q=3072(q-p)T-q S^T S.",
+    "Q is symmetric; Sylvester leading minors and row-swapped fraction-free Bareiss with exact remainder checks give the stated strict-PD condition.",
+    "Per rank call at most38679 counted data arithmetic operations; bit bounds below16384 on the declared |e|<=2 F64 domain.",
+    "Endpoint0 legacy forward uses exact old branch; fixed-legacy zero new bars and trainable endpoint one-sided mix derivative are distinct.",
+    "All direct projection, gain/bias, reference-logit softmax, oldraw, deposition, lambda boundary, input/held-chain bars match the declared real map.",
+    "New operator rank392 only under the fixed-missing gate, nonzero gains and lambda1; no all-lambda or actual quality statement."
+  ],
+  "count_proof": {
+    "initial_forward": "1 legacy +1 base +36 local central +6 endpoints +5 physical +5 input-physical =54",
+    "initial_pullback": "1 legacy +1 local +2 endpoint +1 physical +1 input-physical =6",
+    "central_rows": "(8 local blocks+1 joint+1 physical+1 input-physical)*2=22",
+    "one_sided_rows": "2 endpoints*2=4",
+    "physical_rollout16": 10,
+    "physical_pullback": 2,
+    "input_forward": 5,
+    "input_pullback": 1,
+    "wrapped_API_calls": 368,
+    "request_return_frames": 736,
+    "snapshots": 2,
+    "total_frames": 738
+  },
+  "retention_gap_and_resolution": {
+    "original_files_preserved": true,
+    "observed_gap": "Original qualifier keeps selected arrays only in memory until final/except NPZ; physical rollout and some pullback full returns were not separately retained.",
+    "approved_resolution": "New observation wrappers retain each actual API request/return, including nested full physical step traces and every old-reference return; original function called exactly once. Append frames write-all, fsync and exact readback before downstream assertions/deadline. Original NPZ representation unchanged with bounded descriptor writes.",
+    "no_scientific_delta": true,
+    "success_caps": "120MiB data +4MiB child finalization +4MiB outer originals; separate archive<=128MiB; 120s parent child wait,115s cooperative (within limit), normal180s",
+    "negative_and_failure_preserved": true
+  },
+  "remaining_scope": [
+    "Real transpose formula does not claim bitwise equality of arbitrary reordered floating-point reductions.",
+    "Rank is for the actual stored F64 vectors' nonzero-radius spheres with missing fixed; it does not certify frozen-encoder controllability.",
+    "Current Tape.validate authenticates its retained words, not an unforgeable external issuer. Review assumes Tape returned by forward.",
+    "Optional hardening: explicit state batch equals embedding batch on externally constructed/resealed Tape; no current forward path mismatch.",
+    "Counts are declared wrapped API operations, not every NumPy/Python arithmetic or calibrated fee.",
+    "Finite FD and exact rank fixtures do not establish natural data quality, hardcodec gradients or general all-input rank.",
+    "Original three numerical modules, matrices, steps and tolerances are unchanged; no numerical import/call occurred in this review."
+  ]
+}

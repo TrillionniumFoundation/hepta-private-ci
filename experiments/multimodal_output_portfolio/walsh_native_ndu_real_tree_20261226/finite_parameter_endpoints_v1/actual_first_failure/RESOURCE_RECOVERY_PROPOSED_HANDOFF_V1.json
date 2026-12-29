@@ -1,0 +1,171 @@
+{
+  "authorization_state": "PROPOSED_ONLY_NOT_STARTED",
+  "deletions": 0,
+  "exact_request_differences": [
+    {
+      "after": [
+        "-I",
+        "-S",
+        "-B",
+        "/home/qian-qi/work/ndu-walsh-native-ndu-endpoint-29c21622-20261226-resource-recovery-v2/execution/supervise.py",
+        "--source",
+        "/home/qian-qi/work/ndu-walsh-native-ndu-endpoint-29c21622-20261226-resource-recovery-v2/source",
+        "--output",
+        "/home/qian-qi/work/ndu-walsh-native-ndu-endpoint-29c21622-20261226-resource-recovery-v2/first_endpoint_q1",
+        "--commit",
+        "e139aa0fad580285bd70b843691b594236b22029",
+        "--source-manifest",
+        "66e333231e6a0f445bb499dc941565ce4887421a7a7ac8c4c3a1efd5d7f09adf",
+        "--executor-manifest",
+        "5552c24b1b7b7871e26e8dfb8417a27ab566460a8c20782e06cbff6dee1a957c",
+        "--publication",
+        "/home/qian-qi/work/ndu-walsh-native-ndu-endpoint-29c21622-20261226-resource-recovery-v2/ROOT_ACTUAL_PUBLICATION.json"
+      ],
+      "before": [
+        "-I",
+        "-S",
+        "-B",
+        "/home/qian-qi/work/ndu-walsh-native-ndu-endpoint-29c21622-20261226-v1/execution/supervise.py",
+        "--source",
+        "/home/qian-qi/work/ndu-walsh-native-ndu-endpoint-29c21622-20261226-v1/source",
+        "--output",
+        "/home/qian-qi/work/ndu-walsh-native-ndu-endpoint-29c21622-20261226-v1/first_endpoint_q1",
+        "--commit",
+        "e139aa0fad580285bd70b843691b594236b22029",
+        "--source-manifest",
+        "66e333231e6a0f445bb499dc941565ce4887421a7a7ac8c4c3a1efd5d7f09adf",
+        "--executor-manifest",
+        "5552c24b1b7b7871e26e8dfb8417a27ab566460a8c20782e06cbff6dee1a957c",
+        "--publication",
+        "/home/qian-qi/work/ndu-walsh-native-ndu-endpoint-29c21622-20261226-v1/ROOT_ACTUAL_PUBLICATION.json"
+      ],
+      "field": "args"
+    },
+    {
+      "after": "/home/qian-qi/work/ndu-walsh-native-ndu-endpoint-29c21622-20261226-resource-recovery-v2/execution",
+      "before": "/home/qian-qi/work/ndu-walsh-native-ndu-endpoint-29c21622-20261226-v1/execution",
+      "field": "cwd"
+    },
+    {
+      "after": "ndu-walsh-native-ndu-endpoint-resource-recovery-q1-29c216-20261226",
+      "before": "ndu-walsh-native-ndu-endpoint-first-q1-29c216-20261226",
+      "field": "idempotency_key"
+    }
+  ],
+  "first_failure": {
+    "actual_exit_code": 1,
+    "archive": {
+      "bytes": 360959,
+      "path": "/home/qian-qi/work/ndu-walsh-native-ndu-endpoint-29c21622-20261226-v1/first_endpoint_q1.original.zip",
+      "sha256": "8669aef7166a3bf781467923aa22aefd9943eb24c9aa38c0658db08cd57fce20"
+    },
+    "free_disk_bytes": 3197767680,
+    "job_id": "1a2b42f4750-d253-34538",
+    "retained_handoff": {
+      "bytes": 34203,
+      "path": "/home/qian-qi/work/ndu-walsh-native-ndu-endpoint-29c21622-20261226-v1/FIRST_FAILED_ENDPOINT_HANDOFF_V2.json",
+      "sha256": "1422f41eaf1c9de46cb8e7c2ca1bde006b95c2188c0cd2d8df7089214dfb580d"
+    },
+    "root": "/home/qian-qi/work/ndu-walsh-native-ndu-endpoint-29c21622-20261226-v1",
+    "status": "FAILED"
+  },
+  "inventory": {
+    "actual_exit_code": 0,
+    "all_150_archive_members_crc_sha_match": true,
+    "dependency_scope": "Endpoint/v2 206 source/executor members only; two INPUT_SELECTION_REPAIR_V2.json provenance files mention the old failure path. No executing Python contains that failed output path. Old source, mix_readback and ZIP are excluded.",
+    "expanded_allocated_bytes": 30330880,
+    "expanded_logical_bytes": 29972810,
+    "job_id": "1a2b435cc5a-d253-3466a",
+    "measured_free_disk_bytes": 3799891968,
+    "no_cleanup_needed_for_current_3GiB_gate": true,
+    "no_cleanup_performed": true,
+    "normal_controls": {
+      "bytes": 6819,
+      "path": "/home/qian-qi/work/ndu-walsh-native-ndu-endpoint-29c21622-20261226-v1/preparation/SPACE_INVENTORY_NORMAL_CONTROLS.json",
+      "sha256": "42e7d73c140eafe218410195c08a85add4dc759b85c58656dc8422025b849eb1"
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "report": {
+      "bytes": 123930,
+      "path": "/home/qian-qi/work/ndu-walsh-native-ndu-endpoint-29c21622-20261226-v1/preparation/failed_v1_archive_inventory_v1/REPORT.json",
+      "sha256": "564c35eecaa4e4fa8d50927e8d50d6d306b1341907a32dcae4d1ad524c70f4da"
+    },
+    "single_link_all": true,
+    "stderr_bytes": 0,
+    "stdout_bytes": 353
+  },
+  "new_model_science_runs": 0,
+  "next_action_requires_root": "New science key has not been started; awaiting root review and authorization.",
+  "proposed_request": {
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "/home/qian-qi/work/ndu-walsh-native-ndu-endpoint-29c21622-20261226-resource-recovery-v2/execution/supervise.py",
+      "--source",
+      "/home/qian-qi/work/ndu-walsh-native-ndu-endpoint-29c21622-20261226-resource-recovery-v2/source",
+      "--output",
+      "/home/qian-qi/work/ndu-walsh-native-ndu-endpoint-29c21622-20261226-resource-recovery-v2/first_endpoint_q1",
+      "--commit",
+      "e139aa0fad580285bd70b843691b594236b22029",
+      "--source-manifest",
+      "66e333231e6a0f445bb499dc941565ce4887421a7a7ac8c4c3a1efd5d7f09adf",
+      "--executor-manifest",
+      "5552c24b1b7b7871e26e8dfb8417a27ab566460a8c20782e06cbff6dee1a957c",
+      "--publication",
+      "/home/qian-qi/work/ndu-walsh-native-ndu-endpoint-29c21622-20261226-resource-recovery-v2/ROOT_ACTUAL_PUBLICATION.json"
+    ],
+    "cpu_quota_percent": 100,
+    "cwd": "/home/qian-qi/work/ndu-walsh-native-ndu-endpoint-29c21622-20261226-resource-recovery-v2/execution",
+    "env": {
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "executable": "/usr/bin/python3.14",
+    "host": "rog",
+    "idempotency_key": "ndu-walsh-native-ndu-endpoint-resource-recovery-q1-29c216-20261226",
+    "memory_max_bytes": 2147483648,
+    "nice": 15,
+    "timeout_seconds": 240
+  },
+  "recovery_materialization_contract": {
+    "compile_or_AST_or_candidate_imports": 0,
+    "create_only_all_destinations": true,
+    "current_input_dependencies_unchanged": true,
+    "executor": "Copy exact6 execution members including manifest; no Python edits.",
+    "executor_byte_differences": 0,
+    "executor_manifest_sha256": "5552c24b1b7b7871e26e8dfb8417a27ab566460a8c20782e06cbff6dee1a957c",
+    "frozen_matrix": {
+      "FD": 0,
+      "compile": 0,
+      "named_wrapper_calls": 1335,
+      "native_forward": 60,
+      "new_N2_full_trees": 3,
+      "new_VJP": 0,
+      "pure_scalar_groups": 16
+    },
+    "gates_unchanged": "3GiB preflight; h240s/2GiB/CPU1/nice15; original child/AS/CPU/raw/archive limits, steps and >2^-24 gate unchanged",
+    "new_root": "/home/qian-qi/work/ndu-walsh-native-ndu-endpoint-29c21622-20261226-resource-recovery-v2",
+    "no_automatic_retry": true,
+    "publication": "After Root authorization only: create-only original schema/commit e139aa0fad580285bd70b843691b594236b22029 and verified fields, explicit new recovery intent/old failure binding.",
+    "scientific_source_byte_differences": 0,
+    "source": "Copy exact104 source members including manifest; full byte/SHA and membership before/write/after.",
+    "source_manifest_sha256": "66e333231e6a0f445bb499dc941565ce4887421a7a7ac8c4c3a1efd5d7f09adf",
+    "source_packet": "Original SOURCE_PACKET.json preserved as provenance, with original root unchanged; new paths recorded only in recovery metadata.",
+    "why_new_root": "Frozen supervisor requires output basename first_endpoint_q1 next to source/. A new root preserves this gate with a distinct absolute output directory; old failed output/key remain untouched."
+  },
+  "same_fields": [
+    "cpu_quota_percent",
+    "env",
+    "executable",
+    "host",
+    "memory_max_bytes",
+    "nice",
+    "timeout_seconds"
+  ],
+  "schema": "ndu.walsh-endpoint.resource-recovery-proposal.v1"
+}

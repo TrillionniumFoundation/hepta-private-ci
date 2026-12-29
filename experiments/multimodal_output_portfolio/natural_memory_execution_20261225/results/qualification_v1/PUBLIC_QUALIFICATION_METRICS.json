@@ -1,0 +1,56 @@
+{
+  "schema": "hepta.natural-memory.public-qualification-metrics.v1",
+  "status": "passed",
+  "qualification_attempt": 1,
+  "science_freeze": "a20f39b0358bfd516f9cd217b08cdde7f583448b",
+  "execution_freeze": "a2a34d9428fbc768760ec01d4bf11a43d65f59e3",
+  "source_manifest_sha256": "23328a5c4d5feb460cc2e21a4bd338cd9dcb16f82033e935092ced817d84e526",
+  "execution_manifest_sha256": "3fc416a6162b39c47758374975e02e9f74ef683fc114dd58da8e42878d58e05d",
+  "environment_lock_sha256": "f76f64b67242e0ccc61ef2cca5bccfe5f7f2213ec38409429ee974a1b2440356",
+  "complete_science_file_manifest_sha256": "7f9367b3ad8eca21d70a3fc3d8d6f3fcc6b4b1a33a2de0734cdcada6be5f777d",
+  "original_metric_files": {
+    "ADMISSION.json": {
+      "bytes": 5456,
+      "sha256": "f81761efaa62e654b7645d566d45ea6a5c027cca55850875f4c34eb5e2d51740"
+    },
+    "ARCHIVE_CHECK.json": {
+      "bytes": 3932,
+      "sha256": "088e003bb075279701b2f83dbae1663ced932720fa0f1aa87d6b45d9a640c361"
+    },
+    "POOLED.json": {
+      "bytes": 4315,
+      "sha256": "7fe92348746528a120912d268d6329e60bc1d17c885cba45794d11b70024abff"
+    },
+    "RESULT.json": {
+      "bytes": 1293,
+      "sha256": "edba8c63c40c9c548a67b5abc27db05528cfbe7396efd8512f3ffd051f1cef94"
+    }
+  },
+  "pooled_comparisons": 12,
+  "maximum_pooled_scaled_error": 1.3985056678967772e-11,
+  "whole_legacy_nodes_equal": 9,
+  "legacy_payloads_equal": 76,
+  "legacy_terminal_law_equal": 73,
+  "memory_visible_payload_checks": 76,
+  "all_leaf_fees_checked": 73,
+  "feedback_path_gradient_l2": 2.167123114078604e-14,
+  "feedback_gradient_size_interpretation": "near numerical zero in this qualification fixture; no useful feedback improvement is established",
+  "actual_codec_gradient_claimed": false,
+  "private_media_reads_in_qualification": 0,
+  "foundation_encoder_calls": 0,
+  "model_training_updates": 0,
+  "candidate_training_or_evaluation_completed": false,
+  "resource_profile": "private-ml-cpu600-as16g-art96m-v1",
+  "actual_environment": {
+    "packages": {
+      "mpmath": "1.3.0",
+      "numpy": "2.4.6",
+      "scipy": "1.16.3",
+      "torch": "2.14.1+cpu"
+    },
+    "python": "3.13.18"
+  },
+  "timing_admission_sha256": "3a3c2e69d0f2887c349722004fc9cd15bbb7e5f2cff72cdbf7c42564bf97d460",
+  "timing_admission_interpretation": "measured times multiplied by two plus90-second reserve; scheduling assumption, not worst-case proof",
+  "private_originals_destination": "Library archive; original private weights and transport files are not included in Git"
+}

@@ -1,0 +1,295 @@
+{
+  "ast_source_pins": {
+    "ndu_four_modal_actuator_v1/source/modal_actuators.py": {
+      "bytes": 18626,
+      "sha256": "00571bc0fbbbf0fb4aa2494b74677fef55d2bf57db74a56de0ab21fba0713eab"
+    },
+    "ndu_four_modal_actuator_v1/source/modal_execution.py": {
+      "bytes": 18609,
+      "sha256": "c0cda20fe93d70e1de67cff2f9c37b9dfa440b99ca9ec9b8e3ddd3d94de5cd0a"
+    },
+    "ndu_four_modal_actuator_v1/source/visible_modal_critic.py": {
+      "bytes": 8699,
+      "sha256": "526400b754e3cf589b0d24295d024d8425c1b8dc324c505af74f29edfc7efea8"
+    },
+    "ndu_four_modal_actuator_v1/vendor_flat/initial_walsh_field.py": {
+      "bytes": 12659,
+      "sha256": "0c2db1803358eb2a5d98611db51cb46fc1a27896466dd3550bb80a98c427d069"
+    },
+    "ndu_four_modal_actuator_v1/vendor_flat/learned_mass_readout.py": {
+      "bytes": 9223,
+      "sha256": "9522da2c72fdc7d9d205e4f544181542ce7d1c74eb1ecc5683591c7285a0947c"
+    },
+    "ndu_four_modal_actuator_v1/vendor_flat/memory_codec.py": {
+      "bytes": 5971,
+      "sha256": "179c91f3ebc4d64deaa11659b01780238ab3d01087a3a339fae5cb3de2d93ca3"
+    },
+    "ndu_four_modal_actuator_v1/vendor_flat/natural400_adaptive_actor_core.py": {
+      "bytes": 22581,
+      "sha256": "00c3dfd80215b152126b386a5ed52a8a154e5cc88cb6ff36220924e59d6679aa"
+    },
+    "ndu_four_modal_actuator_v1/vendor_flat/natural400_heads.py": {
+      "bytes": 4196,
+      "sha256": "5e38f2c8270d3a8a84257f40c154cfccca7f2d834f3814a295b1bcb80e52bdeb"
+    },
+    "ndu_four_modal_actuator_v1/vendor_flat/natural400_input.py": {
+      "bytes": 4190,
+      "sha256": "ced51b28683a7510bbb725cb944d7845c04cd1e3abe2d4807762acf5bb848cff"
+    },
+    "ndu_four_modal_actuator_v1/vendor_flat/natural400_kernel.py": {
+      "bytes": 3442,
+      "sha256": "f7171cf4b9306847ef5e479db904d18680c2fc1b74594a621b8ef496ed167422"
+    },
+    "ndu_four_modal_actuator_v1/vendor_flat/natural400_learned_composed.py": {
+      "bytes": 4360,
+      "sha256": "450bf638677400a9f2197a900b213948e1d516925e8851352bc5ba9205f81a32"
+    },
+    "ndu_four_modal_actuator_v1/vendor_flat/natural400_media.py": {
+      "bytes": 4464,
+      "sha256": "6502f99ab3550cf5741b5cce79f2a2ea2744d27285554356bc39fec592a0a8fe"
+    },
+    "ndu_four_modal_actuator_v1/vendor_flat/natural400_readout.py": {
+      "bytes": 3691,
+      "sha256": "5fe22d6e5ac0e063e6438e1fe96603457ca87334a9964cc129686204e5e3f86a"
+    },
+    "ndu_four_modal_actuator_v1/vendor_flat/ndu_weighted_driver.py": {
+      "bytes": 16665,
+      "sha256": "12ac94cab9321c63c553d930e0962def3068386294599b066e7791bf96e7f4fd"
+    },
+    "ndu_four_modal_actuator_v1/vendor_flat/qvi_batch.py": {
+      "bytes": 15187,
+      "sha256": "40bb9a0d9de91a45b35a3cefd34e43e1b31c93cf9036fe9a6a2bbbad7331c7ca"
+    },
+    "ndu_four_modal_actuator_v1/vendor_flat/text_block.py": {
+      "bytes": 14062,
+      "sha256": "ae5e55ef4de77990d876cbff7a4fc4a4194707f6e5d3c8cea3a212757ef84ff2"
+    }
+  },
+  "classes": {
+    "initial_walsh_field.Owner": [
+      "gain",
+      "bias",
+      "mix",
+      "mode",
+      "identity"
+    ],
+    "initial_walsh_field.Tape": [
+      "owner",
+      "source_manifest_sha256",
+      "body",
+      "encoded",
+      "adapter",
+      "embedding",
+      "missing",
+      "z",
+      "old_raw",
+      "projected",
+      "projected_boundary",
+      "mass_logits",
+      "probability",
+      "cold_mass",
+      "deposition_derivative",
+      "raw",
+      "state",
+      "identity"
+    ],
+    "learned_mass_readout.Owner": [
+      "potentials",
+      "mix",
+      "identity"
+    ],
+    "learned_mass_readout.Tape": [
+      "owner",
+      "legacy_tape",
+      "masses",
+      "learned",
+      "output",
+      "exact_cell_mass_l1_units",
+      "identity"
+    ],
+    "memory_codec.Memory": [
+      "mode",
+      "raw",
+      "values",
+      "missing",
+      "sha256"
+    ],
+    "modal_actuators.OutputState": [
+      "base_identity",
+      "actuator_identity",
+      "packet_identity",
+      "rows",
+      "history",
+      "identity"
+    ],
+    "modal_actuators.Owner": [
+      "base_identity",
+      "source_manifest_sha256",
+      "text_owner",
+      "weights",
+      "biases",
+      "drive_raw",
+      "beta",
+      "identity"
+    ],
+    "modal_execution.Frame": [
+      "base_identity",
+      "actuator_identity",
+      "packet_identity",
+      "encoded",
+      "input_tape",
+      "initial_tape",
+      "state",
+      "composed_tape",
+      "output",
+      "kind",
+      "action",
+      "sign",
+      "routing",
+      "trace",
+      "actuator_tape",
+      "identity"
+    ],
+    "natural400_adaptive_actor_core.Owner": [
+      "input_weights",
+      "head_owner",
+      "initial_weights",
+      "readout_weights",
+      "body",
+      "adapter",
+      "driver_raw",
+      "actor_w",
+      "actor_b",
+      "actor_mass",
+      "identity"
+    ],
+    "natural400_heads.HeadOwner": [
+      "weights",
+      "biases",
+      "identity"
+    ],
+    "natural400_heads.HeadTape": [
+      "owner_identity",
+      "features",
+      "raws",
+      "outputs",
+      "identity"
+    ],
+    "natural400_input.Tape": [
+      "owner",
+      "embedding",
+      "missing",
+      "stem_raw",
+      "stem",
+      "joined",
+      "fusion_raw",
+      "output",
+      "identity"
+    ],
+    "natural400_input.Weights": [
+      "stem_w",
+      "stem_b",
+      "fusion_w",
+      "fusion_b",
+      "identity"
+    ],
+    "natural400_kernel.FrozenInnovationKernel": [
+      "weight",
+      "bias",
+      "source_id"
+    ],
+    "natural400_kernel.SignalStep": [
+      "owner",
+      "action",
+      "raw",
+      "probability_plus"
+    ],
+    "natural400_learned_composed.Tape": [
+      "owner_identity",
+      "readout_owner_identity",
+      "readout_tape",
+      "head_tape",
+      "identity"
+    ],
+    "natural400_media.ObservedPacket": [
+      "memories",
+      "identity"
+    ],
+    "natural400_readout.StateWords": [
+      "boundary",
+      "active",
+      "age",
+      "escape",
+      "identity"
+    ],
+    "natural400_readout.Tape": [
+      "state",
+      "output",
+      "mass_error",
+      "identity"
+    ],
+    "ndu_weighted_driver.Coefficients": [
+      "rho",
+      "cubic",
+      "amplitude",
+      "raw"
+    ],
+    "ndu_weighted_driver.ContinuationBox": [
+      "lower",
+      "upper"
+    ],
+    "qvi_batch.Rollout": [
+      "parameters",
+      "inputs",
+      "initial",
+      "steps"
+    ],
+    "qvi_batch.State": [
+      "boundary",
+      "active",
+      "age",
+      "escape"
+    ],
+    "qvi_batch.Step": [
+      "state",
+      "observations",
+      "drive",
+      "target",
+      "velocity",
+      "events"
+    ],
+    "text_block.BlockOwner": [
+      "base_owner_identity",
+      "source_manifest_sha256",
+      "weight",
+      "bias",
+      "beta",
+      "identity"
+    ],
+    "text_block.BlockTape": [
+      "owner",
+      "packet_identity",
+      "composed_identity",
+      "state_identity",
+      "selected_positions",
+      "features",
+      "original_text",
+      "products",
+      "partial_sums",
+      "affine",
+      "scaled",
+      "text_output",
+      "predicted_ascii",
+      "identity"
+    ],
+    "visible_modal_critic.Owner": [
+      "base_identity",
+      "actuator_identity",
+      "weight",
+      "bias",
+      "identity"
+    ]
+  },
+  "schema": "ndu.modal4.typed-class-registry.v1",
+  "source_imports_executed": 0
+}

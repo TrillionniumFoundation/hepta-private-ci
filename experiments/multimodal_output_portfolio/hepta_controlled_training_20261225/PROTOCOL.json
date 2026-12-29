@@ -1,0 +1,54 @@
+{
+  "schema": "hepta.controlled-qvi.synthetic-qualification.v1",
+  "status_at_freeze": "no controlled-tree scientific forward, gradient check or optimizer update executed",
+  "physics": {
+    "dependency": "../hepta_initial_state_20261225/qvi_batch.py",
+    "sha256": "40bb9a0d9de91a45b35a3cefd34e43e1b31c93cf9036fe9a6a2bbbad7331c7ca",
+    "initial_state_calls": 1, "maximum_refinements": 2, "ticks_per_refinement": 16,
+    "driver": "original encoded x plus 0.25*tanh(shared driver_raw[action])",
+    "state_storage": 400, "state_intrinsic_dimension": 392, "finite_tree_nodes": 7,
+    "forward_step_calls_per_batch": 96, "reverse_edge_sweeps": 6, "initial_reverse_sweeps": 1
+  },
+  "objective": {
+    "eta": 4.0, "actions": ["Emit", "refine_A", "refine_B"],
+    "terminal_mask": "only Emit after two refinements",
+    "actor_features": "readout8, original held input5, normalized generation/budget2",
+    "actor_information": "restricted projection; no full masses, targets or future state",
+    "reward": "0.5*realized_token_correct + 0.5*(1-full64_image_MSE) - 0.0005*work",
+    "outputs": "ten-category token and continuous sigmoid32 missing pixels, visible32 copied",
+    "joint_atoms_per_context": 70,
+    "loss": "log exact context/action/token exponential moment divided by eta",
+    "entropy_or_kl_reward": "none", "quantization": "excluded from differentiable qualification"
+  },
+  "tariff": {
+    "encode": 1, "tick": 1, "decoder": 2, "controller_including_terminal": 1,
+    "cap": 38, "dynamic_work": [4, 21, 38], "static_work": [3, 19, 35],
+    "scope": "new abstract profile, not MACs or the previous cap71 feasible set"
+  },
+  "synthetic_inputs": {
+    "contexts": 3, "generator": "NumPy PCG64 seed202612258",
+    "pixels": "uniform[0.15,0.85], fixed checkerboard mask", "labels": [1, 4, 8],
+    "observed_mean": "visible pixels0.5, missing pixels0", "model_seed": 17,
+    "teacher_sha256": "5b796d072b9b80a4e317132f229344f880b45e9982a4f96290caa2df3f2098de",
+    "adapter_probe": "normal std0.12 after synthetic target generation", "benchmark_rows": 0
+  },
+  "qualification": {
+    "direction_seed": 202612259, "difference_steps": [0.00002, 0.00001],
+    "primary_direction_comparisons": 54, "scaled_gradient_tolerance": 0.000002,
+    "joint_atom_tolerance": 2e-13, "independent_replay_tolerance": 2e-12,
+    "negative_controls": "omit score; omit actor-state/input chain with zero decoder weights; require nonzero finite-difference error",
+    "decoder_isolation": "zero actor weights, image readout weights nonzero; retain decoder-to-state derivative",
+    "initial_bias_gauge": "opposite base/adapter bias direction cancels; raw VJPs retained",
+    "illegal_observation": "missing pixel injection rejected before physical steps"
+  },
+  "synthetic_optimizer": {
+    "updates": 3,
+    "candidate_rates": [1, 0.5, 0.25, 0.125, 0.0625, 0.03125, 0.015625, 0.0078125, 0.00390625, 0.001953125, 0.0009765625],
+    "acceptance": "negative projected directional slope; Armijo1e-4 on actual same-cohort root loss",
+    "base_body_68_through_75": "frozen, adapter bias trainable", "other_parameter_box": [-16,16],
+    "scope": "new restricted family, not equivalent to old two-bias box", "generalization_claim": false
+  },
+  "future_validation": "retain seven static bypass routes; stochastic and greedy actors are different candidates; no label-wise oracle gate",
+  "failure_policy": "retain failed receipts and stop; changed sources need new publication identity",
+  "limitations": "finite discrete composition qualification; no continuous-limit, global-optimum, large-model, natural-audio/video or HIA-speed claim"
+}

@@ -1,0 +1,180 @@
+--- v2/source/recovery.py
++++ v3/source/recovery.py
+@@ -16,6 +16,8 @@
+ 
+ ROOT = Path(__file__).resolve().parent.parent
+ CATALOG = 'e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9'
++PLAN_SHA = '75d34174c159a36d4d9417a97a55bdf8dbf183e81ef99c17c6289071802d5ea9'
++PAIRS = ((8, 'cost_ledger'), (17, 'measurements'))
+ CONTRACT = 'hepta.hia.agent-native.v1'
+ CAP = 8 << 20
+ ERRORS = (
+@@ -89,11 +91,17 @@
+     return fp(path)
+ 
+ 
+-def row_for(batch):
+-    plan = parse(read(ROOT / 'RECOVERY_PLAN.json'))
+-    need(plan['schema'] == 'q13.exact-read-attempt-recovery.v1', 'fixed recovery plan')
+-    rows = [r for r in plan['entries'] if r['batch'] == batch]
+-    need(len(rows) == 1 and rows[0]['kind'] == 'cost_ledger', 'one declared ended read')
++def row_for(batch, kind):
++    raw = read(ROOT / 'RECOVERY_PLAN.json')
++    need(pin(raw)['sha256'] == PLAN_SHA, 'fixed additional-two recovery plan bytes')
++    plan = parse(raw)
++    need(plan['schema'] == 'q13.exact-read-attempt-recovery.additional-two.v3' and
++         tuple((r['batch'], r['kind']) for r in plan['entries']) == PAIRS,
++         'only two declared ended reads; no batch00/13/15 dispatch')
++    need(type(batch) is int and type(kind) is str and (batch, kind) in PAIRS,
++         'explicit batch and artifact kind')
++    rows = [r for r in plan['entries'] if (r['batch'], r['kind']) == (batch, kind)]
++    need(len(rows) == 1, 'one declared ended read')
+     return rows[0]
+ 
+ 
+@@ -101,6 +109,20 @@
+     destination = Path(row['new_output_directory'])
+     need(destination.is_absolute(), 'explicit independent output')
+     copies = []
++    first = parse(read(row['initial_ref_source']['path'], row['initial_ref_source']))
++    original = parse(read(row['source_evaluation_completed']['path'], row['source_evaluation_completed']))
++    field = {'cost_ledger': 'full_cost_ledger', 'measurements': 'measurements'}[row['kind']]
++    need(row['source_evaluation_field'] == field and original.get('status') == 'completed' and
++         original.get('contract_version') == CONTRACT and
++         jb(original['result'][field]) == jb(row['request']['artifact']) and
++         jb(first['request']['artifact']) == jb(row['request']['artifact']) and
++         first['request']['catalog_sha256'] == CATALOG and first['request']['max_bytes'] == 65536,
++         'actual evaluate artifact field and original first request')
++    for key, name in (('initial_ref_source', 'ROOT_INITIAL_REF_SOURCE.json'),
++                      ('source_evaluation_completed', 'SOURCE_EVALUATE_COMPLETED.original.json')):
++        item = row[key]
++        copied = write(destination / name, read(item['path'], item))
++        copies.append({'source': item, 'copy': copied})
+     for item in row['source_files']:
+         name = Path(item['path']).name
+         need(re.fullmatch(r'PAGE_\d{3}\.(?:REQUEST\.json|RESPONSE\.original\.json|POLL_\d{3}\.original\.json)', name) is not None,
+@@ -180,8 +202,8 @@
+     return raw, cursor
+ 
+ 
+-def state(batch):
+-    row = row_for(batch)
++def state(batch, kind):
++    row = row_for(batch, kind)
+     directory = seed(row)
+     request = parse(read(directory / 'PAGE_000.REQUEST.json'))
+     need(set(request) == {'artifact', 'catalog_sha256', 'max_bytes'} and
+@@ -221,7 +243,7 @@
+                       'real_final_cursor_null': True, 'opaque_content_joined_in_python': True,
+                       'new_scientific_calls': 0, 'old_transport_remote_execution_status': 'UNKNOWN'}
+             write(directory / 'COMPLETE_READBACK.json', jb(report))
+-            return {'complete': True, 'report': report, 'complete_file': complete}
++            return {'complete': True, 'batch': batch, 'kind': kind, 'report': report, 'complete_file': complete}
+         need(cursor not in cursors, 'no repeated cursor')
+         cursors.add(cursor)
+         request = {'artifact': request['artifact'], 'catalog_sha256': CATALOG, 'max_bytes': 65536, 'cursor': cursor}
+@@ -238,9 +260,9 @@
+     return path
+ 
+ 
+-def normalize(batch, output):
++def normalize(batch, kind, output):
+     """Return legal frozen-R6 page pins plus a complete read-attempt history pin."""
+-    row = row_for(batch)
++    row = row_for(batch, kind)
+     directory = Path(row['new_output_directory'])
+     seed_raw = read(directory / 'SEED_INDEX.json')
+     seed_index = parse(seed_raw)
+@@ -263,6 +285,8 @@
+         return identity
+ 
+     retained(directory / 'SEED_INDEX.json', 'exact original copy provenance')
++    retained(directory / 'ROOT_INITIAL_REF_SOURCE.json', 'actual original artifact reference source')
++    retained(directory / 'SOURCE_EVALUATE_COMPLETED.original.json', 'actual original evaluation artifact field')
+     for index, request_path in enumerate(requests):
+         need(request_path.name == 'PAGE_%03d.REQUEST.json' % index, 'no missing page index')
+         request = parse(read(request_path))
+@@ -304,10 +328,10 @@
+                'scientific_execution': False, 'original_errors_not_reconstructed_as_accepted': True,
+                'exact_fixed_request': row['request'], 'page_groups': groups,
+                'full_originals': entries, 'all_embedded_originals_full_bytes': True}
+-    history_pin = write(output / ('batch_%02d.READ_ATTEMPT_HISTORY.json' % batch), jb(history))
++    history_pin = write(output / ('batch_%02d.%s.READ_ATTEMPT_HISTORY.json' % (batch, kind)), jb(history))
+     item = {'source_kind': 'paged_originals', 'pages': pages,
+             'complete': fp(directory / 'COMPLETE_ARTIFACT.original.json')}
+-    write(output / ('batch_%02d.RECOVERED_ARTIFACT_BINDING.json' % batch), jb(item))
++    write(output / ('batch_%02d.%s.RECOVERED_ARTIFACT_BINDING.json' % (batch, kind)), jb(item))
+     return item, history_pin
+ 
+ 
+@@ -316,6 +340,7 @@
+     sub = parser.add_subparsers(dest='command', required=True)
+     state_parser = sub.add_parser('state')
+     state_parser.add_argument('batch', type=int)
++    state_parser.add_argument('kind', choices=('cost_ledger', 'measurements'))
+     put_parser = sub.add_parser('put')
+     put_parser.add_argument('path')
+     put_parser.add_argument('value')
+@@ -328,7 +353,7 @@
+     resource.setrlimit(resource.RLIMIT_CPU, (20, 20))
+     resource.setrlimit(resource.RLIMIT_AS, (512 << 20, 512 << 20))
+     if args.command == 'state':
+-        result = state(args.batch)
++        result = state(args.batch, args.kind)
+     elif args.command == 'put':
+         result = write(persist_path(args.path), args.value.encode('utf8'))
+     else:
+--- v2/source/read_pages_v4.js
++++ v3/source/read_additional_pages_v3.js
+@@ -1,10 +1,12 @@
+ // Root-only tool orchestration. Author has not invoked this function.
+-// All writes are in the three new declared recovery directories.
+-async function readQ13PagesV4(batch) {
+-  const source = "/workspace/scratch/29c21622cfa1/runtime_hia_q13_page_transport_recovery_v2/source/recovery.py";
++// All writes are in the two new declared recovery directories.
++async function readQ13AdditionalPagesV3(batch, kind) {
++  if (!((batch === 8 && kind === "cost_ledger") || (batch === 17 && kind === "measurements")))
++    throw Error("Only batch08 cost_ledger and batch17 measurements are authorized here");
++  const source = "/workspace/scratch/29c21622cfa1/repo_audit_q13_page_transport_recovery_v3/source/recovery.py";
+   const q = value => "'" + value.replaceAll("'", "'\\''") + "'";
+   async function command(args) {
+-    const result = await tools.exec_command({cmd:"python " + q(source) + " " + args.map(q).join(" "),max_output_tokens:3000});
++    const result = await tools.exec_command({cmd:"python3 -I -B " + q(source) + " " + args.map(q).join(" "),workdir:"/workspace/scratch/29c21622cfa1",login:false,max_output_tokens:3000});
+     if (result.exit_code !== 0) throw Error(result.output);
+     return JSON.parse(result.output);
+   }
+@@ -22,9 +24,9 @@
+     return command(["join", path, String(count)]);
+   }
+   for (let observation = 0; observation < 128; observation++) {
+-    const plan = await command(["state", String(batch)]);
++    const plan = await command(["state", String(batch), kind]);
+     if (plan.complete) {
+-      notify({batch,kind:"cost_ledger",status:"WHOLE_ARTIFACT_SHA_EOF_VERIFIED",bytes:plan.report.bytes,pages:plan.report.pages});
++      notify({batch,kind,status:"WHOLE_ARTIFACT_SHA_EOF_VERIFIED",bytes:plan.report.bytes,pages:plan.report.pages});
+       return plan;
+     }
+     // Save the exact arguments before the one read invocation. This is not a
+@@ -36,11 +38,11 @@
+     } catch (error) {
+       const exception = {schema:"q13.read-invocation-exception.v1",name:String(error?.name),message:String(error?.message),
+         remote_execution_status:"UNKNOWN",request:plan.request,no_tool_return_observed:true};
+-      store("q13_read_recovery_exception_" + plan.save_path, exception);
++      store("q13_read_additional2_exception_" + plan.save_path, exception);
+       await put(plan.save_path + ".INVOCATION_EXCEPTION.json", JSON.stringify(exception) + "\n");
+       throw Error("Read invocation raised; exact request/exception retained, remote state UNKNOWN; no automatic reissue");
+     }
+-    store("q13_read_recovery_original_" + plan.save_path, {plan,result});
++    store("q13_read_additional2_original_" + plan.save_path, {plan,result});
+     const texts = result.content?.filter(item => item.type === "text").map(item => item.text);
+     if (!Array.isArray(texts) || texts.length === 0 || !texts.every(x => typeof x === "string")) {
+       await put(plan.tool_result_path, JSON.stringify(result) + "\n");
+@@ -55,7 +57,7 @@
+       const known = ["Internal error","MCP request timed out"].some(message =>
+         raw === "tool call error: tool call failed for `codex_apps/h.hia_read`\n\nCaused by:\n    Mcp error: -32603: " + message);
+       if (!known) throw Error("Unrecognized non-JSON original retained; fail closed");
+-      const stopped = {batch,kind:"cost_ledger",status:"TRANSPORT_ERROR_ORIGINAL_RETAINED",remote_execution_status:"UNKNOWN",
++      const stopped = {batch,kind,status:"TRANSPORT_ERROR_ORIGINAL_RETAINED",remote_execution_status:"UNKNOWN",
+         request:plan.request,raw_original:plan.save_path,full_tool_original:plan.tool_result_path,
+         automatic_reissue:false,new_scientific_calls:0};
+       notify(stopped);

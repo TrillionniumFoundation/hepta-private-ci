@@ -1,0 +1,124 @@
+{
+  "schema": "natural400.joint.capacity-revision.v2",
+  "prior": {
+    "job": "1a2b17e8166-d253-2de63",
+    "commit": "69dc71ead822d48c82151f353f67f1a420b070d4",
+    "source_manifest": "53bc2826bb9ed8f0eb13dd98e74acb7ce85742f6aebacc190cdf593186944141",
+    "executor_manifest": "194b123bad6d22fc4ddd85dd02d7d15e71e11f41ff12471d882b2a73cfa31ab2",
+    "overall": "FAILED",
+    "frames": {
+      "bytes": 3221301735,
+      "capture_count": 49948,
+      "event_count": 27550,
+      "frame_count": 77498,
+      "last_frame_sha256": "fe6cf5fb18a4c15014c40eb33b6668e001cbf8e11112a03e9485b00b724cb133",
+      "sha256": "ce19bf45d90d2604ecd99e66edf876e67b92f429d5db2a09e294982b8f6fe211"
+    },
+    "complete_return_count": 27528,
+    "requested_not_attempted_decode_at_failure": 1,
+    "finish_index_computed_layout_bytes": 3197170,
+    "finish_index_status": "Computed length from complete saved return metadata; this index was not successfully written by the original process.",
+    "readonly_audit_job": "1a2b1914092-d253-2e09e",
+    "readonly_audit_result": {
+      "bytes": 136516,
+      "sha256": "131771781c970d88484ec611328c7a3d5f5b003bece5ff4bcab76b145dcbace9"
+    },
+    "summary_sha256": "f7fc379a6003a29757bdb70e38e3e354783cf4a7e2132176fd638d2131c0e01e"
+  },
+  "resources": {
+    "child_limits": {
+      "before": {
+        "RLIMIT_CPU": [
+          1470,
+          1500
+        ],
+        "RLIMIT_AS": [
+          3221225472,
+          3221225472
+        ],
+        "RLIMIT_FSIZE": [
+          4294967296,
+          4294967296
+        ],
+        "RLIMIT_CORE": [
+          0,
+          0
+        ]
+      },
+      "after": {
+        "RLIMIT_CPU": [
+          1470,
+          1500
+        ],
+        "RLIMIT_AS": [
+          3221225472,
+          3221225472
+        ],
+        "RLIMIT_FSIZE": [
+          6442450944,
+          6442450944
+        ],
+        "RLIMIT_CORE": [
+          0,
+          0
+        ]
+      }
+    },
+    "recorder_raw_cap_bytes": {
+      "before": 3221225472,
+      "after": 5368709120
+    },
+    "science_zip_cap_bytes": {
+      "before": 4294967296,
+      "after": 6442450944
+    },
+    "outer_zip_cap_bytes": {
+      "before": 8589934592,
+      "after": 12884901888
+    },
+    "minimum_free_disk_bytes": {
+      "before": 21474836480,
+      "after": 34359738368
+    },
+    "post_cap_administrative_event_reserve_bytes": {
+      "before": 1048576,
+      "after": 67108864
+    },
+    "reader_total_file_cap_bytes": {
+      "before": 3289382912,
+      "after": 5502926848
+    }
+  },
+  "failure": {
+    "message": "Event retained but raw cap crossed before the next operation",
+    "phase": "eval_dynamic_score",
+    "requested_operation": "decode",
+    "operation_attempted": false,
+    "secondary": "Post-cap event reserve exhausted",
+    "overall_unchanged": "FAILED",
+    "choice_is_retained_prefix_not_full_result": true
+  },
+  "changed_prior_python": [
+    "n4_retention.py: maximum raw cap and administrative reserve only",
+    "n4_return_pack.py: reader total byte bound only",
+    "natural400_runtime.py: actual RLIMIT_FSIZE only",
+    "run_first_training.py: complete child archive cap only",
+    "execution/supervise.py: complete outer archive cap only"
+  ],
+  "new_pure_gate": "qualify_capacity.py / CAPACITY_PURE_PLAN.json",
+  "prior_source_and_outputs_unchanged": true,
+  "scientific_unchanged": [
+    "ntrain_study.py",
+    "ntrain_generation.py",
+    "ntrain_parameters.py",
+    "ntrain_proposals.py",
+    "ntrain_pool.py",
+    "ntrain_menu.py",
+    "ntrain_counts.py",
+    "ntrain_qualification.py",
+    "hard_acceptance.py",
+    "all original owner/physics/codec/objective and score modules"
+  ],
+  "new_training_requires_root_complete_publication_and_actual_pure_gate": true,
+  "retry_policy": "No automatic retry. This new version is not a continuation that can relabel the old job; a future new fixed run requires separate root authorization and all repeated work must be charged."
+}

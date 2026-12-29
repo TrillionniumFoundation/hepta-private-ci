@@ -1,0 +1,87 @@
+{
+  "schema": "ndu.f32-text.root-independent-new-head.v1",
+  "status": "PASSED",
+  "source": "Original LP complete F64 feature/selected-head words, independently integer-rounded in root V8",
+  "rounding_words": 1726,
+  "exact_logits": 752,
+  "margin_pairs": 744,
+  "minimum_original_real_margin": {
+    "numerator": "42565544754745390856456108939",
+    "denominator": "324518553658426726783156020576256"
+  },
+  "minimum_quantized_real_margin": {
+    "numerator": "589320287627",
+    "denominator": "4503599627370496"
+  },
+  "minimum_storage_split_lower": {
+    "numerator": "60057674004379603246118475358192351051743",
+    "denominator": "713623123252950233534908125053706775683923968"
+  },
+  "minimum_quantized_lower": {
+    "numerator": "60937696221431895471295562396503069687775",
+    "denominator": "713623123252950233534908125053706775683923968"
+  },
+  "all_storage_error_inequalities_verified": 752,
+  "per_row": [
+    {
+      "row": 0,
+      "minimum_storage_split_lower": {
+        "numerator": "61503076796628143761352613082236047065055",
+        "denominator": "713623123252950233534908125053706775683923968"
+      }
+    },
+    {
+      "row": 1,
+      "minimum_storage_split_lower": {
+        "numerator": "60057674004379603246118475358192351051743",
+        "denominator": "713623123252950233534908125053706775683923968"
+      }
+    },
+    {
+      "row": 2,
+      "minimum_storage_split_lower": {
+        "numerator": "60852948977581657158045047978804562100191",
+        "denominator": "713623123252950233534908125053706775683923968"
+      }
+    },
+    {
+      "row": 3,
+      "minimum_storage_split_lower": {
+        "numerator": "61124999102478660800178661550566353666015",
+        "denominator": "713623123252950233534908125053706775683923968"
+      }
+    },
+    {
+      "row": 4,
+      "minimum_storage_split_lower": {
+        "numerator": "60611932014994271105788080978052167761887",
+        "denominator": "713623123252950233534908125053706775683923968"
+      }
+    },
+    {
+      "row": 5,
+      "minimum_storage_split_lower": {
+        "numerator": "61610910192569836884073243915390453546975",
+        "denominator": "713623123252950233534908125053706775683923968"
+      }
+    },
+    {
+      "row": 6,
+      "minimum_storage_split_lower": {
+        "numerator": "62492882538631307673401997460768536133599",
+        "denominator": "713623123252950233534908125053706775683923968"
+      }
+    },
+    {
+      "row": 7,
+      "minimum_storage_split_lower": {
+        "numerator": "60604235273213594992970964142920524890079",
+        "denominator": "713623123252950233534908125053706775683923968"
+      }
+    }
+  ],
+  "positive_storage_and_accumulation_bound": true,
+  "observed_actual_F32_logits_independently_recomputed": false,
+  "new_model_calls": 0,
+  "scope": "Conditional RN-even/FMA/gradual-underflow accumulation bound for the 8 original saved feature rows and 94 j1 classes only; arbitrary BLAS and complete 400-state F32 not proved."
+}

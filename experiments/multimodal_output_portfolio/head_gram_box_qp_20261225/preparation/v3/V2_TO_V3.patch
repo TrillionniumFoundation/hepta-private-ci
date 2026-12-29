@@ -1,0 +1,438 @@
+--- a/experiments/multimodal_output_portfolio/head_gram_box_qp_20261225/PROTOCOL.json
++++ b/experiments/multimodal_output_portfolio/head_gram_box_qp_20261225/PROTOCOL.json
+@@ -1,5 +1,5 @@
+ {
+-  "schema": "hepta.head-gram-box-qp.protocol.v2",
++  "schema": "hepta.head-gram-box-qp.protocol.v3",
+   "status": "source_only_no_scientific_execution",
+   "scope": "finite exact local QP qualification; no neural training or retained-input diagnosis",
+   "basis": {
+@@ -58,10 +58,11 @@
+     ],
+     "reference_counters_separate": true,
+     "fixture_construction_and_serialization_in_total_wall": true,
+-    "refusal_counter_semantics": "The attempted arithmetic counter increments before rejection; cap+1 is an observed rejected attempt, not an executed arithmetic operation."
++    "refusal_counter_semantics": "The attempted arithmetic counter increments before rejection; cap+1 is an observed rejected attempt, not an executed arithmetic operation.",
++    "reference_count_scope": "REF_COUNTS covers only calls through qp_face_reference add/sub/mul/div wrappers (including wrapped dot/total). Direct Fraction subtraction/multiplication in known_check and fixture construction are not included; all computation remains inside the unchanged actual CPU/wall limits."
+   },
+   "qualification": {
+-    "fixed_cases": 48,
++    "fixed_cases": 49,
+     "small_all_face_cases": 12,
+     "independent_face_attempts": 213,
+     "known_nine_dimensional_cases": 7,
+@@ -72,7 +73,7 @@
+     "conversion_coordinates": 378,
+     "candidate_rejection_cases": 2,
+     "invalid_cases": 16,
+-    "resource_cases": 6,
++    "resource_cases": 7,
+     "independent_reference": "complete n<=3 active-face stationary enumeration using determinant/Cramer; independent known KKT witnesses in n=9",
+     "extra_forward_calls": 0,
+     "old_data_reads": 0,
+@@ -87,7 +88,28 @@
+       4,
+       4
+     ],
+-    "two_row_scope": "lower-level known nine-dimensional fixtures, not an additional complete 42-column head fixture"
++    "two_row_scope": "lower-level known nine-dimensional fixtures, not an additional complete 42-column head fixture",
++    "v2_48_cases_retained": true,
++    "additional_resource_case": {
++      "name": "head_weight_sum_bits",
++      "p": "2^16382 - 1",
++      "q": "2^16382 + 1",
++      "weights": [
++        "1/(2p)",
++        "1/(2q)",
++        "(p-1)/(2p)",
++        "(q-1)/(2q)"
++      ],
++      "every_input_integer_bits_at_most": 16384,
++      "first_two_sum": "2^16382/(p*q)",
++      "first_two_sum_denominator_bits": 32764,
++      "expected_boundary": "Second counted addition executes and its resulting Fraction is rejected by the bit check; no column or binary64-word parsing has started.",
++      "expected_arithmetic_attempts": 2,
++      "expected_columns_started": 0,
++      "expected_float_parses": 0,
++      "local_limits_equal_original_limits": true
++    },
++    "existing_head_zero_cap_strengthening": "First counted weight-sum addition attempt is refused before performing arithmetic; zero columns and zero binary64-word parses."
+   },
+   "conversion": {
+     "canonical_finite_hex": true,
+@@ -160,6 +182,8 @@
+     "producer_head_arithmetic_cap_unchanged": 16000000,
+     "no_counters_reset_or_refund": true,
+     "no_new_column_solve_for_consumer_validation": true,
+-    "exact_zero_claim_only_after_all_42_consumer_KKT": true
++    "exact_zero_claim_only_after_all_42_consumer_KKT": true,
++    "active_head_scope_required_for_admit": true,
++    "normalized_weight_sum": "work.total(request.weights), inside an active head scope, before parsing any binary64 words"
+   }
+ }
+--- a/experiments/multimodal_output_portfolio/head_gram_box_qp_20261225/REPRODUCE.md
++++ b/experiments/multimodal_output_portfolio/head_gram_box_qp_20261225/REPRODUCE.md
+@@ -38,3 +38,19 @@
+ runtime, arithmetic, byte and deadline limits remain in force. A source-only
+ repair is not a numeric qualification or a claim that the declared gradient
+ matches a true model reverse pass.
++
++## V3: charged weight normalization
++
++V2's 48-case candidate was not executed. Preserve its full source manifest
++e084541209119e6c8d5517cd5633f6e93f4423f1a1609c3a030f72dc0c791c3c
++and executor db732f40036adf20d529264c46fdfe8c7775536d9d130a307176b779fcba8a06.
++V3 uses Work.total for the exact row-weight sum inside a mandatory head scope.
++The original five standalone invalid-head admissions use explicit scopes.
++
++The fixed matrix is now49: one additional intermediate-sum bit refusal, with
++the original48 retained. The zero-head-cap case also checks that no word parsing
++or column begins. The large-result case records two actual addition attempts:
++the second operation completes, then its result exceeds the bit cap. This is
++different from the zero-work-cap refusal before its first arithmetic operation.
++No successful solve or reference face is added; no runtime or arithmetic cap
++is increased. REF_COUNTS is a wrapper-call count, not all reference arithmetic.
+--- a/experiments/multimodal_output_portfolio/head_gram_box_qp_20261225/SOURCE_PROVENANCE.json
++++ b/experiments/multimodal_output_portfolio/head_gram_box_qp_20261225/SOURCE_PROVENANCE.json
+@@ -1,5 +1,5 @@
+ {
+-  "schema": "hepta.head-gram-box-qp.provenance.v2",
++  "schema": "hepta.head-gram-box-qp.provenance.v3",
+   "geometry_commit": "49cac42b379dff4b82b4efd0e770ed88d3cb7f3d",
+   "training_contract_commit": "3391ae7a6b68a5fb95dc193a25498b4149265d59",
+   "exact_inherited_members": [
+@@ -30,5 +30,20 @@
+     "successful_column_solves_unchanged": 103,
+     "independent_face_attempts_unchanged": 213,
+     "scientific_execution": 0
++  },
++  "additional_prefreeze_revision": {
++    "previous_v2_source_manifest": "e084541209119e6c8d5517cd5633f6e93f4423f1a1609c3a030f72dc0c791c3c",
++    "previous_v2_executor_manifest": "db732f40036adf20d529264c46fdfe8c7775536d9d130a307176b779fcba8a06",
++    "previous_v2_payload_blob": "48e09c455f779b8159d1ec601e4907faeb5b8c8b",
++    "previous_v2_diff_blob": "6a1926dd38f291dcca3f1ddbe243042b6c70f9e6",
++    "reason": "The inherited builtin sum of exact row weights escaped Work accounting and intermediate bit checks.",
++    "correction": "Work.total within an active head scope; explicit scopes for original invalid-head admissions; one intermediate-result bit refusal and strengthened existing zero-head-cap boundary.",
++    "reference_counter_scope": "Known-check direct Fraction expressions are not all in REF_COUNTS; actual CPU/wall limits still include them.",
++    "fixed_cases": 49,
++    "successful_column_solves": 103,
++    "independent_face_attempts": 213,
++    "no_old_case_removed": true,
++    "no_caps_increased": true,
++    "scientific_execution": 0
+   }
+ }
+--- a/experiments/multimodal_output_portfolio/head_gram_box_qp_20261225/THEORY_ZH.md
++++ b/experiments/multimodal_output_portfolio/head_gram_box_qp_20261225/THEORY_ZH.md
+@@ -72,7 +72,7 @@
+ 有限失败不是 d=0、不是驻点、不是不可行证明。只有完整精确 KKT 返回中的
+ exact_zero_direction 才表示该列 QP 的唯一最优为零。
+ 
+-每次乘、加、减、除都经过计数/位长检查。单列至多2,000,000次这类尝试；
++生产端封装的精确乘、加、减、除经过计数/位长检查。单列至多2,000,000次这类尝试；
+ 完整42列头的构造与求解累计至多16,000,000次；消费端重建、核验和提案另进入
+ 同样不超过16,000,000次的 scope，两者共享原有20,000,000次资格总计数，
+ 不清零、不增加任何原上限。消费费用不能用 HeadDirection 自报计数抵扣。
+@@ -86,7 +86,9 @@
+ 
+ 通用列接口只接受 Fraction。头接口要求完整有限 binary64 的规范 hex words，
+ 据此生成精确 dyadic 数。保留原字，包括 -0 的身份；R 是显式 Fraction
+-概率向量，不偷偷重归一化。全部九乘四十二参数、梯度和可见行在第一列求解前
++概率向量，不偷偷重归一化。准入要求已进入实际 head scope；权重和使用
++Work.total，在任何 binary64 word 解析之前计费并逐项核对结果位长。
++原 standalone 非法头准入夹具也显式进入/退出同类 scope。全部九乘四十二参数、梯度和可见行在第一列求解前
+ 验证。HeadDirection 是可公开构造的数据记录，不是不可伪造的 owner。
+ 消费 API 是 proposals(request, direction, work)：request 由调用方单独传入，
+ 不能从待核 direction.geometry.request 自行取得其权威值。消费端先重新准入
+@@ -121,7 +123,8 @@
+ 
+ ## 5. 独立资格与原件合同
+ 
+-固定资格是48例：保留原46例并加入两个消费端拒绝，不读取任何旧 NPZ、训练 ZIP 或媒体。
++固定资格是49例：保留原46例、v2的两个消费端拒绝，再增加一个中间权重和位长
++拒绝，不读取任何旧 NPZ、训练 ZIP 或媒体。
+ 
+ - 12个至多三维问题：独立枚举所有至多 n 条等式活动面的驻点。
+   参考用行列式/Cramer，不调用 active-set 或其线性求解器。共213个面尝试，
+@@ -138,9 +141,22 @@
+ - 16种原非法输入/混用见证拒绝，另加两种同步损坏记录的消费拒绝，
+   分别覆盖 aggregate/42列同时置零，以及 Geometry/Problem 一并伪造。
+   它们复用此前已返回的同一个完整解，不调用新的 solve，不改变103成功列与213面。
+-- 6种明确资源耗尽。
++- 原6种明确资源耗尽，再加1种中间权重和结果超位长。
+   限额夹具使用自己的计数器，不能并入103个成功列。
+ 
++新增位长例固定 p=2^16382-1、q=2^16382+1，依次给权重
++1/(2p)、1/(2q)、(p-1)/(2p)、(q-1)/(2q)。它们都是正数且总和为1，
++每个约分输入的分子/分母不超过16,384 bit。p、q为相差2的奇数，因而互素；
++前两项的和约分为 2^16382/(pq)，分母有32,764 bit。第二次加法已经实际执行，
++随后其结果准入被拒；这不能写成“第二次加法未执行”。此时尚无列求解或
++浮点词解析。原 head_cap=0 例则在第一次已计加法尝试、真正运算之前拒绝。
++两个时点必须分别保留。
++
++REF_COUNTS 只覆盖 qp_face_reference 中 add/sub/mul/div 包装器实际收到的调用，
++包括其 dot/total 的内部调用。known_check 中直接的 Fraction 减法、乘法以及
++夹具构造不完全经过该计数器；不能把这个字段写成全部参考算术量。它们仍全部
++受原实际 CPU/墙钟上限约束。此补充不改变参考公式、面数或成功列数。
++
+ 完整输入、每次活动集、KKT矩阵、返回方向/乘子、参考返回、候选和失败在后续
+ 断言前持久化。Fraction 用有符号十六进制分子、正十六进制分母保存，避免
+ CPython 的十进制整数格式化上限被误当作科学失败。实际 OS 写入仍可能失败，
+--- a/experiments/multimodal_output_portfolio/head_gram_box_qp_20261225/head_qp_bridge.py
++++ b/experiments/multimodal_output_portfolio/head_gram_box_qp_20261225/head_qp_bridge.py
+@@ -48,6 +48,8 @@
+ 
+ 
+ def admit(request,work):
++    if work.head_start is None:
++        raise Invalid("Head admission requires an active charged head scope")
+     if type(request) is not HeadRequest or type(request.identity) is not str or not 0<len(request.identity)<=128:
+         raise Invalid("A named frozen head request is required")
+     if any(type(x) is not tuple for x in
+@@ -61,7 +63,7 @@
+         if len(matrix)!=9 or any(type(row) is not tuple or len(row)!=42 for row in matrix):
+             raise Invalid("Head arrays must be nine by forty-two with bias last")
+     for value in request.weights:work.checked(value)
+-    if any(x<0 for x in request.weights) or sum(request.weights,Q())!=1:
++    if any(x<0 for x in request.weights) or work.total(request.weights)!=1:
+         raise Invalid("Declared exact metric row weights must be a probability vector")
+     x=tuple(tuple(word(v,work) for v in row) for row in request.x_words)
+     theta=tuple(tuple(word(v,work) for v in row) for row in request.theta_words)
+--- a/experiments/multimodal_output_portfolio/head_gram_box_qp_20261225/qualify_qp.py
++++ b/experiments/multimodal_output_portfolio/head_gram_box_qp_20261225/qualify_qp.py
+@@ -1,4 +1,4 @@
+-"""The fixed 48-case matrix, with all returned values retained before assertions."""
++"""The fixed 49-case matrix, with all returned values retained before assertions."""
+ from dataclasses import replace
+ from fractions import Fraction as Q
+ from head_qp_bridge import (HeadDirection, HeadRequest, admit as admit_head,
+@@ -19,6 +19,7 @@
+ 
+ 
+ def known_check(problem,d,lam):
++    """REF_COUNTS tracks wrapped operations, not every direct Fraction expression."""
+     hd=tuple(dot(row,d) for row in problem.h)
+     slack=tuple(b-dot(row,d) for row,b in zip(problem.a,problem.b))
+     residual=tuple(problem.g[i]-hd[i]-total(lam[j]*problem.a[j][i]
+@@ -27,6 +28,17 @@
+             "complementarity":tuple(x*y for x,y in zip(lam,slack))}
+ 
+ 
++def scoped_head_admission(request,work):
++    complete=False
++    work.begin_head("qualification/standalone-admission")
++    try:
++        result=admit_head(request,work)
++        complete=True
++        return result
++    finally:
++        work.end_head(complete)
++
++
+ def qualify(work,store):
+     passed=[]
+     for pb in small():
+@@ -112,12 +124,12 @@
+         ("non_positive",lambda:solve(replace(base,h=((-Q(1),),)),work)),
+         ("negative_bound",lambda:solve(replace(base,b=(-Q(1),Q(1))),work)),
+         ("non_fraction",lambda:solve(replace(base,g=(1.0,)),work)),
+-        ("head_rows3",lambda:admit_head(replace(req,x_words=req.x_words[:3],
++        ("head_rows3",lambda:scoped_head_admission(replace(req,x_words=req.x_words[:3],
+                                                weights=(Q(1,3),)*3),work)),
+-        ("head_feature",lambda:admit_head(bad_feature(),work)),
+-        ("head_weights",lambda:admit_head(replace(req,weights=(Q(1,8),)*4),work)),
+-        ("head_theta",lambda:admit_head(bad_theta(),work)),
+-        ("head_gradient",lambda:admit_head(bad_gradient(),work)),
++        ("head_feature",lambda:scoped_head_admission(bad_feature(),work)),
++        ("head_weights",lambda:scoped_head_admission(replace(req,weights=(Q(1,8),)*4),work)),
++        ("head_theta",lambda:scoped_head_admission(bad_theta(),work)),
++        ("head_gradient",lambda:scoped_head_admission(bad_gradient(),work)),
+         ("column42",lambda:column_problem(geometry,42,work)),
+         ("mixed_witness",lambda:proposals(main_direction.geometry.request,cross_direction(),work)))
+     refused=[]
+@@ -165,13 +177,23 @@
+                   matched and work.head_start is None
+                   and work.counts["columns_completed"]==before["columns_completed"])
+         consumer_refused.append(name)
++    large_p=(1<<16382)-1
++    large_q=(1<<16382)+1
++    intermediate_weights=(Q(1,2*large_p),Q(1,2*large_q),
++                          Q(large_p-1,2*large_p),Q(large_q-1,2*large_q))
++    intermediate_request=replace(req,weights=intermediate_weights)
++    store.save("intermediate_weight_inputs.json",
++               {"request":intermediate_request,"declared_exact_total":Q(1),
++                "first_two_sum_denominator_bits":32764,
++                "weight_sum_not_evaluated_at_fixture_creation":True})
+     resource_specs=(
+         ("iteration",{},lambda local:solve(base,local,iteration_cap=0)),
+         ("column_work",{"column_cap":0},lambda local:solve(base,local)),
+         ("total_work",{"total_cap":0},lambda local:solve(base,local)),
+         ("integer_bits",{"bit_cap":16},lambda local:solve(replace(base,h=((Q(1<<20),),)),local)),
+         ("deadline",{"deadline":-1},lambda local:solve(base,local)),
+-        ("head_work",{"head_cap":0},lambda local:solve_head(req,local)))
++        ("head_work",{"head_cap":0},lambda local:solve_head(req,local)),
++        ("head_weight_sum_bits",{},lambda local:solve_head(intermediate_request,local)))
+     resources=[]
+     for name,changes,operation in resource_specs:
+         store.event("resource_case_attempt",name=name,tightened_limits=changes)
+@@ -182,22 +204,31 @@
+         except BaseException as exc:
+             exception={"type":type(exc).__name__,"message":str(exc)}
+             matched=isinstance(exc,Limited)
++        specific=(name not in ("head_work","head_weight_sum_bits")
++                  or (local.counts["columns_started"]==0 and local.counts["float_parses"]==0
++                      and local.counts["arithmetic_attempts"]==(1 if name=="head_work" else 2)
++                      and (name=="head_work" or local.counts["max_integer_bits_seen"]==32764)))
+         record={"exception":exception,"separate_work_counts":dict(local.counts),
++                "specific_pre_column_boundary":specific,
++                "weight_sum_work_semantics":(
++                    "first counted addition attempt refused before arithmetic" if name=="head_work"
++                    else "second addition executed; its resulting rational then refused for bit length"
++                    if name=="head_weight_sum_bits" else None),
+                 "active_column_after_failure":local.column,
+                 "active_head_after_failure":local.head_identity}
+         save_case(store,"limit_"+name,record,lambda:
+-                  matched and local.column is None and local.head_start is None)
++                  matched and specific and local.column is None and local.head_start is None)
+         resources.append(name)
+-    result={"passed":True,"fixed_cases":48,"small_face_cases":12,"known_nine_cases":7,
++    result={"passed":True,"fixed_cases":49,"small_face_cases":12,"known_nine_cases":7,
+         "head_batches":2,"head_columns":84,"successful_column_solves":103,
+-        "conversion_cases":1,"candidate_rejections":2,"invalid_cases":16,"consumer_refusal_cases":2,"resource_cases":6,
++        "conversion_cases":1,"candidate_rejections":2,"invalid_cases":16,"consumer_refusal_cases":2,"resource_cases":7,
+         "passed_names":passed,"refused_names":refused,"consumer_refused_names":consumer_refused,
+         "resource_names":resources,
+         "work_counts":dict(work.counts),"independent_reference_counts":dict(REF_COUNTS),
+         "new_model_calls":0,"new_head_training_updates":0,"retained_input_reads":0,
+         "future_training_columns_not_executed":1344}
+     store.save("QUALIFICATION_BEFORE_FINAL_CHECK.json",result)
+-    if (len(passed)!=24 or len(refused)!=16 or len(consumer_refused)!=2 or len(resources)!=6
++    if (len(passed)!=24 or len(refused)!=16 or len(consumer_refused)!=2 or len(resources)!=7
+             or work.counts["columns_completed"]!=103 or REF_COUNTS["face_attempts"]!=213):
+         raise AssertionError("The fixed qualification matrix or completed-column count differs")
+     return result
+--- a/experiments/multimodal_output_portfolio/head_gram_box_qp_20261225/run_qp.py
++++ b/experiments/multimodal_output_portfolio/head_gram_box_qp_20261225/run_qp.py
+@@ -66,7 +66,7 @@
+                       published_commit=args.published_commit,
+                       elapsed_seconds=time.monotonic()-ENTERED)
+         store.save("RESULT.json",result)
+-        write_all(1,(json.dumps({"passed":True,"fixed_cases":48,
++        write_all(1,(json.dumps({"passed":True,"fixed_cases":49,
+             "work_counts":work.counts},sort_keys=True)+"\n").encode())
+         success=True
+     except BaseException as exc:
+--- a/experiments/multimodal_output_portfolio/head_gram_box_qp_20261225/execution/PLAN_FIXED.json
++++ b/experiments/multimodal_output_portfolio/head_gram_box_qp_20261225/execution/PLAN_FIXED.json
+@@ -25,7 +25,7 @@
+     ]
+   },
+   "child_wait_seconds": 120,
+-  "fixed_cases": 48,
++  "fixed_cases": 49,
+   "h_cpu_quota_percent": 100,
+   "h_memory_bytes": 1073741824,
+   "h_timeout_seconds": 180,
+@@ -35,7 +35,7 @@
+   "no_training_entry_point": true,
+   "python": "/usr/bin/python3",
+   "python_sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+-  "schema": "hepta.head-gram-box-qp.execution.v2",
+-  "source_manifest": "e084541209119e6c8d5517cd5633f6e93f4423f1a1609c3a030f72dc0c791c3c",
++  "schema": "hepta.head-gram-box-qp.execution.v3",
++  "source_manifest": "6126771d471b13348dfa08a779dc9113f5d1ac195999a30b677547eb13595a5c",
+   "successful_column_solves": 103
+ }
+--- a/experiments/multimodal_output_portfolio/head_gram_box_qp_20261225/execution/supervise.py
++++ b/experiments/multimodal_output_portfolio/head_gram_box_qp_20261225/execution/supervise.py
+@@ -80,7 +80,7 @@
+         if (result.get("passed") is not True or result.get("role")!="qualify"
+                 or result.get("source_manifest")!=plan["source_manifest"]
+                 or result.get("published_commit")!=args.published_commit
+-                or result.get("fixed_cases")!=48 or result.get("successful_column_solves")!=103
++                or result.get("fixed_cases")!=49 or result.get("successful_column_solves")!=103
+                 or result.get("independent_reference_counts",{}).get("face_attempts")!=213
+                 or cp.get("status")!="PASSED" or cp.get("error","missing") is not None
+                 or cp.get("finalization_errors")!=[] or fm.get("finalization_errors")!=[]
+--- a/experiments/multimodal_output_portfolio/head_gram_box_qp_20261225/SOURCE_MANIFEST.json
++++ b/experiments/multimodal_output_portfolio/head_gram_box_qp_20261225/SOURCE_MANIFEST.json
+@@ -1,28 +1,28 @@
+ {
+   "files": {
+     "PROTOCOL.json": {
+-      "bytes": 6637,
+-      "sha256": "4ad5867cfb8f478bf02b741ef599d73b947f9df232a6f313e48f3e19298a56b2"
++      "bytes": 8035,
++      "sha256": "567cdd813067d6d97bd54cf14609ef3ee44d11d29bd1b1b6c8505a374553cd0a"
+     },
+     "REPRODUCE.md": {
+-      "bytes": 2395,
+-      "sha256": "fa1eaf6332ccb1c3f3b05e4b81bd2aa188ab3548ce7b7362300adbdffb28d353"
++      "bytes": 3356,
++      "sha256": "da685912ceae5ec37d91874707e0be63900e9ff05fdc836447fe0f3f94d52a50"
+     },
+     "SOURCE_PROVENANCE.json": {
+-      "bytes": 1957,
+-      "sha256": "eb94f6c54019e170e622710b9ae1b9f589b7efc19e3d849b7ceb0b0b26b9bd46"
++      "bytes": 3010,
++      "sha256": "50d508436cbfebf950a672e4e593fbd158ce33a42e45a3dd14beb56a3ddc9fb2"
+     },
+     "THEORY_ZH.md": {
+-      "bytes": 10856,
+-      "sha256": "0435e4ae01120012c021f85fa361eb8e592e41419f32346bcc448eb61fefd1b9"
++      "bytes": 12152,
++      "sha256": "bcc323426e1f584a1adfe05b593fc85d0f2355e938ffe14a08b4a2304fba24ab"
+     },
+     "checked_io.py": {
+       "bytes": 1306,
+       "sha256": "cf126a27e0f37453c0aa35fcb4568e100514c3eab722c01a899f32504a9ff099"
+     },
+     "head_qp_bridge.py": {
+-      "bytes": 12633,
+-      "sha256": "aee7a24e5b2c41ff1ae136e254fd7b80c22f6a61822b32ab7abef0451663a053"
++      "bytes": 12746,
++      "sha256": "e8a25995bd3afccd9747f2337cfd23f23f9a98ede44c0d4207e65b1f7163d7a0"
+     },
+     "outer_support.py": {
+       "bytes": 4017,
+@@ -57,14 +57,14 @@
+       "sha256": "e6cde666c78c814a9887efb0e322873331bbd4aec91486940a46505d4e0247be"
+     },
+     "qualify_qp.py": {
+-      "bytes": 11331,
+-      "sha256": "9adf9fd94fbee1935ac65a07cc982ee226a457c8a3f9bed2f3ae7ba890480265"
++      "bytes": 13053,
++      "sha256": "b689515081bf19fbd5a967c761a1d749ba711a73bb3e62363377741546deaf8c"
+     },
+     "run_qp.py": {
+       "bytes": 4962,
+-      "sha256": "40fafb4bf8f061ff5f9070f391c0f577d7b17167eb64af86cf4fba94a35c5fd5"
++      "sha256": "3ca6d3e8fb4f0451586615247df92bb6834d537802b1269a64bb9cda95ae239f"
+     }
+   },
+-  "schema": "hepta.head-gram-box-qp.source.v2",
++  "schema": "hepta.head-gram-box-qp.source.v3",
+   "scientific_executions_at_creation": 0
+ }
+--- a/experiments/multimodal_output_portfolio/head_gram_box_qp_20261225/execution/EXECUTOR_MANIFEST.json
++++ b/experiments/multimodal_output_portfolio/head_gram_box_qp_20261225/execution/EXECUTOR_MANIFEST.json
+@@ -2,7 +2,7 @@
+   "files": {
+     "PLAN_FIXED.json": {
+       "bytes": 922,
+-      "sha256": "da8f17003fc1c11273e6c73ac5c7d29926ab1d7522e283592fe5c1a83f88427a"
++      "sha256": "a235b3a3461ef05fac716c559bf761de5e7fa86c4069ee83634fcbe36877987a"
+     },
+     "checked_io.py": {
+       "bytes": 1306,
+@@ -14,8 +14,8 @@
+     },
+     "supervise.py": {
+       "bytes": 7572,
+-      "sha256": "478bbd9f6c2524a069d92e5b5b55132f55f9c72f0a21668af8732f3e9ae2174a"
++      "sha256": "f80882a000b07a2938afc9c07a4784aaa7cca552f0db77da656275dd7b57803d"
+     }
+   },
+-  "schema": "hepta.head-gram-box-qp.executor.v2"
++  "schema": "hepta.head-gram-box-qp.executor.v3"
+ }

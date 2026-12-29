@@ -1,0 +1,57 @@
+{
+  "admission_threshold_seconds": 500,
+  "all_roles_admitted": true,
+  "cooperative_seconds_from_entry": 520,
+  "environment_lock_sha256": "f76f64b67242e0ccc61ef2cca5bccfe5f7f2213ec38409429ee974a1b2440356",
+  "estimated_seconds": {
+    "candidate": 149.28185469599703,
+    "prepare": 101.00476665599854
+  },
+  "execution_freeze_commit": "39a60c0659eb66874a8a423e5894e326882587f8",
+  "execution_manifest_sha256": "19c975cf2aeb90750f6fc34fceccf4b9892c5ad3a5618426a8a14455b5d82190",
+  "factor_two_and_90_seconds_reserve_are_scheduling_assumptions": true,
+  "freeze_commit": "a20f39b0358bfd516f9cd217b08cdde7f583448b",
+  "measurements": {
+    "actual_score": 0.2569239079998624,
+    "legacy_actual_tree": 0.9068141170000672,
+    "memory_actual_tree": 2.2739091359999293,
+    "one_full_backward": 0.1210526459999528,
+    "soft_tree_and_reward": 0.445692624000003,
+    "two_actual_tree_writes": 1.457180501000039
+  },
+  "native_cpu_hard_seconds": 560,
+  "native_cpu_soft_seconds": 550,
+  "native_wall_seconds": 600,
+  "on_rejection": "Preserve the receipt; revise only execution partition before scientific tasks",
+  "prospective_scheduling_transfer": {
+    "candidate_worker_run_task_runtime_entry_unchanged": true,
+    "exact_changed_files": [
+      "cohort_seal.py",
+      "verify_execution_io.py"
+    ],
+    "kind": "explicit unchanged-science scheduling estimate transfer; not a new target-version timing measurement",
+    "measured_execution_freeze_commit": "a2a34d9428fbc768760ec01d4bf11a43d65f59e3",
+    "measured_execution_manifest_sha256": "3fc416a6162b39c47758374975e02e9f74ef683fc114dd58da8e42878d58e05d",
+    "native_limits_and_cooperative_deadline_unchanged": true,
+    "original_estimates_and_scheduling_reserves_unchanged": true,
+    "owner_publication_required_before_use": true,
+    "rationale": "Only eval seal map-order normalization and qualification-only IO fixtures change. Core forward/backward/decoder/scoring, task sizes, candidate execution, loading and source environment remain byte-identical. The existing factor-two plus 90-second allowance is retained as a prospective scheduling assumption, not a worst-case proof.",
+    "scientific_core_and_environment_unchanged": true,
+    "source_time_admission": {
+      "bytes": 1416,
+      "sha256": "3a3c2e69d0f2887c349722004fc9cd15bbb7e5f2cff72cdbf7c42564bf97d460"
+    },
+    "source_time_admission_publication_commit": "ed3a1975a3664d7414f77d231a0cb25b5c5a0f12",
+    "target_execution_freeze_commit": "39a60c0659eb66874a8a423e5894e326882587f8",
+    "target_execution_manifest_sha256": "19c975cf2aeb90750f6fc34fceccf4b9892c5ad3a5618426a8a14455b5d82190",
+    "target_io_fix_regression": {
+      "bytes": 886,
+      "sha256": "a97dc4f83193a7a16050f53aad59f9dce38ca2dd141dedaec72901e241bd815e"
+    },
+    "target_version_scientific_timing_measured": false
+  },
+  "qualification_manifest_sha256": "7f9367b3ad8eca21d70a3fc3d8d6f3fcc6b4b1a33a2de0734cdcada6be5f777d",
+  "schema": "natural-memory-candidate-time-admission-v1",
+  "source_manifest_sha256": "23328a5c4d5feb460cc2e21a4bd338cd9dcb16f82033e935092ced817d84e526",
+  "worst_case_wall_or_cpu_bound_proved": false
+}

@@ -1,0 +1,738 @@
+{
+  "counts": {
+    "admission_refusals": 24,
+    "arithmetic_instances": 43,
+    "large_cases": 1,
+    "resource_refusals": 4,
+    "small_cases": 14
+  },
+  "mathematics": {
+    "large_cases": 1,
+    "large_exact_primal_dual": true,
+    "large_free_groups": 128,
+    "small_cases": [
+      {
+        "all_witness_checks": true,
+        "case": "forced_only_feasible",
+        "exact_optimum_equal": true,
+        "status_equal": true,
+        "vertex_attempts": 1
+      },
+      {
+        "case": "forced_only_infeasible",
+        "exact_risk_minimum_equal": true,
+        "status_equal": true,
+        "vertex_attempts": 1
+      },
+      {
+        "all_witness_checks": true,
+        "case": "positive_b_fraction",
+        "exact_optimum_equal": true,
+        "status_equal": true,
+        "vertex_attempts": 3
+      },
+      {
+        "all_witness_checks": true,
+        "case": "negative_b_fraction",
+        "exact_optimum_equal": true,
+        "status_equal": true,
+        "vertex_attempts": 3
+      },
+      {
+        "all_witness_checks": true,
+        "case": "all_b_zero",
+        "exact_optimum_equal": true,
+        "status_equal": true,
+        "vertex_attempts": 8
+      },
+      {
+        "all_witness_checks": true,
+        "case": "equal_ratio_tie",
+        "exact_optimum_equal": true,
+        "status_equal": true,
+        "vertex_attempts": 8
+      },
+      {
+        "all_witness_checks": true,
+        "case": "mixed_signs_zero_and_forced",
+        "exact_optimum_equal": true,
+        "status_equal": true,
+        "vertex_attempts": 16
+      },
+      {
+        "all_witness_checks": true,
+        "case": "at_external_minimum",
+        "exact_optimum_equal": true,
+        "status_equal": true,
+        "vertex_attempts": 8
+      },
+      {
+        "all_witness_checks": true,
+        "case": "inactive_budget",
+        "exact_optimum_equal": true,
+        "status_equal": true,
+        "vertex_attempts": 8
+      },
+      {
+        "all_witness_checks": true,
+        "case": "same_visible_tuple_pooled",
+        "exact_optimum_equal": true,
+        "status_equal": true,
+        "vertex_attempts": 3
+      },
+      {
+        "all_witness_checks": true,
+        "case": "exact_cumulative_boundary",
+        "exact_optimum_equal": true,
+        "status_equal": true,
+        "vertex_attempts": 8
+      },
+      {
+        "all_witness_checks": true,
+        "case": "rare_positive_gate_keeps_work_support",
+        "exact_optimum_equal": true,
+        "status_equal": true,
+        "tiny_positive_support_retained": true,
+        "vertex_attempts": 3
+      },
+      {
+        "case": "same_feature_incompatible_forced_actions",
+        "status_equal": true,
+        "vertex_attempts": 0
+      },
+      {
+        "case": "hard_cap_removes_all_actions",
+        "status_equal": true,
+        "vertex_attempts": 0
+      }
+    ]
+  },
+  "new_model_or_data_reads": 0,
+  "new_training_or_parameter_updates": 0,
+  "published_commit": "69360675b1c835250b06baeca5639b6a5ff76cc0",
+  "refusals": {
+    "admission_refusals": [
+      {
+        "actual_code": "schema",
+        "actual_message": "Unknown exact LP input schema",
+        "actual_type": "AdmissionError",
+        "arithmetic": {
+          "entered": 0,
+          "input_bit_cap": 256,
+          "intermediate_bit_cap": 4096,
+          "last_operation": null,
+          "maximum_bits": 0,
+          "operation_cap": 100000,
+          "refused": 0,
+          "returned": 0,
+          "validated": 0
+        },
+        "case": "schema",
+        "expected_code": "schema",
+        "expected_type": "AdmissionError",
+        "matches": true,
+        "unexpected_return": null
+      },
+      {
+        "actual_code": "keys",
+        "actual_message": "input must have exactly its declared keys",
+        "actual_type": "AdmissionError",
+        "arithmetic": {
+          "entered": 0,
+          "input_bit_cap": 256,
+          "intermediate_bit_cap": 4096,
+          "last_operation": null,
+          "maximum_bits": 0,
+          "operation_cap": 100000,
+          "refused": 0,
+          "returned": 0,
+          "validated": 0
+        },
+        "case": "unknown_top_key",
+        "expected_code": "keys",
+        "expected_type": "AdmissionError",
+        "matches": true,
+        "unexpected_return": null
+      },
+      {
+        "actual_code": "keys",
+        "actual_message": "identities must have exactly its declared keys",
+        "actual_type": "AdmissionError",
+        "arithmetic": {
+          "entered": 0,
+          "input_bit_cap": 256,
+          "intermediate_bit_cap": 4096,
+          "last_operation": null,
+          "maximum_bits": 0,
+          "operation_cap": 100000,
+          "refused": 0,
+          "returned": 0,
+          "validated": 0
+        },
+        "case": "missing_identity",
+        "expected_code": "keys",
+        "expected_type": "AdmissionError",
+        "matches": true,
+        "unexpected_return": null
+      },
+      {
+        "actual_code": "text",
+        "actual_message": "law must be a nonempty bounded ASCII string",
+        "actual_type": "AdmissionError",
+        "arithmetic": {
+          "entered": 0,
+          "input_bit_cap": 256,
+          "intermediate_bit_cap": 4096,
+          "last_operation": null,
+          "maximum_bits": 0,
+          "operation_cap": 100000,
+          "refused": 0,
+          "returned": 0,
+          "validated": 0
+        },
+        "case": "empty_identity",
+        "expected_code": "text",
+        "expected_type": "AdmissionError",
+        "matches": true,
+        "unexpected_return": null
+      },
+      {
+        "actual_code": "context_count",
+        "actual_message": "The profile admits one to 128 contexts",
+        "actual_type": "AdmissionError",
+        "arithmetic": {
+          "entered": 2,
+          "input_bit_cap": 256,
+          "intermediate_bit_cap": 4096,
+          "last_operation": "compare",
+          "maximum_bits": 2,
+          "operation_cap": 100000,
+          "refused": 0,
+          "returned": 2,
+          "validated": 2
+        },
+        "case": "empty_contexts",
+        "expected_code": "context_count",
+        "expected_type": "AdmissionError",
+        "matches": true,
+        "unexpected_return": null
+      },
+      {
+        "actual_code": "context_count",
+        "actual_message": "The profile admits one to 128 contexts",
+        "actual_type": "AdmissionError",
+        "arithmetic": {
+          "entered": 2,
+          "input_bit_cap": 256,
+          "intermediate_bit_cap": 4096,
+          "last_operation": "compare",
+          "maximum_bits": 2,
+          "operation_cap": 100000,
+          "refused": 0,
+          "returned": 2,
+          "validated": 2
+        },
+        "case": "context_count_limit",
+        "expected_code": "context_count",
+        "expected_type": "AdmissionError",
+        "matches": true,
+        "unexpected_return": null
+      },
+      {
+        "actual_code": "duplicate_id",
+        "actual_message": "Context ids must be distinct",
+        "actual_type": "AdmissionError",
+        "arithmetic": {
+          "entered": 13,
+          "input_bit_cap": 256,
+          "intermediate_bit_cap": 4096,
+          "last_operation": "compare",
+          "maximum_bits": 2,
+          "operation_cap": 100000,
+          "refused": 0,
+          "returned": 13,
+          "validated": 13
+        },
+        "case": "duplicate_id",
+        "expected_code": "duplicate_id",
+        "expected_type": "AdmissionError",
+        "matches": true,
+        "unexpected_return": null
+      },
+      {
+        "actual_code": "identifier",
+        "actual_message": "Context id has unsupported characters",
+        "actual_type": "AdmissionError",
+        "arithmetic": {
+          "entered": 2,
+          "input_bit_cap": 256,
+          "intermediate_bit_cap": 4096,
+          "last_operation": "compare",
+          "maximum_bits": 2,
+          "operation_cap": 100000,
+          "refused": 0,
+          "returned": 2,
+          "validated": 2
+        },
+        "case": "invalid_id",
+        "expected_code": "identifier",
+        "expected_type": "AdmissionError",
+        "matches": true,
+        "unexpected_return": null
+      },
+      {
+        "actual_code": "feature_width",
+        "actual_message": "At most fifteen exact visible coordinates are admitted",
+        "actual_type": "AdmissionError",
+        "arithmetic": {
+          "entered": 2,
+          "input_bit_cap": 256,
+          "intermediate_bit_cap": 4096,
+          "last_operation": "compare",
+          "maximum_bits": 2,
+          "operation_cap": 100000,
+          "refused": 0,
+          "returned": 2,
+          "validated": 2
+        },
+        "case": "feature_width_limit",
+        "expected_code": "feature_width",
+        "expected_type": "AdmissionError",
+        "matches": true,
+        "unexpected_return": null
+      },
+      {
+        "actual_code": "feature_width",
+        "actual_message": "All contexts use the same feature width",
+        "actual_type": "AdmissionError",
+        "arithmetic": {
+          "entered": 13,
+          "input_bit_cap": 256,
+          "intermediate_bit_cap": 4096,
+          "last_operation": "compare",
+          "maximum_bits": 2,
+          "operation_cap": 100000,
+          "refused": 0,
+          "returned": 13,
+          "validated": 13
+        },
+        "case": "feature_width_mismatch",
+        "expected_code": "feature_width",
+        "expected_type": "AdmissionError",
+        "matches": true,
+        "unexpected_return": null
+      },
+      {
+        "actual_code": "rational_pair",
+        "actual_message": "budget must be [integer numerator,positive integer denominator]",
+        "actual_type": "AdmissionError",
+        "arithmetic": {
+          "entered": 0,
+          "input_bit_cap": 256,
+          "intermediate_bit_cap": 4096,
+          "last_operation": null,
+          "maximum_bits": 0,
+          "operation_cap": 100000,
+          "refused": 0,
+          "returned": 0,
+          "validated": 0
+        },
+        "case": "float_rational",
+        "expected_code": "rational_pair",
+        "expected_type": "AdmissionError",
+        "matches": true,
+        "unexpected_return": null
+      },
+      {
+        "actual_code": "rational_pair",
+        "actual_message": "budget must be [integer numerator,positive integer denominator]",
+        "actual_type": "AdmissionError",
+        "arithmetic": {
+          "entered": 0,
+          "input_bit_cap": 256,
+          "intermediate_bit_cap": 4096,
+          "last_operation": null,
+          "maximum_bits": 0,
+          "operation_cap": 100000,
+          "refused": 0,
+          "returned": 0,
+          "validated": 0
+        },
+        "case": "bool_rational",
+        "expected_code": "rational_pair",
+        "expected_type": "AdmissionError",
+        "matches": true,
+        "unexpected_return": null
+      },
+      {
+        "actual_code": "denominator",
+        "actual_message": "budget has a nonpositive denominator",
+        "actual_type": "AdmissionError",
+        "arithmetic": {
+          "entered": 0,
+          "input_bit_cap": 256,
+          "intermediate_bit_cap": 4096,
+          "last_operation": null,
+          "maximum_bits": 0,
+          "operation_cap": 100000,
+          "refused": 0,
+          "returned": 0,
+          "validated": 0
+        },
+        "case": "zero_denominator",
+        "expected_code": "denominator",
+        "expected_type": "AdmissionError",
+        "matches": true,
+        "unexpected_return": null
+      },
+      {
+        "actual_code": "denominator",
+        "actual_message": "budget has a nonpositive denominator",
+        "actual_type": "AdmissionError",
+        "arithmetic": {
+          "entered": 0,
+          "input_bit_cap": 256,
+          "intermediate_bit_cap": 4096,
+          "last_operation": null,
+          "maximum_bits": 0,
+          "operation_cap": 100000,
+          "refused": 0,
+          "returned": 0,
+          "validated": 0
+        },
+        "case": "negative_denominator",
+        "expected_code": "denominator",
+        "expected_type": "AdmissionError",
+        "matches": true,
+        "unexpected_return": null
+      },
+      {
+        "actual_code": "input_bits",
+        "actual_message": "budget exceeds the exact input word limit",
+        "actual_type": "AdmissionError",
+        "arithmetic": {
+          "entered": 0,
+          "input_bit_cap": 256,
+          "intermediate_bit_cap": 4096,
+          "last_operation": null,
+          "maximum_bits": 0,
+          "operation_cap": 100000,
+          "refused": 0,
+          "returned": 0,
+          "validated": 0
+        },
+        "case": "input_bits",
+        "expected_code": "input_bits",
+        "expected_type": "AdmissionError",
+        "matches": true,
+        "unexpected_return": null
+      },
+      {
+        "actual_code": "weight",
+        "actual_message": "Every declared context has positive weight",
+        "actual_type": "AdmissionError",
+        "arithmetic": {
+          "entered": 5,
+          "input_bit_cap": 256,
+          "intermediate_bit_cap": 4096,
+          "last_operation": "compare",
+          "maximum_bits": 2,
+          "operation_cap": 100000,
+          "refused": 0,
+          "returned": 5,
+          "validated": 5
+        },
+        "case": "zero_weight",
+        "expected_code": "weight",
+        "expected_type": "AdmissionError",
+        "matches": true,
+        "unexpected_return": null
+      },
+      {
+        "actual_code": "weight_sum",
+        "actual_message": "Exact context weights must sum to one",
+        "actual_type": "AdmissionError",
+        "arithmetic": {
+          "entered": 27,
+          "input_bit_cap": 256,
+          "intermediate_bit_cap": 4096,
+          "last_operation": "compare",
+          "maximum_bits": 3,
+          "operation_cap": 100000,
+          "refused": 0,
+          "returned": 27,
+          "validated": 27
+        },
+        "case": "weight_sum",
+        "expected_code": "weight_sum",
+        "expected_type": "AdmissionError",
+        "matches": true,
+        "unexpected_return": null
+      },
+      {
+        "actual_code": "moment",
+        "actual_message": "Complete action moments must be strictly positive",
+        "actual_type": "AdmissionError",
+        "arithmetic": {
+          "entered": 8,
+          "input_bit_cap": 256,
+          "intermediate_bit_cap": 4096,
+          "last_operation": "compare",
+          "maximum_bits": 2,
+          "operation_cap": 100000,
+          "refused": 0,
+          "returned": 8,
+          "validated": 8
+        },
+        "case": "zero_ndu",
+        "expected_code": "moment",
+        "expected_type": "AdmissionError",
+        "matches": true,
+        "unexpected_return": null
+      },
+      {
+        "actual_code": "moment",
+        "actual_message": "Complete action moments must be strictly positive",
+        "actual_type": "AdmissionError",
+        "arithmetic": {
+          "entered": 9,
+          "input_bit_cap": 256,
+          "intermediate_bit_cap": 4096,
+          "last_operation": "compare",
+          "maximum_bits": 2,
+          "operation_cap": 100000,
+          "refused": 0,
+          "returned": 9,
+          "validated": 9
+        },
+        "case": "negative_external",
+        "expected_code": "moment",
+        "expected_type": "AdmissionError",
+        "matches": true,
+        "unexpected_return": null
+      },
+      {
+        "actual_code": "actions",
+        "actual_message": "Actions are a nonempty subset of stop/query",
+        "actual_type": "AdmissionError",
+        "arithmetic": {
+          "entered": 5,
+          "input_bit_cap": 256,
+          "intermediate_bit_cap": 4096,
+          "last_operation": "compare",
+          "maximum_bits": 2,
+          "operation_cap": 100000,
+          "refused": 0,
+          "returned": 5,
+          "validated": 5
+        },
+        "case": "unknown_action",
+        "expected_code": "actions",
+        "expected_type": "AdmissionError",
+        "matches": true,
+        "unexpected_return": null
+      },
+      {
+        "actual_code": "actions",
+        "actual_message": "Actions are a nonempty subset of stop/query",
+        "actual_type": "AdmissionError",
+        "arithmetic": {
+          "entered": 5,
+          "input_bit_cap": 256,
+          "intermediate_bit_cap": 4096,
+          "last_operation": "compare",
+          "maximum_bits": 2,
+          "operation_cap": 100000,
+          "refused": 0,
+          "returned": 5,
+          "validated": 5
+        },
+        "case": "empty_actions",
+        "expected_code": "actions",
+        "expected_type": "AdmissionError",
+        "matches": true,
+        "unexpected_return": null
+      },
+      {
+        "actual_code": "work",
+        "actual_message": "Declared whole-path work must be a bounded nonnegative integer",
+        "actual_type": "AdmissionError",
+        "arithmetic": {
+          "entered": 9,
+          "input_bit_cap": 256,
+          "intermediate_bit_cap": 4096,
+          "last_operation": "compare",
+          "maximum_bits": 2,
+          "operation_cap": 100000,
+          "refused": 0,
+          "returned": 9,
+          "validated": 9
+        },
+        "case": "negative_work",
+        "expected_code": "work",
+        "expected_type": "AdmissionError",
+        "matches": true,
+        "unexpected_return": null
+      },
+      {
+        "actual_code": "budget",
+        "actual_message": "External moment budget must be strictly positive",
+        "actual_type": "AdmissionError",
+        "arithmetic": {
+          "entered": 2,
+          "input_bit_cap": 256,
+          "intermediate_bit_cap": 4096,
+          "last_operation": "compare",
+          "maximum_bits": 1,
+          "operation_cap": 100000,
+          "refused": 0,
+          "returned": 2,
+          "validated": 2
+        },
+        "case": "nonpositive_budget",
+        "expected_code": "budget",
+        "expected_type": "AdmissionError",
+        "matches": true,
+        "unexpected_return": null
+      },
+      {
+        "actual_code": "cap",
+        "actual_message": "Hard work cap must be an integer between zero and forty",
+        "actual_type": "AdmissionError",
+        "arithmetic": {
+          "entered": 0,
+          "input_bit_cap": 256,
+          "intermediate_bit_cap": 4096,
+          "last_operation": null,
+          "maximum_bits": 0,
+          "operation_cap": 100000,
+          "refused": 0,
+          "returned": 0,
+          "validated": 0
+        },
+        "case": "cap_limit",
+        "expected_code": "cap",
+        "expected_type": "AdmissionError",
+        "matches": true,
+        "unexpected_return": null
+      }
+    ],
+    "resource_refusals": [
+      {
+        "actual_code": "operation_cap",
+        "actual_message": "Exact operation quota exhausted before operation",
+        "actual_type": "ResourceFailure",
+        "arithmetic": {
+          "entered": 1,
+          "input_bit_cap": 256,
+          "intermediate_bit_cap": 4096,
+          "last_operation": "input_fraction",
+          "maximum_bits": 2,
+          "operation_cap": 1,
+          "refused": 1,
+          "returned": 1,
+          "validated": 1
+        },
+        "case": "operation_cap",
+        "counts_match": true,
+        "expected_code": "operation_cap",
+        "expected_counts": {
+          "entered": 1,
+          "refused": 1,
+          "returned": 1,
+          "validated": 1
+        },
+        "expected_type": "ResourceFailure",
+        "matches": true,
+        "unexpected_return": null
+      },
+      {
+        "actual_code": "intermediate_bits",
+        "actual_message": "Returned exact result exceeds the bit cap",
+        "actual_type": "ResourceFailure",
+        "arithmetic": {
+          "entered": 18,
+          "input_bit_cap": 256,
+          "intermediate_bit_cap": 4096,
+          "last_operation": "multiply",
+          "maximum_bits": 4336,
+          "operation_cap": 100000,
+          "refused": 0,
+          "returned": 18,
+          "validated": 17
+        },
+        "case": "intermediate_bits",
+        "counts_match": true,
+        "expected_code": "intermediate_bits",
+        "expected_counts": {
+          "entered": 18,
+          "maximum_bits": 4336,
+          "returned": 18,
+          "validated": 17
+        },
+        "expected_type": "ResourceFailure",
+        "matches": true,
+        "unexpected_return": null
+      },
+      {
+        "actual_code": "deadline",
+        "actual_message": "Cooperative arithmetic deadline reached before operation",
+        "actual_type": "ResourceFailure",
+        "arithmetic": {
+          "entered": 0,
+          "input_bit_cap": 256,
+          "intermediate_bit_cap": 4096,
+          "last_operation": null,
+          "maximum_bits": 0,
+          "operation_cap": 100000,
+          "refused": 1,
+          "returned": 0,
+          "validated": 0
+        },
+        "case": "expired_deadline",
+        "counts_match": true,
+        "expected_code": "deadline",
+        "expected_counts": {
+          "entered": 0,
+          "refused": 1,
+          "returned": 0,
+          "validated": 0
+        },
+        "expected_type": "ResourceFailure",
+        "matches": true,
+        "unexpected_return": null
+      },
+      {
+        "actual_code": "input_bytes",
+        "actual_message": "Input JSON exceeds the frozen byte cap",
+        "actual_type": "AdmissionError",
+        "arithmetic": {
+          "entered": 0,
+          "input_bit_cap": 256,
+          "intermediate_bit_cap": 4096,
+          "last_operation": null,
+          "maximum_bits": 0,
+          "operation_cap": 100000,
+          "refused": 0,
+          "returned": 0,
+          "validated": 0
+        },
+        "case": "input_bytes",
+        "counts_match": true,
+        "expected_code": "input_bytes",
+        "expected_counts": {
+          "entered": 0,
+          "returned": 0,
+          "validated": 0
+        },
+        "expected_type": "AdmissionError",
+        "matches": true,
+        "unexpected_return": null
+      }
+    ]
+  },
+  "runtime_ns": 320881939,
+  "scope": "fixed synthetic exact numeric LP only; no population or native-model claim",
+  "source_manifest_sha256": "f856cc7473bf81447795c483da638eac1c77b46717236548ba3c6eafdf10e880",
+  "status": "passed"
+}

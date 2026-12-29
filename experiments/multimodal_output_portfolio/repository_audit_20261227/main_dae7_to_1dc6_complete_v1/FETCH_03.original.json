@@ -1,0 +1,210 @@
+[
+  {
+    "status": "fulfilled",
+    "value": {
+      "path": "research/wsp_continuation_20261226_29b5/common_policy_attainment/attainment/UPPER_SCOPE_REVIEW.public.json",
+      "entry": {
+        "path": "common_policy_attainment/attainment/UPPER_SCOPE_REVIEW.public.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "36434199783539d67447f50401124dc1ff0fbf77",
+        "size": 901,
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/36434199783539d67447f50401124dc1ff0fbf77"
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "content": "{\n  \"CPU_seconds\": 0.253209431,\n  \"completed\": true,\n  \"inherited_DP_values_independently_repriced\": false,\n  \"laws\": {\n    \"independent\": {\n      \"all_loss_atoms\": 462,\n      \"global_upper_aggregation_exact\": true,\n      \"objective_nonnegative_multiplier_vectors\": 462,\n      \"phase_nonnegative_sum_le1_vectors\": 261,\n      \"saved_eta_unique_sorted_complete\": true,\n      \"strict_negative_phase_rows\": 261\n    },\n    \"learned\": {\n      \"all_loss_atoms\": 462,\n      \"global_upper_aggregation_exact\": true,\n      \"objective_nonnegative_multiplier_vectors\": 462,\n      \"phase_nonnegative_sum_le1_vectors\": 263,\n      \"saved_eta_unique_sorted_complete\": true,\n      \"strict_negative_phase_rows\": 261\n    }\n  },\n  \"new_DP_LP_PMF_Actor_worlds\": 0,\n  \"source\": {\n    \"bytes\": 3543,\n    \"sha256\": \"2cf3da4d5a1695821c33fb41d91657e4ccb8cf9cc0e5d7c19cfdee183a198229\"\n  },\n  \"wall_seconds\": 0.5782015490003687\n}\n"
+        },
+        "isError": false
+      }
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "path": "research/wsp_continuation_20261226_29b5/common_policy_attainment/attainment/check_saved_upper_scope.py",
+      "entry": {
+        "path": "common_policy_attainment/attainment/check_saved_upper_scope.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "98158757d24510dff1addba942a9758e2e163315",
+        "size": 3543,
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/98158757d24510dff1addba942a9758e2e163315"
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "content": "\"\"\"Check saved loss-knot coverage and multiplier domains, no DP repricing.\"\"\"\nfrom pathlib import Path\nfrom fractions import Fraction as F\nimport argparse,gzip,hashlib,json,time,zipfile\n\ndef pin(b):return {'bytes':len(b),'sha256':hashlib.sha256(b).hexdigest()}\ndef frac(x):return F(x['exact']) if isinstance(x,dict) else F(x)\ndef main():\n    ap=argparse.ArgumentParser();ap.add_argument('--base',required=True);a=ap.parse_args();base=Path(a.base);cpu=time.process_time();t=time.monotonic()\n    ar=base/'Hepta_Neuron_Four_Constraint_NDU_20261222_a467.private.zip';assert pin(ar.read_bytes())=={'bytes':815329,'sha256':'04aae6836213f92114f61bf64477b7db0946f6ace892beabf4fe81ce02b5a18c'}\n    ip=base/'inventory_v1/run_v1/INVENTORY.private.json';assert pin(ip.read_bytes())=={'bytes':219748,'sha256':'6e287c5207f99f720ed4878aafd5c904d79f60c05294caa48971594fc09fdcd3'};inventory=json.loads(ip.read_bytes())\n    results={}\n    with zipfile.ZipFile(ar) as z:\n        manifest=json.loads(z.read('MANIFEST.json'))\n        def load(n):\n            raw=z.read(n);assert pin(raw)==manifest[n];return json.loads(gzip.decompress(raw) if n.endswith('.gz') else raw)\n        worlds={w:load('inputs/'+w+'/world.json.gz') for w in ('development_000','development_001')}\n        for law in ('learned','independent'):\n            knots=set()\n            for name,w in worlds.items():\n                for i,fee_text in inventory[name]['fee_nodes']:\n                    fee=F(fee_text);p=F(w['raw_laws'][law]['posterior'][i]);assert 0<=p<=1\n                    if w['masks'][i][0]:knots.add(fee)\n                    for act in (4,5):\n                        if not w['masks'][i][act]:continue\n                        good=p if act==5 else 1-p\n                        if good:knots.add(fee-1)\n                        if good<1:knots.add(fee+1)\n            r=load('results/'+law+'_k1_c1/RESULT.json')['result'];etas=[frac(row['eta']) for row in r['eta_bounds']];assert len(etas)==len(set(etas))==462 and etas==sorted(knots)\n            phase_multipliers=0;objective_multipliers=0;negative=0\n            for row in r['eta_bounds']:\n                lm=list(map(frac,row['objective_lam']));assert len(lm)==4 and all(x>=0 for x in lm);objective_multipliers+=1\n                for event in row['phase']:\n                    if 'lam' in event:\n                        lm=list(map(frac,event['lam']));assert len(lm)==4 and all(x>=0 for x in lm) and sum(lm)<=1;phase_multipliers+=1\n                    if 'upper' in event and frac(event['upper'])<0:negative+=1\n                if row['excluded']:assert any('upper' in e and frac(e['upper'])<0 for e in row['phase'])\n            assert max(frac(row['upper']) for row in r['eta_bounds'] if not row['excluded'])==frac(r['upper'])\n            results[law]={'all_loss_atoms':len(knots),'saved_eta_unique_sorted_complete':True,'objective_nonnegative_multiplier_vectors':objective_multipliers,'phase_nonnegative_sum_le1_vectors':phase_multipliers,'strict_negative_phase_rows':negative,'global_upper_aggregation_exact':True}\n    report={'completed':True,'laws':results,'new_DP_LP_PMF_Actor_worlds':0,'inherited_DP_values_independently_repriced':False,'CPU_seconds':time.process_time()-cpu,'wall_seconds':time.monotonic()-t,'source':pin(Path(__file__).read_bytes())}\n    out=base/'attainment_v1/UPPER_SCOPE_REVIEW.public.json';assert not out.exists();out.write_text(json.dumps(report,sort_keys=True,indent=2)+'\\n');print(json.dumps({'output':pin(out.read_bytes()),'CPU_seconds':report['CPU_seconds']}))\nif __name__=='__main__':main()\n"
+        },
+        "isError": false
+      }
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "path": "research/wsp_continuation_20261226_29b5/common_policy_attainment/attainment/process_v1/PROCESS_COST.public.json",
+      "entry": {
+        "path": "common_policy_attainment/attainment/process_v1/PROCESS_COST.public.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "41e8b1ba0b07325bd53807d75e19bdff7cf324c9",
+        "size": 141,
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/41e8b1ba0b07325bd53807d75e19bdff7cf324c9"
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "content": "{\n  \"exit_code\": 0,\n  \"timed_out\": false,\n  \"whole_child_CPU_seconds\": 0.696055,\n  \"wall_seconds\": 0.7170709910024016,\n  \"completed\": true\n}\n"
+        },
+        "isError": false
+      }
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "path": "research/wsp_continuation_20261226_29b5/common_policy_attainment/attainment/readback.py",
+      "entry": {
+        "path": "common_policy_attainment/attainment/readback.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6096eb14b445e867e9b4d19b1748595248b99781",
+        "size": 10699,
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/6096eb14b445e867e9b4d19b1748595248b99781"
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "content": "\"\"\"Exact arithmetic corollary from archived finite-model results, no solver.\"\"\"\nfrom pathlib import Path\nfrom fractions import Fraction as F\nfrom collections import defaultdict\nimport argparse,copy,gzip,hashlib,json,resource,signal,time,traceback,zipfile\nimport common_policy as cp\n\ndef need(ok,why):\n    if not ok:raise ValueError(why)\ndef pin(b):return {'bytes':len(b),'sha256':hashlib.sha256(b).hexdigest()}\ndef f(x):return F(x['exact']) if isinstance(x,dict) else F(x)\ndef exact(x):return {'exact':str(x),'display':float(x)}\ndef cvar(d,tau):\n    need(sum(d.values())==1 and all(p>=0 for p in d.values()),'PMF')\n    left,total=tau,F(0)\n    for r,p in sorted(d.items()):\n        v=min(left,p);left-=v;total-=v*r\n        if not left:break\n    need(left==0,'tail');return total/tau\ndef decode_pmf(d):return {F(r):f(p) for r,p in d.items()}\n\ndef main():\n    p=argparse.ArgumentParser();p.add_argument('--archive',required=True);p.add_argument('--inventory',required=True);p.add_argument('--output',required=True);a=p.parse_args()\n    cpu=time.process_time();wall=time.monotonic();here=Path(__file__).resolve().parent;pr=json.loads((here/'PROTOCOL.public.json').read_bytes());out=Path(a.output);out.mkdir(exist_ok=False)\n    resource.setrlimit(resource.RLIMIT_CPU,(15,16));resource.setrlimit(resource.RLIMIT_FSIZE,(1<<20,1<<20))\n    def alarm(*unused):raise TimeoutError('wall cap')\n    signal.signal(signal.SIGALRM,alarm);signal.alarm(30);r={'completed':False}\n    try:\n        raw=Path(a.archive).read_bytes();need(pin(raw)['sha256']==pr['archive_sha256'],'archive pin');invraw=Path(a.inventory).read_bytes();need(pin(invraw)['sha256']==pr['inventory_result_sha256'],'inventory pin');inv=json.loads(invraw);need(inv['completed'],'inventory completed')\n        privraw=(Path(a.inventory).parent/'INVENTORY.private.json').read_bytes();need(pin(privraw)==inv['private_inventory'],'private inventory pin');private=json.loads(privraw)\n        with zipfile.ZipFile(Path(a.archive)) as z:\n            manifest=json.loads(z.read('MANIFEST.json'))\n            def load(name):\n                b=z.read(name);need(pin(b)==manifest[name],'member '+name);return json.loads(gzip.decompress(b) if name.endswith('.gz') else b)\n            old=load('PROTOCOL.json');need(old['world_weights']==pr['world_weights'] and old['constraints']==['mean>=parent_mean','completion>=parent_completion','calls<=parent_calls','pooled_loss_CVaR<=parent_pooled_loss_CVaR'],'old constraints')\n            need(old['tail']==pr['risk_tail'] and old['development_cases']==pr['worlds'],'old risk and context mixture')\n            source=load('results/learned_k2_c1/RESULT.json');need(source['completed'] and len(source['result']['best_columns'])==1,'existing deterministic immediate policy');policy=source['result']['best_columns'][0]['policies'];actions=[row[0] for row in policy];need(actions==[4,5],'fixed inherited root choices')\n            policy_sha=hashlib.sha256(bytes(a for row in policy for a in row)).hexdigest();saved=next(x for x in inv['saved_policy_summary'] if x['policy_sha256']==policy_sha);need(saved['complete_observation_alias_conflicts']==saved['complete_primitive_alias_conflicts']==0,'saved map aliases')\n            worlds=[load('inputs/'+name+'/world.json.gz') for name in pr['worlds']];bindings=[];groups=defaultdict(list);offset=0\n            for name,w,action in zip(pr['worlds'],worlds,actions):\n                root=w['root'];encoded=cp.primitive_bytes(w['public'],w['states'][root],w['masks'][root]);bindings.append((encoded,action))\n                for j,(i,fee) in enumerate(private[name]['fee_nodes']):groups[cp.primitive_bytes(w['public'],w['states'][i],w['masks'][i])].append(offset+j)\n                offset+=len(private[name]['fee_nodes'])\n            need(bindings[0][0]!=bindings[1][0] and len(groups)==inv['primitive_input_classes']==507,'common primitive identity')\n            for pol in private['saved_policies'].values():need(all(len({pol['actions'][i] for i in idx})==1 for idx in groups.values()),'saved full primitive equal-action')\n            policy_function_checks=0\n            for name,w,act in zip(pr['worlds'],worlds,actions):\n                root=w['root'];parent_bytes=z.read('inputs/'+name+'/e6_actions.bin');need(pin(parent_bytes)==manifest['inputs/'+name+'/e6_actions.bin'],'parent actions')\n                need(cp.select(w['public'],w['states'][root],w['masks'][root],bindings,parent_bytes[root])==act,'common action');policy_function_checks+=1\n                p2=copy.deepcopy(w['public']);p2['id']='ignored-id';p2['packets']=['ignored']*6;p2['packet_sha256']=['0'*64]*6;p2['law']='ignored-law';p2['hidden_endpoint']='ignored'\n                need(cp.select(p2,w['states'][root],w['masks'][root],bindings,parent_bytes[root])==act,'no metadata law or endpoint read');policy_function_checks+=1\n                for i,state in enumerate(w['states']):\n                    if state['tick']>0:need(cp.select(w['public'],state,w['masks'][i],bindings,parent_bytes[i])==parent_bytes[i],'nonroot parent fallback');policy_function_checks+=1\n            weights=list(map(F,pr['world_weights']));tau=F(pr['risk_tail']);k=F(pr['risk_price']);cost=F(pr['inclusive_call_price']);laws={};gains=[];uppers=[];phase_counts={}\n            for lname in pr['laws']:\n                pooled=defaultdict(F);atoms=[]\n                for w,weight,action in zip(worlds,weights,actions):\n                    state=w['states'][w['root']];need(state['tick']==0 and state['charges']==0 and w['masks'][w['root']][action],'zero-fee legal root');positive=F(w['raw_laws'][lname]['posterior'][w['root']]);good=positive if action==5 else 1-positive\n                    d={F(1):good,F(-1):1-good};atoms.append({str(x):str(y) for x,y in d.items()})\n                    for payoff,mass in d.items():pooled[payoff]+=weight*mass\n                saved=load('results/'+lname+'_k2_c1/RESULT.json');need(dict(pooled)==decode_pmf(saved['result']['best']['pmf']),'same saved terminal PMF')\n                original=load('results/'+lname+'_k1_c1/RESULT.json');job=original['job'];need(original['completed'],'old upper completed')\n                need(job in old['jobs'] and job['law']==lname and job['id']==lname+'_k1_c1' and F(job['kappa'])==k and F(job['call_cost'])==cost,'actual old objective coefficients')\n                rr=original['result'];par=rr['parent'];pd=decode_pmf(par['pmf']);mean=sum(x*y for x,y in pooled.items());risk=cvar(pooled,tau);calls=F(1);complete=F(1);pm=sum(x*y for x,y in pd.items());risk0=cvar(pd,tau);calls0=f(par['calls']);comp0=f(par['completion']);need(pm==f(par['mean']) and risk0==f(rr['risk_cap']),'saved parent metrics')\n                checks=[mean>=pm,risk<=risk0,calls<=calls0,complete>=comp0];need(all(checks),'four own-law constraints')\n                parent_j=pm-k*risk0-cost*calls0;j=mean-k*risk-cost*calls;gain=j-parent_j\n                active=[];excluded=0\n                for row in rr['eta_bounds']:\n                    if row['excluded']:\n                        need(any('upper' in q and f(q['upper'])<0 for q in row['phase']),'saved negative exclusion');excluded+=1\n                    else:active.append(f(row['upper']))\n                upper=f(rr['upper']);need(active and max(active)==upper and len(rr['eta_bounds'])==rr['knots']==462 and rr['open_phase_thresholds']==0,'saved full-eta upper aggregation');need(upper>=j,'attained policy within inherited bound')\n                need(f(rr['lower'])<=upper and f(rr['gap'])==upper-f(rr['lower']),'stored gap')\n                phase_counts[lname]={'saved_thresholds':len(rr['eta_bounds']),'saved_excluded_thresholds':excluded,'active_thresholds':len(active)}\n                laws[lname]={'old_job':job,'parent':{key:exact(v) for key,v in {'mean':pm,'CVaR95':risk0,'calls':calls0,'completion':comp0,'J':parent_j}.items()},'common_policy':{key:exact(v) for key,v in {'mean':mean,'CVaR95':risk,'calls':calls,'completion':complete,'J':j}.items()},'improvements':{key:exact(v) for key,v in {'mean':mean-pm,'risk':risk0-risk,'calls':calls0-calls,'completion':complete-comp0,'J':gain}.items()},'inherited_absolute_J_upper':exact(upper),'inherited_relative_J_upper':exact(upper-parent_j),'all_four_constraints':True,'root_atom_PMFS':atoms,'pooled_PMF':{str(x):str(y) for x,y in pooled.items()},'saved_result_identity':manifest['results/'+lname+'_k1_c1/RESULT.json']};gains.append(gain);uppers.append(upper-parent_j)\n            lower=min(gains);upper=min(uppers);need(lower==upper,'common robust improvement exact closure')\n            bind_raw=(json.dumps({'entries':[{'primitive_bytes_hex':encoded.hex(),'action':act} for encoded,act in bindings],'runtime_reads_law_or_endpoint':False,'full_byte_equality':True},sort_keys=True,indent=2)+'\\n').encode();(out/'ROOT_BINDINGS.private.json').write_bytes(bind_raw)\n            r.update(completed=True,common_policy_existing_map_sha256=policy_sha,root_actions=actions,root_bindings=pin(bind_raw),primitive_classes=len(groups),policy_function_evaluations=policy_function_checks,saved_policy_alias_checks=len(private['saved_policies'])*len(groups),laws=laws,saved_upper_record_checks=phase_counts,robust_minimum_own_parent_J_improvement={'lower':exact(lower),'upper':exact(upper),'gap':'0'},scope='two fixed equal-weight development worlds; exact frozen finite laws; shared observable deterministic policy; inherited single-law global upper',unrestricted_absolute_or_weighted_J_optimum_claim=False,neural_weight_realizability_proved=False,population_generalization=False,all_world_implementation_proof=False,independent_repricing_of_old_upper=False,new_Actor_represent=0,new_world_entropy=0,new_LP_MILP_valueDP=0,new_graph_PMF_propagations=0,root_terminal_atom_distributions_formed=4,two_world_terminal_mixtures=2,inherited_upper_source_files={name:manifest[name] for name in ['PROTOCOL.json','THEORY.md','risk_cap.py','constrained.py','oracle.py','pinned_value_core.py']})\n    except BaseException as e:r['failure']={'type':type(e).__name__,'message':str(e),'traceback':traceback.format_exc()}\n    finally:\n        signal.alarm(0);r.update(CPU_seconds=time.process_time()-cpu,wall_seconds=time.monotonic()-wall,maxrss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,source=pin(Path(__file__).read_bytes()),policy_source=pin((here/'common_policy.py').read_bytes()),protocol=pin((here/'PROTOCOL.public.json').read_bytes()));b=(json.dumps(r,sort_keys=True,indent=2)+'\\n').encode();need(len(b)+sum(x.stat().st_size for x in out.iterdir())<1<<20,'output limit');(out/'RESULT.private.json').write_bytes(b)\n    print(json.dumps({'completed':r['completed'],'result':pin(b),'CPU_seconds':r['CPU_seconds']}))\n    if not r['completed']:raise SystemExit(1)\nif __name__=='__main__':main()\n"
+        },
+        "isError": false
+      }
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "path": "research/wsp_continuation_20261226_29b5/common_policy_attainment/independent_review/PUBLIC_MANIFEST.json",
+      "entry": {
+        "path": "common_policy_attainment/independent_review/PUBLIC_MANIFEST.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b2ecc541d1bf66a2b96422ac970b2643b289e525",
+        "size": 490,
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/b2ecc541d1bf66a2b96422ac970b2643b289e525"
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "content": "{\n  \"files\": {\n    \"REVIEW.public.json\": {\n      \"bytes\": 3780,\n      \"sha256\": \"11b9751d2a6f9d69330d211b9bf8ad8468548675bd446cdb76eb5125f016a0fd\"\n    },\n    \"REVIEW_ZH.md\": {\n      \"bytes\": 3887,\n      \"sha256\": \"02091559b741a270e4949f8a1895dcad296b6743bd55f8ad7dd788bcc4b81677\"\n    },\n    \"review_common_attainment.py\": {\n      \"bytes\": 10673,\n      \"sha256\": \"9e5b6dcdf0907e2b124ca31ca759f8ee4fe175f10b8625e26956296dc8d995f1\"\n    }\n  },\n  \"schema\": \"hepta.wsp.public-file-manifest.v1\"\n}\n"
+        },
+        "isError": false
+      }
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "path": "research/wsp_continuation_20261226_29b5/common_policy_attainment/independent_review/REVIEW.public.json",
+      "entry": {
+        "path": "common_policy_attainment/independent_review/REVIEW.public.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "3b891264d00bb465d187f5898ed51c2e94e2d43b",
+        "size": 3780,
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/3b891264d00bb465d187f5898ed51c2e94e2d43b"
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "content": "{\n  \"CPU_seconds\": 0.118150059,\n  \"absolute_maximin_interval_only\": {\n    \"closed\": false,\n    \"feasible_lower\": \"-12139376637276373/225179981368524800\",\n    \"gap\": \"7737857898326767183739/70065458303986785706835968\",\n    \"inherited_upper\": \"-94236682559378950038542517/1751636457599669642670899200\"\n  },\n  \"cost_scope\": \"Inclusive task decisions, not all implementation compute.\",\n  \"laws\": {\n    \"independent\": {\n      \"J_improvement\": \"729583139634020387/7205759403792793600\",\n      \"absolute_J\": \"-2295064156387887/56294995342131200\",\n      \"active_upper_records\": 201,\n      \"all_four_constraints\": true,\n      \"inherited_absolute_upper\": \"-2295064156387887/56294995342131200\",\n      \"inherited_relative_upper\": \"729583139634020387/7205759403792793600\",\n      \"job\": {\n        \"call_cost\": \"1/100\",\n        \"id\": \"independent_k1_c1\",\n        \"kappa\": \"1/4\",\n        \"law\": \"independent\"\n      },\n      \"parent_J\": \"-1023351351651669923/7205759403792793600\",\n      \"phase_multiplier_domains_checked\": 261,\n      \"strict_negative_exclusions\": 261,\n      \"terminal_loss_knots_matched\": 462,\n      \"upper_not_repriced\": true\n    },\n    \"learned\": {\n      \"J_improvement\": \"729583139634020387/7205759403792793600\",\n      \"absolute_J\": \"-12139376637276373/225179981368524800\",\n      \"active_upper_records\": 201,\n      \"all_four_constraints\": true,\n      \"inherited_absolute_upper\": \"-94236682559378950038542517/1751636457599669642670899200\",\n      \"inherited_relative_upper\": \"710186551117698916032462781/7006545830398678570683596800\",\n      \"job\": {\n        \"call_cost\": \"1/100\",\n        \"id\": \"learned_k1_c1\",\n        \"kappa\": \"1/4\",\n        \"law\": \"learned\"\n      },\n      \"parent_J\": \"-1118043192026864323/7205759403792793600\",\n      \"phase_multiplier_domains_checked\": 263,\n      \"strict_negative_exclusions\": 261,\n      \"terminal_loss_knots_matched\": 462,\n      \"upper_not_repriced\": true\n    }\n  },\n  \"new_LP_DP_optimizations\": 0,\n  \"new_graph_PMF_propagations\": 0,\n  \"new_model_calls\": 0,\n  \"new_native_calls\": 0,\n  \"new_random_draws\": 0,\n  \"new_worlds\": 0,\n  \"observable_root_bindings_reconstructed\": 2,\n  \"ok\": true,\n  \"old_eta1_scope\": \"Different one-world problem with own SUBMIT_0 baselines and fixed hinges.\",\n  \"original_archive\": {\n    \"bytes\": 815329,\n    \"sha256\": \"04aae6836213f92114f61bf64477b7db0946f6ace892beabf4fe81ce02b5a18c\"\n  },\n  \"original_payload_files_verified\": 73,\n  \"policy_scope\": \"One observable lookup on two already seen equal-weight contexts with parent fallback; no neural weight or population theorem.\",\n  \"producer_result\": {\n    \"bytes\": 8331,\n    \"sha256\": \"61e9f0060a87f5ab9205a3e7755202cf1926a7564b5bc5f25afad7e441652054\"\n  },\n  \"producer_whole_child_CPU_seconds\": 0.696055,\n  \"producer_whole_child_wall_seconds\": 0.7170709910024016,\n  \"quality_alpha\": 0,\n  \"relative_maximin\": {\n    \"gap\": \"0\",\n    \"lower\": \"729583139634020387/7205759403792793600\",\n    \"upper\": \"729583139634020387/7205759403792793600\"\n  },\n  \"review_source\": {\n    \"bytes\": 10673,\n    \"sha256\": \"9e5b6dcdf0907e2b124ca31ca759f8ee4fe175f10b8625e26956296dc8d995f1\"\n  },\n  \"schema\": \"hepta.common-relative-ndu-independent-review.v1\",\n  \"source_pins\": {\n    \"PROTOCOL.public.json\": {\n      \"bytes\": 2094,\n      \"sha256\": \"261fb6722ec0eb4523a22f0e4f43612b1565809c18ce9bf96f488112f7f3cbb2\"\n    },\n    \"common_policy.py\": {\n      \"bytes\": 2003,\n      \"sha256\": \"8c6ee43e9fb00dce2fc9bc71f36795fcdc1a24d739c3d377f399c5607be728b4\"\n    },\n    \"readback.py\": {\n      \"bytes\": 10699,\n      \"sha256\": \"5c53cfef836b9ec7eb3c2b83d7036751fe7125cd15097f4f0a8035d7da7146f2\"\n    }\n  },\n  \"upper_scope\": \"Inherited original per-law finite-graph upper; exact aggregation, multiplier domains and terminal-support coverage rechecked, no DP repricing.\",\n  \"wall_seconds\": 0.11815560900140554\n}\n"
+        },
+        "isError": false
+      }
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "path": "research/wsp_continuation_20261226_29b5/common_policy_attainment/independent_review/REVIEW_ZH.md",
+      "entry": {
+        "path": "common_policy_attainment/independent_review/REVIEW_ZH.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "315f0d9cc85e9e476b08c8fb6663ca766fa688b5",
+        "size": 3887,
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/315f0d9cc85e9e476b08c8fb6663ca766fa688b5"
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "content": "# 共同两 law 稳健增益：独立审查\n\n已读本轮完整协议、共同选择器、复核器及数学稿，也读了原四约束全阈值理论和上界代码、旧单世界固定 η=1 的结果与补充。未发现阻断当前有限模型推论的数学或目标角色错误。另用不导入生产者模块的独立 Fraction 程序重新核算；原 73 个归档 payload、全部系数绑定、根可观察字节及两 law 分数一致。此次 CPU 0.118150059 秒，0 模型、0 native、0 世界、0 优化器/价值 DP、0 全图 PMF 传播。\n\n## 目标、基线和上界确实对应\n\n使用的旧任务为 learned_k1_c1 与 independent_k1_c1；实际 κ=1/4、c=1/100，k1 并不是 κ=1。风险尾质量为 1/20，两固定开发上下文先以各 1/2 混合，再算总体 CVaR。原父策略的 J 按各自 law 的父 PMF 计算，不能共用一条父值。\n\n设 B_l 为 law l 的原父 J，U_l 为其原四约束、全部终末损失阈值问题的上界。对原有限模型内任一共同可观察可行策略 π，原单 law 策略类是更大类，故 J_l(π)≤U_l。因此 min_l(J_l(π)−B_l)≤min_l(U_l−B_l)。\n\n同一个固定根查表函数在两个可观察上下文分别选择 4、5；两 law 均满足均值、完成率、调用数和 pooled CVaR 四约束。其两条相对父增益恰好相同，并达到 independent 一侧继承上界：\n\n`729583139634020387 / 7205759403792793600`，约 `0.10125`。\n\n所以“共同策略的最坏相对父增益”上下界相等、gap=0 的推论成立。独立核算使用了原父 PMF 和四个已有根终末原子，没有重新搜索策略或把候选可行值冒充上界。原 learned_k2_c1 只提供已存在的候选动作表；其 κ=1 的旧目标值没有被误用到当前 κ=1/4 的定价。\n\n## 上界审到哪一层\n\n逐 law 从原费用增广节点、合法终末动作和相应 law 的保存后验重建终末损失支持，确认原 462 个 η 记录是完整且无遗漏的支持集合。两 law 各有 201 个 active 上界与 261 个严格负 Phase-I 排除；所有保存的目标乘子非负、Phase-I 乘子非负且和不超过 1，active 的最大值等于原全域 upper。\n\n这仍是对已经执行的旧上界证明链作继承和只读算术检查。没有重跑每个 DAG 定价，也没有独立重新验证每条 Bellman 不等式；完整上界的效力继续依赖原冻结图语义、完整策略域和已完成的精确定价证据。当前只读复核不把这些旧计算成本归零。\n\n## 可观察实现与不能扩大的结论\n\n两个根的完整 primitive 字节确实不同，ROOT_BINDINGS 与原 public/state/legal mask 的重建逐字一致。选择器没有接收环境律、后验、节点号或精确增广费用，未匹配根则保留父动作。输入 JSON 本身包含评估端点，但选择函数的参数和字段访问不消费这些端点；选择动作后才在复核器中用于计算已知有限模型的收益。\n\n这是两个已曝光上下文的控制函数。它不证明隐藏表示不存在额外数值碰撞，不证明 147/196 参数族能实现该查表，也不证明新市场或新上下文质量。1/2 是上下文评估频率，不是 law 的混合权重或策略随机抽签概率。原 N 计的是含末次提交的任务决策数，尚未计价完整实现的辅助计算。\n\n绝对 J 的 max-min 目标仍仅有一个非零区间。由当前可行策略得下界约 −0.0539096617892；继承上界约 −0.0537992242343，间隙约 0.000110437554904。不能把相对父目标的 gap=0 写成该绝对目标也最优。两 law 的任意加权目标同样不由当前等式证明。\n\n旧 η=(1,1) 结果只针对另一单世界、相对各自根 SUBMIT_0 基线的固定 hinge 目标。这里是两个上下文的 pooled 原 E6 基线及全阈值四约束继承上界；本次既没有闭合也没有否定那个不同问题。\n"
+        },
+        "isError": false
+      }
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "path": "research/wsp_continuation_20261226_29b5/common_policy_attainment/independent_review/review_common_attainment.py",
+      "entry": {
+        "path": "common_policy_attainment/independent_review/review_common_attainment.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0e9c76606d1defc001ddc2df2b06993c40034117",
+        "size": 10673,
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/0e9c76606d1defc001ddc2df2b06993c40034117"
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "content": "\"\"\"Saved arithmetic/identity audit only; no study imports, model, DP or optimizer.\"\"\"\nimport argparse,gzip,hashlib,json,math,pathlib,struct,time,zipfile\nfrom fractions import Fraction as F\nEXPECTED={'PROTOCOL.public.json':'261fb6722ec0eb4523a22f0e4f43612b1565809c18ce9bf96f488112f7f3cbb2','readback.py':'5c53cfef836b9ec7eb3c2b83d7036751fe7125cd15097f4f0a8035d7da7146f2','common_policy.py':'8c6ee43e9fb00dce2fc9bc71f36795fcdc1a24d739c3d377f399c5607be728b4'}\ndef need(ok,msg):\n    if not ok:raise ValueError(msg)\ndef pin(b):return {'bytes':len(b),'sha256':hashlib.sha256(b).hexdigest()}\ndef f(x):return F(x['exact']) if isinstance(x,dict) else F(x)\ndef pmf(x):\n    p={F(k):f(v) for k,v in x.items()};need(sum(p.values())==1 and all(q>=0 for q in p.values()),'PMF');return p\ndef risk(p):\n    left,total=F(1,20),F(0)\n    for r,q in sorted(p.items()):\n        take=min(left,q);total-=r*take;left-=take\n        if not left:break\n    need(left==0,'tail mass');return 20*total\ndef typed(x):\n    if type(x) is float:\n        need(math.isfinite(x),'finite primitive');return ['f64',struct.pack('>d',x).hex()]\n    if type(x) in (str,int,bool) or x is None:return [type(x).__name__,x]\n    if type(x) in (tuple,list):return ['list',[typed(v) for v in x]]\n    need(type(x) is dict,'primitive type');return ['dict',[[k,typed(x[k])] for k in sorted(x)]]\ndef root_key(w):\n    p={k:w['public'][k] for k in ('duration','drive','prior_distance','reliability','read_price','read_delay','latency_price','repair_price','failure_probability')};s0=w['states'][w['root']]\n    need(w['root']==0 and s0['tick']==0 and s0['charges']==0 and s0['pending'] is None and s0['history']==[],'zero-fee root')\n    s={k:s0[k] for k in ('tick','budget','elapsed','charges','broken','last_symbol','last_reliability')};s.update(pending_present=False,pending_due_tick=None,observations=[])\n    return json.dumps(typed([p,s,w['masks'][0]]),separators=(',',':'),ensure_ascii=False).encode()\ndef run(study,archive,invdir):\n    cpu,wall=time.process_time(),time.monotonic();freeze=json.loads((study/'FREEZE.public.json').read_bytes())\n    for name,sha in EXPECTED.items():\n        q=pin((study/name).read_bytes());need(q['sha256']==sha and q==freeze['files'][name],'source freeze')\n    pr=json.loads((study/'PROTOCOL.public.json').read_bytes());actualraw=(study/'run_v1/RESULT.private.json').read_bytes();actual=json.loads(actualraw)\n    need(actual['completed'] is True,'producer complete')\n    for field,name in [('source','readback.py'),('policy_source','common_policy.py'),('protocol','PROTOCOL.public.json')]:need(actual[field]==freeze['files'][name],'executed source')\n    iraw=(invdir/'RESULT.public.json').read_bytes();need(pin(iraw)['sha256']==pr['inventory_result_sha256'],'inventory');inv=json.loads(iraw);raw=(invdir/'INVENTORY.private.json').read_bytes();need(pin(raw)==inv['private_inventory'],'inventory payload');ip=json.loads(raw)\n    araw=archive.read_bytes();need(pin(araw)['sha256']==pr['archive_sha256']=='04aae6836213f92114f61bf64477b7db0946f6ace892beabf4fe81ce02b5a18c','archive')\n    need(pr['worlds']==['development_000','development_001'] and pr['world_weights']==['1/2','1/2'] and (F(pr['risk_tail']),F(pr['risk_price']),F(pr['inclusive_call_price']))==(F(1,20),F(1,4),F(1,100)),'objective domain')\n    reports={};gains=[];relative_uppers=[];values=[];absolute_uppers=[]\n    with zipfile.ZipFile(archive) as z:\n        manifest=json.loads(z.read('MANIFEST.json'));need(len(manifest)==73 and set(z.namelist())==set(manifest)|{'MANIFEST.json'},'archive membership')\n        for name,q in manifest.items():need(pin(z.read(name))==q,'archive member')\n        def load(name):\n            b=z.read(name);return json.loads(gzip.decompress(b) if name.endswith('.gz') else b)\n        oldpr=load('PROTOCOL.json');need(oldpr['world_weights']==pr['world_weights'] and oldpr['tail']==pr['risk_tail'],'old mixture/tail')\n        worlds=[load('inputs/'+n+'/world.json.gz') for n in pr['worlds']];policy=load('results/learned_k2_c1/RESULT.json')['result']['best_columns'][0]['policies'];actions=[p[0] for p in policy]\n        need(actions==actual['root_actions']==[4,5] and hashlib.sha256(bytes(a for p in policy for a in p)).hexdigest()==actual['common_policy_existing_map_sha256'],'policy identity')\n        braw=(study/'run_v1/ROOT_BINDINGS.private.json').read_bytes();need(pin(braw)==actual['root_bindings'],'root binding identity');bindings=json.loads(braw);keys=[root_key(w) for w in worlds]\n        need(keys[0]!=keys[1] and bindings['entries']==[{'primitive_bytes_hex':k.hex(),'action':a} for k,a in zip(keys,actions)],'public root bindings')\n        for law in ('learned','independent'):\n            doc=load('results/'+law+'_k1_c1/RESULT.json');need(doc['completed'] is True and doc['job']=={'call_cost':'1/100','id':law+'_k1_c1','kappa':'1/4','law':law} and doc['job'] in oldpr['jobs'],'old coefficient case')\n            need(doc['protocol_sha256']==manifest['PROTOCOL.json']['sha256'],'old protocol pin');good=F(0);support=set()\n            for name,w,a in zip(pr['worlds'],worlds,actions):\n                need(w['masks'][0][a],'root action legal');p=F(w['raw_laws'][law]['posterior'][0]);need(0<=p<=1,'root posterior');good+=(p if a==5 else 1-p)/2\n                for i,fee in ip[name]['fee_nodes']:\n                    fee=F(fee);p=F(w['raw_laws'][law]['posterior'][i])\n                    for action in (0,4,5):\n                        if not w['masks'][i][action]:continue\n                        if action==0:support.add(fee);continue\n                        right=p if action==5 else 1-p\n                        if right:support.add(fee-1)\n                        if 1-right:support.add(fee+1)\n            terminal={F(-1):1-good,F(1):good};old=doc['result'];parent=pmf(old['parent']['pmf']);m=2*good-1;r=risk(terminal);m0=sum(x*p for x,p in parent.items());r0=risk(parent);n0=f(old['parent']['calls']);q0=f(old['parent']['completion'])\n            need(m0==f(old['parent']['mean']) and r0==f(old['risk_cap']) and m>=m0 and r<=r0 and 1<=n0 and 1>=q0,'four constraints/parent')\n            j=m-r/4-F(1,100);baseline=m0-r0/4-n0/100;gain=j-baseline;active=[];excluded=0;phase_rows=0\n            rows=old['eta_bounds'];need(len(rows)==old['knots']==462 and {f(row['eta']) for row in rows}==support and len(support)==462,'complete unique loss knots')\n            for row in rows:\n                lam=list(map(f,row['objective_lam']));need(len(lam)==4 and all(x>=0 for x in lam),'objective multiplier domain')\n                for phase in row['phase']:\n                    if 'lam' in phase:\n                        ls=list(map(f,phase['lam']));need(len(ls)==4 and all(x>=0 for x in ls) and sum(ls)<=1,'phase multiplier domain');phase_rows+=1\n                if row['excluded']:need(any('upper' in p and f(p['upper'])<0 for p in row['phase']),'strict negative exclusion');excluded+=1\n                else:active.append(f(row['upper']))\n            upper=max(active);need(upper==f(old['upper']) and upper>=j and excluded==old['excluded_thresholds'] and old['open_phase_thresholds']==0,'upper aggregation')\n            need(pmf(load('results/'+law+'_k2_c1/RESULT.json')['result']['best']['pmf'])==terminal,'old terminal PMF')\n            groups={'parent':{'mean':m0,'CVaR95':r0,'calls':n0,'completion':q0,'J':baseline},'common_policy':{'mean':m,'CVaR95':r,'calls':F(1),'completion':F(1),'J':j},'improvements':{'mean':m-m0,'risk':r0-r,'calls':n0-1,'completion':1-q0,'J':gain}}\n            for group,fields in groups.items():\n                for field,value in fields.items():need(value==f(actual['laws'][law][group][field]),'exact reported metric')\n            need(upper==f(actual['laws'][law]['inherited_absolute_J_upper']) and upper-baseline==f(actual['laws'][law]['inherited_relative_J_upper']),'upper role')\n            reports[law]={'job':doc['job'],'absolute_J':str(j),'parent_J':str(baseline),'J_improvement':str(gain),'inherited_absolute_upper':str(upper),'inherited_relative_upper':str(upper-baseline),'all_four_constraints':True,'terminal_loss_knots_matched':len(support),'active_upper_records':len(active),'strict_negative_exclusions':excluded,'phase_multiplier_domains_checked':phase_rows,'upper_not_repriced':True};gains.append(gain);relative_uppers.append(upper-baseline);values.append(j);absolute_uppers.append(upper)\n    low,up=min(gains),min(relative_uppers);need(low==up==F(729583139634020387,7205759403792793600),'relative maximin closure')\n    need(low==f(actual['robust_minimum_own_parent_J_improvement']['lower'])==f(actual['robust_minimum_own_parent_J_improvement']['upper']),'reported closure')\n    cost=json.loads((study/'process_v1/PROCESS_COST.public.json').read_bytes());need(cost['exit_code']==0 and cost['timed_out'] is False and cost['completed'] is True and 0<=cost['whole_child_CPU_seconds']<=15 and 0<=cost['wall_seconds']<=30,'whole process completion/budget')\n    return {'schema':'hepta.common-relative-ndu-independent-review.v1','ok':True,'review_source':pin(pathlib.Path(__file__).read_bytes()),'producer_result':pin(actualraw),'original_archive':pin(araw),'original_payload_files_verified':73,'source_pins':freeze['files'],'observable_root_bindings_reconstructed':2,'laws':reports,'relative_maximin':{'lower':str(low),'upper':str(up),'gap':'0'},'absolute_maximin_interval_only':{'feasible_lower':str(min(values)),'inherited_upper':str(min(absolute_uppers)),'gap':str(min(absolute_uppers)-min(values)),'closed':False},'upper_scope':'Inherited original per-law finite-graph upper; exact aggregation, multiplier domains and terminal-support coverage rechecked, no DP repricing.','policy_scope':'One observable lookup on two already seen equal-weight contexts with parent fallback; no neural weight or population theorem.','cost_scope':'Inclusive task decisions, not all implementation compute.','old_eta1_scope':'Different one-world problem with own SUBMIT_0 baselines and fixed hinges.','producer_whole_child_CPU_seconds':cost['whole_child_CPU_seconds'],'producer_whole_child_wall_seconds':cost['wall_seconds'],'new_model_calls':0,'new_native_calls':0,'new_worlds':0,'new_graph_PMF_propagations':0,'new_LP_DP_optimizations':0,'new_random_draws':0,'quality_alpha':0,'CPU_seconds':time.process_time()-cpu,'wall_seconds':time.monotonic()-wall}\nif __name__=='__main__':\n    p=argparse.ArgumentParser()\n    for field in ('study','archive','inventory','output'):p.add_argument('--'+field,type=pathlib.Path,required=True)\n    a=p.parse_args();r=run(a.study,a.archive,a.inventory)\n    with a.output.open('x') as s:s.write(json.dumps(r,indent=2,sort_keys=True)+'\\n')\n    print(json.dumps({'ok':r['ok'],'CPU_seconds':r['CPU_seconds'],'wall_seconds':r['wall_seconds']}))\n"
+        },
+        "isError": false
+      }
+    }
+  }
+]

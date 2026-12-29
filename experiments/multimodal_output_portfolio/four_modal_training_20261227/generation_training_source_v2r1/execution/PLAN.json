@@ -1,0 +1,48 @@
+{
+  "A_R_actual_normal_and_archives_required_before_private_transfer": true,
+  "automatic_stage_transition": false,
+  "independent_A_readback": {
+    "archive_bytes": 134217728,
+    "cpu_seconds_hard": 540,
+    "cpu_seconds_soft": 500,
+    "new_scientific_calls": 0,
+    "normal_seconds": 600,
+    "output": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/first_generation_readback_q1",
+    "raw_output_bytes": 67108864,
+    "separate_metadata_IO_not_in_A_plus_B_scientific_time": true,
+    "targets_read": 0,
+    "work_seconds": 480
+  },
+  "independent_zero_science_readback_stages": 1,
+  "root": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1",
+  "same_owner_same_physics_unchanged_source": true,
+  "schema": "ndu.modal4.execution-plan.v2",
+  "science_never_automatically_retried": true,
+  "scientific_stages": 2,
+  "source_manifest_sha256": "d0001b60af78ef8d1a6e1d873a191f8616f9c83ae0136856d89c3652263c2850",
+  "stages": {
+    "A": {
+      "child_wait_seconds": 780,
+      "cpu_seconds_hard": 700,
+      "cpu_seconds_soft": 650,
+      "minimum_free_disk_bytes": 25769803776,
+      "normal_seconds": 900,
+      "output": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/first_generation_q1",
+      "raw_total_bytes": 3758096384,
+      "science_archive_bytes": 4294967296,
+      "work_seconds": 600
+    },
+    "B": {
+      "child_wait_seconds": 1320,
+      "cpu_seconds_hard": 1300,
+      "cpu_seconds_soft": 1250,
+      "minimum_free_disk_bytes": 15032385536,
+      "normal_seconds": 1470,
+      "output": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/first_training_q1",
+      "raw_total_bytes": 5905580032,
+      "science_archive_bytes": 6442450944,
+      "work_seconds_before_subtracting_actual_A": 1200
+    }
+  },
+  "stream_bytes_each": 2097152
+}

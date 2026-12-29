@@ -1,0 +1,69 @@
+{
+  "schema": "hepta.hia.control-wall-v4.root-source-review.v1",
+  "prior_science_commit": "1cf2598d4d1d075938250a25dab40d488a8ad955",
+  "prior_science_manifest_sha256": "a9ac23e7dce5d24c13a47f3af2e981f0ab1a03f69009ddc263c32b1027c3dea6",
+  "new_source_manifest_sha256": "4deb41e9de606383216cbf1cb4747663b16d2986e11df728529dd14828af77d3",
+  "review_scope": "Full 22226-byte amendment; complete changed profile/protocol/run/precheck and added failure/revision texts; 37 unchanged payloads matched to prior reviewed manifest and exact Git blobs.",
+  "source_payload_files": 44,
+  "unchanged_payload_files": 37,
+  "modified_payload_files": 4,
+  "added_payload_files": 3,
+  "removed_payload_files": 0,
+  "resource_changes": {
+    "context_ms": {
+      "old": 600000,
+      "new": 1200000
+    },
+    "native_ms": 30000,
+    "memory_bytes": 268435456,
+    "candidates": 1,
+    "model_tokens": 0,
+    "current_normal_tool_declared_max_context_ms": 86400000,
+    "changes_service_policy": false
+  },
+  "scientific_matrix": {
+    "unique_cases": 345,
+    "host_type_checks": 14,
+    "expected_native_calls": 690,
+    "expected_vm_calls": 690,
+    "repetitions": 1,
+    "warmup": 0,
+    "changed": false
+  },
+  "executor": {
+    "bytes": 8277,
+    "sha256": "8cac32d6c8a597e442841719a7d9eef04ec9ac23344cb3ec935ed4bd6817ecf8",
+    "changed": false
+  },
+  "identity_precheck": {
+    "old_v3_rejected": true,
+    "version_independent_fixture_names": true,
+    "planned_python_checks": 66,
+    "planned_same_executor_js_checks": 66,
+    "planned_namespace_checks": 20,
+    "planned_protocol_format_rejections": 11,
+    "execution_pending": true
+  },
+  "prior_failure": {
+    "original_worker_known_terminal": true,
+    "service_status": "E_HIA_BUDGET context",
+    "diagnostic_elapsed_seconds": 600.195827960968,
+    "utc_difference_is_not_independent_monotonic_native_timing": true,
+    "full_artifact_receipt_sha256": "6e827e9c625f82519a5dd4842036451bb7cd0ff46ed82a171bc3414f423a6499",
+    "original_archive_sha256": "802a46ba71a5a9462a60bfbd876c2df5f2d93d83cef9bcb8cb2938589862dac5",
+    "actual_evaluation_native_calls": null,
+    "actual_evaluation_vm_calls": null,
+    "external_costs": null
+  },
+  "execution_conditions": [
+    "Read back all 45 published source files and manifest.",
+    "Bind a separately reviewed adapter to the actual new scientific commit and manifest; no placeholder pin.",
+    "Run new pure identity and adapter guard checks and one unique real I/O qualification.",
+    "Fresh 345/14 preparation is counted; old proof and I/O are not reused.",
+    "Normal admission and original-key observation; no automatic changed-request retry after known failure.",
+    "Read actual claims and lowering before evaluation; supplementary archival follows terminal."
+  ],
+  "source_review_outcome": "ready_for_immutable_source_publication",
+  "new_scientific_executions_during_review": 0,
+  "original_goal_complete": false
+}

@@ -1,0 +1,83 @@
+{
+  "source_schema": "ndu.native-c0.numeric.v1",
+  "actual_backend": "independent Rust process; not HIA",
+  "python_source": {
+    "path": "provenance/samepoint58b6/native_c0_client.py",
+    "sha256": "1190eef338fe41929130711a5b1f99ce44930c4f865f40f8678dbce5b476f18c"
+  },
+  "linearize": {
+    "python_signature": "linearize(conditioning_digest,q,p,xm,xp,ym,yp)",
+    "input_f64": [
+      "q",
+      "p",
+      "xm",
+      "xp",
+      "ym",
+      "yp"
+    ],
+    "returned_f64": [
+      "mean_increment",
+      "mean_utility",
+      "covariance",
+      "cross_moment",
+      "z",
+      "normalized_weight_minus",
+      "normalized_weight_plus",
+      "maximum_weight",
+      "scaled_total_weight",
+      "normalization_residual",
+      "condition_estimate",
+      "increment_eigenvalue_lower_estimate",
+      "maximum_relative_residual"
+    ]
+  },
+  "vjp": {
+    "python_signature": "vjp(original_primal,mean_bar,z_bar)",
+    "retained_handle_binding": [
+      "same client/process",
+      "exact original issued primal",
+      "original request SHA",
+      "law digest",
+      "estimate digest"
+    ],
+    "returned_f64": [
+      "weight_minus",
+      "increment_minus",
+      "utility_minus",
+      "weight_plus",
+      "increment_plus",
+      "utility_plus",
+      "duration_seconds",
+      "maximum_relative_linear_residual"
+    ],
+    "multiple_vjps_per_primal_worker_supported": true
+  },
+  "state": {
+    "layout": "HCSNQ001/F64/boundary8-active8x40-age8x8-escape8",
+    "widths": [
+      8,
+      320,
+      64,
+      8
+    ],
+    "f64_words_per_row": 400,
+    "byte_length_per_row": 3200,
+    "local_preference_zero_tail_is_not_full_reverse": true
+  },
+  "minimum_same_numerical_path_primitives": [
+    "finite F64 bit load/store",
+    "add/sub/mul/div in original order",
+    "sqrt in retained scaled Cholesky path",
+    "abs/max/comparisons and finite/domain refusal",
+    "compensated sums and underflow-mass detection",
+    "retained factor solve and original residual diagnostics"
+  ],
+  "not_implemented_as_HIA": [
+    "all above F64 arithmetic and same-tape worker backend",
+    "tanh/cubic C0 driver",
+    "action/context exp/log CE and reverse",
+    "QVI full400 state and complete generation/reverse",
+    "original runtime producer/adoption/400-state ABI"
+  ],
+  "new_source_candidate_hia_numeric_calls": 0
+}

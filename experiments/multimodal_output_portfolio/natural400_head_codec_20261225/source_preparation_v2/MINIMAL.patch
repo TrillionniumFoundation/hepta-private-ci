@@ -1,0 +1,46 @@
+--- v1/science/RUN_FIRST_QUALIFICATION.md
++++ v2/science/RUN_FIRST_QUALIFICATION.md
+@@ -41,7 +41,7 @@
+ 
+ work105s 从 child 入口计，仅是协作门；child wait120s，外层入口deadline150s，正常 operator180s。这些不是硬实时文件系统保证。每次真实返回及错误在断言前保全；当前进程被强杀时以已有原事件为准，未知次数是 null，不填0或计划值。
+ 
+-记录器原 payload96MiB、4096文件、单数组16MiB；science ZIP64MiB、outer ZIP125MiB。cap 不允许删原件以凑尺寸，超限按失败保留。原 inner ZIP与全部 science 文件均纳入完整 outer ZIP，重复字节属于实际保全成本。
++记录器原 payload96MiB、4096文件、单数组16MiB；science ZIP96MiB、outer ZIP192MiB。cap 不允许删原件以凑尺寸，超限按失败保留。原 inner ZIP与全部 science 文件均纳入完整 outer ZIP，重复字节属于实际保全成本。
+ 
+ write_bytes/outer_support 采用既有完整写、fsync、读回、原始部分写保留及逐 ZIP 成员 SHA/CRC 验证。无共享可变 LAST 引用；每事件立即序列化成新文件，index只保留文件身份。primary error 与记录错误分开；归档失败仍返回失败，即便此前 RESULT 数值门通过。
+ 
+
+--- v1/science/SOURCE_MANIFEST.json
++++ v2/science/SOURCE_MANIFEST.json
+@@ -55,7 +55,7 @@
+     },
+     "RUN_FIRST_QUALIFICATION.md": {
+       "bytes": 4499,
+-      "sha256": "42bb0b31cb289d183c10dc097e065d2bf8d384dc35d643d2439bcb71c49321e6"
++      "sha256": "e534d0df473f374ee75091555581b4a70cafe591242749308225b1230df82220"
+     },
+     "natural400_records.py": {
+       "bytes": 7539,
+
+--- v1/executor/PLAN_FIXED.json
++++ v2/executor/PLAN_FIXED.json
+@@ -1,6 +1,6 @@
+ {
+   "schema": "hepta.natural400.head-codec-executor-plan.v1",
+-  "source_manifest": "41de326c7049cc0a7a14040777b5117fa33258eb079bad4469aec57f6ae659bd",
++  "source_manifest": "4f116f10d8d2746d45f3fddd09c9528f66fcbcaf55b8f0d3914df608d7edb4d4",
+   "python": "/usr/bin/python3.14",
+   "resources": {
+     "work_seconds": 105,
+
+--- v1/executor/EXECUTOR_MANIFEST.json
++++ v2/executor/EXECUTOR_MANIFEST.json
+@@ -19,7 +19,7 @@
+     },
+     "PLAN_FIXED.json": {
+       "bytes": 4553,
+-      "sha256": "f664b5469e263c1ec088217ccc7bbc6ac8259f09e4ff3f0303acb1260f963cbd"
++      "sha256": "52059468d55b140ac579b1f8dec9a7b33006aa3f5a48179b2cb54eb33ea6fb9a"
+     }
+   }
+ }

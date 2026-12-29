@@ -1,0 +1,127 @@
+{
+  "schema": "ndu.fixed-evaluator.coefficient-drift.contract.v2",
+  "status": "THEORY_AND_INTERFACE_DESIGN_ONLY_ROOT_REVIEW_PENDING",
+  "supersedes_v1_applicability": false,
+  "preserved_v1": {
+    "status": "NOT_PASSED_ROOT_APPLICABILITY_REVIEW",
+    "theory_sha256": "fcf0e38d904a757f1fc2df2e25f073eb675809b73157d15248f91b4fcf9bd087",
+    "contract_sha256": "52b40d078fdc1ddb49961b40752fc100809960ccd7de90c32052045314085d81",
+    "root_findings": [
+      "sqrt(p*q) is only the ideal unit-reference two-point increment identity; actual saved increment words require general positive delta_x",
+      "current node recursion is entropic CE, not an arithmetic pi mixture; prior Emit floor alone does not justify (1-pi_emit)*L"
+    ]
+  },
+  "source_commit": "e139aa0fad580285bd70b843691b594236b22029",
+  "source_files": [
+    {
+      "path": "/home/qian-qi/work/ndu-walsh-native-ndu-endpoint-29c21622-20261226-v1/source/vendor_c0/research/native_weighted_adapter.py",
+      "bytes": 11039,
+      "sha256": "8915865b13d071c65e08ba0b0fd895ef4b2593bb0fed2538508496cf50edb8f6",
+      "complete_read_and_text_sha_verified": true
+    },
+    {
+      "path": "/home/qian-qi/work/ndu-walsh-native-ndu-endpoint-29c21622-20261226-v1/source/vendor_c0/CALL_CHAIN_ZH.md",
+      "bytes": 8099,
+      "sha256": "23c31f31d8e56bc9503baffadfa33c3a87b00276144f34d73e8990f0b59ba596",
+      "complete_read_and_text_sha_verified": true
+    },
+    {
+      "path": "/home/qian-qi/work/ndu-walsh-native-ndu-endpoint-29c21622-20261226-v1/source/research/natural400_objective_walsh_native.py",
+      "bytes": 24327,
+      "sha256": "9190d807fbf31d48a98150d7cef11ff684f954d4beacd8ec917e30b0b844cea5",
+      "complete_read_and_text_sha_verified": true
+    }
+  ],
+  "actual_objective_scope": "qualification_only_independent_leaf_inputs; no actual-hard or Gaussian-proposal endpoint",
+  "per_owner_pair_must_share": [
+    "full tree/support and actual saved action log masses",
+    "positive raw event weights and their declared normalized real law",
+    "saved two-point increment words with positive delta_x",
+    "terminal values",
+    "fee values and placement",
+    "outer context log masses and eta"
+  ],
+  "native_word_real_law": {
+    "p_star": "w_plus/(w_minus+w_plus)",
+    "q_star": "w_minus/(w_minus+w_plus)",
+    "delta_x": "x_plus-x_minus>0",
+    "mean": "q_star*v_minus+p_star*v_plus",
+    "covariance": "p_star*q_star*delta_x^2",
+    "crossmoment": "p_star*q_star*delta_y*delta_x",
+    "Z": "delta_y/delta_x",
+    "ideal_only": "1/delta_x=sqrt(p_star*q_star) only for exact unit-reference increment construction",
+    "native_ieee_identity_claimed": false
+  },
+  "node_aggregation": {
+    "formula": "C_eta,ell(Q)=-log(sum(exp(ell_a-eta*Q_a)))/eta",
+    "actual_code": "S3 line 235: value, tilted = _ce(node.log_policy, action_values)",
+    "normalization": "Saved log masses are fixed within each pair; normalized-law profile and raw saved-log-mass profile are explicitly distinct",
+    "derivative": "omega_a(Q)=exp(ell_a-eta*Q_a)/sum_b exp(ell_b-eta*Q_b)",
+    "global_lipschitz_in_sup_norm": 1
+  },
+  "required_domain": [
+    "common convex child rectangle containing both recursive values and all mixed comparison points",
+    "all implicit roots and between-root segments bounded by U",
+    "F'_c and F'_reference >= d_min > 0",
+    "both child derivatives nonnegative throughout the full common rectangle",
+    "actual positive event mass and delta_x held fixed in the coefficient comparison"
+  ],
+  "child_derivatives": [
+    "(q_star+A*tau(Z)/delta_x)/D",
+    "(p_star-A*tau(Z)/delta_x)/D"
+  ],
+  "tau": "2*tanh(Z)*sech(Z)^2",
+  "one_node_bias": "(U*abs(delta_rho)+U^3*abs(delta_kappa)+abs(delta_A))/d_min",
+  "child_lipschitz": "L<=1/d_min; when kappa>=0,rho>=rho_min>=0, d_min=1+rho_min is valid",
+  "finite_tree_error": {
+    "leaf": 0,
+    "emit_action_error": 0,
+    "continue_action_error": "d_h,a=b_h,a+L_h,a*max_s B_h,a,s",
+    "coarse_node_error": "B_h=max over supported a of d_h,a",
+    "sharper_lower": "CE_ell(reference_action_Q-d)",
+    "sharper_upper": "CE_ell(reference_action_Q+d)",
+    "uniform_depth_bound": "b_max*sum_{j=0}^{D-1} L_max^j"
+  },
+  "posterior_contraction": {
+    "prior_emit_floor_alone_sufficient": false,
+    "required": "valid common action-value box over the entire comparison segment",
+    "emit_posterior_lower": "exp(ell_E-eta*u_E)/(exp(ell_E-eta*u_E)+sum_continue exp(ell_a-eta*l_a))",
+    "conditional_coarse_bound": "B_h <= (1-omega_E_min)*(b_max_h+L_max_h*max_child B)",
+    "fixed_endpoint_posterior_substitution_allowed": false
+  },
+  "root_comparison": {
+    "same_owner_outer_CE_error": "<= max_i B_i",
+    "improvement_interval": "Delta-b_candidate+a_baseline <= reference_delta <= Delta-a_candidate+b_baseline",
+    "symmetric_interval": "Delta-(B_candidate+B_baseline) <= reference_delta <= Delta+(B_candidate+B_baseline)",
+    "numerical_errors": "Additional actual numeric/profile/normalization errors must be separately bounded and included; no outward IEEE result is established"
+  },
+  "reference_evaluator_design": {
+    "preferred": "Separately frozen retained-tree shadow evaluator with immutable reference coefficient provider",
+    "must_retain": [
+      "original and reference coefficient values",
+      "full child/event/log-mass/fee/terminal inputs",
+      "reference action values and CE posteriors",
+      "mixed-domain and monotonicity evidence",
+      "all new actual coefficient/C0/interval costs"
+    ],
+    "unchanged_existing_sources": true,
+    "implementation_written": false,
+    "execution_authorized": false
+  },
+  "critical_distinctions": [
+    "fixed psi source alone does not prove a physically calibrated invariant preference scale",
+    "driver_raw is an input actuator, not a directly named preference parameter; indirect coefficient control still needs analysis",
+    "same policy function does not imply equal actual probabilities across owners",
+    "physical reach, action prior and recursive CE posterior are distinct",
+    "hard-payoff CE floor does not establish common-scale NDU improvement",
+    "same-row hard-payoff CE is unchanged by coefficient-only reevaluation",
+    "saved-word real mathematics does not establish an IEEE full-graph outward bound"
+  ],
+  "unperformed": {
+    "new_model_calls": 0,
+    "new_C0_solves": 0,
+    "new_target_reads": 0,
+    "new_experiments": 0,
+    "old_source_changes": 0
+  }
+}

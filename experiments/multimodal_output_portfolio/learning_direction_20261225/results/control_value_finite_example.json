@@ -1,0 +1,118 @@
+{
+  "scope": "Exact finite illustration of information value; no training or natural-media experiment",
+  "query_cost": 0.08,
+  "controller_cost": 0.02,
+  "truth_atoms_per_context": 4,
+  "contexts": 2,
+  "all_assertions_passed": true,
+  "correlated_cost_counterexamples": [
+    {
+      "eta": 1.0,
+      "actual_joint_net_ce": 0.0,
+      "invalid_separated_ce": -0.24022901391655505
+    },
+    {
+      "eta": 4.0,
+      "actual_joint_net_ce": 0.0,
+      "invalid_separated_ce": -0.6625013736789322
+    }
+  ],
+  "rows": [
+    {
+      "eta": 0.0,
+      "conditional_table": {
+        "emit": [
+          0.375,
+          0.375
+        ],
+        "A": [
+          0.92,
+          0.295
+        ],
+        "B": [
+          0.295,
+          0.92
+        ]
+      },
+      "static_root_values": {
+        "emit": 0.375,
+        "A": 0.6075,
+        "B": 0.6075
+      },
+      "selected_actions_from_observed_state_only": {
+        "A": "A",
+        "B": "B"
+      },
+      "best_static_root": 0.6075,
+      "free_controller_root": 0.92,
+      "paid_dynamic_root": 0.9,
+      "paid_dynamic_minus_best_static": 0.2925,
+      "uniform_controller_cost_threshold": 0.3125,
+      "perfect_information_value_before_cost": 0.625
+    },
+    {
+      "eta": 1.0,
+      "conditional_table": {
+        "emit": [
+          0.3128354470109441,
+          0.3128354470109441
+        ],
+        "A": [
+          0.92,
+          0.2328354470109441
+        ],
+        "B": [
+          0.2328354470109441,
+          0.92
+        ]
+      },
+      "static_root_values": {
+        "emit": 0.3128354470109441,
+        "A": 0.5185193307625253,
+        "B": 0.5185193307625253
+      },
+      "selected_actions_from_observed_state_only": {
+        "A": "A",
+        "B": "B"
+      },
+      "best_static_root": 0.5185193307625253,
+      "free_controller_root": 0.92,
+      "paid_dynamic_root": 0.9,
+      "paid_dynamic_minus_best_static": 0.3814806692374747,
+      "uniform_controller_cost_threshold": 0.4014806692374747,
+      "perfect_information_value_before_cost": 0.6871645529890559
+    },
+    {
+      "eta": 4.0,
+      "conditional_table": {
+        "emit": [
+          0.20608824540584533,
+          0.20608824540584533
+        ],
+        "A": [
+          0.92,
+          0.12608824540584535
+        ],
+        "B": [
+          0.12608824540584535,
+          0.92
+        ]
+      },
+      "static_root_values": {
+        "emit": 0.20608824540584533,
+        "A": 0.289145445970351,
+        "B": 0.289145445970351
+      },
+      "selected_actions_from_observed_state_only": {
+        "A": "A",
+        "B": "B"
+      },
+      "best_static_root": 0.289145445970351,
+      "free_controller_root": 0.92,
+      "paid_dynamic_root": 0.9,
+      "paid_dynamic_minus_best_static": 0.610854554029649,
+      "uniform_controller_cost_threshold": 0.6308545540296491,
+      "perfect_information_value_before_cost": 0.7939117545941546
+    }
+  ]
+}

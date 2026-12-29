@@ -1,0 +1,174 @@
+{
+  "cases": [
+    {
+      "actions": 3,
+      "case": "C01",
+      "distribution_l1_upper": 0.0,
+      "explicit_portfolio": [
+        0.5,
+        0.3333333333333333,
+        0.16666666666666666
+      ],
+      "gamma_lower": 0.5,
+      "gap": 0.0,
+      "global_upper": 0.25,
+      "gradient_l1_upper": 0.0,
+      "leaf_count": 1,
+      "point_evaluations": 1,
+      "primal": [
+        0.25,
+        0.25
+      ],
+      "saved_KL": [
+        0.0,
+        0.0
+      ],
+      "tau": 0.5,
+      "unique_optimizer_guarantee": true
+    },
+    {
+      "actions": 3,
+      "case": "C02",
+      "distribution_l1_upper": null,
+      "explicit_portfolio": [
+        5.902492013281718e-06,
+        0.03813880320304179,
+        0.961855294304945
+      ],
+      "gamma_lower": -0.22027446138545392,
+      "gap": 2.8735502835492383e-05,
+      "global_upper": 0.3670820299192628,
+      "gradient_l1_upper": null,
+      "leaf_count": 24,
+      "point_evaluations": 47,
+      "primal": [
+        0.3670532944164273,
+        0.3670532944164273
+      ],
+      "saved_KL": [
+        0.9365521761483255,
+        0.9365521761483255
+      ],
+      "tau": 0.125,
+      "unique_optimizer_guarantee": false
+    },
+    {
+      "actions": 3,
+      "case": "C03",
+      "distribution_l1_upper": 0.024908636944953516,
+      "explicit_portfolio": [
+        0.14292389200449343,
+        0.3570444216996623,
+        0.5000316862958443
+      ],
+      "gamma_lower": 0.15472553861454608,
+      "gap": 4.799897163262072e-05,
+      "global_upper": 0.21518432958504508,
+      "gradient_l1_upper": 0.3681026314683162,
+      "leaf_count": 11,
+      "point_evaluations": 21,
+      "primal": [
+        0.21513633061341245,
+        0.21513633061341245
+      ],
+      "saved_KL": [
+        0.10627984391153075,
+        0.10627984391153075
+      ],
+      "tau": 0.5,
+      "unique_optimizer_guarantee": true
+    },
+    {
+      "actions": 3,
+      "case": "C04",
+      "distribution_l1_upper": 0.005966573907675313,
+      "explicit_portfolio": [
+        0.24503211109242148,
+        0.35230852780445265,
+        0.40265936110312583
+      ],
+      "gamma_lower": 0.6547255386145461,
+      "gap": 1.1654115960871866e-05,
+      "global_upper": 0.19133120287822125,
+      "gradient_l1_upper": 0.08817469864445751,
+      "leaf_count": 7,
+      "point_evaluations": 13,
+      "primal": [
+        0.19131954876226037,
+        0.19131954876226037
+      ],
+      "saved_KL": [
+        0.020177434356555102,
+        0.020177434356555102
+      ],
+      "tau": 1.0,
+      "unique_optimizer_guarantee": true
+    },
+    {
+      "actions": 5,
+      "case": "C05",
+      "distribution_l1_upper": 0.007176518594327547,
+      "explicit_portfolio": [
+        0.05172829474154379,
+        0.12201191341720648,
+        0.15869010265329975,
+        0.2670472403028124,
+        0.40052244888513755
+      ],
+      "gamma_lower": 0.11422984129618906,
+      "gap": 2.9415565820649536e-06,
+      "global_upper": 0.0052879790484891154,
+      "gradient_l1_upper": 0.03901560017311804,
+      "leaf_count": 10,
+      "point_evaluations": 19,
+      "primal": [
+        0.005285037491907051,
+        0.005285037491907051
+      ],
+      "saved_KL": [
+        0.30025917259856977,
+        0.30025917259856977
+      ],
+      "tau": 0.25,
+      "unique_optimizer_guarantee": true
+    }
+  ],
+  "complete_typed_records": 2968,
+  "counts": {
+    "attempted": 1343,
+    "by_boundary": {
+      "backend": 1169,
+      "component": 120,
+      "point": 102,
+      "role.cash_shift_same_explicit_portfolio": 1,
+      "role.direct_vertices": 5,
+      "role.fixed_public_matrix": 1,
+      "role.global_optimizer": 5,
+      "role.heuristic_softmax": 5,
+      "role.input_reject.eta_zero": 1,
+      "role.input_reject.float_Q": 1,
+      "role.input_reject.six_action_shape": 1,
+      "role.input_reject.tau_zero": 1,
+      "role.input_reject.unnormalized_prior": 1,
+      "role.input_reject.unsupported_span": 1,
+      "role.intentional_point_cap": 1,
+      "role.point": 102,
+      "role.prepare": 7,
+      "role.primal_objective": 11,
+      "role.simplex_grid_primal": 30,
+      "role.strict_exp": 609,
+      "role.strict_log": 560,
+      "top": 54
+    },
+    "checks": 233,
+    "expected_exceptions": 7,
+    "journal_bytes": 2484304,
+    "records": 2968,
+    "requests": 1343,
+    "retained_returns": 1336,
+    "returned": 1336
+  },
+  "producer_checks": 233,
+  "schema": "ndu.kl-portfolio.human-readable-saved-values.v1",
+  "scope": "Rounded display of already saved rational endpoints; no new exp/log/solver call; exact evidence remains in original ZIP and saved arithmetic report."
+}

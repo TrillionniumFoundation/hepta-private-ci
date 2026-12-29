@@ -1,0 +1,134 @@
+{
+  "schema": "natural400.root-encoder-failure-prefix-review.v1",
+  "source_commit": "40cdbb5461736cb8201d1ee5702a1d7a87c4303c",
+  "source_manifest": "3a3203bf7fc9d42323e110dbbb9c198885aa8f4d6e96ef1a14467383fc6f5593",
+  "normal_controls": [
+    {
+      "job": "1a2b43f0eed-d253-34812",
+      "exit": 1,
+      "stdout": 524,
+      "stderr": 998
+    },
+    {
+      "job": "1a2b457d9ea-d253-34de0",
+      "exit": 1,
+      "stdout": 1051,
+      "stderr": 0
+    },
+    {
+      "job": "1a2b45a2fbd-d253-34e88",
+      "exit": 0,
+      "stdout": 269,
+      "stderr": 0
+    }
+  ],
+  "full_original_texts_hashed": 36,
+  "original_source_files_matched": 30,
+  "archive_sha256": "f34a162ffae3d07460b3ef87d6acf87ec084c58f202105cad93dc4efde4d299e",
+  "archive_bytes": 87379299,
+  "archive_members": 360,
+  "archive_member_table_matched": true,
+  "actual_calls": {
+    "processor": 30,
+    "model_forward": 30,
+    "pooling": 29
+  },
+  "complete_f32_pairs": 29,
+  "complete_frames": 303,
+  "complete_captures": 212,
+  "complete_events": 91,
+  "original_status": "FAILED",
+  "original_257_return_gate": false,
+  "root_reviewed_read_only_projector_source": true,
+  "root_independent_82MB_frame_decode": false,
+  "read_only_projector_full_frame_decode_succeeded": true,
+  "root_original_process_cpu_or_rss_available": false,
+  "wall_seconds": 1207.3199407849997,
+  "pooling_recovery_inputs": {
+    "ordinal": 7,
+    "mode": 1,
+    "canonical_next_stage_id": 90,
+    "model_return_capture": "encoder_return_000089_model_forward",
+    "model_return_graph": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-ranged-encoder-29c21622-20261226-v3/first_encoder_v3_readback_v2/LAST_COMPLETE_MODEL_RETURN_GRAPH.json",
+      "bytes": 2893,
+      "sha256": "589f2a70dc19f4c0c6511b553608d822db81fb42a5a43c9f026b8d4d5b837d8f"
+    },
+    "model_request_capture": "encoder_request_000089",
+    "model_request_graph": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-ranged-encoder-29c21622-20261226-v3/first_encoder_v3_readback_v2/LAST_COMPLETE_REQUEST_GRAPH.json",
+      "bytes": 4140,
+      "sha256": "f185d7be5b39cdb5dc312032816e0594bab5827de7046260389bf2c996fea325"
+    },
+    "last_hidden_state": {
+      "dtype": "torch.float32",
+      "shape": [
+        1,
+        68,
+        768
+      ],
+      "stride": [
+        52224,
+        768,
+        1
+      ],
+      "byteorder": "little",
+      "bytes": 208896,
+      "sha256": "a780b8963e7dba51949e0101a526e306a5e3fa347c61930a26dd85cd66c1e60e"
+    },
+    "attention_mask": {
+      "dtype": "torch.int64",
+      "shape": [
+        1,
+        68
+      ],
+      "stride": [
+        68,
+        1
+      ],
+      "byteorder": "little",
+      "bytes": 544,
+      "sha256": "6b1c01b016ed6bf07e954f235be9bbbe3baca538b9d60562ded6df5cf4277648"
+    },
+    "input_sha256": "e39a863fa97d28b318e3b8785a1940b69751df675b6f6d65d2213a1708c8abdd",
+    "next_work_design_only": {
+      "new_processors": 34,
+      "new_model_forwards": 34,
+      "new_pooling_operations": 35,
+      "preserved_f32_pairs": 29,
+      "new_f32_pairs": 35,
+      "new_rows": 0,
+      "no_replay_of_30_completed_forwards": true,
+      "actual_execution_authorized": false
+    },
+    "last_saved_tower_hooks": {
+      "dict_items": [
+        [
+          "vision",
+          14
+        ],
+        [
+          "audio",
+          7
+        ],
+        [
+          "language",
+          29
+        ]
+      ],
+      "object_id": 3
+    },
+    "thirtieth_hook_counters_persisted": false,
+    "scope": "Image hidden state and complete request/output graph support source-level tower-path analysis, but no missing runtime hook counter is manufactured."
+  },
+  "new_scientific_operations": 0,
+  "private_target_reads": 0,
+  "original_failure_and_first_readback_failure_preserved": true,
+  "remaining_encoder_work": {
+    "processors": 34,
+    "model_forwards": 34,
+    "pooling": 35,
+    "new_f32_pairs": 35
+  },
+  "recovery_source_not_yet_published": true
+}

@@ -1,0 +1,81 @@
+{
+  "automatic_retry": false,
+  "command": [
+    "/usr/bin/python3.14",
+    "-I",
+    "-S",
+    "-B",
+    "/home/qian-qi/work/ndu-query-free-ndu-assembly-29c21622-20261225-v2/first_diagnostic_v2/source/run_assembly.py",
+    "--role",
+    "diagnose",
+    "--source-manifest",
+    "7c0469fc2f8360cdd69c48742f8bea53045a11b97f35824cdabc1477ac814efb",
+    "--published-commit",
+    "5a1c5b7a06ad04d9c72b21b3e141bb8d30155c39",
+    "--output",
+    "/home/qian-qi/work/ndu-query-free-ndu-assembly-29c21622-20261225-v2/first_diagnostic_v2/science",
+    "--head-archive",
+    "/home/qian-qi/work/ndu-query-free-ndu-assembly-29c21622-20261225-v2/first_diagnostic_v2/inputs/head_archive.original.zip",
+    "--oracle-archive",
+    "/home/qian-qi/work/ndu-query-free-ndu-assembly-29c21622-20261225-v2/first_diagnostic_v2/inputs/oracle_archive.original.zip",
+    "--qualification-root",
+    "/home/qian-qi/work/ndu-query-free-ndu-assembly-29c21622-20261225-v2/first_diagnostic_v2/qualification_input",
+    "--qualification-manifest",
+    "cc0f142bdc7b5e04fb4f5edb71f284985547d9b85d06f25ae766b2e8726066be"
+  ],
+  "deadline_monotonic": 1785723.481732284,
+  "entry_monotonic": 1785573.481732284,
+  "execution_profile": "authorized ROG CPU, not a cloud claim",
+  "executor_manifest": "720348b4b6600f7eceb7328a1ee31f2c73d17f953e93348595185036c895c6fd",
+  "inputs": {
+    "head_archive": {
+      "bytes": 5186264,
+      "sha256": "44b59690996c1c63005b026c9598d6103d87d6661c7cf9ea2c057fdc6c2fa8c8"
+    },
+    "oracle_archive": {
+      "bytes": 5482909,
+      "sha256": "2fd95896e412566f8dae1568b89745faff6d1823a2e27ace9e920a0df415fdf1"
+    }
+  },
+  "policy": {
+    "archive_cap_bytes": 134217728,
+    "child_limits": {
+      "AS": [
+        805306368,
+        805306368
+      ],
+      "CORE": [
+        0,
+        0
+      ],
+      "CPU": [
+        100,
+        105
+      ],
+      "FSIZE": [
+        33554432,
+        33554432
+      ],
+      "NOFILE": [
+        64,
+        64
+      ]
+    },
+    "child_wait_seconds": 120,
+    "cooperative_seconds": 110,
+    "operator_cpu_quota_percent": 100,
+    "operator_memory_max_bytes": 1073741824,
+    "operator_nice": 15,
+    "operator_timeout_seconds": 180,
+    "outer_deadline_seconds": 150
+  },
+  "publication": {
+    "bytes": 4093,
+    "sha256": "f94e0c5eeb360965003ad149311f5d926630cf76b6718e1d0ed1e3678b555169"
+  },
+  "published_commit": "5a1c5b7a06ad04d9c72b21b3e141bb8d30155c39",
+  "qualification_manifest": "cc0f142bdc7b5e04fb4f5edb71f284985547d9b85d06f25ae766b2e8726066be",
+  "role": "diagnose",
+  "source_manifest": "7c0469fc2f8360cdd69c48742f8bea53045a11b97f35824cdabc1477ac814efb",
+  "source_snapshot_preimport_verified": true
+}

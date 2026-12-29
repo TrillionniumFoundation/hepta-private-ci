@@ -1,0 +1,90 @@
+{
+  "advisory_only_not_a_NORMAL_REQUEST": true,
+  "operator_root": "/home/qian-qi/work/ndu-n7-target-operator-93254713-v1",
+  "reuse_existing_controls_only": true,
+  "schema": "repo_audit.new7.existing-control-continuation-reference.v1",
+  "sole_actual_executor": "root; reconcile external same-key progress before any further action",
+  "stages": [
+    {
+      "entry_local": "/workspace/scratch/93254713cb3c/runtime_audit/public_target_controls_review_v3/construction/FREEZE_OPERATOR.py",
+      "known_required_inputs": [
+        "new_G_R_complete",
+        "scoring_source root+manifest",
+        "scoring_source_review",
+        "scoring_source_qualification",
+        "operator_source_review",
+        "source_collect_metadata"
+      ],
+      "pending": [
+        "exact ROG operator_source_review locator",
+        "exact ROG full collect RESULT locator",
+        "formal operator SOURCE_MANIFEST output and RELEASE_PLAN identity"
+      ],
+      "science": 0,
+      "stage": "formal source freeze"
+    },
+    {
+      "actual_job_id": null,
+      "dependency": "formal source manifest",
+      "does_not_release_targets": true,
+      "entry_local": "/workspace/scratch/93254713cb3c/runtime_audit/public_target_controls_review_v3/construction/QUALIFY_TWO_ENTRIES.py",
+      "stage": "two-entry --help qualification"
+    },
+    {
+      "actual_job_id": null,
+      "entry": "/home/qian-qi/work/ndu-n7-target-operator-93254713-v1/source/target_operator.py",
+      "expected_output": "/home/qian-qi/work/ndu-n7-target-operator-93254713-v1/first_gate_v1",
+      "flags": [
+        "-I",
+        "-B"
+      ],
+      "idempotency_key": "ndu-new7-before-target-release-gate-93254713-v1",
+      "mode": "gate",
+      "python": "/usr/bin/python3.14",
+      "source_sha": null,
+      "stage": "gate"
+    },
+    {
+      "acquisitions": 35,
+      "do_not_use_this_report_as_an_actual_gate": true,
+      "entry_local": "/workspace/scratch/29c21622cfa1/repo_audit_new7_ts_controls_followup_v1/target_controls/source/read_target_originals.js",
+      "first_read_condition": "actual same gate success, exact complete two streams, gate result full pin readback and exact35 request list",
+      "read_order": "7 descriptors then28 payloads; no retry",
+      "source_hosts": [
+        "desktop"
+      ],
+      "stage": "35 fixed original-source acquisitions"
+    },
+    {
+      "actual_job_id": null,
+      "entry": "/home/qian-qi/work/ndu-n7-target-operator-93254713-v1/source/target_operator.py",
+      "expected_output": "/home/qian-qi/work/ndu-n7-target-operator-93254713-v1/first_assembly_v1",
+      "idempotency_key": "ndu-original-n7-target-transport-assembly-93254713-v1",
+      "mode": "assemble",
+      "stage": "assemble"
+    },
+    {
+      "actual_job_id": null,
+      "controls_arg": "--stage T",
+      "controls_entry": "/home/qian-qi/work/ndu-n7-target-operator-93254713-v1/source/prepare_original_n7_stage.py",
+      "idempotency_key": "ndu-prospective-n7-target-install-runtime-io-recovery-93254713-v3",
+      "normal_memory_max_bytes": 4294967296,
+      "normal_seconds": 480,
+      "output": "/home/qian-qi/work/ndu-modal4-prospective-evaluator-93254713-runtime-v3/first_target_install_r3",
+      "runtime_entry": "/home/qian-qi/work/ndu-modal4-prospective-evaluator-93254713-runtime-v3/execution/execute_n7.py",
+      "stage": "original T"
+    },
+    {
+      "actual_job_id": null,
+      "entry": "/home/qian-qi/work/ndu-new7-candidate-scoring-93254713-20261227-v2/frozen_source/run_new7_score.py",
+      "idempotency_key": "ndu-new7-joint-direct-scoring-93254713-v2",
+      "needs_exact_original_T_binding": true,
+      "needs_real_40hex_source_commit": true,
+      "normal_memory_max_bytes": 4294967296,
+      "normal_seconds": 4200,
+      "not_prepare_original_stage_S": true,
+      "output": "/home/qian-qi/work/ndu-new7-candidate-scoring-93254713-20261227-v2/first_scoring_v1",
+      "stage": "S"
+    }
+  ]
+}

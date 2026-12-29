@@ -1,0 +1,109 @@
+{
+  "schema": "ndu.f32-text.protocol.v1",
+  "role": "f32_text_first_qualification",
+  "status": "source_only_pending_root_publication",
+  "input_scope": "Exactly three pinned original files; only retained old/new static trees are decoded; no bank/eval/new target",
+  "model_scope": {
+    "actual_F32_complete_text_heads": 2,
+    "QVI": 0,
+    "encoder": 0,
+    "LP": 0,
+    "training": 0,
+    "other_modalities": 0
+  },
+  "owner_order": [
+    "8b9cfa4476bea723c77ee18f8aed2ed2f61e951c2b4ae0073eedc3a339705842",
+    "87c73dabcd3384b84b7bb4196a32d61bd716be57c2b0bfd00560d229c96dadfd"
+  ],
+  "dimensions": {
+    "features": [
+      8,
+      16
+    ],
+    "weight": [
+      16448,
+      16
+    ],
+    "bias": [
+      16448
+    ],
+    "logits": [
+      8,
+      64,
+      257
+    ],
+    "ASCII": [
+      33,
+      126
+    ],
+    "certificate_position": 1
+  },
+  "work": {
+    "cast_calls": 6,
+    "storage_checks": 6,
+    "production_words": 559360,
+    "gate_words": 8,
+    "all_cast_words": 559368,
+    "matmul": 2,
+    "bias_add": 2,
+    "argmax": 2,
+    "payloads": 16,
+    "exact_logits": 1504,
+    "margin_pairs": 1488,
+    "Q_named_attempt_cap": 500000,
+    "Q_bits": 4096,
+    "total_calls": 101,
+    "snapshots": 27,
+    "captures": 229,
+    "events": 103,
+    "frames": 332
+  },
+  "counter_scope": "Named wrapper calls/Q operations only; all parser/comparison/reference-integer work consumes actual CPU and wall budgets",
+  "resources": {
+    "cooperative_seconds": 45,
+    "CPU": [
+      50,
+      55
+    ],
+    "AS": 805306368,
+    "FSIZE": 134217728,
+    "NOFILE": 256,
+    "CORE": 0,
+    "raw_cap": 67108864,
+    "raw_tail_reserve": 1048576,
+    "post_archive_cap": 100663296,
+    "child_wait_seconds": 60,
+    "normal_h_seconds": 90,
+    "normal_h_memory": 1073741824,
+    "nice": 15,
+    "cpu_quota_percent": 100
+  },
+  "gate_boundary": {
+    "pure_storage_RN_words": 8,
+    "individual_numerical_mismatch": "reported, no retry",
+    "all_original_visible_bytes": "must be preserved",
+    "nonpositive_conditional_margin": "normal completed negative outcome",
+    "changed_complete_text": "normal completed negative outcome; no target rescoring",
+    "nonfinite_or_wrong_shape": "invalid complete run after return retention"
+  },
+  "error_semantics": {
+    "storage": "exact F64-real to actual RN32 word difference",
+    "accumulation": "conditional gamma17+33 half-min-subnormal propagated terms",
+    "BLAS": "actual libraries/dispatch recorded, no universal implementation claim",
+    "F32_full400": "not attempted or certified"
+  },
+  "outputs": [
+    "RESULT.json",
+    "COUNTERS.json",
+    "PROCESS.json",
+    "FRAME_READBACK.json",
+    "ENVIRONMENT.preflight.json",
+    "ENVIRONMENT.before.json",
+    "ENVIRONMENT.after.json",
+    "retained/RETURNS.frames",
+    "FILE_MANIFEST.json"
+  ],
+  "fee_scope": "Original static15/setup/copy fees retained; actual experiment work is text-only, no speedup or whole-profile cost equivalence claim",
+  "retries": 0,
+  "new_owner_adoption": false
+}

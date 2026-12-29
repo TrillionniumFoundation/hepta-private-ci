@@ -1,0 +1,95 @@
+{
+  "schema": "hepta.theory.provenance.v1",
+  "study": "continuous_ndu_parameter_gradients_20261225",
+  "status": "theory_and_interface_only_pending_root_review",
+  "scope": {
+    "A": "common positive constant independent of theta, time, state and action; A=0 separate; scalar A(theta) appendix separate",
+    "probability": "fixed law, common Brownian strong representation, declared visible filtration",
+    "forward": "smooth fixed-horizon finite-dimensional controlled diffusion with differentiable Markov policy and encoder initial state",
+    "outputs": [
+      "full tangent BSDE",
+      "integrating-factor utility gradient",
+      "physical state adjoint",
+      "separate external CE/moment gradient",
+      "conditional primal/dual interface",
+      "finite approximation error bounds"
+    ],
+    "excluded": [
+      "state-dependent A",
+      "reset/first-passage/discrete gates or codecs without separate theory",
+      "learned true posterior claim",
+      "global neural optimality",
+      "general HJB existence or comparison",
+      "new numeric qualification"
+    ]
+  },
+  "counts": {
+    "new_model_calls": 0,
+    "new_dataset_reads": 0,
+    "new_media_reads": 0,
+    "new_training_updates": 0,
+    "new_solver_runs": 0,
+    "new_numeric_qualifications": 0
+  },
+  "fixed_project_sources": [
+    {
+      "id": "continuous_clock",
+      "commit": "7375be7da782e54683699cd15f6cafb0871fef7d",
+      "path": "experiments/multimodal_output_portfolio/continuous_ndu_clock_20261225/THEORY_ZH.md",
+      "sha256": "f2ef96449639dcb0d27db41f0c8a89bc2e12623f87b7d01461766e1db95e58a5",
+      "bytes": 34570,
+      "rog_path": "/home/qian-qi/work/ndu-continuous-clock-29c21622-20261225/source/experiments/multimodal_output_portfolio/continuous_ndu_clock_20261225/THEORY_ZH.md"
+    },
+    {
+      "id": "ce_promise",
+      "commit": "0262bd427adc24710f3d208e6f982a5a85cc568c",
+      "path": "experiments/multimodal_output_portfolio/ce_promise_budget_20261225/THEORY_ZH.md",
+      "sha256": "062840069c13df30300cd61c1f6fb8b666cce317566226e5e28290ca4760b3b2",
+      "bytes": 28202,
+      "rog_path": "/home/qian-qi/work/ndu-ce-promise-budget-29c21622-20261225/CE_PROMISE_BUDGET_THEORY_V2_ZH.md"
+    },
+    {
+      "id": "prior_clock_result_scope_only",
+      "commit": "0d3f251aa8340a10beed7e4c0424f1862586db37",
+      "usage": "No numeric reuse or rerun; previous value qualification does not establish this parameter-gradient result."
+    }
+  ],
+  "primary_literature": [
+    {
+      "id": "P",
+      "author": "Etienne Pardoux",
+      "title": "Backward Stochastic Differential Equations and Viscosity Solutions of Systems of Semilinear Parabolic and Elliptic PDEs of Second Order",
+      "url": "https://www.i2m.univ-amu.fr/perso/etienne.pardoux/_media/geilo.pdf",
+      "reviewed": "Lipschitz BSDE construction, scalar comparison, linear variation of constants",
+      "retrieval_ref": "turn424338924view0"
+    },
+    {
+      "id": "BC",
+      "authors": [
+        "Philippe Briand",
+        "Fulvia Confortola"
+      ],
+      "title": "BSDEs with stochastic Lipschitz condition and quadratic PDEs in Hilbert spaces",
+      "journal": "Stochastic Processes and their Applications 118(5), 818-838 (2008)",
+      "doi": "10.1016/j.spa.2007.06.006",
+      "url": "https://arxiv.org/abs/math/0701849",
+      "pdf": "https://arxiv.org/pdf/math/0701849",
+      "usage": "Prior quadratic-BSDE differentiability background; manuscript proves the stated common-constant-A specialization.",
+      "retrieval_ref": "turn424338924view1"
+    }
+  ],
+  "storage": {
+    "host": "rog",
+    "planned_root": "/home/qian-qi/work/ndu-parameter-bsde-29c21622-20261225-v1",
+    "local_workspace": "offline; not used",
+    "write_contract": "create-only from preserved functions.store text; no overwrite of upstream or old studies",
+    "library_status": "no new upload claimed; existing Git-project storage exception",
+    "publication_owner": "root"
+  },
+  "review_status": {
+    "author_static_derivation": "completed before handoff",
+    "root_review": "pending",
+    "peer_review": "not claimed",
+    "numeric_validation": "not executed"
+  }
+}

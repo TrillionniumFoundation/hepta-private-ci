@@ -1,0 +1,503 @@
+--- v1/INTERFACE_ZH.md
++++ v1r1/INTERFACE_ZH.md
+@@ -1,3 +1,7 @@
++# V1R1 记录与 consumer 附加 ABI
++
++`JointStepPrimitive` 的调用、原输入/输出字段、VJP、费用和工作向量不变。只新增 `gain_dense.py`，typed projected graph 的长纯标量 tuple 以独立 instance + 完整 word catalog 表示；`verify_saved.py` 先无损展开再消费原字段。源码谱系与双端身份规则见 `RETENTION_REVISION_ZH.md`。旧 V1 reader 不适配此新 schema。
++
+ # 源级接线与可执行入口
+ 
+ ## 已实现的最小出口
+--- v1/PROTOCOL_ZH.md
++++ v1r1/PROTOCOL_ZH.md
+@@ -1,3 +1,7 @@
++# V1R1 运行身份与记录修订
++
++本版的科学矩阵、公开8次decode、20 forward/80 candidate、2 reverse、四固定FD方向及全部预算原字继承。新唯一 key 为 `ndu-joint-raw-gain-retention-v1r1-29c21622`。记录表示改用原 stencil 图加完整 scalar tuple words，详见 `RETENTION_REVISION_ZH.md`；旧 V1 失败不被本版覆盖或自动恢复。新 source/normal/preflight/reader 必须绑定本版身份，不能沿用旧 reader 声称已读回。作者未运行本版。
++
+ # 唯一固定 Joint Raw-Gain 向量资格
+ 
+ 状态：SOURCE_ONLY。科学与 H/normal START 由 root 唯一负责；作者只写源、核原来源字节及 AST/compile。不运行本矩阵、候选、量化或训练。新 profile 为 `ndu.mm4.joint-raw-gain.flow-qualification.v1`，key 为 `ndu-joint-raw-gain-first-29c21622-v1`。旧 H2/paired/portable 不变。
+--- v1/README_ZH.md
++++ v1r1/README_ZH.md
+@@ -1,3 +1,7 @@
++# V1R1 表示修订说明
++
++本版只修复 V1 实际记录阶段的容量失败；完整差分与无损证明见 `RETENTION_REVISION_ZH.md`。原 V1 唯一作业 exit1，保留所有失败原件。新源未执行，旧数值矩阵与所有资源上限不变；SOURCE_MANIFEST 为新身份，normal key 与输出根独立。原数值/接口正文如下，凡 stencil-only 的记录描述以本版明确的 stencil + dense scalar tuple 合同补充。
++
+ # MM4 Joint Raw-Gain：完整向量原语、VJP 与固定资格源
+ 
+ 状态为 **SOURCE_ONLY**。作者没有导入或运行候选，也没有读取新的目标、调用模型、native、H 或执行科学 normal。原 H2、paired、portable 与它们的实际结果保持不变。
+--- v1/RESOURCE_BOUNDS_ZH.md
++++ v1r1/RESOURCE_BOUNDS_ZH.md
+@@ -1,3 +1,7 @@
++# V1R1：保持原资源门的表示修订
++
++以下原门值、科学工作计数与数组小计不变。本版新增 dense tuple payload 的全部8-byte words进入原232MiB raw/240MiB evidence账，marker节点仍计原16MiB skeleton门；没有把原字从账本删除或把同字CAS当成额外预算。原 V1 已真实触发 skeleton 子门，实际前缀和新格式的完成性限制详见 `RETENTION_REVISION_ZH.md`。在完整 INDEX 尚未获取时，不报告新格式实测节省量或承诺20组必定完成。
++
+ # 3 GiB / 256 MiB 的源级边界与未测项
+ 
+ 本稿把确定的数组/调用计数、可执行硬门和仍需 actual 证明的容量分开。没有运行本候选，也没有借用旧 H2 的 8/12 GiB 或云96MiB合同作为本片成功保证。
+@@ -19,8 +23,8 @@
+ 固定矩阵中numeric候选最多12组不同的 (packet,owner,current-composed) 输入：warmup root2、center parent2、generator±4、physical±4。zero_gain、gain±及raw±仍重算候选；只有完整返回逐词比较通过后，相同值的CAS/graph可复用。12组design/products/partial与四个动态向量的字节为
+ 
+ \[
+-12\,(3\cdot18+4)\,14912\cdot8=83030016\ {-m B}<80\ {+12\,(3\cdot18+4)\,14912\cdot8=83030016\ {
++m B}<80\ {
+ m MiB}.
+ \]
+ 
+--- v1/source/gain_contract.py
++++ v1r1/source/gain_contract.py
+@@ -1,6 +1,6 @@
+ """Independent source-only MM4 raw-flow qualification; no clock-rate claim."""
+ PROFILE = 'ndu.mm4.joint-raw-gain.flow-qualification.v1'
+-KEY = 'ndu-joint-raw-gain-first-29c21622-v1'
++KEY = 'ndu-joint-raw-gain-retention-v1r1-29c21622'
+ PAIRED_SOURCE = 'aed075ee31475f603c4fad3d3669e054fc97183d0a8dca43ef5ba4021ab2dbbe'
+ SHAPES = ((64, 257), (3072,), (16000,), (12288,))
+ STATE_SHAPES = ((1, 8), (1, 8, 40), (1, 8, 8), (1, 8))
+--- v1/source/gain_retention.py
++++ v1r1/source/gain_retention.py
+@@ -1,9 +1,9 @@
+-"""Durable full returns with an explicit lossless fixed-stencil representation.
+-
+-Original MM4 typed graphs/arrays are unchanged. Only complete visible-stencil
+-subgraphs may be represented by verified external graph references. Every
+-logical occurrence has an instance ID; shared aliases inside a graph remain
+-shared, and cross-boundary descendant aliases are rejected, never discarded.
++"""Durable full returns with fixed stencils and exact scalar-tuple words.
++
++Original MM4 typed graphs/arrays are unchanged. Complete visible stencils keep
++the V1 references. Long homogeneous scalar tuples additionally use full raw
++little-endian words. Every logical occurrence has its own instance ID; equal
++content does not merge distinct tuple objects. No arithmetic return is omitted.
+ """
+ from dataclasses import fields, is_dataclass
+ from fractions import Fraction
+@@ -14,9 +14,10 @@
+ from hl_retention import RetainedView
+ import gain_io as io
+ import gain_contract as C
++import gain_dense as dense
+ 
+ EXTERNAL = '__joint_gain_stencil_reference_v1__'
+-REPRESENTATION = 'ndu.mm4.lossless-stencil-reference.v1'
++REPRESENTATION = 'ndu.mm4.lossless-stencil-and-dense-tuple.v1r1'
+ 
+ 
+ def _children(value):
+@@ -45,6 +46,36 @@
+     return seen
+ 
+ 
++def _mapping_key_containers(value):
++    """A global prepass prevents an alias from becoming an unhashable key.
++
++    Stencils retain their old complete external representation and are not
++    compacted. All other supported containers are visited without model calls.
++    """
++    seen = set(); active = set(); protected = set()
++    def mark_key(v, depth):
++        if not _container(v): return
++        if depth > 128: raise ValueError('Bounded original mapping key')
++        protected.add(id(v))
++        for child in _children(v): mark_key(child, depth+1)
++    def walk(v, depth):
++        if not _container(v): return
++        token = id(v)
++        if token in active: raise ValueError('No cyclic original key graph')
++        if token in seen: return
++        if depth > 128 or len(seen) >= 32700: raise ValueError('Bounded original projected key graph')
++        seen.add(token); active.add(token)
++        if type(v) is dict and set(v) == {'hint','spread','anchors'}:
++            pass
++        else:
++            if type(v) is dict:
++                for key in v: mark_key(key, depth+1)
++            for child in _children(v): walk(child, depth+1)
++        active.remove(token)
++    walk(value, 0)
++    return protected
++
++
+ class Store(RetainedView):
+     def __init__(self, root, *, run_identity, absolute_math_deadline):
+         self.root = io.directory(root, exclusive=True)
+@@ -52,6 +83,7 @@
+         self.run_identity = io.digest(run_identity); self.deadline = absolute_math_deadline
+         self.phase = 'admission'; self.packet_identity = None
+         self.blobs = {}; self.entries = []; self.stencils = {}; self.comparisons = []
++        self.dense_tuples = {}
+         self.raw_bytes = self.disk_bytes = self.files = self.graph_id = 0
+         self.classes = admitted_classes(); self.closed = False; self.candidate_cache = {}
+         self.return_counts = {}; self.failed = False
+@@ -142,9 +174,23 @@
+                 raise
+         return key
+ 
++    def _dense_tuple(self, value, encoding):
++        raw = dense.pack(value, encoding)
++        key = dense.key_of(encoding, len(value), raw)
++        if key not in self.dense_tuples:
++            self.dense_tuples[key] = {'kind':encoding, 'count':len(value), 'raw':self.blob(raw)}
++        item = self.dense_tuples[key]
++        saved = self.raw(item['raw'])
++        if saved != raw or dense.key_of(item['kind'],item['count'],saved) != key:
++            raise ValueError('Complete original scalar tuple CAS identity')
++        dense.compare_original(value, encoding, saved)
++        return key
++
+     def _project(self, value):
+         memo = {}; active = set(); external_members = set(); instances = []; external_roots = set()
++        protected_keys = _mapping_key_containers(value); dense_instances = []; dense_words = 0
+         def walk(v, depth):
++            nonlocal dense_words
+             if depth > 128 or len(memo) >= 32700: raise ValueError('Bounded complete projected skeleton')
+             if not _container(v): return v
+             token = id(v)
+@@ -153,6 +199,7 @@
+             if token in external_members and token not in external_roots:
+                 raise ValueError('Cross-stencil descendant alias is not admissible')
+             active.add(token)
++            encoding = None if token in protected_keys else dense.kind(v)
+             if type(v) is dict and set(v) == {'hint','spread','anchors'}:
+                 members = _descendants(v)
+                 if (members-{token}) & (set(memo) | external_members):
+@@ -161,8 +208,14 @@
+                 result = {EXTERNAL:key, 'instance':instance}
+                 instances.append({'instance':instance, 'key':key})
+                 external_members.update(members); external_roots.add(token)
++            elif encoding is not None:
++                if len(dense_instances) >= dense.MAX_INSTANCES or dense_words+len(v) > dense.MAX_VISITS:
++                    raise ValueError('Complete per-graph dense scalar word bound')
++                key = self._dense_tuple(v, encoding); instance = len(dense_instances)
++                result = {dense.MARKER:key, 'instance':instance}
++                dense_instances.append({'instance':instance,'key':key}); dense_words += len(v)
+             elif type(v) is dict:
+-                if EXTERNAL in v: raise ValueError('Reserved representation marker in original object')
++                if EXTERNAL in v or dense.MARKER in v: raise ValueError('Reserved representation marker in original object')
+                 result = {walk(k,depth+1):walk(x,depth+1) for k,x in v.items()}
+             elif type(v) is tuple: result = tuple(walk(x,depth+1) for x in v)
+             elif type(v) is list: result = [walk(x,depth+1) for x in v]
+@@ -175,14 +228,14 @@
+             memo[token] = result; active.remove(token)
+             return result
+         projected = walk(value,0)
+-        return projected, tuple(instances)
++        return projected, tuple(instances), tuple(dense_instances)
+ 
+     def snapshot(self, label, value):
+         self.gate()
+         if type(label) is not str or len(label)>256 or len(self.entries)>=C.MAX_ENTRIES:
+             raise ValueError('Bounded complete named capture')
+         sequence = len(self.entries)+1
+-        try: projected, references = self._project(value)
++        try: projected, references, dense_references = self._project(value)
+         except BaseException as primary:
+             self.failed = True
+             try:
+@@ -204,15 +257,19 @@
+                 try:
+                     graph = self._encode(projected)
+                     self._write('entries/failed_candidate_%06d.json'%sequence,
+-                        io.json_bytes({'graph':graph,'references':references,'error':repr(exc)}))
++                        io.json_bytes({'graph':graph,'references':references,'dense_instances':dense_references,'error':repr(exc)}))
+                 except BaseException as secondary:
+                     exc.add_note('Complete mismatching candidate retention also failed: '+repr(secondary))
+                 exc.add_note('Repeated actual candidate differs from its complete retained source-key return')
+                 raise
+         else:
+             graph = self._encode(projected); comparison = None
++        dense_words = sum(self.dense_tuples[r['key']]['count'] for r in dense_references)
++        if graph['stats']['visits'] + dense_words > dense.MAX_VISITS:
++            raise ValueError('Original complete per-graph visit bound includes packed scalar words')
+         record = {'schema':REPRESENTATION, 'sequence':sequence, 'phase':self.phase, 'label':label,
+             'run_identity':self.run_identity, 'graph':graph, 'stencil_instances':references,
++            'dense_instances':dense_references,
+             'cross_boundary_aliases_rejected':True,
+             'reused_candidate_entry':None if reused is None else reused['sequence']}
+         name = '%06d.json'%sequence; p = self._write('entries/'+name, io.json_bytes(record))
+@@ -222,7 +279,9 @@
+         comparison_error = None
+         try:
+             if comparison is None: comparison = self._compare(graph,projected)
+-            comparison_record = {'entry':entry,'passed':True,'complete_original_comparison':comparison}
++            comparison_record = {'entry':entry,'passed':True,'complete_original_comparison':comparison,
++                'dense_tuple_original_words_compared_before_ACK':True,
++                'dense_tuple_instances':len(dense_references)}
+         except BaseException as exc:
+             self.failed = True;comparison_error = exc
+             comparison_record = {'entry':entry,'passed':False,'error':repr(exc)}
+@@ -245,6 +304,11 @@
+     def readback_all(self):
+         """Full typed/byte closure; no numerical or constructor replay."""
+         reports = []
++        for key, item in sorted(self.dense_tuples.items()):
++            value = dense.load_item(key,item,self.raw)
++            reports.append({'dense_tuple':key,'kind':item['kind'],'count':len(value),
++                'raw_bytes':item['raw']['bytes'],'complete_word_readback':True})
++            del value
+         for key, s in sorted(self.stencils.items()):
+             view = GraphView(s['graph'],self.load_part)
+             try: reports.append({'stencil':key,'typed':view.validate()})
+@@ -255,6 +319,7 @@
+             view = GraphView(graph,self.load_part)
+             try:
+                 report = view.validate(); value = view.materialize()
++                value, dense_report = dense.expand_inert(value,self.dense_tuples,self.raw,record['dense_instances'])
+                 seen = set(); found = {}; stack = [value]
+                 while stack:
+                     x = stack.pop()
+@@ -269,15 +334,18 @@
+                     else: stack.extend(_children(x))
+                 expected = {r['instance']:r['key'] for r in record['stencil_instances']}
+                 if found != expected or set(found) != set(range(len(found))): raise ValueError('Every original reference accounted once')
+-                reports.append({'entry':e['sequence'],'typed':report,'stencil_instances':len(found)})
++                reports.append({'entry':e['sequence'],'typed':report,'stencil_instances':len(found),
++                    'dense_tuple_expansion':dense_report})
+             finally: view.close()
+         return {'passed':True,'reports':tuple(reports),'complete_external_graphs':len(self.stencils),
++                'complete_dense_tuple_contents':len(self.dense_tuples),
+                 'logical_captures':len(self.entries),'model_or_codec_replays':0,'live_constructors':0}
+ 
+     def close(self):
+         self.gate(); report = self.readback_all()
+         result = {'schema':REPRESENTATION,'run_identity':self.run_identity,'entries':self.entries,
+-            'blobs':self.blobs,'stencils':self.stencils,'comparisons':self.comparisons,'return_counts':self.return_counts,
++            'blobs':self.blobs,'stencils':self.stencils,'dense_tuples':self.dense_tuples,
++            'comparisons':self.comparisons,'return_counts':self.return_counts,
+             'complete_readback':report,'raw_unique_bytes':self.raw_bytes,'disk_bytes_before_index':self.disk_bytes,
+             'unique_node_blob_bytes':self.node_bytes,
+             'files_before_index':self.files,'candidate_unique_returns':len(self.candidate_cache),'failed':self.failed}
+--- v1/source/verify_saved.py
++++ v1r1/source/verify_saved.py
+@@ -6,9 +6,10 @@
+ sys.path.insert(0,str(Path(__file__).resolve().parent))
+ import gain_io as io
+ import gain_contract as C
++import gain_dense as dense
+ from gain_admission import configure
+ 
+-SCHEMA='ndu.joint-raw-gain.saved-readback.v1'
++SCHEMA='ndu.joint-raw-gain.saved-readback.v1r1'
+ EXTERNAL='__joint_gain_stencil_reference_v1__'
+ 
+ 
+@@ -51,7 +52,7 @@
+     from hl_retention import RetainedView
+     from mm4_typed import GraphView
+     if (set(binding)!={'schema','source_manifest_sha256','normal','output_root','run_binding','receipt','archive_report','archive'}
+-        or binding['schema']!='ndu.joint-raw-gain.saved-input.v1' or binding['source_manifest_sha256']!=source_sha):
++        or binding['schema']!='ndu.joint-raw-gain.saved-input.v1r1' or binding['source_manifest_sha256']!=source_sha):
+         raise ValueError('Complete actual readback input; null templates cannot pass')
+     def original(label,pin,cap):
+         if type(pin) is not dict or set(pin)!={'path','bytes','sha256'} or not Path(pin['path']).is_absolute():
+@@ -108,7 +109,8 @@
+                     if size>C.FILE_CAP: raise ValueError('Bounded full member')
+             if {'bytes':size,'sha256':h.hexdigest()}!=pin: raise ValueError('Every member EOF/CRC/SHA')
+     run=out/'run';idx=io.read_json(run/'evidence/INDEX.json',C.FILE_CAP)
+-    if idx['run_identity']!=rb['sha256'] or idx['failed'] or idx['complete_readback'].get('passed') is not True:
++    if (idx['schema']!='ndu.mm4.lossless-stencil-and-dense-tuple.v1r1'
++        or idx['run_identity']!=rb['sha256'] or idx['failed'] or idx['complete_readback'].get('passed') is not True):
+         raise ValueError('Complete retained source identity and closure')
+     view=RetainedView(run/'evidence',idx['blobs']);typed=[]
+     # Read EVERY stored blob even when unused after a failure or duplicate graph.
+@@ -117,6 +119,11 @@
+     for digest,pin in idx['blobs'].items():
+         if digest!=pin['sha256']: raise ValueError('CAS key identity')
+         view.raw(pin)
++    for key,item in idx['dense_tuples'].items():
++        value=dense.load_item(key,item,view.raw)
++        typed.append({'dense_tuple':key,'kind':item['kind'],'count':len(value),
++            'complete_original_word_readback':True})
++        del value
+     for key,item in idx['stencils'].items():
+         graph=dict(item['graph']);graph['parts']=tuple(graph['parts'])
+         gv=GraphView(graph,view.load_part)
+@@ -130,7 +137,9 @@
+         if e['sequence']!=pos or e['name']!='%06d.json'%pos: raise ValueError('Complete contiguous actual entries')
+         record,gv=view.graph(e)
+         try:
+-            validation=gv.validate();value=gv.materialize();found=_refs(value)
++            validation=gv.validate();value=gv.materialize()
++            value,dense_report=dense.expand_inert(value,idx['dense_tuples'],view.raw,record['dense_instances'])
++            found=_refs(value)
+         finally: gv.close()
+         expected={x['instance']:x['key'] for x in record['stencil_instances']}
+         if (found!=expected or set(found)!=set(range(len(found))) or any(k not in idx['stencils'] for k in found.values())
+@@ -138,7 +147,10 @@
+             raise ValueError('Lossless external-instance graph closure')
+         cp=comparisons[pos]
+         check=io.read_json(run/'evidence/comparisons'/('%06d.json'%pos),C.FILE_CAP,cp['pin'])
+-        if check['entry']!=e or check.get('passed') is not True: raise ValueError('Every original full comparison passed')
++        if (check['entry']!=e or check.get('passed') is not True
++            or check.get('dense_tuple_original_words_compared_before_ACK') is not True
++            or check.get('dense_tuple_instances')!=len(record['dense_instances'])):
++            raise ValueError('Every original full typed and dense-word comparison passed')
+         reuse=record['reused_candidate_entry']
+         if reuse is not None:
+             if type(reuse) is not int or not 1<=reuse<pos or entries[reuse]['graph']!=record['graph']:
+@@ -149,7 +161,8 @@
+                 'owner_identity':value['owner']['identity'],'cache_identity':value['source_composed_identity']}
+         if e['label'] in selected or e['label'].startswith('gain.fixed_fd.') and e['label'].endswith('.return'):
+             objects[pos]=value
+-        typed.append({'sequence':pos,'typed':validation,'external_instances':len(found)})
++        typed.append({'sequence':pos,'typed':validation,'external_instances':len(found),
++            'dense_tuple_expansion':dense_report})
+     def values(label): return [(i,objects[i]) for i,r in entries.items() if r['label']==label]
+     def one(label):
+         pairs=values(label)
+--- v1/templates/NORMAL_REQUEST.template.json
++++ v1r1/templates/NORMAL_REQUEST.template.json
+@@ -3,23 +3,23 @@
+     "-I",
+     "-B",
+     "-u",
+-    "/home/qian-qi/work/ndu-joint-raw-gain-29c21622-v1/source_package/source/run_once.py",
++    "/home/qian-qi/work/ndu-joint-raw-gain-29c21622-v1r1/source_package/source/run_once.py",
+     "--root",
+-    "/home/qian-qi/work/ndu-joint-raw-gain-29c21622-v1/source_package",
++    "/home/qian-qi/work/ndu-joint-raw-gain-29c21622-v1r1/source_package",
+     "--source-sha",
+     "<SOURCE_MANIFEST_SHA256>",
+     "--binding",
+-    "/home/qian-qi/work/ndu-joint-raw-gain-29c21622-v1/controls/ROOT_RUN_BINDING.json",
++    "/home/qian-qi/work/ndu-joint-raw-gain-29c21622-v1r1/controls/ROOT_RUN_BINDING.json",
+     "--binding-sha",
+     "<ROOT_RUN_BINDING_SHA256>",
+     "--output",
+-    "/home/qian-qi/work/ndu-joint-raw-gain-29c21622-v1/first_fixed_vector_v1"
++    "/home/qian-qi/work/ndu-joint-raw-gain-29c21622-v1r1/first_fixed_vector_v1r1"
+   ],
+   "cpu_quota_percent": 100,
+-  "cwd": "/home/qian-qi/work/ndu-joint-raw-gain-29c21622-v1",
++  "cwd": "/home/qian-qi/work/ndu-joint-raw-gain-29c21622-v1r1",
+   "executable": "/usr/bin/python3.14",
+   "host": "rog",
+-  "idempotency_key": "ndu-joint-raw-gain-first-29c21622-v1",
++  "idempotency_key": "ndu-joint-raw-gain-retention-v1r1-29c21622",
+   "memory_max_bytes": 3221225472,
+   "nice": 15,
+   "timeout_seconds": 600
+--- v1/templates/PREFLIGHT_REQUEST.template.json
++++ v1r1/templates/PREFLIGHT_REQUEST.template.json
+@@ -3,21 +3,21 @@
+     "-I",
+     "-B",
+     "-u",
+-    "/home/qian-qi/work/ndu-joint-raw-gain-29c21622-v1/source_package/executor/preflight.py",
++    "/home/qian-qi/work/ndu-joint-raw-gain-29c21622-v1r1/source_package/executor/preflight.py",
+     "--root",
+-    "/home/qian-qi/work/ndu-joint-raw-gain-29c21622-v1/source_package",
++    "/home/qian-qi/work/ndu-joint-raw-gain-29c21622-v1r1/source_package",
+     "--source-sha",
+     "<SOURCE_MANIFEST_SHA256>",
+     "--future-output-parent",
+-    "/home/qian-qi/work/ndu-joint-raw-gain-29c21622-v1",
++    "/home/qian-qi/work/ndu-joint-raw-gain-29c21622-v1r1",
+     "--output",
+-    "/home/qian-qi/work/ndu-joint-raw-gain-29c21622-v1/preflight_once_v1"
++    "/home/qian-qi/work/ndu-joint-raw-gain-29c21622-v1r1/preflight_once_v1r1"
+   ],
+   "cpu_quota_percent": 100,
+   "cwd": "/home/qian-qi/work",
+   "executable": "/usr/bin/python3.14",
+   "host": "rog",
+-  "idempotency_key": "ndu-joint-raw-gain-preflight-29c21622-v1",
++  "idempotency_key": "ndu-joint-raw-gain-preflight-29c21622-v1r1",
+   "memory_max_bytes": 268435456,
+   "nice": 15,
+   "timeout_seconds": 90
+--- v1/templates/READBACK_INPUT.template.json
++++ v1r1/templates/READBACK_INPUT.template.json
+@@ -10,9 +10,9 @@
+     "start_representation": "tool-envelope",
+     "status": null
+   },
+-  "output_root": "/home/qian-qi/work/ndu-joint-raw-gain-29c21622-v1/first_fixed_vector_v1",
++  "output_root": "/home/qian-qi/work/ndu-joint-raw-gain-29c21622-v1r1/first_fixed_vector_v1r1",
+   "receipt": null,
+   "run_binding": null,
+-  "schema": "ndu.joint-raw-gain.saved-input.v1",
++  "schema": "ndu.joint-raw-gain.saved-input.v1r1",
+   "source_manifest_sha256": null
+ }
+--- v1/templates/READBACK_REQUEST.template.json
++++ v1r1/templates/READBACK_REQUEST.template.json
+@@ -3,23 +3,23 @@
+     "-I",
+     "-B",
+     "-u",
+-    "/home/qian-qi/work/ndu-joint-raw-gain-29c21622-v1/source_package/source/verify_saved.py",
++    "/home/qian-qi/work/ndu-joint-raw-gain-29c21622-v1r1/source_package/source/verify_saved.py",
+     "--root",
+-    "/home/qian-qi/work/ndu-joint-raw-gain-29c21622-v1/source_package",
++    "/home/qian-qi/work/ndu-joint-raw-gain-29c21622-v1r1/source_package",
+     "--source-sha",
+     "<SOURCE_MANIFEST_SHA256>",
+     "--binding",
+-    "/home/qian-qi/work/ndu-joint-raw-gain-29c21622-v1/controls/READBACK_INPUT.json",
++    "/home/qian-qi/work/ndu-joint-raw-gain-29c21622-v1r1/controls/READBACK_INPUT.json",
+     "--binding-sha",
+     "<READBACK_INPUT_SHA256>",
+     "--output",
+-    "/home/qian-qi/work/ndu-joint-raw-gain-29c21622-v1/independent_readback_once_v1"
++    "/home/qian-qi/work/ndu-joint-raw-gain-29c21622-v1r1/independent_readback_once_v1r1"
+   ],
+   "cpu_quota_percent": 100,
+-  "cwd": "/home/qian-qi/work/ndu-joint-raw-gain-29c21622-v1",
++  "cwd": "/home/qian-qi/work/ndu-joint-raw-gain-29c21622-v1r1",
+   "executable": "/usr/bin/python3.14",
+   "host": "rog",
+-  "idempotency_key": "ndu-joint-raw-gain-independent-readback-29c21622-v1",
++  "idempotency_key": "ndu-joint-raw-gain-independent-readback-29c21622-v1r1",
+   "memory_max_bytes": 3221225472,
+   "nice": 15,
+   "timeout_seconds": 330
+--- v1/templates/ROOT_RUN_BINDING.template.json
++++ v1r1/templates/ROOT_RUN_BINDING.template.json
+@@ -1,8 +1,8 @@
+ {
+   "automatic_adoption": false,
+   "no_retry": true,
+-  "normal_key": "ndu-joint-raw-gain-first-29c21622-v1",
+-  "output_root": "/home/qian-qi/work/ndu-joint-raw-gain-29c21622-v1/first_fixed_vector_v1",
++  "normal_key": "ndu-joint-raw-gain-retention-v1r1-29c21622",
++  "output_root": "/home/qian-qi/work/ndu-joint-raw-gain-29c21622-v1r1/first_fixed_vector_v1r1",
+   "profile": "ndu.mm4.joint-raw-gain.flow-qualification.v1",
+   "publication": {
+     "commit": null,
+--- v1/templates/SOURCE_INSTALL_REQUEST.template.json
++++ v1r1/templates/SOURCE_INSTALL_REQUEST.template.json
+@@ -3,9 +3,9 @@
+     "-I",
+     "-B",
+     "-u",
+-    "/home/qian-qi/work/ndu-joint-raw-gain-29c21622-v1/incoming/prepare_install.py",
++    "/home/qian-qi/work/ndu-joint-raw-gain-29c21622-v1r1/incoming/prepare_install.py",
+     "--archive",
+-    "/home/qian-qi/work/ndu-joint-raw-gain-29c21622-v1/incoming/SOURCE_ORIGINALS.zip",
++    "/home/qian-qi/work/ndu-joint-raw-gain-29c21622-v1r1/incoming/SOURCE_ORIGINALS.zip",
+     "--archive-sha",
+     "<SOURCE_ZIP_SHA256>",
+     "--archive-bytes",
+@@ -13,15 +13,15 @@
+     "--source-sha",
+     "<SOURCE_MANIFEST_SHA256>",
+     "--destination",
+-    "/home/qian-qi/work/ndu-joint-raw-gain-29c21622-v1/source_package",
++    "/home/qian-qi/work/ndu-joint-raw-gain-29c21622-v1r1/source_package",
+     "--report-dir",
+-    "/home/qian-qi/work/ndu-joint-raw-gain-29c21622-v1/source_install_once_v1"
++    "/home/qian-qi/work/ndu-joint-raw-gain-29c21622-v1r1/source_install_once_v1r1"
+   ],
+   "cpu_quota_percent": 100,
+   "cwd": "/home/qian-qi/work",
+   "executable": "/usr/bin/python3.14",
+   "host": "rog",
+-  "idempotency_key": "ndu-joint-raw-gain-source-install-29c21622-v1",
++  "idempotency_key": "ndu-joint-raw-gain-source-install-29c21622-v1r1",
+   "memory_max_bytes": 268435456,
+   "nice": 15,
+   "timeout_seconds": 90

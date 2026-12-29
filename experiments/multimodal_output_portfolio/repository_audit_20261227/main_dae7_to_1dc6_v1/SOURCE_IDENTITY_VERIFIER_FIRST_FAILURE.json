@@ -1,0 +1,18 @@
+{
+  "schema": "repo-audit.metadata-verifier-correction.v1",
+  "original_script": {
+    "path": "/workspace/scratch/29c21622cfa1/repo_audit_main_delta_dae7_1dc6_v1/verify_read_source_identities.py",
+    "bytes": 5779,
+    "sha256": "2e6bb49f8fd770c9bd75499b1e9c61095d19d309618aaabb3f303ffa40334dab"
+  },
+  "failure": {
+    "type": "KeyError",
+    "key": "new",
+    "line": 31
+  },
+  "cause": "Final verified tree inventory uses before/after; the earlier proposed inventory uses old/new. This print/identity verifier selected the wrong already-saved map key.",
+  "correction": "Two metadata lookups now use after; no fetched bytes, repository source or tree result changed.",
+  "source_extracts_written_before_failure": 0,
+  "candidate_execution": false,
+  "science_calls": 0
+}

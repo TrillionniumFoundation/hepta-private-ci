@@ -1,0 +1,112 @@
+{
+  "bootstrap_draws_per_upstream_interval": 20000,
+  "failure": "Preserve stdout/stderr and terminal then stop on original check failure; do not change upstream expected cells.",
+  "inputs": [
+    {
+      "bytes": 767,
+      "git_blob": "7d90833ee81c6c2bea62d1e69b6ab97b8182cdab",
+      "path": "pyproject.toml",
+      "sha256": "8ab0d070b8027f77ddb560df876f60a9e6ab3d3ee5631df3b0191eddb62fc523"
+    },
+    {
+      "bytes": 4217,
+      "git_blob": "675a4d0a1f85cf81b822d3e3d6ff7b6b3e906fa7",
+      "path": "results/README.md",
+      "sha256": "edb558ee70359c50e0fc31e678490af4c434ec933fb3787313c78cd136f31cb2"
+    },
+    {
+      "bytes": 133695,
+      "git_blob": "f0f0db009ddce7a7553c63b7fa133b69ba1e9507",
+      "path": "results/joint.csv",
+      "sha256": "6bfc6a5b025561e7b1a7a5aa662f178bd01a33eea1a69c0fe102494cd6cf52fd"
+    },
+    {
+      "bytes": 6396,
+      "git_blob": "9ab2d5942a97bc2c891e3d32906ae9c7686a134e",
+      "path": "results/pairing.csv",
+      "sha256": "c88d0791735c91de4cacffcfbe038f44146e6b6610f8340956fac1f6bbc723e4"
+    },
+    {
+      "bytes": 13847,
+      "git_blob": "b4a922f87c30e10dce8f3c8f276ef289700863cb",
+      "path": "results/reproduce.py",
+      "sha256": "47941caf2a3e633692c3890d68df69736cfc05b5b0e613ff5a9d0a16253965cb"
+    },
+    {
+      "bytes": 40947,
+      "git_blob": "84f1e6fefa5666c6cd440d69f24604e8cf0fe2a1",
+      "path": "results/rotation.csv",
+      "sha256": "55964cd40cc33f93389e4fef21d5a7045e194b962bd3ccbd0d3052531bb3754a"
+    },
+    {
+      "bytes": 6622,
+      "git_blob": "a070f6fb1951b8fe01dab35fe75f910be53c77a8",
+      "path": "results/tables.md",
+      "sha256": "1af04e85133eef6e17606394756d3a090a280d3732a5dcbbf213067aae8bacef"
+    },
+    {
+      "bytes": 29311,
+      "git_blob": "2ad1781693d410a6caa492a4a04d3ce431b6da23",
+      "path": "results/transfer.csv",
+      "sha256": "f5957e2f2d3b694c99336b5c8b961896e7ace9fe644a893ef66a8f538c491083"
+    },
+    {
+      "bytes": 5762,
+      "git_blob": "6e5e3a4730c500676c1315a85e486408efe9817a",
+      "path": "wsp4vla/edit.py",
+      "sha256": "948f770ea3d251766d5343bec94de4d0f376c52edb104dfcfe4600295fb13cb1"
+    },
+    {
+      "bytes": 27606,
+      "git_blob": "1c630bdf96ae1892a3817833389942c4aa6c1c80",
+      "path": "benchmarks/tasks.json",
+      "sha256": "3687e6efaae764b30b3aa6f3badbb3017a543de7d6117b3a7b3d912069765944"
+    }
+  ],
+  "limits": {
+    "child_CPU_hard_seconds": 50,
+    "child_CPU_soft_seconds": 45,
+    "child_address_space_bytes": 2147483648,
+    "child_timeout_seconds": 70,
+    "wrapper_timeout_seconds": 85
+  },
+  "maintenance_status": "source only; this profile has not rerun original upstream records",
+  "new_actual_replay_executed": false,
+  "numpy": "2.3.5",
+  "original_frozen_utc": "2026-12-25T17:32:59.576869+00:00",
+  "original_protocol": {
+    "bytes": 3650,
+    "sha256": "3d8d67d4f01439b5ed3d0f3d8c5682e43a665a701da4a1f3264817bfb3892936"
+  },
+  "paired_records": 592,
+  "paired_settings": 8,
+  "planned_original_script_runs": 1,
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "qualification_scope": "Only separate synthetic retention qualification is authorized by this maintenance freeze; a future actual upstream replay requires its own explicit plan.",
+  "retention_profile": "hepta.wsp-record-replay-child-retention.v1",
+  "retention_sources": {
+    "retained_process.py": {
+      "bytes": 5727,
+      "sha256": "65bac7a3c25b3cec46c623a39b613075de913b5f23977a9712316d1c267a16ad"
+    },
+    "wsp_retention_io.py": {
+      "bytes": 1153,
+      "sha256": "27c493c509516c40781fcaa7a1a54761777544828c0e2b104b1cc7fc1b99c0c0"
+    }
+  },
+  "schema": "hepta.wsp4vla-record-replay.retention-v2",
+  "scope": [
+    "Recompute released outcome tables with the exact original --check script; not fresh simulator/model/editor reproduction.",
+    "Independent standard-library audit preserves paired task/start/noise/input identities and individual clean losses.",
+    "Published records already exposed; no training, selection or new held-out data.",
+    "No copying unreleased calibration images, model weights or agent transcripts.",
+    "Do not redistribute upstream source or complete tables without a clarified license; own source, pins and limited analysis may be published."
+  ],
+  "source": {
+    "bytes": 8126,
+    "sha256": "e9925d30191c2deccbfce922487e9e822b0cb586fe0b846f7db8a8133b4ff2f2"
+  },
+  "status": "source_only_not_executed",
+  "upstream_commit": "d3696207de5e49d9a8e63f15f443beb96e433306",
+  "upstream_repository": "DSBA-Lab/WSP4VLA"
+}

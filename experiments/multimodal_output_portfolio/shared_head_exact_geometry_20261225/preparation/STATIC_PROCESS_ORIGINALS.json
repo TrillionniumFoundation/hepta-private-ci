@@ -1,0 +1,102 @@
+{
+  "start": {
+    "audit_recorded": true,
+    "job": {
+      "args": [
+        "-I",
+        "-S",
+        "-B",
+        "-c",
+        "import ast,hashlib,json,os,platform,sys,time,zipfile\nfrom pathlib import Path\nstarted=time.monotonic()\npacket=json.loads(sys.stdin.read())\nroot=Path(\"/home/qian-qi/work/ndu-shared-head-geometry-29c21622-20261225-v1\")\nroot.mkdir(parents=True,exist_ok=False)\ndef write(path,raw):\n    path.parent.mkdir(parents=True,exist_ok=True)\n    with path.open(\"xb\") as f:\n        view=memoryview(raw);offset=0\n        while offset<len(view):\n            n=f.write(view[offset:])\n            if type(n) is not int or n<=0:raise OSError(\"No source write progress\")\n            offset+=n\n        f.flush();os.fsync(f.fileno())\ndef ident(raw):return {\"bytes\":len(raw),\"sha256\":hashlib.sha256(raw).hexdigest()}\nraw=(json.dumps(packet,ensure_ascii=False,indent=2)+\"\\n\").encode()\nwrite(root/\"SOURCE_PACKET.json\",raw)\nfiles={}\nfor name,text in packet[\"science_files\"].items():\n    path=root/\"source\"/name;data=text.encode()\n    write(path,data);files[str(path.relative_to(root))]=ident(data)\nfor name,text in packet[\"executor_files\"].items():\n    path=root/\"source/execution\"/name;data=text.encode()\n    write(path,data);files[str(path.relative_to(root))]=ident(data)\nfor group,folder,mname,expected in (\n    (\"science_files\",root/\"source\",\"SOURCE_MANIFEST.json\",packet[\"science_manifest\"]),\n    (\"executor_files\",root/\"source/execution\",\"EXECUTOR_MANIFEST.json\",packet[\"executor_manifest\"])):\n    raw=(folder/mname).read_bytes()\n    if hashlib.sha256(raw).hexdigest()!=expected:raise ValueError(\"Manifest hash\")\n    doc=json.loads(raw)\n    if set(packet[group])!=set(doc[\"files\"])|{mname}:raise ValueError(\"Complete source membership\")\n    for name,wanted in doc[\"files\"].items():\n        if ident((folder/name).read_bytes())!=wanted:raise ValueError(name)\nparsed=[]\nfor name in files:\n    if name.endswith(\".py\"):\n        text=(root/name).read_text()\n        tree=ast.parse(text,filename=name)\n        compile(tree,name,\"exec\",dont_inherit=True)\n        parsed.append(name)\nreceipt={\"status\":\"STATIC_PREPARATION_ONLY\",\"root\":str(root),\n    \"science_manifest\":packet[\"science_manifest\"],\"executor_manifest\":packet[\"executor_manifest\"],\n    \"files\":files,\"python_ast_compile_only\":parsed,\"python\":sys.version,\n    \"executable\":sys.executable,\"platform\":platform.platform(),\n    \"source_module_imports\":0,\"new_rank_or_fit_or_log_calls\":0,\n    \"new_scientific_execution\":0,\"elapsed_seconds\":time.monotonic()-started}\nwrite(root/\"STATIC_RECEIPT.json\",(json.dumps(receipt,sort_keys=True,indent=2)+\"\\n\").encode())\narchive=root/\"SOURCE_CANDIDATE_v1.zip\"\nwith zipfile.ZipFile(archive,\"x\",compression=zipfile.ZIP_DEFLATED,compresslevel=6) as z:\n    for name in [*files,\"STATIC_RECEIPT.json\",\"SOURCE_PACKET.json\"]:\n        z.write(root/name,name)\nwith zipfile.ZipFile(archive) as z:\n    if z.testzip() is not None:raise OSError(\"ZIP CRC\")\n    for name,wanted in files.items():\n        if ident(z.read(name))!=wanted:raise ValueError(\"ZIP source bytes\")\nhandoff={\"root\":str(root),\"source\":str(root/\"source\"),\"packet\":ident((root/\"SOURCE_PACKET.json\").read_bytes()),\n \"static_receipt\":ident((root/\"STATIC_RECEIPT.json\").read_bytes()),\n \"source_archive\":{**ident(archive.read_bytes()),\"path\":str(archive)},\n \"science_manifest\":packet[\"science_manifest\"],\"executor_manifest\":packet[\"executor_manifest\"],\n \"source_files\":len(files),\"python_ast_compile_only\":len(parsed),\n \"scientific_execution\":0,\"immutable_packet_blob\":\"f1516ad0462c799e7ca34de74607ab6e88a1311c\"}\nwrite(root/\"FINAL_HANDOFF.json\",(json.dumps(handoff,sort_keys=True,indent=2)+\"\\n\").encode())\nprint(json.dumps(handoff,sort_keys=True))\n"
+      ],
+      "created_unix_ms": 1798260992031,
+      "cwd": "/home/qian-qi/work",
+      "env_keys": [
+        "MKL_NUM_THREADS",
+        "NUMEXPR_NUM_THREADS",
+        "OMP_NUM_THREADS",
+        "OPENBLAS_NUM_THREADS",
+        "PYTHONDONTWRITEBYTECODE"
+      ],
+      "executable": "/usr/bin/python3.14",
+      "execution_mode": "operator",
+      "host": "rog",
+      "id": "1a2b0b5281f-d253-2c605",
+      "idempotency_key": "ndu-shared-head-geometry-v1-static-29c216-20261225",
+      "launch_error": null,
+      "launch_state": "launched",
+      "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2b0b5281f-d253-2c605",
+      "request_digest": "d78c653b0f069c30d8f2281fd9ade60dc6c3bbf5157bd28aeb4ea50f4971f9d7",
+      "request_fingerprint": 15531900519223566000,
+      "ssh_target": "rog-ts",
+      "system_jobctl": false,
+      "unit": "hepta-runtime-job-1a2b0b5281f-d253-2c605"
+    },
+    "launch": {
+      "backend": "systemd",
+      "launcher_pid": null,
+      "ok": true,
+      "unit": "hepta-runtime-job-1a2b0b5281f-d253-2c605"
+    },
+    "local_record_pending": false,
+    "reused": false
+  },
+  "terminal": {
+    "at_unix_ms": 1798260992700,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a2b0b5281f-d253-2c605",
+    "launch_nonce": "4c7961fbb63f2433f9b196cb4e23d53b",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 920,
+        "stored": 920
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "read": {
+    "audit_recorded": true,
+    "job_id": "1a2b0b5281f-d253-2c605",
+    "stderr": {
+      "bytes_hex": "",
+      "eof": true,
+      "next_offset": 0,
+      "offset": 0,
+      "size": 0,
+      "text": ""
+    },
+    "stdout": {
+      "bytes_hex": "7b226578656375746f725f6d616e6966657374223a202236646333613833666430363862633436613235373537613365316536643462613633383938303838373863656364353037323264316639633062333361623365222c2022696d6d757461626c655f7061636b65745f626c6f62223a202266313531366164303436326337393965376361333464653734363037616236653838613133313163222c20227061636b6574223a207b226279746573223a203133313436322c2022736861323536223a202235323535653335323966643931356161313361336363363834396636346164343565383864393966386263666436313061383333666663666435313064633535227d2c2022707974686f6e5f6173745f636f6d70696c655f6f6e6c79223a2031362c2022726f6f74223a20222f686f6d652f7169616e2d71692f776f726b2f6e64752d7368617265642d686561642d67656f6d657472792d32396332313632322d32303236313232352d7631222c2022736369656e63655f6d616e6966657374223a202235656436643365393866306438363664393166356536356332326236396332346432393035326363326137613435386465623364313966393836666337653938222c2022736369656e74696669635f657865637574696f6e223a20302c2022736f75726365223a20222f686f6d652f7169616e2d71692f776f726b2f6e64752d7368617265642d686561642d67656f6d657472792d32396332313632322d32303236313232352d76312f736f75726365222c2022736f757263655f61726368697665223a207b226279746573223a2039303535382c202270617468223a20222f686f6d652f7169616e2d71692f776f726b2f6e64752d7368617265642d686561642d67656f6d657472792d32396332313632322d32303236313232352d76312f534f555243455f43414e4449444154455f76312e7a6970222c2022736861323536223a202230623332643737666365353231666335386466373365333736336164643031383832666432616635666634393730303561656563336437323761396339313065227d2c2022736f757263655f66696c6573223a2032342c20227374617469635f72656365697074223a207b226279746573223a20343733352c2022736861323536223a202231343332376639633938666366653138326662396364383936333933383663636532653139376432313264666439616430343035326161373931323164623330227d7d0a",
+      "eof": true,
+      "next_offset": 920,
+      "offset": 0,
+      "size": 920,
+      "text": "{\"executor_manifest\": \"6dc3a83fd068bc46a25757a3e1e6d4ba6389808878cecd50722d1f9c0b33ab3e\", \"immutable_packet_blob\": \"f1516ad0462c799e7ca34de74607ab6e88a1311c\", \"packet\": {\"bytes\": 131462, \"sha256\": \"5255e3529fd915aa13a3cc6849f64ad45e88d99f8bcfd610a833ffcfd510dc55\"}, \"python_ast_compile_only\": 16, \"root\": \"/home/qian-qi/work/ndu-shared-head-geometry-29c21622-20261225-v1\", \"science_manifest\": \"5ed6d3e98f0d866d91f5e65c22b69c24d29052cc2a7a458deb3d19f986fc7e98\", \"scientific_execution\": 0, \"source\": \"/home/qian-qi/work/ndu-shared-head-geometry-29c21622-20261225-v1/source\", \"source_archive\": {\"bytes\": 90558, \"path\": \"/home/qian-qi/work/ndu-shared-head-geometry-29c21622-20261225-v1/SOURCE_CANDIDATE_v1.zip\", \"sha256\": \"0b32d77fce521fc58df73e3763add01882fd2af5ff497005aeec3d727a9c910e\"}, \"source_files\": 24, \"static_receipt\": {\"bytes\": 4735, \"sha256\": \"14327f9c98fcfe182fb9cd89639386cce2e197d212dfd9ad04052aa79121db30\"}}\n"
+    }
+  },
+  "statement": "Source file creation, byte verification, AST/compile only. No source-module import, rank, logit, QP, model, qualification or diagnostic run."
+}

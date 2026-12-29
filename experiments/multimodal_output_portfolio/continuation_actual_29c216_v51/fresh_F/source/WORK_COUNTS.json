@@ -1,0 +1,51 @@
+{
+  "claim_F_R_equals_live_compute": false,
+  "claim_existing_CPU28_counts": false,
+  "claimed_tower_gradient": false,
+  "models_executed": 0,
+  "normal_jobs_executed": 0,
+  "optimizer_steps": 0,
+  "schema": "ndu.encoder-projection.declared-work.v1",
+  "separate_from_boundary_call_counts": {
+    "NDU_calls": "not executed by this package; independently fixed caller contract required",
+    "live_and_F_model_loads": 1,
+    "live_and_F_observed_codec_decodes": 4,
+    "live_and_F_processor_loads": 1,
+    "live_and_R_explicit_F64_F32_seed_cast": 1,
+    "serialization_identity_finite_and_readback_operations": "separate real work; never counted as model boundary calls"
+  },
+  "source_only": true,
+  "success_contracts": {
+    "F": {
+      "boundary_calls": 12,
+      "captures": 42,
+      "events": 2,
+      "foundation_forward": 4,
+      "frames": 44,
+      "pool": 4,
+      "processor": 4,
+      "shared_vjp": 0
+    },
+    "R": {
+      "boundary_calls": 9,
+      "captures": 29,
+      "events": 0,
+      "foundation_forward": 0,
+      "frames": 29,
+      "pool_replay": 4,
+      "projection_replay": 4,
+      "shared_vjp": 1
+    },
+    "live": {
+      "boundary_calls": 13,
+      "captures": 47,
+      "events": 2,
+      "foundation_forward": 4,
+      "frames": 49,
+      "pool": 4,
+      "processor": 4,
+      "shared_vjp": 1
+    }
+  },
+  "target_reads": 0
+}

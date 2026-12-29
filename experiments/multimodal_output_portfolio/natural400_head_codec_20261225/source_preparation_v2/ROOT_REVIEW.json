@@ -1,0 +1,33 @@
+{
+  "schema": "hepta.natural400.head-codec.root-source-review.v2",
+  "science_manifest": "4f116f10d8d2746d45f3fddd09c9528f66fcbcaf55b8f0d3914df608d7edb4d4",
+  "executor_manifest": "ce8c19aea774e9a2463dd9ec265e9e6bcf37d862b333cc832981a8572ae70b30",
+  "reviewed_new_modules": [
+    "qualify_head400.py",
+    "head400_records.py",
+    "head400_fixtures.py"
+  ],
+  "actual_runtime_diff_from_qualified28": {
+    "runtime": "+13:         \"RLIMIT_FSIZE\":[100663296,100663296],\"RLIMIT_CORE\":[0,0]}\n-13:         \"RLIMIT_FSIZE\":[67108864,67108864],\"RLIMIT_CORE\":[0,0]}",
+    "entry": "+1: \"\"\"First fixed head/codec qualification, never training or a natural-data evaluation.\"\"\"\n-1: \"\"\"First fixed synthetic qualification, never a training or media entrypoint.\"\"\"\n+18: NUMERICAL_MODULES=(\"natural400_common\",\"natural400_heads\",\"neural_media_codecs\",\n+19:     \"memory_codec\",\"natural400_media\",\"natural400_records\",\"head400_fixtures\",\n+20:     \"head400_records\",\"qualify_head400\")\n-18: NUMERICAL_MODULES=(\"natural400_common\",\"natural400_input\",\"natural400_readout\",\n-19:                   \"qvi_batch\",\"natural400_fixtures\",\"natural400_records\",\"qualify_natural400\")\n+42:         if protocol.get(\"schema\")!=\"hepta.natural400.head-codec-protocol.v1\":\n-41:         if protocol.get(\"schema\")!=\"hepta.natural400.interface-protocol.v1\":\n+81:         store=modules[\"head400_records\"].Store(out/\"records\",ENTERED+policy[\"work_seconds\"])\n+82:         meter=modules[\"head400_records\"].Meter(store)\n-80:         store=modules[\"natural400_records\"].Store(out/\"records\",ENTERED+policy[\"work_seconds\"])\n-81:         meter=modules[\"natural400_records\"].Meter(store)\n+85:         fixture=modules[\"head400_fixtures\"].build()\n-84:         fixture=modules[\"natural400_fixtures\"].build()\n+90:         result=modules[\"qualify_head400\"].run(meter,fixture)\n-89:         result=modules[\"qualify_natural400\"].run(meter,fixture)\n+134:             archive=preserve(out,out.parent/(out.name+\".original.zip\"),96<<20)\n-133:             archive=preserve(out,out.parent/(out.name+\".original.zip\"),64<<20)\n+147:         try:write_all(1,(json.dumps({\"passed\":passed,\"schema\":\"hepta.natural400.head-codec-first.v1\",\n-146:         try:write_all(1,(json.dumps({\"passed\":passed,\"schema\":\"hepta.natural400.first.v1\",",
+    "outer": "+87:         if (result.get(\"passed\") is not True or result.get(\"fixed_cases\")!=25\n+88:                 or result.get(\"directional_checks\")!=9 or result.get(\"explicit_refusals\")!=12\n+89:                 or result.get(\"codec_checks\")!=4 or result.get(\"head_parameter_words\")!=812736\n-87:         if (result.get(\"passed\") is not True or result.get(\"fixed_cases\")!=28\n-88:                 or result.get(\"directional_checks\")!=15 or result.get(\"explicit_refusals\")!=13\n+118:         if any(result.get(k)!=0 for k in (\"foundation_encoder_calls\",\"old_bank_reads\",\n+119:                 \"actual_supervised_target_reads\",\"parameter_updates\",\"qvi_rollouts\",\n+120:                 \"actual_reward_calls\",\"rust_executions\",\"hia_calls\")):\n-117:         if any(result.get(k)!=0 for k in (\"new_foundation_encoder_calls\",\"old_bank_reads\",\n-118:                 \"target_value_reads\",\"codec_calls\",\"parameter_updates\",\"rust_executions\",\"hia_calls\")):\n+128:         if (result.get(\"actual_complete_head_forward_returns\")!=19\n+129:                 or result.get(\"actual_head_pullback_returns\")!=1\n+130:                 or result.get(\"actual_media_compose_returns\")!=1\n+131:                 or result.get(\"actual_serialize_returns\")!=8\n+132:                 or result.get(\"actual_decode_returns\")!=8\n+133:                 or result.get(\"soft_codec_derivative_claimed\") is not False):\n+134:             raise ValueError(\"Actual complete head/codec scope differs\")\n+162:             archive=preserve(root,root.parent/(root.name+\".original.zip\"),192<<20)\n-153:             archive=preserve(root,root.parent/(root.name+\".original.zip\"),128<<20)"
+  },
+  "original_five_modules_unchanged": true,
+  "previous_candidate": "3d08ec72fcf57f9368d520acd54456980dfa4ce2",
+  "documentation_correction": "RUN_FIRST_QUALIFICATION archive64/125 corrected to actual protocol96/192 MiB; no Python/science/case/tolerance change",
+  "changed_science_members": [
+    "RUN_FIRST_QUALIFICATION.md",
+    "SOURCE_MANIFEST.json"
+  ],
+  "changed_executor_members": [
+    "PLAN_FIXED.json",
+    "EXECUTOR_MANIFEST.json"
+  ],
+  "numerical_execution": 0,
+  "qualification_cases": 25,
+  "full_head_forwards": 19,
+  "full_head_reverse": 1,
+  "compose_count": 1,
+  "scope": "9 continuous-head directions, 4 actual codec and visible-word checks, 12 refusals; no codec derivative, actual reward, NDU, natural-bank or training claim",
+  "combination_domain_issue": "Readout's allowed tiny negative masses can exceed the existing head range at an extreme tolerance edge; this fixed synthetic qualification does not establish full accepted-domain inclusion."
+}

@@ -1,0 +1,10 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-I\",\n      \"-B\",\n      \"-c\",\n      \"import hashlib,os,sys\\nfrom pathlib import Path\\np=Path('/home/qian-qi/work/ndu-text-block-readonly-29c21622-20261227-v2/diagnostic_transport_v1')\\nb=sys.stdin.buffer.read((1<<20)+1)\\nif hashlib.sha256(b).hexdigest()!='07307ab45745ce73c392e6644e55ad7aec81ebf4b01dc611b78592da4c1b0c5b':raise ValueError(\\\"Exact readonly source\\\")\\nos.umask(0o077);p.mkdir(exist_ok=False)\\nf=p/\\\"inspect_saved_lp_and_wrap.py\\\"\\nwith f.open(\\\"xb\\\") as o:o.write(b);o.flush();os.fsync(o.fileno())\\nif f.read_bytes()!=b:raise ValueError(\\\"Exact source readback\\\")\\nos.execv(sys.executable,[sys.executable,\\\"-I\\\",\\\"-B\\\",str(f)])\\n\"\n    ],\n    \"created_unix_ms\": 1798352854599,\n    \"cwd\": \"/home/qian-qi/work\",\n    \"env_keys\": [\n      \"MKL_NUM_THREADS\",\n      \"OMP_NUM_THREADS\",\n      \"OPENBLAS_NUM_THREADS\",\n      \"PYTHONDONTWRITEBYTECODE\"\n    ],\n    \"executable\": \"/usr/bin/python3.14\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a2b62ede47-d253-3ae03\",\n    \"idempotency_key\": \"ndu-T-readonly-lp-projection-transport-first-29c21622-20261227-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2b62ede47-d253-3ae03\",\n    \"request_digest\": \"28490ba99ed0a4a3f25eb3a34a210cec7e26b7920013f422718a17bc6db2d282\",\n    \"request_fingerprint\": 2902864257958847651,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2b62ede47-d253-3ae03\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2b62ede47-d253-3ae03\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+    }
+  ],
+  "structuredContent": null,
+  "isError": false
+}

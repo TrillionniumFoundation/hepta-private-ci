@@ -1,0 +1,295 @@
+{
+  "files": [
+    {
+      "bytes": 2343,
+      "manifest_matches": true,
+      "name": "risk_budget_general.hia",
+      "read_in_full": true,
+      "sha256": "91713e5682eff82718ce9b49af450eb49eceeef0148831fab64fa23a86d59611"
+    },
+    {
+      "bytes": 2094,
+      "manifest_matches": true,
+      "name": "risk_budget_half.hia",
+      "read_in_full": true,
+      "sha256": "dfc45451a90b2e85113cfd3bde7ea0907cd95348211245de91136f28b6e09af1"
+    },
+    {
+      "bytes": 5280,
+      "manifest_matches": true,
+      "name": "gate_reference.py",
+      "read_in_full": true,
+      "sha256": "2ba3ff74812c9091c7f194947e58811729301ca9e8d25945e4122dd671071c0a"
+    },
+    {
+      "bytes": 3915,
+      "manifest_matches": true,
+      "name": "qualification_cases.py",
+      "read_in_full": true,
+      "sha256": "3063f0c9b29959ad12e7fbe596c26a1e82107b257d5af79d99fb536b37ea42b5"
+    },
+    {
+      "bytes": 9744,
+      "manifest_matches": true,
+      "name": "THEORY_ZH.md",
+      "read_in_full": true,
+      "sha256": "a3c0546e7c0d5ed38cae3d8385a2afb0322b3ff78edff6ee138ee820fa2ea433"
+    },
+    {
+      "bytes": 6039,
+      "manifest_matches": true,
+      "name": "SAFE_CORE_EXTENSION_ZH.md",
+      "read_in_full": true,
+      "sha256": "3d809dfef24f7f3820a7be1f28fad544bff9dc8c9fd5d7bd5076fe69a3ee88f8"
+    },
+    {
+      "bytes": 2562,
+      "manifest_matches": true,
+      "name": "README_ZH.md",
+      "read_in_full": true,
+      "sha256": "2db4a3a9d9ebd52bb4c42b13bdf789c24897a0334f7ea6918859d1d1e162bc6c"
+    },
+    {
+      "bytes": 6897,
+      "manifest_matches": true,
+      "name": "PROTOCOL.json",
+      "read_in_full": true,
+      "sha256": "f0abb1a64cd56ddf7a2c05490a068c58bb06f8553830924b94849b7afde8adaa"
+    },
+    {
+      "bytes": 11925,
+      "manifest_matches": true,
+      "name": "CAPABILITY_AUDIT.json",
+      "read_in_full": true,
+      "sha256": "2337e08362a230e20e91dde0238c9daf8beb888e5eda96a9f960a9174e1af462"
+    },
+    {
+      "bytes": 1463,
+      "manifest_matches": true,
+      "name": "SOURCE_PROVENANCE.json",
+      "read_in_full": true,
+      "sha256": "868a0754fb04d07a386014693b23c98ff4d4ac0c75d2da845b11d1589759f952"
+    }
+  ],
+  "findings": [
+    {
+      "boundary": "The gate does not estimate or calibrate p, bind owner/history/scale, reveal Y, prove child bounds, or authenticate the provenance of the scalar inputs. Fixed-hidden-law mixtures require the separately stated shared visible-policy contract.",
+      "conclusion": "The mathematical input p=n/d is explicitly P(E=1|I) for the actual next visible event. The old posterior16 n/d is P(Y=1|+), whereas its event mass is d/256. Reusing the word format does not establish equality of these probabilities. The candidate requires a host calculation of the visible successor law rather than a relabelled posterior.",
+      "id": "R1_VISIBLE_LAW",
+      "locations": [
+        "THEORY_ZH.md §1/§4",
+        "PROTOCOL.json semantics",
+        "gate_reference.py unpack/exact_reference"
+      ],
+      "status": "consistent"
+    },
+    {
+      "costs": "For random/branch-dependent current cost, a common almost-sure upper factor or correct joint per-branch charged moment is necessary. E[exp(eta*c)] alone is not a valid substitute without an additional factorization assumption. Costs placed inside child moments must not also be charged by F.",
+      "endpoints": "At p=0 or p=1 the zero-probability term contributes nothing; any extension used to name that conditional value is bookkeeping only. Both supplied budget words remain ABI-checked. This scalar gate does not create a missing possible child.",
+      "id": "R2_CONSERVATIVE_GATE",
+      "locations": [
+        "THEORY_ZH.md §3/§4",
+        "gate_reference.py scaled_budget/encode_upper_cost_ratio"
+      ],
+      "proof": "For S>0, r_i<=q_i/S, qp/S<=m_p, and exp(eta*c)<=Fnum/Fden, nonnegativity gives exp(eta*c)*((1-p)r0+p*r1)<=(Fnum/Fden)*((1-p)q0+p*q1)/S<=qp/S<=m_p whenever the integer gate accepts. Positive d and Fden make cross multiplication exact; equality is accepted. No child independence is required.",
+      "rounding": "Child bounds are rounded upward, parent allowance downward, and an already justified positive rational fee upper bound upward. Overflows reject rather than saturate. Probability approximations require a different uncertainty contract, not child-budget rounding.",
+      "status": "consistent"
+    },
+    {
+      "bound": "With Q=2^32-1, n*q1+(d-n)*q0<=d*Q<=256*Q<2^40, so both cross-products are at most 65535*256*Q<2^56. All inputs are widened before products; each intermediate is bounded. The sum bound uses the weights adding to d.",
+      "codes": "0/1/2 have distinct declared meanings; decode_return also rejects bool. A domain-error return is not permission to execute an uncharged alternative.",
+      "domain": "All five original arguments must be exact Python int instances in u32; bool, float, coercion, wrapping, tuple/container and arity deviations are rejected at the host interface. P high bits 18..31 must vanish; 1<=d<=256 and 0<=n<=d. Fee components are positive u16 mathematical components carried in one u32, not a new u16 ABI.",
+      "id": "R3_GENERAL_WORD_SEMANTICS",
+      "invalid_paths": "Invalid n>d (also d=0, d>256, reserved P bits or zero fee component) branches to return code 2 before the valid block. The u32 int.sub.wrap is not reached on that path. If considered independently, it means (d-n) mod 2^32 before zero-extension, not an unrestricted signed d-n or an invented u64 subtraction. All u64 wrap operations retain their modulo-2^64 semantics outside any proved no-overflow path; the no-overflow lemma is restricted to admitted inputs.",
+      "locations": [
+        "risk_budget_general.hia entry/valid/invalid",
+        "gate_reference.py admit_abi/unpack"
+      ],
+      "shifts": "The two checked shift counts are constants 9 and 16, below width 32 for every original ABI word; effects(trap) is explicitly declared as required by Core. bool.and is eager only over already safely computed scalar values; it does not speculatively execute the valid block.",
+      "status": "consistent"
+    },
+    {
+      "accepted_words": "P in {512,513,1024,1025,1026} and F in {65537,65538} only. These encode p=0,1/2,1 (including declared endpoint representations) and fee factors 1 or 2. Numerically equivalent but unlisted fee/probability encodings are not silently normalized.",
+      "admission": "All other words return 2; five u32 parameter types and one u32 return remain unchanged. This is a separately named restricted candidate, not an implementation of arbitrary rational probability or fee factors.",
+      "id": "R4_NARROW_PROFILE",
+      "locations": [
+        "risk_budget_half.hia",
+        "THEORY_ZH.md §6",
+        "PROTOCOL.json minimum"
+      ],
+      "native_boundary": "Its 36 source operations fall within the retained whitelist, but no actual parser/Core/object/ELF/refinement or finite workload result follows from this static inclusion.",
+      "proof": "The code forms T=2*q0, q0+q1 or 2*q1 for p=0,1/2 or 1 and checks F*T<=2*qp. T<=2*Q<2^33, F*T<=4*Q<2^34; all u64 additions are exact on the full allowed domain.",
+      "status": "consistent"
+    },
+    {
+      "blocked": "The general native-refinement blocker is real under the retained contract and is not closed by the half-profile, producer identity, finite examples or old posterior proof. Unsupported/unknown/timeout cannot become proved. No actual new service refusal was observed or fabricated.",
+      "extension_scope": "The proposed extension is a responsibility design only. Exact current checker/emitter implementation and actual new emitted bytes are not supplied. General u64 modulo multiplication and checked u32 logical shift require independent Core and x86 semantics, width/count/flag/ABI/loader controls, and newly frozen checker/profile identities.",
+      "id": "R5_SAFE_CORE_BOUNDARY",
+      "locations": [
+        "SAFE_CORE_EXTENSION_ZH.md",
+        "CAPABILITY_AUDIT.json",
+        "PROTOCOL.json general"
+      ],
+      "status": "consistent",
+      "upstream_check": "The fixed direct backend lists int.mul.wrap and int.shr.checked; the retained independent safe-core operation list does not. The five scalar words fit the recorded six-word ABI, and inventories are 42/36 operations and 3 blocks per program, under 64/16."
+    },
+    {
+      "counts": "Each profile specifies 480 valid combinations plus 16 malformed/out-of-profile probability words and 8 fee words, totaling 504. The host-only matrix is five positions times four disallowed original values plus four container/arity cases, totaling 24. These are planned counts, not passed cases.",
+      "future_cost": "2016 candidate/baseline native/VM returns and all new proof, reference, I/O and control costs remain future planned work. They cannot be claimed from the old 1380-return posterior result.",
+      "id": "R6_FIXED_FUTURE_MATRIX",
+      "independent_expression": "The integer cross-product and Fraction mixture are algebraically separate calculations but share the same ABI/unpack/profile admission. Their agreement would not independently validate that shared admission.",
+      "locations": [
+        "qualification_cases.py",
+        "PROTOCOL.json fixed_matrix/future_minimum_execution"
+      ],
+      "retention": "minimum_workload requires a retained event sink, records intent and each reference return before comparisons, and emits full-width cross-products as decimal strings. It does not implement the 24 host refusal gate or an actual bounded executor; the protocol explicitly requires that later, separately reviewed work.",
+      "status": "source_plan_consistent_not_executed",
+      "workload_plan": "The compact-byte plan is compatible with the stated static format: 504*92+13063 argument digits+504*4 argument commas+503 case commas+89 wrapper bytes+one LF=62040. No case predicate or generator was evaluated during this review. Actual encoding still must be measured and admitted at execution."
+    }
+  ],
+  "immutable_upstream_readbacks": [
+    {
+      "blob": "21c78d01144eac058c407dc716252831559dd5b4",
+      "bytes": 3729,
+      "matches": true,
+      "name": "posterior_contract.py",
+      "sha256": "de8adc673b0b3ee4b94a826d198779a24c07ae9b51f7cc6c0bfe9270ed615665"
+    },
+    {
+      "blob": "18a4af739b79f0b30cc0fb1a58bedcda7563df02",
+      "bytes": 1843,
+      "matches": true,
+      "name": "discovery_exact/backend.txt",
+      "sha256": "8014880ee9d746896b56ca255831d2722a47cc2a93364eb5a5ef70e4bad6c8ee"
+    },
+    {
+      "blob": "d761675a5004d402b81ce520200f5e41fdcfe3b3",
+      "bytes": 15132,
+      "matches": true,
+      "name": "discovery_exact/machine_validation.txt",
+      "sha256": "4c679d0e198c3b0b3b8f81c02b03626d4179405955f3f474aa7f67e2b1f9381e"
+    },
+    {
+      "blob": "343bb1586547965232f85fa3ba57141aead69cf5",
+      "bytes": 9236,
+      "matches": true,
+      "name": "discovery_exact/assembly_grammar.txt",
+      "sha256": "412afc4f48318cc3a8ec5c9c5aeeaa2f4d2a66cc654849a0f14ce6a083ff2732"
+    },
+    {
+      "blob": "057c4874d37f9a42ae0bf749680987f18ae1dd97",
+      "bytes": 56879,
+      "coverage": "Primitive scalar/terminator normative sections; other sections not independently reread.",
+      "matches": true,
+      "name": "discovery_exact/core_language.txt",
+      "sha256": "3f273509a0c488fd98889cb446a795f03cd30a9b05b7832f5eb45151429fea65"
+    }
+  ],
+  "limitations": [
+    "No claim that these scalar integers came from the actual current owner, complete visible filtration or calibrated physical successor law.",
+    "No claim that F is a certified exponential upper bound: encode_upper_cost_ratio assumes a valid rational bound supplied separately.",
+    "Host rational helper arguments outside the fixed five-u32 reference domain do not yet have an executor-level bit/work budget; the packet explicitly has no actual executor.",
+    "Old results and worker/checker receipts quoted in the candidate were not rerun or fully independently re-audited here. Only the named normative source blobs were independently fetched/read.",
+    "No general NDU solve, dynamic-programming optimality, hard physical work-budget enforcement, full400 integration, performance benefit, adoption or production authority is established.",
+    "Source hashes identify the reviewed bytes, not mathematical truth or execution authorization."
+  ],
+  "nonblocking_clarification": [
+    {
+      "id": "N1_FEE_RATIO_AMBIGUITY",
+      "issue": "The unqualified example '2/2 ... 仍不属于' is ambiguous: probability (n,d)=(2,2) is explicitly admitted by word 1026.",
+      "location": "THEORY_ZH.md §6, sentence beginning '其他本来对一般门合法的字也返回2'",
+      "precise_reading_and_suggestion": "Specify that this is the fee ratio Fnum/Fden=2/2 (word 131074), which the narrow fee list rejects although it equals one. This does not require an algorithm or matrix change; source/reference already agree."
+    }
+  ],
+  "publication_note": "This receipt may be stored as an unattached Git blob and later published by root. It does not authorize a first qualification.",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "review_execution_counts": {
+    "Git_tree_commit_ref_changes": 0,
+    "HIA_calls": 0,
+    "ROG_calls": 0,
+    "candidate_AST_compile": 0,
+    "candidate_imports": 0,
+    "reference_calls": 0,
+    "scientific_runs": 0,
+    "source_edits": 0,
+    "workload_generation": 0
+  },
+  "reviewer": "ndu_theory",
+  "schema": "hepta.hia.visible-risk-budget.independent-static-review.v1",
+  "scope": {
+    "approves_execution": false,
+    "general_native_refinement_closed": false,
+    "independent_numeric_qualification": false,
+    "not_performed": [
+      "Python import/AST/compile",
+      "reference evaluation",
+      "workload generation",
+      "HIA parser/import/build/proof/VM/native execution",
+      "ROG access",
+      "new executor",
+      "source edits",
+      "Git tree/commit/ref mutation",
+      "old qualification replay",
+      "private data or credentials"
+    ],
+    "service_source_or_loader_soundness_proved": false,
+    "source_and_proof": "Full independent reading of all 11 packet files, including both HIA programs, both Python files, theory, extension design, protocol, provenance, capability audit and manifest.",
+    "static_operations": [
+      "Git immutable reads",
+      "UTF-8 lengths and SHA-256 checks",
+      "JSON parsing",
+      "source-text instruction inventory",
+      "algebra and contract reasoning"
+    ],
+    "upstream": "Five immutable upstream Git blobs read and hash/length checked. Four read in full; core_language.txt only primitive scalar/effect/terminator normative sections. No claim to have read deployed checker implementation."
+  },
+  "static_instruction_inventory": {
+    "risk_budget_general.hia": {
+      "blocks": 3,
+      "functions": 1,
+      "opcodes": {
+        "bit.and": 2,
+        "bool.and": 5,
+        "compare.gt": 3,
+        "compare.le": 4,
+        "const": 10,
+        "int.add.wrap": 1,
+        "int.cast": 8,
+        "int.mul.wrap": 5,
+        "int.shr.checked": 2,
+        "int.sub.wrap": 1,
+        "select": 1
+      },
+      "operations": 42
+    },
+    "risk_budget_half.hia": {
+      "blocks": 3,
+      "functions": 1,
+      "opcodes": {
+        "bool.and": 1,
+        "bool.or": 5,
+        "compare.eq": 7,
+        "compare.le": 1,
+        "const": 10,
+        "int.add.wrap": 5,
+        "int.cast": 3,
+        "select": 4
+      },
+      "operations": 36
+    }
+  },
+  "status": "NO_BLOCKING_FINDING_IN_DECLARED_SOURCE_ONLY_SCOPE",
+  "subject": {
+    "files_read_in_full": 11,
+    "git_prefix": "experiments/multimodal_output_portfolio/hia_visible_risk_budget_gate_20261225",
+    "manifest_itself_verified": true,
+    "manifest_payloads_verified": 10,
+    "packet_blob": "2aa8d43e595d06f0f27eb32549f2c81393c21463",
+    "packet_bytes": 58325,
+    "packet_sha256": "f532f7df953c0ede09e8c5d248e68572a34cf50e3f2327da250c60b93e65015c",
+    "source_manifest": {
+      "bytes": 1659,
+      "sha256": "7bf8a248cb3240fd37473b60d01ef1ec05b57341180a4bf7a41dd7307b84f80c"
+    }
+  }
+}

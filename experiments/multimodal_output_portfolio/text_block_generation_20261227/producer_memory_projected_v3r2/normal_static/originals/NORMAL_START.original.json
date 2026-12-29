@@ -1,0 +1,38 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "-c",
+      "import base64,hashlib,json,os,resource,sys\nfrom pathlib import Path\nraw=sys.stdin.buffer.read((1<<20)+1)\nif len(raw)>1<<20 or hashlib.sha256(raw).hexdigest()!='3c67994436239ff8acc177c16319d74de10db7cebafdf0a692a30d48bc1cc1e4':raise ValueError('Exact static transport')\nx=json.loads(raw);root=Path('/home/qian-qi/work/ndu-text-block-development-n2-29c21622-20261226-v3')\nos.umask(0o077);root.mkdir(exist_ok=False)\nresource.setrlimit(resource.RLIMIT_AS,(512<<20,512<<20));resource.setrlimit(resource.RLIMIT_CPU,(60,60))\nfor name,data in [('PREPARE_SOURCE.py',x['script'].encode()),('SOURCE_PACKET.zlib',base64.b64decode(x['packet_base64'],validate=True))]:\n with (root/name).open('xb') as f:f.write(data);f.flush();os.fsync(f.fileno())\n if (root/name).read_bytes()!=data:raise OSError('Full static write')\nos.execv('/usr/bin/python3.14',['/usr/bin/python3.14','-I','-S','-B',str(root/'PREPARE_SOURCE.py'),str(root/'SOURCE_PACKET.zlib'),x['compressed_sha256']])\n"
+    ],
+    "created_unix_ms": 1798355482473,
+    "cwd": "/home/qian-qi/work",
+    "env_keys": [
+      "PYTHONDONTWRITEBYTECODE"
+    ],
+    "executable": "/usr/bin/python3.14",
+    "execution_mode": "operator",
+    "host": "rog",
+    "id": "1a2b656f769-d253-3b387",
+    "idempotency_key": "ndu-text-block-v3r2-source-only-29c21622-20261226-v1",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2b656f769-d253-3b387",
+    "request_digest": "dd4f0281ec8a583ff821860b7db40e3c3043f795aa41881a843c3d6a408ae55c",
+    "request_fingerprint": 15946967562584741951,
+    "ssh_target": "rog-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a2b656f769-d253-3b387"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a2b656f769-d253-3b387"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

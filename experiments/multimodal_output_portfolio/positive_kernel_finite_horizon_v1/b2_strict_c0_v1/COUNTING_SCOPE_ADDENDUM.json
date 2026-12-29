@@ -1,0 +1,16 @@
+{
+  "actual_measurement_status": "not run; nested counts are fixed call-graph arithmetic, not runtime instrumentation",
+  "fixed_success_counts": {
+    "direct_C0_exp_point_entries": 34,
+    "direct_LSE_entries": 37,
+    "nested_exp_point_invocations_inside_LSE_by_frozen_source_structure": 134,
+    "nested_log_point_invocations_inside_LSE_by_structure": 74,
+    "total_exp_point_invocations_including_LSE_by_structure": 168
+  },
+  "meaning": "Protocol exp_requested/returned/retained and strict_exp_point_calls count direct exp_point entries made by the C0 wrapper. They do not count nested calls inside a complete logsumexp_enclosure entry.",
+  "nested_exp_derivation": "4 row masses*5 +16 row endpoints*5 +1 exact-equal-context mass*2 +16 context endpoints*2 =134",
+  "not_independent_scientific_experiments": true,
+  "retention_boundary": "Every direct exp_point/LSE API complete return is retained before further checks. The unmodified LSE return includes every shifted exp enclosure. Internal series and log helper locals are not newly instrumented or claimed fully captured.",
+  "schema": "ndu.b2.strict-c0.counting-scope.v1",
+  "source_manifest_unchanged": "4d69867409d43c80c2bd54079a456e284c745187479b739c1d6dffc5f063bada"
+}

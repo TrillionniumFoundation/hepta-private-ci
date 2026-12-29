@@ -1,0 +1,73 @@
+{
+  "acceptance_scope": "fixed exact-log-law arithmetic and saved evidence; not actual B2 physical error or production IEEE graph coverage",
+  "actual_API_attempts": 25,
+  "actual_archive": {
+    "bytes": 10910,
+    "path": "/workspace/scratch/29c21622cfa1/root_action_ce_interval_v1/ACTUAL.original.zip",
+    "sha256": "419bfb1e028b448ffc5a96889b87ff9dffc9e55904d9b60089fa51e4dabe9f98"
+  },
+  "actual_expected_exceptions": 8,
+  "actual_fixed_groups": 7,
+  "actual_journal_rows": 125,
+  "actual_typed_returns": 17,
+  "all_originals_unchanged": true,
+  "blocking_findings": [],
+  "major_interval_width_gates": 49,
+  "maximum_major_width_exact": "2^-191",
+  "new_candidate_imports_calls_exp_log_CE": 0,
+  "new_model_target_native_remote_Rust_Git": 0,
+  "new_qualification_runs": 0,
+  "ordinary_original_checks": 75,
+  "original_child_process": {
+    "child_system_seconds": 0.079346,
+    "child_user_seconds": 0.9852789999999999,
+    "exit_code": 0,
+    "max_rss_kib_linux": 11136,
+    "stderr_bytes": 0,
+    "stdout_bytes": 50,
+    "timed_out": false,
+    "wall_seconds": 1.261539654000444
+  },
+  "original_qualification_runs": 1,
+  "original_request": {
+    "address_space_limit_bytes": 536870912,
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-I",
+      "-B",
+      "/workspace/scratch/29c21622cfa1/root_action_ce_interval_v1/source/experiment.py",
+      "/workspace/scratch/29c21622cfa1/root_action_ce_interval_v1/actual_v1"
+    ],
+    "cpu_hard_seconds": 45,
+    "cpu_soft_seconds": 40,
+    "cwd": "/workspace/scratch/29c21622cfa1/root_action_ce_interval_v1/actual_v1",
+    "retry": false,
+    "scope": "one local exact-arithmetic qualification; no model/native/targets",
+    "wall_timeout_seconds": 55
+  },
+  "original_scientific_experiments": 0,
+  "passed": true,
+  "peer_audit_first_exit": "TypeError: float during final RESULT metadata serialization, after all checks saved",
+  "peer_failure_original": {
+    "bytes": 118841,
+    "path": "/workspace/scratch/29c21622cfa1/runtime_hia_action_ce_interval_actual_peer_v1/AUDIT_FAILURE.original.json",
+    "sha256": "3cee62c1ed4630f7b244bbe73c16622d93dfb3764b00ff539e8bae327f9bea08"
+  },
+  "peer_finalization": "separate metadata-only completion; no candidate, interval kernel or qualification replay",
+  "readback_checks_passed": 1043,
+  "resource_scope": "55wall/40-45CPU/512MiB limit child only; outer archive outside that wall cap",
+  "saved_interval_occurrences": 238,
+  "schema": "ndu.action-ce.actual-peer.result.v1",
+  "source_manifest": {
+    "bytes": 1150,
+    "path": "/workspace/scratch/29c21622cfa1/root_action_ce_interval_v1/SOURCE_MANIFEST.json",
+    "sha256": "0bce9d76847fd810a005740ba2f69926d0ff3ee7af0963db75e288205b1f158b"
+  },
+  "tag_counts": {
+    "fraction_occurrences": 846,
+    "interval_occurrences": 238,
+    "max_fraction_word_bits": 1075,
+    "rejected_float_words": 1,
+    "tuple_occurrences": 175
+  }
+}

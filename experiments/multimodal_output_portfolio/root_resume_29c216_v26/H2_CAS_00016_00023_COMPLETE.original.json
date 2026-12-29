@@ -1,0 +1,502 @@
+{
+  "schema": "ndu.h2.fixed-normal-originals.v1",
+  "source_manifest_sha256": "833bed02e1341559eb01212dff579dc26f002c0c471fa947ca1f747046581d57",
+  "automatic_scientific_retry": false,
+  "complete": true,
+  "stages": [
+    {
+      "id": "cas_00016",
+      "request_original_utf8": "{\"args\":[\"-I\",\"-B\",\"-u\",\"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/source_package/source/h2_saved_runner.py\",\"--root\",\"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/source_package\",\"--source-sha\",\"833bed02e1341559eb01212dff579dc26f002c0c471fa947ca1f747046581d57\",\"--binding\",\"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/ROOT_BINDING.json\",\"--binding-sha\",\"50d888c1d45888ef7f1d46b9f3b691c0859e4086f2ecbdf9ebd280bf89a5ea86\",\"--stage\",\"cas\",\"--output\",\"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/first_saved_readback_v1r1/cas_00016\",\"--plan\",\"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/first_saved_readback_v1r1/plan/PLAN.json\",\"--plan-sha\",\"12598b08f932a793dbe0cb43d2e9510db9aa3ba3e149f60549189698ab4785d3\",\"--task\",\"cas_00016\"],\"cpu_quota_percent\":100,\"cwd\":\"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1\",\"executable\":\"/usr/bin/python3.14\",\"host\":\"rog\",\"idempotency_key\":\"ndu-h2-saved-cas_00016-29c21622-v1r1\",\"memory_max_bytes\":2147483648,\"nice\":15,\"timeout_seconds\":420}\n",
+      "request_pin": {
+        "bytes": 1087,
+        "sha256": "001ef39d1c736867ef2c02b7d950889218392fdfab2e8094408b9b858eb40562"
+      },
+      "start_original": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-I\",\n      \"-B\",\n      \"-u\",\n      \"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/source_package/source/h2_saved_runner.py\",\n      \"--root\",\n      \"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/source_package\",\n      \"--source-sha\",\n      \"833bed02e1341559eb01212dff579dc26f002c0c471fa947ca1f747046581d57\",\n      \"--binding\",\n      \"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/ROOT_BINDING.json\",\n      \"--binding-sha\",\n      \"50d888c1d45888ef7f1d46b9f3b691c0859e4086f2ecbdf9ebd280bf89a5ea86\",\n      \"--stage\",\n      \"cas\",\n      \"--output\",\n      \"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/first_saved_readback_v1r1/cas_00016\",\n      \"--plan\",\n      \"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/first_saved_readback_v1r1/plan/PLAN.json\",\n      \"--plan-sha\",\n      \"12598b08f932a793dbe0cb43d2e9510db9aa3ba3e149f60549189698ab4785d3\",\n      \"--task\",\n      \"cas_00016\"\n    ],\n    \"created_unix_ms\": 1798440610570,\n    \"cwd\": \"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1\",\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3.14\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a2bb69eb0a-49c7-4ccc\",\n    \"idempotency_key\": \"ndu-h2-saved-cas_00016-29c21622-v1r1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2bb69eb0a-49c7-4ccc\",\n    \"request_digest\": \"c97ac0fd8dd147bab89d46490e7ca3b79043e9624116061dfe2e486e7c391b07\",\n    \"request_fingerprint\": 14518128544020776890,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2bb69eb0a-49c7-4ccc\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2bb69eb0a-49c7-4ccc\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "status_observations_original": [
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"audit_recorded\": true,\n  \"backend\": \"systemd\",\n  \"job_id\": \"1a2bb69eb0a-49c7-4ccc\",\n  \"state\": \"running\",\n  \"systemd\": {\n    \"ActiveState\": \"active\",\n    \"Description\": \"Hepta Runtime job 1a2bb69eb0a-49c7-4ccc 5466c6a62e6282216411605e440d0ec8\",\n    \"ExecMainCode\": \"0\",\n    \"ExecMainPID\": \"2041226\",\n    \"ExecMainStatus\": \"0\",\n    \"InvocationID\": \"677b8c6900fb4aabbc9417379857f273\",\n    \"LoadState\": \"loaded\",\n    \"Result\": \"success\",\n    \"SubState\": \"running\"\n  }\n}"
+            }
+          ],
+          "structuredContent": null,
+          "isError": false
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"audit_recorded\": true,\n  \"backend\": \"systemd\",\n  \"job_id\": \"1a2bb69eb0a-49c7-4ccc\",\n  \"state\": \"running\",\n  \"systemd\": {\n    \"ActiveState\": \"active\",\n    \"Description\": \"Hepta Runtime job 1a2bb69eb0a-49c7-4ccc 5466c6a62e6282216411605e440d0ec8\",\n    \"ExecMainCode\": \"0\",\n    \"ExecMainPID\": \"2041226\",\n    \"ExecMainStatus\": \"0\",\n    \"InvocationID\": \"677b8c6900fb4aabbc9417379857f273\",\n    \"LoadState\": \"loaded\",\n    \"Result\": \"success\",\n    \"SubState\": \"running\"\n  }\n}"
+            }
+          ],
+          "structuredContent": null,
+          "isError": false
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"at_unix_ms\": 1798440630648,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2bb69eb0a-49c7-4ccc\",\n  \"launch_nonce\": \"5466c6a62e6282216411605e440d0ec8\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 100,\n      \"stored\": 100\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+            }
+          ],
+          "structuredContent": null,
+          "isError": false
+        }
+      ],
+      "status_final_original": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"at_unix_ms\": 1798440630648,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2bb69eb0a-49c7-4ccc\",\n  \"launch_nonce\": \"5466c6a62e6282216411605e440d0ec8\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 100,\n      \"stored\": 100\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "logs_original": [
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2bb69eb0a-49c7-4ccc\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b22706173736564223a747275652c22726563656970745f736861323536223a2234333331306661643731333835386238643434306332616566366230383265333066663034343162663432623730336662393133313338356438313239653835227d0a\",\n    \"eof\": true,\n    \"next_offset\": 100,\n    \"offset\": 0,\n    \"size\": 100,\n    \"text\": \"{\\\"passed\\\":true,\\\"receipt_sha256\\\":\\\"43310fad713858b8d440c2aef6b082e30ff0441bf42b703fb9131385d8129e85\\\"}\\n\"\n  }\n}"
+            }
+          ],
+          "structuredContent": null,
+          "isError": false
+        }
+      ],
+      "log_observation_errors_original": []
+    },
+    {
+      "id": "cas_00017",
+      "request_original_utf8": "{\"args\":[\"-I\",\"-B\",\"-u\",\"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/source_package/source/h2_saved_runner.py\",\"--root\",\"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/source_package\",\"--source-sha\",\"833bed02e1341559eb01212dff579dc26f002c0c471fa947ca1f747046581d57\",\"--binding\",\"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/ROOT_BINDING.json\",\"--binding-sha\",\"50d888c1d45888ef7f1d46b9f3b691c0859e4086f2ecbdf9ebd280bf89a5ea86\",\"--stage\",\"cas\",\"--output\",\"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/first_saved_readback_v1r1/cas_00017\",\"--plan\",\"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/first_saved_readback_v1r1/plan/PLAN.json\",\"--plan-sha\",\"12598b08f932a793dbe0cb43d2e9510db9aa3ba3e149f60549189698ab4785d3\",\"--task\",\"cas_00017\"],\"cpu_quota_percent\":100,\"cwd\":\"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1\",\"executable\":\"/usr/bin/python3.14\",\"host\":\"rog\",\"idempotency_key\":\"ndu-h2-saved-cas_00017-29c21622-v1r1\",\"memory_max_bytes\":2147483648,\"nice\":15,\"timeout_seconds\":420}\n",
+      "request_pin": {
+        "bytes": 1087,
+        "sha256": "c571f72d4e83458c4b17eac2f4b797f707b1a0e6dd9721aa0b67823ca2a71a45"
+      },
+      "start_original": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-I\",\n      \"-B\",\n      \"-u\",\n      \"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/source_package/source/h2_saved_runner.py\",\n      \"--root\",\n      \"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/source_package\",\n      \"--source-sha\",\n      \"833bed02e1341559eb01212dff579dc26f002c0c471fa947ca1f747046581d57\",\n      \"--binding\",\n      \"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/ROOT_BINDING.json\",\n      \"--binding-sha\",\n      \"50d888c1d45888ef7f1d46b9f3b691c0859e4086f2ecbdf9ebd280bf89a5ea86\",\n      \"--stage\",\n      \"cas\",\n      \"--output\",\n      \"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/first_saved_readback_v1r1/cas_00017\",\n      \"--plan\",\n      \"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/first_saved_readback_v1r1/plan/PLAN.json\",\n      \"--plan-sha\",\n      \"12598b08f932a793dbe0cb43d2e9510db9aa3ba3e149f60549189698ab4785d3\",\n      \"--task\",\n      \"cas_00017\"\n    ],\n    \"created_unix_ms\": 1798440649242,\n    \"cwd\": \"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1\",\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3.14\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a2bb6a821a-49c7-4ce5\",\n    \"idempotency_key\": \"ndu-h2-saved-cas_00017-29c21622-v1r1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2bb6a821a-49c7-4ce5\",\n    \"request_digest\": \"403da7ab5ef32b8bba975d8ca619e236f7b630f21ac15ed76d13d2ccac5dad6e\",\n    \"request_fingerprint\": 4629040346480978827,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2bb6a821a-49c7-4ce5\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2bb6a821a-49c7-4ce5\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "status_observations_original": [
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"at_unix_ms\": 1798440664636,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2bb6a821a-49c7-4ce5\",\n  \"launch_nonce\": \"fc60132cc1ed1b25aeb19183b48d7fdb\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 100,\n      \"stored\": 100\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+            }
+          ],
+          "structuredContent": null,
+          "isError": false
+        }
+      ],
+      "status_final_original": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"at_unix_ms\": 1798440664636,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2bb6a821a-49c7-4ce5\",\n  \"launch_nonce\": \"fc60132cc1ed1b25aeb19183b48d7fdb\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 100,\n      \"stored\": 100\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "logs_original": [
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2bb6a821a-49c7-4ce5\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b22706173736564223a747275652c22726563656970745f736861323536223a2231336264393732636636366434646630326237303930303034306164353835643238613432656438366138636133643665376133303464643537376430623839227d0a\",\n    \"eof\": true,\n    \"next_offset\": 100,\n    \"offset\": 0,\n    \"size\": 100,\n    \"text\": \"{\\\"passed\\\":true,\\\"receipt_sha256\\\":\\\"13bd972cf66d4df02b70900040ad585d28a42ed86a8ca3d6e7a304dd577d0b89\\\"}\\n\"\n  }\n}"
+            }
+          ],
+          "structuredContent": null,
+          "isError": false
+        }
+      ],
+      "log_observation_errors_original": []
+    },
+    {
+      "id": "cas_00018",
+      "request_original_utf8": "{\"args\":[\"-I\",\"-B\",\"-u\",\"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/source_package/source/h2_saved_runner.py\",\"--root\",\"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/source_package\",\"--source-sha\",\"833bed02e1341559eb01212dff579dc26f002c0c471fa947ca1f747046581d57\",\"--binding\",\"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/ROOT_BINDING.json\",\"--binding-sha\",\"50d888c1d45888ef7f1d46b9f3b691c0859e4086f2ecbdf9ebd280bf89a5ea86\",\"--stage\",\"cas\",\"--output\",\"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/first_saved_readback_v1r1/cas_00018\",\"--plan\",\"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/first_saved_readback_v1r1/plan/PLAN.json\",\"--plan-sha\",\"12598b08f932a793dbe0cb43d2e9510db9aa3ba3e149f60549189698ab4785d3\",\"--task\",\"cas_00018\"],\"cpu_quota_percent\":100,\"cwd\":\"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1\",\"executable\":\"/usr/bin/python3.14\",\"host\":\"rog\",\"idempotency_key\":\"ndu-h2-saved-cas_00018-29c21622-v1r1\",\"memory_max_bytes\":2147483648,\"nice\":15,\"timeout_seconds\":420}\n",
+      "request_pin": {
+        "bytes": 1087,
+        "sha256": "30481219e5c99e2eed918233a5c367189811784135e3388c7c7255a8f3d5dcbe"
+      },
+      "start_original": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-I\",\n      \"-B\",\n      \"-u\",\n      \"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/source_package/source/h2_saved_runner.py\",\n      \"--root\",\n      \"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/source_package\",\n      \"--source-sha\",\n      \"833bed02e1341559eb01212dff579dc26f002c0c471fa947ca1f747046581d57\",\n      \"--binding\",\n      \"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/ROOT_BINDING.json\",\n      \"--binding-sha\",\n      \"50d888c1d45888ef7f1d46b9f3b691c0859e4086f2ecbdf9ebd280bf89a5ea86\",\n      \"--stage\",\n      \"cas\",\n      \"--output\",\n      \"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/first_saved_readback_v1r1/cas_00018\",\n      \"--plan\",\n      \"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/first_saved_readback_v1r1/plan/PLAN.json\",\n      \"--plan-sha\",\n      \"12598b08f932a793dbe0cb43d2e9510db9aa3ba3e149f60549189698ab4785d3\",\n      \"--task\",\n      \"cas_00018\"\n    ],\n    \"created_unix_ms\": 1798440699595,\n    \"cwd\": \"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1\",\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3.14\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a2bb6b46cb-49c7-4cfc\",\n    \"idempotency_key\": \"ndu-h2-saved-cas_00018-29c21622-v1r1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2bb6b46cb-49c7-4cfc\",\n    \"request_digest\": \"155bf9589895b2ed444f60826653232525df5e2141205abd38fba07ac5ef57b3\",\n    \"request_fingerprint\": 1539097856589542125,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2bb6b46cb-49c7-4cfc\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2bb6b46cb-49c7-4cfc\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "status_observations_original": [
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"audit_recorded\": true,\n  \"backend\": \"systemd\",\n  \"job_id\": \"1a2bb6b46cb-49c7-4cfc\",\n  \"state\": \"running\",\n  \"systemd\": {\n    \"ActiveState\": \"active\",\n    \"Description\": \"Hepta Runtime job 1a2bb6b46cb-49c7-4cfc c53401ac4c008894594bb0f389f3b89d\",\n    \"ExecMainCode\": \"0\",\n    \"ExecMainPID\": \"2056363\",\n    \"ExecMainStatus\": \"0\",\n    \"InvocationID\": \"5ec6fe3e5be144a280d1ce80e0818423\",\n    \"LoadState\": \"loaded\",\n    \"Result\": \"success\",\n    \"SubState\": \"running\"\n  }\n}"
+            }
+          ],
+          "structuredContent": null,
+          "isError": false
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"at_unix_ms\": 1798440712012,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2bb6b46cb-49c7-4cfc\",\n  \"launch_nonce\": \"c53401ac4c008894594bb0f389f3b89d\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 100,\n      \"stored\": 100\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+            }
+          ],
+          "structuredContent": null,
+          "isError": false
+        }
+      ],
+      "status_final_original": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"at_unix_ms\": 1798440712012,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2bb6b46cb-49c7-4cfc\",\n  \"launch_nonce\": \"c53401ac4c008894594bb0f389f3b89d\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 100,\n      \"stored\": 100\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "logs_original": [
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2bb6b46cb-49c7-4cfc\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b22706173736564223a747275652c22726563656970745f736861323536223a2232356431663539656538363638356539353665396561386534333565613463336434323939393039393833366238623261343233616231316332313234643836227d0a\",\n    \"eof\": true,\n    \"next_offset\": 100,\n    \"offset\": 0,\n    \"size\": 100,\n    \"text\": \"{\\\"passed\\\":true,\\\"receipt_sha256\\\":\\\"25d1f59ee86685e956e9ea8e435ea4c3d42999099836b8b2a423ab11c2124d86\\\"}\\n\"\n  }\n}"
+            }
+          ],
+          "structuredContent": null,
+          "isError": false
+        }
+      ],
+      "log_observation_errors_original": []
+    },
+    {
+      "id": "cas_00019",
+      "request_original_utf8": "{\"args\":[\"-I\",\"-B\",\"-u\",\"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/source_package/source/h2_saved_runner.py\",\"--root\",\"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/source_package\",\"--source-sha\",\"833bed02e1341559eb01212dff579dc26f002c0c471fa947ca1f747046581d57\",\"--binding\",\"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/ROOT_BINDING.json\",\"--binding-sha\",\"50d888c1d45888ef7f1d46b9f3b691c0859e4086f2ecbdf9ebd280bf89a5ea86\",\"--stage\",\"cas\",\"--output\",\"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/first_saved_readback_v1r1/cas_00019\",\"--plan\",\"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/first_saved_readback_v1r1/plan/PLAN.json\",\"--plan-sha\",\"12598b08f932a793dbe0cb43d2e9510db9aa3ba3e149f60549189698ab4785d3\",\"--task\",\"cas_00019\"],\"cpu_quota_percent\":100,\"cwd\":\"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1\",\"executable\":\"/usr/bin/python3.14\",\"host\":\"rog\",\"idempotency_key\":\"ndu-h2-saved-cas_00019-29c21622-v1r1\",\"memory_max_bytes\":2147483648,\"nice\":15,\"timeout_seconds\":420}\n",
+      "request_pin": {
+        "bytes": 1087,
+        "sha256": "8434f0cf10a9d87b32476a148978cdc3d13d05a144ddb2feed3a27e0caf454f4"
+      },
+      "start_original": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-I\",\n      \"-B\",\n      \"-u\",\n      \"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/source_package/source/h2_saved_runner.py\",\n      \"--root\",\n      \"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/source_package\",\n      \"--source-sha\",\n      \"833bed02e1341559eb01212dff579dc26f002c0c471fa947ca1f747046581d57\",\n      \"--binding\",\n      \"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/ROOT_BINDING.json\",\n      \"--binding-sha\",\n      \"50d888c1d45888ef7f1d46b9f3b691c0859e4086f2ecbdf9ebd280bf89a5ea86\",\n      \"--stage\",\n      \"cas\",\n      \"--output\",\n      \"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/first_saved_readback_v1r1/cas_00019\",\n      \"--plan\",\n      \"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/first_saved_readback_v1r1/plan/PLAN.json\",\n      \"--plan-sha\",\n      \"12598b08f932a793dbe0cb43d2e9510db9aa3ba3e149f60549189698ab4785d3\",\n      \"--task\",\n      \"cas_00019\"\n    ],\n    \"created_unix_ms\": 1798440739292,\n    \"cwd\": \"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1\",\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3.14\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a2bb6be1dc-49c7-4d0a\",\n    \"idempotency_key\": \"ndu-h2-saved-cas_00019-29c21622-v1r1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2bb6be1dc-49c7-4d0a\",\n    \"request_digest\": \"7a9a487d400d40cc185483bc55a9a4d4b8189ec3c1d8f3a7f1b95ee0929431f5\",\n    \"request_fingerprint\": 8834453321823371468,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2bb6be1dc-49c7-4d0a\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2bb6be1dc-49c7-4d0a\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "status_observations_original": [
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"audit_recorded\": true,\n  \"backend\": \"systemd\",\n  \"job_id\": \"1a2bb6be1dc-49c7-4d0a\",\n  \"state\": \"running\",\n  \"systemd\": {\n    \"ActiveState\": \"active\",\n    \"Description\": \"Hepta Runtime job 1a2bb6be1dc-49c7-4d0a c6a8a5e76e903f38be4795fa0db3874f\",\n    \"ExecMainCode\": \"0\",\n    \"ExecMainPID\": \"2060461\",\n    \"ExecMainStatus\": \"0\",\n    \"InvocationID\": \"d2c94c9009e94517be9964789a577553\",\n    \"LoadState\": \"loaded\",\n    \"Result\": \"success\",\n    \"SubState\": \"running\"\n  }\n}"
+            }
+          ],
+          "structuredContent": null,
+          "isError": false
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"at_unix_ms\": 1798440753094,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2bb6be1dc-49c7-4d0a\",\n  \"launch_nonce\": \"c6a8a5e76e903f38be4795fa0db3874f\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 100,\n      \"stored\": 100\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+            }
+          ],
+          "structuredContent": null,
+          "isError": false
+        }
+      ],
+      "status_final_original": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"at_unix_ms\": 1798440753094,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2bb6be1dc-49c7-4d0a\",\n  \"launch_nonce\": \"c6a8a5e76e903f38be4795fa0db3874f\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 100,\n      \"stored\": 100\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "logs_original": [
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2bb6be1dc-49c7-4d0a\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b22706173736564223a747275652c22726563656970745f736861323536223a2265653861306534303265303263643832353463383164353130393238363538613663643063626634656562636336326638616236386638386466376261373039227d0a\",\n    \"eof\": true,\n    \"next_offset\": 100,\n    \"offset\": 0,\n    \"size\": 100,\n    \"text\": \"{\\\"passed\\\":true,\\\"receipt_sha256\\\":\\\"ee8a0e402e02cd8254c81d510928658a6cd0cbf4eebcc62f8ab68f88df7ba709\\\"}\\n\"\n  }\n}"
+            }
+          ],
+          "structuredContent": null,
+          "isError": false
+        }
+      ],
+      "log_observation_errors_original": []
+    },
+    {
+      "id": "cas_00020",
+      "request_original_utf8": "{\"args\":[\"-I\",\"-B\",\"-u\",\"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/source_package/source/h2_saved_runner.py\",\"--root\",\"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/source_package\",\"--source-sha\",\"833bed02e1341559eb01212dff579dc26f002c0c471fa947ca1f747046581d57\",\"--binding\",\"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/ROOT_BINDING.json\",\"--binding-sha\",\"50d888c1d45888ef7f1d46b9f3b691c0859e4086f2ecbdf9ebd280bf89a5ea86\",\"--stage\",\"cas\",\"--output\",\"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/first_saved_readback_v1r1/cas_00020\",\"--plan\",\"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/first_saved_readback_v1r1/plan/PLAN.json\",\"--plan-sha\",\"12598b08f932a793dbe0cb43d2e9510db9aa3ba3e149f60549189698ab4785d3\",\"--task\",\"cas_00020\"],\"cpu_quota_percent\":100,\"cwd\":\"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1\",\"executable\":\"/usr/bin/python3.14\",\"host\":\"rog\",\"idempotency_key\":\"ndu-h2-saved-cas_00020-29c21622-v1r1\",\"memory_max_bytes\":2147483648,\"nice\":15,\"timeout_seconds\":420}\n",
+      "request_pin": {
+        "bytes": 1087,
+        "sha256": "e36c87d19b1f82a0fe691bcf4ac906b1b2f33eb54a132668afe975d5bfe9b29f"
+      },
+      "start_original": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-I\",\n      \"-B\",\n      \"-u\",\n      \"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/source_package/source/h2_saved_runner.py\",\n      \"--root\",\n      \"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/source_package\",\n      \"--source-sha\",\n      \"833bed02e1341559eb01212dff579dc26f002c0c471fa947ca1f747046581d57\",\n      \"--binding\",\n      \"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/ROOT_BINDING.json\",\n      \"--binding-sha\",\n      \"50d888c1d45888ef7f1d46b9f3b691c0859e4086f2ecbdf9ebd280bf89a5ea86\",\n      \"--stage\",\n      \"cas\",\n      \"--output\",\n      \"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/first_saved_readback_v1r1/cas_00020\",\n      \"--plan\",\n      \"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/first_saved_readback_v1r1/plan/PLAN.json\",\n      \"--plan-sha\",\n      \"12598b08f932a793dbe0cb43d2e9510db9aa3ba3e149f60549189698ab4785d3\",\n      \"--task\",\n      \"cas_00020\"\n    ],\n    \"created_unix_ms\": 1798440771354,\n    \"cwd\": \"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1\",\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3.14\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a2bb6c5f1a-49c7-4d16\",\n    \"idempotency_key\": \"ndu-h2-saved-cas_00020-29c21622-v1r1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2bb6c5f1a-49c7-4d16\",\n    \"request_digest\": \"cc6a33afe1a75b6171c4afcd105ef2016525e7d852c37d76f69b43b8a5c0ebe5\",\n    \"request_fingerprint\": 14729642361766763361,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2bb6c5f1a-49c7-4d16\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2bb6c5f1a-49c7-4d16\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "status_observations_original": [
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"at_unix_ms\": 1798440785403,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2bb6c5f1a-49c7-4d16\",\n  \"launch_nonce\": \"082b5310f250aa85089a772e2b044b5f\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 100,\n      \"stored\": 100\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+            }
+          ],
+          "structuredContent": null,
+          "isError": false
+        }
+      ],
+      "status_final_original": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"at_unix_ms\": 1798440785403,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2bb6c5f1a-49c7-4d16\",\n  \"launch_nonce\": \"082b5310f250aa85089a772e2b044b5f\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 100,\n      \"stored\": 100\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "logs_original": [
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2bb6c5f1a-49c7-4d16\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b22706173736564223a747275652c22726563656970745f736861323536223a2236346633336534653237323937643866323638303939626438323166643534336463333063373839376330323336336338373936663831393463363337363835227d0a\",\n    \"eof\": true,\n    \"next_offset\": 100,\n    \"offset\": 0,\n    \"size\": 100,\n    \"text\": \"{\\\"passed\\\":true,\\\"receipt_sha256\\\":\\\"64f33e4e27297d8f268099bd821fd543dc30c7897c02363c8796f8194c637685\\\"}\\n\"\n  }\n}"
+            }
+          ],
+          "structuredContent": null,
+          "isError": false
+        }
+      ],
+      "log_observation_errors_original": []
+    },
+    {
+      "id": "cas_00021",
+      "request_original_utf8": "{\"args\":[\"-I\",\"-B\",\"-u\",\"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/source_package/source/h2_saved_runner.py\",\"--root\",\"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/source_package\",\"--source-sha\",\"833bed02e1341559eb01212dff579dc26f002c0c471fa947ca1f747046581d57\",\"--binding\",\"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/ROOT_BINDING.json\",\"--binding-sha\",\"50d888c1d45888ef7f1d46b9f3b691c0859e4086f2ecbdf9ebd280bf89a5ea86\",\"--stage\",\"cas\",\"--output\",\"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/first_saved_readback_v1r1/cas_00021\",\"--plan\",\"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/first_saved_readback_v1r1/plan/PLAN.json\",\"--plan-sha\",\"12598b08f932a793dbe0cb43d2e9510db9aa3ba3e149f60549189698ab4785d3\",\"--task\",\"cas_00021\"],\"cpu_quota_percent\":100,\"cwd\":\"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1\",\"executable\":\"/usr/bin/python3.14\",\"host\":\"rog\",\"idempotency_key\":\"ndu-h2-saved-cas_00021-29c21622-v1r1\",\"memory_max_bytes\":2147483648,\"nice\":15,\"timeout_seconds\":420}\n",
+      "request_pin": {
+        "bytes": 1087,
+        "sha256": "b73adab03dabb5d8b5b3964de6c70e9356b7fb68e08c47a0a76349730d1f8696"
+      },
+      "start_original": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-I\",\n      \"-B\",\n      \"-u\",\n      \"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/source_package/source/h2_saved_runner.py\",\n      \"--root\",\n      \"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/source_package\",\n      \"--source-sha\",\n      \"833bed02e1341559eb01212dff579dc26f002c0c471fa947ca1f747046581d57\",\n      \"--binding\",\n      \"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/ROOT_BINDING.json\",\n      \"--binding-sha\",\n      \"50d888c1d45888ef7f1d46b9f3b691c0859e4086f2ecbdf9ebd280bf89a5ea86\",\n      \"--stage\",\n      \"cas\",\n      \"--output\",\n      \"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/first_saved_readback_v1r1/cas_00021\",\n      \"--plan\",\n      \"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/first_saved_readback_v1r1/plan/PLAN.json\",\n      \"--plan-sha\",\n      \"12598b08f932a793dbe0cb43d2e9510db9aa3ba3e149f60549189698ab4785d3\",\n      \"--task\",\n      \"cas_00021\"\n    ],\n    \"created_unix_ms\": 1798440812376,\n    \"cwd\": \"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1\",\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3.14\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a2bb6cff58-49c7-4d2b\",\n    \"idempotency_key\": \"ndu-h2-saved-cas_00021-29c21622-v1r1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2bb6cff58-49c7-4d2b\",\n    \"request_digest\": \"a35133bbe9ed6f81ed359f8dc71590be50ffb29d5670e74e57471e34b3804fb4\",\n    \"request_fingerprint\": 11768244183472369537,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2bb6cff58-49c7-4d2b\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2bb6cff58-49c7-4d2b\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "status_observations_original": [
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"at_unix_ms\": 1798440830387,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2bb6cff58-49c7-4d2b\",\n  \"launch_nonce\": \"3eb8a8d284298bf14aad4694ad2b7d8e\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 100,\n      \"stored\": 100\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+            }
+          ],
+          "structuredContent": null,
+          "isError": false
+        }
+      ],
+      "status_final_original": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"at_unix_ms\": 1798440830387,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2bb6cff58-49c7-4d2b\",\n  \"launch_nonce\": \"3eb8a8d284298bf14aad4694ad2b7d8e\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 100,\n      \"stored\": 100\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "logs_original": [
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2bb6cff58-49c7-4d2b\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b22706173736564223a747275652c22726563656970745f736861323536223a2261303338373431323938623063356335343035356161376663663236363434656332343566396565346435316630386464656262653338636261363235386633227d0a\",\n    \"eof\": true,\n    \"next_offset\": 100,\n    \"offset\": 0,\n    \"size\": 100,\n    \"text\": \"{\\\"passed\\\":true,\\\"receipt_sha256\\\":\\\"a038741298b0c5c54055aa7fcf26644ec245f9ee4d51f08ddebbe38cba6258f3\\\"}\\n\"\n  }\n}"
+            }
+          ],
+          "structuredContent": null,
+          "isError": false
+        }
+      ],
+      "log_observation_errors_original": []
+    },
+    {
+      "id": "cas_00022",
+      "request_original_utf8": "{\"args\":[\"-I\",\"-B\",\"-u\",\"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/source_package/source/h2_saved_runner.py\",\"--root\",\"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/source_package\",\"--source-sha\",\"833bed02e1341559eb01212dff579dc26f002c0c471fa947ca1f747046581d57\",\"--binding\",\"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/ROOT_BINDING.json\",\"--binding-sha\",\"50d888c1d45888ef7f1d46b9f3b691c0859e4086f2ecbdf9ebd280bf89a5ea86\",\"--stage\",\"cas\",\"--output\",\"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/first_saved_readback_v1r1/cas_00022\",\"--plan\",\"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/first_saved_readback_v1r1/plan/PLAN.json\",\"--plan-sha\",\"12598b08f932a793dbe0cb43d2e9510db9aa3ba3e149f60549189698ab4785d3\",\"--task\",\"cas_00022\"],\"cpu_quota_percent\":100,\"cwd\":\"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1\",\"executable\":\"/usr/bin/python3.14\",\"host\":\"rog\",\"idempotency_key\":\"ndu-h2-saved-cas_00022-29c21622-v1r1\",\"memory_max_bytes\":2147483648,\"nice\":15,\"timeout_seconds\":420}\n",
+      "request_pin": {
+        "bytes": 1087,
+        "sha256": "e1e50df0acacf938ab8c4b523ef9f59c1c8788edc3b26443497af609f4fa6d05"
+      },
+      "start_original": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-I\",\n      \"-B\",\n      \"-u\",\n      \"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/source_package/source/h2_saved_runner.py\",\n      \"--root\",\n      \"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/source_package\",\n      \"--source-sha\",\n      \"833bed02e1341559eb01212dff579dc26f002c0c471fa947ca1f747046581d57\",\n      \"--binding\",\n      \"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/ROOT_BINDING.json\",\n      \"--binding-sha\",\n      \"50d888c1d45888ef7f1d46b9f3b691c0859e4086f2ecbdf9ebd280bf89a5ea86\",\n      \"--stage\",\n      \"cas\",\n      \"--output\",\n      \"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/first_saved_readback_v1r1/cas_00022\",\n      \"--plan\",\n      \"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/first_saved_readback_v1r1/plan/PLAN.json\",\n      \"--plan-sha\",\n      \"12598b08f932a793dbe0cb43d2e9510db9aa3ba3e149f60549189698ab4785d3\",\n      \"--task\",\n      \"cas_00022\"\n    ],\n    \"created_unix_ms\": 1798440871344,\n    \"cwd\": \"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1\",\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3.14\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a2bb6de5b0-49c7-4d4b\",\n    \"idempotency_key\": \"ndu-h2-saved-cas_00022-29c21622-v1r1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2bb6de5b0-49c7-4d4b\",\n    \"request_digest\": \"290cad592b58ab5f0974544c1431e858addd562d4855f7776d03d08a5b274877\",\n    \"request_fingerprint\": 2957929653766499167,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2bb6de5b0-49c7-4d4b\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2bb6de5b0-49c7-4d4b\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "status_observations_original": [
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"audit_recorded\": true,\n  \"backend\": \"systemd\",\n  \"job_id\": \"1a2bb6de5b0-49c7-4d4b\",\n  \"state\": \"running\",\n  \"systemd\": {\n    \"ActiveState\": \"active\",\n    \"Description\": \"Hepta Runtime job 1a2bb6de5b0-49c7-4d4b 1160f9b2762e860a8d43fe0d7c97265d\",\n    \"ExecMainCode\": \"0\",\n    \"ExecMainPID\": \"2065275\",\n    \"ExecMainStatus\": \"0\",\n    \"InvocationID\": \"1d29d7c9961744bb8673476c057240a0\",\n    \"LoadState\": \"loaded\",\n    \"Result\": \"success\",\n    \"SubState\": \"running\"\n  }\n}"
+            }
+          ],
+          "structuredContent": null,
+          "isError": false
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"at_unix_ms\": 1798440889242,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2bb6de5b0-49c7-4d4b\",\n  \"launch_nonce\": \"1160f9b2762e860a8d43fe0d7c97265d\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 100,\n      \"stored\": 100\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+            }
+          ],
+          "structuredContent": null,
+          "isError": false
+        }
+      ],
+      "status_final_original": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"at_unix_ms\": 1798440889242,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2bb6de5b0-49c7-4d4b\",\n  \"launch_nonce\": \"1160f9b2762e860a8d43fe0d7c97265d\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 100,\n      \"stored\": 100\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "logs_original": [
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2bb6de5b0-49c7-4d4b\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b22706173736564223a747275652c22726563656970745f736861323536223a2232306133393166656565643735623535396665653932366336376265383837313338666531623834653839656237656163303531626137363164333839316538227d0a\",\n    \"eof\": true,\n    \"next_offset\": 100,\n    \"offset\": 0,\n    \"size\": 100,\n    \"text\": \"{\\\"passed\\\":true,\\\"receipt_sha256\\\":\\\"20a391feeed75b559fee926c67be887138fe1b84e89eb7eac051ba761d3891e8\\\"}\\n\"\n  }\n}"
+            }
+          ],
+          "structuredContent": null,
+          "isError": false
+        }
+      ],
+      "log_observation_errors_original": []
+    },
+    {
+      "id": "cas_00023",
+      "request_original_utf8": "{\"args\":[\"-I\",\"-B\",\"-u\",\"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/source_package/source/h2_saved_runner.py\",\"--root\",\"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/source_package\",\"--source-sha\",\"833bed02e1341559eb01212dff579dc26f002c0c471fa947ca1f747046581d57\",\"--binding\",\"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/ROOT_BINDING.json\",\"--binding-sha\",\"50d888c1d45888ef7f1d46b9f3b691c0859e4086f2ecbdf9ebd280bf89a5ea86\",\"--stage\",\"cas\",\"--output\",\"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/first_saved_readback_v1r1/cas_00023\",\"--plan\",\"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/first_saved_readback_v1r1/plan/PLAN.json\",\"--plan-sha\",\"12598b08f932a793dbe0cb43d2e9510db9aa3ba3e149f60549189698ab4785d3\",\"--task\",\"cas_00023\"],\"cpu_quota_percent\":100,\"cwd\":\"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1\",\"executable\":\"/usr/bin/python3.14\",\"host\":\"rog\",\"idempotency_key\":\"ndu-h2-saved-cas_00023-29c21622-v1r1\",\"memory_max_bytes\":2147483648,\"nice\":15,\"timeout_seconds\":420}\n",
+      "request_pin": {
+        "bytes": 1087,
+        "sha256": "1cd52a9f833b5cb3b434fce7f6c4fa7cffcd48fdd83c8c0aea4c8fa88b90adfb"
+      },
+      "start_original": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-I\",\n      \"-B\",\n      \"-u\",\n      \"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/source_package/source/h2_saved_runner.py\",\n      \"--root\",\n      \"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/source_package\",\n      \"--source-sha\",\n      \"833bed02e1341559eb01212dff579dc26f002c0c471fa947ca1f747046581d57\",\n      \"--binding\",\n      \"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/ROOT_BINDING.json\",\n      \"--binding-sha\",\n      \"50d888c1d45888ef7f1d46b9f3b691c0859e4086f2ecbdf9ebd280bf89a5ea86\",\n      \"--stage\",\n      \"cas\",\n      \"--output\",\n      \"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/first_saved_readback_v1r1/cas_00023\",\n      \"--plan\",\n      \"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/first_saved_readback_v1r1/plan/PLAN.json\",\n      \"--plan-sha\",\n      \"12598b08f932a793dbe0cb43d2e9510db9aa3ba3e149f60549189698ab4785d3\",\n      \"--task\",\n      \"cas_00023\"\n    ],\n    \"created_unix_ms\": 1798440911652,\n    \"cwd\": \"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1\",\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3.14\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a2bb6e8324-49c7-4d66\",\n    \"idempotency_key\": \"ndu-h2-saved-cas_00023-29c21622-v1r1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2bb6e8324-49c7-4d66\",\n    \"request_digest\": \"13035aadf3b0a4a47b5dfacea3eb2b5bb6e74a185daa15d0272825a22b40c5d4\",\n    \"request_fingerprint\": 1370038414815044772,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2bb6e8324-49c7-4d66\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2bb6e8324-49c7-4d66\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "status_observations_original": [
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"audit_recorded\": true,\n  \"backend\": \"systemd\",\n  \"job_id\": \"1a2bb6e8324-49c7-4d66\",\n  \"state\": \"running\",\n  \"systemd\": {\n    \"ActiveState\": \"active\",\n    \"Description\": \"Hepta Runtime job 1a2bb6e8324-49c7-4d66 8637651f70689e6b3b90e564265fe309\",\n    \"ExecMainCode\": \"0\",\n    \"ExecMainPID\": \"2067154\",\n    \"ExecMainStatus\": \"0\",\n    \"InvocationID\": \"598436cb4c9d41ef938d7c4b2e4df8f5\",\n    \"LoadState\": \"loaded\",\n    \"Result\": \"success\",\n    \"SubState\": \"running\"\n  }\n}"
+            }
+          ],
+          "structuredContent": null,
+          "isError": false
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"audit_recorded\": true,\n  \"backend\": \"systemd\",\n  \"job_id\": \"1a2bb6e8324-49c7-4d66\",\n  \"state\": \"running\",\n  \"systemd\": {\n    \"ActiveState\": \"active\",\n    \"Description\": \"Hepta Runtime job 1a2bb6e8324-49c7-4d66 8637651f70689e6b3b90e564265fe309\",\n    \"ExecMainCode\": \"0\",\n    \"ExecMainPID\": \"2067154\",\n    \"ExecMainStatus\": \"0\",\n    \"InvocationID\": \"598436cb4c9d41ef938d7c4b2e4df8f5\",\n    \"LoadState\": \"loaded\",\n    \"Result\": \"success\",\n    \"SubState\": \"running\"\n  }\n}"
+            }
+          ],
+          "structuredContent": null,
+          "isError": false
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"at_unix_ms\": 1798440927377,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2bb6e8324-49c7-4d66\",\n  \"launch_nonce\": \"8637651f70689e6b3b90e564265fe309\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 100,\n      \"stored\": 100\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+            }
+          ],
+          "structuredContent": null,
+          "isError": false
+        }
+      ],
+      "status_final_original": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"at_unix_ms\": 1798440927377,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2bb6e8324-49c7-4d66\",\n  \"launch_nonce\": \"8637651f70689e6b3b90e564265fe309\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 100,\n      \"stored\": 100\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "logs_original": [
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2bb6e8324-49c7-4d66\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b22706173736564223a747275652c22726563656970745f736861323536223a2236343232616462343062366665616132313535646463363332666339646439326537313735636164376439393161373335613839376363616638373234613362227d0a\",\n    \"eof\": true,\n    \"next_offset\": 100,\n    \"offset\": 0,\n    \"size\": 100,\n    \"text\": \"{\\\"passed\\\":true,\\\"receipt_sha256\\\":\\\"6422adb40b6feaa2155ddc632fc9dd92e7175cad7d991a735a897ccaf8724a3b\\\"}\\n\"\n  }\n}"
+            }
+          ],
+          "structuredContent": null,
+          "isError": false
+        }
+      ],
+      "log_observation_errors_original": []
+    }
+  ]
+}

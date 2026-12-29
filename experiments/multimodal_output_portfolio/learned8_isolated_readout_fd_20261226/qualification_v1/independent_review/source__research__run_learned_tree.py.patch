@@ -1,0 +1,20 @@
+--- learned22/source/research/run_learned_tree.py
++++ isolated/source/research/run_learned_tree.py
+@@ -72,7 +72,7 @@
+         raw = read_bound(args.input_binding, {"bytes":args.input_binding.stat().st_size,
+             "sha256":args.input_binding_sha256}, cap=65536)
+         write(out/"INPUT_BINDING.original.json", raw); binding = json.loads(raw)
+-        if (binding.get("schema") != "ndu.learned8-native-real-tree.input.v1"
++        if (binding.get("schema") != "ndu.isolated-readout-native.input.v1"
+             or binding.get("source_commit") != args.published_commit
+             or binding.get("source_manifest_sha256") != args.source_manifest
+             or binding.get("execution_authorized") is not True):
+@@ -124,7 +124,7 @@
+         readback = verify(SOURCE, out, meter, kernel); setup["all_typed_readback"] = True
+         work_seconds = time.monotonic()-work_start
+         if work_seconds >= RESOURCES["work_seconds"]: raise TimeoutError("Complete original returns exceed fixed work budget")
+-        result = {"schema":"ndu.learned8-native-real-tree.complete.v1","passed":True,
++        result = {"schema":"ndu.isolated-readout-native.complete.v1","passed":True,
+             "source_manifest_sha256":args.source_manifest,"published_commit":args.published_commit,
+             "input_binding":record(out/"INPUT_BINDING.original.json",cap=65536),"kernel":kernel,
+             "actual_counts":counts,"recording_counts":{"captures":CAPTURES,"events":EVENTS,"frames":FRAMES},

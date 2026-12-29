@@ -1,0 +1,67 @@
+{
+  "archive_postcheck_bytes": 33554432,
+  "automatic_retries": 0,
+  "cases": [
+    {
+      "after_io": 31.0,
+      "before_io": 29.0,
+      "deadline": 30.0,
+      "expected_fake_launcher_calls": 0,
+      "name": "positive_before_io_then_expired"
+    },
+    {
+      "after_io": 29.75,
+      "before_io": 29.0,
+      "deadline": 30.0,
+      "expected_fake_launcher_calls": 1,
+      "name": "remaining_positive"
+    },
+    {
+      "after_io": 30.0,
+      "before_io": 29.0,
+      "deadline": 30.0,
+      "expected_fake_launcher_calls": 0,
+      "name": "exact_deadline_boundary"
+    }
+  ],
+  "child_flags": [
+    "-I",
+    "-S",
+    "-B"
+  ],
+  "child_limits": {
+    "AS_bytes": 134217728,
+    "CORE": 0,
+    "CPU_soft_hard": [
+      2,
+      3
+    ],
+    "FSIZE_bytes": 4194304,
+    "NOFILE": 64
+  },
+  "deadline_scope": "Admission and wait use the same monotonic budget. Parent IO and scheduler are not hard interrupted; the observed clock gate and process creation are not atomic. Cleanup and archive are outside budget.",
+  "execution_status": "source_only_pending_complete_publication_and_root_authorization",
+  "expected_real_Popen_calls_inside_qualifier": 0,
+  "expected_supervisor_child_launches": 1,
+  "new_model_ACT_WSP_native_private_input_calls": 0,
+  "original_10_plus_4_repeats": 0,
+  "original_executor_manifest_sha256": "5401e630b39d18cc68a898314b9fc571834c502d2d3cfa71006b354b9afb3e30",
+  "original_maintenance_source_manifest_sha256": "91d25a2273adb3b32f7fc8ca3e89866413b92359559343daa335863c0a3da34e",
+  "outer_deadline_accounting_seconds": 5,
+  "parent_source_publication": "0c809281bb9b7d788ee4c7619f4390f9743d341f",
+  "python": {
+    "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "identity": {
+      "bytes": 13363368,
+      "sha256": "ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796"
+    },
+    "implementation": "CPython",
+    "version": "3.12.16"
+  },
+  "schema": "hepta.launch-gate.synthetic-plan.v1",
+  "supervisor_flags": [
+    "-I",
+    "-S",
+    "-B"
+  ]
+}

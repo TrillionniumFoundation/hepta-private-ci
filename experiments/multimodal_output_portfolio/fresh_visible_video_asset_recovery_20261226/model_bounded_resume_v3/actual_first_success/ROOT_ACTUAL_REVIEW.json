@@ -1,0 +1,155 @@
+{
+  "schema": "hepta.ndu.root-model-v3-actual-review.v1",
+  "reviewed_at_utc": "2026-12-26 20:05:24 UTC",
+  "source_commit": "fbb45c396c3575fd10f9e44608cf58a3dd79fb80",
+  "source_manifest_sha256": "33aaa27262e62b103d2034b46c8824c2f401c9e5dd7e8466d2ef54b507206e8c",
+  "complete_handoff": {
+    "bytes": 78119,
+    "sha256": "a8f92bff38c48db3d56949cfb2b31e5cadd8645fba501a6bb6859b53e89a1e87"
+  },
+  "all17_original_text_identities_verified": true,
+  "actual": {
+    "normal": [
+      {
+        "job_id": "1a2b3c42b4b-d253-33030",
+        "stdout": 240,
+        "stderr": 0
+      },
+      {
+        "job_id": "1a2b3e67a3d-d253-33645",
+        "stdout": 251,
+        "stderr": 0
+      }
+    ],
+    "assets": 15,
+    "asset_bytes": 1525810627,
+    "new_bytes": 239565963,
+    "source_manifest": "33aaa27262e62b103d2034b46c8824c2f401c9e5dd7e8466d2ef54b507206e8c",
+    "whole_public_zip": {
+      "metadata": {
+        "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gid": 1000,
+        "link_count": 1,
+        "metadata_platform": "linux",
+        "mode": 384,
+        "uid": 1000,
+        "xattr_names": [],
+        "xattr_sha256": {}
+      },
+      "mode": 384,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-bounded-model-resume-20261226-v3/first_resume_v3/PUBLIC_CONTROL_ARCHIVE.original.zip",
+      "sha256": "3ad384db0cc895e40d90b762a081fa1044319993351fa74ff880525b4cb2ba9c",
+      "size": 9387590,
+      "version": "2050:60183574:9387590:1798314304496072964:1798314305787031814"
+    },
+    "readback_members": 1097,
+    "original_events": 1500,
+    "body_seals": 122,
+    "giant_model_root_file_info": "direct SSH original deadline expired; no automatic retry; original full runner inventory and future encoder pre/post remain separate"
+  },
+  "byte_partition": {
+    "old_complete_small_members": 7,
+    "old_complete_small_bytes": 30758,
+    "old_model_prefix": 477237522,
+    "old_model_body_bytes": 808976384,
+    "new_model_bytes": 202701382,
+    "new_tokenizer_json": 32170510,
+    "new_tokenizer_model": 4689013,
+    "new_small_GETs": 5,
+    "new_small_bytes": 5058,
+    "new_total": 239565963,
+    "all_assets": 1525810627
+  },
+  "normal_actual_status": {
+    "at_unix_ms": 1798314308149,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a2b3c42b4b-d253-33030",
+    "launch_nonce": "cc2e50e20228bbb18017705327f58fbe",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 240,
+        "stored": 240
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "normal_readonly_status": {
+    "at_unix_ms": 1798314569060,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a2b3e67a3d-d253-33645",
+    "launch_nonce": "d2c3a185b7c003bf85f0724ab5761245",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 251,
+        "stored": 251
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "original_wall_seconds": 1887.320576887003,
+  "original_CPU_seconds": 49.704313,
+  "actual_new_range_windows": 117,
+  "actual_new_small_GETs": 5,
+  "actual_HEADs": 2,
+  "actual_returned_response_bodies": 122,
+  "actual_transient_retries": 0,
+  "actual_body_errors": 0,
+  "actual_preGET_pure_cases": 18,
+  "full_source_members": 13,
+  "original_large_asset_scope": "Original reviewed runner fully rehashed every final asset and complete-file inventory; its saved identities match fixedMODEL_API sizes/LFS hashes. Independent readback verifies all1097publicZIPmembers,1500journal events,122bodyseals,source and controls. It explicitly does not rehash giant modelpayloads.",
+  "root_scope": "Root fully read17original controls and bothcomplete normalstreams, reviewed the actual125-line readbackscript, compared fixed15asset identities and exactbytepartition, and independently rehashed9,387,590BpublicZIP viafile_info. A separate1,488,915,288Bmodel file_info expired at the original SSH deadline; no automatic retry or independentroot full-modelSHA claim. The future encoder still requires its own original actualasset pre/posthash gates.",
+  "model_imports": 0,
+  "science_calls": 0,
+  "weights_trained": 0,
+  "old_failed_operations_relabelled": false,
+  "download_blocker": "The fixed download role is complete; actual encoder and generation remain separate.",
+  "unseen_quality_claimed": false
+}

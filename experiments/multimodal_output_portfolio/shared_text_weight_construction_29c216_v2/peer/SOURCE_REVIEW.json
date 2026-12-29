@@ -1,0 +1,66 @@
+{
+  "AST_files": 3,
+  "candidate_calls": 0,
+  "candidate_imports": 0,
+  "conditional_counts": {
+    "F64_additions": 12784,
+    "F64_multiplications": 12784,
+    "classes": 752,
+    "construct_returns": 4,
+    "firstmax_comparisons": 744,
+    "reference_returns": 8
+  },
+  "execute_once": {
+    "bytes": 3617,
+    "sha256": "6ff9a74aac5087d3879e4052d37265f09a65b610ff60a96da01922f1409647a9"
+  },
+  "minor_metadata_note": "When C=0 and abs(D)>8, amplitude_interval remains the base[0,4] but feasible=false/amplitude=None/status explicitly report no allowed amplitude. Consumers must use the feasibility/status fields, not treat that list alone as a feasible certificate.",
+  "new_geometry_evaluations": 0,
+  "new_reference_forwards": 0,
+  "old_v1_actual_preserved": true,
+  "original_model_codec_native_target_H_Git_calls": 0,
+  "outer_only_output_paths_changed": true,
+  "parent_actual_result": {
+    "bytes": 1337,
+    "sha256": "c15a859af45b929e2d6d98e02bf00c013f577d43a3e9a6b3bd26465a7c92fc63"
+  },
+  "parent_identity": {
+    "bytes": 502,
+    "sha256": "e967f80066fd6f4842526c85867e31fca78b1f19a6e9e033b3464c2640892566"
+  },
+  "precision_limits": [
+    "alpha and target weights can now round, not just biases; ideal pair equality is not an F64 assertion.",
+    "Parameter rounding remains in the closed representable box, followed by explicit finalword checks.",
+    "Program stores exact real output of the rounded parameters and machine outputs; no complete-network/codec equivalence."
+  ],
+  "proof": [
+    "C!=0: sort the two exact endpoints and intersect with [0,4]; empty intersection fails without reference work.",
+    "C=0: abs(D)<=8 admits all[0,4], otherwise no amplitude.",
+    "For feasible amplitude, bias difference D-alpha*C lies in[-8,8], all ideal parameter words lie in[-4,4].",
+    "Pair margins both equal (d0+d1)/2+alpha*beta*norm1(delta). Largest alpha maximizes this value only within the fixed equalizing construction family.",
+    "Every actual94-class firstmax still checked; positive pair margin does not imply full classification."
+  ],
+  "protocol": {
+    "bytes": 3158,
+    "sha256": "0ee82f2bfbea6b48969d77c46e7429d905fe0333d6903ef04ec920ff03e5af52"
+  },
+  "read_scope": "Complete203line source, full protocol/outer/parent identity and exact difference from repaired V1. No source or candidate execution.",
+  "resource_limits_unchanged": true,
+  "reviewer_modified_author_sources": false,
+  "schema": "ndu.shared-text.analytic-amplitude.source-peer.v2",
+  "source": {
+    "bytes": 12881,
+    "sha256": "e3aa946a306a6b0226fb27bb584711f614d782b7f18aac70e25b39dbaf9e6870"
+  },
+  "source_level_result": "No confirmed blocker for this fixed new analytic-amplitude reference profile.",
+  "source_review_passed": true,
+  "unchanged_helper_functions": [
+    "pin",
+    "words",
+    "encode",
+    "save_bytes",
+    "save",
+    "sgn",
+    "forward_reference"
+  ]
+}

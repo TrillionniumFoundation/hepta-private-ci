@@ -1,0 +1,132 @@
+--- before/python/worker_ndu.py
++++ after/python/worker_ndu.py
+@@ -12,7 +12,10 @@
+ from worker_sources import scientific_paths
+ 
+ EXTRA_OPERATIONS=('worker_owner','worker_kernel','visible_admit','input_missing',
+- 'worker_extension','worker_attach_leaf_bars','worker_flatten_gradient','worker_merge_check')
++ 'worker_extension','worker_attach_leaf_bars','worker_flatten_gradient','worker_merge_check',
++ # Original constructors now run inside the metered caller. The old nine-tree
++ # qualifier restored these three owners before installing its Patch.
++ 'input_owner','head_owner','walsh_initial_owner')
+ 
+ def run(profile,request,inputs,output,gate):
+     source=scientific_paths(profile)
+@@ -167,7 +170,9 @@
+         # totals are not transplanted as its actual counters.
+         calls=counts['calls']
+         for name,wanted in (('tree_forward',1),('tree_pullback',1),('q_step',320),('q_pullback',20),
+-                            ('walsh_initial_pullback',1),('input_pullback',1),('memory_admit',8),('decode',8)):
++                            ('walsh_initial_pullback',1),('input_pullback',1),('memory_admit',8),('decode',8),
++                            ('worker_owner',1),('input_owner',1),('head_owner',1),
++                            ('walsh_initial_owner',1),('readout_owner',1),('learned_core_owner',1)):
+             c=calls.get('worker:'+name,{})
+             if c!={'requested':wanted,'attempted':wanted,'returned':wanted,'failed':0,'refused_before_call':0}:
+                 raise ValueError('Fixed actual essential call count: '+name)
+--- before/identity_inheritance.py
++++ after/identity_inheritance.py
+@@ -0,0 +1,56 @@
++"""Explicit saved identity-qualification inheritance; no worker/model call."""
++import ast
++from pathlib import Path
++from host_wire import checked,parse,descriptor,canonical,write
++
++OLD_DECLARATION=" 'worker_extension','worker_attach_leaf_bars','worker_flatten_gradient','worker_merge_check')"
++NEW_DECLARATION=""" 'worker_extension','worker_attach_leaf_bars','worker_flatten_gradient','worker_merge_check',
++ # Original constructors now run inside the metered caller. The old nine-tree
++ # qualifier restored these three owners before installing its Patch.
++ 'input_owner','head_owner','walsh_initial_owner')"""
++OLD_COUNTS="('walsh_initial_pullback',1),('input_pullback',1),('memory_admit',8),('decode',8)):"
++NEW_COUNTS="""('walsh_initial_pullback',1),('input_pullback',1),('memory_admit',8),('decode',8),
++                            ('worker_owner',1),('input_owner',1),('head_owner',1),
++                            ('walsh_initial_owner',1),('readout_owner',1),('learned_core_owner',1)):"""
++
++def _function(raw,name):
++    text=raw.decode('utf8');tree=ast.parse(text)
++    found=[n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name==name]
++    if len(found)!=1:raise ValueError('Unique inherited parent-limit function')
++    return ast.get_source_segment(text,found[0]).encode()
++
++def admit(source,output,plan,current_manifest):
++    source=Path(source);record=plan['runtime_identity_source_inheritance']
++    oldraw=checked(source/'provenance/QUALIFIED_WORKER_MANIFEST.original.json',record['worker_manifest'],1<<20)
++    old=parse(oldraw);oldrows={r['path']:{k:r[k] for k in ('bytes','sha256')} for r in old['members']}
++    newrows={r['path']:{k:r[k] for k in ('bytes','sha256')} for r in current_manifest['members']}
++    if set(oldrows)!=set(newrows) or len(oldrows)!=225:
++        raise ValueError('Same complete original worker member domain')
++    changed=sorted(n for n in oldrows if oldrows[n]!=newrows[n])
++    if changed!=['python/worker_ndu.py']:
++        raise ValueError('Only the frozen constructor-hook caller revision is inherited')
++    before=checked(source/'provenance/WORKER_NDU.original.py',oldrows['python/worker_ndu.py'],1<<20)
++    after=checked(Path(plan['worker_source_root'])/'python/worker_ndu.py',newrows['python/worker_ndu.py'],1<<20)
++    expected=before.decode()
++    for oldtext,newtext in ((OLD_DECLARATION,NEW_DECLARATION),(OLD_COUNTS,NEW_COUNTS)):
++        if expected.count(oldtext)!=1:raise ValueError('Unique exact caller revision location')
++        expected=expected.replace(oldtext,newtext)
++    if expected.encode()!=after:raise ValueError('Caller differs beyond the exact hook/count revision')
++    oldhost=checked(source/'provenance/QUALIFIED_HOST_MANIFEST.original.json',record['host_manifest'],1<<20)
++    host=parse(oldhost)
++    oldrun=checked(source/'provenance/QUALIFIED_RUN_DISPATCH.original.py',host['files']['run_dispatch.py'],1<<20)
++    newrun=(source/'run_dispatch.py').read_bytes()
++    functions={}
++    for name in ('dispatch_environment','child_limits','validation_child_limits'):
++        a,b=_function(oldrun,name),_function(newrun,name)
++        if a!=b:raise ValueError('Qualified parent environment/limit function changed: '+name)
++        functions[name]=descriptor(a)
++    row={'schema':'ndu.runtime-parent-qualification.source-inheritance.v1',
++        'prior_worker_manifest':descriptor(oldraw),'prior_host_manifest':descriptor(oldhost),
++        'current_worker_manifest':plan['worker_manifest'],'changed_worker_members':changed,
++        'unchanged_worker_members':224,'worker_driver_Rust_and_all_science_unchanged':True,
++        'qualified_parent_functions':functions,'exact_two_caller_replacements':True,
++        'old_actual_result_is_not_claimed_to_have_current_source_manifest':True,
++        'new_model_native_FD_VJP_calls':0,'authority':'DENY_ALL'}
++    write(Path(output)/'RUNTIME_IDENTITY_SOURCE_INHERITANCE.json',canonical(row))
++    return row
+--- before/prepare_dispatch.py
++++ after/prepare_dispatch.py
+@@ -4,6 +4,7 @@
+ checks actual publication/authorization before execute=True is allowed.
+ """
+ from pathlib import Path
++from identity_inheritance import admit as admit_identity_inheritance
+ import time
+ from host_wire import canonical,checked,descriptor,parse,write,request_body,invocation,host_registration
+ 
+@@ -19,7 +20,11 @@
+         or prior['science_process']['cpu_children_seconds']!=0
+         or prior['science_result']['passed'] is not False or prior['science_result']['body'] is not None
+         or len(prior['science_result']['errors'])!=1
+-        or prior['science_result']['errors'][0]['message']!='Original normal runtime job identity required'
++        or prior['science_result']['errors'][0]['message']!='Operation not declared in this pure research profile'
++        or prior['failed_counts']['calls'].get('worker:input_owner')!={'requested':1,'attempted':0,'returned':0,'failed':0,'refused_before_call':1}
++        or prior['failed_counts']['calls'].get('worker:worker_owner')!={'requested':1,'attempted':1,'returned':0,'failed':1,'refused_before_call':0}
++        or any(prior['failed_counts'][k]!=20 for k in ('actual_returned_calls','recorded_return_calls','durable_return_calls'))
++        or prior['failed_counts']['pending_return_ids'] or prior['failed_counts']['logging_errors']
+         or prior['runtime_receipt']['status']!='Failed'
+         or prior['runtime_receipt']['recovery']!='ReconcileSameOperation'
+         or prior['runtime_receipt']['retryable'] is not False
+@@ -41,9 +46,10 @@
+         raise ValueError('Real compiled dispatcher artifact')
+     worker=Path(plan['worker_source_root']);mf_raw=checked(worker/'SOURCE_MANIFEST.json',plan['worker_manifest'],1<<20)
+     write(output/'WORKER_SOURCE_MANIFEST.original.json',mf_raw);mf=parse(mf_raw)
+-    if len(mf['members'])!=225:raise ValueError('Complete published V5 worker closure')
++    if len(mf['members'])!=225:raise ValueError('Complete published V6 worker closure')
+     before={r['path']:descriptor(checked(worker/r['path'],r,1<<20)) for r in mf['members']}
+     write(output/'WORKER_SOURCE_BEFORE.json',canonical(before))
++    admit_identity_inheritance(source,output,plan,mf)
+     profile=parse(checked(source/'HOST_PROFILE.template.json',plan['host_profile_template'],65536))
+     if profile['execution_authorized'] is not False or profile['scientific_entry_admitted'] is not False:
+         raise ValueError('Immutable host template has no execution authority')
+--- before/run_dispatch.py
++++ after/run_dispatch.py
+@@ -108,8 +108,8 @@
+                 or q['original_preparation_failed_status_preserved'] is not True
+                 or q['result']['propagation_test_normal_job_id']!=plan['identity_preparation_failed_job']
+                 or q['result']['normal_parent_job_id']!=qualification['normal_job_id']
+-                or q['source_bindings']['worker_manifest']!=plan['worker_manifest']
+-                or q['source_bindings']['host_manifest']['sha256']!=args.source_manifest_sha256):
++                or q['source_bindings']['worker_manifest']!=plan['runtime_identity_source_inheritance']['worker_manifest']
++                or q['source_bindings']['host_manifest']['sha256']!=plan['runtime_identity_source_inheritance']['host_manifest']['sha256']):
+                 raise ValueError('Accepted actual normal-parent qualification for these sources')
+             if shutil.disk_usage(out).free<plan['outer']['minimum_free_bytes']:
+                 raise ValueError('Fixed thirteen-GiB complete-prefix disk admission')

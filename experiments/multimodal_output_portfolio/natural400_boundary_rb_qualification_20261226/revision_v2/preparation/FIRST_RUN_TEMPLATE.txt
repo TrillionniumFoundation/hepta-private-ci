@@ -1,0 +1,14 @@
+# Materialize this exact candidate in a new directory before use.
+# Root must publish and independently authorize each role; this is not a command already run.
+/usr/bin/python3.14 -I -S -B <V2_ROOT>/execution/execute_once.py \
+  --source <V2_ROOT>/source \
+  --source-manifest 722bbbce7c53704ac8963104ec6c6a30273e77329fb8fb5f895ee9e20dce4173 \
+  --executor-manifest 8932641c757e853abdc65cf5063976410762e4ff06ae1bd460cc4a8720880a50 \
+  --commit <ACTUAL_IMMUTABLE_V2_COMMIT> \
+  --role io --output <V2_ROOT>/first_io_qualification_r2_q1
+
+# Only after root reads actual IO exit0, all originals and six checks:
+# same arguments, --role qualify --output <V2_ROOT>/first_qualification_r2_q1
+# Each actual h request: timeout90, CPUQuota100, Memory512MiB, nice15, all thread variables1.
+# Child source enforces CPU40/45, AS256MiB, FSIZE32MiB and cooperative50.
+# Outer uses wait60 after Popen, kill wait3; no retry or automatic next-role launch.

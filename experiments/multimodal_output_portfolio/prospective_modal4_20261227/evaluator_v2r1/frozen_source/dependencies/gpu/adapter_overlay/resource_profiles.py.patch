@@ -1,0 +1,14 @@
+--- original/resource_profiles.py
++++ new/resource_profiles.py
+@@ -156,7 +156,10 @@
+     """Closed private schema/profile pairs; never mix public and private."""
+     if not isinstance(declaration, dict):
+         raise ResourceProfileError("PRIVATE_RESOURCE_DECLARATION_INVALID")
+-    if declaration.get("schema") == PRIVATE_OWNED_ENCODER_SCHEMA:
++    if declaration.get('schema') == 'hepta-colab-private-inputs-owned-gpu-v1':
++        import colab_private_owned_gpu as gpu
++        gpu.validate_bound_profile(profile, declaration)
++    elif declaration.get('schema') == PRIVATE_OWNED_ENCODER_SCHEMA:
+         if profile_resource_contract(profile) != contract(PRIVATE_OWNED_ENCODER):
+             raise ResourceProfileError("OWNED_ENCODER_EXPLICIT_PROFILE_REQUIRED")
+     elif declaration.get("schema") == PRIVATE_CPU600_SCHEMA:

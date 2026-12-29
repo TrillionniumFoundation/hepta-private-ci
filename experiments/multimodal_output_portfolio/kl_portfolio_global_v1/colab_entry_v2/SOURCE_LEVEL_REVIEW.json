@@ -1,0 +1,26 @@
+{
+  "AST_compile_only": 2,
+  "all_non_main_AST_unchanged": true,
+  "changed_main_expression": "parse_args() -> parse_args(normalize_entry_argv(sys.argv[1:], __file__))",
+  "entry_fixture_cases": 8,
+  "exact_inverse_delta_restores_original_bytes": true,
+  "expected_parser_exit2": 4,
+  "fixture_tool": {
+    "chunk_id": "f40d9c",
+    "complete_case_originals": "entry_actual_v1/",
+    "exit_code": 0,
+    "stdout_origin": "actual tool transcript;not replaced by a normalized report",
+    "wall_time_seconds": 0.383414864
+  },
+  "new_functions": [
+    "normalize_entry_argv"
+  ],
+  "parser_returns": 4,
+  "passed": true,
+  "scientific_calls": 0,
+  "source": {
+    "bytes": 63457,
+    "path": "/workspace/scratch/29c21622cfa1/runtime_hia_ndu_kl_colab_entry_v2/source/kl_portfolio_once.py",
+    "sha256": "89c0c229ce064242f06ff9100d3e4df8719c73ae4f058f51e3bbae6c5eed1344"
+  }
+}

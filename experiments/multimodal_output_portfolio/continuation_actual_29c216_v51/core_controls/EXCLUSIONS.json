@@ -1,0 +1,37 @@
+{
+  "excluded": [
+    {
+      "path_pattern": "root_iterative_J_execution_v1/INSTALL_FAILED_BYTES_*",
+      "reason": "7 transport chunks are redundant with exact reconstructed failed result and saved INFO/normal"
+    },
+    {
+      "path_pattern": "root_iterative_J_execution_v1/RECOVERY_BYTES_*",
+      "reason": "22 transport chunks are redundant with exact reconstructed recovery result and saved INFO/normal/root review"
+    },
+    {
+      "path_pattern": "root_iterative_J_execution_v1/metadata_draft_v1",
+      "reason": "Unexecuted mutable drafts are not frozen as actual inputs"
+    },
+    {
+      "path_pattern": "root_provider_reaccess_v50/*TREE*",
+      "reason": "Repository discovery responses do not add provider execution evidence"
+    },
+    {
+      "path_pattern": "root_cached_full94_execution_v1/WRITE_* and *_UPLOAD_PLAN.json",
+      "reason": "Transfer acknowledgments/plans are redundant with preserved exact input, normal and finalized binding"
+    },
+    {
+      "path_pattern": "*/dependencies and */provenance not separately expanded",
+      "reason": "Exact originals remain fully included in each complete source ZIP; new active source/docs are separately readable"
+    },
+    {
+      "path_pattern": "root_checkpoints/",
+      "reason": "Reserved to root; this candidate creates no path under it"
+    },
+    {
+      "path_pattern": "later actual logs/status/results",
+      "reason": "No future or unprovided terminal outcome is inferred; candidate is a fixed observation cut"
+    }
+  ],
+  "schema": "repo-audit.v51-exclusions.v1"
+}

@@ -1,0 +1,72 @@
+{
+  "cli_provenance": "exact command contract supplied by root; not called by this author",
+  "collect_argv": [
+    "collect",
+    "--request-id",
+    "ndu-kl-portfolio-global-public-29c21622-v1",
+    "--max-bytes",
+    "33554432"
+  ],
+  "direct_normal_argv": [
+    "python3",
+    "-I",
+    "kl_portfolio_once.py",
+    "--output",
+    "first_qualification_v1",
+    "--artifact",
+    "KL_PORTFOLIO_ACTUAL_V1.zip",
+    "--expected-source-sha",
+    "a7054c4b44b0862b4ee2a82213425acf274e13b9b61f8684c620ebdde3ed78b7"
+  ],
+  "execute_argv": [
+    "execute",
+    "--request-id",
+    "ndu-kl-portfolio-global-public-29c21622-v1"
+  ],
+  "formal_plan_must_bind_source_SHA": true,
+  "inspect_argv": [
+    "inspect",
+    "--request-id",
+    "ndu-kl-portfolio-global-public-29c21622-v1"
+  ],
+  "no_argv_file_entry_supported": true,
+  "no_automatic_retry": true,
+  "plan_argv": [
+    "plan",
+    "--provider",
+    "colab",
+    "--account",
+    "qiqian",
+    "--accelerator",
+    "cpu",
+    "--timeout",
+    "600",
+    "--request-id",
+    "ndu-kl-portfolio-global-public-29c21622-v1",
+    "--source",
+    "/workspace/scratch/29c21622cfa1/runtime_hia_ndu_kl_portfolio_solver_v1/source/kl_portfolio_once.py",
+    "--artifact",
+    "KL_PORTFOLIO_ACTUAL_V1.zip",
+    "--colab-resource-profile",
+    "public-ml-600s-work1g-art32m-v1"
+  ],
+  "raw_total_cap_semantics": "25MiB is prearchive success admission; completed bytes are preserved on excess,not truncated",
+  "request_id": "ndu-kl-portfolio-global-public-29c21622-v1",
+  "root_is_sole_actual_launcher": true,
+  "schema": "ndu.kl-portfolio.formal-once-request.v1",
+  "separate_parent_and_child_CPU_hard_sum": 525,
+  "source": {
+    "bytes": 62981,
+    "path": "source/kl_portfolio_once.py",
+    "sha256": "a7054c4b44b0862b4ee2a82213425acf274e13b9b61f8684c620ebdde3ed78b7"
+  },
+  "source_path_to_stage": "/workspace/scratch/29c21622cfa1/runtime_hia_ndu_kl_portfolio_solver_v1/source/kl_portfolio_once.py",
+  "status": "SOURCE_ONLY_NO_START",
+  "success_requires": [
+    "actual normal terminal exit0/full stdout and stderr",
+    "final stdout receipt passed",
+    "original ZIP whole SHA",
+    "all complete typed originals and fixed topcounts",
+    "source before/after identity"
+  ]
+}

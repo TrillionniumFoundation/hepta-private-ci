@@ -1,0 +1,35 @@
+{
+  "host": "desktop",
+  "executable": "/usr/bin/python3.12",
+  "args": [
+    "-I",
+    "-B",
+    "/home/qian-qi/work/ndu-modal-allocation-synthetic-29c21622-20261226-desktop-v1/execution/supervise.py",
+    "--source",
+    "/home/qian-qi/work/ndu-modal-allocation-synthetic-29c21622-20261226-desktop-v1/source",
+    "--source-manifest",
+    "1a11870bf05f0fb17653e27c8c2f69fd12c050c96d2eab31b272539896297789",
+    "--executor-manifest",
+    "f9c6e79a45687b6e9dacf4422aa0144a5bbff834f4efa229727b8438bcfd0570",
+    "--commit",
+    "fc23df5420c6a1a176cc90fe548f9f81bb781ef4",
+    "--publication",
+    "/home/qian-qi/work/ndu-modal-allocation-synthetic-29c21622-20261226-desktop-v1/PUBLICATION.root.json",
+    "--output",
+    "/home/qian-qi/work/ndu-modal-allocation-synthetic-29c21622-20261226-desktop-v1/first_qualification_q1"
+  ],
+  "cwd": "/home/qian-qi/work/ndu-modal-allocation-synthetic-29c21622-20261226-desktop-v1/execution",
+  "env": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "BLIS_NUM_THREADS": "1"
+  },
+  "idempotency_key": "ndu-synthetic-modal-allocation-desktop-v1-first-29c216-20261226",
+  "timeout_seconds": 90,
+  "cpu_quota_percent": 100,
+  "memory_max_bytes": 1073741824,
+  "nice": 15
+}

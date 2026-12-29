@@ -1,0 +1,16 @@
+{
+  "request": {
+    "cmd": "python runtime_hia_ndu_kl_portfolio_solver_v1/build_static_packet.py",
+    "workdir": "/workspace/scratch/29c21622cfa1",
+    "shell": "/bin/bash",
+    "login": false,
+    "max_output_tokens": 2500
+  },
+  "result": {
+    "chunk_id": "8a09d3",
+    "wall_time_seconds": 0.103391733,
+    "exit_code": 1,
+    "original_token_count": 142,
+    "output": "Traceback (most recent call last):\n  File \"/workspace/scratch/29c21622cfa1/runtime_hia_ndu_kl_portfolio_solver_v1/build_static_packet.py\", line 98, in <module>\n    check(\"no floating exp/log\",not any(isinstance(n,ast.Attribute) and isinstance(n.value,ast.Name) and n.value.id==\"math\" for n in ast.walk(tree)))\n  File \"/workspace/scratch/29c21622cfa1/runtime_hia_ndu_kl_portfolio_solver_v1/build_static_packet.py\", line 87, in check\n    if not condition: raise AssertionError(name)\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: no floating exp/log\n"
+  }
+}

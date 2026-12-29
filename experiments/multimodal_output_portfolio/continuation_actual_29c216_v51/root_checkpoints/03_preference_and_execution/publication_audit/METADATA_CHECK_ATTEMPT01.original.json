@@ -1,0 +1,10 @@
+{
+  "scope": "Local metadata verifier only; no scientific functions or H.",
+  "result": {
+    "chunk_id": "7ae435",
+    "wall_time_seconds": 1.576847133,
+    "exit_code": 1,
+    "original_token_count": 177,
+    "output": "Traceback (most recent call last):\n  File \"/workspace/library-files/hepta_private_ci_29c21622_work/repo_audit/v51_checkpoint03_candidate_v1/verify_saved_metadata.py\", line 199, in <module>\n    pre,pre_meta=github_original(O/'ROOT_README_PREIMAGE_TOOL.original.json')\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/library-files/hepta_private_ci_29c21622_work/repo_audit/v51_checkpoint03_candidate_v1/verify_saved_metadata.py\", line 197, in github_original\n    need(d['encoding']=='base64' and d['size']==len(raw_bytes) and d['sha']==pin(raw_bytes)['git_sha'],'github_exact_blob:'+path.name)\n                                     ~^^^^^^^^\nKeyError: 'size'\n"
+  }
+}

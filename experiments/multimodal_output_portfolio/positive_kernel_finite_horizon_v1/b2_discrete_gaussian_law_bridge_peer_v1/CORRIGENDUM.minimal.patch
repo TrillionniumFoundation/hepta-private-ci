@@ -1,0 +1,31 @@
+--- a/THEORY_ZH.md
++++ b/THEORY_ZH.md
+@@ -168,7 +168,7 @@
+ 
+ ### 3.4 同 law 的 entropic 核仍改变风险模型
+ 
+-在原支持和原权重上可以定义 `E_tau,P(v)=-tau log(qbar exp(-v_-/tau)+pbar exp(-v_+/tau))`。它正、平移等变、1-Lipschitz，但一般不等于 S。令 Delta=v_+-v_-，精确 pre-root 差是
++固定 `tau>0`。在原支持和原权重上可以定义 `E_tau,P(v)=-tau log(qbar exp(-v_-/tau)+pbar exp(-v_+/tau))`。它单调、平移等变、1-Lipschitz，但一般不等于 S。令 Delta=v_+-v_-，精确 pre-root 差是
+ 
+ \[
+ S_P-E_{\tau,P}=\bar p\Delta+\tau\log(\bar q+\bar p e^{-\Delta/\tau})
+@@ -410,7 +410,7 @@
+ 
+ exact representation 不产生 law/model 项。machine 层未知不能填零；孩子 word 相对 exact gross/fee 的转换误差也另列。第 3.3 节费用不等式使用原 fee 对象的精确实数路径，转换为实际 float 后的误差必须从余量中扣除，不能悄悄当成完全相同。
+ 
+-冻结 `action_error` 的 inverse 形式是 `1/(1+h*rho_lower)`。保持 B2 时，显式传 reference_h=1 和原 rho 下界；Gaussian counterfactual h 单列。只有共同参考本来就是 h-scaled F 时才传那个 h/rho。已有 value epsilon 则直接给 C03 `Action.epsilon`，不再做一次 inverse。
++冻结 `action_error` 的 inverse 形式是 `1/(1+h*rho_lower)`。保持 B2 时，显式传 reference_h=1 和原 rho 下界；Gaussian counterfactual h 单列。只有共同参考本来就是 h-scaled F 时才传那个 h/rho。已有 value 层局部 epsilon 可直接给 F01 `Action.epsilon`；接 C03 时先填 `action_errors(local_errors=...)`，合成后由 `node_envelope` 消费相应两组五动作误差。两条接口都不再做一次 inverse。
+ 
+ 随后固定**本次推断得到的同一 pi**，应用 C01–C03 的 action-CE 包络。规范化 ETA=4 CE 正权、sup 范数 1-Lipschitz，局部误差可用 max action epsilon 或其固定 posterior 的指数包络。相同 raw log 质量在同一局部 CE 两边的偏移相同，也不破坏此比较；若改归一或改质量，需另计 `-log W/4`。这个局部抵消不能穿过 nonlinear C0 变成全图共同平移。
+ 
+--- a/INTERFACE_DESIGN_ZH.md
++++ b/INTERFACE_DESIGN_ZH.md
+@@ -51,7 +51,7 @@
+ | (8.2) 的 `U Delta_rho + U^3 Delta_kappa` | score-equivalent | 单独标为 coefficient 项后并入 pre-root 分子 |
+ | true-F cubic residual | score | `true_root_residual` |
+ | 同一位置后置 fee 的绝对差 | value | `post_fee_error`，系数 1 |
+-| 已经完成 inverse 的全部 value epsilon | value | 直接 `Action.epsilon`，不能再做一次 inverse |
++| 已经完成 inverse 的局部 value epsilon | value | F01 `Action.epsilon`；或 C03 `action_errors(local_errors=...)` 后交其 `node_envelope`，不能再做一次 inverse |
+ 
+ 现有 `Gaussian score_budget/action_error_arguments` 的 schema 是固定的 Gaussian→Gaussian 路线，**并没有 law-change 字段**。不可向旧 dict 静默插入新字段，也不能声称旧 helper 已验证 actual P。新 adapter 最小实现可以只组装旧 `action_error` 的七个 kwargs；另把新的明细 budget 原字保存。这里未实现或调用它。
+ 

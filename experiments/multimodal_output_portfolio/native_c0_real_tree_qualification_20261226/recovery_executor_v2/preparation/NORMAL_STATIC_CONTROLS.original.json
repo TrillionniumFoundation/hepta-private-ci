@@ -1,0 +1,94 @@
+{
+  "schema": "ndu.native-c0.recovery.static-controls.v2",
+  "request": {
+    "host": "rog",
+    "executable": "/usr/bin/python3.14",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "/home/qian-qi/work/ndu-native-c0-real-tree-integration-29c21622-20261226-v1/PREPARE_RECOVERY_V2.py"
+    ],
+    "cwd": "/home/qian-qi/work/ndu-native-c0-real-tree-integration-29c21622-20261226-v1",
+    "env": {
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 1073741824,
+    "nice": 15,
+    "timeout_seconds": 90,
+    "idempotency_key": "ndu-native-c0-real-n2-recovery-v2-static-29c216-20261226"
+  },
+  "request_write": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"mode\":384,\"sha256\":\"55c44c298c9a96f4e6caf8a3c6a81522da148bdfb1a836c354af9c11024ca761\",\"size\":532,\"version\":\"66306:32964458:532:1798309783165532936:1798309783170517300\",\"written\":532}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "script": "import ast, difflib, hashlib, json, os, pathlib, stat, sys, zipfile\nP=pathlib.Path\nOLD=P(\"/home/qian-qi/work/ndu-native-c0-real-tree-integration-29c21622-20261226-v1\")\nROOT=P(\"/home/qian-qi/work/ndu-native-c0-real-tree-integration-29c21622-20261226-v2\")\nPACKET_SHA=\"77e8a9c7103ad32a34e4e2609b2c4a9f328880bb967573591c5ba470ac2280f8\"\nSOURCE_SHA=\"59a99523ad80dbe2b91271d73a80015d03085206b388800ed32bd77dc1d56551\"\ndef digest(b):return hashlib.sha256(b).hexdigest()\ndef ident(b):return {\"bytes\":len(b),\"sha256\":digest(b)}\ndef rd(path,cap=2<<20):\n    if any(p.is_symlink() for p in (path,*path.parents)):raise ValueError(\"Source link\")\n    st=path.stat()\n    if not stat.S_ISREG(st.st_mode) or st.st_nlink!=1 or st.st_size>cap:raise ValueError(\"Source regular cap\")\n    b=path.read_bytes();after=path.stat()\n    if (st.st_dev,st.st_ino,st.st_size,st.st_mtime_ns)!=(after.st_dev,after.st_ino,after.st_size,after.st_mtime_ns):\n        raise ValueError(\"Source changed during preparation\")\n    return b\ndef put(path,b):\n    path.parent.mkdir(parents=True,exist_ok=True)\n    fd=os.open(path,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)\n    try:\n        view=memoryview(b)\n        while view:\n            n=os.write(fd,view)\n            if not n:raise OSError(\"No write progress\")\n            view=view[n:]\n        os.fsync(fd)\n    finally:os.close(fd)\n    if rd(path,4<<20)!=b:raise OSError(\"Static whole-file readback differs\")\n    return ident(b)\ndef js(v):return (json.dumps(v,sort_keys=True,indent=2,allow_nan=False)+\"\\n\").encode()\nraw=rd(OLD/\"RECOVERY_EXECUTOR_PACKET_V2.json\")\nif digest(raw)!=PACKET_SHA:raise ValueError(\"Exact recovery source packet\")\npacket=json.loads(raw)\nif packet[\"root\"]!=str(ROOT):raise ValueError(\"Create-only intended new root\")\nif ROOT.exists():raise FileExistsError(\"Independent recovery root already exists; no overwrite\")\nsource=OLD/\"source\";mfraw=rd(source/\"SOURCE_MANIFEST.json\")\nif digest(mfraw)!=SOURCE_SHA:raise ValueError(\"Original science manifest\")\nmf=json.loads(mfraw);rows=mf[\"files\"]\nif len(rows)!=122:raise ValueError(\"Fixed original science122\")\nactual={p.relative_to(source).as_posix() for p in source.rglob(\"*\") if p.is_file()}\nif actual!=set(rows)|{\"SOURCE_MANIFEST.json\"}:raise ValueError(\"Original science membership\")\nsource_bytes={}\nfor name in sorted(rows):\n    p=P(name)\n    if p.is_absolute() or \"..\" in p.parts or p.as_posix()!=name:raise ValueError(\"Science relative path\")\n    b=rd(source/p)\n    if ident(b)!=rows[name]:raise ValueError(\"Original science bytes differ \"+name)\n    source_bytes[name]=b\nfor name,oldtext in packet[\"original_executor\"].items():\n    if rd(OLD/\"execution\"/name)!=oldtext.encode():raise ValueError(\"Original executor exact bytes\")\nROOT.mkdir()\nput(ROOT/\"RECOVERY_EXECUTOR_PACKET.original.json\",raw)\npublication={};ast_names=[]\nfor name,b in source_bytes.items():\n    put(ROOT/\"source\"/name,b);publication[\"source/\"+name]=b.decode()\n    if name.endswith(\".py\"):\n        ast.parse(b,filename=\"source/\"+name);compile(b,\"source/\"+name,\"exec\")\n        ast_names.append(\"source/\"+name)\nput(ROOT/\"source/SOURCE_MANIFEST.json\",mfraw)\npublication[\"source/SOURCE_MANIFEST.json\"]=mfraw.decode()\nexec_rows={}\nfor name,text in packet[\"files\"].items():\n    if P(name).name!=name:raise ValueError(\"Executor single name\")\n    b=text.encode();exec_rows[name]=put(ROOT/\"execution\"/name,b)\n    publication[\"execution/\"+name]=text\n    if name.endswith(\".py\"):\n        ast.parse(b,filename=\"execution/\"+name);compile(b,\"execution/\"+name,\"exec\")\n        ast_names.append(\"execution/\"+name)\nemraw=js({\"schema\":\"ndu.native-c0.real-tree.recovery.executor-manifest.v2\",\"files\":exec_rows})\nem=put(ROOT/\"execution/EXECUTOR_MANIFEST.json\",emraw)\npublication[\"execution/EXECUTOR_MANIFEST.json\"]=emraw.decode()\nif source_bytes[\"validation/integration_io.py\"]!=packet[\"files\"][\"integration_io.py\"].encode():\n    raise ValueError(\"Generic strict file module changed\")\ndiff=\"\".join(difflib.unified_diff(\n    packet[\"original_executor\"][\"supervise.py\"].splitlines(True),\n    packet[\"files\"][\"supervise.py\"].splitlines(True),\n    fromfile=\"v1/execution/supervise.py\",tofile=\"v2/execution/supervise.py\"))\nput(ROOT/\"preparation/MINIMAL_SUPERVISOR_V1_TO_V2.patch\",diff.encode())\nput(ROOT/\"preparation/REVISION_ZH.md\",packet[\"revision_notes\"].encode())\nfor name,text in packet[\"original_executor\"].items():\n    put(ROOT/\"preparation/prior_executor\"/name,text.encode())\nput(ROOT/\"preparation/FIRST_FAILED_HANDOFF.original.json\",js(packet[\"first_failure_handoff\"]))\ncomplete={\"schema\":\"ndu.native-c0.real-tree.recovery.full-source.v2\",\"root\":str(ROOT),\n    \"status\":\"source_only_AST_compile_no_import_no_recovery_no_science\",\n    \"source_manifest_sha256\":SOURCE_SHA,\"executor_manifest_sha256\":em[\"sha256\"],\n    \"files\":publication}\nwhole=put(ROOT/\"SOURCE_PACKET.original.json\",js(complete))\ngroups=[];current={};weight=0\nfor name,text in sorted(publication.items()):\n    size=len(text.encode())\n    if current and weight+size>140000:\n        groups.append(current);current={};weight=0\n    current[name]=text;weight+=size\nif current:groups.append(current)\ngroup_rows=[]\nfor i,files in enumerate(groups,1):\n    p=ROOT/\"preparation\"/(\"PUBLICATION_GROUP_%02d.json\"%i)\n    r=put(p,js({\"schema\":\"ndu.source-publication-group.v1\",\"files\":files}))\n    group_rows.append({\"path\":str(p),**r,\"members\":len(files)})\nplan=json.loads(packet[\"files\"][\"PLAN.json\"])\nrequest={\"host\":\"rog\",\"executable\":\"/usr/bin/python3.14\",\n    \"args\":[\"-I\",\"-S\",\"-B\",str(ROOT/\"execution/supervise.py\"),\"--source\",str(ROOT/\"source\"),\n            \"--output\",str(ROOT/\"first_qualification_q1\"),\"--commit\",\"ROOT_PUBLISHED_COMMIT_REQUIRED\",\n            \"--source-manifest\",SOURCE_SHA,\"--executor-manifest\",em[\"sha256\"],\n            \"--publication\",str(ROOT/\"ROOT_ACTUAL_PUBLICATION.json\")],\n    \"cwd\":str(ROOT/\"execution\"),\n    \"env\":{k:\"1\" for k in (\"MKL_NUM_THREADS\",\"NUMEXPR_NUM_THREADS\",\"OMP_NUM_THREADS\",\"OPENBLAS_NUM_THREADS\",\"PYTHONDONTWRITEBYTECODE\")},\n    \"cpu_quota_percent\":100,\"memory_max_bytes\":2147483648,\"nice\":15,\"timeout_seconds\":240,\n    \"idempotency_key\":plan[\"idempotency_key\"]}\npending=put(ROOT/\"preparation/PENDING_SCIENCE_REQUEST.json\",js(request))\nreport={\"schema\":\"ndu.native-c0.recovery.static-report.v2\",\n    \"runtime_job_id\":os.environ.get(\"HEPTA_RUNTIME_JOB_ID\"),\"source_origin\":packet[\"source_origin\"],\n    \"original_science122_all_bytes_unchanged\":True,\"source_manifest_sha256\":SOURCE_SHA,\n    \"source_files\":rows,\"executor_files\":exec_rows,\"executor_manifest\":em,\n    \"source_publication_members\":len(publication),\"python_ast_compile_only\":ast_names,\n    \"candidate_imports\":0,\"compiler_calls\":0,\"artifact_reads\":0,\n    \"original_science_frame_reads\":0,\"models\":0,\"solvers\":0,\"tests\":0,\"new_science\":0,\n    \"first_failed_run_preserved\":True,\"generic_record_unchanged\":True,\n    \"source_packet\":whole,\"groups\":group_rows,\"pending_science_request\":pending,\n    \"executed_source_members\":0}\nreport_record=put(ROOT/\"preparation/STATIC_REPORT.json\",js(report))\nallrows={}\nfor p in sorted(ROOT.rglob(\"*\")):\n    if p.is_file():allrows[p.relative_to(ROOT).as_posix()]=ident(rd(p,4<<20))\narchive=ROOT/\"SOURCE_PREPARATION.original.zip\"\nwith zipfile.ZipFile(archive,\"x\",compression=zipfile.ZIP_DEFLATED,compresslevel=1) as z:\n    for name in allrows:z.write(ROOT/name,name)\nwith zipfile.ZipFile(archive) as z:\n    if set(z.namelist())!=set(allrows):raise ValueError(\"Static archive membership\")\n    for name,wanted in allrows.items():\n        if ident(z.read(name))!=wanted:raise ValueError(\"Static archive CRC/word identity\")\narchive_id=ident(rd(archive,4<<20))\nhandoff={\"schema\":\"ndu.native-c0.recovery.static-handoff.v2\",\"root\":str(ROOT),\n    \"runtime_job_id\":os.environ.get(\"HEPTA_RUNTIME_JOB_ID\"),\"source_manifest_sha256\":SOURCE_SHA,\n    \"executor_manifest_sha256\":em[\"sha256\"],\"AST_compile_only\":len(ast_names),\n    \"source_files\":122,\"executor_files\":len(exec_rows),\"publication_files\":len(publication),\n    \"report\":{\"path\":str(ROOT/\"preparation/STATIC_REPORT.json\"),**report_record},\n    \"packet\":{\"path\":str(ROOT/\"SOURCE_PACKET.original.json\"),**whole},\"groups\":group_rows,\n    \"archive\":{\"path\":str(archive),**archive_id,\"members\":len(allrows),\"all_SHA_CRC\":True},\n    \"science_runs\":0,\"artifact_reads\":0,\"pending_science_request\":pending}\nput(ROOT/\"STATIC_HANDOFF.json\",js(handoff))\nprint(json.dumps({\"status\":\"STATIC_PREPARED_ONLY\",\"root\":str(ROOT),\"AST\":len(ast_names),\n    \"source_manifest\":SOURCE_SHA,\"executor_manifest\":em[\"sha256\"],\"science\":0},sort_keys=True),flush=True)\n",
+  "script_write": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"mode\":384,\"sha256\":\"d1660f2203ed3a8a3f340a2fcfb41d3820bd73401399c2ec6317bdb6577e5a67\",\"size\":8507,\"version\":\"66306:32964456:8507:1798309770114524229:1798309770125524160\",\"written\":8507}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "start": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-I\",\n      \"-S\",\n      \"-B\",\n      \"/home/qian-qi/work/ndu-native-c0-real-tree-integration-29c21622-20261226-v1/PREPARE_RECOVERY_V2.py\"\n    ],\n    \"created_unix_ms\": 1798309795580,\n    \"cwd\": \"/home/qian-qi/work/ndu-native-c0-real-tree-integration-29c21622-20261226-v1\",\n    \"env_keys\": [\n      \"PYTHONDONTWRITEBYTECODE\"\n    ],\n    \"executable\": \"/usr/bin/python3.14\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a2b39dd6fc-d253-32969\",\n    \"idempotency_key\": \"ndu-native-c0-real-n2-recovery-v2-static-29c216-20261226\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2b39dd6fc-d253-32969\",\n    \"request_digest\": \"34ea14410a55d25bbbd1c32e69d9219462ef20531cf658c82273f955d54ab94a\",\n    \"request_fingerprint\": 3812882304101372507,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2b39dd6fc-d253-32969\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2b39dd6fc-d253-32969\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "terminal": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"at_unix_ms\": 1798309796778,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2b39dd6fc-d253-32969\",\n  \"launch_nonce\": \"f6f5c0bd245eca3ce848046f5e384d97\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 323,\n      \"stored\": 323\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "logs": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2b39dd6fc-d253-32969\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b22415354223a2036332c20226578656375746f725f6d616e6966657374223a202238626338353639376163646537636463663438346538326166633661346566326237373136646630656333306663633033666565306363656331303339313064222c2022726f6f74223a20222f686f6d652f7169616e2d71692f776f726b2f6e64752d6e61746976652d63302d7265616c2d747265652d696e746567726174696f6e2d32396332313632322d32303236313232362d7632222c2022736369656e6365223a20302c2022736f757263655f6d616e6966657374223a202235396139393532336164383064626532623931323731643733613830303135643033303835323036623338383830306564333262643737646331643536353531222c2022737461747573223a20225354415449435f50524550415245445f4f4e4c59227d0a\",\n    \"eof\": true,\n    \"next_offset\": 323,\n    \"offset\": 0,\n    \"size\": 323,\n    \"text\": \"{\\\"AST\\\": 63, \\\"executor_manifest\\\": \\\"8bc85697acde7cdcf484e82afc6a4ef2b7716df0ec30fcc03fee0ccec103910d\\\", \\\"root\\\": \\\"/home/qian-qi/work/ndu-native-c0-real-tree-integration-29c21622-20261226-v2\\\", \\\"science\\\": 0, \\\"source_manifest\\\": \\\"59a99523ad80dbe2b91271d73a80015d03085206b388800ed32bd77dc1d56551\\\", \\\"status\\\": \\\"STATIC_PREPARED_ONLY\\\"}\\n\"\n  }\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "source_packet_write": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"mode\":384,\"sha256\":\"77e8a9c7103ad32a34e4e2609b2c4a9f328880bb967573591c5ba470ac2280f8\",\"size\":64219,\"version\":\"66306:32964454:64219:1798309720526424814:1798309720527550534\",\"written\":64219}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "scope": {
+    "source_only": true,
+    "AST_compile_only": 63,
+    "candidate_imports": 0,
+    "cargo_artifact_reads": 0,
+    "new_compile": 0,
+    "old_frames_read": 0,
+    "models": 0,
+    "solver": 0,
+    "science": 0
+  }
+}

@@ -1,0 +1,112 @@
+diff --git a/scripts/format.py b/scripts/format.py
+index 4daa7e4..ae4ef28 100644
+--- a/scripts/format.py
++++ b/scripts/format.py
+@@ -54,6 +54,20 @@ def rust_formatter_group(*, check: bool) -> FormatterGroup:
+     return FormatterGroup("Rust", (command,))
+ 
+ 
++def is_buildifier_file(path: str | Path) -> bool:
++    """Keep JSON build records out of Starlark formatting in every scope."""
++    name = Path(path).name
++    if Path(name).suffix.lower() == ".json":
++        return False
++    return (
++        name in {"BUILD", "WORKSPACE", "MODULE.bazel"}
++        or name.startswith(("BUILD.", "WORKSPACE."))
++        or name.endswith((".BUILD.bazel", ".MODULE.bazel", ".bzl", ".sky"))
++        or ".bzl." in name
++        or ".sky." in name
++    )
++
++
+ def buildifier_formatter_group(
+     *, check: bool, paths: list[str] | None = None
+ ) -> FormatterGroup:
+@@ -70,14 +84,7 @@ def buildifier_formatter_group(
+         if not encoded_path:
+             continue
+         path = Path(os.fsdecode(encoded_path))
+-        name = path.name
+-        if (
+-            name in {"BUILD", "WORKSPACE", "MODULE.bazel"}
+-            or name.startswith(("BUILD.", "WORKSPACE."))
+-            or name.endswith((".BUILD.bazel", ".MODULE.bazel", ".bzl", ".sky"))
+-            or ".bzl." in name
+-            or ".sky." in name
+-        ):
++        if is_buildifier_file(path):
+             buildifier_files.append(path.as_posix())
+     buildifier_files.sort()
+ 
+@@ -423,15 +430,7 @@ def scoped_formatter_groups(
+                 ),
+             )
+         )
+-    build = [
+-        path
+-        for path in paths
+-        if Path(path).name in {"BUILD", "WORKSPACE", "MODULE.bazel"}
+-        or Path(path).name.startswith(("BUILD.", "WORKSPACE."))
+-        or path.endswith((".BUILD.bazel", ".MODULE.bazel", ".bzl", ".sky"))
+-        or ".bzl." in Path(path).name
+-        or ".sky." in Path(path).name
+-    ]
++    build = [path for path in paths if is_buildifier_file(path)]
+     if build:
+         groups.append(buildifier_formatter_group(check=check, paths=build))
+     for roots, factory in (
+diff --git a/scripts/test_hepta_format_scope.py b/scripts/test_hepta_format_scope.py
+index 0abcbdd..990eb6a 100644
+--- a/scripts/test_hepta_format_scope.py
++++ b/scripts/test_hepta_format_scope.py
+@@ -92,6 +92,49 @@ class FormatterScopeTests(unittest.TestCase):
+             groups[0].commands[0].args[-2:], (".github", "./scripts/first.py")
+         )
+ 
++    def test_json_build_records_are_not_sent_to_buildifier_in_either_scope(self):
++        records = [
++            "tools/hcsn/qualification/BUILD.json",
++            "qualification/WORKSPACE.json",
++            "qualification/BUILD.JSON",
++            "qualification/snapshot.bzl.json",
++            "qualification/snapshot.sky.json",
++        ]
++        for name in records:
++            self.write(name, '{"status": "passed", "optional": null}\n')
++        self.git("add", records[0])
++        sources = [
++            "BUILD",
++            "BUILD.bazel",
++            "fixtures/BUILD.oss",
++            "WORKSPACE",
++            "fixtures/WORKSPACE.oss",
++            "MODULE.bazel",
++            "third_party/lib.BUILD.bazel",
++            "modules/platform.MODULE.bazel",
++            "rules/one.bzl",
++            "rules/two.bzl.oss",
++            "rules/three.sky",
++            "rules/four.sky.oss",
++        ]
++        for name in sources:
++            self.write(name, "# Starlark source\n")
++        full = FMT.buildifier_formatter_group(check=True)
++        (scoped,) = FMT.scoped_formatter_groups(FMT.changed_paths(), check=True)
++        for group in (full, scoped):
++            self.assertEqual(group.commands[0].args[4:], tuple(sorted(sources)))
++        for name in records:
++            self.assertEqual(
++                (self.root / name).read_text(),
++                '{"status": "passed", "optional": null}\n',
++            )
++
++    def test_json_build_record_only_change_does_not_start_starlark_tools(self):
++        self.write("qualification/BUILD.json", '{"status": "passed"}\n')
++        self.assertEqual(
++            FMT.scoped_formatter_groups(FMT.changed_paths(), check=False), ()
++        )
++
+     def test_workflow_only_edit_does_not_start_python_tools(self):
+         self.assertEqual(
+             FMT.scoped_formatter_groups([".github/workflows/manual.yml"], check=True),

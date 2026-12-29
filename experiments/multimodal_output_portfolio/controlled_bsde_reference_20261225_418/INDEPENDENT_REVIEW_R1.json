@@ -1,0 +1,105 @@
+{
+  "schema": "hepta.controlled-bsde.independent-static-review.r1",
+  "reviewer": "/root/runtime_hia",
+  "source_manifest_sha256": "aee3dbb62fb10db3cb95a691d6362e49b3ed9ab8fd9a993de41964eef49c5e8a",
+  "reviewed_files": [
+    {
+      "bytes": 5669,
+      "path": "PROTOCOL.json",
+      "sha256": "a1a9a4a7cf1713a0a1e90e6a571231799056f5c7e02839e5db442fbeed8f16a5"
+    },
+    {
+      "bytes": 2741,
+      "path": "README_ZH.md",
+      "sha256": "d3b473f090292dfe316a40102b1c64ce7ea7371b16374efb793107de1ad19112"
+    },
+    {
+      "bytes": 3008,
+      "path": "REFERENCES.json",
+      "sha256": "bbbae4673d6e631f748ca943576b6d5b4554d47bac64dde510dc8461e119dbbd"
+    },
+    {
+      "bytes": 25851,
+      "path": "THEORY_ZH.md",
+      "sha256": "3abb43de396bbb99043c0f6f29ea9c4d56cdcef75ce5a2d86ddd717b40386e75"
+    },
+    {
+      "bytes": 4445,
+      "path": "bellman.py",
+      "sha256": "bd701022b1ea7ca3f650610572493eefa236469e5f016fcf97eccaa9392fcfda"
+    },
+    {
+      "bytes": 10534,
+      "path": "independent_decimal.py",
+      "sha256": "69facd4d41c584946bd1fefbf2abe90813b663fcfd40802bfbeb47c711a9253f"
+    },
+    {
+      "bytes": 20365,
+      "path": "qualify.py",
+      "sha256": "086c619935d4eabe4b4939a73a1f600b829ea0260d3aa66c2d8666dc379b6288"
+    },
+    {
+      "bytes": 4838,
+      "path": "reference_model.py",
+      "sha256": "add1b44594b4d23cce1ac48c23bd505ebf9b984821af5645f325ffdd8bf64138"
+    }
+  ],
+  "scientific_qualification_executed_by_review": false,
+  "model_or_decimal_enumerator_imported_by_review": false,
+  "status": "two_failure_recording_changes_required_before_first_execution",
+  "algorithm_findings": [
+    {
+      "topic": "observable Bayes policy",
+      "finding": "Primary updates exact Fraction posterior from the actual visible sign; controls are selected on public action/observation histories. Independent Decimal recomputes joint target/history masses and posterior. Neither implementation receives a realized hidden target. Point prior zero coordinates remain zero while both positive-probability observation branches remain."
+    },
+    {
+      "topic": "fee once and hard resource reserve",
+      "finding": "Available budget is continuation reserve divided by h; Emit resource 1/10 is external reserve. State transitions subtract one rate unit per action, corresponding to h*c physical resource. Running utility q=-c/100 appears only as h*q in the parent implicit equation. Terminal CE subtracts Emit utility fee .001 once. No second outer running charge appears in the actual Bellman or Decimal enumeration."
+    },
+    {
+      "topic": "binary innovation and Z",
+      "finding": "With conditional pminus,pplus, standardized points are -sqrt(h*pplus/pminus) and sqrt(h*pminus/pplus). The code Z=sqrt(pminus*pplus/h)*(vplus-vminus) equals E[v*DeltaW]/h. Primary centered-sign formula and independent Bernoulli points are equivalent; both use parent coefficients and current conditional observation masses."
+    },
+    {
+      "topic": "monotonicity and implicit root",
+      "finding": "For h>0, r,kappa>=0 the cubic left derivative is 1+h*r+3*h*kappa*y*y>=1. Frozen probability range [.25,.75] and 12*A*A*h<1 suffice for nonnegative child derivatives; their sum is the reciprocal derivative and at most 1. Newton and fixed-count Decimal bisection are different numerical implementations of the same declared scalar equation."
+    },
+    {
+      "topic": "complete independent enumeration",
+      "finding": "F(0,b)=1 and F(n,b)=1+sum_{a:c(a)<=b} F(n-1,b-c(a))^2. This gives F(3,3)=41 and F(3,6)=723, hence 3*(41+723)=2292 root policies per precision. Decimal walk forms the full minus/plus Cartesian product for each selected action, including Emit first. It imports neither primary implementation. Unchosen action subtrees are excluded only as unreachable policy components."
+    },
+    {
+      "topic": "partial final budget",
+      "finding": "A budget of 1/2 continuation unit admits neither mode rate1 nor rate2. feasible_actions returns empty despite positive steps_left, so the tree contains the root only and Bellman emits. Direct overdraw is separately rejected."
+    },
+    {
+      "topic": "local consistency implementation",
+      "finding": "The smooth-test gradients/Hessian cross terms match the declared polynomial. Posterior diffusion uses beta*(h1-average); common-noise cross terms are present. Finite local probes and two Decimal precisions are not interval certificates or a general obstacle/PDE convergence result."
+    }
+  ],
+  "required_changes": [
+    {
+      "id": "PARTIAL_ROOT_CANDIDATE_RETENTION",
+      "location": [
+        "independent_decimal.enumerate_case.walk candidate append/return",
+        "qualify.run Decimal case assignment and rows_by_precision.extend"
+      ],
+      "finding": "The current case root candidates stay local until enumerate_case returns. An exception inside that case loses already completed root candidate rows, although the frozen protocol promises all processed candidate rows will be retained. Prior fully completed cases are retained correctly.",
+      "requested_fix": "Use a write-only progress sink for completed root candidates with stable rank/word/value and case identity. Preserve computation, order, count, thresholds and Decimal independence; retain partial rows when the case fails."
+    },
+    {
+      "id": "INTERRUPTION_CAN_WRITE_FALSE_PASS",
+      "location": [
+        "qualify.run except Exception",
+        "qualify.run finally passed assignment"
+      ],
+      "finding": "KeyboardInterrupt/SystemExit bypass except Exception but still execute finally. No explicit completion flag exists; already passed checks plus source_unchanged can make QUALIFICATION.passed true even though the computation was interrupted. Process exit would still expose the interruption, but the scientific status JSON can be wrong.",
+      "requested_fix": "Require an explicit normal-completion marker for passed=true; record interruption as failed before propagating/terminating. Keep all completed candidate rows and prevent later science after interruption."
+    }
+  ],
+  "scope_notes": [
+    "double_running_charge negative control currently records the exact algebraic extra outer fee; do not describe it as a separately executed wrong-model run.",
+    "Generic nonfinite/extreme external inputs and process/storage-failure durability are not proved by this finite profile.",
+    "This review is of the provided finite reference implementation and its protocol, not a proof of the original HCSN physical continuum limit."
+  ]
+}

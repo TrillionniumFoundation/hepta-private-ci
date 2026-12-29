@@ -1,0 +1,104 @@
+{
+  "schema": "hepta.accepted-head-combination.root-failure-readback.v2",
+  "status": "FAILED_NO_CANDIDATE_ADOPTION",
+  "source_commit": "1d44d868decda9df6b0a4665674b7bf03a5858d6",
+  "source_manifest": "61996e3b20b5fc66b3d1224e1f9ba63cacf11432b4c83b4c199246239411dc07",
+  "job": "1a2b21803c0-d253-2effb",
+  "normal_terminal": {
+    "at_unix_ms": 1798284260816,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 1,
+    "job_id": "1a2b21803c0-d253-2effb",
+    "launch_nonce": "bcca6177746e7e9934c430f855da1c4e",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 596,
+        "stored": 596
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "failed",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "derived": {
+    "type": "TypeError",
+    "message": "Unsupported returned value type: <class 'pathlib.PosixPath'>",
+    "totals": {
+      "requested": 241,
+      "attempted": 239,
+      "returned": 239,
+      "failed": 0,
+      "refused_before_call": 1
+    },
+    "measured": {
+      "actual_objective_exp_terms_returned": 0,
+      "c0_scalar_forwards_returned": 0,
+      "c0_scalar_reverses_returned": 0,
+      "complete_head_examples_returned": 16,
+      "complete_tree_examples_returned": 16,
+      "conditional_exp_terms_returned": 0,
+      "qvi_step_examples_returned": 0
+    },
+    "setup": {
+      "combination_attempted": 1,
+      "combination_returned": 0,
+      "image_input_attempted": 1,
+      "image_input_returned": 1,
+      "image_owner_attempted": 1,
+      "image_owner_returned": 1,
+      "numpy_import_attempted": true,
+      "numpy_import_returned": true,
+      "original_C_recovery_attempted": 1,
+      "original_C_recovery_returned": 1,
+      "selected_input_attempted": 1,
+      "selected_input_returned": 1,
+      "selected_owner_attempted": 1,
+      "selected_owner_returned": 1,
+      "source_import_attempted": true,
+      "source_import_returned": true
+    },
+    "phase": "two static8 emitted; reference call not admitted; no target or score calls",
+    "no_adoption": true
+  },
+  "archive": {
+    "metadata": {
+      "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gid": 1000,
+      "link_count": 1,
+      "metadata_platform": "linux",
+      "mode": 384,
+      "uid": 1000,
+      "xattr_names": [],
+      "xattr_sha256": {}
+    },
+    "mode": 384,
+    "path": "/home/qian-qi/work/ndu-natural400-accepted-head-combination-29c21622-20261226-v2/first_pilot_v2.original.zip",
+    "sha256": "e8d22dd242125bb85e01413413befee8c664d383cb0f22598c41ed83f1c0f3f0",
+    "size": 93390014,
+    "version": "66306:32781336:93390014:1798284260700423100:1798284260700423100"
+  },
+  "failure_preserved": true,
+  "new_request_or_key_retry": false,
+  "next": "Repair only the explicit serializable loader call interface, review/freeze separately; do not reinterpret this failure as a completed comparison."
+}

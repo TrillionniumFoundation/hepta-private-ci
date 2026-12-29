@@ -1,0 +1,48 @@
+{
+  "Git_writes": 0,
+  "admissibility_and_regularities": [
+    "Upper comparison is separately along each existing admissible controlled state. No continuous optimal policy or classical V is assumed.",
+    "Selected feedback must have an adapted closed-loop solution and be observable in the declared information class. Borel argmax alone does not suffice.",
+    "Bounded classical functions and derivatives with bounded sigma give square-integrable Ito Z; bounded BSDE comparison follows from the prior frozen proof.",
+    "Uniform eta and L_H must hold on all required points and grid actions at the same jet, not merely training samples.",
+    "If estimated PDE residual or terminal error is nonzero, it needs an additional quantified bound. The current statement assumes both equations/terminal exactly as declared."
+  ],
+  "conclusion": "No mathematical gap found under the frozen explicit hypotheses. 2*eta+epsilon is sufficient in both actual-policy versions.",
+  "discount_and_terminal": [
+    "e_c(t)=c*Phi_beta0(T-t) satisfies e_c(T)=0 and e_c_prime=beta0*e_c-c, including beta0=0 by its stated limit.",
+    "True H(r+e)-H(r)<=-beta0*e and H(r-e)-H(r)>=beta0*e for e>=0. Cubic positivity is global for real r, including negative values.",
+    "The barrier shift is time-only; gradients/Hessians and z=sigma^T*gradient are unchanged.",
+    "Both barriers have the same original terminal g, which may be nonzero or signed. No extra terminal term is needed because there is no terminal approximation error.",
+    "The approximate selector is kept fixed as the function chosen from the original jet; it is not reoptimized at either shifted barrier.",
+    "No monotonicity assumption on estimated H is needed for this argument; shifts and comparison use the true driver."
+  ],
+  "estimated_max_PDE_version": {
+    "comparison": "For every admissible a, J_a<=w_plus. For the selected admissible policy, J_selected>=w_minus. Supremum over a and subtraction yield L_H*delta+2eta+epsilon.",
+    "lower_barrier": "w_minus=hat_u-(eta+epsilon)*Phi; w_minus_t+H_selected(w_minus)>=0.",
+    "nonnegative_loss": "V-J_selected>=0 solely because the selected policy belongs to the same admissible class.",
+    "not_asserted": "No claim that V-hat_u is nonnegative.",
+    "same_jet": "All true and estimated Hamiltonians are evaluated at (hat_u,Dhat_u,D2hat_u).",
+    "selected_lower_residual": "hat_u_t+H_selected >= -(eta+epsilon)",
+    "upper_barrier": "w_plus=hat_u+(L_H*delta+eta)*Phi; w_plus_t+H_a(w_plus)<=0 for every admissible action a.",
+    "upper_residual": "hat_u_t+sup_A H <= L_H*delta+eta"
+  },
+  "exact_grid_version": [
+    "True grid maximum minus chosen true H is in[0,2eta+epsilon] by two uniform estimate errors and the estimated optimization residual.",
+    "Use upper u_delta+(L_H*delta)*Phi for every continuous-action admissible control.",
+    "Use lower u_delta-(2eta+epsilon)*Phi for the same selected admissible grid policy.",
+    "Identifying u_delta=V_delta additionally uses the explicitly declared admissible exact/maximization-residual-vanishing grid controls. A PDE alone is insufficient."
+  ],
+  "new_external_search": 0,
+  "new_models": 0,
+  "new_native": 0,
+  "new_targets": 0,
+  "normal_START": 0,
+  "reviewed_source": {
+    "bytes": 16555,
+    "path": "/workspace/scratch/29c21622cfa1/repo_audit_global_control_grid_error_v1/THEORY_ZH.md",
+    "sha256": "9ee6e1bc95e4d42e20c4292cada2b15fe943175b56db6fc9b38ce05a6a51cf29"
+  },
+  "schema": "ndu.fixed-theta.control-grid.second-check.v1",
+  "scope": "Fresh sign, terminal, admissibility and two-barrier recheck of Sections3/4; not an additional external peer or empirical test.",
+  "source_changed": false
+}

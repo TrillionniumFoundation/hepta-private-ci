@@ -1,0 +1,101 @@
+{
+  "schema": "hepta-smooth-moving-boundary-proof-revision-v2",
+  "status": "source_only_candidate_not_executed",
+  "original": {
+    "document_manifest_sha256": "b1d8c6c2f1540f1313dd41ed7267591c1c2b777f17cab99cce0811400c30d538",
+    "theory_sha256": "22eb62c8ca7392783f21f0a76dcfa0b468d2b041c4aa8d203fa3cecd1cb5a83c",
+    "publication_group_blobs": [
+      "357b01db541673d610e7625500bf9a4370b4d8d7",
+      "76dcf042fde0cb2695b3ea930ca378a349167b0b"
+    ]
+  },
+  "review_inputs": {
+    "full_peer_v1_git_blob": "af4a4f136504577ee5aee0c00452a952e74c26dd",
+    "full_peer_v1_sha256_peer_reported": "dd7f96b2a7df8ea21307a22d105304cfd3add29d7203bd48de73ef0f4aa66723",
+    "full_peer_v1_bytes_peer_reported": 10985,
+    "sign_selfcheck_git_blob": "2745ccb5673fecd8b575c0686ebfa20fe34b153c",
+    "sign_selfcheck_sha256": "a46a814d0edabb5731e966069f4fb218e24d76242c0c7b376774c8161f866e4d",
+    "v2_final_peer_receipt_pending_at_packaging": true
+  },
+  "corrections": [
+    "A3 explicitly assumes theta->u0 in C1(Theta;X_D), with a single compact interior support, theta->rho0 in C1(Theta;L1(0,tau)), and E0 in C1. Initial mass derivative is paired against a compact cutoff, not a nonexistent constant Dirichlet test.",
+    "A3b independently assumes uniform integrable-time domination for the initial endpoint test kernel in the Dirichlet graph norm and its parameter difference quotients; source endpoint kernel parameter and position difference quotients/derivatives are also uniformly dominated. Bulk C1(X_D) is not asserted to imply trace differentiation.",
+    "X_D=(H2 intersect H01)' replaces the clamped H02 dual as the evolution space. Dirichlet Laplacian graph norm, sine-spectrum formulas and dominated convergence establish strong continuity on the domain and its Hilbert dual.",
+    "W2,infinity multipliers preserve the Dirichlet domain and act boundedly on its dual. This includes the smooth gauge and affine-in-space potential, allowing the bounded-potential evolution/parameter argument.",
+    "The moving-Dirac derivative remains -zeta*delta_prime, now justified in X_D. The PDE is a spacetime distribution identity, not a claim that every differentiated generator term belongs separately to X_D.",
+    "Method-of-steps flux maps and their parameter derivatives are controlled in L1 time. Classical jump/flux formulas remain conditional on fixed piecewise regularity and compatibility.",
+    "Added z_t-nu=r_t-mu; fixed physical reset does not mean z_t=0. No interface sign change.",
+    "The final peer-requested clarification distinguishes the L2 Duhamel norm bound ||V||infinity from M_X=sup||multiplication by V|| on X_D, bounded using W2,infinity with a domain-dependent constant.",
+    "Truthful v1 peer-review history is retained rather than upgrading the original narrow sign review to full approval."
+  ],
+  "intermediate_v2_candidate_retained": {
+    "git_blob": "d0b093cfa1997f997f464250a6dedde20d7855ed",
+    "bytes": 35286,
+    "sha256": "cb1fc083a3d7dd7fdda1fc64e3e9d1073fd398039b30301f555c04e37f38f679",
+    "difference_to_final": "Only the Duhamel multiplier norm clarification requested by peer; no science or execution."
+  },
+  "final_theory": {
+    "git_blob": "05ea84565053c8cccd6bf518282fcc4e195c1a14",
+    "bytes": 35590,
+    "sha256": "9ea377b6b15b01876c58508055281f7c13d59b60bc8b3a44a6b135fcfb1e0d5e"
+  },
+  "exact_diff": {
+    "path": "MINIMAL_V2.patch",
+    "bytes": 18123,
+    "sha256": "eaea74f9db84c5e1d54f92e3ff988868ea1de1ec0e4caefd6b7dbf078473e876",
+    "changed_existing_paths": [
+      "THEORY_ZH.md",
+      "README_ZH.md"
+    ],
+    "hunks": 7,
+    "old_and_new_reconstructed_from_diff_operations": true
+  },
+  "unchanged_current_documents": [
+    "SOURCE_SEMANTICS_ZH.md",
+    "QUALIFICATION_DESIGN_ZH.md",
+    "SOURCE_BINDINGS.json"
+  ],
+  "preserved_v1_members": [
+    {
+      "path": "history/v1/THEORY_ZH.md",
+      "bytes": 30049,
+      "sha256": "22eb62c8ca7392783f21f0a76dcfa0b468d2b041c4aa8d203fa3cecd1cb5a83c"
+    },
+    {
+      "path": "history/v1/SOURCE_SEMANTICS_ZH.md",
+      "bytes": 5918,
+      "sha256": "1fed514a2c49749c67fbaf11d7cc6c12bd6eaba6803309246d10fbb426566147"
+    },
+    {
+      "path": "history/v1/QUALIFICATION_DESIGN_ZH.md",
+      "bytes": 6140,
+      "sha256": "984e8e58579f7bf7aca2a208a6aac1e1a53b5b396827dbe08617ea5de1b2f431"
+    },
+    {
+      "path": "history/v1/SOURCE_BINDINGS.json",
+      "bytes": 6955,
+      "sha256": "dd3239dac441e59d89fe104c9de976e17f7b2926b833778de7508b41ff5e7f2c"
+    },
+    {
+      "path": "history/v1/README_ZH.md",
+      "bytes": 2392,
+      "sha256": "0a0227e19083affbe6548d5d3fde596232c73fdb7a5616c689fee57d2bc3af96"
+    },
+    {
+      "path": "history/v1/DOCUMENT_MANIFEST.json",
+      "bytes": 1612,
+      "sha256": "b1d8c6c2f1540f1313dd41ed7267591c1c2b777f17cab99cce0811400c30d538"
+    }
+  ],
+  "no_expansion": {
+    "qualification_design_sha256": "984e8e58579f7bf7aca2a208a6aac1e1a53b5b396827dbe08617ea5de1b2f431",
+    "new_executable_source": false,
+    "new_qualification": false,
+    "new_model": false,
+    "new_HIA": false,
+    "new_ROG": false,
+    "new_cloud": false,
+    "git_ref_mutation": false
+  },
+  "next_gate": "Root and peer review of the new proof. No scientific execution is authorized by this document."
+}

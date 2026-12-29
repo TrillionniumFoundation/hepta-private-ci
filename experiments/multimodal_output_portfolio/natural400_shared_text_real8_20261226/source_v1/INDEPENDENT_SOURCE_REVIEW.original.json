@@ -1,0 +1,778 @@
+{
+  "schema": "hepta.shared-text-real8.independent-source-review.v1",
+  "reviewer": "repo_audit",
+  "reviewed_packet": {
+    "blob": "955f98a6784bd5d5bb03096c8e2f8bc67eb6f932",
+    "bytes": 745360,
+    "sha256": "f92c30087d84f1ab0ff333afff45a03d5259822bd553c7f2654d685c973caf7f",
+    "science_manifest": "d0bda490f45aed5f0bc38c5ef0c75a45e7d8a78c7b7dbcfd0e0f0f448e25f0a8",
+    "executor_manifest": "c5f0d67b56af0de64b8302df25cccb18a9fa05a0203dbcadfce570ff009286f2",
+    "source_prefix": "experiments/multimodal_output_portfolio/natural400_shared_text_real8_20261226/source_v1"
+  },
+  "conclusion": "NO_DETERMINATE_BLOCKER_IN_REVIEWED_SCOPE",
+  "temporal_scope": "Static review of the immutable unexecuted real8 candidate; no retrospective numerical approval and no modification in response to combination-v3 results.",
+  "scope": {
+    "new_science_full_text": [
+      "nst_reference.py",
+      "nst_exact_records.py",
+      "nst_inputs.py",
+      "nst_labels.py",
+      "nst_construct.py",
+      "nst_owner.py",
+      "nst_evaluate.py",
+      "nst_counts.py",
+      "nst_study.py",
+      "nst_transport_gate.py",
+      "nst_prior_gate.py",
+      "nst_result.py",
+      "nst_success.py",
+      "run_shared_text.py"
+    ],
+    "original_constructor_full_text": "text_interpolation_candidate.py",
+    "methods_full_text": [
+      "THEORY_ZH.md",
+      "METHODS_ZH.md",
+      "PROTOCOL.json",
+      "SOURCE_PROVENANCE.json"
+    ],
+    "focused_inherited_interfaces": [
+      "ntx_inputs.py",
+      "npe_evaluate.py",
+      "npe_restore.py:prior_change/capture/load_owner",
+      "n4_meter.py",
+      "nhp_result_base.py",
+      "natural400_identity.py",
+      "n4_retention.py:typed traversal and return boundary",
+      "n4_return_pack.py:frame/scalar bounds",
+      "n4_return_reader.py:typed reconstruction",
+      "n4_fraction.py:4096-bit boundary"
+    ],
+    "identity_verified": "All 74 science entries including SOURCE_MANIFEST plus all 12 executor entries including EXECUTOR_MANIFEST; both complete manifest identities and member bytes/lengths verified.",
+    "executor_scope": "Executor members and plan/protocol identities were bound. This peer does not claim a second independent full audit of supervise.py; root owns the complete outer-executor review.",
+    "inherited_math_scope": "Inherited physical kernels/codec/objective are byte-bound to previously audited sources; they were not all re-audited from scratch.",
+    "source_changes": 0,
+    "imports": 0,
+    "AST_or_compile": 0,
+    "qualification_calls": 0,
+    "constructor_calls": 0,
+    "bank_reads": 0,
+    "ROG_calls": 0,
+    "model_forwards": 0,
+    "VJP_calls": 0,
+    "Git_ref_updates": 0
+  },
+  "first_findings": [],
+  "identities": {
+    "accepted_text_owner": "d891bc232a5294c4893e0bc287456efb90b9fe3f1de5fb9c35e45ffdff82f9d3",
+    "original_C_owner": "d42403d389888aef91de0b668c1c473d72422103c9963d544191d2fa3b0010f9",
+    "source_baseline_remains": "Original accepted-text static owner; original C and its B word remain separate. The subsequently accepted combined image/text owner is not substituted.",
+    "constructor": {
+      "name": "text_interpolation_candidate.py",
+      "bytes": 11375,
+      "sha256": "53a10d432392d342109d2820c22e453c193a6b32afc9a287dc2299968ddc5f2a",
+      "upstream_packet": "394711ddd2080c4b1acd77540bdf6d64c6ac5638",
+      "exact_fulltext_match": true,
+      "also_matches_original_pure8_manifest": true
+    },
+    "inherited_original_packets": [
+      "1423ffccfac9cae753aefb402acfb53cf86c88cc",
+      "8611f816b8f2bf3d445c4e0d61b56bedf68fc42a"
+    ],
+    "inherited_members_compared": 47,
+    "all_47_exact_fulltext_equal": true,
+    "metadata_admission_only": {
+      "module": "natural400_identity.py",
+      "old_flat_member_cap": 64,
+      "new_flat_member_cap": 96,
+      "exact_single_literal_replacement": true,
+      "member_byte_cap": 262144,
+      "total_source_byte_cap": 1048576
+    },
+    "member_identities": [
+      {
+        "kind": "science_files",
+        "name": "ACCEPTED_TEXT_BINDING.json",
+        "bytes": 16066,
+        "sha256": "28b7ef8619e2237eb6fd2df53f9714cc8b5c790b9c1dbc56847340c958c41860"
+      },
+      {
+        "kind": "science_files",
+        "name": "ENVIRONMENT_LOCK.json",
+        "bytes": 1655,
+        "sha256": "f4dad2ad7e3b1de61b7ce9aef7555621c2d16a2bc007bed6ec3e885c5a4250f1"
+      },
+      {
+        "kind": "science_files",
+        "name": "FROZEN_C_BINDING_original.json",
+        "bytes": 2637,
+        "sha256": "5516586bce8c6c27b1e13f283e8368c931e3500b63fd4b8aa063abe920ec9953"
+      },
+      {
+        "kind": "science_files",
+        "name": "METHODS_ZH.md",
+        "bytes": 2335,
+        "sha256": "96bfe216993fbdc838244e96fd0a658199c7c9b15c9a3801d904b0e8d2ecf69d"
+      },
+      {
+        "kind": "science_files",
+        "name": "PRIOR_PURE8_OPERATOR_STATUS.json",
+        "bytes": 955,
+        "sha256": "1663df5e689f5715acd51acc0b8cca81692a4cccef7270e2b40eae2d228d4b2d"
+      },
+      {
+        "kind": "science_files",
+        "name": "PRIOR_PURE8_OUTER_RECEIPT.json",
+        "bytes": 1117,
+        "sha256": "4beb70bac149e6287bc27df9dc3a9f4f16f98bf93f87ba7ba838cd1aefaebf68"
+      },
+      {
+        "kind": "science_files",
+        "name": "PRIOR_PURE8_RESULT.json",
+        "bytes": 70843,
+        "sha256": "7497d2facba56f1b1de81ef4197c317723c3fed07fa6cea3eb23ebf95fbf9644"
+      },
+      {
+        "kind": "science_files",
+        "name": "PRIOR_PURE8_ROOT_READBACK.json",
+        "bytes": 6590,
+        "sha256": "f2aa23232d883e7306f640c28ccaea3bcfb867a9f084a07d6fbae0c28bbedbca"
+      },
+      {
+        "kind": "science_files",
+        "name": "PRIOR_PURE8_SCIENCE_RECEIPT.json",
+        "bytes": 21549,
+        "sha256": "e97da290f3e9f2f676352c413bd59fffc98761a52ede72c1991b17a473905ec5"
+      },
+      {
+        "kind": "science_files",
+        "name": "PRIOR_PURE8_SOURCE_MANIFEST.json",
+        "bytes": 1772,
+        "sha256": "5d51d12de1cea8e5b6b2d4135ca0529b570d6a5da964cdec4f4795c72cfde23c"
+      },
+      {
+        "kind": "science_files",
+        "name": "PROTOCOL.json",
+        "bytes": 15597,
+        "sha256": "334ddad6d4c5c205a24d4001fce88d146ba3f28fc9ae32ec4f6fd99704d541a3"
+      },
+      {
+        "kind": "science_files",
+        "name": "SOURCE_PROVENANCE.json",
+        "bytes": 12814,
+        "sha256": "1b645f5a1975ba1513f87e03f3242f12fa09084c7a03c52f5dd0cfa09d670308"
+      },
+      {
+        "kind": "science_files",
+        "name": "THEORY_ZH.md",
+        "bytes": 7154,
+        "sha256": "f45e9c6af4c6933909a6c7539be8c5eae1d064618be0fdf611e5e79db16a332f"
+      },
+      {
+        "kind": "science_files",
+        "name": "checked_io.py",
+        "bytes": 1306,
+        "sha256": "cf126a27e0f37453c0aa35fcb4568e100514c3eab722c01a899f32504a9ff099"
+      },
+      {
+        "kind": "science_files",
+        "name": "hcsn_weighted_adapter.py",
+        "bytes": 6659,
+        "sha256": "c6d7769ad498bf93a2496cc4969e39bb9127c8235acea6cb76a060f412afc98d"
+      },
+      {
+        "kind": "science_files",
+        "name": "image_coordinate_exact_gate.py",
+        "bytes": 9022,
+        "sha256": "fb3a6d96f17f70dcc4cebff8d25b621261ec249096cc4ed7822ebce8fd7cfa8e"
+      },
+      {
+        "kind": "science_files",
+        "name": "memory_codec.py",
+        "bytes": 5971,
+        "sha256": "179c91f3ebc4d64deaa11659b01780238ab3d01087a3a339fae5cb3de2d93ca3"
+      },
+      {
+        "kind": "science_files",
+        "name": "n4_fraction.py",
+        "bytes": 1613,
+        "sha256": "8eb130654e92ad3012ccdb9572a9309fd3bbae7a99a70507e5f6a433fa137d76"
+      },
+      {
+        "kind": "science_files",
+        "name": "n4_meter.py",
+        "bytes": 7526,
+        "sha256": "e9545be1f537edcd8b33e13733161bfb7e317a2aaf7caf9e46938f1314896507"
+      },
+      {
+        "kind": "science_files",
+        "name": "n4_retention.py",
+        "bytes": 12140,
+        "sha256": "60b5286077a48423911509bfcd794163d6af18446bebdc8bf879cf1a939f123c"
+      },
+      {
+        "kind": "science_files",
+        "name": "n4_return_pack.py",
+        "bytes": 17404,
+        "sha256": "546e9e7c333390ac4178df550b032c7be82546d32452e1465b17107370a05467"
+      },
+      {
+        "kind": "science_files",
+        "name": "n4_return_reader.py",
+        "bytes": 9391,
+        "sha256": "579744e745e5f47e319bd9bf42c03d38393c9267074f25cbb9b175ff14c49426"
+      },
+      {
+        "kind": "science_files",
+        "name": "natural400_adjoint.py",
+        "bytes": 4427,
+        "sha256": "281c9bd295b0d010523c01c0b0c927263ad5ca50cbe2315fe6c98edd957af7df"
+      },
+      {
+        "kind": "science_files",
+        "name": "natural400_bank.py",
+        "bytes": 13941,
+        "sha256": "c06b828bf34fdc64fdf70b23efc7c7c398874ebf67531988d19f121c7a4c8ede"
+      },
+      {
+        "kind": "science_files",
+        "name": "natural400_common.py",
+        "bytes": 1156,
+        "sha256": "93cfa8cc2da4a19aeeab2a8f9c4025a518aa79a8c5a5f62ce426c0ec10875e97"
+      },
+      {
+        "kind": "science_files",
+        "name": "natural400_composed.py",
+        "bytes": 3816,
+        "sha256": "c34dcd70e6db689f1ed36e57e634efb1a1693dc04e7efcf9d330ac1e9eaaf4d1"
+      },
+      {
+        "kind": "science_files",
+        "name": "natural400_core.py",
+        "bytes": 17327,
+        "sha256": "b9274cfb390e58426f4cb7bda9012594b5d14a2a401f7ce8abe72c250188a327"
+      },
+      {
+        "kind": "science_files",
+        "name": "natural400_frozen_c.py",
+        "bytes": 11558,
+        "sha256": "cdf7668c4cca4aed2c6d712c1fb79e869308eb4ec640d0485a9ca895ce67eaa6"
+      },
+      {
+        "kind": "science_files",
+        "name": "natural400_heads.py",
+        "bytes": 4196,
+        "sha256": "5e38f2c8270d3a8a84257f40c154cfccca7f2d834f3814a295b1bcb80e52bdeb"
+      },
+      {
+        "kind": "science_files",
+        "name": "natural400_identity.py",
+        "bytes": 2837,
+        "sha256": "9534b3f83d2ec91b2204973f86b58e9d5a9b0d5604f1bea73a8989e568d920a7"
+      },
+      {
+        "kind": "science_files",
+        "name": "natural400_input.py",
+        "bytes": 4190,
+        "sha256": "ced51b28683a7510bbb725cb944d7845c04cd1e3abe2d4807762acf5bb848cff"
+      },
+      {
+        "kind": "science_files",
+        "name": "natural400_kernel.py",
+        "bytes": 3442,
+        "sha256": "f7171cf4b9306847ef5e479db904d18680c2fc1b74594a621b8ef496ed167422"
+      },
+      {
+        "kind": "science_files",
+        "name": "natural400_media.py",
+        "bytes": 4464,
+        "sha256": "6502f99ab3550cf5741b5cce79f2a2ea2744d27285554356bc39fec592a0a8fe"
+      },
+      {
+        "kind": "science_files",
+        "name": "natural400_objective.py",
+        "bytes": 29272,
+        "sha256": "def932b3c7f7a930bb93b3ac66ff910eb513c7a193e943a7ea869399e8f5cf38"
+      },
+      {
+        "kind": "science_files",
+        "name": "natural400_readout.py",
+        "bytes": 3691,
+        "sha256": "5fe22d6e5ac0e063e6438e1fe96603457ca87334a9964cc129686204e5e3f86a"
+      },
+      {
+        "kind": "science_files",
+        "name": "natural400_retained_words.py",
+        "bytes": 5147,
+        "sha256": "d7398010ce824b9c6f6a468aea8f1ef72b28d46d1b4f9c5c5a84073ea2b5f8fe"
+      },
+      {
+        "kind": "science_files",
+        "name": "natural400_runtime.py",
+        "bytes": 7450,
+        "sha256": "860a2b52090331176e5c2ee049f3ea592a870c0458c6002eb22eff4dc0a1f328"
+      },
+      {
+        "kind": "science_files",
+        "name": "natural400_terminal.py",
+        "bytes": 18422,
+        "sha256": "9b7f03c8f91084f4258869e42d1773279278ade9687573f50866ca52a7c054d0"
+      },
+      {
+        "kind": "science_files",
+        "name": "ndu_weighted_driver.py",
+        "bytes": 16665,
+        "sha256": "12ac94cab9321c63c553d930e0962def3068386294599b066e7791bf96e7f4fd"
+      },
+      {
+        "kind": "science_files",
+        "name": "neural_media_codecs.py",
+        "bytes": 7793,
+        "sha256": "434853f1eee07fc0e66006516c7370045c3c4de9a62600c099bacefb773e744f"
+      },
+      {
+        "kind": "science_files",
+        "name": "nhp_contract.py",
+        "bytes": 5661,
+        "sha256": "cc30c67424ddafd95f1ffa4b9d3143890acd9771d3134a45382fe3e4ec3160e5"
+      },
+      {
+        "kind": "science_files",
+        "name": "nhp_evaluate.py",
+        "bytes": 10327,
+        "sha256": "e18013f95d325858c17728235a05baccdef9ee4f03aca0f482c89606a92d93cb"
+      },
+      {
+        "kind": "science_files",
+        "name": "nhp_owner.py",
+        "bytes": 4224,
+        "sha256": "a818479aebe7ff4d6a5befdd2cf50b2a94d62f61a35d08ad43e940de592203f9"
+      },
+      {
+        "kind": "science_files",
+        "name": "nhp_result_base.py",
+        "bytes": 913,
+        "sha256": "452dfeb40a610566a4d7780e7f03d3ac46cf8d2cb7f0c0577df2a31c2f920487"
+      },
+      {
+        "kind": "science_files",
+        "name": "nobj_matrix.py",
+        "bytes": 2997,
+        "sha256": "2bc1544d9102a12998dedc3d031fc42d04759d17c4f32dc21f38432ef28a8537"
+      },
+      {
+        "kind": "science_files",
+        "name": "nobj_support.py",
+        "bytes": 8601,
+        "sha256": "4d4a8189259b0a33fe5e97e4fdeceb6e74fc00d12cf2e7dab5cb1d7ed5a0b819"
+      },
+      {
+        "kind": "science_files",
+        "name": "npe_evaluate.py",
+        "bytes": 9796,
+        "sha256": "e05b2e1819b98fdf2f5e4ff0ff1c37188f010a82073c86a3b93a308062d18e33"
+      },
+      {
+        "kind": "science_files",
+        "name": "npe_restore.py",
+        "bytes": 9901,
+        "sha256": "38e589cc5e4661723e5a966c599b29ac8d46ea6f488d444342e39cf0fffcb4dc"
+      },
+      {
+        "kind": "science_files",
+        "name": "npe_selected_gate.py",
+        "bytes": 8093,
+        "sha256": "8b04418944c81ba55f9e62d115ad27a9928a259c3fd7e670a1c2a8967ba91f2a"
+      },
+      {
+        "kind": "science_files",
+        "name": "nst_construct.py",
+        "bytes": 2210,
+        "sha256": "4bab30419bcd9ca10ad8d1e3ff0fe2f3dd7d17b0989d90d593ce218f4914a635"
+      },
+      {
+        "kind": "science_files",
+        "name": "nst_counts.py",
+        "bytes": 3209,
+        "sha256": "fd2acbdd4315d9c1f8c6c9f4f8b06b2c81931d1f69fc36252dd2ce53be1b307e"
+      },
+      {
+        "kind": "science_files",
+        "name": "nst_evaluate.py",
+        "bytes": 6755,
+        "sha256": "0c32fda4184cd499a955d96879e13763c47c2f8a1c1531407bec08e4cd289868"
+      },
+      {
+        "kind": "science_files",
+        "name": "nst_exact_records.py",
+        "bytes": 3734,
+        "sha256": "e0ba86f168ec405fa4a339959cf27e5d6599fa92e5e757727dc1bf89ee2afe3c"
+      },
+      {
+        "kind": "science_files",
+        "name": "nst_inputs.py",
+        "bytes": 2302,
+        "sha256": "d84075ce1225ad7577679ce03548ac5140084cb901ad42b7be7ea7fb96ec4a73"
+      },
+      {
+        "kind": "science_files",
+        "name": "nst_labels.py",
+        "bytes": 2829,
+        "sha256": "dcb95d401d6bf3d1cf5b95b344334215b41388103404564aa2d1054f99fb8269"
+      },
+      {
+        "kind": "science_files",
+        "name": "nst_owner.py",
+        "bytes": 2461,
+        "sha256": "70e21b98198638663fddf1287c273ca81253b1d865a25acc1b8daccd0bed3f00"
+      },
+      {
+        "kind": "science_files",
+        "name": "nst_prior_gate.py",
+        "bytes": 4401,
+        "sha256": "69b873641903d4a7a64e4df012967e20d05e04e987074ca8fef1bd68ad5826aa"
+      },
+      {
+        "kind": "science_files",
+        "name": "nst_reference.py",
+        "bytes": 5356,
+        "sha256": "52a076a8203824720c337f2005745a2dc28b841b8df1128747344536275ba4b6"
+      },
+      {
+        "kind": "science_files",
+        "name": "nst_result.py",
+        "bytes": 2890,
+        "sha256": "bb3f385482539ab23cf8e06b6c87daf5f2930ecc2e6e453965913bbd7c7f1a67"
+      },
+      {
+        "kind": "science_files",
+        "name": "nst_study.py",
+        "bytes": 10665,
+        "sha256": "420d28e0623224e9f0149ecee114f9616fee5f65c531e7692fa725aaa48e04f4"
+      },
+      {
+        "kind": "science_files",
+        "name": "nst_success.py",
+        "bytes": 19032,
+        "sha256": "8b7163a52935cda1a6efb0f2738d02db2ecf3464676b42e6e9093d5108fb0e3a"
+      },
+      {
+        "kind": "science_files",
+        "name": "nst_transport_gate.py",
+        "bytes": 3046,
+        "sha256": "8e9c9b9e5ad03b118998e2ed930f0bfb24e0b2f3c0d3c3b4cdba9ba327be89cc"
+      },
+      {
+        "kind": "science_files",
+        "name": "ntrain_baseline_gate.py",
+        "bytes": 8148,
+        "sha256": "d4bfa81b7acf9bcb3149290ac7abdd1159ae62692d4b42ab9ca90ce946b8b1ff"
+      },
+      {
+        "kind": "science_files",
+        "name": "ntrain_parameters.py",
+        "bytes": 5874,
+        "sha256": "2938f31b590788ff64c42ac52db4e346bbd50e1412fba98a9ddf14f2f84f9c06"
+      },
+      {
+        "kind": "science_files",
+        "name": "ntx_inputs.py",
+        "bytes": 5332,
+        "sha256": "90419b24d7ed58a7b7e0efe5e6dcfa5cfdf553aad36757a160f4fb5caf0ade53"
+      },
+      {
+        "kind": "science_files",
+        "name": "ntx_recovery_adapter.py",
+        "bytes": 4508,
+        "sha256": "0b4bdfd0de8b2b3ef0cbdc132c29ef7da3cf189f5892a6bddb7315633fa7a8d3"
+      },
+      {
+        "kind": "science_files",
+        "name": "ntx_success.py",
+        "bytes": 16825,
+        "sha256": "bb0a0116d5765bd444579c4faa84f69f4f6162f70b10b960811b72db574fae55"
+      },
+      {
+        "kind": "science_files",
+        "name": "outer_support.py",
+        "bytes": 4986,
+        "sha256": "605b7d68c39c11e649be7ccf805d03ff5065a862b9657f8c4103df5abd9d9e3f"
+      },
+      {
+        "kind": "science_files",
+        "name": "qvi_batch.py",
+        "bytes": 15187,
+        "sha256": "40bb9a0d9de91a45b35a3cefd34e43e1b31c93cf9036fe9a6a2bbbad7331c7ca"
+      },
+      {
+        "kind": "science_files",
+        "name": "run_shared_text.py",
+        "bytes": 15164,
+        "sha256": "1c651f80f4178e0df4734376f498817e73d4533177f4ffed1c057da1644f484f"
+      },
+      {
+        "kind": "science_files",
+        "name": "text_interpolation_candidate.py",
+        "bytes": 11375,
+        "sha256": "53a10d432392d342109d2820c22e453c193a6b32afc9a287dc2299968ddc5f2a"
+      },
+      {
+        "kind": "science_files",
+        "name": "text_replace_cohort.py",
+        "bytes": 7164,
+        "sha256": "5e90931d4a6f8c30b95494651233f319f7afa4e940e1f39d0e180ca8c90c02e6"
+      },
+      {
+        "kind": "science_files",
+        "name": "text_replace_distance.py",
+        "bytes": 3882,
+        "sha256": "e92fa926c6d2f567f7fbf9cf13d56b388e95064b34c85c6bb5ab7379fdc643af"
+      },
+      {
+        "kind": "science_files",
+        "name": "SOURCE_MANIFEST.json",
+        "bytes": 10336,
+        "sha256": "d0bda490f45aed5f0bc38c5ef0c75a45e7d8a78c7b7dbcfd0e0f0f448e25f0a8"
+      },
+      {
+        "kind": "executor_files",
+        "name": "OPERATOR_REQUEST_TEMPLATE.json",
+        "bytes": 1142,
+        "sha256": "5fcce343784d870dd989359db180074f51bc60dd0cb1e69021230bf9060849e6"
+      },
+      {
+        "kind": "executor_files",
+        "name": "PLAN_FIXED.json",
+        "bytes": 9394,
+        "sha256": "2bd203bf2e55b44d850008dc11a9e2081ea67a9ae7896ba62dfbc41d94cd260e"
+      },
+      {
+        "kind": "executor_files",
+        "name": "README.md",
+        "bytes": 822,
+        "sha256": "b7be82748982d49845b20f80341670fe0e3d72585a51252499d3104ffc77d95a"
+      },
+      {
+        "kind": "executor_files",
+        "name": "checked_io.py",
+        "bytes": 1306,
+        "sha256": "cf126a27e0f37453c0aa35fcb4568e100514c3eab722c01a899f32504a9ff099"
+      },
+      {
+        "kind": "executor_files",
+        "name": "n4_fraction.py",
+        "bytes": 1613,
+        "sha256": "8eb130654e92ad3012ccdb9572a9309fd3bbae7a99a70507e5f6a433fa137d76"
+      },
+      {
+        "kind": "executor_files",
+        "name": "natural400_identity.py",
+        "bytes": 2837,
+        "sha256": "9534b3f83d2ec91b2204973f86b58e9d5a9b0d5604f1bea73a8989e568d920a7"
+      },
+      {
+        "kind": "executor_files",
+        "name": "nst_counts.py",
+        "bytes": 3209,
+        "sha256": "fd2acbdd4315d9c1f8c6c9f4f8b06b2c81931d1f69fc36252dd2ce53be1b307e"
+      },
+      {
+        "kind": "executor_files",
+        "name": "nst_success.py",
+        "bytes": 19032,
+        "sha256": "8b7163a52935cda1a6efb0f2738d02db2ecf3464676b42e6e9093d5108fb0e3a"
+      },
+      {
+        "kind": "executor_files",
+        "name": "ntx_success.py",
+        "bytes": 16825,
+        "sha256": "bb0a0116d5765bd444579c4faa84f69f4f6162f70b10b960811b72db574fae55"
+      },
+      {
+        "kind": "executor_files",
+        "name": "outer_support.py",
+        "bytes": 4986,
+        "sha256": "605b7d68c39c11e649be7ccf805d03ff5065a862b9657f8c4103df5abd9d9e3f"
+      },
+      {
+        "kind": "executor_files",
+        "name": "supervise.py",
+        "bytes": 8451,
+        "sha256": "d6b12224021439b79b250a7d3cc09f3fb56a4f5ffb7d68538de785d34355491e"
+      },
+      {
+        "kind": "executor_files",
+        "name": "EXECUTOR_MANIFEST.json",
+        "bytes": 1589,
+        "sha256": "c5f0d67b56af0de64b8302df25cccb18a9fa05a0203dbcadfce570ff009286f2"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "id": "S01_PRIOR_SOURCE_AND_SUCCESS",
+      "status": "STATIC_CONSISTENT",
+      "files": [
+        "nst_prior_gate.py",
+        "PRIOR_PURE8_SOURCE_MANIFEST.json"
+      ],
+      "finding": "The six exact frozen pure8 evidence files, source/executor/commit/job identities, normal durable exit0, root119-record/count receipt and byte-identical constructor are admitted before use. Old qualification is not replayed. The original full archive verification is explicitly inherited from the frozen root readback rather than re-proved by these six small files."
+    },
+    {
+      "id": "S02_NEW_STATIC_OPENING",
+      "status": "STATIC_CONSISTENT",
+      "files": [
+        "nst_reference.py",
+        "nst_study.py"
+      ],
+      "finding": "The new static-only opening is explicit. It requires the restored accepted owner, exact ordered train8 observations and one newly completed live static Tree plus all8 emissions before opening old quality semantics or new targets. It neither constructs an old Tree nor passes a fake dynamic tree to the inherited paired gate. The typed wrapper request contains current returned data and the complete plain binding; loader/Path objects remain in the closure."
+    },
+    {
+      "id": "S03_FEATURE_AND_POSITION_IDENTITY",
+      "status": "STATIC_CONSISTENT",
+      "files": [
+        "nst_inputs.py",
+        "ntx_inputs.py"
+      ],
+      "finding": "Position remains the input-only smallest common missing byte offset and must equal1. Observed UTF8 character geometry explicitly verifies each editable span is one ASCII underscore byte. The eight complete16-dimensional readouts (128 F64 words,1024 bytes) and HeadTape features must equal original CInitial bytes; bias is exact1. No new initializer or feature reconstruction is substituted."
+    },
+    {
+      "id": "S04_LABEL_OPTIMUM_SCOPE",
+      "status": "STATIC_CONSISTENT",
+      "files": [
+        "nst_labels.py",
+        "text_replace_cohort.py",
+        "text_replace_distance.py"
+      ],
+      "finding": "Eight independent complete94-ASCII replacement tables are evaluated at fixed j1; the current code105 wins equal-distance ties, otherwise the smallest ASCII minimizer wins. The exact predicted text quality, unchanged other3 modality qualities, joint sum/8+min/2, original full fees and net rewards are retained. This is a rowwise proposal menu and not an assertion that a shared bounded physical head can realize it."
+    },
+    {
+      "id": "S05_ONE_EXACT_AND_ROUNDED",
+      "status": "STATIC_CONSISTENT",
+      "files": [
+        "text_interpolation_candidate.py",
+        "nst_construct.py"
+      ],
+      "finding": "There is one exact_plan call; only its full-rank EXACT_REAL_PROPOSAL reaches one rounded_plan call. Missing pivot, bounded CandidateFailure, conversion-margin failure or no strict label improvement produce declared current-owner fallback. There is no search, re-regularization, retry, threshold change or declaration that rank failure proves label infeasibility."
+    },
+    {
+      "id": "S06_EXACT_TRANSPORT_BOUND",
+      "status": "STATIC_CONSISTENT",
+      "files": [
+        "nst_exact_records.py",
+        "nst_construct.py",
+        "nst_transport_gate.py"
+      ],
+      "finding": "Exact solver Fractions are reduced canonical signed hexadecimal numerator/positive denominator records, preserving tuple/list types, signed F64 zero words and large integer metadata. Decoder rejects ambiguous/reserved tags, nonminimal/invalid hex, nonpositive denominator, nonreduced Fractions, excessive nodes/depth and untagged big integers.131074 bits cover an executed rejected result from arithmetic on two65536-bit-bounded operands: addition/subtraction numerator at most131073 bits and denominator at most131072; multiplication/division products at most131072. This is a transport limit, not a relaxed solver bound. The original physical4096-bit Fraction codec remains byte-identical."
+    },
+    {
+      "id": "S07_RETURN_RETENTION_BOUNDARY",
+      "status": "STATIC_CONSISTENT",
+      "files": [
+        "nst_construct.py",
+        "nst_study.py",
+        "n4_meter.py",
+        "run_shared_text.py"
+      ],
+      "finding": "Each returned mathematical stage is encoded and passed directly to snapshot before the next cooperative deadline check. Bounded-refusal complete details and final exact/rounded returns are encoded before entering the original Meter; rounded and materialization requests use encoded mathematics. The interval callback also snapshots its completed prefix directly, while producer check remains the computation-admission gate. No callback pre-capture deadline gate recreates the earlier combination-v1 retention window. Physical captures can still fail on genuine I/O/resource exhaustion; such cases remain process failures with prefixes, not acknowledged successful returns."
+    },
+    {
+      "id": "S08_PARAMETER_SUPPORT_AND_ACTUAL_WORDS",
+      "status": "STATIC_CONSISTENT",
+      "files": [
+        "nst_owner.py",
+        "npe_restore.py"
+      ],
+      "finding": "The materializer requires fixed position1, exact feature/label request binding, canonical finite converted F64 words and box [-4,4]. Only94 selected rows in text head weights/bias are overwritten,17 words each=1598 possible changes out of825327; all823729 other words remain identical. Original head/core factories validate and seal the candidate. These are ordinary audited Python object contracts, not a claim of hostile-memory authentication."
+    },
+    {
+      "id": "S09_PHYSICAL_ACCEPTANCE",
+      "status": "STATIC_CONSISTENT",
+      "files": [
+        "nst_evaluate.py",
+        "nst_study.py"
+      ],
+      "finding": "Eligibility triggers exactly one additional paid complete static8. Actual same-input/state/readout, nonselected hard bytes, target and complete fee invariants are checked; actual94 F64 logits require a positive desired-class margin and actual hard text/quality must equal the predicted result. Acceptance further requires all8 gross scores nondecreasing, F64 CE and NDU gains each greater than1e-12, CE at least the unchanged historical B word, and all three directed-real CE gates. A rounded exact-real margin alone is never deployment acceptance."
+    },
+    {
+      "id": "S10_COUNTS_AND_TARGET_SEQUENCE",
+      "status": "STATIC_CONSISTENT",
+      "files": [
+        "nst_counts.py",
+        "nst_study.py",
+        "run_shared_text.py",
+        "PROTOCOL.json"
+      ],
+      "finding": "Independent source arithmetic gives245 science-phase wrapped calls without rounded,246 after rounded with no candidate,380 with a candidate. Each adds7 restoration and4 new transport returns outside that phase. One/two complete static8 batches mean8/16 actual terminal rows and1/2 root actor batches; no QVI, innovation or C0 calls. New reward targets are opened once only after the first complete static8, then reused for supervised labels/candidate assessment. Four transport groups and the old pure8 qualification are distinct, with no old qualification replay."
+    },
+    {
+      "id": "S11_RESULT_AND_COMPLETION",
+      "status": "STATIC_CONSISTENT",
+      "files": [
+        "nst_result.py",
+        "nst_success.py",
+        "run_shared_text.py"
+      ],
+      "finding": "Public summary keeps exact mathematics encoded before using the unchanged physical plain converter. The result/success gate binds branch to actual exact/rounded returned records, source/process/limits, complete counts and retained counts, prior-source evidence, original B/current words, all128 feature words, fixed label ties, candidate word margins and interval decision. Current owner is fallback; adoption additionally requires complete child/outer and actual normal termination. Child finalization separately attempts cleanup and storage closure. Root's independent full supervise review remains a separate gate."
+    }
+  ],
+  "counts": {
+    "derived_from_source_only": true,
+    "science_phase": {
+      "fallback_without_round": 245,
+      "fallback_after_round": 246,
+      "candidate": 380
+    },
+    "restoration": 7,
+    "new_transport_groups": 4,
+    "combined_wrapped_calls": {
+      "fallback_without_round": 256,
+      "fallback_after_round": 257,
+      "candidate": 391
+    },
+    "new_exact_calls": 1,
+    "new_rounded_calls_max": 1,
+    "exact_named_arithmetic_normal_bound": 34599,
+    "rounded_named_arithmetic_normal_bound": 51880,
+    "original_per_constructor_named_cap": 65536,
+    "original_result_bit_cap": 65536,
+    "text_tables": 8,
+    "ASCII_queries": 752,
+    "max_DP_cells": 31248,
+    "candidate_exp_enclosures": 26,
+    "candidate_series_steps": 832,
+    "fallback_terminal_rows": 8,
+    "candidate_total_terminal_rows": 16,
+    "physical_new_QVI": 0,
+    "physical_new_C0": 0,
+    "new_VJP": 0,
+    "new_eval_bank_reads": 0,
+    "execution_observed_by_this_review": false
+  },
+  "resource_scope": {
+    "work_seconds": 300,
+    "child_wait_seconds": 420,
+    "outer_deadline_seconds": 480,
+    "normal_operator_seconds": 510,
+    "raw_cap": 1073741824,
+    "per_frame_cap": 67108863,
+    "child_archive_cap": 2147483648,
+    "outer_archive_cap": 4294967296,
+    "normal_memory": 4294967296,
+    "child_AS": 3221225472,
+    "min_free_disk": 8589934592,
+    "limits_are": "Finite admission/termination engineering limits; not a universal completion proof or permission to shrink/truncate evidence.",
+    "mathematical_and_transport_limits_distinct": true,
+    "full_return_retention_claim": "Acknowledged bounded capture only; I/O/resource failure may retain a partial prefix, remains failed, and must not promote an in-memory candidate to deployment."
+  },
+  "limitations": [
+    "No actual rank, constructor success, word proposal, physical cohort, hard payload, CE gain or resource completion was observed in this review.",
+    "Full row rank suffices for this particular bounded interpolation construction; rank deficiency or conversion failure does not prove global/shared-head infeasibility.",
+    "Exact rational interpolation of F64 feature words and converted weights does not certify the actual BLAS/head/compose output; actual runtime logits and bytes remain mandatory.",
+    "All data are the same eight already exposed training rows8..15. No new evaluation, holdout, population guarantee or natural generalization claim follows.",
+    "Static15 is the only evaluated deployment mode here. Static recursive NDU equals the relevant terminal objective; no dynamic C0/actor improvement is proved.",
+    "Candidate calls and pure transport work are paid and must be recorded even on nonadoption; 245/246/380 are source predictions, not completed-run results.",
+    "The original pure8 complete-archive check and original selected/C full-archive authority are explicitly inherited from fixed root evidence; the new code does not claim a fresh full archive verification merely from small evidence files.",
+    "Byte binding covered all86 files, but this targeted peer does not replace root's full outer-supervisor audit or re-prove every unchanged physical module.",
+    "Subsequent combined-head success does not change this candidate's frozen baseline, original selected owner, labels, thresholds or procedure."
+  ]
+}

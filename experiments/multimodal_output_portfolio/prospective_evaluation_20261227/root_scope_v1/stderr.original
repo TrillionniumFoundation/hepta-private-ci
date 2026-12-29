@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/29c21622cfa1/root_metadata_scope_review_v1/review_metadata.py", line 76, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/workspace/scratch/29c21622cfa1/root_metadata_scope_review_v1/review_metadata.py", line 51, in main
+    check(candidate['original_registry_eligible']==eligible and candidate['not_excluded_by_known_metadata']==accepted,'Independent eligibility '+vid)
+  File "/workspace/scratch/29c21622cfa1/root_metadata_scope_review_v1/review_metadata.py", line 17, in check
+    if not ok: raise ValueError(label)
+               ^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Independent eligibility P02_01

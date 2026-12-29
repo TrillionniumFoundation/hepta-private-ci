@@ -1,0 +1,107 @@
+{
+  "archive": {
+    "bytes": 29041236,
+    "sha256": "6aec07b2c7d3c6aec95d02c7c38410c7acf21413fd90d24d3475cbd0184bcb44"
+  },
+  "automatic_retry": false,
+  "body_returned": false,
+  "failed_operation": "worker_owner -> inp.weights -> undeclared meter hook",
+  "full_member_SHA_CRC_EOF": 141,
+  "full_original_normal_logs": [
+    1067,
+    0
+  ],
+  "job_identity_issue_resolved_in_actual_child": true,
+  "new_native_child_CPU_seconds": 0,
+  "new_scientific_success_claimed": false,
+  "normal_job": "1a2b60c35d3-d253-3a66f",
+  "passed": true,
+  "preserved_group_close": {
+    "abrupt_process_loss_without_checkpoint": "No durable frontier may be inferred from complete tail frames.",
+    "attestation_scope": "Actual writer source-bound sync/readback returns; file framing alone is not durability.",
+    "captures_durable": 42,
+    "captures_recorded": 42,
+    "error": null,
+    "events_durable": 4,
+    "events_recorded": 4,
+    "failed_frames_durable": 0,
+    "failed_frames_recorded": 0,
+    "file": {
+      "bytes": 7177514,
+      "name": "RETURNS.frames",
+      "sha256": "396971a4d397a61d4f5b30f53b56f5d0c0605bd8ea9bbd1798e093c73343ae5c"
+    },
+    "frontier": {
+      "append_bytes": 7177514,
+      "closed": true,
+      "completed_frames": 46,
+      "durable_bytes": 7177514,
+      "durable_frames": 46,
+      "groups_acknowledged": 3,
+      "last_durable_frame_sha256": "e74602b990fbf5275a88a8f4b893ee44adc48f090363948cdfd1c15ee820e3b6",
+      "open_frame": null,
+      "pending_complete_frames": [],
+      "poisoned": false,
+      "schema": "hepta.pure-group-frontier.v4"
+    },
+    "groups": [
+      {
+        "bytes": 436526,
+        "first_frame": 1,
+        "frame_count": 32,
+        "group_sequence": 1,
+        "last_frame": 32,
+        "offset": 8,
+        "oversized_singleton": false,
+        "reason": "count_or_byte_boundary",
+        "sha256": "2ab71a8e19c52e73e61165c5e578d2956fad999a631dfb8fef0c99b249e289dd"
+      },
+      {
+        "bytes": 6731782,
+        "first_frame": 33,
+        "frame_count": 12,
+        "group_sequence": 2,
+        "last_frame": 44,
+        "offset": 436534,
+        "oversized_singleton": false,
+        "reason": "before_final_call_ledger",
+        "sha256": "6b3babdd029f5e313b2049aeca2becd10c143a4cc98a62d0e5e596db94b19146"
+      },
+      {
+        "bytes": 9198,
+        "first_frame": 45,
+        "frame_count": 2,
+        "group_sequence": 3,
+        "last_frame": 46,
+        "offset": 7168316,
+        "oversized_singleton": false,
+        "reason": "final_complete_prefix",
+        "sha256": "891c30f69b4c161bedd13c4da3bb796ea42a5d83ca2d05e007e13cd16c7b5e49"
+      }
+    ],
+    "pending_array_cache_entries": 0,
+    "pending_capture_names": [],
+    "pending_content_records": 0,
+    "pure_profile": "pure_research_group_commit_v4",
+    "schema": "hepta.pure-group-close.v4",
+    "status": "ACKNOWLEDGED_COMPLETE",
+    "storage_failed": false
+  },
+  "root_archive_readback_normal": "1a2b61150b9-d253-3a798",
+  "runtime_receipt": {
+    "authority": "DENY_ALL",
+    "exit_code": 1,
+    "generation": 2,
+    "intent_digest": "c1543dc89e3ca8cdbba1d56dcc227953006e75eb4883ed8b8f47f7a197ebf2e7",
+    "operation_id": "ndu-numeric-worker-N2-29c21622-v1",
+    "outcome_digest": "ed1fd517967108d08fa3382673bf406e065840ef61838e3d7966f471e707f08e",
+    "payload_digest": "3768b8819e8f30a280ea5afdcd80867317dd83651b192234f54a563c7a1d2a33",
+    "payload_kind": "ndu-research-TIAV-F64-retained-v1",
+    "recovery": "ReconcileSameOperation",
+    "retryable": false,
+    "status": "Failed",
+    "terminal_observed": true
+  },
+  "schema": "ndu.runtime-V2-actual-failure-root-review.v1",
+  "science_status": "FAILED"
+}

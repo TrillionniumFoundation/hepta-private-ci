@@ -1,0 +1,322 @@
+{
+  "actual_counts": {
+    "actual_returned_calls": 1,
+    "captures_attempted": 2,
+    "captures_durable": 0,
+    "captures_recorded": 2,
+    "durable_return_calls": 0,
+    "events_recorded": 0,
+    "frame_sequences_attempted": 2,
+    "frames_completed": 2,
+    "frames_durable": 0,
+    "group_fsync_attempted": 1,
+    "group_fsync_returned": 0,
+    "recorded_return_calls": 1
+  },
+  "actual_final_state": {
+    "captures_attempted": 2,
+    "captures_durable": 0,
+    "captures_recorded": 2,
+    "durable_arrays": 0,
+    "durable_content": 0,
+    "events_durable": 0,
+    "events_recorded": 0,
+    "frontier": {
+      "append_bytes": 5158,
+      "closed": true,
+      "completed_frames": 2,
+      "durable_bytes": 8,
+      "durable_frames": 0,
+      "groups_acknowledged": 0,
+      "last_durable_frame_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "open_frame": null,
+      "pending_complete_frames": [
+        {
+          "bytes": 3038,
+          "frame_sequence": 1,
+          "manifest_sha256": "1e6ded56a13664489be219778e75d9348a9462c6bb099df1661a4273ed098875",
+          "offset": 8,
+          "path": "RETURNS.frames",
+          "sha256": "2ad11e20cabf3575aa6450375fbddeae4f35772280b96a16c35946e522fcf228"
+        },
+        {
+          "bytes": 2112,
+          "frame_sequence": 2,
+          "manifest_sha256": "c8061e32cfe174052d4f49679117f779430602bb7447942fc347c697d92dcf76",
+          "offset": 3046,
+          "path": "RETURNS.frames",
+          "sha256": "0541bbb47ef76c5a889656bcdc1a6cc65326d96b2fa6265cb29d418e3e9de91a"
+        }
+      ],
+      "poisoned": true,
+      "schema": "hepta.pure-group-frontier.v4"
+    },
+    "groups": [],
+    "meter": {
+      "actual_returned_calls": 1,
+      "actual_returned_without_complete_capture_ids": [],
+      "arithmetic": {},
+      "calls": {
+        "setup:literal": {
+          "attempted": 1,
+          "failed": 0,
+          "refused_before_call": 0,
+          "requested": 1,
+          "returned": 1
+        }
+      },
+      "durable_return_calls": 0,
+      "frontier": {
+        "append_bytes": 5158,
+        "completed_frames": 2,
+        "durable_bytes": 8,
+        "durable_frames": 0,
+        "open_frame": null,
+        "pending_complete_frames": 2,
+        "poisoned": true
+      },
+      "last_call_id": 1,
+      "logging_errors": [],
+      "lost_process_semantics": "Missing final counters are UNKNOWN; unACKed intent does not prove no call.",
+      "open_call_ids": [],
+      "pending_return_ids": [
+        1
+      ],
+      "recorded_by_role": {
+        "setup:literal": 1
+      },
+      "recorded_count_semantics": "Complete graph appended; group synchronization may still be pending.",
+      "recorded_return_calls": 1,
+      "retained_by_role": {},
+      "retained_count_semantics": "Only returned group fsync plus complete readback advances durable IDs."
+    },
+    "pending_arrays": 1,
+    "pending_content": 7,
+    "sync_attempted": 1,
+    "sync_returned": 0,
+    "timing": {
+      "array_cache_entries": 0,
+      "array_operations": {
+        "close_atomic_publication": {
+          "attempted": 1,
+          "cpu_seconds": 0.0015354179999995665,
+          "failed": 0,
+          "returned": 1,
+          "wall_seconds": 2.0566707710004266
+        },
+        "fresh_F64_words_and_hash": {
+          "attempted": 2,
+          "cpu_seconds": 0.0,
+          "failed": 0,
+          "returned": 2,
+          "wall_seconds": 3.7556000279437285e-05
+        },
+        "npy_cache_hit": {
+          "attempted": 1,
+          "cpu_seconds": 0.0,
+          "failed": 0,
+          "returned": 1,
+          "wall_seconds": 0.0
+        },
+        "numpy_save": {
+          "attempted": 1,
+          "cpu_seconds": 0.0,
+          "failed": 0,
+          "returned": 1,
+          "wall_seconds": 0.0001948709996213438
+        },
+        "store_parent_directory_fsync": {
+          "attempted": 1,
+          "cpu_seconds": 0.0003396139999995995,
+          "failed": 0,
+          "returned": 1,
+          "wall_seconds": 0.5109459440000137
+        }
+      },
+      "capture_sequence": 2,
+      "captures_recorded": 2,
+      "captures_retained": 0,
+      "events_durable": 0,
+      "events_recorded": 0,
+      "frame_operations": {
+        "commit_metadata": {
+          "attempted": 2,
+          "cpu_seconds": 0.0,
+          "failed": 0,
+          "returned": 2,
+          "wall_seconds": 0.00021513100000447594
+        },
+        "group_fsync": {
+          "attempted": 1,
+          "cpu_seconds": 0.0,
+          "failed": 1,
+          "returned": 0,
+          "wall_seconds": 1.8515000192564912e-05
+        },
+        "header_fsync": {
+          "attempted": 1,
+          "cpu_seconds": 0.00042024199999968204,
+          "failed": 0,
+          "returned": 1,
+          "wall_seconds": 0.37903677800022706
+        },
+        "log_directory_fsync": {
+          "attempted": 1,
+          "cpu_seconds": 0.0001905269999999959,
+          "failed": 0,
+          "returned": 1,
+          "wall_seconds": 0.44055657900025835
+        },
+        "write_all": {
+          "attempted": 23,
+          "cpu_seconds": 0.000676427000000146,
+          "failed": 0,
+          "returned": 23,
+          "wall_seconds": 0.04393274000085512
+        }
+      },
+      "frames_acknowledged": 0,
+      "group_frontier": {
+        "append_bytes": 5158,
+        "closed": true,
+        "completed_frames": 2,
+        "durable_bytes": 8,
+        "durable_frames": 0,
+        "groups_acknowledged": 0,
+        "last_durable_frame_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "open_frame": null,
+        "pending_complete_frames": [
+          {
+            "bytes": 3038,
+            "frame_sequence": 1,
+            "manifest_sha256": "1e6ded56a13664489be219778e75d9348a9462c6bb099df1661a4273ed098875",
+            "offset": 8,
+            "path": "RETURNS.frames",
+            "sha256": "2ad11e20cabf3575aa6450375fbddeae4f35772280b96a16c35946e522fcf228"
+          },
+          {
+            "bytes": 2112,
+            "frame_sequence": 2,
+            "manifest_sha256": "c8061e32cfe174052d4f49679117f779430602bb7447942fc347c697d92dcf76",
+            "offset": 3046,
+            "path": "RETURNS.frames",
+            "sha256": "0541bbb47ef76c5a889656bcdc1a6cc65326d96b2fa6265cb29d418e3e9de91a"
+          }
+        ],
+        "poisoned": true,
+        "schema": "hepta.pure-group-frontier.v4"
+      },
+      "group_fsync_attempted": 1,
+      "group_fsync_returned": 0,
+      "measurement_scope": "Timers are observed elapsed/CPU, not an explanation of scheduler or device waits.",
+      "pending_array_cache_entries": 1,
+      "pending_content_records": 7,
+      "physical_bytes_observed": 5158,
+      "schema": "hepta.natural400.storage-timing.v4",
+      "store_failed": true,
+      "timing_layers_overlap": "Array/write timings are included in capture precommit; do not add nested layers.",
+      "writer_closed": true,
+      "writer_poisoned": true
+    }
+  },
+  "candidate_pass": true,
+  "case": "F02_sync_failure",
+  "checks": {
+    "close_failure_preserved": true,
+    "exact_preregistered_counts": true,
+    "expected_close_status": true,
+    "expected_group_fault": true,
+    "no_commit_retry": true,
+    "normal_reader_rejects": true,
+    "pending_cache_not_published": true,
+    "returned_recorded_not_durable": true,
+    "structural_complete_is_not_ack": true,
+    "sync_accounting": true
+  },
+  "close_error": {
+    "message": "Poisoned group retained without a commit retry",
+    "type": "OSError"
+  },
+  "expected_counts": {
+    "actual_returned_calls": 1,
+    "captures_attempted": 2,
+    "captures_durable": 0,
+    "captures_recorded": 2,
+    "durable_return_calls": 0,
+    "events_recorded": 0,
+    "frame_sequences_attempted": 2,
+    "frames_completed": 2,
+    "frames_durable": 0,
+    "group_fsync_attempted": 1,
+    "group_fsync_returned": 0,
+    "recorded_return_calls": 1
+  },
+  "expected_error": {
+    "message": "fixed group fsync failure",
+    "type": "OSError"
+  },
+  "independent_originals": {
+    "bytes": 31551,
+    "files": [
+      {
+        "bytes": 32,
+        "name": "bytes_4bc4776ebe703dab43fd6fa65918a75a3878f4c5a6f533d696906ec5548ea122.raw",
+        "sha256": "4bc4776ebe703dab43fd6fa65918a75a3878f4c5a6f533d696906ec5548ea122"
+      },
+      {
+        "bytes": 324,
+        "name": "return_000001.json",
+        "sha256": "691d8a903c5c959293c598fc65b26a520810a8929c1f452f4c724f54ca55b15c"
+      },
+      {
+        "bytes": 282,
+        "name": "return_000002.json",
+        "sha256": "88356264d48648e31b4d64be75a94c7bd25e3c7565d21e4ba57c26ce6e4a8415"
+      },
+      {
+        "bytes": 330,
+        "name": "return_000003.json",
+        "sha256": "6374e0744bad3d78456a4984a21a425045fccca34b4b83cf6774412e491468b9"
+      },
+      {
+        "bytes": 1590,
+        "name": "return_000004.json",
+        "sha256": "ceb6877638e637ff2eecc27511f0eb26bc4a78e97227c484548b131c873992c4"
+      },
+      {
+        "bytes": 6422,
+        "name": "return_000005.json",
+        "sha256": "6a3b72fb012c00e7200fd0ac49872a179d68242f4d054a3a624d3b6ff51fb9ec"
+      },
+      {
+        "bytes": 5667,
+        "name": "return_000006.json",
+        "sha256": "0f419be7d8ba42edbe11e061d6029a069dba0a71dea9beac8d82235d44de9c71"
+      },
+      {
+        "bytes": 1427,
+        "name": "return_000007.json",
+        "sha256": "1bba7ede7909aa34d28fb1dbdc099723ec3b267fa7c5e3fdbad139d9b65827b5"
+      },
+      {
+        "bytes": 6677,
+        "name": "return_000008.json",
+        "sha256": "2771d37a5c05163b54c5bebc5c7353a3e21754b460b9123bcf985d1f15bf8198"
+      },
+      {
+        "bytes": 1382,
+        "name": "return_000009.json",
+        "sha256": "93057198943530a6265a7cffb36ace5b12a0e9d8d58a0c2e5f36d4748bb964fd"
+      },
+      {
+        "bytes": 7418,
+        "name": "return_000010.json",
+        "sha256": "f523d57c287839ed2eb3466d55a38c17216ea6a1725e53c51cd7faa87c00d4b2"
+      }
+    ],
+    "sequence": 10
+  },
+  "no_model_import_or_call": true,
+  "old_pure8_replayed": false,
+  "unexpected_error": null
+}

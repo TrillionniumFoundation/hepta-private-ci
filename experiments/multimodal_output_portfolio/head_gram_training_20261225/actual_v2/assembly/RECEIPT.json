@@ -1,0 +1,39 @@
+{
+  "actual_authoritative_exit_zero_required": true,
+  "archive": {
+    "archive": "/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v2/first_assembly_q1.original.zip",
+    "archive_record": {
+      "bytes": 8785591,
+      "sha256": "b8bb0049369a0f76e9116d007cdca50b2ab829250b6ab890dae4cde9422edb56"
+    },
+    "errors": [],
+    "manifest_members": 718,
+    "partial_files_are_retained": true,
+    "payload_files": 717,
+    "preservation_passed": true,
+    "within_fixed_cap": true
+  },
+  "execution": {
+    "automatic_retry": false,
+    "child_returncode": 1,
+    "child_started": true,
+    "child_started_monotonic": 1782172.507499812,
+    "child_terminal": true,
+    "child_wait_wall_seconds": 5.733455174136907,
+    "error": {
+      "message": "Unique child failed/timed out; this version is not retried",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v2/source/execution/execute_once.py\", line 140, in main\n    raise RuntimeError(\"Unique child failed/timed out; this version is not retried\")\nRuntimeError: Unique child failed/timed out; this version is not retried\n",
+      "type": "RuntimeError"
+    },
+    "parent_IO_and_scheduler_not_hard_realtime": true,
+    "pid": 3868959,
+    "role": "assembly",
+    "science_passed": false,
+    "scientific_counts_when_not_returned": null,
+    "timed_out": false,
+    "wall_before_archive_seconds": 6.005467840004712
+  },
+  "finalization_errors": [],
+  "passed": false,
+  "total_wall_seconds": 6.329400507034734
+}

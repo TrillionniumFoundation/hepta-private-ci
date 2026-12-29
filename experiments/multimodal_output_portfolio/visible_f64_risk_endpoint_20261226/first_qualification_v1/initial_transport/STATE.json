@@ -1,0 +1,52 @@
+{
+  "schema": "risk.visible-f64-endpoint.publication-transport-unknown.v1",
+  "scientific_result": null,
+  "transport_state": "UNKNOWN_PUBLICATION_WRITE_BOTH_WRITE_AND_READ_TIMED_OUT",
+  "host": "rog",
+  "source_manifest": "5560aa6acc709481645ee7dd4ef59403336152104d723e8e7e6d384fd3cc50fd",
+  "executor_manifest": "e3ba0442282cfb28680fbe53cb1fccd0e5d6532875d34951ebff192db2ae3041",
+  "actual_root_publication_commit": "cd7b966b7981af353d70faffefa6a3c214478974",
+  "actual_root_publication_tree": "807321787555d9fbd543d96a135ff5e0bb04f251",
+  "paths": {
+    "publication": "/home/qian-qi/work/ndu-visible-f64-risk-endpoint-29c21622-20261226-v1/ROOT_ACTUAL_PUBLICATION.json",
+    "request": "/home/qian-qi/work/ndu-visible-f64-risk-endpoint-29c21622-20261226-v1/FIRST_QUALIFICATION_OPERATOR_REQUEST.actual.json"
+  },
+  "publication_expected": {
+    "bytes": 1210,
+    "sha256": "969769f7805232124c578d4988b21b91bfa4031c01ba6781d29589b4f4d59825"
+  },
+  "request_expected": {
+    "bytes": 1060,
+    "sha256": "066aaf6c68ffee26f8deca4f2597323929b35a0ce57aee14d207d112e8ff08e7"
+  },
+  "actual_tool_attempts": [
+    {
+      "tool": "h_binary_write",
+      "path": "/home/qian-qi/work/ndu-visible-f64-risk-endpoint-29c21622-20261226-v1/ROOT_ACTUAL_PUBLICATION.json",
+      "mode": "create-only expected_version=absent",
+      "attempt": 1,
+      "response_file": "PUBLICATION_BINARY_WRITE_RESPONSE.original.json",
+      "outcome": "MCP request timed out; filesystem effect unknown"
+    },
+    {
+      "tool": "h_file_info",
+      "path": "/home/qian-qi/work/ndu-visible-f64-risk-endpoint-29c21622-20261226-v1/ROOT_ACTUAL_PUBLICATION.json",
+      "read_only": true,
+      "attempt": 1,
+      "response_file": "PUBLICATION_READONLY_FILE_INFO_RESPONSE.original.json",
+      "outcome": "MCP request timed out; existence/identity not observed"
+    }
+  ],
+  "actual_request_write_attempts": 0,
+  "actual_h_process_start_attempts": 0,
+  "qualification_attempts": 0,
+  "scientific_kernel_calls": 0,
+  "normal_job_id": null,
+  "output_root_created_by_assistant": false,
+  "publication_may_have_completed_despite_transport_error": true,
+  "automatic_retries": 0,
+  "renamed_keys_or_outputs": 0,
+  "Git_ref_mutations": 0,
+  "next_safe_step": "After the normal tool channel is available, read the same original ROOT_ACTUAL_PUBLICATION.json and compare all bytes. Do not repeat the uncertain write. If byte-identical, create-only write and read back the frozen request, then perform the already-authorized one original-key launch. If the file is missing or differs, preserve that observation and resolve the control state before any launch.",
+  "authority": "Root explicitly delegated exactly one fixed qualification; this control transport blockage is not a scientific result and is not permission to start without verified controls."
+}

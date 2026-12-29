@@ -1,0 +1,118 @@
+--- d6fe/act_head_real_noop/NOOP_SOURCE.py
++++ maintenance/ACT_NOOP_V2.py
+@@ -1,4 +1,4 @@
+-"""Fixed real ACT2 replay; no encoder, optimizer, parameter edit or new labels."""
++"""Versioned ACT2 return-retention maintenance; requires a new execution protocol."""
+ from pathlib import Path
+ import argparse, ast, hashlib, importlib.util, json, math, os, resource, signal
+ import stat, struct, sys, time, traceback, types
+@@ -88,6 +88,9 @@
+     return tensor.detach().contiguous().view(torch.uint8).numpy().tobytes()
+ 
+ def replay(protocol,here,output,result):
++    load_module('wsp_retention_io',here/'wsp_retention_io.py')
++    retention=load_module('wsp_head_return_retention',here/'head_return_retention.py')
++    snapshots=load_module('wsp_tensor_return_snapshot',here/'tensor_return_snapshot.py')
+     paths=protocol['paths'];pins=protocol['input_files']
+     original=Path(paths['original_inputs']);raw_root=Path(paths['raw_outputs'])
+     plan=json.loads(read(original/'INPUT_PLAN.json',pins['INPUT_PLAN.json'],256*1024))
+@@ -164,7 +167,13 @@
+             captured.clear();COUNTS['head_intents']+=1
+             with torch.no_grad():actual=layer(x)
+             COUNTS['head_returned']+=1
+-            need(len(captured)==1 and list(actual.shape)==[1,2] and bool(torch.isfinite(actual).all()),'single finite head result')
++            retained=retention.retain_then_validate(output,index,actual,captured,
++                {'input':pin(feature),'saved_logits':pin(expected),'parameter_words_before':before,
++                 'counts_at_return':dict(COUNTS)},
++                describe=lambda value:snapshots.describe(torch,value),
++                encode=lambda value:snapshots.encode(torch,value),
++                validate=lambda:need(len(captured)==1 and list(actual.shape)==[1,2] and bool(torch.isfinite(actual).all()),'single finite head result'))
++            result.setdefault('head_return_prefixes',[]).append(retained)
+             actual_raw=tensor_words(torch,actual);base_raw=tensor_words(torch,captured[0])
+             rows.append({'index':index,'role':'PRICE_KEEP' if index<32 else 'ACT_EXPOSED',
+                 'input':pin(feature),'saved_logits':pin(expected),'replay_logits':pin(actual_raw),
+@@ -236,6 +245,8 @@
+     parser.add_argument('--output',type=Path,required=True)
+     args=parser.parse_args();here=Path(__file__).resolve().parent
+     raw=args.protocol.read_bytes();protocol=json.loads(raw)
++    need(protocol.get('retention_profile')=='hepta.act-head-return-retention.v1','separate retention protocol required')
++    need({'ACT_NOOP_V2.py','wsp_retention_io.py','head_return_retention.py','tensor_return_snapshot.py'}<=set(protocol['source_files']),'complete maintenance source pins required')
+     for name,expected in protocol['source_files'].items():read(here/name,expected,128*1024)
+     need(sys.flags.isolated and sys.flags.no_site,'isolated original interpreter')
+     need(not any(n in sys.modules for n in ['torch','numpy']),'no unbound earlier imports')
+@@ -253,7 +264,8 @@
+             raise RuntimeError('NOOP_NETWORK_OR_CHILD_PROCESS_FORBIDDEN:'+event)
+     sys.addaudithook(audit)
+     began=time.perf_counter();cpu=time.process_time()
+-    result={'schema':'hepta.act-head-real-cache-noop.v1','status':'running',
++    result={'schema':'hepta.act-head-real-cache-noop.retention-v2','status':'running',
++        'retention_profile':protocol['retention_profile'],
+         'protocol':pin(raw),'source':pin(Path(__file__).read_bytes()),'counts':COUNTS,
+         'scope':'real final ACT layer only; cached child ACT256; no full Laya forward',
+         'new_policy_or_model_quality_improvement_claim':False,'holdout_claim':False,
+--- d6fe/wsp4vla_record_replay/SOURCE.py
++++ maintenance/WSP_REPLAY_V2.py
+@@ -1,9 +1,10 @@
+-"""One frozen replay of published WSP4VLA records plus an independent paired audit."""
++"""Versioned WSP4VLA replay with retained timeout bytes; no original run repeated."""
+ from collections import defaultdict
+ import csv
+ from hashlib import sha256, sha1
+ from importlib.metadata import version
+ import json
++import importlib.util
+ import os
+ from pathlib import Path
+ import resource
+@@ -27,9 +28,19 @@
+ 
+ def main():
+     wall, cpu = time.monotonic(), time.process_time()
+-    protocol_raw = (HERE / "PROTOCOL.json").read_bytes()
++    sys.dont_write_bytecode = True
++    protocol_raw = (HERE / "WSP_REPLAY_PROFILE.json").read_bytes()
+     protocol = json.loads(protocol_raw)
+     assert pin(Path(__file__).read_bytes()) == protocol["source"]
++    assert protocol["retention_profile"] == "hepta.wsp-record-replay-child-retention.v1"
++    for name in ("wsp_retention_io.py", "retained_process.py"):
++        assert pin((HERE / name).read_bytes()) == protocol["retention_sources"][name]
++    for name in ("wsp_retention_io", "retained_process"):
++        spec = importlib.util.spec_from_file_location(name, HERE / (name + ".py"))
++        module = importlib.util.module_from_spec(spec)
++        sys.modules[name] = module
++        spec.loader.exec_module(module)
++    retained_process = sys.modules["retained_process"]
+     assert sys.version == protocol["python"]
+     assert version("numpy") == protocol["numpy"]
+     inputs = {}
+@@ -44,17 +55,10 @@
+     env.update(OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1",
+                NUMEXPR_NUM_THREADS="1", PYTHONDONTWRITEBYTECODE="1")
+     child_start = time.monotonic()
+-    process = subprocess.run([sys.executable, "-I", "results/reproduce.py", "--check"],
+-                             cwd=UPSTREAM, env=env, capture_output=True,
+-                             timeout=70, preexec_fn=limit_child)
++    process = retained_process.run_retained(
++        [sys.executable, "-I", "results/reproduce.py", "--check"],
++        cwd=UPSTREAM, env=env, timeout=70, output=HERE, preexec_fn=limit_child)
+     child_wall = time.monotonic() - child_start
+-    for name, data in (("upstream_stdout.txt", process.stdout), ("upstream_stderr.txt", process.stderr)):
+-        with (HERE / name).open("xb") as stream:
+-            stream.write(data)
+-    with (HERE / "UPSTREAM_TERMINAL.json").open("x") as stream:
+-        json.dump({"exit_code": process.returncode, "wall_seconds": child_wall,
+-                   "stdout": pin(process.stdout), "stderr": pin(process.stderr)}, stream, indent=2)
+-        stream.write("\n")
+     assert process.returncode == 0, "Original --check failed; retain logs and stop"
+ 
+     rows = list(csv.DictReader(inputs["results/transfer.csv"].decode().splitlines()))
+@@ -107,7 +111,8 @@
+     assert len(improved) == 7 and len(net_clean_regressions) == 3
+     for entry in protocol["inputs"]:
+         assert pin((UPSTREAM / entry["path"]).read_bytes()) == {k: entry[k] for k in ("bytes", "sha256")}
+-    output = {"schema": "hepta.wsp4vla-published-record-replay.v1", "status": "passed",
++    output = {"schema": "hepta.wsp4vla-published-record-replay.retention-v2", "status": "passed",
++              "retention_profile": protocol["retention_profile"],
+               "protocol": pin(protocol_raw), "source": protocol["source"],
+               "upstream_commit": protocol["upstream_commit"], "upstream_inputs": protocol["inputs"],
+               "original_reproduce_check": {"exit_code": process.returncode, "wall_seconds": child_wall,

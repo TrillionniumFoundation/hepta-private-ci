@@ -1,0 +1,40 @@
+{
+  "schema": "hepta.saved-path-dominance.independent-source-review.v1",
+  "reviewer": "repo_audit",
+  "source_manifest_sha256": "b57ee9a96e351236764f5444c4ce5dcae93a761ee4d735e4934ed8485f4ecda5",
+  "verified_and_read_files": {
+    "PROTOCOL.json": {
+      "bytes": 3091,
+      "sha256": "d1198b68b294ee1fadb0305e3d4143bcd39d853ec0c84ae840e9716141e06836"
+    },
+    "THEORY_ZH.md": {
+      "bytes": 3874,
+      "sha256": "227a75fbc306d1825b96c7535f8ad2f26ef67c4cdf3006e25740ec6fb1dddd39"
+    },
+    "analyze_retained_dominance.py": {
+      "bytes": 9567,
+      "sha256": "295830434c19ca42d196d0c941e787622140e41f9f23e02679db8cb4286d7e7c"
+    }
+  },
+  "blocking_findings": [],
+  "formula_review": [
+    "For fixed conditional path payoffs, the mixture exponential moment is at least exp(-eta*s_emit) when every net path CE<=Emit; every causal route law is a subset of the arbitrary probability-simplex bound.",
+    "With w=4+18*d, gross path gain divided by18*d gives exactly the nonnegative price threshold for pathwise domination, not the threshold for an executable profitable strategy.",
+    "If every refined path gap>=delta>0 and root A/B each have floor1/16, total refinement mass>=1/8. Monotonicity in that mass gives Emit-log(7/8+exp(4*delta)/8)/4.",
+    "The empirical multi-context formula correctly averages exponential moments before taking log; the implementation withholds the strict floor bound if any context lacks strictly positive refined gaps."
+  ],
+  "reader_review": [
+    "Requires all21 distinct declared stopping paths, each fixed depth/work tariff and bounded saved net/cost discrepancy.",
+    "Uses Fraction.from_float for preserved F64 terminal CE and exact1/2000 for the declared tariff; comparisons and price thresholds do not use rounded display floats.",
+    "Decimal90 summaries are expressly numerical approximations, not outward-rounded certificates.",
+    "Pins whole original ZIP and both path tables, rehashes its declared members, groups136 context-model pairs and preserves all20 per-context gaps.",
+    "A result need not satisfy dominance to count as a successful reader run; begin-context and result prefixes plus failure/partial result are retained."
+  ],
+  "limits": [
+    "No reader/model/import execution, old archive opening or numerical example was performed by this review.",
+    "The proof concerns fixed saved terminal values under the declared path law and cost contract; it does not certify unrounded neural outputs, other prices, other model parameters or natural inputs.",
+    "These external entropic CE bounds do not replace recursive nonlinear NDU or prove its action ranking.",
+    "Post-hoc reused contexts are not independent confirmation or population evidence."
+  ],
+  "scientific_executions": 0
+}

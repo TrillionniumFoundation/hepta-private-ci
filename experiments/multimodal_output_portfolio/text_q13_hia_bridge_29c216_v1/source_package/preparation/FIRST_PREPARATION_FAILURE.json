@@ -1,0 +1,18 @@
+{
+  "status": "SOURCE_PREPARATION_FAILED",
+  "candidate_execution": 0,
+  "script": {
+    "path": "preparation/prepare_saved_inputs.py",
+    "bytes": 7692,
+    "sha256": "7bd6d7ace238c04a85d0bdc98a98d4a8f2163330e310cc36980ea064b4ed6455"
+  },
+  "tool_result": {
+    "chunk_id": "958f9e",
+    "wall_time_seconds": 0.094466212,
+    "exit_code": 1,
+    "original_token_count": 106,
+    "output": "Traceback (most recent call last):\n  File \"/workspace/scratch/29c21622cfa1/ndu_text_q13_hia_source_v1/preparation/prepare_saved_inputs.py\", line 125, in <module>\n    main()\n  File \"/workspace/scratch/29c21622cfa1/ndu_text_q13_hia_source_v1/preparation/prepare_saved_inputs.py\", line 103, in main\n    raise ValueError('full validation guide concatenation identity')\nValueError: full validation guide concatenation identity\n"
+  },
+  "cause": "saved page2 .txt includes one extra final newline; original tool content is 2345 bytes, saved text is 2346; no scientific function was called",
+  "recovery": "separate completion script uses raw saved tool content, preserves all existing byte copies"
+}

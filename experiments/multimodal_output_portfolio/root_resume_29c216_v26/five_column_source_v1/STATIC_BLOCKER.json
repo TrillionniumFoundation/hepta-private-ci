@@ -1,0 +1,11 @@
+{
+  "schema": "ndu.five-column-source.peer-found-blocker.v1",
+  "source_manifest_sha256": "ead0bbc279a517e906c23313437ff045719b1f092512d6de0296f79bfcb08d7e",
+  "state": "SOURCE_ONLY_NOT_EXECUTED_STATIC_WRAPPER_COLLISION",
+  "finding": "gain_columns.py calls call(retain, label, candidate_raw_pullback, ..., retain=retain), conflicting with inherited call first parameter named retain",
+  "repair": "separate V1R1 closure; retain forwarded inside callee without duplicating wrapper parameter",
+  "repair_source_blob": "8656e4481d3b60d9154f5bc909f7f6e059bcf6c2",
+  "actual_qualification_calls": 0,
+  "new_revision_manifest_pending": true,
+  "full_peer_review_pending": true
+}

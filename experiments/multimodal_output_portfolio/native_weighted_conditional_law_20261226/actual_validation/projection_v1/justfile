@@ -1,0 +1,9 @@
+# Isolated numeric projection; not the full workspace justfile/CI.
+set working-directory := "codex-rs"
+set positional-arguments
+fmt:
+    python3 ../scripts/format_weighted_projection.py
+test *args:
+    RUST_MIN_STACK=8388608 NEXTEST_PROFILE=local python3 ../scripts/run-nextest.py "$@"
+fix:
+    cargo clippy --offline -p codex-hepta-ndu-weighted-law-check --tests -- -D warnings

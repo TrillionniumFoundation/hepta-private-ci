@@ -1,0 +1,83 @@
+{
+  "schema": "hepta.ndu.native-finite-law-sensitivity.validation-plan.v1",
+  "status": "source_only_no_new_compilation_or_tests",
+  "base_native_commit": "7325316fbbe76bead42668dbfd06b98a3d5706a9",
+  "exact_reference_commit": "dd9983ece9bd90e32a903e532f48ae8a33f015de",
+  "tests": [
+    "nonuniform_scalar_jvp_matches_independent_fraction_oracle",
+    "four_direction_channels_and_common_fee_are_distinct",
+    "reverse_includes_moment_seeds_and_explicit_rate_clock",
+    "matrix_jvp_and_vjp_match_raw_polynomial_reference",
+    "rate_and_increment_directions_use_both_time_sides",
+    "standardized_two_point_retains_probability_increment_chain",
+    "two_atoms_cannot_admit_a_two_dimensional_factor",
+    "finite_bounded_shape_and_fixed_support_admission",
+    "scaling_loss_and_output_bounds_are_explicit_refusals",
+    "immutable_primal_identity_and_deny_all_are_preserved"
+  ],
+  "test_groups": 10,
+  "absolute_close_tolerance": 2e-12,
+  "change_tolerance_after_failure": false,
+  "exact_reference": {
+    "source_manifest_sha256": "0429bfaebad04072e166663cc1ff0e12dc43591c68caf8c9044eed1f35356c26",
+    "result_sha256": "d53a4514ae1a678adb8f076650a7238135bc0990759ae31c25cb102dfb582f98",
+    "exact_assertions": 56,
+    "expected_scalar_dz": "2225/2888",
+    "expected_matrix_dz": [
+      [
+        "35731/30720",
+        "30809/30720"
+      ],
+      [
+        "-4313/7680",
+        "7493/7680"
+      ]
+    ],
+    "expected_matrix_seed_pair": "22628467/23181312"
+  },
+  "new_derivative_filter": "test(finite_law_sensitivity::tests::)",
+  "old_25_test_execution": false,
+  "planned_commands": [
+    {
+      "cwd": "validation/codex-rs",
+      "argv": [
+        "cargo",
+        "test",
+        "--offline",
+        "--package",
+        "codex-hepta-ndu-finite-law-sensitivity-check",
+        "--lib",
+        "--no-run"
+      ],
+      "scope": "compile-only new isolated numerical closure"
+    },
+    {
+      "cwd": "validation",
+      "argv": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-ndu-finite-law-sensitivity-check",
+        "-E",
+        "test(finite_law_sensitivity::tests::)",
+        "--no-fail-fast"
+      ],
+      "scope": "only ten new derivatives tests; existing old tests filtered out"
+    }
+  ],
+  "proposed_execution": {
+    "host": "desktop",
+    "normal_timeout_seconds": 150,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 1073741824,
+    "nice": 15,
+    "offline": true,
+    "build_jobs": 1,
+    "nextest_threads": 1,
+    "retries": 0,
+    "output_retention_bytes": 16777216
+  },
+  "pending_root_review_before_numeric_execution": true,
+  "retention": "complete Result Debug before assertion; complete stdout/stderr and failure prefix, no automatic retries, archive sources/request/control/logs/status; compile is not whole-workspace CI",
+  "no_model_bank_evaluation_lp_q24_production_consumer_or_refs": true
+}

@@ -1,0 +1,28 @@
+{
+  "profile": "hepta.recursive-ndu.external-net-risk-constrained-selection.v1",
+  "external_constraint": "CE_eta(complete_joint_net_return) >= CE_eta(fixed_baseline)",
+  "absolute_ce_floor": null,
+  "objective": "maximize supplied frozen NDU values or fixed ranking scores within certified feasible subset",
+  "ndu_estimated_from_terminal_samples": false,
+  "hard_budget_source": "predeclared all-path upper bounds, never sample maxima",
+  "frozen_calibration_sha256": "22123a0b1931f7c3a3e05ab33396dd0ab74215b72e515bd07afd229f7b728938",
+  "frozen_weighted_example_sha256": "12ac94cab9321c63c553d930e0962def3068386294599b066e7791bf96e7f4fd",
+  "statistical_qualification": {
+    "methods_as_separate_fixed_protocols": ["hoeffding", "empirical_bernstein"],
+    "candidate_ids": ["baseline", "bad_high_rank", "good_low_rank", "bad_middle_rank"],
+    "ranking_values": [0, 3, 1, 2],
+    "alpha_each_protocol": 0.05,
+    "sample_sizes": [32, 64],
+    "eta": "log(2)",
+    "net_return_bounds": [0, 1],
+    "joint_row_type_probabilities": ["19/50", "21/50", "10/50"],
+    "rows_iid_by_constructed_law": true,
+    "independent_oracle": "100-digit Decimal direct concentration equations",
+    "two_inspection_block_pairs_each_method": 314721,
+    "finite_law_error_mass": "exact integer multinomial weights for nested prefixes"
+  },
+  "known_law_example": "weighted original NDU: one vs two 80%-accurate queries and direct STOP; all target/observation atoms enumerated",
+  "numeric_scope": "binary64 confidence formulas, not universal outward-rounded machine coverage",
+  "benchmark_rows_read": 0,
+  "real_media_training_performed": false
+}

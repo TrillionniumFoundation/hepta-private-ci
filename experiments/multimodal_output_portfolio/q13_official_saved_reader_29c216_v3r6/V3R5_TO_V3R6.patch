@@ -1,0 +1,16 @@
+--- R5/source/run_reader.py
++++ R6/source/run_reader.py
+@@ -282,7 +282,9 @@
+             except BaseException:
+                 pass
+     finally:
+-        signal.setitimer(signal.ITIMER_REAL,0)
+-    return 0 if final_passed else 1
+-
+-if __name__=='__main__':sys.exit(main())
++        # Keep the original absolute timer armed through the last guard and
++        # OS exit; no interpreter finalizers or post-receipt Python cleanup.
++        closing.terminal()
++        os._exit(0 if final_passed else 1)
++
++if __name__=='__main__':main()

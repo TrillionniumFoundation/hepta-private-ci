@@ -1,0 +1,499 @@
+{
+  "passed": true,
+  "process": {
+    "candidate_calls": 0,
+    "candidate_imports": 0,
+    "completed_source_members": 52,
+    "cpu_system_seconds": 0.039739,
+    "cpu_user_seconds": 0.467705,
+    "errors": [],
+    "job_after": "1a2b486db0e-d253-358e4",
+    "job_before": "1a2b486db0e-d253-358e4",
+    "max_rss_kib": 22448,
+    "model_calls": 0,
+    "network_calls": 0,
+    "other_hepta_names": [],
+    "packet": {
+      "bytes": 489178,
+      "sha256": "7eb2074f26d7ec6b2752eecb893665aa3dfcbe66f1831c8cd0f3f741062b3e7a"
+    },
+    "python_ast_compile_count": 31,
+    "schema": "natural400.encoder-prefix-recovery.static-process.v1",
+    "source_manifest_sha256": "5f2cc288ff5c0f789ba83ede218a60538348389513cdb4d6ea387ada8cf1a69a",
+    "status": "PASSED",
+    "target_reads": 0,
+    "wall_seconds": 37.29523229899951
+  },
+  "python_ast_compile": [
+    {
+      "ast_compile_only": true,
+      "path": "erp_calls.py",
+      "sha256": "b4b37223dcd04cdda032910a26e1ec4ced3c5d254ee556b7cc008334c5d7bea5"
+    },
+    {
+      "ast_compile_only": true,
+      "path": "erp_encode.py",
+      "sha256": "2a73e4048767712b4844e2e523db236c58598769e2bd9365d775550cd5db6d58"
+    },
+    {
+      "ast_compile_only": true,
+      "path": "erp_prior.py",
+      "sha256": "6b080a079cbc2af2232390ec3638a2e034d480a63ecbe6d4f9ef80974b6db26e"
+    },
+    {
+      "ast_compile_only": true,
+      "path": "erp_storage_gate.py",
+      "sha256": "b5baa10f7dfd921fdc7cbda8ff145b0af354743f3a8cd884e88c2e6d23cf1793"
+    },
+    {
+      "ast_compile_only": true,
+      "path": "erp_success.py",
+      "sha256": "b2833c731557cd7d1859b155afea8b2412983669b24f545fb31a556abaaf0fa7"
+    },
+    {
+      "ast_compile_only": true,
+      "path": "erp_support.py",
+      "sha256": "bd9033de27c04d4deecdab6954126763fe7e0f37c83461fc14564649526e78a6"
+    },
+    {
+      "ast_compile_only": true,
+      "path": "erp_words.py",
+      "sha256": "f6d60bd1bea0bff51e5396dee8f7318e5e68dd6327194f1ff659c566d59cda73"
+    },
+    {
+      "ast_compile_only": true,
+      "path": "n4_fraction.py",
+      "sha256": "8eb130654e92ad3012ccdb9572a9309fd3bbae7a99a70507e5f6a433fa137d76"
+    },
+    {
+      "ast_compile_only": true,
+      "path": "n4_meter.py",
+      "sha256": "bff0373e5ff8ead3feb953272ab59094256ddffa314a587eac8a59be130060eb"
+    },
+    {
+      "ast_compile_only": true,
+      "path": "n4_retention.py",
+      "sha256": "a48c195109cdcf7bc6a59d41111be12e1b5ae1c1b45aa4d32f49f83396287417"
+    },
+    {
+      "ast_compile_only": true,
+      "path": "n4_return_pack.py",
+      "sha256": "8ed2470ef0c2a978b06353e04f2d66fc90353ed16f91e287deb049d299b82174"
+    },
+    {
+      "ast_compile_only": true,
+      "path": "n4_return_reader.py",
+      "sha256": "c78d8eb561ba17fc47a5c0891a3e56b48d928df5dc3d5797bd1241946a4d6fa6"
+    },
+    {
+      "ast_compile_only": true,
+      "path": "run_encoder_recovery.py",
+      "sha256": "83133cc82c579d75b8c8b1be9a52de1e21b286eb6b7e04f222f8e9401d70fa96"
+    },
+    {
+      "ast_compile_only": true,
+      "path": "vendor_encoder_v3/fresh_encode.py",
+      "sha256": "5fd82531228ce4546b37fda72c538dab5c20ee09f1d7b8e053566d135a4eef08"
+    },
+    {
+      "ast_compile_only": true,
+      "path": "vendor_encoder_v3/fresh_encode_calls.py",
+      "sha256": "20252444d3fdcbea677e144cc045f8db53f1d3278c8b0de5c34d1fccf0fc8304"
+    },
+    {
+      "ast_compile_only": true,
+      "path": "vendor_encoder_v3/fresh_io.py",
+      "sha256": "cea1eaa283138a7c9ab484730b1b1c0b71fdd79a48beb88e1dac6072dd272ca4"
+    },
+    {
+      "ast_compile_only": true,
+      "path": "vendor_encoder_v3/fresh_model_admission.py",
+      "sha256": "2a46ef1936dc8cf34eadddc67acfc856e4c3ab9ba369f5e55a02562398816576"
+    },
+    {
+      "ast_compile_only": true,
+      "path": "vendor_encoder_v3/fresh_observed.py",
+      "sha256": "6b89862113be2bca340f60e7aeed7a9a02839d2a28218686492df8b88baa1c98"
+    },
+    {
+      "ast_compile_only": true,
+      "path": "vendor_encoder_v3/fresh_tensor_words.py",
+      "sha256": "161e4064d0d4a7d09f5081b4c331d3054c3869b3fbc7ad7d7350a03cbbe72c5a"
+    },
+    {
+      "ast_compile_only": true,
+      "path": "vendor_encoder_v3/n4_fraction.py",
+      "sha256": "8eb130654e92ad3012ccdb9572a9309fd3bbae7a99a70507e5f6a433fa137d76"
+    },
+    {
+      "ast_compile_only": true,
+      "path": "vendor_encoder_v3/n4_retention.py",
+      "sha256": "60b5286077a48423911509bfcd794163d6af18446bebdc8bf879cf1a939f123c"
+    },
+    {
+      "ast_compile_only": true,
+      "path": "vendor_encoder_v3/n4_return_pack.py",
+      "sha256": "546e9e7c333390ac4178df550b032c7be82546d32452e1465b17107370a05467"
+    },
+    {
+      "ast_compile_only": true,
+      "path": "vendor_encoder_v3/n4_return_reader.py",
+      "sha256": "579744e745e5f47e319bd9bf42c03d38393c9267074f25cbb9b175ff14c49426"
+    },
+    {
+      "ast_compile_only": true,
+      "path": "vendor_encoder_v3/neural_media_codecs.py",
+      "sha256": "434853f1eee07fc0e66006516c7370045c3c4de9a62600c099bacefb773e744f"
+    },
+    {
+      "ast_compile_only": true,
+      "path": "vendor_encoder_v3/prior_encode_epic64.py",
+      "sha256": "02cdcda3b556226ef3778584cc4be1a8af8ec90a4e58f048469c538555c68a79"
+    },
+    {
+      "ast_compile_only": true,
+      "path": "vendor_encoder_v3/range_encode_common.py",
+      "sha256": "89b09ce0b92a9702dc4ff518c69cae2fe41ba0255ee5b307172f0df24814563f"
+    },
+    {
+      "ast_compile_only": true,
+      "path": "vendor_encoder_v3/range_encoder_assets.py",
+      "sha256": "c42737bd470fb6688dfd92a5104501c65ba2e694bf6fd3a346aca19fe4ca5389"
+    },
+    {
+      "ast_compile_only": true,
+      "path": "vendor_encoder_v3/range_encoder_producer_cases.py",
+      "sha256": "000eb2223e0f0b21aa675304e245b10de856d134db38091175cf9e236934d04b"
+    },
+    {
+      "ast_compile_only": true,
+      "path": "vendor_encoder_v3/range_encoder_success.py",
+      "sha256": "934ccdeab856858d7bcfbe1f46b982e65e025d036403136a4f9cbbfa2989ce7b"
+    },
+    {
+      "ast_compile_only": true,
+      "path": "vendor_encoder_v3/range_public_cohort.py",
+      "sha256": "23d4afdfd276b66b2b2f46c8e82e0261df785b5db4e22e412f51b4ff7a92569e"
+    },
+    {
+      "ast_compile_only": true,
+      "path": "vendor_encoder_v3/run_range_encoder.py",
+      "sha256": "fb3729456759a73e5a24cebdf35670fef46c3ceda980784df933e009e764bcc2"
+    }
+  ],
+  "schema": "natural400.encoder-prefix-recovery.static-result.v1",
+  "source_members": [
+    {
+      "bytes": 7264,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v1/source/INHERITANCE_MAP.json",
+      "relative_path": "INHERITANCE_MAP.json",
+      "sha256": "54498f307dab69fd5ccbe9423db57cb9012ebd6eff6244f81ada1d127604718b"
+    },
+    {
+      "bytes": 1183,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v1/source/INPUT_BINDING_TEMPLATE.json",
+      "relative_path": "INPUT_BINDING_TEMPLATE.json",
+      "sha256": "c19c0f6d77759091ff8fabd218f9febc0ac228c2404a9aafcbf0edda88cea2ab"
+    },
+    {
+      "bytes": 4540,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v1/source/PLAN_FIXED.json",
+      "relative_path": "PLAN_FIXED.json",
+      "sha256": "bf38da8181ee3c285d719d8fdefd2e78355ae9145166f0b541c421c394213e32"
+    },
+    {
+      "bytes": 7637,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v1/source/PRIOR_FIXED.json",
+      "relative_path": "PRIOR_FIXED.json",
+      "sha256": "d5f9825d0a48e066b896302a0f584671c4dea684d12069f70f860dd5a1ecf9ff"
+    },
+    {
+      "bytes": 3304,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v1/source/PROTOCOL.json",
+      "relative_path": "PROTOCOL.json",
+      "sha256": "10f4104af23bd855a9b40b4c7ed56f45b481e918e5419f6c83ac9b7a6d6ea805"
+    },
+    {
+      "bytes": 7269,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v1/source/README_ZH.md",
+      "relative_path": "README_ZH.md",
+      "sha256": "485d0dda83bdc0fa8ea821ca34fde822c8b8a4fc9b803c16ec66f1ead01d3ba3"
+    },
+    {
+      "bytes": 894,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v1/source/ROOT_PUBLICATION_TEMPLATE.json",
+      "relative_path": "ROOT_PUBLICATION_TEMPLATE.json",
+      "sha256": "09a306ceefac5654cade9c334cef5e7b2530f2b99f88091411db759228fac763"
+    },
+    {
+      "bytes": 6883,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v1/source/SHARED_STORAGE_CONTRACT.json",
+      "relative_path": "SHARED_STORAGE_CONTRACT.json",
+      "sha256": "de7a64f4e04c6c3f961f58bde05c4f53da82bfcee8c5e3289c9765139e80e91d"
+    },
+    {
+      "bytes": 8534,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v1/source/SOURCE_MANIFEST.json",
+      "relative_path": "SOURCE_MANIFEST.json",
+      "sha256": "5f2cc288ff5c0f789ba83ede218a60538348389513cdb4d6ea387ada8cf1a69a"
+    },
+    {
+      "bytes": 7446,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v1/source/erp_calls.py",
+      "relative_path": "erp_calls.py",
+      "sha256": "b4b37223dcd04cdda032910a26e1ec4ced3c5d254ee556b7cc008334c5d7bea5"
+    },
+    {
+      "bytes": 11974,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v1/source/erp_encode.py",
+      "relative_path": "erp_encode.py",
+      "sha256": "2a73e4048767712b4844e2e523db236c58598769e2bd9365d775550cd5db6d58"
+    },
+    {
+      "bytes": 21520,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v1/source/erp_prior.py",
+      "relative_path": "erp_prior.py",
+      "sha256": "6b080a079cbc2af2232390ec3638a2e034d480a63ecbe6d4f9ef80974b6db26e"
+    },
+    {
+      "bytes": 14991,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v1/source/erp_storage_gate.py",
+      "relative_path": "erp_storage_gate.py",
+      "sha256": "b5baa10f7dfd921fdc7cbda8ff145b0af354743f3a8cd884e88c2e6d23cf1793"
+    },
+    {
+      "bytes": 15045,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v1/source/erp_success.py",
+      "relative_path": "erp_success.py",
+      "sha256": "b2833c731557cd7d1859b155afea8b2412983669b24f545fb31a556abaaf0fa7"
+    },
+    {
+      "bytes": 6248,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v1/source/erp_support.py",
+      "relative_path": "erp_support.py",
+      "sha256": "bd9033de27c04d4deecdab6954126763fe7e0f37c83461fc14564649526e78a6"
+    },
+    {
+      "bytes": 6343,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v1/source/erp_words.py",
+      "relative_path": "erp_words.py",
+      "sha256": "f6d60bd1bea0bff51e5396dee8f7318e5e68dd6327194f1ff659c566d59cda73"
+    },
+    {
+      "bytes": 1613,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v1/source/n4_fraction.py",
+      "relative_path": "n4_fraction.py",
+      "sha256": "8eb130654e92ad3012ccdb9572a9309fd3bbae7a99a70507e5f6a433fa137d76"
+    },
+    {
+      "bytes": 12073,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v1/source/n4_meter.py",
+      "relative_path": "n4_meter.py",
+      "sha256": "bff0373e5ff8ead3feb953272ab59094256ddffa314a587eac8a59be130060eb"
+    },
+    {
+      "bytes": 27898,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v1/source/n4_retention.py",
+      "relative_path": "n4_retention.py",
+      "sha256": "a48c195109cdcf7bc6a59d41111be12e1b5ae1c1b45aa4d32f49f83396287417"
+    },
+    {
+      "bytes": 32272,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v1/source/n4_return_pack.py",
+      "relative_path": "n4_return_pack.py",
+      "sha256": "8ed2470ef0c2a978b06353e04f2d66fc90353ed16f91e287deb049d299b82174"
+    },
+    {
+      "bytes": 11361,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v1/source/n4_return_reader.py",
+      "relative_path": "n4_return_reader.py",
+      "sha256": "c78d8eb561ba17fc47a5c0891a3e56b48d928df5dc3d5797bd1241946a4d6fa6"
+    },
+    {
+      "bytes": 15598,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v1/source/run_encoder_recovery.py",
+      "relative_path": "run_encoder_recovery.py",
+      "sha256": "83133cc82c579d75b8c8b1be9a52de1e21b286eb6b7e04f222f8e9401d70fa96"
+    },
+    {
+      "bytes": 7866,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v1/source/vendor_encoder_v3/INPUT_BINDING_TEMPLATE.json",
+      "relative_path": "vendor_encoder_v3/INPUT_BINDING_TEMPLATE.json",
+      "sha256": "ee7c6fd253f4419306a34b4ad5595ce81f401850492fbf39f6f110411fca1de1"
+    },
+    {
+      "bytes": 2068,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v1/source/vendor_encoder_v3/KNOWN_FIRST_OBSERVED_MANIFEST.original.json",
+      "relative_path": "vendor_encoder_v3/KNOWN_FIRST_OBSERVED_MANIFEST.original.json",
+      "sha256": "8960d71e084a4af3e6853e3b6dc2fd01ad520c902f28244cd3bc34257d844309"
+    },
+    {
+      "bytes": 6684,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v1/source/vendor_encoder_v3/MODEL_API.original.json",
+      "relative_path": "vendor_encoder_v3/MODEL_API.original.json",
+      "sha256": "b3b4a48986789f62fd96c7318e324c26409473c512776d7c19dc0624a2c5378b"
+    },
+    {
+      "bytes": 5900,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v1/source/vendor_encoder_v3/PLAN_FIXED.json",
+      "relative_path": "vendor_encoder_v3/PLAN_FIXED.json",
+      "sha256": "1b413af65837ba8c4d283b86fadcb2db358e22a1f241973e5f666a7e660257e3"
+    },
+    {
+      "bytes": 13461,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v1/source/vendor_encoder_v3/PROTOCOL.json",
+      "relative_path": "vendor_encoder_v3/PROTOCOL.json",
+      "sha256": "024a4c8452aac5f9b07e2b569029d975db4542f6b3efcf98703817232dcd6107"
+    },
+    {
+      "bytes": 826,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v1/source/vendor_encoder_v3/ROOT_PUBLICATION_TEMPLATE.json",
+      "relative_path": "vendor_encoder_v3/ROOT_PUBLICATION_TEMPLATE.json",
+      "sha256": "7151139d79560024ff8a01013a3a8e90d86b7eef8317b7b197efff11dfdec849"
+    },
+    {
+      "bytes": 2971,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v1/source/vendor_encoder_v3/RUNTIME_LOCK.original.json",
+      "relative_path": "vendor_encoder_v3/RUNTIME_LOCK.original.json",
+      "sha256": "d42873ef856eb4d4d3f338895f590e834944a0db43547caa62407efc1078f623"
+    },
+    {
+      "bytes": 8351,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v1/source/vendor_encoder_v3/SELECTED_METADATA.original.json",
+      "relative_path": "vendor_encoder_v3/SELECTED_METADATA.original.json",
+      "sha256": "7ac4267dbccc592657a3f93e8b77fca90a30f05eae28b03c2713921a160ad76b"
+    },
+    {
+      "bytes": 4631,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v1/source/vendor_encoder_v3/SOURCE_MANIFEST.json",
+      "relative_path": "vendor_encoder_v3/SOURCE_MANIFEST.json",
+      "sha256": "3a3203bf7fc9d42323e110dbbb9c198885aa8f4d6e96ef1a14467383fc6f5593"
+    },
+    {
+      "bytes": 3842,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v1/source/vendor_encoder_v3/STAGE_ISOLATION_ZH.md",
+      "relative_path": "vendor_encoder_v3/STAGE_ISOLATION_ZH.md",
+      "sha256": "fd3dedd9ab8f01684bf407494747cf9e2d36310a66c2cecfded439802b2aa706"
+    },
+    {
+      "bytes": 1171,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v1/source/vendor_encoder_v3/UPSTREAM_ENVIRONMENT.json",
+      "relative_path": "vendor_encoder_v3/UPSTREAM_ENVIRONMENT.json",
+      "sha256": "354a43017237101e6d54915b424151ab1be8996c0f954d3fee7961e5d9d9c948"
+    },
+    {
+      "bytes": 5447,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v1/source/vendor_encoder_v3/UPSTREAM_PRODUCERS.json",
+      "relative_path": "vendor_encoder_v3/UPSTREAM_PRODUCERS.json",
+      "sha256": "69313dd6b80549bc2c925d27d550b994041cad17b3503eafcc582d60fee44564"
+    },
+    {
+      "bytes": 1949,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v1/source/vendor_encoder_v3/fresh_encode.py",
+      "relative_path": "vendor_encoder_v3/fresh_encode.py",
+      "sha256": "5fd82531228ce4546b37fda72c538dab5c20ee09f1d7b8e053566d135a4eef08"
+    },
+    {
+      "bytes": 6706,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v1/source/vendor_encoder_v3/fresh_encode_calls.py",
+      "relative_path": "vendor_encoder_v3/fresh_encode_calls.py",
+      "sha256": "20252444d3fdcbea677e144cc045f8db53f1d3278c8b0de5c34d1fccf0fc8304"
+    },
+    {
+      "bytes": 5790,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v1/source/vendor_encoder_v3/fresh_io.py",
+      "relative_path": "vendor_encoder_v3/fresh_io.py",
+      "sha256": "cea1eaa283138a7c9ab484730b1b1c0b71fdd79a48beb88e1dac6072dd272ca4"
+    },
+    {
+      "bytes": 7951,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v1/source/vendor_encoder_v3/fresh_model_admission.py",
+      "relative_path": "vendor_encoder_v3/fresh_model_admission.py",
+      "sha256": "2a46ef1936dc8cf34eadddc67acfc856e4c3ab9ba369f5e55a02562398816576"
+    },
+    {
+      "bytes": 2859,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v1/source/vendor_encoder_v3/fresh_observed.py",
+      "relative_path": "vendor_encoder_v3/fresh_observed.py",
+      "sha256": "6b89862113be2bca340f60e7aeed7a9a02839d2a28218686492df8b88baa1c98"
+    },
+    {
+      "bytes": 4326,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v1/source/vendor_encoder_v3/fresh_tensor_words.py",
+      "relative_path": "vendor_encoder_v3/fresh_tensor_words.py",
+      "sha256": "161e4064d0d4a7d09f5081b4c331d3054c3869b3fbc7ad7d7350a03cbbe72c5a"
+    },
+    {
+      "bytes": 1613,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v1/source/vendor_encoder_v3/n4_fraction.py",
+      "relative_path": "vendor_encoder_v3/n4_fraction.py",
+      "sha256": "8eb130654e92ad3012ccdb9572a9309fd3bbae7a99a70507e5f6a433fa137d76"
+    },
+    {
+      "bytes": 12140,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v1/source/vendor_encoder_v3/n4_retention.py",
+      "relative_path": "vendor_encoder_v3/n4_retention.py",
+      "sha256": "60b5286077a48423911509bfcd794163d6af18446bebdc8bf879cf1a939f123c"
+    },
+    {
+      "bytes": 17404,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v1/source/vendor_encoder_v3/n4_return_pack.py",
+      "relative_path": "vendor_encoder_v3/n4_return_pack.py",
+      "sha256": "546e9e7c333390ac4178df550b032c7be82546d32452e1465b17107370a05467"
+    },
+    {
+      "bytes": 9391,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v1/source/vendor_encoder_v3/n4_return_reader.py",
+      "relative_path": "vendor_encoder_v3/n4_return_reader.py",
+      "sha256": "579744e745e5f47e319bd9bf42c03d38393c9267074f25cbb9b175ff14c49426"
+    },
+    {
+      "bytes": 7793,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v1/source/vendor_encoder_v3/neural_media_codecs.py",
+      "relative_path": "vendor_encoder_v3/neural_media_codecs.py",
+      "sha256": "434853f1eee07fc0e66006516c7370045c3c4de9a62600c099bacefb773e744f"
+    },
+    {
+      "bytes": 21015,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v1/source/vendor_encoder_v3/prior_encode_epic64.py",
+      "relative_path": "vendor_encoder_v3/prior_encode_epic64.py",
+      "sha256": "02cdcda3b556226ef3778584cc4be1a8af8ec90a4e58f048469c538555c68a79"
+    },
+    {
+      "bytes": 8931,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v1/source/vendor_encoder_v3/range_encode_common.py",
+      "relative_path": "vendor_encoder_v3/range_encode_common.py",
+      "sha256": "89b09ce0b92a9702dc4ff518c69cae2fe41ba0255ee5b307172f0df24814563f"
+    },
+    {
+      "bytes": 10642,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v1/source/vendor_encoder_v3/range_encoder_assets.py",
+      "relative_path": "vendor_encoder_v3/range_encoder_assets.py",
+      "sha256": "c42737bd470fb6688dfd92a5104501c65ba2e694bf6fd3a346aca19fe4ca5389"
+    },
+    {
+      "bytes": 5684,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v1/source/vendor_encoder_v3/range_encoder_producer_cases.py",
+      "relative_path": "vendor_encoder_v3/range_encoder_producer_cases.py",
+      "sha256": "000eb2223e0f0b21aa675304e245b10de856d134db38091175cf9e236934d04b"
+    },
+    {
+      "bytes": 6299,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v1/source/vendor_encoder_v3/range_encoder_success.py",
+      "relative_path": "vendor_encoder_v3/range_encoder_success.py",
+      "sha256": "934ccdeab856858d7bcfbe1f46b982e65e025d036403136a4f9cbbfa2989ce7b"
+    },
+    {
+      "bytes": 19708,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v1/source/vendor_encoder_v3/range_public_cohort.py",
+      "relative_path": "vendor_encoder_v3/range_public_cohort.py",
+      "sha256": "23d4afdfd276b66b2b2f46c8e82e0261df785b5db4e22e412f51b4ff7a92569e"
+    },
+    {
+      "bytes": 13565,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v1/source/vendor_encoder_v3/run_range_encoder.py",
+      "relative_path": "vendor_encoder_v3/run_range_encoder.py",
+      "sha256": "fb3729456759a73e5a24cebdf35670fef46c3ceda980784df933e009e764bcc2"
+    }
+  ]
+}

@@ -1,0 +1,331 @@
+{
+  "schema": "natural400.remaining-range-windows-ready.v1",
+  "source_only": true,
+  "owned_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v1",
+  "source_packet": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v1/SOURCE_PACKET.original.json",
+    "bytes": 356965,
+    "sha256": "f669ea91c4e76711983cb9761171509e9f6a6d440203a2a9367a51d64e61a419",
+    "original_write_path": "/home/qian-qi/HeptaRuntimeTasks/ndu-saved-range-window-admission-29c21622-20261226-v2/REMAINING15_SOURCE_PACKET.original.json"
+  },
+  "source_manifest_sha256": "1e300219cab8346011b8b9b7e7f4060bcbebac26a01633e5f389b5adae644ccc",
+  "source_files": 22,
+  "python_AST_compile": 14,
+  "git_source_prefix": "experiments/multimodal_output_portfolio/natural400_visible_video_residual_20261226/remaining_range_windows_v1/source",
+  "git_preparation_prefix": "experiments/multimodal_output_portfolio/natural400_visible_video_residual_20261226/remaining_range_windows_v1/preparation",
+  "actual_static_request": {
+    "host": "desktop",
+    "executable": "/usr/bin/python3.12",
+    "args": [
+      "-I",
+      "-B",
+      "-c",
+      "import ast,hashlib,json,os,pathlib,re,time,traceback,zipfile\nSOURCE_PACKET=\"/home/qian-qi/HeptaRuntimeTasks/ndu-saved-range-window-admission-29c21622-20261226-v2/REMAINING15_SOURCE_PACKET.original.json\"\nPACKET_SHA=\"f669ea91c4e76711983cb9761171509e9f6a6d440203a2a9367a51d64e61a419\"\nROOT=pathlib.Path(\"/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v1\")\nEXPECTED_MF=\"1e300219cab8346011b8b9b7e7f4060bcbebac26a01633e5f389b5adae644ccc\"\ndef pin(raw):return {\"bytes\":len(raw),\"sha256\":hashlib.sha256(raw).hexdigest()}\ndef canon(v):return (json.dumps(v,sort_keys=True,separators=(\",\",\":\"),allow_nan=False)+\"\\n\").encode()\ndef write(path,raw):\n    fd=os.open(path,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)\n    try:\n        view=memoryview(raw)\n        while view:\n            n=os.write(fd,view)\n            if not 0<n<=len(view):raise OSError(\"nonprogressing write\")\n            view=view[n:]\n        os.fsync(fd)\n    finally:os.close(fd)\n    if path.read_bytes()!=raw:raise ValueError(\"metadata readback differs\")\n    return pin(raw)\nstarted=time.monotonic()\nraw=pathlib.Path(SOURCE_PACKET).read_bytes()\nif len(raw)!=356965 or hashlib.sha256(raw).hexdigest()!=PACKET_SHA:raise ValueError(\"actual frozen packet\")\npacket=json.loads(raw)\nif packet[\"owned_root\"]!=str(ROOT) or packet[\"source_manifest_sha256\"]!=EXPECTED_MF:raise ValueError(\"owned root/source identity\")\nmf=json.loads(packet[\"source_files\"][\"SOURCE_MANIFEST.json\"])\nif hashlib.sha256(packet[\"source_files\"][\"SOURCE_MANIFEST.json\"].encode()).hexdigest()!=EXPECTED_MF:raise ValueError(\"manifest SHA\")\nif len(packet[\"source_files\"])!=22 or set(packet[\"source_files\"])!=set(mf[\"members\"])|{\"SOURCE_MANIFEST.json\"}:raise ValueError(\"exact 22 sources\")\nROOT.mkdir(mode=0o700)\nactual={};parses=[]\ntry:\n    actual[\"SOURCE_PACKET.original.json\"]=write(ROOT/\"SOURCE_PACKET.original.json\",raw)\n    (ROOT/\"frozen_source\").mkdir(mode=0o700);(ROOT/\"metadata\").mkdir(mode=0o700)\n    for name,text in packet[\"source_files\"].items():\n        if not re.fullmatch(r\"[A-Za-z0-9_]+[.][A-Za-z0-9_]+\",name):raise ValueError(\"source basename\")\n        data=text.encode()\n        if name!=\"SOURCE_MANIFEST.json\" and pin(data)!=mf[\"members\"][name]:raise ValueError(\"source identity\")\n        actual[\"frozen_source/\"+name]=write(ROOT/\"frozen_source\"/name,data)\n        if name.endswith(\".py\"):\n            tree=ast.parse(text,filename=name);compile(tree,name,\"exec\",dont_inherit=True)\n            parses.append({\"name\":name,**pin(data),\"ast_parsed\":True,\"compiled_without_execution\":True})\n    if len(parses)!=14:raise ValueError(\"exact fourteen static parses\")\n    for name,text in packet[\"metadata\"].items():\n        if pathlib.PurePosixPath(name).name!=name or name in (\"\",\".\",\"..\"):raise ValueError(\"metadata basename\")\n        actual[\"metadata/\"+name]=write(ROOT/\"metadata\"/name,text.encode())\n    report={\"schema\":\"natural400.remaining-range-windows-static-preparation.v1\",\"passed\":True,\n        \"source_manifest_sha256\":EXPECTED_MF,\"source_files\":22,\"python_ast_compile\":parses,\n        \"candidate_imports\":0,\"saved_window_audits\":0,\"media_GETs\":0,\"codec_calls\":0,\"model_calls\":0,\n        \"wall_seconds\":time.monotonic()-started}\n    actual[\"STATIC_RESULT.json\"]=write(ROOT/\"STATIC_RESULT.json\",canon(report))\n    mf_out=write(ROOT/\"STATIC_FILE_MANIFEST.json\",canon({\"members\":actual}))\n    members={**actual,\"STATIC_FILE_MANIFEST.json\":mf_out};zpath=ROOT/\"STATIC_SOURCE.original.zip\"\n    with zipfile.ZipFile(zpath,\"x\",compression=zipfile.ZIP_DEFLATED,compresslevel=6) as z:\n        for name in sorted(members):z.writestr(name,(ROOT/name).read_bytes())\n    with zipfile.ZipFile(zpath) as z:\n        if len(z.infolist())!=len(members) or set(z.namelist())!=set(members):raise ValueError(\"archive membership\")\n        for name,expected in members.items():\n            if pin(z.read(name))!=expected:raise ValueError(\"archive SHA/CRC/EOF\")\n    receipt={\"path\":str(zpath),**pin(zpath.read_bytes()),\"members\":len(members),\"all_SHA_CRC_EOF\":True}\n    write(ROOT/\"STATIC_ARCHIVE_RECEIPT.json\",canon(receipt))\n    print(json.dumps({\"source_files\":22,\"ast_compile\":14,\"GETs\":0,\"codecs\":0,\"model_calls\":0,\"archive\":receipt},sort_keys=True),flush=True)\nexcept BaseException as exc:\n    try:write(ROOT/\"STATIC_FAILURE.json\",canon({\"class\":type(exc).__name__,\"message\":str(exc),\n        \"traceback\":traceback.format_exc(),\"actual_files\":actual,\"candidate_calls\":0}))\n    except BaseException:pass\n    raise\n"
+    ],
+    "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-saved-range-window-admission-29c21622-20261226-v2",
+    "env": {
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "idempotency_key": "ndu-remaining-range-windows-source-only-29c21622-20261226-v1",
+    "timeout_seconds": 60,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 536870912,
+    "nice": 15
+  },
+  "actual_static_request_write": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"mode\":384,\"sha256\":\"c1a56ecacb8dc2152cdaf685c7823aae4e8581a02e3caf3c5b44467fd0cb9383\",\"size\":5149,\"version\":\"2050:18533432:5149:1798306442840864419:1798306443176736427\",\"written\":5149}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "normal_start_original": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-I\",\n      \"-B\",\n      \"-c\",\n      \"import ast,hashlib,json,os,pathlib,re,time,traceback,zipfile\\nSOURCE_PACKET=\\\"/home/qian-qi/HeptaRuntimeTasks/ndu-saved-range-window-admission-29c21622-20261226-v2/REMAINING15_SOURCE_PACKET.original.json\\\"\\nPACKET_SHA=\\\"f669ea91c4e76711983cb9761171509e9f6a6d440203a2a9367a51d64e61a419\\\"\\nROOT=pathlib.Path(\\\"/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v1\\\")\\nEXPECTED_MF=\\\"1e300219cab8346011b8b9b7e7f4060bcbebac26a01633e5f389b5adae644ccc\\\"\\ndef pin(raw):return {\\\"bytes\\\":len(raw),\\\"sha256\\\":hashlib.sha256(raw).hexdigest()}\\ndef canon(v):return (json.dumps(v,sort_keys=True,separators=(\\\",\\\",\\\":\\\"),allow_nan=False)+\\\"\\\\n\\\").encode()\\ndef write(path,raw):\\n    fd=os.open(path,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)\\n    try:\\n        view=memoryview(raw)\\n        while view:\\n            n=os.write(fd,view)\\n            if not 0<n<=len(view):raise OSError(\\\"nonprogressing write\\\")\\n            view=view[n:]\\n        os.fsync(fd)\\n    finally:os.close(fd)\\n    if path.read_bytes()!=raw:raise ValueError(\\\"metadata readback differs\\\")\\n    return pin(raw)\\nstarted=time.monotonic()\\nraw=pathlib.Path(SOURCE_PACKET).read_bytes()\\nif len(raw)!=356965 or hashlib.sha256(raw).hexdigest()!=PACKET_SHA:raise ValueError(\\\"actual frozen packet\\\")\\npacket=json.loads(raw)\\nif packet[\\\"owned_root\\\"]!=str(ROOT) or packet[\\\"source_manifest_sha256\\\"]!=EXPECTED_MF:raise ValueError(\\\"owned root/source identity\\\")\\nmf=json.loads(packet[\\\"source_files\\\"][\\\"SOURCE_MANIFEST.json\\\"])\\nif hashlib.sha256(packet[\\\"source_files\\\"][\\\"SOURCE_MANIFEST.json\\\"].encode()).hexdigest()!=EXPECTED_MF:raise ValueError(\\\"manifest SHA\\\")\\nif len(packet[\\\"source_files\\\"])!=22 or set(packet[\\\"source_files\\\"])!=set(mf[\\\"members\\\"])|{\\\"SOURCE_MANIFEST.json\\\"}:raise ValueError(\\\"exact 22 sources\\\")\\nROOT.mkdir(mode=0o700)\\nactual={};parses=[]\\ntry:\\n    actual[\\\"SOURCE_PACKET.original.json\\\"]=write(ROOT/\\\"SOURCE_PACKET.original.json\\\",raw)\\n    (ROOT/\\\"frozen_source\\\").mkdir(mode=0o700);(ROOT/\\\"metadata\\\").mkdir(mode=0o700)\\n    for name,text in packet[\\\"source_files\\\"].items():\\n        if not re.fullmatch(r\\\"[A-Za-z0-9_]+[.][A-Za-z0-9_]+\\\",name):raise ValueError(\\\"source basename\\\")\\n        data=text.encode()\\n        if name!=\\\"SOURCE_MANIFEST.json\\\" and pin(data)!=mf[\\\"members\\\"][name]:raise ValueError(\\\"source identity\\\")\\n        actual[\\\"frozen_source/\\\"+name]=write(ROOT/\\\"frozen_source\\\"/name,data)\\n        if name.endswith(\\\".py\\\"):\\n            tree=ast.parse(text,filename=name);compile(tree,name,\\\"exec\\\",dont_inherit=True)\\n            parses.append({\\\"name\\\":name,**pin(data),\\\"ast_parsed\\\":True,\\\"compiled_without_execution\\\":True})\\n    if len(parses)!=14:raise ValueError(\\\"exact fourteen static parses\\\")\\n    for name,text in packet[\\\"metadata\\\"].items():\\n        if pathlib.PurePosixPath(name).name!=name or name in (\\\"\\\",\\\".\\\",\\\"..\\\"):raise ValueError(\\\"metadata basename\\\")\\n        actual[\\\"metadata/\\\"+name]=write(ROOT/\\\"metadata\\\"/name,text.encode())\\n    report={\\\"schema\\\":\\\"natural400.remaining-range-windows-static-preparation.v1\\\",\\\"passed\\\":True,\\n        \\\"source_manifest_sha256\\\":EXPECTED_MF,\\\"source_files\\\":22,\\\"python_ast_compile\\\":parses,\\n        \\\"candidate_imports\\\":0,\\\"saved_window_audits\\\":0,\\\"media_GETs\\\":0,\\\"codec_calls\\\":0,\\\"model_calls\\\":0,\\n        \\\"wall_seconds\\\":time.monotonic()-started}\\n    actual[\\\"STATIC_RESULT.json\\\"]=write(ROOT/\\\"STATIC_RESULT.json\\\",canon(report))\\n    mf_out=write(ROOT/\\\"STATIC_FILE_MANIFEST.json\\\",canon({\\\"members\\\":actual}))\\n    members={**actual,\\\"STATIC_FILE_MANIFEST.json\\\":mf_out};zpath=ROOT/\\\"STATIC_SOURCE.original.zip\\\"\\n    with zipfile.ZipFile(zpath,\\\"x\\\",compression=zipfile.ZIP_DEFLATED,compresslevel=6) as z:\\n        for name in sorted(members):z.writestr(name,(ROOT/name).read_bytes())\\n    with zipfile.ZipFile(zpath) as z:\\n        if len(z.infolist())!=len(members) or set(z.namelist())!=set(members):raise ValueError(\\\"archive membership\\\")\\n        for name,expected in members.items():\\n            if pin(z.read(name))!=expected:raise ValueError(\\\"archive SHA/CRC/EOF\\\")\\n    receipt={\\\"path\\\":str(zpath),**pin(zpath.read_bytes()),\\\"members\\\":len(members),\\\"all_SHA_CRC_EOF\\\":True}\\n    write(ROOT/\\\"STATIC_ARCHIVE_RECEIPT.json\\\",canon(receipt))\\n    print(json.dumps({\\\"source_files\\\":22,\\\"ast_compile\\\":14,\\\"GETs\\\":0,\\\"codecs\\\":0,\\\"model_calls\\\":0,\\\"archive\\\":receipt},sort_keys=True),flush=True)\\nexcept BaseException as exc:\\n    try:write(ROOT/\\\"STATIC_FAILURE.json\\\",canon({\\\"class\\\":type(exc).__name__,\\\"message\\\":str(exc),\\n        \\\"traceback\\\":traceback.format_exc(),\\\"actual_files\\\":actual,\\\"candidate_calls\\\":0}))\\n    except BaseException:pass\\n    raise\\n\"\n    ],\n    \"created_unix_ms\": 1798306447857,\n    \"cwd\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-saved-range-window-admission-29c21622-20261226-v2\",\n    \"env_keys\": [\n      \"PYTHONDONTWRITEBYTECODE\"\n    ],\n    \"executable\": \"/usr/bin/python3.12\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"desktop\",\n    \"id\": \"1a2b36ac1f1-d253-3201c\",\n    \"idempotency_key\": \"ndu-remaining-range-windows-source-only-29c21622-20261226-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2b36ac1f1-d253-3201c\",\n    \"request_digest\": \"bcb28163b1fe67c85d9aae498462fe265837ef127b88ca4de9a180715682db9f\",\n    \"request_fingerprint\": 13597072490172934088,\n    \"ssh_target\": \"desktop-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2b36ac1f1-d253-3201c\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2b36ac1f1-d253-3201c\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "normal_status_original": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"at_unix_ms\": 1798306453362,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2b36ac1f1-d253-3201c\",\n  \"launch_nonce\": \"6306794fa292c73348bb239b3f803163\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 349,\n      \"stored\": 349\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "normal_logs_original": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2b36ac1f1-d253-3201c\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b2247455473223a20302c202261726368697665223a207b22616c6c5f5348415f4352435f454f46223a20747275652c20226279746573223a203138373032342c20226d656d62657273223a2033312c202270617468223a20222f686f6d652f7169616e2d71692f486570746152756e74696d655461736b732f6e64752d72656d61696e696e672d72616e67652d77696e646f77732d32396332313632322d32303236313232362d76312f5354415449435f534f555243452e6f726967696e616c2e7a6970222c2022736861323536223a202233373731383436356334613938623861303336333234633762623535316132386263386263623637643866666534396631343339663663386636396139336636227d2c20226173745f636f6d70696c65223a2031342c2022636f64656373223a20302c20226d6f64656c5f63616c6c73223a20302c2022736f757263655f66696c6573223a2032327d0a\",\n    \"eof\": true,\n    \"next_offset\": 349,\n    \"offset\": 0,\n    \"size\": 349,\n    \"text\": \"{\\\"GETs\\\": 0, \\\"archive\\\": {\\\"all_SHA_CRC_EOF\\\": true, \\\"bytes\\\": 187024, \\\"members\\\": 31, \\\"path\\\": \\\"/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v1/STATIC_SOURCE.original.zip\\\", \\\"sha256\\\": \\\"37718465c4a98b8a036324c7bb551a28bc8bcb67d8ffe49f1439f6c8f69a93f6\\\"}, \\\"ast_compile\\\": 14, \\\"codecs\\\": 0, \\\"model_calls\\\": 0, \\\"source_files\\\": 22}\\n\"\n  }\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "static_originals": {
+    "STATIC_RESULT.json": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v1/STATIC_RESULT.json",
+      "bytes": 2771,
+      "sha256": "67aa961c52f77e526f8287f893850d938db22250b7cb8e5e66d210000fd8153d",
+      "text": "{\"candidate_imports\":0,\"codec_calls\":0,\"media_GETs\":0,\"model_calls\":0,\"passed\":true,\"python_ast_compile\":[{\"ast_parsed\":true,\"bytes\":5790,\"compiled_without_execution\":true,\"name\":\"fresh_io.py\",\"sha256\":\"cea1eaa283138a7c9ab484730b1b1c0b71fdd79a48beb88e1dac6072dd272ca4\"},{\"ast_parsed\":true,\"bytes\":16844,\"compiled_without_execution\":true,\"name\":\"range_file.py\",\"sha256\":\"7b538183e3d4d5a613fee15b1db92164fb2170ccc782ab908f4055ceadbd0978\"},{\"ast_parsed\":true,\"bytes\":17484,\"compiled_without_execution\":true,\"name\":\"range_resumable.py\",\"sha256\":\"d9f597d8358cb6e2e79c472f908f667354634652c87a2b7a1f90f2d43d6dc6ce\"},{\"ast_parsed\":true,\"bytes\":12716,\"compiled_without_execution\":true,\"name\":\"range_window_once.py\",\"sha256\":\"6276064685082df089d01b5059f503297438152a4229b6e36eef120efa6be1b7\"},{\"ast_parsed\":true,\"bytes\":5439,\"compiled_without_execution\":true,\"name\":\"fresh_private_window.py\",\"sha256\":\"08d4b7b3f43e2276a23738009ece9f19503f038277bb6cce775a52d43bed2dc5\"},{\"ast_parsed\":true,\"bytes\":14647,\"compiled_without_execution\":true,\"name\":\"epic_media_windows.py\",\"sha256\":\"abab7d58aace1dd9906735620c7b22a5beecb873766bf6f6fbfcc325b359e6e0\"},{\"ast_parsed\":true,\"bytes\":7793,\"compiled_without_execution\":true,\"name\":\"neural_media_codecs.py\",\"sha256\":\"434853f1eee07fc0e66006516c7370045c3c4de9a62600c099bacefb773e744f\"},{\"ast_parsed\":true,\"bytes\":7917,\"compiled_without_execution\":true,\"name\":\"codec_probe.py\",\"sha256\":\"974005af72026e5fea5de4f528d1e381d9d0dbd249a3c89382d9222748f22eb8\"},{\"ast_parsed\":true,\"bytes\":10154,\"compiled_without_execution\":true,\"name\":\"range_cohort_runtime.py\",\"sha256\":\"3d61b750da8604114504470cbb28ce80e9039ce4cbb947c8538c4691597e65a8\"},{\"ast_parsed\":true,\"bytes\":10895,\"compiled_without_execution\":true,\"name\":\"range_cohort_inputs.py\",\"sha256\":\"09ba7ce6e548503ccb7f363d6ed917319c4ae0adfa3be0278433f7934bab68d0\"},{\"ast_parsed\":true,\"bytes\":6201,\"compiled_without_execution\":true,\"name\":\"range_cohort_window.py\",\"sha256\":\"5656e1bc560661f5562c6c8edc6baa4794f58d1929a9f803c229886cb3a262a0\"},{\"ast_parsed\":true,\"bytes\":10419,\"compiled_without_execution\":true,\"name\":\"range_cohort_capture.py\",\"sha256\":\"a530b22ce9d89a338ed001434baaa08b67b6c6c5f67f50fbcf6f202d84d7444c\"},{\"ast_parsed\":true,\"bytes\":13333,\"compiled_without_execution\":true,\"name\":\"range_cohort_validate.py\",\"sha256\":\"c89e9ad8df9bb3829cd6a9c449e850e0199636a2b21a4b9c11f82b190ab12cad\"},{\"ast_parsed\":true,\"bytes\":15907,\"compiled_without_execution\":true,\"name\":\"run_cohort_window.py\",\"sha256\":\"c78b8c917c7a67e69cdff48ae7a4c91023695ab86358d185b19af15fee599e21\"}],\"saved_window_audits\":0,\"schema\":\"natural400.remaining-range-windows-static-preparation.v1\",\"source_files\":22,\"source_manifest_sha256\":\"1e300219cab8346011b8b9b7e7f4060bcbebac26a01633e5f389b5adae644ccc\",\"wall_seconds\":2.6947734050008876}\n"
+    },
+    "STATIC_FILE_MANIFEST.json": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v1/STATIC_FILE_MANIFEST.json",
+      "bytes": 3850,
+      "sha256": "bf23623ff5e42ecf7c458a7bef844f87372c601a0fb7d19cc296f19086731ade",
+      "text": "{\"members\":{\"SOURCE_PACKET.original.json\":{\"bytes\":356965,\"sha256\":\"f669ea91c4e76711983cb9761171509e9f6a6d440203a2a9367a51d64e61a419\"},\"STATIC_RESULT.json\":{\"bytes\":2771,\"sha256\":\"67aa961c52f77e526f8287f893850d938db22250b7cb8e5e66d210000fd8153d\"},\"frozen_source/CODEC_INPUT_original.json\":{\"bytes\":3557,\"sha256\":\"d4adf0398587b561b6cd8d18f4f15bf7d2d574463536cdba2e4e54231eed3a2a\"},\"frozen_source/CODEC_INSTALL_PLAN.json\":{\"bytes\":2651,\"sha256\":\"f2fa1b393393a0aa8d7ba8f90563b7a12a895c1e7c91dcc1486eaa8586edb17b\"},\"frozen_source/EXECUTION_PLAN.json\":{\"bytes\":4790,\"sha256\":\"ff0ad4c5b357d77a60c206f52ee351eb889f57dcdc313540192f4f71015feec8\"},\"frozen_source/HEAD_RESULT_original.json\":{\"bytes\":26050,\"sha256\":\"eefa02865ecf5836e93c95e5a11bf3474803116e7884656e670bc21eb55a64ba\"},\"frozen_source/NATIVE_EXTENSION.json\":{\"bytes\":2552,\"sha256\":\"38d903a857382e46a8f542111f4f471fca8a1869b62c3706d88c872860f3a672\"},\"frozen_source/PROTOCOL.json\":{\"bytes\":5402,\"sha256\":\"7008d60c047647f430151010e8203e36d114bf094b27f01d00ae92f0d4d6fa12\"},\"frozen_source/SELECTED_METADATA.json\":{\"bytes\":8351,\"sha256\":\"7ac4267dbccc592657a3f93e8b77fca90a30f05eae28b03c2713921a160ad76b\"},\"frozen_source/SOURCE_MANIFEST.json\":{\"bytes\":3056,\"sha256\":\"1e300219cab8346011b8b9b7e7f4060bcbebac26a01633e5f389b5adae644ccc\"},\"frozen_source/codec_probe.py\":{\"bytes\":7917,\"sha256\":\"974005af72026e5fea5de4f528d1e381d9d0dbd249a3c89382d9222748f22eb8\"},\"frozen_source/epic_media_windows.py\":{\"bytes\":14647,\"sha256\":\"abab7d58aace1dd9906735620c7b22a5beecb873766bf6f6fbfcc325b359e6e0\"},\"frozen_source/fresh_io.py\":{\"bytes\":5790,\"sha256\":\"cea1eaa283138a7c9ab484730b1b1c0b71fdd79a48beb88e1dac6072dd272ca4\"},\"frozen_source/fresh_private_window.py\":{\"bytes\":5439,\"sha256\":\"08d4b7b3f43e2276a23738009ece9f19503f038277bb6cce775a52d43bed2dc5\"},\"frozen_source/neural_media_codecs.py\":{\"bytes\":7793,\"sha256\":\"434853f1eee07fc0e66006516c7370045c3c4de9a62600c099bacefb773e744f\"},\"frozen_source/range_cohort_capture.py\":{\"bytes\":10419,\"sha256\":\"a530b22ce9d89a338ed001434baaa08b67b6c6c5f67f50fbcf6f202d84d7444c\"},\"frozen_source/range_cohort_inputs.py\":{\"bytes\":10895,\"sha256\":\"09ba7ce6e548503ccb7f363d6ed917319c4ae0adfa3be0278433f7934bab68d0\"},\"frozen_source/range_cohort_runtime.py\":{\"bytes\":10154,\"sha256\":\"3d61b750da8604114504470cbb28ce80e9039ce4cbb947c8538c4691597e65a8\"},\"frozen_source/range_cohort_validate.py\":{\"bytes\":13333,\"sha256\":\"c89e9ad8df9bb3829cd6a9c449e850e0199636a2b21a4b9c11f82b190ab12cad\"},\"frozen_source/range_cohort_window.py\":{\"bytes\":6201,\"sha256\":\"5656e1bc560661f5562c6c8edc6baa4794f58d1929a9f803c229886cb3a262a0\"},\"frozen_source/range_file.py\":{\"bytes\":16844,\"sha256\":\"7b538183e3d4d5a613fee15b1db92164fb2170ccc782ab908f4055ceadbd0978\"},\"frozen_source/range_resumable.py\":{\"bytes\":17484,\"sha256\":\"d9f597d8358cb6e2e79c472f908f667354634652c87a2b7a1f90f2d43d6dc6ce\"},\"frozen_source/range_window_once.py\":{\"bytes\":12716,\"sha256\":\"6276064685082df089d01b5059f503297438152a4229b6e36eef120efa6be1b7\"},\"frozen_source/run_cohort_window.py\":{\"bytes\":15907,\"sha256\":\"c78b8c917c7a67e69cdff48ae7a4c91023695ab86358d185b19af15fee599e21\"},\"metadata/MINIMAL_REUSE.patch\":{\"bytes\":79318,\"sha256\":\"8da0804776da23aa9598db3c738e933407551c4c6da7cfb35c604c5ec2e6e551\"},\"metadata/NORMAL_START_templates.json\":{\"bytes\":25659,\"sha256\":\"1c053d49dfc341515b6087d8db57d410d1e82226cb910b11d6f859f52a52af3f\"},\"metadata/PUBLICATION.template.json\":{\"bytes\":3474,\"sha256\":\"35107fe39c2641e8aa307f6eb67bef579ebe3dd2d4e20cfa0dd11bb30bd689bd\"},\"metadata/ROOT_INPUT_BINDING.template.json\":{\"bytes\":5625,\"sha256\":\"b5820932d1c109e7af9b2732b1c130d7b0b1941218266a4c1426ad5f2097c90a\"},\"metadata/RUN_REMAINING_WINDOWS.md\":{\"bytes\":3984,\"sha256\":\"8500f803509293f4d1cda3466c32863f81f20c584ce3d62f91b09e37f8337b77\"},\"metadata/STATIC_REUSE_REVIEW.json\":{\"bytes\":4680,\"sha256\":\"8017384adc0ac7951f83bee5128fa8f1599a2d5264034dbcb189f75aacf63d76\"}}}\n"
+    },
+    "STATIC_ARCHIVE_RECEIPT.json": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v1/STATIC_ARCHIVE_RECEIPT.json",
+      "bytes": 246,
+      "sha256": "857114e12ac6f320f58bca3ded6a6ccf6b0ddac073167cfdca2dcdc9e6b56d78",
+      "text": "{\"all_SHA_CRC_EOF\":true,\"bytes\":187024,\"members\":31,\"path\":\"/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v1/STATIC_SOURCE.original.zip\",\"sha256\":\"37718465c4a98b8a036324c7bb551a28bc8bcb67d8ffe49f1439f6c8f69a93f6\"}\n"
+    },
+    "frozen_source/SOURCE_MANIFEST.json": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v1/frozen_source/SOURCE_MANIFEST.json",
+      "bytes": 3056,
+      "sha256": "1e300219cab8346011b8b9b7e7f4060bcbebac26a01633e5f389b5adae644ccc",
+      "text": "{\n  \"schema\": \"natural400.remaining-range-window-source.v1\",\n  \"members\": {\n    \"fresh_io.py\": {\n      \"bytes\": 5790,\n      \"sha256\": \"cea1eaa283138a7c9ab484730b1b1c0b71fdd79a48beb88e1dac6072dd272ca4\"\n    },\n    \"range_file.py\": {\n      \"bytes\": 16844,\n      \"sha256\": \"7b538183e3d4d5a613fee15b1db92164fb2170ccc782ab908f4055ceadbd0978\"\n    },\n    \"range_resumable.py\": {\n      \"bytes\": 17484,\n      \"sha256\": \"d9f597d8358cb6e2e79c472f908f667354634652c87a2b7a1f90f2d43d6dc6ce\"\n    },\n    \"range_window_once.py\": {\n      \"bytes\": 12716,\n      \"sha256\": \"6276064685082df089d01b5059f503297438152a4229b6e36eef120efa6be1b7\"\n    },\n    \"fresh_private_window.py\": {\n      \"bytes\": 5439,\n      \"sha256\": \"08d4b7b3f43e2276a23738009ece9f19503f038277bb6cce775a52d43bed2dc5\"\n    },\n    \"epic_media_windows.py\": {\n      \"bytes\": 14647,\n      \"sha256\": \"abab7d58aace1dd9906735620c7b22a5beecb873766bf6f6fbfcc325b359e6e0\"\n    },\n    \"neural_media_codecs.py\": {\n      \"bytes\": 7793,\n      \"sha256\": \"434853f1eee07fc0e66006516c7370045c3c4de9a62600c099bacefb773e744f\"\n    },\n    \"codec_probe.py\": {\n      \"bytes\": 7917,\n      \"sha256\": \"974005af72026e5fea5de4f528d1e381d9d0dbd249a3c89382d9222748f22eb8\"\n    },\n    \"CODEC_INSTALL_PLAN.json\": {\n      \"bytes\": 2651,\n      \"sha256\": \"f2fa1b393393a0aa8d7ba8f90563b7a12a895c1e7c91dcc1486eaa8586edb17b\"\n    },\n    \"SELECTED_METADATA.json\": {\n      \"bytes\": 8351,\n      \"sha256\": \"7ac4267dbccc592657a3f93e8b77fca90a30f05eae28b03c2713921a160ad76b\"\n    },\n    \"HEAD_RESULT_original.json\": {\n      \"bytes\": 26050,\n      \"sha256\": \"eefa02865ecf5836e93c95e5a11bf3474803116e7884656e670bc21eb55a64ba\"\n    },\n    \"CODEC_INPUT_original.json\": {\n      \"bytes\": 3557,\n      \"sha256\": \"d4adf0398587b561b6cd8d18f4f15bf7d2d574463536cdba2e4e54231eed3a2a\"\n    },\n    \"NATIVE_EXTENSION.json\": {\n      \"bytes\": 2552,\n      \"sha256\": \"38d903a857382e46a8f542111f4f471fca8a1869b62c3706d88c872860f3a672\"\n    },\n    \"range_cohort_runtime.py\": {\n      \"bytes\": 10154,\n      \"sha256\": \"3d61b750da8604114504470cbb28ce80e9039ce4cbb947c8538c4691597e65a8\"\n    },\n    \"range_cohort_inputs.py\": {\n      \"bytes\": 10895,\n      \"sha256\": \"09ba7ce6e548503ccb7f363d6ed917319c4ae0adfa3be0278433f7934bab68d0\"\n    },\n    \"range_cohort_window.py\": {\n      \"bytes\": 6201,\n      \"sha256\": \"5656e1bc560661f5562c6c8edc6baa4794f58d1929a9f803c229886cb3a262a0\"\n    },\n    \"range_cohort_capture.py\": {\n      \"bytes\": 10419,\n      \"sha256\": \"a530b22ce9d89a338ed001434baaa08b67b6c6c5f67f50fbcf6f202d84d7444c\"\n    },\n    \"range_cohort_validate.py\": {\n      \"bytes\": 13333,\n      \"sha256\": \"c89e9ad8df9bb3829cd6a9c449e850e0199636a2b21a4b9c11f82b190ab12cad\"\n    },\n    \"run_cohort_window.py\": {\n      \"bytes\": 15907,\n      \"sha256\": \"c78b8c917c7a67e69cdff48ae7a4c91023695ab86358d185b19af15fee599e21\"\n    },\n    \"EXECUTION_PLAN.json\": {\n      \"bytes\": 4790,\n      \"sha256\": \"ff0ad4c5b357d77a60c206f52ee351eb889f57dcdc313540192f4f71015feec8\"\n    },\n    \"PROTOCOL.json\": {\n      \"bytes\": 5402,\n      \"sha256\": \"7008d60c047647f430151010e8203e36d114bf094b27f01d00ae92f0d4d6fa12\"\n    }\n  }\n}\n"
+    }
+  },
+  "archive": {
+    "all_SHA_CRC_EOF": true,
+    "bytes": 187024,
+    "members": 31,
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v1/STATIC_SOURCE.original.zip",
+    "sha256": "37718465c4a98b8a036324c7bb551a28bc8bcb67d8ffe49f1439f6c8f69a93f6"
+  },
+  "archive_file_info_original": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"metadata\":{\"acl_sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"gid\":1000,\"link_count\":1,\"metadata_platform\":\"linux\",\"mode\":384,\"uid\":1000,\"xattr_names\":[],\"xattr_sha256\":{}},\"mode\":384,\"path\":\"/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v1/STATIC_SOURCE.original.zip\",\"sha256\":\"37718465c4a98b8a036324c7bb551a28bc8bcb67d8ffe49f1439f6c8f69a93f6\",\"size\":187024,\"version\":\"2050:18533861:187024:1798306453163421030:1798306453163421030\"}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "metadata_files": [
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v1/metadata/PUBLICATION.template.json",
+      "bytes": 3474,
+      "sha256": "35107fe39c2641e8aa307f6eb67bef579ebe3dd2d4e20cfa0dd11bb30bd689bd"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v1/metadata/ROOT_INPUT_BINDING.template.json",
+      "bytes": 5625,
+      "sha256": "b5820932d1c109e7af9b2732b1c130d7b0b1941218266a4c1426ad5f2097c90a"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v1/metadata/NORMAL_START_templates.json",
+      "bytes": 25659,
+      "sha256": "1c053d49dfc341515b6087d8db57d410d1e82226cb910b11d6f859f52a52af3f"
+    }
+  ],
+  "first_normal_template": {
+    "host": "desktop",
+    "executable": "/home/qian-qi/HeptaRuntimeTasks/ndu-minimal-codec-environment-29c21622-20261226-v2/first_build_v2/venv/bin/python3.12",
+    "args": [
+      "-I",
+      "-B",
+      "/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v1/frozen_source/run_cohort_window.py",
+      "--role",
+      "window",
+      "--source",
+      "/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v1/frozen_source",
+      "--source-manifest-sha256",
+      "1e300219cab8346011b8b9b7e7f4060bcbebac26a01633e5f389b5adae644ccc",
+      "--publication",
+      "/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v1/ROOT_ACTUAL_PUBLICATION.json",
+      "--publication-sha256",
+      "ACTUAL_PUBLICATION_SHA256",
+      "--published-commit",
+      "ACTUAL_PUBLISHED_COMMIT",
+      "--input-binding",
+      "/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v1/ROOT_INPUT_BINDING.json",
+      "--input-binding-sha256",
+      "ACTUAL_INPUT_BINDING_SHA256",
+      "--selection-index",
+      "1",
+      "--output",
+      "/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v1/first_window_01_v1"
+    ],
+    "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v1",
+    "env": {
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1"
+    },
+    "idempotency_key": "ndu-original-range-window-01-29c21622-20261226-v1",
+    "timeout_seconds": 1140,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 2684354560,
+    "nice": 15
+  },
+  "publication_template": {
+    "schema": "natural400.remaining-range-window-publication.v1",
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "commit": "ACTUAL_PUBLISHED_COMMIT",
+    "tree": "ACTUAL_PUBLISHED_TREE",
+    "source_manifest_sha256": "1e300219cab8346011b8b9b7e7f4060bcbebac26a01633e5f389b5adae644ccc",
+    "all_source_paths_verified": false,
+    "source_files": {
+      "fresh_io.py": {
+        "bytes": 5790,
+        "sha256": "cea1eaa283138a7c9ab484730b1b1c0b71fdd79a48beb88e1dac6072dd272ca4"
+      },
+      "range_file.py": {
+        "bytes": 16844,
+        "sha256": "7b538183e3d4d5a613fee15b1db92164fb2170ccc782ab908f4055ceadbd0978"
+      },
+      "range_resumable.py": {
+        "bytes": 17484,
+        "sha256": "d9f597d8358cb6e2e79c472f908f667354634652c87a2b7a1f90f2d43d6dc6ce"
+      },
+      "range_window_once.py": {
+        "bytes": 12716,
+        "sha256": "6276064685082df089d01b5059f503297438152a4229b6e36eef120efa6be1b7"
+      },
+      "fresh_private_window.py": {
+        "bytes": 5439,
+        "sha256": "08d4b7b3f43e2276a23738009ece9f19503f038277bb6cce775a52d43bed2dc5"
+      },
+      "epic_media_windows.py": {
+        "bytes": 14647,
+        "sha256": "abab7d58aace1dd9906735620c7b22a5beecb873766bf6f6fbfcc325b359e6e0"
+      },
+      "neural_media_codecs.py": {
+        "bytes": 7793,
+        "sha256": "434853f1eee07fc0e66006516c7370045c3c4de9a62600c099bacefb773e744f"
+      },
+      "codec_probe.py": {
+        "bytes": 7917,
+        "sha256": "974005af72026e5fea5de4f528d1e381d9d0dbd249a3c89382d9222748f22eb8"
+      },
+      "CODEC_INSTALL_PLAN.json": {
+        "bytes": 2651,
+        "sha256": "f2fa1b393393a0aa8d7ba8f90563b7a12a895c1e7c91dcc1486eaa8586edb17b"
+      },
+      "SELECTED_METADATA.json": {
+        "bytes": 8351,
+        "sha256": "7ac4267dbccc592657a3f93e8b77fca90a30f05eae28b03c2713921a160ad76b"
+      },
+      "HEAD_RESULT_original.json": {
+        "bytes": 26050,
+        "sha256": "eefa02865ecf5836e93c95e5a11bf3474803116e7884656e670bc21eb55a64ba"
+      },
+      "CODEC_INPUT_original.json": {
+        "bytes": 3557,
+        "sha256": "d4adf0398587b561b6cd8d18f4f15bf7d2d574463536cdba2e4e54231eed3a2a"
+      },
+      "NATIVE_EXTENSION.json": {
+        "bytes": 2552,
+        "sha256": "38d903a857382e46a8f542111f4f471fca8a1869b62c3706d88c872860f3a672"
+      },
+      "range_cohort_runtime.py": {
+        "bytes": 10154,
+        "sha256": "3d61b750da8604114504470cbb28ce80e9039ce4cbb947c8538c4691597e65a8"
+      },
+      "range_cohort_inputs.py": {
+        "bytes": 10895,
+        "sha256": "09ba7ce6e548503ccb7f363d6ed917319c4ae0adfa3be0278433f7934bab68d0"
+      },
+      "range_cohort_window.py": {
+        "bytes": 6201,
+        "sha256": "5656e1bc560661f5562c6c8edc6baa4794f58d1929a9f803c229886cb3a262a0"
+      },
+      "range_cohort_capture.py": {
+        "bytes": 10419,
+        "sha256": "a530b22ce9d89a338ed001434baaa08b67b6c6c5f67f50fbcf6f202d84d7444c"
+      },
+      "range_cohort_validate.py": {
+        "bytes": 13333,
+        "sha256": "c89e9ad8df9bb3829cd6a9c449e850e0199636a2b21a4b9c11f82b190ab12cad"
+      },
+      "run_cohort_window.py": {
+        "bytes": 15907,
+        "sha256": "c78b8c917c7a67e69cdff48ae7a4c91023695ab86358d185b19af15fee599e21"
+      },
+      "EXECUTION_PLAN.json": {
+        "bytes": 4790,
+        "sha256": "ff0ad4c5b357d77a60c206f52ee351eb889f57dcdc313540192f4f71015feec8"
+      },
+      "PROTOCOL.json": {
+        "bytes": 5402,
+        "sha256": "7008d60c047647f430151010e8203e36d114bf094b27f01d00ae92f0d4d6fa12"
+      },
+      "SOURCE_MANIFEST.json": {
+        "bytes": 3056,
+        "sha256": "1e300219cab8346011b8b9b7e7f4060bcbebac26a01633e5f389b5adae644ccc"
+      }
+    }
+  },
+  "actual_science_counts": {
+    "media_GETs": 0,
+    "codec_calls": 0,
+    "model_calls": 0,
+    "candidate_imports": 0,
+    "saved_window_audits": 0
+  },
+  "runtime_reconnection": {
+    "memory_store_replaced_before_static_start": true,
+    "packet_external_SHA_preserved": true,
+    "unknown_request_write_was_checked_absent": true,
+    "normal_static_started_once": true,
+    "read_originals": [
+      {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "remote helper on desktop-ts failed with 1\nstdout:\n\nstderr:\nFileNotFoundError: [Errno 2] No such file or directory: 'REMAINING15_STATIC_REQUEST.original.json'"
+            }
+          ],
+          "structuredContent": {
+            "error_code": "INVALID_ARGUMENT"
+          },
+          "isError": true
+        }
+      },
+      {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"metadata\":{\"acl_sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"gid\":1000,\"link_count\":1,\"metadata_platform\":\"linux\",\"mode\":384,\"uid\":1000,\"xattr_names\":[],\"xattr_sha256\":{}},\"mode\":384,\"path\":\"/home/qian-qi/HeptaRuntimeTasks/ndu-saved-range-window-admission-29c21622-20261226-v2/REMAINING15_SOURCE_PACKET.original.json\",\"sha256\":\"f669ea91c4e76711983cb9761171509e9f6a6d440203a2a9367a51d64e61a419\",\"size\":356965,\"version\":\"2050:18533002:356965:1798306387191278548:1798306387321499714\"}"
+            }
+          ],
+          "structuredContent": null,
+          "isError": false
+        }
+      }
+    ]
+  },
+  "scope": [
+    "Original remaining indices 1 through 15; fixed HEAD and already retained tuple16 selector, no reselection.",
+    "At most two independent jobs, first known failure stops new starts; active peer only observed to its terminal. Each fixed key/output create-only.",
+    "Exact prior first-window actual successful saved-data producer remains separate from original FAILED Range V2 and FAILED readback V1.",
+    "One successful new window requires 29 captures, 2 containers, 8 codec returns; all15 planned435/30/120, actual remains zero.",
+    "New three-file system native domain is explicit; old70/buildMF unchanged. Fragment HTTPS/ETag/206 only; complete original MP4 MD5 unverified."
+  ],
+  "consumer_remaining": [
+    "A separate exact16 ordinal/payload/commitment producer aggregator after all original window operations actually pass.",
+    "Explicit new producer admission into old unchanged fresh_encode core, complete encoder/model environment gate, fixed64 encoder forwards.",
+    "Three complete arms of generation retained before first private target score. No current claim of16-sample model execution, natural quality, or generalization."
+  ],
+  "execution_gate": "Root full source review, actual Git publication receipt for all22 source files, actual authorized ROOT_INPUT_BINDING, then fill only3identity placeholders of each fixed normal template. No remaining media job started."
+}

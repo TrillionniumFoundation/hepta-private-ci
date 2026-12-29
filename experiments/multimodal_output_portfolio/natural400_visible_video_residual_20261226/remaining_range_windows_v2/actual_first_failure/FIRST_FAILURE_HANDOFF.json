@@ -1,0 +1,711 @@
+{
+  "schema": "natural400.remaining-window-v2-first-failure-handoff.v1",
+  "status": "FAILED_PRESERVED_NO_LATER_START",
+  "host": "desktop",
+  "source_commit": "deda38c257be66a4b2c69d71fc6b69e4574e7530",
+  "source_manifest_sha256": "5602a183c2480a4b0d1fcf18150d2e8b5327d78a696ce69ab5918a37299c76b1",
+  "index": 1,
+  "episode_id": "P30_113",
+  "job_id": "1a2b39076b3-d253-32742",
+  "idempotency_key": "ndu-original-range-window-01-29c21622-20261226-v2",
+  "started_v2_indices": [
+    1
+  ],
+  "never_started_v2_indices": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "all_prior_failures_unchanged": true,
+  "normal_terminal": {
+    "at_unix_ms": 1798309241631,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 1,
+    "job_id": "1a2b39076b3-d253-32742",
+    "launch_nonce": "0e05abe387dfc5d9636447f261f8b95f",
+    "log_bytes": {
+      "stderr": {
+        "seen": 1282,
+        "stored": 1282
+      },
+      "stdout": {
+        "seen": 0,
+        "stored": 0
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "failed",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "normal_complete_logs": {
+    "audit_recorded": true,
+    "job_id": "1a2b39076b3-d253-32742",
+    "stderr": {
+      "bytes_hex": "54726163656261636b20286d6f737420726563656e742063616c6c206c617374293a0a202046696c6520222f686f6d652f7169616e2d71692f486570746152756e74696d655461736b732f6e64752d72656d61696e696e672d72616e67652d77696e646f77732d32396332313632322d32303236313232362d76322f66726f7a656e5f736f757263652f72756e5f636f686f72745f77696e646f772e7079222c206c696e65203237302c20696e203c6d6f64756c653e0a202020206966205f5f6e616d655f5f3d3d225f5f6d61696e5f5f223a72616973652053797374656d45786974286d61696e2829290a2020202020202020202020202020202020202020202020202020202020202020202020202020202020202020205e5e5e5e5e5e0a202046696c6520222f686f6d652f7169616e2d71692f486570746152756e74696d655461736b732f6e64752d72656d61696e696e672d72616e67652d77696e646f77732d32396332313632322d32303236313232362d76322f66726f7a656e5f736f757263652f72756e5f636f686f72745f77696e646f772e7079222c206c696e65203236392c20696e206d61696e0a2020202072657475726e206368696c6428617267732c6f726967696e616c732c696f2c7075625f7261772c7075622c62696e64696e675f7261772920696620617267732e6368696c6420656c7365206f7574657228617267732c6f726967696e616c732c696f2c7075625f7261772c7075622c62696e64696e675f726177290a202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020205e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e0a202046696c6520222f686f6d652f7169616e2d71692f486570746152756e74696d655461736b732f6e64752d72656d61696e696e672d72616e67652d77696e646f77732d32396332313632322d32303236313232362d76322f66726f7a656e5f736f757263652f72756e5f636f686f72745f77696e646f772e7079222c206c696e65203235322c20696e206f757465720a202020206966207072696d617279206973206e6f74204e6f6e653a7261697365207072696d6172790a2020202020202020202020202020202020202020202020202020205e5e5e5e5e5e5e5e5e5e5e5e5e0a202046696c6520222f686f6d652f7169616e2d71692f486570746152756e74696d655461736b732f6e64752d72656d61696e696e672d72616e67652d77696e646f77732d32396332313632322d32303236313232362d76322f66726f7a656e5f736f757263652f72756e5f636f686f72745f77696e646f772e7079222c206c696e65203232362c20696e206f757465720a202020206966206b696c6c6564206f7220636f6465213d303a72616973652052756e74696d654572726f7228224f726967696e616c206669727374206368696c6420646964206e6f7420636f6d706c65746522290a202020202020202020202020202020202020202020202020205e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e0a52756e74696d654572726f723a204f726967696e616c206669727374206368696c6420646964206e6f7420636f6d706c6574650a",
+      "eof": true,
+      "next_offset": 1282,
+      "offset": 0,
+      "size": 1282,
+      "text": "Traceback (most recent call last):\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v2/frozen_source/run_cohort_window.py\", line 270, in <module>\n    if __name__==\"__main__\":raise SystemExit(main())\n                                             ^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v2/frozen_source/run_cohort_window.py\", line 269, in main\n    return child(args,originals,io,pub_raw,pub,binding_raw) if args.child else outer(args,originals,io,pub_raw,pub,binding_raw)\n                                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v2/frozen_source/run_cohort_window.py\", line 252, in outer\n    if primary is not None:raise primary\n                           ^^^^^^^^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v2/frozen_source/run_cohort_window.py\", line 226, in outer\n    if killed or code!=0:raise RuntimeError(\"Original first child did not complete\")\n                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: Original first child did not complete\n"
+    },
+    "stdout": {
+      "bytes_hex": "",
+      "eof": true,
+      "next_offset": 0,
+      "offset": 0,
+      "size": 0,
+      "text": ""
+    }
+  },
+  "original_bundle": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v2/WINDOW_01_FIRST_FAILURE_ORIGINALS.json",
+    "bytes": 179009,
+    "sha256": "421d6077b47538133601e66ba62cc5297be56292e595af052f29a0f2463cf026"
+  },
+  "final_normal_file": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v2/NORMAL_TERMINAL_AND_LOGS_01.original.json",
+    "bytes": 5435,
+    "sha256": "05860285595196f4ebfcc4d247952b62bad447523c84dd144ea63cc8ec94ca17"
+  },
+  "original_files": {
+    "PROCESS.json": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v2/first_window_01_v2/PROCESS.json",
+      "bytes": 1527,
+      "sha256": "cff881283a7f9bb82f884b769a01d6fb4e7788d10aace258571bcd26fbcfcd37"
+    },
+    "OUTER_RESULT.json": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v2/first_window_01_v2/OUTER_RESULT.json",
+      "bytes": 153,
+      "sha256": "142dd450a82a7df3b2463e89237fb77abe65d5915c220f34a5b16b877b23755e"
+    },
+    "OUTER_FAILURE.json": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v2/first_window_01_v2/OUTER_FAILURE.json",
+      "bytes": 2039,
+      "sha256": "598f3f8d2ae964e39ef5f413c0c227a78b51e3bab194e71cb63a88cc4f9baec0"
+    },
+    "ARCHIVE_RECEIPT.json": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v2/first_window_01_v2/ARCHIVE_RECEIPT.json",
+      "bytes": 294,
+      "sha256": "fcd660dabac673ae11666f11f6504f12b7a779e33ff5503b9a6563c27d01d685"
+    },
+    "stderr.original": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v2/first_window_01_v2/stderr.original",
+      "bytes": 6838,
+      "sha256": "06eeb295833165607d451bb946190ad9d44f5f8fe4df15c6fe5989d922e83626"
+    },
+    "science/FAILURE.json": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v2/first_window_01_v2/science/FAILURE.json",
+      "bytes": 6203,
+      "sha256": "904e1e43bec585158abd05ffe1f7de37852c0e702b361968e9277c8244643c97"
+    },
+    "science/CHILD_RESULT.json": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v2/first_window_01_v2/science/CHILD_RESULT.json",
+      "bytes": 216,
+      "sha256": "f39a2e3029a16d6d8cf88ceb73fdbd9900824257f1b33137b3484cd00f5a0666"
+    },
+    "science/SOURCE_AFTER.json": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v2/first_window_01_v2/science/SOURCE_AFTER.json",
+      "bytes": 2782,
+      "sha256": "01d47e5276e7b3cd26e12be47f8c5d527e3435c1aa74220ef4568f56ae886845"
+    },
+    "science/window/ACTUAL_PREFIX.json": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v2/first_window_01_v2/science/window/ACTUAL_PREFIX.json",
+      "bytes": 10524,
+      "sha256": "de0ccc873eb76bfd9a91704f1a17b67c4b5a52a477c94b0232ee70ac0a7b499d"
+    },
+    "science/window/PROCESS.json": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v2/first_window_01_v2/science/window/PROCESS.json",
+      "bytes": 23620,
+      "sha256": "2f9d0eee6414930cfb2ff9366122ab73c2c3e7076d42e6c52a5db32500f1ea1d"
+    },
+    "science/window/OUTPUT_INDEX.json": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v2/first_window_01_v2/science/window/OUTPUT_INDEX.json",
+      "bytes": 23537,
+      "sha256": "1936e9115e5d8dcd4a4bfffb925406256860e5ebbf4824655a817fc3cb1bc942"
+    },
+    "FILE_MANIFEST.json": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v2/first_window_01_v2/FILE_MANIFEST.json",
+      "bytes": 29487,
+      "sha256": "43d6965c462c02a4b9610a46ad0a5ae94e0a7107b6e1f202e56bdc6643325aac"
+    }
+  },
+  "original_process": {
+    "command": [
+      "/home/qian-qi/HeptaRuntimeTasks/ndu-minimal-codec-environment-29c21622-20261226-v2/first_build_v2/venv/bin/python3.12",
+      "-I",
+      "-B",
+      "/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v2/first_window_01_v2/source/run_cohort_window.py",
+      "--child",
+      "--role",
+      "window",
+      "--source",
+      "/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v2/first_window_01_v2/source",
+      "--source-manifest-sha256",
+      "5602a183c2480a4b0d1fcf18150d2e8b5327d78a696ce69ab5918a37299c76b1",
+      "--publication",
+      "/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v2/first_window_01_v2/PUBLICATION.original.json",
+      "--publication-sha256",
+      "3d53c75cddd84eee813615ec1419c12d9974a0571d546dabf10c2dfcc4aa90e8",
+      "--published-commit",
+      "deda38c257be66a4b2c69d71fc6b69e4574e7530",
+      "--input-binding",
+      "/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v2/first_window_01_v2/INPUT_BINDING.original.json",
+      "--input-binding-sha256",
+      "068cb1220e5ae552332f4074901d343a7a9fda41daf777e51f3b1a68ee87959d",
+      "--selection-index",
+      "1",
+      "--output",
+      "/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v2/first_window_01_v2/science"
+    ],
+    "exit_code": 1,
+    "normal_operator_complete_durable_exit0_separately_required": true,
+    "stderr": {
+      "bytes": 6838,
+      "sha256": "06eeb295833165607d451bb946190ad9d44f5f8fe4df15c6fe5989d922e83626"
+    },
+    "stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "timed_out": false,
+    "wall_seconds": 315.5908386279989
+  },
+  "original_child_result": {
+    "complete_window_returned": false,
+    "error": {
+      "class": "URLError",
+      "message": "<urlopen error [Errno -3] Temporary failure in name resolution>"
+    },
+    "new_encoder_calls": 0,
+    "new_model_calls": 0,
+    "new_pure_calls": 0,
+    "passed": false
+  },
+  "actual_counts": {
+    "imported_complete_bytes": 5464661,
+    "new_GET_attempts": 3,
+    "new_HTTP_206_returns": 2,
+    "new_HTTP_EOF_returns": 1,
+    "new_reconnects": 1,
+    "new_network_retained_bytes": 1507328,
+    "complete_blocks": 7,
+    "complete_bytes": 6513237,
+    "strict_partial_bytes": 458752,
+    "retained_distinct_source_bytes": 6971989,
+    "next_missing_offset": 13041664,
+    "remaining_current_block_bytes": 589824,
+    "new_container_opens": 1,
+    "new_codec_decodes": 0,
+    "complete_extracts": 0,
+    "partial_decoder_packet_frame_counts": null,
+    "last_open_remote_effect_unknown": true,
+    "post_failure_v2_starts": 0
+  },
+  "actual_failure": {
+    "first_new_request": "block11 at11534336, complete1MiB/206/EOF",
+    "second_new_request": "block12 at12582912, 458752bytes retained before60s read timeout",
+    "authorized_in_version_reconnect": "Original2s backoff actually returned2.000095258s; only1 reconnect used.",
+    "terminal": "URLError(socket.gaierror(-3, 'Temporary failure in name resolution')) during opening continuation from13041664. Actual record remote_effect_unknown=true is preserved. Current source classifies it fatal.",
+    "not_exhausted": {
+      "new_GETs": "3/65",
+      "block12_attempts": "2/4",
+      "reconnects": "1/6",
+      "cooperative_seconds": "314.369733292/960",
+      "child_wait_seconds": "315.590838628/1080"
+    },
+    "codec": "1container returned, no extraction return/no output codec calls; partial decoder packet/frame counts remain null.",
+    "classifier_fix_requested": "New source only: exact socket.gaierror errno==socket.EAI_AGAIN (including existing URLError.reason recursion). Permanent DNS, certificates, HTTP/identity and local preservation errors stay fatal."
+  },
+  "original_http_terminals": [
+    {
+      "complete_HTTP_EOF_observed": true,
+      "eligible_for_bounded_resume": false,
+      "error": null,
+      "error_origin": null,
+      "exception_partial_bytes_observed": 0,
+      "exception_partial_bytes_written": 0,
+      "headers_returned": true,
+      "local_retention_or_close_failure": false,
+      "normal_returned_body_bytes_written": 1048576,
+      "observed_body_bytes": 1048576,
+      "original_headers_return": {
+        "final_url": "https://data.bris.ac.uk/datasets/2g1n6qdydwa9u22shpxqzp0t8m/P30/videos/P30_113.MP4",
+        "header_pairs": [
+          [
+            "Server",
+            "nginx/1.24.0 (Ubuntu)"
+          ],
+          [
+            "Date",
+            "Sat, 26 Dec 2026 18:16:26 GMT"
+          ],
+          [
+            "Content-Type",
+            "video/mp4"
+          ],
+          [
+            "Content-Length",
+            "1048576"
+          ],
+          [
+            "Last-Modified",
+            "Tue, 28 Apr 2020 10:05:03 GMT"
+          ],
+          [
+            "Connection",
+            "close"
+          ],
+          [
+            "ETag",
+            "\"5ea7ffcf-42336255\""
+          ],
+          [
+            "Content-Range",
+            "bytes 11534336-12582911/1110663765"
+          ],
+          [
+            "Set-Cookie",
+            "BIGipServerDATA.BRIS.AC.UK-DATASET-WEBSHARE_POP_POOL=3305707948.47873.0000; path=/; Httponly; Secure"
+          ]
+        ],
+        "headers": {
+          "Accept-Ranges": [],
+          "Content-Encoding": [],
+          "Content-Length": [
+            "1048576"
+          ],
+          "Content-Range": [
+            "bytes 11534336-12582911/1110663765"
+          ],
+          "Content-Type": [
+            "video/mp4"
+          ],
+          "ETag": [
+            "\"5ea7ffcf-42336255\""
+          ],
+          "Last-Modified": [
+            "Tue, 28 Apr 2020 10:05:03 GMT"
+          ],
+          "Location": [],
+          "Transfer-Encoding": []
+        },
+        "request": {
+          "already_retained_leading_bytes": 0,
+          "block": 11,
+          "block_attempt": 1,
+          "call": 1,
+          "end_inclusive": 12582911,
+          "expected_bytes": 1048576,
+          "headers": {
+            "Accept-Encoding": "identity",
+            "If-Match": "\"5ea7ffcf-42336255\"",
+            "Range": "bytes=11534336-12582911",
+            "User-Agent": "hepta-frozen-range-window/2"
+          },
+          "is_reconnect": false,
+          "method": "GET",
+          "redirects_allowed": false,
+          "socket_timeout_seconds": 60,
+          "source_total_bytes": 1110663765,
+          "start": 11534336,
+          "url": "https://data.bris.ac.uk/datasets/2g1n6qdydwa9u22shpxqzp0t8m/P30/videos/P30_113.MP4"
+        },
+        "status": 206
+      },
+      "remote_effect_unknown": false,
+      "request": {
+        "already_retained_leading_bytes": 0,
+        "block": 11,
+        "block_attempt": 1,
+        "call": 1,
+        "end_inclusive": 12582911,
+        "expected_bytes": 1048576,
+        "headers": {
+          "Accept-Encoding": "identity",
+          "If-Match": "\"5ea7ffcf-42336255\"",
+          "Range": "bytes=11534336-12582911",
+          "User-Agent": "hepta-frozen-range-window/2"
+        },
+        "is_reconnect": false,
+        "method": "GET",
+        "redirects_allowed": false,
+        "socket_timeout_seconds": 60,
+        "source_total_bytes": 1110663765,
+        "start": 11534336,
+        "url": "https://data.bris.ac.uk/datasets/2g1n6qdydwa9u22shpxqzp0t8m/P30/videos/P30_113.MP4"
+      },
+      "retained_prefix": {
+        "bytes": 1048576,
+        "end_inclusive": 12582911,
+        "imported": false,
+        "name": "ranges/block_00000011_attempt_01.partial",
+        "request_call": 1,
+        "sha256": "0a3465b6e7309664574e8299882e1c4f4f4a82df7a7e062ad7d16276149a7b93",
+        "start": 11534336
+      },
+      "retry_not_yet_issued": true,
+      "wall_seconds": 80.28547678700124
+    },
+    {
+      "complete_HTTP_EOF_observed": false,
+      "eligible_for_bounded_resume": true,
+      "error": {
+        "class": "TimeoutError",
+        "message": "The read operation timed out",
+        "module": "builtins",
+        "repr": "TimeoutError('The read operation timed out')"
+      },
+      "error_origin": "body",
+      "exception_partial_bytes_observed": 0,
+      "exception_partial_bytes_written": 0,
+      "headers_returned": true,
+      "local_retention_or_close_failure": false,
+      "normal_returned_body_bytes_written": 458752,
+      "observed_body_bytes": 458752,
+      "original_headers_return": {
+        "final_url": "https://data.bris.ac.uk/datasets/2g1n6qdydwa9u22shpxqzp0t8m/P30/videos/P30_113.MP4",
+        "header_pairs": [
+          [
+            "Server",
+            "nginx/1.24.0 (Ubuntu)"
+          ],
+          [
+            "Date",
+            "Sat, 26 Dec 2026 18:17:55 GMT"
+          ],
+          [
+            "Content-Type",
+            "video/mp4"
+          ],
+          [
+            "Content-Length",
+            "1048576"
+          ],
+          [
+            "Last-Modified",
+            "Tue, 28 Apr 2020 10:05:03 GMT"
+          ],
+          [
+            "Connection",
+            "close"
+          ],
+          [
+            "ETag",
+            "\"5ea7ffcf-42336255\""
+          ],
+          [
+            "Content-Range",
+            "bytes 12582912-13631487/1110663765"
+          ],
+          [
+            "Set-Cookie",
+            "BIGipServerDATA.BRIS.AC.UK-DATASET-WEBSHARE_POP_POOL=3188267436.47873.0000; path=/; Httponly; Secure"
+          ]
+        ],
+        "headers": {
+          "Accept-Ranges": [],
+          "Content-Encoding": [],
+          "Content-Length": [
+            "1048576"
+          ],
+          "Content-Range": [
+            "bytes 12582912-13631487/1110663765"
+          ],
+          "Content-Type": [
+            "video/mp4"
+          ],
+          "ETag": [
+            "\"5ea7ffcf-42336255\""
+          ],
+          "Last-Modified": [
+            "Tue, 28 Apr 2020 10:05:03 GMT"
+          ],
+          "Location": [],
+          "Transfer-Encoding": []
+        },
+        "request": {
+          "already_retained_leading_bytes": 0,
+          "block": 12,
+          "block_attempt": 1,
+          "call": 2,
+          "end_inclusive": 13631487,
+          "expected_bytes": 1048576,
+          "headers": {
+            "Accept-Encoding": "identity",
+            "If-Match": "\"5ea7ffcf-42336255\"",
+            "Range": "bytes=12582912-13631487",
+            "User-Agent": "hepta-frozen-range-window/2"
+          },
+          "is_reconnect": false,
+          "method": "GET",
+          "redirects_allowed": false,
+          "socket_timeout_seconds": 60,
+          "source_total_bytes": 1110663765,
+          "start": 12582912,
+          "url": "https://data.bris.ac.uk/datasets/2g1n6qdydwa9u22shpxqzp0t8m/P30/videos/P30_113.MP4"
+        },
+        "status": 206
+      },
+      "remote_effect_unknown": false,
+      "request": {
+        "already_retained_leading_bytes": 0,
+        "block": 12,
+        "block_attempt": 1,
+        "call": 2,
+        "end_inclusive": 13631487,
+        "expected_bytes": 1048576,
+        "headers": {
+          "Accept-Encoding": "identity",
+          "If-Match": "\"5ea7ffcf-42336255\"",
+          "Range": "bytes=12582912-13631487",
+          "User-Agent": "hepta-frozen-range-window/2"
+        },
+        "is_reconnect": false,
+        "method": "GET",
+        "redirects_allowed": false,
+        "socket_timeout_seconds": 60,
+        "source_total_bytes": 1110663765,
+        "start": 12582912,
+        "url": "https://data.bris.ac.uk/datasets/2g1n6qdydwa9u22shpxqzp0t8m/P30/videos/P30_113.MP4"
+      },
+      "retained_prefix": {
+        "bytes": 458752,
+        "end_inclusive": 13041663,
+        "imported": false,
+        "name": "ranges/block_00000012_attempt_01.partial",
+        "request_call": 2,
+        "sha256": "63785325607541203c094265a7e0831de9737d19ae840963b821144e6082599d",
+        "start": 12582912
+      },
+      "retry_not_yet_issued": true,
+      "wall_seconds": 148.85154307299672
+    },
+    {
+      "complete_HTTP_EOF_observed": false,
+      "eligible_for_bounded_resume": false,
+      "error": {
+        "class": "URLError",
+        "message": "<urlopen error [Errno -3] Temporary failure in name resolution>",
+        "module": "urllib.error",
+        "reason": {
+          "class": "gaierror",
+          "repr": "gaierror(-3, 'Temporary failure in name resolution')"
+        },
+        "repr": "URLError(gaierror(-3, 'Temporary failure in name resolution'))"
+      },
+      "error_origin": "open",
+      "exception_partial_bytes_observed": 0,
+      "exception_partial_bytes_written": 0,
+      "headers_returned": false,
+      "local_retention_or_close_failure": false,
+      "normal_returned_body_bytes_written": 0,
+      "observed_body_bytes": 0,
+      "original_headers_return": null,
+      "remote_effect_unknown": true,
+      "request": {
+        "already_retained_leading_bytes": 458752,
+        "block": 12,
+        "block_attempt": 2,
+        "call": 3,
+        "end_inclusive": 13631487,
+        "expected_bytes": 589824,
+        "headers": {
+          "Accept-Encoding": "identity",
+          "If-Match": "\"5ea7ffcf-42336255\"",
+          "Range": "bytes=13041664-13631487",
+          "User-Agent": "hepta-frozen-range-window/2"
+        },
+        "is_reconnect": true,
+        "method": "GET",
+        "redirects_allowed": false,
+        "socket_timeout_seconds": 60,
+        "source_total_bytes": 1110663765,
+        "start": 13041664,
+        "url": "https://data.bris.ac.uk/datasets/2g1n6qdydwa9u22shpxqzp0t8m/P30/videos/P30_113.MP4"
+      },
+      "retained_prefix": null,
+      "retry_not_yet_issued": true,
+      "wall_seconds": 12.719042416003504
+    }
+  ],
+  "seed_for_next_source": {
+    "source": {
+      "HEAD_result_sha256": "eefa02865ecf5836e93c95e5a11bf3474803116e7884656e670bc21eb55a64ba",
+      "bytes": 1110663765,
+      "episode_id": "P30_113",
+      "etag": "\"5ea7ffcf-42336255\"",
+      "full_media_MD5_verified": false,
+      "publisher_md5": "79b86734ab885d0831dda2bbc469eceb",
+      "selection_index": 1,
+      "selection_sha256": "7ac4267dbccc592657a3f93e8b77fca90a30f05eae28b03c2713921a160ad76b",
+      "url": "https://data.bris.ac.uk/datasets/2g1n6qdydwa9u22shpxqzp0t8m/P30/videos/P30_113.MP4"
+    },
+    "complete_blocks": [
+      {
+        "bytes": 1048576,
+        "end_inclusive": 1048575,
+        "etag": "\"5ea7ffcf-42336255\"",
+        "name": "ranges/imported_00000000.bin",
+        "sha256": "d786148e394abe8a500c4062a0e8847760bbf38eb7620b13caef0363ce480b8d",
+        "source_total_bytes": 1110663765,
+        "start": 0,
+        "url": "https://data.bris.ac.uk/datasets/2g1n6qdydwa9u22shpxqzp0t8m/P30/videos/P30_113.MP4"
+      },
+      {
+        "bytes": 1048576,
+        "end_inclusive": 9437183,
+        "etag": "\"5ea7ffcf-42336255\"",
+        "name": "ranges/imported_00000008.bin",
+        "sha256": "c340cc0b7238544123a07ac07462ee81c8b314287a6824929d9d26c14c324c27",
+        "source_total_bytes": 1110663765,
+        "start": 8388608,
+        "url": "https://data.bris.ac.uk/datasets/2g1n6qdydwa9u22shpxqzp0t8m/P30/videos/P30_113.MP4"
+      },
+      {
+        "bytes": 1048576,
+        "end_inclusive": 10485759,
+        "etag": "\"5ea7ffcf-42336255\"",
+        "name": "ranges/imported_00000009.bin",
+        "sha256": "4e061ba19e85eefe4afe868242ff39e2fca0ff8b8a2a4ee3eb028ba66e2ce5a2",
+        "source_total_bytes": 1110663765,
+        "start": 9437184,
+        "url": "https://data.bris.ac.uk/datasets/2g1n6qdydwa9u22shpxqzp0t8m/P30/videos/P30_113.MP4"
+      },
+      {
+        "bytes": 1048576,
+        "end_inclusive": 11534335,
+        "etag": "\"5ea7ffcf-42336255\"",
+        "name": "ranges/imported_00000010.bin",
+        "sha256": "11458a4852b961652062f10b3fab0a779d59f1e826994a937c8d972f5e9e49b4",
+        "source_total_bytes": 1110663765,
+        "start": 10485760,
+        "url": "https://data.bris.ac.uk/datasets/2g1n6qdydwa9u22shpxqzp0t8m/P30/videos/P30_113.MP4"
+      },
+      {
+        "bytes": 1048576,
+        "end_inclusive": 12582911,
+        "etag": "\"5ea7ffcf-42336255\"",
+        "name": "ranges/block_00000011.bin",
+        "sha256": "0a3465b6e7309664574e8299882e1c4f4f4a82df7a7e062ad7d16276149a7b93",
+        "source_total_bytes": 1110663765,
+        "start": 11534336,
+        "url": "https://data.bris.ac.uk/datasets/2g1n6qdydwa9u22shpxqzp0t8m/P30/videos/P30_113.MP4"
+      },
+      {
+        "bytes": 1048576,
+        "end_inclusive": 1110441983,
+        "etag": "\"5ea7ffcf-42336255\"",
+        "name": "ranges/imported_00001058.bin",
+        "sha256": "e6ab1d3d22eb549175626cd25807496d765d9f0ddd6ee4d9011c756e60b146f6",
+        "source_total_bytes": 1110663765,
+        "start": 1109393408,
+        "url": "https://data.bris.ac.uk/datasets/2g1n6qdydwa9u22shpxqzp0t8m/P30/videos/P30_113.MP4"
+      },
+      {
+        "bytes": 221781,
+        "end_inclusive": 1110663764,
+        "etag": "\"5ea7ffcf-42336255\"",
+        "name": "ranges/imported_00001059.bin",
+        "sha256": "5c3ba83c2775580382aab8efad6c8109cb8d6ebf4ad3b2606f725fef605f5fe0",
+        "source_total_bytes": 1110663765,
+        "start": 1110441984,
+        "url": "https://data.bris.ac.uk/datasets/2g1n6qdydwa9u22shpxqzp0t8m/P30/videos/P30_113.MP4"
+      }
+    ],
+    "partial": {
+      "bytes": 458752,
+      "end_inclusive": 13041663,
+      "imported": false,
+      "name": "ranges/block_00000012_attempt_01.partial",
+      "request_call": 2,
+      "sha256": "63785325607541203c094265a7e0831de9737d19ae840963b821144e6082599d",
+      "start": 12582912
+    },
+    "next_missing_offset": 13041664,
+    "remaining_current_block_bytes": 589824,
+    "old_v1_paid_provenance": {
+      "actual_prefix": {
+        "bytes": 12001,
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v1/first_window_01_v1/science/window/ACTUAL_PREFIX.json",
+        "sha256": "2aabde75c8fecc71859be5ab3e63370c1c821a61637d9291960a0da8f563a317"
+      },
+      "fixed_selection_index": 1,
+      "original_archive": {
+        "bytes": 11101085,
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v1/first_window_01_v1.original.zip",
+        "sha256": "cdc6960c67df6bac025550c5a9c1f187095ca33a97278e4b1054ab453ec814d9"
+      },
+      "original_file_manifest": {
+        "bytes": 26273,
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v1/first_window_01_v1/FILE_MANIFEST.json",
+        "sha256": "6a39ae1fd042fd3e3e78117a4a67c5225a5987de966a7467cb94cbaf303a945e"
+      },
+      "original_job_id": "1a2b3709dcb-d253-32130",
+      "original_source_commit": "c95b28222350f70afa16d48624bf00e84fbcea27",
+      "original_source_manifest_sha256": "1e300219cab8346011b8b9b7e7f4060bcbebac26a01633e5f389b5adae644ccc",
+      "prior_failure_pins_sha256": "e563f4368c37101945d89c8477045b8835e04e719bb058c25b575d189af8d4a9",
+      "schema": "natural400.remaining-range-failed-seed.v1"
+    }
+  },
+  "readonly_verification": {
+    "checks": 66,
+    "all_passed": true,
+    "scope": "Only saved metadata/integers/SHA comparison in JS. Outer frozen archive code verified210members SHA/CRC/EOF; h_file_info independently confirmed whole ZIP. No new codec/GET/qualification or second ZIP-decompression job.",
+    "source_after_all24_same": true
+  },
+  "archive": {
+    "all_member_SHA_CRC_EOF": true,
+    "bytes": 8359852,
+    "members": 210,
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v2/first_window_01_v2.original.zip",
+    "private_originals_included": true,
+    "sha256": "18861a0cc14fd7fde76236cf019bde92c54f0c8ce74e8f9cba1d21327f7950c6"
+  },
+  "proposed_next": {
+    "new_source_required": true,
+    "first_failure_not_relabelled": true,
+    "network_calls_authorized_now": false,
+    "pure_groups": 3,
+    "transport_limits_unchanged": {
+      "socket_seconds": 60,
+      "attempts_per_block": 4,
+      "reconnects": 6,
+      "backoff_seconds": [
+        2,
+        5,
+        10
+      ],
+      "GETs": 65,
+      "blocks": 64
+    },
+    "scope": "Reuse all7 complete blocks plus458752 contiguous prefix, bind v2 failure and preserve v1 provenance; publish before new normal operation."
+  }
+}

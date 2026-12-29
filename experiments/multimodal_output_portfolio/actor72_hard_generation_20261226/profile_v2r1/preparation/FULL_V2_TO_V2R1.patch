@@ -1,0 +1,269 @@
+--- full_v2/science_files/EXECUTION_CONTRACT_ZH.md
++++ full_v2r1/science_files/EXECUTION_CONTRACT_ZH.md
+@@ -46,6 +46,8 @@
+ 
+ G 和 C 的 n4 记录器五个核心逐字继承。实际 RETURN、完整 graph 追加和 durable group ACK 分开计数。返回后不先检查 deadline 再丢失返回。下次计算的 request 后可以触发协作期限；实际返回记录失败即失败且不重试。最终 close、全部 raw frames SHA、typed reader、source-after、环境-after、science ZIP 与 outer ZIP 仍各自需要成功。末尾报告不把一个成功函数返回升级为整个进程成功。
+ 
++文件 I/O 的口径独立于首次目标准入计数：核心 `new_target_file_reads=8` 和原 Bank 的 `target_reads=8` 只记录首次 release；`Bank.postcheck` 随后实际重新打开并完整读取同八个目标文件。因此 G 的目标 payload 文件完整返回总数为16，即8次首次释放加8次完整性复读，全部发生在 seal 之后。19个 postcheck 是18个 used files加manifest；94个银行 callbacks已经包含这些复读。r1仅补这项明确记账及相应 reader/success门，不改变任何模型、codec、费用、原目标或1342/360矩阵。原 full-v2 packet保留，不能把它的未标明总数误当实际只读取八次。
++
+ ## 5. G/C 之间的真实 normal 准入
+ 
+ G 不产生可直接用于 C 的完成 admission。root 完整读取 G 的真实正常 request/start/status/full logs、outer receipt/归档后，才可另建 `ROOT_GENERATION_SUCCESS_BINDING.json`，并为 C 写独立 publication。
+--- full_v2/science_files/PROTOCOL.json
++++ full_v2r1/science_files/PROTOCOL.json
+@@ -1,4 +1,5 @@
+ {
++  "accounting_revision": "r1",
+   "actor_parameter_words": 72,
+   "actual_bundles": 44,
+   "actual_payloads": 176,
+@@ -76,6 +77,7 @@
+   "only_actual_successful_G_can_supply_C": true,
+   "original_clock_cap": 52,
+   "original_target_file_reads": 8,
++  "original_target_file_reads_scope": "first_release_admissions_only",
+   "resources": {
+     "address_space_bytes": 2147483648,
+     "automatic_retry": false,
+@@ -99,5 +101,7 @@
+     "generate",
+     "consume"
+   ],
+-  "schema": "ndu.actor72.hard-profile.protocol.v2"
++  "schema": "ndu.actor72.hard-profile.protocol.v2",
++  "target_integrity_recheck_file_reads": 8,
++  "target_payload_physical_file_reads": 16
+ }
+--- full_v2/science_files/SOURCE_MANIFEST.json
++++ full_v2r1/science_files/SOURCE_MANIFEST.json
+@@ -5,16 +5,16 @@
+       "sha256": "fcf8f60bbc9adfd42220ed8f61760bd7087ed949561bbdc694bb88bc5f18220f"
+     },
+     "EXECUTION_CONTRACT_ZH.md": {
+-      "bytes": 12348,
+-      "sha256": "335db76c3b27903bbac2416a45eb7d41a310c3103b7256dc911c53306110c5e5"
++      "bytes": 13021,
++      "sha256": "a719448f8ff84dea556399cb7a6a00dc48d54774ebeb3b0770b697ddaad04d62"
+     },
+     "LOSS_AND_RECOVERY.json": {
+       "bytes": 974,
+       "sha256": "16cf8ba127a4f5a7636125fba836363461dde1f00c92d60c0ceca8a725ae5258"
+     },
+     "PROTOCOL.json": {
+-      "bytes": 2755,
+-      "sha256": "36adbbba82d1ecb527a42812894f6dfbe6bb68c4383e90df5efa02f96881396a"
++      "bytes": 2945,
++      "sha256": "32bfbdd83a963c3452686687f725ef531e5fd2afbcfca93eb184b7345f84f114"
+     },
+     "SOURCE_MANIFEST_CORE_V2.json": {
+       "bytes": 7469,
+@@ -37,16 +37,16 @@
+       "sha256": "d54c4b2101cb737add619fea888289dad9aa7670c515f94ee861274b3e4654cb"
+     },
+     "runner/a72_prior_generation.py": {
+-      "bytes": 15753,
+-      "sha256": "2e7770164b702376df85850aa018e7c82ac0be2689b4df145bec6cf9567e9a10"
++      "bytes": 15971,
++      "sha256": "c71c803d6be5c86921d4071e58a502b85aad91d45d51b4940e1b5750974e869b"
+     },
+     "runner/a72_success.py": {
+-      "bytes": 4054,
+-      "sha256": "3c6168778fe30ad5452d479e25bf199b2261165f8efb37d4a5120c499af524cd"
++      "bytes": 4391,
++      "sha256": "1681a0eec9d179a571c12d14ee35a3ecfa3a1b02b81abce133899b552e33c512"
+     },
+     "runner/a72g_readback.py": {
+-      "bytes": 11538,
+-      "sha256": "c85479207c5178f296a37882a9057d017fe75d7fc1f6c39a3af02f6a56239632"
++      "bytes": 12160,
++      "sha256": "479cb7746681cd700feb836da9a41c1754305483ebfa9c3d00710ed62a895ab7"
+     },
+     "runner/actor72_io.py": {
+       "bytes": 10177,
+--- full_v2/science_files/runner/a72_prior_generation.py
++++ full_v2r1/science_files/runner/a72_prior_generation.py
+@@ -156,7 +156,10 @@
+             or process.get("finalization_errors") != [] or source_after != {"files": generation_sf, "unchanged": True}
+             or readback.get("passed") is not True or readback.get("actual_normal_archive_still_required") is not True
+             or readback.get("captures_read") != 2514 or readback.get("hard_payloads") != 176
+-            or readback.get("hard_bundle_rows") != 44 or readback.get("target_read_count") != 8):
++            or readback.get("hard_bundle_rows") != 44 or readback.get("target_read_count") != 8
++            or readback.get("target_first_release_file_returns") != 8
++            or readback.get("target_integrity_recheck_file_returns") != 8
++            or readback.get("target_payload_physical_file_returns") != 16):
+         raise ValueError("Complete new G source/typed-return/target-release success")
+     env_raw = read(science / "ENVIRONMENT_BEFORE.json", 16 << 20)
+     env = json.loads(env_raw)
+--- full_v2/science_files/runner/a72_success.py
++++ full_v2r1/science_files/runner/a72_success.py
+@@ -28,13 +28,17 @@
+                 or counts["pending_return_ids"] or counts["logging_errors"] or counts["open_call_ids"]
+                 or readback["captures_read"] != 2514 or readback["hard_payloads"] != 176
+                 or readback["hard_bundle_rows"] != 44 or readback["target_read_count"] != 8
++                or readback["target_first_release_file_returns"] != 8
++                or readback["target_integrity_recheck_file_returns"] != 8
++                or readback["target_payload_physical_file_returns"] != 16
+                 or close["captures_durable"] != 2514 or close["events_durable"] != 322
+                 or close["frontier"]["durable_frames"] != 2836
+                 or kernel["cache_normal_admission_produced"] is not False
+                 or kernel["source_old_GM_decoded"] != 0):
+             raise ValueError("Complete actual hard generation, no premature cache adoption")
+         scope = {"actual_named_calls": 1342, "hard_bundles": 44, "hard_payloads": 176,
+-                 "target_file_returns": 8, "typed_captures": 2514}
++                 "target_first_release_file_returns": 8, "target_integrity_recheck_file_returns": 8,
++                 "target_payload_physical_file_returns": 16, "typed_captures": 2514}
+     elif role == "consume":
+         kernel, readback = take("KERNEL_RESULT.original.json"), take("CONSUMER_COMPLETE_READBACK.json")
+         if (kernel.get("passed") is not True or readback.get("passed") is not True
+--- full_v2/science_files/runner/a72g_readback.py
++++ full_v2r1/science_files/runner/a72g_readback.py
+@@ -159,10 +159,18 @@
+                     raise ValueError("Actual hard quality, no continuous-terminal substitute")
+                 payload_rows += 1; hard_rows += 1
+     if payload_rows != 44 or hard_rows != 44: raise ValueError("All 176 hard payloads and 44 scores")
++    target_names = {name for _, name in actual_targets}
++    integrity_target_names = [name for name in post_names if name in target_names]
++    if len(integrity_target_names) != 8 or set(integrity_target_names) != target_names:
++        raise ValueError("All eight actual target-file integrity rereads retained")
+     return {"schema": PROFILE + ":complete-readback", "passed": True,
+         "captures_read": len(summaries), "actual_returns_read": dict(actual_returns),
+         "capture_identities": summaries, "target_reads": actual_targets,
+-        "target_read_count": 8, "target_decode_return_count": 8, "input_read_count": 10,
++        "target_read_count": 8, "target_read_count_scope": "first_release_admissions_only",
++        "target_first_release_file_returns": len(actual_targets),
++        "target_integrity_recheck_file_returns": len(integrity_target_names),
++        "target_payload_physical_file_returns": len(actual_targets) + len(integrity_target_names),
++        "target_decode_return_count": 8, "input_read_count": 10,
+         "postcheck_original_count": 19, "pre_target_seal_frame": seal_frame,
+         "target_release_frame": target_frame, "hard_bundle_rows": hard_rows,
+         "hard_payloads": payload_rows * 4, "all_source_files_bound": True,
+--- full_v2/executor_files/EXECUTOR_MANIFEST.json
++++ full_v2r1/executor_files/EXECUTOR_MANIFEST.json
+@@ -2,11 +2,11 @@
+   "files": {
+     "PLAN.json": {
+       "bytes": 1168,
+-      "sha256": "ce1fc716eaa0fd46bc55c45e85bcccbf7c9b17b58ef96bb9e664432d8a1a24fa"
++      "sha256": "3cc70530a615c61407eb66ebad174361f866ea4e6d9fc3097035127466c14bd7"
+     },
+     "a72_success.py": {
+-      "bytes": 4054,
+-      "sha256": "3c6168778fe30ad5452d479e25bf199b2261165f8efb37d4a5120c499af524cd"
++      "bytes": 4391,
++      "sha256": "1681a0eec9d179a571c12d14ee35a3ecfa3a1b02b81abce133899b552e33c512"
+     },
+     "actor72_io.py": {
+       "bytes": 10177,
+--- full_v2/executor_files/PLAN.json
++++ full_v2r1/executor_files/PLAN.json
+@@ -28,5 +28,5 @@
+   ],
+   "schema": "ndu.actor72.hard-profile.execution.v2",
+   "science_entry": "runner/run_actor72.py",
+-  "source_manifest_sha256": "91b2680b0a6f5d97a8462d0a090321e64be5323bfed9424c56be94028b2f79cc"
++  "source_manifest_sha256": "3f70d9e082908ad0166e1dbcf7d3eca99f77945b3f8591fe6301348f0033328b"
+ }
+--- full_v2/executor_files/a72_success.py
++++ full_v2r1/executor_files/a72_success.py
+@@ -28,13 +28,17 @@
+                 or counts["pending_return_ids"] or counts["logging_errors"] or counts["open_call_ids"]
+                 or readback["captures_read"] != 2514 or readback["hard_payloads"] != 176
+                 or readback["hard_bundle_rows"] != 44 or readback["target_read_count"] != 8
++                or readback["target_first_release_file_returns"] != 8
++                or readback["target_integrity_recheck_file_returns"] != 8
++                or readback["target_payload_physical_file_returns"] != 16
+                 or close["captures_durable"] != 2514 or close["events_durable"] != 322
+                 or close["frontier"]["durable_frames"] != 2836
+                 or kernel["cache_normal_admission_produced"] is not False
+                 or kernel["source_old_GM_decoded"] != 0):
+             raise ValueError("Complete actual hard generation, no premature cache adoption")
+         scope = {"actual_named_calls": 1342, "hard_bundles": 44, "hard_payloads": 176,
+-                 "target_file_returns": 8, "typed_captures": 2514}
++                 "target_first_release_file_returns": 8, "target_integrity_recheck_file_returns": 8,
++                 "target_payload_physical_file_returns": 16, "typed_captures": 2514}
+     elif role == "consume":
+         kernel, readback = take("KERNEL_RESULT.original.json"), take("CONSUMER_COMPLETE_READBACK.json")
+         if (kernel.get("passed") is not True or readback.get("passed") is not True
+--- full_v2/templates/PENDING_CONSUMER_REQUEST.json
++++ full_v2r1/templates/PENDING_CONSUMER_REQUEST.json
+@@ -12,9 +12,9 @@
+     "--output",
+     "/home/qian-qi/work/ndu-learned8-native-real-tree-29c21622-20261226-v1/followup_actor72_hard_generation_v1/full_profile_v2/first_cache_consumer_q1",
+     "--source-manifest",
+-    "91b2680b0a6f5d97a8462d0a090321e64be5323bfed9424c56be94028b2f79cc",
++    "3f70d9e082908ad0166e1dbcf7d3eca99f77945b3f8591fe6301348f0033328b",
+     "--executor-manifest",
+-    "42ba5d01330080a6ee70d785c04c29775716d3a17d385b4a9f406e95af0b20b9",
++    "33c041094e064cdf2d3a68f0a3985433e9174ba3b3ae1b4039446a47fe5b3cf0",
+     "--published-commit",
+     "PENDING_ROOT_PUBLICATION",
+     "--publication",
+--- full_v2/templates/PENDING_GENERATION_REQUEST.json
++++ full_v2r1/templates/PENDING_GENERATION_REQUEST.json
+@@ -12,9 +12,9 @@
+     "--output",
+     "/home/qian-qi/work/ndu-learned8-native-real-tree-29c21622-20261226-v1/followup_actor72_hard_generation_v1/full_profile_v2/first_hard_generation_q1",
+     "--source-manifest",
+-    "91b2680b0a6f5d97a8462d0a090321e64be5323bfed9424c56be94028b2f79cc",
++    "3f70d9e082908ad0166e1dbcf7d3eca99f77945b3f8591fe6301348f0033328b",
+     "--executor-manifest",
+-    "42ba5d01330080a6ee70d785c04c29775716d3a17d385b4a9f406e95af0b20b9",
++    "33c041094e064cdf2d3a68f0a3985433e9174ba3b3ae1b4039446a47fe5b3cf0",
+     "--published-commit",
+     "PENDING_ROOT_PUBLICATION",
+     "--publication",
+--- full_v2/templates/ROOT_CONSUMER_PUBLICATION.template.json
++++ full_v2r1/templates/ROOT_CONSUMER_PUBLICATION.template.json
+@@ -4,7 +4,7 @@
+   "automatic_retry": false,
+   "commit": "PENDING_ROOT_PUBLICATION",
+   "core_v2_source_mirror_verified": true,
+-  "executor_manifest_sha256": "42ba5d01330080a6ee70d785c04c29775716d3a17d385b4a9f406e95af0b20b9",
++  "executor_manifest_sha256": "33c041094e064cdf2d3a68f0a3985433e9174ba3b3ae1b4039446a47fe5b3cf0",
+   "generation_input_binding_sha256": "PENDING_SUCCESSFUL_G_BINDING_SHA256",
+   "new_compile_runs": 0,
+   "new_target_release_contract_reviewed": true,
+@@ -12,6 +12,6 @@
+   "old_bank_tree_entries_unchanged": true,
+   "schema": "ndu.actor72.hard-profile.publication.v2",
+   "source_full_readback_passed": true,
+-  "source_manifest_sha256": "91b2680b0a6f5d97a8462d0a090321e64be5323bfed9424c56be94028b2f79cc",
++  "source_manifest_sha256": "3f70d9e082908ad0166e1dbcf7d3eca99f77945b3f8591fe6301348f0033328b",
+   "tree": "PENDING_ROOT_TREE"
+ }
+--- full_v2/templates/ROOT_GENERATION_PUBLICATION.template.json
++++ full_v2r1/templates/ROOT_GENERATION_PUBLICATION.template.json
+@@ -4,7 +4,7 @@
+   "automatic_retry": false,
+   "commit": "PENDING_ROOT_PUBLICATION",
+   "core_v2_source_mirror_verified": true,
+-  "executor_manifest_sha256": "42ba5d01330080a6ee70d785c04c29775716d3a17d385b4a9f406e95af0b20b9",
++  "executor_manifest_sha256": "33c041094e064cdf2d3a68f0a3985433e9174ba3b3ae1b4039446a47fe5b3cf0",
+   "generation_input_binding_sha256": null,
+   "new_compile_runs": 0,
+   "new_target_release_contract_reviewed": true,
+@@ -12,6 +12,6 @@
+   "old_bank_tree_entries_unchanged": true,
+   "schema": "ndu.actor72.hard-profile.publication.v2",
+   "source_full_readback_passed": true,
+-  "source_manifest_sha256": "91b2680b0a6f5d97a8462d0a090321e64be5323bfed9424c56be94028b2f79cc",
++  "source_manifest_sha256": "3f70d9e082908ad0166e1dbcf7d3eca99f77945b3f8591fe6301348f0033328b",
+   "tree": "PENDING_ROOT_TREE"
+ }
+--- full_v2/templates/ROOT_GENERATION_SUCCESS_BINDING.template.json
++++ full_v2r1/templates/ROOT_GENERATION_SUCCESS_BINDING.template.json
+@@ -1,6 +1,6 @@
+ {
+   "execution_authorized": true,
+-  "executor_manifest_sha256": "42ba5d01330080a6ee70d785c04c29775716d3a17d385b4a9f406e95af0b20b9",
++  "executor_manifest_sha256": "33c041094e064cdf2d3a68f0a3985433e9174ba3b3ae1b4039446a47fe5b3cf0",
+   "generation_job_id": "PENDING_SUCCESSFUL_NORMAL_G_JOB",
+   "generation_root": "/home/qian-qi/work/ndu-learned8-native-real-tree-29c21622-20261226-v1/followup_actor72_hard_generation_v1/full_profile_v2/first_hard_generation_q1",
+   "normal": {
+@@ -37,5 +37,5 @@
+   },
+   "schema": "ndu.actor72.successful-generation-input.v2",
+   "source_commit": "PENDING_ROOT_PUBLICATION",
+-  "source_manifest_sha256": "91b2680b0a6f5d97a8462d0a090321e64be5323bfed9424c56be94028b2f79cc"
++  "source_manifest_sha256": "3f70d9e082908ad0166e1dbcf7d3eca99f77945b3f8591fe6301348f0033328b"
+ }

@@ -1,0 +1,45 @@
+{
+  "C4_bounds": {
+    "aligned_z_defect": "K_Z h",
+    "mean_defect": "K_Q h^2",
+    "radial_C0_defect": "(K_Q+nu*(4/(3sqrt3))*K_Z)*h^2/(1+beta*h)"
+  },
+  "C6_refinements": "mean leading h^2 with O(h^3); aligned z leading h with O(h^2)",
+  "componentwise_risk": "Different continuous basis-dependent model, not radial quadrature error",
+  "continuous_Hamiltonian_exact_basis_invariance": {
+    "conditions": [
+      "exact orthogonal O",
+      "Ito covariance Sigma Sigma^T",
+      "same state/action/admissible set/coefficients/cost/information",
+      "radial risk"
+    ],
+    "holds": true
+  },
+  "finite_axis_stencil_exact_invariance": {
+    "counterexamples": [
+      "x1^4+x2^4: mean 4h^2 vs 2h^2; z=0",
+      "x1+x1^3: mean0; norm z=1+2h vs1+h"
+    ],
+    "exact_symmetry": "signed permutations; also one-step tests of degree <=2",
+    "generally_false": true
+  },
+  "fraction_check": {
+    "checks": 18,
+    "decimal_gap_display_only": "0.00011135092101721288",
+    "decimal_interval_width_display_only": "2.301872e-30",
+    "exact_gap_positive": true,
+    "exit_code": 0,
+    "passed": true,
+    "remote_requests": 0,
+    "scientific_model_native_solver_calls": 0
+  },
+  "global_O_h": "Conditional on a common sufficiently smooth classical solution with uniform O(h^2) one-step residual, monotonic/stable CFL and boundary/terminal/interpolation/root/fee error control. Does not assume max iterates smooth.",
+  "schema": "ndu.radial-noise-basis.conclusions.v1",
+  "scope_exclusions": [
+    "Natural quality improvement",
+    "Global shared-policy optimum",
+    "Whole IEEE graph enclosure",
+    "Execution or review of new Rust candidate",
+    "A/R/B source or matrix changes"
+  ]
+}

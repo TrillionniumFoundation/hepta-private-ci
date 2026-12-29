@@ -1,0 +1,106 @@
+{
+  "files": [
+    {
+      "bytes": 15371,
+      "path": "/workspace/scratch/29c21622cfa1/ndu_radial_noise_basis_v1/THEORY_ZH.md",
+      "sha256": "95f31962a519a63e9681f28cda9b9c7ffee35e65b120446947368033d5d4c4f4"
+    },
+    {
+      "bytes": 717,
+      "path": "/workspace/scratch/29c21622cfa1/ndu_radial_noise_basis_v1/SOURCE_PINS.json",
+      "sha256": "c69088dcdd0b2e978aa0960406cf00c733cb7c843c8a1f0374102728bcb7f16b"
+    },
+    {
+      "bytes": 936,
+      "path": "/workspace/scratch/29c21622cfa1/ndu_radial_noise_basis_v1/FIXED_CHECK_PROTOCOL.json",
+      "sha256": "fb715edb6d494995a988626d8f2d2b2da2445df3fabeb24909a87a9ed7d6495a"
+    },
+    {
+      "bytes": 6333,
+      "path": "/workspace/scratch/29c21622cfa1/ndu_radial_noise_basis_v1/exact_identity_check.py",
+      "sha256": "eb84cdab09f0bdb1481a788915c8dea29be20bd2347fcd3299aad9a766a336a9"
+    },
+    {
+      "bytes": 1338,
+      "path": "/workspace/scratch/29c21622cfa1/ndu_radial_noise_basis_v1/REQUEST.original.json",
+      "sha256": "a6a91f95d235b2b10df7326ff76c8a1404204d78325109e85de81319d1fa423b"
+    },
+    {
+      "bytes": 1671,
+      "path": "/workspace/scratch/29c21622cfa1/ndu_radial_noise_basis_v1/RETURN.original.json",
+      "sha256": "6dbacc6c33743d87584109039518bbdfc31e85d932f10242b023239eeff1d78a"
+    },
+    {
+      "bytes": 60,
+      "path": "/workspace/scratch/29c21622cfa1/ndu_radial_noise_basis_v1/stdout.original",
+      "sha256": "7d22bda8446b5611d0b35ae50909421f9c8b93ce40b83593022c3f9ea80fe137"
+    },
+    {
+      "bytes": 0,
+      "path": "/workspace/scratch/29c21622cfa1/ndu_radial_noise_basis_v1/stderr.original",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 13836,
+      "path": "/workspace/scratch/29c21622cfa1/ndu_radial_noise_basis_v1/RESULT.json",
+      "sha256": "eacfb5504081fb239e47e397aaa90c87cbfdb497940906d67d2f3217284786d9"
+    },
+    {
+      "bytes": 1692,
+      "path": "/workspace/scratch/29c21622cfa1/ndu_radial_noise_basis_v1/CONCLUSIONS.json",
+      "sha256": "2a7d54463d8bef40e3b3063675d11f8c0bec3687293f4536bd92bd6c4fed256a"
+    }
+  ],
+  "frozen_sources_modified": 0,
+  "independent_peer_source_approval_claimed": false,
+  "key_conclusions": {
+    "C4_bounds": {
+      "aligned_z_defect": "K_Z h",
+      "mean_defect": "K_Q h^2",
+      "radial_C0_defect": "(K_Q+nu*(4/(3sqrt3))*K_Z)*h^2/(1+beta*h)"
+    },
+    "C6_refinements": "mean leading h^2 with O(h^3); aligned z leading h with O(h^2)",
+    "componentwise_risk": "Different continuous basis-dependent model, not radial quadrature error",
+    "continuous_Hamiltonian_exact_basis_invariance": {
+      "conditions": [
+        "exact orthogonal O",
+        "Ito covariance Sigma Sigma^T",
+        "same state/action/admissible set/coefficients/cost/information",
+        "radial risk"
+      ],
+      "holds": true
+    },
+    "finite_axis_stencil_exact_invariance": {
+      "counterexamples": [
+        "x1^4+x2^4: mean 4h^2 vs 2h^2; z=0",
+        "x1+x1^3: mean0; norm z=1+2h vs1+h"
+      ],
+      "exact_symmetry": "signed permutations; also one-step tests of degree <=2",
+      "generally_false": true
+    },
+    "fraction_check": {
+      "checks": 18,
+      "decimal_gap_display_only": "0.00011135092101721288",
+      "decimal_interval_width_display_only": "2.301872e-30",
+      "exact_gap_positive": true,
+      "exit_code": 0,
+      "passed": true,
+      "remote_requests": 0,
+      "scientific_model_native_solver_calls": 0
+    },
+    "global_O_h": "Conditional on a common sufficiently smooth classical solution with uniform O(h^2) one-step residual, monotonic/stable CFL and boundary/terminal/interpolation/root/fee error control. Does not assume max iterates smooth.",
+    "schema": "ndu.radial-noise-basis.conclusions.v1",
+    "scope_exclusions": [
+      "Natural quality improvement",
+      "Global shared-policy optimum",
+      "Whole IEEE graph enclosure",
+      "Execution or review of new Rust candidate",
+      "A/R/B source or matrix changes"
+    ]
+  },
+  "new_scientific_process_START": 0,
+  "private_data_reads": 0,
+  "schema": "ndu.radial-noise-basis.handoff.v1",
+  "status": "Proof and 18 bounded exact algebra checks complete",
+  "whole_prior_model_replay": 0
+}

@@ -1,0 +1,19 @@
+{
+  "checked_proposal": "new_T_proposals[kind].proposal_check.projected_x",
+  "current_raw_return": "new_T_proposals[kind].complete_solver_return.x",
+  "full_original_constraints_required": true,
+  "gamma_original_word_required": true,
+  "in_box_signed_zero_words_unchanged": true,
+  "independent_reader_executions": 0,
+  "independent_reader_overlay_handoff": "/workspace/scratch/29c21622cfa1/ndu_text_block_projected_reader_patch_v1/HANDOFF.json",
+  "old_T2_readonly_proposals_automatically_compatible": false,
+  "only6392_parameters_clipped": true,
+  "original_solver_return_unmodified": true,
+  "producer_actual_owner_checkpoints": "save_T_owners serializes actual p.owner and rereads all weight/bias words; no reconstruction from raw x",
+  "producer_full_graph_readback": "All3063 captures and exact final saved/actual graph; both raw x and projected_x retained",
+  "producer_raw_x_to_owner_references_after_patch": 0,
+  "schema": "ndu.T.projected-owner-consumer.v1",
+  "supported_owner_bias": "projected_x[:6392].reshape(4,94,17)[:,:,16]",
+  "supported_owner_weights": "projected_x[:6392].reshape(4,94,17)[:,:,:16]",
+  "unsupported_owner": "original zero T weight/bias"
+}

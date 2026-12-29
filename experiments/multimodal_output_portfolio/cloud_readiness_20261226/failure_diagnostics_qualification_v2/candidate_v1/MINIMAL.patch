@@ -1,0 +1,298 @@
+--- installed/colab_manage.py
++++ candidate/colab_manage.py
+@@ -32,7 +32,8 @@
+ import uuid
+ from urllib.parse import quote, urlsplit
+ 
+-from hepta_colab import Profile, Ledger, ACTIVE, canonical, cached_credentials, cached_account, read_only_ledger
++from hepta_colab import (Profile, Ledger, ACTIVE, canonical, cached_credentials, cached_account,
++                         read_only_ledger, AuthRequired, IntegrityError)
+ from authorize_colab import AuthFailure, authorize, _open_status_parent
+ import resource_profiles as resources
+ 
+@@ -1094,6 +1095,43 @@
+                 return self._reconcile(record)
+ 
+ 
++def safe_bootstrap_failure(exc, stage):
++    """Return fixed diagnostic enums only; never exception text or credentials."""
++    kinds = {
++        "Timeout": "network_timeout", "TimeoutError": "network_timeout",
++        "ConnectTimeout": "network_timeout", "ReadTimeout": "network_timeout",
++        "ConnectionError": "network_connection", "SSLError": "tls_failure",
++        "SSLCertVerificationError": "tls_certificate",
++        "ImportError": "dependency_missing", "ModuleNotFoundError": "dependency_missing",
++        "KeyboardInterrupt": "interrupted",
++    }
++    diagnostic = {"schema": "hepta.readiness.failure.v1", "provider": "colab",
++                  "stage": stage if stage in {"backend_construction", "inventory", "readiness"}
++                  else "backend_construction",
++                  "kind": kinds.get(type(exc).__name__, "unclassified")}
++    allowed_auth = {
++        "AUTH_KEYRING_PLATFORM_UNVERIFIED", "AUTH_KEYRING_BACKEND_UNVERIFIED",
++        "AUTH_KEYRING_PROBE_TIMEOUT", "AUTH_KEYRING_UNAVAILABLE", "AUTH_KEYRING_LOCKED",
++        "AUTH_USER_INTERACTION_REQUIRED", "AUTH_REFRESH_TOKEN_REQUIRED",
++        "AUTH_VALID_CACHED_CREDENTIALS_REQUIRED",
++    }
++    allowed_integrity = {
++        "account_identity_non_success_response", "account_identity_response_too_large",
++        "account_identity_request_failed", "account_identity_unavailable",
++    }
++    if isinstance(exc, AuthRequired):
++        diagnostic["kind"] = "cached_authorization"
++        allowed = allowed_auth
++    elif isinstance(exc, IntegrityError):
++        diagnostic["kind"] = "account_identity"
++        allowed = allowed_integrity
++    else:
++        allowed = ()
++    if len(exc.args) == 1 and type(exc.args[0]) is str and exc.args[0] in allowed:
++        diagnostic["safe_code"] = exc.args[0]
++    return diagnostic
++
++
+ def main(argv=None):
+     parser = argparse.ArgumentParser(description=__doc__)
+     parser.add_argument("--state-dir", required=True)
+@@ -1139,6 +1177,7 @@
+     os.umask(0o077)
+     logging.disable(logging.CRITICAL)
+     backend = None
++    failure_stage = "backend_construction"
+     result, rc = None, 0
+     # Even SDK print/debug/error paths cannot write URLs or tokens to the tool.
+     with redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()), \
+@@ -1157,10 +1196,13 @@
+                 if args.command == "account":
+                     result = backend.account
+                 elif args.command == "inventory":
++                    failure_stage = "inventory"
+                     result = backend.inventory()
+                 elif args.command == "select":
+                     result = select_resource(backend.inventory(), args.kind, args.accelerator, args.shape)
+                 else:
++                    if args.command == "readiness":
++                        failure_stage = "readiness"
+                     manager = Manager(Journal(args.state_dir), backend)
+                     if args.command == "readiness":
+                         result = manager.readiness()
+@@ -1191,8 +1233,10 @@
+             result, rc = {"status": "authorization_required", "error_code": exc.code}, 3
+         except (BootstrapError, resources.ResourceProfileError, stale_bound.ContractError, ContinuationError) as exc:
+             result, rc = {"status": "blocked", "error_code": exc.code}, 2
+-        except BaseException:
++        except BaseException as exc:
+             result, rc = {"status": "blocked", "error_code": "BOOTSTRAP_OPERATION_FAILED"}, 2
++            if args.command in ("inventory", "readiness"):
++                result["failure_diagnostic"] = safe_bootstrap_failure(exc, failure_stage)
+         finally:
+             if backend is not None:
+                 try:
+
+--- installed/kaggle_ordinary_transport.py
++++ candidate/kaggle_ordinary_transport.py
+@@ -216,6 +216,32 @@
+     return out
+ 
+ 
++def safe_transport_failure(action, stage, exc, mutation):
++    """Preserve bounded typed cause metadata, not URLs, bodies or exception strings."""
++    if action not in {"refresh", "introspect", "quota"}:
++        return None
++    root = exc
++    if isinstance(exc, urllib.error.URLError) and isinstance(exc.reason, BaseException):
++        root = exc.reason
++    kinds = {
++        "gaierror": "dns_failure", "TimeoutError": "network_timeout",
++        "timeout": "network_timeout", "SSLError": "tls_failure",
++        "SSLCertVerificationError": "tls_certificate",
++        "ConnectionRefusedError": "network_connection",
++        "ConnectionResetError": "network_connection",
++        "BrokenPipeError": "network_connection", "OSError": "os_error",
++        "JSONDecodeError": "json_decode", "URLError": "url_error",
++    }
++    diagnostic = {"schema": "hepta.readiness.failure.v1", "provider": "kaggle",
++                  "stage": stage, "kind": kinds.get(type(root).__name__, "unclassified"),
++                  "rpc_action": action, "remote_effect_unknown": bool(mutation)}
++    number = getattr(root, "errno", None)
++    if type(number) is int and number in {-5, -4, -3, -2, -1, 1, 2, 5, 9, 13, 22, 32,
++                                         60, 101, 104, 110, 111, 113}:
++        diagnostic["errno"] = number
++    return diagnostic
++
++
+ class KaggleTransport:
+     def __init__(self, *, timeout: int = 45, credentials_file: str | None = None, expected_username: str | None = None):
+         if expected_username is not None and (not isinstance(expected_username, str) or not re.fullmatch(r"[A-Za-z0-9_-]+", expected_username)):
+@@ -241,13 +267,16 @@
+             headers["Authorization"] = "Basic " + b64
+         req = urllib.request.Request(API_ORIGIN + "/v1/" + service + "/" + method,
+                                      data=json.dumps(payload).encode(), headers=headers, method="POST")
++        failure_stage = "open"
+         try:
+             with self.opener.open(req, timeout=self.timeout) as response:
++                failure_stage = "read"
+                 body = response.read(MAX_RESPONSE_BYTES + 1)
+                 if len(body) > MAX_RESPONSE_BYTES:
+                     raise RemoteError("RESPONSE_TOO_LARGE", "Kaggle response exceeded the response limit.", ambiguous=mutation)
+                 if "application/json" not in response.headers.get("Content-Type", "").lower():
+                     raise RemoteError("NON_JSON_RESPONSE", "Kaggle returned a non-JSON RPC response.", ambiguous=mutation)
++                failure_stage = "decode"
+                 result = json.loads(body)
+                 if not isinstance(result, dict):
+                     raise RemoteError("INVALID_RESPONSE", "Kaggle RPC response was not an object.", ambiguous=mutation)
+@@ -261,7 +290,10 @@
+             raise RemoteError("HTTP_ERROR", "Kaggle HTTP request failed.", status=exc.code,
+                               ambiguous=mutation, diagnostics=diagnostics) from None
+         except (urllib.error.URLError, TimeoutError, OSError, json.JSONDecodeError) as exc:
+-            raise RemoteError("TRANSPORT_ERROR", "Kaggle transport did not yield a complete response.", ambiguous=mutation) from None
++            diagnostic = safe_transport_failure(action, failure_stage, exc, mutation)
++            raise RemoteError("TRANSPORT_ERROR", "Kaggle transport did not yield a complete response.",
++                              ambiguous=mutation, diagnostics={"failure_diagnostic": diagnostic}
++                              if diagnostic is not None else None) from None
+ 
+     def _load_credentials(self):
+         if self._loaded: return
+
+--- installed/kaggle_sunfo_transport.py
++++ candidate/kaggle_sunfo_transport.py
+@@ -219,6 +219,32 @@
+     return out
+ 
+ 
++def safe_transport_failure(action, stage, exc, mutation):
++    """Preserve bounded typed cause metadata, not URLs, bodies or exception strings."""
++    if action not in {"refresh", "introspect", "quota"}:
++        return None
++    root = exc
++    if isinstance(exc, urllib.error.URLError) and isinstance(exc.reason, BaseException):
++        root = exc.reason
++    kinds = {
++        "gaierror": "dns_failure", "TimeoutError": "network_timeout",
++        "timeout": "network_timeout", "SSLError": "tls_failure",
++        "SSLCertVerificationError": "tls_certificate",
++        "ConnectionRefusedError": "network_connection",
++        "ConnectionResetError": "network_connection",
++        "BrokenPipeError": "network_connection", "OSError": "os_error",
++        "JSONDecodeError": "json_decode", "URLError": "url_error",
++    }
++    diagnostic = {"schema": "hepta.readiness.failure.v1", "provider": "kaggle",
++                  "stage": stage, "kind": kinds.get(type(root).__name__, "unclassified"),
++                  "rpc_action": action, "remote_effect_unknown": bool(mutation)}
++    number = getattr(root, "errno", None)
++    if type(number) is int and number in {-5, -4, -3, -2, -1, 1, 2, 5, 9, 13, 22, 32,
++                                         60, 101, 104, 110, 111, 113}:
++        diagnostic["errno"] = number
++    return diagnostic
++
++
+ class KaggleTransport:
+     def __init__(self, *, timeout: int = 45, credentials_file: str | None = None, expected_username: str | None = None):
+         if expected_username is not None and (not isinstance(expected_username, str) or not re.fullmatch(r"[A-Za-z0-9_-]+", expected_username)):
+@@ -244,13 +270,16 @@
+             headers["Authorization"] = "Basic " + b64
+         req = urllib.request.Request(API_ORIGIN + "/v1/" + service + "/" + method,
+                                      data=json.dumps(payload).encode(), headers=headers, method="POST")
++        failure_stage = "open"
+         try:
+             with self.opener.open(req, timeout=self.timeout) as response:
++                failure_stage = "read"
+                 body = response.read(MAX_RESPONSE_BYTES + 1)
+                 if len(body) > MAX_RESPONSE_BYTES:
+                     raise RemoteError("RESPONSE_TOO_LARGE", "Kaggle response exceeded the response limit.", ambiguous=mutation)
+                 if "application/json" not in response.headers.get("Content-Type", "").lower():
+                     raise RemoteError("NON_JSON_RESPONSE", "Kaggle returned a non-JSON RPC response.", ambiguous=mutation)
++                failure_stage = "decode"
+                 result = json.loads(body)
+                 if not isinstance(result, dict):
+                     raise RemoteError("INVALID_RESPONSE", "Kaggle RPC response was not an object.", ambiguous=mutation)
+@@ -264,7 +293,10 @@
+             raise RemoteError("HTTP_ERROR", "Kaggle HTTP request failed.", status=exc.code,
+                               ambiguous=mutation, diagnostics=diagnostics) from None
+         except (urllib.error.URLError, TimeoutError, OSError, json.JSONDecodeError) as exc:
+-            raise RemoteError("TRANSPORT_ERROR", "Kaggle transport did not yield a complete response.", ambiguous=mutation) from None
++            diagnostic = safe_transport_failure(action, failure_stage, exc, mutation)
++            raise RemoteError("TRANSPORT_ERROR", "Kaggle transport did not yield a complete response.",
++                              ambiguous=mutation, diagnostics={"failure_diagnostic": diagnostic}
++                              if diagnostic is not None else None) from None
+ 
+     def _load_credentials(self):
+         if self._loaded: return
+
+--- installed/hepta_compute_base.py
++++ candidate/hepta_compute_base.py
+@@ -942,6 +942,43 @@
+     return destination, digest(payload)
+ 
+ 
++def public_readiness_failure(value, provider):
++    """Project only the reviewed diagnostic schema; it grants no readiness."""
++    if type(value) is not dict or type(provider) is not str or provider not in {"colab", "kaggle"}:
++        return None
++    common = {"schema", "provider", "stage", "kind"}
++    optional = {"safe_code"} if provider == "colab" else {"rpc_action", "remote_effect_unknown", "errno"}
++    if set(value) - common - optional or not common <= set(value):
++        return None
++    if value.get("schema") != "hepta.readiness.failure.v1" or value.get("provider") != provider:
++        return None
++    stages = {"backend_construction", "inventory", "readiness"} if provider == "colab" else {"open", "read", "decode"}
++    kinds = {"network_timeout", "network_connection", "tls_failure", "tls_certificate",
++             "dependency_missing", "interrupted", "cached_authorization", "account_identity",
++             "dns_failure", "os_error", "json_decode", "url_error", "unclassified"}
++    if (type(value.get("stage")) is not str or type(value.get("kind")) is not str
++            or value["stage"] not in stages or value["kind"] not in kinds):
++        return None
++    if provider == "colab":
++        allowed = {"AUTH_KEYRING_PLATFORM_UNVERIFIED", "AUTH_KEYRING_BACKEND_UNVERIFIED",
++                   "AUTH_KEYRING_PROBE_TIMEOUT", "AUTH_KEYRING_UNAVAILABLE", "AUTH_KEYRING_LOCKED",
++                   "AUTH_USER_INTERACTION_REQUIRED", "AUTH_REFRESH_TOKEN_REQUIRED",
++                   "AUTH_VALID_CACHED_CREDENTIALS_REQUIRED", "account_identity_non_success_response",
++                   "account_identity_response_too_large", "account_identity_request_failed",
++                   "account_identity_unavailable"}
++        if "safe_code" in value and (type(value["safe_code"]) is not str or value["safe_code"] not in allowed):
++            return None
++    else:
++        if type(value.get("rpc_action")) is not str or value["rpc_action"] not in {"refresh", "introspect", "quota"}:
++            return None
++        if type(value.get("remote_effect_unknown")) is not bool:
++            return None
++        if "errno" in value and (type(value["errno"]) is not int or value["errno"] not in {
++                -5, -4, -3, -2, -1, 1, 2, 5, 9, 13, 22, 32, 60, 101, 104, 110, 111, 113}):
++            return None
++    return dict(value)
++
++
+ class Launcher:
+     def __init__(self, home):
+         self.home = Path(home)
+@@ -976,10 +1013,19 @@
+                 cursor = (error.get("details") or {}).get("next_cursor")
+                 if error.get("code") == "LOG_REPLACED" and isinstance(cursor, str) and re.fullmatch(r"[A-Za-z0-9_.-]{1,128}:\d+", cursor):
+                     details["next_cursor"] = cursor
++                if args[:2] in (["batch", "quota"], ["batch", "readiness"]):
++                    diagnostic = public_readiness_failure((error.get("details") or {}).get("failure_diagnostic"), "kaggle")
++                    if diagnostic is not None:
++                        details["readiness_failure"] = diagnostic
+                 raise RouterError(error.get("code", "PROVIDER_FAILED"), details)
+             data = data.get("result")
+         elif data.get("status") in ("blocked", "authorization_required") and not data.get("allocation_blockers"):
+-            raise RouterError(data.get("error_code", "PROVIDER_BLOCKED"))
++            details = {}
++            if args[:2] in (["manage", "inventory"], ["manage", "readiness"]):
++                diagnostic = public_readiness_failure(data.get("failure_diagnostic"), "colab")
++                if diagnostic is not None:
++                    details["readiness_failure"] = diagnostic
++            raise RouterError(data.get("error_code", "PROVIDER_BLOCKED"), details)
+         elif provider == "colab" and data.get("error"):
+             code = data.get("code")
+             safe_code = code.upper() if isinstance(code, str) and re.fullmatch(r"[A-Za-z0-9_.-]{1,128}", code) else "ADAPTER_OPERATION_FAILED"
+@@ -1171,6 +1217,9 @@
+             result["ready"] = not result["blockers"]
+         except RouterError as exc:
+             result["blockers"].append(exc.code)
++            diagnostic = public_readiness_failure(exc.details.get("readiness_failure"), provider)
++            if diagnostic is not None:
++                result["failure_diagnostic"] = diagnostic
+         result["completed_at"] = now()
+         return result
+ 

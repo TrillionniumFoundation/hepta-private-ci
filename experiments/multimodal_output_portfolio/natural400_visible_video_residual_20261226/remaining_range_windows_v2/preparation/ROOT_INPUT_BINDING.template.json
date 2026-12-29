@@ -1,0 +1,90 @@
+{
+  "schema": "natural400.remaining-range-windows-input.v2",
+  "authorized_fixed_indices": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "max_concurrent_jobs": 1,
+  "first_known_failure_stops_new_starts": true,
+  "media_GET_authorized_for_fixed_sources": false,
+  "selected_sha256": "7ac4267dbccc592657a3f93e8b77fca90a30f05eae28b03c2713921a160ad76b",
+  "HEAD_result_sha256": "eefa02865ecf5836e93c95e5a11bf3474803116e7884656e670bc21eb55a64ba",
+  "saved_selector_sha256": "3c907ddcfa5acc30af4b267ea539a26f83f7180a4dca9b679af8f3347ccff10f",
+  "saved_first_window_admission": {
+    "job_id": "1a2b362598f-d253-31e94",
+    "source_commit": "9466edd8c13636842806cc3efaabc985d031e930",
+    "normal_status_original": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"at_unix_ms\": 1798305911833,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2b362598f-d253-31e94\",\n  \"launch_nonce\": \"67b76ab8648121273772fd36454a8bfa\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 431,\n      \"stored\": 431\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "normal_logs_original": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2b362598f-d253-31e94\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b2261726368697665223a207b22616c6c5f5348415f4352435f454f46223a20747275652c20226279746573223a203136383338322c20226d656d62657273223a2034332c20226f726967696e616c5f56325f6661696c65645f756e6368616e676564223a20747275652c202270617468223a20222f686f6d652f7169616e2d71692f486570746152756e74696d655461736b732f6e64752d73617665642d72616e67652d77696e646f772d61646d697373696f6e2d32396332313632322d32303236313232362d76322f66697273745f726561646261636b5f76322e6f726967696e616c2e7a6970222c2022736861323536223a202263636632343335323634376466633761313663646239326465383335633338663039636236343937633637636333333238383265396236376537643039613761227d2c2022636f6d706c6574655f73617665645f77696e646f775f61646d697373696f6e223a20747275652c20226e65775f636f6465635f63616c6c73223a20302c20226e65775f6d656469615f47455473223a20302c20226f726967696e616c5f56325f737461747573223a20224641494c4544227d0a\",\n    \"eof\": true,\n    \"next_offset\": 431,\n    \"offset\": 0,\n    \"size\": 431,\n    \"text\": \"{\\\"archive\\\": {\\\"all_SHA_CRC_EOF\\\": true, \\\"bytes\\\": 168382, \\\"members\\\": 43, \\\"original_V2_failed_unchanged\\\": true, \\\"path\\\": \\\"/home/qian-qi/HeptaRuntimeTasks/ndu-saved-range-window-admission-29c21622-20261226-v2/first_readback_v2.original.zip\\\", \\\"sha256\\\": \\\"ccf24352647dfc7a16cdb92de835c38f09cb6497c67cc332882e9b67e7d09a7a\\\"}, \\\"complete_saved_window_admission\\\": true, \\\"new_codec_calls\\\": 0, \\\"new_media_GETs\\\": 0, \\\"original_V2_status\\\": \\\"FAILED\\\"}\\n\"\n  }\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "result": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-saved-range-window-admission-29c21622-20261226-v2/first_readback_v2/RESULT.json",
+      "bytes": 4788,
+      "sha256": "c559ba89eeb5d840fad09df3a63bb468bbf601fa9c7816a768a1af825c8ee4a5"
+    },
+    "process": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-saved-range-window-admission-29c21622-20261226-v2/first_readback_v2/PROCESS.json",
+      "bytes": 5227,
+      "sha256": "dfae932c84faa3745dec13ca1a79ea92104d11f050f3b0b5397d88108a2c7cea"
+    },
+    "source_after": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-saved-range-window-admission-29c21622-20261226-v2/first_readback_v2/SOURCE_AFTER.json",
+      "bytes": 1043,
+      "sha256": "db8e0ad88a6c0b1c83f4f27b2f3b43db582d1c0b1d8ec65ef51a8e14951676f4"
+    },
+    "file_manifest": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-saved-range-window-admission-29c21622-20261226-v2/first_readback_v2/FILE_MANIFEST.json",
+      "bytes": 5101,
+      "sha256": "97578cd1b17c3cc31a3ea82925ca7cb635b2fad8a3c8918bf47a3286021c02e1"
+    },
+    "archive_receipt": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-saved-range-window-admission-29c21622-20261226-v2/first_readback_v2/ARCHIVE_RECEIPT.json",
+      "bytes": 291,
+      "sha256": "5efd8f16c48bfd13c588b3ae4ff6c9e20d2d3111365240965094993c92060436"
+    },
+    "archive": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-saved-range-window-admission-29c21622-20261226-v2/first_readback_v2.original.zip",
+      "bytes": 168382,
+      "sha256": "ccf24352647dfc7a16cdb92de835c38f09cb6497c67cc332882e9b67e7d09a7a"
+    }
+  },
+  "original_selector_capture": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-first-range-window-29c21622-20261226-v2/first_window_v2/science/window/records/000002_capture.json",
+    "bytes": 19895,
+    "sha256": "3c907ddcfa5acc30af4b267ea539a26f83f7180a4dca9b679af8f3347ccff10f"
+  },
+  "prior_failure_pins_sha256": "e563f4368c37101945d89c8477045b8835e04e719bb058c25b575d189af8d4a9",
+  "recover_only_original_failed_indices": [
+    1,
+    2
+  ]
+}

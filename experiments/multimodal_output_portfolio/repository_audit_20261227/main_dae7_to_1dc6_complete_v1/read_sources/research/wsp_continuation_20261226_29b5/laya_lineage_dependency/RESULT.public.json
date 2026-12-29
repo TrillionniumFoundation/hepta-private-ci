@@ -1,0 +1,113 @@
+{
+  "ACT_known_unique_ids": 40,
+  "ACT_presentations": 160,
+  "CPU_seconds": 0.162205877,
+  "PRICE_known_unique_ids": 32,
+  "PRICE_presentations": 128,
+  "actual_hidden_capture_available": false,
+  "cases": [
+    {
+      "actual_input": true,
+      "case": "actual_episode_consistent_but_incomplete",
+      "passed": true
+    },
+    {
+      "actual_input": false,
+      "case": "wrong_parent",
+      "passed": true,
+      "rejection": "PARENT_ROLE_BINDING"
+    },
+    {
+      "actual_input": false,
+      "case": "missing_saved_price_receipt",
+      "passed": true,
+      "rejection": "PRICE_FORWARD_IDS"
+    },
+    {
+      "actual_input": false,
+      "case": "changed_epoch_order",
+      "passed": true,
+      "rejection": "PRICE_REPEAT_ORDER"
+    },
+    {
+      "actual_input": false,
+      "case": "extra_self_assertion_does_not_complete_exposure",
+      "passed": true
+    },
+    {
+      "actual_input": true,
+      "case": "identical_ACT_tensors_do_not_permit_stale_ACT_hidden",
+      "changed_PRICE_upstream_tensors": 4,
+      "passed": true
+    },
+    {
+      "actual_input": true,
+      "case": "same_weights_do_not_manufacture_activation_artifact",
+      "passed": true
+    }
+  ],
+  "checkpoint_writes": 0,
+  "complete_exposure_ledger_proved": false,
+  "completed": true,
+  "failure": null,
+  "new_GPU_calls": 0,
+  "new_dataset_or_world_samples": 0,
+  "new_model_calls": 0,
+  "new_native_calls": 0,
+  "parameter_dependency_results": {
+    "act_head.2_input": {
+      "actual_cache_reuse_admitted": false,
+      "adapter_prefix_compatible": false,
+      "additional_required_evidence": [
+        "ACTUAL_CAPTURED_INPUT_BYTES",
+        "EXACT_FULL_TOKENIZED_INPUT_AND_MASK",
+        "FROZEN_BASE_AND_ORIGINAL_SOURCE",
+        "MATCHED_BACKEND_DTYPE_GRAD_AND_BATCH_MODE"
+      ],
+      "changed_upstream_adapter_tensors": [
+        "model.scorer.1.A",
+        "model.scorer.1.B",
+        "model.scorer.3.A",
+        "model.scorer.3.B"
+      ],
+      "quality_proved": false,
+      "stage": "act_head.2_input"
+    },
+    "scorer.1_input": {
+      "actual_cache_reuse_admitted": false,
+      "adapter_prefix_compatible": true,
+      "additional_required_evidence": [
+        "ACTUAL_CAPTURED_INPUT_BYTES",
+        "EXACT_FULL_TOKENIZED_INPUT_AND_MASK",
+        "FROZEN_BASE_AND_ORIGINAL_SOURCE",
+        "MATCHED_BACKEND_DTYPE_GRAD_AND_BATCH_MODE"
+      ],
+      "changed_upstream_adapter_tensors": [],
+      "quality_proved": false,
+      "stage": "scorer.1_input"
+    },
+    "scorer.3_input": {
+      "actual_cache_reuse_admitted": false,
+      "adapter_prefix_compatible": false,
+      "additional_required_evidence": [
+        "ACTUAL_CAPTURED_INPUT_BYTES",
+        "EXACT_FULL_TOKENIZED_INPUT_AND_MASK",
+        "FROZEN_BASE_AND_ORIGINAL_SOURCE",
+        "MATCHED_BACKEND_DTYPE_GRAD_AND_BATCH_MODE"
+      ],
+      "changed_upstream_adapter_tensors": [
+        "model.scorer.1.A",
+        "model.scorer.1.B"
+      ],
+      "quality_proved": false,
+      "stage": "scorer.3_input"
+    }
+  },
+  "request": {
+    "bytes": 4569,
+    "sha256": "c2f02b093302ef510924505dc2e41d56f8a6358fe32f0113cb999b31cf656841"
+  },
+  "schema": "hepta.laya.lineage-dependency-qualification.v1",
+  "unseen_paired_quality_evaluation_admitted": false,
+  "wall_seconds": 0.16355813900008798
+}

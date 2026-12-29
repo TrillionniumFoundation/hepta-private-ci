@@ -1,0 +1,845 @@
+--- V1/PROTOCOL_ZH.md
++++ V1R1/PROTOCOL_ZH.md
+@@ -1,51 +1,49 @@
+-# H2 已保存原件的确定分片读回 V1
++# H2 已保存原件读回 V1R1：检查点遍历与失败库存关闭
+ 
+-本包是新的 **source-only、saved-data** 消费者。作者只做源码、原小元数据、AST/compile 检查；没有导入本包函数，没有遍历远端 evidence，没有执行模型、native、codec、CE、DP、求根、反向或 FD。根代理审核、发布并独占所有正式正常入口。
++本包是独立的 source-only 修订。作者只读取既有源和四件失败元数据，进行文件身份、JSON、AST/compile、差分和归档静态核对；没有运行本包 planner、reader、候选、模型、native、codec、CE、梯度或 FD。根代理独占源安装、实际 saved-data normal 和发布引用。
+ 
+-## 1. 原事实与固定输入
++## 1. 原件与历史不变
+ 
+-原科学正常作业为 `1a2ba68ebc1-49c7-29a2`，生产者 MF 为 `63655600cbde49eb77501c241a1fb0d355ff549d0c9678634b17171001ee23dc`。数学子进程 `passed=true/exit0`；原 independent readback 在 1,800 秒遭 wall-limit/SIGKILL，原 outer 为 FAILED。新读回成功也不改写这三项历史。
++原 H2 数学 job `1a2ba68ebc1-49c7-29a2` 的数学结果为成功；原 1,800 秒 reader 和原 outer 失败，均不改写。生产者 MF 为 `63655600cbde49eb77501c241a1fb0d355ff549d0c9678634b17171001ee23dc`，INDEX 为 59,241,043 B / `a291b22a751d57c3f4aa080643170cf3e57defaaab2d90782020dcce3aa36b41`。
+ 
+-固定只读目录是 `/home/qian-qi/work/ndu-controlled-generation-h2-29c21622-v3r1/first_vector_qualification_v3r1/math`。INDEX 为 59,241,043 B，SHA `a291b22a751d57c3f4aa080643170cf3e57defaaab2d90782020dcce3aa36b41`。原计数是 47,363 logical captures、195,073 个 INDEX 前文件、2,538,887,203 个 INDEX 前存储字节和 11,910,106,725 个 unique raw 字节。作者未把这些 producer 计数当作独立读回通过；新读回会逐件核实。
++第一次 sharded V1 的 PLAN job `1a2bb1c6cfc-49c7-4216` 也已实际失败。其 MF `76f262d003368e3ab505dd75877e0c23c00f28bfb2200970cea8caa08be39b7e`、原 HANDOFF、原协议及四件完整 ERROR/PROCESS/RESULT/receipt 在 `provenance/reader_v1*` 保留。V1 没有成功 PLAN，不能据该失败继续启动旧分片或重用其空库存。
+ 
+-本包还逐字保留原请求、START、terminal status、完整 stdout/stderr、MATH_PROCESS、MATH_RESULT、CONTROL_RESULT、OUTER_RECEIPT 和实际 ROOT_RUN_BINDING 的既有原件。规划阶段读取原小 CONTROL ZIP，核全部 276 成员 SHA/CRC/EOF，并与这些原件和原 source-before/after 连接。它不要求生成或重新下载旧超大数学 ZIP；那个旧归档/读回没有成功完成，不能伪造其 receipt。
++新的独立 namespace 为 `/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1`；源安装、output 父目录、normal key 都用新 R1 身份。旧数学输入路径、原 run identity、全部科学字节不变。这是显式新修订的一次许可入口，不是旧 key 自动 retry。
+ 
+-## 2. 固定算法与阶段
++## 2. 失败能说明什么
+ 
+-1. **plan**：核本包和生产者完整源、原正常历史、原 INDEX；读取每个 entry 的完整 manifest；以 blob SHA 顺序、原 logical sequence 和原 comparison 顺序作确定分区。只额外读取一次 `H2.fixed_probe_definition` 的小原图以取得原坐标索引；该图仍在正式 graph 分片中完整再核一次。记录此一次元数据重读，不把它算作数学调用。计划原样保存所有 task 的连续半开区间、声明工作量和资源，随后不可根据结果改点或拆失败任务。
+-2. **cas**：每个 unique blob 全部 compressed SHA、单 zlib 流、raw 长度/SHA/EOF；覆盖 INDEX 全表，无遗漏、无重复。
+-3. **graph**：每个 logical graph 用继承的完整 inert GraphView 验证，包括全部节点、引用、无环、全部数组/字节池、dtype/shape/C/F/原词、别名、无不可达节点/池。先记录完整 validation return，再做小的保存值投影；不恢复 live 模型类。
+-4. **comparison**：逐字读完 producer 已保存的 comparison，保留完整原返回。它们的 `typed_readback` 必须在最终 join 等于新的独立 GraphView 计数，不能仅看原 `passed`。
+-5. **join**：只消费每个实际成功阶段的原 request/START/status/全部两流页、receipt、完整小 ZIP 和 JOURNAL。顺原序连接所有捕获/数组/命令与下述语义；核整个数学目录无新文件、每个文件原 inode/size/mtime/ctime 未变，且每个内容均已由相应分片或 side-file 读取覆盖。
++四件元数据记载 work expired，wall 338.3202474389691 秒，user CPU 4.3995 秒、system CPU 2.169916 秒，RSS 347836 KiB。失败归档中的 INPUT_FILES 和 JOURNAL 都是 0 B。旧 `snapshot_tree` 在第一个 checkpoint 前完整求值 `sorted(root.rglob('*'))`；此前还读完 47,363 个 entry header。原记录没有这两段的独立时间。
+ 
+-一次 graph 不拆到不同进程中；超调度目标的单个原合法 graph 独占一个 task，仍受原 1M nodes/16M visits/depth128/512parts 门和本 normal 的硬预算。**不能把超时解释成验证成功**。没有自动 retry、换 key 或把失败 task 改成更小 task 的逻辑。
++因此不能把 wall 减 CPU 当成 fsync 耗时，更不能声称库存逐行 fsync 导致本次失败：旧 Journal 本来就是 128 行/1 MiB 批量同步，此次尚未写库存行。共享 CPU 竞争、冷目录 I/O、重复 metadata 查询及前置 header 读取都没有被原证据分别测量。旧 finally 又用已经关闭的 work 回调关闭 inventory，遮蔽了首个异常。
+ 
+-## 3. 完整关联范围
++## 3. 完整语义保持
+ 
+-全局读回同时核：18,644 Recorder request/return pairs、18 轴累计 reservation 及原 input/10 行完整 ledger；730 nodes、720 个非根真实父子连接、每边 16-step trace 的初始/终态 400 词、body/held input、当前 composed/candidate 与 raw selected/complement carry；10 root bundles、90 decisions、146 hard bundles 和 584 个完整 payload 的内容身份。
++仍先核完整新源、原生产者源、原正常控制和完整小 CONTROL ZIP，再核 INDEX。所有 entry 的原 bytes/SHA、完整 graph manifest、原顺序的声明数全部读取；一次小 probe 原图只提供固定坐标，后续原 graph 分片仍完整核它。
+ 
+-native 是原 **434** 条命令：HELLO1、LINEARIZE360、VJP72、QUIT1；非 stderr 原 callback 为 **1,735**。逐条恢复实际 LF wire，request SHA 不含 LF、return SHA 含 LF，13 primal/8 reverse 数值词、conditioning、handle、seed、DENY_ALL、固定 h1 与外置费全部连接。还将应用层全部 360 forward 和 72 reverse records 与这些真实返回逐字相连。新消费者不启动 native，也不重求 cubic、均值/协方差或 VJP。
++CAS、graph、comparison 的贪心半开分区和各维度上限不变；每个原图仍不可拆分。所有 unique CAS、全部节点/引用/原数组词/别名/不可达池、原 comparison 和全局 causal joins 均不删减。新库存仍逐文件保存原 `name/stat/pin` JSONL，side 文件仍完整 SHA，evidence 内容仍由相应完整分片核查。最终 join 仍核原完整 inventory、每件 stat 及完整文件集，没有用摘要替代原记录。
+ 
+-四份原 NPZ 的所有 key/dtype/shape/原词连接 retained request、原 file return、原 complete_readback。96 个 normalized CE 组各保留 raw request/return、zero request/return 与 normalized return，共 192 个旧 CE 调用；连接实际 logwords、value words、原 post/prior、row/context 和 fixed fees。只核已保存的标量相减、负号、Fraction 费用代数和对应原字，不重新调用 exp/log/tanh、CE、dot、gradient 或 FD。两个 FD 报告和原两方向输入/analytic-dot return 仅作保存值关联。
++原范围仍是 47,363 logical captures，195,073 个 INDEX 前 evidence 文件，2,538,887,203 个 INDEX 前存储字节和 11,910,106,725 个 unique raw 字节；还须包含 INDEX 及固定 math side 文件。全部真实计数只有后续实际读取可确认。本包不重算原 360 LINEARIZE、72 VJP、两方向 FD 或 730 个 probe terminal，不读取新目标。
+ 
+-该 terminal 明确是原 target-free smooth probe，非真实质量或 hard lower bound。它的 DEFINITION/身份必须与本包逐字继承的原定义相符。全图储存检查、保存值关联和原有限两方向实验各有其范围；本包不提供全 IEEE 图导数、所有方向梯度、全局训练或 holdout 结论。
++## 4. R1 遍历与顺序
+ 
+-## 4. 真实 normal 与失败保全
++`h2_saved_inventory.walk_files` 使用 no-follow `os.scandir`，每个枚举项之前和之后检查工作期限，按每个目录内的全部名称统一排序后深度遍历。不会把目录单独排在文件前。该顺序与旧 `sorted(PosixPath)` 的路径分量字典序一致。
+ 
+-`source/root_plan.py --mode requests` 只从已完成的 PLAN 生成 root 可直接提交的全部 normal 请求；`--mode completions` 只索引真实已保存 originals，并生成最终 join 请求。两者不调用 H、不启动 subprocess、不重建丢失的 accepted/terminal。目录命名固定为 `SERVICE_ROOT/<stage-id>/{NORMAL_REQUEST.original.json,NORMAL_START.original.json,NORMAL_STATUS.original.json,LOGS_0000.original.json,...}`。原 start 的 `reused` 真值保留；同 key 的正式观察可以是真实已有 launch 的引用，但不能生成新的科学执行或省去完整 normal 证据。
++每个枚举项只取一次 no-follow `DirEntry.stat`，用同一个结果判型、拒绝 symbolic link、要求普通文件单硬链接并记录原五元 stat。目录用 no-follow fd 打开，检查列举前后身份、子目录进入身份，拒绝重复 physical directory alias。所有文件、目录及异常都被处理；不捕获或忽略遍历 OSError。
+ 
+-每个 stage 都先 exclusive mkdir，普通原返回通过紧凑 JSONL 保存。每 128 行或 1MiB 执行一次 file fsync；末尾完整 flush/fsync、directory fsync 和 SHA 读回之后才可发布成功。这里没有假称每行已单独 durable。完整失败前缀留在其唯一目录；时间到达绝对 closing deadline 时 `_exit(124)`，不进入 ZipFile/解释器 finally 的额外 I/O，可能没有最后 receipt，必须如实记录缺件。
++原文件/字节门不变。另明确目录数量至多 240,000、深度至多 128 的遍历资源门；触门是失败，不跳过子树。旧输入是根保管且无并发写入的 immutable tree，本方案不声称抵抗能伪造 inode/时间的攻击者，也不声称原子文件系统 snapshot。
+ 
+-工作期结束后 closing deadline 仅为 `min(entry+work+60, work_end_actual+60)`，不能重给 60 秒。源码/input/归档/receipt/stdout 都受同一 closing deadline；成功末尾 timer 仍武装，直接 `_exit(0)`。CPU hard、AS 和外层 normal 也同时约束。新 stage ZIP 只含自己的小读回结果；不会再归档或复制旧数学目录。
++最终 join 和新输出总库存也使用同一有检查点的遍历。join 逐文件的原 stat 核对与第二次完整集合核对仍保留。
+ 
+-## 5. 启动顺序
++## 5. 耐久与期限
+ 
+-先 source-only 安装本包（包括 create-only 的 `first_saved_readback_v1` 空父目录），根填写外部 ROOT_BINDING 的真实本包 MF、授权字段并记录其完整 SHA。只启动一次 plan。根核该 normal 和实际计划后使用 metadata helper 生成请求，按计划一个 task 一个 normal、最多同时一个 stage。最后把各阶段真实 normal originals 交给 metadata helper，唯一 join 正常执行。失败/UNKNOWN 尚未消除时不构造占位成功 COMPLETIONS。
++普通 JOURNAL 保持 128 行或 1 MiB 同步；仅 INPUT_FILES 改为 4,096 行或 1 MiB 的固定块。所有行仍原样写入，无采样。每个完整块 file flush/fsync，最后 file fsync、directory fsync、完整 SHA/EOF 全通过后才能产生完整 journal pin。每行不声称单独 durable。硬截止时最多只知道已同步前缀，pending 块不能冒充完整库存。
+ 
+-旧目标文件、媒体源、模型资产和 native 可执行文件均不被运行或重新打开。能打开的数据限于：原冻结 source、原小 CONTROL ZIP、固定旧 math 目录、实际正常控制和新 reader 自有输出。图内保存的路径只是字符串，不被当作文件访问请求。
++inventory 的持有者是 runner。正常完成时在 work 内封口以形成 PLAN；异常时不在 `make_plan` 的 finally 继续调用 work。runner 先保留 primary error，再把仍持有的 inventory 回调改成 `budget.close`，在同一个绝对 closing deadline 内封存失败前缀。关闭错误只进 preservation_errors，不能替换 primary，也不能使 PLAN 通过。
+ 
+-## 6. 文件一致性的实际前提
++work 超时采用独立于 OSError 的 `ReaderDeadlineExceeded`，避免被目录库的 OSError 处理误吞。work 300 秒、close 60 秒及所有 CPU/AS 上限不变。close 截止仍是 `min(entry+work+60, actual_work_end+60)`，截止直接 `_exit(124)`，不进入 ZipFile 隐式额外 I/O。没有延时、自动 retry 或失败后缩片。
+ 
+-旧输入是由根保管且不再写入的 immutable 保存目录。计划记录所有文件 stat，CAS/entry/comparison/side 文件分别完整 SHA 核；最终复核 stat/完整文件集。缓存只共享已核完整 raw 的不可变 bytes，GraphView 内的独立数组节点/alias 仍按原规则验证。此方法并不声称在恶意写入者可改写 inode 并伪造元数据的环境中构成原子文件系统快照。
++## 6. 新诊断与实际门
+ 
+-新输出使用 exclusive stage flock，避免两个 reader 同时分配全局输出余额。单 stage 128MiB 原字、160MiB ZIP；新 `first_saved_readback_v1` 全阶段输出总硬门 4GiB，最终消费的已完成 stage ZIP 总门 2GiB。门触发时真实失败，不裁剪任何原件或降低验证范围。
++最多 14 个阶段事件分别记录 INDEX、probe、CAS declarations、graph headers、partition、inventory、inventory seal 的开始/结束。每个事件原样写入普通 JOURNAL 并同步。事件含整数 monotonic_ns/process_cpu_ns 和完成计数；这些是测量，不是算法成本校准或唯一原因归因。失败 PROCESS 还保存当前阶段、已完成 header 数和遍历计数。关闭时 `INVENTORY_STATUS.json` 明确完整 snapshot 与失败 prefix。
++
++根必须审本包源及实际资源后，才能安装并唯一启动新 PLAN。只有真实 PLAN 成功，才生成各 worker 的请求；只有全部实际 normal、完整分片/归档及唯一 global join 成功，才称新 saved-data 审计完成。静态复杂度减少不保证 300 秒必够。若本版仍失败，完整保留该事实，不自动增时或换 key。
+--- V1/RESOURCE_AND_INHERITANCE_ZH.md
++++ V1R1/RESOURCE_AND_INHERITANCE_ZH.md
+@@ -1,37 +1,34 @@
+-# 静态资源、覆盖与算法继承
++# R1 静态 I/O 计数与未改变的资源门
+ 
+-## 原失败可以证明什么
++## 保持的硬上限
+ 
+-原 `finish_h2.py` 将完整 unique CAS、所有 logical graphs、每记录 flush/fsync 以及最后大 MATH ZIP 制作都放入单一 1,800 秒 reader。原正常控制显示 reader wall-limit 后 SIGKILL，不能单凭该事实断言图解码、fsync 或归档哪一项是唯一耗时源。本版本不重跑数学以诊断，也不把 1,800 秒直接提高后称修复。
++|阶段|work / close|CPU soft / hard|AS|normal|
++|---|---:|---:|---:|---:|
++|plan / CAS / comparison|300 / 60 秒|240 / 270 秒|2 GiB|420 秒|
++|graph / join|600 / 60 秒|540 / 570 秒|2 GiB|720 秒|
+ 
+-## 固定调度门
++每个 normal 仍为 1 CPU、nice 15，保持原 `min(allowed_affinity)` 选择，并新增保存选择前的完整 allowed affinity。没有移到另一 CPU、解除 affinity 或修改权限。共享调度造成的 wall 不可由 source 预先保证。
+ 
+-|阶段|连续区间的目标上限|work/close wall|CPU soft/hard|AS|normal wall|
+-|---|---|---|---|---|---|
+-|plan|原 INDEX、全部 entry header、全部 stat、一次小 probe 原图|300/60s|240/270s|2GiB|420s|
+-|cas|2,048 files；512MiB raw；128MiB compressed|300/60s|240/270s|2GiB|420s|
+-|graph|1,024 logicals；8M nodes；128M visits；512MiB node JSON；512MiB independent words|600/60s|540/570s|2GiB|720s|
+-|comparison|2,048 files；64MiB original JSON|300/60s|240/270s|2GiB|420s|
+-|join|全部成功 slice 的小档、原 4 NPZ、全局记录关系和 stat 末检|600/60s|540/570s|2GiB|720s|
++全部原门保持：source 8 MiB、INDEX 128 MiB、file 128 MiB、blob 32 MiB、raw 48 GiB、原树 12 GiB / 240,000 files、每 journal 64 MiB / 每行 8 MiB、单 stage 原件 128 MiB、小 ZIP 160 MiB、新输出总 4 GiB、最终成功 shard ZIP 总输入 2 GiB。分片 table、1M nodes / 16M visits 的原单图门、MAX_TASKS 8192 与 max_parallel 1 都不变。新增遍历目录数 240,000 / 深度 128 是资源拒绝门，不授权漏项。
+ 
+-两个纯 metadata 帮助入口另受 CPU120/150s、AS1GiB、总wall180s、normal240s、输出128MiB门；它们只写请求或既有原件路径清单，不调用分片或全局 reader。
++## 可由源码证明的变化
+ 
+-每个 normal 固定 1 CPU、nice15。阶段不自动并行；flock 拒绝同时执行。每个进程 cache 上限128MiB；GraphView 仍只缓存两个 fragment，offset tables 为12 bytes/node，单图最高1M节点。旧 INDEX 59MB JSON 的解码、Python容器开销、NumPy基础库、所选小投影及 kernel/page-cache 行为需要真实观测，**2GiB 是准入硬门，不是已测峰值上界**。完整一图最坏仍受原512parts/深度/原 pool 门；任何合法单图未能在本进程预算内完成就留下真实失败。
++设 F 是实际文件数，D 是目录数，E=F+D-1，B 是 inventory JSONL 总字节。
+ 
+-分片数只由原 header 和固定贪心规则决定：先按表序累加，加入下一项若超过任一目标则结束当前区间；不得漏掉它。所有 logicals 再核声明等于真正 validator 计数。最多8,192tasks；实际 task 数、全 normal wall 上限之和及各组 max 出现在实际 PLAN，而不是作者推测。作者尚未运行 planner，不能宣布实际数量、总时长或资源已经足够。
++1. 旧 snapshot 使用整树 eager `sorted(root.rglob('*'))`，第一个 loop checkpoint 直到求值结束。新 walker 在每个目录/每项枚举前后检查期限；内存排序每次仅对一个已受总项数门限制的目录执行。全树排序改为每目录排序，总比较阶为 `sum n_d log n_d <= E log E`，路径对象不再为整棵树同时建立。
++2. 旧 loop 对每个普通文件显式查询 is_symlink、is_dir 和 lstat；新 loop 用一次 no-follow DirEntry.stat 完成三项判定。目录增加两次 fd stat 和进入身份核对，文件内容 SHA 读取不减少。这里计的是源码操作；不把 filesystem 缓存和系统调用合并差异冒充实测加速。
++3. 原 47,363 次 entry 完整 SHA/JSON 读取和 graph scheduling hints 不变；其 source read 每件仍保留 fstat-before、fstat-after、path lstat/完整 EOF。新阶段事件将它与 inventory walk 分开观察。
++4. 普通 JOURNAL 仍 128 行/1 MiB。inventory 阈值改为 4,096 行/1 MiB。阈值触发的块数至多 `floor(F/4096)+floor(B/2^20)`，再加末尾一次同步；初始化另一次 file fsync。以 F<=240000、B<=64 MiB 计，阈值/末尾同步总至多 123 次，初始化另计。旧相同上界为 1940 次，初始化另计。这是最坏静态上界，不是 V1 实际次数；V1 inventory 0 行，未发生库存行批量同步。
++5. 每条原 JSONL 仍写一次；最终 SHA/EOF、archive 输入全 SHA 和完整 ZIP SHA/CRC/EOF 均保留。部分 inventory 的每条写入没有成功 ACK。byte cap 未按压缩率放宽。
+ 
+-plan 的大 INPUT_FILES JSONL 和每 task JOURNAL 各≤64MiB，每帧≤8MiB；共享 stage 原字总≤128MiB、ZIP≤160MiB。每64M以外的数据真实拒绝，没有截断/摘要替换。全局 first_saved_readback 目录≤4GiB；join 的实际输入 stage ZIP 总≤2GiB。metadata 请求/完成清单生成各自≤128MiB，源码安装原包≤16MiB。需要根对实际可用磁盘作正常准入；未提供新空间实测。
++## 内存与时限边界
+ 
+-## 继承证明及新逻辑
++原 INDEX JSON、预期文件字典、所有 scheduling rows 仍要同时容纳。新 walker 存每层排序条目和已见目录 identity；没有把这些 Python 容器体积伪称精确 RSS 界。2 GiB 是运行拒绝门，不是作者测得的需求。文件/目录项数、日志字节、深度和输出门使逻辑工作有界，但共享 CPU/磁盘的耗时无静态有限上界保证。
+ 
+-`metadata/INHERITED_INERT_IDENTITY.json` 给出六个完整继承文件，以及从生产者真实 `mm4_typed.py` 到 inert reader 的12个函数/方法 AST 同一性。原27类 registry 原字 SHA `15ae959df045408523aae71c30371df60cde1677215aac0ee4f5c909c4666479` 保留。没有 Encoder、live restore、admitted_classes、candidate import 或 compare_original 重放；原 compare_original 报告只完整保全并与新的 typed stats 对照。
++新增诊断最多 14 个阶段事件和一件小 INVENTORY_STATUS，仍从同单 stage 128 MiB 余额扣除；未另加额度。只读 side 文件和实际成功源/控制读回照旧，初始及结尾 source/input identities 照旧。最坏截止没有额外补档保证，已 fsync 原件留在唯一失败目录。
+ 
+-新 CAS 层仅改变保存文件来源/有界 immutable bytes cache，完整 zlib/raw/SHA/EOF 门仍在。一个独立 graph 的全部数组池、逻辑别名和原词都由原 GraphView 验证；小投影只用于后续 join，不能替代这项完整验证。最终逐 graph 统计与原 comparison 比较，并按 INDEX 唯一覆盖计数。
++## 继承范围
+ 
+-`metadata/NATIVE_READER_ADAPTATION.patch` 展示已审 paired native saved reader 到本 H2 的明确矩阵变化（42→434命令，32→360LIN，8→72VJP，167→1735callbacks），加保存 handle/conditioning/scalar/reverse 原件以连接 H2 应用层。native wire 头、13/8字段、SHA/LF、DENY_ALL、原钟/费用位置不改。这里的“callbacks”都是读取历史原件，不是新增 native 调用。
++所有数学、完整 inert graph、CAS、native saved wire、projection、global semantic joins、原正常控制历史和原 source provenance 逐字继承。变化限于新 namespace/key、inventory 遍历/同步政策、可关闭流的持有权、deadline 异常类型和阶段元数据。`metadata/R1_SOURCE_DIFF.patch` 与完整差分列表逐项给出；旧 STATIC_REPORT / RESOURCE_BOUNDARIES 等 metadata 作为 V1 原字历史保留，不当新 R1 实际报告。
+ 
+-新增 parent/CE/fee/NPZ 关联代码只进行字节、类型、原数组索引、已有标量的显式相减/取负与 Fraction 费用身份算术。不会求 exp、log、tanh、DP、raw-to-output、梯度、dot、FD 或 cube root。新读回保存一个更强的来源/关系证据，不把它称为新梯度实验或完整 IEEE 导数证明。
+-
+-## 可以恢复哪些结论
+-
+-只有在全部实际 normal、每个 shard 的完整 EOF、最后 global join、源与输入末检、小输出归档都成功之后，才能称本次独立 saved-data 审计完成。先前数学9项门、原360LIN72VJP和两方向FD仍是先前科学结果；原 outer 和旧reader仍保持失败。任何未完成/失败/缺原 normal 的 task 都使最终通过不可得。
++本修订没有执行任何 planner/worker/join，也没有重读远端 195,073 件原件。只运行作者的本地文件身份与 AST/ZIP 静态封装，不提供新的数值、性能、导数或训练结论。
+--- V1/ROOT_USAGE_ZH.md
++++ V1R1/ROOT_USAGE_ZH.md
+@@ -1,34 +1,32 @@
+-# 根执行器接口
++# 根执行接线：独立 H2 saved-reader V1R1
+ 
+-本包没有自动 H 调用、调度循环或科学启动器。所有 normal 请求由根显式提交，保存工具原件后再继续。
++根代理是唯一 source 安装 / normal / H / 科学 / Git ref 操作者。作者只交源，不启动本包。
+ 
+-## 源物化
++## 新路径与固定旧输入
+ 
+-根只读确认新 task root 是否存在；若缺失，可用附 `NORMAL_ROOT_MKDIR.request.json` 单次建立它。上传本包 `SOURCE_ORIGINALS.zip` 与相同字节 `executor/prepare_install.py` 到 task root。附 source-only install 请求只能写 `source_package` 和 `source_install_once_v1`，完整 ZIP SHA/成员CRC/EOF/已写文件SHA、AST/compile 核完后创建空的 `first_saved_readback_v1` 父目录。不能把安装成功称为 saved-data 验收。
++新 root：`/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1`。
++源：该目录 `source_package`；输出父目录：`first_saved_readback_v1r1`；安装报告：`source_install_once_v1r1`。
+ 
+-## 外部实际授权
++旧 H2 math 和 source 路径保持 V3R1；旧 INDEX 原 SHA、旧 run identity、旧正常控制不改。V1 failed PLAN 的 request/key/output 不复用；四件失败原字与旧 source MF 留在 provenance。
+ 
+-按 `templates/ROOT_BINDING.template.json` 填完整 reader MF 和 `authorization='root-authorized-saved-data-only-no-replay'`；其它固定路径、原run和INDEX不改。保存真实完整 JSON 字节为 task root `ROOT_BINDING.json` 并取得SHA。NORMAL_PLAN 模板只需填该SHA；本包最终 handoff 会提供已填本包MF、尚未填授权SHA的请求。没有假定模型或目标授权。
++## 源安装
+ 
+-## plan → workers → join
++根先只读确认新 namespace；必要时唯一 mkdir 请求。将完整本包 ZIP 和同字 `executor/prepare_install.py` 传到新 root。源安装请求只 create-only 写新 source_package 和报告目录；逐件完整 SHA/CRC/EOF/安装回读及 AST/compile 后创建空的 first_saved_readback_v1r1。
+ 
+-根以一次实际正常作业执行 plan，完整保存其 request/start/status/logs。它生成 `first_saved_readback_v1/plan/PLAN.json`、INPUT_FILES、JOURNAL、小ZIP及receipt。根先验收这份实录，才可用以下纯 metadata 入口生成 task 请求：
++该包无实际安装或 normal 成功占位。最终交接提供 SOURCE_MANIFEST、完整 ZIP、已填 source SHA 的请求模板。只有 ROOT_BINDING.authorization 和实际 binding SHA 由根在准入后填入；不得复用 V1 授权的旧 MF。
+ 
+-```text
+-/usr/bin/python3.14 -I -B source_package/source/root_plan.py \
+-  --mode requests --root SOURCE_ROOT --source-sha READER_MF \
+-  --binding ROOT_BINDING --binding-sha ACTUAL_BINDING_SHA \
+-  --plan ACTUAL_PLAN --plan-sha ACTUAL_PLAN_SHA --output NEW_REQUEST_DIRECTORY
+-```
++## 执行顺序
+ 
+-该目录的 `plan.NORMAL_REQUEST.json` 是已执行 plan 的精确参考，不能再次提交。`RESULT.json.order` 后续各 task 请求可依次执行；每个正常原件保留在新的 `SERVICE_ROOT/<task-id>`。只使用真实原返回，不从本地 RESULT 推造 normal 成功，也不因超时换 key。
++1. 新正常请求只启动一次 `plan`，key 为 `ndu-h2-saved-plan-29c21622-v1r1`，仍为 300+60 work/close、420 normal、1CPU/2GiB。
++2. 根读取完整 normal/receipt/PLAN/INPUT_FILES/INVENTORY_STATUS/小 ZIP。若失败，保存前缀，不创建成功 completion，不自动换点或拆片。
++3. 只有真实 PLAN 完整通过，才用同源 `root_plan.py --mode requests` 生成固定 task 请求；这个 helper 不启动任何 H 或 reader。其 plan 请求仅作已执行参考。
++4. 每个 task 按 PLAN 串行实际执行，保存 request/start/status/完整两流/receipt/小 ZIP。全部成功后，`root_plan.py --mode completions` 只索引这些真实原件，生成唯一 join 请求。
++5. 最终 join 逐分片完整读回并作原全局关联与文件全集末检。不能用此结果改写旧 math、旧 1800s reader 或 V1 PLAN 的历史状态。
+ 
+-全部 task 实际成功后，用相同 metadata 入口 `--mode completions --service-root SERVICE_ROOT --output NEW_COMPLETIONS_DIRECTORY` 绑定原件。该操作产生 COMPLETIONS 和唯一 JOIN.NORMAL_REQUEST，不运行全局 reader。根审查后提交 join；再读取其完整正常原件/receipt/小ZIP。
++metadata helpers 仍为 CPU120/150、AS1GiB、wall180、normal240。源安装仍为 CPU40/45、AS256MiB、wall60、normal90。其他一切 caps 见资源文档和原字 contract。
+ 
+-若 H 的 start 返回丢失或未知，当前脚本没有猜测/重发逻辑。根必须取得真实同job或同key正式观察原件；若完整 custody 不足，本片停止在缺件状态。已经失败的输出目录绝不覆盖。根若决定另版改进读回器，应另source/root/key保存全部原失败。
++## 异常与截止
+ 
+-## 完成原件 schema
++R1 把工作 deadline 异常与 OSError 分开。库存文件归 runner 持有；超时后只在原绝对关闭期封存，原 primary error 不被库存 close 覆盖。新增阶段 ns / CPU ns 只是诊断；同一 CPU 上的调度竞争不被误报为 reader 数学耗时。
+ 
+-每个 completion 必须含 `normal_request`、`normal_start`、`normal_status`、`normal_pages`、`receipt`；每件都是绝对路径、完整bytes/SHA256。pages 是原序完整 stdout/stderr 页，不是摘录。join 以真实 normal argv 对齐 source/binding/plan/task/output/resource，核status/EOF/durable/zero-stderr与stdout receipt SHA，再核小档全成员和loose原件。最终最多一次正常 global join，不重复遍历原大图。
+-
+-独立失败结果只说明该 reader 阶段失败；不能对原数学 9门重新判失败或成功。新读回本身没有新科学调用。
++绝对 close 截止使用不可捕获非零退出。可能没有末尾 receipt/ZIP，不能伪造；只保留真正 fsync 的前缀与真实 normal 失败。成功则必须完整 inventory、全源/INDEX 末检、归档全字验证、receipt 全部完成。
+--- V1/executor/prepare_install.py
++++ V1R1/executor/prepare_install.py
+@@ -25,8 +25,8 @@
+ 
+ 
+ def main(a):
+-    started=time.monotonic();owned=Path('/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1')
+-    if (Path(a.destination)!=owned/'source_package' or Path(a.report_dir)!=owned/'source_install_once_v1'
++    started=time.monotonic();owned=Path('/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1')
++    if (Path(a.destination)!=owned/'source_package' or Path(a.report_dir)!=owned/'source_install_once_v1r1'
+         or Path(a.archive)!=owned/'SOURCE_ORIGINALS.zip' or Path(__file__)!=owned/'prepare_install.py'):
+         raise ValueError('Exact independent H2 saved-reader namespace only')
+     out=Path(a.report_dir);directory(out,True)
+@@ -65,7 +65,7 @@
+                     data=(dst/name).read_bytes();tree=ast.parse(data,filename=name)
+                     compile(tree,name,'exec',dont_inherit=True)
+                     syntax.append({'name':name,**pin(data),'AST_compile_only':True})
+-            directory(owned/'first_saved_readback_v1',True)
++            directory(owned/'first_saved_readback_v1r1',True)
+             for name in names:
+                 path=dst/name;path.chmod(0o444)
+                 with path.open('rb') as f:os.fsync(f.fileno())
+--- V1/source/h2_saved_admission.py
++++ V1R1/source/h2_saved_admission.py
+@@ -83,7 +83,7 @@
+         and b['authorization']=='root-authorized-saved-data-only-no-replay' and b['no_retry'] is True,
+         'root-only new readback authorization, not scientific authorization')
+     io.require(b['producer_source_root']==C.OLD_SOURCE and b['math_root']==C.MATH_ROOT
+-        and b['output_root']==C.NEW_ROOT+'/first_saved_readback_v1' and b['run_identity']==C.RUN_ID
++        and b['output_root']==C.NEW_ROOT+'/first_saved_readback_v1r1' and b['run_identity']==C.RUN_ID
+         and io.exact(b['index'],C.INDEX_PIN),'fixed source, existing evidence, fresh output ownership')
+     return b
+ 
+--- V1/source/h2_saved_completion.py
++++ V1R1/source/h2_saved_completion.py
+@@ -17,7 +17,7 @@
+     limits=C.RESOURCE[stage];ident=task if task is not None else stage
+     return {'host':'rog','cwd':C.NEW_ROOT,'executable':'/usr/bin/python3.14','args':args,
+         'timeout_seconds':limits['work_wall']+limits['close_wall']+60,'memory_max_bytes':limits['as_bytes'],
+-        'cpu_quota_percent':100,'nice':15,'idempotency_key':'ndu-h2-saved-'+ident+'-29c21622-v1'}
++        'cpu_quota_percent':100,'nice':15,'idempotency_key':'ndu-h2-saved-'+ident+'-29c21622-v1r1'}
+ 
+ 
+ def descriptor(value,cap=C.FILE_CAP):
+@@ -152,13 +152,16 @@
+         checkpoint();name=io.relative(item['name']);path=Path(C.MATH_ROOT)/name
+         io.require(name not in names and io.stat_word(path)==item['stat'],'same exact saved file across all slices')
+         names.add(name);file_count+=1;byte_count+=item['stat'][2]
+-    present=set()
+-    for path in Path(C.MATH_ROOT).rglob('*'):
+-        checkpoint();io.require(not path.is_symlink(),'no changed evidence link')
+-        if path.is_file():present.add(path.relative_to(C.MATH_ROOT).as_posix())
++    from h2_saved_inventory import walk_files
++    present=set();final_traversal={}
++    for path,name,saved_word in walk_files(Path(C.MATH_ROOT),checkpoint,file_cap=C.MAX_FILES,
++            byte_cap=C.TREE_CAP,metrics=final_traversal):
++        checkpoint();io.require(name not in present,'one final physical inventory occurrence')
++        present.add(name)
+     io.require(present==names and file_count==plan['tree']['files'] and byte_count==plan['tree']['bytes'],
+         'complete unchanged global file coverage with no extras')
+     result.update(stage_normals=normals,plan_normal=admitted['normal'],all_original_file_count=file_count,
+         all_original_file_bytes=byte_count,saved_stage_archive_bytes=total_archive,
++        final_inventory_traversal=final_traversal,
+         inode_snapshot_scope='nonconcurrent root-owned immutable originals; SHA checked per covered file, not atomic adversarial snapshot')
+     return result
+--- V1/source/h2_saved_contract.py
++++ V1R1/source/h2_saved_contract.py
+@@ -1,12 +1,12 @@
+ """One fixed saved H2 run; no model, target or numerical-kernel entry point."""
+-PROFILE = 'ndu.H2.sharded-saved-readback.v1'
++PROFILE = 'ndu.H2.sharded-saved-readback.v1r1'
+ PRODUCER_SHA = '63655600cbde49eb77501c241a1fb0d355ff549d0c9678634b17171001ee23dc'
+ RUN_ID = '73bd726ae04492765726ad6c48f114be50d2f775536490ff7c90eb867dd8cf7a'
+ OLD_JOB = '1a2ba68ebc1-49c7-29a2'
+ OLD_ROOT = '/home/qian-qi/work/ndu-controlled-generation-h2-29c21622-v3r1'
+ OLD_SOURCE = OLD_ROOT + '/source_package'
+ MATH_ROOT = OLD_ROOT + '/first_vector_qualification_v3r1/math'
+-NEW_ROOT = '/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1'
++NEW_ROOT = '/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1'
+ INDEX_PIN = {'bytes': 59241043, 'sha256': 'a291b22a751d57c3f4aa080643170cf3e57defaaab2d90782020dcce3aa36b41'}
+ ACTUAL_COUNTS = {'logical_captures': 47363, 'files_before_index': 195073,
+                 'disk_bytes_before_index': 2538887203, 'raw_unique_bytes': 11910106725}
+@@ -29,6 +29,19 @@
+ RAW_CAP = 48 << 30
+ TREE_CAP = 12 << 30
+ MAX_FILES = 240000
++INVENTORY_DIRECTORY_CAP = 240000
++INVENTORY_DEPTH_CAP = 128
++INVENTORY_BLOCK_LINES = 4096
++INVENTORY_BLOCK_BYTES = 1 << 20
++INVENTORY_POLICY = {
++    'revision':'v1r1', 'walk':'checkpointed-nofollow-scandir',
++    'order':'PosixPath component lexicographic', 'directories':INVENTORY_DIRECTORY_CAP,
++    'depth':INVENTORY_DEPTH_CAP, 'inventory_block_lines':INVENTORY_BLOCK_LINES,
++    'inventory_block_bytes':INVENTORY_BLOCK_BYTES, 'ordinary_journal_block_lines':128,
++    'ordinary_journal_block_bytes':1 << 20, 'complete_coverage_unchanged':True,
++    'individual_buffered_row_is_durable_ACK':False,
++    'no_runtime_speed_guarantee':True,
++}
+ MAX_ENTRIES = 60000
+ CACHE_CAP = 128 << 20
+ PLAN_CAP = 64 << 20
+--- V1/source/h2_saved_io.py
++++ V1R1/source/h2_saved_io.py
+@@ -139,24 +139,41 @@
+ 
+ 
+ class Journal:
+-    """Fixed 128-line/1MiB durable blocks; no success ACK before final fsync."""
+-    def __init__(self,path,checkpoint,reserve=lambda n:None):
++    """Ordinary 128-line/1MiB blocks; inventory explicitly uses 4096-line/1MiB.
++
++    The final receipt requires full fsync, directory sync and full SHA/EOF.
++    A buffered row is never advertised as an individually durable ACK.
++    """
++    def __init__(self,path,checkpoint,reserve=lambda n:None,*,block_lines=128,block_bytes=1<<20):
++        require((block_lines,block_bytes) in ((128,1<<20),
++                (C.INVENTORY_BLOCK_LINES,C.INVENTORY_BLOCK_BYTES)), 'two fixed journal batching policies only')
+         self.path=Path(path);self.f=self.path.open('xb');self.checkpoint=checkpoint
+         self.reserve=reserve
+         self.count=self.bytes=self.pending_bytes=self.pending_lines=0;self.closed=False
++        self.block_lines=block_lines;self.block_bytes=block_bytes
++        self.flush_calls=0;self.durable_records=0;self.closed_pin=None
+         self.f.flush();os.fsync(self.f.fileno());sync_dir(self.path.parent)
+     def put(self,value):
+         self.checkpoint();require(not self.closed,'open complete reader journal');raw=encoded(value)
+         require(len(raw)<=C.ROW_CAP and self.bytes+len(raw)<=C.LOG_CAP,'bounded complete reader journal')
+         self.reserve(len(raw))
+         self.f.write(raw);self.count+=1;self.bytes+=len(raw);self.pending_bytes+=len(raw);self.pending_lines+=1
+-        if self.pending_lines>=128 or self.pending_bytes>=1<<20:self.flush()
++        if self.pending_lines>=self.block_lines or self.pending_bytes>=self.block_bytes:self.flush()
+     def flush(self):
+-        self.checkpoint();self.f.flush();os.fsync(self.f.fileno());self.pending_lines=self.pending_bytes=0
++        self.checkpoint();self.f.flush();os.fsync(self.f.fileno())
++        self.flush_calls+=1;self.durable_records=self.count;self.pending_lines=self.pending_bytes=0
+     def close(self):
++        self.checkpoint()
++        if self.closed_pin is not None:return dict(self.closed_pin)
+         if not self.closed:
+             self.flush();self.f.close();sync_dir(self.path.parent);self.closed=True
+-        return {'path':str(self.path),**stream_pin(self.path,C.LOG_CAP),'records':self.count}
++        result={'path':str(self.path),**stream_pin(self.path,C.LOG_CAP,self.checkpoint),'records':self.count,
++            'block_lines':self.block_lines,'block_bytes':self.block_bytes,
++            'fsync_blocks_after_creation':self.flush_calls,'durable_records':self.durable_records}
++        require(result['bytes']==self.bytes and self.durable_records==self.count,
++                'entire written journal durable and read back, not a pending group ACK')
++        self.closed_pin=result
++        return dict(result)
+ 
+ 
+ def stream_pin(path,cap,checkpoint=lambda:None):
+--- V1/source/h2_saved_plan.py
++++ V1R1/source/h2_saved_plan.py
+@@ -4,6 +4,7 @@
+ import h2_saved_contract as C
+ import h2_saved_io as io
+ from h2_saved_admission import index as read_index
++from h2_saved_inventory import walk_files, Progress
+ 
+ 
+ def groups(kind, rows):
+@@ -41,24 +42,26 @@
+     return {'files':1,'nodes':g['node_count'],'visits':s['visits'],'node_bytes':nbytes,'word_bytes':word_bytes}
+ 
+ 
+-def snapshot_tree(root, index, journal, checkpoint):
++def snapshot_tree(root, index, journal, checkpoint, progress):
+     """Every evidence filename, stat identity and all small side-file bytes."""
+     root=Path(root);expected={'evidence/INDEX.json':C.INDEX_PIN}
+     for digest,p in index['blobs'].items():
++        checkpoint()
+         io.require(type(digest) is str and re.fullmatch('[0-9a-f]{64}',digest) is not None
+             and digest==p['sha256'] and type(p['bytes']) is int and 0<=p['bytes']<=C.BLOB_CAP,
+             'registered bounded raw CAS')
+         expected['evidence/blobs/'+digest+'.zlib']=p['compressed']
+-    for e in index['entries']:expected['evidence/entries/'+e['name']]={k:e[k] for k in ('bytes','sha256')}
++    for e in index['entries']:
++        checkpoint();expected['evidence/entries/'+e['name']]={k:e[k] for k in ('bytes','sha256')}
+     for p in index['comparisons']:
++        checkpoint()
+         io.require(re.fullmatch(r'comparisons/[0-9]{6}\.json',p['name']) is not None,'original comparison name')
+         name='evidence/'+p['name'];io.require(name not in expected,'unique comparison inventory')
+         expected[name]={k:p[k] for k in ('bytes','sha256')}
+     seen=set();count=total=side_total=0;side={}
+-    for path in sorted(root.rglob('*')):
+-        checkpoint();io.require(not path.is_symlink(),'no symbolic link in existing math tree')
+-        if path.is_dir():continue
+-        name=io.relative(path.relative_to(root).as_posix());stat=io.stat_word(path)
++    for path,name,stat in walk_files(root,checkpoint,file_cap=C.MAX_FILES,byte_cap=C.TREE_CAP,
++                                    metrics=progress['traversal']):
++        checkpoint()
+         count+=1;total+=stat[2];io.require(count<=C.MAX_FILES and total<=C.TREE_CAP,'complete original tree caps')
+         if name.startswith('evidence/'):
+             io.require(name in expected and stat[2]==expected[name]['bytes'],'no extra/omitted/wrong-size evidence file')
+@@ -67,18 +70,24 @@
+             wanted=io.stream_pin(path,C.FILE_CAP,checkpoint);side[name]=wanted;side_total+=stat[2]
+             io.require(side_total<=128<<20,'bounded original mathematical side files')
+         journal.put({'name':name,'stat':stat,'pin':wanted})
++        progress['inventory_records']=journal.count
+     io.require(seen==set(expected) and len(expected)==C.ACTUAL_COUNTS['files_before_index']+1,
+         'every original evidence file is indexed once')
+     io.require(sum(p['bytes'] for n,p in expected.items() if n!='evidence/INDEX.json')
+         ==C.ACTUAL_COUNTS['disk_bytes_before_index'],'exact original compressed/entry/comparison byte sum')
+-    return {'files':count,'bytes':total,'evidence_files':len(expected),'side':side}
++    return {'files':count,'bytes':total,'evidence_files':len(expected),'side':side,
++        'traversal':progress['traversal']}
+ 
+ 
+-def make_plan(binding, source_sha, output, journal, checkpoint):
++def make_plan(binding, source_sha, output, journal, checkpoint, *, inventory, progress_state):
++    progress=Progress(progress_state,journal,checkpoint)
++    progress.mark('index','begin')
+     root=Path(binding['math_root']);ix=read_index(root);evidence=root/'evidence'
++    progress.mark('index','end')
+     # One small saved metadata graph supplies fixed observed-coordinate indexes.
+     # It is also covered again by its normal graph shard; no model is imported.
+     from h2_saved_cas import Evidence
++    progress.mark('fixed_probe','begin')
+     choices=[e for e in ix['entries'] if e['label']=='H2.fixed_probe_definition']
+     io.require(len(choices)==1,'one original fixed public probe definition')
+     ev=Evidence(evidence,ix,checkpoint);g=None
+@@ -90,26 +99,41 @@
+     finally:
+         if g is not None:g.close()
+         ev.close()
++    progress.mark('fixed_probe','end')
++    progress.mark('cas_declarations','begin')
+     blob_names=sorted(ix['blobs']);cas=[];raw_total=0
+     for name in blob_names:
++        checkpoint()
+         p=ix['blobs'][name];raw_total+=p['bytes']
+         cas.append({'files':1,'raw_bytes':p['bytes'],'compressed_bytes':p['compressed']['bytes']})
+     io.require(raw_total==C.ACTUAL_COUNTS['raw_unique_bytes'],'whole raw declaration sum')
++    progress.mark('cas_declarations','end')
++    progress.mark('graph_headers','begin')
+     graph=[]
+     for e in ix['entries']:
+         checkpoint();graph.append(graph_cost(e,evidence))
++        progress_state['graph_headers_completed']=len(graph)
++    progress.mark('graph_headers','end')
++    progress.mark('partition','begin')
+     comparisons=[{'files':1,'bytes':p['bytes']} for p in ix['comparisons']]
+     tasks=groups('cas',cas)+groups('graph',graph)+groups('comparison',comparisons)
+     io.require(len(tasks)<=C.MAX_TASKS,'complete finite fixed task plan')
+-    inventory=io.Journal(Path(output)/'INPUT_FILES.jsonl',checkpoint,journal.reserve)
+-    try:tree=snapshot_tree(root,ix,inventory,checkpoint)
+-    finally:inventory_pin=inventory.close()
++    progress.mark('partition','end')
++    progress.mark('inventory','begin')
++    # The runner owns this open stream. On any failure it changes its callback
++    # to budget.close before closing, preserving the primary failure unchanged.
++    tree=snapshot_tree(root,ix,inventory,checkpoint,progress_state)
++    progress.mark('inventory','end')
++    progress.mark('inventory_seal','begin')
++    inventory_pin=inventory.close()
++    progress.mark('inventory_seal','end')
+     plan={'schema':'ndu.H2.deterministic-saved-task-plan.v1','reader_source_manifest_sha256':source_sha,
+         'binding':binding,'index':C.INDEX_PIN,'counts':ix['counts'],'input_files':inventory_pin,'tree':tree,
+         'shard_limits':C.SHARD_LIMITS,'resources':C.RESOURCE,'tasks':tasks,
+         'fixed_probe':fixed_probe,'preplanning_small_graph_reads':1,
+         'graph_declarations_are_only_scheduling_hints':True,'all_graphs_still_fully_validated':True,
+         'single_original_graph_never_split_or_truncated':True,'automatic_retry':False,
++        'inventory_policy':C.INVENTORY_POLICY,'planning_progress':progress_state,
+         'model_native_fd_ce_or_target_evaluations':0}
+     body=io.encoded(plan);journal.reserve(len(body))
+     p=io.write(Path(output)/'PLAN.json',body,C.PLAN_CAP)
+@@ -124,7 +148,8 @@
+     io.require(plan['schema']=='ndu.H2.deterministic-saved-task-plan.v1'
+         and plan['reader_source_manifest_sha256']==source_sha and io.exact(plan['binding'],binding)
+         and io.exact(plan['index'],C.INDEX_PIN) and io.exact(plan['shard_limits'],C.SHARD_LIMITS)
+-        and io.exact(plan['resources'],C.RESOURCE),'unchanged source/partition/limits binding')
++        and io.exact(plan['resources'],C.RESOURCE)
++        and io.exact(plan['inventory_policy'],C.INVENTORY_POLICY),'unchanged source/partition/limits binding')
+     io.require(type(plan['tasks']) is list and 0<len(plan['tasks'])<=C.MAX_TASKS,'finite complete plan')
+     ends={k:0 for k in C.SHARD_LIMITS};counts={k:0 for k in ends}
+     for t in plan['tasks']:
+--- V1/source/h2_saved_runner.py
++++ V1R1/source/h2_saved_runner.py
+@@ -11,6 +11,10 @@
+ import h2_saved_io as io
+ 
+ 
++class ReaderDeadlineExceeded(RuntimeError):
++    """Not an OSError: directory-library OSError handlers cannot swallow it."""
++
++
+ class Budget:
+     def __init__(self,entry,limits):
+         self.entry=entry;self.limits=limits;self.work_end=entry+limits['work_wall']
+@@ -23,21 +27,21 @@
+         remaining=end-time.monotonic()
+         if remaining<=0:
+             if self.phase=='closing':os._exit(124)
+-            self.work_expired=True;self.begin_close();raise TimeoutError('Fixed saved-reader work deadline')
++            self.work_expired=True;self.begin_close();raise ReaderDeadlineExceeded('Fixed saved-reader work deadline')
+         signal.setitimer(signal.ITIMER_REAL,remaining)
+ 
+     def expire(self,signum,frame):
+         if self.phase=='closing':
+             if time.monotonic()>=self.close_end:os._exit(124)
+             self.arm(self.close_end)
+-            raise TimeoutError('Saved-reader signal during original closing interval '+str(signum))
++            raise ReaderDeadlineExceeded('Saved-reader signal during original closing interval '+str(signum))
+         self.work_expired=True;self.begin_close()
+-        raise TimeoutError('Saved-reader fixed work signal '+str(signum))
++        raise ReaderDeadlineExceeded('Saved-reader fixed work signal '+str(signum))
+ 
+     def work(self):
+-        if self.phase!='work' or self.work_expired:raise TimeoutError('Mathematical/readback work permanently closed')
++        if self.phase!='work' or self.work_expired:raise ReaderDeadlineExceeded('Mathematical/readback work permanently closed')
+         if time.monotonic()>=self.work_end:
+-            self.work_expired=True;self.begin_close();raise TimeoutError('Fixed saved-reader work deadline')
++            self.work_expired=True;self.begin_close();raise ReaderDeadlineExceeded('Fixed saved-reader work deadline')
+ 
+     def begin_close(self):
+         if self.phase!='closing':
+@@ -86,6 +90,7 @@
+     resource.setrlimit(resource.RLIMIT_FSIZE,(C.ZIP_CAP,C.ZIP_CAP))
+     return {'python':sys.version,'executable':sys.executable,'resolved_executable':str(Path(sys.executable).resolve()),
+         'platform':sys.platform,'uname':list(os.uname()),'affinity':sorted(os.sched_getaffinity(0)),
++        'initial_allowed_affinity':cpus,'affinity_selection':'minimum initially permitted CPU, unchanged V1 policy',
+         'resources':limits,'archive_file_cap':C.ZIP_CAP,'owned_uncompressed_output_cap':C.OUTPUT_CAP,
+         'complete_multistage_output_cap':C.GLOBAL_OUTPUT_CAP,'parallel_workers':1,
+         'candidate_imports':0,'numerical_replays':0}
+@@ -140,22 +145,24 @@
+     io.require(root==Path(C.NEW_ROOT)/'source_package' and out.is_absolute(),'fixed independent owned source/output')
+     error=None;secondary=[];returned=None;journal=None;writer=None;source_before=None;index_after=None
+     archive=None;journal_pin=None;old_source_before=None;lockfd=None
++    inventory=None;inventory_pin=None;plan_progress={};output_traversal={}
+     try:
+         budget.work()
+-        io.require(out.parent==Path(C.NEW_ROOT)/'first_saved_readback_v1' and out.parent.is_dir(),
++        io.require(out.parent==Path(C.NEW_ROOT)/'first_saved_readback_v1r1' and out.parent.is_dir(),
+             'fixed installed existing stage parent')
+         lockfd=os.open(out.parent/'STAGES.lock',os.O_RDWR|os.O_CREAT|os.O_CLOEXEC|os.O_NOFOLLOW,0o600)
+         fcntl.flock(lockfd,fcntl.LOCK_EX|fcntl.LOCK_NB)
+         os.fsync(lockfd);io.sync_dir(out.parent)
+         total=files=0
+-        for path in out.parent.rglob('*'):
+-            budget.work();io.require(not path.is_symlink(),'owned new outputs have no symlink')
+-            if path.is_dir():continue
+-            total+=io.stat_word(path)[2];files+=1
++        from h2_saved_inventory import walk_files
++        for path,name,stat in walk_files(out.parent,budget.work,file_cap=500000,
++                byte_cap=C.GLOBAL_OUTPUT_CAP,metrics=output_traversal):
++            total+=stat[2];files+=1
+             io.require(total<=C.GLOBAL_OUTPUT_CAP and files<=500000,'bounded complete existing stage outputs')
+         out=io.exclusive_dir(out);writer=Writer(out,budget,total)
+         writer.json('GLOBAL_OUTPUT_BEFORE.json',{'bytes':total,'files':files,'maximum':C.GLOBAL_OUTPUT_CAP,
+-            'exclusive_stage_lock':str(out.parent/'STAGES.lock'),'automatic_concurrent_workers':False})
++            'exclusive_stage_lock':str(out.parent/'STAGES.lock'),'automatic_concurrent_workers':False,
++            'traversal':output_traversal})
+         writer.json('REQUEST.json',vars(a));writer.json('ENVIRONMENT.json',environment)
+         source_before=io.source_inventory(root,a.source_sha);writer.json('SOURCE_BEFORE.json',source_before)
+         from h2_saved_admission import binding as admit_binding
+@@ -173,7 +180,10 @@
+             actual=historical(root,writer.raw,budget.work);writer.json('HISTORICAL_ADMISSION.json',actual)
+             io.require(io.exact(actual['source_before'],old_source_before),'same old outer/math source inventory')
+             from h2_saved_plan import make_plan
+-            plan,pp=make_plan(binding,a.source_sha,out,journal,budget.work)
++            inventory=io.Journal(out/'INPUT_FILES.jsonl',budget.work,writer.reserve,
++                block_lines=C.INVENTORY_BLOCK_LINES,block_bytes=C.INVENTORY_BLOCK_BYTES)
++            plan,pp=make_plan(binding,a.source_sha,out,journal,budget.work,
++                inventory=inventory,progress_state=plan_progress)
+             returned={'schema':'ndu.H2.saved-plan.result.v1','complete_plan':True,'plan':pp,
+                 'task_count':len(plan['tasks']),'task_counts':{k:sum(t['kind']==k for t in plan['tasks']) for k in C.SHARD_LIMITS},
+                 'aggregate_declared_worker_wall_upper_seconds':sum(C.RESOURCE[t['kind']]['work_wall']+
+@@ -212,6 +222,14 @@
+                     secondary.append({'phase':name,'error':{'type':type(exc).__name__,'message':str(exc)}})
+                     budget.close();return None
+             if error is not None:close_step('error',lambda:writer.json('ERROR.json',error))
++            if inventory is not None:
++                inventory.checkpoint=budget.close
++                inventory_pin=close_step('inventory_close',inventory.close)
++                close_step('inventory_status',lambda:writer.json('INVENTORY_STATUS.json',{
++                    'complete_tree':returned is not None and bool(returned.get('complete_plan')),
++                    'original_primary_error':error,'inventory':inventory_pin,
++                    'planning_progress':plan_progress,'policy':C.INVENTORY_POLICY,
++                    'prefix_is_complete_snapshot':returned is not None and bool(returned.get('complete_plan'))}))
+             if journal is not None:
+                 journal.checkpoint=budget.close
+                 journal_pin=close_step('journal_close',journal.close)
+@@ -233,6 +251,7 @@
+             process={'schema':'ndu.H2.saved-stage.process.v1','passed_before_archive':passed,
+                 'reader_source_manifest_sha256':a.source_sha,'binding_sha256':a.binding_sha,'stage':a.stage,'task':a.task,
+                 'error':error,'preservation_errors':list(secondary),'journal':journal_pin,'index_after':index_after,
++                'inventory':inventory_pin,'planning_progress':plan_progress,
+                 'wall_seconds':time.monotonic()-entry,'user_cpu_seconds':usage.ru_utime,
+                 'system_cpu_seconds':usage.ru_stime,'max_rss_kib':usage.ru_maxrss,
+                 'work_expired':budget.work_expired,'absolute_closing_deadline':budget.close_end,
+--- V1/source/root_plan.py
++++ V1R1/source/root_plan.py
+@@ -26,7 +26,8 @@
+     plan=io.decode(raw,C.PLAN_CAP)
+     io.require(plan['reader_source_manifest_sha256']==a.source_sha and io.exact(plan['binding'],binding)
+         and io.exact(plan['index'],C.INDEX_PIN) and io.exact(plan['resources'],C.RESOURCE)
+-        and io.exact(plan['shard_limits'],C.SHARD_LIMITS) and 0<len(plan['tasks'])<=C.MAX_TASKS,
++        and io.exact(plan['shard_limits'],C.SHARD_LIMITS)
++        and io.exact(plan['inventory_policy'],C.INVENTORY_POLICY) and 0<len(plan['tasks'])<=C.MAX_TASKS,
+         'same fixed saved-data plan and resource contract')
+     out=io.exclusive_dir(Path(a.output));io.write_json(out/'REQUEST.json',vars(a),1<<20)
+     used=(out/'REQUEST.json').stat().st_size
+--- V1/templates/NORMAL_METADATA_COMPLETIONS.template.json
++++ V1R1/templates/NORMAL_METADATA_COMPLETIONS.template.json
+@@ -3,31 +3,31 @@
+     "-I",
+     "-B",
+     "-u",
+-    "/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1/source_package/source/root_plan.py",
++    "/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/source_package/source/root_plan.py",
+     "--mode",
+     "completions",
+     "--root",
+-    "/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1/source_package",
++    "/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/source_package",
+     "--source-sha",
+     "REQUIRED_READER_SOURCE_SHA",
+     "--binding",
+-    "/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1/ROOT_BINDING.json",
++    "/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/ROOT_BINDING.json",
+     "--binding-sha",
+     "REQUIRED_ROOT_BINDING_SHA",
+     "--plan",
+-    "/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1/first_saved_readback_v1/plan/PLAN.json",
++    "/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/first_saved_readback_v1r1/plan/PLAN.json",
+     "--plan-sha",
+     "REQUIRED_ACTUAL_PLAN_SHA",
+     "--output",
+-    "/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1/metadata_completions_once_v1",
++    "/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/metadata_completions_once_v1",
+     "--service-root",
+-    "/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1/service_originals"
++    "/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/service_originals"
+   ],
+   "cpu_quota_percent": 100,
+-  "cwd": "/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1",
++  "cwd": "/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1",
+   "executable": "/usr/bin/python3.14",
+   "host": "rog",
+-  "idempotency_key": "ndu-h2-saved-completions-metadata-29c21622-v1",
++  "idempotency_key": "ndu-h2-saved-completions-metadata-29c21622-v1r1",
+   "memory_max_bytes": 1073741824,
+   "nice": 15,
+   "timeout_seconds": 240
+--- V1/templates/NORMAL_METADATA_REQUESTS.template.json
++++ V1R1/templates/NORMAL_METADATA_REQUESTS.template.json
+@@ -3,29 +3,29 @@
+     "-I",
+     "-B",
+     "-u",
+-    "/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1/source_package/source/root_plan.py",
++    "/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/source_package/source/root_plan.py",
+     "--mode",
+     "requests",
+     "--root",
+-    "/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1/source_package",
++    "/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/source_package",
+     "--source-sha",
+     "REQUIRED_READER_SOURCE_SHA",
+     "--binding",
+-    "/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1/ROOT_BINDING.json",
++    "/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/ROOT_BINDING.json",
+     "--binding-sha",
+     "REQUIRED_ROOT_BINDING_SHA",
+     "--plan",
+-    "/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1/first_saved_readback_v1/plan/PLAN.json",
++    "/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/first_saved_readback_v1r1/plan/PLAN.json",
+     "--plan-sha",
+     "REQUIRED_ACTUAL_PLAN_SHA",
+     "--output",
+-    "/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1/metadata_requests_once_v1"
++    "/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/metadata_requests_once_v1"
+   ],
+   "cpu_quota_percent": 100,
+-  "cwd": "/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1",
++  "cwd": "/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1",
+   "executable": "/usr/bin/python3.14",
+   "host": "rog",
+-  "idempotency_key": "ndu-h2-saved-requests-metadata-29c21622-v1",
++  "idempotency_key": "ndu-h2-saved-requests-metadata-29c21622-v1r1",
+   "memory_max_bytes": 1073741824,
+   "nice": 15,
+   "timeout_seconds": 240
+--- V1/templates/NORMAL_PLAN_REQUEST.template.json
++++ V1R1/templates/NORMAL_PLAN_REQUEST.template.json
+@@ -3,25 +3,25 @@
+     "-I",
+     "-B",
+     "-u",
+-    "/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1/source_package/source/h2_saved_runner.py",
++    "/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/source_package/source/h2_saved_runner.py",
+     "--root",
+-    "/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1/source_package",
++    "/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/source_package",
+     "--source-sha",
+     "REQUIRED_READER_SOURCE_SHA",
+     "--binding",
+-    "/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1/ROOT_BINDING.json",
++    "/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/ROOT_BINDING.json",
+     "--binding-sha",
+     "REQUIRED_ROOT_BINDING_SHA",
+     "--stage",
+     "plan",
+     "--output",
+-    "/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1/first_saved_readback_v1/plan"
++    "/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/first_saved_readback_v1r1/plan"
+   ],
+   "cpu_quota_percent": 100,
+-  "cwd": "/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1",
++  "cwd": "/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1",
+   "executable": "/usr/bin/python3.14",
+   "host": "rog",
+-  "idempotency_key": "ndu-h2-saved-plan-29c21622-v1",
++  "idempotency_key": "ndu-h2-saved-plan-29c21622-v1r1",
+   "memory_max_bytes": 2147483648,
+   "nice": 15,
+   "timeout_seconds": 420
+--- V1/templates/ROOT_BINDING.template.json
++++ V1R1/templates/ROOT_BINDING.template.json
+@@ -6,7 +6,7 @@
+   },
+   "math_root": "/home/qian-qi/work/ndu-controlled-generation-h2-29c21622-v3r1/first_vector_qualification_v3r1/math",
+   "no_retry": true,
+-  "output_root": "/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1/first_saved_readback_v1",
++  "output_root": "/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/first_saved_readback_v1r1",
+   "producer_source_root": "/home/qian-qi/work/ndu-controlled-generation-h2-29c21622-v3r1/source_package",
+   "reader_source_manifest_sha256": null,
+   "run_identity": "73bd726ae04492765726ad6c48f114be50d2f775536490ff7c90eb867dd8cf7a",
+--- /dev/null
++++ V1R1/source/h2_saved_inventory.py
+@@ -0,0 +1,117 @@
++"""Checkpointed, deterministic metadata traversal of immutable saved originals.
++
++No candidate is imported. This is not an adversarial atomic filesystem snapshot.
++Files are yielded in the same component-lexicographic order as sorted(PosixPath).
++Every directory iterator is consumed once, every entry is no-follow stat'ed once,
++and no filesystem OSError (including an external failure) is suppressed.
++"""
++from pathlib import Path
++import os, stat, time
++import h2_saved_contract as C
++import h2_saved_io as io
++
++
++def word(s):
++    return [s.st_dev, s.st_ino, s.st_size, s.st_mtime_ns, s.st_ctime_ns]
++
++
++def walk_files(root, checkpoint, *, file_cap, byte_cap, metrics=None):
++    root = Path(root)
++    io.require(root.is_absolute(), 'absolute immutable inventory root')
++    m = {} if metrics is None else metrics
++    io.require(not m, 'one fresh traversal counter object')
++    m.update(directories=0, entries=0, nofollow_entry_stats=0,
++             regular_files=0, regular_bytes=0, yielded_files=0,
++             maximum_directory_entries=0, maximum_depth=0,
++             complete=False, order='PosixPath component lexicographic')
++    seen_directories = set()
++
++    def visit(directory, prefix, depth, expected_directory_word=None):
++        checkpoint()
++        io.require(depth <= C.INVENTORY_DEPTH_CAP, 'bounded inventory directory depth')
++        fd = os.open(directory, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC)
++        try:
++            before = os.fstat(fd)
++            io.require(stat.S_ISDIR(before.st_mode), 'actual inventory directory')
++            if expected_directory_word is not None:
++                io.require(word(before)==expected_directory_word, 'same enumerated child directory before descent')
++            identity = (before.st_dev, before.st_ino)
++            io.require(identity not in seen_directories, 'no repeated physical directory alias')
++            seen_directories.add(identity)
++            m['directories'] += 1
++            io.require(m['directories'] <= C.INVENTORY_DIRECTORY_CAP,
++                       'bounded complete directory inventory, no skipped subtree')
++            m['maximum_depth'] = max(m['maximum_depth'], depth)
++            rows = []
++            with os.scandir(fd) as entries:
++                for entry in entries:
++                    checkpoint()
++                    name = entry.name
++                    io.require(type(name) is str and name not in ('', '.', '..')
++                               and '/' not in name and '\\' not in name,
++                               'one canonical inventory path component')
++                    s = entry.stat(follow_symlinks=False)
++                    checkpoint()
++                    m['entries'] += 1
++                    m['nofollow_entry_stats'] += 1
++                    io.require(m['entries'] <= file_cap + C.INVENTORY_DIRECTORY_CAP,
++                               'bounded encountered tree entries')
++                    io.require(not stat.S_ISLNK(s.st_mode), 'no symbolic link in complete saved tree')
++                    is_directory = stat.S_ISDIR(s.st_mode)
++                    if not is_directory:
++                        io.require(stat.S_ISREG(s.st_mode) and s.st_nlink == 1,
++                                   'single-link regular saved file; no special file')
++                        m['regular_files'] += 1
++                        m['regular_bytes'] += s.st_size
++                        io.require(m['regular_files'] <= file_cap and m['regular_bytes'] <= byte_cap,
++                                   'whole original tree file and byte caps')
++                    rows.append((name, is_directory, word(s)))
++            checkpoint()
++            io.require(word(os.fstat(fd)) == word(before),
++                       'directory entry set unchanged while listed')
++        finally:
++            os.close(fd)
++        # Sorting a bounded in-memory directory does not hide the work alarm.
++        rows.sort(key=lambda row: row[0])
++        checkpoint()
++        m['maximum_directory_entries'] = max(m['maximum_directory_entries'], len(rows))
++        for name, is_directory, saved_word in rows:
++            checkpoint()
++            relative = name if not prefix else prefix + '/' + name
++            io.relative(relative)
++            path = root / relative
++            if is_directory:
++                yield from visit(path, relative, depth + 1, saved_word)
++            else:
++                m['yielded_files'] += 1
++                yield path, relative, saved_word
++
++    yield from visit(root, '', 0)
++    checkpoint()
++    io.require(m['yielded_files'] == m['regular_files'], 'every listed file yielded exactly once')
++    m['complete'] = True
++
++
++class Progress:
++    """At most fourteen phase events; clocks are measured metadata, not cost attribution."""
++    def __init__(self, state, journal, checkpoint):
++        io.require(type(state) is dict and not state, 'fresh complete planner progress')
++        self.state = state
++        self.journal = journal
++        self.checkpoint = checkpoint
++        state.update(schema='ndu.H2.saved-plan.progress.v1r1', phase=None,
++                     events=[], graph_headers_completed=0, inventory_records=0,
++                     traversal={}, no_runtime_speed_guarantee=True)
++
++    def mark(self, phase, boundary):
++        self.checkpoint()
++        io.require(boundary in ('begin', 'end') and len(self.state['events']) < 14,
++                   'fixed bounded planner phase diagnostics')
++        event = {'phase': phase, 'boundary': boundary,
++                 'monotonic_ns': time.monotonic_ns(), 'process_cpu_ns': time.process_time_ns(),
++                 'graph_headers_completed': self.state['graph_headers_completed'],
++                 'inventory_records': self.state['inventory_records']}
++        self.state['phase'] = phase if boundary == 'begin' else phase + '.complete'
++        self.state['events'].append(event)
++        self.journal.put({'kind': 'plan_progress', 'event': event})
++        self.journal.flush()

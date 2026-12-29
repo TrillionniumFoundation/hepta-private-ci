@@ -1,0 +1,27 @@
+{
+  "archive": {
+    "all_member_SHA_CRC_EOF": true,
+    "bytes": 2071781,
+    "members": 102,
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v2r4/READONLY_PREPARATION.original.zip",
+    "sha256": "cd2a7df20c145f68294b20da0f080f151ed10fc8152c563a80c9eec2dfb8ddda"
+  },
+  "errors": [
+    {
+      "message": "All original bytes and file identity unchanged after complete typed expansion",
+      "stage": "source_and_saved_prefix_readonly_admission",
+      "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 83, in <module>\n  File \"<string>\", line 24, in phase\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v2r4/source/erp_prior.py\", line 340, in expand_prefix\n    need(after_expansion == before and token(path.stat()) == original_token,\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v2r4/source/erp_words.py\", line 8, in need\n    raise ValueError(message)\nValueError: All original bytes and file identity unchanged after complete typed expansion\n",
+      "type": "ValueError"
+    },
+    {
+      "message": "Phase did not finish successfully",
+      "stage": "expected_failed_output_finish",
+      "type": "RuntimeError"
+    }
+  ],
+  "model_calls": 0,
+  "normal_job": "1a2b4d0922e-d253-3687e",
+  "source_manifest_sha256": "a43b3a0f26036ec6cecb89175e694f3b88d0ee08bc3803844bf53b2a08007e61",
+  "status": "FAILED",
+  "target_reads": 0
+}

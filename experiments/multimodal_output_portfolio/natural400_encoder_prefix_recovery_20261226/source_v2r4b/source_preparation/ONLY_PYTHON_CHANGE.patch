@@ -1,0 +1,50 @@
+--- source_v2r3/erp_prior.py
++++ source_v2r4b/erp_prior.py
+@@ -225,8 +225,21 @@
+ def expand_prefix(fixed, admitted, vendor_root, output):
+     """Expand the existing 212 captures once; keep only bytes needed by this recovery."""
+     pack, reader = legacy_modules(vendor_root, fixed["reader_sources"])
+-    index = pack.scan_log(admitted["root"]/"returns"/pack.FILE)
+-    need({"bytes": index["bytes"], "sha256": index["sha256"]} == fixed["frames"]
++    frame_path = admitted["root"]/"returns"/pack.FILE
++    frame_stat_token = lambda v: (v.st_dev, v.st_ino, v.st_size, v.st_mtime_ns, v.st_ctime_ns)
++    frame_stat_before = frame_stat_token(frame_path.stat())
++    frame_identity_before = stream_identity(frame_path, 96*1024**2, output.check)
++    need(frame_identity_before == fixed["frames"], "Fixed original complete bytes before legacy scan")
++    index = pack.scan_log(frame_path)
++    frame_identity_after_scan = stream_identity(frame_path, 96*1024**2, output.check)
++    need(frame_identity_before == frame_identity_after_scan == fixed["frames"]
++         and frame_stat_token(frame_path.stat()) == frame_stat_before,
++         "Original complete bytes and file identity unchanged across legacy scan")
++    # The frozen legacy scanner has no whole-file SHA field. Keep its ABI exact;
++    # whole-file identity is established by the independent streaming reads above.
++    need(set(index) == {"path", "records", "captures", "events", "bytes", "frame_count",
++                        "last_frame_sha256"} and index["path"] == frame_path
++         and index["bytes"] == frame_identity_before["bytes"]
+          and index["frame_count"] == 303 and len(index["captures"]) == 212
+          and len(index["events"]) == 91 and len(index["records"]) == 1000,
+          "Exactly the retained old complete prefix")
+@@ -239,6 +252,8 @@
+     pending_request = pending_return = None
+     rr = pack.RecordReader(index["path"])
+     try:
++        need(frame_stat_token(os.fstat(rr.fd)) == frame_stat_before,
++             "Legacy RecordReader opened the same immutable file snapshot")
+         for locator in index["events"]:
+             output.check()
+             events.append(pack.parse_json(rr.raw(locator, locator["sha256"])))
+@@ -322,7 +337,14 @@
+         mask_raw = exact_tensor_words(pending_request["input_tensors"]["attention_mask"], p["mask"])
+     finally:
+         rr.close()
++    frame_identity_after_expansion = stream_identity(frame_path, 96*1024**2, output.check)
++    need(frame_identity_after_expansion == frame_identity_before
++         and frame_stat_token(frame_path.stat()) == frame_stat_before,
++         "All original bytes and file identity unchanged after complete typed expansion")
+     output.json("PRIOR_PREFIX_ACCEPTANCE.json", {"original_status": "FAILED", "frame_count": 303,
++        "original_frames_before_scan": frame_identity_before, "original_frames_after_scan": frame_identity_after_scan,
++        "original_frames_after_expansion": frame_identity_after_expansion, "legacy_scan_fields": sorted(index),
++        "legacy_reader_or_index_rewritten": False,
+         "captures_expanded": 212, "complete_stage_counts": fixed["expected_counts"], "old_f32_pairs": 29,
+         "pending_pooling_model_call_id": 89, "hidden": fixed["pending"]["hidden"],
+         "attention_mask": fixed["pending"]["mask"], "normal": admitted["normal"],

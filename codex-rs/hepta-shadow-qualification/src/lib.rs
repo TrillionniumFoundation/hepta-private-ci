@@ -19,6 +19,7 @@ mod lane_e_closure_tests;
 mod loopback;
 #[cfg(test)]
 mod loopback_tests;
+mod modality_portfolio_joint;
 mod observer;
 #[cfg(test)]
 mod observer_tests;
@@ -85,6 +86,13 @@ pub use importer::ImportCheckpoint;
 pub use importer::ImportFailure;
 pub use loopback::HttpAuditRecord;
 pub use loopback::LoopbackHandle;
+pub use modality_portfolio_joint::FrozenMp1JointContextV1;
+pub use modality_portfolio_joint::Mp1EmitValueV1;
+pub use modality_portfolio_joint::Mp1JointDecisionV1;
+pub use modality_portfolio_joint::Mp1JointErrorV1;
+pub use modality_portfolio_joint::Mp1JointScopeV1;
+pub use modality_portfolio_joint::Mp1StateBindingV1;
+pub use modality_portfolio_joint::choose_mp1_joint_v1;
 pub use observer::CompletedPreSend;
 pub use observer::DurablePreSendObserver;
 pub use observer::DurablePreSendToken;

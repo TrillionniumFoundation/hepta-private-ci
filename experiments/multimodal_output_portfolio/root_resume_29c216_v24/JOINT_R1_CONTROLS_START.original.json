@@ -1,0 +1,10 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-I\",\n      \"-B\",\n      \"-c\",\n      \"from pathlib import Path;import os,stat,json;p=Path('/home/qian-qi/work/ndu-joint-raw-gain-29c21622-v1r1/controls');assert p.parent.is_dir() and not p.parent.is_symlink();existed=p.exists();p.mkdir(mode=448,exist_ok=True);s=p.lstat();assert stat.S_ISDIR(s.st_mode) and not p.is_symlink() and s.st_uid==os.getuid() and stat.S_IMODE(s.st_mode)==448 and not list(p.iterdir());f=os.open(p,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW);os.fsync(f);os.close(f);f=os.open(p.parent,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW);os.fsync(f);os.close(f);print(json.dumps({'passed':True,'created':not existed,'controls':str(p),'scientific_calls':0}),flush=True)\"\n    ],\n    \"created_unix_ms\": 1798439014652,\n    \"cwd\": \"/home/qian-qi/work\",\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3.14\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a2bb5190fc-49c7-4919\",\n    \"idempotency_key\": \"ndu-joint-raw-gain-controls-prepare-29c21622-v1r1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2bb5190fc-49c7-4919\",\n    \"request_digest\": \"8cc18d571139231412ac6b8dab0df9187a4962a480b33a313405d89ea00742c7\",\n    \"request_fingerprint\": 10142543240905696020,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2bb5190fc-49c7-4919\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2bb5190fc-49c7-4919\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+    }
+  ],
+  "structuredContent": null,
+  "isError": false
+}

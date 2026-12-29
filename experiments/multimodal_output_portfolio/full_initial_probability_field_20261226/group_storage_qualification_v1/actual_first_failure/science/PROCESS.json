@@ -1,0 +1,28 @@
+{
+  "actual_counts": null,
+  "automatic_retry": false,
+  "error": {
+    "actual_counts": null,
+    "message": "Pure work boundary after completed case retention",
+    "setup_actual": {
+      "environment_returned": true,
+      "numerical_imports_returned": true,
+      "pure_case_reports_retained": 6
+    },
+    "traceback": "Traceback (most recent call last):\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-group-storage-29c21622-20261226-v1/first_qualification_v1/source/run_group_storage.py\", line 95, in main\n    result=modules[\"qualify_group_commit\"].run(out/\"cases\",retain_case,deadline=ENTERED+policy[\"work_seconds\"])\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-group-storage-29c21622-20261226-v1/first_qualification_v1/source/qualify_group_commit.py\", line 355, in run\n    write_complete(case/\"RETURN_BEFORE_ASSERT.json\",encoded(report));retain_case(label,report)\n                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-group-storage-29c21622-20261226-v1/first_qualification_v1/source/run_group_storage.py\", line 94, in retain_case\n    raise TimeoutError(\"Pure work boundary after completed case retention\")\nTimeoutError: Pure work boundary after completed case retention\n",
+    "type": "TimeoutError"
+  },
+  "finalization_errors": [],
+  "max_rss_kib": 81984,
+  "outer_normal_exit0_and_complete_archive_separately_required": true,
+  "science_returned_passed": false,
+  "self_system_cpu": 1.100948,
+  "self_user_cpu": 5.554235,
+  "setup": {
+    "environment_returned": true,
+    "numerical_imports_returned": true,
+    "pure_case_reports_retained": 6
+  },
+  "status": "FAILED",
+  "wall_before_archive": 203.0007565629994
+}

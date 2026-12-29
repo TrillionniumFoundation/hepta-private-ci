@@ -1,0 +1,256 @@
+{
+  "cases": [
+    {
+      "actual_counts": {
+        "attempted": 6,
+        "expected_rejections": 0,
+        "returned": 6
+      },
+      "checks": {
+        "mix_gradient_retained": true,
+        "output_words": true,
+        "potential_gradient_zero": true,
+        "state_vjp_words": true
+      },
+      "details": {
+        "scope": "Common admitted domain; the mix endpoint has its one-sided derivative."
+      },
+      "name": "R01_zero_endpoint",
+      "passed": true
+    },
+    {
+      "actual_counts": {
+        "attempted": 10,
+        "expected_rejections": 0,
+        "returned": 10
+      },
+      "checks": {
+        "actual_old_rounding_allowance": true,
+        "new_exact_dyadic_difference": true,
+        "real_mass_null": true,
+        "real_moment_null": true
+      },
+      "details": {
+        "epsilon": {
+          "fraction_denominator_decimal": "256",
+          "fraction_numerator_decimal": "1"
+        },
+        "no_future_unobservability_claim": true
+      },
+      "name": "R02_old_moment_null",
+      "passed": true
+    },
+    {
+      "actual_counts": {
+        "attempted": 14,
+        "expected_rejections": 0,
+        "returned": 14
+      },
+      "checks": {
+        "boundary_bar": true,
+        "learned": true,
+        "mass_bar": true,
+        "mix_bar": true,
+        "output": true,
+        "potentials_bar": true
+      },
+      "details": {
+        "boundary_bar": {
+          "coordinates": 16,
+          "maximum_allowed": {
+            "fraction_denominator_decimal": "990352031428304274894880768",
+            "fraction_numerator_decimal": "6980579422424269"
+          },
+          "maximum_error": {
+            "fraction_denominator_decimal": "57646075230342352",
+            "fraction_numerator_decimal": "3"
+          },
+          "passed": true
+        },
+        "learned": {
+          "coordinates": 16,
+          "maximum_allowed": {
+            "fraction_denominator_decimal": "562949953421312",
+            "fraction_numerator_decimal": "2083"
+          },
+          "maximum_error": {
+            "fraction_denominator_decimal": "1",
+            "fraction_numerator_decimal": "0"
+          },
+          "passed": true
+        },
+        "mass_bar": {
+          "coordinates": 784,
+          "maximum_allowed": {
+            "fraction_denominator_decimal": "2251799813685248",
+            "fraction_numerator_decimal": "11265"
+          },
+          "maximum_error": {
+            "fraction_denominator_decimal": "36028797018963968",
+            "fraction_numerator_decimal": "1"
+          },
+          "passed": true
+        },
+        "mix_bar": {
+          "coordinates": 8,
+          "maximum_allowed": {
+            "fraction_denominator_decimal": "10141204801825835211973625643008",
+            "fraction_numerator_decimal": "39228604554210705407"
+          },
+          "maximum_error": {
+            "fraction_denominator_decimal": "36893488147419103232",
+            "fraction_numerator_decimal": "1"
+          },
+          "passed": true
+        },
+        "output": {
+          "coordinates": 32,
+          "maximum_allowed": {
+            "fraction_denominator_decimal": "2535301200456458802993406410752",
+            "fraction_numerator_decimal": "11529215046068469759"
+          },
+          "maximum_error": {
+            "fraction_denominator_decimal": "9223372036854775808",
+            "fraction_numerator_decimal": "1"
+          },
+          "passed": true
+        },
+        "potentials_bar": {
+          "coordinates": 3136,
+          "maximum_allowed": {
+            "fraction_denominator_decimal": "70368744177664",
+            "fraction_numerator_decimal": "257"
+          },
+          "maximum_error": {
+            "fraction_denominator_decimal": "1",
+            "fraction_numerator_decimal": "0"
+          },
+          "passed": true
+        }
+      },
+      "name": "R03_fraction_forward_vjp",
+      "passed": true
+    },
+    {
+      "actual_counts": {
+        "attempted": 16,
+        "expected_rejections": 0,
+        "returned": 16
+      },
+      "checks": {
+        "actual_feature_bound": true,
+        "negative_mass_preserved": true,
+        "negative_zero_preserved": true,
+        "original_unchanged": true
+      },
+      "details": {
+        "mass_l1_units": [
+          [
+            {
+              "integer_decimal": "202402253307312056507003236571643490493709280983929012738484511872688527008644608753366827709142186163005657124604980872300847708532654747185163915273718452700962540069561383507614306665975426758996577647225700693225624163470843403823562095352211347645694383130256076356418891305616422110153835346376444946158344734886592512"
+            },
+            {
+              "integer_decimal": "202402253307310618352495346718917307049556649764142118356901358027430339567995346891960383701437124495187077864316811911389808737385793476867013399940738509921517424276566361364466907742093216341239767678472745068562007483424692698618103355649159556340810056512358769552333414615230502532186327508646006263307707741093494784"
+            },
+            {
+              "integer_decimal": "202402253307310618352495346718917307049556649764142118356901358027430339567995346891960383701437124495187077864316811911389808737385793476867013399940738509921517424276566361364466907742093216341239767678472745068562007483424692698618103355649159556340810056512358769552333414615230502532186327508646006263307707741093494784"
+            },
+            {
+              "integer_decimal": "202402253307310618352495346718917307049556649764142118356901358027430339567995346891960383701437124495187077864316811911389808737385793476867013399940738509921517424276566361364466907742093216341239767678472745068562007483424692698618103355649159556340810056512358769552333414615230502532186327508646006263307707741093494784"
+            },
+            {
+              "integer_decimal": "202402253307310618352495346718917307049556649764142118356901358027430339567995346891960383701437124495187077864316811911389808737385793476867013399940738509921517424276566361364466907742093216341239767678472745068562007483424692698618103355649159556340810056512358769552333414615230502532186327508646006263307707741093494784"
+            },
+            {
+              "integer_decimal": "202402253307310618352495346718917307049556649764142118356901358027430339567995346891960383701437124495187077864316811911389808737385793476867013399940738509921517424276566361364466907742093216341239767678472745068562007483424692698618103355649159556340810056512358769552333414615230502532186327508646006263307707741093494784"
+            },
+            {
+              "integer_decimal": "202402253307310618352495346718917307049556649764142118356901358027430339567995346891960383701437124495187077864316811911389808737385793476867013399940738509921517424276566361364466907742093216341239767678472745068562007483424692698618103355649159556340810056512358769552333414615230502532186327508646006263307707741093494784"
+            },
+            {
+              "integer_decimal": "202402253307310618352495346718917307049556649764142118356901358027430339567995346891960383701437124495187077864316811911389808737385793476867013399940738509921517424276566361364466907742093216341239767678472745068562007483424692698618103355649159556340810056512358769552333414615230502532186327508646006263307707741093494784"
+            }
+          ]
+        ],
+        "no_clipping": true
+      },
+      "name": "R04_signed_mass_words",
+      "passed": true
+    },
+    {
+      "actual_counts": {
+        "attempted": 17,
+        "expected_rejections": 1,
+        "returned": 16
+      },
+      "checks": {
+        "rejected": true
+      },
+      "details": {
+        "outside": "[0,1]"
+      },
+      "name": "R05_mixture_reject",
+      "passed": true
+    },
+    {
+      "actual_counts": {
+        "attempted": 18,
+        "expected_rejections": 2,
+        "returned": 16
+      },
+      "checks": {
+        "rejected": true
+      },
+      "details": {
+        "outside": "[-1,1]"
+      },
+      "name": "R06_potential_reject",
+      "passed": true
+    },
+    {
+      "actual_counts": {
+        "attempted": 19,
+        "expected_rejections": 3,
+        "returned": 16
+      },
+      "checks": {
+        "rejected": true
+      },
+      "details": {
+        "scope": "Isolated L1 helper, not an admitted State."
+      },
+      "name": "R07_l1_helper_reject",
+      "passed": true
+    },
+    {
+      "actual_counts": {
+        "attempted": 20,
+        "expected_rejections": 4,
+        "returned": 16
+      },
+      "checks": {
+        "rejected": true
+      },
+      "details": {
+        "identity_recomputed": false
+      },
+      "name": "R08_tape_reject",
+      "passed": true
+    }
+  ],
+  "counts": {
+    "attempted": 20,
+    "expected_rejections": 4,
+    "returned": 16
+  },
+  "head_matmuls": 0,
+  "models": 0,
+  "native_C0_calls": 0,
+  "passed": true,
+  "physical_rollouts": 0,
+  "records_before_final": 48,
+  "records_expected_on_normal_completion": 49,
+  "schema": "natural400.learned-readout.pure-cases.v1",
+  "scope": "Only the small local readout. Full-tree VJP/fee checks are separate.",
+  "target_reads": 0
+}

@@ -1,0 +1,11 @@
+--- old/prepare_group_source.py
++++ new/prepare_dense_source_v4.py
+@@ -67,7 +67,7 @@
+         raw=read(a.packet,1<<20)
+         if pin(raw)["sha256"]!=a.packet_sha256:raise ValueError("Exact fixed source packet")
+         packet=json.loads(raw)
+-        if packet.get("schema")!="hepta.group-storage-complete-source-packet.v1" or packet["owned_root"]!=str(root):
++        if packet.get("schema")!="hepta.initial-field-group-fulltree-source-packet.v4" or packet["owned_root"]!=str(root):
+             raise ValueError("One owned candidate root")
+         if not root.is_absolute() or root.resolve()!=root:raise ValueError("Owned canonical source directory")
+         os.umask(0o077);root.mkdir(parents=False,exist_ok=False);created=True

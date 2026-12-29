@@ -1,0 +1,9 @@
+# 云端诊断v2首次失败原件
+
+源02e1adbbdb0b0412923f41d4354aebc4dc89f829，job1a2b22e97e2-d253-2f2dc。正常终态exit1、完整落盘、stdout512/stderr470字节。child exit1，0.268289883秒，原stderr1687B，SHA256=266ca90fb836faa351bec1028e20bb92123126196edade9b928374ff63516ec8。
+
+首次失败实际在第11项K03_os；前10项PASS，31条raw按次序保存。输入OSError(13,...)在Python中具体化为PermissionError，原分类仅查类名，实际输出kind=unclassified、errno=13。断言要求os_error，因此失败。外层Exact26错误是首错后的不完整结果门，不能当作更早原因。
+
+原子进程在解析诊断前保留了K03实际RemoteError；guard未观察到被禁止活动。0真实云调用、0凭据访问、0资源申请、0模型。原ZIP259082B，SHA256=b3a14a3c4aa26e2b26ee39f6b4bfd65a82847075f60618cb6e897d046e2d1dac，69成员。
+
+修订v3仅使未命名的OSError子类回落至os_error，保留既有DNS/timeout/TLS优先级。原26项断言不放宽。原source、首个失败、正常终态及所有本次已读取子输出均保留；v3的后续结果须以其独立正常执行为准。

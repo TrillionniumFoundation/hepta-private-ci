@@ -1,0 +1,31 @@
+--- metadata_v1/verify_metadata.py
++++ metadata_v2/verify_metadata.py
+@@ -48,9 +48,16 @@
+     return json.loads(blocks[0])
+ 
+ 
+-def inspect_normal(directory, status_name, logs_name, expected_job):
+-    s = tool((directory / status_name).read_bytes())
+-    l = tool((directory / logs_name).read_bytes())
++def inspect_normal(directory, status_name, logs_name, expected_job, *, original_format='tool_envelope'):
++    if original_format == 'flat_actual_body':
++        s = json.loads((directory / status_name).read_bytes())
++        l = json.loads((directory / logs_name).read_bytes())
++        check('content' not in s and 'content' not in l, 'The original pure8 files are flat actual bodies')
++    elif original_format == 'tool_envelope':
++        s = tool((directory / status_name).read_bytes())
++        l = tool((directory / logs_name).read_bytes())
++    else:
++        raise ValueError('Explicit original provenance format required')
+     check(s['job_id'] == l['job_id'] == expected_job, 'Exact original job')
+     check(s['state'] == 'succeeded' and s['exit_code'] == 0, 'Actual succeeded normal')
+     for flag in ('output_complete', 'output_durable'):
+@@ -145,7 +152,7 @@
+         saved_process = json.loads((pure / 'PROCESS.json').read_bytes())
+         check(saved_result['passed'] is True and saved_result['counts'] == counts, 'Original pure8 result')
+         check(saved_process['math_completed'] is True and saved_process['error'] is None and saved_process['counts'] == counts, 'Original pure8 process')
+-        old_normals = {'lower_pure': inspect_normal(pure, 'NORMAL_STATUS.original.json', 'NORMAL_LOGS.original.json', '1a2b9b2e7aa-49c7-1876')}
++        old_normals = {'lower_pure': inspect_normal(pure, 'NORMAL_STATUS.original.json', 'NORMAL_LOGS.original.json', '1a2b9b2e7aa-49c7-1876', original_format='flat_actual_body')}
+         for arm in ('joint', 'direct'):
+             directory = SOURCE / 'provenance' / (arm + '_normal')
+             admission = json.loads((directory / 'ROOT_ADMISSION.json').read_bytes())

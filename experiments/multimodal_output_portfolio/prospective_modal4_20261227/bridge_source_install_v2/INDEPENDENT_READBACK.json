@@ -1,0 +1,1104 @@
+{
+  "checks": 241,
+  "installed_originals": {
+    "DEPENDENCY_REFERENCES.json": {
+      "bytes": 13447,
+      "sha256": "f8174aa696e6d909f4769291d3628fe41cb63c4ed1beb0562d65f3f73da65bae"
+    },
+    "FINAL_MINIMAL_V1_TO_V2.patch": {
+      "bytes": 13818,
+      "sha256": "a50ccd635248e800a107c7edfbf74da1595794f2f1fadc1d6970c232f3e9eb82"
+    },
+    "FINAL_STATIC_REPORT.json": {
+      "bytes": 1648,
+      "sha256": "fe60d739b3d10a4730937afcf26d2e750facef38c54e3b90c10f592046f98d45"
+    },
+    "HANDOFF.json": {
+      "bytes": 1638,
+      "sha256": "e3ee857fa57d75eeb717688218cffec70232248f49174e37302251dc29eb32d7"
+    },
+    "REVISION_CONTRACT_ZH.md": {
+      "bytes": 3393,
+      "sha256": "a10a1666e65814049716f3ad4f4a4ae61f54eecefb2a6dd97f2196ff0a0db98a"
+    },
+    "SOURCE_MANIFEST.json": {
+      "bytes": 1867,
+      "sha256": "9e46e4fb0b15e9150cf598ce8e18d146ac605640be5c581b4f5fb689ac55f268"
+    },
+    "metadata/SEVEN_VIDEO_METADATA.json": {
+      "bytes": 7004,
+      "sha256": "7dc57bd833c307a69d0f95df53ebdfcb1f5e5050c6a9e19e8937e1f5259370a0"
+    },
+    "source/export_checkpoint_once.py": {
+      "bytes": 8449,
+      "sha256": "3aaada105d01998051302d0977f168f5b9cfce8686319ed0d0b2268c61aa9517"
+    },
+    "source/pe_checkpoint.py": {
+      "bytes": 19081,
+      "sha256": "98934b8b2dd491a63797f188b20734cdc92611622bf1348c1ff4b77567805415"
+    },
+    "source/pe_contract.py": {
+      "bytes": 8547,
+      "sha256": "c6eeca13a65246819d1f22f8aaba39dbdc1399531bc4177477ad94255347af3b"
+    },
+    "source/pe_forward.py": {
+      "bytes": 6130,
+      "sha256": "bf559fbc8da4123c23fcc8e5fc1ab0ccbe1432418010a8f03517ea6e3e767dd8"
+    },
+    "source/pe_objective.py": {
+      "bytes": 8794,
+      "sha256": "33d1db85cae28a2426fdac6fb61fe35c37e87600021864b56d831aa76212b79d"
+    },
+    "source/pe_prediction.py": {
+      "bytes": 14443,
+      "sha256": "396c1f37b2d04e710ad91b22f6342e58973732fb22c66abd8b32b605a7bd6858"
+    },
+    "source/pe_public.py": {
+      "bytes": 8811,
+      "sha256": "49086eae075386b51b02d7e2a11c8527e6f4d2ddcc41273870fc71dae826cf8f"
+    },
+    "templates/ROOT_CHECKPOINT_INPUT.template.json": {
+      "bytes": 572,
+      "sha256": "80aa1853d3c6155b4ebcddef3224af143503b146ace7ecddf0708edd35d63a1e"
+    },
+    "templates/ROOT_CHECKPOINT_PUBLICATION.template.json": {
+      "bytes": 349,
+      "sha256": "1e87de1169006a709ef5800ac06bde9887a07b33f7c756db72f1630f89708b8d"
+    }
+  },
+  "items": [
+    {
+      "name": "tool_ok:OPERATOR_START.tool.json",
+      "passed": true
+    },
+    {
+      "name": "one_tool_text:OPERATOR_START.tool.json",
+      "passed": true
+    },
+    {
+      "name": "tool_ok:OPERATOR_STATUS.tool.json",
+      "passed": true
+    },
+    {
+      "name": "one_tool_text:OPERATOR_STATUS.tool.json",
+      "passed": true
+    },
+    {
+      "name": "tool_ok:OPERATOR_LOGS.tool.json",
+      "passed": true
+    },
+    {
+      "name": "one_tool_text:OPERATOR_LOGS.tool.json",
+      "passed": true
+    },
+    {
+      "name": "unique_normal_job",
+      "passed": true
+    },
+    {
+      "name": "new_unique_normal_start",
+      "passed": true
+    },
+    {
+      "name": "normal_request_match:host",
+      "passed": true
+    },
+    {
+      "name": "normal_request_match:executable",
+      "passed": true
+    },
+    {
+      "name": "normal_request_match:args",
+      "passed": true
+    },
+    {
+      "name": "normal_request_match:cwd",
+      "passed": true
+    },
+    {
+      "name": "normal_request_match:idempotency_key",
+      "passed": true
+    },
+    {
+      "name": "normal_terminal",
+      "passed": true
+    },
+    {
+      "name": "normal_complete:output_complete",
+      "passed": true
+    },
+    {
+      "name": "normal_complete:output_durable",
+      "passed": true
+    },
+    {
+      "name": "normal_complete:terminal_publication_confirmed",
+      "passed": true
+    },
+    {
+      "name": "normal_not:automatic_retry",
+      "passed": true
+    },
+    {
+      "name": "normal_not:timed_out",
+      "passed": true
+    },
+    {
+      "name": "normal_not:cancelled",
+      "passed": true
+    },
+    {
+      "name": "fixed_key",
+      "passed": true
+    },
+    {
+      "name": "fixed_resource_limits",
+      "passed": true
+    },
+    {
+      "name": "normal_full_stream:stdout",
+      "passed": true
+    },
+    {
+      "name": "normal_durable_stream:stdout",
+      "passed": true
+    },
+    {
+      "name": "normal_full_stream:stderr",
+      "passed": true
+    },
+    {
+      "name": "normal_durable_stream:stderr",
+      "passed": true
+    },
+    {
+      "name": "tool_ok:RECEIPT.tool.json",
+      "passed": true
+    },
+    {
+      "name": "one_tool_text:RECEIPT.tool.json",
+      "passed": true
+    },
+    {
+      "name": "receipt_tool_original",
+      "passed": true
+    },
+    {
+      "name": "receipt_matches_normal_stdout",
+      "passed": true
+    },
+    {
+      "name": "receipt_success",
+      "passed": true
+    },
+    {
+      "name": "whole_archive_identity",
+      "passed": true
+    },
+    {
+      "name": "tool_ok:transport/ARCHIVE_000.tool.json",
+      "passed": true
+    },
+    {
+      "name": "one_tool_text:transport/ARCHIVE_000.tool.json",
+      "passed": true
+    },
+    {
+      "name": "chunk_sha:0",
+      "passed": true
+    },
+    {
+      "name": "chunk_offset:0",
+      "passed": true
+    },
+    {
+      "name": "chunk_original:0",
+      "passed": true
+    },
+    {
+      "name": "tool_ok:transport/ARCHIVE_001.tool.json",
+      "passed": true
+    },
+    {
+      "name": "one_tool_text:transport/ARCHIVE_001.tool.json",
+      "passed": true
+    },
+    {
+      "name": "chunk_sha:1",
+      "passed": true
+    },
+    {
+      "name": "chunk_offset:1",
+      "passed": true
+    },
+    {
+      "name": "chunk_original:1",
+      "passed": true
+    },
+    {
+      "name": "all_chunks_same_version",
+      "passed": true
+    },
+    {
+      "name": "archive_members_unique",
+      "passed": true
+    },
+    {
+      "name": "archive_exact_manifest",
+      "passed": true
+    },
+    {
+      "name": "safe_member:DEPENDENCY_REFERENCES.json",
+      "passed": true
+    },
+    {
+      "name": "member_SHA_CRC_EOF:DEPENDENCY_REFERENCES.json",
+      "passed": true
+    },
+    {
+      "name": "safe_member:FINAL_MINIMAL_V1_TO_V2.patch",
+      "passed": true
+    },
+    {
+      "name": "member_SHA_CRC_EOF:FINAL_MINIMAL_V1_TO_V2.patch",
+      "passed": true
+    },
+    {
+      "name": "safe_member:FINAL_STATIC_REPORT.json",
+      "passed": true
+    },
+    {
+      "name": "member_SHA_CRC_EOF:FINAL_STATIC_REPORT.json",
+      "passed": true
+    },
+    {
+      "name": "safe_member:HANDOFF.json",
+      "passed": true
+    },
+    {
+      "name": "member_SHA_CRC_EOF:HANDOFF.json",
+      "passed": true
+    },
+    {
+      "name": "safe_member:REVISION_CONTRACT_ZH.md",
+      "passed": true
+    },
+    {
+      "name": "member_SHA_CRC_EOF:REVISION_CONTRACT_ZH.md",
+      "passed": true
+    },
+    {
+      "name": "safe_member:SOURCE_MANIFEST.json",
+      "passed": true
+    },
+    {
+      "name": "member_SHA_CRC_EOF:SOURCE_MANIFEST.json",
+      "passed": true
+    },
+    {
+      "name": "safe_member:metadata/SEVEN_VIDEO_METADATA.json",
+      "passed": true
+    },
+    {
+      "name": "member_SHA_CRC_EOF:metadata/SEVEN_VIDEO_METADATA.json",
+      "passed": true
+    },
+    {
+      "name": "safe_member:source/export_checkpoint_once.py",
+      "passed": true
+    },
+    {
+      "name": "member_SHA_CRC_EOF:source/export_checkpoint_once.py",
+      "passed": true
+    },
+    {
+      "name": "safe_member:source/pe_checkpoint.py",
+      "passed": true
+    },
+    {
+      "name": "member_SHA_CRC_EOF:source/pe_checkpoint.py",
+      "passed": true
+    },
+    {
+      "name": "safe_member:source/pe_contract.py",
+      "passed": true
+    },
+    {
+      "name": "member_SHA_CRC_EOF:source/pe_contract.py",
+      "passed": true
+    },
+    {
+      "name": "safe_member:source/pe_forward.py",
+      "passed": true
+    },
+    {
+      "name": "member_SHA_CRC_EOF:source/pe_forward.py",
+      "passed": true
+    },
+    {
+      "name": "safe_member:source/pe_objective.py",
+      "passed": true
+    },
+    {
+      "name": "member_SHA_CRC_EOF:source/pe_objective.py",
+      "passed": true
+    },
+    {
+      "name": "safe_member:source/pe_prediction.py",
+      "passed": true
+    },
+    {
+      "name": "member_SHA_CRC_EOF:source/pe_prediction.py",
+      "passed": true
+    },
+    {
+      "name": "safe_member:source/pe_public.py",
+      "passed": true
+    },
+    {
+      "name": "member_SHA_CRC_EOF:source/pe_public.py",
+      "passed": true
+    },
+    {
+      "name": "safe_member:source_preparation_v1/AST_COMPILE_ONLY.json",
+      "passed": true
+    },
+    {
+      "name": "member_SHA_CRC_EOF:source_preparation_v1/AST_COMPILE_ONLY.json",
+      "passed": true
+    },
+    {
+      "name": "safe_member:source_preparation_v1/ENVIRONMENT_BEFORE.json",
+      "passed": true
+    },
+    {
+      "name": "member_SHA_CRC_EOF:source_preparation_v1/ENVIRONMENT_BEFORE.json",
+      "passed": true
+    },
+    {
+      "name": "safe_member:source_preparation_v1/FILE_MANIFEST.json",
+      "passed": true
+    },
+    {
+      "name": "member_SHA_CRC_EOF:source_preparation_v1/FILE_MANIFEST.json",
+      "passed": true
+    },
+    {
+      "name": "safe_member:source_preparation_v1/INPUT.transport.original.json",
+      "passed": true
+    },
+    {
+      "name": "member_SHA_CRC_EOF:source_preparation_v1/INPUT.transport.original.json",
+      "passed": true
+    },
+    {
+      "name": "safe_member:source_preparation_v1/PLAN.json",
+      "passed": true
+    },
+    {
+      "name": "member_SHA_CRC_EOF:source_preparation_v1/PLAN.json",
+      "passed": true
+    },
+    {
+      "name": "safe_member:source_preparation_v1/PREPARE_SOURCE_ONLY.py",
+      "passed": true
+    },
+    {
+      "name": "member_SHA_CRC_EOF:source_preparation_v1/PREPARE_SOURCE_ONLY.py",
+      "passed": true
+    },
+    {
+      "name": "safe_member:source_preparation_v1/PROCESS.json",
+      "passed": true
+    },
+    {
+      "name": "member_SHA_CRC_EOF:source_preparation_v1/PROCESS.json",
+      "passed": true
+    },
+    {
+      "name": "safe_member:source_preparation_v1/RESULT.json",
+      "passed": true
+    },
+    {
+      "name": "member_SHA_CRC_EOF:source_preparation_v1/RESULT.json",
+      "passed": true
+    },
+    {
+      "name": "safe_member:source_preparation_v1/SOURCE_AFTER.json",
+      "passed": true
+    },
+    {
+      "name": "member_SHA_CRC_EOF:source_preparation_v1/SOURCE_AFTER.json",
+      "passed": true
+    },
+    {
+      "name": "safe_member:source_preparation_v1/SOURCE_BEFORE.json",
+      "passed": true
+    },
+    {
+      "name": "member_SHA_CRC_EOF:source_preparation_v1/SOURCE_BEFORE.json",
+      "passed": true
+    },
+    {
+      "name": "safe_member:templates/ROOT_CHECKPOINT_INPUT.template.json",
+      "passed": true
+    },
+    {
+      "name": "member_SHA_CRC_EOF:templates/ROOT_CHECKPOINT_INPUT.template.json",
+      "passed": true
+    },
+    {
+      "name": "safe_member:templates/ROOT_CHECKPOINT_PUBLICATION.template.json",
+      "passed": true
+    },
+    {
+      "name": "member_SHA_CRC_EOF:templates/ROOT_CHECKPOINT_PUBLICATION.template.json",
+      "passed": true
+    },
+    {
+      "name": "installed16",
+      "passed": true
+    },
+    {
+      "name": "installed_original:DEPENDENCY_REFERENCES.json",
+      "passed": true
+    },
+    {
+      "name": "installed_original:FINAL_MINIMAL_V1_TO_V2.patch",
+      "passed": true
+    },
+    {
+      "name": "installed_original:FINAL_STATIC_REPORT.json",
+      "passed": true
+    },
+    {
+      "name": "installed_original:HANDOFF.json",
+      "passed": true
+    },
+    {
+      "name": "installed_original:REVISION_CONTRACT_ZH.md",
+      "passed": true
+    },
+    {
+      "name": "installed_original:SOURCE_MANIFEST.json",
+      "passed": true
+    },
+    {
+      "name": "installed_original:metadata/SEVEN_VIDEO_METADATA.json",
+      "passed": true
+    },
+    {
+      "name": "installed_original:source/export_checkpoint_once.py",
+      "passed": true
+    },
+    {
+      "name": "installed_original:source/pe_checkpoint.py",
+      "passed": true
+    },
+    {
+      "name": "installed_original:source/pe_contract.py",
+      "passed": true
+    },
+    {
+      "name": "installed_original:source/pe_forward.py",
+      "passed": true
+    },
+    {
+      "name": "installed_original:source/pe_objective.py",
+      "passed": true
+    },
+    {
+      "name": "installed_original:source/pe_prediction.py",
+      "passed": true
+    },
+    {
+      "name": "installed_original:source/pe_public.py",
+      "passed": true
+    },
+    {
+      "name": "installed_original:templates/ROOT_CHECKPOINT_INPUT.template.json",
+      "passed": true
+    },
+    {
+      "name": "installed_original:templates/ROOT_CHECKPOINT_PUBLICATION.template.json",
+      "passed": true
+    },
+    {
+      "name": "source_manifest_original",
+      "passed": true
+    },
+    {
+      "name": "source_member:DEPENDENCY_REFERENCES.json",
+      "passed": true
+    },
+    {
+      "name": "source_member:REVISION_CONTRACT_ZH.md",
+      "passed": true
+    },
+    {
+      "name": "source_member:metadata/SEVEN_VIDEO_METADATA.json",
+      "passed": true
+    },
+    {
+      "name": "source_member:source/export_checkpoint_once.py",
+      "passed": true
+    },
+    {
+      "name": "source_member:source/pe_checkpoint.py",
+      "passed": true
+    },
+    {
+      "name": "source_member:source/pe_contract.py",
+      "passed": true
+    },
+    {
+      "name": "source_member:source/pe_forward.py",
+      "passed": true
+    },
+    {
+      "name": "source_member:source/pe_objective.py",
+      "passed": true
+    },
+    {
+      "name": "source_member:source/pe_prediction.py",
+      "passed": true
+    },
+    {
+      "name": "source_member:source/pe_public.py",
+      "passed": true
+    },
+    {
+      "name": "source_member:templates/ROOT_CHECKPOINT_INPUT.template.json",
+      "passed": true
+    },
+    {
+      "name": "source_member:templates/ROOT_CHECKPOINT_PUBLICATION.template.json",
+      "passed": true
+    },
+    {
+      "name": "source_before_after",
+      "passed": true
+    },
+    {
+      "name": "source_before_matches_manifest",
+      "passed": true
+    },
+    {
+      "name": "dependency_manifest:source",
+      "passed": true
+    },
+    {
+      "name": "dependency_full_map:source",
+      "passed": true
+    },
+    {
+      "name": "dependency_source_identity:source/INHERITANCE_PINS.json",
+      "passed": true
+    },
+    {
+      "name": "dependency_source_identity:source/PROTOCOL.json",
+      "passed": true
+    },
+    {
+      "name": "dependency_source_identity:source/REVISION.json",
+      "passed": true
+    },
+    {
+      "name": "dependency_source_identity:source/THEORY_AND_EXECUTION_ZH.md",
+      "passed": true
+    },
+    {
+      "name": "dependency_source_identity:source/bindings/EMBEDDING_MANIFEST.original.json",
+      "passed": true
+    },
+    {
+      "name": "dependency_source_identity:source/bindings/ENVIRONMENT_LOCK.json",
+      "passed": true
+    },
+    {
+      "name": "dependency_source_identity:source/bindings/EXPOSURE_BINDING.original.json",
+      "passed": true
+    },
+    {
+      "name": "dependency_source_identity:source/bindings/NATIVE_ORIGIN.json",
+      "passed": true
+    },
+    {
+      "name": "dependency_source_identity:source/bindings/OBSERVED_MANIFEST.original.json",
+      "passed": true
+    },
+    {
+      "name": "dependency_source_identity:source/bindings/ORIGINAL_T_FEE_CONTRACT.txt",
+      "passed": true
+    },
+    {
+      "name": "dependency_source_identity:source/bindings/PRIVATE_DESCRIPTOR_ADMISSION.original.json",
+      "passed": true
+    },
+    {
+      "name": "dependency_source_identity:source/bindings/PRIVATE_SOURCE_BINDING.metadata.json",
+      "passed": true
+    },
+    {
+      "name": "dependency_source_identity:source/bindings/RECOVERY_CONTRACT.json",
+      "passed": true
+    },
+    {
+      "name": "dependency_source_identity:source/bindings/RECOVERY_PRIOR_EXECUTOR_MANIFEST.original.json",
+      "passed": true
+    },
+    {
+      "name": "dependency_source_identity:source/bindings/RECOVERY_PRIOR_SOURCE_MANIFEST.original.json",
+      "passed": true
+    },
+    {
+      "name": "dependency_source_identity:source/bindings/ROOT_PUBLIC_INPUT_REVIEW.original.json",
+      "passed": true
+    },
+    {
+      "name": "dependency_source_identity:source/core/modal_actuators.py",
+      "passed": true
+    },
+    {
+      "name": "dependency_source_identity:source/core/modal_error_contract.py",
+      "passed": true
+    },
+    {
+      "name": "dependency_source_identity:source/core/modal_execution.py",
+      "passed": true
+    },
+    {
+      "name": "dependency_source_identity:source/core/modal_finite_objective.py",
+      "passed": true
+    },
+    {
+      "name": "dependency_source_identity:source/core/modal_finite_table.py",
+      "passed": true
+    },
+    {
+      "name": "dependency_source_identity:source/core/modal_native_adapter.py",
+      "passed": true
+    },
+    {
+      "name": "dependency_source_identity:source/core/modal_path_budget.py",
+      "passed": true
+    },
+    {
+      "name": "dependency_source_identity:source/core/modal_proposals.py",
+      "passed": true
+    },
+    {
+      "name": "dependency_source_identity:source/core/modal_recording.py",
+      "passed": true
+    },
+    {
+      "name": "dependency_source_identity:source/core/modal_study.py",
+      "passed": true
+    },
+    {
+      "name": "dependency_source_identity:source/core/visible_modal_critic.py",
+      "passed": true
+    },
+    {
+      "name": "dependency_source_identity:source/research/mm4_contract.py",
+      "passed": true
+    },
+    {
+      "name": "dependency_source_identity:source/research/mm4_direct.py",
+      "passed": true
+    },
+    {
+      "name": "dependency_source_identity:source/research/mm4_direction_math.py",
+      "passed": true
+    },
+    {
+      "name": "dependency_source_identity:source/research/mm4_fees.py",
+      "passed": true
+    },
+    {
+      "name": "dependency_source_identity:source/research/mm4_inputs.py",
+      "passed": true
+    },
+    {
+      "name": "dependency_source_identity:source/research/mm4_phase_control.py",
+      "passed": true
+    },
+    {
+      "name": "dependency_source_identity:source/research/mm4_restore.py",
+      "passed": true
+    },
+    {
+      "name": "dependency_source_identity:source/research/mm4_result.py",
+      "passed": true
+    },
+    {
+      "name": "dependency_source_identity:source/research/mm4_stage_a.py",
+      "passed": true
+    },
+    {
+      "name": "dependency_source_identity:source/research/mm4_stage_b.py",
+      "passed": true
+    },
+    {
+      "name": "dependency_source_identity:source/research/mm4_target_cache.py",
+      "passed": true
+    },
+    {
+      "name": "dependency_source_identity:source/research/mm4_targets.py",
+      "passed": true
+    },
+    {
+      "name": "dependency_source_identity:source/research/mm4_training.py",
+      "passed": true
+    },
+    {
+      "name": "dependency_source_identity:source/runner/CLASS_REGISTRY.json",
+      "passed": true
+    },
+    {
+      "name": "dependency_source_identity:source/runner/mm4_archive.py",
+      "passed": true
+    },
+    {
+      "name": "dependency_source_identity:source/runner/mm4_artifacts.py",
+      "passed": true
+    },
+    {
+      "name": "dependency_source_identity:source/runner/mm4_environment.py",
+      "passed": true
+    },
+    {
+      "name": "dependency_source_identity:source/runner/mm4_public.py",
+      "passed": true
+    },
+    {
+      "name": "dependency_source_identity:source/runner/mm4_readback.py",
+      "passed": true
+    },
+    {
+      "name": "dependency_source_identity:source/runner/mm4_recording.py",
+      "passed": true
+    },
+    {
+      "name": "dependency_source_identity:source/runner/mm4_recovery.py",
+      "passed": true
+    },
+    {
+      "name": "dependency_source_identity:source/runner/mm4_resume.py",
+      "passed": true
+    },
+    {
+      "name": "dependency_source_identity:source/runner/mm4_typed.py",
+      "passed": true
+    },
+    {
+      "name": "dependency_source_identity:source/runner/run_modal4.py",
+      "passed": true
+    },
+    {
+      "name": "dependency_source_identity:source/vendor/a72g_typed.py",
+      "passed": true
+    },
+    {
+      "name": "dependency_source_identity:source/vendor/actor72_io.py",
+      "passed": true
+    },
+    {
+      "name": "dependency_source_identity:source/vendor/actor72_support.py",
+      "passed": true
+    },
+    {
+      "name": "dependency_source_identity:source/vendor/hcsn_weighted_adapter.py",
+      "passed": true
+    },
+    {
+      "name": "dependency_source_identity:source/vendor/initial_walsh_field.py",
+      "passed": true
+    },
+    {
+      "name": "dependency_source_identity:source/vendor/learned_mass_readout.py",
+      "passed": true
+    },
+    {
+      "name": "dependency_source_identity:source/vendor/memory_codec.py",
+      "passed": true
+    },
+    {
+      "name": "dependency_source_identity:source/vendor/n4_fraction.py",
+      "passed": true
+    },
+    {
+      "name": "dependency_source_identity:source/vendor/n4_retention.py",
+      "passed": true
+    },
+    {
+      "name": "dependency_source_identity:source/vendor/n4_return_pack.py",
+      "passed": true
+    },
+    {
+      "name": "dependency_source_identity:source/vendor/n4_return_reader.py",
+      "passed": true
+    },
+    {
+      "name": "dependency_source_identity:source/vendor/native_c0_client.py",
+      "passed": true
+    },
+    {
+      "name": "dependency_source_identity:source/vendor/native_weighted_adapter.py",
+      "passed": true
+    },
+    {
+      "name": "dependency_source_identity:source/vendor/natural400_adaptive_actor_core.py",
+      "passed": true
+    },
+    {
+      "name": "dependency_source_identity:source/vendor/natural400_common.py",
+      "passed": true
+    },
+    {
+      "name": "dependency_source_identity:source/vendor/natural400_heads.py",
+      "passed": true
+    },
+    {
+      "name": "dependency_source_identity:source/vendor/natural400_input.py",
+      "passed": true
+    },
+    {
+      "name": "dependency_source_identity:source/vendor/natural400_kernel.py",
+      "passed": true
+    },
+    {
+      "name": "dependency_source_identity:source/vendor/natural400_learned_composed.py",
+      "passed": true
+    },
+    {
+      "name": "dependency_source_identity:source/vendor/natural400_media.py",
+      "passed": true
+    },
+    {
+      "name": "dependency_source_identity:source/vendor/natural400_objective_adaptive_actor_native.py",
+      "passed": true
+    },
+    {
+      "name": "dependency_source_identity:source/vendor/natural400_readout.py",
+      "passed": true
+    },
+    {
+      "name": "dependency_source_identity:source/vendor/natural400_runtime.py",
+      "passed": true
+    },
+    {
+      "name": "dependency_source_identity:source/vendor/natural400_terminal.py",
+      "passed": true
+    },
+    {
+      "name": "dependency_source_identity:source/vendor/ndu_weighted_driver.py",
+      "passed": true
+    },
+    {
+      "name": "dependency_source_identity:source/vendor/neural_media_codecs.py",
+      "passed": true
+    },
+    {
+      "name": "dependency_source_identity:source/vendor/qvi_batch.py",
+      "passed": true
+    },
+    {
+      "name": "dependency_source_identity:source/vendor/tb2_alignment.py",
+      "passed": true
+    },
+    {
+      "name": "dependency_source_identity:source/vendor/text_block.py",
+      "passed": true
+    },
+    {
+      "name": "dependency_manifest:executor",
+      "passed": true
+    },
+    {
+      "name": "dependency_full_map:executor",
+      "passed": true
+    },
+    {
+      "name": "dependency_source_identity:execution/PLAN.json",
+      "passed": true
+    },
+    {
+      "name": "dependency_source_identity:execution/actor72_io.py",
+      "passed": true
+    },
+    {
+      "name": "dependency_source_identity:execution/execute_modal4.py",
+      "passed": true
+    },
+    {
+      "name": "dependency_source_identity:execution/mm4_archive.py",
+      "passed": true
+    },
+    {
+      "name": "dependency_source_identity:execution/mm4_success.py",
+      "passed": true
+    },
+    {
+      "name": "dependency_source_identity:execution/verify_stage_a.py",
+      "passed": true
+    },
+    {
+      "name": "exact7_AST",
+      "passed": true
+    },
+    {
+      "name": "remote_AST_record:source/export_checkpoint_once.py",
+      "passed": true
+    },
+    {
+      "name": "remote_AST_record:source/pe_checkpoint.py",
+      "passed": true
+    },
+    {
+      "name": "remote_AST_record:source/pe_contract.py",
+      "passed": true
+    },
+    {
+      "name": "remote_AST_record:source/pe_forward.py",
+      "passed": true
+    },
+    {
+      "name": "remote_AST_record:source/pe_objective.py",
+      "passed": true
+    },
+    {
+      "name": "remote_AST_record:source/pe_prediction.py",
+      "passed": true
+    },
+    {
+      "name": "remote_AST_record:source/pe_public.py",
+      "passed": true
+    },
+    {
+      "name": "actual_preparation_script",
+      "passed": true
+    },
+    {
+      "name": "actual_stdin_transport",
+      "passed": true
+    },
+    {
+      "name": "actual_plan",
+      "passed": true
+    },
+    {
+      "name": "actual_job_environment",
+      "passed": true
+    },
+    {
+      "name": "result_success",
+      "passed": true
+    },
+    {
+      "name": "process_success",
+      "passed": true
+    },
+    {
+      "name": "zero_operation:candidate_imports",
+      "passed": true
+    },
+    {
+      "name": "zero_operation:candidate_functions_called",
+      "passed": true
+    },
+    {
+      "name": "zero_operation:checkpoint_export",
+      "passed": true
+    },
+    {
+      "name": "zero_operation:seven_video_access",
+      "passed": true
+    },
+    {
+      "name": "zero_operation:new_target_source_reads",
+      "passed": true
+    },
+    {
+      "name": "zero_operation:old_source_output_mutations",
+      "passed": true
+    },
+    {
+      "name": "zero_operation:Git_writes",
+      "passed": true
+    },
+    {
+      "name": "no_science_authority",
+      "passed": true
+    }
+  ],
+  "job_id": "1a2b72bfd99-d253-3d1d9",
+  "new_scientific_or_target_calls": 0,
+  "normal_streams": {
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 647,
+      "sha256": "733df8459f6cfc85788d840223e045246d3708cdfc32f8939a0b3493511fcd68"
+    }
+  },
+  "passed": true,
+  "readback_paths": {
+    "source_preparation_v1/AST_COMPILE_ONLY.json": {
+      "bytes": 1769,
+      "path": "/tmp/repo_audit_29c21622cfa1_modal4_prospective_bridge_sourceprep_v2/readback/AST_COMPILE_ONLY.json",
+      "sha256": "1405c96cf8133fd21d82c373c76ca3052b53d6c5f40aa0d685693dbb809cb231"
+    },
+    "source_preparation_v1/ENVIRONMENT_BEFORE.json": {
+      "bytes": 276,
+      "path": "/tmp/repo_audit_29c21622cfa1_modal4_prospective_bridge_sourceprep_v2/readback/ENVIRONMENT_BEFORE.json",
+      "sha256": "6aa199f09a1b18b89e1dd0f65f4ef106e321617494a4a28db205b884d240be05"
+    },
+    "source_preparation_v1/FILE_MANIFEST.json": {
+      "bytes": 3897,
+      "path": "/tmp/repo_audit_29c21622cfa1_modal4_prospective_bridge_sourceprep_v2/readback/FILE_MANIFEST.json",
+      "sha256": "192c28d72649fc4daddaa846744d49243dac03ff263a855c17ae9676779e4ef1"
+    },
+    "source_preparation_v1/PLAN.json": {
+      "bytes": 2535,
+      "path": "/tmp/repo_audit_29c21622cfa1_modal4_prospective_bridge_sourceprep_v2/readback/PLAN.json",
+      "sha256": "1622f80afd0a39e647ae5179e71644044a789f6f7ab8bf6e4b63628dd7c216b4"
+    },
+    "source_preparation_v1/PROCESS.json": {
+      "bytes": 2638,
+      "path": "/tmp/repo_audit_29c21622cfa1_modal4_prospective_bridge_sourceprep_v2/readback/PROCESS.json",
+      "sha256": "414c4811dd9e22a421dfa22483a930e7448b39e344c5bfe95612cca82c6c3a5a"
+    },
+    "source_preparation_v1/RESULT.json": {
+      "bytes": 739,
+      "path": "/tmp/repo_audit_29c21622cfa1_modal4_prospective_bridge_sourceprep_v2/readback/RESULT.json",
+      "sha256": "19b85969c713a5e0b0de438ad18125184061507dba405b314097faff2b73910a"
+    },
+    "source_preparation_v1/SOURCE_AFTER.json": {
+      "bytes": 17942,
+      "path": "/tmp/repo_audit_29c21622cfa1_modal4_prospective_bridge_sourceprep_v2/readback/SOURCE_AFTER.json",
+      "sha256": "51cd077738eff01a45205ca6c41caacc832b43b5db9c175a84f6f1836e5bacb2"
+    },
+    "source_preparation_v1/SOURCE_BEFORE.json": {
+      "bytes": 17921,
+      "path": "/tmp/repo_audit_29c21622cfa1_modal4_prospective_bridge_sourceprep_v2/readback/SOURCE_BEFORE.json",
+      "sha256": "2cec1bc28282706e1aaa3fe70882c628e6b5f20e5a739caf6acb950a49c87338"
+    }
+  },
+  "receipt": {
+    "bytes": 691,
+    "path": "/tmp/repo_audit_29c21622cfa1_modal4_prospective_bridge_sourceprep_v2/RECEIPT.original.json",
+    "sha256": "0deb517cefdf46522caf7d1779d1e8b0c60c50c5eb1725556f2bdb2bb580f44b"
+  },
+  "remote_root": "/home/qian-qi/work/ndu-modal4-prospective-bridge-source-29c21622-20261226-v2",
+  "schema": "repo-audit.modal4-prospective-sourceprep-independent-readback.v2",
+  "source_manifest_sha256": "9e46e4fb0b15e9150cf598ce8e18d146ac605640be5c581b4f5fb689ac55f268",
+  "whole_static_archive": {
+    "bytes": 128796,
+    "members": 26,
+    "path": "/tmp/repo_audit_29c21622cfa1_modal4_prospective_bridge_sourceprep_v2/STATIC.original.zip",
+    "sha256": "fc5ea5ca298ae1e0903f1d2dbb20fa81ee14696e9752248a76c054a297d6237b"
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "author_handoff": {
+    "bytes": 4765,
+    "path": "/workspace/scratch/29c21622cfa1/ndu_text_q13_hia_source_v1/HANDOFF.json",
+    "sha256": "cae3b673cb3d49d05ba45c35403722598d9ae8fa1bd794b7b414d0ad0ed8e7b3"
+  },
+  "core": {
+    "bytes": 22308,
+    "path": "/workspace/scratch/29c21622cfa1/ndu_text_q13_hia_source_v1/core/text_q13.core.json",
+    "sha256": "50a12b39046c9e5ff4fd4b7b84991bf19e7c6d5317e75c6194f55729537be2ad"
+  },
+  "counts_are_plans_not_new_results": {
+    "Core_function_returns": 3760,
+    "Core_opcode_returns": 130848,
+    "classes": 752,
+    "competitor_margins": 744,
+    "margin_groups": 8,
+    "rounding_returns": 26320,
+    "top_level_requests": 763,
+    "top_level_returns": 763,
+    "workload_cases": [
+      376,
+      376
+    ]
+  },
+  "definite_blockers": [],
+  "execution_scope": {
+    "Core_interpreter_calls": 0,
+    "HIA_H_Git_native_model_codec_new_target_calls": 0,
+    "affine_or_margin_recomputations": 0,
+    "candidate_imports": 0,
+    "metadata_checks": 5829,
+    "metadata_only_processes": 1,
+    "quantization_calls": 0
+  },
+  "independent_metadata": {
+    "bytes": 805950,
+    "path": "/workspace/scratch/29c21622cfa1/repo_audit_text_q13_hia_source_peer_v1/METADATA_AND_AST_REVIEW.json",
+    "sha256": "cce530308edea2ec0cb8c58f0633a64272ec8b639e800e45765f6192b24141a3"
+  },
+  "metadata_process": {
+    "bytes": 357,
+    "path": "/workspace/scratch/29c21622cfa1/repo_audit_text_q13_hia_source_peer_v1/METADATA_PROCESS.json",
+    "sha256": "b6d20aa1169792586c7899e247aec64cbcd79dab0c5e965102d84030f04ae8cb"
+  },
+  "official_HIA_acceptance_inferred": false,
+  "reviewed_findings": [
+    {
+      "finding": "Exact binary64 decode and floor/remainder nearest ties-even handle negative values and subnormals; odd symmetry gives independent weight rounding = sign times rounded common alpha under the explicitly checked class preconditions.",
+      "id": "Q13-S01"
+    },
+    {
+      "finding": "Zero weights mask feature to zero before the binary sign ABI. Offset16 negative lane retains possible 65536; four-lane offset subtraction and base20 sign extension produce the intended signed Q26 residue. Conservative magnitude <2^32 implies signed i64 interpretation, not signed i32.",
+      "id": "Q13-S02"
+    },
+    {
+      "finding": "752 original F64 outputs and common parameter word sources are exactly linked. Actual epsilon is per-input saved F64 residual; triangle margin gate covers every one of eight times93 competitors and remains mandatory even if argmax happens to agree.",
+      "id": "Q13-S03"
+    },
+    {
+      "finding": "63 source ops, four call sites,174 conservative expanded ops, two single-block unsigned functions/six maximum parameters fit saved explicit scalar-call proof source bounds. Trap effects are required by checked shifts. The different empty-effect loaded-execution profile remains outside this Core scope.",
+      "id": "Q13-S04"
+    },
+    {
+      "finding": "Complete retained request precedes each call; complete return is fsynced and read back before postconditions. Original partial outcomes/failures are retained; final success requires whole child/science/source/archive gates.",
+      "id": "Q13-S05"
+    },
+    {
+      "finding": "Two376-case v1 workloads fit saved512-case schema and preserve exact Python integer/u64 bytes plus matching base64. JS Number reserialization is outside the permitted transport path.",
+      "id": "Q13-S06"
+    },
+    {
+      "finding": "Fixed parent/child CPU inheritance and all address-space/file/stream/archive caps are explicit; static budget is not a measured runtime or guaranteed fit. No retry or threshold/data adjustment is introduced.",
+      "id": "Q13-S07"
+    }
+  ],
+  "schema": "repo-audit.q13.source-review.v1",
+  "scientific_success_inferred": false,
+  "source_manifest": {
+    "bytes": 20020,
+    "path": "/workspace/scratch/29c21622cfa1/ndu_text_q13_hia_source_v1/SOURCE_MANIFEST.json",
+    "sha256": "b039e4988c779493c317dec59a6b41eb959e3f369c22141c0e13ead0a17b6871"
+  },
+  "source_modifications": 0,
+  "status": "NO_DEFINITE_BLOCKER_IN_REVIEWED_SOURCE_ONLY_SCOPE",
+  "still_requires_actual_evidence": [
+    "complete new arithmetic qualification and final receipt",
+    "selected actual host/environment and unchanged resource caps",
+    "official Core admission and canonical identity",
+    "real candidate/context/object/final artifact/build receipt and independent scalar-call proof",
+    "execution authority under the actual selected profile; no substitution of the distinct empty-effect loaded profile"
+  ]
+}

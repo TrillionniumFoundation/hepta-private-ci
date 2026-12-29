@@ -1,0 +1,28 @@
+{
+  "Git_calls": 0,
+  "H_calls": 0,
+  "candidate_functions_executed": 0,
+  "candidate_imports": 0,
+  "no_blanket_retry": true,
+  "original_failed_verifier_and_result_preserved": true,
+  "provenance": "Transcribed from visible exec_command returns; not a raw MCP serialization.",
+  "runs": [
+    {
+      "chunk_id": "beb113",
+      "error_file": "AUDIT_FAILURE.json",
+      "exit_code": 1,
+      "process_limit_seconds": 55,
+      "reason": "Auditor assumed bare source ZIP names; actual names have source/ prefix. No scientific failure.",
+      "script": "audit_snapshot.py",
+      "wall_time_seconds": 0.008542331
+    },
+    {
+      "chunk_id": "b40665",
+      "exit_code": 0,
+      "process_limit_seconds": 55,
+      "script": "audit_remaining_v2.py",
+      "stdout": "{\"T_access_authority\": false, \"completed_scope_passed\": true, \"continuation_checks\": 172, \"new_scientific_calls\": 0, \"normal_count\": 5, \"original_metadata_verifier_failure_preserved\": true, \"source_AST\": 16}\n",
+      "wall_time_seconds": 0.035505661
+    }
+  ]
+}

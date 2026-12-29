@@ -1,0 +1,118 @@
+{
+  "schema": "hia.isolated-z3.dependency-deployment-plan.v1",
+  "status": "SOURCE_ONLY_NOT_EXECUTED",
+  "objective": "One explicit isolated dependency deployment, separate from the failed metadata attempt and all HIA qualification.",
+  "base_python": {
+    "invocation": "/usr/bin/python3.14",
+    "version": "3.14.4",
+    "implementation": "CPython",
+    "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+    "flags": [
+      "-I",
+      "-S",
+      "-B"
+    ]
+  },
+  "wheel": {
+    "name": "z3_solver-4.15.4.0-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+    "url": "https://files.pythonhosted.org/packages/21/c9/bb51a96af0091324c81b803f16c49f719f9f6ea0b0bb52200f5c97ec4892/z3_solver-4.15.4.0-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+    "sha256": "7e103a6f203f505b8b8b8e5c931cc407c95b61556512d4921c1ddc0b3f41b08e",
+    "official_url_hash_source": "Verified by root on official PyPI 4.15.4.0 page; no independent download has occurred in this preparation.",
+    "redirects": false,
+    "max_download_bytes": 33554432,
+    "accepted_body": "EOF observed strictly before the cap; a cap-sized body is conservatively refused without reading an overflow byte.",
+    "max_uncompressed_wheel_bytes": 268435456,
+    "max_wheel_members": 4096,
+    "max_metadata_member_bytes": 1048576
+  },
+  "output": "/home/qian-qi/work/ndu-hia-z3-deployment-29c21622-20261225-v1/first_deployment_v1",
+  "create_only": true,
+  "if_output_exists": "REFUSE, never choose a new output or retry automatically",
+  "minimum_free_bytes": 1073741824,
+  "stages": [
+    "base interpreter/source/job identity and available stdlib venv/ensurepip",
+    "one fixed HTTPS wheel download and raw SHA verification",
+    "ZIP path/CRC/member hashes, metadata and 256 MiB expansion admission",
+    "one venv --copies call with bundled offline ensurepip",
+    "one isolated pip install --no-index --no-deps --require-hashes using only the retained wheel",
+    "one metadata-only command in the new venv; no Z3/Hepta import",
+    "identity after-check, all available prefixes, complete original archive and receipt"
+  ],
+  "pip_arguments": [
+    "-I",
+    "-B",
+    "-m",
+    "pip",
+    "--isolated",
+    "--disable-pip-version-check",
+    "install",
+    "--no-index",
+    "--no-deps",
+    "--no-cache-dir",
+    "--no-compile",
+    "--only-binary=:all:",
+    "--require-hashes",
+    "-r",
+    "OWNED_REQUIREMENTS_LOCK"
+  ],
+  "resources": {
+    "host": "rog",
+    "timeout_seconds": 300,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 1073741824,
+    "nice": 15,
+    "cooperative_work_deadline_seconds_from_entry": 270,
+    "own_child_kill_wait_seconds": 5,
+    "socket_timeout_seconds_per_connect_or_read": 10,
+    "parent_io_preemptible_by_python_timer": false,
+    "raw_originals_archive_admission_bytes": 402653184,
+    "complete_zip_admission_bytes": 403701760,
+    "installed_venv_admission_bytes": 268435456
+  },
+  "caller": {
+    "executable": "/usr/bin/python3.14",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "ABSOLUTE_PUBLISHED_SOURCE/deploy_once.py",
+      "--commit",
+      "ACTUAL_DEPLOYMENT_SOURCE_COMMIT",
+      "--source-manifest",
+      "PUBLISHED_SOURCE_MANIFEST_SHA256",
+      "--output",
+      "/home/qian-qi/work/ndu-hia-z3-deployment-29c21622-20261225-v1/first_deployment_v1"
+    ],
+    "idempotency_key": "hia-isolated-z3-deployment-29c21622-20261225-v1",
+    "env": {},
+    "actual_host_status_and_limits_must_be_verified_by_root": true
+  },
+  "identity": {
+    "preserve": "HEPTA_RUNTIME_JOB_ID",
+    "reject": "every other HEPTA_* name before reading its value",
+    "current_job_before_after_equal": true,
+    "current_job_inherited_by_all_children": true,
+    "clear_or_override_hepta_variables": false,
+    "job_id_is_not_authentication": true
+  },
+  "finalization": "Each stream fsync/close and return record is attempted independently. Outer failure, execution, manifest, archive and receipt are independently attempted. Any error prevents overall passed. Hard kill/I/O failure may leave only the original prefix.",
+  "not_done": [
+    "download",
+    "installation",
+    "venv creation",
+    "Python AST/compile",
+    "fixture or scientific execution"
+  ],
+  "no_solver_checks": true,
+  "no_hepta_imports": true,
+  "no_z3_imports": true,
+  "no_native_calls": true,
+  "no_system_install": true,
+  "no_shared_runtime_change": true,
+  "no_auth_change": true,
+  "no_gpu_or_cloud_allocation": true,
+  "success_does_not_authorize_hia": true,
+  "next_step": "Root reads actual host exit, complete original archive and installed bytes. A separately published HIA metadata capture must then bind the actual new Python/Z3 library identity.",
+  "selected_top_level_subprocess_maximum": 3,
+  "internal_venv_ensurepip_subprocesses": "Included in actual host wall/resource consumption; not counted individually by the three selected wrapper stages."
+}

@@ -1,0 +1,100 @@
+{
+  "schema": "hepta.hia.full400.static-preflight.v2",
+  "scientific_execution_started": false,
+  "native_binding_imported": false,
+  "upstream_scientific_modules_imported": false,
+  "source_syntax": [
+    {
+      "name": "bundle_identity.py",
+      "bytes": 2579,
+      "sha256": "e26931901094a2ba0053e081bd12d3b7aea2024b0c7f041c7ef6adbe977f2d0f"
+    },
+    {
+      "name": "case_table.py",
+      "bytes": 3110,
+      "sha256": "7d02d8a415e6ed41b6f0641c3397d867e997861860030c6bd7d91f2fc3d8b332"
+    },
+    {
+      "name": "launch.py",
+      "bytes": 4785,
+      "sha256": "72dd30c9f693bc15de96e83b9c862e1f0d72af74800e52f292ca818e38a3ae35"
+    },
+    {
+      "name": "linux_uapi.py",
+      "bytes": 1137,
+      "sha256": "a0c59441197846fb9d69ef8ac706461a45a494d17a714284722bbfdcf81e63b6"
+    },
+    {
+      "name": "native_binding.py",
+      "bytes": 3771,
+      "sha256": "b7251a5814c5338f906abbc1e02381caf9501c71f8562bc6195fc7d24572ec14"
+    },
+    {
+      "name": "native_lazy_runtime.py",
+      "bytes": 7771,
+      "sha256": "eb2c9822e48821dabec9f1cae0145a525b4ddf12e9c1f6ae5a6726881c244dac"
+    },
+    {
+      "name": "stage_inputs.py",
+      "bytes": 3411,
+      "sha256": "11a55559fd51a23630487a065db3c8cc40c4b55f62cdfec7194374bdec5d1a6b"
+    },
+    {
+      "name": "verify_full400.py",
+      "bytes": 19562,
+      "sha256": "714fc9e11d8dc16fbd932810dabad087f5897c2d7c17dca9cfa1d5e9ba3e61b5"
+    }
+  ],
+  "linux_uapi_checked_constants": {
+    "F_ADD_SEALS": 1033,
+    "F_GET_SEALS": 1034,
+    "F_SEAL_SEAL": 1,
+    "F_SEAL_SHRINK": 2,
+    "F_SEAL_GROW": 4,
+    "F_SEAL_WRITE": 8
+  },
+  "native_or_model_calls_performed": 0,
+  "all_138_input_bytes_identical_to_v1": true,
+  "workload_byte_identical_to_v1": true,
+  "planned_counts": {
+    "traces": 172,
+    "native_calls": 348,
+    "qvi_steps": 2816,
+    "selected_kernel_calls": 176,
+    "unweighted_validation_work": 3856,
+    "depth_histogram": {
+      "0": 28,
+      "1": 112,
+      "2": 32
+    },
+    "native_return_histogram": {
+      "1600": 28,
+      "341": 72,
+      "1312": 112,
+      "49": 16,
+      "1024": 32,
+      "50": 16,
+      "342": 72
+    }
+  },
+  "contexts": [
+    {
+      "index": 0,
+      "root_key": "04c47fa7b86b0681de66955092e29981cfa717261f12e43dcba5ea9c6227f2ea",
+      "observed64_le_f64_sha256": "6e9bdefb82adb8a9f0163741b01b2b391d3441a3e87ee6363ef1950c9fccd66d",
+      "unique_observable_nodes": 21
+    },
+    {
+      "index": 1,
+      "root_key": "fddef1bb8fa9b9e91f237b8810e0cc45ea9ba78e8b16c202eebf7d3f5bdf39b2",
+      "observed64_le_f64_sha256": "8b7d0188629afcbac4972590253637157986d28dd2ca923f15b83893e4073266",
+      "unique_observable_nodes": 21
+    }
+  ],
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python"
+  }
+}

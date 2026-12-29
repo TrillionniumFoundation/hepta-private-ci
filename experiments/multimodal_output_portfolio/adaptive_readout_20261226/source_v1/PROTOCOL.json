@@ -1,0 +1,73 @@
+{
+  "C0_boundary_interface_unchanged": true,
+  "actor_input_unchanged": "boundary8+encoded5+clock2",
+  "actual_feature_limit": "1+2^-24",
+  "boundary_features": 8,
+  "data_scope": "Only fixed synthetic pure arrays in this candidate. Old N2/train/eval sources remain exposed development data. No fresh target is read.",
+  "execution_authorized": false,
+  "extra_mass_domain": {
+    "binary64_common_denominator_exponent": 1074,
+    "clip_or_renormalize": false,
+    "exact_per_cell_l1_limit": "1+2^-28",
+    "maximum_absolute_single_mass_word": 2
+  },
+  "fee_semantics": {
+    "legacy_reference_fee_not_calibrated": true,
+    "new_dot_word_decode_copy_and_recording_costs_retained": true,
+    "new_qualification_initial_fee_requires_explicit_frozen_input": true,
+    "quality_tariff_admitted": false
+  },
+  "lambda_zero_endpoint": "word equality only on extra-admitted common domain; true learned endpoint retained for mix VJP",
+  "learned_mass_features": 8,
+  "new_parameter_words": 3144,
+  "output_dimension": 16,
+  "parameter_blocks": 22,
+  "parameter_shapes": {
+    "readout_mix": [
+      8
+    ],
+    "readout_potentials": [
+      8,
+      8,
+      49
+    ]
+  },
+  "profile": "hepta.natural400.walsh792.learned-readout3144.research.v1",
+  "pure_matrix": {
+    "absolute_tolerance": "2^-38",
+    "actual_runs": 0,
+    "bank_reads": 0,
+    "case_names": [
+      "R01_zero_endpoint",
+      "R02_old_moment_null",
+      "R03_fraction_forward_vjp",
+      "R04_signed_mass_words",
+      "R05_mixture_reject",
+      "R06_potential_reject",
+      "R07_l1_helper_reject",
+      "R08_tape_reject"
+    ],
+    "head_matmuls": 0,
+    "native_C0_calls": 0,
+    "outer_executor_ready": false,
+    "physical_rollouts": 0,
+    "planned_expected_rejections": 4,
+    "planned_normal_returns": 16,
+    "planned_records_on_normal_completion": 49,
+    "planned_wrapped_attempts": 20,
+    "reference": "independent fractions of saved input F64 words",
+    "relative_tolerance": "2^-38"
+  },
+  "required_before_global_training": [
+    "new zero-mixture full tree against original saved complete baseline; no legacy baseline recomputation",
+    "nonzero-mixture full tree and complete22block+embedding joint VJP/FD",
+    "verify original20edge carry sum reaches one initial pullback and direct embedding/missing once",
+    "same new-owner static comparator and separately declared readout/initial costs",
+    "separate actual hard payload/CE acceptance and target-release contract; pure readout does not authorize it"
+  ],
+  "schema": "natural400.learned-mass-readout.protocol.v1",
+  "source_commit_base": "96918b6537ec8251308bec2578cca77eeae5a943",
+  "state_modification": false,
+  "status": "SOURCE_ONLY_NOT_EXECUTED",
+  "total_parameter_words": 829263
+}

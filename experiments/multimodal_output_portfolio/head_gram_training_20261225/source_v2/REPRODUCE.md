@@ -1,0 +1,15 @@
+# Unique first attempts for the isolated logging revision
+
+This v2 candidate retains all v1 source and metadata originals. V1 had only static materialization/AST/compile, not a QP, model, assembly or training failure. GT-LOG-1 is a source-review finding. No role below has yet run under v2.
+
+1. Publish the complete science and executor manifests. Supply an actual full Git publication receipt matching PUBLICATION_CONTRACT.json. Do not substitute a branch name or earlier v1 receipt.
+2. In an independent v2 source/output directory, run role io first. It loads no NumPy/model/old data and solves no QP. Ten fixed cases retain each RETURN_BEFORE_ASSERT and all raw streams, including 17-byte partial writing and independent request/role close failures. This deliberately tests refusal/counter/I/O machinery only.
+3. Only complete I/O PASS, exact FILE_MANIFEST and actual host exit0 allow role assembly. Supply that entire science directory and manifest. Assembly restores the original old qualified anchor and builds the actual static2/query4 HeadRequests, 84 producer QPs and 84 consumer checks. It performs no candidate head forwards or parameter updates.
+4. Only complete same-source/env assembly PASS and actual exit0 allow role train. Supply both the original v2 I/O gate and v2 assembly originals. The same 16 query +16 static, 42 QPs each, three original alphas and old CE/NDU acceptance rules remain.
+5. All roles are explicit separate first jobs with create-only output directories; unknown jobs are observed under their original durable keys. There is no automatic retry or renamed output after a failure. Parent launches are authorized separately.
+6. A fixed role_events store receives Work refusals outside an active QP request. It shares the original aggregate 256 MiB quota and old per-store 64 MiB cap. A saved immutable attempted-refusal byte snapshot does not assert that an I/O-failed event was written completely.
+7. Request and role channels close independently. Original exception type/message, raw failed prefixes and terminal Work counts remain. Any close failure prevents an overall success. RESULT is the scientific result before finalization; PROCESS, QP_FINAL_COUNTERS, actual outer exit and complete archive must also agree.
+8. Assembly/train CPU, wall, bit, Work, raw-prefix and archive caps are byte-for-byte unchanged from the v1 protocol. The new pure I/O role has smaller independent limits. Full old input ZIPs are admitted only in the scientific roles. No old graph, 49-case qualification or anchor derivation is rerun.
+9. Use the locked authorized ROG CPU environment; this is not a Colab/Kaggle execution claim. Both independent heads use the same two exposed original development contexts. Inference fees remain19/37, no confirmation517 is accessed, and no HIA is called.
+
+The exact CLI and caller limits are in EXECUTION_COMMANDS.md and execution/PLAN_FIXED.json. Source preparation may hash/materialize/AST-compile text but may not import or run these qualification functions before actual publication and authorization.

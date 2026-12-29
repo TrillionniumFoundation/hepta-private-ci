@@ -1,0 +1,117 @@
+{
+  "schema": "ndu.output-portfolio.generator-models.independent-source-review.v1",
+  "reviewer": "repo_audit",
+  "kind": "source and mathematical review only",
+  "reviewed_files": [
+    {
+      "source_path": "/workspace/scratch/29c21622cfa1/root_portfolio_generator_models_v1/ALLOCATION_MODELS_ZH.md",
+      "reviewed_copy": "reviewed_source/ALLOCATION_MODELS_ZH.md",
+      "bytes": 7346,
+      "sha256": "e9549c881c33d1e7f8a66eea3d72634f8d9290c9cb6d4a4b52f8ba42c5c15266"
+    },
+    {
+      "source_path": "/workspace/scratch/29c21622cfa1/root_portfolio_generator_models_v1/exact_model_checks.py",
+      "reviewed_copy": "reviewed_source/exact_model_checks.py",
+      "bytes": 2112,
+      "sha256": "e1e4d1051c35e1d94ba243def1be43de9bc7f66f1d8823a4e06877a2e09c6e7a"
+    }
+  ],
+  "conclusion": "No definite mathematical or stated-scope source blocker in the two reviewed files.",
+  "scope": [
+    "Model A drift/covariance and fixed-noise representation",
+    "Quadratic BSDE HJB sign and linear simplex optimization",
+    "Model B common-Brownian cross covariance and symmetric Hamiltonian",
+    "Simplex tangent concavity and KKT signs",
+    "Exact two-channel example and complete-square identity",
+    "Static audit of example script and expected check count",
+    "Boundary between finite physical actuator and continuous-control claims"
+  ],
+  "not_performed": [
+    "No candidate import",
+    "No execution of exact_model_checks.py",
+    "No new scientific or numerical qualification",
+    "No model, native, codec, score, target or data read",
+    "No Git mutation",
+    "No verification of external bibliographic sources",
+    "No review of the unfinished four-modal actuator"
+  ],
+  "manual_findings": [
+    {
+      "id": "A1",
+      "verified": true,
+      "statement": "Relaxed generator averages covariance, not diffusion loadings. The half/half +1/-1 example has variance 1 versus 0."
+    },
+    {
+      "id": "A2",
+      "verified": true,
+      "statement": "The block loading [sqrt(alpha_m) Sigma_m] has covariance sum alpha_m a_m and fixed total Brownian dimension."
+    },
+    {
+      "id": "HJB",
+      "verified": true,
+      "statement": "Ito and dY=-f dt+Z dW give V_t+L V+f=0. Substitution gives the displayed -beta V and negative quadratic-risk term."
+    },
+    {
+      "id": "A3",
+      "verified": true,
+      "statement": "With affine running utility and no additional constraints, maximizing the displayed linear Hamiltonian over a simplex admits a vertex optimizer; ties can admit mixtures."
+    },
+    {
+      "id": "B1",
+      "verified": true,
+      "statement": "Linear common-noise loadings give all alpha_m alpha_n cross terms. Disjoint noise columns leave alpha_m^2 variances, unlike Model A."
+    },
+    {
+      "id": "B2",
+      "verified": true,
+      "statement": "Symmetric G implies C_mn=C_nm by transpose and trace. Negative definiteness on the simplex tangent implies strict concavity on its affine hull."
+    },
+    {
+      "id": "KKT",
+      "verified": true,
+      "statement": "For a concave maximization, active coordinates have l+C alpha=lambda and zero coordinates have l+C alpha<=lambda. Nonconcave KKT is only necessary."
+    },
+    {
+      "id": "EXAMPLE",
+      "verified": true,
+      "statement": "H(x)=-3/5+(11/5)x-2x^2; x*=11/20, H*=1/200, common gradient=-1/2, and H*-H(x)=2(x-11/20)^2 for every real x."
+    },
+    {
+      "id": "RELAXED_EXAMPLE",
+      "verified": true,
+      "statement": "H_A(x)=-3/5+x/5; x=1 has value -2/5 and gap (1-x)/5 on [0,1]."
+    },
+    {
+      "id": "SCRIPT_COUNT",
+      "verified": true,
+      "statement": "Static count is 5 initial + 201*2 grid + 2 polynomial-coefficient checks = 409. This review did not execute them."
+    },
+    {
+      "id": "GLOBAL_PROOF",
+      "verified": true,
+      "statement": "The function is explicitly quadratic. The coefficient identities prove the negative square globally; the finite grid is auxiliary only."
+    }
+  ],
+  "nonblocking_clarifications": [
+    {
+      "id": "FLOOR_DOMAIN",
+      "text": "The exploration-floor statement assumes epsilon_m>=0 and sum epsilon_m<=1. If the sum is 1 the feasible simplex is a singleton; if it exceeds 1 there is no optimizer."
+    },
+    {
+      "id": "CONTINUOUS_SCOPE",
+      "text": "The HJB is conditional on a well-defined controlled diffusion/BSDE, admissible measurable controls, dynamic programming and sufficient smoothness (or a separate viscosity framework). The manuscript explicitly does not claim these from finite checks."
+    },
+    {
+      "id": "MODEL_B_MEANING",
+      "text": "Linear loading versus resource is an independent physical modeling assumption. It cannot be inferred from action probabilities or the four-modal name."
+    },
+    {
+      "id": "CURRENT_C0",
+      "text": "The quadratic example is not the frozen tanh-squared/cubic native C0. No native result, continuous-time limit, population benefit or IID generalization is accepted by this review."
+    }
+  ],
+  "static_expected_example_checks": 409,
+  "actual_example_checks_executed_by_reviewer": 0,
+  "source_changes_requested": false,
+  "unchanged_source_confirmed_after_review": true
+}

@@ -1,0 +1,41 @@
+--- published_CPU/fresh_encode_calls.py
++++ CPU28/cpu_encode_calls.py
+@@ -1,7 +1,7 @@
+ """Exactly one actual observed forward at a time; complete returns precede checks."""
+ from hashlib import sha256
+ import fresh_model_admission as admission
+-from fresh_tensor_words import ReturnedCalls,tensor_words
++from cpu_calls import ReturnedCalls,tensor_words
+ 
+ class Encoder:
+     def __init__(self,model_root,api_raw,lock_raw,*,store,check):
+@@ -20,8 +20,8 @@
+         import neural_media_codecs as codec
+         if type(mode) is not int or not 0<=mode<4 or type(observed_raw) is not bytes:
+             raise ValueError("Only an actual observed modality payload")
+-        if self.forward_index>=64 or mode!=self.forward_index%4:
+-            raise ValueError("One fixed order of sixteen times four forwards")
++        if self.forward_index>=28 or mode!=self.forward_index%4:
++            raise ValueError("One fixed order of seven times four forwards")
+         s=self.session;np,torch=s["np"],s["torch"]
+         args=processor_arguments(mode,observed_raw,codec,np,s["Image"],s["VideoMetadata"])
+         request={"mode":mode,"actual_observed_bytes":observed_raw,
+@@ -88,13 +88,13 @@
+         for name,body in s["transformer_originals"].items():
+             if admission.stable(s["transformer_root"]/name,262144)!=body:
+                 raise ValueError("Transformer source changed")
+-        if (self.forward_index!=64 or
+-            any(self.calls.counts.get(role)!={"attempted":64,"returned":64,"retained":64}
++        if (self.forward_index!=28 or
++            any(self.calls.counts.get(role)!={"attempted":28,"returned":28,"recorded":28,"durable":28,"retained":28}
+                 for role in ("model_forward","processor","pooling"))
+-            or self.towers!={"vision":32,"audio":16,"language":64}):
+-            raise ValueError("Exactly sixty-four fresh forwards with complete returns")
++            or self.towers!={"vision":14,"audio":7,"language":28}):
++            raise ValueError("Exactly twenty-eight fresh forwards with complete returns")
+         self.close()
+-        return {"complete":True,"actual_foundation_forwards":64,"target_accesses":0,
++        return {"complete":True,"actual_foundation_forwards":28,"target_accesses":0,
+                 "calls":self.calls.counts,"towers":dict(self.towers),
+                 "returned_tensor_bytes":dict(self.calls.return_tensor_bytes),"model_parameters_trained":False}
+     def close(self):

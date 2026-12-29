@@ -1,0 +1,73 @@
+{
+  "FD_exact_word_checks": 32,
+  "actual_counts": {
+    "actual_recompile_calls": 0,
+    "combined_fresh_forward_returns": 92,
+    "combined_successful_VJP_returns": 21,
+    "frozen_test_groups": 16,
+    "models_targets": 0,
+    "new_wire_C0_STEP_returns": 4,
+    "new_wire_MAX_SELECT_returns": 2,
+    "new_wire_VJP_returns": 4,
+    "new_wire_requests": 14,
+    "new_wire_sessions": 2,
+    "qualification_scope": "Pure synthetic numerical/transport qualification, not physical model or HIA registration.",
+    "test_counts": {
+      "coordinate_FD_comparisons": 32,
+      "direct_forward_returns": 80,
+      "direct_vjp_returns": 14,
+      "in_memory_protocol_forward_returns": 8,
+      "in_memory_protocol_vjp_returns": 3,
+      "invalid_seed_vjp_attempts": 3,
+      "limitation": "Five post-failure Session.handle calls in Q16 only assert is_err; their exact error strings are not emitted by frozen V1. This report does not reconstruct them.",
+      "not_fully_retained_inner_error_values": 5,
+      "real_worker_process_wire_calls": 0,
+      "total_test_forward_returns": 88,
+      "total_test_successful_vjp_returns": 17
+    }
+  },
+  "actual_independent_normal": "1a2b71cec85-d253-3cfca",
+  "archives": {
+    "compile": {
+      "bytes": 3208435,
+      "members": 43,
+      "path": "/home/qian-qi/work/ndu-multinoise-native-reference-29c21622-20261226-v1/first_compile_v1.original.zip",
+      "sha256": "f5db0f21a6d856887fd34cd06cae2a3dced541c739b10096591d06247be7f714"
+    },
+    "qualification": {
+      "bytes": 3312971,
+      "members": 101,
+      "path": "/home/qian-qi/work/ndu-multinoise-native-qualification-29c21622-20261226-v1/first_qualification_v1.original.zip",
+      "sha256": "75a70b6154b4111b53fe983be56f99141e8453c402d40d11c8f4d3f8035f5d13"
+    }
+  },
+  "bundle_bytes": 218241,
+  "bundle_sha256": "26fd36af2ffb86210f07a175d1e4724768466bea11860fefffcf50fbb8f87f9f",
+  "candidate_executions": 0,
+  "candidate_imports": 0,
+  "checked_archive_members": 144,
+  "does_not_reconstruct_Q16_five_unprinted_error_strings": true,
+  "local_bundle_members_SHA_CRC_EOF": 143,
+  "local_download_complete": true,
+  "max_FD_error_over_frozen_bound": {
+    "denominator": 1612163125,
+    "numerator": 851299
+  },
+  "passed": true,
+  "target_reads": 0,
+  "wall_seconds": 0.23821103596128523,
+  "wire_checks": [
+    {
+      "cross_ELF_primal_VJP_words_identical": true,
+      "full_streams": true,
+      "requests": 7,
+      "risk": "component"
+    },
+    {
+      "cross_ELF_primal_VJP_words_identical": true,
+      "full_streams": true,
+      "requests": 7,
+      "risk": "radial"
+    }
+  ]
+}

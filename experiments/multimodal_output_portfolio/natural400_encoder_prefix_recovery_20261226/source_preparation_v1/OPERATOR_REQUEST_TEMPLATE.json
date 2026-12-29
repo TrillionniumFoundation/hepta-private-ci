@@ -1,0 +1,27 @@
+{
+  "host": "desktop",
+  "executable": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v4/environment_v4/venv/bin/python",
+  "args": [
+    "-I",
+    "-B",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v1/source/run_encoder_recovery.py",
+    "--source-manifest",
+    "5f2cc288ff5c0f789ba83ede218a60538348389513cdb4d6ea387ada8cf1a69a",
+    "--commit",
+    "ACTUAL_PUBLISHED_COMMIT",
+    "--publication",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v1/ROOT_ACTUAL_PUBLICATION.json",
+    "--inputs",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v1/INPUT_BINDING.root.json",
+    "--inputs-sha256",
+    "ACTUAL_ROOT_INPUT_SHA256"
+  ],
+  "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v1",
+  "idempotency_key": "ndu-natural400-encoder-prefix-recovery-first-29c21622-20261226-v1",
+  "timeout_seconds": 1470,
+  "cpu_quota_percent": 100,
+  "memory_max_bytes": 8589934592,
+  "nice": 15,
+  "source_only_template": true,
+  "do_not_launch_before_root_publication": true
+}

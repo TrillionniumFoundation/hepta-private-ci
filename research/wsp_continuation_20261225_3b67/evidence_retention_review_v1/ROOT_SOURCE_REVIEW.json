@@ -1,0 +1,26 @@
+{
+  "schema": "hepta.evidence-retention.root-source-review.v1",
+  "status": "admitted_for_the_fixed_synthetic_first_qualification_after_publication",
+  "source_manifest_sha256": "91d25a2273adb3b32f7fc8ca3e89866413b92359559343daa335863c0a3da34e",
+  "executor_manifest_sha256": "5401e630b39d18cc68a898314b9fc571834c502d2d3cfa71006b354b9afb3e30",
+  "source_members_excluding_manifest": 21,
+  "executor_members_excluding_manifest": 3,
+  "read_scope": "All new Python helpers, two complete modified entries, three qualification modules, actual executor, plans and documentation read. Three unchanged reference modules verified byte-for-byte against retained main d6fe sources; their earlier semantic review remains separately attributed.",
+  "minimal_entry_diff_reconstructed": true,
+  "original_entries_unchanged": true,
+  "complete_source_archive_crc_sha_and_local_payloads_checked": 28,
+  "archive_sha256": "52fc138bbf4d01a96dace9d097bfa609806b08167bdb3d98aff318b4ce1e8e1b",
+  "source_library_file_id": "libfile_fde3_f-b0034d5f9fb88191a61fc96b578d0de7_8da960a3c0b48191a74898256d846263",
+  "review_findings": [
+    "ACT persists actual/captured returned bytes and metadata with create-only fsync writes before semantic validation. Serialization failures retain the available prefix and do not claim completeness.",
+    "WSP preserves the exact TimeoutExpired stdout/stderr fields before kill, then captures the same child without concatenating duplicate prefixes. Terminal confirmation is based on observed process state.",
+    "Fixed qualification uses ten virtual return cases and four short stdlib process cases, not the actual ACT or WSP entry points.",
+    "Supervisor binds source, executor and interpreter; starts a fresh process group; uses a 20-second child alarm and remaining ENTERED+30 work budget with zero retries. Cleanup and archival are outside that work deadline.",
+    "Original source and success/failure evidence remain intact. New maintenance entries have distinct profiles. Synthetic callback qualification cannot establish real Torch backend or upstream record execution.",
+    "Storage failure, unfinished writes under hard kill, oversized evidence and hostile detached descendants remain outside the declared completeness scope."
+  ],
+  "future_actual_model_or_upstream_run_admitted_by_this_review": false,
+  "new_scientific_imports_in_review": 0,
+  "new_fixture_calls_in_review": 0,
+  "post_publication_plan": "Exactly one qualification invocation using the fixed actual executor and complete published source; retain all original output on any result."
+}

@@ -1,0 +1,1053 @@
+--- v1/science/PROTOCOL.json
++++ v2/science/PROTOCOL.json
+@@ -1,6 +1,6 @@
+ {
+   "schema": "hepta.natural400.one-update-training-protocol.v1",
+-  "status": "Source candidate; no execution is claimed by this file",
++  "status": "Unexecuted resource-only v2 candidate after actual v1 raw-cap failure; no successful completion is inferred from the v1 choice.",
+   "prerequisites": {
+     "fullchain": {
+       "original_commit": "9bdd21c5b0e3319468e1641b85715dec9fff21e2",
+@@ -227,19 +227,19 @@
+         3221225472
+       ],
+       "RLIMIT_FSIZE": [
+-        4294967296,
+-        4294967296
++        6442450944,
++        6442450944
+       ],
+       "RLIMIT_CORE": [
+         0,
+         0
+       ]
+     },
+-    "recorder_raw_cap_bytes": 3221225472,
++    "recorder_raw_cap_bytes": 5368709120,
+     "recorder_content_record_cap": 2000000,
+-    "science_zip_cap_bytes": 4294967296,
+-    "outer_zip_cap_bytes": 8589934592,
+-    "minimum_free_disk_bytes": 21474836480,
++    "science_zip_cap_bytes": 6442450944,
++    "outer_zip_cap_bytes": 12884901888,
++    "minimum_free_disk_bytes": 34359738368,
+     "one_source_member_cap_bytes": 262144,
+     "complete_science_source_cap_bytes": 1048576,
+     "archive_compression": "ZIP_STORED",
+@@ -249,9 +249,9 @@
+     "one_frame_cap_bytes": 67108863,
+     "event_metadata_cap_bytes": 8388608,
+     "capture_begin_commit_cap_bytes": 1048576,
+-    "post_cap_administrative_event_reserve_bytes": 1048576,
++    "post_cap_administrative_event_reserve_bytes": 67108864,
+     "frame_count_cap": 200000,
+-    "reader_total_file_cap_bytes": 3289382912
++    "reader_total_file_cap_bytes": 5502926848
+   },
+   "bank_manifest_sha256": "c7fab5b1b86aef45aa2cadd047f01e097899abeaa6365f806007fc6fb88898fc",
+   "pure_case_names": [
+@@ -379,7 +379,7 @@
+   "scope_costs": "All physical branches/codec attempts and failures are real computational work. Path tariffs are separate. No lazy speed, generalization, unbiasedness, or globally optimal feasibility claim.",
+   "retention": {
+     "new_capture_format": false,
+-    "shared_five_modules": "Four exact published aggregate/Fraction modules; n4_return_pack changes only capture count cap 32768 to 65536 in this new training profile. Old format/byte/time limits unchanged.",
++    "shared_five_modules": "Same aggregate wire and complete-return behavior. Resource-only v2 changes Store maximum/raw post-cap reserve and reader MAX_LOG; prior 65536 capture limit and all other serialization code remain identical.",
+     "meter_finish": "Exact qualified canonical decimal ID fix",
+     "returned_before_assert": true,
+     "group_summaries": "Reference complete individual original return captures rather than repeat aggregate entire trees.",
+@@ -394,9 +394,20 @@
+       "additional_complete_C0_request_return_capture_lower_bound": 80,
+       "reason": "Existing cap is below fixed required retained calls, even before callbacks/snapshots.",
+       "raw_bytes_and_frame_bytes_and_time_unchanged": true
++    },
++    "resource_revision": {
++      "original_commit": "69dc71ead822d48c82151f353f67f1a420b070d4",
++      "original_science_manifest": "53bc2826bb9ed8f0eb13dd98e74acb7ce85742f6aebacc190cdf593186944141",
++      "original_job": "1a2b17e8166-d253-2de63",
++      "original_overall_status": "FAILED",
++      "scientific_calls_and_order_changed": false,
++      "numerical_source_changed": false,
++      "old_output_mutated": false,
++      "root_must_read_fixed_capacity_IO_gate_before_new_training": true,
++      "resource_evidence": "CAPACITY_REVISION.json"
+     }
+   },
+-  "operator_key": "ndu-natural400-joint-one-update-first-29c21622-20261226-v1",
+-  "output_name": "first_training_v1",
++  "operator_key": "ndu-natural400-joint-one-update-first-29c21622-20261226-v2",
++  "output_name": "first_training_v2",
+   "automatic_retry": false
+ }
+--- v1/science/RUN_FIRST_TRAINING.md
++++ v2/science/RUN_FIRST_TRAINING.md
+@@ -1,36 +1,46 @@
+-# 唯一首次 bounded training 调用（发布、正常资源准入后）
++# Joint resource-only v2：先四组保全门，再单独授权新训练
+ 
+-源准备根：/home/qian-qi/work/ndu-natural400-joint-one-update-29c21622-20261226-v1
+-完整源码：该根/frozen_source；执行器：该根/frozen_source/execution。
+-本文件不授权自己开始训练。实际 Git commit 与 publication 回执必须由 root 在全部源发布后提供。
++源码根：/home/qian-qi/work/ndu-natural400-joint-one-update-29c21622-20261226-v2/frozen_source。
++与原 v1 独立；原 source53bc、job1a2b17e8166-d253-2de63、FAILED 和完整 6,523,148,808 B 原 ZIP 均不变。
++此文件是固定计划，不授权自行运行。完整 science/executor 发表与实际 publication receipt 必须先由 root 提供。
+ 
+-正常 h 任务固定 key 为 ndu-natural400-joint-one-update-first-29c21622-20261226-v1。
+-executable=/usr/bin/python3.14
+-args=["-I","-S","-B",
+- "/home/qian-qi/work/ndu-natural400-joint-one-update-29c21622-20261226-v1/frozen_source/execution/supervise.py",
+- "--commit", "<实际发布完整commit>",
+- "--executor-manifest", "<本包EXECUTOR_MANIFEST实际SHA256>",
+- "--publication", "<实际完整Git发表回执绝对路径>",
+- "--output", "/home/qian-qi/work/ndu-natural400-joint-one-update-29c21622-20261226-v1/first_training_v1",
+- "--bank-root", "<原47实际Bank目录，内容manifest固定>"]
+-cwd=/home/qian-qi/work/ndu-natural400-joint-one-update-29c21622-20261226-v1
+-timeout_seconds=1920，cpu_quota_percent=100，memory_max_bytes=4294967296，nice=15。
+-只启动一个显式 Python 进程，不使用 shell；不存在的 source/output 或任何拒绝原样保留。Unknown 只观察同 job/key，不换名重投。
++## 固定四组纯容量资格
+ 
+-outer 使用已审 checked_io/outer_support 与原 natural400_identity，核完整 science/executor/publication，拷贝原字独立快照，然后以 -I -B（不带 -S）启动实际 NumPy child。四线程环境变量=1、PYTHONDONTWRITEBYTECODE=1。既有 Python/NumPy 与原环境锁逐字核对，不安装/更改环境。
++normal operator 使用 /usr/bin/python3.14 -I -B <source>/qualify_capacity.py
++ --source-manifest <本包实际SOURCE_MANIFEST SHA256>
++ --executor-manifest <本包实际EXECUTOR_MANIFEST SHA256>
++ --commit <实际完整发表commit>
++ --publication <实际完整发表回执>
++ --output <work根>/first_capacity_v2
+ 
+-子进程：
+-run_first_training.py --source-manifest <实际MF> --published-commit <实际commit>
+- --output <outer-root>/science --bank-root <原Bank目录>。
+-1200s cooperative work，CPU1470/1500，AS3GiB、FSIZE4GiB；child_wait1560s、outer1800s。
+-Store raw3GiB/单帧64MiB/最多65536 captures；science ZIP4GiB，outer ZIP8GiB；空闲磁盘至少20GiB。
+-所有预算先冻结；失败不提高预算、不自动重试。outer 的同步保全和操作系统调度并非实时性证明。
++cwd=<work根>；四线程变量 OMP_NUM_THREADS/OPENBLAS_NUM_THREADS/MKL_NUM_THREADS/NUMEXPR_NUM_THREADS 均1，
++PYTHONDONTWRITEBYTECODE=1。唯一key ndu-natural400-joint-capacity-first-29c21622-20261226-v2；
++timeout60s、CPU100%、memory536870912、nice15。固定4组/0模型/0bank，不运行旧六组科学门。
++root 直接核 actual terminal、完整 streams、四 CASE、RESULT/PROCESS、96MiB完整原档门及 receipt。
++任何失败不自动重试；已有 output 不换名重投。通过后才另行授权训练。
+ 
+-顺序：固定实际 fullchain只读审计/独立finalizer4小原件 → frozen runtime/source → 新6纯组 → 原47 C恢复/Bank train → 新初值N8/N2兼容 → 1提案+3完整试步 → train选择完整落盘 → 开发eval → counts/完整typed读回 → 独立finish/close → source/environment_after → science及outer完整原ZIP逐成员SHA/CRC。
++## 原科学矩阵的独立新运行
+ 
+-B从原返回恢复，不由命令行输入数值。source内 FROZEN_C_BINDING.json 原字SHA5516586b…。
+-最初仅加载train五capture；完整原文件hash和公开RESULT摘要可能包含eval字节，不能称从未读eval字节。新eval typed展开/目标读取严格在choice之后，0重选。
++normal operator executable=/usr/bin/python3.14
++args=["-I","-S","-B",<source>/execution/supervise.py,
++ "--commit",<实际完整发表commit>,"--executor-manifest",<实际executor SHA>,
++ "--publication",<实际完整发表回执>,"--output",<work根>/first_training_v2,
++ "--bank-root",<原47实际Bank目录>]
++cwd=<work根>；key ndu-natural400-joint-one-update-first-29c21622-20261226-v2；
++timeout1920s、CPU100%、memory4294967296、nice15。unknown只观察原job/key。
+ 
+-六个NPZ是 initial_checkpoint、trial_checkpoint0/1/2、accepted_training_checkpoint、deployment_checkpoint。每个完整17块+kernel32；已保存bytes/sha及逐数组读回，无optimizer state。所有私有bank/目标/媒体和完整返回仅进原始受控存档。公共发布只由root审阅匿名结果/locator，不能把私有训练ZIP直接当公开payload。
++outer 完整原字快照后 child 用 -I -B；原环境锁、四线程变量、原C绑定、源/owner/B/目标顺序不改。
++work1200s、CPU1470/1500、AS3GiB；实际 FSIZE6GiB。child wait1560s、outer1800s。
++raw5GiB、64MiB单帧、64MiB独立行政尾、reader5.125GiB；
++science ZIP6GiB、outer ZIP12GiB、进入前free32GiB。正常单线程与完整ZIP/CRC/SHA保全保持。
++规则详见 CAPACITY_BUDGET.json 和 CAPACITY_PROOF_ZH.md；经验估计不充当完整成功保证。
+ 
+-发布前需另验共享capture-name六组纯资格；旧pilot首败原件保持FAILED。此joint不重跑该独立资格，也不复用pilot可能产生的新owner。
++原42树、6400batched ticks、4真实VJP、3试步、30初值兼容比较、全部完整计数不变。
++顺序仍为原6纯组→原C恢复→train8的全生成/目标/评分/提案/三试步→原九报告子菜单→
++CHOICE_BEFORE_EVAL落盘→已暴露eval8→counts/完整返回读回→finish/close→双层原档。
++all-nine新方法、delta-ledger及任何阈值/参数改动不在本包。
++
++训练 checkpoint 与可行部署 checkpoint 仍分开。完整checkpoint含17组825327词与冻结kernel32。
++B只从绑定5516586b…原返回恢复，不由命令行填数；不借用pilot或新初始化。
++eval不得重选；原已暴露开发样本不改称独立泛化。历史源的 capture-only 审计仍保留原范围。
++新的训练、模型、codec调用只能由root在四组实际资格通过后单独启动；修订作者当前只作源和静态准备。
+--- v1/science/SOURCE_PROVENANCE.json
++++ v2/science/SOURCE_PROVENANCE.json
+@@ -19,7 +19,6 @@
+     "natural400_identity.py",
+     "ENVIRONMENT_LOCK.json",
+     "outer_support.py",
+-    "natural400_runtime.py",
+     "natural400_objective.py",
+     "natural400_terminal.py",
+     "natural400_bank.py",
+@@ -29,7 +28,6 @@
+     "nobj_support.py",
+     "n4_meter.py",
+     "n4_fraction.py",
+-    "n4_retention.py",
+     "n4_return_reader.py"
+   ],
+   "recovery_packet": "7c9ee5b7de22dffef5413a74e57018759772e15b",
+@@ -62,5 +60,86 @@
+   },
+   "unexecuted_predecessor_packet": "91a152a23cab5e40b85e92ceaaa4e910bcb8f5c2",
+   "capture_limit_revision_record": "CAPTURE_LIMIT_REVISION.json",
+-  "qualification_bookkeeping_clarification": "Six groups unchanged; record 3 actual planned menu attempts, 2 returns, 1 expected refusal separately."
++  "qualification_bookkeeping_clarification": "Six groups unchanged; record 3 actual planned menu attempts, 2 returns, 1 expected refusal separately.",
++  "resource_only_v2": {
++    "original_packet": "6cf915bfae1b11905febb8907138763e649f71d9",
++    "original_commit": "69dc71ead822d48c82151f353f67f1a420b070d4",
++    "original_science_manifest": "53bc2826bb9ed8f0eb13dd98e74acb7ce85742f6aebacc190cdf593186944141",
++    "original_executor_manifest": "194b123bad6d22fc4ddd85dd02d7d15e71e11f41ff12471d882b2a73cfa31ab2",
++    "changed_prior_python": [
++      "n4_retention.py",
++      "n4_return_pack.py",
++      "run_first_training.py",
++      "natural400_runtime.py"
++    ],
++    "executor_changed_prior_python": [
++      "supervise.py"
++    ],
++    "reason": "Actual retained raw byte cap and independent final-index administrative reserve were insufficient; all algorithm/scoring/proposal/menu/B/bank/owner and numerical source bytes unchanged.",
++    "previous_count_audit_did_not_prove_bytes_or_wall": true,
++    "resource_changes": {
++      "child_limits": {
++        "before": {
++          "RLIMIT_CPU": [
++            1470,
++            1500
++          ],
++          "RLIMIT_AS": [
++            3221225472,
++            3221225472
++          ],
++          "RLIMIT_FSIZE": [
++            4294967296,
++            4294967296
++          ],
++          "RLIMIT_CORE": [
++            0,
++            0
++          ]
++        },
++        "after": {
++          "RLIMIT_CPU": [
++            1470,
++            1500
++          ],
++          "RLIMIT_AS": [
++            3221225472,
++            3221225472
++          ],
++          "RLIMIT_FSIZE": [
++            6442450944,
++            6442450944
++          ],
++          "RLIMIT_CORE": [
++            0,
++            0
++          ]
++        }
++      },
++      "recorder_raw_cap_bytes": {
++        "before": 3221225472,
++        "after": 5368709120
++      },
++      "science_zip_cap_bytes": {
++        "before": 4294967296,
++        "after": 6442450944
++      },
++      "outer_zip_cap_bytes": {
++        "before": 8589934592,
++        "after": 12884901888
++      },
++      "minimum_free_disk_bytes": {
++        "before": 21474836480,
++        "after": 34359738368
++      },
++      "post_cap_administrative_event_reserve_bytes": {
++        "before": 1048576,
++        "after": 67108864
++      },
++      "reader_total_file_cap_bytes": {
++        "before": 3289382912,
++        "after": 5502926848
++      }
++    }
++  }
+ }
+--- v1/science/n4_retention.py
++++ v2/science/n4_retention.py
+@@ -14,7 +14,7 @@
+     CAPTURE, EVENT, FILE, MAX_CAPTURES, MAX_RECORDS, MAX_TOTAL_RECORDS,
+     FrameLog, admit_name, compact, content_key)
+ 
+-TAIL_EVENT_RESERVE = 1 << 20
++TAIL_EVENT_RESERVE = 64 << 20
+ 
+ 
+ def write_complete(path, raw):
+@@ -48,8 +48,8 @@
+ 
+ class Store:
+     def __init__(self, root, *, seconds=90.0, raw_cap=256 << 20):
+-        if type(raw_cap) is not int or not 1 <= raw_cap <= 3 << 30:
+-            raise ValueError("Declared raw cap must be between one byte and 3 GiB")
++        if type(raw_cap) is not int or not 1 <= raw_cap <= 5 << 30:
++            raise ValueError("Declared raw cap must be between one byte and 5 GiB")
+         if type(seconds) not in (int, float) or not 0 < seconds <= 3600:
+             raise ValueError("Positive bounded cooperative seconds required")
+         self.root = Path(root)
+--- v1/science/n4_return_pack.py
++++ v2/science/n4_return_pack.py
+@@ -24,7 +24,7 @@
+ MAX_FRAMES = 200000
+ MAX_META = 8 << 20
+ MAX_CAPTURE_META = 1 << 20
+-MAX_LOG = (3 << 30) + (64 << 20) + (1 << 20)
++MAX_LOG = (5 << 30) + (64 << 20) + (64 << 20)
+ FILE = "RETURNS.frames"
+ NAME = re.compile(r"[A-Za-z0-9_]+\Z")
+ HEX = re.compile(r"[0-9a-f]{64}\Z")
+--- v1/science/natural400_runtime.py
++++ v2/science/natural400_runtime.py
+@@ -10,7 +10,7 @@
+ 
+ THREADS=("OMP_NUM_THREADS","OPENBLAS_NUM_THREADS","MKL_NUM_THREADS","NUMEXPR_NUM_THREADS")
+ LIMITS={"RLIMIT_CPU":[1470,1500],"RLIMIT_AS":[3221225472,3221225472],
+-        "RLIMIT_FSIZE":[4294967296,4294967296],"RLIMIT_CORE":[0,0]}
++        "RLIMIT_FSIZE":[6442450944,6442450944],"RLIMIT_CORE":[0,0]}
+ MAX_FILE=64<<20
+ MAX_ENVIRONMENT=256<<20
+ 
+--- v1/science/run_first_training.py
++++ v2/science/run_first_training.py
+@@ -155,7 +155,7 @@
+         try:write_json(out/"PROCESS.json",process)
+         except BaseException as e:report_error(errors,"process_retention",e)
+         try:
+-            archive=preserve(out,out.parent/(out.name+".original.zip"),4<<30)
++            archive=preserve(out,out.parent/(out.name+".original.zip"),6<<30)
+             errors.extend({"stage":"archive/"+x["stage"],"type":x["type"],"message":x["message"]}
+                           for x in archive["errors"])
+         except BaseException as e:
+--- v1/science/qualify_capacity.py
++++ v2/science/qualify_capacity.py
+@@ -0,0 +1,172 @@
++"""Four fixed storage/resource checks; no model, codec, bank or parameter calls."""
++import time
++ENTERED=time.monotonic()
++import argparse
++import json
++import os
++from pathlib import Path
++import resource
++import sys
++import traceback
++sys.dont_write_bytecode=True
++sys.path.insert(0,str(Path(__file__).resolve().parent))
++from checked_io import report_error,write_all,write_bytes,write_json
++from outer_support import preserve,record,copy_members
++from natural400_identity import hex_id,sources,publication
++
++CASES=("index_larger_than_old_tail_is_retained",
++       "exhausted_tail_refuses_before_append",
++       "crossed_raw_cap_retains_event_then_stops",
++       "resource_limits_and_maximum_index_layout")
++LIMITS={"RLIMIT_CPU":[45,50],"RLIMIT_AS":[536870912,536870912],
++        "RLIMIT_FSIZE":[134217728,134217728],"RLIMIT_CORE":[0,0]}
++
++def caught(fn):
++    try:fn()
++    except BaseException as error:return {"type":type(error).__name__,"message":str(error)}
++    return None
++
++def main():
++    parser=argparse.ArgumentParser()
++    parser.add_argument("--source-manifest",required=True)
++    parser.add_argument("--executor-manifest",required=True)
++    parser.add_argument("--commit",required=True)
++    parser.add_argument("--publication",type=Path,required=True)
++    parser.add_argument("--output",type=Path,required=True)
++    args=parser.parse_args()
++    src=Path(__file__).resolve().parent
++    out=args.output.resolve();os.umask(0o077);out.mkdir(parents=True,exist_ok=False)
++    passed=False;failure=None;errors=[];rows=[];stores=[];archive=None
++    try:
++        hex_id(args.commit,40)
++        sf=sources(src,"SOURCE_MANIFEST.json",args.source_manifest,allow_execution=True)
++        ef=sources(src/"execution","EXECUTOR_MANIFEST.json",args.executor_manifest)
++        pub=publication(args.publication,args.commit,args.source_manifest,args.executor_manifest,
++                        src,src/"execution",sf,ef)
++        plan=json.loads((src/"CAPACITY_PURE_PLAN.json").read_bytes())
++        if plan["cases"]!=list(CASES) or plan["resources"]["limits"]!=LIMITS:
++            raise ValueError("Fixed pure-capacity plan differs")
++        write_bytes(out/"PUBLICATION.original.json",args.publication.read_bytes())
++        copy_members(src,out/"source",sf,"SOURCE_MANIFEST.json")
++        copy_members(src/"execution",out/"executor",ef,"EXECUTOR_MANIFEST.json")
++        cpus=sorted(os.sched_getaffinity(0))
++        if not cpus:raise ValueError("No admitted CPU")
++        os.sched_setaffinity(0,{cpus[0]})
++        for name,pair in LIMITS.items():resource.setrlimit(getattr(resource,name),tuple(pair))
++        actual={name:list(resource.getrlimit(getattr(resource,name))) for name in LIMITS}
++        from natural400_runtime import preflight,locked_files,bind_job,before,after
++        lock=json.loads((src/"ENVIRONMENT_LOCK.json").read_bytes())
++        write_json(out/"ADMISSION.json",{"commit":args.commit,"source_manifest":args.source_manifest,
++            "executor_manifest":args.executor_manifest,"publication":pub,
++            "runtime_job_id":bind_job(),"requested_limits":LIMITS,"actual_limits":actual,
++            "affinity":sorted(os.sched_getaffinity(0)),"preflight":preflight(lock),
++            "bank_reads":0,"model_calls":0,"old_qualification_replays":0})
++        if actual!=LIMITS:raise ValueError("Actual pure-capacity limits differ")
++        locked_files(lock)
++        import numpy as np
++        environment=before(lock,np);write_json(out/"ENVIRONMENT_BEFORE.json",environment)
++        import n4_retention as retention
++        import n4_return_pack as pack
++        protocol=json.loads((src/"PROTOCOL.json").read_bytes())
++        def new(name,cap):
++            store=retention.Store(out/name,seconds=30,raw_cap=cap);stores.append(store);return store
++        def done(name,observation,ok):
++            row={"case":name,"observed":observation,"passed":bool(ok)}
++            write_json(out/("CASE_%02d.json"%len(rows)),row)
++            rows.append(row)
++            if not ok:raise AssertionError(name)
++        # Fixed maximal-label index layout; these are dummy labels, not model calls.
++        s=new("case0",1)
++        calls={str(i):{"capture":"call_%06d_return"%i,"operation":"o"*32,
++               "phase":"p"*16,"case":"c"*64} for i in range(1,28610)}
++        payload={"calls":calls,"captures_attempted":52827,
++                 "last_return_sha256":"0"*64,"total_raw_bytes":5<<30}
++        before_bytes=s.bytes
++        s.event("complete_return_index",payload);s.close()
++        ix=pack.scan_log(s.root/pack.FILE)
++        length=len(pack.compact({"event_sequence":1,"tag":"complete_return_index","data":payload}))
++        done(CASES[0],{"dummy_entries":len(calls),"begin_bytes":length,
++             "bytes_before":before_bytes,"bytes_after":s.bytes,"frames":ix["frame_count"],
++             "file":record(s.root/pack.FILE),"old_reserve":1<<20,
++             "new_reserve":retention.TAIL_EVENT_RESERVE},
++             (1<<20)<length<pack.MAX_META and ix["frame_count"]==1 and
++             s.tail_event_bytes==s.bytes-before_bytes and s.bytes<retention.TAIL_EVENT_RESERVE)
++        del calls,payload,ix
++        # Inject only the administrative accounting state, not file contents.
++        s=new("case1",1)
++        s.tail_event_bytes=retention.TAIL_EVENT_RESERVE-8192
++        original=record(s.root/pack.FILE)
++        error=caught(lambda:s.event("oversized_remaining_tail",{"payload":"x"*9000}))
++        after_file=record(s.root/pack.FILE);s.close()
++        done(CASES[1],{"injected_tail_used":retention.TAIL_EVENT_RESERVE-8192,
++             "error":error,"before":original,"after":after_file,
++             "injection_scope":"pure administrative counter only, zero actual calls"},
++             error is not None and error["type"]=="RuntimeError" and
++             "reserve exhausted" in error["message"] and after_file==original)
++        s=new("case2",256)
++        error=caught(lambda:s.event("crossing_event",{"payload":"x"*1024}))
++        before_gate=record(s.root/pack.FILE)
++        gate=caught(s.gate)
++        s.event("final_actual_counts",{"actual_model_calls":0})
++        s.close();ix=pack.scan_log(s.root/pack.FILE)
++        done(CASES[2],{"crossing_error":error,"next_gate":gate,
++             "failed_store":s.failed,"crossing_file":before_gate,
++             "final_file":record(s.root/pack.FILE),"frames":ix["frame_count"]},
++             error is not None and "raw cap crossed" in error["message"] and
++             gate is not None and s.failed and ix["frame_count"]==2)
++        s=new("case3",5<<30);s.close()
++        refused_path=out/"forbidden_cap"
++        upper_error=caught(lambda:retention.Store(refused_path,seconds=30,raw_cap=(5<<30)+1))
++        r=protocol["resources"]
++        observation={"raw_cap":r["recorder_raw_cap_bytes"],"max_log":pack.MAX_LOG,
++             "pack_cap":pack.MAX_PACK,"tail_reserve":retention.TAIL_EVENT_RESERVE,
++             "child_limits":r["child_limits"],"archive_caps":[r["science_zip_cap_bytes"],r["outer_zip_cap_bytes"]],
++             "free":r["minimum_free_disk_bytes"],"above_max_error":upper_error,
++             "rejected_path_created":refused_path.exists(),
++             "fixed_index_bound":28609*191+4096}
++        done(CASES[3],observation,
++             r["recorder_raw_cap_bytes"]==5<<30 and pack.MAX_LOG==(5<<30)+(128<<20) and
++             retention.TAIL_EVENT_RESERVE==64<<20 and pack.MAX_PACK==(64<<20)-1 and
++             r["child_limits"]["RLIMIT_FSIZE"]==[6<<30,6<<30] and
++             r["science_zip_cap_bytes"]==6<<30 and r["outer_zip_cap_bytes"]==12<<30 and
++             r["minimum_free_disk_bytes"]==32<<30 and 28609*191+4096<pack.MAX_META and
++             upper_error is not None and not refused_path.exists())
++        write_json(out/"ENVIRONMENT_AFTER.json",after(lock,environment))
++        sources(src,"SOURCE_MANIFEST.json",args.source_manifest,allow_execution=True)
++        write_json(out/"RESULT.json",{"schema":"natural400.joint.capacity-pure.v2","passed":True,
++            "cases":rows,"case_names":list(CASES),"groups":4,"commit":args.commit,
++            "source_manifest":args.source_manifest,"executor_manifest":args.executor_manifest,
++            "bank_reads":0,"model_calls":0,"numerical_training_calls":0,
++            "original_six_science_pure_groups_replayed":0,"large_capacity_allocation_tested":False,
++            "scope":"Real small frame I/O and actual resource constants; not a proof that training succeeds."})
++        passed=True
++    except BaseException as error:
++        failure={"type":type(error).__name__,"message":str(error),"traceback":traceback.format_exc()}
++        try:write_json(out/"FAILURE.json",failure)
++        except BaseException as e:report_error(errors,"failure_record",e)
++    finally:
++        for store in stores:
++            try:store.close()
++            except BaseException as e:report_error(errors,"store_close",e)
++        process={"passed":passed and failure is None and not errors,
++                 "error":failure,"finalization_errors":list(errors),
++                 "case_count_returned":len(rows),"wall_seconds":time.monotonic()-ENTERED,
++                 "runtime_job_id":os.environ.get("HEPTA_RUNTIME_JOB_ID")}
++        try:write_json(out/"PROCESS.json",process)
++        except BaseException as e:report_error(errors,"process_record",e)
++        try:
++            archive=preserve(out,out.parent/(out.name+".original.zip"),96<<20)
++            errors.extend(archive["errors"])
++        except BaseException as e:report_error(errors,"archive",e)
++        final=(passed and failure is None and not errors and archive is not None
++               and archive["preservation_passed"] and archive["within_fixed_cap"])
++        receipt={"passed":final,"process":process,"archive":archive,
++                 "finalization_errors":list(errors),"bank_reads":0,"model_calls":0,
++                 "actual_operator_terminal_and_logs_required":True}
++        try:write_json(out.parent/(out.name+".RECEIPT.json"),receipt)
++        except BaseException as e:report_error(errors,"receipt",e);final=False
++        try:write_all(1,(json.dumps({"passed":final,"output":str(out),"groups":len(rows)})+"\n").encode())
++        except BaseException as e:report_error(errors,"stdout",e);final=False
++    return 0 if final else 1
++
++if __name__=="__main__":raise SystemExit(main())
+--- v1/science/CAPACITY_PURE_PLAN.json
++++ v2/science/CAPACITY_PURE_PLAN.json
+@@ -0,0 +1,46 @@
++{
++  "schema": "natural400.joint.capacity-pure-plan.v2",
++  "status": "Unexecuted source plan; root complete publication and separate authorization required",
++  "cases": [
++    "index_larger_than_old_tail_is_retained",
++    "exhausted_tail_refuses_before_append",
++    "crossed_raw_cap_retains_event_then_stops",
++    "resource_limits_and_maximum_index_layout"
++  ],
++  "groups": 4,
++  "dummy_index_entries": 28609,
++  "resources": {
++    "operator_seconds": 60,
++    "cooperative_each_store_seconds": 30,
++    "operator_cpu_quota_percent": 100,
++    "operator_memory_bytes": 536870912,
++    "nice": 15,
++    "limits": {
++      "RLIMIT_CPU": [
++        45,
++        50
++      ],
++      "RLIMIT_AS": [
++        536870912,
++        536870912
++      ],
++      "RLIMIT_FSIZE": [
++        134217728,
++        134217728
++      ],
++      "RLIMIT_CORE": [
++        0,
++        0
++      ]
++    },
++    "archive_bytes": 100663296
++  },
++  "scope": {
++    "models": 0,
++    "bank_reads": 0,
++    "old_six_groups": 0,
++    "training": 0,
++    "large_capacity_allocation": false
++  },
++  "root_gate": "Actual normal terminal exit0 and complete original archive/4 CASEs/PROCESS/RESULT before the separately authorized new training. This gate is root-enforced, not inferred by the training child from absent inputs."
++}
+--- v1/science/CAPACITY_BUDGET.json
++++ v2/science/CAPACITY_BUDGET.json
+@@ -0,0 +1,179 @@
++{
++  "schema": "natural400.joint.capacity-budget.v2",
++  "classification": "Three distinct statements: observed original bytes; a conservatively funded completion forecast; universal recorder extent bound conditional on the unchanged frame contract. Forecast is not a guarantee of scientific completion.",
++  "old_original": {
++    "job": "1a2b17e8166-d253-2de63",
++    "commit": "69dc71ead822d48c82151f353f67f1a420b070d4",
++    "source_manifest": "53bc2826bb9ed8f0eb13dd98e74acb7ce85742f6aebacc190cdf593186944141",
++    "executor_manifest": "194b123bad6d22fc4ddd85dd02d7d15e71e11f41ff12471d882b2a73cfa31ab2",
++    "overall": "FAILED",
++    "frames": {
++      "bytes": 3221301735,
++      "capture_count": 49948,
++      "event_count": 27550,
++      "frame_count": 77498,
++      "last_frame_sha256": "fe6cf5fb18a4c15014c40eb33b6668e001cbf8e11112a03e9485b00b724cb133",
++      "sha256": "ce19bf45d90d2604ecd99e66edf876e67b92f429d5db2a09e294982b8f6fe211"
++    },
++    "complete_return_count": 27528,
++    "requested_not_attempted_decode_at_failure": 1,
++    "finish_index_computed_layout_bytes": 3197170,
++    "finish_index_status": "Computed length from complete saved return metadata; this index was not successfully written by the original process.",
++    "readonly_audit_job": "1a2b1914092-d253-2e09e",
++    "readonly_audit_result": {
++      "bytes": 136516,
++      "sha256": "131771781c970d88484ec611328c7a3d5f5b003bece5ff4bcab76b145dcbace9"
++    },
++    "summary_sha256": "f7fc379a6003a29757bdb70e38e3e354783cf4a7e2132176fd638d2131c0e01e"
++  },
++  "observed_partition": {
++    "begin_bytes": 660727502,
++    "bytes": 3221301727,
++    "commit_bytes": 45061871,
++    "content_bytes": 2495731028,
++    "content_records": 236746
++  },
++  "observed_payload_bytes_by_kind": {
++    "1": 2129989352,
++    "2": 181406868,
++    "3": 85417973,
++    "4": 98916835
++  },
++  "remaining_calls": [
++    {
++      "role": "bank_postcheck",
++      "remaining": 1,
++      "observed_max_request_intent_return_bytes": 0,
++      "observed_product_bytes": 0,
++      "observed_in_prefix": false
++    },
++    {
++      "role": "decode",
++      "remaining": 658,
++      "observed_max_request_intent_return_bytes": 126993,
++      "observed_product_bytes": 83561394,
++      "observed_in_prefix": true
++    },
++    {
++      "role": "score_tree",
++      "remaining": 4,
++      "observed_max_request_intent_return_bytes": 595904,
++      "observed_product_bytes": 2383616,
++      "observed_in_prefix": true
++    },
++    {
++      "role": "score_leaf",
++      "remaining": 165,
++      "observed_max_request_intent_return_bytes": 54474,
++      "observed_product_bytes": 8988210,
++      "observed_in_prefix": true
++    },
++    {
++      "role": "conditional_actual",
++      "remaining": 166,
++      "observed_max_request_intent_return_bytes": 50524,
++      "observed_product_bytes": 8386984,
++      "observed_in_prefix": true
++    },
++    {
++      "role": "objective_actual",
++      "remaining": 4,
++      "observed_max_request_intent_return_bytes": 1144463,
++      "observed_product_bytes": 4577852,
++      "observed_in_prefix": true
++    },
++    {
++      "role": "c0_forward",
++      "remaining": 40,
++      "observed_max_request_intent_return_bytes": 113090,
++      "observed_product_bytes": 4523600,
++      "observed_in_prefix": true
++    },
++    {
++      "role": "pool_actual",
++      "remaining": 1,
++      "observed_max_request_intent_return_bytes": 2604634,
++      "observed_product_bytes": 2604634,
++      "observed_in_prefix": true
++    },
++    {
++      "role": "hard_report",
++      "remaining": 2,
++      "observed_max_request_intent_return_bytes": 2667100,
++      "observed_product_bytes": 5334200,
++      "observed_in_prefix": true
++    }
++  ],
++  "completion_forecast": {
++    "remaining_call_count": 1041,
++    "observed_max_product_sum_bytes": 120360490,
++    "not_covered_by_observed_sum": [
++      "bank_postcheck absent in prefix",
++      "remaining C0 and bank callbacks",
++      "10 eval compatibility captures and summaries",
++      "major readback events and final two events",
++      "possible different deduplication/scalar-length patterns"
++    ],
++    "fixed_main_remaining_allocation_bytes": 1073741824,
++    "observed_multiplier_funded_at_least": 8,
++    "fixed_callbacks_readback_metadata_allocation_bytes": 268435456,
++    "planned_before_finalization_bytes": 4563479015,
++    "raw_cap_bytes": 5368709120,
++    "headroom_after_forecast_bytes": 805230105,
++    "never_adapt_after_new_results": true,
++    "empirical_maxima_are_not_universal_upper_bounds": true
++  },
++  "universal_recorder_extent": {
++    "raw_cap_bytes": 5368709120,
++    "one_frame_overshoot_bytes": 67108863,
++    "post_cap_administrative_reserve_bytes": 67108864,
++    "reader_total_log_cap_bytes": 5502926848,
++    "meaning": "A pre-operation gate blocks the next actual call at the raw boundary; a currently returned value may finish one bounded frame. Only bounded administrative events follow. Partial storage or excess tail remains a failure.",
++    "record_count_cap": 2000000,
++    "capture_count_cap": 65536,
++    "frame_count_cap": 200000
++  },
++  "finalization": {
++    "fixed_max_normal_call_entries": 28609,
++    "index_row_bytes_upper": 191,
++    "index_envelope_bytes": 4096,
++    "index_bytes_upper": 5468415,
++    "index_begin_max_bytes": 8388608,
++    "final_actual_counts_allocation_bytes": 1048576,
++    "exception_admin_event_allocations": 6,
++    "one_exception_event_allocation_bytes": 8388608,
++    "remaining_reserve_after_index_counts_and_six_full_events": 10260225,
++    "scope": "Covers the fixed normal index plus six maximal 8MiB administrative messages; arbitrary external exceptions/I/O failure remain explicit failures, not an unlimited retention guarantee.",
++    "old_tail_was_bytes": 1048576
++  },
++  "disk_and_archive": {
++    "recorder_snapshot_upper_bytes": 5502926848,
++    "nonframe_child_allocation_bytes": 268435456,
++    "child_prefix_planning_bytes": 5771362304,
++    "child_zip_cap_bytes": 6442450944,
++    "outer_zip_cap_bytes": 12884901888,
++    "copy_and_zip_combined_planning_bytes": 25098715136,
++    "minimum_new_free_bytes": 34359738368,
++    "scope": "No old input or archive is deleted. New free-space gate applies before new work. Archive caps are the unchanged complete-write then verification acceptance thresholds, not truncated archives; FSIZE bounds each child file. Disk exhaustion and archive failure remain failures."
++  },
++  "memory_and_time": {
++    "operator_memory_bytes": 4294967296,
++    "child_RLIMIT_AS": 3221225472,
++    "unchanged": true,
++    "scope": "Larger on-disk byte ceilings do not enlarge arrays or per-frame buffers. This is not a proof of peak RSS; normal OS limits and retained failures still apply.",
++    "work_seconds": 1200,
++    "child_wait_seconds": 1560,
++    "outer_deadline_seconds": 1800,
++    "operator_seconds": 1920
++  },
++  "non_changes": {
++    "models": false,
++    "source_values": false,
++    "source_count_matrices": false,
++    "phase_decisions": false,
++    "targets_or_thresholds": false,
++    "new_selection_from_eval": false,
++    "all_nine_method_incorporated": false,
++    "delta_ledger_incorporated": false
++  }
++}
+--- v1/science/CAPACITY_REVISION.json
++++ v2/science/CAPACITY_REVISION.json
+@@ -0,0 +1,124 @@
++{
++  "schema": "natural400.joint.capacity-revision.v2",
++  "prior": {
++    "job": "1a2b17e8166-d253-2de63",
++    "commit": "69dc71ead822d48c82151f353f67f1a420b070d4",
++    "source_manifest": "53bc2826bb9ed8f0eb13dd98e74acb7ce85742f6aebacc190cdf593186944141",
++    "executor_manifest": "194b123bad6d22fc4ddd85dd02d7d15e71e11f41ff12471d882b2a73cfa31ab2",
++    "overall": "FAILED",
++    "frames": {
++      "bytes": 3221301735,
++      "capture_count": 49948,
++      "event_count": 27550,
++      "frame_count": 77498,
++      "last_frame_sha256": "fe6cf5fb18a4c15014c40eb33b6668e001cbf8e11112a03e9485b00b724cb133",
++      "sha256": "ce19bf45d90d2604ecd99e66edf876e67b92f429d5db2a09e294982b8f6fe211"
++    },
++    "complete_return_count": 27528,
++    "requested_not_attempted_decode_at_failure": 1,
++    "finish_index_computed_layout_bytes": 3197170,
++    "finish_index_status": "Computed length from complete saved return metadata; this index was not successfully written by the original process.",
++    "readonly_audit_job": "1a2b1914092-d253-2e09e",
++    "readonly_audit_result": {
++      "bytes": 136516,
++      "sha256": "131771781c970d88484ec611328c7a3d5f5b003bece5ff4bcab76b145dcbace9"
++    },
++    "summary_sha256": "f7fc379a6003a29757bdb70e38e3e354783cf4a7e2132176fd638d2131c0e01e"
++  },
++  "resources": {
++    "child_limits": {
++      "before": {
++        "RLIMIT_CPU": [
++          1470,
++          1500
++        ],
++        "RLIMIT_AS": [
++          3221225472,
++          3221225472
++        ],
++        "RLIMIT_FSIZE": [
++          4294967296,
++          4294967296
++        ],
++        "RLIMIT_CORE": [
++          0,
++          0
++        ]
++      },
++      "after": {
++        "RLIMIT_CPU": [
++          1470,
++          1500
++        ],
++        "RLIMIT_AS": [
++          3221225472,
++          3221225472
++        ],
++        "RLIMIT_FSIZE": [
++          6442450944,
++          6442450944
++        ],
++        "RLIMIT_CORE": [
++          0,
++          0
++        ]
++      }
++    },
++    "recorder_raw_cap_bytes": {
++      "before": 3221225472,
++      "after": 5368709120
++    },
++    "science_zip_cap_bytes": {
++      "before": 4294967296,
++      "after": 6442450944
++    },
++    "outer_zip_cap_bytes": {
++      "before": 8589934592,
++      "after": 12884901888
++    },
++    "minimum_free_disk_bytes": {
++      "before": 21474836480,
++      "after": 34359738368
++    },
++    "post_cap_administrative_event_reserve_bytes": {
++      "before": 1048576,
++      "after": 67108864
++    },
++    "reader_total_file_cap_bytes": {
++      "before": 3289382912,
++      "after": 5502926848
++    }
++  },
++  "failure": {
++    "message": "Event retained but raw cap crossed before the next operation",
++    "phase": "eval_dynamic_score",
++    "requested_operation": "decode",
++    "operation_attempted": false,
++    "secondary": "Post-cap event reserve exhausted",
++    "overall_unchanged": "FAILED",
++    "choice_is_retained_prefix_not_full_result": true
++  },
++  "changed_prior_python": [
++    "n4_retention.py: maximum raw cap and administrative reserve only",
++    "n4_return_pack.py: reader total byte bound only",
++    "natural400_runtime.py: actual RLIMIT_FSIZE only",
++    "run_first_training.py: complete child archive cap only",
++    "execution/supervise.py: complete outer archive cap only"
++  ],
++  "new_pure_gate": "qualify_capacity.py / CAPACITY_PURE_PLAN.json",
++  "prior_source_and_outputs_unchanged": true,
++  "scientific_unchanged": [
++    "ntrain_study.py",
++    "ntrain_generation.py",
++    "ntrain_parameters.py",
++    "ntrain_proposals.py",
++    "ntrain_pool.py",
++    "ntrain_menu.py",
++    "ntrain_counts.py",
++    "ntrain_qualification.py",
++    "hard_acceptance.py",
++    "all original owner/physics/codec/objective and score modules"
++  ],
++  "new_training_requires_root_complete_publication_and_actual_pure_gate": true,
++  "retry_policy": "No automatic retry. This new version is not a continuation that can relabel the old job; a future new fixed run requires separate root authorization and all repeated work must be charged."
++}
+--- v1/science/CAPACITY_PROOF_ZH.md
++++ v2/science/CAPACITY_PROOF_ZH.md
+@@ -0,0 +1,52 @@
++# Joint 保全容量修订 v2：原失败、字节预算与封口范围
++
++## 原始事实与修订范围
++
++固定源 53bc2826bb9ed8f0eb13dd98e74acb7ce85742f6aebacc190cdf593186944141、实际发表 69dc71ead822d48c82151f353f67f1a420b070d4 的唯一首轮作业 1a2b17e8166-d253-2de63 是 FAILED。没有 RESULT.json。CHOICE_BEFORE_EVAL.json 和六份原 checkpoint 属于已保全的失败前缀，不能把它们改称完整训练成功。
++
++首错误在 ntrain_study.py 的 eval_dynamic_score 中，经 score_tree、score_leaf 进入 decode 的 call_intent：事件原字已同步后越过 raw cap。该 decode 请求已登记而实际函数尚未调用，所以 requested 比 attempted 多一；不能将这一次补成已执行的解码。上层两个真实调用因该异常失败。finally 的 final_actual_counts 已写入，complete_return_index 被独立的 1 MiB 行政预留拒绝。
++
++v2 只调整保全资源和配套元数据。所有原参数、初始化来源、目标、价格、NDU/CE、三试步、模式接受门、训练/部署菜单、eval 顺序、阈值、计数及六个原科学纯组保持原字。原计数增量日志可另立版本优化，本修订不采用；all-nine selector 也不混入此片。
++
++## 唯一只读字节审计
++
++normal 只读作业 1a2b1914092-d253-2e09e 逐帧扫描原 RETURNS.frames，校验完整文件 SHA、每个 record hash 和帧链，未导入原源码、NumPy、模型或 bank，未解码语义数组。完整文件 3,221,301,735 B，SHA ce19bf45d90d2604ecd99e66edf876e67b92f429d5db2a09e294982b8f6fe211。
++
++共有 77,498 个完整帧：49,948 captures、27,550 events。保存了 27,528 次实际返回。NPY payload 2,129,989,352 B、node 181,406,868 B、graph 85,417,973 B、immutable bytes 98,916,835 B；begin metadata 合计 660,727,502 B。最大实际帧 32,646,353 B。各类之和另加固定头与 commit 等开销等于原文件长度，8 B 文件 magic 单独计入。
++
++从已保存 complete-return 元数据按原格式计算的 index 长度为 3,197,170 B。计算只用相同长度的 64 字符散列占位以求长度；这不是原作业曾保存的 index 原字。长度已超过原 1,048,576 B 预留。原作者独立静审给出的正常 index 上界是 28,609×191+4096 = 5,468,415 B，仍小于 8 MiB 单事件 metadata 门，但不小于 1 MiB 尾部预算。这是两个不同的限制。
++
++完整审计 RESULT 为 136,516 B，SHA 131771781c970d88484ec611328c7a3d5f5b003bece5ff4bcab76b145dcbace9，原路径在独立 ndu-natural400-joint-capacity-audit-29c21622-20261226-v1 下。为传输另生成 SUMMARY；没有改原结果。一次 binary_read 超时另保留，随后仅从已完成审计结果生成小摘要，没有重扫模型或数据。
++
++## 完成规划与严格上限分开
++
++原阶段剩余固定返回为：decode 658、score_leaf 165、conditional_actual 166、score_tree 4、objective_actual 4、c0_forward 40、pool_actual 1、hard_report 2、bank_postcheck 1，共 1,041。这些数由固定预注册矩阵减实际返回数取得，不补造实际成本。
++
++对已出现的每种角色，将其 request、intent、return 各自最大完整帧长度相加，再乘剩余次数，得到 120,360,490 B。这个经验 envelope 不含尚未发生的 postcheck、C0/bank 回调、兼容检查和最终 readback/封口，也不能证明将来去重率或标量长度永远相同。
++
++v2 在原实际前缀之外固定分配 1 GiB 给剩余主要调用（大于上述经验和的八倍），另 256 MiB 给剩余 callback、postcheck、兼容和读回元数据。这样规划量为 4,563,479,015 B，低于新 raw 5 GiB，剩余 805,230,105 B。此项是事前冻结、基于真实前缀的保守资源规划，不是假称某个经验最大值已经成为任意返回的数学上界。若它仍不足，原门照常失败；不得观察后自动放宽。
++
++严格执行上限来自实际 Store/frame 合同：
++- 每次实际算子之前检查 raw 边界。跨界后的下一实际算子被拒绝。
++- 已返回值可以完整写完当前帧，单帧仍小于 64 MiB；不截断原数组来满足门。
++- 跨界后仅行政事件有单独 64 MiB 总预留。所有事件仍受 8 MiB metadata 及 64 MiB frame 门。
++- reader MAX_LOG 固定为 5 GiB + 64 MiB + 64 MiB = 5,502,926,848 B，容纳 raw、一次完整帧超出和行政尾部；读者不会因旧 3 GiB 范围拒绝一个合规的新原档。
++- 65,536 captures、200,000 frames、2,000,000 immutable records、单帧和单对象界均不改变。未知尾、短写、失败帧、hash 或原件变化仍拒绝。
++
++64 MiB 尾部可容纳正常 index 的 5,468,415 B、另 1 MiB 计数/固定封套、六个各 8 MiB 的异常行政消息，仍有 10,260,225 B。正常源标签有界、原固定调用栈有限；这不是任意外部异常字符串、硬杀、磁盘故障都可无限保全的承诺。任何未能封存的尾部和 finalization error 仍使实际过程失败，原 prefix 保留。
++
++## 磁盘、文件和内存
++
++raw 5 GiB；reader 5.125 GiB。另为子目录 checkpoint、controls、source 等分配 256 MiB，所以子目录规划 5.375 GiB。science ZIP 的完整写入后验门为 6 GiB，outer ZIP 为 12 GiB。child RLIMIT_FSIZE 的实际 set/get 同步改为 6 GiB，不能只改协议而仍运行旧 4 GiB 限额。ZIP_STORED 及 ZIP64、逐成员 EOF/CRC/SHA 校验保持原字；不按上限截包。
++
++子目录、子 ZIP 与外 ZIP 同时存在的保守规划为 5.375+6+12 = 23.375 GiB；新工作前必须还有 32 GiB 空闲，不删除任何旧输入、失败原档或缓存。归档门仍是完整写入后的验收门，不能冒称系统一定会及时中断父进程 I/O。文件边界、空间耗尽与归档错误全部原样留失败。
++
++operator memory 4 GiB、child AS 3 GiB 不变；没有放大任意单帧缓冲、数组形状或数值批量。更大的磁盘预算不等于已经证明峰值 RSS。1200 work、1560 child wait、1800 outer、1920 normal operator、1 CPU、nice15 及原 CPU1470/1500 全部不变。
++
++## 独立四组小存储门
++
++qualify_capacity.py 是单独源码门，不能自行启动。root 完整发表后可只执行其固定四组：最大正常 index 标签布局在 post-cap 区真实写入/读回；耗尽行政剩余额度时在追加前拒绝；跨 raw 事件已保全且下一 gate 拒绝；实际源容量常量、index 长度和越界 raw 构造拒绝。
++
++它们只写小型虚拟 metadata，0 模型/codec/bank/训练，不重跑原六组科学门。第二组明确注入行政计数字段来制造预留不足，不把它说成真实已写 64 MiB。该资格不分配 5 GiB，不证明完整新训练一定成功。实际 normal terminal exit0、四个 CASE、PROCESS/RESULT、完整 archive 均由 root 核验后另行授权训练；训练入口不从一个未提供的资格参数自行推导已通过。
++
++旧 source/作业/失败 ZIP 及原实际费用永久保留。若根授权 v2 新运行，则所有重复实际工作单列计费；它不是把旧 69dc 作业改为成功的续接。
+--- v1/science/CAPACITY_MINIMAL.patch
++++ v2/science/CAPACITY_MINIMAL.patch
+@@ -0,0 +1,66 @@
++--- a/science/n4_retention.py
+++++ b/science/n4_retention.py
++@@ -14,7 +14,7 @@
++     CAPTURE, EVENT, FILE, MAX_CAPTURES, MAX_RECORDS, MAX_TOTAL_RECORDS,
++     FrameLog, admit_name, compact, content_key)
++ 
++-TAIL_EVENT_RESERVE = 1 << 20
+++TAIL_EVENT_RESERVE = 64 << 20
++ 
++ 
++ def write_complete(path, raw):
++@@ -48,8 +48,8 @@
++ 
++ class Store:
++     def __init__(self, root, *, seconds=90.0, raw_cap=256 << 20):
++-        if type(raw_cap) is not int or not 1 <= raw_cap <= 3 << 30:
+++        if type(raw_cap) is not int or not 1 <= raw_cap <= 5 << 30:
++-            raise ValueError("Declared raw cap must be between one byte and 3 GiB")
+++            raise ValueError("Declared raw cap must be between one byte and 5 GiB")
++         if type(seconds) not in (int, float) or not 0 < seconds <= 3600:
++             raise ValueError("Positive bounded cooperative seconds required")
++         self.root = Path(root)
++--- a/science/n4_return_pack.py
+++++ b/science/n4_return_pack.py
++@@ -24,7 +24,7 @@
++ MAX_FRAMES = 200000
++ MAX_META = 8 << 20
++ MAX_CAPTURE_META = 1 << 20
++-MAX_LOG = (3 << 30) + (64 << 20) + (1 << 20)
+++MAX_LOG = (5 << 30) + (64 << 20) + (64 << 20)
++ FILE = "RETURNS.frames"
++ NAME = re.compile(r"[A-Za-z0-9_]+\Z")
++ HEX = re.compile(r"[0-9a-f]{64}\Z")
++--- a/science/natural400_runtime.py
+++++ b/science/natural400_runtime.py
++@@ -10,7 +10,7 @@
++ 
++ THREADS=("OMP_NUM_THREADS","OPENBLAS_NUM_THREADS","MKL_NUM_THREADS","NUMEXPR_NUM_THREADS")
++ LIMITS={"RLIMIT_CPU":[1470,1500],"RLIMIT_AS":[3221225472,3221225472],
++-        "RLIMIT_FSIZE":[4294967296,4294967296],"RLIMIT_CORE":[0,0]}
+++        "RLIMIT_FSIZE":[6442450944,6442450944],"RLIMIT_CORE":[0,0]}
++ MAX_FILE=64<<20
++ MAX_ENVIRONMENT=256<<20
++ 
++--- a/science/run_first_training.py
+++++ b/science/run_first_training.py
++@@ -155,7 +155,7 @@
++         try:write_json(out/"PROCESS.json",process)
++         except BaseException as e:report_error(errors,"process_retention",e)
++         try:
++-            archive=preserve(out,out.parent/(out.name+".original.zip"),4<<30)
+++            archive=preserve(out,out.parent/(out.name+".original.zip"),6<<30)
++             errors.extend({"stage":"archive/"+x["stage"],"type":x["type"],"message":x["message"]}
++                           for x in archive["errors"])
++         except BaseException as e:
++--- a/execution/supervise.py
+++++ b/execution/supervise.py
++@@ -200,7 +200,7 @@
++         try:write_json(root/"EXECUTION.json",execution)
++         except BaseException as e:report_error(errors,"execution_record",e)
++         try:
++-            archive=preserve(root,root.parent/(root.name+".original.zip"),8<<30)
+++            archive=preserve(root,root.parent/(root.name+".original.zip"),12<<30)
++             errors.extend({"stage":"archive/"+x["stage"],"type":x["type"],"message":x["message"]}
++                           for x in archive["errors"])
++         except BaseException as e:
+--- v1/execution/supervise.py
++++ v2/execution/supervise.py
+@@ -200,7 +200,7 @@
+         try:write_json(root/"EXECUTION.json",execution)
+         except BaseException as e:report_error(errors,"execution_record",e)
+         try:
+-            archive=preserve(root,root.parent/(root.name+".original.zip"),8<<30)
++            archive=preserve(root,root.parent/(root.name+".original.zip"),12<<30)
+             errors.extend({"stage":"archive/"+x["stage"],"type":x["type"],"message":x["message"]}
+                           for x in archive["errors"])
+         except BaseException as e:
+--- v1/execution/PLAN_FIXED.json
++++ v2/execution/PLAN_FIXED.json
+@@ -1,7 +1,7 @@
+ {
+   "schema": "hepta.natural400.bounded-training-executor-plan.v1",
+   "python": "/usr/bin/python3.14",
+-  "source_manifest": "53bc2826bb9ed8f0eb13dd98e74acb7ce85742f6aebacc190cdf593186944141",
++  "source_manifest": "6f19e6511b235f2c2456422f8c475a6e346afcb8c2c35acac2b25d2a4aad6a39",
+   "thread_variables": [
+     "OMP_NUM_THREADS",
+     "OPENBLAS_NUM_THREADS",
+@@ -26,19 +26,19 @@
+         3221225472
+       ],
+       "RLIMIT_FSIZE": [
+-        4294967296,
+-        4294967296
++        6442450944,
++        6442450944
+       ],
+       "RLIMIT_CORE": [
+         0,
+         0
+       ]
+     },
+-    "recorder_raw_cap_bytes": 3221225472,
++    "recorder_raw_cap_bytes": 5368709120,
+     "recorder_content_record_cap": 2000000,
+-    "science_zip_cap_bytes": 4294967296,
+-    "outer_zip_cap_bytes": 8589934592,
+-    "minimum_free_disk_bytes": 21474836480,
++    "science_zip_cap_bytes": 6442450944,
++    "outer_zip_cap_bytes": 12884901888,
++    "minimum_free_disk_bytes": 34359738368,
+     "one_source_member_cap_bytes": 262144,
+     "complete_science_source_cap_bytes": 1048576,
+     "archive_compression": "ZIP_STORED",
+@@ -48,9 +48,9 @@
+     "one_frame_cap_bytes": 67108863,
+     "event_metadata_cap_bytes": 8388608,
+     "capture_begin_commit_cap_bytes": 1048576,
+-    "post_cap_administrative_event_reserve_bytes": 1048576,
++    "post_cap_administrative_event_reserve_bytes": 67108864,
+     "frame_count_cap": 200000,
+-    "reader_total_file_cap_bytes": 3289382912
++    "reader_total_file_cap_bytes": 5502926848
+   },
+   "pure_case_names": [
+     "pooled_context_value_and_tilt",
+@@ -130,9 +130,14 @@
+     "reward-target": 64
+   },
+   "bank_manifest_sha256": "c7fab5b1b86aef45aa2cadd047f01e097899abeaa6365f806007fc6fb88898fc",
+-  "operator_key": "ndu-natural400-joint-one-update-first-29c21622-20261226-v1",
+-  "output_name": "first_training_v1",
++  "operator_key": "ndu-natural400-joint-one-update-first-29c21622-20261226-v2",
++  "output_name": "first_training_v2",
+   "automatic_retry": false,
+   "input_binding_file": "FROZEN_C_BINDING.json",
+-  "input_binding_sha256": "5516586bce8c6c27b1e13f283e8368c931e3500b63fd4b8aa063abe920ec9953"
++  "input_binding_sha256": "5516586bce8c6c27b1e13f283e8368c931e3500b63fd4b8aa063abe920ec9953",
++  "resource_revision": {
++    "version": "capacity-v2",
++    "prior_source": "53bc2826bb9ed8f0eb13dd98e74acb7ce85742f6aebacc190cdf593186944141",
++    "pure_gate": "root separately verifies CAPACITY_PURE_PLAN before training"
++  }
+ }

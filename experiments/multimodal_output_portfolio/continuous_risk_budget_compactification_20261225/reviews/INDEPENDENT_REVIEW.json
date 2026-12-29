@@ -1,0 +1,69 @@
+{
+  "schema": "hepta.continuous-risk-budget.compactification-independent-review.v1",
+  "reviewer": "repo_audit",
+  "status": "no_blocking_issue_found_under_stated_hypotheses",
+  "source": {
+    "path": "/tmp/hepta_risk_budget_compactification_29c21622cfa1/THEORY_ZH.md",
+    "bytes": 6703,
+    "lines": 161,
+    "sha256": "92033c59595cab5392efab335d071abe3faf6e81ae6b504893891169afd6bc1c"
+  },
+  "coverage": "Full sections1 through5, theorem(1)-(6), every construction and both feasibility directions. No numerical experiment or paper-dependent theorem was substituted for the argument.",
+  "verified_points": [
+    {
+      "point": "Complete initial random information",
+      "detail": "R0 and m0 are F0=sigma(I0) measurable. Lambda is F0 measurable, bounded in[0,1] and constant in time; multiplying a martingale by1-lambda preserves its conditional martingale property. No reduction to encoded X is made."
+    },
+    {
+      "point": "Initial clipping scope",
+      "detail": "For every physical strategy R0<=U0. Thus R0<=m0 is equivalent to R0<=min(m0,U0), and a positive encoder exponential weight makes the outer budget left side nonincreasing. The theorem uses the clipped auxiliary initial budget, preserving the physical projection, not claiming the un-clipped auxiliary initial number stays unchanged."
+    },
+    {
+      "point": "Stopping and measurability",
+      "detail": "K is bounded and F_tau measurable. The representation of E[K|F_t] can use H=0 after tau. Bounds for R and M are asserted only on0<=t<=tau; after tau all dynamics are stopped. Equivalently the deterministic barrier in the global stopped formula is U(t wedge tau)."
+    },
+    {
+      "point": "Remaining-cost conditional bound",
+      "detail": "On t<=tau, C_tau-C_t lies in[0,cbar(T-t)], with C_t F_t measurable. The conditional representation of R therefore yields Lmin<=R_t<=U(t), and R_tau=L_tau. Bounded continuous versions extend deterministic-time bounds simultaneously to the stopped interval."
+    },
+    {
+      "point": "Convex construction and endpoints",
+      "detail": "M=(1-lambda)R+lambda U has M0=m0 and M_tau>=L_tau. On R0=U0, feasibility forces m0=U0 so lambda0 is valid. Tau0 and degenerate U0=Lmin also satisfy the stated identities."
+    },
+    {
+      "point": "Drift and sign",
+      "detail": "dR=-eta*c*R dt+exp(-eta*C)H dW and dU=-eta*cbar*U dt give kappa=lambda*eta*(cbar-c)*U>=0 and Gamma=(1-lambda)exp(-eta*C)H. Kappa is bounded by eta*cbar*U0, with no missing cross variation because the discount/barrier have finite variation and lambda is time constant."
+    },
+    {
+      "point": "Class-D supermartingale",
+      "detail": "exp(eta*C)M is(1-lambda)N^R plus lambda times a decreasing stopped finite-variation barrier. Both terms and their convex sum are between0 andU0. Boundedness gives class-D and valid conditional optional sampling; this does not rely merely on a nonnegative local martingale assertion."
+    },
+    {
+      "point": "Conditional Ito isometry",
+      "detail": "H is square integrable because K is bounded. Conditional equality E[integral|H|^2|F0]=E[(K-R0)^2|F0] follows by testing ordinary stopped Ito isometry against arbitrary F0 events. Lambda can be pulled outside the conditional expectation; exp(-eta*C)<=1 gives the first energy inequality."
+    },
+    {
+      "point": "Conditional variance constant",
+      "detail": "Taking conditional expectations of(K-Lmin)(U0-K)>=0 gives Var(K|F0)<=(U0-R0)(R0-Lmin)<=(U0-Lmin)^2/4. The extra(1-lambda)^2 only decreases this bound. This is an integral conditional-energy statement, not a pointwise Gamma bound."
+    },
+    {
+      "point": "Reverse feasibility and objective",
+      "detail": "For any admitted same-filtration auxiliary process, conditional optional sampling and M_tau>=L_tau imply E[K|F0]<=m0. Construction leaves physical actions, stopping, decoder/target law, costs and original NDU unchanged. Equality of physical feasible projections therefore preserves the supremum, without asserting an attained optimizer."
+    }
+  ],
+  "limits_explicitly_retained": [
+    "The existence construction uses the actual conditional future moment of a fixed admissible physical strategy and a known law. It is not an online estimator or trained critic.",
+    "No finite-dimensional Markov sufficient state or implementable feedback law is proved.",
+    "No deterministic pointwise bound on Gamma, control compactness in that sense, HJB comparison, viability discretization or convergence follows from the energy bound.",
+    "A numerical clip of M or Gamma is not this construction. Fixed-law calibration and complete output-law correctness remain assumptions.",
+    "The same Brownian representation property and complete visible filtration as the published bridge are required."
+  ],
+  "execution": {
+    "scientific_imports": 0,
+    "numerical_evaluations": 0,
+    "model_calls": 0,
+    "training": 0,
+    "cloud_jobs": 0,
+    "source_mutations": 0
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "scope": "Local derived metadata assembly only; the successful read-only projection and all original files are unchanged.",
+  "initial_exception": "TypeError: unhashable type: list",
+  "location": "assemble_handoff.py:82 unique position metadata check",
+  "cause": "A nested position component was assumed scalar in a local uniqueness key.",
+  "correction": "Compare canonical complete path/action/row JSON keys, preserving their actual nested representation.",
+  "new_scientific_calls": 0
+}

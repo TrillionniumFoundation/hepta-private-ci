@@ -1,0 +1,46 @@
+--- v5/source/prepare_binding.py
++++ v5r1/source/prepare_binding.py
+@@ -23,9 +23,9 @@
+ RECOVERY_ROOT = Path('/workspace/scratch/29c21622cfa1/runtime_hia_q13_page_transport_recovery_v2')
+ RECOVERY_SOURCE_SHA = 'c1465b0861b5679d36ffdf811852b283018fab83554f17c90aa1c449015dd21c'
+ RECOVERY_PLAN_SHA = '9e3006d47485b5973134d72ebd8edac26f5f0d912d9af78a21d3247c4dd22a1b'
+-ADDITIONAL_ROOT = Path('/workspace/scratch/29c21622cfa1/repo_audit_q13_page_transport_recovery_v3')
+-ADDITIONAL_SOURCE_SHA = 'a8c790447134f48e7f6c3abf01cc67e42af21c4189dfb9038808ca07aa106e57'
+-ADDITIONAL_PLAN_SHA = '75d34174c159a36d4d9417a97a55bdf8dbf183e81ef99c17c6289071802d5ea9'
++ADDITIONAL_ROOT = Path('/dev/shm/repo_audit_q13_page_transport_recovery_v3r1')
++ADDITIONAL_SOURCE_SHA = '83d5530ae16ac86ed832d8f3c6d6250e428536f6596711424771896023581a8a'
++ADDITIONAL_PLAN_SHA = '8619750be473d7b3b87a4a43b08e576699f3fd7181951c3b06fee896b829c673'
+ SELECTION_SHA = 'b172fb2935e2e7bfd90c4fcaa42b5254be78e735607b23aa27527942faca32ce'
+ 
+ 
+@@ -265,7 +265,7 @@
+             'fixed additional-two source and plan')
+     additional_plan = parse(additional_plan_raw)
+     additional_pairs = ((8, 'cost_ledger'), (17, 'measurements'))
+-    require(additional_plan['schema'] == 'q13.exact-read-attempt-recovery.additional-two.v3' and
++    require(additional_plan['schema'] == 'q13.exact-read-attempt-recovery.additional-two.v3r1' and
+             tuple((r['batch'], r['kind']) for r in additional_plan['entries']) == additional_pairs,
+             'exactly batch08 cost and batch17 measurements')
+     require('q13_read_additional2' not in sys.modules, 'fresh additional analysis namespace')
+@@ -312,7 +312,11 @@
+     for name, expected in (('archive', helpers.COMPACT_PIN), ('receipt', helpers.RECEIPT_PIN)):
+         metadata[name] = fp(selected['metadata'][name])
+         require({k: metadata[name][k] for k in expected} == expected, 'fixed compact metadata identity')
+-    history = [fp(path) for path in selected['history']] + recovery_history
++    storage_note = ROOT / 'provenance/BATCH00_LOCAL_STORAGE_RECOVERY.original.json'
++    require(pin(read(storage_note)) == {'bytes': 527,
++            'sha256': '40347db75a733e46c576d32b614c52a4468a3f1cd827c8f62a7f1a7cf1cc0c6f'},
++            'exact root-reported local-only batch00 cache persistence note')
++    history = [fp(path) for path in selected['history']] + recovery_history + [fp(storage_note)]
+     require(len(recovery_history) == 5, 'all five complete original read-attempt histories archived')
+     require(len(choices) == 96 and len({(b, k) for b, k, _ in choices}) == 96 and
+             {(b, k) for b, k, mode in choices if mode != 'unchanged_original_selection'} ==
+@@ -342,7 +346,7 @@
+     write(output / 'TRANSPORT_METADATA_CHECKS.json', jb(transports))
+     write(output / 'ANALYSIS_IMPORTS.json', jb(imported))
+     write(output / 'ACTUAL_SELECTIONS.json', jb(choices))
+-    write(output / 'RESULT.json', jb({'schema': 'q13.explicit-final-binding-preparation.v5-five-read-histories',
++    write(output / 'RESULT.json', jb({'schema': 'q13.explicit-final-binding-preparation.v5r1-five-read-histories',
+           'passed_metadata_preparation': True, 'binding': binding_pin, 'batches': 24, 'artifacts': 96,
+           'analysis_imports': len(imported), 'candidate_imports': 0, 'complete_reader_executions': 0,
+           'new_H_Core_native_SMT_model_calls': 0, 'scientific_words_or_edges_audited': False,

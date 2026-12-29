@@ -1,0 +1,17 @@
+--- pre_actual_stage470_schema
++++ actual_stage470_helper
+@@ -324,11 +324,11 @@
+     commit, tree = state['commit'], state['tree']
+     need(isinstance(commit,str) and re.fullmatch(r'[0-9a-f]{40}',commit) is not None, 'stage470 real commit')
+     need(isinstance(tree,str) and re.fullmatch(r'[0-9a-f]{40}',tree) is not None, 'stage470 real tree')
+-    for field in ('commit_verified','tree_verified','branch_updated','verified'):
++    for field in ('commit_verified','tree_verified','ref_verified','branch_updated','verified'):
+         need(state.get(field) is True, 'stage470 '+field)
+     treeread = js(stage/'TREE_READBACK_SUMMARY.json')
+-    need(treeread['passed'] is True and treeread['root_tree'] == tree, 'stage470 full actual tree readback')
+-    need(treeread['verified_subtrees'] == state['expected_subtrees'], 'stage470 all expected subtrees verified')
++    need(treeread['passed'] is True and treeread['tree'] == tree, 'stage470 full actual tree readback')
++    need(treeread['subtrees'] == state['expected_subtrees'], 'stage470 all expected subtrees verified')
+     ref = tool(read(stage/'REF_READBACK.tool.json'))
+     need(ref['ref'] == BRANCH and ref['object']['type'] == 'commit' and ref['object']['sha'] == commit, 'stage470 actual ref verified')
+     created = tool(read(stage/'COMMIT_CREATE.tool.json'))

@@ -1,0 +1,232 @@
+{
+  "actual_case_count": 5,
+  "cases": [
+    {
+      "case": "M01",
+      "complete_return": {
+        "closed": {
+          "array_appearances": 6,
+          "backing_storage_is_original_immutable_bytes": true,
+          "cache_hits": 4,
+          "cap_bytes": 134217728,
+          "cap_entries": 32768,
+          "closed": true,
+          "every_appearance_hash_and_declaration_checked": true,
+          "held_NPY_bytes": 0,
+          "held_entries": 0,
+          "schema": "ndu.T.immutable-readback-cache.v3",
+          "unique_NPY_bytes": 352,
+          "unique_contents": 2
+        },
+        "passed": true,
+        "variants": [
+          {
+            "order": "C",
+            "raw": {
+              "bytes": 176,
+              "sha256": "e35a4aad170c69834bcbb125022494bfc69489a5f692fa4c41bdbff2e5caf5b7"
+            },
+            "same_object": true,
+            "write_rejection": {
+              "message": "cannot set WRITEABLE flag to True of this array",
+              "notes": [],
+              "type": "ValueError"
+            }
+          },
+          {
+            "order": "F",
+            "raw": {
+              "bytes": 176,
+              "sha256": "7965e52efa48cf987c5e0324810e97f0891b286515308cdc8dd00bf0d355590c"
+            },
+            "same_object": true,
+            "write_rejection": {
+              "message": "cannot set WRITEABLE flag to True of this array",
+              "notes": [],
+              "type": "ValueError"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "case": "M02",
+      "complete_return": {
+        "closed": {
+          "array_appearances": 0,
+          "backing_storage_is_original_immutable_bytes": true,
+          "cache_hits": 0,
+          "cap_bytes": 134217728,
+          "cap_entries": 32768,
+          "closed": true,
+          "every_appearance_hash_and_declaration_checked": true,
+          "held_NPY_bytes": 0,
+          "held_entries": 0,
+          "schema": "ndu.T.immutable-readback-cache.v3",
+          "unique_NPY_bytes": 0,
+          "unique_contents": 0
+        },
+        "passed": true,
+        "rejections": [
+          {
+            "message": "Original NPY content identity differs",
+            "notes": [],
+            "type": "ValueError"
+          },
+          {
+            "message": "NPY shape/type/body differs from retained declaration",
+            "notes": [],
+            "type": "ValueError"
+          },
+          {
+            "message": "NPY shape/type/body differs from retained declaration",
+            "notes": [],
+            "type": "ValueError"
+          },
+          {
+            "message": "NPY shape/type/body differs from retained declaration",
+            "notes": [],
+            "type": "ValueError"
+          },
+          {
+            "message": "NPY shape/type/body differs from retained declaration",
+            "notes": [],
+            "type": "ValueError"
+          },
+          {
+            "message": "Bounded complete immutable NPY content",
+            "notes": [],
+            "type": "ValueError"
+          }
+        ]
+      }
+    },
+    {
+      "case": "M03",
+      "complete_return": {
+        "closed": {
+          "array_appearances": 1,
+          "backing_storage_is_original_immutable_bytes": true,
+          "cache_hits": 0,
+          "cap_bytes": 134217728,
+          "cap_entries": 32768,
+          "closed": true,
+          "every_appearance_hash_and_declaration_checked": true,
+          "held_NPY_bytes": 0,
+          "held_entries": 0,
+          "schema": "ndu.T.immutable-readback-cache.v3",
+          "unique_NPY_bytes": 144,
+          "unique_contents": 1
+        },
+        "existing_view_stays_valid_and_immutable": true,
+        "live_model_restore_rejected_before_import": {
+          "message": "Scoped cache is only for inert saved-word verification",
+          "notes": [],
+          "type": "TypeError"
+        },
+        "new_use_rejected": {
+          "message": "Closed readback cache",
+          "notes": [],
+          "type": "ValueError"
+        },
+        "passed": true
+      }
+    },
+    {
+      "case": "M04",
+      "complete_return": {
+        "complete": {
+          "array_word_bytes_compared": 32,
+          "arrays_compared": 1,
+          "complete_ordered_typed_words": true,
+          "max_depth": 3,
+          "memoized_pair_hits": 1,
+          "original_model_seal_recomputed": false,
+          "passed": true,
+          "unique_compound_pairs": 6,
+          "visits": 11
+        },
+        "passed": true,
+        "rejections": [
+          {
+            "message": "Original exact F64 word differs or is NaN",
+            "notes": [],
+            "type": "ValueError"
+          },
+          {
+            "message": "Original dataclass and all ordered fields differ",
+            "notes": [],
+            "type": "ValueError"
+          },
+          {
+            "message": "Original saved/actual value type differs",
+            "notes": [],
+            "type": "TypeError"
+          },
+          {
+            "message": "Original sequence length differs",
+            "notes": [],
+            "type": "ValueError"
+          },
+          {
+            "message": "Original complete string/payload words differ",
+            "notes": [],
+            "type": "ValueError"
+          },
+          {
+            "message": "Original array raw words differ",
+            "notes": [],
+            "type": "ValueError"
+          }
+        ],
+        "synthetic_model_class": false
+      }
+    },
+    {
+      "case": "M05",
+      "complete_return": {
+        "cache_states": [
+          {
+            "array_appearances": 1,
+            "backing_storage_is_original_immutable_bytes": true,
+            "cache_hits": 0,
+            "cap_bytes": 134217728,
+            "cap_entries": 32768,
+            "closed": true,
+            "every_appearance_hash_and_declaration_checked": true,
+            "held_NPY_bytes": 0,
+            "held_entries": 0,
+            "schema": "ndu.T.immutable-readback-cache.v3",
+            "unique_NPY_bytes": 136,
+            "unique_contents": 1
+          }
+        ],
+        "first_failure": {
+          "message": "Original array raw words differ",
+          "notes": [
+            "T v3 readback cache before release: {'schema': 'ndu.T.immutable-readback-cache.v3', 'unique_NPY_bytes': 136, 'unique_contents': 1, 'array_appearances': 1, 'cache_hits': 0, 'cap_bytes': 134217728, 'cap_entries': 32768, 'closed': False, 'held_entries': 1, 'held_NPY_bytes': 136, 'every_appearance_hash_and_declaration_checked': True, 'backing_storage_is_original_immutable_bytes': True}",
+            "Additional reader close failure: OSError('expected injected close failure')"
+          ],
+          "type": "ValueError"
+        },
+        "fixture_overrides_restored": true,
+        "iterator_closed": true,
+        "passed": true,
+        "producer_success_claimed": false,
+        "scientific_count_or_whole_journal_qualification_claimed": false
+      }
+    }
+  ],
+  "forbidden_import_attempts": [],
+  "model_producer_success_not_claimed": true,
+  "new_model_LP_native_codec_target_calls": 0,
+  "new_scientific_job": false,
+  "observations": {
+    "raised": 17,
+    "requested": 29,
+    "returned": 12
+  },
+  "passed": true,
+  "schema": "ndu.T.pure-memory-qualification.v1",
+  "test_source_sha256": "adb68ab61f7361e5ce37a0c5fa316195c4b3d17c973e89e76ef21a19a626bf9d"
+}

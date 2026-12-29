@@ -1,0 +1,167 @@
+{
+  "old_draft": "d1da9a529c30b707d936523edec9d95a430d0381",
+  "rows": [
+    {
+      "path": "ENVIRONMENT_LOCK.json",
+      "status": "added"
+    },
+    {
+      "path": "PROTOCOL_DRAFT.json",
+      "status": "unchanged"
+    },
+    {
+      "path": "QUALIFICATION_PLAN_DRAFT.json",
+      "status": "changed"
+    },
+    {
+      "path": "QUALIFICATION_PROTOCOL.json",
+      "status": "added"
+    },
+    {
+      "path": "README_ZH.md",
+      "status": "changed"
+    },
+    {
+      "path": "SOURCE_MANIFEST.json",
+      "status": "changed"
+    },
+    {
+      "path": "SOURCE_PROVENANCE.json",
+      "status": "added"
+    },
+    {
+      "path": "THEORY_ZH.md",
+      "status": "changed"
+    },
+    {
+      "path": "checked_io.py",
+      "status": "added"
+    },
+    {
+      "path": "constant_image_proposal.py",
+      "status": "unchanged"
+    },
+    {
+      "path": "image_coordinate_exact_gate.py",
+      "status": "unchanged"
+    },
+    {
+      "path": "image_coordinate_proposal.py",
+      "status": "unchanged"
+    },
+    {
+      "path": "interval_success.py",
+      "status": "added"
+    },
+    {
+      "path": "n4_fraction.py",
+      "status": "added"
+    },
+    {
+      "path": "n4_retention.py",
+      "status": "added"
+    },
+    {
+      "path": "n4_return_pack.py",
+      "status": "added"
+    },
+    {
+      "path": "n4_return_reader.py",
+      "status": "added"
+    },
+    {
+      "path": "natural400_identity.py",
+      "status": "added"
+    },
+    {
+      "path": "natural400_runtime.py",
+      "status": "added"
+    },
+    {
+      "path": "outer_support.py",
+      "status": "added"
+    },
+    {
+      "path": "qualification_exp_cases.py",
+      "status": "added"
+    },
+    {
+      "path": "qualification_failure_cases.py",
+      "status": "added"
+    },
+    {
+      "path": "qualification_gate_cases.py",
+      "status": "added"
+    },
+    {
+      "path": "qualification_support.py",
+      "status": "added"
+    },
+    {
+      "path": "qualify_image_intervals.py",
+      "status": "added"
+    },
+    {
+      "path": "reference_exp64.py",
+      "status": "added"
+    },
+    {
+      "path": "run_interval_qualification.py",
+      "status": "added"
+    }
+  ],
+  "outer_changes": [
+    [
+      "\"\"\"One fixed natural8 pilot child; complete first prefix, never retry.\"\"\"",
+      "\"\"\"One fixed pure18 interval child; complete first prefix, never retry.\"\"\""
+    ],
+    [
+      "from nhp_success import verify",
+      "from interval_success import verify"
+    ],
+    [
+      "    parser.add_argument(\"--bank-root\",required=True)\n",
+      ""
+    ],
+    [
+      "        if (not Path(args.bank_root).is_absolute() or \"..\" in Path(args.bank_root).parts\n                or str(Path(args.bank_root))!=args.bank_root):\n            raise ValueError(\"Canonical original bank path\")\n",
+      ""
+    ],
+    [
+      "        if args.bank_root!=plan[\"bank_root\"]: raise ValueError(\"Fixed original bank root required\")\n",
+      "        if plan[\"schema\"]!=\"natural400.image-interval.execution-plan.v1\":\n            raise ValueError(\"Fixed pure interval execution schema\")\n"
+    ],
+    [
+      "str(snapshot/\"run_pilot.py\")",
+      "str(snapshot/\"run_interval_qualification.py\")"
+    ],
+    [
+      "            \"--output\",str(root/\"science\"),\"--bank-root\",args.bank_root]",
+      "            \"--output\",str(root/\"science\")]"
+    ],
+    [
+      "            \"bank_root\":args.bank_root,\"bank_manifest_sha256\":plan[\"bank_manifest_sha256\"],\n            \"C_binding\":plan[\"binding_file\"],\"automatic_retry\":False,",
+      "            \"profile\":\"pure_exact_interval18\",\"automatic_retry\":False,"
+    ],
+    [
+      "First pilot child failed/timed out; retained without retry",
+      "First pure qualification child failed/timed out; retained without retry"
+    ],
+    [
+      "        returned=verify(root,plan,args.commit,args.bank_root)",
+      "        returned=verify(root,plan,args.commit)"
+    ],
+    [
+      "            actual_counts_if_returned=returned[\"result\"][\"actual_counts\"],\n            accepted=returned[\"accepted\"],selected_owner_identity=returned[\"selected_owner_identity\"])",
+      "            actual_counts_if_returned=returned[\"result\"][\"actual\"],\n            model_execution_or_adoption=False)"
+    ],
+    [
+      "            cap=plan[\"resources\"][\"outer_archive_cap\"] if plan else 2<<30",
+      "            cap=plan[\"resources\"][\"outer_archive_cap\"] if plan else 256<<20"
+    ],
+    [
+      "            \"rejected_candidate_is_not_process_failure\":True",
+      "            \"pure_qualification_is_not_owner_admission\":True"
+    ]
+  ]
+}

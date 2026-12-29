@@ -1,0 +1,401 @@
+{
+  "byte_identical_record_count": 2592,
+  "check_count": 21571,
+  "different_archive_member_names": [
+    "SOURCE_MANIFEST.json",
+    "actual_v1/ADMISSION.json",
+    "actual_v1/REQUEST.json",
+    "actual_v1/SOURCE_AFTER.json",
+    "actual_v1/SOURCE_BEFORE.json",
+    "actual_v1/SOURCE_ORIGINALS/mm4_live_reverse.py",
+    "actual_v1/START.original.json",
+    "actual_v1/STATUS.original.json",
+    "actual_v1/returns/INDEX.json",
+    "actual_v1/returns/RESULT.json"
+  ],
+  "failed_archive": {
+    "archive": {
+      "bytes": 3301,
+      "sha256": "ff6656bd0ab41e3c2bda93cc5a9464640cf07bcb137dd4af8958ca65d0b7c644"
+    },
+    "member_table_sha256": "49bdde4fdacc8981a4fd132ab2df4cf4ce58b2026cde1c146038b72f8a104b76",
+    "members": 4
+  },
+  "fixed_head": "b46f69e733a703bcb02e0c0cab28f0ed50db7bf2",
+  "new_candidate_executions": 0,
+  "new_unit_test_executions": 0,
+  "passed": true,
+  "raw_four_fee_unit_test_execution_evidence_in_36_files": false,
+  "result_differences": {
+    "wall_seconds": {
+      "concurrent": 13.760002109000197,
+      "ours": 17.190825059999042
+    }
+  },
+  "schema": "repo-audit.concurrent-full-ndu.saved-artifact-review.v1",
+  "scope": "Saved source, archive, byte identity, index and original result review; no candidate or primitive calls.",
+  "successful_runs": {
+    "concurrent": {
+      "archive": {
+        "archive": {
+          "bytes": 2955382,
+          "sha256": "faf2f4036012a49b45cb799a3fcd4ef6ca4d80370c6a9b1b73dc552759b984ca"
+        },
+        "member_table_sha256": "9136b180af0227939c83e60d0b1e5f1f67af20408dcea287e61fcc8a7f95ac68",
+        "members": 2619
+      },
+      "calls": 89,
+      "checks": 133,
+      "index_files": 2595,
+      "inner_count_saved_gate": {
+        "case": "FINAL",
+        "label": "check.inner_fixed_primitive_matrix",
+        "value": {
+          "data": {
+            "actual": {
+              "C0_forward_returns": 59,
+              "C0_point_returns": 69,
+              "C0_pullback_returns": 9,
+              "CE_forward_returns": 37,
+              "CE_pullback_returns": 13,
+              "control_pullback_returns": 5,
+              "graph_forward_returns": 11,
+              "graph_pullback_returns": 3,
+              "inverse_bisections": 26496,
+              "inverse_polynomial_evaluations": 27048
+            },
+            "expected": {
+              "C0_forward_returns": 59,
+              "C0_point_returns": 69,
+              "C0_pullback_returns": 9,
+              "CE_forward_returns": 37,
+              "CE_pullback_returns": 13,
+              "control_pullback_returns": 5,
+              "graph_forward_returns": 11,
+              "graph_pullback_returns": 3,
+              "inverse_bisections": 26496,
+              "inverse_polynomial_evaluations": 27048
+            }
+          },
+          "passed": true
+        }
+      },
+      "record_files": 2592,
+      "request": {
+        "argv": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "-I",
+          "-B",
+          "/dev/shm/hepta_ndu_9325_pure_v2/source/experiment.py",
+          "--protocol",
+          "/dev/shm/hepta_ndu_9325_pure_v2/PROTOCOL.json",
+          "--output",
+          "/dev/shm/hepta_ndu_9325_pure_v2/actual_v1/returns"
+        ],
+        "attempt_number": 1,
+        "automatic_retries": 0,
+        "candidate_vector_or_model_imports_authorized": false,
+        "cwd": "/dev/shm/hepta_ndu_9325_pure_v2",
+        "limits": {
+          "address_space_bytes": 536870912,
+          "child_cpu_hard_seconds": 110,
+          "child_cpu_soft_seconds": 100,
+          "control_reserve_bytes": 8388608,
+          "minimum_free_disk_bytes": 536870912,
+          "normal_wall_seconds": 150,
+          "outer_cpu_hard_seconds": 25,
+          "outer_cpu_soft_seconds": 20,
+          "raw_return_cap_bytes": 134217728,
+          "record_count_cap": 20000,
+          "single_return_cap_bytes": 16777216,
+          "work_wall_seconds": 120
+        },
+        "protocol": {
+          "bytes": 3793,
+          "sha256": "de3399b47ed66a26c76f4e4bd0df67d4797792fa703a3f3b5e5437da77cb0498"
+        },
+        "source_manifest": {
+          "bytes": 2277,
+          "sha256": "69c598a56272066c790f74b234f907730cf947507e7eafc674827a33aa643143"
+        }
+      },
+      "result": {
+        "automatic_retries": 0,
+        "by_case": {
+          "P01": 2,
+          "P02": 2,
+          "P03": 38,
+          "P04": 1,
+          "P05": 12,
+          "P06": 13,
+          "P07": 7,
+          "P08": 2,
+          "P09": 1,
+          "P10": 10,
+          "SETUP": 1
+        },
+        "checks": 133,
+        "completed_cases": [
+          "P01",
+          "P02",
+          "P03",
+          "P04",
+          "P05",
+          "P06",
+          "P07",
+          "P08",
+          "P09",
+          "P10"
+        ],
+        "expected_rejections": 9,
+        "failure": null,
+        "fixed_fees_or_original_scientific_sources_changed": false,
+        "hard_codec_or_target_accesses": 0,
+        "inner_counts": {
+          "C0_forward_returns": 59,
+          "C0_point_returns": 69,
+          "C0_pullback_returns": 9,
+          "CE_forward_returns": 37,
+          "CE_pullback_returns": 13,
+          "control_pullback_returns": 5,
+          "graph_forward_returns": 11,
+          "graph_pullback_returns": 3,
+          "inverse_bisections": 26496,
+          "inverse_polynomial_evaluations": 27048
+        },
+        "named_requests": 89,
+        "named_retained_returns": 80,
+        "named_returns": 80,
+        "passed": true,
+        "schema": "ndu.full-pullback.pure-result.v1",
+        "vector_or_native_or_encoder_executions": 0,
+        "wall_seconds": 13.760002109000197,
+        "whole_model_gradient_qualified": false
+      },
+      "source_manifest": {
+        "bytes": 2277,
+        "sha256": "69c598a56272066c790f74b234f907730cf947507e7eafc674827a33aa643143"
+      },
+      "start": {
+        "argv": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "-I",
+          "-B",
+          "/dev/shm/hepta_ndu_9325_pure_v2/source/experiment.py",
+          "--protocol",
+          "/dev/shm/hepta_ndu_9325_pure_v2/PROTOCOL.json",
+          "--output",
+          "/dev/shm/hepta_ndu_9325_pure_v2/actual_v1/returns"
+        ],
+        "pid": 5
+      },
+      "status": {
+        "actual_attempt_number": 1,
+        "all_frozen_control_pins_equal": true,
+        "automatic_retries": 0,
+        "child_peak_rss_kib": 20692,
+        "child_system_seconds": 0.341646,
+        "child_user_seconds": 13.20524,
+        "error": null,
+        "passed": true,
+        "result": {
+          "bytes": 1134,
+          "sha256": "079146270c3dda899c2e4a02541578bf0831d7baa21fc862b789b6a42bd80b7e"
+        },
+        "result_parse_error": null,
+        "returncode": 0,
+        "source_before_after_equal": true,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 498,
+          "sha256": "dbd65edcf3d2a341bc1e5b582f149cb14e8b696075d8416eba15fcffa001a33e"
+        },
+        "wall_seconds": 13.91492128200116
+      }
+    },
+    "ours": {
+      "archive": {
+        "archive": {
+          "bytes": 2955183,
+          "sha256": "634431c9a4a5bd48213db6bdae48a8cdee2e835ecc552d41fae798283867aa31"
+        },
+        "member_table_sha256": "8f7c93e6f91c3f18492fb2f8cea834cecac3b3f27f963c723f0c418d86e56473",
+        "members": 2619
+      },
+      "calls": 89,
+      "checks": 133,
+      "index_files": 2595,
+      "inner_count_saved_gate": {
+        "case": "FINAL",
+        "label": "check.inner_fixed_primitive_matrix",
+        "value": {
+          "data": {
+            "actual": {
+              "C0_forward_returns": 59,
+              "C0_point_returns": 69,
+              "C0_pullback_returns": 9,
+              "CE_forward_returns": 37,
+              "CE_pullback_returns": 13,
+              "control_pullback_returns": 5,
+              "graph_forward_returns": 11,
+              "graph_pullback_returns": 3,
+              "inverse_bisections": 26496,
+              "inverse_polynomial_evaluations": 27048
+            },
+            "expected": {
+              "C0_forward_returns": 59,
+              "C0_point_returns": 69,
+              "C0_pullback_returns": 9,
+              "CE_forward_returns": 37,
+              "CE_pullback_returns": 13,
+              "control_pullback_returns": 5,
+              "graph_forward_returns": 11,
+              "graph_pullback_returns": 3,
+              "inverse_bisections": 26496,
+              "inverse_polynomial_evaluations": 27048
+            }
+          },
+          "passed": true
+        }
+      },
+      "record_files": 2592,
+      "request": {
+        "argv": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+          "-I",
+          "-B",
+          "/dev/shm/ndu_full_ndu_pullback_29c21622_v1/source/experiment.py",
+          "--protocol",
+          "/dev/shm/ndu_full_ndu_pullback_29c21622_v1/PROTOCOL.json",
+          "--output",
+          "/dev/shm/ndu_full_ndu_pullback_29c21622_v1/actual_v1/returns"
+        ],
+        "attempt_number": 1,
+        "automatic_retries": 0,
+        "candidate_vector_or_model_imports_authorized": false,
+        "cwd": "/dev/shm/ndu_full_ndu_pullback_29c21622_v1",
+        "limits": {
+          "address_space_bytes": 536870912,
+          "child_cpu_hard_seconds": 110,
+          "child_cpu_soft_seconds": 100,
+          "control_reserve_bytes": 8388608,
+          "minimum_free_disk_bytes": 536870912,
+          "normal_wall_seconds": 150,
+          "outer_cpu_hard_seconds": 25,
+          "outer_cpu_soft_seconds": 20,
+          "raw_return_cap_bytes": 134217728,
+          "record_count_cap": 20000,
+          "single_return_cap_bytes": 16777216,
+          "work_wall_seconds": 120
+        },
+        "protocol": {
+          "bytes": 3793,
+          "sha256": "de3399b47ed66a26c76f4e4bd0df67d4797792fa703a3f3b5e5437da77cb0498"
+        },
+        "source_manifest": {
+          "bytes": 2299,
+          "sha256": "9418cd0e759feff6ca87ee32eacedd28d0c78715d483e46ea8076376e3f3e113"
+        }
+      },
+      "result": {
+        "automatic_retries": 0,
+        "by_case": {
+          "P01": 2,
+          "P02": 2,
+          "P03": 38,
+          "P04": 1,
+          "P05": 12,
+          "P06": 13,
+          "P07": 7,
+          "P08": 2,
+          "P09": 1,
+          "P10": 10,
+          "SETUP": 1
+        },
+        "checks": 133,
+        "completed_cases": [
+          "P01",
+          "P02",
+          "P03",
+          "P04",
+          "P05",
+          "P06",
+          "P07",
+          "P08",
+          "P09",
+          "P10"
+        ],
+        "expected_rejections": 9,
+        "failure": null,
+        "fixed_fees_or_original_scientific_sources_changed": false,
+        "hard_codec_or_target_accesses": 0,
+        "inner_counts": {
+          "C0_forward_returns": 59,
+          "C0_point_returns": 69,
+          "C0_pullback_returns": 9,
+          "CE_forward_returns": 37,
+          "CE_pullback_returns": 13,
+          "control_pullback_returns": 5,
+          "graph_forward_returns": 11,
+          "graph_pullback_returns": 3,
+          "inverse_bisections": 26496,
+          "inverse_polynomial_evaluations": 27048
+        },
+        "named_requests": 89,
+        "named_retained_returns": 80,
+        "named_returns": 80,
+        "passed": true,
+        "schema": "ndu.full-pullback.pure-result.v1",
+        "vector_or_native_or_encoder_executions": 0,
+        "wall_seconds": 17.190825059999042,
+        "whole_model_gradient_qualified": false
+      },
+      "source_manifest": {
+        "bytes": 2299,
+        "sha256": "9418cd0e759feff6ca87ee32eacedd28d0c78715d483e46ea8076376e3f3e113"
+      },
+      "start": {
+        "argv": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+          "-I",
+          "-B",
+          "/dev/shm/ndu_full_ndu_pullback_29c21622_v1/source/experiment.py",
+          "--protocol",
+          "/dev/shm/ndu_full_ndu_pullback_29c21622_v1/PROTOCOL.json",
+          "--output",
+          "/dev/shm/ndu_full_ndu_pullback_29c21622_v1/actual_v1/returns"
+        ],
+        "pid": 5
+      },
+      "status": {
+        "actual_attempt_number": 1,
+        "all_frozen_control_pins_equal": true,
+        "automatic_retries": 0,
+        "child_peak_rss_kib": 20732,
+        "child_system_seconds": 0.352143,
+        "child_user_seconds": 16.318191,
+        "error": null,
+        "passed": true,
+        "result": {
+          "bytes": 1134,
+          "sha256": "7ac32597f856f77ccfa120cacc09c192ec839644d3c28f6b3265cda948c1cc1a"
+        },
+        "result_parse_error": null,
+        "returncode": 0,
+        "source_before_after_equal": true,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 498,
+          "sha256": "dbd65edcf3d2a341bc1e5b582f149cb14e8b696075d8416eba15fcffa001a33e"
+        },
+        "wall_seconds": 17.299336525999024
+      }
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "arithmetic": {
+    "M2": "min(q*,p*)*(xp-xm)^2 > 2*A*(27/20)",
+    "Taylor_order": 96,
+    "absolute_log_input_bound": 16,
+    "common_interval": "[-7/20,1]",
+    "dyadic_bits": 200,
+    "eta": "Original frozen CE source literal 4.0, interpreted exactly",
+    "event_law": "Exact normalization of original raw q,p; actual native normalized F64 words are retained separately",
+    "fees": "Exact values of original F64 fee words, including per-row combined root difference",
+    "first_omitted_index": 97,
+    "included_series_indices": "k=0..96",
+    "stopping": "d + s_C_lower*(g-c_E-R_star) - h_root; g-c_E-R_star strictly positive and all-node h included in R_star ceiling",
+    "uniform_gain_strict_lower": "256/2205 for saved gross-word real model, subject to all stated common-input/law/box gates"
+  },
+  "execution": {
+    "cpu_soft_hard": [
+      125,
+      126
+    ],
+    "create_only": true,
+    "max_input_bytes": 16777216,
+    "max_output_bytes": 16777216,
+    "memory_bytes": 1073741824,
+    "output": "first_application_v2",
+    "work_seconds": 120
+  },
+  "failure_semantics": "Retain completed row reports, all complete prefix tables, failed checks and traceback; do not relabel original science or G",
+  "forbidden_calls": [
+    "floating exp/log/tanh/sqrt",
+    "model",
+    "native process",
+    "codec",
+    "DP/LP",
+    "scoring",
+    "new target source",
+    "new encoder"
+  ],
+  "limitations": [
+    "No global IEEE error bound",
+    "No new holdout/generalization",
+    "No claim that native F64 normalization equals exact raw normalization",
+    "No change to the fixed scientific fee contract"
+  ],
+  "native_digest_semantics": {
+    "old_application_v1": "FAILED at overly strict incorrect request digest domain; original data and failed records retained",
+    "request": "SHA256(raw ASCII command before the framing LF)",
+    "returned": "SHA256(complete original line including LF)",
+    "source": "native/native_c0_client.py lines151..203"
+  },
+  "operation": "One local bounded exact-rational application to already authenticated saved words",
+  "outputs": {
+    "action_exponential_enclosures": 132,
+    "common_C0_locations": 20,
+    "original_native_step_bindings": 40,
+    "policy_arrays": 22,
+    "policy_rows": 44,
+    "stopping_lower_bounds": 2,
+    "terminal_gain_pairs": 42
+  },
+  "schema": "ndu.raw-logmass.saved-word-application.protocol.v2"
+}

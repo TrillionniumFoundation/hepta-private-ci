@@ -1,0 +1,225 @@
+{
+  "VJP": {
+    "fee": "fixed here; if a later version requests fee bars it must add the actual fee chain once",
+    "hard": "hard_seed / hard_root_slope at saved selected b index, zero elsewhere",
+    "inputs": [
+      "soft_seed",
+      "hard_seed"
+    ],
+    "not_implemented_in_v1": [
+      "a",
+      "b",
+      "h",
+      "sigma",
+      "nu",
+      "rho",
+      "kappa",
+      "cost_rate",
+      "Gaussian integration",
+      "upstream model",
+      "hard codec"
+    ],
+    "outputs": [
+      "q_bar_soft[b_count]",
+      "q_bar_hard[b_count]",
+      "q_bar_sum[b_count]"
+    ],
+    "soft": "soft_seed * sum_i outer[i]*conditional[i,j] / soft_root_slope"
+  },
+  "admission_and_success": [
+    "real authorization plus new registered worker profile",
+    "full originals retained before post-return numerical rejection",
+    "normal terminal observed exit0 plus matching RuntimeReceipt/DENY_ALL",
+    "source-after, result catalog, requested/returned/recorded/durable counters",
+    "matching close/readback marker and complete physical original arrays",
+    "whole archive SHA and every member size/SHA/CRC/EOF"
+  ],
+  "artifacts": {
+    "complete_array_readback_before_scientific_success": true,
+    "forward": [
+      "energies.f64le",
+      "conditional_weights.f64le",
+      "hard_rows.f64le",
+      "soft_rows.f64le",
+      "outer_weights.f64le",
+      "gradient_score.f64le",
+      "gradient_output.f64le",
+      "row_argmax_indices.u32le",
+      "forward.original.json"
+    ],
+    "inline_large_array_JSON": false,
+    "inputs": [
+      "q.f64le",
+      "a.f64le",
+      "b.f64le",
+      "request.original.json"
+    ],
+    "maximum_two_matrix_bytes": 530448,
+    "scalar_return": [
+      "hard_score",
+      "soft_score",
+      "raw_hard_root",
+      "raw_soft_root",
+      "hard_output",
+      "soft_output",
+      "root_bracket_endpoints",
+      "ordinary_residuals",
+      "root_slopes",
+      "temperatures",
+      "active_a_b",
+      "weight_sums",
+      "underflow_counts"
+    ],
+    "session_raw_cap_bytes": 33554432,
+    "single_array_cap_bytes": 1048576,
+    "vjp": [
+      "q_bar_soft.f64le",
+      "q_bar_hard.f64le",
+      "q_bar_sum.f64le",
+      "vjp.original.json"
+    ]
+  },
+  "authority": "DENY_ALL",
+  "baseline_source": {
+    "bytes": 4915,
+    "fixed_git": {
+      "blob": "6c5c17ce62b105de06086c49c541f72776a0cf76",
+      "commit": "73d8db04659bb8df13aada7ab6f213bc08a90d66",
+      "mode": "100644",
+      "repository_relative_path": "experiments/multimodal_output_portfolio/positive_drift_kernel_v1/source/positive_kernel.py"
+    },
+    "id": "POSITIVE_KERNEL",
+    "line_count": 113,
+    "path": "/workspace/scratch/29c21622cfa1/hepta-private-ci/experiments/multimodal_output_portfolio/positive_drift_kernel_v1/source/positive_kernel.py",
+    "semantic_read_scope": "full",
+    "sha256": "656f6d48c3722a428f86f049cae154896a03ec588adf9e6255f5bc8e454cd0d8"
+  },
+  "certificates_kept_on_host": [
+    "Gaussian integration and derivative/domain enclosures",
+    "exact fees and units",
+    "Gaussian proxy/model-difference budget",
+    "finite-horizon complete-state kernel certificates",
+    "fixed policy raw-log normalization and strict action-CE intervals"
+  ],
+  "equations": {
+    "energy": "q[j]+h*(-nu*tanh(a[i])^2-b[j]*a[i])",
+    "hard_score": "min_i max_j energy[i,j]",
+    "output": "raw_root-h*cost_rate",
+    "root": "(1+h*rho)*y+h*kappa*y^3=score",
+    "soft_score": "-tau_a*log(sum_i exp(-tau_b*log(sum_j exp(energy[i,j]/tau_b))/tau_a)) using shifted forms",
+    "soft_temperature_a": "h^2/(100*log(a_count))",
+    "soft_temperature_b": "h^2/(100*log(b_count))"
+  },
+  "execution_authorized_by_this_design": false,
+  "hard_tie": {
+    "derivative": "saved selector branch q derivative only; does not claim all directional derivatives or a real winner certificate",
+    "rule": "first numeric-equal max in each row, then first numeric-equal minimum row; no isclose"
+  },
+  "intent": "Compute one fixed scalar finite drift game from supplied q, not integration or a hard-output graph.",
+  "model_target_media_encoder_operations": 0,
+  "new_bounded_domain": {
+    "absolute_a_b_max": "8",
+    "absolute_q_max": "4",
+    "h": [
+      "2^-16",
+      "1"
+    ],
+    "nu_rho_kappa_cost_rate": [
+      "0",
+      "8"
+    ],
+    "root_bracket": [
+      "-4",
+      "4"
+    ],
+    "scope": "new profile subset, not a relaxation or full implementation of all old Python inputs"
+  },
+  "new_profile": "ndu.native-positive-table.scalar.f64.v1.proposed",
+  "numeric_identity": {
+    "HIA_float_kernel": false,
+    "Q24_Q32_substitution": false,
+    "candidate_import_or_execution": false,
+    "finite_domain": "all inputs finite; preserve signed zero",
+    "h": "fixed exact F64 model word, no microsecond quantization",
+    "implicit_derivative_scope": "real finite mapping evaluated at returned F64 roots; not IEEE program AD",
+    "word_format": "IEEE754 binary64 little-endian artifacts; 16-lowercase-hex scalars in control"
+  },
+  "resources_proposed_not_measured": {
+    "archive_cap_bytes": 67108864,
+    "normal_cpus": 1,
+    "normal_memory_bytes": 268435456,
+    "normal_stdout_stderr_caps_each_bytes": 1048576,
+    "normal_wall_seconds": 90,
+    "success_under_budget_proved": false,
+    "worker_AS_bytes": 134217728,
+    "worker_CPU_soft_hard_seconds": [
+      20,
+      25
+    ],
+    "worker_wall_seconds": 30
+  },
+  "root_method": {
+    "iterations": 64,
+    "midpoint_update": "same declared reference update and final midpoint",
+    "ordinary_F64_residual_is_real_interval_certificate": false,
+    "raw_root_retained_directly": true,
+    "reject_outside_fixed_bracket": true
+  },
+  "schema": "ndu.positive-table.native-port.design.v1",
+  "shape": {
+    "a": [
+      "a_count"
+    ],
+    "a_count": [
+      2,
+      257
+    ],
+    "b": [
+      "b_count"
+    ],
+    "b_count": [
+      2,
+      129
+    ],
+    "matrix_order": "row-major [a_index,b_index]",
+    "noise_dimension": 1,
+    "q": [
+      "b_count"
+    ],
+    "spatial_dimension": 1
+  },
+  "source_and_request_bindings": [
+    "protocol/source/binary/compiler/profile manifest digests",
+    "operation/generation/idempotency key/host scope",
+    "all original array lengths/SHA/layout",
+    "upstream q-producer and law identity",
+    "fixed control-domain identity",
+    "fee policy identity",
+    "explicit optional integration certificate identity (absence does not become zero error)"
+  ],
+  "status": "DESIGN_ONLY_NOT_IMPLEMENTED_OR_EXECUTED",
+  "sum_and_math_contract": {
+    "Rust_sum_equals_Python_fsum_assumed": false,
+    "compiler_target_libm_FMA_policy_must_be_bound": true,
+    "silent_post_normalization": false,
+    "soft_underflow_zero": "retain and report, not a strict positive real-mass certificate",
+    "summation_order_must_be_frozen": true
+  },
+  "wire": {
+    "VJP_per_handle": 1,
+    "automatic_retry": false,
+    "commands": [
+      "HELLO",
+      "TABLE_FORWARD",
+      "TABLE_VJP_Q",
+      "QUIT"
+    ],
+    "control_line_cap_bytes": 32768,
+    "forward_cap": 8,
+    "new_namespace_required": true,
+    "old_scalar_multinoise_Learned22_tag_accepted": false,
+    "private_primal_handle_cap": 8,
+    "same_session_and_request_binding": true,
+    "session_command_cap": 32
+  }
+}

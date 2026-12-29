@@ -1,0 +1,21 @@
+--- our_frozen/ACTUAL_RECEIPT.json
++++ concurrent/ACTUAL_RECEIPT.json
+@@ -1,13 +1,8 @@
+ {
+-  "archive": {
+-    "bytes": 2955183,
+-    "sha256": "634431c9a4a5bd48213db6bdae48a8cdee2e835ecc552d41fae798283867aa31"
+-  },
+-  "archive_error": null,
+   "automatic_retries": 0,
+-  "passed": true,
+-  "science_status": {
+-    "bytes": 714,
+-    "sha256": "87adf755ef2db1355f9c25d56fe7714c02f6a0a6db315502fc38ac962ee6a2d0"
+-  }
++  "message": "Fixed local disk admission",
++  "passed": false,
++  "scientific_success_not_asserted": true,
++  "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/93254713cb3c/hepta-private-ci/experiments/multimodal_output_portfolio/full_ndu_pullback_20261227/source/run_once.py\", line 216, in <module>\n    main()\n  File \"/workspace/scratch/93254713cb3c/hepta-private-ci/experiments/multimodal_output_portfolio/full_ndu_pullback_20261227/source/run_once.py\", line 126, in main\n    raise ValueError(\"Fixed local disk admission\")\nValueError: Fixed local disk admission\n",
++  "type": "ValueError"
+ }

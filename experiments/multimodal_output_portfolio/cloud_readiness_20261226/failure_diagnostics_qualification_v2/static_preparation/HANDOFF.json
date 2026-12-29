@@ -1,0 +1,166 @@
+{
+  "schema": "cloud-readiness-offline26.static-handoff.v2",
+  "state": "STATIC_PREPARATION_PASSED_QUALIFICATION_NOT_RUN",
+  "source": {
+    "packet_blob": "0b0a2aa11d0ceb5d4becd5bb7447b66659eb3ddc",
+    "bytes": 899102,
+    "sha256": "73e6ea28bdfa14d0cb41540c8bf0464ca7933025772e86f3bc43b429eb392bad",
+    "manifest_sha256": "bc0ae266899e4fc0620577a4d0a5bc9e9b651a2a409eb36218e94393f96f9f27",
+    "executor_manifest_sha256": "d20d96fc4a589ee2c8dee10eb7d8f730f6898f52f6ba95c8228069e97ce41945",
+    "members": 54,
+    "source_path": "/home/qian-qi/work/ndu-cloud-readiness-offline26-29c21622-20261226-v2/source",
+    "git_prefix": "experiments/multimodal_output_portfolio/cloud_readiness_20261226/failure_diagnostics_qualification_v2"
+  },
+  "retention_revision": {
+    "old_packet": "a4a912c03a4e7980d8573e7fd5a119bd106da9d6",
+    "old45_preserved_verbatim": true,
+    "all4_overlays_unchanged": true,
+    "assertions_26_unchanged": true,
+    "new_driver": "executor/qualified_driver.py",
+    "raw_before_inspection": true,
+    "success_raw_rows": 64,
+    "cases_executed": 0
+  },
+  "actual_static": {
+    "job_id": "1a2b2230c81-d253-2f16f",
+    "request_blob": "70bd4bbcfdc9d892702ad1d96483ff06a25d99ee",
+    "state": "succeeded",
+    "exit_code": 0,
+    "output_complete": true,
+    "output_durable": true,
+    "stdout_bytes": 828,
+    "stderr_bytes": 0,
+    "ast_compiled_python_files": 21,
+    "source_files": 54,
+    "wall_seconds": 0.4954881579615176,
+    "models": 0,
+    "qualification_cases": 0,
+    "provider_calls": 0,
+    "network_calls": 0,
+    "installed_changes": 0
+  },
+  "archive": {
+    "bytes": 441816,
+    "sha256": "8931306f4fa3fd4382f8534e328c178034ba0e1c5f54f85ae7d2823c5554b48f",
+    "git_blob_sha1": "4e0b256a6bf9ff5835b0341477b3e73456d742f5",
+    "base64_full_fetch_roundtrip": true,
+    "chunk_count": 7,
+    "final_eof": true,
+    "path": "/home/qian-qi/work/ndu-cloud-readiness-offline26-29c21622-20261226-v2.static.original.zip",
+    "members": 57,
+    "transport_blob": "64acf4dad7d5f2f4d9aa38b0ae85d9ec701386ee"
+  },
+  "future_start_template_only": {
+    "host": "rog",
+    "executable": "/usr/bin/python3.14",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "/home/qian-qi/work/ndu-cloud-readiness-offline26-29c21622-20261226-v2/source/executor/execute_offline_once.py",
+      "--source",
+      "/home/qian-qi/work/ndu-cloud-readiness-offline26-29c21622-20261226-v2/source",
+      "--publication",
+      "/home/qian-qi/work/ndu-cloud-readiness-offline26-29c21622-20261226-v2/ROOT_ACTUAL_PUBLICATION.json",
+      "--output",
+      "/home/qian-qi/work/ndu-cloud-readiness-offline26-29c21622-20261226-v2/first_offline_qualification_v2"
+    ],
+    "cwd": "/home/qian-qi/work/ndu-cloud-readiness-offline26-29c21622-20261226-v2",
+    "env": {
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "idempotency_key": "ndu-cloud-readiness-offline26-29c21622-20261226-v2",
+    "timeout_seconds": 90,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 268435456,
+    "nice": 15
+  },
+  "publication_contract": "PUBLICATION_CONTRACT.json",
+  "publication_files": [
+    {
+      "name": "STATIC_START.original.json",
+      "git_path": "experiments/multimodal_output_portfolio/cloud_readiness_20261226/failure_diagnostics_qualification_v2/static_preparation/STATIC_START.original.json",
+      "bytes": 7602,
+      "sha256": "13509b9883cd4f9166aace2b7a2bf07ec4bb33420abaa7af647a90143e8bfc15"
+    },
+    {
+      "name": "STATIC_STATUS.original.json",
+      "git_path": "experiments/multimodal_output_portfolio/cloud_readiness_20261226/failure_diagnostics_qualification_v2/static_preparation/STATIC_STATUS.original.json",
+      "bytes": 730,
+      "sha256": "31e14a5c9732b6baf6f0aef06a77b80d11ba11b6f6bac3d814fed6935d1a841a"
+    },
+    {
+      "name": "STATIC_LOGS.original.json",
+      "git_path": "experiments/multimodal_output_portfolio/cloud_readiness_20261226/failure_diagnostics_qualification_v2/static_preparation/STATIC_LOGS.original.json",
+      "bytes": 2857,
+      "sha256": "6a224d96773e6f5a270f33df2b7c686e2415a34ea8a418fb0300a1e3d3749043"
+    },
+    {
+      "name": "STATIC_RESULT.json",
+      "git_path": "experiments/multimodal_output_portfolio/cloud_readiness_20261226/failure_diagnostics_qualification_v2/static_preparation/STATIC_RESULT.json",
+      "bytes": 5716,
+      "sha256": "05baff33c9acd628ede9fbb3f578e1a7c30f537123fe440d0fa84cfc225b7c79"
+    },
+    {
+      "name": "STATIC_FILE_MANIFEST.json",
+      "git_path": "experiments/multimodal_output_portfolio/cloud_readiness_20261226/failure_diagnostics_qualification_v2/static_preparation/STATIC_FILE_MANIFEST.json",
+      "bytes": 10363,
+      "sha256": "1d4e6ed3ee99dcbf62f45cb06b74c8d8d7e9b7dec1d3060e20965f3b6bea72d5"
+    },
+    {
+      "name": "STATIC_RECEIPT.json",
+      "git_path": "experiments/multimodal_output_portfolio/cloud_readiness_20261226/failure_diagnostics_qualification_v2/static_preparation/STATIC_RECEIPT.json",
+      "bytes": 892,
+      "sha256": "c9fe9324366efc6f257eb84c147fc9c97d1868cddaff8963cd735abace31862d"
+    },
+    {
+      "name": "STATIC_CONTROL_READBACK.json",
+      "git_path": "experiments/multimodal_output_portfolio/cloud_readiness_20261226/failure_diagnostics_qualification_v2/static_preparation/STATIC_CONTROL_READBACK.json",
+      "bytes": 609,
+      "sha256": "0699ca84ccf9889ffd055c982a338e3e2559bfc88a4db8be9ed38c6c26f57838"
+    },
+    {
+      "name": "SOURCE_HANDOFF_CHECK.json",
+      "git_path": "experiments/multimodal_output_portfolio/cloud_readiness_20261226/failure_diagnostics_qualification_v2/static_preparation/SOURCE_HANDOFF_CHECK.json",
+      "bytes": 499,
+      "sha256": "b12dd7f1becbc1592522bd375b9a0dfa5c41bb7b7d8e501910d6cc9bfb20eb64"
+    },
+    {
+      "name": "QUALIFICATION_REQUEST.template.json",
+      "git_path": "experiments/multimodal_output_portfolio/cloud_readiness_20261226/failure_diagnostics_qualification_v2/static_preparation/QUALIFICATION_REQUEST.template.json",
+      "bytes": 881,
+      "sha256": "55f670ab8c75a68d062fde0d638ff79d6c12b8aa02411e3aa94b28bac6e9d24d"
+    },
+    {
+      "name": "PUBLICATION_CONTRACT.json",
+      "git_path": "experiments/multimodal_output_portfolio/cloud_readiness_20261226/failure_diagnostics_qualification_v2/static_preparation/PUBLICATION_CONTRACT.json",
+      "bytes": 23491,
+      "sha256": "9b5e901768d0719cfc3e704297391e55cc959a04a71ce5ff5537d2c99e6a4d2f"
+    },
+    {
+      "name": "STATIC_REQUEST_LOCATOR.json",
+      "git_path": "experiments/multimodal_output_portfolio/cloud_readiness_20261226/failure_diagnostics_qualification_v2/static_preparation/STATIC_REQUEST_LOCATOR.json",
+      "bytes": 327,
+      "sha256": "346cf0ca433ffc4332df1cdede7ffbc1db8c9fdd7f67855b84e77b9310f61d29"
+    },
+    {
+      "name": "STATIC_ARCHIVE_TRANSFER.json",
+      "git_path": "experiments/multimodal_output_portfolio/cloud_readiness_20261226/failure_diagnostics_qualification_v2/static_preparation/STATIC_ARCHIVE_TRANSFER.json",
+      "bytes": 2668,
+      "sha256": "b0010f7384eaaceb253b23e379a549e937a4a30da4cc247c52e600c228fc60e6"
+    }
+  ],
+  "extra_binary_publication": {
+    "git_path": "experiments/multimodal_output_portfolio/cloud_readiness_20261226/failure_diagnostics_qualification_v2/static_preparation/static.original.zip",
+    "git_blob_sha1": "4e0b256a6bf9ff5835b0341477b3e73456d742f5",
+    "bytes": 441816,
+    "sha256": "8931306f4fa3fd4382f8534e328c178034ba0e1c5f54f85ae7d2823c5554b48f"
+  },
+  "extra_request_publication": {
+    "git_path": "experiments/multimodal_output_portfolio/cloud_readiness_20261226/failure_diagnostics_qualification_v2/static_preparation/STATIC_REQUEST.original.json",
+    "git_blob_sha1": "70bd4bbcfdc9d892702ad1d96483ff06a25d99ee",
+    "bytes": 976605,
+    "sha256": "12519ff18209f9c986fb99a64327f0525c2f00e3d7570ff5da013b4bed526738"
+  },
+  "scope": "Only source write/AST/compile-only and archival have occurred. Qualification, actual provider diagnosis, new release and account verification have not occurred. Root owns publication/ref and first 26-case execution."
+}

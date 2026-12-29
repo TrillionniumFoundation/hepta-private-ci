@@ -1,0 +1,22 @@
+--- v3/prepare_binding.py
++++ v4/prepare_binding.py
+@@ -20,8 +20,8 @@
+ ROOT = Path(__file__).resolve().parent.parent
+ READER_MF = 'f1e11b87bf4ecd6310e7ef810b4519211ab19221a8177b967104dab3612bf31a'
+ MAX_DOCUMENT = 8 << 20
+-RECOVERY_ROOT = Path('/workspace/scratch/29c21622cfa1/runtime_hia_q13_page_transport_recovery_v1')
+-RECOVERY_SOURCE_SHA = '9500eb6cd35c8885bab60c29973b23d966b0ac94f96fb3cd3a74bc230b82f56e'
++RECOVERY_ROOT = Path('/workspace/scratch/29c21622cfa1/runtime_hia_q13_page_transport_recovery_v2')
++RECOVERY_SOURCE_SHA = 'c1465b0861b5679d36ffdf811852b283018fab83554f17c90aa1c449015dd21c'
+ 
+ 
+ def require(ok, message):
+@@ -302,7 +302,7 @@
+     binding_pin = write(output / 'ROOT_BINDING.json', jb(binding))
+     write(output / 'TRANSPORT_METADATA_CHECKS.json', jb(transports))
+     write(output / 'ANALYSIS_IMPORTS.json', jb(imported))
+-    write(output / 'RESULT.json', jb({'schema': 'q13.explicit-final-binding-preparation.v3-read-attempt-history',
++    write(output / 'RESULT.json', jb({'schema': 'q13.explicit-final-binding-preparation.v4-read-attempt-history',
+           'passed_metadata_preparation': True, 'binding': binding_pin, 'batches': 24, 'artifacts': 96,
+           'analysis_imports': len(imported), 'candidate_imports': 0, 'complete_reader_executions': 0,
+           'new_H_Core_native_SMT_model_calls': 0, 'scientific_words_or_edges_audited': False,

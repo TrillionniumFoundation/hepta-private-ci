@@ -1,0 +1,78 @@
+{
+  "schema": "ndu.active-mask.execution-plan.v1",
+  "profile": "ndu.local-raw-flow.real-active-mask.qualification.v1",
+  "normal_key": "ndu-active-mask-fixed76-29c21622-v1",
+  "source_root": "/home/qian-qi/work/ndu-active-mask-fixed76-29c21622-v1/source_package",
+  "output_root": "/home/qian-qi/work/ndu-active-mask-fixed76-29c21622-v1/first_qualification_v1",
+  "resource_contract": {
+    "wall_seconds": {
+      "math": 3600,
+      "close": 600,
+      "absolute_total": 4200
+    },
+    "cpu_soft_hard": [
+      3900,
+      4200
+    ],
+    "address_space_bytes": 3221225472,
+    "cpu_quota_percent": 100,
+    "typed_evidence_bytes": 12884901888,
+    "unique_raw_blob_bytes": 12348030976,
+    "archive_bytes": 13958643712,
+    "control_metadata_bytes": 33554432,
+    "source_packet_bytes": 33554432,
+    "one_file_bytes": 67108864,
+    "max_entries": 8192,
+    "max_files": 100000,
+    "projected_node_bytes_per_graph": 2097152,
+    "graph_pool_word_bytes": 33554432,
+    "graph_parts": 8,
+    "graph_dense_instances": 128,
+    "graph_stencil_instances": 16,
+    "graph_dense_scalar_words": 1048576,
+    "successful_capture_bound": 4096,
+    "all_stencil_node_bytes": 67108864,
+    "all_skeleton_node_bytes": 8589934592,
+    "free_disk_before_entry": 34359738368,
+    "max_log_bytes_per_stream": 8388608,
+    "reader": {
+      "wall_seconds": 3600,
+      "cpu_soft_hard": [
+        3300,
+        3500
+      ],
+      "address_space_bytes": 3221225472,
+      "output_bytes": 134217728,
+      "retained_projection_heap_bytes": 536870912,
+      "retained_projection_nodes": 2097152
+    },
+    "limits_not_measured_consumption": true,
+    "no_automatic_retry": true,
+    "cloud_artifact_32_or_96MiB_admitted": false,
+    "actual_bindings_must_be_root_filled": true
+  },
+  "science_normal": {
+    "host": "rog",
+    "executable": "/usr/bin/python3.14",
+    "args": [],
+    "cwd": "/home/qian-qi/work/ndu-active-mask-fixed76-29c21622-v1",
+    "env": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    },
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 3221225472,
+    "nice": 15,
+    "timeout_seconds": 4500,
+    "idempotency_key": "ndu-active-mask-fixed76-29c21622-v1"
+  },
+  "source_only": true,
+  "scientific_execution": null,
+  "root_binding_sha256": null,
+  "source_manifest_sha256": null,
+  "publication_commit": null,
+  "preflight_actual": null,
+  "independent_saved_readback": null,
+  "source_assembly_required_after_offline_authoring": true
+}

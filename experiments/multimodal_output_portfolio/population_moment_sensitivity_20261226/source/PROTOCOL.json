@@ -1,0 +1,63 @@
+{
+  "schema": "ndu.population-sensitivity.protocol.v1",
+  "role": "fixed_exact_mathematical_verification",
+  "root": "/home/qian-qi/HeptaRuntimeTasks/ndu-population-sensitivity-20261226-v1",
+  "source_dir": "frozen_source",
+  "output_dir": "first_exact_q1",
+  "host": "desktop",
+  "executable": "/usr/bin/python3.12",
+  "flags": [
+    "-I",
+    "-S",
+    "-B"
+  ],
+  "groups": [
+    "Q1_nonuniform_nonlinear_polynomial",
+    "Q2_weight_state_continuation_fee_and_reverse",
+    "Q3_matrix_orientation_independent_polynomial",
+    "Q4_duration_storage_and_physical_units",
+    "Q5_two_atoms_rank_refusal",
+    "Q6_parameter_dependent_coordinate_transform",
+    "Q7_standardized_nonuniform_two_point"
+  ],
+  "expected": {
+    "moment_tangent_returns": 9,
+    "regression_attempts": 9,
+    "regression_returns": 8,
+    "independent_raw_polynomial_returns": 2,
+    "reverse_returns": 2,
+    "expected_rank_refusals": 1,
+    "group_returns": 7,
+    "operator_requests": 22,
+    "operator_returns": 21,
+    "operator_exceptions": 1,
+    "assertions": 56,
+    "successful_output_members": 63
+  },
+  "limits": {
+    "normal_wall_seconds": 45,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 536870912,
+    "nice": 15,
+    "child_cpu_soft_seconds": 8,
+    "child_cpu_hard_seconds": 10,
+    "child_address_space_bytes": 268435456,
+    "cooperative_seconds": 30,
+    "output_bytes": 4194304,
+    "fraction_bits": 4096,
+    "direct_wrapper_operations": 100000,
+    "reference_wrapper_operations": 100000,
+    "reference_max_degree": 16
+  },
+  "source_and_model_scope": {
+    "read_internal_exact_constants_only": true,
+    "new_Rust_tests": 0,
+    "bank_targets_eval": 0,
+    "model_codec_LP": 0,
+    "libm_exp_log_tanh": 0,
+    "production_adoption": false,
+    "git_ref_changes": 0
+  },
+  "retention": "Request before computation; completed return immediately written, fsync and full byte readback before assertions; failure prefix and errors retained; exact rational comparisons; no retries or tolerance changes",
+  "numerical_claim": "Different exact Fraction algebraic routes for fixed fixtures, not F64 differentiation or production certification"
+}

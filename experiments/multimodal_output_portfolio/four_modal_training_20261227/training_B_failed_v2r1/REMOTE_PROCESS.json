@@ -1,0 +1,44 @@
+{
+  "all_inputs_development": true,
+  "automatic_adoption": false,
+  "automatic_retry": false,
+  "error": {
+    "message": "Phase close failure remains scientific failure",
+    "setup": {
+      "complete_public_result_retained": false,
+      "environment": true,
+      "input_binding": true,
+      "native_copy": true,
+      "prior_A_admitted": true,
+      "publication": true,
+      "restored_without_replay": true,
+      "source": true,
+      "stage_phases_closed": false,
+      "study_returned": false
+    },
+    "traceback": "Traceback (most recent call last):\n  File \"/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/first_training_q1/control/source/research/mm4_stage_b.py\", line 132, in run\n    baseline = score_saved()\n  File \"/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/first_training_q1/control/source/research/mm4_stage_b.py\", line 79, in score_saved\n    released = table.TargetRelease(binding, cache.initial).release(rows, closed, recorder=rec)\n  File \"/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/first_training_q1/control/source/core/modal_finite_table.py\", line 172, in release\n    returned=recorder.call('modal.target_release',cost(),self.reader,\n        dict(self.binding,generation_seal=closed['identity'],generation_receipt=closed['receipt']))\n  File \"/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/first_training_q1/control/source/research/mm4_phase_control.py\", line 16, in call\n    return super().call(label,work,checked,*args,**kwargs)\n           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/first_training_q1/control/source/core/modal_recording.py\", line 82, in call\n    value = fn(*args, **kwargs)\n  File \"/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/first_training_q1/control/source/research/mm4_phase_control.py\", line 15, in checked\n    def checked(*a,**k):self._guard();return fn(*a,**k)\n                                             ~~^^^^^^^^\n  File \"/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/first_training_q1/control/source/research/mm4_target_cache.py\", line 66, in initial\n    value = self._reader(request)\n  File \"/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/first_training_q1/control/source/research/mm4_targets.py\", line 94, in __call__\n    raw = r.call('mm4.target.payload_source_read', cost(), file_read, pin, 32768)\n  File \"/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/first_training_q1/control/source/research/mm4_phase_control.py\", line 16, in call\n    return super().call(label,work,checked,*args,**kwargs)\n           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/first_training_q1/control/source/core/modal_recording.py\", line 82, in call\n    value = fn(*args, **kwargs)\n  File \"/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/first_training_q1/control/source/research/mm4_phase_control.py\", line 15, in checked\n    def checked(*a,**k):self._guard();return fn(*a,**k)\n                                             ~~^^^^^^^^\n  File \"/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/first_training_q1/control/source/research/mm4_inputs.py\", line 28, in file_read\n    return read(Path(pin['path']), cap, {k: pin[k] for k in ('bytes', 'sha256')})\n  File \"/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/first_training_q1/control/source/vendor/actor72_io.py\", line 97, in read\n    f, before = _open(path, cap)\n                ~~~~~^^^^^^^^^^^\n  File \"/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/first_training_q1/control/source/vendor/actor72_io.py\", line 86, in _open\n    f = p.open(\"rb\")\n  File \"/usr/lib/python3.14/pathlib/__init__.py\", line 772, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/private_after_A_R/02/private/targets/0.raw'\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/first_training_q1/control/source/runner/run_modal4.py\", line 128, in main\n    result = run(live, admitted_targets, prior, output=str(out), source_sha=args.source_manifest,\n        native_binding=native, publication=publication, work_seconds=remaining,\n        recovery_report=recovery, operator_release=operator_release)\n  File \"/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/first_training_q1/control/source/research/mm4_stage_b.py\", line 205, in run\n    coord.finish(error=failure, stage=stage)\n    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/first_training_q1/control/source/research/mm4_phase_control.py\", line 70, in finish\n    if failures:raise RuntimeError('Phase close failure remains scientific failure')\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: Phase close failure remains scientific failure\n",
+    "type": "RuntimeError"
+  },
+  "finalization_errors": [],
+  "max_rss_kib": 472820,
+  "new_encoder_compile_LP_FD_global_VJP": 0,
+  "normal_complete_durable_exit0_separately_required": true,
+  "setup": {
+    "complete_public_result_retained": false,
+    "environment": true,
+    "input_binding": true,
+    "native_copy": true,
+    "prior_A_admitted": true,
+    "publication": true,
+    "restored_without_replay": true,
+    "source": true,
+    "stage_phases_closed": false,
+    "study_returned": false
+  },
+  "stage": "B",
+  "status": "FAILED",
+  "system_cpu_seconds": 1.097935,
+  "user_cpu_seconds": 73.509759,
+  "wall_before_archive": 80.48925190907903,
+  "work_wall_seconds": 79.78874542890117
+}

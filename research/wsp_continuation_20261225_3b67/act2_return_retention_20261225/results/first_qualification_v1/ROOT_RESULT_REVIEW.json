@@ -1,0 +1,54 @@
+{
+  "schema": "hepta.act2.root-retained-result-review.v1",
+  "source_commit": "e93214e04f687248e248af26abb1f77cfabac672",
+  "source_manifest": "eaa316049b594d469ac1e2bd5d636fd6286b79f6bd78bdc4536f0993c55b8f5c",
+  "original_job_id": "1a2afe272cf-d253-2af45",
+  "actual_h_exit0_full_durable_retrieved_by_root": true,
+  "actual_h_status_matches_published_original": true,
+  "readonly_job_id": "1a2afe6ee40-d253-2afa2",
+  "readonly_job_actual_exit0_retrieved_by_root": true,
+  "root_review": {
+    "readback_source_full_read": true,
+    "all_sixteen_fault_outcomes_and_counts_inspected": true,
+    "aggregate_counts_recomputed_from_all_records": true,
+    "all_four_groups_full_pinned_bytes_and_original_hashes_verified": true,
+    "all_archive_bytes_received_in_contiguous_version_bound_chunks": true,
+    "original_zip_crc_and_nested_hashes_checked_by_saved_readback_code": true,
+    "root_did_not_execute_a_zip_parser_or_qualification": true
+  },
+  "actual_fixed_coverage": {
+    "total": {
+      "observed_returns": 46,
+      "complete_return_records": 43,
+      "accepted_returns": 33
+    },
+    "counts": {
+      "A_linear_intents": 15,
+      "A_linear_returns": 14,
+      "B_linear_intents": 9,
+      "B_linear_returns": 9,
+      "base_hook_returns": 16,
+      "head_intents": 16,
+      "head_returns": 7,
+      "tensor_serializations": 70
+    },
+    "cases": 16,
+    "virtual_intents": 56
+  },
+  "archives": [
+    {
+      "name": "first_qualification_v1.original.zip",
+      "bytes": 219564,
+      "sha256": "c4b0b2270036a3942b146fb6a868cdb0a74cd50ebc4e73b68bfd4e8d24963e30",
+      "git_blob": "369568de9cbd5b6115f058c82f5dd42e68f119de"
+    },
+    {
+      "name": "first_qualification_v1_readback.public.zip",
+      "bytes": 104168,
+      "sha256": "982ffe3926f6aa2f209082fbfba3788bfddf487479ddfe00e644b7fb28c95270",
+      "git_blob": "5887dbef6e14278677803ca9f1611a022ee981a3"
+    }
+  ],
+  "new_scientific_runs_by_root": 0,
+  "scope": "Sixteen frozen fake-return fixtures and preservation failure semantics; no actual Torch/model/HIA call, old72 replay, production coverage or throughput claim."
+}

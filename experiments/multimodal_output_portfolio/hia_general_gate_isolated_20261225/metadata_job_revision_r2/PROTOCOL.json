@@ -1,0 +1,131 @@
+{
+  "schema": "hepta.hia.isolated-u32-constant-shr.qualification-plan.v2",
+  "status": "SOURCE_ONLY_NOT_EXECUTED",
+  "base_repository": "TrillionniumFoundation/Hepta",
+  "base_commit": "efc25976cddc127aca6ec763aea404a723adc7e1",
+  "source_profile": "hia.safe-core.scalar-u32-constant-lshr.x86_64.v1",
+  "supplied_artifact_profile": "hia.safe-core.scalar-u32-constant-lshr.supplied-elf.x86_64.v1",
+  "service_or_worker_registration": false,
+  "prerequisites": {
+    "published_candidate_commit_and_manifest": true,
+    "separately_approved_source_checkout": true,
+    "actual_environment_lock": "MISSING; capture, independent readback and publication required before first scientific invocation",
+    "python": "Actual CPython implementation/version/executable SHA must be observed and fixed",
+    "z3_distribution": "4.15.4.0",
+    "z3_library_version": "4.15.4",
+    "linker": "actual GNU ld path/SHA/version output must be fixed",
+    "platform": "Linux x86_64 LP64; memfd sealing and own /proc mapping reads",
+    "selectors": "Require the original HEPTA_RUNTIME_JOB_ID; preserve and record it; reject every other HEPTA_* name before reading its value. Never unset a live owner.",
+    "host_auth": "No shared authentication or persistence guard changed",
+    "runtime_job_binding": "Metadata capture keeps its own before/after ID. Each later outer job and its child retain one identical current ID. The historical capture ID may differ; neither ID grants execution authority.",
+    "environment_lock_schema": "hia.isolated-shr.environment.v2"
+  },
+  "order": [
+    "separate source-only planned 16-case pure mapping check; root authorization required before execution",
+    "separate metadata-only environment capture and approval",
+    "complete upstream Git tracked-byte materialization plus two-file overlay",
+    "15 structural and 24 host refusals",
+    "7 admissions, 7 emits and 7 builds, each with internal re-emit",
+    "7 fresh supplied-byte proofs of 5 obligations each",
+    "3 object+ELF mutants must yield semantic final-obligation SAT; never loaded",
+    "7 fresh sealed/live image bindings and 1152 finite native calls",
+    "end identity, full originals/archive and actual exit; no retry"
+  ],
+  "positive_artifacts": [
+    "multiply_u64",
+    "shr_0",
+    "shr_1",
+    "shr_9",
+    "shr_16",
+    "shr_31",
+    "risk_budget_general"
+  ],
+  "native_counts": {
+    "mul": 64,
+    "shr": 80,
+    "general_clean": 504,
+    "general_dirty_high": 504,
+    "total": 1152
+  },
+  "general_original_matrix": {
+    "packet": "2aa8d43e595d06f0f27eb32549f2c81393c21463",
+    "valid": 480,
+    "invalid_probability": 16,
+    "invalid_fee": 8,
+    "host_refusals": 24,
+    "prior_posterior_calls_repeated": 0,
+    "half_profile_not_invoked": true
+  },
+  "independent_proofs": {
+    "positive": 7,
+    "obligations_per_positive": 5,
+    "negative": 3,
+    "negative_required": "Final refinement SAT with counterexample; unknown/decoder refusal do not substitute",
+    "timeout_ms_per_complete_validation": 15000,
+    "auto_partition_fallback": false,
+    "solver_replay": 0
+  },
+  "structural_refusals": {
+    "source_profile": 8,
+    "decoder": 7,
+    "total": 15
+  },
+  "resources": {
+    "nice": 15,
+    "affinity_cpus": 1,
+    "child_wall_seconds": 300,
+    "cooperative_seconds_from_child_entry": 290,
+    "outer_launch_wait_deadline_seconds": 360,
+    "child_cpu_soft_seconds": 280,
+    "child_cpu_hard_seconds": 290,
+    "child_as_bytes": 4294967296,
+    "child_fsize_bytes": 33554432,
+    "child_nofile": 128,
+    "child_core_bytes": 0,
+    "dependency_snapshot_max_bytes": 536870912,
+    "dependency_member_max_bytes": 67108864,
+    "science_retention_admission_bytes": 943718400,
+    "default_proof_reserve_bytes": 104857600,
+    "raw_archive_max_bytes": 1572864000,
+    "transport_zip_max_bytes": 1610612736,
+    "caller_recommended_wall_seconds": 420,
+    "caller_memory_bytes": 5368709120,
+    "disk_preflight_min_free_bytes": 4294967296,
+    "parent_io_hard_realtime_bound_claimed": false
+  },
+  "authority": {
+    "serialized_prior_receipts_authorize_native": false,
+    "fresh_semantic_and_live_binding_before_positive_call": true,
+    "root_owns_actual_authorization": true,
+    "install_modify_shared_runtime_profile_or_service": false,
+    "exp_implementation": false,
+    "hidden_posterior_is_visible_event_probability": false,
+    "law_calibration": false,
+    "full_ndu": false,
+    "full_f64": false
+  },
+  "static_checks_done": [
+    "Exact patch anchor uniqueness",
+    "Exact 2-file overlay reconstruction in JavaScript",
+    "Immutable upstream Git text reads and hashes",
+    "Official runtime 4e0225 job ID injection and native ID format read; no environment mutation in the revision"
+  ],
+  "not_done": [
+    "Python AST/compile",
+    "runtime imports",
+    "dependency materialization",
+    "successful environment capture (v1 first attempt failed before Git/Z3)",
+    "SMT",
+    "link",
+    "native"
+  ],
+  "failure_policy": "First failure and all available prefixes retained; proof unknown/refuted never permits a native call; no alternate output name or retry. Parent I/O and hard kill may leave an incomplete final record, never a claimed complete archive.",
+  "metadata_revision": {
+    "predecessor_source_manifest_sha256": "616f394b4f432b99a995b1a213ae7208b6cb0d605024279ac2ddcf257ed15e81",
+    "predecessor_publication_commit": "c2bf1203038394d70afa1b2cdbef83114a62dc55",
+    "first_metadata_job": "1a2b0463290-d253-2b7e0",
+    "first_metadata_exit_code": 1,
+    "mathematical_profile_overlay_counts_resources_changed": false,
+    "real_environment_lock_available": false
+  }
+}

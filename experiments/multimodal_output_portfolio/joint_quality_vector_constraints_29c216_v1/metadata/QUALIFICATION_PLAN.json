@@ -1,0 +1,357 @@
+{
+  "schema": "ndu.joint-quality-vector.algebra-plan.v1",
+  "status": "source-only; never executed",
+  "labels": [
+    "H_T",
+    "H_I",
+    "H_A",
+    "H_V"
+  ],
+  "rational_encoding": "integers or [numerator_string,denominator_string]; runner must explicitly form Fraction",
+  "groups": [
+    {
+      "id": "V01",
+      "kind": "gram",
+      "gram": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "rhs": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "analytic_expectation": {
+        "g_dot_d": 1,
+        "metric_norm_squared": 1,
+        "dependent_rows_allowed": true
+      }
+    },
+    {
+      "id": "V02",
+      "kind": "gram",
+      "gram": [
+        [
+          1,
+          -1,
+          0,
+          0,
+          0
+        ],
+        [
+          -1,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          -1,
+          0
+        ],
+        [
+          0,
+          0,
+          -1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "rhs": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "analytic_expectation": {
+        "metric_norm_squared": 0,
+        "scope": "current cone stationary only"
+      }
+    },
+    {
+      "id": "V03",
+      "kind": "gram",
+      "gram": [
+        [
+          5,
+          2,
+          -1,
+          2,
+          0
+        ],
+        [
+          2,
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          -1,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          2,
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "rhs": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "analytic_expectation": {
+        "multipliers": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "g_dot_d": 4,
+        "metric_norm_squared": 4
+      }
+    },
+    {
+      "id": "V04",
+      "kind": "gram_and_farkas",
+      "gram": [
+        [
+          1,
+          1,
+          -1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          -1,
+          0,
+          0
+        ],
+        [
+          -1,
+          -1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "rhs": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "witness": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "analytic_expectation": {
+        "weighted_normal_norm_squared": 0,
+        "rhs_contradiction": 2
+      }
+    },
+    {
+      "id": "V05",
+      "kind": "boundary_curvature",
+      "objective_slope_lower": 1,
+      "objective_remainder_bound": 0,
+      "first_quality": {
+        "slack_lower": 0,
+        "slope_lower": 0,
+        "directional_remainder_bound": 2
+      },
+      "remaining_three_quality_rows": "all zero",
+      "steps": [
+        [
+          "1",
+          "16"
+        ],
+        [
+          "1",
+          "32"
+        ],
+        [
+          "1",
+          "64"
+        ]
+      ],
+      "analytic_expectation": "no positive step meets generic sufficient quality bound"
+    },
+    {
+      "id": "V06",
+      "kind": "loose_slack_nonmonotone",
+      "objective_slope_lower": 1,
+      "objective_remainder_bound": 0,
+      "first_quality": {
+        "slack_lower": [
+          "-1",
+          "16"
+        ],
+        "slope_lower": 1,
+        "directional_remainder_bound": 0
+      },
+      "remaining_three_quality_rows": "all zero",
+      "steps": [
+        [
+          "1",
+          "8"
+        ],
+        [
+          "1",
+          "16"
+        ],
+        [
+          "1",
+          "32"
+        ]
+      ],
+      "analytic_expectation": {
+        "sufficient": [
+          true,
+          true,
+          false
+        ]
+      }
+    },
+    {
+      "id": "V07",
+      "kind": "actual_projection",
+      "t": [
+        "1",
+        "16"
+      ],
+      "nominal_direction": [
+        1,
+        1
+      ],
+      "realized_displacement": [
+        0,
+        [
+          "1",
+          "16"
+        ]
+      ],
+      "objective_gradient": [
+        0,
+        1
+      ],
+      "quality_gradient": [
+        1,
+        -1
+      ],
+      "analytic_expectation": {
+        "objective_linear_gain": [
+          "1",
+          "16"
+        ],
+        "quality_linear_slack": [
+          "-1",
+          "16"
+        ],
+        "reject": true
+      }
+    },
+    {
+      "id": "V08",
+      "kind": "contract_semantics",
+      "cases": [
+        "incomplete global history with complete new-key observation may admit new exploratory metadata",
+        "same-key UNKNOWN must reject",
+        "saved-word point or lower-only cannot enter strict actual-hard reference gate",
+        "missing actual source/runtime pin must reject"
+      ],
+      "actual_model_admission_implied": false
+    }
+  ],
+  "outer_not_implemented": true,
+  "future_fixed_limits": {
+    "wall_total_seconds": 60,
+    "math_seconds": 45,
+    "closing_seconds": 15,
+    "cpu_soft_seconds": 40,
+    "cpu_hard_seconds": 45,
+    "address_space_bytes": 268435456,
+    "raw_original_bytes": 25165824,
+    "zip_bytes": 26214400,
+    "minimum_free_disk_bytes": 67108864
+  },
+  "fixed_public_record_upper_bound": 128,
+  "compression_assumed": false,
+  "all_expected_relations_are_analytic_not_actual_results": true
+}

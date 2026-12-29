@@ -1,0 +1,18 @@
+{
+  "status": "SOURCE_PREPARATION_FAILED_BEFORE_CORE_WRITE",
+  "candidate_execution": 0,
+  "script": {
+    "path": "preparation/build_core_json.py",
+    "bytes": 7218,
+    "sha256": "9104ad83d8889c7b1cacc9c870307bbb726394c19e77cd33e9a6592e014bba83"
+  },
+  "tool_result": {
+    "chunk_id": "3fd2e5",
+    "wall_time_seconds": 2.8291e-05,
+    "exit_code": 1,
+    "original_token_count": 99,
+    "output": "Traceback (most recent call last):\n  File \"/workspace/scratch/29c21622cfa1/ndu_text_q13_hia_source_v1/preparation/build_core_json.py\", line 120, in <module>\n    main()\n  File \"/workspace/scratch/29c21622cfa1/ndu_text_q13_hia_source_v1/preparation/build_core_json.py\", line 29, in main\n    raise ValueError('exact upstream export-schema witness')\nValueError: exact upstream export-schema witness\n"
+  },
+  "cause": "local presentation file has one additional final LF; complete original GitHub structuredContent is 21980 bytes and has expected Git blob",
+  "repair": "independent builder v2 reads exact already-saved returned content; no network or Git command"
+}

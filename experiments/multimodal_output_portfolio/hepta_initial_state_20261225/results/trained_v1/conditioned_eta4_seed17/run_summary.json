@@ -1,0 +1,57 @@
+{
+  "profile": "full-law-qvi-inpainting-token-study-v1",
+  "arm": "conditioned",
+  "eta": 4.0,
+  "seed": 17,
+  "updates": 240,
+  "model_fit_rows": 512,
+  "training_forward_examples": 122880,
+  "training_qvi_tick_examples": 7864320,
+  "parameter_count": 827,
+  "optimizer_seconds": 341.140123442,
+  "exports": {
+    "critic_fit": {
+      "rows": 512,
+      "wall_seconds": 1.2087573769999835,
+      "maximum_mass_error": 2.6645352591003757e-15,
+      "expected_first_passage_events": 2458.741694436888,
+      "qvi_tick_examples": 32768,
+      "artifact_bytes": 9885676,
+      "artifact_sha256": "efaeae0c5be00df76cdfa652d696c5ad2a5d28195584d5922ca3fd7bdd0cf74e"
+    },
+    "validation": {
+      "rows": 256,
+      "wall_seconds": 0.6113662610000574,
+      "maximum_mass_error": 2.4424906541753444e-15,
+      "expected_first_passage_events": 1221.9126148516655,
+      "qvi_tick_examples": 16384,
+      "artifact_bytes": 4944955,
+      "artifact_sha256": "edbf50122f278232c42d3dae6f7b820b81d2df86bd352dc28952a873488d256e"
+    }
+  },
+  "wall_seconds_before_manifest": 348.00130471400007,
+  "checkpoint_sha256": "cce107c934a3b4155b23526a887cd1ae164547e07b3626d0364b002a6e7abd7d",
+  "inputs_sha256": "da44c1aef01f0c1461c572e634a1a13dc798b0384eefb03e1511e4ff6773a40f",
+  "teacher_sha256": "5b796d072b9b80a4e317132f229344f880b45e9982a4f96290caa2df3f2098de",
+  "source_sha256": {
+    "qvi_batch.py": "40bb9a0d9de91a45b35a3cefd34e43e1b31c93cf9036fe9a6a2bbbad7331c7ca",
+    "joint_model.py": "2af94dc4a8845e6a8f2286f9dcb8f8060022b152f9c80f30350eb37361290a7f",
+    "verify_joint_model.py": "fb3345ead1beaaf4e9b3e8591728fa61f0a848786b3acea6ea9ca4a3592aef2e",
+    "train_qvi_study.py": "6c540f5389a846497da026f9639238354eb66573094314be04f1fae8cf4bfb16",
+    "TRAINING_PROTOCOL.json": "500056b24eca1ab225f2806ce83d75c2a65adec69931bbda8c671bc92af488f2"
+  },
+  "environment": {
+    "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+    "numpy": "2.4.6",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "cpu_count": 2,
+    "affinity_count": 2,
+    "thread_variables": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    }
+  },
+  "confirmation_forward_examples": 0,
+  "confirmation_metrics_computed": false
+}

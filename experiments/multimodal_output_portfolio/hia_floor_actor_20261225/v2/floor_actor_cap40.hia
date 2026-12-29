@@ -1,0 +1,53 @@
+hia-asm.v1 hepta.hia.program.v6 floor_actor_cap40_p14_1_1_sentinel_v2
+exports(floor_actor)
+fn floor_actor(code:u8) -> (u32) effects() entry(entry)
+block entry(code:u8)
+  z8:u8 = const() {"value":0}
+  fourteen:u8 = const() {"value":14}
+  fifteen:u8 = const() {"value":15}
+  sixteen:u8 = const() {"value":16}
+  thirtytwo:u8 = const() {"value":32}
+  fortyeight:u8 = const() {"value":48}
+  sixtyfour:u8 = const() {"value":64}
+  onetwentyeight:u8 = const() {"value":128}
+  oneninetytwo:u8 = const() {"value":192}
+  z32:u32 = const() {"value":0}
+  one:u32 = const() {"value":1}
+  two:u32 = const() {"value":2}
+  four:u32 = const() {"value":4}
+  remainder3:u32 = const() {"value":48}
+  remainder21:u32 = const() {"value":336}
+  emit3:u32 = const() {"value":1024}
+  emit21:u32 = const() {"value":1312}
+  emit39:u32 = const() {"value":1600}
+  invalid:u32 = const() {"value":4294967295}
+  bucket:u8 = bit.and(code,fifteen)
+  hmask:u8 = bit.and(code,fortyeight)
+  bmask:u8 = bit.and(code,oneninetytwo)
+  hvalid:bool = compare.lt(hmask,fortyeight)
+  terminal:bool = compare.eq(hmask,z8)
+  h1:bool = compare.eq(hmask,sixteen)
+  h2:bool = compare.eq(hmask,thirtytwo)
+  bvalid:bool = compare.ne(bmask,z8)
+  b3:bool = compare.eq(bmask,sixtyfour)
+  b21:bool = compare.eq(bmask,onetwentyeight)
+  b39:bool = compare.eq(bmask,oneninetytwo)
+  one_reserved:bool = bool.and(h1,b21)
+  has_refine:bool = bool.or(one_reserved,b39)
+  reserve:bool = bool.or(terminal,has_refine)
+  typed_budget:bool = bool.and(hvalid,bvalid)
+  valid:bool = bool.and(typed_budget,reserve)
+  emit_bucket:bool = compare.lt(bucket,fourteen)
+  is_emit:bool = bool.or(terminal,emit_bucket)
+  is_b:bool = compare.eq(bucket,fifteen)
+  action:u32 = select(is_b,two,one)
+  next_h_field:u32 = select(h2,four,z32)
+  refine_budget:u32 = select(b21,remainder3,remainder21)
+  refine_prefix:u32 = int.add.wrap(refine_budget,next_h_field)
+  refine_word:u32 = int.add.wrap(refine_prefix,action)
+  emit_large:u32 = select(b21,emit21,emit39)
+  emit_word:u32 = select(b3,emit3,emit_large)
+  answer:u32 = select(is_emit,emit_word,refine_word)
+  checked_answer:u32 = select(valid,answer,invalid)
+  ret(checked_answer)
+end

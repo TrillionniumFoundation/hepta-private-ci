@@ -1,0 +1,116 @@
+{
+  "frozen_sources_modified": false,
+  "implementation_units": [
+    {
+      "must_change": [
+        "new request enum/profile, not ModelVariant::Learned22",
+        "new exact shapes and admitted domain"
+      ],
+      "new_APIs": [
+        "PositiveTableRequest::validate",
+        "ArrayRef::validate"
+      ],
+      "new_file": "positive_table_contract.rs",
+      "not_reused": [
+        "old model parameter-count admission",
+        "CPU/N7 or T4 environment identity"
+      ],
+      "reuse_pattern": [
+        "RUNTIME_REQUEST_TYPES"
+      ]
+    },
+    {
+      "must_change": [
+        "finite table energy/logsumexp, not a 2m stencil",
+        "retain raw roots and all actual array values"
+      ],
+      "new_APIs": [
+        "forward(&TableInput)->TablePrimal",
+        "vjp_q(&IssuedPrimal,soft_seed,hard_seed)->TableBars"
+      ],
+      "new_file": "positive_table.rs",
+      "reference": [
+        "POSITIVE_KERNEL"
+      ],
+      "reuse_pattern": [
+        "MULTINOISE_C0 for finite-result checks only"
+      ]
+    },
+    {
+      "must_change": [
+        "new namespace",
+        "artifact catalog rather than large inline arrays",
+        "bounded private context issuer"
+      ],
+      "new_APIs": [
+        "HELLO",
+        "TABLE_FORWARD",
+        "TABLE_VJP_Q",
+        "QUIT"
+      ],
+      "new_file": "positive_table_wire.rs",
+      "reuse_pattern": [
+        "MULTINOISE_WIRE"
+      ]
+    },
+    {
+      "must_change": [
+        "new explicit authority registration and artifact admission",
+        "do not weaken existing worker restriction"
+      ],
+      "new_APIs": [
+        "prepare_positive_table",
+        "execute_positive_table",
+        "join_positive_table_return"
+      ],
+      "new_file": "positive_table_runtime.rs",
+      "reuse_pattern": [
+        "RUNTIME_ENVELOPE",
+        "MAIN_EXECUTION_TYPES"
+      ]
+    },
+    {
+      "must_change": [
+        "new profile bounds and catalog schema",
+        "typed/full F64 readback and unknown/failed frontier semantics"
+      ],
+      "new_APIs": [
+        "admit_complete_positive_table_return"
+      ],
+      "new_file": "positive_table_readback.py",
+      "reuse_pattern": [
+        "B2_RECORDING",
+        "B2_ARCHIVE"
+      ]
+    },
+    {
+      "forbidden_shortcut": "u64 bit carrier does not implement floating arithmetic",
+      "missing": [
+        "F64 numeric profile",
+        "transcendentals/root and rounding semantics",
+        "actual arithmetic opcodes/lowering",
+        "tensor ABI and bounds",
+        "backend numerical qualification"
+      ],
+      "new_file": "hia_float_profile_and_lowering",
+      "status": "separate future work; no implementation or runtime endpoint claimed"
+    }
+  ],
+  "new_files_only": true,
+  "ordered_gates": [
+    "freeze new source/profile/domain",
+    "compile isolated real Rust without old source mutation",
+    "run finite synthetic qualification under separate explicit authorization",
+    "read all returns and archives",
+    "bind input q plus independent integration/error certificates",
+    "only then consider runtime registration or mathematical tree composition"
+  ],
+  "performed_gates": [
+    "local existing-source hashing",
+    "selected fixed-tree blob comparison",
+    "Python AST-only",
+    "document and contract writing"
+  ],
+  "schema": "ndu.hia-positive-native-port-plan.v1",
+  "status": "SOURCE_DESIGN_ONLY"
+}

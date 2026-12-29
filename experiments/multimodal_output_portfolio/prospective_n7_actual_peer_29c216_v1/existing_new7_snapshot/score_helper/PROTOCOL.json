@@ -1,0 +1,79 @@
+{
+  "schema": "ndu.modal4.n7.fixed-joint-Direct-hard-score.protocol.v1",
+  "scope": "Pure post-G/R/T scoring consumer. This module does not authorize or perform target release, source IO, model inference, training, candidate selection or S/T execution.",
+  "n7_source_manifest_sha256": "d9c3b7c7071398c870b1cf8c90916287e7274c9b516f395dd1562194d285956c",
+  "b2_source_manifest_sha256": "128951c08f6d2bb6d4127ec041bd16feb087842b118dd6054710c7884a126ec0",
+  "formula_sha256": "9ecfa5b5ba22e10ef2dd94f1c4b42f81d0b184220f2ee5bf9c11832ada94c8ae",
+  "candidates": [
+    "joint",
+    "direct"
+  ],
+  "episodes": [
+    "P17_01",
+    "P17_02",
+    "P17_03",
+    "P17_04",
+    "P37_101",
+    "P37_102",
+    "P37_103"
+  ],
+  "context_masses": [
+    "1/8",
+    "1/8",
+    "1/8",
+    "1/8",
+    "1/6",
+    "1/6",
+    "1/6"
+  ],
+  "cohort_binding_fields": [
+    "episode_id",
+    "participant_id",
+    "observation_identity",
+    "numerator",
+    "denominator"
+  ],
+  "score_row_signature": "score_row(name, row, targets, fees, adapter, recorder)",
+  "aggregate_signature": "aggregate(completed_by_episode, *, cohort_binding, recorder)",
+  "completed_shape": "completed_by_episode[episode_id][candidate] = complete qualified score_row return",
+  "joint": "24 original exact_reward bundles; original evaluate_row; four native C0, original current/terminal/root/critic fee positions; one root action CE and one external path CE",
+  "direct": "16 original exact_reward bundles; fixed static15 is primary; adapter must be None; no native or critic execution/cost",
+  "score_named_per_row": {
+    "joint": 222,
+    "direct": 144
+  },
+  "score_work_per_row": {
+    "joint": {
+      "decode": 96,
+      "visible_check": 96
+    },
+    "direct": {
+      "decode": 64,
+      "visible_check": 64
+    }
+  },
+  "aggregate_named": 34,
+  "aggregate_named_breakdown": {
+    "joint_recursive_NDU": 1,
+    "joint_external_CE": 1,
+    "joint_static_diagnostics": 16,
+    "direct_static_diagnostics": 16
+  },
+  "direct_main_reuses_fixed_static15_aggregate": true,
+  "total_score_named_excluding_target_release": 2596,
+  "total_decode": 1120,
+  "total_visible_check": 1120,
+  "native_LINEARIZE": 28,
+  "native_VJP": 0,
+  "native_worker_protocol_callbacks_separate": true,
+  "ce_implementation": "Original _ce on owned <f8 arrays shape (1,7); log masses = np.log(float(Fraction masses)); ETA=4.0",
+  "failure": "Full numerical returns and failed prefixes are retained. Whole-box failure halts this profile without altering bounds, driver, fees or checkpoint.",
+  "scope_limits": [
+    "ordinary binary64 log-CE, not a normalized real-law/IEEE interval validation",
+    "two-participant descriptive finite cohort, not IID/population guarantee",
+    "static diagnostics never become target-dependent inference choices",
+    "NDU and external CE are different functionals; primary cross-candidate metric is external CE",
+    "no after-target training, alignment, temperature search, automatic adoption or inference replay"
+  ],
+  "source_only_install_no_science": true
+}

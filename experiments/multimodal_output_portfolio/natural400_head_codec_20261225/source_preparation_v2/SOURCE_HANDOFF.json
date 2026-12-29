@@ -1,0 +1,97 @@
+{
+  "schema": "hepta.natural400.head-codec-doc-revision-handoff.v2",
+  "scope": "Documentation cap correction and identity propagation only; numerical qualification not executed.",
+  "prior_candidate": {
+    "blob": "3d08ec72fcf57f9368d520acd54456980dfa4ce2",
+    "source_manifest": "41de326c7049cc0a7a14040777b5117fa33258eb079bad4469aec57f6ae659bd",
+    "executor_manifest": "a4b02ef5f99e2e7531ac0eaf133d4869af1697908720d2d830b982cd897b0249",
+    "preserved": true
+  },
+  "candidate": {
+    "blob": "d9fbbcfee8d74ec8e5dda8492a8126e021d85092",
+    "bytes": 138476,
+    "sha256": "c3869d50ee224e5eb80b694241f91115075b15c03d0d3780d4f98b4382dea920",
+    "full_git_readback_equal": true,
+    "source_manifest": "4f116f10d8d2746d45f3fddd09c9528f66fcbcaf55b8f0d3914df608d7edb4d4",
+    "executor_manifest": "ce8c19aea774e9a2463dd9ec265e9e6bcf37d862b333cc832981a8572ae70b30"
+  },
+  "changes": [
+    {
+      "kind": "science",
+      "path": "RUN_FIRST_QUALIFICATION.md",
+      "before": {
+        "bytes": 4499,
+        "sha256": "42bb0b31cb289d183c10dc097e065d2bf8d384dc35d643d2439bcb71c49321e6"
+      },
+      "after": {
+        "bytes": 4499,
+        "sha256": "e534d0df473f374ee75091555581b4a70cafe591242749308225b1230df82220"
+      }
+    },
+    {
+      "kind": "science",
+      "path": "SOURCE_MANIFEST.json",
+      "before": {
+        "bytes": 2813,
+        "sha256": "41de326c7049cc0a7a14040777b5117fa33258eb079bad4469aec57f6ae659bd"
+      },
+      "after": {
+        "bytes": 2813,
+        "sha256": "4f116f10d8d2746d45f3fddd09c9528f66fcbcaf55b8f0d3914df608d7edb4d4"
+      }
+    },
+    {
+      "kind": "executor",
+      "path": "PLAN_FIXED.json",
+      "before": {
+        "bytes": 4553,
+        "sha256": "f664b5469e263c1ec088217ccc7bbc6ac8259f09e4ff3f0303acb1260f963cbd"
+      },
+      "after": {
+        "bytes": 4553,
+        "sha256": "52059468d55b140ac579b1f8dec9a7b33006aa3f5a48179b2cb54eb33ea6fb9a"
+      }
+    },
+    {
+      "kind": "executor",
+      "path": "EXECUTOR_MANIFEST.json",
+      "before": {
+        "bytes": 759,
+        "sha256": "a4b02ef5f99e2e7531ac0eaf133d4869af1697908720d2d830b982cd897b0249"
+      },
+      "after": {
+        "bytes": 759,
+        "sha256": "ce8c19aea774e9a2463dd9ec265e9e6bcf37d862b333cc832981a8572ae70b30"
+      }
+    }
+  ],
+  "unchanged": {
+    "python_files": 18,
+    "scientific_protocol": true,
+    "cases": 25,
+    "finite_difference_step": "2^-13",
+    "tolerances": "1e-8 + 2e-5 * max(abs(AD),abs(FD))",
+    "raw_payload_bytes": 100663296,
+    "science_zip_bytes": 100663296,
+    "outer_zip_bytes": 201326592
+  },
+  "static": {
+    "job_id": "1a2b0c09e01-d253-2c765",
+    "exit_code": 0,
+    "state": "succeeded",
+    "python_ast_compile_only": 18,
+    "files_verified": 26,
+    "wall_seconds": 0.06958507606759667,
+    "stdout_bytes": 300,
+    "stderr_bytes": 0,
+    "receipt_sha256": "8789f7461a7c7e78f1512348fc7cba9bcd2e7dce0869a647f18b941d51b76751",
+    "output_complete": true,
+    "output_durable": true,
+    "scientific_imports": 0,
+    "numeric_qualification_calls": 0,
+    "model_calls": 0,
+    "parameter_updates": 0
+  },
+  "note": "Source schemas and unused first-science request key remain unchanged because the scientific contract did not change and no scientific qualification has run for either head/media candidate. The new static process uses a distinct v2-doc key. The independent readout-to-head domain analysis is not a modification to this candidate.",
+  "git_prefix": "experiments/multimodal_output_portfolio/natural400_head_codec_20261225/source_preparation_v2"
+}

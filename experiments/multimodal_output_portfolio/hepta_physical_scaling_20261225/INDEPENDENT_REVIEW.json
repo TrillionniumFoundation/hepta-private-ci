@@ -1,0 +1,73 @@
+{
+  "checks": [
+    {
+      "detail": "Independent algebra gives8*(40+8+2)=400, lambda*dt=3/160, velocity[-3/5,3/5], relative drift[-11/10,1/10], right[3/2,27/2], left[23/2,47/2], kill25, internal stay11/16, lower83/160 and upper63/160. These use ideal real constants, not F64 overflow guarantees.",
+      "topic": "State and rates"
+    },
+    {
+      "detail": "Reset-boundary distance[1/4,13/20] gives base indices4 through12, complete support3 through14 inside0 through39. Real B3 weights sum1; column transitions conserve active+age+escape. Deposit uses newly updated boundary, matching source.",
+      "topic": "B3 and conservation"
+    },
+    {
+      "detail": "Nonnegative rates, endpoint stays and boundary convexity follow from the three dt bounds and h*(abs(mu)+lambda*span)<=2D. The proposed h_j/dt_j preserve these bounds. Widths400/912/2320 and fixed L/tau are correct.",
+      "topic": "General CFL and refinement"
+    },
+    {
+      "detail": "Legal a0=1 moves all mass to active in one shift, with probability L1 increment2 and total-active test difference1 at any dt. This rules out a finite full-domain generator for that fixed-dimensional update, not every different embedding or singular lower-dimensional limit.",
+      "topic": "Fixed queue obstruction"
+    },
+    {
+      "detail": "Remaining-age transport r_t=r_s gives integrated age derivative j0-r0. Active derivative -j0-jL+r0 plus escape jL cancels. The delayed-release expression and interior Taylor limit are correctly conditional on regularity and compatible boundary domains.",
+      "topic": "Age PDE and flux"
+    },
+    {
+      "detail": "Index shift multiplies each retained old waiting weight by exp(R*dt); release/enqueue endpoint factors are correct. K and step count scale h^-2 while active width h^-1, so naive age copyingh^-4 and ring plus active updateh^-3. No measured speedup or machine/adjoint qualification follows.",
+      "topic": "Ring identity/complexity"
+    },
+    {
+      "detail": "Constant continuations1 annihilate risk difference, and u<=1/(1+rho)<=20/21, proving unchanged h1 insertion fails constant local consistency. rho=dt*r and cubic=dt*k with symmetric weak innovation yield a-rV-kV^3-Az^2; outside dt*c adds-c. This is local consistency only.",
+      "topic": "NDU clock"
+    }
+  ],
+  "limitations": [
+    "No new model, array, solver, numerical qualification, benchmark or training execution.",
+    "No global existence/uniqueness, continuum convergence, machine-rounding or global adjoint theorem supplied.",
+    "Existing h1 finite profile remains valid on its original clock; the counterexample addresses an attempted unscaled continuous interpretation.",
+    "No new physical common noise or400x400 Brownian covariance is inferred from microscopic diffusion."
+  ],
+  "new_scientific_calls": 0,
+  "no_scientific_imports": true,
+  "primary_sources_opened": [
+    {
+      "checked_scope": "Original abstract/model include reset after refractory period; background only, not proof for this full Hepta system.",
+      "retrieval_ref": "turn562146137view0",
+      "url": "https://webhome.phy.duke.edu/~nb170/pdfs/brunel00JCNS.pdf"
+    },
+    {
+      "checked_scope": "Original title/DOI and equations1-9 describe a specific diffusion-jump/flux-shift model including an OU specialisation, not the moving two-boundary neural feedback with fixed delay considered here.",
+      "retrieval_ref": "turn562146137view1",
+      "url": "https://sites.math.duke.edu/~jliu/pdf/LWZZ_SIMA_2022.pdf"
+    }
+  ],
+  "prior_draft_read_sha256": "8d0a7707ea8ca243955da651cfe4a1f17849ac65109e21f8ae6f76cf705b6704",
+  "remaining_blocker_within_stated_scope": null,
+  "review_driven_clarification": {
+    "detail": "Scalar exp(R dt) recurrence now explicitly assumes the same release/arrival sequence. Full-feedback comparison must include -exp(R dt/2)*delta_a0 + exp(-R*(tau-dt/2))*delta_f plus arithmetic in epsilon_n, or establish a joint stability estimate. Pure W roundoff alone is not a full closed-loop bound.",
+    "section": "5",
+    "status": "closed_in_final_document"
+  },
+  "reviewed_document": {
+    "bytes": 11794,
+    "path": "/workspace/scratch/29c21622cfa1/hepta_physical_scaling/THEORY_ZH.md",
+    "sha256": "49ed1c6c380f99863a3a83746853452f83511b764d17b46258d0bc33b96f3bba"
+  },
+  "reviewer": "ndu_theory",
+  "source_commit": "42d4bcf2d86c7a6f4be0397cadf8d78051297750",
+  "source_identity": {
+    "observation_objective.py": "37dbacac032ef1645b145b89d03f6a759c5195300d435eddc5f4cb39fe862118",
+    "upstream/qvi_batch.py": "40bb9a0d9de91a45b35a3cefd34e43e1b31c93cf9036fe9a6a2bbbad7331c7ca",
+    "upstream/weighted_implicit_feedback.py": "12ac94cab9321c63c553d930e0962def3068386294599b066e7791bf96e7f4fd"
+  },
+  "status": "PASS within the explicitly stated ideal-real, conditional PDE, and local-consistency scope; ring feedback-error hypothesis clarified.",
+  "time_utc": "2026-12-25T19:48:28.424226+00:00"
+}

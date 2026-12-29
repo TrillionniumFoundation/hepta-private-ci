@@ -1,0 +1,82 @@
+{
+  "schema": "natural400.joint-one-update.source-handoff.v1",
+  "status": "Source candidate; static AST/compile passed; science unexecuted",
+  "root": "/home/qian-qi/work/ndu-natural400-joint-one-update-29c21622-20261226-v1",
+  "science_members": 53,
+  "executor_members": 6,
+  "science_manifest_sha256": "53bc2826bb9ed8f0eb13dd98e74acb7ce85742f6aebacc190cdf593186944141",
+  "executor_manifest_sha256": "194b123bad6d22fc4ddd85dd02d7d15e71e11f41ff12471d882b2a73cfa31ab2",
+  "actual_source_only_job": "1a2b1714464-d253-2dcc3",
+  "source_only_exit_code": 0,
+  "static_report": {
+    "bytes": 11679,
+    "sha256": "af9ad696c595569e5b508a4591497ee99ec5f668774cfd37f4acc9489f7a38fa",
+    "AST_count": 48,
+    "files": 59,
+    "task_imports": 0,
+    "bank_reads": 0
+  },
+  "initial_binding_sha256": "5516586bce8c6c27b1e13f283e8368c931e3500b63fd4b8aa063abe920ec9953",
+  "prior_unexecuted_packet": "91a152a23cab5e40b85e92ceaaa4e910bcb8f5c2",
+  "capture_selector_packet": "3da2a274d35cb3afe21443f7f4583dd1ca5800c9",
+  "prior_actual_pilot_failure_preserved": true,
+  "source_diff_paths": [
+    "science/CAPTURE_LIMIT_MINIMAL.patch",
+    "science/CAPTURE_LIMIT_REVISION.json",
+    "science/DERIVATION_AND_SCOPE_ZH.md",
+    "science/PROTOCOL.json",
+    "science/RUN_FIRST_TRAINING.md",
+    "science/SOURCE_MANIFEST.json",
+    "science/SOURCE_PROVENANCE.json",
+    "science/n4_return_pack.py",
+    "science/natural400_frozen_c.py",
+    "science/ntrain_qualification.py",
+    "execution/EXECUTOR_MANIFEST.json",
+    "execution/PLAN_FIXED.json"
+  ],
+  "source_diff_sha256": "2625306eb1f9efae8290415b02a36ed4307f5f2b92748a82df3f0bba00e3ae96",
+  "profile": "825327 parameters; one biased Gaussian proposal round; three fixed paid trials; frozen original C baseline and same-candidate static/dynamic reports; separate training checkpoint and risk-feasible deployment choice.",
+  "require_before_execution": [
+    "Complete root Git source/executor publication",
+    "Root acceptance of separate selector pure-name gate",
+    "Exact existing fullchain readonly audit, independent finalizer and original C gates",
+    "Normal resource admission; one stable key"
+  ],
+  "exact_future_operator_request": {
+    "host": "rog",
+    "executable": "/usr/bin/python3.14",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "/home/qian-qi/work/ndu-natural400-joint-one-update-29c21622-20261226-v1/frozen_source/execution/supervise.py",
+      "--commit",
+      "<actual published commit>",
+      "--executor-manifest",
+      "194b123bad6d22fc4ddd85dd02d7d15e71e11f41ff12471d882b2a73cfa31ab2",
+      "--publication",
+      "<actual complete Git publication receipt>",
+      "--output",
+      "/home/qian-qi/work/ndu-natural400-joint-one-update-29c21622-20261226-v1/first_training_v1",
+      "--bank-root",
+      "<same original bank root used by successful 47>"
+    ],
+    "cwd": "/home/qian-qi/work/ndu-natural400-joint-one-update-29c21622-20261226-v1",
+    "idempotency_key": "ndu-natural400-joint-one-update-first-29c21622-20261226-v1",
+    "timeout_seconds": 1920,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 4294967296,
+    "nice": 15
+  },
+  "scope": {
+    "baseline_recoveries": 0,
+    "bank_reads": 0,
+    "models": 0,
+    "gradients": 0,
+    "training": 0,
+    "hard_scores": 0,
+    "eval": 0,
+    "source_only": true
+  },
+  "metadata_note": "One JavaScript patch-assembly call refused a missing trailing newline before any remote action; unchanged materialized source and actual static success are retained."
+}

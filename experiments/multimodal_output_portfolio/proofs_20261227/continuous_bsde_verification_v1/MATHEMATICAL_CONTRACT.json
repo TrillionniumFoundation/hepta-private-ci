@@ -1,0 +1,102 @@
+{
+  "BSDE_assumptions": [
+    "g bounded Borel with |g|<=M",
+    "ell bounded by L",
+    "beta/kappa/nu bounded nonnegative, Borel and continuous in(x,a)",
+    "Coefficient dependence on unknown Y/Z is only the explicit driver expression",
+    "Unique class S-infinity times H2; no arbitrary unbounded-solution claim"
+  ],
+  "counterexample": "Borel argmax alone does not guarantee an admissible feedback SDE: b=a, sigma=0, all rewards zero, choose a*(x)=1{x=0}.",
+  "execution_counts": {
+    "candidate_imports": 0,
+    "codec": 0,
+    "git_writes": 0,
+    "models": 0,
+    "native": 0,
+    "normal_START": 0,
+    "numerical_experiments": 0,
+    "scientific_calls": 0,
+    "targets_read": 0
+  },
+  "forward_and_admissibility": [
+    "A nonempty compact metric space",
+    "Augmented natural Brownian filtration from each deterministic start",
+    "A-valued progressive controls, no future terminal data",
+    "b/sigma Borel, continuous in(x,a), bounded and uniformly Lipschitz in x",
+    "For restricted observation information, admissible class must be restricted and feedback must remain observable"
+  ],
+  "model": {
+    "Brownian_dimension": "m>=1",
+    "driver": "ell-beta*y-kappa*y^3-nu*sum_j tanh(z_j)^2",
+    "horizon": "finite T>0",
+    "preferences": "Same predetermined coefficient functions for all controls; no optimizing evaluator parameters across comparisons.",
+    "risk": "sum_{j=1}^m tanh(z_j)^2, fixed Brownian basis",
+    "state_dimension": "d>=1"
+  },
+  "not_claimed": [
+    "General DPP",
+    "General viscosity comparison or existence",
+    "Classical HJB solution existence",
+    "Hard codec smooth terminal",
+    "Optimal stopping/reflected BSDE/free boundary",
+    "Partially observed state sufficiency",
+    "Continuous four-channel actuator implementation",
+    "Current fixed-F64 or fixed-duration experiment convergence",
+    "Multidimensional monotone discrete C0 from a two-atom law",
+    "Actual uniform critic error from training MSE/FD",
+    "Any new experimental improvement"
+  ],
+  "parent_theory": {
+    "bytes": 7183,
+    "path": "/workspace/scratch/29c21622cfa1/root_ndu_time_scaling_v1/TIME_SCALING_AND_MONOTONICITY_ZH.md",
+    "sha256": "d3329c12e4a971596c9d502e5fffec4e037d31cb2a1f9c4f078826eb33a4a58a"
+  },
+  "proved": [
+    {
+      "claim": "Forward strong solution for each prescribed progressive control",
+      "proof": "Picard factorial bound plus Gronwall, Section1"
+    },
+    {
+      "claim": "Truncated BSDE exists uniquely",
+      "proof": "Brownian martingale representation and explicit weighted-H2 contraction4L0^2/lambda<1/2, Section2"
+    },
+    {
+      "claim": "Uniform deterministic barriers",
+      "formula": "|Y_s|<=M+L*(T-s)",
+      "proof": "Scalar comparison with +/-barriers and Z=0; no m*nu term needed, Section3"
+    },
+    {
+      "claim": "Original cubic BSDE bounded wellposedness",
+      "proof": "R>M+LT makes cutoff inactive; any two bounded solutions fit a common globally Lipschitz cutoff, Sections3-4"
+    },
+    {
+      "claim": "Uniform H2/BMO bound",
+      "formula": "E_tau int_tau^T |Z|^2 <= M^2+2*K*C_K*(T-tau)",
+      "proof": "Conditional Ito of Y^2, Section4"
+    },
+    {
+      "claim": "Classical HJB dominates every admissible control",
+      "proof": "Ito supersolution with nonnegative Hamiltonian residual and positive linear BSDE representation, Section5"
+    },
+    {
+      "claim": "Borel maximizing selector exists",
+      "proof": "Caratheodory Hamiltonian on compact actions; Borel graph with compact sections; Brown-Purves Theorem1, Section6.1"
+    },
+    {
+      "claim": "HJB equality and optimality when feedback is admissible",
+      "proof": "Residual vanishes along feedback; BSDE uniqueness, Section6.3"
+    },
+    {
+      "claim": "Explicit sufficient feedback-regularity subclass",
+      "proof": "Uniform strong concavity plus x-Lipschitz action-gradient imply Lipschitz argmax; joint Lipschitz b/sigma give closed-loop strong solution, Section6.2"
+    },
+    {
+      "claim": "Conditional near-optimality bound",
+      "formula": "0<=V-J(a)<=int epsilon(s)ds; discounted version if beta>=beta0>0",
+      "proof": "Same positive representation with actual Hamiltonian residual bound, Section7"
+    }
+  ],
+  "schema": "repo-audit.continuous-ndu.bsde-verification.contract.v1",
+  "status": "MATHEMATICAL_PROOF_COMPLETE_UNDER_EXPLICIT_ASSUMPTIONS",
+  "storage_scope": "Existing externally synced project work; no original source altered"
+}

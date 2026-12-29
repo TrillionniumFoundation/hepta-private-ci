@@ -1,0 +1,82 @@
+{
+  "fixed_root": "/home/qian-qi/work/ndu-multinoise-native-reference-29c21622-20261226-v1",
+  "hard_gate": "Compiled artifacts are never invoked, not even --help or --list.",
+  "normal": {
+    "automatic_retry": false,
+    "cpu_quota_percent": 100,
+    "host": "rog",
+    "memory_max_bytes": 1073741824,
+    "nice": 15,
+    "wall_seconds": 240
+  },
+  "outer": {
+    "AS": 1073741824,
+    "CPU_soft_hard": [
+      30,
+      200
+    ],
+    "FSIZE": 402653184,
+    "before_next_compiler_wall": 200
+  },
+  "output": "first_compile_v1",
+  "output_caps": {
+    "archive": 402653184,
+    "artifact_each": 67108864,
+    "disk_free_min": 1073741824,
+    "files": 128,
+    "raw_total": 268435456
+  },
+  "resource_scope": "Per-process limits; child hard 90 <= inherited outer hard 200. Normal cgroup CPU quota/wall applies concurrently to parent and sequential compiler. These caps are not a completion guarantee.",
+  "runtime_dependencies": {
+    "other_inputs": "Record current existing system cc resolved executable and actual 1.96 host Rust libraries/driver before and after; no install/network. Selected closure is not every OS shared library.",
+    "python": {
+      "bytes": 7477160,
+      "path": "/usr/bin/python3.14",
+      "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+    },
+    "rustc": {
+      "bytes": 646032,
+      "nlink": 1,
+      "path": "/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/rustc",
+      "sha256": "ba4b837efb6612dfa8d941c5a72b8a50d1d03a0f36216743b173949aa8d9eb75"
+    }
+  },
+  "schema": "ndu.multinoise.compile-only-plan.v1",
+  "scientific_or_test_calls": 0,
+  "sequential_children": [
+    {
+      "CPU_soft_hard": [
+        5,
+        10
+      ],
+      "name": "VERSION",
+      "operation": "rustc -vV",
+      "wall_seconds": 10
+    },
+    {
+      "CPU_soft_hard": [
+        75,
+        90
+      ],
+      "name": "WORKER_BUILD",
+      "operation": "rustc main.rs -o multinoise_reference",
+      "wall_seconds": 90
+    },
+    {
+      "CPU_soft_hard": [
+        75,
+        90
+      ],
+      "name": "TEST_BUILD",
+      "operation": "rustc --test main.rs -o multinoise_tests",
+      "wall_seconds": 90
+    }
+  ],
+  "success": [
+    "two actual compile exit0 returns",
+    "complete original compiler streams and all source inputs before/after",
+    "two real ELF identities retained, neither executed",
+    "source/profile compile-time pins embedded",
+    "full archive SHA/CRC/EOF and complete normal terminal/streams"
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "schema": "hepta.controlled-qvi.training-source-freeze.v1",
+  "status": "syntax/source review only; new synthetic qualification and benchmark optimization not executed",
+  "files": {
+    "static_training.py": {
+      "sha256": "8756db0dce370bf2137ba0784547a7d45703fed5cdf0286ae57b059fffaef959",
+      "bytes": 4757,
+      "lines": 88
+    },
+    "training_checkpoint.py": {
+      "sha256": "5e2765a2f96cc5e2792094cb99d74133a5ef36108bcb2cded92e370dbc48dc64",
+      "bytes": 6588,
+      "lines": 130
+    },
+    "study_data.py": {
+      "sha256": "7187d99713b9916a592d39a39a12855d8ce76ad960c7130de2ac3e7dfbbebb36",
+      "bytes": 3228,
+      "lines": 65
+    },
+    "train_controlled_study.py": {
+      "sha256": "553d75257de33d614af61f96110df205204cb7dbcb506a26abbc994eb724faac",
+      "bytes": 7814,
+      "lines": 141
+    },
+    "controlled_validation.py": {
+      "sha256": "d91e2fc4c80fa8b667af89616e69e10b74f8968cd66d36dc8323e2fe0ee01261",
+      "bytes": 9464,
+      "lines": 163
+    },
+    "evaluate_controlled_study.py": {
+      "sha256": "6bb59107e9e78e2d17bfd587d4b2a54a5578a19086eb84ea0723f4ff9e9a24fc",
+      "bytes": 12410,
+      "lines": 198
+    },
+    "verify_controlled_training.py": {
+      "sha256": "8f46bf1e3ff11f0b92171368eec7fbd1dde16e4647463a3dd8fbbd00b6d0303f",
+      "bytes": 11812,
+      "lines": 189
+    },
+    "CONTROLLED_TRAINING_PROTOCOL.json": {
+      "sha256": "a3fd110ed2866c9f6c8c132a293f7919b5cf040930abbb24b25c1bb8cdb57bda",
+      "bytes": 7754,
+      "lines": 83
+    },
+    "TRAINING_RUNNER_ZH.md": {
+      "sha256": "4281a34912c92a4ed5058e23b18d79fb05f5f472faf0a39f9ebbde79bbf9f046",
+      "bytes": 8036,
+      "lines": 69
+    }
+  },
+  "frozen_core_verified": {
+    "controlled_qvi.py": "d422a03643e7a9c51b66a6fd6e859ca985e8009a2572917872dd18c89beaa980",
+    "controlled_adjoint.py": "415b7cd5e468587bb9c6c327ee1c55b95d7806819e3ca95e188d276bbd617cde",
+    "controlled_inference.py": "0e1e987b10d03d1823f03e690054135bb985045e87845dcf9c72f6e0cda74e32"
+  },
+  "dependencies": [
+    "NumPy",
+    "Pillow",
+    "Python stdlib",
+    "sibling qvi_batch.py exact SHA checked by physics.py"
+  ],
+  "scientific_runs": 16,
+  "segments_per_run": 2,
+  "updates_per_segment": 120,
+  "validation_candidates_per_seed": 58
+}

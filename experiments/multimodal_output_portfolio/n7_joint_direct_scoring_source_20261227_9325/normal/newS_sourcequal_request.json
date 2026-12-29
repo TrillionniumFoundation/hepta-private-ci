@@ -1,0 +1,26 @@
+{
+  "host": "rog",
+  "executable": "/usr/bin/python3.14",
+  "args": [
+    "-I",
+    "-B",
+    "/home/qian-qi/work/ndu-new7-candidate-scoring-93254713-20261227-v1/frozen_source/qualify_source_only.py",
+    "--source-sha",
+    "75a77d9788bf44bcad85282fdd13b289d38905299db9afc97bd568c514b04d23",
+    "--output",
+    "/home/qian-qi/work/ndu-new7-candidate-scoring-93254713-20261227-v1/source_api_qualification_v1"
+  ],
+  "cwd": "/home/qian-qi/work",
+  "idempotency_key": "ndu-new7-S-source-only-api-93254713-v1",
+  "cpu_quota_percent": 100,
+  "memory_max_bytes": 1073741824,
+  "nice": 15,
+  "timeout_seconds": 180,
+  "env": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  }
+}

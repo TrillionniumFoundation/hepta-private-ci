@@ -1,0 +1,1 @@
+import runpy,sys;sys.path.insert(0,sys.argv[1]);sys.argv=[sys.argv[1]+'/execute_cpu_encoder.py']+sys.argv[2:];runpy.run_path(sys.argv[0],run_name='__main__')

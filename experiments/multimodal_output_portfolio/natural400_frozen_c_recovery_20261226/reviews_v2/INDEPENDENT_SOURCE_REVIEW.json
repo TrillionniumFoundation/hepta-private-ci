@@ -1,0 +1,204 @@
+{
+  "schema": "hepta.natural400.frozen-C-recovery.independent-source-review.v1",
+  "reviewer": "/root/ndu_theory",
+  "review_type": "Full four-Python-source and stated scope review; selected original dependency ABI read; two exact root metadata files read only.",
+  "conclusion": "No definite blocking implementation defect found within the declared data-only recovery and parameter-layout scope. This is not an executed recovery/qualification/training PASS.",
+  "candidate": {
+    "packet_blob": "7c9ee5b7de22dffef5413a74e57018759772e15b",
+    "packet_bytes": 40347,
+    "packet_sha256": "4c2ed22c9e6021d0d969158a7d0226fd598c63ed8b3189eab921f5677a051957",
+    "manifest_sha256": "11672238f759cd5c443443d92ead6bcf1b66005a7a368e18ce63f5811fd1319a",
+    "members": {
+      "natural400_retained_words.py": {
+        "bytes": 5147,
+        "sha256": "d7398010ce824b9c6f6a468aea8f1ef72b28d46d1b4f9c5c5a84073ea2b5f8fe"
+      },
+      "natural400_frozen_c.py": {
+        "bytes": 11554,
+        "sha256": "614b1dcba04b54fb34a437698688056d6b8ea42362d0b43218d60521f7d30dd5"
+      },
+      "ntrain_baseline_gate.py": {
+        "bytes": 8148,
+        "sha256": "d4bfa81b7acf9bcb3149290ac7abdd1159ae62692d4b42ab9ca90ce946b8b1ff"
+      },
+      "ntrain_parameters.py": {
+        "bytes": 5874,
+        "sha256": "2938f31b590788ff64c42ac52db4e346bbd50e1412fba98a9ddf14f2f84f9c06"
+      },
+      "RESTORATION_SCOPE_ZH.md": {
+        "bytes": 2650,
+        "sha256": "c152ef10722df9a5092c225504fb1db0fabbc4bf35e663592beebd8d76db9043"
+      }
+    }
+  },
+  "checked_original_commit": "2f9a47404ce8076a1ac7924a3a02bbf9fb8a98e7",
+  "checked_original_source_manifest": "700b399fcf9d99fb59ea0511bba01151e2c8014869a3c1c7495e08627997caec",
+  "checked_original_executor_manifest": "5284b2fd715114c20720469e7ef63d9fd0435313fcb7ca2957800b3ff7d51ed5",
+  "dependency_identity_method": "Original new-file Git commit patches were reconstructed as exact text and checked against the immutable original source manifest before reading the relevant functions. No candidate module was imported.",
+  "dependencies": {
+    "natural400_input.py": {
+      "bytes": 4190,
+      "sha256": "ced51b28683a7510bbb725cb944d7845c04cd1e3abe2d4807762acf5bb848cff"
+    },
+    "natural400_heads.py": {
+      "bytes": 4196,
+      "sha256": "5e38f2c8270d3a8a84257f40c154cfccca7f2d834f3814a295b1bcb80e52bdeb"
+    },
+    "natural400_bank.py": {
+      "bytes": 13941,
+      "sha256": "c06b828bf34fdc64fdf70b23efc7c7c398874ebf67531988d19f121c7a4c8ede"
+    },
+    "natural400_readout.py": {
+      "bytes": 3691,
+      "sha256": "5fe22d6e5ac0e063e6438e1fe96603457ca87334a9964cc129686204e5e3f86a"
+    },
+    "natural400_media.py": {
+      "bytes": 4464,
+      "sha256": "6502f99ab3550cf5741b5cce79f2a2ea2744d27285554356bc39fec592a0a8fe"
+    },
+    "memory_codec.py": {
+      "bytes": 5971,
+      "sha256": "179c91f3ebc4d64deaa11659b01780238ab3d01087a3a339fae5cb3de2d93ca3"
+    },
+    "n4_retention.py": {
+      "bytes": 12140,
+      "sha256": "60b5286077a48423911509bfcd794163d6af18446bebdc8bf879cf1a939f123c"
+    },
+    "n4_return_reader.py": {
+      "bytes": 9391,
+      "sha256": "579744e745e5f47e319bd9bf42c03d38393c9267074f25cbb9b175ff14c49426"
+    },
+    "n4_return_pack.py": {
+      "bytes": 17404,
+      "sha256": "546e9e7c333390ac4178df550b032c7be82546d32452e1465b17107370a05467"
+    },
+    "n4_fraction.py": {
+      "bytes": 1613,
+      "sha256": "8eb130654e92ad3012ccdb9572a9309fd3bbae7a99a70507e5f6a433fa137d76"
+    },
+    "outer_support.py": {
+      "bytes": 4986,
+      "sha256": "605b7d68c39c11e649be7ccf805d03ff5065a862b9657f8c4103df5abd9d9e3f"
+    },
+    "nobj_bank_checks.py": {
+      "bytes": 6701,
+      "sha256": "3332afb14fae47c4277d2b200c57499253ea5e305ad28c6cbad35f94c10c0398"
+    }
+  },
+  "metadata_readback": {
+    "binding": {
+      "path": "/home/qian-qi/work/ndu-natural400-objective-bank-qualification-29c21622-20261226-v2/FROZEN_C_BINDING.root.json",
+      "bytes": 2637,
+      "sha256": "5516586bce8c6c27b1e13f283e8368c931e3500b63fd4b8aa063abe920ec9953"
+    },
+    "normal_terminal": {
+      "path": "/home/qian-qi/work/ndu-natural400-objective-bank-qualification-29c21622-20261226-v2/NORMAL_TERMINAL.root.json",
+      "bytes": 3802,
+      "sha256": "44e6e79ee7d15aeca78c5f5c13eea36f8d778354838a580b4603a83436ebbba6"
+    },
+    "job_id": "1a2b14fd2b7-d253-2d8ac",
+    "status": "succeeded",
+    "exit_code": 0,
+    "source_commit": "2f9a47404ce8076a1ac7924a3a02bbf9fb8a98e7",
+    "streams": {
+      "stdout": true,
+      "stderr": true
+    },
+    "scientific_arrays_decoded": 0,
+    "root_ce_value_status": "Root supplied .7343182470373938; reviewer did not open the 207038-byte RESULT or decode the original C snapshots."
+  },
+  "findings": [
+    {
+      "id": "RECOVERY-IDENTITY",
+      "status": "no_blocker",
+      "details": "The gate requires the exact original source/executor manifests and commit, 47 PASS cases, successful child/outer status, empty finalization/inventory errors, complete call ledger and original dataflow counters. The independent root normal-terminal receipt binds the same real job with succeeded/exit0, complete durable output and complete stdout/stderr. The inspected root binding matches the candidate schema, REQUIRED names, source constants and actual descriptor sizes/hashes."
+    },
+    {
+      "id": "RECOVERY-TYPED-ABI",
+      "status": "no_blocker",
+      "details": "The new unpacker matches the original _expand_capture scalar/object forms: exact Fraction words, bytes, Python F64 bit words, nonobject NumPy scalar words, inert modules/classes, tuple/list/mapping IDs and aliases. It uses allow_pickle=False for already authenticated NPY records, preserves read-only arrays, rejects duplicate definitions/keys and unsupported cycles, and performs no dynamic class import. Original whole-frame hash/chain/EOF admission occurs before selected capture expansion; reader references cannot point to future frames."
+    },
+    {
+      "id": "RECOVERY-ORIGINAL-C",
+      "status": "no_blocker",
+      "details": "The original C source creates exactly the five named snapshot classes selected by Recovery: observations, actual_static_tree, actual_complete_emissions, actual_hard_scores and actual_static_objective. The train selection only expands those five train captures; it does not expand eval observation/tree/target captures. Raw integrity scans and metadata reads are not claimed to avoid all eval or target bytes."
+    },
+    {
+      "id": "RECOVERY-NO-TREE-REPLAY",
+      "status": "no_blocker",
+      "details": "Owner and frozen kernel are rebuilt only from original retained parameter words through the original bounded factories; original identities and individual words must match. Original input/readout/head tape dataclasses are instantiated with their saved identities and validated. No Tree constructor, input/head/QVI forward, initializer, C0 solve, composition, codec, target decode or score is invoked. The old Tree remains inert ClassWords. Owner/kernel identity recalculation is a check of saved identity, not fabrication of a new scientific Tree seal."
+    },
+    {
+      "id": "RECOVERY-BASELINE",
+      "status": "no_blocker_in_source",
+      "details": "The historical CE/NDU are taken directly from the saved static Objective and must equal the pinned original RESULT bank.static_values for the same split. The owner/input/node/tree identities, exact no-refinement static ledger, complete eight-row four-payload emissions and objective/scored-tree bindings are checked. Neither exp/log nor the historical objective is recomputed. The root-reported train baseline is 0.7343182470373938; this reviewer did not decode the C snapshots or independently re-read/recompute that scalar."
+    },
+    {
+      "id": "RECOVERY-PARAMETERS",
+      "status": "no_blocker",
+      "details": "NAMES and shapes derive from the original immutable module SHAPES/DIMENSIONS. All 17 blocks and 825327 F64 words are included. Input blocks are stem_w(4,4,768), stem_b(4,4), fusion_w(5,20), fusion_b(5); heads are four (d,16)/(d,) pairs with d=(16448,3072,16000,12288); controls are body(76), adapter(8,6), driver_raw(2,5), actor_w(15,3), actor_b(3). Original boxes are input/head ±4, all five control blocks ±16. The core VJP result schema exactly matches flatten_gradient; physical input embedding/missing bars remain separate from trainable parameters."
+    },
+    {
+      "id": "RECOVERY-PROPOSAL-HELPERS",
+      "status": "no_blocker_in_helpers",
+      "details": "Four complete local parameter dictionaries are pooled with positive normalized outer weights before per-block L2 normalization. There is no extra division by four. Frozen learning rate 1/16 and all three alphas (.5,.25,.125) are enforced; each trial checks finite raw coordinates before projecting to original boxes, retains changed/clipped word counts, and returns updates_committed=0. Helpers explicitly deny exact fixed-epsilon gradient and true-objective improvement claims. The final training caller still must supply metric-matched global tilts, save all returned arrays, and apply genuine hard acceptance."
+    },
+    {
+      "id": "RECOVERY-FUTURE-CALLER",
+      "status": "required_in_integration",
+      "details": "The complete future runner must pin the root FROZEN_C_BINDING file bytes before invoking this API, bind the imported dependency closure/environment, retain callback returns and all failure prefixes, and require authoritative new outer exit/complete archive. A callable no-op retain argument is not a durability guarantee. This four-module packet has no numerical execution authorization or complete training executor."
+    }
+  ],
+  "clarifications": [
+    {
+      "id": "PROVENANCE-SCOPE",
+      "blocking": false,
+      "location": "ntrain_baseline_gate.admit identity.train_only_semantic_recovery_hashes_all_original_files",
+      "text": "The literal all-original-files wording is broader than the code's new checks. Code rehashes all source, executor and science manifest members and selected outer metadata. Other outer files/the full old ZIP are covered by the independently frozen root archive receipt, not a new full archive traversal here. Interpret and report this exact split; a future provenance wording adjustment can make it explicit without additional scientific work."
+    },
+    {
+      "id": "PARAMETER-AXIS-PRECISION",
+      "blocking": false,
+      "text": "This report records the actual stored axes from the original SHAPES. The earlier contract prereview used a schematic 4x768x4 linear-map description; actual stem_w storage is 4x4x768 and fusion_w is 5x20. Counts and the candidate implementation use the correct original shapes."
+    },
+    {
+      "id": "CHECKPOINT-VS-DEPLOYMENT",
+      "blocking": false,
+      "text": "The author's later separation of a Phase-I improving but still infeasible training checkpoint from a B-feasible deployment choice is mathematically legitimate. The final source must state the mode-specific selection and filter; this recovery review does not approve a not-yet-supplied final menu implementation."
+    }
+  ],
+  "static_preparation_evidence": {
+    "origin": "Candidate-supplied original normal h record, not rerun by this reviewer",
+    "job_id": "1a2b158d921-d253-2d991",
+    "reported_exit": 0,
+    "files": 7,
+    "AST_compile_only": 4,
+    "source_members_equal_to_reviewed_packet": true,
+    "python": "3.14.4 /usr/bin/python3.14",
+    "python_executable_sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+    "numeric_modules_imported": 0
+  },
+  "actual_reviewer_operations": {
+    "github_source_and_metadata_reads": true,
+    "root_metadata_files_read": 2,
+    "root_metadata_bytes": 6439,
+    "root_metadata_first_batch_failed": {
+      "error_code": "INVALID_ARGUMENT",
+      "scope": "One incorrectly assumed NORMAL_TERMINAL.json path; no file content returned. The next dependent read used NORMAL_TERMINAL.root.json from the actual FROZEN_C_BINDING file."
+    },
+    "candidate_AST": 0,
+    "candidate_imports": 0,
+    "restoration_execution": 0,
+    "scientific_array_decode": 0,
+    "scientific_computation": 0,
+    "model_or_codec": 0,
+    "source_edits": 0,
+    "tree_commit_ref_mutations": 0
+  },
+  "exclusions": [
+    "No actual original 247936649-byte RETURNS.frames scan or semantic recovery was executed by this reviewer.",
+    "No qualification, new baseline/static forward, proposal, gradient, trial or training was executed.",
+    "No complete final joint-training source or executor was available in this packet; that review remains pending.",
+    "Ordinary content identities and class checks are not a cryptographic sandbox against arbitrary in-process NumPy/object mutation."
+  ]
+}

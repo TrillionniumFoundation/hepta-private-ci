@@ -1,0 +1,90 @@
+{
+  "schema": "ndu.mm4.saved-joint-update.diagnostics.v1",
+  "source": "Saved fixed joint run only; no new scientific/target/codec calls",
+  "directional_derivatives_by_group": {
+    "text": 0.03130694541198639,
+    "image": 0.005939009525878626,
+    "audio": 0.001613414399093164,
+    "video": 0.0071788300585147085,
+    "critic": 0.04330976507903862,
+    "physical_drive": 4.137037080116616e-07
+  },
+  "joint_unprojected_derivative": 0.08934837817821953,
+  "one_step_linear_prediction": 0.0055842736361387205,
+  "actual_smooth_gain": 0.005607947741469166,
+  "actual_minus_linear": 2.3674105330445325e-05,
+  "normalized_direction_uses_gradient": true,
+  "local_taylor_is_not_hard_quality_ablation": true,
+  "fixed_text_quality_bound": "For q in [0,1]^4 and G=(mean(q)+min(q))/2, G <= (5*q_text+3)/8. It is attained if other three qualities are one. This is a raw terminal bound, not an automatic root NDU bound.",
+  "hard_endpoint_diagnostics": [
+    {
+      "endpoint": "HARD_BEFORE.json",
+      "rows": [
+        {
+          "row": 0,
+          "bundle_count": 24,
+          "hard_external_CE": 0.7116378927520342,
+          "minimum_modality_frequency": {
+            "0": 24
+          },
+          "hard_text_qualities": [
+            "11/19"
+          ],
+          "mean_fixed_text_raw_joint_headroom": 0.00457035298640557,
+          "maximum_fixed_text_raw_joint_headroom": 0.00521562141604269
+        },
+        {
+          "row": 1,
+          "bundle_count": 24,
+          "hard_external_CE": 0.9455366876310065,
+          "minimum_modality_frequency": {
+            "0": 10,
+            "3": 14
+          },
+          "hard_text_qualities": [
+            "1",
+            "10/11",
+            "9/11"
+          ],
+          "mean_fixed_text_raw_joint_headroom": 0.009837755480940739,
+          "maximum_fixed_text_raw_joint_headroom": 0.01722380869900926
+        }
+      ]
+    },
+    {
+      "endpoint": "HARD_AFTER.json",
+      "rows": [
+        {
+          "row": 0,
+          "bundle_count": 24,
+          "hard_external_CE": 0.7129647489258506,
+          "minimum_modality_frequency": {
+            "0": 24
+          },
+          "hard_text_qualities": [
+            "11/19"
+          ],
+          "mean_fixed_text_raw_joint_headroom": 0.004117532336065104,
+          "maximum_fixed_text_raw_joint_headroom": 0.005164762630543759
+        },
+        {
+          "row": 1,
+          "bundle_count": 24,
+          "hard_external_CE": 0.9502589557208974,
+          "minimum_modality_frequency": {
+            "0": 10,
+            "3": 12,
+            "1": 2
+          },
+          "hard_text_qualities": [
+            "1",
+            "10/11",
+            "9/11"
+          ],
+          "mean_fixed_text_raw_joint_headroom": 0.008363722499354164,
+          "maximum_fixed_text_raw_joint_headroom": 0.01717255897683563
+        }
+      ]
+    }
+  ]
+}

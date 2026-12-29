@@ -1,0 +1,63 @@
+{
+  "binding": {
+    "bytes": 5811,
+    "path": "/workspace/scratch/29c21622cfa1/root_modal4_checkpoint_export_actual_v2/ROOT_CHECKPOINT_INPUT.json",
+    "sha256": "c7c59e0f04f2ebaba5e5b5cb808159ce696139293d6aa415705409cc16fbeeb7"
+  },
+  "cpu_quota_percent": 100,
+  "entry": "/home/qian-qi/work/ndu-modal4-prospective-bridge-source-29c21622-20261226-v2/source/export_checkpoint_once.py",
+  "entry_internal_bounds": {
+    "address_space_bytes": 2147483648,
+    "cpu_soft_hard_seconds": [
+      600,
+      660
+    ],
+    "output_file_bytes": 268435456,
+    "wall_seconds": 900
+  },
+  "env": {
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "executable": "/usr/bin/python3.14",
+  "execution_authorized": false,
+  "finalize_creates_local_only": [
+    "ROOT_CHECKPOINT_PUBLICATION.json",
+    "NORMAL_REQUEST.actual.json",
+    "UPLOADS.private.json",
+    "UPLOAD_MANIFEST.json",
+    "FINALIZATION_REVIEW.json"
+  ],
+  "finalize_requires": [
+    "actual commit40",
+    "commit_verified",
+    "tree_verified and matching tree readback",
+    "branch_updated",
+    "actual ref readback matches commit",
+    "all12 bridge sources and MF in verified publication"
+  ],
+  "flags": [
+    "-I",
+    "-B"
+  ],
+  "future_publication_stage": "/workspace/scratch/29c21622cfa1/root_stage470",
+  "idempotency_key": "ndu-modal4-checkpoint-export-first-29c21622-20261226-v2",
+  "independent_exporter_must_read_full_B_archives_and_typed_before_export": true,
+  "local_B_science_archive_full_read": false,
+  "memory_max_bytes": 2147483648,
+  "new_target_or_scientific_calls": 0,
+  "nice": 15,
+  "only_local_preparation": true,
+  "original_executor_manifest_sha256": "fa9ac57a842b0edb9f2dc4c826aca580a6772da2d23effe48da2432312f1739b",
+  "original_source_manifest_sha256": "128951c08f6d2bb6d4127ec041bd16feb087842b118dd6054710c7884a126ec0",
+  "remote_output": "/home/qian-qi/work/ndu-modal4-prospective-bridge-source-29c21622-20261226-v2/first_checkpoint_export_v2",
+  "remote_workspace": "/home/qian-qi/work/ndu-modal4-prospective-bridge-source-29c21622-20261226-v2",
+  "schema": "root.modal4.checkpoint-export-local-preparation.v2",
+  "source_manifest_sha256": "9e46e4fb0b15e9150cf598ce8e18d146ac605640be5c581b4f5fb689ac55f268",
+  "timeout_seconds": 960,
+  "upload_readback_required_before_root_START": true,
+  "uploads_create_only": true
+}

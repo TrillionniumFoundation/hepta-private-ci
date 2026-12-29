@@ -1,0 +1,28 @@
+{
+  "confirmed_source_fact": {
+    "bytes": 6248,
+    "cached_v2_manifest_members_type": "dict",
+    "cached_v2r2_manifest_members_type": "dict",
+    "consequence": "Both cached producer candidates fail their frozen source admission before recovery. They cannot be treated as runnable or successful producer evidence.",
+    "function": "source_originals",
+    "module": "erp_support.py",
+    "requires": "type(mf.get(\"members\")) is list; each element is exactly {path,bytes,sha256}",
+    "sha256": "bd9033de27c04d4deecdab6954126763fe7e0f37c83461fc14564649526e78a6"
+  },
+  "consumer_consequence": "No consumer source change follows: its member_map accepts the explicit supported list or dict form, and its actual normal/source/publication/qualification gates still require a genuinely successful independently bound producer. Source-level compatibility did not authorize running the invalid upstream candidates.",
+  "original_review": {
+    "bytes": 22218,
+    "path": "/workspace/scratch/29c21622cfa1/ndu_theory_recovered_generation_review_v2/INDEPENDENT_SOURCE_REVIEW_V2.json",
+    "sha256": "a8839099ae852e27252eeba7c9a885b198c01c028c8562f215a00b58bf828690"
+  },
+  "original_review_unchanged": true,
+  "review_scope": "This addendum confirms the cached producer guard by static reading only. No candidate import/AST/test/model/host request/Git modification. The root-provided zero-write/zero-start timing was not independently obtained from host controls here.",
+  "root_reported_timing": {
+    "discovered_before_remote_materialization": true,
+    "next_revision": "V2r3 corrects the manifest representation to a list while retaining the52 paths and Python algorithms; final V2r3 actual-source binding must use its own complete identities.",
+    "v2_v2r2_process_starts": 0,
+    "v2_v2r2_remote_source_writes": 0
+  },
+  "schema": "ndu.independent-recovered-generation.review-addendum.v1",
+  "scope_correction": "schema_compatible in IDENTITY_CHECKS and the original review only established shared schema strings, member identities and consumer parsing compatibility; it did not establish the producer source_originals execution ABI."
+}

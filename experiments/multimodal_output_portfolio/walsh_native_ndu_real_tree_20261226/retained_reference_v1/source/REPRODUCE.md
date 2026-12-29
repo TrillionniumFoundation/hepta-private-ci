@@ -1,0 +1,3 @@
+# Source-only candidate
+
+The child entry is research/run_reference.py. Run it only through the frozen execution/supervise.py after root publishes and supplies the exact once authorization. The pending normal request is shipped outside the source closure. It admits the two exact passed original aggregates and the already-successful single-link native worker, then runs the fixed 160 LINEARIZE / 160 cubic / 184 CE diagnostic. No generation, derivative, target, eval, search, update or compilation is enabled. The numerical worker remains DENY_ALL. See PROTOCOL.json for exact budgets and METHODS.md for interpretation.

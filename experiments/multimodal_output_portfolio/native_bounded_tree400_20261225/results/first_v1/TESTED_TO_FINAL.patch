@@ -1,0 +1,1143 @@
+--- tested/codex-rs/hepta-neuron/examples/hcsn_qvi_tree400_probe.rs
++++ final/codex-rs/hepta-neuron/examples/hcsn_qvi_tree400_probe.rs
+@@ -17,13 +17,19 @@
+ 
+ fn bounded(path: &std::ffi::OsStr, limit: usize) -> Result<Vec<u8>, Box<dyn std::error::Error>> {
+     let mut bytes = Vec::new();
+-    std::fs::File::open(path)?.take(limit as u64 + 1).read_to_end(&mut bytes)?;
+-    if bytes.len() > limit { return Err("artifact exceeds fixed bound".into()); }
++    std::fs::File::open(path)?
++        .take(limit as u64 + 1)
++        .read_to_end(&mut bytes)?;
++    if bytes.len() > limit {
++        return Err("artifact exceeds fixed bound".into());
++    }
+     Ok(bytes)
+ }
+ 
+ fn word(bytes: &[u8]) -> f64 {
+-    let mut value = [0; 8]; value.copy_from_slice(bytes); f64::from_le_bytes(value)
++    let mut value = [0; 8];
++    value.copy_from_slice(bytes);
++    f64::from_le_bytes(value)
+ }
+ 
+ fn state(value: &hcsn_qvi::State) -> Value {
+@@ -37,35 +43,56 @@
+ 
+ fn main() -> Result<(), Box<dyn std::error::Error>> {
+     let args: Vec<_> = std::env::args_os().skip(1).collect();
+-    if args.len() != 3 { return Err("expected output, control and HCSNT400 tree paths".into()); }
++    if args.len() != 3 {
++        return Err("expected output, control and HCSNT400 tree paths".into());
++    }
+     let output_bytes = bounded(&args[0], HCSN_QVI_BOUNDARY_OUTPUT_MODEL_BYTES_V2)?;
+     let control_bytes = bounded(&args[1], HCSN_QVI_ALL_BOUNDARY_CONTROL_BYTES_V2)?;
+     let tree_bytes = bounded(&args[2], 928)?;
+     let tree = HcsnQviRoot15TreeV1::decode(&tree_bytes)?;
+     let binding = tree.parameters().model_binding;
+     let model = HcsnQviAllBoundaryControlModelV2::decode(
+-        HcsnQviBoundaryOutputModelV2::decode(&output_bytes)?, &control_bytes, binding)?;
+-    if model.encode() != control_bytes || model.output_model().encode() != output_bytes
+-        || tree.encode() != tree_bytes { return Err("exact artifact word roundtrip differs".into()); }
++        HcsnQviBoundaryOutputModelV2::decode(&output_bytes)?,
++        &control_bytes,
++        binding,
++    )?;
++    if model.encode() != control_bytes
++        || model.output_model().encode() != output_bytes
++        || tree.encode() != tree_bytes
++    {
++        return Err("exact artifact word roundtrip differs".into());
++    }
+     let mut request = Vec::new();
+     std::io::stdin().take(569).read_to_end(&mut request)?;
+-    if request.len() != 568 || &request[..8] != b"HCSNB400"
+-        || request[8..12] != 1_u32.to_be_bytes() || request[12..16] != [0; 4] {
++    if request.len() != 568
++        || &request[..8] != b"HCSNB400"
++        || request[8..12] != 1_u32.to_be_bytes()
++        || request[12..16] != [0; 4]
++    {
+         return Err("expected exact HCSNB400 version1 observed-only request".into());
+     }
+-    let mut source = [0; 32]; source.copy_from_slice(&request[16..48]);
++    let mut source = [0; 32];
++    source.copy_from_slice(&request[16..48]);
+     let observed = HcsnQviObservedImageV1 {
+         source_digest: Digest32::from_array(source),
+         pixels: std::array::from_fn(|i| word(&request[48 + 8 * i..56 + 8 * i])),
+     };
+     let token_uniform = word(&request[560..568]);
+-    let result = model.prepare_tree400(&observed, &tree)?.finish(token_uniform)?;
++    let result = model
++        .prepare_tree400(&observed, &tree)?
++        .finish(token_uniform)?;
+     let output = &result.output;
+-    let path: Vec<_> = result.path.iter().map(|entry| json!({
+-        "node_index": entry.node_index, "feature": entry.feature,
+-        "observed_bits": entry.observed_bits, "threshold_bits": entry.threshold_bits,
+-        "comparison_code": entry.comparison_code,
+-    })).collect();
++    let path: Vec<_> = result
++        .path
++        .iter()
++        .map(|entry| {
++            json!({
++                "node_index": entry.node_index, "feature": entry.feature,
++                "observed_bits": entry.observed_bits, "threshold_bits": entry.threshold_bits,
++                "comparison_code": entry.comparison_code,
++            })
++        })
++        .collect();
+     let record = json!({
+         "schema": "hepta.hcsn.qvi.tree400-native-probe.v1", "profile": HCSN_QVI_TREE400_PROFILE_V1,
+         "comparison_backend": "rust-f64-finite-le-v1", "actual_hia_calls": 0,
+--- tested/codex-rs/hepta-neuron/src/hcsn_qvi_boundary_accounting_tests.rs
++++ final/codex-rs/hepta-neuron/src/hcsn_qvi_boundary_accounting_tests.rs
+@@ -9,11 +9,24 @@
+     let model = output_model()?;
+     let mut calls = HcsnQviTree400CallLedgerV1::default();
+     let mut cursor = model.start_cursor_accounted(&observed(), &mut calls)?;
+-    let before = flat_words(cursor.state()); spy::take();
+-    assert_eq!(cursor.advance_accounted(17, cursor.encoded(), &mut calls).err(), Some(HcsnQviBoundaryOutputErrorV2::Exit));
+-    assert_eq!(cursor.advance_accounted(16, [f64::NAN; 5], &mut calls).err(), Some(HcsnQviBoundaryOutputErrorV2::Input));
+-    assert_eq!(calls.ticks().attempted, 0); assert_eq!(calls.attempted_units(), 1);
+-    assert_eq!(flat_words(cursor.state()), before); assert_eq!(spy::take(), [0; 4]);
++    let before = flat_words(cursor.state());
++    spy::take();
++    assert_eq!(
++        cursor
++            .advance_accounted(17, cursor.encoded(), &mut calls)
++            .err(),
++        Some(HcsnQviBoundaryOutputErrorV2::Exit)
++    );
++    assert_eq!(
++        cursor
++            .advance_accounted(16, [f64::NAN; 5], &mut calls)
++            .err(),
++        Some(HcsnQviBoundaryOutputErrorV2::Input)
++    );
++    assert_eq!(calls.ticks().attempted, 0);
++    assert_eq!(calls.attempted_units(), 1);
++    assert_eq!(flat_words(cursor.state()), before);
++    assert_eq!(spy::take(), [0; 4]);
+     Ok(())
+ }
+ 
+@@ -22,14 +35,28 @@
+     let model = output_model()?;
+     let mut calls = HcsnQviTree400CallLedgerV1::default();
+     let mut cursor = model.start_cursor_accounted(&observed(), &mut calls)?;
+-    let before = flat_words(cursor.state()); spy::take();
++    let before = flat_words(cursor.state());
++    spy::take();
+     calls.injected_error_after_ticks = Some(3);
+     // Inject an outer transaction error after three actual successful step calls.
+     // This is not a claim that the admitted model naturally fails at tick three.
+-    assert_eq!(cursor.advance_accounted(16, cursor.encoded(), &mut calls).err(), Some(HcsnQviBoundaryOutputErrorV2::NumericalFailure));
+-    assert_eq!((calls.ticks().attempted, calls.ticks().completed, cursor.depth()), (3, 3, 0));
++    assert_eq!(
++        cursor
++            .advance_accounted(16, cursor.encoded(), &mut calls)
++            .err(),
++        Some(HcsnQviBoundaryOutputErrorV2::NumericalFailure)
++    );
++    assert_eq!(
++        (
++            calls.ticks().attempted,
++            calls.ticks().completed,
++            cursor.depth()
++        ),
++        (3, 3, 0)
++    );
+     assert_eq!((calls.attempted_units(), calls.completed_units()), (4, 4));
+-    assert_eq!(flat_words(cursor.state()), before); assert_eq!(spy::take(), [0, 3, 0, 0]);
++    assert_eq!(flat_words(cursor.state()), before);
++    assert_eq!(spy::take(), [0, 3, 0, 0]);
+     Ok(())
+ }
+ 
+@@ -40,19 +67,47 @@
+     // values cannot pass the public model constructor or mutate a live borrow.
+     model.parameters.encoder_weights[0][0] = f64::NAN;
+     let mut calls = HcsnQviTree400CallLedgerV1::default();
+-    assert!(model.start_cursor_accounted(&observed(), &mut calls).is_err());
+-    assert_eq!((calls.initialization().attempted, calls.initialization().completed), (1, 0));
++    assert!(
++        model
++            .start_cursor_accounted(&observed(), &mut calls)
++            .is_err()
++    );
++    assert_eq!(
++        (
++            calls.initialization().attempted,
++            calls.initialization().completed
++        ),
++        (1, 0)
++    );
+     let model = output_model()?;
+     let mut calls = HcsnQviTree400CallLedgerV1::default();
+     let mut cursor = model.start_cursor_accounted(&observed(), &mut calls)?;
+     cursor.state.escape[0] = f64::NAN;
+-    assert!(cursor.advance_accounted(16, cursor.encoded(), &mut calls).is_err());
+-    assert_eq!((calls.ticks().attempted, calls.ticks().completed, cursor.depth()), (1, 0, 0));
+-    let mut model = output_model()?; model.parameters.head_bias[0] = f64::INFINITY;
++    assert!(
++        cursor
++            .advance_accounted(16, cursor.encoded(), &mut calls)
++            .is_err()
++    );
++    assert_eq!(
++        (
++            calls.ticks().attempted,
++            calls.ticks().completed,
++            cursor.depth()
++        ),
++        (1, 0, 0)
++    );
++    let mut model = output_model()?;
++    model.parameters.head_bias[0] = f64::INFINITY;
+     let mut calls = HcsnQviTree400CallLedgerV1::default();
+     let cursor = model.start_cursor_accounted(&observed(), &mut calls)?;
+-    assert_eq!(cursor.finish_accounted(&mut calls).err(), Some(HcsnQviBoundaryOutputErrorV2::NumericalFailure));
+-    assert_eq!((calls.paired_head().attempted, calls.paired_head().completed), (1, 0));
++    assert_eq!(
++        cursor.finish_accounted(&mut calls).err(),
++        Some(HcsnQviBoundaryOutputErrorV2::NumericalFailure)
++    );
++    assert_eq!(
++        (calls.paired_head().attempted, calls.paired_head().completed),
++        (1, 0)
++    );
+     assert_eq!((calls.attempted_units(), calls.completed_units()), (3, 1));
+     Ok(())
+ }
+--- tested/codex-rs/hepta-neuron/src/hcsn_qvi_root15_tree.rs
++++ final/codex-rs/hepta-neuron/src/hcsn_qvi_root15_tree.rs
+@@ -9,7 +9,9 @@
+ 
+ #[derive(Clone, Debug, Eq, PartialEq)]
+ pub enum HcsnQviRoot15TreeNodeV1 {
+-    Leaf { route_index: u8 },
++    Leaf {
++        route_index: u8,
++    },
+     Test {
+         feature: u8,
+         threshold_bits: u64,
+@@ -69,7 +71,10 @@
+             binding.previous_checkpoint_digest,
+             binding.run_identity_digest,
+             binding.output_model_digest,
+-        ].iter().any(|digest| digest.is_zero()) {
++        ]
++        .iter()
++        .any(|digest| digest.is_zero())
++        {
+             return Err(E::Binding);
+         }
+         let count = parameters.nodes.len();
+@@ -79,25 +84,46 @@
+         for node in &parameters.nodes {
+             match node {
+                 HcsnQviRoot15TreeNodeV1::Leaf { route_index } => {
+-                    if *route_index > 6 { return Err(E::Route); }
++                    if *route_index > 6 {
++                        return Err(E::Route);
++                    }
+                 }
+-                HcsnQviRoot15TreeNodeV1::Test { feature, threshold_bits, left, right } => {
+-                    if *feature >= 15 { return Err(E::Feature); }
+-                    if !f64::from_bits(*threshold_bits).is_finite() { return Err(E::Threshold); }
+-                    if *left >= count || *right >= count || left == right { return Err(E::Edge); }
++                HcsnQviRoot15TreeNodeV1::Test {
++                    feature,
++                    threshold_bits,
++                    left,
++                    right,
++                } => {
++                    if *feature >= 15 {
++                        return Err(E::Feature);
++                    }
++                    if !f64::from_bits(*threshold_bits).is_finite() {
++                        return Err(E::Threshold);
++                    }
++                    if *left >= count || *right >= count || left == right {
++                        return Err(E::Edge);
++                    }
+                 }
+             }
+         }
+         let mut visited = [false; HCSN_QVI_ROOT15_TREE_MAX_NODES_V1];
+         visit(&parameters.nodes, 0, 0, &mut visited)?;
+-        if visited[..count].iter().any(|seen| !seen) { return Err(E::Shape); }
++        if visited[..count].iter().any(|seen| !seen) {
++            return Err(E::Shape);
++        }
+         let digest = Digest32::of_bytes(&parameters.encode());
+         Ok(Self { parameters, digest })
+     }
+ 
+-    pub fn parameters(&self) -> &HcsnQviRoot15TreeParametersV1 { &self.parameters }
+-    pub fn digest(&self) -> Digest32 { self.digest }
+-    pub fn encode(&self) -> Vec<u8> { self.parameters.encode() }
++    pub fn parameters(&self) -> &HcsnQviRoot15TreeParametersV1 {
++        &self.parameters
++    }
++    pub fn digest(&self) -> Digest32 {
++        self.digest
++    }
++    pub fn encode(&self) -> Vec<u8> {
++        self.parameters.encode()
++    }
+ }
+ 
+ fn visit(
+@@ -106,7 +132,9 @@
+     depth: usize,
+     visited: &mut [bool; HCSN_QVI_ROOT15_TREE_MAX_NODES_V1],
+ ) -> Result<(), HcsnQviRoot15TreeErrorV1> {
+-    if visited[index] { return Err(HcsnQviRoot15TreeErrorV1::Shape); }
++    if visited[index] {
++        return Err(HcsnQviRoot15TreeErrorV1::Shape);
++    }
+     visited[index] = true;
+     if let HcsnQviRoot15TreeNodeV1::Test { left, right, .. } = &nodes[index] {
+         if depth >= HCSN_QVI_ROOT15_TREE_MAX_TESTS_V1 {
+--- tested/codex-rs/hepta-neuron/src/hcsn_qvi_root15_tree_codec.rs
++++ final/codex-rs/hepta-neuron/src/hcsn_qvi_root15_tree_codec.rs
+@@ -10,9 +10,13 @@
+         let mut bytes = MAGIC.to_vec();
+         bytes.extend_from_slice(&1_u32.to_be_bytes());
+         bytes.extend_from_slice(&1_u32.to_be_bytes());
+-        for digest in [self.control_digest, self.model_binding.checkpoint_digest,
++        for digest in [
++            self.control_digest,
++            self.model_binding.checkpoint_digest,
+             self.model_binding.previous_checkpoint_digest,
+-            self.model_binding.run_identity_digest, self.model_binding.output_model_digest] {
++            self.model_binding.run_identity_digest,
++            self.model_binding.output_model_digest,
++        ] {
+             bytes.extend_from_slice(digest.as_array());
+         }
+         bytes.extend_from_slice(&(self.nodes.len() as u32).to_be_bytes());
+@@ -20,8 +24,15 @@
+         for node in &self.nodes {
+             let mut record = [0; NODE];
+             match node {
+-                HcsnQviRoot15TreeNodeV1::Leaf { route_index } => { record[1] = *route_index; }
+-                HcsnQviRoot15TreeNodeV1::Test { feature, threshold_bits, left, right } => {
++                HcsnQviRoot15TreeNodeV1::Leaf { route_index } => {
++                    record[1] = *route_index;
++                }
++                HcsnQviRoot15TreeNodeV1::Test {
++                    feature,
++                    threshold_bits,
++                    left,
++                    right,
++                } => {
+                     record[0] = 1;
+                     record[1] = *feature;
+                     record[4..8].copy_from_slice(&(*left as u32).to_be_bytes());
+@@ -38,34 +49,55 @@
+ impl HcsnQviRoot15TreeV1 {
+     pub fn decode(bytes: &[u8]) -> Result<Self, HcsnQviRoot15TreeErrorV1> {
+         let error = HcsnQviRoot15TreeErrorV1::Envelope;
+-        if bytes.len() < HEADER || &bytes[..8] != MAGIC
+-            || bytes[8..12] != 1_u32.to_be_bytes() || bytes[12..16] != 1_u32.to_be_bytes()
+-            || bytes[180..184] != [0; 4] { return Err(error); }
++        if bytes.len() < HEADER
++            || &bytes[..8] != MAGIC
++            || bytes[8..12] != 1_u32.to_be_bytes()
++            || bytes[12..16] != 1_u32.to_be_bytes()
++            || bytes[180..184] != [0; 4]
++        {
++            return Err(error);
++        }
+         let u32_at = |offset: usize| {
+-            let mut word = [0; 4]; word.copy_from_slice(&bytes[offset..offset + 4]);
++            let mut word = [0; 4];
++            word.copy_from_slice(&bytes[offset..offset + 4]);
+             u32::from_be_bytes(word) as usize
+         };
+         let count = u32_at(176);
+-        if count == 0 || count > HCSN_QVI_ROOT15_TREE_MAX_NODES_V1
+-            || bytes.len() != HEADER + count * NODE { return Err(error); }
++        if count == 0
++            || count > HCSN_QVI_ROOT15_TREE_MAX_NODES_V1
++            || bytes.len() != HEADER + count * NODE
++        {
++            return Err(error);
++        }
+         let digest_at = |offset: usize| {
+-            let mut word = [0; 32]; word.copy_from_slice(&bytes[offset..offset + 32]);
++            let mut word = [0; 32];
++            word.copy_from_slice(&bytes[offset..offset + 32]);
+             Digest32::from_array(word)
+         };
+         let mut nodes = Vec::with_capacity(count);
+         for record in bytes[HEADER..].chunks_exact(NODE) {
+-            if record[2..4] != [0; 2] || record[12..16] != [0; 4] { return Err(error); }
++            if record[2..4] != [0; 2] || record[12..16] != [0; 4] {
++                return Err(error);
++            }
+             let node = match record[0] {
+                 0 => {
+-                    if record[4..24].iter().any(|byte| *byte != 0) { return Err(error); }
+-                    HcsnQviRoot15TreeNodeV1::Leaf { route_index: record[1] }
++                    if record[4..24].iter().any(|byte| *byte != 0) {
++                        return Err(error);
++                    }
++                    HcsnQviRoot15TreeNodeV1::Leaf {
++                        route_index: record[1],
++                    }
+                 }
+                 1 => {
+-                    let mut left = [0; 4]; left.copy_from_slice(&record[4..8]);
+-                    let mut right = [0; 4]; right.copy_from_slice(&record[8..12]);
+-                    let mut threshold = [0; 8]; threshold.copy_from_slice(&record[16..24]);
++                    let mut left = [0; 4];
++                    left.copy_from_slice(&record[4..8]);
++                    let mut right = [0; 4];
++                    right.copy_from_slice(&record[8..12]);
++                    let mut threshold = [0; 8];
++                    threshold.copy_from_slice(&record[16..24]);
+                     HcsnQviRoot15TreeNodeV1::Test {
+-                        feature: record[1], threshold_bits: u64::from_le_bytes(threshold),
++                        feature: record[1],
++                        threshold_bits: u64::from_le_bytes(threshold),
+                         left: u32::from_be_bytes(left) as usize,
+                         right: u32::from_be_bytes(right) as usize,
+                     }
+@@ -78,9 +110,12 @@
+             feature_profile: HCSN_QVI_ROOT15_TREE_FEATURE_PROFILE_V1.to_owned(),
+             control_digest: digest_at(16),
+             model_binding: HcsnQviAllBoundaryControlBindingV2 {
+-                checkpoint_digest: digest_at(48), previous_checkpoint_digest: digest_at(80),
+-                run_identity_digest: digest_at(112), output_model_digest: digest_at(144),
+-            }, nodes,
++                checkpoint_digest: digest_at(48),
++                previous_checkpoint_digest: digest_at(80),
++                run_identity_digest: digest_at(112),
++                output_model_digest: digest_at(144),
++            },
++            nodes,
+         })
+     }
+ }
+--- tested/codex-rs/hepta-neuron/src/hcsn_qvi_tree400.rs
++++ final/codex-rs/hepta-neuron/src/hcsn_qvi_tree400.rs
+@@ -65,7 +65,11 @@
+ }
+ impl std::fmt::Display for HcsnQviTree400FailureV1 {
+     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+-        write!(f, "tree400 rejected: {:?}; calls={:?}", self.reason, self.calls)
++        write!(
++            f,
++            "tree400 rejected: {:?}; calls={:?}",
++            self.reason, self.calls
++        )
+     }
+ }
+ impl std::error::Error for HcsnQviTree400FailureV1 {}
+@@ -104,7 +108,12 @@
+     committed_ticks: usize,
+     path: Vec<HcsnQviTree400PredicateV1>,
+ ) -> HcsnQviTree400FailureV1 {
+-    HcsnQviTree400FailureV1 { reason, calls, committed_ticks, path }
++    HcsnQviTree400FailureV1 {
++        reason,
++        calls,
++        committed_ticks,
++        path,
++    }
+ }
+ 
+ impl HcsnQviAllBoundaryControlModelV2 {
+@@ -117,59 +126,114 @@
+     ) -> Result<HcsnQviTree400V1<'model, 'tree>, HcsnQviTree400FailureV1> {
+         let mut calls = HcsnQviTree400CallLedgerV1::default();
+         if tree.parameters().control_digest != self.digest()
+-            || tree.parameters().model_binding != self.parameters().binding {
+-            return Err(failure(HcsnQviTree400ErrorV1::Binding, calls, 0, Vec::new()));
+-        }
+-        let cursor = self.output_model().start_cursor_accounted(input, &mut calls)
++            || tree.parameters().model_binding != self.parameters().binding
++        {
++            return Err(failure(
++                HcsnQviTree400ErrorV1::Binding,
++                calls,
++                0,
++                Vec::new(),
++            ));
++        }
++        let cursor = self
++            .output_model()
++            .start_cursor_accounted(input, &mut calls)
+             .map_err(|error| failure(HcsnQviTree400ErrorV1::Output(error), calls, 0, Vec::new()))?;
+         let mut root_features = [0.0; 15];
+         root_features[..8].copy_from_slice(&cursor.readout());
+         root_features[8..13].copy_from_slice(&cursor.encoded());
+         root_features[14] = 37.0 / 38.0;
+         if root_features.iter().any(|value| !value.is_finite()) {
+-            return Err(failure(HcsnQviTree400ErrorV1::NonFiniteFeature, calls, 0, Vec::new()));
++            return Err(failure(
++                HcsnQviTree400ErrorV1::NonFiniteFeature,
++                calls,
++                0,
++                Vec::new(),
++            ));
+         }
+         let binding = HcsnQviTree400BindingV1 {
+             prepared: HcsnQviPrepared400BindingV1 {
+-                control_digest: self.digest(), model_binding: self.parameters().binding,
+-                source_digest: input.source_digest, input_digest: cursor.input_digest(),
+-            }, tree_digest: tree.digest(),
++                control_digest: self.digest(),
++                model_binding: self.parameters().binding,
++                source_digest: input.source_digest,
++                input_digest: cursor.input_digest(),
++            },
++            tree_digest: tree.digest(),
+         };
+-        Ok(HcsnQviTree400V1 { owner: self, tree, cursor, binding, root_features, calls })
++        Ok(HcsnQviTree400V1 {
++            owner: self,
++            tree,
++            cursor,
++            binding,
++            root_features,
++            calls,
++        })
+     }
+ }
+ 
+ impl HcsnQviTree400V1<'_, '_> {
+-    pub fn binding(&self) -> HcsnQviTree400BindingV1 { self.binding }
+-    pub fn root_features(&self) -> &[f64; 15] { &self.root_features }
++    pub fn binding(&self) -> HcsnQviTree400BindingV1 {
++        self.binding
++    }
++    pub fn root_features(&self) -> &[f64; 15] {
++        &self.root_features
++    }
+ 
+     /// The route and its predicate count are computed here, never supplied.
+     /// Invalid uniforms consume an initialized owner but execute no new work.
+-    pub fn finish(self, token_uniform: f64) -> Result<HcsnQviTree400ExecutionV1, HcsnQviTree400FailureV1> {
+-        let Self { owner, tree, mut cursor, binding, root_features, mut calls } = self;
++    pub fn finish(
++        self,
++        token_uniform: f64,
++    ) -> Result<HcsnQviTree400ExecutionV1, HcsnQviTree400FailureV1> {
++        let Self {
++            owner,
++            tree,
++            mut cursor,
++            binding,
++            root_features,
++            mut calls,
++        } = self;
+         if !token_uniform.is_finite() || !(0.0..1.0).contains(&token_uniform) {
+-            return Err(failure(HcsnQviTree400ErrorV1::RandomVariate, calls, 0, Vec::new()));
++            return Err(failure(
++                HcsnQviTree400ErrorV1::RandomVariate,
++                calls,
++                0,
++                Vec::new(),
++            ));
+         }
+         let mut index = 0;
+         let mut path = Vec::new();
+         let route_index = loop {
+             match &tree.parameters().nodes[index] {
+                 HcsnQviRoot15TreeNodeV1::Leaf { route_index } => break *route_index,
+-                HcsnQviRoot15TreeNodeV1::Test { feature, threshold_bits, left, right } => {
++                HcsnQviRoot15TreeNodeV1::Test {
++                    feature,
++                    threshold_bits,
++                    left,
++                    right,
++                } => {
+                     if path.len() >= 4 {
+                         return Err(failure(HcsnQviTree400ErrorV1::Invariant, calls, 0, path));
+                     }
+                     let observed = root_features[usize::from(*feature)];
+                     let threshold = f64::from_bits(*threshold_bits);
+                     if !observed.is_finite() || !threshold.is_finite() {
+-                        return Err(failure(HcsnQviTree400ErrorV1::NonFiniteFeature, calls, 0, path));
++                        return Err(failure(
++                            HcsnQviTree400ErrorV1::NonFiniteFeature,
++                            calls,
++                            0,
++                            path,
++                        ));
+                     }
+                     calls.predicates.attempted += 1;
+                     let go_left = finite_le(observed, threshold);
+                     calls.predicates.completed += 1;
+                     path.push(HcsnQviTree400PredicateV1 {
+-                        node_index: index, feature: *feature, observed_bits: observed.to_bits(),
+-                        threshold_bits: *threshold_bits, comparison_code: u32::from(go_left),
++                        node_index: index,
++                        feature: *feature,
++                        observed_bits: observed.to_bits(),
++                        threshold_bits: *threshold_bits,
++                        comparison_code: u32::from(go_left),
+                     });
+                     index = if go_left { *left } else { *right };
+                 }
+@@ -183,23 +247,61 @@
+                 encoded[j] + 0.25 * owner.parameters().driver_raw[usize::from(*code - 1)][j].tanh()
+             });
+             if let Err(error) = cursor.advance_accounted(cursor.depth() + 16, driver, &mut calls) {
+-                return Err(failure(HcsnQviTree400ErrorV1::Output(error), calls, cursor.depth(), path));
++                return Err(failure(
++                    HcsnQviTree400ErrorV1::Output(error),
++                    calls,
++                    cursor.depth(),
++                    path,
++                ));
+             }
+-            route.push(if *code == 1 { HcsnQviAllBoundaryActionV2::A } else { HcsnQviAllBoundaryActionV2::B });
++            route.push(if *code == 1 {
++                HcsnQviAllBoundaryActionV2::A
++            } else {
++                HcsnQviAllBoundaryActionV2::B
++            });
+         }
+         let committed_ticks = cursor.depth();
+-        let output = cursor.finish_accounted(&mut calls)
+-            .map_err(|error| failure(HcsnQviTree400ErrorV1::Output(error), calls, committed_ticks, path.clone()))?;
+-        let token = output.sample_token(token_uniform)
+-            .map_err(|error| failure(HcsnQviTree400ErrorV1::Output(error), calls, committed_ticks, path.clone()))?;
++        let output = cursor.finish_accounted(&mut calls).map_err(|error| {
++            failure(
++                HcsnQviTree400ErrorV1::Output(error),
++                calls,
++                committed_ticks,
++                path.clone(),
++            )
++        })?;
++        let token = output.sample_token(token_uniform).map_err(|error| {
++            failure(
++                HcsnQviTree400ErrorV1::Output(error),
++                calls,
++                committed_ticks,
++                path.clone(),
++            )
++        })?;
+         let charged_units = calls.attempted_units();
+         if charged_units != 3 + committed_ticks + path.len()
+-            || charged_units != calls.completed_units() || charged_units > HCSN_QVI_TREE400_BUDGET_V1 {
+-            return Err(failure(HcsnQviTree400ErrorV1::Invariant, calls, committed_ticks, path));
++            || charged_units != calls.completed_units()
++            || charged_units > HCSN_QVI_TREE400_BUDGET_V1
++        {
++            return Err(failure(
++                HcsnQviTree400ErrorV1::Invariant,
++                calls,
++                committed_ticks,
++                path,
++            ));
+         }
+         Ok(HcsnQviTree400ExecutionV1 {
+-            binding, root_features, initial_state, output, leaf_index: index, route_index, route,
+-            path, calls, token, charged_units, remaining_units: HCSN_QVI_TREE400_BUDGET_V1 - charged_units,
++            binding,
++            root_features,
++            initial_state,
++            output,
++            leaf_index: index,
++            route_index,
++            route,
++            path,
++            calls,
++            token,
++            charged_units,
++            remaining_units: HCSN_QVI_TREE400_BUDGET_V1 - charged_units,
+             authority: AuthorityPosture::DENY_ALL,
+         })
+     }
+--- tested/codex-rs/hepta-neuron/src/hcsn_qvi_tree400_test_support.rs
++++ final/codex-rs/hepta-neuron/src/hcsn_qvi_tree400_test_support.rs
+@@ -9,60 +9,98 @@
+         checkpoint_digest: Digest32::of_bytes(b"tree400-synthetic-checkpoint"),
+         source_checkpoint_digest: Digest32::of_bytes(b"tree400-synthetic-parent"),
+         observed_fit_mean: [0.0; 64],
+-        encoder_weights: std::array::from_fn(|i| std::array::from_fn(|j| (i + j + 1) as f64 / 1024.0)),
++        encoder_weights: std::array::from_fn(|i| {
++            std::array::from_fn(|j| (i + j + 1) as f64 / 1024.0)
++        }),
+         encoder_bias: [0.1, -0.1, 0.2, -0.2, 0.05],
+         body: std::array::from_fn(|i| if i < 20 { 0.7 } else { 0.0 }),
+-        initial_boundary: std::array::from_fn(|i| std::array::from_fn(|j| (i + j + 1) as f64 / 128.0)),
++        initial_boundary: std::array::from_fn(|i| {
++            std::array::from_fn(|j| (i + j + 1) as f64 / 128.0)
++        }),
+         head_weights: std::array::from_fn(|i| std::array::from_fn(|j| (i + j + 1) as f64 / 64.0)),
+         head_bias: [0.0; 42],
+     })
+ }
+ 
+-pub(crate) fn control(output: HcsnQviBoundaryOutputModelV2) -> Result<HcsnQviAllBoundaryControlModelV2, HcsnQviAllBoundaryControlErrorV2> {
++pub(crate) fn control(
++    output: HcsnQviBoundaryOutputModelV2,
++) -> Result<HcsnQviAllBoundaryControlModelV2, HcsnQviAllBoundaryControlErrorV2> {
+     let binding = HcsnQviAllBoundaryControlBindingV2 {
+         checkpoint_digest: output.parameters().checkpoint_digest,
+         previous_checkpoint_digest: output.parameters().source_checkpoint_digest,
+         run_identity_digest: Digest32::of_bytes(b"tree400-synthetic-run"),
+         output_model_digest: output.digest(),
+     };
+-    HcsnQviAllBoundaryControlModelV2::from_parameters(output,
++    HcsnQviAllBoundaryControlModelV2::from_parameters(
++        output,
+         HcsnQviAllBoundaryControlParametersV2 {
+-            binding, driver_raw: [[0.7, -0.3, 0.2, 0.1, -0.2], [-0.6, 0.2, -0.1, 0.3, 0.1]],
+-            actor_weights: [[0.0; 3]; 15], actor_bias: [0.0, 1.0, 0.0],
+-        }, binding)
++            binding,
++            driver_raw: [[0.7, -0.3, 0.2, 0.1, -0.2], [-0.6, 0.2, -0.1, 0.3, 0.1]],
++            actor_weights: [[0.0; 3]; 15],
++            actor_bias: [0.0, 1.0, 0.0],
++        },
++        binding,
++    )
+ }
+ 
+ pub(crate) fn observed() -> HcsnQviObservedImageV1 {
+-    let mut pixels = [0.0; 64]; pixels[0] = 0.75; pixels[2] = 0.25;
+-    HcsnQviObservedImageV1 { source_digest: Digest32::of_bytes(b"tree400-observed"), pixels }
++    let mut pixels = [0.0; 64];
++    pixels[0] = 0.75;
++    pixels[2] = 0.25;
++    HcsnQviObservedImageV1 {
++        source_digest: Digest32::of_bytes(b"tree400-observed"),
++        pixels,
++    }
+ }
+ 
+ pub(crate) fn flat_words(state: &hcsn_qvi::State) -> Vec<u64> {
+-    state.boundary.iter().chain(state.active.iter().flatten())
+-        .chain(state.age.iter().flatten()).chain(&state.escape).map(|x| x.to_bits()).collect()
++    state
++        .boundary
++        .iter()
++        .chain(state.active.iter().flatten())
++        .chain(state.age.iter().flatten())
++        .chain(&state.escape)
++        .map(|x| x.to_bits())
++        .collect()
+ }
+ 
+ pub(crate) fn chain(depth: usize, route_index: u8) -> Vec<HcsnQviRoot15TreeNodeV1> {
+-    use HcsnQviRoot15TreeNodeV1::{Leaf, Test};
++    use HcsnQviRoot15TreeNodeV1::Leaf;
++    use HcsnQviRoot15TreeNodeV1::Test;
+     fn append(nodes: &mut Vec<HcsnQviRoot15TreeNodeV1>, depth: usize, route: u8) -> usize {
+-        let index = nodes.len(); nodes.push(Leaf { route_index: route });
++        let index = nodes.len();
++        nodes.push(Leaf { route_index: route });
+         if depth > 0 {
+             let deeper = append(nodes, depth - 1, route);
+-            let other = nodes.len(); nodes.push(Leaf { route_index: 0 });
++            let other = nodes.len();
++            nodes.push(Leaf { route_index: 0 });
+             let go_left = depth.is_multiple_of(2);
+-            nodes[index] = Test { feature: 13,
+-                threshold_bits: if go_left { (-0.0_f64).to_bits() } else { (-1.0_f64).to_bits() },
++            nodes[index] = Test {
++                feature: 13,
++                threshold_bits: if go_left {
++                    (-0.0_f64).to_bits()
++                } else {
++                    (-1.0_f64).to_bits()
++                },
+                 left: if go_left { deeper } else { other },
+-                right: if go_left { other } else { deeper } };
++                right: if go_left { other } else { deeper },
++            };
+         }
+         index
+     }
+-    let mut nodes = Vec::new(); append(&mut nodes, depth, route_index); nodes
++    let mut nodes = Vec::new();
++    append(&mut nodes, depth, route_index);
++    nodes
+ }
+ 
+-pub(crate) fn parameters(model: &HcsnQviAllBoundaryControlModelV2, nodes: Vec<HcsnQviRoot15TreeNodeV1>) -> HcsnQviRoot15TreeParametersV1 {
++pub(crate) fn parameters(
++    model: &HcsnQviAllBoundaryControlModelV2,
++    nodes: Vec<HcsnQviRoot15TreeNodeV1>,
++) -> HcsnQviRoot15TreeParametersV1 {
+     HcsnQviRoot15TreeParametersV1 {
+         feature_profile: HCSN_QVI_ROOT15_TREE_FEATURE_PROFILE_V1.to_owned(),
+-        control_digest: model.digest(), model_binding: model.parameters().binding, nodes,
++        control_digest: model.digest(),
++        model_binding: model.parameters().binding,
++        nodes,
+     }
+ }
+--- tested/codex-rs/hepta-neuron/src/hcsn_qvi_tree400_tests.rs
++++ final/codex-rs/hepta-neuron/src/hcsn_qvi_tree400_tests.rs
+@@ -1,25 +1,38 @@
+ use super::*;
+-use crate::hcsn_qvi_execution_spy as spy;
+-use crate::hcsn_qvi_tree400_test_support::*;
+ use crate::HcsnQviAllBoundaryRouteV2;
+ use crate::HcsnQviBoundaryOutputModelV2;
+ use crate::HcsnQviRoot15TreeErrorV1;
+-use crate::HcsnQviRoot15TreeNodeV1::{Leaf, Test};
++use crate::HcsnQviRoot15TreeNodeV1::Leaf;
++use crate::HcsnQviRoot15TreeNodeV1::Test;
++use crate::hcsn_qvi_execution_spy as spy;
++use crate::hcsn_qvi_tree400_test_support::*;
+ use pretty_assertions::assert_eq;
+ 
+-fn predicate_calls() -> usize { PREDICATE_CALLS.with(|calls| calls.replace(0)) }
++fn predicate_calls() -> usize {
++    PREDICATE_CALLS.with(|calls| calls.replace(0))
++}
+ 
+ #[test]
+ fn tree400_all_routes_have_same_full_carry_and_actual_predicate_cost() -> TestResult {
+-    use HcsnQviAllBoundaryRouteV2::{Emit, A, B, AA, AB, BA, BB};
++    use HcsnQviAllBoundaryRouteV2::A;
++    use HcsnQviAllBoundaryRouteV2::AA;
++    use HcsnQviAllBoundaryRouteV2::AB;
++    use HcsnQviAllBoundaryRouteV2::B;
++    use HcsnQviAllBoundaryRouteV2::BA;
++    use HcsnQviAllBoundaryRouteV2::BB;
++    use HcsnQviAllBoundaryRouteV2::Emit;
+     let model = control(output_model()?)?;
+     let unchanged = (model.encode(), model.output_model().encode());
+     for (route_index, route) in [Emit, A, B, AA, AB, BA, BB].iter().enumerate() {
+         let depth = route_index % 5;
+-        let tree = HcsnQviRoot15TreeV1::from_parameters(parameters(&model, chain(depth, route_index as u8)))?;
++        let tree = HcsnQviRoot15TreeV1::from_parameters(parameters(
++            &model,
++            chain(depth, route_index as u8),
++        ))?;
+         let reference = model.infer_static(&observed(), *route, 0.6)?;
+         let initial = model.output_model().infer_at_exit(&observed(), 0)?;
+-        spy::take(); predicate_calls();
++        spy::take();
++        predicate_calls();
+         let owner = model.prepare_tree400(&observed(), &tree)?;
+         assert_eq!(spy::take(), [1, 0, 0, 0]);
+         assert_eq!(predicate_calls(), 0);
+@@ -30,19 +43,52 @@
+         assert_eq!(actual.calls.predicates().attempted, depth);
+         assert_eq!(actual.calls.predicates().completed, depth);
+         assert_eq!(actual.calls.initialization().completed, 1);
+-        assert_eq!(actual.calls.ticks().completed, reference.output.executed_ticks);
++        assert_eq!(
++            actual.calls.ticks().completed,
++            reference.output.executed_ticks
++        );
+         assert_eq!(actual.calls.paired_head().completed, 1);
+-        assert_eq!(actual.calls.attempted_units(), actual.calls.completed_units());
+-        assert_eq!((actual.charged_units, actual.remaining_units),
+-            (reference.charged_units + depth, 39 - reference.charged_units - depth));
+-        assert_eq!(flat_words(&actual.initial_state), flat_words(&initial.state));
+-        assert_eq!(flat_words(&actual.output.state), flat_words(&reference.output.state));
+-        assert_eq!((actual.output.logits, actual.output.token_probabilities, actual.output.image,
+-            actual.output.image_u8, actual.output.event_count, actual.output.maximum_mass_error,
+-            actual.token, actual.route),
+-            (reference.output.logits, reference.output.token_probabilities, reference.output.image,
+-            reference.output.image_u8, reference.output.event_count, reference.output.maximum_mass_error,
+-            reference.token, reference.route));
++        assert_eq!(
++            actual.calls.attempted_units(),
++            actual.calls.completed_units()
++        );
++        assert_eq!(
++            (actual.charged_units, actual.remaining_units),
++            (
++                reference.charged_units + depth,
++                39 - reference.charged_units - depth
++            )
++        );
++        assert_eq!(
++            flat_words(&actual.initial_state),
++            flat_words(&initial.state)
++        );
++        assert_eq!(
++            flat_words(&actual.output.state),
++            flat_words(&reference.output.state)
++        );
++        assert_eq!(
++            (
++                actual.output.logits,
++                actual.output.token_probabilities,
++                actual.output.image,
++                actual.output.image_u8,
++                actual.output.event_count,
++                actual.output.maximum_mass_error,
++                actual.token,
++                actual.route
++            ),
++            (
++                reference.output.logits,
++                reference.output.token_probabilities,
++                reference.output.image,
++                reference.output.image_u8,
++                reference.output.event_count,
++                reference.output.maximum_mass_error,
++                reference.token,
++                reference.route
++            )
++        );
+         assert_eq!(actual.authority, AuthorityPosture::DENY_ALL);
+     }
+     assert_eq!((model.encode(), model.output_model().encode()), unchanged);
+@@ -55,31 +101,81 @@
+     let model = control(output_model()?)?;
+     let mut cases = vec![
+         (parameters(&model, vec![]), E::NodeCount),
+-        (parameters(&model, vec![Leaf { route_index: 0 }; 32]), E::NodeCount),
++        (
++            parameters(&model, vec![Leaf { route_index: 0 }; 32]),
++            E::NodeCount,
++        ),
+         (parameters(&model, vec![Leaf { route_index: 7 }]), E::Route),
+         (parameters(&model, chain(5, 0)), E::Depth),
+-        (parameters(&model, vec![Leaf { route_index: 0 }, Leaf { route_index: 1 }]), E::Shape),
++        (
++            parameters(
++                &model,
++                vec![Leaf { route_index: 0 }, Leaf { route_index: 1 }],
++            ),
++            E::Shape,
++        ),
+     ];
+     for (feature, threshold, left, right, error) in [
+-        (15, 0.0, 1, 2, E::Feature), (0, f64::NAN, 1, 2, E::Threshold),
+-        (0, f64::INFINITY, 1, 2, E::Threshold), (0, f64::NEG_INFINITY, 1, 2, E::Threshold),
+-        (0, 0.0, 1, 3, E::Edge), (0, 0.0, 1, 1, E::Edge), (0, 0.0, 0, 2, E::Shape),
++        (15, 0.0, 1, 2, E::Feature),
++        (0, f64::NAN, 1, 2, E::Threshold),
++        (0, f64::INFINITY, 1, 2, E::Threshold),
++        (0, f64::NEG_INFINITY, 1, 2, E::Threshold),
++        (0, 0.0, 1, 3, E::Edge),
++        (0, 0.0, 1, 1, E::Edge),
++        (0, 0.0, 0, 2, E::Shape),
+     ] {
+-        cases.push((parameters(&model, vec![Test { feature, threshold_bits: threshold.to_bits(), left, right },
+-            Leaf { route_index: 0 }, Leaf { route_index: 1 }]), error));
+-    }
+-    let mut shared = parameters(&model, vec![Test { feature: 0, threshold_bits: 0, left: 1, right: 2 },
+-        Test { feature: 0, threshold_bits: 0, left: 2, right: 3 },
+-        Leaf { route_index: 0 }, Leaf { route_index: 1 }]);
++        cases.push((
++            parameters(
++                &model,
++                vec![
++                    Test {
++                        feature,
++                        threshold_bits: threshold.to_bits(),
++                        left,
++                        right,
++                    },
++                    Leaf { route_index: 0 },
++                    Leaf { route_index: 1 },
++                ],
++            ),
++            error,
++        ));
++    }
++    let mut shared = parameters(
++        &model,
++        vec![
++            Test {
++                feature: 0,
++                threshold_bits: 0,
++                left: 1,
++                right: 2,
++            },
++            Test {
++                feature: 0,
++                threshold_bits: 0,
++                left: 2,
++                right: 3,
++            },
++            Leaf { route_index: 0 },
++            Leaf { route_index: 1 },
++        ],
++    );
+     cases.push((shared.clone(), E::Shape));
+-    shared.nodes = chain(0, 0); shared.feature_profile = "wrong-root-profile".to_owned();
++    shared.nodes = chain(0, 0);
++    shared.feature_profile = "wrong-root-profile".to_owned();
+     cases.push((shared, E::Profile));
+-    let mut zero = parameters(&model, chain(0, 0)); zero.control_digest = Digest32::ZERO;
++    let mut zero = parameters(&model, chain(0, 0));
++    zero.control_digest = Digest32::ZERO;
+     cases.push((zero, E::Binding));
+-    spy::take(); predicate_calls();
++    spy::take();
++    predicate_calls();
+     for (candidate, expected) in cases {
+-        assert_eq!(HcsnQviRoot15TreeV1::from_parameters(candidate).err(), Some(expected));
+-        assert_eq!(spy::take(), [0; 4]); assert_eq!(predicate_calls(), 0);
++        assert_eq!(
++            HcsnQviRoot15TreeV1::from_parameters(candidate).err(),
++            Some(expected)
++        );
++        assert_eq!(spy::take(), [0; 4]);
++        assert_eq!(predicate_calls(), 0);
+     }
+     Ok(())
+ }
+@@ -91,28 +187,43 @@
+     for field in 0..5 {
+         let mut p = parameters(&model, chain(0, 0));
+         match field {
+-            0 => p.control_digest = wrong, 1 => p.model_binding.checkpoint_digest = wrong,
++            0 => p.control_digest = wrong,
++            1 => p.model_binding.checkpoint_digest = wrong,
+             2 => p.model_binding.previous_checkpoint_digest = wrong,
+             3 => p.model_binding.run_identity_digest = wrong,
+             _ => p.model_binding.output_model_digest = wrong,
+         }
+         let tree = HcsnQviRoot15TreeV1::from_parameters(p)?;
+         spy::take();
+-        let error = model.prepare_tree400(&observed(), &tree).err().ok_or("binding was accepted")?;
++        let error = model
++            .prepare_tree400(&observed(), &tree)
++            .err()
++            .ok_or("binding was accepted")?;
+         assert_eq!(error.reason, HcsnQviTree400ErrorV1::Binding);
+-        assert_eq!(error.calls.attempted_units(), 0); assert_eq!(spy::take(), [0; 4]);
++        assert_eq!(error.calls.attempted_units(), 0);
++        assert_eq!(spy::take(), [0; 4]);
+     }
+     let tree = HcsnQviRoot15TreeV1::from_parameters(parameters(&model, chain(1, 1)))?;
+     for field in 0..5 {
+         let mut input = observed();
+         match field {
+-            0 => input.source_digest = Digest32::ZERO, 1 => input.pixels[0] = f64::NAN,
+-            2 => input.pixels[0] = -0.1, 3 => input.pixels[0] = 1.1, _ => input.pixels[1] = 0.5,
++            0 => input.source_digest = Digest32::ZERO,
++            1 => input.pixels[0] = f64::NAN,
++            2 => input.pixels[0] = -0.1,
++            3 => input.pixels[0] = 1.1,
++            _ => input.pixels[1] = 0.5,
+         }
+         spy::take();
+-        let error = model.prepare_tree400(&input, &tree).err().ok_or("input was accepted")?;
+-        assert_eq!(error.reason, HcsnQviTree400ErrorV1::Output(HcsnQviBoundaryOutputErrorV2::Input));
+-        assert_eq!(error.calls.attempted_units(), 0); assert_eq!(spy::take(), [0; 4]);
++        let error = model
++            .prepare_tree400(&input, &tree)
++            .err()
++            .ok_or("input was accepted")?;
++        assert_eq!(
++            error.reason,
++            HcsnQviTree400ErrorV1::Output(HcsnQviBoundaryOutputErrorV2::Input)
++        );
++        assert_eq!(error.calls.attempted_units(), 0);
++        assert_eq!(spy::take(), [0; 4]);
+     }
+     Ok(())
+ }
+@@ -122,12 +233,21 @@
+     let model = control(output_model()?)?;
+     let tree = HcsnQviRoot15TreeV1::from_parameters(parameters(&model, chain(4, 6)))?;
+     for uniform in [-0.1, 1.0, f64::NAN, f64::INFINITY] {
+-        spy::take(); predicate_calls();
++        spy::take();
++        predicate_calls();
+         let owner = model.prepare_tree400(&observed(), &tree)?;
+         let error = owner.finish(uniform).err().ok_or("uniform was accepted")?;
+         assert_eq!(error.reason, HcsnQviTree400ErrorV1::RandomVariate);
+-        assert_eq!((error.calls.attempted_units(), error.calls.completed_units(), error.committed_ticks), (1, 1, 0));
+-        assert!(error.path.is_empty()); assert_eq!(spy::take(), [1, 0, 0, 0]);
++        assert_eq!(
++            (
++                error.calls.attempted_units(),
++                error.calls.completed_units(),
++                error.committed_ticks
++            ),
++            (1, 1, 0)
++        );
++        assert!(error.path.is_empty());
++        assert_eq!(spy::take(), [1, 0, 0, 0]);
+         assert_eq!(predicate_calls(), 0);
+     }
+     Ok(())
+@@ -137,19 +257,34 @@
+ fn tree400_exact_comparison_words_and_root_only_choice_ignore_output_head() -> TestResult {
+     let model = control(output_model()?)?;
+     for threshold in [0.0_f64, -0.0, f64::from_bits(1), -f64::from_bits(1)] {
+-        let nodes = vec![Test { feature: 13, threshold_bits: threshold.to_bits(), left: 1, right: 2 },
+-            Leaf { route_index: 1 }, Leaf { route_index: 2 }];
++        let nodes = vec![
++            Test {
++                feature: 13,
++                threshold_bits: threshold.to_bits(),
++                left: 1,
++                right: 2,
++            },
++            Leaf { route_index: 1 },
++            Leaf { route_index: 2 },
++        ];
+         let tree = HcsnQviRoot15TreeV1::from_parameters(parameters(&model, nodes.clone()))?;
+         let mut output_parameters = model.output_model().parameters().clone();
+         output_parameters.head_bias[0] += 1.0;
+-        let other_model = control(HcsnQviBoundaryOutputModelV2::from_parameters(output_parameters)?)?;
++        let other_model = control(HcsnQviBoundaryOutputModelV2::from_parameters(
++            output_parameters,
++        )?)?;
+         let other_tree = HcsnQviRoot15TreeV1::from_parameters(parameters(&other_model, nodes))?;
+         let actual = model.prepare_tree400(&observed(), &tree)?.finish(0.6)?;
+-        let other = other_model.prepare_tree400(&observed(), &other_tree)?.finish(0.6)?;
++        let other = other_model
++            .prepare_tree400(&observed(), &other_tree)?
++            .finish(0.6)?;
+         assert_eq!(actual.route_index, if threshold < 0.0 { 2 } else { 1 });
+         assert_eq!(actual.path[0].threshold_bits, threshold.to_bits());
+         assert_eq!(actual.path[0].observed_bits, 0.0_f64.to_bits());
+-        assert_eq!((actual.root_features, &actual.path, &actual.route), (other.root_features, &other.path, &other.route));
++        assert_eq!(
++            (actual.root_features, &actual.path, &actual.route),
++            (other.root_features, &other.path, &other.route)
++        );
+         assert_ne!(actual.output.logits, other.output.logits);
+         assert_ne!(actual.binding, other.binding);
+     }
+@@ -160,14 +295,22 @@
+ fn tree400_binary_roundtrip_and_noncanonical_envelopes() -> TestResult {
+     let model = control(output_model()?)?;
+     let tree = HcsnQviRoot15TreeV1::from_parameters(parameters(&model, chain(4, 6)))?;
+-    let bytes = tree.encode(); let decoded = HcsnQviRoot15TreeV1::decode(&bytes)?;
+-    assert_eq!(decoded.encode(), bytes); assert_eq!(decoded.digest(), tree.digest());
++    let bytes = tree.encode();
++    let decoded = HcsnQviRoot15TreeV1::decode(&bytes)?;
++    assert_eq!(decoded.encode(), bytes);
++    assert_eq!(decoded.digest(), tree.digest());
+     assert_eq!(decoded.parameters(), tree.parameters());
+     let mut invalid = vec![bytes[..183].to_vec(), bytes[..bytes.len() - 1].to_vec()];
+-    let mut extra = bytes.clone(); extra.push(0); invalid.push(extra);
++    let mut extra = bytes.clone();
++    extra.push(0);
++    invalid.push(extra);
+     for offset in [0, 11, 15, 180, 186, 196] {
+-        let mut broken = bytes.clone(); broken[offset] ^= 4; invalid.push(broken);
+-    }
+-    for broken in invalid { assert!(HcsnQviRoot15TreeV1::decode(&broken).is_err()); }
+-    Ok(())
+-}
++        let mut broken = bytes.clone();
++        broken[offset] ^= 4;
++        invalid.push(broken);
++    }
++    for broken in invalid {
++        assert!(HcsnQviRoot15TreeV1::decode(&broken).is_err());
++    }
++    Ok(())
++}

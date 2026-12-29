@@ -1,0 +1,126 @@
+{
+  "actual_failed_job": "1a2b7afeaf5-d253-3df2e",
+  "all_35_fixed_claim": false,
+  "classification_is_not_35_independent_root_cause_proofs": true,
+  "complete_original_junit_reparsed_here": false,
+  "default_ignored": 6,
+  "failed": 35,
+  "failed_candidate_patch": "c8f88207ae0a9022fb78fe4febde1a7de2e2d4fa5d083ef1136fab4b768a3752",
+  "junit_skipped": 0,
+  "missing_original_reader_source": {
+    "bytes": 4070,
+    "path": "/workspace/scratch/29c21622cfa1/runtime_hia_objective_prompt_failure_review_v1/inspect_original_junit.py",
+    "sha256": "a585a1f19277709d40725b6d71e1b3e05c46457e95e8d38bed4fa7c7a832c04e"
+  },
+  "named_saved_failure_fragments": [
+    {
+      "category": "FIXTURE_ADMISSION_ORDER",
+      "cause_statement": "The retained panic occurs while appending the expired durable record, before the intended live deadline guard.",
+      "classname": "codex-hepta-agentd",
+      "fragment_scope": "Exact UTF-8 value of the published capture's text field, not a newly retrieved complete original stderr/JUnit file.",
+      "minimum_action": "Use the already-frozen two-line observed_at correction; retain the deadline and all WAL/AuthBus checks. Full Rust gate still required.",
+      "name": "state::isolation_tests::current_durable_run_start_requires_live_owner_trust",
+      "new_execution": false,
+      "saved_fragment": {
+        "bytes": 956,
+        "path": "/workspace/scratch/29c21622cfa1/runtime_hia_objective_prompt_failure_review_v1/failure_fragments/01.published-junit-text.txt",
+        "sha256": "bfd707f0364e54f907b29f527509741139c568b4f8e5a3766bb2b485b5ee72b6"
+      }
+    },
+    {
+      "category": "MISSING_REAL_CLI_ARTIFACT",
+      "cause_statement": "Exact NotFound return names the real codex binary and absolute target/dev-small fallback. This is a missing prerequisite, not evidence that the subsequent product semantics passed.",
+      "classname": "codex-hepta-agentd::native_terminal_capture_driver",
+      "fragment_scope": "Exact UTF-8 value of the published capture's text field, not a newly retrieved complete original stderr/JUnit file.",
+      "minimum_action": "Build the actual locked codex-cli binary with the same profile and target directory before the unchanged suite. No shim or fabricated CARGO_BIN_EXE.",
+      "name": "actual_driver_captures_censored_evidence_and_recovers_cancelled_reply",
+      "new_execution": false,
+      "saved_fragment": {
+        "bytes": 769,
+        "path": "/workspace/scratch/29c21622cfa1/runtime_hia_objective_prompt_failure_review_v1/failure_fragments/02.published-junit-text.txt",
+        "sha256": "be249627bb01032216fbced8b0a21a5665791614a4bc9e4f3353b25f3444ffee"
+      }
+    },
+    {
+      "category": "MISSING_REAL_CLI_ARTIFACT",
+      "cause_statement": "Exact NotFound return names the real codex binary and absolute target/dev-small fallback. This is a missing prerequisite, not evidence that the subsequent product semantics passed.",
+      "classname": "codex-hepta-agentd::native_terminal_capture_durable_driver",
+      "fragment_scope": "Exact UTF-8 value of the published capture's text field, not a newly retrieved complete original stderr/JUnit file.",
+      "minimum_action": "Build the actual locked codex-cli binary with the same profile and target directory before the unchanged suite. No shim or fabricated CARGO_BIN_EXE.",
+      "name": "actual_driver_journals_before_observer_and_cold_recovery_never_resubmits_or_appends",
+      "new_execution": false,
+      "saved_fragment": {
+        "bytes": 797,
+        "path": "/workspace/scratch/29c21622cfa1/runtime_hia_objective_prompt_failure_review_v1/failure_fragments/03.published-junit-text.txt",
+        "sha256": "85e409ce94b065558375045b36453936d88df88783a3b69d463ed1865cd6d011"
+      }
+    },
+    {
+      "category": "MISSING_REAL_CLI_ARTIFACT",
+      "cause_statement": "Exact NotFound return names the real codex binary and absolute target/dev-small fallback. This is a missing prerequisite, not evidence that the subsequent product semantics passed.",
+      "classname": "codex-hepta-agentd::native_terminal_capture_durable_history",
+      "fragment_scope": "Exact UTF-8 value of the published capture's text field, not a newly retrieved complete original stderr/JUnit file.",
+      "minimum_action": "Build the actual locked codex-cli binary with the same profile and target directory before the unchanged suite. No shim or fabricated CARGO_BIN_EXE.",
+      "name": "cold_history_preserves_outcome_ack_without_claiming_relation_admission",
+      "new_execution": false,
+      "saved_fragment": {
+        "bytes": 771,
+        "path": "/workspace/scratch/29c21622cfa1/runtime_hia_objective_prompt_failure_review_v1/failure_fragments/04.published-junit-text.txt",
+        "sha256": "23420aaf2f00701b3723d0d1fe06164b4f18d5c8f308689f6553fd144103f0c3"
+      }
+    },
+    {
+      "category": "UNRESOLVED_ZERO_MOCK_REQUEST",
+      "cause_statement": "The saved final failure establishes zero matched requests; it does not identify the first earlier runtime error or prove a candidate semantic regression.",
+      "classname": "codex-hepta-agentd::runtime_codex_product_e2e",
+      "fragment_scope": "Exact UTF-8 value of the published capture's text field, not a newly retrieved complete original stderr/JUnit file.",
+      "minimum_action": "Read the actual test/caller and retain the earliest returned error and phase before teardown. Keep the expected request count and original success assertions. No production patch is justified yet.",
+      "name": "runtime_codex_product_caller_commits_one_authorized_terminal_turn",
+      "new_execution": false,
+      "saved_fragment": {
+        "bytes": 1270,
+        "path": "/workspace/scratch/29c21622cfa1/runtime_hia_objective_prompt_failure_review_v1/failure_fragments/05.published-junit-text.txt",
+        "sha256": "3ef570fcf3ea82fa89ecb74f7eae69cf0a991da2d728f401d99ecc6e8d8f4f6c"
+      }
+    }
+  ],
+  "new_definite_API_regression_established_by_these_failure_fragments": false,
+  "original_archives_and_junit_missing_here": [
+    {
+      "available_locally": false,
+      "bytes": 57709,
+      "path": "/home/qian-qi/hepta-cell-audit-222d-20261227/objective-validation-compilefix-c8f882-v1/evidence.tar.gz",
+      "sha256": "3dd3e6b116b9fd8b980840c9e4f83d74c981284fa598d52bb674f71c22ed7b64"
+    },
+    {
+      "available_locally": false,
+      "bytes": 85651,
+      "path": "/home/qian-qi/hepta-cell-audit-222d-20261227/objective-runtime-failure-c8f882-v1/evidence.tar.gz",
+      "sha256": "4027506bcc49f878429b410cd3dc8949b6611b1e8eed9dcdc4f0de556639c163"
+    },
+    {
+      "available_locally": false,
+      "bytes": 137949,
+      "path": "/home/qian-qi/hepta-cell-audit-222d-20261227/objective-runtime-failure-c8f882-v1/evidence/test.junit.xml",
+      "sha256": "a27bfd8c98aeab7b561c8e62cdbefd589758a14e26097b2d4bb2580b102a2924"
+    }
+  ],
+  "outer_exit": 1,
+  "passed": 296,
+  "reader_status": "AST_ONLY_NOT_EXECUTED",
+  "schema": "ndu.objective.failure-classification.v1",
+  "selected": 331,
+  "source_commit": "60366fd8c451991e185c54c8b2bdc4eb9c125439",
+  "sun_len_aggregate": {
+    "confidence": "Published observation identifies the signature; exact paths and all thirty stacks not newly read.",
+    "count": 30,
+    "evidence": {
+      "bytes": 6795,
+      "path": "/workspace/scratch/29c21622cfa1/runtime_hia_objective_prompt_failure_review_v1/originals/C8_OBSERVED_FAILURE_CAPTURE.json",
+      "sha256": "e3d6caf655da081d73686bd302ce0c8ff5187af8f9b41911b99a481b977095b7"
+    },
+    "minimum_action": "Use the source-declared short task-owned TMPDIR in a future separately authorized standard gate; record actual socket paths and do not suppress tests or relax sandbox/authority.",
+    "per_case_original_text_available_here": false
+  },
+  "test_exit": 100
+}

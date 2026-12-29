@@ -1,0 +1,122 @@
+{
+  "bank_reads": 0,
+  "case_names": [
+    "index_larger_than_old_tail_is_retained",
+    "exhausted_tail_refuses_before_append",
+    "crossed_raw_cap_retains_event_then_stops",
+    "resource_limits_and_maximum_index_layout"
+  ],
+  "cases": [
+    {
+      "case": "index_larger_than_old_tail_is_retained",
+      "observed": {
+        "begin_bytes": 5396209,
+        "bytes_after": 5396675,
+        "bytes_before": 8,
+        "dummy_entries": 28609,
+        "file": {
+          "bytes": 5396675,
+          "sha256": "7e4e68e02cc6f0a27c9e7bdbc94d16043d9da33e8e090217b1b9537ab220db13"
+        },
+        "frames": 1,
+        "new_reserve": 67108864,
+        "old_reserve": 1048576
+      },
+      "passed": true
+    },
+    {
+      "case": "exhausted_tail_refuses_before_append",
+      "observed": {
+        "after": {
+          "bytes": 8,
+          "sha256": "f150b891df41c4bb4da8c5f91482210ff291fa323abd20df2d54cd069391c6f7"
+        },
+        "before": {
+          "bytes": 8,
+          "sha256": "f150b891df41c4bb4da8c5f91482210ff291fa323abd20df2d54cd069391c6f7"
+        },
+        "error": {
+          "message": "Post-cap event reserve exhausted",
+          "type": "RuntimeError"
+        },
+        "injected_tail_used": 67100672,
+        "injection_scope": "pure administrative counter only, zero actual calls"
+      },
+      "passed": true
+    },
+    {
+      "case": "crossed_raw_cap_retains_event_then_stops",
+      "observed": {
+        "crossing_error": {
+          "message": "Event retained but raw cap crossed before the next operation",
+          "type": "RuntimeError"
+        },
+        "crossing_file": {
+          "bytes": 1553,
+          "sha256": "62805adf693e7fb77050887467e7aaf8156d340193c51377491e19c35463fea4"
+        },
+        "failed_store": true,
+        "final_file": {
+          "bytes": 2088,
+          "sha256": "39a485171ae6f0bbd4e2cd96e1e79e0b30f67e38a6f9f7308142369b92503605"
+        },
+        "frames": 2,
+        "next_gate": {
+          "message": "Cooperative or failed-storage boundary before next operation",
+          "type": "RuntimeError"
+        }
+      },
+      "passed": true
+    },
+    {
+      "case": "resource_limits_and_maximum_index_layout",
+      "observed": {
+        "above_max_error": {
+          "message": "Declared raw cap must be between one byte and 5 GiB",
+          "type": "ValueError"
+        },
+        "archive_caps": [
+          6442450944,
+          12884901888
+        ],
+        "child_limits": {
+          "RLIMIT_AS": [
+            3221225472,
+            3221225472
+          ],
+          "RLIMIT_CORE": [
+            0,
+            0
+          ],
+          "RLIMIT_CPU": [
+            1470,
+            1500
+          ],
+          "RLIMIT_FSIZE": [
+            6442450944,
+            6442450944
+          ]
+        },
+        "fixed_index_bound": 5468415,
+        "free": 34359738368,
+        "max_log": 5502926848,
+        "pack_cap": 67108863,
+        "raw_cap": 5368709120,
+        "rejected_path_created": false,
+        "tail_reserve": 67108864
+      },
+      "passed": true
+    }
+  ],
+  "commit": "dbb8b5f09485f418a54ef21cbf6ee6f6b41898de",
+  "executor_manifest": "a854ae11ef50fe11f9ea2a34f5cf3d435cfbdf2980d23a4c0b946276e6a5ed6d",
+  "groups": 4,
+  "large_capacity_allocation_tested": false,
+  "model_calls": 0,
+  "numerical_training_calls": 0,
+  "original_six_science_pure_groups_replayed": 0,
+  "passed": true,
+  "schema": "natural400.joint.capacity-pure.v2",
+  "scope": "Real small frame I/O and actual resource constants; not a proof that training succeeds.",
+  "source_manifest": "6f19e6511b235f2c2456422f8c475a6e346afcb8c2c35acac2b25d2a4aad6a39"
+}

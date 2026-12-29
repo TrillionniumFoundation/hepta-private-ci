@@ -1,0 +1,129 @@
+{
+  "schema": "hepta.encoder-recovery.root-review.v4",
+  "source_manifest_sha256": "e1a9d43e1fb20d83d1f18b9523bf8a223b82116d771c05ebce130b59ea5b1d38",
+  "source_packet": {
+    "bytes": 373558,
+    "sha256": "28c19a49900b74cc21e49999a5568766de1fd87f40bda7103b16a9eca141b0aa",
+    "all_six_chunks_version_bound": true
+  },
+  "all_20_source_members_checked": true,
+  "all_20_v3_to_v4_before_after_sha_checked": true,
+  "four_changed_python_modules_reviewed": [
+    "prior_inputs.py",
+    "restore_environment.py",
+    "recovery_common.py",
+    "restore_once.py"
+  ],
+  "unchanged_range_transport_and_assets": true,
+  "unchanged_39_versions_and_ten_transformer_source_contract": true,
+  "prior_failure": {
+    "job": "1a2b2eb2b6c-d253-30846",
+    "source_commit": "f372c65a2dfbc5ae2beceac8374c222c47859753",
+    "readback_sha256": "a5aafa6796841d6d083202e0b6c9e6c0d785c8b6012f16870574e3bf823f9d29",
+    "readback_status": "PASSED",
+    "original_role_status": "FAILED",
+    "original_reader_exit1_retained": true,
+    "readback_control_records": 131,
+    "zip_members": 132,
+    "root_re_downloaded_whole_zip_or_torch_prefix": false,
+    "whole_wheels": 33,
+    "whole_bytes": 79038008,
+    "torch_prefix": {
+      "bytes": 148963328,
+      "sha256": "232ed97830e0998bc526785f7cfbdf27c3f075647c3636f323ed6a12cc50003c"
+    },
+    "remaining_bytes": 61774458
+  },
+  "pip_change": {
+    "PIP_CONFIG_FILE": "/dev/null",
+    "require_virtualenv_for_install_and_check": true,
+    "retain_runtime_job_identity": true,
+    "exact_pip_configuration_source_sha256": "5e4022052d21a73b0cf8b17442ee61bcf58efc1b3aefea1029160506e31b112b",
+    "system_pip_wheel_not_substituted": true
+  },
+  "actual_static_status": {
+    "at_unix_ms": 1798300162813,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a2b30ad024-d253-30cfc",
+    "launch_nonce": "e0c8999af3c03f0ae31d411a5bf541b7",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 362,
+        "stored": 362
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "actual_static_logs": {
+    "audit_recorded": true,
+    "job_id": "1a2b30ad024-d253-30cfc",
+    "stderr": {
+      "bytes_hex": "",
+      "eof": true,
+      "next_offset": 0,
+      "offset": 0,
+      "size": 0,
+      "text": ""
+    },
+    "stdout": {
+      "bytes_hex": "7b2268616e646f6666223a207b226279746573223a20313930392c202270617468223a20222f686f6d652f7169616e2d71692f486570746152756e74696d655461736b732f6e64752d656d62656464696e6767656d6d61322d7265636f766572792d32303236313232362d76342f5354415449435f48414e444f46462e6a736f6e222c2022736861323536223a202263363562396339633034323135333565376631333264623632306232373364363435626464326362383163343131636236323638393063633332393434323464227d2c20226e6574776f726b5f63616c6c73223a20302c2022726f6c655f63616c6c73223a20302c2022736f757263655f6d616e69666573745f736861323536223a202265316139643433653166623230643833643166313862393532336266386132323362383231313664373731633035656263653133306235396561356231643338222c2022737461747573223a2022504153534544227d0a",
+      "eof": true,
+      "next_offset": 362,
+      "offset": 0,
+      "size": 362,
+      "text": "{\"handoff\": {\"bytes\": 1909, \"path\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v4/STATIC_HANDOFF.json\", \"sha256\": \"c65b9c9c0421535e7f132db620b273d645bdd2cb81c411cb626890cc3294424d\"}, \"network_calls\": 0, \"role_calls\": 0, \"source_manifest_sha256\": \"e1a9d43e1fb20d83d1f18b9523bf8a223b82116d771c05ebce130b59ea5b1d38\", \"status\": \"PASSED\"}\n"
+    }
+  },
+  "resource_basis": {
+    "original_environment_job": "1a2b2eb2b6c-d253-30846",
+    "original_status": "FAILED",
+    "wall_seconds": 1203.41829469,
+    "retained_whole_wheel_bytes": 79038008,
+    "retained_torch_prefix_bytes": 148963328,
+    "locked_total_bytes": 289775794,
+    "remaining_locked_download_bytes": 61774458,
+    "torch_first_head_elapsed": 91.48616870100159,
+    "torch_prefix_final_elapsed": 1203.3802473260002,
+    "observed_torch_bytes_per_second_lower_display": 133972,
+    "observed_authorized_transient_retries": 5,
+    "planning_rate_bytes_per_second": 65536,
+    "planning_remaining_download_seconds_ceil": 943,
+    "network_safety_allowance_seconds": 1900,
+    "install_and_complete_inventory_allowance_seconds": 1200,
+    "other_copy_source_hash_control_allowance_seconds": 500,
+    "work_seconds": 3600,
+    "outer_extra_finalize_seconds": 180,
+    "not_a_universal_completion_guarantee": true,
+    "original_1200s_budget_not_reused": true,
+    "original_package_versions_hashes_and_ten_transformer_sources_unchanged": true
+  },
+  "allowed_role": "environment",
+  "new_role_calls": 0,
+  "new_network_calls": 0,
+  "new_model_or_encoder_calls": 0,
+  "conclusion": "Source is ready for one actual environment resume after verified Git publication. Source review and prior-prefix readback are not an installed environment success."
+}

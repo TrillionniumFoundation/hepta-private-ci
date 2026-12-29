@@ -1,0 +1,46 @@
+{
+  "schema": "hepta.controlled-qvi.source-freeze.v1",
+  "status": "AST/JSON syntax inspected; no controlled scientific forward, VJP or optimizer execution yet",
+  "files": {
+    "physics.py": {
+      "sha256": "f5383bedf26d75b5e4b2848be289c97413d1f5ce157c1af829c83f3bbaba0739",
+      "bytes": 667
+    },
+    "controlled_qvi.py": {
+      "sha256": "d422a03643e7a9c51b66a6fd6e859ca985e8009a2572917872dd18c89beaa980",
+      "bytes": 5872
+    },
+    "controlled_objective.py": {
+      "sha256": "acaafa3ed111df820f25f35366ea4d32c63bd618fee12825ed5a7695ef0fbf97",
+      "bytes": 4900
+    },
+    "controlled_adjoint.py": {
+      "sha256": "415b7cd5e468587bb9c6c327ee1c55b95d7806819e3ca95e188d276bbd617cde",
+      "bytes": 6195
+    },
+    "qualification_support.py": {
+      "sha256": "254c859c60345994c166fd051061ca05c2b003a2e411057c9e671222930cf60c",
+      "bytes": 4690
+    },
+    "qualification_negatives.py": {
+      "sha256": "dbac8bbef4c6bbecaf4182526be93fa245c242f332def7defeea7a1c3be7de34",
+      "bytes": 5064
+    },
+    "verify_controlled_qvi.py": {
+      "sha256": "3dc7c42bf29c6fcfde3f8cb0b7991bf71d41d74e8b6078b9f3e7d911b3b9afa7",
+      "bytes": 10243
+    },
+    "DESIGN_ZH.md": {
+      "sha256": "59c12c0f10ecaa15b50d56421f0574ce525f6961dfb723babd373017bf7a003a",
+      "bytes": 7650
+    },
+    "PROTOCOL.json": {
+      "sha256": "a0c8f20d545b7db5ed1e7e91ff87ec8e3dd7a27ab67de3b4707dcdede5baa91e",
+      "bytes": 3626
+    }
+  },
+  "qvi_dependency_sha256": "40bb9a0d9de91a45b35a3cefd34e43e1b31c93cf9036fe9a6a2bbbad7331c7ca",
+  "command": "python3 verify_controlled_qvi.py --teacher /path/to/teacher.hcsnq --output /path/to/new_qualification_directory",
+  "benchmark_data_accessed": false,
+  "provenance": "actual HCSNQ001 QVI; finite shared control tree assembly; existing fixed-grid and conditional continuum theory explicitly reused"
+}

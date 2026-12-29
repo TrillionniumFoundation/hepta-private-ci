@@ -1,0 +1,37 @@
+{
+  "host": "rog",
+  "executable": "/usr/bin/python3.14",
+  "args": [
+    "-I",
+    "-S",
+    "-B",
+    "/home/qian-qi/work/ndu-natural400-text-single-pilot-29c21622-20261226-v1/frozen_source/execution/supervise.py",
+    "--commit",
+    "ROOT_ACTUAL_COMMIT_REQUIRED",
+    "--executor-manifest",
+    "ROOT_ACTUAL_EXECUTOR_MANIFEST_REQUIRED",
+    "--publication",
+    "/home/qian-qi/work/ndu-natural400-text-single-pilot-29c21622-20261226-v1/ROOT_ACTUAL_PUBLICATION.json",
+    "--output",
+    "/home/qian-qi/work/ndu-natural400-text-single-pilot-29c21622-20261226-v1/first_pilot_v1",
+    "--bank-root",
+    "/home/qian-qi/work/ndu-risk-418b8fb2-20261225/natural_local_cpu600_v1/inputs/bank_v1",
+    "--gate-bindings",
+    "/home/qian-qi/work/ndu-natural400-text-single-pilot-29c21622-20261226-v1/PURE_GATES_BINDING.root.json",
+    "--gate-bindings-sha256",
+    "ROOT_ACTUAL_PURE_GATES_BINDING_SHA_REQUIRED"
+  ],
+  "cwd": "/home/qian-qi/work/ndu-natural400-text-single-pilot-29c21622-20261226-v1",
+  "env": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1"
+  },
+  "idempotency_key": "ndu-natural400-fixed-text-real8-first-29c21622-20261226-v1",
+  "timeout_seconds": 510,
+  "cpu_quota_percent": 100,
+  "memory_max_bytes": 4294967296,
+  "nice": 15
+}

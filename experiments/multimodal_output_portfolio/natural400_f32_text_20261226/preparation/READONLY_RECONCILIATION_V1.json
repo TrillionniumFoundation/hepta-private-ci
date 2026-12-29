@@ -1,0 +1,197 @@
+{
+  "schema": "ndu.f32-text.readonly-reconciliation.v1",
+  "status": "READ_ONLY_COMPLETE",
+  "source_packet": {
+    "host": "desktop",
+    "path": "/home/qian-qi/work/ndu-modal-allocation-synthetic-29c21622-20261226-desktop-v1/F32_TEXT_ROG_PROFILE_SOURCE_PACKET_V1.json",
+    "bytes": 187107,
+    "sha256": "7a8f9e502ebf7b970760b0f6b25ed0ae6df348b8dfae6ca29d4d044acc746730"
+  },
+  "source_manifest_sha256": "569656056e29691e28a76ded6275ea129afc35c6bde5a5ead9db7a1a1b139154",
+  "executor_manifest_sha256": "b3dfd2cd1e5f1e5990074303dbaf68391ebb3a05e667eeeb690cb55b18e0cd20",
+  "scientific_profile": {
+    "host": "rog",
+    "python": "/usr/bin/python3.14",
+    "unchanged": true,
+    "new_science_executed": 0,
+    "awaits_actual_publication_and_authorization": true
+  },
+  "rog": {
+    "health_requests": 1,
+    "health_original": {
+      "authenticated": true,
+      "diagnostics_redacted": true,
+      "host": "rog",
+      "measurement": "SSH invocation roundtrip including connection setup or reuse, authentication, remote shell startup and fixed response; not ICMP RTT.",
+      "platform": "linux",
+      "reachable": true,
+      "schema": "hepta-host-health-v1",
+      "ssh_roundtrip_ms": 8039.501208000001,
+      "status": "healthy",
+      "timeout_ms": 10000,
+      "transport": "ssh"
+    },
+    "old_packet_path": "/home/qian-qi/work/ndu-natural400-shared-margin-lp-29c21622-20261226-v1/F32_TEXT_SOURCE_PACKET_V1.json",
+    "old_write_result_preserved": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Broken pipe (os error 32)"
+        }
+      ],
+      "structuredContent": {
+        "error_code": "INVALID_ARGUMENT"
+      },
+      "isError": true
+    },
+    "followup_file_info_original": {
+      "content": [
+        {
+          "type": "text",
+          "text": "remote helper on rog-ts failed with 1\nstdout:\n\nstderr:\nFileNotFoundError: [Errno 2] No such file or directory: 'F32_TEXT_SOURCE_PACKET_V1.json'"
+        }
+      ],
+      "structuredContent": {
+        "error_code": "INVALID_ARGUMENT"
+      },
+      "isError": true
+    },
+    "reconciliation": "Exact requested path returned FileNotFoundError after healthy authenticated normal challenge; absent at this read",
+    "blind_rewrite": 0,
+    "source_tree_creation": 0
+  },
+  "desktop_old_summary": {
+    "path": "/home/qian-qi/work/ndu-f32-text-static-review-29c21622-20261226-v1/preparation/F32_PREPARATION_HANDOFF_V1.json",
+    "intended_bytes": {
+      "bytes": 42753,
+      "sha256": "9a50212e7e03bb66563bdd1670e08473e92a811da7fd8a9a7baa8da7a2e215fc"
+    },
+    "old_write_result_preserved": {
+      "content": [
+        {
+          "type": "text",
+          "text": "tool call error: tool call failed for `codex_apps/h.binary_write`\n\nCaused by:\n    Mcp error: -32603: MCP request timed out"
+        }
+      ],
+      "isError": true
+    },
+    "followup_file_info_original": {
+      "content": [
+        {
+          "type": "text",
+          "text": "remote helper on desktop-ts failed with 1\nstdout:\n\nstderr:\nFileNotFoundError: [Errno 2] No such file or directory: 'F32_PREPARATION_HANDOFF_V1.json'"
+        }
+      ],
+      "structuredContent": {
+        "error_code": "INVALID_ARGUMENT"
+      },
+      "isError": true
+    },
+    "reconciliation": "Prior UNKNOWN summary is absent at this exact-path read; no rewrite. This new independent concise file replaces no original."
+  },
+  "static": {
+    "host": "desktop",
+    "root": "/home/qian-qi/work/ndu-f32-text-static-review-29c21622-20261226-v1",
+    "report": {
+      "path": "/home/qian-qi/work/ndu-f32-text-static-review-29c21622-20261226-v1/preparation/STATIC_REPORT.json",
+      "bytes": 6193,
+      "sha256": "3119c1afc055910fcec1017597a885d90264de59dd60f1b83b8e9d5e85629be0"
+    },
+    "handoff": {
+      "path": "/home/qian-qi/work/ndu-f32-text-static-review-29c21622-20261226-v1/preparation/STATIC_HANDOFF.json",
+      "bytes": 804,
+      "sha256": "312871de85aa9432f80013f4a2a09f744a6dadd64498b1130f74e7b42ed24d3a"
+    },
+    "request_original": {
+      "path": "/home/qian-qi/work/ndu-f32-text-static-review-29c21622-20261226-v1/preparation/REQUEST.original.json",
+      "bytes": 6053,
+      "sha256": "754043fa0387395ecfe81f36edc3f442b91b99fb0c598a7010827fae9ef99404"
+    },
+    "original_request_identity": {
+      "host": "desktop",
+      "executable": "/usr/bin/python3.12",
+      "cwd": "/home/qian-qi/work",
+      "idempotency_key": "ndu-f32-text-static-only-desktop-v1-29c21622",
+      "scope": "source/AST only; no F32/NumPy/model execution"
+    },
+    "report_fields": {
+      "status": "PASSED",
+      "files": 31,
+      "AST_compile": 23,
+      "NumPy_imports": 0,
+      "candidate_imports": 0,
+      "F32_ops": 0,
+      "bank_reads": 0,
+      "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+      "executable": "/usr/bin/python3.12",
+      "elapsed_seconds": 2.177611983999668
+    },
+    "every_report_member_compared_to_packet_index": true,
+    "archive": {
+      "bytes": 140580,
+      "path": "/home/qian-qi/work/ndu-f32-text-static-review-29c21622-20261226-v1.zip",
+      "sha256": "cb6d351fefd7d87c453035c2a355b4273902efd46f22cdd3ca046654f977d756"
+    },
+    "normal_terminal_original": {
+      "at_unix_ms": 1798297285111,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a2b2dee5a7-d253-306e1",
+      "launch_nonce": "ddc201aab71062620d8214f0e354f70a",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 752,
+          "stored": 752
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "normal_logs_original": {
+      "audit_recorded": true,
+      "job_id": "1a2b2dee5a7-d253-306e1",
+      "stderr": {
+        "bytes_hex": "",
+        "eof": true,
+        "next_offset": 0,
+        "offset": 0,
+        "size": 0,
+        "text": ""
+      },
+      "stdout": {
+        "bytes_hex": "7b224153545f636f6d70696c65223a2032332c202261726368697665223a207b226279746573223a203134303538302c202270617468223a20222f686f6d652f7169616e2d71692f776f726b2f6e64752d6633322d746578742d7374617469632d7265766965772d32396332313632322d32303236313232362d76312e7a6970222c2022736861323536223a202263623664333531666566643764383763343533303335633261333535623432373339303265666434366632326364643363613034363635346639373764373536227d2c20226578656375746f725f6d616e69666573745f736861323536223a202262336466643263643165356631653539393030373433303364626166363833393165626233613035653636376565656236393063623535623138653063643230222c202266696c6573223a2033312c20227265706f7274223a207b226279746573223a20363139332c202270617468223a20222f686f6d652f7169616e2d71692f776f726b2f6e64752d6633322d746578742d7374617469632d7265766965772d32396332313632322d32303236313232362d76312f7072657061726174696f6e2f5354415449435f5245504f52542e6a736f6e222c2022736861323536223a202233313139633161666330353539313066636563313031373539376138383564393032363464653539646436306631623833623865396435653835363239626530227d2c2022736369656e63655f63616c6c73223a20302c2022736f757263655f6d616e69666573745f736861323536223a202235363936353630353665323936393165323861373664656436323735656131323961666333356336626465356135656164396462376131613162313339313534222c2022736f757263655f726f6f74223a20222f686f6d652f7169616e2d71692f776f726b2f6e64752d6633322d746578742d7374617469632d7265766965772d32396332313632322d32303236313232362d7631222c2022737461747573223a2022504153534544227d0a",
+        "eof": true,
+        "next_offset": 752,
+        "offset": 0,
+        "size": 752,
+        "text": "{\"AST_compile\": 23, \"archive\": {\"bytes\": 140580, \"path\": \"/home/qian-qi/work/ndu-f32-text-static-review-29c21622-20261226-v1.zip\", \"sha256\": \"cb6d351fefd7d87c453035c2a355b4273902efd46f22cdd3ca046654f977d756\"}, \"executor_manifest_sha256\": \"b3dfd2cd1e5f1e5990074303dbaf68391ebb3a05e667eeeb690cb55b18e0cd20\", \"files\": 31, \"report\": {\"bytes\": 6193, \"path\": \"/home/qian-qi/work/ndu-f32-text-static-review-29c21622-20261226-v1/preparation/STATIC_REPORT.json\", \"sha256\": \"3119c1afc055910fcec1017597a885d90264de59dd60f1b83b8e9d5e85629be0\"}, \"science_calls\": 0, \"source_manifest_sha256\": \"569656056e29691e28a76ded6275ea129afc35c6bde5a5ead9db7a1a1b139154\", \"source_root\": \"/home/qian-qi/work/ndu-f32-text-static-review-29c21622-20261226-v1\", \"status\": \"PASSED\"}\n"
+      }
+    }
+  },
+  "operations_in_this_reconciliation": "one normal ROG health; exact-path read-only identity checks; three desktop metadata files; original normal static job status/log readback; no process launch, numerical computation or source mutation",
+  "archive_scope": "The earlier static ZIP remains immutable; this reconciliation sidecar is separate and not claimed to be an original ZIP member",
+  "git_ref_mutations": 0,
+  "old_failures_preserved": true
+}

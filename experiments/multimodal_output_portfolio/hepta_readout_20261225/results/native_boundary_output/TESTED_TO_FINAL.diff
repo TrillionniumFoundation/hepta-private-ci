@@ -1,0 +1,676 @@
+--- tested/codex-rs/hepta-neuron/examples/hcsn_qvi_boundary_output_probe.rs
++++ final/codex-rs/hepta-neuron/examples/hcsn_qvi_boundary_output_probe.rs
+@@ -12,29 +12,41 @@
+ use serde_json::json;
+ 
+ fn word(bytes: &[u8]) -> f64 {
+-    let mut value = [0; 8]; value.copy_from_slice(bytes); f64::from_le_bytes(value)
++    let mut value = [0; 8];
++    value.copy_from_slice(bytes);
++    f64::from_le_bytes(value)
+ }
+ 
+ fn main() -> Result<(), Box<dyn std::error::Error>> {
+     let mut args = std::env::args_os().skip(/*n*/ 1);
+     let path = args.next().ok_or("expected one HCSNO002 model path")?;
+-    if args.next().is_some() { return Err("expected one HCSNO002 model path".into()); }
++    if args.next().is_some() {
++        return Err("expected one HCSNO002 model path".into());
++    }
+     let mut bytes = Vec::new();
+-    std::fs::File::open(path)?.take(HCSN_QVI_BOUNDARY_OUTPUT_MODEL_BYTES_V2 as u64 + 1).read_to_end(&mut bytes)?;
++    std::fs::File::open(path)?
++        .take(HCSN_QVI_BOUNDARY_OUTPUT_MODEL_BYTES_V2 as u64 + 1)
++        .read_to_end(&mut bytes)?;
+     let model = HcsnQviBoundaryOutputModelV2::decode(&bytes)?;
+     if model.encode() != bytes || HcsnQviOutputModelV1::decode(&bytes).is_ok() {
+         return Err("word roundtrip differs or legacy decoder accepted the new profile".into());
+     }
+     let mut request = Vec::new();
+-    std::io::stdin().take(/*limit*/ 565).read_to_end(&mut request)?;
++    std::io::stdin()
++        .take(/*limit*/ 565)
++        .read_to_end(&mut request)?;
+     if request.len() != 564 || &request[..8] != b"HCSNI001" {
+         return Err("expected exact observed-checkerboard HCSNI001 request".into());
+     }
+-    let mut depth_bytes = [0; 4]; depth_bytes.copy_from_slice(&request[8..12]);
++    let mut depth_bytes = [0; 4];
++    depth_bytes.copy_from_slice(&request[8..12]);
+     let depth = u32::from_be_bytes(depth_bytes) as usize;
+-    let mut source = [0; 32]; source.copy_from_slice(&request[12..44]);
+-    let input = HcsnQviObservedImageV1 { source_digest: Digest32::from_array(source),
+-        pixels: std::array::from_fn(|i| word(&request[44 + 8*i..52 + 8*i])) };
++    let mut source = [0; 32];
++    source.copy_from_slice(&request[12..44]);
++    let input = HcsnQviObservedImageV1 {
++        source_digest: Digest32::from_array(source),
++        pixels: std::array::from_fn(|i| word(&request[44 + 8 * i..52 + 8 * i])),
++    };
+     let unit_uniform = word(&request[556..564]);
+     if !unit_uniform.is_finite() || !(0.0..1.0).contains(&unit_uniform) {
+         return Err("invalid supplied token variate".into());
+--- tested/codex-rs/hepta-neuron/src/hcsn_qvi_boundary_execution.rs
++++ final/codex-rs/hepta-neuron/src/hcsn_qvi_boundary_execution.rs
+@@ -4,27 +4,49 @@
+ impl HcsnQviBoundaryOutputModelV2 {
+     /// Run exactly the requested prefix and then one fused paired projection.
+     /// The abstract charge is encoder1 + depth ticks + two decoder outputs.
+-    pub fn infer_at_exit(&self, input: &HcsnQviObservedImageV1, depth: usize)
+-        -> Result<HcsnQviBoundaryPairedOutputV2, HcsnQviBoundaryOutputErrorV2> {
+-        if !HCSN_QVI_BOUNDARY_OUTPUT_EXITS_V2.contains(&depth) { return Err(HcsnQviBoundaryOutputErrorV2::Exit); }
+-        if input.source_digest.is_zero() || input.pixels.iter().enumerate().any(|(i, value)|
+-            !value.is_finite() || !(0.0..=1.0).contains(value) || (!visible(i) && *value != 0.0)) {
++    pub fn infer_at_exit(
++        &self,
++        input: &HcsnQviObservedImageV1,
++        depth: usize,
++    ) -> Result<HcsnQviBoundaryPairedOutputV2, HcsnQviBoundaryOutputErrorV2> {
++        if !HCSN_QVI_BOUNDARY_OUTPUT_EXITS_V2.contains(&depth) {
++            return Err(HcsnQviBoundaryOutputErrorV2::Exit);
++        }
++        if input.source_digest.is_zero()
++            || input.pixels.iter().enumerate().any(|(i, value)| {
++                !value.is_finite() || !(0.0..=1.0).contains(value) || (!visible(i) && *value != 0.0)
++            })
++        {
+             return Err(HcsnQviBoundaryOutputErrorV2::Input);
+         }
+         let mut input_bytes = b"hepta.hcsn.qvi.observed-checkerboard.v1".to_vec();
+-        for value in input.pixels { input_bytes.extend_from_slice(&value.to_le_bytes()); }
++        for value in input.pixels {
++            input_bytes.extend_from_slice(&value.to_le_bytes());
++        }
+         let encoded = std::array::from_fn(|j| {
+-            let sum = input.pixels.iter().enumerate().map(|(i, value)|
+-                (value - self.parameters.observed_fit_mean[i]) * self.parameters.encoder_weights[i][j]).sum::<f64>();
++            let sum = input
++                .pixels
++                .iter()
++                .enumerate()
++                .map(|(i, value)| {
++                    (value - self.parameters.observed_fit_mean[i])
++                        * self.parameters.encoder_weights[i][j]
++                })
++                .sum::<f64>();
+             (sum + self.parameters.encoder_bias[j]).tanh()
+         });
+-        let initial = self.initial.encode(&self.model, &HcsnQviInitialInputV1 {
+-            source_digest: input.source_digest, features: encoded,
+-        })?;
++        let initial = self.initial.encode(
++            &self.model,
++            &HcsnQviInitialInputV1 {
++                source_digest: input.source_digest,
++                features: encoded,
++            },
++        )?;
+         let mut state = initial.state().clone();
+         let mut event_count = [0.0; 8];
+         let mut executed_ticks = 0;
+-        let mut maximum_mass_error = (0..8).map(|cell| (state.mass(cell) - 1.0).abs())
++        let mut maximum_mass_error = (0..8)
++            .map(|cell| (state.mass(cell) - 1.0).abs())
+             .fold(/*init*/ 0.0_f64, f64::max);
+         for _ in 0..depth {
+             let tick = self.model.step(&state, encoded)?;
+@@ -35,34 +57,64 @@
+             }
+             executed_ticks += 1;
+         }
+-        let boundary_features = state.boundary.map(|b| 2.0 * (b - qvi::LOW) / qvi::SPAN - 1.0);
++        let boundary_features = state
++            .boundary
++            .map(|b| 2.0 * (b - qvi::LOW) / qvi::SPAN - 1.0);
+         let logits: [f64; 42] = std::array::from_fn(|j| {
+-            boundary_features.iter().enumerate().map(|(i, value)| value * self.parameters.head_weights[i][j])
+-                .sum::<f64>() + self.parameters.head_bias[j]
++            boundary_features
++                .iter()
++                .enumerate()
++                .map(|(i, value)| value * self.parameters.head_weights[i][j])
++                .sum::<f64>()
++                + self.parameters.head_bias[j]
+         });
+-        if logits.iter().any(|v| !v.is_finite()) { return Err(HcsnQviBoundaryOutputErrorV2::NumericalFailure); }
+-        let maximum = logits[..10].iter().copied().fold(f64::NEG_INFINITY, f64::max);
+-        let mut token_probabilities: [f64; 10] = std::array::from_fn(|i| (logits[i] - maximum).exp());
++        if logits.iter().any(|v| !v.is_finite()) {
++            return Err(HcsnQviBoundaryOutputErrorV2::NumericalFailure);
++        }
++        let maximum = logits[..10]
++            .iter()
++            .copied()
++            .fold(f64::NEG_INFINITY, f64::max);
++        let mut token_probabilities: [f64; 10] =
++            std::array::from_fn(|i| (logits[i] - maximum).exp());
+         let total = token_probabilities.iter().sum::<f64>();
+-        for probability in &mut token_probabilities { *probability /= total; }
++        for probability in &mut token_probabilities {
++            *probability /= total;
++        }
+         let mut image = input.pixels;
+         let mut missing = 0;
+         for (index, value) in image.iter_mut().enumerate() {
+             if !visible(index) {
+                 let logit = logits[10 + missing];
+                 let e = (-logit.abs()).exp();
+-                *value = if logit >= 0.0 { 1.0 / (1.0 + e) } else { e / (1.0 + e) };
++                *value = if logit >= 0.0 {
++                    1.0 / (1.0 + e)
++                } else {
++                    e / (1.0 + e)
++                };
+                 missing += 1;
+             }
+         }
+         let image_u8 = image.map(|value| (255.0 * value).round_ties_even() as u8);
+-        Ok(HcsnQviBoundaryPairedOutputV2 { model_digest: self.digest,
++        Ok(HcsnQviBoundaryPairedOutputV2 {
++            model_digest: self.digest,
+             checkpoint_digest: self.parameters.checkpoint_digest,
+             source_checkpoint_digest: self.parameters.source_checkpoint_digest,
+-            source_digest: input.source_digest, input_digest: Digest32::of_bytes(&input_bytes),
+-            initial_identity: initial.identity().clone(), encoded, state, boundary_features,
+-            logits, token_probabilities, image, image_u8, exit_depth: depth, executed_ticks,
+-            charged_units: 3 + executed_ticks, event_count, maximum_mass_error,
++            source_digest: input.source_digest,
++            input_digest: Digest32::of_bytes(&input_bytes),
++            initial_identity: initial.identity().clone(),
++            encoded,
++            state,
++            boundary_features,
++            logits,
++            token_probabilities,
++            image,
++            image_u8,
++            exit_depth: depth,
++            executed_ticks,
++            charged_units: 3 + executed_ticks,
++            event_count,
++            maximum_mass_error,
+             authority: AuthorityPosture::DENY_ALL,
+         })
+     }
+--- tested/codex-rs/hepta-neuron/src/hcsn_qvi_boundary_output.rs
++++ final/codex-rs/hepta-neuron/src/hcsn_qvi_boundary_output.rs
+@@ -14,7 +14,8 @@
+ pub const HCSN_QVI_BOUNDARY_OUTPUT_EXITS_V2: [usize; 4] = [0, 16, 32, 64];
+ pub const HCSN_QVI_BOUNDARY_OUTPUT_UNIT_PRICE_V2: f64 = 0.0005;
+ pub const HCSN_QVI_BOUNDARY_OUTPUT_PROFILE_V2: &str = "hepta.hcsn.qvi.output.v2.HCSNO002.f64le.observed-checkerboard-64.encoder-5.reset-deposit.all-boundary-last8.dual-10-32";
+-pub const HCSN_QVI_BOUNDARY_READOUT_PROFILE_V2: &str = "hepta.hcsn.qvi.readout.v2.all-boundary-last8.f64.research";
++pub const HCSN_QVI_BOUNDARY_READOUT_PROFILE_V2: &str =
++    "hepta.hcsn.qvi.readout.v2.all-boundary-last8.f64.research";
+ const MAGIC: &[u8; 8] = b"HCSNO002";
+ 
+ /// Original F64 arrays for this explicit readout. The 48 affine initial weights
+@@ -34,10 +35,14 @@
+ 
+ impl HcsnQviBoundaryOutputParametersV2 {
+     fn words(&self) -> impl Iterator<Item = &f64> {
+-        self.observed_fit_mean.iter().chain(self.encoder_weights.iter().flatten())
+-            .chain(&self.encoder_bias).chain(&self.body)
++        self.observed_fit_mean
++            .iter()
++            .chain(self.encoder_weights.iter().flatten())
++            .chain(&self.encoder_bias)
++            .chain(&self.body)
+             .chain(self.initial_boundary.iter().flatten())
+-            .chain(self.head_weights.iter().flatten()).chain(&self.head_bias)
++            .chain(self.head_weights.iter().flatten())
++            .chain(&self.head_bias)
+     }
+ 
+     fn encode(&self) -> Vec<u8> {
+@@ -46,15 +51,24 @@
+         bytes.extend_from_slice(&1_u32.to_be_bytes());
+         bytes.extend_from_slice(self.checkpoint_digest.as_array());
+         bytes.extend_from_slice(self.source_checkpoint_digest.as_array());
+-        for value in self.words() { bytes.extend_from_slice(&value.to_le_bytes()); }
++        for value in self.words() {
++            bytes.extend_from_slice(&value.to_le_bytes());
++        }
+         bytes
+     }
+ }
+ 
+ #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+ pub enum HcsnQviBoundaryOutputErrorV2 {
+-    Envelope, Parameters, Normalization, Input, Exit, RandomVariate, NumericalFailure,
+-    Kernel(qvi::Error), Initial(HcsnQviInitialStateErrorV1),
++    Envelope,
++    Parameters,
++    Normalization,
++    Input,
++    Exit,
++    RandomVariate,
++    NumericalFailure,
++    Kernel(qvi::Error),
++    Initial(HcsnQviInitialStateErrorV1),
+ }
+ impl std::fmt::Display for HcsnQviBoundaryOutputErrorV2 {
+     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+@@ -63,10 +77,14 @@
+ }
+ impl std::error::Error for HcsnQviBoundaryOutputErrorV2 {}
+ impl From<qvi::Error> for HcsnQviBoundaryOutputErrorV2 {
+-    fn from(value: qvi::Error) -> Self { Self::Kernel(value) }
++    fn from(value: qvi::Error) -> Self {
++        Self::Kernel(value)
++    }
+ }
+ impl From<HcsnQviInitialStateErrorV1> for HcsnQviBoundaryOutputErrorV2 {
+-    fn from(value: HcsnQviInitialStateErrorV1) -> Self { Self::Initial(value) }
++    fn from(value: HcsnQviInitialStateErrorV1) -> Self {
++        Self::Initial(value)
++    }
+ }
+ 
+ /// A separate numerical owner, not a type alias or an old-controller adapter.
+@@ -78,58 +96,97 @@
+     digest: Digest32,
+ }
+ 
+-fn visible(index: usize) -> bool { (index / 8 + index % 8).is_multiple_of(/*rhs*/ 2) }
++fn visible(index: usize) -> bool {
++    (index / 8 + index % 8).is_multiple_of(/*rhs*/ 2)
++}
+ 
+ impl HcsnQviBoundaryOutputModelV2 {
+-    pub fn from_parameters(parameters: HcsnQviBoundaryOutputParametersV2) -> Result<Self, HcsnQviBoundaryOutputErrorV2> {
+-        if parameters.checkpoint_digest.is_zero() || parameters.source_checkpoint_digest.is_zero()
+-            || parameters.words().any(|v| !v.is_finite() || v.abs() > 16.0) {
++    pub fn from_parameters(
++        parameters: HcsnQviBoundaryOutputParametersV2,
++    ) -> Result<Self, HcsnQviBoundaryOutputErrorV2> {
++        if parameters.checkpoint_digest.is_zero()
++            || parameters.source_checkpoint_digest.is_zero()
++            || parameters.words().any(|v| !v.is_finite() || v.abs() > 16.0)
++        {
+             return Err(HcsnQviBoundaryOutputErrorV2::Parameters);
+         }
+-        if parameters.observed_fit_mean.iter().enumerate().any(|(i, v)|
+-            !(0.0..=1.0).contains(v) || (!visible(i) && *v != 0.0)) {
++        if parameters
++            .observed_fit_mean
++            .iter()
++            .enumerate()
++            .any(|(i, v)| !(0.0..=1.0).contains(v) || (!visible(i) && *v != 0.0))
++        {
+             return Err(HcsnQviBoundaryOutputErrorV2::Normalization);
+         }
+         let mut body = [0.0; qvi::PARAMETERS];
+         body[..76].copy_from_slice(&parameters.body);
+         let mut initial_parameters = [0.0; 2400];
+-        for (target, value) in initial_parameters.iter_mut().zip(parameters.initial_boundary.iter().flatten()) {
++        for (target, value) in initial_parameters
++            .iter_mut()
++            .zip(parameters.initial_boundary.iter().flatten())
++        {
+             *target = *value;
+         }
+-        Ok(Self { digest: Digest32::of_bytes(&parameters.encode()),
++        Ok(Self {
++            digest: Digest32::of_bytes(&parameters.encode()),
+             model: qvi::Model::from_parameters(body)?,
+-            initial: HcsnQviInitialStateEncoderV1::from_parameters(HcsnQviInitialLawV1::ResetDeposit, initial_parameters)?,
+-            parameters })
++            initial: HcsnQviInitialStateEncoderV1::from_parameters(
++                HcsnQviInitialLawV1::ResetDeposit,
++                initial_parameters,
++            )?,
++            parameters,
++        })
+     }
+ 
+     /// Exact HCSNO002 only; the readout tag is not the HCSNO001 arm field.
+     pub fn decode(bytes: &[u8]) -> Result<Self, HcsnQviBoundaryOutputErrorV2> {
+-        if bytes.len() != HCSN_QVI_BOUNDARY_OUTPUT_MODEL_BYTES_V2 || &bytes[..8] != MAGIC
+-            || bytes[8..12] != 2_u32.to_be_bytes() || bytes[12..16] != 1_u32.to_be_bytes() {
++        if bytes.len() != HCSN_QVI_BOUNDARY_OUTPUT_MODEL_BYTES_V2
++            || &bytes[..8] != MAGIC
++            || bytes[8..12] != 2_u32.to_be_bytes()
++            || bytes[12..16] != 1_u32.to_be_bytes()
++        {
+             return Err(HcsnQviBoundaryOutputErrorV2::Envelope);
+         }
+-        let mut checkpoint = [0; 32]; checkpoint.copy_from_slice(&bytes[16..48]);
+-        let mut source = [0; 32]; source.copy_from_slice(&bytes[48..80]);
+-        let values: Vec<_> = bytes[80..].chunks_exact(/*chunk_size*/ 8).map(|chunk| {
+-            let mut word = [0; 8]; word.copy_from_slice(chunk); f64::from_le_bytes(word)
+-        }).collect();
++        let mut checkpoint = [0; 32];
++        checkpoint.copy_from_slice(&bytes[16..48]);
++        let mut source = [0; 32];
++        source.copy_from_slice(&bytes[48..80]);
++        let values: Vec<_> = bytes[80..]
++            .chunks_exact(/*chunk_size*/ 8)
++            .map(|chunk| {
++                let mut word = [0; 8];
++                word.copy_from_slice(chunk);
++                f64::from_le_bytes(word)
++            })
++            .collect();
+         let mut cursor = 0;
+-        let mut next = || { let value = values[cursor]; cursor += 1; value };
++        let mut next = || {
++            let value = values[cursor];
++            cursor += 1;
++            value
++        };
+         Self::from_parameters(HcsnQviBoundaryOutputParametersV2 {
+             checkpoint_digest: Digest32::from_array(checkpoint),
+             source_checkpoint_digest: Digest32::from_array(source),
+             observed_fit_mean: std::array::from_fn(|_| next()),
+             encoder_weights: std::array::from_fn(|_| std::array::from_fn(|_| next())),
+-            encoder_bias: std::array::from_fn(|_| next()), body: std::array::from_fn(|_| next()),
++            encoder_bias: std::array::from_fn(|_| next()),
++            body: std::array::from_fn(|_| next()),
+             initial_boundary: std::array::from_fn(|_| std::array::from_fn(|_| next())),
+             head_weights: std::array::from_fn(|_| std::array::from_fn(|_| next())),
+             head_bias: std::array::from_fn(|_| next()),
+         })
+     }
+ 
+-    pub fn encode(&self) -> Vec<u8> { self.parameters.encode() }
+-    pub fn digest(&self) -> Digest32 { self.digest }
+-    pub fn parameters(&self) -> &HcsnQviBoundaryOutputParametersV2 { &self.parameters }
++    pub fn encode(&self) -> Vec<u8> {
++        self.parameters.encode()
++    }
++    pub fn digest(&self) -> Digest32 {
++        self.digest
++    }
++    pub fn parameters(&self) -> &HcsnQviBoundaryOutputParametersV2 {
++        &self.parameters
++    }
+ }
+ 
+ /// Eight current normalized boundaries, with a complete paired-output law.
+@@ -165,7 +222,9 @@
+         let mut total = 0.0;
+         for (index, probability) in self.token_probabilities.iter().enumerate() {
+             total += probability;
+-            if unit_uniform < total { return Ok(index as u8); }
++            if unit_uniform < total {
++                return Ok(index as u8);
++            }
+         }
+         Ok(9)
+     }
+--- tested/codex-rs/hepta-neuron/src/hcsn_qvi_boundary_output_tests.rs
++++ final/codex-rs/hepta-neuron/src/hcsn_qvi_boundary_output_tests.rs
+@@ -11,9 +11,14 @@
+     let mut p = HcsnQviBoundaryOutputParametersV2 {
+         checkpoint_digest: Digest32::of_bytes(b"untrained-all-boundary-fixture"),
+         source_checkpoint_digest: Digest32::of_bytes(b"untrained-origin"),
+-        observed_fit_mean: [0.0; 64], encoder_weights: [[0.0; 5]; 64], encoder_bias: [0.0; 5],
+-        body: [0.0; 76], initial_boundary: [[0.0; 6]; 8],
+-        head_weights: std::array::from_fn(|i| std::array::from_fn(|j| if i == j { 1.0 } else { 0.0 })),
++        observed_fit_mean: [0.0; 64],
++        encoder_weights: [[0.0; 5]; 64],
++        encoder_bias: [0.0; 5],
++        body: [0.0; 76],
++        initial_boundary: [[0.0; 6]; 8],
++        head_weights: std::array::from_fn(|i| {
++            std::array::from_fn(|j| if i == j { 1.0 } else { 0.0 })
++        }),
+         head_bias: [0.0; 42],
+     };
+     p.body[68..76].copy_from_slice(&[-1.0, -0.8, -0.6, -0.4, 0.4, 0.6, 0.8, 1.0]);
+@@ -22,47 +27,89 @@
+ }
+ 
+ fn input() -> HcsnQviObservedImageV1 {
+-    let mut pixels = [0.0; 64]; pixels[0] = 1.0;
+-    HcsnQviObservedImageV1 { source_digest: Digest32::of_bytes(b"observed-only-boundary-fixture"), pixels }
+-}
+-
+-fn legacy(p: &HcsnQviBoundaryOutputParametersV2) -> Result<HcsnQviOutputModelV1, HcsnQviOutputErrorV1> {
++    let mut pixels = [0.0; 64];
++    pixels[0] = 1.0;
++    HcsnQviObservedImageV1 {
++        source_digest: Digest32::of_bytes(b"observed-only-boundary-fixture"),
++        pixels,
++    }
++}
++
++fn legacy(
++    p: &HcsnQviBoundaryOutputParametersV2,
++) -> Result<HcsnQviOutputModelV1, HcsnQviOutputErrorV1> {
+     HcsnQviOutputModelV1::from_parameters(HcsnQviOutputParametersV1 {
+-        checkpoint_digest: p.checkpoint_digest, arm: HcsnQviOutputArmV1::ConditionedInitial,
+-        observed_fit_mean: p.observed_fit_mean, encoder_weights: p.encoder_weights, encoder_bias: p.encoder_bias,
+-        body: p.body, initial_boundary: p.initial_boundary, head_weights: p.head_weights, head_bias: p.head_bias,
++        checkpoint_digest: p.checkpoint_digest,
++        arm: HcsnQviOutputArmV1::ConditionedInitial,
++        observed_fit_mean: p.observed_fit_mean,
++        encoder_weights: p.encoder_weights,
++        encoder_bias: p.encoder_bias,
++        body: p.body,
++        initial_boundary: p.initial_boundary,
++        head_weights: p.head_weights,
++        head_bias: p.head_bias,
+     })
+ }
+ 
+ fn state_words(state: &qvi::State) -> Vec<f64> {
+-    state.boundary.iter().chain(state.active.iter().flatten()).chain(state.age.iter().flatten())
+-        .chain(&state.escape).copied().collect()
++    state
++        .boundary
++        .iter()
++        .chain(state.active.iter().flatten())
++        .chain(state.age.iter().flatten())
++        .chain(&state.escape)
++        .copied()
++        .collect()
+ }
+ 
+ #[test]
+ fn exact_codec_preserves_original_words_and_rejects_version_alias_and_bad_origins() -> TestResult {
+-    let mut p = parameters(); p.head_bias[41] = -0.0; p.head_bias[40] = f64::from_bits(/*v*/ 1);
++    let mut p = parameters();
++    p.head_bias[41] = -0.0;
++    p.head_bias[40] = f64::from_bits(/*v*/ 1);
+     let model = HcsnQviBoundaryOutputModelV2::from_parameters(p.clone())?;
+     let bytes = model.encode();
+     let loaded = HcsnQviBoundaryOutputModelV2::decode(&bytes)?;
+-    assert_eq!((loaded.encode(), loaded.digest(), loaded.parameters()), (bytes.clone(), model.digest(), &p));
++    assert_eq!(
++        (loaded.encode(), loaded.digest(), loaded.parameters()),
++        (bytes.clone(), model.digest(), &p)
++    );
+     let old = legacy(&p)?;
+-    assert_eq!(HcsnQviOutputModelV1::decode(&bytes).err(), Some(HcsnQviOutputErrorV1::Envelope));
+-    assert_eq!(HcsnQviBoundaryOutputModelV2::decode(&old.encode()).err(), Some(HcsnQviBoundaryOutputErrorV2::Envelope));
++    assert_eq!(
++        HcsnQviOutputModelV1::decode(&bytes).err(),
++        Some(HcsnQviOutputErrorV1::Envelope)
++    );
++    assert_eq!(
++        HcsnQviBoundaryOutputModelV2::decode(&old.encode()).err(),
++        Some(HcsnQviBoundaryOutputErrorV2::Envelope)
++    );
+     for offset in [0, 11, 15] {
+-        let mut bad = bytes.clone(); bad[offset] = 255;
+-        assert_eq!(HcsnQviBoundaryOutputModelV2::decode(&bad).err(), Some(HcsnQviBoundaryOutputErrorV2::Envelope));
++        let mut bad = bytes.clone();
++        bad[offset] = 255;
++        assert_eq!(
++            HcsnQviBoundaryOutputModelV2::decode(&bad).err(),
++            Some(HcsnQviBoundaryOutputErrorV2::Envelope)
++        );
+     }
+     for start in [16, 48] {
+-        let mut bad = bytes.clone(); bad[start..start+32].fill(/*value*/ 0);
+-        assert_eq!(HcsnQviBoundaryOutputModelV2::decode(&bad).err(), Some(HcsnQviBoundaryOutputErrorV2::Parameters));
+-    }
+-    let mut extra = bytes.clone(); extra.push(/*value*/ 0);
++        let mut bad = bytes.clone();
++        bad[start..start + 32].fill(/*value*/ 0);
++        assert_eq!(
++            HcsnQviBoundaryOutputModelV2::decode(&bad).err(),
++            Some(HcsnQviBoundaryOutputErrorV2::Parameters)
++        );
++    }
++    let mut extra = bytes.clone();
++    extra.push(/*value*/ 0);
+     assert!(HcsnQviBoundaryOutputModelV2::decode(&extra).is_err());
+-    assert!(HcsnQviBoundaryOutputModelV2::decode(&bytes[..bytes.len()-1]).is_err());
++    assert!(HcsnQviBoundaryOutputModelV2::decode(&bytes[..bytes.len() - 1]).is_err());
+     for bad in [f64::NAN, f64::INFINITY, 16.01] {
+-        let mut changed = p.clone(); changed.initial_boundary[0][0] = bad;
+-        assert_eq!(HcsnQviBoundaryOutputModelV2::from_parameters(changed).err(), Some(HcsnQviBoundaryOutputErrorV2::Parameters));
++        let mut changed = p.clone();
++        changed.initial_boundary[0][0] = bad;
++        assert_eq!(
++            HcsnQviBoundaryOutputModelV2::from_parameters(changed).err(),
++            Some(HcsnQviBoundaryOutputErrorV2::Parameters)
++        );
+     }
+     Ok(())
+ }
+@@ -78,10 +125,24 @@
+     }
+     let model = HcsnQviBoundaryOutputModelV2::from_parameters(p.clone())?;
+     let output = model.infer_at_exit(&input(), /*depth*/ 0)?;
+-    let expected: [f64; 8] = std::array::from_fn(|i| (output.encoded[0] * weights[i] + bias[i]).tanh());
+-    assert!(output.boundary_features.iter().zip(expected).all(|(a, b)| (a - b).abs() < 2e-14));
++    let expected: [f64; 8] =
++        std::array::from_fn(|i| (output.encoded[0] * weights[i] + bias[i]).tanh());
++    assert!(
++        output
++            .boundary_features
++            .iter()
++            .zip(expected)
++            .all(|(a, b)| (a - b).abs() < 2e-14)
++    );
+     assert_eq!(&output.logits[..8], output.boundary_features.as_slice());
+-    assert_eq!((output.executed_ticks, output.charged_units, output.authority), (0, 3, AuthorityPosture::DENY_ALL));
++    assert_eq!(
++        (
++            output.executed_ticks,
++            output.charged_units,
++            output.authority
++        ),
++        (0, 3, AuthorityPosture::DENY_ALL)
++    );
+     let old = legacy(&p)?.infer_at_exit(&input(), /*depth*/ 0)?;
+     assert_eq!(old.initial_identity, output.initial_identity);
+     assert_eq!(&old.features[..4], &output.boundary_features[4..]);
+@@ -92,7 +153,8 @@
+ }
+ 
+ #[test]
+-fn positive_prefix_retains_the_actual_physical_law_but_reads_all_current_boundaries() -> TestResult {
++fn positive_prefix_retains_the_actual_physical_law_but_reads_all_current_boundaries() -> TestResult
++{
+     let p = parameters();
+     let model = HcsnQviBoundaryOutputModelV2::from_parameters(p.clone())?;
+     let old = legacy(&p)?;
+@@ -102,10 +164,33 @@
+     for depth in [16, 32, 64] {
+         let output = model.infer_at_exit(&input, depth)?;
+         let previous = old.infer_at_exit(&input, depth)?;
+-        assert_eq!((state_words(&output.state), output.event_count, output.maximum_mass_error),
+-                   (state_words(&previous.state), previous.event_count, previous.maximum_mass_error));
+-        assert_eq!(output.boundary_features, output.state.boundary.map(|b| 2.0 * (b - qvi::LOW) / qvi::SPAN - 1.0));
+-        assert_eq!((output.exit_depth, output.executed_ticks, output.charged_units), (depth, depth, 3 + depth));
++        assert_eq!(
++            (
++                state_words(&output.state),
++                output.event_count,
++                output.maximum_mass_error
++            ),
++            (
++                state_words(&previous.state),
++                previous.event_count,
++                previous.maximum_mass_error
++            )
++        );
++        assert_eq!(
++            output.boundary_features,
++            output
++                .state
++                .boundary
++                .map(|b| 2.0 * (b - qvi::LOW) / qvi::SPAN - 1.0)
++        );
++        assert_eq!(
++            (
++                output.exit_depth,
++                output.executed_ticks,
++                output.charged_units
++            ),
++            (depth, depth, 3 + depth)
++        );
+         assert_ne!(state_words(&output.state), state_words(&initial.state));
+         assert!((output.token_probabilities.iter().sum::<f64>() - 1.0).abs() < 1e-13);
+     }
+@@ -117,17 +202,40 @@
+ fn rejected_inputs_and_quantized_sampling_keep_the_independent_profile_contract() -> TestResult {
+     let p = parameters();
+     let model = HcsnQviBoundaryOutputModelV2::from_parameters(p.clone())?;
+-    let mut observed = input(); observed.pixels[0] = 0.5 / 255.0; observed.pixels[2] = 1.5 / 255.0;
++    let mut observed = input();
++    observed.pixels[0] = 0.5 / 255.0;
++    observed.pixels[2] = 1.5 / 255.0;
+     let output = model.infer_at_exit(&observed, /*depth*/ 0)?;
+-    assert_eq!((output.image_u8[0], output.image_u8[2], output.image_u8[1]), (0, 2, 128));
+-    assert_eq!((output.sample_token(/*unit_uniform*/ 0.0)?, output.sample_token(f64::from_bits(1.0_f64.to_bits() - 1))?), (0, 9));
+-    for u in [-0.1, 1.0, f64::NAN] { assert!(output.sample_token(u).is_err()); }
++    assert_eq!(
++        (output.image_u8[0], output.image_u8[2], output.image_u8[1]),
++        (0, 2, 128)
++    );
++    assert_eq!(
++        (
++            output.sample_token(/*unit_uniform*/ 0.0)?,
++            output.sample_token(f64::from_bits(1.0_f64.to_bits() - 1))?
++        ),
++        (0, 9)
++    );
++    for u in [-0.1, 1.0, f64::NAN] {
++        assert!(output.sample_token(u).is_err());
++    }
+     let original = model.encode();
+-    assert_eq!(model.infer_at_exit(&observed, /*depth*/ 1).err(), Some(HcsnQviBoundaryOutputErrorV2::Exit));
++    assert_eq!(
++        model.infer_at_exit(&observed, /*depth*/ 1).err(),
++        Some(HcsnQviBoundaryOutputErrorV2::Exit)
++    );
+     observed.pixels[1] = 0.5;
+-    assert_eq!(model.infer_at_exit(&observed, /*depth*/ 0).err(), Some(HcsnQviBoundaryOutputErrorV2::Input));
+-    let mut bad_mean = p; bad_mean.observed_fit_mean[1] = 0.5;
+-    assert_eq!(HcsnQviBoundaryOutputModelV2::from_parameters(bad_mean).err(), Some(HcsnQviBoundaryOutputErrorV2::Normalization));
++    assert_eq!(
++        model.infer_at_exit(&observed, /*depth*/ 0).err(),
++        Some(HcsnQviBoundaryOutputErrorV2::Input)
++    );
++    let mut bad_mean = p;
++    bad_mean.observed_fit_mean[1] = 0.5;
++    assert_eq!(
++        HcsnQviBoundaryOutputModelV2::from_parameters(bad_mean).err(),
++        Some(HcsnQviBoundaryOutputErrorV2::Normalization)
++    );
+     assert_eq!(model.encode(), original);
+     Ok(())
+ }
+--- tested/codex-rs/hepta-neuron/src/lib.rs
++++ final/codex-rs/hepta-neuron/src/lib.rs
+@@ -139,7 +139,6 @@
+ pub use hcsn_pen_phase::HcsnPenPhaseErrorV1;
+ pub use hcsn_pen_phase::HcsnPenPhaseV1;
+ pub use hcsn_pen_phase::HcsnPenPredictionV1;
+-pub use hcsn_qvi_initial_state::HCSN_QVI_INITIAL_ENCODER_PARAMETERS_V1;
+ pub use hcsn_qvi_boundary_output::HCSN_QVI_BOUNDARY_OUTPUT_EXITS_V2;
+ pub use hcsn_qvi_boundary_output::HCSN_QVI_BOUNDARY_OUTPUT_MODEL_BYTES_V2;
+ pub use hcsn_qvi_boundary_output::HCSN_QVI_BOUNDARY_OUTPUT_PROFILE_V2;
+@@ -149,6 +148,7 @@
+ pub use hcsn_qvi_boundary_output::HcsnQviBoundaryOutputModelV2;
+ pub use hcsn_qvi_boundary_output::HcsnQviBoundaryOutputParametersV2;
+ pub use hcsn_qvi_boundary_output::HcsnQviBoundaryPairedOutputV2;
++pub use hcsn_qvi_initial_state::HCSN_QVI_INITIAL_ENCODER_PARAMETERS_V1;
+ pub use hcsn_qvi_initial_state::HCSN_QVI_INITIAL_FEATURES_V1;
+ pub use hcsn_qvi_initial_state::HCSN_QVI_INITIAL_MASSES_V1;
+ pub use hcsn_qvi_initial_state::HCSN_QVI_INITIAL_STATE_PROFILE_V1;

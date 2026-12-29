@@ -1,0 +1,123 @@
+{
+  "author_handoff": {
+    "bytes": 3859,
+    "sha256": "7d95edd7b069723507571fabbe9a0108d3558d6703402ddae8920315cb80e0eb"
+  },
+  "blocking_findings": [
+    {
+      "actual_fault_injection": false,
+      "finding": "File fsync and current full byte readback are followed by durable=True without syncing new directory entries and ancestry; the target-release gate consumes this ACK.",
+      "id": "B01",
+      "kind": "durability_ACK_contract",
+      "locations": [
+        "source/hl_io.py:71-79",
+        "source/hl_retention.py:54-58",
+        "source/hl_retention.py:111-149",
+        "source/hl_retention.py:203-210",
+        "source/hl_retention.py:251-262"
+      ],
+      "required_revision": "Explicit directory fsync before ACK; any error must refuse ACK; same mathematical source/matrix."
+    },
+    {
+      "candidate_executed": false,
+      "finding": "Pure8 status/logs are flat actual bodies, while normal() unconditionally unwraps a tool envelope; old Joint/Direct are tool envelopes.",
+      "fixed_originals": {
+        "NORMAL_LOGS.original.json": {
+          "bytes": 903,
+          "sha256": "9c4ec9455049b4415112a41cc5d04b3de35a1a11713e8993d1d67f7b482a9a07"
+        },
+        "NORMAL_STATUS.original.json": {
+          "bytes": 729,
+          "sha256": "4a663a21732a47f874cb2fda2efd413d9031f93590d8bca008673f97b3166ceb"
+        }
+      },
+      "id": "B02",
+      "kind": "deterministic_pre_science_original_format_mismatch",
+      "locations": [
+        "source/hl_admission.py:23-24",
+        "source/hl_admission.py:72-77",
+        "source/hl_io.py:150-155"
+      ],
+      "predicted_candidate_exception": "ValueError('One complete JSON text result')",
+      "required_revision": "Explicit fixed-source flat vs tool-envelope branches; keep original bytes and all job/stream gates."
+    }
+  ],
+  "decision": "HOLD_V1",
+  "metadata_readback": {
+    "corrected_exit_code": 0,
+    "corrected_reader": "metadata_v2/verify_metadata.py",
+    "corrected_result": "metadata_v2/METADATA_RESULT.json",
+    "first_reader": "PROCESS.json",
+    "first_reader_exit_code": 1,
+    "first_reader_failure": "KeyError content in our independently written reader; no candidate execution",
+    "first_reader_result": "METADATA_RESULT.json",
+    "reader_only_patch": "metadata_v2/READER_ONLY_DIFF.patch"
+  },
+  "schema": "repo-audit.hard-lower-paired-decision.v1",
+  "scope_limits": {
+    "H_Git_actions": 0,
+    "actual_paired_run": null,
+    "candidate_functions": 0,
+    "candidate_imports": 0,
+    "full_file_fsync_crash_test": false,
+    "model_codec_native_target_calls": 0,
+    "no_other_definite_blocker_within_listed_scope": true,
+    "prior_large_joint_direct_archives_reread": false,
+    "scientific_qualification_reruns": 0
+  },
+  "source_archive": {
+    "bytes": 626083,
+    "sha256": "a74384b5b4ce8262afece88415585138912ea38b189e705b67867e9d86b8eaa7"
+  },
+  "source_identity_verified": {
+    "AST_compile_only": 92,
+    "archive_members": 174,
+    "base_payloads": 80,
+    "expanded_bytes": 1776329,
+    "lower_payloads": 15,
+    "originals_equal": 131,
+    "payloads": 173,
+    "prior_normal_count": 5,
+    "prior_pure8_archive_members": 103
+  },
+  "source_manifest": {
+    "bytes": 28546,
+    "sha256": "04e7f1cc3803d50583601f54fde976e9fa86ec6239989805c928ad658f13ed1b"
+  },
+  "source_root": "/workspace/scratch/29c21622cfa1/ndu_hard_lower_paired_runner_v1",
+  "static_counts": {
+    "hard_bundles": 160,
+    "hard_generation_score_decodes": 1280,
+    "hard_payloads": 640,
+    "lower": {
+      "direct_provider": 4,
+      "inner_request_return_pairs": 200,
+      "joint_provider": 36,
+      "total_provider": 40
+    },
+    "native": {
+      "HELLO": 1,
+      "LINEARIZE": 32,
+      "QUIT": 1,
+      "VJP": 8,
+      "command_return_pairs": 42,
+      "direct_native": 0,
+      "nonstderr_callbacks": 167
+    },
+    "new_private_target_source_reads": 0,
+    "old_export_file_reads": 6,
+    "public_decodes": 16,
+    "recorder": {
+      "direct_after_hard": 749,
+      "direct_before_hard": 749,
+      "direct_checkpoint": 61,
+      "direct_inputs": 65,
+      "joint_after_hard": 1491,
+      "joint_before_hard": 1491,
+      "joint_checkpoint": 61,
+      "joint_inputs": 65,
+      "total": 4732
+    },
+    "total_decodes": 1296
+  }
+}

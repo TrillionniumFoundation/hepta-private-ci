@@ -1,0 +1,144 @@
+{
+  "H_Git_model_native_target_calls": 0,
+  "archive_packaging": "Compact ZIP contains every indexed payload plus INDEX and HANDOFF. It does not contain the original 7.3 MB scientific ZIP or duplicated large raw trace; authoritative exact locator is above. READY and compact verification are outside compact ZIP.",
+  "candidate_imports": 0,
+  "entry_sha256": "1339d6d00098265954f1d2e2aa4d7f0173c66bc6ea8592bf146db74f3ab758f6",
+  "exact_case_projection": {
+    "bytes": 15867,
+    "path": "CASE_RESULTS_EXACT.json",
+    "sha256": "0a0276676bc97121ab788593db3d3766e80c56a1f3c2cc1e999aa74582e4e500"
+  },
+  "independent_actual_result": {
+    "bytes": 530317,
+    "path": "ACTUAL_REVIEW.json",
+    "saved_relation_checks": 10355,
+    "sha256": "9cb35090afc624bb0bcedcaa099e4cfa3915ac9202210e091f93c6509f63ad87"
+  },
+  "index": {
+    "bytes": 6078,
+    "path": "INDEX.json",
+    "payload_count": 36,
+    "sha256": "119b7f171338e332e8c16676d2e5c4c132a80e71940f3c2c67d8ccfd4676eb42"
+  },
+  "normal": {
+    "complete_durable_stream_bytes": [
+      1368,
+      0
+    ],
+    "exit_code": 0,
+    "host": "rog",
+    "job": "1a2b93706da-49c7-11db",
+    "key": "ndu-saturated-clock-risk-rog-first-29c21622-v1",
+    "status": "succeeded"
+  },
+  "not_a_new_scientific_run": true,
+  "original_archive": {
+    "bytes": 7286965,
+    "members": 26,
+    "path": "/workspace/scratch/29c21622cfa1/root_saturated_clock_risk_actual_v1/risk_bounds_first_v1.original.zip",
+    "sha256": "4cdc951b6756738617ac595233ddf50fe71f8788f2da228e38952513e2c71a4d"
+  },
+  "original_counts": {
+    "attempted": 1093,
+    "checks": 31,
+    "expected_exceptions": 1,
+    "journal_bytes": 4315230,
+    "records": 2218,
+    "requested": 1093,
+    "retained": 1092,
+    "returned": 1092,
+    "roles": {
+      "case": {
+        "attempted": 6,
+        "expected_exceptions": 0,
+        "requested": 6,
+        "retained": 6,
+        "returned": 6
+      },
+      "exp": {
+        "attempted": 452,
+        "expected_exceptions": 0,
+        "requested": 452,
+        "retained": 452,
+        "returned": 452
+      },
+      "matrix": {
+        "attempted": 1,
+        "expected_exceptions": 0,
+        "requested": 1,
+        "retained": 1,
+        "returned": 1
+      },
+      "qp": {
+        "attempted": 133,
+        "expected_exceptions": 0,
+        "requested": 133,
+        "retained": 133,
+        "returned": 133
+      },
+      "risk": {
+        "attempted": 266,
+        "expected_exceptions": 1,
+        "requested": 266,
+        "retained": 265,
+        "returned": 265
+      },
+      "sqrt": {
+        "attempted": 227,
+        "expected_exceptions": 0,
+        "requested": 227,
+        "retained": 227,
+        "returned": 227
+      },
+      "startup": {
+        "attempted": 8,
+        "expected_exceptions": 0,
+        "requested": 8,
+        "retained": 8,
+        "returned": 8
+      }
+    }
+  },
+  "original_receipt": {
+    "bytes": 8347,
+    "path": "/workspace/scratch/29c21622cfa1/root_saturated_clock_risk_actual_v1/risk_bounds_first_v1.RECEIPT.json",
+    "sha256": "7ec522bcfbfd6115801248afa8c14d9dffacc45dc58d3f921f54ed0cc64f128b"
+  },
+  "passed": true,
+  "reader_process": {
+    "bytes": 444,
+    "elapsed_seconds": 0.8498045340020326,
+    "exit_code": 0,
+    "path": "AUDIT_PROCESS.json",
+    "runs": 1,
+    "sha256": "28db4d42f48f6692f129e8c5f5802a73b385e90b4bcd2463760d0c7eb6fab765"
+  },
+  "reader_source": {
+    "bytes": 33011,
+    "path": "read_saved_actual.py",
+    "sha256": "9a39b63991986e6be9445a35a1c3fcfa6bd7b77ca482081ba935df6ec2c0d1f1"
+  },
+  "review": {
+    "bytes": 9343,
+    "path": "REVIEW_ZH.md",
+    "sha256": "9c946dfe1221d15272162b2d9a61caad51eb6c9cf36f69f3b49158aaf37e2620"
+  },
+  "root": "/workspace/scratch/29c21622cfa1/repo_audit_saturated_clock_risk_actual_peer_v1",
+  "schema": "repo_audit.saturated_clock_risk.actual_peer.handoff.v1",
+  "scientific_calls": 0,
+  "scope_limits": [
+    "Six fixed local rate/risk cases, not natural task performance",
+    "133 original QP calls are saved actuals; independent KKT checks are not new optimizer calls",
+    "452 original exp intervals are bound to complete records, not independently reevaluated here",
+    "R06 unresolved belongs to its preproved coarse bracket only",
+    "Source mathematics review proves interval mechanism; actual reader checks saved graph/relations",
+    "Final acceptance requires original normal, receipt, complete archive, source and all typed records"
+  ],
+  "source_manifest_sha256": "498120a1a256c2badea97157ba48463e6485068250bff87ef6a25005585d391f",
+  "source_peer_handoff": {
+    "bytes": 1416,
+    "path": "source_peer/HANDOFF.json",
+    "sha256": "a0f7f623bd220d3db8f87a5de5e2fa99b7a11844140abaa0c785943ef712eab5"
+  },
+  "status": "ACCEPTED_WITH_DECLARED_FIXED_CASE_SCOPE"
+}

@@ -1,0 +1,62 @@
+{
+  "profile": "hepta.policy-moment-calibration-qualification.v1",
+  "status": "local checks complete; final independent review requested after numerical-range fix",
+  "runtime": "Python 3.10+ standard library only",
+  "entry_point": "verify_policy_moment_calibration.py",
+  "output": "qualification.json",
+  "scientific_scope": "Finite-distribution confidence-formula and contract qualification; no benchmark, posterior fitting, or training",
+  "policy_selection": {
+    "methods": [
+      "hoeffding",
+      "empirical_bernstein"
+    ],
+    "sample_sizes": [
+      2,
+      8,
+      32,
+      128,
+      512
+    ],
+    "bernoulli_parameters": [
+      0.05,
+      0.25,
+      0.5,
+      0.8,
+      0.95
+    ],
+    "alpha": 0.05,
+    "configurations": 50,
+    "binomial_count_outcomes": 6870,
+    "criterion": "each enumerated numerical simultaneous coverage >= 0.95 - 1e-12; false strict adoption <= 0.05 + 1e-12"
+  },
+  "critic_bound": {
+    "methods": [
+      "hoeffding",
+      "empirical_bernstein"
+    ],
+    "sample_sizes": [
+      8,
+      32,
+      128
+    ],
+    "bernoulli_parameters": [
+      0.1,
+      0.5,
+      0.9
+    ],
+    "separate_alpha": 0.05,
+    "configurations": 18,
+    "count_outcomes": 1026
+  },
+  "additional_checks": [
+    "paired improvement with overlapping marginal CE intervals",
+    "mean-critic calibration counterexample",
+    "random-cost ordering counterexample",
+    "evaluation-adaptive policy failure counterexample",
+    "conditional-noise squared-risk decomposition",
+    "22 API rejections",
+    "append-only inspection sessions and receipt copy isolation",
+    "near-zero risk admitted numeric endpoints require conservative range width"
+  ],
+  "proof_scope": "iid independent requests, policies and methods fixed before evaluation, genuine population bounds; no outward-rounded arithmetic claim"
+}

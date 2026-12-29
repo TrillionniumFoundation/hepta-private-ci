@@ -1,0 +1,303 @@
+{
+  "current_main_ci_passed_claim": false,
+  "hia_live_current_identity_available": false,
+  "items": [
+    {
+      "acceptance": [
+        "complete visible-input identity",
+        "one encoder call per frozen input",
+        "explicit conversion receipt",
+        "no target field"
+      ],
+      "api": "SharedEncoderOwnerV1::encode_for_cells",
+      "existing": "one driver return, request/generation/input/encoder/features binding, shared Arc",
+      "id": "encoder",
+      "mismatch": "Q24 main inputs are not the research F64 tensors",
+      "missing": "F32 foundation outputs and exact F64 conversion with actual model/runtime provenance",
+      "source_identity": {
+        "bytes": 11146,
+        "expected_bytes": 11146,
+        "expected_git_blob": "de693d7e60bbee25ce132f63c6c93d643e65f5a7",
+        "git_blob": "de693d7e60bbee25ce132f63c6c93d643e65f5a7",
+        "match": true,
+        "path": "codex-rs/hepta-neuron/src/shared_encoder.rs",
+        "sha256": "95695915cc1c71ae9523d8f521e5ad40aeff450846d1d98d55b314295ab7e886"
+      },
+      "source_path": "codex-rs/hepta-neuron/src/shared_encoder.rs"
+    },
+    {
+      "acceptance": [
+        "dtype/shape/order parity",
+        "conversion error contract",
+        "actual costs kept separate"
+      ],
+      "api": "multimodal Q24 affine/fusion",
+      "existing": "checked Q24 projection and missing mask",
+      "id": "stem",
+      "mismatch": "integer and F64 operations differ",
+      "missing": "separate F64 natural400_input profile",
+      "source_identity": {
+        "bytes": 21603,
+        "expected_bytes": 21603,
+        "expected_git_blob": "624e4fcbd86d3d0b6604015db547d0a416b3afa9",
+        "git_blob": "624e4fcbd86d3d0b6604015db547d0a416b3afa9",
+        "match": true,
+        "path": "codex-rs/hepta-neuron/src/multimodal_stem.rs",
+        "sha256": "94806c0e0cc3321089d3b4fb874dab95ac7f8eaa2432646f77d937d84c83c176"
+      },
+      "source_path": "codex-rs/hepta-neuron/src/multimodal_stem.rs"
+    },
+    {
+      "acceptance": [
+        "400word layout",
+        "all22block owner identity",
+        "initial mode preserved",
+        "unique initial and input reverse"
+      ],
+      "api": "Model::{initial_state,step,forward}",
+      "existing": "166-parameter model codec and full400 forward state",
+      "id": "physical",
+      "mismatch": "166-word codec cannot decode829263-word owner",
+      "missing": "new owner codec, initial field,16tick held input, full trace and VJP",
+      "source_identity": {
+        "bytes": 18313,
+        "expected_bytes": 18313,
+        "expected_git_blob": "2494aed61430e9b3b712dd669d8b1e8de253cc67",
+        "git_blob": "2494aed61430e9b3b712dd669d8b1e8de253cc67",
+        "match": true,
+        "path": "codex-rs/hepta-neuron/src/hcsn_qvi.rs",
+        "sha256": "dd67a32894130ac8ea3eac4e6252ba662015fcd0bce209b972b763ed056fed28"
+      },
+      "source_path": "codex-rs/hepta-neuron/src/hcsn_qvi.rs"
+    },
+    {
+      "acceptance": [
+        "commit after complete backend result",
+        "unknown retains predecessor",
+        "measured resources vs fee separate"
+      ],
+      "api": "interval/batch plan and clock commit",
+      "existing": "integer micros and checkpoint source/state identity",
+      "id": "clock",
+      "mismatch": "reference depth clock is not actual balance",
+      "missing": "actual resource ledger and numerical time separation",
+      "source_identity": {
+        "bytes": 17052,
+        "expected_bytes": 17052,
+        "expected_git_blob": "03b25e51dc4025824b7ad95ad2c66148bda1eb44",
+        "git_blob": "03b25e51dc4025824b7ad95ad2c66148bda1eb44",
+        "match": true,
+        "path": "codex-rs/hepta-neuron/src/continuous_time.rs",
+        "sha256": "5111f3de3aeb7e943c6c1449d679db0405fa61e906666f216ac66518a29d2d74"
+      },
+      "source_path": "codex-rs/hepta-neuron/src/continuous_time.rs"
+    },
+    {
+      "acceptance": [
+        "exact mass L1 domain",
+        "mix0 word endpoint",
+        "readout and full400 bars once"
+      ],
+      "api": "make_owner/forward/pullback",
+      "existing": "16features,3144new words, fullstate cotangents",
+      "id": "readout",
+      "mismatch": "no existing inspected main learned-readout API",
+      "missing": "main API and serializer for this new numerical profile",
+      "source_path": "research_sources/learned22/candidate/learned_mass_readout.py"
+    },
+    {
+      "acceptance": [
+        "zero residual baseline words",
+        "actor_mass bar atzero retained",
+        "mass feature bar once",
+        "action/floor/cost profile explicit"
+      ],
+      "api": "actor + adaptive actor adjoint",
+      "existing": "23blocks/829287words;24word mass residual",
+      "id": "routing",
+      "mismatch": "learned22 actor ignores mass8; actor23 kernel remains15features",
+      "missing": "separate qualification and product routing integration",
+      "source_path": "research_sources/actor24/natural400_adaptive_actor_core.py"
+    },
+    {
+      "acceptance": [
+        "exact expected cost",
+        "charged failures",
+        "reserve emit",
+        "sameoperation acknowledgment"
+      ],
+      "api": "FeedbackGenerationSessionV1::{choose,confirm_refinement,confirm_emission}",
+      "existing": "twoaction finite budget and emit reserve",
+      "id": "feedback",
+      "mismatch": "twoactions cannot silently encode two distinct innovations",
+      "missing": "threeaction Emit/A/B contract or validated mapping",
+      "source_identity": {
+        "bytes": 8175,
+        "expected_bytes": 8175,
+        "expected_git_blob": "bcd8beeacbada65810c9d2addbf37dcac64e1449",
+        "git_blob": "bcd8beeacbada65810c9d2addbf37dcac64e1449",
+        "match": true,
+        "path": "codex-rs/hepta-ndu/src/feedback_generation.rs",
+        "sha256": "520f53dcbf8abf015602f0eaeb2835b5a300787b815716e33ba340e8c4fa5e47"
+      },
+      "source_path": "codex-rs/hepta-ndu/src/feedback_generation.rs"
+    },
+    {
+      "acceptance": [
+        "typed TIAV/T A I V permutation",
+        "source route registration",
+        "all baseline variants charged"
+      ],
+      "api": "SessionV1::{choose,confirm_refinement,confirm_emission} (crate-private)",
+      "existing": "fiveaction individual modality refinement",
+      "id": "portfolio",
+      "mismatch": "not exported by ndu lib; action set differs",
+      "missing": "explicit public callsite and modality mapping",
+      "source_identity": {
+        "bytes": 9455,
+        "expected_bytes": 9455,
+        "expected_git_blob": "a2413234dc0a53a63b200120699e0f002a4ae126",
+        "git_blob": "a2413234dc0a53a63b200120699e0f002a4ae126",
+        "match": true,
+        "path": "codex-rs/hepta-ndu/src/modality_portfolio.rs",
+        "sha256": "4cd4df2a91c6a488ac8d8d400aa9f796ddbecc8c90413210320a51980890d63d"
+      },
+      "source_path": "codex-rs/hepta-ndu/src/modality_portfolio.rs"
+    },
+    {
+      "acceptance": [
+        "fixed law source",
+        "fresh factor/handle",
+        "no posterior replacement",
+        "conditioning checks"
+      ],
+      "api": "solve_backward_regression",
+      "existing": "centered scaled Cholesky with bounded profile",
+      "id": "covariance",
+      "mismatch": "single backward regression is not full recursive C0",
+      "missing": "weighted law + samefactor sensitivities + implicit C0",
+      "source_identity": {
+        "bytes": 8695,
+        "expected_bytes": 8695,
+        "expected_git_blob": "985df3333fc8b7664ac867c53a9f7111e6dd999f",
+        "git_blob": "985df3333fc8b7664ac867c53a9f7111e6dd999f",
+        "match": true,
+        "path": "codex-rs/hepta-ndu/src/covariance.rs",
+        "sha256": "0a21f79764ffa6d6d7f4ed5f16fb092b7f4f189145ed7e6fd0c1e11fa32eb150"
+      },
+      "source_path": "codex-rs/hepta-ndu/src/covariance.rs"
+    },
+    {
+      "acceptance": [
+        "fullprimal reverse ABI",
+        "leaf G/M separate",
+        "native source and ELF bound",
+        "fullstate/fee bars retained"
+      ],
+      "api": "evaluate_recursive_utility",
+      "existing": "zero-noise linear backward sequence",
+      "id": "recursive",
+      "mismatch": "same word recursive is not mathematical equality",
+      "missing": "separate F64 finite-law C0 native module and adjoint",
+      "source_identity": {
+        "bytes": 5219,
+        "expected_bytes": 5219,
+        "expected_git_blob": "e471d92e69c160f9f5c82727e1ce6b7a1be0ed2d",
+        "git_blob": "e471d92e69c160f9f5c82727e1ce6b7a1be0ed2d",
+        "match": true,
+        "path": "codex-rs/hepta-ndu/src/recursive.rs",
+        "sha256": "8f5b71cbbc217d4b07a0d4797944eedf5d3c3bd3884cd6fbcb304a48318102fb"
+      },
+      "source_path": "codex-rs/hepta-ndu/src/recursive.rs"
+    },
+    {
+      "acceptance": [
+        "fullgeneration beforetarget",
+        "actual codec visibility",
+        "truefee/quality sources",
+        "historicalB and sameownerstatic"
+      ],
+      "api": "parse/evaluate generation rollout candidates",
+      "existing": "bounded Q32 TSV and zeroabstain, whole-rollout cost",
+      "id": "rollout",
+      "mismatch": "does not generate or authorize selection",
+      "missing": "actual hard generation and outcome provenance producer",
+      "source_identity": {
+        "bytes": 12646,
+        "expected_bytes": 12646,
+        "expected_git_blob": "abf18e6da5af97fe5960c1a73e278a465f2dcd9d",
+        "git_blob": "abf18e6da5af97fe5960c1a73e278a465f2dcd9d",
+        "match": true,
+        "path": "codex-rs/hepta-ndu/src/generation_rollout.rs",
+        "sha256": "cd1425743a005ebb1d6667d80239a30f66a9db59606bb27dba2aec7691396243"
+      },
+      "source_path": "codex-rs/hepta-ndu/src/generation_rollout.rs"
+    },
+    {
+      "acceptance": [
+        "payload binds outer routing fields",
+        "Some0 and both streams",
+        "unknown originalkey reconcile",
+        "scientific consumer after transport"
+      ],
+      "api": "RuntimeToolIntentV1 / NativeExecutionAdapter / RuntimeReceiptV1",
+      "existing": "operation/generation/tool/host/key/deadline/receipt API",
+      "id": "runtime-contract",
+      "mismatch": "no model worker established by type availability",
+      "missing": "registered worker and authorized artifact resolver",
+      "source_identity": {
+        "bytes": 14878,
+        "expected_bytes": 14878,
+        "expected_git_blob": "e704520b165782d04a32d3d3795ec1c62157d3b7",
+        "git_blob": "e704520b165782d04a32d3d3795ec1c62157d3b7",
+        "match": true,
+        "path": "codex-rs/hepta-types/src/execution_contract.rs",
+        "sha256": "039f6aa3250dfd9b6dd9356ef643c079c310ef38f0e1e797b61f7cd38d0e8e34"
+      },
+      "source_path": "codex-rs/hepta-types/src/execution_contract.rs"
+    },
+    {
+      "acceptance": [
+        "source admission",
+        "separate authority",
+        "normal +close +archive allverified",
+        "no product promotion by diagnostic"
+      ],
+      "api": "TrustedReadOnlyOrganV1 and status organ",
+      "existing": "status ingress/adapter topology",
+      "id": "runtime-route",
+      "mismatch": "inspected live route is status only",
+      "missing": "new read-only research route and worker registration",
+      "source_identity": {
+        "bytes": 15726,
+        "expected_bytes": 15726,
+        "expected_git_blob": "0950be6088f669be5d00837646e624190efa0e5e",
+        "git_blob": "0950be6088f669be5d00837646e624190efa0e5e",
+        "match": true,
+        "path": "codex-rs/hepta-runtime/src/organs.rs",
+        "sha256": "3ebb46cc935be69754e33fdab83f237cb51fda7944d2a167c54c314453efb68b"
+      },
+      "source_path": "codex-rs/hepta-runtime/src/organs.rs"
+    },
+    {
+      "acceptance": [
+        "field widths and scale",
+        "ceilchildren/floorbudget/feeupper",
+        "visible law binding",
+        "reject overflow; no truncation"
+      ],
+      "api": "current live packed-integer ABI",
+      "existing": "historical fee gate only; no current live binding claimed",
+      "id": "hia",
+      "mismatch": "root confirmed no recoverable current locator",
+      "missing": "recover actual ELF/object/entry/source/ABI originals",
+      "source_path": "HIA_LIVE_* originals unavailable"
+    }
+  ],
+  "main_commit": "26eb2d635916be55600fdd1c47cc4d07d24e2805",
+  "main_tree": "b0ab47118832f8ccf20a068e5aed378990069cce",
+  "proposal_scope": "bounded advisory diagnostic request and process-return joining only; backend and scientific admission not implemented",
+  "research_commit": "03253e0cebc3ce2bc28dc5c6e1d28ad0b205c8b3",
+  "runtime_activation": false,
+  "schema": "hepta.main-to-learned22-actor24.integration-map.v2"
+}

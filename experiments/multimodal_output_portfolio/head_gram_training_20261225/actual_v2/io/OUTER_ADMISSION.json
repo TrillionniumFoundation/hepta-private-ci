@@ -1,0 +1,80 @@
+{
+  "automatic_retry": false,
+  "command": [
+    "/usr/bin/python3.14",
+    "-I",
+    "-S",
+    "-B",
+    "/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v2/first_io_q1/source/run_gram_log_faults.py",
+    "--role",
+    "io",
+    "--output",
+    "/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v2/first_io_q1/science",
+    "--source-manifest",
+    "18689d17cc20512fdfb1d679490215876824a11cb16dbbb870430e9b6d4f752e",
+    "--source-commit",
+    "863353a3053aa1b02129a21bb45e1255dee770ec"
+  ],
+  "deadline_monotonic": 1782124.065892305,
+  "deployment": "explicit local ROG CPU, not cloud",
+  "entry_monotonic": 1782104.065892305,
+  "executor_manifest": "746232bd507e1b3a5657f0a880d408103b76eb83f65cf50293beb1009bfce626",
+  "io_qualification_manifest": null,
+  "new_assembly_manifest": null,
+  "original_inputs": {},
+  "policy": {
+    "archive_cap_bytes": 16777216,
+    "case_names": [
+      "outside_deadline",
+      "after_end_deadline",
+      "inside_deadline",
+      "outside_arithmetic_cap",
+      "channels_and_aggregate_cap",
+      "request_close_failure",
+      "role_close_failure",
+      "both_close_failures",
+      "outside_partial_write",
+      "immutable_refusal_snapshot"
+    ],
+    "child_limits": {
+      "AS": [
+        536870912,
+        536870912
+      ],
+      "CORE": [
+        0,
+        0
+      ],
+      "CPU": [
+        10,
+        12
+      ],
+      "FSIZE": [
+        4194304,
+        4194304
+      ],
+      "NOFILE": [
+        64,
+        64
+      ]
+    },
+    "child_wait_seconds": 18,
+    "cooperative_seconds": 15,
+    "fixed_cases": 10,
+    "new_QP_solves": 0,
+    "new_model_calls": 0,
+    "new_parameter_updates": 0,
+    "old_input_reads": 0,
+    "operator_timeout_seconds": 60,
+    "outer_deadline_seconds": 20,
+    "transcendental_calls": 0
+  },
+  "publication": {
+    "bytes": 19857,
+    "sha256": "deff807fffb2f260193259892707c73bd0a66ac2dda84fd8122b779accf94a94"
+  },
+  "role": "io",
+  "source_commit": "863353a3053aa1b02129a21bb45e1255dee770ec",
+  "source_manifest": "18689d17cc20512fdfb1d679490215876824a11cb16dbbb870430e9b6d4f752e",
+  "source_snapshot_checked": true
+}

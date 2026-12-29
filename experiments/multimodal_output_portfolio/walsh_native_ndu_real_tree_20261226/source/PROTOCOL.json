@@ -1,0 +1,207 @@
+{
+  "authority": "DENY_ALL; no production adoption, consumer changes, RunStart changes, training update or Git ref change.",
+  "binding": {
+    "Walsh_source_commit": "210fa06a542cf999cd12ea9327898397c383599a",
+    "Walsh_source_manifest": "4ef3235b9b95ae93c5abbfec2f2749bb9bd7782cae548cb288a453731b765277",
+    "original_C0_source_commit": "6499e7e47052e0f1b1ea3f1eebc6dce7395df592",
+    "original_C0_source_manifest": "59a99523ad80dbe2b91271d73a80015d03085206b388800ed32bd77dc1d56551",
+    "prior_native_binary": {
+      "bytes": 593656,
+      "path": "/home/qian-qi/work/ndu-native-c0-real-tree-integration-29c21622-20261226-v2/first_qualification_q1/ndu-finite-law-numeric",
+      "sha256": "45713b4fdfe2fdb8d786a70ab63fb60b18548be93d9fa88633789fcb79bb9972"
+    },
+    "root_normal_success_authorization_required": true,
+    "source_vendor_inherited_members": 65
+  },
+  "cost": {
+    "core_work_rejects_uncalibrated_tariff": true,
+    "driver_stage_fee_unchanged": true,
+    "extra_root_fee_f64": [
+      0.0005,
+      0.001
+    ],
+    "independent_fee_check": "Start at saved pre-base root values; rebuild original base/setup/copy and extra once. Independently rebuild fixed-M path moments and fee subtraction, and compare the fee cotangent with negative actual root tilt.",
+    "old_base_emit_refine_units": [
+      7,
+      9,
+      18
+    ],
+    "root_once": true,
+    "scope": "Fixed qualification input only; not a measured hardware tariff.",
+    "static_reference_units": 15
+  },
+  "inputs": {
+    "compact_source_commit": "6499e7e47052e0f1b1ea3f1eebc6dce7395df592",
+    "inputs": {
+      "compact_binding": {
+        "bytes": 1708666,
+        "path": "/home/qian-qi/work/ndu-native-c0-real-tree-integration-29c21622-20261226-v2/first_qualification_q1/science/N2_INPUT_BINDING.json",
+        "sha256": "2c7f22109ae534fe1407e57e786e470995fbb4ca643889460927d65ea4fec2e1"
+      },
+      "compact_words": {
+        "bytes": 6668430,
+        "path": "/home/qian-qi/work/ndu-native-c0-real-tree-integration-29c21622-20261226-v2/first_qualification_q1/science/N2_INPUT_WORDS.npz",
+        "sha256": "baa9d39123bdfe3616d48a790cefd90408bba1343005a648997f5ec976c68fff"
+      },
+      "walsh_words": {
+        "bytes": 5515964,
+        "path": "/home/qian-qi/work/ndu-walsh-initial-qualification-29c21622-20261226-v1/first_qualification_q1/science/numerical/NUMERICAL_WORDS.original.npz",
+        "sha256": "7feb6da80fb6c8a013c3eba32c601518152fc941793e97860819b360b59c53e2"
+      }
+    },
+    "new_target_eval_reads": 0,
+    "original_owner": "d891bc232a5294c4893e0bc287456efb90b9fe3f1de5fb9c35e45ffdff82f9d3",
+    "row_indices": [
+      0,
+      1
+    ],
+    "schema": "ndu.walsh-tree.retained-input.v1",
+    "walsh_arrays": {
+      "bias": "fwd_001_input_bias",
+      "gain": "fwd_001_input_gain",
+      "mix": "fwd_001_input_mix"
+    },
+    "walsh_source_commit": "210fa06a542cf999cd12ea9327898397c383599a",
+    "word_scope": "63 compact arrays plus three fwd_001 initializer arrays. All other saved initializer NPZ bytes are read only for whole-file identity."
+  },
+  "matrix": {
+    "all_actual_named_calls": 2267,
+    "all_actual_roles": {
+      "actor": 105,
+      "attach_continuous_leaf_bars": 1,
+      "c0_forward": 50,
+      "c0_reverse": 10,
+      "composed_forward": 105,
+      "continuous_leaf_extension": 4,
+      "declared_root_cost_check": 1,
+      "fixed_continuous_extension": 1,
+      "fixed_joint_direction": 1,
+      "flatten_twenty_block_gradient": 1,
+      "full_direction_pairing": 1,
+      "head_owner": 4,
+      "head_pullback": 21,
+      "input_forward": 5,
+      "input_owner": 4,
+      "input_pullback": 1,
+      "kernel_forward": 50,
+      "kernel_pullback": 10,
+      "native_objective_cotangents": 1,
+      "native_objective_independent": 5,
+      "new_full_NDU_central_difference": 2,
+      "new_saved_word_native_reference": 1,
+      "q_pullback": 20,
+      "q_rollout": 100,
+      "q_step": 1600,
+      "readout_forward": 105,
+      "readout_pullback": 21,
+      "restore_compact_input": 1,
+      "shifted_twenty_block_owner": 4,
+      "single_root_chain": 1,
+      "tree_forward": 5,
+      "tree_pullback": 1,
+      "walsh_core_owner": 4,
+      "walsh_initial_forward": 5,
+      "walsh_initial_owner": 4,
+      "walsh_initial_pullback": 1,
+      "walsh_project": 5,
+      "walsh_project_pullback": 1,
+      "walsh_work": 5
+    },
+    "central_comparisons": 2,
+    "central_steps": [
+      0.0001220703125,
+      0.00006103515625
+    ],
+    "common_direction_blocks": 20,
+    "complete_NDU_pullbacks": 1,
+    "dynamic_trees": 5,
+    "edges_each": 20,
+    "embedding_tangent_direction": 1,
+    "forward_plus_minus_values": 4,
+    "missing_whole_tree_FD": 0,
+    "n_rows": 2,
+    "native_commands": {
+      "HELLO": 1,
+      "LINEARIZE": 100,
+      "QUIT": 1,
+      "VJP": 20
+    },
+    "new_compile_runs": 0,
+    "new_native_reference_comparisons": 280,
+    "nodes_each": 21,
+    "old_operator_FD_rank_replayed": 0,
+    "old_tests_replayed": 0,
+    "static_trees": 0,
+    "ticks_each_edge": 16
+  },
+  "objective": {
+    "external_CE": "Separate fixed saved M input, root fee applied once; diagnostic only, no new hard CE or CE-gradient qualification.",
+    "foundation_encoder_frozen": true,
+    "hard_quality_claim": false,
+    "leaf_quality": "G_saved + fixed per-leaf full-soft-head linear extension about new Walsh base; joint coefficient L1 per row=1/64.",
+    "new_bank_target_eval_encoder_hardcodec_calls": 0,
+    "recursive_NDU": "Full nonlinear native population nu/Z -> frozen psi coefficients -> original cubic/tanh C0 -> action eta4 -> row root fees -> context eta4."
+  },
+  "phase": "source-only; root publication and once authorization required",
+  "profile": {
+    "embedding_words": 6144,
+    "initial_arrays": "Only fwd_001_input_gain/bias/mix from the exact successful Walsh NPZ; no random initialization.",
+    "missing_mask_unchanged": true,
+    "new_initial_words": 792,
+    "old_parameter_words": 825327,
+    "parameter_blocks": 20,
+    "total_parameter_words": 826119
+  },
+  "resources": {
+    "archive_bytes": 1073741824,
+    "archive_input_bytes": 1258291200,
+    "cpu_quota_percent": 100,
+    "host": "rog",
+    "individual_frame_bytes": 67108863,
+    "minimum_free_disk_bytes": 3221225472,
+    "native_AS_bytes": 134217728,
+    "native_cpu": [
+      20,
+      25
+    ],
+    "native_each_command_seconds": 5,
+    "native_total_IO_seconds": 60,
+    "nice": 15,
+    "normal_memory_bytes": 2147483648,
+    "normal_seconds": 240,
+    "outer_AS_bytes": 1610612736,
+    "outer_cpu": [
+      200,
+      210
+    ],
+    "python": "/usr/bin/python3.14",
+    "raw_frames_bytes": 805306368,
+    "science_AS_bytes": 1610612736,
+    "science_cooperative_seconds": 120,
+    "science_cpu": [
+      110,
+      115
+    ],
+    "science_wait_seconds": 128,
+    "threads": 1
+  },
+  "retention": {
+    "all_inputs_and_complete_source_archived": true,
+    "automatic_retry": false,
+    "inner_outer_archive_must_all_pass": true,
+    "normal_actual_exit_zero_required": true,
+    "raw_result_and_failure_prefixes": true,
+    "request_before_call": true,
+    "resource_failure_is_not_numerical_pass": true,
+    "returned_values_before_assertion": true,
+    "source_mutation_forbidden": true
+  },
+  "schema": "ndu.walsh-native-real-tree.protocol.v1",
+  "tolerances": {
+    "central_absolute": 1e-8,
+    "central_relative": 0.00002,
+    "exact_saved_word_reference_absolute": 2e-12,
+    "once_input_bridge_plus_direct": "Exact dtype/shape/F64 byte equality",
+    "root_fee_check_absolute": 2e-12
+  }
+}

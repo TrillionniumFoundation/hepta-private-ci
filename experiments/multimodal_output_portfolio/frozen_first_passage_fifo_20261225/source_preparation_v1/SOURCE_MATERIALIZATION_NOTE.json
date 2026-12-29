@@ -1,0 +1,15 @@
+{
+  "schema": "hepta-frozen-first-passage-source-materialization-note-v1",
+  "source_manifest_sha256": "6a3a23a194d9670d5710526b0251fdc4ea3c35718880c08e1f4ad8d2ba041eab",
+  "executable_source_directory": "frozen_source",
+  "unchanged_transport_staging": "source",
+  "source_payload_files": 17,
+  "source_manifest_files": 1,
+  "public_ZIP_members": 19,
+  "archive_manifest_is_metadata_not_scientific_source": true,
+  "materialization_rule": "Materialize the 17 members declared in SOURCE_MANIFEST.json and SOURCE_MANIFEST.json itself into an otherwise empty owned directory. Keep ARCHIVE_MANIFEST.json outside that execution root. Do not modify source inventory admission.",
+  "existing_staging_control_files": "The normal h atomic-write transport left 17 empty lock files. They and both failed metadata-only attempts are preserved, and were not deleted or ignored by the runtime source guard.",
+  "all_numerical_qualification_executions": 0,
+  "all_model_HIA_native_runs": 0,
+  "source_publication": "pending root review and actual immutable Git readback"
+}

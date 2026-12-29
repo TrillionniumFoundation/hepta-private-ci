@@ -1,0 +1,9 @@
+# N7 实际目标运输与 T 安装闭环
+
+正式 source MF b93054e0c6945beb8415ae8da9928ec5b589dab060e641dc3727ef41831535db、RELEASE_PLAN 8f0cd1856a7da4f763019bcfac5c083acb5881d908389b26df60d99dce27b507 已固定并独审。最终 S 使用 v2 b5d505…与 Git commit 7bbcc1f22b5b7362139991c8ee6973a8ee32971e。实际两入口零执行资格、完整 gate、35原件读取、装配、原T和 T 后完整准入均完成；本包不把这些步骤当成评分。
+
+Gate job 1a2b90ef28f-49c7-e1a 完整成功后才执行冻结reader。35/35工具返回完整，无失败、未知或重取；先完成7 descriptor，再完成28 payload。装配 job 1a2b910093f-49c7-e32 全量核对path/version/size/SHA/EOF及生成前公开承诺，生成原n7_install.v2 packet/history。原T job 1a2b9118b12-49c7-e50 actual exit0；科学ZIP936776 B SHAabd5f042af8b12ea31305344c9a4c17d820fc4f01c10852174a1c8ed97b5832f，控制ZIP2333415 B SHA955da5f4571bee33ce907860f3240600c2689ebccedea8072623805124c435a8。之后job1a2b9128851-49c7-e68再次完整准入T/两档案，TARGET_RELEASE_BINDING SHA b5c7a284c0e827110c7c22c626432f978565a419d50475a0bb6c21ca07ebb9c5。
+
+原四臂S由 job1a2b913a18f-49c7-e7f 执行；新joint/Direct S v2由唯一job1a2b9143004-49c7-e91执行，最终分数另包交付。模型参数、全部生成分支、输入策略与事件律、费用、α和主指标均已在此次目标读取前固定，没有目标后选择或训练。
+
+源工具的完整私有返回、descriptor/payload、operator packet和含这些原件的stdin均完整保留在ROG私有目录。公开包对这两份私有request只提供精确pin，明确不是完整原request；其余适宜公开的normal、源码、资格、审阅与T小收据完整提供。不会公开私有科学档案或签名媒体URL。历史窗口预处理和annotation访问不被此流程抹去；只描述本轮冻结与释放顺序，不声明全局从未见数据。

@@ -1,0 +1,76 @@
+{
+  "schema": "natural400.typed-json-boundary-static-review.v2",
+  "previous_source_manifest_sha256": "26220f4c97a49ab155f4eb44fa134cf88bcf7017e04b2b7347b65b79fbcda563",
+  "new_source_manifest_sha256": "ad479f93d1821ea40e3b88ffdfb532f54f675bd14e35370816c1bb213c69434b",
+  "facts": {
+    "selector_tag": "tuple",
+    "count": 16,
+    "selector_row_json_projection_equals_private_row": true,
+    "complete_tag": "tuple",
+    "trace_json_projection_equals_private_trace": true,
+    "tuple_paths": [
+      "selector",
+      "selector[0].video_query_offsets_seconds",
+      "selector[1].video_query_offsets_seconds",
+      "selector[2].video_query_offsets_seconds",
+      "selector[3].video_query_offsets_seconds",
+      "selector[4].video_query_offsets_seconds",
+      "selector[5].video_query_offsets_seconds",
+      "selector[6].video_query_offsets_seconds",
+      "selector[7].video_query_offsets_seconds",
+      "selector[8].video_query_offsets_seconds",
+      "selector[9].video_query_offsets_seconds",
+      "selector[10].video_query_offsets_seconds",
+      "selector[11].video_query_offsets_seconds",
+      "selector[12].video_query_offsets_seconds",
+      "selector[13].video_query_offsets_seconds",
+      "selector[14].video_query_offsets_seconds",
+      "selector[15].video_query_offsets_seconds",
+      "complete"
+    ],
+    "raw_target_content_reported": false,
+    "model_or_codec_calls": 0
+  },
+  "changes": [
+    {
+      "name": "capture_validation.py",
+      "scope": "Strict selector tuple, canonical JSON projection only at row/trace/video/audio boundaries. Internal typed row, request, codec, raw bytes and PTS conditions unchanged."
+    },
+    {
+      "name": "run_saved_window.py",
+      "scope": "Only v1→v2 source/publication schema literals (3 occurrences). No resource/algorithm/input edits."
+    }
+  ],
+  "unchanged": [
+    {
+      "name": "fresh_io.py",
+      "bytes": 5790,
+      "sha256": "cea1eaa283138a7c9ab484730b1b1c0b71fdd79a48beb88e1dac6072dd272ca4"
+    },
+    {
+      "name": "window_validation.py",
+      "bytes": 15710,
+      "sha256": "e6627ad5948ec2c99a959a6e8b66f3daaa29d6960d701f29bff3a5d061100feb"
+    },
+    {
+      "name": "environment_validation.py",
+      "bytes": 5413,
+      "sha256": "53a0c53d268d44e5104bcb0b9a3af7279b3f621e950ab99ae549ada6afff6748"
+    },
+    {
+      "name": "FROZEN_INPUTS.json",
+      "bytes": 4225,
+      "sha256": "285e0b709f157548bce21d5b2620ac5876d50148ecb26656c2c81d007cce5562"
+    },
+    {
+      "name": "NATIVE_EXTENSION.json",
+      "bytes": 2552,
+      "sha256": "38d903a857382e46a8f542111f4f471fca8a1869b62c3706d88c872860f3a672"
+    }
+  ],
+  "new_profile_separate": true,
+  "old_readback_and_window_status": "FAILED",
+  "no_new_codec_or_selector": true,
+  "private_target_body_not_in_metadata": true,
+  "static_source_only": true
+}

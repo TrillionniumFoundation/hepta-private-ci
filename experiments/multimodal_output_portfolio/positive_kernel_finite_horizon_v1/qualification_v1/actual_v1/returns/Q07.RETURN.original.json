@@ -1,0 +1,266 @@
+{
+  "items": [
+    [
+      "stages",
+      {
+        "items": [
+          {
+            "items": [
+              {
+                "class": "error_bounds.State",
+                "fields": [
+                  [
+                    "residual",
+                    {
+                      "denominator": "1",
+                      "numerator": "2",
+                      "type": "Fraction"
+                    }
+                  ],
+                  [
+                    "choice_defect",
+                    {
+                      "denominator": "1",
+                      "numerator": "0",
+                      "type": "Fraction"
+                    }
+                  ],
+                  [
+                    "chosen",
+                    0
+                  ],
+                  [
+                    "actions",
+                    {
+                      "items": [
+                        {
+                          "class": "error_bounds.Action",
+                          "fields": [
+                            [
+                              "name",
+                              "only_Stop"
+                            ],
+                            [
+                              "epsilon",
+                              {
+                                "denominator": "100",
+                                "numerator": "1",
+                                "type": "Fraction"
+                              }
+                            ],
+                            [
+                              "sensitivity",
+                              {
+                                "denominator": "1",
+                                "numerator": "0",
+                                "type": "Fraction"
+                              }
+                            ],
+                            [
+                              "kernels",
+                              {
+                                "items": [],
+                                "type": "tuple"
+                              }
+                            ],
+                            [
+                              "stop",
+                              true
+                            ]
+                          ],
+                          "type": "dataclass"
+                        }
+                      ],
+                      "type": "tuple"
+                    }
+                  ]
+                ],
+                "type": "dataclass"
+              }
+            ],
+            "type": "tuple"
+          }
+        ],
+        "type": "tuple"
+      }
+    ],
+    [
+      "terminal_errors",
+      {
+        "items": [
+          {
+            "denominator": "1",
+            "numerator": "1000",
+            "type": "Fraction"
+          }
+        ],
+        "type": "tuple"
+      }
+    ],
+    [
+      "candidate",
+      {
+        "items": [
+          [
+            "ordinal",
+            15
+          ],
+          [
+            "label",
+            "Q07:no_future_after_Stop"
+          ],
+          [
+            "role",
+            "backward"
+          ],
+          [
+            "status",
+            "returned"
+          ],
+          [
+            "value",
+            {
+              "items": [
+                [
+                  "schema",
+                  "ndu.positive-kernel.finite-bound.source-only.v1"
+                ],
+                [
+                  "horizon",
+                  1
+                ],
+                [
+                  "optimal_value_error",
+                  {
+                    "items": [
+                      {
+                        "items": [
+                          {
+                            "denominator": "100",
+                            "numerator": "201",
+                            "type": "Fraction"
+                          }
+                        ],
+                        "type": "tuple"
+                      },
+                      {
+                        "items": [
+                          {
+                            "denominator": "1",
+                            "numerator": "1000",
+                            "type": "Fraction"
+                          }
+                        ],
+                        "type": "tuple"
+                      }
+                    ],
+                    "type": "tuple"
+                  }
+                ],
+                [
+                  "policy_value_error",
+                  {
+                    "items": [
+                      {
+                        "items": [
+                          {
+                            "denominator": "100",
+                            "numerator": "201",
+                            "type": "Fraction"
+                          }
+                        ],
+                        "type": "tuple"
+                      },
+                      {
+                        "items": [
+                          {
+                            "denominator": "1",
+                            "numerator": "1000",
+                            "type": "Fraction"
+                          }
+                        ],
+                        "type": "tuple"
+                      }
+                    ],
+                    "type": "tuple"
+                  }
+                ],
+                [
+                  "policy_regret_symmetric",
+                  {
+                    "items": [
+                      {
+                        "items": [
+                          {
+                            "denominator": "50",
+                            "numerator": "201",
+                            "type": "Fraction"
+                          }
+                        ],
+                        "type": "tuple"
+                      },
+                      {
+                        "items": [
+                          {
+                            "denominator": "1",
+                            "numerator": "2000",
+                            "type": "Fraction"
+                          }
+                        ],
+                        "type": "tuple"
+                      }
+                    ],
+                    "type": "tuple"
+                  }
+                ],
+                [
+                  "policy_regret_direct",
+                  {
+                    "items": [
+                      {
+                        "items": [
+                          {
+                            "denominator": "50",
+                            "numerator": "1",
+                            "type": "Fraction"
+                          }
+                        ],
+                        "type": "tuple"
+                      },
+                      {
+                        "items": [
+                          {
+                            "denominator": "1",
+                            "numerator": "0",
+                            "type": "Fraction"
+                          }
+                        ],
+                        "type": "tuple"
+                      }
+                    ],
+                    "type": "tuple"
+                  }
+                ],
+                [
+                  "complete_state_coverage_authenticated",
+                  false
+                ],
+                [
+                  "true_error_certificates_authenticated",
+                  false
+                ],
+                [
+                  "model_integral_root_target_execution_performed",
+                  false
+                ]
+              ],
+              "type": "dict"
+            }
+          ]
+        ],
+        "type": "dict"
+      }
+    ]
+  ],
+  "type": "dict"
+}

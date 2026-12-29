@@ -1,0 +1,67 @@
+{
+  "schema": "hepta.ndu.retained-fourier-reader.root-review.v1",
+  "source_manifest_sha256": "0f0b24f0dbf33cc87056bf06eac03fa6b793e37481b65c18bf1b6340827f0380",
+  "original_scientific_commit": "1449b6fe1fe9b5497fbf9b1e7d96af7dad158486",
+  "original_archive_sha256": "54c76c5e3281db5b28e55901f91ad87737c58bb1df18cabfa810e272f118d8fc",
+  "review_scope": "All four Python modules, complete protocol and documentation read. Forward/tangent operation order, transposed neighbor orientation, head/encoder/policy gradient chains and Fourier-term reductions compared against the frozen original source. Reader only uses retained adjacent layers and recorded terms, with no scientific solver imports or trajectory propagation.",
+  "data_checks": {
+    "archive_entries": 723,
+    "payloads": 722,
+    "source_members": 16,
+    "u_words": 399840,
+    "du_words": 1800000,
+    "adjoint_words": 324960,
+    "saved_pair_residuals": [
+      397824,
+      1797120,
+      324096
+    ],
+    "reference_reductions": 11,
+    "fd": 24,
+    "omission_witnesses": 144,
+    "journal_rows": 357,
+    "refusals": 18
+  },
+  "prefreeze_repair": "Initial candidate could leave status0 after completion stdout exception. V2 except now resets status1. Old candidate/source manifest retained; all other source members, numerical gates, resource limits unchanged.",
+  "exact_delta": [
+    {
+      "path": "experiments/multimodal_output_portfolio/continuous_bsde_gradient_manufactured_20261225/retained_readback_v1/PROTOCOL.json",
+      "exact_unchanged": true
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/continuous_bsde_gradient_manufactured_20261225/retained_readback_v1/README_ZH.md",
+      "exact_unchanged": true
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/continuous_bsde_gradient_manufactured_20261225/retained_readback_v1/readback.py",
+      "change": "only status=1 before failure"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/continuous_bsde_gradient_manufactured_20261225/retained_readback_v1/reader_comparisons.py",
+      "exact_unchanged": true
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/continuous_bsde_gradient_manufactured_20261225/retained_readback_v1/reader_io.py",
+      "exact_unchanged": true
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/continuous_bsde_gradient_manufactured_20261225/retained_readback_v1/reader_tapes.py",
+      "exact_unchanged": true
+    }
+  ],
+  "limits": {
+    "actual_cpu": [
+      30,
+      35
+    ],
+    "address_space": 805306368,
+    "file_size": 8388608,
+    "h_timeout": 90,
+    "h_memory": 1073741824,
+    "cooperative_seconds": 50,
+    "output_cap": 2097152
+  },
+  "acceptance_scope": "Same Python numerical/byte consistency of saved experiment; not an independent new experiment, new analytic solver, IEEE error enclosure, model gain or actual risk feasibility. Original external moment>1 diagnostic retained.",
+  "prepublication_reader_executions": 0,
+  "decision": "Ready for immutable publication and exactly one retained-original readback."
+}

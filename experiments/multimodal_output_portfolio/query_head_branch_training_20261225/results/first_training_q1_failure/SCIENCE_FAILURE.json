@@ -1,0 +1,77 @@
+{
+  "ledgers": [
+    {
+      "completed": {
+        "encoder": 1,
+        "head": 1,
+        "initial_state": 1,
+        "prior_law": 1,
+        "qvi_step": 16,
+        "terminal": 1
+      },
+      "entered": {
+        "encoder": 1,
+        "head": 1,
+        "initial_state": 1,
+        "prior_law": 1,
+        "qvi_step": 16,
+        "terminal": 1
+      },
+      "return_retention_failures": []
+    },
+    {
+      "completed": {
+        "channel_law": 1,
+        "encoder": 1,
+        "fixed_controller": 1,
+        "initial_state": 1,
+        "prior_law": 1,
+        "qvi_step": 48
+      },
+      "entered": {
+        "channel_law": 1,
+        "encoder": 1,
+        "fixed_controller": 1,
+        "initial_state": 1,
+        "prior_law": 1,
+        "qvi_step": 48
+      },
+      "return_retention_failures": []
+    },
+    {
+      "completed": {
+        "head": 98,
+        "head_reverse": 16,
+        "implicit": 98,
+        "terminal": 98,
+        "terminal_reverse": 32
+      },
+      "entered": {
+        "head": 98,
+        "head_reverse": 16,
+        "implicit": 98,
+        "terminal": 98,
+        "terminal_reverse": 32
+      },
+      "return_retention_failures": []
+    },
+    {
+      "completed": {
+        "head": 49,
+        "head_reverse": 16,
+        "terminal": 49,
+        "terminal_reverse": 16
+      },
+      "entered": {
+        "head": 49,
+        "head_reverse": 16,
+        "terminal": 49,
+        "terminal_reverse": 16
+      },
+      "return_retention_failures": []
+    }
+  ],
+  "message": "observation_store.Store.event() got multiple values for keyword argument 'scope'",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/qian-qi/work/ndu-head-only-query-29c21622-20261225-v2/first_training_q1/source/run_head_only.py\", line 70, in main\n    result = run(store, args.qualification_root, admitted_qualification, ledgers)\n  File \"/home/qian-qi/work/ndu-head-only-query-29c21622-20261225-v2/first_training_q1/source/hq_study.py\", line 31, in run\n    menu = select(baseline, query, static, hard_reference, store.child(\"menu\"))\n  File \"/home/qian-qi/work/ndu-head-only-query-29c21622-20261225-v2/first_training_q1/source/hq_training.py\", line 87, in select\n    sink.event(\"selection_sealed\", selected=selected, candidate_count=5,\n    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n               scope=\"two reused development contexts; no generalization claim\")\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/work/ndu-head-only-query-29c21622-20261225-v2/first_training_q1/source/qualified_optional/qualified_observation/observation_store.py\", line 152, in event\n    self.store.event(phase, scope=self.name, **fields)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: observation_store.Store.event() got multiple values for keyword argument 'scope'\n",
+  "type": "TypeError"
+}

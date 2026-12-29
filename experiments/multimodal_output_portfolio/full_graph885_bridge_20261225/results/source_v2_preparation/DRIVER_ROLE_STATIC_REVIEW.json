@@ -1,0 +1,78 @@
+{
+  "schema": "hepta.full885.driver-role-static-audit.v1",
+  "source_manifest_sha256": "c0717866a4927851fc741f32d57443da53e2be7ef1909dbd9575c26a70c2dfd3",
+  "executor_manifest_sha256": "c2bcb9d7d4c208aa45f8795df4b6d9f45f44a9d2c3fe397ebecdb16208c9f848",
+  "read_sources": [
+    {
+      "path": "experiments/multimodal_output_portfolio/weighted_root_control_20261225/weighted_control_core.py",
+      "closure_path": "weighted_root_control_20261225/weighted_control_core.py",
+      "git_blob": "a78706833a65a63560d5a4f7dffdb537f041a3c9",
+      "sha256": "4de9c8180cd84c11ac1509e5f70ec6e316f8c357e745aa5444702c7c632efeaf",
+      "bytes": 5494
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/weighted_root_control_20261225/weighted_control_objective.py",
+      "closure_path": "weighted_root_control_20261225/weighted_control_objective.py",
+      "git_blob": "fe2858e7834bccdca8fff6a1f4bff2f792c48400",
+      "sha256": "68fea328f8956fe0e46bb4135fe13b2110e9621c719996cc634d23b540dd6450",
+      "bytes": 5023
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/weighted_root_control_20261225/weighted_control_adjoint.py",
+      "closure_path": "weighted_root_control_20261225/weighted_control_adjoint.py",
+      "git_blob": "50a91e344afe653aee14cc38217c61400f672ffd",
+      "sha256": "0c1a0962ef357f8b52ca108eed20176a7f86b1f542bddd5cb1b41ad5396fcc50",
+      "bytes": 7557
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/weighted_root_control_20261225/weighted_control_dependencies.py",
+      "closure_path": "weighted_root_control_20261225/weighted_control_dependencies.py",
+      "git_blob": "9e38e4a5bcb465c2441c6eb8f0e072a89de03a52",
+      "sha256": "53c55cf05de8f4460112d91d1a5b29439d5a4b9114d45f36017720e35867b8ee",
+      "bytes": 2620
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/weighted_hcsn_integration_20261225/hcsn_weighted_adapter.py",
+      "closure_path": "weighted_hcsn_integration_20261225/hcsn_weighted_adapter.py",
+      "git_blob": "a22e547197003dd7dc6a15542bac5e87b74502ec",
+      "sha256": "c6d7769ad498bf93a2496cc4969e39bb9127c8235acea6cb76a060f412afc98d",
+      "bytes": 6659
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/weighted_hcsn_integration_20261225/upstream/weighted_implicit_feedback_20261225/weighted_implicit_feedback.py",
+      "closure_path": "weighted_hcsn_integration_20261225/upstream/weighted_implicit_feedback_20261225/weighted_implicit_feedback.py",
+      "git_blob": "20076b640b1f7aacb68f6b67580d5655d2917573",
+      "sha256": "12ac94cab9321c63c553d930e0962def3068386294599b066e7791bf96e7f4fd",
+      "bytes": 16665
+    }
+  ],
+  "bridge_members": [
+    {
+      "path": "fg_parameters.py",
+      "bytes": 2886,
+      "sha256": "b67436ca594ef104740ab4c5bbe8d368bb99fc2ff62feefabd11be526d5fb6e1"
+    },
+    {
+      "path": "fg_engine.py",
+      "bytes": 8036,
+      "sha256": "599f57198e5fb101bab0c97d666ad23760b713b3c781e6b71f861230f6ec3467"
+    },
+    {
+      "path": "fg_step.py",
+      "bytes": 4805,
+      "sha256": "b17453c6b9b50b855478efcd370d20b5ba23fc846ebd76853cc2116e9fdd47e3"
+    },
+    {
+      "path": "fg_scientific_stage.py",
+      "bytes": 8228,
+      "sha256": "0e81483f13557070d4fa8b28f1b59e73ac053552ffefcf337f7feb40fb0163f9"
+    }
+  ],
+  "finding": "driver_raw is a QVI held-input actuator offset block, not trainable preference-map weights; every candidate already shares the same fixed state-dependent preference function",
+  "common_frozen_preference_function_present": true,
+  "common_realized_initial_coefficients_comparison_present": false,
+  "no_new_ablation_requested": true,
+  "science_execution": 0,
+  "source_changes": 0,
+  "report_sha256": "eb6cb1d710988ee5ff1b273905fef1632b15633602061a7bcc9fa924e895b0e7"
+}

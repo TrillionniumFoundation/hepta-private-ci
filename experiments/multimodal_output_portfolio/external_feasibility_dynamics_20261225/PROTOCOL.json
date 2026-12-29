@@ -1,0 +1,259 @@
+{
+  "schema": "hepta.external-feasibility.protocol.v1",
+  "status": "frozen_candidate_no_scientific_execution",
+  "profile": "hepta.qvi.external-feasibility-first.v1.cap40",
+  "objective_scope": {
+    "training_free_coordinates": "body[0:68] plus driver_raw[2,5], 78 F64 coordinates",
+    "unchanged": [
+      "body[68:76] initial logits",
+      "encoder",
+      "ResetDeposit adapter",
+      "paired output head",
+      "floor actor parameters",
+      "visible innovation law weights",
+      "joint target-law map",
+      "all old studies and results"
+    ],
+    "restricted_box": [
+      -16,
+      16
+    ],
+    "external_eta": 4,
+    "price": 0.0005,
+    "physical_dynamic_units": [
+      4,
+      22,
+      40
+    ],
+    "static_emit_units": 3,
+    "root_objective": "original weighted nonentropic NDU with its original preference state",
+    "external_constraint": "pooled physical context x path x target x categorical-token CE >= same-cohort Emit3 CE + 1e-10",
+    "target_law": "existing declared visible-input conditional joint law; not a learned real-world posterior",
+    "image_scoring": "original continuous missing-pixel output, all64-pixel MSE; no new codec claim",
+    "gradient": "complete external loss -CE over all nine parameter blocks before restricting78; actor/sign score and full400 carry included",
+    "baseline_gradient": "zero on78; nonzero input derivative separately subtracted for constraint input VJP",
+    "two_objectives": "shared forward/terminal allowed; each actually performed reverse counted separately"
+  },
+  "source_dependencies": {
+    "parent_commit": "c718d1cb9052cc2c08ff9c3a0ac72dfecd32dd80",
+    "parent_manifest": "e2d5475c24fe6f99f9b4ebb7374c0fd5d94ca06c5b83c88477c682d47476ca0e",
+    "continuation_commit": "2552ae17837f4bed220e63d180e86c56d2c9bd08",
+    "continuation_manifest": "b982415d462f5658166626e761977789d53ba45504086c93a4b6cd8fc56ac402",
+    "physical_reference_commit": "c857bd006a0382c6ea1e16f495ad7d8a2733c91a",
+    "reference_manifest": "94708180c32015a1358dcf739fcb205d631cb43662d8f0608813dc1eb97ae0a8",
+    "anchor_npz_sha256": "f895b11e9c9915d82e3bc5ea9a835fa9a971152d61e1b19bc0058130975f4d0f",
+    "anchor_parameter_id": "482e5ce5736481342cc5ede1b2bb0b4f530a02d9e921aab9efd4674fd1beb733",
+    "parent_qualification_manifest": "33d99c7451829a046631fead9da163f17f971337939bed3b8613838377b7c32f",
+    "old_scientific_source_edits": 0,
+    "old_qualifications_rerun": 0
+  },
+  "qualification": {
+    "unique_first_after_complete_publication": true,
+    "cohort_rows": 2,
+    "context_rng_draws": 0,
+    "input_npy_sha256": "75e59f9c0c4442db99f3706aa9eb02a2727d83efdf838aeef9a83d25e351b7b5",
+    "declared_directions": 15,
+    "direction_recipe": "one deterministic normalized trig direction per nine parameter blocks; four original free78 directions; two deterministic visible-only input directions",
+    "finite_difference_steps": [
+      0.00002,
+      0.000007
+    ],
+    "full_gradient_comparisons": 30,
+    "baseline_and_constraint_input_comparison_pairs": 4,
+    "omitted_controls": [
+      "omit_actor_score",
+      "omit_actor_state",
+      "omit_visible_kernel_state",
+      "omit_child_carry",
+      "omit_initial_deposition",
+      "omit_law_input"
+    ],
+    "omitted_direction_recipe": "normalized complete-minus-omitted full parameter/input cotangent; fixed construction, not a tuned direction",
+    "omitted_comparisons": 12,
+    "finite_difference_forward_calls": 84,
+    "scaled_tolerance": 2e-7,
+    "omitted_norm_minimum": 1e-12,
+    "omitted_error_required": "greater than max(1e-12,20*complete_absolute_error)",
+    "independent_target_token_path_atoms": 1260,
+    "independent_ce_tolerance": 4e-13,
+    "independent_path_mass_tolerance": 3e-14,
+    "dual_reverse_call_contract": {
+      "qvi_reverse_segments": 40,
+      "initial_reverse": 2,
+      "terminal_reverse": 42
+    },
+    "pure_resume_fixture": {
+      "restoration_iterations": 3,
+      "ndu_iterations": 32,
+      "total_updates": 35,
+      "segments": 9,
+      "assessment_calls": 71,
+      "physical_model_calls": 0
+    },
+    "stopping_fixtures": [
+      "12 rejected candidates, current assessment earlier than last paid call",
+      "one or more rejected candidates followed by zero representable step"
+    ],
+    "early_interface_refusals": 24,
+    "pure_search_early_refusals": 4,
+    "terminal_resume_refusals": 2,
+    "expected_paid_prefix_failure_injections": 1,
+    "actual_cache_check": {
+      "complete_forward_calls": 2,
+      "emit_constructors": 1,
+      "restore_model_calls": 0
+    },
+    "full_nine_block_perturbations": "qualification-only mathematical function; not accepted by restricted production evaluator",
+    "training_updates": 0,
+    "first_failure_policy": "stop and retain exact first outcome; source repair requires a new complete freeze"
+  },
+  "learning": {
+    "same_fit_npy_sha256": "8b61f7f6f138f94208bd46a078650a84b66376c40ae14be2fba5ddd22d3ffc5a",
+    "fit_words_sha256": "2e8e57811ebe5fe05c77fdb6be4f9eab62426bd63d1720697d3c134e19fd72f3",
+    "fit_rows": 16,
+    "fit_original_seed": 20261225031,
+    "new_fit_rng_draws": 0,
+    "margin": 1e-10,
+    "phase1_max_complete_iterations": 32,
+    "phase2_max_complete_iterations": 32,
+    "phase1": "projected external CE ascent; Armijo; NDU recorded without its own acceptance gate",
+    "transition": "first actual point with CE >= Emit3+margin; preserve exact parameters and assessment identity",
+    "phase2": "projected original NDU ascent; actual NDU Armijo plus absolute CE threshold",
+    "step_sizes": "100*2**(-k), k=0..11",
+    "armijo": "unchanged parent settings.ARMIJO",
+    "segments": {
+      "complete_iterations_per_segment": 4,
+      "max_segments": 16,
+      "checkpoint_boundary": "only after completed search; no pending candidate/model call"
+    },
+    "resume_preserves": [
+      "all nine parameter words",
+      "all paid trial order",
+      "current metrics and their assessment/parameter identity",
+      "phase and counter",
+      "first feasible entry",
+      "baseline cache and input words",
+      "source,environment,law identity",
+      "all candidate owners and aliases"
+    ],
+    "termination": [
+      "phase1 budget exhausted without feasibility",
+      "phase2 completed",
+      "search exhausted",
+      "zero representable projected step",
+      "numerical/resource/execution failure"
+    ],
+    "no_claims": [
+      "finite failure proves infeasibility",
+      "general constrained optimum",
+      "KKT stationarity",
+      "linearized CE condition ensures nonlinear feasibility"
+    ]
+  },
+  "candidate_slots": [
+    [
+      0,
+      "static_emit3"
+    ],
+    [
+      1,
+      "anchor"
+    ],
+    [
+      2,
+      "restoration8"
+    ],
+    [
+      3,
+      "restoration16"
+    ],
+    [
+      4,
+      "restoration24"
+    ],
+    [
+      5,
+      "restoration32"
+    ],
+    [
+      6,
+      "feasible_entry"
+    ],
+    [
+      7,
+      "ndu8"
+    ],
+    [
+      8,
+      "ndu16"
+    ],
+    [
+      9,
+      "ndu24"
+    ],
+    [
+      10,
+      "ndu32"
+    ],
+    [
+      11,
+      "early_final"
+    ]
+  ],
+  "deduplication": "identical dynamic full-parameter words share one model evaluation with lowest fixed slot; retain all aliases; Emit3 remains distinct control/cost",
+  "selection": {
+    "rows": 32,
+    "seed": 20261225042,
+    "generate_after": "complete assembled fit seal",
+    "rule": "CE >= same-cohort Emit3+1e-10; among eligible highest original NDU then lower fixed candidate ID; bypass always available",
+    "statistical_or_interval_guarantee": false
+  },
+  "evaluation": {
+    "rows": 64,
+    "seed": 20261225043,
+    "generate_after": "complete original selection seal and deterministic decision check",
+    "report": "all created canonical candidates plus aliases",
+    "reselect": false
+  },
+  "prior_exposure": "original fit16 and old selection32/evaluation64 were already seen; new seeds42/43 are a new task cohort from the same declared synthetic law, not a novel benchmark",
+  "execution": {
+    "profile": "explicit independent local CPU, same prior qualified environment",
+    "python": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "python_version": "3.12.16",
+    "numpy": "2.3.5",
+    "host": "e531bac72a8d",
+    "outer_seconds": {
+      "qualification": 120,
+      "other_phases": 600
+    },
+    "child_seconds": {
+      "qualification": 110,
+      "other_phases": 570
+    },
+    "workers": 1,
+    "flags": "OMP_NUM_THREADS=OPENBLAS_NUM_THREADS=MKL_NUM_THREADS=NUMEXPR_NUM_THREADS=PYTHONDONTWRITEBYTECODE=1",
+    "outer_enforcement": "separately published exact-manifest stdlib process-group supervisor, SIGKILL on deadline; no automatic retry",
+    "preimport": "outer expected manifest and every own/parent/continuation/reference source word plus original input identities; child rechecks before scientific imports",
+    "archive_limit_bytes": 134217728,
+    "archive_gate": "post-archive local transport check only; all originals remain on failure",
+    "earlier_32_mib_failure": "unchanged, not reclassified; new local128MiB profile is not a public Colab32MiB admission",
+    "scheduling_gate": "actual new qualification f_max/g_max, same environment; must estimate<=570; no worst-case promise",
+    "segment_estimate": "1.5*8*(49*f_max+4*g_max)+90",
+    "selection_estimate": "1.5*16*12*f_max+90",
+    "evaluation_estimate": "1.5*32*12*f_max+90",
+    "f_max": "maximum complete new two-row forward span (includes at least measured original NDU+external full assessment)",
+    "g_max": "actual shared complete forward plus BOTH reverse sweeps",
+    "gate_failure": "preserve; do not shrink32/12 or alter science; any further segmentation requires new source freeze",
+    "preservation": [
+      "all source snapshots",
+      "opaque exact original NPY/NPZ",
+      "plan and environment",
+      "stdout/stderr/exit/timeout",
+      "journal prefixes",
+      "all paid accepted/rejected proposals",
+      "gradient arrays and full-tree checkpoints",
+      "all manifests and original ZIP"
+    ]
+  }
+}
+

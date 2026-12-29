@@ -1,0 +1,48 @@
+{
+  "AST_compile_only": [
+    {
+      "bytes": 8166,
+      "defined_functions": [
+        "pin",
+        "put",
+        "main"
+      ],
+      "path": "freeze_source_only.py",
+      "sha256": "b3a1c315420d677e00314a12a020d652a61ed80b914dad941c8352153613ee7f"
+    },
+    {
+      "bytes": 14351,
+      "defined_functions": [
+        "_q",
+        "_nn",
+        "_pair",
+        "_constants",
+        "build_contract",
+        "fixed_schedule",
+        "moments_at",
+        "h_from_solver",
+        "interval_euler_step",
+        "point_error_step",
+        "held_policy_loss_step",
+        "subtract_outside_fee"
+      ],
+      "path": "source/poisson_bounds.py",
+      "sha256": "47a3788fb3f23f4ed505537b5e1c32a4fa539a25741664d546841603205ca0ec"
+    }
+  ],
+  "authoring_history": "One apply_patch syntax validation failed before writing the new theory; corrected source-only write followed. No mathematical execution or old-source mutation occurred.",
+  "candidate_imports_or_mathematical_functions_executed": 0,
+  "critical_boundaries_explicit": [
+    "optimal box does not imply all-policy box",
+    "idle is not immediate Stop",
+    "fee coordinate shifts dissipative driver",
+    "comparison across payoffs needs common-domain gate",
+    "fixed-table Markov optimal verification is a scalar comparison",
+    "interval solver truth and feasible witness are external obligations",
+    "feedback value loss is distinct from approximation value width",
+    "instantaneous budget is not automatic cumulative or machine budget"
+  ],
+  "data_or_payoff_arrays_read": 0,
+  "schema": "ndu.absorbing-poisson.static-only.v1",
+  "source_text_metadata_only": true
+}

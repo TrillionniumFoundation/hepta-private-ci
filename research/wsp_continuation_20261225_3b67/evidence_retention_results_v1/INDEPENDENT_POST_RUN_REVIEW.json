@@ -1,0 +1,23 @@
+{
+  "schema": "hepta.retention.post-run-review.v1",
+  "source_manifest": "91d25a2273adb3b32f7fc8ca3e89866413b92359559343daa335863c0a3da34e",
+  "executor_manifest": "5401e630b39d18cc68a898314b9fc571834c502d2d3cfa71006b354b9afb3e30",
+  "timing": "Completed after publication and unique first10+4 run; not pre-execution peer approval",
+  "scope": "Read all new helpers,10+4 qualification,entry diff,design,protocol and supervisor; no imports/execution",
+  "finding": "Remaining time is checked before fsync CHILD_INTENT and stdout/stderr creation, then Popen launches unconditionally. Slow intervening I/O can pass the30-second deadline; later wait does not prevent a late launch.",
+  "remedy": "Separate frozen revision must recheck immediately before Popen and distinguish deadline accounting/admission from asynchronous hard interruption of parent I/O.",
+  "confirmed": [
+    "Bytes retained before semantic checks; incomplete serialization rejected.",
+    "Original TimeoutExpired bytes saved before kill; later complete communicate output not concatenated.",
+    "Observed owned-child termination and drainage separated; no hostile descendant guarantee.",
+    "Observed rows written before assertions; archive cap is a postarchive gate."
+  ],
+  "limits": [
+    "Synthetic callbacks do not qualify real Torch or old ACT/WSP workloads.",
+    "Storage failure,oversized streams and hard kills before writes are outside completion claims.",
+    "Successful short first run does not prove general30-second launch bound."
+  ],
+  "original_status_unchanged": true,
+  "original_source_edits": 0,
+  "scientific_calls": 0
+}

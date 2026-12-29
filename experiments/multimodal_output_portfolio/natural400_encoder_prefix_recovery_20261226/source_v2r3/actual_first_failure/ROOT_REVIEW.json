@@ -1,0 +1,57 @@
+{
+  "schema": "natural400.encoder-prefix-recovery.root-actual-failure-review.v2r3",
+  "original_status": "FAILED",
+  "scientific_success": false,
+  "source_commit": "70d061b24a41567eb1bb2c2b94b40e8885810463",
+  "source_manifest_sha256": "04aba3bedd41cc7fab5dba4161156b0eacbf4ca0aed99fa87a5a5fd34270c88d",
+  "normal_job": "1a2b4bfaa40-d253-3650c",
+  "normal_exit": 1,
+  "complete_durable_logs": {
+    "stdout": 636,
+    "stderr": 961
+  },
+  "normal_timeout_retry_cancel": false,
+  "error": {
+    "message": "'sha256'",
+    "traceback": "Traceback (most recent call last):\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v2r3/source/run_encoder_recovery.py\", line 131, in main\n    prior=phases.call(\"legacy_full_prefix_expansion\",expand_prefix,\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v2r3/source/erp_support.py\", line 54, in call\n    try:value = function(*args,**kwargs)\n                ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v2r3/source/erp_prior.py\", line 229, in expand_prefix\n    need({\"bytes\": index[\"bytes\"], \"sha256\": index[\"sha256\"]} == fixed[\"frames\"]\n                                             ~~~~~^^^^^^^^^^\nKeyError: 'sha256'\n",
+    "type": "KeyError"
+  },
+  "original_counters": {
+    "new_foundation_forwards": null,
+    "combined_foundation_forwards": null
+  },
+  "derived_control_flow_observation": "Exception occurs inside legacy_full_prefix_expansion before erp_encode.run/session/model stages. Original counter nulls are retained; they are not replaced by zero.",
+  "source52_after_exact": true,
+  "input_and_publication_after_exact": true,
+  "original_29_pairs_and_hidden89_preserved": true,
+  "archive": {
+    "all_member_SHA_CRC_EOF": true,
+    "archive_compression": "ZIP_STORED",
+    "errors": [],
+    "members": 158,
+    "partial_files_remain_originals": true,
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v2r3/first_recovery_v2r3.original.zip",
+    "preservation_passed": true,
+    "private_target_payloads_in_archive": false,
+    "record": {
+      "bytes": 2401452,
+      "sha256": "680253f92bdc72b86c9b4c25ff31104eac95b321e905be4bc46239a1e3e252c4"
+    }
+  },
+  "root_original_small_control_files_read": 13,
+  "root_manifest_members": 157,
+  "manifest_inventory_errors": [],
+  "phase_finalization_error": [
+    {
+      "message": "Phase did not finish successfully",
+      "stage": "phase_finalization",
+      "type": "RuntimeError"
+    }
+  ],
+  "source_bug": "Old scan_log returns path, records, captures, events, bytes, frame_count and last_frame_sha256. It does not return a whole-file sha256 key.",
+  "correction": "Minimal new revision must independently stream-hash the original file and check stable file identity across scan and typed expansion; do not rename a nonexistent field or modify vendor schema.",
+  "next_gate": "Read-only integration must expand all old212captures/89completedstages/29pairs and pending model89 using original saved bytes, then verify downstream consumer ABI, before any new model computation.",
+  "prior_readonly_admission_and_pure10_gates_passed": true,
+  "actual_generation_runs": 0,
+  "all_original_blockers_closed": false
+}

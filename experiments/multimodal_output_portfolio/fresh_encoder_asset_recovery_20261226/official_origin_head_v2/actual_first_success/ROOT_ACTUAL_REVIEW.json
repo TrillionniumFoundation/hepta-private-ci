@@ -1,0 +1,97 @@
+{
+  "schema": "hepta.model-official-head.root-actual-review.v2",
+  "source_commit": "b066437990dae3b4950ac2711bcf3f7ac8f54d08",
+  "job": "1a2b34e49c1-d253-31a5b",
+  "errors": [],
+  "complete_handoff": {
+    "bytes": 30582,
+    "sha256": "309e1ce602e256c9f8216beba8823b2a4666ad6ea6bdceabbe49f52c94023767"
+  },
+  "original_public_files": 14,
+  "source_snapshot_comparisons": 9,
+  "source_checks": [
+    {
+      "name": "source/AUTHOR_REVIEW.json",
+      "bytes": 912,
+      "sha256": "902b1b0c014c0a8cfb03c0b46fc4e39a3075966b47137be0b001a3179b9a7422"
+    },
+    {
+      "name": "source/PLAN_FIXED.json",
+      "bytes": 3044,
+      "sha256": "a9183ab331726d64010096d152e4d1035f96c79435cccd31989b1870984e86f9"
+    },
+    {
+      "name": "source/PRIOR_FAILURE_BINDING.json",
+      "bytes": 5197,
+      "sha256": "4cb63b9bd9d74604826c76608c878bff0c7567623c15fc903bd31d14d1119b01"
+    },
+    {
+      "name": "source/README_ZH.md",
+      "bytes": 4386,
+      "sha256": "e75c1395d4abc896f06431f5d6b46194a07d629c66471a56381c75c58f6d0d52"
+    },
+    {
+      "name": "source/SOURCE_MANIFEST.json",
+      "bytes": 1290,
+      "sha256": "08e48844335900ceb0c2508c69451c44c0d4095d6c90385e4908ff4b76181eff"
+    },
+    {
+      "name": "source/SOURCE_ONLY_NOTICE.json",
+      "bytes": 360,
+      "sha256": "2927961e6e5f3950d3789da8710201f9448d8b635195c2f8b3dc6f6242b9771d"
+    },
+    {
+      "name": "source/origin_http.py",
+      "bytes": 9014,
+      "sha256": "85debb22a6d0348a4c876d2201f0e935414c02c2401793b306fdc23c9a33af24"
+    },
+    {
+      "name": "source/origin_io.py",
+      "bytes": 3771,
+      "sha256": "cee4f626b1a6a8c715a31708b17fa7ac1a31135f6424682e5062b10e136393bc"
+    },
+    {
+      "name": "source/run_origin_head.py",
+      "bytes": 18026,
+      "sha256": "76a856550639cdae8629dc6c41510dcbe102578cba3b9385fe9e842013c6d860"
+    }
+  ],
+  "live_normal_status_verified": true,
+  "journal_events": 8,
+  "HEAD_request_methods": [
+    "HEAD",
+    "HEAD"
+  ],
+  "HTTP_statuses": [
+    302,
+    200
+  ],
+  "actual": {
+    "job_id": "1a2b34e49c1-d253-31a5b",
+    "status": "PASSED",
+    "exit_code": 0,
+    "normal_output_complete": true,
+    "normal_output_durable": true,
+    "stdout_bytes": 229,
+    "stderr_bytes": 0,
+    "wall_seconds": 15.731430705000093,
+    "HEAD_request_intents": 2,
+    "HEAD_responses": 2,
+    "normal_redirects": 1,
+    "official_status": 302,
+    "endpoint_status": 200,
+    "GET_requests": 0,
+    "automatic_retries": 0,
+    "model_imports": 0,
+    "science_calls": 0,
+    "finalization_errors": []
+  },
+  "archive_readback_scope": "Agent independently checked complete public ZIP and all members. Root verified all14 handed-off UTF8 original bytes,16 public manifest members against controls and published source, journal and a fresh normal terminal; root did not re-read the ZIP binary.",
+  "limits": [
+    "This HEAD confirms the declared same-asset HTTP identity only; it does not compute the 1,488,915,288-byte model SHA.",
+    "No GET/Range continuation is authorized by this receipt.",
+    "The 477,237,522-byte old prefix was not rehashed by this HEAD; its future consumer must verify the whole prefix.",
+    "The old V3 HTTP 403 body was not saved; this success does not establish that the earlier URL expired.",
+    "V1 method-guard failure remains failed and separate. V2 repaired HEAD preservation before redirect dispatch."
+  ]
+}

@@ -1,0 +1,181 @@
+{
+  "activity": {
+    "Git_updates": 0,
+    "candidate_function_calls": 0,
+    "candidate_imports": 0,
+    "native_calls": 0,
+    "new_target_source_reads": 0,
+    "parent_verifier_reexecutions": 0,
+    "scientific_runs": 0,
+    "source_mutations": 0
+  },
+  "actual_saved_payoff_source": {
+    "bytes": 22651,
+    "path": "/workspace/scratch/29c21622cfa1/repo_audit_actor72_g_readonly_v1/full_readback_originals/SAVED_PAYOFF_WORDS.json",
+    "sha256": "5b4bdbf75125c53177e116f3e1a9ce8be07bd42d63b43354ced9ad970a77506b"
+  },
+  "blocking_findings": [],
+  "code_findings": [
+    {
+      "area": "Conditional cache independence",
+      "conclusion": "HardCache is admitted externally and revalidated. Twenty nonactor blocks, initial mode, input/kernel/source tree, terminal outputs and target law remain fixed. Actor72 changes only selection probabilities. Conditional states remain valid for this restriction; changing any generator block, kernel, input, target law or fee invalidates this reuse.",
+      "locations": [
+        "hard_ndu_actor.py:31-47",
+        "actor72_hard_cache.py:28-43,261-286"
+      ]
+    },
+    {
+      "area": "Original physical versus new routing owner",
+      "conclusion": "Native conditioning uses original physical tree/owner/node/kernel/input identities. A separate retained evaluation binding identifies current routing owner. Children are newly computed and bound in each native request. Issued steps are fresh; no old C0 primal/handle is reused.",
+      "locations": [
+        "hard_ndu_actor.py:42-50,83-105"
+      ]
+    },
+    {
+      "area": "Fees are not doubled",
+      "conclusion": "Emit starts from retained gross and subtracts9P once. Native StateStep.values already subtracts18P; caller does not subtract it again. Root subtracts7P+setup+copy+saved extra fee once, taking only setup/copy from terminal.fees, not its16P total. Already-net external rewards/moments are not passed as gross.",
+      "locations": [
+        "hard_ndu_actor.py:68-107,117-122",
+        "native_weighted_adapter.py:131-149"
+      ]
+    },
+    {
+      "area": "Row/state binding",
+      "conclusion": "Same-state comparison uses all four physical arrays by words, row by row. It neither merges contexts nor treats16-dimensional readout equality as full-state equality. Both rows stay separate throughout the2x2 children and2-vector values/credits.",
+      "locations": [
+        "hard_ndu_actor.py:79-82",
+        "natural400_objective_adaptive_actor_native.py:95-102"
+      ]
+    },
+    {
+      "area": "Correct recursive credit and72 bars",
+      "conclusion": "Reverse PATHS builds child values before parents; forward PATHS propagates root context credit through action CE and fresh native child VJP. beta_logpolicy=-r*alpha/4 then the original floored-softmax Jacobian gives logits. W45+b3+R24 accumulates both contexts over five active nodes. Physical reach does not replace utility credit. Nonactor state/probability/feature bars are saved, not propagated, because they are fixed. Rbar is still computed atR=0.",
+      "locations": [
+        "hard_ndu_actor.py:68-115,125-151",
+        "actor72_external_ce.py:14-35"
+      ]
+    },
+    {
+      "area": "Positive supported native credit",
+      "conclusion": "Adapter admission checks pinned QVI/driver/live session, issued native handles, continuation box, scalar residual and local cotangent sign. Candidate rejects nonpositive children. This is actual-point admission, not a new uniform full-box floating monotonicity proof. THEORY section4 correctly makes the stronger optimization result conditional on whole-box monotonicity.",
+      "locations": [
+        "hard_ndu_actor.py:67,139-149",
+        "native_weighted_adapter.py:67-198"
+      ]
+    },
+    {
+      "area": "Forced Emit semantics",
+      "conclusion": "DirectQ0 equals one-supported-action CE over reals. It is a declared new operation path. No word comparison was executed here, so signed-zero/library details are not silently promoted to universal bit equality. For usual bounded nonzero F64 operands the inherited helper simplifies through exp(0)=1 andlog(1)=0; this review does not claim an observed discrepancy either.",
+      "locations": [
+        "hard_ndu_actor.py:109-115",
+        "natural400_objective_adaptive_actor_native.py:68-92"
+      ]
+    },
+    {
+      "area": "Expected versus actual accounting",
+      "conclusion": "Five actor batches, ten C0 forward and ten reverse batches are source expectations; N2 gives20 native linearize and20 VJP scalars. Future executor must retain/count actual client returns and failure prefixes under a fully pinned session/outer contract. This review executed none.",
+      "locations": [
+        "hard_ndu_actor.py:161-170"
+      ]
+    }
+  ],
+  "conclusion": "No definite blocking error identified in the stated source/math proposal or conditional exact-real recursive dominance proof. This is not executable dependency closure, native session admission, numeric success, derivative qualification or a machine-error bound.",
+  "not_established": [
+    "No native dependency/session/outer closure was locked or executed.",
+    "No fresh C0, FD, actor update, hard generation, target-source, codec or score was run.",
+    "No machine-wide negative bound, population claim or full-generator gradient.",
+    "Actor-only optimization of this fixed exact-real table cannot exceed its paired static upper bound."
+  ],
+  "primary_files": [
+    {
+      "bytes": 10419,
+      "path": "/workspace/scratch/29c21622cfa1/root_hard_ndu_actor_profile_v1/hard_ndu_actor.py",
+      "sha256": "e646bd72b5808a42a5c9b1d2c4bbdd9ac54e2c2af2cd37348515ede586df18c5"
+    },
+    {
+      "bytes": 6553,
+      "path": "/workspace/scratch/29c21622cfa1/root_hard_ndu_actor_profile_v1/THEORY_ZH.md",
+      "sha256": "36525e67309cf0bb6bad2c3d002fd72a460ab778197c01bcec229e558113651c"
+    },
+    {
+      "bytes": 4839,
+      "path": "/workspace/scratch/29c21622cfa1/root_hard_ndu_actor_profile_v1/UNIFORM_RECURSIVE_DOMINANCE_ZH.md",
+      "sha256": "671c00d29aaa182148e9304616019695f6ce200c1f08d2bcd99f33c413447e43"
+    },
+    {
+      "bytes": 4354,
+      "path": "/workspace/scratch/29c21622cfa1/root_hard_ndu_actor_profile_v1/verify_uniform_recursive_dominance.py",
+      "sha256": "b7bd7b235cf60114ff01fe85887cfb9fe49edaf8277134a08949c37eacb0a3e2"
+    },
+    {
+      "bytes": 1885,
+      "path": "/workspace/scratch/29c21622cfa1/root_hard_ndu_actor_profile_v1/ACTUAL_UNIFORM_RECURSIVE_DOMINANCE.json",
+      "sha256": "4f1d5d693f1f3103a7299dbc97b5da85465bfbadac195e2bef306c2e7c1d09c5"
+    }
+  ],
+  "proof_findings": [
+    {
+      "statement": "For rho,kappa,A>=0 and normalized nonnegative regression weights, m<=M=max(u_minus,u_plus) when children are bounded by these upper values. IfM>=0, F(M)>=M andF is strictly increasing. F(v)=m-A*tanh(z)^2<=M<=F(M) givesv<=M. No forcedC=1, cash additivity or child-monotonicity assumption is needed here; actual children may be negative.",
+      "step": "Cubic maximum envelope"
+    },
+    {
+      "statement": "With rationalK_i=7P+setup_i+copy_i, e=9P,h=18P,n_t=g_t-K_i-e-depth(t)h, W_p=K_i+depth(p)h+max_descendant n_t. Saved positive nets ensure everyW_p>0. Emit<=W_p; C0<=max childW and then minus h<=W_p. Normalized actionCE<=maxQ completes reverse-depth induction.",
+      "step": "Finite tree induction"
+    },
+    {
+      "statement": "After root deductions each dynamic row<=max_t n_t-b_i. If eachs_i-max_t n_t>=delta, monotonicity and common-shift equivariance giveU_dynamic<=CE(s_i-b_i)-delta. The row extra fees may vary withi but must be the same between the two alternatives.",
+      "step": "Root and context comparison"
+    },
+    {
+      "statement": "The parent verifier uses pinned saved Fractions and reports2 rows,21paths each, positive nets, unique best root and static-minus-max=1/2000. I read the verifier and its saved result, not execute it. It agrees with the already completed independent G readback. OriginalG remainsfailed1; the readonly audit is a separate succeeded0 evidence source.",
+      "step": "Actual hypotheses"
+    },
+    {
+      "statement": "The bound includes any normalized history/context routing, even withoutfloor. Ideal shared72actor policies are a subset. Descendant maximum is an offline upper bound, not future information granted to deployment. F64 logword masses may not sum exactly to1 and need an independent error bridge.",
+      "step": "Policy inclusion"
+    },
+    {
+      "statement": "If future bounds giveU_dynamic_word<=U_dynamic_real+eps_dynamic andU_static_real<=U_static_word+eps_static, then word difference<=-1/2000+eps_dynamic+eps_static. Those errors are not established now. New generator, fee/evaluator/target law, negative coefficients or unseen population fall outside this proof.",
+      "step": "Machine bridge"
+    }
+  ],
+  "reviewer": "/root/repo_audit",
+  "schema": "repo-audit.actual-hard-native-ndu.independent-source-math-review.v1",
+  "supporting_source_pins": [
+    {
+      "bytes": 17671,
+      "path": "/workspace/scratch/29c21622cfa1/ndu_actor72_composed_recovery_consumer_v1/source/source/actor72_hard_cache.py",
+      "sha256": "e638699c040e585523ec90589aa1eb66c579bce628e3ddc76bb2b7cd8f42395a"
+    },
+    {
+      "bytes": 8267,
+      "path": "/workspace/scratch/29c21622cfa1/ndu_actor72_composed_recovery_consumer_v1/source/source/actor72_external_ce.py",
+      "sha256": "9c13533427886cccef649a38a9d1a414c4b319b085b0ee5e4ea546471fffc3e1"
+    },
+    {
+      "bytes": 22581,
+      "path": "/workspace/scratch/29c21622cfa1/ndu_actor72_composed_recovery_consumer_v1/source/vendor/natural400_adaptive_actor_core.py",
+      "sha256": "00c3dfd80215b152126b386a5ed52a8a154e5cc88cb6ff36220924e59d6679aa"
+    },
+    {
+      "bytes": 24358,
+      "path": "/workspace/scratch/29c21622cfa1/ndu_actor72_composed_recovery_consumer_v1/source/vendor/natural400_objective_adaptive_actor_native.py",
+      "sha256": "23b4fde3168831fb7bc8775109df65f269cc64ddd107d07e81c177adbf3f10cb"
+    },
+    {
+      "bytes": 18422,
+      "path": "/workspace/scratch/29c21622cfa1/ndu_actor72_composed_recovery_consumer_v1/source/vendor/natural400_terminal.py",
+      "sha256": "9b7f03c8f91084f4258869e42d1773279278ade9687573f50866ca52a7c054d0"
+    },
+    {
+      "bytes": 16665,
+      "path": "/workspace/scratch/29c21622cfa1/ndu_actor72_composed_recovery_consumer_v1/source/vendor/ndu_weighted_driver.py",
+      "sha256": "12ac94cab9321c63c553d930e0962def3068386294599b066e7791bf96e7f4fd"
+    },
+    {
+      "bytes": 11039,
+      "path": "/workspace/scratch/29c21622cfa1/runtime_hia_learned_ndu_profile_v1/source/prior427/vendor_c0/research/native_weighted_adapter.py",
+      "sha256": "8915865b13d071c65e08ba0b0fd895ef4b2593bb0fed2538508496cf50edb8f6"
+    }
+  ]
+}

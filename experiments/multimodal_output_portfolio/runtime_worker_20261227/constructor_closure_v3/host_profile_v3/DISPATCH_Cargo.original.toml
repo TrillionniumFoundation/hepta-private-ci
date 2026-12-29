@@ -1,0 +1,13 @@
+[package]
+name = "codex-hepta-registered-numeric-dispatch-proposal"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+codex-hepta-bounded-numeric-worker-proposal = { path = "../worker" }
+codex-hepta-types = { path = "../hepta-types" }
+
+[[bin]]
+name = "registered-numeric-dispatch"
+path = "main.rs"

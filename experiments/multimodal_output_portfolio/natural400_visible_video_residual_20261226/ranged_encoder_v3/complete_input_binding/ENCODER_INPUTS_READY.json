@@ -1,0 +1,148 @@
+{
+  "schema": "natural400.encoder.complete-input-preparation.v3",
+  "status": "READY_FOR_ROOT_ACCEPTANCE_AND_SINGLE_EXECUTION_AUTHORIZATION",
+  "host": "desktop",
+  "workspace": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-ranged-encoder-29c21622-20261226-v3",
+  "source_commit": "40cdbb5461736cb8201d1ee5702a1d7a87c4303c",
+  "source_manifest_sha256": "3a3203bf7fc9d42323e110dbbb9c198885aa8f4d6e96ef1a14467383fc6f5593",
+  "files": [
+    {
+      "name": "INPUT_BINDING.proposed.json",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-ranged-encoder-29c21622-20261226-v3/INPUT_BINDING.proposed.json",
+      "bytes": 46136,
+      "sha256": "458e51568187e21431a80aa85bac5b2d2e7e0b10502fabb5754b9bf84b00c374"
+    },
+    {
+      "name": "ENCODER_OPERATOR_REQUEST.proposed.json",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-ranged-encoder-29c21622-20261226-v3/ENCODER_OPERATOR_REQUEST.proposed.json",
+      "bytes": 1105,
+      "sha256": "862ba19fd1d6e49672354cabeeaaaccc3928f9c4f011547e62eff71c1100c6a1"
+    },
+    {
+      "name": "ENCODER_INPUT_ORIGINALS_MANIFEST.json",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-ranged-encoder-29c21622-20261226-v3/ENCODER_INPUT_ORIGINALS_MANIFEST.json",
+      "bytes": 48706,
+      "sha256": "ca90e0c03e2a13584a6cc40fbab36332de4bd1bf9181b13f31392d436ca862a1"
+    }
+  ],
+  "complete_public_producers": 16,
+  "complete_normal_original_files": 36,
+  "fixed_public_payloads": 64,
+  "actual_input_destination": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-ranged-encoder-29c21622-20261226-v3/INPUT_BINDING.root.json",
+  "copy_input_proposal_byte_for_byte": true,
+  "publication_destination": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-ranged-encoder-29c21622-20261226-v3/ROOT_ACTUAL_PUBLICATION.json",
+  "publication_field_map_requires_root_decision": {
+    "schema": "natural400.ranged-encoder.root-publication.v3",
+    "actual_source_commit": "40cdbb5461736cb8201d1ee5702a1d7a87c4303c",
+    "source_manifest_sha256": "3a3203bf7fc9d42323e110dbbb9c198885aa8f4d6e96ef1a14467383fc6f5593",
+    "all_source_bytes_verified": true,
+    "execution_authorized": false,
+    "host": "desktop",
+    "role": "encode_public_range_cohort",
+    "output": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-ranged-encoder-29c21622-20261226-v3/first_encoder_v3",
+    "normal_h_idempotency_key": "ndu-natural400-range-encoder-first-29c21622-20261226-v3",
+    "input_binding_sha256": "458e51568187e21431a80aa85bac5b2d2e7e0b10502fabb5754b9bf84b00c374",
+    "all_sixteen_producers_accepted_by_root": false,
+    "model_complete_success_accepted_by_root": true,
+    "environment_complete_success_accepted_by_root": true,
+    "scope": "Proposed final field map only. Root must explicitly accept all sixteen original producers and authorize the one frozen normal request, then create ROOT_ACTUAL_PUBLICATION.json. This field map is not executable authority."
+  },
+  "frozen_request": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-ranged-encoder-29c21622-20261226-v3/ENCODER_OPERATOR_REQUEST.proposed.json",
+    "idempotency_key": "ndu-natural400-range-encoder-first-29c21622-20261226-v3",
+    "timeout_seconds": 1470,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 8589934592,
+    "nice": 15,
+    "output": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-ranged-encoder-29c21622-20261226-v3/first_encoder_v3"
+  },
+  "fixed_execution_counts": {
+    "rows": 16,
+    "modalities_per_row": 4,
+    "processor": 64,
+    "model_forward": 64,
+    "pooling": 64,
+    "foundation_forwards": 64,
+    "towers": {
+      "language": 64,
+      "vision": 32,
+      "audio": 16
+    },
+    "complete_saved_returns": 257,
+    "required_source_after_verification": true
+  },
+  "stage_order": [
+    "Actual source/publication/input identity gate",
+    "Actual environment and fifteen model asset pre-hash gate",
+    "Sixteen public producer normal/control/source/membership gates",
+    "Exact public payload copy; fixed participant/episode/split mapping",
+    "64 complete processor/model/pooling sequences with original return capture before assertions",
+    "64 original raw/unit F32 pairs; model and environment post-check",
+    "Complete 257 saved-return readback, successful RESULT/PROCESS/manifest/archive and normal original exit0 required"
+  ],
+  "generation_boundary": "This role only encodes public observations. Published generation/scoring 8e74a59d... waits for this actual full success, then preserves all 48 bundles/192 hard payloads before first private target reads.",
+  "scope": {
+    "new_encoder_forwards": 0,
+    "new_target_reads": 0,
+    "new_GETs": 0,
+    "new_training": 0,
+    "extra_qualifications": 0,
+    "source_changes": 0,
+    "normal_request_launched": false,
+    "all_sixteen_root_acceptance_still_required": true
+  },
+  "remaining_owner_binding": "Independent d891 owner is root-accepted for the later generation stage; it is not an encoder input key.",
+  "last_window": {
+    "job_id": "1a2b42a83ee-d253-34465",
+    "handoff": {
+      "ordinal": 15,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v3/WINDOW_15_ACTUAL_HANDOFF.json",
+      "bytes": 45755,
+      "sha256": "e7505ce2c4667bf487746bdd618c577838564e10885bc210909ee96741bdbdfe",
+      "job_id": "1a2b42a83ee-d253-34465",
+      "producer_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v3/first_window_15_v3",
+      "preparation_identity": {
+        "input_binding_sha256": "ab699e16ec64e57f20e6a61a06ce182176758b114153e01eb86b845551d8274d",
+        "publication_sha256": "82c93109242d5d25c7ac72ae979f7727803511bd8fae973a42af9b4659a20793",
+        "source_commit": "2b317f35dcaf48b5c85749ab0bda37f0338d1ac7",
+        "source_manifest_sha256": "c36ab08aa3a11c1f9751ec9f7b220ea3060e5c8ff040fd5bc2cf88257c4b9d22",
+        "source_profile": "natural400.remaining-range-window-source.v3"
+      },
+      "public_manifest": {
+        "bytes": 1434,
+        "sha256": "2eb96e24a7adc1ee2b76744403ab40f316a0e116d9e417ec7c7ff9e059395d20"
+      },
+      "archive": {
+        "bytes": 17850289,
+        "sha256": "b8e0651beaf420b79781334727fd947c7453cd00328d2f684b732ebc13019a62"
+      }
+    },
+    "original_terminal_and_logs_fully_read_back": true
+  },
+  "read_error_history": {
+    "multi_file_attempt": {
+      "content": [
+        {
+          "type": "text",
+          "text": "multi-file read could not complete; verify configured read roots, regular single-link files, strict UTF-8 and byte budgets"
+        }
+      ],
+      "structuredContent": {
+        "error_code": "INVALID_ARGUMENT"
+      },
+      "isError": true
+    },
+    "handoff_absence_reconcile": {
+      "content": [
+        {
+          "type": "text",
+          "text": "remote helper on desktop-ts failed with 1\nstdout:\n\nstderr:\nFileNotFoundError: [Errno 2] No such file or directory: 'WINDOW_15_ACTUAL_HANDOFF.json'"
+        }
+      ],
+      "structuredContent": {
+        "error_code": "INVALID_ARGUMENT"
+      },
+      "isError": true
+    }
+  }
+}

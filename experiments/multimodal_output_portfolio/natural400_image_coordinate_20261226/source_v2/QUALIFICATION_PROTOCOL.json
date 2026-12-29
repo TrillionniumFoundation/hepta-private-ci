@@ -1,0 +1,86 @@
+{
+  "schema": "natural400.image-interval.actual-protocol.v1",
+  "status": "Unexecuted first pure qualification source",
+  "resources": {
+    "work_seconds": 60,
+    "child_wait_seconds": 120,
+    "outer_deadline_seconds": 180,
+    "normal_operator_seconds": 210,
+    "cpu_percent": 100,
+    "memory_bytes": 1073741824,
+    "nice": 15,
+    "child_limits": {
+      "RLIMIT_CPU": [
+        75,
+        90
+      ],
+      "RLIMIT_AS": [
+        1073741824,
+        1073741824
+      ],
+      "RLIMIT_FSIZE": [
+        268435456,
+        268435456
+      ],
+      "RLIMIT_CORE": [
+        0,
+        0
+      ]
+    },
+    "raw_cap": 67108864,
+    "archive_cap": 134217728,
+    "outer_archive_cap": 268435456,
+    "min_new_free_disk": 536870912,
+    "four_thread_vars_one": true,
+    "parent_IO_and_scheduling_not_hard_realtime": true
+  },
+  "qualified_imports": [
+    "n4_fraction",
+    "n4_return_pack",
+    "n4_retention",
+    "n4_return_reader",
+    "image_coordinate_exact_gate",
+    "reference_exp64",
+    "qualification_support",
+    "qualification_exp_cases",
+    "qualification_gate_cases",
+    "qualification_failure_cases",
+    "qualify_image_intervals"
+  ],
+  "entry": "run_interval_qualification.py",
+  "case_names": [
+    "E01_zero",
+    "E02_plus_four",
+    "E03_minus_four",
+    "E04_plus_third",
+    "E05_minus_third",
+    "G01_three_bounds_certified",
+    "G02_intervals_overlap_keep_incumbent",
+    "G03_original_real_law_is_stronger",
+    "G04_original_word_threshold_is_stronger",
+    "R01_non_fraction",
+    "R02_above_plus_four",
+    "R03_below_minus_four",
+    "R04_original_denominator_257_bits",
+    "R05_formed_argument_overflow",
+    "F01_complete_prefix_unacknowledged",
+    "F02_deadline_partial_prefix",
+    "F03_primary_survives_secondary_retainer",
+    "F04_final_gate_not_acknowledged"
+  ],
+  "case_count": 18,
+  "mathematical_scope": "Python bounded integers/Fraction; no HIA multi-precision implementation, no certified natural model or codec",
+  "baseline_words_and_observed_datasets_used": 0,
+  "all_scientific_fixtures_are_fixed_synthetic_rationals": true,
+  "fixed_dyadic_math_source_unchanged_from_draft_v1": true,
+  "source_private_or_original_bank_bytes": 0,
+  "required_actual_keeper_calls": 201,
+  "complete_typed_readbacks": 202,
+  "expected_refusals": {
+    "admission": 5,
+    "injected_callbacks": 4
+  },
+  "preservation": "All prefix callbacks and case-return records are durable before assertions. Unexpected failure stops first attempt; no retry or new key. Outer actual terminal/exit/archive remain mandatory.",
+  "dependency_scope": "Unchanged original typed-frame/streaming-archive/runtime/environment helpers. NumPy import is solely for shared typed retention; no physical/head numerical imports.",
+  "selected_owner_recovery_and_multi_coordinate_bank_runner": "Not included or admitted by this pure qualification"
+}

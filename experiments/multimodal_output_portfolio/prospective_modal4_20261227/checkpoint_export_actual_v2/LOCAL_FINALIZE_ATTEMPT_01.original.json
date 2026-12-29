@@ -1,0 +1,7 @@
+{
+  "chunk_id": "437531",
+  "wall_time_seconds": 0.572806562,
+  "exit_code": 1,
+  "original_token_count": 187,
+  "output": "Traceback (most recent call last):\n  File \"/workspace/scratch/29c21622cfa1/prepare_modal4_export470.py\", line 397, in <module>\n    main()\n  File \"/workspace/scratch/29c21622cfa1/prepare_modal4_export470.py\", line 392, in main\n    result = finalize(binding, plan) if args.finalize else {'passed':True,'checks_passed':review['checks_passed'],'binding':plan['binding'],'execution_authorized':False,'finalize_not_called':True}\n             ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/29c21622cfa1/prepare_modal4_export470.py\", line 330, in finalize\n    need(treeread['passed'] is True and treeread['root_tree'] == tree, 'stage470 full actual tree readback')\n                                        ~~~~~~~~^^^^^^^^^^^^^\nKeyError: 'root_tree'\n"
+}

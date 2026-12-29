@@ -1,0 +1,14 @@
+--- original/account_launcher.py
++++ new/account_launcher.py
+@@ -140,7 +140,10 @@
+             raise ScopedProfileError('PRIVATE_INPUT_CONTEXT_REQUIRED_ONCE')
+         context = unique_json(regular_bytes(contexts[0], 32768, owner_private=True))
+         task_id = context['router_binding']['task_id']
+-        if (not isinstance(task_id, str) or not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.-]{0,63}', task_id)
++        if context.get('schema') == 'hepta-colab-private-inputs-owned-gpu-v1':
++            import colab_private_owned_gpu as gpu
++            gpu.validate_launcher_context(context, args.provision_key)
++        elif (not isinstance(task_id, str) or not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.-]{0,63}', task_id)
+                 or args.provision_key != 'hc-' + hashlib.sha256(task_id.encode()).hexdigest()[:40]):
+             raise ScopedProfileError('PRIVATE_INPUT_PROVISION_TASK_MISMATCH')
+     state = Path(entry['state_dir'])

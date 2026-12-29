@@ -1,0 +1,54 @@
+{
+  "schema": "hepta.saved-policy-pure-first-root-review.v1",
+  "job": "1a2b10f9cbe-d253-2d02f",
+  "source_commit": "583cc0513d056c0b458353d2b57ea76ad93dd140",
+  "actual_pure_groups": 16,
+  "input_refusals": 10,
+  "synthetic_mock_returns": 1,
+  "actual_coefficient_calls": 0,
+  "actual_implicit_calls": 0,
+  "original_input_reads": 0,
+  "actual_exit_code": 0,
+  "stdout_bytes": 300,
+  "stderr_bytes": 0,
+  "child_wall_seconds": 0.7963891529943794,
+  "outer_before_archive_wall_seconds": 1.5507313359994441,
+  "archive": {
+    "bytes": 65813,
+    "path": "/home/qian-qi/work/ndu-saved-generator-policy-29c21622-20261225-v1/first_qualification_v1.original.zip",
+    "sha256": "2852eb798c0eb6cfe34cd706699d651577621c0fcb39906025c797a1e2d3b985"
+  },
+  "archive_git_blob": "44a18fdaf40d0c884f6725694786968384cf7202",
+  "root_archive_directory": {
+    "archive_record": {
+      "metadata": {
+        "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gid": 1000,
+        "link_count": 1,
+        "metadata_platform": "linux",
+        "mode": 384,
+        "uid": 1000,
+        "xattr_names": [],
+        "xattr_sha256": {}
+      },
+      "mode": 384,
+      "path": "/home/qian-qi/work/ndu-saved-generator-policy-29c21622-20261225-v1/first_qualification_v1.original.zip",
+      "sha256": "2852eb798c0eb6cfe34cd706699d651577621c0fcb39906025c797a1e2d3b985",
+      "size": 65813,
+      "version": "66306:34512748:65813:1798266928518070053:1798266928518070053"
+    },
+    "central_directory_members": 43,
+    "all_declared_uncompressed_lengths_and_members_match": true,
+    "whole_crc_runtime_checked": true,
+    "crc_not_reexecuted_in_js": true,
+    "bytes_original_pinned_chunks": true
+  },
+  "qualification_outer_manifest_sha256": "01f4959da8639e2ebdd7cb90d8145289d2419a3dfe7d79512d6af86329fab040",
+  "decision": "Same-source diagnosis may execute once under original fixed count/time/byte protocol. Recheck complete qualification archive and all497 original readback members before new C0 calls.",
+  "transport_schema_refusal": {
+    "returned_error_code": "INVALID_ARGUMENT",
+    "cause": "Executor manifest object supplied where argv string required",
+    "effect": "No remote process was admitted by the rejected tool argument. Corrected only the argv hash string, same operation key/source/matrix.",
+    "retained": true
+  }
+}

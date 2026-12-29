@@ -1,0 +1,24 @@
+{
+  "actual_child": null,
+  "automatic_retry_or_stage_followup": false,
+  "elapsed_seconds": 0.015048586996272206,
+  "error": {
+    "message": "Finite exact source closure",
+    "traceback": "Traceback (most recent call last):\n  File \"/home/qian-qi/work/ndu-modal4-prospective-evaluator-93254713-runtime-v2/execution/execute_n7.py\", line 40, in main\n    source_files=manifest(ROOT,'SOURCE_MANIFEST.json',args.source_manifest)\n  File \"/home/qian-qi/work/ndu-modal4-prospective-evaluator-93254713-runtime-v2/frozen_source/vendor_b2/vendor/actor72_io.py\", line 147, in manifest\n    raise ValueError(\"Finite exact source closure\")\nValueError: Finite exact source closure\n",
+    "type": "ValueError"
+  },
+  "finalization_errors": [
+    {
+      "message": "Finite exact source closure",
+      "stage": "SOURCE_after",
+      "type": "ValueError"
+    },
+    {
+      "message": "Frozen EXECUTOR changed",
+      "stage": "EXECUTOR_after",
+      "type": "ValueError"
+    }
+  ],
+  "passed_before_archive": false,
+  "stage": "G"
+}
