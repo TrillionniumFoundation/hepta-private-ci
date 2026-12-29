@@ -1,0 +1,10 @@
+diff --git a/codex-rs/hepta-neuron/src/causal_relay.rs b/codex-rs/hepta-neuron/src/causal_relay.rs
+--- a/codex-rs/hepta-neuron/src/causal_relay.rs
++++ b/codex-rs/hepta-neuron/src/causal_relay.rs
+@@ -356,3 +356,6 @@
+ 
+ #[test]
+ fn dense_relay_01b(){exercise(1024,"dense_relay_01b");}
++
++#[path = "causal_precommit.rs"]
++mod precommit;
