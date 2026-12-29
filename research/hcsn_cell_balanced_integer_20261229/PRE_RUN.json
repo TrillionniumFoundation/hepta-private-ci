@@ -1,0 +1,77 @@
+{
+  "schema": "hepta.hcsn.integer.balance.1",
+  "scope": "Prior 36 observed development plus 1 known regression and a different fixed synthetic grid. No new actor training, no claim of fresh natural tasks. Do not tune after execution.",
+  "profile": "Four homogeneous processes and uniform targets, budget .25..2, stop probability [.2,.8], unit price 0..1, complete innovation, dt=.5, discount=.4, curvature=.15, risk=.3. K integral 1..32.",
+  "budget": [
+    0.3125,
+    1.0625,
+    1.9375
+  ],
+  "deadline": [
+    0.205,
+    0.407,
+    0.761,
+    0.795
+  ],
+  "cost": [
+    0,
+    0.0175,
+    0.295,
+    0.925
+  ],
+  "old_k": [
+    12,
+    24
+  ],
+  "new_k": [
+    1,
+    3,
+    5,
+    8,
+    12,
+    17,
+    24,
+    31
+  ],
+  "old_seed_ids": [
+    291201,
+    291202,
+    291203,
+    291204
+  ],
+  "order": "Old contexts as frozen then new lexicographic product budget, deadline, price. K inner axis. Each row has balanced scan, same-total ablation, cold, then warm, forced SLSQP, late-only, raw and original-gate refined in seed order. DP acts only as a sealed postdecision reference.",
+  "arms": [
+    "balanced",
+    "same_total",
+    "cold",
+    "warm",
+    "slsqp",
+    "late_only",
+    "raw",
+    "refined"
+  ],
+  "controls": "Same-total uses exact integer late optimum with early sum fixed to cold largest-remainder result. Six old arms retain original rounding, five seed-dependent arms plus deterministic cold. Old contexts must reproduce frozen policies and scores. New SLSQP and refinement statuses and actor failures are retained. Report results separately for prior development, regression and new contexts by K.",
+  "method": "For each early total choose counts differing by at most one, favor low index. Late service only to observed target. Clamp first maximizer of integer target reward less linear service cost to feasible final count interval. Select largest utility, smallest total on exact tie. Freeze all choices before DP scoring.",
+  "oracle": "No imposed symmetry, enumerate all simplex states. Compute four target-specific maxima by vectorized backward count-lattice recursion, use full complete-basis utility independent of candidate moments. Check the maximum at every early total and global optimum. Also cross-check original scalar lattice solver for each K at first new context.",
+  "guards": "Eight invalid inputs must be rejected. Negative controls include nonuniform target law (.7,.1,.1,.1) with B=1, stop=.5, price=0, K4 comparing balanced vs target-zero concentration. Also test off-target curvature at alpha=.95 via backward second difference at 32. Keep non-reversals if present.",
+  "thresholds": {
+    "utility": 5e-11,
+    "output": 2e-12,
+    "z": 5e-11,
+    "flow": 2e-13,
+    "tie": 3e-11,
+    "curvature": 1e-12
+  },
+  "row_count": 458,
+  "arms_per_row": 23,
+  "physical_rows": 10534,
+  "resources": {
+    "cpu_threads": 1,
+    "rlimit_as": 2147483648,
+    "timeout_seconds": 180,
+    "gpu": false
+  },
+  "reporting": "Physical utility changes from pinned Torch CPU interface for every arm, success and all numerical exceptions. Report ties separately. No claim about other laws, continuous training, HIA, RSI or stable natural-task gains.",
+  "reference": "All 458 row optima and all row-total comparisons use the full DP. Original scalar solver cross-checks every early state for the first new context in all eight K. Save every physically evaluated policy count, early/final output, U and Z. Independently verify post-run with scalar moment roots and a separately enumerated integer witness.",
+  "assumptions": "Check nonpositive second differences of negative off-target squared output, negative target squared error and optimized target late payoff for every k, price, budget and fixed remaining count. Tolerance 1e-12. Require skew allocation gain >1e-4 and outside-profile off-target second difference >1e-7. All outcomes remain in the record."
+}
