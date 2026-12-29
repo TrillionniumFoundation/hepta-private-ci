@@ -1,0 +1,950 @@
+{
+  "absent_initializers": [
+    "experiments/__init__.py",
+    "experiments/multimodal_output_portfolio/__init__.py",
+    "experiments/multimodal_output_portfolio/initial_state_hcsn_20261228/__init__.py",
+    "tools/__init__.py",
+    "tools/hcsn/__init__.py",
+    "tools/hcsn/direct_stem_20261227/__init__.py",
+    "tools/hcsn/direct_stem_20261227/upstream/__init__.py"
+  ],
+  "argv": [
+    "/home/qian-qi/ndu-hcsn-graph-env-282018-r330-v1/.venv/bin/python",
+    "-B",
+    "-s",
+    "-m",
+    "public_cohort.run",
+    "--source-root",
+    "/home/qian-qi/ndu-public-cohort-c7fa-282018-v1/source",
+    "--freeze",
+    "/home/qian-qi/ndu-public-cohort-c7fa-282018-v1/SOURCE_FREEZE.json",
+    "--freeze-bytes",
+    "6620",
+    "--freeze-sha256",
+    "6e7405ba960cc96b468e463ffe5047a8b8934923d353ab2150b01383cf6fbe56",
+    "--feature-root",
+    "/home/qian-qi/ndu-public-cohort-c7fa-282018-v1/inputs/features",
+    "--output",
+    "/home/qian-qi/ndu-public-cohort-c7fa-282018-v1/result"
+  ],
+  "arm_order": [
+    [
+      2801,
+      "cohort_ndu"
+    ],
+    [
+      2801,
+      "cohort_risk_neutral"
+    ],
+    [
+      2801,
+      "row_first_ndu"
+    ],
+    [
+      2802,
+      "cohort_ndu"
+    ],
+    [
+      2802,
+      "cohort_risk_neutral"
+    ],
+    [
+      2802,
+      "row_first_ndu"
+    ]
+  ],
+  "artifact_file_cap": 1600,
+  "candidate_artifact_bytes": 134217728,
+  "candidate_outer_wall_seconds": 1800,
+  "checkpoints": [
+    {
+      "name": "s2801-shared-initial",
+      "bytes": 1008944,
+      "tensors": 29
+    },
+    {
+      "name": "s2801-cohort_ndu-final",
+      "bytes": 1008944,
+      "tensors": 29
+    },
+    {
+      "name": "s2801-cohort_risk_neutral-final",
+      "bytes": 1008944,
+      "tensors": 29
+    },
+    {
+      "name": "s2801-row_first_ndu-final",
+      "bytes": 1008944,
+      "tensors": 29
+    },
+    {
+      "name": "s2802-shared-initial",
+      "bytes": 1008944,
+      "tensors": 29
+    },
+    {
+      "name": "s2802-cohort_ndu-final",
+      "bytes": 1008944,
+      "tensors": 29
+    },
+    {
+      "name": "s2802-cohort_risk_neutral-final",
+      "bytes": 1008944,
+      "tensors": 29
+    },
+    {
+      "name": "s2802-row_first_ndu-final",
+      "bytes": 1008944,
+      "tensors": 29
+    }
+  ],
+  "child_observation_deadline_seconds": 1740,
+  "child_observation_seconds": 1700,
+  "cwd": "/home/qian-qi/ndu-public-cohort-c7fa-282018-v1/source",
+  "deployment_files": [
+    {
+      "path": "source/public_cohort/__init__.py",
+      "bytes": 78,
+      "sha256": "277798dd00b0862f980012f74c26b4fc7233425e5af92e89eceef141beafd2af",
+      "encoding": "utf-8"
+    },
+    {
+      "path": "source/public_cohort/attempt.py",
+      "bytes": 12253,
+      "sha256": "4f1f5c56b88e9133958eb4468354ba830e45389a54f20f284918b1228c49d60e",
+      "encoding": "utf-8"
+    },
+    {
+      "path": "source/public_cohort/binding.py",
+      "bytes": 5650,
+      "sha256": "a35279c9182d039db7a70c85a329569df4733d3df5b28708654d3d45efef322c",
+      "encoding": "utf-8"
+    },
+    {
+      "path": "source/public_cohort/config.py",
+      "bytes": 3990,
+      "sha256": "e7229d198f2cc634e9fc352861d16cac023307ff10b06515ad112de43920ec02",
+      "encoding": "utf-8"
+    },
+    {
+      "path": "source/public_cohort/data.py",
+      "bytes": 6131,
+      "sha256": "935b387a689a1760809d273fc8fc4f473f5a157de49eeb369c066c1b48d9a125",
+      "encoding": "utf-8"
+    },
+    {
+      "path": "source/public_cohort/evaluation.py",
+      "bytes": 4883,
+      "sha256": "c017f911c13159f381aff87324633685aa3b919fb36a77d5081eedb33cd35288",
+      "encoding": "utf-8"
+    },
+    {
+      "path": "source/public_cohort/io_bound.py",
+      "bytes": 6272,
+      "sha256": "46514b54bb30eaa5317c33e17f410da53a70322464d9bce57adbb7506c409b18",
+      "encoding": "utf-8"
+    },
+    {
+      "path": "source/public_cohort/objective.py",
+      "bytes": 8817,
+      "sha256": "a7e435534ed734762727e8eb64422cae332259bafb5bafa76bf31fc6863f3d4c",
+      "encoding": "utf-8"
+    },
+    {
+      "path": "source/public_cohort/run.py",
+      "bytes": 13454,
+      "sha256": "408655fbd8893788770fda11b1d70eab2d2b91683c02f42c2a5add98c0e45a29",
+      "encoding": "utf-8"
+    },
+    {
+      "path": "source/public_cohort/training.py",
+      "bytes": 4275,
+      "sha256": "c089800a42a3cd530b13c27eaa5226a5827c6e1d24bfd034d193e80021397bfc",
+      "encoding": "utf-8"
+    },
+    {
+      "path": "source/experiments/multimodal_output_portfolio/initial_state_hcsn_20261228/model.py",
+      "bytes": 7481,
+      "sha256": "524ca1199a8e190e3b02030d2f411d7ac315d85baa948c441400adb0de0a32fb",
+      "encoding": "utf-8"
+    },
+    {
+      "path": "source/tools/hcsn/direct_stem_20261227/upstream/model.py",
+      "bytes": 12653,
+      "sha256": "ae37b71c544e7159ed83d7cf728e53e60badd4c351184ad3b82fc3fbbe52cb26",
+      "encoding": "utf-8"
+    },
+    {
+      "path": "source/tools/hcsn/direct_stem_20261227/upstream/config.py",
+      "bytes": 4854,
+      "sha256": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e",
+      "encoding": "utf-8"
+    },
+    {
+      "path": "SOURCE_FREEZE.json",
+      "bytes": 6620,
+      "sha256": "6e7405ba960cc96b468e463ffe5047a8b8934923d353ab2150b01383cf6fbe56",
+      "encoding": "utf-8"
+    },
+    {
+      "path": "DATA_FREEZE.json",
+      "bytes": 134080,
+      "sha256": "1a46badc33f0ea09da7d05d92f57da626c9c1b9850273caf89a4c1332ea2eb3b",
+      "encoding": "utf-8"
+    }
+  ],
+  "deployment_schema": "ndu.public-cohort.source-only-deployment.v1",
+  "deployment_seconds": 60,
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONNOUSERSITE": "1",
+    "PYTHONHASHSEED": "0",
+    "PYTHONPATH": "/home/qian-qi/ndu-public-cohort-c7fa-282018-v1/source",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "CUDA_VISIBLE_DEVICES": ""
+  },
+  "environment_report": {
+    "bytes": 15799,
+    "path": "/home/qian-qi/ndu-hcsn-graph-env-282018-r330-v1/torch_finish_r332_v1/PREPARE.json",
+    "sha256": "77db2ed605bcb97451c40af0ef97ae014caafc3957be571f1a265b9d8c813127"
+  },
+  "exact_counts": {
+    "initializations": 6,
+    "forwards": 200,
+    "backwards": 192,
+    "updates": 192,
+    "linear_calls": 22800,
+    "forward_weight_macs": 1290960800,
+    "backward_weight_mac_reserve": 2478644736,
+    "forward_bias_adds": 52100000,
+    "assessor_calls": 208,
+    "assessor_squared_error_cells": 429391872,
+    "valuation_nodes": 4160,
+    "variance_cells": 133120,
+    "public_materialized_words": 2457600,
+    "template_materialized_words": 153600,
+    "public_template_copy_words": 614400,
+    "mode_index_words": 800,
+    "public_root_hash_bytes": 4930200,
+    "target_materialized_words": 5111808,
+    "initial_output_rescale_words": 460800,
+    "attempt_records": 200,
+    "step_records": 192,
+    "gradient_clone_words": 24214656,
+    "gradient_norm_square_words": 24214656,
+    "proposal_words": 24214656,
+    "parameter_commit_words": 24214656,
+    "baseline_calls": 1,
+    "baseline_mean_coordinates": 3072,
+    "baseline_fit_scalar_terms": 24576,
+    "baseline_squared_error_cells": 49152,
+    "baseline_output_words": 3072
+  },
+  "no_manual_process_signals": true,
+  "outer_internal_seconds": 1775,
+  "profile": {
+    "schema": "ndu.public-cohort-c7fa.run.v1",
+    "dimension": 768,
+    "width": 12,
+    "cohorts": 4,
+    "worlds_per_split": 8,
+    "seeds": [
+      2801,
+      2802
+    ],
+    "arms": [
+      "cohort_ndu",
+      "cohort_risk_neutral",
+      "row_first_ndu"
+    ],
+    "steps": 32,
+    "learning_rate": 0.015625,
+    "gradient_norm_cap": 1.0,
+    "step_fee": 0.015625,
+    "kappa": 0.0625,
+    "numeric_atol": 2e-12,
+    "source_order": [
+      "text",
+      "image",
+      "audio",
+      "video"
+    ],
+    "model_order": [
+      "text",
+      "audio",
+      "image",
+      "video"
+    ],
+    "permutation": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "limits": {
+      "initializations": 6,
+      "forwards": 200,
+      "backwards": 192,
+      "updates": 192,
+      "linear_calls": 22800,
+      "forward_weight_macs": 1290960800,
+      "backward_weight_mac_reserve": 2478644736,
+      "forward_bias_adds": 52100000,
+      "assessor_calls": 208,
+      "assessor_squared_error_cells": 429391872,
+      "valuation_nodes": 4160,
+      "variance_cells": 133120,
+      "public_materialized_words": 2457600,
+      "template_materialized_words": 153600,
+      "public_template_copy_words": 614400,
+      "mode_index_words": 800,
+      "public_root_hash_bytes": 4930200,
+      "target_materialized_words": 5111808,
+      "initial_output_rescale_words": 460800,
+      "attempt_records": 200,
+      "step_records": 192,
+      "gradient_clone_words": 24214656,
+      "gradient_norm_square_words": 24214656,
+      "proposal_words": 24214656,
+      "parameter_commit_words": 24214656,
+      "baseline_calls": 1,
+      "baseline_mean_coordinates": 3072,
+      "baseline_fit_scalar_terms": 24576,
+      "baseline_squared_error_cells": 49152,
+      "baseline_output_words": 3072,
+      "input_bytes": 33554432,
+      "normal_output_bytes": 117440512,
+      "failure_output_bytes": 16777216,
+      "model_hash_bytes": 17179869184
+    },
+    "template_amplitude_hex": "0x1.279a74590331dp-5",
+    "template_sha256": "6d211f30bf7092445ecfd1a8ebca273c4a1a489ac2c35297fd4fdf1bdd70b170",
+    "public_information": "mode cue and fixed template; original observed features discarded",
+    "coarsener": "C(observed_mode, original_features)=observed_mode",
+    "world_law": "uniform eight training worlds per cue, fixed independently of theta",
+    "root_law": "uniform four mode cues",
+    "new_external_feedback": false,
+    "nonzero_belief_or_observation_law_or_clock_derivatives_tested": false,
+    "encoder_null_directions_at_least": 36816,
+    "all_parameters_identifiable": false,
+    "full_parameter_coordinate_gradient_certificate": false,
+    "initialization": "original seeded constructor, f64, each output weight/bias divided by sqrt(768) once",
+    "loss": "per-world s/(1+s), s=mean hidden-three SSE; terminal fee once",
+    "objective": "world expectation before Phi for cohort; same public graph for row-first comparator",
+    "historical_eval_is_fresh_holdout": false,
+    "population_conditional_law_identified": false,
+    "foundation_encoder_updates": 0,
+    "media_decoder_calls": 0,
+    "native_episode_account": false,
+    "internal_seconds": 1680,
+    "last_stage_probability_fold_applied": false,
+    "train_mean_stop_baseline": true,
+    "baseline_added_after_original_natural_development_report": true
+  },
+  "python": "/home/qian-qi/ndu-hcsn-graph-env-282018-r330-v1/.venv/bin/python",
+  "read_bytes": 268435456,
+  "root": "/home/qian-qi/ndu-public-cohort-c7fa-282018-v1",
+  "root_is_unique_dispatcher": true,
+  "runtime_files": [
+    {
+      "bytes": 25919,
+      "path": "/home/qian-qi/ndu-hcsn-graph-env-282018-r330-v1/.venv/lib/python3.12/site-packages/numpy/__init__.py",
+      "sha256": "93924ac4b793328947dfd9eb9355e54eccdfd26a92c8dd52188aed2e52c7eb38"
+    },
+    {
+      "bytes": 10808937,
+      "path": "/home/qian-qi/ndu-hcsn-graph-env-282018-r330-v1/.venv/lib/python3.12/site-packages/numpy/_core/_multiarray_umath.cpython-312-x86_64-linux-gnu.so",
+      "sha256": "ba96467ae494babaf7c3458b09cc03c4200c2e10010860d80e452ffb8b01c8cd"
+    },
+    {
+      "bytes": 102969,
+      "path": "/home/qian-qi/ndu-hcsn-graph-env-282018-r330-v1/.venv/lib/python3.12/site-packages/torch/__init__.py",
+      "sha256": "3caf7f40140ede2465bde40b9003af10cbbc8f7bcf436fa1de026471daa1b288"
+    },
+    {
+      "bytes": 25137,
+      "path": "/home/qian-qi/ndu-hcsn-graph-env-282018-r330-v1/.venv/lib/python3.12/site-packages/torch/_C.cpython-312-x86_64-linux-gnu.so",
+      "sha256": "2a4e075c33f292a709006fe69bca669e681351fad1fcddd7c957fcf96362d1a8"
+    }
+  ],
+  "schema": "ndu.public-cohort.original-outer-config.v1",
+  "source_bundle": {
+    "blob_sha": "dbc2a0730e53be1154b5d7863a396b745eaeaeda",
+    "bytes": 482814,
+    "sha256": "6072307a7c641a0776e17aed932672a8a2b9e22ff26651fe9ebc61813397798e"
+  },
+  "source_freeze": {
+    "bytes": 6620,
+    "sha256": "6e7405ba960cc96b468e463ffe5047a8b8934923d353ab2150b01383cf6fbe56"
+  },
+  "source_identity": [
+    {
+      "path": "public_cohort/__init__.py",
+      "bytes": 78,
+      "sha256": "277798dd00b0862f980012f74c26b4fc7233425e5af92e89eceef141beafd2af"
+    },
+    {
+      "path": "public_cohort/attempt.py",
+      "bytes": 12253,
+      "sha256": "4f1f5c56b88e9133958eb4468354ba830e45389a54f20f284918b1228c49d60e"
+    },
+    {
+      "path": "public_cohort/binding.py",
+      "bytes": 5650,
+      "sha256": "a35279c9182d039db7a70c85a329569df4733d3df5b28708654d3d45efef322c"
+    },
+    {
+      "path": "public_cohort/config.py",
+      "bytes": 3990,
+      "sha256": "e7229d198f2cc634e9fc352861d16cac023307ff10b06515ad112de43920ec02"
+    },
+    {
+      "path": "public_cohort/data.py",
+      "bytes": 6131,
+      "sha256": "935b387a689a1760809d273fc8fc4f473f5a157de49eeb369c066c1b48d9a125"
+    },
+    {
+      "path": "public_cohort/evaluation.py",
+      "bytes": 4883,
+      "sha256": "c017f911c13159f381aff87324633685aa3b919fb36a77d5081eedb33cd35288"
+    },
+    {
+      "path": "public_cohort/io_bound.py",
+      "bytes": 6272,
+      "sha256": "46514b54bb30eaa5317c33e17f410da53a70322464d9bce57adbb7506c409b18"
+    },
+    {
+      "path": "public_cohort/objective.py",
+      "bytes": 8817,
+      "sha256": "a7e435534ed734762727e8eb64422cae332259bafb5bafa76bf31fc6863f3d4c"
+    },
+    {
+      "path": "public_cohort/run.py",
+      "bytes": 13454,
+      "sha256": "408655fbd8893788770fda11b1d70eab2d2b91683c02f42c2a5add98c0e45a29"
+    },
+    {
+      "path": "public_cohort/training.py",
+      "bytes": 4275,
+      "sha256": "c089800a42a3cd530b13c27eaa5226a5827c6e1d24bfd034d193e80021397bfc"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/initial_state_hcsn_20261228/model.py",
+      "bytes": 7481,
+      "sha256": "524ca1199a8e190e3b02030d2f411d7ac315d85baa948c441400adb0de0a32fb"
+    },
+    {
+      "path": "tools/hcsn/direct_stem_20261227/upstream/model.py",
+      "bytes": 12653,
+      "sha256": "ae37b71c544e7159ed83d7cf728e53e60badd4c351184ad3b82fc3fbbe52cb26"
+    },
+    {
+      "path": "tools/hcsn/direct_stem_20261227/upstream/config.py",
+      "bytes": 4854,
+      "sha256": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e"
+    }
+  ],
+  "stdin_pin": {
+    "bytes": 249829,
+    "sha256": "6552ccb258ada21d70a328a218bc23100daae3fae3d91e855e64650c7a15139a"
+  },
+  "wrapper_write_bytes": 3145728,
+  "feature_copies": [
+    {
+      "context": 0,
+      "source": "/home/qian-qi/ndu-natural-fixed-c7fa-282018-v1/inputs/features/context_00.f32le",
+      "path": "inputs/features/context_00.f32le",
+      "bytes": 12288,
+      "sha256": "43f88d3fcc6fd72b9dc905144acc5f65744c6cb5085f2ba82990cbfc06cf2e8e",
+      "original_identity": {
+        "bytes": 12288,
+        "metadata_decimal": {
+          "ctime_ns": "1798527684844760961",
+          "dev": "66306",
+          "gid": "1000",
+          "ino": "27854235",
+          "mode": "33152",
+          "mtime_ns": "1798527684844760961",
+          "nlink": "1",
+          "size": "12288",
+          "uid": "1000"
+        },
+        "path": "/home/qian-qi/ndu-natural-fixed-c7fa-282018-v1/inputs/features/context_00.f32le",
+        "sha256": "43f88d3fcc6fd72b9dc905144acc5f65744c6cb5085f2ba82990cbfc06cf2e8e"
+      }
+    },
+    {
+      "context": 1,
+      "source": "/home/qian-qi/ndu-natural-fixed-c7fa-282018-v1/inputs/features/context_01.f32le",
+      "path": "inputs/features/context_01.f32le",
+      "bytes": 12288,
+      "sha256": "57e7084cba73bb67bfed869065d25069dd0beca84afbb366cde512a3fb86e0ce",
+      "original_identity": {
+        "bytes": 12288,
+        "metadata_decimal": {
+          "ctime_ns": "1798527684853760937",
+          "dev": "66306",
+          "gid": "1000",
+          "ino": "27854257",
+          "mode": "33152",
+          "mtime_ns": "1798527684853760937",
+          "nlink": "1",
+          "size": "12288",
+          "uid": "1000"
+        },
+        "path": "/home/qian-qi/ndu-natural-fixed-c7fa-282018-v1/inputs/features/context_01.f32le",
+        "sha256": "57e7084cba73bb67bfed869065d25069dd0beca84afbb366cde512a3fb86e0ce"
+      }
+    },
+    {
+      "context": 2,
+      "source": "/home/qian-qi/ndu-natural-fixed-c7fa-282018-v1/inputs/features/context_02.f32le",
+      "path": "inputs/features/context_02.f32le",
+      "bytes": 12288,
+      "sha256": "81cd5fb4865ab7555e3caa044de245e8f8a51f7947447fcebe321af442b2d19b",
+      "original_identity": {
+        "bytes": 12288,
+        "metadata_decimal": {
+          "ctime_ns": "1798527684860760919",
+          "dev": "66306",
+          "gid": "1000",
+          "ino": "27854268",
+          "mode": "33152",
+          "mtime_ns": "1798527684860760919",
+          "nlink": "1",
+          "size": "12288",
+          "uid": "1000"
+        },
+        "path": "/home/qian-qi/ndu-natural-fixed-c7fa-282018-v1/inputs/features/context_02.f32le",
+        "sha256": "81cd5fb4865ab7555e3caa044de245e8f8a51f7947447fcebe321af442b2d19b"
+      }
+    },
+    {
+      "context": 3,
+      "source": "/home/qian-qi/ndu-natural-fixed-c7fa-282018-v1/inputs/features/context_03.f32le",
+      "path": "inputs/features/context_03.f32le",
+      "bytes": 12288,
+      "sha256": "197025e0b13a085feac39827f2c18adbebfccd7371a2ce26c09d2b0a68de41be",
+      "original_identity": {
+        "bytes": 12288,
+        "metadata_decimal": {
+          "ctime_ns": "1798527684871760891",
+          "dev": "66306",
+          "gid": "1000",
+          "ino": "27854183",
+          "mode": "33152",
+          "mtime_ns": "1798527684871760891",
+          "nlink": "1",
+          "size": "12288",
+          "uid": "1000"
+        },
+        "path": "/home/qian-qi/ndu-natural-fixed-c7fa-282018-v1/inputs/features/context_03.f32le",
+        "sha256": "197025e0b13a085feac39827f2c18adbebfccd7371a2ce26c09d2b0a68de41be"
+      }
+    },
+    {
+      "context": 4,
+      "source": "/home/qian-qi/ndu-natural-fixed-c7fa-282018-v1/inputs/features/context_04.f32le",
+      "path": "inputs/features/context_04.f32le",
+      "bytes": 12288,
+      "sha256": "1dad201156a22b36c7b3b24eef6d76a0c78152dc4c119ba2b3209877425e6362",
+      "original_identity": {
+        "bytes": 12288,
+        "metadata_decimal": {
+          "ctime_ns": "1798527684878760873",
+          "dev": "66306",
+          "gid": "1000",
+          "ino": "27854185",
+          "mode": "33152",
+          "mtime_ns": "1798527684878760873",
+          "nlink": "1",
+          "size": "12288",
+          "uid": "1000"
+        },
+        "path": "/home/qian-qi/ndu-natural-fixed-c7fa-282018-v1/inputs/features/context_04.f32le",
+        "sha256": "1dad201156a22b36c7b3b24eef6d76a0c78152dc4c119ba2b3209877425e6362"
+      }
+    },
+    {
+      "context": 5,
+      "source": "/home/qian-qi/ndu-natural-fixed-c7fa-282018-v1/inputs/features/context_05.f32le",
+      "path": "inputs/features/context_05.f32le",
+      "bytes": 12288,
+      "sha256": "c736494916461c8b6b958b6deeab533f6152ccfe834775bb6d4e530f5f3b1c51",
+      "original_identity": {
+        "bytes": 12288,
+        "metadata_decimal": {
+          "ctime_ns": "1798527684886760852",
+          "dev": "66306",
+          "gid": "1000",
+          "ino": "27854196",
+          "mode": "33152",
+          "mtime_ns": "1798527684886760852",
+          "nlink": "1",
+          "size": "12288",
+          "uid": "1000"
+        },
+        "path": "/home/qian-qi/ndu-natural-fixed-c7fa-282018-v1/inputs/features/context_05.f32le",
+        "sha256": "c736494916461c8b6b958b6deeab533f6152ccfe834775bb6d4e530f5f3b1c51"
+      }
+    },
+    {
+      "context": 6,
+      "source": "/home/qian-qi/ndu-natural-fixed-c7fa-282018-v1/inputs/features/context_06.f32le",
+      "path": "inputs/features/context_06.f32le",
+      "bytes": 12288,
+      "sha256": "7711f8d35c68a1911ac376875ceeb68fbaca3ff5d89a5787fcb0981da34e7cfa",
+      "original_identity": {
+        "bytes": 12288,
+        "metadata_decimal": {
+          "ctime_ns": "1798527684893760833",
+          "dev": "66306",
+          "gid": "1000",
+          "ino": "27854206",
+          "mode": "33152",
+          "mtime_ns": "1798527684893760833",
+          "nlink": "1",
+          "size": "12288",
+          "uid": "1000"
+        },
+        "path": "/home/qian-qi/ndu-natural-fixed-c7fa-282018-v1/inputs/features/context_06.f32le",
+        "sha256": "7711f8d35c68a1911ac376875ceeb68fbaca3ff5d89a5787fcb0981da34e7cfa"
+      }
+    },
+    {
+      "context": 7,
+      "source": "/home/qian-qi/ndu-natural-fixed-c7fa-282018-v1/inputs/features/context_07.f32le",
+      "path": "inputs/features/context_07.f32le",
+      "bytes": 12288,
+      "sha256": "bbb10ddc4bb73b36027375bfcbd866f7b63c4ff7e588912e7623236ce18d6a1f",
+      "original_identity": {
+        "bytes": 12288,
+        "metadata_decimal": {
+          "ctime_ns": "1798527684900760815",
+          "dev": "66306",
+          "gid": "1000",
+          "ino": "27854214",
+          "mode": "33152",
+          "mtime_ns": "1798527684900760815",
+          "nlink": "1",
+          "size": "12288",
+          "uid": "1000"
+        },
+        "path": "/home/qian-qi/ndu-natural-fixed-c7fa-282018-v1/inputs/features/context_07.f32le",
+        "sha256": "bbb10ddc4bb73b36027375bfcbd866f7b63c4ff7e588912e7623236ce18d6a1f"
+      }
+    },
+    {
+      "context": 8,
+      "source": "/home/qian-qi/ndu-natural-fixed-c7fa-282018-v1/inputs/features/context_08.f32le",
+      "path": "inputs/features/context_08.f32le",
+      "bytes": 12288,
+      "sha256": "b6a33763bf768e1592686ed78516297d28d5246ba3ed49a93ad1500a37c926fe",
+      "original_identity": {
+        "bytes": 12288,
+        "metadata_decimal": {
+          "ctime_ns": "1798527684908760795",
+          "dev": "66306",
+          "gid": "1000",
+          "ino": "27854230",
+          "mode": "33152",
+          "mtime_ns": "1798527684908760795",
+          "nlink": "1",
+          "size": "12288",
+          "uid": "1000"
+        },
+        "path": "/home/qian-qi/ndu-natural-fixed-c7fa-282018-v1/inputs/features/context_08.f32le",
+        "sha256": "b6a33763bf768e1592686ed78516297d28d5246ba3ed49a93ad1500a37c926fe"
+      }
+    },
+    {
+      "context": 9,
+      "source": "/home/qian-qi/ndu-natural-fixed-c7fa-282018-v1/inputs/features/context_09.f32le",
+      "path": "inputs/features/context_09.f32le",
+      "bytes": 12288,
+      "sha256": "cc24e25000f5cacdc44ccc587a7a35def910ea60d81220b8a18241b5565a3feb",
+      "original_identity": {
+        "bytes": 12288,
+        "metadata_decimal": {
+          "ctime_ns": "1798527684915760777",
+          "dev": "66306",
+          "gid": "1000",
+          "ino": "27854236",
+          "mode": "33152",
+          "mtime_ns": "1798527684915760777",
+          "nlink": "1",
+          "size": "12288",
+          "uid": "1000"
+        },
+        "path": "/home/qian-qi/ndu-natural-fixed-c7fa-282018-v1/inputs/features/context_09.f32le",
+        "sha256": "cc24e25000f5cacdc44ccc587a7a35def910ea60d81220b8a18241b5565a3feb"
+      }
+    },
+    {
+      "context": 10,
+      "source": "/home/qian-qi/ndu-natural-fixed-c7fa-282018-v1/inputs/features/context_10.f32le",
+      "path": "inputs/features/context_10.f32le",
+      "bytes": 12288,
+      "sha256": "0113cfa8d02c3d906c7d020378496f87cc8aa10abd7886b014a1ea84fc8e4ca8",
+      "original_identity": {
+        "bytes": 12288,
+        "metadata_decimal": {
+          "ctime_ns": "1798527684923760755",
+          "dev": "66306",
+          "gid": "1000",
+          "ino": "27854276",
+          "mode": "33152",
+          "mtime_ns": "1798527684923760755",
+          "nlink": "1",
+          "size": "12288",
+          "uid": "1000"
+        },
+        "path": "/home/qian-qi/ndu-natural-fixed-c7fa-282018-v1/inputs/features/context_10.f32le",
+        "sha256": "0113cfa8d02c3d906c7d020378496f87cc8aa10abd7886b014a1ea84fc8e4ca8"
+      }
+    },
+    {
+      "context": 11,
+      "source": "/home/qian-qi/ndu-natural-fixed-c7fa-282018-v1/inputs/features/context_11.f32le",
+      "path": "inputs/features/context_11.f32le",
+      "bytes": 12288,
+      "sha256": "afa160def4d1ecec39e9e6f6cc31a2af3bc4b1a41156eb12074ea7399a7b60c3",
+      "original_identity": {
+        "bytes": 12288,
+        "metadata_decimal": {
+          "ctime_ns": "1798527684930760737",
+          "dev": "66306",
+          "gid": "1000",
+          "ino": "27854277",
+          "mode": "33152",
+          "mtime_ns": "1798527684930760737",
+          "nlink": "1",
+          "size": "12288",
+          "uid": "1000"
+        },
+        "path": "/home/qian-qi/ndu-natural-fixed-c7fa-282018-v1/inputs/features/context_11.f32le",
+        "sha256": "afa160def4d1ecec39e9e6f6cc31a2af3bc4b1a41156eb12074ea7399a7b60c3"
+      }
+    },
+    {
+      "context": 12,
+      "source": "/home/qian-qi/ndu-natural-fixed-c7fa-282018-v1/inputs/features/context_12.f32le",
+      "path": "inputs/features/context_12.f32le",
+      "bytes": 12288,
+      "sha256": "534634ecbb05401eb6b76d7b7d76460f7adbcd9973954a8e442e05002169b88d",
+      "original_identity": {
+        "bytes": 12288,
+        "metadata_decimal": {
+          "ctime_ns": "1798527684937760719",
+          "dev": "66306",
+          "gid": "1000",
+          "ino": "27854280",
+          "mode": "33152",
+          "mtime_ns": "1798527684937760719",
+          "nlink": "1",
+          "size": "12288",
+          "uid": "1000"
+        },
+        "path": "/home/qian-qi/ndu-natural-fixed-c7fa-282018-v1/inputs/features/context_12.f32le",
+        "sha256": "534634ecbb05401eb6b76d7b7d76460f7adbcd9973954a8e442e05002169b88d"
+      }
+    },
+    {
+      "context": 13,
+      "source": "/home/qian-qi/ndu-natural-fixed-c7fa-282018-v1/inputs/features/context_13.f32le",
+      "path": "inputs/features/context_13.f32le",
+      "bytes": 12288,
+      "sha256": "71f18c1fdc871d9a1f4c64cb1b63c6b7e9b5952cedf4db0eba58517e8493a1fa",
+      "original_identity": {
+        "bytes": 12288,
+        "metadata_decimal": {
+          "ctime_ns": "1798527684944760701",
+          "dev": "66306",
+          "gid": "1000",
+          "ino": "27854281",
+          "mode": "33152",
+          "mtime_ns": "1798527684944760701",
+          "nlink": "1",
+          "size": "12288",
+          "uid": "1000"
+        },
+        "path": "/home/qian-qi/ndu-natural-fixed-c7fa-282018-v1/inputs/features/context_13.f32le",
+        "sha256": "71f18c1fdc871d9a1f4c64cb1b63c6b7e9b5952cedf4db0eba58517e8493a1fa"
+      }
+    },
+    {
+      "context": 14,
+      "source": "/home/qian-qi/ndu-natural-fixed-c7fa-282018-v1/inputs/features/context_14.f32le",
+      "path": "inputs/features/context_14.f32le",
+      "bytes": 12288,
+      "sha256": "6651beea9767234535a89986d2863365bfcb539a89048777a20bd06f208e39e1",
+      "original_identity": {
+        "bytes": 12288,
+        "metadata_decimal": {
+          "ctime_ns": "1798527684951760683",
+          "dev": "66306",
+          "gid": "1000",
+          "ino": "27854283",
+          "mode": "33152",
+          "mtime_ns": "1798527684951760683",
+          "nlink": "1",
+          "size": "12288",
+          "uid": "1000"
+        },
+        "path": "/home/qian-qi/ndu-natural-fixed-c7fa-282018-v1/inputs/features/context_14.f32le",
+        "sha256": "6651beea9767234535a89986d2863365bfcb539a89048777a20bd06f208e39e1"
+      }
+    },
+    {
+      "context": 15,
+      "source": "/home/qian-qi/ndu-natural-fixed-c7fa-282018-v1/inputs/features/context_15.f32le",
+      "path": "inputs/features/context_15.f32le",
+      "bytes": 12288,
+      "sha256": "a181018bc1f972f978fe6a128ea2aa269af505f225644e178eff9b902224297e",
+      "original_identity": {
+        "bytes": 12288,
+        "metadata_decimal": {
+          "ctime_ns": "1798527684959760662",
+          "dev": "66306",
+          "gid": "1000",
+          "ino": "27854285",
+          "mode": "33152",
+          "mtime_ns": "1798527684959760662",
+          "nlink": "1",
+          "size": "12288",
+          "uid": "1000"
+        },
+        "path": "/home/qian-qi/ndu-natural-fixed-c7fa-282018-v1/inputs/features/context_15.f32le",
+        "sha256": "a181018bc1f972f978fe6a128ea2aa269af505f225644e178eff9b902224297e"
+      }
+    }
+  ],
+  "original_runtime_identity": [
+    {
+      "bytes": 15799,
+      "metadata_decimal": {
+        "ctime_ns": "1798518780551907002",
+        "dev": "66306",
+        "gid": "1000",
+        "ino": "31725790",
+        "mode": "33152",
+        "mtime_ns": "1798518780551907002",
+        "nlink": "1",
+        "size": "15799",
+        "uid": "1000"
+      },
+      "path": "/home/qian-qi/ndu-hcsn-graph-env-282018-r330-v1/torch_finish_r332_v1/PREPARE.json",
+      "sha256": "77db2ed605bcb97451c40af0ef97ae014caafc3957be571f1a265b9d8c813127"
+    },
+    {
+      "bytes": 25919,
+      "metadata_decimal": {
+        "ctime_ns": "1798516781095809001",
+        "dev": "66306",
+        "gid": "1000",
+        "ino": "31774936",
+        "mode": "33152",
+        "mtime_ns": "1798516781095809001",
+        "nlink": "1",
+        "size": "25919",
+        "uid": "1000"
+      },
+      "path": "/home/qian-qi/ndu-hcsn-graph-env-282018-r330-v1/.venv/lib/python3.12/site-packages/numpy/__init__.py",
+      "sha256": "93924ac4b793328947dfd9eb9355e54eccdfd26a92c8dd52188aed2e52c7eb38"
+    },
+    {
+      "bytes": 10808937,
+      "metadata_decimal": {
+        "ctime_ns": "1798516781127267302",
+        "dev": "66306",
+        "gid": "1000",
+        "ino": "31775119",
+        "mode": "33225",
+        "mtime_ns": "1798516781127267302",
+        "nlink": "1",
+        "size": "10808937",
+        "uid": "1000"
+      },
+      "path": "/home/qian-qi/ndu-hcsn-graph-env-282018-r330-v1/.venv/lib/python3.12/site-packages/numpy/_core/_multiarray_umath.cpython-312-x86_64-linux-gnu.so",
+      "sha256": "ba96467ae494babaf7c3458b09cc03c4200c2e10010860d80e452ffb8b01c8cd"
+    },
+    {
+      "bytes": 102969,
+      "metadata_decimal": {
+        "ctime_ns": "1798518771940275659",
+        "dev": "66306",
+        "gid": "1000",
+        "ino": "31919340",
+        "mode": "33152",
+        "mtime_ns": "1798518771940275659",
+        "nlink": "1",
+        "size": "102969",
+        "uid": "1000"
+      },
+      "path": "/home/qian-qi/ndu-hcsn-graph-env-282018-r330-v1/.venv/lib/python3.12/site-packages/torch/__init__.py",
+      "sha256": "3caf7f40140ede2465bde40b9003af10cbbc8f7bcf436fa1de026471daa1b288"
+    },
+    {
+      "bytes": 25137,
+      "metadata_decimal": {
+        "ctime_ns": "1798518771938055263",
+        "dev": "66306",
+        "gid": "1000",
+        "ino": "31919335",
+        "mode": "33225",
+        "mtime_ns": "1798518771938055263",
+        "nlink": "1",
+        "size": "25137",
+        "uid": "1000"
+      },
+      "path": "/home/qian-qi/ndu-hcsn-graph-env-282018-r330-v1/.venv/lib/python3.12/site-packages/torch/_C.cpython-312-x86_64-linux-gnu.so",
+      "sha256": "2a4e075c33f292a709006fe69bca669e681351fad1fcddd7c957fcf96362d1a8"
+    },
+    {
+      "link_text": "python3.12",
+      "metadata_decimal": {
+        "ctime_ns": "1798516756726870905",
+        "dev": "66306",
+        "gid": "1000",
+        "ino": "31771543",
+        "mode": "41471",
+        "mtime_ns": "1798516756726870905",
+        "nlink": "1",
+        "size": "10",
+        "uid": "1000"
+      },
+      "path": "/home/qian-qi/ndu-hcsn-graph-env-282018-r330-v1/.venv/bin/python"
+    },
+    {
+      "bytes": 8020928,
+      "metadata_decimal": {
+        "ctime_ns": "1789080129938955247",
+        "dev": "66306",
+        "gid": "0",
+        "ino": "17175553",
+        "mode": "33261",
+        "mtime_ns": "1788171506000000000",
+        "nlink": "1",
+        "size": "8020928",
+        "uid": "0"
+      },
+      "path": "/usr/bin/python3.12",
+      "sha256": "e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f"
+    }
+  ],
+  "baseline_prediction": {
+    "name": "MEAN_FEATURE_BASELINE.f64le",
+    "bytes": 24576
+  },
+  "original_saved_observation": {
+    "local_capture_pin": {
+      "bytes": 51216,
+      "sha256": "ec10cfe0c93cf6c34a6060018c31772348d5160a58d3a2e4adbd74ec4a941663",
+      "git_blob": "549c5a99927fdf9a25438fc768c07f0900bbfce8"
+    },
+    "qualification": "semantic saved original runtime/source observations; not a newly executed run or remote raw-file pin"
+  }
+}
