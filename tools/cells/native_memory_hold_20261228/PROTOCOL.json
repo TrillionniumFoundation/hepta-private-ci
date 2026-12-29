@@ -1,0 +1,16 @@
+{
+  "schema": "hepta.native-memory-hold.qualification-plan.v1",
+  "seed": 2026122893,
+  "exhaustive_state_encoding": "Both slot positions; both validity bit values; every 16-bit code; HOLD from other slot empty",
+  "exhaustive_write_payload": "Every signed Q12 payload -4096..4096, both addresses, four declared prior states",
+  "adversarial_abi": "Reserved state bits, invalid existing codes, op/address u64 extremes and payload i64 extremes; cartesian declared cases",
+  "feedback": "10000 seeded actual native steps; then 8193 consecutive actual native HOLD calls; explicit reset before final seal",
+  "raw_journal": {"request": "little endian <QQQq, 32 bytes per entered call", "return": "little endian <Q, 8 bytes per returned call", "association": "same zero-based record index"},
+  "cpu_seconds_limit": 60,
+  "wall_seconds_limit": 90,
+  "address_space_bytes_limit": 805306368,
+  "single_file_bytes_limit": 33554432,
+  "success": "zero returned-value mismatches, all sequence feedback sourced from actual prior native return, source and artifact identities unchanged",
+  "model_training_in_qualification": false,
+  "scope": "integer ABI, rejection and state transport only; learned gate replay belongs to separate frozen memory_hold experiment"
+}

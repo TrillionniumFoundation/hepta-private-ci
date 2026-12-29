@@ -1,0 +1,52 @@
+{
+  "actual_consecutive_holds": 8193,
+  "actual_feedback_steps": 10000,
+  "elapsed_seconds": 0.9491028660013399,
+  "exhaustive_scope": "All 16-bit codes and validity choices in each slot with the other slot empty; all 8193 payloads, both addresses and four declared prior states. Not all combinations of both legal slots or all 64-bit arguments.",
+  "input_sha256": {
+    "QUALIFICATION.json": "ededa28bc3ba6d822b01d622d3f5ef9076e41868886d5d5defafc0703ce0c71d",
+    "REQUESTS.bin": "e102f9b963273fbd7605d1771cc4a0670d61f105d5c2c5f8c529a9c3504417e4",
+    "RETURNS.bin": "876f8330f808b736dbe7a494d942e58a971e60f46798b9e52afcbda75916d228"
+  },
+  "learned_gate_calls": 0,
+  "new_native_calls": 0,
+  "new_training_steps": 0,
+  "passed": true,
+  "phases": [
+    {
+      "accepted": 16388,
+      "count": 262144,
+      "name": "exhaustive_existing_16bit_code_and_validity",
+      "rejected": 245756
+    },
+    {
+      "accepted": 65544,
+      "count": 65544,
+      "name": "every_Q12_payload_both_addresses_four_states",
+      "rejected": 0
+    },
+    {
+      "accepted": 48,
+      "count": 6840,
+      "name": "invalid_and_boundary_ABI_cartesian",
+      "rejected": 6792
+    },
+    {
+      "accepted": 10000,
+      "count": 10000,
+      "name": "seeded_actual_native_feedback",
+      "rejected": 0
+    },
+    {
+      "accepted": 8196,
+      "count": 8196,
+      "name": "both_boundary_payloads_then_8193_actual_holds_and_reset",
+      "rejected": 0
+    }
+  ],
+  "recorded_native_returns": 352724,
+  "reviewer_sha256": "62f11b7aa28587189609419ba4bbdac666573b6355c022c75b22a1faf38678af",
+  "schema": "hepta.cell-rsi.independent-native-memory-hold-review.v1",
+  "scope": "Original-byte reconstruction, independent signed-byte specification and actual-record pairing. No new native execution or all-input machine-refinement proof.",
+  "synthetic_inputs": true
+}
