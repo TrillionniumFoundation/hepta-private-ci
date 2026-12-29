@@ -1,0 +1,21 @@
+--- before/codex-rs/hepta-bellman-operator/src/lib.rs
++++ after/codex-rs/hepta-bellman-operator/src/lib.rs
+@@ -19,6 +19,7 @@
+ 
+ mod authenticated;
+ mod dataset_bound;
++mod stochastic_finite_ndu;
+ mod finite_moment_ndu;
+ mod joint_action_table;
+ mod joint_entropic;
+@@ -61,6 +62,10 @@
+ pub use dataset_bound::fit_transition_model_verified_v2;
+ pub use dataset_bound::verify_tabular_operator_plan_v2;
+ pub use dataset_bound::verify_world_model_dataset_v2;
++pub use stochastic_finite_ndu::StochasticFiniteNduChoiceV1;
++pub use stochastic_finite_ndu::StochasticFiniteNduErrorV1;
++pub use stochastic_finite_ndu::StochasticFiniteNduPlanV1;
++pub use stochastic_finite_ndu::solve_stochastic_finite_ndu_tsv_controlled_v1;
+ pub use finite_moment_ndu::FiniteMomentNduChoiceV1;
+ pub use finite_moment_ndu::FiniteMomentNduErrorV1;
+ pub use finite_moment_ndu::FiniteMomentNduPlanV1;
