@@ -1,0 +1,86 @@
+{
+  "schema": "hepta.independent-mathematical-review.v1",
+  "title": "输入条件 HCSN 跨层扰动定理：独立数学复核",
+  "date_label": "2026-12-29",
+  "reviewer": "neuroscience_research",
+  "created_after_actual_source_read": true,
+  "subject": {
+    "path": "research/cell_system_review_20261229/multilayer_perturbation_v1/THEOREM_ZH.md",
+    "bytes": 15082,
+    "sha256": "701618a358b0905922928e6e29bf77f8e7c0cbef5f493f32b0c713d9f07ea322",
+    "git_blob": "c3111bbd6e1fe1b7927f4ad87913064b3ddad3a4",
+    "model_git_blob": "36f6c71d0b01cfab16bb28f2d6e22041587444cd",
+    "config_git_blob": "2d8cece354840fc1aa952d3d54ea67e97fe9d892",
+    "actual_read_scope": "完整最终定理、固定 model.py 和 config.py；两个源码通过 GitHub 原 blob 读取。"
+  },
+  "outcome": "NO_BLOCKING_MATHEMATICAL_DEFECT_FOUND_UNDER_EXPLICIT_PREMISES",
+  "independent_checks": [
+    {
+      "subject": "理想 ODE 与不变域",
+      "finding": "从 rb=(1-db)steady-g*equilibrium 反推，b 的强迫项为 (9c+27p)/64+(3h/16)r，equilibrium 常数项消去；b=0,1 与 r=0,1 上向量场指向内部或相切。"
+    },
+    {
+      "subject": "同输入状态收缩",
+      "finding": "合作三角矩阵的无穷对数范数为 max(-3/4+3h/16,-1/2-h)≤-1/2，因此仅对该 specialization 的同输入状态流有 exp(-tau/2) 收缩。"
+    },
+    {
+      "subject": "channel 与输入强迫",
+      "finding": "call 的乘积导数给 (5/2)A+7U+2W≤11/4；put 的最大导数为3/e<9/8；hit 两半轴均≤3/4且零点连续。驱动强迫为 9Lc/64+27Lp/64+3Lh/16=513/512，ready 分量的3/4更小。"
+    },
+    {
+      "subject": "duration 与双输入流",
+      "finding": "单位方块内 |b'|≤3/4、|r'|≤1，故 duration 差项≤|tau-tau'|；与 sigmoid 的1/4界及状态变分公式组合得到式(5)。式(6)的有理上包围方向正确。"
+    },
+    {
+      "subject": "Q24 单步误差",
+      "finding": "非负整数行和约束使分子≤S²及下一状态仍在[0,S]；b行三次系数 floor 加最终 floor 合计≤4/S，ready两次系数 floor 加最终 floor≤3/S。原生商见证不负责 host 的系数求值缺陷。"
+    },
+    {
+      "subject": "近零级数余项",
+      "finding": "phi(g)=integral_0^1 exp(-tg)dt 的三次 Taylor 余项≤exp(a)*a^4/120≤a^4/[120(1-a)]。g系数与rb两项之和的放大≤(1+equilibrium)*3h/16≤3/8，故 b行系数界的分母320正确。最终稿已要求 a 包围理想 gap，另计 rounded-gap/分支/浮点缺陷。"
+    },
+    {
+      "subject": "RMS 范数",
+      "finding": "Jacobian 的切向与径向特征值分别为1/sqrt(u)与epsilon/u^(3/2)，均≤epsilon^(-1/2)。映射为参数无关 RMS，不含未计入的 learned norm。"
+    },
+    {
+      "subject": "C、H、L 与输出误差",
+      "finding": "drive/time 的2→∞范数与 RMS 界给 L；mix差分为6(b-b')gate+6(b'-3/8)(gate-gate')，分别引入6sqrt(d)与15/4，sigmoid再给1/4。因此 C=1+(15/16)|rho|OGR_epsilon、H=6|rho|O sqrt(d)、w=(15/4)|rho|O a_g+a_o 正确。bias抵消只用于同权重同配置比较。"
+    },
+    {
+      "subject": "有界范围与递推",
+      "finding": "实际和理想整数/连续状态均合法时 E 可cap1；两个符号 mix 都位于[-9/4,15/4]^d，故式(12b)有效且不另需gate误差项。式(13)几何卷积、式(14)保守系数和式(15)逐层积和均正确；各层系数变化由自己的 L 项保留。"
+    },
+    {
+      "subject": "head 与分类间隔",
+      "finding": "head 的2→∞范数控制每个输出坐标；唯一理想最大值的 margin 严格大于2e时，所有候选坐标的区间不会交换最大项。等号和不足间隔不被覆盖。"
+    }
+  ],
+  "nonblocking_clarification": [
+    "建议在接口定义中显式写 a^u_t/a^v_t 为该 token 所有 drive/time 分量的无穷范数误差上界。",
+    "式(8)的 eta/epsilon 在式(11)中使用时须对该 token 的所有通道取最大值；head 算术误差宜明写为无穷范数或逐坐标共同上界。"
+  ],
+  "required_premises": [
+    "同权重、同配置，sequential逐token语义；并行组合或不同取整点需新合同。",
+    "两个初始 b/ready 在单位方块；每次实际 Q24 输入及 gate 满足其定义域。",
+    "所有初态误差、范数上界、eta与a合同非负且有限；实际NaN/无穷/溢出必须拒绝或已由合同处理。",
+    "eta比较实际生成系数与同一实际 preactivation 的理想系数；不得借另一网络的旧系数替代。",
+    "矩阵范数与浮点算术缺陷须由有方向保证的分析或包围取得；旧有限观测最大误差不能代入为全支持上界。",
+    "近零分支必须处理 rounded-gap 与理想 gap 的差异；不能仅用 stored threshold 推出理想 gap 上界。"
+  ],
+  "scope_limits": [
+    "本次是独立解析与源码复核，不是对原Colab全部数值前提的资格确认。",
+    "没有执行 root exact_checks.py、36顶点检查、范数caps算例、HIA、native、训练或旧科学实验。",
+    "未取得原云模型的完整冻结权重及逐操作浮点包围；不认证特定旧运行满足全部eta/a合同。",
+    "不推出完整残差网络收缩、梯度保持、任务质量提升、候选采用权或一般RSI。",
+    "这是指定15,082字节版本的审阅；后续修改应另附差异与身份。"
+  ],
+  "executed_by_reviewer": {
+    "source_and_hash_reads": true,
+    "mathematical_verification_programs": 0,
+    "scientific_experiments": 0,
+    "native_calls": 0,
+    "training_steps": 0,
+    "proof_solver_runs": 0
+  }
+}
