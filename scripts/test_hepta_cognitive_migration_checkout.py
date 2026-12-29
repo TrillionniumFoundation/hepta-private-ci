@@ -97,11 +97,20 @@ class CognitiveMigrationCheckoutTests(unittest.TestCase):
     def test_unpinned_windows_checkout_reproduces_the_native_ci_failure(self):
         with tempfile.TemporaryDirectory() as temporary:
             checkout = self.checkout(Path(temporary), "")
-            self.assertEqual(
-                schema_oracle(checkout),
-                "0d4c6e5e3e1c7f5cd356f779db66da8ab281525b4e7250455617d482d5ea6aa5",
-            )
+            # Reproduce the failure mode against the current schema. The
+            # historical native-CI digest belongs to its frozen migration set.
             self.assertNotEqual(schema_oracle(checkout), EXPECTED)
+            for migration in sorted((checkout / MIGRATIONS).glob("*.sql")):
+                with self.subTest(migration=migration.name):
+                    canonical = (
+                        (ROOT / MIGRATIONS / migration.name)
+                        .read_bytes()
+                        .replace(b"\r\n", b"\n")
+                    )
+                    checked_out = migration.read_bytes()
+                    self.assertEqual(checked_out, canonical.replace(b"\n", b"\r\n"))
+                    migration.write_bytes(checked_out.replace(b"\r\n", b"\n"))
+            self.assertEqual(schema_oracle(checkout), EXPECTED)
 
 
 if __name__ == "__main__":
