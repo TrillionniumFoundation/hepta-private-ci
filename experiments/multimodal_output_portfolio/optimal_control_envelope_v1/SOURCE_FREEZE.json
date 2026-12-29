@@ -1,0 +1,121 @@
+{
+  "schema": "hepta.finite-control-envelope.source-freeze.v1",
+  "status": "SOURCE_ONLY_UNRUN",
+  "source_files": [
+    {
+      "path": "fraction_meter.py",
+      "bytes": 4810,
+      "sha256": "8a1a6aeab89f0cc506010da8392ca899b76b6a5bc78e2aaa1913372f978d228e",
+      "lines": 151
+    },
+    {
+      "path": "REFERENCE.py",
+      "bytes": 17477,
+      "sha256": "11adc9ff77489db19c47f3192460d963a5031ead671c09e99d2bd621819335bc",
+      "lines": 403
+    }
+  ],
+  "proof": {
+    "blob_addendum": "f9a2800e1f9f66fef6e4c45be7225d53a28a337b",
+    "bytes": 10132,
+    "sha256": "8b4f4f552dd9b04a0e2658f6b99ea5a42d0685f40e130e81761595bb19189938"
+  },
+  "source_profile": {
+    "parameter_domain": "theta in (-1,1), fixed C1 extension",
+    "sampled_theta": [
+      [
+        -1,
+        2
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "sampled_tau": [
+      [
+        1,
+        8
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "decision_nodes": [
+      0,
+      1,
+      2
+    ],
+    "terminal_nodes": [
+      3,
+      4,
+      5
+    ],
+    "actions_per_node": 2,
+    "deterministic_policies": 8,
+    "clock": [
+      0,
+      1,
+      1,
+      2,
+      2,
+      1
+    ],
+    "fees": "all zero",
+    "state_contract": "declared sufficient public Markov DAG; not a complete-history prefix trie",
+    "clock_scope": "rational synthetic E; kappa=log(E); not canonical P0"
+  },
+  "frozen_counts": {
+    "cases": 17,
+    "policy_evaluations": 24,
+    "bellman_primal": 3,
+    "bellman_directions": 6,
+    "smooth_evaluations": 9,
+    "model_forward": 0,
+    "model_backward": 0
+  },
+  "resource_caps": {
+    "logical_operation_attempts": 200000,
+    "rejected_attempt_may_be_recorded_at": 200001,
+    "fraction_bits": 4096,
+    "check_records": 1024,
+    "case_records": 17,
+    "internal_seconds": 30,
+    "report_acceptance_bytes": 2097152,
+    "float_absolute_tolerance": 1e-10
+  },
+  "audit_performed": {
+    "local_syntax_invocations": 2,
+    "candidate_imports": 0,
+    "reference_entries": 0,
+    "model_forward": 0,
+    "model_backward": 0,
+    "H": 0,
+    "Rust": 0,
+    "ordinary_refs": 0
+  },
+  "future_execution": {
+    "owner": "/root",
+    "interpreter": null,
+    "cwd": null,
+    "intent": null,
+    "actual": null,
+    "suggested_external_limits": {
+      "seconds": 60,
+      "memory_bytes": 536870912,
+      "cpu_percent": 100,
+      "stdout_bytes": 4194304,
+      "stderr_bytes": 4194304
+    }
+  },
+  "comparison_scope": "Fraction/Dual finite enumeration and explicit direction recurrence; float LSE checks are not interval-certified; no policy-network realizability or physical-law claim"
+}
