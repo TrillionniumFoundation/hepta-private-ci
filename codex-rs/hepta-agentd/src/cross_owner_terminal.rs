@@ -101,9 +101,9 @@ impl AgentdSharedReplayHostV1 {
             |training, evaluation, ms, us| {
                 validation::validate(
                     &request,
-                    &recipient_source,
-                    recipient_policy,
-                    validation::Admission {
+                    validation::ValidationContext {
+                        recipient: &recipient_source,
+                        recipient_policy,
                         ledger: training,
                         evaluation_ledger: evaluation,
                         owner,
@@ -173,9 +173,9 @@ impl PreparedCrossOwnerTerminalReuseV1 {
             |training, evaluation, ms, us| {
                 let (publication, current) = validation::validate(
                     &self.request,
-                    &recipient,
-                    recipient_policy,
-                    validation::Admission {
+                    validation::ValidationContext {
+                        recipient: &recipient,
+                        recipient_policy,
                         ledger: training,
                         evaluation_ledger: evaluation,
                         owner,

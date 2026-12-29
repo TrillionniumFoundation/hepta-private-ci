@@ -10,8 +10,8 @@ use tokio_util::sync::CancellationToken;
 use super::AppServerModelDriver;
 use super::NativeOwnerAuthority;
 use super::NativeRunOutput;
+use super::NativeRunRequest;
 use super::NativeRunStatus;
-use super::ReservedTurn;
 use super::Result;
 
 /// Explicit local capacity policy; the first request pins the journal's limit.
@@ -164,13 +164,13 @@ impl AppServerModelDriver {
         match self
             .run_once(
                 control,
-                ReservedTurn {
+                NativeRunRequest {
                     request_id: &request_id,
                     prompt,
                     context_query,
                     intelligence,
+                    cancellation,
                 },
-                cancellation,
                 &mut pending_capture,
             )
             .await

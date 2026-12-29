@@ -31,6 +31,7 @@ mod retry;
 mod settlement;
 mod telemetry;
 use admission::Admission;
+use admission::ClaimAdmission;
 use admission::admit_claim;
 use clock::DispatchClock;
 use gate::FinalSendGate;
@@ -283,16 +284,16 @@ async fn dispatch_pass<
             break;
         };
         stats.claimed += 1;
-        match admit_claim(
+        match admit_claim(ClaimAdmission {
             store,
             transport,
             authorizer,
             claim,
-            config.max_attempts,
-            &clock,
+            max_attempts: config.max_attempts,
+            clock: &clock,
             cancel,
             stats,
-        )
+        })
         .await
         {
             Ok(Admission::AlreadyTerminal) => {}

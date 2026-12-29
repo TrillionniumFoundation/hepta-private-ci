@@ -33,6 +33,7 @@ use codex_hepta_types::FixedQ32;
 use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
 
+use crate::AgentdPlasticityProposalContextV1;
 use crate::plasticity_anchor_journal::AdaptiveAnchorJournalErrorV1;
 use crate::plasticity_anchor_journal::AdaptiveAnchorJournalV1;
 use crate::plasticity_anchor_journal::AdaptiveAnchorV1;
@@ -675,20 +676,20 @@ pub struct ParameterCommitV1<'a> {
 /// transplanted across artifact/ledger changes.
 pub fn propose_agentd_plasticity_v1(
     request: ParameterPlasticityProductRequestV1,
-    artifacts: &ArtifactRegistry,
-    ledger: &DurableLedger,
-    owner_evidence_resolver: &dyn PlasticityOwnerEvidenceResolverV1,
-    owner_evidence_policy: &PlasticityOwnerEvidencePolicyV1,
-    commit: ParameterCommitV1<'_>,
+    context: AgentdPlasticityProposalContextV1<'_>,
     now: u64,
 ) -> Result<ParameterPlasticityProductReceiptV1, AgentdPlasticityHostErrorV1> {
     owner_frontier::propose_parameter_at_owner_head(
         request,
-        artifacts,
-        ledger.snapshot()?.head_digest,
-        owner_evidence_resolver,
-        owner_evidence_policy,
-        commit,
+        context.artifacts,
+        context.ledger.snapshot()?.head_digest,
+        context.owner_evidence_resolver,
+        context.owner_evidence_policy,
+        ParameterCommitV1 {
+            verifier: context.verifier,
+            writer: context.writer,
+            anchor_store: context.anchor_store,
+        },
         now,
     )
 }

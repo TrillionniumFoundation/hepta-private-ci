@@ -225,12 +225,13 @@ struct CodexTurnBinding {
     turn_id: StableId,
 }
 
-/// The exact input associated with a single durable reservation.
-struct ReservedTurn<'a> {
+/// Inputs for one native execution attempt, without changing its admission authority.
+struct NativeRunRequest<'a> {
     request_id: &'a str,
     prompt: String,
     context_query: Option<String>,
     intelligence: Option<&'a NativeIntelligenceRunBinding>,
+    cancellation: &'a CancellationToken,
 }
 
 impl AppServerModelDriver {
@@ -508,16 +509,16 @@ impl AppServerModelDriver {
     async fn run_once(
         &self,
         control: &mut DurableInferenceControl,
-        turn: ReservedTurn<'_>,
-        cancellation: &CancellationToken,
+        request: NativeRunRequest<'_>,
         pending_capture: &mut Option<PendingNativeTurn>,
     ) -> Result<NativeRunOutput> {
-        let ReservedTurn {
+        let NativeRunRequest {
             request_id,
             prompt,
             context_query,
             intelligence,
-        } = turn;
+            cancellation,
+        } = request;
         if prompt.is_empty() || prompt.len() > MAX_PROMPT_BYTES {
             return Err("prompt must contain 1..32768 bytes".into());
         }

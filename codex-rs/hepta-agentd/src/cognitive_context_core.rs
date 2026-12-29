@@ -33,6 +33,11 @@ use crate::CognitiveContextPlan;
 use crate::CognitiveContextRevalidation;
 use crate::CognitiveContextSnapshot;
 
+#[path = "cognitive_context_core_request.rs"]
+mod request;
+pub(super) use request::ReadRequest;
+pub(super) use request::RevalidationRequest;
+
 const MAX_CONTEXT_JSON_BYTES: usize = crate::MAX_COGNITIVE_CONTEXT_BYTES;
 const CONTEXT_READ_BINDING_DOMAIN: &[u8] = b"hepta.agentd.cognitive-context-read.v1";
 
@@ -66,11 +71,11 @@ pub(crate) async fn read(
 ) -> Result<CognitiveContextSnapshot, CognitiveContextError> {
     read_with_retrieval_context_and_learning(
         store,
-        owner,
-        body_generation,
-        query,
-        limit,
-        ReadServices {
+        ReadRequest {
+            owner,
+            body_generation,
+            query,
+            limit,
             ranker,
             current_retrieval: None,
             learning_sink: None,
@@ -81,29 +86,20 @@ pub(crate) async fn read(
     .map(|(response, _cut)| response)
 }
 
-/// The ranker, live retrieval source and learning assignment for one read.
-pub(super) struct ReadServices<'a> {
-    pub(super) ranker: Option<&'a std::sync::Arc<crate::PinnedCognitiveRanker>>,
-    pub(super) current_retrieval:
-        Option<&'a std::sync::Arc<dyn crate::CurrentMemoryRetrievalContext>>,
-    pub(super) learning_sink: Option<&'a std::sync::Arc<crate::CognitiveRetrievalLearningSink>>,
-    pub(super) request_id: Option<u64>,
-}
-
 pub(super) async fn read_with_retrieval_context_and_learning(
     store: &CognitiveStore,
-    owner: &AgentId,
-    body_generation: u64,
-    query: &str,
-    limit: u16,
-    services: ReadServices<'_>,
+    request: ReadRequest<'_>,
 ) -> Result<(CognitiveContextSnapshot, DurableCognitiveSnapshot), CognitiveContextError> {
-    let ReadServices {
+    let ReadRequest {
+        owner,
+        body_generation,
+        query,
+        limit,
         ranker,
         current_retrieval,
         learning_sink,
         request_id,
-    } = services;
+    } = request;
     if query.is_empty() || query.len() > 2048 || !(1..=4).contains(&limit) {
         return Err(CognitiveStoreError::Invalid(
             "context requires a 1..2048 byte query and a 1..4 result limit".to_string(),
@@ -466,29 +462,21 @@ pub(super) async fn read_with_retrieval_context_and_learning(
     Ok((response, cut))
 }
 
-pub(super) struct PublishedContext<'a> {
-    pub(super) snapshot_digest: &'a str,
-    pub(super) read_digest: &'a str,
-    pub(super) omitted_records: u64,
-    pub(super) items: &'a [CognitiveContextItem],
-    pub(super) plan: Option<&'a CognitiveContextPlan>,
-}
-
-pub(super) async fn revalidate_with_retrieval_context(
+pub(crate) async fn revalidate_with_retrieval_context(
     store: &CognitiveStore,
-    owner: &AgentId,
-    published: PublishedContext<'_>,
-    ranker: Option<&std::sync::Arc<crate::PinnedCognitiveRanker>>,
-    body_generation: u64,
-    current_retrieval: Option<&std::sync::Arc<dyn crate::CurrentMemoryRetrievalContext>>,
+    request: RevalidationRequest<'_>,
 ) -> Result<CognitiveContextRevalidation, CognitiveContextError> {
-    let PublishedContext {
+    let RevalidationRequest {
+        owner,
         snapshot_digest,
         read_digest,
         omitted_records,
         items,
         plan,
-    } = published;
+        ranker,
+        body_generation,
+        current_retrieval,
+    } = request;
     if items.len() > 4 {
         return Err(CognitiveStoreError::Invalid(
             "context revalidation accepts at most four items".to_string(),

@@ -10,7 +10,6 @@ use std::error::Error as StdError;
 use std::fmt;
 use std::sync::Arc;
 use std::sync::OnceLock;
-use std::sync::Weak;
 
 use codex_hepta_intelligence::AnchoredPlasticityWriterV1;
 use codex_hepta_intelligence::ParameterPlasticityProductReceiptV1;
@@ -27,12 +26,14 @@ use tokio_util::sync::CancellationToken;
 use crate::AgentdError;
 use crate::AgentdPlasticityAnchorStoreV1;
 use crate::AgentdPlasticityHostErrorV1;
+use crate::AgentdPlasticitySubmissionClientV1;
 use crate::AgentdState;
 use crate::AgentdTopologyAnchorStoreV1;
 use crate::AgentdTopologyHostErrorV1;
 use crate::AgentdTopologyWriterV1;
 use crate::PlasticityOwnerEvidencePolicyV1;
 use crate::PlasticityOwnerEvidenceResolverV1;
+use crate::plasticity_submission_client::PlasticitySubmissionOwnerV1;
 #[path = "plasticity_shared_learning.rs"]
 mod shared_learning;
 use shared_learning::PlasticityLearningOwnerV1;
@@ -120,49 +121,15 @@ impl PlasticityRuntimeHandleV1 {
     }
 }
 
-/// Optional in-process submission port for the bootstrap's exact generation.
-/// The weak binding cannot retain the daemon, reopen a writer or switch generations.
-/// The existing owner decides every request, including during cancellation.
-#[derive(Clone)]
-pub struct PlasticitySubmissionV1 {
-    binding: Arc<OnceLock<Weak<AgentdState>>>,
-}
-
-impl PlasticitySubmissionV1 {
-    fn owner(&self) -> Result<Arc<AgentdState>, PlasticityRuntimeCallErrorV1> {
-        self.binding
-            .get()
-            .and_then(Weak::upgrade)
-            .ok_or(PlasticityRuntimeCallErrorV1::Closed)
-    }
-
-    pub async fn submit_parameter(
-        &self,
-        request: ParameterPlasticityProductRequestV1,
-        now: u64,
-    ) -> Result<ParameterPlasticityProductReceiptV1, PlasticityRuntimeCallErrorV1> {
-        self.owner()?
-            .submit_parameter_plasticity_v1(request, now)
-            .await
-    }
-
-    pub async fn submit_topology(
-        &self,
-        request: TopologyPlasticityProductRequestV1,
-        now: u64,
-    ) -> Result<TopologyPlasticityProductReceiptV1, PlasticityRuntimeCallErrorV1> {
-        self.owner()?
-            .submit_topology_plasticity_v1(request, now)
-            .await
-    }
-}
+/// Compatibility name for the single generation-bound submission client.
+pub type PlasticitySubmissionV1 = AgentdPlasticitySubmissionClientV1;
 
 /// Immutable construction envelope consumed exactly once by Agentd runtime
 /// composition. Creating this value does not start a second owner or grant
 /// proposal authority; the real daemon creates the bounded channel and retains
 /// the resulting owner/handle pair for its generation.
 pub struct PlasticityRuntimeBootstrapV1 {
-    submission: PlasticitySubmissionV1,
+    submission: OnceLock<(PlasticitySubmissionOwnerV1, AgentdPlasticitySubmissionClientV1)>,
     capacity: usize,
     artifacts: ArtifactRegistry,
     learning: PlasticityLearningOwnerV1,
@@ -179,7 +146,24 @@ impl PlasticityRuntimeBootstrapV1 {
     /// Closed until composition succeeds and after this generation shuts down.
     #[must_use]
     pub fn submission(&self) -> PlasticitySubmissionV1 {
-        self.submission.clone()
+        self.submission
+            .get_or_init(PlasticitySubmissionOwnerV1::new)
+            .1
+            .clone()
+    }
+
+    /// Request the bootstrap's one submission capability. A prior call to either
+    /// accessor has already created it. Use clones to share that exact binding.
+    pub fn with_submission_client(
+        self,
+    ) -> Result<(Self, AgentdPlasticitySubmissionClientV1), AgentdError> {
+        if self.submission.get().is_some() {
+            return Err(AgentdError::Invalid(
+                "plasticity submission client already requested".to_string(),
+            ));
+        }
+        let client = self.submission();
+        Ok((self, client))
     }
 
     #[allow(clippy::too_many_arguments)]
@@ -197,9 +181,7 @@ impl PlasticityRuntimeBootstrapV1 {
     ) -> Result<Self, AgentdError> {
         validate_plasticity_runtime_capacity(capacity)?;
         Ok(Self {
-            submission: PlasticitySubmissionV1 {
-                binding: Arc::new(OnceLock::new()),
-            },
+            submission: OnceLock::new(),
             capacity,
             artifacts,
             learning: PlasticityLearningOwnerV1::dedicated(ledger, verifier),
@@ -229,9 +211,7 @@ impl PlasticityRuntimeBootstrapV1 {
     ) -> Result<Self, AgentdError> {
         validate_plasticity_runtime_capacity(capacity)?;
         Ok(Self {
-            submission: PlasticitySubmissionV1 {
-                binding: Arc::new(OnceLock::new()),
-            },
+            submission: OnceLock::new(),
             capacity,
             artifacts,
             learning: PlasticityLearningOwnerV1::Shared(learning),
@@ -259,6 +239,7 @@ impl PlasticityRuntimeBootstrapV1 {
             PlasticityRuntimeHandleV1 { sender },
             PlasticityRuntimeOwnerV1 {
                 receiver,
+                submission: self.submission.into_inner().map(|(owner, _)| owner),
                 artifacts: self.artifacts,
                 learning: self.learning,
                 owner_evidence_resolver: self.owner_evidence_resolver,
@@ -283,6 +264,7 @@ pub struct PlasticityRuntimeOwnerV1 {
     parameter_anchor_store: AgentdPlasticityAnchorStoreV1,
     topology_writer: AgentdTopologyWriterV1,
     topology_anchor_store: AgentdTopologyAnchorStoreV1,
+    submission: Option<PlasticitySubmissionOwnerV1>,
 }
 
 #[allow(clippy::too_many_arguments)]
@@ -312,6 +294,7 @@ pub fn plasticity_runtime_channel_v1(
             parameter_anchor_store,
             topology_writer,
             topology_anchor_store,
+            submission: None,
         },
     ))
 }
@@ -331,12 +314,11 @@ pub(crate) fn compose_plasticity_runtime_v1(
 ) -> Result<Option<PlasticityRuntimeOwnerV1>, AgentdError> {
     match bootstrap {
         Some(bootstrap) => {
-            let submission = bootstrap.submission();
             let (handle, owner) = bootstrap.into_channel()?;
             state.attach_plasticity_runtime(handle)?;
-            submission.binding.set(Arc::downgrade(state)).map_err(|_| {
-                AgentdError::Protocol("plasticity submission already bound".to_string())
-            })?;
+            if let Some(submission) = &owner.submission {
+                submission.bind(state)?;
+            }
             Ok(Some(owner))
         }
         None => Ok(None),

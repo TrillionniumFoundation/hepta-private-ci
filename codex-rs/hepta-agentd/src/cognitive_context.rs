@@ -139,11 +139,11 @@ pub(crate) async fn read_with_retrieval_context_and_learning(
 ) -> Result<CognitiveContextSnapshot, CognitiveContextError> {
     let (response, cut) = core::read_with_retrieval_context_and_learning(
         store,
-        owner,
-        body_generation,
-        query,
-        limit,
-        core::ReadServices {
+        core::ReadRequest {
+            owner,
+            body_generation,
+            query,
+            limit,
             ranker,
             current_retrieval,
             learning_sink,
@@ -262,17 +262,17 @@ pub(crate) async fn revalidate_with_retrieval_context(
     )?;
     core::revalidate_with_retrieval_context(
         store,
-        owner,
-        core::PublishedContext {
+        core::RevalidationRequest {
+            owner,
             snapshot_digest,
             read_digest,
             omitted_records,
             items,
             plan: Some(plan),
+            ranker,
+            body_generation,
+            current_retrieval,
         },
-        ranker,
-        body_generation,
-        current_retrieval,
     )
     .await
 }

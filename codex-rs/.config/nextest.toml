@@ -128,6 +128,12 @@ filter = 'package(codex-hepta-supervisor) & binary(paired_process_product)'
 test-group = 'hepta_durable_capacity'
 slow-timeout = { period = "30s", terminate-after = 6 }
 
+[[profile.default.overrides]]
+# Fleet scenarios and product integrations publish real registry and lease files.
+# Coordinate their fsync/subprocess load with the existing durable capacity cases.
+filter = 'package(codex-hepta-supervisor) & (test(supervisor::tests::) | test(daemon::tests::every_matrix_control_field_participates_in_state_digest) | test(daemon::tests::unresolved_signed_intent_keeps_daemon_reachable_but_not_ready) | test(tick::exit_finalization_tests::) | kind(test))'
+test-group = 'hepta_durable_capacity'
+
 # Match the existing FLEET_FIXTURE semaphore's intent under libtest.
 # Nextest runs tests in separate processes, so coordinate the two scenarios here.
 [test-groups.hepta_agentd_fleet_fixture]

@@ -23,7 +23,7 @@ use crate::modality_portfolio::PolicyV1;
 use crate::modality_portfolio::PortfolioError;
 use crate::modality_portfolio::SessionV1;
 use crate::modality_portfolio::SnapshotV1;
-use crate::modality_portfolio_protocol::choose_joint_from_encoder_v1;
+use crate::modality_portfolio_protocol::joint_command_v1;
 
 pub const PORTFOLIO_F32_MODALITIES_V1: [&str; 4] = ["text", "image", "audio", "video"];
 const OWNER_TO_CANONICAL: [usize; 4] = [0, 2, 1, 3];
@@ -275,8 +275,12 @@ impl F32PortfolioSessionV1 {
         if wire.len() > 4_096 {
             return Err(F32PortfolioError::Layout("joint wire bound"));
         }
-        choose_joint_from_encoder_v1(&mut self.owner, &wire.split('\t').collect::<Vec<_>>())
-            .map_err(F32PortfolioError::Joint)
+        let fields = wire.split('\t').collect::<Vec<_>>();
+        let mut current = Some(self.owner.clone());
+        let reply = joint_command_v1(&mut current, &fields).map_err(F32PortfolioError::Joint)?;
+        self.owner = current
+            .ok_or_else(|| F32PortfolioError::Joint("joint evaluator lost owner".to_string()))?;
+        Ok(reply)
     }
 
     /// Run one admitted forward only while the original owner awaits refinement.

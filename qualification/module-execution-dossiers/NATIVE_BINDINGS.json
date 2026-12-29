@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "planId": "HEPTA-GLOBAL-MODULAR-DEVELOPMENT-PLAN",
   "planVersion": "8.0.0",
-  "sourceSnapshot": "5c54b74720957cb8be099292fe1a2b44801a9eab",
+  "sourceSnapshot": "ad135f4a674698b644afe8133fc664e515f4458a",
   "moduleCoverage": 40,
   "coverageScope": "registered primary source paths and historical observations; current source identity is generated for the actual Git HEAD and tree",
   "evidenceClass": "source_observation_only",
@@ -13,7 +13,7 @@
     {
       "module": "platform.types",
       "path": "codex-rs/hepta-types/src/numeric_conversion.rs",
-      "blobSha": "34ac6fb5ff34a177f88e59abce76626d075d92e0",
+      "blobSha": "b7fb413b4ad7b17ab554802f67a8e3a6a422ace4",
       "exports": [
         "rescale_signal",
         "NumericSignalV1",
@@ -36,19 +36,19 @@
     {
       "module": "kernel.authority",
       "path": "codex-rs/hepta-contracts/src/final_use.rs",
-      "blobSha": "7b9158657df7d76e8e9a46e1b5fa1da50473f390",
+      "blobSha": "989c4058e88a7966772a638f96b78b66c1ad1670",
       "exports": [
         "FinalUseAuthority",
         "VerifiedUseToken",
-        "claim",
-        "with_verified_use",
-        "verify_strict"
+        "claim_final_use",
+        "deliver_final_use",
+        "with_verified_use"
       ]
     },
     {
       "module": "kernel.operations",
       "path": "codex-rs/hepta-operations/src/ledger.rs",
-      "blobSha": "bd087cd814e5c51b13908f455abd60b165f69569",
+      "blobSha": "e6ed053a86608f30e63c703a6ed6e3cdb049abfd",
       "exports": [
         "MAX_MODEL_OPERATION_RECORDS",
         "OperationLedger",
@@ -75,7 +75,7 @@
     {
       "module": "auth.authbus",
       "path": "codex-rs/hepta-authbus/src/lib.rs",
-      "blobSha": "8df3f4bd424f53329e54ce509084deceea69ce34",
+      "blobSha": "e574cd82221e19136ac0a7c856f259ce1a9818a2",
       "exports": [
         "PreverifiedAuthEnvelope",
         "TrustedReplayContext",
@@ -87,7 +87,7 @@
     {
       "module": "secrets.heptabao",
       "path": "codex-rs/hepta-bao-adapter/src/https_consumer.rs",
-      "blobSha": "90c46f6361cc40d8d0c8e0aebb8eae9b2955010d",
+      "blobSha": "624431af5f689cd71343463b5fff87a4ee6c8092",
       "exports": [
         "BaoToken",
         "BaoReadRequest",
@@ -100,7 +100,7 @@
     {
       "module": "runtime.supervisor",
       "path": "codex-rs/hepta-supervisor/src/supervisor.rs",
-      "blobSha": "873b5a36f2dea0ba5bf9fffc8449ebd6f05731b9",
+      "blobSha": "076ff2581912f8c1434e3c1d1681f075307a8391",
       "exports": [
         "Supervisor",
         "start",
@@ -115,7 +115,7 @@
     {
       "module": "runtime.fleet",
       "path": "codex-rs/hepta-fleet/src/registry.rs",
-      "blobSha": "82d0abe2d4eda5bf5c7fa21582663f848c1a7b27",
+      "blobSha": "0cfc1a98ee43af7513810a21ad3a9c50c40f9cd8",
       "exports": [
         "FleetRegistry",
         "FleetSnapshot",
@@ -129,7 +129,7 @@
     {
       "module": "runtime.agentd",
       "path": "codex-rs/hepta-agentd/src/production_writer_host.rs",
-      "blobSha": "65782e693be130ff3d0e526883005f19f15ca8dd",
+      "blobSha": "dbf3f0729e336ed0a4d4ce3ce1ec90eced4f5c91",
       "exports": [
         "AgentdProductionWriterHost",
         "open",
@@ -140,18 +140,18 @@
     {
       "module": "runtime.codex",
       "path": "codex-rs/hepta-codex-adapter/src/lib.rs",
-      "blobSha": "c81c3ec10dd11a85ed28cf71207ff0f973329c17",
+      "blobSha": "a6ad3a3f87c55acd68fda4fae583f35798083c1e",
       "exports": [
         "CodexOperationIntent",
-        "AppServerObservation",
+        "PromptProviderTerminalObservationV1",
         "CodexAdapterReceipt",
-        "adapt"
+        "adapt_codex_cell_intent"
       ]
     },
     {
       "module": "inference.control",
       "path": "codex-rs/hepta-infer-core/src/lib.rs",
-      "blobSha": "60757e17b2342a38e62bf43419d07651260a6afe",
+      "blobSha": "2d5036446a6bc926436d626d63365e03908310dd",
       "exports": [
         "InferenceLedger",
         "InferenceRequest",
@@ -165,7 +165,7 @@
     {
       "module": "inference.worker",
       "path": "codex-rs/hepta-infer-worker-host/src/lib.rs",
-      "blobSha": "f4fca6216821c994a401e401442cf06f69a3d082",
+      "blobSha": "1c90897d59610f53276786936da4c0470ba8f7b8",
       "exports": [
         "InferenceRequest",
         "AuthorityLease",
@@ -190,20 +190,20 @@
     {
       "module": "channel.matrix",
       "path": "codex-rs/hepta-matrixd/src/runtime.rs",
-      "blobSha": "7a81a5a338e153bae8df20c46575fc3e5d1b1080",
+      "blobSha": "1c52894e751ce08d12ca6010c95252ee6c3424b9",
       "exports": [
         "MatrixRuntime",
         "MatrixRuntimeBridge",
         "MatrixDispatchOutcome",
         "MatrixRuntimeRecovery",
         "process_event",
-        "recover_pending"
+        "MatrixRecoveryPolicy"
       ]
     },
     {
       "module": "browser.servo",
       "path": "apps/hepta-browser/src/browser.js",
-      "blobSha": "4d8e8cbb1886083ec23d21ef5810c7cca50be81d",
+      "blobSha": "cc40ff2a041de34a85d208a46781bbf68a5855bd",
       "exports": [
         "buildNavigationIntent",
         "projectPageState",
@@ -214,7 +214,7 @@
     {
       "module": "ui.control",
       "path": "apps/hepta-control-ui/src/control.js",
-      "blobSha": "9ceeea6df55c108831acd00fca00dd58b8fb8513",
+      "blobSha": "7f95497770b4cb9f46070f66e9d0f46ebc2f61c3",
       "exports": [
         "projectRuntime",
         "buildOperationIntent",
@@ -225,16 +225,13 @@
     {
       "module": "ui.native",
       "path": "apps/hepta-native/src/native.js",
-      "blobSha": "0b43af170d02a2d672c68b18e100a1507957f483",
-      "exports": [
-        "buildNativeIntent",
-        "observeNativeOutcome"
-      ]
+      "blobSha": "7dbb7bd0fa56eeeae01bd5480955ef4c65e7b17c",
+      "exports": ["buildNativeIntent", "observeNativeOutcome"]
     },
     {
       "module": "cognitive.types",
       "path": "codex-rs/hepta-cognitive-types/src/lib.rs",
-      "blobSha": "2736967377a5db749495e6ed29abb6977380681e",
+      "blobSha": "eeeb8d4e48d50f4f2238d24ef63791c9a79b0edf",
       "exports": [
         "MemoryRecord",
         "CognitiveSnapshot",
@@ -245,7 +242,7 @@
     {
       "module": "cognitive.store",
       "path": "codex-rs/hepta-cognitive-store/src/lib.rs",
-      "blobSha": "ae2c8f53190a5be8f906394a467be292a27bfdde",
+      "blobSha": "d0f24956787fc1759c87966a68cfc697d4aa0ed2",
       "exports": [
         "CognitiveStore",
         "append",
@@ -269,7 +266,7 @@
     {
       "module": "memory.retrieval",
       "path": "codex-rs/hepta-memory-retrieval/src/lib.rs",
-      "blobSha": "53261ce8409cb6dfca4c990dd25a84c508c2b1ad",
+      "blobSha": "b0acc2e43ddfac3b090b132f504cb14a3ef578c6",
       "exports": [
         "RetrievalReceiptV2",
         "retrieve_v2",
@@ -283,7 +280,7 @@
     {
       "module": "memory.federation",
       "path": "codex-rs/hepta-memory-federation/src/lib.rs",
-      "blobSha": "f1b655fff7c183b370f80efc0be992a7d38a9d97",
+      "blobSha": "5c2228ad1dd6d5254cab6c8acb7da2d9ae033e5a",
       "exports": [
         "FederatedReadRequest",
         "FederatedReadLease",
@@ -295,26 +292,19 @@
     {
       "module": "knowledge.graph",
       "path": "codex-rs/hepta-kg/src/lib.rs",
-      "blobSha": "be1b84f977885e430e7bcce23fda60bf81af118d",
-      "exports": [
-        "KnowledgeEdge",
-        "KnowledgeProjection",
-        "rebuild"
-      ]
+      "blobSha": "cd8e27e3a8f09efa718d69a78348d8ac3c39c1c1",
+      "exports": ["KnowledgeEdge", "KnowledgeProjection", "rebuild"]
     },
     {
       "module": "compact.engine",
       "path": "codex-rs/hepta-compact-engine/src/lib.rs",
-      "blobSha": "b95dfeb1cf5515190b4093853ab7f070f630ed22",
-      "exports": [
-        "CompactCheckpoint",
-        "compact"
-      ]
+      "blobSha": "161678d32c2df7e1816629b2a154fde608cc913a",
+      "exports": ["CompactCheckpoint", "compact"]
     },
     {
       "module": "prompt.registry",
       "path": "codex-rs/hepta-prompt-registry/src/lib.rs",
-      "blobSha": "84905f3149b28c81fa03337636e8ecdc9059f436",
+      "blobSha": "7bc4b136d70a1c0757e1998e0c8f62d0ea40e054",
       "exports": [
         "PromptRegistry",
         "PromptFactor",
@@ -329,7 +319,7 @@
     {
       "module": "context.compiler",
       "path": "codex-rs/hepta-context-compiler/src/lib.rs",
-      "blobSha": "68723686724b774ef6a5fd27e36c2c6bc2d5ee60",
+      "blobSha": "e9a046f93b4eb987ccca3c192c186205f088697a",
       "exports": [
         "CompilationRequest",
         "ContextCompilationReceipt",
@@ -342,7 +332,7 @@
     {
       "module": "objective.compiler",
       "path": "codex-rs/hepta-objective/src/objective_admission.rs",
-      "blobSha": "d07d1c1a0c314ba8c4713a25d613ad45d8269978",
+      "blobSha": "427e6c01db0629c2b1609509bfca972ec6470f4c",
       "exports": [
         "ObjectiveAdmissionProfileV1",
         "ObjectiveAdmissionContextV1",
@@ -354,7 +344,7 @@
     {
       "module": "utility.ndu",
       "path": "codex-rs/hepta-ndu/src/lib.rs",
-      "blobSha": "5e6815113214f15487ab8dd7803a4800afa74e37",
+      "blobSha": "078df5f0c93a8bffd38436e2a44c4cba98bc9516",
       "exports": [
         "evaluate_candidates",
         "solve_preference_target",
@@ -369,7 +359,7 @@
     {
       "module": "control.runtime",
       "path": "codex-rs/hepta-control-plane/src/organ_runtime.rs",
-      "blobSha": "4d103ac856d6f37426be03a0538d9187e49a5965",
+      "blobSha": "b237ab3595f89070cbf81693ba728430a8ea0a9d",
       "exports": [
         "OrganHostV1",
         "TrustedReadOnlyOrganV1",
@@ -383,7 +373,7 @@
     {
       "module": "learning.ledger",
       "path": "codex-rs/hepta-learning-ledger/src/lib.rs",
-      "blobSha": "4374ec9a8cce83fab9e491773cfb389aa39306f6",
+      "blobSha": "fac4baec3e2a173dfcbf6276829d91166133649d",
       "exports": [
         "DurableLedger",
         "LedgerAnchor",
@@ -398,7 +388,7 @@
     {
       "module": "learning.operator",
       "path": "codex-rs/hepta-bellman-operator/src/lib.rs",
-      "blobSha": "075adc51a9a981cdbe743e471ca96e3173f01f99",
+      "blobSha": "8560b7b58943cd50824d4fcf8a3a91e807ccd063",
       "exports": [
         "Transition",
         "DatasetSnapshot",
@@ -410,7 +400,7 @@
     {
       "module": "learning.eval",
       "path": "codex-rs/hepta-intelligence-eval/src/temporal_evaluation.rs",
-      "blobSha": "f6a832b964f35a9a4e6bc27c2710638f3e7ca4c6",
+      "blobSha": "0f9fdb396613b94ae447b7ed6624008412d5f7ab",
       "exports": [
         "TemporalEvaluationPlan",
         "TemporalEvaluationReceipt",
@@ -421,7 +411,7 @@
     {
       "module": "learning.artifacts",
       "path": "codex-rs/hepta-learning-artifacts/src/lib.rs",
-      "blobSha": "6d1f37b485ad8fc4c82bb6a0ef3697e4b86c5e70",
+      "blobSha": "b658697bace9d8e90c2a842d8abcf307ea06dc65",
       "exports": [
         "ArtifactRegistry",
         "CreateOnlyArtifactFile",
@@ -436,7 +426,7 @@
     {
       "module": "neuron.runtime",
       "path": "codex-rs/hepta-neuron/src/lib.rs",
-      "blobSha": "0630fd43b70768f7b9ffdf0bd1b27d78f2acf171",
+      "blobSha": "2a6c9fa431f3bf60ec780e2416d2d3e214fc1d38",
       "exports": [
         "NeuronState",
         "StepRequest",
@@ -450,7 +440,7 @@
     {
       "module": "intuition.policy",
       "path": "codex-rs/hepta-intuition/src/lib.rs",
-      "blobSha": "96730953c88569f74e6268c87fca0ef2c8ae23df",
+      "blobSha": "0a2932f23db60a6bbe03114c289f839cbb292c5f",
       "exports": [
         "ActionCandidate",
         "DecisionRequest",
@@ -462,7 +452,7 @@
     {
       "module": "prompt.optimizer",
       "path": "codex-rs/hepta-prompt-optimizer/src/lib.rs",
-      "blobSha": "ba8b14e770a33896ab465d5ad0152ac8d6c62d8b",
+      "blobSha": "3b97c8d141246be91fbf2c45c8843b4728bd9024",
       "exports": [
         "PromptCandidate",
         "OptimizationRequest",
@@ -484,7 +474,7 @@
     {
       "module": "intelligence.control",
       "path": "codex-rs/hepta-intelligence/src/vertical.rs",
-      "blobSha": "c9de33c4123e7a235a0b463c0d2c7ece86a3e4fc",
+      "blobSha": "cbbe43b9ff95cafa798e1df0f5ac2cabd0d908b7",
       "exports": [
         "ReadOnlyVerticalRequest",
         "ReadOnlyVerticalReceipt",
@@ -495,7 +485,7 @@
     {
       "module": "control.engineering",
       "path": "tools/hepta-engineering-control/control_engineering_v2/__init__.py",
-      "blobSha": "b9c3d6be50bb619196ff1dcf2145b676254d08aa",
+      "blobSha": "65ccf4bf6d7502385633a47b90e1e3b37745a249",
       "exports": [
         "EngineeringStore",
         "EngineeringControlProduct",

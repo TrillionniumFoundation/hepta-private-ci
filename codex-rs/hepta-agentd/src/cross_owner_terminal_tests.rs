@@ -447,9 +447,9 @@ async fn final_owner_boundary_samples_real_ms_and_micros_after_elapsed_work() {
         let result = with_owners(&f.a, &f.policy, |a, b, _, _| {
             validation::validate(
                 &request,
-                &recipient,
-                &f.policy,
-                validation::Admission {
+                validation::ValidationContext {
+                    recipient: &recipient,
+                    recipient_policy: &f.policy,
                     ledger: a,
                     evaluation_ledger: b,
                     owner: &f.owner,

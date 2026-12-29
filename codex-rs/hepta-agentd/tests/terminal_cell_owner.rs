@@ -302,8 +302,8 @@ fn durable_owner_history_and_concurrent_training_profile() {
     for (agents, pairs) in [(1, 32), (1, 128), (1, 512), (4, 128)] {
         let started = Instant::now();
         let reports = std::thread::scope(|scope| {
-            // Launch every owner before joining so the profile measures overlap.
             let mut jobs = Vec::with_capacity(agents);
+            // Start every owner before joining any of them so this remains a concurrent profile.
             for agent in 0..agents {
                 jobs.push(scope.spawn(move || {
                 let fixture=Fixture::new();let mut writer=fixture.writer_with_limit(4096);

@@ -45,6 +45,7 @@ pub(super) fn digest_selection(
         bytes.extend_from_slice(candidate.candidate_id.as_str().as_bytes());
         bytes.push(/*value*/ 0);
         bytes.extend_from_slice(candidate.candidate_digest.as_array());
+        bytes.extend_from_slice(candidate.composition_domain_digest.as_array());
         bytes.push(candidate.protocol.tag());
         bytes.extend_from_slice(candidate.risk.future_window_digest.as_array());
         bytes.extend_from_slice(&candidate.utility_delta.raw().to_le_bytes());

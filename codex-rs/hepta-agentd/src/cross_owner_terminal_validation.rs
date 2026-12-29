@@ -22,32 +22,34 @@ use crate::decision_replay_binding_payload_v1;
 use crate::shared_terminal_publication::PreparedTerminalPublicationV1;
 use crate::verify_decision_replay_bindings_v1;
 
-/// Current owner borrows and the original readings of both clocks.
-pub(super) struct Admission<'a> {
-    pub(super) ledger: &'a LedgerWriter,
-    pub(super) evaluation_ledger: &'a LedgerWriter,
-    pub(super) owner: &'a LearningArtifactOwnerService,
-    pub(super) now: u64,
-    pub(super) now_unix_micros: u64,
+/// Current recipient and owner cuts held together during synchronous validation.
+pub(super) struct ValidationContext<'a> {
+    pub recipient: &'a SharedExperienceUseV1,
+    pub recipient_policy: &'a CrossOwnerTerminalRecipientPolicyV1,
+    pub ledger: &'a LedgerWriter,
+    pub evaluation_ledger: &'a LedgerWriter,
+    pub owner: &'a LearningArtifactOwnerService,
+    pub now: u64,
+    pub now_unix_micros: u64,
 }
 
 pub(super) fn validate(
     request: &CrossOwnerTerminalReuseRequestV1,
-    recipient: &SharedExperienceUseV1,
-    recipient_policy: &CrossOwnerTerminalRecipientPolicyV1,
-    admission: Admission<'_>,
+    context: ValidationContext<'_>,
     before_use: impl FnOnce() -> Result<(), CrossOwnerTerminalReuseErrorV1>,
 ) -> Result<
     (ArtifactPublicationReceiptV1, VerifiedCurrentRegistryViewV1),
     CrossOwnerTerminalReuseErrorV1,
 > {
-    let Admission {
+    let ValidationContext {
+        recipient,
+        recipient_policy,
         ledger,
         evaluation_ledger,
         owner,
         now,
         now_unix_micros,
-    } = admission;
+    } = context;
     let training = &request.training_source;
     let artifact = request.candidate.artifact();
     let SharedExperiencePurposeV1::Replay {

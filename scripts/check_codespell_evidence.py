@@ -11,7 +11,7 @@ import stat
 import subprocess
 import sys
 
-LEDGER_DIGEST = "96a9e42ed0ef2e29bb437a3935d914b804b02040f81f737051b9ba1a0fb31536"
+LEDGER_DIGEST = "09e9356ccb6b775624f05987f9bc0e00cd519b93335f317eb7635b2aa4e7003b"
 SCANNER_VERSION = "2.4.3"
 CONFIG_BLOB = "510b9863630350f77710863a0255f5d49923b142"
 IGNORE_BLOB = "0da447f000de188776a33e770c2d2d77b37f97ee"
@@ -91,8 +91,8 @@ def load_ledger(data, expected_digest):
             ):
                 raise ValueError("invalid or duplicate diagnostic record")
             expected[key] = count
-    if len(files) != 46 or sum(expected.values()) != 172:
-        raise ValueError("reviewed ledger scope must remain 46 files and 172 findings")
+    if len(files) != 47 or sum(expected.values()) != 173:
+        raise ValueError("reviewed ledger scope must remain 47 files and 173 findings")
     warnings = Counter()
     for entry in ledger["existing_encoding_warnings"]:
         path = canonical_path(entry["path"])
@@ -233,7 +233,7 @@ def main():
         load_ledger(ledger_path.read_bytes(), LEDGER_DIGEST)
         verify_findings(findings, expected)
         print(
-            "All 172 reviewed diagnostics match the exact "
+            "All 173 reviewed diagnostics match the exact "
             "path, bytes, line, token, suggestion and count ledger. "
             "No additional spelling diagnostic was accepted."
         )

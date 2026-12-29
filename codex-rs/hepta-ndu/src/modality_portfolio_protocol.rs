@@ -178,15 +178,12 @@ fn command(current: &mut Option<SessionV1>, fields: &[&str]) -> Result<String, P
     }
 }
 
-/// Typed Encoder caller uses exactly the original joint wire/evaluator.
-pub(crate) fn choose_joint_from_encoder_v1(
-    owner: &mut SessionV1,
+/// The wire transport and typed Encoder share the original joint evaluator.
+pub(crate) fn joint_command_v1(
+    current: &mut Option<SessionV1>,
     fields: &[&str],
 ) -> Result<String, String> {
-    let mut current = Some(owner.clone());
-    let reply = joint_protocol::command(&mut current, fields).map_err(|e| e.to_string())?;
-    *owner = current.ok_or_else(|| "joint evaluator lost owner".to_string())?;
-    Ok(reply)
+    joint_protocol::command(current, fields).map_err(|error| error.to_string())
 }
 
 /// Every bounded TSV request receives an OK/ERR response. Only complete,
@@ -209,7 +206,7 @@ pub fn run(mut input: impl BufRead, mut output: impl Write) -> io::Result<()> {
             .split('\t')
             .collect::<Vec<_>>();
         let reply = if fields.get(/*index*/ 1) == Some(&"JOINT_CHOOSE_V1") {
-            joint_protocol::command(&mut current, &fields).map_err(|error| error.to_string())
+            joint_command_v1(&mut current, &fields)
         } else {
             command(&mut current, &fields).map_err(|error| error.to_string())
         };

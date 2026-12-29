@@ -37,7 +37,7 @@ def is_buildifier_input(path: Path | str) -> bool:
         or ".sky." in name
         or (
             name.startswith(("BUILD.", "WORKSPACE."))
-            and name.endswith((".bazel", ".bzl", ".sky"))
+            and Path(name).suffix.lower() not in {".md", ".txt"}
         )
     )
 

@@ -97,11 +97,11 @@ impl PlasticityRuntimeOwnerV1 {
         match &self.learning {
             PlasticityLearningOwnerV1::Dedicated(owner) => propose_agentd_plasticity_v1(
                 request,
-                &self.artifacts,
-                &owner.ledger,
-                self.owner_evidence_resolver.as_ref(),
-                &self.owner_evidence_policy,
-                crate::ParameterCommitV1 {
+                crate::AgentdPlasticityProposalContextV1 {
+                    artifacts: &self.artifacts,
+                    ledger: &owner.ledger,
+                    owner_evidence_resolver: self.owner_evidence_resolver.as_ref(),
+                    owner_evidence_policy: &self.owner_evidence_policy,
                     verifier: &owner.verifier,
                     writer: &mut self.parameter_writer,
                     anchor_store: &mut self.parameter_anchor_store,

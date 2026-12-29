@@ -54,6 +54,11 @@ fn candidate(
         candidate_id: id(name),
         candidate_digest: Digest32::of_bytes(name.as_bytes()),
         snapshot_digest: Digest32::of_bytes(b"snapshot"),
+        composition_domain_digest: if is_no_change {
+            Digest32::ZERO
+        } else {
+            Digest32::of_bytes(b"shared-output-space")
+        },
         protocol: if is_no_change {
             OutputProtocolV1::NoChange
         } else {
@@ -494,4 +499,122 @@ fn subunit_covariance_counts_against_zero_risk_budget() {
     let receipt =
         select_output_portfolio_v1(&context, &constraints, &candidates).expect("bounded selection");
     assert_eq!(receipt.disposition, OutputPortfolioDispositionV1::NoChange);
+}
+
+#[test]
+fn incompatible_generation_protocols_cannot_share_one_allocation() {
+    let mut text = candidate("text", 80, 0, false);
+    text.weight_cap = q(40);
+    let mut flow = candidate("flow", 70, 0, false);
+    flow.protocol = OutputProtocolV1::LatentFlow;
+    let receipt = select_output_portfolio_v1(
+        &context(3),
+        &budget(3),
+        &[candidate("baseline", 0, 0, true), flow, text],
+    )
+    .expect("protocol-specific advisory selection");
+    assert_eq!(
+        receipt.disposition,
+        OutputPortfolioDispositionV1::AdvisorySelection
+    );
+    assert!(
+        receipt
+            .allocations
+            .iter()
+            .any(|item| item.candidate_id == id("text"))
+    );
+    assert!(
+        receipt
+            .allocations
+            .iter()
+            .any(|item| item.candidate_id == id("baseline"))
+    );
+    assert!(
+        !receipt
+            .allocations
+            .iter()
+            .any(|item| item.candidate_id == id("flow"))
+    );
+}
+
+#[test]
+fn incompatible_composition_domains_cannot_be_blended() {
+    let mut first = candidate("first", 80, 0, false);
+    first.weight_cap = q(40);
+    let mut different_space = candidate("different-space", 70, 0, false);
+    different_space.composition_domain_digest = Digest32::of_bytes(b"other-tokenizer");
+    let receipt = select_output_portfolio_v1(
+        &context(3),
+        &budget(3),
+        &[candidate("baseline", 0, 0, true), first, different_space],
+    )
+    .expect("domain-aware advisory routing");
+    assert!(
+        receipt
+            .allocations
+            .iter()
+            .any(|item| item.candidate_id == id("first"))
+    );
+    assert!(
+        !receipt
+            .allocations
+            .iter()
+            .any(|item| item.candidate_id == id("different-space"))
+    );
+    assert!(
+        receipt
+            .allocations
+            .iter()
+            .any(|item| item.candidate_id == id("baseline"))
+    );
+}
+
+#[test]
+fn missing_composition_domain_is_rejected() {
+    let mut unbound = candidate("unbound", 70, 0, false);
+    unbound.composition_domain_digest = Digest32::ZERO;
+    let error = select_output_portfolio_v1(
+        &context(2),
+        &budget(2),
+        &[candidate("baseline", 0, 0, true), unbound],
+    )
+    .expect_err("output geometry must be committed");
+    assert_eq!(
+        error,
+        NduError::InvalidSolverReceipt("composition domain digest")
+    );
+}
+
+#[test]
+fn masked_diffusion_unmask_plan_must_be_atomic() {
+    let mut masked = candidate("unmask", 90, 0, false);
+    masked.protocol = OutputProtocolV1::MaskedDiffusion;
+    masked.weight_cap = q(50);
+    let error = select_output_portfolio_v1(
+        &context(2),
+        &budget(2),
+        &[candidate("baseline", 0, 0, true), masked],
+    )
+    .expect_err("discrete unmasking cannot be fractionally mixed");
+    assert_eq!(
+        error,
+        NduError::InvalidSolverReceipt("whole-candidate weight cap")
+    );
+}
+
+#[test]
+fn selection_receipt_binds_the_composition_domain() {
+    let mut candidates = [
+        candidate("baseline", 0, 0, true),
+        candidate("direction", 80, 0, false),
+    ];
+    let context = context(candidates.len());
+    let budget = budget(1);
+    let first = select_output_portfolio_v1(&context, &budget, &candidates)
+        .expect("first composition domain");
+    candidates[1].composition_domain_digest = Digest32::of_bytes(b"different-output-space");
+    let second = select_output_portfolio_v1(&context, &budget, &candidates)
+        .expect("second composition domain");
+    assert_eq!(first.allocations, second.allocations);
+    assert_ne!(first.selection_digest, second.selection_digest);
 }

@@ -45,10 +45,12 @@ mod objective_runtime;
 mod observed_text_ingress;
 mod plasticity_anchor_journal;
 mod plasticity_host;
+mod plasticity_host_context;
 mod plasticity_learning_producer;
 mod plasticity_owner_evidence;
 mod plasticity_process_bootstrap;
 mod plasticity_runtime;
+mod plasticity_submission_client;
 mod production_writer_host;
 mod prompt_runtime;
 mod qualification_writer;
@@ -282,6 +284,7 @@ pub use plasticity_host::resolve_agentd_plasticity_owner_evidence_set_v1;
 pub use plasticity_host::resume_agentd_plasticity_writer_v1;
 pub use plasticity_host::rollover_agentd_plasticity_writer_v1;
 pub use plasticity_host::verify_agentd_plasticity_owner_evidence_v1;
+pub use plasticity_host_context::AgentdPlasticityProposalContextV1;
 pub use plasticity_owner_evidence::ConcretePlasticityOwnerEvidenceResolverV1;
 pub use plasticity_owner_evidence::PlasticityArtifactOwnerBindingV1;
 pub use plasticity_owner_evidence::PlasticityDynamicOwnerEvidenceResolverV1;
@@ -297,6 +300,7 @@ pub use plasticity_runtime::PlasticityRuntimeHandleV1;
 pub use plasticity_runtime::PlasticityRuntimeOwnerV1;
 pub use plasticity_runtime::PlasticitySubmissionV1;
 pub use plasticity_runtime::plasticity_runtime_channel_v1;
+pub use plasticity_submission_client::AgentdPlasticitySubmissionClientV1;
 pub use production_writer_host::AgentdFinalUseGrantProvider;
 pub use production_writer_host::AgentdProductionOperationRuntimeConfig;
 pub use production_writer_host::AgentdProductionWriterHost;
@@ -329,6 +333,9 @@ pub use shared_terminal_source_binding::DecisionReplayBindingV1;
 pub use shared_terminal_source_binding::SignedDecisionReplayBindingV1;
 pub use shared_terminal_source_binding::decision_replay_binding_payload_v1;
 pub use shared_terminal_source_binding::verify_decision_replay_bindings_v1;
+
+#[cfg(test)]
+mod native_terminal_owners_test_support;
 
 mod native_shadow_execution;
 mod shadow_execution;
