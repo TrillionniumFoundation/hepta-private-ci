@@ -5374,6 +5374,25 @@
       "role": "current_opt_in_production",
       "source_git_blob": "fe61893f99e9f98a27d55c1748899a84b5060a6b",
       "source_sha256": "587ea7c4761ce43af35c1a05bdc189de97fbf1cbb1157b9ab4dcbb0583ebc6b1"
+    },
+    {
+      "module": "example_validation",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/example_validation.hepta",
+      "source_revision": "80db30335be388630d15b9023d731e25880f7198",
+      "source_sha256": "90783b39b9ee4941f9f7e4894362b61da2da5f45db60c77141523517ca6f8ade",
+      "source_git_blob": "8c2e6c9afd2cb97cfe8fe2cde149df5edc50b23c",
+      "production_link_sites": [
+        "codex-rs/execpolicy/build.rs"
+      ],
+      "production_entry": "PolicyParser::parse -> PolicyBuilder::validate_pending_examples_from; complete ordered group/rule/negative/positive/diagnostic continuation. Rust retains the actual callbacks, strings, errors, locations, host bindings and ownership effects.",
+      "raw_abi_gate": "test_example_validation_abi.py",
+      "abi_contract": "hia/example_validation.buffer_contract.json",
+      "authored_from_revision": "420e98c3489953b872611d8cf148cf1f9fa24676",
+      "historical_qualification_transferred": false
     }
   ],
   "platform_components": [
