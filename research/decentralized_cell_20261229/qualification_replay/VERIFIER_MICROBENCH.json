@@ -1,0 +1,26 @@
+{
+  "scope": "synthetic arithmetic microbenchmark only; original study not imported or replayed",
+  "python": "3.12.16",
+  "timings": [
+    {
+      "variant": "rational_stakes",
+      "mock_prefixes": 1024,
+      "seconds": 0.048886700002185535,
+      "linear_48_by_8192_seconds": 18.772492800839245
+    },
+    {
+      "variant": "binary64_stakes",
+      "mock_prefixes": 1024,
+      "seconds": 0.05684828300582012,
+      "linear_48_by_8192_seconds": 21.829740674234927
+    },
+    {
+      "variant": "rounded_binary64_products",
+      "mock_prefixes": 1024,
+      "seconds": 0.09940077899955213,
+      "linear_48_by_8192_seconds": 38.16989913582802
+    }
+  ],
+  "linear_extrapolation_is_not_cloud_runtime_measurement": true,
+  "excludes_replay_IO_and_recording": true
+}

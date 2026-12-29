@@ -1,0 +1,74 @@
+{
+  "schema": "hepta.qualification-replay-freeze.v1",
+  "date": "2026-12-29",
+  "original_study_commit": "8bab0eae0c975322ba5e0313734268f72fa3f01b",
+  "replay_request_id": "ce99-cell-qualification-replay-20261229-v1",
+  "stage": "reviewed_and_frozen_before_execution",
+  "reviewed_files": [
+    {
+      "path": "research/decentralized_cell_20261229/qualification_replay/PROTOCOL.md",
+      "sha256": "9bd56b35413f7ed21482354aa6b16f301d75c5889a6dd0e278f6b91de4f1f2ab",
+      "bytes": 12025,
+      "git_oid": "7dd55ddf106d1720534312cc2ab6891fad206067"
+    },
+    {
+      "path": "research/decentralized_cell_20261229/qualification_replay/replay_observer.py",
+      "sha256": "6ba44280a085ac84a6f92b55b415cdc7c94302a2dbf8a2b8b97c96c21fd9bb3a",
+      "bytes": 12313,
+      "git_oid": "aa49da9dee9021725ba1fe0d03f79b68dfea33e4"
+    },
+    {
+      "path": "research/decentralized_cell_20261229/qualification_replay/interval_verify.py",
+      "sha256": "d7405b65528f4b36558e6fa933b2d0f89198ab4556dc1b4ca461ba363f123702",
+      "bytes": 15296,
+      "git_oid": "cc3890ad855eed4444d1c226c39c3d16b0360dfb"
+    },
+    {
+      "path": "research/decentralized_cell_20261229/qualification_replay/test_interval_verify.py",
+      "sha256": "6a580d926eea363548631116eb9ba5e7b591120094ce9345146b3d2a52828669",
+      "bytes": 4638,
+      "git_oid": "1d3f9e5fefa413412f0b236989b9f24520214c67"
+    },
+    {
+      "path": "research/decentralized_cell_20261229/qualification_replay/build_cloud_wrapper.py",
+      "sha256": "a24d7429fba0b400daf6a2b936c2b5dda9328100efb53325bb91ec109de64610",
+      "bytes": 6874,
+      "git_oid": "fde68047f6c230537afa09f3be7a0251d39dc4c4"
+    },
+    {
+      "path": "research/decentralized_cell_20261229/qualification_replay/UNIT_CHECKS.txt",
+      "sha256": "64c33a0b27cf07b79297c9f8081eb3c6e7582d2d06431ce4b4301f6ba70b1a3d",
+      "bytes": 1280,
+      "git_oid": "32c60b1cf554e692b89c35e7120bf249e949c604"
+    },
+    {
+      "path": "research/decentralized_cell_20261229/qualification_replay/REVIEW_READY.json",
+      "sha256": "5bc24522af0e2d3f08c041b0cfd091a13f46a809f30c2938d46db633c21a3b12",
+      "bytes": 1388,
+      "git_oid": "11646513ca654889c2f507be004c2e67553d071f"
+    },
+    {
+      "path": "research/decentralized_cell_20261229/qualification_replay/VERIFIER_MICROBENCH.json",
+      "sha256": "41b45ed946dab121783a203a6d4ce7caad8d33b24668270379616b06d8944514",
+      "bytes": 770,
+      "git_oid": "ba8965c8be850f4823ace40f052d320cd46bf70c"
+    }
+  ],
+  "root_review": [
+    "observer invokes original hash-pinned qualify and returns its unchanged decision",
+    "all fixed candidate worlds and original fields retained, with bit-exact comparison",
+    "directed Decimal arithmetic uses exact observed dyadic gains and nonnegative product bounds",
+    "all prefixes and first-crossing requirements checked; ambiguity and mismatches retained",
+    "wrapper preserves failed results and does not allocate a new risk campaign"
+  ],
+  "independent_unit_checks": {
+    "count": 8,
+    "result": "passed",
+    "source": "UNIT_CHECKS.txt"
+  },
+  "replay_executed_at_freeze": false,
+  "new_independent_worlds": 0,
+  "new_alpha": 0,
+  "production_adoption": false,
+  "not_a_claim_of_original_historical_array_recovery": true
+}
