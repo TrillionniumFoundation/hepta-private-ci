@@ -1,0 +1,38 @@
+{
+  "schema": "hepta.hcsn.condition.flow.plan.1",
+  "purpose": "Replay every frozen continuous conditional decision and aligned integer comparison through the same upstream CPU HCSN renewal scan and implicit finite NDU law.",
+  "prior_ref": "fb4bb534f9fbb6f133a0f092e74ce516e75b2cb7",
+  "model_ref": "1466940fc26191200410096cf40a2a9f9c02e963",
+  "versions": "Require original source bytes for policy, bridge, replay, model and config. Record the executing interpreter and libraries. Different receipt environments cannot establish different physical hosts.",
+  "rows": {
+    "cold": 61,
+    "warm": 148,
+    "slsqp": 148,
+    "late_only": 244,
+    "raw": 244,
+    "refined": 148,
+    "cold_12": 148,
+    "warm_12": 148,
+    "slsqp_12": 148,
+    "late_only_12": 148,
+    "raw_12": 148,
+    "refined_12": 148,
+    "cold_24": 148,
+    "warm_24": 148,
+    "slsqp_24": 148,
+    "late_only_24": 148,
+    "raw_24": 148,
+    "refined_24": 148
+  },
+  "order": "Contexts are 24 original train, 36 previously seen development, one known regression. For cold use one copy of 61. For raw and late_only repeat all 61 in each of four seeds 291201..291204. For warm, slsqp, refined and each quantized group use four seeds of the last 37. Cold integer duplicates do not increase independent cases.",
+  "comparisons": "For all 2769 rows compare actual early and final output with closed form, actual U/Z/late U with PolicyBatch and full 20D Torch/implicit gradient with policy derivatives. Derive roots only from actual outputs. Compare all four raw and refined seeds over 37 contexts with all older physical records. Compare newly rounded values to both sealed old and new integer tables. Check the saved cold utility and Z.",
+  "gradients": "Each batch objective sums disjoint per-row surrogates with stopped weights from independently solved actual NDU roots. Derivatives for all 2769 rows. In addition reuse original autograd_checks on the first seed known point in each continuous group (cold has no seed), with four predeclared feasible directions. Record all six gradient/FD checks.",
+  "limits": "Per OLD_PROTOCOL.json. Strict output <2e-12, U/Z and late U <5e-11, full gradients <1e-9, directional difference <2e-7, flow diagnostics <2e-13. No adjustment for failures.",
+  "resources": {
+    "gpu": false,
+    "cpu_threads": 1,
+    "address_space_bytes": 2147483648,
+    "timeout_seconds": 120
+  },
+  "scope": "No training or updates, no novel data, no control of a deployed Cell, no RSI generalization claim. Preserve failed numerical results and transport diagnostics."
+}
