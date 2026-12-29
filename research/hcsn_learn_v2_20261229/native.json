@@ -1,0 +1,77 @@
+{
+  "all_library_tests": true,
+  "authority": false,
+  "build_command": [
+    "cargo",
+    "test",
+    "-p",
+    "codex-hepta-neuron",
+    "--lib",
+    "--offline",
+    "-j",
+    "1",
+    "--no-run"
+  ],
+  "build_seconds": 39.641,
+  "cleanup": true,
+  "deployment": false,
+  "elapsed_seconds": 142.969,
+  "exact_cases": {
+    "cell_journal::tests::temporal::v2::learner::causal_credit_arms_and_observed_zero_feedback": [
+      "Q61-TRACE 1 0 1 0 86400000000 0 0",
+      "Q61-TRACE 1 1 1 0 86400000000 266879977 0",
+      "Q61-TRACE 1 2 1 0 86400000000 218894937133 1",
+      "Q61-ARM Routed 4194304 -8144",
+      "Q61-ARM Shuffled -4194304 8144",
+      "Q61-ARM Scalar 0 0",
+      "Q61-ARM NoEligibility 0 0",
+      "Q61-TRACE 1 0 0 0 86400000000 0 0",
+      "Q61-TRACE 1 1 0 0 86400000000 266879977 0",
+      "Q61-TRACE 1 2 0 0 86400000000 266879951 0"
+    ],
+    "cell_journal::tests::temporal::v2::learner::cold_selector_recovery_and_terminal_withdrawal": [
+      "Q61-RESTORED 1 4 0 239925077204 1",
+      "Q61-COLD 86400000000 4194304 86358059693 true true 5 3"
+    ],
+    "cell_journal::tests::temporal::v2::learner::reject_pending_stale_history_and_every_payload_byte": [
+      "Q61-TRACE 1 0 1 0 86400000000 0 0",
+      "Q61-TRACE 1 1 1 0 86400000000 266879977 0",
+      "Q61-TRACE 1 2 1 0 86400000000 218894937133 1",
+      "Q61-TRACE 1 0 1 0 86400000000 0 0",
+      "Q61-TRACE 1 1 1 0 86400000000 266879977 0",
+      "Q61-TRACE 1 2 1 0 86400000000 218894937133 1"
+    ],
+    "cell_journal::tests::temporal::v2::learner::two_roles_two_successions_exact_states_and_reversible_selection": [
+      "Q61-TRACE 1 0 1 0 86400000000 0 0",
+      "Q61-TRACE 1 1 1 0 86400000000 266879977 0",
+      "Q61-TRACE 1 2 1 0 86400000000 218894937133 1",
+      "Q61-TRACE 2 0 1 4194304 86358059693 0 0",
+      "Q61-TRACE 2 1 1 4194304 86358059693 267009589 0",
+      "Q61-TRACE 2 2 1 4194304 86358059693 219001244755 1",
+      "Q61-TRACE 3 0 1 7340032 86326604290 0 0",
+      "Q61-TRACE 3 1 1 7340032 86326604290 267106881 0",
+      "Q61-TRACE 3 2 1 7340032 86326604290 219081043698 1",
+      "Q61-TRACE 1 0 1 0 86400000000 0 0",
+      "Q61-TRACE 1 1 1 0 86400000000 266879977 0",
+      "Q61-TRACE 1 2 1 0 86400000000 218894937133 1",
+      "Q61-TRACE 2 0 1 4194304 86358059693 0 0",
+      "Q61-TRACE 2 1 1 4194304 86358059693 267009589 0",
+      "Q61-TRACE 2 2 1 4194304 86358059693 219001244755 1",
+      "Q61-TRACE 3 0 1 7340032 86326604290 0 0",
+      "Q61-TRACE 3 1 1 7340032 86326604290 267106881 0",
+      "Q61-TRACE 3 2 1 7340032 86326604290 219081043698 1"
+    ]
+  },
+  "listed": 351,
+  "lock": "385c32cedc0dae1a7e26528bda4dee580f1c06a2c8e757d616a7ac3815db4a3d",
+  "manifest": "16583f2baae80b6dcb1610d9dd7a894b8dc8dc706296e466a852283e55c7be0a",
+  "max_child_rss_kib": 591172,
+  "names_sha256": "fd7ce4a069135eb2a4b359d1d5318278dc1715530f4a511ffbd7181d4d9972c3",
+  "patch": "3a1e88e0dc86ca322f816b63856033a721d319e7a5a8d33fd5f3312b23ef4d80",
+  "production": false,
+  "revision": "26686f182825bc04f05d9030b76ac55ed90c1e3a",
+  "rust": "rustc 1.95.0 (59807616e 2026-04-14)",
+  "source": "33347eb1a0d556c506beccd7407302696f3bac38448d191783223325d2b04f80",
+  "tree": "44a22f59a391b19979ca0616adfacf2082f176237c5932ef4c95410c299ac96d",
+  "warnings": 0
+}

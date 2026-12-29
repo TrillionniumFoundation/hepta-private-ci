@@ -1,0 +1,1625 @@
+diff --git a/codex-rs/hepta-neuron/src/cell_cold.rs b/codex-rs/hepta-neuron/src/cell_cold.rs
+new file mode 100644
+--- /dev/null
++++ b/codex-rs/hepta-neuron/src/cell_cold.rs
+@@ -0,0 +1,205 @@
++//! Isolated test. The controller outlives the workers and retains the exact
++//! fixture pins. This is neither a production publisher nor a power-loss test.
++use super::*;
++use pretty_assertions::assert_eq;
++use std::mem::ManuallyDrop;
++use std::path::Path;
++use std::process::{Command, Stdio};
++use std::io::{Read, Write};
++
++const WORKER: &str = "HEPTA_INT01_COLD_TEST_ONLY";
++
++fn source() -> Vec<Part> {
++    (0..7).map(|i| config(i, 1, 0, d("parent"))).collect()
++}
++
++fn identity(base: &Path, old: bool) -> Digest32 {
++    let mut ids = vec![];
++    for key in ["typed", "witness"] {
++        ids.push(Digest32::of_bytes(&checked(std::fs::read(base.join(key)))));
++    }
++    if old {
++        for i in 0..7 {
++            let data = checked(std::fs::read(base.join(format!("cold-{i}"))));
++            assert_eq!(data.len(), 8);
++            ids.push(Digest32::of_bytes(&data));
++        }
++    }
++    hash_words(if old {b"source"} else {b"target"}, &ids)
++}
++
++fn files(path: &Path, name: &str) -> ManuallyDrop<Fixture> {
++    // One temporary test directory belongs to the controller. Workers never
++    // recursively delete it. Only the original Fixture in the controller can.
++    let dir = path.join(name);
++    assert!(dir.is_dir() && !dir.is_symlink());
++    ManuallyDrop::new(Fixture(dir))
++}
++
++fn create_source(path: &Path) {
++    let parent = files(path, "source");
++    let parts = source();
++    let mut j = checked(connect(&parent, parts.clone()));
++    let mut m = BiasPort { value: 0, calls: 0 };
++    for (i, p) in parts.iter().enumerate() {
++        observe(&mut j, p, i, &mut m);
++    }
++    assert_eq!(m.calls, 7);
++    for (i, p) in parts.iter().enumerate() {
++        let approved = checked(prepare_preview(&j, p, i, false));
++        let mut f = parent.file(&format!("cold-{i}"));
++        checked(f.write_all(&approved.bytes));
++        checked(f.sync_all());
++    }
++}
++
++fn reconstruct(path: &Path, old: Digest32, withdrawn: bool)
++-> Result<(Vec<Part>, Vec<i64>), CellExecutionError> {
++    let parent = files(path, "source");
++    if withdrawn || identity(&parent.0, true) != old {
++        return Err(CellExecutionError::StaleSource);
++    }
++    let parts = source();
++    let j = connect(&parent, parts.clone())?;
++    let mut next = vec![];
++    let mut values = vec![];
++    for (i, p) in parts.iter().enumerate() {
++        let seal = prepare_preview(&j, p, i, withdrawn)?;
++        let data = checked(std::fs::read(parent.0.join(format!("cold-{i}"))));
++        let child = preview(&j, p, i, &seal, &data, withdrawn)?;
++        assert_eq!(child.definition.runtime.weights_digest, Digest32::of_bytes(&data));
++        next.push(child);
++        values.push(i64::from_le_bytes(checked(data.try_into())));
++    }
++    drop(j);
++    assert_eq!(identity(&parent.0, true), old);
++    Ok((next, values))
++}
++
++fn restore(path: &Path, old: Digest32, new: Digest32, create_target: bool, withdrawn: bool)
++-> Result<(), CellExecutionError> {
++    let (table, values) = reconstruct(path, old, withdrawn)?;
++    let child = files(path, "target");
++    if create_target {
++        if new != Digest32::ZERO || checked(std::fs::read_dir(&child.0)).next().is_some() {
++            return Err(CellExecutionError::OperationConflict);
++        }
++    } else if new == Digest32::ZERO || identity(&child.0, false) != new {
++        return Err(CellExecutionError::StaleSource);
++    }
++    let mut j = connect(&child, table.clone())?;
++    for (i, p) in table.iter().enumerate() {
++        let mut m = BiasPort {value: values[i], calls: 0};
++        assert_eq!(j.snapshot(&p.scope)?.revision, if create_target {0} else {1});
++        let observed = observe(&mut j, p, i, &mut m);
++        assert_eq!(m.calls, if create_target {1} else {0});
++        assert!(!observed.authority.grants_any());
++        assert_eq!(observed.representation.prediction_q24[0], values[i]);
++        assert_eq!(observed.checkpoint_before, Digest32::ZERO);
++        let actual = j.witnessed_checkpoint(
++            &p.scope, &observed.operation_id, observed.semantic_request_digest,
++        )?;
++        assert_eq!(actual.receipt, observed);
++        assert_eq!(actual.partition_snapshot.revision, 1);
++        let cp = actual.partition_snapshot.checkpoint;
++        assert!(cp.is_some());
++        assert_eq!(matches!(cp, Some(CellMixedCheckpointV1::Temporal(_))), temporal(i));
++    }
++    drop(j);
++    if !create_target {
++        assert_eq!(identity(&child.0, false), new);
++    }
++    Ok(())
++}
++
++fn dispatch() {
++    let here = checked(std::env::current_dir());
++    assert_eq!(here.parent(), Some(checked(std::env::temp_dir().canonicalize()).as_path()));
++    assert!(here.file_name().unwrap().to_string_lossy().starts_with("hepta-cell-journal-"));
++    let mut msg = [0u8; 65];
++    checked(std::io::stdin().read_exact(&mut msg));
++    let old = Digest32::from_array(checked(msg[1..33].try_into()));
++    let new = Digest32::from_array(checked(msg[33..].try_into()));
++    match msg[0] {
++        1 => create_source(&here),
++        2 => checked(restore(&here, old, new, true, false)),
++        3 => checked(restore(&here, old, new, false, false)),
++        4 | 5 => assert_eq!(
++            restore(&here, old, new, false, msg[0] == 5), Err(CellExecutionError::StaleSource)
++        ),
++        6 => assert_eq!(
++            restore(&here, old, new, true, false), Err(CellExecutionError::OperationConflict)
++        ),
++        _ => panic!("unknown exercise"),
++    }
++    println!("checked-worker-{}", msg[0]);
++}
++
++fn run(path: &Path, phase: u8, old: Digest32, new: Digest32) {
++    let module = checked(module_path!().split_once("::").ok_or("missing module")).1;
++    let case = format!("{module}::rebuild_mixed_successor_in_independent_processes");
++    let mut proc = checked(Command::new(checked(std::env::current_exe()))
++        .args(["--exact", &case, "--test-threads=1", "--nocapture"])
++        .current_dir(path)
++        .env(WORKER, "1")
++        .stdin(Stdio::piped())
++        .stdout(Stdio::piped())
++        .stderr(Stdio::piped())
++        .spawn());
++    let mut port = proc.stdin.take().unwrap();
++    checked(port.write_all(&[phase]));
++    checked(port.write_all(old.as_array()));
++    checked(port.write_all(new.as_array()));
++    drop(port);
++    let start = std::time::Instant::now();
++    while checked(proc.try_wait()).is_none() {
++        if start.elapsed().as_secs() >= 15 {
++            let _ = proc.kill();
++            let _ = proc.wait();
++            panic!("fixture worker timed out");
++        }
++        std::thread::sleep(std::time::Duration::from_millis(5));
++    }
++    let out = checked(proc.wait_with_output());
++    let text = String::from_utf8_lossy(&out.stdout);
++    assert!(out.status.success(), "{text} {}", String::from_utf8_lossy(&out.stderr));
++    assert!(text.contains(&format!("checked-worker-{phase}")));
++    assert!(text.contains("test result: ok. 1 passed; 0 failed"));
++}
++
++#[test]
++fn rebuild_mixed_successor_in_independent_processes() {
++    if std::env::var_os(WORKER).is_some() {
++        return dispatch();
++    }
++    let lab = Fixture::new();
++    let old_dir = lab.0.join("source");
++    let new_dir = lab.0.join("target");
++    checked(std::fs::create_dir(&old_dir));
++    checked(std::fs::create_dir(&new_dir));
++    let zero = Digest32::ZERO;
++    // Validate both handoffs in the controller before allowing another worker.
++    run(&lab.0, 1, zero, zero);
++    let old = identity(&old_dir, true);
++    checked(reconstruct(&lab.0, old, false));
++    run(&lab.0, 2, old, zero);
++    let new = identity(&new_dir, false);
++    checked(restore(&lab.0, old, new, false, false));
++    run(&lab.0, 3, old, new);
++    run(&lab.0, 4, new, old);
++    run(&lab.0, 4, old, zero);
++    run(&lab.0, 5, old, new);
++    run(&lab.0, 6, old, zero);
++    let payload = old_dir.join("cold-1");
++    let original = checked(std::fs::read(&payload));
++    let mut altered = original.clone();
++    altered[0] ^= 1;
++    checked(std::fs::write(&payload, &altered));
++    run(&lab.0, 4, old, new);
++    assert_eq!(checked(std::fs::read(&payload)), altered);
++    checked(std::fs::write(&payload, original));
++    // Restore the fixture and require the original pair to replay again.
++    run(&lab.0, 3, old, new);
++    assert_eq!(old, identity(&old_dir, true));
++    assert_eq!(new, identity(&new_dir, false));
++}
+diff --git a/codex-rs/hepta-neuron/src/cell_journal_readback.rs b/codex-rs/hepta-neuron/src/cell_journal_readback.rs
+--- a/codex-rs/hepta-neuron/src/cell_journal_readback.rs
++++ b/codex-rs/hepta-neuron/src/cell_journal_readback.rs
+@@ -22,14 +22,14 @@
+ 
+ /// An immutable observation of the state at the original witness's head.
+ /// Neither the view nor returned data authorizes inference or mutation.
+-pub struct CellOwnerJournalReadbackV1<W: AnchorWitnessStore> {
++pub struct CellOwnerJournalReadbackV1<W: AnchorWitnessStore, K: crate::CellKernelV1 = crate::SparseConfig> {
+     _file: LockedFile,
+-    owner: CellPartitionOwnerV1,
++    owner: CellPartitionOwnerV1<K>,
+     witness: W,
+     head: JournalAnchor,
+ }
+ 
+-impl<W: AnchorWitnessStore> CellOwnerJournalReadbackV1<W> {
++impl<W: AnchorWitnessStore, K: crate::CellKernelV1> CellOwnerJournalReadbackV1<W, K> {
+     /// Open an existing regular file with an authenticated, independent witness
+     /// supplied by its host. A shared lock excludes the journal writer. Empty
+     /// journals and incomplete or unwitnessed tails require the original owner;
+@@ -37,7 +37,7 @@
+     pub fn open(
+         file: File,
+         witness: W,
+-        specs: Vec<CellJournalPartitionV1>,
++        specs: Vec<CellJournalPartitionV1<K>>,
+         max_records: usize,
+     ) -> Result<Self, CellExecutionError> {
+         check_journal_limits(&specs, max_records)?;
+@@ -62,7 +62,7 @@
+         Ok(readback)
+     }
+ 
+-    pub fn snapshot(&self, scope: &CellScopeV1) -> Result<CellOwnerSnapshotV1, CellExecutionError> {
++    pub fn snapshot(&self, scope: &CellScopeV1) -> Result<CellOwnerSnapshotV1<K>, CellExecutionError> {
+         let snapshot = self.owner.snapshot(scope)?;
+         self.require_current()?;
+         Ok(snapshot)
+@@ -84,7 +84,7 @@
+     pub fn pending_inference(
+         &self,
+         scope: &CellScopeV1,
+-    ) -> Result<Option<CellInferenceAdmissionV1>, CellExecutionError> {
++    ) -> Result<Option<CellInferenceAdmissionV1<K>>, CellExecutionError> {
+         let pending = self.owner.pending_inference(scope)?;
+         self.require_current()?;
+         Ok(pending)
+diff --git a/codex-rs/hepta-neuron/src/cell_mixed_journal_tests.rs b/codex-rs/hepta-neuron/src/cell_mixed_journal_tests.rs
+--- a/codex-rs/hepta-neuron/src/cell_mixed_journal_tests.rs
++++ b/codex-rs/hepta-neuron/src/cell_mixed_journal_tests.rs
+@@ -288,3 +288,6 @@
+     }
+     assert_eq!((control.sparse.executions, control.trace.calls), (1, 1));
+ }
++
++#[path = "cell_next_snapshot.rs"]
++mod next_snapshot;
+diff --git a/codex-rs/hepta-neuron/src/cell_next_snapshot.rs b/codex-rs/hepta-neuron/src/cell_next_snapshot.rs
+new file mode 100644
+--- /dev/null
++++ b/codex-rs/hepta-neuron/src/cell_next_snapshot.rs
+@@ -0,0 +1,426 @@
++//! Test-only successor rehearsal. The real CJ03 owner, typed role and inference interfaces are
++//! used with a deterministic scalar prediction head. No adoption, publisher, or external effects.
++use super::*;
++use codex_hepta_types::{CellUpdateModeV1, Generation};
++use pretty_assertions::assert_eq;
++use std::io::{Read, Write};
++
++type Ledger = CellOwnerJournalV1<FileAnchorWitnessStore, Bound>;
++type Part = CellJournalPartitionV1<Bound>;
++
++fn generation(n: u64) -> Generation {
++    checked(Generation::new(n))
++}
++
++#[derive(Debug, Clone, Eq, PartialEq)]
++struct Seal {
++    request: CellUpdateRequestV1,
++    candidate: CellUpdateCandidateV1,
++    source: CellWitnessedCheckpointV1<Bound>,
++    bytes: [u8; 8],
++}
++
++fn hash_words(domain: &[u8], ids: &[Digest32]) -> Digest32 {
++    let mut data = domain.to_vec();
++    for value in ids {
++        data.extend_from_slice(value.as_array());
++    }
++    Digest32::of_bytes(&data)
++}
++
++fn scalar(value: i64) -> Digest32 {
++    Digest32::of_bytes(&value.to_le_bytes())
++}
++
++fn head(value: i64) -> Digest32 {
++    hash_words(b"cell-test-predict-bias", &[scalar(value)])
++}
++
++fn manifest(value: i64) -> Digest32 {
++    hash_words(b"cell-test-model", &[scalar(value), head(value)])
++}
++
++fn config(i: usize, version: u64, value: i64, lineage: Digest32) -> Part {
++    let mut scope = scope_of(i);
++    if version == 2 {
++        scope.run_id = id("shadow-run");
++    }
++    let mut b = if temporal(i) {
++        let mut t = temporal_definition();
++        t.runtime.encoder_digest = d("trace-input");
++        t.into_mixed()
++    } else {
++        definition().into_mixed()
++    };
++    b.cell_id = scope.cell_id.clone();
++    let v = generation(version);
++    let hash = match &mut b.native {
++        CellMixedKernelV1::Sparse(s) => {
++            s.model_digest = head(value);
++            s.generation = v;
++            checked(s.digest())
++        }
++        CellMixedKernelV1::Temporal(t) => {
++            t.model_digest = head(value);
++            t.generation = v;
++            checked(t.digest())
++        }
++        CellMixedKernelV1::TemporalV2(t) => {
++            t.model_digest = head(value);
++            t.generation = v;
++            checked(t.digest())
++        }
++    };
++    b.runtime.native_config_digest = hash;
++    b.runtime.model_manifest_digest = manifest(value);
++    b.runtime.head_digest = head(value);
++    b.runtime.weights_digest = scalar(value);
++    b.runtime.generation = v;
++    b.runtime.calibration.generation = v;
++    b.bundle_digest = hash_words(b"cell-test-bundle", &[hash, manifest(value), lineage, scope.digest()]);
++    let (mut descriptor, metric) = super::super::super::roles::describe(&b, SLOTS[i].1);
++    descriptor.scope_digest = scope.digest();
++    descriptor.lineage_digest = lineage;
++    Part {
++        definition: checked(b.bind_role(SLOTS[i].0, &scope, descriptor, metric)),
++        scope,
++        source_frontier: d("frontier"),
++        writer_epoch: version,
++    }
++}
++
++struct BiasPort {
++    value: i64,
++    calls: usize,
++}
++
++impl NeuronInferenceControlPort for BiasPort {
++    fn execute_feature(
++        &mut self, r: &NeuronFeatureRequestV1,
++    ) -> Result<NeuronFeatureReceiptV1, NeuronModelError> {
++        if r.weights_digest != scalar(self.value) || r.head_digest != head(self.value)
++            || !matches!(r.expected_output_width, 2 | 5) || r.feature_vector_q24.len() != 2
++        {
++            return Err(NeuronModelError::Rejected);
++        }
++        self.calls += 1;
++        let mut drive = vec![0; r.expected_output_width];
++        drive[..2].copy_from_slice(&r.feature_vector_q24);
++        let mut prediction = vec![0; drive.len()];
++        prediction[0] = self.value;
++        build_neuron_feature_receipt_v1(
++            r,
++            NeuronModelRuntimeTupleV1 {
++                model_id: r.model_id.clone(),
++                model_manifest_digest: manifest(self.value),
++                weights_digest: scalar(self.value),
++                tokenizer_digest: d("tokenizer"),
++                preprocessor_digest: d("preprocessor"),
++                quantization_digest: d("quantization"),
++                runtime_digest: d("runtime"),
++                device_digest: d("device"),
++            },
++            NeuronFeatureObservationV1 {
++                encoder_digest: r.encoder_digest,
++                head_digest: r.head_digest,
++                drive_q24: drive,
++                prediction_q24: prediction,
++                observed_memory_bytes: 4096,
++                transient_allocation_bytes: 4096,
++                queue_age_micros: 3,
++                latency_micros: 20,
++                status: NeuronFeatureTerminalStatusV1::Succeeded,
++            },
++        ).map_err(|_| NeuronModelError::Rejected)
++    }
++}
++
++fn connect(f: &Fixture, specs: Vec<Part>) -> Result<Ledger, CellExecutionError> {
++    Ledger::open(f.file("typed"), f.witness(), specs, 64)
++}
++
++fn event(i: usize, p: &Part) -> CellStepInputV1 {
++    let mut s = step(i, "observed", 10, true);
++    s.scope = p.scope.clone();
++    s
++}
++
++fn observe(j: &mut Ledger, p: &Part, i: usize, m: &mut BiasPort) -> CellDecisionReceiptV1 {
++    let e = BothEncoders { trace: TraceEncoder(Cell::new(0)) };
++    let a = CellRoleEncoderV1(&e);
++    match checked(enter_cell_step(&p.definition, j, &a, event(i, p), 10)) {
++        CellStepEntryV1::Replayed(r) => *r,
++        CellStepEntryV1::Ready(s) => {
++            let inferred = checked(infer_cell(*s, j, m, 11));
++            let z = checked(decide_cell(inferred, 12));
++            checked(commit_cell_step(j, z, 13))
++        }
++    }
++}
++
++// The two local fixture values are the original drive and prediction, not an independent outcome.
++// A one-coordinate midpoint is used only to exercise actual parameter transport and consumption.
++struct Midpoint {
++    from: i64,
++    drive: i64,
++    value: Option<i64>,
++}
++
++impl CellUpdatePortV1 for Midpoint {
++    fn propose(&mut self, r: &CellUpdateRequestV1) -> Result<CellUpdateOutcomeV1, CellExecutionError> {
++        self.value = Some((self.from + self.drive) / 2);
++        let b = self.value.ok_or(CellExecutionError::InvalidInput)?;
++        if self.from == b {
++            return Ok(CellUpdateOutcomeV1::NoUpdate);
++        }
++        Ok(CellUpdateOutcomeV1::Candidate(Box::new(CellUpdateCandidateV1 {
++            proposal_id: r.proposal_id.clone(),
++            base_bundle_digest: r.base_bundle_digest,
++            dataset_digest: r.dataset_digest,
++            credit_profile_digest: r.credit_profile_digest,
++            trainable_mask_digest: r.trainable_mask_digest,
++            candidate_generation: r.candidate_generation,
++            candidate_artifact_digest: scalar(b),
++            changed_parameters: vec![id("prediction-bias-0")],
++            executed_steps: 1,
++            // These fields describe the fixture port's accounting, not a benchmark.
++            elapsed_micros: 0,
++            peak_working_bytes: 24,
++            authority: AuthorityPosture::DENY_ALL,
++        })))
++    }
++}
++
++fn prepare_preview(
++    j: &Ledger, p: &Part, i: usize, withdrawn: bool,
++) -> Result<Seal, CellExecutionError> {
++    if withdrawn || p != &config(i, 1, 0, d("parent"))
++        || p.definition.native.role().capability_profile.update_mode != CellUpdateModeV1::OutcomeProposal
++    {
++        return Err(CellExecutionError::StaleSource);
++    }
++    let e = event(i, p);
++    let op = canonical_cell_step_request_digest_v1(&p.definition, &e)?;
++    let src = j.witnessed_checkpoint(&p.scope, &e.operation_id, op)?;
++    let snapshot = &src.partition_snapshot;
++    if snapshot.definition_digest != p.definition.semantic_digest()? || snapshot.writer_epoch != p.writer_epoch
++        || src.receipt.authority.grants_any() || src.receipt.deadline_exceeded
++    {
++        return Err(CellExecutionError::CommitConflict);
++    }
++    let sample = &src.receipt.representation;
++    sample.validate()?;
++    let mut pair = sample.drive_q24[0].to_le_bytes().to_vec();
++    pair.extend_from_slice(&sample.prediction_q24[0].to_le_bytes());
++    let dataset = hash_words(b"cell-test-observation", &[
++        Digest32::of_bytes(&pair), op, snapshot.definition_digest, snapshot.source_frontier,
++        src.journal_header_digest, src.shared_frame_anchor.checkpoint_digest,
++        src.receipt.checkpoint_after, src.receipt.model_output_digest,
++    ]);
++    let key = id("prediction-bias-0");
++    let mut mask = b"hepta.cell.trainable-mask.v1".to_vec();
++    mask.extend_from_slice(&(key.as_str().len() as u32).to_be_bytes());
++    mask.extend_from_slice(key.as_str().as_bytes());
++    let r = CellUpdateRequestV1 {
++        proposal_id: id(&format!("shadow-{i}")),
++        scope: p.scope.clone(),
++        base_bundle_digest: p.definition.bundle_digest,
++        source_frontier: p.source_frontier,
++        dataset_digest: dataset,
++        dataset_bytes: pair.len() as u64,
++        credit_profile_digest: d("exercise-only"),
++        trainable_mask_digest: Digest32::of_bytes(&mask),
++        trainable_parameters: vec![key],
++        from_generation: generation(1),
++        candidate_generation: generation(2),
++        budget: CellUpdateBudgetV1 {
++            maximum_dataset_bytes: 16,
++            maximum_steps: 1,
++            maximum_elapsed_micros: 1000,
++            maximum_working_bytes: 1024,
++        },
++    };
++    let mut learner = Midpoint {
++        from: sample.prediction_q24[0], drive: sample.drive_q24[0], value: None,
++    };
++    let outcome = propose_cell_update(&p.definition, j, &mut learner, &r)?;
++    let CellUpdateOutcomeV1::Candidate(c) = outcome else {
++        return Err(CellExecutionError::InvalidInput);
++    };
++    let bytes = learner.value.ok_or(CellExecutionError::InvalidInput)?.to_le_bytes();
++    if c.candidate_artifact_digest != Digest32::of_bytes(&bytes)
++        || src != j.witnessed_checkpoint(&p.scope, &e.operation_id, op)?
++    {
++        return Err(CellExecutionError::CommitConflict);
++    }
++    Ok(Seal {request: r, candidate: *c, source: src, bytes})
++}
++
++fn preview(
++    j: &Ledger, p: &Part, i: usize, old: &Seal, payload: &[u8], withdrawn: bool,
++) -> Result<Part, CellExecutionError> {
++    let regenerated = prepare_preview(j, p, i, withdrawn)?;
++    if regenerated != *old || payload != regenerated.bytes.as_slice() {
++        return Err(CellExecutionError::OperationConflict);
++    }
++    let generation_link = hash_words(b"cell-test-cold-state", &[
++        old.request.dataset_digest, old.candidate.candidate_artifact_digest,
++        old.source.partition_snapshot.definition_digest, old.source.receipt.checkpoint_after,
++    ]);
++    Ok(config(i, 2, i64::from_le_bytes(old.bytes), generation_link))
++}
++
++#[test]
++fn mixed_ledger_history_and_seven_cold_successors_use_exact_payloads() {
++    let parent = Fixture::new();
++    let child = Fixture::new();
++    let table: Vec<_> = (0..7).map(|i| config(i, 1, 0, d("parent"))).collect();
++    let mut j = checked(connect(&parent, table.clone()));
++    let mut model = BiasPort { value: 0, calls: 0 };
++    let mut queries = Vec::new();
++    let mut snapshots = Vec::new();
++    for (i, part) in table.iter().enumerate() {
++        let receipt = observe(&mut j, part, i, &mut model);
++        let snapshot = checked(j.witnessed_checkpoint(
++            &part.scope, &receipt.operation_id, receipt.semantic_request_digest,
++        ));
++        queries.push(CellHistoricalCheckpointQueryV1 {
++            commit_frame_anchor: snapshot.shared_frame_anchor,
++            scope: part.scope.clone(), operation_id: receipt.operation_id.clone(),
++            semantic_request_digest: receipt.semantic_request_digest,
++        });
++        snapshots.push(snapshot.partition_snapshot);
++    }
++    let history = checked(j.witnessed_history(&queries));
++    for (entry, expected) in history.checkpoints.iter().zip(&snapshots) {
++        assert_eq!(&entry.partition_snapshot, expected);
++    }
++    assert_eq!(model.calls, 7);
++    let seals: Vec<_> = table.iter().enumerate().map(|(i, p)| {
++        let approved = checked(prepare_preview(&j, p, i, false));
++        let mut file = parent.file(&format!("cold-{i}"));
++        checked(file.write_all(&approved.bytes));
++        checked(file.sync_all());
++        approved
++    }).collect();
++    drop(j);
++    let parent_bytes = checked(std::fs::read(parent.0.join("typed")));
++    let witness_bytes = checked(std::fs::read(parent.0.join("witness")));
++    let readback = checked(CellOwnerJournalReadbackV1::open(
++        parent.file("typed"), parent.witness(), table.clone(), 64,
++    ));
++    for (part, snapshot) in table.iter().zip(&snapshots) {
++        assert_eq!(&checked(readback.snapshot(&part.scope)), snapshot);
++    }
++    drop(readback);
++    let j = checked(connect(&parent, table.clone()));
++    let mut shadows = vec![];
++    let mut values = vec![];
++    for (i, p) in table.iter().enumerate() {
++        let mut data = vec![];
++        checked(parent.file(&format!("cold-{i}")).read_to_end(&mut data));
++        let old = &seals[i];
++        assert_eq!(old, &checked(prepare_preview(&j, p, i, false)));
++        let next = checked(preview(&j, p, i, old, &data, false));
++        assert_ne!(p.definition.bundle_digest, next.definition.bundle_digest);
++        assert_ne!(p.definition.native.role().lineage_digest, next.definition.native.role().lineage_digest);
++        assert_eq!(p.definition.state_schema_digest, next.definition.state_schema_digest);
++        assert_eq!(next.definition.runtime.generation, generation(2));
++        assert_eq!(next.definition.runtime.weights_digest, Digest32::of_bytes(&data));
++        let value = i64::from_le_bytes(checked(data.try_into()));
++        assert_eq!(value, old.source.receipt.representation.drive_q24[0] / 2);
++        assert_ne!(value, 0);
++        values.push(value);
++        shadows.push(next);
++    }
++    assert_eq!(checked(std::fs::read(parent.0.join("typed"))), parent_bytes);
++    assert_eq!(checked(std::fs::read(parent.0.join("witness"))), witness_bytes);
++    drop(j);
++    assert!(connect(&parent, shadows.clone()).is_err());
++    let mut s = checked(connect(&child, shadows.clone()));
++    let mut results = vec![];
++    for (i, p) in shadows.iter().enumerate() {
++        let before = checked(s.snapshot(&p.scope));
++        assert_eq!(before.revision, 0);
++        assert!(before.checkpoint.is_none());
++        let mut m = BiasPort { value: values[i], calls: 0 };
++        let result = observe(&mut s, p, i, &mut m);
++        assert_eq!(m.calls, 1);
++        assert_eq!(result.checkpoint_before, Digest32::ZERO);
++        assert!(!result.authority.grants_any());
++        assert_eq!(result.representation.prediction_q24[0], values[i]);
++        let after = checked(s.snapshot(&p.scope));
++        assert_eq!(after.revision, 1);
++        assert_eq!(matches!(after.checkpoint, Some(CellMixedCheckpointV1::Temporal(_))),temporal(i));
++        results.push(result);
++    }
++    drop(s);
++    assert!(connect(&child, table.clone()).is_err());
++    let mut restored = checked(connect(&child, shadows.clone()));
++    for (i, p) in shadows.iter().enumerate() {
++        let mut m = BiasPort { value: 0, calls: 0 };
++        assert_eq!(observe(&mut restored, p, i, &mut m), results[i]);
++        assert_eq!(m.calls, 0);
++    }
++    drop(restored);
++    let j = checked(connect(&parent, table.clone()));
++    for (i, p) in table.iter().enumerate() {
++        assert_eq!(checked(j.snapshot(&p.scope)), snapshots[i]);
++    }
++    assert_eq!(checked(std::fs::read(parent.0.join("typed"))), parent_bytes);
++    assert_eq!(checked(std::fs::read(parent.0.join("witness"))), witness_bytes);
++}
++
++#[test]
++fn withdraw_payload_drift_stale_source_and_pending_reject_both_kernels() {
++    for i in 0..2 {
++        let f = Fixture::new();
++        let p = config(i, 1, 0, d("parent"));
++        let mut j = checked(connect(&f, vec![p.clone()]));
++        let mut m = BiasPort { value: 0, calls: 0 };
++        assert!(prepare_preview(&j, &p, i, false).is_err());
++        observe(&mut j, &p, i, &mut m);
++        let seal = checked(prepare_preview(&j, &p, i, false));
++        let b = seal.bytes;
++        let old = checked(std::fs::read(f.0.join("typed")));
++        assert!(preview(&j, &p, i, &seal, &b, true).is_err());
++        assert!(preview(&j, &p, i, &seal, &b[..7], false).is_err());
++        let mut changed = b;
++        changed[0] ^= 1;
++        assert!(preview(&j, &p, i, &seal, &changed, false).is_err());
++        let mut drift = seal.clone();
++        drift.request.candidate_generation = generation(3);
++        assert!(preview(&j, &p, i, &drift, &b, false).is_err());
++        drift = seal.clone();
++        drift.candidate.candidate_artifact_digest = d("other");
++        assert!(preview(&j, &p, i, &drift, &b, false).is_err());
++        drift = seal.clone();
++        drift.source.partition_snapshot.writer_epoch = 2;
++        assert!(preview(&j, &p, i, &drift, &b, false).is_err());
++        let mut wrong = p.clone();
++        wrong.definition.bundle_digest = d("different");
++        assert!(preview(&j, &wrong, i, &seal, &b, false).is_err());
++        assert_eq!(old, checked(std::fs::read(f.0.join("typed"))));
++        checked(j.reset_at_frontier(&p.scope, d("changed"), 2));
++        drop(j);
++        let j = checked(connect(&f, vec![p.clone()]));
++        assert!(checked(j.snapshot(&p.scope)).checkpoint.is_none());
++        assert!(preview(&j, &p, i, &seal, &b, false).is_err());
++        let f2 = Fixture::new();
++        let mut j2 = checked(connect(&f2, vec![p.clone()]));
++        observe(&mut j2, &p, i, &mut m);
++        let prior = checked(prepare_preview(&j2, &p, i, false));
++        let adapter = BothEncoders { trace: TraceEncoder(Cell::new(0)) };
++        let s = checked(prepare_cell_step(
++            &p.definition, &j2, &CellRoleEncoderV1(&adapter), step(i, "pending", 30, false), 30,
++        ));
++        let _inferred = checked(infer_cell(s, &mut j2, &mut m, 31));
++        drop(j2);
++        let j2 = checked(connect(&f2, vec![p.clone()]));
++        assert!(checked(j2.pending_inference(&p.scope)).is_some());
++        assert!(preview(&j2, &p, i, &prior, &prior.bytes, false).is_err());
++    }
++}
++
++#[path = "cell_cold.rs"]
++mod cold;
+diff --git a/codex-rs/hepta-neuron/src/cell_temporal_v2_journal_tests.rs b/codex-rs/hepta-neuron/src/cell_temporal_v2_journal_tests.rs
+--- a/codex-rs/hepta-neuron/src/cell_temporal_v2_journal_tests.rs
++++ b/codex-rs/hepta-neuron/src/cell_temporal_v2_journal_tests.rs
+@@ -248,3 +248,6 @@
+ 
+ #[path = "cell_temporal_v2_mixed_tests.rs"]
+ mod mixed;
++
++#[path = "q61_learning_tests.rs"]
++mod learner;
+diff --git a/codex-rs/hepta-neuron/src/cell_update.rs b/codex-rs/hepta-neuron/src/cell_update.rs
+--- a/codex-rs/hepta-neuron/src/cell_update.rs
++++ b/codex-rs/hepta-neuron/src/cell_update.rs
+@@ -65,9 +65,9 @@
+     ) -> Result<CellUpdateOutcomeV1, CellExecutionError>;
+ }
+ 
+-pub fn propose_cell_update(
+-    definition: &CellDefinitionV1,
+-    owner: &impl CellStateOwnerV1,
++pub fn propose_cell_update<K: crate::CellKernelV1>(
++    definition: &CellDefinitionV1<K>,
++    owner: &impl CellStateOwnerV1<K>,
+     learner: &mut impl CellUpdatePortV1,
+     request: &CellUpdateRequestV1,
+ ) -> Result<CellUpdateOutcomeV1, CellExecutionError> {
+diff --git a/codex-rs/hepta-neuron/src/lib.rs b/codex-rs/hepta-neuron/src/lib.rs
+--- a/codex-rs/hepta-neuron/src/lib.rs
++++ b/codex-rs/hepta-neuron/src/lib.rs
+@@ -32,6 +32,7 @@
+ mod cell_test_support;
+ mod cell_types;
+ mod cell_update;
++pub mod q61_learning;
+ mod continuous_time;
+ mod deletion;
+ mod hcsn_pen_phase;
+diff --git a/codex-rs/hepta-neuron/src/q61_learning.rs b/codex-rs/hepta-neuron/src/q61_learning.rs
+new file mode 100644
+--- /dev/null
++++ b/codex-rs/hepta-neuron/src/q61_learning.rs
+@@ -0,0 +1,414 @@
++//! Restricted offline two-coordinate TemporalTrace V2 learner.
++//! Caller authenticates the journal, the training designation and the current
++//! selector pin. No authority, deployment, calibration or observer is provided.
++use crate::{
++    AnchorWitnessStore, CellCheckpointV1, CellDefinitionV1, CellExecutionError as Error,
++    CellFamilyV1, CellHistoricalCheckpointQueryV1 as Query, CellJournalPartitionV1,
++    CellOwnerJournalV1, CellRoleKernelV1, CellUpdateBudgetV1, CellUpdateCandidateV1,
++    CellUpdateOutcomeV1, CellUpdatePortV1, CellUpdateRequestV1, FrozenTemporalCreditProposalV1,
++    ParameterGroupMapV1, PlasticityTrustRegionV1, TemporalCreditArmV1 as Arm,
++    TemporalCreditContractV1, TemporalEligibilityActionV1, TemporalFeedbackV1,
++    TemporalSplitV1, TemporalTraceConfigV2, accumulate_frozen_temporal_credit_q24,
++    propose_cell_update,
++};
++use codex_hepta_types::{
++    AuthorityPosture, CellRoleV1, CellUpdateModeV1, Digest32, Generation, StableId,
++};
++
++const Q: i64 = 1 << 24;
++const LIMIT: u64 = 86_400_000_000;
++pub type Role = CellRoleKernelV1<TemporalTraceConfigV2>;
++pub type Part = CellJournalPartitionV1<Role>;
++type Owner<W> = CellOwnerJournalV1<W, Role>;
++
++fn join(domain: &[u8], ids: &[Digest32]) -> Digest32 {
++    let mut bytes = domain.to_vec();
++    for d in ids {
++        bytes.extend_from_slice(d.as_array());
++    }
++    Digest32::of_bytes(&bytes)
++}
++
++fn named(text: &str) -> Result<StableId, Error> {
++    StableId::new(text).map_err(|_| Error::InvalidInput)
++}
++
++#[derive(Clone, Copy, Debug, Eq, PartialEq)]
++pub struct Weights {
++    pub bias_q24: i64,
++    pub tau_us: u64,
++}
++
++impl Weights {
++    pub fn bytes(self) -> [u8;16] {
++        let mut out = [0;16];
++        out[..8].copy_from_slice(&self.bias_q24.to_le_bytes());
++        out[8..].copy_from_slice(&self.tau_us.to_le_bytes());
++        out
++    }
++
++    /// Decode the exact selected payload. No scalar comes from an expected value.
++    pub fn read(raw:&[u8],identity:Digest32)->Result<Self,Error> {
++        if raw.len()!=16 || Digest32::of_bytes(raw)!=identity {
++            return Err(Error::IncompatibleBundle);
++        }
++        let w=Self {
++            bias_q24:i64::from_le_bytes(raw[..8].try_into().map_err(|_|Error::InvalidInput)?),
++            tau_us:u64::from_le_bytes(raw[8..].try_into().map_err(|_|Error::InvalidInput)?),
++        };
++        if !(-Q..=Q).contains(&w.bias_q24) || !(1..=LIMIT).contains(&w.tau_us) {
++            return Err(Error::InvalidInput);
++        }
++        Ok(w)
++    }
++
++    pub fn id(self) -> Digest32 { Digest32::of_bytes(&self.bytes()) }
++
++    pub fn head(self) -> Digest32 {
++        join(b"q61-local-bias-and-tau/1", &[self.id()])
++    }
++
++    pub fn manifest(self) -> Digest32 {
++        join(b"q61-local-manifest/1", &[self.head(), self.id()])
++    }
++
++    fn native(self, normalization_digest: Digest32, generation: Generation)
++        -> Result<TemporalTraceConfigV2, Error>
++    {
++        if !(-Q..=Q).contains(&self.bias_q24) || !(1..=LIMIT).contains(&self.tau_us) {
++            return Err(Error::InvalidDefinition);
++        }
++        Ok(TemporalTraceConfigV2 {
++            model_digest:self.head(), normalization_digest, generation,
++            width:2, time_constant_micros:self.tau_us,
++        })
++    }
++
++    fn bind(self, p: &Part) -> Result<(), Error> {
++        let d = &p.definition;
++        let r = &d.runtime;
++        let role = d.native.role();
++        let cfg = self.native(r.normalization_digest, r.generation)?;
++        if r.weights_digest != self.id() || r.head_digest != self.head()
++            || r.model_manifest_digest != self.manifest() || r.native_config_digest != cfg.digest()?
++            || r.state_width != 2 || role.scope_digest != p.scope.digest()
++            || role.authority.grants_any() || role.capability_profile.authority.grants_any()
++            || role.capability_profile.update_mode != CellUpdateModeV1::OutcomeProposal
++            || !matches!((d.native.family(), role.role),
++                (CellFamilyV1::Prediction,CellRoleV1::Predictor)
++                | (CellFamilyV1::Memory,CellRoleV1::MemoryRead))
++        {
++            return Err(Error::IncompatibleBundle);
++        }
++        d.semantic_digest()?;
++        Ok(())
++    }
++}
++
++/// A is the locally committed prediction. B is the next local observation
++/// and must still be the journal tip. Future or evaluation pairs are rejected.
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct Pair {
++    pub commits: [Query;2],
++    pub split: TemporalSplitV1,
++}
++
++fn key(row: usize) -> Result<StableId,Error> {
++    named(if row == 0 {"prediction-bias-0"} else {"trace-tau-us"})
++}
++
++fn evidence<W: AnchorWitnessStore>(
++    owner: &mut Owner<W>, p: &Part, old: Weights, pair: &Pair, arm: Arm,
++) -> Result<FrozenTemporalCreditProposalV1,Error> {
++    old.bind(p)?;
++    let [a,b] = &pair.commits;
++    if pair.split != TemporalSplitV1::Training || a.scope != p.scope || b.scope != p.scope
++        || a.operation_id == b.operation_id || a.commit_frame_anchor.sequence >= b.commit_frame_anchor.sequence
++    {
++        return Err(Error::InvalidInput);
++    }
++    let tip = owner.witnessed_checkpoint(&p.scope, &b.operation_id, b.semantic_request_digest)?;
++    if tip.shared_frame_anchor != b.commit_frame_anchor { return Err(Error::StaleSource); }
++    let audit = owner.witnessed_history(&pair.commits)?;
++    let [first,second] = audit.checkpoints.as_slice() else {return Err(Error::InvalidInput)};
++    if audit.observed_current_head != tip.shared_frame_anchor
++        || audit.journal_header_digest != tip.journal_header_digest
++        || second.partition_snapshot != tip.partition_snapshot || second.receipt != tip.receipt
++        || first.receipt.checkpoint_after != second.receipt.checkpoint_before
++    {
++        return Err(Error::CommitConflict);
++    }
++    for entry in [first,second] {
++        let s = &entry.partition_snapshot;
++        let r = &entry.receipt;
++        if s.scope != p.scope || s.writer_epoch != p.writer_epoch
++            || s.source_frontier != p.source_frontier
++            || s.definition_digest != p.definition.semantic_digest()?
++            || r.scope != p.scope || r.source_frontier != p.source_frontier
++            || r.bundle_digest != p.definition.bundle_digest || r.authority.grants_any()
++            || r.deadline_exceeded || r.representation.drive_q24.len() != 2
++            || r.representation.prediction_q24.as_slice() != [old.bias_q24,0]
++            || s.checkpoint.as_ref().map(CellCheckpointV1::digest) != Some(r.checkpoint_after)
++        {
++            return Err(Error::StaleSource);
++        }
++        r.representation.validate()?;
++    }
++    let ca=first.partition_snapshot.checkpoint.as_ref().ok_or(Error::CommitConflict)?;
++    let cb=second.partition_snapshot.checkpoint.as_ref().ok_or(Error::CommitConflict)?;
++    if ca.sequence().checked_add(1) != Some(cb.sequence())
++        || ca.monotonic_micros() >= cb.monotonic_micros()
++    {
++        return Err(Error::OperationConflict);
++    }
++    // Prescribed sensitivity probe. One Q24 LSB maps to a unit eligibility.
++    // The fractional part would be lost if the projected Q24 were persisted.
++    let fine = ((ca.trace_q61()[0] % (1_i128<<37))/(1_i128<<13)) as i64;
++    let residual = (second.receipt.representation.drive_q24[0] - old.bias_q24).clamp(-Q,Q);
++    let source = join(b"q61-local-action/1",&[
++        audit.journal_header_digest, first.commit_frame_anchor.checkpoint_digest,
++        first.receipt.operation_digest, first.receipt.semantic_request_digest,
++        first.receipt.model_output_digest, first.receipt.checkpoint_after,
++    ]);
++    let feedback = join(b"q61-local-feedback/1",&[
++        source, second.commit_frame_anchor.checkpoint_digest,
++        second.receipt.operation_digest, second.receipt.semantic_request_digest,
++        second.receipt.model_output_digest, second.receipt.checkpoint_after,
++    ]);
++    let contract=TemporalCreditContractV1 {
++        owner_scope_digest:p.scope.digest(), model_digest:old.manifest(),
++        generation:p.definition.runtime.generation.get(), cutoff_sequence:cb.sequence(),
++        maximum_feedback_lag:1, decay_q24:Q/2,
++        trust_region:PlasticityTrustRegionV1 {
++            learning_rate_q24:Q/2, maximum_group_delta_q24:Q/4, maximum_global_l1_q24:Q/2,
++        },
++    };
++    let action=TemporalEligibilityActionV1 {
++        action_id:a.operation_id.clone(), owner_scope_digest:contract.owner_scope_digest,
++        model_digest:contract.model_digest, source_receipt_digest:source,
++        action_checkpoint_digest:ca.digest(), generation:contract.generation,
++        sequence:ca.sequence(), split:pair.split, eligibility_q24:vec![Q,fine],
++    };
++    let outcome=TemporalFeedbackV1 {
++        action_id:a.operation_id.clone(), owner_scope_digest:contract.owner_scope_digest,
++        model_digest:contract.model_digest, source_receipt_digest:source,
++        action_checkpoint_digest:ca.digest(), feedback_receipt_digest:feedback,
++        generation:contract.generation, available_sequence:cb.sequence(), split:pair.split,
++        modulator_q24:vec![residual,-residual],
++    };
++    let groups = [
++        ParameterGroupMapV1 {
++            group_id:key(0)?, eligibility_projection_q24:vec![Q,0],
++            modulator_projection_q24:vec![Q,0],
++        },
++        ParameterGroupMapV1 {
++            group_id:key(1)?, eligibility_projection_q24:vec![0,Q],
++            modulator_projection_q24:vec![0,Q],
++        },
++    ];
++    let result=accumulate_frozen_temporal_credit_q24(&[action],&[outcome],&groups,contract,arm)
++        .map_err(|_| Error::InvalidInput)?;
++    if result.authority.grants_any() || result.matched_feedback_count != 1
++        || result.unobserved_action_count != 0 || result.expired_feedback_count != 0
++        || result.group_deltas.len() != 2 || result.group_deltas[0].group_id != key(0)?
++        || result.group_deltas[1].group_id != key(1)?
++    {
++        return Err(Error::InvalidInput);
++    }
++    Ok(result)
++}
++
++/// Comparators can inspect credit. Only Routed enters the successor constructor.
++pub fn compare<W: AnchorWitnessStore>(
++    owner: &mut Owner<W>, p: &Part, old: Weights, pair: &Pair, arm: Arm,
++) -> Result<FrozenTemporalCreditProposalV1, Error> {
++    evidence(owner,p,old,pair,arm)
++}
++
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct Draft {
++    pub request: CellUpdateRequestV1,
++    pub candidate: CellUpdateCandidateV1,
++    pub previous: Weights,
++    pub next: Weights,
++    pub source: Pair,
++    pub pin: Digest32,
++}
++
++struct LocalPort {
++    old:Weights,
++    credit:FrozenTemporalCreditProposalV1,
++    artifact:Option<Weights>,
++}
++
++impl CellUpdatePortV1 for LocalPort {
++    fn propose(&mut self,r:&CellUpdateRequestV1) -> Result<CellUpdateOutcomeV1, Error> {
++        if r.credit_profile_digest != self.credit.causal_training_digest {
++            return Err(Error::StaleSource);
++        }
++        let updates=&self.credit.group_deltas;
++        let step=i128::from(self.old.tau_us)*i128::from(updates[1].delta_q24)/i128::from(Q);
++        let next=Weights {
++            bias_q24:(self.old.bias_q24+updates[0].delta_q24).clamp(-Q,Q),
++            tau_us:(i128::from(self.old.tau_us)+step).clamp(1,i128::from(LIMIT)) as u64,
++        };
++        let mut changed=vec![];
++        if self.old.bias_q24 != next.bias_q24 { changed.push(key(0)?); }
++        if self.old.tau_us != next.tau_us { changed.push(key(1)?); }
++        if changed.is_empty() { return Ok(CellUpdateOutcomeV1::NoUpdate); }
++        self.artifact=Some(next);
++        Ok(CellUpdateOutcomeV1::Candidate(Box::new(CellUpdateCandidateV1 {
++            proposal_id:r.proposal_id.clone(), base_bundle_digest:r.base_bundle_digest,
++            dataset_digest:r.dataset_digest, credit_profile_digest:r.credit_profile_digest,
++            trainable_mask_digest:r.trainable_mask_digest,
++            candidate_generation:r.candidate_generation, candidate_artifact_digest:next.id(),
++            changed_parameters:changed, executed_steps:1,
++            // Local arithmetic payload accounting only, no wall or allocator claims.
++            elapsed_micros:0, peak_working_bytes:64, authority:AuthorityPosture::DENY_ALL,
++        })))
++    }
++}
++
++pub fn propose<W: AnchorWitnessStore>(
++    owner:&mut Owner<W>, p:&Part, old:Weights, pair:&Pair,
++) -> Result<Option<Draft>, Error> {
++    let credit=evidence(owner,p,old,pair,Arm::Routed)?;
++    let params=vec![key(0)?,key(1)?];
++    let mut mask=b"hepta.cell.trainable-mask.v1".to_vec();
++    for name in &params {
++        mask.extend_from_slice(&(name.as_str().len() as u32).to_be_bytes());
++        mask.extend_from_slice(name.as_str().as_bytes());
++    }
++    let generation=p.definition.runtime.generation;
++    let next=Generation::new(generation.get().checked_add(1).ok_or(Error::InvalidInput)?)
++        .map_err(|_| Error::InvalidInput)?;
++    let request=CellUpdateRequestV1 {
++        proposal_id:pair.commits[1].operation_id.clone(), scope:p.scope.clone(),
++        base_bundle_digest:p.definition.bundle_digest, source_frontier:p.source_frontier,
++        // Declared transfer = three 32-byte digests, not the journal scan or learner heap.
++        dataset_digest:join(b"q61-local-data/1",&[
++            p.definition.semantic_digest()?,p.source_frontier,credit.causal_training_digest,
++        ]),
++        dataset_bytes:96, credit_profile_digest:credit.causal_training_digest,
++        trainable_mask_digest:Digest32::of_bytes(&mask), trainable_parameters:params,
++        from_generation:generation, candidate_generation:next,
++        budget:CellUpdateBudgetV1 {
++            maximum_dataset_bytes:96, maximum_steps:1,
++            maximum_elapsed_micros:1000, maximum_working_bytes:1024,
++        },
++    };
++    let mut port=LocalPort { old,credit,artifact:None };
++    let outcome=propose_cell_update(&p.definition,owner,&mut port,&request)?;
++    let again=evidence(owner,p,old,pair,Arm::Routed)?;
++    if again!=port.credit { return Err(Error::CommitConflict); }
++    let CellUpdateOutcomeV1::Candidate(candidate)=outcome else {return Ok(None)};
++    let payload=port.artifact.ok_or(Error::InvalidInput)?;
++    if payload.id()!=candidate.candidate_artifact_digest {return Err(Error::CommitConflict);}
++    let pin=join(b"q61-cold-checkout/1",&[
++        p.scope.digest(), p.definition.semantic_digest()?, old.id(), payload.id(),
++        request.dataset_digest,request.credit_profile_digest,request.trainable_mask_digest,
++        Digest32::of_bytes(&next.get().to_be_bytes()),
++    ]);
++    Ok(Some(Draft {request,candidate:*candidate,previous:old,next:payload,source:pair.clone(),pin}))
++}
++
++/// One candidate, one parent. A terminal withdrawal never reactivates this
++/// candidate. The latest record must be pinned by the outer controller.
++#[derive(Clone,Copy,Debug,Eq,PartialEq)]
++pub enum Phase { Staged, Selected, Withdrawn }
++
++#[derive(Clone,Copy,Debug,Eq,PartialEq)]
++pub struct Selector { pin: Digest32, phase: Phase }
++
++impl Selector {
++    pub fn new(draft:&Draft)->Self {Self {pin:draft.pin,phase:Phase::Staged}}
++    pub fn phase(&self)->Phase {self.phase}
++    pub fn bytes(&self)->[u8;33] {
++        let mut out=[0;33];
++        out[..32].copy_from_slice(self.pin.as_array());
++        out[32]=match self.phase {Phase::Staged=>0,Phase::Selected=>1,Phase::Withdrawn=>2};
++        out
++    }
++    pub fn digest(&self)->Digest32 {Digest32::of_bytes(&self.bytes())}
++    pub fn restore(data:&[u8],expected:Digest32,draft:&Draft)->Result<Self,Error> {
++        if data.len()!=33 || Digest32::of_bytes(data)!=expected
++            || &data[..32]!=draft.pin.as_array()
++        { return Err(Error::StaleSource); }
++        let phase=match data[32] {
++            0=>Phase::Staged,1=>Phase::Selected,2=>Phase::Withdrawn,
++            _=>return Err(Error::InvalidInput),
++        };
++        Ok(Self {pin:draft.pin,phase})
++    }
++    pub fn transition(&self,expected:Digest32,to:Phase)->Result<Self,Error> {
++        if self.digest()!=expected { return Err(Error::StaleSource); }
++        match (self.phase,to) {
++            (Phase::Withdrawn,Phase::Selected) | (_,Phase::Staged) => Err(Error::OperationConflict),
++            _=>Ok(Self {pin:self.pin,phase:to}),
++        }
++    }
++}
++
++/// Verify the exact source/latest decision and reconstruct the shadow child
++/// from the selected 16-byte artifact. Never migrates a mutable checkpoint.
++pub fn checkout<W: AnchorWitnessStore>(
++    owner:&mut Owner<W>, p:&Part, draft:&Draft, selector:Selector,
++    expected:Digest32, payload:&[u8],
++) -> Result<Part,Error> {
++    if selector.digest()!=expected || selector.pin!=draft.pin
++        || selector.phase!=Phase::Selected || payload!=draft.next.bytes()
++    {return Err(Error::StaleSource);}
++    if propose(owner,p,draft.previous,&draft.source)?.as_ref()!=Some(draft) {
++        return Err(Error::CommitConflict);
++    }
++    let source=&p.definition;
++    let mut scope=p.scope.clone();
++    let version=draft.request.candidate_generation;
++    scope.run_id=named(&format!("q61-shadow-{}",version.get()))?;
++    if scope==p.scope {return Err(Error::ScopeMismatch);}
++    let mut runtime=source.runtime.clone();
++    let w=Weights::read(payload,draft.candidate.candidate_artifact_digest)?;
++    let native=w.native(runtime.normalization_digest,version)?;
++    runtime.generation=version;
++    runtime.calibration.generation=version;
++    runtime.model_manifest_digest=w.manifest();
++    runtime.weights_digest=w.id();
++    runtime.head_digest=w.head();
++    runtime.native_config_digest=native.digest()?;
++    let bundle=join(b"q61-child-bundle/1",&[
++        draft.pin,selector.digest(),runtime.native_config_digest,w.manifest(),scope.digest(),
++    ]);
++    let base=CellDefinitionV1 {
++        cell_id:source.cell_id.clone(),bundle_digest:bundle,
++        state_schema_digest:source.state_schema_digest,runtime,native,
++        candidates:source.candidates.clone(),max_input_bytes:source.max_input_bytes,
++        max_queue_age_micros:source.max_queue_age_micros,max_resident_bytes:source.max_resident_bytes,
++    };
++    let mut role=source.native.role().clone();
++    role.generation=version;
++    role.scope_digest=scope.digest();
++    role.lineage_digest=draft.pin;
++    role.parameter_bundle_digest=bundle;
++    let definition=base.bind_role(source.native.family(),&scope,role,source.native.metric_profile().clone())?;
++    let next=Part {
++        scope,definition,source_frontier:p.source_frontier,
++        writer_epoch:p.writer_epoch.checked_add(1).ok_or(Error::InvalidInput)?,
++    };
++    w.bind(&next)?;
++    Ok(next)
++}
++
++
++/// An explicitly withdrawn route can identify only the original, unchanged
++/// partition. It does not undo side effects or erase the child's journal.
++pub fn rollback<W: AnchorWitnessStore>(
++    owner:&mut Owner<W>, p:&Part, draft:&Draft, selector:Selector, expected:Digest32,
++) -> Result<Part,Error> {
++    if selector.digest()!=expected || selector.pin!=draft.pin || selector.phase!=Phase::Withdrawn {
++        return Err(Error::StaleSource);
++    }
++    if propose(owner,p,draft.previous,&draft.source)?.as_ref()!=Some(draft) {
++        return Err(Error::CommitConflict);
++    }
++    Ok(p.clone())
++}
+diff --git a/codex-rs/hepta-neuron/src/q61_learning_tests.rs b/codex-rs/hepta-neuron/src/q61_learning_tests.rs
+new file mode 100644
+--- /dev/null
++++ b/codex-rs/hepta-neuron/src/q61_learning_tests.rs
+@@ -0,0 +1,465 @@
++//! Local, no-effect Q61 learning and checkout tests in the existing CJ03 fixture.
++use super::*;
++use crate::q61_learning::{self as learn, Draft, Pair, Part, Phase, Role, Selector, Weights};
++use codex_hepta_types::CellRoleV1;
++use pretty_assertions::assert_eq;
++use std::io::{Read,Write};
++use std::mem::ManuallyDrop;
++use std::path::Path;
++use std::process::{Command,Stdio};
++
++type Owner = CellOwnerJournalV1<FileAnchorWitnessStore, Role>;
++type Query = CellHistoricalCheckpointQueryV1;
++const W:Weights=Weights {bias_q24:0,tau_us:86_400_000_000};
++const NEXT:Weights=Weights {bias_q24:Q/4,tau_us:86_358_059_693};
++const THIRD:Weights=Weights {bias_q24:7*Q/16,tau_us:86_326_604_290};
++
++fn parent(family:CellFamilyV1,role:CellRoleV1)->Part {
++    let mut b=definition_v2();
++    b.native.model_digest=W.head();
++    b.runtime.weights_digest=W.id();
++    b.runtime.head_digest=W.head();
++    b.runtime.model_manifest_digest=W.manifest();
++    b.runtime.native_config_digest=checked(b.native.digest());
++    b.bundle_digest=d("research-q61-root");
++    let (typed,profile)=super::super::super::roles::describe(&b,role);
++    let scope=scope("run1");
++    Part { definition:checked(b.bind_role(family,&scope,typed,profile)),
++           scope,source_frontier:d("frontier"),writer_epoch:1 }
++}
++
++fn pred()->Part {parent(CellFamilyV1::Prediction,CellRoleV1::Predictor)}
++
++fn open_log(f:&Fixture,p:&Part)->Result<Owner,CellExecutionError> {
++    Owner::open(f.file("typed"),f.witness(),vec![p.clone()],64)
++}
++
++struct Model {w:Weights,calls:usize}
++
++impl NeuronInferenceControlPort for Model {
++    fn execute_feature(&mut self,r:&NeuronFeatureRequestV1)
++        -> Result<NeuronFeatureReceiptV1,NeuronModelError>
++    {
++        if r.weights_digest!=self.w.id() || r.head_digest!=self.w.head()
++            || r.expected_output_width!=2 || r.feature_vector_q24.len()!=2
++        {return Err(NeuronModelError::Rejected);}
++        self.calls+=1;
++        build_neuron_feature_receipt_v1(
++            r,NeuronModelRuntimeTupleV1 {
++                model_id:r.model_id.clone(),model_manifest_digest:self.w.manifest(),
++                weights_digest:self.w.id(),tokenizer_digest:d("tokenizer"),
++                preprocessor_digest:d("preprocessor"),quantization_digest:d("quantization"),
++                runtime_digest:d("runtime"),device_digest:d("device"),
++            },
++            NeuronFeatureObservationV1 {
++                encoder_digest:r.encoder_digest,head_digest:self.w.head(),
++                drive_q24:r.feature_vector_q24.clone(),prediction_q24:vec![self.w.bias_q24,0],
++                observed_memory_bytes:4096,transient_allocation_bytes:4096,
++                queue_age_micros:3,latency_micros:20,status:NeuronFeatureTerminalStatusV1::Succeeded,
++            }
++        ).map_err(|_|NeuronModelError::Rejected)
++    }
++}
++
++fn tick(p:&Part,n:usize,feedback:u8)->CellStepInputV1 {
++    let mut input=request(["start","act","outcome","after"][n],[10,20,8212,9000][n],
++                          [0,1,feedback,1][n]);
++    input.scope=p.scope.clone();
++    input
++}
++
++fn perform(j:&mut Owner,p:&Part,m:&mut Model,n:usize,feedback:u8)->CellDecisionReceiptV1 {
++    let input=tick(p,n,feedback);
++    let now=input.monotonic_micros;
++    let enc=TraceEncoderV2(Cell::new(0));
++    match checked(enter_cell_step(&p.definition,j,&CellRoleEncoderV1(&enc),input,now)) {
++        CellStepEntryV1::Replayed(r)=>{assert_eq!(enc.0.get(),0);*r},
++        CellStepEntryV1::Ready(step)=>{
++            let state=checked(infer_cell(*step,j,m,now+1));
++            let proposed=checked(decide_cell(state,now+2));
++            checked(commit_cell_step(j,proposed,now+3))
++        }
++    }
++}
++
++// Save the exact earlier commit anchor. The latest head is not a substitute.
++fn persist(f:&Fixture,name:&str,bytes:&[u8]) {
++    let mut file=checked(std::fs::OpenOptions::new().write(true).create_new(true).open(f.0.join(name)));
++    checked(file.write_all(bytes));checked(file.sync_all());
++}
++
++fn read(f:&Fixture,name:&str)->Vec<u8>{checked(std::fs::read(f.0.join(name)))}
++
++fn seal(f:&Fixture)->Digest32 {
++    let mut data=read(f,"typed");
++    data.extend(read(f,"witness"));
++    data.extend(read(f,"anchors"));
++    Digest32::of_bytes(&data)
++}
++
++fn history(f:&Fixture,p:&Part,y:u8)->Pair {
++    let bytes=read(f,"anchors");
++    assert_eq!(bytes.len(),80);
++    let query=|i:usize| {
++        let data=&bytes[40*i..40*(i+1)];
++        let event=tick(p,i+1,y);
++        Query {
++            scope:p.scope.clone(),operation_id:event.operation_id.clone(),
++            semantic_request_digest:checked(canonical_cell_step_request_digest_v1(&p.definition,&event)),
++            commit_frame_anchor:JournalAnchor {
++                sequence:u64::from_le_bytes(checked(data[..8].try_into())),
++                checkpoint_digest:Digest32::from_array(checked(data[8..].try_into())),
++            }
++        }
++    };
++    Pair {commits:[query(0),query(1)],split:TemporalSplitV1::Training}
++}
++
++fn run_trace(f:&Fixture,p:&Part,w:Weights,y:u8)->Pair {
++    let mut j=checked(open_log(f,p));
++    let initial=checked(j.snapshot(&p.scope));
++    assert_eq!(initial.revision,0);
++    assert!(initial.checkpoint.is_none());
++    let mut m=Model {w,calls:0};
++    let mut prior=Digest32::ZERO;
++    let mut anchors=vec![];
++    for k in 0..3 {
++        let receipt=perform(&mut j,p,&mut m,k,y);
++        let proof=checked(j.witnessed_checkpoint(&p.scope,&receipt.operation_id,receipt.semantic_request_digest));
++        assert_eq!(receipt.checkpoint_before,prior);
++        assert!(!receipt.authority.grants_any());
++        assert_eq!(receipt.representation.prediction_q24[0],w.bias_q24);
++        if k>0 {
++            anchors.extend_from_slice(&proof.shared_frame_anchor.sequence.to_le_bytes());
++            anchors.extend_from_slice(proof.shared_frame_anchor.checkpoint_digest.as_array());
++        }
++        let cp=proof.partition_snapshot.checkpoint.unwrap();
++        assert_eq!(cp.sequence(),k as u64+1);
++        assert_eq!(cp.monotonic_micros(),tick(p,k,y).monotonic_micros);
++        if k==1 {
++            assert_eq!(cp.trace_q24().next(),Some(0));
++            assert_eq!(cp.trace_q61()[0],if w==W {266879977} else if w==NEXT {267009589} else {267106881});
++        }
++        if k==2 && y==1 {
++            assert_eq!(cp.trace_q24().next(),Some(1));
++            assert_eq!(cp.trace_q61()[0],if w==W {218894937133} else if w==NEXT {219001244755} else {219081043698});
++        }
++        println!("Q61-TRACE {} {} {} {} {} {} {}",p.definition.runtime.generation.get(),
++            k,y,receipt.representation.prediction_q24[0],w.tau_us,cp.trace_q61()[0],cp.trace_q24().next().unwrap());
++        prior=receipt.checkpoint_after;
++        drop(j);
++        j=checked(open_log(f,p));
++        assert_eq!(checked(j.snapshot(&p.scope)).checkpoint.unwrap(),cp);
++        assert_eq!(perform(&mut j,p,&mut m,k,y),receipt);
++    }
++    assert_eq!(m.calls,3);
++    persist(f,"anchors",&anchors);
++    history(f,p,y)
++}
++
++fn get(j:&mut Owner,p:&Part,w:Weights,h:&Pair)->Draft {
++    checked(learn::propose(j,p,w,h)).unwrap()
++}
++fn selected(d:&Draft)->Selector {
++    let start=Selector::new(d);
++    checked(start.transition(start.digest(),Phase::Selected))
++}
++fn install(j:&mut Owner,p:&Part,d:&Draft)->Part {
++    let s=selected(d);
++    checked(learn::checkout(j,p,d,s,s.digest(),&d.next.bytes()))
++}
++
++fn replay(f:&Fixture,p:&Part,w:Weights) {
++    let original=seal(f);
++    let mut j=checked(open_log(f,p));
++    let mut m=Model{w,calls:0};
++    let mut receipts=vec![];
++    for i in 0..3 {
++        let r=perform(&mut j,p,&mut m,i,1);
++        assert_eq!(r.representation.prediction_q24[0],w.bias_q24);
++        receipts.push(r);
++    }
++    assert_eq!(m.calls,0);
++    let s=checked(j.snapshot(&p.scope));
++    drop(j);
++    let ro=checked(CellOwnerJournalReadbackV1::open(f.file("typed"),f.witness(),vec![p.clone()],64));
++    assert_eq!(checked(ro.snapshot(&p.scope)),s);
++    assert!(checked(ro.pending_inference(&p.scope)).is_none());
++    for r in receipts {
++        assert_eq!(checked(ro.lookup(&p.scope,&r.operation_id,r.semantic_request_digest)),Some(r));
++    }
++    assert_eq!(seal(f),original);
++}
++
++#[test]
++fn two_roles_two_successions_exact_states_and_reversible_selection() {
++    for p in [pred(),parent(CellFamilyV1::Memory,CellRoleV1::MemoryRead)] {
++        let a=Fixture::new();
++        let b=Fixture::new();
++        let c=Fixture::new();
++        let h=run_trace(&a,&p,W,1);
++        let original=seal(&a);
++        let mut j=checked(open_log(&a,&p));
++        let d=get(&mut j,&p,W,&h);
++        assert_eq!(d,get(&mut j,&p,W,&h));
++        assert_eq!(d.next,NEXT);
++        assert_eq!(d.candidate.changed_parameters,vec![id("prediction-bias-0"),id("trace-tau-us")]);
++        assert_eq!(d.candidate.candidate_generation.get(),2);
++        assert!(!d.candidate.authority.grants_any());
++        let q=install(&mut j,&p,&d);
++        assert_eq!(q,install(&mut j,&p,&d));
++        assert_eq!(q.writer_epoch,2);
++        assert_eq!(q.definition.native.role().lineage_digest,d.pin);
++        persist(&a,"stage-2",&d.next.bytes());
++        let w2=checked(Weights::read(&read(&a,"stage-2"),q.definition.runtime.weights_digest));
++        let h2=run_trace(&b,&q,w2,1);
++        let mut k=checked(open_log(&b,&q));
++        let d2=get(&mut k,&q,w2,&h2);
++        assert_eq!(d2.next,THIRD);
++        let r=install(&mut k,&q,&d2);
++        assert_eq!(r.definition.runtime.generation.get(),3);
++        persist(&b,"stage-3",&d2.next.bytes());
++        let w3=checked(Weights::read(&read(&b,"stage-3"),r.definition.runtime.weights_digest));
++        run_trace(&c,&r,w3,1);
++        let s=selected(&d2);
++        let removed=checked(s.transition(s.digest(),Phase::Withdrawn));
++        assert_eq!(checked(learn::rollback(&mut k,&q,&d2,removed,removed.digest())),q);
++        drop(k);
++        let s=selected(&d);
++        let removed=checked(s.transition(s.digest(),Phase::Withdrawn));
++        assert_eq!(checked(learn::rollback(&mut j,&p,&d,removed,removed.digest())),p);
++        drop(j);
++        assert_eq!(seal(&a),original);
++        assert!(open_log(&b,&p).is_err() && open_log(&a,&q).is_err());
++        replay(&a,&p,W);
++        replay(&b,&q,w2);
++        replay(&c,&r,w3);
++    }
++}
++
++#[test]
++fn causal_credit_arms_and_observed_zero_feedback() {
++    let p=pred();
++    let f=Fixture::new();
++    let h=run_trace(&f,&p,W,1);
++    let mut j=checked(open_log(&f,&p));
++    use TemporalCreditArmV1::*;
++    for (arm,expected) in [(Routed,[Q/4,-8144]),(Shuffled,[-Q/4,8144]),
++                           (Scalar,[0,0]),(NoEligibility,[0,0])] {
++        let credit=checked(learn::compare(&mut j,&p,W,&h,arm));
++        println!("Q61-ARM {arm:?} {} {}",credit.group_deltas[0].delta_q24,credit.group_deltas[1].delta_q24);
++        assert_eq!(credit.matched_feedback_count,1);
++        assert_eq!([credit.group_deltas[0].delta_q24,credit.group_deltas[1].delta_q24],expected);
++    }
++    let f2=Fixture::new();
++    let h2=run_trace(&f2,&p,W,0);
++    let mut k=checked(open_log(&f2,&p));
++    assert_eq!(checked(learn::propose(&mut k,&p,W,&h2)),None);
++    // Changing the eventual outcome does not alter the earlier numerical state.
++    assert_eq!(h.commits[0],h2.commits[0]);
++    assert_ne!(h.commits[1],h2.commits[1]);
++}
++
++#[test]
++fn reject_pending_stale_history_and_every_payload_byte() {
++    let p=pred();
++    let f=Fixture::new();
++    let h=run_trace(&f,&p,W,1);
++    let mut j=checked(open_log(&f,&p));
++    let d=get(&mut j,&p,W,&h);
++    let before=seal(&f);
++    let s=selected(&d);
++    let payload=d.next.bytes();
++    for i in 0..16 {
++        let mut damaged=payload;
++        damaged[i]^=1;
++        assert!(Weights::read(&damaged,d.candidate.candidate_artifact_digest).is_err());
++        assert!(learn::checkout(&mut j,&p,&d,s,s.digest(),&damaged).is_err());
++    }
++    assert!(learn::checkout(&mut j,&p,&d,s,s.digest(),&payload[..15]).is_err());
++    for i in 0..9 {
++        let mut x=d.clone();
++        match i {
++            0=>x.source.commits.swap(0,1),
++            1=>x.source.split=TemporalSplitV1::FrozenEvaluation,
++            2=>x.source.commits[0].commit_frame_anchor.checkpoint_digest=digest_drift(),
++            3=>x.source.commits[1].scope.run_id=id("wrong"),
++            4=>x.candidate.changed_parameters.clear(),
++            5=>x.request.credit_profile_digest=digest_drift(),
++            6=>x.request.candidate_generation=checked(codex_hepta_types::Generation::new(3)),
++            7=>x.previous.tau_us-=1,
++            _=>x.source.commits[1].semantic_request_digest=digest_drift(),
++        }
++        assert!(learn::checkout(&mut j,&p,&x,s,s.digest(),&payload).is_err());
++    }
++    let mut fake=p.clone();
++    fake.writer_epoch+=1;
++    assert!(learn::propose(&mut j,&fake,W,&h).is_err());
++    let removed=checked(s.transition(s.digest(),Phase::Withdrawn));
++    assert_eq!(checked(removed.transition(removed.digest(),Phase::Withdrawn)),removed);
++    assert!(removed.transition(removed.digest(),Phase::Selected).is_err());
++    assert!(s.transition(removed.digest(),Phase::Selected).is_err());
++    assert!(learn::rollback(&mut j,&p,&d,s,s.digest()).is_err());
++    assert!(learn::checkout(&mut j,&p,&d,removed,removed.digest(),&payload).is_err());
++    assert!(learn::checkout(&mut j,&p,&d,s,removed.digest(),&payload).is_err());
++    assert_eq!(before,seal(&f));
++    let enc=TraceEncoderV2(Cell::new(0));
++    let step=checked(prepare_cell_step(&p.definition,&j,&CellRoleEncoderV1(&enc),tick(&p,3,1),9000));
++    let mut model=Model{w:W,calls:0};
++    let _pending=checked(infer_cell(step,&mut j,&mut model,9001));
++    drop(j);
++    let mut j=checked(open_log(&f,&p));
++    assert!(checked(j.pending_inference(&p.scope)).is_some());
++    assert!(learn::checkout(&mut j,&p,&d,s,s.digest(),&payload).is_err());
++    let other=Fixture::new();
++    let h2=run_trace(&other,&p,W,1);
++    let mut k=checked(open_log(&other,&p));
++    let d2=get(&mut k,&p,W,&h2);
++    let sel=selected(&d2);
++    checked(k.reset_at_frontier(&p.scope,digest_drift(),2));
++    drop(k);
++    let mut k=checked(open_log(&other,&p));
++    assert!(learn::checkout(&mut k,&p,&d2,sel,sel.digest(),&d2.next.bytes()).is_err());
++}
++
++fn digest_drift()->Digest32 {d("drift")}
++
++
++const WORKER:&str="HCSN_Q61_PINNED_CJ03_TEST";
++
++fn child_fixture(dir:&Path,key:&str)->ManuallyDrop<Fixture> {
++    let f=dir.join(key);
++    assert!(f.is_dir() && !f.is_symlink());
++    ManuallyDrop::new(Fixture(f))
++}
++
++fn worker(root:&Path,phase:u8,expected:Digest32,prior:Digest32,child:Digest32) {
++    let fa=child_fixture(root,"root");
++    let fb=child_fixture(root,"shadow");
++    let p=pred();
++    if phase==1 {
++        let h=run_trace(&fa,&p,W,1);
++        let d=get(&mut checked(open_log(&fa,&p)),&p,W,&h);
++        persist(&fa,"artifact",&d.next.bytes());
++        persist(&fa,"selected",&selected(&d).bytes());
++        return;
++    }
++    assert_eq!(seal(&fa),prior);
++    let h=history(&fa,&p,1);
++    let mut j=checked(open_log(&fa,&p));
++    let d=get(&mut j,&p,W,&h);
++    let key=if phase>=5 {"withdrawn"} else {"selected"};
++    let mark=checked(Selector::restore(&read(&fa,key),expected,&d));
++    let raw=read(&fa,"artifact");
++    if phase==4 {
++        let removed=checked(mark.transition(expected,Phase::Withdrawn));
++        persist(&fa,"withdrawn",&removed.bytes());
++        assert_eq!(checked(learn::rollback(&mut j,&p,&d,removed,removed.digest())),p);
++    } else if phase==5 {
++        assert!(Selector::restore(&read(&fa,"selected"),expected,&d).is_err());
++        assert!(mark.transition(expected,Phase::Selected).is_err());
++        assert!(learn::checkout(&mut j,&p,&d,mark,expected,&raw).is_err());
++        let restored=checked(learn::rollback(&mut j,&p,&d,mark,expected));
++        assert_eq!(restored,p);
++        drop(j);
++        replay(&fa,&p,W);
++    } else {
++        let q=checked(learn::checkout(&mut j,&p,&d,mark,expected,&raw));
++        assert_eq!(q.definition.runtime.weights_digest,Digest32::of_bytes(&raw));
++        let loaded=checked(Weights::read(&raw,q.definition.runtime.weights_digest));
++        if phase==2 {
++            assert_eq!(checked(std::fs::read_dir(&fb.0)).count(),0);
++            run_trace(&fb,&q,loaded,1);
++        } else {
++            assert_eq!(phase,3);
++            replay(&fb,&q,loaded);
++        }
++    }
++    assert_eq!(seal(&fa),prior);
++    if phase>=3 {assert_eq!(seal(&fb),child);}
++}
++
++fn spawn(dir:&Path,phase:u8,expected:Digest32,prior:Digest32,child:Digest32) {
++    let name=module_path!().split_once("::").unwrap().1;
++    let case=format!("{name}::cold_selector_recovery_and_terminal_withdrawal");
++    let mut proc=checked(Command::new(checked(std::env::current_exe()))
++        .args(["--exact",&case,"--test-threads=1","--nocapture"])
++        .current_dir(dir).env(WORKER,"1")
++        .stdin(Stdio::piped()).stdout(Stdio::piped()).stderr(Stdio::piped()).spawn());
++    let mut input=proc.stdin.take().unwrap();
++    checked(input.write_all(&[phase]));
++    for id in [expected,prior,child] {checked(input.write_all(id.as_array()));}
++    drop(input);
++    let start=std::time::Instant::now();
++    while checked(proc.try_wait()).is_none() {
++        if start.elapsed().as_secs()>20 {
++            let _=proc.kill();let _=proc.wait();panic!("worker timed out");
++        }
++        std::thread::sleep(std::time::Duration::from_millis(10));
++    }
++    let out=checked(proc.wait_with_output());
++    let text=String::from_utf8_lossy(&out.stdout);
++    assert!(out.status.success(),"{text} {}",String::from_utf8_lossy(&out.stderr));
++    assert!(text.contains(&format!("checked-epoch-{phase}")));
++    assert!(text.contains("test result: ok. 1 passed; 0 failed"));
++}
++
++#[test]
++fn cold_selector_recovery_and_terminal_withdrawal() {
++    if std::env::var_os(WORKER).is_some() {
++        let cwd=checked(std::env::current_dir());
++        assert_eq!(cwd.parent(),Some(checked(std::env::temp_dir().canonicalize()).as_path()));
++        assert!(cwd.file_name().unwrap().to_string_lossy().starts_with("hepta-cell-journal-"));
++        let mut data=[0_u8;97];
++        checked(std::io::stdin().read_exact(&mut data));
++        let get=|i:usize|Digest32::from_array(checked(data[i..i+32].try_into()));
++        worker(&cwd,data[0],get(1),get(33),get(65));
++        println!("checked-epoch-{}",data[0]);
++        return;
++    }
++    let f=Fixture::new();
++    for key in ["root","shadow"] {checked(std::fs::create_dir(f.0.join(key)));}
++    let a=child_fixture(&f.0,"root");
++    let b=child_fixture(&f.0,"shadow");
++    let z=Digest32::ZERO;
++    spawn(&f.0,1,z,z,z);
++    let prior=seal(&a);
++    let p=pred();
++    let d=get(&mut checked(open_log(&a,&p)),&p,W,&history(&a,&p,1));
++    let active=selected(&d);
++    assert_eq!(active.bytes().as_slice(),read(&a,"selected").as_slice());
++    let activated=active.digest();
++    spawn(&f.0,2,activated,prior,z);
++    let changed=seal(&b);
++    assert_ne!(prior,changed);
++    spawn(&f.0,3,activated,prior,changed);
++    spawn(&f.0,4,activated,prior,changed);
++    let withdrawn=checked(active.transition(activated,Phase::Withdrawn));
++    assert_eq!(withdrawn.bytes().as_slice(),read(&a,"withdrawn").as_slice());
++    spawn(&f.0,5,withdrawn.digest(),prior,changed);
++    assert_eq!(seal(&a),prior);
++    assert_eq!(seal(&b),changed);
++    // Once child replay is sealed, let the controller send a fresh event after rollback.
++    let mut j=checked(open_log(&a,&p));
++    let restored=checked(learn::rollback(&mut j,&p,&d,withdrawn,withdrawn.digest()));
++    let parent_model=checked(Weights::read(&W.bytes(),restored.definition.runtime.weights_digest));
++    let mut m=Model{w:parent_model,calls:0};
++    let before=checked(j.snapshot(&restored.scope)).checkpoint.unwrap();
++    let after=perform(&mut j,&restored,&mut m,3,1);
++    assert_eq!(after.checkpoint_before,before.digest());
++    assert_eq!(after.representation.prediction_q24[0],W.bias_q24);
++    assert_eq!(m.calls,1);
++    assert!(learn::rollback(&mut j,&p,&d,withdrawn,withdrawn.digest()).is_err());
++    drop(j);
++    let mut j=checked(open_log(&a,&p));
++    let state=checked(j.snapshot(&restored.scope)).checkpoint.unwrap();
++    assert_eq!(state.sequence(),4);
++    assert_eq!(perform(&mut j,&restored,&mut m,3,1),after);
++    assert_eq!(m.calls,1);
++    assert_ne!(seal(&a),prior);
++    assert_eq!(seal(&b),changed);
++    println!("Q61-RESTORED {} {} {} {} {}",restored.definition.runtime.generation.get(),
++        state.sequence(),after.representation.prediction_q24[0],state.trace_q61()[0],m.calls);
++    println!("Q61-COLD {} {} {} {} {} {} {}",W.tau_us,d.next.bias_q24,d.next.tau_us,
++        prior!=changed,activated!=withdrawn.digest(),5,3);
++}
