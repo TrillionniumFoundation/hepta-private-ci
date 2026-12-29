@@ -1,0 +1,52 @@
+{
+  "schema": "hepta.ndu.strict-qualification-reuse.root-review.v1",
+  "decision": "REUSE_ORIGINAL_TWO_STRICT_REGRESSIONS_WITH_IDENTICAL_BELLMAN_DEPENDENCY_CLOSURE",
+  "reviewed_head": "c18366d73ad8e5ed848dd5d8c8b428f6d83982fe",
+  "source_blob": "d16d7f8a5e0b7533343730f5690785734bba8fd7",
+  "source_pin": {
+    "bytes": 1300167,
+    "sha256": "dc4a334a7e46b295613ac8398688993949127e777dcb5e1b9f04aa31b3a4ba5c"
+  },
+  "member_pins": {
+    "verified": 56,
+    "all_passed": true
+  },
+  "saved_checks": {
+    "passed": 233,
+    "failed": 0
+  },
+  "original_test": {
+    "job_id": "1a2bcece93a-49c7-91bc",
+    "host": "desktop",
+    "exit_code": 0,
+    "passed": 454,
+    "skipped": 1,
+    "stderr_bytes": 258547,
+    "pages": 16,
+    "output_complete": true,
+    "output_durable": true,
+    "run_count": 1
+  },
+  "direct_regressions": [
+    "op_05_cancelled_duplicate_plan_stops_at_the_original_control_boundary",
+    "op_05_oversized_duplicate_plan_stops_at_the_original_sample_limit"
+  ],
+  "scope": {
+    "bellman_crate_tree": "178eabb7c91f29794bef2131f515d2a60ceed714",
+    "local_package_closure_count": 6,
+    "peer_comparison_head": "c494bc20b96e678a66015c10c4e71e762337fe31",
+    "subsequent_root_publications": "Research, experiment and audit paths only; no Rust/package changes through reviewed_head.",
+    "new_H": 0,
+    "new_compile": 0,
+    "new_tests": 0,
+    "whole_workspace_qualification": false,
+    "new_ndu_or_neuron_qualification": false,
+    "current_host_availability_claim": false
+  },
+  "preserved_failures": [
+    "Initial FMT H1: Ruff unavailable.",
+    "Original qualification failure histories remain unchanged."
+  ],
+  "format_gate": "Original FIX and final FMT v3 H0 retained; no tests rerun after FIX/FMT.",
+  "root_review": "Read complete peer report, original test request/status, target PASS lines, page coverage, dependency joins and FMT acceptance. Verified every one of the 56 source-member byte pins. The 233 saved checks are evidence checks, not additional scientific tests."
+}
