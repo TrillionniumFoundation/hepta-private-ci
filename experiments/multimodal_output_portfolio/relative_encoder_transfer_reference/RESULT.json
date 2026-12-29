@@ -1,0 +1,97 @@
+{
+  "schema": "hepta.ndu.relative-encoder-transfer.exact-reference.v1",
+  "complete": true,
+  "counters": {
+    "models": 432,
+    "policies": 6912,
+    "rows": 176256,
+    "checks": 1184144,
+    "ops": 5172653,
+    "max_bits": 155,
+    "greedy_verified": 432,
+    "row_cases": 2475,
+    "interval_cases": 55,
+    "interval_unavailable": 20,
+    "support_unavailable": 14
+  },
+  "caps": {
+    "models": 432,
+    "policies": 6912,
+    "rows": 200000,
+    "checks": 2500000,
+    "ops": 15000000,
+    "bits": 4096,
+    "wall_ms": 45000
+  },
+  "sharp": {
+    "P": "3/4,1/4",
+    "Q": "1/4,3/4",
+    "row_factor": "9/1",
+    "mean_P": "-3/1",
+    "mean_Q": "-1/1",
+    "clock_factor": "4/1",
+    "actual_value": "-48/13",
+    "surrogate_value": "-1/1",
+    "exact_odds_factor": "36/1"
+  },
+  "tv_examples": [
+    {
+      "epsilon": "1/10",
+      "TV": "1/100",
+      "mean_P": "-69/500",
+      "mean_Q": "-22/125",
+      "odds_ratio": "21241/16491"
+    },
+    {
+      "epsilon": "1/100",
+      "TV": "1/100",
+      "mean_P": "-5199/500000",
+      "mean_Q": "-25099/500000",
+      "odds_ratio": "50067510299/10267510299"
+    },
+    {
+      "epsilon": "1/1000",
+      "TV": "1/100",
+      "mean_P": "-501999/500000000",
+      "mean_Q": "-20491999/500000000",
+      "odds_ratio": "40973711036993999/993711036993999"
+    },
+    {
+      "epsilon": "1/10000",
+      "TV": "1/100",
+      "mean_P": "-50019999/500000000000",
+      "mean_Q": "-20049019999/500000000000",
+      "odds_ratio": "40097037146039699039999/99037146039699039999"
+    },
+    {
+      "epsilon": "1/100000",
+      "TV": "1/100",
+      "mean_P": "-5000199999/500000000000000",
+      "mean_Q": "-20004900199999/500000000000000",
+      "odds_ratio": "40009700371496039969900399999/9900371496039969900399999"
+    },
+    {
+      "epsilon": "1/1000000",
+      "TV": "1/100",
+      "mean_P": "-500001999999/500000000000000000",
+      "mean_Q": "-20000490001999999/500000000000000000",
+      "odds_ratio": "40000970003714996039996990003999999/990003714996039996990003999999"
+    },
+    {
+      "epsilon": "1/10000000",
+      "TV": "1/100",
+      "mean_P": "-50000019999999/500000000000000000000",
+      "mean_Q": "-20000049000019999999/500000000000000000000",
+      "odds_ratio": "40000097000037149996039999699000039999999/99000037149996039999699000039999999"
+    },
+    {
+      "epsilon": "1/100000000",
+      "TV": "1/100",
+      "mean_P": "-5000000199999999/500000000000000000000000",
+      "mean_Q": "-20000004900000199999999/500000000000000000000000",
+      "odds_ratio": "40000009700000371499996039999969900000399999999/9900000371499996039999969900000399999999"
+    }
+  ],
+  "scope": "Finite known-law four-public-state to two-encoded-state comparisons; all16 lifted deterministic policies and full-state optimal controls. No sampling, neural training, physical-clock inference, H or deployment.",
+  "elapsed_ms": 3233
+}
