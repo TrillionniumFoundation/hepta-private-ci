@@ -185,7 +185,7 @@ pub struct DurableInferenceControl {
     poisoned: bool,
 }
 
-#[cfg(unix)]
+#[cfg(any(unix, windows))]
 impl Drop for DurableInferenceControl {
     fn drop(&mut self) {
         // A fork can temporarily retain the open file description. Release
