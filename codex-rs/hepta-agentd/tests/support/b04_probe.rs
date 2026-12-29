@@ -584,19 +584,7 @@ impl ColdPins {
         generation: u64,
         repeat: bool,
     ) -> TestResult<Option<RenewedResult>> {
-        let mut req = template.clone();
-        assert!(req.phase == ResponsePhase::Normal && generation > req.generation);
-        req.phase = if repeat {
-            ResponsePhase::FifthReplay
-        } else {
-            ResponsePhase::Fifth
-        };
-        req.generation = generation;
-        req.public_route = false;
-        req.successor = false;
-        let pin = req.worker_pin.as_mut().ok_or("missing host")?;
-        assert!(pin.fifth && pin.audit_revocation && !pin.disposable);
-        pin.trial = None;
+        let req = Self::fifth_request(template, generation, repeat)?;
         let pid = self.invoke_caller(probe, &req).await?;
         let ok = probe.root.join(format!("renewed-{pid}.json"));
         let denied = probe.root.join(format!("denied-{pid}"));
@@ -613,8 +601,68 @@ impl ColdPins {
         );
         Ok(Some(r))
     }
+
+    fn fifth_request(
+        template: &RenewedRequest,
+        generation: u64,
+        repeat: bool,
+    ) -> TestResult<RenewedRequest> {
+        let mut req = template.clone();
+        assert!(req.phase == ResponsePhase::Normal && generation > req.generation);
+        req.phase = if repeat {
+            ResponsePhase::FifthReplay
+        } else {
+            ResponsePhase::Fifth
+        };
+        req.generation = generation;
+        req.public_route = false;
+        req.successor = false;
+        let pin = req.worker_pin.as_mut().ok_or("missing host")?;
+        assert!(pin.fifth && pin.audit_revocation && !pin.disposable);
+        pin.trial = None;
+        Ok(req)
+    }
+
+    pub(super) async fn denied_fifth_replay(
+        &self,
+        probe: &Probe,
+        template: &RenewedRequest,
+        generation: u64,
+    ) -> TestResult<u32> {
+        let request = Self::fifth_request(template, generation, /*repeat*/ true)?;
+        let (pid, status) = self.caller_exit(probe, &request).await?;
+        assert!(
+            status
+                .code()
+                .is_some_and(|c| c != 0 && c != NO_CONSUMER_RECEIPT)
+        );
+        let marker = probe.root.join(format!("replay-denied-{pid}"));
+        assert_eq!(std::fs::read(marker)?, pid.to_be_bytes());
+        assert!(
+            !probe
+                .root
+                .join(format!("renewed-{pid}.json"))
+                .try_exists()?
+        );
+        Ok(pid)
+    }
+
     async fn invoke_caller(&self, probe: &Probe, request: &RenewedRequest) -> TestResult<u32> {
         let lost_receipt = request.phase == ResponsePhase::DiscardAfterTerminal;
+        let (pid, status) = self.caller_exit(probe, request).await?;
+        if lost_receipt {
+            assert_eq!(status.code(), Some(NO_CONSUMER_RECEIPT));
+        } else {
+            assert!(status.success(), "independent renewed client failed");
+        }
+        Ok(pid)
+    }
+
+    async fn caller_exit(
+        &self,
+        probe: &Probe,
+        request: &RenewedRequest,
+    ) -> TestResult<(u32, std::process::ExitStatus)> {
         let entry = if request.worker_pin.is_some() {
             "reopen::cold_host_delivery"
         } else {
@@ -622,7 +670,7 @@ impl ColdPins {
         };
         let bytes = serde_json::to_vec(&(probe, self, request))?;
         assert!(bytes.len() < 16 * 1024);
-        let pid = tokio::task::spawn_blocking(move || -> TestResult<u32> {
+        tokio::task::spawn_blocking(move || -> TestResult<(u32, std::process::ExitStatus)> {
             let mut child = Command::new(std::env::current_exe()?)
                 .args(["--ignored", "--exact", entry])
                 .stdin(Stdio::piped())
@@ -636,15 +684,9 @@ impl ColdPins {
             drop(input);
             let status = child.wait()?;
             sent?;
-            if lost_receipt {
-                assert_eq!(status.code(), Some(NO_CONSUMER_RECEIPT));
-            } else {
-                assert!(status.success(), "independent renewed client failed");
-            }
-            Ok(pid)
+            Ok((pid, status))
         })
-        .await??;
-        Ok(pid)
+        .await?
     }
 
     pub async fn consume(
@@ -863,6 +905,13 @@ async fn deliver(through_cli: bool) -> TestResult<()> {
             f.write_all(&pid.to_be_bytes())?;
             f.sync_all()?;
             return Ok(());
+        }
+        if request.phase == ResponsePhase::FifthReplay {
+            // Only ColdUse::SourceDenied reaches this branch. Keep the original failed exit.
+            let pid = std::process::id();
+            let mut f = File::create_new(probe.root.join(format!("replay-denied-{pid}")))?;
+            f.write_all(&pid.to_be_bytes())?;
+            f.sync_all()?;
         }
         return Err("renewed source unavailable".into());
     };

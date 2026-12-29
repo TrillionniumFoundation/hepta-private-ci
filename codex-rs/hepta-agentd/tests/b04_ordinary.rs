@@ -620,6 +620,33 @@ async fn ordinary_turn_executes_fifth_task_after_explicit_regrant() -> TestResul
     )
     .await
 }
+#[tokio::test(flavor = "multi_thread", worker_threads = 4)]
+#[ignore = "requires the disposable B04 owner, local receiver and pinned fixture workers"]
+async fn ordinary_turn_denies_saved_fifth_replay_after_revocation() -> TestResult<()> {
+    let mut pin = reopen::WorkerPin::with_temporary_history()?;
+    pin.inspect_after_restart = true;
+    pin.audit_revocation = true;
+    pin.fifth = true;
+    let recovered = route::Recovered::with_snapshot()?;
+    let exchange = local_task::Exchange::open()?;
+    Box::pin(run_case(
+        observed_turns::Case::Existing {
+            stage_reference: true,
+        },
+        Some(exchange),
+        /*restart_after_revoke*/ true,
+        /*cold_rebuild*/ true,
+        /*consume_renewed*/ true,
+        Some(pin),
+        RouteOptions {
+            public_route: true,
+            recovered: Some(recovered),
+            revoke_saved_fifth: true,
+        },
+    ))
+    .await
+}
+
 // Read only the disposable test agent's existing restart journal.
 // The supervisor owns all writes, including window transitions.
 fn inspect_window(agent: &fleet::AgentFixture, attempts: u64) -> TestResult<(u64, bool)> {
@@ -654,13 +681,23 @@ async fn restart_retained(
     previous: u64,
     attempt: u64,
 ) -> TestResult<u64> {
+    assert!(matches!(attempt, 1 | 2));
+    restart_checked(fleet, agent, previous, attempt).await
+}
+
+async fn restart_checked(
+    fleet: &mut fleet::FleetHarness,
+    agent: &fleet::AgentFixture,
+    previous: u64,
+    attempt: u64,
+) -> TestResult<u64> {
     let policy = codex_hepta_supervisor::SupervisorConfig::local_default();
     assert_eq!(policy.restart_max_attempts, 3);
     assert_eq!(policy.restart_window, Duration::from_secs(300));
     assert_eq!(policy.restart_backoff_base, Duration::from_millis(250));
     let window = u64::try_from(policy.restart_window.as_millis())?;
-    assert!(matches!(attempt, 1 | 2));
-    let initial = if attempt == 1 { 3 } else { 1 };
+    assert!((1..=3).contains(&attempt));
+    let initial = if attempt == 1 { 3 } else { attempt - 1 };
     let old = fleet.control_client(agent, previous)?.health().await?;
     assert!(old.ready && !old.fenced);
     let prior_peer = retained::listener_pid(agent.layout.app_server_socket()).await?;
@@ -749,6 +786,7 @@ fn run_routed(
         RouteOptions {
             public_route,
             recovered,
+            revoke_saved_fifth: false,
         },
     )
 }
@@ -757,6 +795,7 @@ fn run_routed(
 struct RouteOptions {
     public_route: bool,
     recovered: Option<route::Recovered>,
+    revoke_saved_fifth: bool,
 }
 
 async fn run_case(
@@ -771,6 +810,7 @@ async fn run_case(
     let RouteOptions {
         public_route,
         recovered,
+        revoke_saved_fifth,
     } = route;
     let (stage_reference, mut live) = match case {
         observed_turns::Case::Existing { stage_reference } => (stage_reference, None),
@@ -791,6 +831,7 @@ async fn run_case(
     let audit_revocation = worker_pin.as_ref().is_some_and(|pin| pin.audit_revocation);
     let fifth = worker_pin.as_ref().is_some_and(|p| p.fifth);
     assert!(!fifth || audit_revocation);
+    assert!(!revoke_saved_fifth || fifth);
     let (permit, gate) = tokio::sync::oneshot::channel();
     let inspect_after_restart = worker_pin
         .as_ref()
@@ -2139,6 +2180,57 @@ async fn run_case(
                         eprintln!(
                             "B04_FIFTH terminal_reopen=true unchanged=true provider_requests=5 deliveries=1 calls=8 frames=3"
                         );
+                        if revoke_saved_fifth {
+                            // Keep the completed journal. Only the local Replay owner revokes.
+                            assert_eq!(restored.policy_revision(), 5);
+                            source.revoke_shared_experience(&access, &restored).await?;
+                            drop(source);
+                            let post =
+                                restart_checked(&mut fleet, &agent, active, /*attempt*/ 3).await?;
+                            retained::check_history(
+                                &probe,
+                                agent.layout.agentd_control_socket(),
+                                plain_generation,
+                                post,
+                                &[],
+                                None,
+                            )?;
+                            // Retry the same saved request, including its original worker generation.
+                            // The child must hit source denial before consulting the journal or worker.
+                            let rejected =
+                                pins.denied_fifth_replay(&probe, &template, active).await?;
+                            assert_ne!(rejected, result5.pid);
+                            assert_ne!(rejected, read.pid);
+                            let source = memory::CognitiveStore::open(&layout).await?;
+                            restored.revalidate_time_window(i64::try_from(
+                                owners::now_ms()? / 1_000,
+                            )?)?;
+                            assert!(matches!(
+                                source.revalidate_shared_experience(&restored).await,
+                                Err(memory::CognitiveStoreError::AccessDenied(_))
+                            ));
+                            let owner_view = DurableInferenceControl::open(&journal, 32)?;
+                            assert_eq!(owner_view.native_record(reopen::FIFTH), Some(&saved5));
+                            assert!(owner_view.native_record(STOP).is_none());
+                            drop(owner_view);
+                            assert!(std::fs::read(&journal)? == done);
+                            assert_eq!(mock.requests().len(), 1);
+                            assert_eq!(
+                                provider
+                                    .received_requests()
+                                    .await
+                                    .ok_or("capture disabled")?
+                                    .into_iter()
+                                    .filter(|r| r.url.path().ends_with("/responses"))
+                                    .count(),
+                                5
+                            );
+                            assert_eq!(route.terminal_checkpoint()?, route_state);
+                            stage.check().await?;
+                            eprintln!(
+                                "B04_FIFTH_REVOKED prior_revision=5 restarted=true same_replay=true source_denied=true time_valid=true caller_receipt=false history_denied=true saved_unchanged=true provider_requests=5 deliveries=1"
+                            );
+                        }
                     }
                 }
             }
