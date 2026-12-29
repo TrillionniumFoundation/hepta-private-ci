@@ -702,6 +702,38 @@ interface, complete-law and clock derivatives, data lineage, and a measured
 finite update. Quantized deployment and unresolved maximum-policy ties retain
 their separate analysis and acceptance requirements.
 
+#### Optimal action envelopes and a range-preserving trainable surrogate
+
+On a fixed finite public-state DAG with a complete per-node deterministic policy
+class, the optimal value is the finite envelope of fixed-policy values.
+Public-state coordinates must be measurable from information already available
+to the controller. The graph, legal menus and conditional support are fixed in
+the differentiated neighborhood.
+
+At action ties the value has a Hadamard directional derivative: maximize the
+complete law/clock/terminal directional credit over active actions. A mean of
+active gradients is not the gradient of a differentiable optimal value; zero
+in their convex hull can occur at a strict local minimum.
+
+For fixed temperature tau, use normalized log-mean-exp over action values.
+It preserves [-4,0]. Its error bound propagates child errors with E times the
+declared transition probabilities. The deterministic action greedy in these
+surrogate Q values has a true declared-model value between the surrogate and
+the exact optimum. This is a computational approximation with an explicit
+policy loss bound; its regularizer does not become an unrecorded physical fee.
+
+The complete [proof and scope](../../experiments/multimodal_output_portfolio/optimal_control_envelope_v1/PROOF_ZH.md)
+has two preserved independent review stages. The one original
+[finite reference](../../experiments/multimodal_output_portfolio/optimal_control_envelope_v1/README.md)
+passed 326 checks in 17 fixed cases, using 6,764 declared logical operations.
+Exact rational policy enumeration matches Bellman values and directions while
+P, E and terminal g share the same parameter. Nine normalized-LSE cases use a
+fixed 1e-10 floating tolerance, not an interval proof. The retained examples
+show that surrogate-greedy and exact-optimal policies can differ, and that a
+near-active policy step can reduce the optimum if its initial gap is omitted.
+Continuous-control attainment, actual controlled-law identification and
+nonconvex neural global training remain separate tasks.
+
 #### Stopping-time reuse and expected-work allocation
 
 ##### Independent information already produced by the value factories
@@ -1318,6 +1350,25 @@ explicitly declared, or their direct derivative terms must be included.
 A floating research backward is a separate profile from the native interval
 owner, original EpisodeCounter and Q24/Q32 deployment arithmetic. Converting
 saved frame identities into a same-forward body tape is not a valid shortcut.
+
+**Executed same-forward body qualification.** The original
+[HCSN interface and contract](../../tools/hcsn/ndu_same_forward_20261228/README_ZH.md)
+now retain the actual body/head graph and reject changed parameter, input-order
+or random-state bindings. Public reports are detached snapshots, and a failed
+summary cannot replace the original computation error. The sole original V2
+entry passed 184 checks across ten declared cases, including 20 parameter-tensor
+gradients against an independent fresh-clone analytic groupwise oracle.
+The largest recorded parameter-gradient difference was 5.204170427930421e-18
+under the fixed float64 tolerances rtol=3e-7 and atol=3e-11.
+
+[Complete original records](../../data_audit/qualification/ndu_hcsn_same_forward_282018_r332/README.md)
+retain all nine initializations, six attempt forwards, three attempt backward
+entries (two completed), one oracle forward/backward and one declared external
+RNG change. The expected failed backward keeps its live gradient prefix.
+The 25 source reads consumed 192,676 bytes with identical pre/post identities.
+This closes the fixed-law same-forward research interface. The inputs are
+synthetic; no optimizer update, independent data efficacy, native interval
+gradient or natural four-modality generation was executed in this entry.
 
 ### Encoder-state error and deployment regret
 
