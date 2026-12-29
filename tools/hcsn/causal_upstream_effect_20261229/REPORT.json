@@ -1,0 +1,122 @@
+{
+  "actual_flow_errors": {
+    "raw": {
+      "archived_actual_vs_reference_value": 8.881784197001252e-16,
+      "archived_actual_vs_reference_z": 6.661338147750939e-16,
+      "early": 9.159339953157541e-16,
+      "final": 2.1094237467877974e-15,
+      "saved_original_value": 4.579669976578771e-14,
+      "value": 4.574118861455645e-14,
+      "z": 1.2545520178264269e-14
+    },
+    "refined": {
+      "archived_actual_vs_reference_value": 6.661338147750939e-16,
+      "archived_actual_vs_reference_z": 1.2212453270876722e-15,
+      "early": 8.604228440844963e-16,
+      "final": 2.1094237467877974e-15,
+      "saved_original_value": 4.579669976578771e-14,
+      "value": 4.574118861455645e-14,
+      "z": 3.7192471324942744e-15
+    }
+  },
+  "commit": "9198f5afa9c35bb820e5c515b35ebae1a8277c2a",
+  "continuous_changes": {
+    "cold_minus_gated": 3.164065125107913e-05,
+    "cold_minus_raw": 0.017508773295190738,
+    "cold_minus_wait": 0.03155124827852761
+  },
+  "distinct_blobs": 17,
+  "errors": {
+    "K12_new_regret": 5.10702591327572e-15,
+    "K12_new_value": 4.934941344458821e-14,
+    "K12_old_regret": 4.96269692007445e-14,
+    "K12_old_value": 6.156186671546493e-14,
+    "K12_oracle": 4.6906922790412864e-14,
+    "K24_new_regret": 2.9976021664879227e-15,
+    "K24_new_value": 4.701794509287538e-14,
+    "K24_old_regret": 4.96269692007445e-14,
+    "K24_old_value": 6.156186671546493e-14,
+    "K24_oracle": 4.679590048795035e-14,
+    "cold_late": 5.10702591327572e-15,
+    "cold_value": 5.0959236830294685e-14,
+    "cold_z": 3.4416913763379853e-15,
+    "fixed_sign_checks": 0.0,
+    "forced_vs_cold": 4.880540416252188e-13,
+    "independent_symmetric_optimum_61": 5.0959236830294685e-14,
+    "policy_seed_291201": 2.220446049250313e-16,
+    "policy_seed_291202": 2.220446049250313e-16,
+    "policy_seed_291203": 2.220446049250313e-16,
+    "policy_seed_291204": 2.220446049250313e-16,
+    "train_seed_mean": 6.994405055138486e-15,
+    "wait_value": 5.10702591327572e-14,
+    "warm_vs_cold": 3.3306690738754696e-16
+  },
+  "failures_from_stored_gaps": [
+    31,
+    28,
+    28,
+    26
+  ],
+  "independent_integer_oracles": 74,
+  "integer": {
+    "12": {
+      "cold_minus_gated_mean_utility": -5.2169759117176584e-05,
+      "cold_warm_forced_max_spread": 0.0,
+      "contexts": 37,
+      "early_states_per_context": 1820,
+      "mean_regret_36": {
+        "cold": 0.0006034485014074914,
+        "forced": 0.0006034485014074914,
+        "gated": 0.0005512787422903148,
+        "late_only": 0.002819624318975906,
+        "raw": 0.019299199606328934,
+        "warm": 0.0006034485014074914
+      },
+      "paired_win_loss_tie": [
+        1,
+        2,
+        141
+      ]
+    },
+    "24": {
+      "cold_minus_gated_mean_utility": 2.8412771948265376e-05,
+      "cold_warm_forced_max_spread": 0.0,
+      "contexts": 37,
+      "early_states_per_context": 20475,
+      "mean_regret_36": {
+        "cold": 0.00018330152274946554,
+        "forced": 0.00018330152274946554,
+        "gated": 0.00021171429469773093,
+        "late_only": 0.0022856881250046777,
+        "raw": 0.01773034678963154,
+        "warm": 0.00018330152274946554
+      },
+      "paired_win_loss_tie": [
+        3,
+        3,
+        138
+      ]
+    }
+  },
+  "late_only_strict_improvements": 244,
+  "mean_continuous_value_36": {
+    "cold": -0.46748135998215445,
+    "forced": -0.4674813599821891,
+    "late_only": -0.46920333064476627,
+    "old_gated": -0.4675130006334056,
+    "raw": -0.48499013327734514,
+    "wait": -0.499032608260682,
+    "warm": -0.46748135998215445
+  },
+  "paths": 18,
+  "scope": "historical fixed controls only, no new neural training, no new HCSN deployment evidence",
+  "tv": {
+    "checks_executed": 49961,
+    "largest_mean_bound_ratio": "1",
+    "largest_variance_bound_ratio": "11/12",
+    "ordered_law_profile_comparisons": 24843,
+    "probability_laws": 91,
+    "sharpness_variance_bound_ratio": "18014398509481983/18014398509481984",
+    "zero_distance_comparisons": 273
+  }
+}
