@@ -1,0 +1,49 @@
+hia-asm.v1 hepta.hia.program.v9 hcsn_pred_readonly
+fn pred_readonly(frame:readbuf,terms:readbuf,result:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(frame:readbuf,terms:readbuf,result:mutbuf)
+  origin:usize = const() {"value":0}
+  initial:i64 = const() {"value":0}
+  jump scan(frame,terms,result,origin,initial)
+block scan(x:readbuf,ids:readbuf,dest:mutbuf,pos:usize,current:i64)
+  length:usize = buffer.len(ids)
+  done:bool = compare.eq(length,pos)
+  branch done finish(x,dest,current) accumulate(x,ids,dest,pos,current)
+block accumulate(src:readbuf,tab:readbuf,target:mutbuf,i:usize,r:i64)
+  step:usize = const() {"value":8}
+  one:u64 = const() {"value":1}
+  zero:i64 = const() {"value":0}
+  word:u64 = buffer.load.u64.le(tab,i)
+  sign:u64 = bit.and(word,one)
+  sub:bool = compare.eq(sign,one)
+  offset:u64 = int.sub.checked(word,sign)
+  at:usize = int.cast(offset) {"mode":"checked"}
+  packed:u64 = buffer.load.u64.le(src,at)
+  h:i64 = int.cast(packed) {"mode":"wrap"}
+  opposite:i64 = int.sub.checked(zero,h)
+  term:i64 = select(sub,opposite,h)
+  total:i64 = int.add.checked(r,term)
+  next:usize = int.add.checked(i,step)
+  jump scan(src,tab,target,next,total)
+block finish(data:readbuf,sink:mutbuf,delta:i64)
+  first:usize = const() {"value":0}
+  second:usize = const() {"value":8}
+  third:usize = const() {"value":16}
+  shift:i64 = const() {"value":11184810}
+  q:i64 = const() {"value":16777216}
+  two:i64 = const() {"value":2}
+  raw:u64 = buffer.load.u64.le(data,first)
+  parent:i64 = int.cast(raw) {"mode":"wrap"}
+  changed:i64 = int.add.checked(parent,delta)
+  intercept:i64 = int.mul.checked(shift,q)
+  twice:i64 = int.add.checked(changed,intercept)
+  child:i64 = int.div.checked(twice,two)
+  score:i64 = int.div.checked(child,q)
+  diff_bits:u64 = int.cast(delta) {"mode":"wrap"}
+  child_bits:u64 = int.cast(child) {"mode":"wrap"}
+  score_bits:u64 = int.cast(score) {"mode":"wrap"}
+  _ = buffer.store.u64.le(sink,first,diff_bits)
+  _ = buffer.store.u64.le(sink,second,child_bits)
+  _ = buffer.store.u64.le(sink,third,score_bits)
+  ok:u32 = const() {"value":0}
+  ret(ok)
+end
