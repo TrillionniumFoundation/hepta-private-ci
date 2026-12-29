@@ -1,0 +1,19 @@
+{
+  "all_created_processes_cleanup_attempted_in_finally": true,
+  "evidence_note": "Original tool result recorded exactly for exit/stderr; unknown child PID not reconstructed",
+  "exit_code": 1,
+  "expected_member_count": 2,
+  "observed_frozen_pid_list": [
+    6
+  ],
+  "passed": false,
+  "reason": "Only the fixture parent was enumerated by proc task children; causal reason not yet established",
+  "schema": "hepta.completion-transport-local-fixture-failure.v1",
+  "scope": "Local standard-library two-process fixture with separate child session; no Torch/model/native solver execution",
+  "source": {
+    "bytes": 11509,
+    "sha256": "91c5b1746300ed5a3816b9cbf2e645e279e4a270e1b2341f925a84862763d5d9"
+  },
+  "stderr": "Traceback (most recent call last):\n  File \"<stdin>\", line 15, in <module>\nAssertionError: [6]\n",
+  "tool_wall_time_seconds": 0.300735063
+}
