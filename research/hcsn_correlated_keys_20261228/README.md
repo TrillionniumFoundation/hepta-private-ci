@@ -56,3 +56,5 @@ python3 -B -m "$M.review" correlated 0.1B 0.5B 1B
 OPENBLAS_NUM_THREADS=3 python3 -B -m "$M.sparse" models correlated 0.1B 0.5B 1B
 python3 -B -m "$M.routing" prepared correlated
 ~~~
+
+[词形和身份漂移复核](DRIFT_RESULTS_ZH.md)给出固定键假设失效的反例、约束共享权重的公式与三档实际首层复测。
