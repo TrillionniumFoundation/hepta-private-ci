@@ -41,28 +41,33 @@ fn fixture() -> TestResult<(SnapshotRequestV1, Vec<OwnerSummaryV1>)> {
             support_digest: digest,
         });
     }
-    Ok((SnapshotRequestV1 {
-        objective_digest: digest,
-        body_generation: generation,
-        configuration_digest: digest,
-        revocation_frontier_digest: digest,
-        snapshot_policy_digest: digest,
-        collected_at_micros: 100,
-        maximum_owner_age_micros: 10,
-        expires_at_micros: 200,
-        required_owner_ids: owners.iter().map(|owner| owner.owner_id.clone()).collect(),
-    }, owners))
+    Ok((
+        SnapshotRequestV1 {
+            objective_digest: digest,
+            body_generation: generation,
+            configuration_digest: digest,
+            revocation_frontier_digest: digest,
+            snapshot_policy_digest: digest,
+            collected_at_micros: 100,
+            maximum_owner_age_micros: 10,
+            expires_at_micros: 200,
+            required_owner_ids: owners.iter().map(|owner| owner.owner_id.clone()).collect(),
+        },
+        owners,
+    ))
 }
 
 fn reply(
-    request: &SnapshotRequestV1, owners: &[OwnerSummaryV1], public: bool,
+    request: &SnapshotRequestV1,
+    owners: &[OwnerSummaryV1],
+    public: bool,
 ) -> TestResult<(Vec<u8>, Vec<u8>)> {
     let source = codec::encode(request, owners, public);
     let mut output = vec![0; codec::REPLY];
     let mut workspace = vec![0; codec::WORK];
-    let returned = codex_utils_hia_native::control_collect_snapshot(
-        &source, &mut output, &mut workspace,
-    ).map_err(|error| std::io::Error::other(format!("{error:?}")))?;
+    let returned =
+        codex_utils_hia_native::control_collect_snapshot(&source, &mut output, &mut workspace)
+            .map_err(|error| std::io::Error::other(format!("{error:?}")))?;
     assert_eq!(returned as usize, codec::REPLY);
     Ok((source, output))
 }
@@ -99,13 +104,20 @@ fn full_original_snapshots_preserve_all_objects_and_digest_at_original_limits() 
         owner.support_digest = Digest32::of_bytes(&index.to_be_bytes());
         owners.push(owner);
     }
-    request.required_owner_ids = owners.iter().map(|owner| owner.owner_id.clone()).rev().collect();
+    request.required_owner_ids = owners
+        .iter()
+        .map(|owner| owner.owner_id.clone())
+        .rev()
+        .collect();
     owners.reverse();
     for count in [32, 17, 0] {
         let selected = owners[..count].to_vec();
         let expected = original::collect_snapshot(request.clone(), selected.clone());
         for public in [false, true] {
-            assert_eq!(super::collect(request.clone(), selected.clone(), public), expected);
+            assert_eq!(
+                super::collect(request.clone(), selected.clone(), public),
+                expected
+            );
         }
     }
     request.required_owner_ids.clear();
@@ -122,15 +134,23 @@ fn public_limit_and_membership_keep_their_original_priority() -> TestResult {
     request.objective_digest = Digest32::ZERO;
     let mut oversized = owners.clone();
     oversized.resize(33, owners[0].clone());
-    assert_eq!(super::collect(request.clone(), oversized.clone(), true),
-        Err(PlannerError::LimitExceeded("owners")));
-    assert_eq!(super::collect(request.clone(), oversized, false),
-        Err(PlannerError::EmptyDigest("objective")));
+    assert_eq!(
+        super::collect(request.clone(), oversized.clone(), true),
+        Err(PlannerError::LimitExceeded("owners"))
+    );
+    assert_eq!(
+        super::collect(request.clone(), oversized, false),
+        Err(PlannerError::EmptyDigest("objective"))
+    );
     request.required_owner_ids.clear();
-    assert_eq!(super::collect(request.clone(), owners.clone(), true),
-        Err(PlannerError::IncompleteSnapshot));
-    assert_eq!(super::collect(request, owners, false),
-        Err(PlannerError::EmptyDigest("objective")));
+    assert_eq!(
+        super::collect(request.clone(), owners.clone(), true),
+        Err(PlannerError::IncompleteSnapshot)
+    );
+    assert_eq!(
+        super::collect(request, owners, false),
+        Err(PlannerError::EmptyDigest("objective"))
+    );
     Ok(())
 }
 
@@ -141,13 +161,18 @@ fn original_first_errors_and_age_equality_are_preserved() -> TestResult {
         let mut request = request.clone();
         let mut owners = owners.clone();
         match case {
-            0 => { request.objective_digest = Digest32::ZERO; request.configuration_digest = Digest32::ZERO; }
+            0 => {
+                request.objective_digest = Digest32::ZERO;
+                request.configuration_digest = Digest32::ZERO;
+            }
             1 => request.configuration_digest = Digest32::ZERO,
             2 => request.revocation_frontier_digest = Digest32::ZERO,
             3 => request.snapshot_policy_digest = Digest32::ZERO,
             4 => request.maximum_owner_age_micros = 0,
             5 => request.expires_at_micros = request.collected_at_micros,
-            6 => request.required_owner_ids.push(request.required_owner_ids[0].clone()),
+            6 => request
+                .required_owner_ids
+                .push(request.required_owner_ids[0].clone()),
             7 => owners.push(owners[0].clone()),
             8 => owners[1].configuration_digest = Digest32::ZERO,
             9 => owners[1].source_frontier_digest = Digest32::ZERO,
@@ -211,7 +236,9 @@ fn complete_echo_binds_revision_and_support_even_when_policy_does_not_compare_th
         changed_source[offset] ^= 1;
         let mut changed_output = output.clone();
         changed_output[64 + offset] ^= 1;
-        assert!(admission::decode(&request, &owners, false, &changed_source, &changed_output).is_err());
+        assert!(
+            admission::decode(&request, &owners, false, &changed_source, &changed_output).is_err()
+        );
         assert!(admission::decode(&request, &owners, false, &source, &changed_output).is_err());
     }
     Ok(())

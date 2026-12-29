@@ -20,8 +20,14 @@ pub(super) const FLAGS: usize = BODY + 640;
 
 pub(super) fn word(bytes: &[u8], at: usize) -> u64 {
     u64::from_le_bytes([
-        bytes[at], bytes[at + 1], bytes[at + 2], bytes[at + 3],
-        bytes[at + 4], bytes[at + 5], bytes[at + 6], bytes[at + 7],
+        bytes[at],
+        bytes[at + 1],
+        bytes[at + 2],
+        bytes[at + 3],
+        bytes[at + 4],
+        bytes[at + 5],
+        bytes[at + 6],
+        bytes[at + 7],
     ])
 }
 pub(super) fn index(bytes: &[u8], at: usize) -> u32 {
@@ -36,7 +42,9 @@ fn id(bytes: &mut [u8], at: usize, value: &StableId) {
     bytes[at + 8..at + 8 + raw.len()].copy_from_slice(raw);
 }
 pub(super) fn encode(
-    request: &SnapshotRequestV1, owners: &[OwnerSummaryV1], public: bool,
+    request: &SnapshotRequestV1,
+    owners: &[OwnerSummaryV1],
+    public: bool,
 ) -> Vec<u8> {
     let mut bytes = vec![0; SOURCE];
     put(&mut bytes, 0, 1);
@@ -64,11 +72,15 @@ pub(super) fn encode(
             bytes[at + 184..at + 216].copy_from_slice(value.configuration_digest.as_array());
             put(&mut bytes, at + 216, value.observed_at_micros);
             put(&mut bytes, at + 224, value.expires_at_micros);
-            put(&mut bytes, at + 232, match value.readiness {
-                OwnerReadinessV1::Ready => 0,
-                OwnerReadinessV1::Degraded => 1,
-                OwnerReadinessV1::Unavailable => 2,
-            });
+            put(
+                &mut bytes,
+                at + 232,
+                match value.readiness {
+                    OwnerReadinessV1::Ready => 0,
+                    OwnerReadinessV1::Degraded => 1,
+                    OwnerReadinessV1::Unavailable => 2,
+                },
+            );
             bytes[at + 240..at + 272].copy_from_slice(value.source_frontier_digest.as_array());
             bytes[at + 272..at + 304].copy_from_slice(value.support_digest.as_array());
         }

@@ -18,6 +18,9 @@ pub fn control_collect_snapshot(
     workspace: &mut [u8],
 ) -> Result<u32, NativeAbiError> {
     crate::borrowed::invoke(
-        codex_hia_control_collect_snapshot, source, output, workspace,
+        codex_hia_control_collect_snapshot,
+        source,
+        output,
+        workspace,
     )
 }
