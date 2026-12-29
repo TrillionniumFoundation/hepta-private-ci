@@ -50,7 +50,9 @@ class BuildLanguageTypeTests(unittest.TestCase):
         # Keep every emitted argv intact and run only in this temporary Git tree.
         isolated = replace(
             group,
-            commands=tuple(replace(command, cwd=self.root) for command in group.commands),
+            commands=tuple(
+                replace(command, cwd=self.root) for command in group.commands
+            ),
         )
         return FMT.run_formatter_group(isolated)
 
