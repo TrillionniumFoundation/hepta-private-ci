@@ -1,0 +1,51 @@
+{
+  "index": "1361e61031e1dd6b9c0f0a849da7c5ed070633603118309ce4d4877de78b70b8",
+  "trace": {
+    "states": 64,
+    "initial_lanes": 32,
+    "updated_lanes": 480,
+    "reopens": 64,
+    "nonzero_sub_q24": 480,
+    "negative_nonmultiples": 321,
+    "rejections_v1": 4,
+    "trace_sha256": "64a9d829ec581b1e2bb230c54a8350e5055f146949012980527be64cd1f78fa3"
+  },
+  "abi": {
+    "input_sha256": "555f8708363bbd3ceadc02e13dfbb5ff26a925040655935f9a52cbd94e7c9ac4",
+    "output_sha256": "05a03dd3c32ff72f4be7f00e84396c6d4763802989aea45b0b1b560556023ea1",
+    "jsonl_sha256": "89f0cea4ab7f587f5ffbce77b05058e420bf82fc824a35095a90b3863577cb46",
+    "events": 480
+  },
+  "low_bit_ablation": [
+    {
+      "partition": 1,
+      "steps_with_fractional_prior": 224,
+      "single_step_state_difference": 224,
+      "single_step_projection_difference": 151,
+      "cumulative_projection_difference": 209,
+      "maximum_cumulative_q24_units": 13
+    },
+    {
+      "partition": 2,
+      "steps_with_fractional_prior": 224,
+      "single_step_state_difference": 224,
+      "single_step_projection_difference": 105,
+      "cumulative_projection_difference": 211,
+      "maximum_cumulative_q24_units": 7
+    }
+  ],
+  "worker": {
+    "aggregate_forward_micros": 9755975,
+    "median_forward_micros": 292160.0,
+    "aggregate_service_micros": 15431915,
+    "peak_process_bytes": 447610880
+  },
+  "test_seconds": 30.393,
+  "job_seconds": 139.423,
+  "committed": 224,
+  "replays": 224,
+  "readbacks": 224,
+  "forwards": 32,
+  "matches_all_reference_frames": true,
+  "production": false
+}
