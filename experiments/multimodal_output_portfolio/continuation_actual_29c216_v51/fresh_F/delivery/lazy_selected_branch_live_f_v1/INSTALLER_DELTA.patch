@@ -1,0 +1,54 @@
+--- frozen_n1/INSTALL_SOURCE.py
++++ lazy_selected_branch_live_f_v1/INSTALL_SOURCE.py
+@@ -14,10 +14,10 @@
+ import traceback
+ import zipfile
+ 
+-ROOT = Path('/home/qian-qi/HeptaRuntimeTasks/ndu-lazy-selected-branch-29c21622-v1')
++ROOT = Path('/home/qian-qi/HeptaRuntimeTasks/ndu-lazy-live-encoder-n1-29c21622-v1')
+ SOURCE = ROOT / 'source_package'
+-MF = {'bytes': 7109, 'sha256': 'df047137ef0af5d1256d7a8f0438b3e5983f155e101f059f4d5e21b137f8db91'}
+-ZIP = {'bytes': 150228, 'sha256': '3485932bd9919d78db0bf28446e34573d4445af8255c682e2689f1d0e86a5d50'}
++MF = {'bytes': 7447, 'sha256': '7c11a909c2ad0b1353c8c4fa345f960eccbec2c76cd751ea3ffcfb23178a2cbc'}
++ZIP = {'bytes': 164516, 'sha256': '597f40b61d4fb7a9ff362fcf6c1f5fec38ec73df90d8771255ac277a4149aa27'}
+ sys.dont_write_bytecode = True
+ 
+ 
+@@ -100,7 +100,7 @@
+         need(len(data) <= 1 << 20, 'Finite complete formal stdin')
+         packet = json.loads(data)
+         need(set(packet) == {'schema', 'archive', 'manifest', 'base64'}
+-             and packet['schema'] == 'ndu.lazy-selected-branch.source-packet.v1'
++             and packet['schema'] == 'ndu.lazy-live-encoder-n1.source-packet.v1'
+              and packet['archive'] == ZIP and packet['manifest'] == MF,
+              'Exact reviewed source packet, never a candidate input')
+         raw = base64.b64decode(packet['base64'], validate=True)
+@@ -108,8 +108,8 @@
+         bodies = {}; expected = None
+         with zipfile.ZipFile(io.BytesIO(raw)) as z:
+             infos = z.infolist()
+-            need(len(infos) == 44 and len({i.filename for i in infos}) == 44 and not z.comment,
+-                 'All 44 original unique source members')
++            need(len(infos) == 49 and len({i.filename for i in infos}) == 49 and not z.comment,
++                 'All 49 original unique source members')
+             total = 0
+             for item in infos:
+                 work(); name = item.filename; p = PurePosixPath(name)
+@@ -122,7 +122,7 @@
+                 bodies[name] = body
+             need(pin(bodies['SOURCE_MANIFEST.json']) == MF, 'Whole original manifest')
+             expected = json.loads(bodies['SOURCE_MANIFEST.json'])['files']
+-            need(set(expected) == set(bodies) - {'SOURCE_MANIFEST.json'} and len(expected) == 43,
++            need(set(expected) == set(bodies) - {'SOURCE_MANIFEST.json'} and len(expected) == 48,
+                  'All and only declared original payloads')
+             for name, wanted in expected.items():
+                 need(pin(bodies[name]) == wanted, 'Every original source identity')
+@@ -159,7 +159,7 @@
+         error = {'type': type(exc).__name__, 'message': str(exc), 'traceback': traceback.format_exc()}
+     finally:
+         close(); guard()
+-        report = {'schema': 'ndu.lazy-selected-branch.source-installation.v1',
++        report = {'schema': 'ndu.lazy-live-encoder-n1.source-installation.v1',
+                   'passed': ok and error is None, 'error': error, 'source_root': str(SOURCE),
+                   'source_manifest': MF, 'source_archive': ZIP, 'completed': completed,
+                   'candidate_calls': 0, 'H_calls_from_installer': 0, 'automatic_retry': False,
