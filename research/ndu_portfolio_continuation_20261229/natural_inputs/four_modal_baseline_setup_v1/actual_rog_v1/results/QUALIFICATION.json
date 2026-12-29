@@ -1,0 +1,2983 @@
+{
+  "actual_inputs_sha256": "5e96d25ff7537a95219f7dc067204e06a40903bd24305ae7af7e19d7449a11c5",
+  "actual_trajectory_seal": {
+    "bytes": 10227,
+    "sha256": "de8c1ed3c7e6d1febc62d5bbc38c37df0136ca67a621257ff448e87de4cddd9a"
+  },
+  "baseline_summaries": [
+    {
+      "completed_modalities": [
+        "text",
+        "image",
+        "speech"
+      ],
+      "declared_native_work": 0,
+      "execution_wall_seconds": 4.507588788997964,
+      "physical_work": {
+        "dense_macs": 2532864,
+        "events": 171,
+        "neural_calls": 20,
+        "output_bytes": 19536
+      },
+      "policy": "priority_text_image_speech_video",
+      "prefix_comparisons_passed": true,
+      "result_identity": {
+        "bytes": 282968,
+        "sha256": "e9245c5b238f985a2166bd531053cf0328888fdc7ed25e48ba906408b4e30217"
+      },
+      "selected_modalities": [
+        "text",
+        "image",
+        "speech"
+      ],
+      "setup_fee_ticks": 10000000,
+      "trajectory_identity": {
+        "bytes": 282515,
+        "sha256": "948b2d82f91ee2a3b6a84690b19b4e0a5f0b1dbfe33c38e0bf77cce7de97e4ed"
+      },
+      "used_owner_operations": 76
+    },
+    {
+      "completed_modalities": [
+        "text",
+        "image"
+      ],
+      "declared_native_work": 0,
+      "execution_wall_seconds": 4.458166668002377,
+      "physical_work": {
+        "dense_macs": 2565632,
+        "events": 363,
+        "neural_calls": 20,
+        "output_bytes": 15440
+      },
+      "policy": "priority_text_image_video_speech",
+      "prefix_comparisons_passed": true,
+      "result_identity": {
+        "bytes": 285612,
+        "sha256": "cc67c0f0f45b3e26ebe69fc570dbca3fd73242b61cbcb261bfa4d6a516df7a57"
+      },
+      "selected_modalities": [
+        "text",
+        "image",
+        "video"
+      ],
+      "setup_fee_ticks": 10000000,
+      "trajectory_identity": {
+        "bytes": 285158,
+        "sha256": "39423cbb766bb85f282100cb0217862ed292bf16cde9be9bb6671cd4518b7d3f"
+      },
+      "used_owner_operations": 77
+    },
+    {
+      "completed_modalities": [
+        "text",
+        "image",
+        "speech"
+      ],
+      "declared_native_work": 0,
+      "execution_wall_seconds": 4.530095790993073,
+      "physical_work": {
+        "dense_macs": 2532864,
+        "events": 171,
+        "neural_calls": 20,
+        "output_bytes": 19536
+      },
+      "policy": "priority_text_speech_image_video",
+      "prefix_comparisons_passed": true,
+      "result_identity": {
+        "bytes": 282965,
+        "sha256": "a0a0d635cd9f4ed9bf0f76e4aaef76108c3cd0af5fe7dd86c9ad1283f1eeb8b3"
+      },
+      "selected_modalities": [
+        "text",
+        "image",
+        "speech"
+      ],
+      "setup_fee_ticks": 10000000,
+      "trajectory_identity": {
+        "bytes": 282525,
+        "sha256": "6a054ccd05929d70d59c66ed2aad4dc7f7b32e07e5c926a924ae110d391814f7"
+      },
+      "used_owner_operations": 76
+    },
+    {
+      "completed_modalities": [
+        "text",
+        "speech"
+      ],
+      "declared_native_work": 0,
+      "execution_wall_seconds": 4.850493914011167,
+      "physical_work": {
+        "dense_macs": 3178496,
+        "events": 399,
+        "neural_calls": 20,
+        "output_bytes": 28688
+      },
+      "policy": "priority_text_speech_video_image",
+      "prefix_comparisons_passed": true,
+      "result_identity": {
+        "bytes": 285637,
+        "sha256": "6974ecd44095bbf9b0c6eca358bb60b785b4861534413e17f28376c11c6f8a7f"
+      },
+      "selected_modalities": [
+        "text",
+        "speech",
+        "video"
+      ],
+      "setup_fee_ticks": 10000000,
+      "trajectory_identity": {
+        "bytes": 285186,
+        "sha256": "31d985fe8c4d40fb158e722b9d821e7db052f177ddbdbcbf87d107f031920e8f"
+      },
+      "used_owner_operations": 77
+    },
+    {
+      "completed_modalities": [
+        "text"
+      ],
+      "declared_native_work": 0,
+      "execution_wall_seconds": 4.400362073996803,
+      "physical_work": {
+        "dense_macs": 2664448,
+        "events": 399,
+        "neural_calls": 20,
+        "output_bytes": 24592
+      },
+      "policy": "priority_text_video_image_speech",
+      "prefix_comparisons_passed": true,
+      "result_identity": {
+        "bytes": 288265,
+        "sha256": "142f99b989958656b8ce8d6aa5e1c6a82202aee906b6c6b316fa02958c74acc5"
+      },
+      "selected_modalities": [
+        "text",
+        "video"
+      ],
+      "setup_fee_ticks": 10000000,
+      "trajectory_identity": {
+        "bytes": 287823,
+        "sha256": "37d52b53a0aacd95c28cc1733c2d1bb85194603e11eb28dcf4df4556b7b6305b"
+      },
+      "used_owner_operations": 78
+    },
+    {
+      "completed_modalities": [
+        "text"
+      ],
+      "declared_native_work": 0,
+      "execution_wall_seconds": 4.516550251006265,
+      "physical_work": {
+        "dense_macs": 2664448,
+        "events": 399,
+        "neural_calls": 20,
+        "output_bytes": 24592
+      },
+      "policy": "priority_text_video_speech_image",
+      "prefix_comparisons_passed": true,
+      "result_identity": {
+        "bytes": 288265,
+        "sha256": "a83303bc4c05dc8631f717100fb45df075c3bd54b35fa588687f4d0bfcf5209c"
+      },
+      "selected_modalities": [
+        "text",
+        "video"
+      ],
+      "setup_fee_ticks": 10000000,
+      "trajectory_identity": {
+        "bytes": 287808,
+        "sha256": "40e919249bac8f0fba943576ac213192ada929767dba7495b6f876dba8f9dd09"
+      },
+      "used_owner_operations": 78
+    },
+    {
+      "completed_modalities": [
+        "text",
+        "image",
+        "speech"
+      ],
+      "declared_native_work": 0,
+      "execution_wall_seconds": 4.475675636989763,
+      "physical_work": {
+        "dense_macs": 2532864,
+        "events": 171,
+        "neural_calls": 20,
+        "output_bytes": 19536
+      },
+      "policy": "priority_image_text_speech_video",
+      "prefix_comparisons_passed": true,
+      "result_identity": {
+        "bytes": 282965,
+        "sha256": "6646d47708176c4a8787cbed9e46a7dfaf1aee57c64886b0380b1bba540fab06"
+      },
+      "selected_modalities": [
+        "text",
+        "image",
+        "speech"
+      ],
+      "setup_fee_ticks": 10000000,
+      "trajectory_identity": {
+        "bytes": 282521,
+        "sha256": "2de27ec17210aec80bf62c5fbc8a63b40f5e674d06c63058c1dd5fbe630b186f"
+      },
+      "used_owner_operations": 76
+    },
+    {
+      "completed_modalities": [
+        "text",
+        "image"
+      ],
+      "declared_native_work": 0,
+      "execution_wall_seconds": 4.445865450004931,
+      "physical_work": {
+        "dense_macs": 2565632,
+        "events": 363,
+        "neural_calls": 20,
+        "output_bytes": 15440
+      },
+      "policy": "priority_image_text_video_speech",
+      "prefix_comparisons_passed": true,
+      "result_identity": {
+        "bytes": 285609,
+        "sha256": "246380de561da559b6190aa7423d60cbddf6252116859e02dea119abf618ebd1"
+      },
+      "selected_modalities": [
+        "text",
+        "image",
+        "video"
+      ],
+      "setup_fee_ticks": 10000000,
+      "trajectory_identity": {
+        "bytes": 285156,
+        "sha256": "f8d0ea96cd7b6953bf78274704d1ca30df483dbd0ed2da53d33ad6e3cda2790a"
+      },
+      "used_owner_operations": 77
+    },
+    {
+      "completed_modalities": [
+        "text",
+        "image",
+        "speech"
+      ],
+      "declared_native_work": 0,
+      "execution_wall_seconds": 4.483001758009777,
+      "physical_work": {
+        "dense_macs": 2532864,
+        "events": 171,
+        "neural_calls": 20,
+        "output_bytes": 19536
+      },
+      "policy": "priority_image_speech_text_video",
+      "prefix_comparisons_passed": true,
+      "result_identity": {
+        "bytes": 282964,
+        "sha256": "ca20297188ceabf70c6dcabbc44336fc89db6f699b5b2cfbc1a15c33ea6c340f"
+      },
+      "selected_modalities": [
+        "text",
+        "image",
+        "speech"
+      ],
+      "setup_fee_ticks": 10000000,
+      "trajectory_identity": {
+        "bytes": 282495,
+        "sha256": "96703461a2971fb1ed48f08d59eb6be8839a138ca090f1c3d33e9d21b630a927"
+      },
+      "used_owner_operations": 76
+    },
+    {
+      "completed_modalities": [
+        "image",
+        "speech",
+        "video"
+      ],
+      "declared_native_work": 0,
+      "execution_wall_seconds": 4.862102411003434,
+      "physical_work": {
+        "dense_macs": 4660736,
+        "events": 615,
+        "neural_calls": 24,
+        "output_bytes": 68684
+      },
+      "policy": "priority_image_speech_video_text",
+      "prefix_comparisons_passed": true,
+      "result_identity": {
+        "bytes": 284167,
+        "sha256": "45a644bc1ab313952fc53d7f22f4145fe3c684772eb0bb649e3b7a7b85088064"
+      },
+      "selected_modalities": [
+        "text",
+        "image",
+        "speech",
+        "video"
+      ],
+      "setup_fee_ticks": 10000000,
+      "trajectory_identity": {
+        "bytes": 282781,
+        "sha256": "07a1af2451d6cfb0624790d1cb16e92ea4b51beee920df2cf7365a7782858df5"
+      },
+      "used_owner_operations": 76
+    },
+    {
+      "completed_modalities": [
+        "image",
+        "video"
+      ],
+      "declared_native_work": 0,
+      "execution_wall_seconds": 4.513814225996612,
+      "physical_work": {
+        "dense_macs": 3751424,
+        "events": 552,
+        "neural_calls": 23,
+        "output_bytes": 52301
+      },
+      "policy": "priority_image_video_text_speech",
+      "prefix_comparisons_passed": true,
+      "result_identity": {
+        "bytes": 286545,
+        "sha256": "20a9cfcbd633f8dc71d674af35aef287e13448b4256964c5a40d5b650f82a460"
+      },
+      "selected_modalities": [
+        "text",
+        "image",
+        "video"
+      ],
+      "setup_fee_ticks": 10000000,
+      "trajectory_identity": {
+        "bytes": 285347,
+        "sha256": "364087b352574f857e1f83a479596949cd85539566dd19a487389141e731bfce"
+      },
+      "used_owner_operations": 77
+    },
+    {
+      "completed_modalities": [
+        "image",
+        "speech",
+        "video"
+      ],
+      "declared_native_work": 0,
+      "execution_wall_seconds": 4.905182390008122,
+      "physical_work": {
+        "dense_macs": 4660736,
+        "events": 615,
+        "neural_calls": 24,
+        "output_bytes": 68684
+      },
+      "policy": "priority_image_video_speech_text",
+      "prefix_comparisons_passed": true,
+      "result_identity": {
+        "bytes": 284167,
+        "sha256": "21b664d1a86a3a68371a02585fbfc7df0b84d808e951a5a8699974f6deed41e0"
+      },
+      "selected_modalities": [
+        "text",
+        "image",
+        "speech",
+        "video"
+      ],
+      "setup_fee_ticks": 10000000,
+      "trajectory_identity": {
+        "bytes": 282770,
+        "sha256": "f3653e4a412b4d9016334f24d3522b6b3817ac0f7ae868c639f7033649d8490b"
+      },
+      "used_owner_operations": 76
+    },
+    {
+      "completed_modalities": [
+        "text",
+        "image",
+        "speech"
+      ],
+      "declared_native_work": 0,
+      "execution_wall_seconds": 4.539161991007859,
+      "physical_work": {
+        "dense_macs": 2532864,
+        "events": 171,
+        "neural_calls": 20,
+        "output_bytes": 19536
+      },
+      "policy": "priority_speech_text_image_video",
+      "prefix_comparisons_passed": true,
+      "result_identity": {
+        "bytes": 282965,
+        "sha256": "411eef2ba878d1201c541da77d24056dfec4a4366924e26604a1d066d2e470f4"
+      },
+      "selected_modalities": [
+        "text",
+        "image",
+        "speech"
+      ],
+      "setup_fee_ticks": 10000000,
+      "trajectory_identity": {
+        "bytes": 282504,
+        "sha256": "08198750d6bc6313212c8125e6729ccd6a0e3800fa5f8b75e0bc05d74f8ee263"
+      },
+      "used_owner_operations": 76
+    },
+    {
+      "completed_modalities": [
+        "text",
+        "speech"
+      ],
+      "declared_native_work": 0,
+      "execution_wall_seconds": 4.490513511991594,
+      "physical_work": {
+        "dense_macs": 3178496,
+        "events": 399,
+        "neural_calls": 20,
+        "output_bytes": 28688
+      },
+      "policy": "priority_speech_text_video_image",
+      "prefix_comparisons_passed": true,
+      "result_identity": {
+        "bytes": 285640,
+        "sha256": "46ae0f2ffb6e0bde082ae8ffae2577e059784ff5895d03e80d9c2ec4bc756184"
+      },
+      "selected_modalities": [
+        "text",
+        "speech",
+        "video"
+      ],
+      "setup_fee_ticks": 10000000,
+      "trajectory_identity": {
+        "bytes": 285173,
+        "sha256": "bca02fbd9217f1931b9406a8402f82f46c2a69e1e0762e68fd6069d575f2a834"
+      },
+      "used_owner_operations": 77
+    },
+    {
+      "completed_modalities": [
+        "text",
+        "image",
+        "speech"
+      ],
+      "declared_native_work": 0,
+      "execution_wall_seconds": 4.54485933399701,
+      "physical_work": {
+        "dense_macs": 2532864,
+        "events": 171,
+        "neural_calls": 20,
+        "output_bytes": 19536
+      },
+      "policy": "priority_speech_image_text_video",
+      "prefix_comparisons_passed": true,
+      "result_identity": {
+        "bytes": 282965,
+        "sha256": "bcad5ca91e8a2ef08d00a4f84a96f1551b3b7fb4aa74636e56a1bf8bea73a519"
+      },
+      "selected_modalities": [
+        "text",
+        "image",
+        "speech"
+      ],
+      "setup_fee_ticks": 10000000,
+      "trajectory_identity": {
+        "bytes": 282487,
+        "sha256": "a398826fcf17160e5dff05a22f4fe9fbee0132e25e7d42d8478f1a03885eee1c"
+      },
+      "used_owner_operations": 76
+    },
+    {
+      "completed_modalities": [
+        "image",
+        "speech",
+        "video"
+      ],
+      "declared_native_work": 0,
+      "execution_wall_seconds": 4.778258550999453,
+      "physical_work": {
+        "dense_macs": 4660736,
+        "events": 615,
+        "neural_calls": 24,
+        "output_bytes": 68684
+      },
+      "policy": "priority_speech_image_video_text",
+      "prefix_comparisons_passed": true,
+      "result_identity": {
+        "bytes": 284168,
+        "sha256": "4fa24f4357bbb53a9cc724aa80eacd16fb58a57c8822576d8352de7fbe8fa594"
+      },
+      "selected_modalities": [
+        "text",
+        "image",
+        "speech",
+        "video"
+      ],
+      "setup_fee_ticks": 10000000,
+      "trajectory_identity": {
+        "bytes": 282773,
+        "sha256": "543b3faae4009fcbab0358c3550562dba6eeb47da6cd94f37b9aa3021ed0c49a"
+      },
+      "used_owner_operations": 76
+    },
+    {
+      "completed_modalities": [
+        "speech",
+        "video"
+      ],
+      "declared_native_work": 0,
+      "execution_wall_seconds": 4.580300058994908,
+      "physical_work": {
+        "dense_macs": 4364288,
+        "events": 588,
+        "neural_calls": 23,
+        "output_bytes": 65549
+      },
+      "policy": "priority_speech_video_text_image",
+      "prefix_comparisons_passed": true,
+      "result_identity": {
+        "bytes": 286543,
+        "sha256": "d8c7e626c4c420af692e66ccecd9082d89231333d5768374b4af2f740f836153"
+      },
+      "selected_modalities": [
+        "text",
+        "speech",
+        "video"
+      ],
+      "setup_fee_ticks": 10000000,
+      "trajectory_identity": {
+        "bytes": 285366,
+        "sha256": "7fc190b06dc0622e7f4c307ba8d1b67d9601edea0c0d1fd0b4f30fc65bc38483"
+      },
+      "used_owner_operations": 77
+    },
+    {
+      "completed_modalities": [
+        "image",
+        "speech",
+        "video"
+      ],
+      "declared_native_work": 0,
+      "execution_wall_seconds": 4.455386469009682,
+      "physical_work": {
+        "dense_macs": 4660736,
+        "events": 615,
+        "neural_calls": 24,
+        "output_bytes": 68684
+      },
+      "policy": "priority_speech_video_image_text",
+      "prefix_comparisons_passed": true,
+      "result_identity": {
+        "bytes": 284167,
+        "sha256": "85e9c5422c3ffa498dc26a83f0ea2e7012e3d278c9a734700443264cdef54efa"
+      },
+      "selected_modalities": [
+        "text",
+        "image",
+        "speech",
+        "video"
+      ],
+      "setup_fee_ticks": 10000000,
+      "trajectory_identity": {
+        "bytes": 282787,
+        "sha256": "ea97d42d8bcfdce2848a31c4b193dec7744faffa936e6c4d10be2ebcdefcd9e3"
+      },
+      "used_owner_operations": 76
+    },
+    {
+      "completed_modalities": [
+        "video"
+      ],
+      "declared_native_work": 0,
+      "execution_wall_seconds": 4.465857403003611,
+      "physical_work": {
+        "dense_macs": 3454976,
+        "events": 525,
+        "neural_calls": 22,
+        "output_bytes": 49166
+      },
+      "policy": "priority_video_text_image_speech",
+      "prefix_comparisons_passed": true,
+      "result_identity": {
+        "bytes": 288885,
+        "sha256": "228571a821a4b2754d5779b8d32cca119264a697ea4e1c88914f41850bf34d82"
+      },
+      "selected_modalities": [
+        "text",
+        "video"
+      ],
+      "setup_fee_ticks": 10000000,
+      "trajectory_identity": {
+        "bytes": 287928,
+        "sha256": "8a2c930585d0d7c4a779d92b220438e293603783487ac396d520bbac52197969"
+      },
+      "used_owner_operations": 78
+    },
+    {
+      "completed_modalities": [
+        "video"
+      ],
+      "declared_native_work": 0,
+      "execution_wall_seconds": 4.450973915998475,
+      "physical_work": {
+        "dense_macs": 3454976,
+        "events": 525,
+        "neural_calls": 22,
+        "output_bytes": 49166
+      },
+      "policy": "priority_video_text_speech_image",
+      "prefix_comparisons_passed": true,
+      "result_identity": {
+        "bytes": 288887,
+        "sha256": "c53a5ae211ead8aa1783ae42cbf1ff5af0444338bc22fb32c6b712b18876d0f4"
+      },
+      "selected_modalities": [
+        "text",
+        "video"
+      ],
+      "setup_fee_ticks": 10000000,
+      "trajectory_identity": {
+        "bytes": 287922,
+        "sha256": "8ccc6bf50fd99c922a29f655112b843a2eea0edde40983a62f51544c63d5fc3d"
+      },
+      "used_owner_operations": 78
+    },
+    {
+      "completed_modalities": [
+        "image",
+        "video"
+      ],
+      "declared_native_work": 0,
+      "execution_wall_seconds": 4.66932920301042,
+      "physical_work": {
+        "dense_macs": 3751424,
+        "events": 552,
+        "neural_calls": 23,
+        "output_bytes": 52301
+      },
+      "policy": "priority_video_image_text_speech",
+      "prefix_comparisons_passed": true,
+      "result_identity": {
+        "bytes": 286541,
+        "sha256": "476f36386e415989bcfda796d5b97c05c04065ae2c1a0834c2fa06ec07609daf"
+      },
+      "selected_modalities": [
+        "text",
+        "image",
+        "video"
+      ],
+      "setup_fee_ticks": 10000000,
+      "trajectory_identity": {
+        "bytes": 285337,
+        "sha256": "43d622ef11c48f5725e3cb691a1867eb74f541226368a1463d9587bb31967b36"
+      },
+      "used_owner_operations": 77
+    },
+    {
+      "completed_modalities": [
+        "image",
+        "speech",
+        "video"
+      ],
+      "declared_native_work": 0,
+      "execution_wall_seconds": 4.464344519990846,
+      "physical_work": {
+        "dense_macs": 4660736,
+        "events": 615,
+        "neural_calls": 24,
+        "output_bytes": 68684
+      },
+      "policy": "priority_video_image_speech_text",
+      "prefix_comparisons_passed": true,
+      "result_identity": {
+        "bytes": 284168,
+        "sha256": "94de252a05b87cc4583c433063f447becf72e6c9cec252dcb0ffc94d0e7076f0"
+      },
+      "selected_modalities": [
+        "text",
+        "image",
+        "speech",
+        "video"
+      ],
+      "setup_fee_ticks": 10000000,
+      "trajectory_identity": {
+        "bytes": 282777,
+        "sha256": "8e11f046c2375246553ae2afc779895fbad70eeef5a2a17f947e04106c2ba6a8"
+      },
+      "used_owner_operations": 76
+    },
+    {
+      "completed_modalities": [
+        "speech",
+        "video"
+      ],
+      "declared_native_work": 0,
+      "execution_wall_seconds": 4.455638088998967,
+      "physical_work": {
+        "dense_macs": 4364288,
+        "events": 588,
+        "neural_calls": 23,
+        "output_bytes": 65549
+      },
+      "policy": "priority_video_speech_text_image",
+      "prefix_comparisons_passed": true,
+      "result_identity": {
+        "bytes": 286545,
+        "sha256": "3c7342a1009d924477e98310d9ddc728850cee7204754389f100a9e90bf28dac"
+      },
+      "selected_modalities": [
+        "text",
+        "speech",
+        "video"
+      ],
+      "setup_fee_ticks": 10000000,
+      "trajectory_identity": {
+        "bytes": 285370,
+        "sha256": "a0593dc48007b8d94123ee5a15fc8c5ae8f093cd9f7f40af6b832d264f2e017e"
+      },
+      "used_owner_operations": 77
+    },
+    {
+      "completed_modalities": [
+        "image",
+        "speech",
+        "video"
+      ],
+      "declared_native_work": 0,
+      "execution_wall_seconds": 4.508644314002595,
+      "physical_work": {
+        "dense_macs": 4660736,
+        "events": 615,
+        "neural_calls": 24,
+        "output_bytes": 68684
+      },
+      "policy": "priority_video_speech_image_text",
+      "prefix_comparisons_passed": true,
+      "result_identity": {
+        "bytes": 284164,
+        "sha256": "33bdad1aa080cd0a7b77032890577e8744e4c700727618cbc36dc12e5e55fc99"
+      },
+      "selected_modalities": [
+        "text",
+        "image",
+        "speech",
+        "video"
+      ],
+      "setup_fee_ticks": 10000000,
+      "trajectory_identity": {
+        "bytes": 282783,
+        "sha256": "103abf07d348f8c7e008769bd5cf9cd9e5c0b59459602a6d765589782f8424de"
+      },
+      "used_owner_operations": 76
+    },
+    {
+      "completed_modalities": [
+        "text",
+        "image",
+        "speech"
+      ],
+      "declared_native_work": 0,
+      "execution_wall_seconds": 4.961619285008055,
+      "physical_work": {
+        "dense_macs": 2532864,
+        "events": 171,
+        "neural_calls": 20,
+        "output_bytes": 19536
+      },
+      "policy": "greedy_completion_per_remaining_mac",
+      "prefix_comparisons_passed": true,
+      "result_identity": {
+        "bytes": 284850,
+        "sha256": "1afd05fce194eaf0199dbfa90f0d1df7e0e701a2bceb37153f0430f172862852"
+      },
+      "selected_modalities": [
+        "text",
+        "image",
+        "speech"
+      ],
+      "setup_fee_ticks": 10000000,
+      "trajectory_identity": {
+        "bytes": 284394,
+        "sha256": "89438536a40eef131d8fc3218a1a8535f39e46ddb4b67bfeed6ab6cb2c5d862a"
+      },
+      "used_owner_operations": 76
+    },
+    {
+      "completed_modalities": [],
+      "declared_native_work": 0,
+      "execution_wall_seconds": 4.450579762997222,
+      "physical_work": {
+        "dense_macs": 0,
+        "events": 0,
+        "neural_calls": 0,
+        "output_bytes": 0
+      },
+      "policy": "all_wait",
+      "prefix_comparisons_passed": true,
+      "result_identity": {
+        "bytes": 170835,
+        "sha256": "68339c09d7486c1c445891b626a1765ad4f33505f8a949257380c9b1a99b9c9b"
+      },
+      "selected_modalities": [],
+      "setup_fee_ticks": 10000000,
+      "trajectory_identity": {
+        "bytes": 153388,
+        "sha256": "90bb3b6db1cf121dceac3dd5ebd7177485ed4461c00e31a325822bccf4b4477d"
+      },
+      "used_owner_operations": 43
+    }
+  ],
+  "child_processes": [
+    {
+      "command": [
+        "/home/qian-qi/ndu-hcsn-graph-env-282018-r330-v1/.venv/bin/python",
+        "-B",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_baseline_setup_v1/evaluate_baselines.py",
+        "--mode",
+        "baseline",
+        "--repo",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo",
+        "--three-inputs",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/private_inputs/old",
+        "--video-inputs",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/private_inputs/video",
+        "--output",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/results/baseline_00",
+        "--policy",
+        "priority_text_image_speech_video",
+        "--problem-digest",
+        "307286bd00573514155a933158003410aace7d4114b06e33677abde2f0a3c3d1",
+        "--source-freeze",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_baseline_setup_v1/SOURCE_FREEZE_V1.json",
+        "--freeze-sha256",
+        "045ac8cdb16feb58caf7208392c644cee7ac2ce6af089273b7f727ffb405e979",
+        "--actual-inputs",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_baseline_setup_v1/transport/ACTUAL_INPUTS_EXECUTION_V1.json",
+        "--actual-inputs-sha256",
+        "5e96d25ff7537a95219f7dc067204e06a40903bd24305ae7af7e19d7449a11c5"
+      ],
+      "policy": "priority_text_image_speech_video",
+      "returncode": 0,
+      "timed_out": false,
+      "timeout_seconds": 45.0,
+      "wall_seconds": 5.424038301993278
+    },
+    {
+      "command": [
+        "/home/qian-qi/ndu-hcsn-graph-env-282018-r330-v1/.venv/bin/python",
+        "-B",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_baseline_setup_v1/evaluate_baselines.py",
+        "--mode",
+        "baseline",
+        "--repo",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo",
+        "--three-inputs",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/private_inputs/old",
+        "--video-inputs",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/private_inputs/video",
+        "--output",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/results/baseline_01",
+        "--policy",
+        "priority_text_image_video_speech",
+        "--problem-digest",
+        "307286bd00573514155a933158003410aace7d4114b06e33677abde2f0a3c3d1",
+        "--source-freeze",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_baseline_setup_v1/SOURCE_FREEZE_V1.json",
+        "--freeze-sha256",
+        "045ac8cdb16feb58caf7208392c644cee7ac2ce6af089273b7f727ffb405e979",
+        "--actual-inputs",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_baseline_setup_v1/transport/ACTUAL_INPUTS_EXECUTION_V1.json",
+        "--actual-inputs-sha256",
+        "5e96d25ff7537a95219f7dc067204e06a40903bd24305ae7af7e19d7449a11c5"
+      ],
+      "policy": "priority_text_image_video_speech",
+      "returncode": 0,
+      "timed_out": false,
+      "timeout_seconds": 45.0,
+      "wall_seconds": 5.376647565004532
+    },
+    {
+      "command": [
+        "/home/qian-qi/ndu-hcsn-graph-env-282018-r330-v1/.venv/bin/python",
+        "-B",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_baseline_setup_v1/evaluate_baselines.py",
+        "--mode",
+        "baseline",
+        "--repo",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo",
+        "--three-inputs",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/private_inputs/old",
+        "--video-inputs",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/private_inputs/video",
+        "--output",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/results/baseline_02",
+        "--policy",
+        "priority_text_speech_image_video",
+        "--problem-digest",
+        "307286bd00573514155a933158003410aace7d4114b06e33677abde2f0a3c3d1",
+        "--source-freeze",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_baseline_setup_v1/SOURCE_FREEZE_V1.json",
+        "--freeze-sha256",
+        "045ac8cdb16feb58caf7208392c644cee7ac2ce6af089273b7f727ffb405e979",
+        "--actual-inputs",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_baseline_setup_v1/transport/ACTUAL_INPUTS_EXECUTION_V1.json",
+        "--actual-inputs-sha256",
+        "5e96d25ff7537a95219f7dc067204e06a40903bd24305ae7af7e19d7449a11c5"
+      ],
+      "policy": "priority_text_speech_image_video",
+      "returncode": 0,
+      "timed_out": false,
+      "timeout_seconds": 45.0,
+      "wall_seconds": 5.426089806991513
+    },
+    {
+      "command": [
+        "/home/qian-qi/ndu-hcsn-graph-env-282018-r330-v1/.venv/bin/python",
+        "-B",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_baseline_setup_v1/evaluate_baselines.py",
+        "--mode",
+        "baseline",
+        "--repo",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo",
+        "--three-inputs",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/private_inputs/old",
+        "--video-inputs",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/private_inputs/video",
+        "--output",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/results/baseline_03",
+        "--policy",
+        "priority_text_speech_video_image",
+        "--problem-digest",
+        "307286bd00573514155a933158003410aace7d4114b06e33677abde2f0a3c3d1",
+        "--source-freeze",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_baseline_setup_v1/SOURCE_FREEZE_V1.json",
+        "--freeze-sha256",
+        "045ac8cdb16feb58caf7208392c644cee7ac2ce6af089273b7f727ffb405e979",
+        "--actual-inputs",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_baseline_setup_v1/transport/ACTUAL_INPUTS_EXECUTION_V1.json",
+        "--actual-inputs-sha256",
+        "5e96d25ff7537a95219f7dc067204e06a40903bd24305ae7af7e19d7449a11c5"
+      ],
+      "policy": "priority_text_speech_video_image",
+      "returncode": 0,
+      "timed_out": false,
+      "timeout_seconds": 45.0,
+      "wall_seconds": 5.889195379000739
+    },
+    {
+      "command": [
+        "/home/qian-qi/ndu-hcsn-graph-env-282018-r330-v1/.venv/bin/python",
+        "-B",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_baseline_setup_v1/evaluate_baselines.py",
+        "--mode",
+        "baseline",
+        "--repo",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo",
+        "--three-inputs",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/private_inputs/old",
+        "--video-inputs",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/private_inputs/video",
+        "--output",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/results/baseline_04",
+        "--policy",
+        "priority_text_video_image_speech",
+        "--problem-digest",
+        "307286bd00573514155a933158003410aace7d4114b06e33677abde2f0a3c3d1",
+        "--source-freeze",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_baseline_setup_v1/SOURCE_FREEZE_V1.json",
+        "--freeze-sha256",
+        "045ac8cdb16feb58caf7208392c644cee7ac2ce6af089273b7f727ffb405e979",
+        "--actual-inputs",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_baseline_setup_v1/transport/ACTUAL_INPUTS_EXECUTION_V1.json",
+        "--actual-inputs-sha256",
+        "5e96d25ff7537a95219f7dc067204e06a40903bd24305ae7af7e19d7449a11c5"
+      ],
+      "policy": "priority_text_video_image_speech",
+      "returncode": 0,
+      "timed_out": false,
+      "timeout_seconds": 45.0,
+      "wall_seconds": 5.325574575996143
+    },
+    {
+      "command": [
+        "/home/qian-qi/ndu-hcsn-graph-env-282018-r330-v1/.venv/bin/python",
+        "-B",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_baseline_setup_v1/evaluate_baselines.py",
+        "--mode",
+        "baseline",
+        "--repo",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo",
+        "--three-inputs",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/private_inputs/old",
+        "--video-inputs",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/private_inputs/video",
+        "--output",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/results/baseline_05",
+        "--policy",
+        "priority_text_video_speech_image",
+        "--problem-digest",
+        "307286bd00573514155a933158003410aace7d4114b06e33677abde2f0a3c3d1",
+        "--source-freeze",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_baseline_setup_v1/SOURCE_FREEZE_V1.json",
+        "--freeze-sha256",
+        "045ac8cdb16feb58caf7208392c644cee7ac2ce6af089273b7f727ffb405e979",
+        "--actual-inputs",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_baseline_setup_v1/transport/ACTUAL_INPUTS_EXECUTION_V1.json",
+        "--actual-inputs-sha256",
+        "5e96d25ff7537a95219f7dc067204e06a40903bd24305ae7af7e19d7449a11c5"
+      ],
+      "policy": "priority_text_video_speech_image",
+      "returncode": 0,
+      "timed_out": false,
+      "timeout_seconds": 45.0,
+      "wall_seconds": 5.430261040994083
+    },
+    {
+      "command": [
+        "/home/qian-qi/ndu-hcsn-graph-env-282018-r330-v1/.venv/bin/python",
+        "-B",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_baseline_setup_v1/evaluate_baselines.py",
+        "--mode",
+        "baseline",
+        "--repo",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo",
+        "--three-inputs",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/private_inputs/old",
+        "--video-inputs",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/private_inputs/video",
+        "--output",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/results/baseline_06",
+        "--policy",
+        "priority_image_text_speech_video",
+        "--problem-digest",
+        "307286bd00573514155a933158003410aace7d4114b06e33677abde2f0a3c3d1",
+        "--source-freeze",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_baseline_setup_v1/SOURCE_FREEZE_V1.json",
+        "--freeze-sha256",
+        "045ac8cdb16feb58caf7208392c644cee7ac2ce6af089273b7f727ffb405e979",
+        "--actual-inputs",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_baseline_setup_v1/transport/ACTUAL_INPUTS_EXECUTION_V1.json",
+        "--actual-inputs-sha256",
+        "5e96d25ff7537a95219f7dc067204e06a40903bd24305ae7af7e19d7449a11c5"
+      ],
+      "policy": "priority_image_text_speech_video",
+      "returncode": 0,
+      "timed_out": false,
+      "timeout_seconds": 45.0,
+      "wall_seconds": 5.3768506799970055
+    },
+    {
+      "command": [
+        "/home/qian-qi/ndu-hcsn-graph-env-282018-r330-v1/.venv/bin/python",
+        "-B",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_baseline_setup_v1/evaluate_baselines.py",
+        "--mode",
+        "baseline",
+        "--repo",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo",
+        "--three-inputs",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/private_inputs/old",
+        "--video-inputs",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/private_inputs/video",
+        "--output",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/results/baseline_07",
+        "--policy",
+        "priority_image_text_video_speech",
+        "--problem-digest",
+        "307286bd00573514155a933158003410aace7d4114b06e33677abde2f0a3c3d1",
+        "--source-freeze",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_baseline_setup_v1/SOURCE_FREEZE_V1.json",
+        "--freeze-sha256",
+        "045ac8cdb16feb58caf7208392c644cee7ac2ce6af089273b7f727ffb405e979",
+        "--actual-inputs",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_baseline_setup_v1/transport/ACTUAL_INPUTS_EXECUTION_V1.json",
+        "--actual-inputs-sha256",
+        "5e96d25ff7537a95219f7dc067204e06a40903bd24305ae7af7e19d7449a11c5"
+      ],
+      "policy": "priority_image_text_video_speech",
+      "returncode": 0,
+      "timed_out": false,
+      "timeout_seconds": 45.0,
+      "wall_seconds": 5.375974213005975
+    },
+    {
+      "command": [
+        "/home/qian-qi/ndu-hcsn-graph-env-282018-r330-v1/.venv/bin/python",
+        "-B",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_baseline_setup_v1/evaluate_baselines.py",
+        "--mode",
+        "baseline",
+        "--repo",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo",
+        "--three-inputs",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/private_inputs/old",
+        "--video-inputs",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/private_inputs/video",
+        "--output",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/results/baseline_08",
+        "--policy",
+        "priority_image_speech_text_video",
+        "--problem-digest",
+        "307286bd00573514155a933158003410aace7d4114b06e33677abde2f0a3c3d1",
+        "--source-freeze",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_baseline_setup_v1/SOURCE_FREEZE_V1.json",
+        "--freeze-sha256",
+        "045ac8cdb16feb58caf7208392c644cee7ac2ce6af089273b7f727ffb405e979",
+        "--actual-inputs",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_baseline_setup_v1/transport/ACTUAL_INPUTS_EXECUTION_V1.json",
+        "--actual-inputs-sha256",
+        "5e96d25ff7537a95219f7dc067204e06a40903bd24305ae7af7e19d7449a11c5"
+      ],
+      "policy": "priority_image_speech_text_video",
+      "returncode": 0,
+      "timed_out": false,
+      "timeout_seconds": 45.0,
+      "wall_seconds": 5.376889316001325
+    },
+    {
+      "command": [
+        "/home/qian-qi/ndu-hcsn-graph-env-282018-r330-v1/.venv/bin/python",
+        "-B",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_baseline_setup_v1/evaluate_baselines.py",
+        "--mode",
+        "baseline",
+        "--repo",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo",
+        "--three-inputs",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/private_inputs/old",
+        "--video-inputs",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/private_inputs/video",
+        "--output",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/results/baseline_09",
+        "--policy",
+        "priority_image_speech_video_text",
+        "--problem-digest",
+        "307286bd00573514155a933158003410aace7d4114b06e33677abde2f0a3c3d1",
+        "--source-freeze",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_baseline_setup_v1/SOURCE_FREEZE_V1.json",
+        "--freeze-sha256",
+        "045ac8cdb16feb58caf7208392c644cee7ac2ce6af089273b7f727ffb405e979",
+        "--actual-inputs",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_baseline_setup_v1/transport/ACTUAL_INPUTS_EXECUTION_V1.json",
+        "--actual-inputs-sha256",
+        "5e96d25ff7537a95219f7dc067204e06a40903bd24305ae7af7e19d7449a11c5"
+      ],
+      "policy": "priority_image_speech_video_text",
+      "returncode": 0,
+      "timed_out": false,
+      "timeout_seconds": 45.0,
+      "wall_seconds": 5.737907647009706
+    },
+    {
+      "command": [
+        "/home/qian-qi/ndu-hcsn-graph-env-282018-r330-v1/.venv/bin/python",
+        "-B",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_baseline_setup_v1/evaluate_baselines.py",
+        "--mode",
+        "baseline",
+        "--repo",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo",
+        "--three-inputs",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/private_inputs/old",
+        "--video-inputs",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/private_inputs/video",
+        "--output",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/results/baseline_10",
+        "--policy",
+        "priority_image_video_text_speech",
+        "--problem-digest",
+        "307286bd00573514155a933158003410aace7d4114b06e33677abde2f0a3c3d1",
+        "--source-freeze",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_baseline_setup_v1/SOURCE_FREEZE_V1.json",
+        "--freeze-sha256",
+        "045ac8cdb16feb58caf7208392c644cee7ac2ce6af089273b7f727ffb405e979",
+        "--actual-inputs",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_baseline_setup_v1/transport/ACTUAL_INPUTS_EXECUTION_V1.json",
+        "--actual-inputs-sha256",
+        "5e96d25ff7537a95219f7dc067204e06a40903bd24305ae7af7e19d7449a11c5"
+      ],
+      "policy": "priority_image_video_text_speech",
+      "returncode": 0,
+      "timed_out": false,
+      "timeout_seconds": 45.0,
+      "wall_seconds": 5.429748673996073
+    },
+    {
+      "command": [
+        "/home/qian-qi/ndu-hcsn-graph-env-282018-r330-v1/.venv/bin/python",
+        "-B",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_baseline_setup_v1/evaluate_baselines.py",
+        "--mode",
+        "baseline",
+        "--repo",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo",
+        "--three-inputs",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/private_inputs/old",
+        "--video-inputs",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/private_inputs/video",
+        "--output",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/results/baseline_11",
+        "--policy",
+        "priority_image_video_speech_text",
+        "--problem-digest",
+        "307286bd00573514155a933158003410aace7d4114b06e33677abde2f0a3c3d1",
+        "--source-freeze",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_baseline_setup_v1/SOURCE_FREEZE_V1.json",
+        "--freeze-sha256",
+        "045ac8cdb16feb58caf7208392c644cee7ac2ce6af089273b7f727ffb405e979",
+        "--actual-inputs",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_baseline_setup_v1/transport/ACTUAL_INPUTS_EXECUTION_V1.json",
+        "--actual-inputs-sha256",
+        "5e96d25ff7537a95219f7dc067204e06a40903bd24305ae7af7e19d7449a11c5"
+      ],
+      "policy": "priority_image_video_speech_text",
+      "returncode": 0,
+      "timed_out": false,
+      "timeout_seconds": 45.0,
+      "wall_seconds": 5.937424927004031
+    },
+    {
+      "command": [
+        "/home/qian-qi/ndu-hcsn-graph-env-282018-r330-v1/.venv/bin/python",
+        "-B",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_baseline_setup_v1/evaluate_baselines.py",
+        "--mode",
+        "baseline",
+        "--repo",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo",
+        "--three-inputs",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/private_inputs/old",
+        "--video-inputs",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/private_inputs/video",
+        "--output",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/results/baseline_12",
+        "--policy",
+        "priority_speech_text_image_video",
+        "--problem-digest",
+        "307286bd00573514155a933158003410aace7d4114b06e33677abde2f0a3c3d1",
+        "--source-freeze",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_baseline_setup_v1/SOURCE_FREEZE_V1.json",
+        "--freeze-sha256",
+        "045ac8cdb16feb58caf7208392c644cee7ac2ce6af089273b7f727ffb405e979",
+        "--actual-inputs",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_baseline_setup_v1/transport/ACTUAL_INPUTS_EXECUTION_V1.json",
+        "--actual-inputs-sha256",
+        "5e96d25ff7537a95219f7dc067204e06a40903bd24305ae7af7e19d7449a11c5"
+      ],
+      "policy": "priority_speech_text_image_video",
+      "returncode": 0,
+      "timed_out": false,
+      "timeout_seconds": 45.0,
+      "wall_seconds": 5.6271352369949454
+    },
+    {
+      "command": [
+        "/home/qian-qi/ndu-hcsn-graph-env-282018-r330-v1/.venv/bin/python",
+        "-B",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_baseline_setup_v1/evaluate_baselines.py",
+        "--mode",
+        "baseline",
+        "--repo",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo",
+        "--three-inputs",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/private_inputs/old",
+        "--video-inputs",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/private_inputs/video",
+        "--output",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/results/baseline_13",
+        "--policy",
+        "priority_speech_text_video_image",
+        "--problem-digest",
+        "307286bd00573514155a933158003410aace7d4114b06e33677abde2f0a3c3d1",
+        "--source-freeze",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_baseline_setup_v1/SOURCE_FREEZE_V1.json",
+        "--freeze-sha256",
+        "045ac8cdb16feb58caf7208392c644cee7ac2ce6af089273b7f727ffb405e979",
+        "--actual-inputs",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_baseline_setup_v1/transport/ACTUAL_INPUTS_EXECUTION_V1.json",
+        "--actual-inputs-sha256",
+        "5e96d25ff7537a95219f7dc067204e06a40903bd24305ae7af7e19d7449a11c5"
+      ],
+      "policy": "priority_speech_text_video_image",
+      "returncode": 0,
+      "timed_out": false,
+      "timeout_seconds": 45.0,
+      "wall_seconds": 5.526754306993098
+    },
+    {
+      "command": [
+        "/home/qian-qi/ndu-hcsn-graph-env-282018-r330-v1/.venv/bin/python",
+        "-B",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_baseline_setup_v1/evaluate_baselines.py",
+        "--mode",
+        "baseline",
+        "--repo",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo",
+        "--three-inputs",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/private_inputs/old",
+        "--video-inputs",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/private_inputs/video",
+        "--output",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/results/baseline_14",
+        "--policy",
+        "priority_speech_image_text_video",
+        "--problem-digest",
+        "307286bd00573514155a933158003410aace7d4114b06e33677abde2f0a3c3d1",
+        "--source-freeze",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_baseline_setup_v1/SOURCE_FREEZE_V1.json",
+        "--freeze-sha256",
+        "045ac8cdb16feb58caf7208392c644cee7ac2ce6af089273b7f727ffb405e979",
+        "--actual-inputs",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_baseline_setup_v1/transport/ACTUAL_INPUTS_EXECUTION_V1.json",
+        "--actual-inputs-sha256",
+        "5e96d25ff7537a95219f7dc067204e06a40903bd24305ae7af7e19d7449a11c5"
+      ],
+      "policy": "priority_speech_image_text_video",
+      "returncode": 0,
+      "timed_out": false,
+      "timeout_seconds": 45.0,
+      "wall_seconds": 5.476115589000983
+    },
+    {
+      "command": [
+        "/home/qian-qi/ndu-hcsn-graph-env-282018-r330-v1/.venv/bin/python",
+        "-B",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_baseline_setup_v1/evaluate_baselines.py",
+        "--mode",
+        "baseline",
+        "--repo",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo",
+        "--three-inputs",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/private_inputs/old",
+        "--video-inputs",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/private_inputs/video",
+        "--output",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/results/baseline_15",
+        "--policy",
+        "priority_speech_image_video_text",
+        "--problem-digest",
+        "307286bd00573514155a933158003410aace7d4114b06e33677abde2f0a3c3d1",
+        "--source-freeze",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_baseline_setup_v1/SOURCE_FREEZE_V1.json",
+        "--freeze-sha256",
+        "045ac8cdb16feb58caf7208392c644cee7ac2ce6af089273b7f727ffb405e979",
+        "--actual-inputs",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_baseline_setup_v1/transport/ACTUAL_INPUTS_EXECUTION_V1.json",
+        "--actual-inputs-sha256",
+        "5e96d25ff7537a95219f7dc067204e06a40903bd24305ae7af7e19d7449a11c5"
+      ],
+      "policy": "priority_speech_image_video_text",
+      "returncode": 0,
+      "timed_out": false,
+      "timeout_seconds": 45.0,
+      "wall_seconds": 5.732354085994302
+    },
+    {
+      "command": [
+        "/home/qian-qi/ndu-hcsn-graph-env-282018-r330-v1/.venv/bin/python",
+        "-B",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_baseline_setup_v1/evaluate_baselines.py",
+        "--mode",
+        "baseline",
+        "--repo",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo",
+        "--three-inputs",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/private_inputs/old",
+        "--video-inputs",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/private_inputs/video",
+        "--output",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/results/baseline_16",
+        "--policy",
+        "priority_speech_video_text_image",
+        "--problem-digest",
+        "307286bd00573514155a933158003410aace7d4114b06e33677abde2f0a3c3d1",
+        "--source-freeze",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_baseline_setup_v1/SOURCE_FREEZE_V1.json",
+        "--freeze-sha256",
+        "045ac8cdb16feb58caf7208392c644cee7ac2ce6af089273b7f727ffb405e979",
+        "--actual-inputs",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_baseline_setup_v1/transport/ACTUAL_INPUTS_EXECUTION_V1.json",
+        "--actual-inputs-sha256",
+        "5e96d25ff7537a95219f7dc067204e06a40903bd24305ae7af7e19d7449a11c5"
+      ],
+      "policy": "priority_speech_video_text_image",
+      "returncode": 0,
+      "timed_out": false,
+      "timeout_seconds": 45.0,
+      "wall_seconds": 5.482011031010188
+    },
+    {
+      "command": [
+        "/home/qian-qi/ndu-hcsn-graph-env-282018-r330-v1/.venv/bin/python",
+        "-B",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_baseline_setup_v1/evaluate_baselines.py",
+        "--mode",
+        "baseline",
+        "--repo",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo",
+        "--three-inputs",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/private_inputs/old",
+        "--video-inputs",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/private_inputs/video",
+        "--output",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/results/baseline_17",
+        "--policy",
+        "priority_speech_video_image_text",
+        "--problem-digest",
+        "307286bd00573514155a933158003410aace7d4114b06e33677abde2f0a3c3d1",
+        "--source-freeze",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_baseline_setup_v1/SOURCE_FREEZE_V1.json",
+        "--freeze-sha256",
+        "045ac8cdb16feb58caf7208392c644cee7ac2ce6af089273b7f727ffb405e979",
+        "--actual-inputs",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_baseline_setup_v1/transport/ACTUAL_INPUTS_EXECUTION_V1.json",
+        "--actual-inputs-sha256",
+        "5e96d25ff7537a95219f7dc067204e06a40903bd24305ae7af7e19d7449a11c5"
+      ],
+      "policy": "priority_speech_video_image_text",
+      "returncode": 0,
+      "timed_out": false,
+      "timeout_seconds": 45.0,
+      "wall_seconds": 5.3264337519940455
+    },
+    {
+      "command": [
+        "/home/qian-qi/ndu-hcsn-graph-env-282018-r330-v1/.venv/bin/python",
+        "-B",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_baseline_setup_v1/evaluate_baselines.py",
+        "--mode",
+        "baseline",
+        "--repo",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo",
+        "--three-inputs",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/private_inputs/old",
+        "--video-inputs",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/private_inputs/video",
+        "--output",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/results/baseline_18",
+        "--policy",
+        "priority_video_text_image_speech",
+        "--problem-digest",
+        "307286bd00573514155a933158003410aace7d4114b06e33677abde2f0a3c3d1",
+        "--source-freeze",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_baseline_setup_v1/SOURCE_FREEZE_V1.json",
+        "--freeze-sha256",
+        "045ac8cdb16feb58caf7208392c644cee7ac2ce6af089273b7f727ffb405e979",
+        "--actual-inputs",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_baseline_setup_v1/transport/ACTUAL_INPUTS_EXECUTION_V1.json",
+        "--actual-inputs-sha256",
+        "5e96d25ff7537a95219f7dc067204e06a40903bd24305ae7af7e19d7449a11c5"
+      ],
+      "policy": "priority_video_text_image_speech",
+      "returncode": 0,
+      "timed_out": false,
+      "timeout_seconds": 45.0,
+      "wall_seconds": 5.378083241987042
+    },
+    {
+      "command": [
+        "/home/qian-qi/ndu-hcsn-graph-env-282018-r330-v1/.venv/bin/python",
+        "-B",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_baseline_setup_v1/evaluate_baselines.py",
+        "--mode",
+        "baseline",
+        "--repo",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo",
+        "--three-inputs",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/private_inputs/old",
+        "--video-inputs",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/private_inputs/video",
+        "--output",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/results/baseline_19",
+        "--policy",
+        "priority_video_text_speech_image",
+        "--problem-digest",
+        "307286bd00573514155a933158003410aace7d4114b06e33677abde2f0a3c3d1",
+        "--source-freeze",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_baseline_setup_v1/SOURCE_FREEZE_V1.json",
+        "--freeze-sha256",
+        "045ac8cdb16feb58caf7208392c644cee7ac2ce6af089273b7f727ffb405e979",
+        "--actual-inputs",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_baseline_setup_v1/transport/ACTUAL_INPUTS_EXECUTION_V1.json",
+        "--actual-inputs-sha256",
+        "5e96d25ff7537a95219f7dc067204e06a40903bd24305ae7af7e19d7449a11c5"
+      ],
+      "policy": "priority_video_text_speech_image",
+      "returncode": 0,
+      "timed_out": false,
+      "timeout_seconds": 45.0,
+      "wall_seconds": 5.3731995549896965
+    },
+    {
+      "command": [
+        "/home/qian-qi/ndu-hcsn-graph-env-282018-r330-v1/.venv/bin/python",
+        "-B",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_baseline_setup_v1/evaluate_baselines.py",
+        "--mode",
+        "baseline",
+        "--repo",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo",
+        "--three-inputs",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/private_inputs/old",
+        "--video-inputs",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/private_inputs/video",
+        "--output",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/results/baseline_20",
+        "--policy",
+        "priority_video_image_text_speech",
+        "--problem-digest",
+        "307286bd00573514155a933158003410aace7d4114b06e33677abde2f0a3c3d1",
+        "--source-freeze",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_baseline_setup_v1/SOURCE_FREEZE_V1.json",
+        "--freeze-sha256",
+        "045ac8cdb16feb58caf7208392c644cee7ac2ce6af089273b7f727ffb405e979",
+        "--actual-inputs",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_baseline_setup_v1/transport/ACTUAL_INPUTS_EXECUTION_V1.json",
+        "--actual-inputs-sha256",
+        "5e96d25ff7537a95219f7dc067204e06a40903bd24305ae7af7e19d7449a11c5"
+      ],
+      "policy": "priority_video_image_text_speech",
+      "returncode": 0,
+      "timed_out": false,
+      "timeout_seconds": 45.0,
+      "wall_seconds": 5.579850420006551
+    },
+    {
+      "command": [
+        "/home/qian-qi/ndu-hcsn-graph-env-282018-r330-v1/.venv/bin/python",
+        "-B",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_baseline_setup_v1/evaluate_baselines.py",
+        "--mode",
+        "baseline",
+        "--repo",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo",
+        "--three-inputs",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/private_inputs/old",
+        "--video-inputs",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/private_inputs/video",
+        "--output",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/results/baseline_21",
+        "--policy",
+        "priority_video_image_speech_text",
+        "--problem-digest",
+        "307286bd00573514155a933158003410aace7d4114b06e33677abde2f0a3c3d1",
+        "--source-freeze",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_baseline_setup_v1/SOURCE_FREEZE_V1.json",
+        "--freeze-sha256",
+        "045ac8cdb16feb58caf7208392c644cee7ac2ce6af089273b7f727ffb405e979",
+        "--actual-inputs",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_baseline_setup_v1/transport/ACTUAL_INPUTS_EXECUTION_V1.json",
+        "--actual-inputs-sha256",
+        "5e96d25ff7537a95219f7dc067204e06a40903bd24305ae7af7e19d7449a11c5"
+      ],
+      "policy": "priority_video_image_speech_text",
+      "returncode": 0,
+      "timed_out": false,
+      "timeout_seconds": 45.0,
+      "wall_seconds": 5.325145818002056
+    },
+    {
+      "command": [
+        "/home/qian-qi/ndu-hcsn-graph-env-282018-r330-v1/.venv/bin/python",
+        "-B",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_baseline_setup_v1/evaluate_baselines.py",
+        "--mode",
+        "baseline",
+        "--repo",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo",
+        "--three-inputs",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/private_inputs/old",
+        "--video-inputs",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/private_inputs/video",
+        "--output",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/results/baseline_22",
+        "--policy",
+        "priority_video_speech_text_image",
+        "--problem-digest",
+        "307286bd00573514155a933158003410aace7d4114b06e33677abde2f0a3c3d1",
+        "--source-freeze",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_baseline_setup_v1/SOURCE_FREEZE_V1.json",
+        "--freeze-sha256",
+        "045ac8cdb16feb58caf7208392c644cee7ac2ce6af089273b7f727ffb405e979",
+        "--actual-inputs",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_baseline_setup_v1/transport/ACTUAL_INPUTS_EXECUTION_V1.json",
+        "--actual-inputs-sha256",
+        "5e96d25ff7537a95219f7dc067204e06a40903bd24305ae7af7e19d7449a11c5"
+      ],
+      "policy": "priority_video_speech_text_image",
+      "returncode": 0,
+      "timed_out": false,
+      "timeout_seconds": 45.0,
+      "wall_seconds": 5.430361266000546
+    },
+    {
+      "command": [
+        "/home/qian-qi/ndu-hcsn-graph-env-282018-r330-v1/.venv/bin/python",
+        "-B",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_baseline_setup_v1/evaluate_baselines.py",
+        "--mode",
+        "baseline",
+        "--repo",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo",
+        "--three-inputs",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/private_inputs/old",
+        "--video-inputs",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/private_inputs/video",
+        "--output",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/results/baseline_23",
+        "--policy",
+        "priority_video_speech_image_text",
+        "--problem-digest",
+        "307286bd00573514155a933158003410aace7d4114b06e33677abde2f0a3c3d1",
+        "--source-freeze",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_baseline_setup_v1/SOURCE_FREEZE_V1.json",
+        "--freeze-sha256",
+        "045ac8cdb16feb58caf7208392c644cee7ac2ce6af089273b7f727ffb405e979",
+        "--actual-inputs",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_baseline_setup_v1/transport/ACTUAL_INPUTS_EXECUTION_V1.json",
+        "--actual-inputs-sha256",
+        "5e96d25ff7537a95219f7dc067204e06a40903bd24305ae7af7e19d7449a11c5"
+      ],
+      "policy": "priority_video_speech_image_text",
+      "returncode": 0,
+      "timed_out": false,
+      "timeout_seconds": 45.0,
+      "wall_seconds": 5.52447515600943
+    },
+    {
+      "command": [
+        "/home/qian-qi/ndu-hcsn-graph-env-282018-r330-v1/.venv/bin/python",
+        "-B",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_baseline_setup_v1/evaluate_baselines.py",
+        "--mode",
+        "baseline",
+        "--repo",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo",
+        "--three-inputs",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/private_inputs/old",
+        "--video-inputs",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/private_inputs/video",
+        "--output",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/results/baseline_24",
+        "--policy",
+        "greedy_completion_per_remaining_mac",
+        "--problem-digest",
+        "307286bd00573514155a933158003410aace7d4114b06e33677abde2f0a3c3d1",
+        "--source-freeze",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_baseline_setup_v1/SOURCE_FREEZE_V1.json",
+        "--freeze-sha256",
+        "045ac8cdb16feb58caf7208392c644cee7ac2ce6af089273b7f727ffb405e979",
+        "--actual-inputs",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_baseline_setup_v1/transport/ACTUAL_INPUTS_EXECUTION_V1.json",
+        "--actual-inputs-sha256",
+        "5e96d25ff7537a95219f7dc067204e06a40903bd24305ae7af7e19d7449a11c5"
+      ],
+      "policy": "greedy_completion_per_remaining_mac",
+      "returncode": 0,
+      "timed_out": false,
+      "timeout_seconds": 45.0,
+      "wall_seconds": 5.830053580997628
+    },
+    {
+      "command": [
+        "/home/qian-qi/ndu-hcsn-graph-env-282018-r330-v1/.venv/bin/python",
+        "-B",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_baseline_setup_v1/evaluate_baselines.py",
+        "--mode",
+        "baseline",
+        "--repo",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo",
+        "--three-inputs",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/private_inputs/old",
+        "--video-inputs",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/private_inputs/video",
+        "--output",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/results/baseline_25",
+        "--policy",
+        "all_wait",
+        "--problem-digest",
+        "307286bd00573514155a933158003410aace7d4114b06e33677abde2f0a3c3d1",
+        "--source-freeze",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_baseline_setup_v1/SOURCE_FREEZE_V1.json",
+        "--freeze-sha256",
+        "045ac8cdb16feb58caf7208392c644cee7ac2ce6af089273b7f727ffb405e979",
+        "--actual-inputs",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_baseline_setup_actual_rog_v1/four_modal_baseline_setup_work/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_baseline_setup_v1/transport/ACTUAL_INPUTS_EXECUTION_V1.json",
+        "--actual-inputs-sha256",
+        "5e96d25ff7537a95219f7dc067204e06a40903bd24305ae7af7e19d7449a11c5"
+      ],
+      "policy": "all_wait",
+      "returncode": 0,
+      "timed_out": false,
+      "timeout_seconds": 45.0,
+      "wall_seconds": 5.384855384007096
+    }
+  ],
+  "common_problem_digest": "307286bd00573514155a933158003410aace7d4114b06e33677abde2f0a3c3d1",
+  "conditional_variance": 0,
+  "execution_complete": true,
+  "host_and_audit_cost_separate_from_declared_native_setup": true,
+  "host_observed_times": {
+    "common_graph_and_formula_validation_seconds": 1.81625597900711,
+    "original_A_readonly_validation_seconds": 0.75586264100275,
+    "parent_registry_load_seconds": 0.028732487000524998
+  },
+  "native_deployment_calls": 0,
+  "natural_quality_or_new_holdout_claim": false,
+  "new_actual_baseline_paths": 26,
+  "offline_native_calls": 3,
+  "original_A": {
+    "new_model_calls": 0,
+    "new_native_calls": 0,
+    "original_coverage_complete": false,
+    "original_generation_gap": 1.9539925233402758e-14,
+    "original_generation_interval": [
+      -0.29946342817202226,
+      -0.2994634281720027
+    ],
+    "original_graph_bindings": [
+      "80253c5d35051bb642a59e68211d1eabb8ddd22d41dc7e16589809fdc42423aa",
+      "7095a446075dfbcc4112b4f7ba95a47210728805921fd4d393d10752f14ab319",
+      "e28e36319f3cee6f43f0e3c06081cd7e342cc0f3a07f85cca350673bcea0754c",
+      "244f8fe61b0eb49e62f555bd01d25401c156f3604e011b12acb7ba9aa48b1bc9"
+    ],
+    "original_native_work": 2313211,
+    "original_objective": {
+      "actual_resource_digest": "4e4b40c2e682d0c3341e968561c153354746017df29c5583da015d8b5505b523",
+      "actual_resources": {
+        "action_costs": {
+          "image.initialize": [
+            254464,
+            1,
+            28,
+            0
+          ],
+          "image.readout": [
+            58368,
+            1,
+            0,
+            3136
+          ],
+          "speech.initialize": [
+            655360,
+            1,
+            64,
+            0
+          ],
+          "speech.readout": [
+            270336,
+            1,
+            0,
+            16384
+          ],
+          "text.advance": [
+            16384,
+            1,
+            1,
+            0
+          ],
+          "text.initialize": [
+            1048576,
+            1,
+            64,
+            0
+          ],
+          "text.readout": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "video.advance": [
+            182272,
+            1,
+            64,
+            0
+          ],
+          "video.initialize": [
+            729088,
+            1,
+            256,
+            0
+          ],
+          "video.readout": [
+            229376,
+            1,
+            0,
+            12288
+          ],
+          "wait": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "axes": [
+          "dense_macs",
+          "neural_calls",
+          "events",
+          "output_bytes"
+        ],
+        "composition_sources": {
+          "__init__.py": "70d34594bd08ab529a9209a9c913caf00908605a63ad6d656569e5e877ce96f4",
+          "four_contract.py": "accc5801a29e62fbad4872a0b00fbe11d7dcb797063f52e23a0370c17902361f",
+          "four_registry.py": "999402eeb24e14317a46ed2dc7cef8111ff060be448e31e27e9bb68489bacecc",
+          "functional_joint.py": "1e3cb9922790c03b6b5cf9a94adfd15e6fc69308d1a561526106986411414ca6"
+        },
+        "dense_macs_exclude": [
+          "scan",
+          "nonlinearities",
+          "sampling",
+          "layout",
+          "validation",
+          "I/O",
+          "serialization",
+          "database",
+          "loading"
+        ],
+        "external_delivery_acknowledged": false,
+        "frozen_imports": {
+          "durable_real_forward_v1.durable_bridge": "2cf30594196dd9ed62cd88af617e28698662923f5189182f54a7f5c069fc4bbd",
+          "durable_state_v1.budget_types": "4a308ee94b3f395b576034cca064064761da908b0d647395ea62b7cb96ea94fc",
+          "joint_real_forward_v1.joint_bridge": "fd5521cbe54d61a39e71b2fd38f7c7dfa068aa1bba7efdb0c02df45f4d6cd734",
+          "joint_state_v1.joint_owner": "1e329e0813a0fc386aa61137c19d32e666e6b4093fe31d393c3786317a86e35d",
+          "model_store": "35f88418ea27ba8dfe3c3ebb325616ca5f0f8427a1428ad69acefc348aa47825",
+          "real_adapters": "1e1bfd763ff259093c9e8bccf50230dfa4c53706335c526059afb7b35fe4000f",
+          "state_codec": "41ddfda5397c239081b800cba5bd2fe51b69182c04ae72e1f287504c180d70e4",
+          "video_adapter": "6e00ef92abd2de9d0e09691febfa9e52441ff5fa5e56e078068eb45029f50edf",
+          "video_store": "073c396f79b4f1b79f684685959c5a35a2d0af8275ccaedf25ec805d2afeef2f"
+        },
+        "full_physical_cost": [
+          4726272,
+          28,
+          619,
+          68688
+        ],
+        "maximum_batch_tickets": 5,
+        "maximum_owner_operations": 80,
+        "maximum_progress": [
+          32,
+          2,
+          2,
+          8
+        ],
+        "maximum_retained_serialized_bytes": 67108864,
+        "model_controller_and_outbox_commit_together": true,
+        "owner_profile": "hepta.joint-forward-state.v1",
+        "owner_reservation_is_not_confirmation_of_execution": true,
+        "replay_is_not_new_output": true,
+        "schema": "hepta.four-frozen-forward-resources.v1",
+        "state_storage_separate_from_output_bytes": true,
+        "stop_cost": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "units": [
+          "executed dense multiply-accumulates including unused projections",
+          "actual neural root calls",
+          "HCSN batch-times-sequence events including padding",
+          "new logical tensor bytes committed once to outbox"
+        ],
+        "wall_and_memory_separately_observed": true
+      },
+      "allow_incomplete": true,
+      "cleanup_ticks": 1000000,
+      "complete_table_committed_in_controller_state": true,
+      "completion_loss_ticks": [
+        6000000000,
+        3000000000,
+        4000000000,
+        5000000000
+      ],
+      "conditional_on_successful_execution": true,
+      "controller_sources": {
+        "__init__.py": "8574f5964b9f3321f3e4a83a514df141a808c82f8c406908b4dd2e3a87f0df3f",
+        "controller.py": "9b28e3e710a62ba313007b8d8c2c1e8f743b3e552d4b27c99c14aed1f0d38d8d",
+        "controller_state.py": "1729a137899b6c276d06737d087a4b131223585efd9adc174fa5ea601c20b164",
+        "native.py": "bd4df130a299349cacd6ca3a3f825e0f23b78315c21a9c63a441e046b8324e21",
+        "portfolio.py": "049e600c072846fac46103a41ebf78024b43f7faf3efb4e760aec75613efa39f",
+        "qualified_tail_codec.py": "0217ca6517df7004b62c6edc40d19a72ff2092b3172a476cf815147f3316a0b3"
+      },
+      "deterministic_quotient_variance": 0,
+      "dispatch_ticks": 1000000,
+      "equivalence_scope": "same frozen requests, declared completion losses, fixed quotes and no new information",
+      "full_setup_optimality_claim": false,
+      "generation_graph_only": true,
+      "hard_limits": {
+        "dense_macs": 4726272,
+        "events": 619,
+        "neural_calls": 28,
+        "output_bytes": 68688
+      },
+      "holding_margin_ticks": 256,
+      "holding_rule": "sum over remaining stages of ceil(exact binary64 rho * stage resource ticks) + 256",
+      "horizon": 36,
+      "input_support": {
+        "independent_requests": true,
+        "input_digests": {
+          "image": "091a076d33f70403c1e42e65b908d46c9420d7cc0bf3a14708643cb27906ef3d",
+          "speech": "df526ae97249b368007cf649fc7fb3fb7fb4783e6c2f7cb8feaf3a3422645ce2",
+          "text": "ea9807c035aae281a9e71522aade8306de9c174babcc6cc6779ac3f4e71a10ed",
+          "video": "8eeb064d89ef451ebcb38fd8f70d003c0e03088404c83e87498b1fc42ae2c402"
+        },
+        "selected_video_seed": 2993,
+        "selected_video_step": 400,
+        "shared_semantic_context": false,
+        "text_generator_seed": 2991,
+        "three_manifest": "b6d2861c39b179be92944c1842d0c64b5b23891ef7f0e81fa43b5845c487b998",
+        "video_manifest": "622c9c8787fee289f9e1d86228947e474b2379ccd627c62b17da8030b6f96407"
+      },
+      "legal_action_order": [
+        "text",
+        "image",
+        "speech",
+        "video",
+        "wait"
+      ],
+      "macro_is_search_only": true,
+      "native_authority": "DENY_ALL",
+      "native_input_and_output_contract": "HEPTA_PROGRESS_TAIL_NDU_V1",
+      "native_work_price_ticks": 1,
+      "no_free_retry_after_admitted_failure": true,
+      "no_output_quality_training": true,
+      "one_model_action_per_slot": true,
+      "physical_waits_are_still_admitted": true,
+      "profile_f64_words": [
+        "3ff0000000000000",
+        "3f947ae147ae147b",
+        "3f747ae147ae147b",
+        "3fb999999999999a",
+        "4010000000000000",
+        "3f947ae147ae147b"
+      ],
+      "qualified_native_identity": {
+        "binary_bytes": 23773000,
+        "binary_sha256": "cd732feaf4d8dc832e2da074b73c6af3ab1149eabea8a23882e2dfc8e47768c4",
+        "native_seal_sha256": "49326d6edfd23be9915b2754c20758fb11ddad8140af41446f75a1167168fbea",
+        "qualification_sha256": "0fbf97580dee967cf070f3ee1c27850df2e3333be8ef8f115c470638d7fa16cb",
+        "source_freeze_sha256": "c83f28b583e166c15c06148aa7141050a07e82b9ff9772068b3ca66c985acddf"
+      },
+      "ready_for_native": true,
+      "registry_generation": "80253c5d35051bb642a59e68211d1eabb8ddd22d41dc7e16589809fdc42423aa",
+      "required_capabilities": [
+        "text",
+        "image",
+        "speech",
+        "video"
+      ],
+      "required_completions": [],
+      "resource_manifest": {
+        "action_costs": {
+          "image.initialize": [
+            254464,
+            1,
+            28,
+            0
+          ],
+          "image.readout": [
+            58368,
+            1,
+            0,
+            3136
+          ],
+          "speech.initialize": [
+            655360,
+            1,
+            64,
+            0
+          ],
+          "speech.readout": [
+            270336,
+            1,
+            0,
+            16384
+          ],
+          "text.advance": [
+            16384,
+            1,
+            1,
+            0
+          ],
+          "text.initialize": [
+            1048576,
+            1,
+            64,
+            0
+          ],
+          "text.readout": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "video.advance": [
+            182272,
+            1,
+            64,
+            0
+          ],
+          "video.initialize": [
+            729088,
+            1,
+            256,
+            0
+          ],
+          "video.readout": [
+            229376,
+            1,
+            0,
+            12288
+          ],
+          "wait": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "axes": [
+          "dense_macs",
+          "neural_calls",
+          "events",
+          "output_bytes"
+        ],
+        "dense_macs_exclude": [
+          "scan",
+          "nonlinearities",
+          "sampling",
+          "layout",
+          "validation",
+          "I/O",
+          "serialization",
+          "database",
+          "loading"
+        ],
+        "external_delivery_acknowledged": false,
+        "full_physical_cost": [
+          4726272,
+          28,
+          619,
+          68688
+        ],
+        "maximum_batch_tickets": 5,
+        "maximum_owner_operations": 80,
+        "maximum_progress": [
+          32,
+          2,
+          2,
+          8
+        ],
+        "maximum_retained_serialized_bytes": 67108864,
+        "owner_reservation_is_not_confirmation_of_execution": true,
+        "replay_is_not_new_output": true,
+        "schema": "hepta.four-frozen-forward-resources.v1",
+        "state_storage_separate_from_output_bytes": true,
+        "stop_cost": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "units": [
+          "executed dense multiply-accumulates including unused projections",
+          "actual neural root calls",
+          "HCSN batch-times-sequence events including padding",
+          "new logical tensor bytes committed once to outbox"
+        ],
+        "wall_and_memory_separately_observed": true
+      },
+      "resource_price_ticks": [
+        100,
+        1000000,
+        100000,
+        100
+      ],
+      "restore_reuses_plan_and_tail_mode": true,
+      "same_context_multimodal": false,
+      "schema": "hepta.four-modal-ndu-joint.v1",
+      "semantic_quality_preference_measured": false,
+      "setup_base_ticks": 10000000,
+      "setup_fee_is_frozen_after_native_returns": true,
+      "setup_fee_rule": "10000000 + completed_operations integer ticks",
+      "setup_is_one_admitted_attempt": true,
+      "successful_owner_operations_upper_bound": 79,
+      "ticks_per_cu": 10000000000,
+      "whole_owner_portfolio_members": [
+        "text",
+        "image",
+        "speech",
+        "video",
+        "controller"
+      ]
+    },
+    "original_plan_sha256": "cb490271343b7a3e640b4f069d0003ab930fc56868bef2a26b8b7436e09a84dc",
+    "original_tail_recovery_coverage_missing": true,
+    "original_tail_recovery_observed": false,
+    "reuse_scope": "original completed A only; no original owner mutation or retry"
+  },
+  "original_A_rerun": false,
+  "parent_model_hooks": {
+    "image": {
+      "dense_macs": 0,
+      "events": 0,
+      "neural_calls": 0
+    },
+    "speech": {
+      "dense_macs": 0,
+      "events": 0,
+      "neural_calls": 0
+    },
+    "text": {
+      "dense_macs": 0,
+      "events": 0,
+      "neural_calls": 0
+    },
+    "video": {
+      "dense_macs": 0,
+      "events": 0,
+      "neural_calls": 0
+    }
+  },
+  "passed": true,
+  "policies": 27,
+  "prefix_checks": {
+    "all_passed": true,
+    "equal_state_prefix_comparisons": 955,
+    "full_payload_identity_claim": false,
+    "original_A_history_elements_checked_with_repetition": 5688,
+    "original_A_rng_comparisons": 26,
+    "records": 1004,
+    "unavailable_A_intermediate_states_not_reconstructed": true
+  },
+  "same_semantic_multimodal_context_claim": false,
+  "schema": "hepta.four-baseline-complete-setup-evaluation.v1",
+  "source_freeze_sha256": "045ac8cdb16feb58caf7208392c644cee7ac2ce6af089273b7f727ffb405e979",
+  "superiority_is_not_a_success_gate": true,
+  "training_updates": 0,
+  "values": {
+    "audit_cost_not_feedback_or_deployment_setup": true,
+    "best_baseline_value_interval": [
+      -0.2948228173562272,
+      -0.29482281735619353
+    ],
+    "decimal_lookup_count": 999,
+    "decimal_unique_roots": 633,
+    "intervals": [
+      {
+        "audit_batch": 0,
+        "audit_work": 465776,
+        "full_setup": [
+          -0.295009059358746,
+          -0.29500905935871224
+        ],
+        "generation": [
+          -0.2994634281720289,
+          -0.29946342817199584
+        ],
+        "policy": "ndu",
+        "root_action": 0
+      },
+      {
+        "audit_batch": 0,
+        "audit_work": 465776,
+        "full_setup": [
+          -0.29531522263242305,
+          -0.2953152226323888
+        ],
+        "generation": [
+          -0.3000065966519681,
+          -0.30000659665193435
+        ],
+        "policy": "priority_text_image_speech_video",
+        "root_action": 1
+      },
+      {
+        "audit_batch": 0,
+        "audit_work": 465776,
+        "full_setup": [
+          -0.5062742564986211,
+          -0.5062742564985562
+        ],
+        "generation": [
+          -0.5147845946368726,
+          -0.5147845946368088
+        ],
+        "policy": "priority_text_image_video_speech",
+        "root_action": 2
+      },
+      {
+        "audit_batch": 0,
+        "audit_work": 465776,
+        "full_setup": [
+          -0.2952995030798334,
+          -0.2952995030797994
+        ],
+        "generation": [
+          -0.29999058526685607,
+          -0.2999905852668226
+        ],
+        "policy": "priority_text_speech_image_video",
+        "root_action": 3
+      },
+      {
+        "audit_batch": 0,
+        "audit_work": 465776,
+        "full_setup": [
+          -0.4565381121265093,
+          -0.45653811212645223
+        ],
+        "generation": [
+          -0.46416496109996647,
+          -0.4641649610999098
+        ],
+        "policy": "priority_text_speech_video_image",
+        "root_action": 4
+      },
+      {
+        "audit_batch": 0,
+        "audit_work": 465776,
+        "full_setup": [
+          -0.6693204811976365,
+          -0.6693204811975514
+        ],
+        "generation": [
+          -0.6806617361614942,
+          -0.68066173616141
+        ],
+        "policy": "priority_text_video_image_speech",
+        "root_action": 5
+      },
+      {
+        "audit_batch": 0,
+        "audit_work": 465776,
+        "full_setup": [
+          -0.6693204811976365,
+          -0.6693204811975514
+        ],
+        "generation": [
+          -0.6806617361614942,
+          -0.68066173616141
+        ],
+        "policy": "priority_text_video_speech_image",
+        "root_action": 6
+      },
+      {
+        "audit_batch": 0,
+        "audit_work": 465776,
+        "full_setup": [
+          -0.29520821491485044,
+          -0.29520821491481697
+        ],
+        "generation": [
+          -0.2998976023203217,
+          -0.2998976023202887
+        ],
+        "policy": "priority_image_text_speech_video",
+        "root_action": 7
+      },
+      {
+        "audit_batch": 0,
+        "audit_work": 465776,
+        "full_setup": [
+          -0.5060977823121902,
+          -0.5060977823121252
+        ],
+        "generation": [
+          -0.5146050030058859,
+          -0.514605003005822
+        ],
+        "policy": "priority_image_text_video_speech",
+        "root_action": 8
+      },
+      {
+        "audit_batch": 1,
+        "audit_work": 466040,
+        "full_setup": [
+          -0.2948408328713379,
+          -0.29484083287130425
+        ],
+        "generation": [
+          -0.29952339937507966,
+          -0.2995233993750465
+        ],
+        "policy": "priority_image_speech_text_video",
+        "root_action": 0
+      },
+      {
+        "audit_batch": 1,
+        "audit_work": 466040,
+        "full_setup": [
+          -0.3592302338504844,
+          -0.3592302338504439
+        ],
+        "generation": [
+          -0.3650989315607368,
+          -0.3650989315606967
+        ],
+        "policy": "priority_image_speech_video_text",
+        "root_action": 1
+      },
+      {
+        "audit_batch": 1,
+        "audit_work": 466040,
+        "full_setup": [
+          -0.5659510920960606,
+          -0.5659510920959927
+        ],
+        "generation": [
+          -0.5755087797986793,
+          -0.5755087797986124
+        ],
+        "policy": "priority_image_video_text_speech",
+        "root_action": 2
+      },
+      {
+        "audit_batch": 1,
+        "audit_work": 466040,
+        "full_setup": [
+          -0.359270958020947,
+          -0.35927095802090614
+        ],
+        "generation": [
+          -0.36514040005627674,
+          -0.3651404000562364
+        ],
+        "policy": "priority_image_video_speech_text",
+        "root_action": 3
+      },
+      {
+        "audit_batch": 1,
+        "audit_work": 466040,
+        "full_setup": [
+          -0.2949266260912245,
+          -0.29492662609119125
+        ],
+        "generation": [
+          -0.29961078550756653,
+          -0.2996107855075338
+        ],
+        "policy": "priority_speech_text_image_video",
+        "root_action": 4
+      },
+      {
+        "audit_batch": 1,
+        "audit_work": 466040,
+        "full_setup": [
+          -0.4559723302103189,
+          -0.4559723302102621
+        ],
+        "generation": [
+          -0.46358907156677515,
+          -0.46358907156671875
+        ],
+        "policy": "priority_speech_text_video_image",
+        "root_action": 5
+      },
+      {
+        "audit_batch": 1,
+        "audit_work": 466040,
+        "full_setup": [
+          -0.2948228173562272,
+          -0.29482281735619353
+        ],
+        "generation": [
+          -0.29950504936373223,
+          -0.2995050493636991
+        ],
+        "policy": "priority_speech_image_text_video",
+        "root_action": 6
+      },
+      {
+        "audit_batch": 1,
+        "audit_work": 466040,
+        "full_setup": [
+          -0.35920844678818575,
+          -0.3592084467881453
+        ],
+        "generation": [
+          -0.36507674628826353,
+          -0.3650767462882235
+        ],
+        "policy": "priority_speech_image_video_text",
+        "root_action": 7
+      },
+      {
+        "audit_batch": 1,
+        "audit_work": 466040,
+        "full_setup": [
+          -0.515412895832278,
+          -0.5154128958322134
+        ],
+        "generation": [
+          -0.5240845035542889,
+          -0.5240845035542254
+        ],
+        "policy": "priority_speech_video_text_image",
+        "root_action": 8
+      },
+      {
+        "audit_batch": 2,
+        "audit_work": 465450,
+        "full_setup": [
+          -0.3591672961009092,
+          -0.3591672961008684
+        ],
+        "generation": [
+          -0.3650348434689893,
+          -0.36503484346894904
+        ],
+        "policy": "priority_speech_video_image_text",
+        "root_action": 0
+      },
+      {
+        "audit_batch": 2,
+        "audit_work": 465450,
+        "full_setup": [
+          -0.7274842713555304,
+          -0.7274842713554387
+        ],
+        "generation": [
+          -0.7398133671713855,
+          -0.7398133671712945
+        ],
+        "policy": "priority_video_text_image_speech",
+        "root_action": 1
+      },
+      {
+        "audit_batch": 2,
+        "audit_work": 465450,
+        "full_setup": [
+          -0.7274842713555304,
+          -0.7274842713554387
+        ],
+        "generation": [
+          -0.7398133671713855,
+          -0.7398133671712945
+        ],
+        "policy": "priority_video_text_speech_image",
+        "root_action": 2
+      },
+      {
+        "audit_batch": 2,
+        "audit_work": 465450,
+        "full_setup": [
+          -0.5658871259643135,
+          -0.5658871259642454
+        ],
+        "generation": [
+          -0.5754436982114388,
+          -0.5754436982113719
+        ],
+        "policy": "priority_video_image_text_speech",
+        "root_action": 3
+      },
+      {
+        "audit_batch": 2,
+        "audit_work": 465450,
+        "full_setup": [
+          -0.35922850434083275,
+          -0.359228504340792
+        ],
+        "generation": [
+          -0.3650971704402757,
+          -0.3650971704402354
+        ],
+        "policy": "priority_video_image_speech_text",
+        "root_action": 4
+      },
+      {
+        "audit_batch": 2,
+        "audit_work": 465450,
+        "full_setup": [
+          -0.5154710350063044,
+          -0.5154710350062393
+        ],
+        "generation": [
+          -0.5241436676712395,
+          -0.5241436676711756
+        ],
+        "policy": "priority_video_speech_text_image",
+        "root_action": 5
+      },
+      {
+        "audit_batch": 2,
+        "audit_work": 465450,
+        "full_setup": [
+          -0.3592085667687611,
+          -0.3592085667687201
+        ],
+        "generation": [
+          -0.36507686846177384,
+          -0.3650768684617333
+        ],
+        "policy": "priority_video_speech_image_text",
+        "root_action": 6
+      },
+      {
+        "audit_batch": 2,
+        "audit_work": 465450,
+        "full_setup": [
+          -0.29520821491485044,
+          -0.29520821491481697
+        ],
+        "generation": [
+          -0.2998976023203217,
+          -0.2998976023202887
+        ],
+        "policy": "greedy_completion_per_remaining_mac",
+        "root_action": 7
+      },
+      {
+        "audit_batch": 2,
+        "audit_work": 465450,
+        "full_setup": [
+          -0.9856895411,
+          -0.9856895410998653
+        ],
+        "generation": [
+          -1.0022887049956766,
+          -1.0022887049955442
+        ],
+        "policy": "all_wait",
+        "root_action": 8
+      }
+    ],
+    "native_input_seal": {
+      "bytes": 2507,
+      "sha256": "9d69547b3f6a784f36091942d5efa68661f7076ad8675f85a6f381f22ea109f0"
+    },
+    "native_output_seal": {
+      "bytes": 4454,
+      "sha256": "005f461d3533e8f9bd3426331bb399eb19266cbd1a4635ac4a3499dd3aa62c7b"
+    },
+    "natural_quality_or_new_holdout_claim": false,
+    "ndu_minus_best_baseline": {
+      "exact_fraction_bounds": [
+        "-52422463331/281474976710656",
+        "-1677518825985/9007199254740992"
+      ],
+      "outward_decimal_display": [
+        "-0.000186242002552461372033576481044292449951171875",
+        "-0.00018624200248507083443882947904057800769805908203125"
+      ],
+      "sign": "negative"
+    },
+    "ndu_minus_each_baseline": [
+      {
+        "exact_fraction_bounds": [
+          "5515347220369/18014398509481984",
+          "2757673610797/9007199254740992"
+        ],
+        "outward_decimal_display": [
+          "0.000306163273642801048168848865316249430179595947265625",
+          "0.00030616327371080220842713970341719686985015869140625"
+        ],
+        "policy": "priority_text_image_speech_video",
+        "sign": "positive"
+      },
+      {
+        "exact_fraction_bounds": [
+          "1902907726230407/9007199254740992",
+          "7433233305591/35184372088832"
+        ],
+        "outward_decimal_display": [
+          "0.21126519713981017911663684571976773440837860107421875",
+          "0.211265197139908877943526022136211395263671875"
+        ],
+        "policy": "priority_text_image_video_speech",
+        "sign": "positive"
+      },
+      {
+        "exact_fraction_bounds": [
+          "5232168935633/18014398509481984",
+          "5232168936853/18014398509481984"
+        ],
+        "outward_decimal_display": [
+          "0.000290443721053412762245216072187758982181549072265625",
+          "0.000290443721121136366747350621153600513935089111328125"
+        ],
+        "policy": "priority_text_speech_image_video",
+        "sign": "positive"
+      },
+      {
+        "exact_fraction_bounds": [
+          "727462181854151/4503599627370496",
+          "22733193182955/140737488355328"
+        ],
+        "outward_decimal_display": [
+          "0.1615290527677062382139183682738803327083587646484375",
+          "0.16152905276779705445733270607888698577880859375"
+        ],
+        "policy": "priority_text_speech_video_image",
+        "sign": "positive"
+      },
+      {
+        "exact_fraction_bounds": [
+          "3371497559827529/9007199254740992",
+          "421437194978575/1125899906842624"
+        ],
+        "outward_decimal_display": [
+          "0.37431142183880539153761901616235263645648956298828125",
+          "0.37431142183892429642355637042783200740814208984375"
+        ],
+        "policy": "priority_text_video_image_speech",
+        "sign": "positive"
+      },
+      {
+        "exact_fraction_bounds": [
+          "3371497559827529/9007199254740992",
+          "421437194978575/1125899906842624"
+        ],
+        "outward_decimal_display": [
+          "0.37431142183880539153761901616235263645648956298828125",
+          "0.37431142183892429642355637042783200740814208984375"
+        ],
+        "policy": "priority_text_video_speech_image",
+        "sign": "positive"
+      },
+      {
+        "exact_fraction_bounds": [
+          "448458444055/2251799813685248",
+          "3587667553651/18014398509481984"
+        ],
+        "outward_decimal_display": [
+          "0.000199155556070973460691675427369773387908935546875",
+          "0.000199155556138197464832728655892424285411834716796875"
+        ],
+        "policy": "priority_image_text_speech_video",
+        "sign": "positive"
+      },
+      {
+        "exact_fraction_bounds": [
+          "1901318188069905/9007199254740992",
+          "950659094035397/4503599627370496"
+        ],
+        "outward_decimal_display": [
+          "0.21108872295337921531910296835121698677539825439453125",
+          "0.2110887229534779141459921447676606476306915283203125"
+        ],
+        "policy": "priority_image_text_video_speech",
+        "sign": "positive"
+      },
+      {
+        "exact_fraction_bounds": [
+          "-1515249492313/9007199254740992",
+          "-757624745853/4503599627370496"
+        ],
+        "outward_decimal_display": [
+          "-0.00016822648744174717450050593470223248004913330078125",
+          "-0.0001682264873743566369057589326985180377960205078125"
+        ],
+        "policy": "priority_image_speech_text_video",
+        "sign": "negative"
+      },
+      {
+        "exact_fraction_bounds": [
+          "1156905830040425/18014398509481984",
+          "1156905830041763/18014398509481984"
+        ],
+        "outward_decimal_display": [
+          "0.064221174491697896602460104986676014959812164306640625",
+          "0.064221174491772170522807527959230355918407440185546875"
+        ],
+        "policy": "priority_image_speech_video_text",
+        "sign": "positive"
+      },
+      {
+        "exact_fraction_bounds": [
+          "1220214437674469/4503599627370496",
+          "1220214437674927/4503599627370496"
+        ],
+        "outward_decimal_display": [
+          "0.2709420327372467074411588328075595200061798095703125",
+          "0.2709420327373484038702144971466623246669769287109375"
+        ],
+        "policy": "priority_image_video_text_speech",
+        "sign": "positive"
+      },
+      {
+        "exact_fraction_bounds": [
+          "289409862869025/4503599627370496",
+          "289409862869361/4503599627370496"
+        ],
+        "outward_decimal_display": [
+          "0.0642618986621601440134554650285281240940093994140625",
+          "0.0642618986622347510007102755480445921421051025390625"
+        ],
+        "policy": "priority_image_video_speech_text",
+        "sign": "positive"
+      },
+      {
+        "exact_fraction_bounds": [
+          "-742492866085/9007199254740992",
+          "-1484985730963/18014398509481984"
+        ],
+        "outward_decimal_display": [
+          "-0.00008243326755474900124909254373051226139068603515625",
+          "-0.000082433267487747041712964346515946090221405029296875"
+        ],
+        "policy": "priority_speech_text_image_video",
+        "sign": "negative"
+      },
+      {
+        "exact_fraction_bounds": [
+          "2899656506508897/18014398509481984",
+          "45307132914227/281474976710656"
+        ],
+        "outward_decimal_display": [
+          "0.160963270851516127013525192523957230150699615478515625",
+          "0.160963270851606665701183374039828777313232421875"
+        ],
+        "policy": "priority_speech_text_video_image",
+        "sign": "positive"
+      },
+      {
+        "exact_fraction_bounds": [
+          "-52422463331/281474976710656",
+          "-1677518825985/9007199254740992"
+        ],
+        "outward_decimal_display": [
+          "-0.000186242002552461372033576481044292449951171875",
+          "-0.00018624200248507083443882947904057800769805908203125"
+        ],
+        "policy": "priority_speech_image_text_video",
+        "sign": "negative"
+      },
+      {
+        "exact_fraction_bounds": [
+          "1156513349217827/18014398509481984",
+          "289128337304791/4503599627370496"
+        ],
+        "outward_decimal_display": [
+          "0.064199387429399290549980605646851472556591033935546875",
+          "0.0641993874294735089591767973615787923336029052734375"
+        ],
+        "policy": "priority_speech_image_video_text",
+        "sign": "positive"
+      },
+      {
+        "exact_fraction_bounds": [
+          "1985221271625871/9007199254740992",
+          "1985221271626757/9007199254740992"
+        ],
+        "outward_decimal_display": [
+          "0.22040383647346739603989362876745872199535369873046875",
+          "0.22040383647356576179987541763694025576114654541015625"
+        ],
+        "policy": "priority_speech_video_text_image",
+        "sign": "positive"
+      },
+      {
+        "exact_fraction_bounds": [
+          "577886022169141/9007199254740992",
+          "1155772044339625/18014398509481984"
+        ],
+        "outward_decimal_display": [
+          "0.06415823674212239868808183018700219690799713134765625",
+          "0.064158236742196950164185409448691643774509429931640625"
+        ],
+        "policy": "priority_speech_video_image_text",
+        "sign": "positive"
+      },
+      {
+        "exact_fraction_bounds": [
+          "3895390407190563/9007199254740992",
+          "3895390407191693/9007199254740992"
+        ],
+        "outward_decimal_display": [
+          "0.43247521199669269886811662217951379716396331787109375",
+          "0.43247521199681815406989926486858166754245758056640625"
+        ],
+        "policy": "priority_video_text_image_speech",
+        "sign": "positive"
+      },
+      {
+        "exact_fraction_bounds": [
+          "3895390407190563/9007199254740992",
+          "3895390407191693/9007199254740992"
+        ],
+        "outward_decimal_display": [
+          "0.43247521199669269886811662217951379716396331787109375",
+          "0.43247521199681815406989926486858166754245758056640625"
+        ],
+        "policy": "priority_video_text_speech_image",
+        "sign": "positive"
+      },
+      {
+        "exact_fraction_bounds": [
+          "2439852719654735/9007199254740992",
+          "609963179913913/2251799813685248"
+        ],
+        "outward_decimal_display": [
+          "0.27087806660549940129811830047401599586009979248046875",
+          "0.270878066605601208749476427328772842884063720703125"
+        ],
+        "policy": "priority_video_image_text_speech",
+        "sign": "positive"
+      },
+      {
+        "exact_fraction_bounds": [
+          "578437336982165/9007199254740992",
+          "144609334245709/2251799813685248"
+        ],
+        "outward_decimal_display": [
+          "0.06421944498204601448065886870608665049076080322265625",
+          "0.064219444982120510445611216709949076175689697265625"
+        ],
+        "policy": "priority_video_image_speech_text",
+        "sign": "positive"
+      },
+      {
+        "exact_fraction_bounds": [
+          "496436235687707/2251799813685248",
+          "1985744942751719/9007199254740992"
+        ],
+        "outward_decimal_display": [
+          "0.220461975647493257923770215711556375026702880859375",
+          "0.22046197564759217879526431715930812060832977294921875"
+        ],
+        "policy": "priority_video_speech_text_image",
+        "sign": "positive"
+      },
+      {
+        "exact_fraction_bounds": [
+          "1156515510595715/18014398509481984",
+          "578257755298531/9007199254740992"
+        ],
+        "outward_decimal_display": [
+          "0.064199507409974099214622356157633475959300994873046875",
+          "0.06419950741004887273533086045063100755214691162109375"
+        ],
+        "policy": "priority_video_speech_image_text",
+        "sign": "positive"
+      },
+      {
+        "exact_fraction_bounds": [
+          "448458444055/2251799813685248",
+          "3587667553651/18014398509481984"
+        ],
+        "outward_decimal_display": [
+          "0.000199155556070973460691675427369773387908935546875",
+          "0.000199155556138197464832728655892424285411834716796875"
+        ],
+        "policy": "greedy_completion_per_remaining_mac",
+        "sign": "positive"
+      },
+      {
+        "exact_fraction_bounds": [
+          "6221096720402759/9007199254740992",
+          "1555274180101069/2251799813685248"
+        ],
+        "outward_decimal_display": [
+          "0.69068048174111928982910058039124123752117156982421875",
+          "0.690680481741287710661936216638423502445220947265625"
+        ],
+        "policy": "all_wait",
+        "sign": "positive"
+      }
+    ],
+    "offline_native_calls": 3,
+    "offline_receipts": [
+      {
+        "audit_cost_not_added_to_deployed_setup": true,
+        "completed_operations": 465776,
+        "error": null,
+        "external_deadline_seconds": 45.0,
+        "feedback_into_policy": false,
+        "files": {
+          "input.tsv": {
+            "bytes": 13441,
+            "sha256": "c31b76b324078d5d48fd137c8e736e883d652fafd0c0d9631630db7b336e3fdb"
+          },
+          "stderr.log": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout.tsv": {
+            "bytes": 57577,
+            "sha256": "20b7009f9225a43abee7286ec1140941b1ec2a97880e55a143ff116964c7a60b"
+          }
+        },
+        "input_sha256": "c31b76b324078d5d48fd137c8e736e883d652fafd0c0d9631630db7b336e3fdb",
+        "launch_attempt": 1,
+        "leaf_stopped": true,
+        "native_deadline_seconds": 30,
+        "native_max_operations": 10000000,
+        "process_group_inherited": true,
+        "process_started": true,
+        "returncode": 0,
+        "schema": "hepta.four-baseline-offline-native-call.v1",
+        "timed_out": false,
+        "wall_seconds": 0.20059706400206778,
+        "whole_tree_quiescence_requires_outer_receipt": true
+      },
+      {
+        "audit_cost_not_added_to_deployed_setup": true,
+        "completed_operations": 466040,
+        "error": null,
+        "external_deadline_seconds": 45.0,
+        "feedback_into_policy": false,
+        "files": {
+          "input.tsv": {
+            "bytes": 13372,
+            "sha256": "d57439ab0633e40a7ec31494abb8af9c47a5fd1d434fd91a41267153ea4759a6"
+          },
+          "stderr.log": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout.tsv": {
+            "bytes": 57713,
+            "sha256": "db21492065153803e990cabeb3bb6eeeb1bcbc51a57bbd5593e8a1a05e7fa0ba"
+          }
+        },
+        "input_sha256": "d57439ab0633e40a7ec31494abb8af9c47a5fd1d434fd91a41267153ea4759a6",
+        "launch_attempt": 2,
+        "leaf_stopped": true,
+        "native_deadline_seconds": 30,
+        "native_max_operations": 10000000,
+        "process_group_inherited": true,
+        "process_started": true,
+        "returncode": 0,
+        "schema": "hepta.four-baseline-offline-native-call.v1",
+        "timed_out": false,
+        "wall_seconds": 0.24850469699595124,
+        "whole_tree_quiescence_requires_outer_receipt": true
+      },
+      {
+        "audit_cost_not_added_to_deployed_setup": true,
+        "completed_operations": 465450,
+        "error": null,
+        "external_deadline_seconds": 45.0,
+        "feedback_into_policy": false,
+        "files": {
+          "input.tsv": {
+            "bytes": 13393,
+            "sha256": "e5144d071d275eaea7a5ea2e3cb9bdccb5c7f0c801f15dd801917631a0d1d18b"
+          },
+          "stderr.log": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout.tsv": {
+            "bytes": 57305,
+            "sha256": "e564dd634f99deb3afb1ead8b44b383dd9d5c1bb72d3308846c7eb021a4939dd"
+          }
+        },
+        "input_sha256": "e5144d071d275eaea7a5ea2e3cb9bdccb5c7f0c801f15dd801917631a0d1d18b",
+        "launch_attempt": 3,
+        "leaf_stopped": true,
+        "native_deadline_seconds": 30,
+        "native_max_operations": 10000000,
+        "process_group_inherited": true,
+        "process_started": true,
+        "returncode": 0,
+        "schema": "hepta.four-baseline-offline-native-call.v1",
+        "timed_out": false,
+        "wall_seconds": 0.19682949600974098,
+        "whole_tree_quiescence_requires_outer_receipt": true
+      }
+    ],
+    "original_A_generation_interval": [
+      -0.29946342817202226,
+      -0.2994634281720027
+    ],
+    "original_generation_intersects": true,
+    "passed": true,
+    "policy_count": 27,
+    "schema": "hepta.four-baseline-full-setup-values.v1",
+    "strict_advantage_is_not_a_pass_gate": true
+  }
+}
