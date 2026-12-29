@@ -1,0 +1,32 @@
+{
+  "exclude": "(?:^|[^a-z])(?:apparmor|bwrap|privac[y]|unsigned|signed|fences?|allow[a-z]*|deny[a-z]*|denial|auth[a-z]*|integrity|custody|isolat[a-z]*|transport|shell|guard[s]?|fixture[s]?|lock(?:ed)?|fmt|rustsec|rbac|permissions?|issuer|sign(?:ing)?|endpoint[s]?|external[-_]agent|doctor|profiles?|clock|project[-_]millis|embargo|secrets?|robrix|foundation[-_]schema|prettier|sqlit[e]|audit[-_]chain|checksum|security|secure|unsafe|securit[y]?|codeql|secret[s]?|auth(?:z|n|enticated|orization|entication)?|oauth|tls|rustls|ssl|https?|http[s]?client|crypt(?:ography|o|analysis)?|[a-z]*crypt(?:ed|ion)?|cipher|ssh|jwt|hmac|sha|hash|rsa|ed25519|ecc|aes|pqc?|websocket|socket|exploit|leak|vuln[a-z]*|attack[s]?|bypass|abuse|hijack|injection|cve|privilege|spy|cyber|pentest|credential[s]?|password|token[s]?|firewall|permission[s]?|cookie|api[-_]key|signature[s]?|rustsec|vault|keypair|capabilities|malware|phishing|red[-_]team|sandbox|supply[-_]chain|dsa|revocation|handshake|rekey|worktree|rce|sqlx|daemons?|fsync|pseudonym|attestation|capability|traversal|windows|linux|macos|clippy|bsd|bazel|rustfmt|buildifier|lint|formatting|format|formatted|compile|formatting|chrono|timezone|datetime|uuid|apple|yaml|toml|npm|codespell|chore|deps?|dependency|dependencies|config|http|ci|git|network|oracle|symlink|example|sdk|dependency|license|windows|ipc|rpc|tcp|udp|pipe|pipes|archive|provenance|supply|identity|hardening|download|cleanup|bindgen|fixup)(?:[^a-z]|$)",
+  "flags": "IGNORECASE",
+  "focal_directories": [
+    "tools",
+    "research",
+    "qualification",
+    "experiments",
+    "proposals",
+    "evidence",
+    "research_evidence",
+    "results",
+    "docs",
+    "qualification-results",
+    "review-evidence",
+    "hia",
+    "reports",
+    "supplements",
+    "operational",
+    "codex-rs"
+  ],
+  "roles": {
+    "adjacent": "(?:^|[^a-z])(?:cfc|liquid[-_]neural|hepta[-_](?:cns|ordinary|original|production|joint|agentd|chain|credit|learn[a-z]*|model|memory|native|worker|causal|inference|feedback|selection|integrated)|(?:learn|ndu|learning)[-_](?:neural|cell|transfer|causal|joint|plastic|inference|retained|local[-_]model|positive[-_]model|adaptation|dynamic|readout|credit|model|stem|architecture|recurrent|online|continual|memory|native[-_]feedback|policy|promotion)|neural|recurrent|causal[-_]gate|direct[-_]edit|state[-_]space|billion|heptaneuron|heptacell)(?:[^a-z]|$)",
+    "cell": "(?:^|[^a-z])(?:(?:memory|fast|multi)?cell[s]?)(?:[^a-z]|$)",
+    "hia": "(?:^|[^a-z])(?:hia)(?:[^a-z]|$)",
+    "neuron": "(?:^|[^a-z])(?:neuron[s]?)(?:[^a-z]|$)",
+    "pft": "(?:^|[^a-z])(?:pft|param(?:eter)?[-_]field)(?:[^a-z]|$)",
+    "rsi": "(?:^|[^a-z])(?:rsi|self[-_]improvement|self[-_]evol[ua-z]*|self[-_]modification)(?:[^a-z]|$)",
+    "stem": "(?:^|[^a-z])(?:stem|foundation|weight[-_]edit[a-z]*|plasticity|synaptic|synapse)(?:[^a-z]|$)"
+  },
+  "rule": "Selected iff at least one role matches, exclude does not match and commit was outside the 271 previous heads. Labels may overlap. Exclusion applies at branch-name triage, not to HCSN subtree metadata."
+}
