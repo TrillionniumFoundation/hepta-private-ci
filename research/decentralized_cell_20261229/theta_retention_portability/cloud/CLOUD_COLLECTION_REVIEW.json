@@ -1,0 +1,250 @@
+{
+  "schema": "hepta.theta-cloud-collection.v1",
+  "request_id": "ce99-theta-retention-portability-20261229-v1",
+  "state": "COLLECTED",
+  "provider": "colab",
+  "collect_receipt_sha256": "52c38fad861e0a20118365b284dbedee6fc90d0eecaac526b71cbf3ac31e9d79",
+  "release": {
+    "phase": "released",
+    "effect_status": "confirmed",
+    "scope_key_matches_original": true,
+    "owned_runtime": true,
+    "owned_kernel": true,
+    "release_submit_attempts": 1
+  },
+  "outcome": {
+    "provider_terminal_state": "succeeded",
+    "compute_succeeded": true,
+    "accelerator_requested": "cpu",
+    "accelerator_execution_verification": "requires_task_specific_artifact"
+  },
+  "artifact_candidates": 1,
+  "record_field_names": [
+    "account",
+    "account_identity_sha256",
+    "adapter_job_id",
+    "artifact_manifest",
+    "created_at",
+    "digest",
+    "effects",
+    "evaluation",
+    "events",
+    "execution_configuration",
+    "intent",
+    "lease_until",
+    "outcome",
+    "outputs",
+    "provider",
+    "provider_request_id",
+    "provision_key",
+    "receipts",
+    "request_id",
+    "router_version",
+    "schema",
+    "source",
+    "state",
+    "updated_at"
+  ],
+  "outputs_type": "dict",
+  "artifact": {
+    "name": "theta-portability-evidence.zip",
+    "bytes": 67602,
+    "sha256": "7a419cd19b6f09c4ecd9bc9986eee18c81d0d7668daae3b9d49505bdee366235",
+    "members": 32,
+    "wrapper_sha256": "2386d31992306594e36b0d3c0ceb295b5da4fcbd40f08387038f3ba0039c17d2"
+  },
+  "summary": {
+    "schema": "hepta.theta-retention.cloud.v1",
+    "request_id": "ce99-theta-retention-portability-20261229-v1",
+    "environments": {
+      "existing": {
+        "versions": {
+          "exit_code": 0,
+          "elapsed_seconds": 0.29581442300002436,
+          "stdout": "existing-versions.stdout",
+          "stderr": "existing-versions.stderr"
+        },
+        "baseline": {
+          "exit_code": 1,
+          "elapsed_seconds": 0.8931902260000015,
+          "stdout": "existing-baseline.stdout",
+          "stderr": "existing-baseline.stderr"
+        },
+        "unit_tests": {
+          "exit_code": 0,
+          "elapsed_seconds": 0.6439605279999796,
+          "stdout": "existing-unit-tests.stdout",
+          "stderr": "existing-unit-tests.stderr"
+        },
+        "candidate": {
+          "exit_code": 0,
+          "elapsed_seconds": 0.674090228999944,
+          "stdout": "existing-candidate.stdout",
+          "stderr": "existing-candidate.stderr"
+        },
+        "baseline_checks": {
+          "checked": 42,
+          "passed": 39,
+          "failed": [
+            {
+              "name": "materialized_retention_rounding_scale_1e+12",
+              "passed": false,
+              "scale": 1000000000000,
+              "independent_materialized_drift": 0,
+              "linearized_drift": 0,
+              "rejection": ""
+            },
+            {
+              "name": "materialized_retention_rounding_scale_1e+14",
+              "passed": false,
+              "scale": 100000000000000,
+              "independent_materialized_drift": 0,
+              "linearized_drift": 0,
+              "rejection": ""
+            },
+            {
+              "name": "materialized_retention_rounding_scale_1e+15",
+              "passed": false,
+              "scale": 1000000000000000,
+              "independent_materialized_drift": 0,
+              "linearized_drift": 0,
+              "rejection": ""
+            }
+          ]
+        },
+        "candidate_checks": {
+          "checked": 45,
+          "passed": 45,
+          "legacy_observations": [
+            {
+              "name": "materialized_retention_rounding_scale_1e+12",
+              "original_predicate_passed": false,
+              "scale": 1000000000000,
+              "independent_materialized_drift": 0,
+              "linearized_drift": 0,
+              "rejection": ""
+            },
+            {
+              "name": "materialized_retention_rounding_scale_1e+14",
+              "original_predicate_passed": false,
+              "scale": 100000000000000,
+              "independent_materialized_drift": 0,
+              "linearized_drift": 0,
+              "rejection": ""
+            },
+            {
+              "name": "materialized_retention_rounding_scale_1e+15",
+              "original_predicate_passed": false,
+              "scale": 1000000000000000,
+              "independent_materialized_drift": 0,
+              "linearized_drift": 0,
+              "rejection": ""
+            }
+          ]
+        },
+        "passed": true
+      },
+      "ci-pinned": {
+        "install": {
+          "exit_code": 0,
+          "elapsed_seconds": 13.197579717000053,
+          "stdout": "ci-pinned-install.stdout",
+          "stderr": "ci-pinned-install.stderr"
+        },
+        "versions": {
+          "exit_code": 0,
+          "elapsed_seconds": 0.18519100200001049,
+          "stdout": "ci-pinned-versions.stdout",
+          "stderr": "ci-pinned-versions.stderr"
+        },
+        "baseline": {
+          "exit_code": 1,
+          "elapsed_seconds": 0.6328102889999627,
+          "stdout": "ci-pinned-baseline.stdout",
+          "stderr": "ci-pinned-baseline.stderr"
+        },
+        "unit_tests": {
+          "exit_code": 0,
+          "elapsed_seconds": 0.5611699190000081,
+          "stdout": "ci-pinned-unit-tests.stdout",
+          "stderr": "ci-pinned-unit-tests.stderr"
+        },
+        "candidate": {
+          "exit_code": 0,
+          "elapsed_seconds": 0.6042791890000672,
+          "stdout": "ci-pinned-candidate.stdout",
+          "stderr": "ci-pinned-candidate.stderr"
+        },
+        "baseline_checks": {
+          "checked": 42,
+          "passed": 39,
+          "failed": [
+            {
+              "name": "materialized_retention_rounding_scale_1e+12",
+              "passed": false,
+              "scale": 1000000000000,
+              "independent_materialized_drift": 0,
+              "linearized_drift": 0,
+              "rejection": ""
+            },
+            {
+              "name": "materialized_retention_rounding_scale_1e+14",
+              "passed": false,
+              "scale": 100000000000000,
+              "independent_materialized_drift": 0,
+              "linearized_drift": 0,
+              "rejection": ""
+            },
+            {
+              "name": "materialized_retention_rounding_scale_1e+15",
+              "passed": false,
+              "scale": 1000000000000000,
+              "independent_materialized_drift": 0,
+              "linearized_drift": 0,
+              "rejection": ""
+            }
+          ]
+        },
+        "candidate_checks": {
+          "checked": 45,
+          "passed": 45,
+          "legacy_observations": [
+            {
+              "name": "materialized_retention_rounding_scale_1e+12",
+              "original_predicate_passed": false,
+              "scale": 1000000000000,
+              "independent_materialized_drift": 0,
+              "linearized_drift": 0,
+              "rejection": ""
+            },
+            {
+              "name": "materialized_retention_rounding_scale_1e+14",
+              "original_predicate_passed": false,
+              "scale": 100000000000000,
+              "independent_materialized_drift": 0,
+              "linearized_drift": 0,
+              "rejection": ""
+            },
+            {
+              "name": "materialized_retention_rounding_scale_1e+15",
+              "original_predicate_passed": false,
+              "scale": 1000000000000000,
+              "independent_materialized_drift": 0,
+              "linearized_drift": 0,
+              "rejection": ""
+            }
+          ]
+        },
+        "passed": true
+      }
+    },
+    "all_candidate_qualifications_passed": true,
+    "production_gate_unchanged": true,
+    "new_training_or_selection": false,
+    "wrapper_sha256": "2386d31992306594e36b0d3c0ceb295b5da4fcbd40f08387038f3ba0039c17d2",
+    "elapsed_seconds": 17.69319529699999
+  },
+  "frozen_git_commit": "58e545e0aa52c799369487b066f6c796d5164d30",
+  "reported_cloud_charge": null,
+  "charge_evidence": "No monetary charge appears in the retained compute record"
+}
