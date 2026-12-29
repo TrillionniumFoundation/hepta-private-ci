@@ -11,10 +11,14 @@ use codex_hepta_types::StableId;
 
 use crate::cell_types::*;
 
+#[path = "cell_owner_fence.rs"]
+mod fence;
+
 struct Partition<K: CellKernelV1> {
     snapshot: CellOwnerSnapshotV1<K>,
     receipts: Vec<CellDecisionReceiptV1>,
     pending: Option<CellInferenceAdmissionV1<K>>,
+    fence: Option<crate::cell_fence::RetainedParentFenceV1>,
 }
 
 pub struct CellPartitionOwnerV1<K: CellKernelV1 = SparseConfig> {
@@ -34,6 +38,9 @@ impl<K: CellKernelV1> CellPartitionOwnerV1<K> {
             return Err(CellExecutionError::ScopeMismatch);
         }
         for partition in &self.partitions {
+            if partition.fence.is_some() {
+                return Err(CellExecutionError::PartitionFenced);
+            }
             if partition.pending.is_some() {
                 return Err(CellExecutionError::InferencePending);
             }
@@ -102,6 +109,7 @@ impl<K: CellKernelV1> CellPartitionOwnerV1<K> {
             },
             receipts: Vec::new(),
             pending: None,
+            fence: None,
         });
         Ok(())
     }
@@ -121,6 +129,7 @@ impl<K: CellKernelV1> CellPartitionOwnerV1<K> {
         request_digest: Digest32,
         host_queue_age_micros: u64,
     ) -> Result<Option<u64>, CellExecutionError> {
+        self.require_writable(scope)?;
         let partition = self
             .partitions
             .iter()
@@ -147,6 +156,7 @@ impl<K: CellKernelV1> CellPartitionOwnerV1<K> {
         &self,
         admission: &CellInferenceAdmissionV1<K>,
     ) -> Result<(), CellExecutionError> {
+        self.require_writable(&admission.snapshot.scope)?;
         let partition = self
             .partitions
             .iter()
@@ -198,6 +208,7 @@ impl<K: CellKernelV1> CellPartitionOwnerV1<K> {
         proposal: &CellStateProposalV1<K>,
         now_micros: u64,
     ) -> Result<Option<CellDecisionReceiptV1>, CellExecutionError> {
+        self.require_writable(&proposal.snapshot.scope)?;
         let partition = self
             .partitions
             .iter()
@@ -257,6 +268,7 @@ impl<K: CellKernelV1> CellPartitionOwnerV1<K> {
         source_frontier: Digest32,
         writer_epoch: u64,
     ) -> Result<(), CellExecutionError> {
+        self.require_writable(scope)?;
         let partition = self
             .partitions
             .iter()
@@ -298,6 +310,13 @@ impl<K: CellKernelV1> CellPartitionOwnerV1<K> {
 }
 
 impl<K: CellKernelV1> CellStateOwnerV1<K> for CellPartitionOwnerV1<K> {
+    fn require_writable(&self, scope: &CellScopeV1) -> Result<(), CellExecutionError> {
+        if self.retained_parent_fence(scope)?.is_some() {
+            return Err(CellExecutionError::PartitionFenced);
+        }
+        Ok(())
+    }
+
     fn admit_inference(
         &mut self,
         admission: CellInferenceAdmissionV1<K>,

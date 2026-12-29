@@ -92,6 +92,21 @@ pub fn canonical_existing_path_without_reparse(path: &Path) -> io::Result<PathBu
     super::final_path(&file)
 }
 
+/// Retain one existing directory for identity comparisons without traversing
+/// reparse points. This never creates a path, repairs a descriptor, or qualifies
+/// private ownership. The returned handle denies delete sharing until dropped.
+pub fn open_existing_directory_identity(path: &Path) -> io::Result<File> {
+    let file = open(path, DirectoryDisposition::ExistingPathIdentity)?;
+    if !file.metadata()?.is_dir()
+        || winapi_util::file::information(&file)?.file_attributes()
+            & u64::from(FILE_ATTRIBUTE_REPARSE_POINT)
+            != 0
+    {
+        return Err(unsafe_state("identity path is not a plain directory"));
+    }
+    Ok(file)
+}
+
 pub(super) fn open(root: &Path, access: DirectoryDisposition) -> io::Result<File> {
     let identity_only = matches!(&access, DirectoryDisposition::ExistingPathIdentity);
     let disposition = match access {

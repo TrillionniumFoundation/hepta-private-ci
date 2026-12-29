@@ -96,6 +96,9 @@ async fn recovery_reads_each_historical_signature_against_original_current() -> 
             completed.request.clone(),
             completed.owners.clone(),
         ));
+        // Keep this activation's live stores across all checkpoint prefixes.
+        // Each prefix still gets a new recovery runtime and evidence owner below.
+        let state = daemon.ready_state().await;
         for receipt in &completed.receipts {
             ok(prefix.record(receipt.clone(), receipt.observed_unix_seconds));
             let snapshot = prefix.snapshot().clone();
@@ -106,11 +109,7 @@ async fn recovery_reads_each_historical_signature_against_original_current() -> 
                 observed: Mutex::default(),
             });
             let recovered = ok(current_runtime(&daemon, &ports)
-                .process_readback(
-                    daemon.ready_state().await.as_ref(),
-                    snapshot.request.clone(),
-                    || Ok(60),
-                )
+                .process_readback(state.as_ref(), snapshot.request.clone(), || Ok(60))
                 .await);
             assert_eq!(recovered, snapshot);
             let observed = ok(ports.observed.lock());

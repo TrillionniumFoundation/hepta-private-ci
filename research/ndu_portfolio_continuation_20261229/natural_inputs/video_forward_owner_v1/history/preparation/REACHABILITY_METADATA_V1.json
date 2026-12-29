@@ -1,0 +1,376 @@
+{
+  "elapsed_seconds": 2.366619182001159,
+  "full_model_actions": 44,
+  "full_service_cost": [
+    4726272,
+    28,
+    619,
+    68688
+  ],
+  "model_or_native_calls": 0,
+  "native_limits": {
+    "actions_per_state": 16,
+    "edges": 16384,
+    "layers": 40,
+    "per_layer": 128,
+    "total_states": 4096
+  },
+  "original_completion_science_modified": false,
+  "raw_media_read": false,
+  "scenarios": [
+    {
+      "name": "literal_old_budget_1000000",
+      "operational_budget_changed": false,
+      "result": {
+        "all_four_complete_at_terminal": false,
+        "budget": [
+          1000000,
+          20,
+          171,
+          19536
+        ],
+        "counts": {
+          "actions_per_state": 3,
+          "edges": 521,
+          "layers": 37,
+          "per_layer": 7,
+          "total_states": 248
+        },
+        "first_width_over_128": null,
+        "horizon": 36,
+        "layer_sizes": [
+          1,
+          3,
+          6,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7
+        ],
+        "native_limit_failures": {},
+        "owner_operation_cap": 80,
+        "video_initialize_reachable": false
+      }
+    },
+    {
+      "name": "literal_old_budget_1300000",
+      "operational_budget_changed": false,
+      "result": {
+        "all_four_complete_at_terminal": false,
+        "budget": [
+          1300000,
+          20,
+          171,
+          19536
+        ],
+        "counts": {
+          "actions_per_state": 4,
+          "edges": 2000,
+          "layers": 37,
+          "per_layer": 41,
+          "total_states": 971
+        },
+        "first_width_over_128": null,
+        "horizon": 36,
+        "layer_sizes": [
+          1,
+          4,
+          8,
+          11,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          41,
+          41,
+          41,
+          41
+        ],
+        "native_limit_failures": {},
+        "owner_operation_cap": 80,
+        "video_initialize_reachable": false
+      }
+    },
+    {
+      "name": "literal_old_budget_1610000",
+      "operational_budget_changed": false,
+      "result": {
+        "all_four_complete_at_terminal": false,
+        "budget": [
+          1610000,
+          20,
+          171,
+          19536
+        ],
+        "counts": {
+          "actions_per_state": 4,
+          "edges": 5584,
+          "layers": 37,
+          "per_layer": 105,
+          "total_states": 2187
+        },
+        "first_width_over_128": null,
+        "horizon": 36,
+        "layer_sizes": [
+          1,
+          4,
+          9,
+          14,
+          18,
+          21,
+          24,
+          27,
+          30,
+          33,
+          36,
+          39,
+          42,
+          45,
+          48,
+          51,
+          54,
+          57,
+          60,
+          63,
+          66,
+          69,
+          72,
+          75,
+          78,
+          81,
+          84,
+          87,
+          90,
+          93,
+          96,
+          99,
+          102,
+          104,
+          105,
+          105,
+          105
+        ],
+        "native_limit_failures": {},
+        "owner_operation_cap": 80,
+        "video_initialize_reachable": false
+      }
+    },
+    {
+      "name": "accounting_ceiling_only_h36",
+      "not_a_run_authorization": true,
+      "operational_budget_changed": false,
+      "result": {
+        "all_four_complete_at_terminal": false,
+        "budget": [
+          4726272,
+          28,
+          619,
+          68688
+        ],
+        "counts": {
+          "actions_per_state": 5,
+          "edges": 162956,
+          "layers": 37,
+          "per_layer": 2478,
+          "total_states": 40446
+        },
+        "first_width_over_128": 6,
+        "horizon": 36,
+        "layer_sizes": [
+          1,
+          5,
+          15,
+          33,
+          60,
+          96,
+          141,
+          195,
+          258,
+          329,
+          406,
+          486,
+          567,
+          648,
+          729,
+          810,
+          891,
+          972,
+          1053,
+          1134,
+          1215,
+          1296,
+          1377,
+          1458,
+          1539,
+          1620,
+          1701,
+          1782,
+          1863,
+          1944,
+          2025,
+          2106,
+          2187,
+          2267,
+          2344,
+          2415,
+          2478
+        ],
+        "native_limit_failures": {
+          "edges": {
+            "actual": 162956,
+            "maximum": 16384
+          },
+          "per_layer": {
+            "actual": 2478,
+            "maximum": 128
+          },
+          "total_states": {
+            "actual": 40446,
+            "maximum": 4096
+          }
+        },
+        "owner_operation_cap": 80,
+        "video_initialize_reachable": true
+      }
+    },
+    {
+      "name": "accounting_ceiling_only_h39",
+      "not_a_run_authorization": true,
+      "operational_budget_changed": false,
+      "result": {
+        "all_four_complete_at_terminal": false,
+        "budget": [
+          4726272,
+          28,
+          619,
+          68688
+        ],
+        "counts": {
+          "actions_per_state": 5,
+          "edges": 193904,
+          "layers": 40,
+          "per_layer": 2480,
+          "total_states": 47868
+        },
+        "first_width_over_128": 6,
+        "horizon": 39,
+        "layer_sizes": [
+          1,
+          5,
+          15,
+          33,
+          60,
+          96,
+          141,
+          195,
+          258,
+          329,
+          406,
+          486,
+          567,
+          648,
+          729,
+          810,
+          891,
+          972,
+          1053,
+          1134,
+          1215,
+          1296,
+          1377,
+          1458,
+          1539,
+          1620,
+          1701,
+          1782,
+          1863,
+          1944,
+          2025,
+          2106,
+          2187,
+          2267,
+          2344,
+          2415,
+          2462,
+          2478,
+          2480,
+          2480
+        ],
+        "native_limit_failures": {
+          "edges": {
+            "actual": 193904,
+            "maximum": 16384
+          },
+          "per_layer": {
+            "actual": 2480,
+            "maximum": 128
+          },
+          "total_states": {
+            "actual": 47868,
+            "maximum": 4096
+          }
+        },
+        "owner_operation_cap": 80,
+        "video_initialize_reachable": true
+      }
+    }
+  ],
+  "schema": "hepta.video-four-request-reachability-metadata.v1",
+  "source_sha256": "0f22b4f2d69d1e02490e7d80247302daef2377163cbd5953a82434c23a3ed15e",
+  "terminal_included_layers_if_all_full": 45
+}

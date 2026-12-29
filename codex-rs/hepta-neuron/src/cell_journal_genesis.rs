@@ -69,6 +69,7 @@ impl<W: AnchorWitnessStore> CellOwnerJournalV1<W, TemporalTraceConfigV2> {
         migration_operation: StableId,
         children: Vec<CellTemporalSplitChildV1>,
     ) -> Result<CellTemporalSplitGenesisV1, CellExecutionError> {
+        self.require_writable(scope)?;
         let observed = self.witnessed_checkpoint(scope, source_operation, source_request_digest)?;
         CellTemporalSplitGenesisV1::prepare(
             self.specs[self.partition_index(scope)?].clone(),

@@ -196,7 +196,11 @@ impl<W: AnchorWitnessStore, K: CellKernelV1> CellOwnerJournalV1<W, K> {
                     payload,
                     &self.specs,
                     &mut owner,
-                    anchor.sequence,
+                    &super::FrameContext {
+                        header: &self.header,
+                        previous: head,
+                        anchor,
+                    },
                     self.genesis.as_ref(),
                 )?;
                 if let Some((index, query)) = query {

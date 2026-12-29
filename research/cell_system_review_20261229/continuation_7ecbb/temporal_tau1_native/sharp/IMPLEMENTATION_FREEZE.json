@@ -1,0 +1,101 @@
+{
+  "schema": "hepta.temporal-feedback.tau1.sharp-implementation-freeze.v1",
+  "status": "source_prepared_not_imported_compiled_or_executed",
+  "files": [
+    {
+      "path": "/tmp/hepta-temporal-feedback-sharp-7ecbb/sharp_support.py",
+      "bytes": 2876,
+      "lines": 65,
+      "sha256": "966ff9346444db73801d6a75cdaa0fc121bb696c9c2660121c312ec08bfdb976"
+    },
+    {
+      "path": "/tmp/hepta-temporal-feedback-sharp-7ecbb/check_sharp_supplement.py",
+      "bytes": 10954,
+      "lines": 156,
+      "sha256": "ccd896322477d4a238a7fadaffbfccaa381a2d10e7a50b4df7696cb594fe1a25"
+    },
+    {
+      "path": "/tmp/hepta-temporal-feedback-sharp-7ecbb/temporal_feedback_tau1_sharp_b2.rs",
+      "bytes": 6786,
+      "lines": 112,
+      "sha256": "06df8e474ffacc42c5326719ce69e7c49381c91a33f4ba934a7a60ce5cd2bb31"
+    },
+    {
+      "path": "/tmp/hepta-temporal-feedback-sharp-7ecbb/check_sharp_b2.py",
+      "bytes": 7028,
+      "lines": 101,
+      "sha256": "ba7296b0df8b2a20d0c122873f2e91c6b6c62fa1a86b54921825aa0bc0cd355e"
+    }
+  ],
+  "combined_implementation_lines": 434,
+  "unchanged_theory_plan": [
+    {
+      "path": "/tmp/hepta-temporal-feedback-sharp-7ecbb/SHARP_BOUND_ZH.md",
+      "bytes": 10485,
+      "lines": 238,
+      "sha256": "f2becd404d6a138e6f1ba739446e00ffd96fad1d5840f46eb316479ff72542ae"
+    },
+    {
+      "path": "/tmp/hepta-temporal-feedback-sharp-7ecbb/SUPPLEMENTARY_ANALYSIS_PLAN.md",
+      "bytes": 7113,
+      "lines": 121,
+      "sha256": "db45cd68192887befb2e218f1a02879e0c749017dd1083c07f0d149debde2ad3"
+    },
+    {
+      "path": "/tmp/hepta-temporal-feedback-sharp-7ecbb/SHARP_FREEZE.json",
+      "bytes": 1933,
+      "lines": 59,
+      "sha256": "000e394096ee41818ae0724c1593ebe763fd688a3b70a74c6588086b58bbb276"
+    }
+  ],
+  "unchanged_primary_material": [
+    {
+      "path": "/tmp/hepta-temporal-feedback-7ecbb/temporal_feedback_tau1.rs",
+      "bytes": 12176,
+      "lines": 231,
+      "sha256": "c05b94183a0f6ed4e75a17d3a985babd906eb0f4d2be69474c790623e686db25"
+    },
+    {
+      "path": "/tmp/hepta-temporal-feedback-7ecbb/PROTOCOL.md",
+      "bytes": 8809,
+      "lines": 148,
+      "sha256": "b8a95b5ad2eca6f76f6b54e0696dc574ec528ec747ef7ea2444415bcf0df59f5"
+    },
+    {
+      "path": "/tmp/hepta-temporal-feedback-7ecbb/check_tau1.py",
+      "bytes": 22994,
+      "lines": 473,
+      "sha256": "3c471a43c10ed1da0f3053aa7557d7f850b5903954abb7e7507e43637599734f"
+    }
+  ],
+  "static_checks": {
+    "python_files_ast_parsed": 3,
+    "modules_imported": 0,
+    "rust_compilations": 0
+  },
+  "execution": {
+    "scientific_trace_files_read": 0,
+    "primary_report_files_read": 0,
+    "checker_runs": 0,
+    "native_kernel_calls": 0,
+    "synthetic_rust_traces_created": 0
+  },
+  "planned_sharp_b2": {
+    "events": 40,
+    "rows": 41,
+    "native_kernel_calls": 574,
+    "plateau_or_followup_calls_at_steps_38_39_40": 42
+  },
+  "supplement_precondition": "exact SHA-bound primary checker success report must exist and match manifest plus all 33 raw files before sharp analysis",
+  "primary_reference_reuse": "only approved Python decoder/codec helpers are loaded from SHA-pinned exact source bytes; primary CLI and acceptance center are not changed or rerun",
+  "cli": {
+    "supplement": "python -B check_sharp_supplement.py TRACES --primary-checker FROZEN_CHECK_TAU1_PY --primary-report PASSED_PRIMARY_REPORT --expected-primary-report-sha256 REPORT_SHA256 --expected-manifest-sha256 MANIFEST_SHA256 --output NEW_SUPPLEMENT_REPORT",
+    "sharp_driver": "temporal_feedback_tau1_sharp_b2 NEW_OUTPUT_DIRECTORY",
+    "sharp_checker": "python -B check_sharp_b2.py SHARP_TRACES --primary-checker FROZEN_CHECK_TAU1_PY --expected-revision FULL_COMMIT_SHA --expected-executable-sha256 EXECUTABLE_SHA256 --output NEW_SHARP_REPORT"
+  },
+  "pending": [
+    "root independent implementation review",
+    "ROG native driver execution after authorization",
+    "separate Python checks only after their required native/primary inputs exist"
+  ]
+}

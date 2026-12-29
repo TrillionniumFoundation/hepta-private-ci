@@ -1123,6 +1123,7 @@ impl AgentdConfig {
 
     /// Compose the canonical intelligence product caller into this daemon.
     /// No authority file, signer identity, or verifying key is inferred.
+    /// The retained rollback witness must be outside Agent home and run roots.
     pub fn with_intelligence_product_runner(
         mut self,
         runner: std::sync::Arc<crate::AgentdIntelligenceProductRunnerV1>,
@@ -1133,6 +1134,8 @@ impl AgentdConfig {
                 "intelligence product runner already configured".to_string(),
             ));
         }
+        runner
+            .require_rollback_witness_outside(&self.identity.home_root, &self.identity.run_root)?;
         self.intelligence_product_runner = Some(runner);
         Ok(self)
     }
@@ -1355,6 +1358,10 @@ fn require_exact_path(actual: &Path, expected: &Path, label: &str) -> Result<(),
 #[cfg(test)]
 #[path = "config_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "config_intelligence_witness_tests.rs"]
+mod intelligence_witness_tests;
 
 #[cfg(test)]
 #[path = "compaction_recovery_runtime_fixture_tests.rs"]

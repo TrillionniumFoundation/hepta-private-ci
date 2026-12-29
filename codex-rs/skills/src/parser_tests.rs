@@ -214,3 +214,19 @@ fn safe_yaml_preserves_bounded_basic_skill_frontmatter() {
     assert_eq!(parsed.description, "run safely: audited");
     assert_eq!(parsed.short_description.as_deref(), Some("basic # safe"));
 }
+
+#[test]
+fn rejects_unsupported_yaml_tags_in_skill_frontmatter() {
+    for source in [
+        "---\nname: !secret delegated\ndescription: Review\n---\n",
+        "---\nname: reviewer\ndescription: !secret instructions\n---\n",
+        "---\nname: reviewer\ndescription: Review\nmetadata:\n  short-description: !secret hidden\n---\n",
+    ] {
+        let error = parse_skill_frontmatter_metadata(source, || "fallback".to_string())
+            .expect_err("custom YAML tags must not become trusted skill metadata");
+        assert!(
+            matches!(error, super::SkillParseError::InvalidYaml(_)),
+            "{source}"
+        );
+    }
+}

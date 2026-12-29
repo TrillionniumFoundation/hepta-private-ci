@@ -1,0 +1,73 @@
+{
+  "checkpoint_archive_member": "results/hcsn_2993/step_0400.pt",
+  "files": {
+    "DATA_MANIFEST.json": {
+      "bytes": 2858,
+      "sha256": "c2e6505fd848d7282475fd367aa534843ff576d5e7d197dcf3defb1f332bc16d"
+    },
+    "SEALED_SELECTION.json": {
+      "bytes": 1801,
+      "sha256": "745d4cbda47f265e4a036d7aebf142fbf6c4fee08fe271fba1b76370c20ace21"
+    },
+    "video.context.u8": {
+      "bytes": 12288,
+      "sha256": "5ddd7350ead3fa7a61542d0fef3982920bf966d6368203bff0e90918b286eace"
+    },
+    "video.pt": {
+      "bytes": 33313,
+      "sha256": "8fb43c8d452c0bab3d494a5ac8151ddbaccea1230fc1a57f171f6bee43b910a6"
+    }
+  },
+  "input_selection": {
+    "capture": "bear",
+    "capture_index": 0,
+    "encoding": "uint8-C-NTHWC",
+    "file": "video.context.u8",
+    "frame_indices": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "shape": [
+      1,
+      4,
+      32,
+      32,
+      3
+    ],
+    "source_split_sha256": "8a74d5b7fdf7e016318fa7cef7764ce74585518e2c170add67174e63e3f487f0",
+    "split": "train"
+  },
+  "license_name": "CC-BY-NC-4.0-DAVIS_private-trained-checkpoint",
+  "model_execution": false,
+  "same_context_multimodal_claim": false,
+  "schema": "hepta.video-forward-private-inputs.v1",
+  "selected_model": {
+    "checkpoint_file": "video.pt",
+    "checkpoint_sha256": "8fb43c8d452c0bab3d494a5ac8151ddbaccea1230fc1a57f171f6bee43b910a6",
+    "kind": "hcsn",
+    "seed": 2993,
+    "selected_state_dict_digest": "a830a48f9b786f1fd89807a42aedf1d8fa09c1d794fdfc97d72f767ea1d86f1e",
+    "selected_step": 400
+  },
+  "source_identities": {
+    "DATA_MANIFEST.json": {
+      "bytes": 2858,
+      "sha256": "c2e6505fd848d7282475fd367aa534843ff576d5e7d197dcf3defb1f332bc16d"
+    },
+    "SEALED_SELECTION.json": {
+      "bytes": 1801,
+      "sha256": "745d4cbda47f265e4a036d7aebf142fbf6c4fee08fe271fba1b76370c20ace21"
+    },
+    "train.npz": {
+      "bytes": 1302584,
+      "sha256": "8a74d5b7fdf7e016318fa7cef7764ce74585518e2c170add67174e63e3f487f0"
+    },
+    "video_v2_private_hcsn_2993.zip": {
+      "bytes": 274710,
+      "sha256": "a9615b1db6f7fe349606d81d75fadfc9d8585f7afaf2670e4dbac430a7c4dfdb"
+    }
+  },
+  "validation_or_test_split_read": false
+}

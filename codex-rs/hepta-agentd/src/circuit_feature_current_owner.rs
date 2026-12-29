@@ -145,6 +145,16 @@ impl<W: AnchorWitnessStore> PublishedCircuitCellOwnerV1<W> {
 }
 
 impl<W: AnchorWitnessStore> CellStateOwnerV1 for PublishedCircuitCellWriterV1<W> {
+    fn require_writable(&self, scope: &CellScopeV1) -> Result<(), CellExecutionError> {
+        self.0.scope(scope)?;
+        self.0
+            .original
+            .lock()
+            .map_err(|_| CellExecutionError::OwnerUnavailable)?
+            .require_writable(scope)?;
+        self.0.scope(scope)
+    }
+
     fn admit_inference(
         &mut self,
         admission: CellInferenceAdmissionV1,

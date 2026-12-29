@@ -21,6 +21,9 @@ use serde::Serialize;
 
 #[path = "intelligence_authority_rollback_io.rs"]
 mod io;
+
+#[path = "intelligence_authority_namespace.rs"]
+mod namespace;
 use io::io_error;
 use io::open_lock;
 use io::open_private_directory;

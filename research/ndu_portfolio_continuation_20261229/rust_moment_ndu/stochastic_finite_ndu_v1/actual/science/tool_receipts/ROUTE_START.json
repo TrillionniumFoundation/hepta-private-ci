@@ -1,0 +1,35 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-I",
+      "-S",
+      "-c",
+      "import datetime,hashlib,json,pathlib,subprocess,time\nC=pathlib.Path(\"/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229\")\nout=C/\"rust_stochastic_finite_ndu_candidate_v2/science_route_v1\";out.mkdir(exist_ok=False)\ndef ident(p):\n b=p.read_bytes();return {\"bytes\":len(b),\"sha256\":hashlib.sha256(b).hexdigest()}\ndef dump(p,x):p.write_text(json.dumps(x,indent=2)+\"\\n\")\nrelease=pathlib.Path(\"/home/qian-qi/.hepta-kaggle-adoption-releases/v23-readiness-diagnostics-29c21622-v2\")\nprotocol=release/\"colab_private_protocol.py\";raw=protocol.read_text()\nassert \"MAX_FILES, MAX_FILE, MAX_TOTAL, MAX_BUNDLE = 16, 4 << 20, 8 << 20, 9 << 20\" in raw\ncpu=release/\"colab_private_cpu600.py\"\nassert ident(cpu)[\"sha256\"]==\"1c300b275fdf0d75d5e25fb012caa829a3979dddd90ba6cee50cc8f4fc5f94c9\"\nbinary=C/\"rust_stochastic_finite_ndu_candidate_v2/build_gates_v1/retained_binary/stochastic_finite_ndu_probe\"\nassert ident(binary)=={\"bytes\":23738064,\"sha256\":\"16c438c52bee83a2459d6a69160c3bb1ee5e16b1080e5aafa8ef8f60e558aab2\"}\nselected=[]\nfor n,line in enumerate(raw.splitlines(),1):\n if any(x in line for x in (\"MAX_FILES, MAX_FILE\",\"<= MAX_FILE\",\"total <= MAX_TOTAL\")):selected.append({\"line\":n,\"text\":line})\nprofile={\"schema\":\"hepta.stochastic-native-route-compatibility.v1\",\"stage\":\"stochastic-finite-ndu-science-v1\",\"observed_utc\":datetime.datetime.now(datetime.timezone.utc).isoformat(),\"input_binary\":{\"path\":str(binary),**ident(binary)},\"installed_protocol\":{\"path\":str(protocol),**ident(protocol),\"exact_snippets\":selected},\"installed_cpu600\":{\"path\":str(cpu),**ident(cpu)},\"private_file_cap\":4194304,\"private_total_cap\":8388608,\"binary_exceeds_file_cap\":True,\"binary_exceeds_total_cap\":True,\"colab_compatible_with_fixed_binary\":False,\"cloud_plan_attempted\":False,\"not_a_provider_rejection\":True,\"binary_stripped_split_or_encoded_as_source\":False,\"previous_tasks_no_ready_reused\":False}\ndump(out/\"PROFILE_COMPATIBILITY.json\",profile)\nargv=[\"/home/qian-qi/.local/bin/hepta-compute\",\"evaluate\",\"--accelerator\",\"cpu\",\"--timeout\",\"600\",\"--json\"]\ndump(out/\"EVALUATE_INVOCATION.json\",{\"argv\":argv,\"read_only\":True,\"allocation\":False})\nstarted=time.monotonic();p=subprocess.run(argv,capture_output=True,timeout=45)\n(out/\"EVALUATE_STDOUT.json\").write_bytes(p.stdout);(out/\"EVALUATE_STDERR.log\").write_bytes(p.stderr)\nreceipt={\"argv\":argv,\"exit_code\":p.returncode,\"elapsed_seconds\":time.monotonic()-started,\"stdout\":ident(out/\"EVALUATE_STDOUT.json\"),\"stderr\":ident(out/\"EVALUATE_STDERR.log\"),\"scientific_execution\":False}\ndump(out/\"EVALUATE_RECEIPT.json\",receipt)\nbody=json.loads(p.stdout);candidates=body[\"result\"][\"candidates\"];kaggle=[x for x in candidates if x[\"provider\"]==\"kaggle\"]\nassert len(kaggle)==3 and p.returncode==0\nconclusion={\"schema\":\"hepta.stochastic-native-route-conclusion.v1\",\"fixed_binary_colab_contract_compatible\":False,\"fresh_kaggle_observation\":kaggle,\"any_kaggle_ready\":any(x[\"ready\"] for x in kaggle),\"colab_observation_is_not_input_compatibility\":True,\"authorized_rog_route_supported\":not any(x[\"ready\"] for x in kaggle),\"no_cloud_allocation_or_science\":True,\"profile_evidence\":ident(out/\"PROFILE_COMPATIBILITY.json\"),\"evaluate_receipt\":ident(out/\"EVALUATE_RECEIPT.json\")}\ndump(out/\"ROUTE_CONCLUSION.json\",conclusion)\nprint(json.dumps({\"directory\":str(out),\"profile\":ident(out/\"PROFILE_COMPATIBILITY.json\"),\"route\":ident(out/\"ROUTE_CONCLUSION.json\"),\"kaggle_ready\":conclusion[\"any_kaggle_ready\"],\"kaggle_blockers\":[{\"account\":x[\"account\"],\"blockers\":x[\"blockers\"]} for x in kaggle],\"evaluation\":receipt[\"exit_code\"]}))\n"
+    ],
+    "created_unix_ms": 1798566681076,
+    "cwd": null,
+    "env_keys": [],
+    "executable": "/usr/bin/python3",
+    "execution_mode": "operator",
+    "host": "rog",
+    "id": "1a2c2ed99f4-49c7-189d1",
+    "idempotency_key": "ndu-stochastic-native-specific-routing-v1-20261229",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2c2ed99f4-49c7-189d1",
+    "request_digest": "25458597dd2ee2360007774a89b1c917cd7938313161d94c1183dd8fb8e85138",
+    "request_fingerprint": 2685699640093762102,
+    "ssh_target": "rog-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a2c2ed99f4-49c7-189d1"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a2c2ed99f4-49c7-189d1"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

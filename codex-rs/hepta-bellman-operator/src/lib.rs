@@ -47,6 +47,7 @@ mod profiles;
 mod reference;
 mod sensor_core_controlled;
 mod stationary_ndu;
+mod stochastic_finite_ndu;
 mod work_control;
 mod world_model;
 
@@ -167,6 +168,10 @@ pub use stationary_ndu::StationaryPolicyIntervalStatusV1;
 pub use stationary_ndu::enclose_stationary_moment_ndu_controlled_v1;
 pub use stationary_ndu::improve_stationary_policy_interval_controlled_v1;
 pub use stationary_ndu::solve_stationary_moment_ndu_controlled_v1;
+pub use stochastic_finite_ndu::StochasticFiniteNduChoiceV1;
+pub use stochastic_finite_ndu::StochasticFiniteNduErrorV1;
+pub use stochastic_finite_ndu::StochasticFiniteNduPlanV1;
+pub use stochastic_finite_ndu::solve_stochastic_finite_ndu_tsv_controlled_v1;
 pub use work_control::WorkCancellationV1;
 pub use work_control::WorkControlError;
 pub use work_control::WorkControlV1;

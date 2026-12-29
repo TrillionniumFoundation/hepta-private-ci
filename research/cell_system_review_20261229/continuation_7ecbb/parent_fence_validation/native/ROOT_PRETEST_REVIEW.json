@@ -1,0 +1,42 @@
+{
+  "schema": "hepta.cell-parent-fence.root-pretest-review.v1",
+  "status": "source_reviewed_and_authorized_for_controlled_native_validation",
+  "baseline": "c8ed4b55da43c9161be5411b0a8474c326533a9f",
+  "source_freeze_sha256": "1d50edc52d6bf58b1de8f15afdbf542d04c0df9931dfee111e65d5450097ef23",
+  "source_package_sha256": "508e578de40bb4d96bb560d79c0a8666104b3635f374662dbb34270fae809cdc",
+  "reviewed": {
+    "changed_files": 22,
+    "new_production_modules_read_in_full": 4,
+    "other_production_and_trait_diffs_read_in_full": true,
+    "new_regression_test_files_read_in_full": 5,
+    "new_parent_test_functions": 11,
+    "current_export_path_reviewed_for_cold_exact_retry": true
+  },
+  "observations": [
+    "Tag 6 binds the actual header and preceding frame context, then applies the same owner transition check used before the original append.",
+    "The durable private fence is restored by common replay; it does not alter numerical checkpoint, generation, revision, frontier or epoch.",
+    "First freeze validates the complete chosen child definition set and expected genesis identity before persistence and retains capacity reserved by other pending partitions.",
+    "Cold retry authenticates the current source owner observation, then uses only private retained pre-anchor metadata to regenerate the original exact genesis.",
+    "New preparation and recovery are gated before encoder or readback; learner proposal is checked before and after the learner; admission, queue accounting, commit, reset and deferred dispatch share the owner gate.",
+    "Prior committed decisions and history remain readable; the fence frame is not a decision. The older unfenced shadow-export behavior remains explicitly documented and covered by a reachable counterexample.",
+    "Complete lost-ack frames and unacknowledged torn tails have deliberately different recovery semantics; confirmed missing history fails without repair."
+  ],
+  "required_validation": [
+    "A single exact cold-replay mutation returning Ok without applying the fence must compile and fail the named cold-reopen assertion; a compiler error is not a successful negative control.",
+    "Restore the exact frozen journal bytes before the full codex-hepta-neuron nextest run.",
+    "Run scoped just fix then just fmt only after successful tests; preserve final source differences and do not rerun tests after formatting in this phase.",
+    "Retain all failures, original process evidence and distinct OS producer/consumer evidence."
+  ],
+  "qualification_scope": "Only bare TemporalTraceConfigV2 source freeze. No target readiness, routing CAS, role-bound or mixed migration, Sparse microbatch integration, arbitrary background-work drain, external exactly-once delivery, power-loss simulation or RSI claim.",
+  "compatibility": "Required public CellStateOwnerV1 method and new CellExecutionError variant; external implementers or exhaustive match sites need updating.",
+  "pretest_rust_runs_by_this_review": 0,
+  "repository_compatibility_observation": {
+    "baseline": "c8ed4b55da43c9161be5411b0a8474c326533a9f",
+    "all_rust_trait_references": 22,
+    "production_implementations": 2,
+    "test_mock_implementations": 1,
+    "trait_references_outside_neuron": 0,
+    "error_references_outside_neuron_files": 5,
+    "external_error_use": "Named variant construction, map_err enum wrapping and specified-variant assertions; no exhaustive CellExecutionError variant conversion observed."
+  }
+}

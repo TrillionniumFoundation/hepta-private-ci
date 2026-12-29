@@ -25,6 +25,8 @@ pub use private_state_windows::create_private_state_child;
 #[cfg(windows)]
 pub use private_state_windows::create_private_state_directory;
 #[cfg(windows)]
+pub use private_state_windows::open_existing_directory_identity;
+#[cfg(windows)]
 pub use private_state_windows::open_existing_private_state_directory;
 #[cfg(windows)]
 pub use private_state_windows::open_existing_private_state_directory_for_sync;

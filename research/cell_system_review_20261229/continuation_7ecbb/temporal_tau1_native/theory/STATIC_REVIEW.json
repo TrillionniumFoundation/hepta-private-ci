@@ -1,0 +1,64 @@
+{
+  "schema": "hepta.temporal-feedback.tau1.read-only-review.v1",
+  "status": "static_review_no_substantive_discrepancy_found",
+  "observed_inputs": [
+    {
+      "path": "/hepta-cell-audit-7ecbb5178714/hepta-private-ci/codex-rs/hepta-neuron/src/temporal_trace_v2.rs",
+      "bytes": 10372,
+      "sha256": "bcda14a4b94051fb72caca2a7abc20e0bc9af5704b82e5ffbd7db385b5a284de"
+    },
+    {
+      "path": "/hepta-cell-audit-7ecbb5178714/hepta-private-ci/tools/hcsn/cell_graph_20261229/gain_bounds.py",
+      "bytes": 7881,
+      "sha256": "8daf68668902208e48ce5d1846c7b25dee0e2817674b1cca8021e0282488e246"
+    },
+    {
+      "path": "/tmp/hepta-temporal-feedback-7ecbb/temporal_feedback_tau1.rs",
+      "bytes": 12176,
+      "sha256": "c05b94183a0f6ed4e75a17d3a985babd906eb0f4d2be69474c790623e686db25"
+    },
+    {
+      "path": "/tmp/hepta-temporal-feedback-7ecbb/PROTOCOL.md",
+      "bytes": 8809,
+      "sha256": "b8a95b5ad2eca6f76f6b54e0696dc574ec528ec747ef7ea2444415bcf0df59f5"
+    }
+  ],
+  "derivation": {
+    "path": "/tmp/hepta-tau1-feedback-7ecbb/TEMPORAL_V2_TAU1_FEEDBACK_BOUND.md",
+    "bytes": 13919,
+    "sha256": "46837605324ac5cf6ce31f702db02315d66c19d62a229417bfd2ab43a6908f73"
+  },
+  "new_kernel_step_calls": 0,
+  "new_native_execution_count": 0,
+  "new_vm_execution_count": 0,
+  "new_solver_execution_count": 0,
+  "compiled": false,
+  "tests_run": false,
+  "source_modified": false,
+  "git_operations_performed_for_this_review": false,
+  "scope": "Actual bare TemporalTrace V2 numerical update and frozen scalar tau=1 feedback candidate; no production seven-family, encoder, learning, adoption or RSI claim",
+  "checked_static_properties": [
+    "exact full convex-combination truncation and overflow-avoiding implementation",
+    "nested public projection and signed divide by two equal one exact truncation",
+    "paired local timestamps and per-coordinate variable dt",
+    "all active reads from old snapshot/history",
+    "complete inactive checkpoint holds",
+    "effective delay bound and D+1 initial-history extension",
+    "each sliding B-event window under sync/fixed RR",
+    "raw Q61 versus raw Q24-LSB units",
+    "reachable seven-event fixed-coefficient negative control",
+    "planned 32-scenario and separate negative-control call counts"
+  ],
+  "unexecuted_planned_counts": {
+    "main_scenarios": 32,
+    "main_events": 13440,
+    "main_kernel_calls": 107968,
+    "negative_control_events": 7,
+    "negative_control_kernel_calls": 28,
+    "all_kernel_calls": 107996
+  },
+  "optional_analytic_improvement": {
+    "S_q61": "2*F+4",
+    "scope": "Derived using coupled beta; frozen S=4*F+4 acceptance remains unchanged; no trace checked against the optional center"
+  }
+}

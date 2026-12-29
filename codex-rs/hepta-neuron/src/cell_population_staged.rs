@@ -186,6 +186,7 @@ impl<W: AnchorWitnessStore, K: CellKernelV1> CellPopulationRunV1<W, K> {
         &self,
         step: &CellPreparedDispatchV1<K>,
     ) -> Result<(), CellExecutionError> {
+        self.journal.require_writable(&step.prepared.input.scope)?;
         let index = self.partition_index(&step.prepared.input.scope)?;
         if self.versions != step.versions
             || self.specs[index].definition != step.prepared.definition

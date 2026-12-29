@@ -329,3 +329,29 @@ fn safe_yaml_import_rechecks_rejection_after_source_discovery() -> io::Result<()
     assert_eq!(fs::read_dir(&target)?.count(), 0);
     Ok(())
 }
+
+#[test]
+fn command_description_preserves_scalar_values_and_rejects_unsupported_shapes() {
+    for (raw, expected) in [
+        ("description: Review changes", Ok(Some("Review changes"))),
+        (
+            "description: '  Review changes  '",
+            Ok(Some("Review changes")),
+        ),
+        ("description: true", Ok(Some("true"))),
+        ("description: 42", Ok(Some("42"))),
+        ("description: null", Err(InvalidCommandFrontmatter)),
+        ("description: [read, write]", Err(InvalidCommandFrontmatter)),
+        (
+            "description:\n  nested: text",
+            Err(InvalidCommandFrontmatter),
+        ),
+        ("description: !secret text", Err(InvalidCommandFrontmatter)),
+    ] {
+        assert_eq!(
+            parse_command_description(raw),
+            expected.map(|value| value.map(str::to_string)),
+            "{raw}",
+        );
+    }
+}

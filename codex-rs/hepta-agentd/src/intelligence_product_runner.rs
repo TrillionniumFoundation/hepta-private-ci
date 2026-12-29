@@ -50,6 +50,15 @@ impl AgentdIntelligenceProductRunnerV1 {
         })
     }
 
+    pub(crate) fn require_rollback_witness_outside(
+        &self,
+        home: &std::path::Path,
+        run: &std::path::Path,
+    ) -> Result<(), crate::AgentdError> {
+        self.authority_rollback
+            .require_outside_agent_roots(home, run)
+    }
+
     /// Advisory observations of actual work. This never supplies authority or cached currentness.
     #[must_use]
     pub fn telemetry(&self) -> std::sync::Arc<crate::AgentdIntelligenceTelemetryV1> {

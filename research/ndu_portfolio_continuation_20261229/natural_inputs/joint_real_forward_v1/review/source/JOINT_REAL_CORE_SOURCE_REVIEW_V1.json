@@ -1,0 +1,106 @@
+{
+  "candidate_path": "/tmp/ndu-ca8ebade3ce1-root/joint_real_forward_v1/CANDIDATE_CORE_V1.json",
+  "caveats": [
+    "Registration is sequential pre-admission registration, not an all-member transaction. A malformed later adapter can leave earlier registrations. The frozen NDUController factory constructs the correct three adapters first; this is not an execution/restore blocker. If atomic registration is desired, it needs a distinct contract.",
+    "Generic JointForward validates bounded control schema and digests, while NDUController.observe supplies the semantic progress/cost guards. Arbitrary callbacks, direct SQLite writes or bypassing the trusted API are outside this proof.",
+    "No actual serializer, physical-cost, forced-exit, fresh-PID or policy-reuse qualification has been performed by this review. The forthcoming fixed execution must preserve failures and all host/solver costs."
+  ],
+  "dependency_identities": {
+    "JointOwner": {
+      "bytes": 17042,
+      "path": "/tmp/ndu-ca8ebade3ce1-root/joint_state_v1/joint_owner.py",
+      "sha256": "1e329e0813a0fc386aa61137c19d32e666e6b4093fe31d393c3786317a86e35d"
+    },
+    "durable_bridge": {
+      "bytes": 7254,
+      "path": "/tmp/ndu-ca8ebade3ce1-root/durable_real_forward_v1/durable_bridge.py",
+      "sha256": "2cf30594196dd9ed62cd88af617e28698662923f5189182f54a7f5c069fc4bbd"
+    },
+    "native_codec": {
+      "bytes": 7522,
+      "path": "/tmp/ca8ebade3ce1-natural-new-source/completion_ndu_control_v1/native_codec.py",
+      "sha256": "815851d7960c254ea6b6ba761ae123befd503b25b576a305ae10ae5c6ef1e53d"
+    },
+    "phase_graph": {
+      "bytes": 5032,
+      "path": "/tmp/ca8ebade3ce1-natural-new-source/completion_ndu_control_v1/phase_graph.py",
+      "sha256": "99159a90b46efb91c7b4db544d1acb8716b0d7579b9dafb6994d8f5b6f98ab2f"
+    },
+    "state_codec": {
+      "bytes": 5692,
+      "path": "/tmp/ca8ebade3ce1-natural-new-source/forward_process_interface_v1/state_codec.py",
+      "sha256": "41ddfda5397c239081b800cba5bd2fe51b69182c04ae72e1f287504c180d70e4"
+    }
+  },
+  "files_verified": {
+    "PROTOCOL_DRAFT_ZH.md": {
+      "bytes": 4654,
+      "lines": 29,
+      "sha256": "b5dfe527559c9dcf8c894dd996c5a0cfeb72d718db36c4cd0e1ad2a4f2a42c12"
+    },
+    "__init__.py": {
+      "bytes": 71,
+      "lines": 1,
+      "sha256": "fc7cdb233fe838b25f245ad30608498637c03d2c0d2da0c592d85b22547bdd07"
+    },
+    "joint_bridge.py": {
+      "bytes": 12425,
+      "lines": 230,
+      "sha256": "fd5521cbe54d61a39e71b2fd38f7c7dfa068aa1bba7efdb0c02df45f4d6cd734"
+    },
+    "ndu_contract.py": {
+      "bytes": 2769,
+      "lines": 63,
+      "sha256": "0c12fe78afe2cb75d0ae21495182f38195bd15f080cbbd041ae947281426583e"
+    },
+    "ndu_controller.py": {
+      "bytes": 11684,
+      "lines": 192,
+      "sha256": "983fb3153efcac518fa8dd8178dd4145f2fd2683ea58420f15a06b600de6e111"
+    }
+  },
+  "findings": [
+    {
+      "result": "Controller and adapter bindings are rebuilt as durable_state_v1 Binding; Completion and Ticket are the exact JointOwner types. Generic callbacks receive successor digests only after admitted model execution.",
+      "topic": "nominal types"
+    },
+    {
+      "result": "One admitted batch includes zero-resource controller plus quoted actual model cost. Model state, true output, controller progress and both frontiers are committed by one complete_batch transaction. Local state is advanced only after the commit returns.",
+      "topic": "atomic commit"
+    },
+    {
+      "result": "Numerical/callback/serialization errors fail the whole admitted batch without refund; ambiguous completion freezes the local bridge without automatic re-execution. Partial completed records and observed root calls are retained, and an unconfirmed full physical cost is not asserted.",
+      "topic": "failure window"
+    },
+    {
+      "result": "Control contains fewer than64 fields; progress/model-digest dictionaries and 36 slot strings fit original bounds. Native-result endpoints and timing floats only enter finite canonical JSON strings. Plan is a string bounded to1MiB; full state/encoded payload remain separately bounded by original4MiB codec.",
+      "topic": "state codec"
+    },
+    {
+      "result": "restore_portfolio checks all registered members and fences epochs in one transaction. Model Tensor phases/statuses and immutable bindings are checked. load_plan only parses/validates persisted JSON with prior legal_actions; it does not invoke native or read raw inputs. setup rejects a non-NEW controller before another admission.",
+      "topic": "restore and persisted plan"
+    },
+    {
+      "result": "With P total model progress and n unfinished models, n>0 gives P<=36-n and operation count1+36+P+(1+n)+1<=75; n=0 gives74. Extra cleanup coordinator changes metadata/operation count but has zero physical and utility fee. Original terminal_value_ticks and action fee_ticks remain unchanged; compile_graph rebinds objective/cost/state-map identities.",
+      "topic": "quota and same generation graph"
+    },
+    {
+      "result": "The historical1.61M schedule T+I has P34,n1 and should consume74 management operations under this new profile. This is not the previous73-op receipt; actual native selection and trajectory still require qualification.",
+      "topic": "actual profile expectation"
+    },
+    {
+      "result": "Tensor output bytes must match quote; text byte/history or real tensor/history equality is checked, non-text history aliasing rejected. Returned emission is cloned, persisted outbox replay is separate from new production and external delivery acknowledgement is not claimed.",
+      "topic": "emissions"
+    }
+  ],
+  "reviewer": "natural_inputs_decoder",
+  "schema": "hepta.joint-real-core-independent-source-review.v1",
+  "scope": {
+    "native_calls": 0,
+    "qualification_executed": false,
+    "read_only": true,
+    "source_imports": 0,
+    "torch_calls": 0
+  },
+  "verdict": "no blocking source-level issue found in the frozen trusted three-request NDU profile"
+}

@@ -1,0 +1,42 @@
+{
+  "schema": "hepta.temporal-feedback.tau1.checker-freeze.v1",
+  "status": "prepared_for_independent_review_not_run_on_traces",
+  "files": [
+    {
+      "file": "check_tau1.py",
+      "bytes": 22994,
+      "lines": 473,
+      "sha256": "3c471a43c10ed1da0f3053aa7557d7f850b5903954abb7e7507e43637599734f"
+    },
+    {
+      "file": "CHECKER_PREPARATION.json",
+      "bytes": 783,
+      "lines": 25,
+      "sha256": "6ee8f2d9f66ac259bc7de3947fc7d6d50f66eb64fdb9604192f1a83061252680"
+    }
+  ],
+  "unchanged_prerequisites": [
+    {
+      "file": "temporal_feedback_tau1.rs",
+      "bytes": 12176,
+      "lines": 231,
+      "sha256": "c05b94183a0f6ed4e75a17d3a985babd906eb0f4d2be69474c790623e686db25"
+    },
+    {
+      "file": "PROTOCOL.md",
+      "bytes": 8809,
+      "lines": 148,
+      "sha256": "b8a95b5ad2eca6f76f6b54e0696dc574ec528ec747ef7ea2444415bcf0df59f5"
+    }
+  ],
+  "cli": "python -B check_tau1.py TRACES --output NEW_REPORT_JSON --expected-revision FULL_LOWERCASE_40_HEX --expected-executable-sha256 LOWERCASE_64_HEX",
+  "comparison_center_q61": "549755813892",
+  "scientific_traces_read": 0,
+  "new_native_kernel_calls": 0,
+  "synthetic_rust_traces_created": 0,
+  "microchecks_only": 12,
+  "pending": [
+    "independent source and mathematical acceptance review",
+    "execution on retained real Rust traces"
+  ]
+}
