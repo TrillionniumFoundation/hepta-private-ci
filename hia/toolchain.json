@@ -165,7 +165,11 @@
     "control_owner_set_digest",
     "control_grant_request_digest",
     "control_prepared_plan_digest",
-    "control_ndu_evaluation_digest"
+    "control_ndu_evaluation_digest",
+    "control_snapshot_digest",
+    "control_plan_receipt_digest",
+    "control_candidate_digest",
+    "control_planner_journal"
   ],
   "entry_profiles": {
     "token_budget": "u64-pair-to-u64-v1",
@@ -177,5 +181,8 @@
     "fd_sync"
   ],
   "fd_transfer_profile": "inherited-fd-transfer-v1",
-  "fd_sync_profile": "inherited-fd-sync-v1"
+  "fd_sync_profile": "inherited-fd-sync-v1",
+  "memory_profiles": {
+    "control_candidate_digest": "candidate-owned-slice-extents-v1"
+  }
 }

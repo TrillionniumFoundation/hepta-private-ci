@@ -36,7 +36,10 @@
         "hia/tests/fixtures/control_collect_snapshot/manifest.json",
         "codex-rs/hepta-control-plane/src/owner_set_digest_native_tests.rs",
         "hia/tests/test_control_owner_set_digest_abi.py",
-        "hia/tests/fixtures/control_owner_set_digest/manifest.json"
+        "hia/tests/fixtures/control_owner_set_digest/manifest.json",
+        "codex-rs/hepta-control-plane/src/snapshot_digest_native_tests.rs",
+        "hia/tests/test_control_snapshot_digest_abi.py",
+        "hia/tests/fixtures/control_snapshot_digest/manifest.json"
       ],
       "designOperation": "collect_snapshot",
       "mappingClass": "owner_native",
@@ -64,10 +67,22 @@
         {
           "symbol": "f0",
           "path": "hia/control_owner_set_digest.hepta"
+        },
+        {
+          "symbol": "digest_snapshot",
+          "path": "codex-rs/hepta-control-plane/src/snapshot_digest_native.rs"
+        },
+        {
+          "symbol": "control_snapshot_digest",
+          "path": "codex-rs/utils/hia-native/src/control_snapshot_digest.rs"
+        },
+        {
+          "symbol": "f0",
+          "path": "hia/control_snapshot_digest.hepta"
         }
       ],
       "sourcePathExists": true,
-      "sourceSemantics": "The actual Agentd cognitive_context_core and cognitive_candidate_delivery routes call planner_context::plan_observed_context -> public planner_ingress::collect_snapshot. Under hia-native, both the public route and the private planner entry delegate to control_collect_snapshot with separate original error-order modes. HIA performs all request-domain and owner-domain decisions, stable canonical required/owner sorting, duplicate detection, bidirectional membership, missing/stale/unavailable observations and the exact minimum expiry. Public owner limits and unrequested-owner rejection precede the internal digest/time/duplicate checks; the private route retains its original digest/time-before-limit ordering. The complete 32 required IDs and 32 owner summaries, 128-byte IDs, every nonzero u64 generation/revision, full u64 time domain and exact original errors remain. The fixed source/reply/workspace sizes are 14272/15104/1024 bytes, below the unchanged 1 MiB per-buffer cap; oversized usize64 counts retain exact header values without reading any source rows. Typed Rust checks the full original-object echo, complete stable index permutations, bidirectional neighboring-key membership witnesses, original first-error constraints, classifications and minimum-expiry origin before moving complete objects into the sealed snapshot. It does not sort, perform a fallback selection or publish. The private digest_owner_set now delegates its complete original ordered owner slice to control_owner_set_digest HIA, which constructs the domain and saturated BE32 lengths and computes the original standard digest with bounded streaming frames. The actual snapshot adapter calls this helper. Empty sets, duplicates and owner order are preserved by the helper; the public snapshot route retains its separate existing 32-owner/sorting admission. Typed Rust only transports raw IDs, checks local progress and the same private native workspace, and returns the native digest; it constructs no canonical bytes or replacement hash. The helper has no artificial total-owner-count cap, and its complete original corpus includes 16384-owner streams exceeding 1 MiB while every borrowed frame stays within the existing per-buffer cap. Private workspace consistency is not arbitrary external workspace authentication. Original digest_snapshot, candidate-set and plan-receipt canonical encoders remain Rust; the independent grant-set, prepared-plan and NDU-evaluation helpers now have separate complete native streaming delegations; ControlRuntimeOwnerV1 still chooses the trusted clock, authenticates owner envelopes, checks duplicate admissions, journals and publishes through its existing path. Missing, stale and unavailable owners remain representable observations and reach the unchanged later planning rejection. The full original planner/public ingress/types/tests/authenticated owner and actual caller sources are frozen from f006e7f5fbac5260daf77780f6a510525260d5b6. Default Rust remains intact for complete-object differential execution. This source delegation does not establish complete owner migration, target execution, production writer activation or release."
+      "sourceSemantics": "The actual Agentd cognitive_context_core and cognitive_candidate_delivery routes call planner_context::plan_observed_context -> public planner_ingress::collect_snapshot. Under hia-native, both the public route and the private planner entry delegate to control_collect_snapshot with separate original error-order modes. HIA performs all request-domain and owner-domain decisions, stable canonical required/owner sorting, duplicate detection, bidirectional membership, missing/stale/unavailable observations and the exact minimum expiry. Public owner limits and unrequested-owner rejection precede the internal digest/time/duplicate checks; the private route retains its original digest/time-before-limit ordering. The complete 32 required IDs and 32 owner summaries, 128-byte IDs, every nonzero u64 generation/revision, full u64 time domain and exact original errors remain. The fixed source/reply/workspace sizes are 14272/15104/1024 bytes, below the unchanged 1 MiB per-buffer cap; oversized usize64 counts retain exact header values without reading any source rows. Typed Rust checks the full original-object echo, complete stable index permutations, bidirectional neighboring-key membership witnesses, original first-error constraints, classifications and minimum-expiry origin before moving complete objects into the sealed snapshot. It does not sort, perform a fallback selection or publish. The private digest_owner_set now delegates its complete original ordered owner slice to control_owner_set_digest HIA, which constructs the domain and saturated BE32 lengths and computes the original standard digest with bounded streaming frames. The actual snapshot adapter calls this helper. Empty sets, duplicates and owner order are preserved by the helper; the public snapshot route retains its separate existing 32-owner/sorting admission. Typed Rust only transports raw IDs, checks local progress and the same private native workspace, and returns the native digest; it constructs no canonical bytes or replacement hash. The helper has no artificial total-owner-count cap, and its complete original corpus includes 16384-owner streams exceeding 1 MiB while every borrowed frame stays within the existing per-buffer cap. Private workspace consistency is not arbitrary external workspace authentication. The complete private digest_snapshot now delegates every field in its original canonical sequence, including owner records and each original ordered ID vector, to control_snapshot_digest HIA. Empty and repeated lists, full-u64 values, original owner order and canonical tag encoding remain. HIA constructs the canonical stream and standard digest; typed Rust transports raw fields and checks local progress and the same private native workspace before returning the native digest, with no host encoding, sorting, hash or fallback. Bounded frames retain the existing 1 MiB per-buffer cap without an artificial private-helper collection cap. The candidate-set and plan-receipt helpers have separate complete native delegations, alongside the existing grant-set, prepared-plan and NDU-evaluation helpers. ControlRuntimeOwnerV1 still chooses the trusted clock, authenticates owner envelopes, checks duplicate admissions, journals and publishes through its existing path. Missing, stale and unavailable owners remain representable observations and reach the unchanged later planning rejection. The full original planner/public ingress/types/tests/authenticated owner and actual caller sources are frozen from f006e7f5fbac5260daf77780f6a510525260d5b6. Default Rust remains intact for complete-object differential execution. This source delegation does not establish complete owner migration, target execution, production writer activation or release."
     },
     {
       "operation": "prepare_plan",
@@ -96,7 +111,13 @@
         "hia/tests/fixtures/control_prepare_plan/manifest.json",
         "codex-rs/hepta-control-plane/src/prepared_plan_digest_native_tests.rs",
         "hia/tests/test_control_prepared_plan_digest_abi.py",
-        "hia/tests/fixtures/control_prepared_plan_digest/manifest.json"
+        "hia/tests/fixtures/control_prepared_plan_digest/manifest.json",
+        "codex-rs/hepta-control-plane/src/snapshot_digest_native_tests.rs",
+        "hia/tests/test_control_snapshot_digest_abi.py",
+        "hia/tests/fixtures/control_snapshot_digest/manifest.json",
+        "codex-rs/hepta-control-plane/src/candidate_digest_native_tests.rs",
+        "hia/tests/test_control_candidate_digest_abi.py",
+        "hia/tests/fixtures/control_candidate_digest/manifest.json"
       ],
       "designOperation": "prepare_plan",
       "mappingClass": "owner_native",
@@ -124,10 +145,34 @@
         {
           "symbol": "f0",
           "path": "hia/control_prepared_plan_digest.hepta"
+        },
+        {
+          "symbol": "digest_snapshot",
+          "path": "codex-rs/hepta-control-plane/src/snapshot_digest_native.rs"
+        },
+        {
+          "symbol": "control_snapshot_digest",
+          "path": "codex-rs/utils/hia-native/src/control_snapshot_digest.rs"
+        },
+        {
+          "symbol": "f0",
+          "path": "hia/control_snapshot_digest.hepta"
+        },
+        {
+          "symbol": "digest_candidates",
+          "path": "codex-rs/hepta-control-plane/src/candidate_digest_native.rs"
+        },
+        {
+          "symbol": "control_candidate_digest",
+          "path": "codex-rs/utils/hia-native/src/control_candidate_digest.rs"
+        },
+        {
+          "symbol": "f0",
+          "path": "hia/control_candidate_digest.hepta"
         }
       ],
       "sourcePathExists": true,
-      "sourceSemantics": "The existing Agentd cognitive_context_core and cognitive_candidate_delivery paths call planner_context::plan_observed_context -> public planner_ingress::prepare_plan -> planner::prepare_plan. The opt-in hia-native path retains the unchanged public ingress and original snapshot digest/time/completeness authentication, then delegates the full preparation prefix, stable candidate/owner/payload/cost/reservation sorting, original domain checks, available-resource calculation, all candidate resource decisions and feasible-abstain requirement to control_prepare_plan HIA. The original 128 candidates, 32 resource axes and owners, 64 payloads, 128-byte IDs, complete signed i64 values, usize64 counts and first-error order remain. Each fixed input/output is below the existing 1 MiB per-buffer cap, including the maximum 612928-byte source and 647808-byte reply. Typed Rust verifies the complete source echo, canonical bijective order, first-error constraints, resource mappings and complete feasible/infeasible evidence before moving original complete objects. It contains no host sorting, availability calculation, selection or fallback. The complete private digest_prepared_plan now delegates to control_prepared_plan_digest HIA, preserving all original raw fields, nonzero-u64 generation, full-u64 expiry and the complete ordered/repeated rejected-ID slice through bounded streaming frames. Typed Rust transports fields and verifies local progress and its private native workspace before returning the HIA digest, without canonical encoding, hashing or fallback. Original candidate-set and plan-receipt encoders, authority DENY_ALL, snapshot authentication and opaque NDU owner execution retain their implementations; snapshot collection, inner NDU projection decisions, finalization and grant-request decisions have separate opt-in HIA delegations. The exact complete original planner, public ingress, type primitives, tests and callsites are frozen from bf2a4dcaccf34248cd1da43606d7b14b2b3bf6d4, planner blob 51f277c7a3529680c62f7eb482b790db46eb0a93. Default Rust remains available for full-object comparison. This source delegation does not establish whole-owner migration, target product execution, production writer activation or release."
+      "sourceSemantics": "The existing Agentd cognitive_context_core and cognitive_candidate_delivery paths call planner_context::plan_observed_context -> public planner_ingress::prepare_plan -> planner::prepare_plan. The opt-in hia-native path retains the unchanged public ingress and original snapshot digest/time/completeness authentication, then delegates the full preparation prefix, stable candidate/owner/payload/cost/reservation sorting, original domain checks, available-resource calculation, all candidate resource decisions and feasible-abstain requirement to control_prepare_plan HIA. The original 128 candidates, 32 resource axes and owners, 64 payloads, 128-byte IDs, complete signed i64 values, usize64 counts and first-error order remain. Each fixed input/output is below the existing 1 MiB per-buffer cap, including the maximum 612928-byte source and 647808-byte reply. Typed Rust verifies the complete source echo, canonical bijective order, first-error constraints, resource mappings and complete feasible/infeasible evidence before moving original complete objects. It contains no host sorting, availability calculation, selection or fallback. The complete private digest_prepared_plan now delegates to control_prepared_plan_digest HIA, preserving all original raw fields, nonzero-u64 generation, full-u64 expiry and the complete ordered/repeated rejected-ID slice through bounded streaming frames. Typed Rust transports fields and verifies local progress and its private native workspace before returning the HIA digest, without canonical encoding, hashing or fallback. The complete private digest_snapshot now delegates every field in its original canonical sequence, including owner records and each original ordered ID vector, to control_snapshot_digest HIA. Empty and repeated lists, full-u64 values, original owner order and canonical tag encoding remain. HIA constructs the canonical stream and standard digest; typed Rust transports raw fields and checks local progress and the same private native workspace before returning the native digest, with no host encoding, sorting, hash or fallback. Bounded frames retain the existing 1 MiB per-buffer cap without an artificial private-helper collection cap. The complete private digest_candidates now delegates original stable candidate-ID ordering, owner-ID ordering, payload-byte ordering, resource-axis ordering with full signed i64 values, canonical encoding and standard digest to control_candidate_digest HIA. Equal candidate keys retain original positions and every nested duplicate remains. Typed Rust only transports complete original records and validates extent, metadata and private-workspace consistency before returning the native digest; it performs no canonical sorting, encoding or replacement hash. The dedicated candidate-owned-slice-extents-v1 full-B3 profile uses actual caller-owned slices and preserves legal objects whose source or workspace exceeds 1 MiB. It does not change the generic borrowed-buffer 1 MiB cap or impose new business-count limits; seed-only construction rejects this dedicated module. Plan-receipt encoding has a separate complete native delegation. Authority DENY_ALL, snapshot authentication decisions and opaque NDU owner execution retain their implementations; snapshot collection, inner NDU projection decisions, finalization and grant-request decisions have separate opt-in HIA delegations. The exact complete original planner, public ingress, type primitives, tests and callsites are frozen from bf2a4dcaccf34248cd1da43606d7b14b2b3bf6d4, planner blob 51f277c7a3529680c62f7eb482b790db46eb0a93. Default Rust remains available for full-object comparison. This source delegation does not establish whole-owner migration, target product execution, production writer activation or release."
     },
     {
       "operation": "bind_ndu_plan_evaluation_v1",
@@ -241,7 +286,16 @@
         "hia/tests/fixtures/control_prepared_plan_digest/manifest.json",
         "codex-rs/hepta-control-plane/src/ndu_evaluation_digest_native_tests.rs",
         "hia/tests/test_control_ndu_evaluation_digest_abi.py",
-        "hia/tests/fixtures/control_ndu_evaluation_digest/manifest.json"
+        "hia/tests/fixtures/control_ndu_evaluation_digest/manifest.json",
+        "codex-rs/hepta-control-plane/src/snapshot_digest_native_tests.rs",
+        "hia/tests/test_control_snapshot_digest_abi.py",
+        "hia/tests/fixtures/control_snapshot_digest/manifest.json",
+        "codex-rs/hepta-control-plane/src/candidate_digest_native_tests.rs",
+        "hia/tests/test_control_candidate_digest_abi.py",
+        "hia/tests/fixtures/control_candidate_digest/manifest.json",
+        "codex-rs/hepta-control-plane/src/plan_receipt_digest_native_tests.rs",
+        "hia/tests/test_control_plan_receipt_digest_abi.py",
+        "hia/tests/fixtures/control_plan_receipt_digest/manifest.json"
       ],
       "designOperation": "finalize_plan",
       "mappingClass": "owner_native",
@@ -285,10 +339,46 @@
         {
           "symbol": "f0",
           "path": "hia/control_ndu_evaluation_digest.hepta"
+        },
+        {
+          "symbol": "digest_snapshot",
+          "path": "codex-rs/hepta-control-plane/src/snapshot_digest_native.rs"
+        },
+        {
+          "symbol": "control_snapshot_digest",
+          "path": "codex-rs/utils/hia-native/src/control_snapshot_digest.rs"
+        },
+        {
+          "symbol": "f0",
+          "path": "hia/control_snapshot_digest.hepta"
+        },
+        {
+          "symbol": "digest_candidates",
+          "path": "codex-rs/hepta-control-plane/src/candidate_digest_native.rs"
+        },
+        {
+          "symbol": "control_candidate_digest",
+          "path": "codex-rs/utils/hia-native/src/control_candidate_digest.rs"
+        },
+        {
+          "symbol": "f0",
+          "path": "hia/control_candidate_digest.hepta"
+        },
+        {
+          "symbol": "digest_plan_receipt",
+          "path": "codex-rs/hepta-control-plane/src/plan_receipt_digest_native.rs"
+        },
+        {
+          "symbol": "control_plan_receipt_digest",
+          "path": "codex-rs/utils/hia-native/src/control_plan_receipt_digest.rs"
+        },
+        {
+          "symbol": "f0",
+          "path": "hia/control_plan_receipt_digest.hepta"
         }
       ],
       "sourcePathExists": true,
-      "sourceSemantics": "The unchanged public planner ingress checks the clock before inner finalize. Its opt-in HIA kernel preserves original snapshot/prepared/evaluation first-error order, candidate/evaluated/rejected set equality including duplicates and overlap, all five disposition rules, advisory/Pareto membership, last matching original candidate and receipt disclosure. Complete StableIds, full nonzero u64 generations, full u64 times including actually collected expired snapshots, and Some(Digest32::ZERO) are retained. The 74600-byte source and 77776-byte reply remain below the original 1 MiB per-buffer cap. The typed decoder binds the complete original-object input echo, first/absence membership witnesses, original error order, choice and disclosure before constructing the unchanged hashed receipt. The existing prepared-plan and NDU-evaluation validation calls now reach their complete HIA streaming digest helpers, preserving the original canonical sequences and full private-helper domains. Typed adapters return only native digests after local progress/private-workspace consistency checks, with no host encoding, hashing or fallback. Plan-receipt canonical encoding, public ingress, sealed DENY_ALL, snapshot authentication, opaque NDU owner evaluation and grant/durable authority boundaries retain their implementations. The full original b65 planner and type/caller files are frozen and authenticated by real Git objects. Original Rust remains for default and full-object comparison, without a failed-native fallback. Authored 854-case oracle and four unit tests are not execution claims; all whole-owner, production, activation and release gates remain pending."
+      "sourceSemantics": "The unchanged public planner ingress checks the clock before inner finalize. Its opt-in HIA kernel preserves original snapshot/prepared/evaluation first-error order, candidate/evaluated/rejected set equality including duplicates and overlap, all five disposition rules, advisory/Pareto membership, last matching original candidate and receipt disclosure. Complete StableIds, full nonzero u64 generations, full u64 times including actually collected expired snapshots, and Some(Digest32::ZERO) are retained. The 74600-byte source and 77776-byte reply remain below the original 1 MiB per-buffer cap. The typed decoder binds the complete original-object input echo, first/absence membership witnesses, original error order, choice and disclosure before constructing the unchanged hashed receipt. The existing prepared-plan and NDU-evaluation validation calls now reach their complete HIA streaming digest helpers, preserving the original canonical sequences and full private-helper domains. Typed adapters return only native digests after local progress/private-workspace consistency checks, with no host encoding, hashing or fallback. The complete private digest_snapshot now delegates every field in its original canonical sequence, including owner records and each original ordered ID vector, to control_snapshot_digest HIA. Empty and repeated lists, full-u64 values, original owner order and canonical tag encoding remain. HIA constructs the canonical stream and standard digest; typed Rust transports raw fields and checks local progress and the same private native workspace before returning the native digest, with no host encoding, sorting, hash or fallback. Bounded frames retain the existing 1 MiB per-buffer cap without an artificial private-helper collection cap. The complete private digest_candidates now delegates original stable candidate-ID ordering, owner-ID ordering, payload-byte ordering, resource-axis ordering with full signed i64 values, canonical encoding and standard digest to control_candidate_digest HIA. Equal candidate keys retain original positions and every nested duplicate remains. Typed Rust only transports complete original records and validates extent, metadata and private-workspace consistency before returning the native digest; it performs no canonical sorting, encoding or replacement hash. The dedicated candidate-owned-slice-extents-v1 full-B3 profile uses actual caller-owned slices and preserves legal objects whose source or workspace exceeds 1 MiB. It does not change the generic borrowed-buffer 1 MiB cap or impose new business-count limits; seed-only construction rejects this dedicated module. The complete private digest_plan_receipt now delegates the original canonical stream for the complete receipt object and standard digest to control_plan_receipt_digest HIA. The two optional chosen fields remain independent, including Some(Digest32::ZERO), and complete rejected-ID order and duplicates remain. Raw transport and local progress/private-workspace checks return only the HIA digest, without host canonical bytes, hash or fallback. The original sealed authority behavior and complete private-helper domain remain, with bounded frames under the unchanged borrowed cap. Public ingress, sealed DENY_ALL, snapshot authentication decisions, opaque NDU owner evaluation and grant/durable authority boundaries retain their implementations. The full original b65 planner and type/caller files are frozen and authenticated by real Git objects. Original Rust remains for default and full-object comparison, without a failed-native fallback. Authored 854-case oracle and four unit tests are not execution claims; all whole-owner, production, activation and release gates remain pending."
     },
     {
       "operation": "request_execution_grants",
@@ -331,7 +421,16 @@
         "hia/tests/fixtures/control_grant_requests_digest/manifest.json",
         "codex-rs/hepta-control-plane/src/prepared_plan_digest_native_tests.rs",
         "hia/tests/test_control_prepared_plan_digest_abi.py",
-        "hia/tests/fixtures/control_prepared_plan_digest/manifest.json"
+        "hia/tests/fixtures/control_prepared_plan_digest/manifest.json",
+        "codex-rs/hepta-control-plane/src/snapshot_digest_native_tests.rs",
+        "hia/tests/test_control_snapshot_digest_abi.py",
+        "hia/tests/fixtures/control_snapshot_digest/manifest.json",
+        "codex-rs/hepta-control-plane/src/candidate_digest_native_tests.rs",
+        "hia/tests/test_control_candidate_digest_abi.py",
+        "hia/tests/fixtures/control_candidate_digest/manifest.json",
+        "codex-rs/hepta-control-plane/src/plan_receipt_digest_native_tests.rs",
+        "hia/tests/test_control_plan_receipt_digest_abi.py",
+        "hia/tests/fixtures/control_plan_receipt_digest/manifest.json"
       ],
       "designOperation": "request_execution_grants",
       "mappingClass": "owner_native",
@@ -371,10 +470,46 @@
         {
           "symbol": "f0",
           "path": "hia/control_prepared_plan_digest.hepta"
+        },
+        {
+          "symbol": "digest_snapshot",
+          "path": "codex-rs/hepta-control-plane/src/snapshot_digest_native.rs"
+        },
+        {
+          "symbol": "control_snapshot_digest",
+          "path": "codex-rs/utils/hia-native/src/control_snapshot_digest.rs"
+        },
+        {
+          "symbol": "f0",
+          "path": "hia/control_snapshot_digest.hepta"
+        },
+        {
+          "symbol": "digest_candidates",
+          "path": "codex-rs/hepta-control-plane/src/candidate_digest_native.rs"
+        },
+        {
+          "symbol": "control_candidate_digest",
+          "path": "codex-rs/utils/hia-native/src/control_candidate_digest.rs"
+        },
+        {
+          "symbol": "f0",
+          "path": "hia/control_candidate_digest.hepta"
+        },
+        {
+          "symbol": "digest_plan_receipt",
+          "path": "codex-rs/hepta-control-plane/src/plan_receipt_digest_native.rs"
+        },
+        {
+          "symbol": "control_plan_receipt_digest",
+          "path": "codex-rs/utils/hia-native/src/control_plan_receipt_digest.rs"
+        },
+        {
+          "symbol": "f0",
+          "path": "hia/control_plan_receipt_digest.hepta"
         }
       ],
       "sourcePathExists": true,
-      "sourceSemantics": "The existing public planner_ingress::request_execution_grants retains its original clock check before the private planner entry. ControlRuntimeOwnerV1::finalize_selected_plan reaches this route after its existing trusted-clock/finalization sequence. Under hia-native, the complete private grant-request operation delegates to control_grant_requests. HIA compares original host-recomputed and claimed snapshot/receipt/prepared/candidate digests, retains the exact snapshot and receipt first-error order, verifies all original object bindings and expiry checks, selects the first original candidate matching both chosen ID and chosen plan digest, and emits one complete request row for every original payload in its original order. The original 128 candidates, 64 payloads per candidate, 128-byte IDs, full nonzero u64 generation and full u64 time range remain. Missing choice, Some(ZERO) plan digests, zero payloads, duplicate matching candidates and opaque fields retain the original behavior; no prepared-expiry, plan-ID, sorting, deduplication or resource check is added. The fixed 303104-byte source, 331328-byte reply and unchanged 8-byte workspace are within the original 1 MiB per-buffer cap. Typed Rust validates the full source echo, each first-error predecessor, the first-match witness, exact request count and every projected field before constructing complete GrantRequestV1 objects. It neither reselects a candidate nor repairs/falls back from native output. Prepared-plan revalidation reaches the complete native streaming digest_prepared_plan helper. GrantRequestSetV1 construction now reaches control_grant_request_digest through the complete original digest_grant_requests helper: HIA owns the original domain, receipt digest, saturated BE32 request/ID lengths, ordered complete request fields, full-u64 expiry and standard digest. Empty lists, duplicates, original order and the private helper's uncapped list domain remain intact. Typed Rust transports raw fields and checks local progress and its private native workspace, without host canonical encoding, hash or fallback. Snapshot, candidate-set and plan-receipt canonical encoders remain Rust; AuthorityPosture::DENY_ALL is unchanged. The complete original planner, public ingress, type primitives, tests, authenticated-context and actual runtime caller sources are frozen from 9829ec362bfd3e8f516b38d6c04aaed19451a453, planner blob e70b88732166e0df684c715e8ce497e8f6281767. Default Rust remains intact for whole-object differential comparison. These requests do not grant authority or acknowledge execution; authenticated owner admission, trusted clocks, grant issuance, journaling and publication remain at their existing boundaries. Source wiring alone does not prove target execution, whole-owner migration, production writer activation or release."
+      "sourceSemantics": "The existing public planner_ingress::request_execution_grants retains its original clock check before the private planner entry. ControlRuntimeOwnerV1::finalize_selected_plan reaches this route after its existing trusted-clock/finalization sequence. Under hia-native, the complete private grant-request operation delegates to control_grant_requests. HIA compares original recomputed and claimed snapshot/receipt/prepared/candidate digests, retains the exact snapshot and receipt first-error order, verifies all original object bindings and expiry checks, selects the first original candidate matching both chosen ID and chosen plan digest, and emits one complete request row for every original payload in its original order. The original 128 candidates, 64 payloads per candidate, 128-byte IDs, full nonzero u64 generation and full u64 time range remain. Missing choice, Some(ZERO) plan digests, zero payloads, duplicate matching candidates and opaque fields retain the original behavior; no prepared-expiry, plan-ID, sorting, deduplication or resource check is added. The fixed 303104-byte source, 331328-byte reply and unchanged 8-byte workspace are within the original 1 MiB per-buffer cap. Typed Rust validates the full source echo, each first-error predecessor, the first-match witness, exact request count and every projected field before constructing complete GrantRequestV1 objects. It neither reselects a candidate nor repairs/falls back from native output. Prepared-plan revalidation reaches the complete native streaming digest_prepared_plan helper. GrantRequestSetV1 construction now reaches control_grant_request_digest through the complete original digest_grant_requests helper: HIA owns the original domain, receipt digest, saturated BE32 request/ID lengths, ordered complete request fields, full-u64 expiry and standard digest. Empty lists, duplicates, original order and the private helper's uncapped list domain remain intact. Typed Rust transports raw fields and checks local progress and its private native workspace, without host canonical encoding, hash or fallback. The complete private digest_snapshot now delegates every field in its original canonical sequence, including owner records and each original ordered ID vector, to control_snapshot_digest HIA. Empty and repeated lists, full-u64 values, original owner order and canonical tag encoding remain. HIA constructs the canonical stream and standard digest; typed Rust transports raw fields and checks local progress and the same private native workspace before returning the native digest, with no host encoding, sorting, hash or fallback. Bounded frames retain the existing 1 MiB per-buffer cap without an artificial private-helper collection cap. The complete private digest_candidates now delegates original stable candidate-ID ordering, owner-ID ordering, payload-byte ordering, resource-axis ordering with full signed i64 values, canonical encoding and standard digest to control_candidate_digest HIA. Equal candidate keys retain original positions and every nested duplicate remains. Typed Rust only transports complete original records and validates extent, metadata and private-workspace consistency before returning the native digest; it performs no canonical sorting, encoding or replacement hash. The dedicated candidate-owned-slice-extents-v1 full-B3 profile uses actual caller-owned slices and preserves legal objects whose source or workspace exceeds 1 MiB. It does not change the generic borrowed-buffer 1 MiB cap or impose new business-count limits; seed-only construction rejects this dedicated module. The complete private digest_plan_receipt now delegates the original canonical stream for the complete receipt object and standard digest to control_plan_receipt_digest HIA. The two optional chosen fields remain independent, including Some(Digest32::ZERO), and complete rejected-ID order and duplicates remain. Raw transport and local progress/private-workspace checks return only the HIA digest, without host canonical bytes, hash or fallback. The original sealed authority behavior and complete private-helper domain remain, with bounded frames under the unchanged borrowed cap. The revalidation fields are supplied by these complete native digest helpers under hia-native. AuthorityPosture::DENY_ALL is unchanged. The complete original planner, public ingress, type primitives, tests, authenticated-context and actual runtime caller sources are frozen from 9829ec362bfd3e8f516b38d6c04aaed19451a453, planner blob e70b88732166e0df684c715e8ce497e8f6281767. Default Rust remains intact for whole-object differential comparison. These requests do not grant authority or acknowledge execution; authenticated owner admission, trusted clocks, grant issuance, journaling and publication remain at their existing boundaries. Source wiring alone does not prove target execution, whole-owner migration, production writer activation or release."
     },
     {
       "operation": "PlannerJournalV1",
@@ -387,7 +522,7 @@
         "bounded hash-chain bytes",
         "selected plan projection"
       ],
-      "state": "source_implemented_owner_local_durability_reference",
+      "state": "source_implemented_partial_hia_opt_in_not_product_composed",
       "authority": "none",
       "nonClaim": "not an activated production store or external-effect ledger",
       "tests": [
@@ -402,12 +537,34 @@
         {
           "path": "codex-rs/hepta-control-plane/src/planner_journal_tests.rs",
           "symbol": "revocation_clears_selection_and_prevents_reselection"
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/planner_journal_native_tests.rs",
+          "symbol": "full_owned_state_round_trips_after_revocation"
+        },
+        {
+          "path": "hia/tests/test_control_planner_journal_abi.py",
+          "symbol": "execute"
         }
       ],
       "designOperation": "PlannerJournalV1",
       "mappingClass": "owner_native",
-      "delegatedCallees": [],
-      "sourcePathExists": true
+      "delegatedCallees": [
+        {
+          "symbol": "append",
+          "path": "codex-rs/hepta-control-plane/src/planner_journal_native.rs"
+        },
+        {
+          "symbol": "control_planner_journal",
+          "path": "codex-rs/utils/hia-native/src/control_planner_journal.rs"
+        },
+        {
+          "symbol": "f0",
+          "path": "hia/control_planner_journal.hepta"
+        }
+      ],
+      "sourcePathExists": true,
+      "sourceSemantics": "The existing complete in-memory PlannerJournalV1 append, reopen, export and head/selection operations delegate under hia-native to control_planner_journal. HIA retains the original 4096-record bound, ordered first-error behavior, exact replay/conflict handling, revocation and latest-selection rules, complete canonical bytes and entry digest chain. Rust transports sealed complete entries, admits the actual private request/reply and installs original entries and identity/decision/revocation caches; it performs no business replay, canonical encoding, replacement hash or failed-native fallback. Complete original default methods remain as the comparison authority. The original file store, locks, compare-and-commit, anchor persistence and owner activation remain separate. Link forwarding alone does not establish downstream product execution or whole-owner migration."
     },
     {
       "operation": "apply",
@@ -519,7 +676,7 @@
   "repositoryControlledGaps": [
     "Bind every operation to an authenticated consumer callsite and owner store.",
     "Run exact-head and deterministic synthetic-merge tests before changing the claim boundary.",
-    "Migrate the remaining snapshot authentication, remaining snapshot, candidate-set and plan-receipt canonical digest encoders after owner-set, grant-set, prepared-plan and NDU-evaluation streaming, opaque NDU owner computation and journal ownership; snapshot collection, prepare_plan, NDU projection, finalization, grant-request and desired-state apply native delegations do not close the control.runtime owner. Public apply availability does not establish downstream product invocation."
+    "Migrate the remaining snapshot authentication decisions, trusted-clock and authenticated-owner admission, opaque NDU owner computation, grant issuance and journal file-store ownership. All seven private planner canonical digest helpers now have complete opt-in native delegations, including the dedicated large-slice Candidate profile; their raw typed transport and private-workspace validation remain Rust dependencies. Snapshot collection, prepare_plan, NDU projection, finalization, grant-request and desired-state apply native delegations do not close the control.runtime owner. Exact-source execution and owner/store composition remain separate gates; public apply availability does not establish downstream product invocation."
   ],
   "externalEvidenceGates": [
     "independent semantic review",

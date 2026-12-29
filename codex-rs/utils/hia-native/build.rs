@@ -344,6 +344,18 @@ fn main() {
     if std::env::var_os("CARGO_FEATURE_CONTROL_NDU_EVALUATION_DIGEST").is_some() {
         link_native("control_ndu_evaluation_digest");
     }
+    if std::env::var_os("CARGO_FEATURE_CONTROL_SNAPSHOT_DIGEST").is_some() {
+        link_native("control_snapshot_digest");
+    }
+    if std::env::var_os("CARGO_FEATURE_CONTROL_PLAN_RECEIPT_DIGEST").is_some() {
+        link_native("control_plan_receipt_digest");
+    }
+    if std::env::var_os("CARGO_FEATURE_CONTROL_CANDIDATE_DIGEST").is_some() {
+        link_native("control_candidate_digest");
+    }
+    if std::env::var_os("CARGO_FEATURE_CONTROL_PLANNER_JOURNAL").is_some() {
+        link_native("control_planner_journal");
+    }
     if std::env::var_os("CARGO_FEATURE_PROMPT_LIFECYCLE_REVISION").is_some() {
         link_native("prompt_lifecycle_revision");
     }

@@ -105,6 +105,9 @@ impl Error for NativeAbiError {}
     feature = "control-grant-request-digest",
     feature = "control-prepared-plan-digest",
     feature = "control-ndu-evaluation-digest",
+    feature = "control-snapshot-digest",
+    feature = "control-plan-receipt-digest",
+    feature = "control-planner-journal",
     feature = "control-ndu-binding",
     feature = "prompt-lifecycle-revision",
     feature = "prompt-portfolio-step",
@@ -760,3 +763,25 @@ pub use control_finalize::control_finalize;
 mod fleet_lease;
 #[cfg(feature = "fleet-lease")]
 pub use fleet_lease::fleet_lease;
+
+#[cfg(feature = "control-snapshot-digest")]
+mod control_snapshot_digest;
+#[cfg(feature = "control-snapshot-digest")]
+pub use control_snapshot_digest::control_snapshot_digest;
+
+#[cfg(feature = "control-plan-receipt-digest")]
+mod control_plan_receipt_digest;
+#[cfg(feature = "control-plan-receipt-digest")]
+pub use control_plan_receipt_digest::control_plan_receipt_digest;
+
+#[cfg(feature = "control-candidate-digest")]
+mod control_candidate_digest;
+#[cfg(feature = "control-candidate-digest")]
+pub use control_candidate_digest::CandidateDigestAbiError;
+#[cfg(feature = "control-candidate-digest")]
+pub use control_candidate_digest::control_candidate_digest;
+
+#[cfg(feature = "control-planner-journal")]
+mod control_planner_journal;
+#[cfg(feature = "control-planner-journal")]
+pub use control_planner_journal::control_planner_journal;

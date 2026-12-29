@@ -11,6 +11,8 @@ CONFIG = {
     "control_grant_request_digest": ("control_grant_requests_digest", "grant_requests", "requests"),
     "control_prepared_plan_digest": ("control_prepared_plan_digest", "prepared_plan", "prepared"),
     "control_ndu_evaluation_digest": ("control_ndu_evaluation_digest", "ndu_evaluation", "evaluation"),
+    "control_snapshot_digest": ("control_snapshot_digest", "snapshot", "snapshot"),
+    "control_plan_receipt_digest": ("control_plan_receipt_digest", "receipt", "receipt"),
 }
 
 def identity(path):

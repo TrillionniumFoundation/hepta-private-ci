@@ -1380,6 +1380,16 @@ fn digest_owner_set(owners: &[StableId]) -> Digest32 {
     Digest32::of_bytes(&bytes)
 }
 
+#[cfg(feature = "hia-native")]
+#[path = "snapshot_digest_native.rs"]
+mod snapshot_digest_native;
+
+#[cfg(feature = "hia-native")]
+fn digest_snapshot(snapshot: &GlobalStateSnapshotV1) -> Digest32 {
+    snapshot_digest_native::digest_snapshot(snapshot)
+}
+
+#[cfg(not(feature = "hia-native"))]
 fn digest_snapshot(snapshot: &GlobalStateSnapshotV1) -> Digest32 {
     let mut bytes = Vec::new();
     bytes.extend_from_slice(b"hepta.control.global-state-snapshot.v1");
@@ -1411,6 +1421,16 @@ fn digest_snapshot(snapshot: &GlobalStateSnapshotV1) -> Digest32 {
     Digest32::of_bytes(&bytes)
 }
 
+#[cfg(feature = "hia-native")]
+#[path = "candidate_digest_native.rs"]
+mod candidate_digest_native;
+
+#[cfg(feature = "hia-native")]
+fn digest_candidates(candidates: &[PlanCandidateV1]) -> Digest32 {
+    candidate_digest_native::digest_candidates(candidates)
+}
+
+#[cfg(not(feature = "hia-native"))]
 fn digest_candidates(candidates: &[PlanCandidateV1]) -> Digest32 {
     let mut normalized = candidates.to_vec();
     normalized.sort_by(|left, right| left.candidate_id.cmp(&right.candidate_id));
@@ -1488,6 +1508,16 @@ fn digest_ndu_evaluation(evaluation: &NduPlanEvaluationV1) -> Digest32 {
     Digest32::of_bytes(&bytes)
 }
 
+#[cfg(feature = "hia-native")]
+#[path = "plan_receipt_digest_native.rs"]
+mod plan_receipt_digest_native;
+
+#[cfg(feature = "hia-native")]
+fn digest_plan_receipt(receipt: &FeasiblePlanReceiptV1) -> Digest32 {
+    plan_receipt_digest_native::digest_plan_receipt(receipt)
+}
+
+#[cfg(not(feature = "hia-native"))]
 fn digest_plan_receipt(receipt: &FeasiblePlanReceiptV1) -> Digest32 {
     let mut bytes = Vec::new();
     bytes.extend_from_slice(b"hepta.control.feasible-plan-receipt.v1");

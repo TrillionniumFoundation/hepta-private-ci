@@ -4952,7 +4952,7 @@
       "production_link_sites": [
         "codex-rs/utils/hia-native/build.rs"
       ],
-      "production_entry": "The complete existing private planner::digest_grant_requests delegates under hia-native to control_grant_request_digest. HIA streams the original domain, raw fields, original saturated BE32 lengths, order and duplicates, and computes the complete standard digest. The typed adapter only transports original fields and checks every 88-byte reply against local progress and the same private synchronous 640-byte workspace before returning the native digest; no host canonical encoding, hash, sorting, deduplication, replacement digest or fallback is used. Private workspace consistency is not authentication of arbitrary externally supplied state. Default Rust and full original types remain exact after removing the four reviewed native wrappers. All nine actual native planner libraries are linked. Whole owner migration, authority, product deployment, activation and release remain unproved. The existing request_execution_grants path reaches this helper when constructing GrantRequestSetV1; it preserves the complete request slice, empty/order/duplicate behavior and full-u64 expiry.",
+      "production_entry": "The complete existing private planner::digest_grant_requests delegates under hia-native to control_grant_request_digest. HIA streams the original domain, raw fields, original saturated BE32 lengths, order and duplicates, and computes the complete standard digest. The typed adapter only transports original fields and checks every 88-byte reply against local progress and the same private synchronous 640-byte workspace before returning the native digest; no host canonical encoding, hash, sorting, deduplication, replacement digest or fallback is used. Private workspace consistency is not authentication of arbitrary externally supplied state. Default Rust and full original types remain exact after removing the seven reviewed native wrappers. All twelve actual native planner libraries are linked. Whole owner migration, authority, product deployment, activation and release remain unproved. The existing request_execution_grants path reaches this helper when constructing GrantRequestSetV1; it preserves the complete request slice, empty/order/duplicate behavior and full-u64 expiry.",
       "consumer_packages": [
         {
           "package": "codex-hepta-control-plane",
@@ -5006,7 +5006,7 @@
       "production_link_sites": [
         "codex-rs/utils/hia-native/build.rs"
       ],
-      "production_entry": "The complete existing private planner::digest_prepared_plan delegates under hia-native to control_prepared_plan_digest. HIA streams the original domain, raw fields, original saturated BE32 lengths, order and duplicates, and computes the complete standard digest. The typed adapter only transports original fields and checks every 88-byte reply against local progress and the same private synchronous 640-byte workspace before returning the native digest; no host canonical encoding, hash, sorting, deduplication, replacement digest or fallback is used. Private workspace consistency is not authentication of arbitrary externally supplied state. Default Rust and full original types remain exact after removing the four reviewed native wrappers. All nine actual native planner libraries are linked. Whole owner migration, authority, product deployment, activation and release remain unproved. The existing preparation and subsequent prepared-plan validation paths reach this helper. Complete original prepared fields, nonzero-u64 Generation, full-u64 expiry, arbitrary original rejected-ID slice and ignored fields retain their behavior.",
+      "production_entry": "The complete existing private planner::digest_prepared_plan delegates under hia-native to control_prepared_plan_digest. HIA streams the original domain, raw fields, original saturated BE32 lengths, order and duplicates, and computes the complete standard digest. The typed adapter only transports original fields and checks every 88-byte reply against local progress and the same private synchronous 640-byte workspace before returning the native digest; no host canonical encoding, hash, sorting, deduplication, replacement digest or fallback is used. Private workspace consistency is not authentication of arbitrary externally supplied state. Default Rust and full original types remain exact after removing the seven reviewed native wrappers. All twelve actual native planner libraries are linked. Whole owner migration, authority, product deployment, activation and release remain unproved. The existing preparation and subsequent prepared-plan validation paths reach this helper. Complete original prepared fields, nonzero-u64 Generation, full-u64 expiry, arbitrary original rejected-ID slice and ignored fields retain their behavior.",
       "consumer_packages": [
         {
           "package": "codex-hepta-control-plane",
@@ -5060,7 +5060,7 @@
       "production_link_sites": [
         "codex-rs/utils/hia-native/build.rs"
       ],
-      "production_entry": "The complete existing private planner::digest_ndu_evaluation delegates under hia-native to control_ndu_evaluation_digest. HIA streams the original domain, raw fields, original saturated BE32 lengths, order and duplicates, and computes the complete standard digest. The typed adapter only transports original fields and checks every 88-byte reply against local progress and the same private synchronous 640-byte workspace before returning the native digest; no host canonical encoding, hash, sorting, deduplication, replacement digest or fallback is used. Private workspace consistency is not authentication of arbitrary externally supplied state. Default Rust and full original types remain exact after removing the four reviewed native wrappers. All nine actual native planner libraries are linked. Whole owner migration, authority, product deployment, activation and release remain unproved. The existing NDU binding and finalization validation paths reach this helper. The three independent ID vectors, optional advisory ID, all five dispositions, nonzero-u64 Generation, empty/order/duplicate behavior and ignored binding/authority fields retain the original helper domain.",
+      "production_entry": "The complete existing private planner::digest_ndu_evaluation delegates under hia-native to control_ndu_evaluation_digest. HIA streams the original domain, raw fields, original saturated BE32 lengths, order and duplicates, and computes the complete standard digest. The typed adapter only transports original fields and checks every 88-byte reply against local progress and the same private synchronous 640-byte workspace before returning the native digest; no host canonical encoding, hash, sorting, deduplication, replacement digest or fallback is used. Private workspace consistency is not authentication of arbitrary externally supplied state. Default Rust and full original types remain exact after removing the seven reviewed native wrappers. All twelve actual native planner libraries are linked. Whole owner migration, authority, product deployment, activation and release remain unproved. The existing NDU binding and finalization validation paths reach this helper. The three independent ID vectors, optional advisory ID, all five dispositions, nonzero-u64 Generation, empty/order/duplicate behavior and ignored binding/authority fields retain the original helper domain.",
       "consumer_packages": [
         {
           "package": "codex-hepta-control-plane",
@@ -5102,6 +5102,223 @@
       "source_sha256": "bbaf2a39597e816fef124c0a4a5893a7a497ffc1e18b6168d95e418eb282b9a3",
       "authored_from_revision": "0da1f70e8f3e00b2dcd152c6ebb2c492c9e2f869",
       "abi_contract": "hia/control_ndu_evaluation_digest.buffer_contract.json",
+      "historical_qualification_transferred": false
+    },
+    {
+      "module": "control_snapshot_digest",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/control_snapshot_digest.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "The complete existing private planner::digest_snapshot delegates under hia-native to control_snapshot_digest. Streams all complete snapshot fields, original owner order and duplicates, followed by the three original ordered ID vectors; it preserves full timestamp and Generation/Revision domains without imposing collection policy. The typed adapter transports original fields and verifies the full native reply against local object counts/progress and its fresh private workspace, returning the HIA digest with no Rust canonical encoding, hash, sorting, result repair or fallback. Private workspace consistency is not authentication of arbitrary externally supplied state. Default Rust and all original types remain exact after removing seven reviewed native digest wrappers. All twelve current planner libraries are linked; linkage alone proves no other operator execution. Whole owner migration, authority, deployment, activation and release remain unproved.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-control-plane",
+          "path": "codex-rs/hepta-control-plane"
+        },
+        {
+          "package": "codex-hepta-runtime",
+          "path": "codex-rs/hepta-runtime",
+          "via": [
+            {
+              "package": "codex-hepta-control-plane",
+              "path": "codex-rs/hepta-control-plane"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-supervisor",
+          "path": "codex-rs/hepta-supervisor",
+          "via": [
+            {
+              "package": "codex-hepta-control-plane",
+              "path": "codex-rs/hepta-control-plane"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-control-plane",
+              "path": "codex-rs/hepta-control-plane"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_control_snapshot_digest_abi.py",
+      "source_git_blob": "d770f8dcb7f055bbbb4c8072147f4172d34ff2e1",
+      "source_sha256": "c754c0b1a8741829a9ec89295abfd163ec24c55909205a63f5508c2b3828d44c",
+      "authored_from_revision": "0da1f70e8f3e00b2dcd152c6ebb2c492c9e2f869",
+      "abi_contract": "hia/control_snapshot_digest.buffer_contract.json",
+      "historical_qualification_transferred": false
+    },
+    {
+      "module": "control_plan_receipt_digest",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/control_plan_receipt_digest.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "The complete existing private planner::digest_plan_receipt delegates under hia-native to control_plan_receipt_digest. Streams the complete original 22-field receipt helper domain, original rejected-ID order and duplicates, independent optional ID/digest including Some(ZERO), all five dispositions and four search disclosures; receipt_digest and authority remain ignored by the original helper. The typed adapter transports original fields and verifies the full native reply against local object counts/progress and its fresh private workspace, returning the HIA digest with no Rust canonical encoding, hash, sorting, result repair or fallback. Private workspace consistency is not authentication of arbitrary externally supplied state. Default Rust and all original types remain exact after removing seven reviewed native digest wrappers. All twelve current planner libraries are linked; linkage alone proves no other operator execution. Whole owner migration, authority, deployment, activation and release remain unproved.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-control-plane",
+          "path": "codex-rs/hepta-control-plane"
+        },
+        {
+          "package": "codex-hepta-runtime",
+          "path": "codex-rs/hepta-runtime",
+          "via": [
+            {
+              "package": "codex-hepta-control-plane",
+              "path": "codex-rs/hepta-control-plane"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-supervisor",
+          "path": "codex-rs/hepta-supervisor",
+          "via": [
+            {
+              "package": "codex-hepta-control-plane",
+              "path": "codex-rs/hepta-control-plane"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-control-plane",
+              "path": "codex-rs/hepta-control-plane"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_control_plan_receipt_digest_abi.py",
+      "source_git_blob": "ee2f273f1f55b659a0c3f62fa569c6a22b9062b9",
+      "source_sha256": "78eb41ca3436cb381d1664e22dfc91522418c076d9017fe7ec25faf54c3776cd",
+      "authored_from_revision": "0da1f70e8f3e00b2dcd152c6ebb2c492c9e2f869",
+      "abi_contract": "hia/control_plan_receipt_digest.buffer_contract.json",
+      "historical_qualification_transferred": false
+    },
+    {
+      "module": "control_candidate_digest",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/control_candidate_digest.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "The complete existing private planner::digest_candidates delegates under hia-native to control_candidate_digest. Performs the original stable candidate-ID sort, owner-ID and payload sorting, signed-i64 axis/value sorting, full duplicate retention, canonical encoding and standard hash in HIA. The dedicated safe slice bridge uses actual owned extents, including source and workspace above 1MiB; the generic borrowed 1MiB boundary is unchanged and seed-only compilation is explicitly rejected. The typed adapter transports original fields and verifies the full native reply against local object counts/progress and its fresh private workspace, returning the HIA digest with no Rust canonical encoding, hash, sorting, result repair or fallback. Private workspace consistency is not authentication of arbitrary externally supplied state. Default Rust and all original types remain exact after removing seven reviewed native digest wrappers. All twelve current planner libraries are linked; linkage alone proves no other operator execution. Whole owner migration, authority, deployment, activation and release remain unproved.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-control-plane",
+          "path": "codex-rs/hepta-control-plane"
+        },
+        {
+          "package": "codex-hepta-runtime",
+          "path": "codex-rs/hepta-runtime",
+          "via": [
+            {
+              "package": "codex-hepta-control-plane",
+              "path": "codex-rs/hepta-control-plane"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-supervisor",
+          "path": "codex-rs/hepta-supervisor",
+          "via": [
+            {
+              "package": "codex-hepta-control-plane",
+              "path": "codex-rs/hepta-control-plane"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-control-plane",
+              "path": "codex-rs/hepta-control-plane"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_control_candidate_digest_abi.py",
+      "source_git_blob": "2002117a4da14804f57cd345e5643742a3335ecd",
+      "source_sha256": "8e95e5ad10949177fe50f05e9a6ace14d74a01f60eed91c33de9b59b21950a4c",
+      "authored_from_revision": "0da1f70e8f3e00b2dcd152c6ebb2c492c9e2f869",
+      "abi_contract": "hia/control_candidate_digest.buffer_contract.json",
+      "historical_qualification_transferred": false,
+      "memory_profile": "candidate-owned-slice-extents-v1"
+    },
+    {
+      "module": "control_planner_journal",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/control_planner_journal.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "The existing complete in-memory PlannerJournalV1 append, reopen, export and head/selection operations delegate under hia-native to control_planner_journal. HIA retains the original 4096-record bound, ordered first-error behavior, exact replay/conflict handling, revocation and latest-selection rules, complete canonical bytes and entry digest chain. Rust transports sealed complete entries, admits the actual private request/reply and installs original entries and identity/decision/revocation caches; it performs no business replay, canonical encoding, replacement hash or failed-native fallback. Complete original default methods remain as the comparison authority. The original file store, locks, compare-and-commit, anchor persistence and owner activation remain separate. Link forwarding alone does not establish downstream product execution or whole-owner migration.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-control-plane",
+          "path": "codex-rs/hepta-control-plane"
+        },
+        {
+          "package": "codex-hepta-runtime",
+          "path": "codex-rs/hepta-runtime",
+          "via": [
+            {
+              "package": "codex-hepta-control-plane",
+              "path": "codex-rs/hepta-control-plane"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-supervisor",
+          "path": "codex-rs/hepta-supervisor",
+          "via": [
+            {
+              "package": "codex-hepta-control-plane",
+              "path": "codex-rs/hepta-control-plane"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-control-plane",
+              "path": "codex-rs/hepta-control-plane"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_control_planner_journal_abi.py",
+      "source_git_blob": "10774a5a81381abf1c079b37ec25296865795a3a",
+      "source_sha256": "c76021c7e9d45cdb5a25aa8d6076860cfc866996cd0c051ddc6ac4949fb16c52",
+      "authored_from_revision": "0da1f70e8f3e00b2dcd152c6ebb2c492c9e2f869",
+      "abi_contract": "hia/control_planner_journal.buffer_contract.json",
       "historical_qualification_transferred": false
     }
   ],

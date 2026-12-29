@@ -567,3 +567,31 @@ filegroup(
     ],
     visibility = ["//codex-rs/hepta-control-plane:__pkg__"],
 )
+
+filegroup(
+    name = "control_snapshot_digest_original_fixture",
+    srcs = [
+        "tests/fixtures/control_snapshot_digest/digest_snapshot.rs.txt",
+        "tests/fixtures/control_snapshot_digest/push_digest.rs.txt",
+        "tests/fixtures/control_snapshot_digest/push_id.rs.txt",
+        "tests/fixtures/control_snapshot_digest/push_ids.rs.txt",
+        "tests/fixtures/control_snapshot_digest/push_len.rs.txt",
+        "tests/fixtures/control_snapshot_digest/push_u64.rs.txt",
+    ],
+    visibility = ["//codex-rs/hepta-control-plane:__pkg__"],
+)
+
+filegroup(
+    name = "control_plan_receipt_digest_original_fixture",
+    srcs = [
+        "tests/fixtures/control_plan_receipt_digest/digest_plan_receipt.rs.txt",
+        "tests/fixtures/control_plan_receipt_digest/push_digest.rs.txt",
+        "tests/fixtures/control_plan_receipt_digest/push_id.rs.txt",
+        "tests/fixtures/control_plan_receipt_digest/push_ids.rs.txt",
+        "tests/fixtures/control_plan_receipt_digest/push_len.rs.txt",
+        "tests/fixtures/control_plan_receipt_digest/push_optional_digest.rs.txt",
+        "tests/fixtures/control_plan_receipt_digest/push_optional_id.rs.txt",
+        "tests/fixtures/control_plan_receipt_digest/push_u64.rs.txt",
+    ],
+    visibility = ["//codex-rs/hepta-control-plane:__pkg__"],
+)
