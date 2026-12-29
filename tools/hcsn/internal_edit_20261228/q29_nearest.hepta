@@ -1,0 +1,41 @@
+hia-asm.v1 hepta.hia.program.v9 hcsn_local_nearest
+fn q29_nearest(scores:readbuf,levels:readbuf,out:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(scores:readbuf,levels:readbuf,out:mutbuf)
+  first:usize = const() {"value":0}
+  jump next(scores,levels,out,first)
+block next(src:readbuf,book:readbuf,dst:mutbuf,i:usize)
+  start:usize = const() {"value":0}
+  initial:i64 = const() {"value":4294967296}
+  empty:u64 = const() {"value":0}
+  word:u64 = buffer.load.u64.le(src,i)
+  x:i64 = int.cast(word) {"mode":"wrap"}
+  jump search(src,book,dst,i,x,start,initial,empty)
+block search(input:readbuf,table:readbuf,result:mutbuf,index:usize,score:i64,j:usize,best:i64,prior:u64)
+  size:usize = const() {"value":8}
+  zero:i64 = const() {"value":0}
+  p:usize = int.add.checked(j,size)
+  k:usize = int.add.checked(p,size)
+  raw:u64 = buffer.load.u64.le(table,j)
+  code:u64 = buffer.load.u64.le(table,p)
+  level:i64 = int.cast(raw) {"mode":"wrap"}
+  diff:i64 = int.sub.checked(score,level)
+  neg:i64 = int.neg.checked(diff)
+  negative:bool = compare.lt(diff,zero)
+  distance:i64 = select(negative,neg,diff)
+  closer:bool = compare.lt(distance,best)
+  minimum:i64 = select(closer,distance,best)
+  chosen:u64 = select(closer,code,prior)
+  limit:usize = buffer.len(table)
+  done:bool = compare.eq(k,limit)
+  branch done store(input,table,result,index,chosen) search(input,table,result,index,score,k,minimum,chosen)
+block store(data:readbuf,dictionary:readbuf,output:mutbuf,pos:usize,value:u64)
+  step:usize = const() {"value":8}
+  after:usize = int.add.checked(pos,step)
+  _ = buffer.store.u64.le(output,pos,value)
+  length:usize = buffer.len(data)
+  complete:bool = compare.eq(after,length)
+  branch complete finish() next(data,dictionary,output,after)
+block finish()
+  ok:u32 = const() {"value":0}
+  ret(ok)
+end
