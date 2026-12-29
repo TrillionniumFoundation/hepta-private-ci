@@ -116,13 +116,13 @@ async fn public_submission_client_uses_both_owner_channels_and_rejects_rebinding
         .bootstrap
         .with_submission_client()
         .expect("submission capability");
-    let state = daemon.state();
+    let state = daemon.state().await;
     let owner = compose_plasticity_runtime_v1(&state, Some(bootstrap))
         .expect("composition")
         .expect("owner");
     let binding = owner.submission.as_ref().expect("submission binding");
     assert!(binding.bind(&state).is_err());
-    let other_state = other_daemon.state();
+    let other_state = other_daemon.state().await;
     assert!(binding.bind(&other_state).is_err());
     let cancellation = CancellationToken::new();
     let task = spawn_plasticity_runtime_v1(Arc::clone(&state), Some(owner), cancellation.clone());
@@ -155,7 +155,7 @@ async fn public_submission_client_closes_when_unstarted_owner_is_dropped() {
         .bootstrap
         .with_submission_client()
         .expect("submission capability");
-    let state = daemon.state();
+    let state = daemon.state().await;
     let weak_state = Arc::downgrade(&state);
     let owner = compose_plasticity_runtime_v1(&state, Some(bootstrap)).expect("composition");
     drop(owner);
@@ -179,7 +179,7 @@ async fn public_submission_client_closes_after_owner_shutdown_with_state_still_l
         .bootstrap
         .with_submission_client()
         .expect("submission capability");
-    let state = daemon.state();
+    let state = daemon.state().await;
     let owner = compose_plasticity_runtime_v1(&state, Some(bootstrap)).expect("composition");
     let cancellation = CancellationToken::new();
     let task = spawn_plasticity_runtime_v1(Arc::clone(&state), owner, cancellation.clone());
@@ -208,7 +208,7 @@ async fn public_submission_client_is_closed_when_state_expires_before_owner_drop
         .bootstrap
         .with_submission_client()
         .expect("submission capability");
-    let state = daemon.state();
+    let state = daemon.state().await;
     let weak_state = Arc::downgrade(&state);
     let owner = compose_plasticity_runtime_v1(&state, Some(bootstrap))
         .expect("composition")
@@ -235,7 +235,7 @@ async fn public_submission_client_closes_queued_and_backpressured_calls_on_owner
         .bootstrap
         .with_submission_client()
         .expect("submission capability");
-    let state = daemon.state();
+    let state = daemon.state().await;
     let owner = compose_plasticity_runtime_v1(&state, Some(bootstrap))
         .expect("composition")
         .expect("owner");
