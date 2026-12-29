@@ -241,7 +241,7 @@ impl FleetFixture {
         // AgentdConfig acquires the original writer. Startup keeps the V4 gate.
         #[cfg(any(unix, windows))]
         let (recovery_frontier, recovery_trust) = recovery::stage_initial_with_owner(
-            root.clone(),
+            root,
             fleet_path.clone(),
             owner.clone(),
             record.lifecycle.generation,

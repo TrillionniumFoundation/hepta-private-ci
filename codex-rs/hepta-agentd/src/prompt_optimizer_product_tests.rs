@@ -580,7 +580,7 @@ fn optimizer_product_requires_exact_tokenizer_and_stages_registry_bytes() -> any
         portfolio_request.clone(),
         logical_now,
     )?;
-    assert_eq!(portfolio.receipt.factor_ids, vec![factor.factor_id.clone()]);
+    assert_eq!(portfolio.receipt.factor_ids, vec![factor.factor_id]);
     let exercise_request = PromptExerciseRequestV1 {
         decision_boundary: PromptDecisionBoundaryV1::BeforeModelOrToolDispatch,
         current_state_digest: enumeration.state_digest,

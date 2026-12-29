@@ -382,7 +382,7 @@ fn current_segment_chain_and_optional_terminal_are_fully_covered() -> TestResult
     assert_eq!(chain, ["neuron_journal:0", "neuron_journal:1"]);
     assert!(!terminal.exists());
 
-    let mut missing = profile.clone();
+    let mut missing = profile;
     missing["paths"]
         .as_array_mut()
         .ok_or("paths")?

@@ -174,7 +174,7 @@ pub(super) async fn publish(
     )?;
     let mut staged = registry;
     staged.append(artifacts::ArtifactEvent::Register {
-        event_id: StableId::new(&format!(
+        event_id: StableId::new(format!(
             "artifact-publication:{}",
             preview.intent().intent_digest
         ))?,

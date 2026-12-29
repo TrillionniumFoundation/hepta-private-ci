@@ -357,7 +357,7 @@ fn released_terminal_keeps_exact_receipt_and_cannot_reuse_run_identity() {
         owner.run("run.1"),
         Some(RunReceipt {
             idempotent: false,
-            ..terminal.clone()
+            ..terminal
         })
     );
     assert!(owner.start_run(400, snapshot()).is_err());
@@ -584,7 +584,7 @@ fn cancellation_winner_is_not_a_terminal_ack_and_remains_queryable_after_release
     assert_eq!(first.record.snapshot, snapshot());
     assert_eq!(first.record.incarnation, 1);
     assert_eq!(first.observation, None);
-    let mut cancelled_replay = cancelled.clone();
+    let mut cancelled_replay = cancelled;
     cancelled_replay.idempotent = true;
     assert_eq!(first.record.effect_receipt(true), cancelled_replay);
     assert_eq!(
@@ -627,7 +627,7 @@ fn cancellation_winner_is_not_a_terminal_ack_and_remains_queryable_after_release
         owner.run("run.1"),
         Some(RunReceipt {
             idempotent: false,
-            ..terminal.clone()
+            ..terminal
         })
     );
     assert!(
@@ -667,7 +667,7 @@ fn historical_observation_query_keeps_the_exact_old_false_receipt() {
         owner.run("run.1"),
         Some(RunReceipt {
             idempotent: false,
-            ..terminal.clone()
+            ..terminal
         })
     );
     assert_eq!(owner.effect_journal_bytes_for_test(&path).unwrap(), bytes);
@@ -881,7 +881,7 @@ fn released_success_retains_exact_read_only_history_without_recreating_active_ru
             ..terminal.clone()
         })
     );
-    assert_eq!(owner.remove_closed_run("run.1", 4), Ok(terminal.clone()));
+    assert_eq!(owner.remove_closed_run("run.1", 4), Ok(terminal));
     assert_eq!(owner.active_run_count(), 0);
     assert_eq!(owner.unresolved_run_count(), 0);
     assert!(

@@ -153,8 +153,8 @@ async fn exercise(
         "pen-readback",
     )?;
     let root = tempfile::tempdir()?;
-    let source_id = AgentId::parse(&format!("00000000-0000-4000-8000-{slot:012}"))
-        .map_err(|e| e.to_string())?;
+    let source_id =
+        AgentId::parse(format!("00000000-0000-4000-8000-{slot:012}")).map_err(|e| e.to_string())?;
     let layout = codex_hepta_paths::HeptaFleetRoot::parse(root.path().join("source"))?
         .layout()
         .agent(&source_id);
