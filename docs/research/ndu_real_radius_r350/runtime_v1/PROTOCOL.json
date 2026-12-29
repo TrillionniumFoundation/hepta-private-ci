@@ -1,0 +1,176 @@
+{
+  "core": {
+    "bytes": 254741,
+    "git_blob": "f3781414f900c683e45c37f4552b8e8d5af18237",
+    "sha256": "d5f7734e36bea7effa585f9339691a53cb4ac7d642ad37bc7d3a8b62d941a969",
+    "unchanged_runtime_files": [
+      {
+        "bytes": 5760,
+        "name": "source/radial_exact.py",
+        "sha256": "645bf396d563ab92a3b3e2ffbf5fd1cff34130d178ead273bb635868d2814633"
+      },
+      {
+        "bytes": 3353,
+        "name": "source/radial_binding.py",
+        "sha256": "6c37365c304d4b14bf9972981e29cf5854daf801530a55f8dbb9805bcaaa850d"
+      },
+      {
+        "bytes": 12816,
+        "name": "source/radial_input.py",
+        "sha256": "847fdb93548535b95b0b0fcfa9b2b2081b799f213b6d7572807f127a70e0305a"
+      },
+      {
+        "bytes": 8317,
+        "name": "source/radial_network.py",
+        "sha256": "376e8dc8e60058a18d7d24611b0f5e1a0e22cde24a22dfb314dea6057d204b3f"
+      },
+      {
+        "bytes": 7615,
+        "name": "source/radial_saved.py",
+        "sha256": "807ccf70c1396c3b95dd673880bdfd32c8f64e56d95d9b2d3e895f4f7b99158b"
+      },
+      {
+        "bytes": 12051,
+        "name": "source/enclosure/interval_model.py",
+        "sha256": "f6529bc4679c35eaa6e96dbc02ee6e4989c4d1c7c6479b4b33ac76ba55db3e72"
+      },
+      {
+        "bytes": 48,
+        "name": "source/enclosure/__init__.py",
+        "sha256": "37f2838e391d5867bbf10c506b91235ff93c070b072ebee858fa4dab155e7554"
+      },
+      {
+        "bytes": 5995,
+        "name": "source/enclosure/arithmetic.py",
+        "sha256": "4d1f654d78e0cc3200387993a262c4cdc6eb45dbfffc91ce48a303353016103c"
+      },
+      {
+        "bytes": 2518,
+        "name": "source/enclosure/transcendental.py",
+        "sha256": "a57ad11b9672226e1697a49e2b73d77abdeb6c2e92e2265b8734719d4d886eda"
+      },
+      {
+        "bytes": 9756,
+        "name": "source/enclosure/model.py",
+        "sha256": "397951c44d27fd1d4386216d06354f88345c4f60c29cc4a0475ca30326a314ed"
+      }
+    ]
+  },
+  "execution": {
+    "additional_subprocesses": 0,
+    "arguments": [],
+    "declared_artifacts": [
+      "R350_EVIDENCE.tar.gz"
+    ],
+    "entry": "LAUNCH.py",
+    "entry_module": "owner",
+    "network_install_calls": 0,
+    "normal_runner_already_created_child": true,
+    "planner_adds_attestation_files": true,
+    "root_sole_dispatcher": true,
+    "source_input_environment": "HEPTA_PRIVATE_INPUT_ROOT",
+    "work_subdirectory": "r350_real_radius_282018_v1"
+  },
+  "failure": {
+    "archive_failure_separate_from_scientific_completion": true,
+    "cleanup_errors_separate": true,
+    "first_exception_object_before_formatting": true,
+    "global_stop_on_any_error": true,
+    "hard_kill_or_filesystem_failure_may_prevent_final_receipt": true,
+    "incomplete_internal_root_prefix_not_fabricated": true,
+    "no_retry_or_precision_change": true
+  },
+  "limits": {
+    "alarm_seconds": 590,
+    "archive_bytes_max": 4194303,
+    "archive_input_reads_bytes_max": 67108864,
+    "archive_roundtrip_expanded_bytes_max": 41943040,
+    "cpu_soft_hard_seconds": [
+      550,
+      560
+    ],
+    "expanded_input_tar_bytes_max": 23068672,
+    "finalization_seconds": 580,
+    "input_logical_read_bytes_max": 100663296,
+    "internal_address_space_bytes": 1073741824,
+    "parent_cpu_cores": 1,
+    "parent_wall_seconds": 600,
+    "private_input_total_bytes_max": 8388608,
+    "private_single_input_bytes_max": 4194303,
+    "profile_required": "private-ml-cpu600-as16g-art96m-v1",
+    "public_source_bytes_max": 262144,
+    "result_file_max": 512,
+    "result_raw_bytes_max": 33554432,
+    "result_single_bytes_max": 2097152,
+    "science_seconds": 480,
+    "source_deployment_bytes_max": 1572864
+  },
+  "menu": {
+    "all_negative_unresolved_retained": true,
+    "arms": [
+      "joint",
+      "omitted_denominator"
+    ],
+    "context_comparisons": 32,
+    "context_order": [
+      "public_0",
+      "public_1",
+      "public_2",
+      "public_3"
+    ],
+    "context_splits": [
+      "train",
+      "train",
+      "eval",
+      "eval"
+    ],
+    "direction": "actual_delta_exact from original saved endpoints",
+    "interval_nn_attempts": 64,
+    "new_initial_baselines": 0,
+    "new_optimizers_root_searches_Torch_training_sampling": 0,
+    "outcome_selection": false,
+    "radial_attempts": 16,
+    "radius_powers": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "real_radius": "original nominal binary64 word interpreted as exact rational",
+    "root_enclosures": 320,
+    "saved_forward_attempts": 64,
+    "seeds": [
+      34101,
+      34102
+    ],
+    "split_comparisons": 16
+  },
+  "private_inputs": [
+    {
+      "filename": "r350-source.json",
+      "identity_bound_by_launcher": true
+    },
+    {
+      "all_member_bytes": 20968207,
+      "bytes": 3499785,
+      "filename": "R350_SAVED_INPUTS.original.tar.gz",
+      "members_including_index": 164,
+      "original_bytes": 20943307,
+      "originals": 163,
+      "sha256": "e9bb0fa29f30a173b837eaf84f7900a5a4af939f76a9ecb83cbb54e5375b81bb"
+    }
+  ],
+  "schema": "hepta.real-radius.protocol.r350.v1",
+  "status": "SOURCE_ONLY_UNEXECUTED",
+  "work": {
+    "block_count": 2,
+    "integer_bits": 4096,
+    "no_failed_block_replacement": true,
+    "one_block_parent_hit_cap": 2000000,
+    "original_type": "enclosure.arithmetic.Work",
+    "retain_original_bound_hit": true,
+    "scope": "explicit inherited interval/series checkpoints, not every machine operation",
+    "second_seed_requires_first_complete": true,
+    "total_parent_hit_cap": 4000000
+  }
+}
