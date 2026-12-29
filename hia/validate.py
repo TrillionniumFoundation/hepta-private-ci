@@ -1282,6 +1282,7 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
                           "test_inference_journal_budget_abi.py",
                           "test_compact_capacity_abi.py",
                           "test_compact_retention_abi.py",
+                          "test_compact_loss_accounting_abi.py",
                           "test_federation_terminal_plan_abi.py",
                           "test_objective_compile_plan_abi.py",
                           "test_memory_engram_expansion_abi.py",

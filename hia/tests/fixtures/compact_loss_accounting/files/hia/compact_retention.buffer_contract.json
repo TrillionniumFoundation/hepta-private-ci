@@ -1,0 +1,71 @@
+{
+  "schema": "codex.hia.compact-retention-buffer-contract.v1",
+  "semantic_reference_revision": "47663e70cf1763a0d4e6d70abdaf4b3bbcac2637",
+  "semantic_reference_tree": "57d81a53d18407b4567e4a28c2564ce8be18eee9",
+  "original_source_manifest": "hia/tests/fixtures/compact_retention/manifest.json",
+  "source_bytes": 13238,
+  "source_sha256": "aba7f014800950143160bb1f02b6fdd6abdc818df306d5cd2a6a77f5ab94197f",
+  "entry_profile": "borrowed-buffers-u32-v1",
+  "maximum_inputs": 65536,
+  "request": {
+    "source_row_bytes": 16,
+    "source_row_words": [
+      "encoded_bytes",
+      "protected=0|1"
+    ],
+    "workspace_header_bytes": 64,
+    "workspace_row_bytes": 8,
+    "workspace_row_words": [
+      "token_count"
+    ],
+    "workspace_header_words": [
+      "schema=1",
+      "count<=65536",
+      "maximum_retained_records<=u32::MAX",
+      "maximum_retained_bytes",
+      "maximum_retained_tokens",
+      "reserved=0",
+      "reserved=0",
+      "reserved=0"
+    ]
+  },
+  "reply": {
+    "prefix_bytes": 128,
+    "row_bytes": 8,
+    "header_words": [
+      "schema=1",
+      "status=0..2",
+      "count",
+      "retained_count",
+      "retained_bytes",
+      "retained_tokens",
+      "live_source_bytes",
+      "live_source_tokens"
+    ],
+    "request_header_echo_offset": 64,
+    "request_header_echo_bytes": 64,
+    "dispositions_offset": 128,
+    "dispositions": "One little-endian u64 per input: 0 omitted, 1 retained, preserving input order.",
+    "error_payload": "Status 1 or 2 has count/header echo, zero counters and zero dispositions.",
+    "tail": "Bytes after 128+8*count remain untouched.",
+    "request_header_echo": "Echo of the workspace header, never source rows."
+  },
+  "returns": {
+    "invalid": 4294967295,
+    "short": 4294967294,
+    "written": "128+8*count",
+    "precedence": "Source/workspace extent, complete schema/reserved/row preflight, output capacity, semantics. Invalid and short never write output."
+  },
+  "statuses": {
+    "0": "Ok",
+    "1": "Arithmetic",
+    "2": "ProtectedReferencesExceedCapacity"
+  },
+  "semantic_order": "Process the already ordered live heads once. Checked source byte/token accumulation precedes record/byte/token fit. A non-fitting protected row fails immediately; non-protected rows are omitted and later fitting rows may still be retained.",
+  "numeric_domain": "Complete u64 byte/token values and budgets; complete original u32 record limit. Transport supports all 65536 inputs accepted by the original production entry, independently of resource quantities.",
+  "host_scope": "Typed framing, strict reply admission and moving unchanged existing records according to HIA dispositions. ABI failure is an invariant panic without Rust fallback.",
+  "caller_scope": "Only the ordered retention allocator inside durable_v2::qualified::build_qualified_candidate, reached by publication admission through durable_v2::trust. HIA owns per-record record/byte/token budget decisions, overflow precedence, protected-capacity rejection and accounting. Rust retains trust validation, canonical sorting, snapshots, digests, publication and all resource ownership. No whole compact-engine ownership migration is claimed.",
+  "historical_qualification_transferred": false,
+  "workspace_contract": "Read-only token input despite the borrowed ABI mutable workspace type: 64 header bytes plus count little-endian u64 token costs. Every source and workspace byte remains unchanged on every return.",
+  "transport_capacity": "Original per-buffer cap 1048576 remains unchanged. At 65536 inputs source=1048576, workspace=524352 and output=524416 bytes."
+}

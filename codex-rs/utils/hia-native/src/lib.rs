@@ -90,6 +90,7 @@ impl Error for NativeAbiError {}
     feature = "inference-journal-budget",
     feature = "compact-capacity",
     feature = "compact-retention",
+    feature = "compact-loss-accounting",
     feature = "native-reserve-admission",
     feature = "native-dispatch-admission",
     feature = "native-event-admission",
@@ -693,6 +694,11 @@ mod compact_retention;
 pub use compact_capacity::compact_capacity;
 #[cfg(feature = "compact-retention")]
 pub use compact_retention::compact_retention;
+
+#[cfg(feature = "compact-loss-accounting")]
+mod compact_loss_accounting;
+#[cfg(feature = "compact-loss-accounting")]
+pub use compact_loss_accounting::compact_loss_accounting;
 
 #[cfg(feature = "supervisor-lifecycle")]
 mod supervisor_lifecycle;

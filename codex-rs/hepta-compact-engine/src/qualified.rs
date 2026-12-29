@@ -96,6 +96,7 @@ pub struct CompactionLossReportV2 {
 }
 
 impl CompactionLossReportV2 {
+    #[cfg(not(feature = "hia-native"))]
     pub fn validate(&self) -> Result<(), QualifiedCompactionError> {
         if self.live_source_heads.checked_add(self.deleted_records)
             != Some(self.source_current_heads)
@@ -115,6 +116,38 @@ impl CompactionLossReportV2 {
         {
             return Err(QualifiedCompactionError::ProtectedReferenceLost);
         }
+        if self.authority.grants_any() {
+            return Err(QualifiedCompactionError::AuthorityGranted);
+        }
+        if self.loss_report_digest != self.compute_digest() {
+            return Err(QualifiedCompactionError::DigestMismatch("loss_report"));
+        }
+        Ok(())
+    }
+
+    #[cfg(feature = "hia-native")]
+    pub fn validate(&self) -> Result<(), QualifiedCompactionError> {
+        use crate::loss_accounting_native::AccountingError;
+        use crate::loss_accounting_native::Counts;
+
+        crate::loss_accounting_native::validate(Counts::Legacy([
+            self.source_current_heads,
+            self.live_source_heads,
+            self.retained_records,
+            self.omitted_live_records,
+            self.deleted_records,
+            self.protected_live_records,
+            self.protected_retained_records,
+            self.protected_deleted_records,
+        ]))
+        .map_err(|error| match error {
+            AccountingError::InvalidLossAccounting => {
+                QualifiedCompactionError::InvalidLossAccounting
+            }
+            AccountingError::ProtectedReferenceLost => {
+                QualifiedCompactionError::ProtectedReferenceLost
+            }
+        })?;
         if self.authority.grants_any() {
             return Err(QualifiedCompactionError::AuthorityGranted);
         }

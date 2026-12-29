@@ -4770,6 +4770,43 @@
       "source_sha256": "a1d3e4ff4ec27b08f0d27498e551d76846062f0c10d209fd80c1272a29868058",
       "authored_from_revision": "9829ec362bfd3e8f516b38d6c04aaed19451a453",
       "abi_contract": "hia/control_grant_requests.buffer_contract.json"
+    },
+    {
+      "module": "compact_loss_accounting",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/compact_loss_accounting.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Both original CompactionLossReportV2::validate methods delegate the full-u64 numeric consistency and protected-reference decisions to HIA. The actual typed decoder admits each claimed status with inverse arithmetic and complete input echo. Original authority, canonical digest, trust, source records, durable storage and publication remain at their existing boundaries. No whole compact-engine ownership or product qualification is asserted.",
+      "raw_abi_gate": "test_compact_loss_accounting_abi.py",
+      "source_revision": null,
+      "source_git_blob": "1deb60e54e6424c4ef36a088cb9e23e0ed774d9f",
+      "source_sha256": "3701f5007b88b3e36e1dbaecd5033df1a3a0ada56d8d331e3d2731ff1af10acf",
+      "authored_from_revision": "d99006684d656cd27ba9f11fb75c70ef6703fe34",
+      "abi_contract": "hia/compact_loss_accounting.buffer_contract.json",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-compact-engine",
+          "path": "codex-rs/hepta-compact-engine",
+          "link_feature": "compact-loss-accounting"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-compact-engine",
+              "path": "codex-rs/hepta-compact-engine"
+            }
+          ],
+          "link_feature": "compact-loss-accounting"
+        }
+      ],
+      "historical_qualification_transferred": false
     }
   ],
   "platform_components": [

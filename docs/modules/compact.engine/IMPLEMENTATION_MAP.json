@@ -2,8 +2,8 @@
   "schema": "hepta.module-implementation-map.v3",
   "schemaVersion": 3,
   "sourceBase": {
-    "commit": "34fe948ce983f589f7413414facce968d1676a4b",
-    "tree": "980e90ea9a2715d969fa5d7d7a338cbdc022f752"
+    "commit": "9a2c442e8481e2421a7c2f2575afe51668abc1af",
+    "tree": "f92c84370ab8645b15eaa9bc4883c04f4aff5ed9"
   },
   "laneId": "LANE-C-MEMORY",
   "module": "compact.engine",
@@ -117,6 +117,69 @@
         "hia/tests/fixtures/compact_retention/manifest.json"
       ],
       "sourceSemantics": "The existing source call chain publication.rs::verify -> trust.rs::build_qualified_candidate -> durable_v2/qualified.rs::build_qualified_candidate reaches retention.rs::select after the original validation and canonical sorting. With hia-native, HIA owns the complete ordered record/byte/token retention loop: checked source totals precede fit decisions, a non-fitting protected record fails immediately, and an omitted ordinary record does not prevent later fitting records from being retained. The full original 65,536-input and u64-cost/u64-budget domains are preserved without increasing the original 1 MiB per-buffer ABI cap: source holds bytes/protected rows, read-only workspace holds the policy header and token costs, and output holds counters and ordered dispositions. Typed Rust admits exact framing/header echo, canonical status and disposition values, unchanged workspace, disposition counts, and the echoed policy's three budget bounds, then moves the original complete input objects; it has no allocation-algorithm fallback. The original default Rust loop remains, and the exact loop plus checked_add helper are frozen from revision 47663e70cf1763a0d4e6d70abdaf4b3bbcac2637, Git blob 9b316ad9e10807819544411a41ae54f67d9fc0ac. Trust, input validation, canonical sorting, digests, resource ownership, storage and publication remain with the existing Rust owners. This production source wiring and locally exercised consumer slice do not establish whole compact-engine ownership, target deployment, independent product acceptance, activation or release."
+    },
+    {
+      "operation": "validate_legacy_compaction_loss_report_v2",
+      "designOperation": "build_qualified_candidate",
+      "nativeSymbol": "pub fn validate(&self)",
+      "sourcePath": "codex-rs/hepta-compact-engine/src/qualified.rs",
+      "sourcePathExists": true,
+      "mappingClass": "owner_native",
+      "state": "source_implemented_partial_hia_opt_in_not_product_composed",
+      "authority": "none",
+      "delegatedCallees": [
+        {
+          "symbol": "validate",
+          "path": "codex-rs/hepta-compact-engine/src/loss_accounting_native.rs"
+        },
+        {
+          "symbol": "compact_loss_accounting",
+          "path": "codex-rs/utils/hia-native/src/compact_loss_accounting.rs"
+        },
+        {
+          "symbol": "f0",
+          "path": "hia/compact_loss_accounting.hepta"
+        }
+      ],
+      "tests": [
+        "codex-rs/hepta-compact-engine/src/loss_accounting_native_tests.rs",
+        "codex-rs/hepta-compact-engine/src/qualified_tests.rs",
+        "codex-rs/hepta-compact-engine/src/qualified_accounting_tests.rs",
+        "hia/tests/test_compact_loss_accounting_abi.py",
+        "hia/tests/fixtures/compact_loss_accounting/manifest.json"
+      ],
+      "sourceSemantics": "The hia-native legacy complete loss-report validate path delegates its full-domain unsigned 64-bit accounting and protected-record decisions to HIA. The original checked-add overflow behavior and first-error order are preserved, including the original acceptance of protected counts larger than ordinary live counts when the stated accounting and protection equations hold. The typed Rust adapter admits exact framing, full source echo, reserved bytes and the unique permitted status using inverse checked-subtraction constraints; it has no Rust algorithm fallback. After the native accounting decision, the original sealed authority check and complete Digest32/sha2 digest computation and comparison execute unchanged. The full original report structures, default Rust validation methods, error enums, helpers and tests are preserved; immutable original inputs are bound to real revision d99006684d656cd27ba9f11fb75c70ef6703fe34. This source integration alone makes no claim of native execution, complete owner qualification, production composition, independent acceptance, activation or release."
+    },
+    {
+      "operation": "validate_durable_compaction_loss_report_v2",
+      "designOperation": "build_qualified_candidate",
+      "nativeSymbol": "pub fn validate(&self)",
+      "sourcePath": "codex-rs/hepta-compact-engine/src/durable_v2/qualified.rs",
+      "sourcePathExists": true,
+      "mappingClass": "owner_native",
+      "state": "source_implemented_partial_hia_opt_in_not_product_composed",
+      "authority": "none",
+      "delegatedCallees": [
+        {
+          "symbol": "validate",
+          "path": "codex-rs/hepta-compact-engine/src/loss_accounting_native.rs"
+        },
+        {
+          "symbol": "compact_loss_accounting",
+          "path": "codex-rs/utils/hia-native/src/compact_loss_accounting.rs"
+        },
+        {
+          "symbol": "f0",
+          "path": "hia/compact_loss_accounting.hepta"
+        }
+      ],
+      "tests": [
+        "codex-rs/hepta-compact-engine/src/loss_accounting_native_tests.rs",
+        "codex-rs/hepta-compact-engine/src/durable_v2/qualified_tests.rs",
+        "hia/tests/test_compact_loss_accounting_abi.py",
+        "hia/tests/fixtures/compact_loss_accounting/manifest.json"
+      ],
+      "sourceSemantics": "The hia-native durable complete loss-report validate path delegates its full-domain unsigned 64-bit accounting and protected-record decisions to HIA. The original checked-add overflow behavior and first-error order are preserved, including the original acceptance of protected counts larger than ordinary live counts when the stated accounting and protection equations hold. The typed Rust adapter admits exact framing, full source echo, reserved bytes and the unique permitted status using inverse checked-subtraction constraints; it has no Rust algorithm fallback. After the native accounting decision, the original sealed authority check and complete Digest32/sha2 digest computation and comparison execute unchanged. The full original report structures, default Rust validation methods, error enums, helpers and tests are preserved; immutable original inputs are bound to real revision d99006684d656cd27ba9f11fb75c70ef6703fe34. This source integration alone makes no claim of native execution, complete owner qualification, production composition, independent acceptance, activation or release."
     }
   ],
   "repositoryControlledGaps": [
@@ -144,7 +207,7 @@
   "sourceObjects": [
     {
       "path": "codex-rs/hepta-compact-engine",
-      "object": "3409c721664b3c0f75156b2f465115fbf10fa9fd"
+      "object": "54be89fd678059a854b102ffe461edd47509394a"
     },
     {
       "path": "codex-rs/hepta-compact-engine/src/compact_capacity_native.rs",
@@ -157,6 +220,14 @@
     {
       "path": "codex-rs/hepta-compact-engine/src/durable_v2/product_e2e_tests.rs",
       "object": "68dd62b588c25a5f0bfc1eb126e5b57d5561b701"
+    },
+    {
+      "path": "codex-rs/hepta-compact-engine/src/durable_v2/qualified.rs",
+      "object": "afcf13f57ef31603ae9044c00c7303285155952f"
+    },
+    {
+      "path": "codex-rs/hepta-compact-engine/src/durable_v2/qualified_tests.rs",
+      "object": "a0fe6fdeb69190013763611330a54dc9fa6ef835"
     },
     {
       "path": "codex-rs/hepta-compact-engine/src/durable_v2/retention.rs",
@@ -172,7 +243,15 @@
     },
     {
       "path": "codex-rs/hepta-compact-engine/src/lib.rs",
-      "object": "161678d32c2df7e1816629b2a154fde608cc913a"
+      "object": "afe1cedfaca734495cac957f12aca90c0c1f094d"
+    },
+    {
+      "path": "codex-rs/hepta-compact-engine/src/loss_accounting_native.rs",
+      "object": "0d3f4d03ccdde5e7db28ef72da9993f334d6c661"
+    },
+    {
+      "path": "codex-rs/hepta-compact-engine/src/loss_accounting_native_tests.rs",
+      "object": "c72db492f661e7bcd046b65863116e7a064694ac"
     },
     {
       "path": "codex-rs/hepta-compact-engine/src/operational_contract.rs",
@@ -180,11 +259,23 @@
     },
     {
       "path": "codex-rs/hepta-compact-engine/src/qualified.rs",
-      "object": "1b0db3262a8190b15459a840eace34efd5d754be"
+      "object": "49855d87ab871a6916c97fdb32ae82efe81b2332"
+    },
+    {
+      "path": "codex-rs/hepta-compact-engine/src/qualified_accounting_tests.rs",
+      "object": "e1b717e15db5b4683fa6cb60a88d47a4181b6b0c"
+    },
+    {
+      "path": "codex-rs/hepta-compact-engine/src/qualified_tests.rs",
+      "object": "ebd4becccf7c363cd7ebbb728443423bab0728cc"
     },
     {
       "path": "codex-rs/utils/hia-native/src/compact_capacity.rs",
       "object": "d883a3ce99ef2187a536dae039d37ed95c44311a"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/compact_loss_accounting.rs",
+      "object": "fc9f3a667b6cac9892d93643574df1377c8984dd"
     },
     {
       "path": "codex-rs/utils/hia-native/src/compact_retention.rs",
@@ -199,6 +290,10 @@
       "object": "634c8b78a56fd653cd0f30a45a317cbf5acd4e07"
     },
     {
+      "path": "hia/compact_loss_accounting.hepta",
+      "object": "1deb60e54e6424c4ef36a088cb9e23e0ed774d9f"
+    },
+    {
       "path": "hia/compact_retention.hepta",
       "object": "441c15421da0e80ca96d98f3a77df07f5d30bd65"
     },
@@ -207,12 +302,20 @@
       "object": "7623ca6659b80d2eb35ee48d4484dc32ca224d34"
     },
     {
+      "path": "hia/tests/fixtures/compact_loss_accounting/manifest.json",
+      "object": "c701eb15a4c31b48196c950b0283846ca410ed96"
+    },
+    {
       "path": "hia/tests/fixtures/compact_retention/manifest.json",
       "object": "473f10f8b2b5e448b54bee545dab1c54914972c1"
     },
     {
       "path": "hia/tests/test_compact_capacity_abi.py",
       "object": "1e8331e8d17bc6c294fff62872bb9ef35bdf908c"
+    },
+    {
+      "path": "hia/tests/test_compact_loss_accounting_abi.py",
+      "object": "f5910ce6ff107d89eb3f6d9ecb8b3a7085d063f5"
     },
     {
       "path": "hia/tests/test_compact_retention_abi.py",

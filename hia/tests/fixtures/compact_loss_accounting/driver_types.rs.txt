@@ -1,0 +1,10 @@
+#![forbid(unsafe_code)]
+// Complete frozen primitive modules with the real locked SHA2 implementation.
+mod bounded;
+mod fixed;
+mod identity;
+mod digest;
+pub use bounded::*;
+pub use fixed::*;
+pub use identity::*;
+pub use digest::*;
