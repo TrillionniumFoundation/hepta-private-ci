@@ -1,0 +1,21 @@
+hia-asm.v1 hepta.hia.program.v8 retention_mass
+fn charge(b:u64,a:u64,p_s:u64,p_h:u64) -> (u64) effects(trap) entry(entry)
+block entry(b:u64,a:u64,p_s:u64,p_h:u64)
+  q:u64 = const() {"value":16777216}
+  half:u64 = const() {"value":8388608}
+  one:u64 = const() {"value":1}
+  eight:u64 = const() {"value":8}
+  bits:u64 = const() {"value":24}
+  v:u64 = int.mul.checked(b,a)
+  r:u64 = int.add.checked(v,half)
+  z:u64 = int.shr.checked(r,bits)
+  t_s:u64 = int.mul.checked(eight,p_s)
+  t_h:u64 = int.mul.checked(eight,p_h)
+  numerator_scale:u64 = int.add.checked(q,t_s)
+  denominator:u64 = int.add.checked(q,t_h)
+  half_d:u64 = int.shr.checked(denominator,one)
+  scaled:u64 = int.mul.checked(z,numerator_scale)
+  rounded:u64 = int.add.checked(scaled,half_d)
+  result:u64 = int.div.checked(rounded,denominator)
+  ret(result)
+end
