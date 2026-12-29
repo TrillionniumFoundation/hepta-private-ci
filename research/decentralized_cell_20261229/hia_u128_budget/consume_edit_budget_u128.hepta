@@ -1,0 +1,31 @@
+hia-asm.v1 hepta.hia.program.v8 hepta_head_edit_budget_u128
+fn consume_edit_budget_u128(hi:u64,lo:u64,delta:u64,part:bool) -> (u64) effects(trap) entry(entry)
+block entry(hi:u64,lo:u64,delta:u64,part:bool)
+  mask32:u64 = const() {"value":4294967295}
+  mask31:u64 = const() {"value":2147483647}
+  shift32:u64 = const() {"value":32}
+  shift33:u64 = const() {"value":33}
+  shift31:u64 = const() {"value":31}
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  a:u64 = bit.and(delta,mask32)
+  b:u64 = int.shr.checked(delta,shift32)
+  t:u64 = int.mul.wrap(a,b)
+  aa:u64 = int.mul.wrap(a,a)
+  bb:u64 = int.mul.wrap(b,b)
+  tmask:u64 = bit.and(t,mask31)
+  tlo:u64 = int.shl.checked(tmask,shift33)
+  thi:u64 = int.shr.checked(t,shift31)
+  plo:u64 = int.add.wrap(aa,tlo)
+  carry_bit:bool = compare.lt(plo,aa)
+  carry:u64 = select(carry_bit,one,zero)
+  phi_base:u64 = int.add.checked(bb,thi)
+  phi:u64 = int.add.checked(phi_base,carry)
+  newlo:u64 = int.sub.wrap(lo,plo)
+  borrow_bit:bool = compare.lt(lo,plo)
+  borrow:u64 = select(borrow_bit,one,zero)
+  hi_without_borrow:u64 = int.sub.checked(hi,phi)
+  newhi:u64 = int.sub.checked(hi_without_borrow,borrow)
+  answer:u64 = select(part,newhi,newlo)
+  ret(answer)
+end

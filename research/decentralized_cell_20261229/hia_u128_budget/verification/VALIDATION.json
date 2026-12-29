@@ -1,0 +1,277 @@
+{
+  "schema": "hepta.hia.u128-budget.python-reference.v1",
+  "hia_instruction_count": 26,
+  "hia_return_terminators": 1,
+  "counts": {
+    "boundary_cases": 2075,
+    "boundary_success": 1260,
+    "boundary_abort": 815,
+    "random_cases": 40000,
+    "random_success": 26649,
+    "random_abort": 13351
+  },
+  "random_seed": 216633640,
+  "random_draws": 10000,
+  "combined_case_digest": "071c14b979d206fac6f95a97d94a5ed3f19692d7c485b9965270f9cee4eed6c7",
+  "domain_tests": 3,
+  "r1": {
+    "probe_git_blob": "10e6bacdbd804fa2c47abd78ec9ad3142a2ec04e",
+    "deltas": [
+      "887683",
+      "6879546",
+      "11495500",
+      "13759092",
+      "1775367",
+      "10563432"
+    ],
+    "starting_budget": "18014398509481984",
+    "sum_squared": "484313290792382",
+    "final_budget": "17530085218689602",
+    "one_short_abort_index": 5,
+    "vectors": [
+      {
+        "label": "r1_step_0",
+        "hi": "0",
+        "lo": "18014398509481984",
+        "delta": "887683",
+        "abort": false,
+        "newhi": "0",
+        "newlo": "18013610528373495",
+        "square_high": "0",
+        "square_low": "787981108489"
+      },
+      {
+        "label": "r1_step_1",
+        "hi": "0",
+        "lo": "18013610528373495",
+        "delta": "6879546",
+        "abort": false,
+        "newhi": "0",
+        "newlo": "17966282375207379",
+        "square_high": "0",
+        "square_low": "47328153166116"
+      },
+      {
+        "label": "r1_step_2",
+        "hi": "0",
+        "lo": "17966282375207379",
+        "delta": "11495500",
+        "abort": false,
+        "newhi": "0",
+        "newlo": "17834135854957379",
+        "square_high": "0",
+        "square_low": "132146520250000"
+      },
+      {
+        "label": "r1_step_3",
+        "hi": "0",
+        "lo": "17834135854957379",
+        "delta": "13759092",
+        "abort": false,
+        "newhi": "0",
+        "newlo": "17644823242292915",
+        "square_high": "0",
+        "square_low": "189312612664464"
+      },
+      {
+        "label": "r1_step_4",
+        "hi": "0",
+        "lo": "17644823242292915",
+        "delta": "1775367",
+        "abort": false,
+        "newhi": "0",
+        "newlo": "17641671314308226",
+        "square_high": "0",
+        "square_low": "3151927984689"
+      },
+      {
+        "label": "r1_step_5",
+        "hi": "0",
+        "lo": "17641671314308226",
+        "delta": "10563432",
+        "abort": false,
+        "newhi": "0",
+        "newlo": "17530085218689602",
+        "square_high": "0",
+        "square_low": "111586095618624"
+      },
+      {
+        "label": "r1_one_short_step_0",
+        "hi": "0",
+        "lo": "484313290792381",
+        "delta": "887683",
+        "abort": false,
+        "newhi": "0",
+        "newlo": "483525309683892",
+        "square_high": "0",
+        "square_low": "787981108489"
+      },
+      {
+        "label": "r1_one_short_step_1",
+        "hi": "0",
+        "lo": "483525309683892",
+        "delta": "6879546",
+        "abort": false,
+        "newhi": "0",
+        "newlo": "436197156517776",
+        "square_high": "0",
+        "square_low": "47328153166116"
+      },
+      {
+        "label": "r1_one_short_step_2",
+        "hi": "0",
+        "lo": "436197156517776",
+        "delta": "11495500",
+        "abort": false,
+        "newhi": "0",
+        "newlo": "304050636267776",
+        "square_high": "0",
+        "square_low": "132146520250000"
+      },
+      {
+        "label": "r1_one_short_step_3",
+        "hi": "0",
+        "lo": "304050636267776",
+        "delta": "13759092",
+        "abort": false,
+        "newhi": "0",
+        "newlo": "114738023603312",
+        "square_high": "0",
+        "square_low": "189312612664464"
+      },
+      {
+        "label": "r1_one_short_step_4",
+        "hi": "0",
+        "lo": "114738023603312",
+        "delta": "1775367",
+        "abort": false,
+        "newhi": "0",
+        "newlo": "111586095618623",
+        "square_high": "0",
+        "square_low": "3151927984689"
+      },
+      {
+        "label": "r1_one_short_step_5",
+        "hi": "0",
+        "lo": "111586095618623",
+        "delta": "10563432",
+        "abort": true,
+        "newhi": null,
+        "newlo": null,
+        "square_high": "0",
+        "square_low": "111586095618624"
+      }
+    ]
+  },
+  "negative_controls": [
+    {
+      "control": "u32_delta_truncation",
+      "vector": {
+        "label": "reject_truncated_u32_delta",
+        "hi": "0",
+        "lo": "0",
+        "delta": "4294967296",
+        "abort": true,
+        "newhi": null,
+        "newlo": null,
+        "square_high": "1",
+        "square_low": "0"
+      },
+      "bad_accepts": true
+    },
+    {
+      "control": "u64_square_truncation",
+      "vector": {
+        "label": "reject_wrapping_u64_square",
+        "hi": "0",
+        "lo": "1",
+        "delta": "18446744073709551615",
+        "abort": true,
+        "newhi": null,
+        "newlo": null,
+        "square_high": "18446744073709551614",
+        "square_low": "1"
+      },
+      "bad_accepts": true
+    },
+    {
+      "control": "missing_square_carry",
+      "vector": {
+        "label": "reject_missing_square_carry",
+        "hi": "18446744073709551613",
+        "lo": "1",
+        "delta": "18446744073709551615",
+        "abort": true,
+        "newhi": null,
+        "newlo": null,
+        "square_high": "18446744073709551614",
+        "square_low": "1"
+      },
+      "bad_accepts": true
+    },
+    {
+      "control": "missing_budget_borrow",
+      "vector": {
+        "label": "subtract_low_limb_borrow",
+        "hi": "1",
+        "lo": "0",
+        "delta": "1",
+        "abort": false,
+        "newhi": "0",
+        "newlo": "18446744073709551615",
+        "square_high": "0",
+        "square_low": "1"
+      },
+      "bad_newhi": "1",
+      "bad_newlo": "18446744073709551615"
+    },
+    {
+      "control": "unguarded_low_return_borrow_underflow",
+      "vector": {
+        "label": "low_part_must_abort_borrow_underflow",
+        "hi": "0",
+        "lo": "0",
+        "delta": "1",
+        "abort": true,
+        "newhi": null,
+        "newlo": null,
+        "square_high": "0",
+        "square_low": "1"
+      },
+      "bad_accepts": true
+    },
+    {
+      "control": "unguarded_low_return_high_limb_underflow",
+      "vector": {
+        "label": "low_part_must_abort_high_limb_underflow",
+        "hi": "0",
+        "lo": "18446744073709551615",
+        "delta": "4294967296",
+        "abort": true,
+        "newhi": null,
+        "newlo": null,
+        "square_high": "1",
+        "square_low": "0"
+      },
+      "bad_accepts": true
+    }
+  ],
+  "source_sha256": {
+    "reference.py": "09376689d1c07715f7cfc4f7b443619d4ecada6c5e09be3f1c8c9cfc81f18e0d",
+    "verify_reference.py": "130dba0f3981c3b6f006d54093feff7890f8f2dda8349c09497126fa3caab6e1",
+    "consume_edit_budget_u128.hepta": "25bef7663db611418a7d67113bb485b29fd5da2cf84d16942dead996b69067aa",
+    "rust_probe_v2.json": "05b730cd8fb12297c27af1c4ab0fc83fcb17d2dbb72f2bdb2bfa46cafcc6ca88"
+  },
+  "elapsed_seconds": 3.618110607996641,
+  "validation_scope": "Python limb model and restricted authored-text evaluator versus independent arbitrary-precision oracle",
+  "hia_tools_called": 0,
+  "core_admission_verified": false,
+  "native_object_emitted": false,
+  "native_execution_verified": false,
+  "independent_lowering_refinement_proved": false,
+  "production_default_changed": false,
+  "unsupported_proof_scope_pending": [
+    "int.shr.checked",
+    "int.shl.checked"
+  ]
+}

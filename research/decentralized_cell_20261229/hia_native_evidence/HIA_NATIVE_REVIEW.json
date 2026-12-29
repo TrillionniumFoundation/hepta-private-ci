@@ -1,0 +1,216 @@
+{
+  "schema": "hepta.r2.hia-original-evidence-review.v1",
+  "archive_sha256": "d863d667a0fd18c90b8dfe6d788d48aeb5ac69b18a5e8d5e1472a65470ce557b",
+  "retained_artifacts": 48,
+  "retained_request_receipts": 11,
+  "all_payload_sha256_verified": true,
+  "new_native_execution": false,
+  "verifier_source_sha256": "5718e1d43e54b050af36745b6fe146ba84147c3eb1596df93954d57b0d33d0e4",
+  "measurements": [
+    {
+      "context": "ctx-9551e049811740769ab700446dad99f2",
+      "artifact_sha256": "ca459eb864200453a92f9942ee821e14425095d84de9e58759926fd55672dcc7",
+      "finite_cases": 47,
+      "statuses": {
+        "returned": 38,
+        "trapped": 9
+      },
+      "all_four_observation_streams_match_independent_integer_oracle": true,
+      "baseline_and_candidate_are_same_image": true,
+      "outcome": "unchanged",
+      "metric": "artifact_bytes",
+      "image_bytes": "13728",
+      "improvement_ratio": 0.0
+    },
+    {
+      "context": "ctx-f15e15ed216e422ba2ed71ba378bf7ce",
+      "artifact_sha256": "dae6586fee65f01b66c03cbb32ec3b72a831003d7bf2d901d816ba1729bf7110",
+      "finite_cases": 130,
+      "statuses": {
+        "returned": 96,
+        "trapped": 34
+      },
+      "all_four_observation_streams_match_independent_integer_oracle": true,
+      "baseline_and_candidate_are_same_image": true,
+      "outcome": "unchanged",
+      "metric": "artifact_bytes",
+      "image_bytes": "13728",
+      "improvement_ratio": 0.0
+    }
+  ],
+  "proofs": [
+    {
+      "artifact_sha256": "c8f8fb7aea114e3c79d778eca549b59af695d46c9ff48a89a1cb0b04ebeeed37",
+      "context": "ctx-9551e049811740769ab700446dad99f2",
+      "claim": "core_admission",
+      "status": "proved",
+      "method": null,
+      "reason": null
+    },
+    {
+      "artifact_sha256": "85bb6782fc133944df409afd573d80d981ba1b7f80685a09a8e501a0b1b3ae71",
+      "context": "ctx-9551e049811740769ab700446dad99f2",
+      "claim": "encoding_check",
+      "status": "proved",
+      "method": "complete_native_rederivation",
+      "reason": null
+    },
+    {
+      "artifact_sha256": "422ff104878da921ed9161f1b4ece9077488b2a8da6a53cda7083bac5a495473",
+      "context": "ctx-9551e049811740769ab700446dad99f2",
+      "claim": "lowering_refinement",
+      "status": "proved",
+      "method": "independent_safe_core_machine_validation",
+      "reason": null,
+      "model_counts": {
+        "core_terminal_paths": 2,
+        "decoded_instructions": 44,
+        "machine_terminal_paths": 2,
+        "maximum_observed_stack_bytes": 176,
+        "symbolic_machine_steps": 43
+      },
+      "obligations": [
+        {
+          "expected": "sat",
+          "name": "caller_contract_nonvacuous",
+          "query_sha256": "088dbc8f1c236bb887dccc6f0ce750250570e9b8aee9c29ead77080eeb59fb6f",
+          "result": "sat"
+        },
+        {
+          "expected": "unsat",
+          "name": "machine_memory_access_bounds",
+          "query_sha256": "6bd7adeec0b1bcdc7f8ac2641aa29cf8a0eb17f54f6e6b110cf88f2e2a200e83",
+          "result": "unsat"
+        },
+        {
+          "expected": "unsat",
+          "name": "sysv_stack_alignment_and_preservation",
+          "query_sha256": "e263e0fa860c49a82cde143781c90597f4d2bb44a4eda670ed5b162003d9df9c",
+          "result": "unsat"
+        },
+        {
+          "expected": "unsat",
+          "name": "all_inputs_reach_a_terminal_model_outcome",
+          "query_sha256": "0113a636d03e474c96aba63a8b3d637e26a2f9137aed28c56827fc7b7118aa92",
+          "result": "unsat"
+        },
+        {
+          "expected": "unsat",
+          "name": "core_to_final_image_return_abort_and_caller_bytes",
+          "query_sha256": "bbc6d3e7cf84f2f4e99d32d0ce61b2ec4364ebeef212e4cc62f8c2874a82e56d",
+          "result": "unsat"
+        }
+      ],
+      "assumptions": [
+        "The caller obeys SysV AMD64, provides a live nonwrapping stack with 16 KiB available below RSP, and uses a conforming return address.",
+        "For ABI-admitted nonempty borrowed ranges the caller supplies a live initialized allocation disjoint from the active stack; mutable ranges are exclusive for the synchronous call.",
+        "The loader maps the inspected file bytes with the checked permissions and resolves the immediately bound abort slot to a nonreturning libc abort; hostile interposition is outside the contract.",
+        "The independent Python Core/x86/ELF models, canonical Core verifier and the identified Z3 implementation are trusted; their refinement to the complete hardware ISA is not kernel-proved.",
+        "Native traps are observed as nonreturning abort, with preceding caller-memory effects retained; distinct HIA trap codes are not promised by the existing native ABI.",
+        "No concurrency, signals, hardware faults, stack exhaustion, timing, side-channel or arbitrary native-caller safety claim is made."
+      ]
+    },
+    {
+      "artifact_sha256": "c84674e3e63f1e14d60cd7a78df4cd4fbc383d30db5c3c03a136d915eb99ec12",
+      "context": "ctx-9551e049811740769ab700446dad99f2",
+      "claim": "core_admission",
+      "status": "proved",
+      "method": null,
+      "reason": null
+    },
+    {
+      "artifact_sha256": "1ac7c09cc9ed39640c50f9a4e5ec8a6b75a9e0d03955e9fc5f40e5d5341f8177",
+      "context": "ctx-9551e049811740769ab700446dad99f2",
+      "claim": "behavior_equivalence",
+      "status": "refuted",
+      "method": null,
+      "reason": "a scalar/effect/trap counterexample exists",
+      "counterexample": {
+        "f0.b0.input:delta": "3221225472",
+        "f0.b0.input:remaining": "8070450532247928832"
+      },
+      "independent_integer_oracle_requires_abort": true
+    },
+    {
+      "artifact_sha256": "f7fc90db8741831a79f6bb653df7fc1c8b35e44ed0f06b2bf54dff506b4e03e9",
+      "context": "ctx-f15e15ed216e422ba2ed71ba378bf7ce",
+      "claim": "core_admission",
+      "status": "proved",
+      "method": null,
+      "reason": null
+    },
+    {
+      "artifact_sha256": "dd6a2af739c3a49fef6dbc35d2ea3a4c5adb2d8053e4c87fcfcac085b1198fb4",
+      "context": "ctx-f15e15ed216e422ba2ed71ba378bf7ce",
+      "claim": "encoding_check",
+      "status": "proved",
+      "method": "complete_native_rederivation",
+      "reason": null
+    },
+    {
+      "artifact_sha256": "f5f0845b747d03fea686688f4646c5f88909807f6a6bb8f1aec175b588ed58f2",
+      "context": "ctx-f15e15ed216e422ba2ed71ba378bf7ce",
+      "claim": "lowering_refinement",
+      "status": "unsupported",
+      "method": "independent_safe_core_machine_validation",
+      "reason": "E_HIA_SAFE_CORE: operation lies outside Safe Core: int.shr.checked"
+    }
+  ],
+  "costs": [
+    {
+      "context": "ctx-9551e049811740769ab700446dad99f2",
+      "artifact_sha256": "da3b7646d02d1ab1db703d7fcfac00ad7382b96bca28088d10c62d19eceacf60",
+      "entries": 6389,
+      "context_scoped_entries": 6,
+      "unscoped_service_prefix_entries": 6383,
+      "context_tool_wall_ns_before_evaluation": "5260272950",
+      "evaluation_wall_ns_through_report": "6514456370",
+      "native_child_wall_ns": "4523304683",
+      "external_costs_complete": false,
+      "full_search_cost_complete": false,
+      "net_optimization_benefit_proved": false,
+      "unscoped_prefix_is_not_this_task_cost": true
+    },
+    {
+      "context": "ctx-f15e15ed216e422ba2ed71ba378bf7ce",
+      "artifact_sha256": "d0ca6a95dfded9bfea7835d99e17ddd2c8d96e741f6d68f4cd14c500d8dbffa1",
+      "entries": 6428,
+      "context_scoped_entries": 4,
+      "unscoped_service_prefix_entries": 6424,
+      "context_tool_wall_ns_before_evaluation": "3817559571",
+      "evaluation_wall_ns_through_report": "17518398720",
+      "native_child_wall_ns": "15182817309",
+      "external_costs_complete": false,
+      "full_search_cost_complete": false,
+      "net_optimization_benefit_proved": false,
+      "unscoped_prefix_is_not_this_task_cost": true
+    }
+  ],
+  "evaluations": [
+    {
+      "context": {
+        "id": "ctx-9551e049811740769ab700446dad99f2",
+        "sha256": "14e4f4ef3b519874432a20bf1b28bd76234a3df44270a7b44ee26e7218a9f1f0"
+      },
+      "outcome": "unchanged",
+      "adopted": false,
+      "report_complete": true,
+      "termination_confirmed": true,
+      "planned_workload_complete": true,
+      "net_optimization_benefit_proved": false
+    },
+    {
+      "context": {
+        "id": "ctx-f15e15ed216e422ba2ed71ba378bf7ce",
+        "sha256": "ac0a7674961e682a9eb029ff5833d98e42d386a6051e8dae3510d7b532017874"
+      },
+      "outcome": "unchanged",
+      "adopted": false,
+      "report_complete": true,
+      "termination_confirmed": true,
+      "planned_workload_complete": true,
+      "net_optimization_benefit_proved": false
+    }
+  ],
+  "all_checks_passed": true
+}
