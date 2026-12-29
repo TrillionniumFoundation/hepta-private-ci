@@ -1,4 +1,6 @@
 use super::*;
+use crate::tests::FixtureError as _;
+use crate::tests::FixtureValue as _;
 
 use std::collections::BTreeSet;
 use std::fs::OpenOptions;
@@ -34,7 +36,7 @@ impl Fixture {
             .create(true)
             .truncate(false)
             .open(&self.0)
-            .expect("file")
+            .fixture_value("file")
     }
 }
 
@@ -45,11 +47,11 @@ impl Drop for Fixture {
 }
 
 fn id(s: &str) -> StableId {
-    StableId::new(s).expect("id")
+    StableId::new(s).fixture_value("id")
 }
 
 fn generation() -> Generation {
-    Generation::new(1).expect("generation")
+    Generation::new(1).fixture_value("generation")
 }
 
 fn scope() -> Digest32 {
@@ -72,7 +74,7 @@ fn snapshot() -> Arc<NeuronFrozenFeatureV1> {
             },
             vec![11, 22, 33],
         )
-        .expect("snapshot"),
+        .fixture_value("snapshot"),
     )
 }
 
@@ -88,7 +90,7 @@ fn heads() -> Vec<NeuronBatchHeadV1> {
 }
 
 fn plan() -> NeuronMicrobatchPlanV1 {
-    NeuronMicrobatchPlanV1::freeze(id("worker.1"), snapshot(), 2_000, heads()).expect("plan")
+    NeuronMicrobatchPlanV1::freeze(id("worker.1"), snapshot(), 2_000, heads()).fixture_value("plan")
 }
 
 fn make_worker(fixture: &Fixture) -> NeuronMicrobatchWorkerV1 {
@@ -97,9 +99,9 @@ fn make_worker(fixture: &Fixture) -> NeuronMicrobatchWorkerV1 {
         generation(),
         scope(),
         NeuronMetricsGroupCommitWriterV1::open(fixture.open(), scope(), generation())
-            .expect("metrics"),
+            .fixture_value("metrics"),
     )
-    .expect("worker")
+    .fixture_value("worker")
 }
 
 fn make_authorized_worker(
@@ -111,10 +113,10 @@ fn make_authorized_worker(
         generation(),
         scope(),
         NeuronMetricsGroupCommitWriterV1::open(fixture.open(), scope(), generation())
-            .expect("metrics"),
+            .fixture_value("metrics"),
         authority.clone(),
     )
-    .expect("authorized worker")
+    .fixture_value("authorized worker")
 }
 
 #[test]
@@ -130,7 +132,7 @@ fn reference_worker_executes_exactly_one_batch_and_commits_metrics() {
             &mut backend,
             NeuronHostResourceSampleV1::default(),
         )
-        .expect("execute");
+        .fixture_value("execute");
     assert_eq!(backend.batch_invocations, 1);
     assert_eq!(result.results.len(), 4);
     assert_eq!(result.metric_sequence, 1);
@@ -183,12 +185,12 @@ fn rejects_generation_deadline_and_duplicate_reservations_before_backend() {
         Err(NeuronMicrobatchErrorV1::DuplicateReservation)
     ));
     let mut other_identity = snapshot().identity().clone();
-    other_identity.generation = Generation::new(2).expect("gen2");
+    other_identity.generation = Generation::new(2).fixture_value("gen2");
     let different = NeuronFrozenFeatureV1::freeze(other_identity, vec![11, 22, 33])
-        .expect("new generation snapshot");
+        .fixture_value("new generation snapshot");
     let alternate =
         NeuronMicrobatchPlanV1::freeze(id("worker.1"), Arc::new(different), 3_000, heads())
-            .expect("plan");
+            .fixture_value("plan");
     assert!(matches!(
         worker.run_reference(
             1_000,
@@ -262,7 +264,7 @@ fn adversarial_backend_reordering_fails_closed_and_never_commits_metric() {
                 &mut fixture_backend,
                 NeuronHostResourceSampleV1::default()
             )
-            .expect("metric not acknowledged")
+            .fixture_value("metric not acknowledged")
             .metric_sequence,
         1
     );
@@ -270,7 +272,7 @@ fn adversarial_backend_reordering_fails_closed_and_never_commits_metric() {
 
 #[test]
 fn native_batch_authority_claims_exact_ndu_and_prevents_unauthorized_backend_use() {
-    let root = tempfile::tempdir().expect("authority directory");
+    let root = tempfile::tempdir().fixture_value("authority directory");
     let fixture = Fixture::new();
     let signing = SigningKey::from_bytes(&[12_u8; 32]);
     let open_authority = || {
@@ -284,18 +286,18 @@ fn native_batch_authority_claims_exact_ndu_and_prevents_unauthorized_backend_use
                 revoked_grant_ids: BTreeSet::new(),
             },
         )
-        .expect("trusted verifier")
+        .fixture_value("trusted verifier")
     };
     let authority = open_authority();
     let now = u64::try_from(
         SystemTime::now()
             .duration_since(UNIX_EPOCH)
-            .expect("epoch")
+            .fixture_value("epoch")
             .as_millis(),
     )
-    .expect("millis");
+    .fixture_value("millis");
     let plan = NeuronMicrobatchPlanV1::freeze(id("worker.1"), snapshot(), now + 60_000, heads())
-        .expect("plan");
+        .fixture_value("plan");
     let grant = FinalUseGrant {
         schema_version: 1,
         signer_id: "neuron.batch.issuer".into(),
@@ -308,7 +310,7 @@ fn native_batch_authority_claims_exact_ndu_and_prevents_unauthorized_backend_use
     };
     let signed = SignedFinalUseGrant {
         signature: signing
-            .sign(&grant.signing_bytes().expect("bytes"))
+            .sign(&grant.signing_bytes().fixture_value("bytes"))
             .to_bytes()
             .to_vec(),
         grant,
@@ -332,14 +334,14 @@ fn native_batch_authority_claims_exact_ndu_and_prevents_unauthorized_backend_use
     let mut altered = snapshot().identity().clone();
     altered.ndu_snapshot_digest = Digest32::of_bytes(b"ndu.tampered");
     let altered_snapshot =
-        NeuronFrozenFeatureV1::freeze(altered, vec![11, 22, 33]).expect("altered snapshot");
+        NeuronFrozenFeatureV1::freeze(altered, vec![11, 22, 33]).fixture_value("altered snapshot");
     let tampered = NeuronMicrobatchPlanV1::freeze(
         id("worker.1"),
         Arc::new(altered_snapshot),
         now + 60_000,
         heads(),
     )
-    .expect("altered plan");
+    .fixture_value("altered plan");
     assert!(
         owner
             .run_authorized(
@@ -361,7 +363,7 @@ fn native_batch_authority_claims_exact_ndu_and_prevents_unauthorized_backend_use
             &mut backend,
             NeuronHostResourceSampleV1::default(),
         )
-        .expect("signed final-use");
+        .fixture_value("signed final-use");
     assert_eq!(backend.batch_invocations, 1);
     assert_eq!(output.metric_sequence, 2);
     assert!(!output.authority.grants_any());
@@ -387,7 +389,7 @@ fn native_batch_authority_claims_exact_ndu_and_prevents_unauthorized_backend_use
     assert_eq!(
         authority
             .claim(&signed, &plan.final_use_binding())
-            .unwrap_err(),
+            .fixture_error("called `Result::unwrap_err()` on an `Ok` value"),
         codex_hepta_contracts::FinalUseError::AlreadyClaimed
     );
     let mut reopened = make_authorized_worker(&fixture, &authority);
@@ -408,7 +410,7 @@ fn native_batch_authority_claims_exact_ndu_and_prevents_unauthorized_backend_use
 
 #[test]
 fn signed_backend_failure_fences_the_owner_and_freezes_the_plan_on_reopen() {
-    let root = tempfile::tempdir().expect("authority directory");
+    let root = tempfile::tempdir().fixture_value("authority directory");
     let fixture = Fixture::new();
     let signing = SigningKey::from_bytes(&[15; 32]);
     let authority = FinalUseAuthority::open_state_dir(
@@ -421,10 +423,10 @@ fn signed_backend_failure_fences_the_owner_and_freezes_the_plan_on_reopen() {
             revoked_grant_ids: BTreeSet::new(),
         },
     )
-    .expect("verifier");
-    let now = system_unix_ms().expect("clock");
+    .fixture_value("verifier");
+    let now = system_unix_ms().fixture_value("clock");
     let plan = NeuronMicrobatchPlanV1::freeze(id("worker.1"), snapshot(), now + 60_000, heads())
-        .expect("plan");
+        .fixture_value("plan");
     let grant = |plan: &NeuronMicrobatchPlanV1, label: &str, nonce: u8| {
         let grant = FinalUseGrant {
             schema_version: 1,
@@ -438,7 +440,7 @@ fn signed_backend_failure_fences_the_owner_and_freezes_the_plan_on_reopen() {
         };
         SignedFinalUseGrant {
             signature: signing
-                .sign(&grant.signing_bytes().expect("bytes"))
+                .sign(&grant.signing_bytes().fixture_value("bytes"))
                 .to_bytes()
                 .to_vec(),
             grant,
@@ -467,7 +469,7 @@ fn signed_backend_failure_fences_the_owner_and_freezes_the_plan_on_reopen() {
 
     let changed_plan =
         NeuronMicrobatchPlanV1::freeze(id("worker.1"), snapshot(), now + 70_000, heads())
-            .expect("another plan");
+            .fixture_value("another plan");
     let mut backend = ReferenceNeuronBatchBackendV1::default();
     assert!(matches!(
         worker.run_authorized(
@@ -499,7 +501,7 @@ fn signed_backend_failure_fences_the_owner_and_freezes_the_plan_on_reopen() {
 
 #[test]
 fn signed_batch_expiry_must_not_outlive_plan_deadline() {
-    let root = tempfile::tempdir().expect("authority");
+    let root = tempfile::tempdir().fixture_value("authority");
     let fixture = Fixture::new();
     let signing = SigningKey::from_bytes(&[13_u8; 32]);
     let authority = FinalUseAuthority::open_state_dir(
@@ -512,16 +514,16 @@ fn signed_batch_expiry_must_not_outlive_plan_deadline() {
             revoked_grant_ids: BTreeSet::new(),
         },
     )
-    .expect("verifier");
+    .fixture_value("verifier");
     let now = u64::try_from(
         SystemTime::now()
             .duration_since(UNIX_EPOCH)
-            .expect("epoch")
+            .fixture_value("epoch")
             .as_millis(),
     )
-    .expect("millis");
+    .fixture_value("millis");
     let plan = NeuronMicrobatchPlanV1::freeze(id("worker.1"), snapshot(), now + 10_000, heads())
-        .expect("plan");
+        .fixture_value("plan");
     let grant = FinalUseGrant {
         schema_version: 1,
         signer_id: "neuron.batch.issuer".into(),
@@ -534,7 +536,7 @@ fn signed_batch_expiry_must_not_outlive_plan_deadline() {
     };
     let signed = SignedFinalUseGrant {
         signature: signing
-            .sign(&grant.signing_bytes().expect("bytes"))
+            .sign(&grant.signing_bytes().fixture_value("bytes"))
             .to_bytes()
             .to_vec(),
         grant,
@@ -650,7 +652,7 @@ fn backend_output_extremes_fail_closed_without_metrics_ack() {
 fn full_metrics_wal_rejects_batch_before_backend() {
     let fixture = Fixture::new();
     let mut metrics = NeuronMetricsGroupCommitWriterV1::open(fixture.open(), scope(), generation())
-        .expect("metrics");
+        .fixture_value("metrics");
     let mut sequence = 0_u64;
     // Fill the real ledger through its public, durable group-append API.
     // Large groups keep fsync bounded; single events fill the final tail.
@@ -684,13 +686,16 @@ fn full_metrics_wal_rejects_batch_before_backend() {
     assert_eq!(metrics.recorded_sequence(), sequence);
     // Release the ledger lock before reading the raw fixture through another handle.
     drop(metrics);
-    let length_before = std::fs::metadata(&fixture.0).expect("metadata").len();
-    let digest_before = Digest32::of_bytes(&std::fs::read(&fixture.0).expect("durable bytes"));
+    let length_before = std::fs::metadata(&fixture.0)
+        .fixture_value("metadata")
+        .len();
+    let digest_before =
+        Digest32::of_bytes(&std::fs::read(&fixture.0).fixture_value("durable bytes"));
     let metrics = NeuronMetricsGroupCommitWriterV1::open(fixture.open(), scope(), generation())
-        .expect("reopen metrics");
+        .fixture_value("reopen metrics");
     assert_eq!(metrics.recorded_sequence(), sequence);
     let mut worker = NeuronMicrobatchWorkerV1::new(id("worker.1"), generation(), scope(), metrics)
-        .expect("worker");
+        .fixture_value("worker");
     let mut backend = ReferenceNeuronBatchBackendV1::default();
     let rejected = worker.run_reference(
         1_000,
@@ -720,11 +725,13 @@ fn full_metrics_wal_rejects_batch_before_backend() {
     assert_eq!(worker.metrics.recorded_sequence(), sequence);
     drop(worker);
     assert_eq!(
-        std::fs::metadata(&fixture.0).expect("metadata").len(),
+        std::fs::metadata(&fixture.0)
+            .fixture_value("metadata")
+            .len(),
         length_before
     );
     assert_eq!(
-        Digest32::of_bytes(&std::fs::read(&fixture.0).expect("durable bytes")),
+        Digest32::of_bytes(&std::fs::read(&fixture.0).fixture_value("durable bytes")),
         digest_before,
     );
 }

@@ -170,18 +170,22 @@ static FINAL_REVALIDATION_TEST_HOOK: std::sync::OnceLock<
 
 #[cfg(test)]
 fn install_final_revalidation_test_hook(hook: std::sync::Arc<FinalRevalidationTestHook>) {
+    use crate::tests::FixtureValue as _;
+
     *FINAL_REVALIDATION_TEST_HOOK
         .get_or_init(|| std::sync::Mutex::new(None))
         .lock()
-        .expect("final revalidation test hook lock") = Some(hook);
+        .fixture_value("final revalidation test hook lock") = Some(hook);
 }
 
 #[cfg(test)]
 async fn pause_before_final_revalidation_for_test() {
+    use crate::tests::FixtureValue as _;
+
     let hook = FINAL_REVALIDATION_TEST_HOOK
         .get_or_init(|| std::sync::Mutex::new(None))
         .lock()
-        .expect("final revalidation test hook lock")
+        .fixture_value("final revalidation test hook lock")
         .take();
     if let Some(hook) = hook {
         hook.reached.notify_one();
