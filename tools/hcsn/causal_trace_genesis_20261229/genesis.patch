@@ -1,0 +1,1335 @@
+diff --git a/codex-rs/hepta-neuron/src/cell_journal.rs b/codex-rs/hepta-neuron/src/cell_journal.rs
+--- a/codex-rs/hepta-neuron/src/cell_journal.rs
++++ b/codex-rs/hepta-neuron/src/cell_journal.rs
+@@ -67,6 +67,7 @@
+     max_records: usize,
+     length: u64,
+     healthy: bool,
++    genesis: Option<SplitFrame<K>>,
+ }
+ 
+ impl<W: AnchorWitnessStore, K: CellKernelV1> CellOwnerJournalV1<W, K> {
+@@ -111,6 +112,7 @@
+             max_records,
+             length: 0,
+             healthy: false,
++            genesis: None,
+         };
+         journal.recover()?;
+         Ok(journal)
+@@ -132,6 +134,7 @@
+             &self.specs,
+             self.max_records,
+             expected,
++            self.genesis.as_ref(),
+         )?;
+         // Validate the independent anchor before any file repair.
+         if !replayed.complete {
+@@ -277,6 +280,7 @@
+     specs: &[CellJournalPartitionV1<K>],
+     max_records: usize,
+     expected: Option<JournalAnchor>,
++    genesis: Option<&SplitFrame<K>>,
+ ) -> Result<ReplayedJournal<K>, CellExecutionError> {
+     let length = file
+         .metadata()
+@@ -325,12 +329,15 @@
+         if anchor.checkpoint_digest.as_array() != &bytes[end - 32..end] {
+             return Err(CellExecutionError::JournalCorrupt);
+         }
+-        apply_record(payload, specs, &mut owner)?;
++        apply_frame(genesis, anchor.sequence, payload, specs, &mut owner)?;
+         if expected == Some(anchor) {
+             witnessed = true;
+         }
+         head = Some(anchor);
+         offset = end;
++    }
++    if genesis.is_some() && head.is_none() {
++        return Err(CellExecutionError::JournalCorrupt);
+     }
+     if !witnessed {
+         return Err(CellExecutionError::AcknowledgedHistoryMissing);
+@@ -528,6 +535,35 @@
+     })
+ }
+ 
++#[path = "trace_split.rs"]
++mod trace_split;
++pub use trace_split::PreparedTraceSplitV1;
++pub(crate) use trace_split::TraceSplitOrigin;
++pub use trace_split::TraceSplitReceiptV1;
++
++struct SplitFrame<K: CellKernelV1> {
++    payload: Vec<u8>,
++    seeds: Vec<K::Checkpoint>,
++}
++
++fn apply_frame<K: CellKernelV1>(
++    genesis: Option<&SplitFrame<K>>,
++    sequence: u64,
++    payload: &[u8],
++    specs: &[CellJournalPartitionV1<K>],
++    owner: &mut CellPartitionOwnerV1<K>,
++) -> Result<(), CellExecutionError> {
++    if sequence == 1
++        && let Some(frame) = genesis
++    {
++        if payload != frame.payload {
++            return Err(CellExecutionError::JournalCorrupt);
++        }
++        return owner.import_split_frame(&frame.seeds);
++    }
++    apply_record(payload, specs, owner)
++}
++
+ #[cfg(test)]
+ #[path = "cell_journal_tests.rs"]
+ mod tests;
+diff --git a/codex-rs/hepta-neuron/src/cell_journal_history.rs b/codex-rs/hepta-neuron/src/cell_journal_history.rs
+--- a/codex-rs/hepta-neuron/src/cell_journal_history.rs
++++ b/codex-rs/hepta-neuron/src/cell_journal_history.rs
+@@ -13,6 +13,7 @@
+ use super::CellOwnerJournalV1;
+ use super::HEADER_BYTES;
+ use super::MAX_JOURNAL_BYTES;
++use super::apply_frame;
+ use super::initial_owner;
+ use super::next_anchor;
+ use crate::AnchorWitnessStore;
+@@ -26,7 +27,6 @@
+ use crate::JournalAnchor;
+ use crate::SparseConfig;
+ use crate::cell_journal_codec::MAX_FRAME_BYTES;
+-use crate::cell_journal_codec::apply_record;
+ 
+ const MAX_QUERIES: usize = 64;
+ // Sum of original commit payloads and bounded numerical checkpoint encodings.
+@@ -193,7 +193,13 @@
+                 let before_revision = query
+                     .map(|(_, query)| owner.snapshot(&query.scope).map(|s| s.revision))
+                     .transpose()?;
+-                apply_record(payload, &self.specs, &mut owner)?;
++                apply_frame(
++                    self.genesis.as_ref(),
++                    anchor.sequence,
++                    payload,
++                    &self.specs,
++                    &mut owner,
++                )?;
+                 if let Some((index, query)) = query {
+                     if anchor != query.commit_frame_anchor {
+                         return Err(ReadFailure::Query(CellExecutionError::OperationConflict));
+diff --git a/codex-rs/hepta-neuron/src/cell_journal_readback.rs b/codex-rs/hepta-neuron/src/cell_journal_readback.rs
+--- a/codex-rs/hepta-neuron/src/cell_journal_readback.rs
++++ b/codex-rs/hepta-neuron/src/cell_journal_readback.rs
+@@ -48,7 +48,7 @@
+             .current()
+             .map_err(|_| CellExecutionError::OwnerUnavailable)?
+             .ok_or(CellExecutionError::AcknowledgedHistoryMissing)?;
+-        let replayed = replay_journal(&mut file, &header, &specs, max_records, Some(head))?;
++        let replayed = replay_journal(&mut file, &header, &specs, max_records, Some(head), None)?;
+         if !replayed.complete || replayed.head != Some(head) {
+             return Err(CellExecutionError::CommitUncertain);
+         }
+diff --git a/codex-rs/hepta-neuron/src/cell_owner.rs b/codex-rs/hepta-neuron/src/cell_owner.rs
+--- a/codex-rs/hepta-neuron/src/cell_owner.rs
++++ b/codex-rs/hepta-neuron/src/cell_owner.rs
+@@ -414,3 +414,28 @@
+         }
+     }
+ }
++
++impl<K: CellKernelV1> CellPartitionOwnerV1<K> {
++    // Only replay of the very first CJ04 frame can supply these seeds.
++    pub(crate) fn import_split_frame(
++        &mut self,
++        seeds: &[K::Checkpoint],
++    ) -> Result<(), CellExecutionError> {
++        if seeds.is_empty()
++            || seeds.len() != self.partitions.len()
++            || self.partitions.iter().any(|p| {
++                p.snapshot.revision != 0
++                    || p.snapshot.checkpoint.is_some()
++                    || p.pending.is_some()
++                    || !p.receipts.is_empty()
++            })
++        {
++            return Err(CellExecutionError::CommitConflict);
++        }
++        for (p, state) in self.partitions.iter_mut().zip(seeds) {
++            p.snapshot.checkpoint = Some(state.clone());
++            p.snapshot.revision = 1;
++        }
++        Ok(())
++    }
++}
+diff --git a/codex-rs/hepta-neuron/src/cell_population.rs b/codex-rs/hepta-neuron/src/cell_population.rs
+--- a/codex-rs/hepta-neuron/src/cell_population.rs
++++ b/codex-rs/hepta-neuron/src/cell_population.rs
+@@ -286,3 +286,93 @@
+ #[cfg(test)]
+ #[path = "cell_population_tests.rs"]
+ mod tests;
++
++impl<W: AnchorWitnessStore> CellPopulationRunV1<W, crate::TemporalTraceConfigV2> {
++    /// Prepare a shadow of the witnessed current source. No live cutover.
++    pub fn prepare_trace_split(
++        &self,
++        scope: &CellScopeV1,
++        operation: &StableId,
++        request: Digest32,
++        contract: Digest32,
++        targets: &[CellJournalPartitionV1<crate::TemporalTraceConfigV2>],
++        partitions: &[Vec<usize>],
++    ) -> Result<crate::PreparedTraceSplitV1, CellExecutionError> {
++        self.journal
++            .prepare_trace_split(scope, operation, request, contract, targets, partitions)
++    }
++
++    /// Use the original preparation only on an empty target or its exact partial prefix.
++    pub fn create_trace_split(
++        file: File,
++        witness: W,
++        specs: Vec<CellJournalPartitionV1<crate::TemporalTraceConfigV2>>,
++        max_records: usize,
++        prepared: &crate::PreparedTraceSplitV1,
++    ) -> Result<(Self, crate::TraceSplitReceiptV1), CellExecutionError> {
++        Self::open_split_inner(
++            file,
++            witness,
++            specs,
++            max_records,
++            prepared.identity(),
++            Some(prepared),
++        )
++    }
++
++    /// The original host must keep the split identity, definitions, log and witness.
++    /// The digest must not be accepted from the file being opened.
++    pub fn reopen_trace_split(
++        file: File,
++        witness: W,
++        specs: Vec<CellJournalPartitionV1<crate::TemporalTraceConfigV2>>,
++        max_records: usize,
++        identity: Digest32,
++    ) -> Result<(Self, crate::TraceSplitReceiptV1), CellExecutionError> {
++        Self::open_split_inner(file, witness, specs, max_records, identity, None)
++    }
++
++    fn open_split_inner(
++        file: File,
++        witness: W,
++        specs: Vec<CellJournalPartitionV1<crate::TemporalTraceConfigV2>>,
++        max_records: usize,
++        identity: Digest32,
++        prepared: Option<&crate::PreparedTraceSplitV1>,
++    ) -> Result<(Self, crate::TraceSplitReceiptV1), CellExecutionError> {
++        if !(2..=64).contains(&specs.len()) {
++            return Err(CellExecutionError::CapacityExceeded);
++        }
++        for spec in &specs {
++            spec.definition.semantic_digest()?;
++        }
++        let (journal, receipt) = CellOwnerJournalV1::open_trace_split(
++            file,
++            witness,
++            specs.clone(),
++            max_records,
++            identity,
++            prepared,
++        )?;
++        let versions = specs
++            .iter()
++            .map(|s| Ok((s.scope.cell_id.clone(), s.definition.semantic_digest()?)))
++            .collect::<Result<Vec<_>, CellExecutionError>>()?;
++        Ok((
++            Self {
++                specs,
++                versions,
++                journal,
++            },
++            receipt,
++        ))
++    }
++
++    pub fn trace_split_history(
++        &mut self,
++        queries: &[crate::CellHistoricalCheckpointQueryV1],
++    ) -> Result<crate::CellWitnessedHistoryV1<crate::TemporalTraceConfigV2>, CellExecutionError>
++    {
++        self.journal.witnessed_history(queries)
++    }
++}
+diff --git a/codex-rs/hepta-neuron/src/cell_temporal_v2_journal_tests.rs b/codex-rs/hepta-neuron/src/cell_temporal_v2_journal_tests.rs
+--- a/codex-rs/hepta-neuron/src/cell_temporal_v2_journal_tests.rs
++++ b/codex-rs/hepta-neuron/src/cell_temporal_v2_journal_tests.rs
+@@ -248,3 +248,6 @@
+ 
+ #[path = "cell_temporal_v2_mixed_tests.rs"]
+ mod mixed;
++
++#[path = "trace_split_tests.rs"]
++mod split_genesis;
+diff --git a/codex-rs/hepta-neuron/src/lib.rs b/codex-rs/hepta-neuron/src/lib.rs
+--- a/codex-rs/hepta-neuron/src/lib.rs
++++ b/codex-rs/hepta-neuron/src/lib.rs
+@@ -90,6 +90,8 @@
+ pub use cell_journal::CellOwnerJournalV1;
+ pub use cell_journal::CellWitnessedCheckpointV1;
+ pub use cell_journal::CellWitnessedHistoryV1;
++pub use cell_journal::PreparedTraceSplitV1;
++pub use cell_journal::TraceSplitReceiptV1;
+ pub use cell_kernel::CellCheckpointV1;
+ pub use cell_kernel::CellKernelFrontierV1;
+ pub use cell_kernel::CellKernelSignalV1;
+diff --git a/codex-rs/hepta-neuron/src/temporal_trace_v2.rs b/codex-rs/hepta-neuron/src/temporal_trace_v2.rs
+--- a/codex-rs/hepta-neuron/src/temporal_trace_v2.rs
++++ b/codex-rs/hepta-neuron/src/temporal_trace_v2.rs
+@@ -287,3 +287,61 @@
+ #[cfg(test)]
+ #[path = "temporal_trace_v2_tests.rs"]
+ mod tests;
++
++impl TemporalTraceCheckpointV2 {
++    pub(crate) fn split_objective(&self) -> Digest32 {
++        self.objective
++    }
++
++    // Invoked only after validating the pinned split record and partition bindings.
++    pub(crate) fn import_split(
++        definition: &crate::CellDefinitionV1<TemporalTraceConfigV2>,
++        scope: Digest32,
++        record: &crate::cell_journal::TraceSplitOrigin,
++        trace_q61: Vec<i128>,
++    ) -> Result<Self, CellExecutionError> {
++        let mut state = Self {
++            config: definition.native.digest()?,
++            scope,
++            objective: record.objective,
++            body: definition.bundle_digest,
++            predecessor: record.parent_checkpoint,
++            input: record.binding,
++            sequence: record.sequence,
++            monotonic_micros: record.time,
++            trace_q61,
++            digest: Digest32::ZERO,
++        };
++        state.digest = state.calculate_digest();
++        let sequence = state
++            .sequence
++            .checked_add(1)
++            .ok_or(CellExecutionError::CapacityExceeded)?;
++        let next = state
++            .monotonic_micros
++            .checked_add(1)
++            .filter(|n| *n < u64::MAX)
++            .ok_or(CellExecutionError::CapacityExceeded)?;
++        let cal = &definition.runtime.calibration;
++        if state.sequence == 0
++            || state.monotonic_micros == 0
++            || sequence < cal.valid_from_sequence
++            || sequence > cal.expires_after_sequence
++            || state.bounded_encoded_bytes() as u64
++                > definition.runtime.resource_envelope.checkpoint_bytes
++        {
++            return Err(CellExecutionError::InvalidDefinition);
++        }
++        definition.native.validate_frontier(
++            &CellKernelFrontierV1 {
++                scope,
++                objective: state.objective,
++                body: state.body,
++                sequence,
++                monotonic_micros: next,
++            },
++            Some(&state),
++        )?;
++        Ok(state)
++    }
++}
+diff --git a/codex-rs/hepta-neuron/src/trace_split.rs b/codex-rs/hepta-neuron/src/trace_split.rs
+new file mode 100644
+--- /dev/null
++++ b/codex-rs/hepta-neuron/src/trace_split.rs
+@@ -0,0 +1,348 @@
++//! Single atomic shadow split for homogeneous bare TemporalTrace V2 cohorts.
++//! The original authorization, artifact compatibility and clock epoch are host obligations.
++//! This does not fence the source, migrate an optimizer, publish routes or grant rights.
++use super::*;
++use crate::{
++    CellCheckpointV1, TemporalTraceCheckpointV2 as State, TemporalTraceConfigV2 as Kernel,
++};
++use std::collections::BTreeSet;
++type Spec = CellJournalPartitionV1<Kernel>;
++type E = CellExecutionError;
++const DOMAIN: &[u8] = b"hepta.cell.trace-q61.split.v1";
++const MAGIC4: &[u8; 8] = b"HPTACJ04";
++const LIMIT: usize = 64;
++
++pub(crate) struct TraceSplitOrigin {
++    pub(crate) parent_checkpoint: Digest32,
++    pub(crate) objective: Digest32,
++    pub(crate) sequence: u64,
++    pub(crate) time: u64,
++    pub(crate) binding: Digest32,
++}
++
++/// Immutable preparation, obtainable only from a committed source owner.
++pub struct PreparedTraceSplitV1 {
++    payload: Vec<u8>,
++    identity: Digest32,
++}
++
++impl PreparedTraceSplitV1 {
++    /// Persist this exact identity independently before attempting creation.
++    pub fn identity(&self) -> Digest32 {
++        self.identity
++    }
++}
++
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct TraceSplitReceiptV1 {
++    pub identity: Digest32,
++    pub genesis_anchor: JournalAnchor,
++    pub source_checkpoint: Digest32,
++    pub children: Vec<Digest32>,
++}
++
++fn ready(specs: &[Spec]) -> Result<(), E> {
++    if !(2..=LIMIT).contains(&specs.len()) {
++        return Err(E::CapacityExceeded);
++    }
++    let first = &specs[0].scope;
++    let mut ids = BTreeSet::new();
++    let mut sum = 0;
++    for s in specs {
++        s.definition.semantic_digest()?;
++        sum += s.definition.native.width;
++        if sum > 256
++            || s.scope.agent_id != first.agent_id
++            || s.scope.run_id != first.run_id
++            || s.scope.principal_digest != first.principal_digest
++            || !ids.insert(&s.scope.cell_id)
++            || s.scope.cell_id != s.definition.cell_id
++        {
++            return Err(E::ScopeMismatch);
++        }
++    }
++    initial_owner(specs)?;
++    Ok(())
++}
++
++fn child_header(identity: Digest32) -> Vec<u8> {
++    let mut h = MAGIC4.to_vec();
++    h.extend_from_slice(identity.as_array());
++    h
++}
++
++impl<W: AnchorWitnessStore> CellOwnerJournalV1<W, Kernel> {
++    /// Snapshot the original witnessed checkpoint. partitions[j] is the ordered
++    /// list of source coordinates for targets[j]. contract names a host-owned
++    /// migration decision. Its digest alone cannot authenticate the decision.
++    pub fn prepare_trace_split(
++        &self,
++        scope: &CellScopeV1,
++        operation: &StableId,
++        request: Digest32,
++        contract: Digest32,
++        targets: &[Spec],
++        partitions: &[Vec<usize>],
++    ) -> Result<PreparedTraceSplitV1, E> {
++        ready(targets)?;
++        if partitions.len() != targets.len() || contract.is_zero() {
++            return Err(E::InvalidInput);
++        }
++        let source = self.witnessed_checkpoint(scope, operation, request)?;
++        let snap = &source.partition_snapshot;
++        let cur = snap.checkpoint.as_ref().ok_or(E::CommitConflict)?;
++        let def = &self.specs[self.partition_index(scope)?].definition;
++        let parent = &def.native;
++        let mut payload = DOMAIN.to_vec();
++        for digest in [
++            Digest32::of_bytes(&header(targets)?),
++            cur.digest(),
++            cur.split_objective(),
++            scope.digest(),
++            snap.definition_digest,
++            def.bundle_digest,
++            parent.digest()?,
++            source.journal_header_digest,
++            source.shared_frame_anchor.checkpoint_digest,
++            source.receipt.operation_digest,
++            request,
++            contract,
++            snap.source_frontier,
++        ] {
++            if digest.is_zero() {
++                return Err(E::InvalidInput);
++            }
++            payload.extend_from_slice(digest.as_array());
++        }
++        for value in [
++            cur.sequence(),
++            cur.monotonic_micros(),
++            parent.width as u64,
++            source.shared_frame_anchor.sequence,
++            snap.writer_epoch,
++            snap.revision,
++            parent.generation.get(),
++            targets.len() as u64,
++        ] {
++            payload.extend_from_slice(&value.to_be_bytes());
++        }
++        for (s, map) in targets.iter().zip(partitions) {
++            let k = &s.definition.native;
++            if s.scope.agent_id != scope.agent_id
++                || s.scope.principal_digest != scope.principal_digest
++                || s.scope.cell_id == scope.cell_id
++                || s.source_frontier != snap.source_frontier
++                || k.time_constant_micros != parent.time_constant_micros
++                || k.normalization_digest != parent.normalization_digest
++                || s.definition.state_schema_digest != def.state_schema_digest
++                || parent.generation.get().checked_add(1) != Some(k.generation.get())
++                || map.len() != k.width
++            {
++                return Err(E::ScopeMismatch);
++            }
++            for &index in map {
++                let v = cur.trace_q61().get(index).ok_or(E::InvalidInput)?;
++                payload.push(index as u8);
++                payload.extend_from_slice(&v.to_be_bytes());
++            }
++        }
++        let identity = Digest32::of_bytes(&payload);
++        decode(&payload, identity, targets)?;
++        Ok(PreparedTraceSplitV1 { payload, identity })
++    }
++}
++
++struct Reader<'a>(&'a [u8]);
++impl Reader<'_> {
++    fn take<const N: usize>(&mut self) -> Result<[u8; N], E> {
++        let (a, b) = self.0.split_at_checked(N).ok_or(E::JournalCorrupt)?;
++        self.0 = b;
++        a.try_into().map_err(|_| E::JournalCorrupt)
++    }
++    fn digest(&mut self) -> Result<Digest32, E> {
++        let d = Digest32::from_array(self.take()?);
++        if d.is_zero() {
++            return Err(E::JournalCorrupt);
++        }
++        Ok(d)
++    }
++    fn number(&mut self) -> Result<u64, E> {
++        Ok(u64::from_be_bytes(self.take()?))
++    }
++}
++
++fn decode(
++    payload: &[u8],
++    identity: Digest32,
++    specs: &[Spec],
++) -> Result<(SplitFrame<Kernel>, TraceSplitReceiptV1), E> {
++    ready(specs)?;
++    if payload.len() > MAX_FRAME_BYTES
++        || identity.is_zero()
++        || Digest32::of_bytes(payload) != identity
++    {
++        return Err(E::JournalCorrupt);
++    }
++    let mut r = Reader(payload.strip_prefix(DOMAIN).ok_or(E::JournalCorrupt)?);
++    if r.digest()? != Digest32::of_bytes(&header(specs)?) {
++        return Err(E::ScopeMismatch);
++    }
++    let parent_checkpoint = r.digest()?;
++    let objective = r.digest()?;
++    let parent_scope = r.digest()?;
++    for _ in 0..8 {
++        r.digest()?;
++    }
++    let frontier = r.digest()?;
++    let o = TraceSplitOrigin {
++        parent_checkpoint,
++        objective,
++        sequence: r.number()?,
++        time: r.number()?,
++        binding: identity,
++    };
++    let width = r.number()?;
++    if !(2..=256).contains(&width) {
++        return Err(E::InvalidInput);
++    }
++    for _ in 0..3 {
++        if r.number()? == 0 {
++            return Err(E::JournalCorrupt);
++        }
++    }
++    let generation = r.number()?.checked_add(1).ok_or(E::InvalidInput)?;
++    if r.number()? != specs.len() as u64 {
++        return Err(E::ScopeMismatch);
++    }
++    let mut used = vec![false; width as usize];
++    let mut seeds = Vec::with_capacity(specs.len());
++    for spec in specs {
++        let d = &spec.definition;
++        if d.native.generation.get() != generation
++            || spec.source_frontier != frontier
++            || spec.scope.digest() == parent_scope
++        {
++            return Err(E::ScopeMismatch);
++        }
++        let mut trace = Vec::with_capacity(d.native.width);
++        for _ in 0..d.native.width {
++            let index = usize::from(r.take::<1>()?[0]);
++            let seen = used.get_mut(index).ok_or(E::InvalidInput)?;
++            if *seen {
++                return Err(E::InvalidInput);
++            }
++            *seen = true;
++            trace.push(i128::from_be_bytes(r.take()?));
++        }
++        seeds.push(State::import_split(d, spec.scope.digest(), &o, trace)?);
++    }
++    if !r.0.is_empty() || used.contains(&false) {
++        return Err(E::InvalidInput);
++    }
++    let receipt = TraceSplitReceiptV1 {
++        identity,
++        genesis_anchor: next_anchor(&child_header(identity), None, payload)?,
++        source_checkpoint: parent_checkpoint,
++        children: seeds.iter().map(CellCheckpointV1::digest).collect(),
++    };
++    Ok((
++        SplitFrame {
++            payload: payload.to_vec(),
++            seeds,
++        },
++        receipt,
++    ))
++}
++
++impl<W: AnchorWitnessStore> CellOwnerJournalV1<W, Kernel> {
++    pub(crate) fn open_trace_split(
++        file: File,
++        witness: W,
++        specs: Vec<Spec>,
++        max_records: usize,
++        identity: Digest32,
++        creating: Option<&PreparedTraceSplitV1>,
++    ) -> Result<(Self, TraceSplitReceiptV1), E> {
++        ready(&specs)?;
++        check_journal_limits(&specs, max_records)?;
++        if max_records < 4 || identity.is_zero() {
++            return Err(E::CapacityExceeded);
++        }
++        let header = child_header(identity);
++        let mut file = LockedFile::acquire(file).map_err(|_| E::OwnerUnavailable)?;
++        let mut length = file.metadata().map_err(|_| E::OwnerUnavailable)?.len();
++        if length > MAX_JOURNAL_BYTES {
++            return Err(E::JournalCorrupt);
++        }
++        let prior = witness.current().map_err(|_| E::OwnerUnavailable)?;
++        if let Some(prepared) = creating {
++            if prior.is_some() || prepared.identity != identity {
++                return Err(E::CommitConflict);
++            }
++            let data = &prepared.payload;
++            let (_, receipt) = decode(data, identity, &specs)?;
++            let mut durable = header.clone();
++            durable.extend_from_slice(&(data.len() as u32).to_be_bytes());
++            durable.extend_from_slice(data);
++            durable.extend_from_slice(receipt.genesis_anchor.checkpoint_digest.as_array());
++            // No existing target may be overwritten. Resume only the exact unwitnessed prefix.
++            if length > durable.len() as u64 {
++                return Err(E::CommitConflict);
++            }
++            file.rewind().map_err(|_| E::OwnerUnavailable)?;
++            let mut prefix = vec![0; length as usize];
++            file.read_exact(&mut prefix)
++                .map_err(|_| E::OwnerUnavailable)?;
++            let suffix = durable
++                .strip_prefix(prefix.as_slice())
++                .ok_or(E::CommitConflict)?;
++            file.write_all(suffix).map_err(|_| E::CommitUncertain)?;
++            file.sync_all().map_err(|_| E::CommitUncertain)?;
++            length = durable.len() as u64;
++        } else if prior.is_none() {
++            return Err(E::AcknowledgedHistoryMissing);
++        }
++        // Parse only the on-disk material, even during creation.
++        if length < (HEADER_BYTES + 36) as u64 {
++            return Err(E::JournalCorrupt);
++        }
++        file.rewind().map_err(|_| E::OwnerUnavailable)?;
++        let mut prefix = [0u8; HEADER_BYTES + 4];
++        file.read_exact(&mut prefix)
++            .map_err(|_| E::JournalCorrupt)?;
++        if prefix[..HEADER_BYTES] != header {
++            return Err(E::JournalCorrupt);
++        }
++        let size = u32::from_be_bytes(
++            prefix[HEADER_BYTES..]
++                .try_into()
++                .map_err(|_| E::JournalCorrupt)?,
++        ) as usize;
++        if !(1..=MAX_FRAME_BYTES).contains(&size) || (HEADER_BYTES + 36 + size) as u64 > length {
++            return Err(E::JournalCorrupt);
++        }
++        let mut data = vec![0; size];
++        file.read_exact(&mut data).map_err(|_| E::JournalCorrupt)?;
++        let (genesis, receipt) = decode(&data, identity, &specs)?;
++        let owner = initial_owner(&specs)?;
++        let mut journal = Self {
++            file,
++            witness,
++            specs,
++            owner,
++            header,
++            genesis: Some(genesis),
++            head: None,
++            max_records,
++            length: 0,
++            healthy: false,
++        };
++        journal.recover()?;
++        if journal.head.is_none()
++            || journal.witness.current().map_err(|_| E::OwnerUnavailable)? != journal.head
++        {
++            return Err(E::CommitUncertain);
++        }
++        Ok((journal, receipt))
++    }
++}
+diff --git a/codex-rs/hepta-neuron/src/trace_split_tests.rs b/codex-rs/hepta-neuron/src/trace_split_tests.rs
+new file mode 100644
+--- /dev/null
++++ b/codex-rs/hepta-neuron/src/trace_split_tests.rs
+@@ -0,0 +1,627 @@
++use super::super::super::FailOnce;
++use super::*;
++use codex_hepta_types::Generation;
++use pretty_assertions::assert_eq;
++use std::sync::{Arc, atomic::AtomicBool};
++type K = TemporalTraceConfigV2;
++type Spec = CellJournalPartitionV1<K>;
++type Pop = CellPopulationRunV1<FileAnchorWitnessStore, K>;
++
++#[derive(Default)]
++struct SplitModel {
++    calls: usize,
++    receipt: Option<NeuronFeatureReceiptV1>,
++    features: Vec<Vec<i64>>,
++}
++
++impl NeuronInferenceControlPort for SplitModel {
++    fn execute_feature(
++        &mut self,
++        request: &NeuronFeatureRequestV1,
++    ) -> Result<NeuronFeatureReceiptV1, NeuronModelError> {
++        self.calls += 1;
++        self.features.push(request.feature_vector_q24.clone());
++        let receipt = build_neuron_feature_receipt_v1(
++            request,
++            NeuronModelRuntimeTupleV1 {
++                model_id: request.model_id.clone(),
++                model_manifest_digest: d("manifest"),
++                weights_digest: request.weights_digest,
++                tokenizer_digest: d("tokenizer"),
++                preprocessor_digest: d("preprocessor"),
++                quantization_digest: d("quantization"),
++                runtime_digest: d("runtime"),
++                device_digest: d("device"),
++            },
++            NeuronFeatureObservationV1 {
++                encoder_digest: request.encoder_digest,
++                head_digest: request.head_digest,
++                drive_q24: request.feature_vector_q24.clone(),
++                prediction_q24: vec![0; request.expected_output_width],
++                queue_age_micros: 3,
++                latency_micros: 20,
++                observed_memory_bytes: 4096,
++                transient_allocation_bytes: 4096,
++                status: NeuronFeatureTerminalStatusV1::Succeeded,
++            },
++        )
++        .map_err(|_| NeuronModelError::Rejected)?;
++        self.receipt = Some(receipt.clone());
++        Ok(receipt)
++    }
++}
++
++struct Drive(Vec<i64>);
++impl CellInputEncoderV1<K> for Drive {
++    fn encode(
++        &self,
++        r: &CellEncodingRequestV1<'_, K>,
++    ) -> Result<CellEncodedInputV1, CellExecutionError> {
++        Ok(CellEncodedInputV1 {
++            encoder_digest: r.encoder_digest,
++            feature_vector_q24: self.0.clone(),
++            consumed_bytes: r.observation.len(),
++            truncated_bytes: 0,
++        })
++    }
++}
++
++fn make(name: &str, width: usize, generation: u64) -> Spec {
++    let mut spec = definition_v2();
++    spec.cell_id = id(name);
++    spec.bundle_digest = d(name);
++    spec.native.generation = checked(Generation::new(generation));
++    spec.native.width = width;
++    spec.runtime.state_width = width;
++    spec.runtime.input_feature_dimension = width;
++    spec.runtime.generation = spec.native.generation;
++    spec.runtime.calibration.generation = spec.native.generation;
++    spec.runtime.native_config_digest = checked(spec.native.digest());
++    let mut target = scope("run1");
++    target.cell_id = spec.cell_id.clone();
++    CellJournalPartitionV1 {
++        scope: target,
++        definition: spec,
++        source_frontier: d("frontier"),
++        writer_epoch: generation,
++    }
++}
++
++fn targets() -> Vec<Spec> {
++    vec![make("left", 2, 2), make("right", 2, 2)]
++}
++fn mapping() -> Vec<Vec<usize>> {
++    vec![vec![3, 0], vec![2, 1]]
++}
++
++fn req(s: &Spec, op: &str, time: u64) -> CellStepInputV1 {
++    let mut q = request(op, time, 1);
++    q.scope = s.scope.clone();
++    q
++}
++
++fn advance(pop: &mut Pop, s: &Spec, op: &str, time: u64, x: &[i64]) -> CellDecisionReceiptV1 {
++    let mut model = SplitModel::default();
++    let mut clock = time;
++    let result = checked(
++        pop.step(&Drive(x.to_vec()), &mut model, req(s, op, time), || {
++            clock += 1;
++            clock
++        }),
++    );
++    assert_eq!(model.calls, 1);
++    result
++}
++
++fn source(f: &Fixture) -> (Pop, Spec, CellDecisionReceiptV1) {
++    let s = make("source", 4, 1);
++    let mut p = checked(Pop::open_with_kernel(
++        f.file("src"),
++        f.witness(),
++        vec![s.clone()],
++        128,
++    ));
++    advance(&mut p, &s, "startup", 10, &[0, 0, 0, 0]);
++    let r = advance(&mut p, &s, "fraction", 20, &[1, -1, 2, -2]);
++    (p, s, r)
++}
++
++fn prepare(f: &Fixture) -> PreparedTraceSplitV1 {
++    let (p, s, r) = source(f);
++    checked(p.prepare_trace_split(
++        &s.scope,
++        &id("fraction"),
++        r.semantic_request_digest,
++        d("decision"),
++        &targets(),
++        &mapping(),
++    ))
++}
++
++fn create(f: &Fixture, g: &PreparedTraceSplitV1) -> (Pop, TraceSplitReceiptV1) {
++    checked(Pop::create_trace_split(
++        f.file("children"),
++        f.witness(),
++        targets(),
++        128,
++        g,
++    ))
++}
++
++fn reopen(f: &Fixture, identity: Digest32) -> (Pop, TraceSplitReceiptV1) {
++    checked(Pop::reopen_trace_split(
++        f.file("children"),
++        f.witness(),
++        targets(),
++        128,
++        identity,
++    ))
++}
++fn snapshot(p: &Pop, s: &Spec) -> TemporalTraceCheckpointV2 {
++    checked(p.snapshot(&s.scope))
++        .checkpoint
++        .unwrap_or_else(|| panic!("missing split state"))
++}
++
++#[test]
++fn projection_survives_reopen_step_history_and_receipt_replay() {
++    let f = Fixture::new();
++    let dest = Fixture::new();
++    let (mut p, s, r) = source(&f);
++    let specs = targets();
++    let masks = mapping();
++    let state = snapshot(&p, &s);
++    assert_eq!(state.sequence(), 2);
++    assert_eq!(state.trace_q24().collect::<Vec<_>>(), vec![0; 4]);
++    assert!(state.trace_q61().iter().all(|v| *v != 0));
++    let g = checked(p.prepare_trace_split(
++        &s.scope,
++        &id("fraction"),
++        r.semantic_request_digest,
++        d("decision"),
++        &specs,
++        &masks,
++    ));
++    let identity = g.identity();
++    let (initial, receipt) = create(&dest, &g);
++    assert_eq!(receipt.genesis_anchor.sequence, 1);
++    assert_eq!(receipt.source_checkpoint, state.digest());
++    let mut scatter = vec![0_i128; 4];
++    for (j, child) in specs.iter().enumerate() {
++        let c = snapshot(&initial, child);
++        assert_eq!(receipt.children[j], c.digest());
++        assert_eq!((c.sequence(), c.monotonic_micros()), (2, 20));
++        for (&v, &i) in c.trace_q61().iter().zip(&masks[j]) {
++            scatter[i] = v;
++        }
++    }
++    assert_eq!(scatter, state.trace_q61());
++    drop(initial);
++    drop(g);
++    let (mut pop, cold) = reopen(&dest, identity);
++    assert_eq!(cold, receipt);
++    let next = [-1, 1, 2, -2];
++    advance(&mut p, &s, "parent-next", 30, &next);
++    let expected = snapshot(&p, &s);
++    let mut saved = Vec::new();
++    let mut queries = Vec::new();
++    let mut decisions = Vec::new();
++    for (j, child) in specs.iter().enumerate() {
++        let op = if j == 0 { "left-step" } else { "right-step" };
++        let x = masks[j].iter().map(|&i| next[i]).collect::<Vec<_>>();
++        let a = advance(&mut pop, child, op, 30, &x);
++        assert_eq!(a.checkpoint_before, receipt.children[j]);
++        let c = snapshot(&pop, child);
++        assert_eq!((c.sequence(), c.monotonic_micros()), (3, 30));
++        assert_eq!(
++            c.trace_q61(),
++            masks[j]
++                .iter()
++                .map(|&i| expected.trace_q61()[i])
++                .collect::<Vec<_>>()
++        );
++        let v = checked(pop.witnessed_checkpoint(&child.scope, &id(op), a.semantic_request_digest));
++        queries.push(CellHistoricalCheckpointQueryV1 {
++            commit_frame_anchor: v.shared_frame_anchor,
++            scope: child.scope.clone(),
++            operation_id: id(op),
++            semantic_request_digest: a.semantic_request_digest,
++        });
++        saved.push(c);
++        decisions.push(a);
++    }
++    drop(pop);
++    let prior = checked(std::fs::read(dest.0.join("children")));
++    let (mut after, again) = reopen(&dest, identity);
++    assert_eq!(again, receipt);
++    let history = checked(after.trace_split_history(&queries));
++    for (j, child) in specs.iter().enumerate() {
++        let op = if j == 0 { "left-step" } else { "right-step" };
++        assert_eq!(snapshot(&after, child), saved[j]);
++        assert_eq!(
++            history.checkpoints[j]
++                .partition_snapshot
++                .checkpoint
++                .as_ref(),
++            Some(&saved[j])
++        );
++        let mut idle = SplitModel::default();
++        let replay = checked(after.step(&Drive(vec![]), &mut idle, req(child, op, 30), || 80));
++        assert_eq!(replay, decisions[j]);
++        assert_eq!(idle.calls, 0);
++    }
++    assert_eq!(prior, checked(std::fs::read(dest.0.join("children"))));
++    println!(
++        "split: source {:?} next {:?}, children {:?} {:?}",
++        state.trace_q61(),
++        expected.trace_q61(),
++        saved[0].trace_q61(),
++        saved[1].trace_q61()
++    );
++}
++
++#[test]
++fn partition_admission_preserves_source_and_declines_stale_operations() {
++    let f = Fixture::new();
++    let (mut p, s, r) = source(&f);
++    let before = checked(std::fs::read(f.0.join("src")));
++    let prior = snapshot(&p, &s);
++    let bad = |t: &[Spec], maps: &[Vec<usize>]| {
++        assert!(
++            p.prepare_trace_split(
++                &s.scope,
++                &id("fraction"),
++                r.semantic_request_digest,
++                d("decision"),
++                t,
++                maps
++            )
++            .is_err()
++        );
++    };
++    for maps in [
++        vec![vec![0, 1], vec![0, 3]],
++        vec![vec![0, 1], vec![2, 4]],
++        vec![vec![0, 1]],
++        vec![vec![0, 1], vec![]],
++        vec![vec![1, 0], vec![3, usize::MAX]],
++    ] {
++        bad(&targets(), &maps);
++    }
++    bad(&[], &[]);
++    bad(&[make("a", 4, 2)], &[vec![0, 1, 2, 3]]);
++    bad(&[make("same", 2, 2), make("same", 2, 2)], &mapping());
++    bad(&[make("left", 2, 4), make("right", 2, 2)], &mapping());
++    bad(&[make("source", 2, 2), make("right", 2, 2)], &mapping());
++    for n in 0..10 {
++        let mut t = targets();
++        let left = &mut t[0];
++        match n {
++            0 => left.scope.agent_id = id("other-agent"),
++            1 => left.scope.principal_digest = d("wrong-principal"),
++            2 => left.source_frontier = d("other-frontier"),
++            3 => left.definition.native.time_constant_micros = 7,
++            4 => {
++                left.definition.native.normalization_digest = d("other-normalization");
++                left.definition.runtime.normalization_digest = d("other-normalization");
++            }
++            5 => left.definition.state_schema_digest = d("other-schema"),
++            6 => left.definition.candidates[0].activation_index = 2,
++            7 => left.writer_epoch = 0,
++            8 => left.definition.runtime.calibration.expires_after_sequence = 2,
++            _ => left.definition.runtime.resource_envelope.checkpoint_bytes = 64,
++        }
++        left.definition.runtime.native_config_digest = checked(left.definition.native.digest());
++        bad(&t, &mapping());
++    }
++    for (op, hash, contract) in [
++        ("wrong", r.semantic_request_digest, d("decision")),
++        ("fraction", d("wrong"), d("decision")),
++        ("fraction", r.semantic_request_digest, Digest32::ZERO),
++    ] {
++        assert!(
++            p.prepare_trace_split(&s.scope, &id(op), hash, contract, &targets(), &mapping())
++                .is_err()
++        );
++    }
++    assert_eq!(prior, snapshot(&p, &s));
++    assert_eq!(before, checked(std::fs::read(f.0.join("src"))));
++    advance(&mut p, &s, "move", 31, &[0, 0, 0, 0]);
++    assert!(
++        p.prepare_trace_split(
++            &s.scope,
++            &id("fraction"),
++            r.semantic_request_digest,
++            d("decision"),
++            &targets(),
++            &mapping()
++        )
++        .is_err()
++    );
++}
++
++#[test]
++fn split_version_does_not_open_as_empty_legacy_or_with_substituted_fields() {
++    let origin = Fixture::new();
++    let g = prepare(&origin);
++    let dest = Fixture::new();
++    let identity = g.identity();
++    let (mut p, receipt) = create(&dest, &g);
++    let before = checked(std::fs::read(dest.0.join("children")));
++    let t = targets();
++    let c = snapshot(&p, &t[0]);
++    for i in 0..3 {
++        let mut q = req(&t[0], "bad", 30);
++        if i == 0 {
++            q.monotonic_micros = 20;
++        } else if i == 1 {
++            q.objective_digest = d("wrong");
++        } else {
++            q.source_frontier = d("wrong");
++        }
++        let mut model = SplitModel::default();
++        assert!(p.step(&Drive(vec![0, 1]), &mut model, q, || 31).is_err());
++        assert_eq!(model.calls, 0);
++    }
++    assert_eq!(snapshot(&p, &t[0]), c);
++    assert!(
++        p.witnessed_checkpoint(&t[0].scope, &id("no-decision"), d("absent"))
++            .is_err()
++    );
++    drop(p);
++    assert!(
++        Pop::create_trace_split(dest.file("children"), dest.witness(), targets(), 128, &g).is_err()
++    );
++    assert!(Pop::open_with_kernel(dest.file("children"), dest.witness(), targets(), 128).is_err());
++    assert!(
++        Pop::reopen_trace_split(
++            dest.file("children"),
++            dest.witness(),
++            targets(),
++            128,
++            d("another")
++        )
++        .is_err()
++    );
++    let mut swapped = targets();
++    swapped.swap(0, 1);
++    assert!(
++        Pop::reopen_trace_split(
++            dest.file("children"),
++            dest.witness(),
++            swapped,
++            128,
++            identity
++        )
++        .is_err()
++    );
++    let mut replaced = targets();
++    replaced[1].definition.bundle_digest = d("another-bundle");
++    assert!(
++        Pop::reopen_trace_split(
++            dest.file("children"),
++            dest.witness(),
++            replaced,
++            128,
++            identity
++        )
++        .is_err()
++    );
++    assert_eq!(before, checked(std::fs::read(dest.0.join("children"))));
++    let fresh = Fixture::new();
++    assert!(
++        Pop::create_trace_split(fresh.file("children"), fresh.witness(), targets(), 3, &g).is_err()
++    );
++    assert!(checked(std::fs::read(fresh.0.join("children"))).is_empty());
++    let (_, again) = reopen(&dest, identity);
++    assert_eq!(receipt, again);
++}
++
++#[test]
++fn witnessed_first_frame_cannot_be_discarded_or_repaired_before_anchor_validation() {
++    let origin = Fixture::new();
++    let g = prepare(&origin);
++    let dest = Fixture::new();
++    let (p, receipt) = create(&dest, &g);
++    drop(p);
++    let path = dest.0.join("children");
++    let original = checked(std::fs::read(&path));
++    let bare = Fixture::new();
++    checked(std::fs::write(bare.0.join("children"), &original));
++    assert!(
++        Pop::reopen_trace_split(
++            bare.file("children"),
++            bare.witness(),
++            targets(),
++            128,
++            g.identity()
++        )
++        .is_err()
++    );
++    for i in 0..original.len() {
++        checked(std::fs::write(&path, &original[..i]));
++        assert!(
++            Pop::reopen_trace_split(
++                dest.file("children"),
++                dest.witness(),
++                targets(),
++                128,
++                g.identity()
++            )
++            .is_err()
++        );
++        assert_eq!(checked(std::fs::read(&path)), &original[..i]);
++        let mut corrupt = original.clone();
++        corrupt[i] ^= 1;
++        checked(std::fs::write(&path, &corrupt));
++        assert!(
++            Pop::reopen_trace_split(
++                dest.file("children"),
++                dest.witness(),
++                targets(),
++                128,
++                g.identity()
++            )
++            .is_err()
++        );
++        assert_eq!(checked(std::fs::read(&path)), corrupt);
++    }
++    let mut tail = original.clone();
++    tail.extend_from_slice(&[0, 0, 1]);
++    checked(std::fs::write(&path, tail));
++    let (_, seen) = reopen(&dest, g.identity());
++    assert_eq!(receipt, seen);
++    assert_eq!(checked(std::fs::read(&path)), original);
++    println!(
++        "CJ04 frame and header: {} prefixes refused, {} single-byte corruptions refused",
++        original.len(),
++        original.len()
++    );
++}
++
++#[test]
++fn authorized_exact_prefix_retry_and_failed_first_witness() {
++    let origin = Fixture::new();
++    let g = prepare(&origin);
++    let dest = Fixture::new();
++    let (p, receipt) = create(&dest, &g);
++    drop(p);
++    let bytes = checked(std::fs::read(dest.0.join("children")));
++    for i in [
++        1,
++        7,
++        8,
++        39,
++        40,
++        41,
++        44,
++        45,
++        128,
++        bytes.len() - 33,
++        bytes.len() - 32,
++        bytes.len() - 1,
++        bytes.len(),
++    ] {
++        let f = Fixture::new();
++        checked(std::fs::write(f.0.join("children"), &bytes[..i]));
++        let (p, r) = create(&f, &g);
++        assert_eq!(r, receipt);
++        assert_eq!(checked(std::fs::read(f.0.join("children"))), bytes);
++        drop(p);
++    }
++    let f = Fixture::new();
++    checked(std::fs::write(f.0.join("children"), b"unrelated"));
++    assert!(Pop::create_trace_split(f.file("children"), f.witness(), targets(), 128, &g).is_err());
++    assert_eq!(checked(std::fs::read(f.0.join("children"))), b"unrelated");
++    let w = Fixture::new();
++    let witness = FailOnce {
++        inner: w.witness(),
++        fail: Arc::new(AtomicBool::new(true)),
++    };
++    assert!(matches!(
++        CellPopulationRunV1::create_trace_split(w.file("children"), witness, targets(), 128, &g),
++        Err(CellExecutionError::CommitUncertain)
++    ));
++    assert!(
++        Pop::reopen_trace_split(
++            w.file("children"),
++            w.witness(),
++            targets(),
++            128,
++            g.identity()
++        )
++        .is_err()
++    );
++    let (p, r) = create(&w, &g);
++    assert_eq!(receipt, r);
++    assert_eq!(checked(std::fs::read(w.0.join("children"))), bytes);
++    drop(p);
++    assert_eq!(reopen(&w, g.identity()).1, receipt);
++}
++
++#[test]
++fn actual_child_process_reopens_from_disk_and_advances() {
++    use std::io::{Read, Write};
++    use std::process::{Command, Stdio};
++    // The subprocess gets only a 32-byte pin and its own current directory.
++    // It does not receive the preparation, the original journal or its owner.
++    const KEY: &str = "HEPTA_CJ04_TEST_FORK";
++    if std::env::var_os(KEY).is_some() {
++        let mut bytes = [0; 32];
++        checked(std::io::stdin().read_exact(&mut bytes));
++        let identity = Digest32::from_array(bytes);
++        let specs = targets();
++        let existing = || {
++            checked(
++                std::fs::OpenOptions::new()
++                    .read(true)
++                    .write(true)
++                    .open("children"),
++            )
++        };
++        let witness = checked(FileAnchorWitnessStore::open(
++            checked(
++                std::fs::OpenOptions::new()
++                    .read(true)
++                    .write(true)
++                    .open("witness"),
++            ),
++            JournalScope {
++                scope_digest: d("cell-owner-journal"),
++                objective_digest: d("journal-owner"),
++            },
++            checked(Generation::new(1)),
++            64,
++        ));
++        let (mut run, g) = checked(Pop::reopen_trace_split(
++            existing(),
++            witness,
++            specs.clone(),
++            128,
++            identity,
++        ));
++        assert_eq!(g.identity, identity);
++        assert_eq!(snapshot(&run, &specs[0]).sequence(), 2);
++        advance(&mut run, &specs[0], "external-child", 30, &[-2, -1]);
++        assert_eq!(snapshot(&run, &specs[0]).sequence(), 3);
++        return;
++    }
++    let source = Fixture::new();
++    let child = Fixture::new();
++    let g = prepare(&source);
++    let expected = g.identity();
++    drop(create(&child, &g));
++    drop(g);
++    drop(source);
++    let mut fork = checked(
++        Command::new(checked(std::env::current_exe()))
++            .args([
++                "actual_child_process_reopens_from_disk_and_advances",
++                "--test-threads=1",
++            ])
++            .current_dir(&child.0)
++            .env(KEY, "read")
++            .stdin(Stdio::piped())
++            .stdout(Stdio::piped())
++            .stderr(Stdio::piped())
++            .spawn(),
++    );
++    let mut stream = fork.stdin.take().unwrap_or_else(|| panic!("child stdin"));
++    checked(stream.write_all(expected.as_array()));
++    drop(stream);
++    let out = checked(fork.wait_with_output());
++    assert!(
++        out.status.success(),
++        "{} {}",
++        String::from_utf8_lossy(&out.stdout),
++        String::from_utf8_lossy(&out.stderr)
++    );
++    let (final_run, receipt) = reopen(&child, expected);
++    let kids = targets();
++    let l = snapshot(&final_run, &kids[0]);
++    let r = snapshot(&final_run, &kids[1]);
++    assert_eq!((l.sequence(), r.sequence()), (3, 2));
++    assert_eq!((l.monotonic_micros(), r.monotonic_micros()), (30, 20));
++    assert_ne!(l.digest(), receipt.children[0]);
++    assert_eq!(r.digest(), receipt.children[1]);
++}

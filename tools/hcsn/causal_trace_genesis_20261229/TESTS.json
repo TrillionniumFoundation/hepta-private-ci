@@ -1,0 +1,28 @@
+{
+  "suite": "codex-hepta-neuron --lib",
+  "elapsed_s": 189.28598576801596,
+  "exit": 0,
+  "output_sha256": "8f76270f1df212797db364fc3769cf7b9d34afffa2ea4faba8b1315a1c84f02e",
+  "source_git_tree": "1019973e2a70002f959f5b36ee25a21479a66a21",
+  "tested_tree": "307853f30fc2a1502135d67ed8ef2d2057c3a109",
+  "new_tests": [
+    "test cell_journal::tests::temporal::v2::split_genesis::actual_child_process_reopens_from_disk_and_advances ... ok",
+    "test cell_journal::tests::temporal::v2::split_genesis::authorized_exact_prefix_retry_and_failed_first_witness ... ok",
+    "test cell_journal::tests::temporal::v2::split_genesis::partition_admission_preserves_source_and_declines_stale_operations ... ok",
+    "test cell_journal::tests::temporal::v2::split_genesis::projection_survives_reopen_step_history_and_receipt_replay ... split: source [15, -15, 31, -31] next [0, 0, 62, -62], children [-62, 0] [62, 0]",
+    "test cell_journal::tests::temporal::v2::split_genesis::split_version_does_not_open_as_empty_legacy_or_with_substituted_fields ... ok",
+    "test cell_journal::tests::temporal::v2::split_genesis::witnessed_first_frame_cannot_be_discarded_or_repaired_before_anchor_validation ... CJ04 frame and header: 653 prefixes refused, 653 single-byte corruptions refused"
+  ],
+  "outcomes": [
+    "test cell_journal::tests::temporal::v2::split_genesis::actual_child_process_reopens_from_disk_and_advances ... ok",
+    "test cell_journal::tests::temporal::v2::split_genesis::authorized_exact_prefix_retry_and_failed_first_witness ... ok",
+    "test cell_journal::tests::temporal::v2::split_genesis::partition_admission_preserves_source_and_declines_stale_operations ... ok",
+    "test cell_journal::tests::temporal::v2::split_genesis::projection_survives_reopen_step_history_and_receipt_replay ... split: source [15, -15, 31, -31] next [0, 0, 62, -62], children [-62, 0] [62, 0]",
+    "test cell_journal::tests::temporal::v2::split_genesis::split_version_does_not_open_as_empty_legacy_or_with_substituted_fields ... ok",
+    "test cell_journal::tests::temporal::v2::split_genesis::witnessed_first_frame_cannot_be_discarded_or_repaired_before_anchor_validation ... CJ04 frame and header: 653 prefixes refused, 653 single-byte corruptions refused",
+    "test result: ok. 355 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 145.79s"
+  ],
+  "passed": 355,
+  "warnings": [],
+  "compiler": "rustc 1.96.0 (ac68faa20 2026-05-25)"
+}
