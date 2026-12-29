@@ -1,0 +1,107 @@
+{
+  "schema": "hepta.initial-state-media.source-freeze.v1",
+  "status": "SOURCE_ONLY_UNRUN",
+  "entrypoint": "experiments.multimodal_output_portfolio.initial_state_media_v1.qualify",
+  "source_files": [
+    {
+      "path": "experiments/multimodal_output_portfolio/initial_state_media_v1/__init__.py",
+      "bytes": 75,
+      "sha256": "2a5a5e1ce81460c98ca80ddc5553f15d90b0e13eb400d6201006b0fbfa4b6477"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/initial_state_media_v1/canonical_media.py",
+      "bytes": 4807,
+      "sha256": "bf5381aa32bb8d11716a19ad299e4a20efb23a6667c1a613f08d2180258000a9"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/initial_state_media_v1/evidence.py",
+      "bytes": 3749,
+      "sha256": "987ec78553ae73fa040c7cf2c02d9b278197f65a4044688060834e15e0e00a0f"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/initial_state_media_v1/model_bridge.py",
+      "bytes": 6038,
+      "sha256": "79b9b2fecb29ad36961c3c34393e5f0332e2aa163688ad8a79b88e4f042ce889"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/initial_state_media_v1/qualify.py",
+      "bytes": 13863,
+      "sha256": "0b4bcd3961981aa0918cd69bdd4a144d856e323276f4c84b05047278a626cd90"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/initial_state_hcsn_20261228/model.py",
+      "bytes": 7481,
+      "sha256": "524ca1199a8e190e3b02030d2f411d7ac315d85baa948c441400adb0de0a32fb"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/neural_media_online_v1/neural_media_codecs.py",
+      "bytes": 7793,
+      "sha256": "434853f1eee07fc0e66006516c7370045c3c4de9a62600c099bacefb773e744f"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/neural_media_online_v1/neural_media_model.py",
+      "bytes": 9560,
+      "sha256": "54501976bc57e7fa046dc2f57297f57abee4628d1e1d06222a467f1fe04df48c"
+    },
+    {
+      "path": "tools/hcsn/direct_stem_20261227/upstream/model.py",
+      "bytes": 12653,
+      "sha256": "ae37b71c544e7159ed83d7cf728e53e60badd4c351184ad3b82fc3fbbe52cb26"
+    },
+    {
+      "path": "tools/hcsn/direct_stem_20261227/upstream/config.py",
+      "bytes": 4854,
+      "sha256": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e"
+    }
+  ],
+  "original_audit": {
+    "blob": "13dfd5da2a2f6c5a726230b7a59401ba43602ca4",
+    "bytes": 1739556,
+    "sha256": "e36f9e2154e55f6528c277e5e028f00cfab7515dc13136ad5de98633092a82ea"
+  },
+  "expected": {
+    "cases": 9,
+    "checks": 122,
+    "portfolio_initializations": 1,
+    "media_initializations": 1,
+    "media_seed_initializations": 1,
+    "projection_initializations": 1,
+    "encode": 2,
+    "refine": 4,
+    "projection": 2,
+    "head": 8,
+    "backward_attempts": 1,
+    "optimizer": 0,
+    "codec_emit_attempts": 14,
+    "codec_decode_attempts": 18,
+    "codec_decode_completions": 15
+  },
+  "limits": {
+    "checks": 256,
+    "source_files": 10,
+    "h_seconds": 180,
+    "child_seconds": 165,
+    "internal_seconds": 120,
+    "memory_max_bytes": 2147483648,
+    "cpu_quota_percent": 200,
+    "nice": 15,
+    "result_acceptance_bytes": 2097152,
+    "outer_result_capture_bytes": 4194304
+  },
+  "objective": {
+    "kind": "declared-single-common-flow-continuous-proposal",
+    "terminal": "(mean(q)+min(q))/2 - 1 - 19/64",
+    "E": "2",
+    "serialized_derivative": false,
+    "dynamic_policy_advantage": false
+  },
+  "execution_counts": {
+    "imports": 0,
+    "model_initializations": 0,
+    "forwards": 0,
+    "backwards": 0,
+    "codec_entries": 0,
+    "H": 0,
+    "ast_only_files": 5
+  }
+}
