@@ -1,0 +1,212 @@
+{
+ "program": "fba272876e03225e2da129e629b27d165a42a638addeaaec018edfa420ab64e5",
+ "first": [
+  {
+   "rc": 0,
+   "provider": "kaggle",
+   "utc": "2026-12-29T10:45:37.467665+00:00",
+   "keys": [
+    "ok",
+    "result"
+   ],
+   "flags": [
+    [
+     "ready",
+     false
+    ],
+    [
+     "ready",
+     false
+    ],
+    [
+     "ready",
+     false
+    ]
+   ]
+  },
+  {
+   "rc": 0,
+   "provider": "colab",
+   "utc": "2026-12-29T10:46:03.024111+00:00",
+   "keys": [
+    "ok",
+    "result"
+   ],
+   "flags": [
+    [
+     "ready",
+     true
+    ],
+    [
+     "eligible",
+     true
+    ],
+    [
+     "ready",
+     true
+    ],
+    [
+     "eligible",
+     true
+    ],
+    [
+     "ready",
+     true
+    ],
+    [
+     "eligible",
+     true
+    ]
+   ]
+  }
+ ],
+ "prior": [
+  {
+   "command": "plan",
+   "exit": 2,
+   "utc": "2026-12-29T10:47:59.869089+00:00",
+   "code": "COLAB_PROFILE_WALL_LIMIT_EXCEEDED"
+  },
+  {
+   "command": "plan",
+   "exit": 0,
+   "utc": "2026-12-29T10:48:54.600345+00:00",
+   "provider": "colab",
+   "digest": "a8b04648c993c219fcfb1607b45a979c6eb4c512ed89ab83b4b7cc0d134385f5",
+   "state": "PLANNED"
+  },
+  {
+   "command": "inspect",
+   "exit": 0,
+   "utc": "2026-12-29T10:56:28.974449+00:00",
+   "provider": "colab",
+   "digest": "a8b04648c993c219fcfb1607b45a979c6eb4c512ed89ab83b4b7cc0d134385f5",
+   "state": "PLANNED"
+  },
+  {
+   "command": "execute",
+   "exit": 0,
+   "utc": "2026-12-29T11:02:18.112626+00:00",
+   "provider": "colab",
+   "digest": "a8b04648c993c219fcfb1607b45a979c6eb4c512ed89ab83b4b7cc0d134385f5",
+   "state": "REJECTED",
+   "success": false,
+   "code": "COLAB_RUNTIME_NOT_TASK_OWNED"
+  }
+ ],
+ "recheck": [
+  {
+   "rc": 0,
+   "provider": "kaggle",
+   "utc": "2026-12-29T11:05:05.023018+00:00",
+   "keys": [
+    "ok",
+    "result"
+   ],
+   "flags": [
+    [
+     "ready",
+     false
+    ],
+    [
+     "ready",
+     false
+    ],
+    [
+     "ready",
+     false
+    ]
+   ]
+  },
+  {
+   "rc": 0,
+   "provider": "colab",
+   "utc": "2026-12-29T11:05:21.923725+00:00",
+   "keys": [
+    "ok",
+    "result"
+   ],
+   "flags": [
+    [
+     "ready",
+     true
+    ],
+    [
+     "eligible",
+     true
+    ],
+    [
+     "ready",
+     true
+    ],
+    [
+     "eligible",
+     true
+    ],
+    [
+     "ready",
+     true
+    ],
+    [
+     "eligible",
+     true
+    ]
+   ]
+  }
+ ],
+ "phases": [
+  {
+   "command": "plan",
+   "exit": 0,
+   "utc": "2026-12-29T11:06:25.438658+00:00",
+   "provider": "colab",
+   "digest": "a8b04648c993c219fcfb1607b45a979c6eb4c512ed89ab83b4b7cc0d134385f5",
+   "state": "PLANNED"
+  },
+  {
+   "command": "execute",
+   "exit": 0,
+   "utc": "2026-12-29T11:11:25.026469+00:00",
+   "provider": "colab",
+   "digest": "a8b04648c993c219fcfb1607b45a979c6eb4c512ed89ab83b4b7cc0d134385f5",
+   "state": "REMOTE_TERMINAL",
+   "success": true,
+   "artifact": {
+    "sha256": "d3356e94403f75285a5bd294485ee9544451ee289e239931a1afce9553344cf7",
+    "size": 5440
+   }
+  },
+  {
+   "command": "collect",
+   "exit": 0,
+   "utc": "2026-12-29T11:12:48.245635+00:00",
+   "provider": "colab",
+   "digest": "a8b04648c993c219fcfb1607b45a979c6eb4c512ed89ab83b4b7cc0d134385f5",
+   "state": "COLLECTED",
+   "success": true,
+   "artifact": {
+    "sha256": "d3356e94403f75285a5bd294485ee9544451ee289e239931a1afce9553344cf7",
+    "size": 5440
+   },
+   "outputs": [
+    "d3356e94403f75285a5bd294485ee9544451ee289e239931a1afce9553344cf7"
+   ]
+  },
+  {
+   "command": "inspect",
+   "exit": 0,
+   "utc": "2026-12-29T11:13:51.533881+00:00",
+   "provider": "colab",
+   "digest": "a8b04648c993c219fcfb1607b45a979c6eb4c512ed89ab83b4b7cc0d134385f5",
+   "state": "COLLECTED",
+   "success": true,
+   "artifact": {
+    "sha256": "d3356e94403f75285a5bd294485ee9544451ee289e239931a1afce9553344cf7",
+    "size": 5440
+   },
+   "outputs": [
+    "d3356e94403f75285a5bd294485ee9544451ee289e239931a1afce9553344cf7"
+   ]
+  }
+ ]
+}
