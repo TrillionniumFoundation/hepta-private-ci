@@ -1,0 +1,114 @@
+{
+  "source": "f1d909834e745c108decd620b68bb8ffc75f3595a1adf937ab897572c8914425",
+  "tests": {
+    "SMALL": {
+      "size": "0.1B",
+      "real_forwards": 4,
+      "workers": 1,
+      "committed_reads": 28,
+      "replays": 28,
+      "shared_readbacks": 28,
+      "negative_ipc_probes": 16,
+      "crossed_open_rejections": 2,
+      "equal_to_archived_frames": {
+        "scores": 0,
+        "prediction": 2,
+        "forecast": 1,
+        "state": 0,
+        "hidden": 0,
+        "before": 1,
+        "after": 0
+      },
+      "worker_forward_micros": [
+        381073,
+        157600,
+        134798,
+        139112
+      ],
+      "worker_service_micros": [
+        4028677,
+        157602,
+        1320564,
+        139113
+      ],
+      "worker_max_hwm_bytes": 449912832,
+      "activation": false,
+      "measured_seconds": 6.189,
+      "job_seconds_including_build": 46.109
+    },
+    "HALF": {
+      "size": "0.5B",
+      "real_forwards": 4,
+      "workers": 1,
+      "committed_reads": 28,
+      "replays": 28,
+      "shared_readbacks": 28,
+      "negative_ipc_probes": 16,
+      "crossed_open_rejections": 2,
+      "equal_to_archived_frames": {
+        "scores": 0,
+        "prediction": 1,
+        "forecast": 0,
+        "state": 0,
+        "hidden": 0,
+        "before": 1,
+        "after": 0
+      },
+      "worker_forward_micros": [
+        632673,
+        637302,
+        621750,
+        626480
+      ],
+      "worker_service_micros": [
+        33034869,
+        637303,
+        6616996,
+        626481
+      ],
+      "worker_max_hwm_bytes": 2094301184,
+      "activation": false,
+      "measured_seconds": 41.66,
+      "job_seconds_including_build": 80.748
+    },
+    "ONE": {
+      "size": "1B",
+      "real_forwards": 4,
+      "workers": 1,
+      "committed_reads": 28,
+      "replays": 28,
+      "shared_readbacks": 28,
+      "negative_ipc_probes": 16,
+      "crossed_open_rejections": 2,
+      "equal_to_archived_frames": {
+        "scores": 0,
+        "prediction": 2,
+        "forecast": 2,
+        "state": 0,
+        "hidden": 0,
+        "before": 1,
+        "after": 0
+      },
+      "worker_forward_micros": [
+        1221705,
+        1210932,
+        1223667,
+        1236673
+      ],
+      "worker_service_micros": [
+        57918790,
+        1210933,
+        13406069,
+        1236673
+      ],
+      "worker_max_hwm_bytes": 4087414784,
+      "activation": false,
+      "measured_seconds": 74.8,
+      "job_seconds_including_build": 122.529
+    }
+  },
+  "total_real_forwards": 12,
+  "production": false,
+  "persistence_test": false,
+  "quality_gain": false
+}
