@@ -1,0 +1,101 @@
+{
+  "cold_queue_cap": 1048576,
+  "committed_gap_same_successful_stages": [
+    -7,
+    31
+  ],
+  "max_source_key_bytes": 4128,
+  "max_source_lag_at_16KiB_intermediate_cut": 120,
+  "mixed_charge_witnesses": [
+    {
+      "A_flushes_if_completed": [
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "A_minus_B": 31,
+      "B_flushes_if_completed": [
+        9,
+        31
+      ],
+      "abstract_first_eight": 126000,
+      "frontier_A": 40,
+      "frontier_B": 9,
+      "other_charge": 26400,
+      "processed": 40,
+      "remaining_words": 32
+    },
+    {
+      "A_flushes_if_completed": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        7
+      ],
+      "A_minus_B": -7,
+      "B_flushes_if_completed": [
+        15,
+        32
+      ],
+      "abstract_first_eight": 105600,
+      "frontier_A": 40,
+      "frontier_B": 47,
+      "other_charge": 26400,
+      "processed": 47,
+      "remaining_words": 39
+    }
+  ],
+  "quantities": "bytes, rows and complete words",
+  "quota": {
+    "all_first_choices": 262336,
+    "length_budget_states": 8385,
+    "local_cases": 4128
+  },
+  "scope": "arithmetic and finite states only",
+  "source_header_excluded_bound": 2101280,
+  "source_progress_comparisons": 8220,
+  "source_threshold_examples": 9,
+  "uniform_fast_path_expected_writer_batches": [
+    {
+      "n": 65,
+      "new_source": 2,
+      "new_words": 3,
+      "old_source": 9,
+      "old_words": 9
+    },
+    {
+      "n": 128,
+      "new_source": 2,
+      "new_words": 4,
+      "old_source": 17,
+      "old_words": 16
+    }
+  ],
+  "windows": {
+    "8": {
+      "flushes_for_128_small_words": 16,
+      "logical_charge_bound": 1051648,
+      "max_pending_after_return": 7,
+      "max_uniform_lag": 0,
+      "rows_per_table": 48
+    },
+    "16": {
+      "flushes_for_128_small_words": 8,
+      "logical_charge_bound": 1054720,
+      "max_pending_after_return": 15,
+      "max_uniform_lag": 8,
+      "rows_per_table": 96
+    },
+    "32": {
+      "flushes_for_128_small_words": 4,
+      "logical_charge_bound": 1060864,
+      "max_pending_after_return": 31,
+      "max_uniform_lag": 24,
+      "rows_per_table": 192
+    }
+  }
+}

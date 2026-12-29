@@ -1,0 +1,320 @@
+{
+  "config": {
+    "ancestor": "4da0381bd957badcffaac57f64cfb4c8eacddab9",
+    "finish": false,
+    "parent": "1b2bedcd13554c7abe07aa0a37b3c27a923fe3a7",
+    "root": "a2cdb87027e8783c15747e86c45e8f3ade385b9a"
+  },
+  "matrix": {
+    "fixture_identity": "6a7344dcdcaa7292da5751f26eac5b7ede4df695673421f77703952a62d480c0",
+    "logical": 5529923,
+    "logs": [
+      "00ba3aca52d7fbc5da73b42d959dfea67d9853b411ce1c0b772807018556b730",
+      "a11fa95b14dbbb698c138b417872d87e4a3ad74d12642ac4b071899d8ea46afa",
+      "9d92bc20320d4d2cf61d947ffe5598d44dd50be5263cda831e22f4e2cacdfaed",
+      "c8e63c5ef08f0b8cd4056b98318fe90eee8ff3a0b5428ecdfc98f326f026165b",
+      "92ae6a980b3d5d38f769fd6efe9d8f98055cbae8ae0989a9585dbf5d40b55fd8",
+      "f4c19e601e42ffaebec10c68e58d381d8fb19be1082238c8be14c0039f8e4def"
+    ],
+    "processes": [
+      "A-A-cold.log",
+      "A-A-readback.log",
+      "A-B-readback.log",
+      "B-B-cold.log",
+      "B-B-readback.log",
+      "B-A-readback.log"
+    ],
+    "programs": {
+      "A": "133a31faac7c00dc1e38f1e1d1acf038edece505dc46093cce1c7bc8ccb5ac48",
+      "B": "933eba32ea6852c2d4f45e1cbe9e8c9c0ed21460ff785ad6bc7f825172eebba4"
+    },
+    "schema": {
+      "manifest": [
+        770,
+        237076,
+        "f5572e5d401361b5797556764a5ca35bc4b15c2f21302222b542d523858d9592"
+      ],
+      "payload": [
+        896,
+        5292847,
+        "b5b7c26906faf75931c3d6bed68fef0974fca44a426fea81d72d1238f6e0992a"
+      ],
+      "plan": [
+        1440802,
+        "19762e61dc440ee151362120fc770d40a52e9e9118b8c2661b42e53ee2fbe832"
+      ]
+    }
+  },
+  "pins": {
+    "bind133/calls.zb64": "b4d03a99077c0d095d1d32af498cb7f81102c41ce30a39c6144faf7fce1a8fbe",
+    "bind133/matrix.json": "62b5fbd529a1c0bc0ff949f5bcd598db24c978d7bde824b0533ae1dfc70475d2",
+    "cold133-config.json": "cfa6f12f10ae6c248d7f88b8fcd21e916d013fdb9c3986f57383ede9d773b783"
+  },
+  "sources": {
+    "files": {
+      "cache_manifest_chunk_batch_tests.rs": {
+        "before_git_blob": "8c0d2188ba9faf13bc315e41444c878fece9c4e7",
+        "before_sha256": "1c738394ca914b0966237211840fe85bcd283105d4893bf45e01d06c3d3370cc",
+        "candidate_git_blob": "9e0b7316a254ffb4698dcadd35a06fccc58d4897",
+        "candidate_sha256": "eb77c20f295991900683b2b95d62461348d9ea7f57345777d70ee634d3080b5f",
+        "same_unrestricted_declared_names": [],
+        "stage": "window132"
+      },
+      "erasure/provider.rs": {
+        "before_git_blob": "e6d203adbfcae671622d6ba82215db3391bbce81",
+        "before_sha256": "d84192db854806b6b4cb656837412d488e0bbfafaae40fbdcdb6f1896c103414",
+        "candidate_git_blob": "0fecac2d01f153eb5fe09f267b9c9809987263f2",
+        "candidate_sha256": "54198df3ff5da65630e6fa529cfddc3a6f40a06a38c369e70a3043817015a61a",
+        "same_unrestricted_declared_names": [
+          "pub struct CellRs46ShardProviderConfigV1",
+          "pub fn store_id",
+          "pub struct CellRs46StoredShardV1",
+          "pub fn operation",
+          "pub fn provider_store",
+          "pub fn codeword",
+          "pub fn placement",
+          "pub fn shard",
+          "pub struct CellRs46ShardRepairRequestV1",
+          "pub struct CellRs46ShardProviderV1",
+          "pub fn create",
+          "pub fn open",
+          "pub fn store_id",
+          "pub fn cache_shard",
+          "pub fn publish",
+          "pub fn publish_controlled",
+          "pub fn descriptor",
+          "pub fn read",
+          "pub fn inspect_target",
+          "pub fn repair",
+          "pub fn reconcile_acknowledgement",
+          "pub fn reconcile_repair",
+          "pub fn retire"
+        ],
+        "stage": "window132"
+      },
+      "erasure/retained_plan.rs": {
+        "before_git_blob": "cb519f67585073e79f9c862530ad4d96e9e4afc1",
+        "before_sha256": "c0ce5e93a8d6bb2cd1909b1efff18be128ebf08df166678f395171b4dd06b537",
+        "candidate_git_blob": "7893475f126e08a4b2818669987843a2b990f0ce",
+        "candidate_sha256": "97816179c2e781079a80aa78bc530e53416e7733b409d2fe785a7f5736b2fa06",
+        "same_unrestricted_declared_names": [
+          "pub const MAX_CELL_RETAINED_SHARD_CHUNKS_V1",
+          "pub const MAX_CELL_RETAINED_SHARD_ROOTS_V1",
+          "pub const MAX_CELL_RETAINED_SHARD_PLAN_BYTES_V1",
+          "pub struct CellRetainedShardPlanRequestV1",
+          "pub struct CellRetainedShardRootV1",
+          "pub fn operation",
+          "pub fn contract_commitment",
+          "pub fn version",
+          "pub struct CellRetainedShardChunkV1",
+          "pub fn manifest",
+          "pub fn chunk_index",
+          "pub fn binding",
+          "pub fn slots",
+          "pub struct CellRetainedShardPlanV1",
+          "pub fn operation",
+          "pub fn catalog_store",
+          "pub fn catalog_anchor",
+          "pub fn retained_commitment",
+          "pub fn retain_from_height",
+          "pub fn retain_until_height",
+          "pub fn roots",
+          "pub fn manifests",
+          "pub fn chunks",
+          "pub fn commitment",
+          "pub fn verify_current_catalog",
+          "pub fn stage_from_catalog",
+          "pub fn cached_codeword_prefix"
+        ],
+        "stage": "cache130"
+      },
+      "retention.rs": {
+        "before_git_blob": "3b3646771524e00cbae2a4205a062cb25034b8c1",
+        "before_sha256": "538fa26a526d8d3ceb1c5a8205142ab3ffc3d359ebf3e75f309cdc7be8310b2d",
+        "candidate_git_blob": "9dfb44f779a7c83a87dcaa67539b806a0ab0d7da",
+        "candidate_sha256": "b0d25707db6e78cbc1dddee3313a091dcad141188722eceb497f05c6d4edfd14",
+        "same_unrestricted_declared_names": [
+          "pub struct CellRetentionConfigV1",
+          "pub struct CellRetentionContractV1",
+          "pub fn commitment",
+          "pub struct CellRetentionReadbackV1",
+          "pub struct CellRetentionStoreV1",
+          "pub fn create",
+          "pub fn open",
+          "pub fn store_id",
+          "pub fn contract",
+          "pub fn reserve",
+          "pub fn reserve_until",
+          "pub fn acknowledge",
+          "pub fn reconcile_acknowledgement",
+          "pub fn reconcile_acknowledgement_controlled",
+          "pub fn repair",
+          "pub fn repair_controlled",
+          "pub fn reconcile_repair",
+          "pub fn reconcile_repair_controlled",
+          "pub fn populate_cache",
+          "pub fn verify",
+          "pub fn retired_readback",
+          "pub fn retire",
+          "pub fn retire_controlled"
+        ],
+        "stage": "cache130"
+      },
+      "retention/tests.rs": {
+        "before_git_blob": "298998d67ae0d7f51b9d03c3da52f2fd9e342238",
+        "before_sha256": "6379f19d5011abbc20a61ccbffe1b124ad0a9eb185ab97164fdb1a6133a77ba2",
+        "candidate_git_blob": "8d231a253f3854c3c3b6f018c5ed6433a8e98764",
+        "candidate_sha256": "15c5c02d5b47c2403e1c43d196665c53a4b14ed6c6b176e550374316ad9b1ff9",
+        "same_unrestricted_declared_names": [],
+        "stage": "cache130"
+      },
+      "store.rs": {
+        "before_git_blob": "0d62e07cb78ebab37447c7c26f6ddca97cf4c358",
+        "before_sha256": "574df9c8ebbc4ca9d216679e02528c78955877d41cbd51e223f955bf237777b9",
+        "candidate_git_blob": "ff3ea04c3ff03abf35863a5bd8efd381323cfad9",
+        "candidate_sha256": "b052161deefd90c1a38914c0ba6cb02f02fdf38c5556ea6c5029c04ce7279465",
+        "same_unrestricted_declared_names": [
+          "pub struct CellReleaseLimitsV1",
+          "pub struct CellStoreV1",
+          "pub fn open",
+          "pub fn open_read_only",
+          "pub fn cache_usage",
+          "pub fn put_manifest",
+          "pub fn manifest",
+          "pub fn put_chunk",
+          "pub fn chunk",
+          "pub fn pack_file_batched",
+          "pub fn pack_file",
+          "pub fn verify_packed_file_until",
+          "pub fn verify_complete",
+          "pub fn verify_release_complete",
+          "pub fn materialize",
+          "pub fn materialize_until",
+          "pub fn stamp",
+          "pub fn files"
+        ],
+        "stage": "window132"
+      },
+      "version_retention/owner.rs": {
+        "before_git_blob": "785ef4b82e9ab5c886d2869f9ec1b4ca5ad3d034",
+        "before_sha256": "ed3672bea24dface8c55bdc145dcb092b797d609ba87fa4dd0cee485c7ccef2f",
+        "candidate_git_blob": "05254c90bb5232be7394dca30fa7dea5898b1024",
+        "candidate_sha256": "3f1f1059f8f71160ac479b749f35ff293ed54aab4250c8a0a4f01d84f520d390",
+        "same_unrestricted_declared_names": [
+          "pub fn retire_version",
+          "pub fn retire_object",
+          "pub fn acknowledge_version",
+          "pub fn acknowledge_member",
+          "pub fn reconcile_member",
+          "pub fn contract",
+          "pub fn reconcile_version",
+          "pub fn verify_version",
+          "pub fn repair_member",
+          "pub fn reconcile_repair_member",
+          "pub fn populate_cache",
+          "pub fn store_id",
+          "pub fn configuration",
+          "pub fn contract_commitment",
+          "pub fn create",
+          "pub fn open",
+          "pub fn anchor",
+          "pub fn reserve_version",
+          "pub fn reserve_version_batched"
+        ],
+        "stage": "cache130"
+      }
+    },
+    "fixture_sha256": "bb5eb501bf07de8e39e4a81d43cac2a2398058384df63e3115ea91b661413164",
+    "intermediate_store_sha256": "8771ce516d73847bcfc3041f3f61b24eed996c507bf9e2fafbb8495b5570e39a",
+    "protocol_pin": "ce5c0fd53ff122fa7fad6a684012ee3c024e85b4d00bf5393e2a9bc44d3fdde0",
+    "unchanged_bodies": [
+      "fn write_with_deadline<T>(",
+      "fn codeword_snapshot(",
+      "fn cached_codeword_matches(",
+      "fn verify_resume_cache<",
+      "fn resume_codeword(",
+      "fn write_checked_cells<"
+    ]
+  },
+  "tests": {
+    "journals": {
+      "A": {
+        "ignored": 0,
+        "passed": 10,
+        "passed_selectors": [
+          "boundary_file_lengths_and_exact_last_piece_lengths_verify",
+          "non_power_of_two_tree_uses_zero_digest_padding_and_omits_padding_in_piece_layer",
+          "short_single_leaf_has_unpadded_sha256_root_and_exact_bencoding",
+          "wholly_padded_upper_subtrees_are_hashes_of_zero_children_not_zero",
+          "absent_piece_padding_is_a_zero_subtree_at_the_storage_piece_height",
+          "actual_4mib_chunks_cross_16k_transport_leaves_and_enter_cache_only_when_complete",
+          "independent_32k_piece_reference_vector_uses_subtree_roots_not_storage_sha",
+          "same_bytes_have_same_bep52_root_across_storage_sizes_and_short_file_boundaries",
+          "batched_pack_matches_original_manifest_and_cold_bytes",
+          "single_and_repeated_chunk_layouts_resume_and_materialize_the_same_payload"
+        ],
+        "sha256": "880175a5b4e04764234eba8da105d4f14c8fa9921db74e454fe8673e66a03881",
+        "total": 10
+      },
+      "B": {
+        "ignored": 0,
+        "passed": 10,
+        "passed_selectors": [
+          "boundary_file_lengths_and_exact_last_piece_lengths_verify",
+          "non_power_of_two_tree_uses_zero_digest_padding_and_omits_padding_in_piece_layer",
+          "short_single_leaf_has_unpadded_sha256_root_and_exact_bencoding",
+          "wholly_padded_upper_subtrees_are_hashes_of_zero_children_not_zero",
+          "absent_piece_padding_is_a_zero_subtree_at_the_storage_piece_height",
+          "actual_4mib_chunks_cross_16k_transport_leaves_and_enter_cache_only_when_complete",
+          "independent_32k_piece_reference_vector_uses_subtree_roots_not_storage_sha",
+          "same_bytes_have_same_bep52_root_across_storage_sizes_and_short_file_boundaries",
+          "batched_pack_matches_original_manifest_and_cold_bytes",
+          "single_and_repeated_chunk_layouts_resume_and_materialize_the_same_payload"
+        ],
+        "sha256": "d5f368fd8f6a6b83362ec2e35772dcea6c2481eb1b9b530d2d93fbb48eae0a13",
+        "total": 10
+      },
+      "joint": {
+        "ignored": 1,
+        "passed": 28,
+        "passed_selectors": [
+          "cold_codewords_preserve_all_rows_at_boundary_and_reopen_after_refusal",
+          "compact_plan_source_preserves_original_prefix_when_short_on_rows_or_bytes",
+          "compact_plan_source_cold_bytes_match_across_admission_edges",
+          "retention_population_batch_boundaries_preserve_complete_cold_bytes_and_duty",
+          "retention_population_tail_quota_rolls_back_current_batch_and_keeps_cold_prefix",
+          "retained_prefix_later_failure_preserves_first_batch_across_reopen",
+          "retained_prefix_first_batch_quota_failure_leaves_no_manifest_after_reopen",
+          "retained_prefix_requires_ordered_members_and_original_deadline",
+          "codeword_window_reopens_after_quota_refusal_and_idempotent_rewrite",
+          "codeword_window_enforces_full_groups_combined_bytes_and_original_deadline",
+          "retained_shard_plan_preserves_whole_words_at_window_quota_after_reopen",
+          "retained_shard_plan_read_only_prefix_survives_unpublished_retry_and_reopen",
+          "retained_shard_plan_read_only_prefix_confirms_all_reopened_codewords",
+          "retained_shard_plan_resume_requires_originals_and_preserves_quota",
+          "retained_shard_plan_resume_preserves_gaps_gate_and_funding_after_reopen",
+          "retained_shard_plan_open_from_cached_request_rechecks_original_after_reopen",
+          "retained_shard_plan_open_from_cached_request_requires_all_slots_without_writing",
+          "retained_shard_plan_reuses_only_local_immutable_encodings",
+          "paged_six_slot_batch_keeps_first_codeword_on_later_refusal_and_retry",
+          "paged_six_slot_batch_last_pair_quota_failure_has_no_prefix_after_reopen",
+          "single_chunk_batch_real_sqlite_full_rolls_back_pairs_and_preserves_cold_prefix",
+          "retained_shard_plan_current_read_matches_two_fresh_reads_across_owners",
+          "retained_shard_plan_batched_source_matches_direct_65_and_128_chunk_plans",
+          "retained_shard_plan_initial_128_profile_accepts_complete_65_and_128_chunk_catalogs",
+          "discovery_and_cell_requests_share_original_connection_and_actual_byte_budgets",
+          "provider_identity_survives_budget_refusal_and_consumer_process_restart",
+          "server_lookup_reuses_only_a_confirmed_clock_and_rechecks_after_reopen",
+          "server_lookup_still_waits_for_commit_and_preserves_the_original_deadline"
+        ],
+        "sha256": "d185c1e6f023a4c7e7ab98c9c0053dfba10cc5da80a9e29c7f26fb8f96607c70",
+        "total": 29
+      }
+    },
+    "only_scrubbed": [
+      "build-joint.log",
+      "joint-lint.log"
+    ],
+    "prepare_commands": 6
+  }
+}
