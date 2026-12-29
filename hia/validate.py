@@ -274,49 +274,64 @@ def git_oracles(repo):
                          "ancestor": True})
     encoding = repo / "hia/oracles/prompt_local_shadow_encoding/manifest.json"
     raw_encoding = encoding.with_name("raw_source_manifest.json")
-    require(sha(encoding) == "315c0cd00d5d1c2d282a15266980f09d23b08f95a567a748d84ec461a214ce04"
-            and sha(raw_encoding) == "5b40bf2e5c09fcfe0b47a61c22093704ec95f20ed01fe08d69ad86c7732bba44",
-            "original LocalShadow encoding manifests differ")
-    full, raw = json.loads(encoding.read_text()), json.loads(raw_encoding.read_text())
-    require(full["schema"] == "hia.prompt-local-shadow-encoding.original-oracle.v1"
-            and raw["schema"] == "codex.hia.prompt-local-shadow-encoding.raw-original.v1",
-            "original LocalShadow encoding manifest schemas differ")
-    revision, tree = full["original_commit"], full["original_tree"]
-    require(revision == raw["original_commit"] == "bf2a4dcaccf34248cd1da43606d7b14b2b3bf6d4"
-            and tree == raw["original_tree"] == "17bea794b8fe9e3c3551036877563f9312558910"
-            and raw["original_manifest"] == "hia/oracles/prompt_local_shadow_encoding/manifest.json"
-            and raw["original_manifest_sha256"] == sha(encoding),
-            "original LocalShadow encoding commit, tree or manifest binding differs")
-    expected_paths = {
-        "codex-rs/hepta-prompt-optimizer/src/local_shadow_digest.rs",
-        "codex-rs/hepta-prompt-optimizer/src/local_shadow.rs",
-        "codex-rs/hepta-prompt-optimizer/src/local_shadow_validation.rs",
-        "codex-rs/hepta-prompt-optimizer/src/local_shadow_tests.rs",
-        "codex-rs/hepta-prompt-optimizer/src/lib.rs",
-        "codex-rs/hepta-types/src/identity.rs",
-        "codex-rs/hepta-types/src/digest.rs",
-        "codex-rs/hepta-types/src/bounded.rs",
-        "codex-rs/hepta-types/src/fixed.rs",
-        "codex-rs/Cargo.lock",
-    }
-    retained = [*full["files"], *raw["files"]]
-    require(len(retained) == 10 and {row["original_path"] for row in retained} == expected_paths,
-            "original LocalShadow encoding source inventory differs")
-    for authority in retained:
-        require(type(authority["bytes"]) is int and authority["bytes"] > 0
-                and re.fullmatch(r"[0-9a-f]{64}", authority["sha256"])
-                and re.fullmatch(r"[0-9a-f]{40}", authority["git_blob"]),
-                "original LocalShadow encoding requires exact file identities")
-        relative = Path(authority["retained_path"])
-        require(not relative.is_absolute() and ".." not in relative.parts
-                and relative.parent == Path("hia/oracles/prompt_local_shadow_encoding"),
-                "original LocalShadow encoding retained path differs")
-        path = repo / relative
-        require(path.stat().st_size == authority["bytes"] and sha(path) == authority["sha256"],
-                "original LocalShadow encoding retained bytes differ")
-        rows.append({"revision": revision, "tree": tree, "path": authority["original_path"],
-                     "sha256": authority["sha256"], "bytes": authority["bytes"],
-                     "git_blob": authority["git_blob"], "ancestor": True})
+    component_paths = (encoding.parent, repo / "hia/prompt_local_shadow_encoding.hepta")
+    encoding_required = any(path.exists() or path.is_symlink() for path in component_paths)
+    if not encoding_required:
+        selection = repo / "hia/toolchain.json"
+        if selection.exists() or selection.is_symlink():
+            selected = json.loads(selection.read_text())
+            require(isinstance(selected, dict)
+                    and selected.get("schema") == "codex.hia.toolchain.v1"
+                    and isinstance(selected.get("modules"), list) and selected["modules"]
+                    and all(isinstance(name, str) and re.fullmatch(r"[a-z0-9_]+", name)
+                            for name in selected["modules"])
+                    and len(selected["modules"]) == len(set(selected["modules"])),
+                    "oracle discovery requires an exact selected module inventory")
+            encoding_required = "prompt_local_shadow_encoding" in selected["modules"]
+    if encoding_required:
+        require(sha(encoding) == "315c0cd00d5d1c2d282a15266980f09d23b08f95a567a748d84ec461a214ce04"
+                and sha(raw_encoding) == "5b40bf2e5c09fcfe0b47a61c22093704ec95f20ed01fe08d69ad86c7732bba44",
+                "original LocalShadow encoding manifests differ")
+        full, raw = json.loads(encoding.read_text()), json.loads(raw_encoding.read_text())
+        require(full["schema"] == "hia.prompt-local-shadow-encoding.original-oracle.v1"
+                and raw["schema"] == "codex.hia.prompt-local-shadow-encoding.raw-original.v1",
+                "original LocalShadow encoding manifest schemas differ")
+        revision, tree = full["original_commit"], full["original_tree"]
+        require(revision == raw["original_commit"] == "bf2a4dcaccf34248cd1da43606d7b14b2b3bf6d4"
+                and tree == raw["original_tree"] == "17bea794b8fe9e3c3551036877563f9312558910"
+                and raw["original_manifest"] == "hia/oracles/prompt_local_shadow_encoding/manifest.json"
+                and raw["original_manifest_sha256"] == sha(encoding),
+                "original LocalShadow encoding commit, tree or manifest binding differs")
+        expected_paths = {
+            "codex-rs/hepta-prompt-optimizer/src/local_shadow_digest.rs",
+            "codex-rs/hepta-prompt-optimizer/src/local_shadow.rs",
+            "codex-rs/hepta-prompt-optimizer/src/local_shadow_validation.rs",
+            "codex-rs/hepta-prompt-optimizer/src/local_shadow_tests.rs",
+            "codex-rs/hepta-prompt-optimizer/src/lib.rs",
+            "codex-rs/hepta-types/src/identity.rs",
+            "codex-rs/hepta-types/src/digest.rs",
+            "codex-rs/hepta-types/src/bounded.rs",
+            "codex-rs/hepta-types/src/fixed.rs",
+            "codex-rs/Cargo.lock",
+        }
+        retained = [*full["files"], *raw["files"]]
+        require(len(retained) == 10 and {row["original_path"] for row in retained} == expected_paths,
+                "original LocalShadow encoding source inventory differs")
+        for authority in retained:
+            require(type(authority["bytes"]) is int and authority["bytes"] > 0
+                    and re.fullmatch(r"[0-9a-f]{64}", authority["sha256"])
+                    and re.fullmatch(r"[0-9a-f]{40}", authority["git_blob"]),
+                    "original LocalShadow encoding requires exact file identities")
+            relative = Path(authority["retained_path"])
+            require(not relative.is_absolute() and ".." not in relative.parts
+                    and relative.parent == Path("hia/oracles/prompt_local_shadow_encoding"),
+                    "original LocalShadow encoding retained path differs")
+            path = repo / relative
+            require(path.stat().st_size == authority["bytes"] and sha(path) == authority["sha256"],
+                    "original LocalShadow encoding retained bytes differ")
+            rows.append({"revision": revision, "tree": tree, "path": authority["original_path"],
+                         "sha256": authority["sha256"], "bytes": authority["bytes"],
+                         "git_blob": authority["git_blob"], "ancestor": True})
     federation = repo / "hia/tests/fixtures/federation_terminal_plan/manifest.json"
     if federation.is_file():
         manifest = json.loads(federation.read_text())
@@ -351,6 +366,20 @@ def git_oracles(repo):
                 and manifest["tree"] == "da60658f59295809615bf4cb63e7f2f3aa141353",
                 "original Objective compile-plan commit/tree differs")
         for authority in manifest["sources"]:
+            rows.append({"revision": manifest["revision"], "tree": manifest["tree"],
+                         "path": authority["source_path"], "sha256": authority["sha256"],
+                         "bytes": authority["bytes"], "git_blob": authority["git_blob"],
+                         "ancestor": True})
+    fleet = repo / "hia/tests/fixtures/fleet_lease/manifest.json"
+    if fleet.is_file():
+        require(sha(fleet) == "6ee29a35ad35b73564c4fc5e893381a33bb25e9c2549dc62475d359b3b3c9350",
+                "original Fleet lease manifest differs")
+        manifest = json.loads(fleet.read_text())
+        require(manifest["schema"] == "codex.hia.fleet-lease-original.v1"
+                and manifest["revision"] == "af251193763b37ded8d1fd8bf1383cc4ce09afd9"
+                and manifest["tree"] == "36436ffb2137a6cf7c4c33c40471c412a56de615",
+                "original Fleet lease commit/tree differs")
+        for authority in manifest["files"].values():
             rows.append({"revision": manifest["revision"], "tree": manifest["tree"],
                          "path": authority["source_path"], "sha256": authority["sha256"],
                          "bytes": authority["bytes"], "git_blob": authority["git_blob"],
@@ -1281,6 +1310,7 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
                           "test_inference_admission_abi.py",
                           "test_inference_journal_budget_abi.py",
                           "test_compact_capacity_abi.py",
+                          "test_fleet_lease_abi.py",
                           "test_compact_retention_abi.py",
                           "test_compact_loss_accounting_abi.py",
                           "test_federation_terminal_plan_abi.py",

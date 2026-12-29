@@ -13,7 +13,12 @@ doctest = false
 [lints]
 workspace = true
 
+[features]
+default = []
+hia-native = ["dep:codex-utils-hia-native", "codex-utils-hia-native/fleet-lease"]
+
 [dependencies]
+codex-utils-hia-native = { path = "../utils/hia-native", optional = true }
 codex-hepta-contracts = { workspace = true }
 codex-hepta-paths = { workspace = true }
 serde = { workspace = true, features = ["derive"] }

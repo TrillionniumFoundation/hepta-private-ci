@@ -51,6 +51,7 @@ impl fmt::Display for NativeAbiError {
 impl Error for NativeAbiError {}
 
 #[cfg(any(
+    feature = "fleet-lease",
     feature = "control-finalize",
     feature = "federation-terminal-plan",
     feature = "intuition-calibrated",
@@ -724,3 +725,8 @@ pub use intuition_profile_encoding::intuition_profile_encoding;
 mod control_finalize;
 #[cfg(feature = "control-finalize")]
 pub use control_finalize::control_finalize;
+
+#[cfg(feature = "fleet-lease")]
+mod fleet_lease;
+#[cfg(feature = "fleet-lease")]
+pub use fleet_lease::fleet_lease;
