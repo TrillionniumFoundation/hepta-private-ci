@@ -569,3 +569,6 @@ fn cold_open_rejects_changed_source_legacy_mode_and_oversized_frame() {
 
 #[path = "cell_temporal_split_fault_tests.rs"]
 mod faults;
+
+#[path = "cell_temporal_split_process_tests.rs"]
+mod process_tests;
