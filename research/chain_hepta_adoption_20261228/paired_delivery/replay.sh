@@ -18,6 +18,7 @@ pin=$(sha256sum "$work/pins.json" |cut -c1-64)
 printf '%s\n' "$pin"
 run_pair() {
     bwrap --die-with-parent --unshare-net --ro-bind / / --proc /proc --dev /dev --tmpfs /tmp \
+        --ro-bind "$PAIR_OUT/inputs" "$PAIR_OUT/inputs" \
         --bind "$work" "$work" --chdir "$work" --clearenv --setenv HOME /tmp \
         --setenv PATH /usr/bin:/bin --setenv LANG C.UTF-8 --setenv PYTHONDONTWRITEBYTECODE 1 \
         --setenv OPENBLAS_NUM_THREADS 1 --setenv MKL_NUM_THREADS 2 --setenv OMP_NUM_THREADS 2 \

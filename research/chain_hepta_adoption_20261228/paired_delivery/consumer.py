@@ -44,7 +44,59 @@ def restore(seed,raw):
     return model.requires_grad_(False)
 
 
-def task(path,dataset,schema,heads,networks,parts,mode,state):
+
+def body_key(model):
+    # All instances are constructed by restore() from this one fixed implementation.
+    need(type(model) is Classifier and model.arm=='hcsn_full' and model.width==64,'fixed model')
+    need(not any(m.training for m in model.modules()),'evaluation only')
+    need(not any(q.requires_grad for q in model.parameters()),'frozen')
+    fields=[]
+    for name,tensor in model.body.state_dict().items():
+        need(tensor.device.type=='cpu','fixed implementation')
+        a=tensor.numpy()
+        fields.append((name,a.dtype.str,a.shape,a.tobytes()))
+    need(fields,'body parameters')
+    return tuple(fields)
+
+
+def group_models(networks,share):
+    if not share or len(networks)==1:
+        return list(range(len(networks)))
+    keys={}
+    return [keys.setdefault(body_key(model),i)for i,model in enumerate(networks)]
+
+
+class Fold:
+    def __init__(self,groups,inputs):
+        self.groups=groups
+        self.input=inputs
+        self.slots={}
+        self.calls=0
+        self.peak=0
+
+    def one(self,seed,model):
+        group=self.groups[seed]
+        if group==seed:
+            with torch.inference_mode():
+                value=forward_batches(model,self.input,features=True).numpy().copy()
+            value.flags.writeable=False
+            self.calls+=1
+        else:
+            value=self.slots[group]
+        if group in self.groups[seed+1:]:
+            self.slots[group]=value
+        else:
+            self.slots.pop(group,None)
+        self.peak=max(self.peak,sum(a.nbytes for a in self.slots.values()))
+        return value
+
+    def summary(self):
+        need(not self.slots and self.calls==len(set(self.groups)),'fold lifetime')
+        return dict(total=len(self.groups),calls=self.calls,reused=len(self.groups)-self.calls,
+                    peak_retained_bytes=self.peak)
+
+
+def task(path,dataset,schema,heads,networks,parts,mode,state,groups):
     spec=schema['datasets'][dataset]
     for src,field in [('windows.npz','windows'),('PLAN_ZH.md','design'),
                       ('study/frozen.json','frozen'),('study/evaluation.json','evaluation')]:
@@ -60,6 +112,7 @@ def task(path,dataset,schema,heads,networks,parts,mode,state):
     need(len(counts)==2*n and counts.min()>0,'people')
     hits=np.zeros((len(networks),2*n),dtype=int)
     rows=[]
+    stats=[]
     selected=range(n)if mode=='review'else [0]
     for i in selected:
         test=(g-1)//2==i
@@ -71,14 +124,14 @@ def task(path,dataset,schema,heads,networks,parts,mode,state):
         inputs=torch.from_numpy((np.clip((x[test].astype('float64')-center)/scale,-5,5)/5).astype('float32'))
         target=y[test]
         people=g[test]
+        work=Fold(groups,inputs)
         for seed,model in enumerate(networks):
             tag=f'hcsn_full_seed{seed}_{state}'
             checkpoint,=[q['checkpoint']for q in frozen['plan']if q['key']==tag]
             need(h(parts[2+seed])==checkpoint['sha256'],'checkpoint')
             name=f'{i}_{tag}'
             meta=prior['rows'][name]
-            with torch.inference_mode():
-                features=forward_batches(model,inputs,features=True).numpy().copy()
+            features=work.one(seed,model)
             pin=h(features.tobytes())
             need(pin==meta['feature_pin'],'exact features '+name)
             prefix=f'{dataset}_{i}_{seed}_'
@@ -99,23 +152,29 @@ def task(path,dataset,schema,heads,networks,parts,mode,state):
             need(int(good.sum())==meta['result']['raw']['hits'] and
                  abs(ce-meta['result']['calibrated']['ce'])<1e-11,'score')
             rows.append(dict(key=name,features=pin,logits=pin_z,correct=int(good.sum()),windows=len(target)))
-    return dict(records=rows,counts=counts.tolist() if mode=='review'else counts[:2].tolist(),
+        stats.append(work.summary())
+    return dict(stats=stats,records=rows,counts=counts.tolist() if mode=='review'else counts[:2].tolist(),
         hits=hits.tolist() if mode=='review'else hits[:,:2].tolist())
 
 
-def main(mode,state,*paths):
+def analyze(mode,state,paths,digest,parts,share):
     torch.set_num_threads(2)
     need(mode in ('review','consume') and state in ('initial','selected')and len(paths)==2,'usage')
-    digest,parts=receive()
     schema=json.loads(parts[1])
     need(schema['source']==source_identities(),'source identities')
     seeds=schema['seeds'] if mode=='review'else [0]
     nets=[restore(s,parts[2+s])for s in seeds]
+    groups=group_models(nets,share)
     with np.load(io.BytesIO(parts[0]),allow_pickle=False)as heads:
         need(len(heads.files)==108,'readout tensors')
-        tasks={n:task(Path(p),n,schema,heads,nets,parts,mode,state)for n,p in zip(['dsads','mhealth'],paths)}
+        tasks={n:task(Path(p),n,schema,heads,nets,parts,mode,state,groups)for n,p in zip(['dsads','mhealth'],paths)}
     result=dict(mode=mode,state=state,wire=digest,tasks=tasks,members=sum(len(t['records'])for t in tasks.values()))
-    print(json.dumps(result,sort_keys=True,allow_nan=False))
+    return result
+
+
+def main(mode,state,*paths):
+    digest,parts=receive()
+    print(json.dumps(analyze(mode,state,paths,digest,parts,True),sort_keys=True,allow_nan=False))
 
 
 if __name__=='__main__':
