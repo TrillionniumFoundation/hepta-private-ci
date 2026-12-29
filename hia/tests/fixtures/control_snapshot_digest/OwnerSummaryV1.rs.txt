@@ -1,0 +1,13 @@
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct OwnerSummaryV1 {
+    pub owner_id: StableId,
+    pub revision: Revision,
+    pub objective_digest: Digest32,
+    pub body_generation: Generation,
+    pub configuration_digest: Digest32,
+    pub observed_at_micros: u64,
+    pub expires_at_micros: u64,
+    pub readiness: OwnerReadinessV1,
+    pub source_frontier_digest: Digest32,
+    pub support_digest: Digest32,
+}

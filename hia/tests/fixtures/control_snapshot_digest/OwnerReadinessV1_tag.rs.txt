@@ -1,0 +1,9 @@
+impl OwnerReadinessV1 {
+    const fn tag(self) -> u8 {
+        match self {
+            Self::Ready => 0,
+            Self::Degraded => 1,
+            Self::Unavailable => 2,
+        }
+    }
+}
