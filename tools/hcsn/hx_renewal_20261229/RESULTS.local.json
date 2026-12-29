@@ -1,0 +1,131 @@
+{
+  "seed": 29122026,
+  "kernel_blob": "509a4811d9f6ac9b96ef8933e82bd8ad6045f040",
+  "profile": {
+    "x": [
+      0.0001,
+      3.0
+    ],
+    "neural_duration": [
+      0,
+      10000.0
+    ]
+  },
+  "semantics": "Static qualified HX features driving a separate neural-time renewal model; F is not a physical hazard, G is not a vanilla put.",
+  "hx_reference": {
+    "profiles_requested": 41,
+    "admitted": 28,
+    "outside_sufficient_domain_or_original_kernel": [
+      {
+        "profile": 3,
+        "reason": "outside or numerically unresolved global stopping sufficient domain"
+      },
+      {
+        "profile": 8,
+        "reason": "outside or numerically unresolved global stopping sufficient domain"
+      },
+      {
+        "profile": 10,
+        "reason": "outside or numerically unresolved global stopping sufficient domain"
+      },
+      {
+        "profile": 12,
+        "reason": "outside or numerically unresolved global stopping sufficient domain"
+      },
+      {
+        "profile": 14,
+        "reason": "outside or numerically unresolved global stopping sufficient domain"
+      },
+      {
+        "profile": 17,
+        "reason": "outside or numerically unresolved global stopping sufficient domain"
+      },
+      {
+        "profile": 20,
+        "reason": "outside or numerically unresolved global stopping sufficient domain"
+      },
+      {
+        "profile": 22,
+        "reason": "outside or numerically unresolved global stopping sufficient domain"
+      },
+      {
+        "profile": 23,
+        "reason": "outside or numerically unresolved global stopping sufficient domain"
+      },
+      {
+        "profile": 28,
+        "reason": "outside or numerically unresolved global stopping sufficient domain"
+      },
+      {
+        "profile": 32,
+        "reason": "outside or numerically unresolved global stopping sufficient domain"
+      },
+      {
+        "profile": 33,
+        "reason": "outside or numerically unresolved global stopping sufficient domain"
+      },
+      {
+        "profile": 35,
+        "reason": "outside or numerically unresolved global stopping sufficient domain"
+      }
+    ],
+    "points_per_admitted_profile": 17,
+    "max_scaled_b_F_G_error": 1.3972073881662177e-14,
+    "minimum_sampled_equity": 4.2544650609616854e-07,
+    "minimum_stopping_margins": [
+      9.018373281928092,
+      0.006059932996151929
+    ],
+    "domain_note": "The theorem is global under its assumptions; the numerical positivity grid is finite."
+  },
+  "channel_jacobian": {
+    "directions": 30,
+    "maximum_scaled_central_difference_error": 1.8277894152017573e-09
+  },
+  "frozen_step": {
+    "cases": 160,
+    "reference": "Independent 4x4 matrix exponential and Frechet derivatives",
+    "maximum_scaled_errors": {
+      "values": 2.4261371334886365e-15,
+      "state_jacobian": 1.815010293807183e-15,
+      "channel_jacobian": 9.083440176163576e-13,
+      "duration_jacobian": 2.7056214877616215e-15
+    },
+    "maximum_contraction_violation": 0.0,
+    "maximum_invariance_violation": 0.0,
+    "tested_equal_rate_h": 0.25,
+    "tested_longest_duration": 10000.0
+  },
+  "sequence_total_gradient": {
+    "tokens": 24,
+    "shared_parameter_columns": [
+      "r",
+      "delta",
+      "sigma",
+      "alpha",
+      "tax",
+      "liquidity",
+      "maturity",
+      "coupon",
+      "principal",
+      "shared_log_distance_shift"
+    ],
+    "durations_and_initial_state": "fixed",
+    "maximum_scaled_finite_difference_error": 2.3183107283894838e-10,
+    "two_step_size_maximum_discrepancy": 6.339204548222616e-10,
+    "final_state_and_total_events": [
+      0.11331959570867785,
+      0.9785416287603039,
+      1.5836150199734833
+    ],
+    "elapsed_neural_time": 32.2832564491557
+  },
+  "invalid_input_rejections": 8,
+  "source_sha256": {
+    "model.py": "8401fcc3379d07ad098cc1c9d8ee3964285e0df01e9546024c9b262287c7ce49",
+    "qualify.py": "2e0a9418df5f2d5885398f7fc400c2fd0a0fc4f78f8b0d5b0eb1e1d476e1877c"
+  },
+  "elapsed_seconds": 7.485446327998943,
+  "all_checks_passed": true,
+  "scope": "Finite F64 qualifications and conditional mathematical guarantees; no multimodal quality, BP replacement, or hardware speed claim."
+}
