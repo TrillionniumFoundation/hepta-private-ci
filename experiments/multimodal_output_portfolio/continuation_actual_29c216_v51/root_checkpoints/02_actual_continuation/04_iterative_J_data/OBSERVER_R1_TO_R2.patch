@@ -1,0 +1,117 @@
+--- v1
++++ v2
+@@ -12,8 +12,8 @@
+ ROOT = Path('/data/HeptaRuntimeTasks/ndu-shared-W-iterative-J-29c21622-data-v1')
+ SOURCE = ROOT / 'source_package'
+ SOURCE_SHA = '20e1432b7cacb63d38556d765a499e060029b5055ff590e0df0f79a86cf69775'
+-OUTPUT = ROOT / 'preflight_current_environment_v1'
+-WORK, CLOSE, TOTAL = 420, 60, 480
++OUTPUT = ROOT / 'preflight_current_environment_v2'
++WORK, CLOSE, TOTAL = 1260, 60, 1320
+ CAP = 128 << 20
+ 
+ 
+@@ -32,7 +32,7 @@
+     os.umask(0o077)
+     resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
+     resource.setrlimit(resource.RLIMIT_AS, (16 << 30, 16 << 30))
+-    resource.setrlimit(resource.RLIMIT_CPU, (240, 300))
++    resource.setrlimit(resource.RLIMIT_CPU, (600, 660))
+     resource.setrlimit(resource.RLIMIT_FSIZE, (32 << 20, 32 << 20))
+ 
+     def hard(*unused):
+@@ -69,6 +69,46 @@
+     saved = {}
+     records = []
+     before = environment = numeric = resources = after = None
++    profile = {'source': 'original serial full-byte inventory with timing-only wrapper',
++               'file_calls_started': 0, 'file_calls_finished': 0, 'bytes_read': 0,
++               'file_wall_seconds': 0.0, 'slow_files': [], 'latest_file': None,
++               'phases': [], 'original_inventory_order_and_checks_unchanged': True}
++    env_module = original_whole = None
++
++    def measured(label, fn):
++        t = time.monotonic(); u = resource.getrusage(resource.RUSAGE_SELF)
++        returned = False
++        try:
++            v = fn(); returned = True; return v
++        finally:
++            end = resource.getrusage(resource.RUSAGE_SELF)
++            profile['phases'].append({'label': label, 'returned': returned,
++                'wall_seconds': time.monotonic()-t,
++                'user_cpu_seconds': end.ru_utime-u.ru_utime,
++                'system_cpu_seconds': end.ru_stime-u.ru_stime})
++
++    def measured_whole(*args, **kwargs):
++        # The exact original whole() performs every byte read and identity
++        # check. This wrapper changes neither arguments, return nor exceptions.
++        t = time.monotonic(); profile['file_calls_started'] += 1
++        profile['latest_file'] = str(args[0]) if args else str(kwargs.get('value'))
++        complete = False; result = None
++        try:
++            result = original_whole(*args, **kwargs)
++            complete = True; profile['file_calls_finished'] += 1
++            if type(result) is dict: profile['bytes_read'] += result['bytes']
++            return result
++        finally:
++            duration = time.monotonic()-t
++            profile['file_wall_seconds'] += duration
++            if duration >= 1.0 and len(profile['slow_files']) < 64:
++                profile['slow_files'].append({'path': profile['latest_file'],
++                    'wall_seconds': duration, 'returned': complete})
++            if complete and profile['file_calls_finished'] % 2048 == 0:
++                print(json.dumps({'schema':'root.environment-inventory.progress.v1',
++                    'completed_files':profile['file_calls_finished'],
++                    'bytes_read':profile['bytes_read'],
++                    'elapsed_seconds':time.monotonic()-began},sort_keys=True),flush=True)
+ 
+     def sync(path):
+         fd = os.open(path, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+@@ -173,10 +213,27 @@
+         put('SOURCE_BEFORE.json', encode(before))
+         import sw_environment
+         numeric = sw_environment.ndu_environment(binding['numeric_inputs']['current_environment'], retain=retain)
+-        torch, np, environment = sw_environment.cached_environment(
+-            binding['provider_root'], binding['replay_provider_root'], binding['preparation'], retain=retain, check=check)
+-        sw_environment.cached_environment(binding['provider_root'], binding['replay_provider_root'],
+-                                         binding['preparation'], retain=retain, check=check, before=environment)
++        # Source configure has admitted the provider files. Reopen the complete
++        # controls used by the timing wrapper before importing them.
++        controls = Path(binding['provider_root']) / 'controls'
++        provider_manifest = json.loads((controls.parent / 'SOURCE_MANIFEST.json').read_bytes())
++        for name in ('desktop_io', 'desktop_contract', 'desktop_normal', 'desktop_admission', 'desktop_environment'):
++            if pin((controls / (name+'.py')).read_bytes()) != provider_manifest['files']['controls/'+name+'.py']:
++                raise ValueError('Original whole-file metadata controls for timing')
++        sys.path.insert(0, str(controls))
++        import desktop_environment as env_module
++        import desktop_io as original_io
++        if Path(env_module.__file__).resolve() != controls/'desktop_environment.py' or env_module.whole is not original_io.whole:
++            raise ValueError('The timing wrapper calls the actual original whole-file reader')
++        original_whole = env_module.whole
++        env_module.whole = measured_whole
++        torch, np, environment = measured('complete_environment_before_and_numeric_import', lambda:
++            sw_environment.cached_environment(binding['provider_root'], binding['replay_provider_root'],
++                binding['preparation'], retain=retain, check=check))
++        measured('complete_environment_after', lambda:
++            sw_environment.cached_environment(binding['provider_root'], binding['replay_provider_root'],
++                binding['preparation'], retain=retain, check=check, before=environment))
++        env_module.whole = original_whole
+         after = iw_sources.after(SOURCE, SOURCE_SHA, binding)
+         if before['own'] != after['own'] or before['inherited']['replay_provider']['actual_inventory'] != after['replay']:
+             raise ValueError('Complete source closure changed')
+@@ -187,10 +244,14 @@
+                 raise ValueError('Complete retained metadata original changed')
+     except BaseException as exc:
+         error = {'type': type(exc).__name__, 'message': str(exc), 'traceback': traceback.format_exc()}
++    if env_module is not None and original_whole is not None:
++        env_module.whole = original_whole
+     closing()
+-    result = {'schema': 'root.iterative-J.current-environment-observation.v1',
++    result = {'schema': 'root.iterative-J.current-environment-observation.v2',
+               'passed': error is None, 'error': error, 'source_manifest_sha256': SOURCE_SHA,
+               'resources': resources, 'numeric_environment': numeric, 'combined_environment': environment,
++              'inventory_timing_profile': profile,
++              'resource_limits': {'work_seconds':WORK,'close_seconds':CLOSE,'absolute_seconds':TOTAL,'cpu_seconds':[600,660]},
+               'retained_complete_byte_originals': list(saved.values()), 'metadata_records': records,
+               'model_forward_calls': 0, 'projection_calls': 0, 'candidate_calls': 0,
+               'native_calls': 0, 'target_reads': 0, 'environment_mutated': False,
