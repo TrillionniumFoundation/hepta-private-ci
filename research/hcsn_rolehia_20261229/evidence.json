@@ -1,0 +1,722 @@
+{
+  "hia": {
+    "coefficients_bytes": 1088,
+    "coefficients_sha256": "3c9639efa33ff9fe5b5cec66eb412ad597b7f02f06197e7284d3f4e7e6b9be89",
+    "conditional_retry": {
+      "artifact_sha256": "4461794d14796ace7074097f0e7dbe85cfca8462ae08a0eb39db2fa56c4f6e8c",
+      "core_sha256": "56b4db98ed0ac4c9380813468c460af40ac94149005f4ad9c38b8e6e20693dd9",
+      "exports": [
+        "conditional_retry"
+      ],
+      "implementation_sha256": "d9893c53210a4530a9610828b8793ce8aa29638a6f9d29c4e0ff4fd2c07e8437",
+      "machine_text_bytes": 8105,
+      "source_sha256": "19472be9eda00190f6f5d185da041e5134bfdf3784ee96e66d6a08c3d2ed93ca",
+      "target": "x86_64-unknown-linux-gnu"
+    },
+    "json_sha256": "794af08e9d15aa96e668662bb224525d4f2d054c762e847fc0d7b46076ffa35d",
+    "ordered_counts": {
+      "artifact_sha256": "3d76bede3d4387c653137a7b48882e996b89387d8225453d64dfa6ee4c65cb94",
+      "core_sha256": "982805a94084a1f7a29426ad096289e55285daa0a7e73fdf3ef54b9f72194517",
+      "exports": [
+        "ordered_counts"
+      ],
+      "implementation_sha256": "d9893c53210a4530a9610828b8793ce8aa29638a6f9d29c4e0ff4fd2c07e8437",
+      "machine_text_bytes": 7924,
+      "source_sha256": "0f25366e3bb474df2e206700b9bec8cbed1e6867b1a0b8b4327340fbb40f0587",
+      "target": "x86_64-unknown-linux-gnu"
+    },
+    "role_vectors": {
+      "artifact_sha256": "ebfc97f0bb93f36c5e8438bb414c88c031463187a9bcf69ea1753f85a8ff9903",
+      "core_sha256": "3847cc999b6114d9c8ed2e996cae6dba0931c741221259ac4e1b750ca19d353e",
+      "exports": [
+        "role_vectors"
+      ],
+      "implementation_sha256": "d9893c53210a4530a9610828b8793ce8aa29638a6f9d29c4e0ff4fd2c07e8437",
+      "machine_text_bytes": 12495,
+      "source_sha256": "4419d04633a49d5e451e145c8e4b051af04dc29ecb11dfaf34e25ac51e49f162",
+      "target": "x86_64-unknown-linux-gnu"
+    }
+  },
+  "input_origin": {
+    "columns_affected_by_event_bit": [
+      0
+    ],
+    "contemporaneous_values_readable": 16,
+    "events": 16,
+    "input_sha256": "bad3eabc9e67d4f8d1c41e10637803d71998b7c095bbef9afad8c9fb6c5c435c",
+    "observed_ordered_outcomes": 0,
+    "time_only_columns": 31,
+    "words": 512
+  },
+  "law_checks": {
+    "border": {
+      "defer": 40,
+      "retry": 213,
+      "stop": 262
+    },
+    "evidence_and_permit": {
+      "defer": 16,
+      "ineligible": 48,
+      "retry": 16,
+      "stop": 16
+    },
+    "fee_sweep_0_to_16": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "grid": {
+      "retry": 6956,
+      "stop": 9228,
+      "unreachable": 289
+    },
+    "reserve_edges": 4,
+    "synthetic_offers": 1
+  },
+  "negative": {
+    "host_bad_retry_rows": 5,
+    "host_bad_role_rows": 76,
+    "host_extent_rejections": 4,
+    "native_invalid_rows": 56,
+    "total_host_rejected": 85,
+    "unaltered_neighbors": 112
+  },
+  "ordered_counterexample": {
+    "bad_sources_rejected": 10,
+    "completion_successes": [
+      1,
+      7
+    ],
+    "ordered_failure_roster": 8,
+    "ordered_observed": [
+      1,
+      1
+    ],
+    "ordered_unknown": 6,
+    "partial_then_complete_codes": [
+      -1,
+      0,
+      1
+    ],
+    "standalone_assumption_code": 0,
+    "standalone_joint_counts": [
+      4,
+      4,
+      4,
+      4
+    ],
+    "synthetic_offers": [
+      0,
+      0,
+      1
+    ]
+  },
+  "ordered_counts": {
+    "equivalence_to_joint": 16456,
+    "flag_combinations": 32,
+    "invalid": 57,
+    "results": {
+      "defer": 5045,
+      "retry": 4497,
+      "stop": 6914
+    },
+    "upper_bound_edges": 3,
+    "valid": 16456
+  },
+  "partial_observation": {
+    "by_observed_failure_count": {
+      "0": {
+        "defer": 1
+      },
+      "1": {
+        "defer": 2
+      },
+      "2": {
+        "defer": 3
+      },
+      "3": {
+        "defer": 4
+      },
+      "4": {
+        "defer": 4,
+        "stop": 1
+      },
+      "5": {
+        "defer": 3,
+        "retry": 1,
+        "stop": 2
+      },
+      "6": {
+        "defer": 2,
+        "retry": 2,
+        "stop": 3
+      },
+      "7": {
+        "defer": 1,
+        "retry": 3,
+        "stop": 4
+      },
+      "8": {
+        "retry": 4,
+        "stop": 5
+      }
+    },
+    "decision_totals": {
+      "defer": 20,
+      "retry": 10,
+      "stop": 15
+    },
+    "known_A_success": 8,
+    "known_B_success": 8,
+    "partial_cases": 45,
+    "roster": 16,
+    "total_completions_over_nested_subproblems": 48364
+  },
+  "public_inputs": {
+    "research/hcsn_brier_guard_20261228/reserve/panel.json": "d211952f8e68b2fb744a0fd5c3026d2499e647bfc9ea3ce582102a81bd413771",
+    "research/hcsn_role_contract_20261228/inputs.jsonl": "6aa2ff1ecc1a3597e00b590ba6b7a9e2a58d14ca9c9ef3a0ec2f19a903a56918",
+    "research/hcsn_role_contract_20261228/logits.jsonl": "5af93551852d1e862d148b86fa30220f03fcc268a8c0c384c39990e29b96b268",
+    "research/hcsn_role_contract_20261228/rust.jsonl": "12effc18ca95b087d09285e85fb015ab408c8b6ba90658b67798d4eca550d177",
+    "research/hcsn_rust_consume_20261228/forward.jsonl": "77cda91e0c0d427af715c8cde06e0abbf47c1fe48b2d4319d8ee59d5cd3d545e",
+    "tools/hcsn/device_readout_20261228/device.py": "938ecc51a606fe135747295d00eb47f898f33f9e1107bd7595740111d6729a81",
+    "tools/hcsn/device_readout_20261228/package.py": "d97bb1855549c4ed56cad222ec582d722d073347d6e1b5ba7b0fa5934f026fbd",
+    "tools/hcsn/role_contract_20261228/role.rs": "1ab9e8de7e787d899bd642177c410e49c345dd33796e3311a3505e7b843b327a",
+    "tools/hcsn/rust_consume_20261228/exercise.py": "a833bbdabbc9bd454d977e9f5a9d5b879ce549b4cbb94956851bd586bf35ab49",
+    "tools/hcsn/standalone_20261228/hcsn.py": "796132ef38a80d634d50743b3d11c065025ecd4fb1a9247b48b599885147098c"
+  },
+  "replay": {
+    "by_size": {
+      "0.1B": {
+        "chain": "05f8b99f7bf4b01cdfb50dad66183570bb308c0a5fe6561ca15879f867a92cf1",
+        "choices": [
+          0,
+          1,
+          3,
+          3,
+          2,
+          4,
+          0,
+          0,
+          1,
+          2,
+          4,
+          4,
+          0,
+          1,
+          0,
+          2
+        ],
+        "conditional": {
+          "archive_offers": 0,
+          "decisions": {
+            "defer": 20,
+            "ineligible": 32,
+            "retry": 6
+          },
+          "first_selected": {
+            "defer": 12,
+            "ineligible": 7
+          },
+          "first_selected_second_positive": {
+            "defer": 7
+          },
+          "near_extreme_opposites": 19,
+          "pairs": 58,
+          "reversed_fees_changes": 52,
+          "reversed_second_changes": 30,
+          "second_free_changes": 33,
+          "selected_opposites": 12,
+          "selected_ready_opposites": 7,
+          "simulated_failure_explicit_law_offers": 7,
+          "simulated_failure_unbound_offers": 0,
+          "synthetic_extreme_cases": 40
+        },
+        "counterfactuals": {
+          "complementary_fees_changed_lanes": 60,
+          "complementary_fees_unchanged_numeric_role_vectors": 160,
+          "zero_one_field": {
+            "ACT": {
+              "ActionProposal": 16,
+              "Decision": 13
+            },
+            "CTRL": {
+              "Planner": 16,
+              "Value": 16
+            },
+            "LEARN": {
+              "Plasticity": 16
+            },
+            "MEM": {
+              "MemoryRead": 16
+            },
+            "PERC": {
+              "Representation": 16
+            },
+            "PRED": {
+              "Predictor": 16
+            },
+            "VERIFY": {
+              "Decision": 11,
+              "Evaluator": 16
+            },
+            "fee": {
+              "Planner": 16
+            },
+            "permit": {
+              "Decision": 11,
+              "Router": 13
+            }
+          }
+        },
+        "events": 16,
+        "host_links": 16,
+        "inputs_sha256": "bad3eabc9e67d4f8d1c41e10637803d71998b7c095bbef9afad8c9fb6c5c435c",
+        "native_vectors": 160,
+        "output_sha256": "ab8bcbcd3aff5d812669c50742c60ff4d95522192f10c0b6fe03214b52cb24b0",
+        "weight_sha256": "d3968a3fe59cae347683c3e441c0467b9b0d0de8e66408de8850ff232b1c2a66"
+      },
+      "0.5B": {
+        "chain": "14e0b6d027b23c6bdf5dd3ff6a9a2f6bc9913b52ffb1f67d8c48a09921a05501",
+        "choices": [
+          0,
+          1,
+          3,
+          3,
+          2,
+          4,
+          0,
+          0,
+          1,
+          2,
+          4,
+          4,
+          0,
+          1,
+          0,
+          2
+        ],
+        "conditional": {
+          "archive_offers": 0,
+          "decisions": {
+            "defer": 20,
+            "ineligible": 32,
+            "retry": 6
+          },
+          "first_selected": {
+            "defer": 12,
+            "ineligible": 7
+          },
+          "first_selected_second_positive": {
+            "defer": 7
+          },
+          "near_extreme_opposites": 19,
+          "pairs": 58,
+          "reversed_fees_changes": 52,
+          "reversed_second_changes": 30,
+          "second_free_changes": 33,
+          "selected_opposites": 12,
+          "selected_ready_opposites": 7,
+          "simulated_failure_explicit_law_offers": 7,
+          "simulated_failure_unbound_offers": 0,
+          "synthetic_extreme_cases": 40
+        },
+        "counterfactuals": {
+          "complementary_fees_changed_lanes": 60,
+          "complementary_fees_unchanged_numeric_role_vectors": 160,
+          "zero_one_field": {
+            "ACT": {
+              "ActionProposal": 16,
+              "Decision": 13
+            },
+            "CTRL": {
+              "Planner": 16,
+              "Value": 16
+            },
+            "LEARN": {
+              "Plasticity": 16
+            },
+            "MEM": {
+              "MemoryRead": 16
+            },
+            "PERC": {
+              "Representation": 16
+            },
+            "PRED": {
+              "Predictor": 16
+            },
+            "VERIFY": {
+              "Decision": 11,
+              "Evaluator": 16
+            },
+            "fee": {
+              "Planner": 16
+            },
+            "permit": {
+              "Decision": 11,
+              "Router": 13
+            }
+          }
+        },
+        "events": 16,
+        "host_links": 16,
+        "inputs_sha256": "bad3eabc9e67d4f8d1c41e10637803d71998b7c095bbef9afad8c9fb6c5c435c",
+        "native_vectors": 160,
+        "output_sha256": "5a14051c78a73100475d556688eded3f61e73250f97bf82f4756e7a6a976e1ee",
+        "weight_sha256": "926795d0a9d531885b2dcce9ab1598a4a5b6fe4155bc153e0a9edc6e9aee2be6"
+      },
+      "1B": {
+        "chain": "b5517ed5f0c4acac0ef7faf723112caf467342a6c74ba7aec1c5c2345f634e04",
+        "choices": [
+          0,
+          1,
+          3,
+          3,
+          2,
+          4,
+          0,
+          0,
+          1,
+          2,
+          4,
+          4,
+          0,
+          1,
+          0,
+          2
+        ],
+        "conditional": {
+          "archive_offers": 0,
+          "decisions": {
+            "defer": 20,
+            "ineligible": 32,
+            "retry": 6
+          },
+          "first_selected": {
+            "defer": 12,
+            "ineligible": 7
+          },
+          "first_selected_second_positive": {
+            "defer": 7
+          },
+          "near_extreme_opposites": 19,
+          "pairs": 58,
+          "reversed_fees_changes": 52,
+          "reversed_second_changes": 30,
+          "second_free_changes": 33,
+          "selected_opposites": 12,
+          "selected_ready_opposites": 7,
+          "simulated_failure_explicit_law_offers": 7,
+          "simulated_failure_unbound_offers": 0,
+          "synthetic_extreme_cases": 40
+        },
+        "counterfactuals": {
+          "complementary_fees_changed_lanes": 60,
+          "complementary_fees_unchanged_numeric_role_vectors": 160,
+          "zero_one_field": {
+            "ACT": {
+              "ActionProposal": 16,
+              "Decision": 13
+            },
+            "CTRL": {
+              "Planner": 16,
+              "Value": 16
+            },
+            "LEARN": {
+              "Plasticity": 16
+            },
+            "MEM": {
+              "MemoryRead": 16
+            },
+            "PERC": {
+              "Representation": 16
+            },
+            "PRED": {
+              "Predictor": 16
+            },
+            "VERIFY": {
+              "Decision": 11,
+              "Evaluator": 16
+            },
+            "fee": {
+              "Planner": 16
+            },
+            "permit": {
+              "Decision": 11,
+              "Router": 13
+            }
+          }
+        },
+        "events": 16,
+        "host_links": 16,
+        "inputs_sha256": "bad3eabc9e67d4f8d1c41e10637803d71998b7c095bbef9afad8c9fb6c5c435c",
+        "native_vectors": 160,
+        "output_sha256": "8c7f94fd0abc7727ef7e828bc3f05eba32e318e1861cb5f4e7fea063a9898387",
+        "weight_sha256": "63d28cdb5316bd98f942b9cd0a9619130d3e473733ea17a0f5805d1dc8364700"
+      }
+    },
+    "comparison": {
+      "0.1B vs 0.5B": {
+        "common_joint": {
+          "EPS_box_certified": 0,
+          "example": {
+            "box_radius": 1152,
+            "event": 9,
+            "fee": 7,
+            "first": 2,
+            "joint_high": 4327070,
+            "joint_low": 4323474,
+            "joint_test": 4325272,
+            "optimistic": -30173348748,
+            "pessimistic": 30167856533,
+            "ready": 1,
+            "retry_qr": [
+              6695409,
+              9978687
+            ],
+            "second": 3,
+            "selected": 1,
+            "stop_qr": [
+              6693573,
+              9976119
+            ],
+            "which_retries": 1
+          },
+          "marginals_only_changed": 0,
+          "max_uniform_radius": 1395,
+          "pairs_with_common_joint_flip": 19,
+          "selected": 12,
+          "selected_ready": 7,
+          "selected_ready_max_radius": 1395
+        },
+        "roles": {
+          "ActionProposal": {
+            "changed_words": 64,
+            "max_abs_ticks": 5810
+          },
+          "Communication": {
+            "changed_links": 16
+          },
+          "Decision": {
+            "changed_words": 0,
+            "max_abs_ticks": 0
+          },
+          "Evaluator": {
+            "changed_words": 64,
+            "max_abs_ticks": 2011
+          },
+          "MemoryRead": {
+            "changed_words": 64,
+            "max_abs_ticks": 7297
+          },
+          "Planner": {
+            "changed_words": 64,
+            "max_abs_ticks": 4504
+          },
+          "Plasticity": {
+            "changed_words": 64,
+            "max_abs_ticks": 19531
+          },
+          "Predictor": {
+            "changed_words": 64,
+            "max_abs_ticks": 4313
+          },
+          "Representation": {
+            "changed_words": 64,
+            "max_abs_ticks": 2525
+          },
+          "Router": {
+            "changed_words": 0,
+            "max_abs_ticks": 0
+          },
+          "Value": {
+            "changed_words": 64,
+            "max_abs_ticks": 4504
+          }
+        }
+      },
+      "0.1B vs 1B": {
+        "common_joint": {
+          "EPS_box_certified": 0,
+          "example": {
+            "box_radius": 1259,
+            "event": 9,
+            "fee": 7,
+            "first": 2,
+            "joint_high": 4327403,
+            "joint_low": 4323474,
+            "joint_test": 4325438,
+            "optimistic": -32958366604,
+            "pessimistic": 32980874298,
+            "ready": 1,
+            "retry_qr": [
+              6694834,
+              9979343
+            ],
+            "second": 3,
+            "selected": 1,
+            "stop_qr": [
+              6693573,
+              9976119
+            ],
+            "which_retries": 1
+          },
+          "marginals_only_changed": 0,
+          "max_uniform_radius": 1383,
+          "pairs_with_common_joint_flip": 19,
+          "selected": 12,
+          "selected_ready": 7,
+          "selected_ready_max_radius": 1383
+        },
+        "roles": {
+          "ActionProposal": {
+            "changed_words": 64,
+            "max_abs_ticks": 6597
+          },
+          "Communication": {
+            "changed_links": 16
+          },
+          "Decision": {
+            "changed_words": 0,
+            "max_abs_ticks": 0
+          },
+          "Evaluator": {
+            "changed_words": 64,
+            "max_abs_ticks": 1969
+          },
+          "MemoryRead": {
+            "changed_words": 64,
+            "max_abs_ticks": 9673
+          },
+          "Planner": {
+            "changed_words": 64,
+            "max_abs_ticks": 4616
+          },
+          "Plasticity": {
+            "changed_words": 64,
+            "max_abs_ticks": 19856
+          },
+          "Predictor": {
+            "changed_words": 64,
+            "max_abs_ticks": 5027
+          },
+          "Representation": {
+            "changed_words": 64,
+            "max_abs_ticks": 2172
+          },
+          "Router": {
+            "changed_words": 0,
+            "max_abs_ticks": 0
+          },
+          "Value": {
+            "changed_words": 64,
+            "max_abs_ticks": 4616
+          }
+        }
+      },
+      "0.5B vs 1B": {
+        "common_joint": {
+          "EPS_box_certified": 0,
+          "example": {
+            "box_radius": 485,
+            "event": 13,
+            "fee": 9,
+            "first": 1,
+            "joint_high": 7630513,
+            "joint_low": 7628880,
+            "joint_test": 7629696,
+            "optimistic": -13692849056,
+            "pessimistic": 13711269499,
+            "ready": 1,
+            "retry_qr": [
+              11805531,
+              11014210
+            ],
+            "second": 4,
+            "selected": 1,
+            "stop_qr": [
+              11805145,
+              11012839
+            ],
+            "which_retries": 0
+          },
+          "marginals_only_changed": 0,
+          "max_uniform_radius": 523,
+          "pairs_with_common_joint_flip": 19,
+          "selected": 12,
+          "selected_ready": 7,
+          "selected_ready_max_radius": 485
+        },
+        "roles": {
+          "ActionProposal": {
+            "changed_words": 64,
+            "max_abs_ticks": 3049
+          },
+          "Communication": {
+            "changed_links": 16
+          },
+          "Decision": {
+            "changed_words": 0,
+            "max_abs_ticks": 0
+          },
+          "Evaluator": {
+            "changed_words": 63,
+            "max_abs_ticks": 363
+          },
+          "MemoryRead": {
+            "changed_words": 64,
+            "max_abs_ticks": 6077
+          },
+          "Planner": {
+            "changed_words": 64,
+            "max_abs_ticks": 2754
+          },
+          "Plasticity": {
+            "changed_words": 64,
+            "max_abs_ticks": 7319
+          },
+          "Predictor": {
+            "changed_words": 64,
+            "max_abs_ticks": 2507
+          },
+          "Representation": {
+            "changed_words": 64,
+            "max_abs_ticks": 421
+          },
+          "Router": {
+            "changed_words": 0,
+            "max_abs_ticks": 0
+          },
+          "Value": {
+            "changed_words": 64,
+            "max_abs_ticks": 2754
+          }
+        }
+      }
+    }
+  },
+  "role_edges": {
+    "cases": 9408,
+    "decision_codes": {
+      "-1": 2586,
+      "0": 5400,
+      "1": 96,
+      "2": 269,
+      "3": 442,
+      "4": 615
+    }
+  }
+}
