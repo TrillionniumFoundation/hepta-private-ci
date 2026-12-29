@@ -486,7 +486,9 @@ fn journal_head_from_bytes(
 }
 
 #[cfg(feature = "hia-native")]
-fn encode_anchor(head: PlannerJournalHeadV1) -> Result<[u8; ANCHOR_BYTES], PlannerJournalStoreError> {
+fn encode_anchor(
+    head: PlannerJournalHeadV1,
+) -> Result<[u8; ANCHOR_BYTES], PlannerJournalStoreError> {
     anchor_native::encode(head)
 }
 
