@@ -1,0 +1,740 @@
+{
+ "batch_behavior": {
+  "assertion_text_lines": 253,
+  "deadline_call_sites": 103,
+  "maximum_group_size": 8,
+  "original_possible_later_positions": 22,
+  "quota_reopen_cases": [
+   {
+    "kept": 0,
+    "max_rows": 7,
+    "rejected": [
+     0,
+     8
+    ]
+   },
+   {
+    "kept": 8,
+    "max_rows": 15,
+    "rejected": [
+     8,
+     16
+    ]
+   }
+  ],
+  "ranges_start_inclusive_end_exclusive": {
+   "128": [
+    [
+     0,
+     8
+    ],
+    [
+     8,
+     16
+    ],
+    [
+     16,
+     24
+    ],
+    [
+     24,
+     32
+    ],
+    [
+     32,
+     40
+    ],
+    [
+     40,
+     48
+    ],
+    [
+     48,
+     56
+    ],
+    [
+     56,
+     64
+    ],
+    [
+     64,
+     72
+    ],
+    [
+     72,
+     80
+    ],
+    [
+     80,
+     88
+    ],
+    [
+     88,
+     96
+    ],
+    [
+     96,
+     104
+    ],
+    [
+     104,
+     112
+    ],
+    [
+     112,
+     120
+    ],
+    [
+     120,
+     127
+    ]
+   ],
+   "65": [
+    [
+     0,
+     8
+    ],
+    [
+     8,
+     16
+    ],
+    [
+     16,
+     24
+    ],
+    [
+     24,
+     32
+    ],
+    [
+     32,
+     40
+    ],
+    [
+     40,
+     48
+    ],
+    [
+     48,
+     56
+    ],
+    [
+     56,
+     64
+    ]
+   ]
+  },
+  "source_window_seconds": 10,
+  "writer_allowance_seconds": 5
+ },
+ "by_run": {
+  "149": {
+   "binary_sha256": "20dbaa1f911693fb3b9d8a046124cc810f7a4531a7f7fd1ea34671128d6bd47f",
+   "cases": [
+    {
+     "exit": 0,
+     "index": 0,
+     "invocation_elapsed_ns": 10152726990,
+     "raw_sha256": "e9e456200b3d7fc8ec288d74fed7a64041993998bcbe50b95d2862d71a538d06",
+     "seconds": "10.12",
+     "selector": "cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_last_original_window_stays_atomic_after_reopen"
+    },
+    {
+     "exit": 0,
+     "index": 1,
+     "invocation_elapsed_ns": 816469403,
+     "raw_sha256": "32927e02d38b22b3743af7fccec8d361f0635ef6ec03379815a10aba37285999",
+     "seconds": "0.78",
+     "selector": "cell::store::manifest_chunk_batch_tests::cold_codewords_preserve_all_rows_at_boundary_and_reopen_after_refusal"
+    },
+    {
+     "exit": 0,
+     "index": 2,
+     "invocation_elapsed_ns": 5228146429,
+     "raw_sha256": "0ab06c74a3dfbbe3590adb3a0f07f19771740b0ff5f2ebf0143694ae55cc1a64",
+     "seconds": "5.21",
+     "selector": "cell::retention::tests::retained_source_preserves_original_prefix_when_short_on_rows_or_bytes"
+    },
+    {
+     "exit": 0,
+     "index": 3,
+     "invocation_elapsed_ns": 45885740449,
+     "raw_sha256": "5f43fa3f218f3fa27e97f7d444092ad393fafc784795299f3313a883822d00d1",
+     "seconds": "45.84",
+     "selector": "cell::retention::tests::retained_source_cold_bytes_match_across_profile_edges"
+    },
+    {
+     "exit": 0,
+     "index": 4,
+     "invocation_elapsed_ns": 23274213559,
+     "raw_sha256": "cdfb6b344f099f2cb0581ef490050838f2bbe5949b931d9b12a651193634ed97",
+     "seconds": "23.23",
+     "selector": "cell::retention::tests::retention_population_batch_boundaries_preserve_complete_cold_bytes_and_duty"
+    },
+    {
+     "exit": 0,
+     "index": 5,
+     "invocation_elapsed_ns": 4250517813,
+     "raw_sha256": "668650419642f69ca2999a4c1760885e69c28966c0162de931ec4d30e84f484c",
+     "seconds": "4.21",
+     "selector": "cell::retention::tests::retention_population_tail_quota_rolls_back_current_batch_and_keeps_cold_prefix"
+    },
+    {
+     "exit": 0,
+     "index": 6,
+     "invocation_elapsed_ns": 2721054890,
+     "raw_sha256": "a58a05f318bf20e404e5479e2ac100d4cd6056b3eab9763e538d0b9bbcf2a2ca",
+     "seconds": "2.68",
+     "selector": "cell::retention::tests::retained_prefix_later_failure_preserves_first_batch_across_reopen"
+    },
+    {
+     "exit": 0,
+     "index": 7,
+     "invocation_elapsed_ns": 6231257023,
+     "raw_sha256": "01559becc537d467dd368744a0373f8266f7148b97207b79f2ad0e478dd27c46",
+     "seconds": "6.20",
+     "selector": "cell::retention::tests::retained_prefix_first_batch_quota_failure_leaves_no_manifest_after_reopen"
+    },
+    {
+     "exit": 0,
+     "index": 8,
+     "invocation_elapsed_ns": 1217659545,
+     "raw_sha256": "7f208fb35e7de0aa1d27b6414f8262a2add8eabbb3df96f9d7405b74f93f1485",
+     "seconds": "1.20",
+     "selector": "cell::retention::tests::retained_prefix_requires_ordered_members_and_original_deadline"
+    },
+    {
+     "exit": 0,
+     "index": 9,
+     "invocation_elapsed_ns": 415493545,
+     "raw_sha256": "0665e73d4a53b436ede0011c5cbd8c7b43e0dd3fb6297ef9cf44fbc008e1e77b",
+     "seconds": "0.39",
+     "selector": "cell::store::manifest_chunk_batch_tests::codeword_window_reopens_after_quota_refusal_and_idempotent_rewrite"
+    },
+    {
+     "exit": 0,
+     "index": 10,
+     "invocation_elapsed_ns": 465617668,
+     "raw_sha256": "8eba84f27b631647f0fa0d366968f8f3667fb8036a51161ef0790efe8e9edef5",
+     "seconds": "0.46",
+     "selector": "cell::store::manifest_chunk_batch_tests::codeword_window_enforces_full_groups_combined_bytes_and_original_deadline"
+    },
+    {
+     "exit": 0,
+     "index": 11,
+     "invocation_elapsed_ns": 10189827755,
+     "raw_sha256": "3089a16e8456fa16d745535b39acdae333defcc67f8af92ac638e510f8364de8",
+     "seconds": "10.14",
+     "selector": "cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_preserves_whole_words_at_window_quota_after_reopen"
+    },
+    {
+     "exit": 0,
+     "index": 12,
+     "invocation_elapsed_ns": 7734930904,
+     "raw_sha256": "6e349fc7c0614fc25e7a155a34dd3d9421e9fac436a71e7efe45e583ceed0698",
+     "seconds": "7.69",
+     "selector": "cell::version_retention::tests::shard_plan::retained_shard_plan_read_only_prefix_survives_unpublished_retry_and_reopen"
+    },
+    {
+     "exit": 0,
+     "index": 13,
+     "invocation_elapsed_ns": 7936577164,
+     "raw_sha256": "90568afe8f134fb98700e43df2c73a8ce78326698165413cab020176cdb805c8",
+     "seconds": "7.90",
+     "selector": "cell::version_retention::tests::shard_plan::retained_shard_plan_read_only_prefix_confirms_all_reopened_codewords"
+    },
+    {
+     "exit": 0,
+     "index": 14,
+     "invocation_elapsed_ns": 6281750608,
+     "raw_sha256": "b401f31fedf04d272d9c657d4758c5743cc0ec5f77d5ffda6b2ccf23b02577b5",
+     "seconds": "6.27",
+     "selector": "cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_resume_requires_originals_and_preserves_quota"
+    },
+    {
+     "exit": 0,
+     "index": 15,
+     "invocation_elapsed_ns": 10920390398,
+     "raw_sha256": "4ba7da2be0b9e5f660c7ddb7138a347f72b5135292086af6be7dab3377472d47",
+     "seconds": "10.86",
+     "selector": "cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_resume_preserves_gaps_gate_and_funding_after_reopen"
+    },
+    {
+     "exit": 0,
+     "index": 16,
+     "invocation_elapsed_ns": 1919538848,
+     "raw_sha256": "6a98cd7a4713d144da62f28bdb757cd096e13692d9942acb5bf01280fe5d6b02",
+     "seconds": "1.91",
+     "selector": "cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_open_from_cached_request_rechecks_original_after_reopen"
+    },
+    {
+     "exit": 0,
+     "index": 17,
+     "invocation_elapsed_ns": 7083715517,
+     "raw_sha256": "ed2e0cb6aabc7528fb657c8e7aa791203cfa3489027123f0740b828a71be4f74",
+     "seconds": "7.06",
+     "selector": "cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_open_from_cached_request_requires_all_slots_without_writing"
+    },
+    {
+     "exit": 0,
+     "index": 18,
+     "invocation_elapsed_ns": 3875249709,
+     "raw_sha256": "edfaea9e022ea2c6dabb712b06e692ec2b6cd2c27d035ac8647c27efd44fe367",
+     "seconds": "3.84",
+     "selector": "cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_reuses_only_local_immutable_encodings"
+    },
+    {
+     "exit": 0,
+     "index": 19,
+     "invocation_elapsed_ns": 5078891136,
+     "raw_sha256": "2030888a23fd3c14d0c27fd636287c97a2a7ad74c2dbb09affddc9bb656b574b",
+     "seconds": "5.04",
+     "selector": "cell::version_retention::tests::shard_plan::capacity::paged::paged_six_slot_batch_keeps_first_codeword_on_later_refusal_and_retry"
+    },
+    {
+     "exit": 0,
+     "index": 20,
+     "invocation_elapsed_ns": 3423055579,
+     "raw_sha256": "a03b39abd842f609217d59b7f3e60d5dbb45b1688476247d5e286f885c7e1826",
+     "seconds": "3.37",
+     "selector": "cell::version_retention::tests::shard_plan::capacity::paged::paged_six_slot_batch_last_pair_quota_failure_has_no_prefix_after_reopen"
+    },
+    {
+     "exit": 0,
+     "index": 21,
+     "invocation_elapsed_ns": 716219329,
+     "raw_sha256": "80dbad1add92ad9d93067a0f25869d08854508f8e6f1ae3966e5aa13663afc88",
+     "seconds": "0.71",
+     "selector": "cell::store::manifest_chunk_batch_tests::single_chunk_batch_real_sqlite_full_rolls_back_pairs_and_preserves_cold_prefix"
+    },
+    {
+     "exit": 0,
+     "index": 22,
+     "invocation_elapsed_ns": 4326318105,
+     "raw_sha256": "ed01574584cf96d54cc934e29f3e13d63bda3a999137797baef18eacbef3e254",
+     "seconds": "4.27",
+     "selector": "cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_current_read_matches_two_fresh_reads_across_owners"
+    },
+    {
+     "exit": 101,
+     "index": 23,
+     "invocation_elapsed_ns": 26386471043,
+     "panic_lines": [
+      "thread 'cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_batched_source_matches_direct_65_and_128_chunk_plans' (139109) panicked at crates/trnm-data-availability/src/cell/version_retention/tests/shard_plan_capacity.rs:374:14:",
+      "called `Result::unwrap()` on an `Err` value: CacheWriterBusy"
+     ],
+     "raw_sha256": "a5a3b788db1b5e2081020d3c74cfa8b1788f291c801eba48e4aa021ab907d264",
+     "seconds": "26.33",
+     "selector": "cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_batched_source_matches_direct_65_and_128_chunk_plans"
+    },
+    {
+     "exit": 0,
+     "index": 24,
+     "invocation_elapsed_ns": 41825930229,
+     "raw_sha256": "ae0903a50cba93f2715e9d63153a0b2a26f4add17afe99ce3538a5335c3bc4f4",
+     "seconds": "41.80",
+     "selector": "cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_initial_128_profile_accepts_complete_65_and_128_chunk_catalogs"
+    },
+    {
+     "exit": 0,
+     "index": 25,
+     "invocation_elapsed_ns": 2666042242,
+     "raw_sha256": "9a5b2e45f1daa2f1e58f50658ecd6229232105778215fbf8f63e5f682fdee8f2",
+     "seconds": "2.61",
+     "selector": "cell::discovery::tests::discovery_and_cell_requests_share_original_connection_and_actual_byte_budgets"
+    },
+    {
+     "exit": 0,
+     "index": 26,
+     "invocation_elapsed_ns": 3824417867,
+     "raw_sha256": "090211d7d888f81798a0ce5bf778c1d7b06facf70f87a5396a1867aeead7e3c3",
+     "seconds": "3.79",
+     "selector": "cell::discovery::tests::provider_identity_survives_budget_refusal_and_consumer_process_restart"
+    },
+    {
+     "exit": 0,
+     "index": 27,
+     "invocation_elapsed_ns": 415490523,
+     "raw_sha256": "07611a57ed1dc677f0738840adc10a58d0ba30bf5ea8610ab54bc7b733d10852",
+     "seconds": "0.40",
+     "selector": "cell::discovery::directory::same_clock_tests::server_lookup_reuses_only_a_confirmed_clock_and_rechecks_after_reopen"
+    },
+    {
+     "exit": 0,
+     "index": 28,
+     "invocation_elapsed_ns": 214844209,
+     "raw_sha256": "13e8c4275898887791d6cec16d11a097153afd29c1e00dc326493a7ade260166",
+     "seconds": "0.19",
+     "selector": "cell::discovery::directory::same_clock_tests::server_lookup_still_waits_for_commit_and_preserves_the_original_deadline"
+    }
+   ],
+   "outer_exit": 0,
+   "passed": 28,
+   "terminal": 101,
+   "total": 29,
+   "tree": "1a0be51a5e3673ec7bbe06b1677b9c6ed5412d3e"
+  },
+  "157": {
+   "binary_sha256": "60c81573033274c05696118b9e7f51c922e6d15eac9e343814588215f344a376",
+   "cases": [
+    {
+     "exit": 0,
+     "index": 0,
+     "raw_sha256": "320cc56a0c3d53c3cd7b449e93a103db8b685a56490623c499b17a260f113b37",
+     "seconds": "0.08",
+     "selector": "cell::version_retention::tests::shard_plan::capacity::capacity_batch_failure_reports_actual_quota_stage_and_durable_range"
+    },
+    {
+     "exit": 0,
+     "index": 1,
+     "raw_sha256": "11d28b7af231087d07c9620a15c5af6e8d7c0c0eeba81f408e02b24594db9d49",
+     "seconds": "1.45",
+     "selector": "cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_batched_source_matches_direct_65_and_128_chunk_plans"
+    },
+    {
+     "exit": 0,
+     "index": 2,
+     "raw_sha256": "6d8a9b6c62246a523a9ed4e74ab593e648176afdb6703c79f8fd947dc55305a9",
+     "seconds": "2.28",
+     "selector": "cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_initial_128_profile_accepts_complete_65_and_128_chunk_catalogs"
+    },
+    {
+     "exit": 0,
+     "index": 3,
+     "raw_sha256": "a9ce42f7eb99ac2a3be64deafe5027a0db72921644aa0a7fec6bd03d883142ea",
+     "seconds": "0.30",
+     "selector": "cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_last_original_window_stays_atomic_after_reopen"
+    },
+    {
+     "exit": 0,
+     "index": 4,
+     "raw_sha256": "c430f542c69f19e9460f2c2e49d3ce995f8262f56b181337c023034dddfde0c9",
+     "seconds": "0.31",
+     "selector": "cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_preserves_whole_words_at_window_quota_after_reopen"
+    }
+   ],
+   "outer_exit": 0,
+   "passed": 5,
+   "terminal": 0,
+   "total": 5,
+   "tree": "1b238743f323e942efd8ca43aaff8b363bc6d69d"
+  },
+  "164": {
+   "binary_sha256": "e00347b139a9189ffac723b76e90c7bc3d9efb953d5d6942115dc492cfcebb0c",
+   "cases": [
+    {
+     "exit": 0,
+     "index": 0,
+     "invocation_elapsed_ns": 22526241665,
+     "raw_sha256": "c1586aea6e251445860b3b2daaab08b7c9b24d6b569101ebb7e0e18d610e731f",
+     "seconds": "22.51",
+     "selector": "cell::version_retention::tests::shard_plan::capacity::capacity_batch_failure_reports_actual_quota_stage_and_durable_range"
+    },
+    {
+     "diagnostic": {
+      "complete": 65,
+      "elapsed_ns": 10582277281,
+      "error": "Io(Custom { kind: TimedOut, error: \"cell absolute deadline\" })",
+      "model": 64,
+      "phase": "source_batch",
+      "range": [
+       32,
+       40
+      ],
+      "remaining_ns": 0,
+      "source_mode": null
+     },
+     "exit": 101,
+     "index": 1,
+     "invocation_elapsed_ns": 22571238697,
+     "panic_lines": [
+      "thread 'cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_batched_source_matches_direct_65_and_128_chunk_plans' (235892) panicked at crates/trnm-data-availability/src/cell/version_retention/tests/shard_plan_capacity.rs:83:47:",
+      "stage=source_batch complete_chunks=65 model_chunks=64 range=32..40 elapsed_ns=10582277281 remaining_ns=0 error=Io(Custom { kind: TimedOut, error: \"cell absolute deadline\" })"
+     ],
+     "raw_sha256": "e2500cb7ec66a9c729012d443241a1ebd8c7808cc39727a5121ecbd4e96ce941",
+     "seconds": "22.53",
+     "selector": "cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_batched_source_matches_direct_65_and_128_chunk_plans"
+    },
+    {
+     "diagnostic": {
+      "complete": 65,
+      "elapsed_ns": 10247340239,
+      "error": "Invalid(\"retained shard plan deadline\")",
+      "model": 64,
+      "phase": "plan_create",
+      "range": [
+       0,
+       65
+      ],
+      "remaining_ns": 0,
+      "source_mode": "PerChunk"
+     },
+     "exit": 101,
+     "index": 2,
+     "invocation_elapsed_ns": 107004710882,
+     "panic_lines": [
+      "thread 'cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_initial_128_profile_accepts_complete_65_and_128_chunk_catalogs' (237456) panicked at crates/trnm-data-availability/src/cell/version_retention/tests/shard_plan_capacity.rs:199:21:",
+      "stage=plan_create complete_chunks=65 model_chunks=64 range=0..65 elapsed_ns=10247340239 remaining_ns=0 source=PerChunk error=Invalid(\"retained shard plan deadline\")"
+     ],
+     "raw_sha256": "a3bc7ca64d1f9794fc485e98ed09b62e69dd7c82e52635fa92011e50333cffe1",
+     "seconds": "107.00",
+     "selector": "cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_initial_128_profile_accepts_complete_65_and_128_chunk_catalogs"
+    },
+    {
+     "diagnostic": {
+      "complete": 128,
+      "elapsed_ns": 10399692948,
+      "error": "CacheWriterBusy",
+      "model": 127,
+      "phase": "source_batch",
+      "range": [
+       64,
+       72
+      ],
+      "remaining_ns": 0,
+      "source_mode": null
+     },
+     "exit": 101,
+     "index": 3,
+     "invocation_elapsed_ns": 16609644071,
+     "panic_lines": [
+      "thread 'cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_last_original_window_stays_atomic_after_reopen' (245063) panicked at crates/trnm-data-availability/src/cell/version_retention/tests/shard_plan_capacity.rs:83:47:",
+      "stage=source_batch complete_chunks=128 model_chunks=127 range=64..72 elapsed_ns=10399692948 remaining_ns=0 error=CacheWriterBusy"
+     ],
+     "raw_sha256": "698c6a82297e08f03e95f4da4dd47b7a7488396835d0a1f7d0997196c9a80566",
+     "seconds": "16.58",
+     "selector": "cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_last_original_window_stays_atomic_after_reopen"
+    },
+    {
+     "exit": 0,
+     "index": 4,
+     "invocation_elapsed_ns": 20900519910,
+     "raw_sha256": "372d59adae1073492e1f34e0024391fe6e150e97bfc9511e5cececcb410aad91",
+     "seconds": "20.86",
+     "selector": "cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_preserves_whole_words_at_window_quota_after_reopen"
+    },
+    {
+     "exit": 0,
+     "index": 5,
+     "invocation_elapsed_ns": 2785089308,
+     "raw_sha256": "b32b5c85bd2ea1baeb4898a36697b593e5199b7d7a652f051f3b100a433b0f57",
+     "seconds": "2.66",
+     "selector": "cell::discovery::directory::first_publication_rebinds_reads_and_reopens_without_metadata_writes"
+    },
+    {
+     "exit": 0,
+     "index": 6,
+     "invocation_elapsed_ns": 4865108938,
+     "raw_sha256": "4708282b0898568f483a8406f0dd6af8adaa7605ac70e769c82a95c8fce85420",
+     "seconds": "4.61",
+     "selector": "cell::discovery::directory::deadline_tests::lookup_commit_contention_keeps_original_deadline"
+    },
+    {
+     "exit": 0,
+     "index": 7,
+     "invocation_elapsed_ns": 3417977085,
+     "raw_sha256": "d8e09b68be1becb338871adbd1c8bfccee70fb3875ad0d653e72268109e4fdee",
+     "seconds": "3.21",
+     "selector": "cell::discovery::directory::deadline_tests::lookup_owner_contention_keeps_original_deadline"
+    },
+    {
+     "exit": 0,
+     "index": 8,
+     "invocation_elapsed_ns": 3693014202,
+     "raw_sha256": "2a8edfb232d93bafc977eda0bf83c37de40e830b991c43e3ecee0ac67e94090d",
+     "seconds": "3.44",
+     "selector": "cell::discovery::directory::deadline_tests::lookup_writer_contention_keeps_original_deadline"
+    },
+    {
+     "exit": 0,
+     "index": 9,
+     "invocation_elapsed_ns": 3405230463,
+     "raw_sha256": "30b35809d2e4e3044e6d085ca218296ef36b50eeffc9abc417aad8c354d1801b",
+     "seconds": "3.27",
+     "selector": "cell::discovery::directory::deadline_tests::publish_commit_contention_keeps_original_deadline"
+    },
+    {
+     "exit": 0,
+     "index": 10,
+     "invocation_elapsed_ns": 2979776503,
+     "raw_sha256": "d9c3a44baa44b18c074beee849eeb3d3ed15e54c1e96ebc820a4381e27ff7cb9",
+     "seconds": "2.88",
+     "selector": "cell::discovery::directory::deadline_tests::publish_owner_contention_keeps_original_deadline"
+    },
+    {
+     "exit": 0,
+     "index": 11,
+     "invocation_elapsed_ns": 2478694070,
+     "raw_sha256": "fa5612e7e3c60ff6e2e451aa509cca8967574fd8e0a269e6ece5f1b79b6dbd12",
+     "seconds": "2.41",
+     "selector": "cell::discovery::directory::deadline_tests::publish_writer_contention_keeps_original_deadline"
+    },
+    {
+     "exit": 0,
+     "index": 12,
+     "invocation_elapsed_ns": 3400995881,
+     "raw_sha256": "a71e0db8eb4edc7b55c59cdefeda4d8022042eff29dc9898249f032ba8a06e17",
+     "seconds": "3.29",
+     "selector": "cell::discovery::directory::same_clock_tests::server_lookup_reuses_only_a_confirmed_clock_and_rechecks_after_reopen"
+    },
+    {
+     "exit": 0,
+     "index": 13,
+     "invocation_elapsed_ns": 1660597550,
+     "raw_sha256": "c0a3f6d08d9bc75f23ea88f4b452076db91f323d6b1201f0833d8094eab86093",
+     "seconds": "1.50",
+     "selector": "cell::discovery::directory::same_clock_tests::server_lookup_still_waits_for_commit_and_preserves_the_original_deadline"
+    },
+    {
+     "discovery": {
+      "elapsed_ns": 201383322,
+      "error": "WouldBlock",
+      "kind": 2,
+      "line": 427,
+      "local_ordinal": 1,
+      "loop_index": null,
+      "os_code": 11,
+      "phase": "reply_header",
+      "received_bytes": 0,
+      "server_sync_time_ns": null
+     },
+     "exit": 101,
+     "index": 14,
+     "invocation_elapsed_ns": 9753221290,
+     "panic_lines": [
+      "test cell::discovery::tests::discovery_and_cell_requests_share_original_connection_and_actual_byte_budgets ... cell_discovery phase=exchange ordinal=1 kind=2 last_stage=reply_header elapsed_ns=201383322 received_bytes=0 failure=Some((\"io\", Some(WouldBlock), Some(11)))",
+      "thread 'cell::discovery::tests::discovery_and_cell_requests_share_original_connection_and_actual_byte_budgets' (250045) panicked at crates/trnm-data-availability/src/cell/discovery/tests.rs:427:89:",
+      "called `Result::unwrap()` on an `Err` value: Io(Os { code: 11, kind: WouldBlock, message: \"Resource temporarily unavailable\" })"
+     ],
+     "raw_sha256": "7ba255cb771f01850200083b9170a4443f4c1c9c22907785d54839099afe9e8b",
+     "seconds": "9.68",
+     "selector": "cell::discovery::tests::discovery_and_cell_requests_share_original_connection_and_actual_byte_budgets"
+    },
+    {
+     "discovery": {
+      "elapsed_ns": 205122089,
+      "error": "WouldBlock",
+      "kind": 2,
+      "line": 1445,
+      "local_ordinal": 1,
+      "loop_index": null,
+      "os_code": 11,
+      "phase": "reply_header",
+      "received_bytes": 0,
+      "server_sync_time_ns": null
+     },
+     "exit": 101,
+     "index": 15,
+     "invocation_elapsed_ns": 10449231708,
+     "panic_lines": [
+      "test cell::discovery::tests::provider_identity_survives_budget_refusal_and_consumer_process_restart ... cell_discovery phase=exchange ordinal=1 kind=2 last_stage=reply_header elapsed_ns=205122089 received_bytes=0 failure=Some((\"io\", Some(WouldBlock), Some(11)))",
+      "thread 'cell::discovery::tests::provider_identity_survives_budget_refusal_and_consumer_process_restart' (250786) panicked at crates/trnm-data-availability/src/cell/discovery/tests.rs:1445:18:",
+      "called `Result::unwrap()` on an `Err` value: Io(Os { code: 11, kind: WouldBlock, message: \"Resource temporarily unavailable\" })"
+     ],
+     "raw_sha256": "a554700ea69aab15ff71e679b92f3cbf04fca8d5daa4bc6763245b5664691003",
+     "seconds": "10.25",
+     "selector": "cell::discovery::tests::provider_identity_survives_budget_refusal_and_consumer_process_restart"
+    },
+    {
+     "discovery": {
+      "elapsed_ns": 202385815,
+      "error": "WouldBlock",
+      "kind": 2,
+      "line": 509,
+      "local_ordinal": 1,
+      "loop_index": null,
+      "os_code": 11,
+      "phase": "reply_header",
+      "received_bytes": 0,
+      "server_sync_time_ns": null
+     },
+     "exit": 101,
+     "index": 16,
+     "invocation_elapsed_ns": 13250103576,
+     "panic_lines": [
+      "test cell::discovery::tests::first_manifest_read_preserves_cold_warm_status_and_exact_rejection_counts ... cell_discovery phase=exchange ordinal=1 kind=2 last_stage=reply_header elapsed_ns=202385815 received_bytes=0 failure=Some((\"io\", Some(WouldBlock), Some(11)))",
+      "thread 'cell::discovery::tests::first_manifest_read_preserves_cold_warm_status_and_exact_rejection_counts' (251607) panicked at crates/trnm-data-availability/src/cell/discovery/tests.rs:509:10:",
+      "called `Result::unwrap()` on an `Err` value: Io(Os { code: 11, kind: WouldBlock, message: \"Resource temporarily unavailable\" })"
+     ],
+     "raw_sha256": "38a1d77c3b9299aac27fb8a0cd518c4d71c8e03e9cf54878eef14110a28eaca1",
+     "seconds": "13.18",
+     "selector": "cell::discovery::tests::first_manifest_read_preserves_cold_warm_status_and_exact_rejection_counts"
+    }
+   ],
+   "outer_exit": 0,
+   "passed": 11,
+   "terminal": 101,
+   "total": 17,
+   "tree": "1b238743f323e942efd8ca43aaff8b363bc6d69d"
+  }
+ },
+ "prior_failure": {
+  "cause": null,
+  "complete_chunks": null,
+  "elapsed_in_stage_ns": null,
+  "failed_range": null,
+  "line": 374,
+  "native_exit": 101,
+  "phase": "later source batch",
+  "prior_error": "CacheWriterBusy",
+  "remaining_ns": null,
+  "tree": "1a0be51a5e3673ec7bbe06b1677b9c6ed5412d3e"
+ },
+ "summary": {
+  "all_failures": [
+   {
+    "exit": 101,
+    "group": "149",
+    "ordinal": 23,
+    "selector": "cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_batched_source_matches_direct_65_and_128_chunk_plans"
+   },
+   {
+    "exit": 101,
+    "group": "164",
+    "ordinal": 1,
+    "selector": "cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_batched_source_matches_direct_65_and_128_chunk_plans"
+   },
+   {
+    "exit": 101,
+    "group": "164",
+    "ordinal": 2,
+    "selector": "cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_initial_128_profile_accepts_complete_65_and_128_chunk_catalogs"
+   },
+   {
+    "exit": 101,
+    "group": "164",
+    "ordinal": 3,
+    "selector": "cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_last_original_window_stays_atomic_after_reopen"
+   },
+   {
+    "exit": 101,
+    "group": "164",
+    "ordinal": 14,
+    "selector": "cell::discovery::tests::discovery_and_cell_requests_share_original_connection_and_actual_byte_budgets"
+   },
+   {
+    "exit": 101,
+    "group": "164",
+    "ordinal": 15,
+    "selector": "cell::discovery::tests::provider_identity_survives_budget_refusal_and_consumer_process_restart"
+   },
+   {
+    "exit": 101,
+    "group": "164",
+    "ordinal": 16,
+    "selector": "cell::discovery::tests::first_manifest_read_preserves_cold_warm_status_and_exact_rejection_counts"
+   }
+  ],
+  "capacity_passes_157": 5,
+  "capacity_passes_164": 2,
+  "commit": "aeddb9efb55bab13f78dd1a82cab0b815dc6fd68",
+  "discovery_passes_164": 9,
+  "distinct_new_tree_selectors": 17,
+  "new_tree_launches": 22,
+  "production_activation": false,
+  "same_executable_digest": false,
+  "same_roster_digest": true,
+  "same_tree_overlap": 5,
+  "tree": "1b238743f323e942efd8ca43aaff8b363bc6d69d"
+ }
+}
