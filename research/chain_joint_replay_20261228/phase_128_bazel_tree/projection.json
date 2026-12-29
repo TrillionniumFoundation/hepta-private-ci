@@ -1,0 +1,392 @@
+{
+  "build": {
+    "actions": 4449,
+    "analyzed": [
+      4,
+      1285,
+      111801,
+      766
+    ],
+    "file": {
+      "bytes": 130530,
+      "scrubbed": "f1c4e5de5cdce8cbe87faf74b7842dcd53e984f64907dcfd8434ab0c95af3e69",
+      "sha256": "f4959e60a4f464407f7cb130df13d48520161fb5f5edf027832385b6b3928c49"
+    },
+    "log_success_marker": true,
+    "original_outer_exit": null,
+    "processes": [
+      4449,
+      9686,
+      47,
+      4402
+    ],
+    "rust_warnings_emitted": 4,
+    "warnings": [
+      "platforms",
+      "rules_cc",
+      "libgit2-sys",
+      "libssh2-sys"
+    ]
+  },
+  "entries": 22106,
+  "exceptions": 0,
+  "finished": "2026-12-29T03:26:59Z",
+  "head": "3f5fbbab3f230fbdd72818b9eba27d8c7124fd83",
+  "index_sha256": "d9dc98ebe99539ff38fb80b54209224f90cb54af81a1e1e4a3dd50c6344cf75a",
+  "libraries": {
+    "bin/codex-rs/hepta-agentd/libcodex_hepta_agentd-923478033.rlib": {
+      "bytes": 42745974,
+      "metadata": 1,
+      "objects": 16,
+      "sha256": "e72b8153461b6d442d40df3b3fa6c790725d93998fac0b3cb4b7788d43ad8b29"
+    },
+    "bin/codex-rs/hepta-fleet/libcodex_hepta_fleet-2259406880.rlib": {
+      "bytes": 5607062,
+      "metadata": 1,
+      "objects": 16,
+      "sha256": "f920881c8e5bb6f0733e0846906fecfe7ed24febccd0746d04040f63835dfd8f"
+    },
+    "bin/codex-rs/hepta-infer-worker-host/libcodex_hepta_infer_worker_host-2049389014.rlib": {
+      "bytes": 8838084,
+      "metadata": 1,
+      "objects": 16,
+      "sha256": "3680e756580fd76c92157598c86d8861d30e2159cf032141ac31f799be407fef"
+    },
+    "bin/codex-rs/hepta-neuron/libcodex_hepta_neuron-571023749.rlib": {
+      "bytes": 11713494,
+      "metadata": 1,
+      "objects": 16,
+      "sha256": "e5f166cfa8a8843e8f0f774b0d64642f3a35978c01a832ec251bbc8cf354b622"
+    }
+  },
+  "lock_files": {
+    ".bazelversion": "1b9487d55bea47fea50d226cc9c53bc548877ad2a318bac8fbc8b320f429e5c5",
+    "MODULE.bazel": "98d8f6167e144b5dc9dbabcd27e24bbca600de5f2a5ce75bfeb6f802d188d5c4",
+    "MODULE.bazel.lock": "13aed0a7d4c5cf6603a66f078478849364dfa037ac4bba8b2dd505e8f4c9d36e",
+    "codex-rs/Cargo.lock": "b90a1ac0ba9ae51db0a6e26239c14e591f8ecc0a4f696d1a88b12d19487fb668",
+    "codex-rs/Cargo.toml": "cb63197f0a3515da3b36c5ff5985b0ab6cea7a4ac3fa93f84082d3883354981d",
+    "codex-rs/hepta-fleet/BUILD.bazel": "fd56928559f52f7038e76e5aca9a5abe4a55f138226d7ede8050594a10ac7647",
+    "codex-rs/hepta-neuron/BUILD.bazel": "72535de3943fd1cf8b9595c7a005afb03158251a67bf7a8a3301ad87c7206b25"
+  },
+  "observations": {
+    "s127chainlink": "d4d77753735208147efc3cf1690c3ca59742182a96366c131ff4cd23a860ab87",
+    "s128bazelecho": "f2c57896e0cf583c21113a7070a2791700cf243fa191d3251f700de79976ad47"
+  },
+  "observed": "2026-12-29T03:22:57Z",
+  "prefix_bytes": 2302,
+  "prefix_sha256": "074dea3403cf07fb72d182a4bd23c49e08406334a6363c7d538d59bc0e223703",
+  "receipt_sha256": "58af43c28481672102e7f5e81ca156bf6aa6526c7a91fff240bc2e8c3c653b39",
+  "schema": "desktop128.1",
+  "seal_script_sha256": "d568982fe7644e83c994dd75436891b30df20340642cfe0213e9c40f8d353347",
+  "targets": {
+    "hepta-fleet/hepta-fleet-leased-bin-unit-tests": "PASSED",
+    "hepta-fleet/hepta-fleet-unit-tests": "PASSED",
+    "hepta-neuron/hepta-cell-population-bin-unit-tests": "PASSED",
+    "hepta-neuron/hepta-neuron-hcsn_pen_phase-test": "PASSED",
+    "hepta-neuron/hepta-neuron-hcsn_pen_phase-test-windows-cross": "SKIPPED",
+    "hepta-neuron/hepta-neuron-hcsn_qvi_golden-test": "PASSED",
+    "hepta-neuron/hepta-neuron-hcsn_qvi_golden-test-windows-cross": "SKIPPED",
+    "hepta-neuron/hepta-neuron-hcsn_qvi_trained_predictions-test": "PASSED",
+    "hepta-neuron/hepta-neuron-hcsn_qvi_trained_predictions-test-windows-cross": "SKIPPED",
+    "hepta-neuron/hepta-neuron-hcsn_shadow_readout-test": "PASSED",
+    "hepta-neuron/hepta-neuron-hcsn_shadow_readout-test-windows-cross": "SKIPPED",
+    "hepta-neuron/hepta-neuron-plasticity_allocation_probe-test": "PASSED",
+    "hepta-neuron/hepta-neuron-plasticity_allocation_probe-test-windows-cross": "SKIPPED",
+    "hepta-neuron/hepta-neuron-unit-tests": "PASSED"
+  },
+  "test": {
+    "actions": 58,
+    "analyzed": [
+      20,
+      312,
+      48462,
+      200
+    ],
+    "file": {
+      "bytes": 4589,
+      "scrubbed": "05ca9bb74e7c56e4a1d3907cacd2cfef28d909c6ff5a001b0c02dea6cf0a9123",
+      "sha256": "c6ba0ecf3c2c74259b97983fb770c3b040f46a067353a9152310401d75cdaf43"
+    },
+    "log_success_marker": true,
+    "original_outer_exit": null,
+    "processes": [
+      58,
+      2121,
+      38,
+      29
+    ],
+    "rust_warnings_emitted": 0,
+    "warnings": [
+      "platforms",
+      "rules_cc",
+      "libgit2-sys",
+      "libssh2-sys"
+    ]
+  },
+  "tests": {
+    "hepta-fleet/hepta-fleet-leased-bin-unit-tests": {
+      "failed": 0,
+      "filtered": 0,
+      "headings": [
+        0
+      ],
+      "ignored": 0,
+      "log": {
+        "bytes": 313,
+        "scrubbed": "a4dc931a45e2a708fa965330eac0a801e2098bf98434ae71daed70d697d8d6b2",
+        "sha256": "a4dc931a45e2a708fa965330eac0a801e2098bf98434ae71daed70d697d8d6b2"
+      },
+      "measured": 0,
+      "passed": 0,
+      "sorted_names_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "run",
+      "unique_ok": 0,
+      "xml": {
+        "bytes": 755,
+        "scrubbed": "23ff15fa91931f53d2b737d04da2d0549ce8b01e5ea19c797ad67dd41b810770",
+        "sha256": "23ff15fa91931f53d2b737d04da2d0549ce8b01e5ea19c797ad67dd41b810770"
+      },
+      "xml_counts": [
+        1,
+        0,
+        0
+      ],
+      "xml_stdout_match": true
+    },
+    "hepta-fleet/hepta-fleet-unit-tests": {
+      "failed": 0,
+      "filtered": 0,
+      "headings": [
+        54
+      ],
+      "ignored": 0,
+      "log": {
+        "bytes": 5155,
+        "scrubbed": "8a90b9820344a7f88efa1f7961949c3bf31de4efe201a620dff5d313e189e480",
+        "sha256": "8a90b9820344a7f88efa1f7961949c3bf31de4efe201a620dff5d313e189e480"
+      },
+      "measured": 0,
+      "passed": 54,
+      "sorted_names_sha256": "3776369e7e20e4ef9dee8e13984f4e28d5253b4d012541c4eae7c9eca4f54da7",
+      "status": "run",
+      "unique_ok": 54,
+      "xml": {
+        "bytes": 5577,
+        "scrubbed": "11c1cebc2ac276eb091ab10f952329913be25c454362eb8489e1143bda2608fe",
+        "sha256": "11c1cebc2ac276eb091ab10f952329913be25c454362eb8489e1143bda2608fe"
+      },
+      "xml_counts": [
+        1,
+        0,
+        0
+      ],
+      "xml_stdout_match": true
+    },
+    "hepta-neuron/hepta-cell-population-bin-unit-tests": {
+      "failed": 0,
+      "filtered": 0,
+      "headings": [
+        0
+      ],
+      "ignored": 0,
+      "log": {
+        "bytes": 317,
+        "scrubbed": "026a7ff6426304a27c533e901b9cffff11926ea0d0d9c43e6c9ea3067cfeae7a",
+        "sha256": "026a7ff6426304a27c533e901b9cffff11926ea0d0d9c43e6c9ea3067cfeae7a"
+      },
+      "measured": 0,
+      "passed": 0,
+      "sorted_names_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "run",
+      "unique_ok": 0,
+      "xml": {
+        "bytes": 767,
+        "scrubbed": "c996ff1fb69a466684dd47672c7fcabf8084bba474b0d751168897764aa882b8",
+        "sha256": "c996ff1fb69a466684dd47672c7fcabf8084bba474b0d751168897764aa882b8"
+      },
+      "xml_counts": [
+        1,
+        0,
+        0
+      ],
+      "xml_stdout_match": true
+    },
+    "hepta-neuron/hepta-neuron-hcsn_pen_phase-test": {
+      "failed": 0,
+      "filtered": 0,
+      "headings": [
+        4
+      ],
+      "ignored": 0,
+      "log": {
+        "bytes": 603,
+        "scrubbed": "cdf7371edd739fa1b9ff32e0548e35f107ea64e4db0efc87f189ad278d1ea9d5",
+        "sha256": "cdf7371edd739fa1b9ff32e0548e35f107ea64e4db0efc87f189ad278d1ea9d5"
+      },
+      "measured": 0,
+      "passed": 4,
+      "sorted_names_sha256": "c5d6c78d54a5f83399c7140aae8fca735980e6d025c8a1453b4e18d8ce5603b3",
+      "status": "run",
+      "unique_ok": 4,
+      "xml": {
+        "bytes": 1045,
+        "scrubbed": "f747614da6bef7a53a59bc422625d2f90c12e01f1cbc70b31040f296b7c96083",
+        "sha256": "f747614da6bef7a53a59bc422625d2f90c12e01f1cbc70b31040f296b7c96083"
+      },
+      "xml_counts": [
+        1,
+        0,
+        0
+      ],
+      "xml_stdout_match": true
+    },
+    "hepta-neuron/hepta-neuron-hcsn_qvi_golden-test": {
+      "failed": 0,
+      "filtered": 0,
+      "headings": [
+        4
+      ],
+      "ignored": 0,
+      "log": {
+        "bytes": 564,
+        "scrubbed": "4d81f9678761476b5ac4f2bda40b1742ef415def2b8d43501fe91904c6145b8b",
+        "sha256": "4d81f9678761476b5ac4f2bda40b1742ef415def2b8d43501fe91904c6145b8b"
+      },
+      "measured": 0,
+      "passed": 4,
+      "sorted_names_sha256": "83cd925f5e1b774ba009f303aa3b445a6c2b3427516e3431525ec629bcf88658",
+      "status": "run",
+      "unique_ok": 4,
+      "xml": {
+        "bytes": 1008,
+        "scrubbed": "a2c8ffb2791893337d33f34e44692a234e720b9bf0acdb2da71fb005dfdc8ca6",
+        "sha256": "a2c8ffb2791893337d33f34e44692a234e720b9bf0acdb2da71fb005dfdc8ca6"
+      },
+      "xml_counts": [
+        1,
+        0,
+        0
+      ],
+      "xml_stdout_match": true
+    },
+    "hepta-neuron/hepta-neuron-hcsn_qvi_trained_predictions-test": {
+      "failed": 0,
+      "filtered": 0,
+      "headings": [
+        1
+      ],
+      "ignored": 0,
+      "log": {
+        "bytes": 407,
+        "scrubbed": "c350cc37627dd3b79a7c385a95c771f687b01b204ad6774227c0395cd8397a81",
+        "sha256": "c350cc37627dd3b79a7c385a95c771f687b01b204ad6774227c0395cd8397a81"
+      },
+      "measured": 0,
+      "passed": 1,
+      "sorted_names_sha256": "1d009942b094ccce783c5c47fcc11bda04d8fe92b695c2f5ae44b0ae288a0bae",
+      "status": "run",
+      "unique_ok": 1,
+      "xml": {
+        "bytes": 879,
+        "scrubbed": "be93d56cdbfe64a65c7a39f9c1fdb3f408beaac3420c67eaf7eddd5d40c404f9",
+        "sha256": "be93d56cdbfe64a65c7a39f9c1fdb3f408beaac3420c67eaf7eddd5d40c404f9"
+      },
+      "xml_counts": [
+        1,
+        0,
+        0
+      ],
+      "xml_stdout_match": true
+    },
+    "hepta-neuron/hepta-neuron-hcsn_shadow_readout-test": {
+      "failed": 0,
+      "filtered": 0,
+      "headings": [
+        7
+      ],
+      "ignored": 0,
+      "log": {
+        "bytes": 793,
+        "scrubbed": "2e694e0c1a4fd9b697013e97fda146cb45ecb78175d9413af2c9f400c94bb29f",
+        "sha256": "2e694e0c1a4fd9b697013e97fda146cb45ecb78175d9413af2c9f400c94bb29f"
+      },
+      "measured": 0,
+      "passed": 7,
+      "sorted_names_sha256": "32077c12399584801fedcdc7912a9d1326df3a60c9027f96c1843d05bdd61dad",
+      "status": "run",
+      "unique_ok": 7,
+      "xml": {
+        "bytes": 1245,
+        "scrubbed": "f4f4b235c03f40918416fdd1e99cffe56cb452b667732eaddea05200df73c666",
+        "sha256": "f4f4b235c03f40918416fdd1e99cffe56cb452b667732eaddea05200df73c666"
+      },
+      "xml_counts": [
+        1,
+        0,
+        0
+      ],
+      "xml_stdout_match": true
+    },
+    "hepta-neuron/hepta-neuron-plasticity_allocation_probe-test": {
+      "failed": 0,
+      "filtered": 0,
+      "headings": [
+        3
+      ],
+      "ignored": 0,
+      "log": {
+        "bytes": 553,
+        "scrubbed": "b7ba196a409986ab9ab3d6ebb5e31edbfeef5a88ec142e43adf4dbf7786f8109",
+        "sha256": "b7ba196a409986ab9ab3d6ebb5e31edbfeef5a88ec142e43adf4dbf7786f8109"
+      },
+      "measured": 0,
+      "passed": 3,
+      "sorted_names_sha256": "3bc56ce03e6a7b7ef7c6f1c97dfab855eddce688270a67e99d487faa37f4e81f",
+      "status": "run",
+      "unique_ok": 3,
+      "xml": {
+        "bytes": 1021,
+        "scrubbed": "1a91cf93248f5d9c1779eacb5f515aedce63ff6d39c6c0a8d76d478e55163eb4",
+        "sha256": "1a91cf93248f5d9c1779eacb5f515aedce63ff6d39c6c0a8d76d478e55163eb4"
+      },
+      "xml_counts": [
+        1,
+        0,
+        0
+      ],
+      "xml_stdout_match": true
+    },
+    "hepta-neuron/hepta-neuron-unit-tests": {
+      "failed": 0,
+      "filtered": 0,
+      "headings": [
+        303,
+        1
+      ],
+      "ignored": 0,
+      "log": {
+        "bytes": 29604,
+        "scrubbed": "719d7fec81aea3241c7595746edf273f2e9c6c50fb0bdea5695bc79cd0799515",
+        "sha256": "719d7fec81aea3241c7595746edf273f2e9c6c50fb0bdea5695bc79cd0799515"
+      },
+      "measured": 0,
+      "passed": 303,
+      "sorted_names_sha256": "16c7c95dc28a722ff4c6a81c0b2c47da5fb9ab536873645bb7a92fd88e19832c",
+      "status": "run",
+      "unique_ok": 303,
+      "xml": {
+        "bytes": 30030,
+        "scrubbed": "9899b3dd0890230e0a08cc929b815b1c8aafd371a782226267885472340c67e2",
+        "sha256": "9899b3dd0890230e0a08cc929b815b1c8aafd371a782226267885472340c67e2"
+      },
+      "xml_counts": [
+        1,
+        0,
+        0
+      ],
+      "xml_stdout_match": true
+    }
+  },
+  "transfer_sha256": "cc7135c752481bece2f86f83a14b521b48b8681bab8b08875a45faa268027a8e",
+  "tree": "334b2648b39900ad350e2b0770d02f339139a8e8"
+}
