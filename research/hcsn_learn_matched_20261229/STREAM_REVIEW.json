@@ -1,0 +1,174 @@
+{
+  "exact_grid_witness": {
+    "allowed_numerator": 17179869184,
+    "binary64_reference": 5866007863497296,
+    "difference": 5.551115123125783e-17,
+    "index_zero_based": 11,
+    "integer": 5866007863497297,
+    "old_test_passed": false
+  },
+  "gates": {
+    "comparisons": 37,
+    "passed": {
+      "average_retention": false,
+      "credit": false,
+      "experts": false,
+      "full": false,
+      "matched_correction": false,
+      "mixtures": false,
+      "physical": false,
+      "pointwise_retention": false,
+      "rollback": true,
+      "same_hidden": false
+    },
+    "wins": {
+      "credit": [
+        "frozen",
+        "opposite"
+      ],
+      "experts": [
+        "last_value",
+        "mean144",
+        "day",
+        "week",
+        "fourweek",
+        "level",
+        "shared",
+        "ar",
+        "var",
+        "leader"
+      ],
+      "mixtures": [
+        "frames",
+        "combined"
+      ],
+      "physical": [
+        "frames"
+      ],
+      "same_hidden": []
+    }
+  },
+  "guard_counts": {
+    "incumbent": {
+      "adjusted_rows_bytes": 0,
+      "continuous_changes": 93,
+      "continuous_fallback_share": 0.947452229299363,
+      "counts": {
+        "changed": 372,
+        "direct": 396,
+        "over_budget": 0,
+        "repair_admitted": 0,
+        "repair_rejected": 0,
+        "repair_requested": 0,
+        "returned": 7140,
+        "same_proposal": 12
+      },
+      "fallback_share": 0.947452229299363
+    },
+    "project_bounded": {
+      "adjusted_rows_bytes": 29274000,
+      "continuous_changes": 1826,
+      "continuous_fallback_share": 0.027600849256900213,
+      "counts": {
+        "changed": 7162,
+        "direct": 396,
+        "over_budget": 350,
+        "repair_admitted": 6790,
+        "repair_rejected": 0,
+        "repair_requested": 7140,
+        "returned": 350,
+        "same_proposal": 12
+      },
+      "fallback_share": 0.04644373673036093
+    },
+    "project_exact": {
+      "adjusted_rows_bytes": 29274000,
+      "continuous_changes": 1196,
+      "continuous_fallback_share": 0.3619957537154989,
+      "counts": {
+        "changed": 4481,
+        "direct": 396,
+        "over_budget": 403,
+        "repair_admitted": 4109,
+        "repair_rejected": 2628,
+        "repair_requested": 7140,
+        "returned": 3031,
+        "same_proposal": 12
+      },
+      "fallback_share": 0.40220276008492567
+    }
+  },
+  "private_replay": true,
+  "receipts": {
+    "ACCOUNT": "e3058196bc9d76970d8711ca73b33d67c74406af21c525a4294c02938ef81756",
+    "CAPACITY": "15f2bfbc41c5acc283b1d95b5aaefbfd01a45fb3b1c332a08976fe27acfea575",
+    "CROSS": "dca4913f7593c9f660351c1b3268c6546eefeeb512787a7b4c1e2efd3d226d30",
+    "GUARD": "ef5ce092e85d114100099d8ee748a210bc4d615cc3d6e9ae217845defba0c752",
+    "ISSUED": "e49e68f682d8e1ee3d5af0a9b03ce19157496510ca78a0c157e26bd70d18f867",
+    "RESULT": "6907e60919596869eeb6eb6bc18a03a2188854f0030bf2b1a6ca4b039d78f855",
+    "SECOND": "db190edf7efbaff5c9398ba07e77c92ee3aeaa6a9889cad919fa38d611827620",
+    "VM": "3135c9051c3cdeecaa066e6ee274fab0cd9c9603395103e26b76403c9b9a56be"
+  },
+  "reran_backbone": false,
+  "reran_guard_solver": false,
+  "reran_hia": false,
+  "retention": {
+    "loss_differences": 70224,
+    "original_plus_same_reset": 285,
+    "original_rows": 228,
+    "paired_revisits": 5852,
+    "peak": 1.7780915628762273e-17
+  },
+  "scores": {
+    "attribution_groups": 315,
+    "attribution_peak": 6.098637220230962e-20,
+    "inverse_rmse": 108,
+    "mixture_peak": 3.3306690738754696e-16,
+    "mixture_replays": 7536,
+    "normalized_scores": 324,
+    "posthoc_strict_wins_per_lead": {
+      "analytic": [
+        330,
+        338,
+        331
+      ],
+      "cheap": [
+        265,
+        68,
+        263
+      ],
+      "chunk": [
+        127,
+        69,
+        258
+      ],
+      "combined": [
+        295,
+        304,
+        298
+      ],
+      "last": [
+        147,
+        245,
+        280
+      ],
+      "same_reset": [
+        116,
+        67,
+        147
+      ]
+    },
+    "raw_rmse": 30,
+    "rmse_peak": 7.105427357601002e-14,
+    "score_peak": 5.551115123125783e-17
+  },
+  "source": {
+    "frames": 628,
+    "labels": 1884,
+    "observations": 19731,
+    "scale_peak": 3.637978807091713e-12,
+    "simple_candidate_checks": 11304,
+    "simple_peak": 0,
+    "source_mirrors": 2
+  }
+}
