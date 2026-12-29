@@ -268,8 +268,8 @@ impl ChatWorkspace {
         self.receive_history(&binding.ticket, history)
     }
 
-    /// Replaces the specified original turn after ReconcileOnly lookup. It does
-    /// not append a second copy of user, tool, artifact, or assistant items.
+    /// Applies the original owner's item view after a notification or lookup.
+    /// Full views replace the turn; summaries preserve already observed items.
     pub fn receive_app_server_turn(
         &mut self,
         binding: &StreamBinding,
@@ -287,12 +287,21 @@ impl ChatWorkspace {
             .get("items")
             .and_then(Value::as_array)
             .ok_or(E::Invalid)?;
+        let replace_turn = match turn.get("itemsView") {
+            Some(Value::String(view)) if view == "full" => true,
+            Some(Value::String(view)) if view == "summary" => false,
+            Some(Value::String(view)) if view == "notLoaded" && items.is_empty() => false,
+            // Older owner responses omitted the view. Preserve their existing
+            // nonempty replacement and empty terminal-observation behavior.
+            None => !items.is_empty(),
+            _ => return Err(E::Invalid),
+        };
+        let messages = items
+            .iter()
+            .map(|item| item_message(item, turn_id, phase))
+            .collect::<Result<Vec<_>, E>>()?;
         let mut history = self.stream_history(binding)?;
-        if !items.is_empty() {
-            let messages = items
-                .iter()
-                .map(|item| item_message(item, turn_id, phase))
-                .collect::<Result<Vec<_>, E>>()?;
+        if replace_turn {
             let index = history
                 .messages
                 .iter()
@@ -301,8 +310,27 @@ impl ChatWorkspace {
             history.messages.retain(|item| item.turn_id != turn_id);
             history.messages.splice(index..index, messages);
         } else {
-            // Live turn/completed can omit persisted items; retain exact items
-            // already observed on this subscription and update only their phase.
+            let mut item_ids = std::collections::BTreeSet::new();
+            for message in messages {
+                if !item_ids.insert(message.id.clone()) {
+                    return Err(E::Invalid);
+                }
+                if let Some(index) = history.messages.iter().position(|old| old.id == message.id) {
+                    if history.messages[index].turn_id != turn_id {
+                        return Err(E::Conflict);
+                    }
+                    history.messages[index] = message;
+                } else {
+                    let index = history
+                        .messages
+                        .iter()
+                        .rposition(|item| item.turn_id == turn_id)
+                        .map_or(history.messages.len(), |index| index + 1);
+                    history.messages.insert(index, message);
+                }
+            }
+            // A summary or unloaded completion updates the terminal phase
+            // without removing user, tool, or intermediate assistant messages.
             for message in &mut history.messages {
                 if message.turn_id == turn_id && message.role != Role::User {
                     message.phase = phase;

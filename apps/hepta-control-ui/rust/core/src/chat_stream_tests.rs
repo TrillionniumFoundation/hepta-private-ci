@@ -279,3 +279,213 @@ fn a_socket_connection_cannot_create_a_chat_owner() {
         Err(E::WrongOwner)
     ));
 }
+
+fn active_turn_with_neighbor() -> (ChatWorkspace, StreamBinding) {
+    let (mut workspace, binding) = workspace();
+    workspace
+        .receive_app_server_history(
+            &binding,
+            11,
+            &[
+                json!({"id":"turn","status":"inProgress","items":[
+                    {"type":"userMessage","id":"input","content":[{"type":"text","text":"original input"}]},
+                    {"type":"agentMessage","id":"intermediate","text":"original intermediate"},
+                    {"type":"commandExecution","id":"tool","aggregatedOutput":"original tool output"},
+                    {"type":"agentMessage","id":"reply","text":"partial reply"}
+                ]}),
+                json!({"id":"next-turn","status":"completed","items":[
+                    {"type":"agentMessage","id":"next-reply","text":"next turn remains"}
+                ]}),
+            ],
+            11,
+        )
+        .unwrap();
+    (workspace, binding)
+}
+
+#[test]
+fn summary_completion_preserves_observed_messages_and_local_draft() {
+    let (mut workspace, binding) = active_turn_with_neighbor();
+    workspace.edit("local draft remains".into());
+    let before = workspace
+        .timeline()
+        .unwrap()
+        .history()
+        .unwrap()
+        .messages
+        .clone();
+    let completed = json!({"method":"turn/completed","params":{
+        "threadId":"thread","turn":{"id":"turn","status":"completed","itemsView":"summary","items":[
+            {"type":"agentMessage","id":"reply","text":"complete reply"}
+        ]}
+    }});
+    workspace
+        .receive_app_server_notification(&binding, 11, &completed, 12)
+        .unwrap();
+    let messages = workspace
+        .timeline()
+        .unwrap()
+        .history()
+        .unwrap()
+        .messages
+        .clone();
+    assert_eq!(
+        messages
+            .iter()
+            .map(|message| message.id.as_str())
+            .collect::<Vec<_>>(),
+        vec!["input", "intermediate", "tool", "reply", "next-reply"]
+    );
+    assert_eq!(messages[0], before[0]);
+    assert_eq!(messages[1].text, before[1].text);
+    assert_eq!(messages[2].text, before[2].text);
+    assert_eq!(messages[4], before[4]);
+    assert_eq!(messages[1].phase, MessagePhase::Completed);
+    assert_eq!(messages[2].phase, MessagePhase::Completed);
+    assert_eq!(messages[3].text, "complete reply");
+    assert_eq!(messages[3].phase, MessagePhase::Completed);
+    assert_eq!(workspace.draft().text, "local draft remains");
+    workspace
+        .receive_app_server_notification(&binding, 11, &completed, 13)
+        .unwrap();
+    assert_eq!(
+        workspace.timeline().unwrap().history().unwrap().messages,
+        messages
+    );
+}
+
+#[test]
+fn a_summary_item_missing_from_the_stream_stays_with_its_original_turn() {
+    let (mut workspace, binding) = active_turn_with_neighbor();
+    let next = workspace.timeline().unwrap().history().unwrap().messages[4].clone();
+    workspace
+        .receive_app_server_notification(
+            &binding,
+            11,
+            &json!({"method":"turn/completed","params":{
+                "threadId":"thread","turn":{"id":"turn","status":"failed","itemsView":"summary","items":[
+                    {"type":"agentMessage","id":"last-reply","text":"failure details"}
+                ]}
+            }}),
+            12,
+        )
+        .unwrap();
+    let messages = &workspace.timeline().unwrap().history().unwrap().messages;
+    assert_eq!(
+        messages
+            .iter()
+            .map(|message| message.id.as_str())
+            .collect::<Vec<_>>(),
+        vec![
+            "input",
+            "intermediate",
+            "tool",
+            "reply",
+            "last-reply",
+            "next-reply"
+        ]
+    );
+    assert_eq!(messages[0].phase, MessagePhase::Observed);
+    assert!(
+        messages[1..5]
+            .iter()
+            .all(|message| message.phase == MessagePhase::Failed)
+    );
+    assert_eq!(messages[4].text, "failure details");
+    assert_eq!(messages[5], next);
+}
+
+#[test]
+fn an_explicit_full_empty_view_replaces_only_its_named_turn() {
+    let (mut workspace, binding) = active_turn_with_neighbor();
+    let next = workspace.timeline().unwrap().history().unwrap().messages[4].clone();
+    workspace
+        .receive_app_server_turn(
+            &binding,
+            11,
+            &json!({"id":"turn","status":"completed","itemsView":"full","items":[]}),
+            12,
+        )
+        .unwrap();
+    assert_eq!(
+        workspace.timeline().unwrap().history().unwrap().messages,
+        vec![next]
+    );
+}
+
+#[test]
+fn an_unloaded_completion_retains_observed_items_and_updates_their_phase() {
+    let (mut workspace, binding) = active_turn_with_neighbor();
+    let before = workspace
+        .timeline()
+        .unwrap()
+        .history()
+        .unwrap()
+        .messages
+        .clone();
+    workspace
+        .receive_app_server_notification(
+            &binding,
+            11,
+            &json!({"method":"turn/completed","params":{
+                "threadId":"thread","turn":{"id":"turn","status":"interrupted","itemsView":"notLoaded","items":[]}
+            }}),
+            12,
+        )
+        .unwrap();
+    let messages = &workspace.timeline().unwrap().history().unwrap().messages;
+    assert_eq!(
+        messages
+            .iter()
+            .map(|message| (&message.id, &message.text))
+            .collect::<Vec<_>>(),
+        before
+            .iter()
+            .map(|message| (&message.id, &message.text))
+            .collect::<Vec<_>>()
+    );
+    assert_eq!(messages[0], before[0]);
+    assert_eq!(messages[4], before[4]);
+    assert!(
+        messages[1..4]
+            .iter()
+            .all(|message| message.phase == MessagePhase::Interrupted)
+    );
+}
+
+#[test]
+fn invalid_summary_views_and_cross_turn_items_leave_the_history_unchanged() {
+    let (mut workspace, binding) = active_turn_with_neighbor();
+    let before = workspace.timeline().unwrap().history().cloned();
+    for (turn, expected) in [
+        (
+            json!({"id":"turn","status":"completed","itemsView":"summary","items":[
+                {"type":"agentMessage","id":"next-reply","text":"wrong turn"}
+            ]}),
+            E::Conflict,
+        ),
+        (
+            json!({"id":"turn","status":"completed","itemsView":"summary","items":[
+                {"type":"agentMessage","id":"reply","text":"first"},
+                {"type":"agentMessage","id":"reply","text":"second"}
+            ]}),
+            E::Invalid,
+        ),
+        (
+            json!({"id":"turn","status":"completed","itemsView":"future","items":[]}),
+            E::Invalid,
+        ),
+        (
+            json!({"id":"turn","status":"completed","itemsView":"notLoaded","items":[
+                {"type":"agentMessage","id":"reply","text":"inconsistent view"}
+            ]}),
+            E::Invalid,
+        ),
+    ] {
+        assert_eq!(
+            workspace.receive_app_server_turn(&binding, 11, &turn, 12),
+            Err(expected)
+        );
+        assert_eq!(workspace.timeline().unwrap().history().cloned(), before);
+    }
+}

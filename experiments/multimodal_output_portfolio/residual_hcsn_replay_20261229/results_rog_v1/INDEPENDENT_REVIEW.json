@@ -1,0 +1,54 @@
+{
+  "schema": "hepta.frozen-actor-hcsn-independent-artifact-review.v1",
+  "all_passed": true,
+  "scientific_reruns": 0,
+  "training_steps": 0,
+  "source_inputs_verified": 25,
+  "archive_members_verified": 30,
+  "replayed_policies": 296,
+  "raw_quality_failures_preserved": [
+    false,
+    false,
+    false,
+    false
+  ],
+  "rows": [
+    {
+      "method": "raw",
+      "policies": 148,
+      "output_error": 2.1094237467877974e-15,
+      "value_error": 8.881784197001252e-16,
+      "z_error": 6.661338147750939e-16,
+      "gradient_error": 1.1102230246251565e-16,
+      "directional_fd_error": 1.7727204426609688e-10,
+      "direction_product_error": 0.0
+    },
+    {
+      "method": "refined",
+      "policies": 148,
+      "output_error": 2.1094237467877974e-15,
+      "value_error": 6.661338147750939e-16,
+      "z_error": 1.2212453270876722e-15,
+      "gradient_error": 3.729655473350135e-17,
+      "directional_fd_error": 1.5756803414121317e-10,
+      "direction_product_error": 0.0
+    }
+  ],
+  "original_report": {
+    "bytes": 3002,
+    "sha256": "f97ddb4d46a34ad2cf1cc526034e8fce17da540b1f962081448d80bb78a8155d"
+  },
+  "original_npz": {
+    "bytes": 22780,
+    "sha256": "2f8ef3eece143df3d994a72c7baa1493f8998a325b2199113dbf29623f774e2b"
+  },
+  "original_transport": {
+    "bytes": 5716,
+    "sha256": "fdcb32dac7ffcbeb31c22531cc6e6e39d9b3f6870392631d8e4e23b3fbff9844"
+  },
+  "original_rog_receipt": {
+    "bytes": 1932,
+    "sha256": "324f47003a588d5acd2ea6f5e85c0c5d0d9e5a8af2948bdfbcab8c62ed834b25"
+  },
+  "scope": "Identity verification and numerical reaggregation from all saved actual flow arrays; no new HCSN forward, autograd, root solve, policy optimization or training."
+}

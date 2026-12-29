@@ -1,0 +1,17 @@
+{
+  "schema": "hepta.encoder-abstraction-protocol.v1",
+  "purpose": "Conditional state-compression loss bounds; finite controlled-model implementation qualification only",
+  "driver": {"dt": 0.5, "rho": 0.4, "curvature": 0.15, "beta": 0.3},
+  "admitted_successor_range": [-2.0, 0.0],
+  "admitted_reward_range": [-0.1, 0.0],
+  "bounded_range_monotonicity_factor": 0.6,
+  "local_checks": {"seed": 29701, "couplings": 64, "independent_brent_roots": 128, "transport_linear_programs": 16, "includes_zero_atoms": true},
+  "finite_models": {"horizons": [1, 2, 4], "perturbations": [0.0, 0.01, 0.05, 0.15], "seeds": [29711, 29712, 29713], "models": 36, "full_states_per_stage": 32, "abstract_states_per_stage": 16, "action_costs": [0, 1, 1, 2, 3], "budgets": [0, 1, 2, 3]},
+  "preserved_coordinates": "Observed progress and exact remaining budget; only the immutable input bit is removed by compression",
+  "evaluation": "Exact finite backward recursion for full and abstract models; independently evaluate the lifted abstract policy on full-state transitions",
+  "thresholds": {"brent_value_error": 1e-12, "transport_lp_cost_error": 1e-10, "transport_marginal_error": 2e-12, "value_bound_slack": 5e-12, "policy_bound_slack": 1e-11, "sufficient_abstraction_error": 1e-12},
+  "counterexample": "Uniform input bit, constant encoder, two actions, terminal 0 if correct and -1 otherwise; compressed actions have the same equal-mass law",
+  "results": "Retain all model values/policies and all comparisons; no data-dependent model or tolerance selection",
+  "resources": {"cpu_threads": 1, "cpu_affinity_count": 1, "memory_bytes": 536870912, "timeout_seconds": 30, "training_steps": 0},
+  "scope": "No claim that natural encoders meet the uniform transition/reward/terminal assumptions; F64 evidence does not establish a uniform rounding bound"
+}

@@ -1,0 +1,48 @@
+{
+  "schema": "hepta.moment-risk-v2.bounded-review-counterexample.v1",
+  "started_utc": "2026-12-29T09:44:02.770388+00:00",
+  "scope": "one additional user-specified sqrt cancellation input; H(u)=u; no original suite replay",
+  "source_sha256": "d23410f7ce8738e3ea7677d923977f9eb083056bfc0d88ab17dd5c772e23c24c",
+  "source_manifest_sha256": "7284c4b0c7f26597b2f2fb55135e703196ee38c8d9f172527c06c5ecdabefd4f",
+  "environment": {
+    "python": "3.12.16",
+    "mpmath": "1.3.0",
+    "reference_decimal_digits": 450,
+    "bytecode_writes_disabled": true
+  },
+  "input": {
+    "dt": 1.0,
+    "rho": 0.0,
+    "curvature": 0.0,
+    "beta": 1.0,
+    "mean": 5.551115123125783e-17,
+    "variance": 1.1102230246251565e-16,
+    "reward": 0.0,
+    "mean_hex": "0x1.0000000000000p-54",
+    "variance_hex": "0x1.0000000000000p-53"
+  },
+  "v2_result": {
+    "schema": "hepta.moment-risk-numerics.v2",
+    "value": 0.0,
+    "implicit_residual": 0.0,
+    "rhs": 0.0,
+    "risk_scale": 1.0,
+    "mean": 5.551115123125783e-17,
+    "variance": 1.1102230246251565e-16,
+    "penalty": 5.551115123125783e-17
+  },
+  "reference": {
+    "method": "450-digit canonical RHS with identity H; separately checked rationalized positive expression",
+    "root": "1.540743955509788596916311631117687113063155469598646383722053014e-33",
+    "rationalized_root": "1.540743955509788596916311631117687113063155469598646383722053014e-33",
+    "form_disagreement": "4.33135375071944036389886875681e-452"
+  },
+  "absolute_root_error": "1.540743955509788596916311631117687113063155469598646383722053014e-33",
+  "error_in_reference_binary64_ulps": "4503599627370495.7500000000000000173472347597680695959682837428541",
+  "elapsed_seconds": 0.07395829899905948,
+  "protected_file_hashes_unchanged": true,
+  "protected_files": 19,
+  "numerical_inputs_executed": 1,
+  "existing_unit_suite_reexecuted": false,
+  "existing_128_case_suite_reexecuted": false
+}

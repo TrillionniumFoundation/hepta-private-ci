@@ -10,6 +10,7 @@
 
 use std::fs::File;
 use std::io;
+use std::os::fd::AsFd;
 use std::os::fd::AsRawFd;
 use std::os::unix::fs::MetadataExt;
 use std::path::Path;
@@ -96,11 +97,28 @@ fn file_identity(file: &File, namespace: Arc<MountNamespace>) -> io::Result<Uniq
     })
 }
 
-pub(super) fn stable_file_path(file: &impl AsRawFd) -> io::Result<AbsolutePathBuf> {
-    let fd = file.as_raw_fd();
+pub(super) fn stable_file_path(file: &impl AsFd) -> io::Result<AbsolutePathBuf> {
+    let descriptor = file.as_fd();
+    let before =
+        rustix::fs::fstat(descriptor).map_err(|error| redact_file_access_error(error.into()))?;
+    if rustix::fs::FileType::from_raw_mode(before.st_mode) != rustix::fs::FileType::RegularFile
+        || before.st_nlink != 1
+    {
+        return Err(authorized_read_error(io::ErrorKind::PermissionDenied));
+    }
+    let fd = descriptor.as_raw_fd();
     let path = std::fs::read_link(format!("/proc/thread-self/fd/{fd}"))
         .map_err(redact_file_access_error)?;
-    if !path.is_absolute() || path.as_os_str().as_encoded_bytes().ends_with(b" (deleted)") {
+    let after =
+        rustix::fs::fstat(descriptor).map_err(|error| redact_file_access_error(error.into()))?;
+    // The proc link's " (deleted)" suffix is also legal filename text. Prove
+    // liveness from the pinned descriptor, never from that ambiguous spelling.
+    if !path.is_absolute()
+        || rustix::fs::FileType::from_raw_mode(after.st_mode) != rustix::fs::FileType::RegularFile
+        || after.st_nlink != 1
+        || before.st_dev != after.st_dev
+        || before.st_ino != after.st_ino
+    {
         return Err(authorized_read_error(io::ErrorKind::PermissionDenied));
     }
     AbsolutePathBuf::from_absolute_path_checked(path)
@@ -288,23 +306,9 @@ pub(super) fn available() -> bool {
 }
 
 #[cfg(test)]
-pub(super) async fn unique_file_identity(file: &tokio::fs::File) -> io::Result<UniqueFileIdentity> {
-    let namespace = Arc::new(MountNamespace::capture()?);
-    let file = file.try_clone().await?.into_std().await;
-    file_identity(&file, namespace)
-}
-
+pub(super) use tests::secure_reopen_matching_identity;
 #[cfg(test)]
-pub(super) async fn secure_reopen_matching_identity(
-    path: &Path,
-    expected: UniqueFileIdentity,
-) -> io::Result<tokio::fs::File> {
-    let path = path.to_path_buf();
-    let file = tokio::task::spawn_blocking(move || secure_reopen(&path, &expected))
-        .await
-        .map_err(|_| authorized_read_error(io::ErrorKind::PermissionDenied))??;
-    Ok(tokio::fs::File::from_std(file))
-}
+pub(super) use tests::unique_file_identity;
 
 #[cfg(test)]
 #[path = "linux_authorized_read_tests.rs"]
