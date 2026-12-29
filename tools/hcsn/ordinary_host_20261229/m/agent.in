@@ -1,0 +1,68 @@
+# STDIO is an inherited anonymous pipe. Only one fixed-size model, exactly two events.
+def write_line(b):
+    require(len(b)<4096 and b'\n' not in b,'output length')
+    sys.stdout.buffer.write(b+b'\n')
+    sys.stdout.buffer.flush()
+
+def read_line():
+    b=sys.stdin.buffer.readline(4096)
+    require(0<len(b)<4096 and b.endswith(b'\n'),'input length')
+    return b[:-1]
+
+def run():
+    start=time.perf_counter_ns()
+    model=WideAccumulator()
+    params=sum(t.size for t in model.tensors.values())
+    actual=sum(t.nbytes for t in model.tensors.values())
+    require(actual==params*4 and all(not t.flags.writeable for t in model.tensors.values()),'storage')
+    parent=np.r_[model.tensors['heads.PRED.weight'][0],model.tensors['heads.PRED.bias'][0]]
+    child=unpack('patch')
+    require(child.shape==parent.shape and dig(child)!=dig(parent),'readout edit')
+    patch_size=int(np.count_nonzero(parent.view('<u4')!=child.view('<u4')))
+    facts=dict(size=model.size,numpy=np.__version__,numel=params,bytes=actual,changed=patch_size,
+               tensors=len(model.tensors),init_ms=(time.perf_counter_ns()-start+999999)//1000000,events=[])
+    write_line(b'READY')
+    state=None
+    forecast=[0]*8
+    acked=set()
+    for g in [1,2]:
+        raw=read_line()
+        require(raw.startswith(b'HCSN '),'prompt')
+        req=json.loads(raw[5:])
+        vals=req['input_q24']
+        require(type(vals) is list and len(vals)==32 and
+                all(type(x) is int and -Q<=x<=Q for x in vals),'typed input')
+        weights,heads=MATERIAL['ids'][g-1]
+        require(raw[5:]==canonical(dict(generation=g,weights=weights,heads=heads,
+                                         size=model.size,input_q24=vals)),'model binding')
+        before=stamp(state,forecast)
+        start=time.perf_counter_ns()
+        if g==2:model.switch()
+        ready=time.perf_counter_ns()
+        require((model.weights,model.heads)==(weights,heads),'identity after edit')
+        x=(np.array(vals,dtype='<f4')/np.float32(Q)).reshape(1,1,32)
+        h,_,current=model.forward(x,state)
+        scores=model.score(h)
+        alt=project(child if g==1 else parent,quant(h[0,0]))
+        require(alt!=scores[8] and len(model.used)==len(model.tensors),'physical effect')
+        future=[2*n-Q for n in scores[8:12]]+scores[4:8]
+        record=canonical(dict(size=model.size,generation=g,index=1,weights=weights,heads=heads,
+                   scores_q24=scores,prediction_q24=forecast,before=before,after=stamp(current,future),
+                   hidden=dig(h),state=dig(current),alternate_q24=alt))
+        finish=time.perf_counter_ns()
+        facts['events'].append(dict(generation=g,used=len(model.used),
+             forward_us=(finish-ready+999)//1000,seal_us=(ready-start+999)//1000,
+             rss=resource('VmRSS'),peak=resource('VmHWM'),response=sha(record),prompt=sha(raw)))
+        write_line(record)
+        ack=read_line()
+        require(len(ack)==68 and ack.startswith(b'ACK ') and ack not in acked
+                and all(x in b'0123456789abcdef' for x in ack[4:]) and ack[4:]!=b'0'*64,'receipt token')
+        acked.add(ack)
+        state,forecast=current,future
+        write_line(b'ADVANCED')
+    require(read_line()==b'CLOSE','end')
+    with Path('numerical.json').open('xb') as out:out.write(canonical(facts))
+    write_line(b'DONE')
+
+if __name__=='__main__':
+    run()

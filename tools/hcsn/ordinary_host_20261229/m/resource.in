@@ -1,0 +1,37 @@
+import lzma
+# LOCATION
+
+def prepare_runtime(work,env):
+    require(len(libs)==1 and libs[0].is_absolute() and (libs[0]/'numpy/__init__.py').is_file(),'runtime')
+    require(hashlib.sha256(MODEL).hexdigest()==MODEL_META['peer'],'numerical script')
+    require(hashlib.sha256(REFERENCE).hexdigest()==MODEL_META['reference'],'frozen responses')
+    available=next(int(row.split()[1])*1024 for row in Path('/proc/meminfo').read_text().splitlines()
+                   if row.startswith('MemAvailable:'))
+    limit=Path('/sys/fs/cgroup/memory.max')
+    if limit.is_file() and limit.read_text().strip()!='max':
+        available=min(available,int(limit.read_text())-int(limit.with_name('memory.current').read_text()))
+    required={'0.1B':3,'0.5B':6,'1B':10}[MODEL_META['size']]<<30
+    require(available>=required,'available memory')
+    with (work/'model.py').open('xb') as f:f.write(MODEL)
+    with (work/'reference.json').open('xb') as f:f.write(REFERENCE)
+    env.update(INT02_CASE_DIR=str(work),INT02_NUMERIC_LIB=str(libs[0]))
+
+def collect(work,rc):
+    p=work/'numerical.json'
+    if rc or not p.is_file():return None
+    require(p.resolve()==p and p.stat().st_size<4096,'numerical file')
+    v=json.loads(p.read_bytes())
+    size=MODEL_META['size']
+    params,width,n={'0.1B':(100824092,1024,208),'0.5B':(503687196,2048,256),'1B':(996692508,2560,320)}[size]
+    require(set(v)=={'size','numpy','numel','bytes','changed','tensors','init_ms','events'},'fields')
+    require(v['numel']==params and v['size']==size and v['bytes']==params*4 and v['tensors']==n,'size')
+    require(0<v['changed']<=width+1 and re.fullmatch('[0-9.]+',v['numpy']),'edit')
+    expected=json.loads(REFERENCE)['rows']
+    require(len(v['events'])==2,'records')
+    for j,(e,a) in enumerate(zip(v['events'],expected),1):
+        require(set(e)=={'generation','used','forward_us','seal_us','rss','peak','response','prompt'},'event fields')
+        require(e['generation']==j and e['used']==n,'coverage')
+        require(all(type(e[k]) is int and e[k]>=0 for k in ('forward_us','seal_us','rss','peak')),'resource')
+        for k,h in [('prompt','prompt'),('record','response')]:
+            require(e[h]==hashlib.sha256(a[k].encode()).hexdigest(),'response mismatch')
+    return v
