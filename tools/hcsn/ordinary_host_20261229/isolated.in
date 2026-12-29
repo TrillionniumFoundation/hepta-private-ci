@@ -1,0 +1,200 @@
+"""Isolated reconstruction and optional read-only offline dependency probes."""
+import base64
+import hashlib
+import json
+import lzma
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+import zlib
+
+BASE = "0cf15ef38da5904b6c2c99cb7488fc75324a4201"
+OLD = "d28c1cb6dd5b5c2b747b436f37166d7a1e985013"
+PUBLIC = "943bbe1ad909bef56b2cd645e038f1c41473aeae"
+CANDIDATE = "@@TRIAL@@"
+PAYLOAD = "@@PAYLOAD@@"
+ENV = {k:v for k,v in os.environ.items() if not k.startswith(("GIT_", "HEPTA_", "CARGO_PROFILE_"))}
+ENV.update(GIT_ALLOW_PROTOCOL="file", GIT_CONFIG_GLOBAL="/dev/null", GIT_CONFIG_NOSYSTEM="1",
+           GIT_NO_LAZY_FETCH="1", GIT_TERMINAL_PROMPT="0", GIT_OPTIONAL_LOCKS="0",
+           GIT_ATTR_NOSYSTEM="1", GIT_LFS_SKIP_SMUDGE="1", CARGO_NET_OFFLINE="true",
+           CARGO_BUILD_JOBS="1", RAYON_NUM_THREADS="1", RUSTUP_AUTO_INSTALL="0",
+           RUSTUP_SKIP_UPDATE_CHECK="1", OMP_NUM_THREADS="1")
+
+
+def require(condition, desc):
+    if not condition:
+        raise ValueError(desc)
+
+
+def git(root, *args, stdin=b""):
+    return subprocess.check_output(["git", "-C", str(root), *args], env=ENV, input=stdin)
+
+
+def safe(path):
+    require(not Path(path).is_absolute() and Path(path).as_posix() == path
+            and not any(x in ("..", ".", ".git") for x in Path(path).parts), "path")
+    return path
+
+
+def write_blob(root, b, expected=None):
+    data = b"blob " + str(len(b)).encode() + b"\0" + b
+    h = hashlib.sha1(data).hexdigest()
+    if expected is not None:
+        require(h == expected, "source blob mismatch")
+    dst = root / ".git" / "objects" / h[:2] / h[2:]
+    if not dst.exists():
+        dst.parent.mkdir(exist_ok=True)
+        with dst.open("xb") as f:
+            f.write(zlib.compress(data, 1))
+    return h
+
+
+def restore(src, dst):
+    require(not dst.exists() and not dst.is_symlink(), "fresh destination")
+    raw = git(src, "ls-tree", "-rz", "--full-tree", BASE)
+    entries = {}
+    for part in raw.rstrip(b"\0").split(b"\0"):
+        desc, path = part.decode().split("\t", 1)
+        mode, kind, oid = desc.split()
+        require(kind == "blob" and mode in ("100644", "100755", "120000"), "mode")
+        entries[safe(path)] = (mode, oid)
+    require(len(entries) == 10423, "baseline inventory")
+    bundle = json.loads(lzma.decompress(base64.b64decode(PAYLOAD, validate=True)))
+    for path, mode, oid in bundle["before"]:
+        entries[safe(path)] = (mode, oid)
+    previous = entries.copy()
+    require(len(previous)==10431, "old main inventory")
+    for path, mode, oid in bundle["changes"]:
+        entries[safe(path)] = (mode, oid)
+    require(len(entries) == 10443, "target inventory")
+    dst.mkdir(mode=0o700)
+    git(dst, "init", "-q")
+    with subprocess.Popen(["git", "-C", str(src), "cat-file", "--batch"], env=ENV,
+                          stdin=subprocess.PIPE, stdout=subprocess.PIPE) as reader:
+        unique = sorted({h for m,h in entries.values()} | {h for m,h in previous.values()})
+        missing = []
+        for oid in unique:
+            if oid in bundle["blobs"]:
+                body = base64.b64decode(bundle["blobs"][oid], validate=True)
+            else:
+                reader.stdin.write((oid+"\n").encode())
+                reader.stdin.flush()
+                response = reader.stdout.readline().decode().split()
+                if response == [oid, "missing"]:
+                    missing.append(oid)
+                    continue
+                require(response[:2] == [oid, "blob"], "missing baseline blob")
+                body = reader.stdout.read(int(response[2]))
+                require(reader.stdout.read(1) == b"\n", "truncated git blob")
+            write_blob(dst, body, oid)
+        reader.stdin.close()
+        require(reader.wait(timeout=15) == 0, "source read")
+        if missing:
+            print(json.dumps({"missing": missing}))
+            raise ValueError("incomplete source")
+    def index(entries):
+        listing = "".join(f"{mode} {oid}\tcodex-rs/{path}\0" for path,(mode,oid)
+                          in sorted(entries.items()))
+        git(dst, "update-index", "-z", "--index-info", stdin=listing.encode())
+        return git(dst, "write-tree", "--prefix=codex-rs/").decode().strip()
+    require(index(previous) == OLD, "wrong old main")
+    git(dst, "update-ref", "refs/isolated/old-main", OLD)
+    require(index(entries) == PUBLIC, "wrong upstream tree")
+    git(dst, "update-ref", "refs/isolated/public-tree", PUBLIC)
+    patch = {safe(p):("100644", write_blob(dst, base64.b64decode(s, validate=True)))
+             for p,s in bundle["patch"].items()}
+    require(len(patch) == 17 and len(set(patch) - set(entries)) == 5, "unexpected source overlay")
+    require(index(patch) == CANDIDATE, "wrong trial tree")
+    git(dst, "checkout-index", "--all")
+    require(not git(dst, "diff", "--name-only", "--", "codex-rs"), "checkout drift")
+    for p, (mode, content) in bundle["extra"].items():
+        name = dst / safe(p)
+        require(p==".cargo/config.toml", "extra")
+        name.parent.mkdir(exist_ok=True, parents=True)
+        with name.open("xb") as f:
+            f.write(base64.b64decode(content, validate=True))
+        os.chmod(name, mode)
+    return dict(base=BASE, old=OLD, public=PUBLIC, candidate=CANDIDATE,
+                source_files=len(entries), changed=len(bundle["changes"]), old_changes=len(bundle["before"]),
+                attached_blobs=len(bundle["blobs"]), candidate_files=len(patch),
+                source_cache_untouched=True, qualified=False)
+
+
+def probe(dst):
+    require(git(dst, "write-tree", "--prefix=codex-rs/").decode().strip() == CANDIDATE,
+            "candidate not staged")
+    require(not git(dst, "diff", "--name-only", "--", "codex-rs"), "modified Rust workspace")
+    env = dict(ENV, CARGO_TARGET_DIR=str(dst / "INT02Build"), RUSTUP_TOOLCHAIN="1.96.0")
+    result = {}
+    for tag, args in [
+        ("cargo", ["cargo", "--version"]),
+        ("rustc", ["rustc", "--version"]),
+        ("workspace", ["cargo", "metadata", "--offline", "--locked", "--no-deps",
+                       "--format-version", "1"]),
+        ("scope", ["cargo", "tree", "--offline", "--locked", "-p", "codex-hepta-agentd",
+                   "-p", "codex-hepta-infer-worker-host", "--depth", "1"]),
+    ]:
+        if not shutil.which(args[0], path=env["PATH"]):
+            result[tag] = dict(available=False)
+            continue
+        p = subprocess.run(args, cwd=dst/"codex-rs", env=env, stdin=subprocess.DEVNULL,
+                           capture_output=True, timeout=180)
+        # Save full local diagnostics only in the new temporary directory.
+        (dst / ("probe_" + tag + ".log")).write_bytes(p.stderr)
+        item = dict(exit=p.returncode)
+        if p.returncode == 0 and tag not in ("workspace", "scope"):
+            item["version"] = p.stdout.decode().splitlines()[0][:90]
+        if p.returncode:
+            messages = p.stderr.decode(errors="replace")
+            item["missing"] = sorted(set(re.findall(
+                r"(?:failed to download |no matching package named |failed to get )[^\w]*([A-Za-z0-9_+.-]+)", messages)))[:10]
+            item["offline"] = "offline" in messages.lower()
+        result[tag] = item
+    return result
+
+
+def check(dst):
+    require(git(dst, "write-tree", "--prefix=codex-rs/").decode().strip()==CANDIDATE,
+            "candidate not staged")
+    require(not git(dst, "diff", "--name-only", "--", "codex-rs"), "modified Rust workspace")
+    require(not git(dst,"ls-files","-o","--","codex-rs"),"extra files in source tree")
+    config=(dst/'.cargo/config.toml').read_bytes()
+    require(hashlib.sha1(b'blob %d\0'%len(config)+config).hexdigest()=='997a73ad9294548674ff7c9dd8f2b0fb8e38c00f','workspace config')
+    build=dst/'INT02Build'
+    require(not build.is_symlink(),"target path")
+    env=dict(ENV,CARGO_TARGET_DIR=str(build),RUSTUP_TOOLCHAIN="1.96.0",
+             CARGO_INCREMENTAL="0",CARGO_PROFILE_DEV_DEBUG="0",TMPDIR=str(dst))
+    args=["cargo","check","--locked","--offline","-j","1","--lib","-p","codex-hepta-agentd",
+          "-p","codex-hepta-infer-worker-host","--message-format=short"]
+    print(json.dumps(dict(check_start=CANDIDATE,command=args,debug=0,incremental=False)),flush=True)
+    log=dst/'check.log'
+    with log.open('xb') as f:
+        result=subprocess.run(args,cwd=dst/'codex-rs',env=env,stdin=subprocess.DEVNULL,
+                              stdout=f,stderr=subprocess.STDOUT)
+    text=log.read_text(errors='replace')
+    failures=[]
+    for line in text.splitlines():
+        if 'error' not in line.lower() or 'warning:' in line:
+            continue
+        if line.startswith(('hepta-agentd/src/', 'hepta-infer-worker-host/src/')):
+            failures.append(line[:300])
+    require(not git(dst,"diff","--name-only","--","codex-rs"),"source modified in build")
+    return dict(exit=result.returncode,source=CANDIDATE,local_log_sha256=hashlib.sha256(log.read_bytes()).hexdigest(),
+                lines=len(text.splitlines()),errors=failures[:16],qualified=False)
+
+
+if __name__ == "__main__":
+    os.umask(0o077)
+    if sys.argv[1]=="restore":
+        record=restore(Path(sys.argv[2]).resolve(), Path(sys.argv[3]).absolute())
+    elif sys.argv[1]=="probe":
+        record=probe(Path(sys.argv[2]).resolve())
+    elif sys.argv[1]=="check":
+        record=check(Path(sys.argv[2]).resolve())
+    else:
+        raise SystemExit("restore SOURCE NEW or probe NEW or check NEW")
+    print(json.dumps(record, sort_keys=True))
+    sys.exit(record.get("exit",0))

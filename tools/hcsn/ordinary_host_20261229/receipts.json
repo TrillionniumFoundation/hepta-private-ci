@@ -1,0 +1,175 @@
+{
+  "actual_objective_submitted": false,
+  "applications": {
+    "c": {
+      "extra": {
+        "docs/modules/MODULES.json": "be10ee569a0a12c94631e0d5f25e5ee627b337369e8bccf5b75f236c98d444a5"
+      },
+      "literal_includes": [
+        [
+          "codex-rs/hepta-fleet/src/module_catalog.rs",
+          "docs/modules/MODULES.json"
+        ]
+      ],
+      "patch_sha256": "235dce598ffc22821eb5979d373ff922ebe5417313a0ed4f552fe3b8eef3453a",
+      "prior": "bdefc92292da3563696e515328e2e194f60447d2",
+      "qualified": false,
+      "source": "a1fbd3eeb9e3ca77106635799b10ad541c01bb4c"
+    },
+    "f": {
+      "extra": {
+        ".cargo/config.toml": "8364f355b9f7065cfa78a617029eeac9523e5fc5a462b91e898613645b3a892a",
+        "apps/hepta-ui-shared/chat_transport.rs": "c878e1ec581247f92c5c5db2c6ff1f4bb537b83153ed1b2dda52ca249bc282d5",
+        "docs/modules/MODULES.json": "be10ee569a0a12c94631e0d5f25e5ee627b337369e8bccf5b75f236c98d444a5"
+      },
+      "patch": "0d424744dcab7d3c5e663fb8435111a03e63946048dc3239ad82a8af088d2e39",
+      "previous": "a1fbd3eeb9e3ca77106635799b10ad541c01bb4c",
+      "qualified": false,
+      "root_references": [
+        [
+          "codex-rs/hepta-fleet/src/module_catalog.rs",
+          "docs/modules/MODULES.json"
+        ],
+        [
+          "codex-rs/hepta-matrixd/src/chat.rs",
+          "apps/hepta-ui-shared/chat_transport.rs"
+        ]
+      ],
+      "source": "1a42eb2271b900555c1e88ba2fa998d6cd548280"
+    },
+    "g": {
+      "extra": {
+        ".cargo/config.toml": "8364f355b9f7065cfa78a617029eeac9523e5fc5a462b91e898613645b3a892a",
+        "apps/hepta-ui-shared/chat_transport.rs": "c878e1ec581247f92c5c5db2c6ff1f4bb537b83153ed1b2dda52ca249bc282d5",
+        "docs/modules/MODULES.json": "be10ee569a0a12c94631e0d5f25e5ee627b337369e8bccf5b75f236c98d444a5"
+      },
+      "patch": "8902e7f8b05cdc9d7a075ec309fcced0debbbe4ab2dd869a04bd4af58764ed91",
+      "previous": "1a42eb2271b900555c1e88ba2fa998d6cd548280",
+      "qualified": false,
+      "root_references": [
+        [
+          "codex-rs/hepta-fleet/src/module_catalog.rs",
+          "docs/modules/MODULES.json"
+        ],
+        [
+          "codex-rs/hepta-matrixd/src/chat.rs",
+          "apps/hepta-ui-shared/chat_transport.rs"
+        ]
+      ],
+      "source": "2acbf83bfe1fa85411c4beec2d569c2e0bc06804"
+    }
+  },
+  "checks": [
+    {
+      "attempt": "checka",
+      "diagnostic": "missing docs/modules/MODULES.json",
+      "exit": 101,
+      "lines": 1054,
+      "local_log_sha256": "e3a91d6808128a0f6a267fae1e07ec811cba55c2a3571f1ca67f592da55b090e",
+      "qualified": false,
+      "site": "hepta-fleet/src/module_catalog.rs:15",
+      "source": "bdefc92292da3563696e515328e2e194f60447d2"
+    },
+    {
+      "attempt": "checkc",
+      "exit": 0,
+      "lines": 1071,
+      "local_log_sha256": "6a6dff19932a0fddd8241040fcef13dbe4ad7023a62012f45b8019630510f03e",
+      "note": "chat_transport.rs supplied during this same build before the dependent package compiled",
+      "qualified": false,
+      "source": "a1fbd3eeb9e3ca77106635799b10ad541c01bb4c"
+    },
+    {
+      "attempt": "checkf",
+      "exit": 0,
+      "lines": 1071,
+      "local_log_sha256": "da442e9702a412d0c07df9e66fa97b6d4efab8f19c56f73c803fcd7bdaa01c76",
+      "qualified": false,
+      "source": "1a42eb2271b900555c1e88ba2fa998d6cd548280"
+    },
+    {
+      "attempt": "checkg",
+      "exit": 0,
+      "lines": 1071,
+      "local_log_sha256": "7c9b41de4d52aa1cdbb52a5b68d38e287a3ff28da09b6abe8c8f9e2745333707",
+      "qualified": false,
+      "source": "2acbf83bfe1fa85411c4beec2d569c2e0bc06804"
+    },
+    {
+      "attempt": "testsf",
+      "exit": 0,
+      "lines": 246,
+      "local_log_sha256": "485be2c963a9e7f643ad7dde1853cfb230630e948bd38274491d1205a6ac99f6",
+      "qualified": false,
+      "source": "1a42eb2271b900555c1e88ba2fa998d6cd548280"
+    }
+  ],
+  "component_tests": {
+    "C": {
+      "result": "ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out",
+      "source": "00081cfb93855a70297b00b3a9ba0f6aa09721daa0c8ee0847d0b71e6f0a2656"
+    },
+    "F": {
+      "result": "ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out",
+      "source": "490d4d500cefe1e35fa02ed320925bc99f301c09c699969c78a1818d53bfd43a"
+    },
+    "G": {
+      "result": "ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out",
+      "source": "76a41bd1b8412cd2045c45078238965ef982fa160227bb0d1cb0b1cedfabeebe"
+    },
+    "token_counterexample": {
+      "result": "ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out",
+      "source": "32e842e6891509cf9518f22c205887b17e7ce7cde63b9c65bfe1936f67b1c95f"
+    },
+    "token_only": {
+      "result": "ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out",
+      "source": "86c53cda5dcc668e5514b9f06f5de026a3765fd2a8d448c3bf07c453e2eea9ee"
+    }
+  },
+  "digests": {
+    "c.diff": "45c906c6009d001664d345798d1b4f95a9200316a923abd0845b6e0c1ff8f949",
+    "catalog.py": "e2a4a8f6d7c981feb41f5081b1bb0fbdb7a7732c489bee00f5b336f367fca312",
+    "checkctests.py": "53e5b413a271485e9f74840d61b1e4c70b0733d69b080b4426ee2852ca2a58fb",
+    "checkf.py": "16f08fce5fb2918ff6758c465ec58967d32ca961af23924df2ee1b265864ce49",
+    "checkg.py": "6cf7b168b9b716e04bbf8d8fe9dffaa694e1eb7cebfc1969bb807da296d6948b",
+    "f.diff": "b8a6d184323d94a82b40524782e0cb8f48ca07b2ad405ae42827ab11e30de4f8",
+    "g.diff": "af885e9ba26d115633d68b1164ad1730e0199378c03ddc976863321d914366f8",
+    "restore.py": "92521e942d766a05a8a0e40b3c0e6edf75d8be97af7c60510fa16dc07ad8e24d",
+    "units.diff": "c0970064aa3b35a2eae8cac648ea1f8895d214a7dea3eafba6ac6ddb12e0361a",
+    "upgrade.py": "401754dd0afbf2102dd212c893731a8b8dfae220cbf909951238ad4c46235aae"
+  },
+  "model_run": false,
+  "probe": {
+    "cargo": {
+      "exit": 0,
+      "version": "cargo 1.96.0 (30a34c682 2026-05-25)"
+    },
+    "rustc": {
+      "exit": 0,
+      "version": "rustc 1.96.0 (ac68faa20 2026-05-25)"
+    },
+    "scope": {
+      "exit": 0
+    },
+    "workspace": {
+      "exit": 0
+    }
+  },
+  "real_grants": false,
+  "reconstruction": {
+    "attached_blobs": 57,
+    "base": "0cf15ef38da5904b6c2c99cb7488fc75324a4201",
+    "candidate": "bdefc92292da3563696e515328e2e194f60447d2",
+    "candidate_files": 17,
+    "changed": 25,
+    "old": "d28c1cb6dd5b5c2b747b436f37166d7a1e985013",
+    "old_changes": 23,
+    "public": "943bbe1ad909bef56b2cd645e038f1c41473aeae",
+    "qualified": false,
+    "source_cache_untouched": true,
+    "source_files": 10443
+  },
+  "separate_observer_outcome": false,
+  "status": "open",
+  "upstream_modified": false
+}

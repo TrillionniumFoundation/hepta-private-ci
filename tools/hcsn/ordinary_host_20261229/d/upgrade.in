@@ -1,0 +1,67 @@
+A="bdefc92292da3563696e515328e2e194f60447d2"
+EXTRA={"docs/modules/MODULES.json":"be10ee569a0a12c94631e0d5f25e5ee627b337369e8bccf5b75f236c98d444a5"}
+PATCH="235dce598ffc22821eb5979d373ff922ebe5417313a0ed4f552fe3b8eef3453a"
+
+def identity(dst):
+    require((dst/'.git').is_dir() and not (dst/'.git').is_symlink(),"isolated directory required")
+    require(git(dst,"rev-parse","refs/isolated/public-tree").decode().strip()==PUBLIC,"wrong isolated root")
+    require(git(dst,"rev-parse","refs/isolated/old-main").decode().strip()==OLD,"wrong predecessor")
+    require(not git(dst,'diff','--name-only','--','codex-rs'),"unexpected Rust changes")
+    require(not git(dst,'ls-files','-o','--','codex-rs'),"extra Rust files")
+    return git(dst,'write-tree','--prefix=codex-rs/').decode().strip()
+
+def extra(dst, blob=None):
+    for p,h in EXTRA.items():
+        f=dst/safe(p)
+        require(f.resolve()==f,"extra path")
+        if blob is not None and not f.exists():
+            f.parent.mkdir(parents=True,exist_ok=True)
+            with f.open('xb') as file:
+                file.write(blob[p])
+        require(f.is_file() and hashlib.sha256(f.read_bytes()).hexdigest()==h, "extra bytes")
+
+def scan(dst):
+    # Advisory only, literal includes in tracked Rust files crossing the Rust root.
+    from posixpath import normpath,join,dirname
+    inventory=git(dst,"ls-files","-z","--","codex-rs").decode().strip("\0").split("\0")
+    hits=set()
+    for p in inventory:
+        f=dst/safe(p)
+        if not p.endswith('.rs') or f.is_symlink() or not f.is_file(): continue
+        for m in re.finditer(rb'\binclude(?:_bytes|_str)?!\s*\(\s*"((?:\.\./)[^"\n]+)"', f.read_bytes()):
+            q=normpath(join(dirname(p),m[1].decode()))
+            if not q.startswith('codex-rs/') and not q.startswith('../'):
+                hits.add((p,q))
+    return sorted(hits)
+
+def upgrade(dst):
+    ident=identity(dst)
+    require(ident in (A,CANDIDATE),"unexpected predecessor")
+    b=json.loads(lzma.decompress(base64.b64decode(PAYLOAD,validate=True)))
+    data={k:base64.b64decode(v,validate=True) for k,v in b.items()}
+    patch=data.pop("patch")
+    require(hashlib.sha256(patch).hexdigest()==PATCH,"wrong patch")
+    require({p:hashlib.sha256(s).hexdigest() for p,s in data.items()}==EXTRA,"wrong extra")
+    if ident==A:
+        git(dst,'apply','--check','--index','-',stdin=patch)
+    extra(dst,data)
+    if ident==A:
+        git(dst,'apply','--index','-',stdin=patch)
+    require(identity(dst)==CANDIDATE,"wrong result")
+    return dict(prior=ident,source=CANDIDATE,patch_sha256=PATCH,extra=EXTRA,
+            literal_includes=scan(dst),qualified=False)
+
+if __name__=="__main__":
+    os.umask(0o077)
+    dst=Path(sys.argv[2]).resolve()
+    if sys.argv[1]=="apply":
+        record=upgrade(dst)
+    elif sys.argv[1]=="check":
+        require(identity(dst)==CANDIDATE,"apply first")
+        extra(dst)
+        record=check(dst)
+        extra(dst)
+    else:
+        raise SystemExit("apply NEW or check NEW")
+    print(json.dumps(record,sort_keys=True),flush=True)
+    sys.exit(record.get("exit",0))
