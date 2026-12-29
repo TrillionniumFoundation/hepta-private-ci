@@ -18,7 +18,7 @@ use crate::test_support::FixtureError;
 use crate::test_support::FixtureValue;
 use crate::test_support::artifact_test_dir;
 
-fn publish_next(
+pub(super) fn publish_next(
     owner: &LearningArtifactOwnerHost,
     withdrawals: &DatasetWithdrawalRegistry,
     registry: &mut ArtifactRegistry,
@@ -26,9 +26,21 @@ fn publish_next(
     generation: u64,
     now: u64,
 ) -> SignedCurrentArtifactHeadV1 {
-    let predecessor = registry.snapshot().head_digest;
     let mut candidate = manifest();
     candidate.artifact_id = id(name);
+    publish_manifest(owner, withdrawals, registry, candidate, generation, now)
+}
+
+pub(super) fn publish_manifest(
+    owner: &LearningArtifactOwnerHost,
+    withdrawals: &DatasetWithdrawalRegistry,
+    registry: &mut ArtifactRegistry,
+    candidate: crate::LearningArtifactManifestV2,
+    generation: u64,
+    now: u64,
+) -> SignedCurrentArtifactHeadV1 {
+    let predecessor = registry.snapshot().head_digest;
+    let name = candidate.artifact_id.clone();
     let admission = admit_manifest_at_withdrawal_head_v3(
         withdrawals,
         withdrawals.head_digest(),

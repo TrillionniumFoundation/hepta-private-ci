@@ -40,6 +40,9 @@ use super::observer_wire::NativeObserverResponseV1;
 mod recovery;
 pub use recovery::NativeDurableCaptureRecoveryV1;
 
+#[path = "native_terminal_saved_history.rs"]
+mod saved_history;
+
 /// Existing trusted runtime/source/Decision plus a concrete protected Observer
 /// endpoint. No configuration field supplies a private key or new trust root.
 pub struct NativeDurableTerminalLearningV1 {

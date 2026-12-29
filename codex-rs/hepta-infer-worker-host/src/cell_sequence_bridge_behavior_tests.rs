@@ -1,5 +1,9 @@
 use super::*;
 
+#[cfg(target_os = "linux")]
+#[path = "cell_sequence_bridge_readback_tests.rs"]
+mod child_readback;
+
 #[tokio::test]
 async fn nonassigned_ordinary_owner_is_rejected_before_cell_pending_or_issuer_contact()
 -> issuer::Result<()> {
@@ -337,6 +341,23 @@ async fn cold_pending_recovers_original_two_wal_result_without_reexecution() -> 
             .is_err()
     );
     assert_eq!(original_bytes(&host)?, bytes);
+    #[cfg(target_os = "linux")]
+    {
+        let snapshot = reopened.snapshot(&input.scope)?;
+        let checkpoint = snapshot.checkpoint.ok_or("missing recovered checkpoint")?;
+        assert_eq!(receipt.checkpoint_after, checkpoint.digest());
+        drop(reopened);
+        child_readback::compare_fresh_process(&host, &receipt, &checkpoint)?;
+        assert_eq!(original_bytes(&host)?, bytes);
+        assert!(
+            tokio::time::timeout(Duration::from_millis(50), listener.accept())
+                .await
+                .is_err()
+        );
+        println!(
+            "HEPTA_CELL_COLD_READER current=true receipt_debug_digest_equal=true checkpoint_digest_equal=true revision=1 journal_unchanged=true witness_unchanged=true control_unchanged=true metrics_unchanged=true acquire_unchanged=true contacts=0"
+        );
+    }
     println!(
         "HEPTA_CELL_ASYNC_RECOVER original_queue_us=20 numerical_executions=1 committed_ticks=1 new_socket_contacts=0"
     );

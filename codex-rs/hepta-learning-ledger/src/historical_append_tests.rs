@@ -571,3 +571,6 @@ fn source_withdrawal_and_signer_revocation_preserve_only_exact_historical_facts(
     assert!(writer.read_dataset_records(&dataset, 75).is_err());
     assert_eq!(persistent_state(&mut writer), before);
 }
+
+#[path = "historical_credit_tests.rs"]
+mod historical_credit_tests;

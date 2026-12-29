@@ -1,0 +1,9 @@
+diff --git a/config/pon/BUILD.bazel b/config/pon/BUILD.bazel
+new file mode 100644
+--- /dev/null
++++ b/config/pon/BUILD.bazel
+@@ -0,0 +1,4 @@
++exports_files(
++    ["work-profile-v1.json"],
++    visibility = ["//trillionnium/crates/trnm-protocol:__pkg__"],
++)
