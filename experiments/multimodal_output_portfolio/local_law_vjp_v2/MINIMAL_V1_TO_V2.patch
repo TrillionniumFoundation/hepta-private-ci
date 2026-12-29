@@ -1,0 +1,176 @@
+--- v1/source/launch.py
++++ v2/source/launch.py
+@@ -2,8 +2,10 @@
+ import argparse
+ import hashlib
+ import importlib
++import importlib.machinery
+ import json
+ import math
++import os
+ from pathlib import Path
+ import runpy
+ import sys
+@@ -11,19 +13,92 @@
+ import traceback
+ 
+ 
+-def identity(path):
++def identity(path, budget=None):
+     path = Path(path).resolve(strict=True)
+     before = path.stat()
+     if before.st_size > 33554432:
+         raise ValueError("runtime file exceeds fixed 32MiB identity cap")
+-    data = path.read_bytes()
++    if budget is not None and before.st_size > budget["remaining"]:
++        raise ValueError("runtime snapshot exceeds fixed 64MiB identity cap")
++    with path.open("rb") as handle:
++        data = handle.read(before.st_size)
+     after = path.stat()
+     fields = ("st_dev", "st_ino", "st_mode", "st_size", "st_mtime_ns", "st_ctime_ns")
+     metadata = {key: getattr(before, key) for key in fields}
+     if metadata != {key: getattr(after, key) for key in fields}:
+         raise ValueError("runtime identity changed during read")
++    if len(data) != before.st_size:
++        raise ValueError("incomplete runtime identity read")
++    if budget is not None:
++        budget["remaining"] -= len(data)
+     return {"path": str(path), "bytes": len(data),
+             "sha256": hashlib.sha256(data).hexdigest(), "metadata": metadata}
++
++
++def math_library_mappings():
++    """Bind the currently mapped Linux libpython/libm/libc implementation files."""
++    if sys.platform != "linux":
++        raise ValueError("builtin math route requires Linux process mappings")
++    with open("/proc/self/maps", "rb") as handle:
++        raw = handle.read(1048577)
++    if len(raw) > 1048576:
++        raise ValueError("runtime maps exceeds fixed 1MiB metadata cap")
++    rows = []
++    for line in raw.decode("utf-8").splitlines():
++        fields = line.split(None, 5)
++        if len(fields) != 6 or "x" not in fields[1]:
++            continue
++        mapped = fields[5]
++        name = Path(mapped.removesuffix(" (deleted)")).name
++        relevant = (name.startswith(("libpython", "libm.so", "libm-", "libmvec.so",
++                                     "libmvec-", "libc.so", "libc-", "libc.musl-", "ld-musl-")))
++        if not relevant:
++            continue
++        if not mapped.startswith("/") or "\\" in mapped or mapped.endswith(" (deleted)"):
++            raise ValueError("unsupported mathematical runtime mapping path")
++        actual = Path(mapped).resolve(strict=True)
++        rows.append({"path": str(actual), "mapped_path": mapped,
++                     "permissions": fields[1], "offset": fields[2],
++                     "device": fields[3], "inode": fields[4]})
++    return sorted(rows, key=lambda row: (row["path"], row["offset"], row["permissions"]))
++
++
++def runtime_snapshot():
++    budget = {"remaining": 67108864}
++    python = identity(sys.executable, budget)
++    math_file = getattr(math, "__file__", None)
++    spec = getattr(math, "__spec__", None)
++    if math_file is not None:
++        math_identity = identity(math_file, budget)
++        linkage = {"kind": "file", "spec_origin": getattr(spec, "origin", None)}
++    else:
++        if ("math" not in sys.builtin_module_names or spec is None
++                or spec.origin != "built-in"
++                or spec.loader is not importlib.machinery.BuiltinImporter):
++            raise ValueError("math without __file__ must be the declared built-in module")
++        process_executable = str(Path("/proc/self/exe").resolve(strict=True))
++        if process_executable != python["path"]:
++            raise ValueError("sys.executable does not bind the actual process executable")
++        mappings = math_library_mappings()
++        libraries = [identity(path, budget) for path in sorted({r["path"] for r in mappings})
++                     if path != python["path"]]
++        bound = {row["path"]: row for row in [python]+libraries}
++        for mapping in mappings:
++            metadata = bound[mapping["path"]]["metadata"]
++            device = tuple(int(part, 16) for part in mapping["device"].split(":"))
++            if (int(mapping["inode"]) != metadata["st_ino"]
++                    or device != (os.major(metadata["st_dev"]), os.minor(metadata["st_dev"]))):
++                raise ValueError("mapped mathematical library does not match its file identity")
++        math_identity = {"kind": "built-in", "module_name": math.__name__,
++                         "builtin_declared": True, "spec_origin": spec.origin,
++                         "loader": "importlib.machinery.BuiltinImporter",
++                         "process_executable": process_executable,
++                         "mathematical_library_mappings": mappings,
++                         "mathematical_libraries": libraries}
++        linkage = {"kind": "built-in", "builtin_module_names": list(sys.builtin_module_names)}
++    return {"python": python, "math": math_identity, "version": sys.version,
++            "math_linkage": linkage,
++            "identity_read_bytes": 67108864-budget["remaining"]}
+ 
+ 
+ def main():
+@@ -51,8 +126,7 @@
+         data = path.read_bytes()
+         if len(data) != item["bytes"] or hashlib.sha256(data).hexdigest() != item["sha256"]:
+             raise ValueError("launcher source bytes mismatch")
+-    runtime_before = {"python": identity(sys.executable), "math": identity(math.__file__),
+-                      "version": sys.version}
++    runtime_before = runtime_snapshot()
+     print(json.dumps({"phase": "launcher_ready", "source_freeze": args.source_freeze_sha256,
+                       "runtime_before": runtime_before, "module_attempts": 0}, sort_keys=True), flush=True)
+     sys.path.insert(0, str(root))
+@@ -72,8 +146,7 @@
+         code = 1
+     runtime_after = None
+     try:
+-        runtime_after = {"python": identity(sys.executable), "math": identity(math.__file__),
+-                         "version": sys.version}
++        runtime_after = runtime_snapshot()
+         if runtime_before != runtime_after:
+             raise ValueError("runtime changed during single qualification")
+     except BaseException as caught:
+--- v1/OWNER.body.py
++++ v2/OWNER.body.py
+@@ -1,6 +1,6 @@
+ import hashlib,json,os,runpy,stat,sys,time,traceback
+ from pathlib import Path
+-ROOT=Path("/home/qian-qi/ndu-local-law-vjp-282018-v1")
++ROOT=Path("/home/qian-qi/ndu-local-law-vjp-282018-v2")
+ LIMIT=262144
+ raw=sys.stdin.buffer.read(LIMIT+1)
+ if len(raw)>LIMIT: raise ValueError("payload byte cap")
+--- v1/RESOURCE_PLAN.json
++++ v2/RESOURCE_PLAN.json
+@@ -14,8 +14,8 @@
+     "preferred": "Root selects admitted canonical route",
+     "available_request_template": "existing ROG CPython, no installation",
+     "executable": "/home/qian-qi/ndu-hcsn-graph-env-282018-r330-v1/.venv/bin/python",
+-    "root": "/home/qian-qi/ndu-local-law-vjp-282018-v1",
+-    "key": "ndu-local-law-vjp-282018-v1"
++    "root": "/home/qian-qi/ndu-local-law-vjp-282018-v2",
++    "key": "ndu-local-law-vjp-282018-v2"
+   },
+   "limits": {
+     "outer_seconds": 120,
+@@ -29,7 +29,11 @@
+     "failure_bytes": 4194304,
+     "total_files_bytes": 16777216,
+     "runtime_identity_file_bytes_max": 33554432,
+-    "maximum_runtime_identity_read_bytes": 134217728
++    "maximum_runtime_identity_read_bytes": 134217728,
++    "runtime_identity_snapshot_bytes_max": 67108864,
++    "runtime_maps_metadata_bytes_max_per_snapshot": 1048576,
++    "runtime_maps_metadata_reads_max": 2,
++    "runtime_maps_overlimit_probe_bytes_max": 2
+   },
+   "expected": {
+     "reference_nodes": 147,
+--- v1/PROTOCOL_ZH.md
++++ v2/PROTOCOL_ZH.md
+@@ -98,3 +98,9 @@
+ 计划H硬帽120秒、CPU100、512MiB，科学正常合作线60秒。序列化、fsync、准备、前后身份、异常收口由外层120秒全生命周期硬帽覆盖；60秒不是失败收口保证。TRACE<=8MiB、RESULT<=2MiB、FAILURE<=4MiB。运行期源码只读，产物为全新目录；stdout/stderr由唯一owner完整保存。
+ 
+ 固定128个命名检查详见check_menu.json；不是128个自然任务。确切调用和上界另见RESOURCE_PLAN.json。SOURCE_ONLY制作期间的所有候选/参考入口计数为0；实际成功与否只能由Root之后的唯一运行产生。
++
++## V2 启动器身份修正（科学协议 V1 原样）
++
++V1 的唯一实际 H 在 math.__file__ 采集处失败，未到达 launcher_ready 或 module_begin；原完整失败与请求保存在 lineage。此 V2 使用独立 root/key ndu-local-law-vjp-282018-v2，仅更改运行时身份分支，固定候选、参考、菜单、阈值、科学次数和预算均不变。
++
++math 有 __file__ 时继续绑定原文件；无 __file__ 时必须同时核对 sys.builtin_module_names、__spec__.origin=built-in 和 BuiltinImporter。内建分支绑定实际进程解释器、Linux 已加载 libpython/libm/libmvec/libc/musl 的文件身份与映射设备/inode，前后相等；任何不支持或不相容身份拒绝。最多两次 64 MiB 二进制 snapshot，总 128 MiB 原预算不变；另将 /proc/self/maps 两次各 1 MiB 元数据上界及两个超限探测字节显式记账。完整意义与限制见 V2_REVIEW_ZH.md；该身份分支未在 SOURCE_ONLY 阶段执行。
