@@ -24,7 +24,7 @@ def main():
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=False)
     started = time.perf_counter()
-    report = {"schema": "hepta.hcsn.cpu-qualification.20261229.v2",
+    report = {"schema": "hepta.hcsn.cpu-qualification.20261229.v3",
               "execution": "CPU", "github_sha": os.environ.get("GITHUB_SHA"),
               "python": platform.python_version(), "sections": {}}
     paths = [
@@ -39,6 +39,11 @@ def main():
         "hx_opposed_20261229/model.py", "hx_opposed_20261229/qualify.py",
         "analytic_target_20261229/compiler.py", "analytic_target_20261229/qualify.py",
         "analytic_target_20261229/FROZEN_BANK.json",
+        "analytic_target_20261229/RESULTS.portable_v2.json",
+        "renewal_risk_20261229/model.py", "renewal_risk_20261229/qualify.py",
+        "renewal_risk_20261229/PROTOCOL.json", "renewal_risk_20261229/ORACLE_REVISION_V2.json",
+        "positive_weight_q48_20261229/compiler.py", "positive_weight_q48_20261229/qualify.py",
+        "positive_weight_q48_20261229/PROTOCOL.json",
         "theta_edit_selection_20261229/RESULTS.local.json",
     ]
     report["source_sha256"] = {
@@ -51,9 +56,11 @@ def main():
         import numpy
         import scipy
         import torch
+        import mpmath
         torch.set_num_threads(1)
         report["environment"] = {"numpy": numpy.__version__, "scipy": scipy.__version__,
-                                 "torch": torch.__version__, "cuda_available": torch.cuda.is_available()}
+                                 "torch": torch.__version__, "mpmath": mpmath.__version__,
+                                 "cuda_available": torch.cuda.is_available()}
         module = importlib.import_module("tools.hcsn.direct_stem_20261227.test_long_duration")
         log = io.StringIO()
         result = unittest.TextTestRunner(stream=log, verbosity=2).run(
@@ -70,6 +77,8 @@ def main():
         ("hx_readout", "hx_readout_20261229/qualify.py"),
         ("hx_opposed", "hx_opposed_20261229/qualify.py"),
         ("analytic_target", "analytic_target_20261229/qualify.py"),
+        ("renewal_risk", "renewal_risk_20261229/qualify.py"),
+        ("positive_weight_q48", "positive_weight_q48_20261229/qualify.py"),
     ]:
         destination = output / (name + ".json")
         process = subprocess.run([sys.executable, str(ROOT / "tools/hcsn" / relative),
@@ -79,12 +88,16 @@ def main():
         (output / (name + ".stderr")).write_text(process.stderr)
         payload = json.loads(destination.read_text()) if destination.exists() else None
         passed = process.returncode == 0 and payload is not None
-        if name in {"hx_renewal", "hx_opposed", "analytic_target"}:
+        if name in {"hx_renewal", "hx_opposed", "analytic_target", "renewal_risk", "positive_weight_q48"}:
             passed = passed and payload.get("all_checks_passed") is True
         if name == "theta_memory":
             passed = passed and payload.get("checked") == payload.get("passed") == 42
         if name == "analytic_target":
             passed = passed and payload.get("checked") == payload.get("passed") == 41
+        if name == "renewal_risk":
+            passed = passed and payload.get("checked") == payload.get("passed") == 1550
+        if name == "positive_weight_q48":
+            passed = passed and payload.get("checked") == payload.get("passed") == 195
         report["sections"][name] = {"passed": bool(passed), "returncode": process.returncode,
                                     "result": payload}
     report["elapsed_seconds"] = time.perf_counter() - started
