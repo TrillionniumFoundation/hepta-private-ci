@@ -30,9 +30,25 @@ class EvidenceCheckTests(unittest.TestCase):
     def test_reviewed_ledger_exact_digest_and_size(self):
         data = Path(__file__).with_name("codespell_evidence_ledger.json").read_bytes()
         files, expected, warnings = gate.load_ledger(data, gate.LEDGER_DIGEST)
-        self.assertEqual(len(files), 62)
+        self.assertEqual(len(files), 63)
         self.assertEqual(len(warnings), 15)
-        self.assertEqual(sum(expected.values()), 173)
+        self.assertEqual(sum(expected.values()), 174)
+
+    def test_publisher_readme_exception_has_exact_single_scope(self):
+        data = Path(__file__).with_name("codespell_evidence_ledger.json").read_bytes()
+        files, expected, _ = gate.load_ledger(data, gate.LEDGER_DIGEST)
+        path = (
+            "research/ndu_portfolio_continuation_20261229/natural_inputs/"
+            "speech_reconstruction/UPSTREAM_README.md"
+        )
+        self.assertEqual(files[path], "789c61b8f0a142c6522d0e791a9fd11e906856c4")
+        finding = (path, 85, "with" + "ing", "within")
+        single = Counter({key: count for key, count in expected.items() if key[0] == path})
+        self.assertEqual(sum(single.values()), 1)
+        gate.verify_findings([finding], single)
+        for altered in ([], [finding, finding], [(path, 86, finding[2], finding[3])]):
+            with self.subTest(altered=altered), self.assertRaises(ValueError):
+                gate.verify_findings(altered, single)
 
     def test_modified_ledger_fails(self):
         data = Path(__file__).with_name("codespell_evidence_ledger.json").read_bytes()
