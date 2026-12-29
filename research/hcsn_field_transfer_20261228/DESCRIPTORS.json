@@ -1,0 +1,1067 @@
+{
+  "0.1B": {
+    "event": {
+      "content": [
+        {
+          "index": 0,
+          "layout_sha256": "57c164186d579f2ff582c3b76edf4d0e4eb2388ed6e9721c3a07c6b09d51424a",
+          "payload_sha256": "ddbe037751c498734a8cadb85b7164f44fe3e144610be00886663ea35751998f"
+        },
+        {
+          "index": 1,
+          "layout_sha256": "fe84393885626d6c7c38e647a3d27f5d4eb81378ad716597c27eebae4861106c",
+          "payload_sha256": "4efc1738baa3a277179c85260949dd576b7614c5d448f907835b94e2c9dd17d8"
+        }
+      ],
+      "probe": {
+        "features_f32le": "c0a8de3e010e063f0000803f",
+        "issued_f32le": "1e87593f"
+      },
+      "spec": {
+        "decoder_sha256": "5bdde288be71e9c9f93d3a44b3771dd52d931473b5ee07e184c1b79bfe6b78ea",
+        "edit_coordinates": 3,
+        "event_dataset_sha256": "94cae7928e972975b472262bee1080ea7b4dd02b91fd1d9cb2ecf3a622966cec",
+        "index": 0,
+        "kind": "event",
+        "layout_sha256": "24e71667790f1e30cc52aae65b7a25eacb4f96564b4fb4b98897116dbdb445fc",
+        "numerical_parts": [
+          {
+            "layout": {
+              "bytes": 8,
+              "elements": 2,
+              "encoding": "F32LE",
+              "file": "slopes.f32le",
+              "index": 0,
+              "order": "row-major",
+              "variables": [
+                {
+                  "byte_length": 4,
+                  "byte_offset": 0,
+                  "element_offset": 0,
+                  "name": "MEM.scale",
+                  "shape": [
+                    1
+                  ]
+                },
+                {
+                  "byte_length": 4,
+                  "byte_offset": 4,
+                  "element_offset": 1,
+                  "name": "LEARN.scale",
+                  "shape": [
+                    1
+                  ]
+                }
+              ]
+            },
+            "layout_sha256": "57c164186d579f2ff582c3b76edf4d0e4eb2388ed6e9721c3a07c6b09d51424a"
+          },
+          {
+            "layout": {
+              "bytes": 4,
+              "elements": 1,
+              "encoding": "F32LE",
+              "file": "bias.f32le",
+              "index": 1,
+              "order": "row-major",
+              "variables": [
+                {
+                  "byte_length": 4,
+                  "byte_offset": 0,
+                  "element_offset": 0,
+                  "name": "PRED.intercept",
+                  "shape": [
+                    1
+                  ]
+                }
+              ]
+            },
+            "layout_sha256": "fe84393885626d6c7c38e647a3d27f5d4eb81378ad716597c27eebae4861106c"
+          }
+        ],
+        "operator": "clipped-binary32-readout.1",
+        "parent_manifest_sha256": "bb307e26b71aea479d9a191ad026d41e551d2d4a878eb94d1ebcfff2562636ae",
+        "parent_stem_sha256": "41842748f0fee4e2aa592c7ddd87481bd3b6c72ccce2b42659a80a313a73fb9b",
+        "phrase_manifest_sha256": "e61422e3eba29f1780dbddf0890522f90811d876a803ded4efe75cf68edf7861",
+        "schema": "research.renewal.numeric.parts.1",
+        "size": "0.1B",
+        "source": "reserve",
+        "stored_scalars": 3
+      },
+      "spec_sha256": "d582bca2df937271071caf09bb97524d653aa2456a3f0e4deec2e90e557421ad"
+    },
+    "stem": {
+      "content": [
+        {
+          "index": 0,
+          "layout_sha256": "4cb5e50419cbf9cefbea3e2b63a1d500f9d61230396ce24a4637a178fbfdd626",
+          "payload_sha256": "9c1bede226a9f71f70881b36e00460e04aa2f80e949249529a9e385a5dc9cc5d"
+        },
+        {
+          "index": 1,
+          "layout_sha256": "c3b5c948407049a47c78b693db805cefe436e1d66bf0d4f87313a9cbc6f3ee19",
+          "payload_sha256": "18a7fd312911c7e549a63a8c9d87a2b2ad07fc51b9e9a280de186f3f9193924f"
+        },
+        {
+          "index": 2,
+          "layout_sha256": "9c639f9ed910c7dee2d9c240183798d83f24b4bb257934881daaea98044a4cfd",
+          "payload_sha256": "a3306c0437ac4078f8d933eae241bf30a5144301da848ed2c5f036419503d980"
+        }
+      ],
+      "spec": {
+        "active_replacement": "blocks.0.drive.weight",
+        "decoder_sha256": "5bdde288be71e9c9f93d3a44b3771dd52d931473b5ee07e184c1b79bfe6b78ea",
+        "edit_coordinates": 4096,
+        "expanded_scalars": 100824092,
+        "expanded_tensors": 208,
+        "immutable_without_delta": 1112092,
+        "kind": "stem",
+        "layers": 24,
+        "layout_sha256": "f7c6d750aa44dd944cdecc1984af2735fd91fb7a7438bba62b63054bef13872b",
+        "numerical_parts": [
+          {
+            "layout": {
+              "bytes": 8396800,
+              "elements": 1049600,
+              "encoding": "F64LE",
+              "file": "basis-clock.f64le",
+              "index": 0,
+              "order": "row-major",
+              "variables": [
+                {
+                  "byte_length": 8388608,
+                  "byte_offset": 0,
+                  "element_offset": 0,
+                  "name": "basis",
+                  "shape": [
+                    1024,
+                    1024
+                  ]
+                },
+                {
+                  "byte_length": 8192,
+                  "byte_offset": 8388608,
+                  "element_offset": 1048576,
+                  "name": "clock",
+                  "shape": [
+                    1024
+                  ]
+                }
+              ]
+            },
+            "layout_sha256": "4cb5e50419cbf9cefbea3e2b63a1d500f9d61230396ce24a4637a178fbfdd626"
+          },
+          {
+            "layout": {
+              "bytes": 249968,
+              "elements": 62492,
+              "encoding": "F32LE",
+              "file": "input-heads.f32le",
+              "index": 1,
+              "order": "row-major",
+              "variables": [
+                {
+                  "byte_length": 131072,
+                  "byte_offset": 0,
+                  "element_offset": 0,
+                  "name": "input_projection.weight",
+                  "shape": [
+                    1024,
+                    32
+                  ]
+                },
+                {
+                  "byte_length": 4096,
+                  "byte_offset": 131072,
+                  "element_offset": 32768,
+                  "name": "input_projection.bias",
+                  "shape": [
+                    1024
+                  ]
+                },
+                {
+                  "byte_length": 16384,
+                  "byte_offset": 135168,
+                  "element_offset": 33792,
+                  "name": "heads.PERC.weight",
+                  "shape": [
+                    4,
+                    1024
+                  ]
+                },
+                {
+                  "byte_length": 16,
+                  "byte_offset": 151552,
+                  "element_offset": 37888,
+                  "name": "heads.PERC.bias",
+                  "shape": [
+                    4
+                  ]
+                },
+                {
+                  "byte_length": 16384,
+                  "byte_offset": 151568,
+                  "element_offset": 37892,
+                  "name": "heads.MEM.weight",
+                  "shape": [
+                    4,
+                    1024
+                  ]
+                },
+                {
+                  "byte_length": 16,
+                  "byte_offset": 167952,
+                  "element_offset": 41988,
+                  "name": "heads.MEM.bias",
+                  "shape": [
+                    4
+                  ]
+                },
+                {
+                  "byte_length": 16384,
+                  "byte_offset": 167968,
+                  "element_offset": 41992,
+                  "name": "heads.PRED.weight",
+                  "shape": [
+                    4,
+                    1024
+                  ]
+                },
+                {
+                  "byte_length": 16,
+                  "byte_offset": 184352,
+                  "element_offset": 46088,
+                  "name": "heads.PRED.bias",
+                  "shape": [
+                    4
+                  ]
+                },
+                {
+                  "byte_length": 16384,
+                  "byte_offset": 184368,
+                  "element_offset": 46092,
+                  "name": "heads.CTRL.weight",
+                  "shape": [
+                    4,
+                    1024
+                  ]
+                },
+                {
+                  "byte_length": 16,
+                  "byte_offset": 200752,
+                  "element_offset": 50188,
+                  "name": "heads.CTRL.bias",
+                  "shape": [
+                    4
+                  ]
+                },
+                {
+                  "byte_length": 16384,
+                  "byte_offset": 200768,
+                  "element_offset": 50192,
+                  "name": "heads.VERIFY.weight",
+                  "shape": [
+                    4,
+                    1024
+                  ]
+                },
+                {
+                  "byte_length": 16,
+                  "byte_offset": 217152,
+                  "element_offset": 54288,
+                  "name": "heads.VERIFY.bias",
+                  "shape": [
+                    4
+                  ]
+                },
+                {
+                  "byte_length": 16384,
+                  "byte_offset": 217168,
+                  "element_offset": 54292,
+                  "name": "heads.ACT.weight",
+                  "shape": [
+                    4,
+                    1024
+                  ]
+                },
+                {
+                  "byte_length": 16,
+                  "byte_offset": 233552,
+                  "element_offset": 58388,
+                  "name": "heads.ACT.bias",
+                  "shape": [
+                    4
+                  ]
+                },
+                {
+                  "byte_length": 16384,
+                  "byte_offset": 233568,
+                  "element_offset": 58392,
+                  "name": "heads.LEARN.weight",
+                  "shape": [
+                    4,
+                    1024
+                  ]
+                },
+                {
+                  "byte_length": 16,
+                  "byte_offset": 249952,
+                  "element_offset": 62488,
+                  "name": "heads.LEARN.bias",
+                  "shape": [
+                    4
+                  ]
+                }
+              ]
+            },
+            "layout_sha256": "c3b5c948407049a47c78b693db805cefe436e1d66bf0d4f87313a9cbc6f3ee19"
+          },
+          {
+            "layout": {
+              "bytes": 16384,
+              "elements": 4096,
+              "encoding": "F32LE",
+              "file": "first-delta.f32le",
+              "index": 2,
+              "order": "row-major",
+              "variables": [
+                {
+                  "byte_length": 16384,
+                  "byte_offset": 0,
+                  "element_offset": 0,
+                  "name": "first.rows",
+                  "shape": [
+                    4,
+                    1024
+                  ]
+                }
+              ]
+            },
+            "layout_sha256": "9c639f9ed910c7dee2d9c240183798d83f24b4bb257934881daaea98044a4cfd"
+          }
+        ],
+        "operator": "paired-renewal.binary32.first-drive.1",
+        "output_dtype": "F32LE",
+        "output_layout_sha256": "e9f611b25cf6e40c6ee932350f3d5e54275550428c2194293db1ae39a49b66d6",
+        "parent_manifest_sha256": "bb307e26b71aea479d9a191ad026d41e551d2d4a878eb94d1ebcfff2562636ae",
+        "phrase_manifest_sha256": "e61422e3eba29f1780dbddf0890522f90811d876a803ded4efe75cf68edf7861",
+        "rounding": "F64 basis, F32 core and scale, F64 driving term, F32 sum then F32 signed edit",
+        "schema": "research.renewal.numeric.parts.1",
+        "size": "0.1B",
+        "stored_scalars": 1116188,
+        "width": 1024
+      },
+      "spec_sha256": "ce1c80ffafa508a6677df5519078a163e9a48d8ab014675f081401decf4c714d"
+    }
+  },
+  "0.5B": {
+    "event": {
+      "content": [
+        {
+          "index": 0,
+          "layout_sha256": "57c164186d579f2ff582c3b76edf4d0e4eb2388ed6e9721c3a07c6b09d51424a",
+          "payload_sha256": "ae75b1260ad42191324054b9c0877fd2766d79105a8cde737ba4a1f5eb72190a"
+        },
+        {
+          "index": 1,
+          "layout_sha256": "fe84393885626d6c7c38e647a3d27f5d4eb81378ad716597c27eebae4861106c",
+          "payload_sha256": "3cc2f47c158f3021b21b1f844671da5c82cee4277c75b28bcfe77ae31ae40fc1"
+        }
+      ],
+      "probe": {
+        "features_f32le": "339bde3e2935063f0000803f",
+        "issued_f32le": "f688593f"
+      },
+      "spec": {
+        "decoder_sha256": "5bdde288be71e9c9f93d3a44b3771dd52d931473b5ee07e184c1b79bfe6b78ea",
+        "edit_coordinates": 3,
+        "event_dataset_sha256": "ef6df8f938e687752410b76a8268794fc963ffb5c7fdf38cefed5b45315e68c6",
+        "index": 0,
+        "kind": "event",
+        "layout_sha256": "24e71667790f1e30cc52aae65b7a25eacb4f96564b4fb4b98897116dbdb445fc",
+        "numerical_parts": [
+          {
+            "layout": {
+              "bytes": 8,
+              "elements": 2,
+              "encoding": "F32LE",
+              "file": "slopes.f32le",
+              "index": 0,
+              "order": "row-major",
+              "variables": [
+                {
+                  "byte_length": 4,
+                  "byte_offset": 0,
+                  "element_offset": 0,
+                  "name": "MEM.scale",
+                  "shape": [
+                    1
+                  ]
+                },
+                {
+                  "byte_length": 4,
+                  "byte_offset": 4,
+                  "element_offset": 1,
+                  "name": "LEARN.scale",
+                  "shape": [
+                    1
+                  ]
+                }
+              ]
+            },
+            "layout_sha256": "57c164186d579f2ff582c3b76edf4d0e4eb2388ed6e9721c3a07c6b09d51424a"
+          },
+          {
+            "layout": {
+              "bytes": 4,
+              "elements": 1,
+              "encoding": "F32LE",
+              "file": "bias.f32le",
+              "index": 1,
+              "order": "row-major",
+              "variables": [
+                {
+                  "byte_length": 4,
+                  "byte_offset": 0,
+                  "element_offset": 0,
+                  "name": "PRED.intercept",
+                  "shape": [
+                    1
+                  ]
+                }
+              ]
+            },
+            "layout_sha256": "fe84393885626d6c7c38e647a3d27f5d4eb81378ad716597c27eebae4861106c"
+          }
+        ],
+        "operator": "clipped-binary32-readout.1",
+        "parent_manifest_sha256": "d28185f4e1324b7e029e47f9ee3a74fb46e6d79cef5dcabaf76d126deca7d527",
+        "parent_stem_sha256": "842363c4e99ed9de74bc7fe6854dcd5d8dd9ca5e0cd0b5728ee805fdaa5e323f",
+        "phrase_manifest_sha256": "cb2c515250ed8705c5532109b994f1767005dc151f170ad4e851f66fe9aff8c8",
+        "schema": "research.renewal.numeric.parts.1",
+        "size": "0.5B",
+        "source": "reserve",
+        "stored_scalars": 3
+      },
+      "spec_sha256": "23154ccd062c58f42e3dd1a0be43574b09a3a7f374608a49d2569c98ee5dedc4"
+    },
+    "stem": {
+      "content": [
+        {
+          "index": 0,
+          "layout_sha256": "a4c1a4aa680b6eee9ad0e99c2ac7e342bee4f98cd03a4138aac3b06ff05bcaa0",
+          "payload_sha256": "596fb981e7a11db38764cf07f55f0063c923340b5f4862bfa0307e295cfa240f"
+        },
+        {
+          "index": 1,
+          "layout_sha256": "07a7bcabbe559df193c3519253a590d4ee2f96852ad1ef072bf1420951e618f9",
+          "payload_sha256": "4c9539fe94b86c700fb285f1bd633b1dcaf03e70e25ccda93deff034edcc1079"
+        },
+        {
+          "index": 2,
+          "layout_sha256": "19ede383a8e26e4c23f80b20cba953cc10e6e17dbbe1d0a1f214c772ab36c40a",
+          "payload_sha256": "63cc0dfa58452b07a5414b2f74f83a3620c94c568531e62a9e9b0712450f514c"
+        }
+      ],
+      "spec": {
+        "active_replacement": "blocks.0.drive.weight",
+        "decoder_sha256": "5bdde288be71e9c9f93d3a44b3771dd52d931473b5ee07e184c1b79bfe6b78ea",
+        "edit_coordinates": 8192,
+        "expanded_scalars": 503687196,
+        "expanded_tensors": 256,
+        "immutable_without_delta": 4321308,
+        "kind": "stem",
+        "layers": 30,
+        "layout_sha256": "cacdbf94857c0aa0a053ba16abcab8af46278108ee87f3a40934e5473fd1d265",
+        "numerical_parts": [
+          {
+            "layout": {
+              "bytes": 33570816,
+              "elements": 4196352,
+              "encoding": "F64LE",
+              "file": "basis-clock.f64le",
+              "index": 0,
+              "order": "row-major",
+              "variables": [
+                {
+                  "byte_length": 33554432,
+                  "byte_offset": 0,
+                  "element_offset": 0,
+                  "name": "basis",
+                  "shape": [
+                    2048,
+                    2048
+                  ]
+                },
+                {
+                  "byte_length": 16384,
+                  "byte_offset": 33554432,
+                  "element_offset": 4194304,
+                  "name": "clock",
+                  "shape": [
+                    2048
+                  ]
+                }
+              ]
+            },
+            "layout_sha256": "a4c1a4aa680b6eee9ad0e99c2ac7e342bee4f98cd03a4138aac3b06ff05bcaa0"
+          },
+          {
+            "layout": {
+              "bytes": 499824,
+              "elements": 124956,
+              "encoding": "F32LE",
+              "file": "input-heads.f32le",
+              "index": 1,
+              "order": "row-major",
+              "variables": [
+                {
+                  "byte_length": 262144,
+                  "byte_offset": 0,
+                  "element_offset": 0,
+                  "name": "input_projection.weight",
+                  "shape": [
+                    2048,
+                    32
+                  ]
+                },
+                {
+                  "byte_length": 8192,
+                  "byte_offset": 262144,
+                  "element_offset": 65536,
+                  "name": "input_projection.bias",
+                  "shape": [
+                    2048
+                  ]
+                },
+                {
+                  "byte_length": 32768,
+                  "byte_offset": 270336,
+                  "element_offset": 67584,
+                  "name": "heads.PERC.weight",
+                  "shape": [
+                    4,
+                    2048
+                  ]
+                },
+                {
+                  "byte_length": 16,
+                  "byte_offset": 303104,
+                  "element_offset": 75776,
+                  "name": "heads.PERC.bias",
+                  "shape": [
+                    4
+                  ]
+                },
+                {
+                  "byte_length": 32768,
+                  "byte_offset": 303120,
+                  "element_offset": 75780,
+                  "name": "heads.MEM.weight",
+                  "shape": [
+                    4,
+                    2048
+                  ]
+                },
+                {
+                  "byte_length": 16,
+                  "byte_offset": 335888,
+                  "element_offset": 83972,
+                  "name": "heads.MEM.bias",
+                  "shape": [
+                    4
+                  ]
+                },
+                {
+                  "byte_length": 32768,
+                  "byte_offset": 335904,
+                  "element_offset": 83976,
+                  "name": "heads.PRED.weight",
+                  "shape": [
+                    4,
+                    2048
+                  ]
+                },
+                {
+                  "byte_length": 16,
+                  "byte_offset": 368672,
+                  "element_offset": 92168,
+                  "name": "heads.PRED.bias",
+                  "shape": [
+                    4
+                  ]
+                },
+                {
+                  "byte_length": 32768,
+                  "byte_offset": 368688,
+                  "element_offset": 92172,
+                  "name": "heads.CTRL.weight",
+                  "shape": [
+                    4,
+                    2048
+                  ]
+                },
+                {
+                  "byte_length": 16,
+                  "byte_offset": 401456,
+                  "element_offset": 100364,
+                  "name": "heads.CTRL.bias",
+                  "shape": [
+                    4
+                  ]
+                },
+                {
+                  "byte_length": 32768,
+                  "byte_offset": 401472,
+                  "element_offset": 100368,
+                  "name": "heads.VERIFY.weight",
+                  "shape": [
+                    4,
+                    2048
+                  ]
+                },
+                {
+                  "byte_length": 16,
+                  "byte_offset": 434240,
+                  "element_offset": 108560,
+                  "name": "heads.VERIFY.bias",
+                  "shape": [
+                    4
+                  ]
+                },
+                {
+                  "byte_length": 32768,
+                  "byte_offset": 434256,
+                  "element_offset": 108564,
+                  "name": "heads.ACT.weight",
+                  "shape": [
+                    4,
+                    2048
+                  ]
+                },
+                {
+                  "byte_length": 16,
+                  "byte_offset": 467024,
+                  "element_offset": 116756,
+                  "name": "heads.ACT.bias",
+                  "shape": [
+                    4
+                  ]
+                },
+                {
+                  "byte_length": 32768,
+                  "byte_offset": 467040,
+                  "element_offset": 116760,
+                  "name": "heads.LEARN.weight",
+                  "shape": [
+                    4,
+                    2048
+                  ]
+                },
+                {
+                  "byte_length": 16,
+                  "byte_offset": 499808,
+                  "element_offset": 124952,
+                  "name": "heads.LEARN.bias",
+                  "shape": [
+                    4
+                  ]
+                }
+              ]
+            },
+            "layout_sha256": "07a7bcabbe559df193c3519253a590d4ee2f96852ad1ef072bf1420951e618f9"
+          },
+          {
+            "layout": {
+              "bytes": 32768,
+              "elements": 8192,
+              "encoding": "F32LE",
+              "file": "first-delta.f32le",
+              "index": 2,
+              "order": "row-major",
+              "variables": [
+                {
+                  "byte_length": 32768,
+                  "byte_offset": 0,
+                  "element_offset": 0,
+                  "name": "first.rows",
+                  "shape": [
+                    4,
+                    2048
+                  ]
+                }
+              ]
+            },
+            "layout_sha256": "19ede383a8e26e4c23f80b20cba953cc10e6e17dbbe1d0a1f214c772ab36c40a"
+          }
+        ],
+        "operator": "paired-renewal.binary32.first-drive.1",
+        "output_dtype": "F32LE",
+        "output_layout_sha256": "71370365dc11c7335970a54c9233409f31c521ad2f41e7a8b9db31b5f48f557c",
+        "parent_manifest_sha256": "d28185f4e1324b7e029e47f9ee3a74fb46e6d79cef5dcabaf76d126deca7d527",
+        "phrase_manifest_sha256": "cb2c515250ed8705c5532109b994f1767005dc151f170ad4e851f66fe9aff8c8",
+        "rounding": "F64 basis, F32 core and scale, F64 driving term, F32 sum then F32 signed edit",
+        "schema": "research.renewal.numeric.parts.1",
+        "size": "0.5B",
+        "stored_scalars": 4329500,
+        "width": 2048
+      },
+      "spec_sha256": "08b2e329f0d2bb1c19e33c728ed2e15f50db17dd3764e77c206d3fbbf33a1679"
+    }
+  },
+  "1B": {
+    "event": {
+      "content": [
+        {
+          "index": 0,
+          "layout_sha256": "57c164186d579f2ff582c3b76edf4d0e4eb2388ed6e9721c3a07c6b09d51424a",
+          "payload_sha256": "0a1d9011d8605e6cbafe53cb7aadfed75d68003b01ea00fac5dced5124d793f4"
+        },
+        {
+          "index": 1,
+          "layout_sha256": "fe84393885626d6c7c38e647a3d27f5d4eb81378ad716597c27eebae4861106c",
+          "payload_sha256": "014e74d13f43399a5b8e16488d8b5c5c20f926916aef328dd37091718b2242b1"
+        }
+      ],
+      "probe": {
+        "features_f32le": "5486de3e1437063f0000803f",
+        "issued_f32le": "d587593f"
+      },
+      "spec": {
+        "decoder_sha256": "5bdde288be71e9c9f93d3a44b3771dd52d931473b5ee07e184c1b79bfe6b78ea",
+        "edit_coordinates": 3,
+        "event_dataset_sha256": "fbeb0479ba60548c4b3460c5fea1933e6f1d335acd1b021dd6b7a3b199bfc7e0",
+        "index": 0,
+        "kind": "event",
+        "layout_sha256": "24e71667790f1e30cc52aae65b7a25eacb4f96564b4fb4b98897116dbdb445fc",
+        "numerical_parts": [
+          {
+            "layout": {
+              "bytes": 8,
+              "elements": 2,
+              "encoding": "F32LE",
+              "file": "slopes.f32le",
+              "index": 0,
+              "order": "row-major",
+              "variables": [
+                {
+                  "byte_length": 4,
+                  "byte_offset": 0,
+                  "element_offset": 0,
+                  "name": "MEM.scale",
+                  "shape": [
+                    1
+                  ]
+                },
+                {
+                  "byte_length": 4,
+                  "byte_offset": 4,
+                  "element_offset": 1,
+                  "name": "LEARN.scale",
+                  "shape": [
+                    1
+                  ]
+                }
+              ]
+            },
+            "layout_sha256": "57c164186d579f2ff582c3b76edf4d0e4eb2388ed6e9721c3a07c6b09d51424a"
+          },
+          {
+            "layout": {
+              "bytes": 4,
+              "elements": 1,
+              "encoding": "F32LE",
+              "file": "bias.f32le",
+              "index": 1,
+              "order": "row-major",
+              "variables": [
+                {
+                  "byte_length": 4,
+                  "byte_offset": 0,
+                  "element_offset": 0,
+                  "name": "PRED.intercept",
+                  "shape": [
+                    1
+                  ]
+                }
+              ]
+            },
+            "layout_sha256": "fe84393885626d6c7c38e647a3d27f5d4eb81378ad716597c27eebae4861106c"
+          }
+        ],
+        "operator": "clipped-binary32-readout.1",
+        "parent_manifest_sha256": "e80302402571870144f07a384b2a02f950200b323f6460ea71a036df788505f9",
+        "parent_stem_sha256": "8f42c693b2ea5c447943eae8146288443e95494d87c6725541bf8fe25d3e07b4",
+        "phrase_manifest_sha256": "ce041e3aad76c89d3f147b5d6e5a8eb6516ce66b4389fea042097f1cd610de0e",
+        "schema": "research.renewal.numeric.parts.1",
+        "size": "1B",
+        "source": "reserve",
+        "stored_scalars": 3
+      },
+      "spec_sha256": "6f9172953d0e6f194218f57e232f1db214648b0ad096816450703d51dffc32af"
+    },
+    "stem": {
+      "content": [
+        {
+          "index": 0,
+          "layout_sha256": "a074d6afec0bcbabc3dd87accd17f6c35718e2061a17f42c5b7dfb5277ff7c47",
+          "payload_sha256": "200d2e905aecf903f6dd3ba5d8b79ad839d30679e4791570079943e470223de2"
+        },
+        {
+          "index": 1,
+          "layout_sha256": "63078afb0d355fb6953cfa4d87bce70c04fdd72eb3b6ca026a7e26decfb4b719",
+          "payload_sha256": "8b49e9d25f8e3eca0115165fa143bf23b90da4bbf85e2c6d0026e44861a0af2d"
+        },
+        {
+          "index": 2,
+          "layout_sha256": "7c820cdc7fffd0242a900794524cd5e570e86624511ea820281a69d96777575b",
+          "payload_sha256": "d619fbe79c1cf8b8cd120b6bb79eeb872451df8f2f71aa89cd499a2a26a77a25"
+        }
+      ],
+      "spec": {
+        "active_replacement": "blocks.0.drive.weight",
+        "decoder_sha256": "5bdde288be71e9c9f93d3a44b3771dd52d931473b5ee07e184c1b79bfe6b78ea",
+        "edit_coordinates": 10240,
+        "expanded_scalars": 996692508,
+        "expanded_tensors": 320,
+        "immutable_without_delta": 6712348,
+        "kind": "stem",
+        "layers": 38,
+        "layout_sha256": "43cab3f41d4834f4d7e803121946f13be77a73d74da2bbc1ae96cfafc9fb0ad7",
+        "numerical_parts": [
+          {
+            "layout": {
+              "bytes": 52449280,
+              "elements": 6556160,
+              "encoding": "F64LE",
+              "file": "basis-clock.f64le",
+              "index": 0,
+              "order": "row-major",
+              "variables": [
+                {
+                  "byte_length": 52428800,
+                  "byte_offset": 0,
+                  "element_offset": 0,
+                  "name": "basis",
+                  "shape": [
+                    2560,
+                    2560
+                  ]
+                },
+                {
+                  "byte_length": 20480,
+                  "byte_offset": 52428800,
+                  "element_offset": 6553600,
+                  "name": "clock",
+                  "shape": [
+                    2560
+                  ]
+                }
+              ]
+            },
+            "layout_sha256": "a074d6afec0bcbabc3dd87accd17f6c35718e2061a17f42c5b7dfb5277ff7c47"
+          },
+          {
+            "layout": {
+              "bytes": 624752,
+              "elements": 156188,
+              "encoding": "F32LE",
+              "file": "input-heads.f32le",
+              "index": 1,
+              "order": "row-major",
+              "variables": [
+                {
+                  "byte_length": 327680,
+                  "byte_offset": 0,
+                  "element_offset": 0,
+                  "name": "input_projection.weight",
+                  "shape": [
+                    2560,
+                    32
+                  ]
+                },
+                {
+                  "byte_length": 10240,
+                  "byte_offset": 327680,
+                  "element_offset": 81920,
+                  "name": "input_projection.bias",
+                  "shape": [
+                    2560
+                  ]
+                },
+                {
+                  "byte_length": 40960,
+                  "byte_offset": 337920,
+                  "element_offset": 84480,
+                  "name": "heads.PERC.weight",
+                  "shape": [
+                    4,
+                    2560
+                  ]
+                },
+                {
+                  "byte_length": 16,
+                  "byte_offset": 378880,
+                  "element_offset": 94720,
+                  "name": "heads.PERC.bias",
+                  "shape": [
+                    4
+                  ]
+                },
+                {
+                  "byte_length": 40960,
+                  "byte_offset": 378896,
+                  "element_offset": 94724,
+                  "name": "heads.MEM.weight",
+                  "shape": [
+                    4,
+                    2560
+                  ]
+                },
+                {
+                  "byte_length": 16,
+                  "byte_offset": 419856,
+                  "element_offset": 104964,
+                  "name": "heads.MEM.bias",
+                  "shape": [
+                    4
+                  ]
+                },
+                {
+                  "byte_length": 40960,
+                  "byte_offset": 419872,
+                  "element_offset": 104968,
+                  "name": "heads.PRED.weight",
+                  "shape": [
+                    4,
+                    2560
+                  ]
+                },
+                {
+                  "byte_length": 16,
+                  "byte_offset": 460832,
+                  "element_offset": 115208,
+                  "name": "heads.PRED.bias",
+                  "shape": [
+                    4
+                  ]
+                },
+                {
+                  "byte_length": 40960,
+                  "byte_offset": 460848,
+                  "element_offset": 115212,
+                  "name": "heads.CTRL.weight",
+                  "shape": [
+                    4,
+                    2560
+                  ]
+                },
+                {
+                  "byte_length": 16,
+                  "byte_offset": 501808,
+                  "element_offset": 125452,
+                  "name": "heads.CTRL.bias",
+                  "shape": [
+                    4
+                  ]
+                },
+                {
+                  "byte_length": 40960,
+                  "byte_offset": 501824,
+                  "element_offset": 125456,
+                  "name": "heads.VERIFY.weight",
+                  "shape": [
+                    4,
+                    2560
+                  ]
+                },
+                {
+                  "byte_length": 16,
+                  "byte_offset": 542784,
+                  "element_offset": 135696,
+                  "name": "heads.VERIFY.bias",
+                  "shape": [
+                    4
+                  ]
+                },
+                {
+                  "byte_length": 40960,
+                  "byte_offset": 542800,
+                  "element_offset": 135700,
+                  "name": "heads.ACT.weight",
+                  "shape": [
+                    4,
+                    2560
+                  ]
+                },
+                {
+                  "byte_length": 16,
+                  "byte_offset": 583760,
+                  "element_offset": 145940,
+                  "name": "heads.ACT.bias",
+                  "shape": [
+                    4
+                  ]
+                },
+                {
+                  "byte_length": 40960,
+                  "byte_offset": 583776,
+                  "element_offset": 145944,
+                  "name": "heads.LEARN.weight",
+                  "shape": [
+                    4,
+                    2560
+                  ]
+                },
+                {
+                  "byte_length": 16,
+                  "byte_offset": 624736,
+                  "element_offset": 156184,
+                  "name": "heads.LEARN.bias",
+                  "shape": [
+                    4
+                  ]
+                }
+              ]
+            },
+            "layout_sha256": "63078afb0d355fb6953cfa4d87bce70c04fdd72eb3b6ca026a7e26decfb4b719"
+          },
+          {
+            "layout": {
+              "bytes": 40960,
+              "elements": 10240,
+              "encoding": "F32LE",
+              "file": "first-delta.f32le",
+              "index": 2,
+              "order": "row-major",
+              "variables": [
+                {
+                  "byte_length": 40960,
+                  "byte_offset": 0,
+                  "element_offset": 0,
+                  "name": "first.rows",
+                  "shape": [
+                    4,
+                    2560
+                  ]
+                }
+              ]
+            },
+            "layout_sha256": "7c820cdc7fffd0242a900794524cd5e570e86624511ea820281a69d96777575b"
+          }
+        ],
+        "operator": "paired-renewal.binary32.first-drive.1",
+        "output_dtype": "F32LE",
+        "output_layout_sha256": "cb96830aebf4792e49ac2475d0b19dd8f40fc1bb6a90e1a480bbf28190324e88",
+        "parent_manifest_sha256": "e80302402571870144f07a384b2a02f950200b323f6460ea71a036df788505f9",
+        "phrase_manifest_sha256": "ce041e3aad76c89d3f147b5d6e5a8eb6516ce66b4389fea042097f1cd610de0e",
+        "rounding": "F64 basis, F32 core and scale, F64 driving term, F32 sum then F32 signed edit",
+        "schema": "research.renewal.numeric.parts.1",
+        "size": "1B",
+        "stored_scalars": 6722588,
+        "width": 2560
+      },
+      "spec_sha256": "6e848c031be7f9cc8614728a5f06ae920c8996a457539b934b751106a9523463"
+    }
+  }
+}
