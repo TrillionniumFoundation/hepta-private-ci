@@ -1,0 +1,75 @@
+{
+  "additions": [
+    "cell_journal::tests::temporal::event::matrix::guarded::a_new_commit_invalidates_the_same_frontier_ticket",
+    "cell_journal::tests::temporal::event::matrix::guarded::bound_policy_68_call_receipts_across_reopen",
+    "cell_journal::tests::temporal::event::matrix::guarded::policy_request_and_owner_mismatches_never_open_parent",
+    "cell_journal::tests::temporal::event::matrix::guarded::post_dispatch_cost_and_input_guards_do_not_publish",
+    "hcsn_role_editor::checks::receipt_and_payload_fail_closed_after_substitution"
+  ],
+  "automatic_adoption": false,
+  "baseline": "9beac1342f095784cf6caa9211c5377bb35fd1f82d27559ebed7721091429e55",
+  "baseline_passes": 442,
+  "counts": {
+    "binding_only": {
+      "batch_candidate": {
+        "child_starts": 17,
+        "detached": 17,
+        "file_reads": 17,
+        "fixture_writes": 17,
+        "learner": 17,
+        "parent_load": 17
+      },
+      "inference_only": {
+        "child_starts": 0,
+        "detached": 0,
+        "file_reads": 0,
+        "fixture_writes": 0,
+        "learner": 0,
+        "parent_load": 0
+      },
+      "online_constrained": {
+        "child_starts": 17,
+        "detached": 17,
+        "file_reads": 17,
+        "fixture_writes": 17,
+        "learner": 17,
+        "parent_load": 17
+      },
+      "outcome_proposal": {
+        "child_starts": 17,
+        "detached": 17,
+        "file_reads": 17,
+        "fixture_writes": 17,
+        "learner": 17,
+        "parent_load": 17
+      }
+    },
+    "calls": 103,
+    "denial_count": 49,
+    "raw_sha256": "e62a28f8fb728e0ab8a278808fd59fc3c96f3772dc731a5e8851e225407f38e6",
+    "schema": [
+      "learner",
+      "file_reads",
+      "parent_load",
+      "child_starts",
+      "detached",
+      "fixture_writes"
+    ],
+    "totals": {
+      "child_starts": 52,
+      "detached": 51,
+      "file_reads": 53,
+      "fixture_writes": 51,
+      "learner": 54,
+      "parent_load": 53
+    }
+  },
+  "layout_after": "parent_ok",
+  "layout_before": "parent_ok",
+  "legacy_unbound_api_changed": false,
+  "production_qualification": false,
+  "rejected_mutations": 14,
+  "speech_readout_tested": false,
+  "stdout": "87835d8dfabda5dea86a8bf7f1930265b949c747825a3ebcb13a3480fc81a54d",
+  "test_passes": 447
+}
