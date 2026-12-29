@@ -1,9 +1,9 @@
 //! Raw evaluation fields are streamed to HIA in their original order.
 //! The caller checks each native reply against its own progress and private workspace.
 
+use super::NduPlanEvaluationV1;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::StableId;
-use super::NduPlanEvaluationV1;
 
 const REQUEST_HEADER_BYTES: usize = 32;
 const REQUEST_BYTES: usize = 216;
@@ -114,10 +114,11 @@ pub(super) fn digest_ndu_evaluation(evaluation: &NduPlanEvaluationV1) -> Digest3
                 Some(value) => value,
                 None => panic!("Control NDU digest native progress overflow"),
             };
-            canonical_bytes = match canonical_bytes.checked_add(4 + identifier.as_str().len() as u64) {
-                Some(value) => value,
-                None => panic!("Control NDU digest native ID byte count overflow"),
-            };
+            canonical_bytes =
+                match canonical_bytes.checked_add(4 + identifier.as_str().len() as u64) {
+                    Some(value) => value,
+                    None => panic!("Control NDU digest native ID byte count overflow"),
+                };
             progress(exchange(
                 &input,
                 &mut workspace,
@@ -159,7 +160,10 @@ fn begin_request(total: u64, evaluation: &NduPlanEvaluationV1) -> Request {
         evaluation.objective_digest,
         evaluation.evaluation_policy_digest,
         evaluation.evaluation_digest,
-    ].into_iter().enumerate() {
+    ]
+    .into_iter()
+    .enumerate()
+    {
         let offset = 8 + index * 32;
         payload[offset..offset + 32].copy_from_slice(digest.as_array());
     }
@@ -192,7 +196,9 @@ fn finish_request(processed: u64, evaluation: &NduPlanEvaluationV1) -> Request {
 }
 
 fn finish_added_bytes(evaluation: &NduPlanEvaluationV1) -> u64 {
-    34 + evaluation.advisory_candidate_id.as_ref()
+    34 + evaluation
+        .advisory_candidate_id
+        .as_ref()
         .map_or(0, |identifier| 4 + identifier.as_str().len() as u64)
 }
 
@@ -278,7 +284,9 @@ fn admit(
     }
 
     let buffered = match expected.operation {
-        Operation::Begin | Operation::Identifier | Operation::NextVector => expected.canonical_bytes % 64,
+        Operation::Begin | Operation::Identifier | Operation::NextVector => {
+            expected.canonical_bytes % 64
+        }
         Operation::Finish => 0,
     };
     // The workspace is created by this function and never supplied by a caller.

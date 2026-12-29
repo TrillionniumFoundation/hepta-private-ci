@@ -1,33 +1,35 @@
 use pretty_assertions::assert_eq;
 
+use super::super::PlanningEvaluationDispositionV1;
 use super::AdmittedReply;
-use super::ExpectedReply;
 use super::CANONICAL_PREFIX_BYTES;
+use super::ExpectedReply;
+use super::NduPlanEvaluationV1;
 use super::Operation;
 use super::REPLY_BYTES;
 use super::Request;
 use super::WORKSPACE_BYTES;
 use super::admit;
-use super::digest_ndu_evaluation;
 use super::begin_request;
+use super::digest_ndu_evaluation;
+use super::finish_added_bytes;
+use super::finish_request;
 use super::identifier_request;
 use super::next_request;
-use super::finish_request;
-use super::finish_added_bytes;
 use super::word;
-use super::NduPlanEvaluationV1;
-use super::super::PlanningEvaluationDispositionV1;
 use codex_hepta_types::AuthorityPosture;
-use codex_hepta_types::StableId;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::Generation;
+use codex_hepta_types::StableId;
 
 mod original {
+    use super::NduPlanEvaluationV1;
     use codex_hepta_types::Digest32;
     use codex_hepta_types::StableId;
-    use super::NduPlanEvaluationV1;
 
-    include!("../../../hia/tests/fixtures/control_ndu_evaluation_digest/digest_ndu_evaluation.rs.txt");
+    include!(
+        "../../../hia/tests/fixtures/control_ndu_evaluation_digest/digest_ndu_evaluation.rs.txt"
+    );
     include!("../../../hia/tests/fixtures/control_ndu_evaluation_digest/push_digest.rs.txt");
     include!("../../../hia/tests/fixtures/control_ndu_evaluation_digest/push_u64.rs.txt");
     include!("../../../hia/tests/fixtures/control_ndu_evaluation_digest/push_id.rs.txt");
@@ -68,7 +70,11 @@ fn evaluation(
     advisory: Option<StableId>,
     disposition: PlanningEvaluationDispositionV1,
 ) -> NduPlanEvaluationV1 {
-    let [evaluated_candidate_ids, rejected_candidate_ids, pareto_candidate_ids] = vectors;
+    let [
+        evaluated_candidate_ids,
+        rejected_candidate_ids,
+        pareto_candidate_ids,
+    ] = vectors;
     NduPlanEvaluationV1 {
         objective_digest: Digest32::from_array([index; 32]),
         body_generation: generation(u64::from(index) + 1),
@@ -88,7 +94,11 @@ fn evaluation(
 fn sample() -> NduPlanEvaluationV1 {
     evaluation(
         11,
-        [vec![id("A"), id("B"), id("A")], vec![id("C")], vec![id("B"), id("A")]],
+        [
+            vec![id("A"), id("B"), id("A")],
+            vec![id("C")],
+            vec![id("B"), id("A")],
+        ],
         Some(id("B")),
         PlanningEvaluationDispositionV1::UniqueParetoRecommendation,
     )
@@ -112,7 +122,12 @@ fn actual(
     assert_eq!(input.bytes, before);
     assert_eq!(written, REPLY_BYTES as u32);
     assert!(admit(&reply, workspace, written, expected).is_ok());
-    Stage { reply, workspace: *workspace, written, expected }
+    Stage {
+        reply,
+        workspace: *workspace,
+        written,
+        expected,
+    }
 }
 
 fn stages(evaluation: &NduPlanEvaluationV1) -> Vec<Stage> {
@@ -129,7 +144,11 @@ fn stages(evaluation: &NduPlanEvaluationV1) -> Vec<Stage> {
         &begin_request(total, evaluation),
         &mut workspace,
         ExpectedReply {
-            operation: Operation::Begin, total, processed, canonical_bytes, vector_index: 0,
+            operation: Operation::Begin,
+            total,
+            processed,
+            canonical_bytes,
+            vector_index: 0,
         },
     )];
     for (index, identifiers) in vectors.into_iter().enumerate() {
@@ -142,7 +161,11 @@ fn stages(evaluation: &NduPlanEvaluationV1) -> Vec<Stage> {
                 &next_request(total, vector_index),
                 &mut workspace,
                 ExpectedReply {
-                    operation: Operation::NextVector, total, processed, canonical_bytes, vector_index,
+                    operation: Operation::NextVector,
+                    total,
+                    processed,
+                    canonical_bytes,
+                    vector_index,
                 },
             ));
         }
@@ -154,7 +177,11 @@ fn stages(evaluation: &NduPlanEvaluationV1) -> Vec<Stage> {
                 &frame,
                 &mut workspace,
                 ExpectedReply {
-                    operation: Operation::Identifier, total, processed, canonical_bytes, vector_index,
+                    operation: Operation::Identifier,
+                    total,
+                    processed,
+                    canonical_bytes,
+                    vector_index,
                 },
             ));
         }
@@ -164,7 +191,11 @@ fn stages(evaluation: &NduPlanEvaluationV1) -> Vec<Stage> {
         &finish_request(processed, evaluation),
         &mut workspace,
         ExpectedReply {
-            operation: Operation::Finish, total, processed, canonical_bytes, vector_index: 2,
+            operation: Operation::Finish,
+            total,
+            processed,
+            canonical_bytes,
+            vector_index: 2,
         },
     ));
     rows
@@ -194,7 +225,11 @@ fn native_evaluations_match_frozen_original_and_preserve_complete_input() {
             ));
             values.push(evaluation(
                 index as u8,
-                [vec![id("B"), id("A"), id("B")], vec![id("C"), id("C")], vec![id("B"), id("A")]],
+                [
+                    vec![id("B"), id("A"), id("B")],
+                    vec![id("C"), id("C")],
+                    vec![id("B"), id("A")],
+                ],
                 Some(id("B")),
                 disposition,
             ));
@@ -237,7 +272,10 @@ fn binding_digest_remains_outside_the_original_binding_preimage() {
     changed.binding_digest = Digest32::from_array([255; 32]);
     assert_eq!(original::digest(&input), original::digest(&changed));
     assert_eq!(digest_ndu_evaluation(&changed), original::digest(&changed));
-    assert_eq!(digest_ndu_evaluation(&input), digest_ndu_evaluation(&changed));
+    assert_eq!(
+        digest_ndu_evaluation(&input),
+        digest_ndu_evaluation(&changed)
+    );
 }
 
 #[test]
@@ -271,7 +309,8 @@ fn every_reply_metadata_byte_is_bound_to_local_progress() {
 #[test]
 fn coordinated_reply_and_workspace_progress_changes_are_rejected() {
     for row in stages(&sample()) {
-        for (reply_offset, workspace_offset) in [(16, 608), (24, 616), (32, 16), (40, 8), (80, 632)] {
+        for (reply_offset, workspace_offset) in [(16, 608), (24, 616), (32, 16), (40, 8), (80, 632)]
+        {
             let mut changed = row.clone();
             let forged = word(&changed.reply, reply_offset) + 1;
             changed.reply[reply_offset..reply_offset + 8].copy_from_slice(&forged.to_le_bytes());
@@ -313,13 +352,24 @@ fn open_digest_is_zero_and_finish_digest_matches_same_native_workspace() {
 
 #[test]
 fn malformed_lengths_are_rejected_before_reading_any_fields() {
-    for row in stages(&evaluation(11, [Vec::new(), Vec::new(), Vec::new()], None, PlanningEvaluationDispositionV1::InfeasibleExplicitAbstain)) {
+    for row in stages(&evaluation(
+        11,
+        [Vec::new(), Vec::new(), Vec::new()],
+        None,
+        PlanningEvaluationDispositionV1::InfeasibleExplicitAbstain,
+    )) {
         for written in [0, 87, 89, u32::MAX] {
             assert!(admit(&row.reply, &row.workspace, written, row.expected).is_err());
         }
         for length in 0..REPLY_BYTES {
             assert!(
-                admit(&row.reply[..length], &row.workspace, row.written, row.expected).is_err()
+                admit(
+                    &row.reply[..length],
+                    &row.workspace,
+                    row.written,
+                    row.expected
+                )
+                .is_err()
             );
         }
         let mut extended = row.reply.to_vec();
@@ -327,7 +377,13 @@ fn malformed_lengths_are_rejected_before_reading_any_fields() {
         assert!(admit(&extended, &row.workspace, row.written, row.expected).is_err());
         for length in [0, 607, 639] {
             assert!(
-                admit(&row.reply, &row.workspace[..length], row.written, row.expected).is_err()
+                admit(
+                    &row.reply,
+                    &row.workspace[..length],
+                    row.written,
+                    row.expected
+                )
+                .is_err()
             );
         }
         let mut extended = row.workspace.to_vec();

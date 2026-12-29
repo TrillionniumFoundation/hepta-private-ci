@@ -1,8 +1,8 @@
 //! Raw prepared-plan fields are streamed to HIA in their original order. Replies and
 //! the private synchronous workspace are checked before returning HIA's digest.
 
-use codex_hepta_types::Digest32;
 use super::PreparedPlanInputV1;
+use codex_hepta_types::Digest32;
 use codex_hepta_types::StableId;
 
 const REQUEST_HEADER_BYTES: usize = 32;
@@ -102,7 +102,11 @@ pub(super) fn digest_prepared_plan(prepared: &PreparedPlanInputV1) -> Digest32 {
         ));
     }
 
-    let finish = request(Operation::Finish, processed, &prepared.expires_at_micros.to_le_bytes());
+    let finish = request(
+        Operation::Finish,
+        processed,
+        &prepared.expires_at_micros.to_le_bytes(),
+    );
     canonical_bytes = match canonical_bytes.checked_add(8) {
         Some(value) => value,
         None => panic!("Control prepared-plan digest native final byte count overflow"),
@@ -137,7 +141,10 @@ fn begin_request(total: u64, prepared: &PreparedPlanInputV1) -> Request {
         prepared.resource_profile_digest,
         prepared.source_candidate_set_digest,
         prepared.candidate_set_digest,
-    ].into_iter().enumerate() {
+    ]
+    .into_iter()
+    .enumerate()
+    {
         let offset = 144 + index * 32;
         payload[offset..offset + 32].copy_from_slice(digest.as_array());
     }
@@ -170,7 +177,9 @@ fn request(operation: Operation, count: u64, payload: &[u8]) -> Request {
 fn progress(reply: AdmittedReply) {
     match reply {
         AdmittedReply::Progress => {}
-        AdmittedReply::Finished(_) => panic!("Control prepared-plan digest native stream finished early"),
+        AdmittedReply::Finished(_) => {
+            panic!("Control prepared-plan digest native stream finished early")
+        }
     }
 }
 

@@ -1,30 +1,32 @@
 use pretty_assertions::assert_eq;
 
 use super::AdmittedReply;
-use super::ExpectedReply;
 use super::CANONICAL_PREFIX_WITHOUT_ID_BYTES;
+use super::ExpectedReply;
 use super::Operation;
+use super::PreparedPlanInputV1;
 use super::REPLY_BYTES;
 use super::Request;
 use super::WORKSPACE_BYTES;
 use super::admit;
-use super::digest_prepared_plan;
 use super::begin_request;
+use super::digest_prepared_plan;
 use super::identifier_request;
 use super::request;
 use super::word;
-use super::PreparedPlanInputV1;
 use codex_hepta_types::AuthorityPosture;
-use codex_hepta_types::StableId;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::Generation;
+use codex_hepta_types::StableId;
 
 mod original {
+    use super::PreparedPlanInputV1;
     use codex_hepta_types::Digest32;
     use codex_hepta_types::StableId;
-    use super::PreparedPlanInputV1;
 
-    include!("../../../hia/tests/fixtures/control_prepared_plan_digest/digest_prepared_plan.rs.txt");
+    include!(
+        "../../../hia/tests/fixtures/control_prepared_plan_digest/digest_prepared_plan.rs.txt"
+    );
     include!("../../../hia/tests/fixtures/control_prepared_plan_digest/push_digest.rs.txt");
     include!("../../../hia/tests/fixtures/control_prepared_plan_digest/push_u64.rs.txt");
     include!("../../../hia/tests/fixtures/control_prepared_plan_digest/push_id.rs.txt");
@@ -137,7 +139,11 @@ fn stages(prepared: &PreparedPlanInputV1) -> Vec<Stage> {
     }
     canonical_bytes += 8;
     rows.push(actual(
-        &request(Operation::Finish, processed, &prepared.expires_at_micros.to_le_bytes()),
+        &request(
+            Operation::Finish,
+            processed,
+            &prepared.expires_at_micros.to_le_bytes(),
+        ),
         &mut workspace,
         ExpectedReply {
             operation: Operation::Finish,
@@ -173,7 +179,10 @@ fn native_prepared_objects_match_frozen_original_and_preserve_input() {
         prepared(1, vec![id("A")]),
         prepared(2, vec![id("B"), id("A"), id("B")]),
         prepared(2, vec![id("A"), id("B"), id("B")]),
-        prepared(31, (0..129).map(|i| id(&format!("candidate:{i}"))).collect()),
+        prepared(
+            31,
+            (0..129).map(|i| id(&format!("candidate:{i}"))).collect(),
+        ),
         prepared(7, vec![id("._-:"); 2049]),
         wide,
     ];
@@ -263,7 +272,13 @@ fn malformed_lengths_are_rejected_before_reading_any_fields() {
         }
         for length in 0..REPLY_BYTES {
             assert!(
-                admit(&row.reply[..length], &row.workspace, row.written, row.expected).is_err()
+                admit(
+                    &row.reply[..length],
+                    &row.workspace,
+                    row.written,
+                    row.expected
+                )
+                .is_err()
             );
         }
         let mut extended = row.reply.to_vec();
@@ -271,7 +286,13 @@ fn malformed_lengths_are_rejected_before_reading_any_fields() {
         assert!(admit(&extended, &row.workspace, row.written, row.expected).is_err());
         for length in [0, 607, 639] {
             assert!(
-                admit(&row.reply, &row.workspace[..length], row.written, row.expected).is_err()
+                admit(
+                    &row.reply,
+                    &row.workspace[..length],
+                    row.written,
+                    row.expected
+                )
+                .is_err()
             );
         }
         let mut extended = row.workspace.to_vec();

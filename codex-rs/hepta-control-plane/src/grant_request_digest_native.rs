@@ -1,8 +1,8 @@
 //! Raw grant fields are streamed to HIA in their original order. Replies and
 //! the private synchronous workspace are checked before returning HIA's digest.
 
-use codex_hepta_types::Digest32;
 use super::GrantRequestV1;
+use codex_hepta_types::Digest32;
 
 const REQUEST_HEADER_BYTES: usize = 32;
 const REQUEST_BYTES: usize = 472;
@@ -88,7 +88,8 @@ pub(super) fn digest_grant_requests(
             None => panic!("Control grant-request digest native progress overflow"),
         };
         canonical_bytes = match canonical_bytes.checked_add(
-            176 + grant.operation_id.as_str().len() as u64 + grant.candidate_id.as_str().len() as u64,
+            176 + grant.operation_id.as_str().len() as u64
+                + grant.candidate_id.as_str().len() as u64,
         ) {
             Some(value) => value,
             None => panic!("Control grant-request digest native byte count overflow"),
@@ -140,7 +141,10 @@ fn grant_request(processed: u64, grant: &GrantRequestV1) -> Request {
         grant.objective_digest,
         grant.snapshot_digest,
         grant.revocation_frontier_digest,
-    ].into_iter().enumerate() {
+    ]
+    .into_iter()
+    .enumerate()
+    {
         let offset = 280 + index * 32;
         payload[offset..offset + 32].copy_from_slice(digest.as_array());
     }
@@ -165,7 +169,9 @@ fn request(operation: Operation, count: u64, payload: &[u8]) -> Request {
 fn progress(reply: AdmittedReply) {
     match reply {
         AdmittedReply::Progress => {}
-        AdmittedReply::Finished(_) => panic!("Control grant-request digest native stream finished early"),
+        AdmittedReply::Finished(_) => {
+            panic!("Control grant-request digest native stream finished early")
+        }
     }
 }
 
