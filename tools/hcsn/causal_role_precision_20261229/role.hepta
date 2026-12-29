@@ -1,0 +1,70 @@
+hia-asm.v1 hepta.hia.program.v9 role_q48
+fn update(src:readbuf,dst:mutbuf) -> (u32) effects(read,write,trap) entry(start)
+block start(src:readbuf,dst:mutbuf)
+  ni:usize = const() {"value":656}
+  no:usize = const() {"value":576}
+  m:usize = buffer.len(src)
+  n:usize = buffer.len(dst)
+  li:bool = compare.eq(m,ni)
+  lo:bool = compare.eq(n,no)
+  sizes:bool = bool.and(li,lo)
+  branch sizes header(src,dst) invalid()
+block header(s:readbuf,d:mutbuf)
+  pos:usize = const() {"value":576}
+  loss:usize = const() {"value":584}
+  zero:usize = const() {"value":0}
+  tag:u64 = buffer.load.u64.le(s,pos)
+  rows:u64 = const() {"value":8}
+  inrange:bool = compare.lt(tag,rows)
+  branch inrange limits(s,d,tag,zero,loss) invalid()
+block limits(buf:readbuf,out:mutbuf,id:u64,startpos:usize,evidence:usize)
+  row:usize = int.cast(id) {"mode":"wrap"}
+  stride:usize = const() {"value":72}
+  first:usize = int.mul.checked(row,stride)
+  limit:usize = int.add.checked(first,stride)
+  jump scan(buf,out,startpos,evidence,first,limit)
+block scan(a:readbuf,b:mutbuf,i:usize,j:usize,l:usize,r:usize)
+  old:u64 = buffer.load.u64.le(a,i)
+  ceiling:u64 = const() {"value":7008726920095334400}
+  legal:bool = compare.le(old,ceiling)
+  branch legal choose(a,b,i,j,l,r,old) invalid()
+block choose(f:readbuf,g:mutbuf,k:usize,v:usize,left:usize,right:usize,x:u64)
+  ge:bool = compare.ge(k,left)
+  lt:bool = compare.lt(k,right)
+  active:bool = bool.and(ge,lt)
+  branch active input(f,g,k,v,left,right,x) emit(f,g,k,v,left,right,x)
+block input(fi:readbuf,go:mutbuf,ki:usize,vi:usize,low:usize,high:usize,prev:u64)
+  obs:u64 = buffer.load.u64.le(fi,vi)
+  bound:u64 = const() {"value":209698857649438720}
+  fit:bool = compare.le(obs,bound)
+  branch fit edit(fi,go,ki,vi,low,high,prev,obs) invalid()
+block edit(si:readbuf,do:mutbuf,ip:usize,jp:usize,lower:usize,upper:usize,h:u64,u:u64)
+  den:u64 = const() {"value":100}
+  num:u64 = const() {"value":97}
+  half:u64 = const() {"value":50}
+  width:usize = const() {"value":8}
+  q:u64 = int.div.checked(h,den)
+  base:u64 = int.mul.checked(q,den)
+  rem:u64 = int.sub.checked(h,base)
+  tail:u64 = int.mul.checked(rem,num)
+  near:u64 = int.add.checked(tail,half)
+  frac:u64 = int.div.checked(near,den)
+  lead:u64 = int.mul.checked(q,num)
+  faded:u64 = int.add.checked(lead,frac)
+  new:u64 = int.add.checked(faded,u)
+  cursor:usize = int.add.checked(jp,width)
+  jump emit(si,do,ip,cursor,lower,upper,new)
+block emit(source:readbuf,target:mutbuf,offset:usize,slot:usize,begin:usize,endpos:usize,value:u64)
+  _ = buffer.store.u64.le(target,offset,value)
+  step:usize = const() {"value":8}
+  stop:usize = const() {"value":576}
+  next:usize = int.add.checked(offset,step)
+  done:bool = compare.eq(next,stop)
+  branch done finish() scan(source,target,next,slot,begin,endpos)
+block finish()
+  good:u32 = const() {"value":0}
+  ret(good)
+block invalid()
+  bad:u32 = const() {"value":1}
+  ret(bad)
+end
