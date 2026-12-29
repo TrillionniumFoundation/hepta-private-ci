@@ -1,144 +1,98 @@
-"""Test fixed readout edits on historical development and three disjoint panels."""
-from itertools import permutations
+"""Matched 64-dimensional readouts. Keep per-image losses on the host."""
+import json
+from pathlib import Path
 import sys
-import numpy as np
+from time import perf_counter_ns as clock
 
-from massive_cell import demonstrations, respond
-from massive_data import dataset
-from massive_guard import fourth, gate, support
-from massive_match import calibration, third
-from massive_match_fit import once, scoring
-from massive_panel import body, digest, require
-from massive_prior import external
-from rank_edit import fit, stats, objective, frob
+import torch
 
-MODES = ("free","columns","anchors")
+from image_trial import setup,ORDERS,REPLAY,draws,digest,require,arrayid,save,HERE
+from image_pairs import summary
+from temporal_state import extract,mse
+from rank_readout import fit_rank,predict,vectors
 
-
-def choose(mode, state, p, z, y, x, t, owner):
-    group = fit(state,p,mode)
-    full = len(group.singular)
-    live = state.counts>0
-    raw = respond(x@p,owner)
-    grid, readouts = [], []
-    opt = objective(z,y,p,group.update(full))
-    for r in sorted(set(k for k in (0,1,2,4,8,16,32,full) if k<=full)):
-        edit = group.update(r)
-        plain = group.update(r,True)
-        pred = gate(raw, respond(x@(p+edit),owner),live)
-        hits = (pred==t).reshape(-1,4).sum(axis=0)
-        loss = objective(z,y,p,edit)
-        diff = loss-opt
-        simple = objective(z,y,p,plain)
-        gap = float(np.sum(group.singular[r:]**2))
-        anchor = frob(p[:,~live].T@edit)
-        col = frob(edit[:,~live])
-        require(abs(diff-gap)<1e-9 and simple+1e-9>=loss, "metric projection")
-        require(mode!="anchors" or anchor<1e-11, "anchor")
-        require(mode=="free" or col==0, "unobserved columns")
-        grid.append(dict(r=r, dev=hits.tolist(), total=int(hits.sum()), worst=int(hits.min()),
-                         objective=loss, ordinary=simple, gap=gap, residual=abs(diff-gap),
-                         anchor=anchor, unsupported=col,
-                         factor_words=(len(p)+p.shape[1])*r))
-        readouts.append((edit,plain))
-    winner = min(range(len(grid)),key=lambda i:(-grid[i]["total"],-grid[i]["worst"],grid[i]["r"]))
-    regular,ordinary = readouts[winner]
-    return (p+regular,p+ordinary,
-            dict(rows=group.u.shape[1], cols=len(group.columns), selected=grid[winner]["r"], grid=grid))
+PLAN = "48c546834b1ec4276096be962e3cb53463e1eb2b"
+TEMP = "dce1837d5269258a1c566b994e6f699e82e2b293b40c87d277f99722864b84d6"
+PAIR = "3220fcb6bd59dd33c499064f8075028b46aa5a89a53b31dc30bf2c5920a851fd"
 
 
-def test_panel(data,models,net,live,owner):
-    x,y = data.examples,data.y
-    raw = respond(x@models["prior"],owner)
-    pred = {k:gate(raw,respond(x@w,owner),live) for k,w in models.items()}
-    pred["bp"] = gate(raw,respond(scoring(net,x),owner),live)
-    target = pred["anchors"]
-    row = {"ids":len(y)//10, "sha":digest(data.description), "methods":{}}
-    for key,guess in pred.items():
-        hits = (guess==y).astype(int)
-        before = (raw==y).astype(int)
-        require((hits[~live[y]]==before[~live[y]]).all(), "unsupported action outcome")
-        delta = (target==y).astype(int)-hits
-        def part(area):
-            a = delta.reshape(-1,10)[:,area].sum(axis=1)
-            win = int(np.sum(a>0))
-            lose = int(np.sum(a<0))
-            return dict(hits=int(hits.reshape(-1,10)[:,area].sum()),
-                        rescued=int(np.sum(delta.reshape(-1,10)[:,area]>0)),
-                        lost=int(np.sum(delta.reshape(-1,10)[:,area]<0)),
-                        root_win=win, root_loss=lose, delta=int(a.sum()))
-        row["methods"][key] = dict(actions=digest(guess.tolist()), by_language=hits.reshape(-1,10).sum(axis=0).tolist(),
-                                    seen=part(slice(4)),new=part(slice(4,10)))
-    return row
+def errors(path,pin):
+    x = torch.load(path,map_location="cpu",weights_only=True)
+    require(pin==arrayid(x),"errors")
+    return x
 
 
-def exchanges(task,data,demo,rows,labels,p,rank):
-    bags = []
-    mapping = demo.peers[rows]
-    require(set(mapping)=={1,2,4,8}, "four disjoint shards")
-    for bit in [1,2,4,8]:
-        local = mapping==bit
-        bags.append(stats(data.x[rows[local]],labels[local],60))
-    worst, difference = 0.,0.
-    reports = []
-    for leaving in [0,1,2,4,8]:
-        keep, y = demo.admit(15^leaving,7)
-        sub = stats(data.x[keep],y,60)
-        model = fit(sub,p,"anchors")
-        limit = min(rank,len(model.singular))
-        ref = model.update(limit)
-        error = 0.
-        for order in permutations(range(4)):
-            now = bags[order[0]]
-            for i in order[1:]:
-                now = now.combine(bags[i])
-            if leaving:
-                now = now.combine(bags[leaving.bit_length()-1],-1)
-            require(now.size==len(y) and np.array_equal(now.counts,sub.counts), "support")
-            drift = max(frob(now.gram-sub.gram),frob(now.rhs-sub.rhs))
-            err = frob(ref-fit(now,p,"anchors").update(limit))
-            worst = max(worst,drift)
-            error = max(error,err)
-        difference = max(difference,error)
-        reports.append(dict(removed=leaving, examples=len(y), active=int(np.count_nonzero(sub.counts)),
-                            projection=model.u.shape[1], rank=limit, drift=error))
-    require(worst<1e-9 and difference<1e-9, "reconstruction")
-    return dict(counts=[v.size for v in bags], stats_error=worst, update_error=difference,
-                paths=120, removals=reports)
+def one(s,old,r,orig,prior,train,types,data,out):
+    torch.manual_seed(s)
+    model = train.make_model("hcsn_state",types)
+    model.eval()
+    model.requires_grad_(False)
+    t0 = clock()
+    i,stream = draws(s)
+    require(old["training_index"]==stream==r["training_index"] and s==r["seed"]==old["seed"],"stream")
+    u,ids = i.flatten().unique(return_inverse=True)
+    require(torch.equal(u[ids],i.flatten()) and len(u)==old["distinct"],"indices")
+    images = data["train"][0][u]
+    valid = data["validation"][0]
+    t1 = clock()
+    z,_ = extract(model,images)
+    zv,_ = extract(model,valid)
+    t2 = clock()
+    rows,fits = {},{}
+    for arm in ("last","four","all"):
+        fits[arm],rows[arm] = fit_rank(arm,z,images,ids,zv,valid)
+        print(s,arm,rows[arm]["winner"],rows[arm]["fit_ns"],flush=True)
+    del z,zv
+    test = data["test"][0]
+    t3 = clock()
+    zq,_ = extract(model,test)
+    t4 = clock()
+    diff = {}
+    case = {}
+    for k,fit in fits.items():
+        t = clock()
+        pred = predict(fit,vectors(zq,k))
+        ns = clock()-t
+        case[k] = (pred-test.double()).square().reshape(-1,4,7,28).mean((2,3))
+        rows[k].update(mse(pred,test),predict_ns=ns,code=[arrayid(a) for a in fit],
+                       prediction=arrayid(pred),errors=arrayid(case[k]))
+    torch.save(case,out/("rank_"+str(s)+".pt"))
+    last = case["last"]
+    for k in ("four","all"):
+        diff[k+"_tail_gain"] = last[:,-1]-case[k][:,-1]
+    ref = torch.load(prior/("errors_"+str(s)+".pt"),weights_only=True,map_location="cpu")
+    for k in rows:
+        require(arrayid(ref[k])==r["profiles"][k]["error"],"past errors")
+        diff[k+"_gain"] = (ref[k]-case[k]).mean(1)
+    for k in ("E","G"):
+        h = next(v["errors"] for v in old["rows"] if v["key"]==k)
+        e = errors(orig/("img"+str(s))/k/"residuals.pt",h)
+        diff["all_over_"+k] = e-case["all"].mean(1)
+    return dict(seed=s,index=stream,distinct=len(u),index_ns=t1-t0,extract_ns=t2-t1,
+                observe_ns=t4-t3,arms=rows,paired={k:summary(d.numpy()) for k,d in diff.items()}),diff
 
 
-def experiment():
-    task,bank = dataset()
-    data = external(task)
-    demo = demonstrations(task,bank)["center"]
-    z,y,p,dev,truth,owner = calibration(task,data,demo)
-    rows,labels = demo.admit(15,7)
-    live = support(y)
-    require(np.array_equal(labels,y) and live.sum()==38,"frozen support")
-    base = 2*p
-    state = stats(z,y,60)
-    ridge = once("R",[64,2],z,y,p)[0]
-    net = once("B",[64,16],z,y,p)
-    free = fit(state,base,"free")
-    gap = frob(ridge-base-free.update(60))
-    require(gap<1e-10,"full regression")
-    settings = {}
-    models = dict(prior=base, ridge=ridge)
-    for kind in MODES:
-        exact, plain, report = choose(kind,state,base,z,y,dev,truth,owner)
-        models[kind] = exact
-        models[kind+"_plain"] = plain
-        settings[kind] = report
-    communication = exchanges(task,data,demo,rows,labels,base,settings["anchors"]["selected"])
-    panels = {name:test_panel(d,models,net,live,owner)
-              for name,d in [("v",data),("t",third(task)),("f",fourth(task))]}
-    comparisons = {}
-    for k in panels["v"]["methods"]:
-        deltas = [p["methods"][k][a]["delta"] for p in panels.values() for a in ("seen","new")]
-        comparisons[k] = dict(gains=deltas,dominates=min(deltas)>=0 and max(deltas)>0)
-    return dict(settings=settings,full_error=gap,communication=communication,panels=panels,
-                comparisons=comparisons)
+def run(src,subset,replay,orig,pairs,prior,out):
+    train,types,data = setup(src,subset,replay)
+    prev = prior/"temporal.json"
+    require(digest(prev)==TEMP and digest(pairs)==PAIR,"prior")
+    out.mkdir(mode=0o700)
+    files = json.loads(pairs.read_bytes())["files"]
+    history = json.loads(prev.read_bytes())
+    rows,values = [],[]
+    for s,r in zip(ORDERS,history["rows"],strict=True):
+        old = orig/("image_"+str(s)+".json")
+        require(digest(old)==files[old.name],"prior run")
+        row,diff = one(s,json.loads(old.read_bytes()),r,orig,prior,train,types,data,out)
+        rows.append(row)
+        if s!=2953:
+            values.append(diff)
+    joint = {k:summary(torch.stack([v[k] for v in values]).mean(0).numpy()) for k in values[0]}
+    save(out/"rank.json",dict(plan=PLAN,replay=REPLAY,temporal=TEMP,pairs=PAIR,rows=rows,
+         joint=joint,sources={k:digest(HERE/k) for k in ("image_readout.py","temporal_state.py",
+              "image_trial.py","image_pairs.py","rank_readout.py","rank_trial.py")},
+         settlement=False,production=False))
 
 
 if __name__=="__main__":
-    sys.stdout.buffer.write(body(experiment())+b"\n")
+    run(*(Path(p).resolve() for p in sys.argv[1:]))
