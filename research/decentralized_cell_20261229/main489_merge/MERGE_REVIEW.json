@@ -1,0 +1,30 @@
+{
+  "schema": "hepta.main489.merge-review.v1",
+  "first_parent": "eb9b2f2cd4d507595dd7251920d3c8dea525af0c",
+  "second_parent": "489409ae14c07c2c8cded4b9ecb9719625cb45ad",
+  "base_tree": "924fb528aa7651e7fd8f0eac592f9f23f2e07e79",
+  "upstream_since_380": {
+    "commits": 44,
+    "unique_changed_paths": 350,
+    "compare_file_list_capped_at": 300,
+    "complete_paths_reconstructed_from_all_individual_commits": true
+  },
+  "existing_own_paths": 356,
+  "overlay_paths_before_review_files": 385,
+  "overlay_modes_preserved": true,
+  "resolutions": {
+    "neuron_lib": "Preserve all own exports; add upstream TemporalTraceV2 module and two public exports only",
+    "theta_qualifier": "Revision 6 preserves all upstream 42 result objects and adds 3 independent negative + 3 positive controls",
+    "theta_runner": "Require exact revision 6, 48 complete unique passed checks and checkout-source hashes; preserve other gates"
+  },
+  "validation": {
+    "theta_48_cpu": true,
+    "theta_witness_tests": 6,
+    "theta_gate_fault_injections": 16,
+    "upstream_42_results_preserved": true,
+    "owner_v3_tests": 6,
+    "owner_v3_tests_source_is_pre_lint": true,
+    "new_temporal_v2_rust_compatibility": "pending independent v5"
+  },
+  "chain_refs_changed": false
+}

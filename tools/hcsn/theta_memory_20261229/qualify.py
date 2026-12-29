@@ -1,10 +1,10 @@
 """Reproducible CPU qualification; independent spectral integrals are the oracle."""
 import argparse
+from fractions import Fraction
 import hashlib
 import json
 import math
 import platform
-from fractions import Fraction
 from pathlib import Path
 import time
 
@@ -332,7 +332,7 @@ def main():
             rejection = str(error)
         # Keep the exact revision-4 predicate outcome as historical observation.
         # Some BLAS orders return zero here; zero is not a retention violation.
-        # Revision 5 qualifies the independent dyadic witnesses below instead.
+        # Revisions 5 and 6 qualify independent dyadic witnesses instead.
         legacy_rounding_observations.append(dict(
             name=f"materialized_retention_rounding_scale_{scale:g}",
             original_predicate_passed=bool(actual_drift > 1e-10
@@ -341,9 +341,55 @@ def main():
             linearized_drift=float(np.linalg.norm(rounding_k @ analytic_delta)),
             rejection=rejection))
 
+    # Exact-arithmetic K Delta=0 is insufficient: adding a small update to a
+    # large base readout rounds each coordinate differently. These independent
+    # dyadic fixtures have nonzero materialized drift both with separately
+    # rounded products and with an exact two-term sum rounded once.
+    rounding_x = np.array([[1.0, 0.0]])
+    retention_k = np.array([[1.0, -7.0]])
+    retention_delta = np.array([[0.5], [0.5/7.0]])
+    linearized_drift = float(np.linalg.norm(retention_k @ retention_delta))
+    def separate_products(vector):
+        first = float(vector[0, 0])
+        second = -7.0 * float(vector[1, 0])
+        return first + second
+    def single_rounding_sum(vector):
+        # Exact products and sum, rounded once to binary64: the FMA path.
+        return float(Fraction.from_float(float(vector[0, 0]))
+                     - 7 * Fraction.from_float(float(vector[1, 0])))
+    for exponent in (43, 46, 49):
+        scale = math.ldexp(1.0, exponent)
+        rounding_theta = np.array([[7.0*scale], [scale]])
+        rounding_target = rounding_x @ rounding_theta+0.5
+        independently_rounded = rounding_theta+retention_delta
+        actual_drift = float(np.linalg.norm(
+            retention_k @ independently_rounded-retention_k @ rounding_theta))
+        separate_drift = separate_products(independently_rounded)-separate_products(rounding_theta)
+        single_rounding_drift = single_rounding_sum(independently_rounded)-single_rounding_sum(rounding_theta)
+        rejection = ""
+        try:
+            preserved_readout_proposal(
+                rounding_theta, rounding_x, rounding_target, retention_k,
+            )
+        except ValueError as error:
+            rejection = str(error)
+        check(f"materialized_retention_dyadic_p{exponent}",
+              actual_drift > 1e-10
+              and abs(separate_drift) > 1e-10 and abs(single_rounding_drift) > 1e-10
+              and linearized_drift < 1e-15
+              and rejection == "materialized candidate violates affine retention tolerance",
+              exponent=exponent, scale=scale, independent_materialized_drift=actual_drift,
+              separate_products_drift=separate_drift,
+              exact_sum_rounded_once_drift=single_rounding_drift,
+              linearized_drift=linearized_drift,
+              rejection=rejection)
+
     for exponent in (40, 48, 50):
         checks.extend(_portable_retention_controls(exponent))
 
+    # Keep the original, independent update-norm control unchanged.
+    rounding_k = np.array([[1.0, -3.0]])
+    analytic_delta = np.array([[0.5], [1.0/6.0]])
     rounding_theta = np.array([[3e14], [1e14]])
     rounding_target = rounding_x @ rounding_theta+0.5
     actual_update_norm = float(np.linalg.norm(rounding_theta+analytic_delta-rounding_theta))
@@ -366,7 +412,7 @@ def main():
 
     files = [Path(__file__), Path(__file__).with_name("memory.py")]
     result = dict(
-        schema="hepta.theta-positive-memory.qualification.v1", qualification_revision=5,
+        schema="hepta.theta-positive-memory.qualification.v1", qualification_revision=6,
         seed=20261229,
         source_theta_commit="787f82f0da061dcf0d4fec34ce8143e9784610d1",
         source_mode_count_blob="17421aa1315e6f5e8e05d8263c1574e5f0bae2c9",

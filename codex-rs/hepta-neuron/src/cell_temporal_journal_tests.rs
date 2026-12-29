@@ -469,3 +469,6 @@ fn role_bound_trace_retains_the_real_typed_checkpoint_across_reopen() {
 
 #[path = "cell_mixed_journal_tests.rs"]
 mod mixed;
+
+#[path = "cell_temporal_v2_journal_tests.rs"]
+mod v2;

@@ -1,0 +1,45 @@
+--- a/tools/hcsn/qualification_20261229/run_cpu.py
++++ b/tools/hcsn/qualification_20261229/run_cpu.py
+@@ -15,6 +15,29 @@
+ 
+ ROOT = Path(__file__).resolve().parents[3]
+ sys.path.insert(0, str(ROOT))
++
++
++def theta_memory_qualification_passes(payload, expected_source_sha256):
++    """Require this revision's complete controls from the checked-out sources."""
++    if not isinstance(payload, dict):
++        return False
++    if (payload.get("schema") != "hepta.theta-positive-memory.qualification.v1"
++            or payload.get("qualification_revision") != 6
++            or payload.get("checked") != 48 or payload.get("passed") != 48
++            or payload.get("source_sha256") != expected_source_sha256):
++        return False
++    checks = payload.get("checks")
++    if not isinstance(checks, list) or len(checks) != 48:
++        return False
++    if any(not isinstance(row, dict) or row.get("passed") is not True
++           or not isinstance(row.get("name"), str) for row in checks):
++        return False
++    names = {row["name"] for row in checks}
++    required = {f"materialized_retention_dyadic_p{exponent}"
++                for exponent in (43, 46, 49)}
++    required.update(f"portable_materialized_retention_{kind}_pow2_{exponent}"
++                    for kind in ("violation", "positive") for exponent in (40, 48, 50))
++    return len(names) == 48 and required <= names
+ 
+ 
+ def main():
+@@ -82,7 +105,11 @@
+         if name in {"hx_renewal", "hx_opposed", "analytic_target"}:
+             passed = passed and payload.get("all_checks_passed") is True
+         if name == "theta_memory":
+-            passed = passed and payload.get("checked") == payload.get("passed") == 42
++            expected_sources = {
++                filename: report["source_sha256"]["tools/hcsn/theta_memory_20261229/" + filename]
++                for filename in ("qualify.py", "memory.py")
++            }
++            passed = passed and theta_memory_qualification_passes(payload, expected_sources)
+         if name == "analytic_target":
+             passed = passed and payload.get("checked") == payload.get("passed") == 41
+         report["sections"][name] = {"passed": bool(passed), "returncode": process.returncode,

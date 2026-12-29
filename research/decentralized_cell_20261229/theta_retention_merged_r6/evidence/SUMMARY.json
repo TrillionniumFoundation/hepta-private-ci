@@ -1,0 +1,136 @@
+{
+  "schema": "ce99.theta-retention-merged-r6.local-qualification.v1",
+  "new_source_qualification": true,
+  "full_hcsn_ci_rerun": false,
+  "old_cloud_45_check_receipts_reused": false,
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0"
+  },
+  "upstream_checked": 42,
+  "upstream_passed": 42,
+  "merged_checked": 48,
+  "merged_passed": 48,
+  "all_upstream42_results_retained_exactly": true,
+  "common39_unchanged": true,
+  "added_controls": [
+    "portable_materialized_retention_positive_pow2_40",
+    "portable_materialized_retention_positive_pow2_48",
+    "portable_materialized_retention_positive_pow2_50",
+    "portable_materialized_retention_violation_pow2_40",
+    "portable_materialized_retention_violation_pow2_48",
+    "portable_materialized_retention_violation_pow2_50"
+  ],
+  "six_witness_unit_tests": {
+    "tests_run": 6,
+    "failures": 0,
+    "errors": 0,
+    "successful": true
+  },
+  "gate_cases": [
+    {
+      "case": "actual_revision6_exact48_source_bound",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "case": "upstream_revision5_exact42",
+      "expected": false,
+      "observed": false,
+      "passed": true
+    },
+    {
+      "case": "missing_result",
+      "expected": false,
+      "observed": false,
+      "passed": true
+    },
+    {
+      "case": "stale_revision5",
+      "expected": false,
+      "observed": false,
+      "passed": true
+    },
+    {
+      "case": "missing_control_count47",
+      "expected": false,
+      "observed": false,
+      "passed": true
+    },
+    {
+      "case": "extra_control_count49",
+      "expected": false,
+      "observed": false,
+      "passed": true
+    },
+    {
+      "case": "one_unpassed_control",
+      "expected": false,
+      "observed": false,
+      "passed": true
+    },
+    {
+      "case": "foreign_schema",
+      "expected": false,
+      "observed": false,
+      "passed": true
+    },
+    {
+      "case": "stale_source_qualify.py",
+      "expected": false,
+      "observed": false,
+      "passed": true
+    },
+    {
+      "case": "stale_source_memory.py",
+      "expected": false,
+      "observed": false,
+      "passed": true
+    },
+    {
+      "case": "counter_claim48_but47_rows",
+      "expected": false,
+      "observed": false,
+      "passed": true
+    },
+    {
+      "case": "counter_claim48_but_failed_row",
+      "expected": false,
+      "observed": false,
+      "passed": true
+    },
+    {
+      "case": "duplicate_control_name",
+      "expected": false,
+      "observed": false,
+      "passed": true
+    },
+    {
+      "case": "missing_required_materialized_retention_dyadic_p43",
+      "expected": false,
+      "observed": false,
+      "passed": true
+    },
+    {
+      "case": "missing_required_portable_materialized_retention_violation_pow2_40",
+      "expected": false,
+      "observed": false,
+      "passed": true
+    },
+    {
+      "case": "missing_required_portable_materialized_retention_positive_pow2_40",
+      "expected": false,
+      "observed": false,
+      "passed": true
+    }
+  ],
+  "gate_passed": 16,
+  "gate_checked": 16,
+  "source_sha256": {
+    "qualify.py": "0c50b3831d2ac7099b993b92110455e7c318cf0b157db31971ca77fc360be794",
+    "memory.py": "e976e759765940cd8b17fc862a07604adf380b96c06a233eac315334e29bee5b"
+  },
+  "runner_sha256": "c32e90bb921c80bf705d0188ee770e2f394499cfe14d1ae733b735a942f6ac6f"
+}

@@ -1,0 +1,57 @@
+{
+  "schema": "hepta.hcsn.ci-failure.v1",
+  "run_id": 52471737049,
+  "job_id": 162324806304,
+  "head_sha": "1466940fc26191200410096cf40a2a9f9c02e963",
+  "artifact_id": 18124564358,
+  "artifact_sha256": "ac14e3ae33078417e0ad0b741504972a5fc7280449af1f06d31999246a03fac0",
+  "file": "failed_run_52471737049.zip",
+  "result": "failure",
+  "sections": {
+    "torch_long_duration": {
+      "passed": true,
+      "tests": 4,
+      "failures": 0,
+      "errors": 0
+    },
+    "hx_renewal": {
+      "passed": true,
+      "returncode": 0
+    },
+    "theta_memory": {
+      "passed": false,
+      "returncode": 1
+    },
+    "hx_readout": {
+      "passed": true,
+      "returncode": 0
+    }
+  },
+  "theta_failed_checks": [
+    {
+      "name": "materialized_retention_rounding_scale_1e+12",
+      "passed": false,
+      "scale": 1000000000000.0,
+      "independent_materialized_drift": 0.0,
+      "linearized_drift": 0.0,
+      "rejection": ""
+    },
+    {
+      "name": "materialized_retention_rounding_scale_1e+14",
+      "passed": false,
+      "scale": 100000000000000.0,
+      "independent_materialized_drift": 0.0,
+      "linearized_drift": 0.0,
+      "rejection": ""
+    },
+    {
+      "name": "materialized_retention_rounding_scale_1e+15",
+      "passed": false,
+      "scale": 1000000000000000.0,
+      "independent_materialized_drift": 0.0,
+      "linearized_drift": 0.0,
+      "rejection": ""
+    }
+  ],
+  "scope": "Original failed remote execution is retained. Torch 4/4, HX and readout passed; 3 theta qualification negative controls depended on a backend-specific rounding drift. Production admission tolerances unchanged."
+}
