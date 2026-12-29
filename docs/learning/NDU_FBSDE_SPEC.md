@@ -1173,14 +1173,43 @@ FIX and FMT followed the test gate in the prescribed order. All 60 final delta
 hunks concern formatting, module/export order or equivalent closure layout;
 there was no post-format test replay.
 
-These fixtures exercise the native head-and-graph bridge. The
-[frozen CLIP capture](../../data_audit/qualification/ndu_clip_captured_features_282018_r319/README.md)
-now preserves one actual image batch of eight and one text batch of two, with
-four distinct image groups and eight image/text pairs in each split. It made
-zero encoder updates or native head entries. The captured-feature executable
-has its own qualification gate. Whole-encoder training additionally requires a
-parameter/tape/VJP interface: the existing shared encoder driver exposes
-encoding only. Real-data improvement remains an empirical gate.
+The [frozen CLIP capture](../../data_audit/qualification/ndu_clip_captured_features_282018_r319/README.md)
+preserves one actual image batch of eight and one text batch of two, with four
+distinct image groups and eight image/text pairs in each split. That capture
+made zero encoder updates or native head entries. The later captured-feature
+CLI successor completed its separate PREPARE, CALLER, TEST, FIX, FMT and final
+source capture. Its normal TEST has 875 unique passes, zero failed attempts
+and two original skips; the earlier 13-file journal timeout remains recorded.
+All 385 journal recovery boundaries are covered by eight real partitions,
+with the original timeout/retry policy and no TEST replay after FIX/FMT.
+
+The [original native CLIP-feature experiment](../../data_audit/qualification/ndu_clip_native_head_282018_r327/README.md)
+then completed one real non-test native invocation under the original account.
+All seven native output files, both child streams, request, terminal receipts
+and fixed-version output transport are archived. The actual-run envelope is
+Git blob d6d6da7032a2863d3cb1456aefcc095860309f1c. The candidate reloads
+10,249 f32 words; 4,032 of the 4,100 TaskOutput words change and all 6,149
+frozen words remain bitwise equal. A saved-byte audit reconstructs every
+proposal word from the retained 10,249 gradient intervals, midpoint rule and
+fixed step 1/32. The actual squared L2 change is approximately 1.462450301729235e-7,
+inside the original outward interval; no clipping was applied.
+
+The heldout NDU Q32 intervals are [-570346605,-570346604] for the baseline
+and [-570340925,-570340923] for the candidate. Their conservative difference
+is 5679/2^32. Class errors remain 4/8 and accepted rows remain eight.
+The original decision is EligibleShadowCandidate, with SHADOW_ONLY and
+DENY_ALL; no candidate was adopted. Each split contains four image groups,
+not eight independent image samples. The fixed validation split has now
+served this candidate decision and is not an independent final test.
+
+The original account spent 174,683,467 structural units, below its predeclared
+195,842,955 whole-run bound and 200,000,000 maximum. There are 24 loss-evaluation
+predictions plus eight original prediction/tape replays inside the pullbacks;
+encoder invocations in this native run are zero. Work units and recorded
+wall-clock provenance do not establish measured end-to-end performance.
+Whole-encoder training still requires a same-forward parameter/tape/JVP/VJP
+interface. Multiaction control and independent future efficacy remain separate
+empirical gates.
 
 The [real-capture estimand analysis](../../experiments/multimodal_output_portfolio/REAL_CAPTURE_ESTIMAND.md)
 fixes the interpretation of the first captured-feature pilot. With one action,
