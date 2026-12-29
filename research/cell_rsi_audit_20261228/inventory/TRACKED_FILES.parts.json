@@ -1,0 +1,33 @@
+{
+  "schema": "hepta.lossless-file-parts.v1",
+  "logical_filename": "TRACKED_FILES.jsonl.gz",
+  "original_bytes": 1780847,
+  "original_sha256": "7dcd3a9161a5435accc219f2b09e1242c3caf75c3b94c42ba9bdfe6113e8c974",
+  "decoded_bytes": 6898707,
+  "decoded_sha256": "160c1cddedd27972f3003ce7fd0b377b608635e0b3ad8deb835e0dd8e4f5394e",
+  "records": 22563,
+  "parts": [
+    {
+      "path": "TRACKED_FILES.jsonl.gz.part000",
+      "bytes": 450000,
+      "sha256": "28cdb555d17d683e39b9405bd3d787d7d67139e6d8772bb79c8fd3a97ade9ec0"
+    },
+    {
+      "path": "TRACKED_FILES.jsonl.gz.part001",
+      "bytes": 450000,
+      "sha256": "8f731e8340916c3ba4575ad44987b1d8a161ea0db5a1fd6202754da7d4a693b5"
+    },
+    {
+      "path": "TRACKED_FILES.jsonl.gz.part002",
+      "bytes": 450000,
+      "sha256": "d37cce2efdd49cd98e144fa03c9ecd58fb4e3674db502a6db522fb78928b4d33"
+    },
+    {
+      "path": "TRACKED_FILES.jsonl.gz.part003",
+      "bytes": 430847,
+      "sha256": "6849f57ae6e54990c7ab427eb48633c04b06a8244281d68ab6d8062996ec3825"
+    }
+  ],
+  "reassembly": "Concatenate parts in manifest order; verify original_sha256; gzip-decompress.",
+  "reason": "Retain exact bytes under the existing 512000-byte blob limit."
+}

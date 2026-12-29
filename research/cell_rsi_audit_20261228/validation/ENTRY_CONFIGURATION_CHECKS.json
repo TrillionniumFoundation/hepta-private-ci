@@ -1,0 +1,377 @@
+{
+  "checker": {
+    "ref": "f564ad396e3142fa306b6a40305c6c24b33f539d",
+    "path": "research/seven_cell_robust_credit/reg127_entry.py",
+    "git_blob": "8716e142dc922973b872ec398504adfb4e09ecb1",
+    "sha256": "ab0b3f8dff7aedf6ff4991060032b693b25f05e075b7608f0066dcbb3246d631",
+    "bytes": 9870
+  },
+  "main": "6f9c1d5adba582098378573a56cee66a112c15ec",
+  "branch": "f564ad396e3142fa306b6a40305c6c24b33f539d",
+  "snapshot_files": [
+    {
+      "path": "src/main.rs",
+      "git_blob": "60595420f4bf42089b5745830ac611df1c7ec2c2",
+      "bytes": 9303,
+      "sha256": "00f3134561b2f5773c1f114fba897e369db9f2c4f28192086596a37bf93ba319"
+    },
+    {
+      "path": "src/config.rs",
+      "git_blob": "71e33543e2a4d074510db2e1dd39afac8b938759",
+      "bytes": 29821,
+      "sha256": "97e232c7acf36316dbcc7709a0bd77dc0705dae3011bb4a0ed5cd7a3db415c20"
+    },
+    {
+      "path": "src/runtime.rs",
+      "git_blob": "a3454178b8068e21570407a17878400a785658bd",
+      "bytes": 22309,
+      "sha256": "ad7a0bb0c9d4858573ecdc9d6cb6f00cd3471059196f2adb8daf9e9bff1df1f8"
+    },
+    {
+      "path": "src/learning_panel_host.rs",
+      "git_blob": "dd5fcf16fffb4163e84480a1acf22ad7d7a4c0bd",
+      "bytes": 10100,
+      "sha256": "33ec5638d85bca1b99c91b2ee5b1227ce46893912853197d1474b8fdaf28fece"
+    },
+    {
+      "path": "src/shared_terminal_runtime.rs",
+      "git_blob": "baeb9d2795574d877f2dba46e92b34b9e7d40200",
+      "bytes": 21847,
+      "sha256": "e502193990426d294b63c376e286800a62a751ed81229a5895a5d1415b3df2ad"
+    },
+    {
+      "path": "src/objective_runtime.rs",
+      "git_blob": "7240826041dafbd846ef415ad09285c73dba23e4",
+      "bytes": 26791,
+      "sha256": "5298d60331482bf81c34c45f2bfa2b8f70f4ee7835f7855da9718f274a56d8e9"
+    },
+    {
+      "path": "tests/support/native_capture_driver_host.rs",
+      "git_blob": "80ce48e0cd18a1843ea7b1f426b00e9e87e1e2f3",
+      "bytes": 19475,
+      "sha256": "4c2c545130f4cd32301068a02beb0e63e46e3fbb6e7ff65ef63e58af0d34da1e"
+    },
+    {
+      "path": "tests/support/learning_fit_setup.rs",
+      "git_blob": "fd9d51631fdcb495e1e8023e7d400a3892c9e1e3",
+      "bytes": 5739,
+      "sha256": "8dddafb46d64a061a41b5e876ed2738528bf67e7a8fbd85693a2abd794a6dc0c"
+    },
+    {
+      "path": "tests/learning_runtime.rs",
+      "git_blob": "5f2cdbc64690353e0dae71c2e745741d3bc90b1e",
+      "bytes": 10609,
+      "sha256": "0c07867f8161aa2bec2d13595557b3eaa790f3cdf1863204b2334704274962ab"
+    }
+  ],
+  "checks": {
+    "baseline": {
+      "returncode": 0,
+      "stdout": "{\"call_sites\":{\"empty\":{\"intelligence_invocation_provider\":221,\"intelligence_product_runner\":220,\"intuition_policy_host\":219,\"objective_input_owner\":209,\"plasticity_bootstrap\":217,\"shared_terminal_bootstrap\":218},\"entry\":[13,31,128,175,183],\"fixture\":[121,178,187,188,214],\"load\":[101,116,125,129],\"observation\":[246,339,340,359,374],\"shared\":[476,480,481,486,492],\"worker\":[44,82,83,302,304]},\"mutation_checks\":6,\"paired_start_check\":false,\"profile\":\"baseline\",\"unconfigured\":[\"intelligence_invocation_provider\",\"intuition_policy_host\",\"objective_input_owner\",\"shared_terminal_bootstrap\"],\"writes\":{\"with_authbus_checkpoint_file\":[\"authbus_checkpoint_file\"],\"with_authbus_trust_file\":[\"authbus_trust_file\"],\"with_automation_effect_host_file\":[\"automation_effect_host_file\"],\"with_cognitive_retrieval_mode\":[\"cognitive_retrieval_mode\"],\"with_evidence_recovery_frontier_files\":[\"evidence_recovery_frontier_file\",\"evidence_recovery_frontier_trust_file\"],\"with_evidence_trust_file\":[\"evidence_trust_file\"],\"with_intelligence_product_runner\":[\"intelligence_product_runner\"],\"with_objective_profile_file\":[\"objective_profile_file\"],\"with_plasticity_runtime_bootstrap\":[\"plasticity_bootstrap\"]}}\n",
+      "stderr": "",
+      "result": {
+        "call_sites": {
+          "empty": {
+            "intelligence_invocation_provider": 221,
+            "intelligence_product_runner": 220,
+            "intuition_policy_host": 219,
+            "objective_input_owner": 209,
+            "plasticity_bootstrap": 217,
+            "shared_terminal_bootstrap": 218
+          },
+          "entry": [
+            13,
+            31,
+            128,
+            175,
+            183
+          ],
+          "fixture": [
+            121,
+            178,
+            187,
+            188,
+            214
+          ],
+          "load": [
+            101,
+            116,
+            125,
+            129
+          ],
+          "observation": [
+            246,
+            339,
+            340,
+            359,
+            374
+          ],
+          "shared": [
+            476,
+            480,
+            481,
+            486,
+            492
+          ],
+          "worker": [
+            44,
+            82,
+            83,
+            302,
+            304
+          ]
+        },
+        "mutation_checks": 6,
+        "paired_start_check": false,
+        "profile": "baseline",
+        "unconfigured": [
+          "intelligence_invocation_provider",
+          "intuition_policy_host",
+          "objective_input_owner",
+          "shared_terminal_bootstrap"
+        ],
+        "writes": {
+          "with_authbus_checkpoint_file": [
+            "authbus_checkpoint_file"
+          ],
+          "with_authbus_trust_file": [
+            "authbus_trust_file"
+          ],
+          "with_automation_effect_host_file": [
+            "automation_effect_host_file"
+          ],
+          "with_cognitive_retrieval_mode": [
+            "cognitive_retrieval_mode"
+          ],
+          "with_evidence_recovery_frontier_files": [
+            "evidence_recovery_frontier_file",
+            "evidence_recovery_frontier_trust_file"
+          ],
+          "with_evidence_trust_file": [
+            "evidence_trust_file"
+          ],
+          "with_intelligence_product_runner": [
+            "intelligence_product_runner"
+          ],
+          "with_objective_profile_file": [
+            "objective_profile_file"
+          ],
+          "with_plasticity_runtime_bootstrap": [
+            "plasticity_bootstrap"
+          ]
+        }
+      },
+      "command_template": "python3 -B -S reg127_entry.py baseline <frozen-main>/codex-rs/hepta-agentd",
+      "source_commit": "6f9c1d5adba582098378573a56cee66a112c15ec",
+      "file_count": 6
+    },
+    "candidate": {
+      "returncode": 0,
+      "stdout": "{\"call_sites\":{\"empty\":{\"intelligence_invocation_provider\":222,\"intelligence_product_runner\":221,\"intuition_policy_host\":220,\"learning_runtime\":217,\"objective_input_owner\":209,\"plasticity_bootstrap\":218,\"shared_terminal_bootstrap\":219},\"entry\":[13,31,128,175,183],\"fixture\":[138,195,204,205,232],\"learning\":[42,44,298,300],\"load\":[101,116,125,129],\"observation\":[250,343,344,372,389],\"panel\":[173,183,184,185,186,187,188,189,259,266,281],\"runner_pair\":[628,640,643,644,669,674,675,677,678,680],\"shared\":[516,520,521,526,532],\"terminal\":[455,458,459,462,463],\"test_fit\":[39,42,44,45,57,59,63,65,87],\"test_handle\":[126,131,133],\"worker\":[46,84,85,310,312],\"writer\":[97,109,111,112]},\"mutation_checks\":10,\"paired_start_check\":true,\"profile\":\"candidate\",\"unconfigured\":[\"intelligence_invocation_provider\",\"intuition_policy_host\",\"learning_runtime\",\"objective_input_owner\",\"shared_terminal_bootstrap\"],\"writes\":{\"with_authbus_checkpoint_file\":[\"authbus_checkpoint_file\"],\"with_authbus_trust_file\":[\"authbus_trust_file\"],\"with_automation_effect_host_file\":[\"automation_effect_host_file\"],\"with_cognitive_retrieval_mode\":[\"cognitive_retrieval_mode\"],\"with_evidence_recovery_frontier_files\":[\"evidence_recovery_frontier_file\",\"evidence_recovery_frontier_trust_file\"],\"with_evidence_trust_file\":[\"evidence_trust_file\"],\"with_intelligence_product_runner\":[\"intelligence_product_runner\"],\"with_objective_profile_file\":[\"objective_profile_file\"],\"with_plasticity_runtime_bootstrap\":[\"plasticity_bootstrap\"]}}\n",
+      "stderr": "",
+      "result": {
+        "call_sites": {
+          "empty": {
+            "intelligence_invocation_provider": 222,
+            "intelligence_product_runner": 221,
+            "intuition_policy_host": 220,
+            "learning_runtime": 217,
+            "objective_input_owner": 209,
+            "plasticity_bootstrap": 218,
+            "shared_terminal_bootstrap": 219
+          },
+          "entry": [
+            13,
+            31,
+            128,
+            175,
+            183
+          ],
+          "fixture": [
+            138,
+            195,
+            204,
+            205,
+            232
+          ],
+          "learning": [
+            42,
+            44,
+            298,
+            300
+          ],
+          "load": [
+            101,
+            116,
+            125,
+            129
+          ],
+          "observation": [
+            250,
+            343,
+            344,
+            372,
+            389
+          ],
+          "panel": [
+            173,
+            183,
+            184,
+            185,
+            186,
+            187,
+            188,
+            189,
+            259,
+            266,
+            281
+          ],
+          "runner_pair": [
+            628,
+            640,
+            643,
+            644,
+            669,
+            674,
+            675,
+            677,
+            678,
+            680
+          ],
+          "shared": [
+            516,
+            520,
+            521,
+            526,
+            532
+          ],
+          "terminal": [
+            455,
+            458,
+            459,
+            462,
+            463
+          ],
+          "test_fit": [
+            39,
+            42,
+            44,
+            45,
+            57,
+            59,
+            63,
+            65,
+            87
+          ],
+          "test_handle": [
+            126,
+            131,
+            133
+          ],
+          "worker": [
+            46,
+            84,
+            85,
+            310,
+            312
+          ],
+          "writer": [
+            97,
+            109,
+            111,
+            112
+          ]
+        },
+        "mutation_checks": 10,
+        "paired_start_check": true,
+        "profile": "candidate",
+        "unconfigured": [
+          "intelligence_invocation_provider",
+          "intuition_policy_host",
+          "learning_runtime",
+          "objective_input_owner",
+          "shared_terminal_bootstrap"
+        ],
+        "writes": {
+          "with_authbus_checkpoint_file": [
+            "authbus_checkpoint_file"
+          ],
+          "with_authbus_trust_file": [
+            "authbus_trust_file"
+          ],
+          "with_automation_effect_host_file": [
+            "automation_effect_host_file"
+          ],
+          "with_cognitive_retrieval_mode": [
+            "cognitive_retrieval_mode"
+          ],
+          "with_evidence_recovery_frontier_files": [
+            "evidence_recovery_frontier_file",
+            "evidence_recovery_frontier_trust_file"
+          ],
+          "with_evidence_trust_file": [
+            "evidence_trust_file"
+          ],
+          "with_intelligence_product_runner": [
+            "intelligence_product_runner"
+          ],
+          "with_objective_profile_file": [
+            "objective_profile_file"
+          ],
+          "with_plasticity_runtime_bootstrap": [
+            "plasticity_bootstrap"
+          ]
+        }
+      },
+      "command_template": "python3 -B -S reg127_entry.py candidate --snapshot",
+      "source_commit": "f564ad396e3142fa306b6a40305c6c24b33f539d",
+      "file_count": 9,
+      "input": "reviewed.json contains the exact nine fetched files; all Git blob and SHA-256 identities verified before checker use."
+    }
+  },
+  "services_started": false,
+  "owner_resources_created": false,
+  "rust_gates_rerun": false,
+  "schema": "hepta.research.agentd-entry-configuration-checks.v1",
+  "review_date": "2026-12-28",
+  "timezone": "America/New_York",
+  "baseline_files": [
+    {
+      "path": "src/main.rs",
+      "bytes": 9303,
+      "sha256": "00f3134561b2f5773c1f114fba897e369db9f2c4f28192086596a37bf93ba319",
+      "git_blob": "60595420f4bf42089b5745830ac611df1c7ec2c2"
+    },
+    {
+      "path": "src/config.rs",
+      "bytes": 24990,
+      "sha256": "1b077f5a1876d1e1fab9874347ac19a6796c829becfe5b316c0801d5e079007a",
+      "git_blob": "0d1a54ed4e91bc44516d88575d116c12a193cfcf"
+    },
+    {
+      "path": "src/runtime.rs",
+      "bytes": 21991,
+      "sha256": "0035be24f409b2e00081b449419b65611f8523027bddc3f5d3f0795ed1abf462",
+      "git_blob": "03c44e6e8dab34632e9a85ecbbf8be2d2ed4b0d3"
+    },
+    {
+      "path": "src/shared_terminal_runtime.rs",
+      "bytes": 19217,
+      "sha256": "269458ee7bf70ce8232f177a72dab8dc28a177e3d3ef5b525ba3e684920f2f8e",
+      "git_blob": "6a265ec0890e4b8abc2e9facfd485a4b05428c58"
+    },
+    {
+      "path": "src/objective_runtime.rs",
+      "bytes": 26298,
+      "sha256": "e4af7c80ead6152025df10e25032d26620f4fec85697ec46f683f952d6fc0780",
+      "git_blob": "1bbc54f28975f1939e280148407cb366ef4408ff"
+    },
+    {
+      "path": "tests/support/native_capture_driver_host.rs",
+      "bytes": 18593,
+      "sha256": "41cf33d1e13896d024c77239d05951abb0613f60575de470f884a588284285d2",
+      "git_blob": "a2af4607e95de3b1e4b43001b5830d5168ad154d"
+    }
+  ],
+  "scope": "Exact file-bound configuration/source regression checks, including in-memory mutations; not Rust control-flow analysis, a daemon launch, authenticated owner provisioning or an end-to-end learning test."
+}

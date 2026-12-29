@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "<runtime-workspace>/native_phi_stage1/source/native_phi_20261228/build.py", line 69, in <module>
+    main()
+  File "<runtime-workspace>/native_phi_stage1/source/native_phi_20261228/build.py", line 45, in main
+    checked = verify_program(source)
+              ^^^^^^^^^^^^^^^^^^^^^^
+  File "<pinned-compiler>/hepta/hia_program.py", line 873, in verify_program
+    functions, block_maps = _primitive_structure(data)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<pinned-compiler>/hepta/hia_program.py", line 781, in _primitive_structure
+    blocks = _function_shape(fn, recursive_chain=supports_feature(data["schema"], "recursive_chain"),
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<pinned-compiler>/hepta/hia_program.py", line 517, in _function_shape
+    _reject(f"SSA value {value} is defined more than once", "E_HIA_SSA")
+  File "<pinned-compiler>/hepta/hia_program.py", line 57, in _reject
+    raise HIAProgramRejected(message, code)
+hepta.hia_program.HIAProgramRejected: E_HIA_SSA: SSA value v0 is defined more than once

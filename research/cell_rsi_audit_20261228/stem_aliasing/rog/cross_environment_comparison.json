@@ -1,0 +1,550 @@
+{
+  "artifact_sha256": {
+    "causal_local_result.json": "a157b35fa4556fa0eaad2f23b1714aeb31b0d3c88318cf67f68800662467f0dc",
+    "local_result.json": "97381ea36ea0b43714150b2524892c3b5c1156f404064fa780da00edf98bfb53",
+    "rog/numpy/causal_rog_result.json": "eccf94af0f843af32e95781cb9a80e0ea457cef619c41bf3effadb0d427926bc",
+    "rog/numpy/rog_result.json": "a9d6ff47e7f52be736ceca2fa6eeb2c15b9c7d2746fa133899d345b394cf8a9a",
+    "rog/torch/causal_rog_result.json": "a3cb910ebbea421992882eb69f7e45e92e48044059a81316fd6da13bb1e84223",
+    "rog/torch/rog_result.json": "8255a253641d8f70c3216a51543f17c0c2c5dcd9cff02eb25fa768b07b250fee"
+  },
+  "causal_expected_error_changed_rows": 0,
+  "causal_fixed_readouts": 180,
+  "causal_maximum_expected_brier_difference": 0.0022437504657804586,
+  "input_byte_identity_matches": true,
+  "interpretation": "All numerical differences retained. Threshold-sensitive near-chance decisions are not capability gains. NumPy parity and actual source-consumer execution have distinct receipts.",
+  "maximum_original_expected_brier_difference": 2.379541008679098e-12,
+  "original_expected_error_changed_rows": 1,
+  "original_rows": 24,
+  "original_rows_detail": [
+    {
+      "delta_torch_minus_numpy": {
+        "clean_rule_accuracy": 0.0,
+        "expected_brier": 0.0,
+        "expected_label_error": 0.0,
+        "observed_accuracy": 0.0
+      },
+      "local_numpy": {
+        "clean_rule_accuracy": 0.5,
+        "expected_brier": 0.25,
+        "expected_label_error": 0.5,
+        "observed_accuracy": 0.5
+      },
+      "representation": "current_observation",
+      "rog_torch": {
+        "clean_rule_accuracy": 0.5,
+        "expected_brier": 0.25,
+        "expected_label_error": 0.5,
+        "observed_accuracy": 0.5
+      },
+      "task": "development_recall"
+    },
+    {
+      "delta_torch_minus_numpy": {
+        "clean_rule_accuracy": 0.0,
+        "expected_brier": 0.0,
+        "expected_label_error": 0.0,
+        "observed_accuracy": 0.0
+      },
+      "local_numpy": {
+        "clean_rule_accuracy": 0.5,
+        "expected_brier": 0.25,
+        "expected_label_error": 0.5,
+        "observed_accuracy": 0.5
+      },
+      "representation": "fast_window_4",
+      "rog_torch": {
+        "clean_rule_accuracy": 0.5,
+        "expected_brier": 0.25,
+        "expected_label_error": 0.5,
+        "observed_accuracy": 0.5
+      },
+      "task": "development_recall"
+    },
+    {
+      "delta_torch_minus_numpy": {
+        "clean_rule_accuracy": 0.0,
+        "expected_brier": 0.0,
+        "expected_label_error": 0.0,
+        "observed_accuracy": 0.0
+      },
+      "local_numpy": {
+        "clean_rule_accuracy": 1.0,
+        "expected_brier": 0.12600603264055618,
+        "expected_label_error": 0.125,
+        "observed_accuracy": 0.8515625
+      },
+      "representation": "stream_mean",
+      "rog_torch": {
+        "clean_rule_accuracy": 1.0,
+        "expected_brier": 0.12600603264055618,
+        "expected_label_error": 0.125,
+        "observed_accuracy": 0.8515625
+      },
+      "task": "development_recall"
+    },
+    {
+      "delta_torch_minus_numpy": {
+        "clean_rule_accuracy": 0.0,
+        "expected_brier": 0.0,
+        "expected_label_error": 0.0,
+        "observed_accuracy": 0.0
+      },
+      "local_numpy": {
+        "clean_rule_accuracy": 1.0,
+        "expected_brier": 0.11718258661953035,
+        "expected_label_error": 0.125,
+        "observed_accuracy": 0.8515625
+      },
+      "representation": "first_cue_latch",
+      "rog_torch": {
+        "clean_rule_accuracy": 1.0,
+        "expected_brier": 0.11718258661953035,
+        "expected_label_error": 0.125,
+        "observed_accuracy": 0.8515625
+      },
+      "task": "development_recall"
+    },
+    {
+      "delta_torch_minus_numpy": {
+        "clean_rule_accuracy": 0.0,
+        "expected_brier": -1.8788859357243837e-12,
+        "expected_label_error": 0.0,
+        "observed_accuracy": 0.0
+      },
+      "local_numpy": {
+        "clean_rule_accuracy": 0.59765625,
+        "expected_brier": 0.24999879084820376,
+        "expected_label_error": 0.4267578125,
+        "observed_accuracy": 0.56640625
+      },
+      "representation": "direct_temporal_hidden",
+      "rog_torch": {
+        "clean_rule_accuracy": 0.59765625,
+        "expected_brier": 0.24999879084632487,
+        "expected_label_error": 0.4267578125,
+        "observed_accuracy": 0.56640625
+      },
+      "task": "development_recall"
+    },
+    {
+      "delta_torch_minus_numpy": {
+        "clean_rule_accuracy": 0.0,
+        "expected_brier": 0.0,
+        "expected_label_error": 0.0,
+        "observed_accuracy": 0.0
+      },
+      "local_numpy": {
+        "clean_rule_accuracy": 0.5,
+        "expected_brier": 0.25,
+        "expected_label_error": 0.5,
+        "observed_accuracy": 0.5
+      },
+      "representation": "direct_reset_at_query",
+      "rog_torch": {
+        "clean_rule_accuracy": 0.5,
+        "expected_brier": 0.25,
+        "expected_label_error": 0.5,
+        "observed_accuracy": 0.5
+      },
+      "task": "development_recall"
+    },
+    {
+      "delta_torch_minus_numpy": {
+        "clean_rule_accuracy": 0.0,
+        "expected_brier": 0.0,
+        "expected_label_error": 0.0,
+        "observed_accuracy": 0.0
+      },
+      "local_numpy": {
+        "clean_rule_accuracy": 0.5,
+        "expected_brier": 0.25,
+        "expected_label_error": 0.5,
+        "observed_accuracy": 0.5
+      },
+      "representation": "current_observation",
+      "rog_torch": {
+        "clean_rule_accuracy": 0.5,
+        "expected_brier": 0.25,
+        "expected_label_error": 0.5,
+        "observed_accuracy": 0.5
+      },
+      "task": "future_context_binding"
+    },
+    {
+      "delta_torch_minus_numpy": {
+        "clean_rule_accuracy": 0.0,
+        "expected_brier": 0.0,
+        "expected_label_error": 0.0,
+        "observed_accuracy": 0.0
+      },
+      "local_numpy": {
+        "clean_rule_accuracy": 0.5,
+        "expected_brier": 0.25,
+        "expected_label_error": 0.5,
+        "observed_accuracy": 0.5
+      },
+      "representation": "fast_window_4",
+      "rog_torch": {
+        "clean_rule_accuracy": 0.5,
+        "expected_brier": 0.25,
+        "expected_label_error": 0.5,
+        "observed_accuracy": 0.5
+      },
+      "task": "future_context_binding"
+    },
+    {
+      "delta_torch_minus_numpy": {
+        "clean_rule_accuracy": 0.0,
+        "expected_brier": 0.0,
+        "expected_label_error": 0.0,
+        "observed_accuracy": 0.0
+      },
+      "local_numpy": {
+        "clean_rule_accuracy": 1.0,
+        "expected_brier": 0.16303793143403517,
+        "expected_label_error": 0.125,
+        "observed_accuracy": 0.9140625
+      },
+      "representation": "stream_mean",
+      "rog_torch": {
+        "clean_rule_accuracy": 1.0,
+        "expected_brier": 0.16303793143403517,
+        "expected_label_error": 0.125,
+        "observed_accuracy": 0.9140625
+      },
+      "task": "future_context_binding"
+    },
+    {
+      "delta_torch_minus_numpy": {
+        "clean_rule_accuracy": 0.0,
+        "expected_brier": 0.0,
+        "expected_label_error": 0.0,
+        "observed_accuracy": 0.0
+      },
+      "local_numpy": {
+        "clean_rule_accuracy": 1.0,
+        "expected_brier": 0.12052537321255999,
+        "expected_label_error": 0.125,
+        "observed_accuracy": 0.9140625
+      },
+      "representation": "first_cue_latch",
+      "rog_torch": {
+        "clean_rule_accuracy": 1.0,
+        "expected_brier": 0.12052537321255999,
+        "expected_label_error": 0.125,
+        "observed_accuracy": 0.9140625
+      },
+      "task": "future_context_binding"
+    },
+    {
+      "delta_torch_minus_numpy": {
+        "clean_rule_accuracy": 0.0,
+        "expected_brier": -2.379541008679098e-12,
+        "expected_label_error": 0.0,
+        "observed_accuracy": 0.0
+      },
+      "local_numpy": {
+        "clean_rule_accuracy": 0.5,
+        "expected_brier": 0.24999972667723025,
+        "expected_label_error": 0.5,
+        "observed_accuracy": 0.5
+      },
+      "representation": "direct_temporal_hidden",
+      "rog_torch": {
+        "clean_rule_accuracy": 0.5,
+        "expected_brier": 0.2499997266748507,
+        "expected_label_error": 0.5,
+        "observed_accuracy": 0.5
+      },
+      "task": "future_context_binding"
+    },
+    {
+      "delta_torch_minus_numpy": {
+        "clean_rule_accuracy": 0.0,
+        "expected_brier": 0.0,
+        "expected_label_error": 0.0,
+        "observed_accuracy": 0.0
+      },
+      "local_numpy": {
+        "clean_rule_accuracy": 0.5,
+        "expected_brier": 0.25,
+        "expected_label_error": 0.5,
+        "observed_accuracy": 0.5
+      },
+      "representation": "direct_reset_at_query",
+      "rog_torch": {
+        "clean_rule_accuracy": 0.5,
+        "expected_brier": 0.25,
+        "expected_label_error": 0.5,
+        "observed_accuracy": 0.5
+      },
+      "task": "future_context_binding"
+    },
+    {
+      "delta_torch_minus_numpy": {
+        "clean_rule_accuracy": 0.0,
+        "expected_brier": 0.0,
+        "expected_label_error": 0.0,
+        "observed_accuracy": 0.0
+      },
+      "local_numpy": {
+        "clean_rule_accuracy": 0.5,
+        "expected_brier": 0.25,
+        "expected_label_error": 0.5,
+        "observed_accuracy": 0.5
+      },
+      "representation": "current_observation",
+      "rog_torch": {
+        "clean_rule_accuracy": 0.5,
+        "expected_brier": 0.25,
+        "expected_label_error": 0.5,
+        "observed_accuracy": 0.5
+      },
+      "task": "future_order_sensitive"
+    },
+    {
+      "delta_torch_minus_numpy": {
+        "clean_rule_accuracy": 0.0,
+        "expected_brier": 0.0,
+        "expected_label_error": 0.0,
+        "observed_accuracy": 0.0
+      },
+      "local_numpy": {
+        "clean_rule_accuracy": 0.5,
+        "expected_brier": 0.25,
+        "expected_label_error": 0.5,
+        "observed_accuracy": 0.5
+      },
+      "representation": "fast_window_4",
+      "rog_torch": {
+        "clean_rule_accuracy": 0.5,
+        "expected_brier": 0.25,
+        "expected_label_error": 0.5,
+        "observed_accuracy": 0.5
+      },
+      "task": "future_order_sensitive"
+    },
+    {
+      "delta_torch_minus_numpy": {
+        "clean_rule_accuracy": 0.0,
+        "expected_brier": 0.0,
+        "expected_label_error": 0.0,
+        "observed_accuracy": 0.0
+      },
+      "local_numpy": {
+        "clean_rule_accuracy": 0.5,
+        "expected_brier": 0.25,
+        "expected_label_error": 0.5,
+        "observed_accuracy": 0.5
+      },
+      "representation": "stream_mean",
+      "rog_torch": {
+        "clean_rule_accuracy": 0.5,
+        "expected_brier": 0.25,
+        "expected_label_error": 0.5,
+        "observed_accuracy": 0.5
+      },
+      "task": "future_order_sensitive"
+    },
+    {
+      "delta_torch_minus_numpy": {
+        "clean_rule_accuracy": 0.0,
+        "expected_brier": 0.0,
+        "expected_label_error": 0.0,
+        "observed_accuracy": 0.0
+      },
+      "local_numpy": {
+        "clean_rule_accuracy": 1.0,
+        "expected_brier": 0.12820642550488187,
+        "expected_label_error": 0.125,
+        "observed_accuracy": 0.828125
+      },
+      "representation": "first_cue_latch",
+      "rog_torch": {
+        "clean_rule_accuracy": 1.0,
+        "expected_brier": 0.12820642550488187,
+        "expected_label_error": 0.125,
+        "observed_accuracy": 0.828125
+      },
+      "task": "future_order_sensitive"
+    },
+    {
+      "delta_torch_minus_numpy": {
+        "clean_rule_accuracy": 0.00390625,
+        "expected_brier": -6.014633235906786e-14,
+        "expected_label_error": -0.0029296875,
+        "observed_accuracy": -0.00390625
+      },
+      "local_numpy": {
+        "clean_rule_accuracy": 0.5,
+        "expected_brier": 0.24999999926345343,
+        "expected_label_error": 0.5,
+        "observed_accuracy": 0.5
+      },
+      "representation": "direct_temporal_hidden",
+      "rog_torch": {
+        "clean_rule_accuracy": 0.50390625,
+        "expected_brier": 0.24999999926339328,
+        "expected_label_error": 0.4970703125,
+        "observed_accuracy": 0.49609375
+      },
+      "task": "future_order_sensitive"
+    },
+    {
+      "delta_torch_minus_numpy": {
+        "clean_rule_accuracy": 0.0,
+        "expected_brier": 0.0,
+        "expected_label_error": 0.0,
+        "observed_accuracy": 0.0
+      },
+      "local_numpy": {
+        "clean_rule_accuracy": 0.5,
+        "expected_brier": 0.25,
+        "expected_label_error": 0.5,
+        "observed_accuracy": 0.5
+      },
+      "representation": "direct_reset_at_query",
+      "rog_torch": {
+        "clean_rule_accuracy": 0.5,
+        "expected_brier": 0.25,
+        "expected_label_error": 0.5,
+        "observed_accuracy": 0.5
+      },
+      "task": "future_order_sensitive"
+    },
+    {
+      "delta_torch_minus_numpy": {
+        "clean_rule_accuracy": 0.0,
+        "expected_brier": 0.0,
+        "expected_label_error": 0.0,
+        "observed_accuracy": 0.0
+      },
+      "local_numpy": {
+        "clean_rule_accuracy": 0.5,
+        "expected_brier": 0.25,
+        "expected_label_error": 0.5,
+        "observed_accuracy": 0.5
+      },
+      "representation": "current_observation",
+      "rog_torch": {
+        "clean_rule_accuracy": 0.5,
+        "expected_brier": 0.25,
+        "expected_label_error": 0.5,
+        "observed_accuracy": 0.5
+      },
+      "task": "future_long_delay"
+    },
+    {
+      "delta_torch_minus_numpy": {
+        "clean_rule_accuracy": 0.0,
+        "expected_brier": 0.0,
+        "expected_label_error": 0.0,
+        "observed_accuracy": 0.0
+      },
+      "local_numpy": {
+        "clean_rule_accuracy": 0.5,
+        "expected_brier": 0.25,
+        "expected_label_error": 0.5,
+        "observed_accuracy": 0.5
+      },
+      "representation": "fast_window_4",
+      "rog_torch": {
+        "clean_rule_accuracy": 0.5,
+        "expected_brier": 0.25,
+        "expected_label_error": 0.5,
+        "observed_accuracy": 0.5
+      },
+      "task": "future_long_delay"
+    },
+    {
+      "delta_torch_minus_numpy": {
+        "clean_rule_accuracy": 0.0,
+        "expected_brier": 0.0,
+        "expected_label_error": 0.0,
+        "observed_accuracy": 0.0
+      },
+      "local_numpy": {
+        "clean_rule_accuracy": 1.0,
+        "expected_brier": 0.20888495136016924,
+        "expected_label_error": 0.125,
+        "observed_accuracy": 0.890625
+      },
+      "representation": "stream_mean",
+      "rog_torch": {
+        "clean_rule_accuracy": 1.0,
+        "expected_brier": 0.20888495136016924,
+        "expected_label_error": 0.125,
+        "observed_accuracy": 0.890625
+      },
+      "task": "future_long_delay"
+    },
+    {
+      "delta_torch_minus_numpy": {
+        "clean_rule_accuracy": 0.0,
+        "expected_brier": 0.0,
+        "expected_label_error": 0.0,
+        "observed_accuracy": 0.0
+      },
+      "local_numpy": {
+        "clean_rule_accuracy": 1.0,
+        "expected_brier": 0.11840950868285316,
+        "expected_label_error": 0.125,
+        "observed_accuracy": 0.890625
+      },
+      "representation": "first_cue_latch",
+      "rog_torch": {
+        "clean_rule_accuracy": 1.0,
+        "expected_brier": 0.11840950868285316,
+        "expected_label_error": 0.125,
+        "observed_accuracy": 0.890625
+      },
+      "task": "future_long_delay"
+    },
+    {
+      "delta_torch_minus_numpy": {
+        "clean_rule_accuracy": 0.0,
+        "expected_brier": 1.7420787035149488e-12,
+        "expected_label_error": 0.0,
+        "observed_accuracy": 0.0
+      },
+      "local_numpy": {
+        "clean_rule_accuracy": 0.5,
+        "expected_brier": 0.24999999987359536,
+        "expected_label_error": 0.5,
+        "observed_accuracy": 0.5
+      },
+      "representation": "direct_temporal_hidden",
+      "rog_torch": {
+        "clean_rule_accuracy": 0.5,
+        "expected_brier": 0.24999999987533744,
+        "expected_label_error": 0.5,
+        "observed_accuracy": 0.5
+      },
+      "task": "future_long_delay"
+    },
+    {
+      "delta_torch_minus_numpy": {
+        "clean_rule_accuracy": 0.0,
+        "expected_brier": 0.0,
+        "expected_label_error": 0.0,
+        "observed_accuracy": 0.0
+      },
+      "local_numpy": {
+        "clean_rule_accuracy": 0.5,
+        "expected_brier": 0.25,
+        "expected_label_error": 0.5,
+        "observed_accuracy": 0.5
+      },
+      "representation": "direct_reset_at_query",
+      "rog_torch": {
+        "clean_rule_accuracy": 0.5,
+        "expected_brier": 0.25,
+        "expected_label_error": 0.5,
+        "observed_accuracy": 0.5
+      },
+      "task": "future_long_delay"
+    }
+  ],
+  "schema": "hepta.stem-aliasing.cross-environment-comparison.v1",
+  "source_identity_matches": true
+}

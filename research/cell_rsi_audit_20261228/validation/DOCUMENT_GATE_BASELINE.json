@@ -1,0 +1,217 @@
+{
+  "schema": "hepta.research.document-gate-baseline.v1",
+  "review_date": "2026-12-28",
+  "timezone": "America/New_York",
+  "status": "open_policy_evidence_conflict",
+  "closed": false,
+  "document_gate_passed": false,
+  "frozen_main": "6f9c1d5adba582098378573a56cee66a112c15ec",
+  "scope": "Existing forbidden-path failure; source and evidence integrity only. No runtime, release or acceptance authority is granted.",
+  "canonical_and_provenance_inputs": [
+    {
+      "path": "docs/DEVELOPMENT.md",
+      "bytes": 52624,
+      "sha256": "3b137e599223536c5e3a3f51596711752e45d14460c6015a1866f8c7e5d40255",
+      "current_bytes_equal_frozen_main": true
+    },
+    {
+      "path": "docs/governance/DOCUMENT_SYSTEM.json",
+      "bytes": 25383,
+      "sha256": "d32339d469ad1f544b4acbb5e883c4c46303298ea2be9a5328246c37bd526f25",
+      "current_bytes_equal_frozen_main": true
+    },
+    {
+      "path": "docs/evidence/INDEX.json",
+      "bytes": 5556,
+      "sha256": "d88165411d8079170a817ece6c3c3df4c7d80844963d1f966ad71c7eb5d2e648",
+      "current_bytes_equal_frozen_main": true
+    },
+    {
+      "path": "scripts/hepta-docs.py",
+      "bytes": 78882,
+      "sha256": "63adeefe7231e970b21b8d6a3014986fcb8cf16f1741f4a36b9dd4717196e33d",
+      "current_bytes_equal_frozen_main": true
+    },
+    {
+      "path": "scripts/hepta_metadata.py",
+      "bytes": 1235,
+      "sha256": "d90e0bc097df0454d923dfb9755faa2e475de6f68496dbd2e319414a5144a74a",
+      "current_bytes_equal_frozen_main": true
+    },
+    {
+      "path": "scripts/hepta_workflow_commands.py",
+      "bytes": 5225,
+      "sha256": "3a16a917903dd84a6fafae8d3b8a9a67ef0a7578821c1b6015d4bb2aab54295d",
+      "current_bytes_equal_frozen_main": true
+    },
+    {
+      "path": "research/hcsn_continuation_20261228/editing/PUBLICATION_MANIFEST.json",
+      "bytes": 65772,
+      "sha256": "08fe5268eb3a909a6aa6d03e646eabb8612a34fdcc98f1e6144de15ab03e91db",
+      "current_bytes_equal_frozen_main": true
+    },
+    {
+      "path": "research/hcsn_continuation_20261228/editing/RESULT_ZH.md",
+      "bytes": 7781,
+      "sha256": "de35d92ce42de8cc090d4b028ae2a5ed1bba495cbaea344aff5d784a136ef683",
+      "current_bytes_equal_frozen_main": true
+    },
+    {
+      "path": "research/hcsn_continuation_20261228/editing/native_bridge/verify_native_collection.py",
+      "bytes": 7431,
+      "sha256": "5ada816628c25115fa228ca8f46c38a448b3bdb5239210c387bad04da07f5801",
+      "current_bytes_equal_frozen_main": true
+    },
+    {
+      "path": "research/hcsn_continuation_20261228/editing/results/pocket4_v1/QUALIFICATION_STATUS.json",
+      "bytes": 732,
+      "sha256": "341dab5a675954d781987cc0b559a0bf7fdef1184a4ea801dfef487a98337a99",
+      "current_bytes_equal_frozen_main": true
+    }
+  ],
+  "policy": {
+    "prose_source": {
+      "path": "docs/DEVELOPMENT.md",
+      "section": "2",
+      "line": 84,
+      "meaning": "Historical plans and status snapshots are prohibited; Git history and immutable content-addressed external evidence preserve provenance."
+    },
+    "registry_source": {
+      "path": "docs/governance/DOCUMENT_SYSTEM.json",
+      "field": "forbiddenLegacyPathRules",
+      "rule": {
+        "id": "versioned-development-plan",
+        "regex": "(^|/)[^/]*(?:DEVELOPMENT_PLAN|MASTER_PLAN|IMPLEMENTATION_PLAN|UPGRADE_PLAN|ROADMAP|CURRENT_TRUTH|GAP_LEDGER|QUALIFICATION_STATUS)(?:_[^/]*)?\\.(?:md|json|ya?ml)$"
+      }
+    },
+    "implementation_source": {
+      "path": "scripts/hepta-docs.py",
+      "symbols": [
+        "verify_legacy",
+        "inventory"
+      ],
+      "exception": "Only canonicalPaths are excluded; no process-receipt content exception is defined."
+    },
+    "preservation_rule": {
+      "path": "docs/governance/DOCUMENT_SYSTEM.json",
+      "field": "preservePolicy",
+      "meaning": "Code-consumed material is protected; this does not itself exempt a forbidden filename."
+    },
+    "external_receipt_policy": {
+      "path": "docs/evidence/INDEX.json",
+      "field": "externalReceiptPolicy",
+      "meaning": "Requires exact commit/tree/workflow/run/job/artifact binding; defines no in-tree raw-receipt filename exemption."
+    },
+    "content_classification_does_not_authorize_exception": true
+  },
+  "frozen_main_failure": {
+    "method": "Loaded the byte-identical frozen verifier and dependencies; passed DOCUMENT_SYSTEM.json from git show of frozen_main and all paths from git ls-tree of frozen_main to verify_legacy. Its first forbidden-path assertion raised SystemExit before later reference scans.",
+    "whole_original_checkout_gate_rerun": false,
+    "rule_reproduction": {
+      "passed": false,
+      "failure": "FAIL_HEPTA_DEVELOPMENT_DOCS_V8: legacy paths [('research/hcsn_continuation_20261228/editing/results/pocket4_v1/QUALIFICATION_STATUS.json', 'versioned-development-plan')]"
+    },
+    "tracked_path_count": 22563,
+    "nul_terminated_git_ls_tree_path_bytes_sha256": "3bccd1c218e4c683f4d4fc345111d7f28aacaf4725af90e48ec4ed0f5a9fa18c",
+    "matches": [
+      {
+        "path": "research/hcsn_continuation_20261228/editing/results/pocket4_v1/QUALIFICATION_STATUS.json",
+        "rule": "versioned-development-plan"
+      }
+    ],
+    "conclusion": "Frozen main already violates this required gate; new readiness source changes did not introduce the failure."
+  },
+  "current_working_tree_gate": {
+    "command": [
+      "python3",
+      "scripts/hepta-docs.py",
+      "verify",
+      "--profile",
+      "development"
+    ],
+    "observed_result": {
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "FAIL_HEPTA_DEVELOPMENT_DOCS_V8: legacy paths [('research/hcsn_continuation_20261228/editing/results/pocket4_v1/QUALIFICATION_STATUS.json', 'versioned-development-plan')]\n"
+    },
+    "original_parent_log": "research/cell_rsi_audit_20261228/validation/document_gate.log",
+    "original_parent_log_sha256": "59c4a650276421f456a66c7786b6ce8d92fb1537f45326b92c162ccda02428c8",
+    "qualification_pass_claimed": false
+  },
+  "immutable_evidence_chain": {
+    "publication_manifest": {
+      "path": "research/hcsn_continuation_20261228/editing/PUBLICATION_MANIFEST.json",
+      "bytes": 65772,
+      "sha256": "08fe5268eb3a909a6aa6d03e646eabb8612a34fdcc98f1e6144de15ab03e91db",
+      "current_bytes_equal_frozen_main": true
+    },
+    "manifest_member_count": 290,
+    "manifest_plus_member_path_count": 291,
+    "all_290_current_members_match_original_size_and_sha256": true,
+    "mismatches": [],
+    "upstream_verifier": {
+      "path": "research/hcsn_continuation_20261228/editing/native_bridge/verify_native_collection.py",
+      "sha256": "5ada816628c25115fa228ca8f46c38a448b3bdb5239210c387bad04da07f5801",
+      "symbols": [
+        "verify",
+        "prior_manifest_identity",
+        "prior_published_files_unchanged"
+      ],
+      "pinned_prior_manifest_sha256": "08fe5268eb3a909a6aa6d03e646eabb8612a34fdcc98f1e6144de15ab03e91db"
+    },
+    "raw_process_receipt": {
+      "path": "research/hcsn_continuation_20261228/editing/results/pocket4_v1/QUALIFICATION_STATUS.json",
+      "bytes": 732,
+      "sha256": "341dab5a675954d781987cc0b559a0bf7fdef1184a4ea801dfef487a98337a99",
+      "current_bytes_equal_frozen_main": true
+    },
+    "raw_receipt_classification": "H process completion/status receipt, with no development-plan fields; classification neither authenticates execution nor overrides the canonical path rule.",
+    "report_reference": {
+      "path": "research/hcsn_continuation_20261228/editing/RESULT_ZH.md",
+      "sha256": "de35d92ce42de8cc090d4b028ae2a5ed1bba495cbaea344aff5d784a136ef683",
+      "line": 21
+    },
+    "renaming_or_editing_current_frozen_members_without_migration_would_break_existing_chain": true
+  },
+  "readiness_change_independence": {
+    "source_manifest_path": "research/cell_rsi_audit_20261228/readiness/SOURCE_MANIFEST.json",
+    "source_manifest_sha256": "636ad3f58a53479746009bfcac9abd448188392ae86107d59d328176f7ab8e53",
+    "canonical_rule_verifier_dependencies_and_291_path_evidence_chain_unchanged": true,
+    "rust_tests_rerun_for_this_record": false,
+    "native_gate_status_not_inferred_from_docs_failure": true
+  },
+  "migration_proposal": {
+    "status": "not_executed",
+    "requires_explicit_successor_evidence_locator_and_verifier_contract": true,
+    "steps": [
+      {
+        "id": 1,
+        "action": "Freeze a complete transitive provenance closure, including at least the original 290 members, their exact original manifest, the consuming native-bridge verifier/specification and all pinned source/evidence dependencies. Keep original path, size and SHA-256 for every member; preserve raw bytes and historical Git identities."
+      },
+      {
+        "id": 2,
+        "action": "Create a deterministic immutable archive and content-addressed external object identity. Store through an authorized private evidence owner with equivalent access restrictions, then independently read back and verify the archive and every original member. A local path, unverified upload or mutable URL is not completion."
+      },
+      {
+        "id": 3,
+        "action": "Define a successor evidence-locator/materialization contract in the registered upper-level owner and verification specifications. Bind frozen commit, archive digest, original manifest digest and member identities; distinguish raw originals from projections and authenticate source/issuer separately from shape checks. Preserve the historical verifier in the archived closure."
+      },
+      {
+        "id": 4,
+        "action": "Resolve the pinned external closure into a temporary verification workspace. Update current source/evidence references under the successor contract; preserve the original 291-path layout inside the archive. Only after readback and consumer validation may prohibited active-tree copies be retired. Do not rewrite old manifests or logs to describe a run that never occurred."
+      },
+      {
+        "id": 5,
+        "action": "Run the unchanged forbidden-path policy against the migrated candidate, successor locator/materialization checks, original-member identity checks and required qualification gates. Publish actual new candidate-bound results; retain this baseline failure historically. Remain open until these conditions are met."
+      }
+    ],
+    "forbidden_shortcuts": [
+      "classifier shape/location exception",
+      "allowlist or canonicalPaths exemption",
+      "editing frozen raw bytes",
+      "replacing historical manifest identities",
+      "claiming docs pass from native Rust success",
+      "claiming migration complete before external readback"
+    ]
+  }
+}

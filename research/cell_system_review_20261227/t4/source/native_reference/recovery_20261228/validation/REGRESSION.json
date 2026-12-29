@@ -1,0 +1,60 @@
+{
+  "checked_files": {
+    "../SOURCE_LOCK.json": "fb8cea776573099c62637b3a7350159ab8ebb8fbce4a7ad756a91045d140575d",
+    "kernel.hiaasm": "e18fc0e6fd7a068e556eed8a10db67a82705880eb37b2671d4d13ffc3f85fa27",
+    "recovery_20261228/UPSTREAM_ARTIFACTS.json": "af72b77b2f5b7fc894451a51a9dad7daddc6b14f3543303c4530fdc84f036364",
+    "recovery_20261228/UPSTREAM_PROTOCOL.json": "caa538fc91d1ebda7b71c9f07adb3e817a2027d0b435b2cb2cbaf950e3c3b68f",
+    "recovery_20261228/UPSTREAM_WORKLOAD.json": "9d0fa86e38178817b6b62e31f30ee16970f90dc3a1cf4a470fcaa4886980b780"
+  },
+  "exact_native_returns": 10337,
+  "expected_native_traps": 126,
+  "finished_utc": "2026-12-29T01:45:37.810096+00:00",
+  "frozen_protocol_and_workload_byte_identical": true,
+  "historical_source_lock_modified": false,
+  "invocations": [
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "/tmp/hepta-cell-rsi-6b832395c6d8/research/cell_system_review_20261227/t4/source/native_reference/prepare.py",
+        "--out",
+        "research/cell_system_review_20261227/t4/source/native_reference/recovery_20261228/validation/frozen"
+      ],
+      "returncode": 0,
+      "stderr": "stage_0_stderr.txt",
+      "stdout": "stage_0_stdout.txt",
+      "timeout_seconds": 15,
+      "wall_seconds": 0.13622375299928535
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "/tmp/hepta-cell-rsi-6b832395c6d8/research/cell_system_review_20261227/t4/source/native_reference/qualify_native.py",
+        "--image",
+        "/tmp/hepta-cell-rsi-6b832395c6d8/research/cell_system_review_20261227/t4/source/native_reference/program.elf",
+        "--expected-sha256",
+        "89f1f72ae942c163dc481579fb56ccaf75512ae69a81641d7c512f514d27f099",
+        "--workload",
+        "research/cell_system_review_20261227/t4/source/native_reference/recovery_20261228/validation/frozen/WORKLOAD.json",
+        "--out",
+        "research/cell_system_review_20261227/t4/source/native_reference/recovery_20261228/validation/NATIVE_QUALIFICATION.json"
+      ],
+      "returncode": 0,
+      "stderr": "stage_1_stderr.txt",
+      "stdout": "stage_1_stdout.txt",
+      "timeout_seconds": 100,
+      "wall_seconds": 2.367643898998722
+    }
+  ],
+  "native_code_executed": true,
+  "native_image_rebuilt": false,
+  "native_mismatches": 0,
+  "original_source_lock_members_verified": 14,
+  "runner_sha256": "9c4c6a41233aa2288a029eec3c00ea0a43f722961b7df5ab714d2412ba3883cf",
+  "schema": "hepta.cell.T4.native-reference-recovery-regression.v1",
+  "started_utc": "2026-12-29T01:45:35.304929+00:00",
+  "status": "passed",
+  "upstream_commit": "ba07f07097de1d64331057398fdab0dce1e9a08f",
+  "wall_seconds": 2.505173110999749
+}
