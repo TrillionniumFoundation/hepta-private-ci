@@ -248,22 +248,31 @@ impl AgentdFixture {
         }
     }
 
-    async fn state(&self) -> Arc<AgentdState> {
+    async fn state(&self) -> (Arc<AgentdState>, Arc<CognitiveStore>) {
         let state =
             AgentdState::new(self.identity.clone(), self.registry.clone(), 16).expect("state");
         state.refresh_generation().expect("refresh running");
         let cognitive = CognitiveStore::open(&self.identity.layout)
             .await
             .expect("actual cognitive store");
+        let cognitive = Arc::new(cognitive);
         state
-            .attach_cognitive_store(Arc::new(cognitive))
+            .attach_cognitive_store(Arc::clone(&cognitive))
             .expect("attach critical store");
         state
             .mark_runtime_prerequisites_ready()
             .expect("freeze runtime prerequisites");
         state.mark_app_server_ready().expect("app ready");
         assert!(state.automation_admission_ready().expect("runtime ready"));
-        Arc::new(state)
+        (Arc::new(state), cognitive)
+    }
+
+    async fn close_state(state: Arc<AgentdState>, cognitive: Arc<CognitiveStore>) {
+        // The owner task must have joined. Dropping the pool alone does not wait for
+        // SQLite workers to finish before the next generation opens this directory.
+        drop(state);
+        let store = Arc::into_inner(cognitive).expect("all cognitive store users have exited");
+        store.close().await;
     }
 }
 
@@ -986,7 +995,7 @@ async fn agentd_lifetime_owner_submits_restarts_and_reconciles_idempotently() {
         topology_anchor_store,
     )
     .expect("runtime bootstrap");
-    let state = daemon.state().await;
+    let (state, cognitive) = daemon.state().await;
     let owner = crate::plasticity_runtime::compose_plasticity_runtime_v1(&state, Some(bootstrap))
         .expect("compose daemon plasticity owner");
     let cancellation = CancellationToken::new();
@@ -1022,7 +1031,7 @@ async fn agentd_lifetime_owner_submits_restarts_and_reconciles_idempotently() {
         .await
         .expect("owner task join")
         .expect("owner task shutdown");
-    drop(state);
+    AgentdFixture::close_state(state, cognitive).await;
 
     let recovered_ledger = DurableLedger::recover(
         existing_file(&files.ledger),
@@ -1046,7 +1055,7 @@ async fn agentd_lifetime_owner_submits_restarts_and_reconciles_idempotently() {
     )
     .expect("reopen acknowledged topology writer");
 
-    let restarted_state = daemon.state().await;
+    let (restarted_state, restarted_cognitive) = daemon.state().await;
     let restarted_bootstrap = PlasticityRuntimeBootstrapV1::new(
         8,
         sources.artifacts.clone(),
@@ -1102,7 +1111,7 @@ async fn agentd_lifetime_owner_submits_restarts_and_reconciles_idempotently() {
         .await
         .expect("restart task join")
         .expect("restart task shutdown");
-    drop(restarted_state);
+    AgentdFixture::close_state(restarted_state, restarted_cognitive).await;
 
     let (reconciled, _anchor_store): (
         codex_hepta_intelligence::AnchoredPlasticityWriterV1,

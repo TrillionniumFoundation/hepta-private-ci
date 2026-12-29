@@ -18,6 +18,7 @@ use codex_hepta_fleet::WorkspaceBinding;
 use codex_hepta_infer_worker_host::native_app_server::*;
 use codex_hepta_learning_ledger::LearningEvidenceRoleV1;
 use codex_hepta_learning_ledger::LedgerRecord;
+use codex_hepta_learning_ledger::LedgerWriter;
 use codex_hepta_learning_ledger::decision_signing_payload_v2;
 use codex_hepta_memory::*;
 use codex_hepta_paths::HeptaFleetRoot;
@@ -44,8 +45,26 @@ pub(super) struct DriverHost {
     issuer: tokio::task::JoinHandle<TestResult<()>>,
 }
 
-impl DriverHost {
-    pub async fn start(base_url: &str) -> TestResult<Self> {
+// Starting a local daemon does not itself require a new learning Decision.
+// Preserve the existing capture path via DriverHost::start below.
+pub(super) struct ReadyHost {
+    root: tempfile::TempDir,
+    identity: AgentdIdentity,
+    pub handle: SharedTerminalRuntimeHandleV1,
+    pub signing: Arc<Signing>,
+    pub policy: Sha256Digest,
+    pub driver: AppServerModelDriver,
+    registry: FleetRegistry,
+    pub runtime: tokio::task::JoinHandle<Result<(), AgentdError>>,
+    pub issuer: tokio::task::JoinHandle<TestResult<()>>,
+}
+
+impl ReadyHost {
+    pub async fn launch(
+        base_url: &str,
+        claims: u8,
+        open: impl FnOnce(&Path, u64) -> TestResult<(LedgerWriter, Signing, Option<Sha256Digest>)>,
+    ) -> TestResult<Self> {
         // The Observer requires protected socket ancestry even under a
         // group-writable umask.
         let mut fixture = tempfile::Builder::new();
@@ -129,11 +148,7 @@ impl DriverHost {
         )?;
         let identity = config.identity().clone();
         let now = owners::now_ms()?;
-        let (writer, signing) = owners::learning(
-            &canonical.join("learning"),
-            owners::WitnessMode::Writable,
-            now,
-        )?;
+        let (writer, signing, prior) = open(&canonical.join("learning"), now)?;
         let learning = Arc::new(IntuitionPolicyLearningSink::new(writer));
         let signing = Arc::new(signing);
         let policy_host = Arc::new(AgentdIntuitionPolicyHostV1::new_product(
@@ -186,7 +201,10 @@ impl DriverHost {
         let config = config
             .with_intuition_policy_host(policy_host)?
             .with_shared_terminal_runtime(bootstrap)?;
-        let policy = seed_replay(&source, &consumer).await?;
+        let policy = match prior {
+            Some(policy) => policy,
+            None => seed_replay(&source, &consumer).await?,
+        };
         let executable = if let Some(path) = std::env::var_os("HEPTA_COGNITIVE_TEST_CODEX_EXE") {
             std::path::PathBuf::from(path)
         } else if codex_utils_cargo_bin::runfiles_available() {
@@ -243,7 +261,7 @@ impl DriverHost {
         })
         .await??;
         let (authorizer, issuer) =
-            effect::start(&canonical.join("effect"), agent.clone().to_string(), 2).await?;
+            effect::start(&canonical.join("effect"), agent.clone().to_string(), claims).await?;
         let driver = AppServerModelDriver::new(NativeWorkerConfig {
             agentd_socket: identity.control_socket.clone(),
             agent_id: agent,
@@ -252,9 +270,34 @@ impl DriverHost {
             timeout: Duration::from_secs(20),
         })?
         .with_turn_start_authorizer(Arc::new(authorizer));
+        Ok(Self {
+            root,
+            identity,
+            handle,
+            signing,
+            policy,
+            driver,
+            registry,
+            runtime,
+            issuer,
+        })
+    }
+
+    pub async fn admit_first(self) -> TestResult<DriverHost> {
+        let Self {
+            root,
+            identity,
+            handle,
+            signing,
+            policy,
+            driver,
+            registry,
+            runtime,
+            issuer,
+        } = self;
         let (original, intelligence) =
             admit(&handle, &signing, &identity, &registry, "capture-first").await?;
-        Ok(Self {
+        Ok(DriverHost {
             root,
             identity,
             handle,
@@ -267,6 +310,22 @@ impl DriverHost {
             runtime,
             issuer,
         })
+    }
+}
+
+impl DriverHost {
+    pub async fn start(base_url: &str) -> TestResult<Self> {
+        Box::pin(ReadyHost::launch(
+            base_url,
+            /*claims*/ 2,
+            |path, now| {
+                let (writer, signing) = owners::learning(path, owners::WitnessMode::Writable, now)?;
+                Ok((writer, signing, None))
+            },
+        ))
+        .await?
+        .admit_first()
+        .await
     }
 
     pub async fn admit_next(&mut self) -> TestResult<()> {
