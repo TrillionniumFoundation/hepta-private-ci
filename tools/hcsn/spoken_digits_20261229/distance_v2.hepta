@@ -1,0 +1,45 @@
+hia-asm.v1 hepta.hia.program.v9 spoken_digits
+fn squared_distance(q:readbuf,proto:readbuf,dst:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(q:readbuf,proto:readbuf,dst:mutbuf)
+  goal:usize = const() {"value":2048}
+  nq:usize = buffer.len(q)
+  np:usize = buffer.len(proto)
+  goodq:bool = compare.eq(nq,goal)
+  goodp:bool = compare.eq(np,goal)
+  nd:usize = buffer.len(dst)
+  outlen:usize = const() {"value":8}
+  goodd:bool = compare.eq(nd,outlen)
+  ok1:bool = bool.and(goodq,goodp)
+  ok:bool = bool.and(ok1,goodd)
+  start:usize = const() {"value":0}
+  zero:u64 = const() {"value":0}
+  branch ok row(q,proto,start,zero,dst) bad()
+block row(feat:readbuf,weight:readbuf,i:usize,total:u64,acc:mutbuf)
+  stride:usize = const() {"value":8}
+  endat:usize = const() {"value":2048}
+  next:usize = int.add.checked(i,stride)
+  x:u64 = buffer.load.u64.le(feat,i)
+  y:u64 = buffer.load.u64.le(weight,i)
+  max:u64 = const() {"value":12582912}
+  xb:bool = compare.le(x,max)
+  yb:bool = compare.le(y,max)
+  bound:bool = bool.and(xb,yb)
+  branch bound add(feat,weight,next,total,x,y,endat,acc) bad()
+block add(a:readbuf,b:readbuf,j:usize,t:u64,u:u64,v:u64,finish:usize,r:mutbuf)
+  greater:bool = compare.lt(v,u)
+  high:u64 = select(greater,u,v)
+  low:u64 = select(greater,v,u)
+  gap:u64 = int.sub.checked(high,low)
+  cost:u64 = int.mul.checked(gap,gap)
+  total2:u64 = int.add.checked(t,cost)
+  more:bool = compare.lt(j,finish)
+  branch more row(a,b,j,total2,r) done(total2,r)
+block done(result:u64,d:mutbuf)
+  off:usize = const() {"value":0}
+  _ = buffer.store.u64.le(d,off,result)
+  success:u32 = const() {"value":0}
+  ret(success)
+block bad()
+  invalid:u32 = const() {"value":1}
+  ret(invalid)
+end
