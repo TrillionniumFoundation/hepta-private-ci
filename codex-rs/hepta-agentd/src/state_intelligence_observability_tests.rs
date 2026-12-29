@@ -3,7 +3,26 @@ use pretty_assertions::assert_eq;
 
 #[tokio::test]
 async fn actual_control_cancel_and_bulk_drain_update_tracked_receipts() {
-    let (root, _registry, state) = super::super::isolation_tests::fixture().expect("State fixture");
+    let (root, _registry, state) =
+        super::super::isolation_tests::fixture_before_app_server_ready().expect("State fixture");
+    assert!(
+        !state
+            .automation_admission_ready()
+            .expect("closed admission")
+    );
+    let cognitive = CognitiveStore::open(&state.identity.layout)
+        .await
+        .expect("cognitive owner");
+    state
+        .attach_cognitive_store(Arc::new(cognitive))
+        .expect("attach cognitive owner");
+    state
+        .mark_runtime_prerequisites_ready()
+        .expect("owner prerequisites");
+    state
+        .mark_app_server_ready()
+        .expect("ready after owner initialization");
+    assert!(state.automation_admission_ready().expect("ready admission"));
     let signer = ed25519_dalek::SigningKey::from_bytes(&[41; 32]);
     let runner = Arc::new(
         crate::intelligence_authority_test_support::fixture_runner(

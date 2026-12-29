@@ -124,12 +124,20 @@ fn cold_reopen_keeps_sub_q24_state_and_matches_an_uninterrupted_owner() {
     assert!(state.trace_q61()[0] > 0);
     assert_ne!(state.trace_q61()[0] % (1_i128 << 37), 0);
     assert_eq!(state.trace_q24().collect::<Vec<_>>(), vec![0, 0]);
-    let bytes = checked(std::fs::read(restarted.0.join(JOURNAL_FILE)));
+    let bytes = if cfg!(windows) {
+        checked(crate::journal_lock::snapshot_bytes(&mut right.file))
+    } else {
+        checked(std::fs::read(restarted.0.join(JOURNAL_FILE)))
+    };
     drop(right);
     let mut right = checked(open_typed(&restarted, definition.clone()));
     assert_eq!(checked(right.snapshot(&scope("run1"))), saved);
     assert_eq!(
-        checked(std::fs::read(restarted.0.join(JOURNAL_FILE))),
+        if cfg!(windows) {
+            checked(crate::journal_lock::snapshot_bytes(&mut right.file))
+        } else {
+            checked(std::fs::read(restarted.0.join(JOURNAL_FILE)))
+        },
         bytes
     );
     assert_eq!(

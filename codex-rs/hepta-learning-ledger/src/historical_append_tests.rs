@@ -209,12 +209,22 @@ fn append_episode(writer: &mut LedgerWriter) -> Episode {
 }
 
 fn reopen(fixture: &Fixture, readonly_witness: bool) -> LedgerWriter {
-    let file = if readonly_witness {
+    // Windows requires write access for the recovery sync. Refuse later witness
+    // writes through the existing fault injection after that real recovery.
+    let file = if readonly_witness && cfg!(not(windows)) {
         must(File::open(fixture.root.join("witness")))
     } else {
         fixture.file("witness")
     };
     let witness = must(LedgerWitnessStore::recover(file, binding()));
+    #[cfg(windows)]
+    let witness = {
+        let mut witness = witness;
+        if readonly_witness {
+            witness.fail_next_advance_write_for_test();
+        }
+        witness
+    };
     let frontier = must(witness.frontier());
     let ledger = must(DurableLedger::recover(
         fixture.file("ledger"),

@@ -185,7 +185,9 @@ fn loaded_process_predicts_only_the_host_pinned_candidate() {
             .value
             .raw();
         assert_eq!(actual, expected);
-        println!("tabular-observation:{}:{actual}", std::process::id());
+        // The single-threaded libtest harness writes its status prefix without a newline.
+        // Keep this observation on a separate line for the parent process to read.
+        println!("\ntabular-observation:{}:{actual}", std::process::id());
     } else {
         actual_fit_serializes_and_predicts_with_no_mutable_loaded_surface();
     }

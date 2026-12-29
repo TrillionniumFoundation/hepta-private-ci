@@ -91,7 +91,7 @@ pub(super) fn fixture() -> anyhow::Result<(tempfile::TempDir, FleetRegistry, Age
     Ok(fixture)
 }
 
-fn fixture_before_app_server_ready()
+pub(super) fn fixture_before_app_server_ready()
 -> anyhow::Result<(tempfile::TempDir, FleetRegistry, AgentdState)> {
     let (temp, registry, state) = starting_fixture()?;
     registry.compare_and_transition(
