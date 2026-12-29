@@ -1,0 +1,40 @@
+{
+  "H": 0,
+  "action_contract_identity": null,
+  "actual_data_identity": null,
+  "actual_output_assessor_identity": null,
+  "bounds": {
+    "confidence_failure_probability": null,
+    "epsilon_STOP": null,
+    "epsilon_cost_rate": null,
+    "epsilon_law_TV": null,
+    "epsilon_representation": null,
+    "epsilon_rhs": null
+  },
+  "calibration_semantics": {
+    "fixed_sample_and_action_coverage_contract": null,
+    "full_joint_law_required": true,
+    "law_may_not_be_freely_optimized_for_predicted_NDU": true,
+    "missing_cell_policy": "uncovered or TV<=1, never zero error",
+    "score_scope": "population or explicitly proved simultaneous confidence bound; sample averages alone are not certification",
+    "truth_from_actual_events": true
+  },
+  "candidate_or_numeric_entries": 0,
+  "clock_and_driver_identity": null,
+  "common_value_domain": {
+    "lower": "-B",
+    "monotonicity_proof_identity": null,
+    "self_mapping_or_policy_domain_proof_identity": null,
+    "upper": "0"
+  },
+  "continuation_accounting": "epsilon_representation excludes recursively propagated E_next; avoid double counting",
+  "deployable": false,
+  "encoder_version_identity": null,
+  "fixed_cost_tariff_identity": null,
+  "gradient_scope": "value bounds do not imply gradient bounds; physical decoder/assessor chain required",
+  "predictive_law_version_identity": null,
+  "public_partition_identity": null,
+  "schema": "ndu.external-calibration.contract-template.v1",
+  "status": "UNBOUND_SOURCE_ONLY",
+  "world_event_joint_support_identity": null
+}

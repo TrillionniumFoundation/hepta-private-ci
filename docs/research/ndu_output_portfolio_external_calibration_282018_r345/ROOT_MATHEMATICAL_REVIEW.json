@@ -1,0 +1,37 @@
+{
+  "schema": "ndu.external-calibration.root-mathematical-review.v1",
+  "reviewer": "/root",
+  "source": {
+    "blob": "10a803de051cfcd32b9f212d48da042b695e56f2",
+    "bytes": 58325,
+    "sha256": "d81d14d301d42a26ec1c0c5d092b8db034fb041b4f6456913bba859533d0f38f"
+  },
+  "full_main_proof_read": true,
+  "source_members_verified": 6,
+  "accepted_propositions": [
+    "Bounded expectation TV constant B.",
+    "Variance TV constant B^2 via minimization over the common interval.",
+    "Moment risk TV constant B+beta*B^2/2; sharp unrestricted-boundary two-atom limit; no extra dt factor.",
+    "Continuation perturbation requires nonnegative normalized marginals throughout the common line segment.",
+    "Per-action inverse-bound propagation with fixed dt/driver, then contraction value and transferred-policy bounds.",
+    "Population proper-score implications and a separately proved fixed-cell/action iid coordinate-union confidence bound."
+  ],
+  "key_scope": [
+    "Full joint law on the same event meanings; marginal calibration alone is insufficient.",
+    "Root/policy must preserve common admissible value domain, legal actions, STOP, actual clock and costs.",
+    "Cost-rate term uses the same fixed dt. A random stage cost must remain in the corresponding joint atom payoff/common value-domain analysis; replacing it by its mean is not licensed by this bound.",
+    "Continuation error counted once; changing dt/beta/rho/lambda is not covered by the displayed same-driver formula.",
+    "Law tensor gradient must stop across shared trunk unless legitimate physical dependence is separately proved.",
+    "Value-error bounds do not imply gradient bounds or a new external holdout."
+  ],
+  "actual_calibration": {
+    "epsilon_law_TV": null,
+    "epsilon_representation": null,
+    "epsilon_cost_rate": null,
+    "epsilon_rhs": null,
+    "deployable": false
+  },
+  "editorial_only": "Readable proof uses Chinese 误差界 in place of 证书; the exact original source remains preserved in full.",
+  "new_numerical_entries": 0,
+  "new_training_calls": 0
+}
