@@ -1,0 +1,434 @@
+{
+ "170": {
+  "binary": "trnm_data_availability-977febcec44511c8",
+  "binary_sha256": "012f43a7a5787a180275537b09a41b2e91fe2a2cd374108f908ffeca47ba7117",
+  "blob": "163f7665f7ec1216ed112eef6e81ec6889e5b652",
+  "calls": [
+   {
+    "bytes": 258,
+    "exit": 0,
+    "finished": "2026-12-29T05:03:24Z",
+    "index": 0,
+    "selector": "cell::version_retention::tests::shard_plan::capacity::capacity_expired_fifth_batch_reopens_and_resumes_verified_eight_chunk_groups",
+    "sha256": "36fffd4f144915e4a45b55617dea7054cf077fc8d63391e3cfb606a81d6380cd"
+   },
+   {
+    "bytes": 797,
+    "exit": 101,
+    "finished": "2026-12-29T05:03:34Z",
+    "index": 1,
+    "selector": "cell::version_retention::tests::shard_plan::capacity::capacity_expired_ninth_batch_reopens_and_resumes_partial_final_group",
+    "sha256": "821c52f7c8bb626c833e44f5145542a902bd32b5e18830fba05dbf57448872b6"
+   },
+   {
+    "bytes": 248,
+    "exit": 0,
+    "finished": "2026-12-29T05:03:34Z",
+    "index": 2,
+    "selector": "cell::version_retention::tests::shard_plan::capacity::capacity_batch_failure_reports_actual_quota_stage_and_durable_range",
+    "sha256": "8db2c000f4adc66f543c4480d57e266c8605d7ecbc39fbd306d099f7046a2062"
+   },
+   {
+    "bytes": 253,
+    "exit": 0,
+    "finished": "2026-12-29T05:03:35Z",
+    "index": 3,
+    "selector": "cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_batched_source_matches_direct_65_and_128_chunk_plans",
+    "sha256": "997cab45ea2ff240dff3353ba143ccce5c0e61c140a99b8ee8451df3123050e2"
+   },
+   {
+    "bytes": 263,
+    "exit": 0,
+    "finished": "2026-12-29T05:03:37Z",
+    "index": 4,
+    "selector": "cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_initial_128_profile_accepts_complete_65_and_128_chunk_catalogs",
+    "sha256": "6e6158a3b4aebcd4defecdf5697ee2f4d2eadf8f89502f6eb9871f54ebb53105"
+   },
+   {
+    "bytes": 247,
+    "exit": 0,
+    "finished": "2026-12-29T05:03:38Z",
+    "index": 5,
+    "selector": "cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_last_original_window_stays_atomic_after_reopen",
+    "sha256": "8e5e9faccce09a1959ce87e4bc48ce9e856ada92b6d84a87f9b54174e60abcb8"
+   },
+   {
+    "bytes": 251,
+    "exit": 0,
+    "finished": "2026-12-29T05:03:38Z",
+    "index": 6,
+    "selector": "cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_preserves_whole_words_at_window_quota_after_reopen",
+    "sha256": "ba8122c4789246f064a6119b458bed0c81e419afe9ee4956510c9c5c95f94c91"
+   }
+  ],
+  "capture": "length 7\nsealed 1876 d19cf07c60c2ddd7b1dfe1aa53c565ef88c6c8799552271816abf476a246623b 6501 45a7edafdc42611c8b647a0aa9d964122e4865195f635dc1598a564ba22eba46",
+  "checkpoints": [
+   "d24e368386b7adad3c1a445a640aa65316685761",
+   "21e94a87dacaf05de6322f712946ef5491bc95e0",
+   "21e94a87dacaf05de6322f712946ef5491bc95e0",
+   "21e94a87dacaf05de6322f712946ef5491bc95e0",
+   "21e94a87dacaf05de6322f712946ef5491bc95e0"
+  ],
+  "codes": [
+   0,
+   101,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "controller_sha256": "636dda83b4eda126471d44c8f4998e6a819b1356220a3b843208cc0d59982c7e",
+  "controls": [
+   "def lock():assert pin((s/'trillionnium/Cargo.lock').read_bytes())=='86aa87b12d7299990b368a0c07b1236bce99b1f43c5f58482c2adf0266f9a25e'",
+   "args=['--locked','--offline','--manifest-path','trillionnium/Cargo.toml','-p','trnm-data-availability']",
+   "lib=['cargo','test',*args,'--lib']",
+   "execute('build-'+label,lib+['--no-run'])",
+   "cmd=[str(path),case,'--exact','--nocapture','--test-threads=1']+(['--ignored']if '::capacity_expired_' in case or case.endswith('consumer_process_restart')else [])",
+   "names=[\"cell::version_retention::tests::shard_plan::capacity::capacity_batch_failure_reports_actual_quota_stage_and_durable_range\",\"cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_batched_source_matches_direct_65_and_128_chunk_plans\",\"cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_initial_128_profile_accepts_complete_65_and_128_chunk_catalogs\",\"cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_last_original_window_stays_atomic_after_reopen\",\"cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_preserves_whole_words_at_window_quota_after_reopen\"]",
+   "names=[n.removesuffix(': test')for n in roster if '::capacity_expired_' in n]+names",
+   "assert len(names)==7 and all(roster.count(n+': test')==1 for n in names)",
+   "codes=[original(label+'-test-'+str(i),x,n)for i,n in enumerate(names)]",
+   "execute(label+'-lint',['cargo','clippy',*args,'--lib','--tests','--','-D','warnings'])"
+  ],
+  "file_sha256": "93fc3adb71a312c0ddd5d6e58009b482825d42780e537f8bda8b51012a61dd87",
+  "final": "21e94a87dacaf05de6322f712946ef5491bc95e0",
+  "first_two": [
+   "cell::version_retention::tests::shard_plan::capacity::capacity_expired_fifth_batch_reopens_and_resumes_verified_eight_chunk_groups",
+   "cell::version_retention::tests::shard_plan::capacity::capacity_expired_ninth_batch_reopens_and_resumes_partial_final_group"
+  ],
+  "increment_sha256": "56fd740692c4987b3f59834e16a9c321e56a167fbd30100caf6142cdc87f203a",
+  "launcher_sha256": "4946129ba954571ab96e25070b92f7458ce19249805b694d1122d12430bdad90",
+  "outer_exit": 0,
+  "roster_sha256": "6d1f0cdc17d35c16b23cc12f00f49346ff70016161975b0b0383b7174b8ddbe1",
+  "roster_size": 1000,
+  "selected": 7,
+  "stages": {
+   "batches-dev": [
+    0,
+    183,
+    "f51ceac1fc2202accfb96597ce1ecf1f1760dabd384bb89da4fbcdb4d41ae750"
+   ],
+   "batches-format": [
+    0,
+    0,
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   ],
+   "batches-lint": [
+    0,
+    2265,
+    "1ac32b289596514a87edf15a4f7a738a2103d5428994e18799fc1f8bcc1f7296"
+   ],
+   "batches-rustfmt": [
+    0,
+    0,
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   ],
+   "build-batches": [
+    0,
+    3313,
+    "8aa2957f7b8ca3559d2cc6ab94dc29d7ca67280ac7166164420698d87ac0d0ef"
+   ],
+   "staged-batches": [
+    0,
+    186,
+    "f3a2fd17c8632ed3aee1565d80de6fc4b6a9faf5d8dd76bd05d33e8fa4dada80"
+   ]
+  },
+  "state": "succeeded",
+  "terminal": 101,
+  "tree": "21e94a87dacaf05de6322f712946ef5491bc95e0",
+  "worker_sha256": "8889b5e06d688d7ef4c031ebad14208c8c3ea5c9a8429b7b83229d830d44ae3e"
+ },
+ "174": {
+  "binary": "trnm_data_availability-977febcec44511c8",
+  "binary_sha256": "4eb34fca9a8cffdc6cf4f5fdc3cca1829e7836e2409e26b7269149ffe0f7c6e7",
+  "blob": "6899a9bf44328a971154947e39dd779c25a0c81e",
+  "calls": [
+   {
+    "bytes": 258,
+    "exit": 0,
+    "finished": "2026-12-29T05:05:49Z",
+    "index": 0,
+    "selector": "cell::version_retention::tests::shard_plan::capacity::capacity_expired_fifth_batch_reopens_and_resumes_verified_eight_chunk_groups",
+    "sha256": "715d9d79cd993ef2b51d2a5ff424c9ed14c0e0470f4d39069486e4cb4c594217"
+   },
+   {
+    "bytes": 250,
+    "exit": 0,
+    "finished": "2026-12-29T05:05:59Z",
+    "index": 1,
+    "selector": "cell::version_retention::tests::shard_plan::capacity::capacity_expired_ninth_batch_reopens_and_resumes_partial_final_group",
+    "sha256": "26870bdb455168c9f1dadadd614fe2f8d0b09fe6b72d42e20411e44965e91b7d"
+   },
+   {
+    "bytes": 248,
+    "exit": 0,
+    "finished": "2026-12-29T05:05:59Z",
+    "index": 2,
+    "selector": "cell::version_retention::tests::shard_plan::capacity::capacity_batch_failure_reports_actual_quota_stage_and_durable_range",
+    "sha256": "8db2c000f4adc66f543c4480d57e266c8605d7ecbc39fbd306d099f7046a2062"
+   },
+   {
+    "bytes": 253,
+    "exit": 0,
+    "finished": "2026-12-29T05:06:01Z",
+    "index": 3,
+    "selector": "cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_batched_source_matches_direct_65_and_128_chunk_plans",
+    "sha256": "d8c94783d8b555cd77eddd6562c327230008fd6e735a9d0f2783f145721d6c99"
+   },
+   {
+    "bytes": 263,
+    "exit": 0,
+    "finished": "2026-12-29T05:06:02Z",
+    "index": 4,
+    "selector": "cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_initial_128_profile_accepts_complete_65_and_128_chunk_catalogs",
+    "sha256": "18b3c0ec9862c51bf95ea679435ca94d09537fc7b0986442ad66808a0d2c87f5"
+   },
+   {
+    "bytes": 247,
+    "exit": 0,
+    "finished": "2026-12-29T05:06:03Z",
+    "index": 5,
+    "selector": "cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_last_original_window_stays_atomic_after_reopen",
+    "sha256": "d7a1df05c984d31e8a95f6101f1e0a179ecee8b14be6ad8233bf495c91e0206f"
+   },
+   {
+    "bytes": 251,
+    "exit": 0,
+    "finished": "2026-12-29T05:06:03Z",
+    "index": 6,
+    "selector": "cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_preserves_whole_words_at_window_quota_after_reopen",
+    "sha256": "8e9f180c81e7c4d14c063141a5fbde26a702a7d2b222d5a012f19e5f89a747c0"
+   }
+  ],
+  "capture": "length 7\nsealed 1556 411a2adde05e48376a19ef81271217804a6452f8fede1be8e7e16dbe08c3ccae 5943 e673353b319bd65b1d147ef3235ce88d21a55866ee7f7e0a7c158b4f14fade4d",
+  "checkpoints": [
+   "d24e368386b7adad3c1a445a640aa65316685761",
+   "573c14646c086c0c1eae169bc01ffb5ffc0a5ff0",
+   "573c14646c086c0c1eae169bc01ffb5ffc0a5ff0",
+   "573c14646c086c0c1eae169bc01ffb5ffc0a5ff0",
+   "573c14646c086c0c1eae169bc01ffb5ffc0a5ff0"
+  ],
+  "codes": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "controller_sha256": "e838bea899e2f68da1d57d1a6b6c7fd528a9c24e37b9ef0b8e47d44b1860936f",
+  "controls": [
+   "def lock():assert pin((s/'trillionnium/Cargo.lock').read_bytes())=='86aa87b12d7299990b368a0c07b1236bce99b1f43c5f58482c2adf0266f9a25e'",
+   "args=['--locked','--offline','--manifest-path','trillionnium/Cargo.toml','-p','trnm-data-availability']",
+   "lib=['cargo','test',*args,'--lib']",
+   "execute('build-'+label,lib+['--no-run'])",
+   "cmd=[str(path),case,'--exact','--nocapture','--test-threads=1']+(['--ignored']if '::capacity_expired_' in case or case.endswith('consumer_process_restart')else [])",
+   "names=[\"cell::version_retention::tests::shard_plan::capacity::capacity_batch_failure_reports_actual_quota_stage_and_durable_range\",\"cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_batched_source_matches_direct_65_and_128_chunk_plans\",\"cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_initial_128_profile_accepts_complete_65_and_128_chunk_catalogs\",\"cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_last_original_window_stays_atomic_after_reopen\",\"cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_preserves_whole_words_at_window_quota_after_reopen\"]",
+   "names=[n.removesuffix(': test')for n in roster if '::capacity_expired_' in n]+names",
+   "assert len(names)==7 and all(roster.count(n+': test')==1 for n in names)",
+   "codes=[original(label+'-test-'+str(i),x,n)for i,n in enumerate(names)]",
+   "execute(label+'-lint',['cargo','clippy',*args,'--lib','--tests','--','-D','warnings'])"
+  ],
+  "file_sha256": "44a40aec9d1afcd37d23f67fbdb93bfbbdc5408b8efbfc6624905dc5b072f5b6",
+  "final": "573c14646c086c0c1eae169bc01ffb5ffc0a5ff0",
+  "first_two": [
+   "cell::version_retention::tests::shard_plan::capacity::capacity_expired_fifth_batch_reopens_and_resumes_verified_eight_chunk_groups",
+   "cell::version_retention::tests::shard_plan::capacity::capacity_expired_ninth_batch_reopens_and_resumes_partial_final_group"
+  ],
+  "increment_sha256": "aa6d210024a7445c938931b8bc40db8863fb70be14674b98f5c9cdc7eaad99f1",
+  "launcher_sha256": "9a1e817a83a5ac584c9620d0c28b5c4e1403edba75b517d47d485d76ada46892",
+  "outer_exit": 0,
+  "roster_sha256": "6d1f0cdc17d35c16b23cc12f00f49346ff70016161975b0b0383b7174b8ddbe1",
+  "roster_size": 1000,
+  "selected": 7,
+  "stages": {
+   "batches-dev": [
+    0,
+    183,
+    "f51ceac1fc2202accfb96597ce1ecf1f1760dabd384bb89da4fbcdb4d41ae750"
+   ],
+   "batches-format": [
+    0,
+    0,
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   ],
+   "batches-lint": [
+    0,
+    2265,
+    "8e654998d62ad325ab88d831196720cf8bc85aeba7cffdfaa25d8c43aa281a90"
+   ],
+   "batches-rustfmt": [
+    0,
+    0,
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   ],
+   "build-batches": [
+    0,
+    3313,
+    "9d68e9b8175ccd4ebee8ae614823bea8d1c654410cf6213e9c474ec835a9e1bc"
+   ],
+   "staged-batches": [
+    0,
+    186,
+    "f3a2fd17c8632ed3aee1565d80de6fc4b6a9faf5d8dd76bd05d33e8fa4dada80"
+   ]
+  },
+  "state": "succeeded",
+  "terminal": 0,
+  "tree": "573c14646c086c0c1eae169bc01ffb5ffc0a5ff0",
+  "worker_sha256": "c4abfb8ce9ec683a10cff71e3cfe6328c098f315622669ca062edcdf6b0c1886"
+ },
+ "176": {
+  "binary": "trnm_data_availability-977febcec44511c8",
+  "binary_sha256": "9815f8beb640d4d427c263315139b29f1ad43b8870e064580e2d1043df6535fa",
+  "blob": "1f51a64ec235ec4334cac4b419d911b83ee66357",
+  "calls": [
+   {
+    "bytes": 261,
+    "exit": 0,
+    "finished": "2026-12-29T05:09:59Z",
+    "index": 0,
+    "selector": "cell::version_retention::tests::shard_plan::capacity::capacity_reader_blocks_ninth_batch_then_reopens_and_resumes_partial_final_group",
+    "sha256": "ade989b31594ea1e6b578ca9aa1ac797dbe766f6ea8471c1906ae3b5737256e9"
+   },
+   {
+    "bytes": 259,
+    "exit": 0,
+    "finished": "2026-12-29T05:10:09Z",
+    "index": 1,
+    "selector": "cell::version_retention::tests::shard_plan::capacity::capacity_expired_fifth_batch_reopens_and_resumes_verified_eight_chunk_groups",
+    "sha256": "64395bb9ec4065be42cf8b56e4738020688121b03092d60e5f227c23f4426a9a"
+   },
+   {
+    "bytes": 251,
+    "exit": 0,
+    "finished": "2026-12-29T05:10:21Z",
+    "index": 2,
+    "selector": "cell::version_retention::tests::shard_plan::capacity::capacity_expired_ninth_batch_reopens_and_resumes_partial_final_group",
+    "sha256": "3ed484d24db0fd51a6b79591f7944ceea9604cec30abf0d51d040b55b9419304"
+   },
+   {
+    "bytes": 249,
+    "exit": 0,
+    "finished": "2026-12-29T05:10:22Z",
+    "index": 3,
+    "selector": "cell::version_retention::tests::shard_plan::capacity::capacity_batch_failure_reports_actual_quota_stage_and_durable_range",
+    "sha256": "1f4b9b517f92ad06dbdf452b790c36b6ba81b282f54af6ea46fd5b58c947f37d"
+   },
+   {
+    "bytes": 254,
+    "exit": 0,
+    "finished": "2026-12-29T05:10:25Z",
+    "index": 4,
+    "selector": "cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_batched_source_matches_direct_65_and_128_chunk_plans",
+    "sha256": "8e2bf8b357ac737b10a8d3763592bc6eaf5f5dcfe912a17a15b417c2e4b0ea70"
+   },
+   {
+    "bytes": 264,
+    "exit": 0,
+    "finished": "2026-12-29T05:10:32Z",
+    "index": 5,
+    "selector": "cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_initial_128_profile_accepts_complete_65_and_128_chunk_catalogs",
+    "sha256": "77c956b8e8471513f0373a96f1257848406508dcd046e5c4177ea94458ae9c5d"
+   },
+   {
+    "bytes": 248,
+    "exit": 0,
+    "finished": "2026-12-29T05:10:33Z",
+    "index": 6,
+    "selector": "cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_last_original_window_stays_atomic_after_reopen",
+    "sha256": "b4c1d9cc641493f70fdaa10a65adc34aa2b42de55e26ca888cff383f7c1969a6"
+   },
+   {
+    "bytes": 252,
+    "exit": 0,
+    "finished": "2026-12-29T05:10:33Z",
+    "index": 7,
+    "selector": "cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_preserves_whole_words_at_window_quota_after_reopen",
+    "sha256": "80bb1e979e76ce88bba01662ff4aa0fbd1bf76eda6388b8ce9c8c5d653451a77"
+   }
+  ],
+  "capture": "length 8\nsealed 1692 e152ee3cfcb41829947c15713108d6064bbd6e0059616d6a4784368d3e0ef543 6796 6f6599bccefa62cb92e9a4cb0706bb03211af7a4e6ba8108683039309d45b5eb",
+  "checkpoints": [
+   "573c14646c086c0c1eae169bc01ffb5ffc0a5ff0",
+   "bfe65a15dbffd956c818c689b3d6ba99cdd0276f",
+   "bfe65a15dbffd956c818c689b3d6ba99cdd0276f",
+   "bfe65a15dbffd956c818c689b3d6ba99cdd0276f",
+   "bfe65a15dbffd956c818c689b3d6ba99cdd0276f"
+  ],
+  "codes": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "controller_sha256": "2c74ba397e4814b27115227b1d6ed1a312de3c37aed67bc8f28ce9c4e6c161f0",
+  "controls": [
+   "def lock():assert pin((s/'trillionnium/Cargo.lock').read_bytes())=='86aa87b12d7299990b368a0c07b1236bce99b1f43c5f58482c2adf0266f9a25e'",
+   "args=['--locked','--offline','--manifest-path','trillionnium/Cargo.toml','-p','trnm-data-availability']",
+   "lib=['cargo','test',*args,'--lib']",
+   "execute('build-'+label,lib+['--no-run'])",
+   "cmd=[str(path),case,'--exact','--nocapture','--test-threads=1']+(['--ignored']if '::capacity_expired_' in case or case.endswith('consumer_process_restart')else [])",
+   "names=[\"cell::version_retention::tests::shard_plan::capacity::capacity_batch_failure_reports_actual_quota_stage_and_durable_range\",\"cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_batched_source_matches_direct_65_and_128_chunk_plans\",\"cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_initial_128_profile_accepts_complete_65_and_128_chunk_catalogs\",\"cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_last_original_window_stays_atomic_after_reopen\",\"cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_preserves_whole_words_at_window_quota_after_reopen\"]",
+   "names=[\"cell::version_retention::tests::shard_plan::capacity::capacity_reader_blocks_ninth_batch_then_reopens_and_resumes_partial_final_group\"]+[n.removesuffix(': test')for n in roster if '::capacity_expired_' in n]+names",
+   "assert len(names)==8 and all(roster.count(n+': test')==1 for n in names)",
+   "codes=[original(label+'-test-'+str(i),x,n)for i,n in enumerate(names)]",
+   "execute(label+'-lint',['cargo','clippy',*args,'--lib','--tests','--','-D','warnings'])"
+  ],
+  "file_sha256": "3fd24b7f374d2a0f270ec075efade065352169dc9cbf7a8ac18e99bff886618b",
+  "final": "bfe65a15dbffd956c818c689b3d6ba99cdd0276f",
+  "first_two": [
+   "cell::version_retention::tests::shard_plan::capacity::capacity_reader_blocks_ninth_batch_then_reopens_and_resumes_partial_final_group",
+   "cell::version_retention::tests::shard_plan::capacity::capacity_expired_fifth_batch_reopens_and_resumes_verified_eight_chunk_groups"
+  ],
+  "increment_sha256": "809083810f11cc998b687430264fa7f3ddc7d8a1ce4a6859c278a556ef194f2d",
+  "launcher_sha256": "171d8cfc34dfdeb626b99802ac269317b6f640bceba2f60b6870768286bc8582",
+  "outer_exit": 0,
+  "roster_sha256": "0085391e80f6bac403dda7ebf84a59274adbd967e3c3532c0d50a27d47e6b214",
+  "roster_size": 1001,
+  "selected": 8,
+  "stages": {
+   "batches-dev": [
+    0,
+    183,
+    "f51ceac1fc2202accfb96597ce1ecf1f1760dabd384bb89da4fbcdb4d41ae750"
+   ],
+   "batches-format": [
+    0,
+    0,
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   ],
+   "batches-lint": [
+    0,
+    2259,
+    "8365698294da4c901123a9b6e5a003672a4eddd8b84760399927efb3693eff95"
+   ],
+   "batches-rustfmt": [
+    0,
+    0,
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   ],
+   "build-batches": [
+    0,
+    3305,
+    "4d7d13caf38e2d3d1db09c0e3037771d3866fb8413d5dbacae4b5e0d030a6dae"
+   ],
+   "staged-batches": [
+    0,
+    186,
+    "f3a2fd17c8632ed3aee1565d80de6fc4b6a9faf5d8dd76bd05d33e8fa4dada80"
+   ]
+  },
+  "state": "succeeded",
+  "terminal": 0,
+  "tree": "bfe65a15dbffd956c818c689b3d6ba99cdd0276f",
+  "worker_sha256": "b68b8f63f4aed5131e6d8f1dbb3097829e798e5acbff4f365e4c75820708cd35"
+ }
+}
