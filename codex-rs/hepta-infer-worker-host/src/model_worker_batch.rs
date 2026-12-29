@@ -304,6 +304,7 @@ mod tests {
     use super::super::ResourceGrant;
     use super::super::WorkerRequest;
     use super::*;
+    use crate::tests::FixtureValue as _;
 
     #[derive(Default)]
     struct BatchMock {
@@ -414,7 +415,7 @@ mod tests {
             semantic_digest: "1".repeat(64),
         };
         let mut worker =
-            InferenceWorker::new(1, "worker.v2".into(), 5, grant, driver).expect("worker");
+            InferenceWorker::new(1, "worker.v2".into(), 5, grant, driver).fixture_value("worker");
         worker
             .load_model(
                 1,
@@ -430,7 +431,7 @@ mod tests {
                     maximum_tokens: 128,
                 },
             )
-            .expect("load");
+            .fixture_value("load");
         worker
     }
 
@@ -470,7 +471,7 @@ mod tests {
                 "model.v2",
                 vec![feature("request.1", 'b'), feature("request.2", 'c')],
             )
-            .expect("batch");
+            .fixture_value("batch");
         assert_eq!(results.len(), 2);
         assert_eq!(results[0].request_id, "request.1");
         assert_eq!(results[1].head_digest, "c".repeat(64));
@@ -497,7 +498,7 @@ mod tests {
                 "model.v2",
                 vec![feature("request.1", 'b'), feature("request.2", 'c')],
             )
-            .expect("batch");
+            .fixture_value("batch");
         assert_eq!(
             results
                 .iter()
@@ -516,7 +517,7 @@ mod tests {
                 "model.v2",
                 vec![feature("request.1", 'b'), feature("request.2", 'c')],
             )
-            .expect("batch receipts");
+            .fixture_value("batch receipts");
         assert_eq!(receipts.len(), 2);
         assert_eq!(receipts[0].drive_q24, vec![1 << 24; 3]);
         assert_ne!(receipts[0].head_digest, receipts[1].head_digest);
@@ -723,7 +724,7 @@ mod tests {
             assert!(worker.active_requests.is_empty());
             assert_eq!(worker.models["model.v2"].active_requests, 0);
             if permitted {
-                assert_eq!(result.expect("exact full-cohort budget").len(), 2);
+                assert_eq!(result.fixture_value("exact full-cohort budget").len(), 2);
                 assert!(!worker.poisoned);
             } else {
                 assert_eq!(result, Err(Error::ModelCapacity));
