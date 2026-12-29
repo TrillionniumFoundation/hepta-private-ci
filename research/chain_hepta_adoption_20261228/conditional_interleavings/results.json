@@ -1,0 +1,311 @@
+{
+  "cases": {
+    "N_independent_snapshots": {
+      "edge_counts": {
+        "GC.busy": 414,
+        "GC.current": 1086,
+        "GC.final.absent": 144,
+        "GC.final.current": 192,
+        "GC.final.removed": 256,
+        "GC.removed": 528,
+        "N.ack": 396,
+        "N.exit.replaced": 198,
+        "N.exit.synced": 198,
+        "N.exit.written": 162,
+        "N.recover.replaced": 270,
+        "N.recover.synced": 270,
+        "N.recover.written": 162,
+        "N.replace": 324,
+        "N.snapshot": 230,
+        "N.stale": 1680,
+        "N.sync": 396,
+        "N.write": 324,
+        "O.ack": 336,
+        "O.exit.replaced": 168,
+        "O.exit.synced": 168,
+        "O.exit.written": 132,
+        "O.recover.replaced": 240,
+        "O.recover.synced": 240,
+        "O.recover.written": 132,
+        "O.replace": 264,
+        "O.snapshot": 200,
+        "O.stale": 1718,
+        "O.sync": 336,
+        "O.write": 264,
+        "R.ack": 566,
+        "R.consume": 1870,
+        "R.pin": 566,
+        "R.release": 3102
+      },
+      "partitions": {
+        "crashes": {
+          "0": 6871,
+          "1": 132249,
+          "2": 544901
+        },
+        "cuts": {
+          "replaced": 342875,
+          "synced": 388126,
+          "written": 491050
+        },
+        "pinned": {
+          "N": 628917,
+          "O": 55104
+        },
+        "probe": {
+          "busy": 66278,
+          "current": 527538,
+          "removed": 90205
+        },
+        "publication_order": {
+          "N": 136080,
+          "NO": 231502,
+          "O": 136080,
+          "ON": 180359
+        }
+      },
+      "schedules": {
+        "all": 684021,
+        "busy_then_reactivated": 36570,
+        "busy_then_removed": 29708,
+        "consumed_prior_generation": 298085,
+        "initial_bytes_later_generation": 316439,
+        "pin_older_than_final": 666011,
+        "stale_with_same_version_name": 324160
+      },
+      "states": 10254,
+      "terminal_states": 592,
+      "transitions": 17532
+    },
+    "N_shared_parent": {
+      "edge_counts": {
+        "GC.busy": 72,
+        "GC.current": 244,
+        "GC.final.absent": 24,
+        "GC.final.current": 24,
+        "GC.final.removed": 40,
+        "GC.removed": 144,
+        "N.ack": 48,
+        "N.exit.replaced": 24,
+        "N.exit.synced": 24,
+        "N.exit.written": 16,
+        "N.recover.replaced": 36,
+        "N.recover.synced": 36,
+        "N.recover.written": 16,
+        "N.replace": 32,
+        "N.snapshot": 20,
+        "N.stale": 492,
+        "N.sync": 48,
+        "N.write": 32,
+        "O.ack": 48,
+        "O.exit.replaced": 24,
+        "O.exit.synced": 24,
+        "O.exit.written": 16,
+        "O.recover.replaced": 36,
+        "O.recover.synced": 36,
+        "O.recover.written": 16,
+        "O.replace": 32,
+        "O.snapshot": 20,
+        "O.stale": 448,
+        "O.sync": 48,
+        "O.write": 32,
+        "R.ack": 158,
+        "R.consume": 342,
+        "R.pin": 158,
+        "R.release": 510
+      },
+      "partitions": {
+        "crashes": {
+          "0": 4172,
+          "1": 51520,
+          "2": 112552
+        },
+        "cuts": {
+          "replaced": 44768,
+          "synced": 53112,
+          "written": 178744
+        },
+        "pinned": {
+          "N": 165076,
+          "O": 3168
+        },
+        "probe": {
+          "busy": 9116,
+          "current": 135212,
+          "removed": 23916
+        },
+        "publication_order": {
+          "N": 84122,
+          "O": 84122
+        }
+      },
+      "schedules": {
+        "all": 168244,
+        "busy_then_removed": 9116,
+        "consumed_prior_generation": 45264,
+        "initial_bytes_later_generation": 84122,
+        "pin_older_than_final": 161908,
+        "stale_with_same_version_name": 84122
+      },
+      "states": 1862,
+      "terminal_states": 88,
+      "transitions": 3320
+    },
+    "O_independent_snapshots": {
+      "edge_counts": {
+        "GC.busy": 144,
+        "GC.current": 1050,
+        "GC.final.absent": 144,
+        "GC.final.current": 144,
+        "GC.final.removed": 168,
+        "GC.removed": 744,
+        "N.ack": 168,
+        "N.exit.replaced": 84,
+        "N.exit.synced": 84,
+        "N.exit.written": 66,
+        "N.recover.replaced": 120,
+        "N.recover.synced": 120,
+        "N.recover.written": 66,
+        "N.replace": 132,
+        "N.snapshot": 100,
+        "N.stale": 1444,
+        "N.sync": 168,
+        "N.write": 132,
+        "O.ack": 300,
+        "O.exit.replaced": 150,
+        "O.exit.synced": 150,
+        "O.exit.written": 120,
+        "O.recover.replaced": 204,
+        "O.recover.synced": 204,
+        "O.recover.written": 120,
+        "O.replace": 240,
+        "O.snapshot": 160,
+        "O.stale": 1454,
+        "O.sync": 300,
+        "O.write": 240,
+        "R.ack": 475,
+        "R.consume": 1463,
+        "R.pin": 475,
+        "R.release": 2403
+      },
+      "partitions": {
+        "crashes": {
+          "0": 2842,
+          "1": 59234,
+          "2": 265463
+        },
+        "cuts": {
+          "replaced": 185002,
+          "synced": 207957,
+          "written": 197201
+        },
+        "pinned": {
+          "N": 65754,
+          "O": 261785
+        },
+        "probe": {
+          "busy": 7186,
+          "current": 207626,
+          "removed": 112727
+        },
+        "publication_order": {
+          "N": 53186,
+          "NO": 154440,
+          "O": 53186,
+          "ON": 66727
+        }
+      },
+      "schedules": {
+        "all": 327539,
+        "busy_then_removed": 7186,
+        "consumed_prior_generation": 151965,
+        "initial_bytes_later_generation": 207626,
+        "pin_older_than_final": 315653,
+        "stale_with_same_version_name": 137136
+      },
+      "states": 7915,
+      "terminal_states": 456,
+      "transitions": 13536
+    },
+    "O_shared_parent": {
+      "edge_counts": {
+        "GC.current": 216,
+        "GC.final.absent": 24,
+        "GC.final.current": 24,
+        "GC.removed": 216,
+        "N.ack": 24,
+        "N.exit.replaced": 12,
+        "N.exit.synced": 12,
+        "N.exit.written": 8,
+        "N.recover.replaced": 18,
+        "N.recover.synced": 18,
+        "N.recover.written": 8,
+        "N.replace": 16,
+        "N.snapshot": 10,
+        "N.stale": 360,
+        "N.sync": 24,
+        "N.write": 16,
+        "O.ack": 24,
+        "O.exit.replaced": 12,
+        "O.exit.synced": 12,
+        "O.exit.written": 8,
+        "O.recover.replaced": 18,
+        "O.recover.synced": 18,
+        "O.recover.written": 8,
+        "O.replace": 16,
+        "O.snapshot": 10,
+        "O.stale": 360,
+        "O.sync": 24,
+        "O.write": 16,
+        "R.ack": 115,
+        "R.consume": 243,
+        "R.pin": 115,
+        "R.release": 363
+      },
+      "partitions": {
+        "crashes": {
+          "0": 1688,
+          "1": 22400,
+          "2": 41976
+        },
+        "cuts": {
+          "replaced": 20376,
+          "synced": 24048,
+          "written": 61928
+        },
+        "pinned": {
+          "N": 1880,
+          "O": 64184
+        },
+        "probe": {
+          "current": 33032,
+          "removed": 33032
+        },
+        "publication_order": {
+          "N": 33032,
+          "O": 33032
+        }
+      },
+      "schedules": {
+        "all": 66064,
+        "consumed_prior_generation": 21504,
+        "initial_bytes_later_generation": 33032,
+        "pin_older_than_final": 62304,
+        "stale_with_same_version_name": 33032
+      },
+      "states": 1271,
+      "terminal_states": 48,
+      "transitions": 2368
+    }
+  },
+  "model": "cooperative-gated-publication-v1",
+  "physical_io": false,
+  "power_loss": false,
+  "production_qualification": false,
+  "schedules_across_tagged_cases": 1245868,
+  "totals": {
+    "states": 21302,
+    "terminal_states": 1184,
+    "transitions": 36756
+  }
+}
