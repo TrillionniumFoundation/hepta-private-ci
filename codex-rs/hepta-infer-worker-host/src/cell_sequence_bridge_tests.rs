@@ -181,7 +181,7 @@ fn definition(reader: &CellSequenceReaderV1<'_>) -> CellDefinitionV1 {
     let native = SparseConfig {
         model_digest: reader.head_digest(),
         normalization_digest: d("normalizer"),
-        generation: Generation::new(/*value*/ 1).expect("generation"),
+        generation: Generation::new(/*value*/ 1).fixture_value("generation"),
         width: reader.output_width(),
         top_k: 1,
         temporal_decay_q24: Q / 2,
@@ -213,7 +213,7 @@ fn definition(reader: &CellSequenceReaderV1<'_>) -> CellDefinitionV1 {
             runtime_digest: selected.runtime_digest,
             device_digest: selected.device_digest,
             normalization_digest: native.normalization_digest,
-            native_config_digest: native.digest().expect("native"),
+            native_config_digest: native.digest().fixture_value("native"),
             input_feature_dimension: 4,
             state_width: reader.output_width(),
             modulator_dimension: 1,

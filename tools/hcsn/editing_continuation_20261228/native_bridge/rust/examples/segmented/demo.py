@@ -70,13 +70,13 @@ def case(width, span):
 
 
 def main():
-    if len(sys.argv) != 2:
-        raise SystemExit("python3 demo.py PATH_TO_SEGMENTED_EXAMPLE")
+    if len(sys.argv) not in (2, 3) or sys.argv[2:] not in ([], ["--prepared"], ["--compare"]):
+        raise SystemExit("python3 demo.py PATH_TO_SEGMENTED_EXAMPLE [--prepared|--compare]")
     program = Path(sys.argv[1]).resolve(strict=True)
     for width in [1024, 2048, 2560]:
         for span in [1024, 512]:
             plan, data, raw, output = case(width, span)
-            reply = subprocess.check_output([program, plan], input=data, timeout=30)
+            reply = subprocess.check_output([program, plan, *sys.argv[2:]], input=data, timeout=30)
             result = json.loads(reply)
             if (result["raw_le128"], result["output_le64"]) != (raw, output):
                 raise ValueError("independent complete-row reference")

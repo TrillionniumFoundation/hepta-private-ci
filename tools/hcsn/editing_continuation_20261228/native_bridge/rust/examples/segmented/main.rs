@@ -5,14 +5,19 @@
 #![forbid(unsafe_code)]
 
 use codex_hcsn_event_bridge::{
-    BridgeSource, EventStemDriver, source_pins,
+    BridgeSource, EventStemDriver,
+    prepared::PreparedMember,
+    source_pins,
     wire::{Context, Frame, Projection, Q24, Result, pin, q24, require, verified},
 };
-use codex_hepta_infer_core::shared_feature_v2::SharedFeatureIdentityV2;
-use codex_hepta_neuron::SharedEncoderOwnerV1;
+use codex_hepta_infer_core::shared_feature_v2::{
+    ImmutableFeatureSnapshotV2, SharedFeatureIdentityV2,
+};
+use codex_hepta_neuron::{SharedEncoderOwnerV1, SharedEncoderRequestV1};
 use codex_hepta_types::{Digest32, Generation, StableId};
 use serde::Deserialize;
 use serde_json::json;
+use std::sync::Arc;
 use std::{io::Read, time::Instant};
 
 const STEPS: usize = 7;
@@ -75,7 +80,27 @@ fn convert(words: &[u32]) -> Result<Vec<i64>> {
     words.iter().map(|bits| q24(*bits, 8.0)).collect()
 }
 
-fn native_row(source: BridgeSource<'_>, frame: &Frame, column: usize) -> Result<Vec<i64>> {
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Mode {
+    Original,
+    Prepared,
+    Compare,
+}
+
+#[derive(PartialEq)]
+struct Observation {
+    features: Vec<i64>,
+    request: SharedEncoderRequestV1,
+    binding: Digest32,
+    snapshot: Arc<ImmutableFeatureSnapshotV2>,
+}
+
+fn native_row(
+    source: BridgeSource<'_>,
+    frame: &Frame,
+    column: usize,
+    plan: Option<(&PreparedMember<'_>, Mode)>,
+) -> Result<Vec<i64>> {
     let pins = source_pins(source.context, source.projection_sha256)?;
     let stable = |name| StableId::new(name).map_err(|e| e.to_string());
     let mut frontier = b"numeric-act-columns/research-v1\0".to_vec();
@@ -95,9 +120,32 @@ fn native_row(source: BridgeSource<'_>, frame: &Frame, column: usize) -> Result<
         source_frontier_digest: Digest32::of_bytes(&frontier),
         input_digest: frame.input_digest(source.row)?,
     };
-    let driver = EventStemDriver::new(
-        source, identity, /*now_ms*/ 10, /*expires_at_ms*/ 20,
-    )?;
+    let source_row = source.row;
+    let original = |identity| {
+        observe(EventStemDriver::new(
+            source, identity, /*now_ms*/ 10, /*expires_at_ms*/ 20,
+        )?)
+    };
+    let actual = if let Some((prepared, mode)) = plan {
+        let row = prepared.driver(
+            source_row,
+            identity.clone(),
+            /*now_ms*/ 10,
+            /*expires_at_ms*/ 20,
+        )?;
+        let newer = observe(row)?;
+        if mode == Mode::Compare {
+            require(newer == original(identity)?, "original driver agreement")?;
+        }
+        newer
+    } else {
+        original(identity)?
+    };
+    Ok(actual.features)
+}
+
+fn observe(driver: EventStemDriver) -> Result<Observation> {
+    let stable = |name| StableId::new(name).map_err(|e| e.to_string());
     let request = driver.request();
     let ids = [stable("numeric-cell:a")?, stable("numeric-cell:b")?];
     let mut owner = SharedEncoderOwnerV1::new(request.encoder_digest, request.generation, driver)
@@ -122,12 +170,18 @@ fn native_row(source: BridgeSource<'_>, frame: &Frame, column: usize) -> Result<
             && driver.cached_entries() == 1,
         "complete native projection",
     )?;
-    Ok(values.to_vec())
+    Ok(Observation {
+        features: values.to_vec(),
+        request,
+        binding: driver.projection_digest(),
+        snapshot,
+    })
 }
 
 #[derive(Default)]
 struct Schedule {
     native_ns: u128,
+    setup_ns: u128,
     side_ns: u128,
     member_bytes: usize,
     decoded_words: usize,
@@ -136,6 +190,7 @@ struct Schedule {
 }
 
 struct Join {
+    mode: Mode,
     sum: [[i128; CHANNELS]; STEPS],
     eager: [[i128; CHANNELS]; STEPS],
     bias: [i64; CHANNELS],
@@ -148,6 +203,9 @@ impl Join {
         let raw = packet(input, 1_048_576)?;
         let weights = packet(input, 8_388_608)?;
         self.schedule.member_bytes += raw.len() + weights.len();
+        if self.mode != Mode::Original {
+            return self.prepared(part, context, &raw, &weights);
+        }
         let side = Instant::now();
         let frame = Frame::decode(&raw, &part.frame, context)?;
         let spec = Projection::decode(&weights, &part.projection, &frame)?;
@@ -176,7 +234,7 @@ impl Join {
                 row,
             };
             let t = Instant::now();
-            let native = native_row(source, &frame, part.offset)?;
+            let native = native_row(source, &frame, part.offset, None)?;
             self.schedule.native_ns += t.elapsed().as_nanos();
             self.schedule.calls += 1;
             let t = Instant::now();
@@ -184,6 +242,59 @@ impl Join {
             self.schedule.decoded_words += hidden.len();
             for (j, axis) in bank.chunks_exact(part.width).enumerate() {
                 let n = lift(native[j], bias[j], low_bits(axis, &hidden));
+                self.sum[row][j] += n;
+                self.eager[row][j] += i128::from(native[j]);
+                self.schedule.terms += part.width;
+            }
+            self.schedule.side_ns += t.elapsed().as_nanos();
+        }
+        Ok(())
+    }
+
+    fn prepared(
+        &mut self,
+        part: &Part,
+        context: &Context,
+        raw: &[u8],
+        weights: &[u8],
+    ) -> Result<()> {
+        let t = Instant::now();
+        let prepared =
+            PreparedMember::decode(raw, &part.frame, context, weights, &part.projection)?;
+        let frame = prepared.frame();
+        let bias = prepared.bias_q24();
+        require(bias.len() == CHANNELS, "ACT output width")?;
+        if let Some(shared) = &self.inputs {
+            require(&frame.inputs == shared, "identical causal inputs")?;
+        } else {
+            self.inputs = Some(frame.inputs.clone());
+        }
+        if part.offset == 0 {
+            self.bias.copy_from_slice(bias);
+        } else {
+            require(
+                prepared.bias_words() == [0; CHANNELS],
+                "bias is assigned once",
+            )?;
+        }
+        self.schedule.setup_ns += t.elapsed().as_nanos();
+        for row in 0..frame.context.steps {
+            let source = BridgeSource {
+                frame_bytes: raw,
+                frame_sha256: &part.frame,
+                context,
+                projection_bytes: weights,
+                projection_sha256: &part.projection,
+                row,
+            };
+            let t = Instant::now();
+            let native = native_row(source, frame, part.offset, Some((&prepared, self.mode)))?;
+            self.schedule.native_ns += t.elapsed().as_nanos();
+            self.schedule.calls += 1;
+            let t = Instant::now();
+            let hidden = prepared.hidden_q24(row)?;
+            for (j, axis) in prepared.weights_q24().chunks_exact(part.width).enumerate() {
+                let n = lift(native[j], bias[j], low_bits(axis, hidden));
                 self.sum[row][j] += n;
                 self.eager[row][j] += i128::from(native[j]);
                 self.schedule.terms += part.width;
@@ -222,20 +333,32 @@ impl Join {
         )?;
         let s = self.schedule;
         let final_ns = t.elapsed().as_nanos();
-        Ok(json!({
+        let mut report = json!({
             "width":case.width, "span":case.span, "members":case.members.len(),
             "calls":s.calls, "cell_views":2*s.calls, "maximum_f32_error":max_f32, "checked_outputs":STEPS*CHANNELS,
             "raw_le128":case.raw_le128, "output_le64":case.output_le64,
             "naive_le64":Digest32::of_bytes(&naive).to_string(), "naive_differences":changes,
             "member_bytes":s.member_bytes, "plan_bytes":plan_size,
-            "additional_verified_bytes":s.member_bytes,
+            "additional_verified_bytes":if self.mode==Mode::Original {s.member_bytes} else {0},
             "side_converted_words":s.decoded_words, "side_dot_terms":s.terms,
             "native_ns":s.native_ns, "side_ns":s.side_ns, "finish_ns":final_ns
-        }))
+        });
+        if self.mode != Mode::Original {
+            let checks = if self.mode == Mode::Compare {
+                s.calls
+            } else {
+                0
+            };
+            report["setup_ns"] = json!(s.setup_ns);
+            report["compared_calls"] = json!(checks);
+            report["calls"] = json!(s.calls + checks);
+            report["cell_views"] = json!(2 * (s.calls + checks));
+        }
+        Ok(report)
     }
 }
 
-fn read_case(input: &mut impl Read, expected: &str) -> Result<serde_json::Value> {
+fn read_case(input: &mut impl Read, expected: &str, mode: Mode) -> Result<serde_json::Value> {
     let plan = packet(input, 16_384)?;
     let case: Case = verified(&plan, expected, 16_384)?;
     require(
@@ -248,6 +371,7 @@ fn read_case(input: &mut impl Read, expected: &str) -> Result<serde_json::Value>
         "declared numeric example geometry",
     )?;
     let mut output = Join {
+        mode,
         sum: [[0; CHANNELS]; STEPS],
         eager: [[0; CHANNELS]; STEPS],
         bias: [0; CHANNELS],
@@ -277,7 +401,13 @@ fn read_case(input: &mut impl Read, expected: &str) -> Result<serde_json::Value>
 
 fn main() -> Result<()> {
     let expected = std::env::args().nth(1).ok_or("expected plan SHA-256")?;
-    let report = read_case(&mut std::io::stdin().lock(), &expected)?;
+    let mode = match std::env::args().nth(2).as_deref() {
+        None => Mode::Original,
+        Some("--prepared") => Mode::Prepared,
+        Some("--compare") => Mode::Compare,
+        Some(_) => return Err("expected --prepared or --compare".into()),
+    };
+    let report = read_case(&mut std::io::stdin().lock(), &expected, mode)?;
     println!("{report}");
     Ok(())
 }

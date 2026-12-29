@@ -1,4 +1,5 @@
 use super::*;
+use crate::cell_test_support::FixtureValue;
 
 use pretty_assertions::assert_eq;
 
@@ -38,7 +39,7 @@ fn legacy_recovery_cannot_publish_relabelled_canonical_state() {
             witness.clone(),
         ));
         let first = checked(runtime.tick(&mut model, input(1, Digest32::ZERO)));
-        let anchor = checked(runtime.current_anchor()).expect("committed anchor");
+        let anchor = checked(runtime.current_anchor()).fixture_value("committed anchor");
         (first, anchor)
     };
     let bytes = checked(fs::read(fixture.0.join("journal")));
@@ -78,7 +79,7 @@ fn pending_witness_blocks_export_until_original_tick_reconciles() {
     let pending_tick = runtime
         .pending
         .as_ref()
-        .expect("pending witness")
+        .fixture_value("pending witness")
         .output
         .tick
         .clone();
@@ -106,7 +107,7 @@ fn changed_or_unavailable_witness_blocks_canonical_export() {
     let original = checked(runtime.canonical_checkpoint(&first.tick, 10_000));
     let bytes = checked(runtime.journal.snapshot_bytes());
     let anchor = checked(witness.current());
-    *witness.current.lock().expect("witness lock") = Some(JournalAnchor {
+    *witness.current.lock().fixture_value("witness lock") = Some(JournalAnchor {
         sequence: 2,
         checkpoint_digest: Digest32::of_bytes(b"different-current-checkpoint"),
     });
@@ -114,7 +115,7 @@ fn changed_or_unavailable_witness_blocks_canonical_export() {
         runtime.canonical_checkpoint(&first.tick, 10_000),
         Err(NeuronProtocolError::BindingMismatch("witness"))
     );
-    *witness.current.lock().expect("witness lock") = anchor;
+    *witness.current.lock().fixture_value("witness lock") = anchor;
     witness.fail_current.store(true, Ordering::SeqCst);
     assert_eq!(
         runtime.canonical_checkpoint(&first.tick, 10_000),

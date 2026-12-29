@@ -37,3 +37,18 @@ At r = Q/2 the correction is +Q/2. At r = 3Q/2 it is −Q/2. After adding the re
 Each Q24 operand has magnitude at most 2^27. Products fit in signed i64, and each partial sum of 1,024 masked terms is less than 2^35. The magnitude of an unsplit 2,560-column dot product is at most 2,560 × 2^54 < 2^66. The lifted sums and rounding use signed i128.
 
 The example recomputes the low bits from the admitted member weights and hidden words. It performs one extra modular product per coordinate per channel and one additional in-memory decode per member. The counters separate native calls, extra work and final checks. They do not measure physical storage traffic. A single 1,024-wide member needs no correction for output alone. This example also verifies its exact raw sum to exercise the same arithmetic.
+
+## Optional reuse within one admitted member
+
+The default command still creates the original driver from the complete artifacts for each row. Two optional modes use the same input stream and plan pin.
+
+```sh
+python3 -ISB examples/segmented/demo.py "${CARGO_TARGET_DIR:-target}/release/examples/segmented" --prepared
+python3 -ISB examples/segmented/demo.py "${CARGO_TARGET_DIR:-target}/release/examples/segmented" --compare
+```
+
+Pass the mode as the second argument to the Rust example, after the expected plan digest. The prepared path verifies each complete frame and projection once, converts its dense data once, and retains an immutable projection until that member is consumed. All request identities, row checks, generation bindings, expiry checks, projection calls, owner views and cache budgets remain per event. Each driver gets a new single-entry cache with the same 4,096-byte limit. There is no cache transfer or admission across sessions, restart or owner changes. The original constructor is unchanged.
+
+The extra low-bit products still run on every row because the original kernel exports rounded values only. They read the same quantized weights and hidden values as the native projection. The additional decode and conversion counters are zero for this step. Preparation has its own time counter and must be included in the cost. The retained Q24 arrays include all seven hidden rows, the input features, the weight matrix and the biases for one member. They consume extra working memory outside the native snapshot cache.
+
+The comparison mode creates both drivers per row, runs both original owner paths and checks the complete request, projection binding, immutable snapshot and features for equality. Its call and view counts include both drivers. The comparison mode is for equivalence testing and is excluded from performance comparisons.

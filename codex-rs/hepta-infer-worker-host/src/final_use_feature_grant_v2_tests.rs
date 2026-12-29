@@ -2,6 +2,7 @@ use super::*;
 use crate::final_use_authorizer::feature_issuer_test_support as issuer;
 use crate::neuron_microbatch::NeuronFrozenFeatureV1;
 use crate::neuron_microbatch::NeuronSnapshotIdentityV1;
+use crate::tests::FixtureValue as _;
 use codex_hepta_infer_core::NeuronFeatureRequestV1;
 use codex_hepta_infer_core::NeuronModelRuntimeTupleV1;
 use std::sync::Arc;
@@ -9,12 +10,12 @@ use std::time::SystemTime;
 use std::time::UNIX_EPOCH;
 
 fn plan() -> NeuronFeaturePlanV2 {
-    let id = |s| StableId::new(s).expect("fixture id");
+    let id = |s| StableId::new(s).fixture_value("fixture id");
     let d = |s: &str| Digest32::of_bytes(s.as_bytes());
-    let generation = Generation::new(/*value*/ 1).expect("generation");
+    let generation = Generation::new(/*value*/ 1).fixture_value("generation");
     let now = SystemTime::now()
         .duration_since(UNIX_EPOCH)
-        .expect("clock")
+        .fixture_value("clock")
         .as_millis();
     let input = vec![1 << 24, -(1 << 23)];
     let snapshot = NeuronFrozenFeatureV1::freeze(
@@ -31,11 +32,11 @@ fn plan() -> NeuronFeaturePlanV2 {
         },
         input.clone(),
     )
-    .expect("snapshot");
+    .fixture_value("snapshot");
     NeuronFeaturePlanV2::freeze(
         id("worker"),
         Arc::new(snapshot),
-        u64::try_from(now).expect("now") + 60_000,
+        u64::try_from(now).fixture_value("now") + 60_000,
         id("reservation"),
         NeuronFeatureRequestV1 {
             request_id: id("request"),
@@ -59,7 +60,7 @@ fn plan() -> NeuronFeaturePlanV2 {
             device_digest: d("device"),
         },
     )
-    .expect("complete V2 plan")
+    .fixture_value("complete V2 plan")
 }
 
 #[test]
@@ -74,16 +75,20 @@ fn complete_proposal_roundtrips_and_every_field_is_bound() -> issuer::Result<()>
     assert_eq!(rebuilt.request(), original.request());
     assert_eq!(rebuilt.runtime(), original.runtime());
     let value = serde_json::to_value(&request)?;
-    for name in value["proposal"].as_object().expect("proposal").keys() {
+    for name in value["proposal"]
+        .as_object()
+        .fixture_value("proposal")
+        .keys()
+    {
         let mut changed = value.clone();
         let field = &mut changed["proposal"][name];
         match field {
             serde_json::Value::String(s) => s.push_str(".changed"),
             serde_json::Value::Number(n) => {
-                *field = serde_json::json!(n.as_u64().expect("integer") + 1)
+                *field = serde_json::json!(n.as_u64().fixture_value("integer") + 1)
             }
             serde_json::Value::Array(a) => {
-                a[0] = serde_json::json!(a[0].as_i64().expect("integer") + 1)
+                a[0] = serde_json::json!(a[0].as_i64().fixture_value("integer") + 1)
             }
             _ => return Err("unexpected proposal field".into()),
         }

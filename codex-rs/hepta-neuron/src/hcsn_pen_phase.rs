@@ -65,6 +65,10 @@ pub struct HcsnPenPhaseV1 {
     embedding: [[f32; 2]; WIDTH],
     bias: [f32; WIDTH],
     gains: [[f32; WIDTH]; 2],
+    head: Readout,
+}
+
+struct Readout {
     readout: [[f32; FEATURE_COUNT]; CLASSES],
     intercept: [f32; CLASSES],
 }
@@ -131,13 +135,17 @@ impl HcsnPenPhaseV1 {
             embedding,
             bias,
             gains,
-            readout,
-            intercept,
+            head: Readout { readout, intercept },
         })
     }
 
     /// Evaluate one raw sequence of eight x/y coordinate pairs in 0..=100.
     pub fn predict(&self, points: &[u8]) -> Result<HcsnPenPredictionV1, HcsnPenPhaseErrorV1> {
+        let (features, spikes) = self.encode(points)?;
+        self.head.predict(&features, spikes)
+    }
+
+    fn encode(&self, points: &[u8]) -> Result<([f32; FEATURE_COUNT], u16), HcsnPenPhaseErrorV1> {
         if points.len() != 2 * STEPS {
             return Err(HcsnPenPhaseErrorV1::InputLength);
         }
@@ -200,6 +208,16 @@ impl HcsnPenPhaseV1 {
             features[j] = sum[j] / STEPS as f32;
             features[j + WIDTH] = output[j];
         }
+        Ok((features, spike_count))
+    }
+}
+
+impl Readout {
+    fn predict(
+        &self,
+        features: &[f32; FEATURE_COUNT],
+        spike_count: u16,
+    ) -> Result<HcsnPenPredictionV1, HcsnPenPhaseErrorV1> {
         let mut logits = self.intercept;
         for (k, row) in self.readout.iter().enumerate() {
             let mut dot = 0_f32;
@@ -215,5 +233,44 @@ impl HcsnPenPhaseV1 {
             logits,
             spike_count,
         })
+    }
+}
+
+/// Two independently loaded versions with an identical, immutable phase encoder.
+/// Callers must authorize the pair and retain the mapping from pins to positions.
+pub struct HcsnPenReadoutPairV1 {
+    first: HcsnPenPhaseV1,
+    second: Readout,
+}
+
+impl HcsnPenReadoutPairV1 {
+    /// Require two complete, independently pinned HCSNPD01 files. Return Format
+    /// when the bytes preceding the readout weights and intercepts differ.
+    pub fn load(
+        first: &[u8],
+        first_pin: Digest32,
+        second: &[u8],
+        second_pin: Digest32,
+    ) -> Result<Self, HcsnPenPhaseErrorV1> {
+        const PREFIX: usize = MODEL_BYTES - 4 * CLASSES * (FEATURE_COUNT + 1);
+        let model = HcsnPenPhaseV1::load(first, first_pin)?;
+        let other = HcsnPenPhaseV1::load(second, second_pin)?;
+        if first[..PREFIX] != second[..PREFIX] {
+            return Err(HcsnPenPhaseErrorV1::Format);
+        }
+        Ok(Self {
+            first: model,
+            second: other.head,
+        })
+    }
+
+    /// Start from zero state once and return both predictions in load order.
+    /// If either readout fails, no partial result is returned.
+    pub fn predict(&self, points: &[u8]) -> Result<[HcsnPenPredictionV1; 2], HcsnPenPhaseErrorV1> {
+        let (features, spikes) = self.first.encode(points)?;
+        Ok([
+            self.first.head.predict(&features, spikes)?,
+            self.second.predict(&features, spikes)?,
+        ])
     }
 }
