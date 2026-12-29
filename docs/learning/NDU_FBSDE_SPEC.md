@@ -1301,6 +1301,29 @@ and 1,184,144 checks. It uses known finite laws. A learned encoder still
 requires actual state updates, lawful support/interval evidence and a
 separate empirical evaluation after any weight change.
 
+### Interval cotangents and encoder parameter directions
+
+The [parameter-direction analysis](../../experiments/multimodal_output_portfolio/INTERVAL_COTANGENT_PARAMETER_DIRECTION.md)
+retains the whole output-cotangent enclosure while comparing parameter
+directions through the same encoder Jacobian. A midpoint or nearest-zero
+embedding seed can produce parameter descent. The minimum-norm point of
+the complete parameter-gradient set gives the optimal unit-ball worst-case
+first-order margin; bounded VJP/JVP proposals still require checking their
+actual directional margin.
+
+The complete scalar objective must include every parameter-dependent
+path. Direct cost, timing or transition-law contributions require their
+own justified gradients and cannot be dropped from the pullback.
+Finite-step bounds require smoothness on the actual represented parameter
+segment after rounding or projection. A hand counterexample shows why
+a constant valid only on the planned segment is insufficient.
+
+The fixed exact grid covers 2,916 models and 118,009 checks, with globally
+L=1 quadratic objectives. It preserves adverse and zero updates.
+The current per-pair feature bridge still needs a same-forward body tape,
+correct aggregation and justified numerical JVP enclosures before this
+theory can authorize an actual encoder parameter update.
+
 ### Circuit-level controls and continuation semantics
 
 In the augmented control model, include activation/routing, resource allocation,
