@@ -32,7 +32,7 @@ pub(crate) use owners::digest;
 
 // The unit suite retains its established assertion boundary. Shared setup
 // itself returns errors so the public integration can propagate every failure.
-pub(super) struct Signing(owners::Signing);
+pub(crate) struct Signing(owners::Signing);
 
 impl std::ops::Deref for Signing {
     type Target = owners::Signing;

@@ -8,6 +8,7 @@ use std::sync::Arc;
 use std::sync::Weak;
 
 use codex_hepta_contracts::AgentId;
+use codex_hepta_learning_artifacts::ArtifactSelectionVerifierV1;
 use codex_hepta_learning_artifacts::LearningArtifactOwnerService;
 use tokio::sync::mpsc;
 use tokio_util::sync::CancellationToken;
@@ -28,6 +29,8 @@ use crate::shared_terminal_clock::SharedTerminalClockV1;
 mod pen;
 #[path = "shared_terminal_runtime_protocol.rs"]
 mod protocol;
+#[path = "shared_terminal_pen_selection.rs"]
+mod selected_pen;
 use protocol::Command;
 pub use protocol::SharedTerminalRuntimeErrorV1;
 pub use protocol::SharedTerminalRuntimeHandleV1;
@@ -80,10 +83,22 @@ impl SharedTerminalRuntimeBootstrapV1 {
                     receiver,
                     identity: Arc::new(()),
                     models: Vec::new(),
+                    pen_phase_selector: None,
                 },
             },
             SharedTerminalRuntimeHandleV1 { sender },
         ))
+    }
+
+    /// Install the independent selector trust at the existing owner bootstrap.
+    /// Requests carry selections, never replacement trust. This enables only
+    /// the explicit selected HCSNPD01 numeric profile, not model activation.
+    pub fn with_pen_phase_selection_verifier(
+        mut self,
+        verifier: ArtifactSelectionVerifierV1,
+    ) -> Self {
+        self.owner.pen_phase_selector = Some(verifier);
+        self
     }
 
     pub(crate) fn require_identity(&self, identity: &AgentdIdentity) -> Result<(), AgentdError> {
@@ -112,6 +127,7 @@ pub(crate) struct SharedTerminalRuntimeOwnerV1 {
     receiver: mpsc::Receiver<Command>,
     identity: Arc<()>,
     models: Vec<ResidentModel>,
+    pen_phase_selector: Option<ArtifactSelectionVerifierV1>,
 }
 
 // Only this owner stores model bytes. A caller's cloneable slot contains no
@@ -124,6 +140,7 @@ struct ResidentModel {
 enum ResidentValue {
     Terminal(Box<PublishedSharedTerminalModelV1>),
     PenPhase(Box<PublishedHcsnPenPhaseModelV1>),
+    SelectedPenPhase(Box<crate::hcsn_pen_selection::SelectedHcsnPenPhaseModelV1>),
 }
 
 impl SharedTerminalRuntimeOwnerV1 {
@@ -205,6 +222,7 @@ impl SharedTerminalRuntimeOwnerV1 {
                             | SharedTerminalRuntimeReplyV1::Loaded(_)
                             | SharedTerminalRuntimeReplyV1::Prediction(_)
                             | SharedTerminalRuntimeReplyV1::PenPhasePrediction(_) => None,
+                            SharedTerminalRuntimeReplyV1::SelectedPenPhasePrediction(_) => None,
                         };
                         Err(SharedTerminalRuntimeErrorV1::AdmissionChanged {
                             recovery: recovery.map(Box::new),
@@ -485,6 +503,28 @@ impl SharedTerminalRuntimeOwnerV1 {
             }
             Request::PredictPenPhase { model, points } => {
                 self.predict_pen_phase(&model, &points, state, cancellation)
+                    .await?
+            }
+            Request::LoadSelectedPenPhase {
+                manifest,
+                selection,
+                policy_id,
+                snapshot,
+                payload,
+            } => {
+                self.load_selected_pen_phase(
+                    *manifest,
+                    *selection,
+                    &policy_id,
+                    snapshot,
+                    payload,
+                    state,
+                    cancellation,
+                )
+                .await?
+            }
+            Request::PredictSelectedPenPhase { model, points } => {
+                self.predict_selected_pen_phase(&model, &points, state, cancellation)
                     .await?
             }
         })

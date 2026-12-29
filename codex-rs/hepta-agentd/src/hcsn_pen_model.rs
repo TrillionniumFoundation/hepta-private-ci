@@ -8,6 +8,7 @@ use codex_hepta_contracts::Sha256Digest;
 use codex_hepta_learning_artifacts::ArtifactClosureError;
 use codex_hepta_learning_artifacts::ArtifactKind;
 use codex_hepta_learning_artifacts::ArtifactManifest;
+use codex_hepta_learning_artifacts::ArtifactSelectionError;
 use codex_hepta_learning_artifacts::LearningArtifactManifestV2;
 use codex_hepta_learning_artifacts::LearningArtifactOwnerService;
 use codex_hepta_learning_artifacts::LearningArtifactOwnerServiceError;
@@ -97,6 +98,8 @@ pub enum HcsnPenModelErrorV1 {
     Owner(#[from] LearningArtifactOwnerServiceError),
     #[error("HCSN Pen artifact pin: {0}")]
     Pin(#[from] PinnedCandidateLoadError),
+    #[error("HCSN Pen independent selection: {0}")]
+    Selection(#[from] ArtifactSelectionError),
     #[error("HCSN Pen numeric payload: {0}")]
     Payload(#[from] HcsnPenPhaseErrorV1),
     #[error("HCSN Pen Replay source: {0}")]
@@ -169,9 +172,24 @@ impl AgentdSharedReplayHostV1 {
         snapshot: File,
         payload: File,
     ) -> Result<PublishedHcsnPenPhaseModelV1, HcsnPenModelErrorV1> {
+        self.load_pen_phase_checked(owner, manifest, policy_id, snapshot, payload, |_, _| Ok(()))
+            .await
+    }
+
+    pub(crate) async fn load_pen_phase_checked(
+        &self,
+        owner: &LearningArtifactOwnerService,
+        manifest: LearningArtifactManifestV2,
+        policy_id: &Sha256Digest,
+        snapshot: File,
+        payload: File,
+        check_current: impl Fn(&VerifiedCurrentRegistryViewV1, u64) -> Result<(), HcsnPenModelErrorV1>,
+    ) -> Result<PublishedHcsnPenPhaseModelV1, HcsnPenModelErrorV1> {
         let source = self.read_source(policy_id).await?;
         let clock = SharedTerminalClockV1::NativeMilliseconds;
-        let (validated, current) = current_manifest(owner, manifest, clock.now()?)?;
+        let now = clock.now()?;
+        let (validated, current) = current_manifest(owner, manifest, now)?;
+        check_current(&current, now)?;
         let value = &validated.manifest;
         let profile = HcsnPenPhaseProfileV1::native_scalar();
         if value.kind != ArtifactKind::Model
@@ -233,7 +251,9 @@ impl AgentdSharedReplayHostV1 {
             trust_digest,
         };
         let source = self.read_source(policy_id).await?;
-        let current = state.current(&source, owner, clock.now()?)?;
+        let now = clock.now()?;
+        let current = state.current(&source, owner, now)?;
+        check_current(&current, now)?;
         state.cache.with_current(current, |_| ())?;
         Ok(PublishedHcsnPenPhaseModelV1 { state: Some(state) })
     }
@@ -246,6 +266,20 @@ impl AgentdSharedReplayHostV1 {
         owner: &LearningArtifactOwnerService,
         points: &[u8; 16],
     ) -> Result<HcsnPenModelPredictionV1, HcsnPenModelErrorV1> {
+        self.predict_pen_phase_checked(model, owner, points, |_, _| Ok(()))
+            .await
+    }
+
+    pub(crate) async fn predict_pen_phase_checked(
+        &self,
+        model: &mut PublishedHcsnPenPhaseModelV1,
+        owner: &LearningArtifactOwnerService,
+        points: &[u8; 16],
+        check_current: impl FnOnce(
+            &VerifiedCurrentRegistryViewV1,
+            u64,
+        ) -> Result<(), HcsnPenModelErrorV1>,
+    ) -> Result<HcsnPenModelPredictionV1, HcsnPenModelErrorV1> {
         let mut state = model
             .state
             .take()
@@ -253,6 +287,9 @@ impl AgentdSharedReplayHostV1 {
         let source = self.read_source(state.source.policy_id()).await?;
         let now = SharedTerminalClockV1::NativeMilliseconds.now()?;
         let current = state.current(&source, owner, now)?;
+        // No await or alternate payload separates this check from numeric use.
+        // A refused selection drops the already-taken decoded state and bytes.
+        check_current(&current, now)?;
         let prediction = state
             .cache
             .with_current(current, |_| state.model.predict(points))??;

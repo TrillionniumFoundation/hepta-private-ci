@@ -9,6 +9,7 @@ use codex_hepta_contracts::Sha256Digest;
 use codex_hepta_learning_artifacts::ArtifactPublicationReceiptV1;
 use codex_hepta_learning_artifacts::LearningArtifactManifestV2;
 use codex_hepta_learning_artifacts::LearningArtifactPublishRequestV1;
+use codex_hepta_learning_artifacts::SignedArtifactSelectionV1;
 use codex_hepta_learning_ledger::AppendReceipt;
 use codex_hepta_learning_ledger::AuthenticatedOutcomeV1;
 use codex_hepta_learning_ledger::DatasetFreezePlanV2;
@@ -105,6 +106,18 @@ pub enum SharedTerminalRuntimeRequestV1 {
         model: SharedTerminalRuntimeModelV1,
         points: [u8; 16],
     },
+    /// Explicit selected HCSNPD01 profile; requires bootstrap selector trust.
+    LoadSelectedPenPhase {
+        manifest: Box<LearningArtifactManifestV2>,
+        selection: Box<SignedArtifactSelectionV1>,
+        policy_id: Sha256Digest,
+        snapshot: File,
+        payload: File,
+    },
+    PredictSelectedPenPhase {
+        model: SharedTerminalRuntimeModelV1,
+        points: [u8; 16],
+    },
 }
 
 pub enum SharedTerminalRuntimeReplyV1 {
@@ -118,6 +131,7 @@ pub enum SharedTerminalRuntimeReplyV1 {
     Loaded(SharedTerminalRuntimeModelV1),
     Prediction(TabularOperatorPredictionV1),
     PenPhasePrediction(HcsnPenModelPredictionV1),
+    SelectedPenPhasePrediction(crate::SelectedHcsnPenPhasePredictionV1),
 }
 
 /// A ledger commit whose independent witness failed is distinct from a complete
@@ -232,7 +246,8 @@ impl SharedTerminalRuntimeHandleV1 {
         // Bound caller-owned vectors before admitting them to the 64-slot queue.
         // Raw coordinates are a fixed array; model references remain opaque and
         // process-local, with no JSON model or token deserialization surface.
-        if let SharedTerminalRuntimeRequestV1::LoadPenPhase { manifest, .. } = &request
+        if let SharedTerminalRuntimeRequestV1::LoadPenPhase { manifest, .. }
+        | SharedTerminalRuntimeRequestV1::LoadSelectedPenPhase { manifest, .. } = &request
             && (!(1..=64).contains(&manifest.source_dataset_digests.len())
                 || !(1..=1024).contains(&manifest.lineage_digests.len())
                 || manifest.predecessor_ids.len() > 64)
