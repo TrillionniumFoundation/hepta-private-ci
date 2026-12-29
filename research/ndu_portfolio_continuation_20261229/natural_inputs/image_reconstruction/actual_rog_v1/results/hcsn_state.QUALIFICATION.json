@@ -1,0 +1,93 @@
+{
+  "active_gradient_receipt": {
+    "inactive_with_gradient": [],
+    "missing_or_nonfinite_active": [],
+    "passed": true,
+    "squared_l2_by_group": {
+      "input_encoder": 0.0015226299843317187,
+      "output_decoder": 0.00011837980307343096,
+      "recurrent_or_mlp_body": 0.00033699404185880805
+    }
+  },
+  "actual_state_detached": false,
+  "actual_state_gradient_squared_l2": [
+    4.9404858159362665e-06,
+    4.515807510209719e-06,
+    3.530666458577225e-06,
+    4.601601720291151e-06
+  ],
+  "actual_state_shapes": [
+    [
+      8,
+      32
+    ],
+    [
+      8,
+      32
+    ],
+    [
+      8,
+      32
+    ],
+    [
+      8,
+      32
+    ]
+  ],
+  "checkpoint_sha256": "d15731bcec16ef98f802b2a0f996966b5b7064917d1a5113c723ac5710c73185",
+  "configuration_sha256": "15e1ea37abf65fdcc5bbb32b3e5d9a0fcb989b5845bf4f97e950f5932520c6d9",
+  "diagnostics": {
+    "independent_reload_max_abs_error": 0.0,
+    "state_only_decode_max_abs_error": 0.0,
+    "swap_matches_donor_output_max_abs_error": 0.0,
+    "swapped_state_output_max_abs_change": 0.606009840965271,
+    "vertical_flip_output_max_abs_change": 0.646396279335022,
+    "vertical_flip_state_max_abs_change": 0.6113722324371338,
+    "zero_state_across_input_output_spread": 0.0,
+    "zero_state_output_max_abs_change": 0.7022136449813843
+  },
+  "elapsed_seconds": 0.17042715699790278,
+  "encoded_intermediate_gradient_squared_l2": 2.253130521785976e-05,
+  "gates": {
+    "active_gradients": true,
+    "actual_input_intervention": true,
+    "finite_intermediate_derivatives": true,
+    "inactive_parameters_unchanged": true,
+    "independent_reload": true,
+    "nonzero_intermediate_derivatives": true,
+    "selected_checkpoint_trained": true,
+    "state_only_decoder": true,
+    "swap_intervention": true,
+    "zero_intervention": true
+  },
+  "input_gradient_squared_l2": 1.418464143571231e-05,
+  "input_split": "first eight frozen training examples; no configuration selection",
+  "input_tensor_sha256": "20e836e67f92fd045b38fb9358c5be43769da039703cefe43102a32b6c4750f7",
+  "kind": "hcsn_state",
+  "limitations": [
+    "Functional checkpoint and state-path qualification; not a semantic or cross-modal quality result.",
+    "Zero, swap and vertical flip are diagnostic interventions; not replacement training data."
+  ],
+  "mse": 0.06045735627412796,
+  "passed": true,
+  "raw_pixel_target_detached_for_input_derivative": true,
+  "reference_sha256": "fe6c4f80b5b2203a45f909bb17cc1a6aec00539103b657edd3ab3a90ea08b8ab",
+  "schema": "hepta.real-image-state-qualification.v1",
+  "subset_sha256": "db5c13d3e8b857dce0afca031f3d981497070391b4dc88077aabc9f363189a84",
+  "torch": "2.9.1+cpu",
+  "trained_parameter_changes": {
+    "active_squared_l2_by_group": {
+      "input_encoder": 1.0969554306126945,
+      "output_decoder": 86.86558184728031,
+      "recurrent_or_mlp_body": 7.939935940725831
+    },
+    "all_active_groups_updated": true,
+    "inactive_squared_l2_by_tensor": {
+      "stem.blocks.1.gate.bias": 0.0,
+      "stem.blocks.1.gate.weight": 0.0,
+      "stem.blocks.1.out.bias": 0.0,
+      "stem.blocks.1.out.weight": 0.0
+    },
+    "inactive_unchanged": true
+  }
+}
