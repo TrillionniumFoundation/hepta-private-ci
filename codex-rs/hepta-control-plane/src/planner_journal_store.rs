@@ -246,6 +246,9 @@ impl PlannerJournalStoreV1 for FilePlannerJournalStoreV1 {
             },
         )?;
         let reopened = PlannerJournalV1::reopen(&verified)?;
+        #[cfg(feature = "hia-native")]
+        anchor_native::validate_committed_head(journal.head(), reopened.head())?;
+        #[cfg(not(feature = "hia-native"))]
         if reopened.head() != journal.head() {
             return Err(PlannerJournalStoreError::ForkDetected {
                 anchor: journal.head(),
@@ -448,6 +451,9 @@ impl<S: PlannerJournalStoreV1, A: PlannerJournalAnchorV1> DurablePlannerJournalV
         let expected = self.journal.head();
         let next = staged.head();
         let committed = self.store.compare_and_commit(expected, &staged)?;
+        #[cfg(feature = "hia-native")]
+        anchor_native::validate_committed_head(next, committed)?;
+        #[cfg(not(feature = "hia-native"))]
         if committed != next {
             return Err(PlannerJournalStoreError::ForkDetected {
                 anchor: next,
@@ -630,3 +636,7 @@ mod tests;
 #[cfg(test)]
 #[path = "planner_journal_store_cas_tests.rs"]
 mod cas_tests;
+
+#[cfg(test)]
+#[path = "planner_journal_durable_commit_tests.rs"]
+mod durable_commit_tests;

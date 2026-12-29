@@ -537,6 +537,10 @@
         {
           "path": "hia/control_journal_anchor.hepta",
           "symbol": "f0"
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/journal_anchor_native.rs",
+          "symbol": "validate_committed_head"
         }
       ],
       "designOperation": "PlannerJournalV1",
@@ -553,7 +557,7 @@
       ],
       "sourcePath": "codex-rs/hepta-control-plane/src/planner_journal.rs",
       "sourcePathExists": true,
-      "sourceSemantics": "The existing complete in-memory PlannerJournalV1 append, reopen, export and head/selection operations delegate under hia-native to control_planner_journal. HIA retains the original 4096-record bound, ordered first-error behavior, exact replay/conflict handling, revocation and latest-selection rules, complete canonical bytes and entry digest chain. Rust transports sealed complete entries, admits the actual private request/reply and installs original entries and identity/decision/revocation caches; it performs no business replay, canonical encoding, replacement hash or failed-native fallback. Complete original default methods remain as the comparison authority. Physical file I/O, locks, atomic replacement, fsync, crash recovery and owner activation remain separate Rust responsibilities. Link forwarding alone does not establish downstream product execution or whole-owner migration. The existing anchor codec, advance validation and in-memory compare-and-advance delegate under hia-native to control_journal_anchor. The full-head Conflict checks in InMemoryPlannerJournalStoreV1::compare_and_commit, FilePlannerJournalStoreV1::compare_and_commit and FilePlannerJournalAnchorV1::compare_and_advance also delegate to the same native CAS operation with proposed equal to current, preserving original error priority and failure state. HIA preserves complete full-u64 sequences and opaque digest bytes, original wire encoding and distinct codec/advance domains. Typed Rust admits the complete native reply; invalid replies return NativeBoundary without a fallback. File locks, file I/O, atomic replacement, fsync, post-write receipt verification, durable owner composition and production activation remain separate.",
+      "sourceSemantics": "The existing complete in-memory PlannerJournalV1 append, reopen, export and head/selection operations delegate under hia-native to control_planner_journal. HIA retains the original 4096-record bound, ordered first-error behavior, exact replay/conflict handling, revocation and latest-selection rules, complete canonical bytes and entry digest chain. Rust transports sealed complete entries, admits the actual private request/reply and installs original entries and identity/decision/revocation caches; it performs no business replay, canonical encoding, replacement hash or failed-native fallback. Complete original default methods remain as the comparison authority. Physical file I/O, locks, atomic replacement, fsync, crash recovery and owner activation remain separate Rust responsibilities. Link forwarding alone does not establish downstream product execution or whole-owner migration. The existing anchor codec, advance validation and in-memory compare-and-advance delegate under hia-native to control_journal_anchor. The full-head Conflict checks in InMemoryPlannerJournalStoreV1::compare_and_commit, FilePlannerJournalStoreV1::compare_and_commit and FilePlannerJournalAnchorV1::compare_and_advance also delegate to the same native CAS operation with proposed equal to current, preserving original error priority and failure state. HIA preserves complete full-u64 sequences and opaque digest bytes, original wire encoding and distinct codec/advance domains. Typed Rust admits the complete native reply; invalid replies return NativeBoundary without a fallback. FilePlannerJournalStoreV1 post-write readback and DurablePlannerJournalV1::commit also check the complete returned head through the existing native CAS operation with proposed equal to current; Conflict maps to the original ForkDetected payload before local publication or anchor advancement. File locks, file I/O, atomic replacement, fsync, crash recovery, durable owner composition and production activation remain separate Rust responsibilities and execution obligations.",
       "state": "source_implemented_partial_hia_opt_in_not_product_composed",
       "tests": [
         {
@@ -647,6 +651,22 @@
         {
           "path": "codex-rs/hepta-control-plane/src/planner_journal_store_cas_tests.rs",
           "symbol": "file_store_reports_busy_before_reading_an_invalid_journal"
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/planner_journal_durable_commit_tests.rs",
+          "symbol": "durable_commit_keeps_local_state_and_anchor_when_store_fails"
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/planner_journal_durable_commit_tests.rs",
+          "symbol": "durable_commit_checks_full_sequence_and_digest_before_local_publication"
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/planner_journal_durable_commit_tests.rs",
+          "symbol": "durable_commit_advances_the_anchor_after_accepting_the_exact_receipt"
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/planner_journal_durable_commit_tests.rs",
+          "symbol": "durable_commit_retains_real_file_state_and_recovers_after_anchor_error"
         }
       ]
     },
@@ -761,7 +781,7 @@
     "Bind every operation to an authenticated consumer callsite and owner store.",
     "Run exact-head and deterministic synthetic-merge tests before changing the claim boundary.",
     "Migrate the remaining snapshot authentication decisions, trusted-clock and authenticated-owner admission, opaque NDU owner computation, grant issuance and journal file-store ownership. All seven private planner canonical digest helpers now have complete opt-in native delegations, including the dedicated large-slice Candidate profile; their raw typed transport and private-workspace validation remain Rust dependencies. Snapshot collection, prepare_plan, NDU projection, finalization, grant-request and desired-state apply native delegations do not close the control.runtime owner. Exact-source execution and owner/store composition remain separate gates; public apply availability does not establish downstream product invocation.",
-    "Anchor codec, advance validation, in-memory compare-and-advance and the three store/anchor full-head Conflict checks have opt-in native delegation. Post-write receipt verification, durable commit receipt admission, file locks, atomic replacement, fsync, crash recovery, native-only owner composition and production activation remain separate and unqualified on this joint source."
+    "Anchor codec, advance validation, complete store/anchor Conflict checks, file readback head admission and durable commit receipt admission have opt-in native delegation. File locks, file I/O, atomic replacement, fsync, crash recovery, native-only owner composition and production activation remain separate Rust responsibilities and unqualified on this joint source."
   ],
   "externalEvidenceGates": [
     "independent semantic review",

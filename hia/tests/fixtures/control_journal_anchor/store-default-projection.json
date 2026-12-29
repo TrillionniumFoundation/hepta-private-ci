@@ -1,5 +1,5 @@
 {
-  "current_sha256": "1de224e8035f2bc0ea5182f0323b8196a7250feeea8f62f9b9cb854a6df369a3",
+  "current_sha256": "8a49da6de32cf2440a6a31ab367ac06490bbdc7a66648ed0e01bf08902bb3eb9",
   "edits": [
     {
       "current_end": 18,
@@ -44,45 +44,57 @@
       "original_text": ""
     },
     {
-      "current_end": 302,
-      "current_start": 299,
+      "current_end": 251,
+      "current_start": 248,
+      "current_text": "        #[cfg(feature = \"hia-native\")]\n        anchor_native::validate_committed_head(journal.head(), reopened.head())?;\n        #[cfg(not(feature = \"hia-native\"))]\n",
+      "original_text": ""
+    },
+    {
+      "current_end": 305,
+      "current_start": 302,
       "current_text": "        #[cfg(feature = \"hia-native\")]\n        anchor_native::compare_and_advance(current, expected, current)?;\n        #[cfg(not(feature = \"hia-native\"))]\n",
       "original_text": ""
     },
     {
-      "current_end": 313,
-      "current_start": 309,
+      "current_end": 316,
+      "current_start": 312,
       "current_text": "        #[cfg(feature = \"hia-native\")]\n        let encoded_anchor = encode_anchor(next)?;\n        #[cfg(not(feature = \"hia-native\"))]\n        let encoded_anchor = encode_anchor(next);\n",
       "original_text": ""
     },
     {
-      "current_end": 317,
-      "current_start": 316,
+      "current_end": 320,
+      "current_start": 319,
       "current_text": "            &encoded_anchor,\n",
       "original_text": "            &encode_anchor(next),\n"
     },
     {
-      "current_end": 475,
-      "current_start": 466,
+      "current_end": 456,
+      "current_start": 453,
+      "current_text": "        #[cfg(feature = \"hia-native\")]\n        anchor_native::validate_committed_head(next, committed)?;\n        #[cfg(not(feature = \"hia-native\"))]\n",
+      "original_text": ""
+    },
+    {
+      "current_end": 481,
+      "current_start": 472,
       "current_text": "#[cfg(feature = \"hia-native\")]\nfn validate_anchor_advance(\n    current: PlannerJournalHeadV1,\n    proposed: PlannerJournalHeadV1,\n) -> Result<(), PlannerJournalStoreError> {\n    anchor_native::validate(current, proposed)\n}\n\n#[cfg(not(feature = \"hia-native\"))]\n",
       "original_text": ""
     },
     {
-      "current_end": 504,
-      "current_start": 496,
+      "current_end": 510,
+      "current_start": 502,
       "current_text": "#[cfg(feature = \"hia-native\")]\nfn encode_anchor(\n    head: PlannerJournalHeadV1,\n) -> Result<[u8; ANCHOR_BYTES], PlannerJournalStoreError> {\n    anchor_native::encode(head)\n}\n\n#[cfg(not(feature = \"hia-native\"))]\n",
       "original_text": ""
     },
     {
-      "current_end": 518,
-      "current_start": 512,
+      "current_end": 524,
+      "current_start": 518,
       "current_text": "#[cfg(feature = \"hia-native\")]\nfn decode_anchor(bytes: &[u8]) -> Result<PlannerJournalHeadV1, PlannerJournalStoreError> {\n    anchor_native::decode(bytes)\n}\n\n#[cfg(not(feature = \"hia-native\"))]\n",
       "original_text": ""
     },
     {
-      "current_end": 632,
-      "current_start": 628,
-      "current_text": "\n#[cfg(test)]\n#[path = \"planner_journal_store_cas_tests.rs\"]\nmod cas_tests;\n",
+      "current_end": 642,
+      "current_start": 634,
+      "current_text": "\n#[cfg(test)]\n#[path = \"planner_journal_store_cas_tests.rs\"]\nmod cas_tests;\n\n#[cfg(test)]\n#[path = \"planner_journal_durable_commit_tests.rs\"]\nmod durable_commit_tests;\n",
       "original_text": ""
     }
   ],

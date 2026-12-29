@@ -1893,6 +1893,12 @@
       "bytes": 4842,
       "sha256": "dc0a12d0aaee396d58a781862d9f597a90e0ce6a62111935a54c9543ed904209",
       "git_blob": "7b1fc0e4321ea1ec72fc179bc4d9ee13c4f30adc"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_journal_durable_commit_tests.rs",
+      "bytes": 12511,
+      "sha256": "639d995637d37955436bed820b8cbfd95b057f7de1f77a2a4a0ee3acd192ac62",
+      "git_blob": "5dc27dd33305897b2c3633e2db95a599cc5a3c73"
     }
   ],
   "reference": {
@@ -1985,6 +1991,20 @@
       "native_helper": "journal_anchor_native::compare_and_advance",
       "decision_scope": "Complete actual/expected head comparison; proposed=current retains original Conflict priority without imposing an advance constraint.",
       "whole_caller_migrated": false
+    },
+    {
+      "caller": "FilePlannerJournalStoreV1::compare_and_commit post-write readback",
+      "source": "codex-rs/hepta-control-plane/src/planner_journal_store.rs",
+      "native_helper": "journal_anchor_native::validate_committed_head",
+      "decision_scope": "Complete returned/expected head comparison through native CAS; Conflict maps to original ForkDetected before local publication and anchor advancement.",
+      "whole_caller_migrated": false
+    },
+    {
+      "caller": "DurablePlannerJournalV1::commit returned head",
+      "source": "codex-rs/hepta-control-plane/src/planner_journal_store.rs",
+      "native_helper": "journal_anchor_native::validate_committed_head",
+      "decision_scope": "Complete returned/expected head comparison through native CAS; Conflict maps to original ForkDetected before local publication and anchor advancement.",
+      "whole_caller_migrated": false
     }
   ],
   "required_owner_regression_tests": [
@@ -2003,6 +2023,22 @@
     {
       "path": "codex-rs/hepta-control-plane/src/planner_journal_store_cas_tests.rs",
       "symbol": "file_store_reports_busy_before_reading_an_invalid_journal"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_journal_durable_commit_tests.rs",
+      "symbol": "durable_commit_keeps_local_state_and_anchor_when_store_fails"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_journal_durable_commit_tests.rs",
+      "symbol": "durable_commit_checks_full_sequence_and_digest_before_local_publication"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_journal_durable_commit_tests.rs",
+      "symbol": "durable_commit_advances_the_anchor_after_accepting_the_exact_receipt"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_journal_durable_commit_tests.rs",
+      "symbol": "durable_commit_retains_real_file_state_and_recovers_after_anchor_error"
     }
   ]
 }

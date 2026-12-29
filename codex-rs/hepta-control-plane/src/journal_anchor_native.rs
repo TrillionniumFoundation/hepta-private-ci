@@ -219,6 +219,22 @@ pub(super) fn compare_and_advance(
     Ok(invoke(&request)?.head)
 }
 
+pub(super) fn validate_committed_head(
+    expected: PlannerJournalHeadV1,
+    committed: PlannerJournalHeadV1,
+) -> Result<(), PlannerJournalStoreError> {
+    match compare_and_advance(committed, expected, committed) {
+        Ok(_) => Ok(()),
+        Err(PlannerJournalStoreError::Conflict { expected, actual }) => {
+            Err(PlannerJournalStoreError::ForkDetected {
+                anchor: expected,
+                journal: actual,
+            })
+        }
+        Err(error) => Err(error),
+    }
+}
+
 #[cfg(test)]
 #[path = "journal_anchor_native_tests.rs"]
 mod tests;
