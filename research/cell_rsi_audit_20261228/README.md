@@ -95,6 +95,16 @@ Q30 输出包含真值的区间；全输入算法证明给出 φ 宽度至多 10
 
 源码正确性和主线集成仍分开核查。固定 main 已有一项文档政策冲突：原始 `QUALIFICATION_STATUS.json` 被路径规则禁止，同时旧 manifest 和验证器固定其原名／字节。此次没有改白名单、分类器或历史证据来使检查变绿；精确来源链及合规迁移要求见 [DOCUMENT_GATE_BASELINE.md](validation/DOCUMENT_GATE_BASELINE.md)。
 
+### 历史证据迁移和失败状态修复
+
+后续按固定历史 Git 对象实现了兼容迁移，见 [document_migration/README.md](validation/document_migration/README.md)。当前树移除唯一被路径政策禁止的 732 字节 receipt；原报告、两份 publication manifest、原始 verifier 和科学字节继续在固定历史提交保留。新入口按确切对象只读恢复 552 个文件、10,559,470 字节到临时目录，执行未改写的历史消费者；当前 producer 的 310 个保留输入另行逐字节检查。缺少历史对象会明确失败，不退回当前树，也不自动取网。
+
+最终第 007 轮的 20 项回归全部通过，两个实际历史消费者保持原 61 个归档成员、三组 54／56／54 检查和 25 项 native 证据检查。继承的 `GIT_ALLOW_PROTOCOL=file` 与显式 `protocol.file.allow=always` 在对照中可用，在 resolver 的空协议许可集下被拒绝；原 Git replace、路径穿越、缺对象、输入漂移与部分失败记录检查均保留。
+
+根复核还发现并让旧 006 源码实际复现一个异常路径：原 25 项检查先置成功，末尾字节校验抛错后旧 CLI 仍退出 0。007 修复确保整个验证链任何异常都将 caller 的 `passed` 置 false，保留已有 checks 并重新抛出；同故障在实际 CLI 退出 1。原反例与全部 004–007 尝试均保留，没有将失败回执改成成功。
+
+五份迁移源在测试前后身份一致；源候选的原 development 文档门和 diff 检查通过，policy／分类器／白名单未修改。这里的源候选基于 `a575de73`，最终共同树的文档、blob 与 Rust 门另行记录。迁移没有执行 producer、模型、原生数值核或训练。
+
 ### 普通入口的实际宿主组合出口
 
 进一步精读 17 份研究分支源码与 4 份 main owner 基础实现，确认可复用 `with_published_committed_intelligence_v1(runner, open)`，由真实宿主按原 RunStart 打开 `{request, inputs, cell, evaluation}`，再组合产品策略、共享 terminal 和 panel learning host。该构造内部已经安装 runner，不能在当前 CLI 的 runner 安装之后再重复调用。当前 CLI 的 authority 三参数和 `--evidence-trust-file` 也不等于向 runner 注入 `ActivatedLearningTrustV1`。

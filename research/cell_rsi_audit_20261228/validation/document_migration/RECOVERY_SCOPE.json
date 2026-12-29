@@ -1,0 +1,42 @@
+{
+  "earlier_local_raw_files_recovered": false,
+  "no_prior_failure_relabelled_as_success": true,
+  "no_repeat_model_native_or_training_execution": true,
+  "observed_local_preparation_attempts": [
+    {
+      "attempt": "001 local clone preparation",
+      "message_excerpt": "remote: warning: lazy fetching disabled; some objects may not be available; remote: fatal: could not fetch c6510053659ab27d106adc79f20500e109faadc9 from promisor remote",
+      "returncode": 128,
+      "scientific_consumers_executed": 0
+    },
+    {
+      "attempt": "002 local source materialization",
+      "exception": "ValueError: unsafe historical path: tools/hcsn/direct_stem_20261227/../foundation_20261227/artifacts.py",
+      "resolution": "Normalize the original verified relative source address, then apply canonical in-repository path validation. Raw traversal requests remain rejected.",
+      "returncode": 1,
+      "scientific_consumers_executed": 0
+    },
+    {
+      "attempt": "003 local source materialization",
+      "observed_stdout": {
+        "active_inputs": 310,
+        "bytes": 10559470,
+        "files": 552
+      },
+      "returncode": 0,
+      "scientific_consumers_executed": 0
+    }
+  ],
+  "reason": "The original local executor became offline and was reset. A later direct path probe found both original /tmp task directories absent.",
+  "retained_remote_attempts": {
+    "004-regression": "17 checks and original development gate passed; the later partial-report API compatibility case was not yet included.",
+    "005-regression": "18 checks, original development gate and diff check passed; all original source and process files remain retained remotely and are projected in ATTEMPTS.tar.gz.",
+    "006-late-failure-discovery": "Actual prior CLI false success reproduced: all 25 original checks completed, final materialized check raised, but prior report passed=true and exit=0. Full raw evidence retained.",
+    "006-regression": "19 then-current checks passed. The subsequently discovered late failure was not covered; this source is superseded, not a final qualification.",
+    "007-integration-latest": "Preparation at ca51 applied the delta, then redundant staging of an already removed path failed with exit 128. No final common-tree gate ran.",
+    "007-regression": "20 checks passed after the fail-closed wrapper and CLI fix. Identical late injection now retains caller prefix and 25 original checks while passed=false and actual CLI exit=1.",
+    "008-prepare-current": "Explicit authorized fetch of 0db failed with curl 56/connection reset/early EOF. No current worktree or final gate was produced; original failed logs are retained."
+  },
+  "schema": "hepta.editing-migration.recovery-scope.v1",
+  "scope": "The following records preserve observed tool-output facts; they are not recovered original process files or invented reruns."
+}
