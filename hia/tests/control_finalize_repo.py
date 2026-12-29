@@ -241,7 +241,9 @@ def callers(spec,work,report,expected):
                  ROOT/"codex-rs/utils/hia-native/src/control_collect_snapshot.rs",
                  spec["native"]/"libcodex_hia_control_collect_snapshot.a",
                  ROOT/"codex-rs/utils/hia-native/src/control_grant_requests.rs",
-                 spec["native"]/"libcodex_hia_control_grant_requests.a"):
+                 spec["native"]/"libcodex_hia_control_grant_requests.a",
+                 ROOT/"codex-rs/utils/hia-native/src/control_owner_set_digest.rs",
+                 spec["native"]/"libcodex_hia_control_owner_set_digest.a"):
         track(report,path)
     results={}
     for name,row in report["original_profiles"].items():
@@ -254,12 +256,14 @@ def callers(spec,work,report,expected):
                         "--cfg",'feature="control-prepare-plan"',"--cfg",'feature="control-ndu-binding"',
                         "--cfg",'feature="control-collect-snapshot"',
                         "--cfg",'feature="control-grant-requests"',
+                        "--cfg",'feature="control-owner-set-digest"',
                         bridge_source,"-L","native="+str(spec["native"]),
                         "-l","static=codex_hia_control_finalize",
                         "-l","static=codex_hia_control_prepare_plan",
                         "-l","static=codex_hia_control_ndu_binding",
                         "-l","static=codex_hia_control_collect_snapshot",
-                        "-l","static=codex_hia_control_grant_requests","-o",bridge],
+                        "-l","static=codex_hia_control_grant_requests",
+                        "-l","static=codex_hia_control_owner_set_digest","-o",bridge],
                 work,"actual-bridge-"+name,report,spec["env"],300)
         track(report,bridge)
         command(common+["--crate-name","control_finalize_actual_caller",
@@ -291,7 +295,7 @@ def callers(spec,work,report,expected):
         "every receipt field, original SHA2 receipt bytes, rejection order, Some(ZERO), last-wins and DENY_ALL. "
         "The admission probe is appended below the unchanged copied production native module and uses "
         "the real private decoder; correct replies are accepted and coordinated mutations rejected. "
-        "All five current Control native libraries are linked for the complete current planner module closure. "
+        "All six current Control native libraries are linked for the complete current planner module closure. "
         "Four complete primitive type modules remain frozen/default sources. "
         "Full-feature owners and Agentd are separate gates; no such execution is inferred.")
 

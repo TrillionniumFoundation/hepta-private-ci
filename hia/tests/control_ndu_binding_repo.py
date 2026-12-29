@@ -188,7 +188,9 @@ def callers(spec,work,report,expected):
                  ROOT/"codex-rs/utils/hia-native/src/control_collect_snapshot.rs",
                  spec["native"]/"libcodex_hia_control_collect_snapshot.a",
                  ROOT/"codex-rs/utils/hia-native/src/control_grant_requests.rs",
-                 spec["native"]/"libcodex_hia_control_grant_requests.a"):
+                 spec["native"]/"libcodex_hia_control_grant_requests.a",
+                 ROOT/"codex-rs/utils/hia-native/src/control_owner_set_digest.rs",
+                 spec["native"]/"libcodex_hia_control_owner_set_digest.a"):
         track(report,path)
     results={}
     for name,row in report["original_profiles"].items():
@@ -202,12 +204,14 @@ def callers(spec,work,report,expected):
                         "--cfg",'feature="control-finalize"',
                         "--cfg",'feature="control-collect-snapshot"',
                         "--cfg",'feature="control-grant-requests"',
+                        "--cfg",'feature="control-owner-set-digest"',
                         bridge_source,"-L","native="+str(spec["native"]),
                         "-l","static=codex_hia_control_ndu_binding",
                         "-l","static=codex_hia_control_prepare_plan",
                         "-l","static=codex_hia_control_finalize",
                         "-l","static=codex_hia_control_collect_snapshot",
-                        "-l","static=codex_hia_control_grant_requests","-o",bridge],
+                        "-l","static=codex_hia_control_grant_requests",
+                        "-l","static=codex_hia_control_owner_set_digest","-o",bridge],
                 work,"actual-bridge-"+name,report,spec["env"],300)
         track(report,bridge)
         command(common+["--crate-name","control_ndu_binding_actual_caller",
@@ -228,7 +232,7 @@ def callers(spec,work,report,expected):
     report["actual_caller_native_modules"]=["control_prepare_plan","control_ndu_binding","control_finalize","control_collect_snapshot","control_grant_requests","control_owner_set_digest"]
     report["caller_scope"]=(
         "Complete current bind_ndu_plan_evaluation_v1 and unchanged public ingress through the actual safe FFI bridge; "
-        "all five current Control native libraries are linked and two Rust profiles compare whole bindings, "
+        "all six current Control native libraries are linked and two Rust profiles compare whole bindings, "
         "original digest bytes, exact errors and DENY_ALL authority. Four complete primitive type modules "
         "remain the frozen/default sources. Full-feature owners and coordinated corruption tests are "
         "separate required gates; no Agentd invocation is claimed by this raw check.")

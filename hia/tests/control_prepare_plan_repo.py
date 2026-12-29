@@ -186,7 +186,9 @@ def callers(spec,work,report,expected):
                  ROOT/"codex-rs/utils/hia-native/src/control_collect_snapshot.rs",
                  spec["native"]/"libcodex_hia_control_collect_snapshot.a",
                  ROOT/"codex-rs/utils/hia-native/src/control_grant_requests.rs",
-                 spec["native"]/"libcodex_hia_control_grant_requests.a"):
+                 spec["native"]/"libcodex_hia_control_grant_requests.a",
+                 ROOT/"codex-rs/utils/hia-native/src/control_owner_set_digest.rs",
+                 spec["native"]/"libcodex_hia_control_owner_set_digest.a"):
         track(report,path)
     results={}
     for name,row in report["original_profiles"].items():
@@ -200,12 +202,14 @@ def callers(spec,work,report,expected):
                         "--cfg",'feature="control-finalize"',
                         "--cfg",'feature="control-collect-snapshot"',
                         "--cfg",'feature="control-grant-requests"',
+                        "--cfg",'feature="control-owner-set-digest"',
                         bridge_source,"-L","native="+str(spec["native"]),
                         "-l","static=codex_hia_control_prepare_plan",
                         "-l","static=codex_hia_control_ndu_binding",
                         "-l","static=codex_hia_control_finalize",
                         "-l","static=codex_hia_control_collect_snapshot",
-                        "-l","static=codex_hia_control_grant_requests","-o",bridge],
+                        "-l","static=codex_hia_control_grant_requests",
+                        "-l","static=codex_hia_control_owner_set_digest","-o",bridge],
                 work,"actual-bridge-"+name,report,spec["env"],300)
         track(report,bridge)
         command(common+["--crate-name","control_prepare_plan_actual_caller",
@@ -227,8 +231,8 @@ def callers(spec,work,report,expected):
     report["caller_scope"]=(
         "Complete current inner prepare_plan and unchanged public ingress through the actual safe FFI bridge; "
         "two Rust profiles compare whole prepared objects, original digests, exact errors and authority. "
-        "All five current Control native libraries are linked for the actual planner module closure; "
-        "linking alone does not claim execution coverage for the other four operators. "
+        "All six current Control native libraries are linked for the actual planner module closure; "
+        "linking alone does not claim execution coverage for the other five operators. "
         "The four complete primitive type modules are frozen/default here. Real full-feature owner suites "
         "and coordinated reply-corruption tests remain separate required gates; no Agentd invocation is claimed.")
 
