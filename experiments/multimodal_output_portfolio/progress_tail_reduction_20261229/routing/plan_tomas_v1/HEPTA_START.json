@@ -1,0 +1,35 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-I",
+      "-S",
+      "-c",
+      "import hashlib,json,pathlib,subprocess,sys,time\np=json.load(sys.stdin)\nroot=pathlib.Path(\"/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/progress_tail_public_bundle_v1\")\nout=root/'routing'/p['phase'];out.mkdir(parents=True,exist_ok=False)\nfor name,digest in {'source.py':'bfde90f6444b3148a1a58a116013bd088a6db45c64c1a27240f54783b57388c6','RUN_FREEZE.json':'c3d27cccf6658797b6544b16805876b9ff1f6b71223bdab7169dd414185e34c0'}.items():\n assert hashlib.sha256((root/name).read_bytes()).hexdigest()==digest\nargv=p['argv'];assert argv[0]=='/home/qian-qi/.local/bin/hepta-compute'\n(out/'INVOCATION.json').write_text(json.dumps({'argv':argv},indent=2)+'\\n')\n(out/'CLI_RUNNER.py').write_text(sys.orig_argv[sys.orig_argv.index('-c')+1])\nstart=time.monotonic();timed=False\nwith (out/'stdout.json').open('xb') as so,(out/'stderr.log').open('xb') as se:\n try:q=subprocess.run(argv,stdout=so,stderr=se,timeout=p['timeout']);code=q.returncode\n except subprocess.TimeoutExpired:code=124;timed=True\nrec={'phase':p['phase'],'argv':argv,'exit_code':code,'timed_out':timed,'elapsed_seconds':time.monotonic()-start}\nfor name in ('stdout.json','stderr.log'):\n b=(out/name).read_bytes();rec[name]={'bytes':len(b),'sha256':hashlib.sha256(b).hexdigest()}\n(out/'RECEIPT.json').write_text(json.dumps(rec,indent=2)+'\\n')\nprint(json.dumps(rec),flush=True)\nraise SystemExit(code)\n"
+    ],
+    "created_unix_ms": 1798563145177,
+    "cwd": null,
+    "env_keys": [],
+    "executable": "/usr/bin/python3",
+    "execution_mode": "operator",
+    "host": "rog",
+    "id": "1a2c2b7a5d9-49c7-182d4",
+    "idempotency_key": "ndu-progress-tail-normal-colab-plan-20261229-v1",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2c2b7a5d9-49c7-182d4",
+    "request_digest": "134fb86200787c8a25c7094b7bedbe3d8cef1e2b09a8d464bf3b01850c8e502e",
+    "request_fingerprint": 1391533540934974602,
+    "ssh_target": "rog-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a2c2b7a5d9-49c7-182d4"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a2c2b7a5d9-49c7-182d4"
+  },
+  "local_record_pending": false,
+  "reused": false
+}
