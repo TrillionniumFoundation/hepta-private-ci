@@ -8,8 +8,10 @@
 
 ## 复算
 
-使用 Python 3.11 或以上。先运行 `sha256sum --quiet -c SHA256SUMS`，再运行 `python3 -IB replay.py` 与 `python3 -IBO matrix.py | cmp - matrix.json`。回放会在全新临时目录重建原始输出，按程序、参数、选择器和终态核对。早期版本的清单仅供差异比较。observations.json 为三个进程的选定输出行。完整 Cargo JSONL、源树和二进制保留于原机。离线复算只验证所附记录与绑定。
+使用 Python 3.11 或以上。先运行 `sha256sum --quiet -c SHA256SUMS`，再运行 `python3 -IB replay.py` 与 `python3 -IBO matrix.py | cmp - matrix.json`。回放会在全新临时目录重建原始输出，按程序、参数、选择器和终态核对。早期版本的清单仅供差异比较。observations.json 为三个进程的选定输出行。离线复算只验证所附记录与绑定。封存时的两次读取均有记录。
 
-原机可使用 `python3 -IBO physical.py --finished /path/to/all96 --check physical.json` 再读产物。进入原有开发环境后使用 `python3 -IBO cases.py --finished /path/to/all96 --physical physical.json --group core --run /path/to/new-core` 重新实跑。more 组使用新目录。原机路径、CLI、验证器及外部库需按记录配置。换目录或换工具链应分开留证。
+[已验证] 2026-12-29 04:00:03 UTC 的后续只读检查发现，389 个测试程序均已不在原目录，普通 CLI 当时仍在。没有确认移除原因。一次附加七项目标的调用在启动首项前停止，调用输出目录为空。先前 14 项原生结果保留，后续重建须单独绑定。详见 retention.json。
+
+仅在原始构建目录与测试程序全部保有时，才可使用 `python3 -IBO physical.py --finished /path/to/all96 --check physical.json` 再读产物。进入原有开发环境后使用 `python3 -IBO cases.py --finished /path/to/all96 --physical physical.json --group core --run /path/to/new-core` 重新实跑。more 组使用新目录。原机路径、CLI、验证器及外部库需按记录配置。换目录或换工具链应分开留证。
 
 [未解决 / 纯概念] 仍缺同一最终发布树的所有平台、完整 CI 和 19 项迁移用途的联合切换及回滚。此记录只覆盖正向功能与互通，不授予生产资格。
