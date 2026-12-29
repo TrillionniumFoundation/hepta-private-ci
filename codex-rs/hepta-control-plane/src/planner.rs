@@ -1494,6 +1494,16 @@ fn digest_plan_receipt(receipt: &FeasiblePlanReceiptV1) -> Digest32 {
     Digest32::of_bytes(&bytes)
 }
 
+#[cfg(feature = "hia-native")]
+#[path = "grant_request_digest_native.rs"]
+mod grant_request_digest_native;
+
+#[cfg(feature = "hia-native")]
+fn digest_grant_requests(plan_receipt_digest: Digest32, requests: &[GrantRequestV1]) -> Digest32 {
+    grant_request_digest_native::digest_grant_requests(plan_receipt_digest, requests)
+}
+
+#[cfg(not(feature = "hia-native"))]
 fn digest_grant_requests(plan_receipt_digest: Digest32, requests: &[GrantRequestV1]) -> Digest32 {
     let mut bytes = Vec::new();
     bytes.extend_from_slice(b"hepta.control.grant-request-set.v1");
