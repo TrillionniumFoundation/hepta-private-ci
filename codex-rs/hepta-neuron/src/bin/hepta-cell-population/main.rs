@@ -57,6 +57,13 @@ fn run() -> Result<serde_json::Value> {
     Store::open(std::path::Path::new(&args[1]))?.execute(input.command)
 }
 
+fn write_reply(output: &mut impl Write, mut reply: serde_json::Value) -> serde_json::Result<()> {
+    // Cargo can enable preserve_order through another package. Keep the CLI's
+    // object order stable across builds without changing stored journal bytes.
+    reply.sort_all_objects();
+    serde_json::to_writer(output, &reply)
+}
+
 fn main() {
     let result = run();
     let failed = result.is_err();
@@ -69,7 +76,7 @@ fn main() {
         }
     };
     let mut output = std::io::stdout().lock();
-    if serde_json::to_writer(&mut output, &reply).is_err()
+    if write_reply(&mut output, reply).is_err()
         || output.write_all(b"\n").is_err()
         || output.flush().is_err()
     {
@@ -77,5 +84,34 @@ fn main() {
     }
     if failed {
         std::process::exit(2);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::write_reply;
+    use pretty_assertions::assert_eq;
+    use serde_json::json;
+
+    #[test]
+    fn response_keys_are_stable_in_objects_inside_arrays() {
+        let mut bytes = Vec::new();
+        let value = json!({"result":{"z":[{"b":2,"a":1},false,0],"a":"Q"},"ok":true});
+        write_reply(&mut bytes, value).expect("serialize to memory");
+        assert_eq!(
+            bytes.as_slice(),
+            br#"{"ok":true,"result":{"a":"Q","z":[{"a":1,"b":2},false,0]}}"#
+        );
+    }
+
+    #[test]
+    fn error_fields_and_explicit_denial_are_preserved() {
+        let mut bytes = Vec::new();
+        let value = json!({"ok":false,"grants_authority":false,"error":"invalid command"});
+        write_reply(&mut bytes, value).expect("serialize to memory");
+        assert_eq!(
+            bytes.as_slice(),
+            br#"{"error":"invalid command","grants_authority":false,"ok":false}"#
+        );
     }
 }
