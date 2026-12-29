@@ -1,0 +1,187 @@
+{
+  "agentd_reg130_complete": false,
+  "clock_negatives": [
+    "missing_C",
+    "wrong_count",
+    "false_builder",
+    "reordered",
+    "missing_reap",
+    "scale"
+  ],
+  "cold_libtest": {
+    "child_us": {
+      "R_mean": 28001.75,
+      "T_mean": 22803.0,
+      "T_minus_R": [
+        -5156,
+        -5054,
+        -5529,
+        -5056
+      ],
+      "mean_saving": 5198.75
+    },
+    "driver_ns": {
+      "R_mean": 8958631.75,
+      "T_mean": 8908356.75,
+      "T_minus_R": [
+        -23657,
+        -269288,
+        13133,
+        78712
+      ],
+      "mean_saving": 50275.0
+    },
+    "elapsed_ns": {
+      "R_mean": 54343352.25,
+      "T_mean": 49562745.25,
+      "T_minus_R": [
+        -5682294,
+        -2719857,
+        -5663047,
+        -5057230
+      ],
+      "mean_saving": 4780607.0
+    }
+  },
+  "cold_zero_ticks": 128,
+  "old_accounting": {
+    "accounting_subtotal_us": 1135423.5,
+    "children_zero_ticks": 128,
+    "cost_to_remove_without_changes_us": 1300423.5,
+    "gap_at_subtotal_us": 110423.5,
+    "groups": [
+      {
+        "arm": "R",
+        "child_ticks": 0,
+        "last_ticks": 230,
+        "residual_us": 320513
+      },
+      {
+        "arm": "T",
+        "child_ticks": 0,
+        "last_ticks": 203,
+        "residual_us": 310734
+      },
+      {
+        "arm": "T",
+        "child_ticks": 0,
+        "last_ticks": 207,
+        "residual_us": 293830
+      },
+      {
+        "arm": "R",
+        "child_ticks": 0,
+        "last_ticks": 226,
+        "residual_us": 301558
+      },
+      {
+        "arm": "T",
+        "child_ticks": 0,
+        "last_ticks": 196,
+        "residual_us": 323339
+      },
+      {
+        "arm": "R",
+        "child_ticks": 0,
+        "last_ticks": 228,
+        "residual_us": 382496
+      },
+      {
+        "arm": "R",
+        "child_ticks": 0,
+        "last_ticks": 230,
+        "residual_us": 325536
+      },
+      {
+        "arm": "T",
+        "child_ticks": 0,
+        "last_ticks": 202,
+        "residual_us": 293791
+      }
+    ],
+    "ideal_budget_us": 1025000,
+    "ideal_rounddown_limit_us_exclusive": 640000
+  },
+  "profile_measurement": {
+    "fixture_16_lanes": {
+      "cpu_ns": {
+        "R_mean": 10981796.25,
+        "T_mean": 3442659.5,
+        "T_minus_R": [
+          -7667561,
+          -6671932,
+          -7723454,
+          -8093600
+        ],
+        "mean_saving": 7539136.75
+      },
+      "elapsed_ns": {
+        "R_mean": 10983769.75,
+        "T_mean": 3444390.75,
+        "T_minus_R": [
+          -7668476,
+          -6670831,
+          -7724187,
+          -8094022
+        ],
+        "mean_saving": 7539379.0
+      }
+    },
+    "live_single_process": {
+      "cpu_ns": {
+        "R_mean": 304368.0,
+        "T_mean": 226077.5,
+        "T_minus_R": [
+          -100697,
+          -138603,
+          -41877,
+          -31985
+        ],
+        "mean_saving": 78290.5
+      },
+      "elapsed_ns": {
+        "R_mean": 335790.5,
+        "T_mean": 227060.0,
+        "T_minus_R": [
+          -222509,
+          -138746,
+          -41894,
+          -31773
+        ],
+        "mean_saving": 108730.5
+      }
+    }
+  },
+  "staged": {
+    "codex-rs/hepta-agentd/src/objective_empty_schema_tests.rs": "0c499299d0327ba11fdf74697dc340bdb30772d32666fb9328f819644b8aff55",
+    "codex-rs/hepta-agentd/src/objective_published_commit_tests.rs": "0b0128e56b3ef8fa755382d8f5dfee0671031662b67bae96b4f2202342598396",
+    "package/batch130.rs": "1bcdc44c1390c24029b1b2b9f4acdfd6815dbec16e8bac010150dd5652deeb6c",
+    "package/controller130.py": "9afbacb3c59db3438e34bdc448f89bac83adb3cf2f104bebaafd713495c1e52b",
+    "package/delay_sites.json": "87269185b224656ba3856cd6efa7da38e93f279ce34c74aff65f63217f8abf48",
+    "package/history.py": "c1f159dbed9bcf6353f793c31a01a339a13cb255bef8197806d29ac8bcfe61d8",
+    "package/lineage_source.py": "b4d5459403665f369c2395eefdbfd46c563afe7ee6610e298cf5788bfa6746fc",
+    "package/meter.py": "ddcde295c337e51198ff563807f3f81df84c2ec8c014d4e61a0fa9268f6265c8",
+    "package/peer130.py": "f21007bcd93bda991f19e96657ce7a7a9e5e1b6fd389983df114068b6dc35f1e",
+    "package/pins.json": "c6a1234cc65b763bc0d9464480104bb8647de679ee5b9725f7fa9f5244902399",
+    "package/prepare130.py": "78dff0958b9dc4983725613dd67c654bfc47c8c82e65d0a9091f02b55b4c75eb",
+    "package/reg119_suite.json": "85e2925a96e4ee86a956ff343928ac5be1cfc6ad7b9c0eb2d157ec5f3ddf718d",
+    "package/reg70_source.py": "2719656592719102b96dee8449485180b2cb2aecb1ca6270df30cf867e6fa291",
+    "package/reg72_calendar.py": "e9628886c4e3d9db737957d27bf643e87f1f1e1afa38d12fc3622ebdae7850e6",
+    "package/reg72_contract.py": "39fdeeb303497508986981dd0dc3a81c58fdee4ac4d50f84dd752d98080c0288",
+    "package/reg72_frame.py": "a1d607877a44eb57a8cb3c4ed52d3397e38bca8f876485e5b3bf3a108079d162",
+    "package/reg72_inputs.py": "7178d279ce51974d4259aea39592deb1073ff962e316ff725dc6c5b7d6b5d6da",
+    "package/reg72_peer.py": "b315e45f90b637c42d10050751c20b40bd7de9eb7b159e273d5327f6c5f43ded",
+    "package/reg72_relay.py": "8627ba1f18a77b8647cd1b74a15c1c16d943001e42a0857393271365f57faa21",
+    "package/reg72_review.py": "006e8a5c888e4718c6fbd85f5468039eb9cbaf2aa3948364b31918efdbf8eced",
+    "package/reg72_test.py": "d369d621207ced54b8e4f7950f746dd9aee026aff6bc4c121bb7c3b8863f8801",
+    "package/reg96_relay.py": "7518660e4cce3cc3357c9e1b53a776c222eb3474472e8d39d5bf54f1f7de32bb",
+    "package/reg96_tickcheck.py": "37ba1ad9f992dff35aa385aac1d793d6bad852002776f15bf837c2ef1fb13b34",
+    "package/reg96_validate.py": "f4189924e0ba8f1e920411a3bc552a3097820beb04658a7f578feacebdb2af68",
+    "package/relay130.py": "aed5ac8d59aee2a9fdf517c34819d4690a4b0e57b24aa63abe2fe3d20957b508",
+    "package/review130.py": "5bf9a09fb8f5823706690339dc17bf6cad2d97fa0412aad6a5bd7d7712eb030e",
+    "package/sample_calendar.py": "005f9692de397bb676a9350856f593621eb94f44f2fac37fc4780294ffd51846",
+    "package/sample_contract.py": "8b6210e5988bf4fdfe6e02c62d521e3637a25bfe92d22a1c5bae665efa11b8e0",
+    "package/sample_peer_profile.py": "873c7b9617fed4bcee2bce5746ba8b29b569525322f9f827179c99ab1d4d8170",
+    "package/transport130.py": "d35c12779a551420aca954f4537af9857c283b18d8b46271af872569ff9958ce"
+  }
+}
