@@ -1,0 +1,73 @@
+[
+  {
+    "argv": [
+      "--published",
+      "published",
+      "--output",
+      "restored_run_1",
+      "--receipt",
+      "repo/research/cell_rsi_audit_20261228/native_memory_gate_public_replay/run_1/RESTORE_RECEIPT.json",
+      "--source-lock",
+      "repo/tools/cells/native_memory_gate_public_replay_20261228/SOURCE_LOCK.json"
+    ],
+    "expected_returncode": 0,
+    "returncode": 0,
+    "script": "repo/tools/cells/native_memory_gate_public_replay_20261228/restore.py",
+    "stage": "restore",
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 118,
+      "sha256": "dfcaf913531c262aefa8785f4a9824ed3295a5fc6df4ae61466510b8c20175cc"
+    },
+    "wall_seconds": 0.09973139199973957
+  },
+  {
+    "argv": [
+      "--repository",
+      "restored_run_1",
+      "--output",
+      "repo/research/cell_rsi_audit_20261228/native_memory_gate_public_replay/run_1/LEGACY_UNEXPECTED_RESULT.json"
+    ],
+    "expected_returncode": 1,
+    "returncode": 1,
+    "script": "published/research/cell_rsi_audit_20261228/validation/review_native_memory_gate.py",
+    "stage": "legacy_v1_expected_failure",
+    "stderr": {
+      "bytes": 61,
+      "sha256": "4de99ca44ab07c1e57794c9185392c6a805a0ea000d83e6c05c3e596b9f5f61f"
+    },
+    "stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "wall_seconds": 0.03303395799957798
+  },
+  {
+    "argv": [
+      "--repository",
+      "restored_run_1",
+      "--output",
+      "repo/research/cell_rsi_audit_20261228/native_memory_gate_public_replay/run_1/REVIEW_RESULT.json",
+      "--source-lock",
+      "repo/tools/cells/native_memory_gate_public_replay_20261228/SOURCE_LOCK.json",
+      "--restore-receipt",
+      "repo/research/cell_rsi_audit_20261228/native_memory_gate_public_replay/run_1/RESTORE_RECEIPT.json"
+    ],
+    "expected_returncode": 0,
+    "returncode": 0,
+    "script": "repo/tools/cells/native_memory_gate_public_replay_20261228/review_public.py",
+    "stage": "review_public",
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 85,
+      "sha256": "b85828c6f6815668a4ba2bdc70556adbd749e28591221768e273f56c7c2f1855"
+    },
+    "wall_seconds": 0.3480257450009958
+  }
+]

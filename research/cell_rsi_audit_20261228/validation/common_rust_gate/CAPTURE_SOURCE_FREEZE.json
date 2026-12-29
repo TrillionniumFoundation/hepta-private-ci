@@ -1,0 +1,21 @@
+{
+  "HEPTA_COGNITIVE_TEST_CODEX_EXE": "<TASK_ROOT>/current-cli/codex",
+  "before_test": true,
+  "command": [
+    "just",
+    "test",
+    "-p",
+    "codex-hepta-agentd",
+    "--locked",
+    "--test",
+    "native_terminal_capture_driver",
+    "--test",
+    "native_terminal_capture_durable_driver",
+    "--test",
+    "native_terminal_capture_durable_history"
+  ],
+  "executable_sha256": "d6396519453ab3a75031d2c1435389d8cd68c7f4cae7a4b804ab853e697db949",
+  "head": "e5015a496f2f9a67975d40cd446439ed45cc4730",
+  "started_unix_ns": 1798520062986623405,
+  "tree": "28f702573e913d65b9075daa180a4c0f6dc6ee8d"
+}

@@ -1,0 +1,29 @@
+{
+  "schema": "hepta.native-memory-gate-public-replay.protocol.v1",
+  "scope": "Restore and independently replay published saved bytes; no new HIA execution, training, or evaluation population.",
+  "input_sources": [
+    "b5b702b3f2cde8a1ae232a6ad6e005fcca1e6286",
+    "a575de73aea72663c56aee2ec75fd9a4c5b22c27",
+    "887ca5ae1b8b6b9003f796fbd889b4b1977a20d7"
+  ],
+  "git_file_count": 102,
+  "logical_files": 50,
+  "unchanged_original_files": 46,
+  "projected_metadata_files": 4,
+  "expected_saved_calls": 100329,
+  "expected_gate_engineering_calls": 173,
+  "expected_gate_event_calls": 50072,
+  "expected_memory_calls": 50084,
+  "source_reviewer": "research/cell_rsi_audit_20261228/validation/review_native_memory_gate.py",
+  "source_reviewer_git_blob": "a263508ea1cc0e9b4fa7f12dbf1a6edbffa07e71",
+  "legacy_code_changed": false,
+  "production_implementation_imports": false,
+  "raw_private_metadata_inputs": false,
+  "projection_semantics": "All public bytes are hashed as their actual public identity. Original identities of four projected metadata files are declarations bound to the pinned published manifest, never independently rehashed preimages.",
+  "retain_failures": true,
+  "negative_controls": [
+    "alter_public_build_receipt",
+    "relabel_original_metadata_identity"
+  ],
+  "public_blob_max_bytes": 512000
+}

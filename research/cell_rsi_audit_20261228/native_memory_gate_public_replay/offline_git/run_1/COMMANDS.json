@@ -1,0 +1,780 @@
+[
+  {
+    "command": [
+      "git",
+      "init",
+      "--bare",
+      "-q",
+      "<OFFLINE_TASK_ROOT>/repo/research/cell_rsi_audit_20261228/native_memory_gate_public_replay/offline_git/run_1/local_fixtures/origin.git"
+    ],
+    "returncode": 0,
+    "stderr": "",
+    "stdout_identity": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout_text": "",
+    "wall_seconds": 0.002408629999990808
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "<OFFLINE_TASK_ROOT>/repo/research/cell_rsi_audit_20261228/native_memory_gate_public_replay/offline_git/run_1/local_fixtures/origin.git",
+      "hash-object",
+      "-w",
+      "--stdin"
+    ],
+    "returncode": 0,
+    "stderr": "",
+    "stdout_identity": {
+      "bytes": 41,
+      "sha256": "c88ad119961427b469d7022ebe8b19d25ad81a7f9974f523ee26b8c8f179b4f9"
+    },
+    "stdout_text": "70e6e5c334605cf4345b62870edb48be68317737\n",
+    "wall_seconds": 0.001326974999756203
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "<OFFLINE_TASK_ROOT>/repo/research/cell_rsi_audit_20261228/native_memory_gate_public_replay/offline_git/run_1/local_fixtures/origin.git",
+      "mktree"
+    ],
+    "returncode": 0,
+    "stderr": "",
+    "stdout_identity": {
+      "bytes": 41,
+      "sha256": "bde4280191152a20e692cf0a004e896a5672bc809e696cdafcc79fc29b58c082"
+    },
+    "stdout_text": "db0fa6ce195104ef455ff2e53077d52f784a9960\n",
+    "wall_seconds": 0.001185078999696998
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "<OFFLINE_TASK_ROOT>/repo/research/cell_rsi_audit_20261228/native_memory_gate_public_replay/offline_git/run_1/local_fixtures/origin.git",
+      "-c",
+      "commit.gpgsign=false",
+      "commit-tree",
+      "db0fa6ce195104ef455ff2e53077d52f784a9960"
+    ],
+    "returncode": 0,
+    "stderr": "",
+    "stdout_identity": {
+      "bytes": 41,
+      "sha256": "6a79ad997ed11c8b83f4f6098e7a35a476aec24a7e995d5756230889b2344177"
+    },
+    "stdout_text": "da5faaaba7e39c5efdd1a653282808155b48e721\n",
+    "wall_seconds": 0.001129745000071125
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "<OFFLINE_TASK_ROOT>/repo/research/cell_rsi_audit_20261228/native_memory_gate_public_replay/offline_git/run_1/local_fixtures/origin.git",
+      "update-ref",
+      "refs/heads/main",
+      "da5faaaba7e39c5efdd1a653282808155b48e721"
+    ],
+    "returncode": 0,
+    "stderr": "",
+    "stdout_identity": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout_text": "",
+    "wall_seconds": 0.0010057540002890164
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "<OFFLINE_TASK_ROOT>/repo/research/cell_rsi_audit_20261228/native_memory_gate_public_replay/offline_git/run_1/local_fixtures/origin.git",
+      "config",
+      "uploadpack.allowFilter",
+      "true"
+    ],
+    "returncode": 0,
+    "stderr": "",
+    "stdout_identity": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout_text": "",
+    "wall_seconds": 0.000663212000290514
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "<OFFLINE_TASK_ROOT>/repo/research/cell_rsi_audit_20261228/native_memory_gate_public_replay/offline_git/run_1/local_fixtures/origin.git",
+      "config",
+      "uploadpack.allowAnySHA1InWant",
+      "true"
+    ],
+    "returncode": 0,
+    "stderr": "",
+    "stdout_identity": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout_text": "",
+    "wall_seconds": 0.0009446790008951211
+  },
+  {
+    "command": [
+      "git",
+      "init",
+      "--bare",
+      "-q",
+      "<OFFLINE_TASK_ROOT>/repo/research/cell_rsi_audit_20261228/native_memory_gate_public_replay/offline_git/run_1/local_fixtures/control.git"
+    ],
+    "returncode": 0,
+    "stderr": "",
+    "stdout_identity": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout_text": "",
+    "wall_seconds": 0.0023470560008718167
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "<OFFLINE_TASK_ROOT>/repo/research/cell_rsi_audit_20261228/native_memory_gate_public_replay/offline_git/run_1/local_fixtures/control.git",
+      "update-ref",
+      "refs/heads/main",
+      "da5faaaba7e39c5efdd1a653282808155b48e721"
+    ],
+    "returncode": 0,
+    "stderr": "",
+    "stdout_identity": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout_text": "",
+    "wall_seconds": 0.0011967310001637088
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "<OFFLINE_TASK_ROOT>/repo/research/cell_rsi_audit_20261228/native_memory_gate_public_replay/offline_git/run_1/local_fixtures/control.git",
+      "config",
+      "extensions.partialClone",
+      "origin"
+    ],
+    "returncode": 0,
+    "stderr": "",
+    "stdout_identity": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout_text": "",
+    "wall_seconds": 0.0010795420002978062
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "<OFFLINE_TASK_ROOT>/repo/research/cell_rsi_audit_20261228/native_memory_gate_public_replay/offline_git/run_1/local_fixtures/control.git",
+      "config",
+      "remote.origin.url",
+      "file://<OFFLINE_TASK_ROOT>/repo/research/cell_rsi_audit_20261228/native_memory_gate_public_replay/offline_git/run_1/local_fixtures/origin.git"
+    ],
+    "returncode": 0,
+    "stderr": "",
+    "stdout_identity": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout_text": "",
+    "wall_seconds": 0.0008418469988100696
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "<OFFLINE_TASK_ROOT>/repo/research/cell_rsi_audit_20261228/native_memory_gate_public_replay/offline_git/run_1/local_fixtures/control.git",
+      "config",
+      "remote.origin.promisor",
+      "true"
+    ],
+    "returncode": 0,
+    "stderr": "",
+    "stdout_identity": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout_text": "",
+    "wall_seconds": 0.0009767700012162095
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "<OFFLINE_TASK_ROOT>/repo/research/cell_rsi_audit_20261228/native_memory_gate_public_replay/offline_git/run_1/local_fixtures/control.git",
+      "config",
+      "remote.origin.partialclonefilter",
+      "blob:none"
+    ],
+    "returncode": 0,
+    "stderr": "",
+    "stdout_identity": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout_text": "",
+    "wall_seconds": 0.0009243109998351429
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "<OFFLINE_TASK_ROOT>/repo/research/cell_rsi_audit_20261228/native_memory_gate_public_replay/offline_git/run_1/local_fixtures/control.git",
+      "config",
+      "protocol.file.allow",
+      "always"
+    ],
+    "returncode": 0,
+    "stderr": "",
+    "stdout_identity": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout_text": "",
+    "wall_seconds": 0.0011333620004734257
+  },
+  {
+    "command": [
+      "git",
+      "init",
+      "--bare",
+      "-q",
+      "<OFFLINE_TASK_ROOT>/repo/research/cell_rsi_audit_20261228/native_memory_gate_public_replay/offline_git/run_1/local_fixtures/denied.git"
+    ],
+    "returncode": 0,
+    "stderr": "",
+    "stdout_identity": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout_text": "",
+    "wall_seconds": 0.0016313550004269928
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "<OFFLINE_TASK_ROOT>/repo/research/cell_rsi_audit_20261228/native_memory_gate_public_replay/offline_git/run_1/local_fixtures/denied.git",
+      "update-ref",
+      "refs/heads/main",
+      "da5faaaba7e39c5efdd1a653282808155b48e721"
+    ],
+    "returncode": 0,
+    "stderr": "",
+    "stdout_identity": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout_text": "",
+    "wall_seconds": 0.0009421150007256074
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "<OFFLINE_TASK_ROOT>/repo/research/cell_rsi_audit_20261228/native_memory_gate_public_replay/offline_git/run_1/local_fixtures/denied.git",
+      "config",
+      "extensions.partialClone",
+      "origin"
+    ],
+    "returncode": 0,
+    "stderr": "",
+    "stdout_identity": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout_text": "",
+    "wall_seconds": 0.0008392319996346487
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "<OFFLINE_TASK_ROOT>/repo/research/cell_rsi_audit_20261228/native_memory_gate_public_replay/offline_git/run_1/local_fixtures/denied.git",
+      "config",
+      "remote.origin.url",
+      "file://<OFFLINE_TASK_ROOT>/repo/research/cell_rsi_audit_20261228/native_memory_gate_public_replay/offline_git/run_1/local_fixtures/origin.git"
+    ],
+    "returncode": 0,
+    "stderr": "",
+    "stdout_identity": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout_text": "",
+    "wall_seconds": 0.0005319060001056641
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "<OFFLINE_TASK_ROOT>/repo/research/cell_rsi_audit_20261228/native_memory_gate_public_replay/offline_git/run_1/local_fixtures/denied.git",
+      "config",
+      "remote.origin.promisor",
+      "true"
+    ],
+    "returncode": 0,
+    "stderr": "",
+    "stdout_identity": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout_text": "",
+    "wall_seconds": 0.0008942639997258084
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "<OFFLINE_TASK_ROOT>/repo/research/cell_rsi_audit_20261228/native_memory_gate_public_replay/offline_git/run_1/local_fixtures/denied.git",
+      "config",
+      "remote.origin.partialclonefilter",
+      "blob:none"
+    ],
+    "returncode": 0,
+    "stderr": "",
+    "stdout_identity": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout_text": "",
+    "wall_seconds": 0.001103706999856513
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "<OFFLINE_TASK_ROOT>/repo/research/cell_rsi_audit_20261228/native_memory_gate_public_replay/offline_git/run_1/local_fixtures/denied.git",
+      "config",
+      "protocol.file.allow",
+      "always"
+    ],
+    "returncode": 0,
+    "stderr": "",
+    "stdout_identity": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout_text": "",
+    "wall_seconds": 0.0005159560005267849
+  },
+  {
+    "command": [
+      "git",
+      "init",
+      "--bare",
+      "-q",
+      "<OFFLINE_TASK_ROOT>/repo/research/cell_rsi_audit_20261228/native_memory_gate_public_replay/offline_git/run_1/local_fixtures/fallback.git"
+    ],
+    "returncode": 0,
+    "stderr": "",
+    "stdout_identity": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout_text": "",
+    "wall_seconds": 0.0012265469995327294
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "<OFFLINE_TASK_ROOT>/repo/research/cell_rsi_audit_20261228/native_memory_gate_public_replay/offline_git/run_1/local_fixtures/fallback.git",
+      "update-ref",
+      "refs/heads/main",
+      "da5faaaba7e39c5efdd1a653282808155b48e721"
+    ],
+    "returncode": 0,
+    "stderr": "",
+    "stdout_identity": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout_text": "",
+    "wall_seconds": 0.0006101630006014602
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "<OFFLINE_TASK_ROOT>/repo/research/cell_rsi_audit_20261228/native_memory_gate_public_replay/offline_git/run_1/local_fixtures/fallback.git",
+      "config",
+      "extensions.partialClone",
+      "origin"
+    ],
+    "returncode": 0,
+    "stderr": "",
+    "stdout_identity": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout_text": "",
+    "wall_seconds": 0.0009112759998970432
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "<OFFLINE_TASK_ROOT>/repo/research/cell_rsi_audit_20261228/native_memory_gate_public_replay/offline_git/run_1/local_fixtures/fallback.git",
+      "config",
+      "remote.origin.url",
+      "file://<OFFLINE_TASK_ROOT>/repo/research/cell_rsi_audit_20261228/native_memory_gate_public_replay/offline_git/run_1/local_fixtures/origin.git"
+    ],
+    "returncode": 0,
+    "stderr": "",
+    "stdout_identity": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout_text": "",
+    "wall_seconds": 0.0005138819997227984
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "<OFFLINE_TASK_ROOT>/repo/research/cell_rsi_audit_20261228/native_memory_gate_public_replay/offline_git/run_1/local_fixtures/fallback.git",
+      "config",
+      "remote.origin.promisor",
+      "true"
+    ],
+    "returncode": 0,
+    "stderr": "",
+    "stdout_identity": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout_text": "",
+    "wall_seconds": 0.0008311270012200112
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "<OFFLINE_TASK_ROOT>/repo/research/cell_rsi_audit_20261228/native_memory_gate_public_replay/offline_git/run_1/local_fixtures/fallback.git",
+      "config",
+      "remote.origin.partialclonefilter",
+      "blob:none"
+    ],
+    "returncode": 0,
+    "stderr": "",
+    "stdout_identity": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout_text": "",
+    "wall_seconds": 0.0006280669986153953
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "<OFFLINE_TASK_ROOT>/repo/research/cell_rsi_audit_20261228/native_memory_gate_public_replay/offline_git/run_1/local_fixtures/fallback.git",
+      "config",
+      "protocol.file.allow",
+      "always"
+    ],
+    "returncode": 0,
+    "stderr": "",
+    "stdout_identity": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout_text": "",
+    "wall_seconds": 0.0008880330005922588
+  },
+  {
+    "command": [
+      "git",
+      "-c",
+      "protocol.file.allow=always",
+      "ls-remote",
+      "file://<OFFLINE_TASK_ROOT>/repo/research/cell_rsi_audit_20261228/native_memory_gate_public_replay/offline_git/run_1/local_fixtures/origin.git"
+    ],
+    "returncode": 0,
+    "stderr": "",
+    "stdout_identity": {
+      "bytes": 57,
+      "sha256": "6c955bcf86d1453e6e272f2d9a6f0b2c7f4efbc2de219bfafda15f95ef4b8e4a"
+    },
+    "stdout_text": "da5faaaba7e39c5efdd1a653282808155b48e721\trefs/heads/main\n",
+    "wall_seconds": 0.0018180949991801754
+  },
+  {
+    "command": [
+      "git",
+      "--no-replace-objects",
+      "-c",
+      "protocol.allow=never",
+      "-C",
+      "<OFFLINE_TASK_ROOT>/repo/research/cell_rsi_audit_20261228/native_memory_gate_public_replay/offline_git/run_1/local_fixtures/origin.git",
+      "-c",
+      "protocol.file.allow=always",
+      "ls-remote",
+      "file://<OFFLINE_TASK_ROOT>/repo/research/cell_rsi_audit_20261228/native_memory_gate_public_replay/offline_git/run_1/local_fixtures/origin.git"
+    ],
+    "returncode": 128,
+    "stderr": "fatal: transport 'file' not allowed\n",
+    "stdout_identity": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout_text": "",
+    "wall_seconds": 0.0005570530011027586
+  },
+  {
+    "command": [
+      "git",
+      "--no-replace-objects",
+      "-c",
+      "protocol.allow=never",
+      "-C",
+      "<OFFLINE_TASK_ROOT>/repo/research/cell_rsi_audit_20261228/native_memory_gate_public_replay/offline_git/run_1/local_fixtures/control.git",
+      "cat-file",
+      "-e",
+      "70e6e5c334605cf4345b62870edb48be68317737"
+    ],
+    "returncode": 1,
+    "stderr": "",
+    "stdout_identity": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout_text": "",
+    "wall_seconds": 0.0005727530005970038
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "<OFFLINE_TASK_ROOT>/repo/research/cell_rsi_audit_20261228/native_memory_gate_public_replay/offline_git/run_1/local_fixtures/control.git",
+      "-c",
+      "protocol.file.allow=always",
+      "cat-file",
+      "blob",
+      "70e6e5c334605cf4345b62870edb48be68317737"
+    ],
+    "returncode": 0,
+    "stderr": "",
+    "stdout_identity": {
+      "bytes": 41,
+      "sha256": "e5f589782e549f39f7c4f89511410eff0e6df0f5799c10d516cb9c053baf84c7"
+    },
+    "stdout_text": "local transport regression original blob\n",
+    "wall_seconds": 0.008126849001200753
+  },
+  {
+    "command": [
+      "git",
+      "--no-replace-objects",
+      "-c",
+      "protocol.allow=never",
+      "-C",
+      "<OFFLINE_TASK_ROOT>/repo/research/cell_rsi_audit_20261228/native_memory_gate_public_replay/offline_git/run_1/local_fixtures/control.git",
+      "cat-file",
+      "blob",
+      "70e6e5c334605cf4345b62870edb48be68317737"
+    ],
+    "returncode": 0,
+    "stderr": "",
+    "stdout_identity": {
+      "bytes": 41,
+      "sha256": "e5f589782e549f39f7c4f89511410eff0e6df0f5799c10d516cb9c053baf84c7"
+    },
+    "stdout_text": "local transport regression original blob\n",
+    "wall_seconds": 0.000662029999148217
+  },
+  {
+    "command": [
+      "git",
+      "--no-replace-objects",
+      "-c",
+      "protocol.allow=never",
+      "-C",
+      "<OFFLINE_TASK_ROOT>/repo/research/cell_rsi_audit_20261228/native_memory_gate_public_replay/offline_git/run_1/local_fixtures/denied.git",
+      "cat-file",
+      "-e",
+      "70e6e5c334605cf4345b62870edb48be68317737"
+    ],
+    "returncode": 1,
+    "stderr": "",
+    "stdout_identity": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout_text": "",
+    "wall_seconds": 0.0005407329990703147
+  },
+  {
+    "command": [
+      "git",
+      "--no-replace-objects",
+      "-c",
+      "protocol.allow=never",
+      "-C",
+      "<OFFLINE_TASK_ROOT>/repo/research/cell_rsi_audit_20261228/native_memory_gate_public_replay/offline_git/run_1/local_fixtures/fallback.git",
+      "-c",
+      "protocol.file.allow=always",
+      "cat-file",
+      "blob",
+      "70e6e5c334605cf4345b62870edb48be68317737"
+    ],
+    "returncode": 128,
+    "stderr": "fatal: transport 'file' not allowed\nfatal: transport 'file' not allowed\nfatal: transport 'file' not allowed\nfatal: git cat-file 70e6e5c334605cf4345b62870edb48be68317737: bad file\n",
+    "stdout_identity": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout_text": "",
+    "wall_seconds": 0.002441512000586954
+  },
+  {
+    "command": [
+      "git",
+      "--no-replace-objects",
+      "-c",
+      "protocol.allow=never",
+      "-C",
+      "<OFFLINE_TASK_ROOT>/repo/research/cell_rsi_audit_20261228/native_memory_gate_public_replay/offline_git/run_1/local_fixtures/fallback.git",
+      "cat-file",
+      "-e",
+      "70e6e5c334605cf4345b62870edb48be68317737"
+    ],
+    "returncode": 1,
+    "stderr": "",
+    "stdout_identity": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout_text": "",
+    "wall_seconds": 0.000597688998823287
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "<OFFLINE_TASK_ROOT>/repo/research/cell_rsi_audit_20261228/native_memory_gate_public_replay/offline_git/run_1/local_fixtures/origin.git",
+      "hash-object",
+      "-w",
+      "--stdin"
+    ],
+    "returncode": 0,
+    "stderr": "",
+    "stdout_identity": {
+      "bytes": 41,
+      "sha256": "2cf5d2edb6bac3ef4532bbeee6f289882b9933121d0977945e74ce9d1674c823"
+    },
+    "stdout_text": "7ad05c8b28ef2d780569142761b8c053ddf042af\n",
+    "wall_seconds": 0.0006472819986811373
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "<OFFLINE_TASK_ROOT>/repo/research/cell_rsi_audit_20261228/native_memory_gate_public_replay/offline_git/run_1/local_fixtures/origin.git",
+      "replace",
+      "70e6e5c334605cf4345b62870edb48be68317737",
+      "7ad05c8b28ef2d780569142761b8c053ddf042af"
+    ],
+    "returncode": 0,
+    "stderr": "",
+    "stdout_identity": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout_text": "",
+    "wall_seconds": 0.0006215840003278572
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "<OFFLINE_TASK_ROOT>/repo/research/cell_rsi_audit_20261228/native_memory_gate_public_replay/offline_git/run_1/local_fixtures/origin.git",
+      "cat-file",
+      "blob",
+      "70e6e5c334605cf4345b62870edb48be68317737"
+    ],
+    "returncode": 0,
+    "stderr": "",
+    "stdout_identity": {
+      "bytes": 31,
+      "sha256": "7f8cff06ce12be1298b36935b7cf47040fef04aa8127f9c17280a1c6cd31d82d"
+    },
+    "stdout_text": "local replace-ref control blob\n",
+    "wall_seconds": 0.0005135920000611804
+  },
+  {
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "<OFFLINE_TASK_ROOT>/repo/tools/cells/native_memory_gate_public_replay_20261228/materialize_git_offline.py",
+      "--git-repository",
+      "<OFFLINE_TASK_ROOT>/source_objects.git",
+      "--output",
+      "<OFFLINE_TASK_ROOT>/repo/research/cell_rsi_audit_20261228/native_memory_gate_public_replay/offline_git/run_1/materialized_102",
+      "--receipt",
+      "<OFFLINE_TASK_ROOT>/repo/research/cell_rsi_audit_20261228/native_memory_gate_public_replay/offline_git/run_1/MATERIALIZATION_RECEIPT.json"
+    ],
+    "returncode": 0,
+    "stderr": "",
+    "stdout_identity": {
+      "bytes": 89,
+      "sha256": "7d4c0dea5044f6b4f08f0288242e826995c8e1d9c6f7c740784fcf3d40baaebc"
+    },
+    "stdout_text": "{\"passed\": true, \"files\": 102, \"git_commands\": 204, \"wall_seconds\": 0.21083836600155337}\n",
+    "wall_seconds": 0.24447617800069565
+  },
+  {
+    "command": [
+      "git",
+      "init",
+      "--bare",
+      "-q",
+      "<OFFLINE_TASK_ROOT>/repo/research/cell_rsi_audit_20261228/native_memory_gate_public_replay/offline_git/run_1/local_fixtures/empty.git"
+    ],
+    "returncode": 0,
+    "stderr": "",
+    "stdout_identity": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout_text": "",
+    "wall_seconds": 0.014010956998390611
+  },
+  {
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "<OFFLINE_TASK_ROOT>/repo/tools/cells/native_memory_gate_public_replay_20261228/materialize_git_offline.py",
+      "--git-repository",
+      "<OFFLINE_TASK_ROOT>/repo/research/cell_rsi_audit_20261228/native_memory_gate_public_replay/offline_git/run_1/local_fixtures/empty.git",
+      "--output",
+      "<OFFLINE_TASK_ROOT>/repo/research/cell_rsi_audit_20261228/native_memory_gate_public_replay/offline_git/run_1/missing_output",
+      "--receipt",
+      "<OFFLINE_TASK_ROOT>/repo/research/cell_rsi_audit_20261228/native_memory_gate_public_replay/offline_git/run_1/MISSING_RECEIPT.json"
+    ],
+    "returncode": 1,
+    "stderr": "",
+    "stdout_identity": {
+      "bytes": 86,
+      "sha256": "a3f03745e28ab782b8a46c4e5e5230ab876e30f463c288a0d4eed89a1bde4467"
+    },
+    "stdout_text": "{\"passed\": false, \"files\": 0, \"git_commands\": 1, \"wall_seconds\": 0.00438338899948576}\n",
+    "wall_seconds": 0.039351561999865226
+  }
+]

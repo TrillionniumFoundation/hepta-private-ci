@@ -1,0 +1,132 @@
+{
+  "before_test": true,
+  "cache_reused": true,
+  "cli_identity": {
+    "cargo": {
+      "command": [
+        "cargo",
+        "--version"
+      ],
+      "executable_sha256": "b1c8cb14e30889e7e2999e6b69e62d9e9b9ffc0f4df8180564d306d9680e6c55",
+      "resolved_executable": "<OPERATOR_HOME>/.cargo/bin/rustup",
+      "stdout": "cargo 1.96.0 (30a34c682 2026-05-25)\n"
+    },
+    "git": {
+      "command": [
+        "git",
+        "--version"
+      ],
+      "executable_sha256": "d568b97d259381d6dc350a67339e62f1043b8136a08783e1a956e0b80907aac7",
+      "resolved_executable": "/usr/bin/git",
+      "stdout": "git version 2.53.0\n"
+    },
+    "just": {
+      "command": [
+        "just",
+        "--version"
+      ],
+      "executable_sha256": "5d485f1a76988050b71bcf9a3b285e41ad4fcecf7a0fb630892eb8135d1e1e04",
+      "resolved_executable": "<OPERATOR_HOME>/.cargo/bin/just",
+      "stdout": "just 1.58.0\n"
+    },
+    "nextest": {
+      "command": [
+        "cargo",
+        "nextest",
+        "--version"
+      ],
+      "executable_sha256": "b1c8cb14e30889e7e2999e6b69e62d9e9b9ffc0f4df8180564d306d9680e6c55",
+      "resolved_executable": "<OPERATOR_HOME>/.cargo/bin/rustup",
+      "stdout": "cargo-nextest 0.9.154 (9849ad241 2026-12-14)\nrelease: 0.9.154\ncommit-hash: 9849ad24192005e6bea8180681ceb80686fcd5ee\ncommit-date: 2026-12-14\nhost: x86_64-unknown-linux-gnu\n"
+    },
+    "python": {
+      "command": [
+        "python3",
+        "--version"
+      ],
+      "executable_sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+      "resolved_executable": "/usr/bin/python3.14",
+      "stdout": "Python 3.14.4\n"
+    },
+    "rustc": {
+      "command": [
+        "rustc",
+        "--version",
+        "--verbose"
+      ],
+      "executable_sha256": "b1c8cb14e30889e7e2999e6b69e62d9e9b9ffc0f4df8180564d306d9680e6c55",
+      "resolved_executable": "<OPERATOR_HOME>/.cargo/bin/rustup",
+      "stdout": "rustc 1.96.0 (ac68faa20 2026-05-25)\nbinary: rustc\ncommit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96\ncommit-date: 2026-05-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.96.0\nLLVM version: 22.1.2\n"
+    }
+  },
+  "command": [
+    "just",
+    "test",
+    "-p",
+    "codex-hepta-agentd",
+    "-p",
+    "codex-hepta-ndu",
+    "-p",
+    "codex-hepta-bellman-operator",
+    "--locked"
+  ],
+  "configuration_inputs": {
+    ".cargo/config.toml": {
+      "bytes": 347,
+      "sha256": "8364f355b9f7065cfa78a617029eeac9523e5fc5a462b91e898613645b3a892a"
+    },
+    "AGENTS.md": {
+      "bytes": 22519,
+      "sha256": "c3f80e8386eb170b00af1e21de40d770c4941e464915687e728e2d14a7e79480"
+    },
+    "codex-rs/.cargo/config.toml": {
+      "bytes": 634,
+      "sha256": "b8ae1cea341beb2d4a3c8fb81f97a96f4aee1fd53f769c57f140dfe949806a80"
+    },
+    "codex-rs/.config/nextest.toml": {
+      "bytes": 5681,
+      "sha256": "e3877c879be3d52d2913bffab31aa9b2e11d51061d01e9b01355ae9906e6e8d1"
+    },
+    "codex-rs/Cargo.lock": {
+      "bytes": 419825,
+      "sha256": "7fb40fdd6a468b3fde0dd359b1740ffa945fcc8f2f5149e045102ed8cae2119a"
+    },
+    "codex-rs/Cargo.toml": {
+      "bytes": 23519,
+      "sha256": "cb63197f0a3515da3b36c5ff5985b0ab6cea7a4ac3fa93f84082d3883354981d"
+    },
+    "codex-rs/rust-toolchain.toml": {
+      "bytes": 78,
+      "sha256": "e8b379eaa492bf59d35187de269afd1c4f55d85e0322f6fea32803a3fec1a380"
+    },
+    "justfile": {
+      "bytes": 7838,
+      "sha256": "74f869224eba12fc4212b043428e7f5b35b551d26f5b06161c25d8aca525f124"
+    },
+    "scripts/just-shell.py": {
+      "bytes": 2030,
+      "sha256": "444d6b328d44abf6453b77b6acce2a0c881fc162ff30b20f352c85067797fbe9"
+    },
+    "scripts/run-nextest.py": {
+      "bytes": 10206,
+      "sha256": "45c4e35d1ff24840d9e1e05331af0b89475bfe1aec3231afc56fecb8cea66127"
+    }
+  },
+  "disk_free_before": 158529523712,
+  "environment_overrides": {
+    "CARGO_BUILD_JOBS": "4",
+    "CARGO_NET_OFFLINE": "true",
+    "CARGO_TARGET_DIR": "<BUILD_CACHE_CHECKOUT>/codex-rs/target",
+    "GIT_ALLOW_PROTOCOL": "",
+    "GIT_NO_LAZY_FETCH": "1",
+    "GIT_TERMINAL_PROMPT": "0"
+  },
+  "head": "e5015a496f2f9a67975d40cd446439ed45cc4730",
+  "new_installs": 0,
+  "source_index_sha256": "d8456232d45a8dce2794a769bf2bf325d0a193247f076f14a3d222202f7e5210",
+  "started_unix_ns": 1798519078717723244,
+  "tracked_tree_clean": true,
+  "tree": "28f702573e913d65b9075daa180a4c0f6dc6ee8d",
+  "unchanged_repository_profile": "local (set by justfile)",
+  "working_directory": "<TASK_ROOT>/rust-common-e501"
+}

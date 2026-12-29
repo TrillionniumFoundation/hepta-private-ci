@@ -105,6 +105,16 @@ Q30 输出包含真值的区间；全输入算法证明给出 φ 宽度至多 10
 
 五份迁移源在测试前后身份一致；源候选的原 development 文档门和 diff 检查通过，policy／分类器／白名单未修改。这里的源候选基于 `a575de73`，最终共同树的文档、blob 与 Rust 门另行记录。迁移没有执行 producer、模型、原生数值核或训练。
 
+### 共同源码的标准 Rust 门与实际 CLI 绑定
+
+合入新增联合 NDU 控制器后的共同源码 `e5015a496f2f9a67975d40cd446439ed45cc4730`，使用未修改的 `just test -p codex-hepta-agentd -p codex-hepta-ndu -p codex-hepta-bellman-operator --locked`，得到 **555 个不同测试通过、0 失败、6 个原 profile skip**：Agentd 331、NDU 159、Bellman 65。源码树和 gate 配置前后相同；文档／证据增量可在相关输入不变时复用此结果，之后新增 bootstrap 源码须使用其自己的新 gate。
+
+原证据收集器误读复用 target 内旧 JUnit，因 stale 检查返回 1；实际标准命令已经返回 0，新 JUnit 位于本工作区 Nextest 目录。原失败保留，后续只读找到并核验实际 555 条结果，没有为了收集回执再执行测试。标准命令共 604.723 秒，包含等待其他 owner 的 Cargo cache lock 和编译；实际 Nextest 执行 19.675 秒，两者分别报告。
+
+依赖检查发现当前 CLI 经 native-gateway／runtime／control-plane 实际依赖改动的 NDU，因此另从同一源构建 CLI，实际编译事件和专用复制件均保留。该二进制 SHA-256 为 `d6396519453ab3a75031d2c1435389d8cd68c7f4cae7a4b804ab853e697db949`；显式选用它的三项 terminal capture 检查再次全过。它们是原三项的复查，不能把 555 个不同测试写成 558 个不同测试。构建 225.591 秒，三项检查包装器 2.449 秒。
+
+完整编译／测试日志和源索引分片、失败与恢复、当前 CLI 绑定见 [common_rust_gate/README.md](validation/common_rust_gate/README.md)。根端独立读回完整 JUnit 原字节并重计所有案例、包别和重复集合，见 [COMMON_RUST_ROOT_REVIEW.json](validation/COMMON_RUST_ROOT_REVIEW.json)。这些本地实际结果与 GitHub required checks 的队列状态分别记账。
+
 ### 普通入口的实际宿主组合出口
 
 进一步精读 17 份研究分支源码与 4 份 main owner 基础实现，确认固定研究快照已有 `with_published_committed_intelligence_v1(runner, open)`，由宿主按原 RunStart 打开 `{request, inputs, cell, evaluation}`，再组合产品策略、共享 terminal 和 panel learning host。该研究构造内部已经安装 runner，不能在 CLI 的 runner 安装之后再重复调用。后续对共同主线 `e5015a49` 的读取确认，它尚无研究快照的 `intelligence_run_binding.rs`、RunOpen／CommittedRun API；主线可用的是 `with_intelligence_product_runner` 与 `with_intelligence_invocation_provider`。研究接线方案与主线现有 API 必须分开，主线 bootstrap 正基于真实已有类型实现。当前 CLI 的 authority 三参数和 `--evidence-trust-file` 也不等于向 runner 注入 `ActivatedLearningTrustV1`。
@@ -182,6 +192,14 @@ GATE ELF 为 13,728 字节，SHA-256 `fad0ead3a978233991058f13e99e0a2f3ea939b86d
 根审阅器独立重算整数权重、最近偶数量化、三个有理区间及全部 **100,329 个保存的请求／返回**，并核查 52 个冻结身份和最终查询，结果通过。该审查不导入实现、不调用 ELF、不新增训练，见 [review_native_memory_gate.py](validation/review_native_memory_gate.py) 和 [NATIVE_MEMORY_GATE_REVIEW.json](validation/NATIVE_MEMORY_GATE_REVIEW.json)。记录中的实际运行使用保留的完整原始布局；公开包中的数值字节保持一致，四份投影元数据的复核必须遵循公开 manifest，不能直接冒称其哈希等于私人原件。
 
 至此，冻结学习门与精确 MEM 更新已在本阶段原生执行。特征及地址／payload 解码、RESET 准入、读出、身份与谱系仍由宿主承担；完整模态 encoder、HIA 训练图、普通 Agentd 接线与污染纠错仍是后续具体任务。
+
+### 公开门控证据的独立重建
+
+[native_memory_gate_public_replay/README.md](native_memory_gate_public_replay/README.md) 从 102 个固定已发布 Git 文件重建全新目录，逐字节恢复 46 个原始科学／执行逻辑文件，另按明确映射保留四个元数据投影。原 v1 审阅器在公开投影上确实出现 build binding 失败，该失败及原源码保持不变；新的公开审阅器分别核查公开字节身份和 manifest 中的原始身份声明，没有把投影文件的哈希冒充私人原件。
+
+真实只读复核覆盖 52 项源／输入身份、全部 100,329 次已保存调用、12 条 gate→MEM→真实状态回灌链和三组相同 MEM 日志。审阅耗时 0.310420 秒，包含恢复、旧审阅器失败及两项篡改拒绝的完整包装器 0.528652 秒；没有新增原生调用、训练或科学样本。
+
+根审查发现旧 Git 物化 helper 虽只调用对象读取，但 partial clone 可隐式取回缺失对象，因此原 `network_fetches=0` 不能当测量结论。新增离线入口以空 Git transport allowlist、禁止 lazy fetch 和 replace refs 等约束读取，实际九项控制全部通过：允许本地 file 协议的正例能恢复缺 blob，受限读取明确失败且对象仍缺失；Git replace 正例会换内容，新入口保持原对象。实际固定 SOURCE_LOCK 的 102 文件／204 次读取成功，空库 CLI 返回失败。旧 helper、SOURCE_LOCK 和科学 run 原字节保留；新入口的来源准备明确通过已授权 GitHub 恢复五个缺失对象，单独记录，不冒充无网络取得来源。详见 [offline_git/README.md](native_memory_gate_public_replay/offline_git/README.md)。
 
 ### MEM 的全输入机器精化与同字节回归
 
@@ -272,7 +290,7 @@ HOLD 的增益为 1 并不妨碍上述结论；关键是记忆方向不逐步累
 
 交付期间 main 再前进到 `6bb85878eed3cacb0e1f11a18efcae0d610e734e`。本轮审阅其五个提交、30 个文件，按原始 Git 对象和 mode 合入；其中九个 Rust 文件、两个规范文件、19 个有限 law 研究文件，共 354,116 字节。对象清单、源码校验和保存结果复核见 [UPSTREAM_E0FF2D9D_6BB85878_REVIEW.json](validation/UPSTREAM_E0FF2D9D_6BB85878_REVIEW.json)。
 
-这次确有新代码接线：[ResearchJointPortfolioV1](../../codex-rs/hepta-agentd/src/research_joint_portfolio.rs) 固定联合模型、continuation、语义声明及 MP1 成本配置，在一次 owner 状态变更之前完成全部合法动作的估值；执行后的 refinement／四输出交付由单独 ack 确认。动作使用命名模态，估值表保留调用方顺序，避免 encoder 与 MP1 的模态序号混淆。这个研究控制器不会安装到普通 Agentd dispatch，返回权限仍为 DENY_ALL，语义摘要是声明而非已认证观测；它不自动提供普通宿主的独立评价、学习信用或采用链。相同 Rust crate 已变化，早先 324 pass 是旧源码结果，共同树需再运行标准 gate。
+这次确有新代码接线：[ResearchJointPortfolioV1](../../codex-rs/hepta-agentd/src/research_joint_portfolio.rs) 固定联合模型、continuation、语义声明及 MP1 成本配置，在一次 owner 状态变更之前完成全部合法动作的估值；执行后的 refinement／四输出交付由单独 ack 确认。动作使用命名模态，估值表保留调用方顺序，避免 encoder 与 MP1 的模态序号混淆。这个研究控制器不会安装到普通 Agentd dispatch，返回权限仍为 DENY_ALL，语义摘要是声明而非已认证观测；它不自动提供普通宿主的独立评价、学习信用或采用链。相同 Rust crate 已变化，早先 324 pass 是旧源码结果；后续共同树标准 gate 已得到 555 pass，详细来源与范围见上文。
 
 新增 [dirichlet_joint_20261228](../../experiments/multimodal_output_portfolio/dirichlet_joint_20261228/README_ZH.md) 将二原子方法推进到任意预先声明的完整有限联合支撑，以固定 Dirichlet prior 的 likelihood mixture 控制所有 row 与访问时刻，再求 reverse-KL 球上的 entropic 上下值。证明包含未见原子的质量分配与边界分支；其条件仍要求固定条件 law、完整支撑与预定 prior，F64 实现没有有向舍入的总体误差保证。
 
@@ -296,7 +314,7 @@ HOLD 的增益为 1 并不妨碍上述结论；关键是记忆方向不逐步累
 
 |顺序|具体工程／研究工作|通过标准及当前状态|
 |---|---|---|
-|1. 普通宿主闭环|在共同树整合 typed kernel、role seal、真实 committed provider、独立评价端、信任材料和唯一 ledger／witness；复用完整就绪准入。|准入修复在此前候选上 324 pass；新增主线 Rust 的共同树 gate 正在执行，旧结果不覆盖新源码。真实普通请求需跑通 outcome→credit→候选→独立比较→采用／保持→下一次使用→冷恢复；宿主组合材料和适配仍未齐全。|
+|1. 普通宿主闭环|在共同树整合 typed kernel、role seal、真实 committed provider、独立评价端、信任材料和唯一 ledger／witness；复用完整就绪准入。|准入修复和新增主线 Rust 的共同树标准 gate 已得到 555 pass，并以实际重建 CLI 复查终端捕获；正在新增的 bootstrap 使用单独冻结与 gate，旧结果不覆盖它。真实普通请求需跑通 outcome→credit→候选→独立比较→采用／保持→下一次使用→冷恢复；宿主组合材料和适配仍未齐全。|
 |2. 分离活动状态、精确事实与 belief|将 HCSN 的收缩活动核、HOLD 恒等记忆和不确定性更新分别绑定到同一生命周期 ABI。|数值步与 HOLD 已有原生证据。研究级适配器和七参数标记任务通过相应范围；需接生产 owner、实际任务的写入依据、重启／撤销与错误修正。|
 |3. 可学习表征与预测|真实模态 encoder→来源明确的 Cell frame→语义／时序基座→校准预测。HIA 实现投影、状态更新、损失、eligibility 和有限参数增量。|现有七个四维 head 不等于七类通用能力。训练共享基座、真实模态质量、深层信用与完整 HIA 学习图仍开放；将同信息线性、树、精确索引及成熟 Agent 纳入对照。|
 |4. 可识别局部学习|记录行为／目标概率、合法历史、延迟、支持域与总成本；把全局 NDU 和局部 teaching signal 分开。|600 个精确有限案例验证了声明公式及反例。生产日志仍需满足这些条件，截断比例、改变目标和未观测反事实不能默认为无偏。|
