@@ -1,0 +1,10 @@
+diff --git a/codex-rs/hepta-neuron/src/causal_precommit.rs b/codex-rs/hepta-neuron/src/causal_precommit.rs
+--- a/codex-rs/hepta-neuron/src/causal_precommit.rs
++++ b/codex-rs/hepta-neuron/src/causal_precommit.rs
+@@ -321,3 +321,6 @@
+     assert_eq!((accepted,blocked,readbacks),(4,9,1));
+     println!("PRECOMMIT compact cuts=13 recovered={accepted} blocked={blocked} readbacks={readbacks} resumed=4");
+ }
++
++#[path = "causal_witness.rs"]
++mod witness;

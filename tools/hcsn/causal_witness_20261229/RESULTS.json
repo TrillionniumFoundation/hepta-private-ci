@@ -1,0 +1,28 @@
+{
+  "scope": "offline CPU Linux x86_64, captured test summary subset, no live calls or independent signatures",
+  "host_commit": "f49b329c57c5ac812d5a6dbf1a5c3675b64e538c",
+  "tree": "0a492d6f3207afb37e70f2963dc75603cec70870",
+  "regular_files": 10449,
+  "manifest_sha256": "8b1fd92a82ff9166131a74cfc2a2e7ed6f78566c41ceab0ef0ff000678088873",
+  "toolchain": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+  "authority": "DENY_ALL",
+  "adopted_models": 0,
+  "files": {
+    "causal_registered.rs": "646b75ffae297d9e8dd1ab7371c6003eabbbe06065111adfacf701a8b7802597",
+    "causal_execute.rs": "02ab1e67cc638afdbfffdcc3056b40a8a236ae3384423976b5d60533c713a387",
+    "causal_handoff.rs": "27903a382c1a957f180c907ab3fc2ab10323251137cee00e6df45c3b254ea292",
+    "causal_relay.rs": "b94f2fcead7be0089555b6f943ec5e4c05414423e02de4848b86fe9280988b5e",
+    "causal_precommit.rs": "9cd63da8eab7b2bedf7ae2a3b3fcf5b3c89c7b34557757424a803d18a01f3d81",
+    "causal_witness.rs": "36d140a509b6292172eb0ab52f1b0894ed25a0458b240bdb224850ae5519c872"
+  },
+  "wide": true,
+  "record": {
+    "tests": [
+      "causal_registered::dense::handoff::relay::precommit::witness::compact_witness"
+    ],
+    "lines": [
+      "WITNESS compact processes=28 recovered=4 blocked=10 readback=1 replays=3 resumed=4"
+    ],
+    "result": "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 356 filtered out; finished in 103.40s"
+  }
+}
