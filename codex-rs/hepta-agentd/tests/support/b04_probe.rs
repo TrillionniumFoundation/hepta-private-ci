@@ -879,7 +879,7 @@ async fn deliver(through_cli: bool) -> TestResult<()> {
     }
     assert_eq!(through_cli, request.worker_pin.is_some());
     let mut journal =
-        super::DurableInferenceControl::open(&request.journal_path(&probe), /*capacity*/ 32)?;
+        super::DurableInferenceControl::open(request.journal_path(&probe), /*capacity*/ 32)?;
     if request.phase != ResponsePhase::Normal && !request.fifth() {
         assert!(through_cli && request.public_route && request.successor);
     }

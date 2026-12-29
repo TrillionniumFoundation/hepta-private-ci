@@ -147,6 +147,22 @@ fn ticket_file(fresh: bool) -> &'static str {
     }
 }
 
+struct PublicationSelection<'a> {
+    files: &'a publication::PublicationFixture,
+    owner: &'a art::LearningArtifactOwnerService,
+    request: &'a art::LearningArtifactPublishRequestV1,
+    publication: PublishedSharedTerminalCandidateV1,
+    candidate: &'a SharedTerminalCandidateV1,
+    replay: &'a memory::SharedExperienceUseV1,
+    ledger: &'a log::LedgerWriter,
+    selector: (
+        &'a art::ArtifactSelectionVerifierV1,
+        &'a art::TrustedArtifactSelectorV1,
+        &'a SigningKey,
+    ),
+    fresh: bool,
+}
+
 struct Fixture<'a> {
     source: &'a memory::CognitiveStore,
     access: &'a memory::CognitiveAccess,
@@ -305,22 +321,18 @@ impl Fixture<'_> {
         Ok((replay, candidate))
     }
 
-    async fn consume(
-        &self,
-        files: &publication::PublicationFixture,
-        owner: &art::LearningArtifactOwnerService,
-        request: &art::LearningArtifactPublishRequestV1,
-        publication: PublishedSharedTerminalCandidateV1,
-        candidate: &SharedTerminalCandidateV1,
-        replay: &memory::SharedExperienceUseV1,
-        ledger: &log::LedgerWriter,
-        selector: (
-            &art::ArtifactSelectionVerifierV1,
-            &art::TrustedArtifactSelectorV1,
-            &SigningKey,
-        ),
-        fresh: bool,
-    ) -> TestResult<Live> {
+    async fn consume(&self, selection: PublicationSelection<'_>) -> TestResult<Live> {
+        let PublicationSelection {
+            files,
+            owner,
+            request,
+            publication,
+            candidate,
+            replay,
+            ledger,
+            selector,
+            fresh,
+        } = selection;
         let (policy, trusted, test_key) = selector;
         let trust = &files.config.trust;
         let agent = self.agent;
@@ -539,9 +551,17 @@ async fn dataset_withdrawal_reopens_and_only_clean_reselection_restores_read() -
     )?;
     let selector = (&policy, &trusted, &test_key);
     let mut live = fixture
-        .consume(
-            &files, &owner, &publish, first, &candidate, &replay, &ledger, selector, false,
-        )
+        .consume(PublicationSelection {
+            files: &files,
+            owner: &owner,
+            request: &publish,
+            publication: first,
+            candidate: &candidate,
+            replay: &replay,
+            ledger: &ledger,
+            selector,
+            fresh: false,
+        })
         .await?;
 
     // The source-host input is a controlled same-scope notice, not an
@@ -728,17 +748,17 @@ async fn dataset_withdrawal_reopens_and_only_clean_reselection_restores_read() -
         Err(art::ArtifactSelectionError::CurrentHeadMismatch)
     ));
     let fresh = fixture
-        .consume(
-            &files,
-            &final_owner,
-            &replacement,
-            output,
-            &clean,
-            &new_replay,
-            &clean_ledger,
+        .consume(PublicationSelection {
+            files: &files,
+            owner: &final_owner,
+            request: &replacement,
+            publication: output,
+            candidate: &clean,
+            replay: &new_replay,
+            ledger: &clean_ledger,
             selector,
-            true,
-        )
+            fresh: true,
+        })
         .await?;
     assert_ne!(live.ticket.selection_id, fresh.ticket.selection_id);
     assert_ne!(live.ticket.artifact_id, fresh.ticket.artifact_id);

@@ -430,7 +430,7 @@ async fn run_fixture(next: Continuation) -> TestResult<()> {
         // advanced the ledger frontier in the captured branch.
         let stable = capture_bytes()?;
         assert_eq!(
-            recovered
+            history_reader
                 .saved_outcome_event_digest(&reopened, &first_id, &CancellationToken::new())
                 .await?,
             Some(reference)
@@ -562,6 +562,15 @@ async fn run_fixture(next: Continuation) -> TestResult<()> {
         .clone();
     assert_eq!(after.request, pending.request);
     assert!(after.response.is_some());
+    // Cold recovery above needs no live Decision. Only the separate read-only
+    // projection below reloads its original Decision binding.
+    let learning = NativeDurableTerminalLearningV1::new(
+        host.handle.clone(),
+        host.policy.clone(),
+        host.original.clone(),
+        client,
+        Duration::from_secs(/*secs*/ 5),
+    )?;
     assert!(
         learning
             .saved_history_pair(&control, &second_id, &CancellationToken::new())
@@ -583,13 +592,6 @@ async fn run_fixture(next: Continuation) -> TestResult<()> {
     assert_eq!(host.records().await?, before);
     assert_eq!(control.native_record(&second_id), Some(&physical));
 
-    let learning = NativeDurableTerminalLearningV1::new(
-        host.handle.clone(),
-        host.policy.clone(),
-        host.original.clone(),
-        client,
-        Duration::from_secs(/*secs*/ 5),
-    )?;
     let repeated = host
         .driver
         .run_intelligence_with_durable_learning(

@@ -1,5 +1,6 @@
 //! Test-only handoff of public NPQ6 references. No Chain submission or adoption here.
 use super::*;
+use codex_hepta_automation::AuthorizedTaskFlowEffectRequest;
 use std::io::Write;
 use std::path::PathBuf;
 
@@ -74,13 +75,15 @@ async fn staged_pon_references_survive_reopen_without_a_second_delivery() {
             .execute_authorized_taskflow_effect(
                 &authority,
                 &mut driver,
-                &effect,
-                wire,
-                &owner,
-                &signed,
-                &binding,
-                "pon-reference-dispatch",
-                /*now_ms*/ 30,
+                AuthorizedTaskFlowEffectRequest {
+                    intent: &effect,
+                    wire_payload: wire,
+                    fence: &owner,
+                    signed_grant: &signed,
+                    expected_binding: &binding,
+                    command_id: "pon-reference-dispatch",
+                    now_ms: 30,
+                },
             )
             .await
             .expect("stage the reference");
@@ -95,13 +98,15 @@ async fn staged_pon_references_survive_reopen_without_a_second_delivery() {
             .execute_authorized_taskflow_effect(
                 &authority,
                 &mut driver,
-                &effect,
-                wire,
-                &owner,
-                &signed,
-                &binding,
-                "pon-reference-dispatch",
-                /*now_ms*/ 31,
+                AuthorizedTaskFlowEffectRequest {
+                    intent: &effect,
+                    wire_payload: wire,
+                    fence: &owner,
+                    signed_grant: &signed,
+                    expected_binding: &binding,
+                    command_id: "pon-reference-dispatch",
+                    now_ms: 31,
+                },
             )
             .await;
         assert!(again.is_err());

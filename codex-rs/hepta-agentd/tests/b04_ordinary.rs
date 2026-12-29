@@ -814,7 +814,7 @@ async fn run_case(
     assert!(!audit_revocation || inspect_after_restart);
     let temporary = worker_pin
         .as_ref()
-        .is_some_and(|pin| pin.temporary_history());
+        .is_some_and(reopen::WorkerPin::temporary_history);
     use std::os::unix::net::SocketAddr;
 
     let identity = "018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12";
@@ -1795,11 +1795,9 @@ async fn run_case(
                 .native_record(reopen::RENEWED)
                 .ok_or("fourth missing")?;
             assert_eq!(last.request.worker_generation, plain_generation);
-            assert!(
-                last.observation
-                    .as_ref()
-                    .is_some_and(|output| output.succeeded())
-            );
+            assert!(last.observation.as_ref().is_some_and(
+                codex_hepta_infer_worker_host::native_app_server::NativeRunOutput::succeeded
+            ));
             if let Some(source) = recovered.as_ref() {
                 let answers = source.observed()?;
                 for (item, expected) in [&saved, &second, &record, last].into_iter().zip(answers) {

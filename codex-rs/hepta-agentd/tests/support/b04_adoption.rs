@@ -237,9 +237,17 @@ async fn ordinary_reopens_revoked_then_dispatches_clean_selection() -> TestResul
     )?;
     let selector = (&policy, &trusted, &test_key);
     let mut live = fixture
-        .consume(
-            &files, &owner, &publish, first, &candidate, &replay, &ledger, selector, false,
-        )
+        .consume(PublicationSelection {
+            files: &files,
+            owner: &owner,
+            request: &publish,
+            publication: first,
+            candidate: &candidate,
+            replay: &replay,
+            ledger: &ledger,
+            selector,
+            fresh: false,
+        })
         .await?;
     fleet.start(&agent)?;
     let (_, before) = fleet.wait_ready(&agent, /*generation*/ 1).await?;
@@ -410,7 +418,6 @@ async fn ordinary_reopens_revoked_then_dispatches_clean_selection() -> TestResul
     } = live;
     drop((ticket, model, selected, candidate, ledger, replay));
     drop(publish);
-    drop(fixture);
     drop(host);
     drop(source);
     eprintln!("B04_ADOPTION step=withdrawal_persisted");
@@ -547,17 +554,17 @@ async fn ordinary_reopens_revoked_then_dispatches_clean_selection() -> TestResul
     assert!(latest.registry().is_eligible(&artifact_b.artifact_id));
     assert!(final_owner.withdrawal_registry().is_withdrawn(old_dataset));
     let mut fresh = fixture
-        .consume(
-            &files,
-            &final_owner,
-            &replacement,
-            output,
-            &clean,
-            &new_replay,
-            &clean_ledger,
+        .consume(PublicationSelection {
+            files: &files,
+            owner: &final_owner,
+            request: &replacement,
+            publication: output,
+            candidate: &clean,
+            replay: &new_replay,
+            ledger: &clean_ledger,
             selector,
-            true,
-        )
+            fresh: true,
+        })
         .await?;
     assert_ne!(old_probe.selection, fresh.probe.selection);
     assert_ne!(old_probe.support, fresh.probe.support);

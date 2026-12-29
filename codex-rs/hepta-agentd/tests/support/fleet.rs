@@ -51,6 +51,8 @@ pub(crate) struct FleetHarness {
 }
 
 impl FleetHarness {
+    // Individual integration binaries use different constructors from this shared fixture.
+    #[allow(dead_code)]
     pub(crate) fn new() -> Result<Self> {
         Self::with_socket_budget(None)
     }

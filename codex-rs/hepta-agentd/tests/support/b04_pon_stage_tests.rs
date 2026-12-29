@@ -88,7 +88,11 @@ fn clock() -> Result<u64> {
 fn run_for(record: &NativeRunRecord) -> Result<String> {
     ensure!(record.request.request_id == FIRST);
     ensure!(record.request.worker_generation == 1);
-    ensure!(record.observation.as_ref().is_some_and(|o| o.succeeded()));
+    ensure!(
+        record.observation.as_ref().is_some_and(
+            codex_hepta_infer_worker_host::native_app_server::NativeRunOutput::succeeded
+        )
+    );
     let dispatch = record.dispatch.as_ref().context("no native dispatch")?;
     ensure!(dispatch.codex_authority_epoch == Some(9));
     ensure!(dispatch.codex_revocation_revision == Some(1));
