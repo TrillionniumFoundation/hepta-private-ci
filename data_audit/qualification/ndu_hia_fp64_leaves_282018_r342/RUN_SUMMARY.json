@@ -1,0 +1,135 @@
+{
+  "schema": "ndu.hia-fp64-leaves-actual-summary.v1",
+  "provenance": {
+    "host": "rog",
+    "job_id": "1a2c1a8b023-49c7-15679",
+    "request_digest": "978960a4129f77fbf03e58eb531525b90c27965f009e7fd9970d828620aafe0e",
+    "fingerprint": "10919365029339822075",
+    "source_bundle_blob": "ea794dd234b96a14f9db7d1bd914de3ef8167559",
+    "source_bundle_sha256": "695589f6cdc245d77d9b2134ec61044f8d4fd87bc1bf8507c4153c668f348999"
+  },
+  "actual": {
+    "complete": true,
+    "native_cases": 96,
+    "native_passed": 96,
+    "contract_cases": 5,
+    "contract_passed": 5,
+    "all_inputs_unchanged": true,
+    "all_mxcsr_preserved": true,
+    "counts": {
+      "build": {
+        "helper_build_attempts": 1,
+        "helper_build_returns": 1,
+        "linked_leaves": 3,
+        "logged_tool_commands": 7
+      },
+      "compiler": {
+        "assemble_program": 4,
+        "compile_program_machine": 3,
+        "emit_program_machine": 6,
+        "verify_program": 10
+      },
+      "exact_reference": {
+        "binary_operations": 165,
+        "integer_bit_peak": 2098,
+        "oracle_calls": 63,
+        "roundings": 161
+      },
+      "native": {
+        "by_kernel": {
+          "residual": 42,
+          "scale7": 22,
+          "slope": 32
+        },
+        "image_load_attempts": 4,
+        "image_loads": 4,
+        "mprotect": 186,
+        "native_intents": 96,
+        "native_returns": 96,
+        "shim_get": 386,
+        "shim_mask": 1,
+        "shim_set": 193
+      }
+    },
+    "elapsed_seconds": 1.0345598679996328,
+    "elapsed_scope": "this frozen qualification; not a performance comparison",
+    "journal_events": 369,
+    "first_error": null,
+    "late_errors": []
+  },
+  "identity": {
+    "deployed_sources": 65,
+    "deployed_source_identity_equal": true,
+    "preflight_files": 129,
+    "preflight_identity_equal": true,
+    "runtime_files": 31,
+    "runtime_file_identity_equal": true,
+    "whole_runtime_snapshot_equal": false,
+    "maps_change_expected": "four ELF images loaded; file identity and process maps are separate observations"
+  },
+  "exclusions": {
+    "full_solver_calls": 0,
+    "model_calls": 0,
+    "same_forward_model_tapes_created": 0,
+    "fallbacks": 0,
+    "retries": 0,
+    "issued_catalog_mutations": 0
+  },
+  "scope": {
+    "native": "96 frozen calls of three research leaves; conditional RNE word semantics",
+    "official_refinement": "UNSUPPORTED/OPEN; this run does not invoke or promote it",
+    "owner": "fixture refusal/order/prefix checks only, no live EpisodeCounter",
+    "witness": "ell/t and seven partials are caller inputs, not derived/validated here"
+  },
+  "result_original": {
+    "git_blob": "82aa7ae34af2c329589ace46f9eeb1c58fa37048",
+    "bytes": 328270,
+    "sha256": "03502baee7d0c67de51658a836c9f695dcea3c8f7e17583358caeb815908b169"
+  },
+  "original_evidence": {
+    "collection_job": {
+      "host": "rog",
+      "job_id": "1a2c1b80839-49c7-159e0",
+      "digest": "c436919aebc9481de79b6d45ae9283bc1a7095e57dc2c75c86706fe76401afc5",
+      "fingerprint": "14138648174743078941",
+      "key": "ndu-hia-fp64-leaves-282018-r340-v1-original-evidence"
+    },
+    "collection_receipt": {
+      "path": "/home/qian-qi/ndu-hia-fp64-leaves-282018-r340-v1-evidence/COLLECTION_RESULT.json",
+      "bytes": 11849,
+      "sha256": "419db955c8454beac4e8551a39be2950e61de44adb5603467229701d138e7536",
+      "version": "66306:27062298:11849:1798546393990753643:1798546393990753643",
+      "pages": 1,
+      "final_identity_equal": true
+    },
+    "local_archive": {
+      "bytes": 845599,
+      "contract_cases_passed": 5,
+      "journal_kinds": {
+        "case_started": 96,
+        "exact_reference_intent": 63,
+        "helper_build_intent": 1,
+        "leaf_build_intent": 3,
+        "mxcsr_capability": 1,
+        "mxcsr_capability_intent": 1,
+        "native_intent": 96,
+        "native_outcome": 96,
+        "profile_negative_intent": 1,
+        "qualification_started": 1,
+        "raw_return_before_contract_refusal": 1,
+        "residual_early_acceptance": 1,
+        "retained_image_load_intent": 4,
+        "retained_image_loaded": 4
+      },
+      "journal_rows": 369,
+      "native_cases_passed": 96,
+      "new_scientific_calls": 0,
+      "original_tar_members": 39,
+      "path": "/tmp/ndu_r342_recovery_282018/Hepta_NDU_HIA_FP64_Leaves_Evidence_R342.zip",
+      "sha256": "c4f69c9bb5e48e3c4f6b16ce6819c2f1d506bbfda3124a0bfc2ec42b35526b8a",
+      "whole_member_roundtrip": true,
+      "zip_members": 11
+    },
+    "library_file_id": "libfile_fde3_f-ca4f694b00408191868632521da06ddd_8da960a3c0b48191a74898256d846263"
+  }
+}
