@@ -323,7 +323,7 @@ impl Case {
     fn finalize_claims(&mut self) {
         let mask=self.specification[11];
         assert_eq!(mask>>19,0);
-        let fault=|bit|mask&(1_u64<<bit)!=0;
+        let fault=|bit: u32|mask&(1_u64<<bit)!=0_u64;
         if fault(1) {
             if self.snapshot.collected_at_micros==0 {self.snapshot.collected_at_micros=1;}
             self.now=self.snapshot.collected_at_micros-1;
