@@ -1,0 +1,229 @@
+hia-asm.v1 hepta.hia.program.v9 hcsn_walsh_memory
+fn sign8(address:u64,index:usize) -> (i64) effects(trap) entry(entry)
+block entry(address:u64,index:usize)
+  four:u64 = const() {"value":4}
+  two:u64 = const() {"value":2}
+  one:u64 = const() {"value":1}
+  col:u64 = int.cast(index) {"mode":"checked"}
+  masked:u64 = bit.and(address,col)
+  s4:u64 = int.shr.checked(masked,four)
+  m4:u64 = bit.xor(masked,s4)
+  s2:u64 = int.shr.checked(m4,two)
+  m2:u64 = bit.xor(m4,s2)
+  s1:u64 = int.shr.checked(m2,one)
+  m1:u64 = bit.xor(m2,s1)
+  odd:u64 = bit.and(m1,one)
+  even:bool = compare.ne(odd,one)
+  positive:i64 = const() {"value":1}
+  negative:i64 = const() {"value":-1}
+  result:i64 = select(even,positive,negative)
+  ret(result)
+end
+fn codebit(value:u64,bit:u64) -> (i64) effects() entry(entry)
+block entry(value:u64,bit:u64)
+  empty:u64 = const() {"value":16}
+  zero:i64 = const() {"value":0}
+  pos:i64 = const() {"value":1}
+  neg:i64 = const() {"value":-1}
+  masked:u64 = bit.and(value,bit)
+  high:bool = compare.eq(masked,bit)
+  absent:bool = compare.eq(value,empty)
+  signed:i64 = select(high,pos,neg)
+  result:i64 = select(absent,zero,signed)
+  ret(result)
+end
+fn classify(value:i64,extent:i64,bit:u32) -> (u32) effects(trap) entry(entry)
+block entry(value:i64,extent:i64,bit:u32)
+  zero:u32 = const() {"value":0}
+  invalid:u32 = const() {"value":17}
+  negative:i64 = int.neg.checked(extent)
+  pos:bool = compare.eq(value,extent)
+  neg:bool = compare.eq(value,negative)
+  other:u32 = select(neg,zero,invalid)
+  result:u32 = select(pos,bit,other)
+  ret(result)
+end
+fn walsh_get(field:readbuf,key:u64) -> (u32) effects(read,trap) entry(entry)
+block entry(field:readbuf,key:u64)
+  first:usize = const() {"value":0}
+  zero:i64 = const() {"value":0}
+  jump read(field,key,first,first,zero,zero,zero,zero)
+block read(src:readbuf,addr:u64,i:usize,n:usize,a:i64,b:i64,c:i64,d:i64)
+  eight:usize = const() {"value":8}
+  one:usize = const() {"value":1}
+  ib:usize = int.add.checked(i,eight)
+  ic:usize = int.add.checked(ib,eight)
+  id:usize = int.add.checked(ic,eight)
+  next:usize = int.add.checked(id,eight)
+  col:usize = int.add.checked(n,one)
+  sign:i64 = call(addr,n) {"function":"sign8"}
+  wa:u64 = buffer.load.u64.le(src,i)
+  wb:u64 = buffer.load.u64.le(src,ib)
+  wc:u64 = buffer.load.u64.le(src,ic)
+  wd:u64 = buffer.load.u64.le(src,id)
+  ia0:i64 = int.cast(wa) {"mode":"wrap"}
+  ib0:i64 = int.cast(wb) {"mode":"wrap"}
+  ic0:i64 = int.cast(wc) {"mode":"wrap"}
+  id0:i64 = int.cast(wd) {"mode":"wrap"}
+  sa:i64 = int.mul.checked(ia0,sign)
+  sb:i64 = int.mul.checked(ib0,sign)
+  sc:i64 = int.mul.checked(ic0,sign)
+  sd:i64 = int.mul.checked(id0,sign)
+  na:i64 = int.add.checked(a,sa)
+  nb:i64 = int.add.checked(b,sb)
+  nc:i64 = int.add.checked(c,sc)
+  nd:i64 = int.add.checked(d,sd)
+  length:usize = buffer.len(src)
+  done:bool = compare.eq(next,length)
+  branch done decode(col,na,nb,nc,nd) read(src,addr,next,col,na,nb,nc,nd)
+block decode(width:usize,x:i64,y:i64,z:i64,w:i64)
+  missing:u32 = const() {"value":16}
+  bad:u32 = const() {"value":17}
+  zero64:i64 = const() {"value":0}
+  one32:u32 = const() {"value":1}
+  two32:u32 = const() {"value":2}
+  four32:u32 = const() {"value":4}
+  eight32:u32 = const() {"value":8}
+  dim:i64 = int.cast(width) {"mode":"checked"}
+  xy:i64 = bit.or(x,y)
+  zw:i64 = bit.or(z,w)
+  all:i64 = bit.or(xy,zw)
+  empty:bool = compare.eq(all,zero64)
+  bit0:u32 = call(x,dim,one32) {"function":"classify"}
+  bit1:u32 = call(y,dim,two32) {"function":"classify"}
+  bit2:u32 = call(z,dim,four32) {"function":"classify"}
+  bit3:u32 = call(w,dim,eight32) {"function":"classify"}
+  pair0:u32 = bit.or(bit0,bit1)
+  pair1:u32 = bit.or(bit2,bit3)
+  joint:u32 = bit.or(pair0,pair1)
+  malformed:bool = compare.ge(joint,missing)
+  nonempty:u32 = select(malformed,bad,joint)
+  result:u32 = select(empty,missing,nonempty)
+  ret(result)
+end
+fn walsh_put(field:mutbuf,table:readbuf,key:u64,old:u64,requested:u64) -> (u32) effects(read,write,trap) entry(entry)
+block entry(field:mutbuf,table:readbuf,key:u64,old:u64,requested:u64)
+  stride:u64 = const() {"value":17}
+  eight:u64 = const() {"value":8}
+  empty:u64 = const() {"value":16}
+  base:u64 = int.mul.checked(old,stride)
+  index:u64 = int.add.checked(base,requested)
+  offset:u64 = int.mul.checked(index,eight)
+  pos:usize = int.cast(offset) {"mode":"checked"}
+  choice:u64 = buffer.load.u64.le(table,pos)
+  skip:bool = compare.eq(choice,empty)
+  target:bool = compare.ne(requested,empty)
+  refused:bool = bool.and(skip,target)
+  same:bool = compare.eq(choice,old)
+  noop:bool = bool.or(refused,same)
+  branch noop finish(choice) prepare(field,key,old,choice)
+block prepare(weights:mutbuf,address:u64,before:u64,after:u64)
+  first:usize = const() {"value":0}
+  one:u64 = const() {"value":1}
+  two:u64 = const() {"value":2}
+  four:u64 = const() {"value":4}
+  high:u64 = const() {"value":8}
+  a0:i64 = call(before,one) {"function":"codebit"}
+  b0:i64 = call(before,two) {"function":"codebit"}
+  c0:i64 = call(before,four) {"function":"codebit"}
+  d0:i64 = call(before,high) {"function":"codebit"}
+  a1:i64 = call(after,one) {"function":"codebit"}
+  b1:i64 = call(after,two) {"function":"codebit"}
+  c1:i64 = call(after,four) {"function":"codebit"}
+  d1:i64 = call(after,high) {"function":"codebit"}
+  da:i64 = int.sub.checked(a1,a0)
+  db:i64 = int.sub.checked(b1,b0)
+  dc:i64 = int.sub.checked(c1,c0)
+  dd:i64 = int.sub.checked(d1,d0)
+  jump write(weights,address,first,first,after,da,db,dc,dd)
+block write(dst:mutbuf,addr:u64,i:usize,n:usize,new:u64,x:i64,y:i64,z:i64,w:i64)
+  size:usize = const() {"value":8}
+  increment:usize = const() {"value":1}
+  ib:usize = int.add.checked(i,size)
+  ic:usize = int.add.checked(ib,size)
+  id:usize = int.add.checked(ic,size)
+  next:usize = int.add.checked(id,size)
+  col:usize = int.add.checked(n,increment)
+  sign:i64 = call(addr,n) {"function":"sign8"}
+  wa:u64 = buffer.load.u64.le(dst,i)
+  wb:u64 = buffer.load.u64.le(dst,ib)
+  wc:u64 = buffer.load.u64.le(dst,ic)
+  wd:u64 = buffer.load.u64.le(dst,id)
+  a:i64 = int.cast(wa) {"mode":"wrap"}
+  b:i64 = int.cast(wb) {"mode":"wrap"}
+  c:i64 = int.cast(wc) {"mode":"wrap"}
+  d:i64 = int.cast(wd) {"mode":"wrap"}
+  sa:i64 = int.mul.checked(x,sign)
+  sb:i64 = int.mul.checked(y,sign)
+  sc:i64 = int.mul.checked(z,sign)
+  sd:i64 = int.mul.checked(w,sign)
+  na:i64 = int.add.checked(a,sa)
+  nb:i64 = int.add.checked(b,sb)
+  nc:i64 = int.add.checked(c,sc)
+  nd:i64 = int.add.checked(d,sd)
+  ra:u64 = int.cast(na) {"mode":"wrap"}
+  rb:u64 = int.cast(nb) {"mode":"wrap"}
+  rc:u64 = int.cast(nc) {"mode":"wrap"}
+  rd:u64 = int.cast(nd) {"mode":"wrap"}
+  _ = buffer.store.u64.le(dst,i,ra)
+  _ = buffer.store.u64.le(dst,ib,rb)
+  _ = buffer.store.u64.le(dst,ic,rc)
+  _ = buffer.store.u64.le(dst,id,rd)
+  length:usize = buffer.len(dst)
+  done:bool = compare.eq(next,length)
+  branch done finish(new) write(dst,addr,next,col,new,x,y,z,w)
+block finish(value:u64)
+  result:u32 = int.cast(value) {"mode":"checked"}
+  ret(result)
+end
+fn scorebit(bits:u64,mask:u64) -> (u64) effects() entry(entry)
+block entry(bits:u64,mask:u64)
+  absolute:u64 = const() {"value":2147483647}
+  sign:u64 = const() {"value":2147483648}
+  threshold:u64 = const() {"value":1028443341}
+  zero:u64 = const() {"value":0}
+  stop:u64 = const() {"value":16}
+  mag:u64 = bit.and(bits,absolute)
+  polarity:u64 = bit.and(bits,sign)
+  pos:bool = compare.eq(polarity,zero)
+  accept:bool = compare.ge(mag,threshold)
+  out:u64 = select(pos,mask,zero)
+  result:u64 = select(accept,out,stop)
+  ret(result)
+end
+fn walsh_decode(scores:readbuf,table:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(scores:readbuf,table:mutbuf)
+  first:usize = const() {"value":0}
+  jump row(scores,table,first,first)
+block row(src:readbuf,dst:mutbuf,i:usize,j:usize)
+  size:usize = const() {"value":8}
+  one:u64 = const() {"value":1}
+  two:u64 = const() {"value":2}
+  four:u64 = const() {"value":4}
+  eight:u64 = const() {"value":8}
+  empty:u64 = const() {"value":16}
+  shift:u64 = const() {"value":32}
+  k:usize = int.add.checked(i,size)
+  next:usize = int.add.checked(k,size)
+  after:usize = int.add.checked(j,size)
+  xy:u64 = buffer.load.u64.le(src,i)
+  zw:u64 = buffer.load.u64.le(src,k)
+  y:u64 = int.shr.checked(xy,shift)
+  w:u64 = int.shr.checked(zw,shift)
+  a:u64 = call(xy,one) {"function":"scorebit"}
+  b:u64 = call(y,two) {"function":"scorebit"}
+  c:u64 = call(zw,four) {"function":"scorebit"}
+  d:u64 = call(w,eight) {"function":"scorebit"}
+  low:u64 = bit.or(a,b)
+  high:u64 = bit.or(c,d)
+  raw:u64 = bit.or(low,high)
+  refused:bool = compare.ge(raw,empty)
+  choice:u64 = select(refused,empty,raw)
+  _ = buffer.store.u64.le(dst,j,choice)
+  length:usize = buffer.len(src)
+  done:bool = compare.eq(next,length)
+  branch done finish() row(src,dst,next,after)
+block finish()
+  status:u32 = const() {"value":0}
+  ret(status)
+end
