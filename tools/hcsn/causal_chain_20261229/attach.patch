@@ -1,0 +1,10 @@
+diff --git a/codex-rs/hepta-neuron/src/causal_race.rs b/codex-rs/hepta-neuron/src/causal_race.rs
+--- a/codex-rs/hepta-neuron/src/causal_race.rs
++++ b/codex-rs/hepta-neuron/src/causal_race.rs
+@@ -267,3 +267,6 @@
+     }
+     println!("RACE compact trials=4 processes=12 busy_pairs=4 journal_blocks=4 commits=4 retry_readbacks=1 retry_replays=3");
+ }
++
++#[path = "causal_chain.rs"]
++mod chain;
