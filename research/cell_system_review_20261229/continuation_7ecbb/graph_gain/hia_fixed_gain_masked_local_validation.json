@@ -1,0 +1,74 @@
+{
+  "schema": "hepta.cell.fixed-gain-masked-local-validation.v1",
+  "command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tools/hcsn/cell_graph_20261229",
+    "-p",
+    "test_hia_fixed_gain_masked.py",
+    "-v"
+  ],
+  "exit_code": 0,
+  "tool_wall_seconds": 0.413453352,
+  "tests_passed": 7,
+  "complete_output": "test_actual_mask_fragment_selects_all_word_bits (test_hia_fixed_gain_masked.MaskedFixedGainTests.test_actual_mask_fragment_selects_all_word_bits) ... ok\ntest_all_residues_and_quotient_extremes_match_integer_formula (test_hia_fixed_gain_masked.MaskedFixedGainTests.test_all_residues_and_quotient_extremes_match_integer_formula) ... ok\ntest_build_preserves_all_frozen_input_bytes (test_hia_fixed_gain_masked.MaskedFixedGainTests.test_build_preserves_all_frozen_input_bytes) ... ok\ntest_frozen_workload_matches_original_guarded_and_expected (test_hia_fixed_gain_masked.MaskedFixedGainTests.test_frozen_workload_matches_original_guarded_and_expected) ... ok\ntest_invalid_inputs_still_trap_before_coefficient_bit_operations (test_hia_fixed_gain_masked.MaskedFixedGainTests.test_invalid_inputs_still_trap_before_coefficient_bit_operations) ... ok\ntest_missing_mode_guard_accepts_forbidden_modes (test_hia_fixed_gain_masked.MaskedFixedGainTests.test_missing_mode_guard_accepts_forbidden_modes) ... ok\ntest_wrong_sign_mask_fails_quotient_and_residual_selection (test_hia_fixed_gain_masked.MaskedFixedGainTests.test_wrong_sign_mask_fails_quotient_and_residual_selection) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 0.119s\n\nOK\n",
+  "source_identity": {
+    "builder": {
+      "path": "tools/hcsn/cell_graph_20261229/build_hia_fixed_gain_masked.py",
+      "bytes": 4917,
+      "sha256": "c43e8b885e62cebe8929433f2a95cd56df8fe226a61f70ac8d06bc4d2c779ff7"
+    },
+    "tests": {
+      "path": "tools/hcsn/cell_graph_20261229/test_hia_fixed_gain_masked.py",
+      "bytes": 8037,
+      "sha256": "fdad862bac3dee4e8835a0847d126784a082a0eb00f4694be5ba45def8a17c3b"
+    },
+    "core": {
+      "path": "research/cell_system_review_20261229/continuation_7ecbb/graph_gain/hia_fixed_gain_masked_inputs/fixed_gain_masked.core.json",
+      "bytes": 6246,
+      "sha256": "3620991e412afecd2c7b47d5267451fe9552f7b1f953fa9dfec28ca4dd58ddc5"
+    },
+    "manifest": {
+      "path": "research/cell_system_review_20261229/continuation_7ecbb/graph_gain/hia_fixed_gain_masked_inputs/SOURCE_MANIFEST.json",
+      "bytes": 1609,
+      "sha256": "02b3658b3e149a6e675cd0246cb20356eca20defe9110a41b09738b338403811"
+    },
+    "method": {
+      "path": "research/cell_system_review_20261229/continuation_7ecbb/HIA_FIXED_GAIN_MASKED_METHOD.md",
+      "bytes": 4828,
+      "sha256": "b5586019686d2e58a4b8581f23a2ccd01819ce573dec56159cbc0950940d50da"
+    }
+  },
+  "frozen_cases": 512,
+  "case_counts": {
+    "returned": 399,
+    "trapped": 113
+  },
+  "independent_integer_combinations": 1280,
+  "isolated_word_fragment_cases": 136,
+  "targeted_invalid_cases": 150,
+  "invalid_inputs_trap_before_coefficient_bit_operations": true,
+  "bad_candidate_cases": {
+    "wrong_sign_mask": 2,
+    "missing_mode_guard": 5
+  },
+  "operation_count": 57,
+  "new_integer_operations": 7,
+  "replaced_operations": 3,
+  "unchanged_operations": 50,
+  "checked_subtract_guards": 10,
+  "carry_selects": 6,
+  "carry_strict_comparisons": 6,
+  "all_new_operands_and_results_u64": true,
+  "casts": 0,
+  "mode_one_mask_intentionally_wraps_to_u64_max": true,
+  "all_predecessor_sources_and_inputs_unchanged": true,
+  "copied_inputs_identical_to_three_predecessors": true,
+  "native_execution": false,
+  "lowering_refinement_established": false,
+  "scope": "Python Core semantics, full-word mask fragment and complete-domain algebraic equivalence only"
+}

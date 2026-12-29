@@ -1,0 +1,109 @@
+{
+  "schema": "hepta.video-v2-prepixel-selection.v1",
+  "source_metadata_sha256": "25147ecffa0eb9aed51d610bc4e7b3f4bfaa19356c3345d6278918e1a16a9e87",
+  "inventory_sha256": "1ea68648bd1f40e9c75bb28ed34aaf5d14984c7e251722c0620d74b29e9a4838",
+  "url": "https://cgl.ethz.ch/Downloads/Data/Davis/DAVIS-data.zip",
+  "etag": "\"74b4f757-585a1da143ce4\"",
+  "object_bytes": 1958016855,
+  "excluded_previous_captures": [
+    "boat",
+    "camel",
+    "dance-jump",
+    "goat",
+    "hockey",
+    "horsejump-low",
+    "mallard-water",
+    "stroller"
+  ],
+  "excluded_third_party_captures": [
+    "dog-agility",
+    "breakdance",
+    "drift-chicane",
+    "drift-turn",
+    "drift-straight",
+    "motocross-bumps",
+    "motocross-jump",
+    "parkour"
+  ],
+  "split_rule": "All remaining official train captures. Lexicographically sorted remaining official val: even zero-based indices validation, odd indices test. Fixed before V2 pixels.",
+  "splits": {
+    "train": [
+      "bear",
+      "bmx-bumps",
+      "breakdance-flare",
+      "bus",
+      "car-turn",
+      "elephant",
+      "flamingo",
+      "hike",
+      "kite-walk",
+      "lucia",
+      "mallard-fly",
+      "motorbike",
+      "paragliding",
+      "rhino",
+      "rollerblade",
+      "scooter-gray",
+      "soccerball",
+      "surf",
+      "swing",
+      "tennis",
+      "train"
+    ],
+    "validation": [
+      "blackswan",
+      "car-roundabout",
+      "cows",
+      "dog",
+      "kite-surf",
+      "paragliding-launch",
+      "soapbox"
+    ],
+    "test": [
+      "bmx-trees",
+      "car-shadow",
+      "dance-twirl",
+      "horsejump-high",
+      "libby",
+      "scooter-black"
+    ]
+  },
+  "frames_per_capture": 24,
+  "context_frames": 4,
+  "future_frames": 4,
+  "window_starts": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+  ],
+  "resolution": [
+    32,
+    32
+  ],
+  "resize": "Pillow RGB BILINEAR",
+  "capture_unit_of_analysis": true,
+  "overlapping_windows_are_not_independent": true,
+  "prior_video_v1_is_development_evidence": true,
+  "new_test_may_not_change_protocol": true,
+  "source_transfer": {
+    "workers": 8,
+    "byte_cap": 134217728,
+    "seconds_cap": 600,
+    "jpeg_members_only": true
+  },
+  "data_license": "CC-BY-NC-4.0 according to package Terms of Use and publisher dataset metadata; no commercial-use assertion"
+}
