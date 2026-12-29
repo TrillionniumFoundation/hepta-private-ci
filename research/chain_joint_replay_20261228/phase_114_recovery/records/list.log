@@ -1,0 +1,32 @@
+cell::archive::tests::absolute_deadline_and_original_physical_exclusive_owner_are_preserved: test
+cell::archive::tests::all_catalog_writer_waits_keep_the_original_deadline_and_preserve_roots: test
+cell::archive::tests::batched_physical_reservations_keep_eight_and_roll_back_an_incomplete_tail: test
+cell::archive::tests::batched_physical_reservations_reuse_a_prior_member_and_match_single_commits: test
+cell::archive::tests::codec_rejects_truncation_trailing_data_oversize_and_invalid_replica_before_side_effects: test
+cell::archive::tests::collected_content_can_be_retained_under_new_funded_operations_without_rewinding_history: test
+cell::archive::tests::complete_closure_is_physically_retained_and_rehydrates_original_cache_after_reopen: test
+cell::archive::tests::contract_identity_freezes_owner_domain_replica_funding_repair_and_root: test
+cell::archive::tests::corruption_invalidates_fresh_readback_and_missed_repair_deadline_never_reclaims_duty: test
+cell::archive::tests::forged_status_cannot_make_reachable_objects_collectible: test
+cell::archive::tests::impossible_new_release_capacity_refuses_before_catalog_or_physical_reservation: test
+cell::archive::tests::late_catalog_commit_reopens_pending_intent_without_reserving_or_charging_again: test
+cell::archive::tests::lost_initial_copy_keeps_cost_and_requires_distinct_repair_before_release_ack: test
+cell::archive::tests::lost_release_ack_reconciles_all_targets_without_any_source_or_cache: test
+cell::archive::tests::lost_repair_ack_blocks_root_and_physical_gc_until_target_only_reconciliation: test
+cell::archive::tests::missing_dependency_wrong_terms_or_shared_operation_alias_refuse_before_new_root_intent: test
+cell::archive::tests::old_impossible_pending_intent_remains_readable_and_protected_without_migration: test
+cell::archive::tests::partial_physical_reservation_keeps_complete_pending_root_across_restart: test
+cell::archive::tests::physical_ack_and_recovered_tensor_plan_do_not_admit_hash_correct_invalid_dtype: test
+cell::archive::tests::physical_reservation_contention_keeps_a_complete_pending_root_without_late_slots: test
+cell::archive::tests::reservation_reuses_only_the_current_catalog_audit: test
+cell::archive::tests::retired_root_history_still_consumes_capacity_and_cannot_rebind_object_identity: test
+cell::archive::tests::shared_objects_survive_one_history_retirement_and_expiry_requires_explicit_root_retirement: test
+cell::archive::tests::tca2_refuses_archived_tca1_wire_and_database_without_migration: test
+cell::archive::tests::tensor_plan_cold_recovery_rehydrates_exact_tma_and_revalidates_without_sources: test
+cell::archive::tests::tensor_plan_is_bound_to_exact_root_wire_commitment_and_persisted_identity: test
+cell::archive::tests::terminal_physical_history_cannot_create_an_unfulfillable_new_root: test
+cell::archive::tests::two_versions_share_base_and_tokenizer_while_only_the_retired_router_is_collectible: test
+cell::archive::tests::unknown_schema_or_missing_catalog_never_opens_as_empty_archive: test
+cell::archive::tests::unmaterialized_pending_members_keep_their_funding_and_future_history_capacity: test
+
+30 tests, 0 benchmarks

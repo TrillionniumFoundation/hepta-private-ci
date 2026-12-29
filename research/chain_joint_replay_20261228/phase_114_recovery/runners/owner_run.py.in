@@ -1,0 +1,70 @@
+from pathlib import Path
+import os,json,hashlib,shutil,subprocess,time
+base=Path.cwd(); dst=base/'step104/archive-recover-owner'; orig=base/'step104/archive/source'
+os.environ.update(GIT_OPTIONAL_LOCKS='0',GIT_ALLOW_PROTOCOL='',GIT_NO_LAZY_FETCH='1')
+def need(ok,e):
+ if not ok:raise ValueError(e)
+def sha(b):return hashlib.sha256(b).hexdigest()
+def get(f):return json.loads((dst/'records'/f).read_bytes())
+def available():return shutil.disk_usage(base).free
+
+def cmd(src,*args):return subprocess.check_output(args,cwd=src).decode()
+def gate(src,mode='--dev'):
+ d=json.loads(cmd(src,'bash','scripts/project-preflight.sh',mode));need(d['result']=='PASS','gate');return 'PASS'
+def blob(b):return hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()
+def record(p,d):
+ with p.open('x')as f:f.write(json.dumps(d,sort_keys=True,indent=2)+'\n')
+rel=Path("trillionnium/crates/trnm-data-availability/src/cell")
+
+copy=dst/'source'; p=dst/'records'; tr=copy/'trillionnium'
+os.environ.update(RUSTUP_TOOLCHAIN='1.95.0',CARGO_HOME=str(dst/'cargo'),PATH=str(Path.home()/'.cargo/bin')+':'+os.environ['PATH'],CARGO_TARGET_DIR=str(dst/'target'),CARGO_BUILD_JOBS='1',CARGO_NET_OFFLINE='true',CARGO_INCREMENTAL='0',CARGO_PROFILE_TEST_DEBUG='0',CARGO_PROFILE_DEV_DEBUG='0',TMPDIR=str(dst/'tmp'))
+node=Path("trillionnium/crates/trnm-pon-node/src/store/storage_service")
+names=[str(rel/'archive.rs'),str(node/'release.rs'),str(node/'release_tests.rs')]
+os.environ['RUSTFLAGS']='--check-cfg=cfg(trnm_archive_commit_fixture) --cfg=trnm_archive_commit_fixture'
+def saved(name,data): 
+ with (p/name).open('xb')as f:f.write(data)
+def blobset(folder):return {i:blob((folder/i).read_bytes()) for i in names}
+pre=blobset(orig)
+
+import signal
+meta=get('candidate.json')
+need(blobset(copy)==meta['edited']and pre==meta['source']and cmd(copy,'git','write-tree','--missing-ok').strip()==meta['working_tree'],'format')
+need(gate(copy,'--staged')=='PASS','stage')
+os.environ['CARGO_TERM_COLOR']='never'
+minimum=available()
+def run(key,args):
+ global minimum
+ raw=dst/(key+'.log')
+ need(available()>(46<<30),'space')
+ with raw.open('xb')as f:
+  proc=subprocess.Popen(args,cwd=tr,stdout=f,stderr=subprocess.STDOUT,start_new_session=True)
+  while proc.poll() is None:
+   minimum=min(minimum,available())
+   if minimum<(44<<30):
+    os.killpg(proc.pid,signal.SIGTERM)
+    proc.wait();raise SystemExit(2)
+   time.sleep(.5)
+ data=raw.read_bytes()
+ projected=data.replace(str(dst).encode(),b'$RUN').replace(str(Path.home()).encode(),b'$HOME')
+ saved(key+'.log',projected)
+ item=dict(rc=proc.returncode,argv=[i.replace(str(dst),'$RUN')for i in args],sha256=sha(data),projected=sha(projected),min_free=minimum)
+ record(p/(key+'.json'),item)
+ print(key,item,flush=True)
+ if proc.returncode!=0:print(projected[-2100:].decode(),flush=True)
+ return proc.returncode
+args=['--offline','--locked','-j','1','-p','trnm-pon-node','--lib']
+need(run('compile',['cargo','test',*args,'--no-run'])==0,'compilation')
+files=[f for f in (dst/'target/debug/deps').glob('trnm_pon_node-*')if f.is_file()and os.access(f,os.X_OK)]
+need(len(files)==1,'binary')
+bin=files[0]
+identity=sha(bin.read_bytes())
+print('sha256',identity,flush=True)
+cases=["funded_catalog_late_commit_does_not_open_effects_on_fresh_inspection"]
+results={}
+for name,key in zip(cases,['owner']):
+ results[key]=run(key,[str(bin),'store::storage_service::tests::release::'+name,'--exact','--nocapture','--test-threads=1'])
+ need(identity==sha(bin.read_bytes()),'binary')
+results['lint']=run('lint',['cargo','clippy',*args,'--tests','--no-deps','--','-D','warnings'])
+need(meta['edited']==blobset(copy)and pre==blobset(orig),'sources')
+record(p/'complete.json',dict(binary=bin.name,sha256=identity,check_after_each=True,results=results,min_free=minimum,end_free=available(),tests_on_filesystem=cmd(dst/'tmp','stat','-f','-c','%T','.').strip(),source_matches=True,tree=cmd(copy,'git','write-tree','--missing-ok').strip(),debug=0,jobs=1,fresh=meta['clean_target']))
+print('DONE',results,flush=True)

@@ -1,0 +1,164 @@
+{
+  "initial_direct_only": {
+    "binary": "trnm_data_availability-977febcec44511c8",
+    "binary_sha256": "bb1ff1130450124cafafa6d13f9715c1b19adaeec559e6a279a431097d3596af",
+    "blobs": {
+      "trillionnium/crates/trnm-data-availability/src/cell/archive.rs": "c8242e11ce73488b48cc69566f6830d581e3ca66",
+      "trillionnium/crates/trnm-data-availability/src/cell/archive_tests.rs": "311bbfe10a4a01e98957e652c89d2d61f019873d"
+    },
+    "clippy": "pass",
+    "direct_tests": {
+      "cell::archive::tests::late_catalog_commit_reopens_pending_intent_without_reserving_or_charging_again": {
+        "filtered": 985,
+        "passed": 1,
+        "test_seconds": "0.04"
+      },
+      "cell::archive::tests::reservation_reuses_only_the_current_catalog_audit": {
+        "filtered": 985,
+        "passed": 1,
+        "test_seconds": "0.07"
+      }
+    },
+    "filesystem": "ext4",
+    "min_free_bytes": 131648913408,
+    "patch_sha256": "7b42e9bc61e898b56ea1e7db0c51f5742f9a2bc7add466535c7abe90209701ca",
+    "tree": "34a584c8f3787117754ed56d1da15941a5c06a53"
+  },
+  "measured_100ms_issue_closed": false,
+  "parent": "d3f1e0222d6f905722017bc370ab4c701b379b04",
+  "parent_tree": "27cba21f2ffaff819e9c195f1ddf8b6f4e266fb3",
+  "prior_diagnostics": {
+    "directory_observations": [
+      {
+        "arm": "A",
+        "checked_ns": 1798511096150937040,
+        "entries": 0,
+        "exists": true,
+        "exit_code": 101,
+        "native_log_sha256": "fb56e07f1b5a0b8c738f80d8d7e413f92a8d75e228acf666e498423283c0886d",
+        "relative_tmpdir": "tmp/call-0-A"
+      },
+      {
+        "arm": "B",
+        "checked_ns": 1798511096159918638,
+        "entries": 0,
+        "exists": true,
+        "exit_code": 101,
+        "native_log_sha256": "11a651cebcc79bc525023aed6078cee9c049a89dd108ccac4b3a49bccb8fba92",
+        "relative_tmpdir": "tmp/call-1-B"
+      }
+    ],
+    "prior_db_reopened": false,
+    "prior_files_retained": false,
+    "prior_runs_repeated": false
+  },
+  "published": "b8aacd0cacfcc399b6dbd0131f4754225a3f4f93",
+  "published_checks": {
+    "archive_default": {
+      "existing_selectors": [
+        "cell::archive::tests::absolute_deadline_and_original_physical_exclusive_owner_are_preserved",
+        "cell::archive::tests::all_catalog_writer_waits_keep_the_original_deadline_and_preserve_roots",
+        "cell::archive::tests::batched_physical_reservations_keep_eight_and_roll_back_an_incomplete_tail",
+        "cell::archive::tests::batched_physical_reservations_reuse_a_prior_member_and_match_single_commits",
+        "cell::archive::tests::codec_rejects_truncation_trailing_data_oversize_and_invalid_replica_before_side_effects",
+        "cell::archive::tests::collected_content_can_be_retained_under_new_funded_operations_without_rewinding_history",
+        "cell::archive::tests::complete_closure_is_physically_retained_and_rehydrates_original_cache_after_reopen",
+        "cell::archive::tests::contract_identity_freezes_owner_domain_replica_funding_repair_and_root",
+        "cell::archive::tests::corruption_invalidates_fresh_readback_and_missed_repair_deadline_never_reclaims_duty",
+        "cell::archive::tests::forged_status_cannot_make_reachable_objects_collectible",
+        "cell::archive::tests::impossible_new_release_capacity_refuses_before_catalog_or_physical_reservation",
+        "cell::archive::tests::lost_initial_copy_keeps_cost_and_requires_distinct_repair_before_release_ack",
+        "cell::archive::tests::lost_release_ack_reconciles_all_targets_without_any_source_or_cache",
+        "cell::archive::tests::lost_repair_ack_blocks_root_and_physical_gc_until_target_only_reconciliation",
+        "cell::archive::tests::missing_dependency_wrong_terms_or_shared_operation_alias_refuse_before_new_root_intent",
+        "cell::archive::tests::old_impossible_pending_intent_remains_readable_and_protected_without_migration",
+        "cell::archive::tests::partial_physical_reservation_keeps_complete_pending_root_across_restart",
+        "cell::archive::tests::physical_ack_and_recovered_tensor_plan_do_not_admit_hash_correct_invalid_dtype",
+        "cell::archive::tests::physical_reservation_contention_keeps_a_complete_pending_root_without_late_slots",
+        "cell::archive::tests::reservation_reuses_only_the_current_catalog_audit",
+        "cell::archive::tests::retired_root_history_still_consumes_capacity_and_cannot_rebind_object_identity",
+        "cell::archive::tests::shared_objects_survive_one_history_retirement_and_expiry_requires_explicit_root_retirement",
+        "cell::archive::tests::tca2_refuses_archived_tca1_wire_and_database_without_migration",
+        "cell::archive::tests::tensor_plan_cold_recovery_rehydrates_exact_tma_and_revalidates_without_sources",
+        "cell::archive::tests::tensor_plan_is_bound_to_exact_root_wire_commitment_and_persisted_identity",
+        "cell::archive::tests::terminal_physical_history_cannot_create_an_unfulfillable_new_root",
+        "cell::archive::tests::two_versions_share_base_and_tokenizer_while_only_the_retired_router_is_collectible",
+        "cell::archive::tests::unknown_schema_or_missing_catalog_never_opens_as_empty_archive",
+        "cell::archive::tests::unmaterialized_pending_members_keep_their_funding_and_future_history_capacity"
+      ],
+      "failed": 0,
+      "ignored": 1,
+      "listed": 30,
+      "passed": 29,
+      "seconds": "4.70"
+    },
+    "binary": "trnm_data_availability-977febcec44511c8",
+    "binary_sha256": "146bf35ec269c4414b939b3a12c6e5336dcaff562699825889ba0ff00f48a064",
+    "blobs": {
+      "trillionnium/crates/trnm-data-availability/src/cell/archive.rs": "c8242e11ce73488b48cc69566f6830d581e3ca66",
+      "trillionnium/crates/trnm-data-availability/src/cell/archive_tests.rs": "7ad63323b1e3d1c314109326a7fca5182e130851"
+    },
+    "clippy": "pass",
+    "direct_tests": {
+      "cell::archive::tests::late_catalog_commit_reopens_pending_intent_without_reserving_or_charging_again": {
+        "filtered": 985,
+        "passed": 1,
+        "test_seconds": "0.06"
+      }
+    },
+    "filesystem": "ext4",
+    "fmt": "pass",
+    "ignored_executed_separately": [
+      "cell::archive::tests::late_catalog_commit_reopens_pending_intent_without_reserving_or_charging_again"
+    ],
+    "min_free_bytes": 159001640960,
+    "patch_sha256": "40887d99ecf798881c75132acaad496bae0f1b94aa30e10bc01242996fc85241",
+    "tree": "4bb549babbc13c9cf304a74bd439e519ba20fda3"
+  },
+  "separate_unpublished_owner_probe": {
+    "binary": "trnm_pon_node-8b1a05dacd5f32e9",
+    "binary_sha256": "257b31e02496ec799bb5f9db43cbf9298ac79277d27c29d9a1d751dc7d7a4492",
+    "blobs": {
+      "trillionnium/crates/trnm-data-availability/src/cell/archive.rs": "abffd0c66ec59cf47f7687b20fa3b91d1cff8f87",
+      "trillionnium/crates/trnm-pon-node/src/store/storage_service/release.rs": "babf131db77f75549e32365bfcf0989fac80aeef",
+      "trillionnium/crates/trnm-pon-node/src/store/storage_service/release_tests.rs": "c3930cd923401477fdeaf61fc7852fbee01dbcc6"
+    },
+    "clippy": "pass",
+    "direct_tests": {
+      "store::storage_service::tests::release::funded_catalog_late_commit_does_not_open_effects_on_fresh_inspection": {
+        "filtered": 1608,
+        "passed": 1,
+        "test_seconds": "0.22"
+      }
+    },
+    "filesystem": "ext4",
+    "funded_fixture": {
+      "catalog_pending": 1,
+      "claims": 4,
+      "journal_equal": true,
+      "paid_units": 0,
+      "physical_members": [
+        1,
+        3
+      ],
+      "preflight_replay": [
+        "New",
+        "New",
+        "New",
+        "New"
+      ],
+      "reserved_units": [
+        200,
+        200,
+        200,
+        400
+      ],
+      "sequence": 8,
+      "sources": 4
+    },
+    "intentionally_disposable": true,
+    "min_free_bytes": 152292589568,
+    "patch_sha256": "370dd8ade42d03ff4a6f23dce5f8c2709727fd57b8a6dc86ce10310598b50f9c",
+    "tree": "86f429db6686090953c6e00f2ef4838f91195fdb"
+  }
+}

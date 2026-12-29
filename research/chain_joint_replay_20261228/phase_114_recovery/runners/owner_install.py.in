@@ -1,0 +1,76 @@
+from pathlib import Path
+import os,json,hashlib,shutil,subprocess,time
+base=Path.cwd(); dst=base/'step104/archive-recover-owner'; orig=base/'step104/archive/source'
+os.environ.update(GIT_OPTIONAL_LOCKS='0',GIT_ALLOW_PROTOCOL='',GIT_NO_LAZY_FETCH='1')
+def need(ok,e):
+ if not ok:raise ValueError(e)
+def sha(b):return hashlib.sha256(b).hexdigest()
+def get(f):return json.loads((dst/'records'/f).read_bytes())
+def available():return shutil.disk_usage(base).free
+
+def cmd(src,*args):return subprocess.check_output(args,cwd=src).decode()
+def gate(src,mode='--dev'):
+ d=json.loads(cmd(src,'bash','scripts/project-preflight.sh',mode));need(d['result']=='PASS','gate');return 'PASS'
+def blob(b):return hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()
+def record(p,d):
+ with p.open('x')as f:f.write(json.dumps(d,sort_keys=True,indent=2)+'\n')
+rel=Path("trillionnium/crates/trnm-data-availability/src/cell")
+
+copy=dst/'source'; p=dst/'records'; tr=copy/'trillionnium'
+os.environ.update(RUSTUP_TOOLCHAIN='1.95.0',CARGO_HOME=str(dst/'cargo'),PATH=str(Path.home()/'.cargo/bin')+':'+os.environ['PATH'],CARGO_TARGET_DIR=str(dst/'target'),CARGO_BUILD_JOBS='1',CARGO_NET_OFFLINE='true',CARGO_INCREMENTAL='0',CARGO_PROFILE_TEST_DEBUG='0',CARGO_PROFILE_DEV_DEBUG='0',TMPDIR=str(dst/'tmp'))
+node=Path("trillionnium/crates/trnm-pon-node/src/store/storage_service")
+names=[str(rel/'archive.rs'),str(node/'release.rs'),str(node/'release_tests.rs')]
+os.environ['RUSTFLAGS']='--check-cfg=cfg(trnm_archive_commit_fixture) --cfg=trnm_archive_commit_fixture'
+def saved(name,data): 
+ with (p/name).open('xb')as f:f.write(data)
+def blobset(folder):return {i:blob((folder/i).read_bytes()) for i in names}
+pre=blobset(orig)
+
+need(pre==blobset(copy)and gate(copy)=='PASS','edition')
+rs,owner,tests=[copy/i for i in names]
+text=rs.read_text()
+a='''        transaction.commit()?;
+        check_deadline(deadline)?;'''
+b='''        transaction.commit()?;
+        let observed=Instant::now();
+        #[cfg(trnm_archive_commit_fixture)]
+        let observed=if TEST_COMMIT.get()==Some(deadline) {
+            TEST_COMMIT.set(None);
+            eprintln!("OWNER104 commit=ok observed=late");
+            observed.max(deadline+Duration::from_nanos(1))
+        } else {observed};
+        require(observed<=deadline,"archive operation deadline")?;'''
+need(text.count(a)==1,'anchor')
+text=text.replace(a,b)
+text+='''
+#[cfg(trnm_archive_commit_fixture)]
+thread_local! {
+    static TEST_COMMIT:std::cell::Cell<Option<Instant>>=const{std::cell::Cell::new(None)};
+}
+
+#[cfg(trnm_archive_commit_fixture)]
+impl CellReleaseRetentionStoreV2 {
+    #[doc(hidden)]
+    pub fn arm_commit_observation_for_test(&self,deadline:Instant){
+        assert_eq!(TEST_COMMIT.replace(Some(deadline)),None);
+    }
+}
+'''
+rs.write_text(text)
+owner.write_text(owner.read_text()+"\n#[cfg(all(test, trnm_archive_commit_fixture))]\npub(super) fn readmission_for_test(\n    node: &mut Node, budgets: &NativeBudgetStoreV1, archive:&CellReleaseRetentionStoreV2,\n    request:&NativeCellReleaseRetentionRequestV2, deadline:Instant,\n) -> Result<Hash> {\n    storage_deadline(deadline)?;\n    let (effect, checks)=release_checks(archive,request)?;\n    storage_deadline(deadline)?;\n    let observed=budgets.check_effects(node,&checks).map_err(owner_error)?;\n    check_recovery_members(&observed)?;\n    // No initial effect intent was dispatched before the catalog timeout.\n    assert_eq!(observed,vec![NativeBudgetReplayV1::New;4]);\n    storage_deadline(deadline)?;\n    Ok(effect)\n}\n")
+tests.write_text(tests.read_text()+"\n#[cfg(trnm_archive_commit_fixture)]\n#[test]\nfn funded_catalog_late_commit_does_not_open_effects_on_fresh_inspection() {\n    let directory=tempfile::tempdir().unwrap();\n    let mut node=open_node(&directory.path().join(\"node\"),StateBackend::PermanentAccountGrowthV2);\n    let (cache, contract)=release_material(directory.path());\n    let path=directory.path().join(\"archive\");\n    let archive=CellReleaseRetentionStoreV2::create(&path,archive_config()).unwrap();\n    let request=funded_release(&mut node,&archive,contract);\n    let first=&request.contract.objects[0];\n    drop(archive);\n    // The original local control has an existing first member, no ACK or copy.\n    CellRetentionStoreV1::open(&path.join(\"objects\"),archive_config().retention)\n        .unwrap().reserve_until(first.clone(),deadline()).unwrap();\n    let previous=physical_rows(&path);\n    assert_eq!(previous,vec![(first.operation.to_vec(),0,0,0)]);\n    let mut archive=CellReleaseRetentionStoreV2::open(&path,archive_config()).unwrap();\n    let journal=directory.path().join(\"budgets.sqlite\");\n    let mut budgets=NativeBudgetStoreV1::open(&journal,config(&node)).unwrap();\n    let end=Instant::now()+Duration::from_millis(100);\n    archive.arm_commit_observation_for_test(end);\n    let err=node.retain_native_cell_release(&mut budgets,&mut archive,&cache,request.clone(),end).unwrap_err();\n    assert_eq!(err.to_string(),owner_error(CellErrorV1::Invalid(\"archive operation deadline\")).to_string());\n    let before=budgets.report().unwrap();\n    assert_eq!(before[\"claim_count\"],4);\n    assert_eq!(before[\"source_count\"],4);\n    assert_eq!(before[\"sequence\"],8);\n    let mut units=Vec::new();\n    for entry in before[\"budgets\"].as_array().unwrap() {\n        assert_eq!(entry[\"pending_effects\"],0);\n        assert_eq!(entry[\"historically_observed_native_gross_debit\"],0);\n        assert_eq!(entry[\"historically_observed_beneficiary_credit\"],0);\n        units.push(entry[\"committed_units\"].as_u64().unwrap());\n    }\n    units.sort_unstable();\n    assert_eq!(units,[200,200,200,400]);\n    assert_eq!(physical_rows(&path),previous);\n    drop(budgets);\n    drop(archive);\n    drop(cache);\n\n    let reopened=CellReleaseRetentionStoreV2::open(&path,archive_config()).unwrap();\n    let journal=NativeBudgetStoreV1::open(&journal,config(&node)).unwrap();\n    assert_eq!(journal.report().unwrap(),before);\n    // Recheck the external request against actual native sources. This second\n    // admission only inspects state. No budget mutation or storage dispatch.\n    let fresh=Instant::now()+Duration::from_millis(100);\n    let effect=super::super::release::readmission_for_test(&mut node,&journal,&reopened,&request,fresh).unwrap();\n    let actual=reopened.contract(request.contract.operation,fresh).unwrap();\n    assert_eq!(actual,request.contract);\n    assert_eq!(reopened.contract_commitment(&actual).unwrap(),effect);\n    assert_eq!(reopened.object_contract(first.operation,fresh).unwrap(),*first);\n    let reader=rusqlite::Connection::open_with_flags(path.join(\"archive.sqlite\"),rusqlite::OpenFlags::SQLITE_OPEN_READ_ONLY|rusqlite::OpenFlags::SQLITE_OPEN_NOFOLLOW).unwrap();\n    let status:u8=reader.query_row(\"SELECT status FROM release_duties WHERE operation=?1 AND funding=?2\",[actual.operation.as_slice(),actual.funding_operation.as_slice()],|row|row.get(0)).unwrap();\n    assert_eq!(status,0);\n    assert_eq!(root_count(&path),1);\n    assert_eq!(physical_rows(&path),previous);\n    assert_eq!(journal.report().unwrap(),before);\n    eprintln!(\"OWNER104 sources=4 claims=4 sequence=8 reserved=1000 effects=0 paid=0 pending_roots=1 members=1/3 journal_unchanged=true\");\n}\n")
+args=['rustfmt','--edition','2021','--config','skip_children=true']
+cmd(copy,*args,*names);cmd(copy,*args,'--check',*names)
+cmd(copy,'git','add','--',*names)
+need(gate(copy,'--staged')=='PASS','stage')
+tree=cmd(copy,'git','write-tree','--missing-ok').strip()
+def diff(name):
+ v=subprocess.run(['git','diff','--no-index','--full-index','--','archive/source/'+name,'archive-recover-owner/source/'+name],cwd=dst.parent,stdout=subprocess.PIPE)
+ need(v.returncode==1,'diff')
+ return v.stdout.replace(b'a/archive/source/',b'a/').replace(b'b/archive-recover-owner/source/',b'b/')
+patch=b''.join(diff(i) for i in names)
+saved('recovery.patch',patch)
+cmd(copy,'git','apply','--check','--reverse',str(p/'recovery.patch'))
+meta=dict(source=pre,edited=blobset(copy),working_tree=tree,patch_sha256=sha(patch),fmt='PASS',staged='PASS',lock_sha256=sha((tr/'Cargo.lock').read_bytes()),rustflags=os.environ["RUSTFLAGS"],clean_target=not(dst/'target').exists())
+record(p/'candidate.json',meta)
+print(meta)

@@ -1,0 +1,74 @@
+from pathlib import Path
+import os,json,hashlib,shutil,subprocess,time
+base=Path.cwd(); dst=base/'step104/archive-recover'; orig=base/'step104/archive/source'
+os.environ.update(GIT_OPTIONAL_LOCKS='0',GIT_ALLOW_PROTOCOL='',GIT_NO_LAZY_FETCH='1')
+def need(ok,e):
+ if not ok:raise ValueError(e)
+def sha(b):return hashlib.sha256(b).hexdigest()
+def get(f):return json.loads((dst/'records'/f).read_bytes())
+def available():return shutil.disk_usage(base).free
+
+def cmd(src,*args):return subprocess.check_output(args,cwd=src).decode()
+def gate(src,mode='--dev'):
+ d=json.loads(cmd(src,'bash','scripts/project-preflight.sh',mode));need(d['result']=='PASS','gate');return 'PASS'
+def blob(b):return hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()
+def record(p,d):
+ with p.open('x')as f:f.write(json.dumps(d,sort_keys=True,indent=2)+'\n')
+rel=Path("trillionnium/crates/trnm-data-availability/src/cell")
+
+parent='27cba21f2ffaff819e9c195f1ddf8b6f4e266fb3'
+start=available();need(start>48<<30,'space');need(not dst.exists(),'destination')
+need(gate(orig)=='PASS','gate')
+dst.mkdir(mode=0o700)
+p=dst/'records';p.mkdir()
+copy=dst/'source';copy.mkdir()
+shutil.copytree(orig/'.git',copy/'.git')
+need(not (copy/'.git/index').samefile(orig/'.git/index'),'index')
+rows=subprocess.check_output(['git','ls-files','-s','-z'],cwd=orig).rstrip(b'\0').split(b'\0')
+copied=0
+for row in rows:
+ attrs,name=row.split(b'\t',1);mode,digest,stage=attrs.decode().split()
+ need(stage=='0','stage')
+ if name.startswith(b'evidence/'):continue
+ f=orig/os.fsdecode(name);out=copy/os.fsdecode(name)
+ need(not f.is_symlink()and mode in('100644','100755')and f.is_file(),str(f.name))
+ src=f.read_bytes();need(blob(src)==digest,'input '+f.name)
+ out.parent.mkdir(exist_ok=True,parents=True);out.write_bytes(src)
+ if mode=='100755':out.chmod(0o755)
+ copied+=1
+need(cmd(copy,'git','write-tree','--missing-ok').strip()==parent,'index root')
+print(gate(copy),len(rows),copied,flush=True)
+for sub in ['cache','index']:
+ src=orig.parent/'cargo/registry'/sub
+ if not src.exists():src=base/'step95/archive/cargo/registry'/sub
+ shutil.copytree(src,dst/'cargo/registry'/sub)
+(dst/'tmp').mkdir()
+os.environ.update(RUSTUP_TOOLCHAIN='1.95.0',CARGO_HOME=str(dst/'cargo'),PATH=str(Path.home()/'.cargo/bin')+':'+os.environ['PATH'])
+result=dict(parent=parent,stage_zero=len(rows),copied=copied,git_index_independent=True,preflight='PASS',free_begin=start,free_end=available(),fs=cmd(dst,'stat','-f','-c','%T','.').strip(),cargo=cmd(dst,'cargo','--version').strip(),rustc=cmd(dst,'rustc','--version').strip())
+print(result)
+record(p/'setup.json',result)
+
+def tree_digest(info):
+ data=b''.join(mode.encode()+b' '+k.encode()+b'\0'+bytes.fromhex(digest)for k,(mode,digest)in sorted(info.items(),key=lambda x:x[0]+('/'if x[1][0]=='40000'else'')))
+ return hashlib.sha1(b'tree '+str(len(data)).encode()+b'\0'+data).hexdigest()
+def proof():
+ index=subprocess.check_output(['git','ls-files','-s','-z'],cwd=copy)
+ root={}
+ for record in index.split(b'\0'):
+  if not record:continue
+  desc,name=record.split(b'\t',1);mode,digest,stage=desc.decode().split()
+  need(stage=='0','index stage')
+  n=root
+  *dirs,filename=os.fsdecode(name).split('/')
+  for part in dirs:n=n.setdefault(part,{})
+  n[filename]=[mode,digest]
+ target='trillionnium/crates/trnm-data-availability/src/cell'.split('/')
+ witness={}
+ def calc(node,parts):
+  rows={name:['40000',calc(v,parts+[name])]if isinstance(v,dict)else v for name,v in node.items()}
+  if parts==target[:len(parts)]:witness['/'.join(parts)]=rows
+  return tree_digest(rows)
+ need(calc(root,[])=='27cba21f2ffaff819e9c195f1ddf8b6f4e266fb3','index')
+ return witness
+w=proof()
+record(p/'tree-proof.json',w)

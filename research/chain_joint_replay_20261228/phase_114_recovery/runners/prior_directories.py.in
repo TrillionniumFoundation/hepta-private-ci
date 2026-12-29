@@ -1,0 +1,15 @@
+from pathlib import Path
+import os,json,hashlib,shutil,subprocess,time
+base=Path.cwd(); dst=base/'step96/archive-trace'; orig=base/'step81/pinned91/source'
+os.environ.update(GIT_OPTIONAL_LOCKS='0',GIT_ALLOW_PROTOCOL='',GIT_NO_LAZY_FETCH='1')
+def need(ok,e):
+ if not ok:raise ValueError(e)
+def sha(b):return hashlib.sha256(b).hexdigest()
+def get(f):return json.loads((dst/'records'/f).read_bytes())
+def available():return shutil.disk_usage(base).free
+
+for arm,row in zip('AB',get('complete.json')['results']):
+ path=dst/row['tmpdir']
+ need(path.resolve()==path and path.is_relative_to(dst/'tmp'),'path')
+ n=len(list(path.iterdir()))if path.is_dir()else None
+ print(json.dumps(dict(arm=arm,relative_tmpdir=row['tmpdir'],exists=path.is_dir(),entries=n,native_log_sha256=sha((dst/'records'/row['name']).read_bytes()),checked_ns=time.time_ns(),exit_code=row['rc'])))

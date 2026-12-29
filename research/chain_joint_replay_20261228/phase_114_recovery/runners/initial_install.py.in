@@ -1,0 +1,62 @@
+from pathlib import Path
+import os,json,hashlib,shutil,subprocess,time
+base=Path.cwd(); dst=base/'step104/archive-recover'; orig=base/'step104/archive/source'
+os.environ.update(GIT_OPTIONAL_LOCKS='0',GIT_ALLOW_PROTOCOL='',GIT_NO_LAZY_FETCH='1')
+def need(ok,e):
+ if not ok:raise ValueError(e)
+def sha(b):return hashlib.sha256(b).hexdigest()
+def get(f):return json.loads((dst/'records'/f).read_bytes())
+def available():return shutil.disk_usage(base).free
+
+def cmd(src,*args):return subprocess.check_output(args,cwd=src).decode()
+def gate(src,mode='--dev'):
+ d=json.loads(cmd(src,'bash','scripts/project-preflight.sh',mode));need(d['result']=='PASS','gate');return 'PASS'
+def blob(b):return hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()
+def record(p,d):
+ with p.open('x')as f:f.write(json.dumps(d,sort_keys=True,indent=2)+'\n')
+rel=Path("trillionnium/crates/trnm-data-availability/src/cell")
+
+copy=dst/'source'; p=dst/'records'; tr=copy/'trillionnium'
+os.environ.update(RUSTUP_TOOLCHAIN='1.95.0',CARGO_HOME=str(dst/'cargo'),PATH=str(Path.home()/'.cargo/bin')+':'+os.environ['PATH'],CARGO_TARGET_DIR=str(dst/'target'),CARGO_BUILD_JOBS='1',CARGO_NET_OFFLINE='true',CARGO_INCREMENTAL='0',CARGO_PROFILE_TEST_DEBUG='0',CARGO_PROFILE_DEV_DEBUG='0',TMPDIR=str(dst/'tmp'))
+names=[str(rel/f)for f in ['archive.rs','archive_tests.rs']]
+def saved(name,data): 
+ with (p/name).open('xb')as f:f.write(data)
+def blobset(folder):return {i:blob((folder/i).read_bytes()) for i in names}
+pre=blobset(orig)
+
+need(pre==blobset(copy)and gate(copy)=='PASS','edition')
+rs,tests=[copy/i for i in names]
+text=rs.read_text()
+def change(a,b):
+ global text
+ need(text.count(a)==1,'anchor')
+ text=text.replace(a,b)
+change('''        transaction.commit()?;
+        check_deadline(deadline)?;''','''        transaction.commit()?;
+        let observed = Instant::now();
+        #[cfg(test)]
+        let observed = tests::observe_catalog_commit(deadline, observed);
+        check_deadline_at(deadline, observed)?;''')
+change('''    require(Instant::now() <= deadline, "archive operation deadline")''','''    check_deadline_at(deadline, Instant::now())
+}
+
+fn check_deadline_at(deadline: Instant, observed: Instant) -> CellResultV1<()> {
+    require(observed <= deadline, "archive operation deadline")''')
+rs.write_text(text)
+t="\nthread_local! {\n    // Only this test's catalog writer can consume the one-shot observation.\n    static LATE_CATALOG_COMMIT: std::cell::Cell<Option<Instant>> = const { std::cell::Cell::new(None) };\n}\n\npub(super) fn observe_catalog_commit(deadline: Instant, now: Instant) -> Instant {\n    if LATE_CATALOG_COMMIT.get() == Some(deadline) {\n        LATE_CATALOG_COMMIT.set(None);\n        now.max(deadline + Duration::from_nanos(1))\n    } else {\n        now\n    }\n}\n\n#[test]\nfn late_catalog_commit_reopens_pending_intent_without_reserving_or_charging_again() {\n    let directory = tempfile::tempdir().unwrap();\n    let path = directory.path().join(\"archive\");\n    let (source, duty) = fixture(directory.path());\n    let cfg = config(12_288);\n    // Keep the caller's immutable identity and terms independently of the files.\n    let expected = duty.commitment(&cfg).unwrap();\n    let first = &duty.objects[0];\n    let mut store = CellReleaseRetentionStoreV2::create(&path, cfg.clone()).unwrap();\n    store.retention.reserve_until(first.clone(), deadline()).unwrap();\n    let rows = physical_rows(&path);\n    assert_eq!(rows, vec![(first.operation.to_vec(), 0, 0, 0)]);\n    let arena = path.join(\"objects/payload.arena\");\n    let contents = fs::read(&arena).unwrap();\n    let before = store.catalog.total_changes();\n\n    // Only the first observation after a real successful COMMIT is late.\n    // All earlier checks still use the caller's original 100 ms budget.\n    let end = Instant::now() + Duration::from_millis(100);\n    LATE_CATALOG_COMMIT.set(Some(end));\n    let stopped = store.reserve_release(duty.clone(), end);\n    assert_eq!(LATE_CATALOG_COMMIT.take(), None);\n    assert!(matches!(stopped, Err(CellErrorV1::Invalid(\"archive operation deadline\"))));\n    assert_eq!(store.catalog.total_changes() - before, 1);\n    drop(store);\n    drop(source);\n\n    // A separately admitted read uses the original terms. No reserve, ACK,\n    // reconciliation or repair call is part of this new request.\n    let reopened = CellReleaseRetentionStoreV2::open(&path, cfg.clone()).unwrap();\n    reopened.catalog.pragma_update(None, \"query_only\", true).unwrap();\n    let observer = Connection::open_with_flags(\n        path.join(\"objects/retention.sqlite\"),\n        OpenFlags::SQLITE_OPEN_READ_ONLY | OpenFlags::SQLITE_OPEN_NOFOLLOW,\n    ).unwrap();\n    let version = || observer.pragma_query_value(None, \"data_version\", |r| r.get::<_, i64>(0)).unwrap();\n    let prior = version();\n    let fresh = Instant::now() + Duration::from_millis(100);\n    let actual = reopened.contract(duty.operation, fresh).unwrap();\n    assert_eq!(reopened.contract_commitment(&actual).unwrap(), expected);\n    assert_eq!(actual, duty);\n    assert_eq!(actual.objects.len(), 3);\n    assert_eq!(reopened.object_contract(first.operation, fresh).unwrap(), *first);\n    // The public contract read exposes terms only. Inspect the validated row\n    // separately to distinguish pending from acknowledged or retired.\n    let row = required_row(&reopened.catalog, &cfg, duty.operation).unwrap();\n    assert_eq!(row.contract, duty);\n    assert_eq!(row.status, 0);\n    assert_eq!(audit(&reopened.catalog, &cfg, fresh).unwrap(), [duty.operation]);\n    assert_eq!(reopened.catalog.total_changes(), 0);\n    assert_eq!(version(), prior);\n    assert_eq!(physical_rows(&path), rows);\n    let repairs: u64 = observer.query_row(\"SELECT count(*) FROM repairs\", [], |r| r.get(0)).unwrap();\n    assert_eq!(repairs, 0);\n    assert_eq!(fs::read(arena).unwrap(), contents);\n}\n"
+tests.write_text(tests.read_text()+t)
+args=['rustfmt','--edition','2021','--config','skip_children=true']
+cmd(copy,*args,*names);cmd(copy,*args,'--check',*names)
+cmd(copy,'git','add','--',*names)
+need(gate(copy,'--staged')=='PASS','stage')
+tree=cmd(copy,'git','write-tree','--missing-ok').strip()
+def diff(name):
+ v=subprocess.run(['git','diff','--no-index','--full-index','--','archive/source/'+name,'archive-recover/source/'+name],cwd=dst.parent,stdout=subprocess.PIPE)
+ need(v.returncode==1,'diff')
+ return v.stdout.replace(b'a/archive/source/',b'a/').replace(b'b/archive-recover/source/',b'b/')
+patch=b''.join(diff(i) for i in names)
+saved('recovery.patch',patch)
+cmd(copy,'git','apply','--check','--reverse',str(p/'recovery.patch'))
+meta=dict(source=pre,edited=blobset(copy),working_tree=tree,patch_sha256=sha(patch),fmt='PASS',staged='PASS',lock_sha256=sha((tr/'Cargo.lock').read_bytes()),clean_target=not(dst/'target').exists())
+record(p/'candidate.json',meta)
+print(meta)
