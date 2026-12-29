@@ -1,0 +1,19 @@
+use super::*;
+
+pub fn append(journal: &mut PlannerJournalV1, kind: PlannerJournalKindV1,
+    identity: Digest32, payload: Digest32) -> Result<PlannerJournalEntryV1, PlannerJournalError> {
+    journal.append(kind, identity, payload)
+}
+
+pub fn kind(tag: u8) -> Result<PlannerJournalKindV1, PlannerJournalError> {
+    PlannerJournalKindV1::from_tag(tag)
+}
+
+pub fn tag(kind: PlannerJournalKindV1) -> u8 {
+    kind.tag()
+}
+
+pub fn entry_digest(sequence: u64, kind: PlannerJournalKindV1, identity: Digest32,
+    payload: Digest32, predecessor: Digest32) -> Digest32 {
+    digest_entry(sequence, kind, identity, payload, predecessor)
+}

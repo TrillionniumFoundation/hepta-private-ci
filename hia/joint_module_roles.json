@@ -5240,6 +5240,60 @@
       "abi_contract": "hia/control_candidate_digest.buffer_contract.json",
       "historical_qualification_transferred": false,
       "memory_profile": "candidate-owned-slice-extents-v1"
+    },
+    {
+      "module": "control_planner_journal",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/control_planner_journal.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "The existing complete in-memory PlannerJournalV1 append, reopen, export and head/selection operations delegate under hia-native to control_planner_journal. HIA retains the original 4096-record bound, ordered first-error behavior, exact replay/conflict handling, revocation and latest-selection rules, complete canonical bytes and entry digest chain. Rust transports sealed complete entries, admits the actual private request/reply and installs original entries and identity/decision/revocation caches; it performs no business replay, canonical encoding, replacement hash or failed-native fallback. Complete original default methods remain as the comparison authority. The original file store, locks, compare-and-commit, anchor persistence and owner activation remain separate. Link forwarding alone does not establish downstream product execution or whole-owner migration.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-control-plane",
+          "path": "codex-rs/hepta-control-plane"
+        },
+        {
+          "package": "codex-hepta-runtime",
+          "path": "codex-rs/hepta-runtime",
+          "via": [
+            {
+              "package": "codex-hepta-control-plane",
+              "path": "codex-rs/hepta-control-plane"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-supervisor",
+          "path": "codex-rs/hepta-supervisor",
+          "via": [
+            {
+              "package": "codex-hepta-control-plane",
+              "path": "codex-rs/hepta-control-plane"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-control-plane",
+              "path": "codex-rs/hepta-control-plane"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_control_planner_journal_abi.py",
+      "source_git_blob": "10774a5a81381abf1c079b37ec25296865795a3a",
+      "source_sha256": "c76021c7e9d45cdb5a25aa8d6076860cfc866996cd0c051ddc6ac4949fb16c52",
+      "authored_from_revision": "0da1f70e8f3e00b2dcd152c6ebb2c492c9e2f869",
+      "abi_contract": "hia/control_planner_journal.buffer_contract.json",
+      "historical_qualification_transferred": false
     }
   ],
   "platform_components": [

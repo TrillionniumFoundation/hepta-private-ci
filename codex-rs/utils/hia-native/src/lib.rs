@@ -106,6 +106,7 @@ impl Error for NativeAbiError {}
     feature = "control-ndu-evaluation-digest",
     feature = "control-snapshot-digest",
     feature = "control-plan-receipt-digest",
+    feature = "control-planner-journal",
     feature = "control-ndu-binding",
     feature = "prompt-lifecycle-revision",
     feature = "prompt-portfolio-step",
@@ -773,3 +774,8 @@ mod control_candidate_digest;
 pub use control_candidate_digest::CandidateDigestAbiError;
 #[cfg(feature = "control-candidate-digest")]
 pub use control_candidate_digest::control_candidate_digest;
+
+#[cfg(feature = "control-planner-journal")]
+mod control_planner_journal;
+#[cfg(feature = "control-planner-journal")]
+pub use control_planner_journal::control_planner_journal;

@@ -1,0 +1,23 @@
+use super::*;
+
+pub fn append(journal: &mut PlannerJournalV1, kind: PlannerJournalKindV1,
+    identity: Digest32, payload: Digest32) -> Result<PlannerJournalEntryV1, PlannerJournalError> {
+    journal.append(kind, identity, payload)
+}
+
+pub fn kind(tag: u8) -> Result<PlannerJournalKindV1, PlannerJournalError> {
+    PlannerJournalKindV1::from_tag(tag)
+}
+
+pub fn tag(kind: PlannerJournalKindV1) -> u8 {
+    kind.tag()
+}
+
+
+#[cfg(feature = "hia-native")]
+pub fn invoke(state: &PlannerJournalV1, mode: u64, kind: PlannerJournalKindV1,
+    identity: Digest32, payload: Digest32, query: PlannerJournalHeadV1, wire: &[u8],
+    operation: u8, mutations: &[u8]) -> crate::Result<Vec<u8>> {
+    super::native::formal_probe::run(state, mode, kind, identity, payload, query, wire,
+        operation, mutations)
+}

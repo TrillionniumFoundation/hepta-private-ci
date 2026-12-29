@@ -522,7 +522,7 @@
         "bounded hash-chain bytes",
         "selected plan projection"
       ],
-      "state": "source_implemented_owner_local_durability_reference",
+      "state": "source_implemented_partial_hia_opt_in_not_product_composed",
       "authority": "none",
       "nonClaim": "not an activated production store or external-effect ledger",
       "tests": [
@@ -537,12 +537,34 @@
         {
           "path": "codex-rs/hepta-control-plane/src/planner_journal_tests.rs",
           "symbol": "revocation_clears_selection_and_prevents_reselection"
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/planner_journal_native_tests.rs",
+          "symbol": "full_owned_state_round_trips_after_revocation"
+        },
+        {
+          "path": "hia/tests/test_control_planner_journal_abi.py",
+          "symbol": "execute"
         }
       ],
       "designOperation": "PlannerJournalV1",
       "mappingClass": "owner_native",
-      "delegatedCallees": [],
-      "sourcePathExists": true
+      "delegatedCallees": [
+        {
+          "symbol": "append",
+          "path": "codex-rs/hepta-control-plane/src/planner_journal_native.rs"
+        },
+        {
+          "symbol": "control_planner_journal",
+          "path": "codex-rs/utils/hia-native/src/control_planner_journal.rs"
+        },
+        {
+          "symbol": "f0",
+          "path": "hia/control_planner_journal.hepta"
+        }
+      ],
+      "sourcePathExists": true,
+      "sourceSemantics": "The existing complete in-memory PlannerJournalV1 append, reopen, export and head/selection operations delegate under hia-native to control_planner_journal. HIA retains the original 4096-record bound, ordered first-error behavior, exact replay/conflict handling, revocation and latest-selection rules, complete canonical bytes and entry digest chain. Rust transports sealed complete entries, admits the actual private request/reply and installs original entries and identity/decision/revocation caches; it performs no business replay, canonical encoding, replacement hash or failed-native fallback. Complete original default methods remain as the comparison authority. The original file store, locks, compare-and-commit, anchor persistence and owner activation remain separate. Link forwarding alone does not establish downstream product execution or whole-owner migration."
     },
     {
       "operation": "apply",
@@ -654,7 +676,7 @@
   "repositoryControlledGaps": [
     "Bind every operation to an authenticated consumer callsite and owner store.",
     "Run exact-head and deterministic synthetic-merge tests before changing the claim boundary.",
-    "Migrate the remaining snapshot authentication decisions, trusted-clock and authenticated-owner admission, opaque NDU owner computation, grant issuance and journal/store ownership. All seven private planner canonical digest helpers now have complete opt-in native delegations, including the dedicated large-slice Candidate profile; their raw typed transport and private-workspace validation remain Rust dependencies. Snapshot collection, prepare_plan, NDU projection, finalization, grant-request and desired-state apply native delegations do not close the control.runtime owner. Exact-source execution and owner/store composition remain separate gates; public apply availability does not establish downstream product invocation."
+    "Migrate the remaining snapshot authentication decisions, trusted-clock and authenticated-owner admission, opaque NDU owner computation, grant issuance and journal file-store ownership. All seven private planner canonical digest helpers now have complete opt-in native delegations, including the dedicated large-slice Candidate profile; their raw typed transport and private-workspace validation remain Rust dependencies. Snapshot collection, prepare_plan, NDU projection, finalization, grant-request and desired-state apply native delegations do not close the control.runtime owner. Exact-source execution and owner/store composition remain separate gates; public apply availability does not establish downstream product invocation."
   ],
   "externalEvidenceGates": [
     "independent semantic review",

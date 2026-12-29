@@ -1,0 +1,303 @@
+use std::error::Error;
+use std::io::{self, BufReader, BufWriter, Read, Write};
+use codex_hepta_types::Digest32;
+
+#[path = "planner.rs"]
+mod planner;
+pub use planner::{FeasiblePlanReceiptV1, GlobalStateSnapshotV1};
+#[path = "planner_journal.rs"]
+mod journal;
+#[path = "reference_journal.rs"]
+mod reference_journal;
+use reference_journal::original_access as reference_original;
+use journal::{PlannerJournalEntryV1, PlannerJournalError, PlannerJournalHeadV1,
+    PlannerJournalV1};
+use journal::original_access as original;
+
+type Result<T> = std::result::Result<T, Box<dyn Error>>;
+const NONE: u64 = u64::MAX;
+const MAX_WIRE: usize = 12 + 4096 * 137;
+
+fn invalid(message: &'static str) -> io::Error {
+    io::Error::new(io::ErrorKind::InvalidData, message)
+}
+
+struct Cursor<'a> { remaining: &'a [u8] }
+impl<'a> Cursor<'a> {
+    fn take(&mut self, count: usize) -> Result<&'a [u8]> {
+        if count > self.remaining.len() { return Err(invalid("truncated recipe").into()); }
+        let (part, rest) = self.remaining.split_at(count);
+        self.remaining = rest;
+        Ok(part)
+    }
+    fn word(&mut self) -> Result<u64> {
+        Ok(u64::from_le_bytes(self.take(8)?.try_into()?))
+    }
+    fn digest(&mut self) -> Result<Digest32> {
+        Ok(Digest32::from_array(self.take(32)?.try_into()?))
+    }
+    fn blob(&mut self) -> Result<&'a [u8]> {
+        let n = usize::try_from(self.word()?)?;
+        self.take(n)
+    }
+    fn finish(self) -> Result<()> {
+        if !self.remaining.is_empty() { return Err(invalid("trailing recipe").into()); }
+        Ok(())
+    }
+}
+
+fn read_record(reader: &mut impl Read) -> Result<Option<Vec<u8>>> {
+    let mut header = [0_u8; 8];
+    loop {
+        match reader.read(&mut header[..1]) {
+            Ok(0) => return Ok(None),
+            Ok(_) => break,
+            Err(error) if error.kind() == io::ErrorKind::Interrupted => continue,
+            Err(error) => return Err(error.into()),
+        }
+    }
+    reader.read_exact(&mut header[1..])?;
+    let length = usize::try_from(u64::from_le_bytes(header))?;
+    let mut bytes = Vec::new();
+    bytes.try_reserve_exact(length)?;
+    bytes.resize(length, 0);
+    reader.read_exact(&mut bytes)?;
+    Ok(Some(bytes))
+}
+
+fn word(bytes: &mut Vec<u8>, value: u64) { bytes.extend_from_slice(&value.to_le_bytes()); }
+fn put(bytes: &mut [u8], offset: usize, value: u64) {
+    bytes[offset..offset + 8].copy_from_slice(&value.to_le_bytes());
+}
+fn blob(bytes: &mut Vec<u8>, value: &[u8]) {
+    word(bytes, u64::try_from(value.len()).unwrap());
+    bytes.extend_from_slice(value);
+}
+fn record(bytes: &mut Vec<u8>, entry: &PlannerJournalEntryV1) {
+    word(bytes, entry.sequence);
+    word(bytes, u64::from(original::tag(entry.kind)));
+    for digest in [entry.identity_digest, entry.payload_digest,
+                   entry.predecessor_entry_digest, entry.entry_digest] {
+        bytes.extend_from_slice(digest.as_array());
+    }
+}
+
+fn error_code(error: PlannerJournalError) -> (u64, u64) {
+    use PlannerJournalError::*;
+    match error {
+        EmptyDigest => (1, 0), RecordLimitExceeded => (2, 0),
+        IdentityConflict => (3, 0), DuplicateSerializedIdentity => (4, 0),
+        CorruptHeader => (5, 0), Truncated => (6, 0), CorruptSequence => (7, 0),
+        CorruptPredecessor => (8, 0), CorruptEntryDigest => (9, 0),
+        UnknownKind(value) => (10, u64::from(value)), InvalidSnapshotRecord => (11, 0),
+        InvalidDecisionRecord => (12, 0), DecisionNotRecorded => (13, 0),
+        RevocationTargetNotRecorded => (14, 0), RevokedPlan => (15, 0),
+    }
+}
+
+fn observe(state: Option<&PlannerJournalV1>, error: Option<PlannerJournalError>,
+    returned: Option<&PlannerJournalEntryV1>, query: PlannerJournalHeadV1,
+    mode: u64, prior_count: usize, exported: &[u8]) -> Vec<u8> {
+    let mut out = Vec::new();
+    let (status, detail) = error.map_or((0, 0), error_code);
+    word(&mut out, status); word(&mut out, detail);
+    let count = state.map_or(0, |value| value.entries().len());
+    word(&mut out, u64::try_from(count).unwrap());
+    let head = state.map_or_else(PlannerJournalHeadV1::empty, PlannerJournalV1::head);
+    word(&mut out, head.sequence); out.extend_from_slice(head.entry_digest.as_array());
+    let selected = state.and_then(PlannerJournalV1::selected_plan_digest);
+    word(&mut out, u64::from(selected.is_some()));
+    out.extend_from_slice(selected.unwrap_or(Digest32::ZERO).as_array());
+    word(&mut out, u64::from(mode == 3 && state.is_some_and(|v| v.contains_head(query))));
+    word(&mut out, u64::from(mode == 1 && count > prior_count));
+    let index = match (state, returned) {
+        (Some(value), Some(entry)) => value.entries().iter().position(|v| v == entry)
+            .map_or(NONE, |i| u64::try_from(i).unwrap()),
+        _ => NONE,
+    };
+    word(&mut out, index);
+    if let Some(value) = state { for entry in value.entries() { record(&mut out, entry); } }
+    word(&mut out, u64::from(returned.is_some()));
+    if let Some(entry) = returned { record(&mut out, entry); }
+    blob(&mut out, exported);
+    out
+}
+
+fn mutate(wire: &mut Vec<u8>, cursor: &mut Cursor<'_>) -> Result<()> {
+    let count = cursor.word()?;
+    for _ in 0..count {
+        match cursor.word()? {
+            0 => {
+                let offset = usize::try_from(cursor.word()?)?;
+                let value = cursor.blob()?;
+                let end = offset.checked_add(value.len()).ok_or_else(|| invalid("mutation overflow"))?;
+                wire.get_mut(offset..end).ok_or_else(|| invalid("overwrite extent"))?.copy_from_slice(value);
+            }
+            1 => {
+                let length = usize::try_from(cursor.word()?)?;
+                if length > wire.len() { return Err(invalid("truncate extent").into()); }
+                wire.truncate(length);
+            }
+            2 => wire.extend_from_slice(cursor.blob()?),
+            3 => {
+                let kind = reference_original::kind(u8::try_from(cursor.word()?)?)?;
+                let identity = cursor.digest()?; let payload = cursor.digest()?;
+                let count = u32::from_be_bytes(wire[8..12].try_into()?);
+                if wire.len() != 12 + usize::try_from(count)? * 137 {
+                    return Err(invalid("signed fixture extent").into());
+                }
+                let sequence = u64::from(count) + 1;
+                let predecessor = if count == 0 { Digest32::ZERO } else {
+                    Digest32::from_array(wire[wire.len()-32..].try_into()?)
+                };
+                let digest = reference_original::entry_digest(sequence, kind, identity, payload, predecessor);
+                wire[8..12].copy_from_slice(&count.checked_add(1).unwrap().to_be_bytes());
+                wire.extend_from_slice(&sequence.to_be_bytes()); wire.push(reference_original::tag(kind));
+                for value in [identity, payload, predecessor, digest] { wire.extend_from_slice(value.as_array()); }
+            }
+            4 => {
+                let index = usize::try_from(cursor.word()?)?;
+                let start = 12 + index.checked_mul(137).ok_or_else(|| invalid("rehash overflow"))?;
+                let value = wire.get(start..start+137).ok_or_else(|| invalid("rehash extent"))?;
+                let sequence = u64::from_be_bytes(value[..8].try_into()?);
+                let kind = reference_original::kind(value[8])?;
+                let identity = Digest32::from_array(value[9..41].try_into()?);
+                let payload = Digest32::from_array(value[41..73].try_into()?);
+                let predecessor = Digest32::from_array(value[73..105].try_into()?);
+                let digest = reference_original::entry_digest(sequence, kind, identity, payload, predecessor);
+                wire[start+105..start+137].copy_from_slice(digest.as_array());
+            }
+            5 => {
+                let extra = usize::try_from(cursor.word()?)?;
+                let value = cursor.take(1)?[0];
+                wire.resize(wire.len().checked_add(extra).ok_or_else(|| invalid("fill overflow"))?, value);
+            }
+            6 => {
+                let offset = usize::try_from(cursor.word()?)?;
+                let value = cursor.take(1)?[0];
+                *wire.get_mut(offset).ok_or_else(|| invalid("xor extent"))? ^= value;
+            }
+            _ => return Err(invalid("unknown fixture mutation").into()),
+        }
+    }
+    Ok(())
+}
+
+fn execute(recipe: &[u8], operation: u8, mutations: &[u8]) -> Result<Vec<u8>> {
+    let mut cursor = Cursor { remaining: recipe };
+    let recipe_count = cursor.word()?;
+    let mut baseline = reference_journal::PlannerJournalV1::new();
+    for _ in 0..recipe_count {
+        let kind = reference_original::kind(cursor.take(1)?[0])?;
+        let identity = cursor.digest()?; let payload = cursor.digest()?;
+        reference_original::append(&mut baseline, kind, identity, payload)?;
+    }
+    let mut state = PlannerJournalV1::reopen(&baseline.export_bytes())?;
+    assert_eq!(format!("{state:?}"), format!("{baseline:?}"), "complete initial entries and caches");
+    let before = state.clone();
+    let mode = cursor.word()?;
+    let kind_tag = cursor.word()?;
+    let identity = cursor.digest()?; let payload = cursor.digest()?;
+    let query_mode = cursor.word()?;
+    let sequence = cursor.word()?;
+    let mut query_digest = cursor.digest()?;
+    if query_mode != 0 {
+        if sequence == 0 { query_digest = Digest32::ZERO; } else {
+            query_digest = state.entries().get(usize::try_from(sequence - 1)?)
+                .ok_or_else(|| invalid("query fixture index"))?.entry_digest;
+        }
+        if query_mode == 2 {
+            let mut bytes = *query_digest.as_array(); bytes[0] ^= 1;
+            query_digest = Digest32::from_array(bytes);
+        } else if query_mode != 1 { return Err(invalid("unknown query fixture mode").into()); }
+    }
+    let query = PlannerJournalHeadV1 { sequence, entry_digest: query_digest };
+    let mut wire = baseline.export_bytes();
+    mutate(&mut wire, &mut cursor)?; cursor.finish()?;
+    let mut source = vec![0_u8; 160];
+    put(&mut source, 0, 1); put(&mut source, 8, mode);
+    if mode == 0 {
+        put(&mut source, 16, u64::try_from(wire.len())?);
+        source.extend_from_slice(&wire[..wire.len().min(MAX_WIRE)]);
+    } else {
+        put(&mut source, 16, u64::try_from(state.entries().len())?);
+        for entry in state.entries() { record(&mut source, entry); }
+    }
+    let copied = u64::try_from(source.len() - 160)?; put(&mut source, 24, copied);
+    if mode == 1 {
+        put(&mut source, 32, kind_tag);
+        source[40..72].copy_from_slice(identity.as_array());
+        source[72..104].copy_from_slice(payload.as_array());
+    }
+    if mode == 3 {
+        put(&mut source, 104, sequence); source[112..144].copy_from_slice(query_digest.as_array());
+    }
+    if operation != 0 {
+        #[cfg(feature = "hia-native")]
+        return original::invoke(&state, mode, original::kind(u8::try_from(kind_tag)?)?,
+            identity, payload, query, &wire, operation, mutations);
+        #[cfg(not(feature = "hia-native"))]
+        return Err(invalid("native observation mode requires the actual native feature").into());
+    }
+    let prior_count = state.entries().len();
+    let observation = match mode {
+        0 => {
+            let wire_before = wire.clone();
+            let result = PlannerJournalV1::reopen(&wire);
+            assert_eq!(wire, wire_before);
+            match result {
+                Ok(reopened) => {
+                    let reference = reference_journal::PlannerJournalV1::reopen(&wire)?;
+                    assert_eq!(format!("{reopened:?}"), format!("{reference:?}"), "complete reopened entries and caches");
+                    observe(Some(&reopened), None, None, query, mode, prior_count, &[])
+                },
+                Err(error) => observe(None, Some(error), None, query, mode, prior_count, &[]),
+            }
+        }
+        1 => match original::append(&mut state, original::kind(u8::try_from(kind_tag)?)?, identity, payload) {
+            Ok(entry) => {
+                let reference_entry = reference_original::append(&mut baseline,
+                    reference_original::kind(u8::try_from(kind_tag)?)?, identity, payload)?;
+                assert_eq!(format!("{entry:?}"), format!("{reference_entry:?}"));
+                assert_eq!(format!("{state:?}"), format!("{baseline:?}"), "complete appended entries and caches");
+                observe(Some(&state), None, Some(&entry), query, mode, prior_count, &[])
+            },
+            Err(error) => {
+                assert_eq!(state, before);
+                observe(None, Some(error), None, query, mode, prior_count, &[])
+            }
+        },
+        2 => observe(Some(&state), None, None, query, mode, prior_count, &state.export_bytes()),
+        3 => observe(Some(&state), None, None, query, mode, prior_count, &[]),
+        _ => return Err(invalid("unknown journal operation").into()),
+    };
+    if mode != 1 { assert_eq!(state, before); }
+    let mut output = Vec::new(); blob(&mut output, &source); blob(&mut output, &observation);
+    Ok(output)
+}
+
+fn main() -> Result<()> {
+    if std::mem::size_of::<usize>() != 8 { return Err(invalid("usize64 required").into()); }
+    let arguments: Vec<_> = std::env::args().skip(1).collect();
+    let operation = match arguments.as_slice() {
+        [] => 0,
+        [mode] if mode == "capture" => 1,
+        [mode] if mode == "admit" => 2,
+        _ => return Err(invalid("unknown journal driver mode").into()),
+    };
+    let mut input = BufReader::new(io::stdin().lock());
+    let mut output = BufWriter::new(io::stdout().lock());
+    while let Some(recipe) = read_record(&mut input)? {
+        let mut envelope = Cursor { remaining: &recipe };
+        let (actual_recipe, mutations) = if operation == 2 {
+            let recipe = envelope.blob()?;
+            let mutations = envelope.blob()?;
+            envelope.finish()?;
+            (recipe, mutations)
+        } else { (recipe.as_slice(), &[][..]) };
+        let result = execute(actual_recipe, operation, mutations)?;
+        output.write_all(&u64::try_from(result.len())?.to_le_bytes())?;
+        output.write_all(&result)?;
+    }
+    output.flush()?; Ok(())
+}

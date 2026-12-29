@@ -114,6 +114,11 @@ impl Default for PlannerJournalV1 {
     }
 }
 
+#[cfg(feature = "hia-native")]
+#[path = "planner_journal_native.rs"]
+mod native;
+
+#[cfg(not(feature = "hia-native"))]
 impl PlannerJournalV1 {
     #[must_use]
     pub fn new() -> Self {
@@ -429,6 +434,7 @@ impl PlannerJournalV1 {
     }
 }
 
+#[cfg(any(not(feature = "hia-native"), test))]
 fn digest_entry(
     sequence: u64,
     kind: PlannerJournalKindV1,
@@ -446,12 +452,14 @@ fn digest_entry(
     Digest32::of_bytes(&bytes)
 }
 
+#[cfg(not(feature = "hia-native"))]
 fn read_u8(bytes: &[u8], offset: &mut usize) -> Result<u8, PlannerJournalError> {
     let value = *bytes.get(*offset).ok_or(PlannerJournalError::Truncated)?;
     *offset += 1;
     Ok(value)
 }
 
+#[cfg(not(feature = "hia-native"))]
 fn read_u64(bytes: &[u8], offset: &mut usize) -> Result<u64, PlannerJournalError> {
     let end = (*offset)
         .checked_add(8)
@@ -467,6 +475,7 @@ fn read_u64(bytes: &[u8], offset: &mut usize) -> Result<u64, PlannerJournalError
     Ok(value)
 }
 
+#[cfg(not(feature = "hia-native"))]
 fn read_digest(bytes: &[u8], offset: &mut usize) -> Result<Digest32, PlannerJournalError> {
     let end = (*offset)
         .checked_add(32)
