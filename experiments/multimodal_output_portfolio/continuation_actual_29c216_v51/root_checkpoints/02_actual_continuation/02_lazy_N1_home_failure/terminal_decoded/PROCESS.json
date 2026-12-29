@@ -1,0 +1,47 @@
+{
+  "absolute_closing_deadline_offset": 1080.0,
+  "closing_errors_so_far": [],
+  "error": {
+    "message": "Lazy N1 work expired; original absolute closing deadline is already armed",
+    "traceback": "Traceback (most recent call last):\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-lazy-selected-branch-29c21622-v1r1/source_package/ENTRY.py\", line 121, in main\n    actual = observed('new_common_prefix_selected_transition_and_codecs', lambda: run_once(\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-lazy-selected-branch-29c21622-v1r1/source_package/ENTRY.py\", line 63, in observed\n    value = fn(); returned = True; return value\n            ^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-lazy-selected-branch-29c21622-v1r1/source_package/ENTRY.py\", line 121, in <lambda>\n    actual = observed('new_common_prefix_selected_transition_and_codecs', lambda: run_once(\n                                                                                  ^^^^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-lazy-selected-branch-29c21622-v1r1/source_package/source/ld_step.py\", line 221, in run_once\n    emitted = codec.call('lazy.selected_compose', cost(compose=1), media.compose, packet, codec_outputs)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-encoder-gc-same-point-29c21622-v1r1/source_package/dependencies/hard_gc/dependencies/gc/dependencies/active/dependencies/joint/dependencies/paired/dependencies/base/core/modal_recording.py\", line 82, in call\n    value = fn(*args, **kwargs)\n            ^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-encoder-gc-same-point-29c21622-v1r1/source_package/dependencies/hard_gc/dependencies/gc/dependencies/active/dependencies/joint/dependencies/paired/dependencies/base/vendor/natural400_media.py\", line 63, in compose\n    memory.assert_visible(item,output)\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-encoder-gc-same-point-29c21622-v1r1/source_package/dependencies/hard_gc/dependencies/gc/dependencies/active/dependencies/joint/dependencies/paired/dependencies/base/core/modal_recording.py\", line 126, in visible\n    return recorder.call('codec.visible', cost(visible_check=1), original[2], *args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-encoder-gc-same-point-29c21622-v1r1/source_package/dependencies/hard_gc/dependencies/gc/dependencies/active/dependencies/joint/dependencies/paired/dependencies/base/core/modal_recording.py\", line 84, in call\n    row['return_receipt'] = self.snapshot(label + ':return', value)\n                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-encoder-gc-same-point-29c21622-v1r1/source_package/dependencies/hard_gc/dependencies/gc/dependencies/active/dependencies/joint/dependencies/paired/dependencies/base/core/modal_recording.py\", line 47, in snapshot\n    receipt = self._retain({'label': label, 'value': value})\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-lazy-selected-branch-29c21622-v1r1/source_package/source/ld_step.py\", line 219, in <lambda>\n    codec = Recorder(finish(), lambda e: retain(e['label'], e['value']), max_calls=13)\n                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-lazy-selected-branch-29c21622-v1r1/source_package/ENTRY.py\", line 118, in retain\n    work_guard(); answer = store.snapshot(label, value); work_guard()\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-lazy-selected-branch-29c21622-v1r1/source_package/source/ld_retention.py\", line 23, in snapshot\n    return super().snapshot(label, value)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-encoder-gc-same-point-29c21622-v1r1/source_package/dependencies/hard_gc/source/gh_retention.py\", line 288, in snapshot\n    name = '%06d.json'%sequence; p = self._write('entries/'+name, io.json_bytes(record))\n                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-lazy-selected-branch-29c21622-v1r1/source_package/source/ld_retention.py\", line 14, in _write\n    return super()._write(name, raw, final=final)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-encoder-gc-same-point-29c21622-v1r1/source_package/dependencies/hard_gc/source/gh_retention.py\", line 109, in _write\n    pin = io.write_file(self.root/name, raw, C.FILE_CAP)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-encoder-gc-same-point-29c21622-v1r1/source_package/dependencies/hard_gc/source/gh_io.py\", line 82, in write_file\n    sync_directory(path.parent)\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-encoder-gc-same-point-29c21622-v1r1/source_package/dependencies/hard_gc/source/gh_io.py\", line 25, in sync_directory\n    try:os.fsync(fd)\n        ^^^^^^^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-lazy-selected-branch-29c21622-v1r1/source_package/ENTRY.py\", line 36, in timeout\n    raise RuntimeError('Lazy N1 work expired; original absolute closing deadline is already armed')\nRuntimeError: Lazy N1 work expired; original absolute closing deadline is already armed\nComplete lazy failure preservation failed: RuntimeError('Lazy N1 work expired; original absolute closing deadline is already armed')\n",
+    "type": "RuntimeError"
+  },
+  "max_rss_kib": 175872,
+  "no_fallback_replay_or_Agentd_commit": true,
+  "observed_stages_including_IO_and_retention": [
+    {
+      "returned": true,
+      "stage": "complete_source_and_runtime_admission",
+      "system_cpu_seconds": 0.24125699999999997,
+      "user_cpu_seconds": 1.6885259999999997,
+      "wall_seconds": 26.721394689986482
+    },
+    {
+      "returned": true,
+      "stage": "actual_F_saved_readback_and_packet_decode",
+      "system_cpu_seconds": 0.187658,
+      "user_cpu_seconds": 1.8827110000000005,
+      "wall_seconds": 17.981403210986173
+    },
+    {
+      "returned": true,
+      "stage": "original_checkpoint_restore",
+      "system_cpu_seconds": 0.30909,
+      "user_cpu_seconds": 4.975527,
+      "wall_seconds": 151.50433750401135
+    },
+    {
+      "returned": false,
+      "stage": "new_common_prefix_selected_transition_and_codecs",
+      "system_cpu_seconds": 0.532432,
+      "user_cpu_seconds": 63.37225399999999,
+      "wall_seconds": 476.75013775599655
+    }
+  ],
+  "passed_before_archive": false,
+  "schema": "ndu.lazy-selected-branch.typed-full400.n1.v1r1.process",
+  "work_expired": true,
+  "work_system_cpu_seconds": 1.6030259999999998,
+  "work_user_cpu_seconds": 72.921666,
+  "work_wall_seconds": 900.0409340389888
+}
