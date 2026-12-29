@@ -1,0 +1,203 @@
+{
+  "schema": "hepta.research.cell-rsi-theory-review.v1",
+  "review_date": "2026-12-28",
+  "timezone": "America/New_York",
+  "status": "accepted_with_explicit_scope_conditions",
+  "unresolved_material_findings": [],
+  "reviewer": "cell_architecture_audit separate agent; shared workspace, not an independent runtime acceptance principal",
+  "reviewed_documents": [
+    {
+      "path": "research/cell_rsi_audit_20261228/ARCHITECTURE_AND_THEORY.md",
+      "bytes": 11588,
+      "sha256": "20d570ec6bf4a3ec95933f341dbcb2d8a8e77b68f401c9a0e4a57e0c8ecd9233"
+    },
+    {
+      "path": "research/cell_rsi_audit_20261228/SEVEN_CELLS.md",
+      "bytes": 8866,
+      "sha256": "ffb7877f375556a689972f9c4ed04c605b0f91c698913c4425a696c02caa6533"
+    }
+  ],
+  "resolved_findings": [
+    {
+      "id": "per-comparison-alpha",
+      "status": "resolved",
+      "section": "ARCHITECTURE_AND_THEORY section 7",
+      "resolution": "k indexes each frozen candidate-parent test. Conditional iid clusters, prespecified target distribution and alpha_k/m for m candidates in one generation are now explicit."
+    },
+    {
+      "id": "latch-loss-scope",
+      "status": "resolved",
+      "section": "SEVEN_CELLS MEM",
+      "resolution": "The 1/8 classification claim is restricted to noise-integrated loss on measured inputs. Reported Brier risk remains above 0.109375; no unmeasured-population optimality is claimed."
+    }
+  ],
+  "family_role_check": {
+    "status": "matches_code",
+    "family_to_roles": {
+      "PERC": [
+        "Representation",
+        "Communication"
+      ],
+      "MEM": [
+        "MemoryRead",
+        "Communication"
+      ],
+      "PRED": [
+        "Predictor",
+        "Communication"
+      ],
+      "CTRL": [
+        "Value",
+        "Decision",
+        "Planner",
+        "Router",
+        "Communication"
+      ],
+      "ACT": [
+        "ActionProposal",
+        "Communication"
+      ],
+      "VERIFY": [
+        "Evaluator",
+        "Communication"
+      ],
+      "LEARN": [
+        "Plasticity",
+        "Communication"
+      ]
+    },
+    "family_count": 7,
+    "role_count": 11,
+    "binding_count": 17,
+    "main_role_source": {
+      "path": "codex-rs/hepta-types/src/cell_role.rs",
+      "bytes": 22522,
+      "sha256": "2f9378c1211a14c4f52aee8944374d27f7231ef77e4f7de35500dcc5ba594ae6"
+    },
+    "branch": "f564ad396e3142fa306b6a40305c6c24b33f539d",
+    "path": "codex-rs/hepta-neuron/src/cell_role.rs",
+    "git_blob": "2d6b25c5e7ab3e1460a62c388d696e06f7f800d6",
+    "symbol": "CellFamilyV1::admits",
+    "boundary": "10 exclusive family-role combinations plus 7 explicitly owned communication combinations; not 17 trained models or processes."
+  },
+  "mathematical_checks": [
+    {
+      "id": "conditional-square-risk",
+      "status": "valid",
+      "conditions": "Square-integrable finite-dimensional Y; unrestricted measurable readers; vector variance means covariance trace. Conditional expectation is the L2 projection, so the cross term vanishes. This is population Bayes risk, not a fitted probe risk."
+    },
+    {
+      "id": "nested-representation",
+      "status": "valid",
+      "conditions": "Same joint distribution and sigma(Z) subset sigma(Zprime). The tower property gives R(Z)-R(Zprime)=E||E[Y|Zprime]-E[Y|Z]||^2. More coordinates alone do not imply nesting. Finite-sample, optimization and cost terms are separate. The log-loss counterpart needs well-defined finite conditional entropies/risk differences, not infinity-minus-infinity."
+    },
+    {
+      "id": "smooth-utility",
+      "status": "valid",
+      "conditions": "L-Lipschitz gradient on the whole stated segment. The actual finite-precision displacement must meet the domain/error assumptions; small updates alone do not establish positive gain or future improvement."
+    },
+    {
+      "id": "factorial-improver",
+      "status": "appropriate_identification_design",
+      "conditions": "The 2x2 contrast isolates fixed-base improver effects under equal defined information/data/resource budgets and independent future evaluation. Stochastic replication and full costs remain necessary; a positive contrast is not a general RSI proof."
+    },
+    {
+      "id": "acceptance-confidence",
+      "status": "valid_after_clarification",
+      "conditions": "k>=1; 0<alpha<1; each frozen candidate-parent test uses conditionally iid independent clusters, D in [-1,1] and fixed n. One-sided Hoeffding has exp(-n t^2/2), matching radius sqrt(2 log(1/alpha_k)/n). Sum alpha/[k(k+1)]=alpha controls any false acceptance, not power, gain size or infinite improvement. Clipping to impose boundedness changes the estimand and must be declared."
+    },
+    {
+      "id": "finite-population-selection",
+      "status": "valid_for_REG129_design",
+      "conditions": "Condition on a fixed population and fixed candidate-parent pair; B is uniform without replacement with fixed n_B; C is the full complement. E[Z]=n_B D/N gives the displayed covariance identity. For deterministic nondecreasing I=g(Z) and iid copy Zprime, 2Cov(g(Z),Z)=E[(g(Z)-g(Zprime))(Z-Zprime)]>=0. Gates depending on additional variables require their own sign argument; fresh independent B/C sampling is different.",
+      "source": {
+        "ref": "f564ad396e3142fa306b6a40305c6c24b33f539d",
+        "path": "research/seven_cell_robust_credit/REG129_SPLIT.md",
+        "git_blob": "4ac18ab3f13def0e77fea6a7262b3c5550e3b128",
+        "actual_design": "840 fixed items; uniform B=320, C=520; I=1{Z>0}; reported historical runs not rerun."
+      }
+    },
+    {
+      "id": "exact-memory-hold-and-write-risk",
+      "status": "valid_under_explicit_execution_conditions",
+      "section": "4 explicit memory hold",
+      "conditions": "A no-write branch returns the original stored bytes; absence of reset or external mutation gives bitwise identity by induction. Arbitrary destructive-write events obey the union bound. The (1-p)^L equality requires independent equal-p write failures and no other failure/reset channel; complete retention means no destructive event at any of the L steps, even if later restoration is possible. Soft gates and a learned event detector do not inherit this guarantee."
+    }
+  ],
+  "latch_saved_result_check": {
+    "source": {
+      "path": "research/cell_rsi_audit_20261228/stem_aliasing/local_result.json",
+      "bytes": 35229,
+      "sha256": "97381ea36ea0b43714150b2524892c3b5c1156f404064fa780da00edf98bfb53"
+    },
+    "classification_errors": [
+      0.125,
+      0.125,
+      0.125,
+      0.125
+    ],
+    "expected_brier_by_task": {
+      "development_recall": 0.11718258661953035,
+      "future_context_binding": 0.12052537321255999,
+      "future_order_sensitive": 0.12820642550488187,
+      "future_long_delay": 0.11840950868285316
+    },
+    "bayes_brier": 0.109375,
+    "scope": "Saved values checked, no model execution repeated."
+  },
+  "root_documents_edited_by_reviewer": false,
+  "rust_tests_rerun": false,
+  "not_claimed": [
+    "proof-assistant verification",
+    "new empirical replication of branch reports",
+    "production readiness",
+    "all RSI blockers closed"
+  ],
+  "previous_reviewed_documents": [
+    {
+      "path": "research/cell_rsi_audit_20261228/ARCHITECTURE_AND_THEORY.md",
+      "bytes": 10424,
+      "sha256": "0e8d593257b0595e6776aa4c2aeea5dd784d20bc2afca2042b3920b3cba38f5b"
+    },
+    {
+      "path": "research/cell_rsi_audit_20261228/SEVEN_CELLS.md",
+      "bytes": 8265,
+      "sha256": "6b62c198f025b7f3ee087181a561cbfd9fde25c397f6d7133f1909fe18a86d34"
+    }
+  ],
+  "temporal_source_review": {
+    "ref": "f564ad396e3142fa306b6a40305c6c24b33f539d",
+    "status": "new_MEM_paragraph_matches_source",
+    "files": [
+      {
+        "path": "codex-rs/hepta-neuron/src/temporal_trace.rs",
+        "git_blob": "36041f73c19df78922bb83c31390e1e862c898c6",
+        "symbols": [
+          "TemporalTraceConfigV1::validate_frontier",
+          "TemporalTraceConfigV1::step"
+        ],
+        "finding": "Checks scope/objective/body/config/sequence/monotonic time and predecessor; Q24 implicit low-pass updates by (tau*old+dt*drive)/(tau+dt). This is not a general no-write hold operation."
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/cell_temporal_memory.rs",
+        "git_blob": "3c2e48bf51f415049ed241cd6396bf003444a930",
+        "symbols": [
+          "open_temporal_memory",
+          "witnessed_temporal_mem_pair",
+          "require_temporal_mem_current"
+        ],
+        "finding": "Same agent/run/principal and distinct cell IDs are required; pair observation checks the current shared anchor and both committed receipts. The two steps are separate commits."
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/cell_temporal_readout.rs",
+        "git_blob": "1ff102d43191d624ffcd7e06363ca30fb21a26f9",
+        "symbols": [
+          "Search::solve",
+          "choose",
+          "CellTemporalReadoutNativeV1"
+        ],
+        "finding": "Bounded integer-rate search uses training rows, rejects after>before and can compare each correction with a native port. This does not establish future-horizon generalization."
+      }
+    ]
+  }
+}
