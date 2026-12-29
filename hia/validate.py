@@ -436,6 +436,52 @@ def git_oracles(repo):
                          "path": source_path, "sha256": authority["sha256"],
                          "bytes": authority["bytes"], "git_blob": authority["git_blob"],
                          "ancestor": True})
+    validation = repo / "hia/tests/fixtures/example_validation/originals.json"
+    component_paths = (validation.parent, repo / "hia/example_validation.hepta")
+    validation_required = any(path.exists() or path.is_symlink() for path in component_paths)
+    if not validation_required:
+        selection = repo / "hia/toolchain.json"
+        if selection.exists() or selection.is_symlink():
+            selected = json.loads(selection.read_text())
+            require(isinstance(selected, dict)
+                    and selected.get("schema") == "codex.hia.toolchain.v1"
+                    and isinstance(selected.get("modules"), list) and selected["modules"]
+                    and all(isinstance(name, str) and re.fullmatch(r"[a-z0-9_]+", name)
+                            for name in selected["modules"])
+                    and len(selected["modules"]) == len(set(selected["modules"])),
+                    "oracle discovery requires an exact selected module inventory")
+            validation_required = "example_validation" in selected["modules"]
+    if validation_required:
+        require(sha(validation) == "29a977e2b40c40e1c3cf4535b80709de8693b89126561a68e1a902f8ae6c7c06",
+                "original example-validation source manifest differs")
+        manifest = json.loads(validation.read_text())
+        require(manifest.get("schema") == "codex.hia.execpolicy-example-validation-originals.v1"
+                and manifest.get("source_revision") == "420e98c3489953b872611d8cf148cf1f9fa24676"
+                and manifest.get("source_tree") == "89453a2832f25f75beb2ab4226c0b22d6c186411",
+                "original example-validation commit/tree differs")
+        require(manifest["file_count"] == len(manifest["files"]) == 31
+                and len({row["source_path"] for row in manifest["files"]}) == 31,
+                "original example-validation complete source inventory differs")
+        for authority in manifest["files"]:
+            source_path = authority["source_path"]
+            relative = Path(authority["fixture_path"])
+            require(source_path.startswith("codex-rs/") and ".." not in Path(source_path).parts
+                    and not relative.is_absolute() and ".." not in relative.parts
+                    and relative.as_posix() == "hia/tests/fixtures/example_validation/originals/" + source_path + ".txt"
+                    and authority["source_mode"] in ("100644", "100755")
+                    and type(authority["bytes"]) is int and authority["bytes"] > 0
+                    and re.fullmatch(r"[0-9a-f]{64}", authority["sha256"])
+                    and re.fullmatch(r"[0-9a-f]{40}", authority["git_blob"]),
+                    "original example-validation requires exact complete-file identities")
+            retained = (repo / relative).read_bytes()
+            require(len(retained) == authority["bytes"]
+                    and hashlib.sha256(retained).hexdigest() == authority["sha256"]
+                    and hashlib.sha1(b"blob " + str(len(retained)).encode() + b"\0" + retained).hexdigest() == authority["git_blob"],
+                    "original example-validation retained source differs")
+            rows.append({"revision": manifest["source_revision"], "tree": manifest["source_tree"],
+                         "path": source_path, "sha256": authority["sha256"],
+                         "bytes": authority["bytes"], "git_blob": authority["git_blob"],
+                         "ancestor": True})
     return rows
 
 
@@ -1385,6 +1431,7 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
                           "test_inference_journal_budget_abi.py",
                           "test_compact_capacity_abi.py",
                           "test_fleet_lease_abi.py",
+                          "test_example_validation_abi.py",
                           "test_compact_retention_abi.py",
                           "test_compact_loss_accounting_abi.py",
                           "test_federation_terminal_plan_abi.py",
@@ -1443,9 +1490,12 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
             if script == "test_model_cache_freshness_abi.py":
                 require("RUSTC" in base, "model-cache original requires the actual pinned Rust compiler")
                 command.extend(["--cargo", Path(base["RUSTC"]).resolve().with_name("cargo")])
+            if script == "test_example_validation_abi.py":
+                command.extend(["--cargo", shutil.which("cargo") or "cargo"])
             deps = ((build, rust, oracle) if script in
                     ("test_responses_dispatch_abi.py", "test_operations_claim_transition_abi.py",
-                     "test_ndu_fixed_abi.py", "test_model_cache_freshness_abi.py")
+                     "test_ndu_fixed_abi.py", "test_model_cache_freshness_abi.py",
+                     "test_example_validation_abi.py")
                     else (build, rust))
             if script == "test_learning_ledger_envelope_abi.py":
                 deps += (checked_gates["learning_ledger_event-abi"],)
