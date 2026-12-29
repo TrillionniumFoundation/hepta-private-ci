@@ -1,0 +1,17 @@
+test_unpinned_windows_checkout_reproduces_the_native_ci_failure (test_hepta_cognitive_migration_checkout.CognitiveMigrationCheckoutTests.test_unpinned_windows_checkout_reproduces_the_native_ci_failure) ... FAIL
+
+======================================================================
+FAIL: test_unpinned_windows_checkout_reproduces_the_native_ci_failure (test_hepta_cognitive_migration_checkout.CognitiveMigrationCheckoutTests.test_unpinned_windows_checkout_reproduces_the_native_ci_failure)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/82bfb0d6061d/hepta-cell-rsi-restored/research/cell_system_review_20261229/migration_checkout_fix_v1/candidate-l2n52dk_/CONTROL_sql_content_drift/scripts/test_hepta_cognitive_migration_checkout.py", line 115, in test_unpinned_windows_checkout_reproduces_the_native_ci_failure
+    self.assertEqual(schema_oracle(checkout), EXPECTED)
+AssertionError: '78922e30acc10202c7c30fa76916cd5c8d27f6b4980318c0e0bec267ebcaba24' != '8dd19df2a61d0598fc052edb5b80f2726f31b334ec869a05a82f7234de2f36e8'
+- 78922e30acc10202c7c30fa76916cd5c8d27f6b4980318c0e0bec267ebcaba24
++ 8dd19df2a61d0598fc052edb5b80f2726f31b334ec869a05a82f7234de2f36e8
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.180s
+
+FAILED (failures=1)
