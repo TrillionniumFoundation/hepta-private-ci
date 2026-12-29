@@ -1,0 +1,31 @@
+{
+  "RSI_proved": false,
+  "actual_request_bytes_match_old": true,
+  "actual_return_bytes_match_old": true,
+  "candidate_1": "unsupported int.shr.checked; retained",
+  "candidate_2": "proved in the independent supplied-ELF model",
+  "core_bridge": "all four 64-bit ABI words; algebraic case analysis in ABI_EQUIVALENCE.md, not a machine proof for the old signed ELF",
+  "external_costs_complete": false,
+  "external_model_and_transfer_costs": null,
+  "hia_workload_evaluations": 0,
+  "native_calls": 352724,
+  "native_mismatches": 0,
+  "new_elf_sha256": "abe825ecd18afd220f421fd3546d763ef774bb611076d4f83b04693519ea7cf3",
+  "new_scientific_samples": 0,
+  "new_training": 0,
+  "production_adoption": false,
+  "proof_obligation_results": [
+    "sat",
+    "unsat",
+    "unsat",
+    "unsat",
+    "unsat"
+  ],
+  "proof_receipt_sha256": "f0d1db6c7b91ad6e8d5bab94bd150402624ba5d64823045232921aa08d33c81c",
+  "raw_proof_evidence_sha256": "098320724937359f9b0a50170c0acdea8d65e7587b680eeccc714ed833c1ebd4",
+  "raw_replay_result_sha256": "31c0a562d5d4dc777a0c5e0e45906d0ac5c83c6c209cac9918699553da8734e0",
+  "schema": "hepta.cell.mem-unsigned-refinement.result.v1",
+  "scope": "exact new 64-op unsigned MEM Core/object/shared ELF; independent-model all-input refinement plus frozen-input finite differential execution",
+  "source_freezes_unchanged": true,
+  "whole_HIA_or_Hepta_soundness_proved": false
+}

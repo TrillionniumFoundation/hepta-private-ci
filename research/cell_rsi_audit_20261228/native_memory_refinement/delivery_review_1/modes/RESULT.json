@@ -1,0 +1,67 @@
+{
+  "cases": [
+    {
+      "case": "clean_normal",
+      "explicit_integrity_rejection": false,
+      "ok_reported": true,
+      "optimized": false,
+      "returncode": 0,
+      "stderr_original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_redaction": "isolated temporary directory only",
+      "stdout_sha256": "e105e5d3e7a8fed6f31dbdf95677361b550fd2fc782adb875e4fd2b65ea6ce0c",
+      "tampered": false
+    },
+    {
+      "case": "clean_optimized",
+      "explicit_integrity_rejection": false,
+      "ok_reported": true,
+      "optimized": true,
+      "returncode": 0,
+      "stderr_original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_redaction": "isolated temporary directory only",
+      "stdout_sha256": "e105e5d3e7a8fed6f31dbdf95677361b550fd2fc782adb875e4fd2b65ea6ce0c",
+      "tampered": false
+    },
+    {
+      "case": "tampered_normal",
+      "explicit_integrity_rejection": true,
+      "ok_reported": false,
+      "optimized": false,
+      "returncode": 1,
+      "stderr_original_sha256": "e0aa18c553c9c30f0551fc563d5c7392f0efea3c6b0b5285a781fb9ad4fe678b",
+      "stderr_public_sha256": "13c53e9f20732ba5b8600fa1f0341991ca793f9b1493dd829173ae0748e18ae3",
+      "stderr_redaction": "isolated temporary directory only",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tampered": true
+    },
+    {
+      "case": "tampered_optimized",
+      "explicit_integrity_rejection": true,
+      "ok_reported": false,
+      "optimized": true,
+      "returncode": 1,
+      "stderr_original_sha256": "e0aa18c553c9c30f0551fc563d5c7392f0efea3c6b0b5285a781fb9ad4fe678b",
+      "stderr_public_sha256": "13c53e9f20732ba5b8600fa1f0341991ca793f9b1493dd829173ae0748e18ae3",
+      "stderr_redaction": "isolated temporary directory only",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tampered": true
+    }
+  ],
+  "input_public_manifest_sha256": "1efbe8f631129045f46a32c9f273964380536f7acba87fb912d078995a2a8de3",
+  "mutation": {
+    "changed_bytes": 1,
+    "modified_sha256": "fe3bdd1226d08d0136abc4c61a901b1df2411183d93c3c34f8e5c96db336d398",
+    "operation": "toggle the least-significant bit of byte 0",
+    "original_sha256": "4448a8d748428c6531a12df7c6c7ed9e8e2b7bcf1513de65b4b6252177c57061",
+    "path": "research/cell_rsi_audit_20261228/native_memory_refinement/candidate_2/queries/04-core_to_final_image_return_abort_and_caller_bytes.smt2"
+  },
+  "new_native_calls": 0,
+  "new_solver_calls": 0,
+  "new_training_or_scientific_samples": 0,
+  "ok": true,
+  "original_evidence_modified": false,
+  "schema": "hepta.research.verifier-modes-check.v1",
+  "verifier_sha256": "de8dd4fdf397fb90dc787d1ba5bff2c89e9fdcc0be95f482dd32a93bb5e58aca"
+}

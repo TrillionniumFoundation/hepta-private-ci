@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "<isolated-checkout>/tools/cells/native_memory_refinement_20261228/verify_bundle.py", line 105, in <module>
+    result = verify(args.root.resolve(), args.check_manifest)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<isolated-checkout>/tools/cells/native_memory_refinement_20261228/verify_bundle.py", line 44, in verify
+    need(actual == query["sha256"] == obligation["query_sha256"], "Evidence requirement 11 failed")
+  File "<isolated-checkout>/tools/cells/native_memory_refinement_20261228/verify_bundle.py", line 11, in need
+    raise ValueError(message)
+ValueError: Evidence requirement 11 failed

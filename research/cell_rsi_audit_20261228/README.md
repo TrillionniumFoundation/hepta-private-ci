@@ -183,6 +183,18 @@ GATE ELF 为 13,728 字节，SHA-256 `fad0ead3a978233991058f13e99e0a2f3ea939b86d
 
 至此，冻结学习门与精确 MEM 更新已在本阶段原生执行。特征及地址／payload 解码、RESET 准入、读出、身份与谱系仍由宿主承担；完整模态 encoder、HIA 训练图、普通 Agentd 接线与污染纠错仍是后续具体任务。
 
+### MEM 的全输入机器精化与同字节回归
+
+新增 [native_memory_refinement/README.md](native_memory_refinement/README.md) 将两槽 Q12 MEM 改写为四个 unsigned 参数、64 ops、单函数单块的入口。第一次 62-op 候选因 `int.shr.checked` 不在独立 checker 的支持域而明确返回 unsupported；原 Core、object、ELF 和失败记录均保留。第二次以掩码后的缩放比较及受限乘法消除移位，并保持原 signed payload 的完整 64 位位串解释、状态有效性与非法输入拒绝行为。
+
+HeptaRuntime 对确切 Core／object／最终 shared ELF 实际执行独立模型检查：调用者前提非空为 SAT，内存越界、SysV 保存状态破坏、缺少终止结果、Core 与最终映像返回／abort／调用者字节不一致四项均为 UNSAT。五份原始 SMT 查询和 Z3 4.15.4 的身份已逐项回收；`producer_reemission_used=false`。新 ELF 为 13,728 字节，SHA-256 `abe825ecd18afd220f421fd3546d763ef774bb611076d4f83b04693519ea7cf3`。
+
+随后实际加载同一新 ELF，以 unsigned ABI 逐条执行旧批次的 **352,724 条请求**：100,176 条合法返回、252,548 条拒绝，0 mismatch；完整请求及返回日志与旧版本保存字节相同。回放与日志同步耗时 2.497325 秒、CPU 2.463320 秒，进程 supervisor 总耗时 6.560 秒。它是新增工程执行，独立科学样本与训练次数仍为 0。模型中的最大观察栈用量为 712 字节，调用者的 16 KiB 活栈假设仍保留。
+
+这个结果关闭了该新 MEM 入口在指定 Core／x86／ELF 模型中的全输入精化项。原 signed ELF 只有代数 ABI 桥接与有限差分回归，其他复杂核也不继承这项证明；Python checker、Z3、模型、实际 loader 和调用环境仍是明确的信任边界。它没有证明学习门的数据来源正确、完整 HIA 健全性或 RSI。
+
+交付审阅还修复了证据核验器的真实问题：首版使用 `assert`，会被 Python `-O` 移除；现全部改为显式拒绝。隔离副本的一字节 SMT 篡改在普通与优化模式下均退出 1，原包两种模式均通过，首版及四个实际控制结果全部保留。根端再次只读核验最终 **115 个清单文件**、5 个查询、源码冻结与完整回归日志通过，未重新执行 ELF 或 solver。
+
 ## 局部信用何时能成为有效学习信号
 
 新增 [credit_identifiability/THEORY.md](credit_identifiability/THEORY.md) 正面处理“全局 NDU 加局部信用是否足以学习”这一缺口。首先构造两个观测上完全相同的环境：A=B 且均匀，环境一 Y=A，环境二 Y=B；在观测分布上都看到 A=B=Y，但干预 do(A=1,B=0) 的结果分别为 1 和 0。因此仅从记录、签名或共现关系不能识别细胞的因果贡献。需要合法随机探索、可识别的结构条件或明确限制的学习目标。
@@ -252,7 +264,7 @@ HOLD 的增益为 1 并不妨碍上述结论；关键是记忆方向不逐步累
 
 |顺序|具体工程／研究工作|通过标准及当前状态|
 |---|---|---|
-|1. 普通宿主闭环|在共同树整合 typed kernel、role seal、真实 committed provider、独立评价端、信任材料和唯一 ledger／witness；复用完整就绪准入。|本轮准入修复标准 Rust gate 已通过。真实普通请求需跑通 outcome→credit→候选→独立比较→采用／保持→下一次使用→冷恢复；宿主组合材料和适配仍未齐全。|
+|1. 普通宿主闭环|在共同树整合 typed kernel、role seal、真实 committed provider、独立评价端、信任材料和唯一 ledger／witness；复用完整就绪准入。|准入修复在此前候选上 324 pass；新增主线 Rust 的共同树 gate 正在执行，旧结果不覆盖新源码。真实普通请求需跑通 outcome→credit→候选→独立比较→采用／保持→下一次使用→冷恢复；宿主组合材料和适配仍未齐全。|
 |2. 分离活动状态、精确事实与 belief|将 HCSN 的收缩活动核、HOLD 恒等记忆和不确定性更新分别绑定到同一生命周期 ABI。|数值步与 HOLD 已有原生证据。研究级适配器和七参数标记任务通过相应范围；需接生产 owner、实际任务的写入依据、重启／撤销与错误修正。|
 |3. 可学习表征与预测|真实模态 encoder→来源明确的 Cell frame→语义／时序基座→校准预测。HIA 实现投影、状态更新、损失、eligibility 和有限参数增量。|现有七个四维 head 不等于七类通用能力。训练共享基座、真实模态质量、深层信用与完整 HIA 学习图仍开放；将同信息线性、树、精确索引及成熟 Agent 纳入对照。|
 |4. 可识别局部学习|记录行为／目标概率、合法历史、延迟、支持域与总成本；把全局 NDU 和局部 teaching signal 分开。|600 个精确有限案例验证了声明公式及反例。生产日志仍需满足这些条件，截断比例、改变目标和未观测反事实不能默认为无偏。|
@@ -262,3 +274,10 @@ HOLD 的增益为 1 并不妨碍上述结论；关键是记忆方向不逐步累
 数值理论还要求区分整网条件：同一外部输入下的单核误差满足 `E[k+1]≤qE[k]+ε`；状态决定输入时还需输入／策略增益，多个 Cell 则需实际耦合矩阵的加权范数界。精确 HOLD 的增益为 1、数值新增误差为 0，不应强制塞进所有状态严格收缩的假设。独立审阅确认这些条件性推导，见 [NUMERICAL_SCOPE_REVIEW.json](validation/NUMERICAL_SCOPE_REVIEW.json)。
 
 接受候选与宣称 RSI 也有不同统计要求。可在清楚的有界、条件独立及事前比较规则下分配逐次错误预算，防止反复挑选将开发噪声当收益；但这仍需要独立未来任务、可信成本和不被候选修改的评价者。没有一个由角色数量、提交次数、训练时长或单核误差自动推出“全面超越现有 Agent”的结论。
+
+## 已部署服务与普通学习宿主的接线边界
+
+[HOST_DEPLOYMENT_OBSERVATIONS.md](validation/HOST_DEPLOYMENT_OBSERVATIONS.md) 和其原始结构化记录汇总本轮实际只读部署检查。Mac 的 HeptaRuntime controller、x230 的 runtime operator、桌面机的推理 UDS 服务确实在运行；pocket4 的学习来源健康服务在运行，而所检查的 neuron-learning unit 未运行。配置引用的 x230 两处 release 路径已到实际目标机确认存在，不能用 controller 本机的文件不存在来推断远端部署缺失。
+
+现有 HIA acquire／invoke／release 接口可承载数值核，但本轮观察未确认它们已成为普通 Agentd 的 committed invocation provider。十项普通学习接线——身份、当前 owner authority、activated trust、run factory、cell scorer、独立选择评价者、唯一 ledger／witness、Replay、writer lease、六阶段 adapter——尚无完整绑定证据。现有 domain 配置和推理服务提供了可复用材料，其 principal、scope、模型质量和评价独立性需要在实际接口上核验。应增加明确的部署绑定与 bootstrap，复用当前生命周期和权限约束；不能用测试 fixture 或临时自签信任填补生产缺口。
+
