@@ -167,7 +167,8 @@ def compile_originals(spec,work,report):
 def callers(spec,work,report,expected):
     current=work/"actual-current-source";current.mkdir();copied=[]
     owner=ROOT/"codex-rs/hepta-control-plane/src"
-    for path in sorted(set(owner.glob("planner*.rs"))|set(owner.glob("snapshot_native*.rs"))):
+    for path in sorted(set(owner.glob("planner*.rs"))|set(owner.glob("snapshot_native*.rs"))|
+                       set(owner.glob("grant_requests_native*.rs"))):
         track(report,path);target=current/path.name;shutil.copyfile(path,target)
         assert target.read_bytes()==path.read_bytes();copied.append(track(report,target))
     for name in ("main.rs","wire.rs"):
@@ -178,7 +179,9 @@ def callers(spec,work,report,expected):
     for path in (bridge_source,archive,ROOT/"codex-rs/utils/hia-native/src/borrowed.rs",
                  ROOT/"codex-rs/utils/hia-native/src/control_prepare_plan.rs",
                  ROOT/"codex-rs/utils/hia-native/src/control_collect_snapshot.rs",
-                 spec["native"]/"libcodex_hia_control_collect_snapshot.a"):
+                 spec["native"]/"libcodex_hia_control_collect_snapshot.a",
+                 ROOT/"codex-rs/utils/hia-native/src/control_grant_requests.rs",
+                 spec["native"]/"libcodex_hia_control_grant_requests.a"):
         track(report,path)
     results={}
     for name,row in report["original_profiles"].items():
@@ -189,9 +192,11 @@ def callers(spec,work,report,expected):
         command(common+["--crate-name","codex_utils_hia_native","--crate-type","rlib",
                         "--cfg",'feature="hia-native"',"--cfg",'feature="control-prepare-plan"',
                         "--cfg",'feature="control-collect-snapshot"',
+                        "--cfg",'feature="control-grant-requests"',
                         bridge_source,"-L","native="+str(spec["native"]),
                         "-l","static=codex_hia_control_prepare_plan",
-                        "-l","static=codex_hia_control_collect_snapshot","-o",bridge],
+                        "-l","static=codex_hia_control_collect_snapshot",
+                        "-l","static=codex_hia_control_grant_requests","-o",bridge],
                 work,"actual-bridge-"+name,report,spec["env"],300)
         track(report,bridge)
         command(common+["--crate-name","control_prepare_plan_actual_caller",
@@ -209,9 +214,11 @@ def callers(spec,work,report,expected):
                            complete_stream_sha256=hashlib.sha256(expected).hexdigest())
     report["actual_current_source"]=copied
     report["actual_safe_caller_profiles"]=results
+    report["actual_caller_native_modules"]=["control_prepare_plan","control_collect_snapshot","control_grant_requests"]
     report["caller_scope"]=(
         "Complete current inner prepare_plan and unchanged public ingress through the actual safe FFI bridge; "
-        "two Rust profiles compare whole prepared objects, original digests, exact errors and authority. "
+        "three real Control native libraries are linked; two Rust profiles compare whole prepared objects, "
+        "original digests, exact errors and authority. "
         "The four complete primitive type modules are frozen/default here. Real full-feature owner suites "
         "and coordinated reply-corruption tests remain separate required gates; no Agentd invocation is claimed.")
 
