@@ -1,0 +1,102 @@
+{
+  "schema": "ndu.saved-fold.single-entry-intent.v1",
+  "workflow": {
+    "blob": "4893a13b42f9af31b6f270bd3559284000d740ac",
+    "bytes": 180950,
+    "sha256": "33e24b43823c28d0147d57eefb3f2fd02790f6ec2c17362a50d928a9ec21b7f5"
+  },
+  "request": {
+    "bytes": 81105,
+    "sha256": "451c46837309c9176281c629c8bd4d2a2f16c67ddac20972487abce570f1c677"
+  },
+  "source_freeze": {
+    "bytes": 2662,
+    "sha256": "eee7f606ef21b83c4f680dee7218485c80d0508c08e5806aadbd4f21a067880f"
+  },
+  "authorization": "One exact H request for saved-data reconstruction; no automatic retry, model replay, tolerance or input changes.",
+  "request_key": "ndu-natural-last-step-fold-282018-v1",
+  "host": "rog",
+  "limits": {
+    "H_seconds": 120,
+    "outer_seconds": 105,
+    "analysis_seconds": 30,
+    "memory_bytes": 536870912,
+    "cpu_percent": 100
+  },
+  "source_and_math_checks": [
+    {
+      "name": "source natural_counterfactual/__init__.py",
+      "pass": true
+    },
+    {
+      "name": "source natural_counterfactual/config.py",
+      "pass": true
+    },
+    {
+      "name": "source natural_counterfactual/bounded_io.py",
+      "pass": true
+    },
+    {
+      "name": "source natural_counterfactual/math_profile.py",
+      "pass": true
+    },
+    {
+      "name": "source natural_counterfactual/binding.py",
+      "pass": true
+    },
+    {
+      "name": "source natural_counterfactual/run.py",
+      "pass": true
+    },
+    {
+      "name": "source REFERENCE_BINDING.json",
+      "pass": true
+    },
+    {
+      "name": "source INPUT_BINDING.json",
+      "pass": true
+    },
+    {
+      "name": "seven original inputs",
+      "pass": true
+    },
+    {
+      "name": "input RUN_RESULT.json",
+      "pass": true
+    },
+    {
+      "name": "input s2801-shared_hcsn-initial-evaluation.json",
+      "pass": true
+    },
+    {
+      "name": "input s2801-ndu_policy-final-evaluation.json",
+      "pass": true
+    },
+    {
+      "name": "input s2801-risk_neutral_policy-final-evaluation.json",
+      "pass": true
+    },
+    {
+      "name": "input s2802-shared_hcsn-initial-evaluation.json",
+      "pass": true
+    },
+    {
+      "name": "input s2802-ndu_policy-final-evaluation.json",
+      "pass": true
+    },
+    {
+      "name": "input s2802-risk_neutral_policy-final-evaluation.json",
+      "pass": true
+    },
+    {
+      "name": "original fixed profile",
+      "pass": true
+    },
+    {
+      "name": "fixed six snapshot bounds",
+      "pass": true
+    }
+  ],
+  "analysis_entries": 0,
+  "model_entries": 0
+}
