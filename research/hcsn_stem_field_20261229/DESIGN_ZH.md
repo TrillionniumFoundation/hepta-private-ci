@@ -41,6 +41,12 @@ causal stem、PFT、细胞运行时与HIA，并补读NDU和hepta-runtime的关�
 所用CellHead、共享encoder、Population和身份合同没有变化。
 该七维图的条件误差验算尚不是已经测量过的完整细胞网络收益。
 
+后续固定刷新到 `a73eafa8c5b99c4383c07b321d3d71b3c6f9c798`：本轮依赖的
+Cell、Population、artifact owner 和 PFT 接口仍未改变；新增 Bellman 有限模型
+策略改进、图/HIA执行记录及 Temporal V2 量化推导已分别审阅。详见
+[主线增量复核](MAIN_DELTA_a73eafa_ZH.md)。逐条文件和分支引用见
+[完整清点方法及清单](audit/HCSN_INVENTORY_METHOD_ZH.md)。
+
 ## 3. 现有架构的取舍
 
 | 路线 | 已有实质能力 | 对本次基座的定位 |

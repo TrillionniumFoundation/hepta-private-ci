@@ -1,5 +1,11 @@
 # HCSN 直接赋权产物的准入与生产接入方案
 
+**历史状态说明：** 本文件保留 artifact 资格执行前的源码审计与实施计划。
+随后本轮已实际完成 DatasetIndependent 发布、跨进程冷 pinned 加载、逐次
+CURRENT 校验及有限消费者资格，见[实际发布与冷消费报告](constructed_artifact/REPORT.md)。
+下文“S2 待实施”和“本轮未执行 owner 实验”均为撰写时状态；尚未覆盖的生命周期
+负例、完整 stateful CellKernel、后继 bundle/cutover 与 Agentd next-use 仍需分别验收。
+
 审计日期：2026-12-29。性质：只读源码调查与可分阶段实施的设计；本报告没有修改 Rust，没有调用真实 publisher/selector，没有采用生产模型，没有伪造 dataset、optimizer step、训练回执或评估身份。
 
 ## 1. 结论

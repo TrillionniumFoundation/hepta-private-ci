@@ -1,6 +1,6 @@
 # HCSN 干细胞的无梯度权重构造：一手研究核查与实现建议
 
-核查日期：2026-12-29（America/New_York）。本笔记只覆盖外部研究与可实现的数学模块，尚未审阅当前仓库，因此不声称某个仓库架构已经最优。下文“建议”是针对 Hepta 需求的设计推论，不是文献已经证明 Hepta 能实现通用 RSI。
+核查日期：2026-12-29（America/New_York）。本笔记覆盖外部研究与可实现的数学模块；仓库审计及实际架构选择另见同目录的 ARCHITECTURE_AUDIT_ZH.md 和 DESIGN_ZH.md。下文“建议”是针对 Hepta 需求的设计推论，不是文献已经证明 Hepta 能实现通用 RSI。
 
 ## 1. 直接结论
 
@@ -166,30 +166,30 @@ H_t=H-GK^\top H.
 
 ## 7. 一手来源及引用标识
 
-父代理在最终使用下列网页引用之前，需要自己打开相应 URL；这份表给出已核实的来源，不代表父代理已经读取。
+下表保留已核实的一手论文、官方会议目录和作者实现，引用编号与正文对应。
 
-| 编号 | 来源与 URL | 本代理网页引用 |
-| --- | --- | --- |
-| S1 | ROME，NeurIPS 2022：<https://proceedings.neurips.cc/paper_files/paper/2022/hash/6f1d43d5a82a37e89b0665b33bf3a182-Abstract-Conference.html>；作者项目页 <https://rome.baulab.info/> | `turn731255298search5`，`turn624511521view0` |
-| S2 | MEMIT，作者项目页（确认 ICLR 2023）：<https://memit.baulab.info/> | `turn624511521view1` |
-| S3 | EMMET，Findings EMNLP 2024：<https://aclanthology.org/2024.findings-emnlp.903/>；原文 <https://aclanthology.org/2024.findings-emnlp.903.pdf>；代码 <https://github.com/scalable-model-editing/unified-model-editing> | `turn107868919search3`，`turn693905151view0` |
-| S4 | WISE，NeurIPS 2024：<https://proceedings.neurips.cc/paper_files/paper/2024/hash/60960ad78868fce5c165295fbd895060-Abstract-Conference.html>；代码 <https://github.com/zjunlp/EasyEdit> | `turn107868919search1`，`turn624511521view3` |
-| S5 | AlphaEdit，ICLR 2025：<https://proceedings.iclr.cc/paper_files/paper/2025/hash/29c8c615b3187ee995029284702d3f43-Abstract-Conference.html>；代码 <https://github.com/jianghoucheng/AlphaEdit> | `turn107868919search0`，`turn734318559view1` |
-| S6 | AnyEdit，ICML 2025：<https://proceedings.mlr.press/v267/jiang25b.html>；代码 <https://github.com/jianghoucheng/AnyEdit> | `turn624511521view2` |
-| S7 | AlphaEdit 原始目标隐向量实现：<https://github.com/jianghoucheng/AlphaEdit/blob/main/AlphaEdit/compute_z.py> | `turn487370975view2`，`turn941909348view0`，`turn941909348view1` |
-| S8 | NSE，ACL 2025：<https://aclanthology.org/2025.acl-long.815/> | `turn854315272view0` |
-| S9 | HSE，NeurIPS 2025：<https://proceedings.neurips.cc/paper_files/paper/2025/hash/0d230e3015b806e7c9cc9afd5ac2c4a9-Abstract-Conference.html> | `turn854315272view1` |
-| S10 | OTE–SE Alignment，ICML 2026：<https://proceedings.mlr.press/v306/wang26ki.html>；代码 <https://github.com/Wangzzzzzzzz/OTE-SE-Alignment> | `turn676897721view1`，`turn487370975view4` |
-| S11 | StableEdit，ICML 2026：<https://proceedings.mlr.press/v306/ma26f.html>；代码 <https://github.com/MINE-USTC/StableEdit> | `turn676897721view2`，`turn608008577view2` |
-| S12 | BetaEdit，IJCAI 2026：<https://ijcai.org/proceedings/2026/508>；原文 <https://ijcai.org/proceedings/2026/0508.pdf>；代码 <https://github.com/lbq8942/BetaEdit> | `turn676897721view0`，`turn608008577view1` |
-| S13 | RLSEdit，IJCAI 2026：<https://ijcai.org/proceedings/2026/265>；原文 <https://ijcai.org/proceedings/2026/0265.pdf> | `turn676897721view3`，`turn734318559view5` |
-| S14 | MoEEdit，ICLR 2026：<https://proceedings.iclr.cc/paper_files/paper/2026/hash/da8abfd153886b745278b40b5df0be93-Abstract-Conference.html> | `turn676897721view4`，`turn693905151view4` |
-| S15 | EvoEdit，Findings ACL 2026：<https://aclanthology.org/2026.findings-acl.75/> | `turn676897721view5` |
-| S16 | Tracr，NeurIPS 2023：<https://proceedings.neurips.cc/paper_files/paper/2023/hash/771155abaae744e08576f1f3b4b7ac0d-Abstract-Conference.html>；代码 <https://github.com/google-deepmind/tracr> | `turn961482197view0` |
-| S17 | Text-to-LoRA，ICML 2025：<https://proceedings.mlr.press/v267/charakorn25a.html>；代码 <https://github.com/SakanaAI/text-to-lora> | `turn673213975view1` |
-| S18 | Doc-to-LoRA，ICML 2026：<https://proceedings.mlr.press/v306/charakorn26a.html>；代码 <https://github.com/SakanaAI/doc-to-lora> | `turn673213975view2` |
-| S19 | Program-as-Weights，作者项目页：<https://programasweights.com/reading-list/papers/2607.02512/>；作者方法说明 <https://programasweights.com/research/hypernetworks-and-lora-generation/>；官方会议目录 <https://neurips.cc/Downloads/2026>；代码 <https://github.com/programasweights/compiler> | `turn266465647view0`，`turn961482197search7`，`turn939864748view0`，`turn266465647view1` |
-| S20 | Compile by Training，EMNLP 2026 System Demonstrations：<https://aclanthology.org/2026.emnlp-demos.78/> | `turn961482197view1` |
+| 编号 | 来源与 URL |
+| --- | --- |
+| S1 | ROME，NeurIPS 2022：<https://proceedings.neurips.cc/paper_files/paper/2022/hash/6f1d43d5a82a37e89b0665b33bf3a182-Abstract-Conference.html>；作者项目页 <https://rome.baulab.info/> |
+| S2 | MEMIT，作者项目页（确认 ICLR 2023）：<https://memit.baulab.info/> |
+| S3 | EMMET，Findings EMNLP 2024：<https://aclanthology.org/2024.findings-emnlp.903/>；原文 <https://aclanthology.org/2024.findings-emnlp.903.pdf>；代码 <https://github.com/scalable-model-editing/unified-model-editing> |
+| S4 | WISE，NeurIPS 2024：<https://proceedings.neurips.cc/paper_files/paper/2024/hash/60960ad78868fce5c165295fbd895060-Abstract-Conference.html>；代码 <https://github.com/zjunlp/EasyEdit> |
+| S5 | AlphaEdit，ICLR 2025：<https://proceedings.iclr.cc/paper_files/paper/2025/hash/29c8c615b3187ee995029284702d3f43-Abstract-Conference.html>；代码 <https://github.com/jianghoucheng/AlphaEdit> |
+| S6 | AnyEdit，ICML 2025：<https://proceedings.mlr.press/v267/jiang25b.html>；代码 <https://github.com/jianghoucheng/AnyEdit> |
+| S7 | AlphaEdit 原始目标隐向量实现：<https://github.com/jianghoucheng/AlphaEdit/blob/main/AlphaEdit/compute_z.py> |
+| S8 | NSE，ACL 2025：<https://aclanthology.org/2025.acl-long.815/> |
+| S9 | HSE，NeurIPS 2025：<https://proceedings.neurips.cc/paper_files/paper/2025/hash/0d230e3015b806e7c9cc9afd5ac2c4a9-Abstract-Conference.html> |
+| S10 | OTE–SE Alignment，ICML 2026：<https://proceedings.mlr.press/v306/wang26ki.html>；代码 <https://github.com/Wangzzzzzzzz/OTE-SE-Alignment> |
+| S11 | StableEdit，ICML 2026：<https://proceedings.mlr.press/v306/ma26f.html>；代码 <https://github.com/MINE-USTC/StableEdit> |
+| S12 | BetaEdit，IJCAI 2026：<https://ijcai.org/proceedings/2026/508>；原文 <https://ijcai.org/proceedings/2026/0508.pdf>；代码 <https://github.com/lbq8942/BetaEdit> |
+| S13 | RLSEdit，IJCAI 2026：<https://ijcai.org/proceedings/2026/265>；原文 <https://ijcai.org/proceedings/2026/0265.pdf> |
+| S14 | MoEEdit，ICLR 2026：<https://proceedings.iclr.cc/paper_files/paper/2026/hash/da8abfd153886b745278b40b5df0be93-Abstract-Conference.html> |
+| S15 | EvoEdit，Findings ACL 2026：<https://aclanthology.org/2026.findings-acl.75/> |
+| S16 | Tracr，NeurIPS 2023：<https://proceedings.neurips.cc/paper_files/paper/2023/hash/771155abaae744e08576f1f3b4b7ac0d-Abstract-Conference.html>；代码 <https://github.com/google-deepmind/tracr> |
+| S17 | Text-to-LoRA，ICML 2025：<https://proceedings.mlr.press/v267/charakorn25a.html>；代码 <https://github.com/SakanaAI/text-to-lora> |
+| S18 | Doc-to-LoRA，ICML 2026：<https://proceedings.mlr.press/v306/charakorn26a.html>；代码 <https://github.com/SakanaAI/doc-to-lora> |
+| S19 | Program-as-Weights，作者项目页：<https://programasweights.com/reading-list/papers/2607.02512/>；作者方法说明 <https://programasweights.com/research/hypernetworks-and-lora-generation/>；官方会议目录 <https://neurips.cc/Downloads/2026>；代码 <https://github.com/programasweights/compiler> |
+| S20 | Compile by Training，EMNLP 2026 System Demonstrations：<https://aclanthology.org/2026.emnlp-demos.78/> |
 
 补充检索到一篇 2026-11-30 上线的 PMPh（Data Research and Applications）：<https://www.sciengine.com/doi/10.3724/dra-202600102>。其关于固定键、可行性与正则残差的讨论有参考价值，但不是顶会来源，故未纳入本任务的主论据。
 
