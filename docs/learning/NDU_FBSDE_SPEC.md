@@ -2193,6 +2193,29 @@ Original selected and final weights are preserved. These are already observed
 development splits, and their NDU field remains unbound. A generator-quality
 claim needs a same-task comparison and an explicit physical cost/law binding.
 
+#### Executed final100 COPY-mixture diagnostic: R346
+
+[The frozen follow-up diagnostic](../../experiments/multimodal_output_portfolio/video_final100_mix_v1/ACTUAL_README_ZH.md)
+completed 28 forwards, two final100 weight loads and two train-only mixture
+fits, with no backward, neural update, NDU root or test-pixel decoding.
+It mixes complete fixed rollout outputs as \(a+\gamma(b-a)\); gamma does
+not enter the original recurrent state transition. Both training policies
+were durably saved before validation pixels were decoded.
+
+The fitted HCSN gamma is 0.8676432977852819 and the MLP gamma is 1. Their
+training COPY-minus-mixture MSE gains are 0.0005240651762694597 and
+0.0001916301854841991. Historical-validation gains are
+-0.00015910212676539836 and -0.00013067066429826076. Both remain worse than
+COPY. The original step-zero selection is unchanged, and the adverse
+validation comparisons are retained.
+
+The four complete final100 prediction arrays are retained for subsequent
+saved-data analysis. Any positive mixture needs the full model activation;
+its cost cannot be multiplied by gamma. Per-capture quadratic loss inputs
+and a symbolic NDU cost threshold are supplied, while physical utility-cost
+conversion, risk parameters and the conditional-law interpretation remain
+separate bindings. MSE-optimal gamma is not generally NDU-optimal gamma.
+
 ## 6. Data, protocol and lineage schema
 
 Canonical production protocols remain owned by `docs/contracts/CONTRACTS.json` and `docs/contracts/PROTOCOL_SCHEMAS.json`. This correction adds no unregistered field to an existing wire version.
