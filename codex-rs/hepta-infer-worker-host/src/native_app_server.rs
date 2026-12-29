@@ -204,6 +204,14 @@ pub struct AppServerModelDriver {
     observation_owner: Option<Arc<NativeTurnObservationOwnerV1>>,
 }
 
+/// Inputs of one reserved request. Turn authorization remains a separate step.
+struct ReservedTurnInput<'a> {
+    request_id: &'a str,
+    prompt: String,
+    context_query: Option<String>,
+    intelligence: Option<&'a NativeIntelligenceRunBinding>,
+}
+
 #[derive(Clone)]
 struct CodexTurnBinding {
     intent: CodexOperationIntent,
@@ -485,13 +493,16 @@ impl AppServerModelDriver {
     async fn run_once(
         &self,
         control: &mut DurableInferenceControl,
-        request_id: &str,
-        prompt: String,
-        context_query: Option<String>,
-        intelligence: Option<&NativeIntelligenceRunBinding>,
+        input: ReservedTurnInput<'_>,
         cancellation: &CancellationToken,
         pending_capture: &mut Option<PendingNativeTurn>,
     ) -> Result<NativeRunOutput> {
+        let ReservedTurnInput {
+            request_id,
+            prompt,
+            context_query,
+            intelligence,
+        } = input;
         if prompt.is_empty() || prompt.len() > MAX_PROMPT_BYTES {
             return Err("prompt must contain 1..32768 bytes".into());
         }
