@@ -1,0 +1,50 @@
+hia-asm.v1 hepta.hia.program.v8 speech_state
+fn step(p:u64,f:u64) -> (u64) effects(trap) entry(entry)
+block entry(p:u64,f:u64)
+  limit:u64 = const() {"value":4611686018427387904}
+  ok1:bool = compare.lt(p,limit)
+  ok2:bool = compare.lt(f,limit)
+  valid:bool = bool.and(ok1,ok2)
+  branch valid unpack(p,f) bad()
+block unpack(x:u64,u:u64)
+  radix:u64 = const() {"value":31}
+  mask:u64 = const() {"value":2147483647}
+  base:u64 = const() {"value":1073741824}
+  s:u64 = const() {"value":255}
+  half:u64 = const() {"value":128}
+  r:u64 = const() {"value":1073741840}
+  eight:u64 = const() {"value":8}
+  five:u64 = const() {"value":5}
+  b:u64 = int.shr.checked(x,radix)
+  a:u64 = bit.and(x,mask)
+  v:u64 = int.shr.checked(u,radix)
+  w:u64 = bit.and(u,mask)
+  bp:u64 = int.mul.checked(b,s)
+  bq:u64 = int.add.checked(bp,a)
+  br:u64 = int.add.checked(bq,half)
+  bs:u64 = int.shr.checked(br,eight)
+  bt:u64 = int.add.checked(bs,v)
+  ap:u64 = int.mul.checked(a,radix)
+  aq:u64 = int.add.checked(ap,r)
+  ar:u64 = int.shr.checked(aq,five)
+  at:u64 = int.add.checked(ar,w)
+  minimum:u64 = const() {"value":1073741824}
+  maximum:u64 = const() {"value":3221225472}
+  lb:bool = compare.le(minimum,bt)
+  la:bool = compare.le(minimum,at)
+  hb:bool = compare.lt(bt,maximum)
+  ha:bool = compare.lt(at,maximum)
+  low:bool = bool.and(lb,la)
+  high:bool = bool.and(hb,ha)
+  bounds:bool = bool.and(low,high)
+  branch bounds pack(bt,at,base,radix) bad()
+block pack(y:u64,z:u64,offset:u64,width:u64)
+  next_b:u64 = int.sub.checked(y,offset)
+  next_a:u64 = int.sub.checked(z,offset)
+  top:u64 = int.shl.checked(next_b,width)
+  result:u64 = bit.or(top,next_a)
+  ret(result)
+block bad()
+  error:u64 = const() {"value":4611686018427387904}
+  ret(error)
+end
