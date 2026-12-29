@@ -1,0 +1,118 @@
+{
+  "runs": {
+    "SMALL": {
+      "test_seconds": 26.132,
+      "job_seconds": 102.163,
+      "tree": "78c89caf96569858ec2fdf17933855b322aa4bd0f6e92ee8f179d298c2c6e2aa",
+      "size": "0.1B",
+      "forwards": 32,
+      "commits": 224,
+      "readbacks": 224,
+      "replays": 224,
+      "vm_decisions": 4,
+      "vm_lanes": 32,
+      "vm_exits": 15,
+      "altered_frames": 32,
+      "owner_recoveries": 47,
+      "reopened_batches": 78,
+      "abi": "89f0cea4ab7f587f5ffbce77b05058e420bf82fc824a35095a90b3863577cb46",
+      "native": {
+        "decision_calls": 480,
+        "parent_calls": 5280,
+        "retry_calls": 624,
+        "calls": 5904,
+        "transcript": "49c6c4637c93bc76d947530f23f1bcde8ea41df12c3ffd935fc5e87717d54208"
+      },
+      "worker": {
+        "aggregate_forward_micros": 10574205,
+        "median_forward_micros": 328982.0,
+        "aggregate_service_micros": 16847215,
+        "peak_process_bytes": 447242240
+      }
+    },
+    "HALF": {
+      "test_seconds": 52.978,
+      "job_seconds": 146.756,
+      "tree": "ffd011883bfd8d1fee517b3c569ed92aa746ea4cc68af8eb47fe7189542f45e9",
+      "size": "0.5B",
+      "forwards": 6,
+      "commits": 42,
+      "readbacks": 42,
+      "replays": 42,
+      "vm_decisions": 4,
+      "vm_lanes": 32,
+      "vm_exits": 0,
+      "altered_frames": 32,
+      "owner_recoveries": 32,
+      "reopened_batches": 48,
+      "abi": "a14856c14ca04afe54cf2d3a8b2d5069de6864d9288036e79d6cc168c7f94f9e",
+      "native": {
+        "decision_calls": 64,
+        "parent_calls": 288,
+        "retry_calls": 384,
+        "calls": 672,
+        "transcript": "c92986f0a95c108e47a0ae024ce724ea32005cfacef7314a7b85c39e3f4b8288"
+      },
+      "worker": {
+        "aggregate_forward_micros": 14754245,
+        "median_forward_micros": 2463979.0,
+        "aggregate_service_micros": 51277593,
+        "peak_process_bytes": 2094022656
+      }
+    },
+    "ONE": {
+      "test_seconds": 135.973,
+      "job_seconds": 264.502,
+      "tree": "ffd011883bfd8d1fee517b3c569ed92aa746ea4cc68af8eb47fe7189542f45e9",
+      "size": "1B",
+      "forwards": 6,
+      "commits": 42,
+      "readbacks": 42,
+      "replays": 42,
+      "vm_decisions": 4,
+      "vm_lanes": 32,
+      "vm_exits": 0,
+      "altered_frames": 32,
+      "owner_recoveries": 32,
+      "reopened_batches": 48,
+      "abi": "ec7b3b9ee83e7a48e0dafbf6f8e9a2c37e290db626234b48c5aea9cf63289dcf",
+      "native": {
+        "decision_calls": 64,
+        "parent_calls": 288,
+        "retry_calls": 384,
+        "calls": 672,
+        "transcript": "0f435a99840362a99ce694c2417069c1ae28b319d182299c5f832365051b5e5b"
+      },
+      "worker": {
+        "aggregate_forward_micros": 61271476,
+        "median_forward_micros": 5632204.0,
+        "aggregate_service_micros": 134287065,
+        "peak_process_bytes": 4088999936
+      }
+    }
+  },
+  "total": {
+    "forwards": 44,
+    "commits": 308,
+    "readbacks": 308,
+    "replays": 308,
+    "vm_decisions": 12,
+    "vm_lanes": 96,
+    "vm_exits": 15,
+    "altered_frames": 96,
+    "owner_recoveries": 111,
+    "reopened_batches": 174,
+    "decision_calls": 608,
+    "parent_calls": 5856,
+    "retry_calls": 1392,
+    "calls": 7248
+  },
+  "abi_sha256": "649430af2f0b124ecabc7626ec15ba144e4270282129c20a50093e0f7aa37f72",
+  "owner_reopen": true,
+  "vm_in_same_process": false,
+  "owner_process_loss": false,
+  "durable_read_port": false,
+  "power_loss": false,
+  "production": false,
+  "trained": false
+}
