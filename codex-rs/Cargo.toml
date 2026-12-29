@@ -714,3 +714,8 @@ tungstenite = { git = "https://github.com/openai-oss-forks/tungstenite-rs", rev 
 
 [patch."ssh://git@github.com/openai-oss-forks/tungstenite-rs.git"]
 tungstenite = { git = "https://github.com/openai-oss-forks/tungstenite-rs", rev = "4fffad30fe373adbdcffab9545e9e9bf4f2fc19f" }
+
+# Keep the fixed Chain implementation while preserving zeroize 1.9.2.
+# See the vendored crate's README.codex.md and UPSTREAM_PROVENANCE.json.
+[patch."https://github.com/TrillionniumFoundation/Trillionnium-Chain.git"]
+trnm-crypto-primitives = { path = "third_party/trnm-crypto-primitives-0.1.0-878b8f9" }

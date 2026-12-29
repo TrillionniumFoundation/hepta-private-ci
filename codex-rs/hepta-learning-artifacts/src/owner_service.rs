@@ -430,12 +430,10 @@ impl LearningArtifactOwnerService {
                 return Err(LearningArtifactOwnerServiceError::RequestMismatch);
             }
         }
-        let predecessor = self
-            .host
-            .recover_registry_from_current_chain(
-                request.expected_registry_predecessor_head,
-                request.now,
-            )?;
+        let predecessor = self.host.recover_registry_from_current_chain(
+            request.expected_registry_predecessor_head,
+            request.now,
+        )?;
         let mut staged = predecessor.clone();
         // Pure preview: invalid content, signature, lineage or head must not
         // leave a Prepared checkpoint that blocks subsequent valid operations.

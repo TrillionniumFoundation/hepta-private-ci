@@ -104,11 +104,7 @@ pub fn open_directory(path: &Path) -> std::io::Result<File> {
     }
 }
 
-pub fn learning(
-    path: &Path,
-    mode: WitnessMode,
-    now: u64,
-) -> TestResult<(LedgerWriter, Signing)> {
+pub fn learning(path: &Path, mode: WitnessMode, now: u64) -> TestResult<(LedgerWriter, Signing)> {
     let (writer, signing, _, _) =
         learning_with_allocator(path, mode, now, /*allocator*/ None)?;
     Ok((writer, signing))

@@ -3,6 +3,38 @@
 use std::io;
 use std::path::Path;
 
+#[derive(Debug)]
+pub(super) enum PersistSessionIoStage {
+    ParentMetadata,
+    TemporaryCreate,
+    TemporaryWrite,
+    TemporarySync,
+    #[cfg(unix)]
+    PublishRename,
+    #[cfg(unix)]
+    ParentOpen,
+    #[cfg(unix)]
+    ParentSync,
+    #[cfg(windows)]
+    PublishReplace,
+}
+
+pub(super) fn session_persist_io_error(
+    stage: PersistSessionIoStage,
+    error: io::Error,
+) -> io::Error {
+    // Unit-test diagnostics must not include paths, session data, or error text.
+    #[cfg(test)]
+    eprintln!(
+        "matrix_session_persist_io stage={stage:?} kind={:?} raw_os_error={:?}",
+        error.kind(),
+        error.raw_os_error(),
+    );
+    #[cfg(not(test))]
+    let _ = stage;
+    error
+}
+
 /// Publish a closed, already-synchronized staging file in its current directory.
 ///
 /// The session owner retains responsibility for permissions, identity, and
@@ -23,17 +55,23 @@ pub(super) fn publish_synced_file(staging: &Path, destination: &Path) -> io::Res
 
     #[cfg(unix)]
     {
-        std::fs::rename(staging, destination)?;
+        std::fs::rename(staging, destination).map_err(|error| {
+            session_persist_io_error(PersistSessionIoStage::PublishRename, error)
+        })?;
         let parent = if parent.as_os_str().is_empty() {
             Path::new(".")
         } else {
             parent
         };
-        std::fs::File::open(parent)?.sync_all()
+        std::fs::File::open(parent)
+            .map_err(|error| session_persist_io_error(PersistSessionIoStage::ParentOpen, error))?
+            .sync_all()
+            .map_err(|error| session_persist_io_error(PersistSessionIoStage::ParentSync, error))
     }
     #[cfg(windows)]
     {
         codex_utils_path::replace_synced_file(staging, destination)
+            .map_err(|error| session_persist_io_error(PersistSessionIoStage::PublishReplace, error))
     }
     #[cfg(not(any(unix, windows)))]
     {

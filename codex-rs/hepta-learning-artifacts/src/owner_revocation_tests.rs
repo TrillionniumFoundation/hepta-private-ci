@@ -403,7 +403,10 @@ fn revocation_recovery_rejects_snapshot_outside_current_chain() {
             .fixture_error("a checkpoint cannot install its own head into CURRENT"),
         ArtifactOwnerHostError::CurrentHeadContext
     ));
-    assert_eq!(fs::read(record_path).fixture("unchanged checkpoint"), record_before);
+    assert_eq!(
+        fs::read(record_path).fixture("unchanged checkpoint"),
+        record_before
+    );
     assert_eq!(
         owner
             .current_registry_view(now)

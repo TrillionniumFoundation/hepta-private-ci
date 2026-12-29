@@ -370,7 +370,9 @@ impl ArtifactOwnerStoreReader<'_> {
         if consumed == 0 {
             return Err(ArtifactOwnerHostError::CurrentHeadContext);
         }
-        let latest = chain.last().ok_or(ArtifactOwnerHostError::InternalInvariant)?;
+        let latest = chain
+            .last()
+            .ok_or(ArtifactOwnerHostError::InternalInvariant)?;
         let signer = self
             .verifier
             .head_signers
