@@ -1,0 +1,227 @@
+{
+  "scope": "Two synthetic events per model, CPU HIA Q24 dense, bias, recurrence and readout. NumPy normalization, physical channels, nonlinearities, residuals, layout and independent checks.",
+  "sequence": "evaluate.scenarios()[1][-1:, :2]",
+  "x_sha256": "0cd77569f26d6b5cc8aa8990e4df51fa78cf62690f7f1e985cc1def2db62c8ac",
+  "numpy": "2.3.5",
+  "sources": {
+    "native_dense.py": "b3a1f43888d3110be1bb81a72c15e894c35b2af0e2e1ace1d5645aeb6a8fd098",
+    "runtime.py": "98b91862d51003aadb4286854df2a5652449584b0dca234d864d0d38545cd66d",
+    "evaluate.py": "04f51e381fcb4a4dca545a296b6ce50baa141f582d1e20472df9d984edbef3c0",
+    "native_renewal.py": "adc651ae12a42e3560e60deda97270321391617c059359bfaa62fb4cc704a69a"
+  },
+  "tolerance": 0.0001,
+  "builds": {
+    "q24_gemv": {
+      "profile": "hepta.hia.program.direct-linux-x86_64-borrowed-bytes.v1",
+      "target": "x86_64-unknown-linux-gnu",
+      "core_sha256": "0698536302de4ae4945418952452891b0527ef1d13e1d54c3467c2ee1d327411",
+      "artifact_sha256": "fbebdadef63f3f360fe6aac18d277030479383e3cf8192e86414e0fa57402433",
+      "artifact_bytes": 13712,
+      "machine_text_bytes": 2970,
+      "object_sha256": "5c927cce0e18a858c7d738f82e30d7378a2eca38f979d99e8416b45df1c97866",
+      "implementation_sha256": "d9893c53210a4530a9610828b8793ce8aa29638a6f9d29c4e0ff4fd2c07e8437",
+      "exports": [
+        "q24_gemv"
+      ],
+      "source_sha256": "8ba9af8001591d6a7bde9411e2f6b07f49ebfe9144e086c1bf9edd1faf036f69"
+    },
+    "q24_renewal": {
+      "profile": "hepta.hia.program.direct-linux-x86_64-borrowed-bytes.v1",
+      "target": "x86_64-unknown-linux-gnu",
+      "core_sha256": "8d64f3e7a8e8be98abfd71e79a20fe9fd66507a5ff01246b1c22eed96f03d099",
+      "artifact_sha256": "8faf81042255fbeee1230eb5a5c08f4372284891639accece8c3f9d9b9464363",
+      "artifact_bytes": 13720,
+      "machine_text_bytes": 2735,
+      "object_sha256": "b7b8464814b64a48618d6201b8177ba67196a81a9af17075ae164a0539528813",
+      "implementation_sha256": "d9893c53210a4530a9610828b8793ce8aa29638a6f9d29c4e0ff4fd2c07e8437",
+      "exports": [
+        "q24_renewal"
+      ],
+      "source_sha256": "3c31f98105b538d1b6f680d5f2fb0926b4abca0cb984250a503898bf736ff63f"
+    }
+  },
+  "valid_control_rows": 1022,
+  "invalid_rejected": 5,
+  "sizes": [
+    {
+      "preset": "0.1B",
+      "parent": "bb307e26b71aea479d9a191ad026d41e551d2d4a878eb94d1ebcfff2562636ae",
+      "width": 1024,
+      "layers": 24,
+      "tensors": 208,
+      "coefficients": 100824092,
+      "native_affine_blocks": 1744,
+      "native_weight_products": 201449472,
+      "exact_q48_rows_including_bias": 198712,
+      "by_site": {
+        "input": 2048,
+        "drive": 49152,
+        "time": 49152,
+        "gate": 49152,
+        "out": 49152,
+        "PERC": 8,
+        "MEM": 8,
+        "PRED": 8,
+        "CTRL": 8,
+        "VERIFY": 8,
+        "ACT": 8,
+        "LEARN": 8
+      },
+      "largest_q48_bound": 29570224046626816,
+      "native_renewal_steps": 48,
+      "exact_q24_state_pairs": 49152,
+      "local_max_abs": {
+        "input": 3.5762786865234375e-07,
+        "drive": 2.473592758178711e-06,
+        "time": 8.821487426757812e-06,
+        "gate": 2.2798776626586914e-06,
+        "out": 2.115964889526367e-06,
+        "PERC": 3.5762786865234375e-07,
+        "MEM": 4.76837158203125e-07,
+        "PRED": 3.2782554626464844e-07,
+        "CTRL": 5.364418029785156e-07,
+        "VERIFY": 5.364418029785156e-07,
+        "ACT": 5.662441253662109e-07,
+        "LEARN": 3.2782554626464844e-07
+      },
+      "terminal_state_max_abs": 8.940696716308594e-07,
+      "hidden_max_abs": 1.1086463928222656e-05,
+      "head_max_abs": {
+        "PERC": 8.344650268554688e-07,
+        "MEM": 6.854534149169922e-07,
+        "PRED": 4.172325134277344e-07,
+        "CTRL": 1.0728836059570312e-06,
+        "VERIFY": 8.344650268554688e-07,
+        "ACT": 1.519918441772461e-06,
+        "LEARN": 5.960464477539062e-07
+      },
+      "actions": [
+        4,
+        0
+      ],
+      "verified_load_seconds": 3.8233546250000927,
+      "baseline_seconds": 0.5061583479998717,
+      "candidate_with_checks_seconds": 2.664097520000041
+    },
+    {
+      "preset": "0.5B",
+      "parent": "d28185f4e1324b7e029e47f9ee3a74fb46e6d79cef5dcabaf76d126deca7d527",
+      "width": 2048,
+      "layers": 30,
+      "tensors": 256,
+      "coefficients": 503687196,
+      "native_affine_blocks": 7936,
+      "native_weight_products": 1006878720,
+      "exact_q48_rows_including_bias": 495672,
+      "by_site": {
+        "input": 4096,
+        "drive": 122880,
+        "time": 122880,
+        "gate": 122880,
+        "out": 122880,
+        "PERC": 8,
+        "MEM": 8,
+        "PRED": 8,
+        "CTRL": 8,
+        "VERIFY": 8,
+        "ACT": 8,
+        "LEARN": 8
+      },
+      "largest_q48_bound": 29887865733267456,
+      "native_renewal_steps": 60,
+      "exact_q24_state_pairs": 122880,
+      "local_max_abs": {
+        "input": 3.5762786865234375e-07,
+        "drive": 3.725290298461914e-06,
+        "time": 7.152557373046875e-06,
+        "gate": 3.5708071663975716e-06,
+        "out": 6.487127393484116e-06,
+        "PERC": 4.76837158203125e-07,
+        "MEM": 7.748603820800781e-07,
+        "PRED": 1.1026859283447266e-06,
+        "CTRL": 6.854534149169922e-07,
+        "VERIFY": 6.556510925292969e-07,
+        "ACT": 6.556510925292969e-07,
+        "LEARN": 1.0132789611816406e-06
+      },
+      "terminal_state_max_abs": 1.2218952178955078e-06,
+      "hidden_max_abs": 3.5470351576805115e-05,
+      "head_max_abs": {
+        "PERC": 5.960464477539062e-07,
+        "MEM": 8.791685104370117e-07,
+        "PRED": 1.2218952178955078e-06,
+        "CTRL": 7.748603820800781e-07,
+        "VERIFY": 7.152557373046875e-07,
+        "ACT": 2.6226043701171875e-06,
+        "LEARN": 1.2814998626708984e-06
+      },
+      "actions": [
+        4,
+        0
+      ],
+      "verified_load_seconds": 9.56778786399991,
+      "baseline_seconds": 9.868170381000027,
+      "candidate_with_checks_seconds": 12.937312712999983
+    },
+    {
+      "preset": "1B",
+      "parent": "e80302402571870144f07a384b2a02f950200b323f6460ea71a036df788505f9",
+      "width": 2560,
+      "layers": 38,
+      "tensors": 320,
+      "coefficients": 996692508,
+      "native_affine_blocks": 15520,
+      "native_weight_products": 1992601600,
+      "exact_q48_rows_including_bias": 783416,
+      "by_site": {
+        "input": 5120,
+        "drive": 194560,
+        "time": 194560,
+        "gate": 194560,
+        "out": 194560,
+        "PERC": 8,
+        "MEM": 8,
+        "PRED": 8,
+        "CTRL": 8,
+        "VERIFY": 8,
+        "ACT": 8,
+        "LEARN": 8
+      },
+      "largest_q48_bound": 30103005939265536,
+      "native_renewal_steps": 76,
+      "exact_q24_state_pairs": 194560,
+      "local_max_abs": {
+        "input": 3.5762786865234375e-07,
+        "drive": 4.500150680541992e-06,
+        "time": 8.106231689453125e-06,
+        "gate": 4.138564690947533e-06,
+        "out": 5.21540641784668e-06,
+        "PERC": 3.814697265625e-06,
+        "MEM": 1.1622905731201172e-06,
+        "PRED": 7.748603820800781e-07,
+        "CTRL": 6.705522537231445e-07,
+        "VERIFY": 9.834766387939453e-07,
+        "ACT": 9.5367431640625e-07,
+        "LEARN": 4.76837158203125e-07
+      },
+      "terminal_state_max_abs": 1.4901161193847656e-06,
+      "hidden_max_abs": 3.1948089599609375e-05,
+      "head_max_abs": {
+        "PERC": 3.5762786865234375e-06,
+        "MEM": 1.5944242477416992e-06,
+        "PRED": 8.940696716308594e-07,
+        "CTRL": 1.6242265701293945e-06,
+        "VERIFY": 1.1026859283447266e-06,
+        "ACT": 2.4586915969848633e-06,
+        "LEARN": 9.5367431640625e-07
+      },
+      "actions": [
+        4,
+        0
+      ],
+      "verified_load_seconds": 14.113755404999893,
+      "baseline_seconds": 4.057848224000054,
+      "candidate_with_checks_seconds": 26.658816676000015
+    }
+  ]
+}

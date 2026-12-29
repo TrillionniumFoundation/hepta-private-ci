@@ -1,0 +1,41 @@
+hia-asm.v1 hepta.hia.program.v9 hcsn_q24_gemv
+fn q24_gemv(rows:readbuf,vector:readbuf,result:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(rows:readbuf,vector:readbuf,result:mutbuf)
+  first:usize = const() {"value":0}
+  jump start(rows,vector,result,first,first)
+block start(weights:readbuf,x:readbuf,y:mutbuf,i:usize,j:usize)
+  size:usize = buffer.len(weights)
+  done:bool = compare.eq(i,size)
+  branch done finish() bias(weights,x,y,i,j)
+block bias(matrix:readbuf,input:readbuf,output:mutbuf,base:usize,dest:usize)
+  skip:usize = const() {"value":8}
+  zero:usize = const() {"value":0}
+  q:i64 = const() {"value":16777216}
+  bword:u64 = buffer.load.u64.le(matrix,base)
+  b:i64 = int.cast(bword) {"mode":"wrap"}
+  initial:i64 = int.mul.checked(b,q)
+  offset:usize = int.add.checked(base,skip)
+  jump inner(matrix,input,output,offset,dest,zero,initial)
+block inner(wbuf:readbuf,xbuf:readbuf,ybuf:mutbuf,wi:usize,yi:usize,xi:usize,subtotal:i64)
+  stride:usize = const() {"value":8}
+  xword:u64 = buffer.load.u64.le(xbuf,xi)
+  wword:u64 = buffer.load.u64.le(wbuf,wi)
+  xv:i64 = int.cast(xword) {"mode":"wrap"}
+  wv:i64 = int.cast(wword) {"mode":"wrap"}
+  product:i64 = int.mul.checked(xv,wv)
+  total:i64 = int.add.checked(subtotal,product)
+  xnext:usize = int.add.checked(xi,stride)
+  wnext:usize = int.add.checked(wi,stride)
+  width:usize = buffer.len(xbuf)
+  full:bool = compare.eq(xnext,width)
+  branch full write(wbuf,xbuf,ybuf,wnext,yi,total) inner(wbuf,xbuf,ybuf,wnext,yi,xnext,total)
+block write(src:readbuf,vec:readbuf,dst:mutbuf,nextrow:usize,outpos:usize,answer:i64)
+  step:usize = const() {"value":8}
+  packed:u64 = int.cast(answer) {"mode":"wrap"}
+  _ = buffer.store.u64.le(dst,outpos,packed)
+  outnext:usize = int.add.checked(outpos,step)
+  jump start(src,vec,dst,nextrow,outnext)
+block finish()
+  ok:u32 = const() {"value":0}
+  ret(ok)
+end
