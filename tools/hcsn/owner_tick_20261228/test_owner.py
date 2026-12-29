@@ -104,7 +104,8 @@ class Owner(unittest.TestCase):
         ref={r['size']:r for r in map(json.loads,(RESEARCH/'hcsn_role_contract_20261228/logits.jsonl').read_text().splitlines())}
         owners=[json.loads(line) for k in ('small.jsonl','large.jsonl') if (OUT/k).exists()
                 for line in (OUT/k).read_text().splitlines()]
-        self.assertGreaterEqual(len(owners),1)
+        self.assertEqual(len(owners),3)
+        self.assertEqual({r["size"] for r in owners},{"0.1B","0.5B","1B"})
         for row in owners:
             a=ref[row['size']]
             self.assertEqual((a['weight'],a['inputs'],a['logit_sha256']),
