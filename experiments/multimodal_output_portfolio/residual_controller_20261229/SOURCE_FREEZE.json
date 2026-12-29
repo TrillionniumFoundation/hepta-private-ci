@@ -1,0 +1,71 @@
+{
+  "base_files": {
+    "__init__.py": "25eec6a0c64b59c51a303c3eda7b6594dddcd5a812f34d0f2c5881cfea32aaa5",
+    "finite_control.py": "640a638a72815344d269f831420de1b4478f845ce7db7c0d6d4269e7b4c25261"
+  },
+  "base_freeze_sha256": "7d38ce10bbb59d861ebdd112c189ee7be09fffac3a89b0822192604ab8570961",
+  "entry_assess": "python3 -m experiments.multimodal_output_portfolio.residual_controller_20261229.assess --training-dir FRESH_TRAIN_DIR --output-dir FRESH_ASSESS_DIR",
+  "entry_train": "python3 -m experiments.multimodal_output_portfolio.residual_controller_20261229.train --output-dir FRESH_TRAIN_DIR",
+  "files": {
+    "PRE_RUN_PROTOCOL.json": {
+      "bytes": 3472,
+      "lines": 21,
+      "sha256": "3b500b7edc774485cf5cd5aeba456d1ea94327577c9099332c7ffa0fe18cdd9c"
+    },
+    "THEORY_ZH.md": {
+      "bytes": 8661,
+      "lines": 141,
+      "sha256": "5b24038e9a01b4bf505dd5fc040f545ed3c56f1d6f3feeca4c1a847136b3c578"
+    },
+    "__init__.py": {
+      "bytes": 74,
+      "lines": 1,
+      "sha256": "acef72a1d851173212a209d08b013d2105372056b8ba25608cbb52c965917e26"
+    },
+    "assess.py": {
+      "bytes": 9405,
+      "lines": 131,
+      "sha256": "5311d4842a26fb6d7078365d3f7b11393a7bb2e595dfbd23a1ae40482449698b"
+    },
+    "policy_residual.py": {
+      "bytes": 8008,
+      "lines": 151,
+      "sha256": "7d9d13a68ce5cc53572066d752fd32c399b3987ad4450f4219ee3e44629ba140"
+    },
+    "qualify.py": {
+      "bytes": 7077,
+      "lines": 116,
+      "sha256": "6e85e09da4fc8cbd7b9f41aa0975ed2558b3a7148c26899432acf99e145ff6f4"
+    },
+    "train.py": {
+      "bytes": 6443,
+      "lines": 123,
+      "sha256": "cad26254f8d631547d0990f828c477cb4ff7feb26be1abaef7866ec21764283a"
+    }
+  },
+  "qualification_complete": true,
+  "review_groups": [
+    [
+      "__init__.py",
+      "policy_residual.py",
+      "qualify.py",
+      "THEORY_ZH.md"
+    ],
+    [
+      "PRE_RUN_PROTOCOL.json",
+      "train.py",
+      "assess.py"
+    ]
+  ],
+  "runtime_budget": {
+    "cpu_threads": 1,
+    "gpu": false,
+    "memory_bytes": 2147483648,
+    "seeds": 4,
+    "timeout_seconds": 240,
+    "training_steps_per_seed": 1000
+  },
+  "schema": "hepta.residual-controller-source-freeze.v1",
+  "scope": "Real-arithmetic dual-gap theorem plus F64 observations. Two-date fixed-flow finite-event model. No natural-media or arbitrary critic certificate.",
+  "training_executed": false
+}
