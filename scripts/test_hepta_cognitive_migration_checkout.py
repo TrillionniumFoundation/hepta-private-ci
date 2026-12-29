@@ -97,13 +97,23 @@ class CognitiveMigrationCheckoutTests(unittest.TestCase):
     def test_unpinned_windows_checkout_reproduces_the_native_ci_failure(self):
         with tempfile.TemporaryDirectory() as temporary:
             checkout = self.checkout(Path(temporary), "")
-            # Bind the regression to the current migration bytes. New migrations
-            # can change the rejected CRLF schema while the LF oracle stays pinned.
-            for migration in (checkout / MIGRATIONS).glob("*.sql"):
-                source = (ROOT / MIGRATIONS / migration.name).read_bytes()
-                self.assertNotIn(b"\r", source)
-                self.assertEqual(migration.read_bytes(), source.replace(b"\n", b"\r\n"))
+            # Reproduce the failure mode against the current schema. The
+            # historical native-CI digest belongs to its frozen migration set.
             self.assertNotEqual(schema_oracle(checkout), EXPECTED)
+            for migration in sorted((checkout / MIGRATIONS).glob("*.sql")):
+                with self.subTest(migration=migration.name):
+                    self.assertNotIn(
+                        b"\r", (ROOT / MIGRATIONS / migration.name).read_bytes()
+                    )
+                    canonical = (
+                        (ROOT / MIGRATIONS / migration.name)
+                        .read_bytes()
+                        .replace(b"\r\n", b"\n")
+                    )
+                    checked_out = migration.read_bytes()
+                    self.assertEqual(checked_out, canonical.replace(b"\n", b"\r\n"))
+                    migration.write_bytes(checked_out.replace(b"\r\n", b"\n"))
+            self.assertEqual(schema_oracle(checkout), EXPECTED)
 
 
 if __name__ == "__main__":
