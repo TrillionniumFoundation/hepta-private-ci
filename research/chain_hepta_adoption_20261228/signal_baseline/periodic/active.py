@@ -1,4 +1,4 @@
-"""Measure two previously identified readouts with matching CPU and archive inputs."""
+"""Retest the frozen DSADS readouts with alternating spectral and mixture slots."""
 from pathlib import Path
 import sys,time,json,resource
 import numpy as np
@@ -68,7 +68,7 @@ def run(name):
     records=[]
     for i,pick in enumerate(reference['masks']):
         x,y,g,_,_=inputs[i]
-        use=(np.arange(len(y))%4==0) if route else np.zeros(len(y),dtype=bool)
+        use=(np.arange(len(y))%2==0) if route else np.zeros(len(y),dtype=bool)
         pred=np.full(len(y),-1,dtype='<i8')
         cost=0.
         if use.any():
