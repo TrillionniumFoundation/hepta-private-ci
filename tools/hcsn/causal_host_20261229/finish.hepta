@@ -1,0 +1,12 @@
+hia-asm.v1 hepta.hia.program.v9 cell_finish
+fn truncate(total:i64) -> (i64) effects(trap) entry(start)
+block start(total:i64)
+  unit:i64 = const() {"value":16777216}
+  score:i64 = int.div.checked(total,unit)
+  ret(score)
+end
+fn abstain(uncertainty:i64,threshold:i64) -> (bool) effects() entry(begin)
+block begin(uncertainty:i64,threshold:i64)
+  decision:bool = compare.gt(uncertainty,threshold)
+  ret(decision)
+end
