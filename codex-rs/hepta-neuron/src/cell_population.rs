@@ -324,6 +324,8 @@ mod coordination;
 pub use coordination::CellFrontierLinkV1;
 pub use coordination::CellFrontierProgressV1;
 pub use coordination::CellFrontierSlotV1;
+pub use coordination::CellHostPlanV1;
+pub use coordination::CellHostProgressV1;
 pub use coordination::CellInitializationProgressV1;
 
 #[path = "cell_population_staged.rs"]

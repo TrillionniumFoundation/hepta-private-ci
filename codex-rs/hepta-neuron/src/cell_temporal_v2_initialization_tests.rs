@@ -243,6 +243,7 @@ fn scenario(case: &str, label: &str, phases: &[&str]) {
             "second" => commit_without_ack(PEER),
             "decline" | "complete" | "defer" | "pending" | "retired" => examine(&phase),
             "continue" => continue_after_pair(),
+            name if name.starts_with("host-") => selected::run(name),
             _ => stage(&phase),
         }
         return;
@@ -252,7 +253,19 @@ fn scenario(case: &str, label: &str, phases: &[&str]) {
     for &phase in phases {
         let read_only = matches!(
             phase,
-            "decline" | "complete" | "gap" | "cold-history" | "pending" | "retired"
+            "decline"
+                | "complete"
+                | "gap"
+                | "cold-history"
+                | "pending"
+                | "retired"
+                | "host-declined"
+                | "host-replay"
+                | "host-changed"
+                | "host-stopped"
+                | "host-closed"
+                | "host-archived"
+                | "host-pending"
         );
         let before = read_only.then(|| image(&temp));
         let out = checked(
@@ -280,7 +293,15 @@ fn scenario(case: &str, label: &str, phases: &[&str]) {
         if let Some(before) = before {
             assert_eq!(before, image(&temp));
         }
-        println!("LEARN241 case={label} phase={phase} read_only={read_only} exit=0 early={early}");
+        if label.starts_with("host-") {
+            println!(
+                "LEARN249 case={label} phase={phase} read_only={read_only} exit=0 early={early}"
+            );
+        } else {
+            println!(
+                "LEARN241 case={label} phase={phase} read_only={read_only} exit=0 early={early}"
+            );
+        }
     }
 }
 
@@ -339,3 +360,6 @@ fn pending_peer_needs_readback_after_restart() {
         &["propose", "first", "defer", "pending"],
     );
 }
+
+#[path = "cell_temporal_v2_selected_tests.rs"]
+mod selected;

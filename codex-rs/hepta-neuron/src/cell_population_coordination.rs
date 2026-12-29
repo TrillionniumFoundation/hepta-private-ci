@@ -344,3 +344,8 @@ impl<'a, SW: AnchorWitnessStore, S: CellKernelV1, CW: AnchorWitnessStore, C: Cel
         })
     }
 }
+
+#[path = "cell_population_selected.rs"]
+mod selected;
+pub use selected::CellHostPlanV1;
+pub use selected::CellHostProgressV1;
