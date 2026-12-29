@@ -1,0 +1,39 @@
+{
+  "schema": "hepta.research.credit-identifiability-source-freeze.v1",
+  "executor_utc": "2026-12-29T02:38:41.730434+00:00",
+  "audit_date": "2026-12-28",
+  "audit_timezone": "America/New_York",
+  "before_first_exact_check_execution": true,
+  "sources": [
+    {
+      "path": "INPUTS.json",
+      "bytes": 80684,
+      "sha256": "35441c413ef0703f76ca793fb950d683d5266d059fc35295be6797f85d87851a"
+    },
+    {
+      "path": "INPUT_FREEZE.json",
+      "bytes": 550,
+      "sha256": "41682539a0a56150adca886f2f22e759e641822ef24487df793160d267a7d693"
+    },
+    {
+      "path": "THEORY.md",
+      "bytes": 14632,
+      "sha256": "5c3cad4ac99282d3a9bf87893b7604f5647af41aad7114614e88c6410f216b8d"
+    },
+    {
+      "path": "exact_check.py",
+      "bytes": 15334,
+      "sha256": "0b06b95453b44f46279113d2052533d157a770d5fda12c8149b29a534b663592"
+    }
+  ],
+  "input_grid_changed_after_freeze": false,
+  "execution_plan": {
+    "cases": 600,
+    "gradient_identities": 1200,
+    "variance_identities": 4800,
+    "baseline_mean_identities": 4800,
+    "sampling_calls": 0,
+    "model_training": false
+  },
+  "scope": "Finite-model mathematical specification, not runtime or learning authority."
+}

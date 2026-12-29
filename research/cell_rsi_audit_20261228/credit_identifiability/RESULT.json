@@ -1,0 +1,108 @@
+{
+  "arithmetic": "stdlib fractions.Fraction, exact finite sums, no floating-point tolerance",
+  "checks": {
+    "baseline_mean_identities": 4800,
+    "cases": 600,
+    "gradient_identities": 1200,
+    "variance_identities": 4800
+  },
+  "detailed_rows": {
+    "compressed_bytes": 57454,
+    "compressed_sha256": "5c69b9be89bdddcad3fd6eb5e845ddd7f2619a236ba9e98ea60fadd3cdb97979",
+    "path": "EXACT_CHECKS.jsonl.gz",
+    "rows": 600,
+    "uncompressed_bytes": 886870,
+    "uncompressed_sha256": "35d440d009bafd0e4dbf6476c2e4f99e4fc56fc6d9a2b7f9bc1cba1e663a4461"
+  },
+  "execution_scope": {
+    "current_hepta_credit_unbiasedness_certified": false,
+    "finite_model_specification_only": true,
+    "hepta_runtime_calls": 0,
+    "model_forward_calls": 0,
+    "rsi_evidence": false,
+    "sampling_calls": 0,
+    "signatures_created": 0,
+    "training_steps": 0
+  },
+  "observational_counterexample": {
+    "conclusion": "Observationally identical logs do not identify this intervention; provenance alone does not add the missing causal assumption.",
+    "intervention": {
+      "A": 1,
+      "B": 0
+    },
+    "interventional_expected_Y_model_1": "1",
+    "interventional_expected_Y_model_2": "0",
+    "observational_distribution_model_1": [
+      {
+        "A": 0,
+        "B": 0,
+        "Y": 0,
+        "probability": "1/2"
+      },
+      {
+        "A": 1,
+        "B": 1,
+        "Y": 1,
+        "probability": "1/2"
+      }
+    ],
+    "observational_distribution_model_2": [
+      {
+        "A": 0,
+        "B": 0,
+        "Y": 0,
+        "probability": "1/2"
+      },
+      {
+        "A": 1,
+        "B": 1,
+        "Y": 1,
+        "probability": "1/2"
+      }
+    ]
+  },
+  "off_policy_counterexample": {
+    "behavior_p": "1/4",
+    "behavior_q": "1/2",
+    "clip_cap": "1",
+    "clipped_gradient": "1/16",
+    "clipping_bias": "-1/8",
+    "importance_weighted_gradient": "3/16",
+    "importance_weights": {
+      "00": "1/3",
+      "01": "1/3",
+      "10": "3",
+      "11": "3"
+    },
+    "target_p": "3/4",
+    "target_positive_behavior_zero_rejected": true,
+    "target_q": "1/2",
+    "true_target_gradient": "3/16",
+    "unweighted_target_score_under_behavior": "1/16"
+  },
+  "schema": "hepta.research.credit-identifiability-exact-result.v1",
+  "source_freeze_sha256": "aa84059ae1c98bc33bf7de2712b15c03bf00df8fae527bf4872c74a2ec20a143",
+  "sources": {
+    "INPUTS.json": {
+      "bytes": 80684,
+      "path": "INPUTS.json",
+      "sha256": "35441c413ef0703f76ca793fb950d683d5266d059fc35295be6797f85d87851a"
+    },
+    "INPUT_FREEZE.json": {
+      "bytes": 550,
+      "path": "INPUT_FREEZE.json",
+      "sha256": "41682539a0a56150adca886f2f22e759e641822ef24487df793160d267a7d693"
+    },
+    "THEORY.md": {
+      "bytes": 14632,
+      "path": "THEORY.md",
+      "sha256": "5c3cad4ac99282d3a9bf87893b7604f5647af41aad7114614e88c6410f216b8d"
+    },
+    "exact_check.py": {
+      "bytes": 15334,
+      "path": "exact_check.py",
+      "sha256": "0b06b95453b44f46279113d2052533d157a770d5fda12c8149b29a534b663592"
+    }
+  },
+  "status": "passed"
+}

@@ -1,0 +1,4353 @@
+{
+  "schema": "hepta.research.credit-identifiability-inputs.v1",
+  "scope": "Predeclared finite-model specification; exact rational arithmetic only, no sampling, model training or empirical Hepta credit certification.",
+  "probability_grids": {
+    "p": [
+      "1/8",
+      "1/4",
+      "1/2",
+      "3/4",
+      "7/8"
+    ],
+    "q": [
+      "1/8",
+      "1/4",
+      "1/2",
+      "3/4",
+      "7/8"
+    ]
+  },
+  "reward_tables": [
+    {
+      "id": "zero",
+      "r_ab": {
+        "00": "0",
+        "01": "0",
+        "10": "0",
+        "11": "0"
+      }
+    },
+    {
+      "id": "one",
+      "r_ab": {
+        "00": "1",
+        "01": "1",
+        "10": "1",
+        "11": "1"
+      }
+    },
+    {
+      "id": "cell_1",
+      "r_ab": {
+        "00": "0",
+        "01": "0",
+        "10": "1",
+        "11": "1"
+      }
+    },
+    {
+      "id": "cell_2",
+      "r_ab": {
+        "00": "0",
+        "01": "1",
+        "10": "0",
+        "11": "1"
+      }
+    },
+    {
+      "id": "and",
+      "r_ab": {
+        "00": "0",
+        "01": "0",
+        "10": "0",
+        "11": "1"
+      }
+    },
+    {
+      "id": "or",
+      "r_ab": {
+        "00": "0",
+        "01": "1",
+        "10": "1",
+        "11": "1"
+      }
+    },
+    {
+      "id": "xor",
+      "r_ab": {
+        "00": "0",
+        "01": "1",
+        "10": "1",
+        "11": "0"
+      }
+    },
+    {
+      "id": "asymmetric_signed",
+      "r_ab": {
+        "00": "1/2",
+        "01": "-1",
+        "10": "2",
+        "11": "1/3"
+      }
+    }
+  ],
+  "cost_pairs": [
+    {
+      "id": "free",
+      "c1": "0",
+      "c2": "0"
+    },
+    {
+      "id": "symmetric",
+      "c1": "1/4",
+      "c2": "1/4"
+    },
+    {
+      "id": "asymmetric",
+      "c1": "1/3",
+      "c2": "2/5"
+    }
+  ],
+  "baseline_offsets": [
+    "-1",
+    "0",
+    "1/3",
+    "2"
+  ],
+  "case_order": [
+    "p",
+    "q",
+    "reward_tables",
+    "cost_pairs"
+  ],
+  "cases": [
+    {
+      "id": "case_0000",
+      "p": "1/8",
+      "q": "1/8",
+      "reward_id": "zero",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0001",
+      "p": "1/8",
+      "q": "1/8",
+      "reward_id": "zero",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0002",
+      "p": "1/8",
+      "q": "1/8",
+      "reward_id": "zero",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0003",
+      "p": "1/8",
+      "q": "1/8",
+      "reward_id": "one",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0004",
+      "p": "1/8",
+      "q": "1/8",
+      "reward_id": "one",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0005",
+      "p": "1/8",
+      "q": "1/8",
+      "reward_id": "one",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0006",
+      "p": "1/8",
+      "q": "1/8",
+      "reward_id": "cell_1",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0007",
+      "p": "1/8",
+      "q": "1/8",
+      "reward_id": "cell_1",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0008",
+      "p": "1/8",
+      "q": "1/8",
+      "reward_id": "cell_1",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0009",
+      "p": "1/8",
+      "q": "1/8",
+      "reward_id": "cell_2",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0010",
+      "p": "1/8",
+      "q": "1/8",
+      "reward_id": "cell_2",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0011",
+      "p": "1/8",
+      "q": "1/8",
+      "reward_id": "cell_2",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0012",
+      "p": "1/8",
+      "q": "1/8",
+      "reward_id": "and",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0013",
+      "p": "1/8",
+      "q": "1/8",
+      "reward_id": "and",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0014",
+      "p": "1/8",
+      "q": "1/8",
+      "reward_id": "and",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0015",
+      "p": "1/8",
+      "q": "1/8",
+      "reward_id": "or",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0016",
+      "p": "1/8",
+      "q": "1/8",
+      "reward_id": "or",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0017",
+      "p": "1/8",
+      "q": "1/8",
+      "reward_id": "or",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0018",
+      "p": "1/8",
+      "q": "1/8",
+      "reward_id": "xor",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0019",
+      "p": "1/8",
+      "q": "1/8",
+      "reward_id": "xor",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0020",
+      "p": "1/8",
+      "q": "1/8",
+      "reward_id": "xor",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0021",
+      "p": "1/8",
+      "q": "1/8",
+      "reward_id": "asymmetric_signed",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0022",
+      "p": "1/8",
+      "q": "1/8",
+      "reward_id": "asymmetric_signed",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0023",
+      "p": "1/8",
+      "q": "1/8",
+      "reward_id": "asymmetric_signed",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0024",
+      "p": "1/8",
+      "q": "1/4",
+      "reward_id": "zero",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0025",
+      "p": "1/8",
+      "q": "1/4",
+      "reward_id": "zero",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0026",
+      "p": "1/8",
+      "q": "1/4",
+      "reward_id": "zero",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0027",
+      "p": "1/8",
+      "q": "1/4",
+      "reward_id": "one",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0028",
+      "p": "1/8",
+      "q": "1/4",
+      "reward_id": "one",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0029",
+      "p": "1/8",
+      "q": "1/4",
+      "reward_id": "one",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0030",
+      "p": "1/8",
+      "q": "1/4",
+      "reward_id": "cell_1",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0031",
+      "p": "1/8",
+      "q": "1/4",
+      "reward_id": "cell_1",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0032",
+      "p": "1/8",
+      "q": "1/4",
+      "reward_id": "cell_1",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0033",
+      "p": "1/8",
+      "q": "1/4",
+      "reward_id": "cell_2",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0034",
+      "p": "1/8",
+      "q": "1/4",
+      "reward_id": "cell_2",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0035",
+      "p": "1/8",
+      "q": "1/4",
+      "reward_id": "cell_2",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0036",
+      "p": "1/8",
+      "q": "1/4",
+      "reward_id": "and",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0037",
+      "p": "1/8",
+      "q": "1/4",
+      "reward_id": "and",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0038",
+      "p": "1/8",
+      "q": "1/4",
+      "reward_id": "and",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0039",
+      "p": "1/8",
+      "q": "1/4",
+      "reward_id": "or",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0040",
+      "p": "1/8",
+      "q": "1/4",
+      "reward_id": "or",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0041",
+      "p": "1/8",
+      "q": "1/4",
+      "reward_id": "or",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0042",
+      "p": "1/8",
+      "q": "1/4",
+      "reward_id": "xor",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0043",
+      "p": "1/8",
+      "q": "1/4",
+      "reward_id": "xor",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0044",
+      "p": "1/8",
+      "q": "1/4",
+      "reward_id": "xor",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0045",
+      "p": "1/8",
+      "q": "1/4",
+      "reward_id": "asymmetric_signed",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0046",
+      "p": "1/8",
+      "q": "1/4",
+      "reward_id": "asymmetric_signed",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0047",
+      "p": "1/8",
+      "q": "1/4",
+      "reward_id": "asymmetric_signed",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0048",
+      "p": "1/8",
+      "q": "1/2",
+      "reward_id": "zero",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0049",
+      "p": "1/8",
+      "q": "1/2",
+      "reward_id": "zero",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0050",
+      "p": "1/8",
+      "q": "1/2",
+      "reward_id": "zero",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0051",
+      "p": "1/8",
+      "q": "1/2",
+      "reward_id": "one",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0052",
+      "p": "1/8",
+      "q": "1/2",
+      "reward_id": "one",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0053",
+      "p": "1/8",
+      "q": "1/2",
+      "reward_id": "one",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0054",
+      "p": "1/8",
+      "q": "1/2",
+      "reward_id": "cell_1",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0055",
+      "p": "1/8",
+      "q": "1/2",
+      "reward_id": "cell_1",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0056",
+      "p": "1/8",
+      "q": "1/2",
+      "reward_id": "cell_1",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0057",
+      "p": "1/8",
+      "q": "1/2",
+      "reward_id": "cell_2",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0058",
+      "p": "1/8",
+      "q": "1/2",
+      "reward_id": "cell_2",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0059",
+      "p": "1/8",
+      "q": "1/2",
+      "reward_id": "cell_2",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0060",
+      "p": "1/8",
+      "q": "1/2",
+      "reward_id": "and",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0061",
+      "p": "1/8",
+      "q": "1/2",
+      "reward_id": "and",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0062",
+      "p": "1/8",
+      "q": "1/2",
+      "reward_id": "and",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0063",
+      "p": "1/8",
+      "q": "1/2",
+      "reward_id": "or",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0064",
+      "p": "1/8",
+      "q": "1/2",
+      "reward_id": "or",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0065",
+      "p": "1/8",
+      "q": "1/2",
+      "reward_id": "or",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0066",
+      "p": "1/8",
+      "q": "1/2",
+      "reward_id": "xor",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0067",
+      "p": "1/8",
+      "q": "1/2",
+      "reward_id": "xor",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0068",
+      "p": "1/8",
+      "q": "1/2",
+      "reward_id": "xor",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0069",
+      "p": "1/8",
+      "q": "1/2",
+      "reward_id": "asymmetric_signed",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0070",
+      "p": "1/8",
+      "q": "1/2",
+      "reward_id": "asymmetric_signed",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0071",
+      "p": "1/8",
+      "q": "1/2",
+      "reward_id": "asymmetric_signed",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0072",
+      "p": "1/8",
+      "q": "3/4",
+      "reward_id": "zero",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0073",
+      "p": "1/8",
+      "q": "3/4",
+      "reward_id": "zero",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0074",
+      "p": "1/8",
+      "q": "3/4",
+      "reward_id": "zero",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0075",
+      "p": "1/8",
+      "q": "3/4",
+      "reward_id": "one",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0076",
+      "p": "1/8",
+      "q": "3/4",
+      "reward_id": "one",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0077",
+      "p": "1/8",
+      "q": "3/4",
+      "reward_id": "one",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0078",
+      "p": "1/8",
+      "q": "3/4",
+      "reward_id": "cell_1",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0079",
+      "p": "1/8",
+      "q": "3/4",
+      "reward_id": "cell_1",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0080",
+      "p": "1/8",
+      "q": "3/4",
+      "reward_id": "cell_1",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0081",
+      "p": "1/8",
+      "q": "3/4",
+      "reward_id": "cell_2",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0082",
+      "p": "1/8",
+      "q": "3/4",
+      "reward_id": "cell_2",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0083",
+      "p": "1/8",
+      "q": "3/4",
+      "reward_id": "cell_2",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0084",
+      "p": "1/8",
+      "q": "3/4",
+      "reward_id": "and",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0085",
+      "p": "1/8",
+      "q": "3/4",
+      "reward_id": "and",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0086",
+      "p": "1/8",
+      "q": "3/4",
+      "reward_id": "and",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0087",
+      "p": "1/8",
+      "q": "3/4",
+      "reward_id": "or",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0088",
+      "p": "1/8",
+      "q": "3/4",
+      "reward_id": "or",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0089",
+      "p": "1/8",
+      "q": "3/4",
+      "reward_id": "or",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0090",
+      "p": "1/8",
+      "q": "3/4",
+      "reward_id": "xor",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0091",
+      "p": "1/8",
+      "q": "3/4",
+      "reward_id": "xor",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0092",
+      "p": "1/8",
+      "q": "3/4",
+      "reward_id": "xor",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0093",
+      "p": "1/8",
+      "q": "3/4",
+      "reward_id": "asymmetric_signed",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0094",
+      "p": "1/8",
+      "q": "3/4",
+      "reward_id": "asymmetric_signed",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0095",
+      "p": "1/8",
+      "q": "3/4",
+      "reward_id": "asymmetric_signed",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0096",
+      "p": "1/8",
+      "q": "7/8",
+      "reward_id": "zero",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0097",
+      "p": "1/8",
+      "q": "7/8",
+      "reward_id": "zero",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0098",
+      "p": "1/8",
+      "q": "7/8",
+      "reward_id": "zero",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0099",
+      "p": "1/8",
+      "q": "7/8",
+      "reward_id": "one",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0100",
+      "p": "1/8",
+      "q": "7/8",
+      "reward_id": "one",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0101",
+      "p": "1/8",
+      "q": "7/8",
+      "reward_id": "one",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0102",
+      "p": "1/8",
+      "q": "7/8",
+      "reward_id": "cell_1",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0103",
+      "p": "1/8",
+      "q": "7/8",
+      "reward_id": "cell_1",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0104",
+      "p": "1/8",
+      "q": "7/8",
+      "reward_id": "cell_1",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0105",
+      "p": "1/8",
+      "q": "7/8",
+      "reward_id": "cell_2",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0106",
+      "p": "1/8",
+      "q": "7/8",
+      "reward_id": "cell_2",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0107",
+      "p": "1/8",
+      "q": "7/8",
+      "reward_id": "cell_2",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0108",
+      "p": "1/8",
+      "q": "7/8",
+      "reward_id": "and",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0109",
+      "p": "1/8",
+      "q": "7/8",
+      "reward_id": "and",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0110",
+      "p": "1/8",
+      "q": "7/8",
+      "reward_id": "and",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0111",
+      "p": "1/8",
+      "q": "7/8",
+      "reward_id": "or",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0112",
+      "p": "1/8",
+      "q": "7/8",
+      "reward_id": "or",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0113",
+      "p": "1/8",
+      "q": "7/8",
+      "reward_id": "or",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0114",
+      "p": "1/8",
+      "q": "7/8",
+      "reward_id": "xor",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0115",
+      "p": "1/8",
+      "q": "7/8",
+      "reward_id": "xor",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0116",
+      "p": "1/8",
+      "q": "7/8",
+      "reward_id": "xor",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0117",
+      "p": "1/8",
+      "q": "7/8",
+      "reward_id": "asymmetric_signed",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0118",
+      "p": "1/8",
+      "q": "7/8",
+      "reward_id": "asymmetric_signed",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0119",
+      "p": "1/8",
+      "q": "7/8",
+      "reward_id": "asymmetric_signed",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0120",
+      "p": "1/4",
+      "q": "1/8",
+      "reward_id": "zero",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0121",
+      "p": "1/4",
+      "q": "1/8",
+      "reward_id": "zero",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0122",
+      "p": "1/4",
+      "q": "1/8",
+      "reward_id": "zero",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0123",
+      "p": "1/4",
+      "q": "1/8",
+      "reward_id": "one",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0124",
+      "p": "1/4",
+      "q": "1/8",
+      "reward_id": "one",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0125",
+      "p": "1/4",
+      "q": "1/8",
+      "reward_id": "one",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0126",
+      "p": "1/4",
+      "q": "1/8",
+      "reward_id": "cell_1",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0127",
+      "p": "1/4",
+      "q": "1/8",
+      "reward_id": "cell_1",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0128",
+      "p": "1/4",
+      "q": "1/8",
+      "reward_id": "cell_1",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0129",
+      "p": "1/4",
+      "q": "1/8",
+      "reward_id": "cell_2",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0130",
+      "p": "1/4",
+      "q": "1/8",
+      "reward_id": "cell_2",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0131",
+      "p": "1/4",
+      "q": "1/8",
+      "reward_id": "cell_2",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0132",
+      "p": "1/4",
+      "q": "1/8",
+      "reward_id": "and",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0133",
+      "p": "1/4",
+      "q": "1/8",
+      "reward_id": "and",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0134",
+      "p": "1/4",
+      "q": "1/8",
+      "reward_id": "and",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0135",
+      "p": "1/4",
+      "q": "1/8",
+      "reward_id": "or",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0136",
+      "p": "1/4",
+      "q": "1/8",
+      "reward_id": "or",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0137",
+      "p": "1/4",
+      "q": "1/8",
+      "reward_id": "or",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0138",
+      "p": "1/4",
+      "q": "1/8",
+      "reward_id": "xor",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0139",
+      "p": "1/4",
+      "q": "1/8",
+      "reward_id": "xor",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0140",
+      "p": "1/4",
+      "q": "1/8",
+      "reward_id": "xor",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0141",
+      "p": "1/4",
+      "q": "1/8",
+      "reward_id": "asymmetric_signed",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0142",
+      "p": "1/4",
+      "q": "1/8",
+      "reward_id": "asymmetric_signed",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0143",
+      "p": "1/4",
+      "q": "1/8",
+      "reward_id": "asymmetric_signed",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0144",
+      "p": "1/4",
+      "q": "1/4",
+      "reward_id": "zero",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0145",
+      "p": "1/4",
+      "q": "1/4",
+      "reward_id": "zero",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0146",
+      "p": "1/4",
+      "q": "1/4",
+      "reward_id": "zero",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0147",
+      "p": "1/4",
+      "q": "1/4",
+      "reward_id": "one",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0148",
+      "p": "1/4",
+      "q": "1/4",
+      "reward_id": "one",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0149",
+      "p": "1/4",
+      "q": "1/4",
+      "reward_id": "one",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0150",
+      "p": "1/4",
+      "q": "1/4",
+      "reward_id": "cell_1",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0151",
+      "p": "1/4",
+      "q": "1/4",
+      "reward_id": "cell_1",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0152",
+      "p": "1/4",
+      "q": "1/4",
+      "reward_id": "cell_1",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0153",
+      "p": "1/4",
+      "q": "1/4",
+      "reward_id": "cell_2",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0154",
+      "p": "1/4",
+      "q": "1/4",
+      "reward_id": "cell_2",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0155",
+      "p": "1/4",
+      "q": "1/4",
+      "reward_id": "cell_2",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0156",
+      "p": "1/4",
+      "q": "1/4",
+      "reward_id": "and",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0157",
+      "p": "1/4",
+      "q": "1/4",
+      "reward_id": "and",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0158",
+      "p": "1/4",
+      "q": "1/4",
+      "reward_id": "and",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0159",
+      "p": "1/4",
+      "q": "1/4",
+      "reward_id": "or",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0160",
+      "p": "1/4",
+      "q": "1/4",
+      "reward_id": "or",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0161",
+      "p": "1/4",
+      "q": "1/4",
+      "reward_id": "or",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0162",
+      "p": "1/4",
+      "q": "1/4",
+      "reward_id": "xor",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0163",
+      "p": "1/4",
+      "q": "1/4",
+      "reward_id": "xor",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0164",
+      "p": "1/4",
+      "q": "1/4",
+      "reward_id": "xor",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0165",
+      "p": "1/4",
+      "q": "1/4",
+      "reward_id": "asymmetric_signed",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0166",
+      "p": "1/4",
+      "q": "1/4",
+      "reward_id": "asymmetric_signed",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0167",
+      "p": "1/4",
+      "q": "1/4",
+      "reward_id": "asymmetric_signed",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0168",
+      "p": "1/4",
+      "q": "1/2",
+      "reward_id": "zero",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0169",
+      "p": "1/4",
+      "q": "1/2",
+      "reward_id": "zero",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0170",
+      "p": "1/4",
+      "q": "1/2",
+      "reward_id": "zero",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0171",
+      "p": "1/4",
+      "q": "1/2",
+      "reward_id": "one",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0172",
+      "p": "1/4",
+      "q": "1/2",
+      "reward_id": "one",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0173",
+      "p": "1/4",
+      "q": "1/2",
+      "reward_id": "one",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0174",
+      "p": "1/4",
+      "q": "1/2",
+      "reward_id": "cell_1",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0175",
+      "p": "1/4",
+      "q": "1/2",
+      "reward_id": "cell_1",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0176",
+      "p": "1/4",
+      "q": "1/2",
+      "reward_id": "cell_1",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0177",
+      "p": "1/4",
+      "q": "1/2",
+      "reward_id": "cell_2",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0178",
+      "p": "1/4",
+      "q": "1/2",
+      "reward_id": "cell_2",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0179",
+      "p": "1/4",
+      "q": "1/2",
+      "reward_id": "cell_2",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0180",
+      "p": "1/4",
+      "q": "1/2",
+      "reward_id": "and",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0181",
+      "p": "1/4",
+      "q": "1/2",
+      "reward_id": "and",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0182",
+      "p": "1/4",
+      "q": "1/2",
+      "reward_id": "and",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0183",
+      "p": "1/4",
+      "q": "1/2",
+      "reward_id": "or",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0184",
+      "p": "1/4",
+      "q": "1/2",
+      "reward_id": "or",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0185",
+      "p": "1/4",
+      "q": "1/2",
+      "reward_id": "or",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0186",
+      "p": "1/4",
+      "q": "1/2",
+      "reward_id": "xor",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0187",
+      "p": "1/4",
+      "q": "1/2",
+      "reward_id": "xor",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0188",
+      "p": "1/4",
+      "q": "1/2",
+      "reward_id": "xor",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0189",
+      "p": "1/4",
+      "q": "1/2",
+      "reward_id": "asymmetric_signed",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0190",
+      "p": "1/4",
+      "q": "1/2",
+      "reward_id": "asymmetric_signed",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0191",
+      "p": "1/4",
+      "q": "1/2",
+      "reward_id": "asymmetric_signed",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0192",
+      "p": "1/4",
+      "q": "3/4",
+      "reward_id": "zero",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0193",
+      "p": "1/4",
+      "q": "3/4",
+      "reward_id": "zero",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0194",
+      "p": "1/4",
+      "q": "3/4",
+      "reward_id": "zero",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0195",
+      "p": "1/4",
+      "q": "3/4",
+      "reward_id": "one",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0196",
+      "p": "1/4",
+      "q": "3/4",
+      "reward_id": "one",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0197",
+      "p": "1/4",
+      "q": "3/4",
+      "reward_id": "one",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0198",
+      "p": "1/4",
+      "q": "3/4",
+      "reward_id": "cell_1",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0199",
+      "p": "1/4",
+      "q": "3/4",
+      "reward_id": "cell_1",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0200",
+      "p": "1/4",
+      "q": "3/4",
+      "reward_id": "cell_1",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0201",
+      "p": "1/4",
+      "q": "3/4",
+      "reward_id": "cell_2",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0202",
+      "p": "1/4",
+      "q": "3/4",
+      "reward_id": "cell_2",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0203",
+      "p": "1/4",
+      "q": "3/4",
+      "reward_id": "cell_2",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0204",
+      "p": "1/4",
+      "q": "3/4",
+      "reward_id": "and",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0205",
+      "p": "1/4",
+      "q": "3/4",
+      "reward_id": "and",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0206",
+      "p": "1/4",
+      "q": "3/4",
+      "reward_id": "and",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0207",
+      "p": "1/4",
+      "q": "3/4",
+      "reward_id": "or",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0208",
+      "p": "1/4",
+      "q": "3/4",
+      "reward_id": "or",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0209",
+      "p": "1/4",
+      "q": "3/4",
+      "reward_id": "or",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0210",
+      "p": "1/4",
+      "q": "3/4",
+      "reward_id": "xor",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0211",
+      "p": "1/4",
+      "q": "3/4",
+      "reward_id": "xor",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0212",
+      "p": "1/4",
+      "q": "3/4",
+      "reward_id": "xor",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0213",
+      "p": "1/4",
+      "q": "3/4",
+      "reward_id": "asymmetric_signed",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0214",
+      "p": "1/4",
+      "q": "3/4",
+      "reward_id": "asymmetric_signed",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0215",
+      "p": "1/4",
+      "q": "3/4",
+      "reward_id": "asymmetric_signed",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0216",
+      "p": "1/4",
+      "q": "7/8",
+      "reward_id": "zero",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0217",
+      "p": "1/4",
+      "q": "7/8",
+      "reward_id": "zero",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0218",
+      "p": "1/4",
+      "q": "7/8",
+      "reward_id": "zero",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0219",
+      "p": "1/4",
+      "q": "7/8",
+      "reward_id": "one",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0220",
+      "p": "1/4",
+      "q": "7/8",
+      "reward_id": "one",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0221",
+      "p": "1/4",
+      "q": "7/8",
+      "reward_id": "one",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0222",
+      "p": "1/4",
+      "q": "7/8",
+      "reward_id": "cell_1",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0223",
+      "p": "1/4",
+      "q": "7/8",
+      "reward_id": "cell_1",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0224",
+      "p": "1/4",
+      "q": "7/8",
+      "reward_id": "cell_1",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0225",
+      "p": "1/4",
+      "q": "7/8",
+      "reward_id": "cell_2",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0226",
+      "p": "1/4",
+      "q": "7/8",
+      "reward_id": "cell_2",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0227",
+      "p": "1/4",
+      "q": "7/8",
+      "reward_id": "cell_2",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0228",
+      "p": "1/4",
+      "q": "7/8",
+      "reward_id": "and",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0229",
+      "p": "1/4",
+      "q": "7/8",
+      "reward_id": "and",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0230",
+      "p": "1/4",
+      "q": "7/8",
+      "reward_id": "and",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0231",
+      "p": "1/4",
+      "q": "7/8",
+      "reward_id": "or",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0232",
+      "p": "1/4",
+      "q": "7/8",
+      "reward_id": "or",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0233",
+      "p": "1/4",
+      "q": "7/8",
+      "reward_id": "or",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0234",
+      "p": "1/4",
+      "q": "7/8",
+      "reward_id": "xor",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0235",
+      "p": "1/4",
+      "q": "7/8",
+      "reward_id": "xor",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0236",
+      "p": "1/4",
+      "q": "7/8",
+      "reward_id": "xor",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0237",
+      "p": "1/4",
+      "q": "7/8",
+      "reward_id": "asymmetric_signed",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0238",
+      "p": "1/4",
+      "q": "7/8",
+      "reward_id": "asymmetric_signed",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0239",
+      "p": "1/4",
+      "q": "7/8",
+      "reward_id": "asymmetric_signed",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0240",
+      "p": "1/2",
+      "q": "1/8",
+      "reward_id": "zero",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0241",
+      "p": "1/2",
+      "q": "1/8",
+      "reward_id": "zero",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0242",
+      "p": "1/2",
+      "q": "1/8",
+      "reward_id": "zero",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0243",
+      "p": "1/2",
+      "q": "1/8",
+      "reward_id": "one",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0244",
+      "p": "1/2",
+      "q": "1/8",
+      "reward_id": "one",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0245",
+      "p": "1/2",
+      "q": "1/8",
+      "reward_id": "one",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0246",
+      "p": "1/2",
+      "q": "1/8",
+      "reward_id": "cell_1",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0247",
+      "p": "1/2",
+      "q": "1/8",
+      "reward_id": "cell_1",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0248",
+      "p": "1/2",
+      "q": "1/8",
+      "reward_id": "cell_1",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0249",
+      "p": "1/2",
+      "q": "1/8",
+      "reward_id": "cell_2",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0250",
+      "p": "1/2",
+      "q": "1/8",
+      "reward_id": "cell_2",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0251",
+      "p": "1/2",
+      "q": "1/8",
+      "reward_id": "cell_2",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0252",
+      "p": "1/2",
+      "q": "1/8",
+      "reward_id": "and",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0253",
+      "p": "1/2",
+      "q": "1/8",
+      "reward_id": "and",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0254",
+      "p": "1/2",
+      "q": "1/8",
+      "reward_id": "and",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0255",
+      "p": "1/2",
+      "q": "1/8",
+      "reward_id": "or",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0256",
+      "p": "1/2",
+      "q": "1/8",
+      "reward_id": "or",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0257",
+      "p": "1/2",
+      "q": "1/8",
+      "reward_id": "or",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0258",
+      "p": "1/2",
+      "q": "1/8",
+      "reward_id": "xor",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0259",
+      "p": "1/2",
+      "q": "1/8",
+      "reward_id": "xor",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0260",
+      "p": "1/2",
+      "q": "1/8",
+      "reward_id": "xor",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0261",
+      "p": "1/2",
+      "q": "1/8",
+      "reward_id": "asymmetric_signed",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0262",
+      "p": "1/2",
+      "q": "1/8",
+      "reward_id": "asymmetric_signed",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0263",
+      "p": "1/2",
+      "q": "1/8",
+      "reward_id": "asymmetric_signed",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0264",
+      "p": "1/2",
+      "q": "1/4",
+      "reward_id": "zero",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0265",
+      "p": "1/2",
+      "q": "1/4",
+      "reward_id": "zero",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0266",
+      "p": "1/2",
+      "q": "1/4",
+      "reward_id": "zero",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0267",
+      "p": "1/2",
+      "q": "1/4",
+      "reward_id": "one",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0268",
+      "p": "1/2",
+      "q": "1/4",
+      "reward_id": "one",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0269",
+      "p": "1/2",
+      "q": "1/4",
+      "reward_id": "one",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0270",
+      "p": "1/2",
+      "q": "1/4",
+      "reward_id": "cell_1",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0271",
+      "p": "1/2",
+      "q": "1/4",
+      "reward_id": "cell_1",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0272",
+      "p": "1/2",
+      "q": "1/4",
+      "reward_id": "cell_1",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0273",
+      "p": "1/2",
+      "q": "1/4",
+      "reward_id": "cell_2",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0274",
+      "p": "1/2",
+      "q": "1/4",
+      "reward_id": "cell_2",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0275",
+      "p": "1/2",
+      "q": "1/4",
+      "reward_id": "cell_2",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0276",
+      "p": "1/2",
+      "q": "1/4",
+      "reward_id": "and",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0277",
+      "p": "1/2",
+      "q": "1/4",
+      "reward_id": "and",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0278",
+      "p": "1/2",
+      "q": "1/4",
+      "reward_id": "and",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0279",
+      "p": "1/2",
+      "q": "1/4",
+      "reward_id": "or",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0280",
+      "p": "1/2",
+      "q": "1/4",
+      "reward_id": "or",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0281",
+      "p": "1/2",
+      "q": "1/4",
+      "reward_id": "or",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0282",
+      "p": "1/2",
+      "q": "1/4",
+      "reward_id": "xor",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0283",
+      "p": "1/2",
+      "q": "1/4",
+      "reward_id": "xor",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0284",
+      "p": "1/2",
+      "q": "1/4",
+      "reward_id": "xor",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0285",
+      "p": "1/2",
+      "q": "1/4",
+      "reward_id": "asymmetric_signed",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0286",
+      "p": "1/2",
+      "q": "1/4",
+      "reward_id": "asymmetric_signed",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0287",
+      "p": "1/2",
+      "q": "1/4",
+      "reward_id": "asymmetric_signed",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0288",
+      "p": "1/2",
+      "q": "1/2",
+      "reward_id": "zero",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0289",
+      "p": "1/2",
+      "q": "1/2",
+      "reward_id": "zero",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0290",
+      "p": "1/2",
+      "q": "1/2",
+      "reward_id": "zero",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0291",
+      "p": "1/2",
+      "q": "1/2",
+      "reward_id": "one",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0292",
+      "p": "1/2",
+      "q": "1/2",
+      "reward_id": "one",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0293",
+      "p": "1/2",
+      "q": "1/2",
+      "reward_id": "one",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0294",
+      "p": "1/2",
+      "q": "1/2",
+      "reward_id": "cell_1",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0295",
+      "p": "1/2",
+      "q": "1/2",
+      "reward_id": "cell_1",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0296",
+      "p": "1/2",
+      "q": "1/2",
+      "reward_id": "cell_1",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0297",
+      "p": "1/2",
+      "q": "1/2",
+      "reward_id": "cell_2",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0298",
+      "p": "1/2",
+      "q": "1/2",
+      "reward_id": "cell_2",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0299",
+      "p": "1/2",
+      "q": "1/2",
+      "reward_id": "cell_2",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0300",
+      "p": "1/2",
+      "q": "1/2",
+      "reward_id": "and",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0301",
+      "p": "1/2",
+      "q": "1/2",
+      "reward_id": "and",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0302",
+      "p": "1/2",
+      "q": "1/2",
+      "reward_id": "and",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0303",
+      "p": "1/2",
+      "q": "1/2",
+      "reward_id": "or",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0304",
+      "p": "1/2",
+      "q": "1/2",
+      "reward_id": "or",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0305",
+      "p": "1/2",
+      "q": "1/2",
+      "reward_id": "or",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0306",
+      "p": "1/2",
+      "q": "1/2",
+      "reward_id": "xor",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0307",
+      "p": "1/2",
+      "q": "1/2",
+      "reward_id": "xor",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0308",
+      "p": "1/2",
+      "q": "1/2",
+      "reward_id": "xor",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0309",
+      "p": "1/2",
+      "q": "1/2",
+      "reward_id": "asymmetric_signed",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0310",
+      "p": "1/2",
+      "q": "1/2",
+      "reward_id": "asymmetric_signed",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0311",
+      "p": "1/2",
+      "q": "1/2",
+      "reward_id": "asymmetric_signed",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0312",
+      "p": "1/2",
+      "q": "3/4",
+      "reward_id": "zero",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0313",
+      "p": "1/2",
+      "q": "3/4",
+      "reward_id": "zero",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0314",
+      "p": "1/2",
+      "q": "3/4",
+      "reward_id": "zero",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0315",
+      "p": "1/2",
+      "q": "3/4",
+      "reward_id": "one",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0316",
+      "p": "1/2",
+      "q": "3/4",
+      "reward_id": "one",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0317",
+      "p": "1/2",
+      "q": "3/4",
+      "reward_id": "one",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0318",
+      "p": "1/2",
+      "q": "3/4",
+      "reward_id": "cell_1",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0319",
+      "p": "1/2",
+      "q": "3/4",
+      "reward_id": "cell_1",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0320",
+      "p": "1/2",
+      "q": "3/4",
+      "reward_id": "cell_1",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0321",
+      "p": "1/2",
+      "q": "3/4",
+      "reward_id": "cell_2",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0322",
+      "p": "1/2",
+      "q": "3/4",
+      "reward_id": "cell_2",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0323",
+      "p": "1/2",
+      "q": "3/4",
+      "reward_id": "cell_2",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0324",
+      "p": "1/2",
+      "q": "3/4",
+      "reward_id": "and",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0325",
+      "p": "1/2",
+      "q": "3/4",
+      "reward_id": "and",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0326",
+      "p": "1/2",
+      "q": "3/4",
+      "reward_id": "and",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0327",
+      "p": "1/2",
+      "q": "3/4",
+      "reward_id": "or",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0328",
+      "p": "1/2",
+      "q": "3/4",
+      "reward_id": "or",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0329",
+      "p": "1/2",
+      "q": "3/4",
+      "reward_id": "or",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0330",
+      "p": "1/2",
+      "q": "3/4",
+      "reward_id": "xor",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0331",
+      "p": "1/2",
+      "q": "3/4",
+      "reward_id": "xor",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0332",
+      "p": "1/2",
+      "q": "3/4",
+      "reward_id": "xor",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0333",
+      "p": "1/2",
+      "q": "3/4",
+      "reward_id": "asymmetric_signed",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0334",
+      "p": "1/2",
+      "q": "3/4",
+      "reward_id": "asymmetric_signed",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0335",
+      "p": "1/2",
+      "q": "3/4",
+      "reward_id": "asymmetric_signed",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0336",
+      "p": "1/2",
+      "q": "7/8",
+      "reward_id": "zero",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0337",
+      "p": "1/2",
+      "q": "7/8",
+      "reward_id": "zero",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0338",
+      "p": "1/2",
+      "q": "7/8",
+      "reward_id": "zero",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0339",
+      "p": "1/2",
+      "q": "7/8",
+      "reward_id": "one",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0340",
+      "p": "1/2",
+      "q": "7/8",
+      "reward_id": "one",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0341",
+      "p": "1/2",
+      "q": "7/8",
+      "reward_id": "one",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0342",
+      "p": "1/2",
+      "q": "7/8",
+      "reward_id": "cell_1",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0343",
+      "p": "1/2",
+      "q": "7/8",
+      "reward_id": "cell_1",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0344",
+      "p": "1/2",
+      "q": "7/8",
+      "reward_id": "cell_1",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0345",
+      "p": "1/2",
+      "q": "7/8",
+      "reward_id": "cell_2",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0346",
+      "p": "1/2",
+      "q": "7/8",
+      "reward_id": "cell_2",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0347",
+      "p": "1/2",
+      "q": "7/8",
+      "reward_id": "cell_2",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0348",
+      "p": "1/2",
+      "q": "7/8",
+      "reward_id": "and",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0349",
+      "p": "1/2",
+      "q": "7/8",
+      "reward_id": "and",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0350",
+      "p": "1/2",
+      "q": "7/8",
+      "reward_id": "and",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0351",
+      "p": "1/2",
+      "q": "7/8",
+      "reward_id": "or",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0352",
+      "p": "1/2",
+      "q": "7/8",
+      "reward_id": "or",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0353",
+      "p": "1/2",
+      "q": "7/8",
+      "reward_id": "or",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0354",
+      "p": "1/2",
+      "q": "7/8",
+      "reward_id": "xor",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0355",
+      "p": "1/2",
+      "q": "7/8",
+      "reward_id": "xor",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0356",
+      "p": "1/2",
+      "q": "7/8",
+      "reward_id": "xor",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0357",
+      "p": "1/2",
+      "q": "7/8",
+      "reward_id": "asymmetric_signed",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0358",
+      "p": "1/2",
+      "q": "7/8",
+      "reward_id": "asymmetric_signed",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0359",
+      "p": "1/2",
+      "q": "7/8",
+      "reward_id": "asymmetric_signed",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0360",
+      "p": "3/4",
+      "q": "1/8",
+      "reward_id": "zero",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0361",
+      "p": "3/4",
+      "q": "1/8",
+      "reward_id": "zero",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0362",
+      "p": "3/4",
+      "q": "1/8",
+      "reward_id": "zero",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0363",
+      "p": "3/4",
+      "q": "1/8",
+      "reward_id": "one",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0364",
+      "p": "3/4",
+      "q": "1/8",
+      "reward_id": "one",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0365",
+      "p": "3/4",
+      "q": "1/8",
+      "reward_id": "one",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0366",
+      "p": "3/4",
+      "q": "1/8",
+      "reward_id": "cell_1",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0367",
+      "p": "3/4",
+      "q": "1/8",
+      "reward_id": "cell_1",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0368",
+      "p": "3/4",
+      "q": "1/8",
+      "reward_id": "cell_1",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0369",
+      "p": "3/4",
+      "q": "1/8",
+      "reward_id": "cell_2",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0370",
+      "p": "3/4",
+      "q": "1/8",
+      "reward_id": "cell_2",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0371",
+      "p": "3/4",
+      "q": "1/8",
+      "reward_id": "cell_2",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0372",
+      "p": "3/4",
+      "q": "1/8",
+      "reward_id": "and",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0373",
+      "p": "3/4",
+      "q": "1/8",
+      "reward_id": "and",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0374",
+      "p": "3/4",
+      "q": "1/8",
+      "reward_id": "and",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0375",
+      "p": "3/4",
+      "q": "1/8",
+      "reward_id": "or",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0376",
+      "p": "3/4",
+      "q": "1/8",
+      "reward_id": "or",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0377",
+      "p": "3/4",
+      "q": "1/8",
+      "reward_id": "or",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0378",
+      "p": "3/4",
+      "q": "1/8",
+      "reward_id": "xor",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0379",
+      "p": "3/4",
+      "q": "1/8",
+      "reward_id": "xor",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0380",
+      "p": "3/4",
+      "q": "1/8",
+      "reward_id": "xor",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0381",
+      "p": "3/4",
+      "q": "1/8",
+      "reward_id": "asymmetric_signed",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0382",
+      "p": "3/4",
+      "q": "1/8",
+      "reward_id": "asymmetric_signed",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0383",
+      "p": "3/4",
+      "q": "1/8",
+      "reward_id": "asymmetric_signed",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0384",
+      "p": "3/4",
+      "q": "1/4",
+      "reward_id": "zero",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0385",
+      "p": "3/4",
+      "q": "1/4",
+      "reward_id": "zero",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0386",
+      "p": "3/4",
+      "q": "1/4",
+      "reward_id": "zero",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0387",
+      "p": "3/4",
+      "q": "1/4",
+      "reward_id": "one",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0388",
+      "p": "3/4",
+      "q": "1/4",
+      "reward_id": "one",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0389",
+      "p": "3/4",
+      "q": "1/4",
+      "reward_id": "one",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0390",
+      "p": "3/4",
+      "q": "1/4",
+      "reward_id": "cell_1",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0391",
+      "p": "3/4",
+      "q": "1/4",
+      "reward_id": "cell_1",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0392",
+      "p": "3/4",
+      "q": "1/4",
+      "reward_id": "cell_1",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0393",
+      "p": "3/4",
+      "q": "1/4",
+      "reward_id": "cell_2",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0394",
+      "p": "3/4",
+      "q": "1/4",
+      "reward_id": "cell_2",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0395",
+      "p": "3/4",
+      "q": "1/4",
+      "reward_id": "cell_2",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0396",
+      "p": "3/4",
+      "q": "1/4",
+      "reward_id": "and",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0397",
+      "p": "3/4",
+      "q": "1/4",
+      "reward_id": "and",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0398",
+      "p": "3/4",
+      "q": "1/4",
+      "reward_id": "and",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0399",
+      "p": "3/4",
+      "q": "1/4",
+      "reward_id": "or",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0400",
+      "p": "3/4",
+      "q": "1/4",
+      "reward_id": "or",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0401",
+      "p": "3/4",
+      "q": "1/4",
+      "reward_id": "or",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0402",
+      "p": "3/4",
+      "q": "1/4",
+      "reward_id": "xor",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0403",
+      "p": "3/4",
+      "q": "1/4",
+      "reward_id": "xor",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0404",
+      "p": "3/4",
+      "q": "1/4",
+      "reward_id": "xor",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0405",
+      "p": "3/4",
+      "q": "1/4",
+      "reward_id": "asymmetric_signed",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0406",
+      "p": "3/4",
+      "q": "1/4",
+      "reward_id": "asymmetric_signed",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0407",
+      "p": "3/4",
+      "q": "1/4",
+      "reward_id": "asymmetric_signed",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0408",
+      "p": "3/4",
+      "q": "1/2",
+      "reward_id": "zero",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0409",
+      "p": "3/4",
+      "q": "1/2",
+      "reward_id": "zero",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0410",
+      "p": "3/4",
+      "q": "1/2",
+      "reward_id": "zero",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0411",
+      "p": "3/4",
+      "q": "1/2",
+      "reward_id": "one",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0412",
+      "p": "3/4",
+      "q": "1/2",
+      "reward_id": "one",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0413",
+      "p": "3/4",
+      "q": "1/2",
+      "reward_id": "one",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0414",
+      "p": "3/4",
+      "q": "1/2",
+      "reward_id": "cell_1",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0415",
+      "p": "3/4",
+      "q": "1/2",
+      "reward_id": "cell_1",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0416",
+      "p": "3/4",
+      "q": "1/2",
+      "reward_id": "cell_1",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0417",
+      "p": "3/4",
+      "q": "1/2",
+      "reward_id": "cell_2",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0418",
+      "p": "3/4",
+      "q": "1/2",
+      "reward_id": "cell_2",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0419",
+      "p": "3/4",
+      "q": "1/2",
+      "reward_id": "cell_2",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0420",
+      "p": "3/4",
+      "q": "1/2",
+      "reward_id": "and",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0421",
+      "p": "3/4",
+      "q": "1/2",
+      "reward_id": "and",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0422",
+      "p": "3/4",
+      "q": "1/2",
+      "reward_id": "and",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0423",
+      "p": "3/4",
+      "q": "1/2",
+      "reward_id": "or",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0424",
+      "p": "3/4",
+      "q": "1/2",
+      "reward_id": "or",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0425",
+      "p": "3/4",
+      "q": "1/2",
+      "reward_id": "or",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0426",
+      "p": "3/4",
+      "q": "1/2",
+      "reward_id": "xor",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0427",
+      "p": "3/4",
+      "q": "1/2",
+      "reward_id": "xor",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0428",
+      "p": "3/4",
+      "q": "1/2",
+      "reward_id": "xor",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0429",
+      "p": "3/4",
+      "q": "1/2",
+      "reward_id": "asymmetric_signed",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0430",
+      "p": "3/4",
+      "q": "1/2",
+      "reward_id": "asymmetric_signed",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0431",
+      "p": "3/4",
+      "q": "1/2",
+      "reward_id": "asymmetric_signed",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0432",
+      "p": "3/4",
+      "q": "3/4",
+      "reward_id": "zero",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0433",
+      "p": "3/4",
+      "q": "3/4",
+      "reward_id": "zero",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0434",
+      "p": "3/4",
+      "q": "3/4",
+      "reward_id": "zero",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0435",
+      "p": "3/4",
+      "q": "3/4",
+      "reward_id": "one",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0436",
+      "p": "3/4",
+      "q": "3/4",
+      "reward_id": "one",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0437",
+      "p": "3/4",
+      "q": "3/4",
+      "reward_id": "one",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0438",
+      "p": "3/4",
+      "q": "3/4",
+      "reward_id": "cell_1",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0439",
+      "p": "3/4",
+      "q": "3/4",
+      "reward_id": "cell_1",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0440",
+      "p": "3/4",
+      "q": "3/4",
+      "reward_id": "cell_1",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0441",
+      "p": "3/4",
+      "q": "3/4",
+      "reward_id": "cell_2",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0442",
+      "p": "3/4",
+      "q": "3/4",
+      "reward_id": "cell_2",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0443",
+      "p": "3/4",
+      "q": "3/4",
+      "reward_id": "cell_2",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0444",
+      "p": "3/4",
+      "q": "3/4",
+      "reward_id": "and",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0445",
+      "p": "3/4",
+      "q": "3/4",
+      "reward_id": "and",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0446",
+      "p": "3/4",
+      "q": "3/4",
+      "reward_id": "and",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0447",
+      "p": "3/4",
+      "q": "3/4",
+      "reward_id": "or",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0448",
+      "p": "3/4",
+      "q": "3/4",
+      "reward_id": "or",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0449",
+      "p": "3/4",
+      "q": "3/4",
+      "reward_id": "or",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0450",
+      "p": "3/4",
+      "q": "3/4",
+      "reward_id": "xor",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0451",
+      "p": "3/4",
+      "q": "3/4",
+      "reward_id": "xor",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0452",
+      "p": "3/4",
+      "q": "3/4",
+      "reward_id": "xor",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0453",
+      "p": "3/4",
+      "q": "3/4",
+      "reward_id": "asymmetric_signed",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0454",
+      "p": "3/4",
+      "q": "3/4",
+      "reward_id": "asymmetric_signed",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0455",
+      "p": "3/4",
+      "q": "3/4",
+      "reward_id": "asymmetric_signed",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0456",
+      "p": "3/4",
+      "q": "7/8",
+      "reward_id": "zero",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0457",
+      "p": "3/4",
+      "q": "7/8",
+      "reward_id": "zero",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0458",
+      "p": "3/4",
+      "q": "7/8",
+      "reward_id": "zero",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0459",
+      "p": "3/4",
+      "q": "7/8",
+      "reward_id": "one",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0460",
+      "p": "3/4",
+      "q": "7/8",
+      "reward_id": "one",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0461",
+      "p": "3/4",
+      "q": "7/8",
+      "reward_id": "one",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0462",
+      "p": "3/4",
+      "q": "7/8",
+      "reward_id": "cell_1",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0463",
+      "p": "3/4",
+      "q": "7/8",
+      "reward_id": "cell_1",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0464",
+      "p": "3/4",
+      "q": "7/8",
+      "reward_id": "cell_1",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0465",
+      "p": "3/4",
+      "q": "7/8",
+      "reward_id": "cell_2",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0466",
+      "p": "3/4",
+      "q": "7/8",
+      "reward_id": "cell_2",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0467",
+      "p": "3/4",
+      "q": "7/8",
+      "reward_id": "cell_2",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0468",
+      "p": "3/4",
+      "q": "7/8",
+      "reward_id": "and",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0469",
+      "p": "3/4",
+      "q": "7/8",
+      "reward_id": "and",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0470",
+      "p": "3/4",
+      "q": "7/8",
+      "reward_id": "and",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0471",
+      "p": "3/4",
+      "q": "7/8",
+      "reward_id": "or",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0472",
+      "p": "3/4",
+      "q": "7/8",
+      "reward_id": "or",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0473",
+      "p": "3/4",
+      "q": "7/8",
+      "reward_id": "or",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0474",
+      "p": "3/4",
+      "q": "7/8",
+      "reward_id": "xor",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0475",
+      "p": "3/4",
+      "q": "7/8",
+      "reward_id": "xor",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0476",
+      "p": "3/4",
+      "q": "7/8",
+      "reward_id": "xor",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0477",
+      "p": "3/4",
+      "q": "7/8",
+      "reward_id": "asymmetric_signed",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0478",
+      "p": "3/4",
+      "q": "7/8",
+      "reward_id": "asymmetric_signed",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0479",
+      "p": "3/4",
+      "q": "7/8",
+      "reward_id": "asymmetric_signed",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0480",
+      "p": "7/8",
+      "q": "1/8",
+      "reward_id": "zero",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0481",
+      "p": "7/8",
+      "q": "1/8",
+      "reward_id": "zero",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0482",
+      "p": "7/8",
+      "q": "1/8",
+      "reward_id": "zero",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0483",
+      "p": "7/8",
+      "q": "1/8",
+      "reward_id": "one",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0484",
+      "p": "7/8",
+      "q": "1/8",
+      "reward_id": "one",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0485",
+      "p": "7/8",
+      "q": "1/8",
+      "reward_id": "one",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0486",
+      "p": "7/8",
+      "q": "1/8",
+      "reward_id": "cell_1",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0487",
+      "p": "7/8",
+      "q": "1/8",
+      "reward_id": "cell_1",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0488",
+      "p": "7/8",
+      "q": "1/8",
+      "reward_id": "cell_1",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0489",
+      "p": "7/8",
+      "q": "1/8",
+      "reward_id": "cell_2",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0490",
+      "p": "7/8",
+      "q": "1/8",
+      "reward_id": "cell_2",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0491",
+      "p": "7/8",
+      "q": "1/8",
+      "reward_id": "cell_2",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0492",
+      "p": "7/8",
+      "q": "1/8",
+      "reward_id": "and",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0493",
+      "p": "7/8",
+      "q": "1/8",
+      "reward_id": "and",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0494",
+      "p": "7/8",
+      "q": "1/8",
+      "reward_id": "and",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0495",
+      "p": "7/8",
+      "q": "1/8",
+      "reward_id": "or",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0496",
+      "p": "7/8",
+      "q": "1/8",
+      "reward_id": "or",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0497",
+      "p": "7/8",
+      "q": "1/8",
+      "reward_id": "or",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0498",
+      "p": "7/8",
+      "q": "1/8",
+      "reward_id": "xor",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0499",
+      "p": "7/8",
+      "q": "1/8",
+      "reward_id": "xor",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0500",
+      "p": "7/8",
+      "q": "1/8",
+      "reward_id": "xor",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0501",
+      "p": "7/8",
+      "q": "1/8",
+      "reward_id": "asymmetric_signed",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0502",
+      "p": "7/8",
+      "q": "1/8",
+      "reward_id": "asymmetric_signed",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0503",
+      "p": "7/8",
+      "q": "1/8",
+      "reward_id": "asymmetric_signed",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0504",
+      "p": "7/8",
+      "q": "1/4",
+      "reward_id": "zero",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0505",
+      "p": "7/8",
+      "q": "1/4",
+      "reward_id": "zero",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0506",
+      "p": "7/8",
+      "q": "1/4",
+      "reward_id": "zero",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0507",
+      "p": "7/8",
+      "q": "1/4",
+      "reward_id": "one",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0508",
+      "p": "7/8",
+      "q": "1/4",
+      "reward_id": "one",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0509",
+      "p": "7/8",
+      "q": "1/4",
+      "reward_id": "one",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0510",
+      "p": "7/8",
+      "q": "1/4",
+      "reward_id": "cell_1",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0511",
+      "p": "7/8",
+      "q": "1/4",
+      "reward_id": "cell_1",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0512",
+      "p": "7/8",
+      "q": "1/4",
+      "reward_id": "cell_1",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0513",
+      "p": "7/8",
+      "q": "1/4",
+      "reward_id": "cell_2",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0514",
+      "p": "7/8",
+      "q": "1/4",
+      "reward_id": "cell_2",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0515",
+      "p": "7/8",
+      "q": "1/4",
+      "reward_id": "cell_2",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0516",
+      "p": "7/8",
+      "q": "1/4",
+      "reward_id": "and",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0517",
+      "p": "7/8",
+      "q": "1/4",
+      "reward_id": "and",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0518",
+      "p": "7/8",
+      "q": "1/4",
+      "reward_id": "and",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0519",
+      "p": "7/8",
+      "q": "1/4",
+      "reward_id": "or",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0520",
+      "p": "7/8",
+      "q": "1/4",
+      "reward_id": "or",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0521",
+      "p": "7/8",
+      "q": "1/4",
+      "reward_id": "or",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0522",
+      "p": "7/8",
+      "q": "1/4",
+      "reward_id": "xor",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0523",
+      "p": "7/8",
+      "q": "1/4",
+      "reward_id": "xor",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0524",
+      "p": "7/8",
+      "q": "1/4",
+      "reward_id": "xor",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0525",
+      "p": "7/8",
+      "q": "1/4",
+      "reward_id": "asymmetric_signed",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0526",
+      "p": "7/8",
+      "q": "1/4",
+      "reward_id": "asymmetric_signed",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0527",
+      "p": "7/8",
+      "q": "1/4",
+      "reward_id": "asymmetric_signed",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0528",
+      "p": "7/8",
+      "q": "1/2",
+      "reward_id": "zero",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0529",
+      "p": "7/8",
+      "q": "1/2",
+      "reward_id": "zero",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0530",
+      "p": "7/8",
+      "q": "1/2",
+      "reward_id": "zero",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0531",
+      "p": "7/8",
+      "q": "1/2",
+      "reward_id": "one",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0532",
+      "p": "7/8",
+      "q": "1/2",
+      "reward_id": "one",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0533",
+      "p": "7/8",
+      "q": "1/2",
+      "reward_id": "one",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0534",
+      "p": "7/8",
+      "q": "1/2",
+      "reward_id": "cell_1",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0535",
+      "p": "7/8",
+      "q": "1/2",
+      "reward_id": "cell_1",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0536",
+      "p": "7/8",
+      "q": "1/2",
+      "reward_id": "cell_1",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0537",
+      "p": "7/8",
+      "q": "1/2",
+      "reward_id": "cell_2",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0538",
+      "p": "7/8",
+      "q": "1/2",
+      "reward_id": "cell_2",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0539",
+      "p": "7/8",
+      "q": "1/2",
+      "reward_id": "cell_2",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0540",
+      "p": "7/8",
+      "q": "1/2",
+      "reward_id": "and",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0541",
+      "p": "7/8",
+      "q": "1/2",
+      "reward_id": "and",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0542",
+      "p": "7/8",
+      "q": "1/2",
+      "reward_id": "and",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0543",
+      "p": "7/8",
+      "q": "1/2",
+      "reward_id": "or",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0544",
+      "p": "7/8",
+      "q": "1/2",
+      "reward_id": "or",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0545",
+      "p": "7/8",
+      "q": "1/2",
+      "reward_id": "or",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0546",
+      "p": "7/8",
+      "q": "1/2",
+      "reward_id": "xor",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0547",
+      "p": "7/8",
+      "q": "1/2",
+      "reward_id": "xor",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0548",
+      "p": "7/8",
+      "q": "1/2",
+      "reward_id": "xor",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0549",
+      "p": "7/8",
+      "q": "1/2",
+      "reward_id": "asymmetric_signed",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0550",
+      "p": "7/8",
+      "q": "1/2",
+      "reward_id": "asymmetric_signed",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0551",
+      "p": "7/8",
+      "q": "1/2",
+      "reward_id": "asymmetric_signed",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0552",
+      "p": "7/8",
+      "q": "3/4",
+      "reward_id": "zero",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0553",
+      "p": "7/8",
+      "q": "3/4",
+      "reward_id": "zero",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0554",
+      "p": "7/8",
+      "q": "3/4",
+      "reward_id": "zero",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0555",
+      "p": "7/8",
+      "q": "3/4",
+      "reward_id": "one",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0556",
+      "p": "7/8",
+      "q": "3/4",
+      "reward_id": "one",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0557",
+      "p": "7/8",
+      "q": "3/4",
+      "reward_id": "one",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0558",
+      "p": "7/8",
+      "q": "3/4",
+      "reward_id": "cell_1",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0559",
+      "p": "7/8",
+      "q": "3/4",
+      "reward_id": "cell_1",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0560",
+      "p": "7/8",
+      "q": "3/4",
+      "reward_id": "cell_1",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0561",
+      "p": "7/8",
+      "q": "3/4",
+      "reward_id": "cell_2",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0562",
+      "p": "7/8",
+      "q": "3/4",
+      "reward_id": "cell_2",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0563",
+      "p": "7/8",
+      "q": "3/4",
+      "reward_id": "cell_2",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0564",
+      "p": "7/8",
+      "q": "3/4",
+      "reward_id": "and",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0565",
+      "p": "7/8",
+      "q": "3/4",
+      "reward_id": "and",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0566",
+      "p": "7/8",
+      "q": "3/4",
+      "reward_id": "and",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0567",
+      "p": "7/8",
+      "q": "3/4",
+      "reward_id": "or",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0568",
+      "p": "7/8",
+      "q": "3/4",
+      "reward_id": "or",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0569",
+      "p": "7/8",
+      "q": "3/4",
+      "reward_id": "or",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0570",
+      "p": "7/8",
+      "q": "3/4",
+      "reward_id": "xor",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0571",
+      "p": "7/8",
+      "q": "3/4",
+      "reward_id": "xor",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0572",
+      "p": "7/8",
+      "q": "3/4",
+      "reward_id": "xor",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0573",
+      "p": "7/8",
+      "q": "3/4",
+      "reward_id": "asymmetric_signed",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0574",
+      "p": "7/8",
+      "q": "3/4",
+      "reward_id": "asymmetric_signed",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0575",
+      "p": "7/8",
+      "q": "3/4",
+      "reward_id": "asymmetric_signed",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0576",
+      "p": "7/8",
+      "q": "7/8",
+      "reward_id": "zero",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0577",
+      "p": "7/8",
+      "q": "7/8",
+      "reward_id": "zero",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0578",
+      "p": "7/8",
+      "q": "7/8",
+      "reward_id": "zero",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0579",
+      "p": "7/8",
+      "q": "7/8",
+      "reward_id": "one",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0580",
+      "p": "7/8",
+      "q": "7/8",
+      "reward_id": "one",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0581",
+      "p": "7/8",
+      "q": "7/8",
+      "reward_id": "one",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0582",
+      "p": "7/8",
+      "q": "7/8",
+      "reward_id": "cell_1",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0583",
+      "p": "7/8",
+      "q": "7/8",
+      "reward_id": "cell_1",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0584",
+      "p": "7/8",
+      "q": "7/8",
+      "reward_id": "cell_1",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0585",
+      "p": "7/8",
+      "q": "7/8",
+      "reward_id": "cell_2",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0586",
+      "p": "7/8",
+      "q": "7/8",
+      "reward_id": "cell_2",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0587",
+      "p": "7/8",
+      "q": "7/8",
+      "reward_id": "cell_2",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0588",
+      "p": "7/8",
+      "q": "7/8",
+      "reward_id": "and",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0589",
+      "p": "7/8",
+      "q": "7/8",
+      "reward_id": "and",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0590",
+      "p": "7/8",
+      "q": "7/8",
+      "reward_id": "and",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0591",
+      "p": "7/8",
+      "q": "7/8",
+      "reward_id": "or",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0592",
+      "p": "7/8",
+      "q": "7/8",
+      "reward_id": "or",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0593",
+      "p": "7/8",
+      "q": "7/8",
+      "reward_id": "or",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0594",
+      "p": "7/8",
+      "q": "7/8",
+      "reward_id": "xor",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0595",
+      "p": "7/8",
+      "q": "7/8",
+      "reward_id": "xor",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0596",
+      "p": "7/8",
+      "q": "7/8",
+      "reward_id": "xor",
+      "cost_id": "asymmetric"
+    },
+    {
+      "id": "case_0597",
+      "p": "7/8",
+      "q": "7/8",
+      "reward_id": "asymmetric_signed",
+      "cost_id": "free"
+    },
+    {
+      "id": "case_0598",
+      "p": "7/8",
+      "q": "7/8",
+      "reward_id": "asymmetric_signed",
+      "cost_id": "symmetric"
+    },
+    {
+      "id": "case_0599",
+      "p": "7/8",
+      "q": "7/8",
+      "reward_id": "asymmetric_signed",
+      "cost_id": "asymmetric"
+    }
+  ],
+  "expected_counts": {
+    "cases": 600,
+    "gradient_identities": 1200,
+    "variance_identities": 4800,
+    "baseline_mean_identities": 4800
+  },
+  "special_checks": {
+    "observational_counterexample": {
+      "latent_probability": "1/2",
+      "observational_actions": "A=B=latent",
+      "model_1": "Y=A",
+      "model_2": "Y=B",
+      "intervention": {
+        "A": 1,
+        "B": 0
+      }
+    },
+    "off_policy": {
+      "target_p": "3/4",
+      "target_q": "1/2",
+      "behavior_p": "1/4",
+      "behavior_q": "1/2",
+      "reward_id": "cell_1",
+      "cost_id": "free",
+      "importance_clip_cap": "1",
+      "missing_support_behavior_p": "0"
+    }
+  }
+}

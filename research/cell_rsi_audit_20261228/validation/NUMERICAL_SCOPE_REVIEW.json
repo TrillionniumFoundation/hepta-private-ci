@@ -1,0 +1,116 @@
+{
+  "schema": "hepta.research.numerical-scope-review.v1",
+  "review_date": "2026-12-28",
+  "timezone": "America/New_York",
+  "reviewer": "cell_architecture_audit separate mathematical/source review",
+  "status": "consistent_under_the_explicit_domain_and_gain_conditions",
+  "substantive_errors_found": false,
+  "material_findings": [],
+  "reviewed_document": {
+    "path": "research/cell_rsi_audit_20261228/validation/NUMERICAL_SCOPE.md",
+    "bytes": 3591,
+    "sha256": "e49da4b53551bb6bd58ceba7cd4e5e4973978d9dea3a6683cddb29bae90a822a"
+  },
+  "supporting_sources": [
+    {
+      "path": "tools/hcsn/native_cell_step_20261228/CONTRACT.json",
+      "bytes": 1844,
+      "sha256": "5cb52c84870c5edc5dbf53e69909b52f251bdbcc0146dfc79ca859b2db67d135"
+    },
+    {
+      "path": "tools/hcsn/native_cell_step_20261228/THEORY.md",
+      "bytes": 5300,
+      "sha256": "74089171aa5721698117dc0b83b2221f1323f374e26f907ea1cb0adf5088e200"
+    },
+    {
+      "path": "tools/hcsn/native_cell_step_20261228/PROOF_ADDENDUM.md",
+      "bytes": 1295,
+      "sha256": "d9a91f212a04ddd62db24c9979cd1c428960361d53b0eb776380769f05e4c66b"
+    },
+    {
+      "path": "tools/hcsn/native_cell_step_20261228/numeric.py",
+      "bytes": 2742,
+      "sha256": "09b9aa735910fe30b1d54b15f65577c1daf5539b362101dd42f9ac685af9db4f"
+    },
+    {
+      "path": "research/cell_rsi_audit_20261228/validation/NATIVE_CELL_STEP_REVIEW.json",
+      "bytes": 1676,
+      "sha256": "4077bbbc47a14bb9a71c9a10dada3ed06fdf0b7016f72a2b4664e4f6242147cd"
+    }
+  ],
+  "checks": [
+    {
+      "id": "same-represented-external-input",
+      "section": "1",
+      "status": "valid",
+      "finding": "The stated add-and-subtract decomposition compares the two trajectories at exactly the same represented external u_k. A uniform one-step epsilon and an exact-map state Lipschitz bound q yield E_(k+1)<=epsilon+q E_k.",
+      "conditions": [
+        "Both trajectories stay in the contract state domain; the real unit-square invariance and native state guards are described in the supporting native cell theory.",
+        "Every external channel/duration word is legal, including the positive duration lower bound.",
+        "The one-step error is uniform over the compared state/input pairs.",
+        "The document uses equal initial represented states, E_0=0; unequal initial states add q^k E_0."
+      ]
+    },
+    {
+      "id": "geometric-bound-arithmetic",
+      "section": "1",
+      "status": "valid",
+      "finding": "For q=122/125, 1-q=3/125. With epsilon=877/2^30, epsilon/(1-q)=877*125/(3*2^30)=109625/(3*2^30). The finite-horizon bound epsilon*(1-q^k)/(1-q) and the stated infinite-horizon bound are consistent.",
+      "source_check": "The native theory bounds exact linear row sums by 323/332 and 40/41, both below 122/125. Its boundary coefficient deficits plus final rounding are 319+133+393+32=877 Q30 words; the ready bound is 319+321+32=672. This review did not rerun or requalify machine code."
+    },
+    {
+      "id": "quantization-boundary",
+      "section": "1",
+      "status": "valid",
+      "finding": "The exact real reference is evaluated at already represented Q24 channel/duration inputs. Internal Q24 argument rounding is included in the existing exp/D interval allowance; earlier sensor/raw-real to Q24 conversion is a separate error source. The text keeps these two boundaries distinct."
+    },
+    {
+      "id": "state-feedback-gain",
+      "section": "2",
+      "status": "valid_conditional_bound",
+      "finding": "With the same policy map at both states, triangle inequality gives an additional L_u*L_pi*E_k, hence E_(k+1)<=(q+L_u L_pi)E_k+epsilon. A strict composite gain below one yields the corresponding geometric bound for the stated nonzero local-error allowance.",
+      "conditions": [
+        "The compared and mixed state/input pairs lie in a common domain where both Lipschitz bounds and the uniform numerical error apply.",
+        "L_pi must describe the actual policy/input map, including applicable projection or quantization stages. Any extra implementation/input mismatch needs an additional error term.",
+        "Discontinuous routes, resets and differing modes require separate handling; the document explicitly excludes inferring their constants from a single kernel."
+      ],
+      "boundary": "No actual complete Hepta scheduler/network gain was measured or certified by this review."
+    },
+    {
+      "id": "nonnegative-coupling-and-weighted-norm",
+      "section": "2",
+      "status": "valid",
+      "finding": "For finite-dimensional nonnegative errors, A>=0, w_i>0 and Aw<=eta*w with eta<1, nonnegativity implies eta>=0. From e_j<=w_j*||e||_w, each row gives (Ae)_i<=eta*w_i*||e||_w. Iteration yields eta^k*||e_0||_w+(1-eta^k)/(1-eta)*||epsilon||_w.",
+      "conditions": [
+        "The componentwise recurrence must hold at every step, and epsilon must uniformly bound the additive error terms.",
+        "A is a common upper gain matrix for the sequence. If gains vary, the same w and eta must bound every A_k, or a different time-varying argument is needed.",
+        "Cross-cell coupling, projection, parameter change and external inputs cannot be omitted from the recurrence."
+      ],
+      "boundary": "The condition is a sufficient composition rule, not an assertion that the current network satisfies it or that every useful memory must be contractive."
+    },
+    {
+      "id": "exact-hold",
+      "section": "3",
+      "status": "valid",
+      "finding": "The identity map preserves every legal state difference and has induced norm one; it cannot satisfy a strict q<1 for all distinct state pairs. A branch returning the original integer word adds zero new numerical error, so existing encoded-state error is preserved. With a positive per-step error allowance, unit gain instead yields E_k<=E_0+k*epsilon.",
+      "conditions": [
+        "Both compared executions take the same permitted HOLD steps, with no write, reset or external mutation.",
+        "Zero new numerical error does not erase any initial encoding error.",
+        "Host identity/version and write-gate semantic correctness are separate requirements; an exact hold can preserve an incorrect write."
+      ],
+      "boundary": "Strict global state contraction cannot replace arbitrary-duration retention of a nonzero initial memory difference. This does not imply a task-accuracy or RSI guarantee."
+    }
+  ],
+  "execution_scope": {
+    "new_experiments": 0,
+    "new_native_calls": 0,
+    "new_model_calls": 0,
+    "new_training_steps": 0,
+    "rust_tests_rerun": false,
+    "existing_frozen_sources_modified": false,
+    "readme_modified": false,
+    "proof_assistant_verification": false,
+    "independent_all_input_compiler_refinement_claimed": false
+  },
+  "method": "Read the current scope note and existing native contract, real/integer proof, explanatory addendum, numerical specification source and saved review. Checked mathematical implications and numerical constants by direct algebra; generated only this source-bound review record."
+}

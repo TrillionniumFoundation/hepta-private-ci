@@ -87,12 +87,20 @@ HIA 已有实际执行的 Q24 renewal 算子，以及当前 Python event stem �
 
 [已完成的 HIA F64 primitives](../wsp_hia_f64_primitives_20261221_0b80/README.zh.md)通过 u32/u64 操作检查 F64 原始位型、有限值和元素范围。它们对精确权重编辑很有价值，既保留 NaN/Inf 判别和旧字身份，也可避免把 F64 提前转成 F32。该能力没有进行浮点乘加、自动求导或优化；F64 payload 的原样运输不能作为 F64 神经算术实现的替代证明。
 
+### 4.4 后续分支补查：已经存在更完整的定点数值链
+
+本轮追加的 [分支范围核对](BRANCH_SCOPE_ZH.md)发现，`research/hcsn-renewal-evidence-20261228-09b4c80a@c56e4c4ea57792e90bbddb841669edbd8410c7cb` 相对科学基线 ahead 18，且这些特定源码和结果不在基线。该分支的 [HIA_FIELDS_ZH.md](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c56e4c4ea57792e90bbddb841669edbd8410c7cb/research/hcsn_evidence_20261228/HIA_FIELDS_ZH.md)已将有界 Q29 指数近似、sigmoid、固定物理通道与系数、Q27 RMS、门控和残差交给整数 HIA 核；连同稠密线性核，保存了三档完整两事件数值路径。不能把本报告主树中的仿射核范围扩展成“全部研究仅有仿射核”。
+
+本次读取了具体 Q29 源码、host bridge、[核资格 JSON](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c56e4c4ea57792e90bbddb841669edbd8410c7cb/research/hcsn_evidence_20261228/HIA_FIELDS_CHECKS.json)与[三档轨迹 JSON](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c56e4c4ea57792e90bbddb841669edbd8410c7cb/research/hcsn_evidence_20261228/HIA_FIELDS_TRAJECTORY.json)，确认两个源码摘要与保存构建/轨迹一致，四项保存证据核对通过。没有重新运行该分支试验。所读记录的 8,233 个物理通道检查、4,097 个指数网格点和三档各两事件都有限定数值域；宿主仍负责装载、排布、量化、调度、独立整数复核及动作选择。
+
+该进展与第 3 节服务 profile 没有原生浮点指令并不冲突：它使用整数定点实现非线性数值计算。这里的固定分段 Call/Put/Hit 不自动覆盖原 He–Xiong 论文全部参数与特殊函数。后续工作应复核、复用这些已有核，再补缺失的参数域、误差传播、正反向一致性和真正产品采用，而不应从零重复已有定点实现。
+
 ## 5. 对本次自由边界网络的作用与实施顺序
 
 HIA 的明确作用是把数学定义、数值域、误差与机器执行绑定起来。最先应固定的不是整网语言重写，而是可独立验证的算子接口：输入、输出、允许参数域、条件数、异常行为以及正反向使用的同一数值定义。
 
 1. **参考与可微实现。** 用 Float64 建立原论文的 equity/debt/first-passage 算子与独立残差 oracle；用显式参数域和根条件数守卫训练接口。BP 是否有效由真实动力学与导数决定，HIA 编码本身不会消除自由边界退化。
-2. **有界原生核。** 首先复用已资格的仿射 renewal 更新与整数边界守卫。对所需 exp/log/正态尾函数，选择经验证的新 backend 或在有限域设计近似，并分别报告函数值、导数和根误差。不能只验函数值后假设反向导数也正确。
+2. **有界原生核。** 首先复用已资格的仿射 renewal 更新与整数边界守卫，并审查第 4.4 节分支已有的定点指数、RMS 和通道核。对尚未覆盖的 log、正态尾函数和参数域，选择经验证的新 backend 或设计有限域近似，分别报告函数值、导数和根误差。不能只验函数值后假设反向导数也正确。
 3. **批处理与成本。** 把多通道更新、channel 计算和投影融合，减少 Python FFI、逐标量调度和往返成本。成本计入参数加载、系数生成、求根、反向、编辑求解、验证与落盘，不能只选择最快的核内计时。
 4. **Cell 接入。** 使用真实 producer 与原消费者，共享同一 allocation，明确持续状态的来源、profile、generation 与游标。解析 head 编辑须进入自己的合法采用路径，不能伪造 BP 的 gradient/optimizer receipt。
 5. **跨平台验证。** CPU、GPU 和手机后端分别保留真实算术与精度记录。当前 x86-64 service profile 不能代替 ARM64、Adreno、Hexagon 或大矩阵训练后端的实测结果。

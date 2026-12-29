@@ -1,0 +1,148 @@
+{
+  "actual_test_stream_events": 1006848,
+  "all_methods_retained": true,
+  "device": "cpu",
+  "elapsed_seconds": 7.081588851000106,
+  "finished_utc": "2026-12-29T02:31:29.154047+00:00",
+  "freeze_sha256": "6b7187dd24f475f949425fd8608706a8b80ec24fc7028250edd8f6ee3328d37c",
+  "horizon_reuse_is_correlated": true,
+  "independent_base_episodes": 192,
+  "model_sha256": "501850f0df6a6f2a8fa16f3a296cfdd47c27bff34ed0571905397731d2e0bcd4",
+  "native_execution_claimed": false,
+  "numeric_state_bytes_per_episode": {
+    "direct_stem_float32": 1024,
+    "exact_hard_packed": 8,
+    "soft_float32_payload": 8,
+    "temporal_q24_i64": 16,
+    "window8_raw_float32": 1024,
+    "write_mean_int64_sum_and_count": 32
+  },
+  "numpy": "2.1.3",
+  "process_peak_rss_bytes": 505098240,
+  "python": "3.11.15",
+  "replay_manifests": [
+    "fresh_overwrite_schedule.manifest.json",
+    "fresh_dense_interference.manifest.json",
+    "fresh_marker_corruption_negative_control.manifest.json"
+  ],
+  "reports": [
+    {
+      "actual_events": 6528,
+      "bytes": 22595,
+      "gap": 37,
+      "path": "fresh_overwrite_schedule.gap37.json",
+      "profile": "fresh_overwrite_schedule",
+      "sha256": "b00567b0a39c8ad3ab4e57e025d07f6e1441e3eccb08fd3b574a21ff31c5afc1"
+    },
+    {
+      "actual_events": 20608,
+      "bytes": 22667,
+      "gap": 257,
+      "path": "fresh_overwrite_schedule.gap257.json",
+      "profile": "fresh_overwrite_schedule",
+      "sha256": "ffa92268afebb1623a6c461303abb26015646a067be8449129ce1484ca60c621"
+    },
+    {
+      "actual_events": 135296,
+      "bytes": 22733,
+      "gap": 2049,
+      "path": "fresh_overwrite_schedule.gap2049.json",
+      "profile": "fresh_overwrite_schedule",
+      "sha256": "7b00d5e7a280e3db2937a3ca77f9bf963ef15561bd353c37f8ab88b44c586575"
+    },
+    {
+      "actual_events": 528512,
+      "bytes": 22736,
+      "gap": 8193,
+      "path": "fresh_overwrite_schedule.gap8193.json",
+      "profile": "fresh_overwrite_schedule",
+      "sha256": "e9c8381c3450908119f13b4bd05330432a7db3fc508005266ae5c40b34026f71"
+    },
+    {
+      "actual_events": 22656,
+      "bytes": 22689,
+      "gap": 257,
+      "path": "fresh_dense_interference.gap257.json",
+      "profile": "fresh_dense_interference",
+      "sha256": "1b76d268efe220ac1a2410aa9ece6d30721b3e13930c62ab66a69d50d275d5f3"
+    },
+    {
+      "actual_events": 137344,
+      "bytes": 22806,
+      "gap": 2049,
+      "path": "fresh_dense_interference.gap2049.json",
+      "profile": "fresh_dense_interference",
+      "sha256": "a9b9eae723fb457bf8401cdc121b2ae278d833a52a80785046ba666ff14dfcc1"
+    },
+    {
+      "actual_events": 20608,
+      "bytes": 22748,
+      "gap": 257,
+      "path": "fresh_marker_corruption_negative_control.gap257.json",
+      "profile": "fresh_marker_corruption_negative_control",
+      "sha256": "8e3827114b07cba49610f5c5aff8f57d5a21b490bb22e15152228f6a9228bc96"
+    },
+    {
+      "actual_events": 135296,
+      "bytes": 22866,
+      "gap": 2049,
+      "path": "fresh_marker_corruption_negative_control.gap2049.json",
+      "profile": "fresh_marker_corruption_negative_control",
+      "sha256": "9de34b0603be58a5460f92a930ae926da615508087623e4bd3e5cd173dbbc5c2"
+    }
+  ],
+  "schema": "hepta.memory-hold.evaluation-complete.v1",
+  "source_consumer_receipt": {
+    "all_parameter_names_and_shapes_match_upstream": true,
+    "artifact_all_bytes_verified": true,
+    "assigned_scalars": 37212,
+    "buffers": 0,
+    "checkpoint": "/tmp/hepta-aliasing-consumer-8ppxmzjn/smoke",
+    "compiler_source_sha256": "3561face7e8c69e268644b49630a9be29f78e08be2c00c01da5627823ba7a562",
+    "consumer_source_sha256": "a8cc904e3520a1fffb47b15395ff68b2b6f5d1c5a0456cd61110fe530455a0db",
+    "counts": {
+      "buffer_scalars": 0,
+      "chunks": 32,
+      "materialized_scalars": 37212,
+      "nonzero_buffer_scalars": 0,
+      "nonzero_parameter_scalars": 36992,
+      "parameter_scalars": 37212,
+      "physical_bytes": 152944
+    },
+    "cpu_rng_unchanged": true,
+    "device": "cpu",
+    "dtype": "float32",
+    "formula_recomputed_on_load": false,
+    "gradients_enabled": false,
+    "manifest_sha256": "ef8f1fa4ee8c87f6479f57f08f81271e782bdd2e26fc94de5f8db245b3e601a5",
+    "model_forward_calls": 0,
+    "normalized_upstream_sha256": {
+      "config.py": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e",
+      "model.py": "ae37b71c544e7159ed83d7cf728e53e60badd4c351184ad3b82fc3fbbe52cb26"
+    },
+    "parameter_tensors": 32,
+    "preset": "smoke",
+    "provenance_limit": "Metadata/source checks are not authenticated proof of past CPU execution; retain the separate construction process receipt.",
+    "random_weight_values_created": false,
+    "schema": "hepta.hcsn.direct-stem.cpu-load-receipt.v1",
+    "source": {
+      "branch": "research/hcsn-rsi-stem-20261227-49878",
+      "commit": "143a05e75e0c2bc3bb2b7d23196316dff5968eb0",
+      "normalization": "config.py unchanged; model.py only removes the future annotations import",
+      "normalized_sha256": {
+        "config.py": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e",
+        "model.py": "ae37b71c544e7159ed83d7cf728e53e60badd4c351184ad3b82fc3fbbe52cb26"
+      },
+      "original_git_blobs": {
+        "config.py": "2d8cece354840fc1aa952d3d54ea67e97fe9d892",
+        "model.py": "978240b3aeb21d5bc2149ae051bc70ab84251bb5"
+      },
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "source_directory": "tools/hcsn/rsi_stem_20261227"
+    },
+    "torch_version": "2.5.1+cpu",
+    "unassigned_parameters": 0
+  },
+  "state_cost_limit": "Numeric state only; identity, validity objects, input batch and process costs are separate.",
+  "torch": "2.5.1+cpu"
+}
