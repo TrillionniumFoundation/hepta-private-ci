@@ -24,6 +24,33 @@ pub struct CellPartitionOwnerV1<K: CellKernelV1 = SparseConfig> {
 }
 
 impl<K: CellKernelV1> CellPartitionOwnerV1<K> {
+    /// Journal-only, all-or-nothing installation after validation of the exact
+    /// genesis frame. This is not a public arbitrary-checkpoint setter.
+    pub(crate) fn install_genesis(
+        &mut self,
+        checkpoints: &[K::Checkpoint],
+    ) -> Result<(), CellExecutionError> {
+        if checkpoints.len() != self.partitions.len() {
+            return Err(CellExecutionError::ScopeMismatch);
+        }
+        for partition in &self.partitions {
+            if partition.pending.is_some() {
+                return Err(CellExecutionError::InferencePending);
+            }
+            if partition.snapshot.revision != 0
+                || partition.snapshot.checkpoint.is_some()
+                || !partition.receipts.is_empty()
+            {
+                return Err(CellExecutionError::CommitConflict);
+            }
+        }
+        for (partition, checkpoint) in self.partitions.iter_mut().zip(checkpoints) {
+            partition.snapshot.checkpoint = Some(checkpoint.clone());
+            partition.snapshot.revision = 1;
+        }
+        Ok(())
+    }
+
     pub fn new(
         max_partitions: usize,
         max_receipts_per_partition: usize,
