@@ -9,9 +9,9 @@
 | ENG-03 | `hepta-intuition/fuzz` 缺少显式 Cargo owner | 补入已规范声明的 `intuition.policy`；不增加新 module | registry 识别该包，父 owner、独占根和实际 fuzz targets 一致 |
 | INT-01 | 主线缺少 typed/mixed Cell 核心整合 | 核心集成已闭合：25文件接通 sealed kernel、role、Temporal/mixed owner/journal；本轮348通过／0跳过，三个直接消费者全部目标编译通过 | 保留来源、冻结身份和 fix/fmt 差异；真实消费者安装归 INT-02，学习／历史查询覆盖归 LEARN-01，不扩张此项闭合范围 |
 | INT-02 | 普通宿主缺完整 provider／独立观测／学习 adapter 接线 | 已定位 objective 原材料、admission 到 native driver、独立 Observer 三处实际交接；见 INTEGRATION_PATH.md。原子 bootstrap 不补齐这些材料 | 普通请求完成 Decision→实际执行→独立 Outcome→Credit→候选→独立评价→采用／保持→下一次消费→跨进程冷恢复 |
-| LEARN-01 | 泛型执行不等于所有 Cell 的学习与后继采用已经泛型化 | 原 `propose_cell_update` 仍默认 Sparse；MEM/PRED 有各自专门研究入口 | 每种被接纳的 kernel 都有明确参数／状态迁移和 next-snapshot 合同；合法重复、撤销、漂移和重开可验 |
+| LEARN-01 | 泛型执行不等于所有 Cell 的学习与后继采用已经泛型化 | typed 历史读取子缺口已修复，363项回归及三个消费者编译通过；原 `propose_cell_update` 仍默认 Sparse，MEM/PRED 有各自专门研究入口 | 每种被接纳的 kernel 都有明确参数／状态迁移和 next-snapshot 合同；合法重复、撤销、漂移和重开可验 |
 | SCI-01 | 干细胞表征和七族语义能力 | 共享基座、HCSN 与七个数值头已有实现；coordinate probes 不等于通用语义能力 | 独立自然模态任务，统一信息与资源预算，强线性／树／序列模型及成熟 Agent 对照，保留失败与最差子组 |
-| SCI-02 | 深层局部信用与全局 NDU 的一致性 | 有资格受限的 eligibility／向量反馈、有限 law 和伴随结果 | 真实日志满足可见信息、支持域、延迟和梯度条件；说明估计偏差，正确路由优于打乱／标量／无学习对照 |
+| SCI-02 | 深层局部信用与全局 NDU 的一致性 | 有资格受限的 eligibility／向量反馈、有限 law 和伴随结果；新增一维周期有限控制的非线性 U/Z、单调 Bellman 证明及固定源 ROG 资格，已只读复核 | 真实日志满足可见信息、支持域、延迟和梯度条件；说明估计偏差，正确路由优于打乱／标量／无学习对照；有限数值 oracle 还须接到真实状态与 owner |
 | SCI-03 | 改进器本身的可识别收益 | REG125 特定外层不变；后续 GROW 开发程序确实改变拟合与动作，但预冻结 H 路线仍未改变程序，独立继承与强基线门未过；RESERVE 为揭示后开发 | 同父代、同信息、同完整预算下，在独立未来 episode 上改善后代净效用，并跨代复现；不能从单一旧反例推出全分支不变 |
 | NUM-01 | 长时间常数／短步长下 TemporalTrace V1 量化停滞 | **版本化工程修复已闭合**：V2 Q61完整状态、合法整数域和不溢出公式、统一误差证明、361项 Rust 回归及 Colab 独立数值实验；typed/role/mixed 真实重开通过 | 关闭范围是V2数值与持久化合同。V1语义保留；V2需显式采用，仍有微小量化死区和多个固定点，不等于严格收缩、闭环误差或RSI证明 |
 | PERF-01 | 原 16 路／4 秒端到端目标 | 保存的 REG96 候选均值约 9.318 秒、八批全部超门；REG130 只是新预注册 | 执行同二进制配对方案，计入空库构造、排队、持久提交、冷读和资源；原门限不变 |
