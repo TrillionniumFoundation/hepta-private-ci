@@ -1,0 +1,870 @@
+{
+  "actual_utc": "2026-12-29T20:14:24.438052+00:00",
+  "audit_scope": "Independent deterministic mathematical and schema reproduction; no training, model, native, RNG, natural-task sampling or production adoption.",
+  "case_families": 8,
+  "cases": {
+    "admission_guards": {
+      "fixture_status": "Deliberately synthetic schema cases; no real owner, provenance, measurements or model outcomes are asserted.",
+      "negative_cases": [
+        {
+          "case": "unknown_cost",
+          "error": "unknown cost is not zero",
+          "rejected": true
+        },
+        {
+          "case": "cost_above_cap",
+          "error": "cost exceeds predeclared support",
+          "rejected": true
+        },
+        {
+          "case": "parent_identity_changed",
+          "error": "parent identity mismatch",
+          "rejected": true
+        },
+        {
+          "case": "training_data_changed",
+          "error": "visible training data mismatch",
+          "rejected": true
+        },
+        {
+          "case": "missing_factorial_arm",
+          "error": "all four crossed arms are required",
+          "rejected": true
+        },
+        {
+          "case": "final_batch_reused",
+          "error": "final data reused without a separate uniform-valid method",
+          "rejected": true
+        },
+        {
+          "case": "changed_target_law",
+          "error": "changed target distribution",
+          "rejected": true
+        },
+        {
+          "case": "different_budget",
+          "error": "budget mismatch",
+          "rejected": true
+        },
+        {
+          "case": "repeated_improver_run",
+          "error": "one offspring run cannot be counted as independent improver repetitions",
+          "rejected": true
+        },
+        {
+          "case": "reused_run_from_other_arm",
+          "error": "one offspring run cannot be counted as independent improver repetitions",
+          "rejected": true
+        },
+        {
+          "case": "one_run_used_for_two_arms",
+          "error": "four crossed interventions require four distinct run identities",
+          "rejected": true
+        },
+        {
+          "case": "fixed_n_changed",
+          "error": "incomplete fixed experiment",
+          "rejected": true
+        }
+      ],
+      "reused_offspring_allowed_only_as_narrower_declared_scope": "fixed_offspring_tasks",
+      "valid_fixture_result": {
+        "adoption_authority": false,
+        "candidate_test_index": 1,
+        "contrasts": {
+          "interaction": {
+            "delta": {
+              "decimal_approximation": 0.025,
+              "denominator": "40",
+              "numerator": "1"
+            },
+            "lcb": {
+              "decimal_approximation": -7.682582330559366,
+              "denominator": "1208925819614629174706176",
+              "numerator": "-9287672140728349605473781"
+            },
+            "mean": {
+              "decimal_approximation": 0.0,
+              "denominator": "1",
+              "numerator": "0"
+            },
+            "minimum_effect": {
+              "decimal_approximation": 0.0,
+              "denominator": "1",
+              "numerator": "0"
+            },
+            "outward_radius": {
+              "decimal_approximation": 7.682582330559366,
+              "denominator": "1208925819614629174706176",
+              "numerator": "9287672140728349605473781"
+            },
+            "support": [
+              {
+                "decimal_approximation": -4.0,
+                "denominator": "1",
+                "numerator": "-4"
+              },
+              {
+                "decimal_approximation": 4.0,
+                "denominator": "1",
+                "numerator": "4"
+              }
+            ],
+            "supported_given_assumptions": false
+          }
+        },
+        "estimand_scope": "improver_episodes",
+        "external_obligations": [
+          "Identity fields and booleans do not authenticate owner, freeze order, independence or unseen data.",
+          "The existing owner/evaluator/ledger must establish these facts; this tool creates no provenance channel.",
+          "Global candidate numbering and error budget must not reset per generation, branch or outcome.",
+          "Completeness covers the declared measured cost objective; undeclared external costs remain outside the claim."
+        ],
+        "independent_units_declared": 2,
+        "rsi_established": false,
+        "schema": "hepta.improver-factorial.conditional-research-decision.v1"
+      }
+    },
+    "dependent_cluster_example": {
+      "correct_false_accept_probability": {
+        "decimal_approximation": 0.0,
+        "denominator": "1",
+        "numerator": "0"
+      },
+      "correct_one_cluster_radius": {
+        "decimal_approximation": 2.4477468306808166,
+        "denominator": "1208925819614629174706176",
+        "numerator": "2959144343489917085347399"
+      },
+      "incorrect_64_unit_radius": {
+        "decimal_approximation": 0.30596835383510207,
+        "denominator": "1208925819614629174706176",
+        "numerator": "369893042936239635668425"
+      },
+      "incorrect_false_accept_probability": {
+        "decimal_approximation": 0.5,
+        "denominator": "2",
+        "numerator": "1"
+      },
+      "law": "One fair sign X; all 64 measurements equal X. There is one independent cluster.",
+      "meaning": "Many questions for one stochastic offspring do not repeat the improver randomness."
+    },
+    "drift_and_finite_pool": {
+      "distribution_drift": {
+        "TV": {
+          "decimal_approximation": 1.0,
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "difference_on_two_tasks": [
+          1,
+          -1
+        ],
+        "exact_shift": {
+          "decimal_approximation": 2.0,
+          "denominator": "1",
+          "numerator": "2"
+        },
+        "future_law": [
+          "0",
+          "1"
+        ],
+        "future_mean": {
+          "decimal_approximation": -1.0,
+          "denominator": "1",
+          "numerator": "-1"
+        },
+        "known_TV_correction": "LCB_future >= LCB_source - contrast_width * TV",
+        "source_law": [
+          "1",
+          "0"
+        ],
+        "source_mean": {
+          "decimal_approximation": 1.0,
+          "denominator": "1",
+          "numerator": "1"
+        }
+      },
+      "finite_pool_REG129_scope": {
+        "B_size": 1,
+        "C_size": 1,
+        "covariance": {
+          "decimal_approximation": 0.5,
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "expected_selected_C_gain": {
+          "decimal_approximation": -0.5,
+          "denominator": "2",
+          "numerator": "-1"
+        },
+        "fresh_independent_C_expected_selected_gain": {
+          "decimal_approximation": 0.0,
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "not_a_rerun": "This two-atom proof example is distinct from the already-seen 6720-record REG129 diagnosis.",
+        "population_differences": [
+          -1,
+          1
+        ],
+        "rows": [
+          {
+            "B_difference": -1,
+            "C_difference": 1,
+            "selected": 0
+          },
+          {
+            "B_difference": 1,
+            "C_difference": -1,
+            "selected": 1
+          }
+        ]
+      }
+    },
+    "factorial_examples": {
+      "corner_checks": 96,
+      "linear_ranges": [
+        {
+          "corner_checks": 16,
+          "name": "improver_at_parent0",
+          "support": [
+            {
+              "decimal_approximation": -1.0,
+              "denominator": "1",
+              "numerator": "-1"
+            },
+            {
+              "decimal_approximation": 1.0,
+              "denominator": "1",
+              "numerator": "1"
+            }
+          ]
+        },
+        {
+          "corner_checks": 16,
+          "name": "improver_at_parent1",
+          "support": [
+            {
+              "decimal_approximation": -1.0,
+              "denominator": "1",
+              "numerator": "-1"
+            },
+            {
+              "decimal_approximation": 1.0,
+              "denominator": "1",
+              "numerator": "1"
+            }
+          ]
+        },
+        {
+          "corner_checks": 16,
+          "name": "parent_at_improver0",
+          "support": [
+            {
+              "decimal_approximation": -1.0,
+              "denominator": "1",
+              "numerator": "-1"
+            },
+            {
+              "decimal_approximation": 1.0,
+              "denominator": "1",
+              "numerator": "1"
+            }
+          ]
+        },
+        {
+          "corner_checks": 16,
+          "name": "parent_at_improver1",
+          "support": [
+            {
+              "decimal_approximation": -1.0,
+              "denominator": "1",
+              "numerator": "-1"
+            },
+            {
+              "decimal_approximation": 1.0,
+              "denominator": "1",
+              "numerator": "1"
+            }
+          ]
+        },
+        {
+          "corner_checks": 16,
+          "name": "interaction",
+          "support": [
+            {
+              "decimal_approximation": -2.0,
+              "denominator": "1",
+              "numerator": "-2"
+            },
+            {
+              "decimal_approximation": 2.0,
+              "denominator": "1",
+              "numerator": "2"
+            }
+          ]
+        },
+        {
+          "corner_checks": 16,
+          "name": "diagonal",
+          "support": [
+            {
+              "decimal_approximation": -1.0,
+              "denominator": "1",
+              "numerator": "-1"
+            },
+            {
+              "decimal_approximation": 1.0,
+              "denominator": "1",
+              "numerator": "1"
+            }
+          ]
+        }
+      ],
+      "worlds": [
+        {
+          "arm_order": [
+            "00",
+            "01",
+            "10",
+            "11"
+          ],
+          "case": "beneficial",
+          "contrasts": {
+            "diagonal": {
+              "decimal_approximation": 0.5,
+              "denominator": "2",
+              "numerator": "1"
+            },
+            "improver_at_parent0": {
+              "decimal_approximation": 0.25,
+              "denominator": "4",
+              "numerator": "1"
+            },
+            "improver_at_parent1": {
+              "decimal_approximation": 0.25,
+              "denominator": "4",
+              "numerator": "1"
+            },
+            "interaction": {
+              "decimal_approximation": 0.0,
+              "denominator": "1",
+              "numerator": "0"
+            },
+            "parent_at_improver0": {
+              "decimal_approximation": 0.25,
+              "denominator": "4",
+              "numerator": "1"
+            },
+            "parent_at_improver1": {
+              "decimal_approximation": 0.25,
+              "denominator": "4",
+              "numerator": "1"
+            }
+          },
+          "utilities": [
+            {
+              "decimal_approximation": 0.25,
+              "denominator": "4",
+              "numerator": "1"
+            },
+            {
+              "decimal_approximation": 0.5,
+              "denominator": "2",
+              "numerator": "1"
+            },
+            {
+              "decimal_approximation": 0.5,
+              "denominator": "2",
+              "numerator": "1"
+            },
+            {
+              "decimal_approximation": 0.75,
+              "denominator": "4",
+              "numerator": "3"
+            }
+          ]
+        },
+        {
+          "arm_order": [
+            "00",
+            "01",
+            "10",
+            "11"
+          ],
+          "case": "harmful_same_diagonal",
+          "contrasts": {
+            "diagonal": {
+              "decimal_approximation": 0.5,
+              "denominator": "2",
+              "numerator": "1"
+            },
+            "improver_at_parent0": {
+              "decimal_approximation": -0.25,
+              "denominator": "4",
+              "numerator": "-1"
+            },
+            "improver_at_parent1": {
+              "decimal_approximation": -0.25,
+              "denominator": "4",
+              "numerator": "-1"
+            },
+            "interaction": {
+              "decimal_approximation": 0.0,
+              "denominator": "1",
+              "numerator": "0"
+            },
+            "parent_at_improver0": {
+              "decimal_approximation": 0.75,
+              "denominator": "4",
+              "numerator": "3"
+            },
+            "parent_at_improver1": {
+              "decimal_approximation": 0.75,
+              "denominator": "4",
+              "numerator": "3"
+            }
+          },
+          "utilities": [
+            {
+              "decimal_approximation": 0.25,
+              "denominator": "4",
+              "numerator": "1"
+            },
+            {
+              "decimal_approximation": 0.0,
+              "denominator": "1",
+              "numerator": "0"
+            },
+            {
+              "decimal_approximation": 1.0,
+              "denominator": "1",
+              "numerator": "1"
+            },
+            {
+              "decimal_approximation": 0.75,
+              "denominator": "4",
+              "numerator": "3"
+            }
+          ]
+        },
+        {
+          "arm_order": [
+            "00",
+            "01",
+            "10",
+            "11"
+          ],
+          "case": "positive_interaction_both_harmful",
+          "contrasts": {
+            "diagonal": {
+              "decimal_approximation": -0.25,
+              "denominator": "4",
+              "numerator": "-1"
+            },
+            "improver_at_parent0": {
+              "decimal_approximation": -0.5,
+              "denominator": "2",
+              "numerator": "-1"
+            },
+            "improver_at_parent1": {
+              "decimal_approximation": -0.25,
+              "denominator": "4",
+              "numerator": "-1"
+            },
+            "interaction": {
+              "decimal_approximation": 0.25,
+              "denominator": "4",
+              "numerator": "1"
+            },
+            "parent_at_improver0": {
+              "decimal_approximation": 0.0,
+              "denominator": "1",
+              "numerator": "0"
+            },
+            "parent_at_improver1": {
+              "decimal_approximation": 0.25,
+              "denominator": "4",
+              "numerator": "1"
+            }
+          },
+          "utilities": [
+            {
+              "decimal_approximation": 0.75,
+              "denominator": "4",
+              "numerator": "3"
+            },
+            {
+              "decimal_approximation": 0.25,
+              "denominator": "4",
+              "numerator": "1"
+            },
+            {
+              "decimal_approximation": 0.75,
+              "denominator": "4",
+              "numerator": "3"
+            },
+            {
+              "decimal_approximation": 0.5,
+              "denominator": "2",
+              "numerator": "1"
+            }
+          ]
+        }
+      ]
+    },
+    "interaction_range_example": {
+      "allocated_delta": "1/20",
+      "correct_width_four": {
+        "accepted_sequences": 1,
+        "all_sequences": 256,
+        "false_accept_probability": {
+          "decimal_approximation": 0.00390625,
+          "denominator": "256",
+          "numerator": "1"
+        },
+        "radius": {
+          "decimal_approximation": 1.7308183826022854,
+          "denominator": "1208925819614629174706176",
+          "numerator": "2092431031791534627799707"
+        },
+        "rows": [
+          {
+            "accept": false,
+            "mean": {
+              "decimal_approximation": -2.0,
+              "denominator": "1",
+              "numerator": "-2"
+            },
+            "multiplicity": 1,
+            "positive_blocks": 0
+          },
+          {
+            "accept": false,
+            "mean": {
+              "decimal_approximation": -1.5,
+              "denominator": "2",
+              "numerator": "-3"
+            },
+            "multiplicity": 8,
+            "positive_blocks": 1
+          },
+          {
+            "accept": false,
+            "mean": {
+              "decimal_approximation": -1.0,
+              "denominator": "1",
+              "numerator": "-1"
+            },
+            "multiplicity": 28,
+            "positive_blocks": 2
+          },
+          {
+            "accept": false,
+            "mean": {
+              "decimal_approximation": -0.5,
+              "denominator": "2",
+              "numerator": "-1"
+            },
+            "multiplicity": 56,
+            "positive_blocks": 3
+          },
+          {
+            "accept": false,
+            "mean": {
+              "decimal_approximation": 0.0,
+              "denominator": "1",
+              "numerator": "0"
+            },
+            "multiplicity": 70,
+            "positive_blocks": 4
+          },
+          {
+            "accept": false,
+            "mean": {
+              "decimal_approximation": 0.5,
+              "denominator": "2",
+              "numerator": "1"
+            },
+            "multiplicity": 56,
+            "positive_blocks": 5
+          },
+          {
+            "accept": false,
+            "mean": {
+              "decimal_approximation": 1.0,
+              "denominator": "1",
+              "numerator": "1"
+            },
+            "multiplicity": 28,
+            "positive_blocks": 6
+          },
+          {
+            "accept": false,
+            "mean": {
+              "decimal_approximation": 1.5,
+              "denominator": "2",
+              "numerator": "3"
+            },
+            "multiplicity": 8,
+            "positive_blocks": 7
+          },
+          {
+            "accept": true,
+            "mean": {
+              "decimal_approximation": 2.0,
+              "denominator": "1",
+              "numerator": "2"
+            },
+            "multiplicity": 1,
+            "positive_blocks": 8
+          }
+        ]
+      },
+      "iid_block_law": [
+        {
+          "arms_00_01_10_11": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "probability": "1/2"
+        },
+        {
+          "arms_00_01_10_11": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "probability": "1/2"
+        }
+      ],
+      "implementation_rejects_incorrect_declared_range": true,
+      "incorrect_width_two": {
+        "accepted_sequences": 37,
+        "all_sequences": 256,
+        "false_accept_probability": {
+          "decimal_approximation": 0.14453125,
+          "denominator": "256",
+          "numerator": "37"
+        },
+        "radius": {
+          "decimal_approximation": 0.8654091913011427,
+          "denominator": "604462909807314587353088",
+          "numerator": "523107757947883656949927"
+        },
+        "rows": [
+          {
+            "accept": false,
+            "mean": {
+              "decimal_approximation": -2.0,
+              "denominator": "1",
+              "numerator": "-2"
+            },
+            "multiplicity": 1,
+            "positive_blocks": 0
+          },
+          {
+            "accept": false,
+            "mean": {
+              "decimal_approximation": -1.5,
+              "denominator": "2",
+              "numerator": "-3"
+            },
+            "multiplicity": 8,
+            "positive_blocks": 1
+          },
+          {
+            "accept": false,
+            "mean": {
+              "decimal_approximation": -1.0,
+              "denominator": "1",
+              "numerator": "-1"
+            },
+            "multiplicity": 28,
+            "positive_blocks": 2
+          },
+          {
+            "accept": false,
+            "mean": {
+              "decimal_approximation": -0.5,
+              "denominator": "2",
+              "numerator": "-1"
+            },
+            "multiplicity": 56,
+            "positive_blocks": 3
+          },
+          {
+            "accept": false,
+            "mean": {
+              "decimal_approximation": 0.0,
+              "denominator": "1",
+              "numerator": "0"
+            },
+            "multiplicity": 70,
+            "positive_blocks": 4
+          },
+          {
+            "accept": false,
+            "mean": {
+              "decimal_approximation": 0.5,
+              "denominator": "2",
+              "numerator": "1"
+            },
+            "multiplicity": 56,
+            "positive_blocks": 5
+          },
+          {
+            "accept": true,
+            "mean": {
+              "decimal_approximation": 1.0,
+              "denominator": "1",
+              "numerator": "1"
+            },
+            "multiplicity": 28,
+            "positive_blocks": 6
+          },
+          {
+            "accept": true,
+            "mean": {
+              "decimal_approximation": 1.5,
+              "denominator": "2",
+              "numerator": "3"
+            },
+            "multiplicity": 8,
+            "positive_blocks": 7
+          },
+          {
+            "accept": true,
+            "mean": {
+              "decimal_approximation": 2.0,
+              "denominator": "1",
+              "numerator": "2"
+            },
+            "multiplicity": 1,
+            "positive_blocks": 8
+          }
+        ]
+      },
+      "mean_interaction": "0",
+      "scope": "Existing theorem is correct on [-1,1]; this counterexample violates that premise by using a raw factorial interaction."
+    },
+    "multiple_candidate_example": {
+      "blocks_per_candidate": 8,
+      "divided_delta_family_false_accept_probability": {
+        "decimal_approximation": 0.0,
+        "denominator": "1",
+        "numerator": "0"
+      },
+      "first_100_alpha_spend_sum": {
+        "decimal_approximation": 0.04950495049504951,
+        "denominator": "101",
+        "numerator": "5"
+      },
+      "individual_false_accept_probability": {
+        "decimal_approximation": 0.00390625,
+        "denominator": "256",
+        "numerator": "1"
+      },
+      "predeclared_independent_candidates": 20,
+      "reusing_delta_family_false_accept_probability": {
+        "decimal_approximation": 0.07529266527287212,
+        "denominator": "1461501637330902918203684832716283019655932542976",
+        "numerator": "110040353575310231013998493888577540987719652351"
+      },
+      "status": "Necessity check of a condition already stated correctly in the existing report."
+    },
+    "predictable_example": {
+      "checked_prefix_nodes": 255,
+      "conditional_means": "zero at all nodes",
+      "law": "Independent fair innovations; amplitude is 1 or 1/2 according to the preceding sign history.",
+      "not_iid": true,
+      "scope": "A bounded predictable conditional-mean theorem can cover this law; it does not identify an arbitrary future task law."
+    },
+    "reused_data_example": {
+      "construction": "After seeing final point IDs, candidate rewards one on that seen set and zero elsewhere; parent reward is always 1/2.",
+      "false_accept_probability": {
+        "decimal_approximation": 1.0,
+        "denominator": "1",
+        "numerator": "1"
+      },
+      "final_points_inspected": 64,
+      "future_uniform_gain_upper_bound": {
+        "decimal_approximation": -0.4375,
+        "denominator": "16",
+        "numerator": "-7"
+      },
+      "naively_applied_radius": {
+        "decimal_approximation": 0.30596835383510207,
+        "denominator": "1208925819614629174706176",
+        "numerator": "369893042936239635668425"
+      },
+      "not_claimed": "This does not invalidate a separately established uniform confidence event over a whole predeclared policy class.",
+      "observed_gain_for_every_possible_final_sample": {
+        "decimal_approximation": 0.5,
+        "denominator": "2",
+        "numerator": "1"
+      },
+      "population": 1024,
+      "proof": "Every inspected point is memorized; the seen set has at most 64 of 1024 points, even with duplicates."
+    }
+  },
+  "conditional_nodes": 255,
+  "elapsed_seconds": 0.27212656299525406,
+  "linear_corner_checks": 96,
+  "metric_bias_check": {
+    "candidate_atom_probabilities": [
+      "1/2",
+      "1/2"
+    ],
+    "candidate_cost_atoms": [
+      "0",
+      "1"
+    ],
+    "candidate_exponential_moment_lower": {
+      "denominator": "3",
+      "numerator": "11"
+    },
+    "eta": 2,
+    "exp2_lower": {
+      "denominator": "3",
+      "numerator": "19"
+    },
+    "exp_6over5_upper": {
+      "denominator": "3125",
+      "numerator": "10376"
+    },
+    "inner_samples": 1,
+    "model_calls": 0,
+    "native_calls": 0,
+    "new_scientific_task_samples": 0,
+    "ok": true,
+    "parent_constant_cost": "3/5",
+    "reported_expected_parent_minus_candidate_root_cost": {
+      "denominator": "10",
+      "numerator": "1"
+    },
+    "rng_calls": 0,
+    "schema": "hepta.improver-identifiability.metric-bias-check.v1",
+    "scope": "Finite mathematical construction after reading the newly published training entry; no change to the earlier frozen calculation.",
+    "source_sha256": "125c6c7d3ec9948e01124f0344fcbc93b4da0413fbc5d270b60029f641ec008e",
+    "training_steps": 0,
+    "true_parent_minus_candidate_root_cost_is_strictly_negative": true
+  },
+  "negative_schema_cases": 12,
+  "rsi_established": false,
+  "same_request_explanation": "Consumer is deliberately stateless; the existing owner/ledger must make the global index and final-batch use persistent and transactional. This is not evidence that its conditional arithmetic is wrong.",
+  "same_request_second_call_same_result": true,
+  "source_commit": "4c70ce172c273b4acd582653c9253a76ae28609f",
+  "source_sha256": {
+    "PROTOCOL.md": "ea4824b955a50ff4d963252e57f6bb14b3220ca1c52c484344e135833c975272",
+    "THEORY.md": "381c9ba77b7907dd7807a31f05fb15d13954a61a96a9b86bf84a658dc0789168",
+    "VALIDITY_ADDENDUM.md": "acb59107685f98657725d436651d3be441159bd84f76c8b5abcfb039360f9cbc",
+    "admission.py": "a2f1713527bcbd5d2b5f322d46bdd084c7619850533c88dc0076ed03803f6f49",
+    "counterexamples.py": "b9c43e116801f1a0d39e7a364e65b51728ce38479e3b129bd4d4644c55d511bc",
+    "metric_bias_check.py": "125c6c7d3ec9948e01124f0344fcbc93b4da0413fbc5d270b60029f641ec008e"
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "schema": "hepta.cell.colab-validation.receipt.v1",
+  "provider": "colab",
+  "request_id": "cell-rsi-native-1596-v1",
+  "adapter_job_id": "2e814bb3-eec7-4e8b-9702-12fca9f50616",
+  "router_version": "0.1.11-private-owned-encoder-v1+adoption-v1",
+  "state": "COLLECTED",
+  "created_at": "2026-12-29T20:14:36.093047+00:00",
+  "updated_at": "2026-12-29T20:22:36.956618+00:00",
+  "source_sha256": "67320c9dfa5039bdcd8462107006561c1b5f39d0fc1ede0945a456a62fafe21c",
+  "resource_profile": "public-ml-600s-work1g-art32m-v1",
+  "resource_contract": {
+    "limits": {
+      "max_artifact_bytes": 33554432,
+      "max_output_bytes": 8388608,
+      "max_wall_seconds": 600,
+      "max_work_file_bytes": 1073741824
+    },
+    "name": "public-ml-600s-work1g-art32m-v1",
+    "schema": "hepta-colab-resource-v2",
+    "sha256": "ae67f2071ef73784efbfd9ffdff3e5a8c36cdbcda4095247412ae3c14525d1cc"
+  },
+  "timeout_seconds": 300,
+  "actual_spec": {
+    "accelerator": "NONE",
+    "shape": "STANDARD",
+    "variant": "DEFAULT"
+  },
+  "artifact_manifest": {
+    "rsi_native_graph_1596.zip": {
+      "sha256": "4aa0780fdfe6b75ac32b38dbd23bb38be62a75fa2db4d9c76abfd8150c8f586d",
+      "size": 417631
+    },
+    "stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "stdout": {
+      "sha256": "ccb20fe1a35e49fd070def8075e4f070028fd0a84c7e088eb7a2863ff52c7199",
+      "size": 732
+    }
+  },
+  "compute_succeeded": true,
+  "provider_terminal_state": "succeeded",
+  "submit_attempts": 1,
+  "cloud_execution_stopped": true,
+  "release_phase": "released",
+  "effects": {
+    "allocate": {
+      "at": "2026-12-29T20:15:38.388556+00:00",
+      "status": "confirmed"
+    },
+    "bind": {
+      "at": "2026-12-29T20:15:49.210620+00:00",
+      "status": "confirmed"
+    },
+    "release": {
+      "at": "2026-12-29T20:22:30.040015+00:00",
+      "status": "confirmed"
+    },
+    "run": {
+      "at": "2026-12-29T20:16:00.493355+00:00",
+      "status": "confirmed"
+    },
+    "submit_local": {
+      "at": "2026-12-29T20:15:59.278135+00:00",
+      "status": "confirmed"
+    }
+  },
+  "events": [
+    {
+      "at": "2026-12-29T20:14:36.093060+00:00",
+      "event": "planned"
+    },
+    {
+      "at": "2026-12-29T20:15:35.102403+00:00",
+      "event": "execution_claimed"
+    },
+    {
+      "at": "2026-12-29T20:15:38.388583+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "allocate"
+    },
+    {
+      "at": "2026-12-29T20:15:49.207063+00:00",
+      "event": "effect_response_received",
+      "stage": "allocate"
+    },
+    {
+      "at": "2026-12-29T20:15:49.210632+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "bind"
+    },
+    {
+      "at": "2026-12-29T20:15:59.274209+00:00",
+      "event": "effect_response_received",
+      "stage": "bind"
+    },
+    {
+      "at": "2026-12-29T20:15:59.278142+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "submit_local"
+    },
+    {
+      "at": "2026-12-29T20:16:00.486864+00:00",
+      "event": "effect_response_received",
+      "stage": "submit_local"
+    },
+    {
+      "at": "2026-12-29T20:16:00.491147+00:00",
+      "event": "adapter_job_bound"
+    },
+    {
+      "at": "2026-12-29T20:16:00.493363+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "run"
+    },
+    {
+      "at": "2026-12-29T20:16:21.902773+00:00",
+      "event": "effect_response_received",
+      "stage": "run"
+    },
+    {
+      "at": "2026-12-29T20:16:26.026823+00:00",
+      "event": "observed_original_binding"
+    },
+    {
+      "at": "2026-12-29T20:22:27.623120+00:00",
+      "event": "observed_original_binding"
+    },
+    {
+      "at": "2026-12-29T20:22:30.036154+00:00",
+      "event": "artifacts_verified_and_retained"
+    },
+    {
+      "at": "2026-12-29T20:22:30.040026+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "release"
+    },
+    {
+      "at": "2026-12-29T20:22:36.952557+00:00",
+      "event": "effect_response_received",
+      "stage": "release"
+    },
+    {
+      "at": "2026-12-29T20:22:36.956627+00:00",
+      "event": "complete_and_resources_reconciled"
+    }
+  ],
+  "sanitization": "Account identifiers and infrastructure connection details omitted; task IDs, hashes, lifecycle and resource limits retained."
+}

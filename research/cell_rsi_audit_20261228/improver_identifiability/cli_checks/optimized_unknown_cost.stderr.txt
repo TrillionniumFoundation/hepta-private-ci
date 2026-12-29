@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/6b832395c6d8/native_memory_refinement_work/research/cell_rsi_audit_20261228/improver_identifiability/admission.py", line 214, in <module>
+    result = evaluate_family(json.loads(args.input.read_text()))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/6b832395c6d8/native_memory_refinement_work/research/cell_rsi_audit_20261228/improver_identifiability/admission.py", line 186, in evaluate_family
+    arm_values.append(measured_utility(arm, request['utility_spec']))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/6b832395c6d8/native_memory_refinement_work/research/cell_rsi_audit_20261228/improver_identifiability/admission.py", line 128, in measured_utility
+    need(observed['status'] == 'measured', 'unknown cost is not zero')
+  File "/workspace/scratch/6b832395c6d8/native_memory_refinement_work/research/cell_rsi_audit_20261228/improver_identifiability/admission.py", line 28, in need
+    raise ValueError(message)
+ValueError: unknown cost is not zero

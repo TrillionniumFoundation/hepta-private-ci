@@ -1,0 +1,23 @@
+{
+  "command": [
+    "python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tools/hcsn/improver_identifiability",
+    "-p",
+    "test_*.py"
+  ],
+  "returncode": 0,
+  "stdout": "{\"case\": \"real_fsize_limit\", \"returncode\": 73, \"kernel_error\": {\"errno\": 27, \"fsize\": [128, 128], \"core\": [0, 0]}, \"final_exists\": false, \"remaining_files\": []}\n",
+  "stderr": ".......\n----------------------------------------------------------------------\nRan 7 tests in 3.903s\n\nOK\n",
+  "actual_utc": "2026-12-29T20:26:11.374638+00:00",
+  "elapsed_seconds": 4.489971915987553,
+  "source_sha256": {
+    "evaluate.py": "f4484b5721ce0c475c6a7f73457255a94e5238e8992e9c9432d0535442b7e410",
+    "test_evaluate.py": "349064b776b777e0863fe9a3a05ad7ee8f91d60c21e35daf4893d2b6afb2d84c"
+  },
+  "scope": "Current atomic-result publication integration tests; a Unix child enforces an actual 128-byte file-size limit and disables core dumps. No model, native, RNG, training or natural-task samples; historical frozen package is unchanged."
+}

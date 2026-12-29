@@ -1,0 +1,41 @@
+{
+  "schema": "hepta.native-cell-graph.cloud-execution.v1",
+  "source_payload_sha256": "5a97b7420181e51114efdf4a3717e0198ebecd0b7b821e809115c078512534bc",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "commands": [
+    {
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools/hcsn/cell_graph_20261229",
+        "-p",
+        "test_native_fixed_gain.py",
+        "-v"
+      ],
+      "returncode": 0,
+      "wall_ns": "2943939165",
+      "stdout_bytes": 0,
+      "stderr_bytes": 1414
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "tools/hcsn/cell_graph_20261229/qualify_native.py",
+        "--output",
+        "result/graphs"
+      ],
+      "returncode": 0,
+      "wall_ns": "5107099436",
+      "stdout_bytes": 1283,
+      "stderr_bytes": 0
+    }
+  ],
+  "all_commands_passed": true,
+  "rsi_established": false
+}

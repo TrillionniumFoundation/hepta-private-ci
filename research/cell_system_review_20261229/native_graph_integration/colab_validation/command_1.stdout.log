@@ -1,0 +1,38 @@
+{
+  "schema": "hepta.cell.native-asynchronous-gain-qualification.v1",
+  "runs": 32,
+  "transitions": 13440,
+  "coordinate_updates": 53760,
+  "native_calls": 53760,
+  "all_complete_traces_equal_reference": true,
+  "all_bounds_checked": true,
+  "common_contraction": "3/4",
+  "normalized_disturbance_bound": "9",
+  "steady_radius": "36",
+  "environment": {
+    "system": "Linux",
+    "machine": "x86_64",
+    "python": "3.13.18",
+    "libc": [
+      "glibc",
+      "2.39"
+    ]
+  },
+  "costs": {
+    "identity_check_and_load_ns": "2999974",
+    "reference_generation_ns": "1544693689",
+    "native_graph_ns": "617132783",
+    "trace_comparison_and_bound_ns": "1539692370",
+    "trace_serialization_write_ns": "1269323042",
+    "wall_ns_through_traces_and_cleanup": "4986546611",
+    "external_model_and_discovery_cost": null,
+    "full_research_cost_complete": false,
+    "note": "Stage times are nested inside total wall; graph time includes Python scheduling/FFI. No speedup comparison."
+  },
+  "scope": "HIA numerical updates in a Python-scheduled synthetic seven-coordinate comparison graph",
+  "native_execution": true,
+  "whole_graph_scheduling_native": false,
+  "production_seven_role_network": false,
+  "rsi_improvement_established": false,
+  "new_lowering_proof_run": false
+}

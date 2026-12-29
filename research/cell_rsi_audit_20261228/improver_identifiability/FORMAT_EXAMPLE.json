@@ -1,0 +1,173 @@
+{
+  "alpha": "1/20",
+  "assumptions": {
+    "all_arms_frozen_before_final_feedback": true,
+    "declared_cost_scope_complete": true,
+    "isolated_forks_without_cross_arm_state": true,
+    "sampling": "fresh_conditionally_iid_clusters"
+  },
+  "blocks": [
+    {
+      "arms": {
+        "00": {
+          "child_frozen_id": "synthetic-child-0-00",
+          "costs": {
+            "declared_cost": {
+              "status": "measured",
+              "value": "1/4"
+            }
+          },
+          "improvement_run_id": "synthetic-run-0-00",
+          "improver_id": "synthetic-improver0",
+          "parent_id": "synthetic-parent0",
+          "quality": "1/2",
+          "training_data_id": "synthetic-train-0"
+        },
+        "01": {
+          "child_frozen_id": "synthetic-child-0-01",
+          "costs": {
+            "declared_cost": {
+              "status": "measured",
+              "value": "1/4"
+            }
+          },
+          "improvement_run_id": "synthetic-run-0-01",
+          "improver_id": "synthetic-improver1",
+          "parent_id": "synthetic-parent0",
+          "quality": "1/2",
+          "training_data_id": "synthetic-train-0"
+        },
+        "10": {
+          "child_frozen_id": "synthetic-child-0-10",
+          "costs": {
+            "declared_cost": {
+              "status": "measured",
+              "value": "1/4"
+            }
+          },
+          "improvement_run_id": "synthetic-run-0-10",
+          "improver_id": "synthetic-improver0",
+          "parent_id": "synthetic-parent1",
+          "quality": "1/2",
+          "training_data_id": "synthetic-train-0"
+        },
+        "11": {
+          "child_frozen_id": "synthetic-child-0-11",
+          "costs": {
+            "declared_cost": {
+              "status": "measured",
+              "value": "1/4"
+            }
+          },
+          "improvement_run_id": "synthetic-run-0-11",
+          "improver_id": "synthetic-improver1",
+          "parent_id": "synthetic-parent1",
+          "quality": "1/2",
+          "training_data_id": "synthetic-train-0"
+        }
+      },
+      "evaluation_batch_id": "synthetic-final-0",
+      "evaluation_law_id": "synthetic-law",
+      "id": "synthetic-block-0",
+      "training_budget_id": "synthetic-budget",
+      "training_data_id": "synthetic-train-0"
+    },
+    {
+      "arms": {
+        "00": {
+          "child_frozen_id": "synthetic-child-1-00",
+          "costs": {
+            "declared_cost": {
+              "status": "measured",
+              "value": "1/4"
+            }
+          },
+          "improvement_run_id": "synthetic-run-1-00",
+          "improver_id": "synthetic-improver0",
+          "parent_id": "synthetic-parent0",
+          "quality": "1/2",
+          "training_data_id": "synthetic-train-1"
+        },
+        "01": {
+          "child_frozen_id": "synthetic-child-1-01",
+          "costs": {
+            "declared_cost": {
+              "status": "measured",
+              "value": "1/4"
+            }
+          },
+          "improvement_run_id": "synthetic-run-1-01",
+          "improver_id": "synthetic-improver1",
+          "parent_id": "synthetic-parent0",
+          "quality": "1/2",
+          "training_data_id": "synthetic-train-1"
+        },
+        "10": {
+          "child_frozen_id": "synthetic-child-1-10",
+          "costs": {
+            "declared_cost": {
+              "status": "measured",
+              "value": "1/4"
+            }
+          },
+          "improvement_run_id": "synthetic-run-1-10",
+          "improver_id": "synthetic-improver0",
+          "parent_id": "synthetic-parent1",
+          "quality": "1/2",
+          "training_data_id": "synthetic-train-1"
+        },
+        "11": {
+          "child_frozen_id": "synthetic-child-1-11",
+          "costs": {
+            "declared_cost": {
+              "status": "measured",
+              "value": "1/4"
+            }
+          },
+          "improvement_run_id": "synthetic-run-1-11",
+          "improver_id": "synthetic-improver1",
+          "parent_id": "synthetic-parent1",
+          "quality": "1/2",
+          "training_data_id": "synthetic-train-1"
+        }
+      },
+      "evaluation_batch_id": "synthetic-final-1",
+      "evaluation_law_id": "synthetic-law",
+      "id": "synthetic-block-1",
+      "training_budget_id": "synthetic-budget",
+      "training_data_id": "synthetic-train-1"
+    }
+  ],
+  "candidate_test_index": 1,
+  "contrasts": {
+    "interaction": {
+      "alpha_weight": "1",
+      "minimum_effect": "0"
+    }
+  },
+  "estimand_scope": "improver_episodes",
+  "evaluation_law_id": "synthetic-law",
+  "fixed_blocks": 2,
+  "fixture_status": "Synthetic schema-only input, not actual experiments, owner identities, measurements or provenance.",
+  "improver_ids": [
+    "synthetic-improver0",
+    "synthetic-improver1"
+  ],
+  "parent_ids": [
+    "synthetic-parent0",
+    "synthetic-parent1"
+  ],
+  "previously_used_final_batches": [],
+  "schema": "hepta.improver-factorial.fixed-family.v1",
+  "training_budget_id": "synthetic-budget",
+  "utility_spec": {
+    "costs": {
+      "declared_cost": {
+        "cap": "1",
+        "weight": "1"
+      }
+    },
+    "quality_lower": "0",
+    "quality_upper": "1"
+  }
+}

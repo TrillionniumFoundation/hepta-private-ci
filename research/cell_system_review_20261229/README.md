@@ -1,5 +1,23 @@
 # Hepta Cell 系统与 RSI：2026-12-29 源码审计及集成交付
 
+## 2026-12-29 后续增量：当前源码、原生图与改进器入口
+
+最新固定源码审计见 [CURRENT_SOURCE_AUDIT_ZH.md](CURRENT_SOURCE_AUDIT_ZH.md)，
+本次实际代码、Colab 结果和剩余阻断见
+[native_graph_integration/README.md](native_graph_integration/README.md)。
+当前基线已具备泛型 typed update、完整精度 V2 split 和 durable parent fence；
+下文早期阶段的 blocker 与测试数字保留其原执行身份，不能当成当前统一状态。
+本次本地与 Colab 分别完成 32 组 HIA 数值图、53,760 次 native 调用，
+32 条完整轨迹跨环境逐字一致；图目录 45 项测试通过。原四格改进器包保持
+57 文件原字节整合，新入口 7 项测试通过并修复写盘失败时的截断结果问题。
+Development 文档门在补齐 sparse checkout 的原文件后通过，未修改门规则。
+
+七族后续机制与同预算实验设计见
+[NEUROSCIENCE_RSI_DESIGN_ZH.md](NEUROSCIENCE_RSI_DESIGN_ZH.md)，
+改进器统计与来源核验见
+[IMPROVER_CONSUMER_REVIEW_ZH.md](IMPROVER_CONSUMER_REVIEW_ZH.md)。
+这些新增结果未证明生产七族网络或一般 RSI 已经完成。
+
 ## 结论
 
 Hepta 已有构建有状态、可分化、可学习 Cell 系统的具体基础。本轮先交付历史 credit／readiness 修复，再整合 typed/mixed Cell、role 和 CJ03 owner，随后完成版本化 TemporalTrace V2、统一量化误差证明、真实持久恢复验证及 typed 历史读取。最新历史读取阶段的363项 neuron 测试全部通过、零跳过，三个直接消费者编译通过；HeptaRuntime 的 Colab 独立数值实验也已执行并完整取回。各阶段源码和通过数分别记录。当前架构方向是保留 V8 的所有权、持久恢复、Codex App Server 执行主干与 next-snapshot 学习机制，继续接通真实学习事务。现有证据尚不能证明一般 RSI，也不能证明全面超越现存 Agent。
