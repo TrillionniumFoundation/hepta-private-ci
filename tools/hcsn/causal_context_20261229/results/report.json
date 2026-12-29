@@ -1,0 +1,3644 @@
+{
+  "active_contexts": {
+    "agent_store/bundle_packer": 99,
+    "agent_store/rowset": 468,
+    "agent_store/update_format": 274,
+    "agent_transaction_stager_packer": 60,
+    "byte_wrapper_007": 190,
+    "byte_wrapper_pool": 3,
+    "continuation_inprocess_packer": 120,
+    "continuation_packer": 120,
+    "controller_tools_build": 82,
+    "core_pair_bridge": 81,
+    "core_workspace_cli_packer": 48,
+    "execution_observation_006": 169,
+    "execution_observation_pool": 3,
+    "job_observation_packer": 42,
+    "job_receipt_packer": 30,
+    "job_submit_packer": 52,
+    "job_supervisor_packer": 42,
+    "mcp_resource_uri": 61,
+    "scalar_leaf_immediates_native": 421,
+    "selfhost_keyword_bundle_packer": 76,
+    "selfhost_keyword_table": 1,
+    "source_build_packer": 48,
+    "store_cost_build": 67
+  },
+  "authorization": "DENY_ALL",
+  "changes": {
+    "count_only": {
+      "delta": {
+        "agent_store/bundle_packer": 0.025980723825960617,
+        "agent_store/rowset": -0.004453706788112077,
+        "agent_store/update_format": -0.013090792176954968,
+        "agent_transaction_stager_packer": -0.004733273343645705,
+        "byte_wrapper_007": -0.016568397656896106,
+        "byte_wrapper_pool": -0.02837318976902481,
+        "continuation_inprocess_packer": -0.012175709454804506,
+        "continuation_packer": -0.012175709454804506,
+        "controller_tools_build": 0.0032834816273543677,
+        "core_pair_bridge": -0.0344461227050149,
+        "core_workspace_cli_packer": 0.01806756526509079,
+        "execution_observation_006": 0.018383397907044463,
+        "execution_observation_pool": -0.02837318976902481,
+        "job_observation_packer": 0.020514595493057897,
+        "job_receipt_packer": -0.01554898055715348,
+        "job_submit_packer": 0.006321623799816156,
+        "job_supervisor_packer": 0.020514595493057897,
+        "mcp_resource_uri": -0.02761123725979464,
+        "scalar_leaf_immediates_native": -0.003030951850848118,
+        "selfhost_keyword_bundle_packer": 0.039574255528989966,
+        "selfhost_keyword_table": 0.021082296416792934,
+        "source_build_packer": 0.010368754003781566,
+        "store_cost_build": 0.03008115789720378
+      },
+      "nll_diff": 0.0005909211509596437,
+      "omit": [
+        -0.0011810485934962802,
+        0.0021835140535039414
+      ],
+      "wins": 12,
+      "without_overlap": 0.002492075310064395
+    },
+    "editor": {
+      "delta": {
+        "agent_store/bundle_packer": -0.1482213752143291,
+        "agent_store/rowset": 0.023677452047792258,
+        "agent_store/update_format": 0.002138160616503848,
+        "agent_transaction_stager_packer": -0.16238093104756834,
+        "byte_wrapper_007": -0.01994649775631563,
+        "byte_wrapper_pool": -0.3128943308040566,
+        "continuation_inprocess_packer": -0.15807488821018345,
+        "continuation_packer": -0.15807488821018345,
+        "controller_tools_build": -0.1433348520251716,
+        "core_pair_bridge": -0.10853271946260346,
+        "core_workspace_cli_packer": -0.18253509885211705,
+        "execution_observation_006": -0.024397069933195015,
+        "execution_observation_pool": -0.3128943308040566,
+        "job_observation_packer": -0.1600600259162237,
+        "job_receipt_packer": -0.21490776432970737,
+        "job_submit_packer": -0.18220472703571067,
+        "job_supervisor_packer": -0.1600600259162237,
+        "mcp_resource_uri": -0.17989500504914324,
+        "scalar_leaf_immediates_native": -0.07428745416798443,
+        "selfhost_keyword_bundle_packer": -0.14980191385685515,
+        "selfhost_keyword_table": -0.20022003111201747,
+        "source_build_packer": -0.17268805117435604,
+        "store_cost_build": -0.09894111092867042
+      },
+      "nll_diff": -0.14341467300619026,
+      "omit": [
+        -0.15100976959955312,
+        -0.13571105219719637
+      ],
+      "wins": 21,
+      "without_overlap": -0.11876227785400603
+    },
+    "fresh_static": {
+      "delta": {
+        "agent_store/bundle_packer": -0.01980674058616838,
+        "agent_store/rowset": 0.011537622374676593,
+        "agent_store/update_format": -0.006760322177563394,
+        "agent_transaction_stager_packer": -0.026670877330211784,
+        "byte_wrapper_007": -0.03995726837737601,
+        "byte_wrapper_pool": -0.07533754343056842,
+        "continuation_inprocess_packer": -0.020170004296315325,
+        "continuation_packer": -0.020170004296315325,
+        "controller_tools_build": -0.020291131635905568,
+        "core_pair_bridge": -0.016430835068801164,
+        "core_workspace_cli_packer": -0.028107965570502103,
+        "execution_observation_006": 0.01772326488397602,
+        "execution_observation_pool": -0.07533754343056842,
+        "job_observation_packer": -0.021263661284592894,
+        "job_receipt_packer": -0.030856015713991325,
+        "job_submit_packer": -0.029191166104729382,
+        "job_supervisor_packer": -0.021263661284592894,
+        "mcp_resource_uri": -0.02901765555092728,
+        "scalar_leaf_immediates_native": -0.007662013060577677,
+        "selfhost_keyword_bundle_packer": -0.01503465039125973,
+        "selfhost_keyword_table": -0.05962308702958441,
+        "source_build_packer": -0.026097065499685268,
+        "store_cost_build": -0.024692665933617297
+      },
+      "nll_diff": -0.025412216991095714,
+      "omit": [
+        -0.027372920712689885,
+        -0.023142883971119684
+      ],
+      "wins": 21,
+      "without_overlap": -0.02002347586949375
+    },
+    "hcsn92": {
+      "delta": {
+        "agent_store/bundle_packer": -0.09653698334314309,
+        "agent_store/rowset": -0.10289834487655658,
+        "agent_store/update_format": -0.09423703075279555,
+        "agent_transaction_stager_packer": -0.004594220369615987,
+        "byte_wrapper_007": -0.07848897063182314,
+        "byte_wrapper_pool": 0.05444671557562264,
+        "continuation_inprocess_packer": -0.017378762669690406,
+        "continuation_packer": -0.017378762669690406,
+        "controller_tools_build": -0.07099053638389008,
+        "core_pair_bridge": -0.006758163792793814,
+        "core_workspace_cli_packer": -0.017069278031357937,
+        "execution_observation_006": -0.007489895936466651,
+        "execution_observation_pool": 0.05444671557562264,
+        "job_observation_packer": -0.002720091934740987,
+        "job_receipt_packer": 0.024007289880993654,
+        "job_submit_packer": -0.013285741460491218,
+        "job_supervisor_packer": -0.002720091934740987,
+        "mcp_resource_uri": 0.0010226552598030514,
+        "scalar_leaf_immediates_native": -0.06651580985215277,
+        "selfhost_keyword_bundle_packer": -0.06217994278007488,
+        "selfhost_keyword_table": 0.021082296416792934,
+        "source_build_packer": -0.004217131103171234,
+        "store_cost_build": -0.061824891751673716
+      },
+      "nll_diff": -0.02488169467678411,
+      "omit": [
+        -0.02848753150643896,
+        -0.02133548330406718
+      ],
+      "wins": 18,
+      "without_overlap": -0.03887441748493286
+    },
+    "inherited": {
+      "delta": {
+        "agent_store/bundle_packer": 2.005260402171416e-09,
+        "agent_store/rowset": -6.1461149503116985e-09,
+        "agent_store/update_format": -2.1380917036850633e-08,
+        "agent_transaction_stager_packer": 1.1853165560182788e-08,
+        "byte_wrapper_007": 7.083670094942818e-09,
+        "byte_wrapper_pool": 5.123483115543337e-08,
+        "continuation_inprocess_packer": -2.484111583100912e-09,
+        "continuation_packer": -2.484111583100912e-09,
+        "controller_tools_build": -7.3683518175826634e-09,
+        "core_pair_bridge": 2.128433873593849e-09,
+        "core_workspace_cli_packer": 3.288352701247277e-08,
+        "execution_observation_006": -2.888166306114215e-08,
+        "execution_observation_pool": 5.123483115543337e-08,
+        "job_observation_packer": -3.28853091424719e-08,
+        "job_receipt_packer": -1.9208544865811916e-08,
+        "job_submit_packer": -1.590778353488531e-08,
+        "job_supervisor_packer": -3.28853091424719e-08,
+        "mcp_resource_uri": -1.3502094331485637e-08,
+        "scalar_leaf_immediates_native": -2.0725524629838787e-09,
+        "selfhost_keyword_bundle_packer": -1.8150707603581395e-08,
+        "selfhost_keyword_table": -3.634578416011891e-09,
+        "source_build_packer": -8.491378156172402e-09,
+        "store_cost_build": 1.619237344208102e-08
+      },
+      "nll_diff": -1.7768449996371214e-09,
+      "omit": [
+        -4.1864666430494165e-09,
+        -3.628239022355408e-10
+      ],
+      "wins": 8,
+      "without_overlap": -3.2421074528758234e-09
+    },
+    "inherited_static": {
+      "delta": {
+        "agent_store/bundle_packer": 0.0037651894706658418,
+        "agent_store/rowset": 0.0020274953230003945,
+        "agent_store/update_format": -0.01985421946279753,
+        "agent_transaction_stager_packer": 5.6369146540613535e-05,
+        "byte_wrapper_007": -0.049684000380571525,
+        "byte_wrapper_pool": 0.00038335167853820185,
+        "continuation_inprocess_packer": 9.082338628507713e-05,
+        "continuation_packer": 9.082338628507713e-05,
+        "controller_tools_build": 0.004381854523807016,
+        "core_pair_bridge": 0.00420474813692151,
+        "core_workspace_cli_packer": 0.0006993970903310665,
+        "execution_observation_006": 0.006244321349663462,
+        "execution_observation_pool": 0.00038335167853820185,
+        "job_observation_packer": 0.00023697221482943398,
+        "job_receipt_packer": 0.0009165968791972068,
+        "job_submit_packer": 0.0010716953320818456,
+        "job_supervisor_packer": 0.00023697221482943398,
+        "mcp_resource_uri": -0.000778010079968916,
+        "scalar_leaf_immediates_native": -0.0022035536496337604,
+        "selfhost_keyword_bundle_packer": 0.0038271949258104065,
+        "selfhost_keyword_table": 4.0622462113448776e-05,
+        "source_build_packer": 0.0007310193058764902,
+        "store_cost_build": -0.003718464258653631
+      },
+      "nll_diff": -0.00203693257940481,
+      "omit": [
+        -0.002413353212544277,
+        0.00012884322973913146
+      ],
+      "wins": 5,
+      "without_overlap": -0.002722594110680173
+    },
+    "local_shared": {
+      "delta": {
+        "agent_store/bundle_packer": -0.13167382388268734,
+        "agent_store/rowset": 0.016708622360693592,
+        "agent_store/update_format": 0.0086580497092974,
+        "agent_transaction_stager_packer": -0.11373491175721773,
+        "byte_wrapper_007": -0.03422162206097756,
+        "byte_wrapper_pool": -0.2558905821584063,
+        "continuation_inprocess_packer": -0.10234502514928234,
+        "continuation_packer": -0.10234502514928234,
+        "controller_tools_build": -0.11586254943093088,
+        "core_pair_bridge": -0.057010168673778616,
+        "core_workspace_cli_packer": -0.13246219524799208,
+        "execution_observation_006": -0.0008705432149134218,
+        "execution_observation_pool": -0.2558905821584063,
+        "job_observation_packer": -0.11019102981213647,
+        "job_receipt_packer": -0.13620008567772512,
+        "job_submit_packer": -0.13120682568481767,
+        "job_supervisor_packer": -0.11019102981213647,
+        "mcp_resource_uri": -0.11762436106503182,
+        "scalar_leaf_immediates_native": -0.06785353054024301,
+        "selfhost_keyword_bundle_packer": -0.09528359575686474,
+        "selfhost_keyword_table": -0.1926204212453193,
+        "source_build_packer": -0.12205918517466241,
+        "store_cost_build": -0.0871504145589046
+      },
+      "nll_diff": -0.10640525374529242,
+      "omit": [
+        -0.11200133902283724,
+        -0.09961046609015085
+      ],
+      "wins": 21,
+      "without_overlap": -0.08771986258460639
+    },
+    "no_specialized": {
+      "delta": {
+        "agent_store/bundle_packer": 0.010299103450945202,
+        "agent_store/rowset": 0.01998934097045013,
+        "agent_store/update_format": 0.01919934700749626,
+        "agent_transaction_stager_packer": -0.01843060936023211,
+        "byte_wrapper_007": 0.012981945830453645,
+        "byte_wrapper_pool": -0.07253138034301088,
+        "continuation_inprocess_packer": -0.020515011942181083,
+        "continuation_packer": -0.020515011942181083,
+        "controller_tools_build": -0.009809189371732141,
+        "core_pair_bridge": -0.03677186210072603,
+        "core_workspace_cli_packer": -0.001729826890682018,
+        "execution_observation_006": 0.01739858807712813,
+        "execution_observation_pool": -0.07253138034301088,
+        "job_observation_packer": 0.0012596297671094714,
+        "job_receipt_packer": -0.03391547527537242,
+        "job_submit_packer": -0.01119253067772108,
+        "job_supervisor_packer": 0.0012596297671094714,
+        "mcp_resource_uri": -0.038380441303114354,
+        "scalar_leaf_immediates_native": -0.009529718812706034,
+        "selfhost_keyword_bundle_packer": 0.02289968688582844,
+        "selfhost_keyword_table": -0.024439006521195905,
+        "source_build_packer": -0.007821324341001135,
+        "store_cost_build": 0.014315879975253853
+      },
+      "nll_diff": -0.011239548586656198,
+      "omit": [
+        -0.012791332017223682,
+        -0.008453556234094621
+      ],
+      "wins": 14,
+      "without_overlap": -0.004558368948106517
+    },
+    "prior_count": {
+      "delta": {
+        "agent_store/bundle_packer": -0.08921527389074102,
+        "agent_store/rowset": -0.019994019123921403,
+        "agent_store/update_format": -0.004094837364144288,
+        "agent_transaction_stager_packer": -0.048737912416244034,
+        "byte_wrapper_007": -0.12120352904937348,
+        "byte_wrapper_pool": -0.02837318976902481,
+        "continuation_inprocess_packer": -0.05428863379961335,
+        "continuation_packer": -0.05428863379961335,
+        "controller_tools_build": -0.12061264417756745,
+        "core_pair_bridge": -0.11000000528001108,
+        "core_workspace_cli_packer": -0.01086983684939602,
+        "execution_observation_006": 0.04878237786390449,
+        "execution_observation_pool": -0.02837318976902481,
+        "job_observation_packer": 0.020514595493057897,
+        "job_receipt_packer": -0.015548980557153036,
+        "job_submit_packer": -0.03662009702294122,
+        "job_supervisor_packer": 0.020514595493057897,
+        "mcp_resource_uri": -0.07712504937572584,
+        "scalar_leaf_immediates_native": -0.09896544090172354,
+        "selfhost_keyword_bundle_packer": 0.006615139384696711,
+        "selfhost_keyword_table": 0.021082296416793156,
+        "source_build_packer": -0.009110990200466462,
+        "store_cost_build": -0.006483241908559423
+      },
+      "nll_diff": -0.03549550002624933,
+      "omit": [
+        -0.039326312657619954,
+        -0.03159968052519823
+      ],
+      "wins": 18,
+      "without_overlap": -0.04361835174970265
+    },
+    "reset": {
+      "delta": {
+        "agent_store/bundle_packer": -0.03082383712891157,
+        "agent_store/rowset": 0.015199212056414613,
+        "agent_store/update_format": 0.020020262202057548,
+        "agent_transaction_stager_packer": -0.030595115985469157,
+        "byte_wrapper_007": 0.009383172992006195,
+        "byte_wrapper_pool": -0.07642373770229505,
+        "continuation_inprocess_packer": -0.02563610698149721,
+        "continuation_packer": -0.02563610698149721,
+        "controller_tools_build": -0.033737721131870235,
+        "core_pair_bridge": -0.02298209597551837,
+        "core_workspace_cli_packer": -0.03261193586689681,
+        "execution_observation_006": 0.012791249981713548,
+        "execution_observation_pool": -0.07642373770229505,
+        "job_observation_packer": -0.024149675746786503,
+        "job_receipt_packer": -0.03365284453702866,
+        "job_submit_packer": -0.034099024009491385,
+        "job_supervisor_packer": -0.024149675746786503,
+        "mcp_resource_uri": -0.029445004574684908,
+        "scalar_leaf_immediates_native": -0.017768763123189646,
+        "selfhost_keyword_bundle_packer": -0.02181130415339605,
+        "selfhost_keyword_table": -0.0597321433038418,
+        "source_build_packer": -0.02987615167809743,
+        "store_cost_build": -0.02280530889836352
+      },
+      "nll_diff": -0.02586810408677066,
+      "omit": [
+        -0.027953938918081032,
+        -0.02357012074061046
+      ],
+      "wins": 19,
+      "without_overlap": -0.020009262364474076
+    },
+    "shared": {
+      "delta": {
+        "agent_store/bundle_packer": -0.13347256862546142,
+        "agent_store/rowset": -0.03580310628588301,
+        "agent_store/update_format": -0.030378912657058388,
+        "agent_transaction_stager_packer": -0.07316347934846146,
+        "byte_wrapper_007": -0.08829565362235348,
+        "byte_wrapper_pool": -0.2072263015138529,
+        "continuation_inprocess_packer": -0.061813164066820026,
+        "continuation_packer": -0.061813164066820026,
+        "controller_tools_build": -0.11968716959629055,
+        "core_pair_bridge": -0.030374759155044284,
+        "core_workspace_cli_packer": -0.09201544670841355,
+        "execution_observation_006": 0.01092852788403631,
+        "execution_observation_pool": -0.2072263015138529,
+        "job_observation_packer": -0.06970181447964041,
+        "job_receipt_packer": -0.06653147193793674,
+        "job_submit_packer": -0.08913142643661187,
+        "job_supervisor_packer": -0.06970181447964041,
+        "mcp_resource_uri": -0.06679658741504801,
+        "scalar_leaf_immediates_native": -0.07595978371542422,
+        "selfhost_keyword_bundle_packer": -0.05532430809818312,
+        "selfhost_keyword_table": -0.18513459229533558,
+        "source_build_packer": -0.08195735982254648,
+        "store_cost_build": -0.09085667242645679
+      },
+      "nll_diff": -0.08614944914709127,
+      "omit": [
+        -0.09056208446668798,
+        -0.08064595585769302
+      ],
+      "wins": 22,
+      "without_overlap": -0.07561386813656533
+    },
+    "suffix": {
+      "delta": {
+        "agent_store/bundle_packer": 0.0340419043526804,
+        "agent_store/rowset": -0.005463266705773462,
+        "agent_store/update_format": -0.026552236027254095,
+        "agent_transaction_stager_packer": 0.0022776820305584478,
+        "byte_wrapper_007": -0.04538866990757817,
+        "byte_wrapper_pool": -0.02837318976902481,
+        "continuation_inprocess_packer": -0.007114747508338848,
+        "continuation_packer": -0.007114747508338848,
+        "controller_tools_build": 0.013064798290812307,
+        "core_pair_bridge": -0.026829042373669454,
+        "core_workspace_cli_packer": 0.02345675976084527,
+        "execution_observation_006": -0.0016063478500987216,
+        "execution_observation_pool": -0.02837318976902481,
+        "job_observation_packer": 0.020514595493057897,
+        "job_receipt_packer": -0.015548980557153036,
+        "job_submit_packer": 0.01321319156436529,
+        "job_supervisor_packer": 0.020514595493057897,
+        "mcp_resource_uri": -0.02035208129955335,
+        "scalar_leaf_immediates_native": 0.0029889226219969034,
+        "selfhost_keyword_bundle_packer": 0.04482476063416918,
+        "selfhost_keyword_table": 0.021082296416793156,
+        "source_build_packer": 0.014194710397416488,
+        "store_cost_build": 0.03587256885687351
+      },
+      "nll_diff": 0.001449142897253006,
+      "omit": [
+        -0.0005224760907886382,
+        0.003578134388381696
+      ],
+      "wins": 11,
+      "without_overlap": 0.0035886919858836666
+    },
+    "temporal_suffix": {
+      "delta": {
+        "agent_store/bundle_packer": -0.00887926030519992,
+        "agent_store/rowset": -0.09548908270882128,
+        "agent_store/update_format": -0.12215835052769508,
+        "agent_transaction_stager_packer": 0.016712905731280703,
+        "byte_wrapper_007": -0.06631413810074138,
+        "byte_wrapper_pool": 0.05444671557562264,
+        "continuation_inprocess_packer": 0.01734966128194637,
+        "continuation_packer": 0.01734966128194637,
+        "controller_tools_build": 0.019124108102970938,
+        "core_pair_bridge": 0.02730647913134776,
+        "core_workspace_cli_packer": 0.005940127564468378,
+        "execution_observation_006": -0.06394994577852953,
+        "execution_observation_pool": 0.05444671557562264,
+        "job_observation_packer": -0.002720091934740987,
+        "job_receipt_packer": 0.024007289880993654,
+        "job_submit_packer": 0.0155692931744712,
+        "job_supervisor_packer": -0.002720091934740987,
+        "mcp_resource_uri": 0.024501113386282802,
+        "scalar_leaf_immediates_native": -0.001874669578050936,
+        "selfhost_keyword_bundle_packer": -0.03332146355417143,
+        "selfhost_keyword_table": 0.021082296416792934,
+        "source_build_packer": 0.009693481961672745,
+        "store_cost_build": -0.027393251915891703
+      },
+      "nll_diff": -0.0050995868379636565,
+      "omit": [
+        -0.007806236947672124,
+        0.00022126605702413568
+      ],
+      "wins": 10,
+      "without_overlap": -0.013597279690884503
+    },
+    "uniform": {
+      "delta": {
+        "agent_store/bundle_packer": -0.06327458540226805,
+        "agent_store/rowset": 0.0048675626260121785,
+        "agent_store/update_format": -0.0009107697680230675,
+        "agent_transaction_stager_packer": -0.04489664164371687,
+        "byte_wrapper_007": -0.01763125639197305,
+        "byte_wrapper_pool": -0.09153490877665282,
+        "continuation_inprocess_packer": -0.04278510880243003,
+        "continuation_packer": -0.04278510880243003,
+        "controller_tools_build": -0.0612568513668732,
+        "core_pair_bridge": -0.03598207620280758,
+        "core_workspace_cli_packer": -0.04732305551262428,
+        "execution_observation_006": 0.015182410331815888,
+        "execution_observation_pool": -0.09153490877665282,
+        "job_observation_packer": -0.03435398231527187,
+        "job_receipt_packer": -0.051761193436509534,
+        "job_submit_packer": -0.051512915670218984,
+        "job_supervisor_packer": -0.03435398231527187,
+        "mcp_resource_uri": -0.04732841049001091,
+        "scalar_leaf_immediates_native": -0.03628849408805879,
+        "selfhost_keyword_bundle_packer": -0.031281005143805496,
+        "selfhost_keyword_table": -0.06180874481341836,
+        "source_build_packer": -0.042903621641487755,
+        "store_cost_build": -0.022350748985614066
+      },
+      "nll_diff": -0.040600365103838756,
+      "omit": [
+        -0.04313594580545942,
+        -0.038285158573256296
+      ],
+      "wins": 21,
+      "without_overlap": -0.03501496787599625
+    },
+    "unique_A": {
+      "delta": {
+        "agent_store/bundle_packer": 0.0009743386390914655,
+        "agent_store/rowset": 0.0022992643313197725,
+        "agent_store/update_format": 0.002208984168367234,
+        "agent_transaction_stager_packer": -0.0017015247846687842,
+        "byte_wrapper_007": 0.0016375992255674987,
+        "byte_wrapper_pool": -0.006999254740439054,
+        "continuation_inprocess_packer": -0.0016273684875069971,
+        "continuation_packer": -0.0016273684875069971,
+        "controller_tools_build": -0.0011443064601007746,
+        "core_pair_bridge": -0.0026739196804852483,
+        "core_workspace_cli_packer": -0.00045283793392170146,
+        "execution_observation_006": 0.0021692780584965377,
+        "execution_observation_pool": -0.006999254740439054,
+        "job_observation_packer": -0.0001107762023289105,
+        "job_receipt_packer": -0.0030597205638177583,
+        "job_submit_packer": -0.0013003021603065212,
+        "job_supervisor_packer": -0.0001107762023289105,
+        "mcp_resource_uri": -0.0027587309362665513,
+        "scalar_leaf_immediates_native": -0.0004617814420632138,
+        "selfhost_keyword_bundle_packer": 0.0024497570325012763,
+        "selfhost_keyword_table": -0.0031157001680286456,
+        "source_build_packer": -0.0009951970683816924,
+        "store_cost_build": 0.001734517064945651
+      },
+      "nll_diff": -0.0009419600668826686,
+      "omit": [
+        -0.0010961290259455753,
+        -0.0006666284908119238
+      ],
+      "wins": 16,
+      "without_overlap": -0.00024362772716376066
+    }
+  },
+  "controller_evidence": false,
+  "dense_evidence": false,
+  "events": 822,
+  "external_actions": 0,
+  "group_indices": {
+    "agent_store/bundle_packer": [
+      98,
+      129
+    ],
+    "agent_store/rowset": [
+      658,
+      789
+    ],
+    "agent_store/update_format": [
+      579,
+      658
+    ],
+    "agent_transaction_stager_packer": [
+      78,
+      98
+    ],
+    "byte_wrapper_007": [
+      142,
+      218
+    ],
+    "byte_wrapper_pool": [
+      75,
+      78
+    ],
+    "continuation_inprocess_packer": [
+      249,
+      284
+    ],
+    "continuation_packer": [
+      316,
+      351
+    ],
+    "controller_tools_build": [
+      789,
+      822
+    ],
+    "core_pair_bridge": [
+      218,
+      249
+    ],
+    "core_workspace_cli_packer": [
+      284,
+      299
+    ],
+    "execution_observation_006": [
+      351,
+      404
+    ],
+    "execution_observation_pool": [
+      22,
+      25
+    ],
+    "job_observation_packer": [
+      129,
+      142
+    ],
+    "job_receipt_packer": [
+      25,
+      35
+    ],
+    "job_submit_packer": [
+      562,
+      579
+    ],
+    "job_supervisor_packer": [
+      549,
+      562
+    ],
+    "mcp_resource_uri": [
+      35,
+      55
+    ],
+    "scalar_leaf_immediates_native": [
+      404,
+      549
+    ],
+    "selfhost_keyword_bundle_packer": [
+      0,
+      22
+    ],
+    "selfhost_keyword_table": [
+      314,
+      316
+    ],
+    "source_build_packer": [
+      299,
+      314
+    ],
+    "store_cost_build": [
+      55,
+      75
+    ]
+  },
+  "init_seconds": 0.43774476399994455,
+  "metrics": {
+    "0.1B": {
+      "correct": 482,
+      "equal_file_accuracy": 0.6116590290711426,
+      "equal_file_nll": 1.0203487286744253,
+      "first": {
+        "accuracy": 0.41509433962264153,
+        "mean_nll": 1.394954113828745,
+        "n": 212
+      },
+      "mean_nll": 1.061395388858175,
+      "n": 822,
+      "repeated": {
+        "accuracy": 0.6459016393442623,
+        "mean_nll": 0.9454700614913542,
+        "n": 610
+      },
+      "sources": {
+        "agent_store/bundle_packer": {
+          "accuracy": 0.5483870967741935,
+          "correct": 17,
+          "n": 31,
+          "nll": 1.0215063441971448
+        },
+        "agent_store/rowset": {
+          "accuracy": 0.4961832061068702,
+          "correct": 65,
+          "n": 131,
+          "nll": 1.3808467474651194
+        },
+        "agent_store/update_format": {
+          "accuracy": 0.4810126582278481,
+          "correct": 38,
+          "n": 79,
+          "nll": 1.3850516723089599
+        },
+        "agent_transaction_stager_packer": {
+          "accuracy": 0.65,
+          "correct": 13,
+          "n": 20,
+          "nll": 0.9215857952349344
+        },
+        "byte_wrapper_007": {
+          "accuracy": 0.6578947368421053,
+          "correct": 50,
+          "n": 76,
+          "nll": 0.9870848229502694
+        },
+        "byte_wrapper_pool": {
+          "accuracy": 0.6666666666666666,
+          "correct": 2,
+          "n": 3,
+          "nll": 0.7135014941836144
+        },
+        "continuation_inprocess_packer": {
+          "accuracy": 0.5714285714285714,
+          "correct": 20,
+          "n": 35,
+          "nll": 1.0235546734586431
+        },
+        "continuation_packer": {
+          "accuracy": 0.5714285714285714,
+          "correct": 20,
+          "n": 35,
+          "nll": 1.0235546734586431
+        },
+        "controller_tools_build": {
+          "accuracy": 0.7575757575757576,
+          "correct": 25,
+          "n": 33,
+          "nll": 0.7424165613445739
+        },
+        "core_pair_bridge": {
+          "accuracy": 0.7419354838709677,
+          "correct": 23,
+          "n": 31,
+          "nll": 0.7667793415726624
+        },
+        "core_workspace_cli_packer": {
+          "accuracy": 0.4666666666666667,
+          "correct": 7,
+          "n": 15,
+          "nll": 1.1352543564592246
+        },
+        "execution_observation_006": {
+          "accuracy": 0.5471698113207547,
+          "correct": 29,
+          "n": 53,
+          "nll": 1.2169631526376332
+        },
+        "execution_observation_pool": {
+          "accuracy": 0.6666666666666666,
+          "correct": 2,
+          "n": 3,
+          "nll": 0.7135014941836144
+        },
+        "job_observation_packer": {
+          "accuracy": 0.5384615384615384,
+          "correct": 7,
+          "n": 13,
+          "nll": 1.1141135917239031
+        },
+        "job_receipt_packer": {
+          "accuracy": 0.7,
+          "correct": 7,
+          "n": 10,
+          "nll": 0.9702987037372889
+        },
+        "job_submit_packer": {
+          "accuracy": 0.6470588235294118,
+          "correct": 11,
+          "n": 17,
+          "nll": 0.9053005401425959
+        },
+        "job_supervisor_packer": {
+          "accuracy": 0.5384615384615384,
+          "correct": 7,
+          "n": 13,
+          "nll": 1.1141135917239031
+        },
+        "mcp_resource_uri": {
+          "accuracy": 0.55,
+          "correct": 11,
+          "n": 20,
+          "nll": 0.9559777902312998
+        },
+        "scalar_leaf_immediates_native": {
+          "accuracy": 0.6620689655172414,
+          "correct": 96,
+          "n": 145,
+          "nll": 0.7441030803447002
+        },
+        "selfhost_keyword_bundle_packer": {
+          "accuracy": 0.4090909090909091,
+          "correct": 9,
+          "n": 22,
+          "nll": 1.2931504851501858
+        },
+        "selfhost_keyword_table": {
+          "accuracy": 1.0,
+          "correct": 2,
+          "n": 2,
+          "nll": 1.1134833250856242
+        },
+        "source_build_packer": {
+          "accuracy": 0.6,
+          "correct": 9,
+          "n": 15,
+          "nll": 0.9911719972016784
+        },
+        "store_cost_build": {
+          "accuracy": 0.6,
+          "correct": 12,
+          "n": 20,
+          "nll": 1.2347065247155615
+        }
+      },
+      "total_nll": 872.46700964142
+    },
+    "0.5B": {
+      "correct": 482,
+      "equal_file_accuracy": 0.6097849661026268,
+      "equal_file_nll": 1.0203487384641325,
+      "first": {
+        "accuracy": 0.41509433962264153,
+        "mean_nll": 1.3949541434682053,
+        "n": 212
+      },
+      "mean_nll": 1.0613953988260778,
+      "n": 822,
+      "repeated": {
+        "accuracy": 0.6459016393442623,
+        "mean_nll": 0.9454700646225843,
+        "n": 610
+      },
+      "sources": {
+        "agent_store/bundle_packer": {
+          "accuracy": 0.5483870967741935,
+          "correct": 17,
+          "n": 31,
+          "nll": 1.0215063217715195
+        },
+        "agent_store/rowset": {
+          "accuracy": 0.4961832061068702,
+          "correct": 65,
+          "n": 131,
+          "nll": 1.380846773699489
+        },
+        "agent_store/update_format": {
+          "accuracy": 0.4810126582278481,
+          "correct": 38,
+          "n": 79,
+          "nll": 1.385051706010997
+        },
+        "agent_transaction_stager_packer": {
+          "accuracy": 0.6,
+          "correct": 12,
+          "n": 20,
+          "nll": 0.921585802431679
+        },
+        "byte_wrapper_007": {
+          "accuracy": 0.6578947368421053,
+          "correct": 50,
+          "n": 76,
+          "nll": 0.9870848036552893
+        },
+        "byte_wrapper_pool": {
+          "accuracy": 0.6666666666666666,
+          "correct": 2,
+          "n": 3,
+          "nll": 0.7135014587894885
+        },
+        "continuation_inprocess_packer": {
+          "accuracy": 0.5714285714285714,
+          "correct": 20,
+          "n": 35,
+          "nll": 1.0235546850894457
+        },
+        "continuation_packer": {
+          "accuracy": 0.5714285714285714,
+          "correct": 20,
+          "n": 35,
+          "nll": 1.0235546850894457
+        },
+        "controller_tools_build": {
+          "accuracy": 0.7575757575757576,
+          "correct": 25,
+          "n": 33,
+          "nll": 0.7424165996417671
+        },
+        "core_pair_bridge": {
+          "accuracy": 0.7419354838709677,
+          "correct": 23,
+          "n": 31,
+          "nll": 0.7667793406137396
+        },
+        "core_workspace_cli_packer": {
+          "accuracy": 0.4666666666666667,
+          "correct": 7,
+          "n": 15,
+          "nll": 1.1352543549791423
+        },
+        "execution_observation_006": {
+          "accuracy": 0.5471698113207547,
+          "correct": 29,
+          "n": 53,
+          "nll": 1.2169631440850914
+        },
+        "execution_observation_pool": {
+          "accuracy": 0.6666666666666666,
+          "correct": 2,
+          "n": 3,
+          "nll": 0.7135014587894885
+        },
+        "job_observation_packer": {
+          "accuracy": 0.5384615384615384,
+          "correct": 7,
+          "n": 13,
+          "nll": 1.1141136588816267
+        },
+        "job_receipt_packer": {
+          "accuracy": 0.7,
+          "correct": 7,
+          "n": 10,
+          "nll": 0.9702987030464414
+        },
+        "job_submit_packer": {
+          "accuracy": 0.6470588235294118,
+          "correct": 11,
+          "n": 17,
+          "nll": 0.9053005679185893
+        },
+        "job_supervisor_packer": {
+          "accuracy": 0.5384615384615384,
+          "correct": 7,
+          "n": 13,
+          "nll": 1.1141136588816267
+        },
+        "mcp_resource_uri": {
+          "accuracy": 0.55,
+          "correct": 11,
+          "n": 20,
+          "nll": 0.9559778130935415
+        },
+        "scalar_leaf_immediates_native": {
+          "accuracy": 0.6689655172413793,
+          "correct": 97,
+          "n": 145,
+          "nll": 0.7441030827098011
+        },
+        "selfhost_keyword_bundle_packer": {
+          "accuracy": 0.4090909090909091,
+          "correct": 9,
+          "n": 22,
+          "nll": 1.293150475353016
+        },
+        "selfhost_keyword_table": {
+          "accuracy": 1.0,
+          "correct": 2,
+          "n": 2,
+          "nll": 1.1134833645737245
+        },
+        "source_build_packer": {
+          "accuracy": 0.6,
+          "correct": 9,
+          "n": 15,
+          "nll": 0.9911720364656583
+        },
+        "store_cost_build": {
+          "accuracy": 0.6,
+          "correct": 12,
+          "n": 20,
+          "nll": 1.2347064891044328
+        }
+      },
+      "total_nll": 872.4670178350359
+    },
+    "1B": {
+      "correct": 486,
+      "equal_file_accuracy": 0.6420369632420908,
+      "equal_file_nll": 1.0203487310119836,
+      "first": {
+        "accuracy": 0.4339622641509434,
+        "mean_nll": 1.394954112137081,
+        "n": 212
+      },
+      "mean_nll": 1.0613953910516425,
+      "n": 822,
+      "repeated": {
+        "accuracy": 0.6459016393442623,
+        "mean_nll": 0.9454700650350638,
+        "n": 610
+      },
+      "sources": {
+        "agent_store/bundle_packer": {
+          "accuracy": 0.5483870967741935,
+          "correct": 17,
+          "n": 31,
+          "nll": 1.0215063440653427
+        },
+        "agent_store/rowset": {
+          "accuracy": 0.4961832061068702,
+          "correct": 65,
+          "n": 131,
+          "nll": 1.3808467667702549
+        },
+        "agent_store/update_format": {
+          "accuracy": 0.4810126582278481,
+          "correct": 38,
+          "n": 79,
+          "nll": 1.385051653226411
+        },
+        "agent_transaction_stager_packer": {
+          "accuracy": 0.65,
+          "correct": 13,
+          "n": 20,
+          "nll": 0.921585763409352
+        },
+        "byte_wrapper_007": {
+          "accuracy": 0.6710526315789473,
+          "correct": 51,
+          "n": 76,
+          "nll": 0.987084801625671
+        },
+        "byte_wrapper_pool": {
+          "accuracy": 1.0,
+          "correct": 3,
+          "n": 3,
+          "nll": 0.7135014975804667
+        },
+        "continuation_inprocess_packer": {
+          "accuracy": 0.5714285714285714,
+          "correct": 20,
+          "n": 35,
+          "nll": 1.0235546578156798
+        },
+        "continuation_packer": {
+          "accuracy": 0.5714285714285714,
+          "correct": 20,
+          "n": 35,
+          "nll": 1.0235546578156798
+        },
+        "controller_tools_build": {
+          "accuracy": 0.7575757575757576,
+          "correct": 25,
+          "n": 33,
+          "nll": 0.7424165758700365
+        },
+        "core_pair_bridge": {
+          "accuracy": 0.7419354838709677,
+          "correct": 23,
+          "n": 31,
+          "nll": 0.7667793417701192
+        },
+        "core_workspace_cli_packer": {
+          "accuracy": 0.4666666666666667,
+          "correct": 7,
+          "n": 15,
+          "nll": 1.135254301765216
+        },
+        "execution_observation_006": {
+          "accuracy": 0.5660377358490566,
+          "correct": 30,
+          "n": 53,
+          "nll": 1.2169631871934954
+        },
+        "execution_observation_pool": {
+          "accuracy": 1.0,
+          "correct": 3,
+          "n": 3,
+          "nll": 0.7135014975804667
+        },
+        "job_observation_packer": {
+          "accuracy": 0.5384615384615384,
+          "correct": 7,
+          "n": 13,
+          "nll": 1.114113567599305
+        },
+        "job_receipt_packer": {
+          "accuracy": 0.7,
+          "correct": 7,
+          "n": 10,
+          "nll": 0.9702987295081643
+        },
+        "job_submit_packer": {
+          "accuracy": 0.6470588235294118,
+          "correct": 11,
+          "n": 17,
+          "nll": 0.9053005743346124
+        },
+        "job_supervisor_packer": {
+          "accuracy": 0.5384615384615384,
+          "correct": 7,
+          "n": 13,
+          "nll": 1.114113567599305
+        },
+        "mcp_resource_uri": {
+          "accuracy": 0.55,
+          "correct": 11,
+          "n": 20,
+          "nll": 0.9559778057051561
+        },
+        "scalar_leaf_immediates_native": {
+          "accuracy": 0.6620689655172414,
+          "correct": 96,
+          "n": 145,
+          "nll": 0.7441030859355965
+        },
+        "selfhost_keyword_bundle_packer": {
+          "accuracy": 0.4090909090909091,
+          "correct": 9,
+          "n": 22,
+          "nll": 1.2931505283730331
+        },
+        "selfhost_keyword_table": {
+          "accuracy": 1.0,
+          "correct": 2,
+          "n": 2,
+          "nll": 1.113483374386223
+        },
+        "source_build_packer": {
+          "accuracy": 0.6,
+          "correct": 9,
+          "n": 15,
+          "nll": 0.9911719950037392
+        },
+        "store_cost_build": {
+          "accuracy": 0.6,
+          "correct": 12,
+          "n": 20,
+          "nll": 1.2347065383422957
+        }
+      },
+      "total_nll": 872.4670114444501
+    },
+    "compact": {
+      "correct": 482,
+      "equal_file_accuracy": 0.6116590290711426,
+      "equal_file_nll": 1.0203487304327792,
+      "first": {
+        "accuracy": 0.41509433962264153,
+        "mean_nll": 1.3949541150072249,
+        "n": 212
+      },
+      "mean_nll": 1.0613953962039957,
+      "n": 822,
+      "repeated": {
+        "accuracy": 0.6459016393442623,
+        "mean_nll": 0.9454700709805784,
+        "n": 610
+      },
+      "sources": {
+        "agent_store/bundle_packer": {
+          "accuracy": 0.5483870967741935,
+          "correct": 17,
+          "n": 31,
+          "nll": 1.0215063467987973
+        },
+        "agent_store/rowset": {
+          "accuracy": 0.4961832061068702,
+          "correct": 65,
+          "n": 131,
+          "nll": 1.3808467547632008
+        },
+        "agent_store/update_format": {
+          "accuracy": 0.4810126582278481,
+          "correct": 38,
+          "n": 79,
+          "nll": 1.3850516933705808
+        },
+        "agent_transaction_stager_packer": {
+          "accuracy": 0.65,
+          "correct": 13,
+          "n": 20,
+          "nll": 0.9215857891104953
+        },
+        "byte_wrapper_007": {
+          "accuracy": 0.6578947368421053,
+          "correct": 50,
+          "n": 76,
+          "nll": 0.9870848182115656
+        },
+        "byte_wrapper_pool": {
+          "accuracy": 0.6666666666666666,
+          "correct": 2,
+          "n": 3,
+          "nll": 0.713501459849753
+        },
+        "continuation_inprocess_packer": {
+          "accuracy": 0.5714285714285714,
+          "correct": 20,
+          "n": 35,
+          "nll": 1.0235546816981476
+        },
+        "continuation_packer": {
+          "accuracy": 0.5714285714285714,
+          "correct": 20,
+          "n": 35,
+          "nll": 1.0235546816981476
+        },
+        "controller_tools_build": {
+          "accuracy": 0.7575757575757576,
+          "correct": 25,
+          "n": 33,
+          "nll": 0.7424165733279481
+        },
+        "core_pair_bridge": {
+          "accuracy": 0.7419354838709677,
+          "correct": 23,
+          "n": 31,
+          "nll": 0.7667793295148165
+        },
+        "core_workspace_cli_packer": {
+          "accuracy": 0.4666666666666667,
+          "correct": 7,
+          "n": 15,
+          "nll": 1.1352543182065848
+        },
+        "execution_observation_006": {
+          "accuracy": 0.5471698113207547,
+          "correct": 29,
+          "n": 53,
+          "nll": 1.2169631858304526
+        },
+        "execution_observation_pool": {
+          "accuracy": 0.6666666666666666,
+          "correct": 2,
+          "n": 3,
+          "nll": 0.713501459849753
+        },
+        "job_observation_packer": {
+          "accuracy": 0.5384615384615384,
+          "correct": 7,
+          "n": 13,
+          "nll": 1.1141136229763418
+        },
+        "job_receipt_packer": {
+          "accuracy": 0.7,
+          "correct": 7,
+          "n": 10,
+          "nll": 0.9702987126289395
+        },
+        "job_submit_packer": {
+          "accuracy": 0.6470588235294118,
+          "correct": 11,
+          "n": 17,
+          "nll": 0.9053005434699459
+        },
+        "job_supervisor_packer": {
+          "accuracy": 0.5384615384615384,
+          "correct": 7,
+          "n": 13,
+          "nll": 1.1141136229763418
+        },
+        "mcp_resource_uri": {
+          "accuracy": 0.55,
+          "correct": 11,
+          "n": 20,
+          "nll": 0.9559778131786224
+        },
+        "scalar_leaf_immediates_native": {
+          "accuracy": 0.6620689655172414,
+          "correct": 96,
+          "n": 145,
+          "nll": 0.7441030868249849
+        },
+        "selfhost_keyword_bundle_packer": {
+          "accuracy": 0.4090909090909091,
+          "correct": 9,
+          "n": 22,
+          "nll": 1.293150502568321
+        },
+        "selfhost_keyword_table": {
+          "accuracy": 1.0,
+          "correct": 2,
+          "n": 2,
+          "nll": 1.1134833052291992
+        },
+        "source_build_packer": {
+          "accuracy": 0.6,
+          "correct": 9,
+          "n": 15,
+          "nll": 0.9911719925450356
+        },
+        "store_cost_build": {
+          "accuracy": 0.6,
+          "correct": 12,
+          "n": 20,
+          "nll": 1.234706505325947
+        }
+      },
+      "total_nll": 872.4670156796844
+    },
+    "count_only": {
+      "correct": 482,
+      "equal_file_accuracy": 0.6273527698682405,
+      "equal_file_nll": 1.0197578075234657,
+      "first": {
+        "accuracy": 0.41509433962264153,
+        "mean_nll": 1.3903059637942874,
+        "n": 212
+      },
+      "mean_nll": 1.063511145991046,
+      "n": 822,
+      "repeated": {
+        "accuracy": 0.6459016393442623,
+        "mean_nll": 0.9499365535741815,
+        "n": 610
+      },
+      "sources": {
+        "agent_store/bundle_packer": {
+          "accuracy": 0.6129032258064516,
+          "correct": 19,
+          "n": 31,
+          "nll": 0.9955256203711842
+        },
+        "agent_store/rowset": {
+          "accuracy": 0.46564885496183206,
+          "correct": 61,
+          "n": 131,
+          "nll": 1.3853004542532315
+        },
+        "agent_store/update_format": {
+          "accuracy": 0.45569620253164556,
+          "correct": 36,
+          "n": 79,
+          "nll": 1.3981424644859148
+        },
+        "agent_transaction_stager_packer": {
+          "accuracy": 0.7,
+          "correct": 14,
+          "n": 20,
+          "nll": 0.9263190685785802
+        },
+        "byte_wrapper_007": {
+          "accuracy": 0.631578947368421,
+          "correct": 48,
+          "n": 76,
+          "nll": 1.0036532206071656
+        },
+        "byte_wrapper_pool": {
+          "accuracy": 0.6666666666666666,
+          "correct": 2,
+          "n": 3,
+          "nll": 0.7418746839526392
+        },
+        "continuation_inprocess_packer": {
+          "accuracy": 0.6,
+          "correct": 21,
+          "n": 35,
+          "nll": 1.0357303829134477
+        },
+        "continuation_packer": {
+          "accuracy": 0.6,
+          "correct": 21,
+          "n": 35,
+          "nll": 1.0357303829134477
+        },
+        "controller_tools_build": {
+          "accuracy": 0.7575757575757576,
+          "correct": 25,
+          "n": 33,
+          "nll": 0.7391330797172195
+        },
+        "core_pair_bridge": {
+          "accuracy": 0.7096774193548387,
+          "correct": 22,
+          "n": 31,
+          "nll": 0.8012254642776773
+        },
+        "core_workspace_cli_packer": {
+          "accuracy": 0.5333333333333333,
+          "correct": 8,
+          "n": 15,
+          "nll": 1.1171867911941338
+        },
+        "execution_observation_006": {
+          "accuracy": 0.5094339622641509,
+          "correct": 27,
+          "n": 53,
+          "nll": 1.1985797547305888
+        },
+        "execution_observation_pool": {
+          "accuracy": 0.6666666666666666,
+          "correct": 2,
+          "n": 3,
+          "nll": 0.7418746839526392
+        },
+        "job_observation_packer": {
+          "accuracy": 0.6153846153846154,
+          "correct": 8,
+          "n": 13,
+          "nll": 1.0935989962308452
+        },
+        "job_receipt_packer": {
+          "accuracy": 0.6,
+          "correct": 6,
+          "n": 10,
+          "nll": 0.9858476842944424
+        },
+        "job_submit_packer": {
+          "accuracy": 0.7058823529411765,
+          "correct": 12,
+          "n": 17,
+          "nll": 0.8989789163427797
+        },
+        "job_supervisor_packer": {
+          "accuracy": 0.6153846153846154,
+          "correct": 8,
+          "n": 13,
+          "nll": 1.0935989962308452
+        },
+        "mcp_resource_uri": {
+          "accuracy": 0.6,
+          "correct": 12,
+          "n": 20,
+          "nll": 0.9835890274910944
+        },
+        "scalar_leaf_immediates_native": {
+          "accuracy": 0.6620689655172414,
+          "correct": 96,
+          "n": 145,
+          "nll": 0.7471340321955483
+        },
+        "selfhost_keyword_bundle_packer": {
+          "accuracy": 0.45454545454545453,
+          "correct": 10,
+          "n": 22,
+          "nll": 1.2535762296211959
+        },
+        "selfhost_keyword_table": {
+          "accuracy": 1.0,
+          "correct": 2,
+          "n": 2,
+          "nll": 1.0924010286688313
+        },
+        "source_build_packer": {
+          "accuracy": 0.6666666666666666,
+          "correct": 10,
+          "n": 15,
+          "nll": 0.9808032431978968
+        },
+        "store_cost_build": {
+          "accuracy": 0.6,
+          "correct": 12,
+          "n": 20,
+          "nll": 1.2046253668183577
+        }
+      },
+      "total_nll": 874.2061620046397
+    },
+    "editor": {
+      "correct": 495,
+      "equal_file_accuracy": 0.6181123540699206,
+      "equal_file_nll": 1.1637634016806155,
+      "first": {
+        "accuracy": 0.44339622641509435,
+        "mean_nll": 1.4849566907954728,
+        "n": 212
+      },
+      "mean_nll": 1.1382797230788453,
+      "n": 822,
+      "repeated": {
+        "accuracy": 0.6573770491803279,
+        "mean_nll": 1.01779526872487,
+        "n": 610
+      },
+      "sources": {
+        "agent_store/bundle_packer": {
+          "accuracy": 0.5806451612903226,
+          "correct": 18,
+          "n": 31,
+          "nll": 1.169727719411474
+        },
+        "agent_store/rowset": {
+          "accuracy": 0.5267175572519084,
+          "correct": 69,
+          "n": 131,
+          "nll": 1.3571692954173271
+        },
+        "agent_store/update_format": {
+          "accuracy": 0.5063291139240507,
+          "correct": 40,
+          "n": 79,
+          "nll": 1.382913511692456
+        },
+        "agent_transaction_stager_packer": {
+          "accuracy": 0.65,
+          "correct": 13,
+          "n": 20,
+          "nll": 1.0839667262825028
+        },
+        "byte_wrapper_007": {
+          "accuracy": 0.7105263157894737,
+          "correct": 54,
+          "n": 76,
+          "nll": 1.007031320706585
+        },
+        "byte_wrapper_pool": {
+          "accuracy": 0.6666666666666666,
+          "correct": 2,
+          "n": 3,
+          "nll": 1.026395824987671
+        },
+        "continuation_inprocess_packer": {
+          "accuracy": 0.6,
+          "correct": 21,
+          "n": 35,
+          "nll": 1.1816295616688266
+        },
+        "continuation_packer": {
+          "accuracy": 0.6,
+          "correct": 21,
+          "n": 35,
+          "nll": 1.1816295616688266
+        },
+        "controller_tools_build": {
+          "accuracy": 0.696969696969697,
+          "correct": 23,
+          "n": 33,
+          "nll": 0.8857514133697455
+        },
+        "core_pair_bridge": {
+          "accuracy": 0.7419354838709677,
+          "correct": 23,
+          "n": 31,
+          "nll": 0.8753120610352658
+        },
+        "core_workspace_cli_packer": {
+          "accuracy": 0.4666666666666667,
+          "correct": 7,
+          "n": 15,
+          "nll": 1.3177894553113416
+        },
+        "execution_observation_006": {
+          "accuracy": 0.6037735849056604,
+          "correct": 32,
+          "n": 53,
+          "nll": 1.2413602225708282
+        },
+        "execution_observation_pool": {
+          "accuracy": 0.6666666666666666,
+          "correct": 2,
+          "n": 3,
+          "nll": 1.026395824987671
+        },
+        "job_observation_packer": {
+          "accuracy": 0.5384615384615384,
+          "correct": 7,
+          "n": 13,
+          "nll": 1.2741736176401268
+        },
+        "job_receipt_packer": {
+          "accuracy": 0.7,
+          "correct": 7,
+          "n": 10,
+          "nll": 1.1852064680669963
+        },
+        "job_submit_packer": {
+          "accuracy": 0.6470588235294118,
+          "correct": 11,
+          "n": 17,
+          "nll": 1.0875052671783065
+        },
+        "job_supervisor_packer": {
+          "accuracy": 0.5384615384615384,
+          "correct": 7,
+          "n": 13,
+          "nll": 1.2741736176401268
+        },
+        "mcp_resource_uri": {
+          "accuracy": 0.55,
+          "correct": 11,
+          "n": 20,
+          "nll": 1.135872795280443
+        },
+        "scalar_leaf_immediates_native": {
+          "accuracy": 0.6620689655172414,
+          "correct": 96,
+          "n": 145,
+          "nll": 0.8183905345126846
+        },
+        "selfhost_keyword_bundle_packer": {
+          "accuracy": 0.36363636363636365,
+          "correct": 8,
+          "n": 22,
+          "nll": 1.442952399007041
+        },
+        "selfhost_keyword_table": {
+          "accuracy": 1.0,
+          "correct": 2,
+          "n": 2,
+          "nll": 1.3137033561976417
+        },
+        "source_build_packer": {
+          "accuracy": 0.6,
+          "correct": 9,
+          "n": 15,
+          "nll": 1.1638600483760344
+        },
+        "store_cost_build": {
+          "accuracy": 0.6,
+          "correct": 12,
+          "n": 20,
+          "nll": 1.333647635644232
+        }
+      },
+      "total_nll": 935.6659323708109
+    },
+    "fresh_static": {
+      "correct": 487,
+      "equal_file_accuracy": 0.6147540533940906,
+      "equal_file_nll": 1.0457609456655208,
+      "first": {
+        "accuracy": 0.42452830188679247,
+        "mean_nll": 1.4118492008913495,
+        "n": 212
+      },
+      "mean_nll": 1.073702346306481,
+      "n": 822,
+      "repeated": {
+        "accuracy": 0.6508196721311476,
+        "mean_nll": 0.9561824558605926,
+        "n": 610
+      },
+      "sources": {
+        "agent_store/bundle_packer": {
+          "accuracy": 0.5483870967741935,
+          "correct": 17,
+          "n": 31,
+          "nll": 1.0413130847833132
+        },
+        "agent_store/rowset": {
+          "accuracy": 0.5038167938931297,
+          "correct": 66,
+          "n": 131,
+          "nll": 1.3693091250904428
+        },
+        "agent_store/update_format": {
+          "accuracy": 0.4936708860759494,
+          "correct": 39,
+          "n": 79,
+          "nll": 1.3918119944865233
+        },
+        "agent_transaction_stager_packer": {
+          "accuracy": 0.65,
+          "correct": 13,
+          "n": 20,
+          "nll": 0.9482566725651462
+        },
+        "byte_wrapper_007": {
+          "accuracy": 0.6710526315789473,
+          "correct": 51,
+          "n": 76,
+          "nll": 1.0270420913276455
+        },
+        "byte_wrapper_pool": {
+          "accuracy": 0.6666666666666666,
+          "correct": 2,
+          "n": 3,
+          "nll": 0.7888390376141828
+        },
+        "continuation_inprocess_packer": {
+          "accuracy": 0.5714285714285714,
+          "correct": 20,
+          "n": 35,
+          "nll": 1.0437246777549585
+        },
+        "continuation_packer": {
+          "accuracy": 0.5714285714285714,
+          "correct": 20,
+          "n": 35,
+          "nll": 1.0437246777549585
+        },
+        "controller_tools_build": {
+          "accuracy": 0.7575757575757576,
+          "correct": 25,
+          "n": 33,
+          "nll": 0.7627076929804795
+        },
+        "core_pair_bridge": {
+          "accuracy": 0.7419354838709677,
+          "correct": 23,
+          "n": 31,
+          "nll": 0.7832101766414635
+        },
+        "core_workspace_cli_packer": {
+          "accuracy": 0.4666666666666667,
+          "correct": 7,
+          "n": 15,
+          "nll": 1.1633623220297267
+        },
+        "execution_observation_006": {
+          "accuracy": 0.5849056603773585,
+          "correct": 31,
+          "n": 53,
+          "nll": 1.1992398877536572
+        },
+        "execution_observation_pool": {
+          "accuracy": 0.6666666666666666,
+          "correct": 2,
+          "n": 3,
+          "nll": 0.7888390376141828
+        },
+        "job_observation_packer": {
+          "accuracy": 0.5384615384615384,
+          "correct": 7,
+          "n": 13,
+          "nll": 1.135377253008496
+        },
+        "job_receipt_packer": {
+          "accuracy": 0.7,
+          "correct": 7,
+          "n": 10,
+          "nll": 1.0011547194512802
+        },
+        "job_submit_packer": {
+          "accuracy": 0.6470588235294118,
+          "correct": 11,
+          "n": 17,
+          "nll": 0.9344917062473252
+        },
+        "job_supervisor_packer": {
+          "accuracy": 0.5384615384615384,
+          "correct": 7,
+          "n": 13,
+          "nll": 1.135377253008496
+        },
+        "mcp_resource_uri": {
+          "accuracy": 0.55,
+          "correct": 11,
+          "n": 20,
+          "nll": 0.9849954457822271
+        },
+        "scalar_leaf_immediates_native": {
+          "accuracy": 0.6620689655172414,
+          "correct": 96,
+          "n": 145,
+          "nll": 0.7517650934052779
+        },
+        "selfhost_keyword_bundle_packer": {
+          "accuracy": 0.4090909090909091,
+          "correct": 9,
+          "n": 22,
+          "nll": 1.3081851355414456
+        },
+        "selfhost_keyword_table": {
+          "accuracy": 1.0,
+          "correct": 2,
+          "n": 2,
+          "nll": 1.1731064121152086
+        },
+        "source_build_packer": {
+          "accuracy": 0.6,
+          "correct": 9,
+          "n": 15,
+          "nll": 1.0172690627013636
+        },
+        "store_cost_build": {
+          "accuracy": 0.6,
+          "correct": 12,
+          "n": 20,
+          "nll": 1.2593991906491788
+        }
+      },
+      "total_nll": 882.5833286639274
+    },
+    "hcsn92": {
+      "correct": 474,
+      "equal_file_accuracy": 0.6174257759822523,
+      "equal_file_nll": 1.045230423351209,
+      "first": {
+        "accuracy": 0.41509433962264153,
+        "mean_nll": 1.3903059637942874,
+        "n": 212
+      },
+      "mean_nll": 1.1178133014661042,
+      "n": 822,
+      "repeated": {
+        "accuracy": 0.6327868852459017,
+        "mean_nll": 1.023110933574998,
+        "n": 610
+      },
+      "sources": {
+        "agent_store/bundle_packer": {
+          "accuracy": 0.5161290322580645,
+          "correct": 16,
+          "n": 31,
+          "nll": 1.118043327540288
+        },
+        "agent_store/rowset": {
+          "accuracy": 0.45038167938931295,
+          "correct": 59,
+          "n": 131,
+          "nll": 1.483745092341676
+        },
+        "agent_store/update_format": {
+          "accuracy": 0.46835443037974683,
+          "correct": 37,
+          "n": 79,
+          "nll": 1.4792887030617554
+        },
+        "agent_transaction_stager_packer": {
+          "accuracy": 0.7,
+          "correct": 14,
+          "n": 20,
+          "nll": 0.9261800156045504
+        },
+        "byte_wrapper_007": {
+          "accuracy": 0.631578947368421,
+          "correct": 48,
+          "n": 76,
+          "nll": 1.0655737935820926
+        },
+        "byte_wrapper_pool": {
+          "accuracy": 0.6666666666666666,
+          "correct": 2,
+          "n": 3,
+          "nll": 0.6590547786079918
+        },
+        "continuation_inprocess_packer": {
+          "accuracy": 0.6,
+          "correct": 21,
+          "n": 35,
+          "nll": 1.0409334361283336
+        },
+        "continuation_packer": {
+          "accuracy": 0.6,
+          "correct": 21,
+          "n": 35,
+          "nll": 1.0409334361283336
+        },
+        "controller_tools_build": {
+          "accuracy": 0.6666666666666666,
+          "correct": 22,
+          "n": 33,
+          "nll": 0.813407097728464
+        },
+        "core_pair_bridge": {
+          "accuracy": 0.7096774193548387,
+          "correct": 22,
+          "n": 31,
+          "nll": 0.7735375053654562
+        },
+        "core_workspace_cli_packer": {
+          "accuracy": 0.5333333333333333,
+          "correct": 8,
+          "n": 15,
+          "nll": 1.1523236344905825
+        },
+        "execution_observation_006": {
+          "accuracy": 0.5283018867924528,
+          "correct": 28,
+          "n": 53,
+          "nll": 1.2244530485740999
+        },
+        "execution_observation_pool": {
+          "accuracy": 0.6666666666666666,
+          "correct": 2,
+          "n": 3,
+          "nll": 0.6590547786079918
+        },
+        "job_observation_packer": {
+          "accuracy": 0.6153846153846154,
+          "correct": 8,
+          "n": 13,
+          "nll": 1.116833683658644
+        },
+        "job_receipt_packer": {
+          "accuracy": 0.6,
+          "correct": 6,
+          "n": 10,
+          "nll": 0.9462914138562952
+        },
+        "job_submit_packer": {
+          "accuracy": 0.7058823529411765,
+          "correct": 12,
+          "n": 17,
+          "nll": 0.9185862816030871
+        },
+        "job_supervisor_packer": {
+          "accuracy": 0.6153846153846154,
+          "correct": 8,
+          "n": 13,
+          "nll": 1.116833683658644
+        },
+        "mcp_resource_uri": {
+          "accuracy": 0.6,
+          "correct": 12,
+          "n": 20,
+          "nll": 0.9549551349714968
+        },
+        "scalar_leaf_immediates_native": {
+          "accuracy": 0.6551724137931034,
+          "correct": 95,
+          "n": 145,
+          "nll": 0.810618890196853
+        },
+        "selfhost_keyword_bundle_packer": {
+          "accuracy": 0.45454545454545453,
+          "correct": 10,
+          "n": 22,
+          "nll": 1.3553304279302607
+        },
+        "selfhost_keyword_table": {
+          "accuracy": 1.0,
+          "correct": 2,
+          "n": 2,
+          "nll": 1.0924010286688313
+        },
+        "source_build_packer": {
+          "accuracy": 0.6666666666666666,
+          "correct": 10,
+          "n": 15,
+          "nll": 0.9953891283048496
+        },
+        "store_cost_build": {
+          "accuracy": 0.55,
+          "correct": 11,
+          "n": 20,
+          "nll": 1.2965314164672352
+        }
+      },
+      "total_nll": 918.8425338051377
+    },
+    "inherited": {
+      "correct": 484,
+      "equal_file_accuracy": 0.613051455995714,
+      "equal_file_nll": 1.0203487304512702,
+      "first": {
+        "accuracy": 0.42452830188679247,
+        "mean_nll": 1.3949541195768658,
+        "n": 212
+      },
+      "mean_nll": 1.061395394741365,
+      "n": 822,
+      "repeated": {
+        "accuracy": 0.6459016393442623,
+        "mean_nll": 0.9454700674214862,
+        "n": 610
+      },
+      "sources": {
+        "agent_store/bundle_packer": {
+          "accuracy": 0.5483870967741935,
+          "correct": 17,
+          "n": 31,
+          "nll": 1.0215063421918844
+        },
+        "agent_store/rowset": {
+          "accuracy": 0.4961832061068702,
+          "correct": 65,
+          "n": 131,
+          "nll": 1.3808467536112343
+        },
+        "agent_store/update_format": {
+          "accuracy": 0.4810126582278481,
+          "correct": 38,
+          "n": 79,
+          "nll": 1.385051693689877
+        },
+        "agent_transaction_stager_packer": {
+          "accuracy": 0.65,
+          "correct": 13,
+          "n": 20,
+          "nll": 0.9215857833817689
+        },
+        "byte_wrapper_007": {
+          "accuracy": 0.6710526315789473,
+          "correct": 51,
+          "n": 76,
+          "nll": 0.9870848158665994
+        },
+        "byte_wrapper_pool": {
+          "accuracy": 0.6666666666666666,
+          "correct": 2,
+          "n": 3,
+          "nll": 0.7135014429487833
+        },
+        "continuation_inprocess_packer": {
+          "accuracy": 0.5714285714285714,
+          "correct": 20,
+          "n": 35,
+          "nll": 1.0235546759427547
+        },
+        "continuation_packer": {
+          "accuracy": 0.5714285714285714,
+          "correct": 20,
+          "n": 35,
+          "nll": 1.0235546759427547
+        },
+        "controller_tools_build": {
+          "accuracy": 0.7575757575757576,
+          "correct": 25,
+          "n": 33,
+          "nll": 0.7424165687129257
+        },
+        "core_pair_bridge": {
+          "accuracy": 0.7419354838709677,
+          "correct": 23,
+          "n": 31,
+          "nll": 0.7667793394442285
+        },
+        "core_workspace_cli_packer": {
+          "accuracy": 0.4666666666666667,
+          "correct": 7,
+          "n": 15,
+          "nll": 1.1352543235756976
+        },
+        "execution_observation_006": {
+          "accuracy": 0.5660377358490566,
+          "correct": 30,
+          "n": 53,
+          "nll": 1.2169631815192963
+        },
+        "execution_observation_pool": {
+          "accuracy": 0.6666666666666666,
+          "correct": 2,
+          "n": 3,
+          "nll": 0.7135014429487833
+        },
+        "job_observation_packer": {
+          "accuracy": 0.5384615384615384,
+          "correct": 7,
+          "n": 13,
+          "nll": 1.1141136246092123
+        },
+        "job_receipt_packer": {
+          "accuracy": 0.7,
+          "correct": 7,
+          "n": 10,
+          "nll": 0.9702987229458337
+        },
+        "job_submit_packer": {
+          "accuracy": 0.6470588235294118,
+          "correct": 11,
+          "n": 17,
+          "nll": 0.9053005560503794
+        },
+        "job_supervisor_packer": {
+          "accuracy": 0.5384615384615384,
+          "correct": 7,
+          "n": 13,
+          "nll": 1.1141136246092123
+        },
+        "mcp_resource_uri": {
+          "accuracy": 0.55,
+          "correct": 11,
+          "n": 20,
+          "nll": 0.9559778037333941
+        },
+        "scalar_leaf_immediates_native": {
+          "accuracy": 0.6620689655172414,
+          "correct": 96,
+          "n": 145,
+          "nll": 0.7441030824172526
+        },
+        "selfhost_keyword_bundle_packer": {
+          "accuracy": 0.4090909090909091,
+          "correct": 9,
+          "n": 22,
+          "nll": 1.2931505033008934
+        },
+        "selfhost_keyword_table": {
+          "accuracy": 1.0,
+          "correct": 2,
+          "n": 2,
+          "nll": 1.1134833287202026
+        },
+        "source_build_packer": {
+          "accuracy": 0.6,
+          "correct": 9,
+          "n": 15,
+          "nll": 0.9911720056930565
+        },
+        "store_cost_build": {
+          "accuracy": 0.6,
+          "correct": 12,
+          "n": 20,
+          "nll": 1.234706508523188
+        }
+      },
+      "total_nll": 872.4670144774021
+    },
+    "inherited_static": {
+      "correct": 483,
+      "equal_file_accuracy": 0.6122288659582876,
+      "equal_file_nll": 1.02238566125383,
+      "first": {
+        "accuracy": 0.42452830188679247,
+        "mean_nll": 1.3950781463975026,
+        "n": 212
+      },
+      "mean_nll": 1.0670117209411285,
+      "n": 822,
+      "repeated": {
+        "accuracy": 0.6442622950819672,
+        "mean_nll": 0.9529951927497329,
+        "n": 610
+      },
+      "sources": {
+        "agent_store/bundle_packer": {
+          "accuracy": 0.5483870967741935,
+          "correct": 17,
+          "n": 31,
+          "nll": 1.017741154726479
+        },
+        "agent_store/rowset": {
+          "accuracy": 0.4961832061068702,
+          "correct": 65,
+          "n": 131,
+          "nll": 1.378819252142119
+        },
+        "agent_store/update_format": {
+          "accuracy": 0.46835443037974683,
+          "correct": 37,
+          "n": 79,
+          "nll": 1.4049058917717574
+        },
+        "agent_transaction_stager_packer": {
+          "accuracy": 0.65,
+          "correct": 13,
+          "n": 20,
+          "nll": 0.9215294260883938
+        },
+        "byte_wrapper_007": {
+          "accuracy": 0.6578947368421053,
+          "correct": 50,
+          "n": 76,
+          "nll": 1.036768823330841
+        },
+        "byte_wrapper_pool": {
+          "accuracy": 0.6666666666666666,
+          "correct": 2,
+          "n": 3,
+          "nll": 0.7131181425050762
+        },
+        "continuation_inprocess_packer": {
+          "accuracy": 0.5714285714285714,
+          "correct": 20,
+          "n": 35,
+          "nll": 1.023463850072358
+        },
+        "continuation_packer": {
+          "accuracy": 0.5714285714285714,
+          "correct": 20,
+          "n": 35,
+          "nll": 1.023463850072358
+        },
+        "controller_tools_build": {
+          "accuracy": 0.7575757575757576,
+          "correct": 25,
+          "n": 33,
+          "nll": 0.7380347068207669
+        },
+        "core_pair_bridge": {
+          "accuracy": 0.7419354838709677,
+          "correct": 23,
+          "n": 31,
+          "nll": 0.7625745934357409
+        },
+        "core_workspace_cli_packer": {
+          "accuracy": 0.4666666666666667,
+          "correct": 7,
+          "n": 15,
+          "nll": 1.1345549593688935
+        },
+        "execution_observation_006": {
+          "accuracy": 0.5660377358490566,
+          "correct": 30,
+          "n": 53,
+          "nll": 1.2107188312879698
+        },
+        "execution_observation_pool": {
+          "accuracy": 0.6666666666666666,
+          "correct": 2,
+          "n": 3,
+          "nll": 0.7131181425050762
+        },
+        "job_observation_packer": {
+          "accuracy": 0.5384615384615384,
+          "correct": 7,
+          "n": 13,
+          "nll": 1.1138766195090737
+        },
+        "job_receipt_packer": {
+          "accuracy": 0.7,
+          "correct": 7,
+          "n": 10,
+          "nll": 0.9693821068580917
+        },
+        "job_submit_packer": {
+          "accuracy": 0.6470588235294118,
+          "correct": 11,
+          "n": 17,
+          "nll": 0.904228844810514
+        },
+        "job_supervisor_packer": {
+          "accuracy": 0.5384615384615384,
+          "correct": 7,
+          "n": 13,
+          "nll": 1.1138766195090737
+        },
+        "mcp_resource_uri": {
+          "accuracy": 0.55,
+          "correct": 11,
+          "n": 20,
+          "nll": 0.9567558003112687
+        },
+        "scalar_leaf_immediates_native": {
+          "accuracy": 0.6689655172413793,
+          "correct": 97,
+          "n": 145,
+          "nll": 0.746306633994334
+        },
+        "selfhost_keyword_bundle_packer": {
+          "accuracy": 0.4090909090909091,
+          "correct": 9,
+          "n": 22,
+          "nll": 1.2893232902243754
+        },
+        "selfhost_keyword_table": {
+          "accuracy": 1.0,
+          "correct": 2,
+          "n": 2,
+          "nll": 1.1134427026235107
+        },
+        "source_build_packer": {
+          "accuracy": 0.6,
+          "correct": 9,
+          "n": 15,
+          "nll": 0.9904409778958019
+        },
+        "store_cost_build": {
+          "accuracy": 0.6,
+          "correct": 12,
+          "n": 20,
+          "nll": 1.2384249889742152
+        }
+      },
+      "total_nll": 877.0836346136076
+    },
+    "local_shared": {
+      "correct": 487,
+      "equal_file_accuracy": 0.6135231868447464,
+      "equal_file_nll": 1.1267539824197177,
+      "first": {
+        "accuracy": 0.419811320754717,
+        "mean_nll": 1.4571303698790612,
+        "n": 212
+      },
+      "mean_nll": 1.1187093423430723,
+      "n": 822,
+      "repeated": {
+        "accuracy": 0.6524590163934426,
+        "mean_nll": 1.0010941655600727,
+        "n": 610
+      },
+      "sources": {
+        "agent_store/bundle_packer": {
+          "accuracy": 0.5806451612903226,
+          "correct": 18,
+          "n": 31,
+          "nll": 1.1531801680798321
+        },
+        "agent_store/rowset": {
+          "accuracy": 0.4961832061068702,
+          "correct": 65,
+          "n": 131,
+          "nll": 1.3641381251044258
+        },
+        "agent_store/update_format": {
+          "accuracy": 0.5316455696202531,
+          "correct": 42,
+          "n": 79,
+          "nll": 1.3763936225996625
+        },
+        "agent_transaction_stager_packer": {
+          "accuracy": 0.65,
+          "correct": 13,
+          "n": 20,
+          "nll": 1.0353207069921522
+        },
+        "byte_wrapper_007": {
+          "accuracy": 0.6710526315789473,
+          "correct": 51,
+          "n": 76,
+          "nll": 1.021306445011247
+        },
+        "byte_wrapper_pool": {
+          "accuracy": 0.6666666666666666,
+          "correct": 2,
+          "n": 3,
+          "nll": 0.9693920763420207
+        },
+        "continuation_inprocess_packer": {
+          "accuracy": 0.5714285714285714,
+          "correct": 20,
+          "n": 35,
+          "nll": 1.1258996986079255
+        },
+        "continuation_packer": {
+          "accuracy": 0.5714285714285714,
+          "correct": 20,
+          "n": 35,
+          "nll": 1.1258996986079255
+        },
+        "controller_tools_build": {
+          "accuracy": 0.6666666666666666,
+          "correct": 22,
+          "n": 33,
+          "nll": 0.8582791107755048
+        },
+        "core_pair_bridge": {
+          "accuracy": 0.7419354838709677,
+          "correct": 23,
+          "n": 31,
+          "nll": 0.823789510246441
+        },
+        "core_workspace_cli_packer": {
+          "accuracy": 0.4666666666666667,
+          "correct": 7,
+          "n": 15,
+          "nll": 1.2677165517072166
+        },
+        "execution_observation_006": {
+          "accuracy": 0.5849056603773585,
+          "correct": 31,
+          "n": 53,
+          "nll": 1.2178336958525466
+        },
+        "execution_observation_pool": {
+          "accuracy": 0.6666666666666666,
+          "correct": 2,
+          "n": 3,
+          "nll": 0.9693920763420207
+        },
+        "job_observation_packer": {
+          "accuracy": 0.5384615384615384,
+          "correct": 7,
+          "n": 13,
+          "nll": 1.2243046215360396
+        },
+        "job_receipt_packer": {
+          "accuracy": 0.7,
+          "correct": 7,
+          "n": 10,
+          "nll": 1.106498789415014
+        },
+        "job_submit_packer": {
+          "accuracy": 0.6470588235294118,
+          "correct": 11,
+          "n": 17,
+          "nll": 1.0365073658274135
+        },
+        "job_supervisor_packer": {
+          "accuracy": 0.5384615384615384,
+          "correct": 7,
+          "n": 13,
+          "nll": 1.2243046215360396
+        },
+        "mcp_resource_uri": {
+          "accuracy": 0.55,
+          "correct": 11,
+          "n": 20,
+          "nll": 1.0736021512963316
+        },
+        "scalar_leaf_immediates_native": {
+          "accuracy": 0.6620689655172414,
+          "correct": 96,
+          "n": 145,
+          "nll": 0.8119566108849432
+        },
+        "selfhost_keyword_bundle_packer": {
+          "accuracy": 0.4090909090909091,
+          "correct": 9,
+          "n": 22,
+          "nll": 1.3884340809070506
+        },
+        "selfhost_keyword_table": {
+          "accuracy": 1.0,
+          "correct": 2,
+          "n": 2,
+          "nll": 1.3061037463309435
+        },
+        "source_build_packer": {
+          "accuracy": 0.6,
+          "correct": 9,
+          "n": 15,
+          "nll": 1.1132311823763408
+        },
+        "store_cost_build": {
+          "accuracy": 0.6,
+          "correct": 12,
+          "n": 20,
+          "nll": 1.3218569392744661
+        }
+      },
+      "total_nll": 919.5790794060053
+    },
+    "no_specialized": {
+      "correct": 489,
+      "equal_file_accuracy": 0.6156259858489159,
+      "equal_file_nll": 1.0315882772610814,
+      "first": {
+        "accuracy": 0.42452830188679247,
+        "mean_nll": 1.4011877250566582,
+        "n": 212
+      },
+      "mean_nll": 1.06065114915679,
+      "n": 822,
+      "repeated": {
+        "accuracy": 0.6540983606557377,
+        "mean_nll": 0.9423007326145408,
+        "n": 610
+      },
+      "sources": {
+        "agent_store/bundle_packer": {
+          "accuracy": 0.5483870967741935,
+          "correct": 17,
+          "n": 31,
+          "nll": 1.0112072407461996
+        },
+        "agent_store/rowset": {
+          "accuracy": 0.5038167938931297,
+          "correct": 66,
+          "n": 131,
+          "nll": 1.3608574064946692
+        },
+        "agent_store/update_format": {
+          "accuracy": 0.4936708860759494,
+          "correct": 39,
+          "n": 79,
+          "nll": 1.3658523253014636
+        },
+        "agent_transaction_stager_packer": {
+          "accuracy": 0.65,
+          "correct": 13,
+          "n": 20,
+          "nll": 0.9400164045951666
+        },
+        "byte_wrapper_007": {
+          "accuracy": 0.6842105263157895,
+          "correct": 52,
+          "n": 76,
+          "nll": 0.9741028771198158
+        },
+        "byte_wrapper_pool": {
+          "accuracy": 0.6666666666666666,
+          "correct": 2,
+          "n": 3,
+          "nll": 0.7860328745266253
+        },
+        "continuation_inprocess_packer": {
+          "accuracy": 0.5714285714285714,
+          "correct": 20,
+          "n": 35,
+          "nll": 1.0440696854008242
+        },
+        "continuation_packer": {
+          "accuracy": 0.5714285714285714,
+          "correct": 20,
+          "n": 35,
+          "nll": 1.0440696854008242
+        },
+        "controller_tools_build": {
+          "accuracy": 0.7575757575757576,
+          "correct": 25,
+          "n": 33,
+          "nll": 0.752225750716306
+        },
+        "core_pair_bridge": {
+          "accuracy": 0.7419354838709677,
+          "correct": 23,
+          "n": 31,
+          "nll": 0.8035512036733884
+        },
+        "core_workspace_cli_packer": {
+          "accuracy": 0.4666666666666667,
+          "correct": 7,
+          "n": 15,
+          "nll": 1.1369841833499066
+        },
+        "execution_observation_006": {
+          "accuracy": 0.5849056603773585,
+          "correct": 31,
+          "n": 53,
+          "nll": 1.199564564560505
+        },
+        "execution_observation_pool": {
+          "accuracy": 0.6666666666666666,
+          "correct": 2,
+          "n": 3,
+          "nll": 0.7860328745266253
+        },
+        "job_observation_packer": {
+          "accuracy": 0.5384615384615384,
+          "correct": 7,
+          "n": 13,
+          "nll": 1.1128539619567936
+        },
+        "job_receipt_packer": {
+          "accuracy": 0.7,
+          "correct": 7,
+          "n": 10,
+          "nll": 1.0042141790126613
+        },
+        "job_submit_packer": {
+          "accuracy": 0.6470588235294118,
+          "correct": 11,
+          "n": 17,
+          "nll": 0.916493070820317
+        },
+        "job_supervisor_packer": {
+          "accuracy": 0.5384615384615384,
+          "correct": 7,
+          "n": 13,
+          "nll": 1.1128539619567936
+        },
+        "mcp_resource_uri": {
+          "accuracy": 0.55,
+          "correct": 11,
+          "n": 20,
+          "nll": 0.9943582315344142
+        },
+        "scalar_leaf_immediates_native": {
+          "accuracy": 0.6689655172413793,
+          "correct": 97,
+          "n": 145,
+          "nll": 0.7536327991574062
+        },
+        "selfhost_keyword_bundle_packer": {
+          "accuracy": 0.4090909090909091,
+          "correct": 9,
+          "n": 22,
+          "nll": 1.2702507982643574
+        },
+        "selfhost_keyword_table": {
+          "accuracy": 1.0,
+          "correct": 2,
+          "n": 2,
+          "nll": 1.13792233160682
+        },
+        "source_build_packer": {
+          "accuracy": 0.6,
+          "correct": 9,
+          "n": 15,
+          "nll": 0.9989933215426795
+        },
+        "store_cost_build": {
+          "accuracy": 0.6,
+          "correct": 12,
+          "n": 20,
+          "nll": 1.2203906447403077
+        }
+      },
+      "total_nll": 871.8552446068813
+    },
+    "prior_count": {
+      "correct": 468,
+      "equal_file_accuracy": 0.6137770645844091,
+      "equal_file_nll": 1.0558442287006746,
+      "first": {
+        "accuracy": 0.41509433962264153,
+        "mean_nll": 1.3903059637942874,
+        "n": 212
+      },
+      "mean_nll": 1.1113328888314844,
+      "n": 822,
+      "repeated": {
+        "accuracy": 0.6229508196721312,
+        "mean_nll": 1.0143783119591658,
+        "n": 610
+      },
+      "sources": {
+        "agent_store/bundle_packer": {
+          "accuracy": 0.5161290322580645,
+          "correct": 16,
+          "n": 31,
+          "nll": 1.1107216180878858
+        },
+        "agent_store/rowset": {
+          "accuracy": 0.4580152671755725,
+          "correct": 60,
+          "n": 131,
+          "nll": 1.4008407665890408
+        },
+        "agent_store/update_format": {
+          "accuracy": 0.46835443037974683,
+          "correct": 37,
+          "n": 79,
+          "nll": 1.3891465096731042
+        },
+        "agent_transaction_stager_packer": {
+          "accuracy": 0.7,
+          "correct": 14,
+          "n": 20,
+          "nll": 0.9703237076511785
+        },
+        "byte_wrapper_007": {
+          "accuracy": 0.5657894736842105,
+          "correct": 43,
+          "n": 76,
+          "nll": 1.108288351999643
+        },
+        "byte_wrapper_pool": {
+          "accuracy": 0.6666666666666666,
+          "correct": 2,
+          "n": 3,
+          "nll": 0.7418746839526392
+        },
+        "continuation_inprocess_packer": {
+          "accuracy": 0.6,
+          "correct": 21,
+          "n": 35,
+          "nll": 1.0778433072582565
+        },
+        "continuation_packer": {
+          "accuracy": 0.6,
+          "correct": 21,
+          "n": 35,
+          "nll": 1.0778433072582565
+        },
+        "controller_tools_build": {
+          "accuracy": 0.6666666666666666,
+          "correct": 22,
+          "n": 33,
+          "nll": 0.8630292055221414
+        },
+        "core_pair_bridge": {
+          "accuracy": 0.7096774193548387,
+          "correct": 22,
+          "n": 31,
+          "nll": 0.8767793468526734
+        },
+        "core_workspace_cli_packer": {
+          "accuracy": 0.5333333333333333,
+          "correct": 8,
+          "n": 15,
+          "nll": 1.1461241933086206
+        },
+        "execution_observation_006": {
+          "accuracy": 0.5094339622641509,
+          "correct": 27,
+          "n": 53,
+          "nll": 1.1681807747737287
+        },
+        "execution_observation_pool": {
+          "accuracy": 0.6666666666666666,
+          "correct": 2,
+          "n": 3,
+          "nll": 0.7418746839526392
+        },
+        "job_observation_packer": {
+          "accuracy": 0.6153846153846154,
+          "correct": 8,
+          "n": 13,
+          "nll": 1.0935989962308452
+        },
+        "job_receipt_packer": {
+          "accuracy": 0.6,
+          "correct": 6,
+          "n": 10,
+          "nll": 0.9858476842944419
+        },
+        "job_submit_packer": {
+          "accuracy": 0.7058823529411765,
+          "correct": 12,
+          "n": 17,
+          "nll": 0.9419206371655371
+        },
+        "job_supervisor_packer": {
+          "accuracy": 0.6153846153846154,
+          "correct": 8,
+          "n": 13,
+          "nll": 1.0935989962308452
+        },
+        "mcp_resource_uri": {
+          "accuracy": 0.6,
+          "correct": 12,
+          "n": 20,
+          "nll": 1.0331028396070256
+        },
+        "scalar_leaf_immediates_native": {
+          "accuracy": 0.6482758620689655,
+          "correct": 94,
+          "n": 145,
+          "nll": 0.8430685212464237
+        },
+        "selfhost_keyword_bundle_packer": {
+          "accuracy": 0.45454545454545453,
+          "correct": 10,
+          "n": 22,
+          "nll": 1.2865353457654891
+        },
+        "selfhost_keyword_table": {
+          "accuracy": 1.0,
+          "correct": 2,
+          "n": 2,
+          "nll": 1.092401028668831
+        },
+        "source_build_packer": {
+          "accuracy": 0.6666666666666666,
+          "correct": 10,
+          "n": 15,
+          "nll": 1.0002829874021448
+        },
+        "store_cost_build": {
+          "accuracy": 0.55,
+          "correct": 11,
+          "n": 20,
+          "nll": 1.241189766624121
+        }
+      },
+      "total_nll": 913.5156346194801
+    },
+    "reset": {
+      "correct": 489,
+      "equal_file_accuracy": 0.6156042612015793,
+      "equal_file_nll": 1.0462168327611956,
+      "first": {
+        "accuracy": 0.42452830188679247,
+        "mean_nll": 1.4113305233341669,
+        "n": 212
+      },
+      "mean_nll": 1.0703792826597198,
+      "n": 822,
+      "repeated": {
+        "accuracy": 0.6540983606557377,
+        "mean_nll": 0.9518847531138463,
+        "n": 610
+      },
+      "sources": {
+        "agent_store/bundle_packer": {
+          "accuracy": 0.5483870967741935,
+          "correct": 17,
+          "n": 31,
+          "nll": 1.0523301813260564
+        },
+        "agent_store/rowset": {
+          "accuracy": 0.5038167938931297,
+          "correct": 66,
+          "n": 131,
+          "nll": 1.3656475354087048
+        },
+        "agent_store/update_format": {
+          "accuracy": 0.5063291139240507,
+          "correct": 40,
+          "n": 79,
+          "nll": 1.3650314101069023
+        },
+        "agent_transaction_stager_packer": {
+          "accuracy": 0.65,
+          "correct": 13,
+          "n": 20,
+          "nll": 0.9521809112204036
+        },
+        "byte_wrapper_007": {
+          "accuracy": 0.6710526315789473,
+          "correct": 51,
+          "n": 76,
+          "nll": 0.9777016499582633
+        },
+        "byte_wrapper_pool": {
+          "accuracy": 0.6666666666666666,
+          "correct": 2,
+          "n": 3,
+          "nll": 0.7899252318859095
+        },
+        "continuation_inprocess_packer": {
+          "accuracy": 0.5714285714285714,
+          "correct": 20,
+          "n": 35,
+          "nll": 1.0491907804401404
+        },
+        "continuation_packer": {
+          "accuracy": 0.5714285714285714,
+          "correct": 20,
+          "n": 35,
+          "nll": 1.0491907804401404
+        },
+        "controller_tools_build": {
+          "accuracy": 0.7575757575757576,
+          "correct": 25,
+          "n": 33,
+          "nll": 0.7761542824764441
+        },
+        "core_pair_bridge": {
+          "accuracy": 0.7419354838709677,
+          "correct": 23,
+          "n": 31,
+          "nll": 0.7897614375481807
+        },
+        "core_workspace_cli_packer": {
+          "accuracy": 0.4666666666666667,
+          "correct": 7,
+          "n": 15,
+          "nll": 1.1678662923261214
+        },
+        "execution_observation_006": {
+          "accuracy": 0.5849056603773585,
+          "correct": 31,
+          "n": 53,
+          "nll": 1.2041719026559197
+        },
+        "execution_observation_pool": {
+          "accuracy": 0.6666666666666666,
+          "correct": 2,
+          "n": 3,
+          "nll": 0.7899252318859095
+        },
+        "job_observation_packer": {
+          "accuracy": 0.5384615384615384,
+          "correct": 7,
+          "n": 13,
+          "nll": 1.1382632674706896
+        },
+        "job_receipt_packer": {
+          "accuracy": 0.7,
+          "correct": 7,
+          "n": 10,
+          "nll": 1.0039515482743175
+        },
+        "job_submit_packer": {
+          "accuracy": 0.6470588235294118,
+          "correct": 11,
+          "n": 17,
+          "nll": 0.9393995641520873
+        },
+        "job_supervisor_packer": {
+          "accuracy": 0.5384615384615384,
+          "correct": 7,
+          "n": 13,
+          "nll": 1.1382632674706896
+        },
+        "mcp_resource_uri": {
+          "accuracy": 0.55,
+          "correct": 11,
+          "n": 20,
+          "nll": 0.9854227948059847
+        },
+        "scalar_leaf_immediates_native": {
+          "accuracy": 0.6689655172413793,
+          "correct": 97,
+          "n": 145,
+          "nll": 0.7618718434678898
+        },
+        "selfhost_keyword_bundle_packer": {
+          "accuracy": 0.4090909090909091,
+          "correct": 9,
+          "n": 22,
+          "nll": 1.3149617893035819
+        },
+        "selfhost_keyword_table": {
+          "accuracy": 1.0,
+          "correct": 2,
+          "n": 2,
+          "nll": 1.173215468389466
+        },
+        "source_build_packer": {
+          "accuracy": 0.6,
+          "correct": 9,
+          "n": 15,
+          "nll": 1.0210481488797758
+        },
+        "store_cost_build": {
+          "accuracy": 0.6,
+          "correct": 12,
+          "n": 20,
+          "nll": 1.257511833613925
+        }
+      },
+      "total_nll": 879.8517703462898
+    },
+    "shared": {
+      "correct": 479,
+      "equal_file_accuracy": 0.6079056024278638,
+      "equal_file_nll": 1.1064981778215162,
+      "first": {
+        "accuracy": 0.419811320754717,
+        "mean_nll": 1.446466220029412,
+        "n": 212
+      },
+      "mean_nll": 1.1242188893459615,
+      "n": 822,
+      "repeated": {
+        "accuracy": 0.639344262295082,
+        "mean_nll": 1.0122247350756477,
+        "n": 610
+      },
+      "sources": {
+        "agent_store/bundle_packer": {
+          "accuracy": 0.5161290322580645,
+          "correct": 16,
+          "n": 31,
+          "nll": 1.1549789128226062
+        },
+        "agent_store/rowset": {
+          "accuracy": 0.5038167938931297,
+          "correct": 66,
+          "n": 131,
+          "nll": 1.4166498537510024
+        },
+        "agent_store/update_format": {
+          "accuracy": 0.5063291139240507,
+          "correct": 40,
+          "n": 79,
+          "nll": 1.4154305849660183
+        },
+        "agent_transaction_stager_packer": {
+          "accuracy": 0.65,
+          "correct": 13,
+          "n": 20,
+          "nll": 0.9947492745833959
+        },
+        "byte_wrapper_007": {
+          "accuracy": 0.6447368421052632,
+          "correct": 49,
+          "n": 76,
+          "nll": 1.075380476572623
+        },
+        "byte_wrapper_pool": {
+          "accuracy": 0.6666666666666666,
+          "correct": 2,
+          "n": 3,
+          "nll": 0.9207277956974673
+        },
+        "continuation_inprocess_packer": {
+          "accuracy": 0.5714285714285714,
+          "correct": 20,
+          "n": 35,
+          "nll": 1.0853678375254632
+        },
+        "continuation_packer": {
+          "accuracy": 0.5714285714285714,
+          "correct": 20,
+          "n": 35,
+          "nll": 1.0853678375254632
+        },
+        "controller_tools_build": {
+          "accuracy": 0.6666666666666666,
+          "correct": 22,
+          "n": 33,
+          "nll": 0.8621037309408645
+        },
+        "core_pair_bridge": {
+          "accuracy": 0.7419354838709677,
+          "correct": 23,
+          "n": 31,
+          "nll": 0.7971541007277066
+        },
+        "core_workspace_cli_packer": {
+          "accuracy": 0.4666666666666667,
+          "correct": 7,
+          "n": 15,
+          "nll": 1.2272698031676381
+        },
+        "execution_observation_006": {
+          "accuracy": 0.5849056603773585,
+          "correct": 31,
+          "n": 53,
+          "nll": 1.206034624753597
+        },
+        "execution_observation_pool": {
+          "accuracy": 0.6666666666666666,
+          "correct": 2,
+          "n": 3,
+          "nll": 0.9207277956974673
+        },
+        "job_observation_packer": {
+          "accuracy": 0.5384615384615384,
+          "correct": 7,
+          "n": 13,
+          "nll": 1.1838154062035435
+        },
+        "job_receipt_packer": {
+          "accuracy": 0.7,
+          "correct": 7,
+          "n": 10,
+          "nll": 1.0368301756752256
+        },
+        "job_submit_packer": {
+          "accuracy": 0.6470588235294118,
+          "correct": 11,
+          "n": 17,
+          "nll": 0.9944319665792077
+        },
+        "job_supervisor_packer": {
+          "accuracy": 0.5384615384615384,
+          "correct": 7,
+          "n": 13,
+          "nll": 1.1838154062035435
+        },
+        "mcp_resource_uri": {
+          "accuracy": 0.55,
+          "correct": 11,
+          "n": 20,
+          "nll": 1.0227743776463478
+        },
+        "scalar_leaf_immediates_native": {
+          "accuracy": 0.6413793103448275,
+          "correct": 93,
+          "n": 145,
+          "nll": 0.8200628640601244
+        },
+        "selfhost_keyword_bundle_packer": {
+          "accuracy": 0.4090909090909091,
+          "correct": 9,
+          "n": 22,
+          "nll": 1.348474793248369
+        },
+        "selfhost_keyword_table": {
+          "accuracy": 1.0,
+          "correct": 2,
+          "n": 2,
+          "nll": 1.2986179173809598
+        },
+        "source_build_packer": {
+          "accuracy": 0.6,
+          "correct": 9,
+          "n": 15,
+          "nll": 1.0731293570242249
+        },
+        "store_cost_build": {
+          "accuracy": 0.6,
+          "correct": 12,
+          "n": 20,
+          "nll": 1.3255631971420183
+        }
+      },
+      "total_nll": 924.1079270423804
+    },
+    "suffix": {
+      "correct": 487,
+      "equal_file_accuracy": 0.6294388502978753,
+      "equal_file_nll": 1.0188995857771719,
+      "first": {
+        "accuracy": 0.41509433962264153,
+        "mean_nll": 1.3903059637942874,
+        "n": 212
+      },
+      "mean_nll": 1.0655031404980093,
+      "n": 822,
+      "repeated": {
+        "accuracy": 0.6540983606557377,
+        "mean_nll": 0.952620847811434,
+        "n": 610
+      },
+      "sources": {
+        "agent_store/bundle_packer": {
+          "accuracy": 0.6129032258064516,
+          "correct": 19,
+          "n": 31,
+          "nll": 0.9874644398444644
+        },
+        "agent_store/rowset": {
+          "accuracy": 0.48091603053435117,
+          "correct": 63,
+          "n": 131,
+          "nll": 1.3863100141708928
+        },
+        "agent_store/update_format": {
+          "accuracy": 0.46835443037974683,
+          "correct": 37,
+          "n": 79,
+          "nll": 1.411603908336214
+        },
+        "agent_transaction_stager_packer": {
+          "accuracy": 0.7,
+          "correct": 14,
+          "n": 20,
+          "nll": 0.919308113204376
+        },
+        "byte_wrapper_007": {
+          "accuracy": 0.6447368421052632,
+          "correct": 49,
+          "n": 76,
+          "nll": 1.0324734928578476
+        },
+        "byte_wrapper_pool": {
+          "accuracy": 0.6666666666666666,
+          "correct": 2,
+          "n": 3,
+          "nll": 0.7418746839526392
+        },
+        "continuation_inprocess_packer": {
+          "accuracy": 0.6,
+          "correct": 21,
+          "n": 35,
+          "nll": 1.030669420966982
+        },
+        "continuation_packer": {
+          "accuracy": 0.6,
+          "correct": 21,
+          "n": 35,
+          "nll": 1.030669420966982
+        },
+        "controller_tools_build": {
+          "accuracy": 0.7575757575757576,
+          "correct": 25,
+          "n": 33,
+          "nll": 0.7293517630537616
+        },
+        "core_pair_bridge": {
+          "accuracy": 0.7096774193548387,
+          "correct": 22,
+          "n": 31,
+          "nll": 0.7936083839463318
+        },
+        "core_workspace_cli_packer": {
+          "accuracy": 0.5333333333333333,
+          "correct": 8,
+          "n": 15,
+          "nll": 1.1117975966983793
+        },
+        "execution_observation_006": {
+          "accuracy": 0.5094339622641509,
+          "correct": 27,
+          "n": 53,
+          "nll": 1.218569500487732
+        },
+        "execution_observation_pool": {
+          "accuracy": 0.6666666666666666,
+          "correct": 2,
+          "n": 3,
+          "nll": 0.7418746839526392
+        },
+        "job_observation_packer": {
+          "accuracy": 0.6153846153846154,
+          "correct": 8,
+          "n": 13,
+          "nll": 1.0935989962308452
+        },
+        "job_receipt_packer": {
+          "accuracy": 0.6,
+          "correct": 6,
+          "n": 10,
+          "nll": 0.9858476842944419
+        },
+        "job_submit_packer": {
+          "accuracy": 0.7058823529411765,
+          "correct": 12,
+          "n": 17,
+          "nll": 0.8920873485782306
+        },
+        "job_supervisor_packer": {
+          "accuracy": 0.6153846153846154,
+          "correct": 8,
+          "n": 13,
+          "nll": 1.0935989962308452
+        },
+        "mcp_resource_uri": {
+          "accuracy": 0.6,
+          "correct": 12,
+          "n": 20,
+          "nll": 0.9763298715308532
+        },
+        "scalar_leaf_immediates_native": {
+          "accuracy": 0.6689655172413793,
+          "correct": 97,
+          "n": 145,
+          "nll": 0.7411141577227033
+        },
+        "selfhost_keyword_bundle_packer": {
+          "accuracy": 0.45454545454545453,
+          "correct": 10,
+          "n": 22,
+          "nll": 1.2483257245160166
+        },
+        "selfhost_keyword_table": {
+          "accuracy": 1.0,
+          "correct": 2,
+          "n": 2,
+          "nll": 1.092401028668831
+        },
+        "source_build_packer": {
+          "accuracy": 0.6666666666666666,
+          "correct": 10,
+          "n": 15,
+          "nll": 0.9769772868042619
+        },
+        "store_cost_build": {
+          "accuracy": 0.6,
+          "correct": 12,
+          "n": 20,
+          "nll": 1.198833955858688
+        }
+      },
+      "total_nll": 875.8435814893637
+    },
+    "temporal_suffix": {
+      "correct": 484,
+      "equal_file_accuracy": 0.6266224831270442,
+      "equal_file_nll": 1.0254483155123888,
+      "first": {
+        "accuracy": 0.41509433962264153,
+        "mean_nll": 1.3903059637942874,
+        "n": 212
+      },
+      "mean_nll": 1.095292094367957,
+      "n": 822,
+      "repeated": {
+        "accuracy": 0.6491803278688525,
+        "mean_nll": 0.9927626840099537,
+        "n": 610
+      },
+      "sources": {
+        "agent_store/bundle_packer": {
+          "accuracy": 0.6129032258064516,
+          "correct": 19,
+          "n": 31,
+          "nll": 1.0303856045023447
+        },
+        "agent_store/rowset": {
+          "accuracy": 0.4732824427480916,
+          "correct": 62,
+          "n": 131,
+          "nll": 1.4763358301739407
+        },
+        "agent_store/update_format": {
+          "accuracy": 0.46835443037974683,
+          "correct": 37,
+          "n": 79,
+          "nll": 1.507210022836655
+        },
+        "agent_transaction_stager_packer": {
+          "accuracy": 0.7,
+          "correct": 14,
+          "n": 20,
+          "nll": 0.9048728895036537
+        },
+        "byte_wrapper_007": {
+          "accuracy": 0.6447368421052632,
+          "correct": 49,
+          "n": 76,
+          "nll": 1.0533989610510108
+        },
+        "byte_wrapper_pool": {
+          "accuracy": 0.6666666666666666,
+          "correct": 2,
+          "n": 3,
+          "nll": 0.6590547786079918
+        },
+        "continuation_inprocess_packer": {
+          "accuracy": 0.5714285714285714,
+          "correct": 20,
+          "n": 35,
+          "nll": 1.0062050121766968
+        },
+        "continuation_packer": {
+          "accuracy": 0.5714285714285714,
+          "correct": 20,
+          "n": 35,
+          "nll": 1.0062050121766968
+        },
+        "controller_tools_build": {
+          "accuracy": 0.7575757575757576,
+          "correct": 25,
+          "n": 33,
+          "nll": 0.723292453241603
+        },
+        "core_pair_bridge": {
+          "accuracy": 0.7096774193548387,
+          "correct": 22,
+          "n": 31,
+          "nll": 0.7394728624413146
+        },
+        "core_workspace_cli_packer": {
+          "accuracy": 0.5333333333333333,
+          "correct": 8,
+          "n": 15,
+          "nll": 1.1293142288947562
+        },
+        "execution_observation_006": {
+          "accuracy": 0.5094339622641509,
+          "correct": 27,
+          "n": 53,
+          "nll": 1.2809130984161627
+        },
+        "execution_observation_pool": {
+          "accuracy": 0.6666666666666666,
+          "correct": 2,
+          "n": 3,
+          "nll": 0.6590547786079918
+        },
+        "job_observation_packer": {
+          "accuracy": 0.6153846153846154,
+          "correct": 8,
+          "n": 13,
+          "nll": 1.116833683658644
+        },
+        "job_receipt_packer": {
+          "accuracy": 0.6,
+          "correct": 6,
+          "n": 10,
+          "nll": 0.9462914138562952
+        },
+        "job_submit_packer": {
+          "accuracy": 0.7058823529411765,
+          "correct": 12,
+          "n": 17,
+          "nll": 0.8897312469681247
+        },
+        "job_supervisor_packer": {
+          "accuracy": 0.6153846153846154,
+          "correct": 8,
+          "n": 13,
+          "nll": 1.116833683658644
+        },
+        "mcp_resource_uri": {
+          "accuracy": 0.6,
+          "correct": 12,
+          "n": 20,
+          "nll": 0.931476676845017
+        },
+        "scalar_leaf_immediates_native": {
+          "accuracy": 0.6689655172413793,
+          "correct": 97,
+          "n": 145,
+          "nll": 0.7459777499227511
+        },
+        "selfhost_keyword_bundle_packer": {
+          "accuracy": 0.45454545454545453,
+          "correct": 10,
+          "n": 22,
+          "nll": 1.3264719487043573
+        },
+        "selfhost_keyword_table": {
+          "accuracy": 1.0,
+          "correct": 2,
+          "n": 2,
+          "nll": 1.0924010286688313
+        },
+        "source_build_packer": {
+          "accuracy": 0.6666666666666666,
+          "correct": 10,
+          "n": 15,
+          "nll": 0.9814785152400056
+        },
+        "store_cost_build": {
+          "accuracy": 0.6,
+          "correct": 12,
+          "n": 20,
+          "nll": 1.2620997766314532
+        }
+      },
+      "total_nll": 900.3301015704607
+    },
+    "uniform": {
+      "correct": 487,
+      "equal_file_accuracy": 0.6141950302825051,
+      "equal_file_nll": 1.0609490937782637,
+      "first": {
+        "accuracy": 0.42452830188679247,
+        "mean_nll": 1.4132094029178663,
+        "n": 212
+      },
+      "mean_nll": 1.0864772501547417,
+      "n": 822,
+      "repeated": {
+        "accuracy": 0.6508196721311476,
+        "mean_nll": 0.9729244364075573,
+        "n": 610
+      },
+      "sources": {
+        "agent_store/bundle_packer": {
+          "accuracy": 0.5483870967741935,
+          "correct": 17,
+          "n": 31,
+          "nll": 1.0847809295994129
+        },
+        "agent_store/rowset": {
+          "accuracy": 0.48854961832061067,
+          "correct": 64,
+          "n": 131,
+          "nll": 1.3759791848391072
+        },
+        "agent_store/update_format": {
+          "accuracy": 0.5063291139240507,
+          "correct": 40,
+          "n": 79,
+          "nll": 1.385962442076983
+        },
+        "agent_transaction_stager_packer": {
+          "accuracy": 0.65,
+          "correct": 13,
+          "n": 20,
+          "nll": 0.9664824368786513
+        },
+        "byte_wrapper_007": {
+          "accuracy": 0.6842105263157895,
+          "correct": 52,
+          "n": 76,
+          "nll": 1.0047160793422425
+        },
+        "byte_wrapper_pool": {
+          "accuracy": 0.6666666666666666,
+          "correct": 2,
+          "n": 3,
+          "nll": 0.8050364029602672
+        },
+        "continuation_inprocess_packer": {
+          "accuracy": 0.5714285714285714,
+          "correct": 20,
+          "n": 35,
+          "nll": 1.0663397822610732
+        },
+        "continuation_packer": {
+          "accuracy": 0.5714285714285714,
+          "correct": 20,
+          "n": 35,
+          "nll": 1.0663397822610732
+        },
+        "controller_tools_build": {
+          "accuracy": 0.7272727272727273,
+          "correct": 24,
+          "n": 33,
+          "nll": 0.8036734127114471
+        },
+        "core_pair_bridge": {
+          "accuracy": 0.7419354838709677,
+          "correct": 23,
+          "n": 31,
+          "nll": 0.8027614177754699
+        },
+        "core_workspace_cli_packer": {
+          "accuracy": 0.4666666666666667,
+          "correct": 7,
+          "n": 15,
+          "nll": 1.1825774119718488
+        },
+        "execution_observation_006": {
+          "accuracy": 0.5849056603773585,
+          "correct": 31,
+          "n": 53,
+          "nll": 1.2017807423058173
+        },
+        "execution_observation_pool": {
+          "accuracy": 0.6666666666666666,
+          "correct": 2,
+          "n": 3,
+          "nll": 0.8050364029602672
+        },
+        "job_observation_packer": {
+          "accuracy": 0.5384615384615384,
+          "correct": 7,
+          "n": 13,
+          "nll": 1.148467574039175
+        },
+        "job_receipt_packer": {
+          "accuracy": 0.7,
+          "correct": 7,
+          "n": 10,
+          "nll": 1.0220598971737984
+        },
+        "job_submit_packer": {
+          "accuracy": 0.6470588235294118,
+          "correct": 11,
+          "n": 17,
+          "nll": 0.9568134558128149
+        },
+        "job_supervisor_packer": {
+          "accuracy": 0.5384615384615384,
+          "correct": 7,
+          "n": 13,
+          "nll": 1.148467574039175
+        },
+        "mcp_resource_uri": {
+          "accuracy": 0.55,
+          "correct": 11,
+          "n": 20,
+          "nll": 1.0033062007213107
+        },
+        "scalar_leaf_immediates_native": {
+          "accuracy": 0.6689655172413793,
+          "correct": 97,
+          "n": 145,
+          "nll": 0.780391574432759
+        },
+        "selfhost_keyword_bundle_packer": {
+          "accuracy": 0.4090909090909091,
+          "correct": 9,
+          "n": 22,
+          "nll": 1.3244314902939913
+        },
+        "selfhost_keyword_table": {
+          "accuracy": 1.0,
+          "correct": 2,
+          "n": 2,
+          "nll": 1.1752920698990426
+        },
+        "source_build_packer": {
+          "accuracy": 0.6,
+          "correct": 9,
+          "n": 15,
+          "nll": 1.0340756188431661
+        },
+        "store_cost_build": {
+          "accuracy": 0.6,
+          "correct": 12,
+          "n": 20,
+          "nll": 1.2570572737011756
+        }
+      },
+      "total_nll": 893.0842996271977
+    },
+    "unique_A": {
+      "correct": 484,
+      "equal_file_accuracy": 0.613051455995714,
+      "equal_file_nll": 1.021290688741308,
+      "first": {
+        "accuracy": 0.42452830188679247,
+        "mean_nll": 1.3957587004966054,
+        "n": 212
+      },
+      "mean_nll": 1.0610089298187417,
+      "n": 822,
+      "repeated": {
+        "accuracy": 0.6459016393442623,
+        "mean_nll": 0.9446696652552875,
+        "n": 610
+      },
+      "sources": {
+        "agent_store/bundle_packer": {
+          "accuracy": 0.5483870967741935,
+          "correct": 17,
+          "n": 31,
+          "nll": 1.0205320055580533
+        },
+        "agent_store/rowset": {
+          "accuracy": 0.4961832061068702,
+          "correct": 65,
+          "n": 131,
+          "nll": 1.3785474831337996
+        },
+        "agent_store/update_format": {
+          "accuracy": 0.4810126582278481,
+          "correct": 38,
+          "n": 79,
+          "nll": 1.3828426881405926
+        },
+        "agent_transaction_stager_packer": {
+          "accuracy": 0.65,
+          "correct": 13,
+          "n": 20,
+          "nll": 0.9232873200196032
+        },
+        "byte_wrapper_007": {
+          "accuracy": 0.6710526315789473,
+          "correct": 51,
+          "n": 76,
+          "nll": 0.985447223724702
+        },
+        "byte_wrapper_pool": {
+          "accuracy": 0.6666666666666666,
+          "correct": 2,
+          "n": 3,
+          "nll": 0.7205007489240535
+        },
+        "continuation_inprocess_packer": {
+          "accuracy": 0.5714285714285714,
+          "correct": 20,
+          "n": 35,
+          "nll": 1.0251820419461501
+        },
+        "continuation_packer": {
+          "accuracy": 0.5714285714285714,
+          "correct": 20,
+          "n": 35,
+          "nll": 1.0251820419461501
+        },
+        "controller_tools_build": {
+          "accuracy": 0.7575757575757576,
+          "correct": 25,
+          "n": 33,
+          "nll": 0.7435608678046747
+        },
+        "core_pair_bridge": {
+          "accuracy": 0.7419354838709677,
+          "correct": 23,
+          "n": 31,
+          "nll": 0.7694532612531476
+        },
+        "core_workspace_cli_packer": {
+          "accuracy": 0.4666666666666667,
+          "correct": 7,
+          "n": 15,
+          "nll": 1.1357071943931463
+        },
+        "execution_observation_006": {
+          "accuracy": 0.5660377358490566,
+          "correct": 30,
+          "n": 53,
+          "nll": 1.2147938745791367
+        },
+        "execution_observation_pool": {
+          "accuracy": 0.6666666666666666,
+          "correct": 2,
+          "n": 3,
+          "nll": 0.7205007489240535
+        },
+        "job_observation_packer": {
+          "accuracy": 0.5384615384615384,
+          "correct": 7,
+          "n": 13,
+          "nll": 1.114224367926232
+        },
+        "job_receipt_packer": {
+          "accuracy": 0.7,
+          "correct": 7,
+          "n": 10,
+          "nll": 0.9733584243011066
+        },
+        "job_submit_packer": {
+          "accuracy": 0.6470588235294118,
+          "correct": 11,
+          "n": 17,
+          "nll": 0.9066008423029024
+        },
+        "job_supervisor_packer": {
+          "accuracy": 0.5384615384615384,
+          "correct": 7,
+          "n": 13,
+          "nll": 1.114224367926232
+        },
+        "mcp_resource_uri": {
+          "accuracy": 0.55,
+          "correct": 11,
+          "n": 20,
+          "nll": 0.9587365211675664
+        },
+        "scalar_leaf_immediates_native": {
+          "accuracy": 0.6620689655172414,
+          "correct": 96,
+          "n": 145,
+          "nll": 0.7445648617867634
+        },
+        "selfhost_keyword_bundle_packer": {
+          "accuracy": 0.4090909090909091,
+          "correct": 9,
+          "n": 22,
+          "nll": 1.2907007281176845
+        },
+        "selfhost_keyword_table": {
+          "accuracy": 1.0,
+          "correct": 2,
+          "n": 2,
+          "nll": 1.1165990252536528
+        },
+        "source_build_packer": {
+          "accuracy": 0.6,
+          "correct": 9,
+          "n": 15,
+          "nll": 0.9921671942700601
+        },
+        "store_cost_build": {
+          "accuracy": 0.6,
+          "correct": 12,
+          "n": 20,
+          "nll": 1.2329720076506159
+        }
+      },
+      "total_nll": 872.1493403110057
+    }
+  },
+  "observer_seconds": 0.35866474399881554
+}
