@@ -1,0 +1,83 @@
+#!/usr/bin/env python3
+"""Admission tests for the new Candidate profile on the complete build driver."""
+import argparse,contextlib,copy,importlib.util,io,json,sys,tempfile,unittest
+from pathlib import Path
+sys.dont_write_bytecode=True
+p=argparse.ArgumentParser();p.add_argument('--driver',type=Path,required=True)
+p.add_argument('--original-hia',type=Path,required=True);p.add_argument('--lock',type=Path,required=True)
+a=p.parse_args()
+sys.path.insert(0,str(a.original_hia))
+spec=importlib.util.spec_from_file_location('candidate_memory_profile_build',a.driver)
+build=importlib.util.module_from_spec(spec);spec.loader.exec_module(build)
+original=json.loads(a.lock.read_bytes())
+
+class Admission(unittest.TestCase):
+    def candidate(self):
+        lock=copy.deepcopy(original)
+        assert 'control_candidate_digest' not in lock['modules']
+        lock['modules'].append('control_candidate_digest')
+        lock['memory_profiles']={'control_candidate_digest':'candidate-owned-slice-extents-v1'}
+        return lock
+
+    def test_existing_all_module_modes_keep_original_locked_capacity(self):
+        before=copy.deepcopy(original)
+        self.assertEqual(build.admitted_memory_profiles(original,seed_only=False),{})
+        self.assertEqual(build.admitted_memory_profiles(original,seed_only=True),{})
+        self.assertEqual(original,before)
+        self.assertEqual(original['borrowed_buffer_capacity'],1048576)
+
+    def test_candidate_full_native_profile_requires_explicit_exact_binding(self):
+        lock=self.candidate();before=copy.deepcopy(lock)
+        self.assertEqual(build.admitted_memory_profiles(lock,seed_only=False),
+                         {'control_candidate_digest':'candidate-owned-slice-extents-v1'})
+        self.assertEqual(lock,before)
+        for wrong in ({},None,[],{'control_candidate_digest':'borrowed-buffers-u32-v1'},
+                      {'control_candidate_digest':'candidate-owned-slice-extents-v1','wire_frame':'candidate-owned-slice-extents-v1'}):
+            changed=copy.deepcopy(lock);changed['memory_profiles']=wrong
+            with self.assertRaises(ValueError):
+                build.admitted_memory_profiles(changed,seed_only=False)
+        changed=copy.deepcopy(lock);del changed['memory_profiles']
+        with self.assertRaises(ValueError):
+            build.admitted_memory_profiles(changed,seed_only=False)
+
+    def test_candidate_profile_cannot_attach_to_other_or_absent_modules(self):
+        for wrong in ({'wire_frame':'candidate-owned-slice-extents-v1'},
+                      {'control_candidate_digest':'candidate-owned-slice-extents-v1'}):
+            changed=copy.deepcopy(original);changed['memory_profiles']=wrong
+            with self.assertRaises(ValueError):
+                build.admitted_memory_profiles(changed,seed_only=False)
+
+    def test_candidate_requires_original_borrowed_signature(self):
+        lock=self.candidate()
+        lock['entry_profiles']['control_candidate_digest']='u64-pair-to-u64-v1'
+        with self.assertRaises(ValueError):
+            build.admitted_memory_profiles(lock,seed_only=False)
+
+    def test_candidate_seed_mode_rejected_without_silently_capping_domain(self):
+        with self.assertRaisesRegex(ValueError,'seed-only does not support'):
+            build.admitted_memory_profiles(self.candidate(),seed_only=True)
+
+    def test_real_cli_rejects_before_output_helper_or_compiler_access(self):
+        prior_root,prior_argv=build.ROOT,sys.argv
+        try:
+            with tempfile.TemporaryDirectory(prefix='hia914-candidate-profile-') as directory:
+                root=Path(directory)
+                (root/'toolchain.json').write_text(json.dumps(self.candidate()))
+                output=root/'never-created-output'
+                build.ROOT=root
+                sys.argv=[str(a.driver),'--hepta-root',str(root/'absent-compiler'),
+                          '--output',str(output),'--seed-only']
+                error=io.StringIO()
+                with contextlib.redirect_stderr(error):
+                    with self.assertRaises(SystemExit) as exit_result:
+                        build.main()
+                self.assertEqual(exit_result.exception.code,2)
+                self.assertIn('seed-only does not support candidate-owned-slice-extents-v1',error.getvalue())
+                self.assertFalse(output.exists())
+                self.assertEqual([path.name for path in root.iterdir()],['toolchain.json'])
+        finally:
+            build.ROOT,sys.argv=prior_root,prior_argv
+
+suite=unittest.defaultTestLoader.loadTestsFromTestCase(Admission)
+result=unittest.TextTestRunner(verbosity=2).run(suite)
+raise SystemExit(0 if result.wasSuccessful() else 1)

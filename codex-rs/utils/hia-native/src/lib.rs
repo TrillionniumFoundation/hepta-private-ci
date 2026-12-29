@@ -104,6 +104,8 @@ impl Error for NativeAbiError {}
     feature = "control-grant-request-digest",
     feature = "control-prepared-plan-digest",
     feature = "control-ndu-evaluation-digest",
+    feature = "control-snapshot-digest",
+    feature = "control-plan-receipt-digest",
     feature = "control-ndu-binding",
     feature = "prompt-lifecycle-revision",
     feature = "prompt-portfolio-step",
@@ -754,3 +756,20 @@ pub use intuition_profile_encoding::intuition_profile_encoding;
 mod control_finalize;
 #[cfg(feature = "control-finalize")]
 pub use control_finalize::control_finalize;
+
+#[cfg(feature = "control-snapshot-digest")]
+mod control_snapshot_digest;
+#[cfg(feature = "control-snapshot-digest")]
+pub use control_snapshot_digest::control_snapshot_digest;
+
+#[cfg(feature = "control-plan-receipt-digest")]
+mod control_plan_receipt_digest;
+#[cfg(feature = "control-plan-receipt-digest")]
+pub use control_plan_receipt_digest::control_plan_receipt_digest;
+
+#[cfg(feature = "control-candidate-digest")]
+mod control_candidate_digest;
+#[cfg(feature = "control-candidate-digest")]
+pub use control_candidate_digest::CandidateDigestAbiError;
+#[cfg(feature = "control-candidate-digest")]
+pub use control_candidate_digest::control_candidate_digest;

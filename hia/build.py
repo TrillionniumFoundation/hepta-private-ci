@@ -59,6 +59,24 @@ def entry_profile(lock, name, program):
     return profile
 
 
+def admitted_memory_profiles(lock, *, seed_only):
+    """Require the dedicated Candidate extent profile and its full B3 build."""
+    profiles = lock.get("memory_profiles", {})
+    expected = ({"control_candidate_digest": "candidate-owned-slice-extents-v1"}
+                if "control_candidate_digest" in lock["modules"] else {})
+    if not isinstance(profiles, dict) or profiles != expected:
+        raise ValueError("memory profiles must exactly bind the admitted Candidate module")
+    if expected:
+        entries = lock.get("entry_profiles", {})
+        if (not isinstance(entries, dict)
+                or entries.get("control_candidate_digest", "borrowed-buffers-u32-v1")
+                != "borrowed-buffers-u32-v1"):
+            raise ValueError("Candidate memory profile requires its borrowed-buffer entry")
+        if seed_only:
+            raise ValueError("seed-only does not support candidate-owned-slice-extents-v1; use the complete B3 build")
+    return dict(profiles)
+
+
 def selfhost_object_source(source, program):
     """Rename a checked module for ELF emission without changing its schema."""
     schema = program["schema"]
@@ -229,6 +247,11 @@ def main():
         parser.error("native archive/ELF naming/shared linking requires the actual native B1/B2/B3 build")
     lock_path = ROOT / "toolchain.json"
     lock_bytes = lock_path.read_bytes()
+    lock = json.loads(lock_bytes)
+    try:
+        memory_profiles = admitted_memory_profiles(lock, seed_only=args.seed_only)
+    except ValueError as error:
+        parser.error(str(error))
     driver_path = Path(__file__)
     driver_bytes = driver_path.read_bytes()
     helper_path = ROOT / "cargo_build.rs"
@@ -247,7 +270,6 @@ def main():
     shared_driver = ROOT / "native_elf_shared_backend.py"
     shared_helper = ROOT / "cargo_native_elf_shared.rs"
     shared_inputs = {p: p.read_bytes() for p in (shared_driver, shared_helper)}
-    lock = json.loads(lock_bytes)
     platform_inputs = fd_build.capture(ROOT, lock)
     expected_bootstrap = lock.get("bootstrap_sha256")
     if (not isinstance(expected_bootstrap, str) or len(expected_bootstrap) != 64
@@ -409,6 +431,10 @@ def main():
             library = output / f"{name}.so"
             row = {"source_sha256": hashlib.sha256(source).hexdigest(), "core_sha256": checked.sha256,
                    "entry_profile": profile}
+            if name in memory_profiles:
+                if compiler is None or profile != "borrowed-buffers-u32-v1":
+                    raise ValueError("Candidate dynamic extents require the complete B3 borrowed-buffer path")
+                row["memory_profile"] = memory_profiles[name]
             if compiler is None:
                 row["build"] = build_program_machine(
                     checked, library, linker="ld",
