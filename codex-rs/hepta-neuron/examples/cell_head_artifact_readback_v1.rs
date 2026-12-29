@@ -3,7 +3,9 @@
 
 use std::error::Error;
 use std::fs::File;
+use std::fs::OpenOptions;
 use std::io::Read;
+use std::path::Path;
 use std::path::PathBuf;
 
 use codex_hepta_neuron::CELL_HEAD_ARTIFACT_PROFILE_V1;
@@ -24,10 +26,7 @@ fn main() -> Result<(), Box<dyn Error>> {
     if expected.is_zero() {
         return Err("expected artifact digest is required".into());
     }
-    let file = File::open(PathBuf::from(path))?;
-    if !file.metadata()?.is_file() {
-        return Err("artifact must be a regular file".into());
-    }
+    let file = open_artifact(&PathBuf::from(path))?;
     let mut bytes = Vec::new();
     file.take(MAX_CELL_HEAD_ARTIFACT_BYTES_V1 as u64 + 1)
         .read_to_end(&mut bytes)?;
@@ -63,3 +62,25 @@ fn main() -> Result<(), Box<dyn Error>> {
     );
     Ok(())
 }
+
+fn open_artifact(path: &Path) -> Result<File, Box<dyn Error>> {
+    let mut options = OpenOptions::new();
+    options.read(true);
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::OpenOptionsExt;
+
+        // Validate the opened object without waiting for a FIFO writer. Checking
+        // path metadata before opening would leave a path-replacement race.
+        options.custom_flags(libc::O_NONBLOCK);
+    }
+    let file = options.open(path)?;
+    if !file.metadata()?.is_file() {
+        return Err("artifact must be a regular file".into());
+    }
+    Ok(file)
+}
+
+#[cfg(test)]
+#[path = "cell_head_artifact_readback_v1/readback_tests.rs"]
+mod tests;
