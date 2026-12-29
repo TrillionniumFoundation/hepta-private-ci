@@ -1,0 +1,218 @@
+{
+  "job_id": "1a2c20fddd9-49c7-169a5",
+  "exit_code": 0,
+  "remote_directory": "/home/alex/hcsn-stem-field-85cbbb-20261229/gpu-v3",
+  "script_sha256": "352421109e4bf85d62c95dbf547f28139492b82e169b64164e1558d5326fb2f7",
+  "input_sha256": "70042c2657a7521345429bbe4aa7786f46849ebd8a74f605d3e6f0dcb65c1e4f",
+  "result_sha256": "b573c9ace54fac356f112c708ecb15a77bf8912a82daae3a4281b9ed20010f26",
+  "summary": {
+    "schema": "hepta.hcsn.stem.gpu-qualification.v1",
+    "passed": true,
+    "gpu_executed": true,
+    "predeclared_absolute_error_budgets": {
+      "float64": 1e-10,
+      "float32": 0.00003
+    },
+    "relative_tolerance": 0,
+    "forward_scope": "GPU analytic channels, elapsed-time renewal, 3-timescale memory, 26 features, 11x4 heads, action",
+    "timing_scope": "one synchronized 27-case forward per profile/dtype; excludes upload and CPU comparison; not a performance benchmark",
+    "optimizer_steps": 0,
+    "backward_calls": 0,
+    "input_sha256": "70042c2657a7521345429bbe4aa7786f46849ebd8a74f605d3e6f0dcb65c1e4f",
+    "protocol_sha256": "6b8a3c243d556f4c948de02aa5352aee701502652f2e1881ac8b74ce049e0987",
+    "coverage_per_profile": {
+      "history_risk": 18,
+      "new_rule": 9
+    },
+    "model_ids": {
+      "before": "726c509a24cb3f0da0523e95f22ef9a12794a452290a90dc026316166584b4eb",
+      "after": "4b05deb1f1babdd4f7cb06c2ddcbca160cbf4e7636df0870d9751d7a84d3558e"
+    },
+    "executed_script_sha256": "352421109e4bf85d62c95dbf547f28139492b82e169b64164e1558d5326fb2f7",
+    "source_digest_scope": "input digests identify caller-supplied sources; source files/protocol are not available for independent verification",
+    "status": "qualified",
+    "device": {
+      "index": 0,
+      "name": "AMD Radeon 890M Graphics",
+      "total_memory_bytes": 16085307392,
+      "torch_version": "2.13.0+rocm7.14.0",
+      "hip_version": "7.14.60850",
+      "cuda_version": null,
+      "torch_interface": "cuda (also used by ROCm)"
+    },
+    "all_target_actions_match": false,
+    "target_action_scope": "reported separately from numerical equivalence; baseline may intentionally fail a new target rule",
+    "results": [
+      {
+        "profile": "before",
+        "model_id": "726c509a24cb3f0da0523e95f22ef9a12794a452290a90dc026316166584b4eb",
+        "case_count": 27,
+        "observation_count": 54,
+        "max_absolute_error": {
+          "state": 1.1102230246251565e-16,
+          "features": 1.1102230246251565e-16,
+          "heads": 1.1102230246251565e-16,
+          "clock": 0
+        },
+        "cpu_action_agreement": {
+          "matches": 54,
+          "total": 54,
+          "all_match": true
+        },
+        "target_action_agreement": {
+          "matches": 18,
+          "total": 27,
+          "all_match": false
+        },
+        "numeric_pass": true,
+        "dtype": "float64",
+        "absolute_error_budget": 1e-10,
+        "relative_tolerance": 0,
+        "synchronized_forward_seconds": 0.27577889000531286,
+        "gradient_guard": {
+          "grad_enabled": false,
+          "inference_mode_enabled": true,
+          "requires_grad_any": false,
+          "grad_fn_any": false,
+          "all_cuda": true,
+          "floating_dtype_consistent": true,
+          "inspected_tensor_count": 70
+        },
+        "weights_unchanged": true,
+        "gradient_guard_pass": true,
+        "actual_outputs_sha256": "25cd13c0f80cc0af91445726de6afe3fd201cd7c2c7b58998a36d8f7987baa5b",
+        "max_weight_input_rounding_error": 0,
+        "max_event_input_rounding_error": 0,
+        "passed": true
+      },
+      {
+        "profile": "after",
+        "model_id": "4b05deb1f1babdd4f7cb06c2ddcbca160cbf4e7636df0870d9751d7a84d3558e",
+        "case_count": 27,
+        "observation_count": 54,
+        "max_absolute_error": {
+          "state": 1.1102230246251565e-16,
+          "features": 1.1102230246251565e-16,
+          "heads": 2.220446049250313e-16,
+          "clock": 0
+        },
+        "cpu_action_agreement": {
+          "matches": 54,
+          "total": 54,
+          "all_match": true
+        },
+        "target_action_agreement": {
+          "matches": 27,
+          "total": 27,
+          "all_match": true
+        },
+        "numeric_pass": true,
+        "dtype": "float64",
+        "absolute_error_budget": 1e-10,
+        "relative_tolerance": 0,
+        "synchronized_forward_seconds": 0.0019600889936555177,
+        "gradient_guard": {
+          "grad_enabled": false,
+          "inference_mode_enabled": true,
+          "requires_grad_any": false,
+          "grad_fn_any": false,
+          "all_cuda": true,
+          "floating_dtype_consistent": true,
+          "inspected_tensor_count": 70
+        },
+        "weights_unchanged": true,
+        "gradient_guard_pass": true,
+        "actual_outputs_sha256": "30e2e5456a07ba1e981d1fd1af86457b8fc2fdff19936539ec3fec10a62249dd",
+        "max_weight_input_rounding_error": 0,
+        "max_event_input_rounding_error": 0,
+        "passed": true
+      },
+      {
+        "profile": "before",
+        "model_id": "726c509a24cb3f0da0523e95f22ef9a12794a452290a90dc026316166584b4eb",
+        "case_count": 27,
+        "observation_count": 54,
+        "max_absolute_error": {
+          "state": 8.33726476745511e-8,
+          "features": 8.33726476745511e-8,
+          "heads": 1.0721450560691181e-7,
+          "clock": 0.0000015258789076710855
+        },
+        "cpu_action_agreement": {
+          "matches": 54,
+          "total": 54,
+          "all_match": true
+        },
+        "target_action_agreement": {
+          "matches": 18,
+          "total": 27,
+          "all_match": false
+        },
+        "numeric_pass": true,
+        "dtype": "float32",
+        "absolute_error_budget": 0.00003,
+        "relative_tolerance": 0,
+        "synchronized_forward_seconds": 0.0019915580051019788,
+        "gradient_guard": {
+          "grad_enabled": false,
+          "inference_mode_enabled": true,
+          "requires_grad_any": false,
+          "grad_fn_any": false,
+          "all_cuda": true,
+          "floating_dtype_consistent": true,
+          "inspected_tensor_count": 70
+        },
+        "weights_unchanged": true,
+        "gradient_guard_pass": true,
+        "actual_outputs_sha256": "c04500b64d960b3bf4435e9c9b70a2469f842be7faf4d8c18da5d2a9fc28daf3",
+        "max_weight_input_rounding_error": 2.384185793236071e-8,
+        "max_event_input_rounding_error": 7.629394538355427e-7,
+        "passed": true
+      },
+      {
+        "profile": "after",
+        "model_id": "4b05deb1f1babdd4f7cb06c2ddcbca160cbf4e7636df0870d9751d7a84d3558e",
+        "case_count": 27,
+        "observation_count": 54,
+        "max_absolute_error": {
+          "state": 8.33726476745511e-8,
+          "features": 8.33726476745511e-8,
+          "heads": 1.0721450571793412e-7,
+          "clock": 0.0000015258789076710855
+        },
+        "cpu_action_agreement": {
+          "matches": 54,
+          "total": 54,
+          "all_match": true
+        },
+        "target_action_agreement": {
+          "matches": 27,
+          "total": 27,
+          "all_match": true
+        },
+        "numeric_pass": true,
+        "dtype": "float32",
+        "absolute_error_budget": 0.00003,
+        "relative_tolerance": 0,
+        "synchronized_forward_seconds": 0.0015570300165563822,
+        "gradient_guard": {
+          "grad_enabled": false,
+          "inference_mode_enabled": true,
+          "requires_grad_any": false,
+          "grad_fn_any": false,
+          "all_cuda": true,
+          "floating_dtype_consistent": true,
+          "inspected_tensor_count": 70
+        },
+        "weights_unchanged": true,
+        "gradient_guard_pass": true,
+        "actual_outputs_sha256": "1208058d70e049aa227f4df4d5d805c15ce2b313a98417d455ef74df2a6f9c73",
+        "max_weight_input_rounding_error": 2.3841858043383013e-8,
+        "max_event_input_rounding_error": 7.629394538355427e-7,
+        "passed": true
+      }
+    ]
+  },
+  "result_gzip_base64": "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",
+  "stderr": "\u001b[1;91mE-001h rocSHMEM\u001b[0m Could not open libnuma. Returning\t\u001b[90mNUMAWrapper@src/gda/numa_wrapper.cpp:48\u001b[0m\n"
+}

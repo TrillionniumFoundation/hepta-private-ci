@@ -1,0 +1,332 @@
+{
+  "schema": "hepta.hcsn.stem.result.v1",
+  "protocol_sha256": "6b8a3c243d556f4c948de02aa5352aee701502652f2e1881ac8b74ce049e0987",
+  "parent_model_id": "726c509a24cb3f0da0523e95f22ef9a12794a452290a90dc026316166584b4eb",
+  "candidate_model_id": "4b05deb1f1babdd4f7cb06c2ddcbca160cbf4e7636df0870d9751d7a84d3558e",
+  "numeric_parameters": 1144,
+  "optimizer_steps": 0,
+  "cpu_construction_seconds": 0.5572079720004695,
+  "history_retained": [
+    18,
+    18
+  ],
+  "new_rule_before": [
+    0,
+    9
+  ],
+  "new_rule_after": [
+    9,
+    9
+  ],
+  "ablations": [
+    {
+      "intervention": "zero readout coefficient for ready_0",
+      "correct_history": 9,
+      "denominator": 18
+    },
+    {
+      "intervention": "zero readout coefficient for memory_0_2",
+      "correct_history": 9,
+      "denominator": 18
+    }
+  ],
+  "maximum_protected_role_weight_drift": 2.444454847215818e-15,
+  "candidate_admitted_in_research_profile": true,
+  "production_owner_adopted": false,
+  "edits": [
+    {
+      "role": "Decision",
+      "model_id": "83db5afbe9226d53d159b2e14e11d3d0543890ad8845bcf76c444b14109358df",
+      "generation": 1,
+      "maximum_protected_role_drift": 4.577765091746696e-16,
+      "field": {
+        "constraint_rows": 260,
+        "constraint_rank": 260,
+        "added_rank": 26,
+        "parameter_dimension": 312,
+        "unconstrained_dimensions_per_output": 52,
+        "largest_singular_value": 2.30217288664427,
+        "smallest_retained_singular_value": 0.6894824724371417,
+        "singular_threshold": 2.30217288664427e-12,
+        "actual_max_residual": 4.577765091746696e-16,
+        "actual_protected_drift": 4.577765091746696e-16,
+        "step_energy": 1.6438679245283006,
+        "prior_energy": 1.6438679245283006,
+        "knowledge_source": "caller_supplied_constraints",
+        "gradients": false,
+        "gpu_construction": false
+      }
+    },
+    {
+      "role": "ActionProposal",
+      "model_id": "4b05deb1f1babdd4f7cb06c2ddcbca160cbf4e7636df0870d9751d7a84d3558e",
+      "generation": 2,
+      "maximum_protected_role_drift": 2.444454847215818e-15,
+      "field": {
+        "constraint_rows": 286,
+        "constraint_rank": 286,
+        "added_rank": 26,
+        "parameter_dimension": 312,
+        "unconstrained_dimensions_per_output": 26,
+        "largest_singular_value": 2.397915761656361,
+        "smallest_retained_singular_value": 0.6894824724371416,
+        "singular_threshold": 2.397915761656361e-12,
+        "actual_max_residual": 2.571189233147918e-15,
+        "actual_protected_drift": 2.614533049785236e-15,
+        "step_energy": 0.964827727645611,
+        "prior_energy": 2.6086956521739104,
+        "knowledge_source": "caller_supplied_constraints",
+        "gradients": false,
+        "gpu_construction": false
+      }
+    }
+  ],
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "source_sha256": {
+    "__init__.py": "2044f65110e74e6421405f1db01d78487c657dab73ff7928469487b7d6465322",
+    "dynamics.py": "ff3529beb75258712f98a9d792cc5f09424cf04254066e728e24566292ec6823",
+    "editing.py": "351be8305d02364c21b857a6c58435c06cdeaa236ebc98b50646b0f146c3fa38",
+    "export_cell.py": "5569e674e72a2765d2e197c374b138836ecc5c3149afae99039de12453c0dec7",
+    "field_edit.py": "7ad771097241c49b59237d14d5f67be0d3245ae58a112e8fc6a05a5bfb9d10be",
+    "model.py": "40f9c947c8b5c758326756d41c12fd4c53a4411222c4cf124bf24e46ba4741dc",
+    "native.py": "810357ece76027848ead2665f2c1eafd1e3082cc8f5f29381930cbb6257d0bb0",
+    "protocol.py": "9f4135b936c5787c9e57c959e7b43dd0144910ace232651cf083c48150d36a5f",
+    "qualify.py": "07649feb5a919ed605eec76835e7ead6119dce5a5e18270699acd79e9ffd9c49",
+    "test_editing.py": "c04e8e0c1ffe33b51805c41c5a9493fb1ce268773107054eac085232f1906f8e",
+    "test_export_cell.py": "1b59c71955048cfb1d2f743fe384bb6fcf041a6db96dfb0d0be8313a0c49f27c",
+    "test_field_edit.py": "10656b01138cb124b935ee3359d43d642bc2ccd269e670c1a7352d0966ec93cf",
+    "test_independent.py": "ae014be755bcc82eaacf47946eb7cdfba1ebe39c1286fec3786ad7103c230f91",
+    "test_native.py": "61159834445bee088c52cef66b30cb601c0a25e663b74427766c1d1a658adbfe"
+  },
+  "limitations": [
+    "27 structured finite tasks",
+    "known numerical rule targets",
+    "no raw language, image, audio, or device observations",
+    "no autonomous discovery of the new rule"
+  ],
+  "hia": {
+    "identity": {
+      "schema": "hepta.hcsn.stem-cell.native-q24.v1",
+      "hepta_source_commit": "11ce24d78c5e75c00005b2ce5b2dc01227f2f5fc",
+      "core_sha256": "ef71c1b374e1e209e573d9c8e163a08dc4b1c1775ca6d274b53f5a0670279041",
+      "elf_sha256": "7ced68bc184b54839708d65b471b3f003ce2a3efc637ef14469635bed77be529",
+      "backend": "HIA direct x86-64 borrowed-byte ABI",
+      "profile": "Q24 renewal step, lowpass and dense affine readout",
+      "coefficient_quantization": "floor nonnegative renewal coefficients",
+      "value_quantization": "nearest-even Q24; signed division toward zero",
+      "host_operations": [
+        "validation",
+        "quantization",
+        "channel/rate computation",
+        "FFI"
+      ],
+      "native_refinement_proved": false,
+      "runtime_owner_adopted": false,
+      "build": {
+        "schema": "hepta.hia.program.direct-native.v1",
+        "ok": true,
+        "status": "native_emitted_not_executed",
+        "profile": "hepta.hia.program.direct-linux-x86_64-borrowed-bytes.v1",
+        "target": "x86_64-unknown-linux-gnu",
+        "kind": "shared",
+        "output": "/tmp/hcsn_85cbbb4d4f72/qualification_v1/native/hcsn_state_readout.so",
+        "supported_core_schemas": [
+          "hepta.hia.program.v1",
+          "hepta.hia.program.v2",
+          "hepta.hia.program.v3",
+          "hepta.hia.program.v4",
+          "hepta.hia.program.v5",
+          "hepta.hia.program.v6",
+          "hepta.hia.program.v7",
+          "hepta.hia.program.v8",
+          "hepta.hia.program.v9"
+        ],
+        "supported_opcodes": [
+          "bit.and",
+          "bit.not",
+          "bit.or",
+          "bit.xor",
+          "bool.and",
+          "bool.not",
+          "bool.or",
+          "borrow.mut",
+          "borrow.read",
+          "buffer.copy",
+          "buffer.copy_range",
+          "buffer.fill",
+          "buffer.fill_range",
+          "buffer.len",
+          "buffer.load",
+          "buffer.load.u64.be",
+          "buffer.load.u64.le",
+          "buffer.move_within",
+          "buffer.new",
+          "buffer.store",
+          "buffer.store.u64.be",
+          "buffer.store.u64.le",
+          "buffer.swap",
+          "buffer.try_new",
+          "call",
+          "chain.empty",
+          "chain.head_mut",
+          "chain.head_read",
+          "chain.is_empty",
+          "chain.pop",
+          "chain.try_push",
+          "compare.eq",
+          "compare.ge",
+          "compare.gt",
+          "compare.le",
+          "compare.lt",
+          "compare.ne",
+          "const",
+          "int.add.checked",
+          "int.add.wrap",
+          "int.cast",
+          "int.div.checked",
+          "int.mul.checked",
+          "int.mul.wrap",
+          "int.neg.checked",
+          "int.rem.checked",
+          "int.shl.checked",
+          "int.shr.checked",
+          "int.sub.checked",
+          "int.sub.wrap",
+          "loan.end",
+          "owner.drop",
+          "owner.move",
+          "select"
+        ],
+        "input_sha256": "ef71c1b374e1e209e573d9c8e163a08dc4b1c1775ca6d274b53f5a0670279041",
+        "core_sha256": "ef71c1b374e1e209e573d9c8e163a08dc4b1c1775ca6d274b53f5a0670279041",
+        "implementation_sha256": "d9893c53210a4530a9610828b8793ce8aa29638a6f9d29c4e0ff4fd2c07e8437",
+        "machine_text_sha256": "fd1a8fc3b81b28b20413725d42180ca7dd74d6ebd4fbd5020dee25e61b41c800",
+        "object_sha256": "e1ea8c741378438472b027ced5cb53becab0c7f184d4da9972b20ffc77e00d3d",
+        "artifact_sha256": "7ced68bc184b54839708d65b471b3f003ce2a3efc637ef14469635bed77be529",
+        "artifact_bytes": 17976,
+        "machine_text_bytes": 7253,
+        "exports": [
+          "dense_readout",
+          "lowpass_q24",
+          "renewal_step"
+        ],
+        "binary_inventory": {
+          "schema": "hepta.elf-shared-abi.v1",
+          "format": "ELF64",
+          "machine": 62,
+          "kind": "ET_DYN",
+          "dynamic_exports": [
+            "dense_readout",
+            "lowpass_q24",
+            "renewal_step"
+          ],
+          "unresolved_imports": [
+            "abort"
+          ],
+          "source_exports_rechecked": true,
+          "claims": {
+            "binary_abi_observed": true,
+            "native_execution_proven": false,
+            "whole_language_memory_safety_proven": false,
+            "backend_refinement_proven": false
+          }
+        },
+        "build_host": {
+          "system": "Linux",
+          "machine": "x86_64",
+          "byteorder": "little",
+          "pointer_bits": 64,
+          "long_bits": 64,
+          "size_t_bits": 64
+        },
+        "toolchain": {
+          "path": "/usr/bin/x86_64-linux-gnu-ld.bfd",
+          "sha256": "d2766988b6a1b1d1518cdc09242e726d1f24e151e16410ada3092b11ffd9081b",
+          "version": "GNU ld (GNU Binutils for Debian) 2.44",
+          "default_target": "elf_x86_64 (explicit emulation)",
+          "mode": "gnu-ld",
+          "role": "link_generated_object_only"
+        },
+        "flags": [
+          "-m",
+          "elf_x86_64",
+          "-shared",
+          "-z",
+          "defs",
+          "-z",
+          "noexecstack",
+          "-z",
+          "relro",
+          "-z",
+          "now",
+          "--build-id=none",
+          "--hash-style=both"
+        ],
+        "function_frames": {
+          "renewal_step": 656,
+          "dense_readout": 960,
+          "lowpass_q24": 160
+        },
+        "machine_plan_sha256": null,
+        "foreign_buffer_exports": [
+          [
+            "dense_readout",
+            1048576
+          ],
+          [
+            "renewal_step",
+            1048576
+          ]
+        ],
+        "implicit_profitability_optimizer_used": false,
+        "parent_death_guarded_linker": false,
+        "external_abi": "SysV AMD64 scalar C functions plus explicit synchronous borrowed-byte pointer/length entrypoints",
+        "runtime_assumptions": [
+          "Linux x86-64 LP64 runtime and ordinary C scalar ABI",
+          "calloc/malloc return null or fresh nonaliasing allocations; calloc initializes every byte",
+          "free releases a live allocation; libc memory functions implement their standard byte semantics",
+          "abort terminates execution; traps do not promise cleanup",
+          "linker, loader, libc and host hardware are trusted; native execution has no VM step/heap/call quotas",
+          "foreign caller supplies live, correctly sized allocations for the synchronous call",
+          "mutable foreign ranges are exclusive and read-only ranges are not concurrently mutated",
+          "numeric guards do not prove allocation provenance or pointer liveness"
+        ],
+        "claims": {
+          "standalone_core_reverified": true,
+          "direct_machine_code": true,
+          "llvm_ir_used": false,
+          "llvm_codegen_used": false,
+          "assembler_used": false,
+          "source_ast_required": false,
+          "rust_reference_required": false,
+          "rust_codegen_used": false,
+          "c_codegen_used": false,
+          "fallback_used": false,
+          "external_linker_used": true,
+          "native_execution_qualified": false,
+          "backend_refinement_proved": false,
+          "whole_language_soundness_proved": false,
+          "self_hosted": false,
+          "foreign_buffer_entrypoints_exposed": true
+        }
+      }
+    },
+    "before": {
+      "maximum_state_error": 1.9501874398697439e-07,
+      "maximum_feature_error": 1.9501874398697439e-07,
+      "maximum_head_error": 1.56072507390137e-07,
+      "actions_agree": 54,
+      "event_count": 54,
+      "passed": true
+    },
+    "after": {
+      "maximum_state_error": 1.9501874398697439e-07,
+      "maximum_feature_error": 1.9501874398697439e-07,
+      "maximum_head_error": 1.56072507390137e-07,
+      "actions_agree": 54,
+      "event_count": 54,
+      "passed": true
+    }
+  }
+}

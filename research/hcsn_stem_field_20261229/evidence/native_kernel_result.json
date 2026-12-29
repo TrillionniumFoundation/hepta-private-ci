@@ -1,0 +1,419 @@
+{
+  "schema": "hepta.hcsn.stem-cell.native-result.v1",
+  "status": "passed",
+  "checks": [
+    {
+      "name": "renewal_integer_parity",
+      "passed": true,
+      "width": 1
+    },
+    {
+      "name": "renewal_float64_bound",
+      "passed": true,
+      "width": 1,
+      "error": 9.822398366887697e-08,
+      "bound": 2.682209014892578e-07
+    },
+    {
+      "name": "renewal_integer_parity",
+      "passed": true,
+      "width": 7
+    },
+    {
+      "name": "renewal_float64_bound",
+      "passed": true,
+      "width": 7,
+      "error": 1.365429352917502e-07,
+      "bound": 2.682209014892578e-07
+    },
+    {
+      "name": "renewal_integer_parity",
+      "passed": true,
+      "width": 64
+    },
+    {
+      "name": "renewal_float64_bound",
+      "passed": true,
+      "width": 64,
+      "error": 1.5193996094620132e-07,
+      "bound": 2.682209014892578e-07
+    },
+    {
+      "name": "renewal_integer_parity",
+      "passed": true,
+      "width": 4096
+    },
+    {
+      "name": "renewal_float64_bound",
+      "passed": true,
+      "width": 4096,
+      "error": 2.126829703463784e-07,
+      "bound": 2.682209014892578e-07
+    },
+    {
+      "name": "upstream_renewal_512_step_trajectory",
+      "passed": true,
+      "steps": 512,
+      "channels": 7,
+      "max_abs_error": 3.2981871320725276e-06,
+      "propagated_bound": 6.2854647068117395e-06,
+      "bitwise_integer_parity": true
+    },
+    {
+      "name": "signed_dense_readout_integer_parity",
+      "passed": true,
+      "rows": 3,
+      "columns": 1
+    },
+    {
+      "name": "dense_readout_float64_bound",
+      "passed": true,
+      "max_abs_error": 9.455168470395847e-08,
+      "max_bound": 1.6876314076181245e-07
+    },
+    {
+      "name": "native_readout_preserves_supplied_parameters",
+      "passed": true
+    },
+    {
+      "name": "actual_edited_weight_reaches_native_output",
+      "passed": true
+    },
+    {
+      "name": "signed_dense_readout_integer_parity",
+      "passed": true,
+      "rows": 7,
+      "columns": 7
+    },
+    {
+      "name": "dense_readout_float64_bound",
+      "passed": true,
+      "max_abs_error": 1.1912725750296005e-07,
+      "max_bound": 3.9650858961365516e-07
+    },
+    {
+      "name": "native_readout_preserves_supplied_parameters",
+      "passed": true
+    },
+    {
+      "name": "actual_edited_weight_reaches_native_output",
+      "passed": true
+    },
+    {
+      "name": "signed_dense_readout_integer_parity",
+      "passed": true,
+      "rows": 11,
+      "columns": 64
+    },
+    {
+      "name": "dense_readout_float64_bound",
+      "passed": true,
+      "max_abs_error": 3.190483095494301e-07,
+      "max_bound": 3.3073353917352863e-06
+    },
+    {
+      "name": "native_readout_preserves_supplied_parameters",
+      "passed": true
+    },
+    {
+      "name": "actual_edited_weight_reaches_native_output",
+      "passed": true
+    },
+    {
+      "name": "signed_dense_readout_integer_parity",
+      "passed": true,
+      "rows": 3,
+      "columns": 511
+    },
+    {
+      "name": "dense_readout_float64_bound",
+      "passed": true,
+      "max_abs_error": 8.870277599104526e-07,
+      "max_bound": 2.2999312801115916e-05
+    },
+    {
+      "name": "native_readout_preserves_supplied_parameters",
+      "passed": true
+    },
+    {
+      "name": "actual_edited_weight_reaches_native_output",
+      "passed": true
+    },
+    {
+      "name": "signed_dense_readout_integer_parity",
+      "passed": true,
+      "rows": 1,
+      "columns": 512
+    },
+    {
+      "name": "dense_readout_float64_bound",
+      "passed": true,
+      "max_abs_error": 3.745006971200837e-07,
+      "max_bound": 2.227704221360006e-05
+    },
+    {
+      "name": "native_readout_preserves_supplied_parameters",
+      "passed": true
+    },
+    {
+      "name": "actual_edited_weight_reaches_native_output",
+      "passed": true
+    },
+    {
+      "name": "signed_lowpass_integer_parity",
+      "passed": true,
+      "values": 257
+    },
+    {
+      "name": "lowpass_float64_bound",
+      "passed": true,
+      "max_abs_error": 8.173462928695585e-08,
+      "bound": 5.960464477539062e-07
+    },
+    {
+      "name": "invalid_request_rejected_before_native_dispatch",
+      "passed": true
+    },
+    {
+      "name": "invalid_request_rejected_before_native_dispatch",
+      "passed": true
+    },
+    {
+      "name": "invalid_request_rejected_before_native_dispatch",
+      "passed": true
+    },
+    {
+      "name": "invalid_request_rejected_before_native_dispatch",
+      "passed": true
+    },
+    {
+      "name": "invalid_request_rejected_before_native_dispatch",
+      "passed": true
+    },
+    {
+      "name": "invalid_request_rejected_before_native_dispatch",
+      "passed": true
+    },
+    {
+      "name": "invalid_request_rejected_before_native_dispatch",
+      "passed": true
+    }
+  ],
+  "native_calls": {
+    "renewal_step": 516,
+    "dense_readout": 10,
+    "lowpass_q24": 257
+  },
+  "integer_state_components": 15504,
+  "max_one_step_state_error": 2.126829703463784e-07,
+  "max_head_error": 8.870277599104526e-07,
+  "max_trajectory_error": 3.2981871320725276e-06,
+  "max_lowpass_error": 8.173462928695585e-08,
+  "identity": {
+    "schema": "hepta.hcsn.stem-cell.native-q24.v1",
+    "hepta_source_commit": "11ce24d78c5e75c00005b2ce5b2dc01227f2f5fc",
+    "core_sha256": "ef71c1b374e1e209e573d9c8e163a08dc4b1c1775ca6d274b53f5a0670279041",
+    "elf_sha256": "7ced68bc184b54839708d65b471b3f003ce2a3efc637ef14469635bed77be529",
+    "backend": "HIA direct x86-64 borrowed-byte ABI",
+    "profile": "Q24 renewal step, lowpass and dense affine readout",
+    "coefficient_quantization": "floor nonnegative renewal coefficients",
+    "value_quantization": "nearest-even Q24; signed division toward zero",
+    "host_operations": [
+      "validation",
+      "quantization",
+      "channel/rate computation",
+      "FFI"
+    ],
+    "native_refinement_proved": false,
+    "runtime_owner_adopted": false,
+    "build": {
+      "schema": "hepta.hia.program.direct-native.v1",
+      "ok": true,
+      "status": "native_emitted_not_executed",
+      "profile": "hepta.hia.program.direct-linux-x86_64-borrowed-bytes.v1",
+      "target": "x86_64-unknown-linux-gnu",
+      "kind": "shared",
+      "output": "/tmp/hcsn_85cbbb4d4f72/native_qualification_v1/native/hcsn_state_readout.so",
+      "supported_core_schemas": [
+        "hepta.hia.program.v1",
+        "hepta.hia.program.v2",
+        "hepta.hia.program.v3",
+        "hepta.hia.program.v4",
+        "hepta.hia.program.v5",
+        "hepta.hia.program.v6",
+        "hepta.hia.program.v7",
+        "hepta.hia.program.v8",
+        "hepta.hia.program.v9"
+      ],
+      "supported_opcodes": [
+        "bit.and",
+        "bit.not",
+        "bit.or",
+        "bit.xor",
+        "bool.and",
+        "bool.not",
+        "bool.or",
+        "borrow.mut",
+        "borrow.read",
+        "buffer.copy",
+        "buffer.copy_range",
+        "buffer.fill",
+        "buffer.fill_range",
+        "buffer.len",
+        "buffer.load",
+        "buffer.load.u64.be",
+        "buffer.load.u64.le",
+        "buffer.move_within",
+        "buffer.new",
+        "buffer.store",
+        "buffer.store.u64.be",
+        "buffer.store.u64.le",
+        "buffer.swap",
+        "buffer.try_new",
+        "call",
+        "chain.empty",
+        "chain.head_mut",
+        "chain.head_read",
+        "chain.is_empty",
+        "chain.pop",
+        "chain.try_push",
+        "compare.eq",
+        "compare.ge",
+        "compare.gt",
+        "compare.le",
+        "compare.lt",
+        "compare.ne",
+        "const",
+        "int.add.checked",
+        "int.add.wrap",
+        "int.cast",
+        "int.div.checked",
+        "int.mul.checked",
+        "int.mul.wrap",
+        "int.neg.checked",
+        "int.rem.checked",
+        "int.shl.checked",
+        "int.shr.checked",
+        "int.sub.checked",
+        "int.sub.wrap",
+        "loan.end",
+        "owner.drop",
+        "owner.move",
+        "select"
+      ],
+      "input_sha256": "ef71c1b374e1e209e573d9c8e163a08dc4b1c1775ca6d274b53f5a0670279041",
+      "core_sha256": "ef71c1b374e1e209e573d9c8e163a08dc4b1c1775ca6d274b53f5a0670279041",
+      "implementation_sha256": "d9893c53210a4530a9610828b8793ce8aa29638a6f9d29c4e0ff4fd2c07e8437",
+      "machine_text_sha256": "fd1a8fc3b81b28b20413725d42180ca7dd74d6ebd4fbd5020dee25e61b41c800",
+      "object_sha256": "e1ea8c741378438472b027ced5cb53becab0c7f184d4da9972b20ffc77e00d3d",
+      "artifact_sha256": "7ced68bc184b54839708d65b471b3f003ce2a3efc637ef14469635bed77be529",
+      "artifact_bytes": 17976,
+      "machine_text_bytes": 7253,
+      "exports": [
+        "dense_readout",
+        "lowpass_q24",
+        "renewal_step"
+      ],
+      "binary_inventory": {
+        "schema": "hepta.elf-shared-abi.v1",
+        "format": "ELF64",
+        "machine": 62,
+        "kind": "ET_DYN",
+        "dynamic_exports": [
+          "dense_readout",
+          "lowpass_q24",
+          "renewal_step"
+        ],
+        "unresolved_imports": [
+          "abort"
+        ],
+        "source_exports_rechecked": true,
+        "claims": {
+          "binary_abi_observed": true,
+          "native_execution_proven": false,
+          "whole_language_memory_safety_proven": false,
+          "backend_refinement_proven": false
+        }
+      },
+      "build_host": {
+        "system": "Linux",
+        "machine": "x86_64",
+        "byteorder": "little",
+        "pointer_bits": 64,
+        "long_bits": 64,
+        "size_t_bits": 64
+      },
+      "toolchain": {
+        "path": "/usr/bin/x86_64-linux-gnu-ld.bfd",
+        "sha256": "d2766988b6a1b1d1518cdc09242e726d1f24e151e16410ada3092b11ffd9081b",
+        "version": "GNU ld (GNU Binutils for Debian) 2.44",
+        "default_target": "elf_x86_64 (explicit emulation)",
+        "mode": "gnu-ld",
+        "role": "link_generated_object_only"
+      },
+      "flags": [
+        "-m",
+        "elf_x86_64",
+        "-shared",
+        "-z",
+        "defs",
+        "-z",
+        "noexecstack",
+        "-z",
+        "relro",
+        "-z",
+        "now",
+        "--build-id=none",
+        "--hash-style=both"
+      ],
+      "function_frames": {
+        "renewal_step": 656,
+        "dense_readout": 960,
+        "lowpass_q24": 160
+      },
+      "machine_plan_sha256": null,
+      "foreign_buffer_exports": [
+        [
+          "dense_readout",
+          1048576
+        ],
+        [
+          "renewal_step",
+          1048576
+        ]
+      ],
+      "implicit_profitability_optimizer_used": false,
+      "parent_death_guarded_linker": false,
+      "external_abi": "SysV AMD64 scalar C functions plus explicit synchronous borrowed-byte pointer/length entrypoints",
+      "runtime_assumptions": [
+        "Linux x86-64 LP64 runtime and ordinary C scalar ABI",
+        "calloc/malloc return null or fresh nonaliasing allocations; calloc initializes every byte",
+        "free releases a live allocation; libc memory functions implement their standard byte semantics",
+        "abort terminates execution; traps do not promise cleanup",
+        "linker, loader, libc and host hardware are trusted; native execution has no VM step/heap/call quotas",
+        "foreign caller supplies live, correctly sized allocations for the synchronous call",
+        "mutable foreign ranges are exclusive and read-only ranges are not concurrently mutated",
+        "numeric guards do not prove allocation provenance or pointer liveness"
+      ],
+      "claims": {
+        "standalone_core_reverified": true,
+        "direct_machine_code": true,
+        "llvm_ir_used": false,
+        "llvm_codegen_used": false,
+        "assembler_used": false,
+        "source_ast_required": false,
+        "rust_reference_required": false,
+        "rust_codegen_used": false,
+        "c_codegen_used": false,
+        "fallback_used": false,
+        "external_linker_used": true,
+        "native_execution_qualified": false,
+        "backend_refinement_proved": false,
+        "whole_language_soundness_proved": false,
+        "self_hosted": false,
+        "foreign_buffer_entrypoints_exposed": true
+      }
+    }
+  },
+  "elapsed_seconds": 4.474800092000805
+}
