@@ -2373,6 +2373,23 @@ async fn run_case(
                             ));
                             let owner_view = DurableInferenceControl::open(&journal, 32)?;
                             assert_eq!(owner_view.native_record(reopen::FIFTH), Some(&saved5));
+                            if fourth_delivery == FourthDelivery::Checkpoint
+                                && std::env::var("HEPTA_B04_LOCAL_RECHECK").as_deref() == Ok("v1")
+                            {
+                                inspect_saved_local_turns(
+                                    &owner_view,
+                                    [
+                                        (FIRST, &saved),
+                                        (NEXT, &second),
+                                        (PLAIN, &record),
+                                        (reopen::RENEWED, &fourth),
+                                        (reopen::FIFTH, &saved5),
+                                    ],
+                                )?;
+                                eprintln!(
+                                    "B04_LOCAL_RECHECK saved=5 distinct_claims=5 distinct_requests=5 distinct_turns=5 distinct_terminals=5 same_principal=true same_model=true stop_absent=true external=false"
+                                );
+                            }
                             if let Some((path, bytes)) = normal_receipt {
                                 assert_eq!(
                                     owner_view.native_record(reopen::RENEWED),
@@ -2421,5 +2438,57 @@ async fn run_case(
             eprintln!("B04_HISTORY fixture_closed=true home_removed=true");
         }
     }
+    Ok(())
+}
+
+// Inspect only this disposable owner's immutable records after the final denial.
+// These are physical turns, not learning observations or external adoption.
+fn inspect_saved_local_turns(
+    control: &DurableInferenceControl,
+    expected: [(
+        &str,
+        &codex_hepta_infer_core::durable_control::native::NativeRunRecord,
+    ); 5],
+) -> TestResult<()> {
+    let [(_, first), (_, next), (_, plain), (_, fourth), (_, fifth)] = expected;
+    assert!(first.request.worker_generation < next.request.worker_generation);
+    assert!(next.request.worker_generation < plain.request.worker_generation);
+    assert!(plain.request.worker_generation == fourth.request.worker_generation);
+    assert!(fourth.request.worker_generation < fifth.request.worker_generation);
+    let mut grants = std::collections::BTreeSet::new();
+    let mut requests = std::collections::BTreeSet::new();
+    let mut turns = std::collections::BTreeSet::new();
+    let mut correlations = std::collections::BTreeSet::new();
+    for (key, original) in expected {
+        let row = control.native_record(key).ok_or("missing saved turn")?;
+        assert!(row == original && row.request.request_id == key);
+        assert!(row.request.principal_id == first.request.principal_id);
+        assert!(row.request.model == first.request.model);
+        assert!(row.pre_dispatch_stop.is_none() && row.dispatch_rejection.is_none());
+        let claim = row.dispatch.as_ref().ok_or("missing saved dispatch")?;
+        let answer = row.observation.as_ref().ok_or("missing saved response")?;
+        assert!(answer.succeeded() && answer.thread_id == claim.thread_id);
+        assert!(answer.model_provider == claim.model_provider);
+        assert!(!answer.thread_id.is_empty() && !answer.turn_id.is_empty());
+        assert!(turns.insert((answer.thread_id.as_str(), answer.turn_id.as_str())));
+        let grant = claim
+            .codex_authority_witness_sha256
+            .as_deref()
+            .ok_or("missing saved claim")?;
+        let request = claim
+            .codex_request_digest
+            .as_deref()
+            .ok_or("missing saved request")?;
+        let correlation = answer
+            .codex_terminal_correlation_digest
+            .as_deref()
+            .ok_or("missing saved terminal")?;
+        assert!(claim.codex_authority_epoch == Some(9));
+        assert!(claim.codex_revocation_revision == Some(1));
+        assert!(!grant.is_empty() && grants.insert(grant));
+        assert!(!request.is_empty() && requests.insert(request));
+        assert!(!correlation.is_empty() && correlations.insert(correlation));
+    }
+    assert!(control.native_record(STOP).is_none());
     Ok(())
 }
