@@ -1,0 +1,10 @@
+diff --git a/codex-rs/hepta-neuron/src/causal_witness.rs b/codex-rs/hepta-neuron/src/causal_witness.rs
+--- a/codex-rs/hepta-neuron/src/causal_witness.rs
++++ b/codex-rs/hepta-neuron/src/causal_witness.rs
+@@ -319,3 +319,6 @@
+     }
+     println!("WITNESS compact processes=28 recovered=4 blocked=10 readback=1 replays=3 resumed=4");
+ }
++
++#[path = "causal_race.rs"]
++mod race;
