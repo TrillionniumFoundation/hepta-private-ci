@@ -1,0 +1,59 @@
+{
+  "prior_workflow_blob": "87519397195a2e55c86c5c4013432057e5df0c01",
+  "prior_request_blob": "109db62b7b9470f2b194c6774cd6407c764c55c6",
+  "original_failed_job": "1a2c0d2b213-49c7-1369b",
+  "original_request_digest": "b8908c10d0dd29951fc0ce944811a8eb4f7747c38aecf350f85c165aac710c7d",
+  "original_request_fingerprint": "13299283703476595093",
+  "original_H_exit": 1,
+  "original_module_load_attempts": 1,
+  "original_main_invocations": 0,
+  "original_model_forwards": 0,
+  "original_model_backwards": 0,
+  "original_error": {
+    "message": "No module named 'support'",
+    "phase": "single_qualifier_entry",
+    "traceback": "Traceback (most recent call last):\n  File \"/home/qian-qi/ndu-decoder-cache-q337-282018-v1/workflow.py\", line 207, in main\n    namespace = runpy.run_path(str(root / \"source/qualify.py\"), run_name=\"__frozen_cache_qualifier__\")\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen runpy>\", line 286, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/qian-qi/ndu-decoder-cache-q337-282018-v1/source/qualify.py\", line 11, in <module>\n    import support\nModuleNotFoundError: No module named 'support'\n",
+    "type": "ModuleNotFoundError"
+  },
+  "original_outputs": [
+    {
+      "metadata": {
+        "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gid": 1000,
+        "link_count": 1,
+        "metadata_platform": "linux",
+        "mode": 384,
+        "uid": 1000,
+        "xattr_names": [],
+        "xattr_sha256": {}
+      },
+      "mode": 384,
+      "path": "/home/qian-qi/ndu-decoder-cache-q337-282018-v1/OUTER_RESULT.json",
+      "sha256": "1c27dfd7199d6b421350a71e300ca030315d227caa4ceb2a1a22cae9823cd253",
+      "size": 40471,
+      "version": "66306:27196976:40471:1798531365389199482:1798531365389199482"
+    },
+    {
+      "metadata": {
+        "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gid": 1000,
+        "link_count": 1,
+        "metadata_platform": "linux",
+        "mode": 384,
+        "uid": 1000,
+        "xattr_names": [],
+        "xattr_sha256": {}
+      },
+      "mode": 384,
+      "path": "/home/qian-qi/ndu-decoder-cache-q337-282018-v1/BOOTSTRAP_RESULT.json",
+      "sha256": "5751552a582c14723cc523bf8b0b26ff002d74e3f67a8e20e2ed5b70d50aa3c5",
+      "size": 2732,
+      "version": "66306:27196977:2732:1798531365400199458:1798531365400199458"
+    }
+  ],
+  "scientific_source_unchanged": true,
+  "diagnosis_scope": "Local Python 3.12 standard-library fixture reproduces absent-directory negative finder caching; original H did not record its cache, so that causal mechanism is inferred. New version records the cache and verifies support origin after invalidation.",
+  "official_reference": "https://docs.python.org/3.12/library/importlib.html#importlib.invalidate_caches",
+  "automatic_retries": false,
+  "new_original_entry_not_old_replay": true
+}
