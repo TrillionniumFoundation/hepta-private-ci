@@ -1,0 +1,63 @@
+{
+  "scope": "post hoc read-only reconstruction",
+  "checks": [
+    {
+      "action": "pending_without_commit",
+      "minimum_repeated_calls": 1
+    },
+    {
+      "action": "exact_pending_link",
+      "minimum_repeated_calls": 0,
+      "expected_witness": "b8963c9d689282b8295f566031509eaba67de312a497d31c62fc9351f99a21d8",
+      "expected_segment": "198615d0b565c9482650b45f278e47e41616e32c4cf7784f7a98e303f31e04d7",
+      "expected_checkpoint": "66c4d2b8759da1be28bb1650a4522250e2c5259cc8c748c83daf15bb146412dd"
+    },
+    {
+      "action": "exact_existing_link",
+      "minimum_repeated_calls": 0,
+      "expected_witness": "b8963c9d689282b8295f566031509eaba67de312a497d31c62fc9351f99a21d8",
+      "expected_segment": "198615d0b565c9482650b45f278e47e41616e32c4cf7784f7a98e303f31e04d7",
+      "expected_checkpoint": "66c4d2b8759da1be28bb1650a4522250e2c5259cc8c748c83daf15bb146412dd"
+    }
+  ],
+  "rejections": [
+    "wrong scope",
+    "wrong window",
+    "wrong history",
+    "wrong prior",
+    "wrong floor",
+    "wrong pending",
+    "wrong from_id",
+    "wrong to_id",
+    "missing old.journal",
+    "changed old.journal",
+    "missing 8.frame",
+    "changed 8.frame",
+    "missing 9.intent",
+    "changed 9.intent",
+    "missing journal",
+    "changed journal",
+    "old overlap",
+    "uncommitted link",
+    "plausible later intent",
+    "later segment",
+    "incomplete tail",
+    "wrong body"
+  ],
+  "accepted_phases": 3,
+  "rejected_cases": 22,
+  "computed_model_calls_in_classifier": 0,
+  "externally_supplied": [
+    "floor",
+    "from_id",
+    "history",
+    "pending",
+    "prior",
+    "scope",
+    "to_id",
+    "window"
+  ],
+  "recorded_generation_switches": 1,
+  "restarted_real_supervisor": false,
+  "activated": false
+}
