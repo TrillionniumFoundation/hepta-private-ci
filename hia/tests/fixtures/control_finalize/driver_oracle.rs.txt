@@ -1,0 +1,483 @@
+//! Test harness appended below the complete frozen/current planner module.
+//! Every computed digest calls the unchanged original digest_* function.
+//! Same-module adversarial construction is explicitly separate from public factories.
+use super::*;
+use crate::wire::{Reader,write_records};
+const SOURCE:usize=74600;
+const BODY:usize=74664;
+const REPLY:usize=77776;
+fn id(text:&str)->StableId {StableId::new(text).expect("original StableId")}
+fn digest(text:&str)->Digest32 {Digest32::of_bytes(text.as_bytes())}
+fn changed(value:Digest32)->Digest32 {
+    let mut raw=*value.as_array();raw[0]^=1;Digest32::from_array(raw)
+}
+fn next_generation(value:Generation)->Generation {
+    Generation::new(if value.get()==u64::MAX {1} else {value.get()+1}).expect("generation")
+}
+fn named(prefix:&str,index:usize,width:usize)->StableId {
+    let mut text=format!("{prefix}{index:03}");
+    if width==128 {
+        while text.len()<128 {text.push_str("Az09._-:");}
+        text.truncate(128);
+    }
+    id(&text)
+}
+fn put(bytes:&mut[u8],at:usize,value:u64) {
+    bytes[at..at+8].copy_from_slice(&value.to_le_bytes());
+}
+fn put_id(bytes:&mut[u8],at:usize,value:&StableId) {
+    let raw=value.as_str().as_bytes();
+    assert!((1..=128).contains(&raw.len()));
+    put(bytes,at,u64::try_from(raw.len()).expect("ID length"));
+    bytes[at+8..at+8+raw.len()].copy_from_slice(raw);
+}
+fn put_digest(bytes:&mut[u8],at:usize,value:Digest32) {
+    bytes[at..at+32].copy_from_slice(value.as_array());
+}
+pub struct Case {
+    snapshot:GlobalStateSnapshotV1,
+    prepared:PreparedPlanInputV1,
+    evaluation:NduPlanEvaluationV1,
+    now:u64,
+    specification:[u64;13],
+}
+impl Case {
+    pub fn from_record(raw:&[u8])->Self {
+        let mut reader=Reader::new(raw);
+        let words=std::array::from_fn(|_|reader.q());reader.end();
+        assert_eq!(words[0],1);
+        let seed=words[1];
+        let requested=usize::try_from(words[2]).expect("candidate count");
+        assert!(requested<=128);
+        let count=requested.max(1);
+        let width=usize::try_from(words[3]).expect("width");assert!([8,128].contains(&width));
+        let generation=Generation::new(words[4]).expect("generation");
+        let disposition=crate::wire::disposition(words[9]);
+        let scenario=words[10];assert!(scenario<=27);
+        let full=scenario==22;
+        let owner_count=if full {32} else {1};
+        let owners:Vec<_>=(0..owner_count).map(|i|named("owner",i,width)).collect();
+        let objective=digest(&format!("objective:{seed}"));
+        let configuration=digest(&format!("configuration:{seed}"));
+        let revocation=digest(&format!("revocation:{seed}"));
+        let policy=digest(&format!("snapshot-policy:{seed}"));
+        let summaries:Vec<_>=owners.iter().enumerate().map(|(i,owner)|OwnerSummaryV1 {
+            owner_id:owner.clone(),revision:Revision::new(u64::try_from(i+1).expect("revision")).expect("revision"),
+            objective_digest:objective,body_generation:generation,configuration_digest:configuration,
+            observed_at_micros:1000,expires_at_micros:3000,readiness:OwnerReadinessV1::Ready,
+            source_frontier_digest:digest(&format!("frontier:{seed}:{i}")),
+            support_digest:digest(&format!("support:{seed}:{i}")),
+        }).collect();
+        let request=SnapshotRequestV1 {
+            objective_digest:objective,body_generation:generation,configuration_digest:configuration,
+            revocation_frontier_digest:revocation,snapshot_policy_digest:policy,
+            collected_at_micros:1000,maximum_owner_age_micros:100,expires_at_micros:3000,
+            required_owner_ids:owners.clone(),
+        };
+        let baseline_snapshot=crate::planner_ingress::collect_snapshot(request.clone(),summaries.clone())
+            .expect("real public snapshot constructor");
+        let axis_count=if full {32} else {1};
+        let axes:Vec<_>=(0..axis_count).map(|i|named("axis",i,width)).collect();
+        let candidates:Vec<_>=(0..count).map(|i|{
+            let candidate_id=if i==0 {id("abstain")} else {named("candidate",i,width)};
+            PlanCandidateV1 {
+                candidate_id:candidate_id.clone(),operation_id:named("operation",i,width),
+                plan_digest:digest(&format!("plan:{seed}:{i}")),
+                required_owner_ids:owners.clone(),
+                final_payload_digests:if i==0 {Vec::new()} else {
+                    (0..if full {64} else {2}).map(|j|digest(&format!("payload:{seed}:{i}:{j}"))).collect()
+                },
+                resource_costs:axes.iter().map(|axis|PlannerAxisValueV1 {
+                    axis:axis.clone(),value:FixedQ32::from_raw(if i==0 {0} else {1_i64<<32}),
+                }).collect(),
+            }
+        }).collect();
+        let prepared=crate::planner_ingress::prepare_plan(&baseline_snapshot,PlanningRequestV1 {
+            plan_id:named("plan",0,width),now_micros:1000,deadline_micros:2500,
+            evaluation_policy_digest:digest(&format!("evaluation-policy:{seed}")),
+            resource_profile_digest:digest(&format!("resource-profile:{seed}")),
+            candidates,resource_reservations:axes.iter().map(|axis|ResourceReservationV1 {
+                axis:axis.clone(),endowment:FixedQ32::from_raw(100_i64<<32),essential_floor:FixedQ32::ZERO,
+            }).collect(),
+        }).expect("real public prepared constructor");
+        let ids:Vec<_>=prepared.feasible_candidates.iter().map(|c|c.candidate_id.clone()).collect();
+        let selected=ids.last().expect("public nonempty candidates").clone();
+        let (pareto,advisory)=match disposition {
+            PlanningEvaluationDispositionV1::InfeasibleExplicitAbstain=>(vec![id("abstain")],Some(id("abstain"))),
+            PlanningEvaluationDispositionV1::UniqueParetoRecommendation=>(vec![selected.clone()],Some(selected)),
+            PlanningEvaluationDispositionV1::ScalarizedRecommendation=>(ids.clone(),Some(selected)),
+            PlanningEvaluationDispositionV1::ParetoSetRequiresSlowPath
+            |PlanningEvaluationDispositionV1::ScalarizationTieRequiresSlowPath=>(ids.clone(),None),
+        };
+        let evaluation=crate::planner_ingress::bind_ndu_plan_evaluation_v1(NduPlanEvaluationInputV1 {
+            objective_digest:objective,body_generation:generation,
+            evaluation_policy_digest:prepared.evaluation_policy_digest,
+            evaluation_digest:digest(&format!("evaluation:{seed}")),
+            evaluated_candidate_ids:ids,rejected_candidate_ids:Vec::new(),pareto_candidate_ids:pareto,
+            advisory_candidate_id:advisory,uncertainty_digest:digest(&format!("uncertainty:{seed}")),disposition,
+        }).expect("real public evaluation constructor");
+        let snapshot=if words[5]<u64::MAX {
+            let mut request=request;
+            request.collected_at_micros=words[5];
+            request.expires_at_micros=words[7].max(words[5]+1);
+            let summaries=summaries.into_iter().map(|mut owner|{
+                owner.observed_at_micros=words[5];owner.expires_at_micros=words[7];owner
+            }).collect();
+            let actual=crate::planner_ingress::collect_snapshot(request,summaries)
+                .expect("real sealed snapshot permits expired owner observations");
+            assert_eq!(actual.expires_at_micros,words[7]);
+            actual
+        } else {
+            // No public collector can have a request expiry greater than MAX.
+            // This case is explicitly a bounded-inner adversarial extension.
+            let mut actual=baseline_snapshot.clone();
+            actual.collected_at_micros=words[5];actual.expires_at_micros=words[7];actual
+        };
+        let mut value=Self {snapshot,prepared,evaluation,now:words[6],specification:words};
+        value.prepared.expires_at_micros=words[8];
+        value.scenario();
+        value.finalize_claims();
+        assert!(value.prepared.feasible_candidates.len()<=128);
+        assert!(value.evaluation.evaluated_candidate_ids.len()<=128);
+        assert!(value.evaluation.rejected_candidate_ids.len()<=128);
+        assert!(value.evaluation.pareto_candidate_ids.len()<=128);
+        assert!(!value.prepared.authority.grants_any()&&!value.evaluation.authority.grants_any());
+        value
+    }
+    fn rename_candidates(&mut self,names:Vec<StableId>) {
+        assert_eq!(names.len(),self.prepared.feasible_candidates.len());
+        let map:BTreeMap<_,_>=self.prepared.feasible_candidates.iter().zip(&names)
+            .map(|(candidate,name)|(candidate.candidate_id.clone(),name.clone())).collect();
+        for (candidate,name) in self.prepared.feasible_candidates.iter_mut().zip(names) {candidate.candidate_id=name;}
+        for group in [&mut self.evaluation.evaluated_candidate_ids,
+                      &mut self.evaluation.rejected_candidate_ids,&mut self.evaluation.pareto_candidate_ids] {
+            for value in group {if let Some(next)=map.get(value) {*value=next.clone();}}
+        }
+        if let Some(value)=&mut self.evaluation.advisory_candidate_id {
+            if let Some(next)=map.get(value) {*value=next.clone();}
+        }
+    }
+    fn chosen_or_first(&self)->StableId {
+        self.evaluation.advisory_candidate_id.clone()
+            .unwrap_or_else(||self.prepared.feasible_candidates[0].candidate_id.clone())
+    }
+    fn duplicate_choice(&mut self,zero:bool,times:usize) {
+        let key=self.chosen_or_first();
+        let original=self.prepared.feasible_candidates.iter().find(|c|c.candidate_id==key)
+            .expect("candidate to duplicate").clone();
+        for i in 0..times {
+            let mut value=original.clone();
+            value.plan_digest=if zero&&i+1==times {Digest32::ZERO}
+                else {digest(&format!("duplicate:{}:{i}",self.specification[1]))};
+            value.operation_id=named("different-operation",i,128);
+            value.final_payload_digests=vec![digest(&format!("different-payload:{i}"))];
+            if i+1==times {self.prepared.feasible_candidates.push(value);}
+            else {self.prepared.feasible_candidates.insert(i,value);}
+        }
+    }
+    fn scenario(&mut self) {
+        let seed=self.specification[1];let scenario=self.specification[10];let detail=self.specification[12];
+        match scenario {
+            0|22=>{},
+            1=>{
+                self.duplicate_choice(false,1);
+                let first=self.evaluation.evaluated_candidate_ids[0].clone();
+                self.evaluation.evaluated_candidate_ids.push(first.clone());
+                self.evaluation.rejected_candidate_ids=vec![first.clone(),first];
+                if let Some(value)=self.evaluation.pareto_candidate_ids.first().cloned() {
+                    self.evaluation.pareto_candidate_ids.push(value);
+                }
+            }
+            2=>{
+                let ids=self.evaluation.evaluated_candidate_ids.clone();
+                self.evaluation.evaluated_candidate_ids.extend(ids.iter().rev().cloned());
+                self.evaluation.rejected_candidate_ids=ids;
+            }
+            3=>{
+                self.evaluation.pareto_candidate_ids=vec![id("foreign-P")];
+                self.evaluation.advisory_candidate_id=None;
+                if self.evaluation.disposition!=PlanningEvaluationDispositionV1::ScalarizationTieRequiresSlowPath {
+                    self.evaluation.disposition=PlanningEvaluationDispositionV1::ParetoSetRequiresSlowPath;
+                }
+            }
+            4=>self.duplicate_choice(false,1),
+            5=>self.duplicate_choice(true,1),
+            6=>{
+                let key=self.chosen_or_first();
+                self.prepared.feasible_candidates.iter_mut().rev().find(|c|c.candidate_id==key)
+                    .expect("selected candidate").plan_digest=Digest32::ZERO;
+            }
+            7=>{
+                let names=(0..self.prepared.feasible_candidates.len()).map(|i|named("full",i,128)).collect();
+                self.rename_candidates(names);
+            }
+            8=>{
+                self.prepared.feasible_candidates.clear();
+                self.evaluation.evaluated_candidate_ids.clear();self.evaluation.rejected_candidate_ids.clear();
+                self.evaluation.pareto_candidate_ids=vec![id("foreign-P")];self.evaluation.advisory_candidate_id=None;
+                self.evaluation.disposition=PlanningEvaluationDispositionV1::ParetoSetRequiresSlowPath;
+            }
+            9=>{self.evaluation.evaluated_candidate_ids.pop();},
+            10=>self.evaluation.rejected_candidate_ids.push(id("foreign-R")),
+            11=>{
+                self.evaluation.pareto_candidate_ids=vec![id("foreign-advisory")];
+                self.evaluation.advisory_candidate_id=Some(id("foreign-advisory"));
+                self.evaluation.disposition=PlanningEvaluationDispositionV1::ScalarizedRecommendation;
+            }
+            12=>{
+                self.prepared.feasible_candidates.reverse();self.evaluation.evaluated_candidate_ids.reverse();
+                self.evaluation.rejected_candidate_ids.reverse();self.evaluation.pareto_candidate_ids.reverse();
+            }
+            13=>{
+                self.prepared.resource_rejected_candidate_ids=vec![id("resource-only-b"),id("resource-only-a")];
+                let last=self.evaluation.evaluated_candidate_ids.pop().expect("member");
+                self.evaluation.rejected_candidate_ids=vec![last];
+            }
+            14=>{
+                let ids:Vec<_>=self.prepared.feasible_candidates.iter().map(|c|c.candidate_id.clone()).collect();
+                assert_eq!(ids.len(),128);
+                self.evaluation.evaluated_candidate_ids=ids[..64].iter().chain(ids[..64].iter()).cloned().collect();
+                self.evaluation.rejected_candidate_ids=ids[64..].iter().chain(ids[64..].iter()).cloned().collect();
+            }
+            15=>{
+                for (i,owner) in self.snapshot.owner_summaries.iter_mut().enumerate() {
+                    owner.revision=Revision::new(u64::MAX-u64::try_from(i).expect("index")).expect("revision");
+                    owner.source_frontier_digest=digest(&format!("changed-frontier:{seed}:{detail}:{i}"));
+                    owner.support_digest=digest(&format!("changed-support:{seed}:{detail}:{i}"));
+                }
+            }
+            16=>{
+                for (i,candidate) in self.prepared.feasible_candidates.iter_mut().enumerate() {
+                    candidate.operation_id=named("opaque-operation",i,128);
+                    candidate.required_owner_ids=vec![id("foreign-owner"),id("foreign-owner")];
+                    candidate.final_payload_digests=vec![Digest32::ZERO,digest(&format!("opaque-payload:{seed}:{i}"))];
+                    candidate.resource_costs=vec![
+                        PlannerAxisValueV1 {axis:id("opaque-axis"),value:FixedQ32::from_raw(i64::MIN)},
+                        PlannerAxisValueV1 {axis:id("opaque-axis"),value:FixedQ32::from_raw(i64::MAX)},
+                    ];
+                }
+            }
+            17=>{
+                self.evaluation.evaluation_digest=digest(&format!("changed-evaluation:{seed}:{detail}"));
+                self.evaluation.uncertainty_digest=digest(&format!("changed-uncertainty:{seed}:{detail}"));
+            }
+            18=>{
+                self.prepared.plan_id=named("opaque-plan",usize::try_from(detail).expect("detail"),128);
+                self.prepared.resource_profile_digest=digest(&format!("changed-profile:{seed}:{detail}"));
+                self.prepared.resource_rejected_candidate_ids=vec![id("resource-z"),id("resource-a"),id("resource-z")];
+                let mut source=self.prepared.feasible_candidates.clone();
+                source.push(PlanCandidateV1 {candidate_id:id("source-only"),..source[0].clone()});
+                self.prepared.source_candidate_set_digest=digest_candidates(&source);
+            }
+            19=>{
+                self.snapshot.snapshot_policy_digest=digest(&format!("changed-policy:{seed}:{detail}"));
+                self.snapshot.maximum_owner_age_micros=u64::MAX;
+                self.snapshot.required_owner_set_digest=digest_owner_set(&[id("opaque-required-owner")]);
+                if detail&1!=0 {self.snapshot.missing_owner_ids=vec![id("missing-owner")];}
+                if detail&2!=0 {self.snapshot.stale_owner_ids=vec![id("stale-owner")];}
+                if detail&4!=0 {self.snapshot.unavailable_owner_ids=vec![id("unavailable-owner")];}
+            }
+            20=>{
+                self.snapshot.objective_digest=Digest32::ZERO;self.snapshot.configuration_digest=Digest32::ZERO;
+                self.snapshot.revocation_frontier_digest=Digest32::ZERO;self.snapshot.snapshot_policy_digest=Digest32::ZERO;
+                self.prepared.evaluation_policy_digest=Digest32::ZERO;self.prepared.resource_profile_digest=Digest32::ZERO;
+                self.prepared.source_candidate_set_digest=Digest32::ZERO;
+                self.evaluation.evaluation_digest=Digest32::ZERO;self.evaluation.uncertainty_digest=Digest32::ZERO;
+            }
+            21=>{
+                let symbols=["a","A","0",".","_",":","-","z"];
+                let names=(0..self.prepared.feasible_candidates.len()).map(|i|id(symbols[i])).collect();
+                self.rename_candidates(names);
+            }
+            23=>self.duplicate_choice(false,3),
+            24=>self.prepared.resource_rejected_candidate_ids=vec![id("z"),id("a"),id("z")],
+            25=>{
+                let mut p=self.evaluation.pareto_candidate_ids.clone();p.reverse();
+                if let Some(first)=p.first().cloned() {p.push(first);}
+                self.evaluation.pareto_candidate_ids=p;
+            }
+            26=>{
+                self.evaluation.pareto_candidate_ids=self.prepared.feasible_candidates.iter()
+                    .rev().map(|c|c.candidate_id.clone()).collect();
+                self.evaluation.advisory_candidate_id=None;
+                self.evaluation.disposition=PlanningEvaluationDispositionV1::ParetoSetRequiresSlowPath;
+            }
+            27=>{
+                let first=self.prepared.feasible_candidates.first().expect("first").candidate_id.clone();
+                let last=self.prepared.feasible_candidates.last().expect("last").candidate_id.clone();
+                self.evaluation.advisory_candidate_id=match detail%8 {
+                    0=>None,1=>Some(first.clone()),2=>Some(last.clone()),3=>Some(id("foreign")),
+                    4=>Some(id("abstain")),_=>panic!("advisory specification"),
+                };
+                self.evaluation.pareto_candidate_ids=match detail/8 {
+                    0=>vec![],1=>vec![first.clone()],2=>vec![last],3=>vec![id("foreign")],
+                    4=>vec![id("abstain")],
+                    5=>self.prepared.feasible_candidates.iter().map(|c|c.candidate_id.clone()).collect(),
+                    6=>vec![first.clone(),first],7=>vec![id("foreign"),first],
+                    _=>panic!("Pareto specification"),
+                };
+            }
+            _=>panic!("scenario"),
+        }
+    }
+    fn finalize_claims(&mut self) {
+        let mask=self.specification[11];
+        assert_eq!(mask>>19,0);
+        let fault=|bit: u32|mask&(1_u64<<bit)!=0_u64;
+        if fault(1) {
+            if self.snapshot.collected_at_micros==0 {self.snapshot.collected_at_micros=1;}
+            self.now=self.snapshot.collected_at_micros-1;
+        }
+        if fault(2) {self.snapshot.expires_at_micros=self.now;}
+        if fault(3) {self.snapshot.missing_owner_ids.push(id("fault-missing-owner"));}
+        if fault(4) {self.prepared.expires_at_micros=self.now;}
+        self.snapshot.snapshot_digest=digest_snapshot(&self.snapshot);
+        if fault(0) {self.snapshot.snapshot_digest=changed(self.snapshot.snapshot_digest);}
+        self.prepared.snapshot_digest=self.snapshot.snapshot_digest;
+        self.prepared.objective_digest=self.snapshot.objective_digest;
+        self.prepared.body_generation=self.snapshot.body_generation;
+        self.prepared.configuration_digest=self.snapshot.configuration_digest;
+        self.prepared.revocation_frontier_digest=self.snapshot.revocation_frontier_digest;
+        if fault(7) {self.prepared.snapshot_digest=changed(self.prepared.snapshot_digest);}
+        if fault(8) {self.prepared.objective_digest=changed(self.prepared.objective_digest);}
+        if fault(9) {self.prepared.body_generation=next_generation(self.prepared.body_generation);}
+        if fault(10) {self.prepared.configuration_digest=changed(self.prepared.configuration_digest);}
+        if fault(11) {self.prepared.revocation_frontier_digest=changed(self.prepared.revocation_frontier_digest);}
+        self.prepared.candidate_set_digest=digest_candidates(&self.prepared.feasible_candidates);
+        if fault(6) {self.prepared.candidate_set_digest=changed(self.prepared.candidate_set_digest);}
+        self.prepared.prepared_digest=digest_prepared_plan(&self.prepared);
+        if fault(5) {self.prepared.prepared_digest=changed(self.prepared.prepared_digest);}
+        self.evaluation.objective_digest=self.prepared.objective_digest;
+        self.evaluation.body_generation=self.prepared.body_generation;
+        self.evaluation.evaluation_policy_digest=self.prepared.evaluation_policy_digest;
+        if fault(13) {self.evaluation.evaluation_policy_digest=changed(self.evaluation.evaluation_policy_digest);}
+        if fault(14) {self.evaluation.objective_digest=changed(self.evaluation.objective_digest);}
+        if fault(15) {self.evaluation.body_generation=next_generation(self.evaluation.body_generation);}
+        if fault(16) {self.evaluation.evaluated_candidate_ids.push(id("fault-foreign-evaluated"));}
+        if fault(18) {
+            self.evaluation.disposition=PlanningEvaluationDispositionV1::ScalarizedRecommendation;
+            self.evaluation.pareto_candidate_ids=vec![id("fault-advisory-outside")];
+            self.evaluation.advisory_candidate_id=Some(id("fault-advisory-outside"));
+        }
+        if fault(17) {
+            self.evaluation.pareto_candidate_ids.clear();
+            self.evaluation.advisory_candidate_id=Some(id("fault-invalid-disposition"));
+        }
+        self.evaluation.binding_digest=digest_ndu_evaluation(&self.evaluation);
+        if fault(12) {self.evaluation.binding_digest=changed(self.evaluation.binding_digest);}
+    }
+    pub fn frame(&self)->Vec<u8> {
+        let s=&self.snapshot;let p=&self.prepared;let e=&self.evaluation;
+        let mut raw=vec![0;SOURCE];
+        let header=[
+            1,self.now,s.collected_at_micros,s.expires_at_micros,
+            s.missing_owner_ids.len() as u64,s.stale_owner_ids.len() as u64,s.unavailable_owner_ids.len() as u64,
+            p.expires_at_micros,u64::from(p.authority.grants_any()),u64::from(e.authority.grants_any()),
+            s.body_generation.get(),p.body_generation.get(),e.body_generation.get(),
+            p.feasible_candidates.len() as u64,e.evaluated_candidate_ids.len() as u64,
+            e.rejected_candidate_ids.len() as u64,e.pareto_candidate_ids.len() as u64,
+            u64::from(e.disposition.tag()),u64::from(e.advisory_candidate_id.is_some()),0,
+        ];
+        for (i,value) in header.into_iter().enumerate() {put(&mut raw,8*i,value);}
+        let digests=[
+            s.snapshot_digest,digest_snapshot(s),p.prepared_digest,digest_prepared_plan(p),
+            p.candidate_set_digest,digest_candidates(&p.feasible_candidates),p.snapshot_digest,
+            s.objective_digest,p.objective_digest,e.objective_digest,s.configuration_digest,
+            p.configuration_digest,s.revocation_frontier_digest,p.revocation_frontier_digest,
+            e.binding_digest,digest_ndu_evaluation(e),p.evaluation_policy_digest,e.evaluation_policy_digest,
+        ];
+        for (i,value) in digests.into_iter().enumerate() {put_digest(&mut raw,160+32*i,value);}
+        if let Some(advisory)=&e.advisory_candidate_id {put_id(&mut raw,736,advisory);}
+        for (i,candidate) in p.feasible_candidates.iter().enumerate() {
+            put_id(&mut raw,872+168*i,&candidate.candidate_id);
+            put_digest(&mut raw,1008+168*i,candidate.plan_digest);
+        }
+        for (base,values) in [(22376,&e.evaluated_candidate_ids),(39784,&e.rejected_candidate_ids),
+                              (57192,&e.pareto_candidate_ids)] {
+            for (i,value) in values.iter().enumerate() {put_id(&mut raw,base+136*i,value);}
+        }
+        raw
+    }
+    #[cfg(feature="hia-native")]
+    pub fn admitted(&self,source:&[u8],output:&[u8])->bool {
+        super::finalize_native::raw_reply_probe::admitted(
+            &self.snapshot,&self.prepared,&self.evaluation,self.now,source,output)
+    }
+    pub fn whole_record(&self,index:usize)->Vec<u8> {
+        let inner=super::finalize_plan(&self.snapshot,&self.prepared,&self.evaluation,self.now);
+        let public=crate::planner_ingress::finalize_plan(&self.snapshot,&self.prepared,&self.evaluation,self.now);
+        for result in [&inner,&public] {
+            if let Ok(receipt)=result {
+                assert_eq!(receipt.receipt_digest,digest_plan_receipt(receipt),"original receipt hash");
+                assert!(!receipt.authority.grants_any(),"receipt grants authority");
+            }
+        }
+        let input=format!("{index}:now:{}\n{index}:snapshot:{:?}\n{index}:prepared:{:?}\n{index}:evaluation:{:?}\n",
+            self.now,self.snapshot,self.prepared,self.evaluation).into_bytes();
+        let results=format!("{index}:inner:{inner:?}\n{index}:public:{public:?}\n").into_bytes();
+        write_records(&[self.frame(),input,results])
+    }
+    #[cfg(not(feature="hia-native"))]
+    fn original_status(&self,result:&Result<FeasiblePlanReceiptV1,PlannerError>)->u64 {
+        if let Err(error)=validate_snapshot_for_planning(&self.snapshot,self.now) {
+            assert_eq!(result,&Err(error.clone()));
+            return match error {
+                PlannerError::PreparedPlanMismatch=>1,
+                PlannerError::InvalidTime("clock precedes snapshot collection")=>2,
+                PlannerError::SnapshotExpired=>3,PlannerError::IncompleteSnapshot=>4,
+                other=>panic!("unexpected original snapshot error: {other:?}"),
+            };
+        }
+        match result {
+            Ok(_)=>0,Err(PlannerError::SnapshotExpired)=>5,Err(PlannerError::PreparedPlanMismatch)=>6,
+            Err(PlannerError::EvaluationBindingMismatch)=>7,Err(PlannerError::MixedObjective)=>8,
+            Err(PlannerError::MixedBodyGeneration)=>9,Err(PlannerError::EvaluationDispositionMismatch)=>11,
+            Err(PlannerError::EvaluationCandidateSetMismatch)=>{
+                if validate_evaluation_candidate_set(&self.prepared,&self.evaluation).is_err() {10} else {12}
+            }
+            other=>panic!("unexpected full original result: {other:?}"),
+        }
+    }
+    #[cfg(not(feature="hia-native"))]
+    pub fn expected_reply(&self)->Vec<u8> {
+        let source=self.frame();
+        let result=super::finalize_plan(&self.snapshot,&self.prepared,&self.evaluation,self.now);
+        let status=self.original_status(&result);
+        let mut output=vec![0;REPLY];put(&mut output,0,1);put(&mut output,8,status);
+        let c=&self.prepared.feasible_candidates;let e=&self.evaluation;
+        for (i,count) in [c.len(),e.evaluated_candidate_ids.len(),e.rejected_candidate_ids.len(),e.pareto_candidate_ids.len()]
+            .into_iter().enumerate() {put(&mut output,32+8*i,count as u64);}
+        output[64..BODY].copy_from_slice(&source);
+        if (1..=9).contains(&status) {return output;}
+        // These are only witness projections; the actual complete original Result above is the oracle.
+        for (i,candidate) in c.iter().enumerate() {
+            let found=e.evaluated_candidate_ids.iter().position(|id|id==&candidate.candidate_id)
+                .map(|j|j+1).or_else(||e.rejected_candidate_ids.iter()
+                    .position(|id|id==&candidate.candidate_id).map(|j|129+j)).unwrap_or(0);
+            put(&mut output,BODY+8*i,found as u64);
+        }
+        for (base,group) in [(BODY+1024,&e.evaluated_candidate_ids),(BODY+2048,&e.rejected_candidate_ids)] {
+            for (i,id) in group.iter().enumerate() {
+                let found=c.iter().position(|candidate|&candidate.candidate_id==id).map(|j|j+1).unwrap_or(0);
+                put(&mut output,base+8*i,found as u64);
+            }
+        }
+        if status==10 {return output;}
+        let advisory_pareto=e.advisory_candidate_id.as_ref().and_then(|id|
+            e.pareto_candidate_ids.iter().position(|item|item==id)).map(|j|j+1).unwrap_or(0);
+        put(&mut output,BODY+3072,advisory_pareto as u64);
+        if status!=0 {return output;}
+        let receipt=result.expect("original successful receipt");
+        if let Some(id)=receipt.chosen_candidate_id.as_ref() {
+            let index=c.iter().rposition(|candidate|&candidate.candidate_id==id).expect("original last-wins choice");
+            assert_eq!(receipt.chosen_plan_digest,Some(c[index].plan_digest));
+            put(&mut output,16,(index+1) as u64);
+            put_digest(&mut output,BODY+3080,receipt.chosen_plan_digest.expect("Some, including ZERO"));
+        } else {assert_eq!(receipt.chosen_plan_digest,None);}
+        let disclosure=match receipt.search_disclosure {
+            SearchDisclosureV1::BoundedCandidateSetOnly=>21001,SearchDisclosureV1::UniqueParetoOnBoundedSet=>21002,
+            SearchDisclosureV1::ScalarizedBoundedSet=>21003,SearchDisclosureV1::UnresolvedParetoFrontier=>21004,
+        };
+        put(&mut output,24,disclosure);output
+    }
+}

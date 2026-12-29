@@ -141,7 +141,7 @@
       "outputs": [
         "FeasiblePlanReceiptV1"
       ],
-      "state": "source_implemented",
+      "state": "source_implemented_partial_hia_opt_in_not_product_composed",
       "authority": "deny_all",
       "tests": [
         {
@@ -155,12 +155,48 @@
         {
           "path": "codex-rs/hepta-control-plane/src/planner_tests.rs",
           "symbol": "evaluation_policy_is_frozen_before_ndu_evaluation"
-        }
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/finalize_native_tests.rs",
+          "symbol": "native_finalize_matches_complete_original_results_for_all_dispositions"
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/finalize_native_tests.rs",
+          "symbol": "native_public_clock_error_keeps_priority_over_snapshot_integrity"
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/finalize_native_tests.rs",
+          "symbol": "native_last_duplicate_choice_preserves_some_zero_digest"
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/finalize_native_tests.rs",
+          "symbol": "native_actual_expired_owner_snapshot_keeps_original_error_order"
+        },
+        "hia/tests/test_control_finalize_abi.py",
+        "hia/tests/fixtures/control_finalize/manifest.json"
       ],
       "designOperation": "finalize_plan",
       "mappingClass": "owner_native",
-      "delegatedCallees": [],
-      "sourcePathExists": true
+      "delegatedCallees": [
+        {
+          "symbol": "finalize",
+          "path": "codex-rs/hepta-control-plane/src/finalize_native.rs"
+        },
+        {
+          "symbol": "decode",
+          "path": "codex-rs/hepta-control-plane/src/finalize_admission.rs"
+        },
+        {
+          "symbol": "control_finalize",
+          "path": "codex-rs/utils/hia-native/src/control_finalize.rs"
+        },
+        {
+          "symbol": "f0",
+          "path": "hia/control_finalize.hepta"
+        }
+      ],
+      "sourcePathExists": true,
+      "sourceSemantics": "The unchanged public planner ingress checks the clock before inner finalize. Its opt-in HIA kernel preserves original snapshot/prepared/evaluation first-error order, candidate/evaluated/rejected set equality including duplicates and overlap, all five disposition rules, advisory/Pareto membership, last matching original candidate and receipt disclosure. Complete StableIds, full nonzero u64 generations, full u64 times including actually collected expired snapshots, and Some(Digest32::ZERO) are retained. The 74600-byte source and 77776-byte reply remain below the original 1 MiB per-buffer cap. The typed decoder binds the complete original-object input echo, first/absence membership witnesses, original error order, choice and disclosure before constructing the unchanged hashed receipt. Public ingress, sealed DENY_ALL, snapshot collection, opaque NDU owner evaluation, binding hashes and grant/durable interfaces retain their implementations. The full original b65 planner and type/caller files are frozen and authenticated by real Git objects. Original Rust remains for default and full-object comparison, without a failed-native fallback. Authored 854-case oracle and four unit tests are not execution claims; all whole-owner, production, activation and release gates remain pending."
     },
     {
       "operation": "request_execution_grants",

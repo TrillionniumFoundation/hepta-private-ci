@@ -1,0 +1,677 @@
+{
+  "schema": "codex.hia.control-finalize-buffer-contract.v1",
+  "module": "control_finalize",
+  "borrowed_buffer_capacity": 1048576,
+  "source_bytes": 36896,
+  "source_sha256": "7790f714869ad7fc1fcfa27fbaa6494b19afbd278798c9cbe83d31ab887ffe72",
+  "entry": "f0(readbuf,mutbuf,mutbuf)->u32",
+  "reference": {
+    "revision": "b65ee7206bddfcb3ad50eeb99d2c9a6d1c86fb77",
+    "tree": "4b2265f607adcdb47f8b72f48cad0740cb6fa767",
+    "manifest": "hia/tests/fixtures/control_finalize/manifest.json",
+    "manifest_sha256": "405f351de416f37908083cc03599e186e6a415947573ffc62fbe15cde6d02a4f",
+    "planner_blob": "51f277c7a3529680c62f7eb482b790db46eb0a93"
+  },
+  "original_limits": {
+    "candidates": 128,
+    "evaluated_ids": 128,
+    "rejected_ids": 128,
+    "pareto_ids": 128,
+    "identifier_bytes": 128,
+    "generation_bits": 64,
+    "generation_minimum": 1,
+    "time_bits": 64,
+    "authority": "Only the actual sealed DENY_ALL posture; nonzero wire slots are transport-invalid."
+  },
+  "protocol": {
+    "schema_word": 1,
+    "source_bytes": 74600,
+    "output_bytes": 77776,
+    "workspace_bytes": 0,
+    "reply_header_bytes": 64,
+    "reply_header": [
+      "schema",
+      "status",
+      "selected_original_candidate_position_plus_one_or_zero",
+      "disclosure",
+      "candidate_count",
+      "evaluated_count",
+      "rejected_count",
+      "pareto_count"
+    ],
+    "source_fields": {
+      "schema": 0,
+      "now_micros": 8,
+      "collected_at_micros": 16,
+      "snapshot_expiry": 24,
+      "missing_count": 32,
+      "stale_count": 40,
+      "unavailable_count": 48,
+      "prepared_expiry": 56,
+      "prepared_authority": 64,
+      "evaluation_authority": 72,
+      "snapshot_generation": 80,
+      "prepared_generation": 88,
+      "evaluation_generation": 96,
+      "candidate_count": 104,
+      "evaluated_count": 112,
+      "rejected_count": 120,
+      "pareto_count": 128,
+      "disposition": 136,
+      "advisory_present": 144,
+      "reserved_zero": 152,
+      "digest_pairs_and_bindings": 160,
+      "advisory_id": 736,
+      "candidates": 872,
+      "evaluated_ids": 22376,
+      "rejected_ids": 39784,
+      "pareto_ids": 57192
+    },
+    "digest_order": [
+      "snapshot_claimed",
+      "snapshot_recomputed",
+      "prepared_claimed",
+      "prepared_recomputed",
+      "candidate_set_claimed",
+      "candidate_set_recomputed",
+      "prepared_snapshot",
+      "snapshot_objective",
+      "prepared_objective",
+      "evaluation_objective",
+      "snapshot_configuration",
+      "prepared_configuration",
+      "snapshot_revocation",
+      "prepared_revocation",
+      "evaluation_binding_claimed",
+      "evaluation_binding_recomputed",
+      "prepared_policy",
+      "evaluation_policy"
+    ],
+    "encoding": "All scalar words are little-endian u64. Every StableId retains its complete 1..128 ASCII bytes and zero padding; each candidate row also retains its original 32-byte plan digest.",
+    "source_echo": "The complete 74600-byte input follows the reply header, ending at offset 74664.",
+    "body": {
+      "offset": 74664,
+      "candidate_to_evaluated_or_rejected": 74664,
+      "evaluated_to_candidates": 75688,
+      "rejected_to_candidates": 76712,
+      "advisory_to_pareto": 77736,
+      "selected_original_plan_digest": 77744
+    },
+    "membership": "Three 128-word maps prove equality between the original candidate set and evaluated/rejected union. Positions select the first matching original occurrence; union positions prefer evaluated, otherwise encode 128 plus the rejected position. Duplicate and overlap semantics remain those of the original BTreeSet comparison.",
+    "choice": "Advisory selection records the final original candidate occurrence, matching original BTreeMap last-wins. Position zero means None independently of digest bytes, retaining Some(Digest32::ZERO). No Pareto subset or evaluated-plus-rejected total bound is added to the inner finalize domain.",
+    "first_error": "Statuses 1..9 return zero choice/disclosure/body. Status 10 retains all three membership maps and zeros subsequent fields; status 11 additionally retains the advisory/Pareto witness; status 12 retains all witnesses and a zero choice/disclosure/digest. Only success carries the selected digest and disclosure.",
+    "time_domain": "Comparisons preserve full u64 values. A real collected snapshot may already be expired, including expiry zero or expiry <= collection. No additional relation is imposed.",
+    "invalid": 4294967295,
+    "short_output": 4294967294,
+    "atomic_rejection": "Invalid extent, shape, authority, ID grammar/padding, workspace or output capacity returns without modifying source, output or workspace. Invalid shape precedes short output. Complete replies preserve all output suffix bytes."
+  },
+  "statuses": {
+    "0": "success",
+    "1": "PreparedPlanMismatch: snapshot digest",
+    "2": "InvalidTime(clock precedes snapshot collection)",
+    "3": "SnapshotExpired: snapshot",
+    "4": "IncompleteSnapshot",
+    "5": "SnapshotExpired: prepared plan",
+    "6": "PreparedPlanMismatch: prepared digest, candidate digest or bindings",
+    "7": "EvaluationBindingMismatch",
+    "8": "MixedObjective",
+    "9": "MixedBodyGeneration",
+    "10": "EvaluationCandidateSetMismatch: unequal sets",
+    "11": "EvaluationDispositionMismatch",
+    "12": "EvaluationCandidateSetMismatch: advisory absent from candidates"
+  },
+  "disclosures": {
+    "21001": "BoundedCandidateSetOnly",
+    "21002": "UniqueParetoOnBoundedSet",
+    "21003": "ScalarizedBoundedSet",
+    "21004": "UnresolvedParetoFrontier"
+  },
+  "typed_admission": "The complete original objects are encoded with original digest recomputations. The decoder binds the full source echo, counts, every first or absence membership witness, inactive padding, the original first-error order, the last matching candidate, chosen digest and disclosure before constructing the original receipt. Native failures never select a Rust fallback.",
+  "production_boundary": "The unchanged public clock ingress runs before inner finalize. Original host digest functions, complete receipt construction, authority DENY_ALL and grant/durable interfaces retain their implementations. This slice delegates the inner finalization decision, not snapshot collection, NDU owner evaluation or authorization.",
+  "whole_owner_migrated": false,
+  "productionImplementation": false,
+  "new_durable_owner": false,
+  "historical_qualification_transferred": false,
+  "corpus": {
+    "whole_object_cases": 854,
+    "specification_bytes": 95656,
+    "specification_sha256": "2f23c25dc4c70a68ff2b8f6e12c4468a04da54c1f2bb8f1746b7997321bb169e",
+    "inventory_sha256": "3b56848d1e4d23462e364d98752e5c5e1174879e634a7dc07c79c561b403a3e8"
+  },
+  "qualification_inputs": [
+    {
+      "path": "codex-rs/Cargo.lock",
+      "bytes": 423906,
+      "sha256": "fdd8a153087ebb0ee3d8f6d8d4a9e7d4a27148c5a94cf4ba314e56823a6443e9",
+      "git_blob": "9342ab4a79e82e35daddf4e1ae09026e870e63b4"
+    },
+    {
+      "path": "codex-rs/Cargo.toml",
+      "bytes": 23649,
+      "sha256": "5533a8acc4e2f2fd43b69c476f5a3f0e384c906a96b1e89c5f04c6be1546d0a2",
+      "git_blob": "a52b4ceaebe12f5b681e9d1b78cef7840b691aef"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/Cargo.toml",
+      "bytes": 6633,
+      "sha256": "333d07ad73add3112d584ce7e3e8082b81e79f7a6f576bf9899b3ad5a5580b57",
+      "git_blob": "aafb7558e7145a27da6d0658c44a74a8cbcae939"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/Cargo.toml",
+      "bytes": 1010,
+      "sha256": "3c260b5fe99d340357c8ac164d35ba0b9f0b34bb6950166f1d35bc90262e905e",
+      "git_blob": "4835141d495b8fa4e5a42b7a056d25ecd3a4809b"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/finalize_admission.rs",
+      "bytes": 8904,
+      "sha256": "643d58f3bb2aa88d525ee6f8ea5c639e7a24cfebb54d296117d7d45f9b738ee7",
+      "git_blob": "32564d97bdabc1076b3ab60bd3f7aa47972ca01d"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/finalize_codec.rs",
+      "bytes": 4453,
+      "sha256": "90eccd915ae55ce0c11264490331321a7663d9d13af74466ff5b740595652fd4",
+      "git_blob": "37bfd3a7703400f937d98c9c89f22a077520fbc9"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/finalize_native.rs",
+      "bytes": 2652,
+      "sha256": "71cd442ec253ce683fd5c03d7c3fe96756c221e8b8ddab9d860afdfcedc704de",
+      "git_blob": "1e2381ac62ce50b7bddd710242b571363ee4d547"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/finalize_native_tests.rs",
+      "bytes": 8472,
+      "sha256": "3b91b5e5ff741060dbf0e020614661fc6f92fca70e7b0b0598b7252461336da5",
+      "git_blob": "c60478bf8358bf722b0d1dfce0321778fc1223f2"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/lib.rs",
+      "bytes": 16299,
+      "sha256": "6e4077b48ff499be4379a2367150e36d91bec3286da5d95006275c8c34e1e5ce",
+      "git_blob": "5196046d210eacae05712ccaa8fcd0d02be75a34"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner.rs",
+      "bytes": 54025,
+      "sha256": "0ecce97f39ffb733cd9f7a98aea2f066190f16820040edbd947b7d0ed0ff636e",
+      "git_blob": "51ffdf0356dd789a183ce9e7fae2121619a36d29"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_context.rs",
+      "bytes": 9256,
+      "sha256": "0bf73a10bbdaede9756361b66dd24323c2302d295b73855cd55e742ecb79834e",
+      "git_blob": "8526bf8b9afcd46c25c66fe173d341c222212999"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_context_tests.rs",
+      "bytes": 3010,
+      "sha256": "4cb81fac7776b0581c717baf9e2eb601ed59ddcc941e28b276269fe7dc6f699b",
+      "git_blob": "4afd136d85362dc98613a12085eec82444382cc1"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_ingress.rs",
+      "bytes": 4125,
+      "sha256": "da1f9fbf24fc8b6c32bc3da9743b51109e4f8875d079dc67b76f97f2d1bfe16e",
+      "git_blob": "af9c828dbee746e1ffe6bf987d510ae031fae294"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_ingress_tests.rs",
+      "bytes": 5150,
+      "sha256": "39fdb645c48eb7bb2bbb35c8fc3f3e12d954c702f491a8e35cd2db7f853e3c73",
+      "git_blob": "6f5974ade7911ee25ae0b7d5c96f5b8ce4c70c68"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_ndu.rs",
+      "bytes": 7826,
+      "sha256": "008c9c6b0393a03ea888b0e4cc5957b8953ed3fddd32322b6b69b7e7d8ae679a",
+      "git_blob": "9ed0897a941bed8b1a688a7733271c9644bf40f9"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_ndu_tests.rs",
+      "bytes": 13113,
+      "sha256": "439adc2cd6861bca477c484250cc8c7f5a224b25174b7a0dba0e5da9d7fb82c6",
+      "git_blob": "b136175cc0b09041d54e0e0674f4c4db4ea604db"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_tests.rs",
+      "bytes": 16298,
+      "sha256": "4e43245776a405e5389538a28a44a28d5cec19f6603c8cba02ea8bfc4a49b146",
+      "git_blob": "3a7236dc33f68d079229ca4aded4db5a9fac18f2"
+    },
+    {
+      "path": "codex-rs/hepta-runtime/Cargo.toml",
+      "bytes": 1265,
+      "sha256": "da2f9ac7088a56d4cda797c92e6ca1ffa760e778e2bf04bf52bdd85e43345047",
+      "git_blob": "35be688340a28cc6148ef4c66ce9e8bed5427f54"
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/Cargo.toml",
+      "bytes": 3459,
+      "sha256": "e500391d04df0189b946ffd9c4c65a5049d753b1fa277640fdc71bd633b070ff",
+      "git_blob": "5954b2eed967b0ef0c472124522360109402c8e0"
+    },
+    {
+      "path": "codex-rs/hepta-types/src/bounded.rs",
+      "bytes": 3413,
+      "sha256": "5907602ef8128b3237991e737e2fc687eb5ac9c716505cc7d884eed9523ea2a9",
+      "git_blob": "5b8afd7be362d5383283d03b785b57b6128fa28d"
+    },
+    {
+      "path": "codex-rs/hepta-types/src/digest.rs",
+      "bytes": 5836,
+      "sha256": "3adc2bc0baca876896efe1214cfd821bab5559db58bb2c278804129f6590e2a6",
+      "git_blob": "42aeca81d0710738d5ca0284a29460fb4b323ca4"
+    },
+    {
+      "path": "codex-rs/hepta-types/src/fixed.rs",
+      "bytes": 5451,
+      "sha256": "f779edacd5aea64356628e9bb23d51ae13b0f163f0e1b211044b3a37a20cb3bc",
+      "git_blob": "b5cf0de5e013e4f6d4416609de0f293d7865203e"
+    },
+    {
+      "path": "codex-rs/hepta-types/src/identity.rs",
+      "bytes": 14230,
+      "sha256": "54ff6e702ba06745586ca54b04cf7464e03e6b1b3fe59335daae8d00f9b9a559",
+      "git_blob": "1062733e9bcc294f6c04b8224eb604168ea729af"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/Cargo.toml",
+      "bytes": 4418,
+      "sha256": "e4e1ce78abddc7a1aa610aa306a8be1f41fd2648aac9fd7cd559c17f145f4587",
+      "git_blob": "1ae5ed210473526bf24d6e9fb8b938049c4e67da"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/build.rs",
+      "bytes": 13506,
+      "sha256": "74ab3a10abc5ea72a9a1cc208b8286aba72e4676b227804598dd49fb737979f0",
+      "git_blob": "c309ab4a7baf4413e8274b4339db84aeac30c34f"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/borrowed.rs",
+      "bytes": 1583,
+      "sha256": "64befd08864665eaa9bfe8d9bd8364e6ad07eb3bfa47a8a72da7ab423e910228",
+      "git_blob": "2f93b71eaea6ed258360c0963553820531b8998a"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/control_finalize.rs",
+      "bytes": 607,
+      "sha256": "6bfeaf7650432f882a223d0ee05198fea9a416d11d1e36f89a8002c25314410f",
+      "git_blob": "d52307c9ebfb0af8106a1568275c0e39805c3827"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/lib.rs",
+      "bytes": 23115,
+      "sha256": "3278e539d789be760b21123a310c8da998c6097f46a49b9b0584f3bde7e668aa",
+      "git_blob": "5e4544d2336beacaa7d081b5a43e505282aee5af"
+    },
+    {
+      "path": "hia/control_finalize.hepta",
+      "bytes": 36896,
+      "sha256": "7790f714869ad7fc1fcfa27fbaa6494b19afbd278798c9cbe83d31ab887ffe72",
+      "git_blob": "7bf2af4cd2a9d19627d1e913425db403ae2503c1"
+    },
+    {
+      "path": "hia/joint_module_roles.json",
+      "bytes": 220918,
+      "sha256": "14f32fbef172a5c1419ca03e1149991853a3d46b41e89fe93b8ce78ba3dc2378",
+      "git_blob": "2cf230296d6e7930e9d2f9152108a97065bfd724"
+    },
+    {
+      "path": "hia/tests/borrowed_over_capacity_probe.py",
+      "bytes": 1828,
+      "sha256": "0681e6f9c7562c1f2b8611d4d988f23c95fe44ec8f6e84595de0ae88ead69e5c",
+      "git_blob": "c8931127aaff72bee3feaddfe48b0cec4dff4007"
+    },
+    {
+      "path": "hia/tests/control_finalize_cases.py",
+      "bytes": 5318,
+      "sha256": "9088eb2e7759621eb7f8970b0447f9ab74a87255ea3273f8653691f06d103397",
+      "git_blob": "3924de22f649f502a6469edeb0c2940bf132dd74"
+    },
+    {
+      "path": "hia/tests/control_finalize_protocol.py",
+      "bytes": 1317,
+      "sha256": "b5ab8670ccd0ab50c5f4bb97c375cf047d978d247e90dcd5979df8006425a5fc",
+      "git_blob": "0d40e01cabe2fda8eab6f3350450377da55db9ef"
+    },
+    {
+      "path": "hia/tests/control_finalize_reply_mutations.py",
+      "bytes": 5613,
+      "sha256": "3f8e4814e39cdc875eb488aa7c4df8b28caa3c19c9117c50e6fb615e0ad32411",
+      "git_blob": "7a0af1aadd8b0f31994df15608ae67ab1f18e1eb"
+    },
+    {
+      "path": "hia/tests/control_finalize_repo.py",
+      "bytes": 19963,
+      "sha256": "ea7e86ca031598d31834bb3cab0e257cd46f800b02303732329f29cdada74ab5",
+      "git_blob": "fd94e9be7ef1fe84452d5312733060664696f289"
+    },
+    {
+      "path": "hia/tests/fixtures/control_finalize/codex-rs__Cargo.lock.txt",
+      "bytes": 423879,
+      "sha256": "08d8983e32944b049c3f058fa6fe048a904a38146196fcb4cd6ad5ef0ba7d6e6",
+      "git_blob": "85c0c34a20a4ae8c60671b0550d4f428c7d706d8"
+    },
+    {
+      "path": "hia/tests/fixtures/control_finalize/codex-rs__hepta-control-plane__BUILD.bazel.txt",
+      "bytes": 502,
+      "sha256": "5b459c14773e4768e829618dbb30a41a5f8bcae108c5f8ecc20233c41e821c20",
+      "git_blob": "c3299ee2e739178ef0ea87f843be41b000520375"
+    },
+    {
+      "path": "hia/tests/fixtures/control_finalize/codex-rs__hepta-control-plane__Cargo.toml.txt",
+      "bytes": 866,
+      "sha256": "d8cf6fc645e28d57feb77b726fc64ab5836d2105c2b6b0248936092e5f81e38d",
+      "git_blob": "700fd8db44ddfddefd34205abaee4fbf981b4cec"
+    },
+    {
+      "path": "hia/tests/fixtures/control_finalize/codex-rs__hepta-control-plane__src__lib.rs.txt",
+      "bytes": 16299,
+      "sha256": "6e4077b48ff499be4379a2367150e36d91bec3286da5d95006275c8c34e1e5ce",
+      "git_blob": "5196046d210eacae05712ccaa8fcd0d02be75a34"
+    },
+    {
+      "path": "hia/tests/fixtures/control_finalize/codex-rs__hepta-control-plane__src__planner.rs.txt",
+      "bytes": 53282,
+      "sha256": "10572597965dd61ae9c1c63e1807674699c26a7e882b9187f892d3ac058b597c",
+      "git_blob": "51f277c7a3529680c62f7eb482b790db46eb0a93"
+    },
+    {
+      "path": "hia/tests/fixtures/control_finalize/codex-rs__hepta-control-plane__src__planner_context.rs.txt",
+      "bytes": 9256,
+      "sha256": "0bf73a10bbdaede9756361b66dd24323c2302d295b73855cd55e742ecb79834e",
+      "git_blob": "8526bf8b9afcd46c25c66fe173d341c222212999"
+    },
+    {
+      "path": "hia/tests/fixtures/control_finalize/codex-rs__hepta-control-plane__src__planner_context_tests.rs.txt",
+      "bytes": 3010,
+      "sha256": "4cb81fac7776b0581c717baf9e2eb601ed59ddcc941e28b276269fe7dc6f699b",
+      "git_blob": "4afd136d85362dc98613a12085eec82444382cc1"
+    },
+    {
+      "path": "hia/tests/fixtures/control_finalize/codex-rs__hepta-control-plane__src__planner_ingress.rs.txt",
+      "bytes": 4125,
+      "sha256": "da1f9fbf24fc8b6c32bc3da9743b51109e4f8875d079dc67b76f97f2d1bfe16e",
+      "git_blob": "af9c828dbee746e1ffe6bf987d510ae031fae294"
+    },
+    {
+      "path": "hia/tests/fixtures/control_finalize/codex-rs__hepta-control-plane__src__planner_ingress_tests.rs.txt",
+      "bytes": 5150,
+      "sha256": "39fdb645c48eb7bb2bbb35c8fc3f3e12d954c702f491a8e35cd2db7f853e3c73",
+      "git_blob": "6f5974ade7911ee25ae0b7d5c96f5b8ce4c70c68"
+    },
+    {
+      "path": "hia/tests/fixtures/control_finalize/codex-rs__hepta-control-plane__src__planner_ndu.rs.txt",
+      "bytes": 7826,
+      "sha256": "008c9c6b0393a03ea888b0e4cc5957b8953ed3fddd32322b6b69b7e7d8ae679a",
+      "git_blob": "9ed0897a941bed8b1a688a7733271c9644bf40f9"
+    },
+    {
+      "path": "hia/tests/fixtures/control_finalize/codex-rs__hepta-control-plane__src__planner_ndu_tests.rs.txt",
+      "bytes": 13113,
+      "sha256": "439adc2cd6861bca477c484250cc8c7f5a224b25174b7a0dba0e5da9d7fb82c6",
+      "git_blob": "b136175cc0b09041d54e0e0674f4c4db4ea604db"
+    },
+    {
+      "path": "hia/tests/fixtures/control_finalize/codex-rs__hepta-control-plane__src__planner_tests.rs.txt",
+      "bytes": 16298,
+      "sha256": "4e43245776a405e5389538a28a44a28d5cec19f6603c8cba02ea8bfc4a49b146",
+      "git_blob": "3a7236dc33f68d079229ca4aded4db5a9fac18f2"
+    },
+    {
+      "path": "hia/tests/fixtures/control_finalize/codex-rs__hepta-types__Cargo.toml.txt",
+      "bytes": 882,
+      "sha256": "f5a2f5d85751585b6b7bcd15ea43ff1a25ee8ad3ad033ad524a9f8751a64bd79",
+      "git_blob": "3950f02ac7451ba56c3a867de0884f6c56e7123b"
+    },
+    {
+      "path": "hia/tests/fixtures/control_finalize/codex-rs__hepta-types__src__bounded.rs.txt",
+      "bytes": 3413,
+      "sha256": "5907602ef8128b3237991e737e2fc687eb5ac9c716505cc7d884eed9523ea2a9",
+      "git_blob": "5b8afd7be362d5383283d03b785b57b6128fa28d"
+    },
+    {
+      "path": "hia/tests/fixtures/control_finalize/codex-rs__hepta-types__src__digest.rs.txt",
+      "bytes": 5836,
+      "sha256": "3adc2bc0baca876896efe1214cfd821bab5559db58bb2c278804129f6590e2a6",
+      "git_blob": "42aeca81d0710738d5ca0284a29460fb4b323ca4"
+    },
+    {
+      "path": "hia/tests/fixtures/control_finalize/codex-rs__hepta-types__src__fixed.rs.txt",
+      "bytes": 5451,
+      "sha256": "f779edacd5aea64356628e9bb23d51ae13b0f163f0e1b211044b3a37a20cb3bc",
+      "git_blob": "b5cf0de5e013e4f6d4416609de0f293d7865203e"
+    },
+    {
+      "path": "hia/tests/fixtures/control_finalize/codex-rs__hepta-types__src__identity.rs.txt",
+      "bytes": 14230,
+      "sha256": "54ff6e702ba06745586ca54b04cf7464e03e6b1b3fe59335daae8d00f9b9a559",
+      "git_blob": "1062733e9bcc294f6c04b8224eb604168ea729af"
+    },
+    {
+      "path": "hia/tests/fixtures/control_finalize/codex-rs__hepta-types__src__lib.rs.txt",
+      "bytes": 7797,
+      "sha256": "e0c8d189ffc5d4ab92ec2422bdbfb8134265b6c4b0be24a754a5edef219580b8",
+      "git_blob": "8948c46b9c746e2f84cde5f80808fadca108c589"
+    },
+    {
+      "path": "hia/tests/fixtures/control_finalize/digest_candidates.rs.txt",
+      "bytes": 1023,
+      "sha256": "e94e4f0f94717b69fac1e58bb282ca9f5a29b309192ad06df0731b482068d3b7",
+      "git_blob": "0919d2628d3d43adc83e77d1d018ce1e972da86e"
+    },
+    {
+      "path": "hia/tests/fixtures/control_finalize/digest_ndu_evaluation.rs.txt",
+      "bytes": 827,
+      "sha256": "0559bb40ee9470a6d0fcc7c26f623c9827017de847a9a475e6d6c07762b5ad1f",
+      "git_blob": "90caf24357f21ad5ced24dc54b9fc99ced1980e9"
+    },
+    {
+      "path": "hia/tests/fixtures/control_finalize/digest_plan_receipt.rs.txt",
+      "bytes": 1380,
+      "sha256": "a62f02cea90fe4f35f423c0a6f30d05e70d15880573c3dacca3542bc3c97c934",
+      "git_blob": "e896d1acec91fcbd1f003a542f10b01de3e3ec8e"
+    },
+    {
+      "path": "hia/tests/fixtures/control_finalize/digest_prepared_plan.rs.txt",
+      "bytes": 915,
+      "sha256": "b15be6ac96dd3c2c808eddca2dfcbabb8135e185d36d7c9edee209ea242e08a1",
+      "git_blob": "9ce8112733d1b8845a7e8225894875dc0dcf2227"
+    },
+    {
+      "path": "hia/tests/fixtures/control_finalize/digest_snapshot.rs.txt",
+      "bytes": 1587,
+      "sha256": "dc1684003c1b2b94c39f4649cfb23eed5efd88dc505f2fffbf9ec835971d6da9",
+      "git_blob": "398da35ee29c14994ed812c346a2eaafd4d31483"
+    },
+    {
+      "path": "hia/tests/fixtures/control_finalize/driver_admission.rs.txt",
+      "bytes": 484,
+      "sha256": "3ec0b7bd2cf9ffe6696b3bcfdb0af2fd5842de2d80bc922db1b56b2f119ecb67",
+      "git_blob": "0dbb03aa57ffd3ea8cda82577ea4f3aa7dcd9dcf"
+    },
+    {
+      "path": "hia/tests/fixtures/control_finalize/driver_main.rs.txt",
+      "bytes": 1942,
+      "sha256": "e097c3ec5df9bb8fe122267dcecef40d86f4b3b74b2445168c4ac5c633d93de7",
+      "git_blob": "1efaffc621ec686c085c86dd26d7286f51c75785"
+    },
+    {
+      "path": "hia/tests/fixtures/control_finalize/driver_oracle.rs.txt",
+      "bytes": 29546,
+      "sha256": "9bbf945c9953cce7643a26d44c579740fe9e294828a3a338243be351ca55b3b2",
+      "git_blob": "7e53203fb24ca7c9b2ff4af0673b9c717007a68f"
+    },
+    {
+      "path": "hia/tests/fixtures/control_finalize/driver_types.rs.txt",
+      "bytes": 233,
+      "sha256": "e117e6493dcd6221c1fa3638f5cc286e5f25fb6706c922411f54bd55fe9bb25b",
+      "git_blob": "1023978dc4a9127fc2e3c323d16935164242897d"
+    },
+    {
+      "path": "hia/tests/fixtures/control_finalize/driver_wire.rs.txt",
+      "bytes": 1600,
+      "sha256": "6fcf795e5bef620af8cd56fbc298c09ed03ef96de228064cd6c9252591a83f75",
+      "git_blob": "abb6b77d72c9ea66431bc5a51c483a63a7e6099b"
+    },
+    {
+      "path": "hia/tests/fixtures/control_finalize/finalize_plan.rs.txt",
+      "bytes": 4359,
+      "sha256": "10d6575d5313f77a25c94143bce337e431b5366dccaf8f09db8b1770fc3d6728",
+      "git_blob": "6f8c3b8380bef182b1880c83be6d92874f65502d"
+    },
+    {
+      "path": "hia/tests/fixtures/control_finalize/manifest.json",
+      "bytes": 13450,
+      "sha256": "405f351de416f37908083cc03599e186e6a415947573ffc62fbe15cde6d02a4f",
+      "git_blob": "7f252516e6bcfc3d3429cb5b3ac67d5c635b6c2d"
+    },
+    {
+      "path": "hia/tests/fixtures/control_finalize/push_axis_values.rs.txt",
+      "bytes": 247,
+      "sha256": "250518b6027dea35dcf7c62b6dbab144c63915a2032e2d799a0435373d1305ac",
+      "git_blob": "5a42d13b7fdcef0d7f541ddadd5882c60162fb3e"
+    },
+    {
+      "path": "hia/tests/fixtures/control_finalize/push_digest.rs.txt",
+      "bytes": 104,
+      "sha256": "8a65d65d83ac2c2a1f4571ab71f47104eb13c1ac8d674232eeb79f3980687c28",
+      "git_blob": "f8562e63a54a45c66fab7830ff1dc34e7ae0fcdd"
+    },
+    {
+      "path": "hia/tests/fixtures/control_finalize/push_id.rs.txt",
+      "bytes": 161,
+      "sha256": "0079230c68c5a8351975186cdebdf2996ed35cfdabde74326d648568248887cc",
+      "git_blob": "55feb6bda5074c04a751172a9629f087980b2216"
+    },
+    {
+      "path": "hia/tests/fixtures/control_finalize/push_ids.rs.txt",
+      "bytes": 156,
+      "sha256": "83dbfeec738e65ead5044b045b9ea48bf0cf2cbcbee51d87b59f99f7606aa80d",
+      "git_blob": "371dbdbdf4b0d4cbcdfed2ea47f49fcae31c50e0"
+    },
+    {
+      "path": "hia/tests/fixtures/control_finalize/push_len.rs.txt",
+      "bytes": 137,
+      "sha256": "aa51c0adbcb80edc9f006bff42232d18d5da032c8d250bd98738731b121b02e2",
+      "git_blob": "7639d010712c22c81a53cb0c66339821ff59ad32"
+    },
+    {
+      "path": "hia/tests/fixtures/control_finalize/push_optional_digest.rs.txt",
+      "bytes": 207,
+      "sha256": "c1c5a3689bdba03d5167c8546d47f7a75cc441da150b25df90b58bba5199d40a",
+      "git_blob": "dbbcccff3441b117eea9e98c2b6cd4362894631a"
+    },
+    {
+      "path": "hia/tests/fixtures/control_finalize/push_optional_id.rs.txt",
+      "bytes": 200,
+      "sha256": "bad449a9cf70026b586c2f7383b935bef266a0f51afb50d041b4081a7faa40b1",
+      "git_blob": "403a5258509d7a3e77cc720e51a016d3b41d385f"
+    },
+    {
+      "path": "hia/tests/fixtures/control_finalize/push_u64.rs.txt",
+      "bytes": 100,
+      "sha256": "2cdb7eb8da3cb640cfa95866a06d653430a553f441820d9f2b716e8ac0cb040b",
+      "git_blob": "27b1554c207bdc50f03275b4db09a5f9b86bf775"
+    },
+    {
+      "path": "hia/tests/fixtures/control_finalize/source.commit.raw",
+      "bytes": 287,
+      "sha256": "cc3c0dbbd973387aa050ee738612aabecae8097ff610d1fd551da01dd2c5b365",
+      "git_blob": "11e09b980880a72e2e1330515fd4a755e3e82545"
+    },
+    {
+      "path": "hia/tests/fixtures/control_finalize/stable_id.rs.txt",
+      "bytes": 127,
+      "sha256": "318052c364dccf9461456b63bc43640eff6aa072f8e0711800ccfe42f4f2cb8d",
+      "git_blob": "272740c97f861e65b205dad2eb61f3fcc1166375"
+    },
+    {
+      "path": "hia/tests/fixtures/control_finalize/validate_evaluation_candidate_set.rs.txt",
+      "bytes": 586,
+      "sha256": "eadaf603ea419de2a3cf493f3a722dc573a5c1ac316459a72587093cdb8f5ee8",
+      "git_blob": "d7ae184818e1facfe6b6014c3bb5b5422a66910a"
+    },
+    {
+      "path": "hia/tests/fixtures/control_finalize/validate_evaluation_disposition.rs.txt",
+      "bytes": 1098,
+      "sha256": "111e19f8d839d05d19264a41ba7782837a9938bbb0f893e51585cc5ae1c42a1b",
+      "git_blob": "4f2e5197e14777641ef5326f2bb11b25db7c1f8a"
+    },
+    {
+      "path": "hia/tests/fixtures/control_finalize/validate_snapshot_for_planning.rs.txt",
+      "bytes": 750,
+      "sha256": "274598331f2348a4b31b84b11717ceec34a86de56e0d9facb17b36426262c153",
+      "git_blob": "b40b9a2e621e605a888d4929a66002113332798a"
+    },
+    {
+      "path": "hia/tests/intuition_request_admission_dependencies.py",
+      "bytes": 14496,
+      "sha256": "1221e2fbe475b78b0c302f88a4394f761d7d89298dad23017e9ee24108c65fa3",
+      "git_blob": "53a977cd5a755eb8a35994b2b1c8a495361fab06"
+    },
+    {
+      "path": "hia/tests/intuition_request_admission_oracle.py",
+      "bytes": 15807,
+      "sha256": "c682aeb0601523139c26df3682bcdbb58ba1b747bd0776cb46c7dc04e4197283",
+      "git_blob": "70b73395a674ea6fe89cdabdadd2d2ac61b7468b"
+    },
+    {
+      "path": "hia/tests/prompt_local_shadow_encoding_dependencies.py",
+      "bytes": 7837,
+      "sha256": "df3fd39b40e35e19f01a0cac66da0e92d9851231e89a52f1d48a7ab78fe793d8",
+      "git_blob": "047cfe9d4937ded5fd0fa3e164337cc2fd6a295b"
+    },
+    {
+      "path": "hia/tests/prompt_local_shadow_encoding_dependency_custody.py",
+      "bytes": 14138,
+      "sha256": "6fab8ad827a7ee749b454e99e6f8faaf750d3cd819254e997874466bed81dde1",
+      "git_blob": "699fedd4f8382e74d8e918a5267d9926f0bc6ba0"
+    },
+    {
+      "path": "hia/tests/prompt_portfolio_selection_compile_originals.py",
+      "bytes": 2975,
+      "sha256": "1bafe0616558d782f828cdf7f26641bcff5156d8e8eeb25af1246c60bc3fd3f3",
+      "git_blob": "e628d36d9ccb77c2a2a8fd1165ebc3e76f8d9650"
+    },
+    {
+      "path": "hia/tests/prompt_portfolio_selection_repo.py",
+      "bytes": 18996,
+      "sha256": "5be9b8a2bfc7787b24515a6deeebabf991f9f8809194deab6f1f0848e0c69f81",
+      "git_blob": "257a32aa681ab968bf618b4b92163403f9e289a7"
+    },
+    {
+      "path": "hia/tests/test_control_finalize_abi.py",
+      "bytes": 10586,
+      "sha256": "8602cd4eb2efd4456a3033c19f97530a7bf2c41f0cca6303f1422d2838c96aea",
+      "git_blob": "b5c3165cb9768a9265208fbea3d26d0bc4953636"
+    },
+    {
+      "path": "hia/tests/test_network_host_abi.py",
+      "bytes": 30316,
+      "sha256": "cf1964a77e5eb85b5d5b23ee1d5dc9eae4f4ed14a83d0ad27eac8e9810fcc257",
+      "git_blob": "2254bc916700a8dc05b00a21443c531c8178a9ca"
+    },
+    {
+      "path": "hia/tests/test_prompt_portfolio_selection_abi.py",
+      "bytes": 18379,
+      "sha256": "ca1e51d7e46b70a18cf370ce524aadf504b08a8d72889f5c5071c449ef9644ce",
+      "git_blob": "eadacca705cec641b1d5890681948fde69d28b03"
+    },
+    {
+      "path": "hia/toolchain.json",
+      "bytes": 4728,
+      "sha256": "e57291a6c635e61ec591ac514a41be142751a912a073a463e093a1d7bbe2a4f4",
+      "git_blob": "e8f71273948e870505a612e599c7a48c646d36c3"
+    },
+    {
+      "path": "hia/validate.py",
+      "bytes": 101981,
+      "sha256": "c2c5e05d97fe713aad4eee7c0832b95170d313bed31f0a563ec85d2bc37be583",
+      "git_blob": "ff0b1112761428c62fdb26916057050e3b874af0"
+    }
+  ]
+}
