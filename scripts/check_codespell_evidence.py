@@ -11,10 +11,10 @@ import stat
 import subprocess
 import sys
 
-LEDGER_DIGEST = "09e9356ccb6b775624f05987f9bc0e00cd519b93335f317eb7635b2aa4e7003b"
+LEDGER_DIGEST = "60e293529e70bcecb8d82230f8d2bf0fb3e0d408cc7dbb51f7c9522fe59bf142"
 SCANNER_VERSION = "2.4.3"
 CONFIG_BLOB = "510b9863630350f77710863a0255f5d49923b142"
-IGNORE_BLOB = "0da447f000de188776a33e770c2d2d77b37f97ee"
+IGNORE_BLOB = "8b4713e611e08ad42db032e30286c65423ec0a27"
 SKIP = (
     "./.git,"
     "./qualification/memory-cell-v6/evidence/v6-evidence.tar.xz.part035,"

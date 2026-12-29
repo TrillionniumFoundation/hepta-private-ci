@@ -6,6 +6,7 @@
 #include <cmath>
 #include <complex>
 #include <cstdio>
+#include <cstddef>
 #include <cstring>
 #include <fstream>
 #include <iostream>
@@ -30,17 +31,18 @@ Roots make_roots() {
     return table;
 }
 // Decimation in time. The same 125th roots serve all three radix-five stages.
-template<int n>
+template<std::size_t n>
 void transform(const double *x,complex *y,const Roots& r) {
+    static_assert(n==1 || n==5 || n==25 || n==125);
     if constexpr (n==1) {
         *y=*x;
     } else {
-        constexpr int m=n/5;
+        constexpr std::size_t m=n/5;
         std::array<complex,n> tmp{};
-        for(int j=0;j<5;++j) transform<m>(x+j*(125/n),tmp.data()+j*m,r);
-        for (int k=0;k<n;++k) {
+        for(std::size_t j=0;j<5;++j) transform<m>(x+j*(125/n),tmp.data()+j*m,r);
+        for (std::size_t k=0;k<n;++k) {
             auto a=tmp[k%m];
-            for(int j=1;j<5;++j) a+=tmp[k%m+j*m]*r[((j*k)%n)*(125/n)];
+            for(std::size_t j=1;j<5;++j) a+=tmp[k%m+j*m]*r[((j*k)%n)*(125/n)];
             y[k]=a;
         }
     }
