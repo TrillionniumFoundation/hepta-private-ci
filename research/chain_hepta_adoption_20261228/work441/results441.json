@@ -1,0 +1,160 @@
+{
+  "TCV1": {
+    "body_bytes": 131076,
+    "checked_leaves": 12,
+    "file_closures": 2,
+    "inventory": {
+      "base.bin": [
+        16384,
+        16384,
+        1
+      ],
+      "libraries.bin": [
+        16384,
+        16384,
+        1
+      ],
+      "runtime.bin": [
+        16384,
+        16384,
+        1
+      ],
+      "tokenizer.json": [
+        16384,
+        16384,
+        1
+      ]
+    },
+    "manifest_count": 4,
+    "model_execution": false,
+    "network_requests": 0,
+    "wire_bytes": 2413
+  },
+  "commit": "660e56ddb933c9a30740599d86ea932d07dc6f5e",
+  "documentation_plan_prior_only": "a80c2c3157f6c55e7e9583d4f71ae7b5abe72432",
+  "documented_entries": {
+    "depth_work": "growth_confirmation_uses_required_work_after_legal_difficulty_decrease",
+    "four_replay": "main",
+    "framing": "vector",
+    "reopen": "growth_confirmation_reaches_independent_native_receiver_and_cold_reopen",
+    "score_input": "witness",
+    "snapshot": "growth_confirmations_with_progress",
+    "successor": "test_committed_context_wire_model_and_successor_vectors"
+  },
+  "four_propositions": {
+    "authorized_count": 0,
+    "external_history_replayed": false,
+    "reference": "e2a02f9271b49f146e70806c8a66e161b5973971",
+    "static_pins": 17
+  },
+  "growth": {
+    "archived_final_stage_seen_by_position": [
+      2,
+      0
+    ],
+    "archived_finite_targets_met": 0,
+    "archived_reports": 2,
+    "arithmetic_only": [
+      {
+        "arithmetic_met": true,
+        "depth": 6,
+        "included": 1,
+        "subsequent_work": 12,
+        "threshold": 12,
+        "work": 2
+      },
+      {
+        "arithmetic_met": false,
+        "depth": 6,
+        "included": 31,
+        "subsequent_work": 12,
+        "threshold": 42,
+        "work": 7
+      }
+    ],
+    "current_node_run": false
+  },
+  "source_rehash_count": 33,
+  "tree": "2cf04cbc100c84c59eb8c834532816dcbf116673",
+  "upstream_python_checks_recorded": [
+    {
+      "exit": 0,
+      "observed": "complete version independent framing: PASS",
+      "selector": "scripts/cell_complete_version_vector.py --check"
+    },
+    {
+      "exit": 0,
+      "observed": "OK",
+      "selector": "test_model_evolution_oracle.ModelEvolutionOracleTests.test_committed_context_wire_model_and_successor_vectors",
+      "tests": 1
+    }
+  ],
+  "v5": {
+    "candidates": [
+      {
+        "ILF3_bytes": 1806,
+        "comparator": 19,
+        "correct": 24,
+        "enabled": 7,
+        "fixes_vs_parent": 22,
+        "losses_vs_parent": 1,
+        "meets_score_floor_only": true,
+        "router_counts": [
+          0,
+          25,
+          0
+        ],
+        "score": 200000,
+        "stage": "first"
+      },
+      {
+        "ILF3_bytes": 1284,
+        "comparator": 24,
+        "correct": 25,
+        "enabled": 2,
+        "fixes_vs_parent": 1,
+        "losses_vs_parent": 0,
+        "meets_score_floor_only": true,
+        "router_counts": [
+          0,
+          25,
+          0
+        ],
+        "score": 40000,
+        "stage": "second"
+      },
+      {
+        "ILF3_bytes": 242,
+        "comparator": 25,
+        "correct": 25,
+        "enabled": 3,
+        "fixes_vs_parent": 0,
+        "losses_vs_parent": 0,
+        "meets_score_floor_only": false,
+        "router_counts": [
+          0,
+          25,
+          0
+        ],
+        "score": 0,
+        "stage": "neutral"
+      }
+    ],
+    "controls_correct": [
+      18,
+      19,
+      19,
+      19
+    ],
+    "distinct_routing_slots_used_per_candidate": [
+      1,
+      1,
+      1
+    ],
+    "genesis_correct": 3,
+    "model_cells_compared_in_projection": 11565,
+    "native_receipt_or_adoption_tested": false,
+    "neutral_matrix_and_predictions_unchanged": true,
+    "rows": 25
+  }
+}
