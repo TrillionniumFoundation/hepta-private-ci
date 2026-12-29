@@ -1,0 +1,18 @@
+ARMS=("residual_hcsn_state","residual_mlp")
+SPLITS={"train":("dance-jump","mallard-water","stroller","horsejump-low"),
+        "validation":("boat","hockey")}
+BATCH=8
+SEED=2973
+THREADS=2
+INTEROP=1
+SCIENCE_SECONDS=90
+TOLERANCE=1e-12
+READ_CAP=16*1024*1024
+NORMAL_WRITE_CAP=14*1024*1024
+EMERGENCY_WRITE_CAP=2*1024*1024
+SINGLE_WRITE_CAP=4*1024*1024
+EXPECTED={"initializations":2,"weight_loads":2,"full_forwards":28,
+ "window_presentations":204,"predicted_frames":816,"linear_calls":742,
+ "dense_macs":376092768,"bias_adds":9120228,"hcsn_stem_calls":56,
+ "hcsn_sample_tokens":22848,"gamma_fits":2,"metric_calls":12,
+ "backwards":0,"optimizer_updates":0,"test_pixel_loads":0,"ndu_root_calls":0}
