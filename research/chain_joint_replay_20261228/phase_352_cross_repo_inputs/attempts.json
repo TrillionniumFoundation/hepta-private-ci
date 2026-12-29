@@ -1,0 +1,34 @@
+[
+  {
+    "host": "desktop",
+    "job_id": "1a2c1fd486e-49c7-16680",
+    "tag": "s352desktop",
+    "state": "succeeded",
+    "exit": 0,
+    "output": "checked 23df6c2f4dd36052c767390dbe6e566ee7005c36 153 30459 b6090033a3cdb2861b67776f9a7e3ed8362a67827b687ab611026cfa813aaab8 3728394\n\n"
+  },
+  {
+    "host": "rog",
+    "job_id": "1a2c1fd2cef-49c7-1667c",
+    "tag": "s352rog",
+    "state": "failed",
+    "exit": 1,
+    "output": "checked 878b8f9bbdd03b642ff9745283126232fa83210e 153 30459 b6090033a3cdb2861b67776f9a7e3ed8362a67827b687ab611026cfa813aaab8 3728394\n128 fatal: ambiguous argument 'HEAD': unknown revision or path not in the working tree.\nUse '--' to separate paths from revisions, like this:\n'git <command> [<revision>...] -- [<file>...]'\n\n\nTraceback (most recent call last):\n  File \"<stdin>\", line 76, in <module>\n  File \"<stdin>\", line 53, in project\n  File \"<stdin>\", line 9, in run\nRuntimeError: ('git', 'rev-parse', 'HEAD')\n"
+  },
+  {
+    "host": "rog",
+    "job_id": "1a2c20ab1a2-49c7-168ca",
+    "tag": "s352test",
+    "state": "succeeded",
+    "exit": 0,
+    "output": "verified f69b28c8ce78ce93b99d671acf07bc31b76aa3f6 24197 1074 23123\ndirect [['archive', 153], ['Cargo', 153]]\n-IB 0 b'aebb1cd19d7fc6e841bff9b1c29571df25829\": []}, \"crates\": {\"trnm-crypto-primitives\": \"880a386eb1b280545f1d34842ac57ab52e8a0a62\", \"trnm-protocol\": \"9fd459c6180cd18fc763f2442db2df114dfa3161\", \"trnm-release-bundle\": \"43de8c5b786a7a2e794350e32c23705b6bb417b3\"}, \"files\": 153, \"trees\": 28}\\n' b''\n-IBO 0 b'aebb1cd19d7fc6e841bff9b1c29571df25829\": []}, \"crates\": {\"trnm-crypto-primitives\": \"880a386eb1b280545f1d34842ac57ab52e8a0a62\", \"trnm-protocol\": \"9fd459c6180cd18fc763f2442db2df114dfa3161\", \"trnm-release-bundle\": \"43de8c5b786a7a2e794350e32c23705b6bb417b3\"}, \"files\": 153, \"trees\": 28}\\n' b''\nlock 1533 3 28\n\n"
+  },
+  {
+    "host": "rog",
+    "job_id": "1a2c1f92ce1-49c7-165b6",
+    "tag": "s352scope",
+    "state": "succeeded",
+    "exit": 0,
+    "output": "verified f69b28c8ce78ce93b99d671acf07bc31b76aa3f6 24197 1074 23123\ntrnm-crypto-primitives git/checkouts/trillionnium-chain-9e4ef7b619f83a4d/878b8f9/trillionnium/crates/trnm-crypto-primitives 878b8f9bbdd03b642ff9745283126232fa83210e 81\ntrnm-protocol git/checkouts/trillionnium-chain-9e4ef7b619f83a4d/878b8f9/trillionnium/crates/trnm-protocol 878b8f9bbdd03b642ff9745283126232fa83210e 36\ntrnm-release-bundle git/checkouts/trillionnium-chain-9e4ef7b619f83a4d/878b8f9/trillionnium/crates/trnm-release-bundle 878b8f9bbdd03b642ff9745283126232fa83210e 15\norigins 1\nrequired [('codex-hepta-fleet', ['trnm-protocol', 'trnm-release-bundle']), ('trnm-crypto-primitives', ['trnm-protocol']), ('trnm-release-bundle', ['trnm-crypto-primitives', 'trnm-protocol'])]\nMODULE.bazel [(485, '    crate = \"trnm-crypto-primitives\",'), (486, '    strip_prefix = \"crates/trnm-crypto-primitives\",'), (487, '    workspace_cargo_toml = \"trillionnium/Cargo.toml\",'), (490, '    crate = \"trnm-protocol\",'), (494, '    patches = [\"//patches:trnm_work_profile_build.patch\"],'), (495, '    strip_prefix = \"crates/trnm-protocol\",'), (496, '    workspace_cargo_toml = \"trillionnium/Cargo.toml\",'), (499, '    crate = \"trnm-release-bundle\",')]\nMODULE.bazel.lock [(1091, '      \"git+https://github.com/TrillionniumFoundation/Trillionnium-Chain.git?rev=878b8f9bbdd03b642ff9745283126232fa'), (1092, '      \"git+https://github.com/TrillionniumFoundation/Trillionnium-Chain.git?rev=878b8f9bbdd03b642ff9745283126232fa'), (1093, '      \"git+https://github.com/TrillionniumFoundation/Trillionnium-Chain.git?rev=878b8f9bbdd03b642ff9745283126232fa')]\npatches/trnm_work_profile_build.patch [(8, '+    visibility = [\"//trillionnium/crates/trnm-protocol:__pkg__\"],')]\ncheckout [('step343', True), ('source', True)]\n\n"
+  }
+]
