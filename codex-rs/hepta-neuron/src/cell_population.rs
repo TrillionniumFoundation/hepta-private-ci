@@ -248,7 +248,7 @@ impl<W: AnchorWitnessStore, K: CellKernelV1> CellPopulationRunV1<W, K> {
         self.witnessed_step(input)?;
         let definition = &self.specs[self.partition_index(&input.scope)?].definition;
         let outcome =
-            crate::cell_update::propose_for_kernel(definition, &self.journal, learner, request)?;
+            crate::cell_update::propose_cell_update(definition, &self.journal, learner, request)?;
         self.journal.check_frontier_anchor()?;
         Ok(outcome)
     }

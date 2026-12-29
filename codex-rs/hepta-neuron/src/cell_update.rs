@@ -8,6 +8,7 @@ use codex_hepta_types::Digest32;
 use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
 
+use crate::CellKernelV1;
 use crate::cell_types::*;
 
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -65,18 +66,7 @@ pub trait CellUpdatePortV1 {
     ) -> Result<CellUpdateOutcomeV1, CellExecutionError>;
 }
 
-pub fn propose_cell_update(
-    definition: &CellDefinitionV1,
-    owner: &impl CellStateOwnerV1,
-    learner: &mut impl CellUpdatePortV1,
-    request: &CellUpdateRequestV1,
-) -> Result<CellUpdateOutcomeV1, CellExecutionError> {
-    propose_for_kernel(definition, owner, learner, request)
-}
-
-// Preserve the original Sparse API and its validation path. Typed callers
-// must supply the exact definition admitted by their population owner.
-pub(crate) fn propose_for_kernel<K: crate::CellKernelV1>(
+pub fn propose_cell_update<K: CellKernelV1>(
     definition: &CellDefinitionV1<K>,
     owner: &impl CellStateOwnerV1<K>,
     learner: &mut impl CellUpdatePortV1,
