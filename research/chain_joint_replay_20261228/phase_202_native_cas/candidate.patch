@@ -1,0 +1,329 @@
+diff --git a/docs/development/specs/pon/CELL_PROVIDER_DISCOVERY_DEV_V1.md b/docs/development/specs/pon/CELL_PROVIDER_DISCOVERY_DEV_V1.md
+index aa06359f95f52b568af7014fdbbcfda2ab273302..0accab23560fe3635acc8059e90b5c40372a5966 100644
+--- a/docs/development/specs/pon/CELL_PROVIDER_DISCOVERY_DEV_V1.md
++++ b/docs/development/specs/pon/CELL_PROVIDER_DISCOVERY_DEV_V1.md
+@@ -293,6 +293,16 @@ cannot silently replace a newer wire while leaving newer high-water columns.
+ The in-memory observed revision advances only after successful committed
+ readback. Failed post-COMMIT checks do not roll back durable high water.
+ 
++In the classic CDP1 client, each operation starts with a fresh metadata CAS.
++Subsequent pure reads on receipt and reconciliation of a nonempty observed
++set may reuse the same durable clock second and revision confirmed by this
++operation. The owner must still observe that exact revision in the immediate
++transaction. A new second, an intervening revision or a missing confirmation
++requires a metadata CAS. Backward observations are rejected. Each admission
++(including an exact duplicate) and publication retains its own durable CAS.
++The revision counts durable updates. No cached row supplies a candidate,
++and each lookup keeps the independent post-commit checks and original deadline.
++
+ The owner uses FULL synchronous mode, DELETE journaling and at most 4,096 main
+ database pages of 4,096 bytes (16 MiB). `usage()` reports identity count, retained
+ wire bytes, current main-DB page bytes and that main-DB maximum. This is not a
+diff --git a/trillionnium/crates/trnm-data-availability/src/cell/discovery/directory.rs b/trillionnium/crates/trnm-data-availability/src/cell/discovery/directory.rs
+index f26775106504ce1eab9d8170e2d72f895eac3dd1..46319f286f262b3db49546fead3b2459ace82231 100644
+--- a/trillionnium/crates/trnm-data-availability/src/cell/discovery/directory.rs
++++ b/trillionnium/crates/trnm-data-availability/src/cell/discovery/directory.rs
+@@ -43,6 +43,46 @@ pub struct CellProviderDirectoryUsageV1 {
+ enum LookupClock {
+     Advance,
+     ReuseConfirmed,
++    ClientFollowUp(u64),
++}
++
++// Binds pure follow-up reads to one request and its original absolute deadline.
++// This carries no rows, lease or network budget across operations.
++pub(super) struct ClientReads<'a> {
++    directory: &'a CellProviderDirectoryV1,
++    request: CellDiscoveryRequestV1,
++    deadline: Instant,
++    revision: u64,
++}
++
++impl ClientReads<'_> {
++    pub(super) fn records(&mut self, now: u64) -> CellResultV1<Vec<CellProviderRecordV1>> {
++        let (rows, revision) = self.directory.lookup(
++            self.request,
++            now,
++            self.deadline,
++            LookupClock::ClientFollowUp(self.revision),
++        )?;
++        self.revision = revision;
++        Ok(rows)
++    }
++
++    pub(super) fn accept_verified(
++        &mut self,
++        record: &CellProviderRecordV1,
++        source: IpAddr,
++        now: u64,
++        expiry: Instant,
++    ) -> CellResultV1<()> {
++        require(
++            record.statement.request == self.request,
++            "discovery immutable pin",
++        )?;
++        self.revision =
++            self.directory
++                .accept_revision(record, source, now, self.deadline.min(expiry))?;
++        Ok(())
++    }
+ }
+ 
+ struct State {
+@@ -190,6 +230,17 @@ impl CellProviderDirectoryV1 {
+         now: u64,
+         deadline: Instant,
+     ) -> CellResultV1<()> {
++        self.accept_revision(record, source, now, deadline)
++            .map(|_| ())
++    }
++
++    fn accept_revision(
++        &self,
++        record: &CellProviderRecordV1,
++        source: IpAddr,
++        now: u64,
++        deadline: Instant,
++    ) -> CellResultV1<u64> {
+         check_deadline(deadline)?;
+         record.shape()?;
+         record.live_at(now)?;
+@@ -334,7 +385,24 @@ impl CellProviderDirectoryV1 {
+             cell_discovery_timing!("directory_readback_commit", deadline, readback.commit())?;
+             self.identity()?;
+             *observed_revision = next;
+-            check_deadline(deadline)
++            check_deadline(deadline)?;
++            Ok(next)
++        })
++    }
++
++    pub(super) fn begin_client_reads(
++        &self,
++        request: CellDiscoveryRequestV1,
++        now: u64,
++        deadline: Instant,
++    ) -> CellResultV1<ClientReads<'_>> {
++        // Always advance at the start. Local rows never supply a candidate.
++        let (_, revision) = self.lookup(request, now, deadline, LookupClock::Advance)?;
++        Ok(ClientReads {
++            directory: self,
++            request,
++            deadline,
++            revision,
+         })
+     }
+ 
+@@ -345,9 +413,10 @@ impl CellProviderDirectoryV1 {
+         deadline: Instant,
+     ) -> CellResultV1<Vec<CellProviderRecordV1>> {
+         self.lookup(request, now, deadline, LookupClock::Advance)
++            .map(|(rows, _)| rows)
+     }
+ 
+-    // Only a server reply may reuse an already durable seconds-level floor.
++    // A server reply may reuse an already durable seconds-level floor.
+     // Its revision tracks durable updates, not a count of requests served.
+     // A client acceptance, publication or new wall second always uses the CAS.
+     pub(super) fn records_for_reply(
+@@ -357,6 +426,7 @@ impl CellProviderDirectoryV1 {
+         deadline: Instant,
+     ) -> CellResultV1<Vec<CellProviderRecordV1>> {
+         self.lookup(request, now, deadline, LookupClock::ReuseConfirmed)
++            .map(|(rows, _)| rows)
+     }
+ 
+     fn lookup(
+@@ -365,7 +435,7 @@ impl CellProviderDirectoryV1 {
+         now: u64,
+         deadline: Instant,
+         policy: LookupClock,
+-    ) -> CellResultV1<Vec<CellProviderRecordV1>> {
++    ) -> CellResultV1<(Vec<CellProviderRecordV1>, u64)> {
+         check_deadline(deadline)?;
+         self.identity()?;
+         request.validate()?;
+@@ -419,7 +489,12 @@ impl CellProviderDirectoryV1 {
+             // the independent post-commit snapshot. Only skip the metadata
+             // write when this owner already observed exactly this revision.
+             // A late commit, uninitialized floor or overflow must not bypass CAS.
+-            let next = if matches!(policy, LookupClock::ReuseConfirmed)
++            let reusable = match policy {
++                LookupClock::Advance => false,
++                LookupClock::ReuseConfirmed => true,
++                LookupClock::ClientFollowUp(confirmed) => confirmed == revision,
++            };
++            let next = if reusable
+                 && now == clock
+                 && revision == minimum
+                 && (1..u64::MAX).contains(&revision)
+@@ -462,7 +537,7 @@ impl CellProviderDirectoryV1 {
+             self.identity()?;
+             *observed_revision = next;
+             check_deadline(deadline)?;
+-            Ok(records)
++            Ok((records, next))
+         })
+     }
+ }
+@@ -727,7 +802,7 @@ mod same_clock_tests {
+         lookup(&directory, now, &first);
+         assert_eq!(state(&directory), before);
+         assert_eq!(fs::read(&path).unwrap(), raw);
+-        // Client reads and all publications retain the original revision CAS.
++        // Standalone reads and all publications retain the original revision CAS.
+         directory.records(request, now, deadline()).unwrap();
+         assert_eq!(state(&directory), (now, 2, before.2 + 1));
+         directory
+@@ -861,3 +936,6 @@ fn first_publication_rebinds_reads_and_reopens_without_metadata_writes() {
+     check(&final_owner, 3, &[&second, &next]);
+     assert_eq!(final_owner.state.lock().unwrap().db.total_changes(), 0);
+ }
++
++#[cfg(all(test, unix))]
++mod client_read_tests;
+diff --git a/trillionnium/crates/trnm-data-availability/src/cell/discovery/directory/client_read_tests.rs b/trillionnium/crates/trnm-data-availability/src/cell/discovery/directory/client_read_tests.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..8df0ca7879f16b6c28b1b2a1a7978fd947f7c5ae
+--- /dev/null
++++ b/trillionnium/crates/trnm-data-availability/src/cell/discovery/directory/client_read_tests.rs
+@@ -0,0 +1,91 @@
++use super::*;
++
++fn state(directory: &CellProviderDirectoryV1) -> (u64, u64, u64) {
++    let state = directory.state.lock().unwrap();
++    let (clock, revision) = metadata(&state.db, directory.context).unwrap();
++    assert_eq!(revision, state.observed_revision);
++    (clock, revision, state.db.total_changes())
++}
++
++fn deadline() -> Instant {
++    Instant::now() + Duration::from_secs(10)
++}
++
++#[test]
++fn same_request_reads_reuse_only_the_confirmed_second_and_revision() {
++    let root = tempfile::tempdir().unwrap();
++    let path = root.path().join("client");
++    let (directory, first, next, now) = deadline_fixture::fixture(&path);
++    let request = first.statement.request;
++    let source = first.statement.endpoint.ip();
++    first.verify_signature().unwrap();
++    next.verify_signature().unwrap();
++    let before = state(&directory).2;
++    let mut reads = directory
++        .begin_client_reads(request, now, deadline())
++        .unwrap();
++    assert_eq!(state(&directory), (now, 1, before + 1));
++    assert!(reads.records(now).unwrap().is_empty());
++    assert_eq!(state(&directory), (now, 1, before + 1));
++    reads
++        .accept_verified(&first, source, now, deadline())
++        .unwrap();
++    assert_eq!(state(&directory), (now, 2, before + 3));
++    let raw = fs::read(&path).unwrap();
++    assert_eq!(reads.records(now).unwrap(), std::slice::from_ref(&first));
++    assert_eq!(fs::read(&path).unwrap(), raw);
++    assert_eq!(state(&directory), (now, 2, before + 3));
++    reads
++        .accept_verified(&first, source, now, deadline())
++        .unwrap();
++    assert_eq!(state(&directory), (now, 3, before + 4));
++    directory
++        .accept_verified(&next, source, now, deadline())
++        .unwrap();
++    assert_eq!(state(&directory), (now, 4, before + 6));
++    // Intervening revision. The same owner can no longer reuse the old receipt.
++    assert_eq!(reads.records(now).unwrap(), std::slice::from_ref(&next));
++    assert_eq!(state(&directory), (now, 5, before + 7));
++    assert_eq!(reads.records(now + 1).unwrap(), std::slice::from_ref(&next));
++    assert_eq!(state(&directory), (now + 1, 6, before + 8));
++    assert!(reads.records(now).is_err());
++    assert_eq!(state(&directory), (now + 1, 6, before + 8));
++    drop(directory);
++    let fresh = CellProviderDirectoryV1::open(&path, request.context).unwrap();
++    assert_eq!(state(&fresh), (now + 1, 6, 0));
++    let mut reads = fresh
++        .begin_client_reads(request, now + 1, deadline())
++        .unwrap();
++    assert_eq!(reads.records(now + 1).unwrap(), [next]);
++    assert_eq!(state(&fresh), (now + 1, 7, 1));
++}
++
++#[test]
++fn same_request_reads_respect_readers_and_the_original_absolute_deadline() {
++    let root = tempfile::tempdir().unwrap();
++    let path = root.path().join("client");
++    let (directory, first, _, now) = deadline_fixture::fixture(&path);
++    let request = first.statement.request;
++    let mut reads = directory
++        .begin_client_reads(request, now, deadline())
++        .unwrap();
++    let before = state(&directory);
++    let mut other = Connection::open(&path).unwrap();
++    let reader = other.transaction().unwrap();
++    assert_eq!(metadata(&reader, request.context).unwrap(), (now, 1));
++    match reads.records(now) {
++        Err(CellErrorV1::Invalid("discovery absolute deadline")) => (),
++        Err(CellErrorV1::Sql(rusqlite::Error::SqliteFailure(code, _)))
++            if code.code == rusqlite::ErrorCode::DatabaseBusy => {}
++        other => panic!("reader must block the follow-up COMMIT: {other:?}"),
++    }
++    reader.rollback().unwrap();
++    assert_eq!(state(&directory), before);
++    assert!(reads.records(now).unwrap().is_empty());
++    assert_eq!(state(&directory), before);
++    assert!(matches!(
++        directory.begin_client_reads(request, now, Instant::now()),
++        Err(CellErrorV1::Invalid("discovery absolute deadline"))
++    ));
++    assert_eq!(state(&directory), before);
++}
+diff --git a/trillionnium/crates/trnm-data-availability/src/cell/discovery/transport.rs b/trillionnium/crates/trnm-data-availability/src/cell/discovery/transport.rs
+index efeefe78e2630e9130c7fe8cbc0ff62208a2c6e8..04eb87e62377d95769818d4c017b40f4a0beb641 100644
+--- a/trillionnium/crates/trnm-data-availability/src/cell/discovery/transport.rs
++++ b/trillionnium/crates/trnm-data-availability/src/cell/discovery/transport.rs
+@@ -207,7 +207,8 @@ pub(super) fn discover(
+     // and cannot manufacture a candidate when no bootstrap supplies one.
+     #[cfg(all(test, unix))]
+     super::timing_probe::service(None);
+-    directory.records(options.request, wall_now()?.as_secs(), transport.overall)?;
++    let mut reads =
++        directory.begin_client_reads(options.request, wall_now()?.as_secs(), transport.overall)?;
+     for _round in 0..2 {
+         // A reply's first eight identities must not occupy the durable
+         // manifest quota before later sources can compete. Buffer only this
+@@ -255,7 +256,7 @@ pub(super) fn discover(
+             let wall = wall_now()?;
+             #[cfg(all(test, unix))]
+             super::timing_probe::service(Some(source));
+-            directory.records(options.request, wall.as_secs(), transport.overall)?;
++            reads.records(wall.as_secs())?;
+             replies.push((source, *bootstrap, wire, received_at, wall));
+         }
+         for slot in 0..MAX_DISCOVERED_PROVIDERS {
+@@ -330,7 +331,7 @@ pub(super) fn discover(
+                 }
+                 #[cfg(all(test, unix))]
+                 super::timing_probe::service(Some(*source));
+-                match directory.accept_verified(
++                match reads.accept_verified(
+                     &record,
+                     bootstrap.ip(),
+                     wall.as_secs(),
+@@ -404,8 +405,13 @@ pub(super) fn discover(
+     super::timing_probe::service(None);
+     let sampled_at = Instant::now();
+     let wall = wall_now()?;
+-    let current: BTreeMap<_, _> = directory
+-        .records(options.request, wall.as_secs(), transport.overall)?
++    // Unsuccessful rounds retain their original final clock advancement.
++    let rows = if observed.is_empty() {
++        directory.records(options.request, wall.as_secs(), transport.overall)?
++    } else {
++        reads.records(wall.as_secs())?
++    };
++    let current: BTreeMap<_, _> = rows
+         .into_iter()
+         .map(|record| (record.statement.owner, record))
+         .collect();
