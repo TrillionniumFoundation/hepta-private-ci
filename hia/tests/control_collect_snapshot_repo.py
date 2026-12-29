@@ -176,7 +176,8 @@ def callers(spec,work,report,expected):
     current=work/"actual-current-source";current.mkdir();copied=[]
     owner=ROOT/"codex-rs/hepta-control-plane/src"
     for path in sorted(set(owner.glob("planner*.rs"))|set(owner.glob("snapshot_native*.rs"))
-                       |set(owner.glob("ndu_binding*.rs"))|set(owner.glob("finalize*.rs"))):
+                       |set(owner.glob("ndu_binding*.rs"))|set(owner.glob("finalize*.rs"))
+                       |set(owner.glob("grant_requests_native*.rs"))):
         track(report,path);target=current/path.name;shutil.copyfile(path,target)
         assert target.read_bytes()==path.read_bytes();copied.append(track(report,target))
     for name in ("main.rs","wire.rs"):
@@ -191,7 +192,9 @@ def callers(spec,work,report,expected):
                  ROOT/"codex-rs/utils/hia-native/src/control_ndu_binding.rs",
                  ROOT/"codex-rs/utils/hia-native/src/control_finalize.rs",
                  spec["native"]/"libcodex_hia_control_ndu_binding.a",
-                 spec["native"]/"libcodex_hia_control_finalize.a"):
+                 spec["native"]/"libcodex_hia_control_finalize.a",
+                 ROOT/"codex-rs/utils/hia-native/src/control_grant_requests.rs",
+                 spec["native"]/"libcodex_hia_control_grant_requests.a"):
         track(report,path)
     results={}
     for name,row in report["original_profiles"].items():
@@ -203,11 +206,13 @@ def callers(spec,work,report,expected):
                         "--cfg",'feature="hia-native"',"--cfg",'feature="control-collect-snapshot"',
                         "--cfg",'feature="control-prepare-plan"',
                         "--cfg",'feature="control-ndu-binding"',"--cfg",'feature="control-finalize"',
+                        "--cfg",'feature="control-grant-requests"',
                         bridge_source,"-L","native="+str(spec["native"]),
                         "-l","static=codex_hia_control_collect_snapshot",
                         "-l","static=codex_hia_control_prepare_plan",
                         "-l","static=codex_hia_control_ndu_binding",
-                        "-l","static=codex_hia_control_finalize","-o",bridge],
+                        "-l","static=codex_hia_control_finalize",
+                        "-l","static=codex_hia_control_grant_requests","-o",bridge],
                 work,"actual-bridge-"+name,report,spec["env"],300)
         track(report,bridge)
         command(common+["--crate-name","control_collect_snapshot_actual_caller",
@@ -225,9 +230,10 @@ def callers(spec,work,report,expected):
                            complete_stream_sha256=hashlib.sha256(expected).hexdigest())
     report["actual_current_source"]=copied
     report["actual_safe_caller_profiles"]=results
+    report["actual_caller_native_modules"]=["control_prepare_plan","control_ndu_binding","control_finalize","control_collect_snapshot","control_grant_requests"]
     report["caller_scope"]=(
         "Complete current internal and public collect_snapshot through the actual safe FFI bridge; "
-        "all four current Control native libraries are linked and two Rust profiles compare full sealed snapshots, "
+        "all five current Control native libraries are linked and two Rust profiles compare full sealed snapshots, "
         "all original owner fields, canonical digest bytes and exact errors. Four complete primitive type "
         "modules remain the frozen/default sources. Authentication, trusted-clock selection and publication "
         "remain unchanged in their actual owner. Full-feature owners and coordinated corruption tests "

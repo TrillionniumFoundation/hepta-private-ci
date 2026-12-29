@@ -1,0 +1,436 @@
+//! Test harness appended below the complete frozen/current planner module.
+//! Every computed digest calls the unchanged original digest_* function.
+//! Same-module adversarial construction is explicitly separate from public factories.
+use super::*;
+use crate::wire::{Reader,write_records};
+const SOURCE:usize=303104;
+const BODY:usize=303168;
+const REPLY:usize=331328;
+const CANDIDATES:usize=1024;
+const CANDIDATE_STRIDE:usize=2360;
+const REQUEST_STRIDE:usize=440;
+fn id(text:&str)->StableId {StableId::new(text).expect("original StableId")}
+fn digest(text:&str)->Digest32 {Digest32::of_bytes(text.as_bytes())}
+fn changed(value:Digest32)->Digest32 {
+    let mut raw=*value.as_array();raw[0]^=1;Digest32::from_array(raw)
+}
+fn next_generation(value:Generation)->Generation {
+    Generation::new(if value.get()==u64::MAX {1} else {value.get()+1}).expect("generation")
+}
+fn named(prefix:&str,index:usize,width:usize)->StableId {
+    let mut text=format!("{prefix}{index:03}");
+    if width==128 {
+        while text.len()<128 {text.push_str("Az09._-:");}
+        text.truncate(128);
+    }
+    id(&text)
+}
+fn put(bytes:&mut[u8],at:usize,value:u64) {
+    bytes[at..at+8].copy_from_slice(&value.to_le_bytes());
+}
+fn put_id(bytes:&mut[u8],at:usize,value:&StableId) {
+    let raw=value.as_str().as_bytes();
+    assert!((1..=128).contains(&raw.len()));
+    put(bytes,at,u64::try_from(raw.len()).expect("ID length"));
+    bytes[at+8..at+8+raw.len()].copy_from_slice(raw);
+}
+fn put_digest(bytes:&mut[u8],at:usize,value:Digest32) {
+    bytes[at..at+32].copy_from_slice(value.as_array());
+}
+pub struct Case {
+    snapshot: GlobalStateSnapshotV1,
+    prepared: PreparedPlanInputV1,
+    receipt: FeasiblePlanReceiptV1,
+    now: u64,
+    specification: [u64; 13],
+}
+impl Case {
+    pub fn from_record(raw: &[u8]) -> Self {
+        let mut reader = Reader::new(raw);
+        let words = std::array::from_fn(|_| reader.q()); reader.end();
+        assert_eq!(words[0], 1);
+        let seed = words[1];
+        let requested = usize::try_from(words[2]).expect("candidate count");
+        assert!(requested <= 128);
+        let count = requested.max(1);
+        let width = usize::try_from(words[3]).expect("width");
+        assert!([8, 128].contains(&width));
+        let generation = Generation::new(words[4]).expect("generation");
+        let payloads = usize::try_from(words[9]).expect("payloads");
+        assert!(payloads <= 64);
+        assert!(words[10] <= 17);
+        let full = matches!(words[10], 1 | 17);
+        let owners: Vec<_> = (0..if full { 32 } else { 1 }).map(|index| named("owner", index, width)).collect();
+        let axes: Vec<_> = (0..if full { 32 } else { 1 }).map(|index| named("axis", index, width)).collect();
+        let objective = digest(&format!("objective:{seed}"));
+        let configuration = digest(&format!("configuration:{seed}"));
+        let revocation = digest(&format!("revocation:{seed}"));
+        let (collection, expiry) = if words[5] < words[7] { (words[5], words[7]) } else { (1000, 3000) };
+        let deadline = if words[8] > collection && words[8] <= expiry { words[8] } else { expiry };
+        let snapshot = crate::planner_ingress::collect_snapshot(
+            SnapshotRequestV1 {
+                objective_digest: objective, body_generation: generation,
+                configuration_digest: configuration, revocation_frontier_digest: revocation,
+                snapshot_policy_digest: digest(&format!("snapshot-policy:{seed}")),
+                collected_at_micros: collection, maximum_owner_age_micros: 1,
+                expires_at_micros: expiry, required_owner_ids: owners.clone(),
+            },
+            owners.iter().enumerate().map(|(index, owner)| OwnerSummaryV1 {
+                owner_id: owner.clone(), revision: Revision::new(index as u64 + 1).expect("revision"),
+                objective_digest: objective, body_generation: generation, configuration_digest: configuration,
+                observed_at_micros: collection, expires_at_micros: expiry, readiness: OwnerReadinessV1::Ready,
+                source_frontier_digest: digest(&format!("frontier:{seed}:{index}")),
+                support_digest: digest(&format!("support:{seed}:{index}")),
+            }).collect(),
+        ).expect("complete real public snapshot factory");
+        let candidates = (0..count).map(|index| PlanCandidateV1 {
+            candidate_id: if index == 0 { id("abstain") } else { named("candidate", index, width) },
+            operation_id: named("operation", index, width),
+            plan_digest: digest(&format!("plan:{seed}:{index}")),
+            required_owner_ids: owners.clone(),
+            final_payload_digests: (0..if index == 0 { 0 } else { payloads })
+                .map(|payload| digest(&format!("payload:{seed}:{index}:{payload}"))).collect(),
+            resource_costs: axes.iter().map(|axis| PlannerAxisValueV1 {
+                axis: axis.clone(), value: FixedQ32::from_raw(if index == 0 { 0 } else { 1_i64 << 32 }),
+            }).collect(),
+        }).collect();
+        let prepared = crate::planner_ingress::prepare_plan(&snapshot, PlanningRequestV1 {
+            plan_id: named("plan", 0, width), now_micros: collection, deadline_micros: deadline,
+            evaluation_policy_digest: digest(&format!("evaluation-policy:{seed}")),
+            resource_profile_digest: digest(&format!("resource-profile:{seed}")),
+            candidates,
+            resource_reservations: axes.iter().map(|axis| ResourceReservationV1 {
+                axis: axis.clone(), endowment: FixedQ32::from_raw(100_i64 << 32),
+                essential_floor: FixedQ32::ZERO,
+            }).collect(),
+        }).expect("complete real public prepared factory");
+        let ids: Vec<_> = prepared.feasible_candidates.iter().map(|candidate| candidate.candidate_id.clone()).collect();
+        let chosen = ids.last().expect("nonempty public candidates").clone();
+        let evaluation = crate::planner_ingress::bind_ndu_plan_evaluation_v1(NduPlanEvaluationInputV1 {
+            objective_digest: objective, body_generation: generation,
+            evaluation_policy_digest: prepared.evaluation_policy_digest,
+            evaluation_digest: digest(&format!("evaluation:{seed}")),
+            evaluated_candidate_ids: ids, rejected_candidate_ids: vec![],
+            pareto_candidate_ids: vec![chosen.clone()], advisory_candidate_id: Some(chosen),
+            uncertainty_digest: digest(&format!("uncertainty:{seed}")),
+            disposition: PlanningEvaluationDispositionV1::UniqueParetoRecommendation,
+        }).expect("complete real public evaluation factory");
+        let receipt = crate::planner_ingress::finalize_plan(&snapshot, &prepared, &evaluation, collection)
+            .expect("complete real public receipt factory");
+        let mut value = Self { snapshot, prepared, receipt, now: words[6], specification: words };
+        if requested == 0 { value.prepared.feasible_candidates.clear(); }
+        value.snapshot.collected_at_micros = words[5];
+        value.snapshot.expires_at_micros = words[7];
+        value.receipt.expires_at_micros = words[8];
+        value.scenario();
+        value.finalize_claims();
+        assert!(value.prepared.feasible_candidates.len() <= 128);
+        assert!(value.prepared.feasible_candidates.iter().all(|candidate| candidate.final_payload_digests.len() <= 64));
+        assert!(!value.prepared.authority.grants_any() && !value.receipt.authority.grants_any());
+        value
+    }
+    fn scenario(&mut self) {
+        let seed = self.specification[1];
+        let scenario = self.specification[10];
+        let detail = self.specification[12];
+        let count = self.prepared.feasible_candidates.len();
+        match scenario {
+            0 | 1 => {}
+            2 => self.prepared.feasible_candidates.reverse(),
+            3 => {
+                for candidate in &mut self.prepared.feasible_candidates {
+                    candidate.final_payload_digests.reverse();
+                }
+            }
+            4 => {
+                for candidate in &mut self.prepared.feasible_candidates {
+                    if candidate.final_payload_digests.is_empty() {
+                        candidate.final_payload_digests.push(Digest32::ZERO);
+                    } else {
+                        candidate.final_payload_digests[0] = Digest32::ZERO;
+                        if candidate.final_payload_digests.len() > 1 {
+                            candidate.final_payload_digests[1] = Digest32::ZERO;
+                        }
+                    }
+                }
+            }
+            5 => {
+                assert!(count >= 3);
+                let selected = self.prepared.feasible_candidates[count - 1].clone();
+                for index in [0, count / 2] {
+                    let mut value = selected.clone();
+                    value.operation_id = named("duplicate-operation", index, 128);
+                    value.final_payload_digests = vec![digest(&format!("duplicate-payload:{seed}:{index}"))];
+                    self.prepared.feasible_candidates[index] = value;
+                }
+            }
+            6 => {
+                assert!(count >= 2);
+                let mut value = self.prepared.feasible_candidates[count - 1].clone();
+                value.plan_digest = changed(value.plan_digest);
+                value.operation_id = id("same-ID-wrong-plan");
+                self.prepared.feasible_candidates[0] = value;
+            }
+            7 => {
+                assert!(count >= 2);
+                let mut value = self.prepared.feasible_candidates[count - 1].clone();
+                value.candidate_id = id("same-plan-wrong-ID");
+                self.prepared.feasible_candidates[0] = value;
+            }
+            8 => {
+                let selected = self.prepared.feasible_candidates.last_mut().expect("chosen");
+                selected.plan_digest = Digest32::ZERO;
+                self.receipt.chosen_plan_digest = Some(Digest32::ZERO);
+            }
+            9 => self.receipt.chosen_candidate_id = None,
+            10 => self.receipt.chosen_plan_digest = None,
+            11 => self.prepared.feasible_candidates.clear(),
+            12 => {
+                self.receipt.plan_id = named("different-receipt-plan", detail as usize, 128);
+                self.receipt.source_candidate_set_digest = digest(&format!("receipt-source-only:{seed}"));
+                self.receipt.resource_rejected_candidate_ids = vec![id("z"), id("a"), id("z")];
+                self.receipt.ndu_evaluation_digest = digest(&format!("receipt-evaluation:{seed}"));
+                self.receipt.ndu_binding_digest = digest(&format!("receipt-binding:{seed}"));
+                self.receipt.evaluation_disposition = PlanningEvaluationDispositionV1::ParetoSetRequiresSlowPath;
+                self.receipt.uncertainty_digest = digest(&format!("receipt-uncertainty:{seed}"));
+                self.receipt.search_disclosure = SearchDisclosureV1::UnresolvedParetoFrontier;
+            }
+            13 => {
+                self.prepared.plan_id = named("different-prepared-plan", detail as usize, 128);
+                self.prepared.objective_digest = digest(&format!("prepared-objective:{seed}"));
+                self.prepared.body_generation = next_generation(self.prepared.body_generation);
+                self.prepared.configuration_digest = digest(&format!("prepared-configuration:{seed}"));
+                self.prepared.revocation_frontier_digest = digest(&format!("prepared-revocation:{seed}"));
+                self.prepared.source_candidate_set_digest = digest(&format!("prepared-source-only:{seed}"));
+                self.prepared.resource_rejected_candidate_ids = vec![id("z"), id("a"), id("z")];
+                self.prepared.expires_at_micros = 0;
+            }
+            14 => {
+                for (index, owner) in self.snapshot.owner_summaries.iter_mut().enumerate() {
+                    owner.revision = Revision::new(u64::MAX - index as u64).expect("revision");
+                    owner.source_frontier_digest = digest(&format!("changed-frontier:{seed}:{detail}:{index}"));
+                    owner.support_digest = digest(&format!("changed-support:{seed}:{detail}:{index}"));
+                }
+                self.snapshot.snapshot_policy_digest = digest(&format!("changed-policy:{seed}:{detail}"));
+                self.snapshot.maximum_owner_age_micros = u64::MAX;
+                self.snapshot.required_owner_set_digest = digest_owner_set(&[id("opaque-required-owner")]);
+            }
+            15 => {
+                self.snapshot.objective_digest = Digest32::ZERO;
+                self.snapshot.configuration_digest = Digest32::ZERO;
+                self.snapshot.revocation_frontier_digest = Digest32::ZERO;
+                self.snapshot.snapshot_policy_digest = Digest32::ZERO;
+                self.prepared.evaluation_policy_digest = Digest32::ZERO;
+                self.prepared.resource_profile_digest = Digest32::ZERO;
+                for candidate in &mut self.prepared.feasible_candidates {
+                    candidate.plan_digest = Digest32::ZERO;
+                    candidate.final_payload_digests.fill(Digest32::ZERO);
+                }
+                self.receipt.chosen_plan_digest = Some(Digest32::ZERO);
+            }
+            16 => {
+                let symbols = ["a", "A", "0", ".", "_", ":", "-", "z"];
+                assert!((1..=symbols.len()).contains(&count));
+                for (index, candidate) in self.prepared.feasible_candidates.iter_mut().enumerate() {
+                    candidate.candidate_id = id(symbols[index]);
+                }
+                self.receipt.chosen_candidate_id = Some(id(symbols[count - 1]));
+            }
+            17 => {
+                assert_eq!(count, 128);
+                for (index, candidate) in self.prepared.feasible_candidates.iter_mut().enumerate() {
+                    candidate.final_payload_digests = (0..64)
+                        .map(|payload| digest(&format!("full-inner-payload:{seed}:{index}:{payload}"))).collect();
+                }
+                self.receipt.chosen_candidate_id = Some(self.prepared.feasible_candidates[0].candidate_id.clone());
+                self.receipt.chosen_plan_digest = Some(self.prepared.feasible_candidates[0].plan_digest);
+            }
+            _ => panic!("unknown whole-object scenario"),
+        }
+    }
+    fn finalize_claims(&mut self) {
+        let mask = self.specification[11];
+        assert_eq!(mask >> 25, 0);
+        assert_eq!(mask & ((1_u64 << 7) | (1_u64 << 10)), 0,
+                   "AuthorityPosture only permits DENY_ALL; no fabricated original authority values");
+        let fault = |stage: u32| mask & (1_u64 << (stage - 1_u32)) != 0_u64;
+        if fault(2) {
+            if self.snapshot.collected_at_micros == 0 { self.snapshot.collected_at_micros = 1; }
+            self.now = self.snapshot.collected_at_micros - 1;
+        }
+        if fault(3) { self.snapshot.expires_at_micros = self.now; }
+        if fault(4) { self.snapshot.missing_owner_ids.push(id("fault-missing")); }
+        if fault(5) { self.snapshot.stale_owner_ids.push(id("fault-stale")); }
+        if fault(6) { self.snapshot.unavailable_owner_ids.push(id("fault-unavailable")); }
+        self.snapshot.snapshot_digest = digest_snapshot(&self.snapshot);
+        if fault(1) { self.snapshot.snapshot_digest = changed(self.snapshot.snapshot_digest); }
+        self.prepared.snapshot_digest = self.snapshot.snapshot_digest;
+        if fault(13) { self.prepared.snapshot_digest = changed(self.prepared.snapshot_digest); }
+        self.prepared.candidate_set_digest = digest_candidates(&self.prepared.feasible_candidates);
+        if fault(10) { self.prepared.candidate_set_digest = changed(self.prepared.candidate_set_digest); }
+        self.prepared.prepared_digest = digest_prepared_plan(&self.prepared);
+        if fault(9) { self.prepared.prepared_digest = changed(self.prepared.prepared_digest); }
+        self.receipt.snapshot_digest = self.snapshot.snapshot_digest;
+        self.receipt.candidate_set_digest = self.prepared.candidate_set_digest;
+        self.receipt.prepared_digest = self.prepared.prepared_digest;
+        self.receipt.resource_profile_digest = self.prepared.resource_profile_digest;
+        self.receipt.evaluation_policy_digest = self.prepared.evaluation_policy_digest;
+        self.receipt.objective_digest = self.snapshot.objective_digest;
+        self.receipt.body_generation = self.snapshot.body_generation;
+        self.receipt.configuration_digest = self.snapshot.configuration_digest;
+        self.receipt.revocation_frontier_digest = self.snapshot.revocation_frontier_digest;
+        if fault(12) { self.receipt.snapshot_digest = changed(self.receipt.snapshot_digest); }
+        if fault(14) { self.receipt.candidate_set_digest = changed(self.receipt.candidate_set_digest); }
+        if fault(15) { self.receipt.prepared_digest = changed(self.receipt.prepared_digest); }
+        if fault(16) { self.receipt.resource_profile_digest = changed(self.receipt.resource_profile_digest); }
+        if fault(17) { self.receipt.evaluation_policy_digest = changed(self.receipt.evaluation_policy_digest); }
+        if fault(18) { self.receipt.objective_digest = changed(self.receipt.objective_digest); }
+        if fault(19) { self.receipt.body_generation = next_generation(self.receipt.body_generation); }
+        if fault(20) { self.receipt.configuration_digest = changed(self.receipt.configuration_digest); }
+        if fault(21) { self.receipt.revocation_frontier_digest = changed(self.receipt.revocation_frontier_digest); }
+        if fault(22) { self.receipt.expires_at_micros = self.now; }
+        if fault(25) { self.receipt.chosen_candidate_id = Some(id("fault-no-matching-candidate")); }
+        if fault(23) { self.receipt.chosen_candidate_id = None; }
+        if fault(24) { self.receipt.chosen_plan_digest = None; }
+        self.receipt.receipt_digest = digest_plan_receipt(&self.receipt);
+        if fault(7) { self.receipt.receipt_digest = changed(self.receipt.receipt_digest); }
+    }
+    pub fn frame(&self) -> Vec<u8> {
+        let s = &self.snapshot; let p = &self.prepared; let r = &self.receipt;
+        let mut bytes = vec![0; SOURCE];
+        for (at, value) in [
+            (0, 1), (8, p.feasible_candidates.len() as u64), (16, self.now),
+            (24, s.collected_at_micros), (32, s.expires_at_micros), (40, r.expires_at_micros),
+            (48, s.missing_owner_ids.len() as u64), (56, s.stale_owner_ids.len() as u64),
+            (64, s.unavailable_owner_ids.len() as u64), (72, u64::from(r.authority.grants_any())),
+            (80, u64::from(p.authority.grants_any())), (88, u64::from(r.chosen_candidate_id.is_some())),
+            (96, u64::from(r.chosen_plan_digest.is_some())),
+            (104, s.body_generation.get()), (112, r.body_generation.get()),
+        ] { put(&mut bytes, at, value); }
+        for (at, value) in [
+            (128, digest_snapshot(s)), (160, s.snapshot_digest),
+            (192, digest_plan_receipt(r)), (224, r.receipt_digest),
+            (256, digest_prepared_plan(p)), (288, p.prepared_digest),
+            (320, digest_candidates(&p.feasible_candidates)), (352, p.candidate_set_digest),
+            (384, r.snapshot_digest), (416, p.snapshot_digest),
+            (448, r.candidate_set_digest), (480, r.prepared_digest),
+            (512, r.resource_profile_digest), (544, p.resource_profile_digest),
+            (576, r.evaluation_policy_digest), (608, p.evaluation_policy_digest),
+            (640, r.objective_digest), (672, s.objective_digest),
+            (704, r.configuration_digest), (736, s.configuration_digest),
+            (768, r.revocation_frontier_digest), (800, s.revocation_frontier_digest),
+        ] { put_digest(&mut bytes, at, value); }
+        if let Some(value) = &r.chosen_candidate_id { put_id(&mut bytes, 832, value); }
+        if let Some(value) = r.chosen_plan_digest { put_digest(&mut bytes, 968, value); }
+        for (index, candidate) in p.feasible_candidates.iter().enumerate() {
+            let at = CANDIDATES + index * CANDIDATE_STRIDE;
+            put_id(&mut bytes, at, &candidate.candidate_id);
+            put_id(&mut bytes, at + 136, &candidate.operation_id);
+            put_digest(&mut bytes, at + 272, candidate.plan_digest);
+            put(&mut bytes, at + 304, candidate.final_payload_digests.len() as u64);
+            for (payload, digest) in candidate.final_payload_digests.iter().enumerate() {
+                put_digest(&mut bytes, at + 312 + payload * 32, *digest);
+            }
+        }
+        bytes
+    }
+    #[cfg(feature = "hia-native")]
+    pub fn admitted(&self, source: &[u8], output: &[u8]) -> bool {
+        super::grant_requests_native::raw_reply_probe::admitted(source, output)
+    }
+    pub fn whole_record(&self, index: usize) -> Vec<u8> {
+        let inner = super::request_execution_grants(&self.snapshot, &self.prepared, &self.receipt, self.now);
+        let public = crate::planner_ingress::request_execution_grants(&self.snapshot, &self.prepared, &self.receipt, self.now);
+        for result in [&inner, &public] {
+            if let Ok(grants) = result {
+                assert_eq!(grants.plan_receipt_digest, self.receipt.receipt_digest);
+                assert_eq!(grants.request_set_digest, digest_grant_requests(self.receipt.receipt_digest, &grants.requests));
+                assert!(!grants.authority.grants_any(), "request set grants authority");
+            }
+        }
+        let input = format!("{index}:now:{}\n{index}:snapshot:{:?}\n{index}:prepared:{:?}\n{index}:receipt:{:?}\n",
+                            self.now, self.snapshot, self.prepared, self.receipt).into_bytes();
+        let result = format!("{index}:inner:{inner:?}\n{index}:public:{public:?}\n").into_bytes();
+        write_records(&[self.frame(), input, result])
+    }
+    #[cfg(not(feature = "hia-native"))]
+    fn first_failure_witness(&self, result: &Result<GrantRequestSetV1, PlannerError>) -> u64 {
+        // Additional witness projection only. Every Result comes from the full
+        // byte-frozen original request_execution_grants, never this predicate list.
+        let s = &self.snapshot; let p = &self.prepared; let r = &self.receipt;
+        let good = [
+            s.snapshot_digest == digest_snapshot(s),
+            self.now >= s.collected_at_micros, self.now < s.expires_at_micros,
+            s.missing_owner_ids.is_empty(), s.stale_owner_ids.is_empty(), s.unavailable_owner_ids.is_empty(),
+            r.receipt_digest == digest_plan_receipt(r), !r.authority.grants_any(),
+            p.prepared_digest == digest_prepared_plan(p),
+            p.candidate_set_digest == digest_candidates(&p.feasible_candidates), !p.authority.grants_any(),
+            r.snapshot_digest == s.snapshot_digest, p.snapshot_digest == s.snapshot_digest,
+            r.candidate_set_digest == p.candidate_set_digest, r.prepared_digest == p.prepared_digest,
+            r.resource_profile_digest == p.resource_profile_digest,
+            r.evaluation_policy_digest == p.evaluation_policy_digest,
+            r.objective_digest == s.objective_digest, r.body_generation == s.body_generation,
+            r.configuration_digest == s.configuration_digest,
+            r.revocation_frontier_digest == s.revocation_frontier_digest,
+            self.now < r.expires_at_micros && self.now < s.expires_at_micros,
+            r.chosen_candidate_id.is_some(), r.chosen_plan_digest.is_some(),
+        ];
+        let stage = if let Some(index) = good.iter().position(|value| !value) { index as u64 + 1 }
+            else if result.is_err() { 25 } else { 0 };
+        if stage == 0 {
+            assert!(result.is_ok());
+        } else {
+            let expected = match stage {
+                2 => PlannerError::InvalidTime("clock precedes snapshot collection"),
+                3 | 22 => PlannerError::SnapshotExpired,
+                4..=6 => PlannerError::IncompleteSnapshot,
+                23 => PlannerError::NoAdvisoryChoice,
+                _ => PlannerError::PreparedPlanMismatch,
+            };
+            assert_eq!(result, &Err(expected), "witness must agree with full original Result");
+            if stage == 25 {
+                assert!(!p.feasible_candidates.iter().any(|candidate|
+                    Some(&candidate.candidate_id) == r.chosen_candidate_id.as_ref()
+                    && Some(candidate.plan_digest) == r.chosen_plan_digest));
+            }
+        }
+        stage
+    }
+    #[cfg(not(feature = "hia-native"))]
+    pub fn expected_reply(&self) -> Vec<u8> {
+        let source = self.frame();
+        let result = super::request_execution_grants(&self.snapshot, &self.prepared, &self.receipt, self.now);
+        let stage = self.first_failure_witness(&result);
+        let mut output = vec![0; REPLY];
+        put(&mut output, 0, 1);
+        output[64..BODY].copy_from_slice(&source);
+        if stage != 0 {
+            let status = match stage { 2 => 2, 3 | 22 => 3, 4..=6 => 4, 23 => 5, _ => 1 };
+            put(&mut output, 8, status);
+            put(&mut output, 16, stage);
+            return output;
+        }
+        let grants = result.expect("complete original successful request set");
+        assert_eq!(grants.request_set_digest, digest_grant_requests(self.receipt.receipt_digest, &grants.requests));
+        assert!(!grants.authority.grants_any());
+        let selected = self.prepared.feasible_candidates.iter().position(|candidate|
+            Some(&candidate.candidate_id) == self.receipt.chosen_candidate_id.as_ref()
+            && Some(candidate.plan_digest) == self.receipt.chosen_plan_digest
+        ).expect("first original matching candidate witness");
+        put(&mut output, 24, selected as u64 + 1);
+        put(&mut output, 32, grants.requests.len() as u64);
+        assert!(grants.requests.len() <= 64);
+        for (index, request) in grants.requests.iter().enumerate() {
+            let at = BODY + index * REQUEST_STRIDE;
+            put_id(&mut output, at, &request.operation_id);
+            put_id(&mut output, at + 136, &request.candidate_id);
+            put_digest(&mut output, at + 272, request.plan_digest);
+            put_digest(&mut output, at + 304, request.final_payload_digest);
+            put_digest(&mut output, at + 336, request.objective_digest);
+            put_digest(&mut output, at + 368, request.snapshot_digest);
+            put_digest(&mut output, at + 400, request.revocation_frontier_digest);
+            put(&mut output, at + 432, request.expires_at_micros);
+        }
+        output
+    }
+}

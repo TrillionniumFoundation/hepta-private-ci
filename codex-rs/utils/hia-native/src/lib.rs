@@ -97,6 +97,7 @@ impl Error for NativeAbiError {}
     feature = "artifact-registry-decision",
     feature = "control-prepare-plan",
     feature = "control-collect-snapshot",
+    feature = "control-grant-requests",
     feature = "control-ndu-binding",
     feature = "prompt-lifecycle-revision",
     feature = "prompt-portfolio-step",
@@ -343,6 +344,11 @@ pub use control_prepare_plan::control_prepare_plan;
 mod control_collect_snapshot;
 #[cfg(feature = "control-collect-snapshot")]
 pub use control_collect_snapshot::control_collect_snapshot;
+
+#[cfg(feature = "control-grant-requests")]
+mod control_grant_requests;
+#[cfg(feature = "control-grant-requests")]
+pub use control_grant_requests::control_grant_requests;
 
 #[cfg(feature = "prompt-lifecycle-revision")]
 mod prompt_lifecycle_revision;

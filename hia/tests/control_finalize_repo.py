@@ -214,7 +214,8 @@ def callers(spec,work,report,expected):
     owner=ROOT/"codex-rs/hepta-control-plane/src"
     probe_append=(spec["oracle"]/"raw_reply_probe.rs").read_bytes()
     for path in sorted(set(owner.glob("planner*.rs"))|set(owner.glob("finalize*.rs"))
-                       |set(owner.glob("ndu_binding*.rs"))|set(owner.glob("snapshot_native*.rs"))):
+                       |set(owner.glob("ndu_binding*.rs"))|set(owner.glob("snapshot_native*.rs"))
+                       |set(owner.glob("grant_requests_native*.rs"))):
         original=track(report,path);raw=path.read_bytes();append=b""
         if path.name=="planner.rs":
             assert b'#[path = "finalize_native.rs"]\nmod finalize_native;' in raw
@@ -238,7 +239,9 @@ def callers(spec,work,report,expected):
                  spec["native"]/"libcodex_hia_control_prepare_plan.a",
                  spec["native"]/"libcodex_hia_control_ndu_binding.a",
                  ROOT/"codex-rs/utils/hia-native/src/control_collect_snapshot.rs",
-                 spec["native"]/"libcodex_hia_control_collect_snapshot.a"):
+                 spec["native"]/"libcodex_hia_control_collect_snapshot.a",
+                 ROOT/"codex-rs/utils/hia-native/src/control_grant_requests.rs",
+                 spec["native"]/"libcodex_hia_control_grant_requests.a"):
         track(report,path)
     results={}
     for name,row in report["original_profiles"].items():
@@ -250,11 +253,13 @@ def callers(spec,work,report,expected):
                         "--cfg",'feature="hia-native"',"--cfg",'feature="control-finalize"',
                         "--cfg",'feature="control-prepare-plan"',"--cfg",'feature="control-ndu-binding"',
                         "--cfg",'feature="control-collect-snapshot"',
+                        "--cfg",'feature="control-grant-requests"',
                         bridge_source,"-L","native="+str(spec["native"]),
                         "-l","static=codex_hia_control_finalize",
                         "-l","static=codex_hia_control_prepare_plan",
                         "-l","static=codex_hia_control_ndu_binding",
-                        "-l","static=codex_hia_control_collect_snapshot","-o",bridge],
+                        "-l","static=codex_hia_control_collect_snapshot",
+                        "-l","static=codex_hia_control_grant_requests","-o",bridge],
                 work,"actual-bridge-"+name,report,spec["env"],300)
         track(report,bridge)
         command(common+["--crate-name","control_finalize_actual_caller",
@@ -279,13 +284,14 @@ def callers(spec,work,report,expected):
                            admission_output=identity(admission))
     report["actual_current_source"]=copied
     report["actual_safe_caller_profiles"]=results
+    report["actual_caller_native_modules"]=["control_prepare_plan","control_ndu_binding","control_finalize","control_collect_snapshot","control_grant_requests"]
     report["caller_scope"]=(
         "Complete current finalize_plan and unchanged public ingress through the actual safe FFI bridge; "
         "two real Rust profiles compare identical complete object inputs, whole original errors and "
         "every receipt field, original SHA2 receipt bytes, rejection order, Some(ZERO), last-wins and DENY_ALL. "
         "The admission probe is appended below the unchanged copied production native module and uses "
         "the real private decoder; correct replies are accepted and coordinated mutations rejected. "
-        "All four current Control native libraries are linked for the complete current planner module closure. "
+        "All five current Control native libraries are linked for the complete current planner module closure. "
         "Four complete primitive type modules remain frozen/default sources. "
         "Full-feature owners and Agentd are separate gates; no such execution is inferred.")
 

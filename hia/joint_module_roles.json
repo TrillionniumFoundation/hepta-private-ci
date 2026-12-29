@@ -4717,6 +4717,59 @@
       "source_sha256": "21323af000898c921bd425f7289ebbd6bf61d24f3e7dc04cd6721d53415f7b98",
       "authored_from_revision": "f006e7f5fbac5260daf77780f6a510525260d5b6",
       "abi_contract": "hia/control_collect_snapshot.buffer_contract.json"
+    },
+    {
+      "module": "control_grant_requests",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/control_grant_requests.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "The existing public request_execution_grants clock ingress and ControlRuntimeOwnerV1::finalize_selected_plan reach the real typed HIA entry. HIA performs the complete private snapshot/prepared/receipt validation in original first-error order, selects the first original candidate matching both ID and plan digest, and projects all original payloads into complete request rows. Typed consistency checks admit the whole native result before constructing the original authority-free request set. Original canonical digest encoders/SHA2, authenticated snapshots, trusted clock, grant issuance, journal and publication remain at their existing Rust boundaries. Runtime/Supervisor forwarding is linkage only; no authority, target deployment or whole-owner qualification is added.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-control-plane",
+          "path": "codex-rs/hepta-control-plane"
+        },
+        {
+          "package": "codex-hepta-runtime",
+          "path": "codex-rs/hepta-runtime",
+          "via": [
+            {
+              "package": "codex-hepta-control-plane",
+              "path": "codex-rs/hepta-control-plane"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-supervisor",
+          "path": "codex-rs/hepta-supervisor",
+          "via": [
+            {
+              "package": "codex-hepta-control-plane",
+              "path": "codex-rs/hepta-control-plane"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-control-plane",
+              "path": "codex-rs/hepta-control-plane"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_control_grant_requests_abi.py",
+      "source_git_blob": "5635b7ad0d05c8a03f4e5965ac4e7878d48071dd",
+      "source_sha256": "a1d3e4ff4ec27b08f0d27498e551d76846062f0c10d209fd80c1272a29868058",
+      "authored_from_revision": "9829ec362bfd3e8f516b38d6c04aaed19451a453",
+      "abi_contract": "hia/control_grant_requests.buffer_contract.json"
     }
   ],
   "platform_components": [

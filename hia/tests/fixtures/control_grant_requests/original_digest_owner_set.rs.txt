@@ -1,0 +1,5 @@
+fn digest_owner_set(owners: &[StableId]) -> Digest32 {
+    let mut bytes = b"hepta.control.required-owner-set.v1".to_vec();
+    push_ids(&mut bytes, owners);
+    Digest32::of_bytes(&bytes)
+}

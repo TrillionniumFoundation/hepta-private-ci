@@ -1,0 +1,9 @@
+pub fn request_execution_grants(
+    snapshot: &GlobalStateSnapshotV1,
+    prepared: &PreparedPlanInputV1,
+    receipt: &FeasiblePlanReceiptV1,
+    now_micros: u64,
+) -> Result<GrantRequestSetV1, PlannerError> {
+    validate_clock(snapshot, now_micros)?;
+    crate::planner::request_execution_grants(snapshot, prepared, receipt, now_micros)
+}

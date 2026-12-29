@@ -97,7 +97,7 @@
         }
       ],
       "sourcePathExists": true,
-      "sourceSemantics": "The existing Agentd cognitive_context_core and cognitive_candidate_delivery paths call planner_context::plan_observed_context -> public planner_ingress::prepare_plan -> planner::prepare_plan. The opt-in hia-native path retains the unchanged public ingress and original snapshot digest/time/completeness authentication, then delegates the full preparation prefix, stable candidate/owner/payload/cost/reservation sorting, original domain checks, available-resource calculation, all candidate resource decisions and feasible-abstain requirement to control_prepare_plan HIA. The original 128 candidates, 32 resource axes and owners, 64 payloads, 128-byte IDs, complete signed i64 values, usize64 counts and first-error order remain. Each fixed input/output is below the existing 1 MiB per-buffer cap, including the maximum 612928-byte source and 647808-byte reply. Typed Rust verifies the complete source echo, canonical bijective order, first-error constraints, resource mappings and complete feasible/infeasible evidence before moving original complete objects. It contains no host sorting, availability calculation, selection or fallback. Original candidate/prepared and NDU binding digests, receipt encoding, authority DENY_ALL, snapshot authentication, opaque NDU owner execution and grant requests remain Rust-owned; snapshot collection, inner NDU projection decisions and finalization decisions have separate opt-in HIA delegations. The exact complete original planner, public ingress, type primitives, tests and callsites are frozen from bf2a4dcaccf34248cd1da43606d7b14b2b3bf6d4, planner blob 51f277c7a3529680c62f7eb482b790db46eb0a93. Default Rust remains available for full-object comparison. This source delegation does not establish whole-owner migration, target product execution, production writer activation or release."
+      "sourceSemantics": "The existing Agentd cognitive_context_core and cognitive_candidate_delivery paths call planner_context::plan_observed_context -> public planner_ingress::prepare_plan -> planner::prepare_plan. The opt-in hia-native path retains the unchanged public ingress and original snapshot digest/time/completeness authentication, then delegates the full preparation prefix, stable candidate/owner/payload/cost/reservation sorting, original domain checks, available-resource calculation, all candidate resource decisions and feasible-abstain requirement to control_prepare_plan HIA. The original 128 candidates, 32 resource axes and owners, 64 payloads, 128-byte IDs, complete signed i64 values, usize64 counts and first-error order remain. Each fixed input/output is below the existing 1 MiB per-buffer cap, including the maximum 612928-byte source and 647808-byte reply. Typed Rust verifies the complete source echo, canonical bijective order, first-error constraints, resource mappings and complete feasible/infeasible evidence before moving original complete objects. It contains no host sorting, availability calculation, selection or fallback. Original candidate/prepared and NDU binding digests, receipt and grant-set encoding, authority DENY_ALL, snapshot authentication and opaque NDU owner execution remain Rust-owned; snapshot collection, inner NDU projection decisions, finalization and grant-request decisions have separate opt-in HIA delegations. The exact complete original planner, public ingress, type primitives, tests and callsites are frozen from bf2a4dcaccf34248cd1da43606d7b14b2b3bf6d4, planner blob 51f277c7a3529680c62f7eb482b790db46eb0a93. Default Rust remains available for full-object comparison. This source delegation does not establish whole-owner migration, target product execution, production writer activation or release."
     },
     {
       "operation": "bind_ndu_plan_evaluation_v1",
@@ -228,7 +228,7 @@
       "outputs": [
         "GrantRequestSetV1"
       ],
-      "state": "source_implemented_request_only",
+      "state": "source_implemented_partial_hia_opt_in_not_product_composed",
       "authority": "deny_all",
       "nonClaim": "GrantRequestSetV1 is not a capability or execution acknowledgement",
       "tests": [
@@ -247,12 +247,29 @@
         {
           "path": "codex-rs/hepta-control-plane/src/planner_tests.rs",
           "symbol": "grant_request_revalidates_snapshot_masks_and_digest"
-        }
+        },
+        "codex-rs/hepta-control-plane/src/grant_requests_native_tests.rs",
+        "hia/tests/test_control_grant_requests_abi.py",
+        "hia/tests/fixtures/control_grant_requests/manifest.json"
       ],
       "designOperation": "request_execution_grants",
       "mappingClass": "owner_native",
-      "delegatedCallees": [],
-      "sourcePathExists": true
+      "delegatedCallees": [
+        {
+          "symbol": "request",
+          "path": "codex-rs/hepta-control-plane/src/grant_requests_native.rs"
+        },
+        {
+          "symbol": "control_grant_requests",
+          "path": "codex-rs/utils/hia-native/src/control_grant_requests.rs"
+        },
+        {
+          "symbol": "f0",
+          "path": "hia/control_grant_requests.hepta"
+        }
+      ],
+      "sourcePathExists": true,
+      "sourceSemantics": "The existing public planner_ingress::request_execution_grants retains its original clock check before the private planner entry. ControlRuntimeOwnerV1::finalize_selected_plan reaches this route after its existing trusted-clock/finalization sequence. Under hia-native, the complete private grant-request operation delegates to control_grant_requests. HIA compares original host-recomputed and claimed snapshot/receipt/prepared/candidate digests, retains the exact snapshot and receipt first-error order, verifies all original object bindings and expiry checks, selects the first original candidate matching both chosen ID and chosen plan digest, and emits one complete request row for every original payload in its original order. The original 128 candidates, 64 payloads per candidate, 128-byte IDs, full nonzero u64 generation and full u64 time range remain. Missing choice, Some(ZERO) plan digests, zero payloads, duplicate matching candidates and opaque fields retain the original behavior; no prepared-expiry, plan-ID, sorting, deduplication or resource check is added. The fixed 303104-byte source, 331328-byte reply and unchanged 8-byte workspace are within the original 1 MiB per-buffer cap. Typed Rust validates the full source echo, each first-error predecessor, the first-match witness, exact request count and every projected field before constructing complete GrantRequestV1 objects. It neither reselects a candidate nor repairs/falls back from native output. Original canonical digest encoders/SHA2 and GrantRequestSetV1 digest construction remain host-side, with AuthorityPosture::DENY_ALL. The complete original planner, public ingress, type primitives, tests, authenticated-context and actual runtime caller sources are frozen from 9829ec362bfd3e8f516b38d6c04aaed19451a453, planner blob e70b88732166e0df684c715e8ce497e8f6281767. Default Rust remains intact for whole-object differential comparison. These requests do not grant authority or acknowledge execution; authenticated owner admission, trusted clocks, grant issuance, journaling and publication remain at their existing boundaries. Source wiring alone does not prove target execution, whole-owner migration, production writer activation or release."
     },
     {
       "operation": "PlannerJournalV1",
@@ -338,7 +355,7 @@
   "repositoryControlledGaps": [
     "Bind every operation to an authenticated consumer callsite and owner store.",
     "Run exact-head and deterministic synthetic-merge tests before changing the claim boundary.",
-    "Migrate the remaining snapshot authentication, canonical digest and receipt encoders, opaque NDU owner computation, grant-request decisions and journal ownership; snapshot collection, prepare_plan, NDU projection and finalization native delegations do not close the control.runtime owner."
+    "Migrate the remaining snapshot authentication, canonical digest and receipt/grant-set encoders, opaque NDU owner computation and journal ownership; snapshot collection, prepare_plan, NDU projection, finalization and grant-request native delegations do not close the control.runtime owner."
   ],
   "externalEvidenceGates": [
     "independent semantic review",
