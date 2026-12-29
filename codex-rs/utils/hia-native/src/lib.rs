@@ -101,6 +101,9 @@ impl Error for NativeAbiError {}
     feature = "control-grant-requests",
     feature = "control-state-apply",
     feature = "control-owner-set-digest",
+    feature = "control-grant-request-digest",
+    feature = "control-prepared-plan-digest",
+    feature = "control-ndu-evaluation-digest",
     feature = "control-ndu-binding",
     feature = "prompt-lifecycle-revision",
     feature = "prompt-portfolio-step",
@@ -362,6 +365,21 @@ pub use control_state_apply::control_state_apply;
 mod control_owner_set_digest;
 #[cfg(feature = "control-owner-set-digest")]
 pub use control_owner_set_digest::control_owner_set_digest;
+
+#[cfg(feature = "control-grant-request-digest")]
+mod control_grant_request_digest;
+#[cfg(feature = "control-grant-request-digest")]
+pub use control_grant_request_digest::control_grant_request_digest;
+
+#[cfg(feature = "control-prepared-plan-digest")]
+mod control_prepared_plan_digest;
+#[cfg(feature = "control-prepared-plan-digest")]
+pub use control_prepared_plan_digest::control_prepared_plan_digest;
+
+#[cfg(feature = "control-ndu-evaluation-digest")]
+mod control_ndu_evaluation_digest;
+#[cfg(feature = "control-ndu-evaluation-digest")]
+pub use control_ndu_evaluation_digest::control_ndu_evaluation_digest;
 
 #[cfg(feature = "prompt-lifecycle-revision")]
 mod prompt_lifecycle_revision;

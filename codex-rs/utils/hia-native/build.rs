@@ -332,6 +332,15 @@ fn main() {
     if std::env::var_os("CARGO_FEATURE_CONTROL_OWNER_SET_DIGEST").is_some() {
         link_native("control_owner_set_digest");
     }
+    if std::env::var_os("CARGO_FEATURE_CONTROL_GRANT_REQUEST_DIGEST").is_some() {
+        link_native("control_grant_request_digest");
+    }
+    if std::env::var_os("CARGO_FEATURE_CONTROL_PREPARED_PLAN_DIGEST").is_some() {
+        link_native("control_prepared_plan_digest");
+    }
+    if std::env::var_os("CARGO_FEATURE_CONTROL_NDU_EVALUATION_DIGEST").is_some() {
+        link_native("control_ndu_evaluation_digest");
+    }
     if std::env::var_os("CARGO_FEATURE_PROMPT_LIFECYCLE_REVISION").is_some() {
         link_native("prompt_lifecycle_revision");
     }
