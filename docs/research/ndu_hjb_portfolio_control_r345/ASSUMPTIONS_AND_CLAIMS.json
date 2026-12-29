@@ -1,0 +1,183 @@
+{
+  "schema": "hepta.ndu.hjb-portfolio.assumptions.v1",
+  "theorem_subject": "one frozen public jet with affine physical drift/diffusion and quadratic instantaneous cost",
+  "scopes": [
+    {
+      "claim": "real coefficient expansion",
+      "equations": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "needs": [
+        "fixed p,H,v",
+        "symmetric H,K",
+        "complete shared covariance"
+      ]
+    },
+    {
+      "claim": "convexity",
+      "equations": [
+        9,
+        10,
+        11
+      ],
+      "needs": [
+        "R>=0",
+        "beta>=0"
+      ]
+    },
+    {
+      "claim": "unique action",
+      "equations": [
+        12,
+        13
+      ],
+      "needs": [
+        "Q nonempty compact convex",
+        "positive Hessian bound on span(Q-Q)"
+      ]
+    },
+    {
+      "claim": "KKT sufficient",
+      "equations": [
+        15,
+        16
+      ],
+      "needs": [
+        "F convex on Q",
+        "true primal and multiplier signs",
+        "all complementarity equations"
+      ]
+    },
+    {
+      "claim": "SOCP equivalence",
+      "equations": [
+        17,
+        18
+      ],
+      "needs": [
+        "R>=0",
+        "exact or error-accounted factor",
+        "beta>=0"
+      ],
+      "not_claimed": "generic squared SOC is a standard convex QCQP"
+    },
+    {
+      "claim": "explicit dual lower bound",
+      "equations": [
+        19,
+        20,
+        21
+      ],
+      "needs": [
+        "R>0 or singular range/pseudoinverse condition",
+        "true norm-ball and multiplier feasibility"
+      ]
+    },
+    {
+      "claim": "residual/slack gap",
+      "equations": [
+        23,
+        24,
+        27
+      ],
+      "needs": [
+        "true primal feasible",
+        "nonnegative duals",
+        "true convexity",
+        "positive m_H for equation24"
+      ]
+    },
+    {
+      "claim": "distance bounds",
+      "equations": [
+        25,
+        26,
+        29,
+        36,
+        38
+      ],
+      "needs": [
+        "same Q",
+        "positive new m_H; no inherited two-date mu"
+      ]
+    },
+    {
+      "claim": "jet and coefficient errors",
+      "equations": [
+        31,
+        32,
+        33,
+        34,
+        35,
+        37
+      ],
+      "needs": [
+        "same physical target and menu",
+        "uniform input/derivative errors",
+        "correct cost and noise units"
+      ]
+    },
+    {
+      "claim": "finite-T error accumulation",
+      "equations": [
+        39,
+        40,
+        41,
+        42,
+        43
+      ],
+      "needs": [
+        "verified global PDE/terminal or explicit verification candidate",
+        "admissible controlled SDE",
+        "bounded data or adequate separate integrability",
+        "uniform reachable-domain local gap",
+        "new-measure H2 proof"
+      ]
+    },
+    {
+      "claim": "STOP policy bound",
+      "equations": [
+        44
+      ],
+      "needs": [
+        "obstacle assumptions",
+        "continuation residual",
+        "actual stop terminal gap",
+        "valid smooth/generalized Ito"
+      ]
+    },
+    {
+      "claim": "HIA interface",
+      "equations": [
+        48
+      ],
+      "needs": [
+        "new source/runtime/ABI and method qualifications before execution"
+      ],
+      "not_claimed": "existing leaf success proves arrays, norm, factorization or optimization"
+    }
+  ],
+  "counterexample_designs_not_executed": [
+    "common noise off-diagonal cancellation changes optimizer if deleted",
+    "nonconvex KKT stationary point not globally optimal",
+    "zero stationarity residual with positive complementarity slack and value gap",
+    "unchanged objective but changed resource menu breaks two-epsilon comparison",
+    "action-optimal feedback can still choose a wrong STOP",
+    "reported latent value change with fixed real outcome has zero true-objective gradient"
+  ],
+  "excludes": [
+    "global PDE existence proof",
+    "automatic Isaacs exchange",
+    "new physical calibration",
+    "Merton inverse substitution",
+    "training benefit",
+    "machine refinement",
+    "old finite-step exact semigroup"
+  ],
+  "original_source_modifications": 0,
+  "numerical_execution": 0
+}

@@ -1,0 +1,206 @@
+{
+  "schema": "hepta.ndu.frozen-jet-portfolio.interface.source-only.v1",
+  "state": "SOURCE_ONLY",
+  "executable_owner": false,
+  "original_sources_modified": false,
+  "required_identity": {
+    "conceptual_type": "FrozenPortfolioJetV1",
+    "node_inputs_replacement": false,
+    "immutable_context": [
+      "public_state_or_belief",
+      "remaining_budget",
+      "physical_clock_receipt",
+      "legal_action_menu",
+      "law_and_sigma_source",
+      "preference_and_unit_profile",
+      "parameter_snapshot",
+      "jet_producer_source",
+      "same_forward_content_identity"
+    ],
+    "law_roles": [
+      "known_conditional_law",
+      "declared_frozen_prediction"
+    ],
+    "forecast_is_not_promoted_to_true_law": true,
+    "dimensions": [
+      "n_state",
+      "r_common_noise",
+      "m_controls",
+      "k_resource_rows"
+    ],
+    "shape_order": "explicit row-major complete matrices; ordered noise columns, control columns, resource rows",
+    "fixed_before_dispatch": [
+      "dimension_caps",
+      "input_byte_caps",
+      "source_pins",
+      "arithmetic_schedule",
+      "runtime_and_images",
+      "iterations_and_call_caps",
+      "global_work_and_deadline"
+    ],
+    "future_execution_binding": "NOT_CREATED"
+  },
+  "input_arrays": {
+    "scalar": [
+      "v",
+      "c0",
+      "rho",
+      "lambda",
+      "beta"
+    ],
+    "vector": {
+      "p": "n",
+      "b0": "n",
+      "dc": "m",
+      "resource_b": "k"
+    },
+    "matrix": {
+      "H": "n*n",
+      "B": "n*m",
+      "sigma0": "n*r",
+      "K": "m*m",
+      "resource_A": "k*m"
+    },
+    "tensor": {
+      "S": "m*n*r"
+    },
+    "dense_scalar_count": "n^2+m^2+n*m+(m+1)*n*r+k*m+2*n+m+k+5",
+    "additional_inputs_not_in_scalar_count": [
+      "all context bytes",
+      "jet and coefficient error bounds",
+      "feasibility/compactness witnesses",
+      "arithmetic/source/runtime identities"
+    ]
+  },
+  "physical_preconditions": [
+    "Q={u>=0,A*u<=resource_b} is nonempty compact convex",
+    "rho>lambda>=0, beta>=0; preference and physical time units fixed",
+    "all sigma factors share the same complete Brownian noise coordinates",
+    "c is an instantaneous cost rate; setup/impulse and terminal costs retain their original positions",
+    "budget/clock/generation state or a justified public belief is part of the controlled state",
+    "if the physical contract requires nonnegative c, this is verified over Q",
+    "H and K symmetric, or any symmetrization is explicitly declared and bounded",
+    "jet error bounds concern the same true target and the same feasible menu"
+  ],
+  "derived_real_arrays": {
+    "M": "M[i,j]=trace(transpose(S[i])*H*S[j])",
+    "h": "h[i]=trace(transpose(S[i])*H*sigma0)",
+    "R": "K-M",
+    "ell": "transpose(B)*p-dc+h",
+    "a": "transpose(sigma0)*p",
+    "G": "column i=transpose(S[i])*p",
+    "kappa0": "dot(b0,p)+trace(transpose(sigma0)*H*sigma0)/2-c0-A(v)",
+    "F": "dot(u,R*u)/2-dot(ell,u)+beta*(sqrt(1+norm2(a+G*u))-1)",
+    "Hamiltonian": "kappa0-F"
+  },
+  "branches": [
+    {
+      "name": "convex_socp",
+      "requires": "R positive semidefinite",
+      "method": "rotated quadratic epigraph plus norm epigraph",
+      "beta_zero": "remove risk epigraph; convex QP"
+    },
+    {
+      "name": "risk_compensated_convex_on_Q",
+      "requires": "full Hessian positive semidefinite on feasible directions over all Q",
+      "method": "separately qualified constrained smooth method",
+      "simple_R_factor_SOC_rewrite": false
+    },
+    {
+      "name": "unproved_convexity",
+      "allowed_claim": "no global optimum from KKT residual"
+    }
+  ],
+  "numerical_semantics": {
+    "real_expansion_is_exact": true,
+    "binary64_reordering_is_not_word_identity": true,
+    "selectable_paths": [
+      "direct sigma/trace with frozen operation order",
+      "expanded M/R quadratic with frozen operation order",
+      "exact/outward path with explicit transcendental bounds"
+    ],
+    "any_path_requires_independent_error_account": true,
+    "direct_division_cannot_be_replaced_by_multiply_reciprocal_without_new_semantics": true,
+    "inherited_failures_preserved": [
+      "NaN",
+      "Inf",
+      "overflow",
+      "subnormal and signed zero rules",
+      "MXCSR mismatch",
+      "nonfinite output",
+      "unqualified output write/ABI"
+    ],
+    "sqrt_hypot_factorization_and_solver_not_qualified_by_scalar_leaf_results": true,
+    "inherited_node_delta_gate_unchanged": "1e-8 <= Delta <= 1e6",
+    "inherited_finite_node_monotonic_domain_unchanged": "0<=lambda<rho; beta*bound<=1; k<=0; complete p/Y mass guard",
+    "official_or_issued_profile_modified": false
+  },
+  "same_account_and_retention": {
+    "existing_meter_methods": [
+      "charge",
+      "checkpoint",
+      "reject"
+    ],
+    "new_episode_counter": false,
+    "precharge_includes": [
+      "shape-admitted scans",
+      "copies and identity encoding",
+      "full coefficient assembly",
+      "all solver calls/iterations",
+      "verification",
+      "bounded evidence retention"
+    ],
+    "structural_work_not_CPU_instruction_count": true,
+    "actual_result_retained_before_post_callback_or_checkpoint": true,
+    "first_error_and_late_cleanup_errors_separate": true,
+    "unknown_or_failure_publish": false,
+    "retry_or_fallback": false,
+    "residual_first_slope_division_VJP_order_preserved": true
+  },
+  "outputs": {
+    "optimizer_claims_require": [
+      "true feasible u",
+      "same packet identity",
+      "convexity scope",
+      "m_H positive lower bound if distance/strong bounds used",
+      "all primal and dual values",
+      "complete first-error/status/work prefix"
+    ],
+    "optional_dual_input": [
+      "budget_multipliers>=0",
+      "control_lower_multipliers>=0",
+      "norm_dual_y with norm<=beta",
+      "range condition if R singular"
+    ],
+    "quantities": [
+      "F and full Hamiltonian",
+      "actual gradient enclosure",
+      "primal residuals",
+      "stationarity residual enclosure",
+      "complementarity slack upper bound",
+      "m_H lower and L_H upper",
+      "FW/support gap upper bound if actually solved",
+      "dual lower bound if actually valid",
+      "local value-gap upper bound",
+      "policy-distance bound only under positive m_H"
+    ],
+    "min_merge": "only upper bounds for identical true objective, Q, packet and u",
+    "finite_T_policy_claims": "separate uniform reachable-domain and PDE/BSDE verification assumptions",
+    "stopping_claims": "include both obstacle continuation residual and terminal stopping gap"
+  },
+  "conceptual_rejections": [
+    "SHAPE_OR_DIMENSION_BOUND",
+    "UNBOUND_PUBLIC_PHYSICAL_CONTEXT",
+    "FORECAST_PRESENTED_AS_TRUE_LAW",
+    "INFEASIBLE_OR_UNBOUNDED_MENU",
+    "UNPROVED_CONVEXITY",
+    "INVALID_CURVATURE_LOWER_BOUND",
+    "INVALID_PRIMAL_OR_DUAL_FEASIBILITY",
+    "UNBOUND_FLOAT_REORDERING_OR_FACTOR_ERROR",
+    "EXHAUSTED_SAME_ACCOUNT_OR_DEADLINE",
+    "CALLBACK_OR_POSTCHECK_FAILURE",
+    "UNQUALIFIED_PRIMITIVE_OR_SOLVER"
+  ],
+  "ABI_numeric_status_values": "NOT_ASSIGNED: conceptual interface only",
+  "scientific_dispatches": 0
+}
