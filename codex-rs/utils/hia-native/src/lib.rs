@@ -146,6 +146,7 @@ impl Error for NativeAbiError {}
     feature = "neuron-sparse",
     feature = "neuron-plasticity",
     feature = "neuron-temporal-credit",
+    feature = "neuron-temporal-trace",
     feature = "neuron-interval-plan",
     feature = "neuron-calibration",
     feature = "neuron-runtime-config",
@@ -416,6 +417,11 @@ pub use neuron_plasticity::neuron_plasticity;
 mod artifact_registry_decision;
 #[cfg(feature = "artifact-registry-decision")]
 pub use artifact_registry_decision::artifact_registry_decision;
+
+#[cfg(feature = "neuron-temporal-trace")]
+mod neuron_temporal_trace;
+#[cfg(feature = "neuron-temporal-trace")]
+pub use neuron_temporal_trace::neuron_temporal_trace;
 
 #[cfg(feature = "neuron-temporal-credit")]
 mod neuron_temporal_credit;

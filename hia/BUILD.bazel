@@ -567,3 +567,9 @@ filegroup(
     ],
     visibility = ["//codex-rs/hepta-control-plane:__pkg__"],
 )
+
+filegroup(
+    name = "neuron_temporal_trace_original_fixture",
+    srcs = glob(["tests/fixtures/neuron_temporal_trace/**"]),
+    visibility = ["//codex-rs/hepta-neuron:__pkg__"],
+)

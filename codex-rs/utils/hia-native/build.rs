@@ -188,6 +188,9 @@ fn main() {
     if std::env::var_os("CARGO_FEATURE_NEURON_INTERVAL_PLAN").is_some() {
         link_native("neuron_interval_plan");
     }
+    if std::env::var_os("CARGO_FEATURE_NEURON_TEMPORAL_TRACE").is_some() {
+        link_native("neuron_temporal_trace");
+    }
     if std::env::var_os("CARGO_FEATURE_NEURON_TEMPORAL_CREDIT").is_some() {
         link_native("neuron_temporal_credit");
     }

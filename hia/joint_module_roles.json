@@ -5103,6 +5103,31 @@
       "authored_from_revision": "0da1f70e8f3e00b2dcd152c6ebb2c492c9e2f869",
       "abi_contract": "hia/control_ndu_evaluation_digest.buffer_contract.json",
       "historical_qualification_transferred": false
+    },
+    {
+      "module": "neuron_temporal_trace",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/neuron_temporal_trace.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Existing CellKernelV1::step for TemporalTraceConfigV1: implicit-Euler Q24 vector, mean absolute prediction error and positive fraction. The entire width 1..256, time constant 1..86400000000 and prior interval 1..u64::MAX, signed i128 numerator and truncation toward zero are preserved. Config/frontier validation, first-error order, complete checkpoint/lineage/digests and host journal owners remain unchanged. No default binary activation or complete persistent-owner migration is claimed.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-neuron",
+          "path": "codex-rs/hepta-neuron",
+          "link_feature": "neuron-temporal-trace"
+        }
+      ],
+      "raw_abi_gate": "test_neuron_temporal_trace_abi.py",
+      "source_revision": null,
+      "source_git_blob": "3e8ba990d4e0ad8d8410daa3c2874ec17f966668",
+      "source_sha256": "72751a640e76d5a5f25469ed3e63efa373dc181557bbded1b6ae39e8615b1c07",
+      "authored_from_revision": "f7d5b6812f6352d71eb7e9fb9420356a25bba6ca",
+      "abi_contract": "hia/neuron_temporal_trace.buffer_contract.json"
     }
   ],
   "platform_components": [
