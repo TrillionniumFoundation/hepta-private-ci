@@ -1,0 +1,44 @@
+test_unpinned_windows_checkout_reproduces_the_native_ci_failure (test_hepta_cognitive_migration_checkout.CognitiveMigrationCheckoutTests.test_unpinned_windows_checkout_reproduces_the_native_ci_failure) ... FAIL
+test_descriptive_caller_wording_does_not_mint_execution_or_block_read_only_source (test_hepta_lane_d_scope.LaneDTruthBoundaryTests.test_descriptive_caller_wording_does_not_mint_execution_or_block_read_only_source) ... FAIL
+test_repository_drift_is_machine_readable (test_hepta_module_registry.ModuleRegistryTests.test_repository_drift_is_machine_readable) ... FAIL
+
+======================================================================
+FAIL: test_unpinned_windows_checkout_reproduces_the_native_ci_failure (test_hepta_cognitive_migration_checkout.CognitiveMigrationCheckoutTests.test_unpinned_windows_checkout_reproduces_the_native_ci_failure)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/hepta-gov02-v2-82bfb0d6061d-2369f178/repo/scripts/test_hepta_cognitive_migration_checkout.py", line 100, in test_unpinned_windows_checkout_reproduces_the_native_ci_failure
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        schema_oracle(checkout),
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+        "0d4c6e5e3e1c7f5cd356f779db66da8ab281525b4e7250455617d482d5ea6aa5",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: '77e33210f96e36214ecfe42477face33002dfbce0b9a454d77b4be15b0358760' != '0d4c6e5e3e1c7f5cd356f779db66da8ab281525b4e7250455617d482d5ea6aa5'
+- 77e33210f96e36214ecfe42477face33002dfbce0b9a454d77b4be15b0358760
++ 0d4c6e5e3e1c7f5cd356f779db66da8ab281525b4e7250455617d482d5ea6aa5
+
+
+======================================================================
+FAIL: test_descriptive_caller_wording_does_not_mint_execution_or_block_read_only_source (test_hepta_lane_d_scope.LaneDTruthBoundaryTests.test_descriptive_caller_wording_does_not_mint_execution_or_block_read_only_source)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/hepta-gov02-v2-82bfb0d6061d-2369f178/repo/scripts/test_hepta_lane_d_scope.py", line 437, in test_descriptive_caller_wording_does_not_mint_execution_or_block_read_only_source
+    with self.assertRaisesRegex(SystemExit, "missing read-only caller symbol"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: SystemExit not raised
+
+======================================================================
+FAIL: test_repository_drift_is_machine_readable (test_hepta_module_registry.ModuleRegistryTests.test_repository_drift_is_machine_readable)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/hepta-gov02-v2-82bfb0d6061d-2369f178/repo/scripts/test_hepta_module_registry.py", line 23, in test_repository_drift_is_machine_readable
+    self.assertEqual(report["boundCrateCount"], report["cargoHeptaCrateCount"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 51 != 53
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.098s
+
+FAILED (failures=3)
