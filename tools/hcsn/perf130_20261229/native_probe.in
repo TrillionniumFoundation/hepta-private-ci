@@ -1,0 +1,112 @@
+"""Linux-only isolated Cargo probe of exact transport functions; no Agentd, no network."""
+import fcntl
+import hashlib
+import json
+import os
+from pathlib import Path
+import sqlite3
+import subprocess
+import tempfile
+import resource
+
+SOURCE = @@SOURCE@@
+ORIGIN = @@ORIGIN@@
+CARGO = """[package]
+name = "perf130_native_transport"
+version = "0.0.0"
+edition = "2024"
+[dependencies]
+rustix = { version = "1.1.4", features = ["fs"] }
+sha2 = "0.10"
+[profile.dev]
+debug = 0
+incremental = false
+[workspace]
+"""
+
+
+def sha(b):
+    return hashlib.sha256(b).hexdigest()
+
+
+def run():
+    os.umask(0o077)
+    os.sched_setaffinity(0, {min(os.sched_getaffinity(0))})
+    resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
+    if sha(SOURCE.encode()) != ORIGIN["probe_rs"]:
+        raise ValueError("source drift")
+    with tempfile.TemporaryDirectory(dir=".") as tmp:
+        work = Path(tmp).resolve()
+        (work / "src").mkdir()
+        (work / "src/main.rs").write_text(SOURCE)
+        (work / "Cargo.toml").write_text(CARGO)
+        env = dict(os.environ, CARGO_NET_OFFLINE="true", CARGO_BUILD_JOBS="1",
+                   CARGO_TARGET_DIR=str(work / "target"), TMPDIR=str(work), RAYON_NUM_THREADS="1")
+        for k in list(env):
+            if k.startswith(("HEPTA_", "CARGO_PROFILE_", "RUSTC_WRAPPER", "RUSTFLAGS",
+                             "CARGO_ENCODED_RUSTFLAGS", "RUSTC_WORKSPACE_WRAPPER")):
+                del env[k]
+        subprocess.run(["cargo", "build", "--offline", "-j1", "--quiet"], cwd=work,
+                       env=env, stdin=subprocess.DEVNULL, check=True, timeout=240)
+        binary = work / "target/debug/perf130_native_transport"
+        info = subprocess.check_output(["cargo", "tree", "--offline", "--depth", "1"],
+                                       cwd=work, env=env, text=True).splitlines()[1:]
+        for name in ("mem", "ev"):
+            c = sqlite3.connect(work / name)
+            c.execute(f"CREATE TABLE {name}(marker INTEGER PRIMARY KEY)")
+            c.close()
+        rx = dict(env, HEPTA_PUBLISHED_TEST_SAMPLE="transport-only",
+                  HEPTA_PUBLISHED_TEST_PAIR="1", HEPTA_PUBLISHED_TEST_BLANKS="1")
+        nonce = os.urandom(32).hex()
+        fd = os.memfd_create("probe", os.MFD_ALLOW_SEALING | os.MFD_CLOEXEC)
+        try:
+            tx = dict(env, HEPTA_REG130_TX=f"{fd} {nonce}")
+            result = subprocess.check_output([binary], cwd=work, env=tx, pass_fds=(fd,), text=True,
+                                             stdin=subprocess.DEVNULL, timeout=20)
+            tag, token, digest = result.strip().split()
+            if tag != "REG130_GENERATED" or token != nonce:
+                raise ValueError("unexpected emitter")
+            body = os.pread(fd, os.fstat(fd).st_size, 0)
+            if sha(body) != digest or body[:8] != b"HP130v1\0" or body[8:40].hex() != nonce:
+                raise ValueError("Python receipt")
+            def accept(file, n, h):
+                local = dict(rx, HEPTA_REG130_RX=f"{os.getpid()} {file} {n} {h}")
+                p = subprocess.run([binary], cwd=work, stdin=subprocess.DEVNULL, env=local,
+                                   capture_output=True, text=True, timeout=15)
+                if p.returncode:
+                    if "panicked" not in p.stderr:
+                        raise ValueError("unexpected process exit")
+                    return False
+                return p.stdout.strip() == f"REG130_RECEIVED {n} {h}"
+            rejected = {"unsealed": not accept(fd, nonce, digest)}
+            fcntl.fcntl(fd, 1033, 15)
+            if not accept(fd, nonce, digest):
+                raise ValueError("positive transport failed")
+            rejected["wrong_sha"] = not accept(fd, nonce, "0"*64)
+            rejected["wrong_nonce"] = not accept(fd, "0"*64, digest)
+            for kind, changed in (
+                ("magic", b"!" + body[1:]),
+                ("length", body[:40] + b"\xff"*8 + body[48:]),
+                ("image", body[:48] + b"!" + body[49:]),
+                ("frontier", body[:-32] + bytes(32)),
+                ("short", body[:-1]), ("long", body + b"x")):
+                fresh = os.memfd_create("bad", os.MFD_ALLOW_SEALING | os.MFD_CLOEXEC)
+                try:
+                    if os.write(fresh, changed) != len(changed):
+                        raise ValueError("write")
+                    fcntl.fcntl(fresh, 1033, 15)
+                    rejected[kind] = not accept(fresh, nonce, sha(changed))
+                finally:
+                    os.close(fresh)
+            if not all(rejected.values()):
+                raise ValueError("negative accepted")
+            print(json.dumps(dict(origin=ORIGIN, dependencies=info, accepted=1, rejected=rejected,
+                                  bytes=len(body), agentd=False, reg130_qualified=False,
+                                  cargo_lock=sha((work / "Cargo.lock").read_bytes())),
+                             ensure_ascii=True, sort_keys=True))
+        finally:
+            os.close(fd)
+
+
+if __name__ == "__main__":
+    run()
