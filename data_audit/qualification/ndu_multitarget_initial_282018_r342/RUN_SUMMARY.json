@@ -1,0 +1,163 @@
+{
+  "schema": "ndu.multitarget-initial.actual-summary.v1",
+  "provenance": {
+    "host": "rog",
+    "id": "1a2c1c612d3-49c7-15c5a",
+    "request_digest": "13a6803d7225fc648882dba8596ef5c5aae7af510ff4006a33a5f16761f6c82d",
+    "reused": false,
+    "source_blob": "766a6488a0e6fec82a02c8eaf64cdf1cd6981284",
+    "source_sha256": "8e22f4a3cdf92830e1b56b39ec3998f4ab15ae914366fbdf45f237d6649677ab",
+    "owner_blob": "b9b83c90a31327b137c6d5b2f907f4a661f3989b"
+  },
+  "actual": {
+    "passed": true,
+    "complete": true,
+    "cases": 12,
+    "checks": 308,
+    "passed_checks": 308,
+    "candidate_solves": 12,
+    "slsqp_calls": 8,
+    "direct_threshold_calls": 68,
+    "vertex_support_calls": 20,
+    "full20_fd_coordinates": 80,
+    "initial_fixed_policy_fd_coordinates": 4,
+    "initial_optimized_fd_coordinates": 4,
+    "scientific_seconds": 25.63947408799868,
+    "child_seconds": 26.01098357600131,
+    "outer_seconds": 26.46216188299877,
+    "elapsed_scope": "single fixed qualification; not a performance comparison",
+    "first_error": null,
+    "cleanup_errors": []
+  },
+  "observed_metrics": {
+    "maximum_saved_candidate_full_gap": 7.259202808307386e-9,
+    "maximum_full20_fd_error": 7.352636555157943e-11,
+    "maximum_full20_gradient_oracle_error": 8.881784197001252e-16,
+    "maximum_initial_gradient_oracle_error": 3.3306690738754696e-16,
+    "maximum_initial_fixed_policy_fd_error": 2.0313458037879428e-7,
+    "maximum_initial_envelope_fd_error": 6.645538905281079e-8,
+    "maximum_slsqp_full_gap": 1.0342284711777525e-7,
+    "maximum_candidate_slsqp_value_difference": 2.7056135110115065e-13,
+    "maximum_threshold_difference": 1.1102230246251565e-15
+  },
+  "candidates": [
+    {
+      "name": "M0_asymmetric_initial",
+      "value": -0.32493497289684564,
+      "gamma_full": 6.897995272203694e-9,
+      "outer_updates": 18
+    },
+    {
+      "name": "M1_four_targets_binding",
+      "value": -0.9900009276789101,
+      "gamma_full": 1.3441293633675855e-9,
+      "outer_updates": 23
+    },
+    {
+      "name": "M2_overshoot_stop",
+      "value": -0.07643348790854015,
+      "gamma_full": 0,
+      "outer_updates": 0
+    },
+    {
+      "name": "M3_distinct_D_L",
+      "value": -0.45383821222451304,
+      "gamma_full": 7.14090636759033e-9,
+      "outer_updates": 8
+    },
+    {
+      "name": "initial_coordinate_0_minus",
+      "value": -0.325142846410639,
+      "gamma_full": 7.259202808307386e-9,
+      "outer_updates": 18
+    },
+    {
+      "name": "initial_coordinate_0_plus",
+      "value": -0.3247272437004217,
+      "gamma_full": 6.55354363832128e-9,
+      "outer_updates": 18
+    },
+    {
+      "name": "initial_coordinate_1_minus",
+      "value": -0.32519692130288846,
+      "gamma_full": 6.87609101601705e-9,
+      "outer_updates": 18
+    },
+    {
+      "name": "initial_coordinate_1_plus",
+      "value": -0.3246735579353623,
+      "gamma_full": 6.9201132046892155e-9,
+      "outer_updates": 18
+    },
+    {
+      "name": "initial_coordinate_2_minus",
+      "value": -0.32514284641063923,
+      "gamma_full": 7.225135018051887e-9,
+      "outer_updates": 18
+    },
+    {
+      "name": "initial_coordinate_2_plus",
+      "value": -0.32472724370042155,
+      "gamma_full": 6.584516251684214e-9,
+      "outer_updates": 18
+    },
+    {
+      "name": "initial_coordinate_3_minus",
+      "value": -0.32514259048821326,
+      "gamma_full": 6.898509832820032e-9,
+      "outer_updates": 18
+    },
+    {
+      "name": "initial_coordinate_3_plus",
+      "value": -0.32472790477665914,
+      "gamma_full": 6.897698939800634e-9,
+      "outer_updates": 18
+    }
+  ],
+  "stop_initial_gradient": [
+    -0.11475061041125398,
+    -0.17056798331727985,
+    -0.13325726266490534,
+    -0.1980460842208178
+  ],
+  "identities": {
+    "outer_source_files": 12,
+    "outer_source_equal": true,
+    "inner_source_equal": true,
+    "launcher_equal": true,
+    "interpreter_equal": true
+  },
+  "scope": {
+    "law": "fixed eight-event full conditional law",
+    "targets": "four-component deadline and late targets; fixed publicly declared profiles",
+    "initial": "nonzero state independent of remaining generation budget",
+    "neural_forward_backward": 0,
+    "encoder_forward_backward": 0,
+    "physical_generation": 0,
+    "law_parameter_derivatives_supported": false,
+    "old_qualification_replays": 0,
+    "qualification": "observed finite F64 gates; no global machine-roundoff enclosure"
+  },
+  "result_original": {
+    "blob": "7c1404f3102ae719336d1fe8b4c298f69bce32d5",
+    "bytes": 71639,
+    "sha256": "1e3ed854488127d5e6e14bc4966deaace009e13b2585dc7662e75b64adfd68aa"
+  },
+  "original_archive": {
+    "path": "/home/qian-qi/ndu-multitarget-initial-afw-282018-v1/artifacts/MULTITARGET_INITIAL_COMPLETE.tar.gz",
+    "bytes": 1814037,
+    "sha256": "659789bcaf53ec998a5a541a60e113c78b68d45f0854a38ab2f3ed0f5b7403dc",
+    "version": "66306:27062447:1814037:1798547340283513980:1798547340283513980",
+    "pages": 28,
+    "final_identity_equal": true,
+    "members": 35,
+    "whole_member_roundtrip": true,
+    "single_gzip_member": true
+  },
+  "library": {
+    "file_id": "libfile_fde3_f-0821fa540d9c819198a53f1d2d77a3ff_8da960a3c0b48191a74898256d846263",
+    "name": "Hepta_NDU_Multitarget_Initial_Evidence_R342.zip",
+    "bytes": 2328474,
+    "sha256": "5a332b60edd4257094f507930142387243f49a251fe2327ffee879c382cf90d9"
+  }
+}
