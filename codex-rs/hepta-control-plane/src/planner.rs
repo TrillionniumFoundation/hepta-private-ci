@@ -1462,6 +1462,16 @@ fn digest_prepared_plan(prepared: &PreparedPlanInputV1) -> Digest32 {
     Digest32::of_bytes(&bytes)
 }
 
+#[cfg(feature = "hia-native")]
+#[path = "ndu_evaluation_digest_native.rs"]
+mod ndu_evaluation_digest_native;
+
+#[cfg(feature = "hia-native")]
+fn digest_ndu_evaluation(evaluation: &NduPlanEvaluationV1) -> Digest32 {
+    ndu_evaluation_digest_native::digest_ndu_evaluation(evaluation)
+}
+
+#[cfg(not(feature = "hia-native"))]
 fn digest_ndu_evaluation(evaluation: &NduPlanEvaluationV1) -> Digest32 {
     let mut bytes = Vec::new();
     bytes.extend_from_slice(b"hepta.control.ndu-plan-evaluation-binding.v1");
