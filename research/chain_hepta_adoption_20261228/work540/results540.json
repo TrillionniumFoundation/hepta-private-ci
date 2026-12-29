@@ -1,0 +1,103 @@
+{
+  "scalarMSEs": 11968,
+  "steps": 1600,
+  "selected": {
+    "hcsn_2993": 400,
+    "mlp_2993": 400,
+    "hcsn_2995": 200,
+    "mlp_2995": 400
+  },
+  "captureOrder": [
+    "bmx-trees",
+    "car-shadow",
+    "dance-twirl",
+    "horsejump-high",
+    "libby",
+    "scooter-black"
+  ],
+  "models": {
+    "hcsn": {
+      "mse": 0.009777538561135876,
+      "bySeed": [
+        0.009725623136563034,
+        0.009829453985708718
+      ],
+      "relativeDrop": 0.06866846082724642,
+      "wins": 6,
+      "captureDelta": [
+        -0.0007261437052485196,
+        -0.0005002673009772618,
+        -0.0006174986592555592,
+        -0.0005984138778276239,
+        -0.000773070505270701,
+        -0.0011100807931847742
+      ],
+      "byHorizon": [
+        0.003752960370122138,
+        0.008413394073832,
+        0.011987298468989799,
+        0.01495650133159957
+      ],
+      "meanTrainSeconds": 8.98884726650067,
+      "meanInferenceSeconds": 0.06882462799694622
+    },
+    "mlp": {
+      "mse": 0.009536693522218757,
+      "bySeed": [
+        0.009559629192578857,
+        0.009513757851858654
+      ],
+      "relativeDrop": 0.0916094678500553,
+      "wins": 6,
+      "captureDelta": [
+        -0.0007595071570649647,
+        -0.0007650291156722439,
+        -0.0008812409472257407,
+        -0.0009304404785775268,
+        -0.0005093952889279295,
+        -0.0019249320877987655
+      ],
+      "byHorizon": [
+        0.0036482239874744624,
+        0.008185963342974618,
+        0.011690447618055613,
+        0.014622139140370322
+      ],
+      "meanTrainSeconds": 0.9513716554938583,
+      "meanInferenceSeconds": 0.010381115000200225
+    }
+  },
+  "copy": 0.010498451034763283,
+  "velocity": 0.02636322979811853,
+  "hcsnMinusMlp": [
+    0.000033363451816445164,
+    0.0002647618146949821,
+    0.0002637422879701815,
+    0.00033202660074990297,
+    -0.0002636752163427715,
+    0.0008148512946139913
+  ],
+  "mlpBetterCaptures": 5,
+  "mlpBetterWindows": 76,
+  "hindsightOnly": {
+    "captureGainVsMlp": 0.00004394586939046192,
+    "windowGainVsMlp": 0.0000635920724959029,
+    "captureGainFraction": 0.0046080823807618495
+  },
+  "leaveOneOut": [
+    0.00012604378777774806,
+    0.0003417490899691006
+  ],
+  "trainSecondsRatio": 9.448302579326423,
+  "inferenceSecondsRatio": 6.629791500779904,
+  "crossProcessRestoration": false,
+  "independentAcceptance": false,
+  "fixtureChecks": [
+    "step mismatch",
+    "wrong choice",
+    "changed validation value",
+    "window drift",
+    "wrong training count",
+    "incorrect summary wins"
+  ]
+}
