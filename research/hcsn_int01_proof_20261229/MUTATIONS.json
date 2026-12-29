@@ -1,0 +1,98 @@
+{
+  "compare_reversed": {
+    "detected": "borrow_and_select",
+    "instruction": "compare.eq(v272,v219)",
+    "replacement": "compare.eq(v272,v220)",
+    "smt_counterexample": true
+  },
+  "counter": {
+    "detected": "seed constants",
+    "instruction": "{\"value\":130}",
+    "replacement": "{\"value\":129}",
+    "smt_counterexample": false
+  },
+  "drive_boundary": {
+    "detected": "guard_priority",
+    "instruction": "compare.le(v38,v39)",
+    "replacement": "compare.lt(v38,v39)",
+    "smt_counterexample": true
+  },
+  "incoming_bit": {
+    "detected": "remainder_shift",
+    "instruction": "int.add.checked(v243,v242)",
+    "replacement": "int.add.checked(v243,v219)",
+    "smt_counterexample": true
+  },
+  "last_branch": {
+    "detected": "prefix_001",
+    "instruction": "compare.eq(v224,v219)",
+    "replacement": "compare.eq(v224,v220)",
+    "smt_counterexample": true
+  },
+  "low_borrow": {
+    "detected": "borrow_and_select",
+    "instruction": "compare.lt(v257,v222)",
+    "replacement": "compare.le(v257,v222)",
+    "smt_counterexample": true
+  },
+  "multiply_limb": {
+    "detected": "full_product_ring",
+    "instruction": "int.mul.checked(v71,v79)",
+    "replacement": "int.mul.checked(v71,v80)",
+    "smt_counterexample": true
+  },
+  "overflow": {
+    "detected": "u64 intermediate",
+    "instruction": "int.add.checked(v82,v66)",
+    "replacement": "int.add.checked(v82,v81)",
+    "smt_counterexample": false
+  },
+  "projection": {
+    "detected": "two_signed_truncations",
+    "instruction": "bool.and(v322,v323)",
+    "replacement": "bool.or(v322,v323)",
+    "smt_counterexample": true
+  },
+  "quotient_step": {
+    "detected": "quotient_shift",
+    "instruction": "int.add.checked(v278,v277)",
+    "replacement": "int.add.checked(v278,v219)",
+    "smt_counterexample": true
+  },
+  "rounded_state": {
+    "detected": "two_signed_truncations",
+    "instruction": "bool.and(v306,v305)",
+    "replacement": "bool.or(v306,v305)",
+    "smt_counterexample": true
+  },
+  "state_bias": {
+    "detected": "unsigned_bias",
+    "instruction": "int.add.wrap(v61,v67)",
+    "replacement": "int.add.wrap(v61,v66)",
+    "smt_counterexample": true
+  },
+  "state_decode": {
+    "detected": "guard_priority",
+    "instruction": "bool.or(v25,v29)",
+    "replacement": "bool.and(v25,v29)",
+    "smt_counterexample": true
+  },
+  "write_overlap": {
+    "detected": "write order and return",
+    "instruction": "v335:usize = const() {\"value\":8}",
+    "replacement": "v335:usize = const() {\"value\":7}",
+    "smt_counterexample": false
+  },
+  "wrong_selector": {
+    "detected": "prefix_130",
+    "instruction": "select(v237,v209,v235)",
+    "replacement": "select(v237,v208,v235)",
+    "smt_counterexample": true
+  },
+  "wrong_wire": {
+    "detected": "iteration transfer",
+    "instruction": "roundout(v203,v280,v284,v288",
+    "replacement": "roundout(v203,v284,v280,v288",
+    "smt_counterexample": false
+  }
+}
