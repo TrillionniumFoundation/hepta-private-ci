@@ -1,0 +1,395 @@
+{
+  "schema": "ndu.hia-fp64-division.fixed-reference-menu.v1",
+  "state": "AUTHORED_NOT_EXECUTED",
+  "raw_cases": 48,
+  "positive_leaf_cases": 48,
+  "raw_oracle_calls": 48,
+  "positive_leaf_division_oracle_calls": 28,
+  "total_division_oracle_calls": 76,
+  "cases": [
+    {
+      "id": "D01",
+      "purpose": "unit",
+      "numerator_hex": "3ff0000000000000",
+      "denominator_hex": "3ff0000000000000",
+      "raw_expected_hex": "3ff0000000000000",
+      "positive_core_status": 0
+    },
+    {
+      "id": "D02",
+      "purpose": "negative-numerator",
+      "numerator_hex": "bff0000000000000",
+      "denominator_hex": "3ff0000000000000",
+      "raw_expected_hex": "bff0000000000000",
+      "positive_core_status": 0
+    },
+    {
+      "id": "D03",
+      "purpose": "negative-denominator",
+      "numerator_hex": "3ff0000000000000",
+      "denominator_hex": "bff0000000000000",
+      "raw_expected_hex": "bff0000000000000",
+      "positive_core_status": 4
+    },
+    {
+      "id": "D04",
+      "purpose": "two-negative",
+      "numerator_hex": "bff0000000000000",
+      "denominator_hex": "bff0000000000000",
+      "raw_expected_hex": "3ff0000000000000",
+      "positive_core_status": 4
+    },
+    {
+      "id": "D05",
+      "purpose": "exact-half",
+      "numerator_hex": "3ff0000000000000",
+      "denominator_hex": "4000000000000000",
+      "raw_expected_hex": "3fe0000000000000",
+      "positive_core_status": 0
+    },
+    {
+      "id": "D06",
+      "purpose": "exact-two",
+      "numerator_hex": "4000000000000000",
+      "denominator_hex": "3ff0000000000000",
+      "raw_expected_hex": "4000000000000000",
+      "positive_core_status": 0
+    },
+    {
+      "id": "D07",
+      "purpose": "positive-zero",
+      "numerator_hex": "0000000000000000",
+      "denominator_hex": "3ff0000000000000",
+      "raw_expected_hex": "0000000000000000",
+      "positive_core_status": 0
+    },
+    {
+      "id": "D08",
+      "purpose": "negative-zero",
+      "numerator_hex": "8000000000000000",
+      "denominator_hex": "3ff0000000000000",
+      "raw_expected_hex": "8000000000000000",
+      "positive_core_status": 0
+    },
+    {
+      "id": "D09",
+      "purpose": "zero-negative-denominator",
+      "numerator_hex": "0000000000000000",
+      "denominator_hex": "bff0000000000000",
+      "raw_expected_hex": "8000000000000000",
+      "positive_core_status": 4
+    },
+    {
+      "id": "D10",
+      "purpose": "both-negative-zero-sign",
+      "numerator_hex": "8000000000000000",
+      "denominator_hex": "bff0000000000000",
+      "raw_expected_hex": "0000000000000000",
+      "positive_core_status": 4
+    },
+    {
+      "id": "D11",
+      "purpose": "third-rne",
+      "numerator_hex": "3ff0000000000000",
+      "denominator_hex": "4008000000000000",
+      "raw_expected_hex": "3fd5555555555555",
+      "positive_core_status": 0
+    },
+    {
+      "id": "D12",
+      "purpose": "negative-third-rne",
+      "numerator_hex": "bff0000000000000",
+      "denominator_hex": "4008000000000000",
+      "raw_expected_hex": "bfd5555555555555",
+      "positive_core_status": 0
+    },
+    {
+      "id": "D13",
+      "purpose": "five-thirds-direct-not-reciprocal-product",
+      "numerator_hex": "4014000000000000",
+      "denominator_hex": "4008000000000000",
+      "raw_expected_hex": "3ffaaaaaaaaaaaab",
+      "positive_core_status": 0
+    },
+    {
+      "id": "D14",
+      "purpose": "tenth-round-up",
+      "numerator_hex": "3ff0000000000000",
+      "denominator_hex": "4024000000000000",
+      "raw_expected_hex": "3fb999999999999a",
+      "positive_core_status": 0
+    },
+    {
+      "id": "D15",
+      "purpose": "minimum-subnormal-preserved",
+      "numerator_hex": "0000000000000001",
+      "denominator_hex": "3ff0000000000000",
+      "raw_expected_hex": "0000000000000001",
+      "positive_core_status": 0
+    },
+    {
+      "id": "D16",
+      "purpose": "half-minimum-subnormal-tie-even-zero",
+      "numerator_hex": "0000000000000001",
+      "denominator_hex": "4000000000000000",
+      "raw_expected_hex": "0000000000000000",
+      "positive_core_status": 0
+    },
+    {
+      "id": "D17",
+      "purpose": "negative-half-minimum-subnormal",
+      "numerator_hex": "8000000000000001",
+      "denominator_hex": "4000000000000000",
+      "raw_expected_hex": "8000000000000000",
+      "positive_core_status": 0
+    },
+    {
+      "id": "D18",
+      "purpose": "subnormal-tie-odd-round-up",
+      "numerator_hex": "0000000000000003",
+      "denominator_hex": "4000000000000000",
+      "raw_expected_hex": "0000000000000002",
+      "positive_core_status": 0
+    },
+    {
+      "id": "D19",
+      "purpose": "subnormal-tie-even-stay",
+      "numerator_hex": "0000000000000005",
+      "denominator_hex": "4000000000000000",
+      "raw_expected_hex": "0000000000000002",
+      "positive_core_status": 0
+    },
+    {
+      "id": "D20",
+      "purpose": "subnormal-tie-next-odd",
+      "numerator_hex": "0000000000000007",
+      "denominator_hex": "4000000000000000",
+      "raw_expected_hex": "0000000000000004",
+      "positive_core_status": 0
+    },
+    {
+      "id": "D21",
+      "purpose": "normal-to-subnormal",
+      "numerator_hex": "0010000000000000",
+      "denominator_hex": "4000000000000000",
+      "raw_expected_hex": "0008000000000000",
+      "positive_core_status": 0
+    },
+    {
+      "id": "D22",
+      "purpose": "tie-across-normal-boundary",
+      "numerator_hex": "001fffffffffffff",
+      "denominator_hex": "4000000000000000",
+      "raw_expected_hex": "0010000000000000",
+      "positive_core_status": 0
+    },
+    {
+      "id": "D23",
+      "purpose": "tie-below-normal-boundary",
+      "numerator_hex": "001ffffffffffffd",
+      "denominator_hex": "4000000000000000",
+      "raw_expected_hex": "000ffffffffffffe",
+      "positive_core_status": 0
+    },
+    {
+      "id": "D24",
+      "purpose": "maximum-finite-preserved",
+      "numerator_hex": "7fefffffffffffff",
+      "denominator_hex": "3ff0000000000000",
+      "raw_expected_hex": "7fefffffffffffff",
+      "positive_core_status": 0
+    },
+    {
+      "id": "D25",
+      "purpose": "positive-overflow",
+      "numerator_hex": "7fefffffffffffff",
+      "denominator_hex": "3fe0000000000000",
+      "raw_expected_hex": "7ff0000000000000",
+      "positive_core_status": 3
+    },
+    {
+      "id": "D26",
+      "purpose": "negative-overflow",
+      "numerator_hex": "ffefffffffffffff",
+      "denominator_hex": "3fe0000000000000",
+      "raw_expected_hex": "fff0000000000000",
+      "positive_core_status": 3
+    },
+    {
+      "id": "D27",
+      "purpose": "reciprocal-subnormal-overflow",
+      "numerator_hex": "3ff0000000000000",
+      "denominator_hex": "0000000000000001",
+      "raw_expected_hex": "7ff0000000000000",
+      "positive_core_status": 3
+    },
+    {
+      "id": "D28",
+      "purpose": "extreme-positive-underflow",
+      "numerator_hex": "0010000000000000",
+      "denominator_hex": "7fefffffffffffff",
+      "raw_expected_hex": "0000000000000000",
+      "positive_core_status": 0
+    },
+    {
+      "id": "D29",
+      "purpose": "extreme-negative-underflow",
+      "numerator_hex": "8010000000000000",
+      "denominator_hex": "7fefffffffffffff",
+      "raw_expected_hex": "8000000000000000",
+      "positive_core_status": 0
+    },
+    {
+      "id": "D30",
+      "purpose": "extreme-cancellation-normal",
+      "numerator_hex": "7fefffffffffffff",
+      "denominator_hex": "7fefffffffffffff",
+      "raw_expected_hex": "3ff0000000000000",
+      "positive_core_status": 0
+    },
+    {
+      "id": "D31",
+      "purpose": "extreme-cancellation-subnormal",
+      "numerator_hex": "0000000000000001",
+      "denominator_hex": "0000000000000001",
+      "raw_expected_hex": "3ff0000000000000",
+      "positive_core_status": 0
+    },
+    {
+      "id": "D32",
+      "purpose": "largest-subnormal-over-minimum-normal",
+      "numerator_hex": "000fffffffffffff",
+      "denominator_hex": "0010000000000000",
+      "raw_expected_hex": "3feffffffffffffe",
+      "positive_core_status": 0
+    },
+    {
+      "id": "D33",
+      "purpose": "finite-positive-over-positive-zero",
+      "numerator_hex": "3ff0000000000000",
+      "denominator_hex": "0000000000000000",
+      "raw_expected_hex": "7ff0000000000000",
+      "positive_core_status": 4
+    },
+    {
+      "id": "D34",
+      "purpose": "finite-positive-over-negative-zero",
+      "numerator_hex": "3ff0000000000000",
+      "denominator_hex": "8000000000000000",
+      "raw_expected_hex": "fff0000000000000",
+      "positive_core_status": 4
+    },
+    {
+      "id": "D35",
+      "purpose": "finite-negative-over-negative-zero",
+      "numerator_hex": "bff0000000000000",
+      "denominator_hex": "8000000000000000",
+      "raw_expected_hex": "7ff0000000000000",
+      "positive_core_status": 4
+    },
+    {
+      "id": "D36",
+      "purpose": "zero-over-zero",
+      "numerator_hex": "0000000000000000",
+      "denominator_hex": "0000000000000000",
+      "raw_expected_hex": "7ff8000000000000",
+      "positive_core_status": 4
+    },
+    {
+      "id": "D37",
+      "purpose": "negative-zero-over-zero",
+      "numerator_hex": "8000000000000000",
+      "denominator_hex": "0000000000000000",
+      "raw_expected_hex": "7ff8000000000000",
+      "positive_core_status": 4
+    },
+    {
+      "id": "D38",
+      "purpose": "infinity-over-finite",
+      "numerator_hex": "7ff0000000000000",
+      "denominator_hex": "3ff0000000000000",
+      "raw_expected_hex": "7ff0000000000000",
+      "positive_core_status": 2
+    },
+    {
+      "id": "D39",
+      "purpose": "negative-infinity-over-negative-finite",
+      "numerator_hex": "fff0000000000000",
+      "denominator_hex": "bff0000000000000",
+      "raw_expected_hex": "7ff0000000000000",
+      "positive_core_status": 2
+    },
+    {
+      "id": "D40",
+      "purpose": "infinity-over-infinity",
+      "numerator_hex": "7ff0000000000000",
+      "denominator_hex": "7ff0000000000000",
+      "raw_expected_hex": "7ff8000000000000",
+      "positive_core_status": 2
+    },
+    {
+      "id": "D41",
+      "purpose": "finite-over-positive-infinity",
+      "numerator_hex": "3ff0000000000000",
+      "denominator_hex": "7ff0000000000000",
+      "raw_expected_hex": "0000000000000000",
+      "positive_core_status": 2
+    },
+    {
+      "id": "D42",
+      "purpose": "negative-finite-over-positive-infinity",
+      "numerator_hex": "bff0000000000000",
+      "denominator_hex": "7ff0000000000000",
+      "raw_expected_hex": "8000000000000000",
+      "positive_core_status": 2
+    },
+    {
+      "id": "D43",
+      "purpose": "quiet-nan-numerator",
+      "numerator_hex": "7ff8000000000001",
+      "denominator_hex": "3ff0000000000000",
+      "raw_expected_hex": "7ff8000000000000",
+      "positive_core_status": 2
+    },
+    {
+      "id": "D44",
+      "purpose": "negative-quiet-nan-denominator",
+      "numerator_hex": "3ff0000000000000",
+      "denominator_hex": "fff8000000000001",
+      "raw_expected_hex": "7ff8000000000000",
+      "positive_core_status": 2
+    },
+    {
+      "id": "D45",
+      "purpose": "signaling-nan-numerator",
+      "numerator_hex": "7ff0000000000001",
+      "denominator_hex": "3ff0000000000000",
+      "raw_expected_hex": "7ff8000000000000",
+      "positive_core_status": 2
+    },
+    {
+      "id": "D46",
+      "purpose": "negative-signaling-nan-denominator",
+      "numerator_hex": "3ff0000000000000",
+      "denominator_hex": "fff0000000000001",
+      "raw_expected_hex": "7ff8000000000000",
+      "positive_core_status": 2
+    },
+    {
+      "id": "D47",
+      "purpose": "infinity-over-zero",
+      "numerator_hex": "7ff0000000000000",
+      "denominator_hex": "0000000000000000",
+      "raw_expected_hex": "7ff0000000000000",
+      "positive_core_status": 2
+    },
+    {
+      "id": "D48",
+      "purpose": "zero-over-negative-infinity",
+      "numerator_hex": "0000000000000000",
+      "denominator_hex": "fff0000000000000",
+      "raw_expected_hex": "8000000000000000",
+      "positive_core_status": 2
+    }
+  ]
+}
