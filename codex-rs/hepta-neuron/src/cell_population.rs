@@ -210,6 +210,49 @@ impl<W: AnchorWitnessStore, K: CellKernelV1> CellPopulationRunV1<W, K> {
             .witnessed_checkpoint(scope, operation_id, semantic_request_digest)
     }
 
+    /// Look up the exact current step using the definition in this run.
+    /// The result describes a witnessed observation, never source-use authority.
+    pub fn witnessed_step(
+        &self,
+        input: &CellStepInputV1,
+    ) -> Result<crate::CellWitnessedCheckpointV1<K>, CellExecutionError> {
+        let definition = &self.specs[self.partition_index(&input.scope)?].definition;
+        let request = canonical_cell_step_request_digest_v1(definition, input)?;
+        self.witnessed_checkpoint(&input.scope, &input.operation_id, request)
+    }
+
+    /// Replay original commit anchors under the existing bounded journal
+    /// contract. This read neither restores currentness nor selects a version.
+    pub fn witnessed_history(
+        &mut self,
+        queries: &[crate::CellHistoricalCheckpointQueryV1],
+    ) -> Result<crate::CellWitnessedHistoryV1<K>, CellExecutionError> {
+        self.journal.witnessed_history(queries)
+    }
+
+    /// Explicitly request a bounded proposal for one current committed step.
+    /// The host supplies the authorized learner and independently admits
+    /// dataset, peers, masks and budget. A step does not establish those facts.
+    /// No new run, checkpoint, selection, publication or permission is created.
+    /// On error after calling the learner, resolve its proposal by identity
+    /// before any retry. A result carries no continuing freshness guarantee.
+    pub fn propose_update_for_current(
+        &self,
+        input: &CellStepInputV1,
+        learner: &mut impl crate::CellUpdatePortV1,
+        request: &crate::CellUpdateRequestV1,
+    ) -> Result<crate::CellUpdateOutcomeV1, CellExecutionError> {
+        if request.scope != input.scope {
+            return Err(CellExecutionError::ScopeMismatch);
+        }
+        self.witnessed_step(input)?;
+        let definition = &self.specs[self.partition_index(&input.scope)?].definition;
+        let outcome =
+            crate::cell_update::propose_cell_update(definition, &self.journal, learner, request)?;
+        self.journal.check_frontier_anchor()?;
+        Ok(outcome)
+    }
+
     /// Source invalidation retains the original definition table. This is the
     /// existing explicit writer-fenced reset, never a parameter adoption path.
     pub fn reset_at_frontier(
@@ -275,6 +318,15 @@ impl<W: AnchorWitnessStore, K: CellKernelV1> CellPopulationRunV1<W, crate::CellR
         Ok(())
     }
 }
+
+#[path = "cell_population_coordination.rs"]
+mod coordination;
+pub use coordination::CellFrontierLinkV1;
+pub use coordination::CellFrontierProgressV1;
+pub use coordination::CellFrontierSlotV1;
+pub use coordination::CellHostPlanV1;
+pub use coordination::CellHostProgressV1;
+pub use coordination::CellInitializationProgressV1;
 
 #[path = "cell_population_staged.rs"]
 mod staged;

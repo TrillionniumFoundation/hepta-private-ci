@@ -1,5 +1,9 @@
 use super::*;
 
+#[cfg(target_os = "linux")]
+#[path = "cell_sequence_bridge_readback_tests.rs"]
+mod child_readback;
+
 #[tokio::test]
 async fn nonassigned_ordinary_owner_is_rejected_before_cell_pending_or_issuer_contact()
 -> issuer::Result<()> {
@@ -337,6 +341,23 @@ async fn cold_pending_recovers_original_two_wal_result_without_reexecution() -> 
             .is_err()
     );
     assert_eq!(original_bytes(&host)?, bytes);
+    #[cfg(target_os = "linux")]
+    {
+        let snapshot = reopened.snapshot(&input.scope)?;
+        let checkpoint = snapshot.checkpoint.ok_or("missing recovered checkpoint")?;
+        assert_eq!(receipt.checkpoint_after, checkpoint.digest());
+        drop(reopened);
+        child_readback::compare_fresh_process(&host, &receipt, &checkpoint)?;
+        assert_eq!(original_bytes(&host)?, bytes);
+        assert!(
+            tokio::time::timeout(Duration::from_millis(50), listener.accept())
+                .await
+                .is_err()
+        );
+        println!(
+            "HEPTA_CELL_COLD_READER current=true receipt_debug_digest_equal=true checkpoint_digest_equal=true revision=1 journal_unchanged=true witness_unchanged=true control_unchanged=true metrics_unchanged=true acquire_unchanged=true contacts=0"
+        );
+    }
     println!(
         "HEPTA_CELL_ASYNC_RECOVER original_queue_us=20 numerical_executions=1 committed_ticks=1 new_socket_contacts=0"
     );
@@ -346,6 +367,16 @@ async fn cold_pending_recovers_original_two_wal_result_without_reexecution() -> 
 #[tokio::test]
 async fn real_cell_inputs_change_numeric_output_and_commit_original_bound_receipts()
 -> issuer::Result<()> {
+    committed_readout(/*width*/ 5).await
+}
+
+#[tokio::test]
+#[ignore = "local qualification of the maximum sparse readout width"]
+async fn maximum_readout_width_preserves_original_score_and_abstention() -> issuer::Result<()> {
+    committed_readout(/*width*/ 256).await
+}
+
+async fn committed_readout(width: usize) -> issuer::Result<()> {
     let _profile = runtime_profile();
     let mut observed = Vec::new();
     for values in [vec![Q, 0, 0, Q], vec![0, Q, Q, 0]] {
@@ -362,7 +393,7 @@ async fn real_cell_inputs_change_numeric_output_and_commit_original_bound_receip
         );
         let reader = CellSequenceReaderV1::bind(
             &base,
-            CellSequenceReadoutV1::new(/*width*/ 5, /*drive_index*/ 0)?,
+            CellSequenceReadoutV1::new(width, /*drive_index*/ 0)?,
             d("source-frontier"),
         )?;
         let table = table(&reader);
@@ -420,10 +451,21 @@ async fn real_cell_inputs_change_numeric_output_and_commit_original_bound_receip
             .await?;
         assert_eq!(server.await??.validate()?.digest(), plan.digest());
         assert_eq!(receipt.operation_digest, request.input_digest);
-        assert_eq!(receipt.representation.prediction_q24, vec![0; 5]);
-        assert_eq!(receipt.representation.drive_q24[1..], [0; 4]);
+        assert_eq!(receipt.representation.prediction_q24, vec![0; width]);
+        assert_eq!(receipt.representation.drive_q24[1..], vec![0; width - 1]);
         assert_eq!(receipt.cost.queue_age_micros, 10);
-        assert_eq!(receipt.cost.transient_allocation_bytes, 224); // (4*2 + 2*5 + 2 + 2*4)*8
+        // Same two input rows, scalar kernel and input copies. Only the two
+        // output vectors scale with the selected width.
+        let expected_bytes = (4 * 2 + 2 * width + 2 + 2 * 4) * size_of::<i64>();
+        assert_eq!(
+            receipt.cost.transient_allocation_bytes,
+            expected_bytes as u64
+        );
+        if width == 256 {
+            // The original calibration requires at least 10% activity.
+            assert_eq!(receipt.selected_candidate, id("abstain"));
+            assert!(!receipt.deadline_exceeded);
+        }
         assert_eq!(receipt.cost.consumed_input_bytes, input.observation.len());
         assert_eq!(run.version_vector(), versions);
         assert_eq!(
@@ -466,6 +508,14 @@ async fn real_cell_inputs_change_numeric_output_and_commit_original_bound_receip
         assert_eq!(fs::read(host.root.path().join("cell-journal"))?, journal);
     }
     assert_eq!(observed, [10_485_760, 5_592_405]);
-    println!("HEPTA_CELL_ASYNC_INPUT outputs_q24={observed:?} completed_replay_no_dispatch=true");
+    if width == 256 {
+        println!(
+            "HEPTA_CELL_WIDE width={width} outputs_q24={observed:?} abstained=true completed_replay_no_dispatch=true"
+        );
+    } else {
+        println!(
+            "HEPTA_CELL_ASYNC_INPUT outputs_q24={observed:?} completed_replay_no_dispatch=true"
+        );
+    }
     Ok(())
 }

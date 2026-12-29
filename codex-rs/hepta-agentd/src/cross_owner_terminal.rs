@@ -246,5 +246,8 @@ mod preview;
 pub use preview::CrossOwnerTerminalPreviewV1;
 
 #[cfg(test)]
+pub(crate) use tests::observe_admitted_for_selection;
+
+#[cfg(test)]
 #[path = "cross_owner_terminal_tests.rs"]
 mod tests;
